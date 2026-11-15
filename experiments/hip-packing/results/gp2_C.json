@@ -1,0 +1,5646 @@
+{
+ "distinct_candidates": 150,
+ "family": "C",
+ "ranked": [
+  {
+   "binding": {
+    "self": {
+     "bounded": false,
+     "clearance_mm": 2.0,
+     "distance_mm": -29.19305639401435,
+     "levels": [
+      2,
+      3
+     ],
+     "pair": [
+      "MA_actuator",
+      "L3_member_J3_shaft"
+     ],
+     "point_mm": [
+      70.34762004514573,
+      -93.26633887007766,
+      -254.51970742464454
+     ],
+     "sweep_index": 67,
+     "violation": 31.19305639401435
+    },
+    "skin": {
+     "above_hip_plane_mm": -137.8992864612879,
+     "frame": "thigh",
+     "margin_mm": -26.736236615284767,
+     "overrun_mm": 0.0,
+     "part": "MR_actuator",
+     "point_mm": [
+      1.5093656365262476,
+      -104.62100030645325,
+      -137.8992864612879
+     ],
+     "registration_sensitive": false,
+     "violation": 31.736236615284767
+    },
+    "transmission": {
+     "limit": "MR ratio R/r",
+     "minimum": 1.0,
+     "scale_mm": 24.957121,
+     "source": "brief: torque ratio at least 1, no speed-up stage",
+     "value": 0.8863361683424943,
+     "violation": 2.836722000000001
+    },
+    "wall": {
+     "limit": "J1_housing wall",
+     "minimum": 3.0,
+     "scale_mm": 1.0,
+     "source": "brief: minimum wall 3.0 mm [design, provisional]",
+     "value": 2.689069,
+     "violation": 0.31093100000000007
+    }
+   },
+   "binding_term": "self",
+   "coupled": true,
+   "family": "C",
+   "feasible": false,
+   "joins": [
+    [
+     "J1_housing",
+     "J1_shaft"
+    ],
+    [
+     "J1_housing",
+     "L0_member_J1_housing"
+    ],
+    [
+     "J1_housing",
+     "MF_hub"
+    ],
+    [
+     "J1_shaft",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J1_shaft",
+     "MF_drum"
+    ],
+    [
+     "J1_shaft",
+     "MF_hub"
+    ],
+    [
+     "J2_housing",
+     "J2_shaft"
+    ],
+    [
+     "J2_housing",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J2_housing",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "J2_shaft",
+     "MA_drum"
+    ],
+    [
+     "J2_shaft",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "MF_idler"
+    ],
+    [
+     "J3_housing",
+     "J3_shaft"
+    ],
+    [
+     "J3_housing",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J3_housing",
+     "MR_hub"
+    ],
+    [
+     "J3_shaft",
+     "L3_member_J3_shaft"
+    ],
+    [
+     "J3_shaft",
+     "MR_drum"
+    ],
+    [
+     "J3_shaft",
+     "MR_hub"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "MA_actuator"
+    ],
+    [
+     "L2_member_MF_actuator",
+     "MF_actuator"
+    ],
+    [
+     "L3_member_J3_shaft",
+     "L3_member_MR_actuator"
+    ],
+    [
+     "L3_member_MR_actuator",
+     "MR_actuator"
+    ],
+    [
+     "MA_actuator",
+     "MA_capstan"
+    ],
+    [
+     "MA_capstan",
+     "MA_span0"
+    ],
+    [
+     "MA_capstan",
+     "MA_span1"
+    ],
+    [
+     "MA_drum",
+     "MA_hub"
+    ],
+    [
+     "MA_drum",
+     "MA_span0"
+    ],
+    [
+     "MA_drum",
+     "MA_span1"
+    ],
+    [
+     "MF_actuator",
+     "MF_capstan"
+    ],
+    [
+     "MF_capstan",
+     "MF_span0"
+    ],
+    [
+     "MF_capstan",
+     "MF_span1"
+    ],
+    [
+     "MF_drum",
+     "MF_hub"
+    ],
+    [
+     "MF_drum",
+     "MF_idler"
+    ],
+    [
+     "MF_idler",
+     "MF_span0"
+    ],
+    [
+     "MF_idler",
+     "MF_span1"
+    ],
+    [
+     "MR_actuator",
+     "MR_capstan"
+    ],
+    [
+     "MR_capstan",
+     "MR_span0"
+    ],
+    [
+     "MR_capstan",
+     "MR_span1"
+    ],
+    [
+     "MR_drum",
+     "MR_hub"
+    ],
+    [
+     "MR_drum",
+     "MR_span0"
+    ],
+    [
+     "MR_drum",
+     "MR_span1"
+    ]
+   ],
+   "params": {
+    "MA_R_mm": 57.885928,
+    "MA_phi_deg": 99.010921,
+    "MA_rc_mm": 18.175767,
+    "MA_rho_mm": 157.796647,
+    "MA_s_mm": -40.413377,
+    "MA_side": 1,
+    "MA_variant": 0,
+    "MF_R_mm": 53.545827,
+    "MF_phi_deg": 164.646141,
+    "MF_rc_mm": 31.758662,
+    "MF_rho_mm": 80.856658,
+    "MF_ri_mm": 26.368285,
+    "MF_routing": 1,
+    "MF_side": 0,
+    "MF_sig1": 1,
+    "MF_sig2": 1,
+    "MF_variant": 1,
+    "MR_R_mm": 22.120399,
+    "MR_phi_deg": 190.556068,
+    "MR_rc_mm": 24.957121,
+    "MR_rho_mm": 62.290913,
+    "MR_s_mm": -84.652963,
+    "MR_side": 0,
+    "MR_variant": 0,
+    "j0_bearing": 23,
+    "j0_s_mm": -23.051478,
+    "j0_wall_mm": 2.689069,
+    "j1_bearing": 13,
+    "j1_s_mm": 20.022431,
+    "j1_wall_mm": 3.38712,
+    "j2_bearing": 3,
+    "j2_s_mm": -69.584257,
+    "j2_wall_mm": 5.974245,
+    "member_r_mm": 6.919431,
+    "member_wall_mm": 4.611753
+   },
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -69.38,
+      -97.68
+     ],
+     "level": 0,
+     "name": "J1_housing",
+     "note": "2 x 7204B (angular_contact), C 29.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 52.378138,
+      "length": 30.689069,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.689069
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      76.74,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J2_housing",
+     "note": "2 x 61804 (thin_section), C 8.9 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 38.77424,
+      "length": 17.38712,
+      "type": "cylinder"
+     },
+     "wall_mm": 3.38712
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -167.27
+     ],
+     "level": 2,
+     "name": "J3_housing",
+     "note": "2 x 6002 (deep_groove), C 12.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 43.94849,
+      "length": 23.974245,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.974245
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      110.26,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "MF_idler",
+     "note": "",
+     "role": "idler",
+     "shape": {
+      "length": 9.2,
+      "radius": 27.868285,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -118.8,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 5.448,
+      "radius": 55.045827,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -94.09,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 25.378138,
+      "length": 49.419763,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.689069
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      110.26,
+      -14.46,
+      -119.09
+     ],
+     "level": 2,
+     "name": "MF_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 7.263687205729888,
+      "radius": 33.258662,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      76.38,
+      -14.46,
+      -119.09
+     ],
+     "level": 2,
+     "name": "MF_actuator",
+     "note": "AKH70-16",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 60.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9798,
+      0.1999
+     ],
+     "centre_mm": [
+      110.26,
+      -47.64,
+      -79.91
+     ],
+     "level": 2,
+     "name": "MF_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 80.67678091450374,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9445,
+      0.3285
+     ],
+     "centre_mm": [
+      110.26,
+      -62.99,
+      -135.84
+     ],
+     "level": 2,
+     "name": "MF_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 80.67678091450372,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      16.31,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.461,
+      "radius": 59.385928,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      46.52,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 26.77424,
+      "length": 60.435807999999994,
+      "type": "cylinder"
+     },
+     "wall_mm": 3.38712
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      16.31,
+      -67.72,
+      -253.53
+     ],
+     "level": 2,
+     "name": "MA_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.6525717678929315,
+      "radius": 19.675767,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      60.38,
+      -67.72,
+      -253.53
+     ],
+     "level": 2,
+     "name": "MA_actuator",
+     "note": "AKH70-48",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 81.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.097,
+      0.9953
+     ],
+     "centre_mm": [
+      16.31,
+      -42.22,
+      -179.29
+     ],
+     "level": 2,
+     "name": "MA_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 152.7183188677661,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.4001,
+      0.9165
+     ],
+     "centre_mm": [
+      16.31,
+      -114.93,
+      -190.82
+     ],
+     "level": 2,
+     "name": "MA_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 152.71831886776613,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -182.34
+     ],
+     "level": 2,
+     "name": "MR_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.686000000000001,
+      "radius": 23.620399,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -174.8
+     ],
+     "level": 2,
+     "name": "MR_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 26.94849,
+      "length": 15.068706000000006,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.974245
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      68.13,
+      -153.67,
+      -182.34
+     ],
+     "level": 3,
+     "name": "MR_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 5.992646922575725,
+      "radius": 26.457121,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      68.13,
+      -153.67,
+      -210.46
+     ],
+     "level": 3,
+     "name": "MR_actuator",
+     "note": "AK70-10",
+     "role": "actuator",
+     "shape": {
+      "diameter": 89.0,
+      "length": 50.25,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.2278,
+      0.9737,
+      0.0
+     ],
+     "centre_mm": [
+      85.34,
+      -117.69,
+      -182.34
+     ],
+     "level": 3,
+     "name": "MR_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 62.22628745689625,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.1382,
+      0.9904,
+      0.0
+     ],
+     "centre_mm": [
+      39.11,
+      -126.3,
+      -182.34
+     ],
+     "level": 3,
+     "name": "MR_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 62.22628745689626,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -83.32,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J1_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 20,
+      "length": 76.4077285,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      64.47,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "J2_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 20,
+      "length": 100.789704,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -171.73
+     ],
+     "level": 3,
+     "name": "J3_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 15,
+      "length": 32.893676,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.8327,
+      0.0072,
+      -0.5536
+     ],
+     "centre_mm": [
+      20.86,
+      -69.69,
+      -73.84
+     ],
+     "level": 0,
+     "name": "L0_member_J1_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 86.12541797496134,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    },
+    {
+     "axis": [
+      0.3897,
+      -0.9209,
+      -0.0
+     ],
+     "centre_mm": [
+      66.73,
+      -68.77,
+      -97.68
+     ],
+     "level": 1,
+     "name": "L1_member_J2_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 51.37751392147593,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    },
+    {
+     "axis": [
+      -0.4757,
+      0.0,
+      -0.8796
+     ],
+     "centre_mm": [
+      75.54,
+      -92.43,
+      -132.47
+     ],
+     "level": 2,
+     "name": "L2_member_J3_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 79.1100108163318,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    },
+    {
+     "axis": [
+      -0.217,
+      0.9413,
+      -0.2585
+     ],
+     "centre_mm": [
+      85.37,
+      -53.45,
+      -108.39
+     ],
+     "level": 2,
+     "name": "L2_member_MF_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 82.82977573545341,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    },
+    {
+     "axis": [
+      -0.2105,
+      0.1531,
+      -0.9655
+     ],
+     "centre_mm": [
+      77.37,
+      -80.07,
+      -175.61
+     ],
+     "level": 2,
+     "name": "L2_member_MA_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 161.41224690791907,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    },
+    {
+     "axis": [
+      -0.1352,
+      0.0901,
+      0.9867
+     ],
+     "centre_mm": [
+      64.22,
+      -97.43,
+      -242.93
+     ],
+     "level": 3,
+     "name": "L3_member_J3_shaft",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 110.98316352017956,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    },
+    {
+     "axis": [
+      -0.0355,
+      -0.5062,
+      0.8617
+     ],
+     "centre_mm": [
+      69.92,
+      -128.05,
+      -254.07
+     ],
+     "level": 3,
+     "name": "L3_member_MR_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 101.22451464194003,
+      "radius": 6.919431,
+      "type": "capsule"
+     },
+     "wall_mm": 4.611753
+    }
+   ],
+   "rank": 1,
+   "registration_sensitive": false,
+   "relaxations": {
+    "smallest": null
+   },
+   "reported": {
+    "actuator_mass_kg": 2.896,
+    "actuators": [
+     {
+      "catalog": "AKH70-16",
+      "coupled_to": 1,
+      "joint": 0,
+      "mode": "cable",
+      "name": "MF",
+      "peak_nm": 78.0,
+      "ratio": 1.6860227612863539
+     },
+     {
+      "catalog": "AKH70-48",
+      "coupled_to": null,
+      "joint": 1,
+      "mode": "cable",
+      "name": "MA",
+      "peak_nm": 222.0,
+      "ratio": 3.184785984547447
+     },
+     {
+      "catalog": "AK70-10",
+      "coupled_to": null,
+      "joint": 2,
+      "mode": "cable",
+      "name": "MR",
+      "peak_nm": 24.8,
+      "ratio": 0.8863361683424943
+     }
+    ],
+    "bearings": {
+     "J1": {
+      "C0_kN": 7.7,
+      "C_kN": 14.7,
+      "id": "7204B",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J2": {
+      "C0_kN": 2.47,
+      "C_kN": 4.45,
+      "id": "61804",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J3": {
+      "C0_kN": 2.84,
+      "C_kN": 6.2,
+      "id": "6002",
+      "rows": 2,
+      "unsourced": false
+     }
+    },
+    "mass_kg": 3.9340938612555636,
+    "torque_capacity_nm": {
+     "hip_aa_right": 707.0224885526653,
+     "hip_fe_right": 131.5097753759626,
+     "hip_ier_right": 21.981136974231088
+    }
+   },
+   "restart": "restart0",
+   "rom_relaxation": {
+    "feasible": false,
+    "why": "a violated term does not depend on the sweep"
+   },
+   "score": 571.2480062591414,
+   "search_score": 571.248007,
+   "sigma_floor": 0.7836448862929263,
+   "skin_binding": {
+    "above_hip_plane_mm": -137.8992864612879,
+    "frame": "thigh",
+    "margin_mm": -26.736236615284767,
+    "overrun_mm": 0.0,
+    "part": "MR_actuator",
+    "point_mm": [
+     1.5093656365262476,
+     -104.62100030645325,
+     -137.8992864612879
+    ],
+    "registration_sensitive": false,
+    "violation": 31.736236615284767
+   },
+   "skin_margin_mm": -26.736236615284767,
+   "terms": {
+    "conditioning": 0.0,
+    "left_hip": 0.0,
+    "reserved": 0.0,
+    "rom": 0.0,
+    "self": 447.8742,
+    "skin": 119.9152,
+    "transmission": 2.8367,
+    "wall": 0.6219
+   },
+   "wall_slack_mm": null,
+   "x": [
+    23.0,
+    -23.051478,
+    2.689069,
+    13.0,
+    20.022431,
+    3.38712,
+    3.0,
+    -69.584257,
+    5.974245,
+    6.919431,
+    4.611753,
+    1.0,
+    80.856658,
+    164.646141,
+    0.0,
+    31.758662,
+    53.545827,
+    26.368285,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    157.796647,
+    99.010921,
+    1.0,
+    18.175767,
+    57.885928,
+    -40.413377,
+    0.0,
+    62.290913,
+    190.556068,
+    0.0,
+    24.957121,
+    22.120399,
+    -84.652963
+   ]
+  },
+  {
+   "binding": {
+    "self": {
+     "bounded": false,
+     "clearance_mm": 2.0,
+     "distance_mm": -27.65508341153363,
+     "levels": [
+      2,
+      2
+     ],
+     "pair": [
+      "MF_span1",
+      "MA_actuator"
+     ],
+     "point_mm": [
+      92.5377940965,
+      -30.43820547890391,
+      -114.73013615962402
+     ],
+     "sweep_index": 0,
+     "violation": 29.65508341153363
+    },
+    "skin": {
+     "above_hip_plane_mm": -76.5616087635782,
+     "frame": "thigh",
+     "margin_mm": -30.518014239523193,
+     "overrun_mm": 0.0,
+     "part": "MA_actuator",
+     "point_mm": [
+      68.29169859085135,
+      78.23976990435904,
+      -76.5616087635782
+     ],
+     "registration_sensitive": false,
+     "violation": 35.5180142395232
+    },
+    "transmission": {
+     "limit": "MR span geometry",
+     "minimum": 104.896674,
+     "scale_mm": 1.0,
+     "source": "[design] the capstan and the first pulley must not overlap: centre distance above the sum of radii",
+     "value": 65.369099,
+     "violation": 39.527575
+    },
+    "wall": {
+     "limit": "J2_housing wall",
+     "minimum": 3.0,
+     "scale_mm": 1.0,
+     "source": "brief: minimum wall 3.0 mm [design, provisional]",
+     "value": 2.215735,
+     "violation": 0.784265
+    }
+   },
+   "binding_term": "self",
+   "coupled": true,
+   "family": "C",
+   "feasible": false,
+   "joins": [
+    [
+     "J1_housing",
+     "J1_shaft"
+    ],
+    [
+     "J1_housing",
+     "L0_member_J1_housing"
+    ],
+    [
+     "J1_housing",
+     "MF_hub"
+    ],
+    [
+     "J1_shaft",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J1_shaft",
+     "MF_drum"
+    ],
+    [
+     "J1_shaft",
+     "MF_hub"
+    ],
+    [
+     "J2_housing",
+     "J2_shaft"
+    ],
+    [
+     "J2_housing",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J2_housing",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "J2_shaft",
+     "MA_drum"
+    ],
+    [
+     "J2_shaft",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "MF_idler"
+    ],
+    [
+     "J3_housing",
+     "J3_shaft"
+    ],
+    [
+     "J3_housing",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J3_housing",
+     "MR_hub"
+    ],
+    [
+     "J3_shaft",
+     "L3_member_J3_shaft"
+    ],
+    [
+     "J3_shaft",
+     "MR_drum"
+    ],
+    [
+     "J3_shaft",
+     "MR_hub"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "MA_actuator"
+    ],
+    [
+     "L2_member_MF_actuator",
+     "MF_actuator"
+    ],
+    [
+     "L3_member_J3_shaft",
+     "L3_member_MR_actuator"
+    ],
+    [
+     "L3_member_MR_actuator",
+     "MR_actuator"
+    ],
+    [
+     "MA_actuator",
+     "MA_capstan"
+    ],
+    [
+     "MA_capstan",
+     "MA_span0"
+    ],
+    [
+     "MA_capstan",
+     "MA_span1"
+    ],
+    [
+     "MA_drum",
+     "MA_hub"
+    ],
+    [
+     "MA_drum",
+     "MA_span0"
+    ],
+    [
+     "MA_drum",
+     "MA_span1"
+    ],
+    [
+     "MF_actuator",
+     "MF_capstan"
+    ],
+    [
+     "MF_capstan",
+     "MF_span0"
+    ],
+    [
+     "MF_capstan",
+     "MF_span1"
+    ],
+    [
+     "MF_drum",
+     "MF_hub"
+    ],
+    [
+     "MF_drum",
+     "MF_idler"
+    ],
+    [
+     "MF_idler",
+     "MF_span0"
+    ],
+    [
+     "MF_idler",
+     "MF_span1"
+    ],
+    [
+     "MR_actuator",
+     "MR_capstan"
+    ],
+    [
+     "MR_capstan",
+     "MR_span0"
+    ],
+    [
+     "MR_capstan",
+     "MR_span1"
+    ],
+    [
+     "MR_drum",
+     "MR_hub"
+    ],
+    [
+     "MR_drum",
+     "MR_span0"
+    ],
+    [
+     "MR_drum",
+     "MR_span1"
+    ]
+   ],
+   "params": {
+    "MA_R_mm": 38.288587,
+    "MA_phi_deg": 155.352117,
+    "MA_rc_mm": 36.810935,
+    "MA_rho_mm": 77.365632,
+    "MA_s_mm": 71.263582,
+    "MA_side": 0,
+    "MA_variant": 0,
+    "MF_R_mm": 35.818972,
+    "MF_phi_deg": 206.38086,
+    "MF_rc_mm": 33.900324,
+    "MF_rho_mm": 133.900292,
+    "MF_ri_mm": 46.337675,
+    "MF_routing": 0,
+    "MF_side": 0,
+    "MF_sig1": 1,
+    "MF_sig2": 1,
+    "MF_variant": 0,
+    "MR_R_mm": 68.469734,
+    "MR_phi_deg": 214.711827,
+    "MR_rc_mm": 33.42694,
+    "MR_rho_mm": 65.369099,
+    "MR_s_mm": -89.604079,
+    "MR_side": 0,
+    "MR_variant": 1,
+    "j0_bearing": 14,
+    "j0_s_mm": 53.411916,
+    "j0_wall_mm": 6.057851,
+    "j1_bearing": 7,
+    "j1_s_mm": 6.646826,
+    "j1_wall_mm": 2.215735,
+    "j2_bearing": 2,
+    "j2_s_mm": -41.746766,
+    "j2_wall_mm": 4.910608,
+    "member_r_mm": 6.673101,
+    "member_wall_mm": 4.032416
+   },
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -145.84,
+      -97.68
+     ],
+     "level": 0,
+     "name": "J1_housing",
+     "note": "2 x 61806 (thin_section), C 10.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 54.115702,
+      "length": 20.057851,
+      "type": "cylinder"
+     },
+     "wall_mm": 6.057851
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      63.37,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J2_housing",
+     "note": "2 x 6006 (deep_groove), C 29.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 59.43147,
+      "length": 28.215735,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.215735
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -139.43
+     ],
+     "level": 2,
+     "name": "J3_housing",
+     "note": "2 x 6001 (deep_groove), C 11.3 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 37.821216,
+      "length": 20.910608,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.910608
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      92.54,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "MF_idler",
+     "note": "",
+     "role": "idler",
+     "shape": {
+      "length": 9.2,
+      "radius": 47.837675,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -138.77,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 5.448,
+      "radius": 37.318972,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -142.31,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 42.115702,
+      "length": 7.074241000000001,
+      "type": "cylinder"
+     },
+     "wall_mm": 6.057851
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      92.54,
+      27.53,
+      -38.19
+     ],
+     "level": 2,
+     "name": "MF_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.922389559329876,
+      "radius": 35.400324,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      48.33,
+      27.53,
+      -38.19
+     ],
+     "level": 2,
+     "name": "MF_actuator",
+     "note": "AKH70-48",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 81.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9333,
+      -0.3592
+     ],
+     "centre_mm": [
+      92.54,
+      -46.86,
+      -30.49
+     ],
+     "level": 2,
+     "name": "MF_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 133.3214180009651,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.8507,
+      -0.5256
+     ],
+     "centre_mm": [
+      92.54,
+      -11.37,
+      -102.06
+     ],
+     "level": 2,
+     "name": "MF_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 133.3214180009651,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      127.98,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.461,
+      "radius": 39.788587,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      95.67,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 34.43147,
+      "length": 64.616756,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.215735
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      127.98,
+      -22.11,
+      -129.95
+     ],
+     "level": 2,
+     "name": "MA_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 5.943766818297334,
+      "radius": 38.310935,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      84.26,
+      -22.11,
+      -129.95
+     ],
+     "level": 2,
+     "name": "MA_actuator",
+     "note": "AKH70-48",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 81.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9008,
+      0.4343
+     ],
+     "centre_mm": [
+      127.98,
+      -40.96,
+      -79.99
+     ],
+     "level": 2,
+     "name": "MA_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 77.35151943773516,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9167,
+      0.3996
+     ],
+     "centre_mm": [
+      127.98,
+      -72.28,
+      -148.24
+     ],
+     "level": 2,
+     "name": "MA_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 77.35151943773515,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -187.29
+     ],
+     "level": 2,
+     "name": "MR_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.686000000000001,
+      "radius": 69.969734,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -163.36
+     ],
+     "level": 2,
+     "name": "MR_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 21.821216,
+      "length": 47.857313,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.910608
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      93.94,
+      -146.17,
+      -187.29
+     ],
+     "level": 3,
+     "name": "MR_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.507414563283388,
+      "radius": 34.92694,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      93.94,
+      -146.17,
+      -209.79
+     ],
+     "level": 3,
+     "name": "MR_actuator",
+     "note": "AK80-9",
+     "role": "actuator",
+     "shape": {
+      "diameter": 98.0,
+      "length": 38.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.04,
+      0.9992,
+      0.0
+     ],
+     "centre_mm": [
+      126.24,
+      -117.26,
+      -187.29
+     ],
+     "level": 3,
+     "name": "MR_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 55.18262129280709,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.9214,
+      0.3887,
+      0.0
+     ],
+     "centre_mm": [
+      55.53,
+      -166.24,
+      -187.29
+     ],
+     "level": 3,
+     "name": "MR_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 55.18262129280708,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -150.18,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J1_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 30,
+      "length": 28.730951999999995,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      89.74,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "J2_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 30,
+      "length": 80.9551235,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -159.3
+     ],
+     "level": 3,
+     "name": "J3_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 12,
+      "length": 60.655617,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.625,
+      -0.6609,
+      -0.4155
+     ],
+     "centre_mm": [
+      20.86,
+      -107.92,
+      -73.84
+     ],
+     "level": 0,
+     "name": "L0_member_J1_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 114.75757289079712,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    },
+    {
+     "axis": [
+      0.0918,
+      0.9958,
+      -0.0
+     ],
+     "centre_mm": [
+      60.04,
+      -128.49,
+      -97.68
+     ],
+     "level": 1,
+     "name": "L1_member_J2_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 72.41961749945645,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    },
+    {
+     "axis": [
+      -0.5762,
+      0.0,
+      -0.8173
+     ],
+     "centre_mm": [
+      71.43,
+      -92.43,
+      -118.56
+     ],
+     "level": 2,
+     "name": "L2_member_J3_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 51.07629157048293,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    },
+    {
+     "axis": [
+      -0.2718,
+      0.8621,
+      0.4276
+     ],
+     "centre_mm": [
+      67.24,
+      -32.45,
+      -67.93
+     ],
+     "level": 2,
+     "name": "L2_member_MF_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 139.13893022701959,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    },
+    {
+     "axis": [
+      -0.0244,
+      0.9086,
+      -0.4169
+     ],
+     "centre_mm": [
+      85.2,
+      -57.27,
+      -113.81
+     ],
+     "level": 2,
+     "name": "L2_member_MA_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 77.38861914091717,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    },
+    {
+     "axis": [
+      -0.1069,
+      0.0713,
+      0.9917
+     ],
+     "centre_mm": [
+      64.22,
+      -97.43,
+      -228.12
+     ],
+     "level": 3,
+     "name": "L3_member_J3_shaft",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 140.28798253692025,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    },
+    {
+     "axis": [
+      0.2208,
+      -0.4345,
+      0.8732
+     ],
+     "centre_mm": [
+      82.83,
+      -124.3,
+      -253.74
+     ],
+     "level": 3,
+     "name": "L3_member_MR_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 100.65647627746652,
+      "radius": 6.673101,
+      "type": "capsule"
+     },
+     "wall_mm": 4.032416
+    }
+   ],
+   "rank": 2,
+   "registration_sensitive": false,
+   "relaxations": {
+    "smallest": null
+   },
+   "reported": {
+    "actuator_mass_kg": 3.282,
+    "actuators": [
+     {
+      "catalog": "AKH70-48",
+      "coupled_to": 1,
+      "joint": 0,
+      "mode": "cable",
+      "name": "MF",
+      "peak_nm": 222.0,
+      "ratio": 1.056596745211049
+     },
+     {
+      "catalog": "AKH70-48",
+      "coupled_to": null,
+      "joint": 1,
+      "mode": "cable",
+      "name": "MA",
+      "peak_nm": 222.0,
+      "ratio": 1.0401416589934485
+     },
+     {
+      "catalog": "AK80-9",
+      "coupled_to": null,
+      "joint": 2,
+      "mode": "cable",
+      "name": "MR",
+      "peak_nm": 22.0,
+      "ratio": 2.0483398719715296
+     }
+    ],
+    "bearings": {
+     "J1": {
+      "C0_kN": 3.65,
+      "C_kN": 5.2,
+      "id": "61806",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J2": {
+      "C0_kN": 8.3,
+      "C_kN": 14.7,
+      "id": "6006",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J3": {
+      "C0_kN": 2.39,
+      "C_kN": 5.65,
+      "id": "6001",
+      "rows": 2,
+      "unsourced": false
+     }
+    },
+    "mass_kg": 4.443352682936088,
+    "torque_capacity_nm": {
+     "hip_aa_right": 230.9114482880064,
+     "hip_fe_right": 178.4942965036201,
+     "hip_ier_right": 45.0634771820149
+    }
+   },
+   "restart": "restart1",
+   "rom_relaxation": {
+    "feasible": false,
+    "why": "a violated term does not depend on the sweep"
+   },
+   "score": 593.0647559112278,
+   "search_score": 593.064756,
+   "sigma_floor": 0.5441307356293528,
+   "skin_binding": {
+    "above_hip_plane_mm": -76.5616087635782,
+    "frame": "thigh",
+    "margin_mm": -30.518014239523193,
+    "overrun_mm": 0.0,
+    "part": "MA_actuator",
+    "point_mm": [
+     68.29169859085135,
+     78.23976990435904,
+     -76.5616087635782
+    ],
+    "registration_sensitive": false,
+    "violation": 35.5180142395232
+   },
+   "skin_margin_mm": -30.518014239523193,
+   "terms": {
+    "conditioning": 0.0,
+    "left_hip": 0.0,
+    "reserved": 0.0,
+    "rom": 0.0,
+    "self": 392.1984,
+    "skin": 159.0364,
+    "transmission": 40.2615,
+    "wall": 1.5685
+   },
+   "wall_slack_mm": null,
+   "x": [
+    14.0,
+    53.411916,
+    6.057851,
+    7.0,
+    6.646826,
+    2.215735,
+    2.0,
+    -41.746766,
+    4.910608,
+    6.673101,
+    4.032416,
+    0.0,
+    133.900292,
+    206.38086,
+    0.0,
+    33.900324,
+    35.818972,
+    46.337675,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    77.365632,
+    155.352117,
+    0.0,
+    36.810935,
+    38.288587,
+    71.263582,
+    1.0,
+    65.369099,
+    214.711827,
+    0.0,
+    33.42694,
+    68.469734,
+    -89.604079
+   ]
+  },
+  {
+   "binding": {
+    "left_hip": {
+     "bounded": false,
+     "clearance_mm": 2.0,
+     "distance_mm": -7.639011907800009,
+     "pair": [
+      "J1_housing",
+      "J1_housing(mirror)"
+     ],
+     "point_mm": [
+      56.7188220965,
+      3.8195059539000056,
+      -97.68241583289999
+     ],
+     "sweep_index": 0,
+     "violation": 9.63901190780001
+    },
+    "self": {
+     "bounded": false,
+     "clearance_mm": 2.0,
+     "distance_mm": -14.229801081718445,
+     "levels": [
+      2,
+      1
+     ],
+     "pair": [
+      "J2_shaft",
+      "L1_member_J2_housing"
+     ],
+     "point_mm": [
+      86.09072333549645,
+      -92.62100274957368,
+      -98.42872741508113
+     ],
+     "sweep_index": 40,
+     "violation": 16.229801081718445
+    },
+    "skin": {
+     "above_hip_plane_mm": -116.07768606333293,
+     "frame": "thigh",
+     "margin_mm": -57.16241007748968,
+     "overrun_mm": 0.0,
+     "part": "MR_actuator",
+     "point_mm": [
+      33.11697928710023,
+      112.32367466493034,
+      -116.07768606333293
+     ],
+     "registration_sensitive": false,
+     "violation": 62.16241007748968
+    },
+    "transmission": {
+     "limit": "MF span geometry",
+     "minimum": 66.073362,
+     "scale_mm": 1.0,
+     "source": "[design] the capstan and the first pulley must not overlap: centre distance above the sum of radii",
+     "value": 48.844231,
+     "violation": 17.229131000000002
+    },
+    "wall": {
+     "limit": "J1_housing wall",
+     "minimum": 3.0,
+     "scale_mm": 1.0,
+     "source": "brief: minimum wall 3.0 mm [design, provisional]",
+     "value": 2.39981,
+     "violation": 0.60019
+    }
+   },
+   "binding_term": "self",
+   "coupled": true,
+   "family": "C",
+   "feasible": false,
+   "joins": [
+    [
+     "J1_housing",
+     "J1_shaft"
+    ],
+    [
+     "J1_housing",
+     "L0_member_J1_housing"
+    ],
+    [
+     "J1_housing",
+     "MF_hub"
+    ],
+    [
+     "J1_shaft",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J1_shaft",
+     "MF_drum"
+    ],
+    [
+     "J1_shaft",
+     "MF_hub"
+    ],
+    [
+     "J2_housing",
+     "J2_shaft"
+    ],
+    [
+     "J2_housing",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J2_housing",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "J2_shaft",
+     "MA_drum"
+    ],
+    [
+     "J2_shaft",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "MF_idler"
+    ],
+    [
+     "J3_housing",
+     "J3_shaft"
+    ],
+    [
+     "J3_housing",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J3_housing",
+     "MR_hub"
+    ],
+    [
+     "J3_shaft",
+     "L3_member_J3_shaft"
+    ],
+    [
+     "J3_shaft",
+     "MR_drum"
+    ],
+    [
+     "J3_shaft",
+     "MR_hub"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "MA_actuator"
+    ],
+    [
+     "L2_member_MF_actuator",
+     "MF_actuator"
+    ],
+    [
+     "L3_member_J3_shaft",
+     "L3_member_MR_actuator"
+    ],
+    [
+     "L3_member_MR_actuator",
+     "MR_actuator"
+    ],
+    [
+     "MA_actuator",
+     "MA_capstan"
+    ],
+    [
+     "MA_capstan",
+     "MA_span0"
+    ],
+    [
+     "MA_capstan",
+     "MA_span1"
+    ],
+    [
+     "MA_drum",
+     "MA_hub"
+    ],
+    [
+     "MA_drum",
+     "MA_span0"
+    ],
+    [
+     "MA_drum",
+     "MA_span1"
+    ],
+    [
+     "MF_actuator",
+     "MF_capstan"
+    ],
+    [
+     "MF_capstan",
+     "MF_span0"
+    ],
+    [
+     "MF_capstan",
+     "MF_span1"
+    ],
+    [
+     "MF_drum",
+     "MF_hub"
+    ],
+    [
+     "MF_drum",
+     "MF_idler"
+    ],
+    [
+     "MF_idler",
+     "MF_span0"
+    ],
+    [
+     "MF_idler",
+     "MF_span1"
+    ],
+    [
+     "MR_actuator",
+     "MR_capstan"
+    ],
+    [
+     "MR_capstan",
+     "MR_span0"
+    ],
+    [
+     "MR_capstan",
+     "MR_span1"
+    ],
+    [
+     "MR_drum",
+     "MR_hub"
+    ],
+    [
+     "MR_drum",
+     "MR_span0"
+    ],
+    [
+     "MR_drum",
+     "MR_span1"
+    ]
+   ],
+   "params": {
+    "MA_R_mm": 44.938988,
+    "MA_phi_deg": 65.257254,
+    "MA_rc_mm": 26.190481,
+    "MA_rho_mm": 134.350049,
+    "MA_s_mm": 12.217424,
+    "MA_side": 1,
+    "MA_variant": 0,
+    "MF_R_mm": 38.102918,
+    "MF_phi_deg": 346.22065,
+    "MF_rc_mm": 32.695779,
+    "MF_rho_mm": 48.844231,
+    "MF_ri_mm": 30.377583,
+    "MF_routing": 1,
+    "MF_side": 1,
+    "MF_sig1": 1,
+    "MF_sig2": 1,
+    "MF_variant": 1,
+    "MR_R_mm": 23.401449,
+    "MR_phi_deg": 342.960555,
+    "MR_rc_mm": 31.252903,
+    "MR_rho_mm": 72.614885,
+    "MR_s_mm": -62.861832,
+    "MR_side": 0,
+    "MR_variant": 0,
+    "j0_bearing": 20,
+    "j0_s_mm": -86.050274,
+    "j0_wall_mm": 2.39981,
+    "j1_bearing": 20,
+    "j1_s_mm": 35.9976,
+    "j1_wall_mm": 4.192003,
+    "j2_bearing": 3,
+    "j2_s_mm": -58.343858,
+    "j2_wall_mm": 5.652517,
+    "member_r_mm": 6.370995,
+    "member_wall_mm": 4.060205
+   },
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -6.38,
+      -97.68
+     ],
+     "level": 0,
+     "name": "J1_housing",
+     "note": "2 x 61906 (thin_section), C 16.0 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 51.79962,
+      "length": 20.39981,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.39981
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      92.72,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J2_housing",
+     "note": "2 x 61906 (thin_section), C 16.0 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 55.384006,
+      "length": 22.192003,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.192003
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -156.03
+     ],
+     "level": 2,
+     "name": "J3_housing",
+     "note": "2 x 6002 (deep_groove), C 12.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 43.305034,
+      "length": 23.652517,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.652517
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      94.82,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "MF_idler",
+     "note": "",
+     "role": "idler",
+     "shape": {
+      "length": 9.2,
+      "radius": 31.877583,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -122.81,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 5.448,
+      "radius": 39.602918,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -64.59,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 34.79962,
+      "length": 116.427857,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.39981
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      94.82,
+      -139.87,
+      -86.05
+     ],
+     "level": 2,
+     "name": "MF_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.8673377689976425,
+      "radius": 34.195779,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      128.51,
+      -139.87,
+      -86.05
+     ],
+     "level": 2,
+     "name": "MF_actuator",
+     "note": "AKH70-16",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 60.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.9814,
+      -0.1918
+     ],
+     "centre_mm": [
+      94.82,
+      -122.2,
+      -122.82
+     ],
+     "level": 2,
+     "name": "MF_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 48.789188036766355,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.9588,
+      -0.284
+     ],
+     "centre_mm": [
+      94.82,
+      -107.19,
+      -61.63
+     ],
+     "level": 2,
+     "name": "MF_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 48.78918803676635,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      68.94,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.461,
+      "radius": 46.438988,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      80.83,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 38.384006,
+      "length": 23.780175999999997,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.192003
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      68.94,
+      -148.66,
+      -219.7
+     ],
+     "level": 2,
+     "name": "MA_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.167089070796371,
+      "radius": 27.690481,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      112.77,
+      -148.66,
+      -219.7
+     ],
+     "level": 2,
+     "name": "MA_actuator",
+     "note": "AKH70-48",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 81.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.5412,
+      0.8409
+     ],
+     "centre_mm": [
+      68.94,
+      -90.64,
+      -177.94
+     ],
+     "level": 2,
+     "name": "MA_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 133.03544321560832,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.2877,
+      0.9577
+     ],
+     "centre_mm": [
+      68.94,
+      -154.61,
+      -148.46
+     ],
+     "level": 2,
+     "name": "MA_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 133.03544321560832,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -160.54
+     ],
+     "level": 2,
+     "name": "MR_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.686000000000001,
+      "radius": 24.901449,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -158.29
+     ],
+     "level": 2,
+     "name": "MR_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 26.305034,
+      "length": 4.517974000000002,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.652517
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      78.0,
+      -23.0,
+      -160.54
+     ],
+     "level": 3,
+     "name": "MR_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 5.931708126665865,
+      "radius": 32.752903,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      78.0,
+      -23.0,
+      -188.64
+     ],
+     "level": 3,
+     "name": "MR_actuator",
+     "note": "AK70-10",
+     "role": "actuator",
+     "shape": {
+      "diameter": 89.0,
+      "length": 50.25,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.1879,
+      -0.9822,
+      0.0
+     ],
+     "centre_mm": [
+      40.52,
+      -52.58,
+      -160.54
+     ],
+     "level": 3,
+     "name": "MR_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 72.18916950380513,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.3947,
+      -0.9188,
+      -0.0
+     ],
+     "centre_mm": [
+      92.47,
+      -68.5,
+      -160.54
+     ],
+     "level": 3,
+     "name": "MR_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 72.18916950380512,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -56.67,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J1_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 30,
+      "length": 137.722757,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      89.44,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "J2_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 30,
+      "length": 45.4776725,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -160.21
+     ],
+     "level": 3,
+     "name": "J3_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 15,
+      "length": 32.023512000000004,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.6698,
+      0.5942,
+      -0.4453
+     ],
+     "centre_mm": [
+      20.86,
+      -38.19,
+      -73.84
+     ],
+     "level": 0,
+     "name": "L0_member_J1_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 107.07313317590217,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    },
+    {
+     "axis": [
+      0.3254,
+      -0.9456,
+      -0.0
+     ],
+     "centre_mm": [
+      74.72,
+      -40.12,
+      -97.68
+     ],
+     "level": 1,
+     "name": "L1_member_J2_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 110.64093842198861,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    },
+    {
+     "axis": [
+      -0.689,
+      0.0,
+      -0.7248
+     ],
+     "centre_mm": [
+      84.45,
+      -92.43,
+      -126.85
+     ],
+     "level": 2,
+     "name": "L2_member_J3_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 80.50047969566377,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    },
+    {
+     "axis": [
+      0.3169,
+      -0.9212,
+      0.2259
+     ],
+     "centre_mm": [
+      120.34,
+      -116.15,
+      -91.87
+     ],
+     "level": 2,
+     "name": "L2_member_MF_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 51.499187101283766,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    },
+    {
+     "axis": [
+      0.0044,
+      -0.4185,
+      -0.9082
+     ],
+     "centre_mm": [
+      112.48,
+      -120.55,
+      -158.69
+     ],
+     "level": 2,
+     "name": "L2_member_MA_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 134.35132860700074,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    },
+    {
+     "axis": [
+      -0.1222,
+      0.0814,
+      0.9892
+     ],
+     "centre_mm": [
+      64.22,
+      -97.43,
+      -236.95
+     ],
+     "level": 3,
+     "name": "L3_member_J3_shaft",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 122.78950116217361,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    },
+    {
+     "axis": [
+      0.0465,
+      0.5881,
+      0.8074
+     ],
+     "centre_mm": [
+      74.86,
+      -62.72,
+      -243.16
+     ],
+     "level": 3,
+     "name": "L3_member_MR_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 135.05345074400378,
+      "radius": 6.370995,
+      "type": "capsule"
+     },
+     "wall_mm": 4.060205
+    }
+   ],
+   "rank": 3,
+   "registration_sensitive": false,
+   "relaxations": {
+    "smallest": null
+   },
+   "reported": {
+    "actuator_mass_kg": 2.896,
+    "actuators": [
+     {
+      "catalog": "AKH70-16",
+      "coupled_to": 1,
+      "joint": 0,
+      "mode": "cable",
+      "name": "MF",
+      "peak_nm": 78.0,
+      "ratio": 1.1653772800458433
+     },
+     {
+      "catalog": "AKH70-48",
+      "coupled_to": null,
+      "joint": 1,
+      "mode": "cable",
+      "name": "MA",
+      "peak_nm": 222.0,
+      "ratio": 1.7158519539980959
+     },
+     {
+      "catalog": "AK70-10",
+      "coupled_to": null,
+      "joint": 2,
+      "mode": "cable",
+      "name": "MR",
+      "peak_nm": 24.8,
+      "ratio": 0.7487768096294927
+     }
+    ],
+    "bearings": {
+     "J1": {
+      "C0_kN": 5.0,
+      "C_kN": 8.0,
+      "id": "61906",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J2": {
+      "C0_kN": 5.0,
+      "C_kN": 8.0,
+      "id": "61906",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J3": {
+      "C0_kN": 2.84,
+      "C_kN": 6.2,
+      "id": "6002",
+      "rows": 2,
+      "unsourced": false
+     }
+    },
+    "mass_kg": 3.930506313199949,
+    "torque_capacity_nm": {
+     "hip_aa_right": 380.9191337770496,
+     "hip_fe_right": 90.89942784055316,
+     "hip_ier_right": 18.56966487825151
+    }
+   },
+   "restart": "restart0",
+   "rom_relaxation": {
+    "feasible": false,
+    "why": "a violated term does not depend on the sweep"
+   },
+   "score": 639.1775105261307,
+   "search_score": 639.17753,
+   "sigma_floor": 0.6778977949032249,
+   "skin_binding": {
+    "above_hip_plane_mm": -116.07768606333293,
+    "frame": "thigh",
+    "margin_mm": -57.16241007748968,
+    "overrun_mm": 0.0,
+    "part": "MR_actuator",
+    "point_mm": [
+     33.11697928710023,
+     112.32367466493034,
+     -116.07768606333293
+    ],
+    "registration_sensitive": false,
+    "violation": 62.16241007748968
+   },
+   "skin_margin_mm": -57.16241007748968,
+   "terms": {
+    "conditioning": 0.0,
+    "left_hip": 17.2877,
+    "reserved": 0.0,
+    "rom": 0.0,
+    "self": 381.8721,
+    "skin": 213.7368,
+    "transmission": 25.0806,
+    "wall": 1.2004
+   },
+   "wall_slack_mm": null,
+   "x": [
+    20.0,
+    -86.050274,
+    2.39981,
+    20.0,
+    35.9976,
+    4.192003,
+    3.0,
+    -58.343858,
+    5.652517,
+    6.370995,
+    4.060205,
+    1.0,
+    48.844231,
+    346.22065,
+    1.0,
+    32.695779,
+    38.102918,
+    30.377583,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    134.350049,
+    65.257254,
+    1.0,
+    26.190481,
+    44.938988,
+    12.217424,
+    0.0,
+    72.614885,
+    342.960555,
+    0.0,
+    31.252903,
+    23.401449,
+    -62.861832
+   ]
+  },
+  {
+   "binding": {
+    "self": {
+     "bounded": false,
+     "clearance_mm": 2.0,
+     "distance_mm": -29.65454953903712,
+     "levels": [
+      2,
+      0
+     ],
+     "pair": [
+      "MF_actuator",
+      "L0_member_J1_housing"
+     ],
+     "point_mm": [
+      -12.574638190058401,
+      -67.2849924360699,
+      -44.24045036434549
+     ],
+     "sweep_index": 378,
+     "violation": 31.65454953903712
+    },
+    "skin": {
+     "above_hip_plane_mm": -13.054028467834087,
+     "frame": "thigh",
+     "margin_mm": -52.36906251924884,
+     "overrun_mm": 0.0,
+     "part": "MA_actuator",
+     "point_mm": [
+      54.54613785066673,
+      179.9953129246779,
+      -13.054028467834087
+     ],
+     "registration_sensitive": true,
+     "violation": 57.36906251924884
+    }
+   },
+   "binding_term": "self",
+   "coupled": true,
+   "family": "C",
+   "feasible": false,
+   "joins": [
+    [
+     "J1_housing",
+     "J1_shaft"
+    ],
+    [
+     "J1_housing",
+     "L0_member_J1_housing"
+    ],
+    [
+     "J1_housing",
+     "MF_hub"
+    ],
+    [
+     "J1_shaft",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J1_shaft",
+     "MF_drum"
+    ],
+    [
+     "J1_shaft",
+     "MF_hub"
+    ],
+    [
+     "J2_housing",
+     "J2_shaft"
+    ],
+    [
+     "J2_housing",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J2_housing",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "J2_shaft",
+     "MA_drum"
+    ],
+    [
+     "J2_shaft",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "MF_idler"
+    ],
+    [
+     "J3_housing",
+     "J3_shaft"
+    ],
+    [
+     "J3_housing",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J3_housing",
+     "MR_hub"
+    ],
+    [
+     "J3_shaft",
+     "L3_member_J3_shaft"
+    ],
+    [
+     "J3_shaft",
+     "MR_drum"
+    ],
+    [
+     "J3_shaft",
+     "MR_hub"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "MA_actuator"
+    ],
+    [
+     "L2_member_MF_actuator",
+     "MF_actuator"
+    ],
+    [
+     "L3_member_J3_shaft",
+     "L3_member_MR_actuator"
+    ],
+    [
+     "L3_member_MR_actuator",
+     "MR_actuator"
+    ],
+    [
+     "MA_actuator",
+     "MA_capstan"
+    ],
+    [
+     "MA_capstan",
+     "MA_span0"
+    ],
+    [
+     "MA_capstan",
+     "MA_span1"
+    ],
+    [
+     "MA_drum",
+     "MA_hub"
+    ],
+    [
+     "MA_drum",
+     "MA_span0"
+    ],
+    [
+     "MA_drum",
+     "MA_span1"
+    ],
+    [
+     "MF_actuator",
+     "MF_capstan"
+    ],
+    [
+     "MF_capstan",
+     "MF_span0"
+    ],
+    [
+     "MF_capstan",
+     "MF_span1"
+    ],
+    [
+     "MF_drum",
+     "MF_hub"
+    ],
+    [
+     "MF_drum",
+     "MF_idler"
+    ],
+    [
+     "MF_idler",
+     "MF_span0"
+    ],
+    [
+     "MF_idler",
+     "MF_span1"
+    ],
+    [
+     "MR_actuator",
+     "MR_capstan"
+    ],
+    [
+     "MR_capstan",
+     "MR_span0"
+    ],
+    [
+     "MR_capstan",
+     "MR_span1"
+    ],
+    [
+     "MR_drum",
+     "MR_hub"
+    ],
+    [
+     "MR_drum",
+     "MR_span0"
+    ],
+    [
+     "MR_drum",
+     "MR_span1"
+    ]
+   ],
+   "params": {
+    "MA_R_mm": 40.423609,
+    "MA_phi_deg": 184.905955,
+    "MA_rc_mm": 19.144308,
+    "MA_rho_mm": 143.312922,
+    "MA_s_mm": -30.102791,
+    "MA_side": 1,
+    "MA_variant": 0,
+    "MF_R_mm": 45.875837,
+    "MF_phi_deg": 220.349063,
+    "MF_rc_mm": 37.750752,
+    "MF_rho_mm": 97.236185,
+    "MF_ri_mm": 21.55215,
+    "MF_routing": 1,
+    "MF_side": 0,
+    "MF_sig1": 1,
+    "MF_sig2": 1,
+    "MF_variant": 1,
+    "MR_R_mm": 46.023357,
+    "MR_phi_deg": 214.953445,
+    "MR_rc_mm": 23.999472,
+    "MR_rho_mm": 80.301504,
+    "MR_s_mm": -63.62986,
+    "MR_side": 0,
+    "MR_variant": 1,
+    "j0_bearing": 25,
+    "j0_s_mm": -59.515339,
+    "j0_wall_mm": 4.490566,
+    "j1_bearing": 23,
+    "j1_s_mm": -40.826788,
+    "j1_wall_mm": 3.919359,
+    "j2_bearing": 4,
+    "j2_s_mm": -78.601115,
+    "j2_wall_mm": 4.658887,
+    "member_r_mm": 6.813667,
+    "member_wall_mm": 4.534161
+   },
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -32.92,
+      -97.68
+     ],
+     "level": 0,
+     "name": "J1_housing",
+     "note": "2 x NU204ET (cylindrical_roller), C 65.0 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 55.981132,
+      "length": 32.490566,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.490566
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      15.89,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J2_housing",
+     "note": "2 x 7204B (angular_contact), C 29.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 54.838718,
+      "length": 31.919359,
+      "type": "cylinder"
+     },
+     "wall_mm": 3.919359
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -176.28
+     ],
+     "level": 2,
+     "name": "J3_housing",
+     "note": "2 x 6003 (deep_groove), C 15.1 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 44.317774,
+      "length": 24.658887,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.658887
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      102.59,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "MF_idler",
+     "note": "",
+     "role": "idler",
+     "shape": {
+      "length": 9.2,
+      "radius": 23.05215,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -113.98,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 5.448,
+      "radius": 47.375837,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -73.45,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 28.981132000000002,
+      "length": 81.067489,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.490566
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      102.59,
+      -18.33,
+      -34.73
+     ],
+     "level": 2,
+     "name": "MF_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.790033916754823,
+      "radius": 39.250752,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      68.95,
+      -18.33,
+      -34.73
+     ],
+     "level": 2,
+     "name": "MF_actuator",
+     "note": "AKH70-16",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 60.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.6436,
+      -0.7654
+     ],
+     "centre_mm": [
+      102.59,
+      -78.07,
+      -47.12
+     ],
+     "level": 2,
+     "name": "MF_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 95.8774267833666,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.8593,
+      -0.5114
+     ],
+     "centre_mm": [
+      102.59,
+      -40.21,
+      -91.69
+     ],
+     "level": 2,
+     "name": "MF_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 95.87742678336659,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      26.62,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.461,
+      "radius": 41.923609,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      21.25,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 27.838718,
+      "length": 10.723997,
+      "type": "cylinder"
+     },
+     "wall_mm": 3.919359
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      26.62,
+      50.36,
+      -85.43
+     ],
+     "level": 2,
+     "name": "MA_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.297857701333473,
+      "radius": 20.644308,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      70.51,
+      50.36,
+      -85.43
+     ],
+     "level": 2,
+     "name": "MA_actuator",
+     "note": "AKH70-48",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 81.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.998,
+      0.0634
+     ],
+     "centre_mm": [
+      26.62,
+      -19.15,
+      -61.83
+     ],
+     "level": 2,
+     "name": "MA_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 141.7243273440713,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9726,
+      -0.2325
+     ],
+     "centre_mm": [
+      26.62,
+      -14.11,
+      -120.52
+     ],
+     "level": 2,
+     "name": "MA_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 141.72432734407133,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -161.31
+     ],
+     "level": 2,
+     "name": "MR_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.686000000000001,
+      "radius": 47.523357,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -168.8
+     ],
+     "level": 2,
+     "name": "MR_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 26.317774,
+      "length": 14.971254999999992,
+      "type": "cylinder"
+     },
+     "wall_mm": 4.658887
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      102.72,
+      -158.25,
+      -161.31
+     ],
+     "level": 3,
+     "name": "MR_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.449533154354396,
+      "radius": 25.499472,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      102.72,
+      -158.25,
+      -183.79
+     ],
+     "level": 3,
+     "name": "MR_actuator",
+     "note": "AK80-9",
+     "role": "actuator",
+     "shape": {
+      "diameter": 98.0,
+      "length": 38.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.3261,
+      0.9453,
+      0.0
+     ],
+     "centre_mm": [
+      112.82,
+      -113.92,
+      -161.31
+     ],
+     "level": 3,
+     "name": "MR_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 77.2222767999545,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      -0.7757,
+      0.6311,
+      -0.0
+     ],
+     "centre_mm": [
+      57.63,
+      -152.5,
+      -161.31
+     ],
+     "level": 3,
+     "name": "MR_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 77.2222767999545,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -62.28,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J1_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 20,
+      "length": 108.850439,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      49.16,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "J2_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 20,
+      "length": 116.0759715,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -178.2
+     ],
+     "level": 3,
+     "name": "J3_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 17,
+      "length": 38.4573655,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.7649,
+      0.3955,
+      -0.5085
+     ],
+     "centre_mm": [
+      20.86,
+      -51.46,
+      -73.84
+     ],
+     "level": 0,
+     "name": "L0_member_J1_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 93.7681964819808,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    },
+    {
+     "axis": [
+      -0.4347,
+      -0.9006,
+      -0.0
+     ],
+     "centre_mm": [
+      36.31,
+      -50.14,
+      -97.68
+     ],
+     "level": 1,
+     "name": "L1_member_J2_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 93.91292231771122,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    },
+    {
+     "axis": [
+      0.6408,
+      0.0,
+      -0.7677
+     ],
+     "centre_mm": [
+      23.92,
+      -92.43,
+      -136.98
+     ],
+     "level": 2,
+     "name": "L2_member_J3_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 102.37926023204757,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    },
+    {
+     "axis": [
+      0.6249,
+      0.595,
+      0.5055
+     ],
+     "centre_mm": [
+      30.03,
+      -55.38,
+      -66.2
+     ],
+     "level": 2,
+     "name": "L2_member_MF_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 124.54932018367,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    },
+    {
+     "axis": [
+      0.4846,
+      0.8715,
+      0.0748
+     ],
+     "centre_mm": [
+      30.82,
+      -21.04,
+      -91.55
+     ],
+     "level": 2,
+     "name": "L2_member_MA_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 163.83638690888947,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    },
+    {
+     "axis": [
+      -0.1473,
+      0.0982,
+      0.9842
+     ],
+     "centre_mm": [
+      64.22,
+      -97.43,
+      -247.55
+     ],
+     "level": 3,
+     "name": "L3_member_J3_shaft",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 101.86373407938105,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    },
+    {
+     "axis": [
+      0.2375,
+      -0.4275,
+      0.8723
+     ],
+     "centre_mm": [
+      87.22,
+      -130.34,
+      -240.73
+     ],
+     "level": 3,
+     "name": "L3_member_MR_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 130.57177769704535,
+      "radius": 6.813667,
+      "type": "capsule"
+     },
+     "wall_mm": 4.534161
+    }
+   ],
+   "rank": 4,
+   "registration_sensitive": true,
+   "relaxations": {
+    "smallest": null
+   },
+   "reported": {
+    "actuator_mass_kg": 2.7649999999999997,
+    "actuators": [
+     {
+      "catalog": "AKH70-16",
+      "coupled_to": 1,
+      "joint": 0,
+      "mode": "cable",
+      "name": "MF",
+      "peak_nm": 78.0,
+      "ratio": 1.2152297522444055
+     },
+     {
+      "catalog": "AKH70-48",
+      "coupled_to": null,
+      "joint": 1,
+      "mode": "cable",
+      "name": "MA",
+      "peak_nm": 222.0,
+      "ratio": 2.111521032779038
+     },
+     {
+      "catalog": "AK80-9",
+      "coupled_to": null,
+      "joint": 2,
+      "mode": "cable",
+      "name": "MR",
+      "peak_nm": 22.0,
+      "ratio": 1.917682064005408
+     }
+    ],
+    "bearings": {
+     "J1": {
+      "C0_kN": 24.7,
+      "C_kN": 32.5,
+      "id": "NU204ET",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J2": {
+      "C0_kN": 7.7,
+      "C_kN": 14.7,
+      "id": "7204B",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J3": {
+      "C0_kN": 3.35,
+      "C_kN": 7.55,
+      "id": "6003",
+      "rows": 2,
+      "unsourced": false
+     }
+    },
+    "mass_kg": 4.155870349633364,
+    "torque_capacity_nm": {
+     "hip_aa_right": 468.75766926589466,
+     "hip_fe_right": 94.7879206719117,
+     "hip_ier_right": 42.189005406846896
+    }
+   },
+   "restart": "restart0",
+   "rom_relaxation": {
+    "feasible": false,
+    "why": "a violated term does not depend on the sweep"
+   },
+   "score": 646.4932548643782,
+   "search_score": 646.49327,
+   "sigma_floor": 0.7923212546348983,
+   "skin_binding": {
+    "above_hip_plane_mm": -13.054028467834087,
+    "frame": "thigh",
+    "margin_mm": -52.36906251924884,
+    "overrun_mm": 0.0,
+    "part": "MA_actuator",
+    "point_mm": [
+     54.54613785066673,
+     179.9953129246779,
+     -13.054028467834087
+    ],
+    "registration_sensitive": true,
+    "violation": 57.36906251924884
+   },
+   "skin_margin_mm": -52.36906251924884,
+   "terms": {
+    "conditioning": 0.0,
+    "left_hip": 0.0,
+    "reserved": 0.0,
+    "rom": 0.0,
+    "self": 493.3084,
+    "skin": 153.1849,
+    "transmission": 0.0,
+    "wall": 0.0
+   },
+   "wall_slack_mm": null,
+   "x": [
+    25.0,
+    -59.515339,
+    4.490566,
+    23.0,
+    -40.826788,
+    3.919359,
+    4.0,
+    -78.601115,
+    4.658887,
+    6.813667,
+    4.534161,
+    1.0,
+    97.236185,
+    220.349063,
+    0.0,
+    37.750752,
+    45.875837,
+    21.55215,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    143.312922,
+    184.905955,
+    1.0,
+    19.144308,
+    40.423609,
+    -30.102791,
+    1.0,
+    80.301504,
+    214.953445,
+    0.0,
+    23.999472,
+    46.023357,
+    -63.62986
+   ]
+  },
+  {
+   "binding": {
+    "self": {
+     "bounded": false,
+     "clearance_mm": 2.0,
+     "distance_mm": -14.677919069789201,
+     "levels": [
+      1,
+      0
+     ],
+     "pair": [
+      "J1_shaft",
+      "L0_member_J1_housing"
+     ],
+     "point_mm": [
+      56.947631419136016,
+      -57.28646568651013,
+      -97.45573892741488
+     ],
+     "sweep_index": 34,
+     "violation": 16.6779190697892
+    },
+    "skin": {
+     "above_hip_plane_mm": -142.35414322143401,
+     "frame": "thigh",
+     "margin_mm": -63.75937571740154,
+     "overrun_mm": 0.0,
+     "part": "MF_actuator",
+     "point_mm": [
+      -33.58086350803491,
+      115.94656022471665,
+      -142.35414322143401
+     ],
+     "registration_sensitive": false,
+     "violation": 68.75937571740154
+    },
+    "transmission": {
+     "limit": "MR span geometry",
+     "minimum": 83.54621399999999,
+     "scale_mm": 1.0,
+     "source": "[design] the capstan and the first pulley must not overlap: centre distance above the sum of radii",
+     "value": 60.134137,
+     "violation": 23.41207699999999
+    },
+    "wall": {
+     "limit": "J1_housing wall",
+     "minimum": 3.0,
+     "scale_mm": 1.0,
+     "source": "brief: minimum wall 3.0 mm [design, provisional]",
+     "value": 2.989483,
+     "violation": 0.01051700000000011
+    }
+   },
+   "binding_term": "self",
+   "coupled": true,
+   "family": "C",
+   "feasible": false,
+   "joins": [
+    [
+     "J1_housing",
+     "J1_shaft"
+    ],
+    [
+     "J1_housing",
+     "L0_member_J1_housing"
+    ],
+    [
+     "J1_housing",
+     "MF_hub"
+    ],
+    [
+     "J1_shaft",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J1_shaft",
+     "MF_drum"
+    ],
+    [
+     "J1_shaft",
+     "MF_hub"
+    ],
+    [
+     "J2_housing",
+     "J2_shaft"
+    ],
+    [
+     "J2_housing",
+     "L1_member_J2_housing"
+    ],
+    [
+     "J2_housing",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "J2_shaft",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "J2_shaft",
+     "MA_drum"
+    ],
+    [
+     "J2_shaft",
+     "MA_hub"
+    ],
+    [
+     "J2_shaft",
+     "MF_idler"
+    ],
+    [
+     "J3_housing",
+     "J3_shaft"
+    ],
+    [
+     "J3_housing",
+     "L2_member_J3_housing"
+    ],
+    [
+     "J3_housing",
+     "MR_hub"
+    ],
+    [
+     "J3_shaft",
+     "L3_member_J3_shaft"
+    ],
+    [
+     "J3_shaft",
+     "MR_drum"
+    ],
+    [
+     "J3_shaft",
+     "MR_hub"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MA_actuator"
+    ],
+    [
+     "L2_member_J3_housing",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "L2_member_MF_actuator"
+    ],
+    [
+     "L2_member_MA_actuator",
+     "MA_actuator"
+    ],
+    [
+     "L2_member_MF_actuator",
+     "MF_actuator"
+    ],
+    [
+     "L3_member_J3_shaft",
+     "L3_member_MR_actuator"
+    ],
+    [
+     "L3_member_MR_actuator",
+     "MR_actuator"
+    ],
+    [
+     "MA_actuator",
+     "MA_capstan"
+    ],
+    [
+     "MA_capstan",
+     "MA_span0"
+    ],
+    [
+     "MA_capstan",
+     "MA_span1"
+    ],
+    [
+     "MA_drum",
+     "MA_hub"
+    ],
+    [
+     "MA_drum",
+     "MA_span0"
+    ],
+    [
+     "MA_drum",
+     "MA_span1"
+    ],
+    [
+     "MF_actuator",
+     "MF_capstan"
+    ],
+    [
+     "MF_capstan",
+     "MF_span0"
+    ],
+    [
+     "MF_capstan",
+     "MF_span1"
+    ],
+    [
+     "MF_drum",
+     "MF_hub"
+    ],
+    [
+     "MF_drum",
+     "MF_idler"
+    ],
+    [
+     "MF_idler",
+     "MF_span0"
+    ],
+    [
+     "MF_idler",
+     "MF_span1"
+    ],
+    [
+     "MR_actuator",
+     "MR_capstan"
+    ],
+    [
+     "MR_capstan",
+     "MR_span0"
+    ],
+    [
+     "MR_capstan",
+     "MR_span1"
+    ],
+    [
+     "MR_drum",
+     "MR_hub"
+    ],
+    [
+     "MR_drum",
+     "MR_span0"
+    ],
+    [
+     "MR_drum",
+     "MR_span1"
+    ]
+   ],
+   "params": {
+    "MA_R_mm": 46.801345,
+    "MA_phi_deg": 199.416768,
+    "MA_rc_mm": 29.868179,
+    "MA_rho_mm": 158.720369,
+    "MA_s_mm": 32.628039,
+    "MA_side": 0,
+    "MA_variant": 1,
+    "MF_R_mm": 30.316816,
+    "MF_phi_deg": 117.829781,
+    "MF_rc_mm": 30.199988,
+    "MF_rho_mm": 153.123437,
+    "MF_ri_mm": 33.642274,
+    "MF_routing": 0,
+    "MF_side": 0,
+    "MF_sig1": 1,
+    "MF_sig2": 1,
+    "MF_variant": 1,
+    "MR_R_mm": 41.637057,
+    "MR_phi_deg": 174.727305,
+    "MR_rc_mm": 38.909157,
+    "MR_rho_mm": 60.134137,
+    "MR_s_mm": -47.977823,
+    "MR_side": 0,
+    "MR_variant": 1,
+    "j0_bearing": 7,
+    "j0_s_mm": -43.648149,
+    "j0_wall_mm": 2.989483,
+    "j1_bearing": 19,
+    "j1_s_mm": 63.649039,
+    "j1_wall_mm": 5.358191,
+    "j2_bearing": 0,
+    "j2_s_mm": -80.647424,
+    "j2_wall_mm": 5.109573,
+    "member_r_mm": 8.278625,
+    "member_wall_mm": 5.498622
+   },
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -48.78,
+      -97.68
+     ],
+     "level": 0,
+     "name": "J1_housing",
+     "note": "2 x 6006 (deep_groove), C 29.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 60.978966,
+      "length": 28.989483,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.989483
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      120.37,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J2_housing",
+     "note": "2 x 61904 (thin_section), C 14.1 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 47.716381999999996,
+      "length": 23.358190999999998,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.358191
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -178.33
+     ],
+     "level": 2,
+     "name": "J3_housing",
+     "note": "2 x 608 (deep_groove), C 7.4 kN",
+     "role": "housing",
+     "shape": {
+      "diameter": 32.219146,
+      "length": 19.109573,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.109573
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      87.04,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "MF_idler",
+     "note": "",
+     "role": "idler",
+     "shape": {
+      "length": 9.2,
+      "radius": 35.142274,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -126.07,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 5.448,
+      "radius": 31.816816,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -87.43,
+      -97.68
+     ],
+     "level": 0,
+     "name": "MF_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 35.978966,
+      "length": 77.290423,
+      "type": "cylinder"
+     },
+     "wall_mm": 2.989483
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      87.04,
+      -20.95,
+      -233.1
+     ],
+     "level": 2,
+     "name": "MF_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.795359016069807,
+      "radius": 31.699988,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      53.39,
+      -20.95,
+      -233.1
+     ],
+     "level": 2,
+     "name": "MF_actuator",
+     "note": "AKH70-16",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 60.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.4468,
+      0.8946
+     ],
+     "centre_mm": [
+      87.04,
+      -28.13,
+      -151.12
+     ],
+     "level": 2,
+     "name": "MF_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 153.08474001606814,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.4866,
+      0.8736
+     ],
+     "centre_mm": [
+      87.04,
+      -84.58,
+      -180.92
+     ],
+     "level": 2,
+     "name": "MF_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 153.08474001606814,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      89.35,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.461,
+      "radius": 48.301345,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      104.86,
+      -92.43,
+      -97.68
+     ],
+     "level": 1,
+     "name": "MA_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 30.716382,
+      "length": 31.021,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.358191
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      89.35,
+      57.26,
+      -44.92
+     ],
+     "level": 2,
+     "name": "MA_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.117870357027792,
+      "radius": 31.368179,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.04,
+      57.26,
+      -44.92
+     ],
+     "level": 2,
+     "name": "MA_actuator",
+     "note": "AKH70-16",
+     "role": "actuator",
+     "shape": {
+      "diameter": 90.0,
+      "length": 60.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9732,
+      -0.2299
+     ],
+     "centre_mm": [
+      89.35,
+      -26.4,
+      -33.99
+     ],
+     "level": 2,
+     "name": "MA_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 157.8145222237567,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -0.9023,
+      -0.4312
+     ],
+     "centre_mm": [
+      89.35,
+      -1.06,
+      -105.89
+     ],
+     "level": 2,
+     "name": "MA_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 157.81452222375674,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -145.66
+     ],
+     "level": 2,
+     "name": "MR_drum",
+     "note": "",
+     "role": "drum",
+     "shape": {
+      "length": 4.686000000000001,
+      "radius": 43.137057,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -162.0
+     ],
+     "level": 2,
+     "name": "MR_hub",
+     "note": "",
+     "role": "housing",
+     "shape": {
+      "diameter": 18.219146000000002,
+      "length": 32.669601,
+      "type": "cylinder"
+     },
+     "wall_mm": 5.109573
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      51.19,
+      -152.31,
+      -145.66
+     ],
+     "level": 3,
+     "name": "MR_capstan",
+     "note": "",
+     "role": "capstan",
+     "shape": {
+      "length": 6.074058490935694,
+      "radius": 40.409157,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      51.19,
+      -152.31,
+      -167.95
+     ],
+     "level": 3,
+     "name": "MR_actuator",
+     "note": "AK80-9",
+     "role": "actuator",
+     "shape": {
+      "diameter": 98.0,
+      "length": 38.5,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.137,
+      0.9906,
+      -0.0
+     ],
+     "centre_mm": [
+      93.85,
+      -127.89,
+      -145.66
+     ],
+     "level": 3,
+     "name": "MR_span0",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 60.07223147449049,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0466,
+      0.9989,
+      0.0
+     ],
+     "centre_mm": [
+      13.73,
+      -120.49,
+      -145.66
+     ],
+     "level": 3,
+     "name": "MR_span1",
+     "note": "",
+     "role": "cable",
+     "shape": {
+      "length": 60.07223147449049,
+      "radius": 0.75,
+      "type": "capsule"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centre_mm": [
+      56.72,
+      -76.4,
+      -97.68
+     ],
+     "level": 1,
+     "name": "J1_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 30,
+      "length": 104.7877895,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "centre_mm": [
+      112.38,
+      -92.43,
+      -97.68
+     ],
+     "level": 2,
+     "name": "J2_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 20,
+      "length": 59.88994350000001,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre_mm": [
+      56.72,
+      -92.43,
+      -170.74
+     ],
+     "level": 3,
+     "name": "J3_shaft",
+     "note": "",
+     "role": "shaft",
+     "shape": {
+      "diameter": 8,
+      "length": 54.8460125,
+      "type": "cylinder"
+     },
+     "wall_mm": null
+    },
+    {
+     "axis": [
+      0.8086,
+      0.2392,
+      -0.5376
+     ],
+     "centre_mm": [
+      20.86,
+      -59.39,
+      -73.84
+     ],
+     "level": 0,
+     "name": "L0_member_J1_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 88.69827229673265,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    },
+    {
+     "axis": [
+      0.6811,
+      -0.7322,
+      0.0
+     ],
+     "centre_mm": [
+      88.54,
+      -58.22,
+      -97.68
+     ],
+     "level": 1,
+     "name": "L1_member_J2_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 93.44893765549324,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    },
+    {
+     "axis": [
+      -0.7279,
+      0.0,
+      -0.6857
+     ],
+     "centre_mm": [
+      99.52,
+      -92.43,
+      -138.01
+     ],
+     "level": 2,
+     "name": "L2_member_J3_housing",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 117.6117522611011,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    },
+    {
+     "axis": [
+      -0.5023,
+      0.4037,
+      -0.7647
+     ],
+     "centre_mm": [
+      97.86,
+      -56.69,
+      -165.39
+     ],
+     "level": 2,
+     "name": "L2_member_MF_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 177.07819669573186,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    },
+    {
+     "axis": [
+      -0.4776,
+      0.8286,
+      0.2921
+     ],
+     "centre_mm": [
+      99.18,
+      -17.58,
+      -71.3
+     ],
+     "level": 2,
+     "name": "L2_member_MA_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 180.65911285620203,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    },
+    {
+     "axis": [
+      -0.1483,
+      0.0989,
+      0.984
+     ],
+     "centre_mm": [
+      64.22,
+      -97.43,
+      -247.92
+     ],
+     "level": 3,
+     "name": "L3_member_J3_shaft",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 101.13883577923005,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    },
+    {
+     "axis": [
+      -0.1461,
+      -0.355,
+      0.9234
+     ],
+     "centre_mm": [
+      61.46,
+      -127.37,
+      -232.81
+     ],
+     "level": 3,
+     "name": "L3_member_MR_actuator",
+     "note": "",
+     "role": "member",
+     "shape": {
+      "length": 140.50093229135254,
+      "radius": 8.278625,
+      "type": "capsule"
+     },
+     "wall_mm": 5.498622
+    }
+   ],
+   "rank": 5,
+   "registration_sensitive": false,
+   "relaxations": {
+    "smallest": null
+   },
+   "reported": {
+    "actuator_mass_kg": 2.248,
+    "actuators": [
+     {
+      "catalog": "AKH70-16",
+      "coupled_to": 1,
+      "joint": 0,
+      "mode": "cable",
+      "name": "MF",
+      "peak_nm": 78.0,
+      "ratio": 1.0038684783583358
+     },
+     {
+      "catalog": "AKH70-16",
+      "coupled_to": null,
+      "joint": 1,
+      "mode": "cable",
+      "name": "MA",
+      "peak_nm": 78.0,
+      "ratio": 1.5669299758783417
+     },
+     {
+      "catalog": "AK80-9",
+      "coupled_to": null,
+      "joint": 2,
+      "mode": "cable",
+      "name": "MR",
+      "peak_nm": 22.0,
+      "ratio": 1.070109460351454
+     }
+    ],
+    "bearings": {
+     "J1": {
+      "C0_kN": 8.3,
+      "C_kN": 14.7,
+      "id": "6006",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J2": {
+      "C0_kN": 3.7,
+      "C_kN": 7.05,
+      "id": "61904",
+      "rows": 2,
+      "unsourced": false
+     },
+     "J3": {
+      "C0_kN": 1.4,
+      "C_kN": 3.7,
+      "id": "608",
+      "rows": 2,
+      "unsourced": false
+     }
+    },
+    "mass_kg": 3.6130455516864823,
+    "torque_capacity_nm": {
+     "hip_aa_right": 122.22053811428029,
+     "hip_fe_right": 78.30174130934648,
+     "hip_ier_right": 23.54240812702214
+    }
+   },
+   "restart": "restart1",
+   "rom_relaxation": {
+    "feasible": false,
+    "why": "a violated term does not depend on the sweep"
+   },
+   "score": 650.9765810619245,
+   "search_score": 650.976586,
+   "sigma_floor": 0.588768942144793,
+   "skin_binding": {
+    "above_hip_plane_mm": -142.35414322143401,
+    "frame": "thigh",
+    "margin_mm": -63.75937571740154,
+    "overrun_mm": 0.0,
+    "part": "MF_actuator",
+    "point_mm": [
+     -33.58086350803491,
+     115.94656022471665,
+     -142.35414322143401
+    ],
+    "registration_sensitive": false,
+    "violation": 68.75937571740154
+   },
+   "skin_margin_mm": -63.75937571740154,
+   "terms": {
+    "conditioning": 0.0,
+    "left_hip": 0.0,
+    "reserved": 0.0,
+    "rom": 0.0,
+    "self": 374.4655,
+    "skin": 253.078,
+    "transmission": 23.4121,
+    "wall": 0.021
+   },
+   "wall_slack_mm": null,
+   "x": [
+    7.0,
+    -43.648149,
+    2.989483,
+    19.0,
+    63.649039,
+    5.358191,
+    0.0,
+    -80.647424,
+    5.109573,
+    8.278625,
+    5.498622,
+    1.0,
+    153.123437,
+    117.829781,
+    0.0,
+    30.199988,
+    30.316816,
+    33.642274,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    158.720369,
+    199.416768,
+    0.0,
+    29.868179,
+    46.801345,
+    32.628039,
+    1.0,
+    60.134137,
+    174.727305,
+    0.0,
+    38.909157,
+    41.637057,
+    -47.977823
+   ]
+  }
+ ]
+}

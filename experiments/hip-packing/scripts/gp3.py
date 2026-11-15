@@ -113,7 +113,7 @@ def jobs_for(fam, rank, x, ctx, root, cache):
                 e.update({"status": "designed", "owner": "pelvis", "pose": dict(zip(("tx", "ty", "tz", "rx", "ry", "rz"), pose6(M @ K.R @ M, M @ K.t)))})
             elif kind == "foreign_cli":
                 pf = d / f"{K.name}.csv"
-                out.append((("foreign", S.name, K.name), ["envelope", "foreign", "--owner", "pelvis", "--host", "thigh_R", "--placement", ",".join(f"{v:.6f}" for v in pose6(K.R, K.t)),
+                out.append((("foreign", S.name, K.name), ["envelope", "foreign", "--owner", "pelvis", "--host", "thigh_R", "--placement=" + ",".join(f"{v:.6f}" for v in pose6(K.R, K.t)),
                                                          "--out", str(pf)], "foreign", {}))
                 e.update({"status": "foreign", "owner": "pelvis", "poses_file": pf.name})
             else:

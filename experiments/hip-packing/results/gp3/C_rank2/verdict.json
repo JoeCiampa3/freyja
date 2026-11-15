@@ -1,0 +1,3979 @@
+{
+ "analytic_violations": {
+  "transmission": 40.2615,
+  "wall": 1.5685
+ },
+ "cli_calls": 92,
+ "disagreements": [],
+ "family": "C",
+ "feasible": false,
+ "max_abs_diff_mm": 0.817,
+ "oracle_geometric_feasible": false,
+ "pairs": [
+  {
+   "component": "J2_housing",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 11.67,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 11.667
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": -5.46,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -5.462
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 2.16,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 2.161
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": -7.68,
+   "shape": "J1_housing",
+   "status": "designed",
+   "surrogate_margin_mm": -7.679
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 114.08,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 114.083
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 101.29,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 101.293
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 20.24,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 20.236
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 45.04,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.04
+  },
+  {
+   "component": "MA_drum",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 40.13,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 40.129
+  },
+  {
+   "component": "MA_hub",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 24.17,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 24.167
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 69.96,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 69.962
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 40.3,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 40.303
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 66.45,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 66.454
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 44.26,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 44.259
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 23.48,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 23.485
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 2.51,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 2.505
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 26.38,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.383
+  },
+  {
+   "component": "L1_member_J2_housing",
+   "diff_mm": 0.169,
+   "oracle_margin_mm": -12.02,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -11.851
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 8.26,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 8.259
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 34.77,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.775
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 34.77,
+   "shape": "J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.775
+  },
+  {
+   "component": "J1_housing_mirror",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 269.63,
+   "shape": "J1_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 269.627
+  },
+  {
+   "component": "MF_drum_mirror",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 269.86,
+   "shape": "J1_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 269.858
+  },
+  {
+   "component": "MF_hub_mirror",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 272.58,
+   "shape": "J1_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 272.582
+  },
+  {
+   "component": "L0_member_J1_housing_mirror",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 205.45,
+   "shape": "J1_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 205.448
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": -0.42,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -0.424
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 8.46,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 8.464
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 67.76,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 67.756
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 57.18,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 57.185
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 19.68,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 19.683
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 19.68,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 19.683
+  },
+  {
+   "component": "MA_drum",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 46.28,
+   "shape": "J2_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 46.278
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 46.45,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 46.446
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 0.65,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 0.65
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 48.48,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 48.481
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 48.48,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 48.481
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 55.55,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 55.545
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 10.03,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 10.031
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 55.52,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 55.52
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 61.14,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 61.142
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 73.78,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 73.776
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 76.5,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 76.504
+  },
+  {
+   "component": "J1_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 11.67,
+   "shape": "J2_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 11.667
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": -0.42,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -0.424
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.385,
+   "oracle_margin_mm": -13.88,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -13.495
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": -8.4,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.404
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": -0.73,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -0.727
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 22.49,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 22.486
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 85.07,
+   "shape": "J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 85.068
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 10.31,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 10.308
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 102.54,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 102.545
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 88.84,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 88.841
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 74.58,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 74.579
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.017,
+   "oracle_margin_mm": 21.66,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 21.677
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 54.51,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 54.51
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 4.41,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 4.414
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 80.3,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 80.307
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 49.6,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 49.607
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 33.06,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 33.059
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 34.04,
+   "shape": "J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.043
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 38.66,
+   "shape": "J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 38.656
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 59.34,
+   "shape": "J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 59.339
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 59.34,
+   "shape": "J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 59.339
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 14.29,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 14.291
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 24.34,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 24.339
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 18.72,
+   "shape": "J3_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 18.723
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": -0.0,
+   "shape": "J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 0.0
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 67.14,
+   "shape": "J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 67.137
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 48.66,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 48.664
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 39.06,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 39.063
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 25.87,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 25.873
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.016,
+   "oracle_margin_mm": -17.47,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": -17.454
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 28.09,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 28.095
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 28.09,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 28.095
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 37.42,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 37.423
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 18.31,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": 18.308
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 36.51,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 36.513
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 43.02,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 43.02
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 47.57,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 47.569
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 54.74,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 54.743
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 23.22,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 23.219
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": -6.88,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": -6.882
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": -6.88,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": -6.882
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": -6.88,
+   "shape": "MF_idler",
+   "status": "designed",
+   "surrogate_margin_mm": -6.882
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 25.16,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 25.159
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 60.49,
+   "shape": "MF_idler",
+   "status": "foreign",
+   "surrogate_margin_mm": 60.498
+  },
+  {
+   "component": "J2_housing",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 11.9,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 11.898
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": 0.376,
+   "oracle_margin_mm": -5.28,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -4.904
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 108.76,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 108.764
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 96.33,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 96.334
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 11.75,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 11.755
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 39.3,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 39.299
+  },
+  {
+   "component": "MA_drum",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 29.94,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 29.944
+  },
+  {
+   "component": "MA_hub",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 24.4,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 24.398
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 62.33,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 62.326
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 35.93,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 35.927
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 58.97,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 58.972
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 34.29,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.294
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 25.02,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 25.021
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": -3.98,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -3.983
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 26.61,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.614
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": 0.702,
+   "oracle_margin_mm": -8.63,
+   "shape": "MF_drum",
+   "status": "designed",
+   "surrogate_margin_mm": -7.928
+  },
+  {
+   "component": "L1_member_J2_housing",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": -8.55,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.549
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 7.83,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 7.83
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 34.94,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.943
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 34.94,
+   "shape": "MF_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.943
+  },
+  {
+   "component": "MF_drum_mirror",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 270.09,
+   "shape": "MF_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 270.089
+  },
+  {
+   "component": "MF_hub_mirror",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 272.81,
+   "shape": "MF_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 272.813
+  },
+  {
+   "component": "L0_member_J1_housing_mirror",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 203.07,
+   "shape": "MF_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 203.072
+  },
+  {
+   "component": "J2_housing",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 14.62,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 14.622
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 0.65,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 0.649
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 8.16,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 8.161
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 119.94,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 119.936
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 107.01,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 107.014
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 26.92,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.923
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 51.25,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 51.251
+  },
+  {
+   "component": "MA_drum",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 46.42,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 46.42
+  },
+  {
+   "component": "MA_hub",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 27.12,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 27.122
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 76.51,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 76.506
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 45.91,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.913
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 72.99,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 72.992
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 50.74,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 50.741
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 34.56,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.56
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 8.65,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 8.649
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 29.34,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 29.338
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": -8.67,
+   "shape": "MF_hub",
+   "status": "designed",
+   "surrogate_margin_mm": -8.673
+  },
+  {
+   "component": "L1_member_J2_housing",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": -8.4,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.398
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 13.32,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 13.323
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 38.41,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 38.414
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 38.41,
+   "shape": "MF_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 38.414
+  },
+  {
+   "component": "MF_hub_mirror",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 275.54,
+   "shape": "MF_hub",
+   "status": "designed",
+   "surrogate_margin_mm": 275.537
+  },
+  {
+   "component": "L0_member_J1_housing_mirror",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 210.0,
+   "shape": "MF_hub",
+   "status": "designed",
+   "surrogate_margin_mm": 210.002
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 40.18,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 40.179
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 21.93,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 21.929
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 42.62,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 42.62
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.01,
+   "oracle_margin_mm": 107.63,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 107.64
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 119.23,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 119.235
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 115.42,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 115.424
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 139.5,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 139.499
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 137.54,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 137.536
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 126.85,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 126.85
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 186.74,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 186.737
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 81.5,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 81.503
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 112.66,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 112.66
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 89.87,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 89.874
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 20.92,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 20.924
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": -0.006,
+   "oracle_margin_mm": 60.43,
+   "shape": "MF_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 60.424
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 129.7,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 129.701
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 174.32,
+   "shape": "MF_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 174.321
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 0.71,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 0.711
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 0.71,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 0.711
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 39.63,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 39.629
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 12.33,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 12.331
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 42.24,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 42.236
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 100.87,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 100.877
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 108.04,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 108.037
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 101.8,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 101.807
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 130.99,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 130.988
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.006,
+   "oracle_margin_mm": 128.85,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 128.856
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 117.91,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 117.908
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.011,
+   "oracle_margin_mm": 161.96,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 161.971
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 71.9,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 71.901
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 98.7,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 98.7
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 80.23,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 80.233
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 50.66,
+   "shape": "MF_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 50.664
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 116.27,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 116.265
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 165.94,
+   "shape": "MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 165.94
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 64.01,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 64.011
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 68.48,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 68.487
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 53.96,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 53.957
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 37.29,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 37.287
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 82.58,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 82.577
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 127.76,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 127.758
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.014,
+   "oracle_margin_mm": 86.92,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 86.934
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 126.85,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 126.846
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 133.35,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 133.353
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 132.49,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 132.49
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 135.2,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 135.2
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 28.59,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 28.588
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 78.97,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 78.968
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 37.36,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 37.36
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.04,
+   "oracle_margin_mm": 36.59,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 36.63
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 37.36,
+   "shape": "MF_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 37.36
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 101.94,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 101.942
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.034,
+   "oracle_margin_mm": 148.08,
+   "shape": "MF_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 148.114
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 29.72,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 29.723
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.025,
+   "oracle_margin_mm": -29.68,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": -29.655
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 31.99,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 31.988
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 33.92,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 33.924
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 45.09,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 45.098
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.013,
+   "oracle_margin_mm": 29.75,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 29.763
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.012,
+   "oracle_margin_mm": 45.56,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.572
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 50.69,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 50.697
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 52.71,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 52.713
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 89.25,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 89.252
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 28.59,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 28.588
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 34.57,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 34.567
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.018,
+   "oracle_margin_mm": 27.64,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 27.658
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.006,
+   "oracle_margin_mm": 36.61,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 36.616
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.014,
+   "oracle_margin_mm": -1.68,
+   "shape": "MF_span1",
+   "status": "designed",
+   "surrogate_margin_mm": -1.666
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 38.92,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 38.917
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.008,
+   "oracle_margin_mm": 76.82,
+   "shape": "MF_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 76.812
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 48.12,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 48.122
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 26.61,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.614
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 63.82,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 63.82
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 59.29,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 59.295
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 31.1,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 31.104
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 31.1,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 31.104
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": -2.73,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -2.734
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": -1.26,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -1.259
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 45.47,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.472
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 56.16,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 56.155
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 44.56,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 44.562
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 51.07,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 51.069
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 47.07,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 47.065
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 57.11,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 57.115
+  },
+  {
+   "component": "J1_shaft",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 52.15,
+   "shape": "MA_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 52.153
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 61.03,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 61.033
+  },
+  {
+   "component": "L1_member_J2_housing",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 53.71,
+   "shape": "MA_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 53.713
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 30.93,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 30.932
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 30.93,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 30.932
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 30.93,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 30.932
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 63.51,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 63.509
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 64.48,
+   "shape": "MA_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 64.484
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 12.08,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 12.076
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": -19.22,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": -19.216
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 79.28,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 79.284
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 69.68,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 69.685
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 26.37,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.372
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 26.37,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.372
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 19.84,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 19.839
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 13.15,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 13.15
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 18.32,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 18.323
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 18.32,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 18.323
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 68.05,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 68.045
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 22.53,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 22.531
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 67.13,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 67.135
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 73.64,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 73.642
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 69.64,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 69.639
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 79.78,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 79.778
+  },
+  {
+   "component": "J1_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 24.17,
+   "shape": "MA_hub",
+   "status": "designed",
+   "surrogate_margin_mm": 24.167
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 12.09,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 12.091
+  },
+  {
+   "component": "L1_member_J2_housing",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": -8.67,
+   "shape": "MA_hub",
+   "status": "designed",
+   "surrogate_margin_mm": -8.673
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.817,
+   "oracle_margin_mm": -18.93,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": -18.113
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.689,
+   "oracle_margin_mm": -19.08,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": -18.391
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": -18.91,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": -18.915
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 35.49,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 35.489
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 86.9,
+   "shape": "MA_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 86.9
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 24.55,
+   "shape": "MA_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 24.551
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.013,
+   "oracle_margin_mm": 62.8,
+   "shape": "MA_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 62.813
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 31.93,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 31.926
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 29.07,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 29.07
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 25.95,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 25.949
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 86.36,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 86.365
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 22.06,
+   "shape": "MA_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 22.068
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 67.42,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 67.421
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.02,
+   "oracle_margin_mm": 46.42,
+   "shape": "MA_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 46.44
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 44.08,
+   "shape": "MA_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 44.081
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 31.13,
+   "shape": "MA_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 31.138
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 69.29,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 69.289
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.019,
+   "oracle_margin_mm": 68.05,
+   "shape": "MA_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 68.069
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 0.22,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 0.222
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 0.22,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 0.222
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 8.0,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 7.998
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.009,
+   "oracle_margin_mm": 13.16,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 13.169
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 25.14,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 25.14
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 22.32,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 22.322
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 13.16,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 13.16
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 80.05,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 80.047
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 15.37,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 15.371
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 17.32,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 17.324
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.021,
+   "oracle_margin_mm": 16.64,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 16.661
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.013,
+   "oracle_margin_mm": 6.48,
+   "shape": "MA_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 6.493
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 22.24,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 22.242
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 61.26,
+   "shape": "MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 61.256
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 70.11,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 70.109
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 94.88,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 94.879
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 93.3,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 93.304
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 103.65,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 103.647
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 103.38,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 103.377
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 97.08,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 97.077
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 134.47,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 134.467
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 20.54,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 20.539
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 90.02,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 90.02
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 47.29,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 47.29
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 42.87,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 42.873
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 47.29,
+   "shape": "MA_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 47.29
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 107.84,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 107.839
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 135.38,
+   "shape": "MA_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 135.384
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 26.46,
+   "shape": "MA_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 26.461
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 57.6,
+   "shape": "MA_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 57.603
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 29.31,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 29.314
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 29.6,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 29.605
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 27.49,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 27.487
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 58.07,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 58.066
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 20.54,
+   "shape": "MA_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 20.539
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 62.51,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 62.517
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 47.09,
+   "shape": "MA_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 47.088
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 47.29,
+   "shape": "MA_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 47.29
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 47.29,
+   "shape": "MA_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 47.29
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.024,
+   "oracle_margin_mm": 63.96,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 63.984
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 60.35,
+   "shape": "MA_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 60.354
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.317,
+   "oracle_margin_mm": -4.79,
+   "shape": "MR_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -4.473
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": -1.09,
+   "shape": "MR_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -1.089
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 70.26,
+   "shape": "MR_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 70.261
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 36.84,
+   "shape": "MR_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 36.841
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 78.59,
+   "shape": "MR_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 78.59
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 46.6,
+   "shape": "MR_drum",
+   "status": "designed",
+   "surrogate_margin_mm": 46.603
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.041,
+   "oracle_margin_mm": -8.64,
+   "shape": "MR_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.599
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 11.49,
+   "shape": "MR_drum",
+   "status": "foreign",
+   "surrogate_margin_mm": 11.498
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 17.53,
+   "shape": "MR_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 17.532
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 4.35,
+   "shape": "MR_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 4.355
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 54.81,
+   "shape": "MR_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 54.81
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 54.81,
+   "shape": "MR_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 54.809
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 24.75,
+   "shape": "MR_hub",
+   "status": "designed",
+   "surrogate_margin_mm": 24.747
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": -8.67,
+   "shape": "MR_hub",
+   "status": "designed",
+   "surrogate_margin_mm": -8.673
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 37.0,
+   "shape": "MR_hub",
+   "status": "designed",
+   "surrogate_margin_mm": 36.996
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.009,
+   "oracle_margin_mm": 31.88,
+   "shape": "MR_hub",
+   "status": "designed",
+   "surrogate_margin_mm": 31.889
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.657,
+   "oracle_margin_mm": -12.71,
+   "shape": "MR_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": -12.053
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 49.88,
+   "shape": "MR_hub",
+   "status": "foreign",
+   "surrogate_margin_mm": 49.875
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 22.57,
+   "shape": "MR_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 22.574
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 27.97,
+   "shape": "MR_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 27.968
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 33.83,
+   "shape": "MR_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 33.834
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 22.44,
+   "shape": "MR_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 22.444
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 42.99,
+   "shape": "MR_capstan",
+   "status": "foreign",
+   "surrogate_margin_mm": 42.989
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.016,
+   "oracle_margin_mm": 17.75,
+   "shape": "MR_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 17.766
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 10.58,
+   "shape": "MR_capstan",
+   "status": "designed",
+   "surrogate_margin_mm": 10.577
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 29.08,
+   "shape": "MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 29.081
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 30.79,
+   "shape": "MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 30.787
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 40.16,
+   "shape": "MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 40.157
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 0.5,
+   "shape": "MR_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 0.504
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 0.5,
+   "shape": "MR_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 0.504
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 8.41,
+   "shape": "MR_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": 8.411
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 49.5,
+   "shape": "MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 49.497
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": -0.75,
+   "shape": "MR_actuator",
+   "status": "designed",
+   "surrogate_margin_mm": -0.747
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 42.4,
+   "shape": "MR_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 42.404
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 48.54,
+   "shape": "MR_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 48.538
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 54.07,
+   "shape": "MR_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 54.068
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.105,
+   "oracle_margin_mm": 52.95,
+   "shape": "MR_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 53.055
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 59.72,
+   "shape": "MR_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 59.72
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 59.32,
+   "shape": "MR_span0",
+   "status": "foreign",
+   "surrogate_margin_mm": 59.317
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 55.68,
+   "shape": "MR_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 55.682
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.013,
+   "oracle_margin_mm": 30.88,
+   "shape": "MR_span0",
+   "status": "designed",
+   "surrogate_margin_mm": 30.893
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 41.05,
+   "shape": "MR_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 41.05
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 48.38,
+   "shape": "MR_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 48.378
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 52.65,
+   "shape": "MR_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 52.646
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 59.72,
+   "shape": "MR_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 59.722
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 52.33,
+   "shape": "MR_span1",
+   "status": "foreign",
+   "surrogate_margin_mm": 52.328
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.05,
+   "oracle_margin_mm": 58.33,
+   "shape": "MR_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 58.38
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 30.89,
+   "shape": "MR_span1",
+   "status": "designed",
+   "surrogate_margin_mm": 30.887
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 2.34,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 2.336
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 14.22,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 14.219
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 121.18,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 121.187
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 108.01,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 108.008
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.036,
+   "oracle_margin_mm": 31.55,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 31.586
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 53.63,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 53.631
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.006,
+   "oracle_margin_mm": 79.66,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 79.666
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 46.85,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 46.849
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 76.21,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 76.206
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 56.15,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 56.15
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 27.02,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 27.021
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 10.53,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 10.525
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 26.11,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.11
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 32.62,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 32.617
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 42.08,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 42.08
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 36.42,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 36.422
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 26.38,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 26.383
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 15.25,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 15.247
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.011,
+   "oracle_margin_mm": 14.59,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 14.601
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 37.05,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 37.046
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 37.05,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 37.046
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 22.85,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 22.852
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 48.97,
+   "shape": "J1_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 48.97
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 69.35,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 69.35
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 75.86,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 75.858
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 71.85,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 71.854
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 81.88,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 81.888
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 14.29,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 14.291
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 37.2,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 37.204
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 89.12,
+   "shape": "J2_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 89.118
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 7.42,
+   "shape": "J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 7.416
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 0.93,
+   "shape": "J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 0.927
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 13.56,
+   "shape": "J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 13.559
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": 0.006,
+   "oracle_margin_mm": 20.33,
+   "shape": "J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 20.336
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 53.05,
+   "shape": "J3_shaft",
+   "status": "designed",
+   "surrogate_margin_mm": 53.046
+  },
+  {
+   "component": "J2_housing",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": -4.83,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -4.83
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": -0.011,
+   "oracle_margin_mm": 7.84,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 7.829
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": -0.043,
+   "oracle_margin_mm": -8.58,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.623
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 20.94,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 20.947
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": 0.056,
+   "oracle_margin_mm": 9.47,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 9.526
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": -7.37,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -7.373
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 46.18,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 46.185
+  },
+  {
+   "component": "MA_drum",
+   "diff_mm": 0.368,
+   "oracle_margin_mm": -8.57,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.202
+  },
+  {
+   "component": "MA_hub",
+   "diff_mm": 0.019,
+   "oracle_margin_mm": -13.05,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -13.031
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 13.01,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 13.011
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": -0.01,
+   "oracle_margin_mm": 11.05,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 11.04
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": 0.215,
+   "oracle_margin_mm": -8.56,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.345
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.009,
+   "oracle_margin_mm": 33.88,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 33.889
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 43.9,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 43.908
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.019,
+   "oracle_margin_mm": 19.33,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 19.349
+  },
+  {
+   "component": "J1_shaft",
+   "diff_mm": 0.087,
+   "oracle_margin_mm": -14.47,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -14.383
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.015,
+   "oracle_margin_mm": -10.83,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -10.815
+  },
+  {
+   "component": "L1_member_J2_housing",
+   "diff_mm": 0.071,
+   "oracle_margin_mm": -8.61,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.539
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": -0.009,
+   "oracle_margin_mm": 6.72,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 6.711
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 6.72,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 6.716
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.009,
+   "oracle_margin_mm": 6.71,
+   "shape": "L0_member_J1_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 6.719
+  },
+  {
+   "component": "L0_member_J1_housing_mirror",
+   "diff_mm": 0.018,
+   "oracle_margin_mm": 124.66,
+   "shape": "L0_member_J1_housing",
+   "status": "designed",
+   "surrogate_margin_mm": 124.678
+  },
+  {
+   "component": "J3_housing",
+   "diff_mm": 0.01,
+   "oracle_margin_mm": 2.99,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 3.0
+  },
+  {
+   "component": "MF_idler",
+   "diff_mm": -0.001,
+   "oracle_margin_mm": 15.9,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 15.899
+  },
+  {
+   "component": "MF_capstan",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 93.13,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 93.13
+  },
+  {
+   "component": "MF_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 80.23,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 80.228
+  },
+  {
+   "component": "MF_span0",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 35.8,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 35.802
+  },
+  {
+   "component": "MF_span1",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 45.16,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.16
+  },
+  {
+   "component": "MA_capstan",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 64.3,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 64.304
+  },
+  {
+   "component": "MA_actuator",
+   "diff_mm": 0.007,
+   "oracle_margin_mm": 23.69,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 23.697
+  },
+  {
+   "component": "MA_span0",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 65.69,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 65.686
+  },
+  {
+   "component": "MA_span1",
+   "diff_mm": 0.024,
+   "oracle_margin_mm": 60.13,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 60.154
+  },
+  {
+   "component": "MR_drum",
+   "diff_mm": 0.01,
+   "oracle_margin_mm": 31.76,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 31.77
+  },
+  {
+   "component": "MR_hub",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 16.12,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 16.124
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.014,
+   "oracle_margin_mm": 30.84,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 30.854
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.01,
+   "oracle_margin_mm": 37.35,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 37.36
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.006,
+   "oracle_margin_mm": 43.91,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 43.916
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 35.63,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 35.631
+  },
+  {
+   "component": "J2_shaft",
+   "diff_mm": 0.354,
+   "oracle_margin_mm": -16.49,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -16.136
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 11.55,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 11.55
+  },
+  {
+   "component": "L2_member_J3_housing",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 1.99,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 1.991
+  },
+  {
+   "component": "L2_member_MF_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 6.58,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 6.578
+  },
+  {
+   "component": "L2_member_MA_actuator",
+   "diff_mm": 0.056,
+   "oracle_margin_mm": 7.44,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 7.496
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 31.05,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 31.048
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 50.97,
+   "shape": "L1_member_J2_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 50.967
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 45.33,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.33
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 45.0,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 45.001
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": -0.004,
+   "oracle_margin_mm": 74.12,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 74.116
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 74.12,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 74.118
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.016,
+   "oracle_margin_mm": -8.65,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": -8.666
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.077,
+   "oracle_margin_mm": 3.79,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 3.867
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": -0.002,
+   "oracle_margin_mm": 80.7,
+   "shape": "L2_member_J3_housing",
+   "status": "foreign",
+   "surrogate_margin_mm": 80.698
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.005,
+   "oracle_margin_mm": 77.7,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 77.705
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": 0.008,
+   "oracle_margin_mm": 84.18,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 84.188
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.012,
+   "oracle_margin_mm": 88.34,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 88.352
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 97.15,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 97.147
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 30.42,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 30.417
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 52.27,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 52.272
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.009,
+   "oracle_margin_mm": 102.68,
+   "shape": "L2_member_MF_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 102.689
+  },
+  {
+   "component": "MR_capstan",
+   "diff_mm": 0.016,
+   "oracle_margin_mm": 64.72,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 64.736
+  },
+  {
+   "component": "MR_actuator",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 64.06,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 64.055
+  },
+  {
+   "component": "MR_span0",
+   "diff_mm": 0.028,
+   "oracle_margin_mm": 54.52,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 54.548
+  },
+  {
+   "component": "MR_span1",
+   "diff_mm": -0.003,
+   "oracle_margin_mm": 97.15,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 97.147
+  },
+  {
+   "component": "J3_shaft",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 27.48,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 27.48
+  },
+  {
+   "component": "L3_member_J3_shaft",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 47.03,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 47.03
+  },
+  {
+   "component": "L3_member_MR_actuator",
+   "diff_mm": 0.018,
+   "oracle_margin_mm": 97.47,
+   "shape": "L2_member_MA_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 97.488
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": 0.0,
+   "oracle_margin_mm": 10.94,
+   "shape": "L3_member_J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 10.94
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": 0.001,
+   "oracle_margin_mm": 1.18,
+   "shape": "L3_member_J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 1.181
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": -0.0,
+   "oracle_margin_mm": 17.46,
+   "shape": "L3_member_J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 17.46
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": 0.016,
+   "oracle_margin_mm": 32.38,
+   "shape": "L3_member_J3_shaft",
+   "status": "foreign",
+   "surrogate_margin_mm": 32.396
+  },
+  {
+   "component": "J1_housing",
+   "diff_mm": 0.002,
+   "oracle_margin_mm": 52.13,
+   "shape": "L3_member_MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 52.132
+  },
+  {
+   "component": "MF_drum",
+   "diff_mm": 0.003,
+   "oracle_margin_mm": 59.46,
+   "shape": "L3_member_MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 59.463
+  },
+  {
+   "component": "MF_hub",
+   "diff_mm": -0.005,
+   "oracle_margin_mm": 63.72,
+   "shape": "L3_member_MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 63.715
+  },
+  {
+   "component": "L0_member_J1_housing",
+   "diff_mm": 0.004,
+   "oracle_margin_mm": 66.05,
+   "shape": "L3_member_MR_actuator",
+   "status": "foreign",
+   "surrogate_margin_mm": 66.054
+  }
+ ],
+ "rank": 2,
+ "skin": [
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.007,
+   "feasible": false,
+   "oracle_margin_mm": 1.96,
+   "oracle_overrun_mm": 0.0,
+   "part": "J1_housing",
+   "surrogate_margin_mm": 1.967
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.001,
+   "feasible": true,
+   "oracle_margin_mm": 55.59,
+   "oracle_overrun_mm": 0.0,
+   "part": "J2_housing",
+   "surrogate_margin_mm": 55.591
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.005,
+   "feasible": true,
+   "oracle_margin_mm": 51.76,
+   "oracle_overrun_mm": 0.0,
+   "part": "J3_housing",
+   "surrogate_margin_mm": 51.765
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.005,
+   "feasible": true,
+   "oracle_margin_mm": 30.86,
+   "oracle_overrun_mm": 0.0,
+   "part": "MF_idler",
+   "surrogate_margin_mm": 30.865
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": -0.004,
+   "feasible": true,
+   "oracle_margin_mm": 11.76,
+   "oracle_overrun_mm": 0.0,
+   "part": "MF_drum",
+   "surrogate_margin_mm": 11.756
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": -0.001,
+   "feasible": true,
+   "oracle_margin_mm": 13.46,
+   "oracle_overrun_mm": 0.0,
+   "part": "MF_hub",
+   "surrogate_margin_mm": 13.459
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.004,
+   "feasible": true,
+   "oracle_margin_mm": 59.5,
+   "oracle_overrun_mm": 0.0,
+   "part": "MF_capstan",
+   "surrogate_margin_mm": 59.504
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": -0.003,
+   "feasible": false,
+   "oracle_margin_mm": 28.37,
+   "oracle_overrun_mm": 6.81,
+   "part": "MF_actuator",
+   "surrogate_margin_mm": 28.367
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.12,
+   "feasible": true,
+   "oracle_margin_mm": 58.75,
+   "oracle_overrun_mm": 0.0,
+   "part": "MF_span0",
+   "surrogate_margin_mm": 58.87
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.002,
+   "feasible": true,
+   "oracle_margin_mm": 31.53,
+   "oracle_overrun_mm": 0.0,
+   "part": "MF_span1",
+   "surrogate_margin_mm": 31.532
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": -0.003,
+   "feasible": true,
+   "oracle_margin_mm": 6.74,
+   "oracle_overrun_mm": 0.0,
+   "part": "MA_drum",
+   "surrogate_margin_mm": 6.737
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.009,
+   "feasible": true,
+   "oracle_margin_mm": 18.97,
+   "oracle_overrun_mm": 0.0,
+   "part": "MA_hub",
+   "surrogate_margin_mm": 18.979
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.027,
+   "feasible": false,
+   "oracle_margin_mm": -28.8,
+   "oracle_overrun_mm": 0.0,
+   "part": "MA_capstan",
+   "surrogate_margin_mm": -28.773
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.182,
+   "feasible": false,
+   "oracle_margin_mm": -30.7,
+   "oracle_overrun_mm": 0.0,
+   "part": "MA_actuator",
+   "surrogate_margin_mm": -30.518
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.005,
+   "feasible": true,
+   "oracle_margin_mm": 24.61,
+   "oracle_overrun_mm": 0.0,
+   "part": "MA_span0",
+   "surrogate_margin_mm": 24.615
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.16,
+   "feasible": false,
+   "oracle_margin_mm": -15.25,
+   "oracle_overrun_mm": 0.0,
+   "part": "MA_span1",
+   "surrogate_margin_mm": -15.09
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.006,
+   "feasible": false,
+   "oracle_margin_mm": -8.18,
+   "oracle_overrun_mm": 0.0,
+   "part": "MR_drum",
+   "surrogate_margin_mm": -8.174
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.003,
+   "feasible": true,
+   "oracle_margin_mm": 50.39,
+   "oracle_overrun_mm": 0.0,
+   "part": "MR_hub",
+   "surrogate_margin_mm": 50.393
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.007,
+   "feasible": false,
+   "oracle_margin_mm": -6.15,
+   "oracle_overrun_mm": 0.0,
+   "part": "MR_capstan",
+   "surrogate_margin_mm": -6.143
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.03,
+   "feasible": false,
+   "oracle_margin_mm": -25.99,
+   "oracle_overrun_mm": 0.0,
+   "part": "MR_actuator",
+   "surrogate_margin_mm": -25.96
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.093,
+   "feasible": true,
+   "oracle_margin_mm": 15.99,
+   "oracle_overrun_mm": 0.0,
+   "part": "MR_span0",
+   "surrogate_margin_mm": 16.083
+  },
+  {
+   "cli_verdict": "INFEASIBLE",
+   "diff_mm": 0.079,
+   "feasible": false,
+   "oracle_margin_mm": 0.39,
+   "oracle_overrun_mm": 0.0,
+   "part": "MR_span1",
+   "surrogate_margin_mm": 0.469
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.007,
+   "feasible": true,
+   "oracle_margin_mm": 12.72,
+   "oracle_overrun_mm": 0.0,
+   "part": "J1_shaft",
+   "surrogate_margin_mm": 12.727
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": -0.005,
+   "feasible": true,
+   "oracle_margin_mm": 17.89,
+   "oracle_overrun_mm": 0.0,
+   "part": "J2_shaft",
+   "surrogate_margin_mm": 17.885
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.028,
+   "feasible": true,
+   "oracle_margin_mm": 54.7,
+   "oracle_overrun_mm": 0.0,
+   "part": "J3_shaft",
+   "surrogate_margin_mm": 54.728
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.051,
+   "feasible": true,
+   "oracle_margin_mm": 10.99,
+   "oracle_overrun_mm": 0.0,
+   "part": "L0_member_J1_housing",
+   "surrogate_margin_mm": 11.041
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.033,
+   "feasible": true,
+   "oracle_margin_mm": 8.75,
+   "oracle_overrun_mm": 0.0,
+   "part": "L1_member_J2_housing",
+   "surrogate_margin_mm": 8.783
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.015,
+   "feasible": true,
+   "oracle_margin_mm": 57.26,
+   "oracle_overrun_mm": 0.0,
+   "part": "L2_member_J3_housing",
+   "surrogate_margin_mm": 57.275
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": -0.004,
+   "feasible": true,
+   "oracle_margin_mm": 57.28,
+   "oracle_overrun_mm": 0.0,
+   "part": "L2_member_MF_actuator",
+   "surrogate_margin_mm": 57.276
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.015,
+   "feasible": true,
+   "oracle_margin_mm": 19.73,
+   "oracle_overrun_mm": 0.0,
+   "part": "L2_member_MA_actuator",
+   "surrogate_margin_mm": 19.745
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.041,
+   "feasible": true,
+   "oracle_margin_mm": 52.05,
+   "oracle_overrun_mm": 0.0,
+   "part": "L3_member_J3_shaft",
+   "surrogate_margin_mm": 52.091
+  },
+  {
+   "cli_verdict": "FEASIBLE",
+   "diff_mm": 0.025,
+   "feasible": true,
+   "oracle_margin_mm": 19.11,
+   "oracle_overrun_mm": 0.0,
+   "part": "L3_member_MR_actuator",
+   "surrogate_margin_mm": 19.135
+  }
+ ],
+ "surrogate_score": 593.0647559112278,
+ "voxel_mm": 2.0
+}
