@@ -1,0 +1,200 @@
+{
+ "feasible_score": 0.0,
+ "mutation": {
+  "conditioning": {
+   "binding_terms": [
+    "conditioning"
+   ],
+   "score_off": 0.0,
+   "score_on": 10.0,
+   "violation_mm": 10.0
+  },
+  "left_hip": {
+   "binding_terms": [
+    "left_hip"
+   ],
+   "score_off": 0.0,
+   "score_on": 3.7401,
+   "violation_mm": 3.7401
+  },
+  "reserved": {
+   "binding_terms": [
+    "reserved"
+   ],
+   "score_off": 0.0,
+   "score_on": 44.75,
+   "violation_mm": 44.75
+  },
+  "rom": {
+   "binding_terms": [
+    "rom"
+   ],
+   "score_off": 0.0,
+   "score_on": 10.472,
+   "violation_mm": 10.472
+  },
+  "self": {
+   "binding_terms": [
+    "self"
+   ],
+   "score_off": 0.0,
+   "score_on": 6.0,
+   "violation_mm": 6.0
+  },
+  "skin": {
+   "binding_terms": [
+    "skin"
+   ],
+   "score_off": 0.0,
+   "score_on": 26.5239,
+   "violation_mm": 26.5239
+  },
+  "transmission": {
+   "binding_terms": [
+    "transmission"
+   ],
+   "score_off": 0.0,
+   "score_on": 4.0,
+   "violation_mm": 4.0
+  },
+  "wall": {
+   "binding_terms": [
+    "wall"
+   ],
+   "score_off": 0.0,
+   "score_on": 1.0,
+   "violation_mm": 1.0
+  }
+ },
+ "perturbation": {
+  "base_score": 11.8611,
+  "base_terms": {
+   "self": 9.6201,
+   "skin": 2.2409
+  },
+  "max_abs_delta_mm": 0.2285,
+  "rows": [
+   {
+    "delta_score_mm": 0.0047,
+    "i": 0,
+    "kind": "translate 0.5 mm",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.1298,
+    "i": 1,
+    "kind": "translate 0.5 mm",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": -0.0919,
+    "i": 2,
+    "kind": "rotate 0.5 deg",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.0128,
+    "i": 3,
+    "kind": "rotate 0.5 deg",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": 0.0295,
+    "i": 4,
+    "kind": "translate 0.5 mm",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.2285,
+    "i": 5,
+    "kind": "translate 0.5 mm",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": -0.0593,
+    "i": 6,
+    "kind": "rotate 0.5 deg",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.0619,
+    "i": 7,
+    "kind": "rotate 0.5 deg",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": 0.1511,
+    "i": 8,
+    "kind": "translate 0.5 mm",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.0688,
+    "i": 9,
+    "kind": "translate 0.5 mm",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": 0.1308,
+    "i": 10,
+    "kind": "rotate 0.5 deg",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.0177,
+    "i": 11,
+    "kind": "rotate 0.5 deg",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": -0.0546,
+    "i": 12,
+    "kind": "translate 0.5 mm",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.1594,
+    "i": 13,
+    "kind": "translate 0.5 mm",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": -0.027,
+    "i": 14,
+    "kind": "rotate 0.5 deg",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.003,
+    "i": 15,
+    "kind": "rotate 0.5 deg",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": 0.0254,
+    "i": 16,
+    "kind": "translate 0.5 mm",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.1209,
+    "i": 17,
+    "kind": "translate 0.5 mm",
+    "part": "thi"
+   },
+   {
+    "delta_score_mm": 0.0905,
+    "i": 18,
+    "kind": "rotate 0.5 deg",
+    "part": "pel"
+   },
+   {
+    "delta_score_mm": 0.0545,
+    "i": 19,
+    "kind": "rotate 0.5 deg",
+    "part": "thi"
+   }
+  ],
+  "voxel_mm": 2.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "bands": [
+  {
+   "depth_mm": [
+    0,
+    50
+   ],
+   "flexion_at_worst_deg_median": 90.0,
+   "fraction": 0.8928,
+   "inner_volume_l": 1.2922,
+   "swept_into_spine_l": 1.1537
+  },
+  {
+   "depth_mm": [
+    50,
+    100
+   ],
+   "flexion_at_worst_deg_median": 133.8,
+   "fraction": 0.8088,
+   "inner_volume_l": 1.0115,
+   "swept_into_spine_l": 0.818
+  },
+  {
+   "depth_mm": [
+    100,
+    150
+   ],
+   "flexion_at_worst_deg_median": 133.8,
+   "fraction": 0.0976,
+   "inner_volume_l": 0.7268,
+   "swept_into_spine_l": 0.0709
+  },
+  {
+   "depth_mm": [
+    150,
+    200
+   ],
+   "flexion_at_worst_deg_median": null,
+   "fraction": 0.0,
+   "inner_volume_l": 0.6753,
+   "swept_into_spine_l": 0.0
+  }
+ ],
+ "shell_mm": 5.0,
+ "step_mm": 4.0,
+ "sweep_poses": 590,
+ "top100_clear_y_mm": {
+  "between": 0.1742,
+  "lateral_of_minus40": 0.1576,
+  "medial_of_plus40": 0.0001
+ }
+}

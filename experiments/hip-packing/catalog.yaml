@@ -1,0 +1,103 @@
+# Hip packing experiment: part catalog. Authored. One row per part type the families may use; every number cited, or tagged `unsourced: true` with the reason.
+# Bearings: SKF product pages render client-side (the fetch returned only "SKF") and NTN's site returned HTTP 403 on 2026-11-15, so no bearing row was read from a
+# catalogue in this session. Boundary dimensions (d, D, B) are the ISO 15 dimension series and the ratings are SKF's as I recall them: all bearing numbers are
+# `unsourced` and listed in memo 1. They are used, as the brief allows; a row must be read from the catalogue before a design depends on it.
+schema: hippack-catalog/1
+actuators:
+  - id: AKH70-48
+    role: fe_aa                      # the brief's fixed choice for the flexion-extension and ab-adduction drives
+    diameter_mm: 90.0                # catalog/actuators/akh70-48-tech-drawing.png (dimension 90), and cubemars.com "Actuator Size 90*81.5mm"
+    length_mm: 81.5                  # same drawing (81.5 overall), same page
+    output_step_mm: 1.0              # the drawing's 1 mm output flange step (Ø64); read off the PNG, reading error about 0.2 mm
+    peak_nm: 222.0                   # catalog/actuators/akh70-48-specs.md, Peak torque
+    rated_nm: 74.0                   # same file, Rated torque
+    ratio: 48.0
+    mass_kg: 1.396                   # same file, Weight 1,396 g
+    bearing_C_kN: 5.68               # same file, Basic dynamic load rating (C) 5,680 N (its output bearing)
+    bearing_C0_kN: 8.68
+    source: "catalog/actuators/akh70-48-specs.md and akh70-48-tech-drawing.png; https://www.cubemars.com/product/akh70-48-v-1-0-kv41-hollow-shaft-planetary-actuator.html (Core Data: Peak Torque 222Nm, Actuator Weight 1396g, Actuator Size 90*81.5mm)"
+  - id: AKH70-16
+    role: fe_aa                      # another reduction variant of the family: allowed with its datasheet cited
+    diameter_mm: 90.0
+    length_mm: 60.5
+    peak_nm: 78.0
+    rated_nm: 26.0
+    ratio: 16.0
+    mass_kg: 0.879
+    source: "https://www.cubemars.com/product/akh70-48-v-1-0-kv41-hollow-shaft-planetary-actuator.html, Product Comparison table (AKH70-16 V1.0 KV41: 78 / 26 Nm, 16:1, 879 g, 90 x 60.5 mm); its own product page was not read"
+  - id: AK70-10
+    role: ier                        # the rotation actuator (my choice)
+    diameter_mm: 89.0
+    length_mm: 50.25
+    peak_nm: 24.8
+    rated_nm: 8.3
+    ratio: 10.0
+    mass_kg: 0.621
+    bearing_C_kN: 2.0
+    bearing_C0_kN: 2.52
+    source: "https://www.cubemars.com/product/ak70-10-kv100-robotic-actuator.html, Core Data and Specification (AK70-10 KV100); the page labels the size 'Motor Dimensions'"
+  - id: AK80-9
+    role: ier
+    diameter_mm: 98.0
+    length_mm: 38.5
+    peak_nm: 22.0
+    rated_nm: 9.0
+    ratio: 9.0
+    mass_kg: 0.490
+    bearing_C_kN: 2.76
+    bearing_C0_kN: 2.81
+    source: "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html, Core Data and Specification (AK80-9 V3.0 KV100); size labelled 'Motor Dimensions'"
+  - id: AKE90-8
+    role: ier
+    diameter_mm: 107.5
+    length_mm: 43.5
+    peak_nm: 170.0
+    rated_nm: 55.0
+    ratio: 8.0
+    mass_kg: 1.400
+    source: "https://www.cubemars.com/product/ake90-8-kv35-quasi-direct-drive-actuator.html (Joe's earlier input, judged oversized; listed, not searched)"
+    searched: false
+bearings:                            # d x D x B mm; C, C0 kN; mass kg. All unsourced (see the header).
+  - {id: "608",    series: deep_groove,       d: 8,  D: 22,  B: 7,  C_kN: 3.45, C0_kN: 1.37, mass_kg: 0.012, unsourced: true}
+  - {id: "6000",   series: deep_groove,       d: 10, D: 26,  B: 8,  C_kN: 4.75, C0_kN: 1.96, mass_kg: 0.019, unsourced: true}
+  - {id: "6001",   series: deep_groove,       d: 12, D: 28,  B: 8,  C_kN: 5.40, C0_kN: 2.36, mass_kg: 0.022, unsourced: true}
+  - {id: "6002",   series: deep_groove,       d: 15, D: 32,  B: 9,  C_kN: 5.85, C0_kN: 2.85, mass_kg: 0.030, unsourced: true}
+  - {id: "6003",   series: deep_groove,       d: 17, D: 35,  B: 10, C_kN: 6.37, C0_kN: 3.25, mass_kg: 0.039, unsourced: true}
+  - {id: "6004",   series: deep_groove,       d: 20, D: 42,  B: 12, C_kN: 9.95, C0_kN: 5.00, mass_kg: 0.069, unsourced: true}
+  - {id: "6005",   series: deep_groove,       d: 25, D: 47,  B: 12, C_kN: 11.9, C0_kN: 6.55, mass_kg: 0.080, unsourced: true}
+  - {id: "6006",   series: deep_groove,       d: 30, D: 55,  B: 13, C_kN: 13.8, C0_kN: 8.30, mass_kg: 0.120, unsourced: true}
+  - {id: "6008",   series: deep_groove,       d: 40, D: 68,  B: 15, C_kN: 17.8, C0_kN: 11.6, mass_kg: 0.190, unsourced: true}
+  - {id: "6010",   series: deep_groove,       d: 50, D: 80,  B: 16, C_kN: 22.9, C0_kN: 15.6, mass_kg: 0.260, unsourced: true}
+  - {id: "6012",   series: deep_groove,       d: 60, D: 95,  B: 18, C_kN: 30.7, C0_kN: 23.2, mass_kg: 0.420, unsourced: true}
+  - {id: "6014",   series: deep_groove,       d: 70, D: 110, B: 20, C_kN: 39.7, C0_kN: 31.0, mass_kg: 0.600, unsourced: true}
+  - {id: "6204",   series: deep_groove,       d: 20, D: 47,  B: 14, C_kN: 13.5, C0_kN: 6.55, mass_kg: 0.110, unsourced: true}
+  - {id: "61804",  series: thin_section,      d: 20, D: 32,  B: 7,  C_kN: 4.03, C0_kN: 2.32, mass_kg: 0.018, unsourced: true}
+  - {id: "61806",  series: thin_section,      d: 30, D: 42,  B: 7,  C_kN: 4.49, C0_kN: 2.90, mass_kg: 0.026, unsourced: true}
+  - {id: "61808",  series: thin_section,      d: 40, D: 52,  B: 7,  C_kN: 4.94, C0_kN: 3.45, mass_kg: 0.034, unsourced: true}
+  - {id: "61810",  series: thin_section,      d: 50, D: 65,  B: 7,  C_kN: 6.76, C0_kN: 5.20, mass_kg: 0.052, unsourced: true}
+  - {id: "61812",  series: thin_section,      d: 60, D: 78,  B: 10, C_kN: 11.9, C0_kN: 11.4, mass_kg: 0.100, unsourced: true}
+  - {id: "61814",  series: thin_section,      d: 70, D: 90,  B: 10, C_kN: 12.4, C0_kN: 13.2, mass_kg: 0.120, unsourced: true}
+  - {id: "61904",  series: thin_section,      d: 20, D: 37,  B: 9,  C_kN: 6.37, C0_kN: 3.65, mass_kg: 0.036, unsourced: true}
+  - {id: "61906",  series: thin_section,      d: 30, D: 47,  B: 9,  C_kN: 7.28, C0_kN: 4.55, mass_kg: 0.053, unsourced: true}
+  - {id: "61908",  series: thin_section,      d: 40, D: 62,  B: 12, C_kN: 13.8, C0_kN: 10.0, mass_kg: 0.110, unsourced: true}
+  - {id: "7003B",  series: angular_contact,   d: 17, D: 35,  B: 10, C_kN: 6.24, C0_kN: 3.35, mass_kg: 0.040, unsourced: true, note: "Joe's earlier pick"}
+  - {id: "7204B",  series: angular_contact,   d: 20, D: 47,  B: 14, C_kN: 13.3, C0_kN: 7.65, mass_kg: 0.110, unsourced: true, note: "Joe's earlier pick"}
+  - {id: "7204B-DB", series: angular_contact, d: 20, D: 47,  B: 28, C_kN: 21.6, C0_kN: 15.3, mass_kg: 0.220, unsourced: true, note: "Joe's earlier pick: the back-to-back pair as one row (pair C = 1.62 C, pair C0 = 2 C0)"}
+  - {id: "NU204ET", series: cylindrical_roller, d: 20, D: 47, B: 14, C_kN: 25.1, C0_kN: 22.0, mass_kg: 0.110, unsourced: true, note: "Joe's earlier pick; radial only"}
+  - {id: "HK2016", series: needle_drawn_cup,  d: 20, D: 26,  B: 16, C_kN: 10.5, C0_kN: 15.5, mass_kg: 0.017, unsourced: true, note: "Joe's earlier pick class; needs a hardened shaft; radial only"}
+  - {id: "HK3016", series: needle_drawn_cup,  d: 30, D: 37,  B: 16, C_kN: 13.0, C0_kN: 22.0, mass_kg: 0.026, unsourced: true}
+transmission:
+  cable:
+    construction: 7x19 stainless wire rope
+    diameter_mm: 1.5                 # [design] a hip-scale cable size; its strength is not checked (loads are not modelled)
+    D_over_d_min: 24.0               # Loos & Co, https://loosco.com/recommended-wire-rope-bend-radius/ , table "6x19, 7x19 and 19x7", Minimum Recommended Pulley Tread Diameter: every row is D/d 23.8 to 24.7 (my arithmetic from the table; Loos states no ratio)
+    pitch_factor: 1.2                # [design] groove pitch = 1.2 d on capstan and drum (a helical groove with a land between turns); unsourced
+    dead_wraps: 2.0                  # [design] turns kept on the capstan at each end of travel, for friction and termination; unsourced
+  drum_usable_wrap_deg: 300.0        # [design] a full drum terminates its loop within about 60 degrees; unsourced
+  belt:
+    note: "Gates PowerGrip GT2/GT3 3 mm pitch minimum pulley grooves: the Gates page returned HTTP 403; no belt family is searched in memo 1"
+materials:
+  aluminium:
+    density_g_cm3: 2.70              # 6061-T6 typical; unsourced in this session (a handbook value)
+    unsourced: true
+  structure_fill: 0.4                # [design] drums, capstans and idlers are lightened discs: 40% of their solid volume is material
