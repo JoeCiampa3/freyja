@@ -8,7 +8,8 @@ from hippack import oracle_bridge, scoring
 
 
 @pytest.mark.slow
-def test_surrogate_matches_oracle(ctx, tmp_path):
+def test_surrogate_matches_oracle(ctx_spine, tmp_path):
+    ctx = ctx_spine                     # with the spine modules, so the reserved pairs are compared too
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))

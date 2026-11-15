@@ -1,7 +1,7 @@
 # Hip packing experiment: part catalog. Authored. One row per part type the families may use; every number cited, or tagged `unsourced: true` with the reason.
-# Bearings: SKF product pages render client-side (the fetch returned only "SKF") and NTN's site returned HTTP 403 on 2026-11-15, so no bearing row was read from a
-# catalogue in this session. Boundary dimensions (d, D, B) are the ISO 15 dimension series and the ratings are SKF's as I recall them: all bearing numbers are
-# `unsourced` and listed in memo 1. They are used, as the brief allows; a row must be read from the catalogue before a design depends on it.
+# Bearings: NTN "Ball and Roller Bearings", CAT.No.2203/E (Joe's copy at catalog/bearings/ntn-catalog.pdf on this branch, kept out of git: 14 MB). Every row below is read
+# from its dimension table (PDF page given; text extracted with pdftotext -layout and checked against the table header on the same page). NTN designations differ from the ISO
+# names used as ids here: the 618 series is NTN's 68xx(JR), the 619 series NTN's 69xx. Memo 1's rows were unsourced recollections of SKF values; memo 2 lists what moved.
 schema: hippack-catalog/1
 actuators:
   - id: AKH70-48
@@ -57,35 +57,35 @@ actuators:
     mass_kg: 1.400
     source: "https://www.cubemars.com/product/ake90-8-kv35-quasi-direct-drive-actuator.html (Joe's earlier input, judged oversized; listed, not searched)"
     searched: false
-bearings:                            # d x D x B mm; C, C0 kN; mass kg. All unsourced (see the header).
-  - {id: "608",    series: deep_groove,       d: 8,  D: 22,  B: 7,  C_kN: 3.45, C0_kN: 1.37, mass_kg: 0.012, unsourced: true}
-  - {id: "6000",   series: deep_groove,       d: 10, D: 26,  B: 8,  C_kN: 4.75, C0_kN: 1.96, mass_kg: 0.019, unsourced: true}
-  - {id: "6001",   series: deep_groove,       d: 12, D: 28,  B: 8,  C_kN: 5.40, C0_kN: 2.36, mass_kg: 0.022, unsourced: true}
-  - {id: "6002",   series: deep_groove,       d: 15, D: 32,  B: 9,  C_kN: 5.85, C0_kN: 2.85, mass_kg: 0.030, unsourced: true}
-  - {id: "6003",   series: deep_groove,       d: 17, D: 35,  B: 10, C_kN: 6.37, C0_kN: 3.25, mass_kg: 0.039, unsourced: true}
-  - {id: "6004",   series: deep_groove,       d: 20, D: 42,  B: 12, C_kN: 9.95, C0_kN: 5.00, mass_kg: 0.069, unsourced: true}
-  - {id: "6005",   series: deep_groove,       d: 25, D: 47,  B: 12, C_kN: 11.9, C0_kN: 6.55, mass_kg: 0.080, unsourced: true}
-  - {id: "6006",   series: deep_groove,       d: 30, D: 55,  B: 13, C_kN: 13.8, C0_kN: 8.30, mass_kg: 0.120, unsourced: true}
-  - {id: "6008",   series: deep_groove,       d: 40, D: 68,  B: 15, C_kN: 17.8, C0_kN: 11.6, mass_kg: 0.190, unsourced: true}
-  - {id: "6010",   series: deep_groove,       d: 50, D: 80,  B: 16, C_kN: 22.9, C0_kN: 15.6, mass_kg: 0.260, unsourced: true}
-  - {id: "6012",   series: deep_groove,       d: 60, D: 95,  B: 18, C_kN: 30.7, C0_kN: 23.2, mass_kg: 0.420, unsourced: true}
-  - {id: "6014",   series: deep_groove,       d: 70, D: 110, B: 20, C_kN: 39.7, C0_kN: 31.0, mass_kg: 0.600, unsourced: true}
-  - {id: "6204",   series: deep_groove,       d: 20, D: 47,  B: 14, C_kN: 13.5, C0_kN: 6.55, mass_kg: 0.110, unsourced: true}
-  - {id: "61804",  series: thin_section,      d: 20, D: 32,  B: 7,  C_kN: 4.03, C0_kN: 2.32, mass_kg: 0.018, unsourced: true}
-  - {id: "61806",  series: thin_section,      d: 30, D: 42,  B: 7,  C_kN: 4.49, C0_kN: 2.90, mass_kg: 0.026, unsourced: true}
-  - {id: "61808",  series: thin_section,      d: 40, D: 52,  B: 7,  C_kN: 4.94, C0_kN: 3.45, mass_kg: 0.034, unsourced: true}
-  - {id: "61810",  series: thin_section,      d: 50, D: 65,  B: 7,  C_kN: 6.76, C0_kN: 5.20, mass_kg: 0.052, unsourced: true}
-  - {id: "61812",  series: thin_section,      d: 60, D: 78,  B: 10, C_kN: 11.9, C0_kN: 11.4, mass_kg: 0.100, unsourced: true}
-  - {id: "61814",  series: thin_section,      d: 70, D: 90,  B: 10, C_kN: 12.4, C0_kN: 13.2, mass_kg: 0.120, unsourced: true}
-  - {id: "61904",  series: thin_section,      d: 20, D: 37,  B: 9,  C_kN: 6.37, C0_kN: 3.65, mass_kg: 0.036, unsourced: true}
-  - {id: "61906",  series: thin_section,      d: 30, D: 47,  B: 9,  C_kN: 7.28, C0_kN: 4.55, mass_kg: 0.053, unsourced: true}
-  - {id: "61908",  series: thin_section,      d: 40, D: 62,  B: 12, C_kN: 13.8, C0_kN: 10.0, mass_kg: 0.110, unsourced: true}
-  - {id: "7003B",  series: angular_contact,   d: 17, D: 35,  B: 10, C_kN: 6.24, C0_kN: 3.35, mass_kg: 0.040, unsourced: true, note: "Joe's earlier pick"}
-  - {id: "7204B",  series: angular_contact,   d: 20, D: 47,  B: 14, C_kN: 13.3, C0_kN: 7.65, mass_kg: 0.110, unsourced: true, note: "Joe's earlier pick"}
-  - {id: "7204B-DB", series: angular_contact, d: 20, D: 47,  B: 28, C_kN: 21.6, C0_kN: 15.3, mass_kg: 0.220, unsourced: true, note: "Joe's earlier pick: the back-to-back pair as one row (pair C = 1.62 C, pair C0 = 2 C0)"}
-  - {id: "NU204ET", series: cylindrical_roller, d: 20, D: 47, B: 14, C_kN: 25.1, C0_kN: 22.0, mass_kg: 0.110, unsourced: true, note: "Joe's earlier pick; radial only"}
-  - {id: "HK2016", series: needle_drawn_cup,  d: 20, D: 26,  B: 16, C_kN: 10.5, C0_kN: 15.5, mass_kg: 0.017, unsourced: true, note: "Joe's earlier pick class; needs a hardened shaft; radial only"}
-  - {id: "HK3016", series: needle_drawn_cup,  d: 30, D: 37,  B: 16, C_kN: 13.0, C0_kN: 22.0, mass_kg: 0.026, unsourced: true}
+bearings:                            # d x D x B mm; C (Cr), C0 (C0r) kN; mass kg. NTN CAT.No.2203/E, the PDF page in `src`; `ntn` is NTN's designation.
+  - {id: "608",    ntn: "608",        series: deep_groove,       d: 8,  D: 22,  B: 7,  C_kN: 3.70, C0_kN: 1.40, mass_kg: 0.012, src: "p124 (miniature table: Cr 3 700 N, C0r 1 400 N, mass 12 g)"}
+  - {id: "6000",   ntn: "6000",       series: deep_groove,       d: 10, D: 26,  B: 8,  C_kN: 5.05, C0_kN: 1.96, mass_kg: 0.019, src: "p110"}
+  - {id: "6001",   ntn: "6001JRX",    series: deep_groove,       d: 12, D: 28,  B: 8,  C_kN: 5.65, C0_kN: 2.39, mass_kg: 0.021, src: "p110"}
+  - {id: "6002",   ntn: "6002",       series: deep_groove,       d: 15, D: 32,  B: 9,  C_kN: 6.20, C0_kN: 2.84, mass_kg: 0.030, src: "p110"}
+  - {id: "6003",   ntn: "6003",       series: deep_groove,       d: 17, D: 35,  B: 10, C_kN: 7.55, C0_kN: 3.35, mass_kg: 0.039, src: "p110"}
+  - {id: "6004",   ntn: "6004",       series: deep_groove,       d: 20, D: 42,  B: 12, C_kN: 10.4, C0_kN: 5.05, mass_kg: 0.069, src: "p110"}
+  - {id: "6005",   ntn: "6005",       series: deep_groove,       d: 25, D: 47,  B: 12, C_kN: 11.2, C0_kN: 5.85, mass_kg: 0.080, src: "p111"}
+  - {id: "6006",   ntn: "6006",       series: deep_groove,       d: 30, D: 55,  B: 13, C_kN: 14.7, C0_kN: 8.30, mass_kg: 0.116, src: "p111"}
+  - {id: "6008",   ntn: "6008",       series: deep_groove,       d: 40, D: 68,  B: 15, C_kN: 18.6, C0_kN: 11.5, mass_kg: 0.190, src: "p112"}
+  - {id: "6010",   ntn: "6010",       series: deep_groove,       d: 50, D: 80,  B: 16, C_kN: 24.2, C0_kN: 16.6, mass_kg: 0.261, src: "p112"}
+  - {id: "6012",   ntn: "6012",       series: deep_groove,       d: 60, D: 95,  B: 18, C_kN: 32.5, C0_kN: 23.2, mass_kg: 0.414, src: "p112"}
+  - {id: "6014",   ntn: "6014",       series: deep_groove,       d: 70, D: 110, B: 20, C_kN: 42.0, C0_kN: 31.0, mass_kg: 0.604, src: "p113"}
+  - {id: "6204",   ntn: "6204",       series: deep_groove,       d: 20, D: 47,  B: 14, C_kN: 14.2, C0_kN: 6.65, mass_kg: 0.106, src: "p110"}
+  - {id: "61804",  ntn: "6804JR",     series: thin_section,      d: 20, D: 32,  B: 7,  C_kN: 4.45, C0_kN: 2.47, mass_kg: 0.019, src: "p110"}
+  - {id: "61806",  ntn: "6806JR",     series: thin_section,      d: 30, D: 42,  B: 7,  C_kN: 5.20, C0_kN: 3.65, mass_kg: 0.026, src: "p111"}
+  - {id: "61808",  ntn: "6808JR",     series: thin_section,      d: 40, D: 52,  B: 7,  C_kN: 5.65, C0_kN: 4.40, mass_kg: 0.033, src: "p112"}
+  - {id: "61810",  ntn: "6810JR",     series: thin_section,      d: 50, D: 65,  B: 7,  C_kN: 7.30, C0_kN: 6.10, mass_kg: 0.052, src: "p112"}
+  - {id: "61812",  ntn: "6812",       series: thin_section,      d: 60, D: 78,  B: 10, C_kN: 12.7, C0_kN: 10.6, mass_kg: 0.106, src: "p112"}
+  - {id: "61814",  ntn: "6814",       series: thin_section,      d: 70, D: 90,  B: 10, C_kN: 13.4, C0_kN: 11.9, mass_kg: 0.137, src: "p113"}
+  - {id: "61904",  ntn: "6904",       series: thin_section,      d: 20, D: 37,  B: 9,  C_kN: 7.05, C0_kN: 3.70, mass_kg: 0.036, src: "p110"}
+  - {id: "61906",  ntn: "6906",       series: thin_section,      d: 30, D: 47,  B: 9,  C_kN: 8.00, C0_kN: 5.00, mass_kg: 0.048, src: "p111"}
+  - {id: "61908",  ntn: "6908",       series: thin_section,      d: 40, D: 62,  B: 12, C_kN: 13.5, C0_kN: 8.90, mass_kg: 0.110, src: "p112"}
+  - {id: "7003",   ntn: "7003",       series: angular_contact,   d: 17, D: 35,  B: 10, C_kN: 7.95, C0_kN: 3.85, mass_kg: 0.046, src: "p129", note: "Joe's earlier pick was 7003B; CAT.No.2203/E lists no 7003B, so its 7003 row stands in"}
+  - {id: "7204B",  ntn: "7204B",      series: angular_contact,   d: 20, D: 47,  B: 14, C_kN: 14.7, C0_kN: 7.70, mass_kg: 0.102, src: "p129", note: "Joe's earlier pick"}
+  - {id: "7204B-DB", ntn: "7204B DB", series: angular_contact,   d: 20, D: 47,  B: 28, C_kN: 23.9, C0_kN: 15.4, mass_kg: 0.204, src: "p129 (duplex columns; mass twice the single row's)", note: "Joe's earlier pick: the back-to-back pair as one row"}
+  - {id: "NU204ET", ntn: "NU204EA",   series: cylindrical_roller, d: 20, D: 47, B: 14, C_kN: 32.5, C0_kN: 24.7, mass_kg: 0.115, src: "p148", note: "Joe's earlier pick (NU204ET); NTN's high-capacity equivalent is NU204EA; radial only"}
+  - {id: "HK2016", ntn: "HK2016F",    series: needle_drawn_cup,  d: 20, D: 26,  B: 16, C_kN: 12.5, C0_kN: 19.2, mass_kg: 0.019, src: "p299 (Cr 12 500 N, C0r 19 200 N)", note: "Joe's earlier pick class; needs a hardened shaft; radial only"}
+  - {id: "HK3016", ntn: "7E-HK3016C", series: needle_drawn_cup,  d: 30, D: 37,  B: 16, C_kN: 18.1, C0_kN: 30.0, mass_kg: 0.032, src: "p300 (Cr 18 100 N, C0r 30 000 N)"}
 transmission:
   cable:
     construction: 7x19 stainless wire rope

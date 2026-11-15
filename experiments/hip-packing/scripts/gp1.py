@@ -18,10 +18,12 @@ import test_soundness as ts  # noqa: E402
 
 def main():
     ctx = scoring.Context.load()
+    ctx_spine = scoring.Context(kin=ctx.kin, env=ctx.env, spine=scoring.envelope.spine_parts())     # the reserved term's own test keeps the modules (memo 2)
     out = {"feasible_score": scoring.score(ts.feasible(ctx), ctx)["score"], "mutation": {}}
     for t in scoring.TERMS:
-        c = ts.only(t, ctx)
-        on, off = scoring.score(c, ctx), scoring.score(c, ctx, disabled=(t,))
+        cx = ctx_spine if t == "reserved" else ctx
+        c = ts.only(t, cx)
+        on, off = scoring.score(c, cx), scoring.score(c, cx, disabled=(t,))
         out["mutation"][t] = {"violation_mm": round(on["terms"][t]["violation"], 4), "score_on": round(on["score"], 4), "score_off": round(off["score"], 4),
                               "binding_terms": on["binding_terms"]}
     base = scoring.score(ts.near_boundary(ctx), ctx)

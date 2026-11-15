@@ -22,7 +22,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--step", type=float, default=4.0)
     a = ap.parse_args(argv)
-    ctx = scoring.Context.load()
+    ctx = scoring.Context.load(spine=True)          # this measures the reservation itself (off in the search since Joe's ruling, memo 2)
     th, h = ctx.env.thigh, ctx.kin.hjc
     s = a.step
     xs, ys, zs = np.arange(-110, 110, s) + s / 2, np.arange(-90, 90, s) + s / 2, np.arange(-200, 0, s) + s / 2

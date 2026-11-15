@@ -40,7 +40,16 @@ def test_a_feasible_candidate_is_confirmed_by_the_oracle(ctx, tmp_path):
     assert v["feasible"], v
 
 
-def test_outside_skin_and_on_a_spine_module_names_both_terms(ctx):
+def test_spine_reservation_is_off_by_default(ctx, ctx_spine):
+    """Joe, 2026-11-15: the spine's actuation is undecided and may sit in the abdomen or thorax; the search ignores data/envelope/reserved/pelvis.yaml (logged in memo 2)."""
+    assert ctx.spine == [] and scoring.SPINE_RESERVATION is False
+    c = only("reserved", ctx_spine)
+    assert scoring.score(c, ctx)["terms"]["reserved"]["violation"] == 0.0
+    assert scoring.score(c, ctx_spine)["terms"]["reserved"]["violation"] > 0.0
+
+
+def test_outside_skin_and_on_a_spine_module_names_both_terms(ctx_spine):
+    ctx = ctx_spine
     spine2 = ctx.spine[1]
     c = cd.Candidate(parts=[small("out", 0, (60.0, -170.0, -50.0), ctx),                       # beyond the lateral skin of the pelvis
                             cd.Part(name="on_spine", level=0, shape={"type": "cylinder", "diameter": 10, "length": 10}, R=np.eye(3), t=spine2.t.copy(), clearance_mm=2.0, role="test"),
@@ -80,7 +89,9 @@ def only(term, ctx):
 
 
 @pytest.mark.parametrize("term", scoring.TERMS)
-def test_mutation_each_term(ctx, term):
+def test_mutation_each_term(ctx, ctx_spine, term):
+    if term == "reserved":
+        ctx = ctx_spine                     # the term is kept and tested against the modules, though the search runs without them
     c = only(term, ctx)
     on = scoring.score(c, ctx)
     assert on["terms"][term]["violation"] > 0, on["terms"][term]

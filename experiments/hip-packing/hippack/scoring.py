@@ -3,7 +3,8 @@
 Terms (the brief's numbering):
   skin          1  every part's skin margin at neutral >= T_SHELL_MM, in the union of the pelvis and thigh bodies (envelope.py), plus any slab overrun
   self          2  every pair of the candidate's parts not joined by design keeps the larger of the two clearances: same level static, different levels over the hip sweep
-  reserved      3  every part against the three reserved spine modules (their 5 mm clearance), over the sweep for parts not on the pelvis
+  reserved      3  every part against the three reserved spine modules (their 5 mm clearance), over the sweep for parts not on the pelvis;
+                   off by Joe's ruling of 2026-11-15 (SPINE_RESERVATION below), so it is zero in the search
   left_hip      4  the pelvis-fixed parts against their own mirror image across y = 0, at the parts' clearance
   wall          5  every housing wall and member section >= WALL_MIN_MM
   rom           6  the sweep covers the model's limits (kinematics.py; asserted by test) and every drive stays inside its own travel (family limits)
@@ -35,6 +36,9 @@ FINE_MM = 2.0               # surrogate sample spacing: cover 1.41 mm, under the
 COARSE_MM = 6.0             # the screening pass; its cover (4.24 mm) is subtracted before a pose is declared clear
 CHUNK = 48                  # sweep rotations per vectorized batch (memory: 48 x 10k samples x 3 doubles = 11 MB)
 MIRROR = np.diag([1.0, -1.0, 1.0])
+# Joe, 2026-11-15 (memo 2): the spine's actuation is further down the line and may sit in the abdomen or thorax; ignore the reservation of
+# data/envelope/reserved/pelvis.yaml in the search. The reserved term stays (with no modules it is zero); Context.load(spine=True) restores them.
+SPINE_RESERVATION = False
 
 
 @lru_cache(maxsize=4096)
@@ -54,9 +58,10 @@ class Context:
     spine: list
 
     @classmethod
-    def load(cls):
+    def load(cls, spine: bool | None = None):
         kin = kinematics.Hip()
-        return cls(kin=kin, env=envelope.Envelope(), spine=envelope.spine_parts())
+        use = SPINE_RESERVATION if spine is None else spine
+        return cls(kin=kin, env=envelope.Envelope(), spine=envelope.spine_parts() if use else [])
 
 
 # ---- distances ----------------------------------------------------------------------------------------------------------------------------------------------------

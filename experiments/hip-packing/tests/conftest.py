@@ -22,3 +22,10 @@ def ctx():
     except FileNotFoundError as e:
         pytest.skip(str(e))
     return scoring.Context.load()
+
+
+@pytest.fixture(scope="session")
+def ctx_spine(ctx):
+    """The context with the three reserved spine modules switched back on: the reserved-space term's own tests (Joe, 2026-11-15, takes the reservation out of the search)."""
+    from hippack import envelope, scoring
+    return scoring.Context(kin=ctx.kin, env=ctx.env, spine=envelope.spine_parts())
