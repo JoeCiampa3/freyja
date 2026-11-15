@@ -40,7 +40,7 @@ def _r(v, nd=6):
     return float(round(float(v), nd))
 
 
-def run(objective, plist, seed: int, maxiter: int, popsize: int, pool=None, time_cap_s=None, label="") -> dict:
+def run(objective, plist, seed: int, maxiter: int, popsize: int, pool=None, time_cap_s=None, label="", keep=10) -> dict:
     bounds = [(p.lo, p.hi) for p in plist]
     integ = np.array([p.integer for p in plist])
     archive, trace = [], []
@@ -71,10 +71,10 @@ def run(objective, plist, seed: int, maxiter: int, popsize: int, pool=None, time
             continue
         seen.add(k)
         top.append({"x": archive[i][0], "score": archive[i][1], "eval_index": i})
-        if len(top) == 10:
+        if len(top) == keep:
             break
     return {"label": label, "method": "differential_evolution", "seed": seed, "maxiter": maxiter, "popsize": popsize, "nfev": len(archive), "nit": int(res.nit),
-            "stopped_by": stop["by"], "best": {"x": [_r(a) for a in res.x], "score": _r(res.fun)}, "trace": trace, "top10": top,
+            "stopped_by": stop["by"], "best": {"x": [_r(a) for a in res.x], "score": _r(res.fun)}, "trace": trace, "top": top,
             "params": [p.name for p in plist]}, time.perf_counter() - t0
 
 

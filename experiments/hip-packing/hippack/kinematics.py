@@ -63,6 +63,11 @@ class Chain:
     def range_deg(self, j) -> float:
         return float(np.ptp(self.p_deg[:, j]))
 
+    def subset(self, mask) -> "Chain":
+        """The chain on a subset of the sweep (a reduced range of motion, G-P2's ROM relaxation); sample indices then count within the subset."""
+        m = np.asarray(mask, bool)
+        return Chain(self.axes, self.p_deg[m], [r[m] for r in self.R], self.M[m], self.sigma_M[m])
+
 
 class Hip:
     def __init__(self, model=None):

@@ -241,10 +241,17 @@ def jacobian_floor(cand: cd.Candidate, chain) -> dict:
     return {"sigma_floor": float(sig[k]), "sweep_index": k}
 
 
-def score(cand: cd.Candidate, ctx: Context, disabled=(), exact=False) -> dict:
+def score(cand: cd.Candidate, ctx: Context, disabled=(), exact=False, relax=None, mask=None) -> dict:
+    """`relax` replaces one limit for G-P2's relaxations, everything else held: {"t": shell mm, "wall": minimum wall mm, "clearance": part-to-part clearance mm (self and
+    left hip; not the spine's), "sigma_floor": conditioning floor, "limits": {substring of a limit name: new minimum}}. `mask` restricts the sweep (a reduced range of motion)."""
+    relax = relax or {}
     kin = ctx.kin
     chain = kin.chain(cand.axes)
+    if mask is not None:
+        chain = chain.subset(mask)
     hjc = kin.hjc
+    T = float(relax.get("t", T_SHELL_MM))
+    pair_clr = (lambda A, B: float(relax["clearance"])) if "clearance" in relax else (lambda A, B: max(A.clearance_mm, B.clearance_mm))
     terms = {}
 
     # 1 skin
@@ -253,9 +260,9 @@ def score(cand: cd.Candidate, ctx: Context, disabled=(), exact=False) -> dict:
     for p in cand.parts:
         m = skin_margin(p, ctx)
         min_margin = min(min_margin, m["margin_mm"])
-        items.append({"part": p.name, "violation": max(0.0, T_SHELL_MM - m["margin_mm"]) + m["overrun_mm"], **m})
+        items.append({"part": p.name, "violation": max(0.0, T - m["margin_mm"]) + m["overrun_mm"], **m})
     terms["skin"] = _term(items)
-    worst_skin = min(items, key=lambda e: e["margin_mm"] - T_SHELL_MM) if items else None
+    worst_skin = min(items, key=lambda e: e["margin_mm"]) if items else None
 
     # 2 self-interference
     items = []
@@ -265,7 +272,7 @@ def score(cand: cd.Candidate, ctx: Context, disabled=(), exact=False) -> dict:
             A, B = P[a], P[b]
             if cand.joined(A.name, B.name):
                 continue
-            clr = max(A.clearance_mm, B.clearance_mm)
+            clr = pair_clr(A, B)
             d = pair_distance(A, B, _rel(chain, A.level, B.level), hjc, clr, exact)
             items.append({"pair": [A.name, B.name], "levels": [A.level, B.level], "clearance_mm": clr, "violation": max(0.0, clr - d["distance_mm"]), **d})
     terms["self"] = _term(items)
@@ -285,18 +292,21 @@ def score(cand: cd.Candidate, ctx: Context, disabled=(), exact=False) -> dict:
     for a in range(len(P0)):
         for b in range(a, len(P0)):
             A, B = P0[a], P0[b]
-            clr = max(A.clearance_mm, B.clearance_mm)
+            clr = pair_clr(A, B)
             d = pair_distance(A, B, np.eye(3)[None], hjc, clr, exact, mirror_b=True)
             items.append({"pair": [A.name, B.name + "(mirror)"], "clearance_mm": clr, "violation": max(0.0, clr - d["distance_mm"]), **d})
     terms["left_hip"] = _term(items)
 
     # 5 to 8: walls, travel, conditioning, transmission
-    lim = [cd.Limit("wall", f"{p.name} wall", p.wall_mm, WALL_MIN_MM, 1.0, "brief: minimum wall 3.0 mm [design, provisional]") for p in P if p.wall_mm is not None]
-    lim += list(cand.limits)
+    wmin = float(relax.get("wall", WALL_MIN_MM))
+    lim = [cd.Limit("wall", f"{p.name} wall", p.wall_mm, wmin, 1.0, "brief: minimum wall 3.0 mm [design, provisional]") for p in P if p.wall_mm is not None]
+    for l in cand.limits:
+        new = next((v for k, v in relax.get("limits", {}).items() if k in l.name), None)
+        lim.append(l if new is None else cd.Limit(l.term, l.name, l.value, float(new), l.scale_mm, l.source + " (relaxed)"))
     for t in ("wall", "rom", "transmission"):
         terms[t] = _term([{"limit": l.name, "value": l.value, "minimum": l.minimum, "scale_mm": l.scale_mm, "violation": l.violation, "source": l.source} for l in lim if l.term == t])
     jf = jacobian_floor(cand, chain)
-    cv = max(0.0, SIGMA_FLOOR - jf["sigma_floor"]) * COND_SCALE_MM if cand.coupling is not None else 0.0
+    cv = max(0.0, float(relax.get("sigma_floor", SIGMA_FLOOR)) - jf["sigma_floor"]) * COND_SCALE_MM if cand.coupling is not None else 0.0
     terms["conditioning"] = {"violation": cv, "binding": ({"sigma_floor": jf["sigma_floor"], "sweep_index": jf["sweep_index"]} if cv > 0 else None), "items": [],
                              "coupled": cand.coupling is not None, **jf}
 

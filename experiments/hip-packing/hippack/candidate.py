@@ -71,7 +71,10 @@ class Part:
         """The oracle shape dict with the placement baked in (`rpy_deg` then `offset`), in a frame whose origin sits at `origin` in the pelvis frame."""
         d = {k: v for k, v in self.shape.items()}
         d["name"] = self.name
-        d["rpy_deg"] = [float(x) for x in Rotation.from_matrix(self.R).as_euler("xyz", degrees=True)]
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")              # at ry = +-90 the split between rx and rz is arbitrary; the rotation is not (as foreign.pose_row)
+            d["rpy_deg"] = [float(x) for x in Rotation.from_matrix(self.R).as_euler("xyz", degrees=True)]
         d["offset"] = [float(x) for x in self.t - np.asarray(origin, float)]
         return d
 
