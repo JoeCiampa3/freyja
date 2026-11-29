@@ -1,0 +1,67 @@
+# Authored. The shoulder demand's inputs that no address holds (docs/briefs/ariadne/shoulder-demand-brief.md, "Inputs"; CONVENTIONS section 2).
+# Read by analysis/shoulder_demand.py. Each value entry is {value, unit, source}; a value from memory carries source_needed: true. Nothing an
+# address holds is typed here: the segment masses, centres, inertias and positions are snapshot addresses, the required set's arcs and box are
+# read through analysis/shoulder_axis_search.py from the snapshot and data/shoulder/inputs/axis_search.yaml, u1 from data/shoulder/axis_search.json.
+#
+# Frame: the thorax model body frame (x anterior, y left, z up), right arm, moments about the SJC. Gimbal conventions: the brief's Conventions
+# section (Joe, chat 2026-11-28), coded in the script, not here.
+schema: shoulder-demand-inputs/1
+side: right
+
+addresses:
+  u1: "data/shoulder/axis_search.json#/basins/1/u1"                     # basin 2, the hypothesis basin (memo 66; named by Joe at memo 68)
+  memo66_rate_gain: "data/shoulder/axis_search.json#/basins/1/floor/rate_gain"     # G4's reference, 1/sigma_min at the floor
+  memo66_floor_deg: "data/shoulder/axis_search.json#/basins/1/floor/angle_deg"
+  internal_rotation: "snapshot#/shoulder_internal_rotation"           # the axial box's positive end (q3 > 0 is internal)
+  external_rotation: "snapshot#/shoulder_external_rotation"           # the axial box's negative end
+  elbow_extension: "snapshot#/elbow_extension"                         # adr-0008 D4's extension end (4.7 deg of hyperextension)
+  segments: [upper_arm_right, forearm_right, hand_right]               # snapshot#/<segment>_{mass, com_x..z, ixx..iyz, pos_x..z, length}
+
+gravity: {value: [0.0, 0.0, -9.81], unit: m/s^2, source: ["shoulder demand brief, D2: g = -9.81 z; G3 checks it equals the model's option"]}
+
+payloads:
+  design: {value: 1.0, unit: kg, source: ["adr-0008 D2: 1.0 kg design payload at the hand's centre of mass"]}
+  nominal: {value: 0.5, unit: kg, source: ["adr-0008 D2: 0.5 kg nominal payload"]}
+  none: {value: 0.0, unit: kg, source: ["shoulder demand brief, Inputs: also no payload"]}
+  point: {value: hand_com, source: ["adr-0008 D2: the payload sits at the hand's centre of mass [design]"]}
+  held: {value: everywhere, source: ["shoulder demand brief, Inputs: payload held over the whole range [design: conservative]; adr-0008's Morrey arc is not applied"]}
+
+elbow:
+  flexion_max: {value: 157, unit: deg, source: ["adr-0008 D4: 157 deg of flexion (Magermans 2005 Table 4, 95th percentile, hair combing)"]}
+  step: {value: 5, unit: deg, source: ["shoulder demand brief, Grids: elbow at 5 degrees plus both ends"]}
+
+axial:
+  step: {value: 5, unit: deg, source: ["shoulder demand brief, Grids: axial rotation at 5 degrees (plus both ends)"]}
+  box: {value: over_R, source: ["shoulder demand brief, Inputs: the sheet's internal and external rotation rows taken as a box over R [design: overstated, like B1]"]}
+  zero: {value: swing_twist, source: ["Joe, this session 2026-11-29 (shoulder demand T1 question 3): zero axial rotation at a direction is the minimal swing from the neutral hanging arm; equal to ISB Y-X-Y phi + psi. The ISB third angle and gimbal q3 are sensitivity rows"]}
+
+sensitivity:
+  S4:
+    name: "folded arms"
+    plane_min: {value: 100, unit: deg, source_needed: true, source: ["shoulder-room brief, S4 (from memory, chat 2026-11-26); no source found (memo 67 finding 5)"]}
+    plane_max: {value: 140, unit: deg, source_needed: true, source: ["shoulder-room brief, S4"]}
+    elevation_min: {value: 20, unit: deg, source_needed: true, source: ["shoulder-room brief, S4"]}
+    elevation_max: {value: 50, unit: deg, source_needed: true, source: ["shoulder-room brief, S4"]}
+    step: {value: 1, unit: deg, source: ["shoulder-room brief, S4: a 1 deg grid"]}
+
+speed:
+  family: {value: [180, 360, 540, 720], unit: deg/s, source: ["shoulder demand brief, Inputs and decision 4: peak humerus angular speed [design], for Joe's 'never look speed-limited'"]}
+  sourced:
+    - id: rosenberg2024_elevation_mean
+      value: 85.7
+      unit: deg/s
+      statistic: mean angular velocity of arm elevation, not a peak
+      source: ["Rosenberg 2024, Cureus 16(10):e71979 (PMC11576559), Results text (no table): healthy controls (Group B, N = 10, mean age 60), dominant arm, elevation, 85.7 +/- 7.8 SEM deg/s; range of group means 69.9 to 85.7 deg/s. Accelerometer 10 cm distal to the acromion; 'active, natural movement without excessive effort', hand to behind the occiput and back"]
+      caution: "A mean over a movement, from an accelerometer, not a peak humerothoracic angular velocity. The script reports it as given and, as memo arithmetic, the minimum-jerk peak of a stroke with that mean speed (1.875 x mean)"
+
+swing:
+  amplitude: {value: 90, unit: deg, source: ["shoulder demand brief, Inputs: minimum-jerk strokes of 90 degrees"]}
+  start_step: {value: 5, unit: deg, source: ["shoulder demand brief, Inputs: start angles at 5 degree steps over every start that keeps the stroke inside the arc"]}
+  elbow: {value: [0, 90], unit: deg, source: ["shoulder demand brief, Inputs: elbow at 0 and 90 degrees"]}
+  families:
+    sagittal: {source: ["Joe, this session 2026-11-29 (T1 question 2): A2 (57.3 deg) holds no 90 deg stroke, so the sagittal strokes run over A2 and A1 together (-57.3 to 172); starts >= 0 are the brief's A1 flexion strokes. A reversed stroke has the same |tau| and |qdot|"]}
+    abduction: {source: ["shoulder demand brief, Inputs: A3 abduction about its own fixed axis"]}
+
+gates:
+  G1_elbow_static: {value: {design: 5.00, nominal: 3.45, none: 1.89}, unit: N m, tolerance: 0.005, source: ["adr-0008 D2 and D7: 5.00, 3.45 and 1.89 N m at forearm horizontal; tolerance from the brief, G1"]}
+  G2_hand_estimate: {value: 12.1, unit: N m, source: ["shoulder demand brief, Purpose and G2: Claude's hand arithmetic, reported beside the value, not a gate"]}
