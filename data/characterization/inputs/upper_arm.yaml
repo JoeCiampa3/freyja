@@ -44,7 +44,14 @@ fall_contact_points:
   lc.fall-hand-arm:
     contact: {value: wrist, unit: null, source: [{record: adr-0008, clause: D5}], note: "the design reach, shoulder to wrist; the reach itself is the snapshot's lengths"}
     rating: {value: 30, unit: kN, direction: axial compression along the hand-to-shoulder line, source: [{record: adr-0008, clause: D6(f)}]}
+  lc.fall-hand-arm-backward:
+    contact: {value: wrist, unit: null, source: [{record: adr-0008, clause: D5}], note: "the design reach, shoulder to wrist, as lc.fall-hand-arm; the reach itself is the snapshot's lengths"}
+    rating: {value: 30, unit: kN, direction: axial compression along the hand-to-shoulder line, source: [{record: adr-0008, clause: D6(f)}, {record: adr-0025, clause: D7(e)}]}
+  lc.fall-shoulder-lateral:
+    contact: {value: "the upper arm's skin", unit: null, at: "memo 59's station, the first upper_arm_R ledger row with a lateral skin ray, along its lateral normal", source: [{record: adr-0025, clause: D7(g)}], note: "memo 59 finding 7; the station, the normal and the skin depth are data/falls/room.json's and the sections CSV's, read by address, not typed here"}
+    rating: {value: 30, unit: kN, direction: along the inward contact normal, source: [{record: adr-0025, clause: D7(e)}], note: "D7(e) rates 30 kN in every direction of D7(a); the inward normal is the lateral zone's governing direction, gamma = 0, pure medial (D7(a))"}
 
 fall_flags:
   lc.fall-hand-arm: {value: structural, unit: null, provisional: false, source: [{record: adr-0008, clause: D6(f)}, {record: adr-0045, clause: D5(e)}]}
-  lc.fall-shoulder-lateral: {value: clearance, unit: null, provisional: true, source: [{record: adr-0037, clause: D5}, {record: adr-0045, clause: D5(e)}], note: "provisional until rm.v1-shoulder-concept sets the shoulder zone's stroke home (adr-0044 D3)"}
+  lc.fall-hand-arm-backward: {value: structural, unit: null, provisional: false, source: [{record: adr-0025, clause: D7(f)}, {record: adr-0025, clause: D7(e)}], note: "D7(e) rates the upper arm's proximal structure for every case whose contact is the upper arm: a structural load by adr-0045 D5(e)'s definition"}
+  lc.fall-shoulder-lateral: {value: structural, unit: null, provisional: false, source: [{record: adr-0025, clause: D7(g)}], note: "replaces adr-0045 D5(e)'s provisional clearance constraint: the force passes through the upper arm's proximal structure and the gimbal bypass into the clavicle (adr-0025 D6(e))"}

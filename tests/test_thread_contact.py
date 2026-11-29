@@ -197,14 +197,45 @@ def test_gs2_fall_cases_do_not_depend_on_contact_in(real, tmp_path):
     assert segs and all(json.dumps(real.docs[s]["fall_cases"]) == json.dumps(stripped.docs[s]["fall_cases"]) for s in segs)
 
 
-def test_gs3_the_shoulder_lateral_case_strikes_the_upper_arm_and_stays_housed_in_the_thorax(real):
-    """T2, adr-0045 D5(d) and gate G3: lc.fall-shoulder-lateral's contact is seg.upper_arm (memo 59, finding 7)."""
-    assert real.recs["lc.fall-shoulder-lateral"]["contact_in"] == "seg.upper_arm"
-    assert real.docs["seg.upper_arm"]["fall_contacts"] == ["lc.fall-hand-arm", "lc.fall-shoulder-lateral"]
-    assert real.docs["seg.upper_arm"]["fall_cases"] == ["lc.fall-hand-arm"]
-    assert "lc.fall-shoulder-lateral" not in real.docs["seg.thorax"]["fall_contacts"]
-    assert "lc.fall-shoulder-lateral" in real.docs["seg.thorax"]["fall_cases"]
-    assert sorted(i for i, r in real.recs.items() if "contact_in" in r) == ["lc.fall-shoulder-lateral"]
+ARM_CASES = ["lc.fall-hand-arm", "lc.fall-hand-arm-backward", "lc.fall-shoulder-lateral"]
+
+
+def test_gs3_and_ge2_the_arm_and_shoulder_cases_strike_the_upper_arm_and_are_housed_in_the_thorax(real):
+    """T2 (adr-0045 D5(d), gate G-S3), as amended by Amendment 2's G-E2 (adr-0025 D7(h), adr-0045 Amendments 2026-11-29): all three cases
+    strike the upper arm and none is housed in it, so its fall_cases is empty and its fall_contacts holds all three."""
+    assert all(real.recs[c]["contact_in"] == "seg.upper_arm" and real.recs[c]["zone_in"] == "seg.thorax" for c in ARM_CASES)
+    assert real.docs["seg.upper_arm"]["fall_contacts"] == ARM_CASES
+    assert real.docs["seg.upper_arm"]["fall_cases"] == []
+    assert not set(ARM_CASES) & set(real.docs["seg.thorax"]["fall_contacts"])
+    assert set(ARM_CASES) <= set(real.docs["seg.thorax"]["fall_cases"])
+    assert sorted(i for i, r in real.recs.items() if "contact_in" in r) == ARM_CASES
+
+
+def test_ge3_only_the_thorax_gains_and_only_the_two_hand_arm_cases(real, tmp_path):
+    """G-E3: against the store with T7e undone (the backward case removed, lc.fall-hand-arm housed in the upper arm with no contact_in),
+    seg.thorax's fall_cases gains exactly the two hand-and-arm cases, and every other segment's fall_cases and fall_contacts is byte-identical,
+    seg.upper_arm aside (G-E2)."""
+    root = tmp_path / "r"
+    for sub in ("thread/records", "thread/stamps", "decisions", "params", "sim/models", "data/falls", "roadmap/nodes", "cad/sidecars"):
+        if (REPO / sub).is_dir():
+            shutil.copytree(REPO / sub, root / sub)
+    (root / "thread" / "records" / "lc.fall-hand-arm-backward.yaml").unlink()
+    p = root / "thread" / "records" / "lc.fall-hand-arm.yaml"
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc.pop("contact_in")
+    doc["zone_in"] = "seg.upper_arm"
+    doc["evidence"] = [e for e in doc["evidence"] if e["record"] != "adr-0025"]
+    p.write_text(yaml.safe_dump(doc, sort_keys=True), encoding="utf-8", newline="\n")
+    before = build.build_root(root)
+    assert before.errors == []
+    assert before.docs["seg.upper_arm"]["fall_cases"] == ["lc.fall-hand-arm"]  # the pre-T7e state of G-S3
+    gained = set(real.docs["seg.thorax"]["fall_cases"]) - set(before.docs["seg.thorax"]["fall_cases"])
+    assert gained == {"lc.fall-hand-arm", "lc.fall-hand-arm-backward"}
+    assert set(before.docs["seg.thorax"]["fall_cases"]) <= set(real.docs["seg.thorax"]["fall_cases"])
+    assert json.dumps(real.docs["seg.thorax"]["fall_contacts"]) == json.dumps(before.docs["seg.thorax"]["fall_contacts"])
+    others = sorted(i for i, d in real.docs.items() if d["kind"] == "segment" and i not in ("seg.thorax", "seg.upper_arm"))
+    assert others and all(json.dumps([real.docs[s]["fall_cases"], real.docs[s]["fall_contacts"]])
+                          == json.dumps([before.docs[s]["fall_cases"], before.docs[s]["fall_contacts"]]) for s in others)
 
 
 def test_every_real_fall_case_reaches_exactly_one_contact_segment(real):

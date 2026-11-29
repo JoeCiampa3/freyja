@@ -64,8 +64,20 @@ CLAUSES = {
     "fall_contact_points/lc.fall-hand-arm/contact": ("0.515 m, the wrist, is the design case", "wrist"),
     "fall_contact_points/lc.fall-hand-arm/rating": ("rated 1.5 × 20 = 30 kN", 30),
     "fall_flags/lc.fall-hand-arm": ("lc.fall-hand-arm is structural (0008 D6f)", "structural"),
-    "fall_flags/lc.fall-shoulder-lateral": ("lc.fall-shoulder-lateral is a clearance constraint", "clearance"),
+    # Amendment 2, T7f (adr-0025 D7(e) to D7(g))
+    "fall_flags/lc.fall-shoulder-lateral": ("Flag of lc.fall-shoulder-lateral on seg.upper_arm: structural.", "structural"),
+    "fall_flags/lc.fall-hand-arm-backward": (
+        "the upper arm's proximal structure and the bypass of D6(e): the same, for the cases whose contact is the upper arm", "structural"),
+    "fall_contact_points/lc.fall-shoulder-lateral/contact": ("The case strikes the upper arm's skin", "the upper arm's skin"),
+    "fall_contact_points/lc.fall-shoulder-lateral/rating": ("1.5 × 20 = 30 kN in every direction of D7(a)", 30),
+    "fall_contact_points/lc.fall-hand-arm-backward/contact": ("0.515 m, the wrist, is the design case", "wrist"),
+    "fall_contact_points/lc.fall-hand-arm-backward/rating": ("rated 1.5 × 20 = 30 kN", 30),
 }
+# A label the clause states in words rather than as the label itself, and the words that state it. "structural" for the backward case: no
+# clause names the flag; adr-0025 D7(e) rates the upper arm's proximal structure for every case whose contact is the upper arm, which is
+# adr-0045 D5(e)'s definition of a structural load ("passes through the segment's structure"). D7(f) is the case itself.
+IN_WORDS = {"fall_flags/lc.fall-hand-arm-backward": "proximal structure"}
+STRUCTURAL_DEFINITION = ("adr-0045", "D5(e)", "A *structural load* passes through the segment's structure.")
 
 
 def test_the_inputs_validate():
@@ -86,17 +98,47 @@ def test_every_entry_with_a_value_is_in_the_table_and_the_table_names_only_entri
     assert numbered == set(CLAUSES)
 
 
-@pytest.mark.parametrize("path", sorted(CLAUSES))
-def test_each_value_equals_the_number_its_clause_states(path):
+def check_entry(e: dict, path: str):
+    """The entry's value equals its clause's number, and the phrase stating it is in one of the clauses the entry cites."""
     phrase, number = CLAUSES[path]
-    e = entry(path)
     assert e["value"] == number, (path, e["value"], number)
     texts = [clause_text(c["record"], c["clause"]) for c in e["source"]]
     assert any(phrase in t for t in texts), f"{path}: {phrase!r} is in none of {[(c['record'], c['clause']) for c in e['source']]}"
     if number == 0:
         assert "no payload" in phrase  # the clause states zero in words
         return
+    if path in IN_WORDS:
+        assert IN_WORDS[path] in phrase  # the clause states the label in words
+        return
     assert re.search(r"(?<![\d.])" + re.escape(f"{number:g}" if isinstance(number, (int, float)) else number) + r"(?![\d])", phrase), (path, phrase)
+
+
+@pytest.mark.parametrize("path", sorted(CLAUSES))
+def test_each_value_equals_the_number_its_clause_states(path):
+    check_entry(entry(path), path)
+
+
+def test_the_structural_definition_the_in_words_flag_rests_on_is_the_contracts():
+    record, clause, phrase = STRUCTURAL_DEFINITION
+    assert phrase in clause_text(record, clause)
+    assert all(DOC["fall_flags"][p.split("/")[1]]["value"] == "structural" for p in IN_WORDS)
+
+
+def test_ge5_the_lateral_flag_set_back_to_clearance_fails():
+    """G-E5: adr-0025 D7(g) says structural, so the old provisional flag no longer passes, with its old source or the new one."""
+    path = "fall_flags/lc.fall-shoulder-lateral"
+    for source in (entry(path)["source"], [{"record": "adr-0037", "clause": "D5"}, {"record": "adr-0045", "clause": "D5(e)"}]):
+        mutant = {**entry(path), "value": "clearance", "provisional": True, "source": source}
+        with pytest.raises(AssertionError):
+            check_entry(mutant, path)
+
+
+def test_the_lateral_and_backward_flags_are_not_provisional():
+    """T7f: adr-0025 D7(g) settles adr-0045 D5(e)'s provisional flag; D7(f) and D7(e) state the backward case's without a proviso."""
+    flags = DOC["fall_flags"]
+    assert flags["lc.fall-shoulder-lateral"]["provisional"] is False and flags["lc.fall-hand-arm-backward"]["provisional"] is False
+    assert flags["lc.fall-shoulder-lateral"]["source"] == [{"record": "adr-0025", "clause": "D7(g)"}]
+    assert flags["lc.fall-hand-arm-backward"]["source"] == [{"record": "adr-0025", "clause": "D7(f)"}, {"record": "adr-0025", "clause": "D7(e)"}]
 
 
 def test_the_loaded_arc_is_unsourced_as_its_clause_says():
@@ -112,7 +154,8 @@ def test_every_case_reaching_the_upper_arm_has_a_flag():
     from thread import build
     core = build.build_root(REPO).core["seg.upper_arm"]
     reaching = set(core["fall_cases"]) | set(core["fall_contacts"])
-    assert reaching == set(DOC["fall_flags"]) == {"lc.fall-hand-arm", "lc.fall-shoulder-lateral"}
+    assert reaching == set(DOC["fall_flags"]) == set(DOC["fall_contact_points"]) == {
+        "lc.fall-hand-arm", "lc.fall-hand-arm-backward", "lc.fall-shoulder-lateral"}  # Amendment 2, G-E2
 
 
 def test_nothing_an_address_holds_is_typed():
