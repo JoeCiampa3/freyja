@@ -470,6 +470,65 @@ def envelope_sjc(root, thorax_meta, arm_ledger):
                  "thorax_origin_xyz_mm": [_mm(v) for v in origin], "thorax_model_to_segment_mm": [_mm(v) for v in off]}, to_model
 
 
+def reserved_modules(root):
+    """The thorax registry of reserved spine modules (data/envelope/reserved/thorax.yaml) and, per component and pose, (id, signed distance, clearance),
+    as Room takes them. `analysis/shoulder_fall_arc.py` imports it."""
+    reg_T = registry.load(Path(root) / RESERVED)
+    modules = []
+    for comp in reg_T.placed():
+        b = occupancy.Body(comp, reg_T)
+        for pose in reg_T.poses(comp):
+            modules.append((comp.id, b.placed(pose)[1], float(comp.clearance_mm)))
+    return reg_T, modules
+
+
+def sup_node(root, snap, to_model):
+    """M4 (Amendment 1, R4): Dumas 2015's SUP, scaled by the sheet's thorax length over Dumas's, measured from the mesh's thorax centre line at the CJC,
+    through R1's chain (`to_model` from `envelope_sjc`) into the thorax model frame. Returns the point and M4's header. `analysis/shoulder_fall_arc.py` imports it."""
+    tb = _json(root, TRUNK_BODIES)
+    dumas = _json(root, DUMAS)
+    L_thorax = float(snap["thorax_length"]) * 1000.0
+    k_scale = L_thorax / float(dumas["reference_length_mm"]["thorax"])
+    sup = dumas["segments"]["thorax"]["landmarks"]["SUP"]
+    cjc_x_mesh = float(tb["shoulder"]["plane"]["cjc_x_mesh_mm"])
+    cjc_z_mesh = float(tb["mesh_nodes_mm"]["cjc"])
+    sup_mesh = np.array([cjc_x_mesh + sup[0] * k_scale, 0.0, cjc_z_mesh + sup[1] * k_scale])
+    sup_model, _ = to_model(sup_mesh)
+    return sup_model, {"thorax_length_mm": _mm(L_thorax), "thorax_length_address": "snapshot#/thorax_length", "scale": float(k_scale), "dumas_sup_mm": sup,
+                       "mesh_cjc_mm": {"x_centre_line": _mm(cjc_x_mesh), "z": _mm(cjc_z_mesh)}, "sup_mesh_mm": [_mm(v) for v in sup_mesh], "sup_model_mm": [_mm(v) for v in sup_model],
+                       "registration_places_sup": False, "registration_sup_below_cjc_mm": _mm(read_address(root, (TRUNK_REGISTRATION, "/mesh/sup_below_cjc_mm"))),
+                       "registration_note": f"the trunk registration uses SUP's height only, as a CJC cross-check ({TRUNK_REGISTRATION}#/mesh/sup_below_cjc_mm); it places no SUP point"}
+
+
+def m4_corridor(room: Room, thorax: Body, sjc, node) -> dict:
+    """M4's rule at one node: the largest capsule from the node to the SJC under S (t = 5 mm), reservations off and on, with where it binds, and the
+    largest ball at the node (thorax alone). `analysis/shoulder_fall_arc.py` imports it for the inset nodes."""
+    node, sjc = np.asarray(node, float), np.asarray(sjc, float)
+    seg_vec = sjc - node
+    length = float(np.linalg.norm(seg_vec))
+    dirn = seg_vec / length
+    mid = 0.5 * (node + sjc)
+    ts = np.linspace(0.0, length, int(np.ceil(length / 0.5)) + 1)
+    held = thorax.held(node + ts[:, None] * dirn)
+    out_idx = np.flatnonzero(~held)
+    switch = float(ts[out_idx[0]]) if len(out_idx) else None
+    row = {"node_mm": [_mm(v) for v in node], "length_mm": _mm(length), "leaves_thorax_region_at_mm_from_node": _mm(switch) if switch is not None else None,
+           "node_inside_thorax_region": bool(held[0]), "node_thorax_sd_mm": _mm(thorax.sd(node[None])[0])}
+    for on in (False, True):
+        def cap(r, on=on):
+            return placed({"type": "capsule", "radius": r, "length": length}, mid, dirn)
+        r = bisect(lambda r: room.ok(cap(r), "S", on), R_BRACKET_MM)
+        b = room.binding(cap(r + BISECT_TOL_MM), "S", on)
+        b["at_mm_from_node"] = _mm((np.asarray(b["point_mm"]) - node) @ dirn)
+
+        def ball(r, on=on):
+            return placed({"type": "capsule", "radius": r, "length": 0.0}, node, dirn)
+        rb_ = bisect(lambda r: room.ok(ball(r), "T", on), R_BRACKET_MM)
+        row["on" if on else "off"] = {"capsule_radius_mm": _mm(r), "capsule_binding": b, "node_ball_radius_mm": _mm(rb_),
+                                      "node_ball_binding": room.binding(ball(rb_ + BISECT_TOL_MM), "T", on)}
+    return row
+
+
 def axis_block(root, room: Room, role: str, s_values, members) -> dict:
     """M1, M2 and R9 on one axis, with G-B4's and G-B6's figures."""
     u_raw = np.asarray(read_address(root, AXES[role]), float)
@@ -594,12 +653,7 @@ def build(root: Path = ROOT) -> dict:
     arm = Body(ARM, A, -sjc)
     U = occupancy.skin_field([(T, (0.0, 0.0, 0.0)), (A, tuple(arm_origin_in_T))], t)
     union = Body("N", U, off_T)
-    reg_T = registry.load(root / RESERVED)
-    modules = []
-    for comp in reg_T.placed():
-        b = occupancy.Body(comp, reg_T)
-        for pose in reg_T.poses(comp):
-            modules.append((comp.id, b.placed(pose)[1], float(comp.clearance_mm)))
+    reg_T, modules = reserved_modules(root)
     room = Room(thorax, arm, union, t, sjc, R_B, modules)
     reg_A = registry.load_generated(root / ARM_CAD)
     members = []
@@ -640,45 +694,11 @@ def build(root: Path = ROOT) -> dict:
     reg_T.frame_offset_mm = (0.0, 0.0, 0.0)
 
     # M4: the clavicle corridor
-    tb = _json(root, TRUNK_BODIES)
-    dumas = _json(root, DUMAS)
-    L_thorax = float(snap["thorax_length"]) * 1000.0
-    k_scale = L_thorax / float(dumas["reference_length_mm"]["thorax"])
-    sup = dumas["segments"]["thorax"]["landmarks"]["SUP"]
-    cjc_x_mesh = float(tb["shoulder"]["plane"]["cjc_x_mesh_mm"])
-    cjc_z_mesh = float(tb["mesh_nodes_mm"]["cjc"])
-    sup_mesh = np.array([cjc_x_mesh + sup[0] * k_scale, 0.0, cjc_z_mesh + sup[1] * k_scale])
-    sup_model, _ = to_model(sup_mesh)
-    m4 = {"thorax_length_mm": _mm(L_thorax), "thorax_length_address": "snapshot#/thorax_length", "scale": float(k_scale), "dumas_sup_mm": sup,
-          "mesh_cjc_mm": {"x_centre_line": _mm(cjc_x_mesh), "z": _mm(cjc_z_mesh)}, "sup_mesh_mm": [_mm(v) for v in sup_mesh], "sup_model_mm": [_mm(v) for v in sup_model],
-          "registration_places_sup": False, "registration_sup_below_cjc_mm": _mm(read_address(root, (TRUNK_REGISTRATION, "/mesh/sup_below_cjc_mm"))),
-          "registration_note": f"the trunk registration uses SUP's height only, as a CJC cross-check ({TRUNK_REGISTRATION}#/mesh/sup_below_cjc_mm); it places no SUP point",
-          "rows": []}
+    sup_model, m4 = sup_node(root, snap, to_model)
+    m4["rows"] = []
     for cc in C_ROWS_MM:
         node = sup_model + np.array([0.0, -cc, 0.0])
-        seg_vec = sjc - node
-        length = float(np.linalg.norm(seg_vec))
-        dirn = seg_vec / length
-        mid = 0.5 * (node + sjc)
-        ts = np.linspace(0.0, length, int(np.ceil(length / 0.5)) + 1)
-        held = thorax.held(node + ts[:, None] * dirn)
-        out_idx = np.flatnonzero(~held)
-        switch = float(ts[out_idx[0]]) if len(out_idx) else None
-        row = {"c_mm": cc, "node_mm": [_mm(v) for v in node], "length_mm": _mm(length), "leaves_thorax_region_at_mm_from_node": _mm(switch) if switch is not None else None,
-               "node_inside_thorax_region": bool(held[0]), "node_thorax_sd_mm": _mm(thorax.sd(node[None])[0])}
-        for on in (False, True):
-            def cap(r, on=on):
-                return placed({"type": "capsule", "radius": r, "length": length}, mid, dirn)
-            r = bisect(lambda r: room.ok(cap(r), "S", on), R_BRACKET_MM)
-            b = room.binding(cap(r + BISECT_TOL_MM), "S", on)
-            b["at_mm_from_node"] = _mm((np.asarray(b["point_mm"]) - node) @ dirn)
-
-            def ball(r, on=on):
-                return placed({"type": "capsule", "radius": r, "length": 0.0}, node, dirn)
-            rb_ = bisect(lambda r: room.ok(ball(r), "T", on), R_BRACKET_MM)
-            row["on" if on else "off"] = {"capsule_radius_mm": _mm(r), "capsule_binding": b, "node_ball_radius_mm": _mm(rb_),
-                                          "node_ball_binding": room.binding(ball(rb_ + BISECT_TOL_MM), "T", on)}
-        m4["rows"].append(row)
+        m4["rows"].append({"c_mm": cc, **m4_corridor(room, thorax, sjc, node)})
 
     return {
         "schema": "shoulder-room/1", "generated_by": "analysis/shoulder_room.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
