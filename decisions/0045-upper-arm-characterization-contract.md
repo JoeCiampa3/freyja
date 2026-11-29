@@ -103,3 +103,11 @@ Gates for the schema leaf:
 - *A bump to thread-record/3.* It rewrites every record for an optional field.
 - *Shoulder ROM now.* It waits on the shoulder concept.
 - *Positions stated finer than the anchor's bar.* They carry false precision.
+
+## Amendments
+
+- 2026-11-29. Pointer; this record's decisions stand.
+  - (1) adr-0025 D7(g) settles D5(e)'s provisional flag: lc.fall-shoulder-lateral is a structural load on seg.upper_arm, not a clearance constraint. Its force passes through the upper arm's proximal structure and the gimbal bypass into the clavicle.
+  - (2) adr-0025 D7(h) moves the hand-and-arm zone's housing from upper_arm to thorax. lc.fall-hand-arm, and lc.fall-hand-arm-backward once recorded, therefore carry `contact_in: seg.upper_arm`, so D5(c)'s reading rule keeps them on the upper arm. `seg.upper_arm`'s derived `fall_cases` becomes empty, and its `fall_contacts` holds all three arm and shoulder cases.
+  - (3) D3(a)'s shoulder interface origin, "the sheet's, through the trunk registration", is adr-0025 D5(a)'s envelope SJC. It is not the model's `upper_arm_right` position, which sits 37.79 mm posterior (memo 68).
+  - Cause: adr-0025.

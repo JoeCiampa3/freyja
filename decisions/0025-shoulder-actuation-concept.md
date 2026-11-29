@@ -230,3 +230,7 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
 - The shoulder mounts' moment rating (adr-0008 D6h).
 - The member's feasibility (D8c) and the round yield surface (D7d), both for the shoulder detail design.
 - Fall-inputs brief T2 (backward energy script), held.
+
+## Amendments
+
+- 2026-11-29. Factual correction; no decision changes. D7(h) said "The thorax claim becomes 0.50 kg". The 0.50 kg is the two zones' share: 0.30 kg lateral shoulder and 0.20 kg hand-and-arm. The thorax's total fall claim, with the back and chest zones, becomes 1.30 kg (was 1.20). The upper arm's goes from 0.30 kg to 0, and the total from 3.50 to 3.30 kg, as stated. Cause: Claude's check while writing adr-0037's Revisions entry.
