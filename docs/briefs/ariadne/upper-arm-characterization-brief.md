@@ -196,3 +196,84 @@ The brief's method forbids changing a criterion to make a result pass. These cha
 **Stop and ask before:** changing the measure's definition beyond the zone exclusion; a zone height other than `ZONE_H_MM` as the basis; reading the cache from anything except the T7 script and its test; subtracting M3 from any volume; any change under `tools/envelope/`.
 
 **Checkpoint G (close-out).** Memo with the amended gate table (G-G1 to G-G8, V1 to V4), the M1 table with first contact and the sensitivity rows, M2, M3 per body, T7b's decomposition, timings, findings, questions. Recommend sign-off of `rm.v1-upper-arm-geometry-extracted` or say what blocks it. `fy state`, stop. Do not start Group L.
+
+
+## Amendment 2 (2026-11-29): Group L resumes after adr-0025
+
+This amendment:
+- adds T7e and T7f and Checkpoint E;
+- supersedes the Run order's sentence on what Group L waits on, G-L5's case list, all of G-L6, T10's lateral and backward items, T5's `fall_flags` entry for lc.fall-shoulder-lateral, and the thread-record clause of "What this brief does not do".
+
+Everything else above, Amendment 1 included, stands.
+
+Read first: adr-0025 (all of it, its Amendments included); the 2026-11-29 entries in adr-0037's Revisions and adr-0045's Amendments; and memo 71's and memo 72's decision summaries. Tag: Delegate.
+
+### Why it changes
+
+The brief said that a change by adr-0025 to anything Group L assumes is a finding at L's T0, and that Joe overwrites the brief. adr-0025 changes three such things:
+1. **lc.fall-shoulder-lateral is structural on the upper arm** (adr-0025 D7(g)), not a clearance constraint. Its force passes through the upper arm's proximal structure and the gimbal bypass into the clavicle (D6(e)).
+2. **The hand-and-arm zone is housed in the thorax** (D7(h)). The absorbers are clavicle structure. So lc.fall-hand-arm needs `contact_in: seg.upper_arm`; without it, adr-0045 D5(c)'s reading rule would drop it from the upper arm.
+3. **The backward arrest exists** (D7(f)) and gets its record here.
+
+The new criteria below are authored before the work.
+
+### Ground rules added
+
+- This amendment may edit lc.fall-hand-arm (T7e), create lc.fall-hand-arm-backward as `proposed` (T7e), and edit the T5 inputs file (T7f).
+- No other thread record changes. No record is set `active`.
+- T7e and T7f are coupled: the inputs test reads the cases T7e writes. Say so before building, and commit them together (rule 10).
+
+### Tasks
+
+**T7e. Thread records (tests first).**
+- `lc.fall-hand-arm`: `zone_in: seg.thorax`; add `contact_in: seg.upper_arm`; add adr-0025 D7(h) to `evidence`. One sentence in `notes`: the housing moved under adr-0025 D7(h), and the contact stays the upper arm's.
+- New `lc.fall-hand-arm-backward`, as `rm.v1-fall-case-arm-backward`'s body specifies:
+  - zone `hand-arm`; direction "backward arrest on one arm; no sharing";
+  - `energy_j: 430`; `energy_basis`: "assumed equal to the forward case (adr-0008 D6(c))";
+  - `zone_in: seg.thorax`, `contact_in: seg.upper_arm`;
+  - `independent_source_required: true`; evidence adr-0025 D7(f) and adr-0008 D6(c);
+  - `notes` in the style of lc.fall-hand-arm's. They state that no committed script backs the 430 J (fall-inputs brief T2, held) and that the heel-pivot check (420 to 427 J) covers arms leaning toward the feet only.
+
+**T7f. Inputs file.** In `data/characterization/inputs/upper_arm.yaml`:
+- `fall_flags`:
+  - lc.fall-shoulder-lateral: `structural`, `provisional: false`, source adr-0025 D7(g);
+  - add lc.fall-hand-arm-backward: `structural`, source adr-0025 D7(f) and D7(e).
+- `fall_contact_points`:
+  - add lc.fall-shoulder-lateral: contact at memo 59's station (upper_arm_R s = 40, lateral normal), rating 30 kN along the inward contact normal, source adr-0025 D7(e);
+  - add lc.fall-hand-arm-backward: contact at the wrist (adr-0008 D5), rating 30 kN axial compression along the hand-to-shoulder line, source adr-0008 D6(f) and adr-0025 D7(e).
+- `tests/test_characterization_inputs.py` checks each value against its clause's text, as for every other entry.
+
+Gates for T7e and T7f:
+- **G-E1.** `fy thread build` reports 0 errors and 0 warnings.
+- **G-E2.** `seg.upper_arm`'s derived `fall_cases` is empty. Its `fall_contacts` is exactly [lc.fall-hand-arm, lc.fall-hand-arm-backward, lc.fall-shoulder-lateral].
+- **G-E3.** `seg.thorax`'s `fall_cases` gains exactly lc.fall-hand-arm and lc.fall-hand-arm-backward. Every other segment's `fall_cases` and `fall_contacts` is byte-identical to before.
+- **G-E4.** Both cases derive `sourcing: sourced`, every evidence entry resolving.
+- **G-E5.** The inputs test passes with the new entries. A mutation that sets the lateral flag back to `clearance` fails it, because adr-0025 D7(g) says structural.
+- **G-E6.** The full suite passes. No stamp, work status or other record changes.
+
+**Checkpoint E.** A short memo: gate table, the two record diffs, the inputs diff, findings. `fy state`, stop. Joe signs off `rm.v1-fall-case-arm-backward`. Group L starts in the next session, once `fy roadmap` shows `rm.v1-upper-arm-loads-computed` ready.
+
+### Group L amended
+
+- **G-L5 (replaced).** The fall cases in the output are exactly `seg.upper_arm`'s `fall_cases` ∪ `fall_contacts`, read from the derived document: lc.fall-hand-arm, lc.fall-hand-arm-backward and lc.fall-shoulder-lateral. Each carries its flag and the flag's basis from the inputs file. Mutation: removing a flag from the inputs fails generation.
+- **G-L6 (replaced).** The shoulder-lateral row carries:
+  - the station and normal from `data/falls/room.json`;
+  - the energy from the case record (540 J);
+  - the skin depth along the normal from the CSV (34.30 mm);
+  - the flag `structural`, with its basis adr-0025 D7(g);
+  - the rating 30 kN along the inward normal (adr-0025 D7(e)).
+  - The wrench at the shoulder frame: the 30 kN force along the normal through the contact point, and its moment about the SJC from the contact station's position. Label that moment as the one the upper arm's proximal structure and the gimbal bypass carry: adr-0025 D6(e) makes the gimbal a near-pin at fall forces, so its actuators carry none of it. Report its magnitude.
+  - The wrench at the elbow frame is zero: the contact is proximal of the elbow. Say so.
+- **T10 (amended).**
+  - *lc.fall-hand-arm-backward* is computed as lc.fall-hand-arm is: energy and direction from its record, contact at the wrist, the 30 kN rating as compression along the hand-to-shoulder line at the extension stop, the wrench at both frames with G-L4's moment band.
+  - *lc.fall-shoulder-lateral*: G-L6 as amended.
+  - adr-0008 D6(h)'s off-line moment on the shoulder mounts is carried as open, owned by the shoulder detail design (adr-0025 D7(e)), not by `rm.v1-shoulder-concept`.
+
+### Report as a finding
+
+- If adr-0025 D7(e)'s rating cannot be stated as a wrench in the shoulder frame without choosing a contact geometry the brief does not give, report it and carry the force alone.
+
+### Prerequisites for Joe
+
+- Commit this amendment with the adr-0037, adr-0045 and adr-0025 amendment edits and the expanded `rm.v1-fall-case-arm-backward` node. `CLAUDE.md`'s Current Ariadne brief line points here.
+- Prompt Code with this brief's path, its `sha256sum` prefix and "Amendment 2, T7e and T7f".
