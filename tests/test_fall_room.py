@@ -126,3 +126,41 @@ def test_g4_every_zone_has_an_outcome(outputs):
 def test_the_spine_registries_belong_to_the_ledgers_they_are_read_with(outputs):
     d = json.loads(outputs[0])
     assert all(v["ties"] for v in d["registry_ties"].values())
+
+
+# ---- G5 (shoulder fall arc brief, T1): memo 59's two "mesh SJC x" rows take the SJC from shoulder-room R1's chain -------------------------------
+
+PRE_FIX = ROOT / "tests" / "fixtures" / "falls" / "room_pre_t1.json"   # data/falls/room.json as committed at 8b822f7, before T1
+MEMO68_SJC_X_LEDGER_MM = -5.12                                        # memo 68 finding 3: R1's SJC x in the thorax ledger frame
+SJC_X_TOL_MM = 0.01                                                   # G5
+MESH_ROWS = "mesh SJC x"
+
+
+def _strip_rows(d):
+    """The output without its banner keys and without the two rows T1 changes."""
+    d = json.loads(json.dumps(d))
+    for k in ("generated_by", "inputs"):
+        d.pop(k, None)
+    sh = d["zones"]["shoulder"]
+    sh["variants"] = [v for v in sh["variants"] if MESH_ROWS not in v["label"]]
+    return d
+
+
+def test_g5_the_sjc_x_comes_from_the_shoulder_room_chain_by_import():
+    src = (ROOT / "analysis" / "fall_room.py").read_text(encoding="utf-8")
+    assert "def conformed_sjc" not in src                      # shared through an import, not a copy
+    assert fr.conformed_sjc.__module__ == "shoulder_room"
+    assert fr.envelope_sjc_x_ledger_mm(ROOT) == pytest.approx(MEMO68_SJC_X_LEDGER_MM, abs=SJC_X_TOL_MM)
+
+
+def test_g5_the_two_mesh_sjc_rows_are_at_r1s_x(outputs):
+    rows = [v for v in json.loads(outputs[0])["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]
+    assert len(rows) == 2
+    for v in rows:
+        assert f"({MEMO68_SJC_X_LEDGER_MM:.2f} mm)" in v["label"], v["label"]
+
+
+def test_g5_every_other_value_is_unchanged(outputs):
+    before = json.loads(PRE_FIX.read_text(encoding="utf-8"))
+    assert len([v for v in before["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]) == 2
+    assert _strip_rows(json.loads(outputs[0])) == _strip_rows(before)

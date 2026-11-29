@@ -24,6 +24,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from envelope import bodies, frames, masses, register, trial  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "analysis"))
+from shoulder_room import conformed_sjc  # noqa: E402  (shoulder-room Amendment 1 R1's chain, shared; shoulder fall arc brief, T1)
+
 BASELINE_MESH = "data/makehuman/freyja-body-v3.obj"     # adr-0042
 OUT = "data/falls/room.json"
 SHELL_MM = 5.0                                           # adr-0007 D4
@@ -320,7 +323,7 @@ def build(root: Path = ROOT) -> dict:
     trow = led["thorax"].row(sjc_below)
     inboard = []
     for label, x in (("model SJC x", _snapshot(root, "upper_arm_right_pos_x") * 1000.0 - hjc_x),
-                     ("mesh SJC x", sjc_x)):
+                     ("mesh SJC x through the trunk map (shoulder-room R1)", envelope_sjc_x_ledger_mm(root))):
         for sublabel, cyls in (("spine modules in the thorax", thorax_cyl), ("modules elsewhere, corridor only", corridor)):
             d, c = nearest((x, -lateral_sjc), (0.0, 1.0), sjc_below, cyls)
             d, name, clearance = (lateral_sjc, "the midline (nothing named on the ray)", 0.0) if c is None else (d, c["id"], c["clearance"])
@@ -366,6 +369,15 @@ def build(root: Path = ROOT) -> dict:
     }
     return {"schema": "fall-room/1", "generated_by": "analysis/fall_room.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {}, "baseline_mesh": BASELINE_MESH, "shell_mm": SHELL_MM,
             "strokes_mm_by_cap_kN": strokes, "registry_ties": ties, "zones": zones}
+
+
+def envelope_sjc_x_ledger_mm(root: Path) -> float:
+    """The shoulder-room brief's R1 SJC x in the thorax ledger frame (memo 68 finding 3): the arm ledger's mesh SJC through the trunk map (`conformed_sjc`, imported from
+    analysis/shoulder_room.py), less the thorax ledger origin's x, which is the pelvis origin's (hip_registration.json), as `build` places it."""
+    env = Path(root) / "data/envelope"
+    ua = yaml.safe_load((env / "upper_arm_R.yaml").read_text(encoding="utf-8"))
+    pelvis_o = json.loads((env / "hip_registration.json").read_text(encoding="utf-8"))["origins_conformed_mm"]["pelvis"]
+    return float(conformed_sjc(root, ua)[1][0] - pelvis_o[0])
 
 
 def _snapshot(root: Path, key: str) -> float:

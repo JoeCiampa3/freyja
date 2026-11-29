@@ -444,19 +444,27 @@ def unheld_sheet(room: Room) -> dict:
 
 # ---- build ------------------------------------------------------------------------------------------------------------------------------
 
-def envelope_sjc(root, thorax_meta, arm_ledger):
-    """Amendment 1, R1: the arm ledger's mesh SJC through the trunk map, less the thorax origin, into the thorax model frame. Also the map itself (R4)."""
+def conformed_sjc(root, arm_ledger):
+    """Amendment 1, R1, up to the conformed frame: the arm ledger's mesh SJC through the trunk map (`bodies.trunk_map(...).apply`), from tracked inputs.
+    Returns (the mesh SJC, the conformed SJC, the trunk map). `analysis/fall_room.py` imports it (shoulder fall arc brief, T1)."""
+    root = Path(root)
     inp = trial.load_inputs(root, root / MESH)
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, "chords")
     tm = bodies.trunk_map(inp, reg, masses.load_dumas_table1(root))
+    mesh_sjc = np.asarray(arm_ledger["mesh_nodes_mm"]["sjc"], float)
+    return mesh_sjc, tm.apply(np.atleast_2d(mesh_sjc))[0], tm
+
+
+def envelope_sjc(root, thorax_meta, arm_ledger):
+    """Amendment 1, R1: the arm ledger's mesh SJC through the trunk map, less the thorax origin, into the thorax model frame. Also the map itself (R4)."""
+    mesh_sjc, _, tm = conformed_sjc(root, arm_ledger)
     origin = np.asarray(thorax_meta["origin_xyz"], float)
     off = np.asarray(frames.segment_offset_mm(THORAX, thorax_meta), float)
 
     def to_model(p_mesh):
         conformed = tm.apply(np.atleast_2d(np.asarray(p_mesh, float)))[0]
         return conformed - origin - off, conformed
-    mesh_sjc = np.asarray(arm_ledger["mesh_nodes_mm"]["sjc"], float)
     sjc, conf = to_model(mesh_sjc)
     return sjc, {"mesh_mm": [_mm(v) for v in mesh_sjc], "conformed_mm": [_mm(v) for v in conf], "shear_above_hip_mm": [_mm(v) for v in tm.shear_hjc],
                  "thorax_origin_xyz_mm": [_mm(v) for v in origin], "thorax_model_to_segment_mm": [_mm(v) for v in off]}, to_model
