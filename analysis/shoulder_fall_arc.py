@@ -7,8 +7,9 @@ by `analysis/shoulder_room.envelope_sjc`, imported, never retyped. The pivot P(c
 (`shoulder_room.sup_node`, the same chain) moved posteriorly by the inset i. u_c = (SJC - P) / |SJC - P| points laterally.
 
 The moving set (a proxy, decision 2): the joint ball B (centre SJC, radius R_B from data/shoulder/room.json, already less t) and the clavicle capsule
-from P to the SJC, radius r_c: memo 70's M4 capsule radius at that c and reservation state, read by address at i = 0 and recomputed by M4's rule
-(`shoulder_room.m4_corridor`) at i > 0. The fixed set: reservations on, every component of data/envelope/reserved/thorax.yaml with its clearance;
+from P to the SJC, radius r_c: memo 70's M4 capsule radius at that c with reservations on, read by address at i = 0 and recomputed by M4's rule
+(`shoulder_room.m4_corridor`) at i > 0, in both reservation states (Joe's ruling on memo 71 Q1 (a)); the off-state radius is still reported in the
+P-A table. The fixed set: reservations on, every component of data/envelope/reserved/thorax.yaml with its clearance;
 off, nothing from that file; for the axial paths always the left side's rest set, the right one mirrored in y = 0, clearance 0. Every s_avail is an
 upper bound with respect to unplaced thorax hardware.
 
@@ -64,7 +65,8 @@ ENERGY = {"shoulder_lateral": ("thread/records/lc.fall-shoulder-lateral.yaml", "
 EXTENSION_KEY = "shoulder_extension"                                              # snapshot#/shoulder_extension, degrees
 ZONE_FAMILIES = {"hand_arm": ("forward", "sideways", "backward"), "shoulder_lateral": ("lateral",)}
 STATES = ("off", "on")
-PATHS = ("R", "A-A", "A-B")
+MEMBER_STATE = "on"                # Joe's ruling on memo 71 Q1 (a), shoulder demand brief T0a: the member capsule takes the on-state radius in both states
+PATHS =("R", "A-A", "A-B")
 
 SJC_TOL_MM = 0.01                  # G1: the SJC and P(c, 0) against data/shoulder/room.json
 LENGTH_TOL_MM = 0.1                # G1: |SJC - P| against memo 70's M4 lengths
@@ -614,8 +616,8 @@ def build(root: Path = ROOT, only=None) -> dict:
             a = float(f @ -uc)
             lev = float(np.linalg.norm(np.cross(r0, f)))
             for st in STATES:
-                r_c = g["r_c"][st]
-                rest = [Part("ball", sjc, sjc, R_B), Part("capsule", P, sjc, r_c)]
+                r_c = g["r_c"][MEMBER_STATE]
+                rest =[Part("ball", sjc, sjc, R_B), Part("capsule", P, sjc, r_c)]
                 fixed = module_set if st == "on" else []
                 left = left_items(rest)
                 res, paths_built = {}, {}

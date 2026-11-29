@@ -258,12 +258,19 @@ def test_g2_in_the_output(committed):
     assert g["radius_dev_max_mm"] <= fa.KINEMATIC_TOL_MM and g["s_dev_max_mm"] <= fa.KINEMATIC_TOL_MM and g["pass"]
 
 
-@pytest.mark.xfail(strict=True, reason="G4 fails by construction (memo 71 finding 1): the moving set's capsule radius differs by reservation state, so at c = 15 with an "
-                   "inset the off-state member (r_c 23.5 to 24.3 mm > c) overlaps its mirror at rest and binds at s = 0 while the thinner on-state member moves. "
-                   "Owner: Joe. Remove when the brief's G4 or the moving set's radius rule is revised. Review by 2026-12-13.")
 def test_g4_on_never_above_off_in_the_output(committed):
     g = committed["gates"]["G4"]
     assert g["pass"], g["violations"][:5]
+
+
+def test_the_member_radius_is_the_on_state_radius_in_both_states(committed):
+    """Joe's ruling on memo 71 Q1 (a), shoulder demand brief T0a: one moving set per (c, i), the member capsule at the on-state radius in both states."""
+    on = {(r["c_mm"], r["i_mm"]): r["r_c_mm"] for r in committed["rows"] if r["state"] == "on"}
+    pa = {(e["c_mm"], e["i_mm"]): e["on"]["capsule_radius_mm"] for e in committed["element"]["P-A"]}
+    for r in committed["rows"]:
+        assert r["r_c_mm"] == on[(r["c_mm"], r["i_mm"])], (r["family"], r["deg"], r["c_mm"], r["i_mm"], r["state"])
+    for k, v in on.items():
+        assert v == pytest.approx(pa[k], abs=1e-4), k
 
 
 def test_every_row_is_present(committed):
