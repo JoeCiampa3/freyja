@@ -50,6 +50,71 @@ def run_page(tmp_path, data, script, with_app=False):
     return read_out(dump_dom(p.resolve().as_uri(), tmp_path))
 
 
+APP_STUB = r"""
+<script>
+window.RESP = __RESP__;
+window.errors = []; window.calls = []; window.uncaptured = [];
+window.addEventListener("error", (e) => window.errors.push(String(e.message)));
+window.addEventListener("unhandledrejection", (e) => window.errors.push("rejection: " + e.reason));
+window.fetch = (url, opts) => {
+  url = String(url); const method = (opts && opts.method) || "GET"; window.calls.push([url, method]);
+  const r = window.RESP[method + " " + url];
+  if (!r) { window.uncaptured.push(method + " " + url); return Promise.resolve({ ok: false, status: 599, headers: { get: () => null }, json: () => Promise.resolve({ error: "not captured: " + url }) }); }
+  return Promise.resolve({ ok: r[0] < 400, status: r[0], headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(JSON.stringify(r[1]))) });
+};
+window.EventSource = function () { window.es = this; this.listeners = {}; this.addEventListener = (n, f) => { this.listeners[n] = f; }; setTimeout(() => this.onopen && this.onopen(), 0); };
+</script>
+"""
+
+APP_TEST = r"""
+<pre id="out">pending</pre>
+<script>
+(async () => {
+  const D = window.DATA, fails = []; let checks = 0; const extra = {};
+  const check = (name, ok, detail) => { checks++; if (!ok) fails.push(name + (detail === undefined ? "" : ": " + JSON.stringify(detail))); };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const go = async (hash, ms) => { location.hash = hash; await sleep(ms || 250); };
+  const key = (k, target) => (target || document.body).dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+  const click = (el) => el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  try {
+    await sleep(400);
+__SCRIPT__
+    check("no script errors", window.errors.length === 0, window.errors);
+  } catch (e) { fails.push("exception: " + e + " " + (e.stack || "")); }
+  extra.uncaptured = window.uncaptured;
+  document.getElementById("out").textContent = JSON.stringify(Object.assign({ fails, checks }, extra));
+})();
+</script>
+"""
+
+
+def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None):
+    """Run the app's real page (index.html and its scripts as the App serves them) with every response it asks for captured beforehand from
+    App.handle(targets: "GET /api/..." or "/api/..."). Returns the output of the script (which runs after boot)."""
+    host = host or {"Host": "127.0.0.1:8765"}
+    site = tmp_path / "site"
+    site.mkdir(exist_ok=True)
+    page = app.handle("GET", "/", host).body.decode("utf-8")
+    for src in re.findall(r'<script[^>]*\bsrc="([^"]+)"', page):
+        r = app.handle("GET", src, host)
+        assert r.status == 200, src
+        name = src.rsplit("/", 1)[-1]
+        (site / name).write_bytes(r.body)
+        page = page.replace(f'src="{src}"', f'src="{name}"')
+    resp = {}
+    for t in targets:
+        method, url = t.split(" ", 1) if " " in t else ("GET", t)
+        r = app.handle(method, url, {**host, "X-Roadmap-Token": app.token, "Origin": "http://" + host["Host"]})
+        resp[f"{method} {url}"] = [r.status, json.loads(r.body.decode("utf-8")) if r.body else None]
+    first = page.index("<script")
+    page = page[:first] + APP_STUB.replace("__RESP__", json.dumps(resp).replace("</", "<\\/")) + \
+        "<script>window.DATA = " + json.dumps(data or {}).replace("</", "<\\/") + ";</script>" + page[first:]
+    page = page.replace("</body>", APP_TEST.replace("__SCRIPT__", script) + "</body>")
+    (site / "index.html").write_text(page, encoding="utf-8")
+    return read_out(dump_dom((site / "index.html").resolve().as_uri() + start, tmp_path))
+
+
 def utf16(text, i):
     """The UTF-16 offset JavaScript reports for Python's code-point offset i."""
     return len(text[:i].encode("utf-16-le")) // 2

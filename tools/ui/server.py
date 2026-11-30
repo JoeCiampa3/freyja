@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import peek, repo, threadview
+from . import peek, repo, threadview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -121,6 +121,8 @@ class App:
             return _json(status, doc)
         if raw:
             return Response(200, {"Content-Type": repo.RAW_TYPES[suffix], "Cache-Control": "no-store"}, data)
+        doc.update(views.extras(e.path, doc, data, self.thread.get if self.thread.has_thread() else None))
+        doc["mentions"] = self.index.mentions(e.path)
         return _json(200, doc)
 
     def _history(self, query, h) -> Response:

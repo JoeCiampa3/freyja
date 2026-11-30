@@ -32,6 +32,8 @@ INPUTS_RE = re.compile(r"(?:snapshot |inputs )?sha256:([0-9a-f]{12})")
 SCHEMA_LINE = re.compile(r"^schema:[ \t]*['\"]?([A-Za-z0-9._-]+/[0-9]+)['\"]?[ \t]*$", re.M)  # a top-level `schema:` in YAML or front matter
 COMMENT_MARKS = re.compile(r"^\s*(?:<!--|#+|//|/\*+|\*|;+|--)\s*|\s*(?:-->|\*/)\s*$")
 THREAD_GENERATED = ("thread/derived/", "thread/dossiers/", "thread/graph.json", "thread/STATUS.md")
+SEARCH_MAX = 2 * 1024 * 1024  # bytes: text files up to this size are searched (the brief, T6) and scanned for mentions
+MENTIONS_MAX = 50  # lines listed in a file page's "mentioned in" panel
 FRESH_S = 0.5  # s: requests within this long of the last poll reuse it (a poll costs about 28 ms on the real repo; a page asks several things at once)
 
 
@@ -203,6 +205,7 @@ class RepoIndex:
         self._gitdir = None
         self.fresh_s = FRESH_S
         self._polled = 0.0
+        self._texts: dict = {}  # path -> ((mtime, size), text): the search and mention cache
 
     # -- the signature, cheap enough to poll (G-A11)
     def _git_sig(self):
@@ -411,6 +414,39 @@ class RepoIndex:
                 files.setdefault(top, []).append(f)
             res.append({"hash": h, "date": date, "author": author, "subject": subject, "files": {k: sorted(v) for k, v in sorted(files.items())}})
         return res
+
+    def texts(self) -> dict:
+        """{path: text} of every tracked text file up to SEARCH_MAX bytes, read again only when its mtime or size changed."""
+        out = {}
+        for p in self.paths:
+            e = self.entries[p]
+            if e.binary or e.size > SEARCH_MAX:
+                continue
+            c = self._texts.get(p)
+            if c and c[0] == (e.mtime, e.size):
+                out[p] = c[1]
+                continue
+            try:
+                t = decode((self.root / p).read_bytes())
+            except OSError:
+                t = None
+            if t is not None:
+                self._texts[p] = ((e.mtime, e.size), t)
+                out[p] = t
+        return out
+
+    def mentions(self, path: str, limit=MENTIONS_MAX) -> list:
+        """The lines of other tracked text files that name the path: [{path, line, text}], by path then line, at most `limit`."""
+        out = []
+        for p, t in sorted(self.texts().items()):
+            if p == path or path not in t:
+                continue
+            for n, line in enumerate(t.splitlines(), 1):
+                if path in line:
+                    out.append({"path": p, "line": n, "text": line.strip()[:200]})
+                    if len(out) >= limit:
+                        return out
+        return out
 
     def status_doc(self) -> dict:
         return {"head": self.head, "dirty": sorted(self.dirty), "untracked": list(self.untracked), "problems": list(self.problems)}

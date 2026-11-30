@@ -303,7 +303,268 @@
     VIEWS[n] = later("Library", "Part C of the brief", "Decisions, memos, briefs, schemas and checks get their own pages with Part C. Their files are browsable now:",
       [["decisions", "decisions"], ["memos", "docs/memos"], ["briefs", "docs/briefs"], ["schemas", "docs/schemas"]]);
   VIEWS.home = later("Freyja", "", "The front door arrives with T7.", []);
-  VIEWS.files = later("Files", "", "The file views arrive with T5.", []);
+
+  /* ---------------------------------------------------------------- Files (T5) */
+  const FILES = { open: new Set(), recent: null, schemas: new Map(), treeScroll: 0 };
+  const ARRAY_SHOWN = 20; // items of a long array shown before "and k more" (the brief)
+  const KIND_MARK = { generated: ["◆", "gen"], authored: ["●", "auth"], unmarked: ["○", "unm"] };
+  async function recentPaths() {
+    if (FILES.recent) return FILES.recent;
+    const r = await api("/api/ui/commits?n=10");
+    const s = new Set();
+    for (const c of (r.body && r.body.commits) || []) for (const fs of Object.values(c.files)) fs.forEach((f) => s.add(f));
+    FILES.recent = s;
+    return s;
+  }
+  function hideGenerated() { return pref("hideGenerated") === "1"; }
+  function visibleFiles() { return (S.index ? S.index.files : []).filter((f) => !hideGenerated() || f.kind !== "generated"); }
+  function kindMark(kind) { const [g, c] = KIND_MARK[kind] || ["?", "unm"]; return h("span", { class: "mk " + c, title: kind, "aria-label": kind }, g); }
+  function fileRow(f, recent, cur) {
+    return h("div", { class: "row" + (f.path === cur ? " cur" : "") }, h("span", { class: "tog" }), kindMark(f.kind),
+      h("a", { class: "nm", href: L.routeFormat({ name: "files", path: f.path }), title: f.path }, f.path.split("/").pop()),
+      f.dirty ? h("span", { class: "dirty", title: "uncommitted changes" }, "M") : null,
+      recent.has(f.path) ? h("span", { class: "recent", title: "changed in the last 10 commits" }, "●") : null,
+      h("span", { class: "meta" }, L.fmtBytes(f.size)));
+  }
+  function treeList(node, recent, cur, depth) {
+    const ul = h("ul");
+    for (const d of node.dirs) {
+      const open = FILES.open.has(d.path);
+      const desc = S.index.dirs[d.path];
+      const li = h("li");
+      const tog = h("button", { class: "tog", type: "button", "aria-expanded": open ? "true" : "false", "aria-label": (open ? "Collapse " : "Expand ") + d.path,
+        onclick: () => { if (FILES.open.has(d.path)) FILES.open.delete(d.path); else FILES.open.add(d.path); render(); } }, open ? "▾" : "▸");
+      add(li, h("div", { class: "row" + (d.path === cur ? " cur" : ""), style: "padding-left:" + depth * 12 + "px" }, tog,
+        h("a", { class: "nm", href: L.routeFormat({ name: "files", path: d.path }), title: desc ? desc.description : d.path }, d.name + "/"),
+        h("span", { class: "meta" }, d.count)));
+      if (open) add(li, treeList(d, recent, cur, depth + 1));
+      ul.append(li);
+    }
+    for (const f of node.files) { const row = fileRow(f, recent, cur); row.style.paddingLeft = depth * 12 + "px"; ul.append(h("li", null, row)); }
+    return ul;
+  }
+  VIEWS.files = async (main, r, live) => {
+    const wrap = h("div", { class: "sec-files" });
+    add(main, wrap);
+    const recent = await recentPaths();
+    if (!live()) return;
+    const parts = (r.path || "").split("/");
+    for (let i = 1; i < parts.length + (S.known.dirs.has(r.path) ? 1 : 0); i++) FILES.open.add(parts.slice(0, i).join("/"));
+    const tree = L.treeOf(visibleFiles());
+    const hide = h("input", { type: "checkbox", id: "hidegen", onchange: (ev) => { pref("hideGenerated", ev.target.checked ? "1" : null); render(); } });
+    hide.checked = hideGenerated();
+    const treeEl = h("div", { class: "tree", "aria-label": "Tracked files" },
+      h("div", { class: "tools" }, h("label", { for: "hidegen", class: "small" }, hide, " hide generated"),
+        h("span", { class: "small muted", style: "margin-left:auto" }, S.index.files.length + " tracked")),
+      treeList(tree, recent, r.path, 0));
+    const content = h("div", { class: "content" });
+    add(wrap, treeEl, content);
+    treeEl.scrollTop = FILES.treeScroll;
+    treeEl.addEventListener("scroll", () => { FILES.treeScroll = treeEl.scrollTop; });
+    if (!r.path || S.known.dirs.has(r.path)) return dirPage(content, r.path || "", recent);
+    if (S.known.paths.has(r.path)) return filePage(content, r, recent, live);
+    add(content, section("", pageHead("Not a tracked file", h("span", { class: "mono" }, r.path)),
+      h("p", null, "The app serves only the files git tracks. ", h("a", { href: L.routeFormat({ name: "search", q: r.path }) }, "Search for it"), ".")));
+  };
+
+  function dirPage(content, dir, recent) {
+    const node = L.subtree(L.treeOf(visibleFiles()), dir);
+    const desc = dir ? S.index.dirs[dir] : null;
+    const page = section("", pageHead(dir ? dir + "/" : "The repository", desc ? desc.description : dir ? h("span", { class: "muted" }, "No CONVENTIONS section 2 row describes this directory.") : (S.index.files.length + " tracked files"),
+      dir ? h("div", { class: "small muted" }, desc ? ["CONVENTIONS section 2: ", h("b", null, desc.kind)] : null, dir ? copyButton(dir, "the path") : null) : null));
+    if (!dir && S.index.layout_problems && S.index.layout_problems.length) add(page, banner("CONVENTIONS section 2: " + S.index.layout_problems.join("; ")));
+    if (!node) { add(content, add(page, h("p", { class: "empty" }, "Nothing here is tracked."))); return; }
+    const t = h("table", { class: "grid dirlist" }, h("tr", null, h("th", null, "name"), h("th", null, "kind"), h("th", null, "size"), h("th", null, "")));
+    for (const d of node.dirs) {
+      const dd = S.index.dirs[d.path];
+      add(t, h("tr", null, h("td", { class: "d" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.name + "/")),
+        h("td", { class: "small muted" }, d.count + " files"), h("td", { class: "small muted nowrap" }, L.fmtBytes(d.size)), h("td", { class: "small" }, dd ? dd.description : "")));
+    }
+    for (const f of node.files) {
+      add(t, h("tr", null, h("td", null, h("a", { href: L.routeFormat({ name: "files", path: f.path }), "data-peek": f.path }, f.path.split("/").pop()),
+        f.dirty ? h("span", { class: "dirty", title: "uncommitted changes" }, " M") : null, recent.has(f.path) ? h("span", { class: "recent", title: "changed in the last 10 commits", style: "color:var(--thread)" }, " ●") : null),
+        h("td", null, kindBadge(f.kind, f.banner)), h("td", { class: "small muted nowrap" }, L.fmtBytes(f.size)), h("td", { class: "small mono" }, f.schema || "")));
+    }
+    add(content, add(page, t));
+  }
+
+  async function filePage(content, r, recent, live) {
+    const res = await api("/api/ui/file?path=" + encodeURIComponent(r.path));
+    if (!live()) return;
+    const d = res.body || {};
+    const meta = S.fileMeta.get(r.path) || d;
+    const head = h("div", { class: "filehead" },
+      h("div", { class: "path" }, r.path, copyButton(r.path, "the path")),
+      h("div", { class: "facts" }, kindBadge(d.kind || meta.kind, d.banner), h("span", null, L.fmtBytes(d.size)),
+        d.schema ? h("span", null, "schema ", d.schema_file ? h("a", { href: L.routeFormat({ name: "files", path: d.schema_file }), "data-peek": d.schema }, d.schema) : h("span", { class: "mono" }, d.schema + " (no schema file declares this $id)")) : null,
+        d.dirty ? h("span", { class: "dirty" }, "uncommitted changes") : null, recent.has(r.path) ? h("span", { style: "color:var(--thread)" }, "● changed in the last 10 commits") : null),
+      d.banner ? h("div", { class: "bannerline", title: "the generated-file banner" }, "GENERATED by " + (d.banner.tool || "?") + (d.banner.inputs ? "  ·  inputs " + d.banner.inputs : "") + "  ·  do not edit; change the inputs and rebuild") : null);
+    const body = h("div", { class: "body" });
+    const side = h("aside", { class: "side" });
+    add(content, h("div", { class: "filepage" }, head, body, side));
+    if (res.status === 413) { add(body, banner("Too large to show here: " + L.fmtBytes(d.size) + ". Open it in the editor.")); }
+    else if (!res.ok) { add(body, banner("Could not read the file: " + (d.error || res.status))); }
+    else await fileBody(body, side, r, d);
+    fileSide(side, r, d);
+  }
+
+  async function fileBody(body, side, r, d) {
+    const p = r.path, ext = (p.split(".").pop() || "").toLowerCase();
+    if (d.consumes_check) add(body, consumesPanel(d.consumes_check));
+    if (d.binary) {
+      if (ext === "png" || ext === "svg") add(body, h("img", { src: "/api/ui/file?path=" + encodeURIComponent(p) + "&raw=1", alt: p, style: "max-width:100%;border:1px solid var(--line);border-radius:4px;background:#fff" }));
+      if (ext === "stl" && d.stl) add(body, stlPanel(d.stl));
+      add(body, h("dl", { class: "kv", style: "margin-top:12px" }, h("dt", null, "sha256"), h("dd", { class: "mono" }, d.sha256, copyButton(d.sha256, "the hash"))));
+      return;
+    }
+    if (ext === "svg") add(body, h("img", { src: "/api/ui/file?path=" + encodeURIComponent(p) + "&raw=1", alt: p, style: "max-width:100%;margin-bottom:12px" }));
+    if (ext === "md") {
+      if (d.front_matter) add(body, d.front_matter.error ? banner("Front matter does not parse: " + d.front_matter.error) : h("div", { class: "front" }, h("h2", { class: "sec" }, "Front matter"), kvOf(d.front_matter.data)));
+      const md = mdEl(L.splitFrontMatter(d.content).body, p, selfHeading);
+      add(body, md.el);
+      const toc = tocEl(md.toc);
+      if (toc) side.prepend(h("section", null, toc));
+      if (r.h) setTimeout(() => scrollToHeading(md.el, r.h), 0);
+      return;
+    }
+    if (ext === "json" || ext === "yaml" || ext === "yml") {
+      if (d.parse_error) { add(body, banner("Does not parse: " + d.parse_error)); add(body, linesView(d.content)); return; }
+      const data = ext === "json" ? JSON.parse(d.content) : d.data;
+      let schema = null;
+      if (d.schema_file) schema = await schemaOf(d.schema_file);
+      add(body, h("div", { class: "small muted", style: "margin-bottom:6px" }, "Click a key to copy its address. ", schema ? "Hover a key for its description from " + d.schema_file + "." : ""));
+      const tree = jsonTree(data, p, schema, r.at);
+      add(body, tree);
+      if (r.at) setTimeout(() => { const el = tree.querySelector("li.hl"); if (el) el.scrollIntoView({ block: "center" }); else toast("No value at " + r.at, true); }, 0);
+      return;
+    }
+    if (ext === "csv" && d.table) { add(body, csvView(d.table, p, r.at)); return; }
+    add(body, linesView(d.content));
+  }
+
+  async function schemaOf(path) {
+    if (!FILES.schemas.has(path)) FILES.schemas.set(path, api("/api/ui/file?path=" + encodeURIComponent(path)).then((r) => { try { return JSON.parse(r.body.content); } catch (e) { return null; } }));
+    return FILES.schemas.get(path);
+  }
+
+  function kvOf(obj) {
+    const dl = h("dl", { class: "kv" });
+    for (const [k, v] of Object.entries(obj || {})) add(dl, h("dt", null, k), h("dd", null, typeof v === "string" ? linkText(v) : linkText(JSON.stringify(v))));
+    return dl;
+  }
+
+  function scalarEl(v) {
+    if (v === null) return h("span", { class: "jv z" }, "null");
+    if (typeof v === "string") return h("span", { class: "jv s" }, h("span", { class: "muted" }, "\""), linkText(v), h("span", { class: "muted" }, "\""));
+    if (typeof v === "number") return h("span", { class: "jv n" }, String(v));
+    return h("span", { class: "jv b" }, String(v));
+  }
+  /** A collapsible tree of a parsed JSON or YAML value; children are built when first opened. */
+  function jsonTree(value, path, schema, at) {
+    const target = at ? (L.addressParts("x#" + at) || { tokens: null }).tokens : null;
+    const onPath = (tokens) => target && tokens.length <= target.length && tokens.every((t, i) => t === target[i]);
+    const node = (key, v, tokens, depth) => {
+      const ptr = L.pointerOf(tokens);
+      const address = path + "#" + ptr;
+      const li = h("li", { "data-ptr": ptr, class: target && tokens.length === target.length && onPath(tokens) ? "hl" : null });
+      const desc = schema && tokens.length ? L.schemaDescription(schema, tokens) : null;
+      const keyEl = key === null ? null : h("span", { class: "jk", title: ptr + (desc ? "\n" + desc : "") + "\nclick to copy " + address, onclick: (ev) => { ev.preventDefault(); copyText(address); } }, key, ": ");
+      if (v !== null && typeof v === "object") {
+        const arr = Array.isArray(v), n = arr ? v.length : Object.keys(v).length;
+        const det = h("details");
+        add(det, h("summary", { class: "jrow" }, keyEl, h("span", { class: "jsum" }, arr ? "[" + n + "]" : "{" + n + "}")));
+        let built = false;
+        const build = () => {
+          if (built) return;
+          built = true;
+          const ul = h("ul");
+          const entries = arr ? v.map((x, i) => [String(i), x]) : Object.entries(v);
+          let shown = arr ? ARRAY_SHOWN : entries.length;
+          if (arr && target && onPath(tokens) && target.length > tokens.length) shown = Math.max(shown, +target[tokens.length] + 1);
+          const put = (from, to) => { for (const [k, x] of entries.slice(from, to)) ul.append(node(k, x, tokens.concat([k]), depth + 1)); };
+          put(0, shown);
+          if (entries.length > shown) {
+            const more = h("li", null, h("button", { class: "more", type: "button", onclick: (ev) => { ev.currentTarget.parentNode.remove(); put(shown, entries.length); } }, "and " + (entries.length - shown) + " more"));
+            ul.append(more);
+          }
+          det.append(ul);
+        };
+        det.addEventListener("toggle", () => { if (det.open) build(); });
+        if (depth < 1 || onPath(tokens)) { det.open = true; build(); }
+        li.append(det);
+      } else li.append(h("div", { class: "jrow" }, keyEl, scalarEl(v)));
+      return li;
+    };
+    return h("div", { class: "jtree" }, h("ul", null, node(null, value, [], 0)));
+  }
+
+  function csvView(t, path, at) {
+    const target = at ? (L.addressParts("x#" + at) || { tokens: [] }).tokens : [];
+    const wrap = h("div");
+    if (t.error) add(wrap, banner("As an address source this CSV does not parse: " + t.error));
+    add(wrap, h("div", { class: "small muted", style: "margin-bottom:6px" }, "CONVENTIONS section 3: the first column is the key, # lines are skipped. Click a cell to copy its address."));
+    const table = h("table", { class: "csv" }, h("tr", null, t.header.map((c) => h("th", null, c))));
+    for (const row of t.rows) {
+      const tr = h("tr");
+      row.forEach((cell, i) => {
+        const a = path + "#" + L.pointerOf(i === 0 ? [row[0]] : [row[0], t.header[i]]);
+        const hit = target.length && row[0] === target[0] && (target.length === 1 ? i === 0 : t.header[i] === target[1]);
+        tr.append(h("td", { class: (i === 0 ? "key" : "") + (hit ? " hl" : ""), title: a, onclick: () => copyText(a) }, cell));
+      });
+      table.append(tr);
+    }
+    add(wrap, h("div", { style: "overflow:auto;max-height:75vh" }, table));
+    if (target.length) setTimeout(() => { const el = wrap.querySelector("td.hl"); if (el) el.scrollIntoView({ block: "center", inline: "center" }); else toast("No cell at " + at, true); }, 0);
+    return wrap;
+  }
+
+  function linesView(text) {
+    const pre = h("div", { class: "lines" });
+    const lines = String(text).split("\n");
+    if (lines.length && lines[lines.length - 1] === "") lines.pop();
+    lines.forEach((ln, i) => { pre.append(h("span", { class: "ln" }, String(i + 1)), ln, "\n"); });
+    return pre;
+  }
+
+  function stlPanel(s) {
+    if (s.error) return banner("Not a readable STL: " + s.error);
+    const f = (v) => v.map((x) => x.toFixed(3)).join(", ");
+    return h("dl", { class: "kv" }, h("dt", null, "triangles"), h("dd", null, String(s.triangles)), h("dt", null, "vertices"), h("dd", null, String(s.vertices)),
+      h("dt", null, "bounds"), h("dd", { class: "mono" }, s.bounds_min ? "[" + f(s.bounds_min) + "] to [" + f(s.bounds_max) + "]" : "empty"),
+      h("dt", null, "units"), h("dd", null, s.units), h("dt", null, "on the body"), h("dd", { class: "muted" }, "the body page arrives with Part C"));
+  }
+
+  function consumesPanel(c) {
+    const det = h("details", { class: "front consumes" });
+    if (c.moved || c.unresolved) det.open = true;
+    const sum = c.whole ? (c.whole.state === "unchanged" ? "inputs unchanged since written" : "inputs moved since written") : c.moved + " moved since written, " + (c.rows.length - c.moved - c.unresolved) + " unchanged";
+    add(det, h("summary", null, h("b", null, "Consumes " + c.rows.length + " addresses: "), sum, c.unresolved ? ", " + c.unresolved + " do not resolve" : ""));
+    if (c.whole) add(det, h("p", { class: "small" }, "Each address is listed without a hash, so only the whole is compared: ", c.whole.rule, ". Written ", h("span", { class: "mono" }, c.whole.written), ", now ", h("span", { class: "mono" }, c.whole.current), "."));
+    const t = h("table", { class: "grid" }, h("tr", null, h("th", null, "address"), h("th", null, "written"), h("th", null, "now"), h("th", null, "")));
+    for (const row of c.rows) add(t, h("tr", null, h("td", null, refEl({ t: "addr", s: row.address, address: row.address })), h("td", { class: "mono small" }, row.written || "–"),
+      h("td", { class: "mono small" }, row.current || "–"), h("td", { class: "small " + (row.state === "unchanged" ? "same" : row.state === "no hash recorded" ? "" : "moved") }, row.state)));
+    return add(det, t);
+  }
+
+  async function fileSide(side, r, d) {
+    const actions = h("section", null, h("h2", { class: "sec" }, "Actions"),
+      h("div", { style: "display:flex;flex-wrap:wrap;gap:6px" },
+        h("button", { type: "button", onclick: () => openInEditor(r.path) }, "Open in editor"),
+        h("span", { class: "muted small", title: "Part B of the brief" }, "Lineage: with Part B")));
+    const mentions = h("section", null, h("h2", { class: "sec" }, "Mentioned in"),
+      d.mentions && d.mentions.length ? h("ul", null, d.mentions.map((m) => h("li", null, h("a", { href: L.routeFormat({ name: "files", path: m.path }), "data-peek": m.path, class: "mono" }, m.path + ":" + m.line), h("div", { class: "muted" }, m.text))))
+        : h("p", { class: "empty" }, "No other tracked file names this path."));
+    const hist = h("section", null, h("h2", { class: "sec" }, "History"), h("p", { class: "empty" }, "loading"));
+    add(side, actions, hist, mentions);
+    const res = await api("/api/ui/history?path=" + encodeURIComponent(r.path));
+    const cs = (res.body && res.body.commits) || [];
+    hist.replaceChildren(h("h2", { class: "sec" }, "History"), cs.length ? h("ul", null, cs.map((c) => h("li", null, h("span", { class: "mono small" }, c.hash), " ", h("span", { class: "muted small" }, c.date.slice(0, 10)), h("div", null, linkText(c.subject)))))
+      : h("p", { class: "empty" }, "No commits touch this path."));
+  }
+  async function openInEditor(path) {
+    const r = await api("/api/ui/open?path=" + encodeURIComponent(path), { method: "POST", headers: { "X-Roadmap-Token": TOKEN } });
+    if (r.ok) toast("Opened " + path + " in the editor"); else toast("Could not open the editor: " + ((r.body && r.body.error) || r.status), true);
+  }
   VIEWS.search = later("Search", "", "Search arrives with T6.", []);
 
   async function render() {
@@ -334,6 +595,8 @@
     es.onerror = () => { setLive("off"); };
     es.addEventListener("repo-changed", async () => {
       S.peeks.clear();
+      FILES.recent = null;
+      FILES.schemas.clear();
       await loadIndex();
       if (!typing(document.activeElement)) render();
     });

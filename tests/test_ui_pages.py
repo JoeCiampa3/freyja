@@ -1,0 +1,95 @@
+"""
+Thread viewer brief 1: the app's pages, booted for real in a headless browser on a git fixture, with every response taken beforehand from the
+composed App (tests/test_ui_harness.app_page). T5: the Files section: the tree, directory descriptions, kinds, the hide-generated filter,
+Markdown with front matter and contents, JSON and YAML trees opened at a pointer, a CSV cell marked, history and mentions.
+
+Run from the repo root:
+    python -m pytest tests/test_ui_pages.py
+"""
+from urllib.parse import quote
+
+import pytest
+from test_ui_harness import BROWSER, app_page
+from test_ui_repo import FILES, app_for, git, make_repo
+
+pytestmark = pytest.mark.skipif(BROWSER is None, reason="no Chromium-family browser (msedge, chrome, chromium) found; the page tests need one")
+
+EXTRA = {
+    "notes/n.md": "---\nid: rm.x\nlinks: [adr-0001]\n---\n# The note\n\nSee notes/a.md and rm.x.\n\n## First\n\ntext\n\n## Second\n\n```\nrm.x in a fence\n```\n\n### Deeper\n",
+    "data/t.csv": "# note\nstation,hw\n40.0,1\n30.0,2\n",
+    "data/deep.json": '{"a": {"b": [' + ",".join(str(i) for i in range(30)) + '], "c": "notes/a.md"}, "v": 0.1234567890123}',
+}
+
+
+def targets_for(app, root):
+    paths = [f["path"] for f in app.handle("GET", "/api/ui/index", {"Host": "127.0.0.1:8765"}).json()["files"]]
+    t = ["/api/ui/index", "/api/ui/commits?n=10"]
+    for p in paths:
+        t += ["/api/ui/file?path=" + quote(p, safe=""), "/api/ui/history?path=" + quote(p, safe="")]
+    for s in ("docs/schemas/run-summary-1.schema.json", "docs/schemas/cad-binding-1.schema.json"):
+        t.append("/api/ui/file?path=" + quote(s, safe=""))
+    return t, paths
+
+
+@pytest.fixture(scope="module")
+def fx(tmp_path_factory):
+    root = make_repo(tmp_path_factory.mktemp("pages") / "r", {**FILES, **EXTRA})
+    return root
+
+
+def test_the_files_section(fx, tmp_path):
+    app = app_for(fx)
+    targets, paths = targets_for(app, fx)
+    gen = sorted(f["path"] for f in app.handle("GET", "/api/ui/index", {"Host": "127.0.0.1:8765"}).json()["files"] if f["kind"] == "generated")
+    history_n = len(git(fx, "log", "--follow", "--format=%h", "--", "notes/a.md").stdout.split())
+    script = r"""
+    await go("#/files");
+    check("the files tab is current", $("#nav a[aria-current=page]").dataset.sec === "files");
+    check("the root page lists the top directories with their descriptions", $$(".dirlist tr").some((tr) => tr.textContent.includes("notes/") && tr.textContent.includes("hand-written notes")));
+    check("the layout problem is shown", document.body.textContent.includes("ghost/: the layout row names no existing path"));
+    check("every root file carries its kind", $$(".dirlist .kind").length >= 2 && $$(".dirlist .kind").every((k) => ["generated", "authored", "unmarked"].includes(k.textContent)));
+    await go("#/files/notes");
+    check("a directory page shows its CONVENTIONS row", $(".sec-files .content h1").textContent === "notes/" && $(".sec-files .content header").textContent.includes("hand-written notes"));
+    check("the tree opens the current directory", $$(".tree .row.cur a").some((a) => a.textContent === "notes/"));
+    // markdown
+    await go("#/files/" + encodeURIComponent("notes/n.md"));
+    check("front matter is a key-value panel with ids linked", $(".front dl.kv") && $(".front").textContent.includes("links") && $(".front .ref") !== null);
+    check("the body is rendered without the front matter", $(".md h1") && $(".md h1").textContent.startsWith("The note") && !$(".md").textContent.includes("links: [adr"));
+    check("the contents list the headings", $$(".toc a").map((a) => a.textContent).join("|") === "The note|First|Second|Deeper", $$(".toc a").map((a) => a.textContent));
+    check("ids in prose are linked, in fences not", $(".md p .ref") !== null && $(".md pre .ref") === null);
+    check("the kind badge says authored", $(".filehead .kind").textContent === "authored");
+    check("history lists the commits", $$(".side section")[2 - 0] && $$(".side li").length >= 1);
+    await go("#/files/" + encodeURIComponent("notes/a.md"));
+    check("history of a.md has its commits", $$(".side section").find((s) => s.textContent.startsWith("History")).querySelectorAll("li").length === D.history_n);
+    check("mentions list the file that names it", $$(".side section").find((s) => s.textContent.startsWith("Mentioned in")).textContent.includes("notes/n.md:7"));
+    // generated
+    await go("#/files/" + encodeURIComponent("notes/gen/out.md"));
+    check("a generated file shows its banner", $(".filehead .kind").textContent === "generated" && $(".filehead .bannerline").textContent.includes("tools/x") && $(".filehead .bannerline").textContent.includes("0123456789ab"));
+    // json at a pointer, past the first 20 items
+    await go("#/files/" + encodeURIComponent("data/deep.json") + "?at=" + encodeURIComponent("/a/b/25"));
+    const hl = $(".jtree li.hl");
+    check("the value at ?at= is highlighted, inside a long array", hl && hl.dataset.ptr === "/a/b/25" && hl.textContent.includes("25"), hl && hl.dataset.ptr);
+    check("numbers at full precision", document.querySelector(".jtree").textContent.includes("0.1234567890123"));
+    check("a long array says how many more", $$(".jtree .more").some((b) => b.textContent === "and 4 more"), $$(".jtree .more").map((b) => b.textContent));
+    check("strings that name files are linked", $$(".jtree .ref").some((r) => r.dataset.peek === "notes/a.md"));
+    check("a key shows its pointer", $$(".jtree .jk").some((k) => k.title.startsWith("/a/b")));
+    await go("#/files/" + encodeURIComponent("data/m.json"));
+    check("a declared schema links to its file", $(".filehead a[data-peek='run-summary/1']") !== null);
+    // csv
+    await go("#/files/" + encodeURIComponent("data/t.csv") + "?at=" + encodeURIComponent("/30.0/hw"));
+    check("the CSV cell at ?at= is marked", $("table.csv td.hl") && $("table.csv td.hl").textContent === "2" && $("table.csv td.hl").title === "data/t.csv#/30.0/hw");
+    // the hide-generated filter
+    await go("#/files/notes");
+    const genShown = () => $$(".tree a.nm").map((a) => a.getAttribute("href")).filter((h) => D.gen.some((g) => h === "#/files/" + encodeURIComponent(g))).length;
+    const before = genShown();
+    $("#hidegen").click(); await new Promise((r) => setTimeout(r, 250));
+    check("hide generated removes the generated files from the tree", before > 0 && genShown() === 0, [before, genShown()]);
+    $("#hidegen").click(); await new Promise((r) => setTimeout(r, 250));
+    // an untracked path
+    await go("#/files/" + encodeURIComponent("untracked.md"));
+    check("an untracked path is not served", $(".sec-files .content h1").textContent === "Not a tracked file");
+    """
+    out = app_page(tmp_path, app, targets, script, data={"gen": gen, "history_n": history_n}, start="#/files")
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] >= 22
+    assert all("/api/ui/peek" in u or "/api/ui/open" in u for u in out["uncaptured"]), out["uncaptured"][:5]
