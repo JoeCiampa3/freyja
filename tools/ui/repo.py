@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -31,6 +32,7 @@ INPUTS_RE = re.compile(r"(?:snapshot |inputs )?sha256:([0-9a-f]{12})")
 SCHEMA_LINE = re.compile(r"^schema:[ \t]*['\"]?([A-Za-z0-9._-]+/[0-9]+)['\"]?[ \t]*$", re.M)  # a top-level `schema:` in YAML or front matter
 COMMENT_MARKS = re.compile(r"^\s*(?:<!--|#+|//|/\*+|\*|;+|--)\s*|\s*(?:-->|\*/)\s*$")
 THREAD_GENERATED = ("thread/derived/", "thread/dossiers/", "thread/graph.json", "thread/STATUS.md")
+FRESH_S = 0.5  # s: requests within this long of the last poll reuse it (a poll costs about 28 ms on the real repo; a page asks several things at once)
 
 
 def git(root, *args, text=True):
@@ -199,6 +201,8 @@ class RepoIndex:
         self.problems: list = []
         self._facts: dict = {}  # path -> (mtime, size, Entry): only changed files are read again
         self._gitdir = None
+        self.fresh_s = FRESH_S
+        self._polled = 0.0
 
     # -- the signature, cheap enough to poll (G-A11)
     def _git_sig(self):
@@ -245,6 +249,10 @@ class RepoIndex:
 
     def refresh(self) -> bool:
         with self.lock:
+            now = time.monotonic()
+            if self.signature is not None and now - self._polled < self.fresh_s:
+                return False
+            self._polled = now
             if self.is_git is None:
                 self.is_git = is_git_root(self.root)
                 if self.is_git:

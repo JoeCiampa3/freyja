@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import repo
+from . import peek, repo, threadview
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -73,11 +73,28 @@ class App:
 
     def _register(self):
         self.index = repo.RepoIndex(self.root)
+        self.thread = threadview.ThreadCache(self.root, lambda: self.repo().version)
+        self.peeks = peek.Peeks(self)
         self.routes.update({
             "/api/ui/index": ("GET", self._index), "/api/ui/file": ("GET", self._read), "/api/ui/history": ("GET", self._history),
             "/api/ui/commits": ("GET", self._commits), "/api/ui/status": ("GET", self._status), "/api/ui/open": ("POST", self._open),
-            "/api/ui/events": ("GET", self._events),
+            "/api/ui/events": ("GET", self._events), "/api/ui/address": ("GET", self._address), "/api/ui/peek": ("GET", self._peek),
         })
+
+    # ---- T3: addresses and peeks
+    def _address(self, query, h) -> Response:
+        vals = query.get("a") or []
+        if len(vals) != 1:
+            return _error(400, "give one address: ?a=<source>#<JSON pointer>")
+        if not self.thread.has_thread():
+            return _json(200, {"address": vals[0], "resolves": False, "reason": "this root has no thread/ directory, so no address resolves"})
+        return _json(200, threadview.resolve(self.thread.get(), vals[0]))
+
+    def _peek(self, query, h) -> Response:
+        vals = query.get("id") or []
+        if len(vals) != 1:
+            return _error(400, "give one id: ?id=<id, path or address>")
+        return _json(200, self.peeks.peek(vals[0]))
 
     # ---- T2: the repo index, the reader, history, commits, status, open, events
     def repo(self) -> repo.RepoIndex:
@@ -89,7 +106,7 @@ class App:
         return self.repo().lookup(vals[0]) if len(vals) == 1 else None
 
     def _index(self, query, h) -> Response:
-        return _json(200, self.repo().index_doc())
+        return _json(200, {**self.repo().index_doc(), "ids": self.peeks.known()})
 
     def _read(self, query, h) -> Response:
         e = self._entry(query)
@@ -232,7 +249,8 @@ def start_url(root, port, page="home", focus=None, open_query=None) -> str:
         url, focus_id = rmserver.prepare(root, port, focus)
         return base + "roadmap/" + (f"#/node/{focus_id}" if focus_id else "")
     if open_query:
-        return base + "#/search?q=" + quote(open_query, safe="")
+        href = App(root, port=port, token="-").peeks.peek(open_query)["href"]  # the peek's page; a name that names nothing opens a search for it
+        return base + (href[1:] if href.startswith("/") else href)
     return base + "#/home"
 
 

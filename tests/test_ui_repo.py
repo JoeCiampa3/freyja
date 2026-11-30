@@ -88,7 +88,19 @@ def fx(tmp_path):
 
 
 def app_for(root, **kw):
-    return server.App(root, port=PORT, token="tok123", opener=kw.pop("opener", lambda p: None), **kw)
+    app = server.App(root, port=PORT, token="tok123", opener=kw.pop("opener", lambda p: None), **kw)
+    app.index.fresh_s = 0  # these tests edit the tree between requests; the freshness window is tested on its own below
+    return app
+
+
+def test_requests_within_the_freshness_window_reuse_the_last_poll(fx):
+    app = server.App(fx, port=PORT, token="t")
+    assert repo.FRESH_S == app.index.fresh_s == 0.5
+    n0 = len(get(app, "/api/ui/index").json()["files"])
+    (fx / "notes" / "c.md").write_text("c\n", encoding="utf-8")
+    git(fx, "add", "notes/c.md")
+    app.index._polled -= 1.0  # the window has passed
+    assert len(get(app, "/api/ui/index").json()["files"]) == n0 + 1
 
 
 def get(app, target):
