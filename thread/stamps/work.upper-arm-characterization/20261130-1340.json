@@ -1,0 +1,980 @@
+{
+  "by": "JoeCiampa3",
+  "consumes": [
+    {
+      "address": "checks/joint_polarity.yaml#/joints/elbow_right",
+      "hash": "f2664a62495e",
+      "value": {
+        "axis": "x",
+        "positive": "flexion",
+        "probe": [
+          0,
+          0,
+          -0.25
+        ],
+        "sign": 1,
+        "why": "flexion brings the hand forward and up"
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/anchor_bars",
+      "hash": "e9f4b80882e3",
+      "value": {
+        "elbow": {
+          "direction": "anteroposterior",
+          "note": "mostly anteroposterior",
+          "source": [
+            {
+              "clause": "D2",
+              "record": "adr-0042"
+            }
+          ],
+          "unit": "mm",
+          "value": 7
+        },
+        "shoulder": {
+          "note": "no record states the SJC's bar as an anchor; quoted unstated, never zero",
+          "source": [
+            {
+              "clause": "D6(b)",
+              "record": "adr-0045"
+            }
+          ],
+          "unit": "mm",
+          "value": "unstated"
+        },
+        "wrist": {
+          "source": [
+            {
+              "clause": "D2",
+              "record": "adr-0042"
+            }
+          ],
+          "unit": "mm",
+          "value": 5
+        }
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/anchor_bars/elbow",
+      "hash": "8f8d844503b7",
+      "value": {
+        "direction": "anteroposterior",
+        "note": "mostly anteroposterior",
+        "source": [
+          {
+            "clause": "D2",
+            "record": "adr-0042"
+          }
+        ],
+        "unit": "mm",
+        "value": 7
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/anchor_bars/shoulder",
+      "hash": "757b7cef89cf",
+      "value": {
+        "note": "no record states the SJC's bar as an anchor; quoted unstated, never zero",
+        "source": [
+          {
+            "clause": "D6(b)",
+            "record": "adr-0045"
+          }
+        ],
+        "unit": "mm",
+        "value": "unstated"
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/anchor_bars/wrist",
+      "hash": "b271392d6a8b",
+      "value": {
+        "source": [
+          {
+            "clause": "D2",
+            "record": "adr-0042"
+          }
+        ],
+        "unit": "mm",
+        "value": 5
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/bsip_spread/value",
+      "hash": "4e07408562be",
+      "value": 3
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/fall_contact_points/lc.fall-hand-arm",
+      "hash": "0e4553fa6c4a",
+      "value": {
+        "contact": {
+          "note": "the design reach, shoulder to wrist; the reach itself is the snapshot's lengths",
+          "source": [
+            {
+              "clause": "D5",
+              "record": "adr-0008"
+            }
+          ],
+          "unit": null,
+          "value": "wrist"
+        },
+        "rating": {
+          "direction": "axial compression along the hand-to-shoulder line",
+          "source": [
+            {
+              "clause": "D6(f)",
+              "record": "adr-0008"
+            }
+          ],
+          "unit": "kN",
+          "value": 30
+        }
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/fall_contact_points/lc.fall-hand-arm-backward",
+      "hash": "88fc6c1851b2",
+      "value": {
+        "contact": {
+          "note": "the design reach, shoulder to wrist, as lc.fall-hand-arm; the reach itself is the snapshot's lengths",
+          "source": [
+            {
+              "clause": "D5",
+              "record": "adr-0008"
+            }
+          ],
+          "unit": null,
+          "value": "wrist"
+        },
+        "rating": {
+          "direction": "axial compression along the hand-to-shoulder line",
+          "source": [
+            {
+              "clause": "D6(f)",
+              "record": "adr-0008"
+            },
+            {
+              "clause": "D7(e)",
+              "record": "adr-0025"
+            }
+          ],
+          "unit": "kN",
+          "value": 30
+        }
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/fall_contact_points/lc.fall-shoulder-lateral",
+      "hash": "7373c30086cf",
+      "value": {
+        "contact": {
+          "at": "memo 59's station, the first upper_arm_R ledger row with a lateral skin ray, along its lateral normal",
+          "note": "memo 59 finding 7; the station, the normal and the skin depth are data/falls/room.json's and the sections CSV's, read by address, not typed here",
+          "source": [
+            {
+              "clause": "D7(g)",
+              "record": "adr-0025"
+            }
+          ],
+          "unit": null,
+          "value": "the upper arm's skin"
+        },
+        "rating": {
+          "direction": "along the inward contact normal",
+          "note": "D7(e) rates 30 kN in every direction of D7(a); the inward normal is the lateral zone's governing direction, gamma = 0, pure medial (D7(a))",
+          "source": [
+            {
+              "clause": "D7(e)",
+              "record": "adr-0025"
+            }
+          ],
+          "unit": "kN",
+          "value": 30
+        }
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/fall_flags/lc.fall-hand-arm",
+      "hash": "c0e64c912bc9",
+      "value": {
+        "provisional": false,
+        "source": [
+          {
+            "clause": "D6(f)",
+            "record": "adr-0008"
+          },
+          {
+            "clause": "D5(e)",
+            "record": "adr-0045"
+          }
+        ],
+        "unit": null,
+        "value": "structural"
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/fall_flags/lc.fall-hand-arm-backward",
+      "hash": "82ed658e3c26",
+      "value": {
+        "note": "D7(e) rates the upper arm's proximal structure for every case whose contact is the upper arm: a structural load by adr-0045 D5(e)'s definition",
+        "provisional": false,
+        "source": [
+          {
+            "clause": "D7(f)",
+            "record": "adr-0025"
+          },
+          {
+            "clause": "D7(e)",
+            "record": "adr-0025"
+          }
+        ],
+        "unit": null,
+        "value": "structural"
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/fall_flags/lc.fall-shoulder-lateral",
+      "hash": "88406baa450a",
+      "value": {
+        "note": "replaces adr-0045 D5(e)'s provisional clearance constraint: the force passes through the upper arm's proximal structure and the gimbal bypass into the clavicle (adr-0025 D6(e))",
+        "provisional": false,
+        "source": [
+          {
+            "clause": "D7(g)",
+            "record": "adr-0025"
+          }
+        ],
+        "unit": null,
+        "value": "structural"
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/payloads/design/at",
+      "hash": "1b14925dc4fe",
+      "value": "the hand's centre of mass"
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/payloads/design/value",
+      "hash": "d0ff5974b6aa",
+      "value": 1.0
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/payloads/nominal/value",
+      "hash": "d2cbad71ff33",
+      "value": 0.5
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/rom/joint",
+      "hash": "0f8fd8af0a33",
+      "value": "jnt.elbow"
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/rom/loaded_arc",
+      "hash": "52a1b0dcab5e",
+      "value": {
+        "note": "Morrey's functional arc; its bounds are not yet sourced",
+        "source": [
+          {
+            "clause": "D2",
+            "record": "adr-0008"
+          }
+        ],
+        "source_needed": true,
+        "unit": "deg",
+        "value": null
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/rom/mechanism_ends",
+      "hash": "db6ba4d4465d",
+      "value": {
+        "flexion": {
+          "note": "Magermans 2005 Table 4, a sample percentile, not a bound",
+          "source": [
+            {
+              "clause": "D4",
+              "record": "adr-0008"
+            }
+          ],
+          "unit": "deg",
+          "value": 157
+        }
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/shell",
+      "hash": "c76287ce25a7",
+      "value": {
+        "note": "the shell thickness t, default 5 mm",
+        "source": [
+          {
+            "clause": "D4",
+            "record": "adr-0007"
+          }
+        ],
+        "unit": "mm",
+        "value": 5
+      }
+    },
+    {
+      "address": "data/characterization/inputs/upper_arm.yaml#/swing_rows",
+      "hash": "5be8cd77d497",
+      "value": {
+        "S1": {
+          "amplitude": {
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "deg",
+            "value": 90
+          },
+          "duration": {
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "s",
+            "value": 1.0
+          },
+          "payload": {
+            "note": "no payload",
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "kg",
+            "value": 0
+          }
+        },
+        "S2": {
+          "amplitude": {
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "deg",
+            "value": 90
+          },
+          "duration": {
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "s",
+            "value": 2.0
+          },
+          "payload": {
+            "note": "the design payload (D3), 1.0 kg (D2)",
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              },
+              {
+                "clause": "D2",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "kg",
+            "value": 1.0
+          }
+        },
+        "S3": {
+          "amplitude": {
+            "note": "D3: design payload at gesture speed; D7's row: 90 degrees in 1.0 s",
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              },
+              {
+                "clause": "D7",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "deg",
+            "value": 90
+          },
+          "duration": {
+            "note": "D3: design payload at gesture speed; D7's row: 90 degrees in 1.0 s",
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              },
+              {
+                "clause": "D7",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "s",
+            "value": 1.0
+          },
+          "payload": {
+            "note": "the design payload at gesture speed (D3), 1.0 kg in D7's row; no source supports this combination",
+            "provisional": true,
+            "source": [
+              {
+                "clause": "D3",
+                "record": "adr-0008"
+              },
+              {
+                "clause": "D7",
+                "record": "adr-0008"
+              }
+            ],
+            "unit": "kg",
+            "value": 1.0
+          }
+        }
+      }
+    },
+    {
+      "address": "data/characterization/upper_arm_flexion_clearance.json#/hardware_clearance/first_contact_deg",
+      "hash": "c83ba7181764",
+      "value": 78.0
+    },
+    {
+      "address": "data/characterization/upper_arm_flexion_clearance.json#/hardware_clearance/rows",
+      "hash": "f4b1d00ccf93",
+      "value": null
+    },
+    {
+      "address": "data/characterization/upper_arm_flexion_clearance.json#/hardware_clearance/zone_h_mm",
+      "hash": "00c10b58d5c4",
+      "value": 25.0
+    },
+    {
+      "address": "data/characterization/upper_arm_flexion_clearance.json#/skin/rows",
+      "hash": "12379967d4bf",
+      "value": null
+    },
+    {
+      "address": "data/envelope/forearm_R.yaml#/inputs_sha256_12",
+      "hash": "aac93df7ea96",
+      "value": "770c1272e683"
+    },
+    {
+      "address": "data/envelope/forearm_R.yaml#/mesh_file",
+      "hash": "3fb5e44dabf5",
+      "value": "data/makehuman/freyja-body-v3.obj"
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/inner_volume_l/t5",
+      "hash": "4db3e248cf02",
+      "value": 0.8346
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/inputs_sha256_12",
+      "hash": "aac93df7ea96",
+      "value": "770c1272e683"
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/length_mm",
+      "hash": "8b2a46060434",
+      "value": 291.23
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/mesh_file",
+      "hash": "3fb5e44dabf5",
+      "value": "data/makehuman/freyja-body-v3.obj"
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/mesh_length_mm",
+      "hash": "c20a99b6bd57",
+      "value": 255.234
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/sections_csv",
+      "hash": "2b27fc1a9657",
+      "value": "upper_arm_R_sections.csv"
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/stations/joint_station_mm",
+      "hash": "f85f0b0b2025",
+      "value": 36.0
+    },
+    {
+      "address": "data/envelope/upper_arm_R.yaml#/stations/top_z_mm",
+      "hash": "f85f0b0b2025",
+      "value": 36.0
+    },
+    {
+      "address": "data/envelope/upper_arm_R_sections.csv#",
+      "hash": "952dd2be3caf",
+      "value": null
+    },
+    {
+      "address": "data/envelope/upper_arm_R_sections.csv#/40.0/hw_lat_mm",
+      "hash": "738d7513dce0",
+      "value": "34.3"
+    },
+    {
+      "address": "data/falls/room.json#/zones/shoulder/sources",
+      "hash": "ef7ccc7e0805",
+      "value": [
+        {
+          "column": "hw_lat_mm",
+          "file": "data/envelope/upper_arm_R_sections.csv",
+          "inputs_sha256_12": "770c1272e683",
+          "mesh_file": "data/makehuman/freyja-body-v3.obj",
+          "shell_mm": 5.0,
+          "station_mm": 40.0,
+          "value_mm": 34.3
+        },
+        {
+          "column": "hw_right_mm",
+          "file": "data/envelope/thorax_sections.csv",
+          "inputs_sha256_12": "01a6e055b4a5",
+          "mesh_file": "data/makehuman/freyja-body-v3.obj",
+          "shell_mm": 5.0,
+          "station_mm": 80.0,
+          "value_mm": 193.25
+        }
+      ]
+    },
+    {
+      "address": "data/falls/room.json#/zones/shoulder/station",
+      "hash": "51aaf2e19001",
+      "value": {
+        "frame": "thorax ledger frame: origin on the hip line and midline at the CJC plane, x anterior, y left, z up; station is the upper arm ledger's, 4 mm below its joint station",
+        "normal": "-y (right lateral)",
+        "point_mm": [
+          -36.51,
+          -223.19,
+          -84.76
+        ],
+        "section_station_mm": 40.0,
+        "segment": "upper_arm_R (the zone is housed in the thorax)",
+        "vertex": 1671
+      }
+    },
+    {
+      "address": "data/shoulder/inputs/demand.yaml#/gravity/value",
+      "hash": "8f05556da36f",
+      "value": [
+        0.0,
+        0.0,
+        -9.81
+      ]
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/family",
+      "hash": "6884fba1d441",
+      "value": "f = (0, cos gamma, sin gamma), medial, tilted up for positive gamma"
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value",
+      "hash": "50b0c4abe7b7",
+      "value": [
+        -15,
+        0,
+        15,
+        30,
+        45
+      ]
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/0",
+      "hash": "5e37b37c842d",
+      "value": -15
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/1",
+      "hash": "5feceb66ffc8",
+      "value": 0
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/2",
+      "hash": "e629fa6598d7",
+      "value": 15
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/3",
+      "hash": "624b60c58c9d",
+      "value": 30
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/4",
+      "hash": "811786ad1ae7",
+      "value": 45
+    },
+    {
+      "address": "data/shoulder/inputs/fall_arc.yaml#/directions/lateral/governing/value",
+      "hash": "5feceb66ffc8",
+      "value": 0
+    },
+    {
+      "address": "jnt.elbow#/hinges",
+      "hash": "78e813fe4816",
+      "value": [
+        "elbow"
+      ]
+    },
+    {
+      "address": "jnt.elbow#/rom_keys",
+      "hash": "0a6df54c4ae6",
+      "value": [
+        "elbow_flexion",
+        "elbow_extension"
+      ]
+    },
+    {
+      "address": "lc.fall-hand-arm#/source/direction",
+      "hash": "0a3b4a5a04e2",
+      "value": "arrest on one arm, forward or sideways; no sharing"
+    },
+    {
+      "address": "lc.fall-hand-arm#/source/energy_j",
+      "hash": "fed88b40aba6",
+      "value": 430
+    },
+    {
+      "address": "lc.fall-hand-arm-backward#/source/direction",
+      "hash": "14a202ed021b",
+      "value": "backward arrest on one arm; no sharing"
+    },
+    {
+      "address": "lc.fall-hand-arm-backward#/source/energy_j",
+      "hash": "fed88b40aba6",
+      "value": 430
+    },
+    {
+      "address": "lc.fall-shoulder-lateral#/source/direction",
+      "hash": "316c98ca7ac0",
+      "value": "lateral, shoulder first"
+    },
+    {
+      "address": "lc.fall-shoulder-lateral#/source/energy_j",
+      "hash": "84f01dd97c68",
+      "value": 540
+    },
+    {
+      "address": "lc.fall-shoulder-lateral#/source/zone",
+      "hash": "d8ffd34d5ac1",
+      "value": "shoulder"
+    },
+    {
+      "address": "snapshot#/elbow_extension",
+      "hash": "2e1ecccd93e9",
+      "value": "4.7"
+    },
+    {
+      "address": "snapshot#/elbow_flexion",
+      "hash": "28573e8070e2",
+      "value": "150"
+    },
+    {
+      "address": "snapshot#/forearm_right_com_x",
+      "hash": "b6cc9d637e53",
+      "value": "0.00544815796694"
+    },
+    {
+      "address": "snapshot#/forearm_right_com_y",
+      "hash": "4285c1f1ea56",
+      "value": "-0.00492928577961"
+    },
+    {
+      "address": "snapshot#/forearm_right_com_z",
+      "hash": "32d5b3f830cb",
+      "value": "-0.106628234496"
+    },
+    {
+      "address": "snapshot#/forearm_right_ixx",
+      "hash": "a690cf65f928",
+      "value": "0.00384471540622"
+    },
+    {
+      "address": "snapshot#/forearm_right_ixy",
+      "hash": "98c5c081221a",
+      "value": "-9.09991812122e-05"
+    },
+    {
+      "address": "snapshot#/forearm_right_ixz",
+      "hash": "44d9a576bda9",
+      "value": "0.000568744882576"
+    },
+    {
+      "address": "snapshot#/forearm_right_iyy",
+      "hash": "c27ffe166abd",
+      "value": "0.0035546555161"
+    },
+    {
+      "address": "snapshot#/forearm_right_iyz",
+      "hash": "9563a44d3291",
+      "value": "0.000961178851554"
+    },
+    {
+      "address": "snapshot#/forearm_right_izz",
+      "hash": "15fe4cd486bd",
+      "value": "0.00111473996985"
+    },
+    {
+      "address": "snapshot#/forearm_right_length",
+      "hash": "cad077ccf5f3",
+      "value": "0.259436093664"
+    },
+    {
+      "address": "snapshot#/forearm_right_mass",
+      "hash": "5d1c49035821",
+      "value": "0.845"
+    },
+    {
+      "address": "snapshot#/forearm_right_pos_x",
+      "hash": "98089e6d36f7",
+      "value": "0"
+    },
+    {
+      "address": "snapshot#/forearm_right_pos_y",
+      "hash": "98089e6d36f7",
+      "value": "0"
+    },
+    {
+      "address": "snapshot#/forearm_right_pos_z",
+      "hash": "58984d653f6e",
+      "value": "-0.255234699434"
+    },
+    {
+      "address": "snapshot#/hand_right_com_x",
+      "hash": "89fb3dfc1ad1",
+      "value": "0.00574225556299"
+    },
+    {
+      "address": "snapshot#/hand_right_com_y",
+      "hash": "55a35eaa6b2e",
+      "value": "-0.00357958788342"
+    },
+    {
+      "address": "snapshot#/hand_right_com_z",
+      "hash": "1f7df6a20eb8",
+      "value": "-0.0572734061348"
+    },
+    {
+      "address": "snapshot#/hand_right_ixx",
+      "hash": "0b40c419bfd8",
+      "value": "0.00071737798337"
+    },
+    {
+      "address": "snapshot#/hand_right_ixy",
+      "hash": "5e71f2f54ace",
+      "value": "-9.56142487283e-05"
+    },
+    {
+      "address": "snapshot#/hand_right_ixz",
+      "hash": "57672fa071a2",
+      "value": "0.000152006773498"
+    },
+    {
+      "address": "snapshot#/hand_right_iyy",
+      "hash": "36e13162f927",
+      "value": "0.000608027093992"
+    },
+    {
+      "address": "snapshot#/hand_right_iyz",
+      "hash": "e7bede612f4b",
+      "value": "0.000141704293011"
+    },
+    {
+      "address": "snapshot#/hand_right_izz",
+      "hash": "ef8c00095adf",
+      "value": "0.00033419800737"
+    },
+    {
+      "address": "snapshot#/hand_right_mass",
+      "hash": "54d76ae83106",
+      "value": "0.325"
+    },
+    {
+      "address": "snapshot#/hand_right_pos_x",
+      "hash": "98089e6d36f7",
+      "value": "0"
+    },
+    {
+      "address": "snapshot#/hand_right_pos_y",
+      "hash": "98089e6d36f7",
+      "value": "0"
+    },
+    {
+      "address": "snapshot#/hand_right_pos_z",
+      "hash": "4a4e38876ba9",
+      "value": "-0.259436093664"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_com_x",
+      "hash": "0b36059e4b52",
+      "value": "-0.0186321330587"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_com_y",
+      "hash": "445f82d94e45",
+      "value": "0.00714657158416"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_com_z",
+      "hash": "3645f9cd5bbb",
+      "value": "-0.115876553543"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_ixx",
+      "hash": "63b4b84b4be7",
+      "value": "0.0101447967628"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_ixy",
+      "hash": "8c071aa5f0f6",
+      "value": "0.000232892487668"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_ixz",
+      "hash": "711d78fc51f3",
+      "value": "8.38412955605e-05"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_iyy",
+      "hash": "63b4b84b4be7",
+      "value": "0.0101447967628"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_iyz",
+      "hash": "11efe8ea9880",
+      "value": "-0.00182587710332"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_izz",
+      "hash": "a05339a28960",
+      "value": "0.00269223715744"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_length",
+      "hash": "d245be483398",
+      "value": "0.255234699434"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_mass",
+      "hash": "6c16f8045053",
+      "value": "1.43"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_pos_x",
+      "hash": "f872075b7406",
+      "value": "0.0138136749663"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_pos_y",
+      "hash": "8af380823aac",
+      "value": "-0.192328859146"
+    },
+    {
+      "address": "snapshot#/upper_arm_right_pos_z",
+      "hash": "21491b014355",
+      "value": "-0.0775690978875"
+    },
+    {
+      "address": "thread/derived/jnt.elbow.json#/child_segments",
+      "hash": "af150cdf4593",
+      "value": [
+        "seg.forearm"
+      ]
+    },
+    {
+      "address": "thread/derived/jnt.elbow.json#/hinge_axes/elbow_right",
+      "hash": "fc9ddfae7803",
+      "value": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "clinical_factor": 1
+      }
+    },
+    {
+      "address": "thread/derived/jnt.wrist.json#/child_segments",
+      "hash": "864fbf64e5ab",
+      "value": [
+        "seg.hand"
+      ]
+    },
+    {
+      "address": "thread/derived/seg.forearm.json#/body",
+      "hash": "c5992dc344d1",
+      "value": "forearm"
+    },
+    {
+      "address": "thread/derived/seg.forearm.json#/joints_as_parent",
+      "hash": "bf219a337a9d",
+      "value": [
+        "jnt.wrist"
+      ]
+    },
+    {
+      "address": "thread/derived/seg.hand.json#/body",
+      "hash": "110688b7cca2",
+      "value": "hand"
+    },
+    {
+      "address": "thread/derived/seg.hand.json#/joints_as_parent",
+      "hash": "4f53cda18c2b",
+      "value": []
+    },
+    {
+      "address": "thread/derived/seg.upper_arm.json#/body",
+      "hash": "555f47c6fa37",
+      "value": "upper_arm"
+    },
+    {
+      "address": "thread/derived/seg.upper_arm.json#/fall_cases",
+      "hash": "4f53cda18c2b",
+      "value": []
+    },
+    {
+      "address": "thread/derived/seg.upper_arm.json#/fall_contacts",
+      "hash": "4aabeef71498",
+      "value": [
+        "lc.fall-hand-arm",
+        "lc.fall-hand-arm-backward",
+        "lc.fall-shoulder-lateral"
+      ]
+    },
+    {
+      "address": "thread/derived/seg.upper_arm.json#/joints_as_child",
+      "hash": "75ac8dd6f68d",
+      "value": [
+        "jnt.shoulder"
+      ]
+    },
+    {
+      "address": "thread/derived/seg.upper_arm.json#/joints_as_parent",
+      "hash": "7db9611629f1",
+      "value": [
+        "jnt.elbow"
+      ]
+    }
+  ],
+  "note": "memo 76 accepted; G-F4 by the two substitutes",
+  "pinned": false,
+  "schema": "thread-stamp/1",
+  "stamp": "20261130-1340",
+  "work": "work.upper-arm-characterization"
+}
