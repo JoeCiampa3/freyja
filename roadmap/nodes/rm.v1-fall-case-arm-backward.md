@@ -9,6 +9,7 @@ estimate_days: 0.25
 tags: ["region:arm", "phase:spec", "stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. The record is `lc.fall-hand-arm-backward`:
 - zone `hand-arm`;
