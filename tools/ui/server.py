@@ -17,15 +17,19 @@ It writes nothing to the repo. The only write any route can cause is the roadmap
 from __future__ import annotations
 
 import hmac
+import json
 import os
 import secrets
 import sys
+import time
 import webbrowser
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from roadmap import editor
 from roadmap import server as rmserver
+
+from . import repo
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -44,6 +48,7 @@ Response = rmserver.Response
 _json = rmserver._json
 _error = rmserver._error
 OWN_API = ("/api/ui/", "/api/thread/", "/api/library/", "/api/body")
+POLL_SECONDS = 2.0  # the change poll's interval (G-A11: at most 50 ms of work per cycle on the real repo)
 
 
 class App:
@@ -67,7 +72,91 @@ class App:
         self.roadmap.port = value
 
     def _register(self):
-        pass
+        self.index = repo.RepoIndex(self.root)
+        self.routes.update({
+            "/api/ui/index": ("GET", self._index), "/api/ui/file": ("GET", self._read), "/api/ui/history": ("GET", self._history),
+            "/api/ui/commits": ("GET", self._commits), "/api/ui/status": ("GET", self._status), "/api/ui/open": ("POST", self._open),
+            "/api/ui/events": ("GET", self._events),
+        })
+
+    # ---- T2: the repo index, the reader, history, commits, status, open, events
+    def repo(self) -> repo.RepoIndex:
+        self.index.refresh()
+        return self.index
+
+    def _entry(self, query):
+        vals = query.get("path") or []
+        return self.repo().lookup(vals[0]) if len(vals) == 1 else None
+
+    def _index(self, query, h) -> Response:
+        return _json(200, self.repo().index_doc())
+
+    def _read(self, query, h) -> Response:
+        e = self._entry(query)
+        if e is None:
+            return _error(404, "not found: not a tracked file this app serves")
+        raw = query.get("raw") == ["1"]
+        suffix = os.path.splitext(e.path)[1].lower()
+        if raw and suffix not in repo.RAW_TYPES:
+            return _error(404, "not found: raw bytes are served for images and meshes only")
+        status, doc, data = self.index.read(e)
+        if status != 200:
+            return _json(status, doc)
+        if raw:
+            return Response(200, {"Content-Type": repo.RAW_TYPES[suffix], "Cache-Control": "no-store"}, data)
+        return _json(200, doc)
+
+    def _history(self, query, h) -> Response:
+        e = self._entry(query)
+        if e is None:
+            return _error(404, "not found: not a tracked file this app serves")
+        return _json(200, {"path": e.path, "commits": self.index.history(e)})
+
+    def _commits(self, query, h) -> Response:
+        raw = (query.get("n") or ["15"])[0]
+        if not raw.isdigit() or not 1 <= int(raw) <= 100:
+            return _error(400, "n is a whole number from 1 to 100")
+        idx = self.repo()
+        return _json(200, {"commits": idx.commits(int(raw)) if idx.is_git else []})
+
+    def _status(self, query, h) -> Response:
+        return _json(200, self.repo().status_doc())
+
+    def _open(self, query, h) -> Response:
+        e = self._entry(query)
+        if e is None:
+            return _error(404, "not found: not a tracked file this app serves")
+        path = self.root / e.path  # the index's own string, never the request's
+        try:
+            self.opener(path)
+        except Exception as ex:  # noqa: BLE001
+            return _error(500, f"could not open the editor: {ex}")
+        return _json(200, {"opened": e.path})
+
+    def _events(self, query, h) -> Response:
+        return Response(200, {"Content-Type": "text/event-stream", "Cache-Control": "no-store"}, stream=self.event_stream())
+
+    def event_stream(self, interval=POLL_SECONDS, heartbeat_s=rmserver.HEARTBEAT_SECONDS, max_seconds=None, should_stop=None):
+        """SSE: `repo-changed` when HEAD, the git index or a tracked file changed; `thread-changed` when a generated thread output changed."""
+        idx = self.repo()
+        seen, thread = idx.version, idx.thread_outputs_sig()
+        yield b"retry: 3000\n\n"
+        start = last = time.monotonic()
+        while not (should_stop and should_stop()) and (max_seconds is None or time.monotonic() - start < max_seconds):
+            time.sleep(interval)
+            if should_stop and should_stop():
+                return
+            idx.refresh()
+            if idx.version != seen:
+                seen, last = idx.version, time.monotonic()
+                yield b"event: repo-changed\ndata: " + json.dumps({"version": seen, "head": idx.head}).encode("ascii") + b"\n\n"
+                t = idx.thread_outputs_sig()
+                if t != thread:
+                    thread = t
+                    yield b"event: thread-changed\ndata: {}\n\n"
+            elif time.monotonic() - last >= heartbeat_s:
+                last = time.monotonic()
+                yield b": ping\n\n"
 
     # ---- request gate and routing
     def handle(self, method, target, headers) -> Response:
