@@ -1,0 +1,109 @@
+---
+schema: actuator-spec/v1
+id: cubemars-ak40-10-kv170
+manufacturer: CubeMars
+model: AK40-10
+version: null
+variant: null
+kv_in_name: 170
+full_name: AK40-10 KV170
+series: AK
+series_name: AK Series Robotic Actuator
+category: geared_actuator
+frameless: false
+product_url: https://www.cubemars.com/product/ak40-10-robotic-actuator.html
+applications:
+- legged robot
+- exoskeleton
+- AGV
+last_updated: '2026-11-29'
+integration:
+  housed: true
+  driver: true
+  gearbox: true
+  encoder_count: 1
+nominal_voltage_v: 24
+ratings:
+- voltage_v: 24
+  rated_power_w: 59
+  rated_torque_nm: 1.3
+  rated_current_a: 2.7
+  rated_speed_rpm: 370
+  peak_torque_nm: 4.1
+  peak_current_a: 7.3
+  no_load_speed_rpm: 435
+mechanical:
+  gearbox_type: planetary
+  reduction_ratio: 10
+  backlash_arcmin: 18
+  back_drive_torque_nm: 0.06
+  bearing_dynamic_load_n: 2810
+  bearing_static_load_n: 2760
+motor:
+  phases: 3
+  drive_method: FOC
+  winding: delta
+  pole_pairs: 14
+  slots: 24
+  kv_rpm_per_v: 170
+  kt_nm_per_a: 0.056
+  ke_v_per_krpm: 5.88
+  km_nm_per_sqrt_w: 0.0568
+  resistance_ll_mohm: 978
+  inductance_ll_uh: 465
+  rotor_inertia_gcm2: 97.35
+  mechanical_time_constant_ms: 2.2
+  electrical_time_constant_ms: null
+  cogging_torque_mnm: null
+  insulation_class: C
+  insulation_withstand: 500V 5mA/2s
+  insulation_resistance: 500V 10MΩ
+feedback:
+  inner_encoder:
+    type: magnetic
+    part: null
+    resolution_bits: 14
+  outer_encoder: null
+  hall_sensors: null
+  temperature_sensor:
+    present: true
+    part: NTC MF51B 103F3950
+interfaces:
+  communication:
+  - CAN
+  - UART
+  can_connector: A1257WR-S-4P
+  uart_connector: A1257WR-S-3P
+  power_connector: XT30PW-M
+physical:
+  mass_g: 185
+  outer_diameter_mm: 53
+  length_mm: 37
+  hollow_bore_mm: null
+  rotor_mass_g: null
+  stator_mass_g: null
+  max_torque_density_nm_per_kg: 20.5
+environment:
+  operating_temp_min_c: -20
+  operating_temp_max_c: 50
+  noise_db_at_65cm: 50
+extra: {}
+suspect_fields: []
+notes:
+- Rated power 59 W is from the overview table; 1.3 N·m × 370 RPM ≈ 50 W.
+---
+
+# CubeMars AK40-10 KV170
+
+**Geared actuator**: 10:1 planetary, integrated driver, 1 encoder.
+
+**Quick reference**
+
+- 24 V: 1.3 N·m rated / 4.1 N·m peak · 370 RPM rated / 435 RPM no-load · 2.7 A rated / 7.3 A peak
+- 185 g · Ø53 × 37 mm
+
+Torque and speed are at the output. Motor constants (KV, KT, KE, Km, R, L, inertia) refer to the motor rotor, before the reduction. Full data is in the YAML front matter; field definitions are in `_SCHEMA.md`.
+
+## Data notes
+
+- Rated power 59 W is from the overview table; 1.3 N·m × 370 RPM ≈ 50 W.
