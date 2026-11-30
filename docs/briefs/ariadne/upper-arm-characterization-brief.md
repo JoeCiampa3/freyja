@@ -308,3 +308,51 @@ This amendment adds T7g to T7i, which run before Group L's T8 in the same sessio
 **T7i. G-L6 amended (Q5).** The shoulder-lateral row reports the wrench at the shoulder frame for every γ in adr-0025 D7(a)'s lateral family, read from `data/shoulder/inputs/fall_arc.yaml` by address and not typed. It marks γ = 0 as governing. Each wrench is the 30 kN force along that γ's direction through the contact point, and its moment about the SJC, labelled as in Amendment 2.
 
 Then Group L: T8 to T10 under Amendment 2 as amended here, and Checkpoint L. Checkpoint L's memo also reports T7g's gate table and T7h's hashes.
+
+
+## Amendment 4 (2026-11-29): rulings on memo 74, then Group F
+
+This amendment adds T10a and T10b before T11, and amends T11 and G-F3. Everything above, Amendments 1 to 3 included, stands. Read memo 74 first. Tag: Delegate.
+
+### Rulings on memo 74
+
+- **Q1.** `rm.v1-upper-arm-loads-computed` is signed off by Joe.
+- **Q2.** The elbow's hinge axis becomes an address, by a thread change made here (T10a), not under a separate brief.
+- **Q3.** The schema additions are approved: an optional `direction_family` on `fall_case`, and an optional `note` on `wrench` (T10b).
+- **Q4.** γ = 0 governs the lateral case, as adr-0025 D7(a) and Amendment 3's ruling say. The family's worst moment (memo 74: 643 N·m at γ = 45°) is named beside it in the file, labelled as the moment the proximal structure's rating will need.
+- **Q5.** `CLAUDE.md`'s line is handled by Joe.
+- **Q6.** The catalog questions are Joe's; nothing here.
+
+### Tasks
+
+**T10a. Hinge axes as addresses (one commit; tests first).**
+- **The change.** `fy thread build` already reads `sim/models/freyja.xml` for each joint's `bound_hinges`. It now also writes, into each `thread/derived/jnt.*.json`, a `hinge_axes` mapping. Each bound hinge maps to:
+  - its axis as the model gives it, in its body's frame: a unit vector, normalised, with the residual reported in the build if it is not unit to 1e-12;
+  - its clinical sign from `checks/joint_polarity.yaml`, the same probe `tools/envelope/foreign` uses.
+- **CONVENTIONS.** Section 3's derived joint document gains the field, in the same commit (rule 7). Joe approves the edit through this amendment.
+- **Loads.** `tools/characterization/loads.py` reads the elbow axis through `Reader` at `jnt.elbow#/hinge_axes/elbow_right`, replacing its own XML read. Memo 74's figures must not move.
+- **Gates:**
+  - **G-T1.** Every joint's derived document lists `hinge_axes` for exactly its `bound_hinges`. `jnt.elbow#/hinge_axes/elbow_right` resolves to memo 74's axis, (0, −1, 0) in the model frame, with the factor +1.
+  - **G-T2.** Every address that existed before resolves to the same hash: the derived documents gain a key and change no existing value. Report the count, as G-S5 did.
+  - **G-T3.** Mutation: a model whose elbow axis is flipped changes `hinge_axes/elbow_right`'s address hash, and `fy thread impact` lists the characterization work item once it exists (T11). Before T11, the test checks the address hash alone.
+  - **G-T4.** `loads()` output is byte-identical to memo 74's, except its provenance line, which now names the address.
+  - **G-T5.** `fy thread build` reports 0 errors and 0 warnings, and the full suite passes.
+
+**T10b. Schema additions (one commit; tests first; may share T11's commit if rule 10 couples them, and say so).**
+- `segment-characterization/1` gains two optional fields:
+  - **`fall_case.direction_family`:** a list of rows {`gamma_deg`, `governs` (bool), `force_n` [3], `moment_nm` [3], `source` (address)}, exactly one row with `governs: true`, plus a `worst` entry naming the row of largest |moment| and its magnitude;
+  - **`wrench.note`:** a string.
+- The schema keeps its id (/1), because both fields are optional and a file without them validates as before. That follows adr-0045 D5(f)'s rule for an optional field. The schema doc and CONVENTIONS section 8's line change in the same commit.
+- **Gates:**
+  - **G-T6.** Every existing fixture validates unchanged.
+  - **G-T7.** Mutation tests, each must fail: two rows with `governs: true`; none; a `worst` that is not the largest |moment|.
+- **Tie lists (memo 74 finding 12).** A tie list longer than 5 is printed as its count, its first and last members, and the instant or angle range. The full list stays in `loads()`'s report, not in the file.
+
+### T11 and Group F amended
+
+- **The work item's `consumes`** includes `jnt.elbow#/hinge_axes/elbow_right`, and no read of `sim/models/freyja.xml` remains outside `Reader`. G-F3's recording resolver must show it.
+- **The file carries the lateral case's `direction_family`** from `loads()`, γ = 0 governing and `worst` set, and the wrench notes memo 74 put in the report: the moment label (proximal structure and gimbal bypass, adr-0025 D6(e)), the elbow's zero for the lateral case, and the hand-arm cases' idealised zero at the shoulder with adr-0008 D6(h) open.
+- **The file states that the wrist is held at 0** (memo 74 finding 10), with the reason given there.
+- **G-F4 gains one row:** `fy thread impact --edit jnt.elbow#/hinge_axes/elbow_right=…` lists `work.upper-arm-characterization`.
+
+Then Checkpoint F as written, with T10a's and T10b's gate tables in its memo.

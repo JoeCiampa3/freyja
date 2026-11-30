@@ -234,3 +234,12 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
 ## Amendments
 
 - 2026-11-29. Factual correction; no decision changes. D7(h) said "The thorax claim becomes 0.50 kg". The 0.50 kg is the two zones' share: 0.30 kg lateral shoulder and 0.20 kg hand-and-arm. The thorax's total fall claim, with the back and chest zones, becomes 1.30 kg (was 1.20). The upper arm's goes from 0.30 kg to 0, and the total from 3.50 to 3.30 kg, as stated. Cause: Claude's check while writing adr-0037's Revisions entry.
+- 2026-11-29. D4(e) and D4(f), after memo 75 (the placement check); Joe's rulings.
+  - **(1) The unloaded speed row becomes 540 deg/s** (was 720), under D4(e)'s downsizing clause. It is still [design] and provisional: a sourced arm speed replaces it, and it may go lower. The loaded row stays 360 deg/s with 1 kg. At 360 / 540, memo 75's best candidates are:
+    - pitch: AKE90-8 by Bowden (P3) at 0.79, excluding the bend at the pivot, which is not yet placed;
+    - roll: the same unit at 0.57, both at μ = 0.10.
+  - **(2) Yaw stays in the upper arm** (D4(c) stands). Thorax-fixed yaw (memo 75's Y3) is rejected, because the thorax is needed for compute, battery, the spine actuators and the spine column. No catalog unit fits the arm: every one that passes the screen is Ø79 mm or more, against the proximal arm's inscribed diameter of about 70 mm. Yaw is therefore a custom actuator, long and thin, along the humerus: a frameless motor with a custom or catalogue reducer. Its concept is open.
+  - **(3) D4(f) is closed for roll, provisionally.** R1 passes with the AKE90-8 (1.4 kg, external driver) at μ = 0.10, and fails at 0.20 on the 720 row. μ is unsourced.
+  - **(4) D8(c) is partly realised.** The corridor carries the roll pair with +0.72 mm to spare at c = 25 with the reservations on, and fails by 0.06 mm at c = 15. A second pair does not fit while m2 sits where it does.
+  - **(5) Pitch's pass depends on its placement.** The 360 / 540 figure excludes the bend at the pivot, so pitch's pass is provisional until a placement run includes it.
+  - Cause: memo 75 and Joe, 2026-11-29.
