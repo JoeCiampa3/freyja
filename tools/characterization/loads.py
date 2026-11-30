@@ -475,18 +475,32 @@ class Loads:
         if not np.allclose(g0["direction_cad"], n_in, atol=1e-12):
             raise CharacterizationError(f"{FALL_ARC_INPUTS}: the governing gamma's direction {g0['direction_cad']} is not the inward normal {list(n_in)}")
         bar = self.anchors[self.ifs[0]]["position"]["bar"]
+        moment_label = ("carried by the upper arm's proximal structure and the gimbal bypass (adr-0025 D6(e)): the gimbal is a near-pin at fall "
+                        "forces, so its actuators carry none of it")
+        elbow_zero = "zero: the contact is proximal of the elbow, so no load of this case crosses it"
+        rows = []
+        for i, r in enumerate(fam):
+            src_i = f"{FALL_ARC_INPUTS}#/directions/lateral/gamma/value/{i}"
+            if float(g(src_i)) != r["gamma_deg"]:
+                raise CharacterizationError(f"{src_i} is {g(src_i)}, not the family's gamma {r['gamma_deg']}")
+            rows.append({"gamma_deg": r["gamma_deg"], "governs": r["governs"], "force_n": r["force_n"], "moment_nm": r["moment_nm"], "source": src_i})
+        top = max(fam, key=lambda r: r["moment_magnitude_nm"])
+        family = {"rows": rows, "worst": {"gamma_deg": top["gamma_deg"], "moment_magnitude_nm": top["moment_magnitude_nm"],
+                                          "note": (f"the family's largest moment about the {self.ifs[0]} joint centre: the moment the upper arm's proximal structure's "
+                                                   f"rating will need (Amendment 4, Q4). The case's wrenches are at the governing gamma {gov:g}, the inward normal "
+                                                   f"(adr-0025 D7(a)); the moment is {moment_label}")}}
         rep["G-L6"] = {"case": case, "station_mm": station, "room_json_normal": normal_text, "room_json_address": f"{FALL_ROOM}#/zones/{zone}/station",
                        "skin_depth_mm": depth, "skin_depth_address": f"{self.seg.csv}#/{key}/{column}", "contact_mm": _v(P, 4),
                        "shoulder_moment_magnitude_nm": float(np.linalg.norm(M)),
-                       "moment_label": "carried by the upper arm's proximal structure and the gimbal bypass (adr-0025 D6(e)): the gimbal is a near-pin at fall "
-                                       "forces, so its actuators carry none of it",
-                       "elbow": "zero: the contact is proximal of the elbow, so no load of this case crosses it",
+                       "moment_label": moment_label,
+                       "elbow": elbow_zero,
                        "gamma_family": fam, "family_formula": family, "family_source": f"{FALL_ARC_INPUTS}#/directions/lateral",
                        "max_family_moment_nm": max(r["moment_magnitude_nm"] for r in fam)}
         return {"contact": {"description": f"{contact} at memo 59's station (s = {station:g} mm), along its {words[side]} ray ({column}); the rating along the inward normal",
                             "station_mm": station, "position": {"mm": _v(P, 4), "bar": bar}, "normal": _v(n_in, 12), "skin_depth_mm": depth},
-                "wrenches": {self.ifs[0]: {"case": case, "force_n": _v(F, 4), "moment_nm": _v(M, 4), "tilt_bound_deg": self.tilt},
-                             self.ifs[1]: {"case": case, "force_n": [0.0, 0.0, 0.0], "moment_nm": [0.0, 0.0, 0.0]}},
+                "wrenches": {self.ifs[0]: {"case": case, "force_n": _v(F, 4), "moment_nm": _v(M, 4), "tilt_bound_deg": self.tilt, "note": f"the moment is {moment_label}"},
+                             self.ifs[1]: {"case": case, "force_n": [0.0, 0.0, 0.0], "moment_nm": [0.0, 0.0, 0.0], "note": elbow_zero}},
+                "direction_family": family,
                 "open": []}
 
     # -- governing --

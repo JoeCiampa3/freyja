@@ -85,10 +85,11 @@ def test_the_acceptance_speed_case_says_what_it_is_and_states_no_verdict_and_no_
 
 
 def test_no_hardware_records_exist_yet_except_the_bridge_test_article(real):
-    # Stage 3b (answer to memo 19's Q5): the first part and work records are the upper-arm placeholder, a bridge test article, not a design
+    # Stage 3b (answer to memo 19's Q5): the first part and work records are the upper-arm placeholder, a bridge test article, not a design;
+    # the upper-arm characterization brief's T11 adds the characterization work item, which is demand only (no part)
     assert {r["kind"] for r in real.recs.values()} == {"segment", "joint", "load_case", "part", "work_item"}
     assert sorted(i for i, r in real.recs.items() if r["kind"] == "part") == ["part.arm.upper_member"]
-    assert sorted(real.work) == ["work.upper-arm-cad"]
+    assert sorted(real.work) == ["work.upper-arm-cad", "work.upper-arm-characterization"]
     assert all(r["status"] == "proposed" for r in real.recs.values() if r["kind"] in ("part", "work_item"))
 
 

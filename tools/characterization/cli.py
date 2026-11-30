@@ -1,13 +1,14 @@
-"""`fy characterize <segment> [--dry-run]`: a segment's characterization (tools/characterization). Group G of the upper-arm brief provides the
-geometry and a summary on --dry-run (no arrays, nothing written); writing data/characterization/<segment>.json comes with the loads and the work item
-(Groups L and F), and until then the command refuses to write."""
+"""`fy characterize <segment> [--dry-run]`: a segment's characterization (tools/characterization; the upper-arm brief, T11). Writes
+data/characterization/<segment>.json (segment-characterization/1, through writer.characterize) only when it validates, and prints a summary (no arrays);
+--dry-run prints the summary and writes nothing. The file is the output of the segment's characterization work item, whose `consumes` must equal the
+addresses this run resolved; the summary says whether it does."""
 from __future__ import annotations
 
 import argparse
 import sys
 from pathlib import Path
 
-from .geometry import geometry
+from . import writer
 from .reader import CharacterizationError, Reader
 
 
@@ -43,7 +44,30 @@ def summary(g: dict) -> list:
     out.append(f"  flexion clearance (zones {fc['zone_h_mm']:g} mm excluded): inner shells first contact {first}; inner separation/skin mm at {at}; {len(fc['rows'])} rows")
     v = p["volume"]
     out.append(f"  volume: {v['inner_volume_l']} l inside the {v['shell_mm']:g} mm shell; {len(v['stations'])} station rows")
-    out.append(f"  consumes {len(g['consumes'])} addresses")
+    return out
+
+
+def load_summary(doc: dict, report: dict) -> list:
+    """The loads part of the summary: the governing wrench per interface (|F| and |M|, with the tie notes the file carries), the fall cases with their
+    flags, and the lateral case's direction family. No arrays."""
+    out = []
+    lc = doc["load_cases"]
+    out.append(f"  loads: {len(lc['static'])} static rows, {len(lc['inertial'])} swing rows, {len(lc['fall'])} fall cases; "
+               f"hinge {report['hinge']['joint']} by {report['hinge']['address']} (clinical factor {report['hinge']['clinical_factor']:+d})")
+    for name, itf in doc["interfaces"].items():
+        for w in itf["wrenches"]:
+            if w["governs"] in ("force_magnitude", "moment_magnitude"):
+                v = (sum(x * x for x in w["force_n" if w["governs"] == "force_magnitude" else "moment_nm"]) ** 0.5)
+                unit = "N" if w["governs"] == "force_magnitude" else "N m"
+                out.append(f"  governing {name} {w['governs']}: {v:.1f} {unit}, {w['case']}" + (f" ({w['note']})" if "note" in w else ""))
+    for c in lc["fall"]:
+        out.append(f"  fall {c['case']}: {c['energy_j']} J, {c['flag']}{' provisional' if c['provisional'] else ''}, rating {c['rating']['value_n'] / 1000:g} kN; "
+                   f"reaches by {', '.join(c['reaches_by'])}")
+        fam = c.get("direction_family")
+        if fam:
+            gov = next(r for r in fam["rows"] if r["governs"])
+            out.append(f"    direction family: {len(fam['rows'])} gamma rows, gamma {gov['gamma_deg']:g} governs; worst |M| {fam['worst']['moment_magnitude_nm']:g} N m "
+                       f"at gamma {fam['worst']['gamma_deg']:g}")
     return out
 
 
@@ -54,18 +78,35 @@ def main(args, default_root=None, say=print) -> int:
     ap.add_argument("--root", default=None)
     ns = ap.parse_args(args)
     root = Path(ns.root or default_root or ".")
-    if not ns.dry_run:
-        say("fy characterize: only --dry-run exists until the loads and the work item (Groups L and F); nothing written")
-        return 2
     try:
         rd = Reader(root)
-        g = geometry(rd, ns.segment)
+        made = writer.characterize(rd, ns.segment)
     except CharacterizationError as e:
         say(f"fy characterize: {e}")
         return 1
-    g["consumes"] = rd.consumes
-    for line in summary(g):
+    doc = made["doc"]
+    bad = writer.errors(doc)
+    g = {"segment": doc["segment"], "part": doc, "report": made["report"]}
+    for line in summary(g) + load_summary(doc, made["report"]):
         say(line)
+    work = f"work.{ns.segment.replace('_', '-')}-characterization"
+    ok, rec = rd.build.resolve(f"{work}#/consumes")
+    agree = "the work item does not exist" if not ok else ("equals the work item's" if sorted(rec) == doc["consumes"] else
+                                                          f"DIFFERS from {work}'s ({len(set(doc['consumes']) - set(rec))} more, {len(set(rec) - set(doc['consumes']))} fewer)")
+    say(f"  consumes {len(doc['consumes'])} addresses: {agree}; inputs {doc['inputs']}")
+    if bad:
+        say(f"fy characterize: the file does not validate ({len(bad)} errors), nothing written: " + "; ".join(bad[:3]))
+        return 1
+    if ns.dry_run:
+        return 0
+    out = root / writer.output_path(ns.segment)
+    data = writer.render(doc)
+    if out.is_file() and out.read_bytes() == data:
+        say(f"{writer.output_path(ns.segment)} unchanged")
+    else:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+        say(f"wrote {writer.output_path(ns.segment)} ({len(data)} bytes)")
     return 0
 
 

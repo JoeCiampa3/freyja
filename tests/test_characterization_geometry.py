@@ -224,5 +224,4 @@ def test_the_dry_run_prints_a_summary_and_writes_nothing(capsys):
     text = "\n".join(lines)
     assert "seg.upper_arm" in text and "unstated" in text and "0.8346" in text and "station 36.0" in text
     assert "flexion clearance" in text and "first contact 78" in text and "zones 25 mm" in text
-    assert len(lines) < 30 and all(len(ln) < 300 for ln in lines)
-    assert cli.main(["upper_arm"], default_root=REPO, say=lines.append) == 2
+    assert len(lines) < 40 and all(len(ln) < 400 for ln in lines)          # the loads joined the summary at T11; writing is tested in test_characterization_file

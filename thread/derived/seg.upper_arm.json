@@ -24,7 +24,9 @@
       "target_kg": 1.43
     }
   },
-  "consumed_by": [],
+  "consumed_by": [
+    "work.upper-arm-characterization"
+  ],
   "crossed_by": [],
   "decisions": [],
   "fall_cases": [],
@@ -38,7 +40,7 @@
     "part.arm.upper_member"
   ],
   "id": "seg.upper_arm",
-  "inputs": "sha256:1d63a9ce6f6d",
+  "inputs": "sha256:1eb10b68f4fa",
   "interfaces": [],
   "joints_as_child": [
     "jnt.shoulder"
@@ -116,5 +118,14 @@
       "value": "-0.0775690978875"
     }
   },
-  "work": []
+  "work": [
+    {
+      "id": "work.upper-arm-characterization",
+      "role": [
+        "consumes",
+        "owns"
+      ],
+      "status": "unstamped"
+    }
+  ]
 }
