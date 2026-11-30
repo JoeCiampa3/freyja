@@ -51,6 +51,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 import shoulder_room as sr  # noqa: E402
 from envelope import field, frames, occupancy, oracle, registry  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
+from thread.inputs import Inputs  # noqa: E402
 
 OUT = "data/shoulder/fall_arc.json"
 PLOT = "data/shoulder/map/fall_arc_{zone}.png"
@@ -61,7 +62,9 @@ SJC_ADDR = (ROOM, "/gates/G-B1/sjc_mm")
 M4_ADDR = (ROOM, "/m4/rows")
 PLANE_ADDR = ("data/envelope/trunk_bodies.json", "/shoulder/plane/lateral_mm")    # the shoulder plane's distance from the midline
 ENERGY = {"shoulder_lateral": ("thread/records/lc.fall-shoulder-lateral.yaml", "/source/energy_j"),
-          "hand_arm": ("thread/records/lc.fall-hand-arm.yaml", "/source/energy_j")}
+          "hand_arm": ("thread/records/lc.fall-hand-arm.yaml", "/source/energy_j"),
+          "hand_arm_backward": ("thread/records/lc.fall-hand-arm-backward.yaml", "/source/energy_j")}
+ENERGY_KEY = {"forward": "hand_arm", "sideways": "hand_arm", "backward": "hand_arm_backward", "lateral": "shoulder_lateral"}   # memo 73 finding 2, Amendment 3 G-H3
 EXTENSION_KEY = "shoulder_extension"                                              # snapshot#/shoulder_extension, degrees
 ZONE_FAMILIES = {"hand_arm": ("forward", "sideways", "backward"), "shoulder_lateral": ("lateral",)}
 STATES = ("off", "on")
@@ -78,6 +81,19 @@ LEFT_CLEARANCE_MM = 0.0            # the mirrored left rest set is the proxy its
 
 AXES = {"x": np.array([1.0, 0.0, 0.0]), "y": np.array([0.0, 1.0, 0.0])}
 
+FAMILY_PARAM = {"forward": "phi", "sideways": "alpha", "backward": "epsilon", "lateral": "gamma"}
+SCALARS = ("eta", "stroke_factor", "caps", "c_rows", "i_rows", "steps/rotation", "steps/translation", "steps/bisection", "axial_not_loaded_below")
+ROOM_CACHE_ADDR = (ROOM, f"/cache/{sr.THORAX}/sha256")
+
+# The inputs hash (upper-arm brief Amendment 3, T7g): shoulder_room's declaration (this script calls its chain: the SJC, SUP, the reserved
+# modules), plus the inputs file's entries this script reads, room.json's values, the shoulder plane, the three cases' energies. The
+# thorax cache is recorded by sha256 and must be room.json's; room.json's own banner must equal shoulder_room's hash of this tree.
+INPUTS_DECL = sr.INPUTS_DECL | Inputs(
+    [f"{INPUTS}#/{k}/value" for k in SCALARS]
+    + [f"{INPUTS}#/directions/{f}/zone" for f in FAMILY_PARAM] + [f"{INPUTS}#/directions/{f}/{q}/value" for f, q in FAMILY_PARAM.items()]
+    + [f"{a}#{p}" for a, p in (R_B_ADDR, SJC_ADDR, M4_ADDR, ROOM_CACHE_ADDR, PLANE_ADDR, *ENERGY.values())])
+FAMILY_ENERGY = {f: f"{ENERGY[k][0]}#{ENERGY[k][1]}" for f, k in ENERGY_KEY.items()}
+
 
 # ---- reading ----------------------------------------------------------------------------------------------------------------------------
 
@@ -90,23 +106,33 @@ def _json(root, rel):
 
 
 def read_address(root, addr):
-    return sr.read_address(root, addr)
+    return sr.read_address(root, addr, INPUTS_DECL)
+
+
+def read_inputs(root) -> dict:
+    """The inputs file's entries this script reads, by address, in the file's own shape (so `directions` takes it as it took the file)."""
+    out = {}
+    for k in SCALARS:
+        node = out
+        for part in k.split("/")[:-1]:
+            node = node.setdefault(part, {})
+        node[k.split("/")[-1]] = {"value": INPUTS_DECL.get(root, f"{INPUTS}#/{k}/value")}
+    out["directions"] = {f: {"zone": INPUTS_DECL.get(root, f"{INPUTS}#/directions/{f}/zone"), q: {"value": INPUTS_DECL.get(root, f"{INPUTS}#/directions/{f}/{q}/value")}}
+                         for f, q in FAMILY_PARAM.items()}
+    return out
+
+
+def banner_inputs(root, rel) -> str:
+    """A generated file's `inputs` banner key: what it says it was built from (compared, never hashed: CONVENTIONS section 3)."""
+    return json.loads((Path(root) / rel).read_text(encoding="utf-8"))["inputs"]
 
 
 def address(addr) -> str:
     return f"{addr[0]}#{addr[1]}"
 
 
-def input_files() -> list:
-    return sorted(set(sr.input_files()) | {INPUTS, ROOM, PLANE_ADDR[0], *(a[0] for a in ENERGY.values())})
-
-
 def inputs_hash(root: Path) -> str:
-    h = hashlib.sha256()
-    for n in input_files():
-        h.update(n.encode())
-        h.update((Path(root) / n).read_bytes().replace(b"\r\n", b"\n"))
-    return h.hexdigest()[:12]
+    return INPUTS_DECL.hash(root)
 
 
 def _mm(x):
@@ -508,7 +534,7 @@ def kinematics_check(path: Path_, P, r0, f) -> dict:
 def build(root: Path = ROOT, only=None) -> dict:
     """The whole output. `only` (tests) restricts the rows: a dict of {"c": [...], "i": [...], "families": [...]}."""
     root = Path(root)
-    inp = _yaml(root, INPUTS)
+    inp = read_inputs(root)
     t = float(read_address(root, sr.SHELL))
     eta, factor = float(inp["eta"]["value"]), float(inp["stroke_factor"]["value"])
     caps = [float(v) for v in inp["caps"]["value"]]
@@ -519,14 +545,14 @@ def build(root: Path = ROOT, only=None) -> dict:
     snap = sr.snapshot(root)
 
     # data/shoulder/room.json must be current: its inputs hash and its thorax cache file are those of this tree
-    room_doc = _json(root, ROOM)
-    if room_doc["inputs"] != f"sha256:{sr.inputs_hash(root)}":
-        raise StopAndAsk(f"{ROOM} is stale (inputs {room_doc['inputs']}, tree sha256:{sr.inputs_hash(root)}): rerun analysis/shoulder_room.py")
-    led = {n: _yaml(root, f"data/envelope/{n}.yaml") for n in (sr.THORAX, sr.ARM)}
+    room_inputs = banner_inputs(root, ROOM)
+    if room_inputs != f"sha256:{sr.inputs_hash(root)}":
+        raise StopAndAsk(f"{ROOM} is stale (inputs {room_inputs}, tree sha256:{sr.inputs_hash(root)}): rerun analysis/shoulder_room.py")
+    led = {n: INPUTS_DECL.whole(root, f"data/envelope/{n}.yaml") for n in (sr.THORAX, sr.ARM)}
     p = root / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz"
     raw = p.read_bytes()
     cache = {"path": f"data/envelope/cache/{sr.THORAX}.npz", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
-    if cache["sha256"] != room_doc["cache"][sr.THORAX]["sha256"]:
+    if cache["sha256"] != read_address(root, ROOM_CACHE_ADDR):
         raise StopAndAsk(f"the thorax cache is not the one {ROOM} was built from")
     T = field.Segment.load(p)
     if T.meta.get("inputs_sha256_12") != led[sr.THORAX]["inputs_sha256_12"]:
@@ -607,7 +633,8 @@ def build(root: Path = ROOT, only=None) -> dict:
         if fams is not None and d["family"] not in fams:
             continue
         zone = d["zone"]
-        lim = s_res[zone][min(caps)]
+        ek = ENERGY_KEY[d["family"]]
+        lim = s_res[ek][min(caps)]
         f = d["f"]
         for (cc, ii), g in geom.items():
             P = g["P"]
@@ -644,18 +671,18 @@ def build(root: Path = ROOT, only=None) -> dict:
                     if "s_avail_mm" not in r:
                         continue
                     raw_s = r.pop("_s_raw")
-                    r["candidate_cap_kN"] = lowest_cap(raw_s, s_res[zone])
+                    r["candidate_cap_kN"] = lowest_cap(raw_s, s_res[ek])
                     # adr-0037 D3 rounds s_res up to the next mm; judged only where contact ended the path (the run limit is the unrounded s_res)
-                    r["candidate_cap_kN_d3_rounded"] = None if r["reached_run_limit"] else lowest_cap(raw_s, s_res_d3[zone])
+                    r["candidate_cap_kN_d3_rounded"] = None if r["reached_run_limit"] else lowest_cap(raw_s, s_res_d3[ek])
                     if (r.get("binding") or {}).get("part") == "capsule":
                         # diagnostic, not gated: the same path with the ball alone, to show what the member's radius costs
                         bo = run(_ball_only(paths_built[name]), fixed + (left[:1] if name != "R" else []), bis)
                         r["diagnostic_ball_only"] = {"s_avail_mm": bo["s_avail_mm"], "p_at_s_avail": bo["p_at_s_avail"], "reached_run_limit": bo["reached_run_limit"],
-                                                     "binding": bo["binding"], "candidate_cap_kN": lowest_cap(bo.pop("_s_raw"), s_res[zone])}
+                                                     "binding": bo["binding"], "candidate_cap_kN": lowest_cap(bo.pop("_s_raw"), s_res[ek])}
                     tag = {"family": d["family"], d["param"]: d["deg"], "c_mm": cc, "i_mm": ii, "state": st, "path": name}
                     if name == "R" and r["p_at_s_avail"] > THETA_FLAG_DEG:
                         flags["theta_over_45"].append({**tag, "theta_deg": r["p_at_s_avail"]})
-                    if zone == "shoulder_lateral" and name != "R" and st == "off" and r["s_avail_mm"] < s_res[zone][max(caps)]:
+                    if zone == "shoulder_lateral" and name != "R" and st == "off" and r["s_avail_mm"] < s_res[ek][max(caps)]:
                         flags["lateral_axial_off_below_40kN"].append({**tag, "s_avail_mm": r["s_avail_mm"]})
                 rows.append({"zone": zone, "family": d["family"], "param": d["param"], "deg": d["deg"], "f": [_r4(v) for v in f], "c_mm": cc, "i_mm": ii, "state": st,
                              "r_c_mm": r_c, "a": _r4(a), "lever_mm": _mm(lev), "paths": res})
@@ -678,12 +705,12 @@ def build(root: Path = ROOT, only=None) -> dict:
     return {
         "schema": "shoulder-fall-arc/1", "generated_by": "analysis/shoulder_fall_arc.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
         "frame": "thorax model body frame: x anterior, y left, z up, mm, origin at the model's CJC",
-        "shell_t_mm": t, "cache": cache, "room_json_inputs": room_doc["inputs"],
+        "shell_t_mm": t, "cache": cache, "room_json_inputs": room_inputs,
         "inputs_file": INPUTS,
         "constants": {"rotation_step_deg": rot_step, "translation_step_mm": tr_step, "bisection_s_mm": bis, "axial_not_loaded_below": gf_min, "sample_mm": oracle.SAMPLE_MM,
                       "left_clearance_mm": LEFT_CLEARANCE_MM, "theta_flag_deg": THETA_FLAG_DEG},
         "addresses": {"R_B": address(R_B_ADDR), "sjc": address(SJC_ADDR), "m4_rows": address(M4_ADDR), "shoulder_plane": address(PLANE_ADDR),
-                      "energy": {z: address(a) for z, a in ENERGY.items()}, "shoulder_extension": f"snapshot#/{EXTENSION_KEY}"},
+                      "energy": {z: address(a) for z, a in ENERGY.items()}, "energy_by_family": dict(ENERGY_KEY), "shoulder_extension": f"snapshot#/{EXTENSION_KEY}"},
         "R_B_mm": R_B, "sjc_mm": [_r4(v) for v in sjc], "shoulder_plane_y_mm": plane_y,
         "energy_j": energies, "s_res_mm": {z: {str(int(k)): _r4(v) for k, v in s.items()} for z, s in s_res.items()},
         "s_res_d3_rounded_mm": {z: {str(int(k)): v for k, v in s.items()} for z, s in s_res_d3.items()},

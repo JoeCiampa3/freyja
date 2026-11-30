@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from envelope import bodies, frames, masses, register, trial  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "analysis"))
-from shoulder_room import conformed_sjc  # noqa: E402  (shoulder-room Amendment 1 R1's chain, shared; shoulder fall arc brief, T1)
+from shoulder_room import REGISTRATION_FILES, conformed_sjc  # noqa: E402  (shoulder-room Amendment 1 R1's chain, shared; shoulder fall arc brief, T1)
+from thread.inputs import Inputs  # noqa: E402
 
 BASELINE_MESH = "data/makehuman/freyja-body-v3.obj"     # adr-0042
 OUT = "data/falls/room.json"
@@ -34,6 +35,21 @@ SHELLS_MM = (3.0, 5.0, 8.0, 10.0)                        # the shell thicknesses
 CAPS_KN = (10, 20, 40)                                   # adr-0037 D2(c)
 HIP_SLAB_MM = 15.0                                       # half height of the slab at the trochanter the hip vertex is searched in: a locator only, wider than the mesh's vertex spacing there (5 mm missed the lateral ring by 12 mm)
 KNEE_SLAB_MM = 10.0                                      # the same at the KJC plane
+ADR_0037 = "decisions/0037-fall-design-basis.md"
+LEDGERS = ("pelvis", "abdomen", "thorax", "thigh_R", "shank_R", "upper_arm_R")
+HIP_REG, TRUNK, RESERVED_RESULT, MEMBER = ("data/envelope/hip_registration.json", "data/envelope/trunk_bodies.json", "data/envelope/reservations_result.json",
+                                           "data/envelope/components/cad/upper_arm_R.yaml")
+REGISTRIES = ("data/envelope/reserved/pelvis.yaml", "data/envelope/reserved/thorax.yaml", "data/envelope/corridor/thorax.yaml")
+TIE_BODIES = ("pelvis", "thorax")
+# The inputs hash (upper-arm brief Amendment 3, T7g): the addresses this script resolves; adr-0037's rows it reads by pattern, as their matched
+# text (`texts`), so a Revisions entry elsewhere moves nothing (memo 73 finding 1); and the files read whole by design: the six ledgers and
+# their section tables, the three registries (`cylinders`), and the registration's inputs (`conformed_mesh`, `conformed_sjc`).
+INPUTS_DECL = Inputs([f"{HIP_REG}#/origins_conformed_mm", f"{HIP_REG}#/lateral_skin_distance_at_hjc_plane_mm", f"{TRUNK}#/shoulder/plane/lateral_mm",
+                      f"{TRUNK}#/shoulder/plane/below_cjc_mm", f"{MEMBER}#/components/0"]
+                     + [f"{RESERVED_RESULT}#/bodies/{b}/with_modules/at_required_margin/inner_volume_l" for b in TIE_BODIES],
+                     [f"data/envelope/{n}.yaml" for n in LEDGERS] + [f"data/envelope/{n}_sections.csv" for n in LEDGERS] + list(REGISTRIES) + list(REGISTRATION_FILES))
+TEXT_FILES = (ADR_0037,)
+NOT_READ = ("data/envelope/reservations.yaml", "data/envelope/components/thigh_R.yaml")   # in the old whole-file list; nothing reads them
 ARM_EXCLUDE_MM = 180.0                                   # trunk vertices further than this from the midline are arm or shoulder: below the SJC's 192 mm
 
 
@@ -87,28 +103,43 @@ def _clean_text(path: Path) -> str:
     return path.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
+CLAIM_LABELS = (("hip", "hip"), ("shoulder", "shoulder"), ("buttock", "buttock"), ("back", "back"), ("knee", "knee"), ("hand_arm", "hand and arm"))
+
+
+def adr_0037_matches(root: Path) -> dict:
+    """Every pattern this script reads adr-0037 by, and its match: D3's stroke rows, the 2026-10-31 hand-and-arm strokes, D7's element rows and
+    claim rows. The matched spans are what `inputs_hash` takes (`texts`)."""
+    text = _clean_text(Path(root) / ADR_0037)
+    pats = {f"D3/{z}": (rf"^\| {z} \|.*?\| (\d+) / (\d+) / (\d+) mm \|", re.M) for z in ("hip", "shoulder", "buttock", "back", "knee")}
+    pats["revisions/hand_arm_strokes"] = (r"strokes at 10 / 20 / 40 kN are (\d+) / (\d+) / (\d+) mm", 0)
+    pats.update({f"D7/element/{kn}": (rf"^\| {kn} kN \| ([\d.]+) kg \| ([\d.]+) kg \| ([\d.]+) kg \|", re.M) for kn in CAPS_KN})
+    pats.update({f"D7/claim/{z}": (rf"^\| {label} \| \w+ \| (\d+) mm(?: \(default\))? \| ([\d.]+) \| (\d) \| ([\d.]+) \|", re.M) for z, label in CLAIM_LABELS})
+    return {k: re.search(pat, text, fl) for k, (pat, fl) in pats.items()}
+
+
+def texts(root: Path) -> dict:
+    return {f"{ADR_0037}#{k}": m.group(0) for k, m in adr_0037_matches(root).items()}
+
+
 def read_strokes(root: Path) -> dict:
     """s_res at 10, 20 and 40 kN per zone: adr-0037 D3 for the five capless zones, its first Revisions entry of 2026-10-31 for the hand and arm (adr-0008 D5, D6(b))."""
-    text = _clean_text(Path(root) / "decisions/0037-fall-design-basis.md")
+    ms = adr_0037_matches(root)
     out = {}
     for zone in ("hip", "shoulder", "buttock", "back", "knee"):
-        m = re.search(rf"^\| {zone} \|.*?\| (\d+) / (\d+) / (\d+) mm \|", text, re.M)
-        out[zone] = dict(zip(CAPS_KN, (int(v) for v in m.groups())))
-    m = re.search(r"strokes at 10 / 20 / 40 kN are (\d+) / (\d+) / (\d+) mm", text)
-    out["hand_arm"] = dict(zip(CAPS_KN, (int(v) for v in m.groups())))
+        out[zone] = dict(zip(CAPS_KN, (int(v) for v in ms[f"D3/{zone}"].groups())))
+    out["hand_arm"] = dict(zip(CAPS_KN, (int(v) for v in ms["revisions/hand_arm_strokes"].groups())))
     return out
 
 
 def read_claims(root: Path) -> dict:
     """adr-0037 D7: per zone the element mass at each cap and the present claim."""
-    text = _clean_text(Path(root) / "decisions/0037-fall-design-basis.md")
+    ms = adr_0037_matches(root)
     element = {}
     for kn in CAPS_KN:
-        m = re.search(rf"^\| {kn} kN \| ([\d.]+) kg \| ([\d.]+) kg \| ([\d.]+) kg \|", text, re.M)
-        element[kn] = dict(zip((60, 40, 30), (float(v) for v in m.groups())))
+        element[kn] = dict(zip((60, 40, 30), (float(v) for v in ms[f"D7/element/{kn}"].groups())))
     out = {}
-    for zone, label in (("hip", "hip"), ("shoulder", "shoulder"), ("buttock", "buttock"), ("back", "back"), ("knee", "knee"), ("hand_arm", "hand and arm")):
-        m = re.search(rf"^\| {label} \| \w+ \| (\d+) mm(?: \(default\))? \| ([\d.]+) \| (\d) \| ([\d.]+) \|", text, re.M)
+    for zone, label in CLAIM_LABELS:
+        m = ms[f"D7/claim/{zone}"]
         standoff = int(m.group(1))
         out[zone] = {"standoff_mm": standoff, "kg_per_unit_now": float(m.group(2)), "units": int(m.group(3)), "element_kg": {kn: element[kn][standoff] for kn in CAPS_KN}}
     return out
@@ -189,21 +220,8 @@ def support(V, mask, direction) -> int:
     return int(idx[np.argmax(V[idx] @ np.array(direction, float))])
 
 
-def input_files(root: Path) -> list:
-    env = ["pelvis", "abdomen", "thorax", "thigh_R", "shank_R", "upper_arm_R"]
-    names = [f"data/envelope/{n}.yaml" for n in env] + [f"data/envelope/{n}_sections.csv" for n in env]
-    names += ["data/envelope/reservations.yaml", "data/envelope/reservations_result.json", "data/envelope/reserved/pelvis.yaml", "data/envelope/reserved/thorax.yaml", "data/envelope/corridor/thorax.yaml",
-              "data/envelope/components/thigh_R.yaml", "data/envelope/components/cad/upper_arm_R.yaml", "data/envelope/hip_registration.json", "data/envelope/trunk_bodies.json",
-              "decisions/0037-fall-design-basis.md", "params/snapshot.csv", BASELINE_MESH]
-    return sorted(names)
-
-
 def inputs_hash(root: Path) -> str:
-    h = hashlib.sha256()
-    for n in input_files(root):
-        h.update(n.encode())
-        h.update((Path(root) / n).read_bytes().replace(b"\r\n", b"\n"))
-    return h.hexdigest()[:12]
+    return INPUTS_DECL.hash(root, texts(root))
 
 
 def conformed_mesh(root: Path):
@@ -217,11 +235,15 @@ def conformed_mesh(root: Path):
 def build(root: Path = ROOT) -> dict:
     root = Path(root)
     env = root / "data/envelope"
-    led = {n: Ledger(env, n) for n in ("pelvis", "abdomen", "thorax", "thigh_R", "shank_R", "upper_arm_R")}
+    led = {n: Ledger(env, n) for n in LEDGERS}
     strokes, claims = read_strokes(root), read_claims(root)
-    hip_reg = json.loads((env / "hip_registration.json").read_text(encoding="utf-8"))
-    trunk = json.loads((env / "trunk_bodies.json").read_text(encoding="utf-8"))
-    reserved = json.loads((env / "reservations_result.json").read_text(encoding="utf-8"))
+
+    def get(a):
+        return INPUTS_DECL.get(root, a)
+    hip_reg = {k: get(f"{HIP_REG}#/{k}") for k in ("origins_conformed_mm", "lateral_skin_distance_at_hjc_plane_mm")}
+    trunk = {"shoulder": {"plane": {k: get(f"{TRUNK}#/shoulder/plane/{k}") for k in ("lateral_mm", "below_cjc_mm")}}}
+    reserved = {"bodies": {b: {"with_modules": {"at_required_margin": {"inner_volume_l": get(f"{RESERVED_RESULT}#/bodies/{b}/with_modules/at_required_margin/inner_volume_l")}}}
+                           for b in TIE_BODIES}}
     hjc_x = frames.hjc_x_in_pelvis_mm(root / "params/snapshot.csv")
     V = conformed_mesh(root)
 
@@ -239,7 +261,7 @@ def build(root: Path = ROOT) -> dict:
     thorax_cyl = thorax_mod + corridor
 
     ties = {b: {"reserved_inner_volume_l": round(reserved["bodies"][b]["with_modules"]["at_required_margin"]["inner_volume_l"], 4), "ledger_inner_volume_t5_l": led[b].header["inner_volume_l"]["t5"]}
-            for b in ("pelvis", "thorax")}
+            for b in TIE_BODIES}
     for t in ties.values():
         t["ties"] = t["reserved_inner_volume_l"] == t["ledger_inner_volume_t5_l"]
 
@@ -314,7 +336,7 @@ def build(root: Path = ROOT) -> dict:
     # the mesh's arm is in an A-pose and the ledger's at zero, so no support search agrees with the ledger here: the vertex is the one nearest the ledger's skin point
     sjc_x = ua.header["mesh_nodes_mm"]["sjc"][0] - pelvis_o[0]
     v = int(np.argmin(np.linalg.norm(V - (thorax_o + np.array([sjc_x, -(lateral_sjc + lat), -sjc_below])), axis=1)))
-    member = yaml.safe_load((env / "components/cad/upper_arm_R.yaml").read_text(encoding="utf-8"))["components"][0]
+    member = INPUTS_DECL.get(root, f"{MEMBER}#/components/0")
     member_face = member["primitive"]["half"][1] - member["primitive"]["offset"][1]
     d_member = lat - member_face
     a = {"label": "ledger ray at the skin, in the upper arm", "occupant": member["id"], "occupant_status": member["status"], "occupant_file": "data/envelope/components/cad/upper_arm_R.yaml", "clearance_mm": float(member["clearance_mm"]),
@@ -375,8 +397,8 @@ def envelope_sjc_x_ledger_mm(root: Path) -> float:
     """The shoulder-room brief's R1 SJC x in the thorax ledger frame (memo 68 finding 3): the arm ledger's mesh SJC through the trunk map (`conformed_sjc`, imported from
     analysis/shoulder_room.py), less the thorax ledger origin's x, which is the pelvis origin's (hip_registration.json), as `build` places it."""
     env = Path(root) / "data/envelope"
-    ua = yaml.safe_load((env / "upper_arm_R.yaml").read_text(encoding="utf-8"))
-    pelvis_o = json.loads((env / "hip_registration.json").read_text(encoding="utf-8"))["origins_conformed_mm"]["pelvis"]
+    ua = INPUTS_DECL.whole(root, "data/envelope/upper_arm_R.yaml")
+    pelvis_o = INPUTS_DECL.get(root, f"{HIP_REG}#/origins_conformed_mm/pelvis")
     return float(conformed_sjc(root, ua)[1][0] - pelvis_o[0])
 
 

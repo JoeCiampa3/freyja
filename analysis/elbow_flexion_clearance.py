@@ -41,6 +41,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from envelope import arms, field, foreign, joint_poses  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
+from thread.inputs import Inputs  # noqa: E402
 
 OUT = "data/characterization/upper_arm_flexion_clearance.json"
 HOST, OWNER = "upper_arm_R", "forearm_R"                       # the ledgers and cache files
@@ -53,6 +54,14 @@ SENSITIVITY_ZONES_MM = (35.0, 50.0)                           # Amendment 1, M1:
 FRAME_TOL_MM = 0.01                                           # the cache's forearm origin against the model's: the sheet length's printed precision
 FRAME_ROT_TOL = 1e-9                                          # the cache's rotation against arms.rotation_to_frame of its own axis
 TWIST_FINDING_DEG = 2.0                                       # Amendment 1, T7b: a twist above this is a finding for memo 64 finding 3
+SHELL_ADDR = f"{INPUTS}#/shell/value"                                 # adr-0007 D4
+END_ADDR = f"{INPUTS}#/rom/mechanism_ends/flexion/value"              # adr-0008 D4
+MODEL_FILE, POLARITY_FILE = "sim/models/freyja.xml", "checks/joint_polarity.yaml"
+# The inputs hash (upper-arm brief Amendment 3, T7g): the two inputs entries by address, and the files read whole by design: the two ledgers,
+# the model (mujoco loads it) and the polarity file (foreign.load_polarity). The caches are recorded by sha256 and tied to the ledgers. The
+# snapshot is not read: it entered the old whole-file list, and the model it builds is hashed whole.
+INPUTS_DECL = Inputs([SHELL_ADDR, END_ADDR], [f"data/envelope/{HOST}.yaml", f"data/envelope/{OWNER}.yaml", MODEL_FILE, POLARITY_FILE])
+NOT_READ = ("params/snapshot.csv",)
 SIDES = ("ant", "med", "post", "lat")                         # the ledgers' hw_ directions at 0, 90, 180, 270 degrees from +x towards +y (y left: medial on the right)
 
 
@@ -181,16 +190,8 @@ def sculpt_transform(meta_host: dict, meta_owner: dict) -> np.ndarray:
 
 # ---- inputs, stamp, build ----------------------------------------------------------------------------------------------------------------
 
-def input_files() -> list:
-    return sorted([f"data/envelope/{HOST}.yaml", f"data/envelope/{OWNER}.yaml", INPUTS, "sim/models/freyja.xml", "checks/joint_polarity.yaml", "params/snapshot.csv"])
-
-
 def inputs_hash(root: Path) -> str:
-    h = hashlib.sha256()
-    for n in input_files():
-        h.update(n.encode())
-        h.update((Path(root) / n).read_bytes().replace(b"\r\n", b"\n"))
-    return h.hexdigest()[:12]
+    return INPUTS_DECL.hash(root)
 
 
 def _yaml(root, rel):
@@ -212,10 +213,9 @@ def _mm(x):
 
 def build(root: Path = ROOT) -> dict:
     root = Path(root)
-    inp = _yaml(root, INPUTS)
-    t = float(inp["shell"]["value"])
-    end = float(inp["rom"]["mechanism_ends"]["flexion"]["value"])
-    led = {n: _yaml(root, f"data/envelope/{n}.yaml") for n in (HOST, OWNER)}
+    t = float(INPUTS_DECL.get(root, SHELL_ADDR))
+    end = float(INPUTS_DECL.get(root, END_ADDR))
+    led = {n: INPUTS_DECL.whole(root, f"data/envelope/{n}.yaml") for n in (HOST, OWNER)}
     zones = {n: float(led[n]["joint_zone_volumes_l"]["zone_h_mm"]) for n in led}
     if len(set(zones.values())) != 1:
         raise StopAndAsk(f"the two ledgers record different joint zones: {zones}")
@@ -228,8 +228,8 @@ def build(root: Path = ROOT) -> dict:
         segs[n] = field.Segment.load(p)
         if segs[n].meta.get("inputs_sha256_12") != led[n]["inputs_sha256_12"]:
             raise StopAndAsk(f"{n}: the cache was built from inputs {segs[n].meta.get('inputs_sha256_12')}, the ledger from {led[n]['inputs_sha256_12']}")
-    model = foreign.load_model(root / "sim" / "models" / "freyja.xml")
-    pol = foreign.load_polarity(root / "checks" / "joint_polarity.yaml")[0]
+    model = foreign.load_model(root / MODEL_FILE)
+    pol = foreign.load_polarity(root / POLARITY_FILE)[0]
     T0 = poses(model, [0.0], polarity=pol)[0]
     off = float(np.abs(T0[:3, 3] - np.asarray(segs[OWNER].meta["origin_xyz"], float)).max())
     if off > FRAME_TOL_MM or not np.allclose(T0[:3, :3], np.eye(3), atol=1e-12):

@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from envelope import bodies, field, frames, masses, occupancy, oracle, registry, trial  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
+from thread.inputs import Inputs  # noqa: E402
 
 OUT = "data/shoulder/room.json"
 PLOT = "data/shoulder/map/room_profiles.png"
@@ -78,6 +79,17 @@ VOXEL_MM = 2.0                                                 # the cache's vox
 LATERAL_STATION_MM = 40.0                                      # G-B1: the upper arm's station 40
 MEMO59_LATERAL_MM = 226.63                                     # G-B1: memo 59's skin distance from the midline (192.33 + 34.30), the brief's reference
 COMBOS = ("N_off", "N_on", "S_off", "S_on")
+SECTIONS_ADDR = (ARM_SECTIONS, f"/{LATERAL_STATION_MM}/hw_lat_mm")   # G-B1: memo 59's lateral skin ray at station 40
+SUP_BELOW_ADDR = (TRUNK_REGISTRATION, "/mesh/sup_below_cjc_mm")
+CJC_X_ADDR = (TRUNK_BODIES, "/shoulder/plane/cjc_x_mesh_mm")
+CJC_Z_ADDR = (TRUNK_BODIES, "/mesh_nodes_mm/cjc")
+REGISTRATION_FILES = (MESH, "params/snapshot.csv", "data/ansur2/ratios.json", "data/makehuman/ruler_measures.json", DUMAS)   # trial.load_inputs and masses.load_dumas_table1 read these whole
+
+# The inputs hash (upper-arm brief Amendment 3, T7g): the addresses this script resolves, and the files it reads whole by design: the two
+# ledgers, the two registries (tools/envelope/registry), and the registration's inputs (the mesh, the snapshot, the ANSUR ratios, the Ruler
+# vertex lists, Dumas's table). The caches are recorded by sha256 in the output and tied to the ledgers' inputs hash.
+INPUTS_DECL = Inputs([f"{a}#{p}" for a, p in (AXES["basis"], AXES["comparison"], SHELL, MODULE, SECTIONS_ADDR, SUP_BELOW_ADDR, CJC_X_ADDR, CJC_Z_ADDR)],
+                     [RESERVED, ARM_CAD, f"data/envelope/{THORAX}.yaml", f"data/envelope/{ARM}.yaml", *REGISTRATION_FILES])
 
 # binding codes
 SKIN_T, SKIN_A, BALL, CUT, SLAB = "thorax skin", "upper_arm_R skin", "joint ball", "region cut", "slab end"
@@ -100,20 +112,10 @@ def pointer(doc, ptr: str):
     return doc
 
 
-def read_address(root, addr):
+def read_address(root, addr, decl=None):
+    """The value at (file, pointer), through the declaration (`INPUTS_DECL` unless another is given): a read it does not cover raises."""
     rel, ptr = addr
-    doc = _json(root, rel) if rel.endswith(".json") else _yaml(root, rel)
-    return pointer(doc, ptr)
-
-
-def sections_row(root, station: float) -> dict:
-    text = (Path(root) / ARM_SECTIONS).read_text(encoding="utf-8")
-    rows = list(csv.DictReader(l for l in io.StringIO(text) if l.strip() and not l.startswith("#")))
-    key = next(k for k in rows[0])
-    for r in rows:
-        if abs(float(r[key]) - station) < 1e-9:
-            return r
-    raise StopAndAsk(f"{ARM_SECTIONS} has no row at station {station}")
+    return (decl or INPUTS_DECL).get(root, f"{rel}#{ptr}")
 
 
 def snapshot(root) -> dict:
@@ -124,17 +126,8 @@ def snapshot(root) -> dict:
     return out
 
 
-def input_files() -> list:
-    return sorted({AXES["basis"][0], SHELL[0], MODULE[0], RESERVED, ARM_CAD, ARM_SECTIONS, TRUNK_BODIES, TRUNK_REGISTRATION, DUMAS, MESH,
-                   f"data/envelope/{THORAX}.yaml", f"data/envelope/{ARM}.yaml", "params/snapshot.csv", "data/ansur2/ratios.json"})
-
-
 def inputs_hash(root: Path) -> str:
-    h = hashlib.sha256()
-    for n in input_files():
-        h.update(n.encode())
-        h.update((Path(root) / n).read_bytes().replace(b"\r\n", b"\n"))
-    return h.hexdigest()[:12]
+    return INPUTS_DECL.hash(root)
 
 
 # ---- geometry ---------------------------------------------------------------------------------------------------------------------------
@@ -485,18 +478,17 @@ def reserved_modules(root):
 def sup_node(root, snap, to_model):
     """M4 (Amendment 1, R4): Dumas 2015's SUP, scaled by the sheet's thorax length over Dumas's, measured from the mesh's thorax centre line at the CJC,
     through R1's chain (`to_model` from `envelope_sjc`) into the thorax model frame. Returns the point and M4's header. `analysis/shoulder_fall_arc.py` imports it."""
-    tb = _json(root, TRUNK_BODIES)
-    dumas = _json(root, DUMAS)
+    dumas = INPUTS_DECL.whole(root, DUMAS)
     L_thorax = float(snap["thorax_length"]) * 1000.0
     k_scale = L_thorax / float(dumas["reference_length_mm"]["thorax"])
     sup = dumas["segments"]["thorax"]["landmarks"]["SUP"]
-    cjc_x_mesh = float(tb["shoulder"]["plane"]["cjc_x_mesh_mm"])
-    cjc_z_mesh = float(tb["mesh_nodes_mm"]["cjc"])
+    cjc_x_mesh = float(read_address(root, CJC_X_ADDR))
+    cjc_z_mesh = float(read_address(root, CJC_Z_ADDR))
     sup_mesh = np.array([cjc_x_mesh + sup[0] * k_scale, 0.0, cjc_z_mesh + sup[1] * k_scale])
     sup_model, _ = to_model(sup_mesh)
     return sup_model, {"thorax_length_mm": _mm(L_thorax), "thorax_length_address": "snapshot#/thorax_length", "scale": float(k_scale), "dumas_sup_mm": sup,
                        "mesh_cjc_mm": {"x_centre_line": _mm(cjc_x_mesh), "z": _mm(cjc_z_mesh)}, "sup_mesh_mm": [_mm(v) for v in sup_mesh], "sup_model_mm": [_mm(v) for v in sup_model],
-                       "registration_places_sup": False, "registration_sup_below_cjc_mm": _mm(read_address(root, (TRUNK_REGISTRATION, "/mesh/sup_below_cjc_mm"))),
+                       "registration_places_sup": False, "registration_sup_below_cjc_mm": _mm(read_address(root, SUP_BELOW_ADDR)),
                        "registration_note": f"the trunk registration uses SUP's height only, as a CJC cross-check ({TRUNK_REGISTRATION}#/mesh/sup_below_cjc_mm); it places no SUP point"}
 
 
@@ -613,7 +605,7 @@ def axis_block(root, room: Room, role: str, s_values, members) -> dict:
 def build(root: Path = ROOT) -> dict:
     root = Path(root)
     t = float(read_address(root, SHELL))
-    led = {n: _yaml(root, f"data/envelope/{n}.yaml") for n in (THORAX, ARM)}
+    led = {n: INPUTS_DECL.whole(root, f"data/envelope/{n}.yaml") for n in (THORAX, ARM)}
     segs, cache = {}, {}
     for n in (THORAX, ARM):
         p = root / "data" / "envelope" / "cache" / f"{n}.npz"
@@ -630,14 +622,14 @@ def build(root: Path = ROOT) -> dict:
 
     # G-B1: the centre and the lateral skin (u1 is checked per axis)
     d = sjc - model_sjc
-    row = sections_row(root, LATERAL_STATION_MM)
+    hw_lat = float(read_address(root, SECTIONS_ADDR))
     ray = A.section(LATERAL_STATION_MM).ray((0.0, 0.0), 270.0)
     lateral = abs(sjc[1]) + ray
     g1 = {"sjc_mm": [_mm(v) for v in sjc], "chain": chain, "upper_arm_right_mm": [_mm(v) for v in model_sjc],
           "x_difference_mm": _mm(d[0]), "y_difference_mm": float(f"{d[1]:.6f}") + 0.0, "z_difference_mm": float(f"{d[2]:.6f}") + 0.0,
           "yz_tolerance_mm": SJC_TOL_MM, "yz_pass": bool(abs(d[1]) <= SJC_TOL_MM and abs(d[2]) <= SJC_TOL_MM),
           "lateral": {"station_mm": LATERAL_STATION_MM, "arm_frame_z_mm": _mm(A.z_top - LATERAL_STATION_MM), "ray_along_minus_y_mm": _mm(ray), "skin_from_midline_mm": _mm(lateral),
-                      "ledger_hw_lat_mm": float(row["hw_lat_mm"]), "ledger_from_midline_mm": _mm(abs(sjc[1]) + float(row["hw_lat_mm"])), "memo59_mm": MEMO59_LATERAL_MM,
+                      "ledger_hw_lat_mm": hw_lat, "ledger_from_midline_mm": _mm(abs(sjc[1]) + hw_lat), "memo59_mm": MEMO59_LATERAL_MM,
                       "tolerance_mm": VOXEL_MM, "pass": bool(abs(lateral - MEMO59_LATERAL_MM) <= VOXEL_MM)}}
 
     # the ball

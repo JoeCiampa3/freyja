@@ -4,7 +4,14 @@
   "R_B": "data/shoulder/room.json#/ball/R_B_mm",
   "energy": {
    "hand_arm": "thread/records/lc.fall-hand-arm.yaml#/source/energy_j",
+   "hand_arm_backward": "thread/records/lc.fall-hand-arm-backward.yaml#/source/energy_j",
    "shoulder_lateral": "thread/records/lc.fall-shoulder-lateral.yaml#/source/energy_j"
+  },
+  "energy_by_family": {
+   "backward": "hand_arm_backward",
+   "forward": "hand_arm",
+   "lateral": "shoulder_lateral",
+   "sideways": "hand_arm"
   },
   "m4_rows": "data/shoulder/room.json#/m4/rows",
   "shoulder_extension": "snapshot#/shoulder_extension",
@@ -870,6 +877,7 @@
  },
  "energy_j": {
   "hand_arm": 430.0,
+  "hand_arm_backward": 430.0,
   "shoulder_lateral": 540.0
  },
  "flags": {
@@ -1905,14 +1913,14 @@
   "G6": "tests/test_shoulder_fall_arc.py rebuilds and compares with this file"
  },
  "generated_by": "analysis/shoulder_fall_arc.py",
- "inputs": "sha256:075097398cea",
+ "inputs": "sha256:ed4460dad356",
  "inputs_file": "data/shoulder/inputs/fall_arc.yaml",
  "reserved_items": [
   "part.spine.m1",
   "part.spine.m2",
   "part.spine.m3"
  ],
- "room_json_inputs": "sha256:b8f77f409ac9",
+ "room_json_inputs": "sha256:61027ae19725",
  "rows": [
   {
    "a": -0.0661,
@@ -27580,6 +27588,11 @@
    "20": 45.0,
    "40": 23.0
   },
+  "hand_arm_backward": {
+   "10": 90.0,
+   "20": 45.0,
+   "40": 23.0
+  },
   "shoulder_lateral": {
    "10": 113.0,
    "20": 57.0,
@@ -27588,6 +27601,11 @@
  },
  "s_res_mm": {
   "hand_arm": {
+   "10": 89.5833,
+   "20": 44.7917,
+   "40": 22.3958
+  },
+  "hand_arm_backward": {
    "10": 89.5833,
    "20": 44.7917,
    "40": 22.3958
