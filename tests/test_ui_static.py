@@ -1,0 +1,78 @@
+"""
+Thread viewer brief 1, T4: the page's static rules. script-src 'self' only (no inline script, no inline handler, no eval); nothing loads
+from outside the server; HTML is built from data only through FreyjaLogic.renderMarkdown, assigned at one site; logic.js touches no DOM;
+each page's CSS lives under its section's root class.
+
+Run from the repo root:
+    python -m pytest tests/test_ui_static.py
+"""
+import re
+
+from rmhelp import REPO
+
+STATIC = REPO / "tools" / "ui" / "static"
+INDEX = (STATIC / "index.html").read_text(encoding="utf-8")
+APP = (STATIC / "app.js").read_text(encoding="utf-8")
+LOGIC = (STATIC / "logic.js").read_text(encoding="utf-8")
+
+
+def test_the_page_is_compatible_with_the_content_security_policy():
+    assert not re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", INDEX)
+    assert not re.search(r"\son[a-z]+\s*=", re.sub(r"<style.*?</style>", "", INDEX, flags=re.S))
+    for name, text in (("app.js", APP), ("logic.js", LOGIC)):
+        assert "eval(" not in text and "new Function" not in text and "document.write" not in text, name
+        assert "javascript:" not in text.replace('"javascript:"', ""), name
+    assert "javascript:" not in INDEX
+
+
+def test_nothing_loads_from_outside_the_server():
+    scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
+    assert scripts == ["/vendor/marked.min.js", "/static/logic.js", "/static/app.js"]
+    assert not re.findall(r"<link[^>]+href=", INDEX) and not re.findall(r"@import|url\(", INDEX)
+    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC)):
+        urls = [u for u in re.findall(r"https?://[^\s\"')]+", text) if u != "http://www.w3.org/2000/svg"]
+        assert urls == [], (name, urls)
+        assert "cdn" not in text.lower(), name
+
+
+def test_html_from_data_enters_only_through_the_markdown_renderer():
+    sites = [m.start() for m in re.finditer(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", APP)]
+    assert len(sites) == 1, len(sites)
+    near = APP[sites[0] - 300: sites[0] + 80]
+    assert "L.renderMarkdown(" in near and "div.innerHTML = out.html" in near
+    assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", LOGIC)
+
+
+def test_logic_touches_no_dom():
+    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", LOGIC, flags=re.S)
+    for word in ("document", "window.location", "localStorage", "createElement", "querySelector", "addEventListener", "fetch("):
+        assert word not in code, word
+    assert "window.FreyjaLogic = " in code
+
+
+def test_browser_storage_is_always_guarded():
+    assert APP.count("localStorage") == 3  # all inside pref(), which catches
+    body = APP.split("function pref(", 1)[1].split("\n  }\n", 1)[0]
+    assert body.count("localStorage") == 3 and "try {" in body and "catch (e)" in body
+
+
+def test_each_pages_css_lives_under_its_section_root():
+    css = INDEX.split("<style>", 1)[1].split("</style>", 1)[0]
+    pages = css.split("/* ---- pages", 1)[1].split("*/", 1)[1]
+    rules = [r.strip() for r in re.findall(r"([^{}]+)\{[^{}]*\}", re.sub(r"/\*.*?\*/", "", pages, flags=re.S))]
+    for sel in (s.strip() for r in rules for s in r.split(",")):
+        assert sel.startswith((".page", ".sec-")), sel
+
+
+def test_a_name_that_names_nothing_is_dotted():
+    css = INDEX.split("<style>", 1)[1].split("</style>", 1)[0]
+    rule = re.search(r"\.ref\.missing \{([^}]*)\}", css).group(1)
+    assert "underline dotted" in rule and "cursor: help" in rule
+
+
+def test_the_top_bar_has_every_section_search_live_and_theme():
+    nav = re.findall(r'<a href="([^"]+)" data-sec="([a-z]+)">([A-Za-z]+)</a>', INDEX)
+    assert [n[2] for n in nav] == ["Home", "Roadmap", "Thread", "Body", "Library", "Files"]
+    assert 'id="q"' in INDEX and 'id="live"' in INDEX and 'id="theme"' in INDEX
+    for k in ("<kbd>/</kbd>", "<kbd>?</kbd>", "<kbd>Esc</kbd>") + tuple(f"<kbd>g</kbd> <kbd>{c}</kbd>" for c in "htbrlf"):
+        assert k in INDEX, k
