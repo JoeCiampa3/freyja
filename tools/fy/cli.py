@@ -16,7 +16,9 @@ CONVENTIONS.md, so it works from any directory.
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
     fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
-    fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap)
+    fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
+                                         app below at its roadmap page
+    fy ui [--port N] [--open QUERY] [--no-browser]   the local app over the repo, 127.0.0.1 only, read-only (tools/ui)
     fy thread validate|build|show|refs|impact|why|stamp|fixture   the system model: records, work status, impact (tools/thread)
     fy cad validate|push|pull|drift|stamp|status   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp (tools/cad)
     fy characterize <segment> --dry-run   a segment's characterization (tools/characterization): the geometry summary; writes nothing yet
@@ -69,7 +71,7 @@ def run_watch(root: Path, args: list):
 
 # `fy test --quick`: the files that cover the CAD bridge, the thread, the roadmap, the envelope registry and the conventions: for use between commits. The full
 # suite stays the gate when a commit leaves the bridge's own paths (CLAUDE.md).
-QUICK_GLOBS = ("test_cad_*.py", "test_thread_*.py", "test_roadmap_*.py", "test_envelope_registry.py", "test_envelope_occupancy*.py", "test_conventions.py", "test_fy.py")
+QUICK_GLOBS = ("test_cad_*.py", "test_thread_*.py", "test_roadmap_*.py", "test_ui_*.py", "test_envelope_registry.py", "test_envelope_occupancy*.py", "test_conventions.py", "test_fy.py")
 
 
 def quick_files(root: Path) -> list:
@@ -140,8 +142,17 @@ def run_runs(root: Path, args: list):
 
 def run_roadmap(root: Path, args: list):
     _use(root, "tools")
+    if args[:1] == ["serve"]:  # the roadmap page of the one composed server (thread viewer brief 1, T1); the roadmap library does not import tools/ui
+        from ui import server as ui_server
+        return ui_server.roadmap_serve_main(args[1:], default_root=root)
     from roadmap import cli as roadmap_cli
     return roadmap_cli.main(args, default_root=root)
+
+
+def run_ui(root: Path, args: list):
+    _use(root, "tools")
+    from ui import server as ui_server
+    return ui_server.main(args, default_root=root)
 
 
 def run_envelope(root: Path, args: list):
@@ -202,6 +213,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("envelope", help="body-envelope trial: build the conformed thigh, gates, clearance check", add_help=False)
     sub.add_parser("runs", help="list, show and compare run records; write the digest and envelope", add_help=False)
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
+    sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap
@@ -211,7 +223,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "ui"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -248,4 +260,6 @@ def main(argv=None) -> int:
         return run_cad(root, rest)
     if command == "characterize":
         return run_characterize(root, rest)
+    if command == "ui":
+        return run_ui(root, rest)
     return run_check(root, tier)
