@@ -3,8 +3,8 @@ and 3; adr-0045 D1, D3(c), D5; adr-0008 D2 to D7; adr-0025 D6(e), D7). Segment-g
 the bodies beyond the distal joint come from the thread's derived documents (through `geometry.Segment`); masses, centres of mass, inertias and body
 positions from the snapshot; the payloads, swing rows, BSIP spread, fall contact points, ratings and flags from the authored inputs file; the fall
 cases from the segment's derived `fall_cases` and `fall_contacts` (adr-0045 D5(c)); every value through `Reader` (an address), and nothing under catalog/
-(adr-0045 D1). One input is read outside the address system: the distal joint's hinge axis, from sim/models/freyja.xml, which no address holds (memo 74);
-its model sha256 is reported.
+(adr-0045 D1). The distal joint's hinge axis and its clinical factor are read from the joint's derived document (`hinge_axes`, Amendment 4 T10a), which
+`fy thread build` writes from the model and the polarity file; nothing here reads the model.
 
 Frames and conventions. Every vector is in the segment's right-side CAD frame (geometry.to_cad: x anterior, y proximal, z lateral), positions in mm,
 forces in N, moments in N m. The model's zero pose: every joint at 0 degrees, the wrist held at 0 (brief decision 5 holds the shoulder fixed; nothing in
@@ -17,10 +17,7 @@ component over the sphere is the norm of its row, of the magnitude the largest s
 """
 from __future__ import annotations
 
-import hashlib
 import math
-import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import numpy as np
 
@@ -30,8 +27,6 @@ from .reader import CharacterizationError, Reader
 GRAVITY_ADDR = "data/shoulder/inputs/demand.yaml#/gravity/value"     # 9.81 m/s^2, the model's option (that brief's G3 checks it); read, not typed
 FALL_ROOM = "data/falls/room.json"                                     # memo 59's stations and normals (adr-0045 D5(d))
 FALL_ARC_INPUTS = "data/shoulder/inputs/fall_arc.yaml"                 # adr-0025 D7(a)'s direction families (memo 71 inputs)
-MODEL = "sim/models/freyja.xml"
-POLARITY = "checks/joint_polarity.yaml"
 FIB_SAMPLES = 2000                                                     # G-L2's sampled cross-check, the brief's minimum
 TAU_STEPS = 200                                                        # the swing rows' time grid per stroke, with the peak-speed and peak-acceleration instants added
 BAND_STEPS = 141                                                       # G-L4's moment band: points over the bar, ends included (the moment is |linear| in the offset)
@@ -121,13 +116,9 @@ class Body:
         self.inertia = M.T @ I @ M
 
 
-def hinge_axis(root: Path, hinge: str):
-    """The hinge's axis attribute in its body's frame, from the model (no address holds it), in CAD; and the model's sha256 (12 hex)."""
-    data = (Path(root) / MODEL).read_bytes()
-    el = ET.fromstring(data).find(f".//joint[@name='{hinge}']")
-    if el is None or el.get("axis") is None:
-        raise CharacterizationError(f"{MODEL}: no hinge {hinge} with an axis")
-    return to_cad([[float(v) for v in el.get("axis").split()]])[0], hashlib.sha256(data).hexdigest()[:12]
+def hinge_address(joint: str, hinge: str) -> str:
+    """The address of a hinge's axis and clinical factor in its joint's derived document (CONVENTIONS section 3, `hinge_axes`)."""
+    return f"thread/derived/{joint}.json#/hinge_axes/{hinge}"
 
 
 class Chain:
@@ -155,12 +146,12 @@ class Chain:
         if len(hinges) != 1:
             raise CharacterizationError(f"{seg.distal} has hinges {hinges}; the loads pose a single hinge")
         self.hinge = f"{hinges[0]}_{SIDE}"
-        axis, self.model_sha = hinge_axis(rd.root, self.hinge)
-        pol = g(f"{POLARITY}#/joints/{self.hinge}")
-        probe = to_cad([pol["probe"]])[0]
-        world = to_cad([{"x": (1.0, 0.0, 0.0), "y": (0.0, 1.0, 0.0), "z": (0.0, 0.0, 1.0)}[pol["axis"]]])[0]
-        moved = float((rotation(axis, 0.1) @ probe - probe) @ world)
-        self.factor = 1 if np.sign(moved) == np.sign(pol["sign"]) else -1
+        self.hinge_address = hinge_address(seg.distal, self.hinge)
+        entry = g(self.hinge_address)
+        if entry.get("axis") is None or entry.get("clinical_factor") not in (1, -1):
+            raise CharacterizationError(f"{self.hinge_address} is {entry}: the loads need the hinge's axis and its measured clinical factor")
+        axis = to_cad([entry["axis"]])[0]
+        self.factor = int(entry["clinical_factor"])
         self.axis_cad = axis
         self.k = axis * self.factor               # positive rotation about k is the clinical positive (flexion)
         self.E = 1000.0 * self.distal[0].pos      # the distal joint, mm (the forearm's origin in the segment's frame)
@@ -576,8 +567,8 @@ def loads(rd: Reader, name: str) -> dict:
     interfaces = {i: [{"case": v["case"], "governs": comp, "force_n": v["force_n"], "moment_nm": v["moment_nm"], "bsip_spread_pct": L.bsip,
                        "tilt_bound_deg": L.tilt} for comp, v in gov[i].items()] for i in L.ifs}
     rating = max(c["rating"]["value_n"] for c in falls) if falls else None
-    report = {"hinge": {"joint": L.chain.hinge, "axis_cad": [float(x) for x in L.chain.axis_cad], "clinical_factor": L.chain.factor, "model": MODEL,
-                        "model_sha256_12": L.chain.model_sha, "note": "read from the model's XML: no address holds a hinge axis (memo 74)"},
+    report = {"hinge": {"joint": L.chain.hinge, "axis_cad": [float(x) for x in L.chain.axis_cad], "clinical_factor": L.chain.factor,
+                        "address": L.chain.hinge_address, "note": "read by address from the joint's derived document (hinge_axes, Amendment 4 T10a)"},
               "g_m_s2": L.g, "gravity_address": GRAVITY_ADDR, "masses_kg": {L.chain.own.name: L.chain.own.mass, **{b.name: b.mass for b in L.chain.distal}},
               "payload_at": L.payload_at, "travel_deg": [L.lo, L.hi],
               "G-L1": {p: {"hinge_torque_nm": L.hinge_torque_horizontal(kg)} for p, kg in L.payloads.items()},

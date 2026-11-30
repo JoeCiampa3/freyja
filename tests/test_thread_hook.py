@@ -47,7 +47,7 @@ def repo(tmp_path):
 @pytest.mark.skipif(SH is None, reason="no POSIX sh available to run a git hook")
 def test_the_hook_builds_the_thread_stages_its_outputs_and_blocks_on_errors(repo):
     env = {**os.environ, "FREYJA_PYTHON": sys.executable}
-    git(repo, "add", ".gitignore", "CONVENTIONS.md", "tools", "docs", "sim", ".githooks", "roadmap/nodes", "params", "thread/records", "decisions")
+    git(repo, "add", ".gitignore", "CONVENTIONS.md", "tools", "docs", "sim", ".githooks", "roadmap/nodes", "params", "thread/records", "decisions", "checks")
     r = git(repo, "commit", "-q", "-m", "first", env=env, check=False)
     assert r.returncode == 0, r.stdout + r.stderr
     tracked = git(repo, "ls-files").stdout.split()

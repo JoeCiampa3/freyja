@@ -93,6 +93,10 @@ class Context:
         elif k == "joint":
             L += [f"Model hinges: {', '.join(f'`{h}`' for h in d['bound_hinges'])}.",
                   f"Parent segments: {self._links(d['parent_segments'])}. Child segments: {self._links(d['child_segments'])}.", ""]
+            if d.get("hinge_axes"):
+                fmt = lambda e: ("no axis" if e["axis"] is None else "(" + ", ".join(f"{x:g}" for x in e["axis"]) + ")") +                     (", clinical factor not measured" if e["clinical_factor"] is None else f", clinical factor {e['clinical_factor']:+d}")  # noqa: E731
+                L += ["Hinge axes (the model's, in each hinge's body frame; the clinical factor by checks/joint_polarity.yaml's probe): "
+                      + "; ".join(f"`{h}` {fmt(e)}" for h, e in sorted(d["hinge_axes"].items())) + ".", ""]
             L += self._table(d["rom"], "ROM key")
             if d["rom_missing"]:
                 L += [f"Not in the snapshot (the sheet has no value, so the hinge is unlimited): {', '.join(f'`{x}`' for x in d['rom_missing'])}.", ""]
@@ -105,7 +109,7 @@ class Context:
             L.append(f"- {f}: {self._links(v) if isinstance(v, list) else self.link(v)}")
         for f in sorted(d):
             if f in REFERENCE_FIELDS or f in ("id", "kind", "status", "purpose", "notes", "superseded_by") or f in self._derived_keys(d) or f in (
-                    "work", "decisions", "budgets", "values", "rom", "rom_missing", "bound_bodies", "bound_hinges", "evidence", "sourcing"):
+                    "work", "decisions", "budgets", "values", "rom", "rom_missing", "bound_bodies", "bound_hinges", "hinge_axes", "evidence", "sourcing"):
                 continue
             L.append(f"- {f}: `{addr.canonical(d[f])}`")
         if not authored and not any(f not in REFERENCE_FIELDS for f in d):

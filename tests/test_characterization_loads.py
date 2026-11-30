@@ -1,7 +1,7 @@
 """
 The characterization loads (docs/briefs/ariadne/upper-arm-characterization-brief.md, Group L: T8 to T10, gates G-L1 to G-L7, as amended by Amendments 2
-and 3) on the real repository: tools/characterization/loads.py reads every value through tools/thread's address resolution (the model's hinge axis
-aside, which no address holds: memo 74) and computes the static sweep, the swing rows and the fall cases at the shoulder and elbow frames.
+and 3, and Amendment 4's T10a) on the real repository: tools/characterization/loads.py reads every value through tools/thread's address resolution
+(the elbow's hinge axis from jnt.elbow's derived `hinge_axes`) and computes the static sweep, the swing rows and the fall cases at the shoulder and elbow frames.
 
     python -m pytest tests/test_characterization_loads.py
 """
@@ -65,6 +65,19 @@ def test_the_miss_distance_of_a_synthetic_straight_arm_is_zero_and_of_a_bent_one
     W = E + 300.0 * np.array([math.sin(math.radians(-10.0)), -math.cos(math.radians(-10.0)), 0.0])
     # the distance from E to the line from the origin through W: |E x W| / |W|
     assert math.isclose(loads.miss_distance(E, W), abs(np.cross(E, W)[2]) / np.linalg.norm(W), rel_tol=1e-12)
+
+
+HINGE_ADDR = "thread/derived/jnt.elbow.json#/hinge_axes/elbow_right"   # Amendment 4, T10a (Joe's ruling: the derived document's address)
+
+
+def test_gt4_the_hinge_axis_is_read_by_address_and_the_model_is_not_read(run):
+    """T10a: loads.py reads the elbow axis and its clinical factor through Reader, not from the model's XML; the provenance names the address."""
+    h = run["report"]["hinge"]
+    assert h["address"] == HINGE_ADDR and HINGE_ADDR in run["consumes"]
+    assert "model" not in h and "model_sha256_12" not in h
+    assert not [a for a in run["consumes"] if a.startswith("sim/models/")]   # (the polarity row geometry.rom reads for the sign's words stays)
+    text = (REPO / "tools" / "characterization" / "loads.py").read_text(encoding="utf-8")
+    assert "freyja.xml" not in text and "xml.etree" not in text and "ElementTree" not in text
 
 
 def test_the_hinge_rotation_is_flexion_positive_by_the_polarity_file(run):

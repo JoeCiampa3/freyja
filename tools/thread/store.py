@@ -106,31 +106,49 @@ def csv_doc(text: str, rel: str) -> dict:
     return doc
 
 
+ORIENTATION_ATTRS = ("quat", "euler", "axisangle", "xyaxes", "zaxis")  # MJCF's ways of rotating a body relative to its parent
+
+
+def _vec(text: str, what: str) -> list:
+    v = [float(x) for x in text.split()]
+    if len(v) != 3:
+        raise ET.ParseError(f"{what} has {len(v)} components, not 3")
+    return v
+
+
 @dataclass
 class Model:
     bodies: dict  # body name -> parent body name (None under the world)
     hinges: dict  # hinge name -> body name
     sha: str
+    axes: dict = field(default_factory=dict)  # hinge name -> its axis attribute in its body's frame, as written (MuJoCo's 0 0 1 when absent)
+    anchors: dict = field(default_factory=dict)  # hinge name -> its pos attribute in its body's frame, m (0 0 0 when absent)
+    rotated: set = field(default_factory=set)  # bodies that carry an orientation attribute (their frame is not their parent's at q = 0)
+    defaults: bool = False  # the model has a <default> element, which could set a joint's axis or a body's orientation unseen here
 
     @classmethod
     def parse(cls, data: bytes) -> "Model":
         root = ET.fromstring(data)
-        bodies, hinges = {}, {}
+        bodies, hinges, axes, anchors, rotated = {}, {}, {}, {}, set()
 
         def walk(el, parent):
             for c in el:
                 if c.tag == "body":
                     name = c.get("name")
                     bodies[name] = parent
+                    if any(c.get(a) is not None for a in ORIENTATION_ATTRS):
+                        rotated.add(name)
                     for j in c.findall("joint"):
                         if j.get("name") and j.get("type", "hinge") == "hinge":
                             hinges[j.get("name")] = name
+                            axes[j.get("name")] = _vec(j.get("axis", "0 0 1"), f"the axis of {j.get('name')}")
+                            anchors[j.get("name")] = _vec(j.get("pos", "0 0 0"), f"the pos of {j.get('name')}")
                     walk(c, name)
 
         world = root.find("worldbody")
         if world is not None:
             walk(world, None)
-        return cls(bodies, hinges, hashlib.sha256(data).hexdigest()[:12])
+        return cls(bodies, hinges, hashlib.sha256(data).hexdigest()[:12], axes, anchors, rotated, root.find(".//default") is not None)
 
 
 @dataclass

@@ -11,6 +11,7 @@ Names (`EXPECTED_SEGMENTS`, `BILATERAL` and the column lists) come from pre_proc
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -27,6 +28,9 @@ MASS_EPS_KG = 1e-9  # a sum of decimal masses carries float round-off of this or
 MASS_DIGITS = 6  # kg figures in the derived files are rounded to a milligram per million, so the files do not carry float noise
 VALUE_BYTES = 2048  # a stamp keeps a value itself when its canonical JSON is at most this long (brief: Stamp)
 COMMON = ("schema", "id", "kind", "status", "purpose", "notes", "superseded_by")
+POLARITY_PATH = "checks/joint_polarity.yaml"  # each hinge's clinical sign: a probe point, the world axis it must move along and the sign (check.mjcf.joint_signs)
+AXIS_UNIT_TOL = 1e-12  # an axis attribute whose norm differs from 1 by more is normalised and its residual reported (the brief's T10a)
+PROBE_MIN_M = 1e-3  # the polarity file's rule: the probe must move by at least 1 mm along its axis, or the row says nothing (as tools/envelope/foreign)
 
 REFS = {
     "part": (("housed_in", False, ("segment",)), ("acts_across", False, ("joint",)), ("reacts_into", False, ("segment",)),
@@ -93,6 +97,54 @@ def expand(base: str, names) -> tuple:
 
 def keys_of(items):
     return [(i["id"] if isinstance(i, dict) else i) for i in items]
+
+
+def _rotate(axis, angle, v):
+    """Rodrigues: v rotated by `angle` (rad) about the unit vector `axis` (plain floats; this package imports no numpy)."""
+    c, s = math.cos(angle), math.sin(angle)
+    kx, ky, kz = axis
+    cross = (ky * v[2] - kz * v[1], kz * v[0] - kx * v[2], kx * v[1] - ky * v[0])
+    dot = kx * v[0] + ky * v[1] + kz * v[2]
+    return [v[i] * c + cross[i] * s + axis[i] * dot * (1.0 - c) for i in range(3)]
+
+
+def hinge_entry(model, hinge: str, polarity):
+    """A hinge's `hinge_axes` entry and the reasons it is incomplete: its axis in its body's frame, normalised, and its clinical factor (+1 when a
+    positive hinge angle is the polarity file's positive, -1 when it is the opposite), measured with the file's probe as tools/envelope/foreign
+    measures it: the probe, a point in the body's frame, turned by the file's angle about the hinge's anchor, must move along the file's world axis.
+    That reads the body frame as the world frame, which holds when neither the body nor any ancestor is rotated (no orientation attribute, no <default>)."""
+    raw = model.axes[hinge]
+    norm = math.sqrt(sum(x * x for x in raw))
+    notes = []
+    if norm == 0.0:
+        return {"axis": None, "clinical_factor": None}, [("hinge-axis-norm", f"the model's axis of {hinge} is zero")]
+    axis = [x / norm + 0.0 for x in raw]
+    if abs(norm - 1.0) > AXIS_UNIT_TOL:
+        notes.append(("hinge-axis-norm", f"the model's axis of {hinge} is {raw}, not unit: normalised, residual {abs(norm - 1.0):g}"))
+    row = (polarity or {}).get("joints", {}).get(hinge) if isinstance(polarity, dict) else None
+    factor = None
+    if polarity is None:
+        notes.append(("hinge-polarity", f"{hinge}: {POLARITY_PATH} is missing or unreadable, so its clinical factor is not measured"))
+    elif row is None:
+        notes.append(("hinge-polarity", f"{hinge}: {POLARITY_PATH} has no row for it, so its clinical factor is not measured"))
+    else:
+        body, chain = model.hinges[hinge], []
+        while body is not None:
+            chain.append(body)
+            body = model.bodies.get(body)
+        if model.defaults or any(b in model.rotated for b in chain):
+            notes.append(("hinge-polarity", f"{hinge}: its body or an ancestor is rotated, or the model has <default> classes, so the probe cannot be read in "
+                                            f"the world frame here; its clinical factor is not measured"))
+        else:
+            j, p = model.anchors[hinge], [float(x) for x in row["probe"]]
+            moved = [a + b for a, b in zip(_rotate(axis, float(polarity["angle_rad"]), [p[i] - j[i] for i in range(3)]), j)]
+            d = moved["xyz".index(row["axis"])] - p["xyz".index(row["axis"])]
+            if abs(d) < PROBE_MIN_M:
+                notes.append(("hinge-polarity", f"{hinge}: the polarity probe moves {d * 1000:.2f} mm along {row['axis']}, under the file's 1 mm; "
+                                                f"its clinical factor is not measured"))
+            else:
+                factor = int(row["sign"]) * (1 if d > 0 else -1)
+    return {"axis": axis, "clinical_factor": factor}, notes
 
 
 class Build:
@@ -611,6 +663,7 @@ class Build:
                            fall_cases=lst("fall_cases"), fall_contacts=lst("fall_contacts"), budgets={"mass": budgets["segments"][id]})
             elif k == "joint":
                 doc["bound_hinges"] = sorted(self.jnt_hinges[id])
+                doc["hinge_axes"] = self._hinge_axes(id, src)
                 doc["parent_segments"] = jnt_parent_segs[id]
                 doc["child_segments"] = self.jnt_children[id]
                 doc["rom"] = {key: {"value": s.snapshot[key][0], "sheet_source": s.snapshot[key][1]} for key in sorted(r["rom_keys"]) if key in s.snapshot}
@@ -631,6 +684,19 @@ class Build:
         self._consumed_targets = consumed_targets
         self.budgets = budgets
         self.graph_core = self._graph(None)
+
+    def _hinge_axes(self, jnt: str, src) -> dict:
+        """`hinge_axes` of a joint's derived document (Amendment 4, T10a; CONVENTIONS section 3): for each bound hinge, its axis from the model and
+        its clinical factor from the polarity file (`hinge_entry`). The document then depends on the model (already a source) and on the file's rows."""
+        polarity = self._file_doc(POLARITY_PATH)
+        src[jnt].add(f"{POLARITY_PATH}#/angle_rad")
+        out = {}
+        for h in sorted(self.jnt_hinges[jnt]):
+            src[jnt].add(f"{POLARITY_PATH}#/joints/{h}")
+            out[h], notes = hinge_entry(self.store.model, h, polarity)
+            for code, message in notes:
+                self._warn(code, f"{jnt}: {message}", (jnt,))
+        return out
 
     def _record_of_address(self, a: str):
         """The record an address belongs to: the record itself, or the record whose derived file it points into."""

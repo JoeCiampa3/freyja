@@ -1,0 +1,14 @@
+# A hand-written polarity file for the thread tests' tiny model (tests/fixtures/thread/base/sim/models/freyja.xml), in the form of
+# checks/joint_polarity.yaml: one row per hinge; at +angle_rad the probe (a point in the joint's body frame, m) must move along `axis`
+# with `sign`, by at least 1 mm. The rows copy the real file's, except lsj_fe's probe: the tiny model's lumbosacral hinge has no offset
+# anchor, so its probe sits above the joint.
+schema: joint-polarity/1
+status: approved
+angle_rad: 0.1
+
+joints:
+  hip_fe_right: {probe: [0, 0, -0.3], axis: x, sign: 1, positive: flexion, why: "flexion swings the knee forward"}
+  hip_fe_left:  {probe: [0, 0, -0.3], axis: x, sign: 1, positive: flexion, why: "flexion swings the knee forward"}
+  knee_right:   {probe: [0, 0, -0.4], axis: x, sign: -1, positive: flexion, why: "knee flexion swings the heel backward"}
+  knee_left:    {probe: [0, 0, -0.4], axis: x, sign: -1, positive: flexion, why: "knee flexion swings the heel backward"}
+  lsj_fe:       {probe: [0, 0, 0.3], axis: x, sign: 1, positive: flexion, why: "lumbosacral flexion bends the trunk forward"}

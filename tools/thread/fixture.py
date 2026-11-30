@@ -48,6 +48,8 @@ def _prepare(out) -> Path:
     (out / "params").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(REPO / st.MODEL_PATH, out / st.MODEL_PATH)
     shutil.copyfile(REPO / st.SNAPSHOT_PATH, out / st.SNAPSHOT_PATH)
+    (out / "checks").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(REPO / build.POLARITY_PATH, out / build.POLARITY_PATH)  # the joints' hinge_axes read their clinical factors from it
     return out
 
 

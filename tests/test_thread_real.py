@@ -110,6 +110,8 @@ def test_the_fixture_reads_the_real_structural_records_and_names_an_invalid_real
     fake = tmp_path / "repo"
     for rel in ("sim/models", "params", "thread/records", "decisions"):  # decisions: the fall cases cite them
         shutil.copytree(REPO / rel, fake / rel, ignore=shutil.ignore_patterns("*FAILED*"))
+    (fake / "checks").mkdir()
+    shutil.copyfile(REPO / "checks" / "joint_polarity.yaml", fake / "checks" / "joint_polarity.yaml")  # the joints' hinge_axes (Amendment 4, T10a)
     monkeypatch.setattr(fixture, "REPO", fake)
     fixture.generate(tmp_path / "ok", 0)
     assert (tmp_path / "ok" / "thread" / "records" / "seg.thigh.yaml").read_bytes() == (REPO / "thread" / "records" / "seg.thigh.yaml").read_bytes()
