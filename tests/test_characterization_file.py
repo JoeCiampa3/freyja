@@ -253,4 +253,4 @@ def test_the_dry_run_prints_a_summary_with_the_loads_and_writes_nothing(tmp_path
 
 def test_gf5_the_thread_builds_with_no_errors_and_no_warnings(real):
     assert real.errors == [] and real.warnings == []
-    assert real.work[WORK]["status"] == "unstamped"
+    assert real.work[WORK]["status"] == "current"  # stamped by Joe in daa628a; unstamped at memo 76 (Joe's ruling, thread viewer Part A)
