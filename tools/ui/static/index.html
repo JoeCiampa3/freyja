@@ -219,7 +219,8 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-files table.csv { border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
 .sec-files table.csv th, .sec-files table.csv td { border: 1px solid var(--line); padding: 2px 7px; white-space: nowrap; }
 .sec-files table.csv th { background: var(--panel2); position: sticky; top: 0; }
-.sec-files table.csv td.key { font-weight: 600; background: var(--panel); }
+.sec-files table.csv td.key { font-weight: 600; background: var(--panel); position: sticky; left: 0; z-index: 1; }
+.sec-files table.csv th:first-child { left: 0; z-index: 2; }
 .sec-files table.csv td.hl { background: var(--thread-soft); outline: 2px solid var(--thread); }
 .sec-files .consumes td.moved { color: var(--bad); font-weight: 600; } .sec-files .consumes td.same { color: var(--c-ready); }
 .sec-files .dirlist td.d a { font-weight: 600; }
