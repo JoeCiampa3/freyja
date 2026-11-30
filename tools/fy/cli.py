@@ -5,9 +5,10 @@ CONVENTIONS.md, so it works from any directory.
 
     fy build [pre_processor options]     python sim/scripts/pre_processor.py  (e.g. --dry-run, --xlsx FILE)
     fy watch [watch options]             python sim/scripts/watch.py
-    fy test [--quick] [--serial] [pytest options]   pytest over tests/ and checks/, in parallel (pytest-xdist) unless files are named or --serial
+    fy test [--quick | --ui] [--serial] [pytest options]   pytest over tests/ and checks/, in parallel (pytest-xdist) unless files are named or --serial
                                          is given; --quick: only the CAD, thread, roadmap, registry and conventions files; --rerun-cached also
-                                         runs the tests skipped on unchanged inputs (tools/testkit)
+                                         runs the tests skipped on unchanged inputs (tools/testkit); --ui: only the app's, the roadmap
+                                         viewer's, fy's and the conventions' files
     fy check [--tier gate|advisory]      the model checks on the committed model and snapshot
     fy run <scenario>                    run sim/scenarios/<scenario>.yaml and write its run record
     fy sweep <spec>                      sweep pose parameters and record the static standing torques
@@ -78,6 +79,15 @@ def quick_files(root: Path) -> list:
     return sorted({p.as_posix() for g in QUICK_GLOBS for p in (root / "tests").glob(g)})
 
 
+# `fy test --ui`: the files that cover the local app (tools/ui), the roadmap viewer it composes, the fy commands that start it and the conventions it
+# amends: for commits under the thread viewer brief's waiver (Joe's ruling, Part A). The full suite stays the gate at every checkpoint (fy state).
+UI_GLOBS = ("test_ui_*.py", "test_roadmap_viewer*.py", "test_roadmap_server.py", "test_roadmap_pins.py", "test_fy.py", "test_conventions.py")
+
+
+def ui_files(root: Path) -> list:
+    return sorted({p.as_posix() for g in UI_GLOBS for p in (root / "tests").glob(g)})
+
+
 # When fy chooses the files (the whole suite, or --quick) the run is spread over pytest-xdist's workers (tools/testkit.parallel_args: the logical CPUs, at most 12). Named targets run
 # serially, as does anything given --serial, its own -n or a debugger.
 _OWN_WORKERS = re.compile(r"-n(\d+|auto|logical)?|--numprocesses(=.*)?|--pdb|--trace|-pno:xdist")
@@ -94,11 +104,12 @@ def run_tests(root: Path, args: list) -> int:
     import testkit
     serial = "--serial" in args
     args = [a for a in args if a != "--serial"]
-    quick = bool(args) and args[0] == "--quick"
+    subset = quick_files if args[:1] == ["--quick"] else ui_files if args[:1] == ["--ui"] else None
+    quick = subset is not None
     if quick:
         args = args[1:]
     named = bool(args) and not args[0].startswith("-")
-    targets = quick_files(root) if quick else (() if named else (str(root / "tests"), str(root / "checks")))
+    targets = subset(root) if quick else (() if named else (str(root / "tests"), str(root / "checks")))
     own = any(_OWN_WORKERS.fullmatch(a) or (a == "no:xdist" and i and args[i - 1] == "-p") for i, a in enumerate(args))
     parallel = testkit.parallel_args() if (quick or not named) and not serial and not own and xdist_available() else ()
     return int(pytest.main(["--rootdir", str(root), "-c", str(root / "pytest.ini"), *parallel, *targets, *args]))

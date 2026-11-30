@@ -105,6 +105,24 @@ class Dispatch(unittest.TestCase):
         self.assertEqual(files, sorted(files))
         self.assertTrue(0 < len(files) < len(list((REPO / "tests").glob("test_*.py"))) / 2)
 
+    def test_ui_runs_only_the_viewer_set_and_passes_the_other_options_on(self):
+        with mock.patch("pytest.main", return_value=0) as pm:
+            self.assertEqual(cli.run_tests(REPO, ["--ui", "-x"]), 0)
+        argv = pm.call_args[0][0]
+        names = {Path(a).name for a in argv if a.endswith(".py")}
+        self.assertIn("-x", argv)
+        self.assertNotIn("--ui", argv)
+        self.assertTrue({"test_ui_server.py", "test_roadmap_viewer.py", "test_roadmap_viewer_ui.py", "test_roadmap_server.py", "test_roadmap_pins.py",
+                         "test_fy.py", "test_conventions.py"} <= names)
+        self.assertFalse(any(n.startswith(("test_thread_", "test_cad_", "test_envelope_")) for n in names))
+        self.assertTrue(any(a.startswith("-n") or a == "--numprocesses" for a in argv) or not cli.xdist_available())  # in parallel, as --quick
+
+    def test_the_ui_set_is_a_sorted_list_of_existing_files_inside_the_quick_set(self):
+        files = cli.ui_files(REPO)
+        self.assertEqual(files, sorted(files))
+        self.assertTrue(files and all(Path(f).is_file() for f in files))
+        self.assertTrue(set(files) <= set(cli.quick_files(REPO)))
+
     def test_run_passes_the_scenario_and_options_to_the_runner(self):
         code, fn = self.run_from_subdir(["run", "hold_pose"], "run_scenario")
         self.assertEqual(code, 0)
