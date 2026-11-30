@@ -1,0 +1,77 @@
+# Authored. The shoulder packaging check's inputs that no address holds (docs/briefs/ariadne/shoulder-packaging-brief.md, "Inputs"; CONVENTIONS
+# section 2). Read by analysis/shoulder_packaging.py, by address. Each entry is {value, unit, source}, as in the characterization inputs
+# (CONVENTIONS section 8); a value with no source carries source_needed: true. Nothing an address holds is typed here: the demand (static, swing
+# peaks, peak speeds, every trial's (tau, q_dot) samples) is data/shoulder/demand.json's; the SJC, the joint ball, the corridor capsules and the
+# axis-1 profiles are data/shoulder/room.json's; the levers, eta and the stroke factor are data/shoulder/fall_arc.json's and its inputs file's;
+# the hand-and-arm energy is lc.fall-hand-arm's; the upper arm's sections and stations are its ledger's; every actuator value is its
+# catalog entry's (catalog/actuators/<id>.md, front matter, hashed value by value).
+#
+# Tags: [design, this brief] is the brief's own proxy; [design, Joe 2026-11-29] is a method Joe chose this session (memo 75).
+schema: shoulder-packaging-inputs/1
+side: right
+
+bus:
+  nominal: {value: 48, unit: V, source: ["the brief, Inputs: 48 V nominal. No decision record or note fixes it: the only mention is adr-0037's Consequences prose ('the 48 V bus'), not a clause"], note: "a finding (memo 75)"}
+  minimum: {value: null, unit: V, source_needed: true, source: ["adr-0009 D4: the minimum bus voltage is 0028's, not yet written; the screen uses each entry's rated voltages and is provisional"]}
+
+speed_rows:
+  loaded: {value: [360, design], unit: "deg/s, payload", source: ["adr-0025 D4(e): 360 deg/s peak arm speed with 1 kg [design, provisional]"]}
+  unloaded: {value: [720, none], unit: "deg/s, payload", source: ["adr-0025 D4(e): 720 deg/s unloaded [design, provisional]"]}
+  static_payload: {value: design, unit: "payload", source: ["adr-0025 D4(e): static, 1 kg"]}
+  sensitivity_loaded: {value: [180, 360], unit: deg/s, source: ["the brief, Checkpoint 5: whether lowering the speed rows (adr-0025 D4(e), Joe's downsizing clause) makes a candidate pass; the rows demand.json holds"]}
+  sensitivity_unloaded: {value: [180, 360, 540, 720], unit: deg/s, source: ["as sensitivity_loaded"]}
+
+factors:
+  envelope: {value: 1.25, unit: "1", source: ["adr-0009 D4, task class (the shoulder, adr-0025 D4(d)): envelope row against the boundary with torque no higher than T_rep; used as a screen"]}
+  recurring_peak: {value: 1.25, unit: "1", source: ["adr-0009 D4, task class: the 95th percentile of the trial peaks against T_rep (T_cont when T_rep is not stated, adr-0009 D6)"]}
+  tail: {value: 1.0, unit: "1", source: ["adr-0009 D4: the tail row against T_mom (the datasheet peak, adr-0009 D6) and the boundary up to T_mom"]}
+  thermal: {value: 1.25, unit: "1", source: ["adr-0009 D4, task class: the continuous static hold against T_cont"]}
+
+stage:
+  ratio: {value: [1, 4], unit: "1", source: ["[design, this brief] Inputs, transmission proxies: a belt or gear stage, ratio k from 1 to 4"]}
+  efficiency: {value: 0.95, unit: "1", source: ["[design, this brief] Inputs, transmission proxies"]}
+ratio_scan_step: {value: 0.01, unit: "1", source: ["[design, this session] the resolution at which a free ratio (k, or r_cap / r_drum) is scanned; it resolves the reported optimum only"]}
+
+capstan:
+  r_min: {value: 8, unit: mm, source: ["[design, this brief] Inputs: capstan radius from 8 mm"]}
+  efficiency: {value: 0.95, unit: "1", source: ["[design, this brief] Inputs: capstan efficiency"]}
+  disc_rule: {value: "memo 70's 1 mm disc at the SJC inside ball B", unit: "-", source: ["[design, Joe 2026-11-29] r_max = sqrt(R_B^2 - 0.5^2), an upper bound that ignores the groove width and the gimbal's own structure"]}
+
+bowden:
+  mu: {value: [0.10, 0.20], unit: "1", source_needed: true, source: ["[design, this brief] Inputs: no lined-conduit coefficient was sourced this session (memo 75); run as sensitivity. Losses follow e^(mu sum theta)"]}
+  path: {value: "drum exit, straight to the sternal node P, along the corridor to the SJC, onto axis 1", unit: "-", source: ["[design, Joe 2026-11-29] sum theta = the bend at P + the angle between (SJC - P) and +u1; pitch (P3) adds 90 deg into the capstan plane about axis 1; yaw (Y3) adds the bend into the plane perpendicular to axis 3, worst over R; 0 deg at the drum (the conduit leaves it tangent)"]}
+  conduit_keep_out: {value: "the conduit capsule from the actuator to P is checked against the skin, the reservations and the parts placed before it, not against the keep-out", unit: "-", source: ["[design, this session] it enters the clavicle member at P by design"]}
+
+cable:
+  safety_factor: {value: 3, unit: "1", source: ["[design, this brief] Inputs: breaking load at least 3 times the tension"]}
+  construction: {value: "Marlow D12 DM20, 12 x 1 single braid, Dyneema DM20, ArmourCoat polyurethane", unit: "-", source: ["Marlow Ropes, D12 DM20 datasheet (leisure marine), shopusa.marlowropes.com/content/files/datasheets/leisure%20marine/d12%20max%2020.pdf (read 2026-11-29), the sheet the D12 M-Rig Max page links; Joe 2026-11-29: Dyneema DM20 from Marlow's D12 M-Rig Max line"], note: "M-Rig Max 2.5 mm's product page (TV3016) gives 839 kg minimum break load, the datasheet's 2.5 mm row"}
+  diameter: {value: [2.5, 3, 4, 5, 6], unit: mm, source: ["Marlow D12 DM20 datasheet, Diameter (mm), the rows up to 6 mm"]}
+  breaking_load: {value: [8.2, 12.3, 20.3, 26.2, 37.5], unit: kN, source: ["Marlow D12 DM20 datasheet, Min strength (spliced), kN, in the order of diameter (spliced: the terminated rope)"]}
+  bend_ratio: {value: 10, unit: "D/d", source: ["Marlow Ropes, Rope Care Advice, marlowropes.com/us/performance/rope-care-advice/ (read 2026-11-29): 'For most non-specialized applications a sheave diameter 8-10 times the rope diameter will suffice' (aramids up to 20 times); the upper end taken. General guidance: no Marlow sheet states a DM20 figure"], note: "bounds both the drum and the capstan: r >= bend_ratio x d / 2 (Joe 2026-11-29: Marlow's recommendation, else Code's)"}
+
+conduit:
+  outer_diameter: {value: 0.21875, unit: in, source: ["Aircraft Spruce, Bowden Cable Housing B-7, part 05-15505 (MFR A-634-B7), aircraftspruce.com/catalog/pnpages/05-15505.php (read 2026-11-29): 7/32 in OD, galvanized steel, unlined"]}
+  inner_diameter: {value: 0.125, unit: in, source: ["Aircraft Spruce, as outer_diameter: .125 in inside diameter"], note: "it serves a cable thinner than its bore (3.175 mm): the 2.5 and 3 mm rows"}
+
+harness: {value: 6, unit: mm, source: ["[design, this brief] Inputs: a bundle of 6 mm diameter through the clavicle corridor (signal and 48 V for the yaw actuator and the hand)"]}
+tube_wall: {value: 1.5, unit: mm, source: ["[design, this brief] a CFRP clavicle tube of 1.5 mm wall (adr-0025 D8(c))"]}
+bundle:
+  enclosing_ratio: {value: [1.0, 2.0, 2.1547005384, 2.4142135624, 2.7013016167, 3.0, 3.0], unit: "R / r for n = 1 to 7 equal circles", source: ["[design, Joe 2026-11-29] every circle taken at the bundle's largest diameter; the optimal ratios for n equal circles in a circle (n <= 7: 1, 2, 1 + 2/sqrt 3, 1 + sqrt 2, 1 + sqrt(2 (1 + 1/sqrt 5)), 3, 3; Kravitz 1967; Graham, Lubachevsky et al. 1998), so the radius needed is an upper bound and the residual a lower bound"]}
+
+keep_out:
+  cap: {value: 20, unit: kN, source: ["adr-0025 D7(b): F_cap = 20 kN for both zones"]}
+  axial_travel: {value: 60, unit: mm, source: ["adr-0025 D7(c) and D8(a): the lateral zone's 57 mm along the force is 60 mm along the member; the joint ball swept 60 mm medially"]}
+  composition: {value: union, unit: "-", source: ["[design, Joe 2026-11-29] the union of the two reserved sweeps of adr-0025 D8(b): the joint ball and the member rotated about P to delta theta_res in every direction perpendicular to the member, and the ball moved 60 mm along it; not their product"]}
+  c: {value: 25, unit: mm, source_needed: true, source: ["adr-0025 D6(b): numbers at c = 25 mm, c being [source needed]; the corridor is also reported at memo 70's c = 15 and 35"]}
+  inset: {value: 0, unit: mm, source: ["memo 71 and adr-0025: the pivot at memo 70's M4 node, i = 0"]}
+  reference_dtheta: {value: 15.3, unit: deg, source: ["adr-0025 D7(c): delta theta_res 15.3 deg at c = 25"], note: "a check on the recomputed value, not an input to it"}
+
+search:
+  grid: {value: "the thorax cache's own 2 mm voxels", unit: "-", source: ["[design, Joe 2026-11-29]"]}
+  directions: {value: 64, unit: "axis directions, a Fibonacci set on the upper hemisphere", source: ["[design, Joe 2026-11-29]"]}
+  verified_per_direction: {value: 3, unit: "1", source: ["[design, this session, under Joe's 2026-11-29 'the best few re-checked by the exact oracle']: the 3 best pre-screened centres per direction"]}
+  arm_step: {value: 2, unit: mm, source: ["[design, Joe 2026-11-29] the cache's voxel, applied to the axial position of a coaxial yaw actuator in the upper arm"]}
+
+yaw:
+  section: {value: [45, 75], unit: "mm below the SJC", source: ["adr-0025 D4(f): the proximal upper arm's section, cheb_r_t5 32 to 35 mm"]}
+  dip: {value: [85, 95], unit: "mm below the SJC", source: ["adr-0025 D4(f): the dip to 19 to 21 mm, to be checked as fold or cut artefact"]}

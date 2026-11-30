@@ -38,7 +38,8 @@ def _load(name):
 SCRIPTS = ("shoulder_room", "shoulder_fall_arc", "elbow_flexion_clearance", "fall_room")
 OUTPUTS = {"shoulder_room": "data/shoulder/room.json", "shoulder_fall_arc": "data/shoulder/fall_arc.json",
            "elbow_flexion_clearance": "data/characterization/upper_arm_flexion_clearance.json", "fall_room": "data/falls/room.json",
-           "shoulder_axis_search": "data/shoulder/axis_search.json", "shoulder_demand": "data/shoulder/demand.json"}
+           "shoulder_axis_search": "data/shoulder/axis_search.json", "shoulder_demand": "data/shoulder/demand.json",
+           "shoulder_packaging": "data/shoulder/packaging.json"}
 CACHE = ROOT / "data" / "envelope" / "cache" / "thorax.npz"
 BACKWARD = "thread/records/lc.fall-hand-arm-backward.yaml#/source/energy_j"
 
