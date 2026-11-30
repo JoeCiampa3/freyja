@@ -1,11 +1,13 @@
 """
 The characterization schemas (docs/briefs/ariadne/upper-arm-characterization-brief.md, T4; gate G-S7): segment-characterization/1 (adr-0045
-D2) and characterization-inputs/1 (T5). A hand-written minimal fixture of each validates, and each mutation the gate names fails.
+D2) and characterization-inputs/1 (T5). A hand-written minimal fixture of each validates, and each mutation the gate names fails. Amendment 4,
+T10b (G-T6, G-T7): a fall case's optional direction_family and a wrench's optional note.
 
     python -m pytest tests/test_characterization_schema.py
 """
 import copy
 import json
+import sys
 from pathlib import Path
 
 import jsonschema
@@ -13,6 +15,9 @@ import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parents[1]
+if str(REPO / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO / "tools"))
+from characterization import writer  # noqa: E402  (Amendment 4, T10b: the rules the schema cannot state)
 SCHEMAS = REPO / "docs" / "schemas"
 FIXTURES = Path(__file__).parent / "fixtures" / "characterization"
 
@@ -133,3 +138,69 @@ INPUT_ERRORS = {
 @pytest.mark.parametrize("name", sorted(INPUT_ERRORS))
 def test_each_inputs_mutation_fails(name):
     assert errors(INPUTS, mutate(MINIMAL_INPUTS, INPUT_ERRORS[name])), name
+
+
+# ---- Amendment 4, T10b: a fall case's direction_family and a wrench's note (G-T6, G-T7) ------------------------------------------------------
+
+def _family(rows=((-15.0, 382.2), (0.0, 120.0), (45.0, -642.8)), governs=(0.0,), worst=(45.0, 642.8)):
+    """A family in the form the generator writes: the force through a contact point, the moment about the proximal interface origin."""
+    out = {"rows": [{"gamma_deg": g, "governs": g in governs, "force_n": [0.0, 0.0, -30000.0], "moment_nm": [m, 0.0, 0.0],
+                     "source": f"data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/{i}"} for i, (g, m) in enumerate(rows)]}
+    if worst is not None:
+        out["worst"] = {"gamma_deg": worst[0], "moment_magnitude_nm": worst[1], "note": "the moment the proximal structure's rating will need"}
+    return out
+
+
+WITH_FAMILY = mutate(MINIMAL, lambda d: d["load_cases"]["fall"][0].update(direction_family=_family()))
+
+
+def test_gt6_every_existing_fixture_validates_unchanged_under_the_amended_schema():
+    """The fields are optional: the fixtures that predate them validate as before, by the schema and by the writer's own rules."""
+    assert errors(CHAR, MINIMAL) == [] and writer.errors(MINIMAL) == []
+    assert "direction_family" not in json.dumps(MINIMAL) and '"note"' not in json.dumps(MINIMAL)
+
+
+def test_a_family_and_a_wrench_note_validate():
+    doc = mutate(WITH_FAMILY, lambda d: d["interfaces"]["elbow"]["wrenches"][0].update(note="tied within 0.001 N m with lc.fall-x"))
+    assert errors(CHAR, doc) == [] and writer.errors(doc) == []
+
+
+def test_the_schema_keeps_its_id_and_says_it_was_amended_in_place():
+    assert CHAR["$id"] == "segment-characterization/1" and "Amendment 4" in CHAR["description"]
+    assert set(CHAR["$defs"]["direction_row"]["required"]) == {"gamma_deg", "governs", "force_n", "moment_nm", "source"}
+
+
+FAMILY_ERRORS = {
+    "two rows with governs true": lambda d: d["load_cases"]["fall"][0].update(direction_family=_family(governs=(0.0, 45.0))),
+    "no row with governs true": lambda d: d["load_cases"]["fall"][0].update(direction_family=_family(governs=())),
+    "a worst that is not the largest |moment|": lambda d: d["load_cases"]["fall"][0].update(direction_family=_family(worst=(-15.0, 382.2))),
+    "a worst whose magnitude is not its row's": lambda d: d["load_cases"]["fall"][0].update(direction_family=_family(worst=(45.0, 600.0))),
+    "no worst": lambda d: d["load_cases"]["fall"][0].update(direction_family=_family(worst=None)),
+    "a row without its source": lambda d: d["load_cases"]["fall"][0]["direction_family"]["rows"][0].pop("source"),
+    "a row whose source is not an address": lambda d: d["load_cases"]["fall"][0]["direction_family"]["rows"][0].update(source="fall_arc.yaml"),
+    "a row with an unknown key": lambda d: d["load_cases"]["fall"][0]["direction_family"]["rows"][0].update(label="x"),
+    "an empty wrench note": lambda d: d["interfaces"]["elbow"]["wrenches"][0].update(note=""),
+}
+
+
+@pytest.mark.parametrize("name", sorted(FAMILY_ERRORS))
+def test_gt7_each_family_mutation_fails(name):
+    """G-T7: each must fail the file's validation (the schema, then writer.errors for what the schema cannot state)."""
+    assert writer.errors(mutate(WITH_FAMILY, FAMILY_ERRORS[name])), name
+
+
+def test_the_worst_rule_is_the_writers_not_the_schemas():
+    """The schema alone cannot see that `worst` is the largest; the writer's rule does, so G-F1 runs writer.errors, not the schema alone."""
+    doc = mutate(WITH_FAMILY, FAMILY_ERRORS["a worst that is not the largest |moment|"])
+    assert errors(CHAR, doc) == [] and writer.errors(doc)
+
+
+def test_a_long_tie_list_is_its_count_first_last_and_range():
+    """T10b, memo 74 finding 12: the elbow's axial force ties at all 163 angles and one swing instant."""
+    tags = [f"static: design payload, {a:g} deg" for a in range(-4, 158)] + ["S2: start -4.7 deg, flexing, t 0.0000 s"]
+    n = writer.tie_note(tags, "N")
+    assert n.startswith(f"tied within 0.001 N with {len(tags)} others, from 'static: design payload, -4 deg' to 'S2: start -4.7 deg, flexing, t 0.0000 s'")
+    assert "static rows at 162 angles, -4 to 157 deg" in n and "swing instants: 1, t 0.0000 to 0.0000 s" in n
+    five = [f"lc.fall-{i}" for i in range(5)]
+    assert writer.tie_note(five, "N m") == "tied within 0.001 N m with " + "; ".join(five)
+    assert writer.tie_note([], "N") is None
