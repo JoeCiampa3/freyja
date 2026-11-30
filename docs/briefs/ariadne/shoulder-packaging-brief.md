@@ -34,7 +34,7 @@ Roll goes first. It carries the most torque and has to deliver it through a cabl
 
 ## What this brief does not do
 
-- It selects nothing. Every catalog entry it writes has status candidate. The screen below is not adr-0009's check: no map is built, and no statistic is taken from it.
+- It selects nothing. Every catalog entry it writes is a candidate, said so in its `notes`. The screen below is not adr-0009's check: no map is built, and no statistic is taken from it.
 - It changes nothing in the model, the sheet, `tools/envelope/`, `reservations.yaml` or any registry, and it adds no component to any registry. The fall sweep of adr-0025 D8(b) enters as a keep-out computed inside the script.
 - It edits no decision record, roadmap node or thread record, and stamps nothing. It edits no catalog file it did not create.
 - It does not design the gimbal, the bypass, the capstan or the belt. Their envelopes here are stated proxies.
@@ -51,6 +51,11 @@ Roll goes first. It carries the most torque and has to deliver it through a cabl
 
 - **Demand.** The speed rows and per-axis figures are read from `data/shoulder/demand.json` by address. Use the trials' (τ, q̇) samples for the torque-speed screen.
 - **Bus.** 48 V nominal. Cite its decision record or note by address if one exists; if not, report it. The minimum bus voltage has no record (adr-0009: 0028 is unwritten), so the speed screen uses the datasheet's rated voltage and is provisional.
+- **Reading `actuator-spec/v1`** (`catalog/actuators/_SCHEMA.md`):
+  - T_cont is `ratings[].rated_torque_nm` and T_mom is `peak_torque_nm`, both at the output. T_rep is not published, so T_rep = T_cont (adr-0009 D6).
+  - Use only the voltages a file rates. A unit rated at 24 V alone is screened at 24 V, never extrapolated to 48 V.
+  - Check `suspect_fields` before using any value, and report every value read from a suspect field.
+  - The datasheets give no torque-speed curve. For the screen, the boundary is the line through (0, `no_load_speed_rpm`) and (`rated_torque_nm`, `rated_speed_rpm`), clipped at `peak_torque_nm` [design, this brief, a screen boundary built from cited points, as adr-0009 D6 allows; labelled as such].
 - **Screen factors** (adr-0009 D4, task class):
   - 1.25 on torque against T_rep, or T_cont when T_rep is not stated (adr-0009 D6);
   - 1.25 on the continuous static hold against T_cont;
@@ -67,7 +72,9 @@ Roll goes first. It carries the most torque and has to deliver it through a cabl
 ## Candidates
 
 1. **The CubeMars files Joe has put in `catalog/actuators/`.** Screen every one against every axis. A unit that fails the capability screen for an axis is not fitted for that axis.
-2. **If no CubeMars unit passes both the screen and the fit for an axis,** search the web for at most three more candidates for that axis: small frameless or housed actuators with a published datasheet that gives at least peak and continuous torque, speed, mass and dimensions. Write one catalog entry each, in `catalog/README.md`'s format, status candidate, every value cited. Screen and fit them as above.
+2. **If no CubeMars unit passes both the screen and the fit for an axis,** search the web for at most three more candidates for that axis: small housed actuators with a published datasheet that gives at least peak and continuous torque, speed, mass and dimensions.
+   - A built-up actuator counts as one candidate (adr-0009 D2(d)). That means a CubeMars frameless motor already in the catalog, plus a reduction stage with its own datasheet, such as a strain-wave component set. Both elements are screened, and the reduction's ratio, efficiency, rated torques and envelope are cited.
+   - Write one catalog entry per new part, in `actuator-spec/v1` with its `_INDEX.md` row, `notes` recording the source. Screen and fit them as above.
 3. **If still none passes,** stop at the checkpoint with the three candidates closest to passing for that axis. For each, give every failing row's shortfall, as a number and as a ratio. Joe decides.
 
 ## Placement options per axis
@@ -108,7 +115,7 @@ Each option states where the actuator sits, how it drives the axis, and what it 
 
 - Any change under `tools/envelope/`, or adding a registry component.
 - Adding a dependency.
-- Editing a catalog file Joe wrote. A value in one that looks wrong is a finding.
+- Editing a catalog file Joe wrote, beyond T0a's pruning. A value in one that looks wrong is a finding.
 - Choosing any proxy, factor, step or tolerance not in the inputs file, or tuning one toward a fit.
 - More than three web candidates for an axis.
 
@@ -141,6 +148,10 @@ Authored before the work. Each gate is reported pass or fail with its numbers, a
 - `fy thread build`, `fy test --quick`; record counts and timings.
 - List the catalog files present. For each, state whether it has every value the screen needs.
 - Confirm the demand, room and fall-arc addresses resolve.
+
+**T0a. Prune the catalog (own commit; Joe's instruction, 2026-11-29).**
+- `git rm` every file whose `category` is `gimbal_motor`: direct drive, no gearbox, single-digit N·m. Remove their rows from `_INDEX.md` and correct its entry count. The commit message lists the ids.
+- Nothing else is pruned. Frameless motors stay as elements of built-up candidates, and size is left to the screen: it is arithmetic, and only units that pass it are fitted with the oracle, so keeping them costs little run time.
 
 **T1. Inputs, script and gates (one commit; tests first).**
 - `analysis/shoulder_packaging.py`, no arguments, writing `data/shoulder/packaging.json` (generated, tracked, banner keys, no timestamp).
