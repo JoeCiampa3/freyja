@@ -1,6 +1,6 @@
 # CubeMars actuator catalog: index
 
-57 entries, schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
+47 entries, schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
 
 ## Geared actuator (geared_actuator)
 
@@ -68,18 +68,3 @@
 | [cubemars-ro60-kv115-lite](cubemars-ro60-kv115-lite.md) | RO60 KV115 | Lite (no Hall) | 48 | 0.8 | 2.4 | 4200 | 5520 | 1 | 195 | 70.5×15 | no | 0 |
 | [cubemars-ro50-kv108-lite](cubemars-ro50-kv108-lite.md) | RO50 KV108 | Lite (no Hall) | 24 | 0.3 | 0.9 | 2100 | 2600 | 1 | 105 | 61.7×14.5 | no | 0 |
 | [cubemars-ro40-kv140-lite](cubemars-ro40-kv140-lite.md) | RO40 KV140 | Lite (no Hall) | 24 | 0.2 | 0.6 | 2450 | 3400 | 1 | 60 | 46.3×13 | no | 0 |
-
-## Gimbal motor (gimbal_motor)
-
-| id | model | variant | V | rated N·m | peak N·m | rated RPM | no-load RPM | ratio | mass g | Ø×L mm | driver | enc |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [cubemars-gl100-kv10](cubemars-gl100-kv10.md) | GL100 KV10 |  | 24 | 3 | 7.7 | 130 | 223 | 1 | 698 | 106.8×34.2 | no | ? |
-| [cubemars-gl80-kv60](cubemars-gl80-kv60.md) | GL80 KV60 |  | 24 | 1 | 2.9 | 1010 | 1300 | 1 | 315 | 87×22.3 | no | ? |
-| [cubemars-gl80-kv30](cubemars-gl80-kv30.md) | GL80 KV30 |  | 24 | 1 | 2.9 | 450 | 650 | 1 | 315 | 87×22.3 | no | ? |
-| [cubemars-gl60-kv25](cubemars-gl60-kv25.md) | GL60 KV25 |  | 24 | 0.6 | 1.75 | 310 | 516 | 1 | 230 | 69×22.3 | no | ? |
-| [cubemars-gl60-kv55](cubemars-gl60-kv55.md) | GL60 KV55 |  | 24 | 0.6 | 1.75 | 840 | 1140 | 1 | 226 | 69×22.3 | no | ? |
-| [cubemars-gl40-kv70](cubemars-gl40-kv70.md) | GL40 KV70 |  | 16 | 0.25 | 0.5 | 430 | 1015 | 1 | 107 | 46.5×21.5 | no | ? |
-| [cubemars-gl35-kv100](cubemars-gl35-kv100.md) | GL35 KV100 |  | 16 | 0.15 | 0.46 | 815 | 1320 | 1 | 90 | 41.8×21 | no | ? |
-| [cubemars-gl30-kv290](cubemars-gl30-kv290.md) | GL30 KV290 |  | 12 | 0.08 | 0.28 | 1990 | 3060 | 1 | 41 | 34.5×15.7 | no | ? |
-| [cubemars-gl60ii-kv28](cubemars-gl60ii-kv28.md) | GL60 II KV28 |  | 16/24 | 0.6 | 1/1.5 | 153/319 | 448/? | 1 | 276 | 70.5×33.6 (bore 20) | no | ? |
-| [cubemars-gl40ii-kv82.5](cubemars-gl40ii-kv82.5.md) | GL40 II KV82.5 |  | 16 | 0.25 | 0.68 | 697 | 1388 | 1 | 125 | 46.1×33.5 | no | ? |
