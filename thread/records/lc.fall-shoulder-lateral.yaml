@@ -8,8 +8,7 @@ independent_source_required: true
 kind: load_case
 notes: >-
   The energy is a design upper edge, not a measurement. "Sourced" means the cited decision exists and is accepted, not that its number is
-  validated. The shoulder zone has no cap yet; the cap and stroke are set by the owning record (adr-0044 D3), rm.v1-shoulder-concept. No energy
-  is shared between zones or between limbs without a verified source (adr-0037 D1(c)).
+  validated. Its cap is 20 kN, set by adr-0025 D7(b), with its stroke in D7(c). No energy is shared between zones or between limbs without a verified source (adr-0037 D1(c)).
   540 J is the upper edge of the energy bound of adr-0037 D1(b), 473 to 537 J after its 2026-10-31 Revisions, rounded up to the next 10 J. No
   credit for leg buckling or bracing (adr-0036).
   The skin it strikes is the upper arm's, not the thorax's: at the shoulder joint centre station the thorax ledger's lateral ray ends on a

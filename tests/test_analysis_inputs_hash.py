@@ -302,3 +302,20 @@ def test_every_analysis_output_is_current_with_its_inputs(name):
     m = mod(name)
     committed = json.loads((ROOT / OUTPUTS[name]).read_text(encoding="utf-8"))
     assert committed["inputs"] == f"sha256:{m.inputs_hash(ROOT)}", f"{OUTPUTS[name]} is stale: rerun analysis/{name}.py"
+
+
+# ---- T7h: the cap sentence ---------------------------------------------------------------------------------------------------------------
+
+CAP_SENTENCE = "Its cap is 20 kN, set by adr-0025 D7(b), with its stroke in D7(c)."
+
+
+@pytest.mark.parametrize("case", ["lc.fall-hand-arm", "lc.fall-shoulder-lateral"])
+def test_t7h_the_case_notes_name_the_cap_and_no_longer_say_it_has_none(case):
+    """Amendment 3, T7h (memo 73 finding 4): the notes name adr-0025 D7(b)'s cap; the old sentence is gone. The notes are read by no analysis/
+    script, so every output stays current (test_every_analysis_output_is_current_with_its_inputs)."""
+    rec = yaml.safe_load((ROOT / "thread" / "records" / f"{case}.yaml").read_text(encoding="utf-8"))
+    notes = " ".join(rec["notes"].split())
+    assert CAP_SENTENCE in notes and "has no cap yet" not in notes
+    for name in SCRIPTS:
+        m = mod(name)
+        assert not any(ti.covers(a, f"thread/records/{case}.yaml#/notes") or ti.covers(a, f"{case}#/notes") for a in m.INPUTS_DECL.addresses), name
