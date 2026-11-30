@@ -1,6 +1,6 @@
-__STATE_LINE__
+STATE: base e6c8a50b0548 | brief architecture sha256:9f2e150af7d2, ariadne sha256:4513767c67df | snapshot sha256:492fe816e6d8 | tests 2916/2920 | dirty no
 
-(__STATE_NOTE__)
+(`fy state` ran on the committed tree at e6c8a50, clean, and ran the full suite itself: 2916 passed, 0 failed, 4 skipped, 26 `inputs` tests not run again, 816 s. No xfail. The first `fy state` at this checkpoint failed 3 tests (finding 14). This memo and `docs/STATE.md` are committed together after it.)
 
 # Memo 77: the thread viewer, Part A (Checkpoint A): the front door, files, search and every id a link
 
@@ -17,7 +17,9 @@ Commits, in order:
 - dc47af0: `test_gf5` fixed (Joe's ruling, finding 6).
 - f6fde73: `fy test --ui` (Joe's ruling, finding 7).
 - 6a8d7cd: the CSV key column made sticky, seen in this checkpoint's screenshots.
-- Then this memo, its assets and `docs/STATE.md`.
+- 168e13f and e6c8a50: two of my tests corrected after the first `fy state` (finding 14).
+- 523ec0a: this memo's draft with its assets, committed so the suite ran on a clean tree.
+- Then this memo's final text and `docs/STATE.md`.
 
 What did not change: everything under `tools/roadmap/`, `tools/thread/` and `tools/envelope/`, every thread or roadmap schema, generated output, record, node, decision and brief, the model, the snapshot and the sheet. `CONVENTIONS.md` changed once (T1, section 2: the `tools/ui/` row and the roadmap row's "served inside `tools/ui`", the brief's amendment 1). `CLAUDE.md` changed in one line, as its own rule says. Nothing is stamped or signed off.
 
@@ -43,7 +45,9 @@ Joe ruled on four things this session: the home page's look (provisional: "fine 
   1. **Sign off the gate table.** Recommended: **yes**. G-A11's test cost passes on wall time and fails on the serial sum: rule which reading the brief meant.
   2. **One Markdown renderer for both pages, at T19.** Recommended: **yes, at T19**, when the roadmap page's tests may change. Part A could not extract it (finding 1).
   3. **Decision titles.** 13 of 14 decision records have no title heading; the app titles them by filename. Recommended: **accept**, or add a `# ` title line to each record (finding 2).
-  4. **`tools/fy` in the envelope tests' inputs.** Every `fy` CLI change reruns about 40 minutes of envelope tests. Recommended: **narrow the list** to the `fy` files those tests use (finding 5).
+  4. **`tools/fy` in the envelope tests' inputs.** Every `fy` CLI change reruns about 35 minutes of envelope tests.
+     - You approved narrowing the list; I did not do it. The file's header says "never narrow one to get more skips".
+     - The one file using `ENVELOPE` that reaches `fy` is `test_envelope_leg.py`. Recommended: **give it its own list** (`ENVELOPE` plus `tools/fy`) and drop `tools/fy` from the shared one, if you rule that this is not the narrowing the header forbids (finding 5).
   5. **`CLAUDE.md`'s Commands section** lacks `fy ui` and `fy test --ui`. Recommended: **add both**. It is your file.
 - **What would change this:** a thread or roadmap library function answering differently through the app than through its CLI (none found); an address resolving to a different hash (none of 111); a secret among the tracked files (none seen in the inventory).
 
@@ -132,7 +136,9 @@ At HEAD 6a8d7cd, 1,308 tracked files (this memo and its assets not yet added). T
    - `cad/exports/part.arm.upper_member.stl` (binary, so no banner is possible).
 
    The remaining 429 are mostly authored files in `mixed` directories: 208 roadmap nodes, 36 thread records, 62 `data/envelope` files, 41 `sim/scripts`. The full list is in `memo77-assets/unmarked-files.md`. Should the rule also read section 2's per-file prose? I would not without your ruling: it is prose, not a table.
-5. **`tools/fy` is one of the envelope tests' inputs** (`tests/input_sets.py`, `ENVELOPE`). T1 changed `tools/fy/cli.py`, so the T7 full suite re-ran every envelope `inputs` test: 2,862 s on 6 CPUs, against 911 s at memo 76. The `--ui` commit changed it again, so this checkpoint's `fy state` paid the same. The list is right by CONVENTIONS section 7's "list generously". The cost is that every `fy` CLI change costs about 40 minutes. Recommended: name only the `fy` files those tests reach, or leave it and accept the cost.
+5. **`tools/fy` is one of the envelope tests' inputs** (`tests/input_sets.py`, `ENVELOPE`). T1 changed `tools/fy/cli.py`, so the T7 full suite re-ran every envelope `inputs` test: 2,862 s on 6 CPUs, against 911 s at memo 76. The `--ui` commit changed it again, so this checkpoint's `fy state` paid the same. The list is right by CONVENTIONS section 7's "list generously". The cost is that every `fy` CLI change costs about 35 to 40 minutes. You approved narrowing it after this checkpoint. I then read the file's header, which says: "Widen a list when a test starts reading something new; never narrow one to get more skips". So I stopped (CLAUDE.md rule 4). Two facts for your ruling:
+   - Narrowing `tools/fy` to the file used would not have helped: both changes today were to `tools/fy/cli.py`, the file the envelope CLI tests go through.
+   - Of the files using `ENVELOPE`, only `test_envelope_leg.py` imports `fy`. Giving it its own list (`ENVELOPE` plus `tools/fy`) keeps every test's list complete. The other envelope files would then stop re-running on `fy` changes. How much of the 35 minutes they take is not measured.
 6. **A stale test, before this session.** `tests/test_characterization_file.py::test_gf5` asserted `work.upper-arm-characterization` was `unstamped`. You stamped it in daa628a. The file is not in `--quick` and no full suite ran between, so the T7 full suite was the first to fail on it (1 failed, 2,910 passed). You ruled: assert `current` (dc47af0).
 7. **`fy test --ui`** (your ruling): `tests/test_ui_*`, `test_roadmap_viewer*`, `test_roadmap_server`, `test_roadmap_pins`, `test_fy`, `test_conventions`. 259 tests in 45 to 49 s, against 180 to 196 s for `--quick`. It replaces `--quick` for commits under this brief's waiver. The builds still run first, and `fy state` runs the full suite at each checkpoint.
 8. **G-A11's test cost has two readings.** Summed serially, Part A's tests take 81.6 s, over the 60 s limit. In parallel they finish in 50 s, and `--quick` grew by 15 s wall. The browser tests dominate: each launches Edge, about 5 to 20 s. I report it as failing on the serial sum; you rule which reading the brief meant.
@@ -140,7 +146,12 @@ At HEAD 6a8d7cd, 1,308 tracked files (this memo and its assets not yet added). T
 10. **Copy buttons beside linked ids appear on hover**, positioned so they take no space in running text. Commands, hashes, paths in page headers and every peek card show theirs always. This is my reading of "a copy button beside every id"; a button always visible beside each of several hundred ids in a memo would bury the text.
 11. **Search matches words, not phrases.** A line matches when it holds every word of the query, in any order.
 12. **Your own roadmap server** (`python tools/fy roadmap serve`, started before T1, on 8765) is still running the old code. Restart it to get the composed app at the same port.
-13. **The index trails the tree by up to 0.5 s.** Requests within 0.5 s of the last poll reuse it, for the repo index and for the thread build alike. A poll costs 28 ms and a page asks several things at once.
+14. **The first `fy state` at this checkpoint failed 3 tests; the second passed all of them.**
+    - I wrote this memo into `docs/memos/` while that run was going, untracked, with its screenshots.
+    - Two of my tests built their expected memo set by globbing the directory, while the app serves tracked files only. One fix (168e13f) read `git ls-files` but kept a loose prefix, so the screenshot `memo-light.png` counted as a memo. A full run on the clean tree (770 s) failed those two tests and nothing else. The second fix (e6c8a50) uses the app's own rule, `memoN[-slug].md` directly in `docs/memos/`.
+    - The third failure of the first run did not recur and was not named: `fy state` prints only counts, and pytest's last-failed cache had not been written by that run. My best guess is a timing test under the envelope tests' full load (search p95), which I cannot show.
+    - The app itself was right throughout.
+15. **The index trails the tree by up to 0.5 s.** Requests within 0.5 s of the last poll reuse it, for the repo index and for the thread build alike. A poll costs 28 ms and a page asks several things at once.
 
 ## Tolerances and choices
 
@@ -168,7 +179,9 @@ At HEAD 6a8d7cd, 1,308 tracked files (this memo and its assets not yet added). T
 
    Each was corrected in the test with the code unchanged, except the search catalog, which really lacked checks, runs and requirements.
 6. **The first search version passed alone (p95 57 ms) and failed under the parallel suite** (p95 190 ms). Caught by `--quick` before committing. I fixed the code (jumps between hits, line offsets precomputed, the thread check windowed), not the threshold.
-7. **A hung capture left two headless Edge processes.** I stopped them by matching `--headless` with a temp profile, never your own Edge.
+7. **I wrote the memo into `docs/memos/` while `fy state` ran** (finding 14). That cost one failed `fy state`, one extra full run and two test fixes, the first of them itself incomplete.
+8. **I recommended narrowing `ENVELOPE` before reading the header of `tests/input_sets.py`**, which forbids it. You approved on that recommendation; I stopped before changing anything.
+9. **A hung capture left two headless Edge processes.** I stopped them by matching `--headless` with a temp profile, never your own Edge.
 
 ## Timings
 
@@ -180,7 +193,9 @@ All on 6 logical CPUs.
 | `fy test --quick` at T6 | 196 s, 1,280 passed, 1 skipped |
 | `fy test --ui` | 45 to 49 s, 259 passed, 1 skipped |
 | Full suite at T7 | 2,862 s: 1 failed (finding 6), 2,910 passed, 7 skipped, envelope `inputs` tests re-run |
-| `fy state` at this checkpoint | __FY_STATE__ |
+| `fy state`, first run (draft memo untracked) | 2,796 s: 3 failed, 2,913 passed, 4 skipped; envelope `inputs` tests re-run after the `--ui` change |
+| Full suite on the clean tree | 770 s: 2 failed (finding 14), 2,888 passed, 30 skipped |
+| `fy state`, final | 816 s: 2,916 passed, 0 failed, 4 skipped, 26 `inputs` not run again |
 | Cold repo index | 0.81 s |
 | Cold search build | 1.79 s |
 | `/api/ui/home`, cold and warm | 1.62 s, 0.16 s |
@@ -192,5 +207,5 @@ All on 6 logical CPUs.
 2. One Markdown renderer at T19?
 3. Decision titles by slug, or a title line in each record?
 4. Generated files without banners: unmarked, or a rule for them?
-5. Narrow `ENVELOPE`'s `tools/fy` input?
+5. `ENVELOPE`: give `test_envelope_leg.py` its own list with `tools/fy` and drop `tools/fy` from the shared one, or leave it as the header rules?
 6. Add `fy ui` and `fy test --ui` to `CLAUDE.md`'s Commands; and the home page's look, after you have explored the app.
