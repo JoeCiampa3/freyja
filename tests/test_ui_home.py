@@ -53,7 +53,7 @@ def python_numbers(root):
     b = build.build_root(root)
     claude = (root / "CLAUDE.md").read_text(encoding="utf-8")
     tracked = git(root, "ls-files", "docs/memos").split()  # tracked only, as the app: an untracked draft memo is not the newest memo
-    memos = sorted((root / p for p in tracked if p.rsplit("/", 1)[-1].startswith("memo")), key=lambda p: int(re.match(r"memo(\d+)", p.name).group(1)))
+    memos = sorted((root / p for p in tracked if re.fullmatch(r"docs/memos/memo[0-9]+[a-z]?(?:-[^/]*)?\.md", p)), key=lambda p: int(re.match(r"memo(\d+)", p.name).group(1)))
     return {
         "state": fields,
         "roadmap": {"nodes": len(live), "frontier": len([i for i in live if rm.status(i) in ("ready", "expandable")]),

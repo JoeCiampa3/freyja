@@ -10,6 +10,7 @@ Run from the repo root:
     python -m pytest tests/test_ui_address.py
 """
 import json
+import re
 import subprocess
 from urllib.parse import quote
 
@@ -140,7 +141,7 @@ def test_the_known_ids_cover_every_node_record_decision_and_memo(real, real_buil
     known = get(real, "/api/ui/index").json()["ids"]
     nodes = {p.stem for p in (REPO / "roadmap" / "nodes").glob("*.md")}
     tracked = subprocess.run(["git", "ls-files", "docs/memos"], cwd=REPO, capture_output=True, text=True, check=True).stdout.split()
-    memos = {p.rsplit("/", 1)[-1].split("-")[0].removesuffix(".md") for p in tracked if p.rsplit("/", 1)[-1].startswith("memo")}  # tracked only, as the app
+    memos = {m.group(1) for p in tracked for m in [re.fullmatch(r"docs/memos/(memo[0-9]+[a-z]?)(?:-[^/]*)?\.md", p)] if m}  # tracked memo files only, as the app
     assert {k for k, v in known.items() if v == "node"} == nodes
     assert {k for k, v in known.items() if v == "record"} == set(real_build.store.records)
     assert {k for k, v in known.items() if v == "decision"} == {d["id"] for d in real_build.store.decisions}
