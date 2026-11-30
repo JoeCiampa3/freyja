@@ -89,7 +89,7 @@ __SCRIPT__
 """
 
 
-def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None):
+def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None, pre=""):
     """Run the app's real page (index.html and its scripts as the App serves them) with every response it asks for captured beforehand from
     App.handle(targets: "GET /api/..." or "/api/..."). Returns the output of the script (which runs after boot)."""
     host = host or {"Host": "127.0.0.1:8765"}
@@ -109,7 +109,7 @@ def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=Non
         resp[f"{method} {url}"] = [r.status, json.loads(r.body.decode("utf-8")) if r.body else None]
     first = page.index("<script")
     page = page[:first] + APP_STUB.replace("__RESP__", json.dumps(resp).replace("</", "<\\/")) + \
-        "<script>window.DATA = " + json.dumps(data or {}).replace("</", "<\\/") + ";</script>" + page[first:]
+        "<script>window.DATA = " + json.dumps(data or {}).replace("</", "<\\/") + ";" + pre + "</script>" + page[first:]
     page = page.replace("</body>", APP_TEST.replace("__SCRIPT__", script) + "</body>")
     (site / "index.html").write_text(page, encoding="utf-8")
     return read_out(dump_dom((site / "index.html").resolve().as_uri() + start, tmp_path))

@@ -302,7 +302,116 @@
   for (const n of ["decisions", "memos", "briefs", "schemas", "checks", "decision", "memo", "schema"])
     VIEWS[n] = later("Library", "Part C of the brief", "Decisions, memos, briefs, schemas and checks get their own pages with Part C. Their files are browsable now:",
       [["decisions", "decisions"], ["memos", "docs/memos"], ["briefs", "docs/briefs"], ["schemas", "docs/schemas"]]);
-  VIEWS.home = later("Freyja", "", "The front door arrives with T7.", []);
+  /* ---------------------------------------------------------------- Home (T7) */
+  const ROADMAP_ORDER = ["done", "in_progress", "active", "ready", "expandable", "blocked", "not_started", "unknown"];
+  function stars() { try { const v = JSON.parse(pref("stars") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch (e) { return []; } }
+  function setStar(key, on) { const s = new Set(stars()); if (on) s.add(key); else s.delete(key); pref("stars", JSON.stringify([...s].sort())); }
+  function starButton(key) {
+    const b = h("button", { type: "button", class: "star", title: "Star in this app (kept in this browser only)" });
+    const show = () => { const on = stars().includes(key); b.textContent = on ? "★ starred" : "☆ star"; b.setAttribute("aria-pressed", on ? "true" : "false"); };
+    b.addEventListener("click", () => { setStar(key, !stars().includes(key)); show(); });
+    show();
+    return b;
+  }
+  function num(v, label, warn, href) {
+    const tile = h(href ? "a" : "div", { class: "num" + (warn ? " warn" : ""), href: href || null, style: href ? "display:block;color:inherit;text-decoration:none" : null }, h("div", { class: "v" }, String(v)), h("div", { class: "l" }, label));
+    return tile;
+  }
+  function line(...kids) { return h("li", null, ...kids); }
+  function idRef(id) { return refEl({ t: "id", s: id, id, kind: L.kindOf(id), found: !!S.known.ids[id] }); }
+  function pathRef(p) { return refEl({ t: "path", s: p, path: p, dir: false }); }
+  function group(title, items, empty) { return items && items.length ? h("div", { class: "group" }, h("h2", { class: "sec" }, title + "  ", h("span", { class: "muted" }, String(items.length))), h("ul", { class: "lines" }, items)) : null; }
+
+  VIEWS.home = async (main, r, live) => {
+    const [res, pinsRes] = await Promise.all([api("/api/ui/home"), api("/api/pins")]);
+    if (!live()) return;
+    const d = res.body;
+    if (!res.ok || !d) { add(main, section("sec-home", banner("The front door did not load: " + ((d && d.error) || res.status)))); return; }
+    const st = d.standing, need = d.needs, ch = d.changed;
+    const page = section("sec-home");
+    const grid = h("div", { class: "grid4" });
+    add(main, add(page, grid));
+
+    /* 1. where things stand */
+    const p1 = h("section", { class: "panel", "aria-label": "Where things stand" }, h("h2", null, "Where things stand"));
+    if (st.state) {
+      const f = st.state.fields;
+      add(p1, h("div", { class: "stateline", title: st.state.raw }, ["base", "brief", "snapshot", "tests", "dirty"].filter((k) => f[k] !== undefined).map((k) => h("span", { class: "f" }, h("b", null, k), f[k]))));
+      const changed = st.changed_since_state.count;
+      add(p1, h("p", { class: "small" }, "Last ", h("span", { class: "mono" }, "fy state"), ": ", st.state_date ? h("span", { title: st.state_date }, L.ago(st.state_date)) : "never committed",
+        " · ", changed ? h("b", { style: "color:var(--c-blocked)" }, "the tree has changed since (" + changed + " files)") : h("span", null, "the tree is unchanged since"),
+        changed ? [" ", cmd("python tools/fy state")] : null));
+    } else add(p1, h("p", { class: "empty" }, "docs/STATE.md has no STATE line."));
+    add(p1, h("dl", { class: "kv" },
+      st.briefs.map((b) => [h("dt", null, b.track + " brief"), h("dd", null, b.tracked ? pathRef(b.path) : h("span", { class: "mono" }, b.path + " (not tracked)"))]),
+      st.newest_memo ? [h("dt", null, "newest memo"), h("dd", null, idRef(st.newest_memo.id), " ", h("span", { class: "muted" }, st.newest_memo.title))] : null));
+    if (st.roadmap) {
+      const rmc = st.roadmap;
+      add(p1, h("div", { class: "nums" }, num(rmc.nodes, "roadmap nodes", false, "/roadmap/"), num(rmc.frontier, "on the frontier", false, "/roadmap/"),
+        num(rmc.active.length, "active leaves"), num(rmc.errors + rmc.warnings, "roadmap problems", rmc.errors > 0)),
+        h("div", { class: "small", style: "display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px" }, ROADMAP_ORDER.filter((s) => rmc.counts[s]).map((s) => h("span", null, statusPill(s), " ", String(rmc.counts[s])))));
+      if (rmc.active.length) add(p1, group("Active leaves", rmc.active.map((a) => line(idRef(a.id), h("span", null, a.title)))));
+    }
+    if (st.thread) {
+      const t = st.thread;
+      add(p1, h("div", { class: "nums" }, num(t.records, "thread records", false, "#/files/thread%2FSTATUS.md"), num(t.work_items, "work items"), num(t.rework, "rework", t.rework > 0),
+        num(t.errors + t.warnings, "thread problems", t.errors > 0)),
+        h("div", { class: "small muted" }, Object.entries(t.by_kind).map(([k, n]) => n + " " + k.replace("_", " ")).join(" · ")));
+    }
+
+    /* 2. needs Joe */
+    const p2 = h("section", { class: "panel", "aria-label": "Needs Joe" }, h("h2", null, "Needs Joe"));
+    const ds = need.decision_summary;
+    if (ds && ds.markdown) {
+      const md = mdEl(ds.markdown, ds.path, (s) => L.routeFormat({ name: "files", path: ds.path, h: s }));
+      add(p2, h("div", { class: "summary" }, h("div", { class: "small muted", style: "margin-bottom:4px" }, idRef(ds.memo), " · decision summary"), md.el));
+    } else if (ds) add(p2, h("p", { class: "empty" }, ds.memo + " has no Decision summary section."));
+    const groups = [
+      group("Proposed decisions", need.proposed_decisions.map((x) => line(idRef(x.id), h("span", null, x.title), x.nodes.length ? h("span", { class: "muted small" }, "cited by ", x.nodes.map((n) => idRef(n))) : null))),
+      group("Sign-off candidates (manual leaves, ready or active)", need.manual_leaves.map((x) => line(statusPill(x.status), idRef(x.id), h("span", null, x.title)))),
+      group("Stamps outstanding", need.awaiting_stamps.map((x) => line(idRef(x.id), "awaits", idRef(x.work), cmd(x.command)))),
+      group("Rework queue", need.rework.map((x) => line(statusPill(x.status), idRef(x.id), h("span", { class: "muted" }, x.moved + " moved"), cmd(x.command)))),
+      group("Unsourced consumption", need.unsourced.map((x) => line(h("span", { class: "mono small" }, x.code), linkText(x.message)))),
+      group("Budgets over", need.budgets_over.map((x) => line(h("b", null, "OVER"), x.segment.startsWith("seg.") ? idRef(x.segment) : x.segment, h("span", { class: "muted" }, x.claimed_kg + " kg claimed of " + x.target_kg)))),
+      group("Waivers past review", need.waivers.filter((w) => Date.parse(w.review_by) < Date.now()).map((w) => line(idRef(w.check), h("span", { class: "muted" }, "review by " + w.review_by)))),
+      group("Roadmap problems", need.roadmap_problems.map((x) => line(h("b", null, x.level), h("span", { class: "mono small" }, x.code), linkText(x.message)))),
+      group("Thread problems", need.thread_problems.map((x) => line(h("b", null, x.level), h("span", { class: "mono small" }, x.code), linkText(x.message)))),
+    ].filter(Boolean);
+    add(p2, groups);
+    const clear = [["proposed decisions", need.proposed_decisions], ["stamps outstanding", need.awaiting_stamps], ["rework", need.rework], ["unsourced consumption", need.unsourced],
+      ["budgets over", need.budgets_over], ["waivers past review", need.waivers.filter((w) => Date.parse(w.review_by) < Date.now())], ["roadmap problems", need.roadmap_problems], ["thread problems", need.thread_problems]]
+      .filter(([, v]) => !v.length).map(([k]) => k);
+    add(p2, h("p", { class: "small muted", style: "margin-top:10px" }, groups.length || (ds && ds.markdown) ? "None: " + clear.join(", ") + "." : "Nothing needs you: " + clear.join(", ") + " are all empty."));
+
+    /* 3. what changed */
+    const p3 = h("section", { class: "panel", "aria-label": "What changed" }, h("h2", null, "What changed", h("span", { class: "n" }, "the last " + ch.commits.length + " commits")));
+    if (ch.dirty.length || ch.untracked.length) add(p3, h("div", { class: "group", style: "margin:0 0 8px" }, h("h2", { class: "sec" }, "Uncommitted"),
+      h("ul", { class: "lines" }, ch.dirty.map((p) => line(h("span", { class: "dirty" }, "M"), S.known.paths.has(p) ? pathRef(p) : h("span", { class: "mono" }, p))),
+        ch.untracked.map((p) => line(h("span", { class: "muted" }, "?"), h("span", { class: "mono small" }, p))))));
+    const seen = pref("lastSeenHead");
+    const seenAt = ch.commits.findIndex((c) => seen && seen.startsWith(c.hash));
+    ch.commits.forEach((c, i) => {
+      const files = Object.values(c.files).flat();
+      const areas = L.groupByArea(files);
+      const isNew = seen !== null && (seenAt < 0 || i < seenAt);
+      const det = h("details", null, h("summary", { class: "small muted" }, files.length + " files"), h("ul", { class: "lines small" }, files.map((p) => line(S.known.paths.has(p) ? pathRef(p) : h("span", { class: "mono" }, p + " (gone)")))));
+      add(p3, h("div", { class: "commit" + (isNew ? " new" : ""), title: isNew ? "new since this browser last looked" : null },
+        h("div", null, h("span", { class: "subj" }, linkText(c.subject))),
+        h("div", { class: "small muted" }, h("span", { class: "mono" }, c.hash), " · ", h("span", { title: c.date }, L.ago(c.date)), " · ", c.author, isNew ? h("b", { style: "color:var(--thread)" }, " · new") : null),
+        h("div", { class: "areas" }, Object.entries(areas).map(([a, ps]) => h("span", { class: "area", title: ps.join("\n") }, a + " " + ps.length))), det));
+    });
+    if (d.standing.head) pref("lastSeenHead", d.standing.head);
+
+    /* 4. pinned */
+    const p4 = h("section", { class: "panel", "aria-label": "Pinned" }, h("h2", null, "Pinned"));
+    const pins = (pinsRes.body && pinsRes.body.pins) || [];
+    add(p4, h("div", { class: "group", style: "margin-top:0" }, h("h2", { class: "sec" }, "Roadmap pins"), pins.length ? h("ul", { class: "lines" }, pins.map((i) => line(idRef(i)))) : h("p", { class: "empty" }, "None. Pin nodes on the roadmap page (p).")));
+    const st_ = stars();
+    add(p4, h("div", { class: "group" }, h("h2", { class: "sec" }, "Starred here"), st_.length ? h("ul", { class: "lines" }, st_.map((k) => line(S.known.paths.has(k) ? pathRef(k) : idRef(k), h("button", { type: "button", class: "copy", title: "Unstar", onclick: () => { setStar(k, false); render(); } }, "✕"))))
+      : h("p", { class: "empty" }, "None. Star a file from its page; stars stay in this browser.")));
+
+    add(grid, h("div", { class: "col" }, p1, p3), h("div", { class: "col" }, p2, p4)); // two columns, each its own stack: a long panel never leaves a gap beside it
+  };
 
   /* ---------------------------------------------------------------- Files (T5) */
   const FILES = { open: new Set(), recent: null, schemas: new Map(), treeScroll: 0 };
@@ -394,7 +503,7 @@
     const d = res.body || {};
     const meta = S.fileMeta.get(r.path) || d;
     const head = h("div", { class: "filehead" },
-      h("div", { class: "path" }, r.path, copyButton(r.path, "the path")),
+      h("div", { class: "path" }, r.path, copyButton(r.path, "the path"), " ", starButton(r.path)),
       h("div", { class: "facts" }, kindBadge(d.kind || meta.kind, d.banner), h("span", null, L.fmtBytes(d.size)),
         d.schema ? h("span", null, "schema ", d.schema_file ? h("a", { href: L.routeFormat({ name: "files", path: d.schema_file }), "data-peek": d.schema }, d.schema) : h("span", { class: "mono" }, d.schema + " (no schema file declares this $id)")) : null,
         d.dirty ? h("span", { class: "dirty" }, "uncommitted changes") : null, recent.has(r.path) ? h("span", { style: "color:var(--thread)" }, "● changed in the last 10 commits") : null),
