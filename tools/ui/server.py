@@ -29,7 +29,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import peek, repo, threadview, views
+from . import peek, repo, search, threadview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -75,7 +75,9 @@ class App:
         self.index = repo.RepoIndex(self.root)
         self.thread = threadview.ThreadCache(self.root, lambda: self.repo().version)
         self.peeks = peek.Peeks(self)
+        self.search = search.SearchIndex(self)
         self.routes.update({
+            "/api/ui/search": ("GET", self._search),
             "/api/ui/index": ("GET", self._index), "/api/ui/file": ("GET", self._read), "/api/ui/history": ("GET", self._history),
             "/api/ui/commits": ("GET", self._commits), "/api/ui/status": ("GET", self._status), "/api/ui/open": ("POST", self._open),
             "/api/ui/events": ("GET", self._events), "/api/ui/address": ("GET", self._address), "/api/ui/peek": ("GET", self._peek),
@@ -89,6 +91,14 @@ class App:
         if not self.thread.has_thread():
             return _json(200, {"address": vals[0], "resolves": False, "reason": "this root has no thread/ directory, so no address resolves"})
         return _json(200, threadview.resolve(self.thread.get(), vals[0]))
+
+    # ---- T6: search
+    def _search(self, query, h) -> Response:
+        one = lambda k: (query.get(k) or [""])[0]
+        group = one("group") or None
+        if group is not None and group not in search.GROUPS:
+            return _error(400, "group is one of " + ", ".join(search.GROUPS))
+        return _json(200, self.search.get().query(one("q"), group=group, top=one("dir") or None))
 
     def _peek(self, query, h) -> Response:
         vals = query.get("id") or []

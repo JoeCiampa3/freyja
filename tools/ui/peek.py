@@ -147,7 +147,7 @@ class Peeks:
         if d is None:
             return missing(q, "decision")
         text = self.text(d["path"]) or ""
-        title = first_heading(b.store.decision_bodies.get(q, "")) or q
+        title = decision_title(d, b.store.decision_bodies.get(q, ""))
         date = re.search(r"^date:\s*(\S+)", text, re.M)
         facts = [["date", date.group(1) if date else "none"], ["links", ", ".join(d["links"]) or "none"], ["file", d["path"]]]
         return found(q, "decision", title, d["status"], facts, files_href(d["path"]))
@@ -264,6 +264,18 @@ def found(id, kind, title, status, facts, href) -> dict:
 def missing(id, kind, reason=None) -> dict:
     return {"id": id, "kind": kind, "found": False, "title": reason or "not found", "status": None, "facts": [],
             "href": "#/search?q=" + ids.enc(id)}
+
+
+TEMPLATE_HEADINGS = {"context", "decision", "consequences"}  # CONVENTIONS section 8's decision sections: a record whose first heading is one has no title heading
+
+
+def decision_title(d: dict, body: str) -> str:
+    """The decision's first heading, or, when that is a template section (most records open with ## Context), its filename's slug."""
+    h = first_heading(body)
+    if h and h.strip().lower() not in TEMPLATE_HEADINGS:
+        return h
+    slug = d["path"].rsplit("/", 1)[-1][5:-3]  # NNNN-<slug>.md
+    return slug.replace("-", " ") or d["id"]
 
 
 def first_heading(text: str):

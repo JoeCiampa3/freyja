@@ -93,3 +93,24 @@ def test_the_files_section(fx, tmp_path):
     assert out["fails"] == [], out["fails"][:8]
     assert out["checks"] >= 22
     assert all("/api/ui/peek" in u or "/api/ui/open" in u for u in out["uncaptured"]), out["uncaptured"][:5]
+
+
+def test_the_search_page(fx, tmp_path):
+    app = app_for(fx)
+    targets = ["/api/ui/index", "/api/ui/search?q=notes%2Fa.md", "/api/ui/search?q=notes%2Fa.md&group=text", "/api/ui/search?q=edited"]
+    script = r"""
+    await go("#/search?q=" + encodeURIComponent("notes/a.md"));
+    check("the search tab is current and the box carries the query", $("#q").value === "notes/a.md" && $(".sec-search input").value === "notes/a.md");
+    const groups = $$(".sec-search .group h2").map((x) => x.firstChild.textContent.trim());
+    check("groups appear in the brief's order: paths, then text", groups.join("|") === "Paths|Text", groups);
+    check("the path result opens the file page", $(".sec-search .group .hit a.t").getAttribute("href") === "#/files/notes%2Fa.md");
+    check("a text hit shows its line with the words marked", $$(".sec-search .snip mark").length > 0 && $$(".sec-search .snip a").some((a) => /^:\d+ $/.test(a.textContent)));
+    const textBtn = $$(".sec-search .filters button").find((b) => b.textContent === "Text");
+    click(textBtn); await new Promise((r) => setTimeout(r, 300));
+    check("a group filter narrows and is marked pressed", location.hash.includes("group=text") && $$(".sec-search .group").length === 1 && $$(".sec-search .filters button[aria-pressed=true]")[0].textContent === "Text");
+    await go("#/search?q=edited");
+    check("a word search finds the edited line", document.querySelector(".sec-search").textContent.includes("notes/a.md"));
+    """
+    out = app_page(tmp_path, app, targets, script, start="#/home")
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 7

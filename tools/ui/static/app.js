@@ -565,7 +565,61 @@
     const r = await api("/api/ui/open?path=" + encodeURIComponent(path), { method: "POST", headers: { "X-Roadmap-Token": TOKEN } });
     if (r.ok) toast("Opened " + path + " in the editor"); else toast("Could not open the editor: " + ((r.body && r.body.error) || r.status), true);
   }
-  VIEWS.search = later("Search", "", "Search arrives with T6.", []);
+  /* ---------------------------------------------------------------- Search (T6) */
+  const GROUP_NAMES = [["", "All"], ["id", "Ids"], ["nodes", "Nodes"], ["records", "Records"], ["decisions", "Decisions"], ["memos", "Memos"], ["briefs", "Briefs"], ["schemas", "Schemas"], ["paths", "Paths"], ["text", "Text"]];
+  function marked_(text, words) { // the query's words marked in a snippet, built as nodes
+    const frag = document.createDocumentFragment();
+    const lower = text.toLowerCase();
+    let at = 0;
+    while (at < text.length) {
+      let best = -1, len = 0;
+      for (const w of words) { const i = lower.indexOf(w, at); if (i >= 0 && (best < 0 || i < best)) { best = i; len = w.length; } }
+      if (best < 0) { frag.append(text.slice(at)); break; }
+      frag.append(text.slice(at, best), h("mark", null, text.slice(best, best + len)));
+      at = best + len;
+    }
+    return frag;
+  }
+  VIEWS.search = async (main, r, live) => {
+    const input = h("input", { type: "search", value: r.q || "", "aria-label": "Search", placeholder: "an id, a title, a path or words" });
+    const dirSel = h("select", { "aria-label": "Directory" }, h("option", { value: "" }, "every directory"),
+      [...new Set((S.index ? S.index.files : []).filter((f) => f.path.includes("/")).map((f) => f.path.split("/")[0]))].sort().map((d) => h("option", { value: d, selected: d === r.dir ? "" : null }, d + "/")));
+    const filters = h("span", { class: "filters" }, GROUP_NAMES.map(([g, label]) => h("button", { type: "button", "aria-pressed": (r.group || "") === g ? "true" : "false",
+      onclick: () => { location.hash = L.routeFormat({ name: "search", q: input.value, group: g || undefined, dir: dirSel.value || undefined }); } }, label)));
+    const results = h("div", { class: "results" });
+    const page = section("sec-search", h("div", { class: "bar" }, input, dirSel), h("div", { class: "bar" }, filters), results);
+    add(main, page);
+    let timer = null;
+    const run = async (q, group, dir) => {
+      const res = await api("/api/ui/search?q=" + encodeURIComponent(q) + (group ? "&group=" + group : "") + (dir ? "&dir=" + encodeURIComponent(dir) : ""));
+      if (!live() || input.value !== q) return;
+      const d = res.body || { groups: [] };
+      const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      results.replaceChildren();
+      if (!q) { add(results, h("p", { class: "empty" }, "Type an id, a title, a path or words. Ids come first.")); return; }
+      if (!d.groups || !d.groups.length) { add(results, h("p", { class: "empty" }, "Nothing matches " + q + ".")); return; }
+      for (const g of d.groups) {
+        const box = h("div", { class: "group" }, h("h2", null, g.label + " ", h("span", { class: "muted" }, g.total > g.results.length ? g.results.length + " of " + g.total : String(g.total))));
+        for (const it of g.results) {
+          const hit = h("div", { class: "hit" });
+          const link = h("a", { class: "t", href: it.href, "data-peek": it.id }, it.kind === "path" || it.kind === "text" ? it.id : it.id);
+          add(hit, link, " ", it.status ? statusPill(it.status) : null, it.file_kind ? [" ", kindBadge(it.file_kind)] : null,
+            it.title && it.title !== it.id ? h("div", null, marked_(it.title, words)) : null);
+          for (const ln of it.lines || []) add(hit, h("div", { class: "snip" }, h("a", { href: it.href, class: "muted" }, ":" + ln.line + " "), marked_(ln.text, words)));
+          box.append(hit);
+        }
+        results.append(box);
+      }
+    };
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { history.replaceState(null, "", L.routeFormat({ name: "search", q: input.value, group: r.group, dir: dirSel.value || undefined })); $("q").value = input.value; run(input.value, r.group, dirSel.value); }, 180);
+    });
+    input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const a = results.querySelector(".hit a.t"); if (a) location.href = a.getAttribute("href"); } });
+    dirSel.addEventListener("change", () => { location.hash = L.routeFormat({ name: "search", q: input.value, group: r.group, dir: dirSel.value || undefined }); });
+    await run(r.q || "", r.group, r.dir);
+    input.focus();
+  };
 
   async function render() {
     const seq = ++S.renderSeq;

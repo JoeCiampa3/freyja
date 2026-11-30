@@ -114,6 +114,8 @@ def test_the_cache_follows_an_edit_to_a_record(tmp_path):
     root = tmp_path / "fx"
     tfixture.generate(root, 1)
     app = server.App(root, port=PORT, token="t")
+    assert app.thread.fresh_s == 0.5
+    app.thread.fresh_s = 0  # this test edits between requests; within 0.5 s of a check the cached build is reused
     rid = sorted(p.stem for p in (root / "thread" / "records").glob("seg.*.yaml"))[0]
     a = f"{rid}#/purpose"
     first = address(app, a)["value"]

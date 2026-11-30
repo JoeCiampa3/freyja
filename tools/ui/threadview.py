@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 from pathlib import Path
 
 from thread import addr, build
@@ -15,6 +16,7 @@ from thread import store as st
 
 INPUT_DIRS = (st.RECORDS_DIR, st.STAMPS_DIR, st.DECISIONS_DIR)
 INPUT_FILES = (st.SNAPSHOT_PATH, st.MODEL_PATH, build.POLARITY_PATH)
+FRESH_S = 0.5  # s: within this long of the last check the cached build is reused without walking the inputs again (as the repo index)
 VALUE_MAX = 256 * 1024  # bytes of canonical JSON: a larger value is answered by its hash and size only, never clipped
 
 
@@ -41,6 +43,8 @@ class ThreadCache:
         self.sig = None
         self.store = None
         self.build = None
+        self.fresh_s = FRESH_S
+        self._checked = 0.0
 
     def signature(self):
         files = []
@@ -53,6 +57,10 @@ class ThreadCache:
         return (self.index_version(), tuple(files), tuple(_tree_sig(self.root / d) for d in INPUT_DIRS))
 
     def get(self) -> build.Build:
+        now = time.monotonic()
+        if self.build is not None and now - self._checked < self.fresh_s:
+            return self.build
+        self._checked = now
         sig = self.signature()
         with self.lock:
             if sig != self.sig or self.build is None:
