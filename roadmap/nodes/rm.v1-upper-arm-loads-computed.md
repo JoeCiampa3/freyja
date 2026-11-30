@@ -9,6 +9,7 @@ estimate_days: 2.5
 tags: ["region:arm", "phase:spec", "stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Demand only, per the contract record: the cases decision 0008 accepts (static gravity sweep with payload, minimum-jerk swing with robot inertias from the snapshot) and the fall cases whose contact is the upper arm (lc.fall-hand-arm, lc.fall-hand-arm-backward, and lc.fall-shoulder-lateral through `contact_in`), each expressed as transmitted loads in the interface frames from rm.v1-upper-arm-geometry-extracted and flagged structural load or clearance constraint.
 
