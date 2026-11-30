@@ -28,6 +28,8 @@ The demand of adr-0025 D4(e) is at the hinge, with no factor. Speed rows are pro
 
 This brief answers one question per axis: does a real actuator from `catalog/actuators/` meet its axis's capability screen and fit its room, through a transmission that also fits?
 
+**Remote actuation is allowed on every axis** (Joe, 2026-11-29). An actuator may sit away from its joint and drive it through a belt, shaft or cable. adr-0025 D4 names one placement per axis. If an axis passes only through a remote option that D4 does not name (yaw anywhere but the proximal upper arm, for instance), that is a finding: changing D4 is Joe's ruling, not this brief's.
+
 Roll goes first. It carries the most torque and has to deliver it through a cable, so it is the axis most likely to fail.
 
 ## What this brief does not do
@@ -91,9 +93,15 @@ Each option states where the actuator sits, how it drives the axis, and what it 
 - **P1, coaxial at the joint, on the module.** The actuator's radius must stay within memo 70's R_w over its length. Expected to fail at catalog sizes; report the margin.
 - **P2, on the member near its sternal end.** It moves with the module, but little: at the pivot the fall rotation moves it by its distance from P times Δθ_res. It drives axis 1 through a belt or a second Bowden pair along the corridor. Fit it in the free field near P, outside the keep-out swept about P. For a belt, check the belt capsule along the corridor, and the pulley on axis 1 inside the disc budget.
 - **P3, thorax-fixed, by Bowden to a capstan on axis 1.** This is R1's arrangement applied to pitch, with the same chain to report as R1, and the corridor then carries four conduits.
+- **Corridor bookkeeping.** For every combination that passes on all three axes, report the corridor's total load (conduits, harness and tube wall) against memo 70's M4 radius, reservations on and off. With P3 and Y3 together, it carries six conduits.
 
 **Yaw.**
-- **Y1, coaxial with axis 3 in the proximal upper arm.** It sits in the upper arm's section from 45 to 75 mm below the SJC (`data/envelope/upper_arm_R_sections.csv`, `cheb_r_t5`, by address). The elbow drive also lives in the upper arm and is not selected (adr-0045 D1), so report the axial length yaw leaves free above the elbow's mechanism.
+- **Y1, coaxial with axis 3 in the proximal upper arm** (adr-0025 D4c). It sits in the upper arm's section from 45 to 75 mm below the SJC (`data/envelope/upper_arm_R_sections.csv`, `cheb_r_t5`, by address). The elbow drive also lives in the upper arm and is not selected (adr-0045 D1), so report the axial length yaw leaves free above the elbow's mechanism.
+- **Y2, lower in the upper arm.** The actuator sits further down the upper arm and drives axis 3 at the joint through a coaxial tube or a belt. Report the section it takes and the length it leaves the elbow drive.
+- **Y3, thorax-fixed, by Bowden to a capstan on axis 3.** The conduits cross axes 1 and 2, so report their total bend angle as the worst over the required set R, not at neutral. Over R, report the cable path-length change that couples yaw to q1 and q2, as a bound. The corridor then carries two more conduits.
+- **Report for each yaw option:**
+  - the actuator mass that leaves the arm, against Y1;
+  - a note that memo 72's demand counted the yaw actuator inside the upper arm's mass budget (its decision 5). Moving it out only lowers the demand, so nothing is recomputed.
 - **The radius dip.** Check the 19 to 21 mm dip at 85 to 95 mm below the SJC: is it skin, or a cut or region artefact? Use the ledger's own labels and the oracle, then say which.
 
 ## Stop and ask before
@@ -144,7 +152,7 @@ Authored before the work. Each gate is reported pass or fail with its numbers, a
 **Checkpoint.** Memo per `CLAUDE.md` rule 6. Lead with the decision summary, in plain language:
 1. **Roll.** Does a candidate pass through R1 with the reservations on? At what capstan radius, cable tension and actuator torque? How much corridor radius is left? What does conduit friction cost, continuously and at the peak?
 2. **Pitch.** Which option passes, with which candidate, and whether the roll conduits still pass the pitch stage.
-3. **Yaw.** Does a candidate pass in Y1, how much length does it leave the elbow, and what is the radius dip?
+3. **Yaw.** Which of Y1 to Y3 passes, and with which candidate; how much length Y1 or Y2 leaves the elbow; and what the radius dip is. If only Y2 or Y3 passes, adr-0025 D4(c) needs Joe's ruling, and the memo says so.
 4. **Per axis:** the best candidate's screen utilizations, beside the 1.25 factor, and its mass.
 5. **Shortfalls.** What fails, and by how much. Whether lowering the speed rows (adr-0025 D4e, Joe's downsizing clause) would make it pass, and at what row.
 

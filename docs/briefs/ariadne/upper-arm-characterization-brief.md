@@ -277,3 +277,34 @@ Gates for T7e and T7f:
 
 - Commit this amendment with the adr-0037, adr-0045 and adr-0025 amendment edits and the expanded `rm.v1-fall-case-arm-backward` node. `CLAUDE.md`'s Current Ariadne brief line points here.
 - Prompt Code with this brief's path, its `sha256sum` prefix and "Amendment 2, T7e and T7f".
+
+
+## Amendment 3 (2026-11-29): rulings on memo 73, then Group L
+
+This amendment adds T7g to T7i, which run before Group L's T8 in the same session, and amends G-L6. Everything above, Amendments 1 and 2 included, stands. Read memo 73 first. Tag: Delegate.
+
+### Rulings on memo 73
+
+- **Q1.** `rm.v1-fall-case-arm-backward` is signed off by Joe.
+- **Q2.** The backward flag's basis is accepted as Code read it (finding 3): adr-0025 D7(e) with adr-0045 D5(e)'s definition, through `IN_WORDS`.
+- **Q3.** The notes-only edit is allowed (T7h).
+- **Q4.** Address-level input hashes and the repointed backward energy are done first (T7g).
+- **Q5.** G-L6 reports the whole D7(a) γ family; the inward normal (γ = 0) governs.
+- **Q6.** Joe edits `CONVENTIONS.md` section 7 himself. Nothing here.
+
+### Tasks
+
+**T7g. Address-level input hashes (one commit; tests first; before T7h).** Four scripts:
+- `analysis/shoulder_room.py`, `analysis/shoulder_fall_arc.py`, `analysis/elbow_flexion_clearance.py` and `analysis/fall_room.py` change their inputs hash. It becomes the canonical JSON of each address they resolve, as the thread's address hash is, in place of whole-file bytes.
+- Where a script reads a whole document by design (a ledger, a cache, a mesh), it keeps hashing that file, and the memo lists which.
+- Gates:
+  - **G-H1.** For each script, a test edits an unread part of each input file it reads (a comment, a `notes` field, another entry), and the inputs hash does not move. Editing a read value moves it.
+  - **G-H2.** Each script's numeric output is byte-identical to the committed file, except the banner's inputs-hash lines. Each regenerated file is then committed.
+  - **G-H3.** `shoulder_fall_arc.py`'s backward family reads `thread/records/lc.fall-hand-arm-backward.yaml#/source/energy_j` (memo 73 finding 2). Its numbers do not move, since both cases are 430 J. A test shows that editing the backward energy moves only the backward family's results.
+  - **G-H4.** The full suite passes.
+
+**T7h. Notes edit (own commit, after T7g).** In lc.fall-hand-arm and lc.fall-shoulder-lateral, replace the "has no cap yet" sentence with one that names the cap: "Its cap is 20 kN, set by adr-0025 D7(b), with its stroke in D7(c)." No other field changes. After T7g, this edit must leave every `analysis/` output current. A test checks that, and the memo says so with the hashes.
+
+**T7i. G-L6 amended (Q5).** The shoulder-lateral row reports the wrench at the shoulder frame for every γ in adr-0025 D7(a)'s lateral family, read from `data/shoulder/inputs/fall_arc.yaml` by address and not typed. It marks γ = 0 as governing. Each wrench is the 30 kN force along that γ's direction through the contact point, and its moment about the SJC, labelled as in Amendment 2.
+
+Then Group L: T8 to T10 under Amendment 2 as amended here, and Checkpoint L. Checkpoint L's memo also reports T7g's gate table and T7h's hashes.
