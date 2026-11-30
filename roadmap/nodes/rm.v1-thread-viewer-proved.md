@@ -1,15 +1,21 @@
 ---
 schema: roadmap-node/2
 id: rm.v1-thread-viewer-proved
-title: "Thread viewer checked on the real store: a moved input traced to its stale work items and the files behind them from the page alone, and every record, edge and dossier link resolving"
+title: "App checked by Joe on the real repo: the questions he asks at the start of a session, and a moved input traced to its stale work and the files behind it, answered from the app alone without opening the repo"
 short: Viewer proved
 parent: rm.v1-thread-viewer
-blocked_by: [rm.v1-thread-viewer-graph, rm.v1-thread-viewer-record, rm.v1-thread-viewer-files, rm.v1-thread-viewer-impact, rm.v1-thread-viewer-stale, rm.v1-thread-viewer-linked]
+blocked_by: [rm.v1-thread-viewer-graph, rm.v1-thread-viewer-stale, rm.v1-thread-viewer-impact, rm.v1-thread-viewer-data, rm.v1-thread-viewer-body, rm.v1-thread-viewer-linked]
 estimate_days: 0.5
 tags: ["stage3"]
 done_when:
   type: manual
 ---
-Joe's acceptance, not Code's. On the real store, after the upper arm's characterization file is stamped, apply an in-memory what-if to a snapshot input and to a record, then answer from the viewer without opening the repo: which work items go stale, which values moved, which file holds each, and what it does to the segment's mass budget. Then walk the `reallocation` fixture (a part moved between segments) the same way, and open the 300-record fixture once to judge the graph at scale.
+Joe's acceptance, not Code's. From the app alone:
 
-The link check over every committed dossier is an automated gate in the API leaf; this leaf confirms it against the real store. If Joe cannot answer one of the questions from the page, that is a finding for a follow-up leaf, not a reason to sign off.
+- What changed since last week, and what is waiting on me?
+- Where does the upper arm's 30 kN fall force come from: which case, which decision clause, which energy?
+- Which decision clauses does the characterization file rest on, and which memos argued them?
+- A what-if on a snapshot input and on a record: which work items go stale, which values move, which file holds each, and what happens to the segment's mass budget?
+- Where is the CAD tube on the body, and what does it weigh against its segment's target?
+
+Then walk the reallocation fixture the same way, and open the 300-record fixture once to judge the graph at scale. A question the app cannot answer is a finding for a follow-up leaf, not a reason to sign off.

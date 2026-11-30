@@ -1,15 +1,13 @@
 ---
 schema: roadmap-node/2
 id: rm.v1-thread-viewer-impact
-title: "Impact preview and what-if in the viewer: choose an address or an edit and see the work items, generated outputs and status changes it would cause, with nothing written"
-short: Impact preview
+title: "Impact, what-if and lineage in the app: from any address the work and outputs that depend on it, from an edit what would change with nothing written, and from any file what it was built from and what consumes it"
+short: Impact, lineage
 parent: rm.v1-thread-viewer
-blocked_by: [rm.v1-thread-viewer-api, rm.v1-thread-viewer-files]
-estimate_days: 1.0
+blocked_by: [rm.v1-thread-viewer-files, rm.v1-thread-viewer-record]
+estimate_days: 1.5
 tags: ["stage3"]
 done_when:
   type: manual
 ---
-Delegate. The endpoint and the page over `fy thread impact`: from any address, the work items and generated outputs that depend on it; from an edit typed as `address=YAML value`, the in-memory what-if with the outputs that would change, the work status changes, and any errors and new warnings the edit would cause (`unsourced-consumption`, say). The edit goes through the library's own parser. The request is a POST with the token even though it writes nothing, because it costs two builds; one runs at a time, with a time limit.
-
-Gate (from the thread-sources brief's G5, restated in the viewer's brief): the root is byte-identical after the request, on a sourced load case with a stamped active consumer as well as on the real store.
+Delegate. Part B, T12 and T13 of the brief. Gates G-B6 (equal to `fy thread impact --json`, root byte-identical, the thread-sources G5 case included) and G-B7. Manual until Joe signs off Checkpoint B.
