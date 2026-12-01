@@ -9,8 +9,10 @@ to get more skips. Files git ignores (the envelope's voxel cache, the processed 
 """
 
 # tools/envelope reads the snapshot, the body meshes, its own results and examples, the ANSUR ratios, the model (frames.py, foreign.py, offsets.py through
-# sim/scripts) and the check library; its CLI tests go through tools/fy, and the registry reads the CAD components (tools/cad, cad/).
-ENVELOPE = ("tools/envelope", "tools/fy", "tools/cad", "cad", "data/envelope", "data/makehuman", "data/ansur2", "params", "sim/models", "sim/scripts", "checks")
+# sim/scripts) and the check library; the registry reads the CAD components (tools/cad, cad/). No test carrying this list goes through tools/fy: the one
+# envelope test that runs the fy CLI (test_envelope_leg.test_cli_ratios_...) reads the gitignored raw ANSUR CSV and carries no inputs marker. tools/fy
+# was removed on Joe's ruling (memo 77, finding 5), so a change to the CLI no longer reruns these tests; add it back if a marked test starts calling fy.
+ENVELOPE = ("tools/envelope", "tools/cad", "cad", "data/envelope", "data/makehuman", "data/ansur2", "params", "sim/models", "sim/scripts", "checks")
 
 # A simulation run: the runner and solvers, scenarios, controllers and the model under sim/, the snapshot, and the checks a run record quotes.
 SIM = ("sim", "params", "checks")
