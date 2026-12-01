@@ -3,22 +3,25 @@ Thread viewer brief 1, T6, gate G-A9: search. The cold index build takes at most
 of 50 queries below (ids, paths, words) is at most 150 ms; for every id in the list the first result is that id's own page. `memo 76` and
 `memo76` both find the memo. Groups come ids first; generated files rank below authored ones; the group and directory filters narrow.
 
-Times are measured warm (after the cold build), on whatever machine runs the test, and printed for the memo; the thresholds are the brief's.
-
-Run from the repo root:
-    python -m pytest tests/test_ui_search.py -s
+Times are measured warm (after the cold build), on whatever machine runs the test, and printed. In the suite the test asserts three times
+each gate (Amendment 1, AF2: a timing test failing under machine load says nothing about the app); the gate itself is measured standalone
+at each checkpoint, with no other test running, from the line this test prints:
+    python -m pytest tests/test_ui_search.py -s -p no:xdist -k query_times
 """
 import time
 
 import pytest
 from rmhelp import REPO
+from test_ui_harness import SUITE_FACTOR
 
 from ui import peek, search, server
 
 PORT = 8765
 HOST = {"Host": f"127.0.0.1:{PORT}"}
-COLD_MAX_S = 5.0  # the brief's G-A9
-P95_MAX_MS = 150.0  # the brief's G-A9
+COLD_GATE_S = 5.0  # the brief's G-A9
+P95_GATE_MS = 150.0  # the brief's G-A9
+COLD_MAX_S = SUITE_FACTOR * COLD_GATE_S  # 15 s in the suite
+P95_MAX_MS = SUITE_FACTOR * P95_GATE_MS  # 450 ms in the suite
 
 # The fixed list (committed with the test, as the brief asks). Ids first: the first result of each must be that id's own page.
 QUERY_IDS = ["rm.v1-thread-viewer", "rm.v1-thread-viewer-api", "rm.v1-upper-arm-char-file", "adr-0045", "adr-0008", "adr-0037", "seg.upper_arm",
@@ -41,6 +44,10 @@ def warm():
     return app, cold
 
 
+def test_the_suite_asserts_three_times_the_gates():
+    assert SUITE_FACTOR == 3 and (COLD_MAX_S, P95_MAX_MS) == (15.0, 450.0)
+
+
 def test_the_list_is_fifty_queries():
     assert len(QUERIES) == 50 and len(set(QUERIES)) == 50
 
@@ -55,7 +62,8 @@ def test_the_cold_build_and_the_query_times(warm):
         assert r.status == 200, q
     times.sort()
     p95 = times[int(round(0.95 * (len(times) - 1)))]
-    print(f"G-A9: cold build {cold:.2f} s (index included), p95 {p95:.1f} ms, max {times[-1]:.1f} ms, median {times[len(times) // 2]:.1f} ms over {len(times)} queries")
+    print(f"G-A9: cold build {cold:.2f} s (index included; gate {COLD_GATE_S:g} s), p95 {p95:.1f} ms (gate {P95_GATE_MS:g} ms), max {times[-1]:.1f} ms, "
+          f"median {times[len(times) // 2]:.1f} ms over {len(times)} queries; the suite asserts {SUITE_FACTOR} times each gate")
     assert cold <= COLD_MAX_S
     assert p95 <= P95_MAX_MS
 

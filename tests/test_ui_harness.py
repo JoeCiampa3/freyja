@@ -29,6 +29,9 @@ from test_roadmap_viewer import BROWSER, BROWSER_TIMEOUT_S
 STATIC = REPO / "tools" / "ui" / "static"
 MARKED = REPO / "tools" / "roadmap" / "viewer" / "marked.min.js"
 VIRTUAL_BUDGET_MS = 20000  # as the one-shot launcher's --virtual-time-budget
+# Amendment 1, AF2: a timing test in the suite asserts this many times its gate (search p95 450 ms, first paint 3 s, change poll 150 ms, and the
+# same for every later timing gate); the gate itself is measured standalone at each checkpoint and reported in the memo.
+SUITE_FACTOR = 3
 START_TIMEOUT_S = 60  # s: the browser writes its DevTools port within this
 
 
