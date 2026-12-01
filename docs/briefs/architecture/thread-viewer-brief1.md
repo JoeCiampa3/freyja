@@ -451,3 +451,59 @@ This is a large brief by design. Each part is one session if it goes well. If a 
 
 - Commit this brief with the roadmap edits that accompany it (`roadmap/nodes/rm.v1-thread-viewer*.md`). Committing approves the decisions and amendments above.
 - When Code should start, point the "Current architecture brief" line in `CLAUDE.md` at this file, and prompt Code with its path, its `sha256sum` prefix and "Part A".
+
+## Amendment 1 (2026-12-01, after memo 77)
+
+Joe's rulings on memo 77 and the follow-ups from it. Where this amendment and the text above differ, the amendment wins. Group AF runs first in the Part B session, before T8. Each AF task is its own commit, and its results open the Part B memo.
+
+**Rulings.**
+
+1. Part A's gate table is signed off. G-A11's test cost means wall time added to `--quick`, so it passed.
+2. One Markdown renderer: at T19, `tools/ui/static/logic.js`'s `renderMarkdown` becomes the renderer of both pages. T19 may change the roadmap viewer's script list and test harness for that, and nothing else of its tests beyond T19's link assertions.
+3. Decision titles come from the filename's slug (`0045-upper-arm-characterization-contract.md` gives "upper arm characterization contract"). An optional front-matter `title:` wins where a record has one. No decision record is edited for this. T14's "title (first heading)" is replaced by this rule.
+4. The test-run waiver's commit run is `fy test --ui` in place of `fy test --quick` (Joe's ruling in the Part A session). The roadmap and thread builds still run first, and `checks/test_thread_checks.py` still runs when a commit touches `tools/thread/`.
+5. The home page's look stays provisional until Joe has used the app. Do not restyle it unasked.
+6. Number memo findings consecutively.
+
+**AF1. One browser per test module.** The browser tests launch headless Edge once per module (or once per pytest-xdist worker), and each test reuses it with a fresh page or a reset document. Move Part A's browser tests to this first and report `fy test --ui` wall time before and after. Budgets for the cumulative wall time of `fy test --ui` on 6 logical CPUs: at most 70 s at Checkpoint B and at most 90 s at Checkpoint C. They are gates G-B9 and G-C12, and they replace G-A11's per-part test cost from Part B on.
+
+**AF2. Timing assertions in the suite.**
+
+- A timing test in the regular suite asserts a ceiling of three times its gate (search p95 450 ms, first paint 3 s, change poll 150 ms, and the same for every later timing gate).
+- The gate numbers themselves are measured standalone at each checkpoint, with no other test running, and reported in the memo as memo 77 did.
+- A test that fails under machine load says nothing about the app.
+
+**AF3. `fy state` names failing tests.**
+
+- When the suite fails, `fy state` prints the id of every failing and erroring test and writes them to `.fy-cache/last-failures.txt` (gitignored).
+- Do this in `tools/state` or `tools/fy`, never in `tools/testkit`: a testkit change re-runs every `inputs` test. If it cannot be done outside `tools/testkit`, stop and ask.
+- The commit loses the waiver (rule 1 applies) and says so.
+- Test: a deliberately failing test in a fixture run is named in the output and the file.
+
+**AF4. Kinds from CONVENTIONS.** CONVENTIONS section 2 now carries a "Kinds of tracked file" table (Joe, 2026-12-01). It adds the kinds `event` and `imported` and the order: banner, then the table, then the directory row, then unmarked.
+
+- Replace G-A4's rule with that order. Read the table from `CONVENTIONS.md` at request time, as T2 reads the layout table.
+- Show all four kinds and unmarked on the Files page, with each pattern row's "Made by" text in the file's side panel.
+- A banner on a file the table calls anything but generated is a problem shown on the page and listed in the memo.
+- Gate G-AF4:
+  - every pattern row matches at least one tracked file, or is reported;
+  - the counts per kind by top directory are reported;
+  - the remaining unmarked files are listed in full.
+
+  Joe expects 15 to remain: the 9 files of `sim/archive/`, `data/envelope/leg_R_trial.json`, `sculpt_attribution.json`, `v2_check.json` and `v2_prediction.json`, `sim/runs/MUJOCO_LOG.TXT` and `tools/run_viewer.py`. They are for him to classify or untrack, not for Code.
+
+**AF5. The `ENVELOPE` inputs split, only with proof.** For every test file whose `inputs` marker uses `ENVELOPE`, check two things:
+
+- statically, that it imports nothing under `tools/fy` and starts no subprocess that runs `fy`;
+- at runtime, under a run of that file alone, that no module from `tools/fy` is in `sys.modules` and no subprocess's argv names `fy`.
+
+Record the result per file in the commit message. If every file except `tests/test_envelope_leg.py` is clean, give that file its own list (`ENVELOPE` plus `tools/fy`) and drop `tools/fy` from the shared `ENVELOPE`. Then amend `tests/input_sets.py`'s header to: "Widen a list when a test starts reading something new. Narrow one only with a recorded proof, in the commit that narrows it, that the test does not read the path removed; never to get more skips without that proof." If any other file reads `fy`, change nothing and report it. The commit loses the waiver.
+
+**AF6. `CLAUDE.md` Commands.** Add these two lines to the Commands section, after the `fy test --quick` line, exactly as written. Joe approves them by committing this amendment.
+
+```
+- `python tools/fy test --ui` (the app's and the roadmap viewer's tests, about 50 s). Under the thread viewer brief's waiver it replaces `--quick` before each commit.
+- App: `python tools/fy ui [--port N] [--open QUERY]`: the local app over the repo (home, files, search, thread, library, body; the roadmap at `/roadmap/`). It writes nothing to the repo; `fy roadmap serve` starts the same server.
+```
+
+**T11 addition.** A file that is a work item's `output` shows, on its file page, the item's work status and a link to its stale trace. Its per-address freshness is read from the item's baseline stamp, which records a hash per address. This replaces memo 77 finding 3's whole-file comparison through the `inputs` banner as the primary view; that comparison stays as a secondary line.

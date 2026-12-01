@@ -59,6 +59,26 @@ Rules that outlive any tool in this repo. Tools get replaced; these do not. If c
 | `.github/workflows/` | GitHub Actions workflows; `roadmap.yml` validates the roadmap on push and opens an issue per node that became workable | authored |
 | `.githooks/` | tracked git hooks (`pre-commit` rebuilds the roadmap files and the thread's generated outputs and stages them); enabled per clone by `fy roadmap install-hooks` | authored |
 
+**Kinds of tracked file.** Every tracked file is one of four kinds. **Authored**: written by a person (Joe, or Claude in chat or under a brief) and edited by hand. **Generated**: rebuilt from its inputs by a tool and never edited (section 4). **Event**: written once by a tool, never regenerated and never edited, like a stamp or a run record (sections 1 and 6). **Imported**: taken in from outside the repo, its source recorded beside it. A file's kind is decided in this order: a section 4 banner makes it generated; otherwise the first row of the table below with a matching pattern; otherwise its directory's row in the layout table, when that row's kind is `authored` or `generated`; otherwise it is **unmarked**, which is a gap in this table to be closed, not a fifth kind. A banner on a file this table calls anything but generated is an error to report. Patterns are repo-relative globs, matched in table order: `*` matches within one path segment, and `**/` matches zero or more directories. `tools/ui` reads this table; nothing else keeps a copy of it.
+
+| Patterns | Kind | Made by |
+|---|---|---|
+| `**/README.md` | authored | |
+| `CLAUDE.md`, `CONVENTIONS.md`, `pytest.ini`, `requirements.txt`, `.gitattributes`, `**/.gitignore` | authored | |
+| `roadmap/nodes/*.md`, `roadmap/tags.yaml` | authored | Joe and chat; Code only under a brief (section 9) |
+| `thread/records/*.yaml` | authored | Code creates them only as `proposed` (section 9) |
+| `thread/stamps/*/*.json` | event | `fy thread stamp`, `fy cad stamp` |
+| `sim/runs/*/summary.json` | event | `fy run` |
+| `params/snapshot.csv`, `params/snapshot.meta.json` | generated | `fy build` (`pre_processor`); no banner, by section 5 |
+| `sim/models/freyja_template.xml`, `sim/scripts/**`, `sim/controllers/**`, `sim/scenarios/**`, `sim/local_config.example.json` | authored | |
+| `cad/bindings/*.yaml`, `cad/fusion_addin/**` | authored | |
+| `cad/exports/*.stl` | generated | `fy cad pull`; binary, so no banner |
+| `data/characterization/inputs/*.yaml`, `data/shoulder/inputs/*.yaml`, `data/falls/sources.md` | authored | |
+| `data/envelope/*_coronal.png`, `data/envelope/*_sagittal.png` | generated | `fy envelope build` (the silhouette plots); binary, so no banner |
+| `data/envelope/examples/**`, `data/envelope/components/*.yaml`, `data/envelope/body_density.json`, `data/envelope/reservations.yaml`, `data/envelope/reference_densities.json`, `data/envelope/dumas2015_table1_female.json` | authored | as the `data/envelope/` row says |
+| `data/camargo2021/**` | imported | Camargo et al. 2021, CC BY 4.0; attribution in the directory |
+| `log/chat.md` | imported | a pasted model review (the `log/` row) |
+
 ## 3. Identifiers
 
 IDs are the join key across every artifact. Segments are lowercase letters, digits, underscore and hyphen, separated by dots. IDs are permanent: never reused, never deleted. A retired ID is marked superseded.
