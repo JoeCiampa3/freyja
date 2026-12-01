@@ -9,6 +9,11 @@ last full run saw (tools/testkit: the tree key, which leaves out docs/STATE.md a
 is reported from that run. --rerun runs the suite regardless, including the tests that would be skipped on unchanged inputs. Any other
 argument is an error and nothing runs. The tracked-file count and the dirty hash leave out docs/STATE.md itself, otherwise the file would
 describe itself. The base commit is HEAD at generation; the commit that adds the file is its child, so the file names its parent.
+
+When tests fail, `fy state` prints the id of every failing and erroring test after the STATE line. A suite run it makes writes them to
+.fy-cache/last-failures.txt (gitignored), or removes that file when nothing failed; a reused result reports the file its run left
+(thread viewer brief 1, Amendment 1, AF3). The ids come from pytest's short summary here, not from tools/testkit, whose every change
+reruns the `inputs` tests.
 """
 from __future__ import annotations
 
@@ -82,9 +87,33 @@ def tree_state(root) -> tuple:
 
 
 def _run_pytest(root, extra=()) -> str:
-    """The whole suite the way `fy test` runs it; returns pytest's standard output."""
+    """The whole suite the way `fy test` runs it; returns pytest's standard output. -rfE: the short summary names every failure and error."""
     parallel = testkit.parallel_args() if testkit.xdist_available() else ()
-    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *parallel, *extra], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout
+    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *parallel, *extra], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout
+
+
+FAILURES_FILE = "last-failures.txt"  # under testkit.CACHE_DIR (gitignored): the failing and erroring test ids of the last suite run fy state made
+_SUMMARY_LINE = re.compile(r"^(?:FAILED|ERROR) (.+?)(?: - .*)?$", re.M)
+
+
+def failing_ids(stdout: str) -> list:
+    """The ids pytest's short test summary names as FAILED or ERROR, sorted, each once (a collection error names its file)."""
+    return sorted(set(_SUMMARY_LINE.findall(stdout)))
+
+
+def _record_failures(root, ids):
+    """Written after every suite run fy state makes: the ids when there are any, else no file, so that an old list never outlives its run."""
+    p = Path(root) / testkit.CACHE_DIR / FAILURES_FILE
+    if ids:
+        p.parent.mkdir(exist_ok=True)
+        p.write_text("".join(i + "\n" for i in ids), encoding="utf-8", newline="\n")
+    else:
+        p.unlink(missing_ok=True)
+
+
+def last_failures(root) -> list:
+    p = Path(root) / testkit.CACHE_DIR / FAILURES_FILE
+    return p.read_text(encoding="utf-8").splitlines() if p.exists() else []
 
 
 def suite_results(root, rerun=False) -> dict:
@@ -95,6 +124,7 @@ def suite_results(root, rerun=False) -> dict:
         return {**rec["tests"], "reused": rec["tree_key"][:12]}
     (Path(root) / testkit.CACHE_DIR / testkit.LAST_FULL_FILE).unlink(missing_ok=True)  # so that only this run's record can be read below
     stdout = _run_pytest(root, ("--rerun-cached",) if rerun else ())
+    _record_failures(root, failing_ids(stdout))
     rec = testkit.last_full(root)  # written by the run itself (testkit/plugin.py); absent when the run was interrupted or changed the tree
     if rec:
         return dict(rec["tests"])
@@ -262,14 +292,27 @@ def main(argv=None) -> int:
     how.add_argument("--rerun", action="store_true", help="run the whole suite even when the tree is unchanged since the last full run, "
                                                            "including the tests skipped on unchanged inputs")
     ns = ap.parse_args(sys.argv[1:] if argv is None else argv)  # --help or an unknown argument exits here, before anything runs
+    seen = {}
+
+    def runner(root):
+        seen.update(default_runner(root, rerun=True) if ns.rerun else default_runner(root))
+        return seen
+
     try:
-        text = generate(REPO, run=not ns.no_run, runner=(lambda root: default_runner(root, rerun=True)) if ns.rerun else None)
+        text = generate(REPO, run=not ns.no_run, runner=runner)
     except BriefLinesError as e:
         print(f"fy state: {e}", file=sys.stderr)
         return 1
     with open(REPO / STATE_FILE, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print(text.splitlines()[2])
+    tests = seen.get("tests") or {}
+    if tests.get("failed"):
+        ids = last_failures(REPO)
+        where = f"{testkit.CACHE_DIR}/{FAILURES_FILE}"
+        print(f"{len(ids)} failing tests (also in {where}):" if ids else f"{tests['failed']} failing tests, ids not recorded ({where} is absent): rerun with --rerun")
+        for i in ids:
+            print(f"  {i}")
     return 0
 
 

@@ -298,6 +298,72 @@ def test_every_xfail_is_listed_with_its_test_id_and_reason(repo):
     assert text.index("## Waivers") < text.index("## Known failing (xfail)") < text.index("## Latest run per scenario")
 
 
+FAILING = """import pytest
+
+
+def test_ok():
+    pass
+
+
+def test_bad():
+    assert 1 == 2
+
+
+@pytest.fixture
+def broken():
+    raise RuntimeError("the fixture breaks")
+
+
+def test_err(broken):
+    pass
+
+
+@pytest.mark.parametrize("v", ["a b"])
+def test_param_bad(v):
+    assert False
+"""
+
+
+def test_fy_state_names_every_failing_and_erroring_test_in_its_output_and_a_file(repo, monkeypatch, capsys):
+    """Thread viewer brief 1, Amendment 1, AF3: a real pytest run of a fixture suite with a failure, an error and a parametrized failure."""
+    (repo / "tests").mkdir()
+    (repo / "tests" / "test_f.py").write_text(FAILING)
+    (repo / "pytest.ini").write_text("[pytest]\ntestpaths = tests\n")
+    monkeypatch.setattr(state.testkit, "xdist_available", lambda: False)
+    monkeypatch.setattr(state, "REPO", repo)
+    monkeypatch.setattr(state, "default_runner", lambda root, rerun=False: {"tests": state.suite_results(root, rerun), "checks": []})
+    assert state.main([]) == 0
+    out = capsys.readouterr().out
+    want = ["tests/test_f.py::test_bad", "tests/test_f.py::test_err", "tests/test_f.py::test_param_bad[a b]"]
+    assert "| tests 1/4 |" in out.splitlines()[0]
+    assert "3 failing tests (also in .fy-cache/last-failures.txt):" in out and all(f"\n  {w}\n" in out + "\n" for w in want), out
+    assert (repo / ".fy-cache" / "last-failures.txt").read_text(encoding="utf-8").splitlines() == want
+
+
+def test_a_clean_run_removes_the_last_failures_file(repo, monkeypatch, capsys):
+    (repo / ".fy-cache").mkdir()
+    (repo / ".fy-cache" / "last-failures.txt").write_text("tests/test_old.py::test_x\n")
+    (repo / "tests").mkdir()
+    (repo / "tests" / "test_f.py").write_text("def test_ok():\n    pass\n")
+    (repo / "pytest.ini").write_text("[pytest]\ntestpaths = tests\n")
+    monkeypatch.setattr(state.testkit, "xdist_available", lambda: False)
+    monkeypatch.setattr(state, "REPO", repo)
+    monkeypatch.setattr(state, "default_runner", lambda root, rerun=False: {"tests": state.suite_results(root, rerun), "checks": []})
+    assert state.main([]) == 0
+    assert "failing" not in capsys.readouterr().out and not (repo / ".fy-cache" / "last-failures.txt").exists()
+
+
+@pytest.mark.parametrize("stdout,ids", [
+    ("FAILED tests/a.py::test_x - assert 1 == 2\nERROR tests/b.py::test_y - RuntimeError: x\n1 failed, 1 error in 0.1s\n", ["tests/a.py::test_x", "tests/b.py::test_y"]),
+    ("FAILED tests/a.py::test_p[a b] - assert False\n", ["tests/a.py::test_p[a b]"]),
+    ("ERROR tests/c.py\n", ["tests/c.py"]),  # a collection error names the file
+    ("FAILED tests/a.py::test_x\nFAILED tests/a.py::test_x\n", ["tests/a.py::test_x"]),
+    ("3 passed in 0.1s\n", []),
+])
+def test_failing_ids_are_read_from_pytests_short_summary(stdout, ids):
+    assert state.failing_ids(stdout) == ids
+
+
 def test_the_xfail_section_says_none_when_there_are_none(repo):
     assert "## Known failing (xfail)\n\nnone\n" in state.generate(repo, run=False)
 
