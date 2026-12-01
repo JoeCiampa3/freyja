@@ -196,6 +196,45 @@ def status_doc(cache: ThreadCache) -> dict:
             "problems": _issues(b), "behind": cache.behind()}
 
 
+TAGS_PATH = "roadmap/tags.yaml"
+SCENE_KEYS = ("of", "output", "sides", "path", "housed_in")  # read as the record (or its derived document) gives them; `path` keeps its order
+
+
+def scene_doc(cache: ThreadCache) -> dict:
+    """What the graph page lays out and lights by beyond graph.json and the status document (Amendment 2): per record its purpose, the
+    SCENE_KEYS it has, energy_j for an energy-defined load case (its `source` gives one), and the sources of its consumed addresses with a
+    count each; whether params/snapshot.meta.json exists (the thread view's first station); and roadmap/tags.yaml's region colours."""
+    import yaml
+    b = cache.get()
+    recs = {}
+    for i in sorted(b.store.records):
+        d = b.docs.get(i) or b.store.records[i]
+        r = {"purpose": d.get("purpose")}
+        for k in SCENE_KEYS:
+            if d.get(k) is not None:
+                r[k] = d[k]
+        src = d.get("source")
+        if isinstance(src, dict) and isinstance(src.get("energy_j"), (int, float)) and not isinstance(src.get("energy_j"), bool):
+            r["energy_j"] = src["energy_j"]
+        counts = {}
+        for a in d.get("consumes") or []:
+            try:
+                s, _ = addr.parse(a)
+            except ValueError:
+                s = None
+            if s is not None:
+                counts[s] = counts.get(s, 0) + 1
+        if counts:
+            r["sources"] = dict(sorted(counts.items()))
+        recs[i] = r
+    regions = {}
+    tags = cache.root / TAGS_PATH
+    if tags.is_file():
+        doc = yaml.safe_load(tags.read_text(encoding="utf-8")) or {}
+        regions = dict(sorted(((doc.get("namespaces") or {}).get("region") or {}).items()))
+    return {"records": recs, "sheet": (cache.root / "params" / "snapshot.meta.json").is_file(), "regions": regions, "behind": cache.behind()}
+
+
 def why_doc(cache: ThreadCache, id: str):
     """(HTTP status, document). 200: {"why": what `fy thread why --json` prints, "behind"}; 404 no such record; 400 not a work item; 409 the
     thread has errors (the command prints them and exits 1)."""

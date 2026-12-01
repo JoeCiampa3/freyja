@@ -131,16 +131,21 @@ class Browser:
                     raise RuntimeError(f"{method}: {r['error']}")
                 return r.get("result", {})
 
-    def out(self, url):
-        """The JSON a test page writes into <pre id="out">, read in a fresh browser context that is disposed afterwards."""
+    def out(self, url, virtual=True, size=None):
+        """The JSON a test page writes into <pre id="out">, read in a fresh browser context that is disposed afterwards. virtual=False runs
+        the page in real time, for a timing test: under virtual time, performance.now() does not advance while a script runs. size: the
+        viewport (width, height) in CSS pixels, for a gate stated at a window size."""
         ctx = self.call("Target.createBrowserContext")["browserContextId"]
         try:
             target = self.call("Target.createTarget", {"url": "about:blank", "browserContextId": ctx})["targetId"]
             s = self.call("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
+            if size:
+                self.call("Emulation.setDeviceMetricsOverride", {"width": size[0], "height": size[1], "deviceScaleFactor": 1, "mobile": False}, s)
             self.call("Page.navigate", {"url": url}, s)
             # after the navigation, not before: set on the blank page, the policy stalls the new document's load (the file URL takes another
             # renderer); set here, it also fast-forwards the timers the page has already started
-            self.call("Emulation.setVirtualTimePolicy", {"policy": "pauseIfNetworkFetchesPending", "budget": VIRTUAL_BUDGET_MS}, s)
+            if virtual:
+                self.call("Emulation.setVirtualTimePolicy", {"policy": "pauseIfNetworkFetchesPending", "budget": VIRTUAL_BUDGET_MS}, s)
             probe = '(() => { const o = document.getElementById("out"); return o ? o.textContent : null; })()'
             deadline = time.monotonic() + BROWSER_TIMEOUT_S
             text = None
@@ -189,8 +194,8 @@ def browser() -> Browser:
     return _BROWSER
 
 
-def page_out(url):
-    return browser().out(url)
+def page_out(url, virtual=True, size=None):
+    return browser().out(url, virtual=virtual, size=size)
 
 PAGE = r"""<!doctype html><meta charset="utf-8"><title>ui logic</title>
 <script>window.FREYJA_TEST = true; window.DATA = __DATA__;
@@ -260,7 +265,7 @@ __SCRIPT__
 """
 
 
-def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None, pre=""):
+def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None, pre="", virtual=True, size=None):
     """Run the app's real page (index.html and its scripts as the App serves them) with every response it asks for captured beforehand from
     App.handle(targets: "GET /api/..." or "/api/..."). Returns the output of the script (which runs after boot)."""
     host = host or {"Host": "127.0.0.1:8765"}
@@ -273,6 +278,12 @@ def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=Non
         name = src.rsplit("/", 1)[-1]
         (site / name).write_bytes(r.body)
         page = page.replace(f'src="{src}"', f'src="{name}"')
+    for href in re.findall(r'<link[^>]*\bhref="([^"]+)"', page):  # a stylesheet the app serves; its fonts stay unresolved, so text falls back
+        r = app.handle("GET", href, host)
+        assert r.status == 200, href
+        name = href.rsplit("/", 1)[-1]
+        (site / name).write_bytes(r.body)
+        page = page.replace(f'href="{href}"', f'href="{name}"')
     resp = {}
     for t in targets:
         method, url = t.split(" ", 1) if " " in t else ("GET", t)
@@ -283,7 +294,7 @@ def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=Non
         "<script>window.DATA = " + json.dumps(data or {}).replace("</", "<\\/") + ";" + pre + "</script>" + page[first:]
     page = page.replace("</body>", APP_TEST.replace("__SCRIPT__", script) + "</body>")
     (site / "index.html").write_text(page, encoding="utf-8")
-    return page_out((site / "index.html").resolve().as_uri() + start)
+    return page_out((site / "index.html").resolve().as_uri() + start, virtual=virtual, size=size)
 
 
 def utf16(text, i):

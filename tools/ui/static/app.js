@@ -300,10 +300,600 @@
     return (main) => add(main, section("sec-later", pageHead(title, part), h("p", null, what),
       links && links.length ? h("ul", null, links.map(([label, path]) => h("li", null, h("a", { href: L.routeFormat({ name: "files", path }) }, label)))) : null));
   }
-  VIEWS.thread = later("Thread", "Part B of the brief", "The graph, the record pages, the stale trace and impact arrive with Part B. The generated thread is readable now:",
+  const partB = later("Thread", "Part B of the brief", "This page arrives later in Part B. The generated thread is readable now:",
     [["thread/STATUS.md", "thread/STATUS.md"], ["the dossiers", "thread/dossiers"], ["the records", "thread/records"]]);
   VIEWS.record = (main, r) => { location.replace(L.routeFormat({ name: "files", path: "thread/dossiers/" + r.id + ".md" })); };
-  VIEWS.why = VIEWS.thread; VIEWS.impact = VIEWS.thread; VIEWS.lineage = VIEWS.thread;
+  VIEWS.why = partB; VIEWS.impact = partB; VIEWS.lineage = partB;
+
+  /* ---------------------------------------------------------------- the thread graph (T9a, the brief's Amendment 2)
+   * One page, two views of the same records: the orrery (the body tree as spiral arms) and Ariadne's thread (the pipeline as one spiral
+   * through nine stations), toggled with v and morphing between them. FreyjaLogic lays both out and computes every record's light;
+   * window.FreyjaScene (graph-render.js) draws a frame when it is loaded, and the page works through its list without it. The view, the
+   * focus and the open edge live in the URL. */
+  const KIND_WORD = { segment: "segment", joint: "joint", part: "part", interface: "interface", load_case: "load case", harness_run: "harness run", work_item: "work item" };
+  const KIND_PLURAL = { segment: "Segments", joint: "Joints", part: "Parts", interface: "Interfaces", load_case: "Load cases", harness_run: "Harness runs", work_item: "Work items" };
+  const KIND_LIST = ["segment", "joint", "load_case", "part", "interface", "harness_run", "work_item"];
+  const FOCUS_CAP = 25, MORPH_MS = 1200, TWEEN_MS = 500, BAR_H = 56;
+  const WHATIF_KEY = "freyja.whatif"; // sessionStorage: the what-if the impact page (T12) shows on the graph
+  const human = (id) => String(id).replace(/^part\.[^.]+\./, "").replace(/^(seg|jnt|lc|part|work|if|hn|req)\./, "").replace(/^fall-/, "").replace(/[_.-]+/g, " "); // a part drops its region
+  const ease = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, f) => a + (b - a) * f;
+  function readWhatif() {
+    try { const v = JSON.parse(sessionStorage.getItem(WHATIF_KEY) || "null"); return v && typeof v === "object" && v.status_changes ? v : null; } catch (e) { return null; }
+  }
+  function segDist(px, py, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L2)); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); }
+
+  VIEWS.thread = async (main, r, live) => {
+    const t0 = performance.now();
+    const [gr, st, sc] = await Promise.all([api("/api/thread/graph"), api("/api/thread/status"), api("/api/thread/scene")]);
+    if (!live()) return;
+    if (!gr.ok || !gr.body || !gr.body.graph) {
+      add(main, section("sec-thread-empty", pageHead("Thread"), banner("The thread graph did not load: " + ((gr.body && gr.body.error) || gr.status))));
+      return;
+    }
+    const graph = gr.body.graph, status = st.ok ? st.body : null, scene = sc.ok ? sc.body : null;
+    const types = Object.fromEntries((graph.edge_types || []).map((t) => [t.name, t]));
+    const q = new URLSearchParams(location.search);
+    const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    const G = { view: r.view === "thread" ? "thread" : "orrery", focus: null, edge: r.edge || null, derived: q.get("derived") === "1", whatif: r.whatif ? readWhatif() : null,
+      open: null, hover: null, hoverRel: null, s: 0, morph: null, tween: null, userCam: null, raf: 0, frames: 0, times: [], work: [], last: 0, dirty: true,
+      reduce: !!(mq && mq.matches), listOpen: pref("threadList") === "1", W: 0, H: 0, F: null, labelCache: {} };
+    G.s = G.view === "thread" ? 1 : 0;
+    const m = L.threadModel(graph, status, scene, { derived: G.derived });
+    G.focus = m.nodes[r.focus] ? r.focus : null;
+    const ids = Object.keys(m.nodes).sort();
+    const regions = L.regionColours(scene && scene.regions);
+    let lit, ts;
+    const relight = () => { lit = L.lights(m, G.whatif); ts = L.threadState(m, lit, G.whatif); };
+    relight();
+
+    /* -- the page */
+    const sky = h("canvas", { class: "gsky", "aria-hidden": "true" });
+    const cv = h("canvas", { class: "gscene", tabindex: "0", role: "img",
+      "aria-label": "The thread drawn as an orrery of the body's segments or as Ariadne's thread through the pipeline's stations, each record's health shown as light. v switches the view, arrows move along relations, Enter opens, f fits, Esc clears; the Records list beside it holds every record." });
+    const tip = h("div", { class: "gtip", role: "tooltip", hidden: true });
+    const panel = h("section", { class: "gpanel", "aria-label": "Details", hidden: true });
+    const sub = h("span", { class: "gsub" });
+    const bO = h("button", { type: "button", onclick: () => setView("orrery") }, "Orrery");
+    const bT = h("button", { type: "button", onclick: () => setView("thread") }, "Thread", h("kbd", null, "V"));
+    const derivedBox = h("input", { type: "checkbox", id: "gderived", onchange: (ev) => setDerived(ev.target.checked) });
+    derivedBox.checked = G.derived;
+    const bList = h("button", { type: "button", class: "gbtn", "aria-controls": "glist", onclick: () => setList(!G.listOpen) }, "Records");
+    const bar = h("div", { class: "gbar" },
+      h("div", { class: "gbrand" }, h("span", { class: "gmark" }, "Thread"), sub),
+      h("div", { class: "gctl" }, h("div", { class: "gseg", role: "group", "aria-label": "View" }, bO, bT),
+        h("label", { class: "gchk", for: "gderived" }, derivedBox, " derived relations"),
+        h("button", { type: "button", class: "gbtn", title: "Fit (f)", onclick: () => fit() }, "Fit", h("kbd", null, "F")), bList));
+    const banners_ = h("div", { class: "gbanners" });
+    const legend = h("aside", { class: "glegend", "aria-label": "Legend" },
+      h("b", null, "Light"),
+      ...[["blue", "current"], ["amber", "stale, an input moved"], ["red", "broken"], ["violet", "proposed or unstamped"]].map(([l, w]) => h("span", null, h("i", { class: "dot l-" + l }), w)),
+      h("span", null, h("i", { class: "dot l-none" }), "no work touches it"),
+      h("b", null, "Form"),
+      h("span", null, "medallion: segment"), h("span", null, "ring: joint"), h("span", null, "star: load case"), h("span", null, "gem: part"),
+      h("span", null, "diamond: work item"), h("span", null, "armillary: station"),
+      h("span", { class: "gw" }, "work: ✓ current  ! stale  ≈ drifted  ? unknown  ∅ unstamped"),
+      h("button", { type: "button", class: "lnk gtypes", onclick: () => { G.edge = "types"; syncUrl(); renderPanel(); } }, "What each relation means"));
+    const note = h("p", { class: "gnote" });
+    legend.append(note);
+    const stage = h("div", { class: "gstage" }, sky, cv, bar, banners_, legend, tip, panel);
+    const list = h("nav", { class: "glist", id: "glist", "aria-label": "Records", tabindex: "-1" });
+    const page = h("div", { class: "sec-thread" + (G.listOpen ? " list-open" : "") }, stage, list);
+    add(main, page);
+    const scn = window.FreyjaScene ? window.FreyjaScene.create(sky, cv) : null;
+    if (!scn) sky.classList.add("nogl");
+    else scn.fontsReady.then(() => { G.labelCache = {}; kick(); }); // labels are measured again in the vendored fonts once they load
+
+    function setBanners_() {
+      banners_.replaceChildren();
+      if (gr.body.behind) add(banners_, h("div", { class: "gbanner" }, gr.body.behind.message.split("`")[0], cmd("python tools/fy thread build")));
+      if (G.whatif) {
+        add(banners_, h("div", { class: "gbanner whatif", role: "status" }, h("b", null, "what-if, nothing written"),
+          " " + (G.whatif.edits || []).join(", ") + " · " + Object.keys(G.whatif.status_changes || {}).length + " work status change" + (Object.keys(G.whatif.status_changes || {}).length === 1 ? "" : "s"),
+          h("button", { type: "button", class: "gbtn", onclick: dismissWhatif }, "Dismiss")));
+      }
+    }
+    function dismissWhatif() { G.whatif = null; relight(); setBanners_(); syncUrl(); buildList(); renderPanel(); kick(); }
+    function setNote() {
+      const authored = L.graphEdges(graph, {}).length;
+      note.textContent = ids.length + " records · " + authored + " authored relations" + (G.derived ? ", " + graph.edges.length + " with the derived" : "") +
+        ". Hover a record; click to focus its relations; double-click to open it.";
+    }
+
+    /* -- layouts and the camera */
+    let orr = null, thr = null, thrFrom = null;
+    const anchor = {}; // where an interface or a harness run sits in the orrery, which draws it as a line: the middle of its ends
+    function relayout() {
+      G.W = stage.clientWidth || 1200; G.H = stage.clientHeight || 700;
+      orr = L.orreryFit(m, G.W, G.H - BAR_H);
+      thr = L.threadLayout(m, G.open);
+      thr.camera = L.fitCamera(L.threadBounds(thr), G.W, G.H - BAR_H);
+      for (const id of ids) {
+        const ends = orr.links[id] || orr.paths[id];
+        if (!ends || !ends.length) continue;
+        const a = orr.pos[ends[Math.floor((ends.length - 1) / 2)]], b = orr.pos[ends[Math.ceil((ends.length - 1) / 2)]] || a;
+        anchor[id] = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: 0 };
+      }
+      if (scn) scn.resize(G.W, G.H);
+      G.labelCache = {};
+    }
+    const fitCam = (v) => (v === "thread" ? thr.camera : orr.camera);
+    const morphU = (now) => (G.morph ? Math.max(0, Math.min(1, (now - G.morph.t0) / MORPH_MS)) : 1);
+    function sNow(now) {
+      if (!G.morph) return G.s;
+      const u = morphU(now);
+      return G.reduce ? (u < 0.5 ? G.morph.from : G.morph.to) : lerp(G.morph.from, G.morph.to, ease(u));
+    }
+    const alphaNow = (now) => (G.morph && G.reduce ? Math.abs(1 - 2 * morphU(now)) : 1);
+    function camNow(now) {
+      if (G.morph) {
+        const u = morphU(now), e = G.reduce ? (u < 0.5 ? 0 : 1) : ease(u), a = G.morph.camFrom, b = fitCam(G.view);
+        return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: a.z * Math.pow(b.z / a.z, e) };
+      }
+      return G.userCam || fitCam(G.view);
+    }
+    function toS(cam) { const cx = G.W / 2, cy = BAR_H + (G.H - BAR_H) / 2; return (x, y) => [(x - cam.x) * cam.z + cx, (y - cam.y) * cam.z + cy]; }
+    function fromS(cam, sx, sy) { const cx = G.W / 2, cy = BAR_H + (G.H - BAR_H) / 2; return [(sx - cx) / cam.z + cam.x, (sy - cy) / cam.z + cam.y]; }
+    const orrAt = (id) => orr.pos[id] || anchor[id] || { x: 0, y: 0, r: 0 };
+    function thrAt(id, now) {
+      const b = thr.pos[id];
+      if (!G.tween || !thrFrom || !thrFrom.pos[id]) return b;
+      const a = thrFrom.pos[id], e = ease(Math.min(1, (now - G.tween.t0) / TWEEN_MS));
+      return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), r: lerp(a.r, b.r, e), stacked: e < 0.5 ? a.stacked : b.stacked };
+    }
+
+    /* -- one frame's state, in screen pixels; FreyjaScene draws it, and picking reads it */
+    function buildFrame(now) {
+      const cam = camNow(now), s = sNow(now), T = toS(cam), k = Math.max(0.55, Math.min(1.6, cam.z));
+      const keep = G.focus ? new Set(L.neighbourhood({ edges: m.shown }, G.focus, FOCUS_CAP).nodes) : null;
+      const P = {}, nodes = [];
+      for (const id of ids) {
+        const n = m.nodes[id], a = orrAt(id), b = thrAt(id, now), [x, y] = T(lerp(a.x, b.x, s), lerp(a.y, b.y, s));
+        const line = n.kind === "interface" || n.kind === "harness_run";
+        const vis = (line ? s : 1) * (b.stacked ? 1 - s : 1);
+        const reg = L.REGION_OF[id] && regions[L.REGION_OF[id]] ? regions[L.REGION_OF[id]].colour : "#8b8a94";
+        const d = { id, kind: n.kind, status: n.status, x, y, r: lerp(line ? 0 : a.r, b.r, s) * cam.z, light: lit[id].light, glyph: lit[id].glyph, region: reg, vis, stacked: !!b.stacked && s > 0.5 };
+        P[id] = d; nodes.push(d);
+      }
+      const ghostOf = (id) => (orr.ghost[id] ? T(orr.ghost[id].x, orr.ghost[id].y) : null);
+      const pts = (arm, ghost) => arm.map((id) => (ghost && ghostOf(id)) || [P[id].x, P[id].y]);
+      const centre = T(0, 0);
+      const segR = Math.max(1, ...Object.values(orr.pos).map((p) => Math.hypot(p.x, p.y))) * cam.z;
+      const orrF = {
+        centre, astro: [segR * 0.42, segR * 0.72],
+        belt: (() => { const [bx, by] = T(orr.belt.cx, orr.belt.cy); return { cx: bx, cy: by, a: orr.belt.a * cam.z, b: orr.belt.b * cam.z }; })(),
+        arms: orr.arms.map((a) => pts(a, false)),
+        ghostArms: orr.arms.filter((a) => a.slice(1).every((id) => orr.ghost[id])).map((a) => pts(a, true)),
+        ghost: Object.entries(orr.ghost).map(([id, g]) => { const [x, y] = T(g.x, g.y); return { id, x, y, r: g.r * cam.z }; }),
+        moonRings: Object.entries(orr.rings).flatMap(([id, rs]) => rs.map((rr) => ({ id, x: P[id].x, y: P[id].y, r: rr * cam.z }))),
+        links: Object.entries(orr.links).filter(([, e]) => e.length === 2).map(([id, e]) => ({ id, a: [P[e[0]].x, P[e[0]].y], b: [P[e[1]].x, P[e[1]].y] })),
+        paths: Object.entries(orr.paths).filter(([, e]) => e.length >= 2).map(([id, e]) => ({ id, pts: e.map((x) => [P[x].x, P[x].y]) })),
+        meteors: Object.entries(orr.trails).map(([id, t], i) => ({ id, tail: T(t.x, t.y), energy: m.recs[id].energy_j || 0, phase: (i * 0.37) % 1 })),
+      };
+      const TT = T;
+      const spiralPts = (t0, t1) => { const out = []; for (let t = t0; t <= t1 + 1e-6; t += 0.035) { const p = L.spiralAt(Math.min(t, t1)); out.push(TT(p.x, p.y)); } return out; };
+      const thrF = {
+        stations: thr.stations.map((S_, i) => { const [x, y] = TT(S_.x, S_.y), st_ = ts.stations[i]; return { i, name: S_.name, x, y, r: S_.r * cam.z, light: st_.light, nonEmpty: st_.nonEmpty,
+          collapsed: S_.collapsed, count: S_.count, stack: S_.stack && G.open !== i ? TT(S_.stack.x, S_.stack.y) : null }; }),
+        stretches: ts.stretches,
+        spiral: (i0, i1) => spiralPts(L.stationT(i0), L.stationT(i1)),
+        lead: spiralPts(0.15, L.stationT(0)),
+        spokes: ids.filter((id) => thr.station[id] !== undefined && !thr.pos[id].stacked).map((id) => { const S_ = thr.stations[thr.station[id]]; return { id, a: TT(S_.x, S_.y), b: [P[id].x, P[id].y] }; }),
+      };
+      const rel = [];
+      if (G.focus) for (const e of m.shown) {
+        if (e.from !== G.focus && e.to !== G.focus) continue;
+        if (keep && !(keep.has(e.from) && keep.has(e.to))) continue;
+        const a = P[e.from], b = P[e.to], key = e.type + "|" + e.from + "|" + e.to;
+        if (!a || !b) continue;
+        rel.push({ key, type: e.type, from: e.from, to: e.to, a: [a.x, a.y], b: [b.x, b.y], hot: key === G.edge || key === G.hoverRel });
+      }
+      const consumes = m.edges.filter((e) => e.type === "consumes" && P[e.to] && P[e.from]).map((e, i) => ({ from: e.to, to: e.from, phase: (i * 0.29) % 1 }));
+      const pulses = [];
+      if (G.whatif) {
+        for (const ed of G.whatif.edits || []) {
+          const a = String(ed).split("=")[0], rec = L.recordOfAddress(a);
+          if (rec && P[rec]) { pulses.push({ x: P[rec].x, y: P[rec].y, r: P[rec].r }); continue; }
+          const si = L.stationOfSource(L.sourceOf(a));
+          if (si !== null && s > 0.5) pulses.push({ x: thrF.stations[si].x, y: thrF.stations[si].y, r: thrF.stations[si].r });
+          if (s <= 0.5) for (const w of Object.keys(G.whatif.status_changes || {})) if (P[w]) pulses.push({ x: P[w].x, y: P[w].y, r: P[w].r });
+        }
+      }
+      const F = { W: G.W, H: G.H, t: now / 1000, reduce: G.reduce, s, alpha: alphaNow(now), cam, k, P, nodes, keep, focus: G.focus, hover: G.hover, orr: orrF, thr: thrF,
+        rel, consumes, pulses, view: G.view, labelSets: [] };
+      F.labelSets = labelSets(F, now);
+      return F;
+    }
+
+    /* -- labels: requested here, placed by FreyjaLogic.placeLabels against every disc; a label with no room is hidden and shown on hover */
+    function labelReqs(view, cam) {
+      const T = toS(cam), k = Math.max(0.55, Math.min(1.6, cam.z)), f = scn.fonts, C = scn.colours, reqs = [], discs = [];
+      const box = (key, id, lines, x, y, r, cands, pri, anchorFn) => { const b = scn.labelBox(lines); reqs.push(Object.assign(b, { key, id, x, y, r, cands, pri, anchor: anchorFn })); };
+      const lf = [f.lf(k), f.size.lf(k)], sf = [f.sf(k), f.size.sf(k)];
+      const all8 = ["below", "above", "right", "left", "below-right", "above-right", "below-left", "above-left"];
+      if (view === "orrery") {
+        for (const id of ids) {
+          const p = orr.pos[id];
+          if (!p) continue;
+          const [x, y] = T(p.x, p.y), r = p.r * cam.z, kind = m.nodes[id].kind, at = () => (G.F && G.F.P[id] ? [G.F.P[id].x, G.F.P[id].y] : [x, y]);
+          discs.push({ x, y, r });
+          if (kind === "segment") box("o:" + id, id, [[human(id), lf[0], C.INK, lf[1]]], x, y, r, all8, 50, at);
+          else if ((kind === "part" || kind === "work_item") && orr.placedBy[id] === "moon") box("o:" + id, id, [[human(id), sf[0], C.MUTE, sf[1]]], x, y, r, ["right", "left", "below-right", "above-right", "below-left", "above-left", "below", "above"], 20, at);
+          else if (orr.placedBy[id] && orr.placedBy[id].startsWith("belt")) box("o:" + id, id, [[human(id), sf[0], C.MUTE, sf[1]]], x, y, r, ["right", "left", "below", "above"], 25, at);
+        }
+        for (const [id, t] of Object.entries(orr.trails)) {
+          const [x, y] = T(t.x, t.y), e = m.recs[id].energy_j;
+          box("t:" + id, id, [[human(id) + (e ? ", " + e + " J" : ""), sf[0], C.MUTE, sf[1]]], x, y, 0, ["at", "below", "above", "right", "left"], 30, () => { const g = G.F && G.F.orr.meteors.find((mm) => mm.id === id); return g ? g.tail : [x, y]; });
+        }
+      } else {
+        for (const id of ids) { const p = thr.pos[id]; if (p && !p.stacked) { const [x, y] = T(p.x, p.y); discs.push({ x, y, r: p.r * cam.z }); } }
+        thr.stations.forEach((S_, i) => {
+          const [x, y] = T(S_.x, S_.y), st_ = ts.stations[i];
+          discs.push({ x, y, r: S_.r * cam.z });
+          if (S_.stack && G.open !== i) { const [sx, sy] = T(S_.stack.x, S_.stack.y); discs.push({ x: sx, y: sy, r: 11 * Math.max(0.8, k) }); }
+          const ring = Math.max(S_.r, ...S_.beads.filter((id) => thr.pos[id]).map((id) => Math.hypot(thr.pos[id].x - S_.x, thr.pos[id].y - S_.y) + thr.pos[id].r)) * cam.z;
+          const out = Math.atan2(S_.y, S_.x), cx = Math.cos(out), cy = Math.sin(out);
+          const pref_ = cx > 0.35 ? ["right", "above-right", "below-right"] : cx < -0.35 ? ["left", "above-left", "below-left"] : cy < 0 ? ["above", "above-right", "above-left"] : ["below", "below-right", "below-left"];
+          box("s:" + i, null, [[S_.name, lf[0], st_.nonEmpty ? C.HOT : C.MUTE, lf[1]], [stationSub(i), sf[0], C.MUTE, sf[1]]], x, y, ring, pref_.concat(all8.filter((c) => !pref_.includes(c))), 60, () => [x, y]);
+        });
+      }
+      return { reqs, discs };
+    }
+    function stationSub(i) {
+      const st_ = ts.stations[i];
+      if (i === 0) return st_.nonEmpty ? "params/snapshot.meta.json" : "no snapshot metadata";
+      if (!st_.nonEmpty) return "none yet";
+      const by = {};
+      for (const id of st_.records) by[m.nodes[id].kind] = (by[m.nodes[id].kind] || 0) + 1;
+      const parts = KIND_LIST.filter((kk) => by[kk]).map((kk) => by[kk] + " " + (by[kk] === 1 ? KIND_WORD[kk] : KIND_PLURAL[kk].toLowerCase()));
+      if (!parts.length) { const n = st_.sources.reduce((a, s_) => a + (m.sources[s_] || 0), 0); return n + " address" + (n === 1 ? "" : "es") + " consumed, " + st_.sources.length + " source" + (st_.sources.length === 1 ? "" : "s"); }
+      return parts.join(", ");
+    }
+    function avoidRects() {
+      const rect = (el) => { if (!el || el.hidden || !el.offsetParent) return null; const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x0: a.left - b.left, y0: a.top - b.top, x1: a.right - b.left, y1: a.bottom - b.top }; };
+      return [rect(legend), rect(panel), rect(banners_)].filter((x) => x && x.x1 > x.x0);
+    }
+    function placeFor(view, cam) {
+      const key = [view, cam.x.toFixed(2), cam.y.toFixed(2), cam.z.toFixed(4), G.W, G.H, G.open, panel.hidden ? 0 : 1, G.whatif ? 1 : 0].join("|");
+      if (G.labelCache[view] && G.labelCache[view].key === key) return G.labelCache[view].res;
+      const { reqs, discs } = labelReqs(view, cam);
+      const res = L.placeLabels(reqs, discs, { x0: 4, y0: BAR_H + 2, x1: G.W - 4, y1: G.H - 4 }, avoidRects());
+      const byKey = Object.fromEntries(reqs.map((q_) => [q_.key, q_]));
+      res.items = res.placed.map((p) => { const q_ = byKey[p.key], a = q_.anchor(); return Object.assign({}, p, { id: q_.id, lines: q_.lines, alignF: 0.5, ax: a[0], ay: a[1], anchor: q_.anchor }); });
+      res.discs = discs;
+      G.labelCache[view] = { key, res };
+      return res;
+    }
+    function labelSets(F, now) {
+      if (!scn) return [];
+      const sets = [];
+      const views = G.morph ? ["orrery", "thread"] : [G.view];
+      for (const v of views) {
+        const res = placeFor(v, !G.morph && G.userCam ? G.userCam : fitCam(v));
+        const alpha = v === "thread" ? F.s : 1 - F.s;
+        const placed = res.items.map((it) => { if (!G.morph) return it; const a = it.anchor(); return Object.assign({}, it, { x: it.x + a[0] - it.ax, y: it.y + a[1] - it.ay }); });
+        sets.push({ view: v, alpha, placed, hidden: res.hidden });
+      }
+      // the focused record's name and the relation names, placed against what is drawn
+      if (G.focus && F.P[G.focus]) {
+        const f = scn.fonts, C = scn.colours, k = F.k, p = F.P[G.focus];
+        const taken = sets.flatMap((s_) => (s_.alpha > 0.5 ? s_.placed : [])).map((b) => ({ x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }));
+        const reqs = [];
+        const own = sets.some((s_) => s_.alpha > 0.5 && s_.placed.some((b) => b.id === G.focus));
+        const lb = scn.labelBox([[human(G.focus), f.lf(k), C.HOT, f.size.lf(k)]]);
+        if (!own) reqs.push(Object.assign(lb, { key: "f:" + G.focus, id: null, x: p.x, y: p.y, r: p.r + 4, cands: ["above", "below", "right", "left", "above-right", "above-left"], pri: 100 }));
+        for (const rr of F.rel) { // the relation's name somewhere along its line, or just beside it
+          const b = scn.labelBox([[rr.type.replace(/_/g, " "), "italic 500 " + Math.round(13 + k) + "px \"Cormorant Garamond\", Georgia, serif", C.HOT, Math.round(13 + k)]]);
+          const dx = rr.b[0] - rr.a[0], dy = rr.b[1] - rr.a[1], Ln = Math.hypot(dx, dy) || 1, nx = -dy / Ln, ny = dx / Ln, cands = [];
+          for (const t of [0.5, 0.35, 0.65, 0.25, 0.75]) for (const o of [0, 1, -1]) cands.push([rr.a[0] + dx * t + nx * o * (b.h * 0.9), rr.a[1] + dy * t + ny * o * (b.h * 0.9)]);
+          reqs.push(Object.assign(b, { key: "r:" + rr.key, id: null, x: (rr.a[0] + rr.b[0]) / 2, y: (rr.a[1] + rr.b[1]) / 2, r: 0, cands, pri: 90 }));
+        }
+        const discs = F.nodes.filter((n) => n.vis > 0.3 && !n.stacked).map((n) => ({ x: n.x, y: n.y, r: n.r }));
+        const res = L.placeLabels(reqs, discs, { x0: 4, y0: BAR_H + 2, x1: G.W - 4, y1: G.H - 4 }, avoidRects().concat(taken));
+        const byKey = Object.fromEntries(reqs.map((q_) => [q_.key, q_]));
+        sets.push({ view: "focus", alpha: 1, placed: res.placed.map((pl) => Object.assign({}, pl, { id: null, lines: byKey[pl.key].lines, alignF: 0.5 })), hidden: res.hidden });
+      }
+      return sets;
+    }
+
+    /* -- the frame loop: it stops while the tab is hidden, and with reduced motion it draws only when something changed */
+    function tick(now) {
+      G.raf = 0;
+      if (!document.body.contains(cv)) { detach(); return; }
+      if (G.morph && now - G.morph.t0 >= MORPH_MS) { G.s = G.morph.to; G.morph = null; G.labelCache = {}; }
+      if (G.tween && now - G.tween.t0 >= TWEEN_MS) { G.tween = null; thrFrom = null; }
+      const w0 = performance.now();
+      const F = buildFrame(now);
+      G.F = F;
+      if (scn) scn.draw(F);
+      G.work.push(performance.now() - w0); if (G.work.length > 900) G.work.shift(); // the frame's own work: building it and issuing its drawing
+      if (G.last) { G.times.push(now - G.last); if (G.times.length > 900) G.times.shift(); } // the interval between frames, which the display's rate bounds
+      G.last = now;
+      G.frames++;
+      G.dirty = false;
+      schedule();
+    }
+    function schedule() {
+      if (G.raf || document.hidden || !document.body.contains(cv)) return;
+      if (G.reduce && !G.morph && !G.tween && !G.dirty) { G.last = 0; return; }
+      G.raf = requestAnimationFrame(tick);
+    }
+    function kick() { G.dirty = true; schedule(); }
+    const onVis = () => { if (document.hidden) { if (G.raf) cancelAnimationFrame(G.raf); G.raf = 0; G.last = 0; } else kick(); };
+    document.addEventListener("visibilitychange", onVis);
+    const ro = window.ResizeObserver ? new ResizeObserver(() => { relayout(); kick(); }) : null;
+    if (ro) ro.observe(stage);
+    function detach() { document.removeEventListener("visibilitychange", onVis); document.removeEventListener("keydown", onKeyG); if (ro) ro.disconnect(); if (G.raf) cancelAnimationFrame(G.raf); G.raf = 0; }
+
+    /* -- state changes */
+    function syncUrl() {
+      const want = L.routeFormat({ name: "thread", view: G.view, focus: G.focus || undefined, edge: G.edge || undefined, whatif: G.whatif ? "1" : undefined });
+      if (location.hash !== want) history.replaceState(null, "", want);
+    }
+    function setView(v) {
+      if (v === G.view && !G.morph) return;
+      const now = performance.now();
+      G.morph = { t0: now, from: sNow(now), to: v === "thread" ? 1 : 0, camFrom: camNow(now) };
+      G.view = v; G.userCam = null; G.labelCache = {};
+      syncUrl(); syncBar(); kick();
+    }
+    function syncBar() {
+      bO.setAttribute("aria-pressed", String(G.view === "orrery")); bT.setAttribute("aria-pressed", String(G.view === "thread"));
+      sub.textContent = G.view === "thread" ? "Ariadne's thread, through the pipeline" : "an orrery of the body";
+      bList.setAttribute("aria-expanded", String(G.listOpen));
+    }
+    function setFocus(id, from) {
+      G.focus = id && m.nodes[id] ? id : null; G.edge = null;
+      syncUrl(); markList(from !== "list"); renderPanel(); kick();
+    }
+    function setEdge(key) { G.edge = key; syncUrl(); renderPanel(); kick(); }
+    function setDerived(on) { G.derived = on; m.shown = L.graphEdges(graph, { derived: on }); setNote(); renderPanel(); kick(); }
+    function setList(open) { G.listOpen = open; pref("threadList", open ? "1" : "0"); page.classList.toggle("list-open", open); syncBar(); }
+    function setOpen(i) { // fan a collapsed station out, or fold it back
+      thrFrom = thr; G.open = G.open === i ? null : i;
+      thr = L.threadLayout(m, G.open); thr.camera = thrFrom.camera;
+      G.tween = { t0: performance.now() }; G.labelCache = {}; kick();
+    }
+    function fit() { G.userCam = null; G.labelCache = {}; kick(); }
+    function zoomAt(f, sx, sy) {
+      const cam = camNow(performance.now()), [wx, wy] = fromS(cam, sx, sy), z = Math.min(12, Math.max(0.05, cam.z * f));
+      const cx = G.W / 2, cy = BAR_H + (G.H - BAR_H) / 2;
+      G.userCam = { x: wx - (sx - cx) / z, y: wy - (sy - cy) / z, z };
+      kick();
+    }
+
+    /* -- the list: every record, links to its page, focus kept in step with the canvas */
+    function buildList() {
+      list.replaceChildren();
+      add(list, h("h2", { class: "sec" }, "Records ", h("span", { class: "muted" }, String(ids.length))));
+      for (const kind of KIND_LIST.concat(Object.values(m.nodes).map((n) => n.kind).filter((kk) => !KIND_LIST.includes(kk)))) {
+        const of = ids.filter((id) => m.nodes[id].kind === kind);
+        if (!of.length || list.querySelector('[data-kind="' + kind + '"]')) continue;
+        add(list, h("h3", { "data-kind": kind }, (KIND_PLURAL[kind] || kind) + " ", h("span", { class: "muted" }, String(of.length))),
+          h("ul", null, of.map((id) => h("li", null, h("a", { href: L.routeFormat({ name: "record", id }), "data-id": id, class: "l-" + (lit[id].light || "none") },
+            h("i", { class: "dot l-" + (lit[id].light || "none"), "aria-hidden": "true" }), h("span", { class: "nm" }, human(id)), h("span", { class: "mono id" }, id),
+            h("span", { class: "sr" }, ", light " + L.LIGHT_WORD[lit[id].light] + (lit[id].glyph ? ", work " + m.work[id] : "")))))));
+      }
+      markList(false);
+    }
+    function markList(scroll) {
+      for (const a of list.querySelectorAll("a[data-id]")) {
+        const on = a.getAttribute("data-id") === G.focus;
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        if (on && scroll && G.listOpen && a.scrollIntoView) a.scrollIntoView({ block: "nearest" });
+      }
+    }
+    list.addEventListener("focusin", (ev) => {
+      const a = ev.target.closest && ev.target.closest("a[data-id]");
+      if (!G.listOpen) setList(true);
+      if (a && a.getAttribute("data-id") !== G.focus) setFocus(a.getAttribute("data-id"), "list");
+    });
+    list.addEventListener("keydown", (ev) => {
+      const links = [...list.querySelectorAll("a[data-id]")], i = links.indexOf(document.activeElement);
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: links.length - 1 }[ev.key];
+      if (to === undefined || i < 0) return;
+      ev.preventDefault(); ev.stopPropagation();
+      const t = links[Math.max(0, Math.min(links.length - 1, to))];
+      if (t) t.focus();
+    });
+
+    /* -- the panel: a focused record, an edge, or every relation type */
+    async function renderPanel() {
+      panel.replaceChildren();
+      panel.hidden = !(G.focus || G.edge);
+      G.labelCache = {};
+      if (G.edge === "types") return typesPanel();
+      if (G.edge) return edgePanel(G.edge);
+      if (G.focus) return focusPanel(G.focus);
+    }
+    const closeBtn = () => h("button", { type: "button", class: "gclose", "aria-label": "Close", onclick: () => { if (G.edge) { G.edge = null; syncUrl(); renderPanel(); } else setFocus(null); } }, "×");
+    function lightLine(id) {
+      const l = lit[id];
+      return h("p", { class: "glight" }, h("i", { class: "dot l-" + (l.light || "none") }), " ", h("b", null, "Light: " + L.LIGHT_WORD[l.light] + (l.glyph ? " " + l.glyph : "")), ". " + l.reason + ".");
+    }
+    async function focusPanel(id) {
+      const n = m.nodes[id], hood = L.neighbourhood({ edges: m.shown }, id, FOCUS_CAP);
+      const box_ = h("div", { class: "gp" });
+      add(panel, closeBtn(), box_);
+      const rels = m.shown.filter((e) => e.from === id || e.to === id).sort((a, b) => (a.type < b.type ? -1 : a.type > b.type ? 1 : 0));
+      add(box_, h("div", { class: "small muted" }, KIND_WORD[n.kind] || n.kind), h("h2", null, human(id)), h("div", { class: "fid" }, idRef(id)),
+        h("div", null, statusPill(n.status), m.work[id] ? [" work ", statusPill(m.work[id])] : null), lightLine(id),
+        h("p", { class: "pk-title small" }, (m.recs[id] && m.recs[id].purpose) || ""),
+        h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "record", id }) }, "Open the record page"),
+          n.kind === "work_item" ? h("a", { href: L.routeFormat({ name: "why", id }) }, "Its stale trace") : null),
+        h("h3", null, "Relations ", h("span", { class: "muted" }, String(rels.length) + (G.derived ? "" : " authored"))),
+        rels.length ? h("ul", { class: "lines small" }, rels.map((e) => {
+          const other = e.from === id ? e.to : e.from, key = e.type + "|" + e.from + "|" + e.to;
+          return h("li", null, h("button", { type: "button", class: "lnk mono", title: (types[e.type] || {}).doc || "", onclick: () => setEdge(key) }, e.type), e.from === id ? " → " : " ← ",
+            h("button", { type: "button", class: "lnk", onclick: () => setFocus(other) }, human(other)));
+        })) : h("p", { class: "small muted" }, "None" + (G.derived ? "." : " authored; the derived relations toggle shows the inverses.")),
+        hood.more.length ? h("p", { class: "small muted" }, "The graph lights " + (hood.nodes.length - 1) + " neighbours (the dossier's cap of " + FOCUS_CAP + " records); " + hood.more.length + " more are listed above.") : null);
+      if (n.kind === "work_item") {
+        const res = await api("/api/thread/record/" + encodeURIComponent(id));
+        if (!live() || G.focus !== id) return;
+        const c = L.lensCounts((res.body && res.body.derived && res.body.derived.consumes) || []);
+        const rec = Object.entries(c.records).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), files = Object.entries(c.files).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+        const total = rec.concat(files).reduce((s_, x) => s_ + x[1], 0);
+        if (total) add(box_, h("h3", null, "Consumes ", h("span", { class: "muted" }, total + " addresses")),
+          h("table", { class: "grid small" }, rec.map(([i, k_]) => h("tr", null, h("td", null, h("button", { type: "button", class: "lnk", onclick: () => setFocus(i) }, human(i))), h("td", { class: "nowrap" }, String(k_)))),
+            files.map(([f_, k_]) => h("tr", null, h("td", null, f_ === "snapshot" ? h("span", { class: "mono" }, "snapshot") : S.known.paths.has(f_) ? pathRef(f_) : h("span", { class: "mono" }, f_)), h("td", { class: "nowrap" }, String(k_))))));
+      }
+      const p = await peekData(id);
+      if (!p || !live() || G.focus !== id) return;
+      if (p.facts && p.facts.length) box_.insertBefore(h("dl", { class: "kv small" }, p.facts.map(([k_, v]) => [h("dt", null, k_), h("dd", null, linkText(String(v)))])), box_.querySelector(".acts"));
+    }
+    function typesPanel() {
+      add(panel, closeBtn(), h("div", { class: "gp" }, h("h2", null, "Relations"), h("p", { class: "small muted" }, "Every relation type in thread/graph.json's registry; each opens its documentation."),
+        h("ul", { class: "lines small gtypelist" }, (graph.edge_types || []).map((t) => h("li", null, h("button", { type: "button", class: "lnk mono", "data-type": t.name, onclick: () => setEdge(t.name) }, t.name),
+          h("span", { class: "muted" }, " " + graph.edges.filter((e) => e.type === t.name).length + (t.origin === "derived" ? " · derived" : "")))))));
+    }
+    async function edgePanel(key) {
+      const [type, from, to] = key.split("|");
+      const t = types[type];
+      const box_ = h("div", { class: "gp edgepanel" });
+      add(panel, closeBtn(), box_);
+      if (!t) { add(box_, banner("No relation type " + type + " in thread/graph.json")); return; }
+      add(box_, h("div", { class: "small muted" }, "relation type · " + t.origin), h("h2", { class: "mono" }, t.name), h("p", { class: "doc" }, linkText(t.doc)),
+        h("dl", { class: "kv small" }, h("dt", null, "from"), h("dd", null, t.from_kinds.map((k_) => KIND_WORD[k_] || k_).join(", ")), h("dt", null, "to"), h("dd", null, t.to_kinds.map((k_) => KIND_WORD[k_] || k_).join(", "))));
+      if (!from) return;
+      add(box_, h("h3", null, "This relation"), h("p", null, idRef(from), " → ", idRef(to)));
+      const inst = h("div", { class: "small" });
+      add(box_, inst);
+      if (type === "housed_in" && status && status.budgets) {
+        const b = status.budgets.segments[to], c = b && b.claims.find((x) => x.part === from);
+        if (c) add(inst, h("p", null, "Claim: ", h("span", { class: "mono" }, c.arithmetic + " = " + c.total_kg + " kg")),
+          h("p", { class: "muted" }, to + ": target " + (b.target_kg === null ? "none" : b.target_kg + " kg") + ", claimed " + b.claimed_kg + " kg" + (b.over ? " (OVER)" : "")));
+      } else if (type === "consumes") {
+        const res = await api("/api/thread/record/" + encodeURIComponent(from));
+        if (!live() || G.edge !== key) return;
+        const addrs = ((res.body && res.body.derived && res.body.derived.consumes) || []).filter((a) => L.recordOfAddress(a) === to);
+        const rows = await Promise.all(addrs.map((a) => api("/api/ui/address?a=" + encodeURIComponent(a)).then((x) => [a, x.body || {}])));
+        if (!live() || G.edge !== key) return;
+        add(inst, h("p", null, addrs.length + " consumed address" + (addrs.length === 1 ? "" : "es") + " into " + to + ":"),
+          h("table", { class: "grid" }, h("tr", null, h("th", null, "address"), h("th", null, "hash now")),
+            rows.map(([a, d]) => h("tr", null, h("td", null, refEl({ t: "addr", s: a, address: a })), h("td", { class: "mono" }, d.resolves ? d.hash : "does not resolve")))));
+      } else if ((type === "zone_in" || type === "contact_in") && m.nodes[from] && m.nodes[from].kind === "load_case") {
+        const res = await api("/api/thread/record/" + encodeURIComponent(from));
+        if (!live() || G.edge !== key) return;
+        const d = (res.body && res.body.derived) || {}, ev = d.evidence || [];
+        add(inst, h("p", null, "Sourcing: ", h("b", null, d.sourcing || "?")),
+          ev.length ? h("table", { class: "grid" }, h("tr", null, h("th", null, "evidence"), h("th", null, "admissible"), h("th", null, "why")),
+            ev.map((e) => h("tr", null, h("td", null, e.kind === "decision" ? [idRef(e.record), " " + e.clause] : e.kind === "literature" ? [pathRef(e.file), " row " + e.row] : pathRef(e.path)),
+              h("td", null, e.admissible ? "yes" : "no"), h("td", { class: "muted" }, linkText(e.reason || "")))))
+            : h("p", { class: "muted" }, "No evidence entries on this load case."));
+      }
+    }
+
+    /* -- picking, the hover card, pointer and keys */
+    function pick(x, y) {
+      const F = G.F;
+      if (!F) return null;
+      for (const r_ of F.rel) if (segDist(x, y, r_.a, r_.b) <= 5 && Math.hypot(x - r_.a[0], y - r_.a[1]) > 8 && Math.hypot(x - r_.b[0], y - r_.b[1]) > 8) return { rel: r_.key };
+      let best = null, bd = 1e9;
+      for (const n of F.nodes) {
+        if (n.vis < 0.3 || n.stacked) continue;
+        const d = Math.hypot(n.x - x, n.y - y);
+        if (d < Math.max(n.r + 6, 11) && d < bd) { bd = d; best = { id: n.id }; }
+      }
+      if (best) return best;
+      if (F.s > 0.5) for (const st_ of F.thr.stations) {
+        if (st_.stack && Math.hypot(st_.stack[0] - x, st_.stack[1] - y) < 14) return { station: st_.i, stack: true };
+        if (Math.hypot(st_.x - x, st_.y - y) < st_.r + 6) return { station: st_.i };
+      }
+      if (F.s < 0.5) {
+        for (const l of F.orr.links) if (segDist(x, y, l.a, l.b) <= 5) return { id: l.id };
+        for (const p of F.orr.paths) for (let i = 1; i < p.pts.length; i++) if (segDist(x, y, p.pts[i - 1], p.pts[i]) <= 5) return { id: p.id };
+      }
+      return null;
+    }
+    function showTip(hit, x, y) {
+      if (!hit) { tip.hidden = true; return; }
+      tip.replaceChildren();
+      if (hit.rel) {
+        const t = types[hit.rel.split("|")[0]] || {};
+        add(tip, h("strong", { class: "mono" }, t.name || hit.rel), h("span", { class: "h" }, t.doc || ""));
+      } else if (hit.station !== undefined) {
+        const st_ = ts.stations[hit.station], S_ = thr.stations[hit.station];
+        add(tip, h("strong", null, st_.name), h("span", { class: "id" }, "station " + (hit.station + 1) + " of 9"),
+          h("span", { class: "h" }, stationSub(hit.station) + (st_.nonEmpty ? "" : ": unlit")),
+          h("span", { class: "h" }, "Light: " + L.LIGHT_WORD[st_.light] + (st_.light ? ", from " + st_.reason : "")),
+          S_.collapsed ? h("span", { class: "h" }, G.open === hit.station ? "Click to fold its " + S_.count + " records back." : "Click to fan out its " + S_.count + " records.") : null);
+      } else {
+        const id = hit.id, n = m.nodes[id], l = lit[id], rec = m.recs[id] || {};
+        add(tip, h("strong", null, human(id)), h("span", { class: "id" }, id),
+          h("span", { class: "h" }, (KIND_WORD[n.kind] || n.kind) + ", " + n.status + (m.work[id] ? ", work " + ((G.whatif && G.whatif.status_changes[id] && G.whatif.status_changes[id].to) || m.work[id]) : "")),
+          h("span", { class: "h" }, "Light: " + L.LIGHT_WORD[l.light] + (l.glyph ? " " + l.glyph : "") + ". " + l.reason),
+          rec.energy_j ? h("span", { class: "h" }, rec.energy_j + " J design energy" + (m.rel[id] && m.rel[id].contact_in ? ", strikes " + m.rel[id].contact_in : "")) : null,
+          rec.purpose ? h("span", { class: "h muted" }, rec.purpose.length > 180 ? rec.purpose.slice(0, 179) + "…" : rec.purpose) : null);
+      }
+      tip.hidden = false;
+      const bw = tip.offsetWidth, bh = tip.offsetHeight;
+      tip.style.left = Math.min(G.W - bw - 10, x + 16) + "px";
+      tip.style.top = Math.min(G.H - bh - 10, y + 16) + "px";
+    }
+    let drag = null;
+    const local = (ev) => { const b = cv.getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; };
+    cv.addEventListener("pointerdown", (ev) => { if (ev.button !== 0) return; drag = { x: ev.clientX, y: ev.clientY, cam: camNow(performance.now()), moved: false, id: ev.pointerId }; });
+    cv.addEventListener("pointermove", (ev) => {
+      const [x, y] = local(ev);
+      if (drag && ev.pointerId === drag.id) {
+        const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+        if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* released */ } }
+        if (drag.moved) { G.userCam = { x: drag.cam.x - dx / drag.cam.z, y: drag.cam.y - dy / drag.cam.z, z: drag.cam.z }; tip.hidden = true; kick(); return; }
+      }
+      const hit = pick(x, y);
+      const hov = hit && hit.id ? hit.id : null, hrel = hit && hit.rel ? hit.rel : null;
+      if (hov !== G.hover || hrel !== G.hoverRel) { G.hover = hov; G.hoverRel = hrel; kick(); }
+      cv.style.cursor = hit ? "pointer" : drag ? "grabbing" : "default";
+      showTip(hit, x, y);
+    });
+    const endDrag = () => { setTimeout(() => { drag = null; }, 0); };
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+    cv.addEventListener("pointerleave", () => { tip.hidden = true; if (G.hover || G.hoverRel) { G.hover = null; G.hoverRel = null; kick(); } });
+    cv.addEventListener("wheel", (ev) => { ev.preventDefault(); const [x, y] = local(ev); zoomAt(Math.exp(-ev.deltaY * 0.0015), x, y); }, { passive: false });
+    cv.addEventListener("click", (ev) => {
+      if (drag && drag.moved) return;
+      const [x, y] = local(ev), hit = pick(x, y);
+      if (hit && hit.rel) setEdge(hit.rel);
+      else if (hit && hit.station !== undefined) { if (thr.stations[hit.station].collapsed) setOpen(hit.station); }
+      else if (hit && hit.id) setFocus(hit.id === G.focus ? null : hit.id);
+      else if (G.focus || G.edge) { G.edge = null; setFocus(null); }
+    });
+    cv.addEventListener("dblclick", (ev) => { const [x, y] = local(ev), hit = pick(x, y); if (hit && hit.id) location.hash = L.routeFormat({ name: "record", id: hit.id }); });
+    const onKeyG = (ev) => {
+      if (!document.body.contains(cv)) { detach(); return; }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || typing(ev.target) || Date.now() - S.gAt < 1500 || !$("keys").hidden) return;
+      if (list.contains(ev.target) && ev.key !== "Escape" && ev.key !== "v" && ev.key !== "f") return;
+      if (ev.key === "v") { setView(G.view === "orrery" ? "thread" : "orrery"); return; }
+      if (ev.key === "f") { fit(); return; }
+      if (ev.key === "Escape") {
+        if (G.edge) { G.edge = null; syncUrl(); renderPanel(); kick(); } else if (G.focus) setFocus(null); else if (G.open !== null) setOpen(G.open);
+        return;
+      }
+      if (ev.key === "Enter" && G.focus && (ev.target === cv || ev.target === document.body)) { location.hash = L.routeFormat({ name: "record", id: G.focus }); return; }
+      const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+      if (!dir || !G.F) return;
+      ev.preventDefault();
+      if (!G.focus) { setFocus(ids[0]); return; }
+      const a = G.F.P[G.focus], best = L.neighbourhood({ edges: m.shown }, G.focus, FOCUS_CAP).nodes.slice(1).map((id) => {
+        const b = G.F.P[id], dx = b.x - a.x, dy = b.y - a.y, along = dx * dir[0] + dy * dir[1], across = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
+        return { id, along, score: along + 2 * across };
+      }).filter((c) => c.along > 0).sort((p, q_) => p.score - q_.score || (p.id < q_.id ? -1 : 1))[0];
+      if (best) setFocus(best.id);
+    };
+    document.addEventListener("keydown", onKeyG);
+
+    relayout();
+    syncBar(); setBanners_(); setNote(); buildList(); renderPanel(); syncUrl();
+    G.F = buildFrame(performance.now());
+    kick();
+    cv.dataset.paintMs = String(Math.round(performance.now() - t0));
+    S.graph = { state: () => G, model: () => m, lights: () => lit, threadState: () => ts, orrery: () => orr, thread: () => thr, frame: () => G.F, setView, setFocus, setEdge,
+      setOpen, fit, zoomAt, pick, kick, labels: () => (scn ? scn.out.labels : null), labelDiscs: () => Object.fromEntries(Object.entries(G.labelCache).map(([v, c]) => [v, c.res.discs])), scene: scn,
+      stats: () => ({ frames: G.frames, times: G.times.slice(), work: G.work.slice() }), relayout };
+    window.FreyjaGraph = S.graph; // for the tests and the memo's measurements
+  };
   VIEWS.body = later("Body", "Part C of the brief", "The body page (the skeleton at q = 0, the CAD parts in place, the interface frames) arrives with Part C.", [["the model's template", "sim/models/freyja_template.xml"]]);
   for (const n of ["decisions", "memos", "briefs", "schemas", "checks", "decision", "memo", "schema"])
     VIEWS[n] = later("Library", "Part C of the brief", "Decisions, memos, briefs, schemas and checks get their own pages with Part C. Their files are browsable now:",

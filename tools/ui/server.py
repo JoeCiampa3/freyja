@@ -10,7 +10,8 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
-    GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>; each says whether the generated thread is behind
+    GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, and scene (T9a: what the graph page lays out and
+                            lights by beyond those); each says whether the generated thread is behind
     *    /api/...           every other API route passes through to the roadmap App unchanged (state, node, events, open, pins, pin, unpin)
 
 It writes nothing to the repo. The only write any route can cause is the roadmap's own pins file, through the roadmap's routes.
@@ -84,6 +85,7 @@ class App:
             "/api/ui/events": ("GET", self._events), "/api/ui/address": ("GET", self._address), "/api/ui/peek": ("GET", self._peek),
             "/api/thread/graph": ("GET", self._thread(lambda: _json(200, threadview.graph_doc(self.thread)))),
             "/api/thread/status": ("GET", self._thread(lambda: _json(200, threadview.status_doc(self.thread)))),
+            "/api/thread/scene": ("GET", self._thread(lambda: _json(200, threadview.scene_doc(self.thread)))),
         })
         self.prefix_routes = {  # "/api/thread/<name>/<one id>": the rest of the path is one percent-encoded id, matched exactly
             "/api/thread/record/": ("GET", self._record),
