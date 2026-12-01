@@ -507,3 +507,118 @@ Record the result per file in the commit message. If every file except `tests/te
 ```
 
 **T11 addition.** A file that is a work item's `output` shows, on its file page, the item's work status and a link to its stale trace. Its per-address freshness is read from the item's baseline stamp, which records a hash per address. This replaces memo 77 finding 3's whole-file comparison through the `inputs` banner as the primary view; that comparison stays as a secondary line.
+
+## Amendment 2 (2026-12-01): the graph's two views and its look
+
+Joe rejected the first graph page ("sterile and utilitarian, not easy to look at or read"). In chat he chose two views of the same records and approved a look from a prototype.
+
+The prototype is committed at `docs/briefs/architecture/thread-viewer-assets/prototype-2026-12-01.html`. Open it in a browser before starting T9. `V` toggles the views, `W` runs a sample what-if, hovering shows a card and clicking focuses a record. It is the reference for every visual decision below. Where this amendment is silent, match the prototype. Where you depart from it, list the departure in the memo with the reason.
+
+The prototype's coordinates are placed by hand and its health, stations and relations are typed in. The app computes all of them from the records.
+
+This amendment replaces T9 (its Body and Layers layouts are dropped) and gates G-B3 and G-B8. It adds gates G-B10 to G-B14, and splits the graph work into two leaves:
+
+- `rm.v1-thread-viewer-graph`: T9a, the layouts, the health rule, interaction and the API.
+- `rm.v1-thread-viewer-render`: T9b, drawing to the look.
+
+T12 gains a "show on graph" step.
+
+### The two views
+
+One graph page, two views of the same records. `v` toggles between them. Records glide between their positions in about 1.2 s, eased, with nothing popping in or out except the stage markers. The view and the focused record live in the URL hash (`#/thread?view=orrery&focus=<id>`). The shared top bar, the hover card, focus and the edge panel work identically in both.
+
+**Orrery.** The body tree laid out as spiral arms.
+
+- **Arms.** The model's root body is at the centre. Each chain of the body tree is an arm: where a body has several children, each child starts its own arm.
+  - A bilateral segment is drawn once, on its right body. The left limbs are repeated as a faint mirrored ghost, which is decoration only: not clickable, not counted.
+  - Each arm leaves its parent at its own base angle and curls in one direction as it goes outward. Segments sit on the arm and joints sit between them, at the hinge's place in the chain.
+  - The arm curves are gold, with a faint underglow.
+- **Moons.** Parts housed in a segment, and work items that are `of` a segment or of a part housed in it, orbit that segment on a dashed ring. The ring grows outward in tiers of six.
+- **Meteors.** Energy-defined load cases come in from outside, aimed at their contact segment (`contact_in`, else `zone_in`), along the outward direction from the root. Head and tail width scale with `energy_j`. The tails are live: a flickering, breathing streak with particles streaming back and a light pulse running down it, as the prototype draws them.
+- **The belt.** Every other load case sits on a dashed elliptical belt around the whole figure.
+- **Interfaces and harness runs.** None exist yet. An interface is drawn as a short gold link between its two ends, and a harness run as a thin line following its path along the arms. Both are tested on fixtures.
+- **Consumes edges** carry slow blue particles, flowing from the consumed record to the consumer. Every other relation is drawn only while one of its ends is focused, with its edge-type name on it.
+- Faint engraved astrolabe rings, with graduations, sit around the root.
+
+**Thread.** Ariadne's pipeline as one spiral from the centre outward, through nine stations in this order: sheet, snapshot, model, envelope, load cases, characterization, requirements, CAD, validation.
+
+- **Records.** Every record sits as a bead in a rosette around its station. A station with more than 12 beads shows them collapsed, with a count, and fans them out into an arc when clicked.
+- **Stations** are armillary markers. An empty station is a dashed, unlit ring.
+- **The spiral.** A stretch between two consecutive stations is lit only when both are non-empty. This is why the stretch into CAD is dark today: nothing in requirements feeds it.
+  - A lit stretch is blue, with dashes flowing outward.
+  - It is amber where it lies between the station of a moved address's source and the station of a stale work item that consumes it, and red on the same rule for an `unknown` item.
+  - A travelling spark runs along each amber stretch.
+
+The station of a record or an address source comes from this table. It lives in one module of `tools/ui`, with a test of every row.
+
+| Station | Records | Address sources |
+|---|---|---|
+| sheet | none | none: the origin, lit when `params/snapshot.meta.json` exists |
+| snapshot | none | `snapshot`, `params/` |
+| model | `seg.`, `jnt.` | `sim/models/`, `checks/joint_polarity.yaml`, the `seg.` and `jnt.` records and their derived files |
+| envelope | none | `data/envelope/`, `data/shoulder/`, `data/makehuman/`, `data/ansur2/` |
+| load cases | `lc.` | `lc.` records and derived files, `data/falls/`, `sim/runs/`, `sim/gait/`, `sim/benchmarks/` |
+| characterization | work items whose `output` is under `data/characterization/` | `data/characterization/` |
+| requirements | `req.` | `requirements/` |
+| CAD | `part.`, `if.`, `hn.`; work items whose `output` is under `cad/` | `cad/`, the `part.`, `if.` and `hn.` records |
+| validation | work items whose `output` is under `fea/` or `bench/` | `fea/`, `bench/` |
+
+A work item with no `output` path takes the station of the record it is `of`. Any record or source the table does not place is listed in the memo, never guessed at.
+
+### Light: the health rule
+
+Every record has one light, in this order of precedence: red, amber, violet, blue, none. Colours as in the prototype: blue `#62b6ff`, amber `#ffb238`, red `#ff5a4f`, violet `#b59cff`.
+
+- **Work item:**
+  - blue for `current` or `reverified`;
+  - amber for `stale`, and amber with a different glyph for `drifted`;
+  - red for `unknown`;
+  - violet for `unstamped`.
+- **Every other record** takes the worst light of the work items that are `of` it, `of` a part housed in it, or that consume an address in it. Then:
+  - **Red** overrides when:
+    - a load case is unsourced and consumed;
+    - a segment's mass budget is OVER;
+    - the record carries a validation error.
+  - **Violet** applies to a `proposed` record unless red or amber applies.
+  - **No light** applies to an `active` record that no work touches: a neutral ring, never blue. Blue always means "checked and current", never "nothing to check".
+- **A station** takes the worst light of its records.
+
+Light is a breathing nimbus of additive glow. Colour is never the only signal: work items carry their glyph (✓, !, ≈, ?, ∅), and the hover card states the light in words with its reason.
+
+### Rendering
+
+As the prototype:
+
+- **Two canvases.** A WebGL fragment shader draws the night sky (a drifting nebula, and stars on jittered cells, so they read as random) at half resolution. A 2D canvas draws the scene, with additive blending for glow, particles and the thread.
+- **No library for the graph.** three.js is not needed here. It moves in only if G-B8 fails, and then only for the glow and particle layers, with the reason in the memo.
+- **Forms.** Segments are engraved medallions: a gold ring with graduations and a gem in their region colour from `roadmap/tags.yaml`, lifted where a colour is too dark on the night ground, with the lift recorded. Joints are gold rings. Load cases are stars. Parts are gems. Work items are diamonds carrying their glyph. Stations are armillaries.
+- **Fonts.** Vendor Cormorant Garamond (500, 600, 500 italic) and IBM Plex Mono (400) as woff2 under `tools/ui/static/fonts/`, each with its OFL licence and its sha256 in `tools/ui/static/VENDORED.md`. Joe approves these two new vendored fonts by committing this amendment. They are available app-wide; only the graph uses them until Joe asks for more (ruling 5).
+- **The scene is always night.** It is the same in both themes; the chrome around it follows the theme.
+- **Labels** are placed by a pure function that avoids collisions. A label that cannot be placed without overlap is hidden and shown on hover.
+- **Accessibility.** An accessible list of the records (links, keyboard-navigable, focus synced with the canvas) sits beside the canvas for screen readers and keyboard use.
+- **Motion.** `prefers-reduced-motion` stops all motion except the morph, which becomes a fade. Animation pauses while the tab is hidden.
+- **No WebGL.** Without it, the sky falls back to the prototype's CSS gradient and everything else works.
+
+### T12 addition: show on graph
+
+The impact page's result has a "show on graph" button. It opens the graph with the what-if's lights applied: its status changes and its moved addresses drive the rule above. Pulse rings rise from the edited record, or from the edited source's station. A banner reads "what-if, nothing written" until it is dismissed.
+
+### Gates (replacing G-B3 and G-B8; new G-B10 to G-B14)
+
+- **G-B3. Layouts.**
+  - Both layouts are pure functions in `FreyjaLogic`: the same graph gives the same positions.
+  - In the orrery, no two discs overlap (centre distance at least the two radii plus 4 px) at fit, at 1400 × 900, on the real store, the `general` fixture and a 300-record fixture.
+  - Each arm's order equals the body tree as Python reads it from `sim/models/freyja.xml`.
+  - In the thread view, every record has exactly one station by the table, checked against Python. Unplaced records and sources are listed.
+- **G-B8. Frame budget.** On the 300-record fixture, in both views and during the morph, at 1400 × 900 in Edge, measured standalone: median frame at most 16.7 ms and p95 at most 33 ms. The suite's timing tests assert three times that, per AF2.
+- **G-B10. Light.**
+  - A table of fixture cases gives the specified light: each work status, unsourced consumption, OVER, proposed, a validation error, an untouched active record, and a station.
+  - On the real store, every record's light equals Python's computation of the rule.
+- **G-B11. Labels.** In both views, at 1400 × 900 and at 900 × 700, no two drawn labels' boxes overlap and no label overlaps a disc. Report the count of hidden labels.
+- **G-B12. The look (Pair).** Capture both views, on the real store and with a what-if shown on the graph, at 1400 × 900, beside the reference prototype captured at the same size. Joe approves or returns them. Departures from the reference are listed.
+- **G-B13. Fallbacks.** These are UI tests:
+  - with WebGL unavailable, the page works on the gradient sky;
+  - with reduced motion, nothing moves except the fade;
+  - with the tab hidden, the frame loop stops.
+- **G-B14. Keyboard and list.** The accessible list holds every record. Moving through it with the keyboard moves the canvas focus, and the reverse. `v`, `Esc` and `f` work in both views.
+

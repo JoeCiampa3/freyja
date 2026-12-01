@@ -4,7 +4,7 @@ id: rm.v1-thread-viewer-proved
 title: "App checked by Joe on the real repo: the questions he asks at the start of a session, and a moved input traced to its stale work and the files behind it, answered from the app alone without opening the repo"
 short: Viewer proved
 parent: rm.v1-thread-viewer
-blocked_by: [rm.v1-thread-viewer-graph, rm.v1-thread-viewer-stale, rm.v1-thread-viewer-impact, rm.v1-thread-viewer-data, rm.v1-thread-viewer-body, rm.v1-thread-viewer-linked]
+blocked_by: [rm.v1-thread-viewer-render, rm.v1-thread-viewer-stale, rm.v1-thread-viewer-impact, rm.v1-thread-viewer-data, rm.v1-thread-viewer-body, rm.v1-thread-viewer-linked]
 estimate_days: 0.5
 tags: ["stage3"]
 done_when:
