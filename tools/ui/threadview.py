@@ -1,12 +1,19 @@
 """
-The thread as the app sees it (thread viewer brief 1, T3): a tools/thread store and build, cached on the signature of the thread's inputs
-(the records, stamps and decisions directories, the snapshot, the model and the polarity file) and on the repo index's version, so a
+The thread as the app sees it (thread viewer brief 1, T3 and T8): a tools/thread store and build, cached on the signature of the thread's
+inputs (the records, stamps and decisions directories, the snapshot, the model and the polarity file) and on the repo index's version, so a
 change to any tracked file an address reads also rebuilds. Every address resolves through Build.resolve, address_hash and why_unresolved,
 the functions `fy thread` uses; nothing here re-derives what the library derives.
+
+T8's documents (graph, record, status, why) are read from the generated files as written where the brief says "as written", and otherwise
+from the build. Each carries `behind`: null when the generated thread is what `fy thread build` would write now, else the brief's message and
+the generated paths a build would write or remove. "Behind its inputs" is decided by content, not file times: a checkout or a touch changes
+a time and nothing a build would write.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import threading
 import time
 from pathlib import Path
@@ -18,6 +25,12 @@ INPUT_DIRS = (st.RECORDS_DIR, st.STAMPS_DIR, st.DECISIONS_DIR)
 INPUT_FILES = (st.SNAPSHOT_PATH, st.MODEL_PATH, build.POLARITY_PATH)
 FRESH_S = 0.5  # s: within this long of the last check the cached build is reused without walking the inputs again (as the repo index)
 VALUE_MAX = 256 * 1024  # bytes of canonical JSON: a larger value is answered by its hash and size only, never clipped
+BEHIND = "the generated thread is behind its inputs: run `python tools/fy thread build`"
+GRAPH_PATH = "thread/graph.json"
+STATUS_PATH = "thread/STATUS.md"
+GENERATED_DIRS = ("thread/derived", "thread/dossiers")  # write_outputs removes a file here that the build no longer makes
+STAMP_ID = re.compile(r"([0-9]{4})([0-9]{2})([0-9]{2})-([0-9]{2})([0-9]{2})")  # thread-stamp/1's pattern; the id encodes the time (CONVENTIONS section 6)
+REWORK = ("stale", "drifted", "unknown")
 
 
 def _tree_sig(base: Path):
@@ -71,6 +84,130 @@ class ThreadCache:
 
     def has_thread(self) -> bool:
         return (self.root / "thread").is_dir()
+
+    # ---- T8: is the generated thread behind its inputs?
+    def _outputs_sig(self):
+        files = []
+        for rel in (GRAPH_PATH, STATUS_PATH):
+            try:
+                s = (self.root / rel).stat()
+                files.append((rel, s.st_mtime_ns, s.st_size))
+            except OSError:
+                files.append((rel, None))
+        return tuple(files), tuple(_tree_sig(self.root / d) for d in GENERATED_DIRS)
+
+    def behind(self) -> dict | None:
+        """None when every generated thread file holds what a fresh build would write and none is left over; else the message, the paths
+        that differ (sorted) and the thread's error count (a thread with errors cannot be rebuilt, so it is behind whatever is written)."""
+        b = self.get()
+        key = (self.sig, self._outputs_sig())
+        with self.lock:
+            if getattr(self, "_behind_key", None) == key:
+                return self._behind
+        if b.errors:
+            out = {"message": BEHIND, "outputs": [], "errors": len(b.errors)}
+        else:
+            differ = []
+            for rel, data in b.outputs.items():
+                try:
+                    if (self.root / rel).read_bytes() != data:
+                        differ.append(rel)
+                except OSError:
+                    differ.append(rel)
+            for d in GENERATED_DIRS:
+                base = self.root / d
+                if base.is_dir():
+                    differ += [f"{d}/{p.name}" for p in base.iterdir() if p.is_file() and f"{d}/{p.name}" not in b.outputs]
+            out = {"message": BEHIND, "outputs": sorted(differ), "errors": 0} if differ else None
+        with self.lock:
+            self._behind_key, self._behind = key, out
+        return out
+
+    def written(self, rel: str, b: build.Build):
+        """(the generated file's bytes as written, "file"), else the fresh build's bytes ("build"), else (None, None)."""
+        try:
+            return (self.root / rel).read_bytes(), "file"
+        except OSError:
+            data = b.outputs.get(rel)
+            return (data, "build") if data is not None else (None, None)
+
+
+# ---- T8: the thread API's documents
+
+def stamp_time(name: str):
+    """'YYYY-MM-DDTHH:MM' from a stamp id (the id encodes the time), or None for a name that is not one."""
+    m = STAMP_ID.fullmatch(name)
+    return f"{m[1]}-{m[2]}-{m[3]}T{m[4]}:{m[5]}" if m else None
+
+
+def graph_doc(cache: ThreadCache) -> dict:
+    b = cache.get()
+    data, source = cache.written(GRAPH_PATH, b)
+    return {"graph": json.loads(data) if data is not None else None, "graph_source": source, "behind": cache.behind()}
+
+
+def stamps_of(b: build.Build, work: str) -> list:
+    """Every schema-valid stamp of a work item, newest first; the newest by name is the baseline (CONVENTIONS section 8)."""
+    out = []
+    for i, (name, d) in enumerate(reversed(b.store.stamps.get(work, []))):
+        out.append({"stamp": name, "file": f"{st.STAMPS_DIR}/{work}/{name}.json", "time": stamp_time(name), "baseline": i == 0,
+                    "pinned": d["pinned"], "by": d["by"], "note": d["note"], "consumes": [{"address": c["address"], "hash": c["hash"]} for c in d["consumes"]]})
+    return out
+
+
+def record_doc(cache: ThreadCache, id: str):
+    """The record's page data, or None when no record has the id."""
+    b = cache.get()
+    s = b.store
+    if id not in s.records:
+        return None
+    rec, rel = s.records[id], s.files[id]
+    out = {"id": id, "kind": rec.get("kind"), "status": rec.get("status"), "file": rel,
+           "authored": (cache.root / rel).read_bytes().decode("utf-8"), "behind": cache.behind()}
+    for key, path in (("derived", f"thread/derived/{id}.json"), ("dossier", f"thread/dossiers/{id}.md")):
+        data, source = cache.written(path, b)
+        out[key] = None if data is None else (json.loads(data) if key == "derived" else data.decode("utf-8"))
+        out[f"{key}_file"], out[f"{key}_source"] = path, source
+    if out["kind"] == "work_item":
+        out["stamps"] = stamps_of(b, id)
+    return out
+
+
+def _issues(b) -> list:
+    return [i.to_dict() for i in sorted(b.issues, key=lambda i: (i.level, i.code, i.ids, i.message))]  # STATUS.md's order
+
+
+def status_doc(cache: ThreadCache) -> dict:
+    """STATUS.md's sections as data, from the build (render.Context.status is the Markdown of the same fields)."""
+    b = cache.get()
+    by_kind = {}
+    for r in b.recs.values():
+        by_kind[r["kind"]] = by_kind.get(r["kind"], 0) + 1
+    rework = [{"id": i, "status": w["status"], "stamp": w["stamp"], "pinned": w["pinned"], "moved": w["moved"]}
+              for i, w in sorted(b.work.items()) if w["status"] in REWORK]
+    unsourced = []
+    if not b.errors:
+        for i, srec in sorted(b.sourcing.items()):
+            if srec["sourcing"] == "unsourced":
+                unsourced.append({"id": i, "consumers": [{"id": w, "status": b.recs[w]["status"], "work_status": b.work[w]["status"]} for w in b.docs[i]["consumed_by"]]})
+    return {"summary": {"records": len(b.recs), "work_items": len(b.work), "rework": len(rework), "errors": len(b.errors), "warnings": len(b.warnings)},
+            "by_kind": by_kind, "rework": rework, "budgets": None if b.errors else b.budgets, "unsourced": unsourced,
+            "proposed": [{"id": i, "kind": r["kind"]} for i, r in sorted(b.recs.items()) if r["status"] == "proposed"],
+            "problems": _issues(b), "behind": cache.behind()}
+
+
+def why_doc(cache: ThreadCache, id: str):
+    """(HTTP status, document). 200: {"why": what `fy thread why --json` prints, "behind"}; 404 no such record; 400 not a work item; 409 the
+    thread has errors (the command prints them and exits 1)."""
+    b = cache.get()
+    if id not in b.store.records:
+        return 404, {"error": f"no record {id!r}"}
+    if b.errors:
+        return 409, {"error": "the thread has errors, so no work status is derived", "errors": [i.to_dict() for i in b.errors], "behind": cache.behind()}
+    r = b.recs.get(id)
+    if r is None or r["kind"] != "work_item":
+        return 400, {"error": f"{id} is not a work item ({b.store.records[id].get('kind')})"}
+    return 200, {"why": {"id": id, **b.work[id], "unsourced": b.unsourced_of(id)}, "behind": cache.behind()}
 
 
 def file_of(b: build.Build, source: str):

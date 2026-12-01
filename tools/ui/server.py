@@ -10,6 +10,7 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
+    GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>; each says whether the generated thread is behind
     *    /api/...           every other API route passes through to the roadmap App unchanged (state, node, events, open, pins, pin, unpin)
 
 It writes nothing to the repo. The only write any route can cause is the roadmap's own pins file, through the roadmap's routes.
@@ -81,7 +82,32 @@ class App:
             "/api/ui/index": ("GET", self._index), "/api/ui/file": ("GET", self._read), "/api/ui/history": ("GET", self._history),
             "/api/ui/commits": ("GET", self._commits), "/api/ui/status": ("GET", self._status), "/api/ui/open": ("POST", self._open),
             "/api/ui/events": ("GET", self._events), "/api/ui/address": ("GET", self._address), "/api/ui/peek": ("GET", self._peek),
+            "/api/thread/graph": ("GET", self._thread(lambda: _json(200, threadview.graph_doc(self.thread)))),
+            "/api/thread/status": ("GET", self._thread(lambda: _json(200, threadview.status_doc(self.thread)))),
         })
+        self.prefix_routes = {  # "/api/thread/<name>/<one id>": the rest of the path is one percent-encoded id, matched exactly
+            "/api/thread/record/": ("GET", self._record),
+            "/api/thread/why/": ("GET", self._why),
+        }
+
+    # ---- T8: the thread API
+    def _thread(self, fn):
+        def handler(query=None, h=None):
+            if not self.thread.has_thread():
+                return _error(404, "this root has no thread/ directory")
+            return fn()
+        return handler
+
+    def _record(self, id) -> Response:
+        if not self.thread.has_thread():
+            return _error(404, "this root has no thread/ directory")
+        d = threadview.record_doc(self.thread, id)
+        return _json(200, d) if d is not None else _error(404, f"no record {id!r}")
+
+    def _why(self, id) -> Response:
+        if not self.thread.has_thread():
+            return _error(404, "this root has no thread/ directory")
+        return _json(*threadview.why_doc(self.thread, id))
 
     # ---- T3: addresses and peeks
     def _address(self, query, h) -> Response:
@@ -226,7 +252,14 @@ class App:
     def _own_api(self, method, path, query, h) -> Response:
         route = self.routes.get(path)
         if route is None:
-            return _error(404, "no such endpoint")
+            prefix = next((p for p in self.prefix_routes if path.startswith(p)), None)
+            rest = unquote(path[len(prefix):]) if prefix else ""
+            if not rest or "/" in rest or "\\" in rest:
+                return _error(404, "no such endpoint")
+            allowed, by_id = self.prefix_routes[prefix]
+            if method != allowed:
+                return _error(405, "method not allowed")
+            return by_id(rest)
         allowed, fn = route
         if method != allowed:
             return _error(405, "method not allowed")
