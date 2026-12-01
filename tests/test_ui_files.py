@@ -159,7 +159,7 @@ def test_mentions_list_the_lines_naming_the_path(tmp_path):
     root = make_repo(tmp_path / "r", {**FILES, "notes/m.md": "see notes/a.md here\nand again notes/a.md\n"})
     m = get(app_for(root), file_url("notes/a.md")).json()["mentions"]
     assert {"path": "notes/m.md", "line": 1, "text": "see notes/a.md here"} in m and all(x["path"] != "notes/a.md" for x in m)
-    assert [x["path"] for x in get(app_for(root), file_url("data/raw.csv")).json()["mentions"]] == ["data/s.yaml"]  # its banner names it
+    assert [x["path"] for x in get(app_for(root), file_url("data/raw.csv")).json()["mentions"]] == ["CONVENTIONS.md", "data/s.yaml"]  # the kinds table and its banner name it
     assert get(app_for(root), file_url("top.md")).json()["mentions"] == []
 
 

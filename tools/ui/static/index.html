@@ -15,20 +15,20 @@
   --c-done: #0072B2; --c-in_progress: #56B4E9; --c-active: #E69F00; --c-ready: #009E73; --c-expandable: #CC79A7;
   --c-blocked: #D55E00; --c-not_started: #A6A6A6; --c-unknown: #F0E442; --c-superseded: #D9D9D9; --c-stale: #FFFFFF;
   --on-done: #ffffff; --on-other: #000000;
-  --k-generated: #6a5acd; --k-authored: #2e7d32; --k-unmarked: #8c8c88;
+  --k-generated: #6a5acd; --k-authored: #2e7d32; --k-unmarked: #8c8c88; --k-event: #9a6700; --k-imported: #0e7490;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 :root[data-theme="dark"] {
   --bg: #161614; --panel: #1f1f1c; --panel2: #292926; --ink: #ecebe6; --muted: #a9a8a0; --line: #45443f; --accent: #6db2ff; --focus-ring: #6db2ff;
   --card: #262623; --shadow: 0 1px 2px rgba(0,0,0,.6); --pin: #f0b429; --thread: #e0a93a; --thread-soft: rgba(224,169,58,.14);
-  --k-generated: #a99cff; --k-authored: #7fcf86; --k-unmarked: #a9a8a0;
+  --k-generated: #a99cff; --k-authored: #7fcf86; --k-unmarked: #a9a8a0; --k-event: #e3b341; --k-imported: #5fc4d6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #161614; --panel: #1f1f1c; --panel2: #292926; --ink: #ecebe6; --muted: #a9a8a0; --line: #45443f; --accent: #6db2ff; --focus-ring: #6db2ff;
     --card: #262623; --shadow: 0 1px 2px rgba(0,0,0,.6); --pin: #f0b429; --thread: #e0a93a; --thread-soft: rgba(224,169,58,.14);
-    --k-generated: #a99cff; --k-authored: #7fcf86; --k-unmarked: #a9a8a0;
+    --k-generated: #a99cff; --k-authored: #7fcf86; --k-unmarked: #a9a8a0; --k-event: #e3b341; --k-imported: #5fc4d6;
   }
 }
 * { box-sizing: border-box; }
@@ -85,6 +85,7 @@ h2.sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; co
 .chip { display: inline-flex; gap: 5px; align-items: center; max-width: 100%; padding: 1px 8px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); font-size: 12.5px; }
 .kind { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 0 6px; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap; }
 .kind.generated { color: var(--k-generated); } .kind.authored { color: var(--k-authored); } .kind.unmarked { color: var(--k-unmarked); }
+.kind.event { color: var(--k-event); } .kind.imported { color: var(--k-imported); }
 .dirty { color: var(--c-active); font-weight: 700; }
 .s-done { background: var(--c-done); color: var(--on-done); } .s-in_progress { background: var(--c-in_progress); color: var(--on-other); }
 .s-active { background: var(--c-active); color: var(--on-other); } .s-ready { background: var(--c-ready); color: var(--on-other); }
@@ -188,6 +189,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-files .tree .meta { color: var(--muted); font-size: 11px; flex: none; }
 .sec-files .tree .mk { width: 8px; flex: none; text-align: center; font-size: 11px; }
 .sec-files .tree .mk.gen { color: var(--k-generated); } .sec-files .tree .mk.auth { color: var(--k-authored); } .sec-files .tree .mk.unm { color: var(--k-unmarked); }
+.sec-files .tree .mk.evt { color: var(--k-event); } .sec-files .tree .mk.imp { color: var(--k-imported); }
 .sec-files .tree .recent { color: var(--thread); font-size: 10px; flex: none; }
 .sec-files .content { overflow: auto; min-height: 0; }
 .sec-files .filepage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; padding: 16px 22px 40px; }

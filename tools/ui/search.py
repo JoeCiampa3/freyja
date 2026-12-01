@@ -23,7 +23,7 @@ GROUP_MAX = 25  # results shown per title or path group
 TEXT_FILES_MAX = 40  # files listed in the text group
 TEXT_LINES_MAX = 4  # lines shown per file in the text group
 SNIPPET = 220  # characters of a line shown
-KIND_RANK = {"authored": 0, "unmarked": 1, "generated": 2}
+KIND_RANK = {"authored": 0, "event": 1, "imported": 1, "unmarked": 1, "generated": 2}  # written by hand first, rebuilt last (AF4 adds the middle two)
 
 
 class SearchIndex:

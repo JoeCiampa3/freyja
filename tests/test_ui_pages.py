@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 import pytest
 from test_ui_harness import BROWSER, app_page
-from test_ui_repo import FILES, app_for, git, make_repo
+from test_ui_repo import FILES, KIND_FILES, app_for, git, make_repo
 
 pytestmark = pytest.mark.skipif(BROWSER is None, reason="no Chromium-family browser (msedge, chrome, chromium) found; the page tests need one")
 
@@ -33,7 +33,7 @@ def targets_for(app, root):
 
 @pytest.fixture(scope="module")
 def fx(tmp_path_factory):
-    root = make_repo(tmp_path_factory.mktemp("pages") / "r", {**FILES, **EXTRA})
+    root = make_repo(tmp_path_factory.mktemp("pages") / "r", {**FILES, **KIND_FILES, **EXTRA})
     return root
 
 
@@ -47,7 +47,22 @@ def test_the_files_section(fx, tmp_path):
     check("the files tab is current", $("#nav a[aria-current=page]").dataset.sec === "files");
     check("the root page lists the top directories with their descriptions", $$(".dirlist tr").some((tr) => tr.textContent.includes("notes/") && tr.textContent.includes("hand-written notes")));
     check("the layout problem is shown", document.body.textContent.includes("ghost/: the layout row names no existing path"));
-    check("every root file carries its kind", $$(".dirlist .kind").length >= 2 && $$(".dirlist .kind").every((k) => ["generated", "authored", "unmarked"].includes(k.textContent)));
+    check("every root file carries its kind", $$(".dirlist .kind").length >= 2 && $$(".dirlist .kind").every((k) => ["generated", "authored", "event", "imported", "unmarked"].includes(k.textContent)));
+    check("the kind problems are shown", document.body.textContent.includes("data/code.py: a GENERATED banner on a file the kinds table calls authored") && document.body.textContent.includes("`nothing/**`: no tracked file matches"));
+    // AF4: the four kinds and unmarked, with the kinds table's Made by
+    await go("#/files/" + encodeURIComponent("data/raw.csv"));
+    const kindSec = () => $$(".side section").find((s) => s.querySelector("h2") && s.querySelector("h2").textContent === "Kind");
+    check("an imported file says so", $(".filehead .kind").textContent === "imported");
+    check("its side panel gives the kinds-table row and its Made by", kindSec() && kindSec().textContent.includes("data/raw.csv") && kindSec().textContent.includes("a supplier's export"), kindSec() && kindSec().textContent);
+    await go("#/files/" + encodeURIComponent("notes/events/e1.json"));
+    check("an event file says so, in the badge and the tree", $(".filehead .kind").textContent === "event" && $$(".tree .mk.evt").length >= 1);
+    check("its Made by is shown", kindSec() && kindSec().textContent.includes("fy note"));
+    await go("#/files/" + encodeURIComponent("data/vendor/deep/x.txt"));
+    check("a ** pattern reaches a deep file", $(".filehead .kind").textContent === "imported" && $$(".tree .mk.imp").length >= 1);
+    await go("#/files/" + encodeURIComponent("data/code.py"));
+    check("a banner the table contradicts is a problem on the file's page", $(".filepage").textContent.includes("a GENERATED banner on a file the kinds table calls authored"));
+    await go("#/files/" + encodeURIComponent("data/runs/r1/other.json"));
+    check("an unmarked file says no rule covers it", $(".filehead .kind").textContent === "unmarked" && kindSec() && kindSec().textContent.includes("No banner"));
     await go("#/files/notes");
     check("a directory page shows its CONVENTIONS row", $(".sec-files .content h1").textContent === "notes/" && $(".sec-files .content header").textContent.includes("hand-written notes"));
     check("the tree opens the current directory", $$(".tree .row.cur a").some((a) => a.textContent === "notes/"));
@@ -58,6 +73,7 @@ def test_the_files_section(fx, tmp_path):
     check("the contents list the headings", $$(".toc a").map((a) => a.textContent).join("|") === "The note|First|Second|Deeper", $$(".toc a").map((a) => a.textContent));
     check("ids in prose are linked, in fences not", $(".md p .ref") !== null && $(".md pre .ref") === null);
     check("the kind badge says authored", $(".filehead .kind").textContent === "authored");
+    check("an authored-by-directory file names its layout row", kindSec() && kindSec().textContent.includes("notes/"));
     check("history lists the commits", $$(".side section")[2 - 0] && $$(".side li").length >= 1);
     await go("#/files/" + encodeURIComponent("notes/a.md"));
     check("history of a.md has its commits", $$(".side section").find((s) => s.textContent.startsWith("History")).querySelectorAll("li").length === D.history_n);
@@ -91,7 +107,7 @@ def test_the_files_section(fx, tmp_path):
     """
     out = app_page(tmp_path, app, targets, script, data={"gen": gen, "history_n": history_n}, start="#/files")
     assert out["fails"] == [], out["fails"][:8]
-    assert out["checks"] >= 22
+    assert out["checks"] >= 31
     assert all("/api/ui/peek" in u or "/api/ui/open" in u for u in out["uncaptured"]), out["uncaptured"][:5]
 
 

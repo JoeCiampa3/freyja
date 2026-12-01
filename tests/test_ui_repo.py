@@ -2,8 +2,9 @@
 Thread viewer brief 1, T2: the repo index, the file reader, history, commits, status and open (tools/ui/repo.py, routes in tools/ui/server.py).
 Fixture roots are real git repositories made in tmp_path; every request goes through App.handle(), no socket.
 
-Gates: G-A2 (read-only: the root is byte-identical after a hostile session), G-A3 (the whitelist), G-A4 (kinds), G-A5 (directory
-descriptions read from CONVENTIONS section 2 at request time).
+Gates: G-A2 (read-only: the root is byte-identical after a hostile session), G-A3 (the whitelist), G-A4 (kinds; from Amendment 1's AF4, the
+order banner, kinds table, directory row, unmarked, with gate G-AF4), G-A5 (directory descriptions read from CONVENTIONS section 2 at request
+time).
 
 Run from the repo root:
     python -m pytest tests/test_ui_repo.py
@@ -35,9 +36,31 @@ LAYOUT = """# CONVENTIONS
 | `notes/gen/` | generated notes | generated |
 | `data/` | measurements | imported |
 | `ghost/` | a directory that does not exist | authored |
+| `misc/` | odds and ends | authored, except the odd one |
+
+**Kinds of tracked file.** A file's kind is decided in this order: banner, then this table, then the directory row, else unmarked.
+
+| Patterns | Kind | Made by |
+|---|---|---|
+| `**/README.md` | authored | |
+| `CONVENTIONS.md`, `**/.gitignore` | authored | |
+| `notes/events/*.json` | event | `fy note` |
+| `data/runs/*/summary.json` | event | `fy run` |
+| `data/raw.csv`, `data/vendor/**` | imported | a supplier's export |
+| `data/code.py` | authored | |
+| `nothing/**` | event | |
 
 ## 3. Identifiers
 """
+
+KIND_FILES = {  # the kinds table's cases; a fixture of their own, so the shared FILES stay as the other tests know them
+    "notes/events/e1.json": '{"note": 1}\n',
+    "notes/sub/README.md": "# Sub\n",
+    "data/runs/r1/summary.json": '{"run": 1}\n',
+    "data/runs/r1/other.json": '{"run": 2}\n',
+    "data/vendor/deep/x.txt": "x\n",
+    "misc/x.txt": "x\n",
+}
 
 FILES = {
     "CONVENTIONS.md": LAYOUT,
@@ -121,17 +144,84 @@ def test_the_index_lists_exactly_the_tracked_files_with_sizes(fx):
     assert "ignored.txt" not in tracked and "untracked.md" not in tracked and idx["problems"] == []
 
 
-def test_kinds_follow_the_banner_and_the_layout_table(fx):
-    files = {f["path"]: f for f in get(app_for(fx), "/api/ui/index").json()["files"]}
-    want = {"notes/a.md": "authored", "notes/b.yaml": "authored", "notes/gen/out.md": "generated", "notes/gen/plain.txt": "unmarked",
-            "data/m.json": "generated", "data/raw.csv": "unmarked", "data/s.yaml": "generated", "data/code.py": "generated",
-            "data/img.png": "unmarked", "top.md": "unmarked", "CONVENTIONS.md": "unmarked", ".gitignore": "unmarked"}
+def test_kinds_follow_the_banner_then_the_kinds_table_then_the_directory_row(tmp_path):
+    root = make_repo(tmp_path / "r", {**FILES, **KIND_FILES})
+    idx = get(app_for(root), "/api/ui/index").json()
+    files = {f["path"]: f for f in idx["files"]}
+    want = {"notes/a.md": "authored", "notes/b.yaml": "authored", "notes/gen/out.md": "generated", "notes/gen/plain.txt": "generated",
+            "notes/events/e1.json": "event", "notes/sub/README.md": "authored", "misc/x.txt": "authored",
+            "data/m.json": "generated", "data/raw.csv": "imported", "data/vendor/deep/x.txt": "imported", "data/s.yaml": "generated",
+            "data/code.py": "generated", "data/runs/r1/summary.json": "event", "data/runs/r1/other.json": "unmarked",
+            "data/img.png": "unmarked", "top.md": "unmarked", "CONVENTIONS.md": "authored", ".gitignore": "authored"}
     assert {p: files[p]["kind"] for p in want} == want
+    assert files["notes/gen/out.md"]["kind_from"] == {"source": "banner"}
+    assert files["notes/events/e1.json"]["kind_from"] == {"source": "table", "pattern": "notes/events/*.json", "made_by": "`fy note`"}
+    assert files["data/vendor/deep/x.txt"]["kind_from"] == {"source": "table", "pattern": "data/vendor/**", "made_by": "a supplier's export"}
+    assert files[".gitignore"]["kind_from"] == {"source": "table", "pattern": "**/.gitignore", "made_by": ""}
+    assert files["notes/a.md"]["kind_from"] == {"source": "directory", "dir": "notes/"}
+    assert files["misc/x.txt"]["kind_from"] == {"source": "directory", "dir": "misc/"}  # the row's first word decides
+    assert files["data/img.png"]["kind_from"] is None and files["top.md"]["kind_from"] is None  # `data/` is imported: only authored or generated rows count
+    assert idx["kind_problems"] == ["`nothing/**`: no tracked file matches this kinds-table row",
+                                    "data/code.py: a GENERATED banner on a file the kinds table calls authored (`data/code.py`)"]
+    assert get(app_for(root), file_url("data/code.py")).json()["kind_problems"] == [idx["kind_problems"][1]]
+    assert get(app_for(root), file_url("data/raw.csv")).json()["kind_problems"] == []
     assert files["notes/gen/out.md"]["banner"] == {"text": "GENERATED by tools/x from notes/a.md (inputs sha256:0123456789ab). Do not edit; change the inputs and rebuild.",
                                                    "tool": "tools/x", "inputs": "0123456789ab"}
     assert files["data/s.yaml"]["banner"]["tool"] == "tools/y" and files["data/s.yaml"]["banner"]["inputs"] == "111111111111"
     assert files["data/m.json"]["banner"] == {"text": "analysis/m.py", "tool": "analysis/m.py", "inputs": "abcdefabcdef"}
     assert files["notes/a.md"]["banner"] is None
+
+
+def test_the_kinds_table_is_read_at_request_time(tmp_path):
+    root = make_repo(tmp_path / "r", {**FILES, **KIND_FILES})
+    app = app_for(root)
+    assert {f["path"]: f["kind"] for f in get(app, "/api/ui/index").json()["files"]}["data/raw.csv"] == "imported"
+    text = (root / "CONVENTIONS.md").read_text(encoding="utf-8").replace("| `data/raw.csv`, `data/vendor/**` | imported |", "| `data/raw.csv`, `data/vendor/**` | event |")
+    (root / "CONVENTIONS.md").write_text(text, encoding="utf-8", newline="\n")
+    assert {f["path"]: f["kind"] for f in get(app, "/api/ui/index").json()["files"]}["data/raw.csv"] == "event"
+
+
+def test_the_two_tables_are_read_apart():
+    text = LAYOUT
+    assert [r["dir"] for r in repo._table_rows(text)] == ["notes/", "notes/gen/", "data/", "ghost/", "misc/"]
+    rows = repo.kind_table(text)
+    assert [r["patterns"] for r in rows][:3] == [["**/README.md"], ["CONVENTIONS.md", "**/.gitignore"], ["notes/events/*.json"]]
+    assert [r["kind"] for r in rows] == ["authored", "authored", "event", "event", "imported", "authored", "event"]
+    assert repo.kind_table("# no section 2\n") == [] and repo.kind_table(LAYOUT.split("**Kinds")[0]) == []
+
+
+@pytest.mark.parametrize("pattern,path,ok", [
+    ("**/README.md", "README.md", True), ("**/README.md", "a/b/README.md", True), ("**/README.md", "a/README.md.bak", False),
+    ("**/README.md", "a/xREADME.md", False),
+    ("thread/stamps/*/*.json", "thread/stamps/w/x.json", True), ("thread/stamps/*/*.json", "thread/stamps/x.json", False),
+    ("thread/stamps/*/*.json", "thread/stamps/a/b/x.json", False),
+    ("sim/scripts/**", "sim/scripts/a.py", True), ("sim/scripts/**", "sim/scripts/d/a.py", True), ("sim/scripts/**", "sim/scriptsx/a.py", False),
+    ("data/envelope/*_coronal.png", "data/envelope/leg_coronal.png", True), ("data/envelope/*_coronal.png", "data/envelope/x/leg_coronal.png", False),
+    ("CLAUDE.md", "CLAUDE.md", True), ("CLAUDE.md", "docs/CLAUDE.md", False), ("a.b", "axb", False),
+])
+def test_kind_patterns_are_the_conventions_globs(pattern, path, ok):
+    assert repo.glob_match(pattern, path) is ok
+
+
+def test_g_af4_every_kinds_row_matches_a_tracked_file_or_is_reported():
+    """G-AF4 on the real repo: every pattern row matches a tracked file or is reported; the counts per kind by top directory and every unmarked
+    file are printed for the memo."""
+    app = server.App(REPO, port=PORT, token="t", opener=lambda p: None)
+    idx = get(app, "/api/ui/index").json()
+    rows = repo.kind_table((REPO / "CONVENTIONS.md").read_text(encoding="utf-8"))
+    assert len(rows) >= 15 and {r["kind"] for r in rows} <= set(repo.KINDS)
+    paths = [f["path"] for f in idx["files"]]
+    for r in rows:
+        hit = any(repo.glob_match(p, f) for p in r["patterns"] for f in paths)
+        assert hit or ("`" + "`, `".join(r["patterns"]) + "`: no tracked file matches this kinds-table row") in idx["kind_problems"], r["patterns"]
+    counts = {}
+    for f in idx["files"]:
+        top = f["path"].split("/")[0] if "/" in f["path"] else "(root)"
+        counts.setdefault(top, {}).setdefault(f["kind"], 0)
+        counts[top][f["kind"]] += 1
+    print("G-AF4 counts:", json.dumps(counts, sort_keys=True))
+    print("G-AF4 kind problems:", json.dumps(idx["kind_problems"]))
+    print("G-AF4 unmarked:", json.dumps([f["path"] for f in idx["files"] if f["kind"] == "unmarked"]))
 
 
 def test_the_declared_schema_is_found_through_the_schemas_dollar_id(fx):
@@ -177,7 +267,7 @@ def test_directory_descriptions_are_read_from_the_layout_table_at_request_time(f
     assert idx["dirs"]["notes"] == {"description": "hand-written notes", "kind": "authored"}
     assert idx["dirs"]["notes/gen"] == {"description": "generated notes", "kind": "generated"}
     assert idx["dirs"]["data"]["description"] == "measurements"
-    assert idx["layout_problems"] == ["ghost/: the layout row names no existing path"]
+    assert idx["layout_problems"] == ["ghost/: the layout row names no existing path", "misc/: the layout row names no existing path"]  # misc/ is KIND_FILES'
     text = (fx / "CONVENTIONS.md").read_text(encoding="utf-8").replace("hand-written notes", "notes by hand")
     (fx / "CONVENTIONS.md").write_text(text, encoding="utf-8", newline="\n")
     assert get(app, "/api/ui/index").json()["dirs"]["notes"]["description"] == "notes by hand"
@@ -188,7 +278,8 @@ def test_no_layout_text_is_copied_into_tools_ui():
     section = conv.split("## 2. Layout", 1)[1].split("\n## ", 1)[0]
     holds = [c.strip() for line in section.splitlines() if line.startswith("| `") for c in [line.strip("|").split("|")[1]]]
     code = "".join(p.read_text(encoding="utf-8") for p in (REPO / "tools" / "ui").rglob("*") if p.is_file() and p.suffix in (".py", ".js", ".html"))
-    leaked = [h for h in holds if len(h) > 24 and h[:40] in code]
+    made_by = [r["made_by"] for r in repo.kind_table(conv)]
+    leaked = [h for h in holds + made_by if len(h) > 24 and h[:40] in code]
     assert leaked == []
 
 
