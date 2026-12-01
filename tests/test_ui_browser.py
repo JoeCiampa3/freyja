@@ -12,7 +12,8 @@ import json
 import re
 
 import pytest
-from test_roadmap_viewer import BROWSER, dump_dom
+import test_ui_harness as harness
+from test_ui_harness import BROWSER, page_out, run_page
 
 from roadmap import fixture
 from ui import server
@@ -21,14 +22,6 @@ PORT = 8765
 HOST = {"Host": f"127.0.0.1:{PORT}"}
 
 pytestmark = pytest.mark.skipif(BROWSER is None, reason="no Chromium-family browser (msedge, chrome, chromium) found; the UI tests need one")
-
-
-def read_out(dom):
-    m = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
-    assert m, "the page produced no output; DOM began: " + dom[:300]
-    text = m.group(1).replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
-    assert text != "pending", "the test script did not run to the end"
-    return json.loads(text)
 
 
 def captured(app, targets):
@@ -80,6 +73,26 @@ ROADMAP_BOOT = r"""
 """
 
 
+def test_pages_share_one_browser_and_nothing_else(tmp_path):
+    """AF1: the harness launches one browser per test process; each page gets a fresh context, so storage does not carry over."""
+    a = tmp_path / "a"
+    a.mkdir()
+    first = run_page(a, {}, 'extra.before = localStorage.getItem("k"); localStorage.setItem("k", "set"); extra.after = localStorage.getItem("k");')
+    b = tmp_path / "b"
+    b.mkdir()
+    second = run_page(b, {}, 'extra.before = localStorage.getItem("k");')
+    assert first["fails"] == [] and second["fails"] == []
+    assert first["before"] is None and first["after"] == "set" and second["before"] is None
+    assert len(harness.LAUNCHES) == 1 and harness.LAUNCHES[0].proc.poll() is None
+
+
+def test_a_script_that_never_finishes_fails_with_the_dom(tmp_path, monkeypatch):
+    monkeypatch.setattr(harness, "BROWSER_TIMEOUT_S", 3)
+    with pytest.raises(pytest.fail.Exception, match="did not run to the end"):
+        run_page(tmp_path, {}, "await new Promise(() => {});")
+    assert run_page(tmp_path, {}, "check('the browser still serves the next page', true);")["fails"] == []
+
+
 def test_the_roadmap_page_through_the_composed_app_passes_the_roadmap_boot_checks(tmp_path):
     root = tmp_path / "fx"
     fixture.generate(80, root, seed=5)
@@ -100,5 +113,5 @@ def test_the_roadmap_page_through_the_composed_app_passes_the_roadmap_boot_check
     html = html[:first] + stub + html[first:]
     html = html.replace("</body>", ROADMAP_BOOT + "</body>") if "</body>" in html else html + ROADMAP_BOOT
     (site / "index.html").write_text(html, encoding="utf-8")
-    out = read_out(dump_dom((site / "index.html").resolve().as_uri(), tmp_path))
+    out = page_out((site / "index.html").resolve().as_uri())
     assert out["fails"] == [] and out["checks"] == 5, out
