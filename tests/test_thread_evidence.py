@@ -295,3 +295,13 @@ def test_the_real_cases_are_unflagged_and_not_required():
     b = build.build_root(Path(__file__).resolve().parents[1])
     cases = [d for d in b.docs.values() if d["kind"] == "load_case" and "zone" not in d["source"]]  # the fall cases are flagged: tests/test_fall_cases.py
     assert cases and {d["sourcing"] for d in cases} == {"not_required"} and warnings(b) == []
+
+
+def test_the_numbered_clauses_of_adr_0007_and_adr_0042_resolve():
+    """Memo 79 finding 1, approved by Joe: their clause labels are bold runs, so a load case can cite them. Every label, D1 to the last."""
+    b = build.build_root(Path(__file__).resolve().parents[1])
+    for id, last in (("adr-0007", 11), ("adr-0042", 6)):
+        body = b.store.decision_bodies[id]
+        assert [n for n in range(1, last + 1) if not evidence.has_clause(body, f"D{n}")] == [], id
+        assert not evidence.has_clause(body, f"D{last + 1}"), id
+    assert evidence.has_clause(b.store.decision_bodies["adr-0042"], "D1") and evidence.has_clause(b.store.decision_bodies["adr-0007"], "D1")

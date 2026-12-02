@@ -41,10 +41,10 @@ below is copied from the memo or file named beside it.
 
 ## Decision
 
-D1. **Authority.** The sheet (Dumas via the sheet) sets every dimension and mass. The v2 sculpt (`data/makehuman/freyja-body-v2.obj`, unposed, 13,380 body vertices, topology identical to `base.obj`'s body)
+**D1.** **Authority.** The sheet (Dumas via the sheet) sets every dimension and mass. The v2 sculpt (`data/makehuman/freyja-body-v2.obj`, unposed, 13,380 body vertices, topology identical to `base.obj`'s body)
 supplies shape only. ANSUR II (already in `data/`) only places mesh features and cross-checks. No other source.
 
-D2. **Registration.** Piecewise axial stretch onto the sheet's joint-centre nodes, never a uniform scale; cross-sections unchanged. Legs get a horizontal shear, arms a rigid rotation per segment about its
+**D2.** **Registration.** Piecewise axial stretch onto the sheet's joint-centre nodes, never a uniform scale; cross-sections unchanged. Legs get a horizontal shear, arms a rigid rotation per segment about its
 proximal joint centre onto the model's zero-pose axis (the mesh is in an A-pose: the upper arm 43.2 deg and the forearm 56.2 deg from vertical; a shear would inflate sections by 1/cos of the angle), then an
 axial stretch; the hand takes the forearm's rotation and no stretch, and is the whole hand (the sheet's 74.6 mm is the SCS length). An 8% stretch gate per leg and trunk sub-segment; **the arm gate is
 2 x sigma / sheet length with sigma = 17.3 mm (the knee anchor SD, a stated assumption set before the result: 13.6% for the upper arm, 13.3% for the forearm).** The arm result: upper arm 1.1244, forearm 1.1198, so
@@ -53,29 +53,29 @@ the trunk registration), on or near the skin, so an arm segment's axis runs near
 re-sculpt of the arm-length sliders would remove the stretch (memo 39). Anchors: knee chords; hip crotch apex + ANSUR (Dumas GT +8 mm check); CJC ANSUR cervicale less the Dumas C7 offset; ankle on the ANSUR malleolus ratio (unmeasured); trunk map slope 1; head
 and neck keeps the sheet length.
 
-D3. **Uncertainty.** Anchor SDs from ANSUR; Monte Carlo N = 200; results reported nominal and robust; volume range gate 10%. The thorax and head stretches are known to about +-4%.
+**D3.** **Uncertainty.** Anchor SDs from ANSUR; Monte Carlo N = 200; results reported nominal and robust; volume range gate 10%. The thorax and head stretches are known to about +-4%.
 
-D4. **Available volume.** Signed distance to the skin on a 2 mm grid. The inner envelope is the skin offset by the shell thickness t, a design parameter (default 5 mm; the sheet has none). Margins under one voxel
+**D4.** **Available volume.** Signed distance to the skin on a 2 mm grid. The inner envelope is the skin offset by the shell thickness t, a design parameter (default 5 mm; the sheet has none). Margins under one voxel
 are "marginal".
 
-D5. **Bodies.** Frame cuts at joint-centre planes (horizontal in the zero pose for the trunk, normal to the axis for limbs). A plane is accounting: hardware may straddle it. Neutral-pose containment uses the
+**D5.** **Bodies.** Frame cuts at joint-centre planes (horizontal in the zero pose for the trunk, normal to the axis for limbs). A plane is accounting: hardware may straddle it. Neutral-pose containment uses the
 union of adjacent bodies; ROM interference belongs to the sim. Joint zones (hip, LSJ, TJC, CJC, shoulder; h = 25 mm) are owned jointly.
 
-D6. **Mass cuts.** Realism checks use the source's tissue boundaries (Dumas 2015 Table 1: MSR10, iliocristale) and the uniform-density reading (Dumas 2007 section 2.1: sheet masses are volume shares). The
+**D6.** **Mass cuts.** Realism checks use the source's tissue boundaries (Dumas 2015 Table 1: MSR10, iliocristale) and the uniform-density reading (Dumas 2007 section 2.1: sheet masses are volume shares). The
 results are the lumped abdomen-to-thigh region, the shank and the foot (later segments with two known cuts); the pelvis, abdomen and thigh alone are not results. Abdomen + pelvis share one budget (12.155 kg).
 
-D7. **Observation.** Against the reference women (63.9 kg, 1.61 m, BMI 24.7) the sculpt (BMI 18) carries about 9% less volume share than the sheet's mass share in the lumped abdomen-to-thigh region (raw ratio
+**D7.** **Observation.** Against the reference women (63.9 kg, 1.61 m, BMI 24.7) the sculpt (BMI 18) carries about 9% less volume share than the sheet's mass share in the lumped abdomen-to-thigh region (raw ratio
 1.103 on the frame bodies, 1.099 on memo 33's MSR10 region); with all segments in, the thorax is the other way (0.873), the whole arm 1.054, the shank 0.957 and the foot 0.929. One hypothesis, not tested: the
 sculpt is lean against a BMI 24.7 reference, so its soft tissue is thinner where the reference's is thickest. No re-sculpt; revisit with all segments (they are in, memo 39).
 
-D8. **Mass base.** Siri 1956 density, fat fraction 0.207 (Deurenberg), lung gas removed (Hall). Comparators: 1.23 kg/l (robot, skin volume) and 1.30 kg/l (tissue basis), on the v3 baseline (adr-0042; memos 52 and 53); on v2 they were 1.24 and 1.31.
+**D8.** **Mass base.** Siri 1956 density, fat fraction 0.207 (Deurenberg), lung gas removed (Hall). Comparators: 1.23 kg/l (robot, skin volume) and 1.30 kg/l (tissue basis), on the v3 baseline (adr-0042; memos 52 and 53); on v2 they were 1.24 and 1.31.
 
-D9. **Oracle and registry.** A component registry per segment; `check`, `free`, `foreign`. Model body frames everywhere (pelvis origin at the LSJ), the mesh-to-model trunk shift a named design parameter. Foreign
+**D9.** **Oracle and registry.** A component registry per segment; `check`, `free`, `foreign`. Model body frames everywhere (pelvis origin at the LSJ), the mesh-to-model trunk shift a named design parameter. Foreign
 parts from MuJoCo forward kinematics. Fine fits belong to CAD.
 
-D10. **Gates.** Topology and watertight; stretch within 8%; area change within 1%; synthetic solids within 2 mm; the oracle examples; volume against Blender and closure within 0.5%.
+**D10.** **Gates.** Topology and watertight; stretch within 8%; area change within 1%; synthetic solids within 2 mm; the oracle examples; volume against Blender and closure within 0.5%.
 
-D11. **Open.** The left side, discrete hip sweeps, single sculpt, no structural check; **the trunk's x offset** (the model's zero-pose stack is 56.7 mm behind the hip line, 38.6 mm behind the mesh thorax's centre
+**D11.** **Open.** The left side, discrete hip sweeps, single sculpt, no structural check; **the trunk's x offset** (the model's zero-pose stack is 56.7 mm behind the hip line, 38.6 mm behind the mesh thorax's centre
 line at the CJC, and 52 mm behind the column that fits best, the corridor sweep's d = -5 mm; the design stance brings it to 30 mm; memos 37 and 39), **the hip registration** (the mesh's hip joint centres are 75.6 mm from its midline, the sheet's 92.43 mm: in the
 model frames the two bodies are 17 mm apart at the hip plane; memo 39); the arms are built and the reservations reported (memo 39); the elbow and wrist nodes and the arm frame roll are decided in adr-0042 (memos 43, 50, 51).
 
@@ -103,3 +103,4 @@ and 0.10 for the cervicale).
 - 2026-10-30. D1 amended by adr-0042: the baseline sculpt is v3 (freyja-body-v3, scripted from v2 and the pinned arm-length targets); v1 and v2 stay in the repo.
 - 2026-10-31. D8: comparators corrected in place to the v3 baseline's values (1.232 and 1.301 kg/l); they are whole-mesh quantities and moved when D1's baseline did. D7's share ratios were checked against the committed share table and stand (brief 13).
 - 2026-10-31. Context and Consequences: leftover drafting text corrected in place; the record has been accepted since 2026-10-26 (front matter; `rm.v1-volume-extracted`). Context no longer says it proposes the rules or is not accepted, and Consequences no longer holds the node pending on acceptance.
+- 2026-12-02. Factual correction, no decision changes: the clause labels D1 to D11 are bold runs (`**D1.**`), so the thread's evidence resolver accepts them and a load case can cite a clause of this record (CONVENTIONS section 3, Evidence). Their text is unchanged. Cause: memo 79, finding 1.
