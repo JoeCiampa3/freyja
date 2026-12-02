@@ -1702,6 +1702,17 @@
     if (ext === "json" || ext === "yaml" || ext === "yml") {
       if (d.parse_error) { add(body, banner("Does not parse: " + d.parse_error)); add(body, linesView(d.content)); return; }
       const data = ext === "json" ? JSON.parse(d.content) : d.data;
+      const dview = DATA_VIEWS[d.schema];
+      if (dview && !r.at && r.view !== "tree") { // T16: a view chosen by the declared schema; ?view=tree or ?at= shows the tree
+        const sres = await api("/api/library/schema?id=" + encodeURIComponent(d.schema));
+        let sdoc = null;
+        try { sdoc = sres.ok && sres.body ? JSON.parse(sres.body.text) : null; } catch (e) { sdoc = null; }
+        add(body, h("div", { class: "small muted", style: "margin-bottom:6px" }, "A view of this file read from its schema ", h("a", { href: L.routeFormat({ name: "schema", id: d.schema }) }, d.schema),
+          ". Every value links to its pointer. ", h("a", { href: L.routeFormat({ name: "files", path: p, view: "tree" }) }, "Show the tree")));
+        add(body, dview(p, data, sdoc));
+        return;
+      }
+      if (dview) add(body, h("div", { class: "small muted", style: "margin-bottom:6px" }, h("a", { href: L.routeFormat({ name: "files", path: p }) }, "Show the data view"), " (" + d.schema + ")"));
       let schema = null;
       if (d.schema_file) schema = await schemaOf(d.schema_file);
       add(body, h("div", { class: "small muted", style: "margin-bottom:6px" }, "Click a key to copy its address. ", schema ? "Hover a key for its description from " + d.schema_file + "." : ""));
@@ -1713,6 +1724,144 @@
     if (ext === "csv" && d.table) { add(body, csvView(d.table, p, r.at)); return; }
     add(body, linesView(d.content));
   }
+
+  /* ---------------------------------------------------------------- data views (T16)
+   * Each view reads its fields from the schema and the file. Every value shown is one element carrying `data-ptr`: a number, a boolean or
+   * null is a link to its pointer (the tree at ?at=), a string is linked text. Labels written here carry no digits, so a walk can check
+   * that every number on the page is a value of the file (tests/test_ui_data.py, G-C6). */
+  const SIG = 6; // significant digits shown
+  function fmtNum(v) { return Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(SIG))); }
+  function binder(path, data, schema) {
+    const get = (toks) => toks.reduce((o, t) => (o === null || o === undefined ? undefined : o[t]), data);
+    const ptrOf = (toks) => L.pointerOf(toks.map(String));
+    const isNums = (x) => Array.isArray(x) && x.length > 0 && x.every((n) => typeof n === "number" || n === null);
+    const isRows = (x) => Array.isArray(x) && x.length > 0 && x.every((o) => o && typeof o === "object" && !Array.isArray(o));
+    const B = { get, ptrOf, path, schema };
+    B.v = (toks) => { // one scalar value
+      const x = get(toks), ptr = ptrOf(toks);
+      if (x === undefined) return h("span", { class: "muted" }, "absent");
+      if (typeof x === "string") return h("span", { class: "dv str", "data-ptr": ptr, "data-kind": "str", title: path + "#" + ptr }, linkText(x));
+      const kind = x === null ? "null" : typeof x === "number" ? "num" : "bool";
+      return h("a", { class: "dv " + kind, href: L.routeFormat({ name: "files", path, at: ptr }), "data-ptr": ptr, "data-kind": kind, title: path + "#" + ptr },
+        x === null ? "–" : kind === "num" ? fmtNum(x) : String(x));
+    };
+    B.cell = (toks) => { // a value of any shape, compact
+      const x = get(toks);
+      if (isNums(x)) return h("span", { class: "vec" }, "[", x.map((_, i) => [i ? ", " : "", B.v(toks.concat([i]))]), "]");
+      if (Array.isArray(x)) return x.length ? h("span", { class: "arr" }, x.map((_, i) => h("div", null, B.cell(toks.concat([i]))))) : h("span", { class: "muted" }, "none");
+      if (x && typeof x === "object") return h("span", { class: "obj" }, Object.keys(x).map((k) => h("span", { class: "kvi" }, h("i", { class: "dk" }, k), " ", B.cell(toks.concat([k])))));
+      return B.v(toks);
+    };
+    B.table = (toks, cols) => { // an array of objects; columns from the schema where given, else the union of keys in order
+      const rows = get(toks) || [];
+      const keys = cols || [...new Set(rows.flatMap((o) => Object.keys(o || {})))];
+      return h("div", { class: "tw" }, h("table", { class: "grid dvt" }, h("thead", null, h("tr", null, keys.map((k) => h("th", { class: "dk" }, k)))),
+        h("tbody", null, rows.map((_, i) => h("tr", { class: get(toks.concat([i, "governs"])) === true ? "gov" : null }, keys.map((k) => h("td", null, B.cell(toks.concat([i, k])))))))));
+    };
+    B.gen = (toks, skip) => { // anything, laid out: objects as definition lists, arrays of objects as tables
+      const x = get(toks);
+      if (isRows(x)) return B.table(toks);
+      if (!x || typeof x !== "object" || Array.isArray(x)) return B.cell(toks);
+      const dl = h("dl", { class: "kv dvk" });
+      for (const k of Object.keys(x)) if (!(skip || []).includes(k)) add(dl, h("dt", { class: "dk" }, k), h("dd", null, B.gen(toks.concat([k]))));
+      return dl;
+    };
+    B.props = (defPath) => { // the property names of a schema definition, in the schema's order
+      let s = schema;
+      for (const t of defPath) s = s && s[t];
+      return s && s.properties ? Object.keys(s.properties) : null;
+    };
+    return B;
+  }
+  function dvSection(title, ...kids) { return h("section", { class: "dvs" }, h("h2", null, title), ...kids); }
+  function lineChart(B, series, xLabel, yLabel) { // series: [{label el, xs toks, ys: [toks per point]}]
+    const W = 560, H = 260, M = { l: 54, r: 12, t: 10, b: 36 };
+    const pts = series.map((s) => (B.get(s.xs) || []).map((x, i) => [x, B.get(s.ys(i))]).filter(([x, y]) => typeof x === "number" && typeof y === "number"));
+    const all = pts.flat();
+    if (!all.length) return h("p", { class: "empty" }, "No points.");
+    const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+    let [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(0, ...ys), Math.max(...ys)];
+    if (x1 === x0) x1 = x0 + 1;
+    if (y1 === y0) y1 = y0 + 1;
+    const sx = (x) => M.l + (x - x0) / (x1 - x0) * (W - M.l - M.r), sy = (y) => H - M.b - (y - y0) / (y1 - y0) * (H - M.t - M.b);
+    const ticks = (a, b, n) => { const step = Math.pow(10, Math.floor(Math.log10((b - a) / n))); const k = [1, 2, 5, 10].find((m) => (b - a) / (step * m) <= n) * step; const out = []; for (let t = Math.ceil(a / k) * k; t <= b + 1e-9; t += k) out.push(+t.toPrecision(10)); return out; };
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": yLabel + " against " + xLabel });
+    for (const t of ticks(x0, x1, 8)) svg.append(sv("line", { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, class: "grid" }), sv("text", { x: sx(t), y: H - M.b + 14, class: "tick", "text-anchor": "middle" }, String(t)));
+    for (const t of ticks(y0, y1, 6)) svg.append(sv("line", { x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t), class: "grid" }), sv("text", { x: M.l - 6, y: sy(t) + 4, class: "tick", "text-anchor": "end" }, String(t)));
+    svg.append(sv("text", { x: (M.l + W - M.r) / 2, y: H - 4, class: "axl", "text-anchor": "middle" }, xLabel), sv("text", { x: 12, y: (M.t + H - M.b) / 2, class: "axl", "text-anchor": "middle", transform: `rotate(-90 12 ${(M.t + H - M.b) / 2})` }, yLabel));
+    pts.forEach((p, i) => svg.append(sv("polyline", { points: p.map(([x, y]) => sx(x).toFixed(1) + "," + sy(y).toFixed(1)).join(" "), class: "s" + (i % 6), "data-series": String(i) })));
+    return h("figure", { class: "chartw" }, svg, h("figcaption", null, series.map((s, i) => h("span", { class: "lg s" + (i % 6) }, h("i"), s.label))));
+  }
+
+  function charView(path, data, schema) {
+    const B = binder(path, data, schema), root = h("div", { class: "dataview", "data-schema": "segment-characterization/1" });
+    const keys = (toks) => Object.keys(B.get(toks) || {});
+    add(root, B.gen([], ["anchors", "interfaces", "load_cases", "rom", "volume", "open", "consumes", "generated_by", "inputs"]));
+    add(root, dvSection("Anchors", h("div", { class: "tw" }, h("table", { class: "grid dvt" }, h("thead", null, h("tr", null, ["anchor", "position (mm)", "error bar", "definition"].map((x) => h("th", null, x)))),
+      h("tbody", null, keys(["anchors"]).map((k) => h("tr", null, h("td", { class: "dk" }, k), h("td", null, B.cell(["anchors", k, "position", "mm"])), h("td", null, B.cell(["anchors", k, "position", "bar"])),
+        h("td", { class: "small" }, B.cell(["anchors", k, "definition"])))))))));
+    add(root, dvSection("Interface frames", ...keys(["interfaces"]).map((k) => h("div", { class: "dvsub" }, h("h3", { class: "dk" }, k),
+      h("dl", { class: "kv dvk" }, h("dt", null, "anchor"), h("dd", null, B.cell(["interfaces", k, "anchor"])), h("dt", null, "joint station (mm)"), h("dd", null, B.cell(["interfaces", k, "joint_station_mm"])),
+        h("dt", null, "origin (mm)"), h("dd", null, B.cell(["interfaces", k, "frame", "origin", "mm"])), h("dt", null, "origin error bar"), h("dd", null, B.cell(["interfaces", k, "frame", "origin", "bar"])),
+        h("dt", null, "axes"), h("dd", null, (B.get(["interfaces", k, "frame", "axes"]) || []).map((_, i) => h("div", null, B.cell(["interfaces", k, "frame", "axes", i]))))),
+      h("h4", null, "sections"), B.table(["interfaces", k, "sections"], (B.props(["$defs", "section_row"]) || []).filter((c) => c !== "rays"))))));
+    const wcols = B.props(["$defs", "wrench"]);
+    add(root, dvSection("Governing loads per interface", h("p", { class: "small muted" }, "Each row is the wrench at the condition where its component governs, in the interface frame."),
+      ...keys(["interfaces"]).map((k) => h("div", { class: "dvsub" }, h("h3", { class: "dk" }, k), B.table(["interfaces", k, "wrenches"], wcols)))));
+    const fall = B.get(["load_cases", "fall"]) || [];
+    add(root, dvSection("Fall cases", ...fall.map((f, i) => {
+      const t = ["load_cases", "fall", i], fam = (toks) => B.get(toks.concat(["direction_family"])) ? h("div", { class: "dvsub" }, h("h4", null, "direction family (the governing row marked)"),
+        B.gen(toks.concat(["direction_family"]))) : null;
+      return h("div", { class: "dvsub" }, h("h3", null, B.v(t.concat(["case"]))), B.gen(t, ["case", "wrenches", "direction_family"]), fam(t),
+        ...Object.keys(f.wrenches || {}).map((w) => h("div", { class: "dvsub" }, h("h4", null, "at ", h("span", { class: "dk" }, w)), B.gen(t.concat(["wrenches", w]), ["direction_family"]), fam(t.concat(["wrenches", w])))));
+    })));
+    add(root, dvSection("Range of motion", B.gen(["rom"])));
+    add(root, dvSection("Volume", B.gen(["volume"], ["stations"]), h("h3", null, "stations"), stationTable(B)));
+    const st = B.get(["load_cases", "static"]) || [];
+    const ifaces = [...new Set(st.map((r) => r.interface))];
+    add(root, dvSection("Static sweep: hinge torque against joint angle", h("p", { class: "small muted" }, "The moment about the interface frame's z axis (lateral, the flexion axis of the ISB frame), maximised over the gravity sphere at each angle; one line per row."),
+      ...ifaces.map((itf) => h("div", { class: "dvsub" }, h("h3", { class: "dk" }, itf), lineChart(B, st.map((r, i) => r.interface !== itf ? null : { label: h("span", null, B.v(["load_cases", "static", i, "payload"]), " ", B.v(["load_cases", "static", i, "payload_kg"]), " kg"),
+        xs: ["load_cases", "static", i, "angles_deg"], ys: (j) => ["load_cases", "static", i, "max_moment_nm", j, 2] }).filter(Boolean), "joint angle (deg)", "moment about z (N m)")))));
+    add(root, dvSection("Swing loads", B.table(["load_cases", "inertial"], B.props(["$defs", "inertial_row"]))));
+    if ((B.get(["open"]) || []).length) add(root, dvSection("Open items", B.table(["open"], B.props(["$defs", "open_item"]))));
+    return root;
+  }
+  function stationTable(B) { // the volume's stations: station and y, then every value the schema's section row names
+    const rows = B.get(["volume", "stations"]) || [];
+    const vkeys = [...new Set(rows.flatMap((r) => Object.keys(r.values || {})))];
+    return h("div", { class: "tw" }, h("table", { class: "grid dvt" }, h("thead", null, h("tr", null, ["station_mm", "y_mm", ...vkeys].map((k) => h("th", { class: "dk" }, k)))),
+      h("tbody", null, rows.map((_, i) => h("tr", null, h("td", null, B.cell(["volume", "stations", i, "station_mm"])), h("td", null, B.cell(["volume", "stations", i, "y_mm"])),
+        vkeys.map((k) => h("td", null, B.cell(["volume", "stations", i, "values", k]))))))));
+  }
+
+  function sidecarView(path, data, schema) {
+    const B = binder(path, data, schema), root = h("div", { class: "dataview", "data-schema": "cad-sidecar/1" });
+    const pcols = B.props(["$defs", "parameter"]) || ["name", "class", "expression", "value", "unit", "address", "address_hash"];
+    const params = B.get(["parameters"]) || [];
+    add(root, B.gen([], ["parameters", "mass_properties", "exports", "drift", "timeline", "consumes", "generated_by", "inputs"]));
+    add(root, dvSection("Parameters", h("p", { class: "small muted" }, "Classes by prefix (CONVENTIONS, CAD terms): in_ inherited from a thread address, dv_ design, dr_ derived."),
+      h("div", { class: "tw" }, h("table", { class: "grid dvt" }, h("thead", null, h("tr", null, pcols.map((c) => h("th", { class: "dk" }, c)))),
+        h("tbody", null, params.map((p, i) => h("tr", { class: "pclass c-" + p.class }, pcols.map((c) => h("td", null, B.cell(["parameters", i, c]))))))))));
+    add(root, dvSection("Mass properties", B.gen(["mass_properties"])), dvSection("Exports", B.gen(["exports"])),
+      dvSection("Drift", (B.get(["drift"]) || []).length ? B.gen(["drift"]) : h("p", { class: "empty" }, "None: every inherited parameter matches its address.")),
+      dvSection("Timeline health", B.gen(["timeline"])));
+    return root;
+  }
+
+  function runView(path, data, schema) {
+    const B = binder(path, data, schema), root = h("div", { class: "dataview", "data-schema": "run-summary/1" });
+    const jschema = schema && schema.properties && schema.properties.joints && schema.properties.joints.additionalProperties;
+    const jcols = jschema && jschema.properties ? Object.keys(jschema.properties) : null;
+    const joints = Object.keys(B.get(["joints"]) || {});
+    add(root, B.gen([], ["joints", "contacts", "balance", "checks", "diagnostics", "env"]));
+    add(root, dvSection("Joints", h("p", { class: "small muted" }, "Over the measurement window; ROM used against the limit, both in degrees."),
+      h("div", { class: "tw" }, h("table", { class: "grid dvt" }, h("thead", null, h("tr", null, ["joint", ...(jcols || [])].map((c) => h("th", { class: "dk" }, c)))),
+        h("tbody", null, joints.map((j) => h("tr", null, h("td", { class: "mono dk" }, j), (jcols || []).map((c) => h("td", null, B.cell(["joints", j, c]))))))))));
+    add(root, dvSection("Contacts", B.gen(["contacts"])), dvSection("Balance", B.gen(["balance"])), dvSection("Checks", B.gen(["checks"])),
+      dvSection("Diagnostics", B.gen(["diagnostics"])), dvSection("Environment", B.gen(["env"])));
+    return root;
+  }
+  const DATA_VIEWS = { "segment-characterization/1": charView, "cad-sidecar/1": sidecarView, "run-summary/1": runView };
 
   async function schemaOf(path) {
     if (!FILES.schemas.has(path)) FILES.schemas.set(path, api("/api/ui/file?path=" + encodeURIComponent(path)).then((r) => { try { return JSON.parse(r.body.content); } catch (e) { return null; } }));

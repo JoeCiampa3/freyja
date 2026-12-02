@@ -297,6 +297,36 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-record .smallgraph text { font-size: 11px; fill: var(--ink); font-family: var(--mono); }
 .sec-record .smallgraph a:hover rect { stroke: var(--accent); }
 
+/* ---- data views (T16), inside the file page */
+.sec-files .dataview { font-size: 13px; }
+.sec-files .dataview section.dvs { margin: 18px 0 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.sec-files .dataview h2 { font-family: var(--serif); font-size: 18px; margin: 4px 0 8px; }
+.sec-files .dataview h3 { font-size: 13px; margin: 12px 0 4px; } .sec-files .dataview h4 { font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+.sec-files .dataview .dvsub { margin: 0 0 10px; padding-left: 10px; border-left: 2px solid var(--line); }
+.sec-files .dataview .tw { overflow-x: auto; max-width: 100%; }
+.sec-files .dataview table.dvt { border-collapse: collapse; font-size: 12px; }
+.sec-files .dataview table.dvt th, .sec-files .dataview table.dvt td { border-bottom: 1px solid var(--line); padding: 2px 10px 2px 0; text-align: left; vertical-align: top; }
+.sec-files .dataview table.dvt th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.sec-files .dataview tr.gov td { background: var(--thread-soft); font-weight: 600; }
+.sec-files .dataview dl.dvk { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; }
+.sec-files .dataview dl.dvk dt { color: var(--muted); } .sec-files .dataview dl.dvk dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.sec-files .dataview a.dv { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--line); font-variant-numeric: tabular-nums; }
+.sec-files .dataview a.dv:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.sec-files .dataview a.dv.num { font-family: var(--mono); font-size: 12px; }
+.sec-files .dataview .kvi { display: inline-block; margin: 0 10px 2px 0; } .sec-files .dataview .kvi i { color: var(--muted); font-style: normal; }
+.sec-files .dataview tr.pclass td:first-child { border-left: 4px solid var(--line); padding-left: 6px; }
+.sec-files .dataview tr.c-in td:first-child { border-left-color: var(--thread); } .sec-files .dataview tr.c-dv td:first-child { border-left-color: var(--accent); } .sec-files .dataview tr.c-dr td:first-child { border-left-color: var(--muted); }
+.sec-files .dataview .chartw { margin: 4px 0 10px; max-width: 640px; }
+.sec-files .dataview svg.chart { width: 100%; height: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.sec-files .dataview svg.chart .grid { stroke: var(--line); stroke-width: .6; }
+.sec-files .dataview svg.chart .tick, .sec-files .dataview svg.chart .axl { font-size: 10px; fill: var(--muted); font-family: var(--mono); }
+.sec-files .dataview svg.chart polyline { fill: none; stroke-width: 1.8; }
+.sec-files .dataview .s0 { stroke: #4e79a7; color: #4e79a7; } .sec-files .dataview .s1 { stroke: #e15759; color: #e15759; } .sec-files .dataview .s2 { stroke: #59a14f; color: #59a14f; }
+.sec-files .dataview .s3 { stroke: #b07aa1; color: #b07aa1; } .sec-files .dataview .s4 { stroke: #f28e2b; color: #f28e2b; } .sec-files .dataview .s5 { stroke: #76b7b2; color: #76b7b2; }
+.sec-files .dataview figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin-top: 4px; }
+.sec-files .dataview figcaption .lg i { display: inline-block; width: 14px; height: 3px; background: currentColor; vertical-align: middle; margin-right: 5px; }
+.sec-files .dataview figcaption .lg span { color: var(--ink); }
+
 /* ---- the library (T14, T15) */
 .sec-library .libnav { display: flex; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
 .sec-library .libnav a { padding: 5px 12px; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; color: var(--muted); }

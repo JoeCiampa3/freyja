@@ -130,7 +130,7 @@
       case "files": {
         if (seg.length === 1 || rest === "") return { name: "files", path: "" };
         const p = dec(rest);
-        return p === null ? { name: "notfound", hash } : opt({ name: "files", path: p }, ["at", "h"]);
+        return p === null ? { name: "notfound", hash } : opt({ name: "files", path: p }, ["at", "h", "view"]);
       }
       case "address": { const a = dec(rest); return a ? { name: "address", address: a } : { name: "notfound", hash }; }
       case "thread": {
@@ -157,7 +157,7 @@
     switch (r.name) {
       case "home": return "#/home";
       case "search": return "#/search" + qs([["q", r.q], ["group", r.group], ["dir", r.dir]]);
-      case "files": return "#/files" + (r.path ? "/" + enc(r.path) : "") + qs([["at", r.at], ["h", r.h]]);
+      case "files": return "#/files" + (r.path ? "/" + enc(r.path) : "") + qs([["at", r.at], ["h", r.h], ["view", r.view]]);
       case "address": return "#/address/" + enc(r.address);
       case "thread": return "#/thread" + qs([["view", r.view], ["focus", r.focus], ["edge", r.edge], ["whatif", r.whatif]]);
       case "record": return "#/thread/" + enc(r.id) + qs([["h", r.h]]);

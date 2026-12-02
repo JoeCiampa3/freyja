@@ -28,6 +28,7 @@ def targets_for(app, root):
         t += ["/api/ui/file?path=" + quote(p, safe=""), "/api/ui/history?path=" + quote(p, safe="")]
     for s in ("docs/schemas/run-summary-1.schema.json", "docs/schemas/cad-binding-1.schema.json"):
         t.append("/api/ui/file?path=" + quote(s, safe=""))
+    t.append("/api/library/schema?id=" + quote("run-summary/1", safe=""))  # T16: data/m.json declares it, so its page asks for the data view's schema
     return t, paths
 
 
