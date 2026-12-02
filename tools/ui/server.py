@@ -12,8 +12,8 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
-    GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, and scene (T9a: what the graph page lays out and
-                            lights by beyond those); each says whether the generated thread is behind
+    GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
+                            lights by beyond those), lineage?path= (T13); each says whether the generated thread is behind
     *    /api/...           every other API route passes through to the roadmap App unchanged (state, node, events, open, pins, pin, unpin)
 
 It writes nothing to the repo. The only write any route can cause is the roadmap's own pins file, through the roadmap's routes.
@@ -92,6 +92,7 @@ class App:
             "/api/thread/graph": ("GET", self._thread(lambda: _json(200, threadview.graph_doc(self.thread)))),
             "/api/thread/status": ("GET", self._thread(lambda: _json(200, threadview.status_doc(self.thread)))),
             "/api/thread/scene": ("GET", self._thread(lambda: _json(200, threadview.scene_doc(self.thread)))),
+            "/api/thread/lineage": ("GET", self._lineage),
         })
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
@@ -298,6 +299,15 @@ class App:
         if not p.is_file() or p.parent.resolve() != self.static_dir.resolve():
             return _error(404, "not found")
         return self._file(p, suffix)
+
+    def _lineage(self, query, h) -> Response:
+        """T13: GET /api/thread/lineage?path=<repo path>: upstream and downstream of a file (threadview.lineage_doc)."""
+        if not self.thread.has_thread():
+            return _error(404, "this root has no thread/ directory")
+        p = (query.get("path") or [""])[0]
+        if not p or p.startswith("/") or "\\" in p or ".." in p.split("/"):
+            return _error(400, "path is a repo-relative path")
+        return _json(200, threadview.lineage_doc(self.thread, p))
 
     def _impact(self, body: bytes) -> Response:
         """T12: POST /api/thread/impact {address?, edits?}: impact.impact and impact.whatif in process on a fresh store, as `fy thread impact

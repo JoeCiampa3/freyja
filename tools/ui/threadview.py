@@ -347,3 +347,52 @@ def impact_doc(root, address=None, edits=None) -> dict:
             moved = {i: [m["address"] for m in x["moved"]] for i, x in sorted(after.work.items()) if x["moved"]}
         out["graph"] = {"edits": list(edits), "status_changes": w["status_changes"], "moved": moved}
     return out
+
+
+LINEAGE_DEPTH = 4  # T13: upstream through work items' outputs, at most this many work items deep
+
+
+def _source(a: str):
+    try:
+        return addr.parse(a)[0]
+    except ValueError:
+        return None
+
+
+def lineage_doc(cache: ThreadCache, path: str) -> dict:
+    """T13: a file's lineage. Upstream: the work item whose `output` is the file, its consumed addresses grouped by source with each source's
+    file, and, where that file is itself a work item's output, its upstream in turn, to LINEAGE_DEPTH work items. Downstream: the work items
+    consuming addresses into the file, and the generated outputs the thread build records as built from it (Build.sources). A source's file
+    is where file_of puts it (`snapshot` is params/snapshot.csv; a record id its YAML)."""
+    b = cache.get()
+    writers = {}
+    for w in sorted(b.recs):
+        if b.recs[w]["kind"] == "work_item" and (b.docs.get(w) or {}).get("output"):
+            writers.setdefault(b.docs[w]["output"], []).append(w)
+
+    def up(p, depth, seen):
+        out = []
+        for w in writers.get(p, []):
+            groups = {}
+            for a in (b.docs.get(w) or {}).get("consumes") or []:
+                groups.setdefault(_source(a), []).append(a)
+            sources = []
+            for src in sorted(groups, key=lambda x: (x is None, x or "")):
+                f = file_of(b, src)[0] if src is not None else None
+                deeper = up(f, depth + 1, seen | {p}) if f and f in writers and f not in seen and depth + 1 < LINEAGE_DEPTH else []
+                sources.append({"source": src, "file": f, "addresses": groups[src], "upstream": deeper, "cut": bool(f in writers and depth + 1 >= LINEAGE_DEPTH)})
+            out.append({"work": w, "status": (b.work.get(w) or {}).get("status") if not b.errors else None, "sources": sources})
+        return out
+
+    def into(a):
+        src = _source(a)
+        return src is not None and file_of(b, src)[0] == path
+    consumers = []
+    for w in sorted(b.recs):
+        if b.recs[w]["kind"] == "work_item":
+            hits = [a for a in (b.docs.get(w) or {}).get("consumes") or [] if into(a)]
+            if hits:
+                consumers.append({"work": w, "addresses": hits})
+    outputs = [{"output": o, "addresses": sorted(a for a in srcs if into(a))} for o, srcs in sorted(b.sources.items()) if any(into(a) for a in srcs)]
+    return {"path": path, "upstream": up(path, 0, frozenset()), "downstream": {"work": consumers, "outputs": outputs},
+            "depth": LINEAGE_DEPTH, "thread_errors": len(b.errors), "behind": cache.behind()}

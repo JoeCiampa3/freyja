@@ -29,7 +29,7 @@ def test_the_page_is_compatible_with_the_content_security_policy():
 
 def test_nothing_loads_from_outside_the_server():
     scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
-    assert scripts == ["/vendor/marked.min.js", "/static/logic.js", "/static/graph-render.js", "/static/app.js"]
+    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/app.js"]  # d3: T13's lineage fan
     assert re.findall(r"<link[^>]+href=\"([^\"]+)\"", INDEX) == ["/static/graph.css"] and not re.findall(r"@import|url\(", INDEX)
     assert not re.findall(r"@import", GRAPH_CSS) and all(u.startswith("/static/fonts/") for u in re.findall(r"url\(([^)]*)\)", GRAPH_CSS))
     for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("graph.css", GRAPH_CSS)):

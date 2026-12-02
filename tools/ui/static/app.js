@@ -416,7 +416,82 @@
     add(page, extra.children.length ? extra : null, h("div", { class: "recsplit" }, gen, auth));
     if (r.h) scrollToHeading(page, r.h);
   };
-  VIEWS.lineage = partB;
+  /* ---------------------------------------------------------------- lineage (T13)
+   * #/lineage/<path>: upstream, the work item that writes the file and its consumed addresses by source, through each source that is
+   * itself a work item's output (to the server's depth); downstream, the work items consuming it and the generated outputs built from it.
+   * Drawn as a left-to-right fan with d3, every box a link; the same facts follow as lists. */
+  const LIN = { W: 230, H: 26, GX: 70, GY: 8 };
+  function linHref(kind, id, file) {
+    if (kind === "work" || (kind === "source" && id && S.known.ids[id] && !id.includes("/"))) return L.routeFormat({ name: "record", id });
+    return L.routeFormat({ name: "files", path: file || id });
+  }
+  function lineageFan(doc) {
+    const nodes = new Map(), links = [];
+    const node = (key, level, label, kind, href, title) => { if (!nodes.has(key)) nodes.set(key, { key, level, label, kind, href, title }); return key; };
+    const centre = node("f|" + doc.path, 0, doc.path, "file", L.routeFormat({ name: "files", path: doc.path }), doc.path);
+    const walk = (writers, target, level) => {
+      for (const w of writers) {
+        const wk = node("w|" + w.work, level, w.work, "work", linHref("work", w.work), w.work + (w.status ? ", work " + w.status : ""));
+        links.push([wk, target]);
+        for (const s of w.sources) {
+          const label = s.source === "snapshot" ? "snapshot" : s.source || "?";
+          const sk = node("s|" + label, level - 1, label + "  · " + s.addresses.length, "source", linHref("source", s.source, s.file), s.addresses.length + " address" + (s.addresses.length === 1 ? "" : "es") + " from " + label);
+          links.push([sk, wk]);
+          if (s.upstream && s.upstream.length) walk(s.upstream, sk, level - 2);
+        }
+      }
+    };
+    walk(doc.upstream, centre, -1);
+    for (const c of doc.downstream.work) links.push([centre, node("d|" + c.work, 1, c.work + "  · " + c.addresses.length, "work", linHref("work", c.work), c.addresses.length + " address(es) into this file")]);
+    for (const o of doc.downstream.outputs) links.push([centre, node("o|" + o.output, 1, o.output, "output", L.routeFormat({ name: "files", path: o.output }), "built from " + o.addresses.length + " address(es) into this file")]);
+    const all = [...nodes.values()], minL = Math.min(...all.map((n) => n.level)), cols = {};
+    for (const n of all) (cols[n.level] = cols[n.level] || []).push(n);
+    const rows = Math.max(...Object.values(cols).map((c) => c.length));
+    for (const [lv, list] of Object.entries(cols)) {
+      const off = (rows - list.length) * (LIN.H + LIN.GY) / 2;
+      list.forEach((n, i) => { n.x = (n.level - minL) * (LIN.W + LIN.GX); n.y = off + i * (LIN.H + LIN.GY); });
+    }
+    const width = (Math.max(...all.map((n) => n.level)) - minL + 1) * (LIN.W + LIN.GX) - LIN.GX, height = rows * (LIN.H + LIN.GY);
+    const wrap = h("div", { class: "fanwrap" });
+    if (!window.d3) { add(wrap, h("p", { class: "muted" }, "d3 did not load; the lists below hold the same lineage.")); return wrap; }
+    const svg = d3.select(wrap).append("svg").attr("class", "fan").attr("viewBox", `-4 -4 ${width + 8} ${height + 8}`).attr("width", width + 8).attr("height", height + 8)
+      .attr("role", "img").attr("aria-label", "The lineage of " + doc.path + ": its inputs to the left, what is built from it to the right");
+    const link = d3.linkHorizontal().x((p) => p[0]).y((p) => p[1]);
+    svg.append("g").attr("class", "links").selectAll("path").data(links).join("path")
+      .attr("d", ([a, b]) => { const p = nodes.get(a), q = nodes.get(b); return link({ source: [p.x + LIN.W, p.y + LIN.H / 2], target: [q.x, q.y + LIN.H / 2] }); });
+    const g = svg.append("g").attr("class", "nodes").selectAll("a").data(all).join("a").attr("href", (n) => n.href).attr("class", (n) => "n k-" + n.kind + (n.level === 0 ? " self" : ""));
+    g.append("title").text((n) => n.title);
+    g.append("rect").attr("x", (n) => n.x).attr("y", (n) => n.y).attr("width", LIN.W).attr("height", LIN.H).attr("rx", 5);
+    g.append("text").attr("x", (n) => n.x + 8).attr("y", (n) => n.y + 17).text((n) => (n.label.length > 33 ? "…" + n.label.slice(-32) : n.label));
+    return wrap;
+  }
+  VIEWS.lineage = async (main, r, live) => {
+    const page = section("sec-lineage", pageHead(h("span", null, "Lineage ", h("span", { class: "mono" }, r.path)), null, h("div", null, pathRef(r.path))));
+    add(main, page);
+    const [res, file] = await Promise.all([api("/api/thread/lineage?path=" + encodeURIComponent(r.path)), api("/api/ui/file?path=" + encodeURIComponent(r.path))]);
+    if (!live()) return;
+    if (!res.ok) { add(page, banner((res.body && res.body.error) || "The lineage did not load (" + res.status + ").")); return; }
+    const d = res.body, fd = file.ok ? file.body : {};
+    add(page, d.behind ? banner(d.behind.message, true) : null, d.thread_errors ? banner("The thread has " + d.thread_errors + " error(s); work statuses are not derived.") : null);
+    if (!d.upstream.length) {
+      add(page, h("p", { class: "note" }, "No work item writes this file. ", fd.banner
+        ? ["It is generated by ", h("span", { class: "mono" }, fd.banner.tool || "?"), fd.banner.inputs ? [" from ", linkText(fd.banner.inputs)] : null,
+          ": its lineage there is the banner's prose, not addresses."]
+        : "Its upstream is not recorded as addresses."));
+    }
+    add(page, lineageFan(d));
+    const upList = (writers, depth) => h("ul", null, writers.map((w) => h("li", null, "written by ", idRef(w.work), w.status ? [" ", statusPill(w.status)] : null, ", consuming:",
+      h("ul", null, w.sources.map((s) => h("li", null, s.source === "snapshot" ? h("span", { class: "mono" }, "snapshot") : s.file && S.known.paths.has(s.file) && !S.known.ids[s.source] ? pathRef(s.file) : linkText(s.source || "?"),
+        h("span", { class: "muted" }, " " + s.addresses.length + " address" + (s.addresses.length === 1 ? "" : "es")), s.cut ? h("span", { class: "muted" }, " (written by a work item; deeper than " + d.depth + ")") : null,
+        s.upstream && s.upstream.length ? upList(s.upstream, depth + 1) : null))))));
+    add(page, h("section", null, h("h2", { class: "sec" }, "Upstream"), d.upstream.length ? upList(d.upstream, 1) : h("p", { class: "muted" }, "None recorded.")),
+      h("section", null, h("h2", { class: "sec" }, "Downstream"),
+        h("h3", null, "Work items consuming it ", h("span", { class: "muted" }, String(d.downstream.work.length))),
+        d.downstream.work.length ? h("ul", null, d.downstream.work.map((c) => h("li", null, idRef(c.work), h("span", { class: "muted" }, " " + c.addresses.length + " address(es)")))) : h("p", { class: "muted" }, "None."),
+        h("h3", null, "Generated outputs built from it ", h("span", { class: "muted" }, String(d.downstream.outputs.length))),
+        d.downstream.outputs.length ? h("ul", null, d.downstream.outputs.map((o) => h("li", null, S.known.paths.has(o.output) ? pathRef(o.output) : h("span", { class: "mono" }, o.output),
+          h("span", { class: "muted" }, " from " + o.addresses.length + " address(es)")))) : h("p", { class: "muted" }, "None.")));
+  };
 
   /* ---------------------------------------------------------------- impact and what-if (T12)
    * #/impact?a=<address>&edit=<address=YAML value>...: what depends on an address, and what an edit would change, from POST
@@ -1519,7 +1594,7 @@
     const actions = h("section", null, h("h2", { class: "sec" }, "Actions"),
       h("div", { style: "display:flex;flex-wrap:wrap;gap:6px" },
         h("button", { type: "button", onclick: () => openInEditor(r.path) }, "Open in editor"),
-        h("span", { class: "muted small", title: "Part B of the brief" }, "Lineage: with Part B")));
+        h("a", { href: L.routeFormat({ name: "lineage", path: r.path }) }, "Lineage")));
     const mentions = h("section", null, h("h2", { class: "sec" }, "Mentioned in"),
       d.mentions && d.mentions.length ? h("ul", null, d.mentions.map((m) => h("li", null, h("a", { href: L.routeFormat({ name: "files", path: m.path }), "data-peek": m.path, class: "mono" }, m.path + ":" + m.line), h("div", { class: "muted" }, m.text))))
         : h("p", { class: "empty" }, "No other tracked file names this path."));
