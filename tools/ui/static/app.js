@@ -1218,7 +1218,10 @@
       stats: () => ({ frames: G.frames, times: G.times.slice(), work: G.work.slice() }), relayout };
     window.FreyjaGraph = S.graph; // for the tests and the memo's measurements
   };
-  VIEWS.body = later("Body", "Part C of the brief", "The body page (the skeleton at q = 0, the CAD parts in place, the interface frames) arrives with Part C.", [["the model's template", "sim/models/freyja_template.xml"]]);
+  /* ---------------------------------------------------------------- the body page (T18, Amendment 4): static/body.js, handed this page's kit */
+  VIEWS.body = (main, r, live) => window.FreyjaBodyPage.render(main, r, live, {
+    h, add, api, section, banner, pathRef, idRef, linkText, pref, human, cmd, KIND_WORD,
+    peekSoon: (el) => { clearTimeout(peekTimer); peekTimer = setTimeout(() => showPeek(el), PEEK_MS); }, peekHide: hidePeek });
   /* ---------------------------------------------------------------- the library (T14, T15)
    * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
    * of them is shown whole. Every id in them is a link. */

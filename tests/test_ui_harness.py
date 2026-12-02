@@ -236,7 +236,9 @@ window.fetch = (url, opts) => {
   url = String(url); const method = (opts && opts.method) || "GET"; window.calls.push([url, method]);
   const r = window.RESP[method + " " + url];
   if (!r) { window.uncaptured.push(method + " " + url); return Promise.resolve({ ok: false, status: 599, headers: { get: () => null }, json: () => Promise.resolve({ error: "not captured: " + url }) }); }
-  return Promise.resolve({ ok: r[0] < 400, status: r[0], headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(JSON.stringify(r[1]))) });
+  const bytes = () => { const s = atob(r[1]); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer; };
+  return Promise.resolve({ ok: r[0] < 400, status: r[0], headers: { get: () => null }, arrayBuffer: () => Promise.resolve(r[2] === "b64" ? bytes() : new ArrayBuffer(0)),
+    json: () => Promise.resolve(r[2] === "b64" ? null : JSON.parse(JSON.stringify(r[1]))) });
 };
 window.EventSource = function () { window.es = this; this.listeners = {}; this.addEventListener = (n, f) => { this.listeners[n] = f; }; setTimeout(() => this.onopen && this.onopen(), 0); };
 </script>
@@ -290,6 +292,9 @@ def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=Non
         method, url = t.split(" ", 1) if " " in t else ("GET", t)
         hdr = {**host, "X-Roadmap-Token": app.token, "Origin": "http://" + host["Host"]}
         r = app.handle(method, url, hdr, body) if body is not None else app.handle(method, url, hdr)
+        if r.status == 200 and not r.headers.get("Content-Type", "").startswith("application/json"):  # a raw file (an STL for the body page): base64
+            resp[f"{method} {url}"] = [r.status, base64.b64encode(r.body).decode("ascii"), "b64"]
+            continue
         resp[f"{method} {url}"] = [r.status, json.loads(r.body.decode("utf-8")) if r.body else None]
     first = page.index("<script")
     page = page[:first] + APP_STUB.replace("__RESP__", json.dumps(resp).replace("</", "<\\/")) + \

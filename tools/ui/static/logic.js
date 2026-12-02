@@ -496,6 +496,33 @@
       title: root.title || "", description: root.description || "" };
   }
 
+  /**
+   * T18: an STL as triangles, binary or ASCII, by tools/envelope/registry.read_stl's rule: binary when the header's count fits the length
+   * exactly, else every `vertex` line. {positions: Float64Array of x y z per corner, 9 per triangle, triangles, binary}. Units as the file
+   * holds them (the canonical CAD meshes: mm in the model body frame).
+   */
+  function parseStl(buf) {
+    const dv = new DataView(buf);
+    if (buf.byteLength >= 84) {
+      const n = dv.getUint32(80, true);
+      if (84 + 50 * n === buf.byteLength) {
+        const pos = new Float64Array(n * 9);
+        for (let i = 0; i < n; i++) { const o = 84 + 50 * i + 12; for (let k = 0; k < 9; k++) pos[i * 9 + k] = dv.getFloat32(o + 4 * k, true); }
+        return { positions: pos, triangles: n, binary: true };
+      }
+    }
+    const bytes = new Uint8Array(buf);
+    let text = "";
+    for (let i = 0; i < bytes.length; i++) if (bytes[i] < 128) text += String.fromCharCode(bytes[i]); // ascii, ignoring the rest
+    const pts = [];
+    for (const line of text.split(/\r?\n|\r/)) {
+      const t = line.trim();
+      if (t.startsWith("vertex")) pts.push(...t.split(/\s+/).slice(1, 4).map(Number));
+    }
+    if (!pts.length || pts.length % 9) throw new Error("not a binary or ASCII STL");
+    return { positions: Float64Array.from(pts), triangles: pts.length / 9, binary: false };
+  }
+
   /* ---------------------------------------------------------------- formatters */
   function fmtBytes(n) {
     if (n === null || n === undefined) return "";
@@ -1188,7 +1215,7 @@
     return out;
   }
 
-  window.FreyjaLogic = { schemaTable, KINDS, ID_SRC, kindOf, findIds, findLinks, trimTail, addressParts, pointerOf, routeParse, routeFormat, sectionOf, resolveRelative, slugger,
+  window.FreyjaLogic = { schemaTable, parseStl, KINDS, ID_SRC, kindOf, findIds, findLinks, trimTail, addressParts, pointerOf, routeParse, routeFormat, sectionOf, resolveRelative, slugger,
     esc, splitFrontMatter, renderMarkdown, STATUS, statusInfo, treeOf, subtree, areaOf, groupByArea, schemaDescription, fmtBytes, ago,
     RECORD_PREFIX, graphEdges, relations, bodyTree, neighbourhood, sourceOf, recordOfAddress, lensCounts, STATIONS, stationOfSource, stationOfRecord,
     LIGHTS, LIGHT_RANK, LIGHT_COLOUR, LIGHT_WORD, WORK_LIGHT, lights, threadState, threadModel, ORR, segRadius, meteorRadius, moonHost, meteorTarget,

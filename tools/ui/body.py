@@ -130,8 +130,108 @@ def body_doc(app) -> dict:
         joints.append({"id": jid, "status": recs[jid].get("status"), "hinges": hs, "parent_segments": d.get("parent_segments", []),
                        "child_segments": d.get("child_segments", [])})
     other = [hinge_doc(model, poses, h) for h in model.hinges if h not in bound]
+    rings, coverage = _rings(app, model, recs, problems)
     return {"model": st.MODEL_PATH, "model_sha256": model.sha, "bodies": bodies, "joints": joints, "other_hinges": other, "segments": segments,
-            "parts": _parts(app, recs, problems), "characterization": _characterization(app, recs, problems), "problems": problems}
+            "parts": _parts(app, recs, problems), "characterization": _characterization(app, recs, problems),
+            "rings": rings, "coverage": coverage, "problems": problems}
+
+
+ENVELOPE = "data/envelope/"
+RAY_ANGLES = (0, 45, 90, 135, 180, 225, 270, 315)  # tools/envelope/ledger.DIRECTIONS: degrees from +x (anterior) towards +y (left)
+RAY_NAMES = {"right": ("ant", "ant_med", "med", "post_med", "post", "post_lat", "lat", "ant_lat"),  # ledger.direction_names: +y medial on the right
+             "trunk": ("ant", "ant_left", "left", "post_left", "post", "post_right", "right", "ant_right")}
+TRUNK_NODE = "rm.v1-trunk-offset-decided"
+
+
+def _rings(app, model, recs, problems):
+    """Amendment 4: each ledger station as the ends of its eight rays from the section's Chebyshev centre (the `r_<dir>_mm` columns), in the model
+    body frame, each labelled `skin` or `cut_plane` by tools/characterization/geometry.ray_label, the rule that reads the CSV (a ray that leaves
+    the region on a cut plane is not skin: memo 59, finding 7).
+
+    Frames. A leg ledger ("segment") is in its model body frame already: z = -station. An arm ledger ("arm segment") has its origin at the
+    proximal node: z = stations.top_z_mm - station (the rule tools/characterization/geometry states). A trunk or head ledger ("body") is the
+    oracle's built trunk frame, on the mesh hip line; it is placed in the model body frame by subtracting
+    tools/envelope/frames.model_to_segment_mm, the trunk stack shift rm.v1-trunk-offset-decided has yet to settle, so it is marked provisional.
+    Returns (rings, coverage): coverage lists every segment record as drawn from a ledger or schematic, with the reason."""
+    import csv
+    import yaml
+    from characterization import geometry
+    from envelope import frames
+    out, by_seg = [], {}
+    hjc = None
+    for path in sorted(p for p in app.repo().paths if p.startswith(ENVELOPE) and p.endswith(".yaml") and p.count("/") == 2):
+        try:
+            led = yaml.safe_load((app.root / path).read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError):
+            continue
+        if not isinstance(led, dict) or not led.get("sections_csv") or not isinstance(led.get("segment"), str):
+            continue
+        frame = str(led.get("frame") or "").split(":", 1)[0].strip()
+        name = led["segment"]
+        base, side = (name[:-2], "right") if name.endswith("_R") else (name, None)
+        rid = "seg." + base
+        rec = recs.get(rid) or {}
+        body_name = (rec.get("body") + ("_" + side if side else "")) if rec.get("body") else None
+        if body_name not in model.bodies:
+            problems.append(f"{path}: no segment record {rid} bound to a model body, so {name} is not drawn")
+            continue
+        provisional, off = False, (0.0, 0.0, 0.0)
+        if frame == "body":
+            try:
+                hjc = hjc if hjc is not None else frames.hjc_x_in_pelvis_mm(app.root / st.SNAPSHOT_PATH)
+                off = tuple(float(v) for v in frames.model_to_segment_mm(name, hjc, float(led["length_mm"])))
+            except Exception as e:  # noqa: BLE001 - a missing input is a problem shown on the page
+                problems.append(f"{path}: the trunk shift could not be computed ({e}), so {name} is not drawn")
+                continue
+            provisional, zf = True, (lambda s: -s - off[2])
+        elif frame == "arm segment":
+            top = float((led.get("stations") or {}).get("top_z_mm") or 0.0)
+            zf = lambda s, top=top: top - s
+        elif frame == "segment":
+            zf = lambda s: -s
+        else:
+            problems.append(f"{path}: its frame ({frame or 'unstated'}) is not one this page can place, so {name} is not drawn")
+            continue
+        names = RAY_NAMES["trunk" if frame == "body" else "right"]
+        csv_path = ENVELOPE + led["sections_csv"]
+        try:
+            lines = [ln for ln in (app.root / csv_path).read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
+        except OSError:
+            problems.append(f"{path}: its sections file {csv_path} does not read")
+            continue
+        stations, skipped = [], 0
+        for r in csv.DictReader(lines):
+            try:
+                s, cx, cy = float(r["s_mm"]), float(r["cheb_cx_mm"]), float(r["cheb_cy_mm"])
+                rays = [(nm, a, float(r[f"r_{nm}_mm"]), geometry.ray_label(r[f"r_{nm}_mm"])) for nm, a in zip(names, RAY_ANGLES)]
+            except (KeyError, ValueError, ArithmeticError):
+                skipped += 1
+                continue
+            if not all(math.isfinite(x) for x in (s, cx, cy, *(x[2] for x in rays))):
+                skipped += 1
+                continue
+            z = zf(s) / 1000.0
+            stations.append({"s_mm": s, "z_m": z, "centre_m": [(cx - off[0]) / 1000.0, (cy - off[1]) / 1000.0, z],
+                             "ends": [{"ray": nm, "angle": a, "ray_mm": d, "label": lab,
+                                       "point_m": [(cx - off[0] + d * math.cos(math.radians(a))) / 1000.0, (cy - off[1] + d * math.sin(math.radians(a))) / 1000.0, z]}
+                                      for nm, a, d, lab in rays]})
+        cut = [sum(e["label"] == "cut_plane" for e in x["ends"]) for x in stations]
+        item = {"ledger": path, "sections": csv_path, "segment": name, "record": rid, "body": body_name, "mirror": side == "right",
+                "frame": frame, "provisional": provisional, "offset_mm": list(off), "stations": stations, "skipped": skipped,
+                "counts": {"sections": len(stations), "sections_cut": sum(1 for c in cut if c), "rays": 8 * len(stations), "rays_cut": sum(cut)}}
+        if provisional:
+            item["placed_by"] = (f"placed by the provisional trunk offset ({TRUNK_NODE} open): tools/envelope/frames.model_to_segment_mm "
+                                 f"gives ({off[0]:.3f}, {off[1]:.3f}, {off[2]:.3f}) mm from the model body frame to the ledger's")
+            item["node"] = TRUNK_NODE
+        out.append(item)
+        by_seg.setdefault(rid, []).append(path)
+    coverage = []
+    for rid in sorted(i for i, r in recs.items() if r.get("kind") == "segment"):
+        if rid in by_seg:
+            coverage.extend({"segment": rid, "drawn": "ledger", "ledger": p} for p in by_seg[rid])
+        else:
+            coverage.append({"segment": rid, "drawn": "schematic", "reason": f"no tracked ledger data/envelope/{rid[4:]}*.yaml with a sections file"})
+    return out, coverage
 
 
 def _parts(app, recs, problems) -> list:

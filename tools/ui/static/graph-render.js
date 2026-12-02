@@ -399,5 +399,11 @@ gl_FragColor=vec4(c,1.);}`;
       colours: { INK, MUTE, HOT, GOLD, NEUTRAL } };
   }
 
-  window.FreyjaScene = { create };
+  /** One painted form on its own canvas of px device pixels, for the body page's sprites (Amendment 4: the graph's gold and gems). */
+  function paintAlone(kind, reg, px) {
+    const c = canvas2(px, px), g = c.getContext("2d"), R = px / 2 - 2;
+    ({ medallion: paintMedallion(reg), joint: paintJoint(reg), gem: paintGem, diamond: paintDiamond })[kind](g, px / 2, px / 2, R);
+    return c;
+  }
+  window.FreyjaScene = { create, makeSky, paintAlone, glowSprite, colours: { INK, MUTE, HOT, GOLD, NEUTRAL } };
 })();
