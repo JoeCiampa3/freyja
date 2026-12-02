@@ -632,3 +632,33 @@ Joe's rulings on memo 78. Where this amendment and the text above differ, the am
 4. **d3 stays on every page.** Load it only on the lineage page if first paint ever passes 1 s.
 5. **Drop the stash** "T9 old graph page (pre-Amendment 2)", and delete Code's scratch copy of it. The current graph supersedes it.
 
+## Amendment 4 (2026-12-01): the body page
+
+Joe returned the first body page (T18, Pair). Its content is right: the skeleton, the CAD tube in both upper arms, the interface frames and the section rings. Its presentation is not. Where this amendment and T17 or T18 differ, the amendment wins. Ring density stays as built: every station.
+
+1. **The rings are the body; the capsules go.**
+   - A segment with section rings is drawn as its rings, with a faint translucent surface lofted through them. No capsule is drawn for it.
+   - A segment without rings is drawn as a thin gold bone line from its body origin to its child's, plainly schematic, with its medallion at the midpoint. Never as a solid of invented radius.
+   - Picking still works: each segment keeps an invisible capsule as its hit target.
+   - The legend says which segments are drawn from ledgers and which are schematic.
+2. **Check the flared thigh sections.** The top thigh sections spread sideways into a flat skirt.
+   - Check each drawn section's rays against the ledger: a ray that ends on a cut plane is not skin (memo 59, finding 7).
+   - Draw a cut-plane end as a dotted gold arc, or omit it, and never as skin.
+   - Report per segment how many sections and rays end on cut planes.
+   - If the flare is real skin, say so with the numbers.
+3. **Draw the trunk and head.** The memo states exactly why they were skipped.
+   - If the cause is the trunk stack offset (the mesh-to-model trunk shift that `rm.v1-trunk-offset-decided` will settle), draw them with the shift `tools/envelope/frames.py` already computes, through that function and never a copy. Label them "placed by the provisional trunk offset (rm.v1-trunk-offset-decided open)", and make the label a link to the node.
+   - If the cause is anything else, stop and report it before drawing.
+   - The head and neck follow the same rule.
+   - Gate G-C13: every segment with a tracked ledger is drawn from it, and every segment without one is listed with the reason.
+4. **One visual language with the graph.**
+   - The body page uses the graph's night sky (the same shader and the same fallback), its gold engraving, its region gems from `roadmap/tags.yaml` with the same lift, and its light rule and colours exactly. Blue is current, amber stale, red broken, violet proposed, and no light means untouched. A segment's light is the graph's light for that record, computed by the same `FreyjaLogic` function, never a second rule.
+   - Green is not used for health anywhere in the app.
+   - Light is a soft additive nimbus around the segment's surface.
+   - The colour-by control (light, mass budget used, fall cases) keeps the same palette family. Budget and fall counts use a single gold-to-amber ramp, with its scale in the legend.
+   - CAD parts are drawn as polished metal (a light environment shading in the three.js material, no texture files), so they read as hardware against the translucent body.
+   - Interface frames are gold triads with their error-bar spheres faintly lit.
+   - Labels, hover cards and the records list match the graph's.
+   - The camera opens on a slow three-quarter view and settles there. Presets are front, side, top, three-quarter and fit. Reduced motion skips the opening move.
+   - Gate G-C14 (Pair): captures of the body page in three-quarter, front and side views, beside the graph's orrery at the same size. Joe approves them, as G-B12 did for the graph.
+
