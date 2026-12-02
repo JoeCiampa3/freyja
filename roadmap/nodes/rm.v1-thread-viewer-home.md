@@ -9,5 +9,6 @@ estimate_days: 2.5
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Pair for the home page's look (T7), Delegate for the shell and search (T4, T6). Part A of the brief. Gates G-A7, G-A9, G-A10 and G-A11. Manual until Joe signs off Checkpoint A.

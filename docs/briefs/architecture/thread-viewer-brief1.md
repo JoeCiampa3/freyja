@@ -622,3 +622,13 @@ The impact page's result has a "show on graph" button. It opens the graph with t
   - with the tab hidden, the frame loop stops.
 - **G-B14. Keyboard and list.** The accessible list holds every record. Moving through it with the keyboard moves the canvas focus, and the reverse. `v`, `Esc` and `f` work in both views.
 
+## Amendment 3 (2026-12-01, after memo 78)
+
+Joe's rulings on memo 78. Where this amendment and the text above differ, the amendment wins.
+
+1. **Part B is signed off.** G-B9's budget is raised to 85 s at Checkpoint B, which memo 78's standalone 77.1 and 81.3 s meet, and to 100 s at Checkpoint C (G-C12). `--ui` keeps its scope. Part A and Part B's leaves carry `signed_off: true`, set on Joe's word on 2026-12-01.
+2. **Region on records: not in this brief.** An optional `region` field on segment and joint records (a value of the `region` namespace in `roadmap/tags.yaml`) lands with the next thread-record schema change, on the Ariadne track. When it lands, the viewer reads it and drops its copied region table. Until then the table stays, and a segment or joint missing from it draws grey.
+3. **The what-if halo stays as built:** on the changed work items in the orrery when the edited source is not a record, and on the source's station in the thread view.
+4. **d3 stays on every page.** Load it only on the lineage page if first paint ever passes 1 s.
+5. **Drop the stash** "T9 old graph page (pre-Amendment 2)", and delete Code's scratch copy of it. The current graph supersedes it.
+

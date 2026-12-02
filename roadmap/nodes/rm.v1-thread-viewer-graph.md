@@ -9,5 +9,6 @@ estimate_days: 2.5
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part B, T8 and T9a of the brief as Amendment 2 rewrote them: the layouts and the light rule as pure, tested functions, the station table, interaction and the thread API. The look is the next leaf. Gates G-B1, G-B2, G-B3, G-B10 and G-B14. Manual until Joe signs off Checkpoint B.

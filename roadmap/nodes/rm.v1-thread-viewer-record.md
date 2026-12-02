@@ -9,5 +9,6 @@ estimate_days: 1.0
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part B, T10 of the brief. Gate G-B4. Manual until Joe signs off Checkpoint B.

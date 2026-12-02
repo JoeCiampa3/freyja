@@ -9,5 +9,6 @@ estimate_days: 1.5
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part A, T5 of the brief. A file carrying `consumes` with hashes shows which of its inputs moved since it was written. Gate G-A8. Manual until Joe signs off Checkpoint A.

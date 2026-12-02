@@ -9,5 +9,6 @@ estimate_days: 1.0
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part B, T11 of the brief. The page never stamps; it shows the command. Gate G-B5, checked against `fy thread why --json` on the reallocation fixture. Manual until Joe signs off Checkpoint B.
