@@ -1,4 +1,6 @@
-STATE: (filled in after `fy state`)
+STATE: base 9f823babce11 | brief architecture sha256:cbb8d3e98538, ariadne sha256:4513767c67df | snapshot sha256:492fe816e6d8 | tests 3063/3067 | dirty no
+
+(Filled under the brief's Amendment 1, B0: the line of `docs/STATE.md` at 9f823ba, which predates this memo's commits 441a782 and 69a1834. `fy state` was not run at Checkpoint A. The full suite on the Group A tree: 3055 passed, 29 skipped, 1 xfailed, 947.94 s.)
 
 # Memo 81: yaw concept brief, Group A: the humerus's coaxial room for the yaw actuator
 
