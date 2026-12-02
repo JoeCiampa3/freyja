@@ -477,25 +477,15 @@
     return /^(https?:|mailto:)/i.test(h) || h.startsWith("#") ? h : null;
   }
 
-  /** Markdown to HTML with raw HTML escaped, images reduced to their alt text and unsafe link targets dropped. */
-  let mdInstance = null;
+  /** Markdown through the app's one renderer, FreyjaLogic.renderMarkdown in tools/ui/static/logic.js (thread viewer brief 1, Amendment 1
+   * ruling 2): raw HTML escaped, images reduced to their alt text, unsafe link targets dropped, a relative link to a tracked file opened on the
+   * app's file page. On this page the app's routes carry a leading "/", so they open the app rather than a node. */
+  const MD = { base: undefined, known: undefined };
+  function markdownContext(base, known) { MD.base = base; MD.known = known || undefined; }
   function renderMarkdown(src) {
-    if (!mdInstance) {
-      mdInstance = new marked.Marked({ gfm: true, breaks: false });
-      mdInstance.use({
-        renderer: {
-          html(text) { return esc(typeof text === "string" ? text : (text && text.text) || ""); },
-          image(href, title, text) { return esc(typeof href === "object" && href ? href.text || "" : text || ""); },
-          link(href, title, text) {
-            const t = typeof href === "object" && href ? href : { href, title, text };
-            const safe = safeHref(t.href);
-            if (safe === null) return '<span title="' + esc(t.href || "") + '">' + t.text + "</span>";
-            return '<a href="' + esc(safe) + '" rel="noopener noreferrer"' + (safe.startsWith("#") ? "" : ' target="_blank"') + ">" + t.text + "</a>";
-          },
-        },
-      });
-    }
-    return mdInstance.parse(String(src || ""));
+    const F = window.FreyjaLogic;
+    return F.renderMarkdown(String(src || ""), { base: MD.base, known: MD.known, prefix: "/", anchors: false,
+      self: (s) => "/" + F.routeFormat({ name: "files", path: MD.base || "", h: s }) }).html;
   }
 
   /* The hash is #/node/<id>, then optionally ?colour=<namespace>&only=<value or _none>&map=1: the map's Colour by choice, the legend value it is
@@ -523,7 +513,7 @@
 
   window.RoadmapLogic = { VROOT, STATUS, shortOf, STATUS_ORDER, CHILD_ORDER, LAYOUT, MAX_DEPTH, MAP_MIN_GAP, LABEL_PX, statusInfo, esc, truncateTitle, buildIndex, ancestors,
     navigate, relativeDepth, orderedChildren, activeLeaves, outlineVisible, outlineRows, crumbParts, usefulDepth, focusLayout, autoDepth, markerShape, shapePath,
-    ringWedge, mapLayout, labelZoom, matchRatio, resolveQuery, blockerChain, criterionText, safeHref, renderMarkdown, routeParse, routeParams, routeFormat,
+    ringWedge, mapLayout, labelZoom, matchRatio, resolveQuery, blockerChain, criterionText, safeHref, renderMarkdown, markdownContext, routeParse, routeParams, routeFormat,
     tagNamespaces, tagValueOf, tagFill, carries, legendEntries, tagQuery, tagMatches, UNTAGGED };
   if (window.ROADMAP_TEST) return;
 
@@ -731,6 +721,61 @@
   }
 
   /* ---- node details (drawer and page) */
+  /* ---- T19 of thread viewer brief 1: the roadmap and the app link both ways. The app's routes carry a leading "/" here. */
+  let knownP = null;
+  function appKnown() { // the app's registry of ids and tracked paths (GET /api/ui/index), or null when this page is served alone
+    if (!knownP) knownP = fetch("/api/ui/index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j || !Array.isArray(j.files)) return null;
+      const dirs = new Set();
+      for (const f of j.files) { const p = f.path.split("/"); for (let i = 1; i < p.length; i++) dirs.add(p.slice(0, i).join("/")); }
+      return { ids: j.ids || {}, paths: new Set(j.files.map((f) => f.path)), dirs };
+    }).catch(() => null);
+    return knownP;
+  }
+  /** Every id, path and address in the text under root as a link, by FreyjaLogic.findLinks (the app's grammar): a node opens here, anything
+   * else its page in the app. Not inside links or code blocks; an id that names nothing is left as text. */
+  function linkIds(root, known) {
+    const F = window.FreyjaLogic;
+    if (!F || !known) return root;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(t) {
+      for (let p = t.parentNode; p && p !== root; p = p.parentNode) if (p.nodeName === "A" || p.nodeName === "PRE") return NodeFilter.FILTER_REJECT;
+      return /[a-z]/i.test(t.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } });
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const t of texts) {
+      const segs = F.findLinks(t.nodeValue, known);
+      if (!segs.some((s) => s.t !== "text")) continue;
+      const frag = document.createDocumentFragment();
+      for (const s of segs) {
+        let href = null;
+        if (s.t === "addr") href = "/" + F.routeFormat({ name: "address", address: s.address });
+        else if (s.t === "path") href = "/" + F.routeFormat({ name: "files", path: s.path });
+        else if (s.t === "id" && s.found) href = s.kind === "node" ? routeFormat(s.id) : "/" + F.idRoute(s.id, s.kind);
+        frag.append(href ? h("a", { href, class: "idlink" }, s.s) : document.createTextNode(s.s));
+      }
+      t.replaceWith(frag);
+    }
+    return root;
+  }
+  /** The criterion, its parts linked into the app: a work item to its record page with its status, a decision to its library page, an
+   * artifact or a metric's record to its file. */
+  function criterionEl(dw, ev) {
+    const F = window.FreyjaLogic;
+    if (!dw || !F) return criterionText(dw);
+    const a = (route, label) => h("a", { href: "/" + F.routeFormat(route) }, label);
+    if (dw.type === "work") {
+      const st = ev && /\bis ([a-z]+)\b/.exec(ev.reason || "");
+      return h("span", {}, "work: ", a({ name: "record", id: dw.work }, dw.work), " " + (st ? st[1] : "status unknown") + " (needs " + (dw.status || "current") + ")");
+    }
+    if (dw.type === "decision") {
+      const m = /(?:^|\/)(\d{4})-[^/]*\.md$/.exec(dw.record || "");
+      return h("span", {}, "decision: ", m ? a({ name: "decision", id: "adr-" + m[1] }, dw.record) : dw.record);
+    }
+    if (dw.type === "artifact") return h("span", {}, "artifact: ", a({ name: "files", path: dw.path }, dw.path));
+    if (dw.type === "metric") return h("span", {}, "metric: ", a({ name: "files", path: dw.record, at: dw.pointer }, dw.record), " " + dw.pointer + " " + dw.op + " " + dw.value);
+    return criterionText(dw);
+  }
+
   async function nodeInfo(id) {
     if (S.nodeCache.has(id)) return S.nodeCache.get(id);
     const r = await fetch("/api/node/" + encodeURIComponent(id), { cache: "no-store" });
@@ -770,7 +815,7 @@
     const row = (k, v) => { if (v !== null && v !== undefined && v !== "") kv.append(h("dt", {}, k), h("dd", {}, v)); };
     row("File", n.path);
     if (n.kind === "leaf" || n.done_when) {
-      row("Done when", criterionText(n.done_when));
+      row("Done when", criterionEl(n.done_when, n.evaluation));
       const ev = n.evaluation;
       if (ev) {
         row("Evaluation", ev.result + ": " + ev.reason);
@@ -787,11 +832,12 @@
       isInterior(id) ? chipGroup("Children", orderedChildren(idx, id)) : null);
     const slot = h("div", { class: "md-slot" });
     root.append(slot);
-    nodeInfo(id).then((info) => {
+    Promise.all([nodeInfo(id), appKnown()]).then(([info, known]) => {
       if (!slot.isConnected) return;
       const refs = info.references || { files: [], commits: [] };
+      markdownContext(n.path, known);
       add(slot,
-        info.body && info.body.trim() ? Object.assign(h("div", { class: "md" }), { innerHTML: renderMarkdown(info.body) }) : null,
+        info.body && info.body.trim() ? linkIds(Object.assign(h("div", { class: "md" }), { innerHTML: renderMarkdown(info.body) }), known) : null,
         h("h2", { class: "sec", style: "margin-left:0" }, "References (" + refs.files.length + " in files, " + refs.commits.length + " in commits)"),
         refs.files.length || refs.commits.length ? h("ul", { class: "refs" },
           refs.files.map((f) => h("li", {}, h("span", { class: "mono" }, f.path + ":" + f.line), "  ", f.text)),
@@ -1614,6 +1660,8 @@
   /* ---- start */
   (async function boot() {
     const q = new URLSearchParams(location.search);
+    const appSearch = $("appsearch"); // T19: the shared top bar's search opens the app's
+    if (appSearch) appSearch.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && appSearch.value.trim()) location.href = "/#/search?q=" + encodeURIComponent(appSearch.value.trim()); });
     if (q.get("theme") === "light" || q.get("theme") === "dark") document.documentElement.dataset.theme = q.get("theme"); // for captures; otherwise the system setting decides
     S.showSuperseded = pref("superseded") === "1";
     S.workCollapsed = pref("workcollapsed") === "1";

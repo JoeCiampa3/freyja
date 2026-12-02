@@ -224,17 +224,18 @@
     const known = opts.known || { paths: new Set(), dirs: new Set() };
     const slug = slugger(), toc = [], broken = [];
     const self = opts.self || ((s) => "#" + s);
+    const pre = opts.prefix || ""; // "/" on a page whose own hash routes are not the app's (the roadmap page, T19): the app's routes open the app
     const md = new marked.Marked({ gfm: true, breaks: false });
     const target = (href) => {
       const h = String(href || "").trim();
       if (/^(https?:|mailto:)/i.test(h)) return { href: h, external: true };
-      if (h.startsWith("#/")) return { href: h };
+      if (h.startsWith("#/")) return { href: pre + h };
       if (h.startsWith("#")) return { href: self(h.slice(1)) };
       if (/^[a-z][a-z0-9+.-]*:/i.test(h)) return null; // every other scheme (script, data, file, ...) is dropped
       const p = opts.base !== undefined ? resolveRelative(opts.base, h) : null;
       if (p !== null && (known.paths.has(p) || known.dirs.has(p.replace(/\/$/, "")))) {
         const frag = h.includes("#") ? h.split("#")[1] : "";
-        return { href: routeFormat({ name: "files", path: p.replace(/\/$/, ""), h: frag || undefined }), path: p };
+        return { href: pre + routeFormat({ name: "files", path: p.replace(/\/$/, ""), h: frag || undefined }), path: p };
       }
       broken.push(h);
       return null;
@@ -260,11 +261,25 @@
           const s = slug(plain);
           toc.push({ level: t.depth, text: plain, slug: s });
           const inner = typeof text === "object" ? this.parser.parseInline(t.tokens) : t.text;
+          if (opts.anchors === false) return "<h" + t.depth + ">" + inner + "</h" + t.depth + ">\n"; // a page without heading routes (the roadmap's)
           return "<h" + t.depth + ' id="h-' + esc(s) + '">' + inner + '<a class="hanchor" href="' + esc(self(s)) + '" aria-label="Link to this heading">¶</a></h' + t.depth + ">\n";
         },
       },
     });
     return { html: md.parse(String(src || "")), toc, broken };
+  }
+
+  /** T19: the app's route for an id by its kind, for a page that links ids without the peek service (the roadmap page). A node's is the
+   * roadmap page's; a kind with no page of its own opens a search, whose first result is its page (G-A9). */
+  function idRoute(id, kind) {
+    switch (kind) {
+      case "node": return "/roadmap/#/node/" + enc(id);
+      case "decision": return routeFormat({ name: "decision", id });
+      case "memo": return routeFormat({ name: "memo", n: id.slice(4) });
+      case "record": return routeFormat({ name: "record", id });
+      case "check": return routeFormat({ name: "checks", h: id });
+      default: return routeFormat({ name: "search", q: id });
+    }
   }
 
   /* ---------------------------------------------------------------- statuses: a glyph and a word, never colour alone */
@@ -1215,7 +1230,7 @@
     return out;
   }
 
-  window.FreyjaLogic = { schemaTable, parseStl, KINDS, ID_SRC, kindOf, findIds, findLinks, trimTail, addressParts, pointerOf, routeParse, routeFormat, sectionOf, resolveRelative, slugger,
+  window.FreyjaLogic = { schemaTable, parseStl, idRoute, KINDS, ID_SRC, kindOf, findIds, findLinks, trimTail, addressParts, pointerOf, routeParse, routeFormat, sectionOf, resolveRelative, slugger,
     esc, splitFrontMatter, renderMarkdown, STATUS, statusInfo, treeOf, subtree, areaOf, groupByArea, schemaDescription, fmtBytes, ago,
     RECORD_PREFIX, graphEdges, relations, bodyTree, neighbourhood, sourceOf, recordOfAddress, lensCounts, STATIONS, stationOfSource, stationOfRecord,
     LIGHTS, LIGHT_RANK, LIGHT_COLOUR, LIGHT_WORD, WORK_LIGHT, lights, threadState, threadModel, ORR, segRadius, meteorRadius, moonHost, meteorTarget,

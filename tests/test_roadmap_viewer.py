@@ -53,8 +53,9 @@ def test_vendored_files_are_the_pinned_ones_and_recorded_beside_them():
 
 def test_nothing_loads_from_outside_the_viewer_directory():
     scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
-    assert scripts == ["d3.min.js", "marked.min.js", "app.js"]
-    assert all((VIEWER / s).is_file() for s in scripts)
+    assert scripts == ["d3.min.js", "marked.min.js", "/static/logic.js", "app.js"]  # thread viewer brief 1, Amendment 1 ruling 2: the app's one Markdown renderer
+    assert all((VIEWER / s).is_file() for s in scripts if not s.startswith("/static/"))
+    assert (REPO / "tools" / "ui" / "static" / "logic.js").is_file()  # served at /static/ by the composed app (tools/ui/server.py), its one home
     assert not re.findall(r'<link[^>]+href=', INDEX) and not re.findall(r"@import|url\(", INDEX)
     for name, text in (("index.html", INDEX), ("app.js", APP)):
         urls = [u for u in re.findall(r"https?://[^\s\"')]+", text) if u != "http://www.w3.org/2000/svg"]
@@ -145,7 +146,7 @@ def dump_dom(url, workdir):
 HARNESS = r"""
 <!doctype html><meta charset="utf-8"><title>viewer logic</title>
 <script>window.ROADMAP_TEST = true; window.DATA = __DATA__;</script>
-<script src="__VIEWER__/d3.min.js"></script><script src="__VIEWER__/marked.min.js"></script><script src="__VIEWER__/app.js"></script>
+<script src="__VIEWER__/d3.min.js"></script><script src="__VIEWER__/marked.min.js"></script><script src="__VIEWER__/../../ui/static/logic.js"></script><script src="__VIEWER__/app.js"></script>
 <pre id="out">pending</pre>
 <script>
 const L = window.RoadmapLogic, D = window.DATA, fails = []; let checks = 0;

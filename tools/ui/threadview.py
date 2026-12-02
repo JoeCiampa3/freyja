@@ -204,7 +204,8 @@ def record_doc(cache: ThreadCache, id: str):
         return None
     rec, rel = s.records[id], s.files[id]
     out = {"id": id, "kind": rec.get("kind"), "status": rec.get("status"), "file": rel,
-           "authored": (cache.root / rel).read_bytes().decode("utf-8"), "behind": cache.behind()}
+           "authored": (cache.root / rel).read_bytes().decode("utf-8"), "behind": cache.behind(),
+           "problems": [i for i in _issues(b) if id in i["ids"]]}  # T19 (G-C11): the build's errors and warnings that name this record
     for key, path in (("derived", f"thread/derived/{id}.json"), ("dossier", f"thread/dossiers/{id}.md")):
         data, source = cache.written(path, b)
         out[key] = None if data is None else (json.loads(data) if key == "derived" else data.decode("utf-8"))

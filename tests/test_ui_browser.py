@@ -102,10 +102,11 @@ def test_the_roadmap_page_through_the_composed_app_passes_the_roadmap_boot_check
     html = page.body.decode("utf-8")
     site = tmp_path / "site"
     site.mkdir()
-    for name in re.findall(r'<script[^>]*\bsrc="([^"]+)"', html):  # each script exactly as the composed app serves it under /roadmap/
-        r = app.handle("GET", "/roadmap/" + name, HOST)
+    for name in re.findall(r'<script[^>]*\bsrc="([^"]+)"', html):  # each script exactly as the composed app serves it under /roadmap/ (T19: logic.js from /static/)
+        r = app.handle("GET", name if name.startswith("/") else "/roadmap/" + name, HOST)
         assert r.status == 200, name
-        (site / name).write_bytes(r.body)
+        (site / name.rsplit("/", 1)[-1]).write_bytes(r.body)
+        html = html.replace(f'src="{name}"', f'src="{name.rsplit("/", 1)[-1]}"')
     ids = sorted(app.handle("GET", "/api/state", HOST).json()["nodes"])
     resp = captured(app, ["/api/state", "/api/pins", *(f"/api/node/{i}" for i in ids)])
     stub = ROADMAP_STUB.replace("__RESP__", json.dumps(resp).replace("</", "<\\/"))

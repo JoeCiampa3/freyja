@@ -267,15 +267,16 @@ __SCRIPT__
 """
 
 
-def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None, pre="", virtual=True, size=None):
+def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=None, pre="", virtual=True, size=None, page_path="/"):
     """Run the app's real page (index.html and its scripts as the App serves them) with every response it asks for captured beforehand from
-    App.handle(targets: "GET /api/..." or "/api/..."). Returns the output of the script (which runs after boot)."""
+    App.handle(targets: "GET /api/..." or "/api/..."). Returns the output of the script (which runs after boot). page_path: "/roadmap/" runs
+    the roadmap page as the composed app serves it (T19), its relative scripts resolved against that path."""
     host = host or {"Host": "127.0.0.1:8765"}
     site = tmp_path / "site"
     site.mkdir(exist_ok=True)
-    page = app.handle("GET", "/", host).body.decode("utf-8")
+    page = app.handle("GET", page_path, host).body.decode("utf-8")
     for src in re.findall(r'<script[^>]*\bsrc="([^"]+)"', page):
-        r = app.handle("GET", src, host)
+        r = app.handle("GET", src if src.startswith("/") else page_path + src, host)
         assert r.status == 200, src
         name = src.rsplit("/", 1)[-1]
         (site / name).write_bytes(r.body)

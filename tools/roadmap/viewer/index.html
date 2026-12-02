@@ -40,7 +40,13 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2
 input[type=search] { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; width: 100%; }
 code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
 
-#app { display: grid; grid-template-columns: var(--side-w, 320px) 5px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 26px; height: 100%; }
+#appbar { height: 36px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 14px; }
+#appbar .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+#appbar nav { display: flex; gap: 2px; }
+#appbar nav a { padding: 6px 10px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+#appbar nav a[aria-current=page] { border-bottom-color: var(--accent); font-weight: 600; }
+#appbar input { margin-left: auto; width: min(360px, 36vw); padding: 4px 8px; }
+#app { display: grid; grid-template-columns: var(--side-w, 320px) 5px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 26px; height: calc(100% - 36px); }
 #sidebar { grid-row: 1; grid-column: 1; background: var(--panel); display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); }
 #resizer { grid-row: 1; grid-column: 2; cursor: col-resize; background: var(--panel2); border-right: 1px solid var(--line); touch-action: none; }
 #resizer:hover, #resizer.drag { background: var(--accent); }
@@ -222,6 +228,13 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 </style>
 </head>
 <body>
+<header id="appbar" aria-label="Freyja">
+  <a class="brand" href="/#/home">Freyja</a>
+  <nav aria-label="Sections">
+    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a>
+  </nav>
+  <input id="appsearch" type="search" placeholder="Search the repo in the app" aria-label="Search the repo in the app" autocomplete="off">
+</header>
 <div id="app">
   <aside id="sidebar" aria-label="Roadmap navigation">
     <div class="side-top">
@@ -268,6 +281,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <div id="tip"></div>
 <script src="d3.min.js"></script>
 <script src="marked.min.js"></script>
+<script src="/static/logic.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

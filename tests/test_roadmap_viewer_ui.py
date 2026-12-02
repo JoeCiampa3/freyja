@@ -542,6 +542,7 @@ def build_ui_page(exp, workdir):
     html = INDEX.replace("__ROADMAP_TOKEN__", "tok")
     for name in ("d3.min.js", "marked.min.js", "app.js"):
         html = html.replace(f'src="{name}"', f'src="{(VIEWER / name).resolve().as_uri()}"')
+    html = html.replace('src="/static/logic.js"', f'src="{(VIEWER.parent.parent / "ui" / "static" / "logic.js").resolve().as_uri()}"')  # thread viewer brief 1, Amendment 1 ruling 2
     stubs = UI_STUBS.replace("__DATA__", json.dumps(exp, sort_keys=True).replace("</", "<\\/"))
     html = html.replace('<script src="file:', stubs + '<script src="file:', 1)  # the stubs run before app.js; d3 and marked do not read them
     page = workdir / "ui.html"
