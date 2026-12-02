@@ -9,5 +9,6 @@ estimate_days: 2.0
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part C, T14 and T15 of the brief. Gates G-C1 to G-C5. Manual until Joe signs off Checkpoint C.

@@ -9,5 +9,6 @@ estimate_days: 1.5
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part C, T16 of the brief. The characterization view is built from the segment-generic schema, so every later segment gets it for free. Gate G-C6. Manual until Joe signs off Checkpoint C.

@@ -9,5 +9,6 @@ estimate_days: 0.5
 tags: ["stage3"]
 done_when:
   type: manual
+signed_off: true
 ---
 Delegate. Part C, T19 of the brief, the one task that edits `tools/roadmap/viewer/`: its existing tests pass with only the added link assertions. Gates G-C10 and G-C11. Manual until Joe signs off Checkpoint C.
