@@ -1,4 +1,6 @@
-STATE: (filled in after `fy state`)
+STATE: base 9f823babce11 | brief architecture sha256:cbb8d3e98538, ariadne sha256:4513767c67df | snapshot sha256:492fe816e6d8 | tests 3063/3067 | dirty no
+
+(`fy state` ran on the committed tree at 9f823ba, clean, and reported the full suite run just before it on the same tree key: 3038 passed, 0 failed, 29 skipped, 25 of them `inputs` tests not run again, 910.3 s. This memo's final text and `docs/STATE.md` are committed together after it.)
 
 # Memo 80: memo 79's follow-up: citable clauses in adr-0007 and adr-0042, and record ids open the record page
 
