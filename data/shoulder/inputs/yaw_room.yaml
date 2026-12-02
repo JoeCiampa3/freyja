@@ -1,0 +1,27 @@
+# Authored. The yaw room's inputs that no address holds (docs/briefs/ariadne/yaw-concept-brief.md, Group A; CONVENTIONS section 2). Read by
+# analysis/yaw_room.py, by address. Each entry is {value, unit, source}, as in the characterization inputs (CONVENTIONS section 8); a value
+# with no source carries source_needed: true. Nothing an address holds is typed here: the joint ball R_B is data/shoulder/room.json's; the shell
+# t and the column's 30 kN rating are data/characterization/inputs/upper_arm.yaml's; the moment across the elbow stop and its band are
+# data/characterization/upper_arm.json's; the harness diameter is data/shoulder/inputs/packaging.yaml's; the M3 keep-out's summary is
+# data/characterization/upper_arm_flexion_clearance.json's; the joint zone, the stations and the sections are the upper arm ledger's; the axilla is
+# the thorax ledger's.
+#
+# Tags: [design, this brief] is the brief's own proxy or step; [design, Joe 2026-12-02] is a method Joe chose this session (memo 81).
+schema: yaw-room-inputs/1
+side: right
+
+stage_height: {value: 15, unit: mm, source: ["[design, this brief] the gimbal's yaw stage as a proxy: a disc of radius R_B and this height, directly below the joint ball, on axis 3"]}
+
+column:
+  yield_strength: {value: 240, unit: MPa, source_needed: true, source: [{record: adr-0008, clause: D6(f)}], note: "adr-0008 D6(f)'s illustrative figure; sigma_y source needed, as adr-0037. The column's least area is the 30 kN rating over this"}
+  min_wall: {value: 1.5, unit: mm, source: ["[design, this brief] the column's wall is the larger of its area's wall and this"]}
+
+box:
+  diameter_from: {value: 30, unit: mm, source: ["[design, this brief] A2: D from 30 to 70 mm in 2 mm steps"]}
+  diameter_to: {value: 70, unit: mm, source: ["[design, this brief] A2"]}
+  diameter_step: {value: 2, unit: mm, source: ["[design, this brief] A2"]}
+  lead_diameters: {value: [30, 38, 50, 60], unit: mm, source: ["[design, this brief] Checkpoint A: the longest box at these diameters leads the memo"]}
+  station_step: {value: 1, unit: mm, source: ["[design, Joe 2026-12-02] A2's box ends are resolved at 1 mm stations between the range's two faces, which are both sampled; A1's table stays at the ledger's 10 mm stations"]}
+
+zones:
+  pinch_half_width: {value: 10, unit: mm, source: ["[design, Joe 2026-12-02] A2's three zones split at the ledger's pinch rows: the pinch zone runs one ledger station (10 mm) either side of the ledger's pinch station; above it, a box lies wholly above the zone; through it, a box spans the whole zone; below it, a box lies wholly below the zone"]}

@@ -35,11 +35,11 @@ def _load(name):
     return mod
 
 
-SCRIPTS = ("shoulder_room", "shoulder_fall_arc", "elbow_flexion_clearance", "fall_room")
+SCRIPTS = ("shoulder_room", "shoulder_fall_arc", "elbow_flexion_clearance", "fall_room", "yaw_room")   # yaw_room: the yaw concept brief's G-A4
 OUTPUTS = {"shoulder_room": "data/shoulder/room.json", "shoulder_fall_arc": "data/shoulder/fall_arc.json",
            "elbow_flexion_clearance": "data/characterization/upper_arm_flexion_clearance.json", "fall_room": "data/falls/room.json",
            "shoulder_axis_search": "data/shoulder/axis_search.json", "shoulder_demand": "data/shoulder/demand.json",
-           "shoulder_packaging": "data/shoulder/packaging.json"}
+           "shoulder_packaging": "data/shoulder/packaging.json", "yaw_room": "data/shoulder/yaw_room.json"}
 CACHE = ROOT / "data" / "envelope" / "cache" / "thorax.npz"
 BACKWARD = "thread/records/lc.fall-hand-arm-backward.yaml#/source/energy_j"
 
@@ -155,13 +155,19 @@ def test_gh1_unread_edits_leave_the_hash_and_read_edits_move_it(tmp_path, name):
         if rel.endswith(".csv"):
             lines = before.decode("utf-8").splitlines(keepends=True)
             read_keys = {addr._tokens(addr.parse(a)[1])[0] for a in addrs}
+            read_cells = {tuple(addr._tokens(addr.parse(a)[1])[:2]) for a in addrs}
+            hdr = next(ln for ln in lines if ln.strip() and not ln.startswith("#")).rstrip("\n").split(",")
             data = [i for i, ln in enumerate(lines) if ln.strip() and not ln.startswith("#")][1:]   # the header is the first such line
-            k = max(i for i in data if lines[i].split(",")[0] not in read_keys)
+            unread_rows = [i for i in data if lines[i].split(",")[0] not in read_keys]
+            if unread_rows:                     # a row no address reads: its last cell
+                k, c = max(unread_rows), len(hdr) - 1
+            else:                               # every row is read (yaw_room's G-A1): a column of a read row that no address reads
+                k, c = next((i, c) for i in reversed(data) for c in range(len(hdr) - 1, 0, -1) if (lines[i].split(",")[0], hdr[c]) not in read_cells)
             cells = lines[k].rstrip("\n").split(",")
-            cells[-1] = cells[-1] + "1"
+            cells[c] = cells[c] + "1"
             lines[k] = ",".join(cells) + "\n"
             p.write_text("".join(lines), encoding="utf-8")
-            assert h(m, root) == h0, f"{name}: editing row {cells[0]} of {rel} moved the hash"
+            assert h(m, root) == h0, f"{name}: editing row {cells[0]}, column {hdr[c]} of {rel} moved the hash"
             p.write_bytes(before)
         elif rel.endswith((".json", ".yaml", ".yml")):
             _rewrite(p, lambda d: d.__setitem__("zz_unread_entry_gh1", {"value": 1, "note": "G-H1"}))
