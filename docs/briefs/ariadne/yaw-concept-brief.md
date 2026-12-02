@@ -157,3 +157,44 @@ Two linear-drive ideas (Joe, 2026-11-30). Group B screens rotary drives only. Th
 
 - Name the loaded speed row: 180 deg/s, omitting fast loaded swings from v1 (Joe's instinct, chat 2026-11-29), or 360. That is an adr-0025 D4(e) amendment.
 - `CLAUDE.md`'s Current Ariadne brief line points here. Commit, then prompt Code with this path, its `sha256sum` prefix and "Group A".
+
+## Amendment 1 (2026-12-02, after memo 81; before Group B)
+
+Joe signed off Checkpoint A with G-A2 as a strict xfail, kept M3 a hard keep-out for Group B, and named the loaded row (adr-0025's Amendments entry of 2026-12-02). Memo 81 changed the question Group B answers: the Ø44 box of 100.7 mm is the humerus's only coaxial room (finding 3), so whatever yaw takes, the elbow drive cannot have coaxially. This amendment replaces the parts of Group B named below; everything else in Group B stands. Execute B0, then Group B with these changes, in order.
+
+### B0. Memo 81's blanks
+
+Memo 81's STATE line and its two timing rows still read "(filled in)". Fill the STATE line from `docs/STATE.md` at 9f823ba. Fill the timing rows from the session's logs if they exist, otherwise write "not recorded". Commit it alone, before Group B's first commit.
+
+### Speed rows (replaces the ground rule "Demand" and decision 5)
+
+- **Basis: 180 deg/s loaded with 1 kg, and 540 deg/s unloaded** (adr-0025, Amendments, 2026-12-02 (1)). Every pass and fail is judged at the basis.
+- **360 deg/s loaded** is run as information only: report each concept's utilization there beside the basis, so the margin to the old row is visible. It decides nothing.
+- The rows are read from `data/shoulder/demand.json` by address. If it holds no 180 deg/s loaded row for yaw, stop and ask; do not interpolate between rows.
+
+### The room Group B uses
+
+The boxes are read by address from `data/shoulder/yaw_room.json` (`a2`, the baseline with the yaw stage proxy), not recomputed. Group B uses every baseline box from Ø30 to Ø44 and nothing larger. The room without the proxy stays reported only.
+
+### What a yaw concept leaves the elbow (replaces the third bullet of "Output per passing concept")
+
+The elbow drive cannot be coaxial below the yaw box, so report what is left off the axis.
+
+- **B-E1. The off-axis room.** For each start station s0 from 100 to 160 mm below the SJC in 10 mm steps (the yaw box's lower end, so any yaw length can be read off), down to the elbow zone's upper face (230.2 mm below the SJC):
+  - for D from 16 to 44 mm in 2 mm steps, the longest cylinder of diameter D parallel to axis 3, anywhere in the section, that starts at or below s0. Give its axis's offset from axis 3 (anterior/posterior and medial/lateral, mm) and its station range;
+  - the free volume, in litres.
+- **The rules for that room.** The same as Group A's coaxial room: t = 5, the pinhole rule, M3 hard, and the yaw box itself subtracted above s0. Two differences:
+  - The coaxial column is not subtracted below s0, because memo 81 finding 3 shows it cannot follow M3 there. Report the room as free of any column, and say in the memo that the column's route past M3 is unaccounted.
+  - The Ø6 harness is placed where it costs the off-axis cylinder least, and the memo names where.
+- **Per passing concept:** read its box's lower end against B-E1 and give the best off-axis cylinder it leaves, beside the elbow's demand (adr-0008: 5.00 N·m static, 6.33 N·m at S3, 2.95 rad/s). Information only: the elbow drive is selected elsewhere.
+- **G-B5.** A synthetic tube with an off-axis box keep-out and a coaxial plug reproduces its analytic off-axis cylinder (diameter, offset, length) within one voxel, at two start stations.
+
+### Checkpoint B (adds to it)
+
+Lead the decision summary with the trade in one table: for yaw boxes of Ø30, Ø38 and Ø44 at the best passing concept for each (or the closest failure if none passes), the yaw concept's length and mass, and the best off-axis cylinder left for the elbow at that concept's lower end. If no yaw concept passes at the basis in any box, say so first, with the shortfall at Ø44.
+
+### Decisions this amendment makes (Joe approves them by committing it)
+
+7. The basis rows are 180 deg/s loaded and 540 deg/s unloaded; 360 deg/s loaded is information only.
+8. Group B reads Group A's boxes by address and screens Ø30 to Ø44 only.
+9. What a yaw concept leaves the elbow is the off-axis room below its box, free of the column, which is left unaccounted below the box.

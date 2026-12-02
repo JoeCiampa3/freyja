@@ -226,7 +226,7 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
 - The placement check (D4f), and with it roll's cable tension through the corridor.
 - A source for the speed rows (D4e). Valevicius 2019's tables would give daily-task peaks.
 - Axis-3 span and the mechanical stops of all three axes over R.
-- The upper arm's inscribed-radius dip at 85 to 95 mm below the SJC: fold or cut artefact.
+- How the humerus's room is shared between yaw and the elbow drive (memo 81 findings 2 and 3), and the column's route past the elbow's flexion keep-out M3.
 - The shoulder mounts' moment rating (adr-0008 D6h).
 - The member's feasibility (D8c) and the round yield surface (D7d), both for the shoulder detail design.
 - Fall-inputs brief T2 (backward energy script), held.
@@ -243,3 +243,9 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
   - **(4) D8(c) is partly realised.** The corridor carries the roll pair with +0.72 mm to spare at c = 25 with the reservations on, and fails by 0.06 mm at c = 15. A second pair does not fit while m2 sits where it does.
   - **(5) Pitch's pass depends on its placement.** The 360 / 540 figure excludes the bend at the pivot, so pitch's pass is provisional until a placement run includes it.
   - Cause: memo 75 and Joe, 2026-11-29.
+- 2026-12-02. D4(e), D4(f) and the Open list, after memo 81 (the yaw concept brief, Group A); Joe's ruling on the speed row.
+  - **(1) The loaded speed row becomes 180 deg/s with 1 kg** (was 360), under D4(e)'s downsizing clause: fast loaded swings are omitted from v1. The unloaded row stays 540 deg/s. Both stay [design] and provisional until a sourced arm speed replaces them. 180 deg/s is the closest row to the one sourced figure, Rosenberg 2024's peak of about 161 deg/s (memo 72). Every screen from here runs at 180 / 540.
+  - **(2) Factual correction to D4(f) and the 2026-11-29 entry (2).** The proximal arm's "inscribed radius 32 to 35 mm" ("inscribed diameter of about 70 mm") is the radius about the section's own centre. Axis 3 runs 6 to 9 mm lateral of that centre from 44 to 114 mm below the SJC, so the lateral skin sets the room for anything turning about axis 3: a radius of 24.0 to 25.5 mm at t = 5 (memo 81 finding 2). After the column's 1.5 mm wall, the longest coaxial box is about Ø44 over 100.7 mm, from 44.3 to 145 mm below the SJC, with the yaw stage proxy; nothing of Ø46 or more has a usable length.
+  - **(3) The Open item "the dip at 85 to 95 mm below the SJC: fold or cut artefact" is closed: neither.** It is an unlabelled hole of 5 voxels inside the arm's cache, about 32 mm from the skin (memo 81 finding 1). The ledger's rows 120 and 130 are wrong by it until `tools/envelope`'s pinholes are fixed; the coaxial room is not.
+  - **(4) The elbow's flexion keep-out M3 reaches axis 3** from about 145 mm below the SJC and covers it from 192 mm to the elbow zone (memo 81 finding 3). So the Ø44 box is the humerus's only coaxial room, and yaw and the elbow drive compete for it. The new Open item replaces the closed one.
+  - Cause: memo 81 and Joe, 2026-12-02.
