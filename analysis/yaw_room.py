@@ -435,7 +435,13 @@ def dip(root, A: field.Segment, room: Room) -> list:
 
 # ---- build ----------------------------------------------------------------------------------------------------------------------------------
 
-def build(root: Path = ROOT) -> dict:
+LOADED = ("t", "R_B", "stage_h", "harness_d", "F_kN", "sigma", "w_min", "area_min", "M", "band", "jst", "length", "zone", "axilla", "s_p", "half_w",
+          "cache", "A", "Fo", "mine", "theirs", "ref", "room", "ends")
+
+
+def load(root: Path = ROOT) -> dict:
+    """Every value the build reads, the caches tied to their ledgers and files, M3 recomputed and the Room: what build() and
+    analysis/yaw_elbow_room.py share."""
     root = Path(root)
     t = float(get(root, f"{ARM_INPUTS}#/shell/value"))
     R_B = float(get(root, f"{ROOM}#/ball/R_B_mm"))
@@ -492,6 +498,15 @@ def build(root: Path = ROOT) -> dict:
     ref = get(root, f"{CLEARANCE}#/keep_out/{ARM}")
     room = Room(A, t, R_B, zone, m3=m3, harness_d=harness_d, area_min=area_min, w_min=w_min)
     ends = room.ends(stage_h)
+    loc = locals()
+    return {k: loc[k] for k in LOADED}
+
+
+def build(root: Path = ROOT) -> dict:
+    root = Path(root)
+    c = load(root)
+    (t, R_B, stage_h, harness_d, F_kN, sigma, w_min, area_min, M, band, jst, length, zone, axilla, s_p, half_w,
+     cache, A, Fo, mine, theirs, ref, room, ends) = (c[k] for k in LOADED)
 
     # G-A1: the free-centre radius under the ledger's rule at every ledger row
     g1 = []

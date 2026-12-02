@@ -1,0 +1,16 @@
+# Authored. The inputs of B-E1, the off-axis room a yaw concept leaves the elbow drive (docs/briefs/ariadne/yaw-concept-brief.md, Amendment 1),
+# read by analysis/yaw_elbow_room.py by address. Each entry is {value, unit, source}. Nothing an address holds is typed here: the room and its
+# rules, the 1 mm station step and the elbow zone's face are analysis/yaw_room.py's and its inputs' and output's; the harness is
+# data/shoulder/inputs/packaging.yaml's.
+schema: yaw-elbow-room-inputs/1
+side: right
+
+s0_below_sjc:
+  from: {value: 100, unit: mm, source: ["[design, this brief] Amendment 1, B-E1: start stations from 100 to 160 mm below the SJC"]}
+  to: {value: 160, unit: mm, source: ["[design, this brief] Amendment 1, B-E1"]}
+  step: {value: 10, unit: mm, source: ["[design, this brief] Amendment 1, B-E1: 10 mm steps"]}
+
+diameter:
+  from: {value: 16, unit: mm, source: ["[design, this brief] Amendment 1, B-E1: D from 16 to 44 mm"]}
+  to: {value: 44, unit: mm, source: ["[design, this brief] Amendment 1, B-E1"]}
+  step: {value: 2, unit: mm, source: ["[design, this brief] Amendment 1, B-E1: 2 mm steps"]}
