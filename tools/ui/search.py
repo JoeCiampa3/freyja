@@ -65,9 +65,7 @@ class SearchIndex:
                 cat.append({"group": "nodes", "id": i, "title": n.title, "href": "/roadmap/#/node/" + ids.enc(i), "status": rm.status(i)})
         if b is not None:
             for i, r in b.store.records.items():
-                dossier = f"thread/dossiers/{i}.md"
-                href = peek.files_href(dossier if dossier in idx.entries else b.store.files[i])
-                cat.append({"group": "records", "id": i, "title": str(r.get("purpose") or ""), "href": href, "status": str(r.get("status"))})
+                cat.append({"group": "records", "id": i, "title": str(r.get("purpose") or ""), "href": peek.record_href(i), "status": str(r.get("status"))})
             for d in b.store.decisions:
                 title = peek.decision_title(d, self.app.root)
                 cat.append({"group": "decisions", "id": d["id"], "title": title, "href": peek.decision_href(d["id"]), "status": d["status"]})

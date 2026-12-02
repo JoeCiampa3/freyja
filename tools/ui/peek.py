@@ -1,8 +1,8 @@
 """
 Peeks: the hover preview of any id, path or address (thread viewer brief 1, T3), and the registry of known ids the page links. Each fact is
 read from the library that owns it: roadmap nodes from tools/roadmap's derived state, records, decisions and addresses from the tools/thread
-build, files from the repo index. Pages that later parts of the brief add (the record page, the library) are not there yet, so a record opens
-its dossier and a decision its file until then.
+build, files from the repo index. Each id opens its own page: a record its record page (T10; memo 79 finding 9), a decision, memo, schema or
+check its library page (T14, T15), a node the roadmap page.
 """
 from __future__ import annotations
 
@@ -166,9 +166,7 @@ class Peeks:
             if key in r and len(facts) < 3:
                 v = r[key]
                 facts.append([key, ", ".join(v) if isinstance(v, list) else str(v)])
-        dossier = f"thread/dossiers/{q}.md"
-        href = files_href(dossier) if self.index().lookup(dossier) else files_href(b.store.files[q])
-        return found(q, "record", short(str(r.get("purpose") or q)), str(r.get("status")), facts[:3], href)
+        return found(q, "record", short(str(r.get("purpose") or q)), str(r.get("status")), facts[:3], record_href(q))
 
     def _memo(self, q):
         path = self.memos().get(q)
@@ -281,6 +279,11 @@ def decision_title(d: dict, root) -> str:
 
 def decision_href(id: str, label=None) -> str:
     return "#/library/decision/" + ids.enc(id) + (f"?h={ids.enc(label)}" if label else "")
+
+
+def record_href(id: str) -> str:
+    """A thread record's page (T10), which carries its dossier; memo 79 finding 9."""
+    return "#/thread/" + ids.enc(id)
 
 
 def memo_href(memo_id: str) -> str:

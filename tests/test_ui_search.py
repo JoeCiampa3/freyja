@@ -77,6 +77,14 @@ def test_every_id_in_the_list_finds_its_own_page_first(warm):
         assert first["href"] == app.peeks.peek(q)["href"], q
 
 
+def test_a_record_id_finds_its_record_page(warm):
+    """Memo 79 finding 9: a thread record's own page is the record page (T10), not its dossier's file page."""
+    app, _ = warm
+    for q in ("seg.upper_arm", "work.upper-arm-characterization", "lc.fall-hand-arm"):
+        first = app.search.get().query(q)["groups"][0]["results"][0]
+        assert first["id"] == q and first["href"] == "#/thread/" + q, (q, first["href"])
+
+
 def test_memo_76_and_memo76_both_find_the_memo(warm):
     app, _ = warm
     for q in ("memo 76", "memo76", "Memo 76"):

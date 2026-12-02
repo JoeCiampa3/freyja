@@ -501,7 +501,7 @@ key("v"); await sleep(20);
 check("back to the orrery", g.state().view === "orrery", g.state().view);
 // Enter opens the focused record's page
 g.setFocus("seg.thorax"); $(".gscene").focus(); key("Enter", $(".gscene")); await sleep(50);
-check("Enter opens the record", ["#/thread/seg.thorax", "#/files/thread%2Fdossiers%2Fseg.thorax.md"].includes(location.hash), location.hash); // T10 replaces the redirect
+check("Enter opens the record", location.hash === "#/thread/seg.thorax", location.hash); // the record page (memo 79 finding 9)
 """, start="#/thread", size=WINDOW, virtual=False)
     assert r["fails"] == [], r["fails"]
     assert r["n"] == 36
@@ -529,7 +529,7 @@ const [wx, wy] = at("work.upper-arm-characterization");
 cv.dispatchEvent(new MouseEvent("click", { clientX: wx, clientY: wy, bubbles: true })); await sleep(80);
 extra.panel = $(".gpanel").textContent;
 cv.dispatchEvent(new MouseEvent("dblclick", { clientX: wx, clientY: wy, bubbles: true })); await sleep(20);
-check("double-click opens the record", ["#/thread/work.upper-arm-characterization", "#/files/thread%2Fdossiers%2Fwork.upper-arm-characterization.md"].includes(location.hash), location.hash);
+check("double-click opens the record", location.hash === "#/thread/work.upper-arm-characterization", location.hash); // the record page (memo 79 finding 9)
 """, start="#/thread?view=thread&focus=seg.hand", size=WINDOW, virtual=False)
     assert r["fails"] == [], r["fails"]
     assert "seg.thorax" in r["tip"] and "Light: none" in r["tip"] and "segment, active" in r["tip"]

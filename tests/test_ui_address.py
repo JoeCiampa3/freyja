@@ -152,7 +152,7 @@ def test_the_known_ids_cover_every_node_record_decision_and_memo(real, real_buil
 @pytest.mark.parametrize("query,kind,href", [
     ("rm.v1-thread-viewer-api", "node", "/roadmap/#/node/rm.v1-thread-viewer-api"),
     ("adr-0045", "decision", None),
-    ("seg.upper_arm", "record", "#/files/thread%2Fdossiers%2Fseg.upper_arm.md"),
+    ("seg.upper_arm", "record", "#/thread/seg.upper_arm"),  # memo 79 finding 9: a record opens its record page
     ("work.upper-arm-characterization", "record", None),
     ("memo76", "memo", "#/library/memo/76"),
     ("docs/briefs/architecture/thread-viewer-brief1.md", "brief", None),
@@ -193,6 +193,6 @@ def test_a_name_that_names_nothing_has_a_not_found_peek(real):
 
 
 def test_the_open_flag_resolves_through_the_peek(real):
-    assert server.start_url(REPO, 8765, open_query="seg.upper_arm") == "http://127.0.0.1:8765/#/files/thread%2Fdossiers%2Fseg.upper_arm.md"
+    assert server.start_url(REPO, 8765, open_query="seg.upper_arm") == "http://127.0.0.1:8765/#/thread/seg.upper_arm"  # memo 79 finding 9
     assert server.start_url(REPO, 8765, open_query="rm.v1-thread-viewer") == "http://127.0.0.1:8765/roadmap/#/node/rm.v1-thread-viewer"
     assert server.start_url(REPO, 8765, open_query="zzz no such") == "http://127.0.0.1:8765/#/search?q=zzz%20no%20such"
