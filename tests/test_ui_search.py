@@ -81,7 +81,7 @@ def test_memo_76_and_memo76_both_find_the_memo(warm):
     app, _ = warm
     for q in ("memo 76", "memo76", "Memo 76"):
         first = app.search.get().query(q)["groups"][0]["results"][0]
-        assert first["id"] == "memo76" and first["href"] == peek.files_href("docs/memos/memo76-upper-arm-characterization-file.md"), q
+        assert first["id"] == "memo76" and first["href"] == "#/library/memo/76", q  # T14: its library page
 
 
 def test_groups_come_ids_first_and_in_the_briefs_order(warm):

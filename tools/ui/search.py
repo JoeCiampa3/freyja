@@ -69,13 +69,13 @@ class SearchIndex:
                 href = peek.files_href(dossier if dossier in idx.entries else b.store.files[i])
                 cat.append({"group": "records", "id": i, "title": str(r.get("purpose") or ""), "href": href, "status": str(r.get("status"))})
             for d in b.store.decisions:
-                title = peek.decision_title(d, b.store.decision_bodies.get(d["id"], ""))
-                cat.append({"group": "decisions", "id": d["id"], "title": title, "href": peek.files_href(d["path"]), "status": d["status"]})
+                title = peek.decision_title(d, self.app.root)
+                cat.append({"group": "decisions", "id": d["id"], "title": title, "href": peek.decision_href(d["id"]), "status": d["status"]})
         for p in idx.paths:
             if p.startswith("docs/memos/"):
                 m = ids.memo_id(p.rsplit("/", 1)[-1])
                 if m:
-                    cat.append({"group": "memos", "id": m, "title": peek.first_heading(self.texts.get(p, "")) or m, "href": peek.files_href(p), "status": None})
+                    cat.append({"group": "memos", "id": m, "title": peek.first_heading(self.texts.get(p, "")) or m, "href": peek.memo_href(m), "status": None})
             elif p.startswith("docs/briefs/") and p.endswith(".md"):
                 cat.append({"group": "briefs", "id": p, "title": peek.first_heading(self.texts.get(p, "")) or p, "href": peek.files_href(p), "status": None})
         for sid, p in idx.schemas.items():

@@ -154,7 +154,7 @@ def test_the_known_ids_cover_every_node_record_decision_and_memo(real, real_buil
     ("adr-0045", "decision", None),
     ("seg.upper_arm", "record", "#/files/thread%2Fdossiers%2Fseg.upper_arm.md"),
     ("work.upper-arm-characterization", "record", None),
-    ("memo76", "memo", "#/files/docs%2Fmemos%2Fmemo76-upper-arm-characterization-file.md"),
+    ("memo76", "memo", "#/library/memo/76"),
     ("docs/briefs/architecture/thread-viewer-brief1.md", "brief", None),
     ("segment-characterization/1", "schema", "#/files/docs%2Fschemas%2Fsegment-characterization-1.schema.json"),
     ("check.mjcf.mirror", "check", None),
@@ -180,7 +180,7 @@ def test_peek_facts_come_from_the_libraries(real, real_build):
     assert ["work status", real_build.work["work.upper-arm-characterization"]["status"]] in p["facts"]
     p = peek(real, "adr-0045")
     d = next(d for d in real_build.store.decisions if d["id"] == "adr-0045")
-    assert p["status"] == d["status"] and p["href"] == "#/files/" + quote(d["path"], safe="")
+    assert p["status"] == d["status"] and p["href"] == "#/library/decision/adr-0045"  # T14: its library page
     p = peek(real, "snapshot#/upper_arm_right_length")
     assert ["hash", real_build.address_hash("snapshot#/upper_arm_right_length")] in p["facts"]
 

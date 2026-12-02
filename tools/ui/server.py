@@ -34,7 +34,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import home, peek, repo, search, threadview, views
+from . import home, library, peek, repo, search, threadview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -93,13 +93,24 @@ class App:
             "/api/thread/status": ("GET", self._thread(lambda: _json(200, threadview.status_doc(self.thread)))),
             "/api/thread/scene": ("GET", self._thread(lambda: _json(200, threadview.scene_doc(self.thread)))),
             "/api/thread/lineage": ("GET", self._lineage),
+            "/api/library/decisions": ("GET", lambda q, h: _json(200, library.decisions_doc(self))),
+            "/api/library/memos": ("GET", lambda q, h: _json(200, library.memos_doc(self))),
+            "/api/library/briefs": ("GET", lambda q, h: _json(200, library.briefs_doc(self))),
         })
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
         self.prefix_routes = {  # "/api/thread/<name>/<one id>": the rest of the path is one percent-encoded id, matched exactly
             "/api/thread/record/": ("GET", self._record),
             "/api/thread/why/": ("GET", self._why),
+            "/api/library/decision/": ("GET", self._one(library.decision_doc, "decision")),
+            "/api/library/memo/": ("GET", self._one(library.memo_doc, "memo")),
         }
+
+    def _one(self, fn, what):
+        def handler(id):
+            d = fn(self, id)
+            return _json(200, d) if d is not None else _error(404, f"no {what} {id!r}")
+        return handler
 
     # ---- T8: the thread API
     def _thread(self, fn):

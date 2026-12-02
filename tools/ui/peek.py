@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 
 from thread import addr
+from thread import store as st
 
 from . import ids, threadview
 
@@ -147,10 +149,10 @@ class Peeks:
         if d is None:
             return missing(q, "decision")
         text = self.text(d["path"]) or ""
-        title = decision_title(d, b.store.decision_bodies.get(q, ""))
+        title = decision_title(d, self.app.root)
         date = re.search(r"^date:\s*(\S+)", text, re.M)
         facts = [["date", date.group(1) if date else "none"], ["links", ", ".join(d["links"]) or "none"], ["file", d["path"]]]
-        return found(q, "decision", title, d["status"], facts, files_href(d["path"]))
+        return found(q, "decision", title, d["status"], facts, decision_href(q))
 
     def _record(self, q):
         b = self.thread()
@@ -176,7 +178,7 @@ class Peeks:
         brief = re.search(r"^Brief:\s*(.+)$", text, re.M)
         facts = [["brief", brief.group(1).strip()[:TITLE_LEN] if brief else "none named"], ["STATE line", "yes" if text.startswith("STATE:") else "no"],
                  ["file", path]]
-        return found(q, "memo", first_heading(text) or q, None, facts, files_href(path))
+        return found(q, "memo", first_heading(text) or q, None, facts, memo_href(q))
 
     def _check(self, q):
         c = self.checks().get(q)
@@ -266,16 +268,23 @@ def missing(id, kind, reason=None) -> dict:
             "href": "#/search?q=" + ids.enc(id)}
 
 
-TEMPLATE_HEADINGS = {"context", "decision", "consequences"}  # CONVENTIONS section 8's decision sections: a record whose first heading is one has no title heading
+def decision_title(d: dict, root) -> str:
+    """Amendment 1, ruling 3: the filename's slug (`0045-upper-arm-characterization-contract.md` gives "upper arm characterization contract"),
+    or the front matter's `title:` where the record has one, as tools/thread/store reads the front matter."""
+    from . import library
+    try:
+        front, _ = st._read_decision(Path(root) / d["path"])
+    except (OSError, ValueError):
+        front = None
+    return library.title_of(d["path"], front) or d["id"]
 
 
-def decision_title(d: dict, body: str) -> str:
-    """The decision's first heading, or, when that is a template section (most records open with ## Context), its filename's slug."""
-    h = first_heading(body)
-    if h and h.strip().lower() not in TEMPLATE_HEADINGS:
-        return h
-    slug = d["path"].rsplit("/", 1)[-1][5:-3]  # NNNN-<slug>.md
-    return slug.replace("-", " ") or d["id"]
+def decision_href(id: str, label=None) -> str:
+    return "#/library/decision/" + ids.enc(id) + (f"?h={ids.enc(label)}" if label else "")
+
+
+def memo_href(memo_id: str) -> str:
+    return "#/library/memo/" + ids.enc(memo_id[4:])
 
 
 def first_heading(text: str):

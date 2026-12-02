@@ -145,7 +145,7 @@
       case "body": return { name: "body" };
       case "library": {
         if (seg.length === 2 && LIB[seg[1]]) return { name: LIB[seg[1]] };
-        if (seg.length === 3 && LIB_ONE[seg[1]]) { const v = dec(seg[2]); const r = { name: seg[1] }; r[LIB_ONE[seg[1]]] = v; return r; }
+        if (seg.length === 3 && LIB_ONE[seg[1]]) { const v = dec(seg[2]); const r = { name: seg[1] }; r[LIB_ONE[seg[1]]] = v; return seg[1] === "schema" ? r : opt(r, ["h"]); }
         return { name: "notfound", hash };
       }
       default: return { name: "notfound", hash };
@@ -166,8 +166,8 @@
       case "lineage": return "#/lineage/" + enc(r.path);
       case "body": return "#/body";
       case "decisions": case "memos": case "briefs": case "schemas": case "checks": return "#/library/" + r.name;
-      case "decision": return "#/library/decision/" + enc(r.id);
-      case "memo": return "#/library/memo/" + enc(r.n);
+      case "decision": return "#/library/decision/" + enc(r.id) + qs([["h", r.h]]);
+      case "memo": return "#/library/memo/" + enc(r.n) + qs([["h", r.h]]);
       case "schema": return "#/library/schema/" + enc(r.id);
       default: return r.hash || "#/home";
     }

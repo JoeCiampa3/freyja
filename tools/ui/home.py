@@ -121,7 +121,7 @@ def digest(app) -> dict:
                     cites.setdefault(dw.get("record"), []).append(i)
         for d in sorted(b.store.decisions, key=lambda d: d["id"]):
             if d["status"] == "proposed":
-                need["proposed_decisions"].append({"id": d["id"], "path": d["path"], "title": peek.decision_title(d, b.store.decision_bodies.get(d["id"], "")),
+                need["proposed_decisions"].append({"id": d["id"], "path": d["path"], "title": peek.decision_title(d, app.root),
                                                    "nodes": sorted(cites.get(d["path"], []))})
         for i in sorted(rework):
             w = b.work[i]

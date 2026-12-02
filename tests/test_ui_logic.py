@@ -38,6 +38,8 @@ ROUTES = [  # every route of the brief, with a path and an address that need enc
     ("#/library/decision/adr-0045", {"name": "decision", "id": "adr-0045"}),
     ("#/library/memos", {"name": "memos"}),
     ("#/library/memo/76", {"name": "memo", "n": "76"}),
+    ("#/library/decision/adr-0025?h=D7", {"name": "decision", "id": "adr-0025", "h": "D7"}),
+    ("#/library/memo/78?h=findings", {"name": "memo", "n": "78", "h": "findings"}),
     ("#/library/briefs", {"name": "briefs"}),
     ("#/library/schemas", {"name": "schemas"}),
     ("#/library/schema/segment-characterization%2F1", {"name": "schema", "id": "segment-characterization/1"}),

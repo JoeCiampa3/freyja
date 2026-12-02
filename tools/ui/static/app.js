@@ -374,7 +374,7 @@
       add(extra, h("section", null, h("h2", { class: "sec" }, "Evidence ", h("span", { class: "muted" }, "sourcing " + (derived.sourcing || "?"))),
         ev.length ? h("table", { class: "grid" }, h("tr", null, h("th", null, "citation"), h("th", null, "admissible"), h("th", null, "why")),
           ev.map((e) => h("tr", null,
-            h("td", null, e.kind === "decision" ? [idRef(e.record), " ", h("span", { class: "mono" }, e.clause || "")] : e.kind === "literature"
+            h("td", null, e.kind === "decision" ? [idRef(e.record), " ", h("a", { class: "mono clause", href: L.routeFormat({ name: "decision", id: e.record, h: String(e.clause || "").split("(")[0] }) }, e.clause || "")] : e.kind === "literature"
               ? [pathRef(e.file), " ", h("a", { href: L.routeFormat({ name: "files", path: e.file, at: String(e.row) }) }, "row " + e.row)] : pathRef(e.path || "")),
             h("td", null, e.admissible ? "yes" : "no"), h("td", { class: "muted" }, linkText(e.reason || "")))))
           : h("p", { class: "muted" }, "No evidence entries.")));
@@ -1102,7 +1102,7 @@
         const d = (res.body && res.body.derived) || {}, ev = d.evidence || [];
         add(inst, h("p", null, "Sourcing: ", h("b", null, d.sourcing || "?")),
           ev.length ? h("table", { class: "grid" }, h("tr", null, h("th", null, "evidence"), h("th", null, "admissible"), h("th", null, "why")),
-            ev.map((e) => h("tr", null, h("td", null, e.kind === "decision" ? [idRef(e.record), " " + e.clause] : e.kind === "literature" ? [pathRef(e.file), " row " + e.row] : pathRef(e.path)),
+            ev.map((e) => h("tr", null, h("td", null, e.kind === "decision" ? [idRef(e.record), " ", h("a", { class: "mono clause", href: L.routeFormat({ name: "decision", id: e.record, h: String(e.clause || "").split("(")[0] }) }, e.clause)] : e.kind === "literature" ? [pathRef(e.file), " row " + e.row] : pathRef(e.path)),
               h("td", null, e.admissible ? "yes" : "no"), h("td", { class: "muted" }, linkText(e.reason || "")))))
             : h("p", { class: "muted" }, "No evidence entries on this load case."));
       }
@@ -1219,9 +1219,152 @@
     window.FreyjaGraph = S.graph; // for the tests and the memo's measurements
   };
   VIEWS.body = later("Body", "Part C of the brief", "The body page (the skeleton at q = 0, the CAD parts in place, the interface frames) arrives with Part C.", [["the model's template", "sim/models/freyja_template.xml"]]);
-  for (const n of ["decisions", "memos", "briefs", "schemas", "checks", "decision", "memo", "schema"])
-    VIEWS[n] = later("Library", "Part C of the brief", "Decisions, memos, briefs, schemas and checks get their own pages with Part C. Their files are browsable now:",
-      [["decisions", "decisions"], ["memos", "docs/memos"], ["briefs", "docs/briefs"], ["schemas", "docs/schemas"]]);
+  for (const n of ["schemas", "checks", "schema"])
+    VIEWS[n] = later("Library", "Part C of the brief", "Schemas and checks get their own pages with T15. Their files are browsable now:",
+      [["schemas", "docs/schemas"], ["checks", "checks"]]);
+  /* ---------------------------------------------------------------- the library (T14, T15)
+   * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
+   * of them is shown whole. Every id in them is a link. */
+  const LIB_TABS = [["decisions", "Decisions"], ["memos", "Memos"], ["briefs", "Briefs"], ["schemas", "Schemas"], ["checks", "Checks"]];
+  function libNav(cur) {
+    return h("nav", { class: "libnav" }, LIB_TABS.map(([n, label]) => h("a", { href: L.routeFormat({ name: n }), "aria-current": n === cur ? "page" : null }, label)));
+  }
+  function libPage(cur, ...kids) { return section("sec-library", libNav(cur), ...kids); }
+  const decHref = (id, label) => L.routeFormat({ name: "decision", id, h: label });
+  const memoHref = (n) => L.routeFormat({ name: "memo", n });
+  function citingHref(item) {
+    const p = item.path;
+    if (p.startsWith("thread/records/") && item.id) return L.routeFormat({ name: "record", id: item.id });
+    if (p.startsWith("roadmap/nodes/") && item.id) return "/roadmap/#/node/" + encodeURIComponent(item.id);
+    if (p.startsWith("docs/memos/") && item.id) return memoHref(item.id.slice(4));
+    if (p.startsWith("decisions/") && item.id) return decHref(item.id);
+    return L.routeFormat({ name: "files", path: p });
+  }
+  function libFail(page, res, what) { add(page, banner((res.body && res.body.error) || what + " did not load (" + res.status + ").")); }
+
+  VIEWS.decisions = async (main, r, live) => {
+    const res = await api("/api/library/decisions");
+    if (!live()) return;
+    const page = libPage("decisions", pageHead("Decisions", "decisions/: front matter as the thread store reads it; titles from the filename's slug"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The decisions"); return; }
+    const d = res.body;
+    const sel = h("select", { "aria-label": "Status" }, h("option", { value: "" }, "every status"), d.statuses.map((s) => h("option", { value: s }, s)));
+    const tbody = h("tbody");
+    for (const x of d.decisions) {
+      add(tbody, h("tr", { "data-status": x.status || "" },
+        h("td", null, x.id ? h("a", { href: decHref(x.id), "data-peek": x.id, class: "mono" }, x.id) : h("span", { class: "mono" }, x.path)),
+        h("td", null, x.title, x.error ? h("div", { class: "small bad" }, "unparsed: " + x.error) : null),
+        h("td", null, x.status ? statusPill(x.status) : "–"), h("td", { class: "mono small" }, x.date || "–"),
+        h("td", { class: "num" }, String(x.clause_count)), h("td", { class: "num" }, String(x.amendments)), h("td", { class: "num" }, String(x.cited_by_count))));
+    }
+    sel.addEventListener("change", () => { for (const tr of tbody.children) tr.hidden = !!sel.value && tr.dataset.status !== sel.value; });
+    add(page, h("div", { class: "bar" }, sel, h("span", { class: "muted small" }, d.decisions.length + " records")),
+      d.problems.length ? banner(d.problems.length + " decision file(s) do not parse; they are listed with the reason.") : null,
+      h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["id", "title", "status", "date", "clauses", "amendments", "cited by"].map((c) => h("th", null, c)))), tbody));
+  };
+
+  /** Anchors on the rendered record: the first heading or bold run that starts with each label the server's resolver accepted. */
+  function clauseAnchors(root, labels) {
+    const starts = (el, label) => { const t = el.textContent.trim(); return t.startsWith(label) && !/[0-9]/.test(t.charAt(label.length)); };
+    for (const c of labels) {
+      const el = Array.from(root.querySelectorAll("h1, h2, h3, h4, h5, h6, strong")).find((e) => !e.dataset.clause && starts(e, c.label));
+      if (el) { el.dataset.clause = c.label; el.id = "clause-" + c.label; el.tabIndex = -1; el.title = c.label + " (line " + c.line + "): cite as " + "adr-… " + c.label; }
+    }
+  }
+  function citedByEl(groups) {
+    const box = h("section", { class: "citedby" }, h("h2", { class: "sec" }, "Cited by"));
+    if (!groups.length) return add(box, h("p", { class: "empty" }, "Nothing cites this record."));
+    for (const g of groups) {
+      add(box, h("h3", null, g.group[0].toUpperCase() + g.group.slice(1) + " " + g.items.length));
+      add(box, h("ul", null, g.items.map((it) => h("li", null, h("a", { href: citingHref(it), "data-peek": it.id || it.path, class: "mono" }, it.id || it.path),
+        it.evidence.length ? h("div", { class: "small" }, "evidence: " + it.evidence.join(", ")) : null,
+        it.done_when ? h("div", { class: "small" }, "done_when names this record") : null,
+        it.lines.map((m) => h("div", { class: "small muted" }, h("span", { class: "mono" }, ":" + m.line + " "), m.text))))));
+    }
+    return box;
+  }
+  VIEWS.decision = async (main, r, live) => {
+    const res = await api("/api/library/decision/" + encodeURIComponent(r.id));
+    if (!live()) return;
+    if (!res.ok) { const page = libPage("decisions", pageHead("No such decision", h("span", { class: "mono" }, r.id))); add(main, page); libFail(page, res, "The decision"); return; }
+    const d = res.body;
+    const body = h("div", { class: "libmain" }), side = h("aside");
+    const page = libPage("decisions", pageHead(d.title, h("span", null, h("span", { class: "mono" }, d.id), "  ", d.status ? statusPill(d.status) : null, "  ", h("span", { class: "muted" }, d.date || "")),
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), h("div", { class: "libsplit" }, body, side));
+    add(main, page);
+    if (d.error) { add(body, banner("Unparsed: " + d.error + ". Shown whole."), mdEl(d.content, d.path, selfHeading).el); add(side, citedByEl(d.cited_by)); return; }
+    if (d.superseded_by.length) add(body, banner("Superseded: " + d.id + " → " + d.superseded_by.join(" → ") + ". The last is the record in force."));
+    if (d.supersedes.length) add(body, banner("This record supersedes " + d.supersedes.join(", ") + ".", true));
+    add(body, h("div", { class: "front" }, h("h2", { class: "sec" }, "Front matter"), kvOf(d.front)),
+      d.links.length ? h("div", { class: "chips" }, h("span", { class: "muted small" }, "links "), d.links.map((x) => h("span", { class: "chip" }, idRef(x)))) : null,
+      h("p", { class: "small muted" }, d.clauses.length ? d.clauses.length + " clause labels the evidence resolver accepts: " + d.clauses.map((c) => c.label).join(", ") + "."
+        : "No clause label here is one the evidence resolver accepts (a bold run **D<n> or a heading D<n>), so evidence cannot cite a clause of this record."));
+    for (const p of d.parts) {
+      const md = mdEl(p.text, d.path, selfHeading).el;
+      add(body, p.kind === "amendments" ? h("section", { class: "amendments" }, h("div", { class: "small muted" }, "Amendments: logged in place, CONVENTIONS section 8"), md) : md);
+    }
+    clauseAnchors(body, d.clauses);
+    add(side, citedByEl(d.cited_by));
+    if (r.h) setTimeout(() => { const el = body.querySelector('[data-clause="' + CSS.escape(r.h) + '"]'); if (el) { el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); el.classList.add("hl"); } else toast("No clause " + r.h + " here", true); }, 0);
+  };
+
+  VIEWS.memos = async (main, r, live) => {
+    const res = await api("/api/library/memos");
+    if (!live()) return;
+    const page = libPage("memos", pageHead("Memos", "docs/memos/, newest first: the decision summary, the STATE line and the Brief: line where a memo has them"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The memos"); return; }
+    const d = res.body, c = d.counts;
+    add(page, h("p", { class: "small muted" }, c.memos + " memos: " + c.with_summary + " with a decision summary, " + c.with_state + " with a STATE line, " + c.unparsed + " following none of the three conventions (shown whole)."),
+      h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["memo", "title", "brief", "first committed", "base", "tests", "dirty"].map((x) => h("th", null, x)))),
+        h("tbody", null, d.memos.map((m) => h("tr", null, h("td", null, h("a", { href: memoHref(m.n), "data-peek": m.id, class: "mono" }, m.id)),
+          h("td", null, m.title, m.has_summary ? null : h("span", { class: "muted small" }, "  no summary")), h("td", { class: "small" }, m.brief ? linkText(m.brief.length > 140 ? m.brief.slice(0, 139) + "…" : m.brief) : "–"),
+          h("td", { class: "mono small" }, m.date || "not committed"), h("td", { class: "mono small" }, m.state ? m.state.base || "" : "–"),
+          h("td", { class: "mono small" }, m.state ? m.state.tests || "" : "–"), h("td", { class: "small" }, m.state ? m.state.dirty || "" : "–"))))));
+  };
+
+  VIEWS.memo = async (main, r, live) => {
+    const res = await api("/api/library/memo/" + encodeURIComponent(r.n));
+    if (!live()) return;
+    if (!res.ok) { const page = libPage("memos", pageHead("No such memo", "memo" + r.n)); add(main, page); libFail(page, res, "The memo"); return; }
+    const d = res.body;
+    const body = h("div", { class: "libmain" }), side = h("aside");
+    add(main, libPage("memos", pageHead(d.title, h("span", null, h("span", { class: "mono" }, d.id), "  ", h("span", { class: "muted" }, d.date ? "first committed " + d.date : "not committed")),
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), h("div", { class: "libsplit" }, body, side)));
+    if (d.state) add(body, h("div", { class: "stateline mono small" }, Object.entries(d.state).map(([k, v]) => h("span", null, h("b", null, k), " " + v))));
+    if (d.brief) add(body, h("p", { class: "small" }, h("b", null, "Brief: "), linkText(d.brief)));
+    if (d.summary !== null) add(body, h("section", { class: "summary" }, h("h2", { class: "sec" }, "Decision summary"), mdEl(d.summary, d.path, selfHeading).el));
+    else add(body, h("p", { class: "small muted" }, "This memo has no ## Decision summary section; it is shown whole below."));
+    const md = mdEl(L.splitFrontMatter(d.content).body, d.path, selfHeading);
+    add(body, h("h2", { class: "sec" }, "The memo"), md.el);
+    if (r.h) setTimeout(() => scrollToHeading(md.el, r.h), 0);
+    add(side, h("section", null, h("h2", { class: "sec" }, "Roadmap nodes it names " + d.nodes.length), d.nodes.length ? h("ul", null, d.nodes.map((n) => h("li", null, idRef(n)))) : h("p", { class: "empty" }, "None.")),
+      h("section", null, h("h2", { class: "sec" }, "Records it names " + d.records.length), d.records.length ? h("ul", null, d.records.map((n) => h("li", null, h("a", { href: L.routeFormat({ name: "record", id: n }), "data-peek": n, class: "mono" }, n)))) : h("p", { class: "empty" }, "None.")));
+    const toc = tocEl(md.toc);
+    if (toc) add(side, h("section", null, toc));
+  };
+
+  VIEWS.briefs = async (main, r, live) => {
+    const res = await api("/api/library/briefs");
+    if (!live()) return;
+    const page = libPage("briefs", pageHead("Briefs", "docs/briefs/ by track; each track's current brief as CLAUDE.md names it, with its LF-normalised sha256"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The briefs"); return; }
+    for (const t of res.body.tracks) {
+      add(page, h("h2", null, (t.track || "docs/briefs/") + "  ", h("span", { class: "muted" }, String(t.briefs.length))),
+        h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["brief", "title", "sha256 (LF)", "cited by memos", "roadmap nodes"].map((x) => h("th", null, x)))),
+          h("tbody", null, t.briefs.map((b) => h("tr", { class: b.current ? "cur" : null },
+            h("td", null, h("a", { href: L.routeFormat({ name: "files", path: b.path }), "data-peek": b.path, class: "mono" }, b.path.split("/").pop()),
+              b.current ? h("div", { class: "current small" }, "current", b.state_matches === false ? h("span", { class: "bad" }, ": docs/STATE.md has " + b.state_sha + "; run fy state") : b.state_matches ? ": matches docs/STATE.md" : "") : null),
+            h("td", { class: "small" }, b.title), h("td", { class: "mono small" }, b.sha256.slice(0, 12), copyButton(b.sha256, "the hash")),
+            h("td", { class: "small" }, b.memos.length ? h("details", null, h("summary", null, String(b.memos.length)), h("ul", null, b.memos.map((m) => {
+              const id = m.split("/").pop().replace(/-.*$/, "").replace(/\.md$/, "");
+              return h("li", null, /^memo[0-9]+[a-z]?$/.test(id) ? h("a", { href: memoHref(id.slice(4)), "data-peek": id }, id) : pathRef(m));
+            }))) : "0"),
+            h("td", { class: "small" }, b.nodes.length ? b.nodes.map((n) => [idRef(n), " "]) : "–"))))));
+    }
+  };
   /* ---------------------------------------------------------------- Home (T7) */
   const ROADMAP_ORDER = ["done", "in_progress", "active", "ready", "expandable", "blocked", "not_started", "unknown"];
   function stars() { try { const v = JSON.parse(pref("stars") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch (e) { return []; } }

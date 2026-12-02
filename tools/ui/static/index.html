@@ -297,6 +297,31 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-record .smallgraph text { font-size: 11px; fill: var(--ink); font-family: var(--mono); }
 .sec-record .smallgraph a:hover rect { stroke: var(--accent); }
 
+/* ---- the library (T14, T15) */
+.sec-library .libnav { display: flex; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
+.sec-library .libnav a { padding: 5px 12px; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; color: var(--muted); }
+.sec-library .libnav a[aria-current=page] { color: var(--ink); border-color: var(--line); background: var(--panel); margin-bottom: -1px; }
+.sec-library .bar { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; }
+.sec-library table.lib { width: 100%; }
+.sec-library table.lib td.num { text-align: right; padding-right: 14px; font-variant-numeric: tabular-nums; }
+.sec-library table.lib tr.cur td { background: var(--thread-soft); }
+.sec-library h2 { font-family: var(--serif); font-size: 18px; margin: 22px 0 6px; }
+.sec-library .current { color: var(--thread); font-weight: 600; }
+.sec-library .bad { color: var(--bad); }
+.sec-library .acts { margin: 6px 0 0; font-size: 12.5px; }
+.sec-library .libsplit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+@media (max-width: 1000px) { .sec-library .libsplit { grid-template-columns: minmax(0, 1fr); } }
+.sec-library aside { font-size: 12.5px; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 80px); overflow: auto; }
+.sec-library aside ul { list-style: none; padding: 0; margin: 0 0 10px; }
+.sec-library aside li { padding: 3px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.sec-library aside h3 { font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+.sec-library .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.sec-library .amendments { margin: 18px 0; padding: 4px 14px 8px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; background: var(--panel); }
+.sec-library .summary { margin: 0 0 18px; padding: 6px 16px 10px; border: 1px solid var(--line); border-left: 4px solid var(--thread); border-radius: 6px; background: var(--panel); }
+.sec-library .stateline { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; color: var(--muted); }
+.sec-library [data-clause].hl, .sec-library [data-clause]:focus { outline: 2px solid var(--thread); outline-offset: 2px; background: var(--thread-soft); }
+.sec-library [data-clause] { scroll-margin-top: 60px; }
+
 /* ---- the thread graph (T9a): the stage, its overlays and the records list; graph.css (T9b) gives them their look */
 .sec-thread { display: flex; height: 100%; min-height: 420px; }
 .sec-thread .gstage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: #05080f; color: #ece5d2; }
