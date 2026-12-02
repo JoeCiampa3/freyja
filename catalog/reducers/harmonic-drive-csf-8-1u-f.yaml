@@ -1,0 +1,64 @@
+schema: reducer-spec/v1
+id: harmonic-drive-csf-8-1u-f
+manufacturer: Harmonic Drive
+model: CSF-8-xx-1U-F
+type: strain_wave
+product_url: https://www.harmonicdrive.net/products/gear-units/miniature-gear-units
+sources:
+  S1:
+    title: "Harmonic Drive LLC, Reducer Catalog: Gear Units CSF-mini (a section of the full Reducer Product Catalog)"
+    url: https://www.harmonicdrive.net/_hd/content/documents/CSF-Mini_GearUnits.pdf
+    edition: null
+    pages: "170 to 178 (catalog numbering; the section says page numbers are for reference only)"
+outer_diameter_mm: {value: 40, source: "S1 p.175, Table 175-1, phi A (1U-F)"}
+envelope_diameter_mm: {value: 43.42, source: "S1 p.175, Table 175-1, square flange R 30.7", note: "derived: the diagonal of the 30.7 mm square flange, sqrt(2) x 30.7"}
+temperature_range_c: {value: null, source_needed: true, note: "the section read gives efficiency curves from -10 to 40 C ambient, not an operating range"}
+ratings:
+- ratio: {value: 30, source: "S1 p.170, Table 170-2"}
+  absolute_ratio: {value: 30, source: "S1 p.170, Table 170-1 note 1: input wave generator, circular spline fixed, output flexspline"}
+  stages: {value: 1, source: "S1 p.171, Fig. 171-1 (one wave generator, flexspline and circular spline)"}
+  rated_torque_nm: {value: 0.9, source: "S1 p.170, Table 170-2, rated torque at input speed 2000 rpm"}
+  repeated_peak_torque_nm: {value: 1.8, source: "S1 p.170, Table 170-2, limit for repeated peak torque"}
+  momentary_peak_torque_nm: {value: 3.3, source: "S1 p.170, Table 170-2, limit for momentary peak torque"}
+  average_torque_nm: {value: 1.4, source: "S1 p.170, Table 170-2, limit for average torque"}
+  efficiency: {value: null, source_needed: true, note: "S1 p.178, Graph 178-4 gives efficiency at rated torque against ambient temperature at 500 to 3500 rpm input; not read into one number here"}
+  max_input_speed_rpm: {value: 8500, source: "S1 p.170, Table 170-2, maximum input speed"}
+  average_input_speed_rpm: {value: 3500, source: "S1 p.170, Table 170-2, limit for average input speed"}
+  backlash_arcmin: {value: 0.98, source: "S1 p.172, Table 172-3, max. backlash 59 arc sec", note: "59 arcsec converted to arcmin"}
+  input_inertia_gcm2: {value: 3.2, source: "S1 p.170, Table 170-2, 3.2x10^-3 kgcm2 (the upper value, for 1U)", note: "kgcm2 x 1000"}
+  backdrive_torque_nm: {value: 0.70, source: "S1 p.172, Table 172-5 (reference values)"}
+  mass_g: {value: 120, source: "S1 p.175, Table 175-1 (1U-F)"}
+  length_mm: {value: 45.5, source: "S1 p.175, Table 175-1, B (1U-F)", note: "the overall length B, including the 13 mm input shaft E"}
+- ratio: {value: 50, source: "S1 p.170, Table 170-2"}
+  absolute_ratio: {value: 50, source: "S1 p.170, Table 170-1 note 1"}
+  stages: {value: 1, source: "S1 p.171, Fig. 171-1"}
+  rated_torque_nm: {value: 1.8, source: "S1 p.170, Table 170-2, rated torque at input speed 2000 rpm"}
+  repeated_peak_torque_nm: {value: 3.3, source: "S1 p.170, Table 170-2, limit for repeated peak torque"}
+  momentary_peak_torque_nm: {value: 6.6, source: "S1 p.170, Table 170-2, limit for momentary peak torque"}
+  average_torque_nm: {value: 2.3, source: "S1 p.170, Table 170-2, limit for average torque"}
+  efficiency: {value: null, source_needed: true, note: "S1 p.178, Graph 178-5 (curves, not read into one number)"}
+  max_input_speed_rpm: {value: 8500, source: "S1 p.170, Table 170-2"}
+  average_input_speed_rpm: {value: 3500, source: "S1 p.170, Table 170-2"}
+  backlash_arcmin: {value: 0.58, source: "S1 p.172, Table 172-3, 35 arc sec", note: "35 arcsec converted to arcmin"}
+  input_inertia_gcm2: {value: 3.2, source: "S1 p.170, Table 170-2 (1U)"}
+  backdrive_torque_nm: {value: 0.55, source: "S1 p.172, Table 172-5 (reference values)"}
+  mass_g: {value: 120, source: "S1 p.175, Table 175-1 (1U-F)"}
+  length_mm: {value: 45.5, source: "S1 p.175, Table 175-1, B (1U-F)"}
+- ratio: {value: 100, source: "S1 p.170, Table 170-2"}
+  absolute_ratio: {value: 100, source: "S1 p.170, Table 170-1 note 1"}
+  stages: {value: 1, source: "S1 p.171, Fig. 171-1"}
+  rated_torque_nm: {value: 2.4, source: "S1 p.170, Table 170-2, rated torque at input speed 2000 rpm"}
+  repeated_peak_torque_nm: {value: 4.8, source: "S1 p.170, Table 170-2, limit for repeated peak torque"}
+  momentary_peak_torque_nm: {value: 9.0, source: "S1 p.170, Table 170-2, limit for momentary peak torque"}
+  average_torque_nm: {value: 3.3, source: "S1 p.170, Table 170-2, limit for average torque"}
+  efficiency: {value: null, source_needed: true, note: "S1 p.178, Graph 178-6 (curves, not read into one number); S1 p.177's worked example quotes 77 % for CSF-8-100-1U at 1000 rpm and 20 C, which the curve read by eye does not reproduce, so neither is entered"}
+  max_input_speed_rpm: {value: 8500, source: "S1 p.170, Table 170-2"}
+  average_input_speed_rpm: {value: 3500, source: "S1 p.170, Table 170-2"}
+  backlash_arcmin: {value: 0.30, source: "S1 p.172, Table 172-3, 18 arc sec", note: "18 arcsec converted to arcmin"}
+  input_inertia_gcm2: {value: 3.2, source: "S1 p.170, Table 170-2 (1U)"}
+  backdrive_torque_nm: {value: 0.75, source: "S1 p.172, Table 172-5 (reference values)"}
+  mass_g: {value: 120, source: "S1 p.175, Table 175-1 (1U-F)"}
+  length_mm: {value: 45.5, source: "S1 p.175, Table 175-1, B (1U-F)"}
+notes:
+- "Size 8 is the only CSF-mini size whose body fits a 44 mm room: size 11's phi A is 54 mm (S1 p.175). All three published ratios of size 8 are listed."
+- "The 1U-F gear unit (input shaft, flange output) is the type entered; the 2XH types share the rating table (S1 p.170) and differ in housing."

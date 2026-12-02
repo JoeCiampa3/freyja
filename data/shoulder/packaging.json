@@ -1413,6 +1413,99 @@
    "rotor_inertia_gcm2": 2612,
    "suspect_fields": [],
    "suspect_read": []
+  },
+  {
+   "bore_mm": 7.6,
+   "category": "frameless_inrunner",
+   "file": "catalog/actuators/parker-k032050-7y.md",
+   "id": "parker-k032050-7y",
+   "km_nm_per_sqrt_w": null,
+   "length_mm": 34.9,
+   "mass_g": 70,
+   "name": "Parker K032050",
+   "od_mm": 31.78,
+   "ratings": [
+    {
+     "missing": [
+      "rated_speed_rpm",
+      "no_load_speed_rpm"
+     ],
+     "no_load_speed_rpm": null,
+     "peak_torque_nm": 0.16,
+     "rated_speed_rpm": null,
+     "rated_torque_nm": 0.08,
+     "voltage_v": 340
+    }
+   ],
+   "ratio": 1,
+   "rotor_inertia_gcm2": 3.2,
+   "suspect_fields": [],
+   "suspect_read": []
+  },
+  {
+   "bore_mm": 7.6,
+   "category": "frameless_inrunner",
+   "file": "catalog/actuators/parker-k032100-7y.md",
+   "id": "parker-k032100-7y",
+   "km_nm_per_sqrt_w": null,
+   "length_mm": 47.6,
+   "mass_g": 120,
+   "name": "Parker K032100",
+   "od_mm": 31.78,
+   "ratings": [
+    {
+     "missing": [
+      "rated_speed_rpm",
+      "no_load_speed_rpm"
+     ],
+     "no_load_speed_rpm": null,
+     "peak_torque_nm": 0.28,
+     "rated_speed_rpm": null,
+     "rated_torque_nm": 0.12,
+     "voltage_v": 340
+    }
+   ],
+   "ratio": 1,
+   "rotor_inertia_gcm2": 6.3,
+   "suspect_fields": [
+    "ratings[0].peak_current_a",
+    "extra.thermal_time_constant_min"
+   ],
+   "suspect_read": [
+    "ratings[0].peak_current_a"
+   ]
+  },
+  {
+   "bore_mm": 7.6,
+   "category": "frameless_inrunner",
+   "file": "catalog/actuators/parker-k032200-7y.md",
+   "id": "parker-k032200-7y",
+   "km_nm_per_sqrt_w": null,
+   "length_mm": 73.0,
+   "mass_g": 260,
+   "name": "Parker K032200",
+   "od_mm": 31.78,
+   "ratings": [
+    {
+     "missing": [
+      "rated_speed_rpm",
+      "no_load_speed_rpm"
+     ],
+     "no_load_speed_rpm": null,
+     "peak_torque_nm": 0.46,
+     "rated_speed_rpm": null,
+     "rated_torque_nm": 0.18,
+     "voltage_v": 340
+    }
+   ],
+   "ratio": 1,
+   "rotor_inertia_gcm2": 13.0,
+   "suspect_fields": [
+    "ratings[0].peak_current_a"
+   ],
+   "suspect_read": [
+    "ratings[0].peak_current_a"
+   ]
   }
  ],
  "chest": {
@@ -8881,7 +8974,7 @@
   }
  },
  "generated_by": "analysis/shoulder_packaging.py",
- "inputs": "sha256:af7fc065e01f",
+ "inputs": "sha256:6001a62f998d",
  "inputs_file": "data/shoulder/inputs/packaging.yaml",
  "keep_out": {
   "P_mm": [
@@ -10361,6 +10454,99 @@
    "length_mm": 80.5,
    "radius_mm": 45.0,
    "screen_pass": false
+  },
+  {
+   "N_on": {
+    "R_w_mm": 23.88,
+    "margin_mm": 7.99,
+    "window_s_mm": [
+     -18.0,
+     16.9
+    ]
+   },
+   "S_off": {
+    "R_w_mm": 22.71,
+    "margin_mm": 6.82,
+    "window_s_mm": [
+     -18.0,
+     16.9
+    ]
+   },
+   "S_on": {
+    "R_w_mm": 22.71,
+    "margin_mm": 6.82,
+    "window_s_mm": [
+     -18.0,
+     16.9
+    ]
+   },
+   "bore_mm": 7.6,
+   "id": "parker-k032050-7y",
+   "length_mm": 34.9,
+   "radius_mm": 15.89,
+   "screen_pass": null
+  },
+  {
+   "N_on": {
+    "R_w_mm": 18.81,
+    "margin_mm": 2.92,
+    "window_s_mm": [
+     -54.0,
+     -6.4
+    ]
+   },
+   "S_off": {
+    "R_w_mm": 16.09,
+    "margin_mm": 0.2,
+    "window_s_mm": [
+     -24.0,
+     23.6
+    ]
+   },
+   "S_on": {
+    "R_w_mm": 16.09,
+    "margin_mm": 0.2,
+    "window_s_mm": [
+     -24.0,
+     23.6
+    ]
+   },
+   "bore_mm": 7.6,
+   "id": "parker-k032100-7y",
+   "length_mm": 47.6,
+   "radius_mm": 15.89,
+   "screen_pass": null
+  },
+  {
+   "N_on": {
+    "R_w_mm": 18.81,
+    "margin_mm": 2.92,
+    "window_s_mm": [
+     -54.0,
+     19.0
+    ]
+   },
+   "S_off": {
+    "R_w_mm": 11.02,
+    "margin_mm": -4.87,
+    "window_s_mm": [
+     -56.0,
+     17.0
+    ]
+   },
+   "S_on": {
+    "R_w_mm": 11.02,
+    "margin_mm": -4.87,
+    "window_s_mm": [
+     -56.0,
+     17.0
+    ]
+   },
+   "bore_mm": 7.6,
+   "id": "parker-k032200-7y",
+   "length_mm": 73.0,
+   "radius_mm": 15.89,
+   "screen_pass": null
   }
  ],
  "schema": "shoulder-packaging/1",
@@ -12299,6 +12485,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=29.33|mu=0.10|bend=151.62": [
@@ -14228,6 +14429,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=29.33|mu=0.20|bend=151.62": [
@@ -16157,6 +16373,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=8.00|mu=0.00|bend=151.62": [
@@ -18086,6 +18317,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=8.00|mu=0.10|bend=151.62": [
@@ -20015,6 +20261,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=8.00|mu=0.20|bend=151.62": [
@@ -21944,6 +22205,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|direct": [
@@ -23074,6 +23350,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|stage": [
@@ -24204,6 +24495,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=29.33|mu=0.00|bend=61.62": [
@@ -26140,6 +26446,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=29.33|mu=0.10|bend=61.62": [
@@ -28076,6 +28397,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=29.33|mu=0.20|bend=61.62": [
@@ -30012,6 +30348,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=8.00|mu=0.00|bend=61.62": [
@@ -31941,6 +32292,21 @@
     "voltage_v": 16,
     "worst_row": "envelope",
     "worst_u": 3617.2475
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=8.00|mu=0.10|bend=61.62": [
@@ -33870,6 +34236,21 @@
     "voltage_v": 16,
     "worst_row": "envelope",
     "worst_u": 4027.9775
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=8.00|mu=0.20|bend=61.62": [
@@ -35799,6 +36180,21 @@
     "voltage_v": 16,
     "worst_row": "envelope",
     "worst_u": 4485.345
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=29.33|mu=0.00|bend=125.64": [
@@ -37798,6 +38194,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=29.33|mu=0.10|bend=125.64": [
@@ -39776,6 +40187,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=29.33|mu=0.20|bend=125.64": [
@@ -41733,6 +42159,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=8.00|mu=0.00|bend=125.64": [
@@ -43676,6 +44117,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=8.00|mu=0.10|bend=125.64": [
@@ -45612,6 +46068,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=8.00|mu=0.20|bend=125.64": [
@@ -47548,6 +48019,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|direct": [
@@ -48687,6 +49173,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|stage": [
@@ -49850,6 +50351,21 @@
     "voltage_v": 48,
     "worst_row": "envelope",
     "worst_u": null
+   },
+   {
+    "id": "parker-k032050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ]
  },

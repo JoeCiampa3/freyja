@@ -1,6 +1,6 @@
 # CubeMars actuator catalog: index
 
-47 entries, schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
+50 entries (47 CubeMars; 3 Parker K032 frameless kits added for the yaw concept brief, Group B, 2026-12-02), schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
 
 ## Geared actuator (geared_actuator)
 
@@ -55,6 +55,9 @@
 | [cubemars-ri85-ph-kv85-welded](cubemars-ri85-ph-kv85-welded.md) | RI85-PH KV85 | Welded Model | 24/48 | 2 | 5 | ?/3042 | 2055/4080 | 1 | 411 | 85×31.5 | no | 0 |
 | [cubemars-ri75-ph-kv70-connector](cubemars-ri75-ph-kv70-connector.md) | RI75-PH KV70 | With Connector | 24/48 | 1.2 | 3.8 | ?/2365 | 1602/3360 | 1 | 348 | 70×36.2 | no | 0 |
 | [cubemars-ri75-ph-kv70-welded](cubemars-ri75-ph-kv70-welded.md) | RI75-PH KV70 | Welded Model | 24/48 | 1.2 | 3.8 | ?/2365 | 1602/3360 | 1 | 348 | 70×34 | no | 0 |
+| [parker-k032050-7y](parker-k032050-7y.md) | Parker K032050 | 7Y winding | 340 | 0.08 | 0.16 | ? | ? | 1 | 70 | 31.78×34.9 | no | 0 |
+| [parker-k032100-7y](parker-k032100-7y.md) | Parker K032100 | 7Y winding | 340 | 0.12 | 0.28 | ? | ? | 1 | 120 | 31.78×47.6 | no | 0 |
+| [parker-k032200-7y](parker-k032200-7y.md) | Parker K032200 | 7Y winding | 340 | 0.18 | 0.46 | ? | ? | 1 | 260 | 31.78×73.0 | no | 0 |
 
 ## FRAMELESS OUTRUNNER torque motor (frameless_outrunner)
 

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reducer-spec/1",
+  "title": "reducer-spec/v1: one speed reducer product (a size and type, its published ratios as rows), every value cited",
+  "description": "catalog/reducers/<id>.yaml (Joe, 2026-12-02). Torques and speeds at the output unless the key says input. A value the vendor does not publish is null with source_needed: true. `source` names an entry of `sources` (S1, S2, ...) and the page or table.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "manufacturer", "model", "type", "product_url", "sources", "outer_diameter_mm", "envelope_diameter_mm", "temperature_range_c", "ratings", "notes"],
+  "properties": {
+    "schema": {"const": "reducer-spec/v1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$"},
+    "manufacturer": {"type": "string"},
+    "model": {"type": "string"},
+    "type": {"enum": ["strain_wave", "planetary"]},
+    "product_url": {"type": "string"},
+    "sources": {
+      "type": "object", "minProperties": 1,
+      "patternProperties": {"^S[0-9]+$": {
+        "type": "object", "additionalProperties": false, "required": ["title", "url", "edition", "pages"],
+        "properties": {"title": {"type": "string"}, "url": {"type": "string"}, "edition": {"type": ["string", "null"]}, "pages": {"type": "string"}}}},
+      "additionalProperties": false},
+    "outer_diameter_mm": {"$ref": "#/$defs/number"},
+    "envelope_diameter_mm": {"$ref": "#/$defs/number"},
+    "temperature_range_c": {"$ref": "#/$defs/pair"},
+    "ratings": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["ratio", "absolute_ratio", "stages", "rated_torque_nm", "repeated_peak_torque_nm", "momentary_peak_torque_nm", "efficiency",
+                     "max_input_speed_rpm", "average_input_speed_rpm", "backlash_arcmin", "input_inertia_gcm2", "backdrive_torque_nm", "mass_g", "length_mm"],
+        "properties": {
+          "ratio": {"$ref": "#/$defs/number"},
+          "absolute_ratio": {"$ref": "#/$defs/number"},
+          "stages": {"$ref": "#/$defs/number"},
+          "rated_torque_nm": {"$ref": "#/$defs/number"},
+          "repeated_peak_torque_nm": {"$ref": "#/$defs/number"},
+          "momentary_peak_torque_nm": {"$ref": "#/$defs/number"},
+          "average_torque_nm": {"$ref": "#/$defs/number"},
+          "efficiency": {"$ref": "#/$defs/efficiency"},
+          "max_input_speed_rpm": {"$ref": "#/$defs/number"},
+          "average_input_speed_rpm": {"$ref": "#/$defs/number"},
+          "backlash_arcmin": {"$ref": "#/$defs/number"},
+          "input_inertia_gcm2": {"$ref": "#/$defs/number"},
+          "backdrive_torque_nm": {"$ref": "#/$defs/number"},
+          "mass_g": {"$ref": "#/$defs/number"},
+          "length_mm": {"$ref": "#/$defs/number"}
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "number": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["value", "source"],
+       "properties": {"value": {"type": "number"}, "source": {"type": "string", "minLength": 2}, "note": {"type": "string"}}},
+      {"type": "object", "additionalProperties": false, "required": ["value", "source_needed"],
+       "properties": {"value": {"type": "null"}, "source_needed": {"const": true}, "note": {"type": "string"}}}]},
+    "pair": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["value", "source"],
+       "properties": {"value": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "source": {"type": "string", "minLength": 2}, "note": {"type": "string"}}},
+      {"type": "object", "additionalProperties": false, "required": ["value", "source_needed"],
+       "properties": {"value": {"type": "null"}, "source_needed": {"const": true}, "note": {"type": "string"}}}]},
+    "efficiency": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["value", "at_input_speed_rpm", "at_temperature_c", "source"],
+       "properties": {"value": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "at_input_speed_rpm": {"type": ["number", "null"]},
+                      "at_temperature_c": {"type": ["number", "null"]}, "source": {"type": "string", "minLength": 2}, "note": {"type": "string"}}},
+      {"type": "object", "additionalProperties": false, "required": ["value", "source_needed"],
+       "properties": {"value": {"type": "null"}, "source_needed": {"const": true}, "note": {"type": "string"}}}]}
+  }
+}

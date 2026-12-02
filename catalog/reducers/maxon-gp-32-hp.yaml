@@ -1,0 +1,145 @@
+schema: reducer-spec/v1
+id: maxon-gp-32-hp
+manufacturer: maxon
+model: GP 32 HP
+type: planetary
+product_url: https://www.maxongroup.com/medias/sys_master/root/9406824775710/GP-32-HP.pdf
+sources:
+  S1:
+    title: "maxon Product Range: Planetary Gearhead GP 32 HP, 32 mm, 4.0-8.0 Nm, High Power"
+    url: https://www.maxongroup.com/medias/sys_master/root/9406824775710/GP-32-HP.pdf
+    edition: "(c) 2025 maxon, March edition"
+    pages: "432 to 433"
+outer_diameter_mm: {value: 32, source: "S1 p.432, drawing, phi 32 -0.3"}
+envelope_diameter_mm: {value: 32, source: "S1 p.432, drawing: no part wider than the phi 32 body"}
+temperature_range_c: {value: [-40, 100], source: "S1 p.432, technical data, recommended temperature range"}
+ratings:
+- ratio: {value: 14, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 13.795918, source: "S1 p.432, gearhead data, 2 Absolute reduction 676/49"}
+  stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 4, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 6, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.75, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 48, source: "S1 p.432, gearhead data, 9 Average backlash no load 0.8 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.6, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 18, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 17.828571, source: "S1 p.432, gearhead data, 2 Absolute reduction 624/35"}
+  stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 4, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 6, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.75, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 48, source: "S1 p.432, gearhead data, 9 Average backlash no load 0.8 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.6, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 21, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 21.357143, source: "S1 p.432, gearhead data, 2 Absolute reduction 299/14"}
+  stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 4, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 6, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.75, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 48, source: "S1 p.432, gearhead data, 9 Average backlash no load 0.8 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.6, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 23, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 23.04, source: "S1 p.432, gearhead data, 2 Absolute reduction 576/25"}
+  stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 4, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 6, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.75, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 48, source: "S1 p.432, gearhead data, 9 Average backlash no load 0.8 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.6, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 28, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 27.6, source: "S1 p.432, gearhead data, 2 Absolute reduction 138/5"}
+  stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 4, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 6, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.75, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 48, source: "S1 p.432, gearhead data, 9 Average backlash no load 0.8 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.6, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 33, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 33.0625, source: "S1 p.432, gearhead data, 2 Absolute reduction 529/16"}
+  stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 4, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 6, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.75, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 48, source: "S1 p.432, gearhead data, 9 Average backlash no load 0.8 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 0.5, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 51, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 51.241983, source: "S1 p.432, gearhead data, 2 Absolute reduction 17576/343"}
+  stages: {value: 3, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 8, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 12, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.70, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 60, source: "S1 p.432, gearhead data, 9 Average backlash no load 1 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.5, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 213, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 55.0, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 79, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 79.326531, source: "S1 p.432, gearhead data, 2 Absolute reduction 3887/49"}
+  stages: {value: 3, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 8, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 12, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.70, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 60, source: "S1 p.432, gearhead data, 9 Average backlash no load 1 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.5, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 213, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 55.0, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+- ratio: {value: 103, source: "S1 p.432, gearhead data, 1 Reduction"}
+  absolute_ratio: {value: 102.514286, source: "S1 p.432, gearhead data, 2 Absolute reduction 3588/35"}
+  stages: {value: 3, source: "S1 p.432, gearhead data, 4 Number of stages"}
+  rated_torque_nm: {value: 8, source: "S1 p.432, gearhead data, 5 Max. continuous torque"}
+  repeated_peak_torque_nm: {value: null, source_needed: true, note: "maxon publishes no repeated-peak limit; Group B checks against the continuous torque (Joe, 2026-12-02)"}
+  momentary_peak_torque_nm: {value: 12, source: "S1 p.432, gearhead data, 6 Max. intermittent torque at gear output", note: "maxon's intermittent torque, entered as the momentary limit"}
+  efficiency: {value: 0.70, at_input_speed_rpm: null, at_temperature_c: null, source: "S1 p.432, gearhead data, 7 Max. efficiency", note: "a maximum, with no speed or temperature stated"}
+  max_input_speed_rpm: {value: null, source_needed: true, note: "only the max. continuous input speed is published on this page"}
+  average_input_speed_rpm: {value: 8000, source: "S1 p.432, technical data, max. continuous input speed"}
+  backlash_arcmin: {value: 60, source: "S1 p.432, gearhead data, 9 Average backlash no load 1 deg", note: "degrees converted to arcmin"}
+  input_inertia_gcm2: {value: 1.5, source: "S1 p.432, gearhead data, 10 Mass inertia"}
+  backdrive_torque_nm: {value: null, source_needed: true}
+  mass_g: {value: 213, source: "S1 p.432, gearhead data, 8 Weight"}
+  length_mm: {value: 55.0, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+notes:
+- "Holds every 2-stage ratio and, of the 3-stage ratios, the one nearest each of 50, 80 and 100 (the brief's ratio grid); the 4-stage rows (L1 61.7 mm) are omitted."
+- "Mass inertia is printed once per column of the data table, so the ratios of one column share it."
