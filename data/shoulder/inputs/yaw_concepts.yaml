@@ -1,0 +1,35 @@
+# Authored. The yaw concept screen's inputs that no address holds (docs/briefs/ariadne/yaw-concept-brief.md, Group B and Amendment 1), read by
+# analysis/yaw_concepts.py by address. Each entry is {value, unit, source}; a value with no source carries source_needed: true. Nothing an
+# address holds is typed here: yaw's demand is data/shoulder/demand.json's; the boxes, the profile, the stage's face and sigma_y are
+# data/shoulder/yaw_room.json's; the off-axis room is data/shoulder/yaw_elbow_room.json's; the bus is data/shoulder/inputs/packaging.yaml's;
+# the arm's mass properties are the snapshot's; every candidate value is its catalog entry's.
+schema: yaw-concepts-inputs/1
+side: right
+
+rows:
+  basis_loaded: {value: {omega_deg_s: 180, payload: design}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (1): the loaded row is 180 deg/s with 1 kg; the brief's Amendment 1: the basis"]}
+  basis_unloaded: {value: {omega_deg_s: 540, payload: none}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-11-29 (1) and 2026-12-02 (1): the unloaded row stays 540 deg/s"]}
+  info_loaded: {value: {omega_deg_s: 360, payload: design}, unit: null, source: ["the brief's Amendment 1: 360 deg/s with 1 kg is run as information only"]}
+
+factors:
+  peak: {value: 1.25, unit: null, source: [{record: adr-0009, clause: D4}], note: "the task class's envelope and recurring-peak factor, as a screen (the brief, Group B, Requirement)"}
+  thermal: {value: 1.25, unit: null, source: [{record: adr-0009, clause: D4}], note: "the thermal factor, on the static hold"}
+
+fractions: {value: [0.3, 0.4, 0.5], unit: null, source: ["[design, this brief] Group B: reducer length fractions of 0.3, 0.4 and 0.5 of a box"]}
+ratios: {value: [10, 20, 30, 50, 80, 100], unit: null, source: ["[design, this brief] Group B: the reduction ratios of the requirement table"]}
+
+eta_default:
+  strain_wave: {value: 0.7, unit: null, source_needed: true, source: ["[design, this brief] Group B: 0.7 for a strain wave where the datasheet gives no efficiency, tagged source_needed"]}
+  planetary: {value: 0.85, unit: null, source_needed: true, source: ["[design, this brief] Group B: 0.85 for a planetary stage, tagged source_needed"]}
+
+boxes:
+  diameter_from: {value: 30, unit: mm, source: ["the brief's Amendment 1, decision 8: Group B screens the baseline boxes from 30 mm"]}
+  diameter_to: {value: 44, unit: mm, source: ["the brief's Amendment 1, decision 8: to 44 mm and nothing larger"]}
+
+elbow_demand:
+  static: {value: 5.00, unit: N m, source: [{record: adr-0008, clause: D7}], note: "static, design payload; information beside what a concept leaves the elbow"}
+  s3: {value: 6.33, unit: N m, source: [{record: adr-0008, clause: D7}], note: "swing S3, 1.0 kg at gesture speed, with static (D7's table rounds it to 6.3; the brief gives 6.33)"}
+  speed: {value: 2.95, unit: rad/s, source: [{record: adr-0008, clause: D7}]}
+
+shaft:
+  tau_over_sigma_y: {value: 0.5773502692, unit: null, source_needed: true, source: ["[design, Joe 2026-12-02] the output shaft's shear stress is sigma_y / sqrt 3 (von Mises) from the column's sigma_y (data/shoulder/yaw_room.json, adr-0008 D6(f), itself source_needed)"]}

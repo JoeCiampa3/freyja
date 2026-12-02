@@ -35,12 +35,12 @@ def _load(name):
     return mod
 
 
-SCRIPTS = ("shoulder_room", "shoulder_fall_arc", "elbow_flexion_clearance", "fall_room", "yaw_room", "yaw_elbow_room")   # yaw_*: the yaw concept brief's G-A4 and G-B4
+SCRIPTS = ("shoulder_room", "shoulder_fall_arc", "elbow_flexion_clearance", "fall_room", "yaw_room", "yaw_elbow_room", "yaw_concepts")   # yaw_*: the yaw concept brief's G-A4 and G-B4
 OUTPUTS = {"shoulder_room": "data/shoulder/room.json", "shoulder_fall_arc": "data/shoulder/fall_arc.json",
            "elbow_flexion_clearance": "data/characterization/upper_arm_flexion_clearance.json", "fall_room": "data/falls/room.json",
            "shoulder_axis_search": "data/shoulder/axis_search.json", "shoulder_demand": "data/shoulder/demand.json",
            "shoulder_packaging": "data/shoulder/packaging.json", "yaw_room": "data/shoulder/yaw_room.json",
-           "yaw_elbow_room": "data/shoulder/yaw_elbow_room.json"}
+           "yaw_elbow_room": "data/shoulder/yaw_elbow_room.json", "yaw_concepts": "data/shoulder/yaw_concepts.json"}
 CACHE = ROOT / "data" / "envelope" / "cache" / "thorax.npz"
 BACKWARD = "thread/records/lc.fall-hand-arm-backward.yaml#/source/energy_j"
 
@@ -192,7 +192,8 @@ def test_gh1_unread_edits_leave_the_hash_and_read_edits_move_it(tmp_path, name):
         for a in addrs:
             ptr = addr.parse(a)[1]
             if rel.endswith(".csv"):
-                row, col = addr._tokens(ptr)[:2]
+                toks = addr._tokens(ptr)
+                row, col = (toks[0], "value") if source == "snapshot" else toks[:2]     # the snapshot's address is its placeholder (CONVENTIONS section 3)
                 lines = before.decode("utf-8").splitlines(keepends=True)
                 hdr = next(ln for ln in lines if ln.strip() and not ln.startswith("#")).rstrip("\n").split(",")
                 i = next(i for i, ln in enumerate(lines) if ln.split(",")[0] == row)

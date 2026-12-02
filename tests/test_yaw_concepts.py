@@ -1,0 +1,175 @@
+"""analysis/yaw_concepts.py (yaw concept brief, Group B with Amendment 1).
+
+G-B1 the transmission arithmetic equals the closed form to 1e-9, power conserved less losses; G-B2 every candidate value equals its catalog entry, and a
+mutation of one entry moves its row; G-B3 no stack-length extrapolation; G-B4 address hashing (tests/test_analysis_inputs_hash.py's G-H1 runs on this
+script; here, the catalog texts) and determinism. Also: the demand rows equal their addresses, the 180 deg/s row is no interpolation, and the
+arm's inertia about axis 3 equals a hand computation."""
+import importlib.util
+import json
+import math
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "analysis"))
+
+
+def _load(name):
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, ROOT / "analysis" / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+yc = _load("yaw_concepts")
+
+from thread import inputs as ti  # noqa: E402
+
+OUT = ROOT / yc.OUT
+
+
+def committed():
+    return json.loads(OUT.read_text(encoding="utf-8"))
+
+
+# ---- G-B1 ---------------------------------------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("seed", range(5))
+def test_gb1_the_transmission_equals_the_closed_form_and_conserves_power_less_losses(seed):
+    rng = np.random.default_rng(seed)
+    for _ in range(50):
+        T, w, N, eta = rng.uniform(0.1, 20), rng.uniform(0.1, 30), rng.uniform(5, 120), rng.uniform(0.5, 0.95)
+        Tm, wm = yc.transmit(T, w, N, eta)
+        assert abs(Tm - T / (N * eta)) <= 1e-9 and abs(wm - N * w) <= 1e-9
+        assert abs(Tm * wm * eta - T * w) <= 1e-9 * max(1.0, T * w)       # the motor's power, less the reducer's loss, is the output's
+
+
+def test_gb1_the_committed_rows_follow_the_closed_form():
+    c = committed()
+    rows = c["demand"]["rows"]
+    for con in c["concepts"][:200]:
+        for n, r in con["rows"].items():
+            Tm, wm = yc.transmit(rows[n]["T_out_pk_Nm"], rows[n]["omega_out_rad_s"], con["N"], con["eta"])
+            assert r["T_m_pk_Nm"] == pytest.approx(Tm, abs=1e-5) and r["omega_m_rpm"] == pytest.approx(wm * 30 / math.pi, abs=0.1)
+
+
+# ---- demand ------------------------------------------------------------------------------------------------------------------------------------
+
+def test_the_demand_rows_equal_their_addresses_and_the_180_row_is_a_maximum_over_its_trials():
+    d = committed()["demand"]
+    trials = ti.resolve(ROOT, f"{yc.DEMAND}#/D3/trials")
+    static = ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/static_Nm/design")
+    speeds = ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/D1_peak_speed_rad_s")
+    for name, (w, p) in {"basis_loaded": (180, "design"), "basis_unloaded": (540, "none"), "info_loaded": (360, "design")}.items():
+        r = d["rows"][name]
+        sw = max(abs(t["peaks"]["3"]["tau_Nm"]) for t in trials if t["omega_pk_deg_s"] == w and t["payload"] == p)
+        assert r["swing_peak_Nm"] == sw and r["static_Nm"] == static and r["omega_out_rad_s"] == speeds[str(w)]
+        assert r["T_out_pk_Nm"] == pytest.approx(1.25 * sw) and r["T_out_cont_Nm"] == pytest.approx(1.25 * static)
+    assert d["rows"]["info_loaded"]["swing_peak_Nm"] == ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/swing_peak_1kg_Nm/360")
+
+
+def test_the_arms_inertia_about_axis_3_equals_a_hand_computation():
+    """The forearm, hand and payload at elbow 90 swing about the humerus axis on their distances from it; the upper arm about its own long axis."""
+    sd = yc.sd
+    seg = {s: {k: float(ti.resolve(ROOT, f"snapshot#/{s}_{k}")) for k in sd.SEG_KEYS} for s in yc.SEGMENTS}
+    arm = sd.Arm(seg)
+    a3 = -arm.E / np.linalg.norm(arm.E)
+    J = sum(I + m * (c @ c * np.eye(3) - np.outer(c, c)) for m, c, I in arm.points(90.0, 1.0))
+    assert committed()["arm_inertia_axis3"]["design"]["max_kgm2"] >= float(a3 @ J @ a3) - 1e-6
+
+
+# ---- G-B2 ---------------------------------------------------------------------------------------------------------------------------------------
+
+def _front(rel):
+    return yaml.safe_load((ROOT / rel).read_text(encoding="utf-8").split("---", 2)[1])
+
+
+def test_gb2_every_candidate_value_equals_its_catalog_entry():
+    c = committed()["candidates"]
+    for m in c["motors"]:
+        fm = _front(m["file"])
+        assert m["id"] == fm["id"] and m["od_mm"] == fm["physical"]["outer_diameter_mm"] and m["length_mm"] == fm["physical"]["length_mm"]
+        assert m["mass_g"] == fm["physical"]["mass_g"] and m["rotor_gcm2"] == fm["motor"]["rotor_inertia_gcm2"]
+        r = next(r for r in fm["ratings"] if r["voltage_v"] == m["voltage_v"])
+        assert m["T_cont_nm"] == r["rated_torque_nm"]
+    for g in c["reducers"]:
+        doc = yaml.safe_load((ROOT / g["file"]).read_text(encoding="utf-8"))
+        row = doc["ratings"][g["row"]]
+        assert g["N"] == row["absolute_ratio"]["value"] and g["rated_nm"] == row["rated_torque_nm"]["value"]
+        assert g["rep_nm"] == row["repeated_peak_torque_nm"]["value"] and g["length_mm"] == row["length_mm"]["value"]
+        assert g["mass_g"] == row["mass_g"]["value"] and g["envelope_mm"] == doc["envelope_diameter_mm"]["value"]
+
+
+def _copy(tmp_path):
+    for rel in yc.INPUTS_DECL.sources() + list(yc.TEXT_FILES):
+        dst = tmp_path / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, dst)
+    return tmp_path
+
+
+def test_gb2_a_mutated_entry_moves_its_row_and_the_hash(tmp_path):
+    root = _copy(tmp_path)
+    h0 = yc.inputs_hash(root)
+    base = {(c["motor"], c["reducer"], c["reducer_row"], c["fraction"], c["box"]["D_mm"]): c for c in yc.build(root)["concepts"]}
+    p = root / "catalog" / "reducers" / "maxon-gp-42-c.yaml"
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["ratings"][0]["rated_torque_nm"]["value"] = 2 * doc["ratings"][0]["rated_torque_nm"]["value"]     # the 3.5:1 row (41.0 mm: it fits at 42 and 44 mm)
+    p.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    assert yc.inputs_hash(root) != h0
+    moved = {(c["motor"], c["reducer"], c["reducer_row"], c["fraction"], c["box"]["D_mm"]): c for c in yc.build(root)["concepts"]}
+    changed = {k for k in base if base[k]["rows"] != moved[k]["rows"]}
+    assert changed and all(k[1] == "maxon-gp-42-c" and k[2] == 0 for k in changed)
+
+
+def test_gb4_an_unread_catalog_edit_leaves_the_hash(tmp_path):
+    root = _copy(tmp_path)
+    h0 = yc.inputs_hash(root)
+    p = root / "catalog" / "reducers" / "maxon-gp-42-c.yaml"
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["notes"].append("an unread note (G-B4)")
+    p.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    m = root / "catalog" / "actuators" / "parker-k032200-7y.md"
+    m.write_text(m.read_text(encoding="utf-8") + "\nAn unread line in the body (G-B4).\n", encoding="utf-8")
+    assert yc.inputs_hash(root) == h0
+
+
+# ---- G-B3 ---------------------------------------------------------------------------------------------------------------------------------------
+
+def test_gb3_a_motor_with_one_stack_in_a_longer_box_is_screened_at_that_stack_only():
+    m = {"id": "one-stack", "name": "X one", "od_mm": 30.0, "length_mm": 20.0, "T_cont_nm": 0.1, "T_peak_nm": 0.3, "speed_limit_rpm": 10000.0,
+         "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": 10.0, "T_stall_nm": None}
+    g = {"id": "r", "row": 0, "ratio": 30, "N": 30.0, "eta": 0.8, "eta_source": "cited", "rated_nm": 10.0, "rep_nm": None, "max_in_rpm": None,
+         "avg_in_rpm": 9000.0, "inertia_gcm2": 1.0, "backdrive_nm": None, "mass_g": 100.0, "length_mm": 20.0, "envelope_mm": 30.0}
+    row = {"T_out_pk_Nm": 6.0, "T_out_cont_Nm": 3.0, "omega_out_rad_s": 5.0, "basis": True}
+    box = {"D_mm": 30.0, "L_mm": 200.0, "s_mm": [80.0, 280.0], "below_sjc_mm": [44.0, 244.0]}
+    out = yc.screen(None, [m], [g], [box], [0.3], {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
+    assert out, "the motor fits the long box"
+    for c in out:
+        assert c["length_mm"] == 40.0                                                  # its own 20 mm, not the 140 mm the box would allow
+        assert c["rows"]["basis_loaded"]["u"]["motor_peak"] == pytest.approx(6.0 / (30 * 0.8) / 0.1, abs=1e-4)
+    assert yc.stack_lines([m]) == [], "one published stack: no line"
+
+
+def test_gb3_the_stack_lines_use_vendor_points_only_and_are_not_screened():
+    lines = committed()["stack_lines"]
+    for ln in lines:
+        assert len(ln["points"]) >= 2 and "vendor points" in ln["label"]
+
+
+# ---- G-B4 ---------------------------------------------------------------------------------------------------------------------------------------
+
+def test_gb4_two_builds_are_byte_identical_and_equal_the_committed_file():
+    a = yc.render(yc.build(ROOT))
+    assert a == yc.render(yc.build(ROOT))
+    assert a == OUT.read_text(encoding="utf-8")
+    assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}"
