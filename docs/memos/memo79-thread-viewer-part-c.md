@@ -1,4 +1,6 @@
-STATE: (filled in after `fy state`)
+STATE: base 8de7f1a129b8 | brief architecture sha256:cbb8d3e98538, ariadne sha256:4513767c67df | snapshot sha256:492fe816e6d8 | tests 3061/3065 | dirty no
+
+(`fy state` ran on the committed tree at 8de7f1a, clean, and reported the full suite run just before it on the same tree key: 3036 passed, 0 failed, 29 skipped, 25 of them `inputs` tests not run again because their inputs are unchanged, 923.9 s. All 12 model and thread checks pass. `docs/STATE.md` now holds Amendment 4's hash for the architecture brief, so G-C4's equality holds on both tracks. This memo's final text and `docs/STATE.md` are committed together after it.)
 
 # Memo 79: the thread viewer, Part C (Checkpoint C): the library, the data views, the body page and the links both ways
 
