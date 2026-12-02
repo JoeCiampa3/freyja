@@ -111,7 +111,7 @@
   const enc = encodeURIComponent;
   function dec(s) { try { return decodeURIComponent(s); } catch (e) { return null; } }
 
-  const LIB = { decisions: "decisions", memos: "memos", briefs: "briefs", schemas: "schemas", checks: "checks" };
+  const LIB = { decisions: "decisions", memos: "memos", briefs: "briefs", schemas: "schemas", checks: "checks", catalog: "catalog", requirements: "requirements" };
   const LIB_ONE = { decision: "id", memo: "n", schema: "id" };
 
   function routeParse(hash) {
@@ -144,7 +144,7 @@
       case "lineage": { const p = dec(rest); return p ? { name: "lineage", path: p } : { name: "notfound", hash }; }
       case "body": return { name: "body" };
       case "library": {
-        if (seg.length === 2 && LIB[seg[1]]) return { name: LIB[seg[1]] };
+        if (seg.length === 2 && LIB[seg[1]]) return seg[1] === "checks" ? opt({ name: "checks" }, ["h"]) : { name: LIB[seg[1]] };
         if (seg.length === 3 && LIB_ONE[seg[1]]) { const v = dec(seg[2]); const r = { name: seg[1] }; r[LIB_ONE[seg[1]]] = v; return seg[1] === "schema" ? r : opt(r, ["h"]); }
         return { name: "notfound", hash };
       }
@@ -165,7 +165,8 @@
       case "impact": return "#/impact" + qs([["a", r.a], ...(r.edits || []).map((e) => ["edit", e])]);
       case "lineage": return "#/lineage/" + enc(r.path);
       case "body": return "#/body";
-      case "decisions": case "memos": case "briefs": case "schemas": case "checks": return "#/library/" + r.name;
+      case "decisions": case "memos": case "briefs": case "schemas": case "catalog": case "requirements": return "#/library/" + r.name;
+      case "checks": return "#/library/checks" + qs([["h", r.h]]);
       case "decision": return "#/library/decision/" + enc(r.id) + qs([["h", r.h]]);
       case "memo": return "#/library/memo/" + enc(r.n) + qs([["h", r.h]]);
       case "schema": return "#/library/schema/" + enc(r.id);
@@ -176,7 +177,7 @@
   /** The section a route belongs to, for the top bar. */
   function sectionOf(r) {
     return { home: "home", search: "search", files: "files", address: "files", lineage: "files", thread: "thread", record: "thread", why: "thread", impact: "thread",
-      body: "body" }[r.name] || (["decisions", "memos", "briefs", "schemas", "checks", "decision", "memo", "schema"].includes(r.name) ? "library" : "");
+      body: "body" }[r.name] || (["decisions", "memos", "briefs", "schemas", "checks", "catalog", "requirements", "decision", "memo", "schema"].includes(r.name) ? "library" : "");
   }
 
   /* ---------------------------------------------------------------- relative links and slugs */
@@ -365,6 +366,134 @@
       for (const k of ["oneOf", "anyOf", "allOf"]) if (s && Array.isArray(s[k])) for (const x of s[k]) { const d = deref(x, 0); if (d && typeof d.description === "string") return d.description; }
     }
     return null;
+  }
+
+  /**
+   * T15: a JSON Schema as documentation. {rows, branches, closed}: rows are the properties in order, nested by depth, each with its path
+   * (`a.b`, `c[].d`), type, required, constraints and description; a $ref is followed (a recursive one stops with a note); oneOf and anyOf
+   * become a row's branches; allOf entries with if/then become branches labelled by their condition, the others merge into the parent.
+   */
+  function schemaTable(root) {
+    const at = (ref) => {
+      if (typeof ref !== "string" || !ref.startsWith("#/")) return null;
+      let x = root;
+      for (const t of ref.slice(2).split("/")) x = x && typeof x === "object" ? x[t.replace(/~1/g, "/").replace(/~0/g, "~")] : null;
+      return x && typeof x === "object" ? x : null;
+    };
+    const deref = (s, stack) => {
+      let ref = null;
+      while (s && typeof s === "object" && typeof s.$ref === "string") {
+        ref = s.$ref.replace(/^#\//, "");
+        if (stack.includes(ref)) return { s: at(s.$ref) || {}, ref, recursive: true, stack };
+        const rest = Object.assign({}, s);
+        delete rest.$ref;
+        s = Object.assign({}, at(s.$ref) || {}, rest);
+        stack = stack.concat([ref]);
+      }
+      return { s: s && typeof s === "object" ? s : {}, ref, recursive: false, stack };
+    };
+    const shallow = (s) => { let n = 0; while (s && s.$ref && n++ < 20) s = at(s.$ref); return s || {}; };
+    const typeOf = (s0) => {
+      const s = shallow(s0);
+      if (s.type) {
+        const t = [].concat(s.type);
+        if (t.length === 1 && t[0] === "array" && s.items && typeof s.items === "object") return "array of " + typeOf(s.items);
+        return t.join(" or ");
+      }
+      if (s.const !== undefined) return s.const === null ? "null" : typeof s.const;
+      if (Array.isArray(s.enum)) return "enum";
+      if (s.oneOf) return "one of";
+      if (s.anyOf) return "any of";
+      if (s.properties) return "object";
+      return "any";
+    };
+    const cons = (s) => {
+      const out = [], n = (k) => typeof s[k] === "number";
+      if (s.const !== undefined) out.push("= " + JSON.stringify(s.const));
+      if (Array.isArray(s.enum)) out.push("one of " + s.enum.map((x) => typeof x === "string" ? x : JSON.stringify(x)).join(", "));
+      if (typeof s.pattern === "string") out.push("pattern " + s.pattern);
+      if (typeof s.format === "string") out.push("format " + s.format);
+      if (n("minLength")) out.push("at least " + s.minLength + " character" + (s.minLength === 1 ? "" : "s"));
+      if (n("maxLength")) out.push("at most " + s.maxLength + " characters");
+      if (n("minimum")) out.push("≥ " + s.minimum);
+      if (n("exclusiveMinimum")) out.push("> " + s.exclusiveMinimum);
+      if (n("maximum")) out.push("≤ " + s.maximum);
+      if (n("exclusiveMaximum")) out.push("< " + s.exclusiveMaximum);
+      if (n("minItems")) out.push("at least " + s.minItems + " item" + (s.minItems === 1 ? "" : "s"));
+      if (n("maxItems")) out.push("at most " + s.maxItems + " item" + (s.maxItems === 1 ? "" : "s"));
+      if (s.uniqueItems === true) out.push("unique items");
+      if (n("minProperties")) out.push("at least " + s.minProperties + " key" + (s.minProperties === 1 ? "" : "s"));
+      if (s.propertyNames && typeof s.propertyNames.pattern === "string") out.push("keys match " + s.propertyNames.pattern);
+      if (s.not) out.push("not " + JSON.stringify(s.not));
+      return out;
+    };
+    const condLabel = (cond, i) => {
+      const parts = [];
+      for (const [k, v] of Object.entries((cond && cond.properties) || {})) {
+        if (v && v.const !== undefined) parts.push(k + " = " + (typeof v.const === "string" ? v.const : JSON.stringify(v.const)));
+        else if (v && Array.isArray(v.enum)) parts.push(k + " in " + v.enum.join(", "));
+      }
+      return parts.length ? "if " + parts.join(" and ") : "condition " + (i + 1);
+    };
+    const branchesOf = (s, depth, path, stack) => {
+      const out = [];
+      for (const key of ["oneOf", "anyOf"]) {
+        if (!Array.isArray(s[key])) continue;
+        s[key].forEach((b, i) => {
+          const d = deref(b, stack);
+          out.push({ label: d.s.title || (d.ref ? d.ref.split("/").pop() : "option " + (i + 1)), kind: key, type: typeOf(d.s), constraints: cons(d.s), description: d.s.description || "",
+            rows: d.recursive ? [] : walk(d.s, depth, path, d.stack) });
+        });
+      }
+      if (Array.isArray(s.allOf)) s.allOf.forEach((b, i) => {
+        const d = deref(b, stack);
+        if (d.s.if && d.s.then) {
+          const t = deref(d.s.then, d.stack);
+          out.push({ label: condLabel(d.s.if, i), kind: "if", type: typeOf(t.s), constraints: cons(t.s), description: t.s.description || "", rows: walk(t.s, depth, path, t.stack) });
+          if (d.s.else) { const e = deref(d.s.else, d.stack); out.push({ label: "otherwise (" + condLabel(d.s.if, i) + ")", kind: "else", type: typeOf(e.s), constraints: cons(e.s), description: e.s.description || "", rows: walk(e.s, depth, path, e.stack) }); }
+        }
+      });
+      if (s.if && s.then) {
+        const t = deref(s.then, stack);
+        out.push({ label: condLabel(s.if, 0), kind: "if", type: typeOf(t.s), constraints: cons(t.s), description: t.s.description || "", rows: walk(t.s, depth, path, t.stack) });
+      }
+      return out;
+    };
+    function walk(s, depth, prefix, stack) {
+      const rows = [];
+      const props = Object.assign({}, s.properties || {});
+      const req = new Set(Array.isArray(s.required) ? s.required : []);
+      if (Array.isArray(s.allOf)) for (const b of s.allOf) { const d = deref(b, stack); if (!d.s.if) { Object.assign(props, d.s.properties || {}); (d.s.required || []).forEach((k) => req.add(k)); } }
+      for (const [k, v] of Object.entries(props)) {
+        const d = deref(v, stack);
+        const path = prefix ? prefix + "." + k : k;
+        const row = { depth, name: k, path, type: typeOf(v), required: req.has(k), constraints: cons(d.s), description: (v && v.description) || d.s.description || "", ref: d.ref };
+        rows.push(row);
+        if (d.recursive) { row.note = "recursive: " + d.ref; continue; }
+        rows.push(...children(d.s, depth + 1, path, d.stack));
+        const br = branchesOf(d.s, depth + 1, path, d.stack);
+        if (br.length) row.branches = br;
+      }
+      return rows;
+    }
+    function children(s, depth, path, stack) {
+      const out = [];
+      if (s.properties || (Array.isArray(s.allOf) && s.allOf.some((b) => deref(b, stack).s.properties))) out.push(...walk(s, depth, path, stack));
+      if (s.items && typeof s.items === "object" && !Array.isArray(s.items)) {
+        const d = deref(s.items, stack);
+        if (d.recursive) out.push({ depth, name: "[]", path: path + "[]", type: typeOf(s.items), required: false, constraints: [], description: "", ref: d.ref, note: "recursive: " + d.ref });
+        else { out.push(...children(d.s, depth, path + "[]", d.stack)); }
+      }
+      if (s.additionalProperties && typeof s.additionalProperties === "object") {
+        const d = deref(s.additionalProperties, stack);
+        if (!d.recursive && (d.s.properties || d.s.items)) out.push({ depth, name: "*", path: path + ".*", type: typeOf(s.additionalProperties), required: false, constraints: cons(d.s), description: d.s.description || "any other key", ref: d.ref },
+          ...children(d.s, depth + 1, path + ".*", d.stack));
+      }
+      return out;
+    }
+    const top = deref(root, []);
+    return { rows: walk(top.s, 0, "", top.stack), branches: branchesOf(top.s, 0, "", top.stack), closed: top.s.additionalProperties === false || top.s.unevaluatedProperties === false,
+      title: root.title || "", description: root.description || "" };
   }
 
   /* ---------------------------------------------------------------- formatters */
@@ -1059,7 +1188,7 @@
     return out;
   }
 
-  window.FreyjaLogic = { KINDS, ID_SRC, kindOf, findIds, findLinks, trimTail, addressParts, pointerOf, routeParse, routeFormat, sectionOf, resolveRelative, slugger,
+  window.FreyjaLogic = { schemaTable, KINDS, ID_SRC, kindOf, findIds, findLinks, trimTail, addressParts, pointerOf, routeParse, routeFormat, sectionOf, resolveRelative, slugger,
     esc, splitFrontMatter, renderMarkdown, STATUS, statusInfo, treeOf, subtree, areaOf, groupByArea, schemaDescription, fmtBytes, ago,
     RECORD_PREFIX, graphEdges, relations, bodyTree, neighbourhood, sourceOf, recordOfAddress, lensCounts, STATIONS, stationOfSource, stationOfRecord,
     LIGHTS, LIGHT_RANK, LIGHT_COLOUR, LIGHT_WORD, WORK_LIGHT, lights, threadState, threadModel, ORR, segRadius, meteorRadius, moonHost, meteorTarget,

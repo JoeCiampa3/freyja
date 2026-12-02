@@ -44,6 +44,9 @@ ROUTES = [  # every route of the brief, with a path and an address that need enc
     ("#/library/schemas", {"name": "schemas"}),
     ("#/library/schema/segment-characterization%2F1", {"name": "schema", "id": "segment-characterization/1"}),
     ("#/library/checks", {"name": "checks"}),
+    ("#/library/checks?h=check.mjcf.mirror", {"name": "checks", "h": "check.mjcf.mirror"}),
+    ("#/library/catalog", {"name": "catalog"}),
+    ("#/library/requirements", {"name": "requirements"}),
 ]
 
 REL = [("docs/memos/memo1.md", "../briefs/x.md"), ("thread/dossiers/seg.a.md", "jnt.b.md"), ("thread/dossiers/seg.a.md", "../records/seg.a.yaml#x"),

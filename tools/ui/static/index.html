@@ -321,6 +321,14 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-library .stateline { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; color: var(--muted); }
 .sec-library [data-clause].hl, .sec-library [data-clause]:focus { outline: 2px solid var(--thread); outline-offset: 2px; background: var(--thread-soft); }
 .sec-library [data-clause] { scroll-margin-top: 60px; }
+.sec-library .schematable { width: 100%; }
+.sec-library .schematable td.nm { white-space: nowrap; }
+.sec-library .branches { margin: 6px 0 12px; }
+.sec-library .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
+.sec-library .tabs button[aria-pressed=true] { border-color: var(--thread); background: var(--thread-soft); }
+.sec-library .brpanel { border-left: 3px solid var(--line); padding-left: 10px; }
+.sec-library tr.hl td { background: var(--thread-soft); }
+.sec-library .kvi { display: inline-block; margin: 0 10px 2px 0; }
 
 /* ---- the thread graph (T9a): the stage, its overlays and the records list; graph.css (T9b) gives them their look */
 .sec-thread { display: flex; height: 100%; min-height: 420px; }

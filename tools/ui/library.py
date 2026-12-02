@@ -387,3 +387,127 @@ def briefs_doc(app) -> dict:
 
 def _natural(s):
     return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", s)]
+
+
+# ---- T15: schemas, checks, the catalog and requirements
+
+SCHEMAS_DIR = "docs/schemas/"
+WAIVERS = "checks/waivers.yaml"
+REQ_FILE = re.compile(r"requirements/(req\.[^/]+)\.ya?ml")
+
+
+def _declared(app) -> dict:
+    """{schema id: [paths]}: the repo index's own reading of each tracked file's `schema` (JSON and YAML top level, Markdown front matter)."""
+    idx = app.repo()
+    out = {}
+    for p in idx.paths:
+        s = idx.entries[p].schema
+        if s:
+            out.setdefault(s, []).append(p)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def _schema_files(app):
+    return sorted(p for p in app.repo().paths if p.startswith(SCHEMAS_DIR) and p.count("/") == 2)
+
+
+def _load_json(app, path):
+    import json
+    try:
+        return json.loads(_text(app, path) or "")
+    except ValueError:
+        return None
+
+
+def schemas_doc(app) -> dict:
+    declared = _declared(app)
+    rows, other = [], []
+    for p in _schema_files(app):
+        doc = _load_json(app, p) if p.endswith(".json") else None
+        sid = doc.get("$id") if isinstance(doc, dict) else None
+        if not isinstance(sid, str):
+            other.append({"path": p, "reason": "not a JSON Schema with an $id" if p.endswith(".json") else "not a JSON Schema file"})
+            continue
+        rows.append({"id": sid, "path": p, "title": str(doc.get("title") or sid), "description": str(doc.get("description") or ""),
+                     "declared_by": declared.get(sid, [])})
+    return {"schemas": rows, "other": other}
+
+
+def schema_doc(app, sid: str):
+    for p in _schema_files(app):
+        if p.endswith(".json"):
+            doc = _load_json(app, p)
+            if isinstance(doc, dict) and doc.get("$id") == sid:
+                return {"id": sid, "path": p, "schema": doc, "text": _text(app, p), "declared_by": _declared(app).get(sid, [])}  # text: the authored key order
+    return None
+
+
+def _waivers(app) -> list:
+    """checks/waivers.yaml's entries as written (the list CONVENTIONS section 7 defines); dates as YYYY-MM-DD."""
+    import yaml
+    text = _text(app, WAIVERS)
+    if not text:
+        return []
+    try:
+        data = yaml.safe_load(text) or []
+    except yaml.YAMLError:
+        return []
+    out = []
+    for w in data if isinstance(data, list) else []:
+        if isinstance(w, dict):
+            out.append({k: (str(v) if k in ("recorded", "review_by") and v is not None else v) for k, v in w.items()})
+    return out
+
+
+def _node_fronts(app):
+    """{node id: front matter mapping} of every roadmap node file, parsed as the file reader parses front matter."""
+    from . import views
+    out = {}
+    for p, t in sorted(app.repo().texts().items()):
+        if p.startswith("roadmap/nodes/") and p.endswith(".md"):
+            fm = views.front_matter(t)
+            if fm and "data" in fm:
+                out[p.rsplit("/", 1)[1][:-3]] = fm["data"]
+    return out
+
+
+def checks_doc(app) -> dict:
+    import json
+    checks = app.peeks.checks()
+    waivers = _waivers(app)
+    fronts = _node_fronts(app)
+    rows = []
+    for cid in sorted(checks):
+        c = checks[cid]
+        rx = refs.token_re(cid)
+        nodes = sorted(n for n, f in fronts.items() if f.get("done_when") is not None and rx.search(json.dumps(f.get("done_when"))))
+        rows.append({"id": cid, "tier": c["tier"], "result": c["result"], "defined": c["defined"], "waivers": [w for w in waivers if w.get("check") == cid],
+                     "nodes": nodes})
+    return {"checks": rows, "waivers_file": WAIVERS, "waivers": waivers}
+
+
+def catalog_doc(app) -> dict:
+    from . import views
+    rows = []
+    for p in app.repo().paths:
+        if p.startswith("catalog/") and p.endswith(".md"):
+            fm = views.front_matter(_text(app, p) or "")
+            rows.append({"path": p, "front": fm.get("data") if fm else None, "error": fm.get("error") if fm else None})
+    return {"files": rows}
+
+
+def requirements_doc(app) -> dict:
+    from . import views
+    files, records = [], []
+    for p in app.repo().paths:
+        m = REQ_FILE.fullmatch(p)
+        if m:
+            import yaml
+            try:
+                data = yaml.safe_load(_text(app, p) or "")
+            except yaml.YAMLError as e:
+                data = {"error": str(e).splitlines()[0]}
+            records.append({"id": m.group(1), "path": p, "data": data})
+        elif p.startswith("requirements/") and p != "requirements/README.md":
+            files.append({"path": p})
+    return {"records": records, "files": files, "readme": "requirements/README.md" if app.repo().lookup("requirements/README.md") else None}

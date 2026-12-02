@@ -185,7 +185,7 @@ class Peeks:
         if c is None:
             return missing(q, "check")
         facts = [["tier", c["tier"] or "not listed in docs/STATE.md"], ["defined in", c["defined"] or "no marker found"]]
-        href = files_href(c["defined"].rsplit(":", 1)[0]) if c["defined"] else files_href(STATE_PATH)
+        href = "#/library/checks?h=" + ids.enc(q)  # T15: its row on the checks page
         return found(q, "check", q, c["result"], facts, href)
 
     def _requirement(self, q):
@@ -217,7 +217,7 @@ class Peeks:
             doc = {}
         declared = sum(1 for p in idx.paths if idx.entries[p].schema == sid)
         title = str(doc.get("title") or doc.get("description") or sid)
-        return found(sid, "schema", short(title), None, [["file", path], ["declared by", f"{declared} files"]], files_href(path))
+        return found(sid, "schema", short(title), None, [["file", path], ["declared by", f"{declared} files"]], "#/library/schema/" + ids.enc(sid))
 
     def _path(self, path):
         idx = self.index()

@@ -79,7 +79,7 @@ class SearchIndex:
             elif p.startswith("docs/briefs/") and p.endswith(".md"):
                 cat.append({"group": "briefs", "id": p, "title": peek.first_heading(self.texts.get(p, "")) or p, "href": peek.files_href(p), "status": None})
         for sid, p in idx.schemas.items():
-            cat.append({"group": "schemas", "id": sid, "title": p, "href": peek.files_href(p), "status": None})
+            cat.append({"group": "schemas", "id": sid, "title": p, "href": "#/library/schema/" + ids.enc(sid), "status": None})
         self.catalog = sorted(cat, key=lambda c: (GROUPS.index(c["group"]), c["id"]))
         self.ids = {c["id"]: c for c in cat if c["group"] != "briefs"}
         for c in self.app.peeks.checks():  # checks, runs and requirements are found by their exact id only

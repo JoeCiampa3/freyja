@@ -1219,13 +1219,10 @@
     window.FreyjaGraph = S.graph; // for the tests and the memo's measurements
   };
   VIEWS.body = later("Body", "Part C of the brief", "The body page (the skeleton at q = 0, the CAD parts in place, the interface frames) arrives with Part C.", [["the model's template", "sim/models/freyja_template.xml"]]);
-  for (const n of ["schemas", "checks", "schema"])
-    VIEWS[n] = later("Library", "Part C of the brief", "Schemas and checks get their own pages with T15. Their files are browsable now:",
-      [["schemas", "docs/schemas"], ["checks", "checks"]]);
   /* ---------------------------------------------------------------- the library (T14, T15)
    * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
    * of them is shown whole. Every id in them is a link. */
-  const LIB_TABS = [["decisions", "Decisions"], ["memos", "Memos"], ["briefs", "Briefs"], ["schemas", "Schemas"], ["checks", "Checks"]];
+  const LIB_TABS = [["decisions", "Decisions"], ["memos", "Memos"], ["briefs", "Briefs"], ["schemas", "Schemas"], ["checks", "Checks"], ["catalog", "Catalog"], ["requirements", "Requirements"]];
   function libNav(cur) {
     return h("nav", { class: "libnav" }, LIB_TABS.map(([n, label]) => h("a", { href: L.routeFormat({ name: n }), "aria-current": n === cur ? "page" : null }, label)));
   }
@@ -1364,6 +1361,94 @@
             }))) : "0"),
             h("td", { class: "small" }, b.nodes.length ? b.nodes.map((n) => [idRef(n), " "]) : "–"))))));
     }
+  };
+
+  /* T15: schemas as documentation (FreyjaLogic.schemaTable), checks, the catalog and requirements */
+  const schemaHref = (id) => L.routeFormat({ name: "schema", id });
+  VIEWS.schemas = async (main, r, live) => {
+    const res = await api("/api/library/schemas");
+    if (!live()) return;
+    const page = libPage("schemas", pageHead("Schemas", "docs/schemas/: each JSON Schema as documentation, with the tracked files that declare it"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The schemas"); return; }
+    const d = res.body;
+    add(page, h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["schema", "title", "file", "declared by"].map((x) => h("th", null, x)))),
+      h("tbody", null, d.schemas.map((s) => h("tr", null, h("td", null, h("a", { href: schemaHref(s.id), class: "mono" }, s.id)), h("td", null, s.title),
+        h("td", null, pathRef(s.path)), h("td", { class: "num" }, String(s.declared_by.length)))))),
+      d.other.length ? h("p", { class: "small muted" }, "Also in docs/schemas/, not a JSON Schema: ", d.other.map((o) => [pathRef(o.path), " (" + o.reason + ") "])) : null);
+  };
+  function schemaRowsEl(rows) {
+    const tb = h("tbody");
+    for (const row of rows) {
+      add(tb, h("tr", { "data-depth": String(row.depth) }, h("td", { class: "nm mono", style: "padding-left:" + (row.depth * 18) + "px" }, row.name),
+        h("td", { class: "mono small" }, row.type, row.ref ? h("div", { class: "muted" }, row.ref) : null), h("td", null, row.required ? "required" : ""),
+        h("td", { class: "small mono" }, row.constraints.join("; ")), h("td", { class: "small" }, linkText(row.description), row.note ? h("div", { class: "muted" }, row.note) : null)));
+      if (row.branches) add(tb, h("tr", { class: "brrow" }, h("td", { colspan: "5", style: "padding-left:" + ((row.depth + 1) * 18) + "px" }, branchesEl(row.branches))));
+    }
+    return h("table", { class: "grid schematable" }, h("thead", null, h("tr", null, ["name", "type", "", "constraints", "description"].map((x) => h("th", null, x)))), tb);
+  }
+  function branchesEl(branches) {
+    const panel = h("div", { class: "brpanel" });
+    const show = (i) => {
+      tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", i === j ? "true" : "false"));
+      const b = branches[i];
+      panel.replaceChildren(h("div", { class: "small muted" }, b.type + (b.constraints.length ? "; " + b.constraints.join("; ") : "")), b.description ? h("p", { class: "small" }, linkText(b.description)) : null,
+        b.rows.length ? schemaRowsEl(b.rows) : null);
+    };
+    const tabs = h("div", { class: "tabs", role: "group" }, branches.map((b, i) => h("button", { type: "button", onclick: () => show(i) }, b.label)));
+    const box = h("div", { class: "branches" }, tabs, panel);
+    show(0);
+    return box;
+  }
+  VIEWS.schema = async (main, r, live) => {
+    const res = await api("/api/library/schema?id=" + encodeURIComponent(r.id));
+    if (!live()) return;
+    if (!res.ok) { const page = libPage("schemas", pageHead("No such schema", h("span", { class: "mono" }, r.id))); add(main, page); libFail(page, res, "The schema"); return; }
+    const d = res.body, t = L.schemaTable(JSON.parse(d.text)); // the file text keeps the authored order of properties (the response is key-sorted)
+    const body = h("div", { class: "libmain" }), side = h("aside");
+    add(main, libPage("schemas", pageHead(t.title || d.id, h("span", { class: "mono" }, d.id), h("div", { class: "acts" }, pathRef(d.path))), h("div", { class: "libsplit" }, body, side)));
+    add(body, t.description ? h("p", null, linkText(t.description)) : null, t.closed ? h("p", { class: "small muted" }, "No keys other than these are allowed.") : null, schemaRowsEl(t.rows));
+    if (t.branches.length) add(body, h("h2", null, "Conditional parts"), branchesEl(t.branches));
+    add(side, h("section", { class: "declared" }, h("h2", { class: "sec" }, "Declared by " + d.declared_by.length),
+      d.declared_by.length ? h("ul", null, d.declared_by.map((p) => h("li", null, pathRef(p)))) : h("p", { class: "empty" }, "No tracked file declares this schema.")));
+  };
+  VIEWS.checks = async (main, r, live) => {
+    const res = await api("/api/library/checks");
+    if (!live()) return;
+    const page = libPage("checks", pageHead("Checks", "every check id: tier and last result from docs/STATE.md, its marker, its waivers and the nodes that name it"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The checks"); return; }
+    const d = res.body;
+    add(page, h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["check", "tier", "last result", "defined at", "waivers", "nodes"].map((x) => h("th", null, x)))),
+      h("tbody", null, d.checks.map((c) => h("tr", { id: "check-" + c.id, "data-check": c.id }, h("td", { class: "mono" }, c.id), h("td", null, c.tier || h("span", { class: "muted" }, "not in docs/STATE.md")),
+        h("td", null, c.result ? statusPill(c.result) : "–"),
+        h("td", { class: "mono small" }, c.defined ? h("a", { href: L.routeFormat({ name: "files", path: c.defined.split(":")[0] }) }, c.defined) : h("span", { class: "muted" }, "no marker found")),
+        h("td", { class: "small" }, c.waivers.length ? c.waivers.map((w) => h("div", null, (w.confirmed ? "confirmed" : "proposed") + ", review by " + w.review_by + ": ", linkText(String(w.reason)))) : "–"),
+        h("td", { class: "small" }, c.nodes.length ? c.nodes.map((n) => [idRef(n), " "]) : "–"))))),
+      h("p", { class: "small muted" }, d.waivers.length + " waiver(s) in ", pathRef(d.waivers_file), "."));
+    if (r.h) setTimeout(() => { const el = page.querySelector('[data-check="' + CSS.escape(r.h) + '"]'); if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("hl"); } }, 0);
+  };
+  VIEWS.catalog = async (main, r, live) => {
+    const res = await api("/api/library/catalog");
+    if (!live()) return;
+    const page = libPage("catalog", pageHead("Catalog", "catalog/: each file with its front matter"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The catalog"); return; }
+    const scalar = (v) => v === null || typeof v !== "object";
+    add(page, h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["file", "front matter"].map((x) => h("th", null, x)))),
+      h("tbody", null, res.body.files.map((f) => h("tr", null, h("td", null, pathRef(f.path)),
+        h("td", { class: "small" }, f.error ? h("span", { class: "bad" }, f.error) : f.front ? Object.entries(f.front).filter(([, v]) => scalar(v)).slice(0, 8).map(([k, v]) => h("span", { class: "kvi" }, h("b", null, k), " " + String(v))) : h("span", { class: "muted" }, "none")))))));
+  };
+  VIEWS.requirements = async (main, r, live) => {
+    const res = await api("/api/library/requirements");
+    if (!live()) return;
+    const page = libPage("requirements", pageHead("Requirements", "requirements/: req. records"));
+    add(main, page);
+    if (!res.ok) { libFail(page, res, "The requirements"); return; }
+    const d = res.body;
+    if (!d.records.length) add(page, h("p", { class: "empty" }, "None yet: no requirements/req.*.yaml file exists."), d.readme ? h("p", null, pathRef(d.readme)) : null);
+    else add(page, h("table", { class: "grid lib" }, h("thead", null, h("tr", null, ["requirement", "file"].map((x) => h("th", null, x)))),
+      h("tbody", null, d.records.map((x) => h("tr", null, h("td", null, idRef(x.id)), h("td", null, pathRef(x.path)))))));
   };
   /* ---------------------------------------------------------------- Home (T7) */
   const ROADMAP_ORDER = ["done", "in_progress", "active", "ready", "expandable", "blocked", "not_started", "unknown"];

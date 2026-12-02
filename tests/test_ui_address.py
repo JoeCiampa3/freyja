@@ -156,7 +156,7 @@ def test_the_known_ids_cover_every_node_record_decision_and_memo(real, real_buil
     ("work.upper-arm-characterization", "record", None),
     ("memo76", "memo", "#/library/memo/76"),
     ("docs/briefs/architecture/thread-viewer-brief1.md", "brief", None),
-    ("segment-characterization/1", "schema", "#/files/docs%2Fschemas%2Fsegment-characterization-1.schema.json"),
+    ("segment-characterization/1", "schema", "#/library/schema/segment-characterization%2F1"),
     ("check.mjcf.mirror", "check", None),
     ("CONVENTIONS.md", "path", "#/files/CONVENTIONS.md"),
     ("tools/ui", "dir", "#/files/tools%2Fui"),

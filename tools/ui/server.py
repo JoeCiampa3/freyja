@@ -96,6 +96,11 @@ class App:
             "/api/library/decisions": ("GET", lambda q, h: _json(200, library.decisions_doc(self))),
             "/api/library/memos": ("GET", lambda q, h: _json(200, library.memos_doc(self))),
             "/api/library/briefs": ("GET", lambda q, h: _json(200, library.briefs_doc(self))),
+            "/api/library/schemas": ("GET", lambda q, h: _json(200, library.schemas_doc(self))),
+            "/api/library/schema": ("GET", self._schema),
+            "/api/library/checks": ("GET", lambda q, h: _json(200, library.checks_doc(self))),
+            "/api/library/catalog": ("GET", lambda q, h: _json(200, library.catalog_doc(self))),
+            "/api/library/requirements": ("GET", lambda q, h: _json(200, library.requirements_doc(self))),
         })
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
@@ -105,6 +110,12 @@ class App:
             "/api/library/decision/": ("GET", self._one(library.decision_doc, "decision")),
             "/api/library/memo/": ("GET", self._one(library.memo_doc, "memo")),
         }
+
+    def _schema(self, query, h) -> Response:
+        """T15: GET /api/library/schema?id=<schema id> (an id carries a slash, so it is a query, not a path segment)."""
+        vals = query.get("id") or []
+        d = library.schema_doc(self, vals[0]) if len(vals) == 1 else None
+        return _json(200, d) if d is not None else _error(404, f"no schema {vals[0] if vals else ''!r}")
 
     def _one(self, fn, what):
         def handler(id):
