@@ -1404,8 +1404,8 @@
     const show = (i) => {
       tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", i === j ? "true" : "false"));
       const b = branches[i];
-      panel.replaceChildren(h("div", { class: "small muted" }, b.type + (b.constraints.length ? "; " + b.constraints.join("; ") : "")), b.description ? h("p", { class: "small" }, linkText(b.description)) : null,
-        b.rows.length ? schemaRowsEl(b.rows) : null);
+      panel.replaceChildren(...[h("div", { class: "small muted" }, b.type + (b.constraints.length ? "; " + b.constraints.join("; ") : "")), b.description ? h("p", { class: "small" }, linkText(b.description)) : null,
+        b.rows.length ? schemaRowsEl(b.rows) : null].filter(Boolean)); // replaceChildren would write a null as the word
     };
     const tabs = h("div", { class: "tabs", role: "group" }, branches.map((b, i) => h("button", { type: "button", onclick: () => show(i) }, b.label)));
     const box = h("div", { class: "branches" }, tabs, panel);

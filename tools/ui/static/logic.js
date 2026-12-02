@@ -440,6 +440,7 @@
       if (n("minProperties")) out.push("at least " + s.minProperties + " key" + (s.minProperties === 1 ? "" : "s"));
       if (s.propertyNames && typeof s.propertyNames.pattern === "string") out.push("keys match " + s.propertyNames.pattern);
       if (s.not) out.push("not " + JSON.stringify(s.not));
+      if (Array.isArray(s.required) && s.required.length && !s.properties) out.push("requires " + s.required.join(", ")); // a branch that only requires keys
       return out;
     };
     const condLabel = (cond, i) => {
