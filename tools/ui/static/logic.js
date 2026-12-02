@@ -136,7 +136,7 @@
       case "thread": {
         if (seg.length === 1) return opt({ name: "thread" }, ["view", "focus", "edge", "whatif"]);
         const id = dec(seg[1]);
-        if (seg.length === 2) return opt({ name: "record", id }, ["focus", "edge"]);
+        if (seg.length === 2) return opt({ name: "record", id }, ["h"]);
         if (seg.length === 3 && seg[2] === "why") return { name: "why", id };
         return { name: "notfound", hash };
       }
@@ -160,7 +160,7 @@
       case "files": return "#/files" + (r.path ? "/" + enc(r.path) : "") + qs([["at", r.at], ["h", r.h]]);
       case "address": return "#/address/" + enc(r.address);
       case "thread": return "#/thread" + qs([["view", r.view], ["focus", r.focus], ["edge", r.edge], ["whatif", r.whatif]]);
-      case "record": return "#/thread/" + enc(r.id) + qs([["focus", r.focus], ["edge", r.edge]]);
+      case "record": return "#/thread/" + enc(r.id) + qs([["h", r.h]]);
       case "why": return "#/thread/" + enc(r.id) + "/why";
       case "impact": return "#/impact" + qs([["a", r.a], ...(r.edits || []).map((e) => ["edit", e])]);
       case "lineage": return "#/lineage/" + enc(r.path);

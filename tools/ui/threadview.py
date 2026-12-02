@@ -170,6 +170,11 @@ def record_doc(cache: ThreadCache, id: str):
         out[f"{key}_file"], out[f"{key}_source"] = path, source
     if out["kind"] == "work_item":
         out["stamps"] = stamps_of(b, id)
+        # T10: each consumed address with its source and its hash now (no values; the address page has them), in the record's order
+        out["consumed"] = []
+        for a in (b.docs.get(id) or rec).get("consumes") or []:
+            r = resolve(b, a)
+            out["consumed"].append({"address": a, "source": r.get("source"), "resolves": r["resolves"], "hash": r.get("hash")})
     return out
 
 

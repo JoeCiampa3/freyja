@@ -26,7 +26,9 @@ ROUTES = [  # every route of the brief, with a path and an address that need enc
     ("#/address/data%2Fenvelope%2Fupper_arm_R_sections.csv%23%2F40.0%2Fhw_lat_mm", {"name": "address", "address": "data/envelope/upper_arm_R_sections.csv#/40.0/hw_lat_mm"}),
     ("#/thread", {"name": "thread"}),
     ("#/thread/seg.upper_arm", {"name": "record", "id": "seg.upper_arm"}),
-    ("#/thread/seg.upper_arm?focus=jnt.elbow&edge=housed_in", {"name": "record", "id": "seg.upper_arm", "focus": "jnt.elbow", "edge": "housed_in"}),
+    ("#/thread/seg.upper_arm?h=budgets", {"name": "record", "id": "seg.upper_arm", "h": "budgets"}),  # T10: a heading on the record page
+    ("#/thread?view=orrery&focus=jnt.elbow&edge=housed_in%7Cpart.a%7Cseg.b&whatif=1",
+     {"name": "thread", "view": "orrery", "focus": "jnt.elbow", "edge": "housed_in|part.a|seg.b", "whatif": "1"}),  # Amendment 2: the graph's state
     ("#/thread/work.upper-arm-characterization/why", {"name": "why", "id": "work.upper-arm-characterization"}),
     ("#/impact?a=snapshot%23%2Fupper_arm_right_mass", {"name": "impact", "a": "snapshot#/upper_arm_right_mass"}),
     ("#/impact?a=snapshot%23%2Fx&edit=snapshot%23%2Fx%3D1&edit=seg.a%23%2Fpurpose%3Db", {"name": "impact", "a": "snapshot#/x", "edits": ["snapshot#/x=1", "seg.a#/purpose=b"]}),

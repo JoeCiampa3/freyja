@@ -240,6 +240,32 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-address .val { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; overflow: auto; max-height: 60vh; }
 .sec-later .md { font-size: 14px; }
 
+/* ---- the record page (T10) */
+.sec-record { max-width: 1500px; }
+.sec-record h1 .kindw { font-size: .55em; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.sec-record .rid { margin: 4px 0; }
+.sec-record .acts { display: flex; gap: 16px; flex-wrap: wrap; margin: 6px 0 12px; }
+.sec-record .recextra { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0 0 14px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.sec-record .recextra section { min-width: 260px; flex: 1 1 300px; }
+.sec-record .recextra section.wide { flex-basis: 100%; overflow-x: auto; }
+.sec-record .silh { display: flex; gap: 12px; flex-wrap: wrap; }
+.sec-record .silh img { max-height: 260px; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.sec-record .silh figure { margin: 0; }
+.sec-record .recsplit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+@media (max-width: 1000px) { .sec-record .recsplit { grid-template-columns: minmax(0, 1fr); } }
+.sec-record .genbanner { font-size: 12px; color: var(--muted); padding: 6px 10px; border-left: 3px solid var(--k-generated); background: var(--panel2); margin: 0 0 10px; }
+.sec-record .recauth pre, .sec-record .derivedjson pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; max-height: 80vh; overflow: auto; }
+.sec-record .grid { border-collapse: collapse; font-size: 12.5px; }
+.sec-record .grid td, .sec-record .grid th { border-bottom: 1px solid var(--line); padding: 2px 8px 2px 0; text-align: left; vertical-align: top; }
+.sec-record .csrc summary { cursor: pointer; margin: 4px 0; }
+.sec-record .smallgraph { width: 100%; max-width: 640px; height: auto; }
+.sec-record .smallgraph .e { stroke: var(--line); stroke-width: 1.2; }
+.sec-record .smallgraph .et { font-size: 10px; fill: var(--muted); font-family: var(--mono); }
+.sec-record .smallgraph rect { fill: var(--panel); stroke: var(--line); }
+.sec-record .smallgraph .self rect { stroke: var(--thread); stroke-width: 2; }
+.sec-record .smallgraph text { font-size: 11px; fill: var(--ink); font-family: var(--mono); }
+.sec-record .smallgraph a:hover rect { stroke: var(--accent); }
+
 /* ---- the thread graph (T9a): the stage, its overlays and the records list; graph.css (T9b) gives them their look */
 .sec-thread { display: flex; height: 100%; min-height: 420px; }
 .sec-thread .gstage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: #05080f; color: #ece5d2; }

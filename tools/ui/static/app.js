@@ -302,7 +302,119 @@
   }
   const partB = later("Thread", "Part B of the brief", "This page arrives later in Part B. The generated thread is readable now:",
     [["thread/STATUS.md", "thread/STATUS.md"], ["the dossiers", "thread/dossiers"], ["the records", "thread/records"]]);
-  VIEWS.record = (main, r) => { location.replace(L.routeFormat({ name: "files", path: "thread/dossiers/" + r.id + ".md" })); };
+  /* ---------------------------------------------------------------- the record page (T10)
+   * The dossier, rendered with its links turned into app routes and its Mermaid fence replaced by a small graph of the record's
+   * neighbourhood; the authored YAML beside it, labelled, byte for byte; and what a kind adds: a segment's envelope, silhouettes and
+   * characterization file; a load case's evidence; a work item's output, consumed addresses by source with their hashes now, and stamps. */
+  const SEGMENT_FILES = (name, bilateral) => { // the one statement of the naming rule (data/envelope/README.md's files; the characterization brief's)
+    const stem = name + (bilateral ? "_R" : "");
+    return { envelope: "data/envelope/" + stem + ".yaml", coronal: "data/envelope/" + stem + "_coronal.png", sagittal: "data/envelope/" + stem + "_sagittal.png",
+      characterization: "data/characterization/" + name + ".json" };
+  };
+  function smallGraph(graph, id) { // the dossier's neighbourhood (the same cap) as a ring round the record, each box a link to its page
+    const hood = L.neighbourhood({ edges: graph.edges }, id, FOCUS_CAP), others = hood.nodes.slice(1), n = others.length;
+    const W = 640, H = n > 12 ? 420 : 320, cx = W / 2, cy = H / 2, rx = W / 2 - 90, ry = H / 2 - 30;
+    const pos = { [id]: [cx, cy] };
+    others.forEach((o, i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, n); pos[o] = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+    const svg = sv("svg", { class: "smallgraph", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "The record's neighbourhood: " + n + " records one relation away" });
+    const seen = new Set();
+    for (const e of hood.edges) {
+      const other = e.from === id ? e.to : e.from, key = other + "|" + e.type;
+      if (seen.has(key) || !pos[other]) continue;
+      seen.add(key);
+      const [x1, y1] = pos[id], [x2, y2] = pos[other];
+      svg.append(sv("line", { x1, y1, x2, y2, class: "e" }), sv("text", { x: (x1 * 0.4 + x2 * 0.6), y: (y1 * 0.4 + y2 * 0.6) - 3, class: "et", "text-anchor": "middle" }, e.type));
+    }
+    for (const o of [id, ...others]) {
+      const [x, y] = pos[o], w = Math.min(170, o.length * 6.6 + 14);
+      const a = sv("a", { href: L.routeFormat({ name: "record", id: o }), class: "n" + (o === id ? " self" : "") });
+      a.append(sv("rect", { x: x - w / 2, y: y - 11, width: w, height: 22, rx: 5 }), sv("text", { x, y: y + 4, "text-anchor": "middle" }, o));
+      svg.append(a);
+    }
+    return h("figure", { class: "smallgraphw" }, svg, hood.more.length ? h("figcaption", { class: "small muted" }, "and " + hood.more.length + " more, listed in Relations above") : null);
+  }
+  function sv(tag, attrs, ...kids) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+    for (const k of kids) el.append(typeof k === "string" ? document.createTextNode(k) : k);
+    return el;
+  }
+  VIEWS.record = async (main, r, live) => {
+    const [rec, gr] = await Promise.all([api("/api/thread/record/" + encodeURIComponent(r.id)), api("/api/thread/graph")]);
+    if (!live()) return;
+    if (!rec.ok || !rec.body) {
+      add(main, section("sec-record", pageHead("No such record", h("span", { class: "mono" }, r.id)), banner((rec.body && rec.body.error) || "The record did not load (" + rec.status + ")."),
+        h("p", null, h("a", { href: L.routeFormat({ name: "thread" }) }, "The thread graph"))));
+      return;
+    }
+    const d = rec.body, derived = d.derived || {}, graph = gr.ok && gr.body ? gr.body.graph : null;
+    const work = graph && graph.work_statuses ? graph.work_statuses[d.id] : null;
+    const head = pageHead(h("span", null, h("span", { class: "kindw" }, (KIND_WORD[d.kind] || d.kind) + " "), human(d.id)), null,
+      h("div", { class: "rid" }, idRef(d.id), " ", statusPill(d.status), work ? [" work ", statusPill(work)] : null),
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "thread", focus: d.id }) }, "Show on the graph"),
+        d.kind === "work_item" ? h("a", { href: L.routeFormat({ name: "why", id: d.id }) }, "Its stale trace") : null,
+        derived.output ? h("a", { href: L.routeFormat({ name: "lineage", path: derived.output }) }, "Lineage of its output") : null));
+    const page = section("sec-record", head, d.behind ? banner(d.behind.message, true) : null);
+    add(main, page);
+
+    /* what the kind adds, above the dossier */
+    const extra = h("div", { class: "recextra" });
+    if (d.kind === "segment") {
+      const name = d.id.replace(/^seg\./, ""), f = SEGMENT_FILES(name, (derived.sides || []).length === 2);
+      const has = (p) => S.known.paths.has(p);
+      add(extra, h("section", null, h("h2", { class: "sec" }, "Envelope"),
+        has(f.envelope) ? h("p", null, pathRef(f.envelope)) : h("p", { class: "muted" }, "No envelope file at " + f.envelope + "."),
+        (has(f.coronal) || has(f.sagittal)) ? h("div", { class: "silh" }, [["coronal", f.coronal], ["sagittal", f.sagittal]].filter(([, p]) => has(p)).map(([v, p]) =>
+          h("figure", null, h("img", { src: "/api/ui/file?path=" + encodeURIComponent(p) + "&raw=1", alt: "The " + name + " envelope, " + v + " silhouette" }), h("figcaption", { class: "small" }, pathRef(p))))) : null),
+        h("section", null, h("h2", { class: "sec" }, "Characterization"),
+          has(f.characterization) ? h("p", null, pathRef(f.characterization), h("span", { class: "muted" }, " (its data view)")) : h("p", { class: "muted" }, "None yet (" + f.characterization + ").")));
+    } else if (d.kind === "load_case") {
+      const ev = derived.evidence || [];
+      add(extra, h("section", null, h("h2", { class: "sec" }, "Evidence ", h("span", { class: "muted" }, "sourcing " + (derived.sourcing || "?"))),
+        ev.length ? h("table", { class: "grid" }, h("tr", null, h("th", null, "citation"), h("th", null, "admissible"), h("th", null, "why")),
+          ev.map((e) => h("tr", null,
+            h("td", null, e.kind === "decision" ? [idRef(e.record), " ", h("span", { class: "mono" }, e.clause || "")] : e.kind === "literature"
+              ? [pathRef(e.file), " ", h("a", { href: L.routeFormat({ name: "files", path: e.file, at: String(e.row) }) }, "row " + e.row)] : pathRef(e.path || "")),
+            h("td", null, e.admissible ? "yes" : "no"), h("td", { class: "muted" }, linkText(e.reason || "")))))
+          : h("p", { class: "muted" }, "No evidence entries.")));
+    } else if (d.kind === "work_item") {
+      const by = {};
+      for (const c of d.consumed || []) (by[c.source || "?"] = by[c.source || "?"] || []).push(c);
+      add(extra, h("section", null, h("h2", { class: "sec" }, "Output"), derived.output ? h("p", null, S.known.paths.has(derived.output) ? pathRef(derived.output) : h("span", { class: "mono" }, derived.output)) : h("p", { class: "muted" }, "None declared.")),
+        h("section", null, h("h2", { class: "sec" }, "Consumes ", h("span", { class: "muted" }, (d.consumed || []).length + " addresses in " + Object.keys(by).length + " sources")),
+          Object.keys(by).sort().map((src) => h("details", { class: "csrc", open: Object.keys(by).length <= 4 ? "" : null },
+            h("summary", null, src === "snapshot" ? h("span", { class: "mono" }, "snapshot") : S.known.paths.has(src) ? pathRef(src) : S.known.ids[src] ? idRef(src) : h("span", { class: "mono" }, src), h("span", { class: "muted" }, " " + by[src].length)),
+            h("table", { class: "grid" }, h("tr", null, h("th", null, "address"), h("th", null, "hash now")),
+              by[src].map((c) => h("tr", null, h("td", null, refEl({ t: "addr", s: c.address, address: c.address })), h("td", { class: "mono" }, c.resolves ? c.hash : "does not resolve"))))))),
+        h("section", { class: "wide" }, h("h2", { class: "sec" }, "Stamps ", h("span", { class: "muted" }, String((d.stamps || []).length))),
+          (d.stamps || []).length ? h("table", { class: "grid" }, h("tr", null, h("th", null, "stamp"), h("th", null, "time"), h("th", null, ""), h("th", null, "by"), h("th", null, "note")),
+            d.stamps.map((s) => h("tr", null, h("td", null, pathRef(s.file)), h("td", { class: "nowrap" }, s.time), h("td", null, [s.baseline ? "baseline" : "", s.pinned ? " pinned" : ""].join("").trim()),
+              h("td", null, s.by || ""), h("td", null, linkText(s.note || ""))))) : h("p", { class: "muted" }, "Never stamped.")));
+    }
+
+    /* the generated dossier and the authored record, side by side */
+    let src = d.dossier || "";
+    const bannerLine = /^<!--\s*([\s\S]*?)\s*-->\s*/.exec(src);
+    if (bannerLine) src = src.slice(bannerLine[0].length);
+    src = src.replace(/^# .*\n/, "").replace(/```mermaid\n[\s\S]*?```\n?/, "");
+    const md = d.dossier !== null ? mdEl(src, "thread/dossiers/", (s) => L.routeFormat({ name: "record", id: d.id, h: s })) : null;
+    if (md) {
+      for (const a of md.el.querySelectorAll("a[href]")) { // a dossier links to another dossier: send it to that record's page
+        const m = /^#\/files\/thread%2Fdossiers%2F([^?]+)\.md$/.exec(a.getAttribute("href"));
+        if (m) { a.setAttribute("href", L.routeFormat({ name: "record", id: decodeURIComponent(m[1]) })); a.setAttribute("data-peek", decodeURIComponent(m[1])); }
+      }
+      const nb = md.el.querySelector("#h-neighbourhood");
+      if (nb && graph) nb.after(smallGraph(graph, d.id));
+    }
+    const gen = h("section", { class: "recgen" }, h("h2", { class: "sec" }, "Generated ", h("span", { class: "mono muted" }, d.dossier_file)),
+      h("div", { class: "genbanner", role: "note" }, kindBadge("generated", { tool: "tools/thread" }), " ", bannerLine ? bannerLine[1] : "generated by tools/thread (fy thread build)"),
+      md ? md.el : h("p", { class: "muted" }, "No dossier: run python tools/fy thread build."),
+      derived && Object.keys(derived).length ? h("details", { class: "derivedjson" }, h("summary", null, "The derived document ", h("span", { class: "mono muted" }, d.derived_file)),
+        h("pre", { class: "code" }, JSON.stringify(derived, null, 2))) : null);
+    const auth = h("section", { class: "recauth" }, h("h2", { class: "sec" }, "Authored ", pathRef(d.file)), kindBadge("authored"), h("pre", { class: "code yaml" }, d.authored));
+    add(page, extra.children.length ? extra : null, h("div", { class: "recsplit" }, gen, auth));
+    if (r.h) scrollToHeading(page, r.h);
+  };
   VIEWS.why = partB; VIEWS.impact = partB; VIEWS.lineage = partB;
 
   /* ---------------------------------------------------------------- the thread graph (T9a, the brief's Amendment 2)
