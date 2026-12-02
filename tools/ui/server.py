@@ -162,6 +162,10 @@ class App:
         if raw:
             return Response(200, {"Content-Type": repo.RAW_TYPES[suffix], "Cache-Control": "no-store"}, data)
         doc.update(views.extras(e.path, doc, data, self.thread.get if self.thread.has_thread() else None))
+        if self.thread.has_thread():
+            wo = threadview.work_of_output(self.thread.get(), e.path)  # T11: a work item's output shows its work status
+            if wo:
+                doc["work_output"] = wo
         doc["mentions"] = self.index.mentions(e.path)
         return _json(200, doc)
 

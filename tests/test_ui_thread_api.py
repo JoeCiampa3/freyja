@@ -273,6 +273,7 @@ def test_status_of_a_thread_with_errors_lists_them_and_nothing_derived(tmp_path)
     assert got["summary"]["errors"] == len(b.errors) and got["rework"] == [] and got["budgets"] is None
     assert [x for x in got["problems"] if x["level"] == "error"] == [i.to_dict() for i in sorted(b.errors, key=lambda i: (i.level, i.code, i.ids, i.message))]
     assert got["behind"]["message"] == BEHIND
+    assert got["rework_count"]["errors"] == len(b.errors) and got["rework_count"]["work"] == 0 and got["rework_count"]["over"] == 0  # T11: nothing derived
 
 
 # ---- why

@@ -155,6 +155,47 @@ def stamps_of(b: build.Build, work: str) -> list:
     return out
 
 
+def work_of_output(b: build.Build, path: str) -> list:
+    """T11's addition (Amendment 1): the work items whose `output` is this path, each with its work status and baseline stamp and, per
+    consumed address, the hash that stamp recorded beside the hash now. Empty when the thread has errors (no work status is derived)."""
+    out = []
+    if b.errors:
+        return out
+    for w in sorted(b.work):
+        d = b.docs.get(w) or {}
+        if d.get("output") != path:
+            continue
+        wk = b.work[w]
+        base = next((s for s in stamps_of(b, w) if s["baseline"]), None)
+        stamped = {c["address"]: c["hash"] for c in (base or {}).get("consumes", [])}
+        rows = []
+        for a in d.get("consumes") or []:
+            cur, was = b.address_hash(a), stamped.get(a)
+            state = "does not resolve" if cur is None else "not in the stamp" if was is None else "unchanged" if cur == was else "moved since the stamp"
+            rows.append({"address": a, "stamped": was, "current": cur, "state": state})
+        out.append({"work": w, "status": wk["status"], "stamp": wk["stamp"], "pinned": wk["pinned"], "rows": rows,
+                    "moved": sum(r["state"] != "unchanged" for r in rows)})
+    return out
+
+
+def rework_of(b: build.Build) -> dict:
+    """T11's rework count: stale, drifted and unknown work items; unsourced-consumption warnings; budgets OVER; proposed records that an
+    active work item consumes; thread errors. The parts and their sum."""
+    work = sum(w["status"] in REWORK for w in getattr(b, "work", {}).values()) if not b.errors else 0  # with errors nothing is derived
+    unsourced = sum(i.code == "unsourced-consumption" for i in b.warnings)
+    budgets = (getattr(b, "budgets", None) or {}) if not b.errors else {}
+    over = sum(1 for s in (budgets.get("segments") or {}).values() if s.get("over")) + (1 if (budgets.get("body") or {}).get("over") else 0)
+    proposed = set()
+    for w, r in b.recs.items():
+        if r["kind"] == "work_item" and r["status"] == "active":
+            for a in (b.docs.get(w) or {}).get("consumes") or []:
+                t = b._record_of_address(a)
+                if t in b.recs and b.recs[t]["status"] == "proposed":
+                    proposed.add(t)
+    parts = {"work": work, "unsourced_consumption": unsourced, "over": over, "proposed_consumed": len(proposed), "errors": len(b.errors)}
+    return {**parts, "total": sum(parts.values()), "proposed_records": sorted(proposed)}
+
+
 def record_doc(cache: ThreadCache, id: str):
     """The record's page data, or None when no record has the id."""
     b = cache.get()
@@ -198,7 +239,7 @@ def status_doc(cache: ThreadCache) -> dict:
     return {"summary": {"records": len(b.recs), "work_items": len(b.work), "rework": len(rework), "errors": len(b.errors), "warnings": len(b.warnings)},
             "by_kind": by_kind, "rework": rework, "budgets": None if b.errors else b.budgets, "unsourced": unsourced,
             "proposed": [{"id": i, "kind": r["kind"]} for i, r in sorted(b.recs.items()) if r["status"] == "proposed"],
-            "problems": _issues(b), "behind": cache.behind()}
+            "problems": _issues(b), "rework_count": rework_of(b), "behind": cache.behind()}
 
 
 TAGS_PATH = "roadmap/tags.yaml"

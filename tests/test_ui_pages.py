@@ -108,7 +108,7 @@ def test_the_files_section(fx, tmp_path):
     out = app_page(tmp_path, app, targets, script, data={"gen": gen, "history_n": history_n}, start="#/files")
     assert out["fails"] == [], out["fails"][:8]
     assert out["checks"] >= 31
-    assert all("/api/ui/peek" in u or "/api/ui/open" in u for u in out["uncaptured"]), out["uncaptured"][:5]
+    assert all("/api/ui/peek" in u or "/api/ui/open" in u or u == "GET /api/thread/status" for u in out["uncaptured"]), out["uncaptured"][:5]  # T11: the top bar's rework count
 
 
 def test_the_search_page(fx, tmp_path):

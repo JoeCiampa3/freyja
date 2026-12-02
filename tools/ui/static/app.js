@@ -415,7 +415,84 @@
     add(page, extra.children.length ? extra : null, h("div", { class: "recsplit" }, gen, auth));
     if (r.h) scrollToHeading(page, r.h);
   };
-  VIEWS.why = partB; VIEWS.impact = partB; VIEWS.lineage = partB;
+  VIEWS.impact = partB; VIEWS.lineage = partB;
+
+  /* ---------------------------------------------------------------- the stale trace (T11)
+   * #/thread/<work>/why: what `fy thread why` gives, with each moved address's stamped and current values whole, both hashes, and the
+   * commits that touched its source file since the baseline stamp; the stamp history; the command that stamps it, which the page never runs. */
+  const stampCommand = (id, derived) => (derived && derived.output && derived.output.startsWith("cad/sidecars/") && derived.of
+    ? "python tools/fy cad stamp " + derived.of : "python tools/fy thread stamp " + id);
+  function valueEl(v, omitted) { return h("pre", { class: "code" }, omitted ? omitted : v === undefined ? "(no value)" : JSON.stringify(v, null, 2)); }
+  VIEWS.why = async (main, r, live) => {
+    const [why, rec] = await Promise.all([api("/api/thread/why/" + encodeURIComponent(r.id)), api("/api/thread/record/" + encodeURIComponent(r.id))]);
+    if (!live()) return;
+    const page = section("sec-why", pageHead(h("span", null, "Stale trace ", h("span", { class: "mono" }, r.id)), null));
+    add(main, page);
+    if (!why.ok) { add(page, banner((why.body && why.body.error) || "The trace did not load (" + why.status + ")."), why.body && why.body.errors ? h("ul", null, why.body.errors.map((e) => h("li", null, linkText(e.message)))) : null); return; }
+    const w = why.body.why, d = rec.ok ? rec.body : {}, derived = d.derived || {}, stamps = d.stamps || [];
+    const base = stamps.find((s) => s.baseline);
+    add(page, why.body.behind ? banner(why.body.behind.message, true) : null,
+      h("p", null, idRef(r.id), " ", statusPill(d.status), " work ", statusPill(w.status), " · ", h("a", { href: L.routeFormat({ name: "record", id: r.id }) }, "its record page"),
+        derived.output ? [" · output ", S.known.paths.has(derived.output) ? pathRef(derived.output) : h("span", { class: "mono" }, derived.output)] : null),
+      h("p", null, w.moved.length ? w.moved.length + " consumed address" + (w.moved.length === 1 ? " has" : "es have") + " moved since the baseline stamp." :
+        w.status === "unstamped" ? "Never stamped: there is no baseline to compare against." : "Nothing has moved since the baseline stamp."),
+      w.unsourced && w.unsourced.length ? banner("It consumes unsourced load cases: " + w.unsourced.join(", ")) : null);
+    const list = h("div", { class: "movedlist" });
+    add(page, list);
+    for (const m of w.moved) {
+      const box = h("section", { class: "moved" }, h("h2", { class: "sec" }, refEl({ t: "addr", s: m.address, address: m.address })),
+        h("div", { class: "vals" },
+          h("div", null, h("div", { class: "small muted" }, "stamped ", h("span", { class: "mono" }, m.stamped_hash || "")), valueEl(m.stamped)),
+          h("div", null, h("div", { class: "small muted" }, "now ", h("span", { class: "mono" }, m.current_hash || "does not resolve")), valueEl(m.current, m.current_hash ? undefined : "(does not resolve)"))));
+      const commits = h("div", { class: "small" }, "Commits since the baseline: loading");
+      add(box, commits);
+      add(list, box);
+      api("/api/ui/address?a=" + encodeURIComponent(m.address)).then(async (ad) => {
+        const file = ad.body && ad.body.file;
+        if (!file || !live()) { commits.textContent = "No source file for this address."; return; }
+        const hi = await api("/api/ui/history?path=" + encodeURIComponent(file));
+        if (!live()) return;
+        const since = base ? base.time : null; // the stamp id's time (CONVENTIONS section 6), compared as written
+        const cs = ((hi.body && hi.body.commits) || []).filter((c) => !since || c.date.slice(0, 16) >= since);
+        commits.replaceChildren(h("span", null, "Source ", pathRef(file), ": ", cs.length ? cs.length + " commit" + (cs.length === 1 ? "" : "s") + " since " + (since || "ever") + ":" : "no commit since " + (since || "ever") + " (the change is in the working tree)."),
+          cs.length ? h("ul", null, cs.map((c) => h("li", null, h("span", { class: "mono" }, c.hash), " ", h("span", { class: "muted" }, c.date.slice(0, 16).replace("T", " ")), " ", c.author, ": ", linkText(c.subject)))) : null);
+      });
+    }
+    add(page, h("section", null, h("h2", { class: "sec" }, "Stamp it"), h("p", { class: "small muted" }, "When the work has been redone or checked. This page never stamps."), cmd(stampCommand(r.id, derived))),
+      h("section", null, h("h2", { class: "sec" }, "Stamps ", h("span", { class: "muted" }, String(stamps.length))),
+        base ? h("p", null, "Baseline ", pathRef(base.file), " at " + base.time, base.pinned ? ", pinned" : "") : null,
+        stamps.length ? h("table", { class: "grid" }, h("tr", null, h("th", null, "stamp"), h("th", null, "time"), h("th", null, ""), h("th", null, "by"), h("th", null, "note")),
+          stamps.map((s) => h("tr", null, h("td", null, pathRef(s.file)), h("td", { class: "nowrap" }, s.time), h("td", null, [s.baseline ? "baseline" : "", s.pinned ? "pinned" : ""].filter(Boolean).join(", ")),
+            h("td", null, s.by || ""), h("td", null, linkText(s.note || ""))))) : h("p", { class: "muted" }, "None.")));
+  };
+
+  /** On a file that is a work item's output: its work status and, per consumed address, the baseline stamp's hash beside the hash now (T11). */
+  function workOutputPanel(list) {
+    return list.map((w) => {
+      const det = h("details", { class: "workout" });
+      if (w.moved) det.open = true;
+      add(det, h("summary", null, h("b", null, "Output of "), idRef(w.work), " work ", statusPill(w.status), " · ", w.stamp ? "baseline " + w.stamp + (w.pinned ? " (pinned)" : "") : "never stamped",
+        " · " + (w.rows.length - w.moved) + " of " + w.rows.length + " addresses as stamped · ", h("a", { href: L.routeFormat({ name: "why", id: w.work }) }, "its stale trace")),
+        h("table", { class: "grid" }, h("tr", null, h("th", null, "address"), h("th", null, "stamped"), h("th", null, "now"), h("th", null, "")),
+          w.rows.map((row) => h("tr", null, h("td", null, refEl({ t: "addr", s: row.address, address: row.address })), h("td", { class: "mono small" }, row.stamped || "–"),
+            h("td", { class: "mono small" }, row.current || "–"), h("td", { class: "small " + (row.state === "unchanged" ? "same" : "moved") }, row.state)))));
+      return det;
+    });
+  }
+
+  /* the rework count in the top bar (T11): stale, drifted and unknown work, unsourced consumption, budgets OVER, proposed records an active
+     work item consumes, thread errors */
+  async function loadRework() {
+    const res = await api("/api/thread/status");
+    const el = $("rework");
+    if (!res.ok || !res.body || !res.body.rework_count) { el.hidden = true; return; }
+    const c = res.body.rework_count;
+    el.hidden = false;
+    el.textContent = "rework " + c.total;
+    el.classList.toggle("some", c.total > 0);
+    el.title = c.work + " stale, drifted or unknown work items · " + c.unsourced_consumption + " unsourced consumptions · " + c.over + " budgets OVER · " +
+      c.proposed_consumed + " proposed records active work consumes · " + c.errors + " thread errors";
+  }
 
   /* ---------------------------------------------------------------- the thread graph (T9a, the brief's Amendment 2)
    * One page, two views of the same records: the orrery (the body tree as spiral arms) and Ariadne's thread (the pipeline as one spiral
@@ -1243,6 +1320,7 @@
 
   async function fileBody(body, side, r, d) {
     const p = r.path, ext = (p.split(".").pop() || "").toLowerCase();
+    if (d.work_output) add(body, ...workOutputPanel(d.work_output)); // T11: the primary view; the whole-file comparison below stays
     if (d.consumes_check) add(body, consumesPanel(d.consumes_check));
     if (d.binary) {
       if (ext === "png" || ext === "svg") add(body, h("img", { src: "/api/ui/file?path=" + encodeURIComponent(p) + "&raw=1", alt: p, style: "max-width:100%;border:1px solid var(--line);border-radius:4px;background:#fff" }));
@@ -1487,7 +1565,7 @@
       await loadIndex();
       if (!typing(document.activeElement)) render();
     });
-    es.addEventListener("thread-changed", () => { S.peeks.clear(); });
+    es.addEventListener("thread-changed", () => { S.peeks.clear(); loadRework(); });
   }
 
   const UI = { h, add, linkify, linkText, mdEl, refEl, copyButton, statusPill, kindBadge, setKnown: (k) => { S.known = k; } };
@@ -1504,6 +1582,7 @@
     window.addEventListener("hashchange", render);
     await loadIndex();
     await render();
+    loadRework();
     connect();
   }
   boot();
