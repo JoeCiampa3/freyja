@@ -251,9 +251,10 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-thread .gseg { display: flex; }
 .sec-thread .gbanners { position: absolute; top: 58px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; pointer-events: none; }
 .sec-thread .gbanner { pointer-events: auto; padding: 6px 12px; border-radius: 6px; }
-.sec-thread .glegend { position: absolute; right: 16px; bottom: 14px; max-width: 360px; display: grid; grid-template-columns: auto auto; gap: 2px 16px; }
+.sec-thread .glegend { position: absolute; right: 16px; bottom: 14px; max-width: 400px; display: grid; grid-template-columns: auto auto; gap: 2px 16px; }
 .sec-thread .glegend b, .sec-thread .glegend .gtypes, .sec-thread .glegend .gw, .sec-thread .gnote { grid-column: 1 / -1; }
 .sec-thread .gnote { margin: 4px 0 0; }
+.sec-thread .glegend[hidden], .sec-thread .gpanel[hidden], .sec-thread .gtip[hidden] { display: none; }
 .sec-thread .gtip { position: absolute; pointer-events: none; max-width: 320px; z-index: 5; }
 .sec-thread .gtip > * { display: block; }
 .sec-thread .gpanel { position: absolute; top: 64px; right: 16px; width: min(380px, 42%); max-height: calc(100% - 80px); overflow: auto; z-index: 4; }
@@ -268,9 +269,10 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-thread .glist .id { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
 .sec-thread .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sec-thread .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.sec-thread .l-blue { background: #62b6ff; } .sec-thread .l-amber { background: #ffb238; } .sec-thread .l-red { background: #ff5a4f; }
-.sec-thread .l-violet { background: #b59cff; } .sec-thread .dot.l-none { background: transparent; box-shadow: inset 0 0 0 1px #8b8a94; }
+.sec-thread .dot.l-blue { background: #62b6ff; color: #62b6ff; } .sec-thread .dot.l-amber { background: #ffb238; color: #ffb238; } .sec-thread .dot.l-red { background: #ff5a4f; color: #ff5a4f; }
+.sec-thread .dot.l-violet { background: #b59cff; color: #b59cff; } .sec-thread .dot.l-none { background: transparent; box-shadow: inset 0 0 0 1px #8b8a94; }
 </style>
+<link rel="stylesheet" href="/static/graph.css">
 </head>
 <body>
 <header id="topbar">
@@ -315,6 +317,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 </div></div>
 <script src="/vendor/marked.min.js"></script>
 <script src="/static/logic.js"></script>
+<script src="/static/graph-render.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

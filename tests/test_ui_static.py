@@ -14,12 +14,14 @@ STATIC = REPO / "tools" / "ui" / "static"
 INDEX = (STATIC / "index.html").read_text(encoding="utf-8")
 APP = (STATIC / "app.js").read_text(encoding="utf-8")
 LOGIC = (STATIC / "logic.js").read_text(encoding="utf-8")
+RENDER = (STATIC / "graph-render.js").read_text(encoding="utf-8")  # T9b: the thread graph's drawing
+GRAPH_CSS = (STATIC / "graph.css").read_text(encoding="utf-8")  # T9b: its look and the vendored fonts' faces
 
 
 def test_the_page_is_compatible_with_the_content_security_policy():
     assert not re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", INDEX)
     assert not re.search(r"\son[a-z]+\s*=", re.sub(r"<style.*?</style>", "", INDEX, flags=re.S))
-    for name, text in (("app.js", APP), ("logic.js", LOGIC)):
+    for name, text in (("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER)):
         assert "eval(" not in text and "new Function" not in text and "document.write" not in text, name
         assert "javascript:" not in text.replace('"javascript:"', ""), name
     assert "javascript:" not in INDEX
@@ -27,9 +29,10 @@ def test_the_page_is_compatible_with_the_content_security_policy():
 
 def test_nothing_loads_from_outside_the_server():
     scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
-    assert scripts == ["/vendor/marked.min.js", "/static/logic.js", "/static/app.js"]
-    assert not re.findall(r"<link[^>]+href=", INDEX) and not re.findall(r"@import|url\(", INDEX)
-    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC)):
+    assert scripts == ["/vendor/marked.min.js", "/static/logic.js", "/static/graph-render.js", "/static/app.js"]
+    assert re.findall(r"<link[^>]+href=\"([^\"]+)\"", INDEX) == ["/static/graph.css"] and not re.findall(r"@import|url\(", INDEX)
+    assert not re.findall(r"@import", GRAPH_CSS) and all(u.startswith("/static/fonts/") for u in re.findall(r"url\(([^)]*)\)", GRAPH_CSS))
+    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("graph.css", GRAPH_CSS)):
         urls = [u for u in re.findall(r"https?://[^\s\"')]+", text) if u != "http://www.w3.org/2000/svg"]
         assert urls == [], (name, urls)
         assert "cdn" not in text.lower(), name
@@ -62,6 +65,10 @@ def test_each_pages_css_lives_under_its_section_root():
     rules = [r.strip() for r in re.findall(r"([^{}]+)\{[^{}]*\}", re.sub(r"/\*.*?\*/", "", pages, flags=re.S))]
     for sel in (s.strip() for r in rules for s in r.split(",")):
         assert sel.startswith((".page", ".sec-")), sel
+    css = re.sub(r"@font-face\s*\{[^{}]*\}", "", re.sub(r"/\*.*?\*/", "", GRAPH_CSS, flags=re.S))  # graph.css: every rule under .sec-thread
+    css = re.sub(r"@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)\s*\}", r"", css)
+    for sel in (s.strip() for r in re.findall(r"([^{}]+)\{[^{}]*\}", css) for s in r.split(",")):
+        assert sel.startswith(".sec-thread"), sel
 
 
 def test_a_name_that_names_nothing_is_dotted():

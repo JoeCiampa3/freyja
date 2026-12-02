@@ -655,7 +655,7 @@
   }
 
   /* ---- the orrery: the body tree as spiral arms */
-  const ORR = { air: 1.3, gap: 8, joint: 6, part: 7, work: 9, star: 5, tier: 6, twist: 0.2, midTwist: 0.07, fan: [-Math.PI / 2 - 0.42, -3 * Math.PI / 2 + 0.3], beltStart: Math.PI * 160 / 180, beltStep: Math.PI / 18 };
+  const ORR = { air: 1.3, spine: 1.3, leg: 1.1, limb: 0.8, gap: 8, joint: 6, part: 7, work: 9, star: 5, tier: 6, twist: 0.2, midTwist: 0.07, fan: [-Math.PI / 2 - 0.42, -3 * Math.PI / 2 + 0.3], beltStart: Math.PI * 160 / 180, beltStep: Math.PI / 18 };
   /** A segment's medallion radius from its mass budget's target (kg), so the heavy trunk reads larger than the hand. */
   function segRadius(kg) { return kg > 0 ? Math.max(14, Math.min(28, 12 + 3.2 * Math.sqrt(kg))) : 18; }
   function meteorRadius(j) { return 4 + Math.min(8, (j || 0) / 140); }
@@ -746,31 +746,28 @@
     const [f0, f1] = ORR.fan, total = branches.reduce((a, [c]) => a + width(c), 0) || 1;
     let at = f0;
     const mid = (f0 + f1) / 2;
-    const sector = (s, a0, a1, dir, d0) => { // a0 > a1: the fan runs from the top round the left to the bottom
+    const fac = {}; // a hop's length factor: the midline long, a branch off the root (a leg) a little less, any other branch (an arm) shorter
+    const sector = (s, a0, a1, dir, d0, f) => { // a0 > a1: the fan runs from the top round the left to the bottom
       ang[s] = (a0 + a1) / 2 + dir * ORR.twist * (dep[s] - d0);
+      fac[s] = f;
       let a = a0;
       const ks = kids(s).slice().sort(cmp), w = ks.reduce((x, c) => x + width(c), 0) || 1;
-      for (const c of ks) { const span = (a1 - a0) * width(c) / w; sector(c, a, a + span, dir, d0); a += span; }
+      for (const c of ks) { const span = (a1 - a0) * width(c) / w; sector(c, a, a + span, dir, d0, f); a += span; }
     };
     for (const [c, d] of branches) {
       const span = (f1 - f0) * width(c) / total;
       const centre = at + span / 2;
-      sector(c, at, at + span, centre > mid ? -1 : 1, dep[c]); // curl towards the fan's middle
+      sector(c, at, at + span, centre > mid ? -1 : 1, dep[c], d === 0 ? ORR.leg : ORR.limb); // curl towards the fan's middle
       at += span;
     }
-    for (const s of midline) ang[s] = -Math.PI / 2 + ORR.midTwist * dep[s];
+    for (const s of midline) { ang[s] = -Math.PI / 2 + ORR.midTwist * dep[s]; fac[s] = ORR.spine; }
     const segIds = Object.keys(ang).sort(cmp);
-    const maxD = Math.max(0, ...segIds.map((s) => dep[s]));
     const jointOf = {}; // child segment -> joint
     for (const [c, [j]] of Object.entries(t.up)) jointOf[c] = j;
     const parentOf = (c) => (t.up[c] && m.nodes[t.up[c][1]] ? t.up[c][1] : null);
-    // ring radius per depth: room for both systems and a joint between, then for neighbours at the same depth
-    const rho = [0];
-    for (let d = 1; d <= maxD; d++) {
-      let need = 0;
-      for (const c of segIds) if (dep[c] === d && parentOf(c)) need = Math.max(need, sys[parentOf(c)] + sys[c] + 2 * ORR.joint + 3 * gap);
-      rho[d] = rho[d - 1] + need * ORR.air;
-    }
+    // each segment one hop from its parent, in its own direction: room for both systems and a joint between, times its factor
+    const byDepth = segIds.slice().sort((a, b) => dep[a] - dep[b] || cmp(a, b));
+    const hop = (p, c) => ((p ? sys[p] : sys[t.roots[0]] || 0) + sys[c] + 2 * ORR.joint + 3 * gap) * ORR.air * fac[c];
     const discsOf = (P) => Object.entries(P).map(([id, p]) => ({ id, ...p }));
     const clash = (P) => {
       const v = discsOf(P);
@@ -783,7 +780,11 @@
     let spread = 1, pos;
     for (let iter = 0; iter < 60; iter++) {
       pos = {};
-      for (const s of segIds) { const r = rho[dep[s]] * spread; pos[s] = { x: r * Math.cos(ang[s]), y: r * Math.sin(ang[s]), r: R[s] }; placedBy[s] = midline.has(s) ? "midline" : "branch"; }
+      for (const s of byDepth) {
+        const p = parentOf(s), base = p && pos[p] ? pos[p] : { x: 0, y: 0 }, L = s === t.roots[0] ? 0 : hop(p, s) * spread;
+        pos[s] = { x: base.x + L * Math.cos(ang[s]), y: base.y + L * Math.sin(ang[s]), r: R[s] };
+        placedBy[s] = midline.has(s) ? "midline" : "branch";
+      }
       for (const c of segIds) { // the joint into a segment sits in the gap between its parent's system and its own
         const p = parentOf(c), j = jointOf[c];
         if (!p || !j || pos[j]) continue;
@@ -792,8 +793,9 @@
         pos[j] = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, r: R[j] };
         placedBy[j] = "hinge";
       }
-      for (const s of segIds) for (const j of t.inner[s] || []) { // a joint inside a segment, just outside its system
-        const p = pos[s], L = Math.hypot(p.x, p.y), ux = L ? p.x / L : 0, uy = L ? p.y / L : -1, d = sys[s] + gap + R[j];
+      for (const s of segIds) for (const j of t.inner[s] || []) { // a joint inside a segment, just outside its system, onward from its parent
+        const p = pos[s], q = parentOf(s) ? pos[parentOf(s)] : { x: 0, y: 0 }, L = Math.hypot(p.x - q.x, p.y - q.y);
+        const ux = L ? (p.x - q.x) / L : 0, uy = L ? (p.y - q.y) / L : -1, d = sys[s] + gap + R[j];
         const k = (t.inner[s] || []).indexOf(j);
         const a = Math.atan2(uy, ux) + k * 0.5;
         pos[j] = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, r: R[j] };
@@ -821,7 +823,7 @@
     for (const id of meteors) {
       const tg = meteorTarget(m, id), p = pos[tg], L0 = Math.hypot(p.x, p.y);
       const base = L0 > 1e-6 ? Math.atan2(p.y, p.x) : Math.PI / 2;
-      const r = R[id], tl = 90 + (m.recs[id].energy_j || 0) / 6;
+      const r = R[id], tl = 50 + (m.recs[id].energy_j || 0) / 9;
       let best = null;
       for (let ring2 = 0; ring2 < 40 && !best; ring2++) {
         const d = sys[tg] + gap + r + ring2 * (2 * r + gap);
@@ -868,7 +870,7 @@
       const A = (ux * ux) / (ba * ba) + (uy * uy) / (bb * bb), B = 2 * ((p.x - bcx) * ux / (ba * ba) + (p.y - bcy) * uy / (bb * bb));
       const Cc = ((p.x - bcx) ** 2) / (ba * ba) + ((p.y - bcy) ** 2) / (bb * bb) - 1.1 * 1.1;
       const t = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * Cc))) / (2 * A);
-      const tl = Math.max(60, t);
+      const tl = Math.min(Math.max(40, t), 50 + (m.recs[id].energy_j || 0) / 9); // a short tail: 110 units at 540 J, never past the belt
       trails[id] = { x: p.x + ux * tl, y: p.y + uy * tl };
     }
     const links = {}, paths = {};
@@ -891,7 +893,7 @@
   /**
    * Thread positions: {pos: {id: {x, y, r}}, stations: [{x, y, r, t, collapsed, count, beads: [ids]}], station: {id: index}, unplaced: [ids]}.
    * Each record is a bead in a rosette round its station; a station with more than 12 records shows them collapsed into one bead with a
-   * count, and fans them out in arcs when `open` names it. Records the table does not place gather, collapsed, at the spiral's centre.
+   * count, and fans them out in rings round it when `open` names it. Records the table does not place gather, collapsed, at the spiral's centre.
    */
   function threadLayout(m, open) {
     const ids = Object.keys(m.nodes).sort(cmp), st = {}, by = STATIONS.map(() => []), unplaced = [];
@@ -911,14 +913,13 @@
         const rr = 0.06 * THR.U;
         list.forEach((id) => { pos[id] = { x: c.x + Math.cos(out) * rr, y: c.y + Math.sin(out) * rr, r: (THR.bead[m.nodes[id].kind] || 5) * 0.6, stacked: true }; });
         S.stack = { x: c.x + Math.cos(out) * rr, y: c.y + Math.sin(out) * rr };
-      } else { // fanned: arcs outward from the station, as many rows as it takes
+      } else { // fanned: concentric rings round the station, as many as it takes, the first starting outward
         let k = 0, row = 0;
         while (k < n) {
-          const rr = (0.075 + 0.05 * row) * THR.U, span = Math.PI * 0.9, cap = Math.max(1, Math.floor(rr * span / 20));
-          const take = Math.min(cap, n - k);
+          const rr = (0.075 + 0.045 * row) * THR.U, cap = Math.max(1, Math.floor(2 * Math.PI * rr / 19)), take = Math.min(cap, n - k);
           for (let q = 0; q < take; q++) {
-            const a = out - span / 2 + span * (take === 1 ? 0.5 : q / (take - 1)), id = list[k + q];
-            pos[id] = { x: c.x + Math.cos(a) * rr, y: c.y + Math.sin(a) * rr, r: Math.min(8, THR.bead[m.nodes[id].kind] || 5) };
+            const a = out + 2 * Math.PI * q / take + (row % 2) * Math.PI / take, id = list[k + q];
+            pos[id] = { x: c.x + Math.cos(a) * rr, y: c.y + Math.sin(a) * rr, r: Math.min(7.5, THR.bead[m.nodes[id].kind] || 5) };
           }
           k += take; row++;
         }

@@ -630,10 +630,11 @@
       const want = L.routeFormat({ name: "thread", view: G.view, focus: G.focus || undefined, edge: G.edge || undefined, whatif: G.whatif ? "1" : undefined });
       if (location.hash !== want) history.replaceState(null, "", want);
     }
-    function setView(v) {
+    function setView(v, instant) { // instant: no morph (a test that is not about the morph)
       if (v === G.view && !G.morph) return;
       const now = performance.now();
-      G.morph = { t0: now, from: sNow(now), to: v === "thread" ? 1 : 0, camFrom: camNow(now) };
+      G.morph = instant ? null : { t0: now, from: sNow(now), to: v === "thread" ? 1 : 0, camFrom: camNow(now) };
+      if (instant) G.s = v === "thread" ? 1 : 0;
       G.view = v; G.userCam = null; G.labelCache = {};
       syncUrl(); syncBar(); kick();
     }
@@ -670,7 +671,7 @@
         const of = ids.filter((id) => m.nodes[id].kind === kind);
         if (!of.length || list.querySelector('[data-kind="' + kind + '"]')) continue;
         add(list, h("h3", { "data-kind": kind }, (KIND_PLURAL[kind] || kind) + " ", h("span", { class: "muted" }, String(of.length))),
-          h("ul", null, of.map((id) => h("li", null, h("a", { href: L.routeFormat({ name: "record", id }), "data-id": id, class: "l-" + (lit[id].light || "none") },
+          h("ul", null, of.map((id) => h("li", null, h("a", { href: L.routeFormat({ name: "record", id }), "data-id": id },
             h("i", { class: "dot l-" + (lit[id].light || "none"), "aria-hidden": "true" }), h("span", { class: "nm" }, human(id)), h("span", { class: "mono id" }, id),
             h("span", { class: "sr" }, ", light " + L.LIGHT_WORD[lit[id].light] + (lit[id].glyph ? ", work " + m.work[id] : "")))))));
       }
@@ -701,6 +702,7 @@
     async function renderPanel() {
       panel.replaceChildren();
       panel.hidden = !(G.focus || G.edge);
+      legend.hidden = !panel.hidden; // the panel takes the legend's corner while it is open
       G.labelCache = {};
       if (G.edge === "types") return typesPanel();
       if (G.edge) return edgePanel(G.edge);

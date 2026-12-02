@@ -6,6 +6,7 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
 
     GET  /                  the app's page (tools/ui/static/index.html) with this launch's token in a <meta> tag
     GET  /static/<file>     a whitelisted file directly inside tools/ui/static/
+    GET  /static/fonts/<f>  a vendored font (woff2) or its licence directly inside tools/ui/static/fonts/ (T9b; static/VENDORED.md)
     GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/ (their one home each)
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
@@ -46,6 +47,7 @@ TOKEN_PLACEHOLDER = b"__FREYJA_TOKEN__"
 TOKEN_HEADER = rmserver.TOKEN_HEADER
 MIME = rmserver.MIME
 STATIC_NAME = rmserver.STATIC_NAME
+FONT_MIME = {".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"}  # static/fonts/: the vendored fonts and their licences (VENDORED.md)
 Response = rmserver.Response
 _json = rmserver._json
 _error = rmserver._error
@@ -244,6 +246,8 @@ class App:
             return _error(405, "method not allowed")
         if path in ("/", "/index.html"):
             return self._file(self.static_dir / "index.html", ".html", token=True)
+        if path.startswith("/static/fonts/"):
+            return self._font(path[len("/static/fonts/"):])
         if path.startswith("/static/"):
             return self._static(path[len("/static/"):])
         if path.startswith("/vendor/"):
@@ -278,6 +282,17 @@ class App:
         if not p.is_file() or p.parent.resolve() != self.static_dir.resolve():
             return _error(404, "not found")
         return self._file(p, suffix)
+
+    def _font(self, raw) -> Response:
+        name = unquote(raw)
+        suffix = os.path.splitext(name)[1].lower()
+        d = self.static_dir / "fonts"
+        if not STATIC_NAME.match(name) or suffix not in FONT_MIME:
+            return _error(404, "not found")
+        p = d / name
+        if not p.is_file() or p.parent.resolve() != d.resolve():
+            return _error(404, "not found")
+        return Response(200, {"Content-Type": FONT_MIME[suffix], "Cache-Control": "no-store"}, p.read_bytes())
 
     def _file(self, p, suffix, token=False) -> Response:
         body = Path(p).read_bytes()
