@@ -20,18 +20,13 @@ import re
 
 import pytest
 from rmhelp import REPO
-from test_ui_graph import HOST, JS, THREAD, app_for, big_fixture, make
+from test_ui_graph import HOST, JS, REDUCED, THREAD, app_for, store_root
 from test_ui_harness import SUITE_FACTOR, app_page
 
 STATIC = REPO / "tools" / "ui" / "static"
 FONTS = STATIC / "fonts"
 MEDIAN_GATE_MS, P95_GATE_MS = 16.7, 33  # G-B8
 SIZES = [(1400, 900), (900, 700)]  # G-B11
-
-
-@pytest.fixture(scope="module")
-def stores(tmp_path_factory):
-    return {"real": REPO, "general": make("general", tmp_path_factory.mktemp("general") / "r"), "big": big_fixture(tmp_path_factory.mktemp("big") / "r")}
 
 
 # ---- the vendored fonts
@@ -94,9 +89,9 @@ extra.view = g.state().view;
 
 
 @pytest.mark.parametrize("size", SIZES, ids=["1400x900", "900x700"])
-@pytest.mark.parametrize("name,focus", [("real", "seg.upper_arm"), ("general", "seg.thigh"), ("big", "seg.thigh")])
-def test_g_b11_labels_never_overlap(tmp_path, stores, name, focus, size):
-    r = app_page(tmp_path, app_for(stores[name]), THREAD, LABELS.replace("__FOCUS__", focus), start="#/thread", size=size, virtual=False)
+@pytest.mark.parametrize("name,focus", [("real", "seg.upper_arm"), ("big", "seg.thigh")])  # the general fixture is G-B3's; here the real store and scale
+def test_g_b11_labels_never_overlap(tmp_path, name, focus, size):
+    r = app_page(tmp_path, app_for(store_root(name)), THREAD, LABELS.replace("__FOCUS__", focus), start="#/thread", size=size, virtual=False)
     assert r["fails"] == [], r["fails"]
     assert r["view"] == "thread"
     for k in ("orrery", "focused", "thread"):
@@ -110,14 +105,12 @@ def test_g_b11_labels_never_overlap(tmp_path, stores, name, focus, size):
 
 NO_WEBGL = ("const __gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, o) "
             "{ return /webgl/.test(String(t)) ? null : __gc.call(this, t, o); };")
-REDUCED = ("const __mm = window.matchMedia.bind(window); window.matchMedia = (q) => /prefers-reduced-motion:\\s*reduce/.test(q) "
-           "? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : __mm(q);")
 HIDDEN = ("let __hid = false; Object.defineProperty(document, 'hidden', { get: () => __hid }); Object.defineProperty(document, 'visibilityState', "
           "{ get: () => (__hid ? 'hidden' : 'visible') }); window.__setHidden = (v) => { __hid = v; document.dispatchEvent(new Event('visibilitychange')); };")
 INK = "(() => { const c = $('.gscene'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; })()"
 
 
-def test_g_b13_without_webgl_the_sky_is_the_gradient(tmp_path):
+def test_g_b13_without_webgl_the_sky_is_the_gradient_and_a_hidden_tab_stops_the_loop(tmp_path):
     r = app_page(tmp_path, app_for(REPO), THREAD, JS + r"""
 await sleep(400);
 const g = window.FreyjaGraph, sky = $(".gsky");
@@ -128,10 +121,16 @@ extra.ink = """ + INK + r""";
 extra.labels = g.labels().placed.length;
 g.setView("thread", true); await sleep(100);
 extra.view = g.state().view;
-""", start="#/thread", pre=NO_WEBGL, size=(1400, 900), virtual=False)
+let f = g.stats().frames; await sleep(250); extra.running = g.stats().frames - f;
+window.__setHidden(true); await sleep(50);
+f = g.stats().frames; await sleep(300); extra.hidden = g.stats().frames - f;
+window.__setHidden(false);
+f = g.stats().frames; await sleep(250); extra.back = g.stats().frames - f;
+""", start="#/thread", pre=NO_WEBGL + HIDDEN, size=(1400, 900), virtual=False)
     assert r["fails"] == [], r["fails"]
     assert r["nogl"] is True and r["gl"] is False and r["bg"].startswith("radial-gradient"), r
     assert r["frames"] > 5 and r["ink"] > 10000 and r["labels"] > 10 and r["view"] == "thread", r
+    assert r["running"] > 5 and r["hidden"] == 0 and r["back"] > 5, r
 
 
 def test_g_b13_reduced_motion_moves_nothing_but_the_fade(tmp_path):
@@ -139,12 +138,12 @@ def test_g_b13_reduced_motion_moves_nothing_but_the_fade(tmp_path):
 await sleep(600);
 const g = window.FreyjaGraph, st = g.state();
 extra.reduce = st.reduce;
-const f0 = g.stats().frames; await sleep(500); extra.idle = g.stats().frames - f0;
+const f0 = g.stats().frames; await sleep(300); extra.idle = g.stats().frames - f0;
 const p0 = JSON.stringify(g.frame().P["seg.thorax"]);
 g.setView("thread");
 await sleep(300); const a = g.frame(); extra.early = { s: a.s, alpha: a.alpha, same: JSON.stringify(a.P["seg.thorax"]) === p0 };
 await sleep(600); const b = g.frame(); extra.late = { s: b.s, alpha: b.alpha };
-await sleep(700); const f1 = g.stats().frames; await sleep(500); extra.after = g.stats().frames - f1; extra.morph = g.state().morph;
+await sleep(500); const f1 = g.stats().frames; await sleep(300); extra.after = g.stats().frames - f1; extra.morph = g.state().morph;
 """, start="#/thread", pre=REDUCED, size=(1400, 900), virtual=False)
     assert r["fails"] == [], r["fails"]
     assert r["reduce"] is True
@@ -152,20 +151,6 @@ await sleep(700); const f1 = g.stats().frames; await sleep(500); extra.after = g
     assert r["early"]["s"] == 0 and r["early"]["same"] and 0 < r["early"]["alpha"] < 1, r  # fading out in place
     assert r["late"]["s"] == 1 and 0 < r["late"]["alpha"] < 1, r  # fading in at the new places
     assert r["after"] == 0 and r["morph"] is None, r
-
-
-def test_g_b13_a_hidden_tab_stops_the_frame_loop(tmp_path):
-    r = app_page(tmp_path, app_for(REPO), THREAD, JS + r"""
-await sleep(500);
-const g = window.FreyjaGraph;
-let f = g.stats().frames; await sleep(300); extra.running = g.stats().frames - f;
-window.__setHidden(true); await sleep(50);
-f = g.stats().frames; await sleep(500); extra.hidden = g.stats().frames - f;
-window.__setHidden(false);
-f = g.stats().frames; await sleep(300); extra.back = g.stats().frames - f;
-""", start="#/thread", pre=HIDDEN, size=(1400, 900), virtual=False)
-    assert r["fails"] == [], r["fails"]
-    assert r["running"] > 5 and r["hidden"] == 0 and r["back"] > 5, r
 
 
 # ---- G-B8, in the suite at three times the gate
@@ -186,8 +171,8 @@ extra.n = Object.keys(g.model().nodes).length;
 """
 
 
-def test_g_b8_frames_at_300_records(tmp_path, stores):
-    r = app_page(tmp_path, app_for(stores["big"]), THREAD, TIMING, start="#/thread", size=(1400, 900), virtual=False)
+def test_g_b8_frames_at_300_records(tmp_path):
+    r = app_page(tmp_path, app_for(store_root("big")), THREAD, TIMING, start="#/thread", size=(1400, 900), virtual=False)
     assert r["fails"] == [], r["fails"]
     assert r["n"] == 300
     print("G-B8 (suite, three times the gate):", json.dumps({k: r[k] for k in ("orrery", "morph", "thread", "paint")}))

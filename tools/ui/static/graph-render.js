@@ -148,11 +148,13 @@ gl_FragColor=vec4(c,1.);}`;
     const SK = makeSky(sky, opts.webgl !== false);
     let W = 0, H = 0, dpr = 1;
     const out = { gl: SK.gl, labels: { placed: [], hidden: [] }, discs: [] };
+    const SKY_EVERY_S = 1 / 15; // a WebGL canvas keeps showing its last frame until it is drawn again
+    let skyAt = -1;
 
     function resize(w, h) {
       W = w; H = h; dpr = Math.min(2, window.devicePixelRatio || 1);
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      SK.resize(w, h);
+      SK.resize(w, h); skyAt = -1; // resizing clears it
     }
     function glow(x, y, r, col, a) { if (a <= 0.004 || r <= 0) return; ctx.globalAlpha = Math.min(1, a); ctx.drawImage(glowSprite(col), x - r, y - r, r * 2, r * 2); }
     function blit(c, x, y, a) { if (a <= 0.004) return; ctx.globalAlpha = Math.min(1, a); ctx.drawImage(c, x - c.half, y - c.half, c.width / dpr, c.height / dpr); }
@@ -210,7 +212,7 @@ gl_FragColor=vec4(c,1.);}`;
     /** Draw one frame. F: the frame app.js builds (see buildFrame there). Returns the labels drawn and hidden. */
     function draw(F) {
       const T = F.t, anim = F.reduce ? 0 : T, s = F.s, o = 1 - s, k = F.k;
-      SK.draw(F.reduce ? 20 : T); // with reduced motion a frame is drawn only when something changed, at a fixed sky time
+      if (F.reduce || !(T - skyAt < SKY_EVERY_S && T >= skyAt)) { SK.draw(F.reduce ? 20 : T); skyAt = T; } // the sky drifts slowly: 15 redraws a second are enough
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.globalAlpha = 1;

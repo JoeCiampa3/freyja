@@ -17,15 +17,18 @@ Gates:
 Run from the repo root:
     python -m pytest tests/test_ui_graph.py
 """
+import atexit
 import json
 import re
+import shutil
+import tempfile
 from collections import Counter, defaultdict
 from urllib.parse import quote
 from pathlib import Path
 
 import pytest
 from rmhelp import REPO
-from test_ui_harness import app_page, run_page
+from test_ui_harness import app_page as _app_page, run_page
 
 from thread import addr, build
 from thread import fixture as tfixture
@@ -86,18 +89,36 @@ def make(kind, root):
     return root
 
 
-@pytest.fixture(scope="module")
-def roots(tmp_path_factory):
-    out = {"real": REPO}
-    for k in ("general", "reallocation", "sources"):
-        out[k] = make(k, tmp_path_factory.mktemp(k) / "r")
-    out["big"] = big_fixture(tmp_path_factory.mktemp("big") / "r")
-    return out
+REDUCED = (r"const __mm = window.matchMedia.bind(window); window.matchMedia = (q) => /prefers-reduced-motion:\s*reduce/.test(q) "
+           "? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : __mm(q);")
 
 
-@pytest.fixture(scope="module")
-def builds(roots):
-    return {k: build.build_root(r) for k, r in roots.items()}
+def app_page(*args, pre="", **kw):
+    """This file's pages ask for reduced motion: they test layout, light and interaction, and a page that draws only when something changes
+    keeps the suite's browsers free. The animation is tests/test_ui_render.py's."""
+    return _app_page(*args, pre=REDUCED + pre, **kw)
+
+
+_ROOTS, _BUILDS = {}, {}
+
+
+def store_root(name) -> Path:
+    """A store by name, built on first use and kept for the process (this file's and tests/test_ui_render.py's tests share it), so a
+    pytest-xdist worker builds only the stores its own tests need."""
+    if name not in _ROOTS:
+        if name == "real":
+            _ROOTS[name] = REPO
+        else:
+            d = Path(tempfile.mkdtemp(prefix="fy-ui-store-"))
+            atexit.register(shutil.rmtree, d, True)
+            _ROOTS[name] = big_fixture(d / "r") if name == "big" else make(name, d / "r")
+    return _ROOTS[name]
+
+
+def store_build(name):
+    if name not in _BUILDS:
+        _BUILDS[name] = build.build_root(store_root(name))
+    return _BUILDS[name]
 
 
 def app_for(root):
@@ -224,7 +245,7 @@ def model_tree(b):
 
 # ---- the scene document
 
-def test_the_scene_carries_what_the_layouts_need(roots):
+def test_the_scene_carries_what_the_layouts_need():
     d = docs(REPO)["scene"]
     recs = d["records"]
     b = build.build_root(REPO)
@@ -236,7 +257,7 @@ def test_the_scene_carries_what_the_layouts_need(roots):
     assert recs["lc.fall-hand-arm"]["energy_j"] == 430 and "energy_j" not in recs["lc.walk-1p4"]
     assert recs["seg.upper_arm"]["sides"] == ["left", "right"] and "sides" not in recs["seg.pelvis"]
     assert d["sheet"] is True and d["regions"]["arm"] == "#5b7081" and d["behind"] is None
-    gen = docs(roots["general"])["scene"]
+    gen = docs(store_root("general"))["scene"]
     assert gen["sheet"] is False and gen["regions"] == {}  # a fixture has no params/snapshot.meta.json and no roadmap
     hn = [r for i, r in gen["records"].items() if i.startswith("hn.")]
     assert hn and all(len(r["path"]) >= 2 for r in hn)  # in the record's order, which graph.json's sorted edges lose
@@ -357,8 +378,8 @@ check("fit is pure", eq(L.orreryFit(mA, 1400, 798).camera, L.orreryFit(mB, 1400,
 
 
 @pytest.mark.parametrize("name", ["real", "general", "reallocation", "sources", "big"])
-def test_g_b1_g_b3_g_b10_on_the_page(tmp_path, roots, builds, name):
-    root, b = roots[name], builds[name]
+def test_g_b1_g_b3_g_b10_on_the_page(tmp_path, name):
+    root, b = store_root(name), store_build(name)
     r = app_page(tmp_path, app_for(root), THREAD, PAGE, start="#/thread", size=WINDOW)
     assert r["fails"] == [], r["fails"]
     graph = json.loads((root / "thread" / "graph.json").read_bytes())
@@ -538,7 +559,7 @@ extra.after = { banner: !!$(".gbanner.whatif"), cad: g.lights()["work.upper-arm-
     assert r["after"] == {"banner": False, "cad": "blue", "hash": "#/thread?view=thread"}
 
 
-def test_the_edge_panel_carries_the_instance(tmp_path, roots):
+def test_the_edge_panel_carries_the_instance(tmp_path):
     targets = THREAD + ["/api/thread/record/work.upper-arm-characterization"] + ["/api/ui/address?a=" + quote(a, safe="")
                                                                                for a in json.loads((REPO / "thread/derived/work.upper-arm-characterization.json").read_bytes())["consumes"]
                                                                                if a.startswith(("seg.forearm", "thread/derived/seg.forearm.json"))]
