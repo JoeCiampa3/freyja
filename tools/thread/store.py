@@ -116,6 +116,14 @@ def _vec(text: str, what: str) -> list:
     return v
 
 
+def _floats(text: str, n: int):
+    try:
+        v = tuple(float(x) for x in text.split())
+    except ValueError:
+        return None
+    return v if len(v) == n else None
+
+
 @dataclass
 class Model:
     bodies: dict  # body name -> parent body name (None under the world)
@@ -125,19 +133,27 @@ class Model:
     anchors: dict = field(default_factory=dict)  # hinge name -> its pos attribute in its body's frame, m (0 0 0 when absent)
     rotated: set = field(default_factory=set)  # bodies that carry an orientation attribute (their frame is not their parent's at q = 0)
     defaults: bool = False  # the model has a <default> element, which could set a joint's axis or a body's orientation unseen here
+    # Thread viewer brief 1, T17 (additive; read by tools/ui for the body poses and by nothing in the build):
+    pos: dict = field(default_factory=dict)  # body name -> its pos attribute in its parent's frame, m, as written (0 0 0 when absent)
+    quat: dict = field(default_factory=dict)  # body name -> its quat attribute (w x y z) as written (1 0 0 0 when absent or another form)
+    orientation_forms: dict = field(default_factory=dict)  # body name -> the orientation attribute it carries; any but quat is not converted
 
     @classmethod
     def parse(cls, data: bytes) -> "Model":
         root = ET.fromstring(data)
         bodies, hinges, axes, anchors, rotated = {}, {}, {}, {}, set()
+        pos, quat, forms = {}, {}, {}
 
         def walk(el, parent):
             for c in el:
                 if c.tag == "body":
                     name = c.get("name")
                     bodies[name] = parent
+                    pos[name] = _floats(c.get("pos", "0 0 0"), 3)  # None when malformed: these fields never change what the build accepts
+                    quat[name] = _floats(c.get("quat", "1 0 0 0"), 4)
                     if any(c.get(a) is not None for a in ORIENTATION_ATTRS):
                         rotated.add(name)
+                        forms[name] = next(a for a in ORIENTATION_ATTRS if c.get(a) is not None)
                     for j in c.findall("joint"):
                         if j.get("name") and j.get("type", "hinge") == "hinge":
                             hinges[j.get("name")] = name
@@ -148,7 +164,7 @@ class Model:
         world = root.find("worldbody")
         if world is not None:
             walk(world, None)
-        return cls(bodies, hinges, hashlib.sha256(data).hexdigest()[:12], axes, anchors, rotated, root.find(".//default") is not None)
+        return cls(bodies, hinges, hashlib.sha256(data).hexdigest()[:12], axes, anchors, rotated, root.find(".//default") is not None, pos, quat, forms)
 
 
 @dataclass

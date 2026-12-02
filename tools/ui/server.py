@@ -34,7 +34,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import home, library, peek, repo, search, threadview, views
+from . import body, home, library, peek, repo, search, threadview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -101,6 +101,7 @@ class App:
             "/api/library/checks": ("GET", lambda q, h: _json(200, library.checks_doc(self))),
             "/api/library/catalog": ("GET", lambda q, h: _json(200, library.catalog_doc(self))),
             "/api/library/requirements": ("GET", lambda q, h: _json(200, library.requirements_doc(self))),
+            "/api/body": ("GET", lambda q, h: _json(200, body.body_doc(self))),
         })
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
