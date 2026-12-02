@@ -1,4 +1,6 @@
-STATE: (written after `fy state` at this checkpoint)
+STATE: base 8ac521794a75 | brief architecture sha256:ae208363d5d8, ariadne sha256:4513767c67df | snapshot sha256:492fe816e6d8 | tests 3028/3032 | dirty no
+
+(`fy state` ran on the committed tree at 8ac5217, clean, and reported the full suite run just before it on the same tree key: 3002 passed, 0 failed, 4 skipped, 26 `inputs` tests not run again (inputs unchanged), 838.9 s. All 12 model and thread checks pass. This memo's final text and `docs/STATE.md` are committed together after it.)
 
 # Memo 78: the thread viewer, Part B (Checkpoint B): the graph's two views, record pages, the stale trace, impact and lineage
 
