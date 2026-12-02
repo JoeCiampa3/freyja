@@ -177,7 +177,8 @@
         h("div", { class: "pk-title" }, d.title),
         info ? statusPill(d.status) : null,
         d.facts && d.facts.length ? h("dl", { class: "kv" }, d.facts.map(([k, v]) => [h("dt", null, k), h("dd", null, linkText(String(v)))])) : null,
-        h("div", { class: "pk-foot" }, d.found ? "Click to open" : "Nothing in the repo has this name"));
+        h("div", { class: "pk-foot" }, d.found ? "Click to open" : "Nothing in the repo has this name",
+          /#\//.test(key) ? [" · ", h("a", { href: L.routeFormat({ name: "impact", a: key }) }, "what depends on this?")] : null));
       if (el.getAttribute("data-lazy") === "1" && d.href) el.setAttribute("href", d.href);
       card.hidden = false;
       const r = el.getBoundingClientRect(), w = card.offsetWidth, hh = card.offsetHeight;
@@ -293,7 +294,7 @@
       add(page, kv, banner("Does not resolve: " + (d.reason || res.status)));
     }
     add(page, h("h2", { class: "sec", style: "margin-top:18px" }, "What depends on this"),
-      h("p", { class: "muted" }, "The impact page arrives with Part B. Until then, the command:"), cmd("python tools/fy thread impact " + r.address));
+      h("p", null, h("a", { href: L.routeFormat({ name: "impact", a: r.address }) }, "Its impact and a what-if"), h("span", { class: "muted" }, ", or the command: ")), cmd("python tools/fy thread impact " + r.address));
   };
 
   function later(title, part, what, links) {
@@ -415,7 +416,64 @@
     add(page, extra.children.length ? extra : null, h("div", { class: "recsplit" }, gen, auth));
     if (r.h) scrollToHeading(page, r.h);
   };
-  VIEWS.impact = partB; VIEWS.lineage = partB;
+  VIEWS.lineage = partB;
+
+  /* ---------------------------------------------------------------- impact and what-if (T12)
+   * #/impact?a=<address>&edit=<address=YAML value>...: what depends on an address, and what an edit would change, from POST
+   * /api/thread/impact (the library's impact and whatif, in process, nothing written). "Show on graph" hands the what-if to the graph page. */
+  VIEWS.impact = async (main, r, live) => {
+    const page = section("sec-impact", pageHead("Impact and what-if", "What depends on an address, and what an edit would change. Nothing is written: the edits are applied to a copy in memory."));
+    add(main, page);
+    const addrIn = h("input", { type: "text", class: "mono", value: r.a || "", placeholder: "an address, such as snapshot#/upper_arm_right_length", "aria-label": "Address", size: 70 });
+    const editsIn = h("textarea", { class: "mono", rows: 4, cols: 80, placeholder: "one edit per line: address=YAML value", "aria-label": "Edits" });
+    editsIn.value = (r.edits || []).join("\n");
+    const run = () => {
+      const edits = editsIn.value.split("\n").map((x) => x.trim()).filter(Boolean);
+      location.hash = L.routeFormat({ name: "impact", a: addrIn.value.trim() || undefined, edits });
+    };
+    add(page, h("form", { class: "impactform", onsubmit: (ev) => { ev.preventDefault(); run(); } },
+      h("label", null, h("span", { class: "sec" }, "Address"), addrIn), h("label", null, h("span", { class: "sec" }, "Edits"), editsIn),
+      h("div", null, h("button", { type: "submit" }, "Run"), h("span", { class: "muted small" }, "  The edit lines are parsed by the thread library's own parser."))));
+    if (!r.a && !(r.edits || []).length) return;
+    const out = h("div", { class: "impactout" }, h("p", { class: "muted" }, "Working…"));
+    add(page, out);
+    const res = await api("/api/thread/impact", { method: "POST", headers: { "Content-Type": "application/json", "X-Roadmap-Token": TOKEN },
+      body: JSON.stringify({ address: r.a || undefined, edits: r.edits && r.edits.length ? r.edits : undefined }) });
+    if (!live()) return;
+    out.replaceChildren();
+    if (!res.ok) { add(out, banner((res.status === 429 ? "Busy: " : res.status === 504 ? "Too slow: " : "") + ((res.body && res.body.error) || res.status))); return; }
+    const d = res.body;
+    add(out, h("p", { class: "nothing" }, h("b", null, "Nothing is written."), " These are the consequences in memory; the repo is as it was."));
+    if (d.impact) {
+      const i = d.impact;
+      add(out, h("section", null, h("h2", { class: "sec" }, "What depends on ", refEl({ t: "addr", s: i.address, address: i.address })),
+        i.errors.length ? banner("The thread has " + i.errors.length + " error(s); work statuses are not derived.") : null,
+        h("h3", null, "Work items ", h("span", { class: "muted" }, String(i.work.length))),
+        i.work.length ? h("ul", null, i.work.map((w) => h("li", null, idRef(w), " ", h("a", { href: L.routeFormat({ name: "why", id: w }) }, "stale trace")))) : h("p", { class: "muted" }, "None consumes it."),
+        h("h3", null, "Generated outputs built from its source ", h("span", { class: "muted" }, String(i.outputs.length))),
+        i.outputs.length ? h("ul", { class: "cols" }, i.outputs.map((p) => h("li", null, S.known.paths.has(p) ? pathRef(p) : h("span", { class: "mono" }, p)))) : h("p", { class: "muted" }, "None.")));
+    }
+    if (d.whatif) {
+      const w = d.whatif;
+      const sec = h("section", null, h("h2", { class: "sec" }, "What-if: ", w.edits.join("; ")));
+      add(out, sec);
+      if (w.errors.length) {
+        add(sec, banner("The edit would cause " + w.errors.length + " error(s), so nothing would be generated:"), h("ul", null, w.errors.map((e) => h("li", null, h("span", { class: "mono" }, e.code), " ", linkText(e.message)))));
+        return;
+      }
+      const sc = Object.entries(w.status_changes);
+      add(sec, h("h3", null, "Work status changes ", h("span", { class: "muted" }, String(sc.length))),
+        sc.length ? h("ul", null, sc.map(([id, c]) => h("li", null, idRef(id), " ", statusPill(c.from) || (c.from || "none"), " → ", statusPill(c.to) || (c.to || "none")))) : h("p", { class: "muted" }, "None."),
+        h("h3", null, "New warnings ", h("span", { class: "muted" }, String(w.warnings.length))),
+        w.warnings.length ? h("ul", null, w.warnings.map((e) => h("li", null, h("span", { class: "mono" }, e.code), " ", linkText(e.message)))) : h("p", { class: "muted" }, "None."),
+        h("h3", null, "Outputs that would change ", h("span", { class: "muted" }, String(w.outputs_changed.length))),
+        w.outputs_changed.length ? h("ul", { class: "cols" }, w.outputs_changed.map((p) => h("li", null, S.known.paths.has(p) ? pathRef(p) : h("span", { class: "mono" }, p)))) : h("p", { class: "muted" }, "None."),
+        h("p", null, h("button", { type: "button", class: "showgraph", onclick: () => {
+          try { sessionStorage.setItem(WHATIF_KEY, JSON.stringify(d.graph)); } catch (e) { toast("This browser keeps no session storage, so the graph cannot show the what-if", true); return; }
+          location.hash = L.routeFormat({ name: "thread", whatif: "1" });
+        } }, "Show on graph"), h("span", { class: "muted small" }, "  the graph lights the what-if; nothing is written")));
+    }
+  };
 
   /* ---------------------------------------------------------------- the stale trace (T11)
    * #/thread/<work>/why: what `fy thread why` gives, with each moved address's stamped and current values whole, both hashes, and the

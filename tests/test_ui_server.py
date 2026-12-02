@@ -156,7 +156,12 @@ def test_tools_ui_imports_neither_mujoco_nor_adsk():
 
 def test_the_server_binds_loopback_only():
     src = (REPO / "tools" / "ui" / "server.py").read_text(encoding="utf-8")
-    assert "0.0.0.0" not in src and "rmserver.make_server" in src and server.HOST == "127.0.0.1"
+    assert "0.0.0.0" not in src and server.HOST == "127.0.0.1" and "rmserver.Server((HOST, port)" in src  # T12: its own shell reads POST bodies
+    srv = server.make_server(server.App(REPO, port=0, token="t"), 0)
+    try:
+        assert srv.server_address[0] == "127.0.0.1"
+    finally:
+        srv.server_close()
 
 
 def test_the_roadmap_library_does_not_import_tools_ui():

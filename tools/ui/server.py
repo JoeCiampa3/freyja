@@ -11,6 +11,7 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
+    POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, and scene (T9a: what the graph page lays out and
                             lights by beyond those); each says whether the generated thread is behind
     *    /api/...           every other API route passes through to the roadmap App unchanged (state, node, events, open, pins, pin, unpin)
@@ -24,6 +25,7 @@ import json
 import os
 import secrets
 import sys
+import threading
 import time
 import webbrowser
 from pathlib import Path
@@ -47,6 +49,8 @@ TOKEN_PLACEHOLDER = b"__FREYJA_TOKEN__"
 TOKEN_HEADER = rmserver.TOKEN_HEADER
 MIME = rmserver.MIME
 STATIC_NAME = rmserver.STATIC_NAME
+BODY_MAX = 64 * 1024  # bytes: the largest POST body read (the impact request's edits)
+IMPACT_TIMEOUT_S = 30.0  # T12: an impact request past this answers 504
 FONT_MIME = {".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"}  # static/fonts/: the vendored fonts and their licences (VENDORED.md)
 Response = rmserver.Response
 _json = rmserver._json
@@ -89,6 +93,8 @@ class App:
             "/api/thread/status": ("GET", self._thread(lambda: _json(200, threadview.status_doc(self.thread)))),
             "/api/thread/scene": ("GET", self._thread(lambda: _json(200, threadview.scene_doc(self.thread)))),
         })
+        self._impact_lock = threading.Lock()  # T12: one impact request at a time
+        self.impact_timeout_s = IMPACT_TIMEOUT_S
         self.prefix_routes = {  # "/api/thread/<name>/<one id>": the rest of the path is one percent-encoded id, matched exactly
             "/api/thread/record/": ("GET", self._record),
             "/api/thread/why/": ("GET", self._why),
@@ -222,21 +228,27 @@ class App:
                 yield b": ping\n\n"
 
     # ---- request gate and routing
-    def handle(self, method, target, headers) -> Response:
+    def handle(self, method, target, headers, body=b"") -> Response:
         h = {str(k).lower(): v for k, v in dict(headers).items()}
         try:
             if not self.roadmap._origin_ok(h):
                 r = _error(403, "forbidden: this server answers only requests addressed to it")
             else:
-                r = self._route(method, target, h)
+                r = self._route(method, target, h, body or b"")
         except Exception as e:  # noqa: BLE001 - a failure is an answer, never a dropped connection
             r = _error(500, f"{e.__class__.__name__}: {e}")
         r.headers = {**rmserver.SECURITY_HEADERS, **r.headers}
         return r
 
-    def _route(self, method, target, h) -> Response:
+    def _route(self, method, target, h, body=b"") -> Response:
         parts = urlsplit(target)
         path = parts.path
+        if path == "/api/thread/impact":
+            if method != "POST":
+                return _error(405, "method not allowed")
+            if not hmac.compare_digest(h.get(TOKEN_HEADER, "").encode("utf-8"), self.token.encode("utf-8")):
+                return _error(403, "forbidden: missing or wrong token")
+            return self._thread(lambda: self._impact(body))()
         if path.startswith(OWN_API):
             return self._own_api(method, path, parse_qs(parts.query, keep_blank_values=True), h)
         if path.startswith("/api/"):
@@ -287,6 +299,45 @@ class App:
             return _error(404, "not found")
         return self._file(p, suffix)
 
+    def _impact(self, body: bytes) -> Response:
+        """T12: POST /api/thread/impact {address?, edits?}: impact.impact and impact.whatif in process on a fresh store, as `fy thread impact
+        --json` answers, plus `graph` (what the graph needs to show the what-if). One request at a time (429 while one runs); a request past
+        impact_timeout_s answers 504 and keeps the slot until it ends. Nothing is written."""
+        try:
+            req = json.loads(body.decode("utf-8") or "{}")
+        except (UnicodeDecodeError, ValueError):
+            return _error(400, "the body is not JSON")
+        if not isinstance(req, dict):
+            return _error(400, "the body is a JSON object {address?, edits?}")
+        address, edits = req.get("address"), req.get("edits")
+        if address is not None and not isinstance(address, str) or edits is not None and not (isinstance(edits, list) and all(isinstance(e, str) for e in edits)):
+            return _error(400, "address is a string and edits a list of address=YAML value strings")
+        if not address and not edits:
+            return _error(400, "give an address, or at least one edit")
+        if not self._impact_lock.acquire(blocking=False):
+            return _error(429, "another impact request is running: try again when it ends")
+        box = {}
+
+        def work():
+            try:
+                box["doc"] = threadview.impact_doc(self.root, address or None, edits or None)
+            except ValueError as e:
+                box["bad"] = str(e)
+            except Exception as e:  # noqa: BLE001
+                box["crash"] = f"{e.__class__.__name__}: {e}"
+            finally:
+                self._impact_lock.release()
+        t = threading.Thread(target=work, daemon=True)
+        t.start()
+        t.join(self.impact_timeout_s)
+        if t.is_alive():
+            return _error(504, f"the impact request took longer than {self.impact_timeout_s:g} s; it holds the slot until it ends")
+        if "bad" in box:
+            return _error(400, box["bad"])
+        if "crash" in box:
+            return _error(500, box["crash"])
+        return _json(200, box["doc"])
+
     def _font(self, raw) -> Response:
         name = unquote(raw)
         suffix = os.path.splitext(name)[1].lower()
@@ -303,6 +354,58 @@ class App:
         if token:
             body = body.replace(TOKEN_PLACEHOLDER, self.token.encode("ascii"))
         return Response(200, {"Content-Type": MIME[suffix], "Cache-Control": "no-store"}, body)
+
+
+# ---- the HTTP shell: the roadmap server's, reading a POST body (the impact request's) up to BODY_MAX
+
+class Shell(rmserver.Shell):
+    def _serve(self, method):
+        body = b""
+        if method == "POST":
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                n = -1
+            if n < 0 or n > BODY_MAX:
+                r = _error(413, f"a request body is at most {BODY_MAX} bytes")
+                r.headers = {**rmserver.SECURITY_HEADERS, **r.headers}
+                self.send_response(r.status)
+                for k, v in r.headers.items():
+                    self.send_header(k, v)
+                self.send_header("Content-Length", str(len(r.body)))
+                self.send_header("Connection", "close")
+                self.end_headers()
+                self.wfile.write(r.body)
+                self.close_connection = True
+                return
+            body = self.rfile.read(n) if n else b""
+        r = self.app.handle(method, self.path, dict(self.headers.items()), body)
+        self.send_response(r.status)
+        for k, v in r.headers.items():
+            self.send_header(k, v)
+        if r.stream is not None:
+            self.send_header("Connection", "close")
+            self.end_headers()
+            try:
+                for chunk in r.stream:
+                    self.wfile.write(chunk)
+                    self.wfile.flush()
+            except (BrokenPipeError, ConnectionError, OSError):
+                pass
+            self.close_connection = True
+            return
+        out = r.body or b""
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
+
+def make_server(app, port):
+    shell = type("BoundShell", (Shell,), {"app": app})
+    srv = rmserver.Server((HOST, port), shell)
+    srv.daemon_threads = True
+    app.port = srv.server_address[1]
+    return srv
 
 
 # ---- start-up
@@ -329,7 +432,7 @@ def serve(root, port=DEFAULT_PORT, open_query=None, browser=True, page="home", f
         return 1
     app = App(root, port=port, opener=opener)
     try:
-        srv = rmserver.make_server(app, port)
+        srv = make_server(app, port)
     except OSError as e:
         say(f"serve: cannot listen on {HOST}:{port}: {e.strerror or e}. Try --port.")
         return 1

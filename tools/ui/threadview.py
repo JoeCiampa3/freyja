@@ -324,3 +324,26 @@ def resolve(b: build.Build, address: str) -> dict:
     else:
         out["value_omitted"] = f"the value is {len(text.encode('utf-8'))} bytes of canonical JSON; open the file to read it"
     return out
+
+
+def impact_doc(root, address=None, edits=None) -> dict:
+    """T12: what `fy thread impact --json` answers for the address and the edits, on a store loaded fresh from the root, plus `graph`: the
+    what-if as the graph page shows it (the edits, the status changes and, per work item, its moved addresses after the edits). A bad
+    address or edit raises ValueError with the library's own message. Nothing is written."""
+    from thread import impact as imp
+    store = st.load(root)
+    out = {}
+    if address:
+        out["impact"] = imp.impact(store, address)
+    if edits:
+        w = imp.whatif(store, edits)
+        out["whatif"] = w
+        moved = {}
+        if not w["errors"]:
+            edited = store.edited()
+            for a, v in [imp.parse_edit(e) for e in edits]:
+                st.apply_edit(edited, a, v)
+            after = build.Build(edited)
+            moved = {i: [m["address"] for m in x["moved"]] for i, x in sorted(after.work.items()) if x["moved"]}
+        out["graph"] = {"edits": list(edits), "status_changes": w["status_changes"], "moved": moved}
+    return out

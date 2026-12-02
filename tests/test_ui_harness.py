@@ -285,9 +285,11 @@ def app_page(tmp_path, app, targets, script, data=None, start="#/home", host=Non
         (site / name).write_bytes(r.body)
         page = page.replace(f'href="{href}"', f'href="{name}"')
     resp = {}
-    for t in targets:
+    for t in targets:  # "GET /api/...", "/api/...", or ("POST /api/...", body bytes) for a request with a body
+        t, body = t if isinstance(t, tuple) else (t, None)
         method, url = t.split(" ", 1) if " " in t else ("GET", t)
-        r = app.handle(method, url, {**host, "X-Roadmap-Token": app.token, "Origin": "http://" + host["Host"]})
+        hdr = {**host, "X-Roadmap-Token": app.token, "Origin": "http://" + host["Host"]}
+        r = app.handle(method, url, hdr, body) if body is not None else app.handle(method, url, hdr)
         resp[f"{method} {url}"] = [r.status, json.loads(r.body.decode("utf-8")) if r.body else None]
     first = page.index("<script")
     page = page[:first] + APP_STUB.replace("__RESP__", json.dumps(resp).replace("</", "<\\/")) + \
