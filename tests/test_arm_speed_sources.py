@@ -89,7 +89,7 @@ def test_rosenberg_and_its_minimum_jerk_peak(built):
 def test_the_103_concepts_speed_limit_is_540_over_its_worst_speed_u(built):
     d = json.loads((ROOT / asp.YAW_CONCEPTS).read_text(encoding="utf-8"))
     c = [c for c in d["concepts"] if c["motor"] == "parker-k032100-7y" and c["reducer"] == "maxon-gp-32-hp" and c["ratio"] == 103
-         and c["box"]["D_mm"] == 32.0 and c["fraction"] == 0.5]
+         and c["box"]["D_mm"] == 32.0]
     assert len(c) == 1
     assert (d["demand"]["rows"]["info_unloaded_540"]["omega_deg_s"], d["demand"]["rows"]["info_unloaded_540"]["payload"]) == (540.0, "none")
     u = c[0]["rows"]["info_unloaded_540"]["u"]

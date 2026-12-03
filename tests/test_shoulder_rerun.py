@@ -1,15 +1,36 @@
 """The shoulder rerun brief (docs/briefs/ariadne/shoulder-rerun-brief.md), Group A: T0, the price field (T2) and the yaw screen's gates G-A1 to G-A6."""
+import importlib.util
 import json
+import math
+import shutil
 import sys
 from pathlib import Path
 
 import jsonschema
+import numpy as np
 import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "analysis"))
+
+
+def _load(name):
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, ROOT / "analysis" / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+yc = _load("yaw_concepts")
+
+
+def committed():
+    return json.loads((ROOT / yc.OUT).read_text(encoding="utf-8"))
 
 
 # ---- T0 -----------------------------------------------------------------------------------------------------------------------------------------
@@ -77,3 +98,312 @@ def test_ga5_a_price_without_its_page_and_date_or_a_null_without_the_flag_fails_
                 {"value": None}, {**good, "value": -1}, {**good, "read": "yesterday"}):
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(bad, PRICE_SCHEMA)
+
+
+# ---- fixtures -------------------------------------------------------------------------------------------------------------------------------------
+
+def _copy(tmp_path):
+    for rel in yc.INPUTS_DECL.sources() + list(yc.TEXT_FILES):
+        dst = tmp_path / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, dst)
+    return tmp_path
+
+
+def _edit_inputs(root, fn):
+    p = root / yc.INPUTS
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    fn(doc)
+    p.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def _front_edit(root, stem, fn):
+    p = root / "catalog" / "actuators" / f"{stem}.md"
+    head, fm, body = p.read_text(encoding="utf-8").split("---", 2)
+    doc = yaml.safe_load(fm)
+    fn(doc)
+    p.write_text("---\n" + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True) + "---" + body, encoding="utf-8")
+
+
+def _motor(category, T_cont=0.2, T_peak=0.6, **kw):
+    return {"id": f"syn-{category}", "name": "X syn", "category": category, "od_mm": 30.0, "length_mm": 40.0, "T_cont_nm": T_cont, "T_peak_nm": T_peak,
+            "speed_limit_rpm": 100000.0, "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": None, "T_stall_nm": None, "voltage_v": 48.0, "price_usd": None, **kw}
+
+
+def _reducer(**kw):
+    return {"id": "syn-red", "row": 0, "ratio": 30, "N": 30.0, "eta": 0.8, "eta_source": "cited", "rated_nm": 100.0, "rep_nm": None, "max_in_rpm": None,
+            "avg_in_rpm": 90000.0, "inertia_gcm2": 1.0, "backdrive_nm": None, "mass_g": 100.0, "length_mm": 40.0, "envelope_mm": 30.0, "price_usd": None, **kw}
+
+
+# the rows: T_m_pk = 6 / (30 x 0.8) = 0.25, the hold 3 / 24 = 0.125 and the swing RMS 1 N m (1.25 x 1 / 24 = 0.052) at the motor
+ROW = {"T_out_pk_Nm": 6.0, "T_out_cont_Nm": 3.0, "static_Nm": 2.4, "omega_out_rad_s": 1.0, "basis": True, "rms_swing_Nm": 1.0, "rms_trial_max_Nm": 1.5}
+BOX = {"D_mm": 30.0, "L_mm": 100.0, "s_mm": [80.0, 180.0], "below_sjc_mm": [44.0, 144.0]}
+I_ARM = {"design": {"max_kgm2": 0.1}}
+RULES = {"gearless": frozenset({"frameless_inrunner", "frameless_outrunner"}), "repeated_peak": "T_mom", "thermal_swing": True}
+
+
+def _screen(motors, rules=RULES, row=ROW, box=BOX, fit=None):
+    return yc.screen(None, motors, [_reducer()], [box], fit or {"allowance": 8.0}, {"basis_loaded": row}, I_ARM, [], None, rules)
+
+
+# ---- G-A1: the adr-0046 rule ---------------------------------------------------------------------------------------------------------------------
+
+def test_ga1_a_gearless_motor_failing_only_its_tcont_based_peak_row_passes_with_t_rep_t_mom_and_a_geared_one_with_the_same_numbers_does_not():
+    gearless, geared = _motor("frameless_inrunner", T_cont=0.2), _motor("geared_actuator", T_cont=0.2)
+    # the peak at the motor, 0.25 N m, is 1.25 x T_cont = 0.2 and 0.42 x T_mom = 0.6; every other row is far inside
+    cg, cr = _screen([gearless, geared])
+    cg, cr = (cg, cr) if cg["motor"] == gearless["id"] else (cr, cg)
+    assert cg["pass"] and cg["rows"]["basis_loaded"]["u"]["motor_peak"] == pytest.approx(0.25 / 0.6, abs=1e-4)
+    assert not cr["pass"] and cr["basis_worst_row"] == "motor_peak" and cr["rows"]["basis_loaded"]["u"]["motor_peak"] == pytest.approx(0.25 / 0.2, abs=1e-4)
+    for k in cg["rows"]["basis_loaded"]["u"]:                                          # nothing else differs between the two
+        if k != "motor_peak":
+            assert cg["rows"]["basis_loaded"]["u"][k] == cr["rows"]["basis_loaded"]["u"][k], k
+    legacy = _screen([gearless], yc.LEGACY_RULES)[0]                                   # without the rule the gearless motor fails as the geared one does
+    assert not legacy["pass"] and legacy["rows"]["basis_loaded"]["u"]["motor_peak"] == pytest.approx(0.25 / 0.2, abs=1e-4)
+
+
+def test_ga1_a_mutation_of_the_rule_moves_exactly_the_gearless_rows():
+    motors = [_motor("frameless_inrunner"), _motor("geared_actuator")]
+    base = {c["motor"]: c for c in _screen(motors)}
+    for mutated in ({**RULES, "repeated_peak": "T_cont"}, {**RULES, "gearless": frozenset()}):
+        new = {c["motor"]: c for c in _screen(motors, mutated)}
+        assert new["syn-geared_actuator"] == base["syn-geared_actuator"]
+        g0, g1 = base["syn-frameless_inrunner"]["rows"]["basis_loaded"]["u"], new["syn-frameless_inrunner"]["rows"]["basis_loaded"]["u"]
+        assert {k for k in g0 if g0[k] != g1[k]} == {"motor_peak"}
+
+
+def test_ga1_the_inputs_files_rule_moves_exactly_the_gearless_motor_peak_rows_of_the_real_screen(tmp_path):
+    root = _copy(tmp_path)
+    a = yc.build(root)
+    _edit_inputs(root, lambda d: d["gearless"]["repeated_peak"].__setitem__("value", "T_cont"))
+    b = yc.build(root)
+    assert a["inputs"] != b["inputs"] and len(a["concepts"]) == len(b["concepts"])
+    key = lambda c: (c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"])  # noqa: E731
+    kb = {key(c): c for c in b["concepts"]}
+    gearless = set(a["adr_0046"]["gearless_motors"])
+    moved = 0
+    for c in a["concepts"]:
+        d = kb[key(c)]
+        for n, r in c["rows"].items():
+            diff = {k for k in r["u"] if r["u"][k] != d["rows"][n]["u"][k]}
+            assert diff <= {"motor_peak"}, (key(c), n, diff)
+            assert (not diff) or c["motor"] in gearless
+            moved += bool(diff)
+        assert c["gearless"] and d["gearless"] is True
+    assert moved > 0
+    assert all(m["category"].startswith("frameless") for m in a["candidates"]["motors"])     # every motor of this screen is a frameless kit (the list is in the memo)
+
+
+def test_ga1_which_entries_are_gearless_is_read_from_the_category_alone():
+    c = committed()
+    cats = {m["id"]: m["category"] for m in c["candidates"]["motors"]}
+    assert set(c["adr_0046"]["gearless_categories"]) == {"frameless_inrunner", "frameless_outrunner"}
+    assert set(c["adr_0046"]["gearless_motors"]) == {i for i, k in cats.items() if k in ("frameless_inrunner", "frameless_outrunner")}
+    assert not c["adr_0046"]["geared_motors"]
+    for con in c["concepts"]:
+        assert con["gearless"] is True and con["thermal_status"] == "provisional (adr-0046 D3)"
+
+
+# ---- G-A2: the thermal row -----------------------------------------------------------------------------------------------------------------------
+
+def test_ga2_the_pooled_rms_of_a_two_trial_case_equals_its_closed_form_and_the_map_comes_before_the_rms():
+    s = np.linspace(0.0, 1.0, 11)
+    a, b, T1, T2 = 3.0, 1.0, 0.8, 1.7                                                # two constant-torque trials: the trapezoid is exact
+    taus = [np.full(11, a), np.full(11, b)]
+    N, eta = 30.0, 0.8
+    closed = math.sqrt((T1 * a * a + T2 * b * b) / (T1 + T2))
+    assert abs(yc.case_rms(taus, [T1, T2], s)["pooled"] - closed) <= 1e-9
+    mapped = yc.mapped_case_rms(taus, [T1, T2], s, N, eta)
+    assert abs(mapped["pooled"] - closed / (N * eta)) <= 1e-9
+    assert mapped["trial"] == pytest.approx([a / (N * eta), b / (N * eta)], abs=1e-12)    # the largest single-trial RMS is the information value
+    # a ramp, whose trapezoid is not exact, still equals the closed form of the weights the function states (the largest single trial is not the pooled value)
+    ramp = np.linspace(0.0, 2.0, 11)
+    r = yc.case_rms([ramp, taus[1]], [T1, T2], s)
+    w = np.full(11, 0.1)
+    w[[0, -1]] = 0.05
+    assert abs(r["trial"][0] - math.sqrt(float(w @ ramp ** 2))) <= 1e-12 and r["pooled"] < max(r["trial"]) + 1e-12
+
+
+def test_ga2_the_thermal_row_is_the_pooled_rms_through_the_map_times_the_factor_over_tcont():
+    m = _motor("frameless_inrunner", T_cont=0.2)
+    c = _screen([m])[0]
+    u = c["rows"]["basis_loaded"]["u"]
+    expect = 1.25 * (1.0 / (30.0 * 0.8)) / 0.2
+    assert u["motor_thermal"] == pytest.approx(expect, abs=1e-4)
+    assert c["rows"]["basis_loaded"]["info"]["motor_thermal_trial_max_u"] == pytest.approx(1.25 * (1.5 / 24.0) / 0.2, abs=1e-4)
+    assert u["motor_cont"] == pytest.approx(0.125 / 0.2, abs=1e-4)                  # the static hold is its own case
+    sh = c["S_H"]["rows"]["basis_loaded"]["u"]
+    assert "motor_cont" not in sh and sh["motor_thermal"] == u["motor_thermal"]      # under S-H the hold leaves the motor's rows, the swing does not
+    hot = _screen([m], row={**ROW, "rms_swing_Nm": 6.0})[0]                           # a swing that binds the thermal row, the hold and the peak inside
+    assert hot["basis_worst_row"] == "motor_thermal" and not hot["pass"]
+    assert _screen([m], {**RULES, "thermal_swing": False})[0]["rows"]["basis_loaded"]["u"].keys().isdisjoint({"motor_thermal"})
+
+
+def test_ga2_the_committed_rows_equal_a_recomputation_from_the_kept_samples_and_agree_with_the_full_resolution_rms():
+    d = committed()["demand"]["rows"]
+    for name, r in d.items():
+        got = yc.row_rms(ROOT, r["omega_deg_s"], r["payload"])
+        assert r["rms_swing_Nm"] == pytest.approx(got["pooled_Nm"], abs=1e-6) and r["rms_trial_max_Nm"] == pytest.approx(got["trial_max_Nm"], abs=1e-6)
+        assert r["rms_trial_max_Nm"] >= r["rms_swing_Nm"] - 1e-9 and r["rms_n_trials"] > 0
+        # the kept samples are every 4th sample of the full series: the pooled RMS agrees with demand.json's own to within the sampling
+        assert r["rms_swing_Nm"] == pytest.approx(r["rms_full_resolution_Nm"], rel=2e-3), name
+
+
+# ---- G-A3: the fit rule --------------------------------------------------------------------------------------------------------------------------
+
+def test_ga3_a_box_admits_a_pair_whose_summed_length_plus_allowance_equals_the_box_and_refuses_one_a_tenth_of_a_millimetre_longer():
+    m = _motor("frameless_inrunner", length_mm=40.0)
+    assert len(yc.screen(None, [m], [_reducer(length_mm=52.0)], [BOX], {"allowance": 8.0}, {"basis_loaded": ROW}, I_ARM, [], None, RULES)) == 1
+    assert yc.screen(None, [m], [_reducer(length_mm=52.1)], [BOX], {"allowance": 8.0}, {"basis_loaded": ROW}, I_ARM, [], None, RULES) == []
+    c = yc.screen(None, [m], [_reducer(length_mm=52.0)], [BOX], {"allowance": 8.0}, {"basis_loaded": ROW}, I_ARM, [], None, RULES)[0]
+    assert c["length_mm"] == 100.0 and c["unused_length_mm"] == 0.0 and c["parts_length_mm"] == 92.0 and c["allowance_mm"] == 8.0    # the allowance is in its length
+    assert yc.screen(None, [_motor("frameless_inrunner", od_mm=30.1)], [_reducer(length_mm=40.0)], [BOX], {"allowance": 8.0}, {"basis_loaded": ROW}, I_ARM, [], None, RULES) == []
+    assert yc.screen(None, [m], [_reducer(length_mm=40.0, envelope_mm=30.1)], [BOX], {"allowance": 8.0}, {"basis_loaded": ROW}, I_ARM, [], None, RULES) == []
+
+
+def test_ga3_the_allowance_is_the_inputs_files_and_the_fraction_rule_stays_as_an_information_block(tmp_path):
+    d = committed()
+    assert d["fit"]["allowance_mm"] == yaml.safe_load((ROOT / yc.INPUTS).read_text(encoding="utf-8"))["fit"]["allowance"]["value"] == 8
+    assert all(c["allowance_mm"] == 8.0 and c["length_mm"] == pytest.approx(c["parts_length_mm"] + 8.0) for c in d["concepts"])
+    fr = d["fraction_rule"]                                                            # memo 84's screen as it was: its closest K032100 + GP 32 HP 79:1 in the Ø32 box
+    assert len(fr["concepts"]) == 195 and not fr["passing"]
+    k = next(c for c in fr["concepts"] if c["box_D_mm"] == 32.0 and c["motor"] == "parker-k032100-7y" and c["reducer"] == "maxon-gp-32-hp" and c["ratio"] == 79
+             and c["fraction"] == 0.5)
+    assert (k["worst_u"], k["worst_row"], k["at"], k["length_mm"]) == (1.2517, "reducer_speed", "basis_unloaded", 102.6)
+    root = _copy(tmp_path)
+    a = yc.build(root)
+    _edit_inputs(root, lambda doc: doc["fit"]["allowance"].__setitem__("value", 12))
+    b = yc.build(root)
+    assert a["inputs"] != b["inputs"] and len(b["concepts"]) < len(a["concepts"]) and all(c["allowance_mm"] == 12.0 for c in b["concepts"])
+    assert a["fraction_rule"] == b["fraction_rule"]                                    # the retired rule does not read the allowance
+
+
+# ---- G-A4: the RI30 pair --------------------------------------------------------------------------------------------------------------------------
+
+def _front(stem):
+    return yaml.safe_load((ROOT / "catalog" / "actuators" / f"{stem}.md").read_text(encoding="utf-8").split("---", 2)[1])
+
+
+def test_ga4_the_pairs_values_are_twice_the_entrys_and_its_length_the_stated_sum():
+    fm = _front("cubemars-ri30-kv260")
+    r = fm["ratings"][0]
+    pairs = [m for m in committed()["candidates"]["motors"] if m.get("count") == 2]
+    assert sorted(m["id"] for m in pairs) == ["pair2:cubemars-ri30-kv260", "pair2:cubemars-ri30-kv260@48V"]
+    for m in pairs:
+        assert m["T_cont_nm"] == 2 * r["rated_torque_nm"] and m["T_peak_nm"] == 2 * r["peak_torque_nm"] and m["mass_g"] == 2 * fm["physical"]["mass_g"]
+        assert m["rotor_gcm2"] == 2 * fm["motor"]["rotor_inertia_gcm2"] and m["od_mm"] == fm["physical"]["outer_diameter_mm"]
+        assert m["length_mm"] == 2 * fm["physical"]["length_mm"] + 2 and m["gap_mm"] == 2 and m["derived_from"] in ("cubemars-ri30-kv260", "cubemars-ri30-kv260@48V")
+        assert m["category"] == "frameless_inrunner" and m["stack_mm"] is None
+    p24 = next(m for m in pairs if "@" not in m["id"])
+    p48 = next(m for m in pairs if "@" in m["id"])
+    assert p24["speed_limit_rpm"] == r["no_load_speed_rpm"] and p48["speed_limit_rpm"] == pytest.approx(2 * r["no_load_speed_rpm"])
+    assert p48["source_needed"].startswith("source_needed: CubeMars has not stated 48 V operation") and p24["source_needed"] is None
+    m = yc.make_pair({**_motor("frameless_inrunner"), "length_mm": 14.0, "price_usd": 50.0}, 2, 2.0)            # the function, on a synthetic entry
+    assert (m["T_cont_nm"], m["T_peak_nm"], m["mass_g"], m["rotor_gcm2"], m["length_mm"], m["price_usd"]) == (0.4, 1.2, 100.0, 2.0, 30.0, 50.0)
+
+
+def test_ga4_a_mutation_of_the_entry_moves_the_pairs_rows_and_the_singles_and_nothing_else(tmp_path):
+    root = _copy(tmp_path)
+    key = lambda c: (c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"])  # noqa: E731
+    a = {key(c): c for c in yc.build(root)["concepts"]}
+    h0 = yc.inputs_hash(root)
+    _front_edit(root, "cubemars-ri30-kv260", lambda d: d["ratings"][0].__setitem__("rated_torque_nm", 0.152))
+    assert yc.inputs_hash(root) != h0
+    b = {key(c): c for c in yc.build(root)["concepts"]}
+    assert set(a) == set(b)
+    moved = {k for k in a if a[k]["rows"] != b[k]["rows"]}
+    assert moved and all(k[1].split("@")[0] in ("cubemars-ri30-kv260", "pair2:cubemars-ri30-kv260") for k in moved)
+    assert {k[1] for k in moved} == {"cubemars-ri30-kv260", "cubemars-ri30-kv260@48V", "pair2:cubemars-ri30-kv260", "pair2:cubemars-ri30-kv260@48V"} & {k[1] for k in a}
+    for k in moved:                                                                    # the pair's motor_cont is the single's at twice the torque and twice the rating: unchanged ratio
+        if k[1].startswith("pair2:") and "@" not in k[1]:
+            single = b[(k[0], "cubemars-ri30-kv260", k[2], k[3])]
+            for n in ("basis_loaded", "basis_unloaded"):
+                assert b[k]["rows"][n]["u"]["motor_cont"] == pytest.approx(single["rows"][n]["u"]["motor_cont"] / 2.0, abs=2e-4)
+
+
+def test_ga4_the_ri30_is_screened_at_24_and_48_v_and_the_48_v_rows_carry_the_source_needed_tag():
+    d = committed()
+    ms = {m["id"]: m for m in d["candidates"]["motors"]}
+    fm = _front("cubemars-ri30-kv260")
+    kv, r = fm["motor"]["kv_rpm_per_v"], fm["ratings"][0]
+    assert ms["cubemars-ri30-kv260"]["voltage_v"] == 24 and ms["cubemars-ri30-kv260"]["speed_limit_rpm"] == r["no_load_speed_rpm"] == kv * 24
+    m48 = ms["cubemars-ri30-kv260@48V"]
+    assert m48["voltage_v"] == 48 and m48["speed_limit_rpm"] == kv * 48 and m48["T_cont_nm"] == r["rated_torque_nm"] and m48["T_peak_nm"] == r["peak_torque_nm"]
+    assert m48["source_needed"] == "source_needed: CubeMars has not stated 48 V operation"
+    by = {}
+    for c in d["concepts"]:
+        if c["motor"].startswith("cubemars-ri30-kv260"):
+            by[(c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"])] = c
+    assert by
+    for (D, mid, red, row), c in by.items():
+        assert (c["motor_source_needed"] is not None) == mid.endswith("@48V")
+        if mid.endswith("@48V"):
+            c24 = by[(D, "cubemars-ri30-kv260", red, row)]
+            for n, rr in c["rows"].items():
+                assert rr["u"]["motor_speed"] == pytest.approx(c24["rows"][n]["u"]["motor_speed"] / 2.0, abs=2e-4)      # the speed limit doubles
+                for k in rr["u"]:
+                    if k != "motor_speed":
+                        assert rr["u"][k] == c24["rows"][n]["u"][k], k                                                  # nothing else moves with the voltage
+
+
+# ---- G-A5: a concept's price ---------------------------------------------------------------------------------------------------------------------
+
+def test_ga5_a_concepts_total_equals_the_sum_of_its_parts_and_a_pair_counts_its_kit_twice():
+    for c in committed()["concepts"] + committed()["S_D45"]["concepts"]:
+        p = c["price"]
+        assert p["total_usd"] == pytest.approx(sum(x["price_usd"] for x in p["parts"].values() if x["price_usd"] is not None), abs=0.01)
+        assert p["missing"] == [k for k, x in p["parts"].items() if x["price_usd"] is None] and p["complete"] == (not p["missing"])
+        if c["motor"].startswith("pair2:") and p["parts"]["motor"]["price_usd"] is not None:
+            assert p["parts"]["motor"]["count"] == 2 and p["parts"]["motor"]["price_usd"] == pytest.approx(2 * p["parts"]["motor"]["unit_price_usd"], abs=0.01)
+    ri30 = _fm(ROOT / "catalog" / "actuators" / "cubemars-ri30-kv260.md")["price_usd"]
+    pair = next(c for c in committed()["concepts"] if c["motor"] == "pair2:cubemars-ri30-kv260")
+    assert pair["price"]["parts"]["motor"]["price_usd"] == pytest.approx(2 * ri30["value"], abs=0.01)
+    syn = yc.concept_price({**_motor("frameless_inrunner"), "price_usd": 50.0, "count": 2}, _reducer(price_usd=300.0))
+    assert syn["total_usd"] == 400.0 and syn["complete"] and syn["missing"] == []
+    none = yc.concept_price(_motor("frameless_inrunner"), _reducer(price_usd=300.0))
+    assert none["total_usd"] == 300.0 and not none["complete"] and none["missing"] == ["motor"]
+
+
+def test_ga5_the_screen_reads_the_catalogs_price_and_a_mutation_moves_it(tmp_path):
+    root = _copy(tmp_path)
+    a = yc.build(root)
+    h0 = yc.inputs_hash(root)
+    _front_edit(root, "cubemars-ri30-kv260", lambda d: d["price_usd"].__setitem__("value", 100.0))
+    assert yc.inputs_hash(root) != h0
+    b = yc.build(root)
+    ka = {(c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"]): c for c in a["concepts"]}
+    for c in b["concepts"]:
+        old = ka[(c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"])]
+        if c["motor"].split("@")[0].replace("pair2:", "") == "cubemars-ri30-kv260":
+            assert c["price"]["parts"]["motor"]["unit_price_usd"] == 100.0
+        else:
+            assert c["price"] == old["price"]
+
+
+# ---- G-A6: hashing and determinism ----------------------------------------------------------------------------------------------------------------
+
+def test_ga6_two_builds_are_byte_identical_and_equal_the_committed_file():
+    a = yc.render(yc.build(ROOT))
+    assert a == yc.render(yc.build(ROOT))
+    assert a == (ROOT / yc.OUT).read_text(encoding="utf-8")
+    assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}" and committed()["schema"] == "yaw-concepts/3"
+
+
+def test_ga6_the_new_addresses_are_read_an_unread_edit_leaves_the_hash_and_a_read_edit_moves_it(tmp_path):
+    root = _copy(tmp_path)
+    h0 = yc.inputs_hash(root)
+    _edit_inputs(root, lambda d: d["fit"]["allowance"].__setitem__("note", "an unread note"))
+    _edit_inputs(root, lambda d: d["gearless"]["categories"].__setitem__("source", ["another source"]))
+    assert yc.inputs_hash(root) == h0
+    for edit in (lambda d: d["fit"]["allowance"].__setitem__("value", 9), lambda d: d["gearless"]["thermal_swing"].__setitem__("value", "off"),
+                 lambda d: d["voltage_variants"]["value"].__setitem__("cubemars-ri30-kv260", [24]), lambda d: d["pair"]["gap"].__setitem__("value", 3),
+                 lambda d: d["pair"]["count"].__setitem__("value", 3)):
+        _edit_inputs(root, edit)
+        assert yc.inputs_hash(root) != h0
+        shutil.copyfile(ROOT / yc.INPUTS, root / yc.INPUTS)
+        assert yc.inputs_hash(root) == h0
+    dem = root / yc.DEMAND                                                              # a kept sample of a trial the screen reads moves the hash
+    doc = json.loads(dem.read_text(encoding="utf-8"))
+    doc["samples"]["torque"][0][2][3] += 1.0
+    dem.write_text(json.dumps(doc), encoding="utf-8")
+    assert yc.inputs_hash(root) != h0

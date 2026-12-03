@@ -1,4 +1,4 @@
-"""analysis/yaw_concepts.py (yaw concept brief, Group B with Amendment 1).
+"""analysis/yaw_concepts.py (yaw concept brief, Group B with Amendment 1; the shoulder rerun brief, Group A: its own gates are in tests/test_shoulder_rerun.py).
 
 G-B1 the transmission arithmetic equals the closed form to 1e-9, power conserved less losses; G-B2 every candidate value equals its catalog entry, and a
 mutation of one entry moves its row; G-B3 no stack-length extrapolation; G-B4 address hashing (tests/test_analysis_inputs_hash.py's G-H1 runs on this
@@ -104,10 +104,13 @@ def _front(rel):
 def test_gb2_every_candidate_value_equals_its_catalog_entry():
     c = committed()["candidates"]
     for m in c["motors"]:
+        if m.get("count", 1) != 1:                                                     # the RI30 pair is built from one entry (tests/test_shoulder_rerun.py, G-A4)
+            continue
         fm = _front(m["file"])
-        assert m["id"] == fm["id"] and m["od_mm"] == fm["physical"]["outer_diameter_mm"] and m["length_mm"] == fm["physical"]["length_mm"]
+        assert m["id"].split("@")[0] == fm["id"] and m["od_mm"] == fm["physical"]["outer_diameter_mm"] and m["length_mm"] == fm["physical"]["length_mm"]
         assert m["mass_g"] == fm["physical"]["mass_g"] and m["rotor_gcm2"] == fm["motor"]["rotor_inertia_gcm2"]
-        r = next(r for r in fm["ratings"] if r["voltage_v"] == m["voltage_v"])
+        below = [r for r in fm["ratings"] if r["voltage_v"] <= m["voltage_v"]]          # a screened voltage the entry does not publish takes the rating below it
+        r = max(below, key=lambda r: r["voltage_v"])
         assert m["T_cont_nm"] == r["rated_torque_nm"]
     for g in c["reducers"]:
         doc = yaml.safe_load((ROOT / g["file"]).read_text(encoding="utf-8"))
@@ -128,13 +131,13 @@ def _copy(tmp_path):
 def test_gb2_a_mutated_entry_moves_its_row_and_the_hash(tmp_path):
     root = _copy(tmp_path)
     h0 = yc.inputs_hash(root)
-    base = {(c["motor"], c["reducer"], c["reducer_row"], c["fraction"], c["box"]["D_mm"]): c for c in yc.build(root)["concepts"]}
+    base = {(c["motor"], c["reducer"], c["reducer_row"], c["box"]["D_mm"]): c for c in yc.build(root)["concepts"]}
     p = root / "catalog" / "reducers" / "maxon-gp-42-c.yaml"
     doc = yaml.safe_load(p.read_text(encoding="utf-8"))
     doc["ratings"][0]["rated_torque_nm"]["value"] = 2 * doc["ratings"][0]["rated_torque_nm"]["value"]     # the 3.5:1 row (41.0 mm: it fits at 42 and 44 mm)
     p.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
     assert yc.inputs_hash(root) != h0
-    moved = {(c["motor"], c["reducer"], c["reducer_row"], c["fraction"], c["box"]["D_mm"]): c for c in yc.build(root)["concepts"]}
+    moved = {(c["motor"], c["reducer"], c["reducer_row"], c["box"]["D_mm"]): c for c in yc.build(root)["concepts"]}
     changed = {k for k in base if base[k]["rows"] != moved[k]["rows"]}
     assert changed and all(k[1] == "maxon-gp-42-c" and k[2] == 0 for k in changed)
 
@@ -155,15 +158,15 @@ def test_gb4_an_unread_catalog_edit_leaves_the_hash(tmp_path):
 
 def test_gb3_a_motor_with_one_stack_in_a_longer_box_is_screened_at_that_stack_only():
     m = {"id": "one-stack", "name": "X one", "od_mm": 30.0, "length_mm": 20.0, "T_cont_nm": 0.1, "T_peak_nm": 0.3, "speed_limit_rpm": 10000.0,
-         "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": 10.0, "T_stall_nm": None}
+         "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": 10.0, "T_stall_nm": None, "voltage_v": 48.0, "category": "frameless_inrunner", "price_usd": None}
     g = {"id": "r", "row": 0, "ratio": 30, "N": 30.0, "eta": 0.8, "eta_source": "cited", "rated_nm": 10.0, "rep_nm": None, "max_in_rpm": None,
          "avg_in_rpm": 9000.0, "inertia_gcm2": 1.0, "backdrive_nm": None, "mass_g": 100.0, "length_mm": 20.0, "envelope_mm": 30.0}
     row = {"T_out_pk_Nm": 6.0, "T_out_cont_Nm": 3.0, "omega_out_rad_s": 5.0, "basis": True}
     box = {"D_mm": 30.0, "L_mm": 200.0, "s_mm": [80.0, 280.0], "below_sjc_mm": [44.0, 244.0]}
-    out = yc.screen(None, [m], [g], [box], [0.3], {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
+    out = yc.screen(None, [m], [g], [box], {"allowance": 8.0}, {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
     assert out, "the motor fits the long box"
     for c in out:
-        assert c["length_mm"] == 40.0                                                  # its own 20 mm, not the 140 mm the box would allow
+        assert c["length_mm"] == 48.0                                                  # its own 20 mm + the reducer's 20 + the 8 mm allowance, not the 200 mm the box allows
         assert c["rows"]["basis_loaded"]["u"]["motor_peak"] == pytest.approx(6.0 / (30 * 0.8) / 0.1, abs=1e-4)
     assert yc.stack_lines([m]) == [], "one published stack: no line"
 
@@ -209,7 +212,7 @@ def test_asb_gb2_the_basis_is_the_inputs_files_and_moves_the_verdicts_and_nothin
     for block in (lambda d: d["concepts"], lambda d: d["S_D45"]["concepts"]):
         ca, cb = block(a), block(b)
         assert len(ca) == len(cb) > 0
-        key = lambda c: (c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"], c["fraction"])  # noqa: E731
+        key = lambda c: (c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"])  # noqa: E731
         ka, kb = {key(c): c for c in ca}, {key(c): c for c in cb}
         assert set(ka) == set(kb)
         for k, x in ka.items():
@@ -263,7 +266,7 @@ def test_asb_gb3_k044s_values_equal_its_entry_and_a_mutation_moves_its_rows(tmp_
     p.write_text(p.read_text(encoding="utf-8").replace("  rated_torque_nm: 0.18\n", "  rated_torque_nm: 0.36\n", 1), encoding="utf-8")
     assert yc.inputs_hash(root) != h0
     b = yc.build(root)
-    key = lambda c: (c["motor"], c["reducer"], c["reducer_row"], c["fraction"])  # noqa: E731
+    key = lambda c: (c["motor"], c["reducer"], c["reducer_row"])  # noqa: E731
     ra, rb = {key(x): x["rows"] for x in a["S_D45"]["concepts"]}, {key(x): x["rows"] for x in b["S_D45"]["concepts"]}
     changed = {k for k in ra if ra[k] != rb[k]}
     assert changed and all(k[0] == "parker-k044050-7y" for k in changed)
@@ -274,22 +277,22 @@ def test_asb_gb4_s_h_on_a_synthetic_concept():
     """A reducer that fails its rated torque on the hold and passes its repeated peak: it fails the basis and passes S-H. A motor that fails only its
     continuous row passes S-H; one that fails its peak row fails both."""
     m = {"id": "m", "name": "X m", "od_mm": 30.0, "length_mm": 40.0, "T_cont_nm": 1.0, "T_peak_nm": 2.0, "speed_limit_rpm": 10000.0,
-         "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": 10.0, "T_stall_nm": None}
+         "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": 10.0, "T_stall_nm": None, "voltage_v": 48.0, "category": "frameless_inrunner", "price_usd": None}
     g = {"id": "r", "row": 0, "ratio": 30, "N": 30.0, "eta": 0.8, "eta_source": "cited", "rated_nm": 4.0, "rep_nm": 8.0, "max_in_rpm": None,
          "avg_in_rpm": 9000.0, "inertia_gcm2": 1.0, "backdrive_nm": None, "mass_g": 100.0, "length_mm": 40.0, "envelope_mm": 30.0}
     row = {"T_out_pk_Nm": 6.0, "T_out_cont_Nm": 5.0, "omega_out_rad_s": 5.0, "basis": True}
     box = {"D_mm": 30.0, "L_mm": 100.0, "s_mm": [80.0, 180.0], "below_sjc_mm": [44.0, 144.0]}
-    (c,) = yc.screen(None, [m], [g], [box], [0.5], {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
+    (c,) = yc.screen(None, [m], [g], [box], {"allowance": 0.0}, {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
     assert not c["pass"] and c["basis_worst_row"] == "reducer_cont" and c["basis_worst_u"] == pytest.approx(5.0 / 4.0)
     sh = c["S_H"]["basis"]
     assert sh["pass"] and "motor_cont" not in c["S_H"]["rows"]["basis_loaded"]["u"] and "reducer_cont" not in c["S_H"]["rows"]["basis_loaded"]["u"]
     assert c["S_H"]["rows"]["basis_loaded"]["u"]["reducer_hold"] == pytest.approx(5.0 / 8.0, abs=1e-4)
     assert c["unused_length_mm"] == 20.0
     weak = {**m, "T_cont_nm": 5.0 / (30 * 0.8) * 0.9}                                  # fails motor_cont (u 1.11) and motor_peak (u 1.33)
-    (c2,) = yc.screen(None, [weak], [{**g, "rated_nm": 10.0}], [box], [0.5], {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
+    (c2,) = yc.screen(None, [weak], [{**g, "rated_nm": 10.0}], [box], {"allowance": 0.0}, {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
     assert not c2["pass"] and not c2["S_H"]["basis"]["pass"] and c2["S_H"]["basis"]["worst_row"] == "motor_peak"
     only_cont = {**row, "T_out_pk_Nm": 4.0}                                            # the peak below the hold: only motor_cont fails
-    (c3,) = yc.screen(None, [weak], [{**g, "rated_nm": 10.0}], [box], [0.5], {"basis_loaded": only_cont}, {"design": {"max_kgm2": 0.1}}, [])
+    (c3,) = yc.screen(None, [weak], [{**g, "rated_nm": 10.0}], [box], {"allowance": 0.0}, {"basis_loaded": only_cont}, {"design": {"max_kgm2": 0.1}}, [])
     assert not c3["pass"] and c3["basis_worst_row"] == "motor_cont" and c3["S_H"]["basis"]["pass"]
 
 

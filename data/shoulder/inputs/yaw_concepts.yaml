@@ -1,9 +1,9 @@
-# Authored. The yaw concept screen's inputs that no address holds (docs/briefs/ariadne/yaw-concept-brief.md, Group B and Amendment 1), read by
+# Authored. The yaw concept screen's inputs that no address holds (docs/briefs/ariadne/yaw-concept-brief.md, Group B and Amendment 1; the shoulder rerun brief, Group A), read by
 # analysis/yaw_concepts.py by address. Each entry is {value, unit, source}; a value with no source carries source_needed: true. Nothing an
 # address holds is typed here: yaw's demand is data/shoulder/demand.json's; the boxes, the profile, the stage's face and sigma_y are
 # data/shoulder/yaw_room.json's; the off-axis room is data/shoulder/yaw_elbow_room.json's; the bus is data/shoulder/inputs/packaging.yaml's;
 # the arm's mass properties are the snapshot's; every candidate value is its catalog entry's.
-schema: yaw-concepts-inputs/2
+schema: yaw-concepts-inputs/3
 side: right
 
 # The speed rows, each read from data/shoulder/demand.json at its speed and payload (no interpolation: demand.json holds a row at each). Which rows judge
@@ -28,7 +28,7 @@ factors:
   peak: {value: 1.25, unit: null, source: [{record: adr-0009, clause: D4}], note: "the task class's envelope and recurring-peak factor, as a screen (the brief, Group B, Requirement)"}
   thermal: {value: 1.25, unit: null, source: [{record: adr-0009, clause: D4}], note: "the thermal factor, on the static hold"}
 
-fractions: {value: [0.3, 0.4, 0.5], unit: null, source: ["[design, this brief] Group B: reducer length fractions of 0.3, 0.4 and 0.5 of a box"]}
+fractions: {value: [0.3, 0.4, 0.5], unit: null, source: ["[design, this brief] Group B: reducer length fractions of 0.3, 0.4 and 0.5 of a box. Retired as the fit rule by the shoulder rerun brief, T1; kept for the output's `fraction_rule` information block, so memo 84's numbers can be compared"]}
 ratios: {value: [10, 20, 30, 50, 80, 100], unit: null, source: ["[design, this brief] Group B: the reduction ratios of the requirement table"]}
 
 eta_default:
@@ -46,3 +46,22 @@ elbow_demand:
 
 shaft:
   tau_over_sigma_y: {value: 0.5773502692, unit: null, source_needed: true, source: ["[design, Joe 2026-12-02] the output shaft's shear stress is sigma_y / sqrt 3 (von Mises) from the column's sigma_y (data/shoulder/yaw_room.json, adr-0008 D6(f), itself source_needed)"]}
+
+# The shoulder rerun brief, Group A.
+fit:
+  allowance: {value: 8, unit: mm, source: ["[design, the shoulder rerun brief, T1] the length of the coupling and bearing that memo 82 finding 11 says the parts' lengths omit; a concept fits a box when its motor length + its reducer length + this allowance is at most the box's length"]}
+
+# adr-0046: which catalog entries are gearless, read from each entry's `category` (D4), and what that changes. The rule enters here, never as an edit to an entry's ratings.
+gearless:
+  categories: {value: [frameless_inrunner, frameless_outrunner], unit: null, source: [{record: adr-0046, clause: D4}, "the actuator schema's two frameless categories (catalog/actuators/_SCHEMA.md): a rotor and stator kit with no housing, shaft, bearings or gear stage. The geared categories (geared_actuator, quasi_direct_drive) and gimbal_motor are not listed"]}
+  repeated_peak: {value: T_mom, unit: null, source: [{record: adr-0046, clause: D1}, "T_rep = T_mom (the datasheet peak, adr-0009 D6) for a gearless element where the datasheet gives no T_rep; T_cont for every other element. 'T_cont' here restores adr-0009 D6's default for the gearless rows"]}
+  thermal_swing: {value: pooled_rms_continuous, unit: null, source: [{record: adr-0046, clause: D2}, "every case that loads the element enters the thermal row as continuous (adr-0009 D5(a)); a swing case's value is adr-0009 D3(c)'s pooled RMS over the case's trials, mapped by N eta before the RMS (D2(b)), times the thermal factor, against T_cont. Any other value switches the swing rows off; the static hold stays its own case"]}
+
+# The voltages a frameless entry is screened at. At a voltage the entry does not publish, the torques are those of its highest rated voltage below it and the no-load speed is KV x V [derived].
+voltage_variants: {value: {cubemars-ri30-kv260: [24, 48]}, unit: V, source: ["the shoulder rerun brief, T2: the RI30 is rated at 24 V; screened at 24 V and at 48 V. The 48 V rows are tagged source_needed: CubeMars has not stated 48 V operation"]}
+
+# The built-up pair (adr-0009 D2(d)): two kits of one entry on one shaft, rotors phase-aligned [design, the shoulder rerun brief, T2].
+pair:
+  motor: {value: cubemars-ri30-kv260, unit: null, source: ["the shoulder rerun brief, T2: the RI30 pair"]}
+  count: {value: 2, unit: null, source: ["the shoulder rerun brief, T2: two kits"]}
+  gap: {value: 2, unit: mm, source: ["[design, the shoulder rerun brief, T2] the gap between the two kits; the pair's length is twice the entry's plus this"]}
