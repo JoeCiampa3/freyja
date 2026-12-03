@@ -91,7 +91,8 @@ def test_the_103_concepts_speed_limit_is_540_over_its_worst_speed_u(built):
     c = [c for c in d["concepts"] if c["motor"] == "parker-k032100-7y" and c["reducer"] == "maxon-gp-32-hp" and c["ratio"] == 103
          and c["box"]["D_mm"] == 32.0 and c["fraction"] == 0.5]
     assert len(c) == 1
-    u = c[0]["rows"]["basis_unloaded"]["u"]
+    assert (d["demand"]["rows"]["info_unloaded_540"]["omega_deg_s"], d["demand"]["rows"]["info_unloaded_540"]["payload"]) == (540.0, "none")
+    u = c[0]["rows"]["info_unloaded_540"]["u"]
     k = built["concept_103"]
     assert k["row"] == "reducer_speed" and k["u_at_row"] == u["reducer_speed"] == max(u.values())
     assert abs(k["limit_deg_s"] - 540.0 / u["reducer_speed"]) <= TOL

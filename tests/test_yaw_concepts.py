@@ -64,17 +64,25 @@ def test_gb1_the_committed_rows_follow_the_closed_form():
 
 # ---- demand ------------------------------------------------------------------------------------------------------------------------------------
 
-def test_the_demand_rows_equal_their_addresses_and_the_180_row_is_a_maximum_over_its_trials():
+ROWS = {"basis_loaded": (180, "design"), "basis_unloaded": (331.8, "none"), "info_unloaded_540": (540, "none"), "info_loaded_360": (360, "design"),
+        "info_unloaded_221p8": (221.8, "none")}
+
+
+def test_the_demand_rows_equal_their_addresses_and_each_row_is_a_maximum_over_its_own_trials():
     d = committed()["demand"]
     trials = ti.resolve(ROOT, f"{yc.DEMAND}#/D3/trials")
     static = ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/static_Nm/design")
     speeds = ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/D1_peak_speed_rad_s")
-    for name, (w, p) in {"basis_loaded": (180, "design"), "basis_unloaded": (540, "none"), "info_loaded": (360, "design")}.items():
+    assert sorted(d["rows"]) == sorted(ROWS) == sorted(yc.ROW_NAMES)      # the file's keys are sorted (sort_keys), not in ROW_NAMES's order
+    for name, (w, p) in ROWS.items():
         r = d["rows"][name]
+        assert (r["omega_deg_s"], r["payload"]) == (w, p)
         sw = max(abs(t["peaks"]["3"]["tau_Nm"]) for t in trials if t["omega_pk_deg_s"] == w and t["payload"] == p)
-        assert r["swing_peak_Nm"] == sw and r["static_Nm"] == static and r["omega_out_rad_s"] == speeds[str(w)]
+        assert r["swing_peak_Nm"] == sw and r["static_Nm"] == static and r["omega_out_rad_s"] == speeds[f"{w:g}"]
         assert r["T_out_pk_Nm"] == pytest.approx(1.25 * sw) and r["T_out_cont_Nm"] == pytest.approx(1.25 * static)
-    assert d["rows"]["info_loaded"]["swing_peak_Nm"] == ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/swing_peak_1kg_Nm/360")
+    assert d["rows"]["info_loaded_360"]["swing_peak_Nm"] == ti.resolve(ROOT, f"{yc.DEMAND}#/D4/3/swing_peak_1kg_Nm/360")
+    assert d["basis"] == ["basis_loaded", "basis_unloaded"] and d["information_bases"] == {"memo82_180_540": ["basis_loaded", "info_unloaded_540"]}
+    assert sorted(n for n, r in d["rows"].items() if r["basis"]) == sorted(d["basis"])
 
 
 def test_the_arms_inertia_about_axis_3_equals_a_hand_computation():
@@ -164,6 +172,125 @@ def test_gb3_the_stack_lines_use_vendor_points_only_and_are_not_screened():
     lines = committed()["stack_lines"]
     for ln in lines:
         assert len(ln["points"]) >= 2 and "vendor points" in ln["label"]
+
+
+# ---- the arm speed source brief, Group B ---------------------------------------------------------------------------------------------------------
+# Its G-B2 to G-B5 (named asb-G-B<n> here, beside the yaw concept brief's own G-B1 to G-B5 above).
+
+def _set_basis(root, names):
+    p = root / yc.INPUTS
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["basis"]["value"] = list(names)
+    p.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+VERDICT_KEYS = {"pass", "basis_worst_u", "basis_worst_row", "basis_worst_at"}        # a concept's verdict at the basis
+S_H_BASIS = "basis"                                                                # S_H's verdict at the basis
+
+
+def _strip(c):
+    out = {k: v for k, v in c.items() if k not in VERDICT_KEYS}
+    out["S_H"] = {k: v for k, v in c["S_H"].items() if k != S_H_BASIS}
+    return out
+
+
+def test_asb_gb2_the_basis_is_the_inputs_files_and_moves_the_verdicts_and_nothing_else(tmp_path):
+    """Setting the inputs file's basis to memo 82's rows (180 / 540) moves each concept's basis verdict to its information verdict there, and leaves
+    every row's utilisation, the information verdicts and the demand rows' numbers as they were."""
+    root = _copy(tmp_path)
+    a = yc.build(root)
+    _set_basis(root, ["basis_loaded", "info_unloaded_540"])
+    b = yc.build(root)
+    assert a["inputs"] != b["inputs"]
+    assert {n: {k: v for k, v in r.items() if k != "basis"} for n, r in a["demand"]["rows"].items()} == \
+           {n: {k: v for k, v in r.items() if k != "basis"} for n, r in b["demand"]["rows"].items()}
+    assert sorted(n for n, r in b["demand"]["rows"].items() if r["basis"]) == ["basis_loaded", "info_unloaded_540"]
+    moved = 0      # over both blocks: every S-D45 concept binds at the loaded row, which the edit does not touch, so that block alone moves none
+    for block in (lambda d: d["concepts"], lambda d: d["S_D45"]["concepts"]):
+        ca, cb = block(a), block(b)
+        assert len(ca) == len(cb) > 0
+        key = lambda c: (c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"], c["fraction"])  # noqa: E731
+        ka, kb = {key(c): c for c in ca}, {key(c): c for c in cb}
+        assert set(ka) == set(kb)
+        for k, x in ka.items():
+            y = kb[k]
+            assert _strip(x) == _strip(y), k                                           # nothing else moves
+            info = x["information"]["memo82_180_540"]
+            assert (y["pass"], y["basis_worst_u"], y["basis_worst_row"], y["basis_worst_at"]) == (info["pass"], info["worst_u"], info["worst_row"], info["at"])
+            assert y["S_H"]["basis"] == x["S_H"]["information"]["memo82_180_540"]
+            moved += (x["basis_worst_u"], x["basis_worst_at"]) != (y["basis_worst_u"], y["basis_worst_at"])
+    assert moved > 0, "the basis edit moved no verdict"
+    for k in ("boxes", "candidates", "stack_lines", "arm_inertia_axis3", "information", "elbow_demand"):
+        assert a[k] == b[k], k
+
+
+def test_asb_gb3_the_d45_box_is_yaw_rooms_function_on_the_profile_and_reproduces_group_as_boxes():
+    import yaw_room as yr
+    d = committed()
+    room = json.loads((ROOT / yc.YAW_ROOM).read_text(encoding="utf-8"))
+    stage, s1 = room["ends"]["stage_lower_face_s_mm"], room["ends"]["elbow_zone_upper_face_s_mm"]
+    prof = {s: r for s, r in zip(room["profile"]["s_mm"], room["profile"]["r_box_mm"]) if s >= stage - 1e-9}
+    s = sorted(prof)
+    assert s[0] == stage and s[-1] == s1
+    pz = (room["values"]["pinch_station_mm"], room["values"]["pinch_half_width_mm"])
+    mine = yr.boxes(s, [prof[x] for x in s], [45.0], pz)[0]
+    got = d["S_D45"]["box"]
+    for z in ("overall", "above", "through", "below"):
+        assert got[z]["s_mm"] == mine[z]["s_mm"] and got[z]["length_mm"] == mine[z]["length_mm"], z
+    assert got["overall"]["s_mm"] == [80.33, 178.0] and got["overall"]["length_mm"] == 97.67
+    for b in room["a2"]["baseline"]:                                       # the reconstruction is Group A's: every committed baseline box
+        r = yc.d45_box(ROOT, b["D_mm"])
+        for z in ("overall", "above", "through", "below"):
+            assert r[z]["s_mm"] == b[z]["s_mm"] and r[z]["length_mm"] == b[z]["length_mm"], (b["D_mm"], z)
+    sd45 = d["S_D45"]
+    assert sd45["concepts"] and {c["box"]["D_mm"] for c in sd45["concepts"]} == {45.0}
+    assert {c["motor"] for c in sd45["concepts"]} <= set(sd45["motors"]) == {"parker-k044050-7y", "parker-k044100-7y", "parker-k044200-7y"}
+
+
+def test_asb_gb3_k044s_values_equal_its_entry_and_a_mutation_moves_its_rows(tmp_path):
+    c = committed()
+    for m in c["candidates"]["motors"]:
+        if m["id"].startswith("parker-k044"):
+            fm = _front(m["file"])
+            assert (m["od_mm"], m["length_mm"], m["mass_g"], m["T_cont_nm"], m["rotor_gcm2"]) == (
+                fm["physical"]["outer_diameter_mm"], fm["physical"]["length_mm"], fm["physical"]["mass_g"], fm["ratings"][0]["rated_torque_nm"],
+                fm["motor"]["rotor_inertia_gcm2"])
+            assert m["od_mm"] == 44.48 and m["speed_limit_rpm"] == pytest.approx(min(10000.0, 48000.0 / (math.sqrt(2) * fm["motor"]["ke_v_per_krpm"])))
+    root = _copy(tmp_path)
+    h0 = yc.inputs_hash(root)
+    a = yc.build(root)
+    p = root / "catalog" / "actuators" / "parker-k044050-7y.md"
+    p.write_text(p.read_text(encoding="utf-8").replace("  rated_torque_nm: 0.18\n", "  rated_torque_nm: 0.36\n", 1), encoding="utf-8")
+    assert yc.inputs_hash(root) != h0
+    b = yc.build(root)
+    key = lambda c: (c["motor"], c["reducer"], c["reducer_row"], c["fraction"])  # noqa: E731
+    ra, rb = {key(x): x["rows"] for x in a["S_D45"]["concepts"]}, {key(x): x["rows"] for x in b["S_D45"]["concepts"]}
+    changed = {k for k in ra if ra[k] != rb[k]}
+    assert changed and all(k[0] == "parker-k044050-7y" for k in changed)
+    assert [x["rows"] for x in a["concepts"]] == [x["rows"] for x in b["concepts"]], "the K044 fits no basis box: the basis screen does not move"
+
+
+def test_asb_gb4_s_h_on_a_synthetic_concept():
+    """A reducer that fails its rated torque on the hold and passes its repeated peak: it fails the basis and passes S-H. A motor that fails only its
+    continuous row passes S-H; one that fails its peak row fails both."""
+    m = {"id": "m", "name": "X m", "od_mm": 30.0, "length_mm": 40.0, "T_cont_nm": 1.0, "T_peak_nm": 2.0, "speed_limit_rpm": 10000.0,
+         "mass_g": 50.0, "rotor_gcm2": 1.0, "stack_mm": 10.0, "T_stall_nm": None}
+    g = {"id": "r", "row": 0, "ratio": 30, "N": 30.0, "eta": 0.8, "eta_source": "cited", "rated_nm": 4.0, "rep_nm": 8.0, "max_in_rpm": None,
+         "avg_in_rpm": 9000.0, "inertia_gcm2": 1.0, "backdrive_nm": None, "mass_g": 100.0, "length_mm": 40.0, "envelope_mm": 30.0}
+    row = {"T_out_pk_Nm": 6.0, "T_out_cont_Nm": 5.0, "omega_out_rad_s": 5.0, "basis": True}
+    box = {"D_mm": 30.0, "L_mm": 100.0, "s_mm": [80.0, 180.0], "below_sjc_mm": [44.0, 144.0]}
+    (c,) = yc.screen(None, [m], [g], [box], [0.5], {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
+    assert not c["pass"] and c["basis_worst_row"] == "reducer_cont" and c["basis_worst_u"] == pytest.approx(5.0 / 4.0)
+    sh = c["S_H"]["basis"]
+    assert sh["pass"] and "motor_cont" not in c["S_H"]["rows"]["basis_loaded"]["u"] and "reducer_cont" not in c["S_H"]["rows"]["basis_loaded"]["u"]
+    assert c["S_H"]["rows"]["basis_loaded"]["u"]["reducer_hold"] == pytest.approx(5.0 / 8.0, abs=1e-4)
+    assert c["unused_length_mm"] == 20.0
+    weak = {**m, "T_cont_nm": 5.0 / (30 * 0.8) * 0.9}                                  # fails motor_cont (u 1.11) and motor_peak (u 1.33)
+    (c2,) = yc.screen(None, [weak], [{**g, "rated_nm": 10.0}], [box], [0.5], {"basis_loaded": row}, {"design": {"max_kgm2": 0.1}}, [])
+    assert not c2["pass"] and not c2["S_H"]["basis"]["pass"] and c2["S_H"]["basis"]["worst_row"] == "motor_peak"
+    only_cont = {**row, "T_out_pk_Nm": 4.0}                                            # the peak below the hold: only motor_cont fails
+    (c3,) = yc.screen(None, [weak], [{**g, "rated_nm": 10.0}], [box], [0.5], {"basis_loaded": only_cont}, {"design": {"max_kgm2": 0.1}}, [])
+    assert not c3["pass"] and c3["basis_worst_row"] == "motor_cont" and c3["S_H"]["basis"]["pass"]
 
 
 # ---- G-B4 ---------------------------------------------------------------------------------------------------------------------------------------

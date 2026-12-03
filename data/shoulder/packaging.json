@@ -1506,6 +1506,92 @@
    "suspect_read": [
     "ratings[0].peak_current_a"
    ]
+  },
+  {
+   "bore_mm": 13.95,
+   "category": "frameless_inrunner",
+   "file": "catalog/actuators/parker-k044050-7y.md",
+   "id": "parker-k044050-7y",
+   "km_nm_per_sqrt_w": null,
+   "length_mm": 38.4,
+   "mass_g": 100,
+   "name": "Parker K044050",
+   "od_mm": 44.48,
+   "ratings": [
+    {
+     "missing": [
+      "rated_speed_rpm",
+      "no_load_speed_rpm"
+     ],
+     "no_load_speed_rpm": null,
+     "peak_torque_nm": 0.42,
+     "rated_speed_rpm": null,
+     "rated_torque_nm": 0.18,
+     "voltage_v": 340
+    }
+   ],
+   "ratio": 1,
+   "rotor_inertia_gcm2": 14.12,
+   "suspect_fields": [],
+   "suspect_read": []
+  },
+  {
+   "bore_mm": 13.95,
+   "category": "frameless_inrunner",
+   "file": "catalog/actuators/parker-k044100-7y.md",
+   "id": "parker-k044100-7y",
+   "km_nm_per_sqrt_w": null,
+   "length_mm": 51.1,
+   "mass_g": 220,
+   "name": "Parker K044100",
+   "od_mm": 44.48,
+   "ratings": [
+    {
+     "missing": [
+      "rated_speed_rpm",
+      "no_load_speed_rpm"
+     ],
+     "no_load_speed_rpm": null,
+     "peak_torque_nm": 0.72,
+     "rated_speed_rpm": null,
+     "rated_torque_nm": 0.29,
+     "voltage_v": 340
+    }
+   ],
+   "ratio": 1,
+   "rotor_inertia_gcm2": 29.0,
+   "suspect_fields": [
+    "motor.resistance_ll_mohm"
+   ],
+   "suspect_read": []
+  },
+  {
+   "bore_mm": 13.95,
+   "category": "frameless_inrunner",
+   "file": "catalog/actuators/parker-k044200-7y.md",
+   "id": "parker-k044200-7y",
+   "km_nm_per_sqrt_w": null,
+   "length_mm": 76.5,
+   "mass_g": 400,
+   "name": "Parker K044200",
+   "od_mm": 44.48,
+   "ratings": [
+    {
+     "missing": [
+      "rated_speed_rpm",
+      "no_load_speed_rpm"
+     ],
+     "no_load_speed_rpm": null,
+     "peak_torque_nm": 1.2,
+     "rated_speed_rpm": null,
+     "rated_torque_nm": 0.4,
+     "voltage_v": 340
+    }
+   ],
+   "ratio": 1,
+   "rotor_inertia_gcm2": 58.0,
+   "suspect_fields": [],
+   "suspect_read": []
   }
  ],
  "chest": {
@@ -8974,7 +9060,7 @@
   }
  },
  "generated_by": "analysis/shoulder_packaging.py",
- "inputs": "sha256:ec7a22ab7ec2",
+ "inputs": "sha256:97a7aa163555",
  "inputs_file": "data/shoulder/inputs/packaging.yaml",
  "keep_out": {
   "P_mm": [
@@ -10546,6 +10632,99 @@
    "id": "parker-k032200-7y",
    "length_mm": 73.0,
    "radius_mm": 15.89,
+   "screen_pass": null
+  },
+  {
+   "N_on": {
+    "R_w_mm": 20.76,
+    "margin_mm": -1.48,
+    "window_s_mm": [
+     -20.0,
+     18.4
+    ]
+   },
+   "S_off": {
+    "R_w_mm": 20.76,
+    "margin_mm": -1.48,
+    "window_s_mm": [
+     -20.0,
+     18.4
+    ]
+   },
+   "S_on": {
+    "R_w_mm": 20.76,
+    "margin_mm": -1.48,
+    "window_s_mm": [
+     -20.0,
+     18.4
+    ]
+   },
+   "bore_mm": 13.95,
+   "id": "parker-k044050-7y",
+   "length_mm": 38.4,
+   "radius_mm": 22.24,
+   "screen_pass": null
+  },
+  {
+   "N_on": {
+    "R_w_mm": 18.81,
+    "margin_mm": -3.43,
+    "window_s_mm": [
+     -54.0,
+     -2.9
+    ]
+   },
+   "S_off": {
+    "R_w_mm": 12.19,
+    "margin_mm": -10.05,
+    "window_s_mm": [
+     -26.0,
+     25.1
+    ]
+   },
+   "S_on": {
+    "R_w_mm": 12.19,
+    "margin_mm": -10.05,
+    "window_s_mm": [
+     -26.0,
+     25.1
+    ]
+   },
+   "bore_mm": 13.95,
+   "id": "parker-k044100-7y",
+   "length_mm": 51.1,
+   "radius_mm": 22.24,
+   "screen_pass": null
+  },
+  {
+   "N_on": {
+    "R_w_mm": 18.81,
+    "margin_mm": -3.43,
+    "window_s_mm": [
+     -54.0,
+     22.5
+    ]
+   },
+   "S_off": {
+    "R_w_mm": 11.02,
+    "margin_mm": -11.22,
+    "window_s_mm": [
+     -56.0,
+     20.5
+    ]
+   },
+   "S_on": {
+    "R_w_mm": 11.02,
+    "margin_mm": -11.22,
+    "window_s_mm": [
+     -56.0,
+     20.5
+    ]
+   },
+   "bore_mm": 13.95,
+   "id": "parker-k044200-7y",
+   "length_mm": 76.5,
+   "radius_mm": 22.24,
    "screen_pass": null
   }
  ],
@@ -12500,6 +12679,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=29.33|mu=0.10|bend=151.62": [
@@ -14442,6 +14636,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -16388,6 +16597,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=8.00|mu=0.00|bend=151.62": [
@@ -18330,6 +18554,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -20276,6 +20515,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|bowden|r_cap=8.00|mu=0.20|bend=151.62": [
@@ -22220,6 +22474,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|direct": [
@@ -23365,6 +23634,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "1|stage": [
@@ -24508,6 +24792,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -26461,6 +26760,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=29.33|mu=0.10|bend=61.62": [
@@ -28410,6 +28724,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -30363,6 +30692,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=8.00|mu=0.00|bend=61.62": [
@@ -32305,6 +32649,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -34251,6 +34610,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "2|bowden|r_cap=8.00|mu=0.20|bend=61.62": [
@@ -36193,6 +36567,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -38209,6 +38598,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=29.33|mu=0.10|bend=125.64": [
@@ -40202,6 +40606,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=29.33|mu=0.20|bend=125.64": [
@@ -42174,6 +42593,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=8.00|mu=0.00|bend=125.64": [
@@ -44132,6 +44566,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|bowden|r_cap=8.00|mu=0.10|bend=125.64": [
@@ -46081,6 +46530,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -48034,6 +48498,21 @@
     "id": "parker-k032200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
    }
   ],
   "3|direct": [
@@ -49186,6 +49665,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }
@@ -50364,6 +50858,21 @@
    },
    {
     "id": "parker-k032200-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044050-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044100-7y",
+    "reason": "no rating with every value the screen needs",
+    "screened": false
+   },
+   {
+    "id": "parker-k044200-7y",
     "reason": "no rating with every value the screen needs",
     "screened": false
    }

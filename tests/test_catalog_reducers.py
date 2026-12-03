@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REDUCERS = ROOT / "catalog" / "reducers"
 ACTUATORS = ROOT / "catalog" / "actuators"
 SCHEMA = json.loads((ROOT / "docs" / "schemas" / "reducer-spec-1.schema.json").read_text(encoding="utf-8"))
-WEB_MOTORS = ("parker-k032050-7y", "parker-k032100-7y", "parker-k032200-7y")
+WEB_MOTORS = ("parker-k032050-7y", "parker-k032100-7y", "parker-k032200-7y",
+              "parker-k044050-7y", "parker-k044100-7y", "parker-k044200-7y")      # the K044: the arm speed source brief, S-D45
 
 
 def entries():

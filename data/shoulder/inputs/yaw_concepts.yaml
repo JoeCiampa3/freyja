@@ -3,13 +3,26 @@
 # address holds is typed here: yaw's demand is data/shoulder/demand.json's; the boxes, the profile, the stage's face and sigma_y are
 # data/shoulder/yaw_room.json's; the off-axis room is data/shoulder/yaw_elbow_room.json's; the bus is data/shoulder/inputs/packaging.yaml's;
 # the arm's mass properties are the snapshot's; every candidate value is its catalog entry's.
-schema: yaw-concepts-inputs/1
+schema: yaw-concepts-inputs/2
 side: right
 
+# The speed rows, each read from data/shoulder/demand.json at its speed and payload (no interpolation: demand.json holds a row at each). Which rows judge
+# a pass is `basis`, not code (arm speed source brief, T6 and G-B2); `information_bases` are other row sets reported beside it, deciding nothing.
 rows:
-  basis_loaded: {value: {omega_deg_s: 180, payload: design}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (1): the loaded row is 180 deg/s with 1 kg; the brief's Amendment 1: the basis"]}
-  basis_unloaded: {value: {omega_deg_s: 540, payload: none}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-11-29 (1) and 2026-12-02 (1): the unloaded row stays 540 deg/s"]}
-  info_loaded: {value: {omega_deg_s: 360, payload: design}, unit: null, source: ["the brief's Amendment 1: 360 deg/s with 1 kg is run as information only"]}
+  basis_loaded: {value: {omega_deg_s: 180, payload: design}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (1): the loaded row is 180 deg/s with 1 kg [design]; the arm speed source brief's Amendment 1 keeps it the loaded basis"]}
+  basis_unloaded: {value: {omega_deg_s: 331.8, payload: none}, unit: null, source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (second entry) (1): the unloaded basis is 331.8 deg/s [sourced floor: R2, data/shoulder/sources/valevicius2019.yaml#/rows/132 and 133]; the arm speed source brief's Amendment 1, decision 6"]}
+  info_unloaded_540: {value: {omega_deg_s: 540, payload: none}, unit: null, source: ["the arm speed source brief's Amendment 1: 540 deg/s unloaded, the old basis and the expressive row, information only (adr-0025 Amendments, 2026-12-02 (second entry) (1))"]}
+  info_loaded_360: {value: {omega_deg_s: 360, payload: design}, unit: null, source: ["the arm speed source brief's Amendment 1: 360 deg/s with 1 kg, the old loaded row, information only"]}
+  info_unloaded_221p8: {value: {omega_deg_s: 221.8, payload: none}, unit: null, source: ["the arm speed source brief's Amendment 1: R1 = 221.8 deg/s unloaded (data/shoulder/sources/valevicius2019.yaml#/rows/132), information only (adr-0025 Amendments, 2026-12-02 (second entry) (2))"]}
+basis: {value: [basis_loaded, basis_unloaded], unit: null, source: ["the arm speed source brief's Amendment 1, decision 6: every pass and fail is judged at 180 deg/s with 1 kg and 331.8 deg/s unloaded"]}
+information_bases:
+  memo82_180_540: {value: [basis_loaded, info_unloaded_540], unit: null, source: ["the arm speed source brief's Amendment 1, T6: the yaw screen's rows at memo 82's basis (180 / 540) stay in the output as the information block"]}
+
+# The two sensitivities (arm speed source brief, T6); each is its own block of the output, and neither changes a basis verdict (the brief's decision 4).
+sensitivity:
+  d45_diameter: {value: 45, unit: mm, source: ["the arm speed source brief, T6, S-D45: a Ø45 box (memo 82 decision 2, Joe: yes); the longest coaxial Ø45 cylinder in Group A's baseline room, by yaw_room's own box function over data/shoulder/yaw_room.json's profile"]}
+  d45_motors: {value: [parker-k044050-7y, parker-k044100-7y, parker-k044200-7y], unit: null, source: ["the arm speed source brief, T6, S-D45: Parker's K044 in its published stacks, the 7Y winding, entered in catalog/actuators/ as the K032 entries were"]}
+  hold: {value: {motor: drop_static_continuous, reducer: repeated_peak_else_rated}, unit: null, source: ["[design, the arm speed source brief] T6, S-H: the static hold is carried by a brake or a self-locking stage. Motor: the static-hold continuous row is dropped and the peak rows kept (its continuous duty is then unchecked until a duty cycle exists). Reducer: the static hold against its repeated-peak torque where published, else its rated torque. The brake is not sized"]}
 
 factors:
   peak: {value: 1.25, unit: null, source: [{record: adr-0009, clause: D4}], note: "the task class's envelope and recurring-peak factor, as a screen (the brief, Group B, Requirement)"}

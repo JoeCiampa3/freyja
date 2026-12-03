@@ -1,6 +1,6 @@
 # Actuator catalog: index
 
-50 entries (47 CubeMars; 3 Parker K032 frameless kits added for the yaw concept brief, Group B, 2026-12-02), schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
+53 entries (47 CubeMars; 3 Parker K032 frameless kits added for the yaw concept brief, Group B, 2026-12-02; 3 Parker K044 frameless kits added for the arm speed source brief, Group B, S-D45, 2026-12-02), schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
 
 ## Geared actuator (geared_actuator)
 
@@ -58,6 +58,9 @@
 | [parker-k032050-7y](parker-k032050-7y.md) | Parker K032050 | 7Y winding | 340 | 0.08 | 0.16 | ? | ? | 1 | 70 | 31.78×34.9 | no | 0 |
 | [parker-k032100-7y](parker-k032100-7y.md) | Parker K032100 | 7Y winding | 340 | 0.12 | 0.28 | ? | ? | 1 | 120 | 31.78×47.6 | no | 0 |
 | [parker-k032200-7y](parker-k032200-7y.md) | Parker K032200 | 7Y winding | 340 | 0.18 | 0.46 | ? | ? | 1 | 260 | 31.78×73.0 | no | 0 |
+| [parker-k044050-7y](parker-k044050-7y.md) | Parker K044050 | 7Y winding | 340 | 0.18 | 0.42 | ? | ? | 1 | 100 | 44.48×38.4 | no | 0 |
+| [parker-k044100-7y](parker-k044100-7y.md) | Parker K044100 | 7Y winding | 340 | 0.29 | 0.72 | ? | ? | 1 | 220 | 44.48×51.1 | no | 0 |
+| [parker-k044200-7y](parker-k044200-7y.md) | Parker K044200 | 7Y winding | 340 | 0.4 | 1.2 | ? | ? | 1 | 400 | 44.48×76.5 | no | 0 |
 
 ## FRAMELESS OUTRUNNER torque motor (frameless_outrunner)
 

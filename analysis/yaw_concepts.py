@@ -6,7 +6,16 @@ Requirement (brief, Group B; adr-0009 D4's task factors as a screen, labelled a 
                which this script checks at 360 and 720 deg/s);
   T_out_cont = 1.25 x the static hold at 1 kg (/D4/3/static_Nm/design);
   omega_out  = the peak joint speed (/D4/3/D1_peak_speed_rad_s).
-Rows (Amendment 1): the basis, 180 deg/s with 1 kg and 540 deg/s unloaded; 360 deg/s with 1 kg as information only.
+Rows: every row the inputs file names (rows/<name>: a speed and a payload), each read from demand.json at its own speed, never interpolated. Which rows
+judge a pass is the inputs file's `basis` (arm speed source brief, Amendment 1: 180 deg/s with 1 kg and 331.8 deg/s unloaded); each of its
+`information_bases` (memo 82's 180 / 540) is a second verdict reported beside it, deciding nothing.
+
+Sensitivities (arm speed source brief, T6), each its own block, neither changing a basis verdict:
+  S-D45  the longest coaxial Ø45 cylinder of Group A's baseline room, by yaw_room.boxes over data/shoulder/yaw_room.json's profile (by address), with the
+         inputs file's motors (Parker K044, its published stacks) against every reducer that fits;
+  S-H    the static hold carried by a brake or a self-locking stage [design, the brief]: the motor's static-hold continuous row is dropped (its continuous
+         duty is then unchecked) and its peak rows kept; the reducer's hold is checked against its repeated-peak torque where published, else its
+         rated torque (`reducer_hold` in place of `reducer_cont`). The brake is not sized: each concept reports its box's unused length.
 
 Transmission (G-B1): T_m = T_out / (N eta_r), omega_m = N omega_out, N the reducer's absolute ratio, eta_r its cited efficiency or the brief's default
 (0.7 strain wave, 0.85 planetary, source_needed). Screen rows, each u = demand / capability, passing at u <= 1:
@@ -43,6 +52,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "analysis"))
 
 import shoulder_demand as sd  # noqa: E402
+import yaw_room as yr  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
 from thread import addr  # noqa: E402
 from thread.inputs import Inputs  # noqa: E402
@@ -60,9 +70,12 @@ AXIS = "3"
 RPM = 30.0 / math.pi                                   # rpm per rad/s
 SEGMENTS = ("upper_arm_right", "forearm_right", "hand_right")
 
-INPUT_KEYS = ["rows/basis_loaded", "rows/basis_unloaded", "rows/info_loaded", "factors/peak", "factors/thermal", "fractions", "ratios",
-              "eta_default/strain_wave", "eta_default/planetary", "boxes/diameter_from", "boxes/diameter_to", "elbow_demand/static", "elbow_demand/s3",
-              "elbow_demand/speed", "shaft/tau_over_sigma_y"]
+ROW_NAMES = ("basis_loaded", "basis_unloaded", "info_unloaded_540", "info_loaded_360", "info_unloaded_221p8")   # the inputs file's rows, in the order they are built (the JSON sorts its keys)
+INFO_BASES = ("memo82_180_540",)
+INPUT_KEYS = ([f"rows/{n}" for n in ROW_NAMES] + ["basis"] + [f"information_bases/{n}" for n in INFO_BASES]
+              + ["factors/peak", "factors/thermal", "fractions", "ratios", "eta_default/strain_wave", "eta_default/planetary", "boxes/diameter_from",
+                 "boxes/diameter_to", "elbow_demand/static", "elbow_demand/s3", "elbow_demand/speed", "shaft/tau_over_sigma_y",
+                 "sensitivity/d45_diameter", "sensitivity/d45_motors", "sensitivity/hold"])
 MOTOR_READ = ("/id", "/manufacturer", "/model", "/variant", "/category", "/frameless", "/ratings", "/physical/mass_g", "/physical/outer_diameter_mm",
               "/physical/length_mm", "/motor/rotor_inertia_gcm2", "/motor/ke_v_per_krpm", "/extra/max_mechanical_speed_rpm", "/extra/stack_length_mm",
               "/extra/stall_torque_continuous_nm", "/suspect_fields")
@@ -74,6 +87,7 @@ INPUTS_DECL = Inputs(
        f"{DEMAND_INPUTS}#/payloads/design/value", f"{DEMAND_INPUTS}#/elbow/flexion_max/value", "snapshot#/elbow_extension",
        f"{YAW_ROOM}#/a2/baseline", f"{YAW_ROOM}#/profile/s_mm", f"{YAW_ROOM}#/profile/r_box_mm", f"{YAW_ROOM}#/ends", f"{YAW_ROOM}#/values/joint_station_mm",
        f"{YAW_ROOM}#/values/yield_strength_MPa", f"{YAW_ROOM}#/values/pinch_station_mm", f"{YAW_ROOM}#/values/pinch_half_width_mm",
+       f"{YAW_ROOM}#/values/station_step_mm",
        f"{ELBOW_ROOM}#/rows", f"{PACKAGING_INPUTS}#/bus/nominal/value"]
     + [f"snapshot#/{s}_{k}" for s in SEGMENTS for k in sd.SEG_KEYS], [])
 
@@ -194,8 +208,13 @@ def demand(root) -> dict:
     static = float(get(root, f"{DEMAND}#/D4/{AXIS}/static_Nm/design"))
     speeds = get(root, f"{DEMAND}#/D4/{AXIS}/D1_peak_speed_rad_s")
     fp, ft = float(inp(root, "factors/peak")), float(inp(root, "factors/thermal"))
+    basis = [str(n) for n in inp(root, "basis")]
+    info = {k: [str(n) for n in inp(root, f"information_bases/{k}")] for k in INFO_BASES}
+    for n in basis + [n for v in info.values() for n in v]:
+        if n not in ROW_NAMES:
+            raise StopAndAsk(f"{INPUTS}: the row set names {n!r}, which is not one of its rows {ROW_NAMES}")
     rows = {}
-    for name in ("basis_loaded", "basis_unloaded", "info_loaded"):
+    for name in ROW_NAMES:
         spec = inp(root, f"rows/{name}")
         w, p = float(spec["omega_deg_s"]), spec["payload"]
         key = f"{w:g}"
@@ -203,10 +222,11 @@ def demand(root) -> dict:
             raise StopAndAsk(f"{DEMAND} holds no peak speed for yaw at {key} deg/s")
         sw = swing_peak(trials, w, p)
         rows[name] = {"omega_deg_s": w, "payload": p, "swing_peak_Nm": sw, "static_Nm": static, "omega_out_rad_s": float(speeds[key]),
-                      "T_out_pk_Nm": fp * sw, "T_out_cont_Nm": ft * static, "basis": name.startswith("basis"),
+                      "T_out_pk_Nm": fp * sw, "T_out_cont_Nm": ft * static, "basis": name in basis,
                       "addresses": {"swing_peak": f"{DEMAND}#/D3/trials (max |peaks/{AXIS}/tau_Nm| at {key} deg/s, payload {p})",
                                     "static": f"{DEMAND}#/D4/{AXIS}/static_Nm/design", "omega": f"{DEMAND}#/D4/{AXIS}/D1_peak_speed_rad_s/{key}"}}
-    return {"rows": rows, "factors": {"peak": fp, "thermal": ft}, "summary_check": {k: float(x) for k, x in summary.items()}}
+    return {"rows": rows, "basis": basis, "information_bases": info, "factors": {"peak": fp, "thermal": ft},
+            "summary_check": {k: float(x) for k, x in summary.items()}}
 
 
 def arm_inertia_axis3(root) -> dict:
@@ -245,6 +265,21 @@ def utilizations(m, g, row) -> dict:
     return {"u": u, "worst": max(u, key=u.get), "worst_u": max(u.values()), "T_m_pk_Nm": T_m_pk, "T_m_cont_Nm": T_m_cont, "omega_m_rpm": w_m * RPM}
 
 
+def hold_utilizations(g, row, u) -> dict:
+    """S-H: the static hold carried by a brake or a self-locking stage. The motor's continuous row (the static hold) is dropped and its peak rows kept;
+    the reducer's hold is checked against its repeated-peak torque where published, else its rated torque (`reducer_hold` replaces `reducer_cont`)."""
+    cap = g["rep_nm"] if g["rep_nm"] is not None else g["rated_nm"]
+    out = {k: x for k, x in u.items() if k not in ("motor_cont", "reducer_cont")}
+    out["reducer_hold"] = row["T_out_cont_Nm"] / cap
+    return {"u": out, "worst": max(out, key=out.get), "worst_u": max(out.values())}
+
+
+def verdict(res: dict, names) -> dict:
+    """A concept's verdict at a row set: it passes when every row of every named row passes; its worst row and the speed row it falls on."""
+    at = max(names, key=lambda n: res[n]["worst_u"])
+    return {"pass": bool(all(res[n]["worst_u"] <= 1.0 for n in names)), "worst_u": _r(res[at]["worst_u"]), "worst_row": res[at]["worst"], "at": at}
+
+
 def boxes(root, d_lo, d_hi) -> list:
     out = []
     for b in get(root, f"{YAW_ROOM}#/a2/baseline"):
@@ -264,7 +299,9 @@ def elbow_left(rows, lower_end_below_sjc):
             "cylinders_D_length_mm": {f"{c['D_mm']:g}": c["length_mm"] for c in row["cylinders"]}}
 
 
-def screen(root, motors_, reducers_, boxes_, fractions, rows, I_arm, elbow_rows) -> list:
+def screen(root, motors_, reducers_, boxes_, fractions, rows, I_arm, elbow_rows, info_bases=None) -> list:
+    info_bases = info_bases or {}
+    basis_names = [n for n in rows if rows[n]["basis"]]
     out = []
     for bx in boxes_:
         D, L = bx["D_mm"], bx["L_mm"]
@@ -278,8 +315,8 @@ def screen(root, motors_, reducers_, boxes_, fractions, rows, I_arm, elbow_rows)
                     if m["od_mm"] > D + 1e-9 or m["length_mm"] > (1.0 - f) * L + 1e-9:
                         continue
                     res = {name: utilizations(m, g, row) for name, row in rows.items()}
-                    basis = [res[n] for n in rows if rows[n]["basis"]]
-                    worst = max(basis, key=lambda r: r["worst_u"])
+                    held = {name: hold_utilizations(g, rows[name], r["u"]) for name, r in res.items()}
+                    worst = verdict(res, basis_names)
                     length = m["length_mm"] + g["length_mm"]
                     J = (m["rotor_gcm2"] or 0.0) + (g["inertia_gcm2"] or 0.0)
                     refl = g["N"] ** 2 * J * 1e-7
@@ -292,8 +329,14 @@ def screen(root, motors_, reducers_, boxes_, fractions, rows, I_arm, elbow_rows)
                                 "rows": {n: {"u": {k: _r(x) for k, x in r["u"].items()}, "worst": r["worst"], "worst_u": _r(r["worst_u"]),
                                              "T_m_pk_Nm": _r(r["T_m_pk_Nm"], 5), "T_m_cont_Nm": _r(r["T_m_cont_Nm"], 5), "omega_m_rpm": _r(r["omega_m_rpm"], 1)}
                                          for n, r in res.items()},
-                                "basis_worst_u": _r(worst["worst_u"]), "basis_worst_row": worst["worst"],
-                                "pass": bool(all(r["worst_u"] <= 1.0 for r in basis)),
+                                "basis_worst_u": worst["worst_u"], "basis_worst_row": worst["worst_row"], "basis_worst_at": worst["at"],
+                                "pass": worst["pass"],
+                                "information": {k: verdict(res, names) for k, names in info_bases.items()},
+                                "unused_length_mm": _r(L - length, 2),
+                                "S_H": {"rows": {n: {"u": {k: _r(x) for k, x in h["u"].items()}, "worst": h["worst"], "worst_u": _r(h["worst_u"])}
+                                                 for n, h in held.items()},
+                                        "basis": verdict(held, basis_names),
+                                        "information": {k: verdict(held, names) for k, names in info_bases.items()}},
                                 "elbow_left": elbow_left(elbow_rows, bx["below_sjc_mm"][0] + length),
                                 "elbow_left_at_box_end": elbow_left(elbow_rows, bx["below_sjc_mm"][1])})
     out.sort(key=lambda c: (c["box"]["D_mm"], c["basis_worst_u"], c["motor"], c["reducer"], c["reducer_row"], c["fraction"]))
@@ -364,36 +407,114 @@ def output_path(root, rows, boxes_) -> dict:
                             "fits": bool(d / 2.0 <= rmin[1])}}
 
 
+def concept_key(c) -> dict:
+    return {"box_D_mm": c["box"]["D_mm"], "fraction": c["fraction"], "motor": c["motor"], "reducer": c["reducer"], "reducer_row": c["reducer_row"],
+            "ratio": c["ratio"]}
+
+
+def shortfalls(rows_u: dict, names) -> dict:
+    """Every failing row (u > 1) at the named speed rows, as u - 1 in per cent."""
+    return {n: {k: _r(100.0 * (x - 1.0), 1) for k, x in rows_u[n]["u"].items() if x is not None and x > 1.0} for n in names}
+
+
+def per_box_summary(concepts, bxs, pick, names, rows_of=lambda c: c["rows"]) -> dict:
+    """Per box: how many concepts are screened and pass at a verdict (pick(c) -> {pass, worst_u, ...}), the best passing one, and the three closest
+    failures with every failing row at the verdict's speed rows."""
+    out = {}
+    for bx in bxs:
+        cs = sorted((c for c in concepts if c["box"]["D_mm"] == bx["D_mm"]),
+                    key=lambda c: (pick(c)["worst_u"], c["motor"], c["reducer"], c["reducer_row"], c["fraction"]))
+        passing = [c for c in cs if pick(c)["pass"]]
+        fails = [c for c in cs if not pick(c)["pass"]][:3]
+        out[f"{bx['D_mm']:g}"] = {
+            "box": bx, "concepts_screened": len(cs), "passing": len(passing),
+            "best": ({**concept_key(passing[0]), "verdict": pick(passing[0]), "length_mm": passing[0]["length_mm"], "mass_g": passing[0]["mass_g"],
+                      "unused_length_mm": passing[0]["unused_length_mm"]} if passing else None),
+            "closest_failures": [{"motor": c["motor"], "reducer": c["reducer"], "ratio": c["ratio"], "fraction": c["fraction"], "worst_u": pick(c)["worst_u"],
+                                  "worst_row": pick(c)["worst_row"], "at": pick(c)["at"], "length_mm": c["length_mm"], "mass_g": c["mass_g"],
+                                  "unused_length_mm": c["unused_length_mm"], "shortfalls_pct": shortfalls(rows_of(c), names)} for c in fails]}
+    return out
+
+
+def d45_box(root, D: float) -> dict:
+    """S-D45's box: yaw_room's own box function over the committed baseline profile (the stations from the yaw stage's lower face to the elbow zone at
+    Group A's step, data/shoulder/yaw_room.json by address), as Group A builds its baseline boxes."""
+    s = [float(x) for x in get(root, f"{YAW_ROOM}#/profile/s_mm")]
+    rb = get(root, f"{YAW_ROOM}#/profile/r_box_mm")
+    ends = get(root, f"{YAW_ROOM}#/ends")
+    jst = float(get(root, f"{YAW_ROOM}#/values/joint_station_mm"))
+    step = float(get(root, f"{YAW_ROOM}#/values/station_step_mm"))
+    pz = (float(get(root, f"{YAW_ROOM}#/values/pinch_station_mm")), float(get(root, f"{YAW_ROOM}#/values/pinch_half_width_mm")))
+    prof = dict(zip(s, rb))
+    s_bl = yr.samples(float(ends["stage_lower_face_s_mm"]), float(ends["elbow_zone_upper_face_s_mm"]), step)
+    missing = [x for x in s_bl if x not in prof]
+    if missing:
+        raise StopAndAsk(f"{YAW_ROOM}#/profile lacks the baseline stations {missing[:3]}")
+    b = yr.boxes(s_bl, [prof[x] for x in s_bl], [float(D)], pz)[0]
+    for z in ("overall", "above", "through", "below"):
+        if b[z]["s_mm"]:
+            b[z]["below_sjc_mm"] = [_r(x - jst, 3) for x in b[z]["s_mm"]]
+    margin = min(prof[x] for x in s_bl if b["overall"]["s_mm"] and b["overall"]["s_mm"][0] - 1e-9 <= x <= b["overall"]["s_mm"][1] + 1e-9) - D / 2.0 \
+        if b["overall"]["s_mm"] else None
+    return {**b, "least_radial_margin_mm": _r(margin, 3), "stations": len(s_bl)}
+
+
 def build(root: Path = ROOT) -> dict:
     root = Path(root)
     bus = float(get(root, f"{PACKAGING_INPUTS}#/bus/nominal/value"))
     eta_default = {"strain_wave": float(inp(root, "eta_default/strain_wave")), "planetary": float(inp(root, "eta_default/planetary"))}
     dem = demand(root)
     rows = dem["rows"]
+    basis_names, info = dem["basis"], dem["information_bases"]
     ms, gs = motors(root, bus), reducers(root, eta_default)
     bxs = boxes(root, float(inp(root, "boxes/diameter_from")), float(inp(root, "boxes/diameter_to")))
     fractions = [float(x) for x in inp(root, "fractions")]
     ratios = [float(x) for x in inp(root, "ratios")]
     I_arm = arm_inertia_axis3(root)
     elbow_rows = get(root, f"{ELBOW_ROOM}#/rows")
-    concepts = screen(root, ms, gs, bxs, fractions, rows, I_arm, elbow_rows)
-    per_box = {}
-    for bx in bxs:
-        cs = [c for c in concepts if c["box"]["D_mm"] == bx["D_mm"]]
-        passing = [c for c in cs if c["pass"]]
-        fails = [c for c in cs if not c["pass"]][:3]
-        per_box[f"{bx['D_mm']:g}"] = {
-            "box": bx, "concepts_screened": len(cs), "passing": len(passing),
-            "best": passing[0] if passing else None,
-            "closest_failures": [{"motor": c["motor"], "reducer": c["reducer"], "ratio": c["ratio"], "fraction": c["fraction"], "basis_worst_u": c["basis_worst_u"],
-                                  "length_mm": c["length_mm"], "mass_g": c["mass_g"],
-                                  "shortfalls_pct": {n: {k: _r(100.0 * (x - 1.0), 1) for k, x in r["u"].items() if x is not None and x > 1.0}
-                                                     for n, r in c["rows"].items()}} for c in fails]}
+    concepts = screen(root, ms, gs, bxs, fractions, rows, I_arm, elbow_rows, info)
+    basis_pick = lambda c: {"pass": c["pass"], "worst_u": c["basis_worst_u"], "worst_row": c["basis_worst_row"], "at": c["basis_worst_at"]}  # noqa: E731
+    per_box = per_box_summary(concepts, bxs, basis_pick, basis_names)
+    information = {k: {"rows": names, "passing": [concept_key(c) for c in concepts if c["information"][k]["pass"]],
+                       "per_box": per_box_summary(concepts, bxs, lambda c, k=k: c["information"][k], names)} for k, names in info.items()}
+
+    # ---- S-H: the static hold on a brake (every concept of the basis screen, re-judged) ----
+    sh_rows = lambda c: c["S_H"]["rows"]  # noqa: E731
+    s_h = {"rule": "the static hold is carried by a brake or a self-locking stage [design, the arm speed source brief, T6]: motor_cont dropped (the motor's "
+                   "continuous duty is unchecked until a duty cycle exists, adr-0009's recurrence class), the peak rows kept; the reducer's hold against its "
+                   "repeated-peak torque where published, else its rated torque (reducer_hold). The brake is not sized: unused_length_mm is the box's length "
+                   "less the concept's",
+           "passing": [concept_key(c) for c in concepts if c["S_H"]["basis"]["pass"]],
+           "pass_that_failed_at_the_basis": [concept_key(c) for c in concepts if c["S_H"]["basis"]["pass"] and not c["pass"]],
+           "per_box": per_box_summary(concepts, bxs, lambda c: c["S_H"]["basis"], basis_names, sh_rows),
+           "information": {k: {"passing": [concept_key(c) for c in concepts if c["S_H"]["information"][k]["pass"]],
+                               "per_box": per_box_summary(concepts, bxs, lambda c, k=k: c["S_H"]["information"][k], names, sh_rows)}
+                           for k, names in info.items()}}
+
+    # ---- S-D45: a Ø45 box with the inputs file's motors (Parker K044) ----
+    D45 = float(inp(root, "sensitivity/d45_diameter"))
+    ids45 = [str(x) for x in inp(root, "sensitivity/d45_motors")]
+    m45 = [m for m in ms if m["id"] in ids45]
+    if sorted(m["id"] for m in m45) != sorted(ids45):
+        raise StopAndAsk(f"{INPUTS}#/sensitivity/d45_motors names an entry that catalog/actuators/ does not hold as a frameless motor")
+    b45 = d45_box(root, D45)
+    bx45 = [{"D_mm": D45, "L_mm": b45["overall"]["length_mm"], "s_mm": b45["overall"]["s_mm"], "below_sjc_mm": b45["overall"]["below_sjc_mm"]}] \
+        if b45["overall"]["s_mm"] else []
+    c45 = screen(root, m45, gs, bx45, fractions, rows, I_arm, elbow_rows, info)
+    s_d45 = {"box": b45, "box_rule": "yaw_room.boxes over data/shoulder/yaw_room.json#/profile at the baseline stations (yaw stage lower face to the elbow zone, "
+                                     "the profile's step), as Group A's a2 baseline",
+             "motors": ids45, "reducers_that_fit": sorted({(g["id"], g["envelope_mm"]) for g in gs if g["envelope_mm"] <= D45 + 1e-9}),
+             "concepts": c45, "passing": [concept_key(c) for c in c45 if c["pass"]],
+             "per_box": per_box_summary(c45, bx45, basis_pick, basis_names),
+             "information": {k: {"passing": [concept_key(c) for c in c45 if c["information"][k]["pass"]],
+                                 "per_box": per_box_summary(c45, bx45, lambda c, k=k: c["information"][k], names)} for k, names in info.items()},
+             "with_S_H": {"passing": [concept_key(c) for c in c45 if c["S_H"]["basis"]["pass"]],
+                          "per_box": per_box_summary(c45, bx45, lambda c: c["S_H"]["basis"], basis_names, sh_rows)}}
     excluded = {"motors": [{"id": m["id"], "od_mm": m["od_mm"], "length_mm": m["length_mm"],
                             "fits_a_box": any(m["od_mm"] <= b["D_mm"] and m["length_mm"] <= 0.7 * b["L_mm"] for b in bxs)} for m in ms],
                 "reducers": sorted({(g["id"], g["envelope_mm"]) for g in gs if not any(g["envelope_mm"] <= b["D_mm"] for b in bxs)})}
     return {
-        "schema": "yaw-concepts/1", "generated_by": "analysis/yaw_concepts.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
+        "schema": "yaw-concepts/2", "generated_by": "analysis/yaw_concepts.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
         "inputs_file": INPUTS, "bus_v": bus, "eta_default": eta_default, "fractions": fractions, "ratios": ratios,
         "demand": dem, "arm_inertia_axis3": I_arm,
         "elbow_demand": {"static_Nm": inp(root, "elbow_demand/static"), "s3_Nm": inp(root, "elbow_demand/s3"), "speed_rad_s": inp(root, "elbow_demand/speed")},
@@ -402,10 +523,12 @@ def build(root: Path = ROOT) -> dict:
         "requirement": requirement(rows, bxs, fractions, ratios, eta_default),
         "stack_lines": stack_lines(ms),
         "concepts": concepts, "passing": [c for c in concepts if c["pass"]], "per_box": per_box,
+        "information": information, "S_H": s_h, "S_D45": s_d45,
         "output_path": output_path(root, rows, bxs),
         "rules": {"screen": "adr-0009 D4's task factors as a screen; reducer torque against the repeated peak where published, else the rated torque (Joe, 2026-12-02); motor T_rep = T_cont (adr-0009 D6)",
                   "fit": "reducer envelope and motor O.D. at most the box's D; reducer length at most f L, motor length at most (1 - f) L; lengths add with no allowance for a coupling or bearing",
-                  "basis": "a concept passes when every row passes at both basis rows; the 360 deg/s row is information only (Amendment 1)",
+                  "basis": "a concept passes when every row passes at every row of the inputs file's basis (arm speed source brief, Amendment 1: 180 deg/s with "
+                           "1 kg and 331.8 deg/s unloaded); every other row, and each information basis (memo 82's 180 / 540), is information only",
                   "elbow_left": "data/shoulder/yaw_elbow_room.json's row at the first start station at or below the concept's (or its box's) lower end; its largest-volume cylinder"},
     }
 

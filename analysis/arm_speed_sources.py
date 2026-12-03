@@ -39,6 +39,7 @@ MINJERK_PEAK_OVER_MEAN = 1.875   # a minimum-jerk stroke's peak over its mean sp
 DEG = math.pi / 180.0
 # memo 82's one loaded-passing concept, found by its catalog ids, box and split (yaw_concepts.json#/concepts)
 CONCEPT_103 = {"motor": "parker-k032100-7y", "reducer": "maxon-gp-32-hp", "ratio": 103, "box_D_mm": 32.0, "fraction": 0.5}
+MEMO82_UNLOADED_DEG_S = 540.0      # memo 82's unloaded basis row, at which memo 83 stated the 205.13 deg/s limit
 
 INPUTS_DECL = Inputs([f"{EXTRACT}#/rows", f"{EXTRACT}#/context", f"{DEMAND_INPUTS}#/speed/sourced",
                       f"{DEMAND}#/D4/3/D1_peak_speed_rad_s", f"{DEMAND}#/D4/3/D3_swing_peak_speed_rad_s", f"{YAW_CONCEPTS}#/concepts",
@@ -98,12 +99,14 @@ def cardan_bound(rows, context, r1) -> dict:
 
 
 def concept_103_limit(concepts, demand_rows) -> dict:
-    """The stroke speed at which the 103:1 concept's worst speed row reaches u = 1, from its unloaded basis row (u linear in speed)."""
+    """The stroke speed at which the 103:1 concept's worst speed row reaches u = 1, from memo 82's unloaded row (540 deg/s, no payload; u linear in
+    speed). The row is found by its speed and payload, not its name: since the arm speed source brief's Amendment 1 it is an information row."""
     c = next(c for c in concepts if c["motor"] == CONCEPT_103["motor"] and c["reducer"] == CONCEPT_103["reducer"]
              and c["ratio"] == CONCEPT_103["ratio"] and c["box"]["D_mm"] == CONCEPT_103["box_D_mm"] and c["fraction"] == CONCEPT_103["fraction"])
-    u = c["rows"]["basis_unloaded"]["u"]
+    name = next(n for n, r in demand_rows.items() if float(r["omega_deg_s"]) == MEMO82_UNLOADED_DEG_S and r["payload"] == "none")
+    u = c["rows"][name]["u"]
     worst = max(("reducer_speed", "motor_speed"), key=lambda k: u[k])
-    speed = demand_rows["basis_unloaded"]["omega_deg_s"]
+    speed = demand_rows[name]["omega_deg_s"]
     return {"row": worst, "u_at_row": u[worst], "row_deg_s": speed, "limit_deg_s": speed / u[worst]}
 
 
