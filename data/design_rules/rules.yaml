@@ -1,0 +1,64 @@
+# Authored (design-rules/1; adr-0024 D9). The provisional in-house design rules: the values every v1 design is drawn to before the DMC2 is
+# qualified. adr-0024 holds the reasoning and governs; a change to it that moves a value here edits this file in the same commit. adr-0023
+# (rm.v1-design-rules) confirms or amends these values against measured capability, never by superseding adr-0024. Lengths in mm unless stated.
+schema: design-rules/1
+status: provisional
+
+standards:
+  units: {value: metric, unit: null, source: [{record: adr-0024, clause: D1}]}
+  fits: {value: ISO 286, unit: null, source: [{record: adr-0024, clause: D1}]}
+  general_tolerance: {value: ISO 2768-mK, unit: null, source: [{record: adr-0024, clause: D1}], note: "untoleranced dimensions"}
+
+capability:
+  position_one_setup: {value: 0.05, unit: mm, form: "+/-", source: [{record: adr-0024, clause: D2}]}
+  position_between_setups: {value: 0.1, unit: mm, form: "+/-", source: [{record: adr-0024, clause: D2}], note: "unless a datum scheme carries the relation across setups"}
+  interpolated_bore_diameter: {value: 0.03, unit: mm, form: "+/-", source: [{record: adr-0024, clause: D2}]}
+  interpolated_bore_roundness: {value: 0.02, unit: mm, source: [{record: adr-0024, clause: D2}]}
+  reamed_bore_fit: {value: H7, unit: null, source: [{record: adr-0024, clause: D2}], note: "reamer sizes on hand only (location.dowel_diameters)"}
+  face_flatness: {value: 0.05, unit: mm, per: {value: 100, unit: mm}, source: [{record: adr-0024, clause: D2}]}
+  finish_general: {value: 3.2, unit: um Ra, source: [{record: adr-0024, clause: D2}]}
+  finish_seats: {value: 1.6, unit: um Ra, source: [{record: adr-0024, clause: D2}]}
+
+seats:
+  default: {value: clearance fit with anaerobic retaining compound, unit: null, source: [{record: adr-0024, clause: D3(a)}]}
+  retaining_clearance_max: {value: null, unit: mm, source_needed: true, source: [{record: adr-0024, clause: D3(a)}], note: "from the chosen compound's datasheet; chosen with the first seat"}
+  interference_and_transition_fits: {value: deferred, unit: null, source: [{record: adr-0024, clause: D3(b)}], note: "wait for rm.v1-design-rules and rm.v1-press-fits"}
+  operating_temperature_min: {value: 10, unit: degC, source: [{record: adr-0024, clause: D3(e)}]}
+  operating_temperature_max: {value: 40, unit: degC, source: [{record: adr-0024, clause: D3(e)}]}
+  serviceable_retainer_grade: {value: low strength, unit: null, source: [{record: adr-0024, clause: D3(f)}]}
+
+location:
+  dowels_per_interface: {value: 2, unit: null, source: [{record: adr-0024, clause: D5(a)}], note: "one round reamed hole, one slot or diamond pin"}
+  dowel_diameters: {value: [3, 5], unit: mm, source: [{record: adr-0024, clause: D5(b)}], note: "the reamers on hand; another size needs a reamer bought for the record that requires it"}
+  dowel_hole_fit: {value: H7, unit: null, source: [{record: adr-0024, clause: D5(b)}]}
+
+threads:
+  series: {value: metric coarse, unit: null, source: [{record: adr-0024, clause: D6(a)}]}
+  size_min: {value: M2.5, unit: null, source: [{record: adr-0024, clause: D6(a)}]}
+  size_max: {value: M6, unit: null, source: [{record: adr-0024, clause: D6(a)}]}
+  internal_class: {value: 6H, unit: null, source: [{record: adr-0024, clause: D6(a)}]}
+  engagement_min_in_6061: {value: 2.0, unit: x D, source: [{record: adr-0024, clause: D6(b)}]}
+  structural_or_serviced: {value: steel helical insert or through-bolt with nut, unit: null, source: [{record: adr-0024, clause: D6(c)}]}
+  threadlocker: {value: medium strength, unit: null, source: [{record: adr-0024, clause: D6(d)}]}
+
+machine:
+  travel_x: {value: 304.8, unit: mm, source: [{record: adr-0024, clause: D7(a)}], note: "12 in"}
+  travel_y: {value: 177.8, unit: mm, source: [{record: adr-0024, clause: D7(a)}], note: "7 in"}
+  travel_z: {value: 139.7, unit: mm, source: [{record: adr-0024, clause: D7(a)}], note: "5.5 in"}
+  table_to_spindle_max: {value: 158.75, unit: mm, source: [{record: adr-0024, clause: D7(a)}], note: "6.25 in"}
+  vise_opening: {value: 101.6, unit: mm, source: [{record: adr-0024, clause: D7(a)}], note: "4 in"}
+  vise_jaw_width: {value: 73.7, unit: mm, approximate: true, source: [{record: adr-0024, clause: D7(a)}], note: "about 2.9 in"}
+  vise_height: {value: null, unit: mm, source_needed: true, source: [{record: adr-0024, clause: Consequences}]}
+
+dfm:
+  smallest_general_tool: {value: 3, unit: mm, source: [{record: adr-0024, clause: D7(b)}]}
+  internal_corner_radius_min: {value: 1.6, unit: mm, source: [{record: adr-0024, clause: D7(b)}]}
+  small_tool_depth_max: {value: 2.0, unit: x D, source: [{record: adr-0024, clause: D7(b)}], note: "1 mm and 2 mm tools, local features only, until the cut test records parameters"}
+  pocket_depth_max: {value: 4.0, unit: x tool D, source: [{record: adr-0024, clause: D7(c)}]}
+  drill_depth_max: {value: 6.0, unit: x hole D, source: [{record: adr-0024, clause: D7(c)}]}
+  wall_min: {value: 1.5, unit: mm, source: [{record: adr-0024, clause: D7(c)}]}
+  wall_min_local: {value: 1.0, unit: mm, source: [{record: adr-0024, clause: D7(c)}], note: "short walls only"}
+  setups_max_normal: {value: 3, unit: null, source: [{record: adr-0024, clause: D7(e)}]}
+
+waits_for_qualification:
+  measurement_resolution_ratio: {value: 10, unit: null, source: [{record: adr-0024, clause: D8}], note: "metrology must resolve a tenth of the tolerance it verifies"}
