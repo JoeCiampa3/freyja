@@ -224,7 +224,7 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
 
 - c, the sternoclavicular offset [source needed]. The levers, T_cap and Δθ_res move with it.
 - The placement check (D4f), and with it roll's cable tension through the corridor.
-- A source for the speed rows (D4e). Valevicius 2019's tables would give daily-task peaks.
+- A source for the loaded speed row (D4e). The unloaded row is sourced (Amendments, 2026-12-02, second entry). Valevicius 2018, the tasks' paper, may give the objects' masses.
 - Axis-3 span and the mechanical stops of all three axes over R.
 - How the humerus's room is shared between yaw and the elbow drive (memo 81 findings 2 and 3), and the column's route past the elbow's flexion keep-out M3.
 - The shoulder mounts' moment rating (adr-0008 D6h).
@@ -249,3 +249,11 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
   - **(3) The Open item "the dip at 85 to 95 mm below the SJC: fold or cut artefact" is closed: neither.** It is an unlabelled hole of 5 voxels inside the arm's cache, about 32 mm from the skin (memo 81 finding 1). The ledger's rows 120 and 130 are wrong by it until `tools/envelope`'s pinholes are fixed; the coaxial room is not.
   - **(4) The elbow's flexion keep-out M3 reaches axis 3** from about 145 mm below the SJC and covers it from 192 mm to the elbow zone (memo 81 finding 3). So the Ø44 box is the humerus's only coaxial room, and yaw and the elbow drive compete for it. The new Open item replaces the closed one.
   - Cause: memo 81 and Joe, 2026-12-02.
+- 2026-12-02 (second entry). D4(e), after memo 83 (the arm speed source brief, Group A); Joe's rulings, by chat.
+  - **(1) The unloaded basis row becomes 331.8 deg/s** (was 540) [sourced floor]. It is Valevicius et al. 2019 (accepted manuscript, open; `data/shoulder/sources/valevicius2019.yaml`), Table 2, Cup Transfer, Movement 3, shoulder flexion/extension, the mean of per-trial peak angular velocities, 221.8 deg/s, plus 2 SD (55.0 deg/s, between participants): 331.8 deg/s, about the 97.5th percentile of participants' mean peaks if they are normal (assumed; the paper gives no distribution). Rows 132 and 133 of the YAML. 540 deg/s stays in the speed family as the expressive row, information only.
+  - **(2) The loaded basis row stays 180 deg/s with 1 kg** [design]. The paper prints no object mass and does not separate the reach from the transport, so it neither supports nor refutes it. 221.8 deg/s (R1) enters the family as information.
+  - **(3) What the row is.** It comes from pick-and-place tasks in 20 healthy adults (mean age 25.8). It is a floor for lifelike motion, not a ceiling: gesture and waving are not in the paper. Taking it as the basis gives up fast expressive arm motion in v1, as far as 540 exceeds it.
+  - **(4) The mapping.** The paper's velocities are rates of Cardan angles. The shoulder flexion/extension rate is taken as the humerus's peak angular speed (memo 83's direct mapping). If abduction is the middle angle, the humerus turns at least 0.880 times as fast at that instant (cos 28.4°), so at least 291.9 deg/s at the new row: the mapping decides no row.
+  - **(5) Factual correction.** D4(e)'s "100 to 221 deg/s from a secondary citation of Valevicius 2019, unverified" is verified against the manuscript: shoulder flexion/extension 100.4 (Cup, Movement 2) to 221.8 (Cup, Movement 3).
+  - **(6) Checks.** Memo 83's Group A gate table is accepted. Two of its cells, 221.8 ± 55.0 and 178.7 ± 54.2 (Table 2, PDF page 31), were checked by Claude against the PDF on 2026-12-02, with the table's other shoulder and trunk cells for Cup Transfer; all match the YAML. That is Claude's reading of one page, not an independent second reader.
+  - Cause: memo 83 and Joe, 2026-12-02.

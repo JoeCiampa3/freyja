@@ -141,3 +141,33 @@ Two sensitivities, each its own block in `yaw_concepts.json`, neither changing t
 ## Prerequisites for Joe
 
 - `CLAUDE.md`'s Current Ariadne brief line points here. Commit, then prompt Code in a fresh session with this path, its `sha256sum` prefix and "T0, then Group A".
+
+## Amendment 1 (2026-12-02, after memo 83; Group B's rows)
+
+Joe signed off Checkpoint A (memo 83's gate table) and named Group B's rows, by chat; adr-0025's Amendments entry of 2026-12-02 (second entry) records them. Group A is done. Group B may start. Its prompt need not name rows: this amendment does.
+
+### The rows (replaces "Group B starts only after Joe names its rows")
+
+- **Basis:** 180 deg/s loaded with 1 kg [design], and **331.8 deg/s unloaded** [sourced floor: R2, `valevicius2019.yaml#/rows` 132 and 133]. Every pass and fail in Group B is judged at this basis.
+- **Information, reported beside the basis and deciding nothing:**
+  - 540 deg/s unloaded (the old basis, the expressive row);
+  - 360 deg/s loaded (the old loaded row);
+  - R1 = 221.8 deg/s unloaded (row 132).
+- **T4:** add 221.8 and 331.8 to `demand.yaml#/speed/family` (the family becomes 180, 221.8, 331.8, 360, 540, 720). Each new entry's source points to the YAML rows by address and to adr-0025's amendment. Do not interpolate between rows: `demand.json` holds a row for each speed.
+- **T6's basis** is these rows, set by the inputs file, not code (as the brief says). The yaw screen's rows at 180 / 540 from memo 82 stay in `yaw_concepts.json` as the information block.
+
+### Settled by Joe, not to be re-asked
+
+- The mapping is direct: the shoulder flexion/extension rate is the humerus's peak speed (memo 83 question 2).
+- Tables 3 and 4 of the paper stay untyped (question 3).
+- The version of record is not needed (question 5). Valevicius 2018 is not part of this brief.
+
+### Report at Checkpoint B, in addition
+
+- For the concept that came closest at memo 82's basis (K032100 on a GP 32 HP, 3-stage 51:1, Ø32 box), its utilisation on every row at the new basis. Say which rows were binding at 540 and are no longer, and which do not depend on the speed row at all.
+- Which concepts pass at S-H and S-D45, and on which row the others still fail.
+- Whether the sourced row, as the unloaded basis, leaves pitch and roll's 2026-11-29 packaging verdicts unchanged or improves them. Report only: the packaging rerun is a later brief (decision 5).
+
+### Decision this amendment makes (Joe approves it by committing it)
+
+6. Group B's basis is 180 deg/s loaded and 331.8 deg/s unloaded; 540 deg/s unloaded, 360 deg/s loaded and 221.8 deg/s are information.
