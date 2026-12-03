@@ -160,3 +160,7 @@ A candidate is admissible when every row that can close has u ≤ 1. Choosing am
 - *The factor typed into the part record.* A hand-typed copy (CONVENTIONS section 1).
 - *The class on the thread's joint record.* It needs a schema change for one field. The factor table keys the class by `jnt.` id.
 - *A new spec record kind.* As 0019 D5.
+
+## Amendments
+
+- 2026-12-03. D6's first default (no T_rep: T_rep = T_cont) is amended by adr-0046 for gearless electromagnetic elements (frameless motor kits): for those, T_rep = T_mom, with the thermal row carrying every swing case as continuous. Every other element keeps the default. Cause: memo 84 and Joe, 2026-12-03.

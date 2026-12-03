@@ -257,3 +257,9 @@ The worst is up to about 1.35 × F_cap. A yield force above the cap breaks the i
   - **(5) Factual correction.** D4(e)'s "100 to 221 deg/s from a secondary citation of Valevicius 2019, unverified" is verified against the manuscript: shoulder flexion/extension 100.4 (Cup, Movement 2) to 221.8 (Cup, Movement 3).
   - **(6) Checks.** Memo 83's Group A gate table is accepted. Two of its cells, 221.8 ± 55.0 and 178.7 ± 54.2 (Table 2, PDF page 31), were checked by Claude against the PDF on 2026-12-02, with the table's other shoulder and trunk cells for Cup Transfer; all match the YAML. That is Claude's reading of one page, not an independent second reader.
   - Cause: memo 83 and Joe, 2026-12-02.
+- 2026-12-03. D4(c) and D4(f), after memo 84 (the arm speed source brief, Group B); Joe's rulings.
+  - **(1) No yaw concept passes at the sourced basis** (180 deg/s with 1 kg; 331.8 deg/s unloaded), under the hold-by-brake sensitivity, or in a Ø45 box. The closest concepts fail only on defaults: the motor's T_rep = T_cont (adr-0009 D6) and maxon's continuous input speed taken as a maximum. adr-0046 replaces the first for frameless kits.
+  - **(2) The Ø45 box with Parker's K044 is closed.** The box is 97.67 mm long with no radial margin, and no concept passes in it.
+  - **(3) Pitch and roll at 180 / 331.8, report only:** every top-three pitch entry passes (7 of 9 failed at 180 / 540), and roll's pass at lower utilisation. The packaging rerun at the sourced basis is the shoulder rerun brief's Group B.
+  - **(4)** Memo 84's gate table is accepted.
+  - Cause: memo 84 and Joe, 2026-12-03.
