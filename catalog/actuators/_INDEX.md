@@ -1,4 +1,4 @@
-# CubeMars actuator catalog: index
+# Actuator catalog: index
 
 50 entries (47 CubeMars; 3 Parker K032 frameless kits added for the yaw concept brief, Group B, 2026-12-02), schema `actuator-spec/v1` (see `_SCHEMA.md`). Each row links to a per-SKU file whose YAML front matter holds the full data. Torque and speed are at the output. Values separated by '/' correspond to the listed voltages, in order.
 
