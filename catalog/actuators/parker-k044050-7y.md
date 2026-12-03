@@ -79,6 +79,10 @@ environment:
   operating_temp_min_c: null
   operating_temp_max_c: null
   noise_db_at_65cm: null
+price_usd:
+  value: null
+  source_needed: true
+  note: Parker publishes no price for its frameless kit motors (Bayside quotes them). No public price was found for this winding on 2026-12-03; a distributor lists the K032100 only under other winding numbers, which are not this unit
 extra:
   stall_torque_continuous_nm: 0.21
   stack_length_mm: 12.7

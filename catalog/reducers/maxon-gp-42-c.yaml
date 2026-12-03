@@ -28,6 +28,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 260, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 41.0, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 364.23, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/203113", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 203113"}
 - ratio: {value: 4.3, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 4.333333, source: "S1 p.439, gearhead data, 2 Absolute reduction 13/3"}
   stages: {value: 1, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -42,6 +43,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 260, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 41.0, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 6, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 6.0, source: "S1 p.439, gearhead data, 2 Absolute reduction 6/1"}
   stages: {value: 1, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -56,6 +58,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 260, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 41.0, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 12, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 12.25, source: "S1 p.439, gearhead data, 2 Absolute reduction 49/4"}
   stages: {value: 2, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -70,6 +73,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 360, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 55.5, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 15, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 15.166667, source: "S1 p.439, gearhead data, 2 Absolute reduction 91/6"}
   stages: {value: 2, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -84,6 +88,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 360, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 55.5, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 410.0, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/203116", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 203116"}
 - ratio: {value: 19, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 18.777778, source: "S1 p.439, gearhead data, 2 Absolute reduction 169/9"}
   stages: {value: 2, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -98,6 +103,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 360, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 55.5, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 21, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 21.0, source: "S1 p.439, gearhead data, 2 Absolute reduction 21"}
   stages: {value: 2, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -112,6 +118,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 360, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 55.5, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 26, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 26.0, source: "S1 p.439, gearhead data, 2 Absolute reduction 26"}
   stages: {value: 2, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -126,6 +133,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 360, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 55.5, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 36, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 36.0, source: "S1 p.439, gearhead data, 2 Absolute reduction 36/1"}
   stages: {value: 2, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -140,6 +148,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 360, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 55.5, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 53, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 53.083333, source: "S1 p.439, gearhead data, 2 Absolute reduction 637/12"}
   stages: {value: 3, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -154,6 +163,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 460, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 70.0, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 81, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 81.37037, source: "S1 p.439, gearhead data, 2 Absolute reduction 2197/27"}
   stages: {value: 3, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -168,6 +178,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 460, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 70.0, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 - ratio: {value: 91, source: "S1 p.439, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 91.0, source: "S1 p.439, gearhead data, 2 Absolute reduction 91"}
   stages: {value: 3, source: "S1 p.439, gearhead data, 4 Number of stages"}
@@ -182,6 +193,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 460, source: "S1 p.439, gearhead data, 8 Weight"}
   length_mm: {value: 70.0, source: "S1 p.439, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 42 C on 2026-12-03"}
 notes:
 - "Holds every 1- and 2-stage ratio and, of the 3-stage ratios, the one nearest each of 50, 80 and 100 (the brief's ratio grid); the 4-stage rows (L1 84.5 mm) are omitted."
 - "Mass inertia is printed per ratio."

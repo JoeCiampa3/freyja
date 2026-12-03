@@ -111,10 +111,19 @@ environment:
   operating_temp_min_c:
   operating_temp_max_c:
   noise_db_at_65cm:
+price_usd:          # OPTIONAL (the shoulder rerun brief, T2): the vendor's or a distributor's public price for one unit
+  value:            #   USD, or null where no public price exists (then source_needed: true and a note, in place of currency, source and read)
+  currency:         #   USD
+  source:           #   the page the price was read from
+  read:             #   the date it was read, YYYY-MM-DD, quoted
 extra: {}           # model-specific fields that are not in the schema
 suspect_fields: []  # dotted paths of values that look wrong
 notes: []           # source conflicts, conversions, assumptions
 ```
+
+## Price
+
+`price_usd` is optional, so an entry without it stays valid and the key-order rule of `tests/test_catalog_reducers.py` ignores it. Its shape is `$defs/price` of `docs/schemas/reducer-spec-1.schema.json`, the one definition for both catalogs. A concept's total price in `analysis/yaw_concepts.py` sums the parts that have one and names the parts that do not; a built-up pair counts its kit twice. Where no public price exists, write `{value: null, source_needed: true, note: ...}`, never a guess.
 
 ## Adding a new SKU
 

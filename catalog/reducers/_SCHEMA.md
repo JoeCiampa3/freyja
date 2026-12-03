@@ -40,8 +40,11 @@ ratings:               # one row per ratio
     backdrive_torque_nm:
     mass_g:
     length_mm:                  # the housing's axial length, output shaft excluded unless the note says otherwise
+    price_usd:                  # OPTIONAL (the shoulder rerun brief, T2), per row because a reducer's price depends on its ratio: {value, currency, source, read}
 notes: []
 ```
+
+`price_usd` is the vendor's or a distributor's public price for one unit, in USD: `value`, `currency` (USD), `source` (the page) and `read` (the date it was read, YYYY-MM-DD, quoted). A unit with no public price is `{value: null, source_needed: true, note: ...}`, never a guess. Its schema is `$defs/price` in `docs/schemas/reducer-spec-1.schema.json`, which `actuator-spec/v1`'s optional `price_usd` shares.
 
 ## How Group B reads it
 

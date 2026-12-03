@@ -79,6 +79,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: null
+price_usd:
+  value: 51.9
+  currency: USD
+  source: https://www.cubemars.com/product/ri30-kv260-frameless-torque-motor.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit (read 2026-12-03)
 extra: {}
 suspect_fields:
 - physical.max_torque_density_nm_per_kg

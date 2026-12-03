@@ -38,6 +38,8 @@ def cited(doc):
                 out.append((path, o))
                 return
             for k, v in o.items():
+                if k == "price_usd":                                           # optional; its source is a page URL and its null carries a note: $defs/price in the schema checks it
+                    continue
                 walk(v, f"{path}/{k}")
         elif isinstance(o, list):
             for i, v in enumerate(o):
@@ -101,7 +103,8 @@ def _front_keys(path):
 def test_each_web_motor_entry_has_every_key_of_the_schema_in_order(stem):
     ref, ref_keys = _front_keys(ACTUATORS / "cubemars-ri30-kv260.md")
     fm, ks = _front_keys(ACTUATORS / f"{stem}.md")
-    assert [k for k in ks if not k.startswith("feedback.temperature_sensor.")] == [k for k in ref_keys if not k.startswith("feedback.temperature_sensor.")]
+    skip = ("feedback.temperature_sensor.", "price_usd")                 # price_usd is optional (the shoulder rerun brief, T2), and its null form has other keys
+    assert [k for k in ks if not k.startswith(skip)] == [k for k in ref_keys if not k.startswith(skip)]
     assert fm["id"] == stem and fm["schema"] == "actuator-spec/v1" and fm["frameless"] is True
     for r in fm["ratings"]:
         assert set(r) == set(ref["ratings"][0])

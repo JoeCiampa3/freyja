@@ -29,6 +29,7 @@ ratings:
   backdrive_torque_nm: {value: 0.70, source: "S1 p.172, Table 172-5 (reference values)"}
   mass_g: {value: 120, source: "S1 p.175, Table 175-1 (1U-F)"}
   length_mm: {value: 45.5, source: "S1 p.175, Table 175-1, B (1U-F)", note: "the overall length B, including the 13 mm input shaft E"}
+  price_usd: {value: null, source_needed: true, note: "Harmonic Drive LLC lists no price for the CSF-8-1U-F; contact for a quote (read 2026-12-03)"}
 - ratio: {value: 50, source: "S1 p.170, Table 170-2"}
   absolute_ratio: {value: 50, source: "S1 p.170, Table 170-1 note 1"}
   stages: {value: 1, source: "S1 p.171, Fig. 171-1"}
@@ -44,6 +45,7 @@ ratings:
   backdrive_torque_nm: {value: 0.55, source: "S1 p.172, Table 172-5 (reference values)"}
   mass_g: {value: 120, source: "S1 p.175, Table 175-1 (1U-F)"}
   length_mm: {value: 45.5, source: "S1 p.175, Table 175-1, B (1U-F)"}
+  price_usd: {value: null, source_needed: true, note: "Harmonic Drive LLC lists no price for the CSF-8-1U-F; contact for a quote (read 2026-12-03)"}
 - ratio: {value: 100, source: "S1 p.170, Table 170-2"}
   absolute_ratio: {value: 100, source: "S1 p.170, Table 170-1 note 1"}
   stages: {value: 1, source: "S1 p.171, Fig. 171-1"}
@@ -59,6 +61,7 @@ ratings:
   backdrive_torque_nm: {value: 0.75, source: "S1 p.172, Table 172-5 (reference values)"}
   mass_g: {value: 120, source: "S1 p.175, Table 175-1 (1U-F)"}
   length_mm: {value: 45.5, source: "S1 p.175, Table 175-1, B (1U-F)"}
+  price_usd: {value: null, source_needed: true, note: "Harmonic Drive LLC lists no price for the CSF-8-1U-F; contact for a quote (read 2026-12-03)"}
 notes:
 - "Size 8 is the only CSF-mini size whose body fits a 44 mm room: size 11's phi A is 54 mm (S1 p.175). All three published ratios of size 8 are listed."
 - "The 1U-F gear unit (input shaft, flange output) is the type entered; the 2XH types share the rating table (S1 p.170) and differ in housing."

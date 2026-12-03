@@ -28,6 +28,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 32 HP on 2026-12-03"}
 - ratio: {value: 18, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 17.828571, source: "S1 p.432, gearhead data, 2 Absolute reduction 624/35"}
   stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -42,6 +43,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 336.42, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326659", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326659; the shop marks it NRND (not recommended for new designs)"}
 - ratio: {value: 21, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 21.357143, source: "S1 p.432, gearhead data, 2 Absolute reduction 299/14"}
   stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -56,6 +58,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 336.42, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326660", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326660; the shop marks it NRND (not recommended for new designs)"}
 - ratio: {value: 23, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 23.04, source: "S1 p.432, gearhead data, 2 Absolute reduction 576/25"}
   stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -70,6 +73,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 336.42, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326661", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326661; the shop marks it NRND (not recommended for new designs)"}
 - ratio: {value: 28, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 27.6, source: "S1 p.432, gearhead data, 2 Absolute reduction 138/5"}
   stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -84,6 +88,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 336.42, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326662", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326662; the shop marks it NRND (not recommended for new designs)"}
 - ratio: {value: 33, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 33.0625, source: "S1 p.432, gearhead data, 2 Absolute reduction 529/16"}
   stages: {value: 2, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -98,6 +103,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 178, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 48.3, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 336.42, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326663", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326663; the shop marks it NRND (not recommended for new designs)"}
 - ratio: {value: 51, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 51.241983, source: "S1 p.432, gearhead data, 2 Absolute reduction 17576/343"}
   stages: {value: 3, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -112,6 +118,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 213, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 55.0, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 357.35, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326664", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326664; the shop marks it NRND (not recommended for new designs)"}
 - ratio: {value: 79, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 79.326531, source: "S1 p.432, gearhead data, 2 Absolute reduction 3887/49"}
   stages: {value: 3, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -126,6 +133,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 213, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 55.0, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: 357.21, currency: USD, source: "https://www.maxongroup.us/maxon/view/product/326666", read: '2026-12-03', note: "maxon shop (maxongroup.us), price scale for 1 to 4 units, excluding VAT and shipping; part number 326666"}
 - ratio: {value: 103, source: "S1 p.432, gearhead data, 1 Reduction"}
   absolute_ratio: {value: 102.514286, source: "S1 p.432, gearhead data, 2 Absolute reduction 3588/35"}
   stages: {value: 3, source: "S1 p.432, gearhead data, 4 Number of stages"}
@@ -140,6 +148,7 @@ ratings:
   backdrive_torque_nm: {value: null, source_needed: true}
   mass_g: {value: 213, source: "S1 p.432, gearhead data, 8 Weight"}
   length_mm: {value: 55.0, source: "S1 p.432, gearhead data, 11 Gearhead length L1", note: "L1, the housing; the output shaft beyond it is excluded"}
+  price_usd: {value: null, source_needed: true, note: "no maxon shop page was found for this ratio of the GP 32 HP on 2026-12-03"}
 notes:
 - "Holds every 2-stage ratio and, of the 3-stage ratios, the one nearest each of 50, 80 and 100 (the brief's ratio grid); the 4-stage rows (L1 61.7 mm) are omitted."
 - "Mass inertia is printed once per column of the data table, so the ratios of one column share it."
