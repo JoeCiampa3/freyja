@@ -45,7 +45,25 @@ sensitivity:
     step: {value: 1, unit: deg, source: ["shoulder-room brief, S4: a 1 deg grid"]}
 
 speed:
-  family: {value: [180, 360, 540, 720], unit: deg/s, source: ["shoulder demand brief, Inputs and decision 4: peak humerus angular speed [design], for Joe's 'never look speed-limited'"]}
+  family:
+    value: [180, 221.8, 331.8, 360, 540, 720]
+    unit: deg/s
+    source:
+      - "180, 360, 540, 720: shoulder demand brief, Inputs and decision 4: peak humerus angular speed [design], for Joe's 'never look speed-limited'"
+      # The two sourced rows (arm speed source brief, Amendment 1, T4). Each typed value equals its closed form from the extract's rows by address,
+      # which tests/test_demand_sourced_rows.py checks to 1e-9. The mapping is direct: the shoulder flexion/extension rate is the humerus's peak speed.
+      - speed_deg_s: 221.8
+        rule: mean
+        addresses: ["data/shoulder/sources/valevicius2019.yaml#/rows/132/value"]
+        record: adr-0025
+        clause: "Amendments, 2026-12-02 (second entry) (2): R1, information"
+        note: "Valevicius et al. 2019 (accepted manuscript), Table 2, Cup Transfer, Movement 3, shoulder flexion/extension, mean of per-trial peaks"
+      - speed_deg_s: 331.8
+        rule: mean + 2 SD
+        addresses: ["data/shoulder/sources/valevicius2019.yaml#/rows/132/value", "data/shoulder/sources/valevicius2019.yaml#/rows/133/value"]
+        record: adr-0025
+        clause: "Amendments, 2026-12-02 (second entry) (1): R2, the unloaded basis [sourced floor]"
+        note: "R1 plus 2 SD between participants: about the 97.5th percentile of participants' mean peaks if they are normal (assumed)"
   sourced:
     - id: rosenberg2024_elevation_mean
       value: 85.7

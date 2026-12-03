@@ -553,7 +553,9 @@ def d1(ctx: Context, rs: dict, speeds: list, sourced: list) -> dict:
     gm = g[keep].max(axis=0)
     rg = (1 / sig[keep]).max()
     rows = []
-    for name, w in [(f"design {int(v)} deg/s", v) for v in speeds] + sourced:
+    family_sourced = {float(s["speed_deg_s"]) for s in ctx.inp["speed"]["family"]["source"] if isinstance(s, dict)}
+    named = [(f"{'sourced' if v in family_sourced else 'design'} {v:g} deg/s", v) for v in speeds]
+    for name, w in named + sourced:
         wr = math.radians(w)
         rows.append({"row": name, "omega_pk_deg_s": _r(w), "per_axis_rad_s": _r(gm * wr), "per_axis_rpm": _r(gm * wr * 60 / (2 * math.pi)),
                      "vector_norm_bound_rad_s": _r(rg * wr)})
@@ -679,7 +681,7 @@ def d3(ctx: Context, speeds: list) -> dict:
                         pk_ = _peaks(st, tau)
                         trials.append({"kin": kid, "family": fam, "start_deg": s0, "omega_pk_deg_s": w, "elbow_deg": e, "payload": pk, "peaks": pk_})
                         samples["torque"].append(np.round(tau[::KEEP_EVERY].T, SAMPLE_ROUND).tolist())
-                        for key in ("all", f"{int(w)}|{pk}"):
+                        for key in ("all", f"{w:g}|{pk}"):
                             rms_sum[key] = rms_sum.get(key, 0.0) + (wt[:, None] * tau ** 2).sum(0)
                             rms_t[key] = rms_t.get(key, 0.0) + st.T
     rms = {k: _r(np.sqrt(rms_sum[k] / rms_t[k])) for k in rms_sum}
@@ -705,13 +707,13 @@ def d4(ctx: Context, d1o: dict, d2o: dict, d3o: dict, speeds) -> dict:
     out = {}
     tr = d3o["trials"]
     for j in ("1", "2", "3"):
-        row = {"D1_peak_speed_rad_s": {str(int(w)): r["per_axis_rad_s"][int(j) - 1] for w, r in zip(speeds, d1o["joint_speed"])},
+        row = {"D1_peak_speed_rad_s": {f"{w:g}": r["per_axis_rad_s"][int(j) - 1] for w, r in zip(speeds, d1o["joint_speed"])},
                "D1_where": d1o["axes"][j]["where"][:3],
                "D3_swing_peak_speed_rad_s": {}, "static_Nm": {}, "static_pose": {}, "swing_peak_1kg_Nm": {}, "swing_trial": {},
                "rms_swing_pooled_Nm": d3o["rms_Nm"]["all"][int(j) - 1]}
         for w in speeds:
             v, t = governing(tr, j, "qdot_rad_s", lambda x, w=w: x["omega_pk_deg_s"] == w)
-            row["D3_swing_peak_speed_rad_s"][str(int(w))] = {"value": v, "trial": t}
+            row["D3_swing_peak_speed_rad_s"][f"{w:g}"] = {"value": v, "trial": t}
         for k in PAYLOADS:
             row["static_Nm"][k] = d2o["payloads"][k]["axes"][j]["max_Nm"]
             row["static_pose"][k] = d2o["payloads"][k]["axes"][j]["pose"]
