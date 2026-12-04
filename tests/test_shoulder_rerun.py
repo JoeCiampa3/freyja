@@ -1,4 +1,4 @@
-"""The shoulder rerun brief (docs/briefs/ariadne/shoulder-rerun-brief.md), Group A: T0, the price field (T2) and the yaw screen's gates G-A1 to G-A6."""
+"""The shoulder rerun brief (docs/briefs/ariadne/shoulder-rerun-brief.md): Group A (T0, the price field T2, the yaw screen's gates G-A1 to G-A6), Group B (G-B1 to G-B3) and T7."""
 import importlib.util
 import json
 import math
@@ -445,18 +445,30 @@ def test_gb1_the_basis_rows_are_180_with_1_kg_and_331p8_unloaded_with_the_old_ro
         assert any("adr-0025 Amendments" in str(s) for s in doc[k]["source"]), k
 
 
-def test_gb1_the_committed_screen_at_180_331p8_reproduces_memo_84s_scratch_table():
-    """The committed file's 180 / 331.8 column, entry by entry, at memo 84's printed precision."""
+@pytest.fixture(scope="module")
+def legacy_root(tmp_path_factory):
+    """A copy of the packaging screen's declared files with the inputs file's adr-0046 rule set back to adr-0009 D6's (memo 84's rule)."""
+    root = _pk_copy(tmp_path_factory.mktemp("legacy"))
+    _legacy(root)
+    return root
+
+
+def test_gb1_the_committed_screen_at_180_331p8_reproduces_memo_84s_scratch_table(legacy_root):
+    """The committed file's 180 / 331.8 column, entry by entry, at memo 84's printed precision; a frameless row on memo 84's rule (G-B2 checks
+    that the rule moves nothing else)."""
     tables = committed_packaging()["screen"]
+    rules = sp.rules_of(ROOT)
+    legacy = sp.build_screen(legacy_root)["tables"]
     for key, ids, _, want in MEMO84:
         for e_id in ids:
-            got = _pk_row(tables, key, e_id)["worst_u"]
+            row = _pk_row(tables, key, e_id)
+            got = _pk_row(legacy, key, e_id)["worst_u"] if sp.is_gearless(row, rules) else row["worst_u"]
             assert round(got, 4) == want, (key, e_id, got, want)
 
 
-def test_gb1_the_180_540_column_is_memo_84s_too():
-    ctx = sp.Context(ROOT)
-    geo = sp.bowden_fixed(ROOT, ctx.dem)                    # the exact capstan radius and bends: the table keys print them to 2 decimals
+def test_gb1_the_180_540_column_is_memo_84s_too(legacy_root):
+    ctx = sp.Context(legacy_root)                           # memo 84's rule; the geared rows do not read it (G-B2)
+    geo = sp.bowden_fixed(legacy_root, ctx.dem)             # the exact capstan radius and bends: the table keys print them to 2 decimals
     rows = {"loaded": (180.0, "design"), "unloaded": (540.0, "none")}
     for key, ids, want, _ in MEMO84:
         parts = key.split("|")
@@ -465,3 +477,140 @@ def test_gb1_the_180_540_column_is_memo_84s_too():
         table = sp.screen_table(ctx, a, opt, rows=rows, **kw)
         for e_id in ids:
             assert round(_pk_row({key: table}, key, e_id)["worst_u"], 4) == want, (key, e_id)
+
+
+# ---- G-B2: adr-0046 moves only frameless rows -------------------------------------------------------------------------------------------------------------
+
+SYN_RATING = {"voltage_v": 48, "rated_torque_nm": 1.0, "rated_speed_rpm": 3000.0, "peak_torque_nm": 3.0, "no_load_speed_rpm": 4000.0}
+SYN_FACTORS = {"envelope": 1.25, "recurring_peak": 1.25, "tail": 1.0, "thermal": 1.25}
+GEARLESS = {"repeated_peak": "T_mom", "thermal_swing": True}
+
+
+def _syn_hull():
+    """Two trials of three samples on s = 0, 0.5, 1: the first motoring then braking, the second motoring; peaks 1.2 and 0.9 N m, slow."""
+    tau = np.array([[1.2, 0.6, -0.3], [0.9, 0.3, 0.0]])
+    qd = np.array([[1.0, 2.0, 1.0], [0.5, 1.0, 0.0]])
+    return sp.Hull(tau, qd, [0.0, 0.5, 1.0], [2.0, 1.0]), tau, qd
+
+
+def test_gb2_a_gearless_element_failing_only_its_tcont_based_peak_rows_passes_with_t_mom_and_a_geared_one_does_not():
+    h, _, _ = _syn_hull()
+    geared = sp.screen_one(SYN_RATING, {"c": h}, 0.0, 1.0, 1.0, 1.0, SYN_FACTORS)
+    gearless = sp.screen_one(SYN_RATING, {"c": h}, 0.0, 1.0, 1.0, 1.0, SYN_FACTORS, GEARLESS)
+    assert not geared["pass"] and geared["worst_row"] in ("recurring_peak", "envelope") and geared["worst_u"] > 1.0
+    assert gearless["pass"], gearless
+    assert gearless["u"]["recurring_peak"] == pytest.approx(geared["u"]["recurring_peak"] / 3.0, rel=1e-12)        # T_rep: T_cont 1 -> T_mom 3
+    for k in ("thermal", "tail", "speed"):                                                                          # nothing else moves
+        assert gearless["u"][k] == geared["u"][k], k
+    assert "thermal_swing" in gearless["u"] and "thermal_swing" not in geared["u"]
+    restored = sp.screen_one(SYN_RATING, {"c": h}, 0.0, 1.0, 1.0, 1.0, SYN_FACTORS, {"repeated_peak": "T_cont", "thermal_swing": False})
+    assert restored["u"] == geared["u"]                                                                             # the rule set to T_cont is adr-0009 D6's
+
+
+def test_gb2_the_pooled_rms_equals_its_closed_form_with_the_map_applied_sample_by_sample_before_the_rms():
+    h, tau, qd = _syn_hull()
+    N, eta, loss = 7.0, 0.8, 1.3
+    mapped = [sp.to_actuator(tau[k], qd[k], N, eta, loss)[0] for k in range(2)]        # motoring / (N eta / loss), braking x eta / (N loss)
+    w = np.array([0.25, 0.5, 0.25])                                                    # trapezoid weights on s = 0, 0.5, 1
+    ms = [float(w @ (m ** 2)) for m in mapped]
+    closed = math.sqrt((2.0 * ms[0] + 1.0 * ms[1]) / 3.0)
+    assert h.pooled_rms(loss / eta, eta / loss) / N == pytest.approx(closed, abs=1e-9)
+    assert h.trial_max_rms(loss / eta, eta / loss) / N == pytest.approx(max(math.sqrt(x) for x in ms), abs=1e-9)
+    u = sp.screen_rows(SYN_RATING, {"c": h}, 0.0, [N], eta, loss, SYN_FACTORS, GEARLESS)
+    assert float(u["thermal_swing"][0]) == pytest.approx(1.25 * closed / 1.0, abs=1e-9)
+
+
+def _pk_copy(tmp_path):
+    for rel in sp.INPUTS_DECL.sources() + sp.catalog_files(ROOT):
+        dst = tmp_path / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / rel, dst)
+    return tmp_path
+
+
+def _legacy(root):
+    _edit_inputs(root, lambda d: (d["gearless"]["repeated_peak"].__setitem__("value", "T_cont"), d["gearless"]["thermal_swing"].__setitem__("value", "off")))
+
+
+def _all_tables(s):
+    out = {f"basis|{k}": v for k, v in s["tables"].items()}
+    for name, blk in s["information_rows"]["screens"].items():
+        out.update({f"{name}|{k}": v for k, v in blk["screen"].items()})
+    return out
+
+
+def test_gb2_the_inputs_files_rule_moves_exactly_the_frameless_rows_of_the_real_screen(tmp_path):
+    root = _pk_copy(tmp_path)
+    base = _all_tables(sp.build_screen(root))
+    _legacy(root)
+    old = _all_tables(sp.build_screen(root))
+    rules = sp.rules_of(ROOT)
+    gearless = {fm["id"] for fm in (sp.front_matter(ROOT, rel) for rel in sp.catalog_files(ROOT)) if sp.is_gearless(fm, rules)}   # the compacted
+    n_gearless = 0                                                                                                  # information rows carry no category
+    for key, rows in base.items():
+        by = {r["id"]: r for r in old[key]}
+        assert {r["id"] for r in rows} == set(by), key
+        for r in rows:
+            if not r.get("screened"):
+                assert r == by[r["id"]]
+                continue
+            if r["id"] in gearless:
+                assert r["u"] != by[r["id"]]["u"], (key, r["id"])                     # every frameless row moves (its thermal_swing row at least)
+                n_gearless += 1
+            else:
+                assert r == by[r["id"]], (key, r["id"])                               # every other row is byte for byte as before
+    assert n_gearless > 0
+
+
+def test_gb2_the_gearless_categories_are_the_frameless_kits_and_nothing_geared():
+    rules = sp.rules_of(ROOT)
+    assert rules["gearless"] == {"frameless_inrunner", "frameless_outrunner"} and rules["repeated_peak"] == "T_mom" and rules["thermal_swing"]
+    for rel in sp.catalog_files(ROOT):
+        fm = sp.front_matter(ROOT, rel)
+        assert sp.is_gearless(fm, rules) == bool(fm.get("frameless")), rel                # every gearless entry is a frameless kit, and every kit is gearless
+        if sp.is_gearless(fm, rules):
+            assert fm["mechanical"]["reduction_ratio"] in (1, 1.0, None), rel
+
+
+def test_gb2_every_frameless_row_carries_its_provisional_thermal_row_and_the_single_trial_information():
+    out = committed_packaging()
+    n = 0
+    for key, rows in out["screen"].items():
+        for r in rows:
+            if r.get("adr_0046"):
+                n += 1
+                assert r["thermal_status"] == "provisional (adr-0046 D3)" and "thermal_swing" in r["u"]
+                assert set(r["thermal_info"]) == {"loaded", "unloaded"}
+                for c in r["thermal_info"].values():
+                    assert c["trial_max_rms_Nm"] >= c["pooled_rms_Nm"] > 0.0
+            else:
+                assert "thermal_swing" not in r.get("u", {}) and "thermal_info" not in r
+    assert n > 0
+
+
+# ---- G-B3: hashing and determinism (G6 of the packaging tests is the byte-identical rebuild; it needs the envelope cache) ------------------------------------
+
+def test_gb3_the_new_addresses_are_read_an_unread_edit_leaves_the_hash_and_a_read_edit_moves_it(tmp_path):
+    root = _pk_copy(tmp_path)
+    h0 = sp.inputs_hash(root)
+    assert h0 == sp.inputs_hash(ROOT)
+    _edit_inputs(root, lambda d: d["fit"]["allowance"].__setitem__("value", 9))           # the yaw screen's own entry: unread here
+    _edit_inputs(root, lambda d: d["gearless"]["categories"].__setitem__("source", ["another source"]))
+    assert sp.inputs_hash(root) == h0
+    for edit in (lambda d: d["gearless"]["repeated_peak"].__setitem__("value", "T_cont"), lambda d: d["gearless"]["thermal_swing"].__setitem__("value", "off"),
+                 lambda d: d["gearless"]["categories"]["value"].append("quasi_direct_drive")):
+        shutil.copyfile(ROOT / yc.INPUTS, root / yc.INPUTS)
+        _edit_inputs(root, edit)
+        assert sp.inputs_hash(root) != h0
+    shutil.copyfile(ROOT / yc.INPUTS, root / yc.INPUTS)
+    p = root / sp.INPUTS
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["speed_rows"]["information"]["value"] = [[360, 540]]
+    p.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    assert sp.inputs_hash(root) != h0
+    shutil.copyfile(ROOT / sp.INPUTS, p)
+    dem = root / sp.DEMAND
+    d = json.loads(dem.read_text(encoding="utf-8"))
+    d["D3"]["kinematics"][0]["T_s"] *= 2.0                                                # a trial's duration weights the pooled RMS
+    dem.write_text(json.dumps(d), encoding="utf-8")
+    assert sp.inputs_hash(root) != h0

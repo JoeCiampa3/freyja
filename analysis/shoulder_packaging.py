@@ -64,7 +64,9 @@ AXIS_SEARCH = "data/shoulder/axis_search.json"
 ARM_LEDGER = "data/envelope/upper_arm_R.yaml"
 THORAX_LEDGER = "data/envelope/thorax.yaml"
 HAND_ARM = "thread/records/lc.fall-hand-arm.yaml"
+YAW_INPUTS = "data/shoulder/inputs/yaw_concepts.yaml"     # the adr-0046 rule's one home (the shoulder rerun brief, Group A), read by address
 CATALOG_DIR = "catalog/actuators"
+PROVISIONAL = "provisional (adr-0046 D3)"                 # a frameless kit's thermal rows: the design's mounting is not the vendor's
 AXES = (1, 2, 3)
 AXIS_NAME = {1: "pitch", 2: "roll", 3: "yaw"}
 STATIONS = [float(s) for s in range(0, 300, 10)]     # the arm ledger's 10 mm stations below its field top (the dip check and Y1 read them)
@@ -75,7 +77,7 @@ INPUT_KEYS = ["bus/nominal", "bus/minimum", "speed_rows/loaded", "speed_rows/unl
               "conduit/outer_diameter", "conduit/inner_diameter", "harness", "tube_wall", "bundle/enclosing_ratio", "keep_out/cap", "keep_out/axial_travel",
               "keep_out/c", "keep_out/inset", "keep_out/reference_dtheta", "search/directions", "search/verified_per_direction", "search/arm_step",
               "yaw/section", "yaw/dip"]
-DEMAND_ADDRS = ["/D3/trials", "/samples/torque", "/samples/kinematics", "/D1/least_angle_to_singular_line_deg"] + \
+DEMAND_ADDRS = ["/D3/trials", "/D3/kinematics", "/samples/torque", "/samples/kinematics", "/samples/s", "/D1/least_angle_to_singular_line_deg"] + \
                [f"/D4/{a}/{k}" for a in AXES for k in ("static_Nm/design", "D1_peak_speed_rad_s")]
 ROOM_ADDRS = ["/gates/G-B1/sjc_mm", "/ball/R_B_mm", "/m4/rows", "/axes/basis/m1/s_mm", "/axes/basis/m1/r_mm", "/axes/basis/u1/used",
               "/cache/thorax/sha256", "/cache/upper_arm_R/sha256"]
@@ -93,6 +95,7 @@ INPUTS_DECL = Inputs([f"{INPUTS}#/{k}/value" for k in INPUT_KEYS]
                      + [f"{DEMAND}#{p}" for p in DEMAND_ADDRS] + [f"{ROOM}#{p}" for p in ROOM_ADDRS]
                      + [f"{FALL_ARC}#/rows", f"{FALL_ARC}#/s_res_mm", f"{FALL_ARC_INPUTS}#/eta/value", f"{FALL_ARC_INPUTS}#/stroke_factor/value", f"{HAND_ARM}#/source/energy_j",
                         f"{AXIS_SEARCH}#/basins/1/spans/q1_span_deg", f"{AXIS_SEARCH}#/basins/1/spans/q2_span_deg", f"{sr.SHELL[0]}#{sr.SHELL[1]}"]
+                     + [f"{YAW_INPUTS}#/gearless/{k}/value" for k in ("categories", "repeated_peak", "thermal_swing")]
                      + [f"{sr.ARM_SECTIONS}#/{s}/{c}" for s in STATIONS for c in SECTION_COLS] + LEDGER_ADDRS,
                      [sr.RESERVED, sr.ARM_CAD])
 
@@ -107,6 +110,28 @@ def get(root, address):
 
 def inp(root, key):
     return get(root, f"{INPUTS}#/{key}/value")
+
+
+def rules_of(root) -> dict:
+    """adr-0046 as the yaw screen's inputs file states it (its one home): which catalog categories are gearless (D4), their T_rep (D1: T_mom, or T_cont to
+    restore adr-0009 D6's default) and whether their swing cases enter the thermal row (D2: `pooled_rms_continuous`, anything else switches it off)."""
+    rp = str(get(root, f"{YAW_INPUTS}#/gearless/repeated_peak/value"))
+    if rp not in ("T_mom", "T_cont"):
+        raise StopAndAsk(f"{YAW_INPUTS}#/gearless/repeated_peak is {rp!r}: T_mom or T_cont")
+    return {"gearless": frozenset(str(c) for c in get(root, f"{YAW_INPUTS}#/gearless/categories/value")), "repeated_peak": rp,
+            "thermal_swing": str(get(root, f"{YAW_INPUTS}#/gearless/thermal_swing/value")) == "pooled_rms_continuous"}
+
+
+def is_gearless(e, rules) -> bool:
+    """adr-0046 D4: read from the entry's category alone."""
+    return e.get("category") in rules["gearless"]
+
+
+def gearless_rule(e, rules):
+    """What adr-0046 changes for one entry's rows: None for every element it does not cover (adr-0009 D6 unchanged)."""
+    if not is_gearless(e, rules):
+        return None
+    return {"repeated_peak": rules["repeated_peak"], "thermal_swing": rules["thermal_swing"]}
 
 
 def catalog_files(root) -> list:
@@ -171,6 +196,8 @@ class Demand:
         self.trials = get(root, f"{DEMAND}#/D3/trials")
         self.torque = get(root, f"{DEMAND}#/samples/torque")
         self.kin = get(root, f"{DEMAND}#/samples/kinematics")
+        self.kin_rows = get(root, f"{DEMAND}#/D3/kinematics")
+        self.s = np.asarray(get(root, f"{DEMAND}#/samples/s"), float)
         self.static = {a: float(get(root, f"{DEMAND}#/D4/{a}/static_Nm/design")) for a in AXES}
         self.peak_speed = {a: {k: float(v) for k, v in get(root, f"{DEMAND}#/D4/{a}/D1_peak_speed_rad_s").items()} for a in AXES}
         self.least_angle = float(get(root, f"{DEMAND}#/D1/least_angle_to_singular_line_deg"))
@@ -192,7 +219,8 @@ class Demand:
             raise StopAndAsk(f"{DEMAND} has no trial at {omega} deg/s with payload {payload}")
         tau = np.array([self.torque[i] for i in idx], float)                      # (n, 3, s)
         qd = np.array([self.kin[self.trials[i]["kin"]] for i in idx], float)
-        return {"omega": float(omega), "payload": payload, "trials": idx, "tau": tau, "qdot": qd}
+        T = np.array([float(self.kin_rows[self.trials[i]["kin"]]["T_s"]) for i in idx])
+        return {"omega": float(omega), "payload": payload, "trials": idx, "tau": tau, "qdot": qd, "durations_s": T, "s": self.s}
 
 
 class Hull:
@@ -200,11 +228,22 @@ class Hull:
     and for every braking one): the upper-right Pareto front of the motoring samples, and the braking samples' largest |tau| and |omega|; plus each
     trial's largest motoring and braking |tau| for the 95th percentile. Exact, not an approximation."""
 
-    def __init__(self, tau, qd):
+    def __init__(self, tau, qd, s=None, durations=None):
         tau, qd = np.asarray(tau, float), np.asarray(qd, float)
         drive = tau * qd >= 0.0
         t, w = np.abs(tau), np.abs(qd)
         self.n = int(tau.size)
+        # adr-0009 D3(c)'s pooled RMS, kept as each trial's integral of tau^2 over its motoring and its braking samples (trapezoid weights on the normalised
+        # time s), so that the map (a different factor in each direction, D2(c)) is applied sample by sample before the RMS (D2(b)) at any ratio
+        self.rms_ok = s is not None and durations is not None
+        if self.rms_ok:
+            s = np.asarray(s, float)
+            ws = np.zeros(len(s))
+            ws[:-1] += 0.5 * np.diff(s)
+            ws[1:] += 0.5 * np.diff(s)
+            self.sq_drive = (np.where(drive, tau, 0.0) ** 2) @ ws
+            self.sq_brake = (np.where(~drive, tau, 0.0) ** 2) @ ws
+            self.T = np.asarray(durations, float)
         self.trial_drive = np.where(drive, t, 0.0).max(axis=1)
         self.trial_brake = np.where(~drive, t, 0.0).max(axis=1)
         td, wd = t[drive], w[drive]
@@ -219,6 +258,14 @@ class Hull:
         self.brake = (float(tb.max()) if tb.size else 0.0, float(wb.max()) if wb.size else 0.0)
         self.w_max = float(w.max())
         self.t_max = float(t.max())
+
+    def pooled_rms(self, a_d, a_b) -> float:
+        """The pooled RMS of the mapped torque at ratio 1 (divide by N): sqrt(sum_k T_k (a_d^2 int_drive tau^2 ds + a_b^2 int_brake tau^2 ds) / sum_k T_k)."""
+        return math.sqrt(float(self.T @ (a_d ** 2 * self.sq_drive + a_b ** 2 * self.sq_brake)) / float(self.T.sum()))
+
+    def trial_max_rms(self, a_d, a_b) -> float:
+        """The largest single-trial RMS of the mapped torque at ratio 1 (information, adr-0046 D2)."""
+        return float(np.sqrt(a_d ** 2 * self.sq_drive + a_b ** 2 * self.sq_brake).max())
 
 
 # ---- transmissions ----------------------------------------------------------------------------------------------------------------------------
@@ -269,12 +316,16 @@ def boundary(rating, omega, limit, motoring=True):
     return np.where(w <= w0, np.maximum(cap, 0.0), 0.0)
 
 
-def screen_rows(rating, hulls, static, Ns, eta, loss, factors) -> dict:
+def screen_rows(rating, hulls, static, Ns, eta, loss, factors, gearless=None) -> dict:
     """Every row's utilization at one rating over an array of ratios Ns (vectorised; each row is evaluated on its own). `hulls`: {case: Hull} on this axis;
     `static`: the hold at the joint (N m), taken as motoring. A sample beyond no_load_speed lies outside the boundary: the envelope and tail rows are
-    infinite there (written null), and the speed row carries the shortfall."""
+    infinite there (written null), and the speed row carries the shortfall.
+    `gearless` (adr-0046, None for every other element): its `repeated_peak` T_mom makes T_rep the datasheet peak in the recurring-peak and envelope rows
+    (D1), and its `thermal_swing` adds the row `thermal_swing`: the thermal factor times the largest pooled RMS of the mapped swing torque over the cases,
+    against T_cont (D2; adr-0009 D3(c), D5(a)). The static hold keeps its own row, `thermal`."""
     Ns = np.atleast_1d(np.asarray(Ns, float))
     Tc, Tp = float(rating["rated_torque_nm"]), float(rating["peak_torque_nm"])
+    Tr = Tp if gearless is not None and gearless["repeated_peak"] == "T_mom" else Tc
     w0 = rating["no_load_speed_rpm"] * RPM
     a_d, a_b = loss / eta, eta / loss                      # times 1 / N: motoring and braking
     u = {"thermal": factors["thermal"] * static * a_d / Ns / Tc}
@@ -285,27 +336,45 @@ def screen_rows(rating, hulls, static, Ns, eta, loss, factors) -> dict:
             t = h.front[None, :, 0] * a_d / Ns[:, None]
             w = h.front[None, :, 1] * Ns[:, None]
             ok = w <= w0
-            capE = np.maximum(boundary(rating, w, Tc), 1e-300)
+            capE = np.maximum(boundary(rating, w, Tr), 1e-300)
             capT = np.maximum(boundary(rating, w, Tp), 1e-300)
             env = np.maximum(env, np.where(ok, factors["envelope"] * t / capE, np.inf).max(axis=1))     # beyond no-load: outside the boundary
             tail = np.maximum(tail, np.where(ok, factors["tail"] * t / capT, np.inf).max(axis=1))
         tb, wb = h.brake[0] * a_b / Ns, h.brake[1] * Ns
         okb = wb <= w0
-        env = np.maximum(env, np.where(okb, factors["envelope"] * tb / Tc, np.inf))
+        env = np.maximum(env, np.where(okb, factors["envelope"] * tb / Tr, np.inf))
         tail = np.maximum(tail, np.where(okb, factors["tail"] * tb / Tp, np.inf))
         p95 = float(np.percentile(np.maximum(h.trial_drive * a_d, h.trial_brake * a_b), 95))     # every trial's peak scales as 1 / N
-        peak = np.maximum(peak, factors["recurring_peak"] * p95 / Ns / Tc)
+        peak = np.maximum(peak, factors["recurring_peak"] * p95 / Ns / Tr)
     u.update({"recurring_peak": peak, "envelope": env, "tail": tail, "speed": spd})
+    if gearless is not None and gearless["thermal_swing"]:
+        if not all(h.rms_ok for h in hulls.values()):
+            raise StopAndAsk("adr-0046 D2: a gearless element's thermal row needs every case's samples and durations")
+        rms = max(h.pooled_rms(a_d, a_b) for h in hulls.values())                 # the governing case: the largest RMS (adr-0009 D5(a)), never averaged
+        u["thermal_swing"] = factors["thermal"] * rms / Ns / Tc
     return u
 
 
-ROWS = ("thermal", "recurring_peak", "envelope", "tail", "speed")
+ROWS = ("thermal", "recurring_peak", "envelope", "tail", "speed", "thermal_swing")     # in tie order; thermal_swing only on gearless rows (adr-0046)
 
 
-def screen_one(rating, hulls, static, N, eta, loss, factors) -> dict:
+def thermal_info(hulls, N, eta, loss, factors, rating) -> dict:
+    """adr-0046 D2's information beside a gearless element's thermal row, per case at one ratio: the pooled and the largest single-trial RMS of the mapped
+    torque (N m at the actuator) and their utilizations (the single-trial one is not a check: the shoulder rerun brief, Amendment 1)."""
+    a_d, a_b = loss / eta, eta / loss
+    Tc = float(rating["rated_torque_nm"])
+    out = {}
+    for name, h in hulls.items():
+        p, m = h.pooled_rms(a_d, a_b) / N, h.trial_max_rms(a_d, a_b) / N
+        out[name] = {"pooled_rms_Nm": _r(p, 6), "trial_max_rms_Nm": _r(m, 6), "u_pooled": _r(factors["thermal"] * p / Tc),
+                     "u_trial_max_information": _r(factors["thermal"] * m / Tc)}
+    return out
+
+
+def screen_one(rating, hulls, static, N, eta, loss, factors, gearless=None) -> dict:
     """The rows at one rating and one ratio, with the worst row and the verdict."""
-    u = {k: float(v[0]) for k, v in screen_rows(rating, hulls, static, [N], eta, loss, factors).items()}
-    worst = max(ROWS, key=lambda k: u[k])
+    u = {k: float(v[0]) for k, v in screen_rows(rating, hulls, static, [N], eta, loss, factors, gearless).items()}
+    worst = max((k for k in ROWS if k in u), key=lambda k: u[k])
     return {"u": u, "worst_row": worst, "worst_u": u[worst], "pass": bool(u[worst] <= 1.0)}
 
 
@@ -313,19 +382,22 @@ def rated(entry_) -> list:
     return [r for r in entry_["ratings"] if not r["missing"]]
 
 
-def scan(entry_, hulls, static, Ns, eta, loss, factors) -> dict | None:
+def scan(entry_, hulls, static, Ns, eta, loss, factors, gearless=None) -> dict | None:
     """The best (least worst-row utilization) over the entry's complete ratings and the ratios Ns, with the passing range of N at that rating."""
     best = None
     Ns = np.atleast_1d(np.asarray(Ns, float))
     for r in rated(entry_):
-        u = screen_rows(r, hulls, static, Ns, eta, loss, factors)
-        worst = np.max(np.vstack([u[k] for k in ROWS]), axis=0)
+        u = screen_rows(r, hulls, static, Ns, eta, loss, factors, gearless)
+        names = [k for k in ROWS if k in u]
+        worst = np.max(np.vstack([u[k] for k in names]), axis=0)
         k = int(np.argmin(worst))
         passing = Ns[worst <= 1.0]
-        uk = {x: float(u[x][k]) for x in ROWS}
-        wr = max(ROWS, key=lambda x: uk[x])
+        uk = {x: float(u[x][k]) for x in names}
+        wr = max(names, key=lambda x: uk[x])
         cand = {"voltage_v": r["voltage_v"], "N": float(Ns[k]), "u": uk, "worst_row": wr, "worst_u": uk[wr], "pass": bool(uk[wr] <= 1.0),
                 "N_pass": [float(passing.min()), float(passing.max())] if len(passing) else None}
+        if gearless is not None and gearless["thermal_swing"]:
+            cand["thermal_info"] = thermal_info(hulls, float(Ns[k]), eta, loss, factors, r)
         if best is None or cand["worst_u"] < best["worst_u"]:
             best = cand
     return best
@@ -600,7 +672,11 @@ class Context:
         self.sens_L = [float(v) for v in inp(root, "speed_rows/sensitivity_loaded")]
         self.sens_U = [float(v) for v in inp(root, "speed_rows/sensitivity_unloaded")]
         self.entries = [entry(root, rel) for rel in catalog_files(root)]
+        self.rules = rules_of(root)
         self._cases = {}
+
+    def gearless(self, e):
+        return gearless_rule(e, self.rules)
 
     def case(self, omega, payload):
         k = (float(omega), payload)
@@ -613,7 +689,7 @@ class Context:
         out = {}
         for name, (w, p) in rows.items():
             c = self.case(w, p)
-            out[name] = Hull(c["tau"][:, axis - 1, :], c["qdot"][:, axis - 1, :])
+            out[name] = Hull(c["tau"][:, axis - 1, :], c["qdot"][:, axis - 1, :], c["s"], c["durations_s"])
         return out
 
 
@@ -685,12 +761,18 @@ def screen_table(ctx, axis, option, r_cap=None, mu=0.0, bend=0.0, rows=None) -> 
             out.append({"id": e["id"], "screened": False, "reason": "no rating with every value the screen needs"})
             continue
         Ns, eta, loss, geo = chains(ctx, e, option, axis, r_cap, mu, bend, rows)
-        b = scan(e, hulls, ctx.dem.static[axis], Ns, eta, loss, ctx.factors)
+        gl = ctx.gearless(e)
+        b = scan(e, hulls, ctx.dem.static[axis], Ns, eta, loss, ctx.factors, gl)
         ok_geo = geo is None or geo["ok"]
         row = {"id": e["id"], "screened": True, "voltage_v": b["voltage_v"], "N": _r(b["N"]), "u": {k: _r(v) for k, v in b["u"].items()},
                "worst_row": b["worst_row"], "worst_u": _r(b["worst_u"]), "screen_pass": b["pass"], "pass": bool(b["pass"] and ok_geo),
                "N_pass": [_r(x) for x in b["N_pass"]] if b["N_pass"] else None,
                "mass_g": e["mass_g"], "od_mm": e["od_mm"], "length_mm": e["length_mm"], "category": e["category"]}
+        if gl is not None:                                       # adr-0046: only the rows it covers carry its keys, so every other row is as before
+            row["adr_0046"] = {"T_rep": gl["repeated_peak"], "thermal_swing": gl["thermal_swing"]}
+            if gl["thermal_swing"]:
+                row["thermal_status"] = PROVISIONAL
+                row["thermal_info"] = b["thermal_info"]
         if geo is not None:
             row["geometry"] = geo
             row["r_drum_mm"] = _r(r_cap / b["N"], 3)
@@ -716,7 +798,7 @@ def speed_sensitivity(ctx, axis, option, e_id, r_cap=None, mu=0.0, bend=0.0) -> 
                 continue
             rows = {"loaded": (wl, ctx.rows["loaded"][1]), "unloaded": (wu, ctx.rows["unloaded"][1])}
             Ns, eta, loss, geo = chains(ctx, e, option, axis, r_cap, mu, bend, rows)
-            b = scan(e, ctx.hulls(axis, rows), ctx.dem.static[axis], Ns, eta, loss, ctx.factors)
+            b = scan(e, ctx.hulls(axis, rows), ctx.dem.static[axis], Ns, eta, loss, ctx.factors, ctx.gearless(e))
             ok_geo = geo is None or geo["ok"]
             row = {"loaded_deg_s": wl, "unloaded_deg_s": wu, "worst_row": b["worst_row"], "worst_u": _r(b["worst_u"]), "pass": bool(b["pass"] and ok_geo), "N": _r(b["N"])}
             if geo is not None:
@@ -1200,7 +1282,7 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
 def screen_table_one(ctx, axis, e_id, r_cap, mu, bend) -> dict:
     e = next(x for x in ctx.entries if x["id"] == e_id)
     Ns, eta, loss, geo = chains(ctx, e, "bowden", axis, r_cap, mu, bend)
-    b = scan(e, ctx.hulls(axis), ctx.dem.static[axis], Ns, eta, loss, ctx.factors)
+    b = scan(e, ctx.hulls(axis), ctx.dem.static[axis], Ns, eta, loss, ctx.factors, ctx.gearless(e))
     return {"voltage_v": b["voltage_v"], "N": _r(b["N"]), "r_drum_mm": _r(r_cap / b["N"], 3), "u": {k: _r(v) for k, v in b["u"].items()},
             "worst_row": b["worst_row"], "worst_u": _r(b["worst_u"]), "screen_pass": b["pass"], "pass": bool(b["pass"] and geo["ok"]), "geometry": geo,
             "r_drum_pass_mm": [_r(r_cap / b["N_pass"][1], 3), _r(r_cap / b["N_pass"][0], 3)] if b["N_pass"] else None,
