@@ -58,8 +58,19 @@ class FindRoot(unittest.TestCase):
             self.assertEqual(cli.find_root(deep), root.resolve())
 
 
+def _no_builds(case):
+    """`fy test` runs the roadmap and thread builds first (test economy brief 1, T2); a test that only inspects pytest's argv must not
+    rewrite the real repo's generated files, so the builds are stubbed for its length."""
+    p = mock.patch.object(cli, "run_builds", return_value=0)
+    p.start()
+    case.addCleanup(p.stop)
+
+
 class Dispatch(unittest.TestCase):
     """Each subcommand calls exactly one function with the repo root and its arguments, from a subdirectory."""
+
+    def setUp(self):
+        _no_builds(self)
 
     def run_from_subdir(self, argv, patched):
         with mock.patch.object(cli, patched, return_value=0) as fn, InDir(REPO / "sim" / "scripts"):
@@ -171,8 +182,49 @@ class Dispatch(unittest.TestCase):
         self.assertIn("CONVENTIONS.md", str(cm.exception))
 
 
+class BuildsFirst(unittest.TestCase):
+    """Test economy brief 1, T2: every `fy test` mode runs `fy roadmap build` and `fy thread build` in-process before pytest, so a suite run
+    sees the generated files the pre-commit hook would write (memo 76 finding 12). A failing build stops the run; --no-build skips them."""
+
+    def _run(self, args, build_code=0):
+        import pytest
+        order = []
+        with mock.patch.object(cli, "run_builds", side_effect=lambda root: order.append("build") or build_code) as b, \
+                mock.patch.object(pytest, "main", side_effect=lambda argv: order.append("pytest") or 0) as m:
+            code = cli.run_tests(REPO, list(args))
+        return code, order, b, m
+
+    def test_every_mode_builds_first_then_runs_pytest(self):
+        for args in ([], ["--quick"], ["--ui"], ["tests/test_fy.py"], ["--serial"], ["-k", "mirror"], ["--rerun-cached"]):
+            code, order, b, m = self._run(args)
+            self.assertEqual((code, order), (0, ["build", "pytest"]), args)
+            b.assert_called_once_with(REPO)
+
+    def test_a_failing_build_stops_the_run_with_a_nonzero_code(self):
+        for args in ([], ["--quick"], ["tests/test_fy.py"]):
+            code, order, b, m = self._run(args, build_code=1)
+            self.assertEqual((code, order), (1, ["build"]), args)
+            m.assert_not_called()
+
+    def test_no_build_skips_the_builds_and_is_not_passed_to_pytest(self):
+        for args in (["--no-build"], ["--quick", "--no-build"], ["--no-build", "--quick"], ["tests/test_fy.py", "--no-build"]):
+            code, order, b, m = self._run(args)
+            self.assertEqual(order, ["pytest"], args)
+            argv = m.call_args.args[0]
+            self.assertNotIn("--no-build", argv)
+            self.assertEqual("--quick" in args, any(a.endswith("test_cad_lib.py") for a in argv), args)  # --quick still means the subset
+
+    def test_run_builds_calls_testkit_with_the_root(self):
+        with mock.patch.object(testkit, "build_generated", return_value=0) as g:
+            self.assertEqual(cli.run_builds(REPO), 0)
+        self.assertEqual(g.call_args.args[0], REPO)
+
+
 class RealFunctions(unittest.TestCase):
     """The wrappers call the real modules; stubbed one level down so nothing builds or touches the sheet."""
+
+    def setUp(self):
+        _no_builds(self)
 
     def test_run_build_calls_pre_processor_main(self):
         import pre_processor

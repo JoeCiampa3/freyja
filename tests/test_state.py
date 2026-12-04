@@ -381,3 +381,133 @@ def test_only_the_newest_memos_are_listed_by_number_and_the_rest_are_counted(rep
 def test_the_real_state_file_is_not_truncated():
     import re
     assert "(truncated at" not in state.generate(REPO, run=False)
+
+
+# ---- test economy brief 1, T2: the builds before the suite, and G-A1 --------------------------------------------------------------
+
+def _stub_runner(monkeypatch, root, order=None):
+    monkeypatch.setattr(state, "REPO", root)
+    monkeypatch.setattr(state, "default_runner", lambda r, rerun=False: (order.append("suite") if order is not None else None)
+                        or {"tests": {"passed": 1, "failed": 0, "skipped": 0}, "checks": []})
+
+
+@pytest.mark.parametrize("argv, built", [([], True), (["--rerun"], True), (["--no-build"], False), (["--rerun", "--no-build"], False), (["--no-run"], False)])
+def test_fy_state_builds_before_it_runs_the_suite_unless_told_not_to(repo, monkeypatch, capsys, argv, built):
+    order = []
+    _stub_runner(monkeypatch, repo, order)
+    monkeypatch.setattr(state.testkit, "build_generated", lambda root, say=print: order.append(("build", Path(root))) or 0)
+    assert state.main(argv) == 0
+    assert order == ([("build", repo), "suite"] if built else (["suite"] if "--no-run" not in argv else []))
+    assert "| tests " in capsys.readouterr().out.splitlines()[0]  # a quiet build leaves the STATE line first
+
+
+def test_a_failing_build_stops_fy_state_with_its_error_and_writes_nothing(repo, monkeypatch, capsys):
+    _stub_runner(monkeypatch, repo)
+    monkeypatch.setattr(state, "generate", lambda *a, **k: pytest.fail("generate was called"))
+
+    def broken(root, say=print):
+        say("error E1: roadmap node rm.x names a parent that does not exist")
+        return 1
+    monkeypatch.setattr(state.testkit, "build_generated", broken)
+    assert state.main([]) == 1
+    err = capsys.readouterr().err
+    assert "rm.x names a parent" in err and "--no-build" in err
+    assert not (repo / "docs" / "STATE.md").exists()
+
+
+HOOK = """#!/bin/sh
+set -e
+cd "$(git rev-parse --show-toplevel)"
+"{py}" "{fy}" roadmap build --root .
+git add -- roadmap/state.json roadmap/STATUS.md
+"""
+
+FIXTURE_CONFTEST = f"""import sys
+sys.path.insert(0, {str(REPO / 'tools')!r})
+import testkit.plugin as tk
+
+
+def pytest_addoption(parser):
+    tk.add_options(parser)
+
+
+def pytest_configure(config):
+    tk.register(config)
+"""
+
+
+@pytest.fixture()
+def hooked(tmp_path):
+    """A repo with a real roadmap (tools/roadmap's fixture generator), a two-file suite that registers testkit, and a pre-commit hook that
+    rebuilds and stages the roadmap's generated files as .githooks/pre-commit does."""
+    from roadmap import fixture as roadmap_fixture
+    root = tmp_path / "h"
+    roadmap_fixture.generate(20, root)
+    for d in ("tests", "checks", ".githooks", "docs/briefs"):
+        (root / d).mkdir(parents=True, exist_ok=True)
+    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\n")
+    (root / "conftest.py").write_text(FIXTURE_CONFTEST)
+    (root / "tests" / "test_a.py").write_text("def test_a():\n    pass\n")
+    (root / "checks" / "test_c.py").write_text("def test_c():\n    pass\n")
+    (root / ".gitignore").write_text(".fy-cache/\n__pycache__/\n.pytest_cache/\n")
+    (root / "CLAUDE.md").write_text("Current architecture brief: `docs/briefs/a.md`.\n")
+    (root / "docs" / "briefs" / "a.md").write_text("# a\n")
+    (root / ".githooks" / "pre-commit").write_text(HOOK.format(py=Path(sys.executable).as_posix(), fy=(REPO / "tools" / "fy").as_posix()), newline="\n")
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "t@example.com")
+    git(root, "config", "user.name", "t")
+    git(root, "config", "core.autocrlf", "false")
+    git(root, "config", "core.hooksPath", ".githooks")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "init")  # the hook builds the roadmap's files into the first commit
+    assert (root / "roadmap" / "STATUS.md").exists() and not _porcelain(root)
+    return root
+
+
+def _porcelain(root):
+    return subprocess.run(["git", "status", "--porcelain"], cwd=root, check=True, capture_output=True, text=True).stdout
+
+
+def _fy_test(root, *args):
+    """`fy test` on the fixture repo, in a process of its own: pytest inside this pytest would share its modules and plugins."""
+    code = (f"import sys; sys.path.insert(0, {str(REPO / 'tools')!r}); from pathlib import Path; from fy import cli; "
+            f"sys.exit(cli.run_tests(Path({str(root)!r}), {list(args)!r}))")
+    return subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, encoding="utf-8")
+
+
+def _edit_root_title(root):
+    node = root / "roadmap" / "nodes" / "rm.n000-root.md"
+    text = node.read_text(encoding="utf-8")
+    assert "title: Freyja v1 walks indoors at 1.4 m/s" in text
+    node.write_text(text.replace("title: Freyja v1 walks indoors at 1.4 m/s", "title: Freyja v1 walks indoors at 1.6 m/s"), encoding="utf-8", newline="\n")
+
+
+def test_g_a1_fy_state_after_a_passing_fy_test_and_a_hooked_commit_reports_that_run(hooked, monkeypatch, capsys):
+    """G-A1: an authored edit that the roadmap's generated files reflect; `fy test` builds them first and passes; the commit's hook rebuilds
+    them to the same bytes; `fy state` reports that run instead of running the suite again."""
+    _edit_root_title(hooked)
+    r = _fy_test(hooked, "--serial")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "roadmap/state.json" in _porcelain(hooked)  # fy test's own build brought the generated file (it carries titles) up to date first
+    assert state.testkit.last_full(hooked) is not None
+    git(hooked, "add", "-A")
+    git(hooked, "commit", "-q", "-m", "edit the root's title")
+    assert not _porcelain(hooked)
+    monkeypatch.setattr(state, "REPO", hooked)
+    monkeypatch.setattr(state, "default_runner", lambda root, rerun=False: {"tests": state.suite_results(root, rerun), "checks": []})
+    monkeypatch.setattr(state, "_run_pytest", lambda *a, **k: pytest.fail("fy state ran the suite again"))
+    assert state.main([]) == 0
+    assert "| tests 2/2 |" in capsys.readouterr().out
+    assert "reported from the last full run, not run again" in (hooked / "docs" / "STATE.md").read_text(encoding="utf-8")
+
+
+def test_g_a1_control_without_the_builds_the_hook_moves_the_tree_key_as_memo_76_found(hooked):
+    """The same steps with `fy test --no-build`: the suite ran on a stale roadmap/state.json, the hook rewrote it, and the record no longer
+    matches the committed tree. This is the double run T2 removes."""
+    _edit_root_title(hooked)
+    r = _fy_test(hooked, "--serial", "--no-build")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "roadmap/state.json" not in _porcelain(hooked) and state.testkit.last_full(hooked) is not None
+    git(hooked, "add", "-A")
+    git(hooked, "commit", "-q", "-m", "edit the root's title")
+    assert state.testkit.last_full(hooked) is None

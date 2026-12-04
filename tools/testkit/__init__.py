@@ -2,7 +2,7 @@
 testkit: what `fy test` and `fy state` use to avoid repeating a test run whose inputs have not changed (memo 61). Staleness is a hash
 mismatch (CONVENTIONS section 1), here applied to test results. Nothing in this module depends on time.
 
-Three things:
+Three things, and `build_generated`, which `fy test` and `fy state` call before a suite run (test economy brief 1, T2):
 
 1. The tree key. `tree_key(root)` is the sha256 of the path and content of every file git tracks or would track (untracked and not
    ignored) in the working tree, leaving out NEUTRAL: docs/STATE.md, which `fy state` writes, and docs/memos/, which is written after the
@@ -63,6 +63,26 @@ def parallel_args() -> tuple:
 def xdist_available() -> bool:
     import importlib.util
     return importlib.util.find_spec("xdist") is not None
+
+
+def build_generated(root, say=print) -> int:
+    """`fy roadmap build`, then `fy thread build`, in this process: what the pre-commit hook rebuilds, done before a suite run so that the run
+    sees the generated files the commit will carry (test economy brief 1, T2). Without it the hook rewrote roadmap/STATUS.md after the suite
+    had passed, the tree key moved and `fy state` ran the suite again (memo 76 finding 12). A root without roadmap/nodes/ or thread/ skips
+    that build, as the hook skips the thread's. Returns 0, or 1 at the first build that fails; the build's own lines, through `say`, say why."""
+    root = Path(root)
+    tools = str(Path(__file__).resolve().parents[1])
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    if (root / "roadmap" / "nodes").is_dir():
+        from roadmap import cli as roadmap_cli
+        if roadmap_cli.main(["build"], say=say, default_root=root):
+            return 1
+    if (root / "thread").is_dir():
+        from thread import cli as thread_cli
+        if thread_cli.main(["build"], default_root=root, say=say):
+            return 1
+    return 0
 
 
 class InputsError(ValueError):

@@ -5,15 +5,16 @@ CONVENTIONS.md, so it works from any directory.
 
     fy build [pre_processor options]     python sim/scripts/pre_processor.py  (e.g. --dry-run, --xlsx FILE)
     fy watch [watch options]             python sim/scripts/watch.py
-    fy test [--quick | --ui] [--serial] [pytest options]   pytest over tests/ and checks/, in parallel (pytest-xdist) unless files are named or --serial
+    fy test [--quick | --ui] [--serial] [--no-build] [pytest options]   `fy roadmap build` and `fy thread build` first (--no-build skips them),
+                                         then pytest over tests/ and checks/, in parallel (pytest-xdist) unless files are named or --serial
                                          is given; --quick: only the CAD, thread, roadmap, registry and conventions files; --rerun-cached also
                                          runs the tests skipped on unchanged inputs (tools/testkit); --ui: only the app's, the roadmap
                                          viewer's, fy's and the conventions' files
     fy check [--tier gate|advisory]      the model checks on the committed model and snapshot
     fy run <scenario>                    run sim/scenarios/<scenario>.yaml and write its run record
     fy sweep <spec>                      sweep pose parameters and record the static standing torques
-    fy state [--no-run | --rerun]        write docs/STATE.md: the exact state of this copy of the repo; the suite is not run again when the
-                                         tree is unchanged since the last full run
+    fy state [--no-run | --rerun] [--no-build]   write docs/STATE.md: the exact state of this copy of the repo; the roadmap and thread
+                                         builds first, then the suite, which is not run again when the tree is unchanged since the last full run
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
     fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
@@ -98,12 +99,23 @@ def xdist_available() -> bool:
     return testkit.xdist_available()
 
 
+def run_builds(root: Path) -> int:
+    """`fy roadmap build` and `fy thread build`, in this process, before any suite run (test economy brief 1, T2; tools/testkit.build_generated)."""
+    _use(root, "tools")
+    import testkit
+    return testkit.build_generated(root)
+
+
 def run_tests(root: Path, args: list) -> int:
     import pytest
     _use(root, "tools")
     import testkit
     serial = "--serial" in args
-    args = [a for a in args if a != "--serial"]
+    build = "--no-build" not in args
+    args = [a for a in args if a not in ("--serial", "--no-build")]
+    if build and run_builds(root):
+        print("fy test: a build failed (above), so the suite was not run; --no-build skips the builds", file=sys.stderr)
+        return 1
     subset = quick_files if args[:1] == ["--quick"] else ui_files if args[:1] == ["--ui"] else None
     quick = subset is not None
     if quick:

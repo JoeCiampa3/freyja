@@ -261,3 +261,29 @@ def test_xdist_workers_are_the_logical_cpus_capped_at_twelve(monkeypatch, cpus, 
     assert testkit.MAX_WORKERS == 12
     assert testkit.workers() == expected
     assert testkit.parallel_args() == ("-n", str(expected), "--dist", "loadfile")
+
+
+# ---- the builds before a suite run (test economy brief 1, T2) ----
+
+def test_build_generated_writes_the_roadmaps_files_and_skips_what_the_root_does_not_have(tmp_path):
+    from roadmap import fixture as roadmap_fixture
+    root = tmp_path / "rm"
+    roadmap_fixture.generate(20, root)
+    assert not (root / "roadmap" / "STATUS.md").exists() and not (root / "thread").exists()
+    said = []
+    assert testkit.build_generated(root, say=said.append) == 0
+    assert (root / "roadmap" / "STATUS.md").exists() and (root / "roadmap" / "state.json").exists()
+    assert any("roadmap/STATUS.md" in s for s in said)
+    assert testkit.build_generated(tmp_path / "empty", say=said.append) == 0  # neither roadmap/nodes/ nor thread/: nothing to build
+
+
+def test_build_generated_fails_on_a_roadmap_error_and_says_why(tmp_path):
+    from roadmap import fixture as roadmap_fixture
+    root = tmp_path / "rm"
+    roadmap_fixture.generate(20, root)
+    node = root / "roadmap" / "nodes" / "rm.n001-wrist.md"
+    node.write_text(node.read_text(encoding="utf-8").replace("parent: rm.n000-root", "parent: rm.nope"), encoding="utf-8")
+    said = []
+    assert testkit.build_generated(root, say=said.append) == 1
+    assert said and "roadmap not built" in said[-1]
+    assert not (root / "roadmap" / "STATUS.md").exists()

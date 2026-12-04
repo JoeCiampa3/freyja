@@ -2,9 +2,10 @@
 Stage 2 T8: `fy state` writes docs/STATE.md, so that anyone reading a copy of the repo can tell exactly which state it is and
 whether it is stale. Every line comes from a tool, never from typing. Deterministic: no timestamps, sorted listings.
 
-    fy state [--no-run | --rerun]
+    fy state [--no-run | --rerun] [--no-build]
 
---no-run records the tests and checks as not run. Without it the checks always run, and the suite runs unless the tree is the one the
+Unless --no-run or --no-build is given, `fy roadmap build` and `fy thread build` run first, in this process (tools/testkit.build_generated;
+test economy brief 1, T2), and a failure of either stops `fy state` before it writes anything. --no-run records the tests and checks as not run. Without it the checks always run, and the suite runs unless the tree is the one the
 last full run saw (tools/testkit: the tree key, which leaves out docs/STATE.md and docs/memos/); the Tests section then says the result
 is reported from that run. --rerun runs the suite regardless, including the tests that would be skipped on unchanged inputs. Any other
 argument is an error and nothing runs. The tracked-file count and the dirty hash leave out docs/STATE.md itself, otherwise the file would
@@ -291,7 +292,17 @@ def main(argv=None) -> int:
     how.add_argument("--no-run", action="store_true", help="record the tests and checks as not run")
     how.add_argument("--rerun", action="store_true", help="run the whole suite even when the tree is unchanged since the last full run, "
                                                            "including the tests skipped on unchanged inputs")
+    ap.add_argument("--no-build", action="store_true", help="skip `fy roadmap build` and `fy thread build`, which otherwise run before the suite")
     ns = ap.parse_args(sys.argv[1:] if argv is None else argv)  # --help or an unknown argument exits here, before anything runs
+    if not ns.no_run and not ns.no_build:
+        # Test economy brief 1, T2: build what the pre-commit hook would rebuild before the tree key is read, so that the run reported or made
+        # here is a run of the tree the commit will carry (memo 76 finding 12). Quiet when it succeeds: the STATE line stays the first line.
+        said = []
+        if testkit.build_generated(REPO, say=said.append):
+            for line in said:
+                print(line, file=sys.stderr)
+            print("fy state: a build failed (above), so nothing ran and docs/STATE.md was not written; --no-build skips the builds", file=sys.stderr)
+            return 1
     seen = {}
 
     def runner(root):
