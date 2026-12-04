@@ -593,3 +593,27 @@ def test_workers_honour_pytest_xdist_auto_num_workers(monkeypatch, env, cpus, ex
     else:
         monkeypatch.setenv("PYTEST_XDIST_AUTO_NUM_WORKERS", env)
     assert testkit.workers() == expected
+
+
+# ---- the nightly task (T7). Code never runs the script (the brief): these read it. Running it, even to parse it, would start
+# PowerShell, which the tracer cannot follow, and make this file untraceable. ----
+
+NIGHTLY = REPO / "tools" / "testkit" / "register-nightly.ps1"
+
+
+def test_the_nightly_script_registers_fy_test_all_in_its_own_clone_with_the_repo_venv():
+    text = NIGHTLY.read_text(encoding="ascii")
+    assert "$PSScriptRoot" in text  # the clone the script sits in
+    assert re.search(r'\[string\]\$At\s*=\s*"02:30"', text)  # the default time, which Joe can pass
+    assert re.search(r"\.venv\\Scripts\\python\.exe", text)
+    assert re.search(r"tools\\fy test --all", text)
+    assert re.search(r'"\.fy-cache"', text) and "nightly.log" in text
+    for cmdlet in ("New-ScheduledTaskAction", "New-ScheduledTaskTrigger -Daily", "Register-ScheduledTask"):
+        assert cmdlet in text
+
+
+def test_the_nightly_script_has_no_absolute_path_and_lf_endings():
+    raw = NIGHTLY.read_bytes()
+    assert b"\r" not in raw and raw.endswith(b"\n")
+    text = raw.decode("ascii")
+    assert not re.search(r"\b[A-Za-z]:[\\/]", text) and "/Users/" not in text and "\\Users\\" not in text
