@@ -52,7 +52,11 @@ MAX_WORKERS = 12
 
 
 def workers() -> int:
-    """min(logical CPUs, MAX_WORKERS); os.cpu_count() returning None counts as one CPU."""
+    """PYTEST_XDIST_AUTO_NUM_WORKERS when it is a positive integer (test economy brief 1, AA3 and G-B4 choose the count with it), else
+    min(logical CPUs, MAX_WORKERS); os.cpu_count() returning None counts as one CPU."""
+    asked = os.environ.get("PYTEST_XDIST_AUTO_NUM_WORKERS", "")
+    if asked.isdigit() and int(asked) > 0:
+        return int(asked)
     return max(1, min(int(os.cpu_count() or 1), MAX_WORKERS))
 
 

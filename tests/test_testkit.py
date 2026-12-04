@@ -261,6 +261,7 @@ def test_xdist_workers_are_the_logical_cpus_capped_at_twelve(monkeypatch, cpus, 
     """Memo 68: on 32 logical CPUs `-n auto` started 32 workers, which ran out of memory; 12 ran the suite in 205 s. os.cpu_count() may
     return None, which counts as one CPU."""
     monkeypatch.setattr(testkit.os, "cpu_count", lambda: cpus)
+    monkeypatch.delenv("PYTEST_XDIST_AUTO_NUM_WORKERS", raising=False)
     assert testkit.MAX_WORKERS == 12
     assert testkit.workers() == expected
     assert testkit.parallel_args() == ("-n", str(expected), "--dist", "loadfile")
@@ -447,7 +448,8 @@ def test_the_environment_inventory_names_every_variable_the_code_reads():
     """T4: every environment variable read in tools/, analysis/, sim/scripts/, tests/ and checks/ is keyed (deps.ENV_VARS), except the
     tracer's own and the ones a test sets for a child it starts. A new read that is not in the inventory fails here."""
     own = {"FY_TRACE", "FY_RESULT", "FY_NO_TRACE", "PYTEST_XDIST_AUTO_NUM_WORKERS", "PYTHONPATH", "FREYJA_PYTHON", "FY_UI_EXE",
-           "FY_UI_PROFILE", "FY_UI_KILL", "FREYJA_X", "SYSTEMROOT", "FOO"}
+           "FY_UI_PROFILE", "FY_UI_KILL", "FREYJA_X", "SYSTEMROOT", "FOO",
+           "FY_UNKEYED_TEST_VAR"}  # the trace-hole fixture below reads it on purpose: unkeyed is the point
     found = set()
     for d in ("tools", "analysis", "sim/scripts", "tests", "checks"):
         for p in (REPO / d).rglob("*.py"):
@@ -464,3 +466,173 @@ def test_the_environment_key_hashes_each_variable_and_stores_no_value():
     k = deps.env_key({"PATH": "secret-ish", "COMSPEC": "c"})
     assert set(k) == set(deps.ENV_VARS) and "secret-ish" not in json.dumps(k)
     assert k["PATH"] != deps.env_key({"PATH": "other"})["PATH"] and k["VISUAL"] == deps.env_key({})["VISUAL"]
+
+
+# ---- the records and `fy test --changed` (test economy brief 1, T5) ---------------------------------------------------------------
+
+from testkit import runner  # noqa: E402
+
+READS = """import os, pathlib
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_reads_{name}():
+    assert (ROOT / "src" / "{name}.txt").read_text() != "bad"
+
+
+def test_env_{name}():
+    assert os.environ.get("FY_UNKEYED_TEST_VAR") != "{name}"  # a dependency the tracer cannot see: the trace-hole case
+"""
+
+
+@pytest.fixture()
+def suite(tmp_path):
+    """A throwaway repo with three test files: tests/test_a.py reads src/a.txt, tests/test_b.py reads src/b.txt, checks/test_c.py reads nothing."""
+    root = tmp_path / "s"
+    for d in ("src", "tests", "checks", "docs/memos"):
+        (root / d).mkdir(parents=True)
+    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\nmarkers =\n    inputs(*paths): the repo paths the result depends on\n")
+    (root / ".gitignore").write_text(".fy-cache/\n__pycache__/\n")
+    (root / "conftest.py").write_text(CONFTEST)
+    for n in ("a", "b"):
+        (root / "src" / f"{n}.txt").write_text(n)
+        (root / "tests" / f"test_{n}.py").write_text(READS.format(name=n))
+    (root / "checks" / "test_c.py").write_text("def test_check():\n    pass\n")
+    (root / "docs" / "memos" / "memo1.md").write_text("m\n")
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "t@example.com")
+    git(root, "config", "user.name", "t")
+    git(root, "config", "core.autocrlf", "false")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "init")
+    return root
+
+
+def go(root, mode="changed", files=None, args=()):
+    said = []
+    res = runner.Runner(root, say=said.append, jobs=2).run(mode, files, list(args))
+    return res, said
+
+
+def test_the_first_run_runs_every_file_and_writes_a_record_for_each(suite):
+    res, said = go(suite)
+    assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"} and res.ok
+    assert all(res.selected[f] == "no record" for f in res.ran)
+    recs = deps.load(suite)
+    assert set(recs) == set(res.ran)
+    a = recs["tests/test_a.py"]
+    assert "src/a.txt" in a["reads"] and "src/b.txt" not in a["reads"] and "tests/test_a.py" in a["reads"]
+    assert a["outcomes"] == {"tests/test_a.py::test_env_a": "passed", "tests/test_a.py::test_reads_a": "passed"}
+    assert a["untraceable"] == [] and a["wall"] > 0 and a["self"] == hashlib.sha256((suite / "tests/test_a.py").read_bytes()).hexdigest()
+    assert any(line.startswith("====") and "5 passed in 3 files" in line for line in said)
+
+
+def test_an_unchanged_tree_selects_nothing_and_says_what_it_reused(suite):
+    go(suite)
+    res, said = go(suite)
+    assert res.ran == {} and set(res.reused) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"}
+    assert any(line.startswith("testkit: 3 files, 5 tests reused: passed on identical inputs (saves") and "0 files to run" in line for line in said)
+
+
+def test_a_changed_read_selects_only_the_files_that_read_it_and_says_why(suite):
+    go(suite)
+    (suite / "src" / "a.txt").write_text("a2")
+    res, said = go(suite)
+    assert set(res.ran) == {"tests/test_a.py"} and res.selected == {"tests/test_a.py": "read src/a.txt changed"}
+    assert "run   tests/test_a.py: read src/a.txt changed" in said
+    (suite / "docs" / "memos" / "memo2.md").write_text("new memo\n")  # nothing reads the memos here
+    assert go(suite)[0].ran == {}
+
+
+def test_a_file_whose_test_failed_runs_again_until_it_passes(suite):
+    go(suite)
+    (suite / "src" / "b.txt").write_text("bad")
+    res, said = go(suite)
+    assert not res.ok and any(line.startswith("FAILED tests/test_b.py::test_reads_b") for line in said)
+    assert go(suite)[0].selected == {"tests/test_b.py": "failed at its last run (tests/test_b.py::test_reads_b)"}
+    (suite / "src" / "b.txt").write_text("b")
+    assert go(suite)[0].ok and go(suite)[0].ran == {}
+
+
+def test_its_own_file_a_new_file_and_a_deleted_file(suite):
+    go(suite)
+    (suite / "tests" / "test_a.py").write_text(READS.format(name="a") + "\n")
+    (suite / "tests" / "test_new.py").write_text("def test_new():\n    pass\n")
+    (suite / "checks" / "test_c.py").unlink()
+    res, _ = go(suite)
+    assert res.selected == {"tests/test_a.py": "its own file changed", "tests/test_new.py": "no record"}
+    assert set(deps.load(suite)) == {"tests/test_a.py", "tests/test_b.py", "tests/test_new.py"}
+
+
+def test_a_narrowed_run_writes_no_record(suite):
+    go(suite)
+    before = (suite / ".fy-cache" / "deps.json").read_bytes()
+    (suite / "src" / "a.txt").write_text("a3")
+    res, said = go(suite, args=["-k", "reads"])
+    assert set(res.ran) == {"tests/test_a.py"} and any("is narrowed" in line for line in said)
+    assert (suite / ".fy-cache" / "deps.json").read_bytes() == before
+    assert go(suite)[0].selected == {"tests/test_a.py": "read src/a.txt changed"}
+
+
+def test_an_environment_variable_of_the_inventory_selects_every_file(suite, monkeypatch):
+    go(suite)
+    monkeypatch.setenv("CAMARGO_RAW_DIR", "somewhere-else")
+    res, _ = go(suite)
+    assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"}
+    assert set(res.selected.values()) == {"environment variable CAMARGO_RAW_DIR changed"}
+
+
+def test_a_child_process_the_tracer_cannot_follow_makes_its_file_always_run(suite):
+    (suite / "tests" / "test_child.py").write_text("import subprocess\n\ndef test_child():\n    subprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
+    go(suite)
+    res, said = go(suite)
+    assert res.selected == {"tests/test_child.py": "untraceable: child process: cmd"} and res.untraceable == ["tests/test_child.py"]
+
+
+def test_the_files_start_longest_first_and_a_file_without_a_record_before_them():
+    recs = {"a.py": {"wall": 5.0}, "b.py": {"wall": 50.0}, "c.py": {"wall": 1.0}}
+    assert runner.order(["a.py", "b.py", "c.py", "new.py"], recs) == ["new.py", "b.py", "a.py", "c.py"]
+
+
+def test_all_runs_everything_writes_last_all_and_reports_a_trace_hole(suite, monkeypatch):
+    go(suite)
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", "a")  # not in the inventory: --changed reuses test_a.py, and it now fails
+    res, said = go(suite)
+    assert res.ran == {}
+    res, said = go(suite, mode="all")
+    assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"} and not res.ok
+    assert res.holes == [("tests/test_a.py::test_env_a", "tests/test_a.py")]
+    assert "TRACE HOLE tests/test_a.py::test_env_a (the record's reads are in .fy-cache/trace-holes.txt)" in said
+    holes = (suite / ".fy-cache" / "trace-holes.txt").read_text(encoding="utf-8")
+    assert "TRACE HOLE tests/test_a.py::test_env_a" in holes and "    src/a.txt" in holes
+    last = runner.last_all(suite)
+    assert last["head"] == git(suite, "rev-parse", "HEAD").strip() and last["tree_key"] == testkit.tree_key(suite)
+    assert last["outcomes"]["tests/test_a.py::test_env_a"] == "failed" and last["outcomes"]["checks/test_c.py::test_check"] == "passed"
+
+
+def test_all_ignores_and_rewrites_every_record(suite):
+    go(suite)
+    recs = deps.load(suite)
+    recs["tests/test_a.py"]["wall"] = 1234.5
+    deps.save(suite, recs)
+    res, _ = go(suite, mode="all")
+    assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"} and res.ok and res.holes == []
+    assert deps.load(suite)["tests/test_a.py"]["wall"] != 1234.5
+
+
+def test_untraced_runs_write_no_record(suite, monkeypatch):
+    monkeypatch.setenv("FY_NO_TRACE", "1")
+    res, said = go(suite)
+    assert res.ok and len(res.ran) == 3 and not (suite / ".fy-cache" / "deps.json").exists()
+    assert any("FY_NO_TRACE" in line for line in said)
+
+
+@pytest.mark.parametrize("env, cpus, expected", [("4", 6, 4), ("12", 32, 12), (None, 32, 12), ("0", 6, 6), ("x", 6, 6)])
+def test_workers_honour_pytest_xdist_auto_num_workers(monkeypatch, env, cpus, expected):
+    """Amendment 1, AA3 and G-B4 set PYTEST_XDIST_AUTO_NUM_WORKERS to choose the count; a value that is not a positive integer is ignored."""
+    monkeypatch.setattr(testkit.os, "cpu_count", lambda: cpus)
+    if env is None:
+        monkeypatch.delenv("PYTEST_XDIST_AUTO_NUM_WORKERS", raising=False)
+    else:
+        monkeypatch.setenv("PYTEST_XDIST_AUTO_NUM_WORKERS", env)
+    assert testkit.workers() == expected

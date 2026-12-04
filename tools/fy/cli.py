@@ -5,11 +5,12 @@ CONVENTIONS.md, so it works from any directory.
 
     fy build [pre_processor options]     python sim/scripts/pre_processor.py  (e.g. --dry-run, --xlsx FILE)
     fy watch [watch options]             python sim/scripts/watch.py
-    fy test [--quick | --ui] [--serial] [--no-build] [pytest options]   `fy roadmap build` and `fy thread build` first (--no-build skips them),
-                                         then pytest over tests/ and checks/, in parallel (pytest-xdist) unless files are named or --serial
-                                         is given; --quick: only the CAD, thread, roadmap, registry and conventions files; --rerun-cached also
-                                         runs the tests skipped on unchanged inputs (tools/testkit); --ui: only the app's, the roadmap
-                                         viewer's, fy's and the conventions' files
+    fy test [--changed | --all | --quick | --ui] [--serial] [--no-build] [pytest options]   `fy roadmap build` and `fy thread build` first
+                                         (--no-build skips them), then the suite through tools/testkit's runner: each test file in its own
+                                         traced process, longest first. --changed (the default) runs only the files whose recorded inputs
+                                         changed and reuses the rest; --all runs everything fresh and rewrites the records; --quick: only the
+                                         CAD, thread, roadmap, registry and conventions files; --ui: only the app's, the roadmap viewer's, fy's
+                                         and the conventions' files. Named files, --serial, -n or --pdb run one pytest directly, untraced
     fy check [--tier gate|advisory]      the model checks on the committed model and snapshot
     fy run <scenario>                    run sim/scenarios/<scenario>.yaml and write its run record
     fy sweep <spec>                      sweep pose parameters and record the static standing torques
@@ -89,8 +90,8 @@ def ui_files(root: Path) -> list:
     return sorted({p.as_posix() for g in UI_GLOBS for p in (root / "tests").glob(g)})
 
 
-# When fy chooses the files (the whole suite, or --quick) the run is spread over pytest-xdist's workers (tools/testkit.parallel_args: the logical CPUs, at most 12). Named targets run
-# serially, as does anything given --serial, its own -n or a debugger.
+# When fy chooses the files (the whole suite, --quick or --ui) tools/testkit's runner runs them, one process per file (test economy brief 1, T5). Named
+# targets run in one pytest, as does anything given --serial, its own -n or a debugger.
 _OWN_WORKERS = re.compile(r"-n(\d+|auto|logical)?|--numprocesses(=.*)?|--pdb|--trace|-pno:xdist")
 
 
@@ -106,10 +107,17 @@ def run_builds(root: Path) -> int:
     return testkit.build_generated(root)
 
 
+def run_suite(root: Path, mode: str, files, args: list) -> int:
+    """The suite through tools/testkit's runner (test economy brief 1, T5): each file in its own traced process, `testkit.workers()` at a
+    time, longest first; `changed` runs only the files whose recorded inputs changed."""
+    _use(root, "tools")
+    from testkit import runner
+    return 0 if runner.Runner(root).run(mode, files, args).ok else 1
+
+
 def run_tests(root: Path, args: list) -> int:
     import pytest
     _use(root, "tools")
-    import testkit
     serial = "--serial" in args
     build = "--no-build" not in args
     args = [a for a in args if a not in ("--serial", "--no-build")]
@@ -117,14 +125,17 @@ def run_tests(root: Path, args: list) -> int:
         print("fy test: a build failed (above), so the suite was not run; --no-build skips the builds", file=sys.stderr)
         return 1
     subset = quick_files if args[:1] == ["--quick"] else ui_files if args[:1] == ["--ui"] else None
-    quick = subset is not None
-    if quick:
+    mode = "subset" if subset else "all" if args[:1] == ["--all"] else "changed"
+    if subset or args[:1] in (["--all"], ["--changed"]):
         args = args[1:]
     named = bool(args) and not args[0].startswith("-")
-    targets = subset(root) if quick else (() if named else (str(root / "tests"), str(root / "checks")))
     own = any(_OWN_WORKERS.fullmatch(a) or (a == "no:xdist" and i and args[i - 1] == "-p") for i, a in enumerate(args))
-    parallel = testkit.parallel_args() if (quick or not named) and not serial and not own and xdist_available() else ()
-    return int(pytest.main(["--rootdir", str(root), "-c", str(root / "pytest.ini"), *parallel, *targets, *args]))
+    if not named and not serial and not own:
+        files = [Path(f).relative_to(root).as_posix() for f in subset(root)] if subset else None
+        return run_suite(root, mode, files, args)
+    # named files, --serial, an explicit worker count or a debugger: one pytest in this process, as before the runner
+    targets = subset(root) if subset else (() if named else (str(root / "tests"), str(root / "checks")))
+    return int(pytest.main(["--rootdir", str(root), "-c", str(root / "pytest.ini"), *targets, *args]))
 
 
 def run_scenario(root: Path, args: list):

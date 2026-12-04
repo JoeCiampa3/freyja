@@ -16,7 +16,8 @@ what is not the repo's or external):
     ["r", path]            a file opened for reading (the `open` audit event, which covers imports; a __pycache__ .pyc stands for its .py)
     ["w", path]            a file opened for writing (reported, not keyed)
     ["l", path]            a directory listed (os.listdir, os.scandir; glob and os.walk list through these). The import system's own
-                           listings are left out: the import probes below record what it looked for, name by name.
+                           listings are left out: the import probes below record what it looked for, name by name. So are pytest's
+                           while it collects the named file: the conftest.py and __init__.py it looks for are probes.
     ["p", path, exists]    an existence probe: os.stat or os.lstat (pathlib's exists, is_file and is_dir and os.path's go through them),
                            and every place the import system would look for a module it was asked for (the name as a directory and with
                            each source, bytecode and extension suffix, in each directory it searches), so that a new file that would
@@ -41,6 +42,9 @@ EVENTS = frozenset({"open", "os.listdir", "os.scandir", "subprocess.Popen", "_wi
                     "os.spawn", "os.exec", "os.posix_spawn", "socket.connect", "socket.getaddrinfo"})
 PYTHONS = frozenset({"python", "pythonw", "python3", "py", "pyw"} | {f"python3.{n}" for n in range(6, 20)})
 SUFFIXES = ("",) + tuple(_machinery.SOURCE_SUFFIXES) + tuple(_machinery.BYTECODE_SUFFIXES) + tuple(_machinery.EXTENSION_SUFFIXES)
+# pytest lists a test file's directory while it collects that file. What its collection depends on there, a conftest.py or an __init__.py,
+# it tests with os.stat, which the probes record; the rest of the listing does not change what one named file collects.
+PYTEST_DIR = os.sep + "_pytest" + os.sep
 LOCAL = frozenset({"127.0.0.1", "::1", "localhost", "", None, "0.0.0.0"})
 
 _rec = None
@@ -147,8 +151,9 @@ class Recorder:
                 self.emit(["w", a])
         elif event in ("os.listdir", "os.scandir"):
             frame = sys._getframe(2)  # 0 this method, 1 hook, 2 the caller of listdir
-            if frame is not None and frame.f_code.co_filename.startswith("<frozen importlib"):
-                return
+            name = frame.f_code.co_filename if frame is not None else ""
+            if name.startswith("<frozen importlib") or PYTEST_DIR in _norm(name):
+                return  # the import system's listing (the import probes cover it) or pytest's collection of a directory (see PYTEST_DIR)
             p = args[0] if args else None
             a = self.path(os.getcwd() if p is None or p in ("", b"") else p)
             if a is not None:

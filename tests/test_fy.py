@@ -99,17 +99,22 @@ class Dispatch(unittest.TestCase):
         self.assertEqual(code, 0)
         fn.assert_called_once_with(REPO, ["upper_arm", "--dry-run"])
 
+    def _suite_call(self, args):
+        """What `fy test <args>` hands the runner (test economy brief 1, T5): (mode, files, pytest options)."""
+        with mock.patch.object(cli, "run_suite", return_value=0) as rs:
+            self.assertEqual(cli.run_tests(REPO, list(args)), 0)
+        rs.assert_called_once()
+        root, mode, files, rest = rs.call_args.args
+        self.assertEqual(root, REPO)
+        return mode, files, rest
+
     def test_quick_runs_only_the_quick_subset_and_passes_the_other_options_on(self):
-        with mock.patch("pytest.main", return_value=0) as pm:
-            self.assertEqual(cli.run_tests(REPO, ["--quick", "-x"]), 0)
-        argv = pm.call_args[0][0]
-        files = [a for a in argv if a.endswith(".py")]
+        mode, files, rest = self._suite_call(["--quick", "-x"])
         names = {Path(f).name for f in files}
-        self.assertIn("-x", argv)
-        self.assertNotIn("--quick", argv)
+        self.assertEqual((mode, rest), ("subset", ["-x"]))
         self.assertTrue({"test_cad_lib.py", "test_thread_validate.py", "test_roadmap_evaluate.py", "test_envelope_registry.py", "test_conventions.py", "test_fy.py"} <= names)
         self.assertNotIn("test_gait_extract.py", names)
-        self.assertTrue(all(Path(f).is_file() for f in files))
+        self.assertTrue(all((REPO / f).is_file() and not Path(f).is_absolute() for f in files))
 
     def test_quick_subset_is_a_sorted_list_of_existing_files_and_not_the_whole_suite(self):
         files = cli.quick_files(REPO)
@@ -117,16 +122,18 @@ class Dispatch(unittest.TestCase):
         self.assertTrue(0 < len(files) < len(list((REPO / "tests").glob("test_*.py"))) / 2)
 
     def test_ui_runs_only_the_viewer_set_and_passes_the_other_options_on(self):
-        with mock.patch("pytest.main", return_value=0) as pm:
-            self.assertEqual(cli.run_tests(REPO, ["--ui", "-x"]), 0)
-        argv = pm.call_args[0][0]
-        names = {Path(a).name for a in argv if a.endswith(".py")}
-        self.assertIn("-x", argv)
-        self.assertNotIn("--ui", argv)
+        mode, files, rest = self._suite_call(["--ui", "-x"])
+        names = {Path(f).name for f in files}
+        self.assertEqual((mode, rest), ("subset", ["-x"]))
         self.assertTrue({"test_ui_server.py", "test_roadmap_viewer.py", "test_roadmap_viewer_ui.py", "test_roadmap_server.py", "test_roadmap_pins.py",
                          "test_fy.py", "test_conventions.py"} <= names)
         self.assertFalse(any(n.startswith(("test_thread_", "test_cad_", "test_envelope_")) for n in names))
-        self.assertTrue(any(a.startswith("-n") or a == "--numprocesses" for a in argv) or not cli.xdist_available())  # in parallel, as --quick
+
+    def test_no_mode_is_changed_and_all_and_changed_are_named_modes(self):
+        self.assertEqual(self._suite_call([]), ("changed", None, []))
+        self.assertEqual(self._suite_call(["--changed", "-k", "mirror"]), ("changed", None, ["-k", "mirror"]))
+        self.assertEqual(self._suite_call(["--all"]), ("all", None, []))
+        self.assertEqual(self._suite_call(["-k", "mirror"]), ("changed", None, ["-k", "mirror"]))
 
     def test_the_ui_set_is_a_sorted_list_of_existing_files_inside_the_quick_set(self):
         files = cli.ui_files(REPO)
@@ -187,30 +194,34 @@ class BuildsFirst(unittest.TestCase):
     sees the generated files the pre-commit hook would write (memo 76 finding 12). A failing build stops the run; --no-build skips them."""
 
     def _run(self, args, build_code=0):
+        """`fy test` with the builds, pytest and the runner stubbed; `order` lists what ran: the runner for the suite modes (T5), pytest for
+        named files and --serial."""
         import pytest
-        order = []
+        order, seen = [], []
         with mock.patch.object(cli, "run_builds", side_effect=lambda root: order.append("build") or build_code) as b, \
-                mock.patch.object(pytest, "main", side_effect=lambda argv: order.append("pytest") or 0) as m:
+                mock.patch.object(pytest, "main", side_effect=lambda argv: order.append("run") or seen.append(list(argv)) or 0) as m, \
+                mock.patch.object(cli, "run_suite", side_effect=lambda root, mode, files, rest: order.append("run") or seen.append([*(files or []), *rest]) or 0) as s:
             code = cli.run_tests(REPO, list(args))
-        return code, order, b, m
+        return code, order, b, (m, s), seen
 
     def test_every_mode_builds_first_then_runs_pytest(self):
-        for args in ([], ["--quick"], ["--ui"], ["tests/test_fy.py"], ["--serial"], ["-k", "mirror"], ["--rerun-cached"]):
-            code, order, b, m = self._run(args)
-            self.assertEqual((code, order), (0, ["build", "pytest"]), args)
+        for args in ([], ["--quick"], ["--ui"], ["--all"], ["--changed"], ["tests/test_fy.py"], ["--serial"], ["-k", "mirror"], ["--rerun-cached"]):
+            code, order, b, _, _ = self._run(args)
+            self.assertEqual((code, order), (0, ["build", "run"]), args)
             b.assert_called_once_with(REPO)
 
     def test_a_failing_build_stops_the_run_with_a_nonzero_code(self):
-        for args in ([], ["--quick"], ["tests/test_fy.py"]):
-            code, order, b, m = self._run(args, build_code=1)
+        for args in ([], ["--quick"], ["--all"], ["tests/test_fy.py"]):
+            code, order, b, (m, s), _ = self._run(args, build_code=1)
             self.assertEqual((code, order), (1, ["build"]), args)
             m.assert_not_called()
+            s.assert_not_called()
 
     def test_no_build_skips_the_builds_and_is_not_passed_to_pytest(self):
         for args in (["--no-build"], ["--quick", "--no-build"], ["--no-build", "--quick"], ["tests/test_fy.py", "--no-build"]):
-            code, order, b, m = self._run(args)
-            self.assertEqual(order, ["pytest"], args)
-            argv = m.call_args.args[0]
+            code, order, b, _, seen = self._run(args)
+            self.assertEqual(order, ["run"], args)
+            argv = seen[0]
             self.assertNotIn("--no-build", argv)
             self.assertEqual("--quick" in args, any(a.endswith("test_cad_lib.py") for a in argv), args)  # --quick still means the subset
 
@@ -250,31 +261,32 @@ class RealFunctions(unittest.TestCase):
             cli.run_watch(REPO, ["--interval", "10"])
         m.assert_called_once_with(["--interval", "10"])
 
-    def test_run_tests_calls_pytest_against_the_repo(self):
-        import pytest
-        with mock.patch.object(pytest, "main", return_value=0) as m:
-            self.assertEqual(cli.run_tests(REPO, []), 0)
-        args = m.call_args.args[0]
-        self.assertIn(str(REPO / "tests"), args)
-        self.assertIn(str(REPO / "checks"), args)
-        with mock.patch.object(pytest, "main", return_value=0) as m:
-            cli.run_tests(REPO, ["-k", "mirror"])
-        self.assertEqual(m.call_args.args[0][-2:], ["-k", "mirror"])
+    def test_run_suite_runs_the_testkit_runner_and_returns_its_verdict(self):
+        """T5: the suite modes run tools/testkit's runner, one process per file, `testkit.workers()` at a time."""
+        from testkit import runner
+        for ok in (True, False):
+            fake = mock.Mock(ok=ok)
+            with mock.patch.object(runner, "Runner") as R:
+                R.return_value.run.return_value = fake
+                self.assertEqual(cli.run_suite(REPO, "changed", None, ["-k", "x"]), 0 if ok else 1)
+            R.assert_called_once_with(REPO)
+            R.return_value.run.assert_called_once_with("changed", None, ["-k", "x"])
 
     def _pytest_argv(self, args, xdist=True):
         import pytest
-        with mock.patch.object(pytest, "main", return_value=0) as m, mock.patch.object(cli, "xdist_available", return_value=xdist):
+        with mock.patch.object(pytest, "main", return_value=0) as m, mock.patch.object(cli, "xdist_available", return_value=xdist), \
+                mock.patch.object(cli, "run_suite", side_effect=AssertionError("the runner was called")):
             self.assertEqual(cli.run_tests(REPO, list(args)), 0)
         return m.call_args.args[0]
 
-    def test_the_whole_suite_and_the_quick_subset_run_in_parallel_one_file_per_worker_at_a_time(self):
-        """Memo 61: when fy chooses the files (everything, or --quick) it adds pytest-xdist's workers; a module's tests stay together (loadfile)
-        because module-scoped fixtures build whole bodies."""
-        for args in ([], ["--quick"], ["-k", "mirror"], ["--quick", "-x"]):
-            with mock.patch.object(testkit.os, "cpu_count", return_value=32):
-                argv = self._pytest_argv(args)
-            i = argv.index("-n")
-            self.assertEqual(argv[i:i + 4], ["-n", "12", "--dist", "loadfile"], args)  # memo 68 finding 4: capped at 12
+    def test_the_whole_suite_and_the_subsets_go_to_the_runner_not_to_xdist(self):
+        """T5 replaces pytest-xdist's workers with one process per file (memo 88); the runner needs no xdist."""
+        for xdist in (True, False):
+            with mock.patch.object(cli, "xdist_available", return_value=xdist), mock.patch.object(cli, "run_suite", return_value=0) as rs, \
+                    mock.patch("pytest.main", side_effect=AssertionError("pytest was called directly")):
+                for args in ([], ["--quick"], ["-k", "mirror"], ["--quick", "-x"], ["--all"]):
+                    self.assertEqual(cli.run_tests(REPO, list(args)), 0)
+            self.assertEqual(rs.call_count, 5)
 
     def test_named_targets_serial_or_an_explicit_worker_count_are_left_alone(self):
         for args in (["tests/test_fy.py"], ["tests/test_fy.py", "-x"], ["--serial"], ["--quick", "--serial"], ["-n", "3"], ["--quick", "-n3"],
@@ -285,10 +297,6 @@ class RealFunctions(unittest.TestCase):
             self.assertNotIn("loadfile", argv, args)
         self.assertIn(str(REPO / "tests"), self._pytest_argv(["--serial"]))  # --serial alone is still the whole suite
         self.assertEqual(self._pytest_argv(["-n", "3"])[-2:], ["-n", "3"])
-
-    def test_without_pytest_xdist_installed_the_suite_runs_serially(self):
-        for args in ([], ["--quick"]):
-            self.assertNotIn("-n", self._pytest_argv(args, xdist=False))
 
     def test_run_check_exits_nonzero_only_on_a_blocking_failure(self):
         out = []
