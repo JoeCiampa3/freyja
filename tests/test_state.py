@@ -210,7 +210,8 @@ def test_briefs_are_listed_recursively_under_docs_briefs(repo):
 
 # ---- memo 61: the argument guard, the reuse of the last full run, the input-keyed skips -------------------------------------------
 
-@pytest.mark.parametrize("argv, code", [(["--help"], 0), (["-h"], 0), (["--norun"], 2), (["--no-run", "extra"], 2), (["--no-run", "--rerun"], 2)])
+@pytest.mark.parametrize("argv, code", [(["--help"], 0), (["-h"], 0), (["--norun"], 2), (["--no-run", "extra"], 2), (["--no-run", "--rerun"], 2),
+                                        (["--no-run", "--all"], 2)])
 def test_help_or_an_unknown_argument_never_runs_the_suite_or_writes_the_file(repo, monkeypatch, capsys, argv, code):
     """Memo 58 finding 7: `fy state --help` and a typo such as `--norun` used to run the whole suite."""
     monkeypatch.setattr(state, "REPO", repo)
@@ -222,67 +223,89 @@ def test_help_or_an_unknown_argument_never_runs_the_suite_or_writes_the_file(rep
     assert "--no-run" in (out.out if code == 0 else out.err)
 
 
-def _full_record(repo, tests):
-    state.testkit.write_last_full(repo, state.testkit.tree_key(repo), tests)
+def _result(ran=None, reused=None, untraceable=(), died=()):
+    """A runner.Result as `fy test` leaves it: `ran` and `reused` map a file to its outcomes; `died` names files whose process ended without a report."""
+    from testkit import runner
+    res = runner.Result(mode="changed")
+    for rel, outcomes in (ran or {}).items():
+        res.ran[rel] = runner.FileRun(rel=rel, outcomes=dict(outcomes), exitstatus=1 if any(o in ("failed", "error") for o in outcomes.values()) else 0)
+    for rel in died:
+        res.ran[rel] = runner.FileRun(rel=rel, outcomes={}, exitstatus=3)
+    for rel, outcomes in (reused or {}).items():
+        res.reused[rel] = {"outcomes": dict(outcomes)}
+    res.untraceable = list(untraceable)
+    return res
 
 
-def test_the_suite_is_not_run_again_when_the_tree_is_the_one_the_last_full_run_saw(repo, monkeypatch):
-    monkeypatch.setattr(state, "_run_pytest", lambda *a, **k: pytest.fail("the suite was run"))
-    _full_record(repo, {"passed": 40, "cached": 2, "failed": 0, "skipped": 3})
-    got = state.suite_results(repo)
-    assert got == {"passed": 40, "cached": 2, "failed": 0, "skipped": 3, "reused": state.testkit.tree_key(repo)[:12]}
-    (repo / "docs" / "memos" / "memo2-y.md").write_text("the memo written after the run\n")
-    (repo / "docs" / "STATE.md").write_text("an earlier state file\n")
-    assert state.suite_results(repo)["reused"]  # neither changes the tree key
+def _fake_runner(monkeypatch, result, calls):
+    from testkit import runner
+
+    class Fake:
+        def __init__(self, root, say=print, jobs=None):
+            calls.append(("root", Path(root)))
+
+        def run(self, mode="changed", files=None, args=()):
+            calls.append(mode)
+            return result
+    monkeypatch.setattr(runner, "Runner", Fake)
 
 
-@pytest.mark.parametrize("how", ["the tree changed", "--rerun", "no record"])
-def test_the_suite_runs_when_the_tree_changed_when_asked_to_or_without_a_record(repo, monkeypatch, how):
+def test_fy_state_runs_the_changed_selection_and_counts_reused_passes_as_passed(repo, monkeypatch):
+    """T6: the suite result is the union of the records: what ran now and what was reused on identical inputs."""
     calls = []
-    monkeypatch.setattr(state, "_run_pytest", lambda root, extra=(): calls.append(tuple(extra)) or "1 failed, 7 passed, 2 skipped in 1.00s\n")
-    if how != "no record":
-        _full_record(repo, {"passed": 40, "cached": 2, "failed": 0, "skipped": 3})
-    if how == "the tree changed":
-        (repo / "CLAUDE.md").write_text((repo / "CLAUDE.md").read_text() + "\nedited\n")
-    got = state.suite_results(repo, rerun=(how == "--rerun"))
-    assert calls == [("--rerun-cached",) if how == "--rerun" else ()]
-    assert got == {"passed": 7, "cached": 0, "failed": 1, "skipped": 2}  # no record of this run: the counts come from pytest's last line
+    res = _result(ran={"tests/test_a.py": {"tests/test_a.py::t1": "passed", "tests/test_a.py::t2": "skipped", "tests/test_a.py::x": "xfailed"}},
+                  reused={"tests/test_b.py": {"tests/test_b.py::t": "passed"}, "checks/test_c.py": {"checks/test_c.py::t": "passed", "checks/test_c.py::s": "skipped"}},
+                  untraceable=["tests/test_ui.py"])
+    _fake_runner(monkeypatch, res, calls)
+    got = state.suite_results(repo)
+    assert calls == [("root", repo), "changed"]
+    assert got == {"passed": 1, "cached": 2, "failed": 0, "skipped": 2, "run_tests": 3, "run_files": 1, "reused_tests": 3, "reused_files": 2,
+                   "untraceable": ["tests/test_ui.py"], "since_all": "none recorded in this clone"}
+    calls.clear()
+    state.suite_results(repo, all=True)
+    assert calls == [("root", repo), "all"]
 
 
-def test_a_run_that_wrote_its_record_is_reported_from_the_record(repo, monkeypatch):
-    def fake_run(root, extra=()):
-        _full_record(root, {"passed": 10, "cached": 4, "failed": 0, "skipped": 1})
-        return "10 passed, 5 skipped in 1.00s\n"  # pytest's own line counts the four as skipped
-    monkeypatch.setattr(state, "_run_pytest", fake_run)
-    assert state.suite_results(repo) == {"passed": 10, "cached": 4, "failed": 0, "skipped": 1}
+def test_failures_and_a_process_that_died_are_named_and_written(repo, monkeypatch):
+    res = _result(ran={"tests/test_a.py": {"tests/test_a.py::bad": "failed", "tests/test_a.py::err": "error", "tests/test_a.py::ok": "passed"}},
+                  died=["tests/test_d.py"])
+    _fake_runner(monkeypatch, res, [])
+    got = state.suite_results(repo)
+    assert got["failed"] == 3 and got["passed"] == 1
+    assert state.last_failures(repo) == ["tests/test_a.py::bad", "tests/test_a.py::err", "tests/test_d.py"]
+    _fake_runner(monkeypatch, _result(ran={"tests/test_a.py": {"tests/test_a.py::ok": "passed"}}), [])
+    state.suite_results(repo)
+    assert state.last_failures(repo) == [] and not (repo / ".fy-cache" / "last-failures.txt").exists()
 
 
-@pytest.mark.parametrize("xdist", [True, False])
-def test_the_suite_is_run_as_fy_test_runs_it_in_parallel_when_xdist_is_installed(repo, monkeypatch, xdist):
-    from types import SimpleNamespace
-    seen = []
-    monkeypatch.setattr(state.subprocess, "run", lambda argv, **kw: seen.append(list(argv)) or SimpleNamespace(stdout="3 passed in 0.10s\n"))
-    monkeypatch.setattr(state.testkit, "xdist_available", lambda: xdist)
-    monkeypatch.setattr(state.testkit.os, "cpu_count", lambda: 32)
-    assert state._run_pytest(repo, ("--rerun-cached",)) == "3 passed in 0.10s\n"
-    argv = seen[0]
-    assert argv[1:3] == ["-m", "pytest"] and argv[-1] == "--rerun-cached"
-    assert (["-n", "12", "--dist", "loadfile"] == argv[argv.index("-n"):argv.index("-n") + 4]) if xdist else ("-n" not in argv)
+def test_the_commits_since_the_last_all_run_are_counted_from_its_head(repo):
+    from testkit import runner
+    assert state.since_all(repo) == "none recorded in this clone"
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
+    state.testkit._write(repo / ".fy-cache" / runner.LAST_ALL_FILE, {"schema": runner.LAST_ALL_SCHEMA, "head": head, "tree_key": "k", "outcomes": {}})
+    assert state.since_all(repo) == f"at {head[:12]}; HEAD is 0 commits ahead"
+    (repo / "x.txt").write_text("x\n")
+    git(repo, "add", "x.txt")
+    git(repo, "commit", "-q", "-m", "x")
+    assert state.since_all(repo) == f"at {head[:12]}; HEAD is 1 commit ahead"
+    state.testkit._write(repo / ".fy-cache" / runner.LAST_ALL_FILE, {"schema": runner.LAST_ALL_SCHEMA, "head": "f" * 40, "tree_key": "k", "outcomes": {}})
+    assert state.since_all(repo) == f"at {'f' * 12}, which is not in this clone's history"
 
 
-def test_tests_skipped_on_unchanged_inputs_count_as_passed_and_the_section_says_how_many(repo):
-    text = state.generate(repo, run=True, runner=lambda root: {"tests": {"passed": 10, "cached": 4, "failed": 0, "skipped": 1}, "checks": []})
-    assert "| tests 14/15 |" in lines(text)[2]
-    assert "passed 14 (4 not run again: inputs unchanged since they last passed), failed 0, skipped 1" in text
-    assert "reported from" not in text
+def test_the_tests_section_reports_run_reused_untraceable_and_the_last_all_run_on_separate_lines(repo):
+    t = {"passed": 10, "cached": 4, "failed": 0, "skipped": 1, "run_tests": 11, "run_files": 2, "reused_tests": 4, "reused_files": 3,
+         "untraceable": ["tests/test_ui_a.py", "tests/test_ui_b.py"], "since_all": "at 0123456789ab; HEAD is 2 commits ahead"}
+    text = state.generate(repo, run=True, runner=lambda root: {"tests": t, "checks": []})
+    assert "| tests 14/15 |" in lines(text)[2]  # reused passes count as passed, as memo 61 decided for cached ones
+    sec = text.split("## Tests\n\n")[1].split("\n\n## ")[0].splitlines()
+    assert sec == ["passed 14, failed 0, skipped 1",
+                   "run now: 11 tests in 2 files",
+                   "reused: 4 tests in 3 files, passed on identical inputs (tools/testkit's records)",
+                   "untraceable, run every time: 2 files: tests/test_ui_a.py, tests/test_ui_b.py",
+                   "last fy test --all: at 0123456789ab; HEAD is 2 commits ahead"]
     plain = state.generate(repo, run=True, runner=lambda root: {"tests": {"passed": 5, "failed": 1, "skipped": 2}, "checks": []})
-    assert "\npassed 5, failed 1, skipped 2\n" in plain  # unchanged wording when nothing was skipped that way
-
-
-def test_a_reused_result_says_so_in_the_tests_section(repo):
-    text = state.generate(repo, run=True, runner=lambda root: {"tests": {"passed": 9, "cached": 0, "failed": 0, "skipped": 0, "reused": "abcdef012345"}, "checks": []})
-    assert "| tests 9/9 |" in lines(text)[2]
-    assert "\npassed 9, failed 0, skipped 0\nreported from the last full run, not run again: the tree is unchanged since (tree key abcdef012345; docs/STATE.md and docs/memos/ are not part of the key)\n" in text
+    assert "\n## Tests\n\npassed 5, failed 1, skipped 2\n\n## Checks" in plain  # a runner that reports only counts
+    assert "abcdef" not in text and "\n" not in t["since_all"]
 
 
 def test_every_xfail_is_listed_with_its_test_id_and_reason(repo):
@@ -329,9 +352,8 @@ def test_fy_state_names_every_failing_and_erroring_test_in_its_output_and_a_file
     (repo / "tests").mkdir()
     (repo / "tests" / "test_f.py").write_text(FAILING)
     (repo / "pytest.ini").write_text("[pytest]\ntestpaths = tests\n")
-    monkeypatch.setattr(state.testkit, "xdist_available", lambda: False)
     monkeypatch.setattr(state, "REPO", repo)
-    monkeypatch.setattr(state, "default_runner", lambda root, rerun=False: {"tests": state.suite_results(root, rerun), "checks": []})
+    monkeypatch.setattr(state, "default_runner", lambda root, all=False: {"tests": state.suite_results(root, all), "checks": []})
     assert state.main([]) == 0
     out = capsys.readouterr().out
     want = ["tests/test_f.py::test_bad", "tests/test_f.py::test_err", "tests/test_f.py::test_param_bad[a b]"]
@@ -346,9 +368,8 @@ def test_a_clean_run_removes_the_last_failures_file(repo, monkeypatch, capsys):
     (repo / "tests").mkdir()
     (repo / "tests" / "test_f.py").write_text("def test_ok():\n    pass\n")
     (repo / "pytest.ini").write_text("[pytest]\ntestpaths = tests\n")
-    monkeypatch.setattr(state.testkit, "xdist_available", lambda: False)
     monkeypatch.setattr(state, "REPO", repo)
-    monkeypatch.setattr(state, "default_runner", lambda root, rerun=False: {"tests": state.suite_results(root, rerun), "checks": []})
+    monkeypatch.setattr(state, "default_runner", lambda root, all=False: {"tests": state.suite_results(root, all), "checks": []})
     assert state.main([]) == 0
     assert "failing" not in capsys.readouterr().out and not (repo / ".fy-cache" / "last-failures.txt").exists()
 
@@ -387,7 +408,7 @@ def test_the_real_state_file_is_not_truncated():
 
 def _stub_runner(monkeypatch, root, order=None):
     monkeypatch.setattr(state, "REPO", root)
-    monkeypatch.setattr(state, "default_runner", lambda r, rerun=False: (order.append("suite") if order is not None else None)
+    monkeypatch.setattr(state, "default_runner", lambda r, all=False: (order.append("suite") if order is not None else None)
                         or {"tests": {"passed": 1, "failed": 0, "skipped": 0}, "checks": []})
 
 
@@ -448,6 +469,8 @@ def hooked(tmp_path):
     (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\n")
     (root / "conftest.py").write_text(FIXTURE_CONFTEST)
     (root / "tests" / "test_a.py").write_text("def test_a():\n    pass\n")
+    (root / "tests" / "test_reads_state.py").write_text(
+        "import pathlib\n\n\ndef test_state_json_has_nodes():\n    assert pathlib.Path(__file__).resolve().parents[1].joinpath('roadmap', 'state.json').read_text()\n")
     (root / "checks" / "test_c.py").write_text("def test_c():\n    pass\n")
     (root / ".gitignore").write_text(".fy-cache/\n__pycache__/\n.pytest_cache/\n")
     (root / "CLAUDE.md").write_text("Current architecture brief: `docs/briefs/a.md`.\n")
@@ -482,32 +505,42 @@ def _edit_root_title(root):
     node.write_text(text.replace("title: Freyja v1 walks indoors at 1.4 m/s", "title: Freyja v1 walks indoors at 1.6 m/s"), encoding="utf-8", newline="\n")
 
 
+def _state_on(hooked, monkeypatch):
+    monkeypatch.setattr(state, "REPO", hooked)
+    monkeypatch.setattr(state, "default_runner", lambda root, all=False: {"tests": state.suite_results(root, all), "checks": []})
+
+
 def test_g_a1_fy_state_after_a_passing_fy_test_and_a_hooked_commit_reports_that_run(hooked, monkeypatch, capsys):
-    """G-A1: an authored edit that the roadmap's generated files reflect; `fy test` builds them first and passes; the commit's hook rebuilds
-    them to the same bytes; `fy state` reports that run instead of running the suite again."""
+    """G-A1, on records (T6): an authored edit that the roadmap's generated files reflect; `fy test` builds them first and passes; the
+    commit's hook rebuilds them to the same bytes; `fy state` runs nothing and reports every file's record."""
     _edit_root_title(hooked)
-    r = _fy_test(hooked, "--serial")
+    r = _fy_test(hooked)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "roadmap/state.json" in _porcelain(hooked)  # fy test's own build brought the generated file (it carries titles) up to date first
-    assert state.testkit.last_full(hooked) is not None
     git(hooked, "add", "-A")
     git(hooked, "commit", "-q", "-m", "edit the root's title")
     assert not _porcelain(hooked)
-    monkeypatch.setattr(state, "REPO", hooked)
-    monkeypatch.setattr(state, "default_runner", lambda root, rerun=False: {"tests": state.suite_results(root, rerun), "checks": []})
-    monkeypatch.setattr(state, "_run_pytest", lambda *a, **k: pytest.fail("fy state ran the suite again"))
+    _state_on(hooked, monkeypatch)
     assert state.main([]) == 0
-    assert "| tests 2/2 |" in capsys.readouterr().out
-    assert "reported from the last full run, not run again" in (hooked / "docs" / "STATE.md").read_text(encoding="utf-8")
+    assert "| tests 3/3 |" in capsys.readouterr().out
+    text = (hooked / "docs" / "STATE.md").read_text(encoding="utf-8")
+    assert "\nrun now: 0 tests in 0 files\n" in text and "\nreused: 3 tests in 3 files, passed on identical inputs" in text
 
 
-def test_g_a1_control_without_the_builds_the_hook_moves_the_tree_key_as_memo_76_found(hooked):
-    """The same steps with `fy test --no-build`: the suite ran on a stale roadmap/state.json, the hook rewrote it, and the record no longer
-    matches the committed tree. This is the double run T2 removes."""
+def test_g_b3_after_a_hook_rewrote_the_roadmaps_files_fy_state_runs_only_the_files_that_read_them(hooked, monkeypatch, capsys):
+    """G-B3: `fy test --no-build` ran on a stale roadmap/state.json and the commit's hook rewrote it (memo 76 finding 12's sequence);
+    `fy state` then runs only the file whose record read it."""
     _edit_root_title(hooked)
-    r = _fy_test(hooked, "--serial", "--no-build")
+    r = _fy_test(hooked, "--no-build")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "roadmap/state.json" not in _porcelain(hooked) and state.testkit.last_full(hooked) is not None
+    assert "roadmap/state.json" not in _porcelain(hooked)
     git(hooked, "add", "-A")
-    git(hooked, "commit", "-q", "-m", "edit the root's title")
-    assert state.testkit.last_full(hooked) is None
+    git(hooked, "commit", "-q", "-m", "edit the root's title")  # the hook rewrites and stages roadmap/state.json
+    assert not _porcelain(hooked)
+    _state_on(hooked, monkeypatch)
+    assert state.main([]) == 0
+    out = capsys.readouterr()
+    assert "| tests 3/3 |" in out.out.splitlines()[0]
+    assert "run   tests/test_reads_state.py: read roadmap/state.json changed" in out.err
+    text = (hooked / "docs" / "STATE.md").read_text(encoding="utf-8")
+    assert "\nrun now: 1 test in 1 file\n" in text and "\nreused: 2 tests in 2 files, passed on identical inputs" in text

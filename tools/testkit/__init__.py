@@ -8,10 +8,10 @@ Three things, and `build_generated`, which `fy test` and `fy state` call before 
    ignored) in the working tree, leaving out NEUTRAL: docs/STATE.md, which `fy state` writes, and docs/memos/, which is written after the
    run it reports. It follows content, not commits: committing the working tree does not change it.
 
-2. The last-full-run record, `.fy-cache/last_full.json` (gitignored, per clone). A run of the whole suite (tests/ and checks/, nothing
-   deselected by -k, -m or --deselect, not stopped early) writes its counts beside the tree key, and only when the key is the same before
-   and after the run. `last_full(root)` returns the record only while the tree key still matches, so `fy state` can report that run
-   instead of repeating it.
+2. The traced records (test economy brief 1, Part B): trace.py records what each test file's process reads, lists, probes and runs;
+   deps.py turns that into `.fy-cache/deps.json` and selects the files whose recorded inputs changed; runner.py runs each file in its
+   own pytest process and is what `fy test` and `fy state` call. `.fy-cache/last-all.json` (written by `fy test --all`) keeps the tree
+   key beside HEAD.
 
 3. The input-keyed skip (testkit/plugin.py). A test marked `@pytest.mark.inputs("tools/envelope", "data/makehuman", ...)` names every
    repo path its result depends on. When it passes, the hash of those files is stored in `.fy-cache/inputs.json`; while the hash is
@@ -34,9 +34,7 @@ from pathlib import Path
 
 CACHE_DIR = ".fy-cache"
 INPUTS_FILE = "inputs.json"
-LAST_FULL_FILE = "last_full.json"
 INPUTS_SCHEMA = "fy-inputs-cache/1"
-LAST_FULL_SCHEMA = "fy-last-full/1"
 
 # Left out of the tree key: a trailing slash names a directory.
 NEUTRAL = ("docs/STATE.md", "docs/memos/")
@@ -177,15 +175,3 @@ def record_passes(root, passed: dict, forget=()):
         store.pop(nodeid, None)
     store.update(passed)
     _write(Path(root) / CACHE_DIR / INPUTS_FILE, {"schema": INPUTS_SCHEMA, "passed": store})
-
-
-def write_last_full(root, key: str, tests: dict):
-    _write(Path(root) / CACHE_DIR / LAST_FULL_FILE, {"schema": LAST_FULL_SCHEMA, "tree_key": key, "tests": {k: int(tests[k]) for k in ("passed", "cached", "failed", "skipped")}})
-
-
-def last_full(root):
-    """The record of the last full run, or None when there is none or the tree has changed since (NEUTRAL aside)."""
-    data = _read(Path(root) / CACHE_DIR / LAST_FULL_FILE, LAST_FULL_SCHEMA)
-    if not data or not isinstance(data.get("tests"), dict) or data.get("tree_key") != tree_key(root):
-        return None
-    return data

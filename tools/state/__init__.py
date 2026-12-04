@@ -2,19 +2,20 @@
 Stage 2 T8: `fy state` writes docs/STATE.md, so that anyone reading a copy of the repo can tell exactly which state it is and
 whether it is stale. Every line comes from a tool, never from typing. Deterministic: no timestamps, sorted listings.
 
-    fy state [--no-run | --rerun] [--no-build]
+    fy state [--no-run | --all] [--no-build]
 
 Unless --no-run or --no-build is given, `fy roadmap build` and `fy thread build` run first, in this process (tools/testkit.build_generated;
-test economy brief 1, T2), and a failure of either stops `fy state` before it writes anything. --no-run records the tests and checks as not run. Without it the checks always run, and the suite runs unless the tree is the one the
-last full run saw (tools/testkit: the tree key, which leaves out docs/STATE.md and docs/memos/); the Tests section then says the result
-is reported from that run. --rerun runs the suite regardless, including the tests that would be skipped on unchanged inputs. Any other
-argument is an error and nothing runs. The tracked-file count and the dirty hash leave out docs/STATE.md itself, otherwise the file would
-describe itself. The base commit is HEAD at generation; the commit that adds the file is its child, so the file names its parent.
+test economy brief 1, T2), and a failure of either stops `fy state` before it writes anything. --no-run records the tests and checks as not
+run. Without it the checks always run, and the suite runs as `fy test --changed` runs it (tools/testkit's runner, test economy brief 1, T6):
+the files whose recorded inputs changed run and the rest are reused, and the result is the union of the records. The Tests section says, on
+separate lines, what ran now, what was reused, which files are untraceable and run every time, and where the last `fy test --all` of this
+clone ran. --all (formerly --rerun) runs every file fresh. Any other argument is an error and nothing runs. The tracked-file count and the
+dirty hash leave out docs/STATE.md itself, otherwise the file would describe itself. The base commit is HEAD at generation; the commit that
+adds the file is its child, so the file names its parent.
 
-When tests fail, `fy state` prints the id of every failing and erroring test after the STATE line. A suite run it makes writes them to
-.fy-cache/last-failures.txt (gitignored), or removes that file when nothing failed; a reused result reports the file its run left
-(thread viewer brief 1, Amendment 1, AF3). The ids come from pytest's short summary here, not from tools/testkit, whose every change
-reruns the `inputs` tests.
+When tests fail, `fy state` prints the id of every failing and erroring test after the STATE line, and writes them to
+.fy-cache/last-failures.txt (gitignored), or removes that file when nothing failed (thread viewer brief 1, Amendment 1, AF3). A file whose
+process ended without reporting is named by its path.
 """
 from __future__ import annotations
 
@@ -87,12 +88,6 @@ def tree_state(root) -> tuple:
     return dirty, (hashlib.sha256(diff).hexdigest()[:12] if diff else None)
 
 
-def _run_pytest(root, extra=()) -> str:
-    """The whole suite the way `fy test` runs it; returns pytest's standard output. -rfE: the short summary names every failure and error."""
-    parallel = testkit.parallel_args() if testkit.xdist_available() else ()
-    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *parallel, *extra], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout
-
-
 FAILURES_FILE = "last-failures.txt"  # under testkit.CACHE_DIR (gitignored): the failing and erroring test ids of the last suite run fy state made
 _SUMMARY_LINE = re.compile(r"^(?:FAILED|ERROR) (.+?)(?: - .*)?$", re.M)
 
@@ -117,27 +112,43 @@ def last_failures(root) -> list:
     return p.read_text(encoding="utf-8").splitlines() if p.exists() else []
 
 
-def suite_results(root, rerun=False) -> dict:
-    """passed, cached (skipped on unchanged inputs), failed and skipped for the whole suite on this tree. The record of the last full run
-    is reported, with `reused` set to its tree key, when the tree is still the one that run saw; otherwise the suite runs."""
-    rec = None if rerun else testkit.last_full(root)
-    if rec:
-        return {**rec["tests"], "reused": rec["tree_key"][:12]}
-    (Path(root) / testkit.CACHE_DIR / testkit.LAST_FULL_FILE).unlink(missing_ok=True)  # so that only this run's record can be read below
-    stdout = _run_pytest(root, ("--rerun-cached",) if rerun else ())
-    _record_failures(root, failing_ids(stdout))
-    rec = testkit.last_full(root)  # written by the run itself (testkit/plugin.py); absent when the run was interrupted or changed the tree
-    if rec:
-        return dict(rec["tests"])
-    tail = stdout.strip().splitlines()[-1] if stdout.strip() else ""
-    counts = {k: int(n) for n, k in re.findall(r"(\d+) (passed|failed|skipped|errors|error)", tail)}
-    return {"passed": counts.get("passed", 0), "cached": 0, "failed": counts.get("failed", 0) + counts.get("error", 0) + counts.get("errors", 0),
-            "skipped": counts.get("skipped", 0)}
+def since_all(root) -> str:
+    """Where the last `fy test --all` of this clone ran, and how many commits HEAD is ahead of it (tools/testkit's last-all.json)."""
+    from testkit import runner
+    rec = runner.last_all(root)
+    if not rec or not rec.get("head"):
+        return "none recorded in this clone"
+    head = str(rec["head"])
+    r = subprocess.run(["git", "rev-list", "--count", f"{head}..HEAD"], cwd=root, capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0 or not r.stdout.strip().isdigit():
+        return f"at {head[:12]}, which is not in this clone's history"
+    n = int(r.stdout.strip())
+    return f"at {head[:12]}; HEAD is {n} commit{'' if n == 1 else 's'} ahead"
 
 
-def default_runner(root, rerun=False) -> dict:
+def suite_results(root, all=False) -> dict:
+    """The suite on this tree, as the union of tools/testkit's records (test economy brief 1, T6): `fy test --changed` runs the files whose
+    recorded inputs changed (`--all`: every file) and reuses the rest. passed and skipped count what ran now; cached counts the reused passes,
+    which the STATE line counts as passed, and the reused skips are in skipped. The runner's lines go to standard error, so the STATE line
+    stays first on standard output."""
+    from testkit import runner
+    res = runner.Runner(root, say=lambda line: print(line, file=sys.stderr)).run("all" if all else "changed")
+    ids = sorted({n for fr in res.ran.values() for n, o in fr.outcomes.items() if o in ("failed", "error")} |
+                 {fr.rel for fr in res.ran.values() if fr.exitstatus not in (0, 1, 5) and not any(o in ("failed", "error") for o in fr.outcomes.values())})
+    _record_failures(root, ids)
+    c, r = res.run_counts, res.reused_counts
+    return {"passed": c["passed"], "cached": r["passed"], "failed": c["failed"] + c["error"], "skipped": c["skipped"] + r["skipped"],
+            "run_tests": sum(c.values()), "run_files": len(res.ran), "reused_tests": sum(r.values()), "reused_files": len(res.reused),
+            "untraceable": list(res.untraceable), "since_all": since_all(root)}
+
+
+def _n(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def default_runner(root, all=False) -> dict:
     """Run the tests and the checks the way `fy test` and `fy check` do."""
-    tests = suite_results(root, rerun)
+    tests = suite_results(root, all)
     sys.path[:0] = [str(Path(root) / "checks"), str(Path(root) / "sim" / "scripts")]
     import checklib
     import mjcf_checks  # noqa: F401
@@ -250,7 +261,7 @@ def generate(root=None, run=True, runner=None) -> str:
     results = (runner or default_runner)(root) if run else None
     if results:
         t = results["tests"]
-        cached = t.get("cached", 0)  # passed on byte-identical inputs and not run again: counted as passed, and the section says how many
+        cached = t.get("cached", 0)  # passed on identical inputs and reused: counted as passed, and the section says how many
         tests_short = f"{t['passed'] + cached}/{t['passed'] + cached + t['failed'] + t['skipped']}"
     else:
         tests_short = "not run"
@@ -264,11 +275,13 @@ def generate(root=None, run=True, runner=None) -> str:
            *[l for t, p in paths.items() for l in (f"Brief ({t}): {p}", f"Brief sha256 ({t}, line endings normalised to LF): {bh[t]}")],
            f"Snapshot sha256: {snap}", f"Model sha256: {model}", roadmap_line(root), thread_line(root), "", "## Tests", ""]
     if results:
-        note = f" ({cached} not run again: inputs unchanged since they last passed)" if cached else ""
-        out.append(f"passed {t['passed'] + cached}{note}, failed {t['failed']}, skipped {t['skipped']}")
-        if t.get("reused"):
-            out.append(f"reported from the last full run, not run again: the tree is unchanged since (tree key {t['reused']}; "
-                       f"{' and '.join(testkit.NEUTRAL)} are not part of the key)")
+        out.append(f"passed {t['passed'] + cached}, failed {t['failed']}, skipped {t['skipped']}")
+        if "run_files" in t:  # tools/testkit's runner: what ran, what was reused and on what (test economy brief 1, T6)
+            unt = t.get("untraceable") or []
+            out += [f"run now: {_n(t['run_tests'], 'test')} in {_n(t['run_files'], 'file')}",
+                    f"reused: {_n(t['reused_tests'], 'test')} in {_n(t['reused_files'], 'file')}, passed on identical inputs (tools/testkit's records)",
+                    f"untraceable, run every time: {_n(len(unt), 'file')}: {', '.join(unt)}" if unt else "untraceable, run every time: none",
+                    f"last fy test --all: {t.get('since_all', 'none recorded in this clone')}"]
     else:
         out.append("not run (--no-run)")
     out += ["", "## Checks", ""]
@@ -290,8 +303,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="fy state", description="Write docs/STATE.md: the exact state of this copy of the repo.")
     how = ap.add_mutually_exclusive_group()
     how.add_argument("--no-run", action="store_true", help="record the tests and checks as not run")
-    how.add_argument("--rerun", action="store_true", help="run the whole suite even when the tree is unchanged since the last full run, "
-                                                           "including the tests skipped on unchanged inputs")
+    how.add_argument("--all", "--rerun", dest="all", action="store_true",
+                     help="run every test file fresh (`fy test --all`) instead of only those whose recorded inputs changed; --rerun is the old name")
     ap.add_argument("--no-build", action="store_true", help="skip `fy roadmap build` and `fy thread build`, which otherwise run before the suite")
     ns = ap.parse_args(sys.argv[1:] if argv is None else argv)  # --help or an unknown argument exits here, before anything runs
     if not ns.no_run and not ns.no_build:
@@ -306,7 +319,7 @@ def main(argv=None) -> int:
     seen = {}
 
     def runner(root):
-        seen.update(default_runner(root, rerun=True) if ns.rerun else default_runner(root))
+        seen.update(default_runner(root, all=True) if ns.all else default_runner(root))
         return seen
 
     try:
@@ -321,7 +334,7 @@ def main(argv=None) -> int:
     if tests.get("failed"):
         ids = last_failures(REPO)
         where = f"{testkit.CACHE_DIR}/{FAILURES_FILE}"
-        print(f"{len(ids)} failing tests (also in {where}):" if ids else f"{tests['failed']} failing tests, ids not recorded ({where} is absent): rerun with --rerun")
+        print(f"{len(ids)} failing tests (also in {where}):" if ids else f"{tests['failed']} failing tests, ids not recorded ({where} is absent): rerun with --all")
         for i in ids:
             print(f"  {i}")
     return 0

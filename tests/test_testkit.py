@@ -203,52 +203,9 @@ def test_the_tree_key_ignores_memos_the_state_file_and_gitignored_files(repo):
     assert testkit.tree_key(repo) != k0
 
 
-# ---- the last-full-run record -----------------------------------------------------------------------------------------------------
-
-def test_a_full_run_writes_the_record_with_the_tree_key_and_the_counts(repo):
-    assert testkit.last_full(repo) is None
+def test_the_store_is_deterministic_text(repo):
     run(repo)
-    rec = testkit.last_full(repo)
-    assert rec["schema"] == "fy-last-full/1" and rec["tree_key"] == testkit.tree_key(repo)
-    assert rec["tests"] == {"passed": 3, "cached": 0, "failed": 0, "skipped": 0}
-    run(repo)
-    assert testkit.last_full(repo)["tests"] == {"passed": 2, "cached": 1, "failed": 0, "skipped": 0}
-
-
-def test_the_record_is_not_offered_once_the_tree_has_changed_and_memos_do_not_change_it(repo):
-    run(repo)
-    (repo / "docs" / "memos" / "memo2.md").write_text("the memo written after the run\n")
-    assert testkit.last_full(repo) is not None
-    (repo / "other.txt").write_text("changed")
-    assert testkit.last_full(repo) is None
-    (repo / "other.txt").write_text("o")
-    assert testkit.last_full(repo) is not None  # back to the content the run saw
-
-
-@pytest.mark.parametrize("args", [("-k", "plain"), ("tests",), ("tests/test_x.py",), ("-m", "inputs"), ("-x",), ("--collect-only",)], ids=" ".join)
-def test_a_partial_run_writes_no_record(repo, args):
-    if args == ("-x",):
-        (repo / "src" / "a.txt").write_text("bad")  # the run stops at the first failure
-    run(repo, *args)
-    assert not (repo / ".fy-cache" / "last_full.json").exists()
-
-
-def test_a_full_run_with_failures_is_recorded_with_them(repo):
-    (repo / "src" / "a.txt").write_text("bad")
-    run(repo)
-    assert testkit.last_full(repo)["tests"] == {"passed": 2, "cached": 0, "failed": 1, "skipped": 0}
-
-
-def test_a_run_during_which_the_tree_changed_writes_no_record_and_says_so(repo):
-    (repo / "checks" / "test_c.py").write_text("import pathlib\n\n\ndef test_check():\n    pathlib.Path(__file__).resolve().parents[1].joinpath('left_behind.txt').write_text('x')\n")
-    _, text = run(repo)
-    assert not (repo / ".fy-cache" / "last_full.json").exists()
-    assert "tree changed during the run" in text
-
-
-def test_the_record_and_the_store_are_deterministic_text(repo):
-    run(repo)
-    for name in ("inputs.json", "last_full.json"):
+    for name in ("inputs.json",):
         raw = (repo / ".fy-cache" / name).read_bytes()
         assert b"\r" not in raw and raw.endswith(b"\n")
         assert json.dumps(json.loads(raw), indent=1, sort_keys=True).encode() + b"\n" == raw
