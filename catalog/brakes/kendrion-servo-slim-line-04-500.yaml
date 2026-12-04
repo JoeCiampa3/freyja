@@ -1,0 +1,32 @@
+schema: brake-spec/v1
+id: kendrion-servo-slim-line-04-500
+manufacturer: Kendrion
+model: Servo Slim Line, size 04, type 500
+type: spring_applied
+product_url: https://www.kendrion.com/en/products-services/industrial-brakes/spring-applied-brakes/servo-slim-line
+sources:
+  S1:
+    title: "Kendrion, Servo Slim Line, slim brake (brochure, English)"
+    url: https://www.kendrion.com/fileadmin/user_upload/Downloads/Brochures_and_Flyers/Industrial_Brakes/202512_kendrion_ib_broschuere_servo_slim_line_englisch_low.pdf
+    edition: "202512 (the file name); read 2026-12-03"
+    pages: "8 (technical data), 9 (dimensions)"
+  S2:
+    title: "Kendrion, Servo Slim Line product page, Technical Details"
+    url: https://www.kendrion.com/en/products-services/industrial-brakes/spring-applied-brakes/servo-slim-line
+    edition: "web page, read 2026-12-03"
+    pages: "-"
+holding_torque_nm: {value: 0.3, source: "S1 p.8, size 04, M4min [Nm]: 0.3, footnote 1 'Minimum guaranteed static torque over lifetime'", note: "the static nominal torque M4N is 0.4 N m (S1 p.8); the minimum guaranteed value is entered. S2 prints the same 0.3 as 'Min. transmitted torque'"}
+release_voltage_v: {value: 24, source: "S1 p.8, 'Protection class ... 24 VDC sizes 04 to 12'; S2, Standard rated voltage UN [VDC], size 04: 24"}
+release_power_w: {value: 7.1, source: "S1 p.8, size 04, PN [W]: 7.1", note: "S2 prints 8.3 W for size 04; the two disagree (suspect_fields). The brochure is entered"}
+outer_diameter_mm: {value: 38, source: "S1 p.9, size 04, D1 [mm]: 38; S2, Outside diameter D1: 38"}
+length_mm: {value: 17, source: "S1 p.9, size 04, L1 [mm], type 500: 17", note: "type 502 prints 16.5 and L2 16; S2 prints 'Lenght L1 [mm]' 16. The largest printed length for type 500 is entered"}
+mass_g: {value: 120, source: "S1 p.8, size 04, Max. weight brake incl. hub m [kg]: 0.12"}
+inertia_gcm2: {value: 5, source: "S1 p.8, size 04, Max. inertia friction disc incl. hub J [kgcm2]: 0.005", note: "0.005 kg cm2 = 5 g cm2"}
+max_speed_rpm: {value: 8000, source: "S1 p.8, size 04, nmax [min-1]: 8000, footnote 3 'Without emergency stop'", note: "the max. emergency-stop rotation speed is 6000 rpm (S1 p.8; S2's 'Nominal speed' 6000)"}
+bore_mm: {value: [6, 10], source: "S1 p.9, size 04, type 500, D3 press-fit min and max: 6 H7, 10 H7"}
+duty: {value: holding and emergency stop, source: "S2: 'holding and emergency stop brake'"}
+price_usd: {value: null, source_needed: true, note: "Kendrion prints no price; no distributor price was found on 2026-12-03"}
+suspect_fields: [release_power_w, length_mm]
+notes:
+- "A candidate for the yaw brake (the shoulder rerun brief, Amendment 1, T7), not a selection."
+- "Spring-applied: S2, 'Fail-Safe spring applied-brake'."

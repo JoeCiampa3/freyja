@@ -386,7 +386,7 @@ def test_ga6_two_builds_are_byte_identical_and_equal_the_committed_file():
     a = yc.render(yc.build(ROOT))
     assert a == yc.render(yc.build(ROOT))
     assert a == (ROOT / yc.OUT).read_text(encoding="utf-8")
-    assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}" and committed()["schema"] == "yaw-concepts/3"
+    assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}" and committed()["schema"] == "yaw-concepts/4"
 
 
 def test_ga6_the_new_addresses_are_read_an_unread_edit_leaves_the_hash_and_a_read_edit_moves_it(tmp_path):
@@ -656,3 +656,101 @@ def test_t6_a_price_edit_moves_the_hash_and_only_that_entrys_price(tmp_path):
     assert sp.inputs_hash(root) not in (h0, h1)
     e = sp.entry(root, f"catalog/actuators/{stem}.md")
     assert e["price_usd"] == 1.0 and e["mass_g"] == sp.entry(ROOT, f"catalog/actuators/{stem}.md")["mass_g"]
+
+
+
+
+# ==== T7: the yaw brake (Amendment 1) ===================================================================================================================
+
+SYN_BRAKE = {"id": "syn-brake", "name": "X brake", "type": "spring_applied", "hold_nm": 0.2, "voltage_v": 24.0, "power_w": 5.0, "od_mm": 30.0,
+             "length_mm": 20.0, "mass_g": 80.0, "inertia_gcm2": 4.0, "max_speed_rpm": 6000.0, "price_usd": 120.0, "suspect_fields": []}
+
+
+def _sh_concept():
+    c = _screen([_motor("frameless_inrunner", T_cont=1.0, T_peak=3.0)])[0]
+    assert c["S_H"]["basis"]["pass"]
+    return c
+
+
+def test_t7_the_hold_is_the_thermal_factor_times_the_static_hold_over_n_with_no_efficiency_credit():
+    c = _sh_concept()                                                                   # N 30, eta 0.8; T_out_cont 3 N m (1.25 x 2.4)
+    p = yc.brake_pairing(c, SYN_BRAKE, {"basis_loaded": ROW}, ["basis_loaded"], [], I_ARM)
+    assert p["hold_at_motor_Nm"] == pytest.approx(3.0 / 30.0, abs=1e-12)                # not 3 / (30 x 0.8)
+    assert p["u_hold"] == pytest.approx(0.1 / 0.2, abs=1e-4)
+    weak = yc.brake_pairing(c, {**SYN_BRAKE, "hold_nm": 0.099}, {"basis_loaded": ROW}, ["basis_loaded"], [], I_ARM)
+    assert weak["u_hold"] > 1.0 and not weak["fits"]
+
+
+def test_t7_a_brake_fits_at_the_unused_length_and_the_box_diameter_and_not_a_tenth_of_a_millimetre_over():
+    c = _sh_concept()                                                                   # box L 100: 40 + 40 + 8 leaves 12 mm
+    assert c["unused_length_mm"] == pytest.approx(12.0)
+    rows, names = {"basis_loaded": ROW}, ["basis_loaded"]
+    at = yc.brake_pairing(c, {**SYN_BRAKE, "length_mm": 12.0, "od_mm": 30.0}, rows, names, [], I_ARM)
+    assert at["fits"] and at["unused_length_mm"] == pytest.approx(0.0) and at["length_mm"] == pytest.approx(100.0)
+    assert not yc.brake_pairing(c, {**SYN_BRAKE, "length_mm": 12.1}, rows, names, [], I_ARM)["fits"]
+    assert not yc.brake_pairing(c, {**SYN_BRAKE, "length_mm": 12.0, "od_mm": 30.1}, rows, names, [], I_ARM)["fits"]
+    fast = yc.brake_pairing(c, {**SYN_BRAKE, "length_mm": 12.0, "max_speed_rpm": 1.0}, rows, names, [], I_ARM)
+    assert fast["fits"] and not fast["speed_ok"] and not fast["fits_and_speed_ok"]   # the speed is reported beside the brief's two checks
+
+
+def test_t7_mass_price_and_reflected_inertia_add_the_brakes():
+    c = _sh_concept()
+    p = yc.brake_pairing(c, SYN_BRAKE, {"basis_loaded": ROW}, ["basis_loaded"], [], I_ARM)
+    assert p["mass_g"] == pytest.approx(c["mass_g"] + 80.0)
+    assert p["price"]["parts"]["brake"]["price_usd"] == 120.0 and p["price"]["missing"] == ["motor", "reducer"]   # the synthetic parts have no price
+    assert p["price"]["total_usd"] == pytest.approx(c["price"]["total_usd"] + 120.0)
+    assert p["reflected_inertia_kgm2"] == pytest.approx(c["reflected_inertia_kgm2"] + 30.0 ** 2 * 4.0e-7, abs=1e-6)
+    none = yc.brake_pairing(c, {**SYN_BRAKE, "price_usd": None, "mass_g": None}, {"basis_loaded": ROW}, ["basis_loaded"], [], I_ARM)
+    assert none["price"]["missing"] == ["motor", "reducer", "brake"] and none["mass_g"] is None and none["mass_note"]
+
+
+def test_t7_the_committed_block_pairs_every_s_h_concept_with_every_brake_and_its_numbers_are_the_parts():
+    out = committed()
+    blk = out["brake"]
+    cat = {b["id"]: b for b in blk["catalog"]}
+    assert sorted(cat) == sorted(p.stem for p in (ROOT / "catalog" / "brakes").glob("*.yaml"))
+    sh = [yc.concept_key(c) for c in out["concepts"] if c["S_H"]["basis"]["pass"]]
+    assert [{k: c[k] for k in sh[0]} for c in blk["concepts"]] == sh and sh
+    elbow = yc.get(ROOT, f"{yc.ELBOW_ROOM}#/rows")
+    for c in blk["concepts"]:
+        assert [p["brake"] for p in c["brakes"]] == list(cat)
+        for p in c["brakes"]:
+            b = cat[p["brake"]]
+            assert p["length_mm"] == pytest.approx(c["length_mm"] + b["length_mm"], abs=0.01)
+            assert p["unused_length_mm"] == pytest.approx(c["unused_length_mm"] - b["length_mm"], abs=0.01)
+            assert p["fits"] == (p["u_hold"] <= 1.0 and b["od_mm"] <= c["box_D_mm"] and b["length_mm"] <= c["unused_length_mm"] + 1e-9)
+            assert p["elbow_left"] == yc.elbow_left(elbow, p["lower_end_below_sjc_mm"])
+            if b["mass_g"] is not None:
+                assert p["mass_g"] == pytest.approx(c["mass_g"] + b["mass_g"], abs=0.1)
+        assert c["brakes_that_fit"] == [p["brake"] for p in c["brakes"] if p["fits"]]
+    assert blk["none_fits"] == [{k: c[k] for k in ("box_D_mm", "motor", "reducer", "ratio")} for c in blk["concepts"] if not c["brakes_that_fit"]]
+
+
+def test_t7_a_read_brake_value_moves_the_hash_and_the_block_and_an_unread_note_does_not(tmp_path):
+    root = _copy(tmp_path)
+    h0 = yc.inputs_hash(root)
+    stem = sorted(p.stem for p in (ROOT / "catalog" / "brakes").glob("*.yaml"))[0]
+    p = root / "catalog" / "brakes" / f"{stem}.yaml"
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["notes"].append("an unread note")
+    doc["holding_torque_nm"]["note"] = "an unread note"
+    p.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    assert yc.inputs_hash(root) == h0
+    doc["holding_torque_nm"]["value"] = 0.01
+    p.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    assert yc.inputs_hash(root) != h0
+    blk = yc.build(root)["brake"]
+    assert all(stem not in c["brakes_that_fit"] for c in blk["concepts"])               # 0.01 N m holds nothing here
+    shutil.copyfile(ROOT / "catalog" / "brakes" / f"{stem}.yaml", p)
+    assert yc.inputs_hash(root) == h0
+    for edit in (lambda d: d["brake"]["hold"].__setitem__("value", "other"), lambda d: d["brake"]["fit"].__setitem__("value", "other")):
+        _edit_inputs(root, edit)
+        assert yc.inputs_hash(root) != h0
+        shutil.copyfile(ROOT / yc.INPUTS, root / yc.INPUTS)
+
+
+def test_t7_the_ri30_has_one_winding_in_the_catalog():
+    """The brief's second half of T7: CubeMars lists no RI30 winding but KV260 (the RI30 page and the RI series pages, read 2026-12-03; memo 86).
+    If an entry is added, this test fails and the 24 V screen of the new winding is due."""
+    stems = sorted(p.stem for p in (ROOT / "catalog" / "actuators").glob("cubemars-ri30*.md"))
+    assert stems == ["cubemars-ri30-kv260"]

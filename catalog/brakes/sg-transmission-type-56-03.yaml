@@ -1,0 +1,27 @@
+schema: brake-spec/v1
+id: sg-transmission-type-56-03
+manufacturer: SG Transmission
+model: Type 56 spring applied power off brake, size 03 (standard)
+type: spring_applied
+product_url: https://www.sgtransmission.com/products/spring-applied-power-off-brake/
+sources:
+  S1:
+    title: "SG Transmission, Electromagnetic clutch and brake solutions: Spring Applied Brakes (brochure)"
+    url: https://www.sgtransmission.com/wp-content/uploads/2023/08/SpringAppliedBrakeBrochure-web-compressed.pdf
+    edition: "not printed (uploaded 2023-08); read 2026-12-03"
+    pages: "8 (Type 56 (standard) technical data)"
+holding_torque_nm: {value: 0.15, source: "S1 p.8, Type 56 (standard), size 03, Torque (Nm)**: 0.15", note: "footnote **: 'All stated torques ... are based on SG Transmission assemblies and tested under laboratory conditions ... There is no guarantee for serial use'"}
+release_voltage_v: {value: 24, source: "S1 p.8, size 03, Voltage (V): '12 or 24'", note: "the 24 V option is entered; 12 V is the other"}
+release_power_w: {value: 5.1, source: "S1 p.8, size 03, Power (W): 5.1"}
+outer_diameter_mm: {value: 35, source: "S1 p.8, size 03, A Diameter Outside (mm): 35"}
+length_mm: {value: 19.3, source: "S1 p.8, size 03, L Length (mm): 19.3"}
+mass_g: {value: 250, source: "S1 p.8, size 03, Weight (g): 250", note: "printed heavier than size 04 (145 g at 0.7 N m and 42 mm); kept as printed (suspect_fields)"}
+inertia_gcm2: {value: null, source_needed: true, note: "S1 states no inertia"}
+max_speed_rpm: {value: 8000, source: "S1 p.8, size 03, Max. Rotational Speed (rpm): 8000"}
+bore_mm: {value: 7.5, source: "S1 p.8, size 03, d Maximum Bore Diameter (mm): 7.5"}
+duty: {value: holding and dynamic, source: "S1 p.9: 'suited to safety critical applications'; the product page: 'Fail-safe, spring applied power off brakes'"}
+price_usd: {value: null, source_needed: true, note: "SG Transmission prints no price; no distributor price was found on 2026-12-03"}
+suspect_fields: [mass_g]
+notes:
+- "A candidate for the yaw brake (the shoulder rerun brief, Amendment 1, T7), not a selection."
+- "The product page's 'Type 56 - Customised brakes' table lists an SA-35 (0.15 N m, 35 mm, 27.0 mm long, 5.0 W); this entry is the brochure's standard size 03."

@@ -75,6 +75,7 @@ ELBOW_ROOM = "data/shoulder/yaw_elbow_room.json"
 PACKAGING_INPUTS = "data/shoulder/inputs/packaging.yaml"
 ACTUATORS = "catalog/actuators"
 REDUCERS = "catalog/reducers"
+BRAKES = "catalog/brakes"
 AXIS = "3"
 RPM = 30.0 / math.pi                                   # rpm per rad/s
 SEGMENTS = ("upper_arm_right", "forearm_right", "hand_right")
@@ -88,11 +89,13 @@ INPUT_KEYS = ([f"rows/{n}" for n in ROW_NAMES] + ["basis"] + [f"information_base
                  "boxes/diameter_to", "elbow_demand/static", "elbow_demand/s3", "elbow_demand/speed", "shaft/tau_over_sigma_y",
                  "sensitivity/d45_diameter", "sensitivity/d45_motors", "sensitivity/hold",
                  "fit/allowance", "gearless/categories", "gearless/repeated_peak", "gearless/thermal_swing", "voltage_variants", "pair/motor", "pair/count",
-                 "pair/gap"])
+                 "pair/gap", "brake/hold", "brake/fit"])
 MOTOR_READ = ("/id", "/manufacturer", "/model", "/variant", "/category", "/frameless", "/ratings", "/physical/mass_g", "/physical/outer_diameter_mm",
               "/physical/length_mm", "/motor/rotor_inertia_gcm2", "/motor/ke_v_per_krpm", "/motor/kv_rpm_per_v", "/extra/max_mechanical_speed_rpm",
               "/extra/stack_length_mm", "/extra/stall_torque_continuous_nm", "/suspect_fields", "/price_usd")
 REDUCER_READ = ("/id", "/manufacturer", "/model", "/type", "/outer_diameter_mm/value", "/envelope_diameter_mm/value", "/ratings")
+BRAKE_READ = ("/id", "/manufacturer", "/model", "/type", "/holding_torque_nm/value", "/release_voltage_v/value", "/release_power_w/value",
+              "/outer_diameter_mm/value", "/length_mm/value", "/mass_g/value", "/inertia_gcm2/value", "/max_speed_rpm/value", "/price_usd", "/suspect_fields")
 
 INPUTS_DECL = Inputs(
     [f"{INPUTS}#/{k}/value" for k in INPUT_KEYS]
@@ -150,6 +153,10 @@ def reducer_files(root) -> list:
     return sorted(p.relative_to(root).as_posix() for p in (Path(root) / REDUCERS).glob("*.yaml"))
 
 
+def brake_files(root) -> list:
+    return sorted(p.relative_to(root).as_posix() for p in (Path(root) / BRAKES).glob("*.yaml"))
+
+
 def _texts(root, rel, reads, front: bool) -> dict:
     text = (Path(root) / rel).read_text(encoding="utf-8")
     doc = yaml.safe_load(text.split("---", 2)[1] if front else text)
@@ -166,6 +173,8 @@ def catalog_texts(root) -> dict:
         out.update(_texts(root, rel, MOTOR_READ, True))
     for rel in reducer_files(root):
         out.update(_texts(root, rel, REDUCER_READ, False))
+    for rel in brake_files(root):
+        out.update(_texts(root, rel, BRAKE_READ, False))
     return out
 
 
@@ -173,7 +182,7 @@ def inputs_hash(root: Path = ROOT) -> str:
     return INPUTS_DECL.hash(root, catalog_texts(root))
 
 
-TEXT_FILES = tuple(motor_files(ROOT) + reducer_files(ROOT))     # for tests that copy the declared files into a root
+TEXT_FILES = tuple(motor_files(ROOT) + reducer_files(ROOT) + brake_files(ROOT))     # for tests that copy the declared files into a root
 
 
 def v(cited):
@@ -287,6 +296,71 @@ def concept_price(m, g) -> dict:
     missing = [k for k, p in parts.items() if p["price_usd"] is None]
     return {"total_usd": _r(sum(p["price_usd"] for p in parts.values() if p["price_usd"] is not None), 2), "complete": not missing, "missing": missing,
             "parts": parts}
+
+
+# ---- the brake (the shoulder rerun brief, Amendment 1, T7) ----------------------------------------------------------------------------------------
+
+def brakes(root) -> list:
+    """Every catalog/brakes/ entry (brake-spec/v1) as the pairing reads it, value by value."""
+    out = []
+    for rel in brake_files(root):
+        t = {k.split("#", 1)[1]: x for k, x in _texts(root, rel, BRAKE_READ, False).items()}
+        out.append({"file": rel, "id": t["/id"], "name": f"{t['/manufacturer']} {t['/model']}", "type": t["/type"],
+                    "hold_nm": t["/holding_torque_nm/value"], "voltage_v": t["/release_voltage_v/value"], "power_w": t["/release_power_w/value"],
+                    "od_mm": t["/outer_diameter_mm/value"], "length_mm": t["/length_mm/value"], "mass_g": t["/mass_g/value"],
+                    "inertia_gcm2": t["/inertia_gcm2/value"], "max_speed_rpm": t["/max_speed_rpm/value"], "price_usd": price(t["/price_usd"]),
+                    "suspect_fields": list(t["/suspect_fields"] or [])})
+    return out
+
+
+def brake_pairing(c, b, rows, basis_names, elbow_rows, I_arm) -> dict:
+    """One S-H concept with one brake on its motor shaft (adr-0009 D2(d): the brake is a catalog element of the built-up actuator; Amendment 1, decision 6).
+    The brief's two checks: the hold at the motor shaft, T_out_cont / N with no efficiency credit (T_out_cont = the thermal factor x the static hold), at most
+    the brake's holding torque; and the fit, the brake's diameter at most the box's and its length at most the concept's unused length. Reported beside them,
+    not part of `fits`: the motor's speed at each basis row against the brake's maximum speed (the brake turns with the motor shaft)."""
+    N = c["N"]
+    T_need = max(rows[n]["T_out_cont_Nm"] for n in basis_names) / N
+    u_hold = T_need / b["hold_nm"] if b["hold_nm"] else math.inf
+    D, unused = c["box"]["D_mm"], c["unused_length_mm"]
+    od_ok = b["od_mm"] is not None and b["od_mm"] <= D + 1e-9
+    len_ok = b["length_mm"] is not None and b["length_mm"] <= unused + 1e-9
+    speed = {n: _r(rows[n]["omega_out_rad_s"] * N * RPM / b["max_speed_rpm"]) if b["max_speed_rpm"] else None for n in basis_names}
+    length = c["length_mm"] + (b["length_mm"] or 0.0)
+    low = c["box"]["below_sjc_mm"][0] + length
+    mass = None if b["mass_g"] is None else _r(c["mass_g"] + b["mass_g"], 1)
+    parts = dict(c["price"]["parts"])
+    parts["brake"] = {"id": b["id"], "unit_price_usd": b["price_usd"], "count": 1, "price_usd": None if b["price_usd"] is None else _r(b["price_usd"], 2)}
+    missing = [k for k, p in parts.items() if p["price_usd"] is None]
+    refl = None if b["inertia_gcm2"] is None else _r(c["reflected_inertia_kgm2"] + N ** 2 * b["inertia_gcm2"] * 1e-7, 6)
+    fits_ = bool(u_hold <= 1.0 and od_ok and len_ok)
+    return {"brake": b["id"], "hold_at_motor_Nm": _r(T_need, 5), "u_hold": _r(u_hold), "od_fits": od_ok, "length_fits": len_ok, "fits": fits_,
+            "u_speed": speed, "speed_ok": bool(all(x is not None and x <= 1.0 for x in speed.values())), "fits_and_speed_ok": bool(fits_ and all(
+                x is not None and x <= 1.0 for x in speed.values())),
+            "length_mm": _r(length, 2), "unused_length_mm": _r(c["box"]["L_mm"] - length, 2), "lower_end_below_sjc_mm": _r(low, 2),
+            "mass_g": mass, "mass_note": None if mass is not None else "the brake's mass is not stated",
+            "price": {"total_usd": _r(sum(p["price_usd"] for p in parts.values() if p["price_usd"] is not None), 2), "complete": not missing,
+                      "missing": missing, "parts": parts},
+            "release_power_w": b["power_w"], "release_voltage_v": b["voltage_v"],
+            "reflected_inertia_kgm2": refl, "reflected_over_arm_max": None if refl is None else _r(refl / I_arm["design"]["max_kgm2"], 4),
+            "elbow_left": elbow_left(elbow_rows, low)}
+
+
+def brake_block(root, concepts, brakes_, rows, basis_names, elbow_rows, I_arm) -> dict:
+    """T7: every concept that passes under S-H at the basis, with every brake of catalog/brakes/."""
+    out = []
+    for c in concepts:
+        if not c["S_H"]["basis"]["pass"]:
+            continue
+        pr = [brake_pairing(c, b, rows, basis_names, elbow_rows, I_arm) for b in brakes_]
+        out.append({**concept_key(c), "motor_voltage_v": c["motor_voltage_v"], "motor_source_needed": c["motor_source_needed"], "length_mm": c["length_mm"],
+                    "unused_length_mm": c["unused_length_mm"], "mass_g": c["mass_g"], "price": c["price"], "elbow_left": c["elbow_left"],
+                    "S_H_worst_u": c["S_H"]["basis"]["worst_u"], "brakes": pr, "brakes_that_fit": [p["brake"] for p in pr if p["fits"]],
+                    "brakes_that_fit_and_turn": [p["brake"] for p in pr if p["fits_and_speed_ok"]]})
+    return {"rule": {"hold": inp(root, "brake/hold"), "fit": inp(root, "brake/fit"),
+                     "speed": "reported beside the brief's two checks, not part of them: the motor's speed at each basis row (N omega_out) against the brake's "
+                              "maximum speed"},
+            "catalog": brakes_, "concepts": out,
+            "none_fits": [{k: c[k] for k in ("box_D_mm", "motor", "reducer", "ratio")} for c in out if not c["brakes_that_fit"]]}
 
 
 # ---- demand ------------------------------------------------------------------------------------------------------------------------------------
@@ -693,6 +767,9 @@ def build(root: Path = ROOT) -> dict:
                                "per_box": per_box_summary(concepts, bxs, lambda c, k=k: c["S_H"]["information"][k], names, sh_rows)}
                            for k, names in info.items()}}
 
+    # ---- T7: a brake on the motor shaft of every concept that passes under S-H (Amendment 1) ----
+    brake = brake_block(root, concepts, brakes(root), rows, basis_names, elbow_rows, I_arm)
+
     # ---- S-D45: a Ø45 box with the inputs file's motors (Parker K044); closed by Joe on 2026-12-03, kept as a block ----
     D45 = float(inp(root, "sensitivity/d45_diameter"))
     ids45 = [str(x) for x in inp(root, "sensitivity/d45_motors")]
@@ -718,7 +795,7 @@ def build(root: Path = ROOT) -> dict:
                                               and m["length_mm"] + min_red(b["D_mm"]) + allowance <= b["L_mm"] for b in bxs)} for m in ms],
                 "reducers": sorted({(g["id"], g["envelope_mm"]) for g in gs if not any(g["envelope_mm"] <= b["D_mm"] for b in bxs)})}
     return {
-        "schema": "yaw-concepts/3", "generated_by": "analysis/yaw_concepts.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
+        "schema": "yaw-concepts/4", "generated_by": "analysis/yaw_concepts.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
         "inputs_file": INPUTS, "bus_v": bus, "eta_default": eta_default, "fractions": fractions, "ratios": ratios,
         "demand": dem, "arm_inertia_axis3": I_arm,
         "elbow_demand": {"static_Nm": inp(root, "elbow_demand/static"), "s3_Nm": inp(root, "elbow_demand/s3"), "speed_rad_s": inp(root, "elbow_demand/speed")},
@@ -733,7 +810,7 @@ def build(root: Path = ROOT) -> dict:
         "stack_lines": stack_lines(ms),
         "concepts": concepts, "passing": [c for c in concepts if c["pass"]], "per_box": per_box,
         "fraction_rule": fraction_rule,
-        "information": information, "S_H": s_h, "S_D45": s_d45,
+        "information": information, "S_H": s_h, "brake": brake, "S_D45": s_d45,
         "output_path": output_path(root, rows, bxs),
         "rules": {"screen": "adr-0009 D4's task factors as a screen; reducer torque against the repeated peak where published, else the rated torque (Joe, 2026-12-02); "
                             "motor T_rep = T_mom for an entry whose category the inputs file lists as gearless (adr-0046 D1), else T_cont (adr-0009 D6); the swing "

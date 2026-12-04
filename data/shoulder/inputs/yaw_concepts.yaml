@@ -1,9 +1,9 @@
-# Authored. The yaw concept screen's inputs that no address holds (docs/briefs/ariadne/yaw-concept-brief.md, Group B and Amendment 1; the shoulder rerun brief, Group A), read by
+# Authored. The yaw concept screen's inputs that no address holds (docs/briefs/ariadne/yaw-concept-brief.md, Group B and Amendment 1; the shoulder rerun brief, Group A and T7), read by
 # analysis/yaw_concepts.py by address. Each entry is {value, unit, source}; a value with no source carries source_needed: true. Nothing an
 # address holds is typed here: yaw's demand is data/shoulder/demand.json's; the boxes, the profile, the stage's face and sigma_y are
 # data/shoulder/yaw_room.json's; the off-axis room is data/shoulder/yaw_elbow_room.json's; the bus is data/shoulder/inputs/packaging.yaml's;
 # the arm's mass properties are the snapshot's; every candidate value is its catalog entry's.
-schema: yaw-concepts-inputs/3
+schema: yaw-concepts-inputs/4
 side: right
 
 # The speed rows, each read from data/shoulder/demand.json at its speed and payload (no interpolation: demand.json holds a row at each). Which rows judge
@@ -65,3 +65,8 @@ pair:
   motor: {value: cubemars-ri30-kv260, unit: null, source: ["the shoulder rerun brief, T2: the RI30 pair"]}
   count: {value: 2, unit: null, source: ["the shoulder rerun brief, T2: two kits"]}
   gap: {value: 2, unit: mm, source: ["[design, the shoulder rerun brief, T2] the gap between the two kits; the pair's length is twice the entry's plus this"]}
+
+# The brake on the motor shaft of every concept that passes under S-H (the shoulder rerun brief, Amendment 1, T7; adr-0009 D2(d)). The brakes are catalog/brakes/'s entries.
+brake:
+  hold: {value: thermal_factor_x_static_over_N_no_efficiency, unit: null, source: ["the shoulder rerun brief, Amendment 1, T7: the brake holds at least 1.25 x the static hold / N at the motor shaft, with no efficiency credit; 1.25 is this file's factors/thermal, the static hold demand.json's"]}
+  fit: {value: within_unused_length_and_box_diameter, unit: null, source: ["the shoulder rerun brief, Amendment 1, T7: the brake fits the concept's box: its outer diameter at most the box's and its length at most the concept's unused length (the box's length less motor + reducer + the fit allowance); no further allowance"]}

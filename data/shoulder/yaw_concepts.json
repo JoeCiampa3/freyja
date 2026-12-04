@@ -6514,6 +6514,2903 @@
    ]
   }
  ],
+ "brake": {
+  "catalog": [
+   {
+    "file": "catalog/brakes/kendrion-servo-slim-line-04-500.yaml",
+    "hold_nm": 0.3,
+    "id": "kendrion-servo-slim-line-04-500",
+    "inertia_gcm2": 5,
+    "length_mm": 17,
+    "mass_g": 120,
+    "max_speed_rpm": 8000,
+    "name": "Kendrion Servo Slim Line, size 04, type 500",
+    "od_mm": 38,
+    "power_w": 7.1,
+    "price_usd": null,
+    "suspect_fields": [
+     "release_power_w",
+     "length_mm"
+    ],
+    "type": "spring_applied",
+    "voltage_v": 24
+   },
+   {
+    "file": "catalog/brakes/ogura-mcnb-3t.yaml",
+    "hold_nm": 0.32,
+    "id": "ogura-mcnb-3t",
+    "inertia_gcm2": 2,
+    "length_mm": 20.5,
+    "mass_g": 100,
+    "max_speed_rpm": 6000,
+    "name": "Ogura MCNB-3T",
+    "od_mm": 35,
+    "power_w": 3.3,
+    "price_usd": null,
+    "suspect_fields": [],
+    "type": "spring_applied",
+    "voltage_v": 12
+   },
+   {
+    "file": "catalog/brakes/sg-transmission-type-56-03.yaml",
+    "hold_nm": 0.15,
+    "id": "sg-transmission-type-56-03",
+    "inertia_gcm2": null,
+    "length_mm": 19.3,
+    "mass_g": 250,
+    "max_speed_rpm": 8000,
+    "name": "SG Transmission Type 56 spring applied power off brake, size 03 (standard)",
+    "od_mm": 35,
+    "power_w": 5.1,
+    "price_usd": null,
+    "suspect_fields": [
+     "mass_g"
+    ],
+    "type": "spring_applied",
+    "voltage_v": 24
+   }
+  ],
+  "concepts": [
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 32.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": null,
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 127.6,
+      "lower_end_below_sjc_mm": 171.93,
+      "mass_g": 453.0,
+      "mass_note": null,
+      "od_fits": false,
+      "price": {
+       "complete": false,
+       "missing": [
+        "motor",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "parker-k032100-7y",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 357.35
+      },
+      "reflected_inertia_kgm2": 0.003361,
+      "reflected_over_arm_max": 0.0223,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -14.93
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": null,
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 131.1,
+      "lower_end_below_sjc_mm": 175.43,
+      "mass_g": 433.0,
+      "mass_note": null,
+      "od_fits": false,
+      "price": {
+       "complete": false,
+       "missing": [
+        "motor",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "parker-k032100-7y",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 357.35
+      },
+      "reflected_inertia_kgm2": 0.002573,
+      "reflected_over_arm_max": 0.0171,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": -18.43
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": null,
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 129.9,
+      "lower_end_below_sjc_mm": 174.23,
+      "mass_g": 583.0,
+      "mass_note": null,
+      "od_fits": false,
+      "price": {
+       "complete": false,
+       "missing": [
+        "motor",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "parker-k032100-7y",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 357.35
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -17.23
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 32.0,
+      "below_sjc_mm": [
+       160.0,
+       195.0
+      ],
+      "length_mm": 35.0,
+      "offset_mm": {
+       "anterior": -14.34,
+       "from_axis": 19.18,
+       "medial": 12.73
+      }
+     },
+     "free_volume_l": 0.1174,
+     "s0_below_sjc_mm": 160.0
+    },
+    "length_mm": 110.6,
+    "mass_g": 333.0,
+    "motor": "parker-k032100-7y",
+    "motor_source_needed": null,
+    "motor_voltage_v": 340,
+    "price": {
+     "complete": false,
+     "missing": [
+      "motor"
+     ],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "parker-k032100-7y",
+       "price_usd": null,
+       "unit_price_usd": null
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 357.35
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 2.07
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 38.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 110.0,
+      "lower_end_below_sjc_mm": 154.33,
+      "mass_g": 413.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.003928,
+      "reflected_over_arm_max": 0.0261,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -4.33
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 113.5,
+      "lower_end_below_sjc_mm": 157.83,
+      "mass_g": 393.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.00314,
+      "reflected_over_arm_max": 0.0209,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": -7.83
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 112.3,
+      "lower_end_below_sjc_mm": 156.63,
+      "mass_g": 543.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -6.63
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 42.0,
+      "below_sjc_mm": [
+       140.0,
+       176.0
+      ],
+      "length_mm": 36.0,
+      "offset_mm": {
+       "anterior": -11.34,
+       "from_axis": 14.94,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.1735,
+     "s0_below_sjc_mm": 140.0
+    },
+    "length_mm": 93.0,
+    "mass_g": 293.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 2,
+       "id": "pair2:cubemars-ri30-kv260@48V",
+       "price_usd": 103.8,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 461.15
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 12.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 38.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 42.0,
+        "below_sjc_mm": [
+         140.0,
+         176.0
+        ],
+        "length_mm": 36.0,
+        "offset_mm": {
+         "anterior": -11.34,
+         "from_axis": 14.94,
+         "medial": 9.73
+        }
+       },
+       "free_volume_l": 0.1735,
+       "s0_below_sjc_mm": 140.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 94.0,
+      "lower_end_below_sjc_mm": 138.33,
+      "mass_g": 373.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.002818,
+      "reflected_over_arm_max": 0.0187,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 11.67
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 97.5,
+      "lower_end_below_sjc_mm": 141.83,
+      "mass_g": 353.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.00203,
+      "reflected_over_arm_max": 0.0135,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": 8.17
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 96.3,
+      "lower_end_below_sjc_mm": 140.63,
+      "mass_g": 503.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 9.37
+     }
+    ],
+    "brakes_that_fit": [
+     "kendrion-servo-slim-line-04-500",
+     "ogura-mcnb-3t",
+     "sg-transmission-type-56-03"
+    ],
+    "brakes_that_fit_and_turn": [
+     "kendrion-servo-slim-line-04-500",
+     "sg-transmission-type-56-03"
+    ],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 44.0,
+      "below_sjc_mm": [
+       130.0,
+       172.0
+      ],
+      "length_mm": 42.0,
+      "offset_mm": {
+       "anterior": -10.34,
+       "from_axis": 14.2,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.2043,
+     "s0_below_sjc_mm": 130.0
+    },
+    "length_mm": 77.0,
+    "mass_g": 253.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "cubemars-ri30-kv260@48V",
+       "price_usd": 51.9,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 409.25
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 28.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 40.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 110.0,
+      "lower_end_below_sjc_mm": 154.33,
+      "mass_g": 413.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.003928,
+      "reflected_over_arm_max": 0.0261,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -5.33
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 113.5,
+      "lower_end_below_sjc_mm": 157.83,
+      "mass_g": 393.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.00314,
+      "reflected_over_arm_max": 0.0209,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": -8.83
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 112.3,
+      "lower_end_below_sjc_mm": 156.63,
+      "mass_g": 543.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -7.63
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 42.0,
+      "below_sjc_mm": [
+       140.0,
+       176.0
+      ],
+      "length_mm": 36.0,
+      "offset_mm": {
+       "anterior": -11.34,
+       "from_axis": 14.94,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.1735,
+     "s0_below_sjc_mm": 140.0
+    },
+    "length_mm": 93.0,
+    "mass_g": 293.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 2,
+       "id": "pair2:cubemars-ri30-kv260@48V",
+       "price_usd": 103.8,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 461.15
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 11.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 40.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 42.0,
+        "below_sjc_mm": [
+         140.0,
+         176.0
+        ],
+        "length_mm": 36.0,
+        "offset_mm": {
+         "anterior": -11.34,
+         "from_axis": 14.94,
+         "medial": 9.73
+        }
+       },
+       "free_volume_l": 0.1735,
+       "s0_below_sjc_mm": 140.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 94.0,
+      "lower_end_below_sjc_mm": 138.33,
+      "mass_g": 373.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.002818,
+      "reflected_over_arm_max": 0.0187,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 10.67
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 97.5,
+      "lower_end_below_sjc_mm": 141.83,
+      "mass_g": 353.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.00203,
+      "reflected_over_arm_max": 0.0135,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": 7.17
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 96.3,
+      "lower_end_below_sjc_mm": 140.63,
+      "mass_g": 503.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 8.37
+     }
+    ],
+    "brakes_that_fit": [
+     "kendrion-servo-slim-line-04-500",
+     "ogura-mcnb-3t",
+     "sg-transmission-type-56-03"
+    ],
+    "brakes_that_fit_and_turn": [
+     "kendrion-servo-slim-line-04-500",
+     "sg-transmission-type-56-03"
+    ],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 44.0,
+      "below_sjc_mm": [
+       130.0,
+       172.0
+      ],
+      "length_mm": 42.0,
+      "offset_mm": {
+       "anterior": -10.34,
+       "from_axis": 14.2,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.2043,
+     "s0_below_sjc_mm": 130.0
+    },
+    "length_mm": 77.0,
+    "mass_g": 253.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "cubemars-ri30-kv260@48V",
+       "price_usd": 51.9,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 409.25
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 27.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 42.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 110.0,
+      "lower_end_below_sjc_mm": 154.33,
+      "mass_g": 413.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.003928,
+      "reflected_over_arm_max": 0.0261,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -8.33
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 113.5,
+      "lower_end_below_sjc_mm": 157.83,
+      "mass_g": 393.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.00314,
+      "reflected_over_arm_max": 0.0209,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": -11.83
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 112.3,
+      "lower_end_below_sjc_mm": 156.63,
+      "mass_g": 543.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -10.63
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 42.0,
+      "below_sjc_mm": [
+       140.0,
+       176.0
+      ],
+      "length_mm": 36.0,
+      "offset_mm": {
+       "anterior": -11.34,
+       "from_axis": 14.94,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.1735,
+     "s0_below_sjc_mm": 140.0
+    },
+    "length_mm": 93.0,
+    "mass_g": 293.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 2,
+       "id": "pair2:cubemars-ri30-kv260@48V",
+       "price_usd": 103.8,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 461.15
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 8.67
+   },
+   {
+    "S_H_worst_u": 0.8546,
+    "box_D_mm": 42.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.1116,
+      "length_fits": false,
+      "length_mm": 109.0,
+      "lower_end_below_sjc_mm": 153.33,
+      "mass_g": 620.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "reducer",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-42-c:53",
+         "price_usd": null,
+         "unit_price_usd": null
+        }
+       },
+       "total_usd": 51.9
+      },
+      "reflected_inertia_kgm2": 0.006828,
+      "reflected_over_arm_max": 0.0454,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.372,
+      "u_speed": {
+       "basis_loaded": 0.4544,
+       "basis_unloaded": 0.8376
+      },
+      "unused_length_mm": -7.33
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.1116,
+      "length_fits": false,
+      "length_mm": 112.5,
+      "lower_end_below_sjc_mm": 156.83,
+      "mass_g": 600.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "reducer",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-42-c:53",
+         "price_usd": null,
+         "unit_price_usd": null
+        }
+       },
+       "total_usd": 51.9
+      },
+      "reflected_inertia_kgm2": 0.005983,
+      "reflected_over_arm_max": 0.0398,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3487,
+      "u_speed": {
+       "basis_loaded": 0.6058,
+       "basis_unloaded": 1.1168
+      },
+      "unused_length_mm": -10.83
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.1116,
+      "length_fits": false,
+      "length_mm": 111.3,
+      "lower_end_below_sjc_mm": 155.63,
+      "mass_g": 750.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "reducer",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-42-c:53",
+         "price_usd": null,
+         "unit_price_usd": null
+        }
+       },
+       "total_usd": 51.9
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.744,
+      "u_speed": {
+       "basis_loaded": 0.4544,
+       "basis_unloaded": 0.8376
+      },
+      "unused_length_mm": -9.63
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 42.0,
+      "below_sjc_mm": [
+       140.0,
+       176.0
+      ],
+      "length_mm": 36.0,
+      "offset_mm": {
+       "anterior": -11.34,
+       "from_axis": 14.94,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.1735,
+     "s0_below_sjc_mm": 140.0
+    },
+    "length_mm": 92.0,
+    "mass_g": 500.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": false,
+     "missing": [
+      "reducer"
+     ],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "cubemars-ri30-kv260@48V",
+       "price_usd": 51.9,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-42-c:53",
+       "price_usd": null,
+       "unit_price_usd": null
+      }
+     },
+     "total_usd": 51.9
+    },
+    "ratio": 53,
+    "reducer": "maxon-gp-42-c",
+    "reducer_row": 9,
+    "unused_length_mm": 9.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 42.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 42.0,
+        "below_sjc_mm": [
+         140.0,
+         176.0
+        ],
+        "length_mm": 36.0,
+        "offset_mm": {
+         "anterior": -11.34,
+         "from_axis": 14.94,
+         "medial": 9.73
+        }
+       },
+       "free_volume_l": 0.1735,
+       "s0_below_sjc_mm": 140.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 94.0,
+      "lower_end_below_sjc_mm": 138.33,
+      "mass_g": 373.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.002818,
+      "reflected_over_arm_max": 0.0187,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 7.67
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 97.5,
+      "lower_end_below_sjc_mm": 141.83,
+      "mass_g": 353.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.00203,
+      "reflected_over_arm_max": 0.0135,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": 4.17
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 96.3,
+      "lower_end_below_sjc_mm": 140.63,
+      "mass_g": 503.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 5.37
+     }
+    ],
+    "brakes_that_fit": [
+     "kendrion-servo-slim-line-04-500",
+     "ogura-mcnb-3t",
+     "sg-transmission-type-56-03"
+    ],
+    "brakes_that_fit_and_turn": [
+     "kendrion-servo-slim-line-04-500",
+     "sg-transmission-type-56-03"
+    ],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 44.0,
+      "below_sjc_mm": [
+       130.0,
+       172.0
+      ],
+      "length_mm": 42.0,
+      "offset_mm": {
+       "anterior": -10.34,
+       "from_axis": 14.2,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.2043,
+     "s0_below_sjc_mm": 130.0
+    },
+    "length_mm": 77.0,
+    "mass_g": 253.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "cubemars-ri30-kv260@48V",
+       "price_usd": 51.9,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 409.25
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 24.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 44.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 110.0,
+      "lower_end_below_sjc_mm": 154.33,
+      "mass_g": 413.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.003928,
+      "reflected_over_arm_max": 0.0261,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -9.33
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 113.5,
+      "lower_end_below_sjc_mm": 157.83,
+      "mass_g": 393.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": 0.00314,
+      "reflected_over_arm_max": 0.0209,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": -12.83
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": false,
+      "length_mm": 112.3,
+      "lower_end_below_sjc_mm": 156.63,
+      "mass_g": 543.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 2,
+         "id": "pair2:cubemars-ri30-kv260@48V",
+         "price_usd": 103.8,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 461.15
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": -11.63
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 42.0,
+      "below_sjc_mm": [
+       140.0,
+       176.0
+      ],
+      "length_mm": 36.0,
+      "offset_mm": {
+       "anterior": -11.34,
+       "from_axis": 14.94,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.1735,
+     "s0_below_sjc_mm": 140.0
+    },
+    "length_mm": 93.0,
+    "mass_g": 293.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 2,
+       "id": "pair2:cubemars-ri30-kv260@48V",
+       "price_usd": 103.8,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 461.15
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 7.67
+   },
+   {
+    "S_H_worst_u": 0.8546,
+    "box_D_mm": 44.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.1116,
+      "length_fits": false,
+      "length_mm": 109.0,
+      "lower_end_below_sjc_mm": 153.33,
+      "mass_g": 620.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "reducer",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-42-c:53",
+         "price_usd": null,
+         "unit_price_usd": null
+        }
+       },
+       "total_usd": 51.9
+      },
+      "reflected_inertia_kgm2": 0.006828,
+      "reflected_over_arm_max": 0.0454,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.372,
+      "u_speed": {
+       "basis_loaded": 0.4544,
+       "basis_unloaded": 0.8376
+      },
+      "unused_length_mm": -8.33
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.1116,
+      "length_fits": false,
+      "length_mm": 112.5,
+      "lower_end_below_sjc_mm": 156.83,
+      "mass_g": 600.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "reducer",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-42-c:53",
+         "price_usd": null,
+         "unit_price_usd": null
+        }
+       },
+       "total_usd": 51.9
+      },
+      "reflected_inertia_kgm2": 0.005983,
+      "reflected_over_arm_max": 0.0398,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3487,
+      "u_speed": {
+       "basis_loaded": 0.6058,
+       "basis_unloaded": 1.1168
+      },
+      "unused_length_mm": -11.83
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 32.0,
+        "below_sjc_mm": [
+         160.0,
+         195.0
+        ],
+        "length_mm": 35.0,
+        "offset_mm": {
+         "anterior": -14.34,
+         "from_axis": 19.18,
+         "medial": 12.73
+        }
+       },
+       "free_volume_l": 0.1174,
+       "s0_below_sjc_mm": 160.0
+      },
+      "fits": false,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.1116,
+      "length_fits": false,
+      "length_mm": 111.3,
+      "lower_end_below_sjc_mm": 155.63,
+      "mass_g": 750.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "reducer",
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-42-c:53",
+         "price_usd": null,
+         "unit_price_usd": null
+        }
+       },
+       "total_usd": 51.9
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.744,
+      "u_speed": {
+       "basis_loaded": 0.4544,
+       "basis_unloaded": 0.8376
+      },
+      "unused_length_mm": -10.63
+     }
+    ],
+    "brakes_that_fit": [],
+    "brakes_that_fit_and_turn": [],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 42.0,
+      "below_sjc_mm": [
+       140.0,
+       176.0
+      ],
+      "length_mm": 36.0,
+      "offset_mm": {
+       "anterior": -11.34,
+       "from_axis": 14.94,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.1735,
+     "s0_below_sjc_mm": 140.0
+    },
+    "length_mm": 92.0,
+    "mass_g": 500.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": false,
+     "missing": [
+      "reducer"
+     ],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "cubemars-ri30-kv260@48V",
+       "price_usd": 51.9,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-42-c:53",
+       "price_usd": null,
+       "unit_price_usd": null
+      }
+     },
+     "total_usd": 51.9
+    },
+    "ratio": 53,
+    "reducer": "maxon-gp-42-c",
+    "reducer_row": 9,
+    "unused_length_mm": 8.67
+   },
+   {
+    "S_H_worst_u": 0.9391,
+    "box_D_mm": 44.0,
+    "brakes": [
+     {
+      "brake": "kendrion-servo-slim-line-04-500",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 42.0,
+        "below_sjc_mm": [
+         140.0,
+         176.0
+        ],
+        "length_mm": 36.0,
+        "offset_mm": {
+         "anterior": -11.34,
+         "from_axis": 14.94,
+         "medial": 9.73
+        }
+       },
+       "free_volume_l": 0.1735,
+       "s0_below_sjc_mm": 140.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 94.0,
+      "lower_end_below_sjc_mm": 138.33,
+      "mass_g": 373.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "kendrion-servo-slim-line-04-500",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.002818,
+      "reflected_over_arm_max": 0.0187,
+      "release_power_w": 7.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.3854,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 6.67
+     },
+     {
+      "brake": "ogura-mcnb-3t",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": false,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 97.5,
+      "lower_end_below_sjc_mm": 141.83,
+      "mass_g": 353.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "ogura-mcnb-3t",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": 0.00203,
+      "reflected_over_arm_max": 0.0135,
+      "release_power_w": 3.3,
+      "release_voltage_v": 12,
+      "speed_ok": false,
+      "u_hold": 0.3613,
+      "u_speed": {
+       "basis_loaded": 0.5848,
+       "basis_unloaded": 1.078
+      },
+      "unused_length_mm": 3.17
+     },
+     {
+      "brake": "sg-transmission-type-56-03",
+      "elbow_left": {
+       "best_cylinder": {
+        "D_mm": 36.0,
+        "below_sjc_mm": [
+         150.0,
+         187.0
+        ],
+        "length_mm": 37.0,
+        "offset_mm": {
+         "anterior": -12.84,
+         "from_axis": 17.73,
+         "medial": 12.23
+        }
+       },
+       "free_volume_l": 0.1444,
+       "s0_below_sjc_mm": 150.0
+      },
+      "fits": true,
+      "fits_and_speed_ok": true,
+      "hold_at_motor_Nm": 0.11561,
+      "length_fits": true,
+      "length_mm": 96.3,
+      "lower_end_below_sjc_mm": 140.63,
+      "mass_g": 503.0,
+      "mass_note": null,
+      "od_fits": true,
+      "price": {
+       "complete": false,
+       "missing": [
+        "brake"
+       ],
+       "parts": {
+        "brake": {
+         "count": 1,
+         "id": "sg-transmission-type-56-03",
+         "price_usd": null,
+         "unit_price_usd": null
+        },
+        "motor": {
+         "count": 1,
+         "id": "cubemars-ri30-kv260@48V",
+         "price_usd": 51.9,
+         "unit_price_usd": 51.9
+        },
+        "reducer": {
+         "count": 1,
+         "id": "maxon-gp-32-hp:51",
+         "price_usd": 357.35,
+         "unit_price_usd": 357.35
+        }
+       },
+       "total_usd": 409.25
+      },
+      "reflected_inertia_kgm2": null,
+      "reflected_over_arm_max": null,
+      "release_power_w": 5.1,
+      "release_voltage_v": 24,
+      "speed_ok": true,
+      "u_hold": 0.7707,
+      "u_speed": {
+       "basis_loaded": 0.4386,
+       "basis_unloaded": 0.8085
+      },
+      "unused_length_mm": 4.37
+     }
+    ],
+    "brakes_that_fit": [
+     "kendrion-servo-slim-line-04-500",
+     "ogura-mcnb-3t",
+     "sg-transmission-type-56-03"
+    ],
+    "brakes_that_fit_and_turn": [
+     "kendrion-servo-slim-line-04-500",
+     "sg-transmission-type-56-03"
+    ],
+    "elbow_left": {
+     "best_cylinder": {
+      "D_mm": 44.0,
+      "below_sjc_mm": [
+       130.0,
+       172.0
+      ],
+      "length_mm": 42.0,
+      "offset_mm": {
+       "anterior": -10.34,
+       "from_axis": 14.2,
+       "medial": 9.73
+      }
+     },
+     "free_volume_l": 0.2043,
+     "s0_below_sjc_mm": 130.0
+    },
+    "length_mm": 77.0,
+    "mass_g": 253.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "motor_source_needed": "source_needed: CubeMars has not stated 48 V operation",
+    "motor_voltage_v": 48.0,
+    "price": {
+     "complete": true,
+     "missing": [],
+     "parts": {
+      "motor": {
+       "count": 1,
+       "id": "cubemars-ri30-kv260@48V",
+       "price_usd": 51.9,
+       "unit_price_usd": 51.9
+      },
+      "reducer": {
+       "count": 1,
+       "id": "maxon-gp-32-hp:51",
+       "price_usd": 357.35,
+       "unit_price_usd": 357.35
+      }
+     },
+     "total_usd": 409.25
+    },
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp",
+    "reducer_row": 6,
+    "unused_length_mm": 23.67
+   }
+  ],
+  "none_fits": [
+   {
+    "box_D_mm": 32.0,
+    "motor": "parker-k032100-7y",
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp"
+   },
+   {
+    "box_D_mm": 38.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp"
+   },
+   {
+    "box_D_mm": 40.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp"
+   },
+   {
+    "box_D_mm": 42.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp"
+   },
+   {
+    "box_D_mm": 42.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "ratio": 53,
+    "reducer": "maxon-gp-42-c"
+   },
+   {
+    "box_D_mm": 44.0,
+    "motor": "pair2:cubemars-ri30-kv260@48V",
+    "ratio": 51,
+    "reducer": "maxon-gp-32-hp"
+   },
+   {
+    "box_D_mm": 44.0,
+    "motor": "cubemars-ri30-kv260@48V",
+    "ratio": 53,
+    "reducer": "maxon-gp-42-c"
+   }
+  ],
+  "rule": {
+   "fit": "within_unused_length_and_box_diameter",
+   "hold": "thermal_factor_x_static_over_N_no_efficiency",
+   "speed": "reported beside the brief's two checks, not part of them: the motor's speed at each basis row (N omega_out) against the brake's maximum speed"
+  }
+ },
  "bus_v": 48.0,
  "candidates": {
   "excluded": {
@@ -139345,7 +142242,7 @@
    ]
   }
  },
- "inputs": "sha256:344d40fedb2a",
+ "inputs": "sha256:dd45cc1ae29b",
  "inputs_file": "data/shoulder/inputs/yaw_concepts.yaml",
  "output_path": {
   "T_out_pk_Nm": 7.5128,
@@ -144729,7 +147626,7 @@
   "fit": "each part's diameter at most the box's D; motor length + reducer length + the inputs file's allowance at most the box's length (the shoulder rerun brief, T1); the fraction rule is retired and its results are the `fraction_rule` block",
   "screen": "adr-0009 D4's task factors as a screen; reducer torque against the repeated peak where published, else the rated torque (Joe, 2026-12-02); motor T_rep = T_mom for an entry whose category the inputs file lists as gearless (adr-0046 D1), else T_cont (adr-0009 D6); the swing cases enter the thermal row as continuous, provisional for a frameless kit (adr-0046 D2, D3)"
  },
- "schema": "yaw-concepts/3",
+ "schema": "yaw-concepts/4",
  "stack_lines": [
   {
    "family": "Parker",

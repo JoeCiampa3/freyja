@@ -1,0 +1,278 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "brake-spec/1",
+ "title": "brake-spec/v1: one power-off holding brake (a size), every value cited",
+ "description": "catalog/brakes/<id>.yaml (the shoulder rerun brief, Amendment 1, T7). A minimal spec: holding torque, the voltage and power to release it, outer diameter, length, mass, inertia, price, and a citation per value. A value the vendor does not publish is null with source_needed: true. `source` names an entry of `sources` (S1, S2, ...) and the page or table. The number and price shapes are copies of reducer-spec/v1's $defs (docs/schemas/reducer-spec-1.schema.json), so the schema stands alone; a test keeps them equal.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "id",
+  "manufacturer",
+  "model",
+  "type",
+  "product_url",
+  "sources",
+  "holding_torque_nm",
+  "release_voltage_v",
+  "release_power_w",
+  "outer_diameter_mm",
+  "length_mm",
+  "mass_g",
+  "inertia_gcm2",
+  "max_speed_rpm",
+  "price_usd",
+  "notes"
+ ],
+ "properties": {
+  "schema": {
+   "const": "brake-spec/v1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "manufacturer": {
+   "type": "string"
+  },
+  "model": {
+   "type": "string"
+  },
+  "type": {
+   "enum": [
+    "spring_applied",
+    "permanent_magnet"
+   ],
+   "description": "how the brake holds with its coil off; both are power-off brakes"
+  },
+  "product_url": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": false,
+   "patternProperties": {
+    "^S[0-9]+$": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "title",
+      "url",
+      "edition",
+      "pages"
+     ],
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      },
+      "edition": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "pages": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "holding_torque_nm": {
+   "$ref": "#/$defs/number",
+   "description": "the static torque the brake holds with its coil off, at its shaft"
+  },
+  "release_voltage_v": {
+   "$ref": "#/$defs/number",
+   "description": "the coil voltage that releases it (nominal, not overexcitation)"
+  },
+  "release_power_w": {
+   "$ref": "#/$defs/number",
+   "description": "the coil power at release_voltage_v, held while released"
+  },
+  "outer_diameter_mm": {
+   "$ref": "#/$defs/number"
+  },
+  "length_mm": {
+   "$ref": "#/$defs/number",
+   "description": "axial length, as the note says"
+  },
+  "mass_g": {
+   "$ref": "#/$defs/number"
+  },
+  "inertia_gcm2": {
+   "$ref": "#/$defs/number",
+   "description": "the rotating part's moment of inertia (friction disc and hub)"
+  },
+  "max_speed_rpm": {
+   "$ref": "#/$defs/number"
+  },
+  "bore_mm": {
+   "$ref": "#/$defs/any",
+   "description": "optional: the hub bore, a number or a [min, max] pair"
+  },
+  "duty": {
+   "$ref": "#/$defs/any",
+   "description": "optional: what the vendor allows it for (holding, emergency stop, dynamic)"
+  },
+  "price_usd": {
+   "$ref": "#/$defs/price"
+  },
+  "suspect_fields": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "$defs": {
+  "number": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "source"
+     ],
+     "properties": {
+      "value": {
+       "type": "number"
+      },
+      "source": {
+       "type": "string",
+       "minLength": 2
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "source_needed"
+     ],
+     "properties": {
+      "value": {
+       "type": "null"
+      },
+      "source_needed": {
+       "const": true
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "any": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "source"
+     ],
+     "properties": {
+      "value": {},
+      "source": {
+       "type": "string",
+       "minLength": 2
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "source_needed"
+     ],
+     "properties": {
+      "value": {
+       "type": "null"
+      },
+      "source_needed": {
+       "const": true
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "price": {
+   "description": "reducer-spec/v1's $defs/price: one unit's public price in USD with the page and the date it was read, or null with source_needed",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "currency",
+      "source",
+      "read"
+     ],
+     "properties": {
+      "value": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "currency": {
+       "const": "USD"
+      },
+      "source": {
+       "type": "string",
+       "minLength": 2
+      },
+      "read": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "source_needed"
+     ],
+     "properties": {
+      "value": {
+       "type": "null"
+      },
+      "source_needed": {
+       "const": true
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

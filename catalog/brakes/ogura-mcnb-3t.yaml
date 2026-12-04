@@ -1,0 +1,31 @@
+schema: brake-spec/v1
+id: ogura-mcnb-3t
+manufacturer: Ogura
+model: MCNB-3T
+type: spring_applied
+product_url: https://ogura-clutch.com/products.php?category=5&product=9&sort=1
+sources:
+  S1:
+    title: "Ogura, MCNB-T Thin Micro EM Spring-Applied Brake, Types 3, 10, 30, 40 (datasheet)"
+    url: https://ogura-clutch.com/download.php?item=961&type=1
+    edition: "not printed; read 2026-12-03"
+    pages: "1 (one page)"
+  S2:
+    title: "Ogura, MCNB Series product page, Models and Dimensions"
+    url: https://ogura-clutch.com/products.php?category=5&product=9&sort=1
+    edition: "web page, read 2026-12-03"
+    pages: "-"
+holding_torque_nm: {value: 0.32, source: "S1, Static Torque [ft-lbs / N-m], type 3: 0.24 / 0.32"}
+release_voltage_v: {value: 12, source: "S1, Coil (20 C), Voltage [DC-V], type 3: 12; the 24 V column is marked '*Reference values for overexcitation only'"}
+release_power_w: {value: 3.3, source: "S1, Coil (20 C), Wattage [W], type 3 at 12 V: 3.3 (13 W at 24 V, overexcitation only)"}
+outer_diameter_mm: {value: 35, source: "S1, Dimensions [mm], A, type 3: 35", note: "A and C are both 35 for type 3; B (29) is the bolt circle"}
+length_mm: {value: 20.5, source: "S1, Dimensions [mm], L, type 3: 20.5", note: "L, the axial length of the brake as drawn; M (20) is the body without the armature gap"}
+mass_g: {value: 100, source: "S1, Weight [lbs / kg], type 3: 0.22 / 0.1"}
+inertia_gcm2: {value: 2, source: "S1, Moment of Inertia (J) [kg-cm2], type 3: 0.002", note: "0.002 kg cm2 = 2 g cm2"}
+max_speed_rpm: {value: 6000, source: "S1, Max Allowable Speed [rpm], type 3: 6000"}
+bore_mm: {value: 8, source: "S1, Bore [mm] dH7, type 3: 8"}
+duty: {value: holding, source: "S1, Note 1: 'For holding and emergency-stop applications only'"}
+price_usd: {value: null, source_needed: true, note: "Ogura's pages print no price; no distributor price was found on 2026-12-03"}
+notes:
+- "A candidate for the yaw brake (the shoulder rerun brief, Amendment 1, T7), not a selection."
+- "Spring-applied: S1's title, 'Thin Micro EM Spring-Applied Brake'."
