@@ -228,3 +228,24 @@ Section 7's reuse paragraph (T9). Section 2's layout row for `tools/testkit/` an
 1. Whether this work gets a roadmap leaf (an enabler under Ariadne or Workshop) is Joe's call.
 2. The Ariadne brief running in parallel will hit CLAUDE.md rule 1 changing under it. Its commits follow whichever rule 1 is committed at the time.
 3. Selection at single-test granularity, rather than per file, is a possible later refinement. It needs module-fixture reads attributed to every test that uses the fixture, and it is not worth the soundness risk until per-file selection has run cleanly for some weeks.
+
+## Amendment 1 (2026-12-04, after memo 87)
+
+**Rulings.** Joe signs off Checkpoint A: G-A1 to G-A3 are met as memo 87 reports them, and T1's no-change decision stands. Part B proceeds as written, with the additions below. Memo 87's three questions are answered by AA1 and AA2; the third, whether the 32-thread machine is free, is answered in the prompt that starts the Part B session, and the gates fall back to the primary as written if it is not.
+
+**AA1. `tests/test_envelope_arm_independence.py` is in Part C's scope** (memo 87 decision 2 and finding 6). It is the largest file at T0 (2162 s) and was on none of this brief's lists only because the chat run that wrote them had no envelope cache.
+
+- **The mutation test** (`test_mutation_the_bounding_box_origin_fails_the_above`, 768 s at T0) shows that the bit-identity test would catch a broken bounding-box origin. Its claim is about the test, not about Freyja's numbers, so it moves to a small body of its own under T13 with no further argument. The memo shows that it still fails when the origin is broken, and passes when it is not.
+- **The two bit-identity cases** (`[displaced]` and `[scaled]`) are judged under T13. The memo states whether the arms' independence from every leg output is a property of the algorithm, which a coarse or synthetic body proves, or a claim about the production bodies. If it is the first, they move to the reduced body, with the argument written out. If it is the second, they stay as they are and are listed; Part B's records already limit them to runs where the envelope code or the cache changed.
+- G-C4's list includes all three tests.
+
+**AA2. G6's docstring.** In `tests/test_shoulder_packaging.py`, correct G6's "about 4 minutes on one worker" to the measured figure: memo 87 measured 992 s alone and 1527 s inside the suite on the primary. This is a factual correction to a comment and changes no assertion, so the stop-and-ask on test files does not apply to it. Make it in Part B, in its own commit, and run that file's fast tests only (`-k "not g6"`), naming this amendment.
+
+**AA3. A four-worker run at Checkpoint B** (memo 87 finding 3). Memory pressure is the leading guess for G6's slowdown inside the suite (+54%), and it is unmeasured. After the checkpoint's `fy test --all` at the default worker count, run `fy test --all` once more on the primary with `PYTEST_XDIST_AUTO_NUM_WORKERS=4`, on the same tree, and report both wall times and G6's time in each. It may run unattended. The memo then gives one of two conclusions:
+
+- **Four workers are no slower than six.** The primary is memory-bound at six. Propose the worker cap that fits the measurement (a change to `testkit.workers()`) as a decision for Joe. Do not make the change.
+- **Four workers are slower.** The hypothesis is dropped, and nothing changes.
+
+No dependency and no memory instrumentation are added for this.
+
+**AA4. Memo 87 findings 7 and 8 stay with their tasks.** T9 rewrites CONVENTIONS section 7's reuse paragraph, including its two sentences about memos and dossier line references, which have been wrong since 5fc150c. T10 rewrites CLAUDE.md's test timings with this brief's measurements, including T0's 3335 s on 6 logical CPUs.
