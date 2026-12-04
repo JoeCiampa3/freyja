@@ -54,6 +54,13 @@ def git(root, *args):
     return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True).stdout
 
 
+@pytest.fixture(autouse=True)
+def _runner_controls(monkeypatch):
+    """The runner these tests start reads FY_NO_TRACE. An outer `FY_NO_TRACE=1 fy test --all` (G-B6) must not reach it: it failed 10
+    of these tests and 2 of test_state.py's at the first G-B6 run."""
+    monkeypatch.delenv("FY_NO_TRACE", raising=False)
+
+
 @pytest.fixture()
 def repo(tmp_path):
     root = tmp_path / "r"

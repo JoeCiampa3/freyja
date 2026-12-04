@@ -22,6 +22,12 @@ def git(root, *args):
     subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
 
 
+@pytest.fixture(autouse=True)
+def _runner_controls(monkeypatch):
+    """`fy state` runs tools/testkit's runner, which reads FY_NO_TRACE; an outer untraced run (G-B6) must not reach it (test_testkit.py)."""
+    monkeypatch.delenv("FY_NO_TRACE", raising=False)
+
+
 @pytest.fixture()
 def repo(tmp_path):
     root = tmp_path / "r"
