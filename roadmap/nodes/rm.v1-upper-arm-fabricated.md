@@ -4,7 +4,7 @@ id: rm.v1-upper-arm-fabricated
 title: "Upper-arm structure fabricated and inspected against its drawing"
 short: UA fabricated
 parent: rm.v1-upper-arm-structure
-blocked_by: [rm.v1-upper-arm-validated, rm.v1-dmc2-qualified, rm.v1-design-rules]
+blocked_by: [rm.v1-upper-arm-validated, rm.v1-upper-arm-mockup, rm.v1-dmc2-qualified, rm.v1-design-rules]
 stub: true
 tags: ["region:arm", "phase:fab", "stage3"]
 ---
