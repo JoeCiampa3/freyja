@@ -8,5 +8,6 @@ estimate_days: 0.5
 tags: ["phase:fab"]
 done_when:
   type: manual
+signed_off: true
 ---
 The printer's first shop job. Manual: Joe signs off.
