@@ -85,6 +85,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: 60
+price_usd:
+  value: 479.9
+  currency: USD
+  source: https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit (read 2026-12-03); the page has a driver board YES / NO selector and shows one price without saying which option it is; RobotShop (robotshop.com, US store) lists it at 655.29 USD (37 % above)
 extra: {}
 suspect_fields: []
 notes:

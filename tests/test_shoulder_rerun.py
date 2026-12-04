@@ -614,3 +614,45 @@ def test_gb3_the_new_addresses_are_read_an_unread_edit_leaves_the_hash_and_a_rea
     d["D3"]["kinematics"][0]["T_s"] *= 2.0                                                # a trial's duration weights the pooled RMS
     dem.write_text(json.dumps(d), encoding="utf-8")
     assert sp.inputs_hash(root) != h0
+
+
+# ---- T6: price for the entries in each option's top three -------------------------------------------------------------------------------------------------
+
+def _top_three_ids(tables):
+    """The entries at or below each table's third-lowest worst u (ties kept): the brief's 'each option's top three'."""
+    ids = set()
+    for rows in tables.values():
+        us = sorted(r["worst_u"] for r in rows if r.get("screened") and r.get("worst_u") is not None)
+        ids |= {r["id"] for r in rows if r.get("screened") and r.get("worst_u") is not None and r["worst_u"] <= us[2]}
+    return ids
+
+
+def test_t6_every_entry_in_an_options_top_three_has_a_cited_price_and_every_row_carries_its_entrys():
+    out = committed_packaging()
+    fm = {f["id"]: f for f in (_fm(ROOT / rel) for rel in sp.catalog_files(ROOT))}
+    top = _top_three_ids(out["screen"])
+    assert top
+    for e_id in sorted(top):
+        p = fm[e_id].get("price_usd")
+        assert p and p["value"] and p["currency"] == "USD" and p["source"].startswith("https://") and p["read"] == "2026-12-03", e_id
+        jsonschema.validate(p, PRICE_SCHEMA)
+    for rows in out["screen"].values():
+        for r in rows:
+            if r.get("screened"):
+                assert r["price_usd"] == (fm[r["id"]].get("price_usd") or {}).get("value"), r["id"]
+    for ax in ("pitch", "roll", "yaw"):
+        for c in out["chest"][ax]["candidates"]:
+            assert c["price_usd"] == (fm[c["id"]].get("price_usd") or {}).get("value"), c["id"]
+
+
+def test_t6_a_price_edit_moves_the_hash_and_only_that_entrys_price(tmp_path):
+    root = _pk_copy(tmp_path)
+    h0 = sp.inputs_hash(root)
+    stem = "cubemars-ake90-8-kv35"
+    _front_edit(root, stem, lambda d: d["price_usd"].__setitem__("note", "an edited note"))
+    h1 = sp.inputs_hash(root)
+    assert h1 != h0                                                                        # the whole cited price is read, as yaw_concepts.py reads it
+    _front_edit(root, stem, lambda d: d["price_usd"].__setitem__("value", 1.0))
+    assert sp.inputs_hash(root) not in (h0, h1)
+    e = sp.entry(root, f"catalog/actuators/{stem}.md")
+    assert e["price_usd"] == 1.0 and e["mass_g"] == sp.entry(ROOT, f"catalog/actuators/{stem}.md")["mass_g"]

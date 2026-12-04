@@ -80,6 +80,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: null
+price_usd:
+  value: 483.9
+  currency: USD
+  source: https://www.cubemars.com/product/ake90-8-kv35-quasi-direct-drive-actuator.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit (read 2026-12-03); RobotShop (robotshop.com, US store) lists it at 546.81 USD (13 % above)
 extra: {}
 suspect_fields: []
 notes:

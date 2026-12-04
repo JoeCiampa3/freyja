@@ -87,6 +87,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 85
   noise_db_at_65cm: null
+price_usd:
+  value: 199.9
+  currency: USD
+  source: https://www.cubemars.com/product/ri115-ph-kv40-potting-frameless-torque-motor-welded-model.html
+  read: '2026-12-03'
+  note: CubeMars product page, 'RI115-PH KV40 Welded Model', price shown for one unit (read 2026-12-03); RobotShop lists no welded model
 extra: {}
 suspect_fields: []
 notes:

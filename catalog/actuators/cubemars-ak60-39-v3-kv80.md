@@ -90,6 +90,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: null
+price_usd:
+  value: 448.9
+  currency: USD
+  source: https://www.cubemars.com/product/ak60-39-v3-0-kv80-robotic-actuator.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit with its driver board (the packing list) (read 2026-12-03); RobotShop not checked
 extra: {}
 suspect_fields: []
 notes:

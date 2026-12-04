@@ -81,6 +81,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: 50
+price_usd:
+  value: 798.9
+  currency: USD
+  source: https://www.cubemars.com/product/aka10-9-kv60-robotic-actuator.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit (read 2026-12-03); RobotShop (robotshop.com, US store) lists it at 902.76 USD (13 % above, special order)
 extra:
   rated_radial_load_kg: 50
   noise_test_condition: 65 cm, ambient 45 dB, 1200 RPM

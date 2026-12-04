@@ -90,6 +90,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: 65
+price_usd:
+  value: 698.9
+  currency: USD
+  source: https://www.cubemars.com/product/akh70-48-v-1-0-kv41-hollow-shaft-planetary-actuator.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit with its driver board (the packing list) (read 2026-12-03); RobotShop not checked
 extra: {}
 suspect_fields:
 - motor.ke_v_per_krpm

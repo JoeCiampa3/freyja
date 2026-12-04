@@ -88,7 +88,7 @@ LEDGER_ADDRS = [f"{ARM_LEDGER}#/stations/joint_station_mm", f"{ARM_LEDGER}#/shee
 # The catalog values the script reads, per entry (front matter pointers). Hashed as texts: `catalog/actuators/<file>#<pointer>` -> the value.
 CATALOG_READ = ("/id", "/category", "/frameless", "/manufacturer", "/model", "/ratings", "/mechanical/reduction_ratio", "/physical/mass_g",
                 "/physical/outer_diameter_mm", "/physical/length_mm", "/physical/hollow_bore_mm", "/motor/km_nm_per_sqrt_w", "/motor/rotor_inertia_gcm2",
-                "/suspect_fields")
+                "/suspect_fields", "/price_usd")
 RATING_KEYS = ("rated_torque_nm", "rated_speed_rpm", "peak_torque_nm", "no_load_speed_rpm")
 
 INPUTS_DECL = Inputs([f"{INPUTS}#/{k}/value" for k in INPUT_KEYS]
@@ -174,8 +174,17 @@ def entry(root, rel) -> dict:
     return {"file": rel, "id": t["/id"], "category": t["/category"], "frameless": bool(t["/frameless"]), "name": f"{t['/manufacturer']} {t['/model']}",
             "ratio": t["/mechanical/reduction_ratio"], "mass_g": t["/physical/mass_g"], "od_mm": t["/physical/outer_diameter_mm"],
             "length_mm": t["/physical/length_mm"], "bore_mm": t["/physical/hollow_bore_mm"], "km": t["/motor/km_nm_per_sqrt_w"],
-            "rotor_gcm2": t["/motor/rotor_inertia_gcm2"], "ratings": ratings, "suspect_fields": suspect,
+            "rotor_gcm2": t["/motor/rotor_inertia_gcm2"], "ratings": ratings, "suspect_fields": suspect, "price_usd": price(t["/price_usd"]),
             "suspect_read": sorted(f for f in suspect if f in used or any(f.startswith(u + ".") or f.startswith(u + "[") for u in used))}
+
+
+def price(cited):
+    """An entry's price_usd as the screen reads it (the shoulder rerun brief, T2 and T6): its value in USD, or None where it has none."""
+    if not cited or cited.get("value") is None:
+        return None
+    if cited.get("currency") != "USD":
+        raise StopAndAsk(f"a price_usd entry is in {cited.get('currency')!r}, not USD")
+    return float(cited["value"])
 
 
 def catalog_texts_one(root, rel) -> dict:
@@ -767,7 +776,7 @@ def screen_table(ctx, axis, option, r_cap=None, mu=0.0, bend=0.0, rows=None) -> 
         row = {"id": e["id"], "screened": True, "voltage_v": b["voltage_v"], "N": _r(b["N"]), "u": {k: _r(v) for k, v in b["u"].items()},
                "worst_row": b["worst_row"], "worst_u": _r(b["worst_u"]), "screen_pass": b["pass"], "pass": bool(b["pass"] and ok_geo),
                "N_pass": [_r(x) for x in b["N_pass"]] if b["N_pass"] else None,
-               "mass_g": e["mass_g"], "od_mm": e["od_mm"], "length_mm": e["length_mm"], "category": e["category"]}
+               "mass_g": e["mass_g"], "od_mm": e["od_mm"], "length_mm": e["length_mm"], "category": e["category"], "price_usd": e["price_usd"]}
         if gl is not None:                                       # adr-0046: only the rows it covers carry its keys, so every other row is as before
             row["adr_0046"] = {"T_rep": gl["repeated_peak"], "thermal_swing": gl["thermal_swing"]}
             if gl["thermal_swing"]:
@@ -905,7 +914,7 @@ def build_screen(root: Path = ROOT) -> dict:
     cat = [{"id": e["id"], "file": e["file"], "category": e["category"], "name": e["name"], "ratio": e["ratio"], "mass_g": e["mass_g"], "od_mm": e["od_mm"],
             "length_mm": e["length_mm"], "bore_mm": e["bore_mm"], "km_nm_per_sqrt_w": e["km"], "rotor_inertia_gcm2": e["rotor_gcm2"],
             "ratings": [{k: r[k] for k in ("voltage_v", "missing", *RATING_KEYS)} for r in e["ratings"]],
-            "suspect_fields": e["suspect_fields"], "suspect_read": e["suspect_read"]} for e in ctx.entries]
+            "suspect_fields": e["suspect_fields"], "suspect_read": e["suspect_read"], "price_usd": e["price_usd"]} for e in ctx.entries]
     return {"ctx": ctx, "demand": demand, "tables": tables, "information_rows": info, "catalog": cat, "r_cap_max_mm": r_cap_max, "bend_fixed_deg": fixed,
             "bend_corridor_to_axis1_deg": geo["bend_corridor_to_axis1_deg"], "sjc": geo["sjc"], "u1": geo["u1"], "node": geo["node"], "R_B": geo["R_B"]}
 
@@ -1152,7 +1161,7 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
                 placed_cache[gkey] = place_chest(th, e, dirs, per_dir, P, sjc, od)
             pl = placed_cache[gkey]
             pls[e_id] = pl
-            row = {"id": e_id, "mass_g": e["mass_g"], "od_mm": e["od_mm"], "length_mm": e["length_mm"], "conduit_cable_worst": g_worst, "conduit_od_mm": od,
+            row = {"id": e_id, "mass_g": e["mass_g"], "price_usd": e["price_usd"], "od_mm": e["od_mm"], "length_mm": e["length_mm"], "conduit_cable_worst": g_worst, "conduit_od_mm": od,
                    "conduit_pair_radius_mm": od, "placement": {st: {k: v for k, v in pl[st].items() if not k.startswith("_")} for st in pl}}
             # the screen again at the placement's own bend, both mu rows and both capstan radii, with the chain's tensions
             for st in ("on", "off"):

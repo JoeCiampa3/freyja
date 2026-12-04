@@ -88,6 +88,12 @@ environment:
   operating_temp_min_c: -20
   operating_temp_max_c: 50
   noise_db_at_65cm: null
+price_usd:
+  value: 698.9
+  currency: USD
+  source: https://www.cubemars.com/product/ak10-9-v3-0-kv60-robotic-actuator.html
+  read: '2026-12-03'
+  note: CubeMars product page, price shown for one unit (read 2026-12-03); the page has a driver board YES / NO selector and shows one price without saying which option it is; RobotShop (robotshop.com, US store) lists it at 902.76 USD (29 % above)
 extra: {}
 suspect_fields: []
 notes: []
