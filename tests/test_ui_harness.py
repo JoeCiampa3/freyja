@@ -165,7 +165,34 @@ class Browser:
             except (OSError, RuntimeError, ConnectionError):
                 pass
 
+    def alive(self) -> bool:
+        """Whether the browser still answers on its DevTools socket. Not self.proc.poll(): on Windows msedge.exe is a launcher that exits
+        about 2 s after starting while the browser it started keeps running, so the launcher's exit says nothing about the browser."""
+        if getattr(self, "ws", None) is None:
+            return False
+        try:
+            self.call("Browser.getVersion", timeout=10)
+            return True
+        except (OSError, RuntimeError, ValueError):
+            return False
+
     def close(self):
+        """Ends the browser and every process it started, then removes its profile. The launcher's PID alone cannot do this on Windows (see
+        alive), so the browser is first asked to close over DevTools, and any process still naming this profile is then killed."""
+        if getattr(self, "closed", False):
+            return
+        self.closed = True
+        ws = getattr(self, "ws", None)
+        if ws is not None:
+            try:
+                self.call("Browser.close", timeout=10)
+            except (OSError, RuntimeError, ValueError):
+                pass
+            try:
+                ws.s.close()
+            except OSError:
+                pass
+            self.ws = None
         if self.proc.poll() is None:
             if os.name == "nt":
                 subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.proc.pid)], capture_output=True)
@@ -175,7 +202,29 @@ class Browser:
                 self.proc.wait(timeout=30)
             except subprocess.TimeoutExpired:
                 pass
-        shutil.rmtree(self.profile, ignore_errors=True)
+        deadline = time.monotonic() + 30
+        while profile_processes(self.profile, kill=True) and time.monotonic() < deadline:
+            time.sleep(0.2)
+        for _ in range(20):  # the profile's files stay locked for a moment after the last process exits
+            shutil.rmtree(self.profile, ignore_errors=True)
+            if not os.path.exists(self.profile):
+                break
+            time.sleep(0.25)
+
+
+def profile_processes(profile, kill=False) -> int:
+    """How many browser processes name `profile` (a Browser's --user-data-dir) on their command line; kill=True also ends them. The browser
+    and every helper it starts carry that flag, so this finds them whatever their parentage. Windows only: elsewhere the launcher is the
+    browser and close() ends it by PID."""
+    if os.name != "nt":
+        return 0
+    ps = ("$n = 0; Get-CimInstance Win32_Process -Filter \"Name='$env:FY_UI_EXE'\" | "
+          "Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:FY_UI_PROFILE) } | "
+          "ForEach-Object { $n++; if ($env:FY_UI_KILL -eq '1') { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }; $n")
+    env = dict(os.environ, FY_UI_EXE=os.path.basename(BROWSER), FY_UI_PROFILE=os.path.basename(profile), FY_UI_KILL="1" if kill else "0")
+    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True, env=env,
+                       stdin=subprocess.DEVNULL, timeout=60)
+    return int(r.stdout.strip() or 0)
 
 
 LAUNCHES = []  # every Browser this process started: one, unless a browser died and was replaced
@@ -184,7 +233,7 @@ _BROWSER = None
 
 def browser() -> Browser:
     global _BROWSER
-    if _BROWSER is not None and _BROWSER.proc.poll() is not None:
+    if _BROWSER is not None and not _BROWSER.alive():
         _BROWSER.close()
         _BROWSER = None  # it died: the next page launches a new one
     if _BROWSER is None:
@@ -310,4 +359,4 @@ def utf16(text, i):
     return len(text[:i].encode("utf-16-le")) // 2
 
 
-__all__ = ["BROWSER", "LAUNCHES", "REPO", "STATIC", "app_page", "browser", "page_out", "run_page", "utf16"]
+__all__ = ["BROWSER", "LAUNCHES", "REPO", "STATIC", "app_page", "browser", "page_out", "profile_processes", "run_page", "utf16"]

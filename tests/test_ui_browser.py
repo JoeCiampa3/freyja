@@ -9,6 +9,7 @@ Run from the repo root:
     python -m pytest tests/test_ui_browser.py
 """
 import json
+import os
 import re
 
 import pytest
@@ -83,7 +84,20 @@ def test_pages_share_one_browser_and_nothing_else(tmp_path):
     second = run_page(b, {}, 'extra.before = localStorage.getItem("k");')
     assert first["fails"] == [] and second["fails"] == []
     assert first["before"] is None and first["after"] == "set" and second["before"] is None
-    assert len(harness.LAUNCHES) == 1 and harness.LAUNCHES[0].proc.poll() is None
+    assert len(harness.LAUNCHES) == 1 and harness.LAUNCHES[0].alive()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="the msedge launcher that exits before its browser is Windows-only")
+def test_closing_the_browser_ends_every_process_it_started():
+    """On Windows msedge.exe is a launcher: it exits about 2 s after starting while the browser it started (about 15 processes) keeps
+    running. Ending the browser by the launcher's PID therefore ended nothing, and every launch leaked a whole browser."""
+    b = harness.Browser()
+    try:
+        assert b.alive()
+        assert harness.profile_processes(b.profile) > 0
+    finally:
+        b.close()
+    assert harness.profile_processes(b.profile) == 0
 
 
 def test_a_script_that_never_finishes_fails_with_the_dom(tmp_path, monkeypatch):
