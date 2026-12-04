@@ -5,8 +5,11 @@ Every case runs pytest in a throwaway git repository whose conftest registers th
 tests or reads its cache. Run from the repo root:
     python -m pytest tests/test_testkit.py
 """
+import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -287,3 +290,177 @@ def test_build_generated_fails_on_a_roadmap_error_and_says_why(tmp_path):
     assert testkit.build_generated(root, say=said.append) == 1
     assert said and "roadmap not built" in said[-1]
     assert not (root / "roadmap" / "STATUS.md").exists()
+
+
+# ---- the tracer (test economy brief 1, T4) ------------------------------------------------------------------------------------------
+
+from testkit import deps, trace  # noqa: E402
+
+
+def traced(tmp_path, code, cwd=None, extra_env=None):
+    """Run `code` in a Python process started as the runner starts a test file's: the shim first on PYTHONPATH, FY_TRACE naming a fresh
+    record directory. Returns the merged trace (deps.collect)."""
+    out = tmp_path / "trace"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir()
+    env = {k: v for k, v in os.environ.items() if k not in (trace.ENV, "PYTHONPATH")}
+    env.update({trace.ENV: str(out), "PYTHONPATH": trace.SHIM}, **(extra_env or {}))
+    r = subprocess.run([sys.executable, "-c", code], cwd=cwd or tmp_path, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return deps.collect(out)
+
+
+def _has(paths, p) -> bool:
+    return os.path.normcase(os.path.abspath(p)) in {os.path.normcase(os.path.abspath(x)) for x in paths}
+
+
+@pytest.fixture()
+def tree(tmp_path):
+    t = tmp_path / "t"
+    (t / "pkg").mkdir(parents=True)
+    (t / "data.txt").write_text("d")
+    (t / "listed").mkdir()
+    (t / "listed" / "one").write_text("1")
+    (t / "pkg" / "__init__.py").write_text("")
+    (t / "pkg" / "mod.py").write_text("X = 1\n")
+    return t
+
+
+def test_the_tracer_records_reads_writes_listings_and_existence_probes(tmp_path, tree):
+    code = (f"import os, pathlib, glob\nt = pathlib.Path({str(tree)!r})\n(t / 'data.txt').read_text()\n(t / 'out.txt').write_text('o')\n"
+            "os.listdir(t / 'listed')\nglob.glob(str(t / 'pkg' / '*.py'))\n(t / 'absent.txt').exists()\nos.path.isfile(t / 'data.txt')\n")
+    raw = traced(tmp_path, code)
+    assert raw["processes"] == 1
+    assert _has(raw["r"], tree / "data.txt") and not _has(raw["r"], tree / "out.txt")
+    assert _has(raw["w"], tree / "out.txt")
+    assert _has(raw["l"], tree / "listed") and _has(raw["l"], tree / "pkg")
+    probes = {os.path.normcase(k): v for k, v in raw["p"].items()}
+    assert probes[os.path.normcase(str(tree / "absent.txt"))] is False and probes[os.path.normcase(str(tree / "data.txt"))] is True
+    assert not raw["u"] and not raw["g"]
+
+
+def test_an_import_is_a_read_of_its_source_even_from_bytecode_and_records_where_a_shadowing_module_would_be_found(tmp_path, tree):
+    code = f"import sys\nsys.path[:0] = [{str(tree / 'listed')!r}, {str(tree)!r}]\nimport pkg.mod\n"
+    import compileall
+    assert compileall.compile_dir(str(tree / "pkg"), quiet=1)  # bytecode beside the source, whatever PYTHONDONTWRITEBYTECODE says
+    assert any(p.name.endswith(".pyc") for p in (tree / "pkg" / "__pycache__").iterdir())
+    raw = traced(tmp_path, code)
+    assert _has(raw["r"], tree / "pkg" / "mod.py") and _has(raw["r"], tree / "pkg" / "__init__.py")
+    assert not any(p.endswith(".pyc") for p in raw["r"])
+    probes = {os.path.normcase(k): v for k, v in raw["p"].items()}
+    # a pkg.py or pkg/ in the earlier directory would shadow the package: the probe records that there is none
+    assert probes[os.path.normcase(str(tree / "listed" / "pkg.py"))] is False
+    assert probes[os.path.normcase(str(tree / "listed" / "pkg"))] is False
+    assert probes[os.path.normcase(str(tree / "pkg"))] is True
+    assert not _has(raw["l"], tree / "listed")  # the import system's own directory listings are not keyed
+
+
+def test_a_python_child_traces_itself_into_the_same_record_even_with_an_explicit_environment(tmp_path, tree):
+    child = f"open({str(tree / 'data.txt')!r}).read()"
+    code = ("import subprocess, sys, os\n"
+            f"subprocess.run([sys.executable, '-c', {child!r}], check=True)\n"
+            f"subprocess.run([sys.executable, '-c', {child.replace('data.txt', 'pkg/mod.py')!r}], check=True, env={{'SYSTEMROOT': os.environ.get('SYSTEMROOT', '')}})\n")
+    raw = traced(tmp_path, code)
+    assert raw["processes"] == 3
+    assert _has(raw["r"], tree / "data.txt") and _has(raw["r"], tree / "pkg" / "mod.py")
+    assert not raw["u"]
+
+
+def test_a_multiprocessing_child_traces_itself(tmp_path, tree):
+    code = ("from concurrent.futures import ProcessPoolExecutor\n"
+            f"def f(p):\n    return open(p).read()\n"
+            f"if __name__ == '__main__':\n    with ProcessPoolExecutor(1) as ex:\n        print(list(ex.map(f, [{str(tree / 'data.txt')!r}])))\n")
+    script = tmp_path / "mp.py"
+    script.write_text(code)
+    raw = traced(tmp_path, f"import runpy; runpy.run_path({str(script)!r}, run_name='__main__')")
+    assert raw["processes"] >= 2 and _has(raw["r"], tree / "data.txt") and not raw["u"]
+
+
+def test_a_git_child_is_recorded_with_its_directory_and_any_other_child_or_an_isolated_python_is_untraceable(tmp_path, tree):
+    code = ("import subprocess, sys\n"
+            f"subprocess.run(['git', 'status'], cwd={str(tree)!r}, capture_output=True)\n"
+            "subprocess.run(['cmd', '/c', 'ver'], capture_output=True)\n"
+            "subprocess.run([sys.executable, '-I', '-c', 'pass'])\n")
+    raw = traced(tmp_path, code)
+    assert _has(raw["g"], tree)
+    assert any("-I" in u for u in raw["u"])
+    assert not any("cmd" in u for u in raw["u"])  # platform's `cmd /c ver`, which importing mujoco runs, reads no file
+    raw = traced(tmp_path, "import subprocess\nsubprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
+    assert raw["u"] == {"child process: cmd"}
+
+
+def test_the_record_keeps_the_repos_paths_and_the_external_ones_and_drops_the_temporary_directory_and_python(tmp_path, tree, monkeypatch):
+    ext = tmp_path / "ext"  # tmp_path is under the temporary directory, which the record drops: stand in an outside directory for it
+    ext.mkdir()
+    (ext / "raw.csv").write_text("r")
+    monkeypatch.setattr(deps.tempfile, "gettempdir", lambda: str(tmp_path / "nowhere"))
+    (tree / "own.py").write_text("x")
+    raw = {"r": {str(tree / "data.txt"), str(ext / "raw.csv"), os.path.join(sys.prefix, "Lib", "os.py"), str(tree / "gone.txt")},
+           "w": {str(tree / "out.txt")}, "l": {str(tree / "listed")}, "p": {str(tree / "absent"): False, str(ext / "probe"): False},
+           "g": set(), "u": set(), "processes": 1}
+    h = deps.Hasher(tree)
+    rec = deps.record(tree, raw, "own.py", h, "b", {"PATH": "x"}, {"own.py::t": "passed"}, 1.5, 2.0)
+    assert rec["reads"] == {"data.txt": hashlib.sha256(b"d").hexdigest(), "gone.txt": "missing"}
+    assert list(rec["external"]) == [str(ext / "raw.csv")] and rec["external"][str(ext / "raw.csv")][0] == 1
+    assert rec["listings"] == {"listed": deps.listing(tree / "listed")}
+    assert rec["probes"] == {"absent": False} and rec["external_probes"] == {str(ext / "probe"): False}
+    assert rec["writes"] == ["out.txt"] and rec["untraceable"] == [] and rec["git"] is None
+    assert rec["self"] == hashlib.sha256(b"x").hexdigest()
+    none = deps.record(tree, {**raw, "processes": 0}, "own.py", h, "b", {}, {}, 0, 0)
+    assert none["untraceable"] == ["no trace was written (the tracer did not run in this file's process)"]
+
+
+def test_the_hash_cache_reads_a_file_again_only_when_its_size_or_mtime_changes(tmp_path):
+    (tmp_path / ".fy-cache").mkdir()
+    f = tmp_path / "big.npz"
+    f.write_bytes(b"a" * 10)
+    h = deps.Hasher(tmp_path)
+    first = h.rel("big.npz")
+    h.save()
+    h2 = deps.Hasher(tmp_path)
+    h2.memo[str(f)][2] = "remembered"  # what the cache holds is what it answers while the stamp matches
+    assert h2.rel("big.npz") == "remembered"
+    f.write_bytes(b"b" * 11)
+    assert h2.rel("big.npz") == hashlib.sha256(b"b" * 11).hexdigest() != first
+    assert h2.rel("nope") == "missing"
+
+
+def test_an_existence_probe_that_flips_selects_the_file_and_one_that_holds_does_not(tmp_path, tree):
+    (tree / "own.py").write_text("x")
+    h = deps.Hasher(tree)
+    base, env = deps.base_key(tree, h), deps.env_key()
+    raw = {"r": set(), "w": set(), "l": set(), "p": {str(tree / "later.txt"): False, str(tree / "data.txt"): True}, "g": set(), "u": set(),
+           "processes": 1}
+    rec = deps.record(tree, raw, "own.py", h, base, env, {"own.py::t": "passed"}, 0, 0)
+    assert deps.reason("own.py", rec, deps.Tree(tree)) is None
+    (tree / "later.txt").write_text("now")
+    assert deps.reason("own.py", rec, deps.Tree(tree)) == "later.txt appeared"
+    (tree / "later.txt").unlink()
+    (tree / "data.txt").unlink()
+    assert deps.reason("own.py", rec, deps.Tree(tree)) == "data.txt disappeared"
+
+
+ENV_READ = re.compile(r"""(?:environ\.get|getenv|environ\[|env\.get|env\[|setting)\(?\s*["']([A-Z][A-Z0-9_]+)["']""")
+
+
+def test_the_environment_inventory_names_every_variable_the_code_reads():
+    """T4: every environment variable read in tools/, analysis/, sim/scripts/, tests/ and checks/ is keyed (deps.ENV_VARS), except the
+    tracer's own and the ones a test sets for a child it starts. A new read that is not in the inventory fails here."""
+    own = {"FY_TRACE", "FY_RESULT", "FY_NO_TRACE", "PYTEST_XDIST_AUTO_NUM_WORKERS", "PYTHONPATH", "FREYJA_PYTHON", "FY_UI_EXE",
+           "FY_UI_PROFILE", "FY_UI_KILL", "FREYJA_X", "SYSTEMROOT", "FOO"}
+    found = set()
+    for d in ("tools", "analysis", "sim/scripts", "tests", "checks"):
+        for p in (REPO / d).rglob("*.py"):
+            if "__pycache__" not in p.parts:
+                found |= set(ENV_READ.findall(p.read_text(encoding="utf-8", errors="replace")))
+    for var in ("VISUAL", "EDITOR"):  # read in a loop in tools/roadmap/editor.py
+        found.add(var)
+    assert {"CAMARGO_RAW_DIR", "COMSPEC", "FUSION_MCP_PORT", "FREYJA_SHEET_KEY", "FREYJA_CREDENTIALS", "FREYJA_EDITOR", "PATH"} <= found
+    assert found - own <= set(deps.ENV_VARS), sorted(found - own - set(deps.ENV_VARS))
+    assert tuple(sorted(deps.ENV_VARS)) == deps.ENV_VARS
+
+
+def test_the_environment_key_hashes_each_variable_and_stores_no_value():
+    k = deps.env_key({"PATH": "secret-ish", "COMSPEC": "c"})
+    assert set(k) == set(deps.ENV_VARS) and "secret-ish" not in json.dumps(k)
+    assert k["PATH"] != deps.env_key({"PATH": "other"})["PATH"] and k["VISUAL"] == deps.env_key({})["VISUAL"]

@@ -1,0 +1,348 @@
+"""
+The tracer (test economy brief 1, T4): what one process reads, lists, probes and starts, written as it happens to a record directory.
+
+`fy test` runs each test file in its own pytest process (tools/testkit/runner.py) and starts it with `tools/testkit/shim` first on PYTHONPATH and
+FY_TRACE naming the record directories, innermost first, separated by os.pathsep. The shim's sitecustomize loads this file, under the name
+`_fy_trace` and without changing sys.path, and calls `start_from_env()` before pytest imports anything. Every Python process the test starts
+inherits both variables, so it traces itself into the same directories; `deps.collect` merges what they wrote.
+
+One process per file is what makes the attribution sound. Inside one long-lived worker, a value cached by an earlier file (a module imported,
+tests/foot_help.py's fixture model, sim/scripts/ankle_gain.py's arrays) is used by a later file without that file reading anything, so a
+per-file window inside a shared process cannot see what the later file depends on.
+
+What it writes, one JSON list per line, each item once per process (stdlib and venv paths are left out here; the consumer drops the rest of
+what is not the repo's or external):
+
+    ["r", path]            a file opened for reading (the `open` audit event, which covers imports; a __pycache__ .pyc stands for its .py)
+    ["w", path]            a file opened for writing (reported, not keyed)
+    ["l", path]            a directory listed (os.listdir, os.scandir; glob and os.walk list through these). The import system's own
+                           listings are left out: the import probes below record what it looked for, name by name.
+    ["p", path, exists]    an existence probe: os.stat or os.lstat (pathlib's exists, is_file and is_dir and os.path's go through them),
+                           and every place the import system would look for a module it was asked for (the name as a directory and with
+                           each source, bytecode and extension suffix, in each directory it searches), so that a new file that would
+                           shadow an import selects the test
+    ["g", cwd]             a git child process
+    ["u", reason]          something the tracer cannot follow: another child process, a Python child that ignores PYTHONPATH or skips
+                           site (-I, -E, -S), a network connection off this machine, or a tracer that failed to start
+
+Nothing here imports anything outside the standard library.
+"""
+from __future__ import annotations
+
+import importlib.machinery as _machinery
+import json
+import os
+import sys
+import threading
+
+ENV = "FY_TRACE"
+SHIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shim")
+EVENTS = frozenset({"open", "os.listdir", "os.scandir", "subprocess.Popen", "_winapi.CreateProcess", "os.system", "os.startfile",
+                    "os.spawn", "os.exec", "os.posix_spawn", "socket.connect", "socket.getaddrinfo"})
+PYTHONS = frozenset({"python", "pythonw", "python3", "py", "pyw"} | {f"python3.{n}" for n in range(6, 20)})
+SUFFIXES = ("",) + tuple(_machinery.SOURCE_SUFFIXES) + tuple(_machinery.BYTECODE_SUFFIXES) + tuple(_machinery.EXTENSION_SUFFIXES)
+LOCAL = frozenset({"127.0.0.1", "::1", "localhost", "", None, "0.0.0.0"})
+
+_rec = None
+
+
+def _norm(p: str) -> str:
+    return os.path.normcase(p)
+
+
+class Recorder:
+    def __init__(self, dirs):
+        self.dirs = [d for d in dirs if d]
+        self.out = None
+        self.seen = set()
+        self.lock = threading.RLock()
+        self.busy = False
+        self.popen = set()
+        skip ={sys.prefix, sys.base_prefix, sys.exec_prefix}
+        self.skip = tuple(sorted({_norm(os.path.abspath(p)).rstrip("\\/") + os.sep for p in skip if p}))
+        self.real_stat, self.real_lstat = os.stat, os.lstat
+
+    # ---- output ----
+
+    def _open(self):
+        self.out = []
+        name = f"{os.getpid()}-{id(self):x}.jsonl"
+        for d in self.dirs:
+            try:
+                os.makedirs(d, exist_ok=True)
+                self.out.append(open(os.path.join(d, name), "a", encoding="utf-8", buffering=1))
+            except OSError:
+                pass
+
+    def emit(self, item):
+        key = tuple(item[:2])
+        if key in self.seen:
+            return
+        self.seen.add(key)
+        if self.out is None:
+            self._open()
+        line = json.dumps(item) + "\n"
+        for f in self.out:
+            try:
+                f.write(line)
+            except (OSError, ValueError):
+                pass
+
+    def close(self):
+        for f in self.out or ():
+            try:
+                f.close()
+            except OSError:
+                pass
+
+    # ---- paths ----
+
+    def path(self, p):
+        """The absolute path of an event's path argument, or None for a descriptor, a stdlib or venv path, or something not a path."""
+        if isinstance(p, int) or p is None:
+            return None
+        try:
+            p = os.fsdecode(os.fspath(p))
+        except TypeError:
+            return None
+        a = os.path.abspath(p)
+        n = _norm(a) + os.sep
+        if any(n.startswith(s) for s in self.skip):
+            return None
+        return a
+
+    # ---- the audit hook ----
+
+    def hook(self, event, args):
+        if event not in EVENTS:
+            return
+        with self.lock:
+            if self.busy:
+                return
+            self.busy = True
+            try:
+                self._event(event, args)
+            except Exception:  # a tracer must never change what the traced code sees
+                pass
+            finally:
+                self.busy = False
+
+    def _event(self, event, args):
+        if event == "open":
+            path, mode, flags = (tuple(args) + (None, None))[:3]
+            a = self.path(path)
+            if a is None:
+                return
+            if mode is not None:
+                reading = str(mode).startswith("r") or ("r" in str(mode) and "+" in str(mode))
+            else:
+                acc = (flags or 0) & 3
+                reading = acc != 1 and not (flags or 0) & (getattr(os, "O_TRUNC", 0) | getattr(os, "O_EXCL", 0))
+            if reading:
+                head, tail = os.path.split(a)
+                if tail.endswith(".pyc") and os.path.basename(head) == "__pycache__":
+                    a = os.path.join(os.path.dirname(head), tail.split(".")[0] + ".py")
+                self.emit(["r", a])
+            else:
+                self.emit(["w", a])
+        elif event in ("os.listdir", "os.scandir"):
+            frame = sys._getframe(2)  # 0 this method, 1 hook, 2 the caller of listdir
+            if frame is not None and frame.f_code.co_filename.startswith("<frozen importlib"):
+                return
+            p = args[0] if args else None
+            a = self.path(os.getcwd() if p is None or p in ("", b"") else p)
+            if a is not None:
+                self.emit(["l", a])
+        elif event == "subprocess.Popen":
+            executable, cmd, cwd, env = (tuple(args) + (None,) * 4)[:4]
+            if isinstance(env, dict):
+                inject(env)
+            if isinstance(cmd, (list, tuple)):
+                argv = [os.fsdecode(a) for a in cmd]
+            else:
+                argv = split_windows(os.fsdecode(cmd)) if os.name == "nt" else [os.fsdecode(cmd)]
+            self.child(executable or (argv[0] if argv else ""), argv, cwd)
+            if os.name == "nt":
+                self.popen.add(threading.get_ident())  # on Windows the CreateProcess event that follows is this child's
+        elif event == "_winapi.CreateProcess":
+            # CPython 3.11 passes a garbled command line to this event, so a child started through subprocess is classified at its
+            # subprocess.Popen event above. A direct call (multiprocessing on Windows) names its program as the application name.
+            if threading.get_ident() in self.popen:
+                self.popen.discard(threading.get_ident())
+                return
+            app, _cmd, cwd = (tuple(args) + (None,) * 3)[:3]
+            if app:
+                self.child(app, [app], cwd)
+            else:
+                self.emit(["u", "child process started without a program name"])
+        elif event in ("os.spawn", "os.exec", "os.posix_spawn"):
+            path = args[1] if event == "os.spawn" else args[0]
+            argv = list(args[2] if event == "os.spawn" else args[1])
+            self.child(os.fsdecode(path), [os.fsdecode(a) for a in argv], None)
+        elif event in ("os.system", "os.startfile"):
+            self.emit(["u", f"{event}: {str(args[0])[:80]}"])
+        elif event == "socket.connect":
+            addr = args[1] if len(args) > 1 else None
+            host = addr[0] if isinstance(addr, tuple) and addr else addr
+            if isinstance(host, str) and host not in LOCAL:
+                self.emit(["u", f"network: {host}"])
+        elif event == "socket.getaddrinfo":
+            host = args[0] if args else None
+            if isinstance(host, bytes):
+                host = host.decode("ascii", "replace")
+            if host not in LOCAL:
+                self.emit(["u", f"network: {host}"])
+
+    def child(self, exe, argv, cwd):
+        base = os.path.basename(str(exe or "")).lower()
+        stem = base[:-4] if base.endswith(".exe") else base
+        cwd = os.path.abspath(os.fsdecode(cwd)) if cwd else os.getcwd()
+        if stem in PYTHONS or _norm(str(exe)) in {_norm(sys.executable), _norm(getattr(sys, "_base_executable", "") or sys.executable)}:
+            for t in argv[1:]:
+                if t in ("-c", "-m") or not t.startswith("-") or t.startswith("--"):
+                    break
+                if any(c in t[1:] for c in "IES"):
+                    self.emit(["u", f"python child with {t}: it ignores PYTHONPATH or skips site, so it cannot trace itself"])
+                    break
+            return
+        if stem == "git":
+            for i, t in enumerate(argv[1:-1], 1):
+                if t == "-C":
+                    cwd = os.path.join(cwd, argv[i + 1])
+            self.emit(["g", os.path.abspath(cwd)])
+            return
+        if stem == "cmd" and [t.lower() for t in argv[1:]] == ["/c", "ver"]:
+            return  # platform's Windows version query (importing mujoco runs it): it reads no file
+        self.emit(["u", f"child process: {stem or '?'}"])
+
+    # ---- existence probes ----
+
+    def probe(self, path, dir_fd, exists):
+        if dir_fd is not None:
+            return
+        with self.lock:
+            if self.busy:
+                return
+            self.busy = True
+            try:
+                a = self.path(path)
+                if a is not None:
+                    self.emit(["p", a, exists])
+            except Exception:
+                pass
+            finally:
+                self.busy = False
+
+    def exists(self, p) -> bool:
+        try:
+            self.real_stat(p)
+            return True
+        except OSError:
+            return False
+
+
+def split_windows(cmdline: str) -> list:
+    """A Windows command line split well enough to read the program and its leading flags."""
+    out, cur, quoted, any_ = [], [], False, False
+    for ch in cmdline:
+        if ch == '"':
+            quoted, any_ = not quoted, True
+        elif ch in " \t" and not quoted:
+            if cur or any_:
+                out.append("".join(cur))
+            cur, any_ = [], False
+        else:
+            cur.append(ch)
+    if cur or any_:
+        out.append("".join(cur))
+    return out
+
+
+def inject(env: dict):
+    """Give an explicit child environment the tracer's two variables, as an inherited one would have them."""
+    if os.environ.get(ENV) and not env.get(ENV):
+        env[ENV] = os.environ[ENV]
+    path = env.get("PYTHONPATH", "")
+    if SHIM not in path.split(os.pathsep):
+        env["PYTHONPATH"] = SHIM + (os.pathsep + path if path else "")
+
+
+class ImportProbe:
+    """First on sys.meta_path: records where the import system will look for each module it is asked for, and finds nothing itself."""
+
+    @staticmethod
+    def find_spec(fullname, path=None, target=None):
+        r = _rec
+        if r is None or r.busy:
+            return None
+        name = fullname.rpartition(".")[2]
+        suffixes = SUFFIXES
+        with r.lock:
+            r.busy = True
+            try:
+                for d in list(sys.path if path is None else path):
+                    if not isinstance(d, str):
+                        continue
+                    a = r.path(d or os.getcwd())
+                    if a is None:
+                        continue
+                    for s in suffixes:
+                        p = os.path.join(a, name + s)
+                        r.emit(["p", p, r.exists(p)])
+            except Exception:
+                pass
+            finally:
+                r.busy = False
+        return None
+
+    @staticmethod
+    def invalidate_caches():
+        pass
+
+
+def _wrap(real, rec):
+    def stat(path, *, dir_fd=None, **kw):  # os.stat takes follow_symlinks, os.lstat does not
+        try:
+            out = real(path, dir_fd=dir_fd, **kw)
+        except OSError:
+            rec.probe(path, dir_fd, False)
+            raise
+        rec.probe(path, dir_fd, True)
+        return out
+    stat.__name__, stat.__doc__, stat.__wrapped__ = real.__name__, real.__doc__, real
+    return stat
+
+
+def start(dirs):
+    """Install the tracer in this process: the audit hook, the stat wrappers and the import probe. Once per process."""
+    global _rec
+    if _rec is not None:
+        return _rec
+    rec = Recorder(dirs)
+    _rec = rec
+    sys.addaudithook(rec.hook)
+    os.stat = _wrap(rec.real_stat, rec)
+    os.lstat = _wrap(rec.real_lstat, rec)
+    sys.meta_path.insert(0, ImportProbe)
+    inject(os.environ)
+    import atexit
+    atexit.register(rec.close)
+    return rec
+
+
+def start_from_env():
+    value = os.environ.get(ENV)
+    if value:
+        return start(value.split(os.pathsep))
+    return None
+
+
+def fail(reason: str):
+    """Called by the shim when the tracer could not start: every record directory gets the reason, so the file is untraceable."""
+    for d in (os.environ.get(ENV) or "").split(os.pathsep):
+        if d:
+            try:
+                with open(os.path.join(d, f"{os.getpid()}-failed.jsonl"), "a", encoding="utf-8") as f:
+                    f.write(json.dumps(["u", f"tracer failed to start: {reason}"]) + "\n")
+            except OSError:
+                pass
