@@ -46,26 +46,28 @@ def copy_root(tmp_path) -> Path:
 def test_g1_every_demand_figure_equals_its_address():
     out = committed()
     demand = json.loads((ROOT / sp.DEMAND).read_text(encoding="utf-8"))
-    for a in sp.AXES:
-        d = out["demand"][str(a)]
-        for k in ("static", "swing_peak_loaded", "peak_speed"):
-            ok, v = addr.pointer_get(demand, d["addresses"][k].split("#", 1)[1])
-            assert ok
-            got = {"static": d["static_Nm"], "swing_peak_loaded": d["swing_peak_loaded_Nm"], "peak_speed": None}[k]
-            if k == "peak_speed":
-                assert d["peak_speed_rad_s"] == {"loaded": v["360"], "unloaded": v["720"]}
-            else:
-                assert got == v
-        # the kept samples (every 4th of 401, demand.json's own decimation) peak at or just below the trials' own peaks (memo 72: a refinement to 1601
-        # samples moved the governing peaks by at most 6.9e-4 N m)
-        for row, (w, pl) in (("loaded", (360.0, "design")), ("unloaded", (720.0, "none"))):
-            peaks = [t["peaks"][str(a)]["tau_Nm"] for t in demand["D3"]["trials"] if t["omega_pk_deg_s"] == w and t["payload"] == pl]
-            got = d[f"swing_peak_{row}_from_samples_Nm"]
-            assert got <= max(peaks) + 1e-4 and got >= max(peaks) * (1 - 1e-3), (a, row, got, max(peaks))
-    # the brief's table, to its printed digits
+    blocks = [out["demand"]] + [s["demand"] for s in out["information_rows"]["screens"].values()]
+    for block in blocks:
+        for a in sp.AXES:
+            d = block[str(a)]
+            ok, v = addr.pointer_get(demand, d["addresses"]["static"].split("#", 1)[1])
+            assert ok and d["static_Nm"] == v
+            for row, (w, pl) in d["rows"].items():
+                ok, v = addr.pointer_get(demand, d["addresses"][f"peak_speed_{row}"].split("#", 1)[1])
+                assert ok and d["peak_speed_rad_s"][row] == v
+                peaks = [abs(t["peaks"][str(a)]["tau_Nm"]) for t in demand["D3"]["trials"] if t["omega_pk_deg_s"] == w and t["payload"] == pl]
+                assert d[f"swing_peak_{row}_Nm"] == max(peaks)
+                # the kept samples (every 4th of 401, demand.json's own decimation) peak at or just below the trials' own peaks (memo 72: a refinement to
+                # 1601 samples moved the governing peaks by at most 6.9e-4 N m)
+                got = d[f"swing_peak_{row}_from_samples_Nm"]
+                assert got <= max(peaks) + 1e-4 and got >= max(peaks) * (1 - 1e-3), (a, row, got, max(peaks))
+            if d["rows"]["loaded"][0] == 360.0:                     # demand.json's own summary of the 360 deg/s, 1 kg row
+                assert d["swing_peak_loaded_Nm"] == demand["D4"][str(a)]["swing_peak_1kg_Nm"]["360"]
+    # the packaging brief's table (360 / 720), to its printed digits, from the information pair that keeps those rows
+    old = out["information_rows"]["screens"]["360/720"]["demand"]
     want = {1: (8.7, 20.5, 27.4), 2: (12.1, 31.3, 42.2), 3: (4.7, 9.8, 9.0)}
     for a, (st, l, u) in want.items():
-        d = out["demand"][str(a)]
+        d = old[str(a)]
         assert (round(d["static_Nm"], 1), round(d["swing_peak_loaded_Nm"], 1), round(d["swing_peak_unloaded_from_samples_Nm"], 1)) == (st, l, u)
 
 

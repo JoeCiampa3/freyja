@@ -407,3 +407,61 @@ def test_ga6_the_new_addresses_are_read_an_unread_edit_leaves_the_hash_and_a_rea
     doc["samples"]["torque"][0][2][3] += 1.0
     dem.write_text(json.dumps(doc), encoding="utf-8")
     assert yc.inputs_hash(root) != h0
+
+
+# ==== Group B: pitch and roll packaging at the sourced basis (T4 to T6, G-B1 to G-B3) ======================================================================
+
+sp = _load("shoulder_packaging")
+
+
+def committed_packaging():
+    return json.loads((ROOT / sp.OUT).read_text(encoding="utf-8"))
+
+
+# memo 84's scratch table (its "Pitch and roll at the sourced row"): (table key, entry ids) -> (worst u at 180 / 540, worst u at 180 / 331.8), printed to 4
+# decimals. Its rule is adr-0009 D6's T_rep = T_cont everywhere (before adr-0046), so the frameless rows are compared on a build with that rule.
+BOW_P, BOW_R = "1|bowden|r_cap=29.33|mu=0.10|bend=151.62", "2|bowden|r_cap=29.33|mu=0.10|bend=61.62"
+MEMO84 = [
+    ("1|direct", ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60", "cubemars-aka10-9-kv60"), 1.1798, 0.7135),
+    ("1|stage", ("cubemars-ri115-ph-kv40-connector", "cubemars-ri115-ph-kv40-welded"), 1.0161, 0.6145),
+    ("1|stage", ("cubemars-ak10-9-v2-kv60",), 0.8920, 0.5442),
+    (BOW_P, ("cubemars-ake90-8-kv35",), 0.7199, 0.4388),
+    (BOW_P, ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60"), 1.0586, 0.6200),
+    (BOW_R, ("cubemars-ake90-8-kv35",), 0.5184, 0.3138),
+    (BOW_R, ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60"), 0.9081, 0.5419),
+]
+
+
+def _pk_row(tables, key, e_id):
+    return next(r for r in tables[key] if r["id"] == e_id)
+
+
+def test_gb1_the_basis_rows_are_180_with_1_kg_and_331p8_unloaded_with_the_old_rows_as_information():
+    out = committed_packaging()
+    assert out["speed_rows"] == {"loaded": [180.0, "design"], "unloaded": [331.8, "none"]}
+    assert sorted(tuple(p) for p in out["information_rows"]["pairs"]) == [(360.0, 540.0), (360.0, 720.0)]
+    doc = yaml.safe_load((ROOT / sp.INPUTS).read_text(encoding="utf-8"))["speed_rows"]
+    for k in ("loaded", "unloaded"):
+        assert any("adr-0025 Amendments" in str(s) for s in doc[k]["source"]), k
+
+
+def test_gb1_the_committed_screen_at_180_331p8_reproduces_memo_84s_scratch_table():
+    """The committed file's 180 / 331.8 column, entry by entry, at memo 84's printed precision."""
+    tables = committed_packaging()["screen"]
+    for key, ids, _, want in MEMO84:
+        for e_id in ids:
+            got = _pk_row(tables, key, e_id)["worst_u"]
+            assert round(got, 4) == want, (key, e_id, got, want)
+
+
+def test_gb1_the_180_540_column_is_memo_84s_too():
+    ctx = sp.Context(ROOT)
+    geo = sp.bowden_fixed(ROOT, ctx.dem)                    # the exact capstan radius and bends: the table keys print them to 2 decimals
+    rows = {"loaded": (180.0, "design"), "unloaded": (540.0, "none")}
+    for key, ids, want, _ in MEMO84:
+        parts = key.split("|")
+        a, opt = int(parts[0]), parts[1]
+        kw = {} if opt != "bowden" else {"r_cap": geo["r_cap_max_mm"], "mu": float(parts[3].split("=")[1]), "bend": geo["bend_fixed_deg"][a]}
+        table = sp.screen_table(ctx, a, opt, rows=rows, **kw)
+        for e_id in ids:
+            assert round(_pk_row({key: table}, key, e_id)["worst_u"], 4) == want, (key, e_id)

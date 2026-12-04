@@ -11,7 +11,8 @@ The screen (adr-0009 D4, task class, used as a screen). Per candidate, per rated
   life            unrated: no entry gives a life rating, so the row does not close (adr-0009 D6).
 The boundary is the line through (0, no_load_speed) and (rated_torque, rated_speed), clipped at the row's torque limit [design, the brief: built from
 cited points]; in the braking quadrants (tau omega < 0) it is the limit up to no_load_speed (adr-0009 D4). A row passes at u <= 1.
-Cases: the loaded row (360 deg/s, 1 kg) and the unloaded row (720 deg/s, no payload), every trial of each, from data/shoulder/demand.json's samples.
+Cases: the inputs file's loaded row (180 deg/s, 1 kg) and unloaded row (331.8 deg/s, no payload) since the shoulder rerun brief's T4 (360 / 720 before),
+every trial of each, from data/shoulder/demand.json's samples; its information pairs (360 / 540, 360 / 720) are screened the same way and decide nothing.
 
 Transmissions. Power flows from the actuator in a motoring sample and from the joint in a braking one (adr-0009 D2(c)); the static hold is taken as
 motoring, so conduit friction is paid on it (the brief). For a ratio N (actuator speed / joint speed), efficiency eta and conduit loss L = e^(mu sum theta):
@@ -68,14 +69,14 @@ AXES = (1, 2, 3)
 AXIS_NAME = {1: "pitch", 2: "roll", 3: "yaw"}
 STATIONS = [float(s) for s in range(0, 300, 10)]     # the arm ledger's 10 mm stations below its field top (the dip check and Y1 read them)
 
-INPUT_KEYS = ["bus/nominal", "bus/minimum", "speed_rows/loaded", "speed_rows/unloaded", "speed_rows/static_payload", "speed_rows/sensitivity_loaded",
+INPUT_KEYS = ["bus/nominal", "bus/minimum", "speed_rows/loaded", "speed_rows/unloaded", "speed_rows/information", "speed_rows/static_payload", "speed_rows/sensitivity_loaded",
               "speed_rows/sensitivity_unloaded", "factors/envelope", "factors/recurring_peak", "factors/tail", "factors/thermal", "stage/ratio", "stage/efficiency",
               "ratio_scan_step", "capstan/r_min", "capstan/efficiency", "bowden/mu", "cable/safety_factor", "cable/diameter", "cable/breaking_load", "cable/bend_ratio",
               "conduit/outer_diameter", "conduit/inner_diameter", "harness", "tube_wall", "bundle/enclosing_ratio", "keep_out/cap", "keep_out/axial_travel",
               "keep_out/c", "keep_out/inset", "keep_out/reference_dtheta", "search/directions", "search/verified_per_direction", "search/arm_step",
               "yaw/section", "yaw/dip"]
 DEMAND_ADDRS = ["/D3/trials", "/samples/torque", "/samples/kinematics", "/D1/least_angle_to_singular_line_deg"] + \
-               [f"/D4/{a}/{k}" for a in AXES for k in ("static_Nm/design", "swing_peak_1kg_Nm/360", "D1_peak_speed_rad_s")]
+               [f"/D4/{a}/{k}" for a in AXES for k in ("static_Nm/design", "D1_peak_speed_rad_s")]
 ROOM_ADDRS = ["/gates/G-B1/sjc_mm", "/ball/R_B_mm", "/m4/rows", "/axes/basis/m1/s_mm", "/axes/basis/m1/r_mm", "/axes/basis/u1/used",
               "/cache/thorax/sha256", "/cache/upper_arm_R/sha256"]
 SECTION_COLS = ("cheb_r_t5_mm", "cheb_cx_mm", "cheb_cy_mm")
@@ -171,9 +172,19 @@ class Demand:
         self.torque = get(root, f"{DEMAND}#/samples/torque")
         self.kin = get(root, f"{DEMAND}#/samples/kinematics")
         self.static = {a: float(get(root, f"{DEMAND}#/D4/{a}/static_Nm/design")) for a in AXES}
-        self.swing360 = {a: float(get(root, f"{DEMAND}#/D4/{a}/swing_peak_1kg_Nm/360")) for a in AXES}
         self.peak_speed = {a: {k: float(v) for k, v in get(root, f"{DEMAND}#/D4/{a}/D1_peak_speed_rad_s").items()} for a in AXES}
         self.least_angle = float(get(root, f"{DEMAND}#/D1/least_angle_to_singular_line_deg"))
+
+    def swing_peak(self, axis, omega, payload) -> float:
+        """The row's swing peak on one axis: the largest |tau| of its trials' own peaks (demand.json's D4 summary is this, at the rows it summarises)."""
+        return max(abs(float(t["peaks"][str(axis)]["tau_Nm"])) for t in self.trials
+                   if float(t["omega_pk_deg_s"]) == float(omega) and t["payload"] == payload)
+
+    def speed(self, axis, omega) -> float:
+        key = f"{float(omega):g}"
+        if key not in self.peak_speed[axis]:
+            raise StopAndAsk(f"{DEMAND} holds no peak speed for axis {axis} at {key} deg/s")
+        return self.peak_speed[axis][key]
 
     def case(self, omega, payload):
         idx = [i for i, t in enumerate(self.trials) if float(t["omega_pk_deg_s"]) == float(omega) and t["payload"] == payload]
@@ -578,6 +589,7 @@ class Context:
         lw, lp = inp(root, "speed_rows/loaded")
         uw, up = inp(root, "speed_rows/unloaded")
         self.rows = {"loaded": (float(lw), lp), "unloaded": (float(uw), up)}
+        self.info_rows = [{"loaded": (float(a), lp), "unloaded": (float(b), up)} for a, b in inp(root, "speed_rows/information")]
         self.stage_ratio = [float(v) for v in inp(root, "stage/ratio")]
         self.stage_eta = float(inp(root, "stage/efficiency"))
         self.step = float(inp(root, "ratio_scan_step"))
@@ -737,46 +749,83 @@ def bundle_radius(root, diameters) -> float:
     return ratios[n - 1] * max(diameters) / 2.0
 
 
-def build_screen(root: Path = ROOT) -> dict:
-    """The screen alone (no cache): every axis, every transmission kind, every catalog entry. The Bowden rows at the fixed part of their bend and at
-    both capstan radii."""
-    ctx = Context(root)
-    dem = ctx.dem
+def bowden_fixed(root, dem) -> dict:
+    """The Bowden chains' fixed geometry: the largest capstan radius (memo 70's disc in ball B) and the fixed part of each axis's bend (the corridor to
+    axis 1, plus 90 deg into axis 1's capstan plane for pitch, plus the bend into axis 3's plane for yaw)."""
     R_B = float(get(root, f"{ROOM}#/ball/R_B_mm"))
-    r_cap_max = sr.ball_disc_radius(R_B, 0.0)
     sjc = np.asarray(get(root, f"{ROOM}#/gates/G-B1/sjc_mm"), float)
     u1 = np.asarray(get(root, f"{ROOM}#/axes/basis/u1/used"), float)
     c = float(inp(root, "keep_out/c"))
     m4 = get(root, f"{ROOM}#/m4/rows")
     node = np.asarray(next(r for r in m4 if float(r["c_mm"]) == c)["node_mm"], float)
     bend_corridor = angle(sjc - node, u1)
-    fixed = {2: bend_corridor, 1: bend_corridor + 90.0, 3: bend_corridor + (90.0 - dem.least_angle)}
-    demand = {}
-    for a in AXES:
-        h = ctx.hulls(a)
-        demand[str(a)] = {"axis": AXIS_NAME[a], "static_Nm": dem.static[a], "swing_peak_loaded_Nm": dem.swing360[a],
-                          "swing_peak_loaded_from_samples_Nm": _r(h["loaded"].t_max), "swing_peak_unloaded_from_samples_Nm": _r(h["unloaded"].t_max),
-                          "peak_speed_rad_s": {"loaded": dem.peak_speed[a]["360"], "unloaded": dem.peak_speed[a]["720"]},
-                          "sample_speed_max_rad_s": {"loaded": _r(h["loaded"].w_max), "unloaded": _r(h["unloaded"].w_max)},
-                          "trials": {"loaded": len(ctx.case(*ctx.rows["loaded"])["trials"]), "unloaded": len(ctx.case(*ctx.rows["unloaded"])["trials"])},
-                          "addresses": {"static": f"{DEMAND}#/D4/{a}/static_Nm/design", "swing_peak_loaded": f"{DEMAND}#/D4/{a}/swing_peak_1kg_Nm/360",
-                                        "peak_speed": f"{DEMAND}#/D4/{a}/D1_peak_speed_rad_s"}}
-    options = {1: ["direct", "stage", "bowden"], 2: ["bowden"], 3: ["direct", "stage", "bowden"]}
+    return {"R_B": R_B, "r_cap_max_mm": sr.ball_disc_radius(R_B, 0.0), "sjc": sjc, "u1": u1, "node": node, "bend_corridor_to_axis1_deg": bend_corridor,
+            "bend_fixed_deg": {2: bend_corridor, 1: bend_corridor + 90.0, 3: bend_corridor + (90.0 - dem.least_angle)}}
+
+
+OPTIONS = {1: ["direct", "stage", "bowden"], 2: ["bowden"], 3: ["direct", "stage", "bowden"]}
+
+
+def screen_tables(ctx, r_cap_max, fixed, rows=None) -> dict:
+    """Every axis, every transmission kind, every catalog entry, at one pair of speed rows (the basis when `rows` is None). The Bowden rows at the fixed
+    part of their bend and at both capstan radii, each mu."""
     tables = {}
     for a in AXES:
-        for opt in options[a]:
+        for opt in OPTIONS[a]:
             if opt != "bowden":
-                tables[f"{a}|{opt}"] = screen_table(ctx, a, opt)
+                tables[f"{a}|{opt}"] = screen_table(ctx, a, opt, rows=rows)
                 continue
             for rc in (ctx.cap_rmin, r_cap_max):
                 for mu in [0.0] + ctx.mu:
-                    tables[f"{a}|bowden|r_cap={rc:.2f}|mu={mu:.2f}|bend={fixed[a]:.2f}"] = screen_table(ctx, a, opt, rc, mu, fixed[a])
+                    tables[f"{a}|bowden|r_cap={rc:.2f}|mu={mu:.2f}|bend={fixed[a]:.2f}"] = screen_table(ctx, a, opt, rc, mu, fixed[a], rows=rows)
+    return tables
+
+
+def demand_block(ctx, a, rows) -> dict:
+    """One axis's demand at a pair of speed rows: the static hold, each row's swing peak (from its trials' own peaks) and the largest |tau| of the kept
+    samples, the row's peak speed by address and the kept samples' largest speed, the trial counts."""
+    dem, h = ctx.dem, ctx.hulls(a, rows)
+    out = {"axis": AXIS_NAME[a], "static_Nm": dem.static[a], "rows": {k: list(v) for k, v in rows.items()},
+           "addresses": {"static": f"{DEMAND}#/D4/{a}/static_Nm/design", "swing_peak": f"{DEMAND}#/D3/trials (the largest |peaks/{a}/tau_Nm| of the row's trials)"}}
+    for k, (w, p) in rows.items():
+        out[f"swing_peak_{k}_Nm"] = dem.swing_peak(a, w, p)
+        out[f"swing_peak_{k}_from_samples_Nm"] = _r(h[k].t_max)
+        out.setdefault("peak_speed_rad_s", {})[k] = dem.speed(a, w)
+        out["addresses"][f"peak_speed_{k}"] = f"{DEMAND}#/D4/{a}/D1_peak_speed_rad_s/{float(w):g}"
+        out.setdefault("sample_speed_max_rad_s", {})[k] = _r(h[k].w_max)
+        out.setdefault("trials", {})[k] = len(ctx.case(w, p)["trials"])
+    return out
+
+
+INFO_KEYS = ("id", "screened", "reason", "voltage_v", "N", "u", "worst_row", "worst_u", "screen_pass", "pass", "adr_0046")
+
+
+def compact(row) -> dict:
+    """An information row's verdict and utilizations, without the geometry and the entry's values the basis table already carries."""
+    return {k: row[k] for k in INFO_KEYS if k in row}
+
+
+def build_screen(root: Path = ROOT) -> dict:
+    """The screen alone (no cache): every axis, every transmission kind, every catalog entry, at the basis rows and, as information, at each information
+    pair. The Bowden rows at the fixed part of their bend and at both capstan radii."""
+    ctx = Context(root)
+    geo = bowden_fixed(root, ctx.dem)
+    r_cap_max, fixed = geo["r_cap_max_mm"], geo["bend_fixed_deg"]
+    demand = {str(a): demand_block(ctx, a, ctx.rows) for a in AXES}
+    tables = screen_tables(ctx, r_cap_max, fixed)
+    info = {"pairs": [[r["loaded"][0], r["unloaded"][0]] for r in ctx.info_rows],
+            "note": "information rows (the shoulder rerun brief, T4): each pair screened on its own as the basis is; they decide nothing", "screens": {}}
+    for rows in ctx.info_rows:
+        name = f"{rows['loaded'][0]:g}/{rows['unloaded'][0]:g}"
+        tabs = screen_tables(ctx, r_cap_max, fixed, rows)
+        info["screens"][name] = {"demand": {str(a): demand_block(ctx, a, rows) for a in AXES},
+                                 "screen": {k: [compact(r) for r in v] for k, v in tabs.items()}}
     cat = [{"id": e["id"], "file": e["file"], "category": e["category"], "name": e["name"], "ratio": e["ratio"], "mass_g": e["mass_g"], "od_mm": e["od_mm"],
             "length_mm": e["length_mm"], "bore_mm": e["bore_mm"], "km_nm_per_sqrt_w": e["km"], "rotor_inertia_gcm2": e["rotor_gcm2"],
             "ratings": [{k: r[k] for k in ("voltage_v", "missing", *RATING_KEYS)} for r in e["ratings"]],
             "suspect_fields": e["suspect_fields"], "suspect_read": e["suspect_read"]} for e in ctx.entries]
-    return {"ctx": ctx, "demand": demand, "tables": tables, "catalog": cat, "r_cap_max_mm": r_cap_max, "bend_fixed_deg": fixed,
-            "bend_corridor_to_axis1_deg": bend_corridor, "sjc": sjc, "u1": u1, "node": node, "R_B": R_B}
+    return {"ctx": ctx, "demand": demand, "tables": tables, "information_rows": info, "catalog": cat, "r_cap_max_mm": r_cap_max, "bend_fixed_deg": fixed,
+            "bend_corridor_to_axis1_deg": geo["bend_corridor_to_axis1_deg"], "sjc": geo["sjc"], "u1": geo["u1"], "node": geo["node"], "R_B": geo["R_B"]}
 
 
 # ---- keep-out and G5 ---------------------------------------------------------------------------------------------------------------------------
@@ -969,7 +1018,7 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
     out = {"schema": "shoulder-packaging/1", "generated_by": "analysis/shoulder_packaging.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {},
            "frame": "thorax model body frame: x anterior, y left, z up, mm, origin at the CJC; the upper arm's own frame for Y1 and Y2 (origin at the SJC, z up)",
            "inputs_file": INPUTS, "shell_t_mm": t, "bus_v": inp(root, "bus/nominal"), "speed_rows": {k: list(v) for k, v in ctx.rows.items()},
-           "factors": ctx.factors, "demand": s["demand"], "catalog": s["catalog"], "screen": s["tables"],
+           "factors": ctx.factors, "demand": s["demand"], "catalog": s["catalog"], "screen": s["tables"], "information_rows": s["information_rows"],
            "capstan": {"r_min_mm": ctx.cap_rmin, "r_max_mm": _r(s["r_cap_max_mm"], 3), "rule": "memo 70's 1 mm disc at the SJC inside ball B (Joe, 2026-11-29)"},
            "bend": {"corridor_to_axis1_deg": _r(s["bend_corridor_to_axis1_deg"], 3), "fixed_part_deg": {AXIS_NAME[a]: _r(v, 3) for a, v in s["bend_fixed_deg"].items()},
                     "yaw_extra_deg": _r(90.0 - ctx.dem.least_angle, 3), "least_angle_to_singular_line_deg": ctx.dem.least_angle},
@@ -1035,7 +1084,7 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
                         for mu in ctx.mu:
                             tab = screen_table_one(ctx, a, e_id, rc, mu, bend)
                             L_ = math.exp(mu * math.radians(bend))
-                            T_c = {"loaded_peak": ctx.dem.swing360[a], "static": ctx.dem.static[a],
+                            T_c = {"loaded_peak": ctx.dem.swing_peak(a, *ctx.rows["loaded"]), "static": ctx.dem.static[a],
                                    "unloaded_peak": ctx.hulls(a)["unloaded"].t_max}
                             T_c = {k: x / (rc / 1000.0) for k, x in T_c.items()}
                             N_ = tab["N"]

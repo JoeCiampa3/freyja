@@ -15,8 +15,9 @@ bus:
   minimum: {value: null, unit: V, source_needed: true, source: ["adr-0009 D4: the minimum bus voltage is 0028's, not yet written; the screen uses each entry's rated voltages and is provisional"]}
 
 speed_rows:
-  loaded: {value: [360, design], unit: "deg/s, payload", source: ["adr-0025 D4(e): 360 deg/s peak arm speed with 1 kg [design, provisional]"]}
-  unloaded: {value: [720, none], unit: "deg/s, payload", source: ["adr-0025 D4(e): 720 deg/s unloaded [design, provisional]"]}
+  loaded: {value: [180, design], unit: "deg/s, payload", source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (1): the loaded row is 180 deg/s with 1 kg [design]", "the shoulder rerun brief, T4 and decision 5: Group B's loaded basis for pitch and roll"]}
+  unloaded: {value: [331.8, none], unit: "deg/s, payload", source: [{record: adr-0025, clause: D4(e)}, "adr-0025 Amendments, 2026-12-02 (second entry) (1): the unloaded basis is 331.8 deg/s [sourced floor: R2, data/shoulder/sources/valevicius2019.yaml#/rows/132 and 133]", "the shoulder rerun brief, T4 and decision 5"]}
+  information: {value: [[360, 540], [360, 720]], unit: "deg/s (loaded with the loaded row's payload, unloaded with the unloaded row's)", source: ["the shoulder rerun brief, T4: 360 / 540 and 360 / 720 kept as information rows (adr-0025 D4(e)'s provisional 360 / 720, the old rows of this file, and 360 with the old basis's 540); each is screened on its own and decides nothing"]}
   static_payload: {value: design, unit: "payload", source: ["adr-0025 D4(e): static, 1 kg"]}
   sensitivity_loaded: {value: [180, 360], unit: deg/s, source: ["the brief, Checkpoint 5: whether lowering the speed rows (adr-0025 D4(e), Joe's downsizing clause) makes a candidate pass; the rows demand.json holds"]}
   sensitivity_unloaded: {value: [180, 360, 540, 720], unit: deg/s, source: ["as sensitivity_loaded"]}
