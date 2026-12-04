@@ -119,3 +119,28 @@ Joe also wants cost to be visible: a candidate at about 470 USD is a real cost o
 
 - Commit adr-0046, the adr-0009 and adr-0025 amendments and this brief together. `CLAUDE.md`'s Current Ariadne brief line points here. Prompt Code with this path, its `sha256sum` prefix and "Group A".
 - Separately, if you can: email maxon for the GP 32 HP's maximum intermittent input speed. The answer enters as a catalog edit you make, or as a later amendment.
+
+## Amendment 1 (2026-12-03, after memo 85; before Group B)
+
+Joe signed off Checkpoint A (memo 85's gate table). His rulings, by chat:
+- **S-H is the path for yaw:** the static hold is carried by a power-off brake, not the motor. Every yaw concept from here is judged under S-H, and the basis screen without it stays in the output as information.
+- **The thermal row is the pooled RMS** (adr-0046 D2, adr-0009 D3(c)), as Group A computed it. The single-trial maximum stays as information and is not a check. Frameless thermal rows stay provisional (adr-0046 D3).
+- **No Bayside quote.** The K032100 concept is the fallback if CubeMars confirms neither 48 V operation nor a faster RI30 winding. Joe asks CubeMars about both.
+- **The information rows stay** in the output.
+
+Group B runs as written, then T7. Commit the other session's UI harness test files from that session before Group B's first suite run. If they are still uncommitted when you start, stop and ask.
+
+### T7. Yaw: the brake, and the RI30's other windings
+
+- **Brakes.** Find one to three power-off (spring-applied) brakes from public datasheets that:
+  - hold at least the yaw hold at the motor shaft for each passing S-H concept: 1.25 × the static hold / N, with no efficiency credit [design, this brief: the backdriving efficiency is unsourced];
+  - fit the unused length and diameter of that concept's box: 28.7 / 27.7 mm in ×38 / ×40 for the RI30 + GP 32 HP 51:1, less for the others.
+  
+  Enter each one in a new `catalog/brakes/` with a minimal `brake-spec/v1`: holding torque, the voltage and power to release it, OD, length, mass, inertia, price, and a citation per value. Add the schema file, `_SCHEMA.md` and `_INDEX.md` for the directory, and the CONVENTIONS row in the same commit (rule 7). Report per passing concept the brakes that fit, the updated length, mass and price, and the elbow room that's left. Report it as a finding if none fits.
+- **RI30 windings.** If CubeMars's public pages list RI30 windings other than KV260, enter each in `actuator-spec/v1` as the KV260 entry is. Screen them at 24 V under S-H with the GP 32 HP and GP 42 C ratios, under the Group A rules. Report whether any passes at 24 V. If none is listed, say so. A winding is published data, not a new motor, so this does not need the "stop and ask" for a web motor.
+
+**Checkpoint B** adds, after its pitch and roll lead: the yaw concepts with a brake (length, mass, price, elbow room) and the 24 V winding result.
+
+### Decision this amendment makes (Joe approves it by committing it)
+
+6. Yaw is judged under S-H. The brake is a catalog element of the built-up actuator (adr-0009 D2(d)). The thermal check is the pooled RMS.
