@@ -431,15 +431,57 @@ def test_git_config_is_keyed_by_the_repos_and_the_users_config_files(repo, tmp_p
     assert _gk(repo, "config", "user.name") != k3
 
 
+def test_git_check_ignore_is_keyed_by_the_ignore_files_that_apply_and_the_paths_it_names(repo, tmp_path, monkeypatch):
+    """Amendment 3, AC4: the .gitignore files from the top down to each named path, .git/info/exclude and core.excludesFile."""
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
+    (repo / "src" / "deep").mkdir()
+    k = _gk(repo, "check-ignore", "-q", "src/deep/x.bin")
+    assert k is not None
+    assert _gk(repo, "check-ignore", "-q", "src/deep/y.bin") != k  # the path it names
+    (repo / "other.txt").write_text("unrelated")
+    (repo / "checks" / ".gitignore").write_text("*.bin\n")  # not on the path
+    (repo / "src" / "deep" / "x.bin").write_text("the file itself")  # check-ignore reads the patterns, not the file
+    assert _gk(repo, "check-ignore", "-q", "src/deep/x.bin") == k
+    seen = {k}
+    for edit in (lambda: (repo / ".gitignore").write_text("*.bin\n"),                           # the top's
+                 lambda: (repo / "src" / ".gitignore").write_text("!x.bin\n"),                  # one between
+                 lambda: (repo / "src" / "deep" / ".gitignore").write_text("x.bin\n"),          # the path's own directory
+                 lambda: (repo / ".git" / "info").mkdir(exist_ok=True) or (repo / ".git" / "info" / "exclude").write_text("y\n"),
+                 lambda: (home / ".config" / "git").mkdir(parents=True) or (home / ".config" / "git" / "ignore").write_text("z\n"),
+                 lambda: ((home / "ex").write_text("w\n"), git(repo, "config", "core.excludesFile", str(home / "ex"))),
+                 lambda: (home / "ex").write_text("v\n"),
+                 lambda: git(repo, "add", "-f", "src/deep/x.bin")):                              # tracked: no longer reported
+        edit()
+        now = _gk(repo, "check-ignore", "-q", "src/deep/x.bin")
+        assert now not in seen, f"edit {len(seen)} left the key unchanged"
+        seen.add(now)
+    assert _gk(repo, "check-ignore", "--stdin") is None  # names its paths on stdin: nothing to key
+
+
+def test_git_rev_list_is_keyed_like_log(repo):
+    k = _gk(repo, "rev-list", "--count", "HEAD")
+    assert k is not None
+    (repo / "src" / "a.txt").write_text("edited")
+    assert _gk(repo, "rev-list", "--count", "HEAD") == k
+    git(repo, "add", "src/a.txt")
+    k2 = _gk(repo, "rev-list", "--count", "HEAD")
+    assert k2 != k
+    git(repo, "commit", "-q", "-m", "a")
+    assert _gk(repo, "rev-list", "--count", "HEAD") != k2
+
+
 def test_any_other_git_subcommand_in_the_repo_leaves_its_file_untraceable_and_one_outside_the_repo_is_not_keyed(repo, tmp_path):
-    assert _gk(repo, "check-ignore", "-q", "x") is None and _gk(repo, "rev-list", "HEAD") is None and _gk(repo) is None
+    assert _gk(repo, "gc") is None and _gk(repo, "fsck") is None and _gk(repo) is None
     (repo / "tests" / "test_x.py").write_text(TEST_FILE)
     outside = tmp_path / "elsewhere"
     outside.mkdir()
     raw = {"r": set(), "w": set(), "l": set(), "p": {}, "u": set(), "c": set(), "processes": 1,
-           "g": {(str(repo), ("check-ignore", "-q", "x")), (str(repo / "src"), ("rev-parse", "HEAD")), (str(outside), ("worktree", "add"))}}
+           "g": {(str(repo), ("fsck",)), (str(repo / "src"), ("rev-parse", "HEAD")), (str(outside), ("worktree", "add"))}}
     rec = deps.record(repo, raw, "tests/test_x.py", deps.Hasher(repo), "b", {}, {}, 0, 0)
-    assert rec["untraceable"] == ["git check-ignore: not a subcommand the records can key (Amendment 2, AB5)"]
+    assert rec["untraceable"] == ["git fsck: not a subcommand the records can key (Amendment 2, AB5)"]
     assert rec["git"] == {json.dumps(["src", ["rev-parse", "HEAD"]]): _gk(repo, "rev-parse", "HEAD", cwd="src")}
 
 

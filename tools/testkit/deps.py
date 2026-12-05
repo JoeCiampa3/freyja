@@ -182,7 +182,7 @@ def env_key(environ=None) -> dict:
 
 # Global options that take a value. -C is not among them: the tracer has already moved the command's directory by it.
 GIT_VALUED = ("-c", "--git-dir", "--work-tree", "--namespace", "--super-prefix", "--config-env")
-GIT_HEAD = ("rev-parse", "log", "show")  # HEAD, the index, and the status and content of the paths they name
+GIT_HEAD = ("rev-parse", "log", "show", "rev-list")  # HEAD, the index, and the status and content of the paths they name (rev-list: AC4)
 GIT_TREE = {"diff": "no", "status": "all"}  # the same, and the whole tree when they name no path (diff does not show untracked files)
 UNKEYED_GIT = "not a subcommand the records can key (Amendment 2, AB5)"
 
@@ -240,13 +240,51 @@ def _config_files(cwd):
             ("xdg", os.path.join(xdg, "git", "config")))
 
 
+def _content(label, p) -> bytes:
+    try:
+        return label.encode("utf-8") + b"\0" + hashlib.sha256(open(p, "rb").read()).digest() + b"\1"
+    except OSError:
+        return label.encode("utf-8") + b"\0missing\1"
+
+
+def _ignore_key(where, glob, rest) -> bytes | None:
+    """`check-ignore` (Amendment 3, AC4): the paths it names, whether the index tracks them, and every ignore file that applies to them:
+    each .gitignore from the top down to the path's directory, info/exclude and core.excludesFile (else the XDG git/ignore). None when it
+    reads its paths from stdin."""
+    if "--stdin" in rest:
+        return None
+    paths = rest[rest.index("--") + 1:] if "--" in rest else [a for a in rest if not a.startswith("-")]
+    top = _git(where, "rev-parse", "--show-toplevel").split(b"\0", 1)[1].decode("utf-8", "replace").strip()
+    exclude = _git(where, "rev-parse", "--git-path", "info/exclude").split(b"\0", 1)[1].decode("utf-8", "replace").strip()
+    configured = _git(where, *glob, "config", "--path", "--get", "core.excludesFile").split(b"\0", 1)[1].decode("utf-8", "replace").strip()
+    home = os.environ.get("HOME") or os.path.expanduser("~")
+    xdg = os.environ.get("XDG_CONFIG_HOME") or os.path.join(home, ".config")
+    h = hashlib.sha256(json.dumps(paths).encode("utf-8") + b"\1")
+    h.update(_git(where, "ls-files", "-s", "-z", "--", *paths) + b"\1")
+    h.update(_content("exclude", os.path.join(where, exclude) if exclude else ""))
+    h.update(_content("excludesFile " + configured, configured or os.path.join(xdg, "git", "ignore")))
+    dirs = set()
+    for p in paths:
+        rel = os.path.relpath(os.path.normpath(os.path.join(where, p)), top) if top else "."
+        parts = [] if rel == "." else rel.replace(os.sep, "/").split("/")[:-1]
+        if parts[:1] == [".."]:
+            parts = []
+        for i in range(len(parts) + 1):
+            dirs.add("/".join(parts[:i]))
+    for d in sorted(dirs):
+        h.update(_content(".gitignore in " + (d or "."), os.path.join(top, *d.split("/"), ".gitignore") if d else os.path.join(top, ".gitignore")))
+    return h.hexdigest().encode("ascii")
+
+
 def git_read_key(root, cwd, args) -> str | None:
     """The key of one git command run in `cwd` (repo-relative POSIX, "" for the root) with `args` (after `git`), from what it reads; None
     for a subcommand outside AB5's list, which leaves its file untraceable.
       ls-files               the same command's output, run again where it ran: the list under its pathspec
-      rev-parse, log, show   HEAD (and every ref), the index (`ls-files -s`), and the status and content of the paths they name
+      rev-parse, log, show,  HEAD (and every ref), the index (`ls-files -s`), and the status and content of the paths they name
+      rev-list
       diff, status           the same; with no path named, of the whole tree (diff: tracked files only)
-      config                 the repo's config file and the user's (~/.gitconfig and the XDG one), by content"""
+      config                 the repo's config file and the user's (~/.gitconfig and the XDG one), by content
+      check-ignore           the paths it names, their index entries and the ignore files that apply to them (_ignore_key; AC4)"""
     glob, sub, rest = git_split(args)
     where = os.path.join(str(root), *cwd.split("/")) if cwd else str(root)
     if not os.path.isdir(where):
@@ -268,6 +306,11 @@ def git_read_key(root, cwd, args) -> str | None:
                 h.update(label.encode("ascii") + b"\0" + hashlib.sha256(open(p, "rb").read()).digest() if p else b"-")
             except OSError:
                 h.update(label.encode("ascii") + b"\0missing")
+    elif sub == "check-ignore":
+        k = _ignore_key(where, glob, rest)
+        if k is None:
+            return None
+        h.update(k)
     else:
         return None
     return h.hexdigest()
