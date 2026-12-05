@@ -14,8 +14,8 @@ The prompt names which brief to execute; if it does not, ask. If the prompt give
 Run everything as `python tools/fy <command>` from anywhere in the repo.
 
 - Test: `python tools/fy test` (offline). It builds the roadmap and the thread first. It then runs each test file in its own traced pytest process, `testkit.workers()` at a time, longest first, and runs only the files whose recorded inputs changed; the rest are reused.
-  - A no-op still runs the 13 files the tracer cannot follow: about 2 minutes (133 s projected from the records at memo 89, G-C1b; not yet measured).
-  - A memo-only commit runs about 37 files in about 6 minutes (345 s projected at memo 89, G-C1; not yet measured).
+  - A no-op still runs the 3 files the tracer cannot follow: seconds (12 s projected from the records at memo 90, before process start and the builds; not yet measured).
+  - A memo-only commit runs about 26 files in about 2.5 minutes (151 s projected at memo 90; not yet measured).
   - `python tools/fy test --all` runs every file fresh and rewrites the records. It is the nightly run (`tools/testkit/register-nightly.ps1`), and a session runs it only when a brief asks or a `TRACE HOLE` was reported. It takes about 50 minutes on 6 logical CPUs: 2957 s at memo 88 with 6 workers, 2951 s with 4. T0 measured 3335 s at memo 87 under the old machinery.
   - `fy test <file>`, `--serial`, `-n` or `--pdb` run one pytest directly, untraced, and write no record. `--rerun-cached` is an alias of `--all`.
 - `python tools/fy test --quick` (CAD, thread, roadmap, UI, envelope registry and conventions files, about 4 minutes: 233 s at memo 88 on 6 logical CPUs) and `python tools/fy test --ui` (the app's and the roadmap viewer's files, about 90 s at memo 79) are kept as conveniences; no rule requires them.
