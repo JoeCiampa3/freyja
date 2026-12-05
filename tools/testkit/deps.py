@@ -6,6 +6,8 @@ The store is `.fy-cache/deps.json` (schema `fy-deps/1`, gitignored, per clone). 
     reads        {path: sha256}           every repo file it opened for reading, by content (`missing` when it was not there, `dir` for a
                                           directory); gitignored files count (the envelope cache, the processed gait arrays)
     listings     {dir: sha256}            every repo directory it listed, by the sorted names in it
+    metadata     {dir: sha256}            every directory importlib.metadata's distribution scan listed (the sys.path entries), by its
+                                          .dist-info, .egg-info and .pth names only (Amendment 3, AC3); repo-relative or absolute
     probes       {path: bool}             every repo path whose existence it tested, with what it found
     external     {abs path: [size, mtime_ns] | null}   files outside the repo, the venv, the standard library and the temporary directory that
                                           it read (the Camargo raw directory); null when absent. Directories listed there are keyed by their
@@ -106,6 +108,23 @@ class Hasher:
 def listing(path) -> str:
     try:
         names = sorted(os.listdir(path))
+    except FileNotFoundError:
+        return "missing"
+    except NotADirectoryError:
+        return "notdir"
+    except OSError:
+        return "unreadable"
+    return hashlib.sha256("\0".join(names).encode("utf-8")).hexdigest()
+
+
+METADATA_SUFFIXES = (".dist-info", ".egg-info", ".pth")
+
+
+def metadata_listing(path) -> str:
+    """A directory as importlib.metadata's distribution scan sees it: the sorted names that end in .dist-info, .egg-info or .pth (Amendment 3,
+    AC3). Path(root) / an absolute path is that absolute path, so external directories key the same way."""
+    try:
+        names = sorted(n for n in os.listdir(path) if n.lower().endswith(METADATA_SUFFIXES))
     except FileNotFoundError:
         return "missing"
     except NotADirectoryError:
@@ -258,7 +277,7 @@ def git_read_key(root, cwd, args) -> str | None:
 
 def collect(trace_dir) -> dict:
     """Everything the processes of one file's run wrote to its trace directory, merged. A probe keeps the first answer any process saw."""
-    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "g": set(), "u": set(), "c": set(), "processes": 0}
+    raw = {"r": set(), "w": set(), "l": set(), "m": set(), "p": {}, "g": set(), "u": set(), "c": set(), "processes": 0}
     d = Path(trace_dir)
     for f in sorted(d.glob("*.jsonl")) if d.is_dir() else ():
         raw["processes"] += 1
@@ -272,7 +291,7 @@ def collect(trace_dir) -> dict:
                 raw["p"].setdefault(item[1], bool(item[2]))
             elif kind == "g":
                 raw["g"].add((item[1], tuple(item[2]) if len(item) > 2 else None))
-            elif kind in ("r", "w", "l", "u"):
+            elif kind in ("r", "w", "l", "m", "u"):
                 raw[kind].add(item[1])
             elif kind == "c" and len(item) > 2:
                 raw["c"].add((item[1], tuple(item[2])))
@@ -326,6 +345,13 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
             listings[once(rel) if rel else ""] = None
         elif places.external(p):
             ext_listings[os.path.abspath(p)] = listing(p)
+    metadata = {}
+    for p in raw.get("m", ()):
+        rel = places.rel(p)
+        if rel is not None:
+            metadata[once(rel) if rel else ""] = None
+        elif places.external(p):
+            metadata[os.path.abspath(p)] = None
     ext_probes = {}
     for p, exists in raw["p"].items():
         rel = places.rel(p)
@@ -362,6 +388,7 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
     return {
         "reads": {k: hasher.rel(k) for k in sorted(reads)},
         "listings": {k: listing(Path(root) / k) for k in sorted(listings)},
+        "metadata": {k: metadata_listing(Path(root) / k) for k in sorted(metadata)},
         "probes": dict(sorted(probes.items())),
         "external": {k: external(k) for k in sorted(ext)},
         "external_listings": dict(sorted(ext_listings.items())),
@@ -429,6 +456,12 @@ class Tree:
             self._listing[rel] = listing(self.root / rel)
         return self._listing[rel]
 
+    def metadata(self, k):
+        key = ("metadata", k)
+        if key not in self._listing:
+            self._listing[key] = metadata_listing(self.root / k)
+        return self._listing[key]
+
     def exists(self, rel):
         """From the parent directory's listing, read once: most probes are the import system's, thousands in a few directories."""
         if rel not in self._exists:
@@ -475,6 +508,9 @@ def reason(own: str, rec: dict | None, tree: Tree) -> str | None:
     for k, v in rec.get("listings", {}).items():
         if tree.listing(k) != v:
             return f"listing of {k or '.'} changed"
+    for k, v in rec.get("metadata", {}).items():
+        if tree.metadata(k) != v:
+            return f"the distributions on sys.path changed (.dist-info, .egg-info or .pth in {k or '.'})"
     for k, v in rec.get("probes", {}).items():
         if tree.exists(k) != v:
             return f"{k} {'appeared' if not v else 'disappeared'}"

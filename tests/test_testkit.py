@@ -651,6 +651,30 @@ def test_a_narrowed_run_writes_no_record(suite):
     assert go(suite)[0].selected == {"tests/test_a.py": "read src/a.txt changed"}
 
 
+LISTER = """import os, pathlib
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_lists_tests():
+    assert "test_lister.py" in os.listdir(ROOT / "tests")
+"""
+
+
+def test_a_new_py_file_on_sys_path_selects_only_what_reads_or_lists_its_directory_and_a_new_dist_info_selects_all(suite):
+    """Amendment 3, AC3: importlib.metadata's distribution scan lists every sys.path directory (the repo root under `python -m pytest`); that
+    listing is keyed by its .dist-info, .egg-info and .pth names only. A listing for any other reason keeps every name."""
+    (suite / "tests" / "test_lister.py").write_text(LISTER)
+    go(suite)
+    (suite / "new_module.py").write_text("X = 1\n")  # the root: listed by the metadata scan only
+    (suite / "tests" / "helper_new.py").write_text("Y = 2\n")  # tests/: listed by test_lister for its own reason
+    res, _ = go(suite)
+    assert res.selected == {"tests/test_lister.py": "listing of tests changed"}
+    (suite / "extra-1.0.dist-info").mkdir()  # a distribution the scan would find: every file's metadata key moves
+    res, _ = go(suite)
+    assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py", "tests/test_lister.py"}
+    assert set(res.selected.values()) == {"the distributions on sys.path changed (.dist-info, .egg-info or .pth in .)"}
+
+
 def test_a_path_that_differs_but_resolves_the_same_reuses_and_one_that_resolves_git_elsewhere_selects(suite, monkeypatch, tmp_path):
     """Amendment 3, AC2: PATH is keyed by what shutil.which resolves for the executables the code starts, not by its value."""
     go(suite)

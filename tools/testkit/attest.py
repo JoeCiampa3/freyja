@@ -33,7 +33,7 @@ ATTEST_DIR = "attest"
 SCHEMA = "fy-attest/1"
 ALL_ENV = "FY_TEST_ALL"          # set by the runner in the processes of `fy test --all`
 CHILD_ENV = "FY_ATTEST_CHILD"    # set by cli() in the generator's traced child
-KEYS = ("reads", "listings", "probes", "external", "external_listings", "external_probes", "git", "base", "env")
+KEYS = ("reads", "listings", "metadata", "probes", "external", "external_listings", "external_probes", "git", "base", "env")
 
 
 def root_of(path) -> Path:
@@ -133,6 +133,10 @@ def _touch(root: Path, rec: dict):
             os.listdir(root / k if k else root)
         except OSError:
             pass
+    tracer = _recorder()
+    for k in rec.get("metadata", {}):  # as the metadata scan's listing, so the test's record keys it as narrowly (AC3)
+        if tracer is not None:
+            tracer.emit(["m", str(root / k)])
     for k in rec.get("probes", {}):
         os.path.exists(root / k)
     for k in rec.get("external", {}):
@@ -173,10 +177,10 @@ def _attest_from_this_process(root: Path, rel: str, say=print):
     rec = _recorder()
     if rec is None:
         return
-    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "g": set(), "u": set(), "c": set(), "processes": 1}
+    raw = {"r": set(), "w": set(), "l": set(), "m": set(), "p": {}, "g": set(), "u": set(), "c": set(), "processes": 1}
     with _untraced():
         for key in list(rec.seen):
-            if isinstance(key, tuple) and key[0] in ("r", "l", "u"):
+            if isinstance(key, tuple) and key[0] in ("r", "l", "m", "u"):
                 raw[key[0]].add(key[1])
             elif isinstance(key, tuple) and key[0] == "p":
                 raw["p"][key[1]] = os.path.exists(key[1])
