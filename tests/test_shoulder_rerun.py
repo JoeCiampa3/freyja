@@ -9,6 +9,7 @@ from pathlib import Path
 import jsonschema
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -382,6 +383,12 @@ def test_ga5_the_screen_reads_the_catalogs_price_and_a_mutation_moves_it(tmp_pat
 
 # ---- G-A6: hashing and determinism ----------------------------------------------------------------------------------------------------------------
 
+def test_ga6_the_committed_file_is_attested_or_a_fresh_build():
+    testkit.rebuild_or_attest(ROOT / yc.OUT, lambda: yc.render(yc.build(ROOT)))  # test economy brief 1, T12
+    assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}" and committed()["schema"] == "yaw-concepts/4"
+
+
+@testkit.all_only()
 def test_ga6_two_builds_are_byte_identical_and_equal_the_committed_file():
     a = yc.render(yc.build(ROOT))
     assert a == yc.render(yc.build(ROOT))

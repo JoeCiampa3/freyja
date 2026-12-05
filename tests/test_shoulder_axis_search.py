@@ -12,6 +12,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -326,7 +327,7 @@ def test_v5_the_20000_and_80000_seeded_optima_agree(result):
 
 def test_v6_a_fresh_build_equals_the_committed_file_byte_for_byte():
     """V6: the committed file was written by a separate run; an in-process build must equal it byte for byte."""
-    assert sas.render(sas.build(ROOT)) == (ROOT / sas.OUT).read_text(encoding="utf-8")
+    testkit.rebuild_or_attest(ROOT / sas.OUT, lambda: sas.render(sas.build(ROOT)))  # T12: attested, or built and compared
 
 
 # ---- T4: sensitivity ----------------------------------------------------------------------------------------------------------------

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -214,7 +215,7 @@ def test_a_fresh_build_equals_the_committed_file_byte_for_byte():
     missing = [str(p.relative_to(ROOT)) for p in CACHE if not p.exists()]
     if missing:
         pytest.skip(f"the envelope cache is absent ({', '.join(missing)}); run `fy envelope build` to rebuild it; the committed file is checked against the ledgers above")
-    assert efc.render(efc.build(ROOT)) == OUT.read_text(encoding="utf-8")
+    testkit.rebuild_or_attest(OUT, lambda: efc.render(efc.build(ROOT)))  # test economy brief 1, T12: attested, or built and compared
 
 
 def test_the_script_takes_no_arguments():

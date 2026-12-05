@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -298,6 +299,12 @@ def test_asb_gb4_s_h_on_a_synthetic_concept():
 
 # ---- G-B4 ---------------------------------------------------------------------------------------------------------------------------------------
 
+def test_gb4_the_committed_file_is_attested_or_a_fresh_build():
+    testkit.rebuild_or_attest(OUT, lambda: yc.render(yc.build(ROOT)))  # test economy brief 1, T12
+    assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}"
+
+
+@testkit.all_only()
 def test_gb4_two_builds_are_byte_identical_and_equal_the_committed_file():
     a = yc.render(yc.build(ROOT))
     assert a == yc.render(yc.build(ROOT))

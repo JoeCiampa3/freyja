@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -313,8 +314,7 @@ def test_g5_delta_theta_res_is_adr_0025s():
 def test_g6_a_fresh_build_is_byte_identical_to_the_committed_build():
     """The committed file is itself a build, so this compares two builds byte for byte (one build here: 992 s alone on one worker and 1527 s inside
     the parallel suite, on 6 logical CPUs, memo 87; the two consecutive in-process builds of the commit were also compared, memo 75)."""
-    a = sp.render(sp.build(ROOT))
-    assert a == OUT.read_text(encoding="utf-8"), f"{sp.OUT} differs from a fresh build: rerun analysis/shoulder_packaging.py"
+    testkit.rebuild_or_attest(OUT, lambda: sp.render(sp.build(ROOT)))  # test economy brief 1, T12: attested, or built and compared
 
 
 @pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): the region comparison needs the thorax and upper-arm caches")

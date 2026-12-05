@@ -48,6 +48,18 @@ def workers() -> int:
     return max(1, min(int(os.cpu_count() or 1) - 2, MAX_WORKERS))
 
 
+def rebuild_or_attest(output, build, root=None) -> str:
+    """The rebuild tests' helper (test economy brief 1, T12): see attest.py."""
+    from .attest import rebuild_or_attest as helper
+    return helper(output, build, root)
+
+
+def all_only():
+    """The mark for a determinism test that builds twice: `fy test --all` only (T12; see attest.py)."""
+    from .attest import all_only as mark
+    return mark()
+
+
 def parallel_args() -> tuple:
     return ("-n", str(workers()), "--dist", "loadfile")
 

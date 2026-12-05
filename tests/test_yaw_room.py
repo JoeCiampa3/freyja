@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -233,6 +234,13 @@ def test_the_committed_file_carries_no_timestamp_or_absolute_path():
 
 # ---- G-A5 ------------------------------------------------------------------------------------------------------------------------------------
 
+@pytest.mark.slow
+@pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): G-A5 rebuilds data/shoulder/yaw_room.json from the upper-arm and forearm caches")
+def test_ga5_the_committed_file_is_attested_or_a_fresh_build():
+    testkit.rebuild_or_attest(OUT, lambda: yr.render(yr.build(ROOT)))  # test economy brief 1, T12
+
+
+@testkit.all_only()
 @pytest.mark.slow
 @pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): G-A5 rebuilds data/shoulder/yaw_room.json from the upper-arm and forearm caches")
 def test_ga5_two_builds_are_byte_identical_and_equal_the_committed_file():

@@ -511,7 +511,8 @@ def test_the_environment_inventory_names_every_variable_the_code_reads():
     own = {"FY_TRACE", "FY_RESULT", "FY_NO_TRACE", "PYTEST_XDIST_AUTO_NUM_WORKERS", "PYTHONPATH", "FREYJA_PYTHON", "FY_UI_EXE",
            "FY_UI_PROFILE", "FY_UI_KILL", "FREYJA_X", "SYSTEMROOT", "FOO",
            "FY_UNKEYED_TEST_VAR",  # the trace-hole fixture below reads it on purpose: unkeyed is the point
-           "HOME", "XDG_CONFIG_HOME"}  # deps.git_read_key's: they choose the user's git config files, whose content is the key (AB5)
+           "HOME", "XDG_CONFIG_HOME",  # deps.git_read_key's: they choose the user's git config files, whose content is the key (AB5)
+           "FY_TEST_ALL", "FY_ATTEST_CHILD"}  # the runner's and attest.cli's own (T12)
     found = set()
     for d in ("tools", "analysis", "sim/scripts", "tests", "checks"):
         for p in (REPO / d).rglob("*.py"):
@@ -699,6 +700,98 @@ def test_workers_honour_pytest_xdist_auto_num_workers(monkeypatch, env, cpus, ex
 # PowerShell, which the tracer cannot follow, and make this file untraceable. ----
 
 NIGHTLY = REPO / "tools" / "testkit" / "register-nightly.ps1"
+
+
+# ---- rebuild attestations (test economy brief 1, T12) ---------------------------------------------------------------------------------
+
+GENERATOR = """import sys
+from pathlib import Path
+sys.path.insert(0, {tools!r})
+from testkit import attest
+ROOT = Path(__file__).resolve().parent
+
+
+def render():
+    return (ROOT / "src" / "a.txt").read_text(encoding="utf-8").upper()
+
+
+def main(argv):
+    with open(ROOT / "out.txt", "w", encoding="utf-8", newline="\\n") as f:
+        f.write(render())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(attest.cli(main, __file__))
+"""
+
+
+@pytest.fixture()
+def gen(repo, monkeypatch):
+    """The throwaway repo with a toy generator: gen.py writes out.txt, src/a.txt upper-cased, through attest.cli."""
+    monkeypatch.delenv("FY_TEST_ALL", raising=False)
+    (repo / "gen.py").write_text(GENERATOR.format(tools=str(REPO / "tools")), encoding="utf-8")
+    r = subprocess.run([sys.executable, str(repo / "gen.py")], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return repo
+
+
+def _built():
+    raise AssertionError("the helper built: it should have passed on the attestation")
+
+
+def test_the_generators_cli_writes_an_attestation_of_its_reads_and_its_output(gen):
+    att = json.loads((gen / ".fy-cache" / "attest" / "out.txt.json").read_text(encoding="utf-8"))
+    assert att["schema"] == "fy-attest/1" and att["output"] == "out.txt" and att["generator"] == "gen.py"
+    assert att["sha256"] == hashlib.sha256(b"GOOD").hexdigest() and (gen / "out.txt").read_text() == "GOOD"
+    rec = att["record"]
+    assert rec["reads"]["src/a.txt"] == hashlib.sha256(b"good").hexdigest() and "gen.py" in rec["reads"] and rec["base"] and rec["env"]
+
+
+def test_the_helper_passes_on_a_holding_attestation_without_building(gen):
+    assert testkit.rebuild_or_attest(gen / "out.txt", _built) == "attested"
+
+
+def test_a_stale_attestation_builds_and_compares(gen):
+    (gen / "src" / "a.txt").write_text("Good")  # an input changed, the output would not: the helper builds, and the build matches
+    calls = []
+    assert testkit.rebuild_or_attest(gen / "out.txt", lambda: calls.append(1) or "GOOD") == "built" and calls == [1]
+    (gen / "src" / "a.txt").write_text("better")  # now the build differs from the committed file
+    with pytest.raises(AssertionError, match="differs from a fresh build"):
+        testkit.rebuild_or_attest(gen / "out.txt", lambda: "BETTER")
+
+
+def test_a_committed_file_edited_by_hand_is_not_attested(gen):
+    (gen / "out.txt").write_text("HAND")
+    with pytest.raises(AssertionError, match="differs from a fresh build"):
+        testkit.rebuild_or_attest(gen / "out.txt", lambda: "GOOD")
+
+
+def test_under_all_the_helper_always_builds(gen, monkeypatch):
+    monkeypatch.setenv("FY_TEST_ALL", "1")
+    calls = []
+    assert testkit.rebuild_or_attest(gen / "out.txt", lambda: calls.append(1) or "GOOD") == "built" and calls == [1]
+
+
+def test_without_an_attestation_the_helper_builds(gen):
+    (gen / ".fy-cache" / "attest" / "out.txt.json").unlink()
+    assert testkit.rebuild_or_attest(gen / "out.txt", lambda: "GOOD") == "built"
+
+
+def test_the_helper_reads_the_attestations_inputs_so_the_tests_record_carries_them_and_a_traced_build_attests(gen, tmp_path):
+    code = (f"import sys\nsys.path.insert(0, {str(REPO / 'tools')!r})\nimport testkit\n"
+            f"assert testkit.rebuild_or_attest({str(gen / 'out.txt')!r}, lambda: 1 / 0) == 'attested'\n")
+    raw = traced(tmp_path, code)
+    assert _has(raw["r"], gen / "src" / "a.txt") and _has(raw["r"], gen / "gen.py") and not raw["u"] and not raw["c"]
+    (gen / "src" / "a.txt").write_text("Good")  # stale: a traced build that matches writes a fresh attestation from its process's reads
+    code = (f"import sys\nsys.path.insert(0, {str(REPO / 'tools')!r})\nimport testkit\n"
+            f"sys.path.insert(0, {str(gen)!r})\nimport gen\n"
+            f"assert testkit.rebuild_or_attest({str(gen / 'out.txt')!r}, gen.render) == 'built'\n")
+    traced(tmp_path, code)
+    assert testkit.rebuild_or_attest(gen / "out.txt", _built) == "attested"
+    (gen / "src" / "a.txt").write_text("bad")
+    with pytest.raises(AssertionError):
+        testkit.rebuild_or_attest(gen / "out.txt", lambda: "BAD")  # the fresh attestation keys src/a.txt too
 
 
 def test_the_nightly_script_registers_fy_test_all_in_its_own_clone_with_the_repo_venv():

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,6 +190,11 @@ def test_the_output_records_no_path_of_this_machine():
     assert str(ROOT).replace("\\", "/") not in text.replace("\\\\", "/")
 
 
+def test_g7_the_committed_file_is_attested_or_a_fresh_build():
+    testkit.rebuild_or_attest(OUT, lambda: sd.render(sd.build(ROOT)))  # test economy brief 1, T12
+
+
+@testkit.all_only()
 def test_g7_two_builds_are_byte_identical_and_equal_the_committed_file():
     a = sd.render(sd.build(ROOT))
     b = sd.render(sd.build(ROOT))

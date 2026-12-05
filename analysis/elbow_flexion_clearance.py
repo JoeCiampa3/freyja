@@ -330,4 +330,5 @@ def main(argv) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    from testkit import attest  # test economy brief 1, T12: the run attests what it wrote, for the rebuild test
+    sys.exit(attest.cli(main, __file__))

@@ -26,6 +26,7 @@ from pathlib import Path
 
 from . import CACHE_DIR, _read, _write, tree_key, workers
 from . import deps
+from .attest import ALL_ENV
 from .trace import ENV as TRACE_ENV, SHIM
 
 RESULT_ENV = "FY_RESULT"  # read by shim/fy_result.py
@@ -142,6 +143,10 @@ class Runner:
         else:
             env.pop(TRACE_ENV, None)
         env[RESULT_ENV] = str(result)
+        if self.mode == "all":
+            env[ALL_ENV] = "1"  # the rebuild tests build fresh, whatever their attestations say (T12)
+        else:
+            env.pop(ALL_ENV, None)
         cmd = [sys.executable, "-m", "pytest", "--rootdir", str(self.root), "-c", str(self.root / "pytest.ini"), "-q", "-rfE",
                "-p", "no:cacheprovider", "-p", "fy_result", *args, str(self.root / rel)]
         out = open(log, "w", encoding="utf-8", errors="replace")
@@ -190,6 +195,7 @@ class Runner:
 
     def run(self, mode="changed", files=None, args=()) -> Result:
         t0 = time.monotonic()
+        self.mode = mode
         args = list(args)
         keep = not narrowed(args)
         res = Result(mode=mode, recorded=keep and self.trace)

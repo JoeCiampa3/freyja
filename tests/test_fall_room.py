@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("fall_room", ROOT / "analysis" / "fall_room.py")
@@ -81,11 +82,16 @@ def test_claims_are_read_from_the_decision_record():
 
 @pytest.fixture(scope="module")
 def outputs():
-    return fr.render(fr.build(ROOT)), fr.render(fr.build(ROOT))
+    """The output the tests read (test economy brief 1, T12): the committed file when its attestation holds, which is then what a build on
+    these inputs writes; otherwise one build, which the helper asserts equal to the committed file. Under `fy test --all` always a build."""
+    built = []
+    testkit.rebuild_or_attest(ROOT / fr.OUT, lambda: built.append(fr.render(fr.build(ROOT))) or built[0])
+    return (built[0] if built else (ROOT / fr.OUT).read_text(encoding="utf-8"),)
 
 
+@testkit.all_only()
 def test_g3_two_runs_are_byte_identical(outputs):
-    assert outputs[0] == outputs[1]
+    assert outputs[0] == fr.render(fr.build(ROOT))  # under --all, outputs[0] is itself a build: two builds
 
 
 def test_g3_the_committed_output_is_a_fresh_build(outputs):

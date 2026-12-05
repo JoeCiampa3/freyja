@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
 from scipy.spatial.transform import Rotation
 
@@ -287,7 +288,7 @@ def test_the_output_records_no_path_of_this_machine(committed):
 def test_g6_the_committed_output_is_a_fresh_build():
     if not CACHE.exists():
         pytest.skip("data/envelope/cache/thorax.npz is absent (gitignored): build it with `fy envelope build` to run G6")
-    assert fa.render(fa.build(ROOT)) == OUT.read_text(encoding="utf-8")
+    testkit.rebuild_or_attest(OUT, lambda: fa.render(fa.build(ROOT)))  # test economy brief 1, T12: attested, or built and compared
 
 
 def test_the_script_refuses_any_argument():

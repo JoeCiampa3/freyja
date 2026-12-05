@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -103,6 +104,13 @@ def test_the_committed_files_addresses():
     assert c["end_below_sjc_mm"] == pytest.approx(ti.resolve(ROOT, "data/shoulder/yaw_room.json#/ends/elbow_zone_upper_face_s_mm") - jst, abs=5e-4)   # printed to 0.001 mm
 
 
+@pytest.mark.slow
+@pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): the rebuild needs the upper-arm and forearm caches")
+def test_the_committed_file_is_attested_or_a_fresh_build():
+    testkit.rebuild_or_attest(OUT, lambda: ye.render(ye.build(ROOT)))  # test economy brief 1, T12
+
+
+@testkit.all_only()
 @pytest.mark.slow
 @pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): the rebuild needs the upper-arm and forearm caches")
 def test_two_builds_are_byte_identical_and_equal_the_committed_file():
