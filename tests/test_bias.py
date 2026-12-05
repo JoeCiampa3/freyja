@@ -17,6 +17,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "sim" / "scripts"))
 
 import simrun  # noqa: E402
+from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 JOINTS = ("ankle_pdflex_right", "hip_fe_right")
 

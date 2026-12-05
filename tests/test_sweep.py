@@ -23,6 +23,7 @@ import mujoco  # noqa: E402
 import leanpose  # noqa: E402
 import runrecord as rr  # noqa: E402
 import sweep  # noqa: E402
+from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 TRUNK = """
 <mujoco model="trunk">

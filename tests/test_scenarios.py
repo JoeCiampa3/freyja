@@ -29,6 +29,7 @@ import leanpose  # noqa: E402
 import metrics  # noqa: E402
 import runrecord as rr  # noqa: E402
 import simrun  # noqa: E402
+from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 NOW = dt.datetime(2026, 10, 12, 14, 30)
 MIRROR_TORQUE_REL = 2e-2  # of the larger of a left/right pair (the brief's 2%)

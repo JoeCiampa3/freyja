@@ -24,6 +24,7 @@ sys.path.insert(0, str(REPO / "checks"))
 
 import runrecord as rr  # noqa: E402
 import simrun  # noqa: E402
+from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 G = 9.81
 MASS, LENGTH = 2.0, 0.5  # kg, m: the bob and its rod

@@ -22,6 +22,7 @@ sys.path.insert(0, str(REPO / "sim" / "scripts"))
 import gait  # noqa: E402
 import leanpose  # noqa: E402
 import simrun  # noqa: E402
+from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 TILT = gait.snapshot_stand_tilt_deg()
 

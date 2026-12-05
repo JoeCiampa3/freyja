@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / "sim" / "scripts"))
 sys.path.insert(0, str(REPO / "analysis"))
 
 import gait  # noqa: E402
+from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 PROCESSED = REPO / "data" / "camargo2021" / "processed" / "AB06.npz"
 

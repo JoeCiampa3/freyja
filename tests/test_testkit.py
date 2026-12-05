@@ -353,6 +353,20 @@ def test_the_files_whose_browser_is_admitted_load_no_repo_file_into_it():
     assert "src=" not in harness and "href=" not in harness  # the picker's page is all inline
 
 
+RUNRECORD_FILES = ("test_bias", "test_gait", "test_scenario_tilt", "test_scenarios", "test_simrun", "test_sweep")
+
+
+def test_the_files_that_write_a_run_summary_stamp_it_from_a_fixture_repo():
+    """Amendment 3, AC5: runrecord.git_state runs `git rev-parse HEAD` and `git diff HEAD`, which every commit changes. These files
+    take the autouse fixture that points runrecord's repo root at a one-commit repository outside this one, so those commands are
+    not keyed and the files are selected only by what they read."""
+    for name in RUNRECORD_FILES:
+        src = (REPO / "tests" / f"{name}.py").read_text(encoding="utf-8")
+        assert re.search(r"^from runrecord_help import runrecord_in_a_fixture_repo\b", src, re.M), name
+    help_src = (REPO / "tests" / "runrecord_help.py").read_text(encoding="utf-8")
+    assert "autouse=True" in help_src and 'setattr(runrecord, "REPO"' in help_src
+
+
 # ---- the git key (Amendment 2, AB5) ------------------------------------------------------------------------------------------------
 
 def _gk(root, *args, cwd=""):
