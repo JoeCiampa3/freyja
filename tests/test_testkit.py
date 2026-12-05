@@ -542,7 +542,8 @@ def test_the_environment_inventory_names_every_variable_the_code_reads():
 def test_the_environment_key_hashes_each_variable_and_stores_no_value():
     k = deps.env_key({"PATH": "secret-ish", "COMSPEC": "c"})
     assert set(k) == set(deps.ENV_VARS) and "secret-ish" not in json.dumps(k)
-    assert k["PATH"] != deps.env_key({"PATH": "other"})["PATH"] and k["VISUAL"] == deps.env_key({})["VISUAL"]
+    assert k["COMSPEC"] != deps.env_key({"COMSPEC": "other"})["COMSPEC"] and k["VISUAL"] == deps.env_key({})["VISUAL"]
+    assert k["PATH"] != deps.env_key({})["PATH"]  # PATH set or not; what it resolves is AC2's test above
 
 
 # ---- the records and `fy test --changed` (test economy brief 1, T5) ---------------------------------------------------------------
@@ -648,6 +649,29 @@ def test_a_narrowed_run_writes_no_record(suite):
     assert set(res.ran) == {"tests/test_a.py"} and any("is narrowed" in line for line in said)
     assert (suite / ".fy-cache" / "deps.json").read_bytes() == before
     assert go(suite)[0].selected == {"tests/test_a.py": "read src/a.txt changed"}
+
+
+def test_a_path_that_differs_but_resolves_the_same_reuses_and_one_that_resolves_git_elsewhere_selects(suite, monkeypatch, tmp_path):
+    """Amendment 3, AC2: PATH is keyed by what shutil.which resolves for the executables the code starts, not by its value."""
+    go(suite)
+    empty = tmp_path / "empty-bin"
+    empty.mkdir()
+    monkeypatch.setenv("PATH", os.environ["PATH"] + os.pathsep + str(empty))  # another shell's PATH: a directory more, same executables
+    assert go(suite)[0].ran == {}
+    other = tmp_path / "other-git"
+    other.mkdir()
+    (other / ("git.bat" if os.name == "nt" else "git")).write_text("@echo off\n" if os.name == "nt" else "#!/bin/sh\n")
+    if os.name != "nt":
+        (other / "git").chmod(0o755)
+    monkeypatch.setenv("PATH", str(other) + os.pathsep + os.environ["PATH"])  # shutil.which now finds this git first
+    res, _ = go(suite)
+    assert set(res.ran) == {"tests/test_a.py", "tests/test_b.py", "checks/test_c.py"}
+    assert set(res.selected.values()) == {"environment variable PATH changed"}
+
+
+def test_the_path_key_covers_every_executable_the_allow_list_names():
+    names = {n for e in allow.ALLOWED for n in e.exe.split("|")}
+    assert names <= set(deps.PATH_EXES) and {"git", "python", "msedge", "cmd", "fyedit"} <= set(deps.PATH_EXES)
 
 
 def test_an_environment_variable_of_the_inventory_selects_every_file(suite, monkeypatch):

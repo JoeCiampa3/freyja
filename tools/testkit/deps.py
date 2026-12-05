@@ -30,6 +30,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -139,9 +140,23 @@ def base_key(root, hasher: Hasher) -> str:
     return h.hexdigest()
 
 
+# PATH is keyed by what it resolves, not by its value (Amendment 3, AC2): the executables the records' child processes name (the allow-list's,
+# the untraceable files' cmd and fyedit), git, python and the browsers tests/test_roadmap_viewer.py's find_browser asks for. A shell or a
+# scheduler whose PATH finds the same files reuses the records.
+PATH_EXES = ("git", "python", "msedge", "chrome", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "powershell",
+             "taskkill", "cmd", "fyedit")
+
+
+def _env_value(k, environ):
+    if k != "PATH":
+        return environ[k]
+    return "\n".join(f"{n}={os.path.normcase(shutil.which(n, path=environ[k]) or '-')}" for n in PATH_EXES)
+
+
 def env_key(environ=None) -> dict:
     environ = os.environ if environ is None else environ
-    return {k: hashlib.sha256(("set\0" + environ[k]).encode("utf-8") if k in environ else b"unset").hexdigest()[:16] for k in ENV_VARS}
+    return {k: hashlib.sha256(("set\0" + _env_value(k, environ)).encode("utf-8") if k in environ else b"unset").hexdigest()[:16]
+            for k in ENV_VARS}
 
 
 # ---- the git key (Amendment 2, AB5): each git command the run started in the repo, keyed by what that command reads ------------------
