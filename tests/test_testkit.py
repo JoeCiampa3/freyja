@@ -306,11 +306,21 @@ def test_a_child_that_matches_the_executable_but_not_the_arguments_keeps_its_fil
 
 def test_an_allowed_pattern_in_a_file_it_does_not_list_or_naming_a_repo_path_keeps_the_file_untraceable(tmp_path):
     tmp = tmp_path / "pytest-of-x" / "t0"
-    # tests/test_ui_logic.py loads repo scripts into the browser by file:// URI (run_page), so the browser entry does not list it
-    assert _child_record(tmp_path, "tests/test_ui_logic.py", ("msedge", _harness_browser(tmp / "profile")))["untraceable"] == ["child process: msedge"]
+    # tests/test_roadmap_viewer.py starts its browser through PowerShell only, so the browser entry does not list it
+    assert _child_record(tmp_path, "tests/test_roadmap_viewer.py", ("msedge", _harness_browser(tmp / "profile")))["untraceable"] == ["child process: msedge"]
     root = tmp_path / "rr"
     in_repo = _dump_dom_ps((root / "tools" / "h.html").as_uri(), tmp)  # the pattern matches, but the page is the repo's own
     assert _child_record(tmp_path, "tests/test_landmark_picker.py", ("powershell", in_repo))["untraceable"] == ["child process: powershell"]
+
+
+@pytest.mark.parametrize("argv", [
+    ["powershell", "-NoProfile", "-NonInteractive", "-Command", allow.PROFILE_PS],
+    ["powershell", "-Command", '$p = Start-Process -FilePath "C:\\Program Files (x86)\\x\\msedge.exe" -ArgumentList "--a","b c"; exit $p.ExitCode'],
+    ["x", "", "a\\b", "a\\\\", 'q"', 'tail\\\\"x', "two  spaces", "tab\there"]])
+def test_the_tracer_splits_a_windows_command_line_back_into_the_argv_subprocess_joined(argv):
+    """On Windows subprocess joins a list with list2cmdline before its audit event, so the tracer sees one string: split_windows must give
+    back the list, or no allow-list entry with a quote in it can match (memo 90: the PowerShell entries never had)."""
+    assert trace.split_windows(subprocess.list2cmdline(argv)) == argv
 
 
 def test_an_unlisted_child_keeps_its_file_untraceable(tmp_path):
@@ -328,15 +338,19 @@ def test_every_allow_list_entry_has_files_a_pattern_and_a_one_line_reason():
 
 
 def test_the_files_whose_browser_is_admitted_load_no_repo_file_into_it():
-    """The browser entry's reason: these files load only app_page's pages, which the traced process builds in a temporary directory from
-    App.handle's responses. A file that hands the browser a file:// URI of its own making (run_page, page_out, as_uri, dump_dom) breaks it."""
-    entry = next(e for e in allow.ALLOWED if e.name == "ui-browser")
-    for f in entry.files:
+    """The browser entries' reason: every page is a file the traced process wrote to a temporary directory, with the repo scripts inline
+    (Amendment 3, AC1). A line that turns a repo path into a file:// URI, or a page template that loads a script by src, breaks it."""
+    files = {f for e in allow.ALLOWED if e.name in ("ui-browser", "dump-dom-inline-page") for f in e.files}
+    files |= {"tests/test_ui_harness.py", "tests/test_roadmap_viewer.py"}  # the helpers every one of them loads pages through
+    for f in sorted(files):
         src = (REPO / f).read_text(encoding="utf-8")
-        assert not re.search(r"\brun_page\(|\bpage_out\(|\.out\(|as_uri\(|\bdump_dom\(|\bBrowser\(", src), f
+        for line in src.splitlines():
+            if "as_uri(" in line:
+                assert not re.search(r"\b(REPO|ROOT|STATIC|MARKED|VIEWER|PICKER|THREE|INDEX)\b", line), (f, line)
+        assert not re.search(r'src="(__|file:)', src), f
     picker = (REPO / "tests" / "test_landmark_picker.py").read_text(encoding="utf-8")
     harness = picker.split('HARNESS = """', 1)[1].split('"""', 1)[0]
-    assert "src=" not in harness and "href=" not in harness  # the dump-dom entry's reason: the page it loads is all inline
+    assert "src=" not in harness and "href=" not in harness  # the picker's page is all inline
 
 
 # ---- the git key (Amendment 2, AB5) ------------------------------------------------------------------------------------------------

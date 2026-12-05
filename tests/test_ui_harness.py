@@ -24,7 +24,7 @@ import time
 
 import pytest
 from rmhelp import REPO
-from test_roadmap_viewer import BROWSER, BROWSER_TIMEOUT_S
+from test_roadmap_viewer import BROWSER, BROWSER_TIMEOUT_S, inline_script
 
 STATIC = REPO / "tools" / "ui" / "static"
 MARKED = REPO / "tools" / "roadmap" / "viewer" / "marked.min.js"
@@ -249,7 +249,7 @@ def page_out(url, virtual=True, size=None):
 PAGE = r"""<!doctype html><meta charset="utf-8"><title>ui logic</title>
 <script>window.FREYJA_TEST = true; window.DATA = __DATA__;
 window.addEventListener("error", (e) => { const o = document.getElementById("out"); if (o && o.textContent === "pending") o.textContent = JSON.stringify({ fails: ["page error: " + e.message + " line " + e.lineno], checks: 0 }); });</script>
-<script src="__MARKED__"></script><script src="__LOGIC__"></script>__APP__
+__REPO_SCRIPTS__
 <body><pre id="out">pending</pre>
 <script>
 (async () => {
@@ -266,10 +266,10 @@ document.getElementById("out").textContent = JSON.stringify(Object.assign({ fail
 
 
 def run_page(tmp_path, data, script, with_app=False):
+    scripts = [MARKED, STATIC / "logic.js"] + ([STATIC / "app.js"] if with_app else [])  # inline, not file:// (Amendment 3, AC1)
     page = (PAGE.replace("__DATA__", json.dumps(data, sort_keys=True).replace("</", "<\\/"))
-            .replace("__MARKED__", MARKED.resolve().as_uri()).replace("__LOGIC__", (STATIC / "logic.js").resolve().as_uri())
-            .replace("__APP__", f'<script src="{(STATIC / "app.js").resolve().as_uri()}"></script>' if with_app else "")
-            .replace("__SCRIPT__", script))
+            .replace("__SCRIPT__", script)
+            .replace("__REPO_SCRIPTS__", "".join(inline_script(p) for p in scripts)))
     p = tmp_path / "page.html"
     p.write_text(page, encoding="utf-8")
     return page_out(p.resolve().as_uri())

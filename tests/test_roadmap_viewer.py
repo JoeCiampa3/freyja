@@ -143,10 +143,23 @@ def dump_dom(url, workdir):
     return subprocess.run([BROWSER, *base, url], capture_output=True, text=True, timeout=BROWSER_TIMEOUT_S).stdout
 
 
+def inline_script(path) -> str:
+    """A repo script as an inline <script> of a test page (test economy brief 1, Amendment 3, AC1): this process reads it, so its record keys it,
+    and the headless browser reads no repo file. `</script` and `<!--` are escaped; both occur here only inside JavaScript strings or regular
+    expressions without the u flag, where `<\\/` and `<\\!` mean the same characters."""
+    text = Path(path).read_text(encoding="utf-8")
+    return "<script>" + text.replace("</script", "<\\/script").replace("<!--", "<\\!--") + "</script>"
+
+
+def harness_scripts() -> str:
+    return "".join(inline_script(p) for p in (VIEWER / "d3.min.js", VIEWER / "marked.min.js", VIEWER.parent.parent / "ui" / "static" / "logic.js",
+                                              VIEWER / "app.js"))
+
+
 HARNESS = r"""
 <!doctype html><meta charset="utf-8"><title>viewer logic</title>
 <script>window.ROADMAP_TEST = true; window.DATA = __DATA__;</script>
-<script src="__VIEWER__/d3.min.js"></script><script src="__VIEWER__/marked.min.js"></script><script src="__VIEWER__/../../ui/static/logic.js"></script><script src="__VIEWER__/app.js"></script>
+__SCRIPTS__
 <pre id="out">pending</pre>
 <script>
 const L = window.RoadmapLogic, D = window.DATA, fails = []; let checks = 0;
@@ -548,7 +561,7 @@ def logic_result(tmp_path_factory):
     fixture.generate(120, root, seed=4)
     page = work / "harness.html"
     data = json.dumps(expected_for(root), sort_keys=True).replace("</", "<\\/")
-    page.write_text(HARNESS.replace("__DATA__", data).replace("__VIEWER__", VIEWER.resolve().as_uri()), encoding="utf-8")
+    page.write_text(HARNESS.replace("__DATA__", data).replace("__SCRIPTS__", harness_scripts()), encoding="utf-8")
     dom = dump_dom(page.resolve().as_uri(), work)
     m = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
     assert m, "the harness page produced no output; DOM began: " + dom[:300]
@@ -574,7 +587,7 @@ def test_the_harness_detects_a_wrong_answer(tmp_path):
     first = next(iter(exp["nav"]))
     exp["nav"][first]["ArrowDown"] = "rm.wrong"
     page = tmp_path / "h.html"
-    page.write_text(HARNESS.replace("__DATA__", json.dumps(exp).replace("</", "<\\/")).replace("__VIEWER__", VIEWER.resolve().as_uri()), encoding="utf-8")
+    page.write_text(HARNESS.replace("__DATA__", json.dumps(exp).replace("</", "<\\/")).replace("__SCRIPTS__", harness_scripts()), encoding="utf-8")
     dom = dump_dom(page.resolve().as_uri(), tmp_path)
     out = json.loads(re.search(r'<pre id="out">(.*?)</pre>', dom, re.S).group(1).replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     names = " ".join(out["fails"])

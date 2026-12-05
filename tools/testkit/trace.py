@@ -251,9 +251,29 @@ class Recorder:
 
 
 def split_windows(cmdline: str) -> list:
-    """A Windows command line split well enough to read the program and its leading flags."""
+    """A Windows command line split by the C runtime's rules, which subprocess.list2cmdline writes for: 2n backslashes before a quote are n
+    backslashes and the quote opens or closes; 2n+1 are n and a literal quote; backslashes before anything else are literal. The allow-list
+    matches whole arguments, so this must give back the list subprocess joined (Amendment 3; memo 90)."""
     out, cur, quoted, any_ = [], [], False, False
-    for ch in cmdline:
+    i, n = 0, len(cmdline)
+    while i < n:
+        ch = cmdline[i]
+        if ch == "\\":
+            j = i
+            while j < n and cmdline[j] == "\\":
+                j += 1
+            k = j - i
+            if j < n and cmdline[j] == '"':
+                cur.append("\\" * (k // 2))
+                if k % 2:
+                    cur.append('"')
+                else:
+                    quoted, any_ = not quoted, True
+                i = j + 1
+            else:
+                cur.append("\\" * k)
+                i = j
+            continue
         if ch == '"':
             quoted, any_ = not quoted, True
         elif ch in " \t" and not quoted:
@@ -262,6 +282,7 @@ def split_windows(cmdline: str) -> list:
             cur, any_ = [], False
         else:
             cur.append(ch)
+        i += 1
     if cur or any_:
         out.append("".join(cur))
     return out

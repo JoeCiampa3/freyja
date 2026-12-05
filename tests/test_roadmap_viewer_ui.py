@@ -12,7 +12,7 @@ import json
 import re
 
 import pytest
-from test_roadmap_viewer import BROWSER, INDEX, VIEWER, dump_dom, expected_for
+from test_roadmap_viewer import BROWSER, INDEX, VIEWER, dump_dom, expected_for, inline_script
 
 from roadmap import fixture
 
@@ -540,13 +540,16 @@ UI_TEST = r"""
 
 def build_ui_page(exp, workdir):
     html = INDEX.replace("__ROADMAP_TOKEN__", "tok")
-    for name in ("d3.min.js", "marked.min.js", "app.js"):
-        html = html.replace(f'src="{name}"', f'src="{(VIEWER / name).resolve().as_uri()}"')
-    html = html.replace('src="/static/logic.js"', f'src="{(VIEWER.parent.parent / "ui" / "static" / "logic.js").resolve().as_uri()}"')  # thread viewer brief 1, Amendment 1 ruling 2
     stubs = UI_STUBS.replace("__DATA__", json.dumps(exp, sort_keys=True).replace("</", "<\\/"))
-    html = html.replace('<script src="file:', stubs + '<script src="file:', 1)  # the stubs run before app.js; d3 and marked do not read them
+    html = html.replace('<script src="d3.min.js"></script>', stubs + '<script src="d3.min.js"></script>', 1)  # the stubs run before app.js; d3 and marked do not read them
+    html = html.replace("</body>", UI_TEST + "</body>")
+    # each script inline, read by this process, not loaded by the browser from the repo (Amendment 3, AC1)
+    for tag, path in (('<script src="d3.min.js"></script>', VIEWER / "d3.min.js"), ('<script src="marked.min.js"></script>', VIEWER / "marked.min.js"),
+                      ('<script src="/static/logic.js"></script>', VIEWER.parent.parent / "ui" / "static" / "logic.js"),  # thread viewer brief 1, Amendment 1 ruling 2
+                      ('<script src="app.js"></script>', VIEWER / "app.js")):
+        html = html.replace(tag, inline_script(path))
     page = workdir / "ui.html"
-    page.write_text(html.replace("</body>", UI_TEST + "</body>"), encoding="utf-8")
+    page.write_text(html, encoding="utf-8")
     return page
 
 

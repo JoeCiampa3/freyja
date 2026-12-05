@@ -10,13 +10,12 @@ Matching: `exe` is a regular expression fullmatched against the executable's nam
 expressions, one per argument after the executable, each fullmatched, the count exact. This file is under tools/testkit, so it is in every
 record's base key: an edit to it selects every file.
 
-Not admitted, and why (memo 89):
-- The UI harness's browser in the files that call run_page (tests/test_ui_bodypage.py, _browser, _files, _graph, _linker, _logic and
-  _schemas): run_page's page loads tools/ui/static/logic.js, tools/ui/static/app.js and tools/roadmap/viewer/marked.min.js by file:// URI,
-  so the browser reads repo files the traced process neither read nor wrote.
-- dump_dom's PowerShell in tests/test_roadmap_viewer.py and tests/test_roadmap_viewer_ui.py: its page loads tools/roadmap/viewer's d3.min.js,
-  marked.min.js and app.js and tools/ui/static/logic.js by file:// URI.
-- tests/test_roadmap_refs_query.py's cmd and fyedit, and tests/test_thread_validate.py's `python -I`: the brief keeps them untraceable.
+Since Amendment 3, AC1, run_page (tests/test_ui_harness.py) and the viewers' dump_dom pages (tests/test_roadmap_viewer.py and
+tests/test_roadmap_viewer_ui.py) inline the repo scripts the traced process reads, so every browser page is a temporary file and the browser
+entries cover all of these files (memo 89 finding 1 had kept 9 of them out). tests/test_testkit.py checks that no file of an entry turns a repo
+path into a file:// URI.
+
+Not admitted: tests/test_roadmap_refs_query.py's cmd and fyedit, and tests/test_thread_validate.py's `python -I` (AB4 item 5).
 """
 from __future__ import annotations
 
@@ -42,9 +41,6 @@ BROWSERS = r"msedge|chrome|chromium|chromium-browser|google-chrome|google-chrome
 UI_BROWSER_FILES = tuple(f"tests/test_ui_{n}.py" for n in (
     "bodypage", "browser", "data", "files", "graph", "home", "impact", "library", "lineage", "linked", "linker", "logic", "pages", "record",
     "render", "schemas", "why"))
-# Those of them that hand the browser only app_page's pages: no run_page, page_out, as_uri or dump_dom (tests/test_testkit.py checks it).
-UI_APP_PAGE_FILES = tuple(f"tests/test_ui_{n}.py" for n in (
-    "data", "home", "impact", "library", "lineage", "linked", "pages", "record", "render", "why"))
 # tests/test_roadmap_viewer.py's dump_dom, used by these three.
 DUMP_DOM_FILES = ("tests/test_landmark_picker.py", "tests/test_roadmap_viewer.py", "tests/test_roadmap_viewer_ui.py")
 
@@ -53,24 +49,24 @@ PROFILE_PS = ("$n = 0; Get-CimInstance Win32_Process -Filter \"Name='$env:FY_UI_
               "ForEach-Object { $n++; if ($env:FY_UI_KILL -eq '1') { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }; $n")
 
 ALLOWED = (
-    Child("ui-browser", UI_APP_PAGE_FILES, BROWSERS,
+    Child("ui-browser", UI_BROWSER_FILES, BROWSERS,
           ("--headless", "--disable-gpu", "--no-sandbox", "--user-data-dir=.+", "--remote-debugging-port=0", "--allow-file-access-from-files",
            r"--window-size=\d+,\d+", "--no-first-run", "--no-default-browser-check", "about:blank"),
-          "the UI harness's headless browser, started on about:blank; these files only load app_page's pages, which the traced process "
-          "writes to a temporary directory from App.handle's responses, so the browser reads no repo file"),
+          "the UI harness's headless browser, started on about:blank; it loads only pages the traced process writes to a temporary "
+          "directory (app_page from App.handle's responses, run_page with the repo scripts inline), so it reads no repo file"),
     Child("ui-profile-processes", UI_BROWSER_FILES, "powershell", ("-NoProfile", "-NonInteractive", "-Command", re.escape(PROFILE_PS)),
           "tests/test_ui_harness.py's profile_processes: lists (and may stop) the browser processes of one profile through "
           "Get-CimInstance; it opens no file"),
     Child("taskkill-by-pid", UI_BROWSER_FILES + DUMP_DOM_FILES, "taskkill", ("/F", "/T", "/PID", r"\d+"),
           "kills a process tree by its id when the headless browser hangs; it opens no file"),
-    Child("dump-dom-inline-page", ("tests/test_landmark_picker.py",), "powershell",
+    Child("dump-dom-inline-page", DUMP_DOM_FILES, "powershell",
           ("-NoProfile", "-NonInteractive", "-Command",
            r'\$p = Start-Process -FilePath "[^"]*[\\/](?:' + BROWSERS + r')(?:\.exe)?" -ArgumentList "--headless","--disable-gpu","--no-sandbox",'
            r'"--user-data-dir=[^"]+","--allow-file-access-from-files","--window-size=\d+,\d+","--virtual-time-budget=\d+","--dump-dom",'
-           r'"file:///[^"]+/h\.html" -RedirectStandardOutput "[^"]+" -RedirectStandardError "[^"]+" -Wait -PassThru -NoNewWindow; '
-           r'exit \$p\.ExitCode'),
-          "dump_dom's launcher runs the headless browser on h.html, which the traced process wrote to its temporary directory with the "
-          "picker's helper block inline (it read tools/landmark-picker/index.html itself); the page loads nothing by src or href"),
+           r'"file:///[^"]+/(?:h|harness|ui)\.html" -RedirectStandardOutput "[^"]+" -RedirectStandardError "[^"]+" -Wait -PassThru '
+           r'-NoNewWindow; exit \$p\.ExitCode'),
+          "dump_dom's launcher runs the headless browser on a page the traced process wrote to its temporary directory with every repo "
+          "script inline (the picker's helper block, or the viewer's scripts through inline_script); the page loads nothing by src or href"),
 )
 
 
