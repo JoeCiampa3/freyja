@@ -10,7 +10,8 @@ CONVENTIONS.md, so it works from any directory.
                                          traced process, longest first. --changed (the default) runs only the files whose recorded inputs
                                          changed and reuses the rest; --all runs everything fresh and rewrites the records; --quick: only the
                                          CAD, thread, roadmap, registry and conventions files; --ui: only the app's, the roadmap viewer's, fy's
-                                         and the conventions' files. Named files, --serial, -n or --pdb run one pytest directly, untraced
+                                         and the conventions' files. Named files, --serial, -n or --pdb run one pytest directly, untraced.
+                                         --rerun-cached is accepted as an alias of --all and says so
     fy check [--tier gate|advisory]      the model checks on the committed model and snapshot
     fy run <scenario>                    run sim/scenarios/<scenario>.yaml and write its run record
     fy sweep <spec>                      sweep pose parameters and record the static standing torques
@@ -120,6 +121,9 @@ def run_tests(root: Path, args: list) -> int:
     _use(root, "tools")
     serial = "--serial" in args
     build = "--no-build" not in args
+    if "--rerun-cached" in args:  # the retired `inputs` marker's option (test economy brief 1, T8), kept as an alias
+        print("fy test: --rerun-cached is now --all (the `inputs` marker is retired; --all runs every file fresh)")
+        args = ["--all", *(a for a in args if a not in ("--rerun-cached", "--all"))]
     args = [a for a in args if a not in ("--serial", "--no-build")]
     if build and run_builds(root):
         print("fy test: a build failed (above), so the suite was not run; --no-build skips the builds", file=sys.stderr)

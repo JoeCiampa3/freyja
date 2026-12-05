@@ -124,8 +124,6 @@ class Runner:
         self.jobs = jobs or workers()
         self.cache = self.root / CACHE_DIR
         self.trace = os.environ.get("FY_NO_TRACE", "") not in ("1", "true", "yes")
-        # Until T8 retires the `inputs` marker, a test it would skip on unchanged inputs runs: the records are what reuses a result now.
-        self.extra = ["--rerun-cached"] if _has_inputs_option(self.root) else []
 
     # ---- one file ----
 
@@ -145,7 +143,7 @@ class Runner:
             env.pop(TRACE_ENV, None)
         env[RESULT_ENV] = str(result)
         cmd = [sys.executable, "-m", "pytest", "--rootdir", str(self.root), "-c", str(self.root / "pytest.ini"), "-q", "-rfE",
-               "-p", "no:cacheprovider", "-p", "fy_result", *self.extra, *args, str(self.root / rel)]
+               "-p", "no:cacheprovider", "-p", "fy_result", *args, str(self.root / rel)]
         out = open(log, "w", encoding="utf-8", errors="replace")
         proc = subprocess.Popen(cmd, cwd=self.root, env=env, stdout=out, stderr=subprocess.STDOUT)
         return proc, out, time.monotonic(), result, log, trace_dir
@@ -275,12 +273,6 @@ class Runner:
         parts = [f"{c[k]} {k}" for k in COUNTED if c[k]] or ["nothing run"]
         reused = f"; reused {sum(r.values())} tests in {len(res.reused)} files" if res.reused else ""
         self.say(f"==== {', '.join(parts)} in {len(res.ran)} files{reused}; {res.wall:.1f} s ({self.jobs} at a time) ====")
-
-
-def _has_inputs_option(root) -> bool:
-    """Whether the repo's conftests register testkit's --rerun-cached option (this repo's do; a fixture repo's may not)."""
-    return any("testkit" in p.read_text(encoding="utf-8", errors="replace") for p in Path(root).glob("*/conftest.py")) or \
-        ((Path(root) / "conftest.py").exists() and "testkit" in (Path(root) / "conftest.py").read_text(encoding="utf-8", errors="replace"))
 
 
 def _read_json(path):

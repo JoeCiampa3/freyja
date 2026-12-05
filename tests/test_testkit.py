@@ -1,8 +1,9 @@
 """
-tools/testkit: the input-keyed skip of marked tests, the tree key and the last-full-run record (memo 61).
+tools/testkit: the tree key, the worker count, the builds before a run, the tracer, the dependency records and the runner (test economy
+brief 1), and the nightly script.
 
-Every case runs pytest in a throwaway git repository whose conftest registers the real plugin, so nothing here depends on this repo's own
-tests or reads its cache. Run from the repo root:
+The runner's cases run in a throwaway git repository, so nothing here depends on this repo's own tests or reads its cache. Run from the
+repo root:
     python -m pytest tests/test_testkit.py
 """
 import hashlib
@@ -21,31 +22,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import testkit  # noqa: E402
 
-CONFTEST = f"""import sys
-sys.path.insert(0, {str(REPO / 'tools')!r})
-import testkit.plugin as tk
-
-
-def pytest_addoption(parser):
-    tk.add_options(parser)
-
-
-def pytest_configure(config):
-    tk.register(config)
-"""
-
-TEST_FILE = """import pathlib
-import pytest
-
-HERE = pathlib.Path(__file__).resolve().parent
-
-
-@pytest.mark.inputs("src")
-def test_marked():
-    assert (HERE.parent / "src" / "a.txt").read_text() != "bad"
-
-
-def test_plain():
+TEST_FILE = """def test_plain():
     pass
 """
 
@@ -68,9 +45,8 @@ def repo(tmp_path):
     (root / "tests").mkdir()
     (root / "checks").mkdir()
     (root / "docs" / "memos").mkdir(parents=True)
-    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\nmarkers =\n    inputs(*paths): the repo paths the result depends on\n")
+    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\n")
     (root / ".gitignore").write_text(".fy-cache/\n__pycache__/\n.pytest_cache/\nignored.bin\n")
-    (root / "conftest.py").write_text(CONFTEST)
     (root / "src" / "a.txt").write_text("good")
     (root / "src" / "b.txt").write_text("b")
     (root / "other.txt").write_text("o")
@@ -86,99 +62,24 @@ def repo(tmp_path):
     return root
 
 
-def run(root, *args):
-    """Run pytest in the throwaway repo; return (counts from the last line, whole output)."""
-    out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider", *args], cwd=root, capture_output=True, text=True, encoding="utf-8")
-    text = out.stdout + out.stderr
-    tail = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ""
-    return {k.rstrip("s"): int(n) for n, k in re.findall(r"(\d+) (passed|failed|skipped|errors|error)", tail)}, text
+# ---- the inputs marker is retired (test economy brief 1, T8) ----
 
-
-def store(root):
-    return json.loads((root / ".fy-cache" / "inputs.json").read_text(encoding="utf-8"))["passed"]
-
-
-# ---- the input-keyed skip ---------------------------------------------------------------------------------------------------------
-
-def test_a_marked_test_that_passed_is_skipped_while_its_inputs_are_unchanged_and_says_why(repo):
-    first, _ = run(repo)
-    assert first == {"passed": 3}
-    assert list(store(repo)) == ["tests/test_x.py::test_marked"]  # only the marked test is recorded
-    second, text = run(repo)
-    assert second == {"passed": 2, "skipped": 1}
-    assert "inputs unchanged since this test last passed" in text and "--rerun-cached" in text
-    assert re.search(r"inputs sha256:[0-9a-f]{12}", text)
-    assert "1 skipped on unchanged inputs" in text
-
-
-@pytest.mark.parametrize("edit", ["src/a.txt", "src/b.txt", "tests/test_x.py", "new file under src", "pytest.ini"])
-def test_any_change_to_a_declared_input_or_to_the_test_file_runs_it_again(repo, edit):
-    run(repo)
-    if edit == "new file under src":
-        (repo / "src" / "c.txt").write_text("new")  # untracked but not ignored: it counts
-    elif edit == "tests/test_x.py":
-        (repo / edit).write_text(TEST_FILE + "\n# edited\n")
-    elif edit == "pytest.ini":
-        (repo / edit).write_text((repo / edit).read_text() + "# edited\n")
-    else:
-        (repo / edit).write_text("changed")
-    assert run(repo)[0] == {"passed": 3}
-    assert run(repo)[0] == {"passed": 2, "skipped": 1}  # and the new key is recorded
-
-
-def test_a_change_outside_the_declared_inputs_leaves_it_skipped(repo):
-    run(repo)
-    (repo / "other.txt").write_text("changed")
-    (repo / "src" / "ignored.bin").write_text("gitignored files are not inputs")
-    assert run(repo)[0] == {"passed": 2, "skipped": 1}
-
-
-def test_a_failing_test_is_never_recorded_and_a_recorded_pass_is_forgotten_when_it_fails(repo):
-    run(repo)
-    (repo / "src" / "a.txt").write_text("bad")
-    assert run(repo)[0] == {"passed": 2, "failed": 1}
-    assert store(repo) == {}
-    assert run(repo)[0] == {"passed": 2, "failed": 1}  # still run, still failing: a failure is never skipped
-    (repo / "src" / "a.txt").write_text("good")
-    assert run(repo)[0] == {"passed": 3}  # mutation: going back to the first key does not find the old pass
-
-
-def test_rerun_cached_runs_a_test_whose_inputs_are_unchanged(repo):
-    run(repo)
-    assert run(repo, "--rerun-cached")[0] == {"passed": 3}
-
-
-def test_a_marker_whose_path_names_no_file_is_an_error_that_names_the_path(repo):
-    p = repo / "tests" / "test_x.py"
-    p.write_text(TEST_FILE.replace('inputs("src")', 'inputs("src", "no/such/dir")'))
-    counts, text = run(repo)
-    assert counts == {"passed": 2, "error": 1}
-    assert "no/such/dir" in text and "names no file" in text
-    assert not (repo / ".fy-cache" / "inputs.json").exists() or store(repo) == {}
-
-
-def test_a_marker_without_paths_is_an_error(repo):
-    p = repo / "tests" / "test_x.py"
-    p.write_text(TEST_FILE.replace('inputs("src")', "inputs()"))
-    counts, text = run(repo)
-    assert counts == {"passed": 2, "error": 1} and "at least one path" in text
-
-
-def test_passes_are_recorded_and_skipped_under_xdist(repo):
-    pytest.importorskip("xdist")
-    assert run(repo, "-n", "2")[0] == {"passed": 3}
-    assert list(store(repo)) == ["tests/test_x.py::test_marked"]
-    assert run(repo, "-n", "2")[0] == {"passed": 2, "skipped": 1}
-
-
-def test_a_class_marker_covers_its_methods_and_skips_the_class_setup(repo):
-    (repo / "tests" / "test_x.py").write_text(
-        "import unittest\nimport pytest\n\n\n@pytest.mark.inputs('src/a.txt')\nclass T(unittest.TestCase):\n"
-        "    @classmethod\n    def setUpClass(cls):\n        print('SETUP RAN')\n\n    def test_one(self):\n        pass\n\n    def test_two(self):\n        pass\n")
-    counts, text = run(repo, "-s")
-    assert counts == {"passed": 3} and "SETUP RAN" in text
-    counts, text = run(repo, "-s")
-    assert counts == {"passed": 1, "skipped": 2} and "SETUP RAN" not in text
+def test_the_inputs_marker_its_skip_and_its_store_are_gone():
+    """The dependency records reuse a result now (CONVENTIONS section 7), more narrowly than the marker did (memo 61 finding 5): nothing
+    skips a test on a key of its own, no conftest registers a plugin, and no test names its inputs by hand."""
+    assert not (REPO / "tools" / "testkit" / "plugin.py").exists()
+    assert not (REPO / "tests" / "input_sets.py").exists()
+    for name in ("inputs_key", "passed_store", "record_passes", "InputsError", "select", "INPUTS_FILE", "INPUTS_SCHEMA", "ALWAYS"):
+        assert not hasattr(testkit, name), name
+    assert not hasattr(runner, "_has_inputs_option")
+    assert "--rerun-cached" not in (REPO / "tools" / "testkit" / "runner.py").read_text(encoding="utf-8")
+    assert not re.search(r"^\s*inputs\(", (REPO / "pytest.ini").read_text(encoding="utf-8"), re.M)
+    for conftest in ("tests/conftest.py", "checks/conftest.py"):
+        text = (REPO / conftest).read_text(encoding="utf-8")
+        assert "testkit.plugin" not in text and "rerun-cached" not in text, conftest
+    marked = sorted(p.relative_to(REPO).as_posix() for d in ("tests", "checks") for p in (REPO / d).rglob("*.py")
+                    if p.name != "test_testkit.py" and re.search(r"mark\.inputs\b|\binput_sets\b", p.read_text(encoding="utf-8")))
+    assert marked == []
 
 
 # ---- the tree key -----------------------------------------------------------------------------------------------------------------
@@ -208,14 +109,6 @@ def test_the_tree_key_ignores_memos_the_state_file_and_gitignored_files(repo):
     assert testkit.tree_key(repo) == k0
     (repo / "docs" / "other.md").write_text("any other file under docs counts\n")
     assert testkit.tree_key(repo) != k0
-
-
-def test_the_store_is_deterministic_text(repo):
-    run(repo)
-    for name in ("inputs.json",):
-        raw = (repo / ".fy-cache" / name).read_bytes()
-        assert b"\r" not in raw and raw.endswith(b"\n")
-        assert json.dumps(json.loads(raw), indent=1, sort_keys=True).encode() + b"\n" == raw
 
 
 # ---- the worker cap (shoulder-room brief, Amendment 1, T0a; memo 68 finding 4) ----
@@ -455,9 +348,8 @@ def suite(tmp_path):
     root = tmp_path / "s"
     for d in ("src", "tests", "checks", "docs/memos"):
         (root / d).mkdir(parents=True)
-    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\nmarkers =\n    inputs(*paths): the repo paths the result depends on\n")
+    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\n")
     (root / ".gitignore").write_text(".fy-cache/\n__pycache__/\n")
-    (root / "conftest.py").write_text(CONFTEST)
     for n in ("a", "b"):
         (root / "src" / f"{n}.txt").write_text(n)
         (root / "tests" / f"test_{n}.py").write_text(READS.format(name=n))

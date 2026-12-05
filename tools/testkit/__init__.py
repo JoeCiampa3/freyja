@@ -2,7 +2,7 @@
 testkit: what `fy test` and `fy state` use to avoid repeating a test run whose inputs have not changed (memo 61). Staleness is a hash
 mismatch (CONVENTIONS section 1), here applied to test results. Nothing in this module depends on time.
 
-Three things, and `build_generated`, which `fy test` and `fy state` call before a suite run (test economy brief 1, T2):
+Two things, and `build_generated`, which `fy test` and `fy state` call before a suite run (test economy brief 1, T2):
 
 1. The tree key. `tree_key(root)` is the sha256 of the path and content of every file git tracks or would track (untracked and not
    ignored) in the working tree, leaving out NEUTRAL: docs/STATE.md, which `fy state` writes, and docs/memos/, which is written after the
@@ -13,15 +13,8 @@ Three things, and `build_generated`, which `fy test` and `fy state` call before 
    own pytest process and is what `fy test` and `fy state` call. `.fy-cache/last-all.json` (written by `fy test --all`) keeps the tree
    key beside HEAD.
 
-3. The input-keyed skip (testkit/plugin.py). A test marked `@pytest.mark.inputs("tools/envelope", "data/makehuman", ...)` names every
-   repo path its result depends on. When it passes, the hash of those files is stored in `.fy-cache/inputs.json`; while the hash is
-   unchanged the test is skipped with a reason that says so, and `--rerun-cached` runs it. The key always includes the test's own file
-   and ALWAYS (the pinned requirements, pytest.ini, the conftests, this package) and the Python version. A failure is never skipped
-   and forgets the stored pass.
-
-The skip is sound only if the marker's list is complete: a file the test reads that is not under a listed path can change without the
-test running. List directories generously. Files git ignores are not inputs (the envelope's voxel cache, the processed gait arrays);
-a test that depends on one must not carry the marker.
+The `inputs` marker and its skip on unchanged inputs (memo 61) are retired (test economy brief 1, T8): the records cover what it did, more
+narrowly, and need no hand-kept list of paths.
 """
 from __future__ import annotations
 
@@ -33,13 +26,9 @@ import sys
 from pathlib import Path
 
 CACHE_DIR = ".fy-cache"
-INPUTS_FILE = "inputs.json"
-INPUTS_SCHEMA = "fy-inputs-cache/1"
 
 # Left out of the tree key: a trailing slash names a directory.
 NEUTRAL = ("docs/STATE.md", "docs/memos/")
-# Part of every input key when present: what decides how any test runs.
-ALWAYS = ("requirements.txt", "pytest.ini", "tests/conftest.py", "checks/conftest.py", "tools/testkit")
 
 
 # How `fy test` and `fy state` spread the suite over pytest-xdist's workers: one file on one worker at a time, because module-scoped fixtures
@@ -87,10 +76,6 @@ def build_generated(root, say=print) -> int:
     return 0
 
 
-class InputsError(ValueError):
-    """An `inputs` marker that cannot be turned into a key."""
-
-
 def repo_files(root) -> list:
     """Repo-relative posix paths of every file in the working tree that git tracks or would track, sorted."""
     out = subprocess.run(["git", "ls-files", "-c", "-o", "--exclude-standard", "-z"], cwd=root, check=True, capture_output=True).stdout
@@ -124,28 +109,7 @@ def tree_key(root, neutral=NEUTRAL) -> str:
     return _key(root, [n for n in repo_files(root) if not any(_under(n, x) if x.endswith("/") else n == x for x in neutral)])
 
 
-def select(files, paths) -> list:
-    """The files under each path (a file or a directory, repo-relative); a path that names none is an error."""
-    out = set()
-    for p in paths:
-        q = str(p).replace("\\", "/").strip("/")
-        hit = [n for n in files if _under(n, q)]
-        if not hit:
-            raise InputsError(f"inputs path {str(p)!r} names no file that git tracks or would track")
-        out.update(hit)
-    return sorted(out)
-
-
-def inputs_key(root, paths, files=None) -> str:
-    files = repo_files(root) if files is None else files
-    if not paths:
-        raise InputsError("the inputs marker needs at least one path")
-    names = set(select(files, paths)) | {n for n in files if any(_under(n, a) for a in ALWAYS)}
-    version = "%d.%d.%d" % sys.version_info[:3]
-    return hashlib.sha256(f"{_key(root, names)}|python {version}".encode("ascii")).hexdigest()
-
-
-# ---- the two files under .fy-cache ----------------------------------------------------------------------------------------------
+# ---- reading and writing the files under .fy-cache ---------------------------------------------------------------------------------
 
 def _read(path: Path, schema: str):
     try:
@@ -161,17 +125,3 @@ def _write(path: Path, data: dict):
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, indent=1, sort_keys=True) + "\n")
     os.replace(tmp, path)
-
-
-def passed_store(root) -> dict:
-    """node id -> the input key it last passed on."""
-    data = _read(Path(root) / CACHE_DIR / INPUTS_FILE, INPUTS_SCHEMA)
-    return dict(data["passed"]) if data and isinstance(data.get("passed"), dict) else {}
-
-
-def record_passes(root, passed: dict, forget=()):
-    store = passed_store(root)
-    for nodeid in forget:
-        store.pop(nodeid, None)
-    store.update(passed)
-    _write(Path(root) / CACHE_DIR / INPUTS_FILE, {"schema": INPUTS_SCHEMA, "passed": store})

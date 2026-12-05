@@ -225,6 +225,21 @@ class BuildsFirst(unittest.TestCase):
             self.assertNotIn("--no-build", argv)
             self.assertEqual("--quick" in args, any(a.endswith("test_cad_lib.py") for a in argv), args)  # --quick still means the subset
 
+    def test_rerun_cached_is_an_alias_of_all_that_says_so_in_one_line(self):
+        """Test economy brief 1, T8: the `inputs` marker is retired, and `--rerun-cached` is kept as an accepted alias of `--all`."""
+        import contextlib
+        import io
+        for args in (["--rerun-cached"], ["--rerun-cached", "--no-build"]):
+            out = io.StringIO()
+            with mock.patch.object(cli, "run_builds", return_value=0), \
+                    mock.patch.object(cli, "run_suite", return_value=0) as s, contextlib.redirect_stdout(out):
+                self.assertEqual(cli.run_tests(REPO, list(args)), 0, args)
+            self.assertEqual(s.call_args.args[1:], ("all", None, []), args)
+            lines = out.getvalue().splitlines()
+            self.assertEqual(len(lines), 1, lines)
+            self.assertIn("--rerun-cached", lines[0])
+            self.assertIn("--all", lines[0])
+
     def test_run_builds_calls_testkit_with_the_root(self):
         with mock.patch.object(testkit, "build_generated", return_value=0) as g:
             self.assertEqual(cli.run_builds(REPO), 0)

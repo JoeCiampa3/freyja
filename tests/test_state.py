@@ -449,23 +449,11 @@ cd "$(git rev-parse --show-toplevel)"
 git add -- roadmap/state.json roadmap/STATUS.md
 """
 
-FIXTURE_CONFTEST = f"""import sys
-sys.path.insert(0, {str(REPO / 'tools')!r})
-import testkit.plugin as tk
-
-
-def pytest_addoption(parser):
-    tk.add_options(parser)
-
-
-def pytest_configure(config):
-    tk.register(config)
-"""
 
 
 @pytest.fixture()
 def hooked(tmp_path):
-    """A repo with a real roadmap (tools/roadmap's fixture generator), a two-file suite that registers testkit, and a pre-commit hook that
+    """A repo with a real roadmap (tools/roadmap's fixture generator), a two-file suite, and a pre-commit hook that
     rebuilds and stages the roadmap's generated files as .githooks/pre-commit does."""
     from roadmap import fixture as roadmap_fixture
     root = tmp_path / "h"
@@ -473,7 +461,6 @@ def hooked(tmp_path):
     for d in ("tests", "checks", ".githooks", "docs/briefs"):
         (root / d).mkdir(parents=True, exist_ok=True)
     (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests checks\n")
-    (root / "conftest.py").write_text(FIXTURE_CONFTEST)
     (root / "tests" / "test_a.py").write_text("def test_a():\n    pass\n")
     (root / "tests" / "test_reads_state.py").write_text(
         "import pathlib\n\n\ndef test_state_json_has_nodes():\n    assert pathlib.Path(__file__).resolve().parents[1].joinpath('roadmap', 'state.json').read_text()\n")

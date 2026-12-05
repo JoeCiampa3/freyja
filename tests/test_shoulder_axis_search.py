@@ -15,8 +15,6 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from input_sets import SHOULDER  # noqa: E402
 SPEC = importlib.util.spec_from_file_location("shoulder_axis_search", ROOT / "analysis" / "shoulder_axis_search.py")
 sas = importlib.util.module_from_spec(SPEC)
 sys.modules["shoulder_axis_search"] = sas
@@ -326,7 +324,6 @@ def test_v5_the_20000_and_80000_seeded_optima_agree(result):
     assert v5["angle_between_deg"] < 0.1 and v5["sigma_difference"] < 1e-6 and v5["pass"]
 
 
-@pytest.mark.inputs(*SHOULDER)
 def test_v6_a_fresh_build_equals_the_committed_file_byte_for_byte():
     """V6: the committed file was written by a separate run; an in-process build must equal it byte for byte."""
     assert sas.render(sas.build(ROOT)) == (ROOT / sas.OUT).read_text(encoding="utf-8")
