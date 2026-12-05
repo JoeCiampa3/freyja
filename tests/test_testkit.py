@@ -241,7 +241,7 @@ def test_a_git_child_is_recorded_with_its_directory_and_any_other_child_or_an_is
             "subprocess.run(['cmd', '/c', 'ver'], capture_output=True)\n"
             "subprocess.run([sys.executable, '-I', '-c', 'pass'])\n")
     raw = traced(tmp_path, code)
-    assert _has(raw["g"], tree)
+    assert {(os.path.normcase(c), a) for c, a in raw["g"]} == {(os.path.normcase(str(tree)), ("status",))}  # its directory and its argv (AB5)
     assert any("-I" in u for u in raw["u"])
     assert not raw["c"]  # platform's `cmd /c ver`, which importing mujoco runs, reads no file
     raw = traced(tmp_path, "import subprocess\nsubprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
@@ -339,6 +339,118 @@ def test_the_files_whose_browser_is_admitted_load_no_repo_file_into_it():
     assert "src=" not in harness and "href=" not in harness  # the dump-dom entry's reason: the page it loads is all inline
 
 
+# ---- the git key (Amendment 2, AB5) ------------------------------------------------------------------------------------------------
+
+def _gk(root, *args, cwd=""):
+    return deps.git_read_key(root, cwd, list(args))
+
+
+def test_git_ls_files_is_keyed_by_the_list_under_its_pathspec(repo):
+    k = _gk(repo, "ls-files", "src")
+    (repo / "other2.txt").write_text("x")
+    git(repo, "add", "other2.txt")  # outside the pathspec
+    (repo / "src" / "a.txt").write_text("edited")  # ls-files lists names, not content
+    (repo / "src" / "c.txt").write_text("c")  # untracked: plain ls-files does not list it
+    assert _gk(repo, "ls-files", "src") == k
+    git(repo, "add", "src/c.txt")
+    assert _gk(repo, "ls-files", "src") != k
+    k = _gk(repo, "ls-files", "-o", "--exclude-standard")
+    (repo / "ignored.bin").write_text("i")
+    assert _gk(repo, "ls-files", "-o", "--exclude-standard") == k
+    (repo / "new.txt").write_text("n")
+    assert _gk(repo, "ls-files", "-o", "--exclude-standard") != k
+    assert _gk(repo, "ls-files", cwd="src") != _gk(repo, "ls-files")  # run where it ran
+
+
+def test_git_rev_parse_log_and_show_are_keyed_by_head_and_the_index_and_not_by_the_working_tree(repo):
+    def keys():
+        return [_gk(repo, "rev-parse", "HEAD"), _gk(repo, "log", "-1", "--format=%H"), _gk(repo, "show", "HEAD:src/a.txt"),
+                _gk(repo, "--no-optional-locks", "-c", "core.quotepath=off", "rev-parse", "--show-toplevel")]
+    k = keys()
+    assert None not in k
+    (repo / "src" / "a.txt").write_text("edited")
+    (repo / "new.txt").write_text("n")
+    assert keys() == k
+    git(repo, "add", "new.txt")
+    k2 = keys()
+    assert all(a != b for a, b in zip(k, k2))  # the index changed
+    git(repo, "commit", "-q", "-m", "n")
+    assert all(a != b for a, b in zip(k2, keys()))  # HEAD moved
+    k3 = _gk(repo, "log", "--format=%H", "--", "src/a.txt")
+    (repo / "src" / "a.txt").write_text("edited again")  # a named path: its status and content are in the key
+    assert _gk(repo, "log", "--format=%H", "--", "src/a.txt") != k3
+
+
+def test_git_diff_and_status_are_keyed_by_the_status_and_content_of_the_paths_they_name(repo):
+    named, whole = _gk(repo, "status", "--porcelain", "--", "src"), _gk(repo, "diff")
+    (repo / "other.txt").write_text("o2")
+    assert _gk(repo, "status", "--porcelain", "--", "src") == named
+    assert _gk(repo, "diff") != whole  # no pathspec: the whole tree
+    (repo / "src" / "a.txt").write_text("edit 1")
+    k1 = _gk(repo, "status", "--porcelain", "--", "src")
+    assert k1 != named
+    (repo / "src" / "a.txt").write_text("edit 2")  # the same status letters, other content: a diff would differ
+    assert _gk(repo, "status", "--porcelain", "--", "src") != k1
+    d, s = _gk(repo, "diff", "HEAD"), _gk(repo, "status", "--porcelain")
+    (repo / "untracked.txt").write_text("u")
+    assert _gk(repo, "diff", "HEAD") == d  # a diff does not show an untracked file
+    assert _gk(repo, "status", "--porcelain") != s
+
+
+def test_git_config_is_keyed_by_the_repos_and_the_users_config_files(repo, tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
+    k = _gk(repo, "config", "user.name")
+    (repo / "src" / "a.txt").write_text("edited")
+    git(repo, "add", "src/a.txt")
+    assert _gk(repo, "config", "user.name") == k
+    git(repo, "config", "x.y", "1")
+    k2 = _gk(repo, "config", "user.name")
+    assert k2 != k
+    (home / ".gitconfig").write_text("[x]\n\tz = 2\n")
+    k3 = _gk(repo, "config", "user.name")
+    assert k3 != k2
+    (home / ".config" / "git").mkdir(parents=True)
+    (home / ".config" / "git" / "config").write_text("[x]\n\tw = 3\n")
+    assert _gk(repo, "config", "user.name") != k3
+
+
+def test_any_other_git_subcommand_in_the_repo_leaves_its_file_untraceable_and_one_outside_the_repo_is_not_keyed(repo, tmp_path):
+    assert _gk(repo, "check-ignore", "-q", "x") is None and _gk(repo, "rev-list", "HEAD") is None and _gk(repo) is None
+    (repo / "tests" / "test_x.py").write_text(TEST_FILE)
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "u": set(), "c": set(), "processes": 1,
+           "g": {(str(repo), ("check-ignore", "-q", "x")), (str(repo / "src"), ("rev-parse", "HEAD")), (str(outside), ("worktree", "add"))}}
+    rec = deps.record(repo, raw, "tests/test_x.py", deps.Hasher(repo), "b", {}, {}, 0, 0)
+    assert rec["untraceable"] == ["git check-ignore: not a subcommand the records can key (Amendment 2, AB5)"]
+    assert rec["git"] == {json.dumps(["src", ["rev-parse", "HEAD"]]): _gk(repo, "rev-parse", "HEAD", cwd="src")}
+
+
+HEAD_READER = """import pathlib, subprocess
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_head():
+    assert subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+"""
+
+
+def test_a_commit_selects_a_rev_parse_head_reader_and_an_unstaged_edit_does_not(suite):
+    (suite / "tests" / "test_head.py").write_text(HEAD_READER)
+    git(suite, "add", "tests/test_head.py")
+    git(suite, "commit", "-q", "-m", "a HEAD reader")
+    go(suite)
+    (suite / "docs" / "memos" / "memo1.md").write_text("edited\n")
+    assert go(suite)[0].ran == {}  # nothing reads the memo, and HEAD and the index have not moved
+    git(suite, "commit", "-q", "-am", "edit a memo")
+    res, said = go(suite)
+    assert res.selected == {"tests/test_head.py": "what `git rev-parse HEAD` reads changed"}
+    assert "run   tests/test_head.py: what `git rev-parse HEAD` reads changed" in said
+
+
 def test_the_record_keeps_the_repos_paths_and_the_external_ones_and_drops_the_temporary_directory_and_python(tmp_path, tree, monkeypatch):
     ext = tmp_path / "ext"  # tmp_path is under the temporary directory, which the record drops: stand in an outside directory for it
     ext.mkdir()
@@ -354,7 +466,7 @@ def test_the_record_keeps_the_repos_paths_and_the_external_ones_and_drops_the_te
     assert list(rec["external"]) == [str(ext / "raw.csv")] and rec["external"][str(ext / "raw.csv")][0] == 1
     assert rec["listings"] == {"listed": deps.listing(tree / "listed")}
     assert rec["probes"] == {"absent": False} and rec["external_probes"] == {str(ext / "probe"): False}
-    assert rec["writes"] == ["out.txt"] and rec["untraceable"] == [] and rec["git"] is None
+    assert rec["writes"] == ["out.txt"] and rec["untraceable"] == [] and rec["git"] == {}
     assert rec["self"] == hashlib.sha256(b"x").hexdigest()
     none = deps.record(tree, {**raw, "processes": 0}, "own.py", h, "b", {}, {}, 0, 0)
     assert none["untraceable"] == ["no trace was written (the tracer did not run in this file's process)"]
@@ -398,7 +510,8 @@ def test_the_environment_inventory_names_every_variable_the_code_reads():
     tracer's own and the ones a test sets for a child it starts. A new read that is not in the inventory fails here."""
     own = {"FY_TRACE", "FY_RESULT", "FY_NO_TRACE", "PYTEST_XDIST_AUTO_NUM_WORKERS", "PYTHONPATH", "FREYJA_PYTHON", "FY_UI_EXE",
            "FY_UI_PROFILE", "FY_UI_KILL", "FREYJA_X", "SYSTEMROOT", "FOO",
-           "FY_UNKEYED_TEST_VAR"}  # the trace-hole fixture below reads it on purpose: unkeyed is the point
+           "FY_UNKEYED_TEST_VAR",  # the trace-hole fixture below reads it on purpose: unkeyed is the point
+           "HOME", "XDG_CONFIG_HOME"}  # deps.git_read_key's: they choose the user's git config files, whose content is the key (AB5)
     found = set()
     for d in ("tools", "analysis", "sim/scripts", "tests", "checks"):
         for p in (REPO / d).rglob("*.py"):

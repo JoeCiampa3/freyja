@@ -10,7 +10,8 @@ The store is `.fy-cache/deps.json` (schema `fy-deps/1`, gitignored, per clone). 
     external     {abs path: [size, mtime_ns] | null}   files outside the repo, the venv, the standard library and the temporary directory that
                                           it read (the Camargo raw directory); null when absent. Directories listed there are keyed by their
                                           names under external_listings, and paths only probed there by existence under external_probes
-    git          sha256 | null            `git ls-files -z` of the repo, when a git child ran with its working directory inside the repo
+    git          {[cwd, args]: sha256}    each git command a process ran with its working directory inside the repo, keyed by what it reads
+                                          (git_read_key; Amendment 2, AB5). A subcommand outside that list makes the file untraceable
     untraceable  [reason, ...]            a child process the tracer cannot follow and allow.py does not admit for this file, and the like:
                                           the file is always selected
     children     [entry, ...]             the allow.py entries that admitted a child of this run (Amendment 2, AB4; reported, not keyed)
@@ -143,9 +144,99 @@ def env_key(environ=None) -> dict:
     return {k: hashlib.sha256(("set\0" + environ[k]).encode("utf-8") if k in environ else b"unset").hexdigest()[:16] for k in ENV_VARS}
 
 
-def git_key(root) -> str:
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True).stdout
-    return hashlib.sha256(out).hexdigest()
+# ---- the git key (Amendment 2, AB5): each git command the run started in the repo, keyed by what that command reads ------------------
+
+# Global options that take a value. -C is not among them: the tracer has already moved the command's directory by it.
+GIT_VALUED = ("-c", "--git-dir", "--work-tree", "--namespace", "--super-prefix", "--config-env")
+GIT_HEAD = ("rev-parse", "log", "show")  # HEAD, the index, and the status and content of the paths they name
+GIT_TREE = {"diff": "no", "status": "all"}  # the same, and the whole tree when they name no path (diff does not show untracked files)
+UNKEYED_GIT = "not a subcommand the records can key (Amendment 2, AB5)"
+
+
+def git_split(args):
+    """(the global options, the subcommand or None, its arguments)."""
+    args, glob, i = list(args), [], 0
+    while i < len(args) and args[i].startswith("-"):
+        if args[i] == "-C":
+            i += 2
+            continue
+        n = 2 if args[i] in GIT_VALUED else 1
+        glob += args[i:i + n]
+        i += n
+    return (glob, args[i], args[i + 1:]) if i < len(args) else (glob, None, [])
+
+
+def _git(cwd, *args) -> bytes:
+    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True)
+    return str(r.returncode).encode("ascii") + b"\0" + r.stdout
+
+
+def _named_paths(rest, cwd):
+    """What a command names as paths: everything after `--`, else the arguments that are not options and exist under its directory."""
+    if "--" in rest:
+        return rest[rest.index("--") + 1:]
+    return [a for a in rest if not a.startswith("-") and os.path.exists(os.path.join(cwd, a))]
+
+
+def _status(cwd, glob, paths, untracked) -> bytes:
+    """`git status` of these paths, and the content of every path it reports, so that a second edit to a modified file changes the key."""
+    out = _git(cwd, *glob, "--no-optional-locks", "status", "--porcelain=v1", "-z", f"--untracked-files={untracked}", "--", *paths)
+    top = _git(cwd, "rev-parse", "--show-toplevel").split(b"\0", 1)[1].decode("utf-8", "replace").strip()
+    names = out.split(b"\0", 1)[1].split(b"\0") if b"\0" in out else []
+    h = hashlib.sha256(out)
+    skip = False
+    for entry in names:
+        if skip or len(entry) < 4:
+            skip = False
+            continue
+        skip = entry[:1] in (b"R", b"C")  # a rename or copy: the next entry is its source
+        p = os.path.join(top, entry[3:].decode("utf-8", "replace"))
+        try:
+            h.update(hashlib.sha256(open(p, "rb").read()).digest() if os.path.isfile(p) else b"-")
+        except OSError:
+            h.update(b"?")
+    return h.hexdigest().encode("ascii")
+
+
+def _config_files(cwd):
+    gd = _git(cwd, "rev-parse", "--git-dir").split(b"\0", 1)[1].decode("utf-8", "replace").strip()
+    home = os.environ.get("HOME") or os.path.expanduser("~")
+    xdg = os.environ.get("XDG_CONFIG_HOME") or os.path.join(home, ".config")
+    return (("repo", os.path.join(cwd, gd, "config") if gd else None), ("user", os.path.join(home, ".gitconfig")),
+            ("xdg", os.path.join(xdg, "git", "config")))
+
+
+def git_read_key(root, cwd, args) -> str | None:
+    """The key of one git command run in `cwd` (repo-relative POSIX, "" for the root) with `args` (after `git`), from what it reads; None
+    for a subcommand outside AB5's list, which leaves its file untraceable.
+      ls-files               the same command's output, run again where it ran: the list under its pathspec
+      rev-parse, log, show   HEAD (and every ref), the index (`ls-files -s`), and the status and content of the paths they name
+      diff, status           the same; with no path named, of the whole tree (diff: tracked files only)
+      config                 the repo's config file and the user's (~/.gitconfig and the XDG one), by content"""
+    glob, sub, rest = git_split(args)
+    where = os.path.join(str(root), *cwd.split("/")) if cwd else str(root)
+    if not os.path.isdir(where):
+        return "missing"
+    h = hashlib.sha256(f"{sub}\n".encode("utf-8"))
+    if sub == "ls-files":
+        h.update(_git(where, *glob, "ls-files", *rest))
+    elif sub in GIT_HEAD or sub in GIT_TREE:
+        for q in (("rev-parse", "HEAD"), ("symbolic-ref", "-q", "HEAD"), ("show-ref",), ("ls-files", "-s", "-z")):
+            h.update(_git(where, *q) + b"\1")
+        paths = _named_paths(rest, where)
+        if sub in GIT_TREE:
+            h.update(_status(where, glob, paths or [":/"], GIT_TREE[sub]))
+        elif paths:
+            h.update(_status(where, glob, paths, "all"))
+    elif sub == "config":
+        for label, p in _config_files(where):
+            try:
+                h.update(label.encode("ascii") + b"\0" + hashlib.sha256(open(p, "rb").read()).digest() if p else b"-")
+            except OSError:
+                h.update(label.encode("ascii") + b"\0missing")
+    else:
+        return None
+    return h.hexdigest()
 
 
 # ---- from the trace directory to a record ------------------------------------------------------------------------------------------
@@ -164,7 +255,9 @@ def collect(trace_dir) -> dict:
             kind = item[0] if item else None
             if kind == "p":
                 raw["p"].setdefault(item[1], bool(item[2]))
-            elif kind in ("r", "w", "l", "g", "u"):
+            elif kind == "g":
+                raw["g"].add((item[1], tuple(item[2]) if len(item) > 2 else None))
+            elif kind in ("r", "w", "l", "u"):
                 raw[kind].add(item[1])
             elif kind == "c" and len(item) > 2:
                 raw["c"].add((item[1], tuple(item[2])))
@@ -229,10 +322,19 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
         rel = places.rel(p)
         if rel is not None and not rel.startswith(CACHE_DIR + "/"):
             writes.add(once(rel))
-    git = None
-    if any(places.rel(c) is not None or _norm(c) == _norm(places.root) for c in raw["g"]):
-        git = git_key(root)
-    untraceable, children = set(raw["u"]), set()
+    git, untraceable, children = {}, set(raw["u"]), set()
+    for c, args in raw["g"]:
+        cwd = "" if _norm(c) == _norm(places.root) else places.rel(c)
+        if cwd is None:
+            continue  # a git command in a repo of the test's own making, outside this one
+        if args is None:
+            untraceable.add("a git child recorded without its arguments")
+            continue
+        key = git_read_key(root, cwd, args)
+        if key is None:
+            untraceable.add(f"git {git_split(args)[1] or '(no subcommand)'}: {UNKEYED_GIT}")
+        else:
+            git[json.dumps([cwd, list(args)])] = key
     for name, argv in raw.get("c", ()):
         entry = allow.admitted(own, name, argv, root)
         if entry is None:
@@ -249,7 +351,7 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
         "external": {k: external(k) for k in sorted(ext)},
         "external_listings": dict(sorted(ext_listings.items())),
         "external_probes": dict(sorted(ext_probes.items())),
-        "git": git,
+        "git": dict(sorted(git.items())),
         "untraceable": untraceable,
         "children": sorted(children),
         "base": base,
@@ -296,10 +398,13 @@ class Tree:
             self._env = env_key()
         return self._env
 
-    def git(self):
+    def git(self, cwd, args):
         if self._git is None:
-            self._git = git_key(self.root)
-        return self._git
+            self._git = {}
+        k = (cwd, tuple(args))
+        if k not in self._git:
+            self._git[k] = git_read_key(self.root, cwd, args)
+        return self._git[k]
 
     def read(self, rel):
         return self.hasher.rel(rel)
@@ -367,8 +472,14 @@ def reason(own: str, rec: dict | None, tree: Tree) -> str | None:
     for k, v in rec.get("external_probes", {}).items():
         if os.path.exists(k) != v:
             return f"external {k} {'appeared' if not v else 'disappeared'}"
-    if rec.get("git") is not None and tree.git() != rec["git"]:
-        return "the repo's tracked-file list changed (a git child ran in the repo)"
+    git = rec.get("git")
+    if git is not None and not isinstance(git, dict):
+        return "its git key is in the form before Amendment 2, AB5"
+    for k, v in (git or {}).items():
+        cwd, args = json.loads(k)
+        if tree.git(cwd, args) != v:
+            shown = " ".join(args)
+            return f"what `git {shown if len(shown) <= 60 else shown[:57] + '...'}` reads changed"
     return None
 
 

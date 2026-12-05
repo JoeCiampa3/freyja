@@ -22,7 +22,8 @@ what is not the repo's or external):
                            and every place the import system would look for a module it was asked for (the name as a directory and with
                            each source, bytecode and extension suffix, in each directory it searches), so that a new file that would
                            shadow an import selects the test
-    ["g", cwd]             a git child process
+    ["g", cwd, args]       a git child process: the directory it runs in (after any -C) and its arguments after `git`; deps keys it by
+                           what that command reads (Amendment 2, AB5)
     ["c", name, argv]      any other child process, which the tracer cannot follow into: its executable's name (lowercase, without .exe)
                            and its whole argv. deps.record admits it only when tools/testkit/allow.py lists it for the test file (Amendment
                            2, AB4); otherwise the file is untraceable
@@ -82,7 +83,7 @@ class Recorder:
                 pass
 
     def emit(self, item):
-        key = tuple(item[:2]) if item[0] != "c" else json.dumps(item)  # a child is the same child only with the same argv
+        key = tuple(item[:2]) if item[0] not in ("c", "g") else json.dumps(item)  # a child is the same child only with the same argv
         if key in self.seen:
             return
         self.seen.add(key)
@@ -217,7 +218,7 @@ class Recorder:
             for i, t in enumerate(argv[1:-1], 1):
                 if t == "-C":
                     cwd = os.path.join(cwd, argv[i + 1])
-            self.emit(["g", os.path.abspath(cwd)])
+            self.emit(["g", os.path.abspath(cwd), [str(a) for a in argv[1:]]])
             return
         if stem == "cmd" and [t.lower() for t in argv[1:]] == ["/c", "ver"]:
             return  # platform's Windows version query (importing mujoco runs it): it reads no file
