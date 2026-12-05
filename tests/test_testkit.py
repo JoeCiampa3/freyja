@@ -113,10 +113,11 @@ def test_the_tree_key_ignores_memos_the_state_file_and_gitignored_files(repo):
 
 # ---- the worker cap (shoulder-room brief, Amendment 1, T0a; memo 68 finding 4) ----
 
-@pytest.mark.parametrize("cpus, expected", [(32, 12), (4, 4), (12, 12), (1, 1), (None, 1)])
-def test_xdist_workers_are_the_logical_cpus_capped_at_twelve(monkeypatch, cpus, expected):
-    """Memo 68: on 32 logical CPUs `-n auto` started 32 workers, which ran out of memory; 12 ran the suite in 205 s. os.cpu_count() may
-    return None, which counts as one CPU."""
+@pytest.mark.parametrize("cpus, expected", [(32, 12), (14, 12), (6, 4), (4, 2), (3, 1), (2, 1), (1, 1), (None, 1)])
+def test_xdist_workers_are_two_fewer_than_the_logical_cpus_capped_at_twelve(monkeypatch, cpus, expected):
+    """Memo 68: on 32 logical CPUs `-n auto` started 32 workers, which ran out of memory; 12 ran the suite in 205 s. Memo 88 (AA3): on the
+    primary's 6 logical CPUs, 4 workers ran the full suite in 2951 s against 2957 s for 6, with 27% less summed per-file time, so the default
+    leaves two CPUs free (Amendment 2, AB3). os.cpu_count() may return None, which counts as one CPU; the count is never below one."""
     monkeypatch.setattr(testkit.os, "cpu_count", lambda: cpus)
     monkeypatch.delenv("PYTEST_XDIST_AUTO_NUM_WORKERS", raising=False)
     assert testkit.MAX_WORKERS == 12
@@ -483,7 +484,7 @@ def test_untraced_runs_write_no_record(suite, monkeypatch):
     assert any("FY_NO_TRACE" in line for line in said)
 
 
-@pytest.mark.parametrize("env, cpus, expected", [("4", 6, 4), ("12", 32, 12), (None, 32, 12), ("0", 6, 6), ("x", 6, 6)])
+@pytest.mark.parametrize("env, cpus, expected", [("4", 6, 4), ("6", 6, 6), ("12", 32, 12), (None, 32, 12), ("0", 6, 4), ("x", 6, 4)])
 def test_workers_honour_pytest_xdist_auto_num_workers(monkeypatch, env, cpus, expected):
     """Amendment 1, AA3 and G-B4 set PYTEST_XDIST_AUTO_NUM_WORKERS to choose the count; a value that is not a positive integer is ignored."""
     monkeypatch.setattr(testkit.os, "cpu_count", lambda: cpus)

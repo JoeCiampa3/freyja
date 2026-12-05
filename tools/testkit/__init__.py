@@ -32,7 +32,7 @@ NEUTRAL = ("docs/STATE.md", "docs/memos/")
 
 
 # How `fy test` and `fy state` spread the suite over pytest-xdist's workers: one file on one worker at a time, because module-scoped fixtures
-# build whole bodies and must not be rebuilt on every worker. The worker count is the logical CPUs capped at MAX_WORKERS, not `-n auto`:
+# build whole bodies and must not be rebuilt on every worker. The worker count is two fewer than the logical CPUs, capped at MAX_WORKERS (Amendment 2, AB3), not `-n auto`:
 # on 32 logical CPUs `-n auto` started 32 workers, which ran out of memory (MemoryError, WinError 8), and 12 ran the whole suite in 205 s
 # (memo 68 finding 4; shoulder-room brief, Amendment 1, T0a).
 MAX_WORKERS = 12
@@ -40,11 +40,12 @@ MAX_WORKERS = 12
 
 def workers() -> int:
     """PYTEST_XDIST_AUTO_NUM_WORKERS when it is a positive integer (test economy brief 1, AA3 and G-B4 choose the count with it), else
-    min(logical CPUs, MAX_WORKERS); os.cpu_count() returning None counts as one CPU."""
+    max(1, min(logical CPUs - 2, MAX_WORKERS)) (Amendment 2, AB3: on the primary's 6 logical CPUs, 4 workers ran the full suite as fast as 6
+    did, memo 88); os.cpu_count() returning None counts as one CPU."""
     asked = os.environ.get("PYTEST_XDIST_AUTO_NUM_WORKERS", "")
     if asked.isdigit() and int(asked) > 0:
         return int(asked)
-    return max(1, min(int(os.cpu_count() or 1), MAX_WORKERS))
+    return max(1, min(int(os.cpu_count() or 1) - 2, MAX_WORKERS))
 
 
 def parallel_args() -> tuple:
