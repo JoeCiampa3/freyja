@@ -315,3 +315,56 @@ G-C4 is dropped with T13.
 **Prerequisites for Joe (replacing Part B's item 2).**
 - Tonight, run `tools/testkit/register-nightly.ps1` on the primary, at a time when no Code session will be running. The default is 02:30. Leave the machine awake overnight.
 - When the 32-thread machine is back, register it there too if Code moves to it.
+
+## Amendment 3 (2026-12-05, after memo 89): the last session of this brief
+
+**Rulings.** Joe signs off Checkpoint C on memo 89's evidence:
+- G-C3 passes.
+- G-C1, G-C1b and G-C2 fail as projected, for the causes memo 89 names.
+- Not doing T11 was right. Its premise of "a test or two" per UI file was wrong: memo 89 finding 2 found up to 112 tests in 19 files.
+
+The allow-list's narrowing, admitting the browser only where its reason holds (finding 1), is accepted as the sound reading of AB4.
+
+This amendment is the last work under this brief. The session below closes it whether or not the gates reach their values. A gate still missed is recorded, not chased.
+
+**AC0. When and how much.**
+1. Run this session before the scheduled nightly `--all`. It changes `tools/testkit`, so the nightly rewrites every record under the new keys, and the daytime runs that follow can reuse them.
+2. If the session cannot reach a clean commit by 01:30, stop at the last clean commit and say so.
+3. Daytime test time is capped at 45 minutes in total, with no full runs. Every commit runs the waiver's targeted set.
+4. Commits that only add or change `tools/testkit/allow.py` entries are in the waiver class (memo 89's question).
+
+**AC1. Inline the repo scripts in the test pages (memo 89 decision 1(a)).**
+1. Make `run_page` (tests/test_ui_harness.py) and the page that `dump_dom` loads (tests/test_roadmap_viewer.py) inline every repo script the traced process reads, as `app_page` already does. The browser then loads no repo file by `file://`.
+2. No assertion changes.
+3. Extend the ui-browser entry to those files, and the allow-list's guard test to match.
+
+**AC2. PATH keyed by what it resolves (memo 89 decision 3).** Replace PATH's raw value in the environment key with the resolved path of each executable the code starts. Use `shutil.which` over the executables the records' child processes name, plus `git`, `python` and `msedge`. A shell or scheduler whose PATH resolves those to the same files then reuses the records. Tests in `tests/test_testkit.py`:
+- a PATH that differs but resolves the same, which must reuse;
+- a PATH that resolves `git` elsewhere, which must select.
+
+**AC3. sys.path listings keyed by what metadata reads (memo 89 decision 4).** A directory listing made by `importlib.metadata`'s distribution scan is keyed only by the `.dist-info`, `.egg-info` and `.pth` names in it. Every other listing is unchanged. Test: adding a `.py` file under `tests/` or `analysis/` selects only the files that read it or list its directory for another reason.
+
+**AC4. `check-ignore` and `rev-list` (memo 89 decision 5).** Add both to AB5's key table:
+- `check-ignore`: keyed by the content of the ignore files that apply (`.gitignore` files on the path, `.git/info/exclude`, `core.excludesFile`) and the paths it names;
+- `rev-list`: keyed like `log`.
+
+**AC5. The runrecord tests on a fixture repo (memo 89 finding 6), only if it is cheap and changes no assertion.** Do this when the 8 runrecord files can run `sim/scripts/runrecord.py` against a temporary git repo through an existing parameter, or through a test-only monkeypatch of its repo root, and their assertions hold unchanged. If any assertion would have to change, or the change touches more than the test files and a helper, report it and stop. The memo gives the result either way.
+
+**AC6. Close-out.** End the session with a short memo, no gate table needed:
+- what landed;
+- the projected no-op and memo-only selections under the new keys, computed with memo 89's replay script, not measured;
+- the test-time total.
+
+Update CLAUDE.md's Commands figures to those projections, labelled as projected. Then run `fy state --no-run` and stop.
+
+**After the nightly.** The next Code session, under whatever brief is current:
+1. Reads `.fy-cache/nightly.log` and reports any failure or `TRACE HOLE`.
+2. Measures one no-op `fy test` and one staged probe memo, as memo 88 did.
+3. Replaces CLAUDE.md's projected figures with the measured ones, in one commit with the numbers in its message.
+
+No memo is needed unless the nightly reports a hole.
+
+**Follow-ups (record only; do not act):**
+1. The UI files that read every memo through the real repo (memo 89 finding 2). The fix that fits is narrowing what `App` reads on a start that does not ask for memos (memo 89 decision 2(b)). It touches `tools/ui` behaviour and belongs to the thread-viewer track.
+2. T13 and T14, with AA1's ruling on arm independence, as AB6 deferred them.
+3. `tests/test_gait_extract.py`'s render comparison of `sim/runs/ENVELOPE.md` could use an attestation if `fy runs envelope` ever writes one.
