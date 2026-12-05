@@ -23,8 +23,11 @@ what is not the repo's or external):
                            each source, bytecode and extension suffix, in each directory it searches), so that a new file that would
                            shadow an import selects the test
     ["g", cwd]             a git child process
-    ["u", reason]          something the tracer cannot follow: another child process, a Python child that ignores PYTHONPATH or skips
-                           site (-I, -E, -S), a network connection off this machine, or a tracer that failed to start
+    ["c", name, argv]      any other child process, which the tracer cannot follow into: its executable's name (lowercase, without .exe)
+                           and its whole argv. deps.record admits it only when tools/testkit/allow.py lists it for the test file (Amendment
+                           2, AB4); otherwise the file is untraceable
+    ["u", reason]          something the tracer cannot follow: a Python child that ignores PYTHONPATH or skips site (-I, -E, -S), a
+                           network connection off this machine, or a tracer that failed to start
 
 Nothing here imports anything outside the standard library.
 """
@@ -79,7 +82,7 @@ class Recorder:
                 pass
 
     def emit(self, item):
-        key = tuple(item[:2])
+        key = tuple(item[:2]) if item[0] != "c" else json.dumps(item)  # a child is the same child only with the same argv
         if key in self.seen:
             return
         self.seen.add(key)
@@ -218,7 +221,7 @@ class Recorder:
             return
         if stem == "cmd" and [t.lower() for t in argv[1:]] == ["/c", "ver"]:
             return  # platform's Windows version query (importing mujoco runs it): it reads no file
-        self.emit(["u", f"child process: {stem or '?'}"])
+        self.emit(["c", stem or "?", [str(a) for a in argv]])
 
     # ---- existence probes ----
 

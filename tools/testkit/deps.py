@@ -11,7 +11,9 @@ The store is `.fy-cache/deps.json` (schema `fy-deps/1`, gitignored, per clone). 
                                           it read (the Camargo raw directory); null when absent. Directories listed there are keyed by their
                                           names under external_listings, and paths only probed there by existence under external_probes
     git          sha256 | null            `git ls-files -z` of the repo, when a git child ran with its working directory inside the repo
-    untraceable  [reason, ...]            a child process the tracer cannot follow, and the like: the file is always selected
+    untraceable  [reason, ...]            a child process the tracer cannot follow and allow.py does not admit for this file, and the like:
+                                          the file is always selected
+    children     [entry, ...]             the allow.py entries that admitted a child of this run (Amendment 2, AB4; reported, not keyed)
     base         sha256                   the Python version and requirements.txt, pytest.ini, both conftests and tools/testkit
     env          {name: sha256}           each variable of ENV_VARS, hashed (a value is never stored)
     self         sha256                   the test file itself
@@ -32,7 +34,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import CACHE_DIR, _read, _write
+from . import CACHE_DIR, _read, _write, allow
 
 DEPS_FILE = "deps.json"
 DEPS_SCHEMA = "fy-deps/1"
@@ -150,7 +152,7 @@ def git_key(root) -> str:
 
 def collect(trace_dir) -> dict:
     """Everything the processes of one file's run wrote to its trace directory, merged. A probe keeps the first answer any process saw."""
-    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "g": set(), "u": set(), "processes": 0}
+    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "g": set(), "u": set(), "c": set(), "processes": 0}
     d = Path(trace_dir)
     for f in sorted(d.glob("*.jsonl")) if d.is_dir() else ():
         raw["processes"] += 1
@@ -164,6 +166,8 @@ def collect(trace_dir) -> dict:
                 raw["p"].setdefault(item[1], bool(item[2]))
             elif kind in ("r", "w", "l", "g", "u"):
                 raw[kind].add(item[1])
+            elif kind == "c" and len(item) > 2:
+                raw["c"].add((item[1], tuple(item[2])))
     return raw
 
 
@@ -228,7 +232,14 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
     git = None
     if any(places.rel(c) is not None or _norm(c) == _norm(places.root) for c in raw["g"]):
         git = git_key(root)
-    untraceable = sorted(raw["u"])
+    untraceable, children = set(raw["u"]), set()
+    for name, argv in raw.get("c", ()):
+        entry = allow.admitted(own, name, argv, root)
+        if entry is None:
+            untraceable.add(f"child process: {name}")
+        else:
+            children.add(entry.name)
+    untraceable = sorted(untraceable)
     if not raw["processes"]:
         untraceable.append("no trace was written (the tracer did not run in this file's process)")
     return {
@@ -240,6 +251,7 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
         "external_probes": dict(sorted(ext_probes.items())),
         "git": git,
         "untraceable": untraceable,
+        "children": sorted(children),
         "base": base,
         "env": dict(env),
         "self": hasher.rel(own),

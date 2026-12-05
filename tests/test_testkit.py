@@ -243,9 +243,100 @@ def test_a_git_child_is_recorded_with_its_directory_and_any_other_child_or_an_is
     raw = traced(tmp_path, code)
     assert _has(raw["g"], tree)
     assert any("-I" in u for u in raw["u"])
-    assert not any("cmd" in u for u in raw["u"])  # platform's `cmd /c ver`, which importing mujoco runs, reads no file
+    assert not raw["c"]  # platform's `cmd /c ver`, which importing mujoco runs, reads no file
     raw = traced(tmp_path, "import subprocess\nsubprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
-    assert raw["u"] == {"child process: cmd"}
+    assert raw["c"] == {("cmd", ("cmd", "/c", "echo", "x"))} and not raw["u"]  # deps.record decides, from tools/testkit/allow.py
+
+
+# ---- the allow-list of children (Amendment 2, AB4) ----------------------------------------------------------------------------------
+
+from testkit import allow  # noqa: E402
+
+
+def _child_record(tmp_path, own, *children):
+    """The record deps.record makes for `own` when its run started only these children: (name, argv) pairs as deps.collect gives them."""
+    root = tmp_path / "rr"
+    (root / own).parent.mkdir(parents=True, exist_ok=True)
+    (root / own).write_text("def test_x():\n    pass\n")
+    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "g": set(), "u": set(), "c": {(n, tuple(a)) for n, a in children}, "processes": 1}
+    return deps.record(root, raw, own, deps.Hasher(root), "base", {}, {}, 0.0, 0.0)
+
+
+PROFILE_PS = ("$n = 0; Get-CimInstance Win32_Process -Filter \"Name='$env:FY_UI_EXE'\" | "
+              "Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:FY_UI_PROFILE) } | "
+              "ForEach-Object { $n++; if ($env:FY_UI_KILL -eq '1') { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }; $n")
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+
+
+def _harness_browser(profile):
+    return [EDGE, "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}", "--remote-debugging-port=0",
+            "--allow-file-access-from-files", "--window-size=1500,900", "--no-first-run", "--no-default-browser-check", "about:blank"]
+
+
+def _dump_dom_ps(page_uri, work):
+    """The PowerShell command line tests/test_roadmap_viewer.py's dump_dom starts on Windows."""
+    base = ["--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={work}\\profile", "--allow-file-access-from-files", "--window-size=1500,900",
+            "--virtual-time-budget=20000", "--dump-dom"]
+    quoted = ",".join(f'"{a}"' for a in base + [page_uri])
+    ps = (f'$p = Start-Process -FilePath "{EDGE}" -ArgumentList {quoted} -RedirectStandardOutput "{work}\\dom.txt" '
+          f'-RedirectStandardError "{work}\\err.txt" -Wait -PassThru -NoNewWindow; exit $p.ExitCode')
+    return ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps]
+
+
+def test_an_allowed_child_leaves_its_file_traceable_and_the_record_names_the_entry(tmp_path):
+    tmp = tmp_path / "pytest-of-x" / "t0"
+    rec = _child_record(tmp_path, "tests/test_ui_home.py", ("msedge", _harness_browser(tmp / "profile")),
+                        ("powershell", ["powershell", "-NoProfile", "-NonInteractive", "-Command", PROFILE_PS]),
+                        ("taskkill", ["taskkill", "/F", "/T", "/PID", "4242"]))
+    assert rec["untraceable"] == []
+    assert len(rec["children"]) == 3 and all(c in {e.name for e in allow.ALLOWED} for c in rec["children"])
+    rec = _child_record(tmp_path, "tests/test_landmark_picker.py", ("powershell", _dump_dom_ps((tmp / "h.html").as_uri(), tmp)))
+    assert rec["untraceable"] == []
+
+
+def test_a_child_that_matches_the_executable_but_not_the_arguments_keeps_its_file_untraceable(tmp_path):
+    tmp = tmp_path / "pytest-of-x" / "t0"
+    for own, name, argv in [
+            ("tests/test_ui_home.py", "taskkill", ["taskkill", "/F", "/IM", "msedge.exe"]),
+            ("tests/test_ui_home.py", "msedge", _harness_browser(tmp / "profile")[:-1] + ["file:///C:/somewhere/page.html"]),
+            ("tests/test_ui_home.py", "powershell", ["powershell", "-NoProfile", "-NonInteractive", "-Command", PROFILE_PS + "; Get-Content x"]),
+            ("tests/test_landmark_picker.py", "powershell", _dump_dom_ps((tmp / "other.html").as_uri(), tmp))]:
+        assert _child_record(tmp_path, own, (name, argv))["untraceable"] == [f"child process: {name}"], argv
+
+
+def test_an_allowed_pattern_in_a_file_it_does_not_list_or_naming_a_repo_path_keeps_the_file_untraceable(tmp_path):
+    tmp = tmp_path / "pytest-of-x" / "t0"
+    # tests/test_ui_logic.py loads repo scripts into the browser by file:// URI (run_page), so the browser entry does not list it
+    assert _child_record(tmp_path, "tests/test_ui_logic.py", ("msedge", _harness_browser(tmp / "profile")))["untraceable"] == ["child process: msedge"]
+    root = tmp_path / "rr"
+    in_repo = _dump_dom_ps((root / "tools" / "h.html").as_uri(), tmp)  # the pattern matches, but the page is the repo's own
+    assert _child_record(tmp_path, "tests/test_landmark_picker.py", ("powershell", in_repo))["untraceable"] == ["child process: powershell"]
+
+
+def test_an_unlisted_child_keeps_its_file_untraceable(tmp_path):
+    assert _child_record(tmp_path, "tests/test_ui_home.py", ("notepad", ["notepad", "x.txt"]))["untraceable"] == ["child process: notepad"]
+    assert _child_record(tmp_path, "tests/test_x.py", ("cmd", ["cmd", "/c", "echo", "x"]))["untraceable"] == ["child process: cmd"]
+
+
+def test_every_allow_list_entry_has_files_a_pattern_and_a_one_line_reason():
+    names = [e.name for e in allow.ALLOWED]
+    assert len(names) == len(set(names))
+    for e in allow.ALLOWED:
+        assert e.files and all(isinstance(f, str) and f.startswith("tests/") for f in e.files), e.name
+        assert e.exe and e.args, e.name
+        assert e.reason and "\n" not in e.reason, e.name
+
+
+def test_the_files_whose_browser_is_admitted_load_no_repo_file_into_it():
+    """The browser entry's reason: these files load only app_page's pages, which the traced process builds in a temporary directory from
+    App.handle's responses. A file that hands the browser a file:// URI of its own making (run_page, page_out, as_uri, dump_dom) breaks it."""
+    entry = next(e for e in allow.ALLOWED if e.name == "ui-browser")
+    for f in entry.files:
+        src = (REPO / f).read_text(encoding="utf-8")
+        assert not re.search(r"\brun_page\(|\bpage_out\(|\.out\(|as_uri\(|\bdump_dom\(|\bBrowser\(", src), f
+    picker = (REPO / "tests" / "test_landmark_picker.py").read_text(encoding="utf-8")
+    harness = picker.split('HARNESS = """', 1)[1].split('"""', 1)[0]
+    assert "src=" not in harness and "href=" not in harness  # the dump-dom entry's reason: the page it loads is all inline
 
 
 def test_the_record_keeps_the_repos_paths_and_the_external_ones_and_drops_the_temporary_directory_and_python(tmp_path, tree, monkeypatch):
@@ -439,11 +530,7 @@ def test_an_environment_variable_of_the_inventory_selects_every_file(suite, monk
     assert set(res.selected.values()) == {"environment variable CAMARGO_RAW_DIR changed"}
 
 
-def test_a_child_process_the_tracer_cannot_follow_makes_its_file_always_run(suite):
-    (suite / "tests" / "test_child.py").write_text("import subprocess\n\ndef test_child():\n    subprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
-    go(suite)
-    res, said = go(suite)
-    assert res.selected == {"tests/test_child.py": "untraceable: child process: cmd"} and res.untraceable == ["tests/test_child.py"]
+# test_a_child_process_the_tracer_cannot_follow_makes_its_file_always_run is in tests/test_testkit_untraceable.py (Amendment 2, AB4 item 1).
 
 
 def test_the_files_start_longest_first_and_a_file_without_a_record_before_them():
