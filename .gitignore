@@ -53,3 +53,6 @@ data/shoulder/map/
 
 # CAD bridge: the STEP export is the FEA hand-off format; its header carries a timestamp, so only its normalised hash is tracked (the sidecar)
 cad/exports/*.step
+
+# Notebook entries (gitignored so they can easily be added to without dirtying the work tree)
+notebook/musings
