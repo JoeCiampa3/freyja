@@ -249,3 +249,69 @@ Section 7's reuse paragraph (T9). Section 2's layout row for `tools/testkit/` an
 No dependency and no memory instrumentation are added for this.
 
 **AA4. Memo 87 findings 7 and 8 stay with their tasks.** T9 rewrites CONVENTIONS section 7's reuse paragraph, including its two sentences about memos and dossier line references, which have been wrong since 5fc150c. T10 rewrites CLAUDE.md's test timings with this brief's measurements, including T0's 3335 s on 6 logical CPUs.
+
+## Amendment 2 (2026-12-05, after memo 88)
+
+**Rulings.** Joe signs off Checkpoint B on memo 88's evidence. G-B3 to G-B6 pass. G-B1 and G-B2 fail for the two causes memo 88 names, and this amendment addresses both. Memo 88's decisions 1 to 5 are approved as recommended, with the conditions below, and `.fy-cache/inputs.json` may be deleted.
+
+Part B's verification cost about 17 hours of continuous running on the primary and blocked Joe's machine for a day and a night. Part C must cost a small fraction of that. The 32-thread machine is out of service until about 2026-12-07, so plan on the primary only.
+
+**AB0. Test-time budget for the rest of this brief.**
+- **At most 2 hours of daytime test wall time in total**, counted across every command that runs tests, the T12 demonstration included. The memo reports the running total.
+- **No daytime `fy test --all`, and no perturbation runs.** Everything the session commits is checked by the next nightly `--all`; Checkpoint C does not wait for it.
+- **If the budget will be exceeded, stop and ask** before starting the run that would exceed it.
+- **The waiver in the Ground rules still governs commits that touch `tools/testkit/`, `tools/fy/` or `tools/state/`.** Those commits invalidate every record through the shared key, so `fy test` on them would be a full run. They run the waiver's targeted set instead.
+
+**AB1. T10 first.** Before the other tasks, commit T10's rule 1 text as the brief gives it, with memo 88's proposed Commands text. The Checkpoint C commit then replaces memo 88's no-op and memo-only figures with the values measured at Checkpoint C. From the T10 commit on, it is the rule for every commit outside the waiver's class.
+
+**AB2. CRLF and the stale record (memo 88 decision 5).**
+1. Make the 38 working-copy files LF to match the index and `.gitattributes`, for example `git rm --cached` plus `git checkout` on exactly those paths, or `git add --renormalize` followed by a checkout. Confirm afterwards that `git ls-files --eol` lists no `w/crlf` and that `git status` is clean.
+2. Commit nothing if nothing changed in the index.
+3. Delete `.fy-cache/inputs.json`.
+
+This amendment is Joe's word for both.
+
+**AB3. Worker cap (memo 88 decision 4).** `testkit.workers()` defaults to max(1, min(logical CPUs − 2, 12)). `PYTEST_XDIST_AUTO_NUM_WORKERS` still overrides it. Update the test that pins the old rule, and note in the memo that the primary now runs 4 workers.
+
+**AB4. The untraceable floor (memo 88 decision 3).**
+1. Move test_testkit's `cmd /c echo` test, unchanged, into its own file.
+2. Add an allow-list to `tools/testkit`. Each entry names one child process the tracer may treat as reading no repo file, with three things:
+   - the test file;
+   - a pattern over the child's full argv (executable name and arguments);
+   - a one-line reason.
+3. Admit only the UI tests' msedge, powershell and taskkill children, and the PowerShell children of landmark_picker, roadmap_viewer and roadmap_viewer_ui. For each, the memo states that the child reads only what the traced test process serves it, or reads no repo file at all.
+4. A child that matches no entry keeps its file untraceable, as now.
+5. test_roadmap_refs_query (cmd and fyedit) and test_thread_validate (a Python child under `-I`, which ignores the shim) stay untraceable, unless a sound way to follow them needs no change to what the test does.
+6. Tests in `tests/test_testkit.py`:
+   - an allowed child;
+   - a child that matches the executable but not the arguments, which must stay untraceable;
+   - an unlisted child.
+
+**AB5. The git key (memo 88 decision 1).** Record each git child's argv and key it by what that command reads:
+- `ls-files <pathspec>`: by the list under that pathspec;
+- `rev-parse`, `log`, `show`, `diff` and `status`: by HEAD, the index and the status of the paths they name;
+- `config`: by the repo's and the user's config files.
+
+A git subcommand outside this list leaves its file untraceable. Tests in `tests/test_testkit.py` for each kind, including one that commits a file edit and shows that a `rev-parse HEAD` reader is selected.
+
+**AB6. Part C's scope is T11 and T12.** T13 and T14 are deferred to a later brief, after the Christmas-break hardware push. AA1's ruling on `test_envelope_arm_independence.py` is carried into that brief, unchanged. Until then, the records keep arm independence off every commit that does not touch the envelope code or its cache.
+
+**AB7. G-C3's demonstration** is one build of packaging G6's output through its generator's CLI, which writes the attestation, then one run of the G6 test. The test must report "attested", and the memo gives both times. There is no second fresh build: the nightly `--all` provides it.
+
+**AB8. Gates for Part C, replacing G-C1 to G-C4:**
+- **G-C1.** A memo-only commit selects at most 5 test files and finishes `fy test` in at most 60 s.
+- **G-C1b.** A no-op `fy test` selects at most 3 files (the ones AB4 leaves untraceable) and finishes in at most 60 s.
+- **G-C2.** As written, computed from the records and the T0 durations only, with no test runs.
+- **G-C3.** As AB7 gives it.
+
+G-C4 is dropped with T13.
+
+**AB9. Checkpoint C**, replacing the brief's:
+1. Write the memo with G-C1, G-C1b, G-C2 and G-C3, the AB4 allow-list with each entry's reason, the AB5 key table, the test-time total against AB0, and the measured figures for AB1's Commands update.
+2. Run `fy state --no-run` and stop.
+3. The STATE line notes that the suite result is pending the nightly `--all`, which rewrites every record.
+4. The next Code session reads `.fy-cache/nightly.log` first, and reports any failure or `TRACE HOLE` before other work.
+
+**Prerequisites for Joe (replacing Part B's item 2).**
+- Tonight, run `tools/testkit/register-nightly.ps1` on the primary, at a time when no Code session will be running. The default is 02:30. Leave the machine awake overnight.
+- When the 32-thread machine is back, register it there too if Code moves to it.
