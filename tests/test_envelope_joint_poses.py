@@ -29,7 +29,7 @@ def test_the_chain_between_upper_arm_and_forearm_is_the_elbow_hinge_read_from_th
     ch = joint_poses.hinge_chain(model, "upper_arm_right", "forearm_right")
     assert [j["name"] for j in ch] == ["elbow_right"]
     assert np.allclose(ch[0]["axis"], [0, -1, 0])
-    assert ch[0]["range_deg"] == pytest.approx((-4.7, 150.0))
+    assert ch[0]["range_deg"] == pytest.approx((-4.7, 157.0))           # snapshot elbow_flexion 157 since 2a301b9 ('MuJoCo Reference'!G91; 150 before)
 
 
 def test_the_shoulder_hinges_are_not_in_the_chain_and_a_body_not_below_the_host_stops(model):
