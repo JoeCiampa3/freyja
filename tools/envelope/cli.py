@@ -143,6 +143,14 @@ def cmd_trunk(args, root):
     return 0
 
 
+def cmd_trunk_joints(args, root):
+    from . import trunk_joints
+    res = trunk_joints.run(root, Path(args.mesh) if args.mesh else None, n=args.n)
+    print(trunk_joints.format_report(res))
+    print("wrote", _label(trunk_joints.write(res, root), root))
+    return 0
+
+
 def cmd_offsets(args, root):
     import json
     from . import offsets
@@ -529,6 +537,8 @@ def main(argv=None, default_root=None) -> int:
     t = sub.add_parser("trunk")
     t.add_argument("--mesh"), t.add_argument("--out"), t.add_argument("--cache-dir")
     t.add_argument("--n", type=int, default=200, help="Monte Carlo samples")
+    tjp = sub.add_parser("trunk-joints", help="the trunk joint centres placed in the unmoved sculpt from surface landmarks (record 0040)")
+    tjp.add_argument("--mesh"), tjp.add_argument("--n", type=int, default=200, help="Monte Carlo samples")
     c = sub.add_parser("check")
     c.add_argument("--segment", required=True), c.add_argument("--shapes", required=True), c.add_argument("--poses", required=True)
     c.add_argument("--required", type=float, default=0.0, help="required clearance in mm (default 0: inside the skin)")
@@ -547,7 +557,7 @@ def main(argv=None, default_root=None) -> int:
     args = ap.parse_args(argv)
     from . import sheet
     try:
-        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "offsets": cmd_offsets, "reserve": cmd_reserve, "corridor": cmd_corridor, "hip": cmd_hip}[args.cmd](args, root)
+        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "reserve": cmd_reserve, "corridor": cmd_corridor, "hip": cmd_hip}[args.cmd](args, root)
     except sheet.StopAndAsk as e:
         print(f"fy envelope: STOP, ask Joe: {e}", file=sys.stderr)
         return 3
