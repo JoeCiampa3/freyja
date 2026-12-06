@@ -916,6 +916,55 @@ def test_the_helper_reads_the_attestations_inputs_so_the_tests_record_carries_th
         testkit.rebuild_or_attest(gen / "out.txt", lambda: "BAD")  # the fresh attestation keys src/a.txt too
 
 
+# ---- float noise across platforms (cloud portability): a JSON output built on another OS may differ in the last bits of a float -----------
+
+from testkit import attest  # noqa: E402
+
+
+def _json_out(gen, doc) -> Path:
+    p = gen / "out.json"
+    p.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return p
+
+
+@pytest.mark.parametrize("a, b", [
+    (1.31363359814e-15, 1.1322097734e-15),      # a residual at machine epsilon: axis_search.json's max_error, Windows against Linux
+    (123.456789012, 123.456789013),             # the 12th significant digit of a written value
+    (2, 2.0), (0.0, -0.0), (1e-13, 0)])
+def test_float_noise_is_within_the_cross_platform_tolerance(a, b):
+    assert attest.json_differences({"x": [a]}, {"x": [b]}) == []
+
+
+@pytest.mark.parametrize("a, b", [
+    (1.0, 1.0 + 1e-8),          # a relative change ten times the tolerance
+    (1e-11, 0.0),               # an absolute change ten times the floor
+    ("sha256:abc", "sha256:abd"), (True, 1), (None, 0.0), ([1.0], [1.0, 2.0]), ({"a": 1}, {"b": 1}), (float("nan"), 1.0)])
+def test_anything_beyond_float_noise_is_a_difference(a, b):
+    diffs = attest.json_differences({"x": a}, {"x": b})
+    assert diffs and diffs[0].startswith("/x")
+
+
+def test_a_json_build_that_differs_by_float_noise_only_passes_and_says_so(gen, capsys):
+    out = _json_out(gen, {"inputs": "sha256:1", "v": [1.31363359814e-15, 0.5]})
+    got = json.dumps({"inputs": "sha256:1", "v": [1.1322097734e-15, 0.5]}, indent=1, sort_keys=True) + "\n"
+    assert testkit.rebuild_or_attest(out, lambda: got) == "built"
+    assert "within float noise" in capsys.readouterr().out
+
+
+def test_a_json_build_that_differs_beyond_float_noise_still_fails(gen):
+    out = _json_out(gen, {"inputs": "sha256:1", "v": [0.5]})
+    with pytest.raises(AssertionError, match="differs from a fresh build.*/v/0"):
+        testkit.rebuild_or_attest(out, lambda: json.dumps({"inputs": "sha256:1", "v": [0.5000001]}))
+    with pytest.raises(AssertionError, match="differs from a fresh build.*/inputs"):
+        testkit.rebuild_or_attest(out, lambda: json.dumps({"inputs": "sha256:2", "v": [0.5]}))
+
+
+def test_a_text_output_that_is_not_json_is_still_compared_byte_for_byte(gen):
+    (gen / ".fy-cache" / "attest" / "out.txt.json").unlink()  # so the helper builds
+    with pytest.raises(AssertionError, match="differs from a fresh build"):
+        testkit.rebuild_or_attest(gen / "out.txt", lambda: "GOOD ")
+
+
 def test_the_nightly_script_registers_fy_test_all_in_its_own_clone_with_the_repo_venv():
     text = NIGHTLY.read_text(encoding="ascii")
     assert "$PSScriptRoot" in text  # the clone the script sits in
