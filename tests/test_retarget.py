@@ -387,7 +387,9 @@ def test_rigid_trunk_output_is_unchanged_from_before_the_trunk_modes(model, stan
     # grid was re-recorded: "6b81fb135022033b" at cf658f5 became the value below. The parts the change must not touch keep the hashes
     # recorded at 8285c6a, before it: the joint positions, velocities and accelerations, the root's body-frame angular velocity and
     # acceleration, and the horizontal path of the hip midpoint.
-    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "0a97e13ba9070cf1"  # re-recorded for the Stage 2g model (was 0414050b96c62295 on the Stage 2 model): the root height and the hip positions follow the new lengths
+    # re-recorded for the adr-0039 HJC lateral (92.43 -> 87.8 mm): the root height moves +0.0277 mm, constant, and nothing else (was 0a97e13ba9070cf1 on the
+    # Stage 2g model, 0414050b96c62295 on the Stage 2 model): the root height and the hip positions follow the model's geometry
+    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "1d8bdf9e30782a49"
     # Stage 2g: the model has two more hinges (the toes, held at zero here), so the joint columns are hashed without them and the hash is the one recorded before
     toe_q = [int(model.jnt_qposadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
     toe_v = [int(model.jnt_dofadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
