@@ -928,3 +928,58 @@ def test_the_nightly_script_has_no_absolute_path_and_lf_endings():
     assert b"\r" not in raw and raw.endswith(b"\n")
     text = raw.decode("ascii")
     assert not re.search(r"\b[A-Za-z]:[\\/]", text) and "/Users/" not in text and "\\Users\\" not in text
+
+
+# ---- model files MuJoCo reads in C (the trace hole of 2026-12-06) -----------------------------------------------------------------------
+# mujoco.MjModel.from_xml_path opens the XML, its <include>s and its asset files from C, where the `open` audit event does not fire. After
+# a model change `fy test` reused passes of files that load sim/models/freyja.xml this way. The tracer now records what such a load reads.
+
+OBJ = "v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 1 4 3\nf 2 3 4\n"
+
+
+def _model_tree(root):
+    (root / "inc").mkdir(parents=True, exist_ok=True)
+    (root / "meshes").mkdir(exist_ok=True)
+    (root / "meshes" / "tet.obj").write_text(OBJ)
+    (root / "inc" / "body.xml").write_text(
+        '<mujoco><worldbody><body name="b"><freejoint/><geom type="mesh" mesh="tet"/></body></worldbody></mujoco>\n')
+    (root / "m.xml").write_text('<mujoco>\n  <compiler meshdir="meshes"/>\n  <asset><mesh name="tet" file="tet.obj"/></asset>\n'
+                                '  <include file="inc/body.xml"/>\n</mujoco>\n')
+    return root / "m.xml"
+
+
+def test_a_model_loaded_from_c_is_a_read_of_its_xml_its_includes_and_its_assets(tmp_path):
+    pytest.importorskip("mujoco")
+    xml = _model_tree(tmp_path / "model")
+    for loader in ("mujoco.MjModel.from_xml_path", "mujoco.MjSpec.from_file"):
+        raw = traced(tmp_path, f"import mujoco\nm = {loader}({str(xml)!r})\n")
+        for p in (xml, xml.parent / "inc" / "body.xml", xml.parent / "meshes" / "tet.obj"):
+            assert _has(raw["r"], p), (loader, p)
+        assert not raw["u"]
+
+
+MODEL_TEST = """import pathlib
+import mujoco
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_loads_model():
+    m = mujoco.MjModel.from_xml_path(str(ROOT / "src" / "model" / "m.xml"))
+    assert m.nbody == 2
+"""
+
+
+def test_a_change_to_a_models_include_or_mesh_selects_the_file_that_loads_it_from_c(suite):
+    pytest.importorskip("mujoco")
+    _model_tree(suite / "src" / "model")
+    (suite / "tests" / "test_model.py").write_text(MODEL_TEST)
+    go(suite)
+    assert go(suite)[0].ran == {}
+    inc = suite / "src" / "model" / "inc" / "body.xml"
+    inc.write_text(inc.read_text().replace('<body name="b">', '<body name="b"><body name="c"/>'))  # nbody 3: the test now fails
+    res, _ = go(suite)
+    assert res.selected == {"tests/test_model.py": "read src/model/inc/body.xml changed"} and not res.ok
+    inc.write_text(inc.read_text().replace('<body name="c"/>', ""))
+    assert go(suite)[0].ran  # failed last time: runs again and passes
+    (suite / "src" / "model" / "meshes" / "tet.obj").write_text(OBJ.replace("v 0 0 1", "v 0 0 2"))
+    assert go(suite)[0].selected == {"tests/test_model.py": "read src/model/meshes/tet.obj changed"}
