@@ -31,14 +31,14 @@ The sheet changes, proposed for Joe to apply (the preprocessor syncs the sheet; 
 
 | Cell | Old | New |
 |---|---|---|
-| 'Design Inputs'!A39:C39 (new row) | empty | `hjc_lateral_mm` / `87.8` / "Hara et al. 2016 Suppl. Data 1, 60 mature women, OLS on height at 1700 mm; 95% CI ±1.4, PI ±7.5 mm. adr-0039; data/hip/hjc_lateral.json" (blue typed input, named range) |
-| 'MuJoCo Positions '!C12 (thigh right pos_y) | -0.0924306730461 (Dumas 88 mm x k, linked) | `= -hjc_lateral_mm / 1000` = -0.0878 |
-| 'MuJoCo Reference'!D36:I36 (Dumas HJC source landmark) | (0.054, -0.093, 0.088) and MJC copies | unchanged: Dumas's published value; `register.py` asserts it |
-| 'Joint Definitions' hip row, column E (JC placement) | "COMMITTED: Dumas-internal HJC from Dumas 2007 Table 1 = (54, −93, ±88) mm ... scaled with the pelvis" | "COMMITTED: AP and SI from Dumas 2007 Table 1 (54, −93) mm scaled with the pelvis; lateral ±87.8 mm from Hara 2016 (height regression, 60 women; adr-0039)." Harrington text kept as cross-check |
-| 'Joint Definitions' hip row, column M (status) | "... Harrington cross-check: ... inter-HJC = 0.66·PW + 14.6 ≈ 180 mm, against the model's ≈185 mm ..." | "... lateral from Hara 2016: 87.8 mm, CI ±1.4, PI ±7.5 (adr-0039). Harrington under-predicts these women by 5.8 mm; on the Dumas PW (250 mm) it gives 89.8 mm. Dumas scaled (92.43) is +1.26 SD." |
-| 'Joint Sources & Conventions' hip joint centre row, column B | "Dumas-internal (Reed-based) HJC from Dumas 2007 Table 1, scaled with the pelvis; committed 2026-09 ..." | "AP and SI: Dumas 2007 Table 1 scaled with the pelvis (2026-09). Lateral: Hara et al. 2016 raw data, height regression (adr-0039, 2026-12). Harrington 2007 a cross-check only." |
+| 'MuJoCo Reference'!E56 (committed HJC, ISB Z, m) | `=F36/1000*$B$51` (0.0924307) | `=D45/1000` (0.0878) |
+| 'MuJoCo Reference'!G56 (committed HJC, MJC y, m) | `=-F36/1000*$B$51` (-0.0924307) | `=-D45/1000` (-0.0878) |
+| 'MuJoCo Reference'!A56 (row label, matched by 'MuJoCo Positions ' B32:B40) | "★ HJC rel LJC — COMMITTED (Dumas-internal)" | "★ HJC rel LJC — COMMITTED (Dumas AP/SI; lateral Hara 2016, adr-0039)": it must keep "HJC rel LJC" and "COMMITTED" for the lookups |
+| 'MuJoCo Reference'!D45 (Hara lateral, mm) | 87.8 | unchanged; it becomes the committed lateral value |
+| 'MuJoCo Reference'!D36:I36 (Dumas HJC source landmark) | (54, -93, 88) and MJC copies | unchanged: Dumas's published value; `register.py` asserts it |
+| 'MuJoCo Reference'!A38, A39, E45 and 'Joint Definitions'!E2, M2 and 'Joint Sources & Conventions'!B6 | text naming Dumas-internal as the committed HJC | text naming Dumas for AP and SI and Hara 2016 (adr-0039) for the lateral offset |
 
-The text cells are quoted from the connector's read of the sheet and are prefixes of the full cells; the formula in C12 was not readable through the connector, so its old content is given as its value and its stated derivation.
+'MuJoCo Positions '!C12 needs no edit: it is `=$B$33`, an INDEX/MATCH on column G of the COMMITTED row, so it follows G56 to -0.0878. Its integrity check B48 stays OK because E56 and G56 move together, and B52 (model minus Hara inter-HJC) reads 0.0.
 
 After the sheet change: the snapshot's `thigh_right_pos_y` (and the mirrored left) moves 4.63 mm medially; the model, every run, `sim/runs/DIGEST.md`, `ENVELOPE.md` and the gait records go stale and are regenerated; the thread's rework queue shows what consumed the hip position. Expected direction, not computed: the single-stance hip ab/adduction moment arm shortens by about 5% (4.6 of about 90 mm), so frontal-plane hip demand falls by a similar fraction. `tests/test_envelope_register.py` lines 28 and 29 assert 92.43 and a zero `lateral_y_minus_dumas_times_k_mm`; they change in the same commit as the snapshot, the second to assert the documented -4.63 mm departure. ADR 0002's HJC row and its **[CONFIRM reason]** line, and ADR 0007 D11's hip item, get Amendments lines pointing here when this record is accepted.
 
@@ -65,3 +65,4 @@ With Decision 1 the lateral soft tissue from HJC to skin at the hip plane become
 ## Amendments
 
 - 2026-12-06. Accepted by Joe (option "87.8 mm (Hara 2016 regression)" on the decision put to him in the project thread). The sheet edit listed under Consequences is his to apply; the snapshot, model, envelope code and their tests follow it.
+- 2026-12-06. Factual correction: the sheet changelog under Consequences replaced. The first version was written from the connector's values only and named 'MuJoCo Positions '!C12 and a new Design Inputs row; the workbook's formulas (read from an xlsx export) show C12 is a lookup on 'MuJoCo Reference' row 56, and the Hara value already sits in D45, so the change is two formula cells in row 56.
