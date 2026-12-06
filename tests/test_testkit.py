@@ -22,6 +22,10 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import testkit  # noqa: E402
 
+# A child the tracer cannot follow into (not Python, not git), present on every platform the suite runs on: Windows' cmd, a POSIX sh
+# elsewhere (the Linux cloud has no cmd). The tracer names it by its executable's stem, so SHELL_ECHO[0] is also its recorded name.
+SHELL_ECHO = ["cmd", "/c", "echo", "x"] if os.name == "nt" else ["sh", "-c", "echo x"]
+
 TEST_FILE = """def test_plain():
     pass
 """
@@ -238,14 +242,14 @@ def test_a_multiprocessing_child_traces_itself(tmp_path, tree):
 def test_a_git_child_is_recorded_with_its_directory_and_any_other_child_or_an_isolated_python_is_untraceable(tmp_path, tree):
     code = ("import subprocess, sys\n"
             f"subprocess.run(['git', 'status'], cwd={str(tree)!r}, capture_output=True)\n"
-            "subprocess.run(['cmd', '/c', 'ver'], capture_output=True)\n"
-            "subprocess.run([sys.executable, '-I', '-c', 'pass'])\n")
+            + ("subprocess.run(['cmd', '/c', 'ver'], capture_output=True)\n" if os.name == "nt" else "")  # Windows only: no cmd elsewhere
+            + "subprocess.run([sys.executable, '-I', '-c', 'pass'])\n")
     raw = traced(tmp_path, code)
     assert {(os.path.normcase(c), a) for c, a in raw["g"]} == {(os.path.normcase(str(tree)), ("status",))}  # its directory and its argv (AB5)
     assert any("-I" in u for u in raw["u"])
     assert not raw["c"]  # platform's `cmd /c ver`, which importing mujoco runs, reads no file
-    raw = traced(tmp_path, "import subprocess\nsubprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
-    assert raw["c"] == {("cmd", ("cmd", "/c", "echo", "x"))} and not raw["u"]  # deps.record decides, from tools/testkit/allow.py
+    raw = traced(tmp_path, f"import subprocess\nsubprocess.run({SHELL_ECHO!r}, capture_output=True)\n")
+    assert raw["c"] == {(SHELL_ECHO[0], tuple(SHELL_ECHO))} and not raw["u"]  # deps.record decides, from tools/testkit/allow.py
 
 
 # ---- the allow-list of children (Amendment 2, AB4) ----------------------------------------------------------------------------------

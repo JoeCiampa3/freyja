@@ -469,6 +469,7 @@ def hooked(tmp_path):
     (root / "CLAUDE.md").write_text("Current architecture brief: `docs/briefs/a.md`.\n")
     (root / "docs" / "briefs" / "a.md").write_text("# a\n")
     (root / ".githooks" / "pre-commit").write_text(HOOK.format(py=Path(sys.executable).as_posix(), fy=(REPO / "tools" / "fy").as_posix()), newline="\n")
+    (root / ".githooks" / "pre-commit").chmod(0o755)  # git off Windows runs a hook only when it is executable
     git(root, "init", "-q")
     git(root, "config", "user.email", "t@example.com")
     git(root, "config", "user.name", "t")
