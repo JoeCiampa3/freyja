@@ -86,6 +86,7 @@ def test_the_result_and_its_intervals_are_the_numbers_adr_0039_quotes():
     sheet = hl.compute(EXTRACT)["candidates"]
     assert round(sheet["sheet_dumas_scaled"]["z_residual_sd"], 2) == 1.26
     assert round(sheet["mesh_section_centroid"]["z_residual_sd"], 2) == -3.21
+    assert round(sheet["model"]["value_mm"], 1) == 87.8                     # the sheet carries adr-0039's value
 
 
 def test_a_mutated_extract_moves_the_result():

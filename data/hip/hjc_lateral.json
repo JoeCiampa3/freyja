@@ -21,9 +21,15 @@
    "value_mm": 75.953227,
    "z_residual_sd": -3.213946
   },
+  "model": {
+   "minus_regression_mm": -0.0,
+   "source": "params/snapshot.csv#thigh_right_pos_y",
+   "value_mm": 87.8,
+   "z_residual_sd": -0.0
+  },
   "sheet_dumas_scaled": {
    "minus_regression_mm": 4.630673,
-   "source": "params/snapshot.csv#thigh_right_pos_y",
+   "source": "params/snapshot.csv#source_landmark_hjc_dumas_isb_z, pelvis_length",
    "value_mm": 92.430673,
    "z_residual_sd": 1.256269
   }
