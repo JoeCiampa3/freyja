@@ -1,6 +1,6 @@
 ---
 id: adr-0039
-status: proposed
+status: accepted
 date: 2026-12-06
 links: [adr-0002, adr-0007, adr-0038]
 ---
@@ -61,3 +61,7 @@ With Decision 1 the lateral soft tissue from HJC to skin at the hip plane become
 **The MakeHuman rig's hip joint.** A skinning armature placed for deformation, with no imaging or regression behind it and no error bar (July chat).
 
 **173.2 mm inter-HJC.** Derivation not recoverable; the inter-ASIS width paired with it was derived from it; already retired in the sheet.
+
+## Amendments
+
+- 2026-12-06. Accepted by Joe (option "87.8 mm (Hara 2016 regression)" on the decision put to him in the project thread). The sheet edit listed under Consequences is his to apply; the snapshot, model, envelope code and their tests follow it.
