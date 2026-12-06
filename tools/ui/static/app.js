@@ -1231,6 +1231,8 @@
   VIEWS.body = (main, r, live) => window.FreyjaBodyPage.render(main, r, live, {
     h, add, api, section, banner, pathRef, idRef, linkText, pref, human, cmd, KIND_WORD,
     peekSoon: (el) => { clearTimeout(peekTimer); peekTimer = setTimeout(() => showPeek(el), PEEK_MS); }, peekHide: hidePeek });
+  /* ---------------------------------------------------------------- the Tools menu's pages (record 0040, proposed): static/tools.js, handed this page's kit */
+  VIEWS.tools = (main, r, live) => window.FreyjaTools.render(main, r, live, { h, add, api, section, banner, pathRef, idRef });
   /* ---------------------------------------------------------------- the library (T14, T15)
    * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
    * of them is shown whole. Every id in them is a link. */
@@ -2061,6 +2063,7 @@
     hidePeek();
     const sec = L.sectionOf(r);
     for (const a of document.querySelectorAll("#nav a")) { if (a.dataset.sec === sec) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    const tm = $("toolsmenu"); if (tm) { tm.open = false; tm.classList.toggle("cur", sec === "tools"); }
     if (r.name === "search") $("q").value = r.q || "";
     const main = $("main");
     const fresh = document.createElement("div");
