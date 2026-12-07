@@ -1,0 +1,29 @@
+# A synthetic drive file for tests/test_drives_core.py: one hinge, a belt and a direct output. No Freyja value; every parameter is [design, fixture].
+schema: drive/1
+joint: jnt.elbow
+sides: [left, right]
+authored_side: right
+hinges: [elbow]
+note: synthetic fixture, not a drive of Freyja's
+cases:
+  - id: fixture
+    recurrence: recurring
+    trials: {adapter: trials/1, source: tests/fixtures/drives/fixture_trials.json}
+    entry: hinges
+coupling:
+  id: in
+  type: direct
+  params: {}
+actuators:
+  - id: drive
+    input: in
+    chain:
+      - id: belt
+        type: fixed_ratio
+        params:
+          ratio: {value: 2.5, unit: "1", source: ["[design, fixture]"]}
+          efficiency: {value: 0.9, unit: "1", source: ["[design, fixture]"]}
+      - id: out
+        type: direct
+        params: {}
+    port: out

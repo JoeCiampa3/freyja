@@ -26,6 +26,7 @@ CONVENTIONS.md, so it works from any directory.
     fy thread validate|build|show|refs|impact|why|stamp|fixture   the system model: records, work status, impact (tools/thread)
     fy cad validate|push|pull|drift|stamp|status   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp (tools/cad)
     fy characterize <segment> --dry-run   a segment's characterization (tools/characterization): the geometry summary; writes nothing yet
+    fy drive validate|map <joint id>     the actuator map (tools/drives, adr-0035): validate drives/<id>.yaml; write data/drives/<id>.json
 """
 from __future__ import annotations
 
@@ -211,6 +212,12 @@ def run_thread(root: Path, args: list):
     return thread_cli.main(args, default_root=root)
 
 
+def run_drive(root: Path, args: list):
+    _use(root, "tools")
+    from drives import cli as drive_cli
+    return drive_cli.main(args, default_root=root)
+
+
 def run_characterize(root: Path, args: list):
     _use(root, "tools")
     from characterization import cli as char_cli
@@ -251,6 +258,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("envelope", help="body-envelope trial: build the conformed thigh, gates, clearance check", add_help=False)
     sub.add_parser("runs", help="list, show and compare run records; write the digest and envelope", add_help=False)
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
+    sub.add_parser("drive", help="the actuator map: validate a drive file, write its map (adr-0035)", add_help=False)
     sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
@@ -261,7 +269,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "ui"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -298,6 +306,8 @@ def main(argv=None) -> int:
         return run_cad(root, rest)
     if command == "characterize":
         return run_characterize(root, rest)
+    if command == "drive":
+        return run_drive(root, rest)
     if command == "ui":
         return run_ui(root, rest)
     return run_check(root, tier)
