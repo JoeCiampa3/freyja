@@ -263,17 +263,39 @@ def snapshot_stand_tilt_deg(path=None) -> float:
     return 0.0
 
 
+STAND_POSES = ("design", "sculpt")
+TRUNK_JOINTS_FILE = REPO / "data" / "envelope" / "trunk_joints.json"
+
+
+def check_stand_pose(spec: dict) -> str:
+    """The spec's standing pose: "design" (the default, decisions/0004) or "sculpt" (record 0040, proposed)."""
+    v = spec.get("stand_pose", "design")
+    if v not in STAND_POSES:
+        raise GaitError(f"stand_pose must be one of {STAND_POSES}, got {v!r}")
+    return v
+
+
+def sculpt_pose(path=None) -> dict:
+    """The sculpt stance's pose parameters (pelvic tilt and the lsj, tj and cj offsets) from `fy envelope trunk-joints`."""
+    return json.loads(Path(path or TRUNK_JOINTS_FILE).read_text(encoding="utf-8"))["sculpt_stance"]["pose"]
+
+
 class Context:
     """Model, mapping and standing pose, built once per process."""
 
-    def __init__(self, model_path, mapping_path=MAPPING_FILE, stand_tilt_deg=None):
+    def __init__(self, model_path, mapping_path=MAPPING_FILE, stand_tilt_deg=None, stand_pose="design"):
         self.model = mujoco.MjModel.from_xml_path(str(model_path))
         self.mapping = yaml.safe_load(Path(mapping_path).read_text(encoding="utf-8"))
         # The standing pose: the design stance of decisions/0004 (pelvis tilted, hips flexed and lumbosacral joint extended by the sheet's stand_pelvis_tilt_deg, then the
         # lean that puts the CoM over the ankle). A snapshot without the key (before Stage 2g) gives the old pose, a rigid lean about the ankle with every other joint at zero.
+        # stand_pose "sculpt" (record 0040, proposed): the trunk segment angles placed in the sculpt (data/envelope/trunk_joints.json), with the same lean rule.
         tilt = stand_tilt_deg if stand_tilt_deg is not None else snapshot_stand_tilt_deg()
         self.stand_tilt_deg = float(tilt)
-        self.stand = (leanpose.design_stance(self.model, tilt, STANDING_FEET) if tilt else leanpose.solve_lean(self.model, 0.0, STANDING_FEET)).qpos
+        self.stand_pose = check_stand_pose({"stand_pose": stand_pose})
+        if self.stand_pose == "sculpt":
+            self.stand = leanpose.solve_lean(self.model, 0.0, STANDING_FEET, leanpose.pose_offsets(self.model, sculpt_pose())).qpos
+        else:
+            self.stand = (leanpose.design_stance(self.model, tilt, STANDING_FEET) if tilt else leanpose.solve_lean(self.model, 0.0, STANDING_FEET)).qpos
         self.mass = float(self.model.body_mass.sum())
         self.weight = self.mass * abs(float(self.model.opt.gravity[2]))
         m = self.model
@@ -291,10 +313,11 @@ _CTX = {}
 _PROC = {}
 
 
-def _ctx(model_path) -> Context:
-    if model_path not in _CTX:
-        _CTX[model_path] = Context(model_path)
-    return _CTX[model_path]
+def _ctx(model_path, stand_pose="design") -> Context:
+    key = (model_path, stand_pose)
+    if key not in _CTX:
+        _CTX[key] = Context(model_path, stand_pose=stand_pose)
+    return _CTX[key]
 
 
 def _subject_arrays(processed_dir, subject):
@@ -308,7 +331,7 @@ def _subject_arrays(processed_dir, subject):
 
 def run_stride(task: dict) -> dict:
     """Everything the record needs from one subject-stride. `task` is plain data so it can cross a process boundary."""
-    c = _ctx(task["model_path"])
+    c = _ctx(task["model_path"], task.get("stand_pose", "design"))
     model, mapping = c.model, c.mapping
     if task.get("ignore_mapping_offset"):  # a diagnostic switch (gait_diag.py offset-effect): the mapping as it was before its offsets
         mapping = retarget.mapping_without_offsets(mapping)
@@ -491,7 +514,7 @@ def _tasks(spec, manifest, model_path, processed, methods, cutoff, pitch_offset,
                               "subject_info": manifest["subjects"][s], "cutoff_hz": cutoff, "pitch_offset_deg": pitch_offset,
                               "root_rule": spec["root_rule"], "root_reference": spec.get("root_reference", "hip_midpoint"), "cop_mode": spec.get("cop_mode", "hip_reference"), "pitch_mean": spec.get("pitch_mean", "measured"),
                               "pelvis_frame_offset": spec.get("pelvis_frame_offset", "none"), "trunk": trunk, "methods": methods, "sweep": sweep, "cop_scale": spec["cop_scale"],
-                              "agreement": agreement_on, "kinematics": kin})
+                              "agreement": agreement_on, "kinematics": kin, "stand_pose": check_stand_pose(spec)})
     return tasks
 
 
@@ -661,7 +684,8 @@ def run_gait(spec: dict, *, model_path=None, snapshot_path=None, meta_path=None,
     if out_dir.exists():
         raise GaitError(f"{gait_id} already exists; an id has minute resolution, so wait for the next minute")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    c = _ctx(str(model_path))
+    stand_pose = check_stand_pose(spec)
+    c = _ctx(str(model_path), stand_pose)
     started = []
     tasks = [t for mode in trunk_modes(spec)
              for t in _tasks(spec, manifest, model_path, processed, [m for m in spec["methods"]], float(spec["smoothing"]["cutoff_hz"]),
@@ -688,7 +712,9 @@ def run_gait(spec: dict, *, model_path=None, snapshot_path=None, meta_path=None,
                         "treadmill: the model walks in place, the belt carries the ground backward; no friction-cone or slip enforcement on the kinematics",
                         "methods A and H take the CoP relative to the subject's pelvis, scaled by leg-length ratio",
                         "joint limits and contacts are disabled in inverse dynamics; frames past a limit are not clipped"]
-                       + ([toe_text] if (toe_text := toe_assumption(c.model)) else []),
+                       + ([toe_text] if (toe_text := toe_assumption(c.model)) else [])
+                       + ([f"standing pose: the sculpt stance (record 0040, proposed): the trunk segment angles of data/envelope/trunk_joints.json "
+                           f"(sha256:{hashlib.sha256(TRUNK_JOINTS_FILE.read_bytes()).hexdigest()[:12]}), pose {_canon(sculpt_pose())}"] if stand_pose == "sculpt" else []),
         "attribution": ATTRIBUTION, "subjects": subjects, "results": results, "sensitivity": sens,
     }
     record = _round(record)

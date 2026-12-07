@@ -143,6 +143,11 @@
       case "impact": { const r = { name: "impact" }; if (q.get("a")) r.a = q.get("a"); const e = q.getAll("edit"); if (e.length) r.edits = e; return r; }
       case "lineage": { const p = dec(rest); return p ? { name: "lineage", path: p } : { name: "notfound", hash }; }
       case "body": return { name: "body" };
+      case "tools": {
+        if (seg.length === 1) return { name: "tools" };
+        if (seg.length === 2 && /^[a-z0-9-]+$/.test(seg[1])) return { name: "tools", tool: seg[1] };
+        return { name: "notfound", hash };
+      }
       case "library": {
         if (seg.length === 2 && LIB[seg[1]]) return seg[1] === "checks" ? opt({ name: "checks" }, ["h"]) : { name: LIB[seg[1]] };
         if (seg.length === 3 && LIB_ONE[seg[1]]) { const v = dec(seg[2]); const r = { name: seg[1] }; r[LIB_ONE[seg[1]]] = v; return seg[1] === "schema" ? r : opt(r, ["h"]); }
@@ -165,6 +170,7 @@
       case "impact": return "#/impact" + qs([["a", r.a], ...(r.edits || []).map((e) => ["edit", e])]);
       case "lineage": return "#/lineage/" + enc(r.path);
       case "body": return "#/body";
+      case "tools": return "#/tools" + (r.tool ? "/" + r.tool : "");
       case "decisions": case "memos": case "briefs": case "schemas": case "catalog": case "requirements": return "#/library/" + r.name;
       case "checks": return "#/library/checks" + qs([["h", r.h]]);
       case "decision": return "#/library/decision/" + enc(r.id) + qs([["h", r.h]]);
@@ -177,7 +183,7 @@
   /** The section a route belongs to, for the top bar. */
   function sectionOf(r) {
     return { home: "home", search: "search", files: "files", address: "files", lineage: "files", thread: "thread", record: "thread", why: "thread", impact: "thread",
-      body: "body" }[r.name] || (["decisions", "memos", "briefs", "schemas", "checks", "catalog", "requirements", "decision", "memo", "schema"].includes(r.name) ? "library" : "");
+      body: "body", tools: "tools" }[r.name] || (["decisions", "memos", "briefs", "schemas", "checks", "catalog", "requirements", "decision", "memo", "schema"].includes(r.name) ? "library" : "");
   }
 
   /* ---------------------------------------------------------------- relative links and slugs */

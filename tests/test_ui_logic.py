@@ -34,6 +34,8 @@ ROUTES = [  # every route of the brief, with a path and an address that need enc
     ("#/impact?a=snapshot%23%2Fx&edit=snapshot%23%2Fx%3D1&edit=seg.a%23%2Fpurpose%3Db", {"name": "impact", "a": "snapshot#/x", "edits": ["snapshot#/x=1", "seg.a#/purpose=b"]}),
     ("#/lineage/data%2Fcharacterization%2Fupper_arm.json", {"name": "lineage", "path": "data/characterization/upper_arm.json"}),
     ("#/body", {"name": "body"}),
+    ("#/tools", {"name": "tools"}),
+    ("#/tools/trunk-joints", {"name": "tools", "tool": "trunk-joints"}),  # record 0040: the Tools menu
     ("#/library/decisions", {"name": "decisions"}),
     ("#/library/decision/adr-0045", {"name": "decision", "id": "adr-0045"}),
     ("#/library/memos", {"name": "memos"}),

@@ -16,13 +16,14 @@ APP = (STATIC / "app.js").read_text(encoding="utf-8")
 LOGIC = (STATIC / "logic.js").read_text(encoding="utf-8")
 RENDER = (STATIC / "graph-render.js").read_text(encoding="utf-8")  # T9b: the thread graph's drawing
 BODY = (STATIC / "body.js").read_text(encoding="utf-8")  # T18, Amendment 4: the body page
+TOOLS = (STATIC / "tools.js").read_text(encoding="utf-8")  # record 0040 (proposed): the Tools menu's pages
 GRAPH_CSS = (STATIC / "graph.css").read_text(encoding="utf-8")  # T9b: its look and the vendored fonts' faces
 
 
 def test_the_page_is_compatible_with_the_content_security_policy():
     assert not re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", INDEX)
     assert not re.search(r"\son[a-z]+\s*=", re.sub(r"<style.*?</style>", "", INDEX, flags=re.S))
-    for name, text in (("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY)):
+    for name, text in (("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS)):
         assert "eval(" not in text and "new Function" not in text and "document.write" not in text, name
         assert "javascript:" not in text.replace('"javascript:"', ""), name
     assert "javascript:" not in INDEX
@@ -30,10 +31,10 @@ def test_the_page_is_compatible_with_the_content_security_policy():
 
 def test_nothing_loads_from_outside_the_server():
     scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
-    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/body.js", "/static/app.js"]  # d3: T13's lineage fan; body.js: T18
+    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/body.js", "/static/tools.js", "/static/app.js"]  # d3: T13's lineage fan; body.js: T18; tools.js: record 0040
     assert re.findall(r"<link[^>]+href=\"([^\"]+)\"", INDEX) == ["/static/graph.css"] and not re.findall(r"@import|url\(", INDEX)
     assert not re.findall(r"@import", GRAPH_CSS) and all(u.startswith("/static/fonts/") for u in re.findall(r"url\(([^)]*)\)", GRAPH_CSS))
-    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("graph.css", GRAPH_CSS)):
+    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS), ("graph.css", GRAPH_CSS)):
         urls = [u for u in re.findall(r"https?://[^\s\"')]+", text) if u != "http://www.w3.org/2000/svg"]
         assert urls == [], (name, urls)
         assert "cdn" not in text.lower(), name
@@ -46,6 +47,7 @@ def test_html_from_data_enters_only_through_the_markdown_renderer():
     assert "L.renderMarkdown(" in near and "div.innerHTML = out.html" in near
     assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", LOGIC)
     assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", BODY)  # T18: the body page builds by DOM construction
+    assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", TOOLS)  # record 0040: so does the Tools page
 
 
 def test_logic_touches_no_dom():
