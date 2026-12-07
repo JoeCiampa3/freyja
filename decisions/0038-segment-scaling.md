@@ -48,3 +48,7 @@ Joe to confirm each point; the values are my recommendation.
 **Take the foot geometry from the dataset's shoe markers.** Rejected: they sit on a shoe, span 80% of the anatomical foot, and the one measured malleolus check (AB15) puts mid-malleoli 20 to 39 mm from the model's ankle centre.
 
 **Take the foot geometry from Dumas alone.** Not chosen: it gives a 244.7 mm foot (Young's women have a foot 14.5% of stature, ANSUR II 15.1%, possibly the heel-to-second-toe convention), and ANSUR II is a larger measured barefoot standing sample. Dumas's heel offset is still used, since ANSUR II does not give the ankle's position.
+
+## Amendments
+
+- 2026-12-07. Decision 2's closure applied to the tilted trunk by adr-0040 D6 (Joe's sheet edit, commit b2ea456): the abdomen, thorax and head and neck lengths enter the denominator times the cosine of their standing tilts (16.6, 3.8, 2.5 degrees, Design Inputs B24:B26), so k = (1700 - 65.453) / 1550.223 = 1.054395, from 1.050349. Every scaled length grows by 0.385%. Decision 4's 3 mm top-of-head limit now holds in the sculpt stance.

@@ -168,7 +168,7 @@ class HoldPose(unittest.TestCase):
             self.assertIn(key, self.diag)
         model = mujoco.MjModel.from_xml_path(str(simrun.MODEL_FILE))
         import gait
-        want = leanpose.design_stance(model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET)
+        want = leanpose.design_stance(model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET, trunk_deg=gait.snapshot_stand_trunk_deg())
         self.assertAlmostEqual(self.diag["lean_angle_deg"], math.degrees(want.lean_rad), places=6)  # the design stance of the snapshot, read from the model
 
     def test_inverse_dynamics_joint_rows_recover_the_applied_torque_with_contacts_too(self):
@@ -337,7 +337,7 @@ class ViewerSetup(unittest.TestCase):
         model, data, ctrl = viewscenario.build(scn)
         self.assertEqual(model.opt.timestep, 0.0001)
         import gait
-        want = leanpose.design_stance(model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET)
+        want = leanpose.design_stance(model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET, trunk_deg=gait.snapshot_stand_trunk_deg())
         self.assertGreater(data.qpos[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ankle_pdflex_right")]], 0.5 * want.lean_rad)  # leaned, as the design stance is
         for _ in range(int(round(1.0 / model.opt.timestep))):  # 1 s
             viewscenario.advance(model, data, ctrl, scn)

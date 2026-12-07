@@ -152,10 +152,10 @@ def fy(*args):
 
 def test_the_committed_groin_poses_are_what_the_command_in_their_header_writes(tmp_path):
     first = (EX / "components" / "groin_poses.csv").read_text().splitlines()[0]
-    # the placement is the model's right HJC plus (45, 30, 25) mm in the pelvis frame; it moved with the HJC lateral, 92.4307 -> 87.8 mm (adr-0039, Joe's ruling
+    # the placement is the model's right HJC plus (45, 30, 25) mm in the pelvis frame; it moved with the HJC lateral, 92.4307 -> 87.8 mm (adr-0039, Joe's ruling; and with k 1.0504 -> 1.05439, adr-0040 D6
     # in the snapshot propagation brief), so the poses in the thigh frame stay (45, 30, 25) at zero
-    assert "pelvis part 101.7188,-57.8,-72.6824,0,0,0 in thigh_R" in first
-    r = fy("foreign", "--owner", "pelvis", "--host", "thigh_R", "--placement", "101.7188,-57.8,-72.6824,0,0,0", "--samples", "data/envelope/examples/thigh_foreign/hip_flexion_samples.csv",
+    assert "pelvis part 101.9373,-57.8,-73.0587,0,0,0 in thigh_R" in first
+    r = fy("foreign", "--owner", "pelvis", "--host", "thigh_R", "--placement", "101.9373,-57.8,-73.0587,0,0,0", "--samples", "data/envelope/examples/thigh_foreign/hip_flexion_samples.csv",
            "--out", str(tmp_path / "g.csv"))
     assert r.returncode == 0, r.stderr
     assert (tmp_path / "g.csv").read_text() == (EX / "components" / "groin_poses.csv").read_text()

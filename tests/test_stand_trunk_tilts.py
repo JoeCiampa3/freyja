@@ -97,11 +97,6 @@ def test_the_top_of_head_check_stands_the_trunk_at_its_tilts():
     assert plumb - tilted == pytest.approx(drop, abs=1e-6)
 
 
-SHEET_PENDING = pytest.mark.xfail(strict=True, reason="record 0040 D4: the sheet's design range does not carry the trunk tilts yet. Owner: Joe (the sheet). Remove "
-                                                      "when the snapshot has stand_abdomen_tilt_deg, stand_thorax_tilt_deg and stand_head_neck_tilt_deg. Review by 2027-01-31.")
-
-
-@SHEET_PENDING
 def test_the_sheet_tilts_are_the_sculpt_placement():
     """The sheet's three tilts are typed from data/envelope/trunk_joints.json; they must agree to the 0.05 degrees of a value typed to one decimal."""
     got = gait.snapshot_stand_trunk_deg()

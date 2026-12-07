@@ -17,7 +17,10 @@ ENV = REPO / "data" / "envelope"
 CACHE = ENV / "cache"
 SNAPSHOT = REPO / "params" / "snapshot.csv"
 HJC_X = frames.hjc_x_in_pelvis_mm(SNAPSHOT)
-HJC_Z = 97.6824158329                                                         # the model's pelvis-to-hip drop, mm (thigh_right_pos_z)
+import csv as _csv  # noqa: E402
+SNAP = {r["placeholder"]: r["value"] for r in _csv.DictReader(SNAPSHOT.open(encoding="utf-8", newline=""))}
+MM = lambda k: float(SNAP[k]) * 1000.0  # noqa: E731
+HJC_Z = -MM("thigh_right_pos_z")                                              # the model's pelvis-to-hip drop, mm (97.68 at k 1.0504, 98.06 at k 1.05439)
 built = pytest.mark.skipif(not (CACHE / "head_neck.npz").exists() or "model_to_segment_mm" not in field.Segment.load(CACHE / "head_neck.npz").meta,
                            reason="the built segments are a gitignored cache (fy envelope build)")
 
@@ -31,8 +34,8 @@ def test_zero_pose_stack_stands_hjc_x_behind_the_hip_on_one_vertical():
     for k in ("ljc", "tjc", "cjc"):
         assert s[k]["x"] == pytest.approx(-HJC_X, abs=1e-6) and s[k]["y"] == pytest.approx(0.0, abs=1e-9)
     assert s["ljc"]["z"] == pytest.approx(HJC_Z, abs=1e-6)
-    assert s["tjc"]["z"] - s["ljc"]["z"] == pytest.approx(127.092175438, abs=1e-6) and s["cjc"]["z"] - s["tjc"]["z"] == pytest.approx(328.759098448, abs=1e-6)
-    assert s["sjc"]["point_x"] - s["cjc"]["x"] == pytest.approx(13.8136749663, abs=1e-6) and s["sjc"]["z"] - s["cjc"]["z"] == pytest.approx(-77.5690978875, abs=1e-6)
+    assert s["tjc"]["z"] - s["ljc"]["z"] == pytest.approx(MM("abdomen_length"), abs=1e-6) and s["cjc"]["z"] - s["tjc"]["z"] == pytest.approx(MM("thorax_length"), abs=1e-6)
+    assert s["sjc"]["point_x"] - s["cjc"]["x"] == pytest.approx(MM("upper_arm_right_pos_x"), abs=1e-6) and s["sjc"]["z"] - s["cjc"]["z"] == pytest.approx(MM("upper_arm_right_pos_z"), abs=1e-6)
 
 
 def test_design_stance_is_the_pelvis_rotated_about_the_hip_and_the_trunk_plumb():
@@ -42,10 +45,10 @@ def test_design_stance_is_the_pelvis_rotated_about_the_hip_and_the_trunk_plumb()
     x = -HJC_X * np.cos(th) + HJC_Z * np.sin(th)                             # the zero-pose LSJ (-56.7, 97.7) rotated forward by the tilt about the hip
     z = HJC_X * np.sin(th) + HJC_Z * np.cos(th)
     assert s["ljc"]["x"] == pytest.approx(x, abs=0.01) and s["ljc"]["z"] == pytest.approx(z, abs=0.01)
-    assert z - HJC_Z == pytest.approx(9.67, abs=0.02)                         # memo 34's 9.66 mm
+    assert z - HJC_Z == pytest.approx(9.70, abs=0.02)                         # memo 34's 9.66 mm at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6)
     for k in ("tjc", "cjc"):
         assert s[k]["x"] == pytest.approx(s["ljc"]["x"], abs=1e-6)            # the trunk stack is vertical
-    assert s["tjc"]["z"] - s["ljc"]["z"] == pytest.approx(127.092175438, abs=1e-6)
+    assert s["tjc"]["z"] - s["ljc"]["z"] == pytest.approx(MM("abdomen_length"), abs=1e-6)
     assert -35.5 < s["ljc"]["x"] < -34.5 and 107.0 < s["ljc"]["z"] < 108.0     # ADR 0004: about 34 forward and 107.5 below at 12.43 degrees
 
 
@@ -75,7 +78,7 @@ def test_the_report_is_sim_less_mesh_and_matches_the_committed_file():
     st, ln = rep["poses"]["stance"]["planes"], rep["poses"]["stance_lean"]["planes"]              # the lean about the ankle (a sensitivity) tips the stack forward with height
     assert ln["cjc"]["sim"]["x"] > ln["tjc"]["sim"]["x"] > ln["ljc"]["sim"]["x"] > st["ljc"]["sim"]["x"] - 5.0 and ln["cjc"]["sim"]["x"] > st["cjc"]["sim"]["x"]
     assert ln["tjc"]["sim"]["x"] < ln["sjc"]["sim"]["x"] < ln["cjc"]["sim"]["x"]                   # the thorax axis at the SJC's height lies between the TJC and CJC origins
-    assert rep["poses"]["stance"]["rise_mm"] == pytest.approx(9.67, abs=0.02)
+    assert rep["poses"]["stance"]["rise_mm"] == pytest.approx(9.70, abs=0.02)     # 9.67 at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6)
     assert rep["poses"]["stance"]["tilt_deg"] == 12.0 and rep["mesh_hip_line_x_mm"] == pytest.approx(field.Segment.load(CACHE / "pelvis.npz").meta["mesh_hip_line_x_mm"], abs=5.1e-4)      # the report rounds to 3 decimals
     committed = json.loads((ENV / "trunk_offsets.json").read_text())
     assert json.loads(json.dumps(rep, sort_keys=True)) == {k: v for k, v in committed.items() if k != "generated_by"}
