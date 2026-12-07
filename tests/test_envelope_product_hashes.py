@@ -14,8 +14,17 @@ What each family is compared with:
   hash, the registry it was run with (and the mesh and pose files that registry names), the required margin and the union, recomputed here
   from the tracked ledger and registry;
 - the gates products (`trunk_bodies.json`, `arm_bodies.json`: `fy envelope gates`' hash over the mesh, the snapshot and the ANSUR ratios;
-  `trunk_registration.json`: the trunk run's): recomputed from the tracked mesh, snapshot, ratios, ruler and Dumas table.
+  `trunk_registration.json`: the trunk run's): recomputed from the tracked mesh, snapshot, ratios, ruler and Dumas table;
+- `trunk_joints.json` (`fy envelope trunk-joints`, record 0040): recomputed from the mesh, the Dumas table, the snapshot, its Monte Carlo
+  settings and the model's lengths, as `tools/envelope/trunk_joints.py::run` hashes them;
+- `sculpt_stance_statics.json` (`analysis/sculpt_stance_statics.py`): the sha256 of the model's bytes and `trunk_joints.json`'s bytes.
 A file that records a hash this test has no rule for fails it, so a new product cannot sit outside the guard.
+
+Only the gates products' hash is platform-dependent: `trial.inputs_hash` hashes the Ruler measures (`inp.ruler`) at full float precision,
+and their last bits differ between Windows and Linux (on Linux it gives 1a6e49ffd768 where the Windows build recorded 5082ffd500dc, with the
+same mesh, snapshot and ratios). The envelope is built on Windows (CLAUDE.md rule 8), so that family is compared only there; elsewhere it is
+listed as checked and not compared. Every other family, `trunk_registration.json` included (its hash holds no full-precision float), gives
+the same hash on both.
 
     python -m pytest tests/test_envelope_product_hashes.py
 """
@@ -37,7 +46,12 @@ from envelope import frames, masses, occupancy, registry, ruler, trial, trunk  #
 SCOPE = "data/envelope/"
 MESH = "data/makehuman/freyja-body-v3.obj"               # the mesh `fy envelope build` and `gates` default to
 # What the recomputation reads besides data/envelope/: the snapshot, the ANSUR ratios, the mesh, the ruler's vertex lists.
-INPUT_FILES = ("params/snapshot.csv", "data/ansur2/ratios.json", MESH, ruler.PATH)
+INPUT_FILES = ("params/snapshot.csv", "data/ansur2/ratios.json", MESH, ruler.PATH, "sim/models/freyja.xml")
+MODEL = "sim/models/freyja.xml"
+TRUNK_JOINTS = f"{SCOPE}trunk_joints.json"
+SCULPT_STATICS = f"{SCOPE}sculpt_stance_statics.json"
+# The gates products' hash holds full-precision Ruler floats whose last bits differ across platforms (module docstring): compare it on Windows only.
+GATES_COMPARED_HERE = sys.platform == "win32"
 
 # Exempt by name, each with its reason (memo 91 finding 8). Neither records a ledger or cache hash.
 EXEMPT = {
@@ -85,6 +99,32 @@ def trunk_registration_hash(root):
     return trunk._inputs_hash(inp, masses.load_dumas_table1(root), {"n": trunk.MC_N, "seed": trunk.MC_SEED})
 
 
+def trunk_joints_hash(root):
+    """The hash `tools/envelope/trunk_joints.py::run` writes: the mesh (rounded to 1e-4 mm), Dumas Table 1, the whole snapshot, and the Monte Carlo
+    count and seed (read from the product, which records them) with the model's trunk lengths. Imported here, not at the top: the module arrives
+    with `trunk_joints.json` (PR 84)."""
+    import hashlib
+    import json
+    from envelope import offsets, register, trunk_joints
+    root = Path(root)
+    inp = trial.load_inputs(root, root / MESH)
+    snap = register.sheet.read_snapshot(root / "params/snapshot.csv")
+    mc = json.loads(text(root, TRUNK_JOINTS))["monte_carlo"]
+    h = hashlib.sha256()
+    h.update(np.round(inp.V, 4).tobytes())
+    h.update(json.dumps(masses.load_dumas_table1(root), sort_keys=True).encode())
+    h.update(json.dumps({k: snap[k] for k in sorted(snap)}, sort_keys=True, default=str).encode())
+    h.update(json.dumps({"n": mc["n"], "seed": mc["seed"], "L": trunk_joints.model_lengths(offsets.load_model(root / MODEL))}, sort_keys=True).encode())
+    return h.hexdigest()[:12]
+
+
+def sculpt_statics_hash(root):
+    """The hash `analysis/sculpt_stance_statics.py` writes: the model's bytes and `trunk_joints.json`'s bytes."""
+    import hashlib
+    root = Path(root)
+    return hashlib.sha256((root / MODEL).read_bytes() + (root / TRUNK_JOINTS).read_bytes()).hexdigest()[:12]
+
+
 def free_hash(root, rel, led):
     """The hash `fy envelope free` writes, from the tracked ledger and registry (one segment, no union)."""
     root = Path(root)
@@ -100,15 +140,16 @@ def free_hash(root, rel, led):
     return occupancy.inputs_hash({seg: led[seg]}, [(reg, np.zeros(3))], doc["required_skin_margin_mm"], doc.get("union", []))
 
 
-def check(root, files):
-    """(checked, problems): checked is [(file, family, recorded hash)] for every hash a file records; problems are messages naming the file and both hashes."""
+def check(root, files, gates_compared=GATES_COMPARED_HERE):
+    """(checked, problems): checked is [(file, family, recorded hash)] for every hash a file records; problems are messages naming the file and both hashes.
+    With `gates_compared` false (off Windows) the gates products are listed as checked and not compared (module docstring)."""
     root = Path(root)
     led = ledger_hashes(root, files)
     checked, problems = [], []
 
     def expect(rel, family, recorded, current, what):
         checked.append((rel, family, recorded))
-        if recorded != current:
+        if current is not None and recorded != current:
             problems.append(f"{rel}: records inputs {recorded}, but {what} is {current}")
 
     gates = trunk_reg = None
@@ -133,13 +174,21 @@ def check(root, files):
             for h in banners + fields:
                 expect(rel, "free ledger", h, cur, "the hash recomputed from the ledger, the registry and the arguments")
         elif rel in (f"{SCOPE}trunk_bodies.json", f"{SCOPE}arm_bodies.json"):
-            gates = gates or gates_hash(root)
+            gates = gates or (gates_hash(root) if gates_compared else None)
             for h in banners:
                 expect(rel, "gates product", h, gates, "the hash recomputed from the mesh, the snapshot and the ANSUR ratios")
         elif rel == f"{SCOPE}trunk_registration.json":
             trunk_reg = trunk_reg or trunk_registration_hash(root)
             for h in banners:
                 expect(rel, "trunk registration", h, trunk_reg, "the hash recomputed from the mesh, the snapshot, the ANSUR ratios and Dumas Table 1")
+        elif rel == TRUNK_JOINTS:
+            cur = trunk_joints_hash(root)
+            for h in banners:
+                expect(rel, "trunk joints", h, cur, "the hash recomputed from the mesh, Dumas Table 1, the snapshot, the Monte Carlo settings and the model's lengths")
+        elif rel == SCULPT_STATICS:
+            cur = sculpt_statics_hash(root)
+            for h in banners:
+                expect(rel, "sculpt stance statics", h, cur, f"the sha256 of {MODEL} and {TRUNK_JOINTS} as they are now")
         elif rel.startswith(f"{SCOPE}components/cad/"):
             continue  # `fy cad pull`'s companion: the hash is of the CAD sidecars (tests/test_envelope_cad_registry.py, tests/test_cad_*), not of a ledger or cache
         else:
@@ -155,8 +204,19 @@ def test_every_tracked_envelope_product_records_the_current_inputs_hash():
     checked, problems = check(REPO, files)
     assert not problems, "\n".join(problems)
     families = {f for _, f, _ in checked}
-    assert families == {"ledger", "worked-example output", "free ledger", "gates product", "trunk registration"}, families
+    want = {"ledger", "worked-example output", "free ledger", "gates product", "trunk registration"}
+    want |= {"trunk joints"} if TRUNK_JOINTS in files else set()
+    want |= {"sculpt stance statics"} if SCULPT_STATICS in files else set()
+    assert families == want, families
     assert len({rel for rel, _, _ in checked}) >= 32  # 32 files at memo 92
+
+
+def test_off_windows_the_gates_products_are_listed_and_not_compared():
+    """The one platform-dependent family (module docstring): turned off, a wrong gates hash is not a problem, and the products are still listed."""
+    root = REPO
+    files = [f"{SCOPE}trunk_bodies.json", f"{SCOPE}arm_bodies.json"]
+    checked, problems = check(root, files, gates_compared=False)
+    assert problems == [] and {rel for rel, f, _ in checked if f == "gates product"} == set(files)
 
 
 def test_the_ledgers_the_products_are_held_to_are_the_ones_the_caches_were_built_from_when_a_cache_is_present():
@@ -236,13 +296,17 @@ def test_mutation_a_registry_edit_or_a_changed_margin_makes_a_free_ledger_stale(
 def test_mutation_a_changed_snapshot_makes_the_gates_products_stale(copy):
     """A sheet change moves the snapshot; the mesh and ledgers are untouched, but the gates products' hash covers the snapshot."""
     root, files = copy
+    before = gates_hash(root)
     snap = (Path(root) / "params/snapshot.csv").read_text(encoding="utf-8")
     m = re.search(r"^thigh_right_pos_y,(-?[0-9.e-]+),", snap, re.M)
     edit(root, "params/snapshot.csv", m.group(0), f"thigh_right_pos_y,{float(m.group(1)) - 0.0046:.6g},")
-    _, problems = check(root, files)
+    assert gates_hash(root) != before  # on every platform: the hash moves with the snapshot
+    _, problems = check(root, files, gates_compared=True)
     names = {p.split(":")[0] for p in problems}
-    assert names == {f"{SCOPE}trunk_bodies.json", f"{SCOPE}arm_bodies.json"}, problems  # the trunk registration reads heights and the Dumas table, not the lateral offset
-    assert all("recomputed from the mesh, the snapshot and the ANSUR ratios" in p and "records inputs 5082ffd500dc" in p for p in problems), problems
+    # the trunk registration reads heights and the Dumas table, not the lateral offset; trunk_joints.json (when present) hashes the whole snapshot
+    assert names == {f"{SCOPE}trunk_bodies.json", f"{SCOPE}arm_bodies.json"} | ({TRUNK_JOINTS} if TRUNK_JOINTS in files else set()), problems
+    gates = [p for p in problems if not p.startswith(TRUNK_JOINTS)]
+    assert all("recomputed from the mesh, the snapshot and the ANSUR ratios" in p and "records inputs 5082ffd500dc" in p for p in gates), problems
 
 
 def test_mutation_a_changed_dumas_table_makes_the_trunk_registration_stale(copy):
@@ -253,7 +317,36 @@ def test_mutation_a_changed_dumas_table_makes_the_trunk_registration_stale(copy)
     table["reference_length_mm"]["thorax"] += 1.0
     path.write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8", newline="\n")
     _, problems = check(root, files)
-    assert len(problems) == 1 and problems[0].startswith(f"{SCOPE}trunk_registration.json: records inputs de2d44ddecec, but the hash recomputed from the mesh, the snapshot, "), problems
+    reg = [p for p in problems if not p.startswith(TRUNK_JOINTS)]   # trunk_joints.json (when present) hashes the Dumas table too
+    assert len(reg) == 1 and reg[0].startswith(f"{SCOPE}trunk_registration.json: records inputs de2d44ddecec, but the hash recomputed from the mesh, the snapshot, "), problems
+    assert len(problems) == 1 + (TRUNK_JOINTS in files), problems
+
+
+def test_mutation_a_changed_dumas_table_makes_trunk_joints_stale_naming_both_hashes(copy):
+    import json
+    root, files = copy
+    if TRUNK_JOINTS not in files:
+        pytest.skip("no trunk_joints.json in this tree (it arrives with PR 84)")
+    recorded = BANNER.search(text(root, TRUNK_JOINTS)).group(1)
+    path = Path(root) / masses.DUMAS_TABLE1_PATH
+    table = json.loads(path.read_text(encoding="utf-8"))
+    table["reference_length_mm"]["thorax"] += 1.0
+    path.write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8", newline="\n")
+    _, problems = check(root, files)
+    tj = [p for p in problems if p.startswith(TRUNK_JOINTS)]
+    assert len(tj) == 1 and f"records inputs {recorded}, but the hash recomputed from the mesh, Dumas Table 1" in tj[0], problems
+    assert not [p for p in problems if p.startswith(SCULPT_STATICS)], problems  # the statics hash the product's bytes, which did not change
+
+
+def test_mutation_a_rewritten_trunk_joints_file_makes_the_sculpt_statics_stale(copy):
+    root, files = copy
+    if SCULPT_STATICS not in files:
+        pytest.skip("no sculpt_stance_statics.json in this tree (it arrives with PR 84)")
+    recorded = BANNER.search(text(root, SCULPT_STATICS)).group(1)
+    p = Path(root) / TRUNK_JOINTS
+    p.write_bytes(p.read_bytes() + b"\n")
+    _, problems = check(root, files)
+    assert len(problems) == 1 and problems[0].startswith(f"{SCULPT_STATICS}: records inputs {recorded}, but the sha256 of {MODEL} and {TRUNK_JOINTS}"), problems
 
 
 def test_a_product_with_a_hash_and_no_rule_fails_and_an_exempt_file_is_skipped(copy):
