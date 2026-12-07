@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 from . import elements
-from . import cable, gimbal  # noqa: F401  (register their types)
+from . import ballscrew, cable, gimbal  # noqa: F401  (register their types)
 
 SCHEMA_PATH = "docs/schemas/drive-1.schema.json"
 SCHEMA = "drive/1"
