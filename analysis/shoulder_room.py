@@ -38,7 +38,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from envelope import bodies, field, frames, masses, occupancy, oracle, registry, trial  # noqa: E402
+from envelope import bodies, field, frames, liveorigin, masses, occupancy, oracle, registry, trial  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
 from thread.inputs import Inputs  # noqa: E402
 
@@ -437,21 +437,27 @@ def unheld_sheet(room: Room) -> dict:
 
 # ---- build ------------------------------------------------------------------------------------------------------------------------------
 
-def conformed_sjc(root, arm_ledger):
+def conformed_sjc(root, arm_ledger, cache_origins=None):
     """Amendment 1, R1, up to the conformed frame: the arm ledger's mesh SJC through the trunk map (`bodies.trunk_map(...).apply`), from tracked inputs.
-    Returns (the mesh SJC, the conformed SJC, the trunk map). `analysis/fall_room.py` imports it (shoulder fall arc brief, T1)."""
+    Returns (the mesh SJC, the conformed SJC, the trunk map). `analysis/fall_room.py` imports it (shoulder fall arc brief, T1).
+    `cache_origins` ({segment: origin_xyz} of the caches or reports the caller reads) is checked against the live registration's origins before any value is
+    computed from it (pipeline guards brief 1, T1; `envelope.liveorigin`): a cache built on another registration stops the generator."""
     root = Path(root)
     inp = trial.load_inputs(root, root / MESH)
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, "chords")
     tm = bodies.trunk_map(inp, reg, masses.load_dumas_table1(root))
+    if cache_origins:
+        liveorigin.check("shoulder_room", cache_origins, liveorigin.live_origins(inp, reg, tm))
     mesh_sjc = np.asarray(arm_ledger["mesh_nodes_mm"]["sjc"], float)
     return mesh_sjc, tm.apply(np.atleast_2d(mesh_sjc))[0], tm
 
 
-def envelope_sjc(root, thorax_meta, arm_ledger):
-    """Amendment 1, R1: the arm ledger's mesh SJC through the trunk map, less the thorax origin, into the thorax model frame. Also the map itself (R4)."""
-    mesh_sjc, _, tm = conformed_sjc(root, arm_ledger)
+def envelope_sjc(root, thorax_meta, arm_ledger, other_metas=None):
+    """Amendment 1, R1: the arm ledger's mesh SJC through the trunk map, less the thorax origin, into the thorax model frame. Also the map itself (R4).
+    The thorax cache's `origin_xyz` (and that of each cache in `other_metas`, {segment: meta}) is checked against the live registration first."""
+    origins = {THORAX: thorax_meta["origin_xyz"], **{n: m["origin_xyz"] for n, m in (other_metas or {}).items()}}
+    mesh_sjc, _, tm = conformed_sjc(root, arm_ledger, origins)
     origin = np.asarray(thorax_meta["origin_xyz"], float)
     off = np.asarray(frames.segment_offset_mm(THORAX, thorax_meta), float)
 
@@ -617,7 +623,7 @@ def build(root: Path = ROOT) -> dict:
     T, A = segs[THORAX], segs[ARM]
     snap = snapshot(root)
     model_sjc = np.array([float(snap[f"{SJC_BODY}_pos_{k}"]) * 1000.0 for k in "xyz"])
-    sjc, chain, to_model = envelope_sjc(root, T.meta, led[ARM])
+    sjc, chain, to_model = envelope_sjc(root, T.meta, led[ARM], {ARM: A.meta})
     off_T = np.asarray(frames.segment_offset_mm(THORAX, T.meta), float)
 
     # G-B1: the centre and the lateral skin (u1 is checked per axis)
