@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from thread_help import REPO, edit_record, make_root
+from thread_help import REPO, edit_record, edit_snapshot, make_root, write_record
 
 # ---- the hook
 
@@ -62,6 +62,70 @@ def test_the_hook_builds_the_thread_stages_its_outputs_and_blocks_on_errors(repo
     assert r.returncode != 0 and "ref-unresolved" in r.stdout + r.stderr
     assert (repo / "thread" / "STATUS.md").read_bytes() == before
     assert git(repo, "log", "--oneline").stdout.count("\n") == 1
+
+
+# ---- pipeline guards brief 1, T3: the hook builds what is committed (memo 91 finding 4) ----------------------------------------------------
+
+
+def _first_commit(repo):
+    env = {**os.environ, "FREYJA_PYTHON": sys.executable}
+    git(repo, "add", ".gitignore", "CONVENTIONS.md", "tools", "docs", "sim", ".githooks", "roadmap/nodes", "params", "thread/records", "decisions", "checks")
+    r = git(repo, "commit", "-q", "-m", "first", env=env, check=False)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return env
+
+
+def _commit_a_note(repo, env):
+    """A commit of one staged file that is not a thread input: the thread's inputs sit unstaged beside it."""
+    (repo / "note.txt").write_text("a note\n", encoding="utf-8")
+    git(repo, "add", "note.txt")
+    return git(repo, "commit", "-q", "-m", "note", env=env, check=False)
+
+
+@pytest.mark.skipif(SH is None, reason="no POSIX sh available to run a git hook")
+def test_a_commit_is_refused_when_a_thread_input_has_unstaged_changes_and_the_files_are_named(repo):
+    env = _first_commit(repo)
+    heads = git(repo, "rev-parse", "HEAD").stdout
+    before = (repo / "thread" / "STATUS.md").read_bytes()
+    edit_record(repo, "part.base.p2", purpose="Changed after the last commit, and not staged.")          # a record the build reads
+    edit_snapshot(repo, "thigh_right_mass", "9.5")                                                         # and the snapshot
+    r = _commit_a_note(repo, env)
+    out = r.stdout + r.stderr
+    assert r.returncode != 0 and "thread/records/part.base.p2.yaml" in out and "params/snapshot.csv" in out, out
+    assert "unstaged" in out and "git add" in out and "stash" in out, out                                  # it says what to do
+    assert git(repo, "rev-parse", "HEAD").stdout == heads                                                  # no commit was made
+    assert (repo / "thread" / "STATUS.md").read_bytes() == before                                          # and nothing was built or staged
+
+
+@pytest.mark.skipif(SH is None, reason="no POSIX sh available to run a git hook")
+def test_staged_inputs_unrelated_unstaged_files_and_an_unrelated_untracked_file_do_not_block(repo):
+    env = _first_commit(repo)
+    edit_record(repo, "part.base.p2", purpose="Changed and staged.")
+    git(repo, "add", "thread/records/part.base.p2.yaml")                                                    # staged: the build and the commit agree
+    (repo / "docs" / "scratch.md").write_text("an untracked note\n", encoding="utf-8")                     # untracked, not read by the build
+    (repo / "CONVENTIONS.md").write_text("marker, edited and left unstaged\n", encoding="utf-8")           # tracked and unstaged, but not read by the build
+    r = _commit_a_note(repo, env)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+@pytest.mark.skipif(SH is None, reason="no POSIX sh available to run a git hook")
+def test_a_new_untracked_record_the_build_would_read_blocks_too(repo):
+    env = _first_commit(repo)
+    import yaml
+    doc = yaml.safe_load((repo / "thread" / "records" / "part.base.p2.yaml").read_text(encoding="utf-8"))
+    write_record(repo, **{**doc, "id": "part.base.p9"})                                                     # a valid record, so the refusal is the guard's and not a build error
+    r = _commit_a_note(repo, env)
+    out = r.stdout + r.stderr
+    assert r.returncode != 0 and "thread/records/part.base.p9.yaml" in out and "unstaged changes or are not tracked yet" in out, out
+
+
+def test_the_read_set_names_the_records_the_stamps_the_snapshot_the_model_and_the_addressed_files(repo):
+    sys.path.insert(0, str(REPO / "tools"))
+    from thread import readset
+    git(repo, "add", "-A")
+    files = readset.read_set(repo)
+    assert "thread/records/part.base.p2.yaml" in files and "params/snapshot.csv" in files and "sim/models/freyja.xml" in files
+    assert "thread/STATUS.md" not in files and "thread/derived/seg.thigh.json" not in files and "CONVENTIONS.md" not in files   # generated or not read
 
 
 def test_the_hook_text_builds_the_thread_after_the_roadmap_and_keeps_the_roadmap_lines():
