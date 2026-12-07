@@ -139,7 +139,8 @@ def test_polygon_outside_distance_single_and_double_support(model):
     ahead = np.array([front + 0.10, ankle_y])
     assert dynamics.polygon_outside_m(model, q, ("foot_right",), inside) == 0.0
     assert dynamics.polygon_outside_m(model, q, ("foot_right",), ahead) == pytest.approx(0.10, abs=1e-6)
-    assert dynamics.polygon_outside_m(model, q, ("foot_left",), inside) == pytest.approx(0.1343, abs=1e-3)  # the right foot's spot, 134 mm from the left foot's inner edge
+    # the right foot's spot, 126 mm from the left foot's inner edge: 2 x 87.8 mm HJC lateral (adr-0039) less the 50 mm foot half width; 0.1349 m before adr-0039 (92.43 mm)
+    assert dynamics.polygon_outside_m(model, q, ("foot_left",), inside) == pytest.approx(0.1256, abs=1e-3)
     both = ("foot_right", "foot_left")
     assert dynamics.polygon_outside_m(model, q, both, np.array([ankle_x, 0.0])) == 0.0  # between the feet: inside their hull
     assert dynamics.polygon_outside_m(model, q, both, ahead) == pytest.approx(0.10, abs=1e-6)

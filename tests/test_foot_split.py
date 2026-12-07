@@ -21,6 +21,9 @@ import foot_help as fh  # noqa: E402
 import pre_processor as pp  # noqa: E402
 
 CONSERVATION_TOL = 1e-9  # the brief: the toe and the rest reproduce the whole foot's mass, centre of mass and inertia to this (relative for the mass, SI for the others)
+# gitignored, built from the raw dataset outside the repo (CONVENTIONS rule 8): a fresh clone, such as a cloud container, has none
+PROCESSED = REPO / "data" / "camargo2021" / "processed" / "AB06.npz"
+data_needed = pytest.mark.skipif(not PROCESSED.exists(), reason="processed Camargo arrays not present")
 ANKLE_M = 0.0627  # the ankle height of the committed snapshot's chain (pelvis + thigh + shank + foot positions)
 
 
@@ -230,6 +233,7 @@ def test_the_model_mass_is_the_sheets_mass_with_the_toe_counted_under_the_foot(m
 
 # ---------------------------------------------------------------- regression: the old box with a negligible welded toe reproduces the tracked reference
 
+@data_needed
 def test_with_the_old_box_a_negligible_toe_and_the_toe_welded_the_tracked_a_filtered_reference_is_reproduced(tmp_path):
     """The toe's footprint, hinge and split must change nothing else: a foot box from 41.25 mm behind to 165 mm ahead (the old box, as heel behind and toe tip
     ahead), a toe of mass fraction 1e-6, the toe held flat (method A never moves it), and the walking-reference subset (AB06, 1.4 m/s, three strides) of A_filtered

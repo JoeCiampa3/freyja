@@ -13,7 +13,8 @@ per-file window inside a shared process cannot see what the later file depends o
 What it writes, one JSON list per line, each item once per process (stdlib and venv paths are left out here; the consumer drops the rest of
 what is not the repo's or external):
 
-    ["r", path]            a file opened for reading (the `open` audit event, which covers imports; a __pycache__ .pyc stands for its .py)
+    ["r", path]            a file opened for reading (the `open` audit event, which covers imports; a __pycache__ .pyc stands for its .py),
+                           and each model file a MuJoCo loader opens in C: the XML, its includes and its asset files (see MujocoHook)
     ["w", path]            a file opened for writing (reported, not keyed)
     ["l", path]            a directory listed (os.listdir, os.scandir; glob and os.walk list through these). The import system's own
                            listings are left out: the import probes below record what it looked for, name by name. So are pytest's
@@ -100,6 +101,11 @@ class Recorder:
                 f.write(line)
             except (OSError, ValueError):
                 pass
+
+    def forked(self):
+        """In a forked child: write to a file named by this process (the parent's handles stay the parent's), dedupe afresh, and drop a
+        lock another thread of the parent may have held at the fork."""
+        self.out, self.seen, self.lock, self.busy = None, set(), threading.RLock(), False
 
     def close(self):
         for f in self.out or ():
@@ -247,6 +253,28 @@ class Recorder:
             finally:
                 self.busy = False
 
+    def model_load(self, path, xml):
+        """Record what a MuJoCo load of `path` reads (see model_files); `xml` is False for a compiled .mjb, which reads only itself."""
+        with self.lock:
+            if self.busy:
+                return
+            self.busy = True
+            try:
+                a = self.path(path)
+                if a is None:
+                    return
+                reads, probes = model_files(a, self.exists) if xml else ([a], {})
+                for p, e in probes.items():
+                    if self.path(p) is not None:
+                        self.emit(["p", p, e])
+                for p in reads:
+                    if self.path(p) is not None:
+                        self.emit(["r", p])
+            except Exception:
+                self.emit(["u", f"the model files a MuJoCo load of {path!r} reads could not be recorded"])
+            finally:
+                self.busy = False
+
     def exists(self, p) -> bool:
         try:
             self.real_stat(p)
@@ -335,6 +363,131 @@ class ImportProbe:
         pass
 
 
+# ---- model files MuJoCo opens in C ----
+# mujoco.MjModel.from_xml_path and mujoco.MjSpec.from_file open the XML, its <include>s and its asset files from C, where the `open` audit
+# event does not fire (the trace hole of 2026-12-06: a model change left ~25 files' passes reused). The tracer wraps those loaders, and
+# MjModel.from_binary_path, once mujoco is imported, and records what a load would read by parsing the XML here: every place MuJoCo may
+# look for an included or asset file (the directory its compiler names for that kind, the asset directory, the model's directory and the
+# including file's directory) is probed, and each that exists is a read. Over-recording reruns a file more often; it never reuses a stale one.
+
+MJ_LOADERS = (("MjModel", "from_xml_path", True), ("MjSpec", "from_file", True), ("MjModel", "from_binary_path", False))
+MJ_DIRS = {"mesh": "meshdir", "skin": "meshdir", "texture": "texturedir", "hfield": "assetdir", "model": "assetdir"}
+
+
+def model_files(xml_path, exists=os.path.exists):
+    """(reads, probes) of a MuJoCo XML load: the files that exist among the places MuJoCo may look, and every place looked, with whether
+    it exists. Parsing uses only the standard library; a file that does not parse is still a read, and its references are not followed."""
+    import xml.etree.ElementTree as ET
+
+    top = os.path.abspath(os.fsdecode(os.fspath(xml_path)))
+    base = os.path.dirname(top)
+    reads, probes, todo, dirs = [top], {}, [top], {}
+
+    def place(rel, extra):
+        if os.path.isabs(rel):
+            cands = [rel]
+        else:
+            cands = list(dict.fromkeys(os.path.abspath(os.path.join(d, rel)) for d in extra if d is not None))
+        found = []
+        for c in cands:
+            e = probes.setdefault(c, exists(c))
+            if e:
+                found.append(c)
+        return found
+
+    seen = set()
+    while todo:
+        f = todo.pop(0)
+        if f in seen:
+            continue
+        seen.add(f)
+        try:
+            root = ET.parse(f).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        here = os.path.dirname(f)
+        for el in root.iter("compiler"):
+            for k in ("meshdir", "texturedir", "assetdir"):
+                if el.get(k) is not None:
+                    dirs[k] = el.get(k)
+        for el in root.iter("include"):
+            if el.get("file"):
+                for c in place(el.get("file"), (base, here)):
+                    reads.append(c)
+                    todo.append(c)
+        for kind, key in MJ_DIRS.items():
+            for el in root.iter(kind):
+                for attr, rel in el.attrib.items():
+                    if attr.startswith("file") and rel:
+                        sub = [os.path.join(base, dirs[k]) for k in (key, "assetdir") if dirs.get(k)]
+                        reads.extend(place(rel, sub + [base, here]))
+    return list(dict.fromkeys(reads)), probes
+
+
+def _mj_wrap(real, rec, xml):
+    def load(path, *args, **kw):
+        rec.model_load(path, xml)
+        return real(path, *args, **kw)
+    load.__name__, load.__doc__, load.__wrapped__ = getattr(real, "__name__", "load"), getattr(real, "__doc__", None), real
+    return staticmethod(load)
+
+
+def patch_mujoco(module, rec):
+    for cls, name, xml in MJ_LOADERS:
+        owner = getattr(module, cls, None)
+        real = getattr(owner, name, None)
+        if real is None or hasattr(real, "__wrapped__"):
+            continue
+        try:
+            setattr(owner, name, _mj_wrap(real, rec, xml))
+        except (AttributeError, TypeError):
+            rec.emit(["u", f"could not wrap mujoco.{cls}.{name}: the model files it reads are not recorded"])
+
+
+class _MujocoLoader:
+    """Delegates to mujoco's own loader and wraps its model loaders once the module has run."""
+
+    def __init__(self, real, rec):
+        self._real, self._rec = real, rec
+
+    def create_module(self, spec):
+        return self._real.create_module(spec)
+
+    def exec_module(self, module):
+        self._real.exec_module(module)
+        patch_mujoco(module, self._rec)
+
+    def __getattr__(self, name):
+        return getattr(self._real, name)
+
+
+class MujocoHook:
+    """On sys.meta_path: finds mujoco through the other finders and hands back its spec with a loader that patches it after import."""
+    active = False
+
+    @classmethod
+    def find_spec(cls, fullname, path=None, target=None):
+        r = _rec
+        if fullname != "mujoco" or r is None or cls.active:
+            return None
+        cls.active = True
+        try:
+            import importlib.util
+            spec = importlib.util.find_spec(fullname)
+        except Exception:
+            return None
+        finally:
+            cls.active = False
+        if spec is None or spec.loader is None:
+            return spec
+        spec.loader = _MujocoLoader(spec.loader, r)
+        return spec
+
+    @staticmethod
+    def invalidate_caches():
+        pass
+
+
 def _wrap(real, rec):
     def stat(path, *, dir_fd=None, **kw):  # os.stat takes follow_symlinks, os.lstat does not
         try:
@@ -359,9 +512,12 @@ def start(dirs):
     os.stat = _wrap(rec.real_stat, rec)
     os.lstat = _wrap(rec.real_lstat, rec)
     sys.meta_path.insert(0, ImportProbe)
+    sys.meta_path.insert(1, MujocoHook)
     inject(os.environ)
     import atexit
     atexit.register(rec.close)
+    if hasattr(os, "register_at_fork"):  # POSIX: a forked child (multiprocessing's default on Linux) starts no shim, so it keeps this
+        os.register_at_fork(after_in_child=rec.forked)  # recorder; it gets a file of its own, as a spawned child does on Windows
     return rec
 
 

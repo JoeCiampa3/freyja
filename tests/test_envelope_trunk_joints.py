@@ -124,7 +124,7 @@ def test_every_gate_is_evaluated_from_its_own_numbers(result):
         assert row["pass"] == tj.evaluate_gate(name, row), name
 
 
-G6_XFAIL = pytest.mark.xfail(strict=True, reason="memo 91 finding 2: tilting the abdomen, thorax and head to the sculpt's angles lowers the vertex below ADR 0038's stature "
+G6_XFAIL = pytest.mark.xfail(strict=True, reason="memo 95 finding 2: tilting the abdomen, thorax and head to the sculpt's angles lowers the vertex below ADR 0038's stature "
                                                     "closure, which is closed with the pelvis tilt only. Owner: Joe (the sheet's k). Remove when k is closed on the sculpt stance or "
                                                     "record 0040 is declined. Review by 2027-01-31.")
 

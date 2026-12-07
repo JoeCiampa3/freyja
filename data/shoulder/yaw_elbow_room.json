@@ -3,11 +3,11 @@
  "cache": {
   "forearm_R": {
    "path": "data/envelope/cache/forearm_R.npz",
-   "sha256": "cb4c985d61278794bbc3696ec2c773becd617c72114eb2561e43b89f28ae485e"
+   "sha256": "c3d1fbb714cf34d624553b53c780e1f2875976d27e8e231ccb9ff9bae87c05ba"
   },
   "upper_arm_R": {
    "path": "data/envelope/cache/upper_arm_R.npz",
-   "sha256": "d05153baaee76a7856365e5b312d8efb59c20159ebfd79f6b09efe81f2e3eb63"
+   "sha256": "e7de32734252f9c11069f4f4c3d72e9931330bfbd5ab0c635cff56c85d98760b"
   }
  },
  "end_below_sjc_mm": 230.235,
@@ -15,7 +15,7 @@
  "frame": "the upper arm field's frame (upper_arm_R: origin at the SJC, x anterior, y left (medial for the right arm), z up, mm); stations are the ledger's; offsets are the cylinder axis's from axis 3; centre_cad_mm is (x anterior, z lateral) in the CAD frame via registry.isb_to_segment",
  "generated_by": "analysis/yaw_elbow_room.py",
  "harness_d_mm": 6.0,
- "inputs": "sha256:55de3fabb4b0",
+ "inputs": "sha256:310ee226c065",
  "inputs_file": "data/shoulder/inputs/yaw_elbow_room.yaml",
  "rows": [
   {

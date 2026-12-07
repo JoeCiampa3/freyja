@@ -2,7 +2,9 @@ STATE: base 67827f3aae00 | brief architecture sha256:686e416885e1, ariadne sha25
 
 Tests: 3177 passed, 10 failed or errored, 90 skipped, 2 strict xfails, in one full `fy test` on the final code (3332 s on 4 workers in a fresh cloud container). All 10 failures depend on this environment, not on this work: the processed Camargo data is absent (test_foot_split, test_retarget), the shoulder files are compared byte for byte, which is platform-dependent (test_shoulder_axis_search, test_shoulder_demand, test_analysis_inputs_hash: demand.json), the git hooks do not run in the container (test_state, 2), and the tests call Windows `cmd` (test_testkit, 2; test_testkit_untraceable). None of those files' inputs were touched. test_analysis_inputs_hash failed the same way on the untouched main at the start of the session. Dirty: this memo, `docs/STATE.md` and the two roadmap files the new record rebuilt; all are committed with this memo.
 
-# Memo 91: the trunk stack offset, with the trunk joints placed in the sculpt (record 0040, proposed)
+Renumbered from 91 (taken on main) when main was merged in after PRs 82 (HJC lateral 87.8 mm, elbow 157 deg) and 85. Rerun on the merged model, `trunk_joints.json` changed only in its inputs hash and `sculpt_stance_statics.json` by 0.001 N m in two torques; every number below stands.
+
+# Memo 95: the trunk stack offset, with the trunk joints placed in the sculpt (record 0040, proposed)
 
 ## Decision summary
 

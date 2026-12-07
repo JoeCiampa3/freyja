@@ -22,6 +22,10 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import testkit  # noqa: E402
 
+# A child the tracer cannot follow into (not Python, not git), present on every platform the suite runs on: Windows' cmd, a POSIX sh
+# elsewhere (the Linux cloud has no cmd). The tracer names it by its executable's stem, so SHELL_ECHO[0] is also its recorded name.
+SHELL_ECHO = ["cmd", "/c", "echo", "x"] if os.name == "nt" else ["sh", "-c", "echo x"]
+
 TEST_FILE = """def test_plain():
     pass
 """
@@ -238,14 +242,14 @@ def test_a_multiprocessing_child_traces_itself(tmp_path, tree):
 def test_a_git_child_is_recorded_with_its_directory_and_any_other_child_or_an_isolated_python_is_untraceable(tmp_path, tree):
     code = ("import subprocess, sys\n"
             f"subprocess.run(['git', 'status'], cwd={str(tree)!r}, capture_output=True)\n"
-            "subprocess.run(['cmd', '/c', 'ver'], capture_output=True)\n"
-            "subprocess.run([sys.executable, '-I', '-c', 'pass'])\n")
+            + ("subprocess.run(['cmd', '/c', 'ver'], capture_output=True)\n" if os.name == "nt" else "")  # Windows only: no cmd elsewhere
+            + "subprocess.run([sys.executable, '-I', '-c', 'pass'])\n")
     raw = traced(tmp_path, code)
     assert {(os.path.normcase(c), a) for c, a in raw["g"]} == {(os.path.normcase(str(tree)), ("status",))}  # its directory and its argv (AB5)
     assert any("-I" in u for u in raw["u"])
     assert not raw["c"]  # platform's `cmd /c ver`, which importing mujoco runs, reads no file
-    raw = traced(tmp_path, "import subprocess\nsubprocess.run(['cmd', '/c', 'echo', 'x'], capture_output=True)\n")
-    assert raw["c"] == {("cmd", ("cmd", "/c", "echo", "x"))} and not raw["u"]  # deps.record decides, from tools/testkit/allow.py
+    raw = traced(tmp_path, f"import subprocess\nsubprocess.run({SHELL_ECHO!r}, capture_output=True)\n")
+    assert raw["c"] == {(SHELL_ECHO[0], tuple(SHELL_ECHO))} and not raw["u"]  # deps.record decides, from tools/testkit/allow.py
 
 
 # ---- the allow-list of children (Amendment 2, AB4) ----------------------------------------------------------------------------------
@@ -912,6 +916,55 @@ def test_the_helper_reads_the_attestations_inputs_so_the_tests_record_carries_th
         testkit.rebuild_or_attest(gen / "out.txt", lambda: "BAD")  # the fresh attestation keys src/a.txt too
 
 
+# ---- float noise across platforms (cloud portability): a JSON output built on another OS may differ in the last bits of a float -----------
+
+from testkit import attest  # noqa: E402
+
+
+def _json_out(gen, doc) -> Path:
+    p = gen / "out.json"
+    p.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return p
+
+
+@pytest.mark.parametrize("a, b", [
+    (1.31363359814e-15, 1.1322097734e-15),      # a residual at machine epsilon: axis_search.json's max_error, Windows against Linux
+    (123.456789012, 123.456789013),             # the 12th significant digit of a written value
+    (2, 2.0), (0.0, -0.0), (1e-13, 0)])
+def test_float_noise_is_within_the_cross_platform_tolerance(a, b):
+    assert attest.json_differences({"x": [a]}, {"x": [b]}) == []
+
+
+@pytest.mark.parametrize("a, b", [
+    (1.0, 1.0 + 1e-8),          # a relative change ten times the tolerance
+    (1e-11, 0.0),               # an absolute change ten times the floor
+    ("sha256:abc", "sha256:abd"), (True, 1), (None, 0.0), ([1.0], [1.0, 2.0]), ({"a": 1}, {"b": 1}), (float("nan"), 1.0)])
+def test_anything_beyond_float_noise_is_a_difference(a, b):
+    diffs = attest.json_differences({"x": a}, {"x": b})
+    assert diffs and diffs[0].startswith("/x")
+
+
+def test_a_json_build_that_differs_by_float_noise_only_passes_and_says_so(gen, capsys):
+    out = _json_out(gen, {"inputs": "sha256:1", "v": [1.31363359814e-15, 0.5]})
+    got = json.dumps({"inputs": "sha256:1", "v": [1.1322097734e-15, 0.5]}, indent=1, sort_keys=True) + "\n"
+    assert testkit.rebuild_or_attest(out, lambda: got) == "built"
+    assert "within float noise" in capsys.readouterr().out
+
+
+def test_a_json_build_that_differs_beyond_float_noise_still_fails(gen):
+    out = _json_out(gen, {"inputs": "sha256:1", "v": [0.5]})
+    with pytest.raises(AssertionError, match="differs from a fresh build.*/v/0"):
+        testkit.rebuild_or_attest(out, lambda: json.dumps({"inputs": "sha256:1", "v": [0.5000001]}))
+    with pytest.raises(AssertionError, match="differs from a fresh build.*/inputs"):
+        testkit.rebuild_or_attest(out, lambda: json.dumps({"inputs": "sha256:2", "v": [0.5]}))
+
+
+def test_a_text_output_that_is_not_json_is_still_compared_byte_for_byte(gen):
+    (gen / ".fy-cache" / "attest" / "out.txt.json").unlink()  # so the helper builds
+    with pytest.raises(AssertionError, match="differs from a fresh build"):
+        testkit.rebuild_or_attest(gen / "out.txt", lambda: "GOOD ")
+
+
 def test_the_nightly_script_registers_fy_test_all_in_its_own_clone_with_the_repo_venv():
     text = NIGHTLY.read_text(encoding="ascii")
     assert "$PSScriptRoot" in text  # the clone the script sits in
@@ -928,3 +981,58 @@ def test_the_nightly_script_has_no_absolute_path_and_lf_endings():
     assert b"\r" not in raw and raw.endswith(b"\n")
     text = raw.decode("ascii")
     assert not re.search(r"\b[A-Za-z]:[\\/]", text) and "/Users/" not in text and "\\Users\\" not in text
+
+
+# ---- model files MuJoCo reads in C (the trace hole of 2026-12-06) -----------------------------------------------------------------------
+# mujoco.MjModel.from_xml_path opens the XML, its <include>s and its asset files from C, where the `open` audit event does not fire. After
+# a model change `fy test` reused passes of files that load sim/models/freyja.xml this way. The tracer now records what such a load reads.
+
+OBJ = "v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 1 4 3\nf 2 3 4\n"
+
+
+def _model_tree(root):
+    (root / "inc").mkdir(parents=True, exist_ok=True)
+    (root / "meshes").mkdir(exist_ok=True)
+    (root / "meshes" / "tet.obj").write_text(OBJ)
+    (root / "inc" / "body.xml").write_text(
+        '<mujoco><worldbody><body name="b"><freejoint/><geom type="mesh" mesh="tet"/></body></worldbody></mujoco>\n')
+    (root / "m.xml").write_text('<mujoco>\n  <compiler meshdir="meshes"/>\n  <asset><mesh name="tet" file="tet.obj"/></asset>\n'
+                                '  <include file="inc/body.xml"/>\n</mujoco>\n')
+    return root / "m.xml"
+
+
+def test_a_model_loaded_from_c_is_a_read_of_its_xml_its_includes_and_its_assets(tmp_path):
+    pytest.importorskip("mujoco")
+    xml = _model_tree(tmp_path / "model")
+    for loader in ("mujoco.MjModel.from_xml_path", "mujoco.MjSpec.from_file"):
+        raw = traced(tmp_path, f"import mujoco\nm = {loader}({str(xml)!r})\n")
+        for p in (xml, xml.parent / "inc" / "body.xml", xml.parent / "meshes" / "tet.obj"):
+            assert _has(raw["r"], p), (loader, p)
+        assert not raw["u"]
+
+
+MODEL_TEST = """import pathlib
+import mujoco
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_loads_model():
+    m = mujoco.MjModel.from_xml_path(str(ROOT / "src" / "model" / "m.xml"))
+    assert m.nbody == 2
+"""
+
+
+def test_a_change_to_a_models_include_or_mesh_selects_the_file_that_loads_it_from_c(suite):
+    pytest.importorskip("mujoco")
+    _model_tree(suite / "src" / "model")
+    (suite / "tests" / "test_model.py").write_text(MODEL_TEST)
+    go(suite)
+    assert go(suite)[0].ran == {}
+    inc = suite / "src" / "model" / "inc" / "body.xml"
+    inc.write_text(inc.read_text().replace('<body name="b">', '<body name="b"><body name="c"/>'))  # nbody 3: the test now fails
+    res, _ = go(suite)
+    assert res.selected == {"tests/test_model.py": "read src/model/inc/body.xml changed"} and not res.ok
+    inc.write_text(inc.read_text().replace('<body name="c"/>', ""))
+    assert go(suite)[0].ran  # failed last time: runs again and passes
+    (suite / "src" / "model" / "meshes" / "tet.obj").write_text(OBJ.replace("v 0 0 1", "v 0 0 2"))
+    assert go(suite)[0].selected == {"tests/test_model.py": "read src/model/meshes/tet.obj changed"}
