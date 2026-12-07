@@ -249,6 +249,7 @@ def stature_chain(ctx):
 TOP_OF_HEAD_TOL_M = 0.003  # m. The brief (Stage 2g T4) asks for the built model's top of head within 3 mm of the target stature at the standing pose. The sheet closes the
 #                            stack on vertical heights at the design tilt (decisions/0038), so the residual should be the rounding of the snapshot, far below 3 mm.
 FEET = {"foot_right": "ankle_pdflex_right", "foot_left": "ankle_pdflex_left"}
+TRUNK_TILT_KEYS = {"stand_abdomen_tilt_deg": "abdomen", "stand_thorax_tilt_deg": "thorax", "stand_head_neck_tilt_deg": "head_neck"}  # the snapshot keys of record 0040 D4
 
 
 @check("check.mjcf.top_of_head", ADVISORY)
@@ -262,7 +263,8 @@ def top_of_head(ctx):
     import leanpose
     mj, m = _mj(), ctx.model
     try:
-        lean = leanpose.design_stance(m, tilt, FEET, upright=True)
+        trunk = {s: ctx.snapshot[k] for k, s in TRUNK_TILT_KEYS.items() if ctx.snapshot.get(k) is not None}   # record 0040 D4: absent keys stand the trunk plumb
+        lean = leanpose.design_stance(m, tilt, FEET, upright=True, trunk_deg=trunk)
     except leanpose.LeanError as e:
         return Result("check.mjcf.top_of_head", ADVISORY, FAIL, f"the design stance at a tilt of {tilt:g} degrees cannot be set: {e}")
     d = mj.MjData(m)
@@ -272,7 +274,8 @@ def top_of_head(ctx):
     off = height - stature
     return Result("check.mjcf.top_of_head", ADVISORY, PASS if abs(off) <= TOP_OF_HEAD_TOL_M else FAIL,
                   f"top of head at {height * 1000:.1f} mm in the upright stance (pelvis tilt {tilt:g} deg) against stature {stature * 1000:.1f} mm: {off * 1000:+.1f} mm "
-                  f"(limit {TOP_OF_HEAD_TOL_M * 1000:g} mm)", {"top_of_head_m": height, "target_stature_m": stature, "offset_mm": off * 1000, "tilt_deg": tilt})
+                  f"(limit {TOP_OF_HEAD_TOL_M * 1000:g} mm)", {"top_of_head_m": height, "target_stature_m": stature, "offset_mm": off * 1000, "tilt_deg": tilt,
+                                                                                         "trunk_deg": trunk})
 
 
 # ================================================================================ com

@@ -267,9 +267,10 @@ def pose_with_design_tilt(pose: dict, snapshot_path=None) -> dict:
     decisions/0004), for the parameters the block does not set itself. A snapshot without the key (or none) leaves the pose as written. No number is typed in a scenario."""
     import gait  # the one reader of the snapshot key (an import here: gait imports this module's neighbours)
     tilt = gait.snapshot_stand_tilt_deg(snapshot_path or SNAPSHOT_FILE)
-    if not tilt:
+    trunk = gait.snapshot_stand_trunk_deg(snapshot_path or SNAPSHOT_FILE)      # record 0040 D4: the trunk tilts, when the sheet carries them
+    if not tilt and not any(trunk.values()):
         return dict(pose)
-    return {"pelvic_tilt_deg": tilt, "lsj_fe_deg": -tilt, **pose}
+    return {**leanpose.design_pose(tilt, trunk), **pose}
 
 
 def _apply_pose(mj, model, data, pose, snapshot_path=None):

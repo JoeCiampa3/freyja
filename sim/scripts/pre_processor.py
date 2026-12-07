@@ -124,6 +124,11 @@ DEG_PER_RAD = 180.0 / math.pi
 # catch a wrong unit or a zero that looks like a blank; they are not design limits.
 DESIGN_KEYS = {
     "stand_pelvis_tilt_deg": ("stand_pelvis_tilt_deg", 1.0, 0.0, 90.0, True),
+    # Record 0040 D4: the trunk segments' standing tilts (degrees forward of vertical, typed from data/envelope/trunk_joints.json's angles_deg). Optional: a sheet
+    # without them stands the trunk plumb (decisions/0004). The sheet's k closure reads the same cells (ADR 0038's rule on the tilted stack).
+    "stand_abdomen_tilt_deg": ("stand_abdomen_tilt_deg", 1.0, -45.0, 45.0, True),
+    "stand_thorax_tilt_deg": ("stand_thorax_tilt_deg", 1.0, -45.0, 45.0, True),
+    "stand_head_neck_tilt_deg": ("stand_head_neck_tilt_deg", 1.0, -45.0, 45.0, True),
     "foot_heel_behind_ankle_mm": ("foot_heel_behind_ankle", 1e-3, 0.0, 1000.0, False),
     "foot_length_total_mm": ("foot_length_total", 1e-3, 0.0, 1000.0, False),
     "foot_ball_length_mm": ("foot_ball_length", 1e-3, 0.0, 1000.0, False),
@@ -142,6 +147,7 @@ DESIGN_KEYS = {
     "ansur_female_balloffootlength_mm": ("ansur_female_balloffootlength", 1e-3, 0.0, 1000.0, False),
     "ansur_female_malleolusheight_mm": ("ansur_female_malleolusheight", 1e-3, 0.0, 1000.0, False),
 }
+OPTIONAL_DESIGN_KEYS = ("stand_abdomen_tilt_deg", "stand_thorax_tilt_deg", "stand_head_neck_tilt_deg")  # may be absent from the design range
 DESIGN_CONSISTENCY_M = 1e-5  # m (0.01 mm). The sheet derives the toe hinge and tip from the ball and total foot lengths and the heel offset; a typed
 #                              value that differs from that arithmetic by more than this draws a warning (the template reads the hinge and the tip)
 TARGET_KEYS = {"mass": "target_mass", "stature": "target_stature"}  # label keyword -> snapshot key
@@ -634,7 +640,7 @@ def read_design(raw, report: Report) -> dict:
             report.error(f"[{raw.name}] {ref} ({label}): {x:g} is outside {'[' if lo_incl else '('}{lo:g}, {hi:g}); the unit is part of the key")
             continue
         out[snap] = Param(x * scale, ref, raw.name)
-    missing = [k for k in DESIGN_KEYS if k not in seen]
+    missing = [k for k in DESIGN_KEYS if k not in seen and k not in OPTIONAL_DESIGN_KEYS]
     if missing:
         report.error(f"[{raw.name}] keys missing from the design range: {', '.join(missing)}")
     return out
@@ -643,7 +649,7 @@ def read_design(raw, report: Report) -> dict:
 def check_design(design: dict, report: Report):
     """Relations between design values that the sheet derives by formula and that must hold for the geometry to make sense."""
     d = {k: p.value for k, p in design.items()}
-    if len(d) < len(DESIGN_KEYS):
+    if any(DESIGN_KEYS[k][0] not in d for k in DESIGN_KEYS if k not in OPTIONAL_DESIGN_KEYS):
         return  # a missing key was already reported
     if not d["toe_tip_ahead_ankle"] > d["toe_hinge_ahead_ankle"] > 0:
         report.error(f"[design] the toe hinge ({d['toe_hinge_ahead_ankle'] * 1000:.1f} mm ahead of the ankle) must be ahead of the ankle and behind the toe tip "
