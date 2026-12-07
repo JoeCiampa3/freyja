@@ -1,6 +1,6 @@
 ---
 id: adr-0040
-status: proposed
+status: accepted
 date: 2026-12-06
 links: [adr-0004, adr-0007, adr-0038, adr-0039, adr-0042]
 ---
@@ -58,3 +58,7 @@ Proposed; Joe to accept, amend or decline each point.
 **Keep the status quo (zero x offsets, design stance as reference).** The zero-pose stack is outside the skin at the TJC; the design stance leaves it 12 mm inside; neither is placed by any source.
 
 ## Amendments
+
+## Amendments
+
+- 2026-12-07. Accepted by Joe as written (the project thread). D4's switch of the design standing posture to the sculpt stance is a propagation (stand_static, the sims and envelopes that read the stance) not yet run; it is to be done after this record's branch merges, together with open item 1 (the second TJC estimate from MSR10), which Joe asked for then. D6's k re-closure is his sheet change.
