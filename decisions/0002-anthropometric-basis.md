@@ -98,3 +98,7 @@ Scope: this ADR governs which sources supply which quantity, how they are scaled
 ## References
 
 Full citations and per-quantity notes are in the reference sheet's References block. Cited here: Dumas et al. 2007 (and corrigendum), Dumas et al. 2015, McConville et al. / Young et al. (underlying dataset), de Leva 1996, ANSUR II, Matsumoto 2022, Soucie 2011, Boone & Azen 1979, Nigro & Arch, Apti 2023, Wu et al. 2002 and 2005, Grood & Suntay 1983, Harrington 2007, Hara 2016, Bell 1990, Reed (HJC).
+
+## Amendments
+
+- 2026-12-06. The HJC row and the "Harrington 2007 as primary HJC" rationale (its **[CONFIRM reason]**) are amended by adr-0039: the HJC's AP and vertical coordinates stay Dumas 2007 Table 1 scaled with the pelvis; its lateral offset is 87.8 mm from Hara et al. 2016's raw data. Status unchanged.

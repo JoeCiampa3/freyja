@@ -2,7 +2,7 @@ STATE: base ea3666b03ac6 | brief architecture sha256:686e416885e1, ariadne sha25
 
 Dirty: this memo, untracked when `fy state` ran, and `docs/STATE.md`, both committed with it. The 2 failing tests are demand.json's staleness (finding 1).
 
-# Memo 91: the suite in the Linux cloud, and moving the envelope cache
+# Memo 93: the suite in the Linux cloud, and moving the envelope cache
 
 No brief: Joe asked in chat (2026-12-06) for `fy test` and output regeneration to give the same verdicts in the Linux cloud as on his
 Windows PC, so a propagation run like PR 82's need not use his machine. Branch `claude/project-thread-v22jfa`, based on main 59cddbe.

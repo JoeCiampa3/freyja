@@ -25,8 +25,8 @@ def test_sheet_nodes_chain_up_from_the_scaled_ankle_height_and_agree_with_the_mo
     assert abs(n.kjc - n.ajc - n.shank_length) < 1e-9 and abs(n.hjc - n.kjc - n.thigh_length) < 1e-9
     assert abs(n.checks["hjc_height_chain_minus_model_mm"]) < 0.01          # pelvis origin + thigh offset in the snapshot gives the same hip height
     assert abs(n.k_pelvis - 1.0504) < 0.0005                                # ADR 0038's factor
-    assert n.lateral_y < 0 and abs(n.lateral_y + 92.43) < 0.01              # right side, 88 mm x k from the midplane
-    assert abs(n.checks["lateral_y_minus_dumas_times_k_mm"]) < 0.01
+    assert n.lateral_y < 0 and abs(n.lateral_y + 87.8) < 0.01               # right side; adr-0039: Hara 2016, 87.8 mm from the midplane
+    assert abs(n.checks["lateral_y_minus_dumas_times_k_mm"] - (92.4307 - 87.8)) < 0.01   # adr-0039's documented departure from Dumas 88 mm x k
 
 
 def test_a_changed_source_landmark_stops_and_names_the_key(tmp_path):

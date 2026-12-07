@@ -93,7 +93,7 @@ def test_amendments_are_counted_and_set_apart(lib):
     sec = text[text.index("\n## Amendments\n"):]
     assert by["adr-0025"]["amendments"] == len(re.findall(r"^- \d{4}-\d{2}-\d{2}\b", sec, re.M)) >= 2
     assert by["adr-0001"]["amendments"] == 1  # one `## Amendment <date>: ...` heading
-    assert by["adr-0002"]["amendments"] == 0
+    assert by["adr-0002"]["amendments"] == 1  # its first, 2026-12-06, from adr-0039
     one = get(app, "/api/library/decision/adr-0025")
     kinds = [p["kind"] for p in one["parts"]]
     assert kinds == ["text", "amendments"] and one["parts"][1]["text"].startswith("## Amendments")

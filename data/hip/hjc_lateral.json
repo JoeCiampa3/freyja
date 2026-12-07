@@ -1,0 +1,61 @@
+{
+ "at_design_stature": {
+  "hjc_lateral_mm": 87.8,
+  "inter_hjc_mm": 175.6,
+  "mean_ci95_half_mm": 1.435145,
+  "per_50mm_height_bias_mm": 2.105072,
+  "prediction_pi95_half_mm": 7.516712,
+  "stature_mm": 1700.0
+ },
+ "candidates": {
+  "harrington_on_dumas": {
+   "minus_regression_mm": 1.994376,
+   "pw_mm": 249.982957,
+   "source": "params/snapshot.csv#source_landmark_lasis_isb_z, pelvis_length",
+   "value_mm": 89.794376,
+   "z_residual_sd": 0.54106
+  },
+  "mesh_section_centroid": {
+   "minus_regression_mm": -11.846773,
+   "source": "data/envelope/hip_registration.json#/mesh_hjc_separation_from_midline_mm",
+   "value_mm": 75.953227,
+   "z_residual_sd": -3.213946
+  },
+  "model": {
+   "minus_regression_mm": -0.0,
+   "source": "params/snapshot.csv#thigh_right_pos_y",
+   "value_mm": 87.8,
+   "z_residual_sd": -0.0
+  },
+  "sheet_dumas_scaled": {
+   "minus_regression_mm": 4.630673,
+   "source": "params/snapshot.csv#source_landmark_hjc_dumas_isb_z, pelvis_length",
+   "value_mm": 92.430673,
+   "z_residual_sd": 1.256269
+  }
+ },
+ "fit": {
+  "height_mean_mm": 1631.0,
+  "height_range_mm": [
+   1500.0,
+   1770.0
+  ],
+  "hjc_y_mean_mm": 84.895,
+  "intercept_mm": 16.227536,
+  "left_minus_right_sd_mm": 4.463835,
+  "n": 60,
+  "predictor": "height_mm",
+  "r": 0.579628,
+  "residual_sd_mm": 3.686053,
+  "response": "bilateral mean hjc_y_mm",
+  "slope_mm_per_mm": 0.042101,
+  "t975": 2.001717
+ },
+ "generated_by": "python analysis/hjc_lateral.py; do not edit, rerun",
+ "harrington_ml_bias_on_these_women_mm": -5.81835,
+ "inputs": [
+  "data/hip/sources/hara2016.yaml",
+  "params/snapshot.csv",
+  "data/envelope/hip_registration.json"
+ ]
+}

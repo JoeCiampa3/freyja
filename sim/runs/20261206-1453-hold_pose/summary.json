@@ -1,0 +1,622 @@
+{
+  "balance": {
+    "support_margin_min_m": 0.05432193533912587
+  },
+  "checks": {
+    "failed": [],
+    "passed": [
+      "check.mjcf.com_lateral",
+      "check.mjcf.com_pct_stature",
+      "check.mjcf.floor_contact",
+      "check.mjcf.joint_signs",
+      "check.mjcf.mass_closure",
+      "check.mjcf.mass_closure.target",
+      "check.mjcf.mirror",
+      "check.mjcf.stature_chain",
+      "check.mjcf.top_of_head",
+      "check.thread.coverage"
+    ],
+    "status_model_sha256": "49c985993b8de538a93fa7f5c830edfdf51f5162ee20d181c5d483ec1a3be52a",
+    "status_stale": false,
+    "waived": []
+  },
+  "contacts": {
+    "foot_left": {
+      "friction_ratio_peak": 0.0005532146051059442,
+      "normal_force_peak_n": 300.4676795660066
+    },
+    "foot_right": {
+      "friction_ratio_peak": 0.0005509460472459745,
+      "normal_force_peak_n": 301.48879228209694
+    }
+  },
+  "controller": {
+    "name": "pd_hold",
+    "version": "1"
+  },
+  "diagnostics": {
+    "body_weight_n": 637.0123500000001,
+    "com_offset_commanded_m": 0.0,
+    "com_offset_initial_m": 0.0,
+    "com_offset_window_mean_m": -0.007123110881486644,
+    "com_sag_m": -0.007123110881486644,
+    "force_closure_ratio": 1.0000062505451188,
+    "inverse_closure_max_joint_abs_nm": 1.5987211554602254e-12,
+    "inverse_closure_tolerance_rel": 1e-09,
+    "lean_angle_deg": 1.809520199915758,
+    "normal_force_total_peak_n": 637.0248860922771,
+    "penetration_max_m": 0.0016799860745784767,
+    "penetration_max_run_m": 0.0018863542180796375,
+    "stand_pelvis_tilt_deg": 12.0,
+    "support_margin_first_step_m": 0.0619705648832,
+    "vertical_force_mean_n": 637.016331674435
+  },
+  "diff_sha256": null,
+  "duration_s": 8.0,
+  "env": {
+    "mujoco": "3.10.0",
+    "numpy": "2.4.6",
+    "python": "3.11.9"
+  },
+  "git_commit": "db208046b92eb6c779214cec368cbe7c51ed152e",
+  "git_dirty": false,
+  "joints": {
+    "ankle_ie_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 2.7118750001150204e-07,
+      "rom_limit_deg": [
+        -19.2,
+        36.20000000000001
+      ],
+      "rom_used_deg": [
+        -0.00435631616089822,
+        -0.004308020300513815
+      ],
+      "speed_peak_rad_s": 1.792431894757818e-06,
+      "torque_peak_nm": 0.1520696222591094,
+      "torque_rms_nm": 0.15091265149219307,
+      "torque_source": "applied"
+    },
+    "ankle_ie_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 3.0718811996632197e-07,
+      "rom_limit_deg": [
+        -19.2,
+        36.20000000000001
+      ],
+      "rom_used_deg": [
+        -0.005010948165657318,
+        -0.004963121197646072
+      ],
+      "speed_peak_rad_s": 1.763943559812375e-06,
+      "torque_peak_nm": 0.1749204519687299,
+      "torque_rms_nm": 0.17377535554686413,
+      "torque_source": "applied"
+    },
+    "ankle_pdflex_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.0019516875055547607,
+      "rom_limit_deg": [
+        -62.1,
+        25.0
+      ],
+      "rom_used_deg": [
+        1.72827769254766,
+        1.7416380337003226
+      ],
+      "speed_peak_rad_s": 0.0007754223950030986,
+      "torque_peak_nm": 2.8359655130368027,
+      "torque_rms_nm": 2.6478046268078343,
+      "torque_source": "applied"
+    },
+    "ankle_pdflex_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.0019364331149948702,
+      "rom_limit_deg": [
+        -62.1,
+        25.0
+      ],
+      "rom_used_deg": [
+        1.7288587406307094,
+        1.742223620020792
+      ],
+      "speed_peak_rad_s": 0.000775574814461716,
+      "torque_peak_nm": 2.815683113724091,
+      "torque_rms_nm": 2.627516654354248,
+      "torque_source": "applied"
+    },
+    "cj_ax": {
+      "limit_hit_fraction": null,
+      "power_peak_w": 1.2700740844338395e-11,
+      "rom_limit_deg": null,
+      "rom_used_deg": [
+        6.753038817894167e-06,
+        7.634528442302302e-06
+      ],
+      "speed_peak_rad_s": 4.925486727107784e-08,
+      "torque_peak_nm": 0.000265726474693944,
+      "torque_rms_nm": 0.0002481258859437127,
+      "torque_source": "applied"
+    },
+    "cj_fe": {
+      "limit_hit_fraction": null,
+      "power_peak_w": 9.76620649171651e-06,
+      "rom_limit_deg": null,
+      "rom_used_deg": [
+        0.009404122098358418,
+        0.009940318225532804
+      ],
+      "speed_peak_rad_s": 2.8724495998464365e-05,
+      "torque_peak_nm": 0.34576595509446156,
+      "torque_rms_nm": 0.3354181014720731,
+      "torque_source": "applied"
+    },
+    "cj_lat": {
+      "limit_hit_fraction": null,
+      "power_peak_w": 8.181489917068834e-11,
+      "rom_limit_deg": null,
+      "rom_used_deg": [
+        0.00034528195403459966,
+        0.0003454026894646304
+      ],
+      "speed_peak_rad_s": 6.787425269538618e-09,
+      "torque_peak_nm": 0.012056842212714584,
+      "torque_rms_nm": 0.012055234925848082,
+      "torque_source": "applied"
+    },
+    "elbow_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 8.35718574245274e-08,
+      "rom_limit_deg": [
+        -4.7,
+        157.0
+      ],
+      "rom_used_deg": [
+        -0.0005775561600069653,
+        -0.00049405395017096
+      ],
+      "speed_peak_rad_s": 4.553894521832922e-06,
+      "torque_peak_nm": 0.02016433002561029,
+      "torque_rms_nm": 0.01905146765996421,
+      "torque_source": "applied"
+    },
+    "elbow_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 8.358013804720603e-08,
+      "rom_limit_deg": [
+        -4.7,
+        157.0
+      ],
+      "rom_used_deg": [
+        -0.0005775609460418371,
+        -0.0004940436927664072
+      ],
+      "speed_peak_rad_s": 4.554346834471458e-06,
+      "torque_peak_nm": 0.02016449749468983,
+      "torque_rms_nm": 0.019051523095875187,
+      "torque_source": "applied"
+    },
+    "hip_aa_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 1.7327393538325126e-06,
+      "rom_limit_deg": [
+        -40.5,
+        25.6
+      ],
+      "rom_used_deg": [
+        0.01700164660451961,
+        0.017142971781374534
+      ],
+      "speed_peak_rad_s": 2.9171077423809907e-06,
+      "torque_peak_nm": 0.5987181518904517,
+      "torque_rms_nm": 0.5965606161542387,
+      "torque_source": "applied"
+    },
+    "hip_aa_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 1.7736593069787818e-06,
+      "rom_limit_deg": [
+        -40.5,
+        25.6
+      ],
+      "rom_used_deg": [
+        0.016574506316558695,
+        0.01671674969690156
+      ],
+      "speed_peak_rad_s": 3.062741834271933e-06,
+      "torque_peak_nm": 0.5838230649661991,
+      "torque_rms_nm": 0.5817356858131792,
+      "torque_source": "applied"
+    },
+    "hip_fe_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.0008799944527628985,
+      "rom_limit_deg": [
+        -31.0,
+        133.8
+      ],
+      "rom_used_deg": [
+        11.87140281384401,
+        11.875668336442896
+      ],
+      "speed_peak_rad_s": 0.00019835559117311412,
+      "torque_peak_nm": 4.495338878379918,
+      "torque_rms_nm": 4.4419338170597396,
+      "torque_source": "applied"
+    },
+    "hip_fe_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.0008793649248982104,
+      "rom_limit_deg": [
+        -31.0,
+        133.8
+      ],
+      "rom_used_deg": [
+        11.871395105805371,
+        11.875655729520421
+      ],
+      "speed_peak_rad_s": 0.0001981999329593507,
+      "torque_peak_nm": 4.495602716636861,
+      "torque_rms_nm": 4.442240752578687,
+      "torque_source": "applied"
+    },
+    "hip_ier_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 1.3825079150025303e-08,
+      "rom_limit_deg": [
+        -44.2,
+        44.4
+      ],
+      "rom_used_deg": [
+        0.0003297593551900403,
+        0.00035405650153468596
+      ],
+      "speed_peak_rad_s": 1.1556095482602042e-06,
+      "torque_peak_nm": 0.012382827220964662,
+      "torque_rms_nm": 0.011843937746141795,
+      "torque_source": "applied"
+    },
+    "hip_ier_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 1.0096369933513914e-08,
+      "rom_limit_deg": [
+        -44.2,
+        44.4
+      ],
+      "rom_used_deg": [
+        0.0003186612546048588,
+        0.00033808093911804726
+      ],
+      "speed_peak_rad_s": 8.810244114771685e-07,
+      "torque_peak_nm": 0.011821980562243843,
+      "torque_rms_nm": 0.011385912236490483,
+      "torque_source": "applied"
+    },
+    "knee_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.002441854878158155,
+      "rom_limit_deg": [
+        -1.6,
+        141.9
+      ],
+      "rom_used_deg": [
+        0.14046525369480806,
+        0.14959741858235773
+      ],
+      "speed_peak_rad_s": 0.00048436634669798826,
+      "torque_peak_nm": 5.224130197666941,
+      "torque_rms_nm": 5.1033430845207,
+      "torque_source": "applied"
+    },
+    "knee_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.0024374428574135544,
+      "rom_limit_deg": [
+        -1.6,
+        141.9
+      ],
+      "rom_used_deg": [
+        0.14018962706471555,
+        0.14932252226634482
+      ],
+      "speed_peak_rad_s": 0.00048441399005782343,
+      "torque_peak_nm": 5.214534752279507,
+      "torque_rms_nm": 5.093736559032477,
+      "torque_source": "applied"
+    },
+    "lsj_ax": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 4.941398621737987e-10,
+      "rom_limit_deg": [
+        -38.5,
+        38.5
+      ],
+      "rom_used_deg": [
+        4.6958268609612316e-05,
+        5.254929163743087e-05
+      ],
+      "speed_peak_rad_s": 2.831338642519094e-07,
+      "torque_peak_nm": 0.001813504770015685,
+      "torque_rms_nm": 0.0017096209691167478,
+      "torque_source": "applied"
+    },
+    "lsj_fe": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 0.0011410374358504264,
+      "rom_limit_deg": [
+        -40.0,
+        69.9
+      ],
+      "rom_used_deg": [
+        -11.877690905810157,
+        -11.871704789572743
+      ],
+      "speed_peak_rad_s": 0.0002639454386866192,
+      "torque_peak_nm": 4.4405270805781125,
+      "torque_rms_nm": 4.330060353959291,
+      "torque_source": "applied"
+    },
+    "lsj_lat": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 1.4670368864013685e-09,
+      "rom_limit_deg": [
+        -36.3,
+        36.3
+      ],
+      "rom_used_deg": [
+        0.0025835334498697238,
+        0.0025838846060286256
+      ],
+      "speed_peak_rad_s": 1.626603892268486e-08,
+      "torque_peak_nm": 0.09019532151529189,
+      "torque_rms_nm": 0.09019146617192879,
+      "torque_source": "applied"
+    },
+    "shoulder_aa_left": {
+      "limit_hit_fraction": 1.0,
+      "power_peak_w": 3.9557200550479653e-10,
+      "rom_limit_deg": [
+        -182.7,
+        0.0
+      ],
+      "rom_used_deg": [
+        -0.0013510902836762094,
+        -0.001350929475860311
+      ],
+      "speed_peak_rad_s": 8.388066603008613e-09,
+      "torque_peak_nm": 0.047161987892026476,
+      "torque_rms_nm": 0.047159845645669156,
+      "torque_source": "applied"
+    },
+    "shoulder_aa_right": {
+      "limit_hit_fraction": 1.0,
+      "power_peak_w": 7.095459823295362e-10,
+      "rom_limit_deg": [
+        -182.7,
+        0.0
+      ],
+      "rom_used_deg": [
+        -0.001388694655996328,
+        -0.0013884188559981176
+      ],
+      "speed_peak_rad_s": 1.463921054529227e-08,
+      "torque_peak_nm": 0.048474652896504704,
+      "torque_rms_nm": 0.04847101215176095,
+      "torque_source": "applied"
+    },
+    "shoulder_fe_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 6.040405640005304e-06,
+      "rom_limit_deg": [
+        -57.3,
+        172.0
+      ],
+      "rom_used_deg": [
+        0.009872627016704279,
+        0.010203850400784266
+      ],
+      "speed_peak_rad_s": 1.7196395066406234e-05,
+      "torque_peak_nm": 0.35520087485606655,
+      "torque_rms_nm": 0.3488811138511601,
+      "torque_source": "applied"
+    },
+    "shoulder_fe_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 6.0409355418073055e-06,
+      "rom_limit_deg": [
+        -57.3,
+        172.0
+      ],
+      "rom_used_deg": [
+        0.009872611099881343,
+        0.010203885729168824
+      ],
+      "speed_peak_rad_s": 1.7197901509143434e-05,
+      "torque_peak_nm": 0.3552020997240373,
+      "torque_rms_nm": 0.3488809466011149,
+      "torque_source": "applied"
+    },
+    "shoulder_ier_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 2.6108012960460793e-10,
+      "rom_limit_deg": [
+        -99.6,
+        67.1
+      ],
+      "rom_used_deg": [
+        -3.491376204423966e-05,
+        -3.102269417081578e-05
+      ],
+      "speed_peak_rad_s": 2.2057929145182239e-07,
+      "torque_peak_nm": 0.0012168411847794122,
+      "torque_rms_nm": 0.0011384243767684073,
+      "torque_source": "applied"
+    },
+    "shoulder_ier_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 2.524702244685815e-10,
+      "rom_limit_deg": [
+        -99.6,
+        67.1
+      ],
+      "rom_used_deg": [
+        -3.3762090547101744e-05,
+        -2.986850744923993e-05
+      ],
+      "speed_peak_rad_s": 2.207759441857329e-07,
+      "torque_peak_nm": 0.0011766381593789862,
+      "torque_rms_nm": 0.001098211989997645,
+      "torque_source": "applied"
+    },
+    "tj_ax": {
+      "limit_hit_fraction": null,
+      "power_peak_w": 3.323829210787236e-10,
+      "rom_limit_deg": null,
+      "rom_used_deg": [
+        3.829968562767222e-05,
+        4.291898230905226e-05
+      ],
+      "speed_peak_rad_s": 2.3324960697973538e-07,
+      "torque_peak_nm": 0.0014816299310840034,
+      "torque_rms_nm": 0.0013950234665330505,
+      "torque_source": "applied"
+    },
+    "tj_fe": {
+      "limit_hit_fraction": null,
+      "power_peak_w": 0.0004758307382470409,
+      "rom_limit_deg": null,
+      "rom_used_deg": [
+        0.07734390131385889,
+        0.08108998889887213
+      ],
+      "speed_peak_rad_s": 0.00017321841384973098,
+      "torque_peak_nm": 2.8090220085803117,
+      "torque_rms_nm": 2.741199382154281,
+      "torque_source": "applied"
+    },
+    "tj_lat": {
+      "limit_hit_fraction": null,
+      "power_peak_w": 2.5548675083486756e-10,
+      "rom_limit_deg": null,
+      "rom_used_deg": [
+        0.0020411359859558824,
+        0.002041191683073978
+      ],
+      "speed_peak_rad_s": 3.5858107038365045e-09,
+      "torque_peak_nm": 0.07125117016219451,
+      "torque_rms_nm": 0.07124995255769265,
+      "torque_source": "applied"
+    },
+    "toe_left": {
+      "limit_hit_fraction": 1.0,
+      "power_peak_w": 1.844620375602846e-05,
+      "rom_limit_deg": [
+        0.0,
+        80.0
+      ],
+      "rom_used_deg": [
+        0.016446629555767867,
+        0.01780143833010893
+      ],
+      "speed_peak_rad_s": 7.952216123486949e-05,
+      "torque_peak_nm": 0.23605021194425105,
+      "torque_rms_nm": 0.22554507234780655,
+      "torque_source": "applied"
+    },
+    "toe_right": {
+      "limit_hit_fraction": 1.0,
+      "power_peak_w": 1.8526480212584322e-05,
+      "rom_limit_deg": [
+        0.0,
+        80.0
+      ],
+      "rom_used_deg": [
+        0.01651269975449708,
+        0.017868062726288422
+      ],
+      "speed_peak_rad_s": 7.956544797436216e-05,
+      "torque_peak_nm": 0.23693360830771554,
+      "torque_rms_nm": 0.22642450631780758,
+      "torque_source": "applied"
+    },
+    "wrist_left": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 4.0083490450909875e-11,
+      "rom_limit_deg": [
+        -74.0,
+        74.8
+      ],
+      "rom_used_deg": [
+        0.00032745787145624215,
+        0.0003275186451945917
+      ],
+      "speed_peak_rad_s": 3.5065602999518982e-09,
+      "torque_peak_nm": 0.011432557555499644,
+      "torque_rms_nm": 0.011431690836344741,
+      "torque_source": "applied"
+    },
+    "wrist_right": {
+      "limit_hit_fraction": 0.0,
+      "power_peak_w": 3.817622438363225e-11,
+      "rom_limit_deg": [
+        -74.0,
+        74.8
+      ],
+      "rom_used_deg": [
+        0.0003263960000704448,
+        0.00032645413599884055
+      ],
+      "speed_peak_rad_s": 3.350579211659594e-09,
+      "torque_peak_nm": 0.011395399170125671,
+      "torque_rms_nm": 0.011394569695080403,
+      "torque_source": "applied"
+    }
+  },
+  "model_sha256": "49c985993b8de538a93fa7f5c830edfdf51f5162ee20d181c5d483ec1a3be52a",
+  "outcome": "completed",
+  "run_id": "run.20261206-1453-hold_pose",
+  "scenario": {
+    "name": "hold_pose",
+    "params": {
+      "controller": {
+        "name": "pd_hold",
+        "version": "1"
+      },
+      "drive": "controller",
+      "duration_s": 8.0,
+      "envelope": false,
+      "fall": {
+        "pelvis_height_fraction": 0.6,
+        "trunk_tilt_deg": 45.0
+      },
+      "model": "sim/models/freyja.xml",
+      "options": {
+        "integrator": "euler",
+        "timestep_s": 0.0001,
+        "verify_inverse": true
+      },
+      "params": {
+        "damping_ratio": 1.5,
+        "kp_nm_per_rad": 2000.0,
+        "stability_cap": 0.25
+      },
+      "pose": {
+        "com_x_rel_ankle_m": 0.0
+      },
+      "support": "ground",
+      "window": {
+        "end_s": 8.0,
+        "start_s": 7.0
+      }
+    }
+  },
+  "schema": "run-summary/1",
+  "seed": 0,
+  "snapshot_sha256": "830c0525744a0fce79bad25f868dab7c976c8ff7ecc67011b9c713dc89f87d46",
+  "support": "ground",
+  "timestep_s": 0.0001,
+  "window": {
+    "end_s": 8.0,
+    "start_s": 7.0
+  }
+}

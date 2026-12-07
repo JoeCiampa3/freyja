@@ -109,7 +109,7 @@
     {
      "column": "r_post_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "01a6e055b4a5",
+     "inputs_sha256_12": "85952f7b919e",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 100.0,
@@ -118,7 +118,7 @@
     {
      "column": "hw_post_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "01a6e055b4a5",
+     "inputs_sha256_12": "85952f7b919e",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 100.0,
@@ -242,7 +242,7 @@
     {
      "column": "r_post_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "01a6e055b4a5",
+     "inputs_sha256_12": "85952f7b919e",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 70.0,
@@ -251,7 +251,7 @@
     {
      "column": "hw_post_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "01a6e055b4a5",
+     "inputs_sha256_12": "85952f7b919e",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 70.0,
@@ -369,7 +369,7 @@
     {
      "column": "hw_right_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "01a6e055b4a5",
+     "inputs_sha256_12": "85952f7b919e",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 90.0,
@@ -378,7 +378,7 @@
     {
      "column": "hw_lat_mm",
      "file": "data/envelope/thigh_R_sections.csv",
-     "inputs_sha256_12": "00fcb645ad2c",
+     "inputs_sha256_12": "7b7577eedb0f",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 0.0,
@@ -435,9 +435,9 @@
      "claim_released_kg": 0.3,
      "label": "to the HJC node, pelvis frame (a node, not an occupant; the mesh places the hip)",
      "lowest_cap_kN": 20,
-     "room_mm": 66.22,
+     "room_mm": 70.85,
      "s_res_mm": 57,
-     "skin_to_node_mm": 71.22
+     "skin_to_node_mm": 75.85
     },
     {
      "claim_released_kg": 0.3,
@@ -507,7 +507,7 @@
     {
      "column": "hw_ant_mm",
      "file": "data/envelope/thigh_R_sections.csv",
-     "inputs_sha256_12": "00fcb645ad2c",
+     "inputs_sha256_12": "7b7577eedb0f",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 398.1,
@@ -516,7 +516,7 @@
     {
      "column": "hw_ant_mm",
      "file": "data/envelope/shank_R_sections.csv",
-     "inputs_sha256_12": "00fcb645ad2c",
+     "inputs_sha256_12": "7b7577eedb0f",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 0.0,
@@ -613,7 +613,7 @@
     {
      "column": "hw_lat_mm",
      "file": "data/envelope/upper_arm_R_sections.csv",
-     "inputs_sha256_12": "770c1272e683",
+     "inputs_sha256_12": "f15d689ec839",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 40.0,
@@ -622,7 +622,7 @@
     {
      "column": "hw_right_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "01a6e055b4a5",
+     "inputs_sha256_12": "85952f7b919e",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 80.0,
