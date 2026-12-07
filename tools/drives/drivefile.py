@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from . import elements
+from . import gimbal  # noqa: F401  (registers its type)
 
 SCHEMA_PATH = "docs/schemas/drive-1.schema.json"
 SCHEMA = "drive/1"

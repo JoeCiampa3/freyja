@@ -5,7 +5,8 @@ An adapter returns `Trials`: the sample grid `s` (t / T, shared by every trial o
 `T_s`, theta and omega on the entry coordinates, shape (n, samples)), and the trials (each names its kinematics row and carries tau, shape (n,
 samples)). Every coordinate of a trial is sampled at the same instants (adr-0009 D1); an adapter checks that and refuses otherwise.
 
-    trials/1   a JSON file holding exactly that shape (tests' fixtures)
+    trials/1             a JSON file holding exactly that shape (tests' fixtures)
+    shoulder-demand/1    data/shoulder/demand.json's D3 trials on the gimbal axes (shoulder_adapter.py)
 """
 from __future__ import annotations
 
@@ -60,6 +61,7 @@ ADAPTERS = {"trials/1": trials_v1}
 
 
 def load(drive, case: dict, n: int) -> Trials:
+    from . import shoulder_adapter  # noqa: F401  (registers shoulder-demand/1; imported here, it imports this module)
     name = case["trials"]["adapter"]
     if name not in ADAPTERS:
         raise DriveError(f"case {case['id']}: adapter {name!r} unknown (known: {', '.join(sorted(ADAPTERS))})")
