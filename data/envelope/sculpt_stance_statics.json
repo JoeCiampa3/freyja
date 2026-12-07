@@ -1,6 +1,6 @@
 {
  "generated_by": "python analysis/sculpt_stance_statics.py; do not edit, rerun",
- "inputs": "the model and data/envelope/trunk_joints.json (inputs sha256:09a3c71872b0)",
+ "inputs": "the model and data/envelope/trunk_joints.json (inputs sha256:36b6d4867f5e)",
  "note": "torques in the model's sign convention, N m; both stances leaned about the ankle so the CoM is over it (stand_static)",
  "schema": "sculpt-stance-statics/1",
  "stances": {
@@ -25,25 +25,25 @@
    }
   },
   "sculpt_stance": {
-   "above_pelvis_com_x_rel_hjc_mm": 15.134,
-   "ankle_pdflex_deg": 0.735,
+   "above_pelvis_com_x_rel_hjc_mm": 21.73,
+   "ankle_pdflex_deg": 0.493,
    "com_x_rel_ankle_mm": 0.0,
-   "com_x_rel_hjc_mm": -10.331,
+   "com_x_rel_hjc_mm": -6.938,
    "feasible": true,
    "pose": {
     "cj_fe_deg": -1.354,
-    "lsj_fe_deg": 0.578,
+    "lsj_fe_deg": 4.595,
     "pelvic_tilt_deg": 12.0,
-    "tj_fe_deg": -8.759
+    "tj_fe_deg": -12.776
    },
    "support_margin_mm": 61.971,
    "torque_nm": {
     "ankle_pdflex_right": 0.298,
-    "cj_fe": -0.546,
-    "hip_fe_right": -0.284,
-    "knee_right": -1.299,
-    "lsj_fe": -14.07,
-    "tj_fe": -5.182
+    "cj_fe": -0.518,
+    "hip_fe_right": -1.218,
+    "knee_right": -0.782,
+    "lsj_fe": -16.097,
+    "tj_fe": -4.987
    }
   }
  }

@@ -62,3 +62,4 @@ Proposed; Joe to accept, amend or decline each point.
 ## Amendments
 
 - 2026-12-07. Accepted by Joe as written (the project thread). D4's switch of the design standing posture to the sculpt stance is a propagation (stand_static, the sims and envelopes that read the stance) not yet run; it is to be done after this record's branch merges, together with open item 1 (the second TJC estimate from MSR10), which Joe asked for then. D6's k re-closure is his sheet change.
+- 2026-12-07. Open item 1 done before the merge, as Joe asked: the TJC is the least-variance combination of the neck estimate (D2) and a back estimate (RR10's height at the ANSUR II tenth-rib height, MSR10 on the back midline). It moves the TJC 10.8 mm forward and tilts the abdomen 16.6 degrees, not 12.6; D4's pose is the one in `data/envelope/trunk_joints.json` (lsj_fe +4.60, tj_fe -12.78, cj_fe -1.35), and D6's vertex shortfall is 6.3 mm, not 4.0 (memo 95, addendum). No gate changed.

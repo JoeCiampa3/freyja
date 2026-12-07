@@ -6,6 +6,33 @@ Renumbered from 91 (taken on main) when main was merged in after PRs 82 (HJC lat
 
 # Memo 95: the trunk stack offset, with the trunk joints placed in the sculpt (record 0040, proposed)
 
+## Addendum, 2026-12-07: the second TJC estimate (record 0040 open item 1; supersedes the numbers below where they differ)
+
+Joe accepted record 0040 as written and asked for open item 1 before the merge. The TJC now has two estimates. The neck estimate is the one below (the CJC less the sheet's thorax length along the C7-SUP axis). The back estimate takes the TJC's height from RR10 (Dumas 2015 Table 1 abdomen frame, (32, -21), the 10th rib, the landmark ANSUR II's tenth-rib height measures) and its x from MSR10 (-53, -1) on the sculpt's back midline, both scaled by the sheet's abdomen over Table 1's, solved by fixed-point iteration because the abdomen axis runs LJC to TJC. The tenth-rib height SD (18.8 mm) is a fourth Monte Carlo input, drawn after the other three so their draws are unchanged. The two are combined per coordinate with the least-variance weights of their Monte Carlo covariance (correlation 0.04 in x, 0.10 in z).
+
+| Number | Neck estimate (before) | Back estimate | Combined (now placed) |
+|---|---|---|---|
+| TJC x from the hip line | -9.5 (SD 29.8) | +1.4 (SD 3.2) | +1.3 (SD 3.2), weight on neck 0.007 |
+| TJC z above the HJC | 222.3 (SD 8.6) | 256.9 (SD 15.3) | 229.8 (SD 7.8), weight on neck 0.78 |
+| Abdomen tilt | 12.6 deg (SD 13.9) | | 16.6 deg (SD 3.6) |
+| Abdomen measured vs sheet 127.1 (G3) | 117.8, closure +9.3 (band 39.1) | | 127.8, closure -0.7 (band 35.4) |
+| Stance pose lsj / tj / cj | +0.58 / -8.76 / -1.35 deg | | +4.60 / -12.78 / -1.35 deg |
+| G6, vertex vs 1700 mm | -4.0 mm | | -6.3 mm (limit 3; strict xfail, k re-closure grows to +6.3 mm) |
+| Lumbosacral standing torque | -14.07 N m | | -16.10 N m (design stance -5.04) |
+| Above-pelvis CoM vs HJC | +15.1 mm | | +21.7 mm |
+
+Gates: G1 to G5 pass (skin margins LJC / TJC / CJC +44 / +46 / +20 mm; G5 lsj 4.6 deg in [-40, 69.9]); G6 fails as before, by more. G4 is still computed from the neck estimate, so it stays independent of MSR10's use in the back estimate; it is now in effect the agreement check between the two.
+
+Findings:
+1. **x is now set by the back, and the TJC moved 10.8 mm forward**, inside the neck estimate's band (1 SD = 29.8). The x SD of 3.2 mm is optimistic: it carries the landmark heights only, not the reference women's spread about Table 1's MSR10 X of -53 mm (unpublished) or the sculpt's soft tissue over the spine. A spread of 10 mm there would make the combined x SD about 10 mm, not 3.
+2. **The two heights disagree by 34.7 mm** (back above neck). The SD of the difference is about 16.7 mm, so this is 2.1 SD: a tension, not noise. Either the sculpt's tenth-rib level is high, the RR10-to-ANSUR tenth-rib correspondence is loose, or the thorax length the neck estimate hangs is long for this sculpt. The combined z leans on the neck (weight 0.78), so the result depends little on which.
+3. **The abdomen now closes on the sheet**: measured 127.8 against 127.1, where it was 9.3 mm short. This is not independent confirmation, because the back estimate fixes the point the length is measured to, but the sculpt is no longer arguing for a re-sculpt.
+4. **The stance tilts the abdomen 4 degrees further**, and so G6 worsens to -6.3 mm and the lumbosacral standing torque rises from -14.1 to -16.1 N m.
+
+Tolerances I chose: the fixed-point stop at 1e-9 mm, 100 iterations (it converged in at most 30 over the nominal and 200 draws). No gate limit changed. The viewer still draws the combined TJC only; the two estimates are in `trunk_joints.json` under `tjc_estimates`.
+
+For Joe: run `fy gait walk_treadmill_sculpt` on this stance before the merge. D6's k re-closure is now +6.3 mm, not +4.0.
+
 ## Decision summary
 
 The trunk offset is not one number. The model's stack is straight and the sculpt's spine is curved, and the offset ran from 39 to 92 mm along the trunk. I placed the trunk joints inside the unmoved v3 sculpt from Dumas 2015's surface landmarks, kept every length at the sheet's value, and gave the model the resulting segment tilts as a standing pose. Its bodies and zero pose are untouched. For Freyja this means the spine hardware gets a location backed by a source and sitting well inside the skin, and the standing trunk CoM moves about 30 mm forward.

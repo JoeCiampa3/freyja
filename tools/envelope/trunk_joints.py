@@ -137,6 +137,34 @@ def chain(ljc, tjc_landmark, u_thorax, u_head, lengths: dict) -> dict:
     return {"ljc": ljc, "tjc": tjc, "cjc": cjc, "top": top, "u_abdomen": u_ab, "abdomen_measured_mm": measured, "closure_mm": lengths["abdomen"] - measured}
 
 
+def tjc_from_back(segs, fr, ljc, z_rr10, msr, rr, start, iters=100, tol=1e-9) -> np.ndarray:
+    """The second TJC estimate (record 0040 open item 1), in the trunk frame. Dumas 2015 Table 1 puts RR10 (the 10th rib, the landmark ANSUR II's tenth-rib height measures)
+    and MSR10 (the spine at the 10th rib, on the back skin) in the abdomen frame (origin TJC, Y towards the TJC from the LJC). RR10's height fixes the TJC's height; MSR10 on the
+    sculpt's back midline fixes its x. The abdomen axis depends on the TJC, so the two are solved by fixed-point iteration from `start`. `msr` and `rr` are the table's (X, Y),
+    already scaled; `z_rr10` is in the trunk frame."""
+    ljc = np.asarray(ljc, float)
+    t = np.asarray(start, float)
+    for _ in range(iters):
+        d = t - ljc
+        u = d / np.hypot(*d)
+        X = np.array([u[1], -u[0]])
+        tz = z_rr10 - (rr[0] * X[1] + rr[1] * u[1])
+        mz = tz + msr[0] * X[1] + msr[1] * u[1]
+        tx = skin_x(segs, mz - fr["dz"], "back") + fr["dx"] - (msr[0] * X[0] + msr[1] * u[0])
+        new = np.array([tx, tz])
+        if np.hypot(*(new - t)) < tol:
+            return new
+        t = new
+    raise ValueError("the back-landmark TJC did not converge")
+
+
+def combine_weight(var1: float, var2: float, cov: float) -> tuple[float, float]:
+    """The least-variance weight w on the first of two correlated estimates of one quantity (w x1 + (1 - w) x2), and the combined variance."""
+    den = var1 + var2 - 2.0 * cov
+    w = (var2 - cov) / den
+    return float(w), float(w * w * var1 + (1 - w) ** 2 * var2 + 2 * w * (1 - w) * cov)
+
+
 # ---- the model side ---------------------------------------------------------------------------------------------------------------------------
 
 def model_lengths(model) -> dict:
@@ -180,22 +208,36 @@ def _frame(inp, reg):
     return {"dx": float(reg.shear.dx[2]) - float(reg.target_xy[0]), "dz": -float(reg.mesh_nodes["hjc"])}
 
 
-def _place(segs, fr, z_c7, z_sup, ljc, vertex, lengths, table, s_ab) -> dict:
-    """One placement; heights in the mesh frame, results in the trunk frame."""
+def _msr10(segs, fr, ljc, tjc, msr):
+    """MSR10 predicted from a TJC with the abdomen axis from the LJC, and its x less the sculpt's back skin at its height."""
+    d = np.asarray(tjc, float) - ljc
+    u = d / np.hypot(*d)
+    X = np.array([u[1], -u[0]])                                                            # the abdomen frame's X: Y turned 90 degrees forward
+    p = tjc + msr[0] * X + msr[1] * u
+    return p, float(p[0] - (skin_x(segs, p[1] - fr["dz"], "back") + fr["dx"]))
+
+
+def _place(segs, fr, z_c7, z_sup, z_rr10, ljc, vertex, lengths, table, s_ab) -> dict:
+    """One placement's two TJC estimates; heights in the mesh frame, results in the trunk frame. Estimate 1 hangs from the neck fit; estimate 2 sits on the back landmarks."""
     c7 = np.array([skin_x(segs, z_c7, "back") + fr["dx"], z_c7 + fr["dz"]])
     sup = np.array([skin_x(segs, z_sup, "front") + fr["dx"], z_sup + fr["dz"]])
     th = table["segments"]["thorax"]["landmarks"]
     fit = fit_thorax(c7, sup, np.array(th["C7"][:2], float), np.array(th["SUP"][:2], float))
-    tjc_lm = fit["cjc"] - lengths["thorax"] * fit["axis"]
+    tjc1 = fit["cjc"] - lengths["thorax"] * fit["axis"]
     u_hd = (vertex - fit["cjc"]) / np.hypot(*(vertex - fit["cjc"]))
-    ch = chain(ljc, tjc_lm, fit["axis"], u_hd, lengths)
-    u = ch["u_abdomen"]
-    X = np.array([u[1], -u[0]])                                                            # the abdomen frame's X: Y turned 90 degrees forward
-    msr = np.array(table["segments"]["abdomen"]["landmarks"]["MSR10"][:2], float) * s_ab
-    msr10 = tjc_lm + msr[0] * X + msr[1] * u
-    back = skin_x(segs, msr10[1] - fr["dz"], "back") + fr["dx"]
-    return {"c7": c7, "sup": sup, "fit": fit, "tjc_landmark": tjc_lm, "u_head": u_hd, "chain": ch, "msr10": msr10, "msr10_skin_residual_mm": float(msr10[0] - back),
-            "angles": {"abdomen_deg": tilt_deg(u), "thorax_deg": fit["tilt_deg"], "head_neck_deg": tilt_deg(u_hd)}}
+    ab = table["segments"]["abdomen"]["landmarks"]
+    msr = np.array(ab["MSR10"][:2], float) * s_ab
+    rr = np.array(ab["RR10"][:2], float) * s_ab
+    tjc2 = tjc_from_back(segs, fr, ljc, z_rr10 + fr["dz"], msr, rr, start=tjc1)
+    msr10, resid = _msr10(segs, fr, ljc, tjc1, msr)
+    return {"c7": c7, "sup": sup, "fit": fit, "ljc": ljc, "tjc_neck": tjc1, "tjc_back": tjc2, "u_head": u_hd, "msr10": msr10, "msr10_skin_residual_mm": resid}
+
+
+def _finish(pl, tjc, lengths) -> dict:
+    """The chain and segment tilts with the combined TJC."""
+    ch = chain(pl["ljc"], tjc, pl["fit"]["axis"], pl["u_head"], lengths)
+    return {**pl, "tjc_landmark": np.asarray(tjc, float), "chain": ch,
+            "angles": {"abdomen_deg": tilt_deg(ch["u_abdomen"]), "thorax_deg": pl["fit"]["tilt_deg"], "head_neck_deg": tilt_deg(pl["u_head"])}}
 
 
 def _ljc(snap_hjc_ahead, ljc_above, tilt):
@@ -257,17 +299,33 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
     if not np.allclose(ljc, [base["ljc"]["x"], base["ljc"]["z"]], atol=1e-6):
         raise register.StopAndAsk("the design stance's LJC is not the pelvis rotated about the HJC by the tilt")
     s_ab = L["abdomen"] / float(table["reference_length_mm"]["abdomen"])
-    nom = _place(segs, fr, z["cervicale"], z["suprasternale"], ljc, vertex, L, table, s_ab)
+    nom = _place(segs, fr, z["cervicale"], z["suprasternale"], z["tenth_rib"], ljc, vertex, L, table, s_ab)
 
     # Monte Carlo
     rng = np.random.default_rng(seed)
     dz_c7, dz_sup, dz_h = (rng.standard_normal(n) * s for s in (sd["cervicale"], sd["suprasternale"], reg.sigmas["hjc"]))
     tilts = tilt + TILT_SD_DEG * rng.standard_normal(n)
-    draws = []
-    for a, b, c, t in zip(dz_c7, dz_sup, dz_h, tilts):
+    dz_rr = rng.standard_normal(n) * sd["tenth_rib"]                     # drawn last, so the draws above are those of the one-estimate run
+    raw = []
+    for a, b, c, t, e in zip(dz_c7, dz_sup, dz_h, tilts, dz_rr):
         lj = _ljc(hjc_ahead, ljc_above, t) + np.array([0.0, c])          # a mesh HJC higher by c lowers every landmark relative to it by c: the same as the LJC rising by c
-        draws.append(_place(segs, fr, z["cervicale"] + a, z["suprasternale"] + b, lj, vertex, L, table, s_ab))
+        raw.append(_place(segs, fr, z["cervicale"] + a, z["suprasternale"] + b, z["tenth_rib"] + e, lj, vertex, L, table, s_ab))
+
+    # the two TJC estimates combined coordinate by coordinate with the least-variance weights of their Monte Carlo covariance (record 0040 open item 1)
+    e1 = np.array([d["tjc_neck"] for d in raw])
+    e2 = np.array([d["tjc_back"] for d in raw])
+    comb = {}
+    for i, ax in enumerate(("x", "z")):
+        c = np.cov(e1[:, i], e2[:, i], ddof=1)
+        w, var = combine_weight(c[0, 0], c[1, 1], c[0, 1])
+        comb[ax] = {"weight_on_neck_estimate": w, "sd_neck_mm": float(math.sqrt(c[0, 0])), "sd_back_mm": float(math.sqrt(c[1, 1])),
+                    "correlation": float(c[0, 1] / math.sqrt(c[0, 0] * c[1, 1])), "sd_combined_mm": float(math.sqrt(var))}
+    wv = np.array([comb["x"]["weight_on_neck_estimate"], comb["z"]["weight_on_neck_estimate"]])
+    mix = lambda d: wv * d["tjc_neck"] + (1.0 - wv) * d["tjc_back"]  # noqa: E731
+    nom = _finish(nom, mix(nom), L)
+    draws = [_finish(d, mix(d), L) for d in raw]
     mc = {"n": n, "seed": seed,
+          "tjc_neck_x_mm": _stats(e1[:, 0]), "tjc_neck_z_mm": _stats(e1[:, 1]), "tjc_back_x_mm": _stats(e2[:, 0]), "tjc_back_z_mm": _stats(e2[:, 1]),
           "cjc_x_mm": _stats([d["fit"]["cjc"][0] for d in draws]), "cjc_z_mm": _stats([d["fit"]["cjc"][1] for d in draws]),
           "tjc_x_mm": _stats([d["tjc_landmark"][0] for d in draws]), "tjc_z_mm": _stats([d["tjc_landmark"][1] for d in draws]),
           "abdomen_deg": _stats([d["angles"]["abdomen_deg"] for d in draws]), "thorax_deg": _stats([d["angles"]["thorax_deg"] for d in draws]),
@@ -336,6 +394,10 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
                         "pelvis_tilt_sd_deg": TILT_SD_DEG, "lengths_mm": L, "frame_constants_mm": fr, "mesh_sole_z_mm": float(inp.z_sole_mm), "mesh_y_mid_mm": float(inp.y_mid), "vertex_index": top_i, "vertex": vertex, "abdomen_table_scale": s_ab,
                         "cjc_anchor_z_mm": anchor_cjc_z},
         "landmarks": {"c7": nom["c7"], "sup": nom["sup"], "msr10_predicted": nom["msr10"], "vertex": vertex},
+        "tjc_estimates": {"neck": nom["tjc_neck"], "back": nom["tjc_back"], "back_minus_neck_mm": nom["tjc_back"] - nom["tjc_neck"], "combination": comb,
+                          "method": "neck: the CJC less the sheet's thorax length along the C7-SUP fit's axis; back: RR10's height at the ANSUR II tenth-rib height and MSR10 on "
+                                    "the sculpt's back midline (Dumas 2015 Table 1, abdomen frame, scaled like MSR10); combined per coordinate with the least-variance "
+                                    "weights of the two estimates' Monte Carlo covariance"},
         "placed": {"cjc": nom["fit"]["cjc"], "tjc": nom["tjc_landmark"], "ljc": ljc, "thorax_scale": nom["fit"]["scale"],
                    "thorax_depth_mm": float(np.hypot(*(nom["sup"] - nom["c7"]))), "abdomen_measured_mm": nom["chain"]["abdomen_measured_mm"],
                    "head_neck_measured_mm": float(np.hypot(*(vertex - nom["fit"]["cjc"]))), "msr10_skin_residual_mm": nom["msr10_skin_residual_mm"],

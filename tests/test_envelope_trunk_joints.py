@@ -62,6 +62,31 @@ def test_the_midline_profile_reads_the_back_and_front_skin():
         tj.skin_x(segs, 1500.0, "back")
 
 
+def test_the_back_landmarks_recover_a_known_tjc():
+    """Second TJC estimate (record 0040 open item 1): RR10's height fixes the TJC's height, MSR10 on the back skin fixes its x, the abdomen axis running from the LJC."""
+    V, F = _box()
+    segs = tj.midline_segments(V, F)
+    s = 0.95
+    msr, rr = s * np.array([-53.0, -1.0]), s * np.array([32.0, -21.0])
+    u = tj.unit_from_tilt(14.0)
+    X = np.array([u[1], -u[0]])
+    tjc = np.array([-50.0 - (msr[0] * X[0] + msr[1] * u[0]), 500.0])
+    ljc = tjc - 120.0 * u
+    z_rr10 = tjc[1] + rr[0] * X[1] + rr[1] * u[1]
+    got = tj.tjc_from_back(segs, {"dx": 0.0, "dz": 0.0}, ljc, z_rr10, msr, rr, start=tjc + np.array([25.0, -15.0]))
+    assert got == pytest.approx(tjc, abs=1e-6)
+
+
+def test_two_correlated_estimates_combine_by_least_variance():
+    w, var = tj.combine_weight(var1=4.0, var2=1.0, cov=0.0)
+    assert w == pytest.approx(0.2) and var == pytest.approx(0.8)              # independent: inverse variance, w on the first
+    w, var = tj.combine_weight(var1=9.0, var2=4.0, cov=3.0)
+    assert w == pytest.approx((4.0 - 3.0) / (9.0 + 4.0 - 6.0))
+    assert var == pytest.approx(w * w * 9.0 + (1 - w) ** 2 * 4.0 + 2 * w * (1 - w) * 3.0)
+    for ww in (w - 0.05, w + 0.05):                                             # and it is the minimum
+        assert ww * ww * 9.0 + (1 - ww) ** 2 * 4.0 + 2 * ww * (1 - ww) * 3.0 > var
+
+
 def test_the_chain_closes_on_the_landmark_cjc_when_the_lengths_agree():
     ljc = np.array([-35.0, 107.0])
     u_ab, u_th = tj.unit_from_tilt(20.0), tj.unit_from_tilt(9.0)
@@ -125,8 +150,8 @@ def test_every_gate_is_evaluated_from_its_own_numbers(result):
 
 
 G6_XFAIL = pytest.mark.xfail(strict=True, reason="memo 95 finding 2: tilting the abdomen, thorax and head to the sculpt's angles lowers the vertex below ADR 0038's stature "
-                                                    "closure, which is closed with the pelvis tilt only. Owner: Joe (the sheet's k). Remove when k is closed on the sculpt stance or "
-                                                    "record 0040 is declined. Review by 2027-01-31.")
+                                                    "closure, which is closed with the pelvis tilt only. Owner: Joe (the sheet's k). Remove when k is closed on the sculpt stance. "
+                                                    "Review by 2027-01-31.")
 
 
 @needs_result
