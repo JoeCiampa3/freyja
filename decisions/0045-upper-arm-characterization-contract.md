@@ -111,3 +111,8 @@ Gates for the schema leaf:
   - (2) adr-0025 D7(h) moves the hand-and-arm zone's housing from upper_arm to thorax. lc.fall-hand-arm, and lc.fall-hand-arm-backward once recorded, therefore carry `contact_in: seg.upper_arm`, so D5(c)'s reading rule keeps them on the upper arm. `seg.upper_arm`'s derived `fall_cases` becomes empty, and its `fall_contacts` holds all three arm and shoulder cases.
   - (3) D3(a)'s shoulder interface origin, "the sheet's, through the trunk registration", is adr-0025 D5(a)'s envelope SJC. It is not the model's `upper_arm_right` position, which sits 37.79 mm posterior (memo 68).
   - Cause: adr-0025.
+- 2026-12-06. D4 range of motion, approved by Joe in the project thread. Since 2a301b9 the snapshot's `elbow_flexion` is 157 ('MuJoCo Reference'!G91, Magermans 2005 Table 4), a functional target above Soucie's 150 as ADR 0002 rule 6 allows. Read D4 as follows.
+  - (1) The "anatomical range" is the model's hinge range, read from the snapshot: −4.7° to 157°. The characterization's `rom/anatomical` keeps its name and holds that range. Soucie's 150° stays the literature reference in the sheet; it is no longer the model's limit.
+  - (2) The mechanism travel is unchanged, −4.7° to 157°, and now equals the model's limit rather than reaching 7° past it. The Consequences line saying the mechanism's 157° lies beyond the model's hinge limit no longer holds.
+  - (3) The soft-tissue clearance near full flexion is still the geometry leaf's measurement; `data/characterization/upper_arm_flexion_clearance.json` already posed 157°.
+  - Cause: memo 91 finding 5. `tests/test_envelope_joint_poses.py`'s 157° test is rewritten under docs/briefs/architecture/pipeline-guards-brief1.md T7.
