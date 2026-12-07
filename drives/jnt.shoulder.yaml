@@ -77,7 +77,7 @@ actuators:
         type: cable_pair
         params:
           radius: {address: "data/shoulder/packaging.json#/capstan/r_max_mm", unit: mm}
-          preload: {value: 270, unit: N, source: ["[design, approved by Joe 2026-12-07, memo 94 decision 1] adr-0035 D5(a)'s least preload over every sample of the two recurring cases, max |tau_2| / (2 r_cap), which data/drives/jnt.shoulder.json reports at checks/preload/roll_pair/required_N, rounded up to the next 10 N"]}
+          preload: {value: 280, unit: N, source: ["[design, approved by Joe 2026-12-07, memo 94 decision 1 and memo 94b decision 1] adr-0035 D5(a)'s least preload over every sample of the two recurring cases on the loop's strand difference after eta_cap, max |F| / 2 with F = tau_2 / (r_cap eta_cap^+-1), which data/drives/jnt.shoulder.json reports at checks/preload_loop/roll_bowden/required_N (279.389 N), rounded up to the next 10 N"]}
         omits:
           - effect: "the roll cable's path change with q1 as it runs through the pitch bore (adr-0035 D6(a))"
             bound: "not computed: the bore's geometry is not authored. adr-0025 D4(b) calls it second order and symmetric; the two strands change length equally to first order, so the pair's differential is zero to first order"

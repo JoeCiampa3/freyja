@@ -78,6 +78,13 @@ def test_g6_the_roll_preload_keeps_both_sides_taut(fresh):
     assert p["preload_N"] >= p["required_N"]
 
 
+def test_g6_the_roll_loop_stays_taut_through_the_conduit_after_eta_cap(fresh):
+    """memo 94b finding 1, Joe 2026-12-07: the preload covers the loop's own D5(a), the strand difference after eta_cap, on every recurring sample."""
+    p = fresh["checks"]["preload_loop/roll_bowden"]
+    assert p["pass"] and p["slack_samples"] == 0 and p["preload_N"] >= p["required_N"]
+    assert p["preload_N"] == fresh["checks"]["preload/roll_pair"]["preload_N"]
+
+
 def test_g6_a_preload_mutated_below_the_rule_fails(drive, fresh):
     doc = copy.deepcopy(drive.doc)
     need = fresh["checks"]["preload/roll_pair"]["required_N"]

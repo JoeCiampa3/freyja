@@ -72,3 +72,16 @@ Tolerances I chose: RK4_REL 1e-11 (RK4 at 4000 steps over μΣθ ≤ 0.59, about
 
 1. Raise the roll preload to 280 N (recommended) or keep 270 N with 67 slack samples?
 2. Pitch's closed loop: still yours, once the architecture settles.
+
+## Ruling (Joe, 2026-12-07): roll preload raised to 280 N
+
+Joe chose 280 N on decision 1. `drives/jnt.shoulder.yaml` carries 280 N, sourced to `checks/preload_loop/roll_bowden/required_N` (279.389 N), and the map is regenerated. `preload_loop/roll_bowden` now passes, with 0 of 18 988 samples slack. `preload/roll_pair` has a least margin of 14.58 N and a taut side of 545.42 N. Power balance worst is 4.09e-14. New test: `tests/test_drives_shoulder.py::test_g6_the_roll_loop_stays_taut_through_the_conduit_after_eta_cap`.
+
+The roll port torque at 280 N, as nominal μ 0.10 / bound μ 0.20 ranges, replaces the 270 N figures in the decision summary above:
+
+| Case | Nominal (μ 0.10) | Bound (μ 0.20) |
+|---|---|---|
+| Loaded | −15.09 to +6.99 N·m | −20.22 to +11.09 N·m |
+| Unloaded | −13.35 to +7.35 N·m | −18.26 to +11.49 N·m |
+
+The loaded peak moved by only 0.01 to 0.02 N·m. The loop is now taut at the peak, and at the slack boundary the taut form equals the single-strand form.
