@@ -58,10 +58,18 @@ def test_flexion_is_the_analytic_rotation_about_the_hinge_with_the_polarity_file
     assert tip[0] > 0                                                                         # flexion brings the hand forward (the file's why)
 
 
-def test_157_degrees_is_past_the_models_limit_and_is_posed_there_not_at_150(model):
+def test_the_elbow_limit_the_snapshot_and_the_mechanism_end_are_all_157_and_the_pose_there_differs_from_150(model):
+    """Pipeline guards brief 1, T7 (memo 91 finding 5). Since 2a301b9 ('MuJoCo Reference'!G91, Magermans 2005 Table 4) the model's flexion limit, `snapshot#/elbow_flexion` and
+    adr-0045's mechanism end (adr-0008 D4) are one number, 157, so 157 is the limit and no longer 7 degrees past it. The 150 to 157 transform check stays: 150 is a different pose."""
+    import yaml
+    mech = yaml.safe_load((REPO / "data" / "characterization" / "inputs" / "upper_arm.yaml").read_text(encoding="utf-8"))["rom"]["mechanism_ends"]["flexion"]["value"]
+    limit = joint_poses.hinge_chain(model, "upper_arm_right", "forearm_right")[0]["range_deg"][1]
+    assert limit == pytest.approx(157.0) and snap()["elbow_flexion"] == 157.0 and mech == 157
+    assert limit == snap()["elbow_flexion"] == mech                                           # one number in three homes
     a = joint_poses.relative_transforms(model, "upper_arm_right", "forearm_right", ["elbow_right"], [[150.0], [157.0]])
     ang = np.degrees(np.arccos(np.clip((np.trace(a[0][:3, :3].T @ a[1][:3, :3]) - 1) / 2, -1, 1)))
-    assert ang == pytest.approx(7.0, abs=1e-9)
+    assert ang == pytest.approx(7.0, abs=1e-9)                                                # the pose at 157 is not the pose at 150
+    assert not np.allclose(a[0], a[1], atol=1e-6)
 
 
 def test_the_probe_check_passes_on_the_model_and_the_polarity_file(model):

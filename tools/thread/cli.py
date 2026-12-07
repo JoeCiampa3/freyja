@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import addr, build, fixture, query, refs
+from . import addr, build, fixture, query, readset, refs
 from . import impact as impact_mod
 from . import store as st
 
@@ -40,6 +40,7 @@ def _parser() -> argparse.ArgumentParser:
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("validate", parents=[data], help="print errors and warnings")
     sub.add_parser("build", parents=[common], help="write the generated outputs")
+    sub.add_parser("index-check", parents=[common], help="exit 1, naming them, when a file the build reads has unstaged changes (the pre-commit hook's first step)")
     sh = sub.add_parser("show", parents=[data], help="show one record")
     sh.add_argument("query")
     rf = sub.add_parser("refs", parents=[data], help="mentions of a record id in memos, notebook and log")
@@ -111,6 +112,20 @@ def cmd_build(args, default_root, say) -> int:
         say(f"warning {i.code}: {i.message}")
     say(f"wrote thread/: {len(b.outputs)} files, {len(changed)} changed | {summary_line(b)}")
     return 0
+
+
+def cmd_index_check(args, default_root, say) -> int:
+    root = _root(args, default_root)
+    if not (root / "thread").is_dir():
+        return 0
+    names = readset.unstaged(root)
+    if not names:
+        return 0
+    say("fy thread: the thread's generated outputs are built from these files, which have unstaged changes or are not tracked yet, so the outputs would not match what is committed:")
+    for n in names:
+        say(f"  {n}")
+    say("Stage them (git add), or stash them (git stash push -- <path>), then commit again.")
+    return 1
 
 
 def _pick(b, q, say, want_kind=None):
@@ -293,7 +308,7 @@ def cmd_impact(args, default_root, say) -> int:
     return 0
 
 
-COMMANDS = {"validate": cmd_validate, "build": cmd_build, "show": cmd_show, "refs": cmd_refs, "why": cmd_why, "stamp": cmd_stamp, "fixture": cmd_fixture, "impact": cmd_impact}
+COMMANDS = {"validate": cmd_validate, "build": cmd_build, "index-check": cmd_index_check, "show": cmd_show, "refs": cmd_refs, "why": cmd_why, "stamp": cmd_stamp, "fixture": cmd_fixture, "impact": cmd_impact}
 
 
 def main(argv=None, default_root=None, say=print) -> int:

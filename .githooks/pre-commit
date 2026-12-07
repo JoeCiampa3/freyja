@@ -1,6 +1,6 @@
 #!/bin/sh
 # Freyja pre-commit: rebuild the roadmap's generated files and stage exactly those two, then rebuild the thread's generated outputs and stage them.
-# Blocks the commit, with the error text, when the roadmap or the thread has errors.
+# Blocks the commit, with the error text, when the roadmap or the thread has errors, and when an input of the thread's generated outputs has unstaged changes.
 # Enable per clone with `python tools/fy roadmap install-hooks`.
 set -e
 cd "$(git rev-parse --show-toplevel)"
@@ -12,6 +12,10 @@ elif [ -x .venv/bin/python ]; then
     PY=.venv/bin/python
 else
     PY=python
+fi
+# A thread input with changes that are not staged would make the outputs below disagree with what this commit carries: refuse, naming the files.
+if [ -d thread ]; then
+    "$PY" tools/fy thread index-check
 fi
 "$PY" tools/fy roadmap build
 git add -- roadmap/state.json roadmap/STATUS.md

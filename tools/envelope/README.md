@@ -22,6 +22,7 @@ This list was one cell of the layout table in `CONVENTIONS.md` section 2 until 2
 - The spine reservations (`reserve.py`): the placement search and the reserved registries.
 - The corridor sweep (`corridor.py`) and the hip registration check (`hipcheck.py`, report only).
 - Gates (`gates.py`).
+- The live registration against the caches and the hip report that the `analysis/` generators read beside it (`liveorigin.py`: the origin the live registration gives each segment, and the check that raises `StopAndAsk` when a cache's `origin_xyz` differs by more than 1e-6 mm; pipeline guards brief 1, T1).
 - Moving the cache between machines (`cachepub.py`, `fy envelope cache key | push | pull`): a GitHub release keyed by the committed ledgers' inputs hashes, every file checked by sha256.
 - Not named in the old cell: the leg trial (`trial.py`), the sheet inputs (`sheet.py`), the Ruler measures (`ruler.py`), the inspect bundle (`bundle.py`), silhouette plots (`plots.py`), synthetic test meshes (`synthetic.py`).
 

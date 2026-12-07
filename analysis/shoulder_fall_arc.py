@@ -76,6 +76,8 @@ LENGTH_TOL_MM = 0.1                # G1: |SJC - P| against memo 70's M4 lengths
 MEMO70_LENGTHS_MM = {15.0: 185.8, 25.0: 176.3, 35.0: 166.8}   # G1: memo 70's printed M4 lengths, the brief's reference values
 UNIT_TOL = 1e-12                   # G1: each f unit after normalisation
 KINEMATIC_TOL_MM = 1e-9            # G2
+SEAM_TIE_MM = 1e-9                 # the seam's at_s_mm is the smallest s within this of the least seam distance (pipeline guards brief 1, T5). Fixed, not tuned: memo 91
+                                   # finding 7 measured the plateau flat to 5.3e-15 mm, and any value from 1e-14 to 1e-3 mm names the same stroke
 THETA_FLAG_DEG = 45.0              # the brief's report item: the small-arc assumption fails beyond this
 LEFT_CLEARANCE_MM = 0.0            # the mirrored left rest set is the proxy itself; it carries no clearance of its own
 
@@ -447,6 +449,15 @@ class Seam:
         return float((self.T.sd(P) - self.t).min())
 
 
+def seam_least(samples):
+    """(least seam distance, the smallest s within SEAM_TIE_MM of it) over `samples`, (s, distance) pairs; (None, 0.0) when there are none. The strict
+    argmin this replaces named whichever sample the envelope's rounding put lowest on a plateau (memo 91 finding 7)."""
+    if not samples:
+        return None, 0.0
+    least = min(v for _, v in samples)
+    return least, min(s for s, v in samples if v - least <= SEAM_TIE_MM)
+
+
 def run(path: Path_, items, bisect_s: float, seam=None) -> dict:
     """March p from 0 by the step to the run limit; at the first step with a negative margin, bisect p until the stroke interval is at most bisect_s.
     s_avail is the stroke at the last clear p. The seam is tracked over the clear steps."""
@@ -457,7 +468,7 @@ def run(path: Path_, items, bisect_s: float, seam=None) -> dict:
     rest_b = least(rest)
     out = {"run_limit": path.reached_label, "rest_least_margin": None if rest_b is None else {"id": rest_b["id"], "part": rest_b["part"], "margin_mm": _r4(rest_b["margin_mm"])}}
     seam_rest = seam(path.parts(0.0)) if seam else None
-    seam_min, seam_at = seam_rest, 0.0
+    seam_samples = [(0.0, seam_rest)] if seam_rest is not None else []      # (s, seam distance) over the rest pose and the clear steps, s increasing
     if not clear(rest):
         out.update({"_s_raw": 0.0, "s_avail_mm": 0.0, "p_at_s_avail": 0.0, "reached_run_limit": False, "binds_at_rest": True,
                     "binding": _binding(rest_b), "steps": 1})
@@ -475,8 +486,8 @@ def run(path: Path_, items, bisect_s: float, seam=None) -> dict:
         lo = p
         if seam:
             v = seam(parts)
-            if v is not None and (seam_min is None or v < seam_min):
-                seam_min, seam_at = v, path.s(p)
+            if v is not None:
+                seam_samples.append((path.s(p), v))
     if hi is not None:
         while path.s(hi) - path.s(lo) > bisect_s:
             mid = 0.5 * (lo + hi)
@@ -487,8 +498,8 @@ def run(path: Path_, items, bisect_s: float, seam=None) -> dict:
                 lo = mid
                 if seam:
                     v = seam(parts)
-                    if v is not None and (seam_min is None or v < seam_min):
-                        seam_min, seam_at = v, path.s(mid)
+                    if v is not None:
+                        seam_samples.append((path.s(mid), v))
             else:
                 hi, hi_ms = mid, ms
     p_out = math.degrees(lo) if path.unit == "deg" else lo
@@ -496,6 +507,7 @@ def run(path: Path_, items, bisect_s: float, seam=None) -> dict:
     out.update({"_s_raw": s_lo, "s_avail_mm": _r4(s_lo), "p_at_s_avail": _r4(p_out), "reached_run_limit": hi is None, "binds_at_rest": False, "steps": nsteps,
                 "binding": _binding(least(hi_ms)) if hi is not None else None,
                 "first_contact_s_mm": _r4(path.s(hi)) if hi is not None else None})
+    seam_min, seam_at = seam_least(seam_samples)
     out["seam"] = {"rest_mm": _mm_or_none(seam_rest), "path_min_mm": _mm_or_none(seam_min), "at_s_mm": _mm(seam_at)}
     return out
 

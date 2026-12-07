@@ -206,6 +206,66 @@ def test_the_latest_gait_record_reads_the_tracked_extract_and_not_the_untracked_
     assert "gait.20260101-0000-x | spec sha256:cccccccccccc | dataset manifest sha256:dddddddddddd" in text
 
 
+# ---- pipeline guards brief 1, T4: records made on another model or snapshot (memo 91 finding 6) ----------------------------------------------
+
+CUR_MODEL, CUR_SNAP = "b" * 64, "a" * 64      # what the repo fixture's params/snapshot.meta.json holds
+OLD_MODEL, OLD_SNAP = "c" * 64, "d" * 64
+
+
+def _run_record(repo, run_id, scenario, model):
+    d = repo / "sim" / "runs" / run_id.removeprefix("run.")
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "summary.json").write_text(json.dumps({"run_id": run_id, "scenario": {"name": scenario}, "model_sha256": model, "snapshot_sha256": CUR_SNAP}), encoding="utf-8")
+
+
+def _stale_line(text):
+    return next(l for l in text.splitlines() if l.startswith("Stale records"))
+
+
+def test_a_run_record_on_another_model_is_listed_with_both_hashes_and_state_still_writes(repo):
+    _run_record(repo, "run.20261206-1453-hold_pose", "hold_pose", OLD_MODEL)
+    _run_record(repo, "run.20261206-1453-stand_static", "stand_static", CUR_MODEL)
+    for no_run in (True, False):
+        text = state.generate(repo, run=False) if no_run else state.generate(repo, run=True, runner=lambda root: {"tests": {"passed": 1, "failed": 0, "skipped": 0}, "checks": []})
+        line = _stale_line(text)
+        assert line.startswith("Stale records: 1") and "run.20261206-1453-hold_pose" in line and "cccccccccccc" in line and "bbbbbbbbbbbb" in line, line
+        assert "stand_static" not in line
+
+
+def test_current_records_give_a_count_of_zero_and_only_the_latest_run_per_scenario_counts(repo):
+    _run_record(repo, "run.20261001-1000-rom_sweep", "rom_sweep", OLD_MODEL)       # superseded by the next: not a latest record
+    _run_record(repo, "run.20261206-1454-rom_sweep", "rom_sweep", CUR_MODEL)
+    assert _stale_line(state.generate(repo, run=False)) == "Stale records: 0"
+
+
+def test_a_gait_extract_and_a_pinned_benchmark_on_another_model_or_snapshot_are_listed(repo):
+    bench = repo / "sim" / "benchmarks"
+    bench.mkdir(parents=True)
+    (bench / "gait_extract.json").write_text(json.dumps({"gait_id": "gait.20260101-0000-x", "spec_sha256": "e" * 64, "dataset_manifest_sha256": "f" * 64,
+                                                         "model_sha256": OLD_MODEL, "snapshot_sha256": CUR_SNAP}))
+    (bench / "walk_reference.json").write_text(json.dumps({"gait_id": "gait.20260101-0000-x", "model_sha256": CUR_MODEL, "snapshot_sha256": OLD_SNAP}))
+    line = _stale_line(state.generate(repo, run=False))
+    assert line.startswith("Stale records: 2")
+    assert "gait.20261206-0000-x" not in line and "gait.20260101-0000-x" in line and "cccccccccccc" in line          # the gait record: model
+    assert "sim/benchmarks/walk_reference.json" in line and "dddddddddddd" in line and "aaaaaaaaaaaa" in line        # the pinned benchmark: snapshot
+
+
+def test_a_record_without_a_model_hash_or_a_repo_without_meta_is_not_an_error(repo):
+    d = repo / "sim" / "runs" / "20261206-1453-x"
+    d.mkdir(parents=True)
+    (d / "summary.json").write_text(json.dumps({"run_id": "run.20261206-1453-x", "scenario": {"name": "x"}}), encoding="utf-8")
+    assert _stale_line(state.generate(repo, run=False)).startswith("Stale records: 0")
+    (repo / "params" / "snapshot.meta.json").unlink()
+    assert _stale_line(state.generate(repo, run=False)) == "Stale records: not checked (params/snapshot.meta.json is absent)"
+
+
+def test_the_stale_line_is_one_line_so_the_file_stays_short(repo):
+    for i in range(6):
+        _run_record(repo, f"run.20261206-1453-s{i}", f"s{i}", OLD_MODEL)
+    text = state.generate(repo, run=False)
+    assert _stale_line(text).startswith("Stale records: 6") and len(lines(text)) < 120
+
+
 def test_briefs_are_listed_recursively_under_docs_briefs(repo):
     (repo / "docs" / "briefs" / "README.md").write_text("index\n")
     text = state.generate(repo, run=False)

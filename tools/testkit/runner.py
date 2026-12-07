@@ -24,7 +24,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import CACHE_DIR, _read, _write, tree_key, workers
+from . import CACHE_DIR, _read, _write, say as console_say, tree_key, workers
 from . import deps
 from .attest import ALL_ENV
 from .trace import ENV as TRACE_ENV, SHIM
@@ -119,9 +119,9 @@ class Result:
 
 
 class Runner:
-    def __init__(self, root, say=print, jobs=None):
+    def __init__(self, root, say=None, jobs=None):
         self.root = Path(root).resolve()
-        self.say = say
+        self.say = say or console_say  # an escaping print: a console that cannot encode the log does not lose the report (T2)
         self.jobs = jobs or workers()
         self.cache = self.root / CACHE_DIR
         self.trace = os.environ.get("FY_NO_TRACE", "") not in ("1", "true", "yes")
@@ -255,6 +255,14 @@ class Runner:
                                              "outcomes": dict(sorted(outcomes.items()))})
 
     def _report(self, res, records):
+        # Everything the report keeps on disk is written before the first console line, so a console that fails loses nothing but its own
+        # output (pipeline guards brief 1, T2; the records and last-all.json are written by run() before this).
+        if res.holes:
+            lines = []
+            for nodeid, rel in res.holes:
+                lines.append(f"TRACE HOLE {nodeid}: its file's record held on this tree and it passed there; reads of that record:")
+                lines += [f"    {k}" for k in res.prior.get(rel, [])]
+            (self.cache / HOLES_FILE).write_text("\n".join(lines) + "\n", encoding="utf-8")
         failed = [fr for _, fr in sorted(res.ran.items()) if fr.failed]
         for fr in failed:
             self.say("")
@@ -263,14 +271,8 @@ class Runner:
             lines = text.splitlines()
             for line in lines[-200:] if len(lines) > 200 else lines:
                 self.say(line)
-        if res.holes:
-            lines = []
-            for nodeid, rel in res.holes:
-                lines.append(f"TRACE HOLE {nodeid}: its file's record held on this tree and it passed there; reads of that record:")
-                lines += [f"    {k}" for k in res.prior.get(rel, [])]
-            (self.cache / HOLES_FILE).write_text("\n".join(lines) + "\n", encoding="utf-8")
-            for nodeid, rel in res.holes:
-                self.say(f"TRACE HOLE {nodeid} (the record's reads are in {CACHE_DIR}/{HOLES_FILE})")
+        for nodeid, rel in res.holes:
+            self.say(f"TRACE HOLE {nodeid} (the record's reads are in {CACHE_DIR}/{HOLES_FILE})")
         for fr in failed:
             for nodeid, o in sorted(fr.outcomes.items()):
                 if o in deps.FAILED:

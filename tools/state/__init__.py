@@ -204,6 +204,51 @@ def _latest_gait(root) -> str:
     return f"{r['gait_id']} | spec sha256:{r['spec_sha256'][:12]} | dataset manifest sha256:{r['dataset_manifest_sha256'][:12]}"
 
 
+def _read_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _differs(rid, record, key, what, current) -> list:
+    return [(rid, what, record[key], current)] if current and record.get(key) and record[key] != current else []
+
+
+def stale_records(root, meta: dict) -> list:
+    """Every latest run record, the tracked gait extract and every pinned benchmark made on another model or snapshot than the current one
+    (params/snapshot.meta.json), as [(id, what differs, recorded hash, current hash)] (pipeline guards brief 1, T4; memo 91 finding 6). It reports and never
+    fails: a record without the key is not stale, and a missing file is not read. Only tracked kinds of file are read (the extract, not the untracked
+    gait.json), so a clean clone and this machine say the same."""
+    root = Path(root)
+    model, snap = meta.get("model_sha256"), meta.get("snapshot_sha256")
+    out = []
+    latest = {}
+    for p in sorted((root / "sim" / "runs").glob("*/summary.json")):
+        s = _read_json(p)
+        if isinstance(s, dict) and "scenario" in s:
+            latest[s["scenario"]["name"]] = s
+    for _, s in sorted(latest.items()):                      # a latest run record and the extract: judged by the model
+        out += _differs(s["run_id"], s, "model_sha256", "model", model)
+    gait = _read_json(root / "sim" / "benchmarks" / "gait_extract.json")
+    if isinstance(gait, dict):
+        out += _differs(gait.get("gait_id", "sim/benchmarks/gait_extract.json"), gait, "model_sha256", "model", model)
+    pinned = _read_json(root / "sim" / "benchmarks" / "walk_reference.json")   # pinned to a snapshot (CONVENTIONS section 6)
+    if isinstance(pinned, dict):
+        out += _differs("sim/benchmarks/walk_reference.json", pinned, "snapshot_sha256", "snapshot", snap)
+    return out
+
+
+def stale_line(root, meta: dict) -> str:
+    if not meta.get("model_sha256"):
+        return "Stale records: not checked (params/snapshot.meta.json is absent)"
+    stale = stale_records(root, meta)
+    text = f"Stale records: {len(stale)}"
+    if stale:
+        text += " (made on another model or snapshot than the current one): " + "; ".join(f"{i} {k} sha256:{a[:12]}, current sha256:{b[:12]}" for i, k, a, b in stale)
+    return text
+
+
 def _names(root, sub, recursive=False) -> list:
     d = Path(root) / sub
     if not d.exists():
@@ -273,7 +318,7 @@ def generate(root=None, run=True, runner=None) -> str:
            f"Base commit: {head}", f"Branch: {branch}", f"Tree dirty: {'yes' if dirty else 'no'}",
            f"Diff hash (git diff HEAD, {STATE_FILE} excluded): {diff or 'none'}",
            *[l for t, p in paths.items() for l in (f"Brief ({t}): {p}", f"Brief sha256 ({t}, line endings normalised to LF): {bh[t]}")],
-           f"Snapshot sha256: {snap}", f"Model sha256: {model}", roadmap_line(root), thread_line(root), "", "## Tests", ""]
+           f"Snapshot sha256: {snap}", f"Model sha256: {model}", stale_line(root, meta), roadmap_line(root), thread_line(root), "", "## Tests", ""]
     if results:
         out.append(f"passed {t['passed'] + cached}, failed {t['failed']}, skipped {t['skipped']}")
         if "run_files" in t:  # tools/testkit's runner: what ran, what was reused and on what (test economy brief 1, T6)

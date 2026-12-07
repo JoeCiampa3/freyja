@@ -178,14 +178,75 @@ def _addresses(b):
     return found
 
 
+def current_stamp_rows(b, works=None):
+    """(work, stamp, address, recorded hash) of every address in the stamp the build treats as current: `store.stamps[work][-1]`, the
+    baseline `tools/thread/build.py` takes (pipeline guards brief 1, T8). A superseded stamp is history, and its hashes are expected to go
+    stale when an input changes, so it is not read. `works` limits the work items (a fixture's other items are stale on purpose)."""
+    rows = []
+    for work, lst in sorted(b.store.stamps.items()):
+        if works is not None and work not in works:
+            continue
+        name, doc = lst[-1]
+        rows += [(work, name, c["address"], c["hash"]) for c in doc["consumes"]]
+    return rows
+
+
+def stamp_mismatches(b, works=None):
+    """The current stamps' rows whose recorded hash differs from the address's hash now, each as a message naming the stamp, the address and both hashes."""
+    return [f"{work} stamp {name}: {a} recorded {h}, now {b.address_hash(a)}" for work, name, a, h in current_stamp_rows(b, works) if b.address_hash(a) != h]
+
+
 def test_gs5_every_recorded_hash_still_matches():
-    """Every address a stamp or a CAD sidecar recorded with its hash resolves to that hash; the work item stays current."""
+    """Every address the current stamp of each work item or a CAD sidecar recorded with its hash resolves to that hash; the work item stays current.
+    Only the newest stamp is read: an older one is history (T8)."""
     b = build.build_root(REPO)
-    pairs = [(c["address"], c["hash"]) for lst in b.store.stamps.values() for _, doc in lst for c in doc["consumes"]]
+    pairs = [(a, h) for _, _, a, h in current_stamp_rows(b)]
     for p in sorted((REPO / "cad" / "sidecars").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         pairs += [(c["address"], c["hash"]) for c in d.get("consumes", [])]
         pairs += [(q["address"], q["address_hash"]) for q in d.get("parameters", []) if "address" in q]
-    assert pairs and all(b.address_hash(a) == h for a, h in pairs)
+    assert pairs and not stamp_mismatches(b) and all(b.address_hash(a) == h for a, h in pairs)
     assert all(b.resolve(a)[0] for a in _addresses(b))
     assert b.work["work.upper-arm-cad"]["status"] == "current"
+
+
+# ---- T8 on a fixture thread ---------------------------------------------------------------
+
+
+@pytest.fixture()
+def fixture_root(tmp_path):
+    from thread import fixture
+    root = tmp_path / "fx"
+    fixture.generate(root, 0)  # work.thigh-cad: an older stamp whose snapshot#/thigh_right_mass hash is wrong, and a newer one that matches
+    return root
+
+
+THIGH = "work.thigh-cad"
+
+
+def test_t8_an_old_stamp_whose_hashes_no_longer_match_does_not_fail_when_the_newest_matches(fixture_root):
+    b = build.build_root(fixture_root)
+    names = [n for n, _ in b.store.stamps[THIGH]]
+    assert len(names) == 2 and names == sorted(names)
+    old = b.store.stamps[THIGH][0][1]["consumes"]
+    assert any(b.address_hash(c["address"]) != c["hash"] for c in old)  # the premise: the superseded stamp is stale
+    assert stamp_mismatches(b, works={THIGH}) == [] and b.work[THIGH]["status"] == "current"
+    # the check this replaces, over every stamp, would have failed on that old stamp
+    assert [c for _, doc in b.store.stamps[THIGH] for c in doc["consumes"] if b.address_hash(c["address"]) != c["hash"]]
+    assert b.work[THIGH]["stamp"] == names[-1]  # the one the build treats as the baseline is the one the test reads
+    assert {w for w, *_ in current_stamp_rows(b, works={THIGH})} == {THIGH} and {n for _, n, *_ in current_stamp_rows(b, works={THIGH})} == {names[-1]}
+
+
+def test_t8_changing_an_input_the_newest_stamp_consumes_fails_naming_the_address_and_both_hashes(fixture_root):
+    snap = fixture_root / "params" / "snapshot.csv"
+    text = snap.read_text(encoding="utf-8")
+    assert "thigh_right_mass,9.49," in text
+    snap.write_text(text.replace("thigh_right_mass,9.49,", "thigh_right_mass,9.50,"), encoding="utf-8", newline="\n")
+    b = build.build_root(fixture_root)
+    bad = stamp_mismatches(b, works={THIGH})
+    address = "snapshot#/thigh_right_mass"
+    assert len(bad) == 1 and address in bad[0]
+    newest = b.store.stamps[THIGH][-1]
+    recorded = next(c["hash"] for c in newest[1]["consumes"] if c["address"] == address)
+    assert recorded in bad[0] and b.address_hash(address) in bad[0] and recorded != b.address_hash(address) and newest[0] in bad[0]
+    assert b.work[THIGH]["status"] == "stale"

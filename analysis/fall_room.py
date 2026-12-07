@@ -22,7 +22,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from envelope import bodies, frames, masses, register, trial  # noqa: E402
+from envelope import bodies, frames, liveorigin, masses, register, trial  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "analysis"))
 from shoulder_room import REGISTRATION_FILES, conformed_sjc  # noqa: E402  (shoulder-room Amendment 1 R1's chain, shared; shoulder fall arc brief, T1)
@@ -224,12 +224,18 @@ def inputs_hash(root: Path) -> str:
     return INPUTS_DECL.hash(root, texts(root))
 
 
-def conformed_mesh(root: Path):
-    """The baseline mesh in the conformed frame: the legs' conform with the trunk map, exactly what `fy envelope build` writes as conformed.obj, from tracked inputs."""
+def conformed_mesh(root: Path, hip_origins=None):
+    """The baseline mesh in the conformed frame: the legs' conform with the trunk map, exactly what `fy envelope build` writes as conformed.obj, from tracked inputs.
+    `hip_origins` is the hip report's `origins_conformed_mm` ({"pelvis": ..., "thigh": ...}), which `build` reads beside this live registration: it is checked against
+    the live registration's pelvis and thigh origins before the mesh is used (pipeline guards brief 1, T1; `envelope.liveorigin`), so a report built on another
+    registration stops the generator."""
     inp = trial.load_inputs(root, root / BASELINE_MESH)
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, "chords")
-    return bodies.trunk_map(inp, reg, masses.load_dumas_table1(root)).apply(inp.V)
+    tm = bodies.trunk_map(inp, reg, masses.load_dumas_table1(root))
+    if hip_origins:
+        liveorigin.check("fall_room", {"pelvis": hip_origins["pelvis"], "thigh_R": hip_origins["thigh"]}, liveorigin.live_origins(inp, reg, tm))
+    return tm.apply(inp.V)
 
 
 def build(root: Path = ROOT) -> dict:
@@ -245,7 +251,7 @@ def build(root: Path = ROOT) -> dict:
     reserved = {"bodies": {b: {"with_modules": {"at_required_margin": {"inner_volume_l": get(f"{RESERVED_RESULT}#/bodies/{b}/with_modules/at_required_margin/inner_volume_l")}}}
                            for b in TIE_BODIES}}
     hjc_x = frames.hjc_x_in_pelvis_mm(root / "params/snapshot.csv")
-    V = conformed_mesh(root)
+    V = conformed_mesh(root, hip_reg["origins_conformed_mm"])
 
     pelvis_o = np.array(hip_reg["origins_conformed_mm"]["pelvis"])
     thigh_o = np.array(hip_reg["origins_conformed_mm"]["thigh"])
