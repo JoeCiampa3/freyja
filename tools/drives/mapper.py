@@ -8,6 +8,8 @@ D6(b)). The element's input is its upstream node's output, named in `chain`. A s
 samples, and each port's torque and speed range; the map holds no statistic that depends on a candidate (adr-0009 D3).
 
 `checks.power_balance` is G1 on every mapped sample: |P_out - P_in / eta| (driving) or |P_out - eta P_in| (driven) over max(|expected|, G1_ABS).
+An element whose losses are not a single eta (a preloaded `bowden`) gives its expected output power itself, `expected_power`, by a route other than
+its map's (the strand-by-strand tension chain against the map's closed form).
 
 The output is deterministic: sorted keys, LF, no timestamps, numbers rounded as ROUND states.
 """
@@ -50,8 +52,10 @@ def _rnd(x, d=ROUND["summary"]):
 def residual(el, s_in, s_out, variant) -> float:
     p_in = np.einsum("is,is->s", s_in.tau, s_in.omega)
     p_out = np.einsum("is,is->s", s_out.tau, s_out.omega)
-    eta = el.efficiency(s_in.theta, variant)
-    expected = np.where(p_in >= 0.0, p_in / eta, p_in * eta)
+    expected = el.expected_power(s_in, variant) if hasattr(el, "expected_power") else None
+    if expected is None:
+        eta = el.efficiency(s_in.theta, variant)
+        expected = np.where(p_in >= 0.0, p_in / eta, p_in * eta)
     return float(np.max(np.abs(p_out - expected) / np.maximum(np.abs(expected), G1_ABS)))
 
 

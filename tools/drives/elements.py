@@ -43,6 +43,7 @@ class Element:
     friction: tuple = ()                 # names of parameters that are friction coefficients with a {nominal, bound} range
     vacuous_mutations: tuple = ()        # G9 mutations that cannot change this type's map (stated, not hidden)
     required: tuple = ()                 # parameter names the type needs
+    optional: tuple = ()                 # parameter names the type reads when given
     units: dict = {}                     # parameter name -> the unit the type reads it in
 
     def __init__(self, spec: dict, params: dict, side: str = "right"):

@@ -87,7 +87,7 @@ class Drive:
                 out.append(f"{spec['id']}: missing parameter {k}")
         for k, p in spec.get("params", {}).items():
             where = f"{spec['id']}/{k}"
-            if k not in cls.required:
+            if k not in cls.required + cls.optional:
                 out.append(f"{where}: not a parameter of {t}")
                 continue
             forms = [(f"{where}/{b}", p.get(b)) for b in ("nominal", "bound")] if k in cls.friction else [(where, p)]

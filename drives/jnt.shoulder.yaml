@@ -1,5 +1,5 @@
 # The shoulder's drive (adr-0035 D7(a); adr-0025 D2 to D4 and its Amendments; memo 86's placement). Authored by Claude Code under the actuator map
-# brief (T4) as a PROPOSAL for Joe's approval at the checkpoint (memo 94): every value is an address or carries its source. Right side; the left is
+# brief (T4) and approved by Joe on 2026-12-07 (memo 94 decision 1): every value is an address or carries its source. Right side; the left is
 # its mirror (adr-0035 D7(b)). The candidate actuators are not named (D7(a)): memo 86 placed the AKE90-8 on roll and the AK10-9 on pitch; the
 # chains below hold for any unit at those ports.
 schema: drive/1
@@ -14,7 +14,7 @@ note: >-
 cases:
   - id: loaded
     recurrence: recurring
-    recurrence_source: ["[design, this brief's proposal] the basis rows of adr-0025 D4(e) (Amendments 2026-12-02) are everyday arm motion; adr-0009 D5(c) leaves the class to the load-basis record, which the shoulder does not have yet"]
+    recurrence_source: ["[design, approved by Joe 2026-12-07, memo 94 decision 4] the basis rows of adr-0025 D4(e) (Amendments 2026-12-02) are everyday arm motion; adr-0009 D5(c) leaves the class to the load-basis record, which the shoulder does not have yet"]
     entry: coupling
     admitted_by: tests/test_drives_gimbal.py::test_g3_mapped_inverse_dynamics_equal_the_demand_scripts_moments_and_rates
     trials:
@@ -26,7 +26,7 @@ cases:
     selection_note: the loaded basis row, 180 deg/s with the design payload (1 kg)
   - id: unloaded
     recurrence: recurring
-    recurrence_source: ["[design, this brief's proposal] as the loaded case"]
+    recurrence_source: ["[design, approved by Joe 2026-12-07, memo 94 decision 4] as the loaded case"]
     entry: coupling
     admitted_by: tests/test_drives_gimbal.py::test_g3_mapped_inverse_dynamics_equal_the_demand_scripts_moments_and_rates
     trials:
@@ -67,7 +67,7 @@ actuators:
                  note: "the fixed part (151.622 deg: the corridor to axis 1 plus 90 deg into the capstan plane) plus the bend at P of memo 86's placement"}
         omits:
           - effect: "the conduit friction of the return strand and of the preload, if pitch's cable is a preloaded closed loop as roll's is"
-            bound: "a closed loop of preload P adds at most 2 P r_drum sinh(mu sum theta) at the drum (adr-0035 D6(a)); pitch has no preload in this drive"
+            bound: "a closed loop of preload P adds at most 2 P r_drum sinh(mu sum theta) at the drum (adr-0035 D6(a)); pitch has no preload in this drive. Whether pitch is a closed loop is open (memo 94 decision 3, Joe 2026-12-07: depends on the architecture); if it is, a cable_pair and a preload on this bowden map it exactly"
     port: pitch_bowden
   - id: roll
     input: q2
@@ -77,7 +77,7 @@ actuators:
         type: cable_pair
         params:
           radius: {address: "data/shoulder/packaging.json#/capstan/r_max_mm", unit: mm}
-          preload: {value: 270, unit: N, source: ["[design, this brief's proposal for Joe] adr-0035 D5(a)'s least preload over every sample of the two recurring cases, max |tau_2| / (2 r_cap), which data/drives/jnt.shoulder.json reports at checks/preload/roll_pair/required_N, rounded up to the next 10 N"]}
+          preload: {value: 270, unit: N, source: ["[design, approved by Joe 2026-12-07, memo 94 decision 1] adr-0035 D5(a)'s least preload over every sample of the two recurring cases, max |tau_2| / (2 r_cap), which data/drives/jnt.shoulder.json reports at checks/preload/roll_pair/required_N, rounded up to the next 10 N"]}
         omits:
           - effect: "the roll cable's path change with q1 as it runs through the pitch bore (adr-0035 D6(a))"
             bound: "not computed: the bore's geometry is not authored. adr-0025 D4(b) calls it second order and symmetric; the two strands change length equally to first order, so the pair's differential is zero to first order"
@@ -93,9 +93,8 @@ actuators:
             bound: {address: "data/shoulder/inputs/packaging.yaml#/bowden/mu/value/1", unit: "1", note: "source_needed in its home"}
           bend: {address: "data/shoulder/packaging.json#/chest/roll/candidates/0/rescreen/on/best/r_cap=29.33|mu=0.10/bend_deg", unit: deg,
                  note: "the fixed part (61.622 deg, the corridor to axis 1) plus the bend at P of memo 86's placement"}
-        omits:
-          - effect: "the conduit friction of the slack strand and of the preload: the element carries one strand's tension tau / r_cap"
-            bound: "with both strands taut the drum torque is r_drum (F cosh(mu sum theta) + 2 P sinh(mu sum theta)), F = tau / r_cap, against this element's r_drum F e^(mu sum theta): larger by r_drum sinh(mu sum theta) (2 P - F), at most 2 P r_drum sinh(mu sum theta) (memo 94 gives the numbers)"
+          preload: {address: "drives/jnt.shoulder.yaml#/actuators/1/chain/0/params/preload/value", unit: N,
+                    note: "the roll pair's preload: both strands of the closed loop run through the conduit (memo 94 decision 2, Joe 2026-12-07: map exactly)"}
     port: roll_bowden
   - id: yaw
     input: q3
