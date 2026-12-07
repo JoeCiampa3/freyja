@@ -208,10 +208,71 @@ def rebuild_or_attest(output, build, root=None) -> str:
             return "attested"
     got = build()
     committed = output.read_bytes() if isinstance(got, bytes) else output.read_text(encoding="utf-8")
-    assert got == committed, f"{rel} differs from a fresh build: rerun its generator"
+    if got == committed:
+        how = "equal to the committed file"
+    else:
+        diffs = _json_noise_check(rel, got, committed)
+        assert diffs is not None and not diffs[0], (f"{rel} differs from a fresh build: rerun its generator"
+                                                    + (f"; first differences: {', '.join(diffs[0][:5])}" if diffs else ""))
+        how = f"equal to the committed file within float noise ({diffs[1]} numbers differ in their last bits)"
     _attest_from_this_process(root, rel)
-    print(f"testkit: {rel} built and equal to the committed file")
+    print(f"testkit: {rel} built and {how}")
     return "built"
+
+
+# ---- float noise across platforms ------------------------------------------------------------------------------------------------------
+# A JSON output built on Windows and rebuilt on Linux (or the reverse) can differ in the last bits of a float: libm, the BLAS and SIMD paths
+# round differently (memo of the cloud-portability work: axis_search.json's max_error, 1.31e-15 on Windows, 1.13e-15 on Linux). The
+# rebuild tests therefore compare a JSON output's numbers within these bounds when its bytes differ, and everything else exactly. Two builds
+# on one machine are still compared byte for byte (the --all-only determinism tests), so the generators' own determinism is unchanged.
+NOISE_REL = 1e-9    # relative, the bound Joe's snapshot propagation brief already names as noise; the outputs write 12 significant digits,
+                    # so a last-digit flip is at most 1e-11 relative, and 1e-9 leaves room for an accumulated sum without hiding a real change
+NOISE_ABS = 1e-12   # absolute floor for values that are numerically zero (residuals near machine epsilon, 1e-15 to 1e-13): every
+                    # quantity the outputs write is in mm, deg, N m, kg, s or a ratio, where 1e-12 is many orders below any physical meaning
+
+
+def _close(a: float, b: float) -> bool:
+    return abs(a - b) <= max(NOISE_ABS, NOISE_REL * max(abs(a), abs(b)))
+
+
+def json_differences(a, b, at: str = "") -> list:
+    """JSON pointers where `a` and `b` differ beyond float noise: numbers within NOISE_REL or NOISE_ABS are equal, an int and a float of
+    equal value are equal, and strings, booleans, nulls, keys and list lengths must match exactly."""
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if num(a) and num(b):
+        return [] if a == b or _close(float(a), float(b)) else [f"{at or '/'}: {a!r} != {b!r}"]
+    if type(a) is not type(b):
+        return [f"{at or '/'}: {a!r} != {b!r}"]
+    if isinstance(a, dict):
+        if set(a) != set(b):
+            return [f"{at or '/'}: keys {sorted(set(a) ^ set(b))[:5]}"]
+        return [d for k in sorted(a) for d in json_differences(a[k], b[k], f"{at}/{str(k).replace('~', '~0').replace('/', '~1')}")]
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return [f"{at or '/'}: length {len(a)} != {len(b)}"]
+        return [d for i, (x, y) in enumerate(zip(a, b)) for d in json_differences(x, y, f"{at}/{i}")]
+    return [] if a == b else [f"{at or '/'}: {a!r} != {b!r}"]
+
+
+def _count_unequal_numbers(a, b) -> int:
+    if isinstance(a, dict):
+        return sum(_count_unequal_numbers(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return sum(_count_unequal_numbers(x, y) for x, y in zip(a, b))
+    return int(a != b)
+
+
+def _json_noise_check(rel: str, got, committed):
+    """None when the output is not JSON (or either side does not parse); else (differences beyond noise, numbers that differ at all)."""
+    if not rel.endswith(".json"):
+        return None
+    try:
+        a = json.loads(committed)
+        b = json.loads(got)
+    except (ValueError, UnicodeDecodeError):
+        return None
+    diffs = json_differences(a, b)
+    return diffs, (0 if diffs else _count_unequal_numbers(a, b))
 
 
 def all_only():

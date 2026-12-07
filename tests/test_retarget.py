@@ -126,6 +126,7 @@ def test_wrap_gap_is_reported_per_joint(model, stand):
     assert abs(gaps["knee_left"]) < 1e-12
 
 
+@data_needed
 def test_held_joints_stay_at_the_standing_pose(model, stand, cycle):
     q, _, _ = cycle.eval(0.21 * cycle.T)
     for name in MAPPING["held"]:

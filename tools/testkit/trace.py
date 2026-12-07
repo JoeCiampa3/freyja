@@ -102,6 +102,11 @@ class Recorder:
             except (OSError, ValueError):
                 pass
 
+    def forked(self):
+        """In a forked child: write to a file named by this process (the parent's handles stay the parent's), dedupe afresh, and drop a
+        lock another thread of the parent may have held at the fork."""
+        self.out, self.seen, self.lock, self.busy = None, set(), threading.RLock(), False
+
     def close(self):
         for f in self.out or ():
             try:
@@ -511,6 +516,8 @@ def start(dirs):
     inject(os.environ)
     import atexit
     atexit.register(rec.close)
+    if hasattr(os, "register_at_fork"):  # POSIX: a forked child (multiprocessing's default on Linux) starts no shim, so it keeps this
+        os.register_at_fork(after_in_child=rec.forked)  # recorder; it gets a file of its own, as a spawned child does on Windows
     return rec
 
 

@@ -29,6 +29,10 @@ This list was one cell of the layout table in `CONVENTIONS.md` section 2 until 2
 ## Not tracked
 
 - `cache/` (gitignored): voxel fields and `inspect/`, the bundle `tools/landmark-picker` Inspect mode loads.
+  A clone that did not build the envelope (the Linux cloud, or Joe's PC after a cloud build) runs `python tools/fy envelope cache pull`
+  to get the exact `.npz` files the committed ledgers were built from; the machine that built them runs `python tools/fy envelope cache push`
+  (needs the GitHub CLI, signed in). `fy envelope cache key` names the release the committed ledgers need and says whether the local cache
+  matches them. A rebuild on another platform gives other bytes and other inputs hashes, which the generators refuse.
 
 ## Elsewhere
 

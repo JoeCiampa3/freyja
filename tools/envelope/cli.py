@@ -28,6 +28,9 @@
                     margin at which they fit), the free volume left, the largest free sphere, the mass impact; writes <out>/reserved/<body>.yaml (a components/1 registry per body that holds them)
                     and <out>/reservations_result.json. Needs `build`
 
+    cache  key | push | pull [--cache-dir DIR] [--repo OWNER/NAME]
+                    move the cache between machines through a GitHub release keyed by the committed ledgers' inputs hashes
+                    (tools/envelope/cachepub.py): the machine that built the envelope pushes, the other pulls; push needs `gh`
     corridor [--required MM] [--cache-dir DIR] [--out DIR]
                     brief 8, item 6: the corridor sweep (the largest vertical column at each x offset d from the hip line, LSJ to CJC, at skin margin t), the sim's stack axis in the same x for the zero pose,
                     the design stance and the stance with the ankle lean, the corridor cylinder (the file's diameter, or 0.8 x the sweep's minimum when null) at the best d as a reserved component of
@@ -507,6 +510,19 @@ def cmd_free(args, root):
     return 0
 
 
+def cmd_cache(args, root):
+    from . import cachepub
+    cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
+    try:
+        if args.action == "key":
+            return cachepub.key(root, cache)
+        gh = cachepub.Gh(args.repo or cachepub.DEFAULT_REPO)
+        return (cachepub.push if args.action == "push" else cachepub.pull)(root, cache, gh)
+    except cachepub.CacheError as e:
+        print(f"fy envelope cache: {e}", file=sys.stderr)
+        return 1
+
+
 def main(argv=None, default_root=None) -> int:
     root = Path(default_root) if default_root else REPO
     ap = argparse.ArgumentParser(prog="fy envelope", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -544,10 +560,13 @@ def main(argv=None, default_root=None) -> int:
     fr.add_argument("--required", type=float, default=0.0, help="margin kept from the skin in mm (default 0)")
     fr.add_argument("--union", help="an adjacent built body whose space joins the segment's (brief 5's union query)")
     fr.add_argument("--cache-dir"), fr.add_argument("--components-dir"), fr.add_argument("--out"), fr.add_argument("--mesh")
+    ca = sub.add_parser("cache", help="move the envelope cache between machines through a GitHub release (tools/envelope/cachepub.py)")
+    ca.add_argument("action", choices=("key", "push", "pull"))
+    ca.add_argument("--cache-dir"), ca.add_argument("--repo", help="owner/name of the GitHub repo that holds the releases (default JoeCiampa3/freyja)")
     args = ap.parse_args(argv)
     from . import sheet
     try:
-        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "offsets": cmd_offsets, "reserve": cmd_reserve, "corridor": cmd_corridor, "hip": cmd_hip}[args.cmd](args, root)
+        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "offsets": cmd_offsets, "reserve": cmd_reserve, "corridor": cmd_corridor, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)
     except sheet.StopAndAsk as e:
         print(f"fy envelope: STOP, ask Joe: {e}", file=sys.stderr)
         return 3
