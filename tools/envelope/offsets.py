@@ -42,10 +42,13 @@ def _leanpose():
     return leanpose
 
 
-def stance_qpos(model, tilt_deg: float, lean: bool = False) -> np.ndarray:
+TRUNK_TILT_KEYS = {"stand_abdomen_tilt_deg": "abdomen", "stand_thorax_tilt_deg": "thorax", "stand_head_neck_tilt_deg": "head_neck"}  # the snapshot keys of record 0040 D4
+
+
+def stance_qpos(model, tilt_deg: float, lean: bool = False, trunk_deg: dict | None = None) -> np.ndarray:
     """The design stance: the pelvis tilted, the hips flexed and the lumbosacral joint extended by `tilt_deg`, soles flat; without the lean (the default) or with the rigid lean about the ankle
     that puts the whole-body centre of mass over it, as `stand_static` does."""
-    return np.array(_leanpose().design_stance(model, float(tilt_deg), FEET, com_x_rel_ankle_m=0.0, upright=not lean).qpos, float)
+    return np.array(_leanpose().design_stance(model, float(tilt_deg), FEET, com_x_rel_ankle_m=0.0, upright=not lean, trunk_deg=trunk_deg).qpos, float)
 
 
 def sim_stack(model, qpos) -> dict:
@@ -126,15 +129,16 @@ def report(root, cache, tilt_deg=None, model_path=None) -> dict:
     root = Path(root)
     snap = sheet.read_snapshot(root / "params/snapshot.csv")
     tilt = float(snap["stand_pelvis_tilt_deg"] if tilt_deg is None else tilt_deg)
+    trunk = {s: float(snap[k]) for k, s in TRUNK_TILT_KEYS.items() if k in snap}        # record 0040 D4: absent keys stand the trunk plumb
     model = load_model(model_path)
     bodies = _bodies(cache)
     pel = bodies["pelvis"]["seg"].meta
     hjc_z = bodies["pelvis"]["z_bottom"]                                  # the pelvis stands on the hip-centre plane
     zero = _pose(model, bodies, zero_qpos(model), hjc_z)
-    stance = _pose(model, bodies, stance_qpos(model, tilt), hjc_z)
+    stance = _pose(model, bodies, stance_qpos(model, tilt, trunk_deg=trunk), hjc_z)
     stance["tilt_deg"] = tilt
     stance["rise_mm"] = stance["planes"]["ljc"]["sim"]["z"] - zero["planes"]["ljc"]["sim"]["z"]
-    lean = _pose(model, bodies, stance_qpos(model, tilt, lean=True), hjc_z)                  # a sensitivity: the stance as stand_static holds it, the whole body leaned about the ankle
+    lean = _pose(model, bodies, stance_qpos(model, tilt, lean=True, trunk_deg=trunk), hjc_z)                  # a sensitivity: the stance as stand_static holds it, the whole body leaned about the ankle
     lean["tilt_deg"] = tilt
     lean["rise_mm"] = lean["planes"]["ljc"]["sim"]["z"] - zero["planes"]["ljc"]["sim"]["z"]
     rep = {"schema": "trunk-offsets/1", "mesh_hip_line_x_mm": pel["mesh_hip_line_x_mm"], "model_hjc_x_mm": pel["model_hjc_x_mm"], "poses": {"zero": zero, "stance": stance, "stance_lean": lean},

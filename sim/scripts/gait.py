@@ -263,6 +263,19 @@ def snapshot_stand_tilt_deg(path=None) -> float:
     return 0.0
 
 
+TRUNK_TILT_KEYS = {"stand_abdomen_tilt_deg": "abdomen", "stand_thorax_tilt_deg": "thorax", "stand_head_neck_tilt_deg": "head_neck"}
+
+
+def snapshot_stand_trunk_deg(path=None) -> dict:
+    """The design stance's trunk tilts (record 0040 D4) from the snapshot, {segment: degrees forward of vertical}; empty when the snapshot has none (the plumb stack)."""
+    path = Path(path or simrun.SNAPSHOT_FILE)
+    if not path.exists():
+        return {}
+    import csv
+    with path.open(encoding="utf-8", newline="") as f:
+        return {TRUNK_TILT_KEYS[r["placeholder"]]: float(r["value"]) for r in csv.DictReader(f) if r["placeholder"] in TRUNK_TILT_KEYS}
+
+
 STAND_POSES = ("design", "sculpt")
 TRUNK_JOINTS_FILE = REPO / "data" / "envelope" / "trunk_joints.json"
 
@@ -283,19 +296,22 @@ def sculpt_pose(path=None) -> dict:
 class Context:
     """Model, mapping and standing pose, built once per process."""
 
-    def __init__(self, model_path, mapping_path=MAPPING_FILE, stand_tilt_deg=None, stand_pose="design"):
+    def __init__(self, model_path, mapping_path=MAPPING_FILE, stand_tilt_deg=None, stand_pose="design", stand_trunk_deg=None):
         self.model = mujoco.MjModel.from_xml_path(str(model_path))
         self.mapping = yaml.safe_load(Path(mapping_path).read_text(encoding="utf-8"))
         # The standing pose: the design stance of decisions/0004 (pelvis tilted, hips flexed and lumbosacral joint extended by the sheet's stand_pelvis_tilt_deg, then the
         # lean that puts the CoM over the ankle). A snapshot without the key (before Stage 2g) gives the old pose, a rigid lean about the ankle with every other joint at zero.
         # stand_pose "sculpt" (record 0040, proposed): the trunk segment angles placed in the sculpt (data/envelope/trunk_joints.json), with the same lean rule.
         tilt = stand_tilt_deg if stand_tilt_deg is not None else snapshot_stand_tilt_deg()
+        trunk = stand_trunk_deg if stand_trunk_deg is not None else snapshot_stand_trunk_deg()
         self.stand_tilt_deg = float(tilt)
+        self.stand_trunk_deg = dict(trunk)
         self.stand_pose = check_stand_pose({"stand_pose": stand_pose})
         if self.stand_pose == "sculpt":
             self.stand = leanpose.solve_lean(self.model, 0.0, STANDING_FEET, leanpose.pose_offsets(self.model, sculpt_pose())).qpos
         else:
-            self.stand = (leanpose.design_stance(self.model, tilt, STANDING_FEET) if tilt else leanpose.solve_lean(self.model, 0.0, STANDING_FEET)).qpos
+            self.stand = (leanpose.design_stance(self.model, tilt, STANDING_FEET, trunk_deg=trunk) if tilt or any(trunk.values())
+                          else leanpose.solve_lean(self.model, 0.0, STANDING_FEET)).qpos
         self.mass = float(self.model.body_mass.sum())
         self.weight = self.mass * abs(float(self.model.opt.gravity[2]))
         m = self.model
