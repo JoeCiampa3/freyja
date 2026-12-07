@@ -807,6 +807,88 @@ def test_untraced_runs_write_no_record(suite, monkeypatch):
     assert any("FY_NO_TRACE" in line for line in said)
 
 
+# ---- the report survives a console that cannot encode the log (pipeline guards brief 1, T2; memo 91 finding 3) ----------------------------
+
+import io  # noqa: E402
+
+CP1252 = "cp1252"  # the encoding a redirected stdout has on Windows when PYTHONIOENCODING and -X utf8 are not set
+
+
+def _cp1252_console():
+    """A stdout that raises UnicodeEncodeError on U+FFFD, as Windows' redirected one does. Returns (stream, bytes of what it was given)."""
+    raw = io.BytesIO()
+    return io.TextIOWrapper(raw, encoding=CP1252, errors="strict", write_through=True, newline="\n"), raw
+
+
+PLUS_MINUS, REPLACEMENT = chr(0xB1), chr(0xFFFD)  # the two characters memo 91 finding 3 met; the file itself stays ASCII
+
+
+def _failing_suite(root):
+    """A new file, tests/test_d.py, whose one test fails with a message holding both characters, so the child's log holds them."""
+    text = f"def test_env_a():\n    assert {PLUS_MINUS + REPLACEMENT!r} == 'x'\n"
+    (root / "tests" / "test_d.py").write_text(text, encoding="utf-8")
+
+
+def test_the_summary_and_a_trace_hole_line_survive_a_console_that_cannot_encode_the_log(suite, monkeypatch):
+    go(suite)
+    _failing_suite(suite)
+    monkeypatch.setenv("PYTHONIOENCODING", "utf-8")  # the child writes the log in UTF-8, whatever the platform's default
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", "a")
+    stream, raw = _cp1252_console()
+    monkeypatch.setattr(sys, "stdout", stream)
+    res = runner.Runner(suite, jobs=2).run("all")  # the default `say`: what `fy test` uses
+    stream.flush()
+    shown = raw.getvalue().decode(CP1252)
+    assert not res.ok
+    assert "\\ufffd" in shown  # written escaped, not lost and not an exception
+    assert "TRACE HOLE tests/test_a.py::test_env_a (the record's reads are in .fy-cache/trace-holes.txt)" in shown
+    assert re.search(r"==== .*failed.* in 4 files", shown), shown  # the summary line
+    assert "FAILED tests/test_a.py::test_env_a" in shown and "FAILED tests/test_d.py::" in shown
+
+
+def test_the_records_and_the_trace_hole_file_are_written_before_the_report_prints(suite, monkeypatch):
+    go(suite)
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", "a")  # test_a's record holds, then fails: a hole
+    go(suite)
+    events = []
+    real_write = Path.write_text
+
+    def spy_write(self, *a, **k):
+        if self.name == runner.HOLES_FILE:
+            events.append("holes file written")
+        return real_write(self, *a, **k)
+
+    monkeypatch.setattr(Path, "write_text", spy_write)
+    res = runner.Runner(suite, say=events.append, jobs=2).run("all")
+    assert res.holes
+    at = events.index("holes file written")
+    report = [i for i, e in enumerate(events) if e.startswith(("====", "TRACE HOLE", "FAILED "))]
+    assert report and min(report) > at, events  # the report's first line comes after the file; only per-file progress lines come before it
+    assert (suite / ".fy-cache" / "last-all.json").is_file() and (suite / ".fy-cache" / "deps.json").is_file()
+
+
+@pytest.mark.parametrize("passes", [True, False])
+def test_fy_tests_exit_code_follows_the_result_on_a_console_that_cannot_encode(suite, monkeypatch, passes):
+    from fy import cli
+    if not passes:
+        _failing_suite(suite)
+    monkeypatch.setenv("PYTHONIOENCODING", "utf-8")
+    stream, raw = _cp1252_console()
+    monkeypatch.setattr(sys, "stdout", stream)
+    assert cli.run_suite(suite, "changed", None, []) == (0 if passes else 1)
+    stream.flush()
+    assert "====" in raw.getvalue().decode(CP1252)
+
+
+def test_a_stream_that_cannot_encode_is_reconfigured_once_and_a_stream_that_can_is_left_alone():
+    bad, raw = _cp1252_console()
+    testkit.backslashreplace(bad)
+    bad.write("a" + REPLACEMENT + "b\n")
+    bad.flush()
+    assert raw.getvalue().decode(CP1252) == "a\\ufffdb\n"
+    testkit.backslashreplace(object())  # a captured or replaced stream without reconfigure() is not an error
+
+
 @pytest.mark.parametrize("env, cpus, expected", [("4", 6, 4), ("6", 6, 6), ("12", 32, 12), (None, 32, 12), ("0", 6, 4), ("x", 6, 4)])
 def test_workers_honour_pytest_xdist_auto_num_workers(monkeypatch, env, cpus, expected):
     """Amendment 1, AA3 and G-B4 set PYTEST_XDIST_AUTO_NUM_WORKERS to choose the count; a value that is not a positive integer is ignored."""

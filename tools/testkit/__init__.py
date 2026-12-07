@@ -69,7 +69,31 @@ def xdist_available() -> bool:
     return importlib.util.find_spec("xdist") is not None
 
 
-def build_generated(root, say=print) -> int:
+def backslashreplace(stream) -> None:
+    """Make a text stream write what its encoding cannot hold as a backslash escape instead of raising UnicodeEncodeError (pipeline guards
+    brief 1, T2). A redirected stdout on Windows is cp1252, and a test's failure text can hold U+FFFD or any other character outside it
+    (memo 91 finding 3). A stream without reconfigure() (a capture object) is left as it is."""
+    reconfigure = getattr(stream, "reconfigure", None)
+    if reconfigure is not None:
+        try:
+            reconfigure(errors="backslashreplace")
+        except (ValueError, OSError):
+            pass
+
+
+def say(text="", file=None) -> None:
+    """print() for the runner's console lines: a character the stream cannot encode is written escaped, never raised. The stream is looked up
+    at the call, so a redirected or replaced sys.stdout is honoured."""
+    out = file or sys.stdout
+    try:
+        print(text, file=out, flush=True)
+    except UnicodeEncodeError:
+        encoding = getattr(out, "encoding", None) or "ascii"
+        out.write(str(text).encode(encoding, "backslashreplace").decode(encoding) + "\n")
+        out.flush()
+
+
+def build_generated(root, say=say) -> int:
     """`fy roadmap build`, then `fy thread build`, in this process: what the pre-commit hook rebuilds, done before a suite run so that the run
     sees the generated files the commit will carry (test economy brief 1, T2). Without it the hook rewrote roadmap/STATUS.md after the suite
     had passed, the tree key moved and `fy state` ran the suite again (memo 76 finding 12). A root without roadmap/nodes/ or thread/ skips

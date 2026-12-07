@@ -120,6 +120,9 @@ def run_suite(root: Path, mode: str, files, args: list) -> int:
 def run_tests(root: Path, args: list) -> int:
     import pytest
     _use(root, "tools")
+    import testkit
+    testkit.backslashreplace(sys.stdout)  # a redirected cp1252 stdout must not crash on a character in a failure's text (pipeline guards brief 1, T2)
+    testkit.backslashreplace(sys.stderr)
     serial = "--serial" in args
     build = "--no-build" not in args
     if "--rerun-cached" in args:  # the retired `inputs` marker's option (test economy brief 1, T8), kept as an alias

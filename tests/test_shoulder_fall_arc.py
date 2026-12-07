@@ -194,6 +194,56 @@ def test_g4_a_fixed_item_can_only_lower_the_stroke(tmp_path):
     assert fa.run(path, items, BISECT)["s_avail_mm"] <= fa.run(path, [], BISECT)["s_avail_mm"]
 
 
+# ---- pipeline guards brief 1, T5: the seam's at_s_mm on a plateau (memo 91 finding 7) -------------------------------------------------------
+
+class _At:
+    """A moving set that knows its parameter, so a seam function can be written as a function of the stroke."""
+    name = "capsule"
+
+    def __init__(self, d):
+        self.d = d
+
+
+def _seam_run(seam_of_d, p_end=100.0):
+    path = fa.Path_("T", lambda d: [_At(d)], lambda d: d, p_end, 0.5, "mm", "limit")
+    return fa.run(path, [], BISECT, seam=lambda parts: seam_of_d(parts[0].d))["seam"]
+
+
+def test_t5_a_plateau_flat_to_rounding_noise_gives_the_same_at_s_whatever_the_noise():
+    """Memo 91 finding 7: 190 to 255 samples within 5.3e-15 mm of the minimum, so the argmin followed the envelope's 1e-13 mm rounding. Two builds that
+    differ only by that noise must name the same stroke: the smallest s within 1e-9 mm of the minimum."""
+    def noise(lowest_at):
+        return lambda d: 26.25 + 1e-13 * abs(d - lowest_at) / 100.0         # a plateau flat to 1e-13 mm (the envelope rounding), the rounding putting its lowest sample at `lowest_at`
+    a, b = _seam_run(noise(60.0)), _seam_run(noise(30.0))
+    assert a["at_s_mm"] == b["at_s_mm"] == 0.0                                  # the whole path is the plateau: the smallest s is the rest sample
+    assert a["path_min_mm"] == pytest.approx(26.25, abs=1e-12)
+    # the old rule (strict <, first occurrence) named different strokes for the same two builds
+    def old(seam_of_d):
+        best, at = seam_of_d(0.0), 0.0
+        for d in np.arange(0.0, 100.0, 0.5)[1:]:
+            v = seam_of_d(d)
+            if v < best:
+                best, at = v, d
+        return at
+    assert old(noise(60.0)) > old(noise(30.0)) > 0.0
+
+
+def test_t5_a_real_minimum_beyond_the_tolerance_still_wins_and_a_tie_inside_it_takes_the_smallest_s():
+    dip = lambda d: 50.0 - (3.0 if d >= 40.0 else 0.0)                        # 3 mm lower from s = 40 on: not a tie
+    r = _seam_run(dip)
+    assert r["path_min_mm"] == pytest.approx(47.0) and r["at_s_mm"] == 40.0
+    tie = lambda d: 50.0 - (5e-10 if d >= 40.0 else 0.0)                      # 5e-10 mm lower: inside 1e-9, so the first s stays
+    assert _seam_run(tie)["at_s_mm"] == 0.0
+    outside = lambda d: 50.0 - (2e-9 if d >= 40.0 else 0.0)                   # 2e-9 mm lower: outside, so it moves
+    assert _seam_run(outside)["at_s_mm"] == 40.0
+    assert fa.SEAM_TIE_MM == 1e-9
+
+
+def test_t5_the_least_value_does_not_move_with_the_rule():
+    r = _seam_run(lambda d: 30.0 + (d - 60.0) ** 2 * 1e-3)
+    assert r["path_min_mm"] == pytest.approx(30.0, abs=1e-6) and r["at_s_mm"] == pytest.approx(60.0, abs=0.2)
+
+
 def test_the_member_path_ends_where_the_member_has_telescoped_to_nothing():
     P, sjc = np.array([89.0, -25.0, -37.0]), np.array([51.6, -192.3, -77.6])
     f = fa.unit(np.array([0.5, 0.0, 0.866]))                         # a backward arrest: g . f about 0.3, so the 10 kN s_res lies beyond the member
