@@ -15,6 +15,7 @@ Memo 91 found ways the pipeline produces or keeps wrong numbers without anything
 - **Finding 7.** `shoulder_fall_arc`'s `seam/at_s_mm` is an argmin over a plateau flat to 5.3e-15 mm, so envelope rounding decides it. 20 rows moved by 19.7 to 52.1 mm on a rebuild that changed no geometry.
 - **Finding 8.** Nine tracked envelope products embed cache or ledger hashes, and no test checks them against the current ledgers. After a rebuild they stay stale silently.
 - **Finding 5, the test part.** `tests/test_envelope_joint_poses.py::test_157_degrees_is_past_the_models_limit_and_is_posed_there_not_at_150` still passes, but its premise has been false since `elbow_flexion` became 157.
+- **After the stamp (found in the cloud, PR 85's merge, 2026-12-06).** `tests/test_thread_csv.py::test_gs5_every_recorded_hash_still_matches` fails on `main` (2a3ba9d) since Joe stamped `work.upper-arm-characterization` (04a25bc). It checks the hashes of every stamp on record, including the superseded `thread/stamps/work.upper-arm-characterization/20261130-1340.json`, whose four recorded hashes (`snapshot#/elbow_flexion`, `data/envelope/forearm_R.yaml#/inputs_sha256_12`, `data/envelope/upper_arm_R.yaml#/inputs_sha256_12`, `data/falls/room.json#/zones/shoulder/sources`) no longer match because the propagation changed them. The new stamp `20261206-1856.json` matches. So any restamp after an input changes turns this test red permanently.
 
 ## What this brief does not do
 
@@ -60,6 +61,10 @@ Add one test that walks every tracked file under `data/envelope/` (and `examples
 
 Rewrite `test_157_degrees_is_past_the_models_limit_and_is_posed_there_not_at_150` so that its name and its assertions match the snapshot: the model's elbow flexion limit, `snapshot#/elbow_flexion` and adr-0045's mechanism end are all 157, and the pose at 157 differs from the pose at 150. Keep its 150-versus-157 transform check.
 
+## T8. gs5 checks the current stamp only (after the stamp)
+
+Change `test_gs5_every_recorded_hash_still_matches` so that it checks, for each work item, only the stamp the build treats as current (`store.stamps[work][-1]`, the one `tools/thread/build.py` takes as the baseline), plus the CAD sidecars as now. A superseded stamp is history: its hashes are expected to go stale and must not fail the test. Keep the second assertion (every address resolves) as it is. Do not delete or edit any stamp file. Two tests, both on a fixture thread (`fy thread fixture`), not the live repo: a work item with an old stamp whose hashes no longer match and a new stamp whose hashes do must pass; changing an input the newest stamp consumes must fail, naming the address and both hashes. Confirm the rewritten test passes on `main`. If any other test reads all stamps in the same way, name it in the memo and leave it.
+
 ## Checkpoint
 
-Write the next free `docs/memos/memoN-pipeline-guards.md` (or the number the prompt gives). For each task: what changed, the mutation test and its output, and any guard that fired on `main`. Then the T5 change table, the T6 file list, and what `fy test` ran and reused. Run `fy state`, push, and stop.
+Write the next free `docs/memos/memoN-pipeline-guards.md` (or the number the prompt gives). For each task: what changed, the mutation test and its output, and any guard that fired on `main`. Then the T5 change table, the T6 file list, the T8 result on `main`, and what `fy test` ran and reused. Run `fy state`, push, and stop.
