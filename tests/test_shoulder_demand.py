@@ -53,7 +53,7 @@ def test_inputs_hold_no_value_an_address_holds():
 def test_the_addresses_resolve_and_the_segment_values_are_adr_0008s(ctx):
     a = ctx.arm
     assert (a.m_ua, a.m_fa, a.m_h) == (1.43, 0.845, 0.325)
-    assert round(a.L_ua * 1000, 1) == 255.2 and round(a.L_fa * 1000, 1) == 259.4
+    assert round(a.L_ua * 1000, 1) == 256.2 and round(a.L_fa * 1000, 1) == 260.4      # adr-0008 printed 255.2 / 259.4; k re-closed by adr-0040 D6 (memo 96)
     assert abs(-a.E[2] - a.L_ua) < 1e-12 and abs(-a.Hp[2] - a.L_fa) < 1e-12
     assert ctx.axial_deg == (-99.6, 67.1) and ctx.elbow_deg == (-4.7, 157.0)
 
@@ -62,7 +62,7 @@ def test_the_addresses_resolve_and_the_segment_values_are_adr_0008s(ctx):
 
 def test_g1_elbow_static_torque_at_forearm_horizontal(ctx):
     g = sd.gate_g1(ctx)
-    for k, ref in {"design": 5.00, "nominal": 3.45, "none": 1.89}.items():
+    for k, ref in {"design": 5.02, "nominal": 3.46, "none": 1.90}.items():     # adr-0008 printed 5.00 / 3.45 / 1.89 at the old k (memo 96)
         assert abs(g["values"][k] - ref) <= 0.005, (k, g["values"][k])
     assert g["pass"]
 
@@ -206,3 +206,12 @@ def test_the_script_refuses_any_argument():
     import subprocess
     r = subprocess.run([sys.executable, str(ROOT / "analysis" / "shoulder_demand.py"), "--out", "x"], capture_output=True, cwd=ROOT)
     assert r.returncode == 2
+
+
+def test_a_static_maximum_that_ties_within_float_noise_takes_the_first_pose():
+    """memo 96c: |M| is constant over a family of poses, so its maximum is a tie that float noise broke differently on Windows and Linux (axial -95 / phi 34
+    against -75 / 54, the value equal). Ties within attest's noise (1e-9 relative) go to the first pose in the search order on any platform."""
+    flat = np.array([[1.0, 3.0 - 2e-15], [3.0, 2.0]])
+    assert sd.first_max(flat) == 1                                  # flat index of 3 - 2e-15: within noise of 3.0, and first
+    assert sd.first_max(np.array([[1.0, 2.9], [3.0, 2.0]])) == 2     # a real maximum still wins
+    assert not sd.beats(3.0 + 1e-15, 3.0) and sd.beats(3.0 + 1e-6, 3.0)

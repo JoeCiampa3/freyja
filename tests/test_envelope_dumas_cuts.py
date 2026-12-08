@@ -76,7 +76,7 @@ def test_cut_heights_scale_table1_by_the_sheet_abdomen_over_the_reference_length
 def test_cut_heights_use_the_snapshot_abdomen_length():
     from envelope import register
     n = register.sheet_nodes(REPO / "params" / "snapshot.csv")
-    assert n.abdomen_length_mm == pytest.approx(127.092175438)
+    assert n.abdomen_length_mm == pytest.approx(127.581771363)                 # the snapshot's, k 1.05439 (adr-0040 D6; 127.092175438 at k 1.0504)
 
 
 # ---- the share rows ------------------------------------------------------------------------------------------------------------------

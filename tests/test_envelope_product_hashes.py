@@ -75,6 +75,11 @@ def text(root, rel):
     return (Path(root) / rel).read_text(encoding="utf-8")
 
 
+def recorded(root, rel):
+    """The inputs hash a committed product records (its `inputs sha256:` banner), read rather than pinned: it moves with every sheet change."""
+    return re.search(r"inputs sha256:([0-9a-f]{12})", (Path(root) / rel).read_text(encoding="utf-8")).group(1)
+
+
 def ledger_hashes(root, files):
     """{segment: inputs_sha256_12} of every ledger: a top-level `data/envelope/<segment>.yaml` that records one."""
     found = {}
@@ -288,15 +293,17 @@ def test_mutation_a_sections_table_from_another_build_is_named(copy):
 
 def test_mutation_a_registry_edit_or_a_changed_margin_makes_a_free_ledger_stale(copy):
     root, files = copy
+    rec = recorded(root, f"{SCOPE}corridor/free/thorax.yaml")
     edit(root, f"{SCOPE}corridor/free/thorax.yaml", "required_skin_margin_mm: 5.0", "required_skin_margin_mm: 6.0")
     _, problems = check(root, files)
-    assert len(problems) == 2 and all(p.startswith(f"{SCOPE}corridor/free/thorax.yaml: records inputs d9365e2f8082, but") for p in problems), problems
+    assert len(problems) == 2 and all(p.startswith(f"{SCOPE}corridor/free/thorax.yaml: records inputs {rec}, but") for p in problems), problems
 
 
 def test_mutation_a_changed_snapshot_makes_the_gates_products_stale(copy):
     """A sheet change moves the snapshot; the mesh and ledgers are untouched, but the gates products' hash covers the snapshot."""
     root, files = copy
     before = gates_hash(root)
+    rec = recorded(root, f"{SCOPE}trunk_bodies.json")
     snap = (Path(root) / "params/snapshot.csv").read_text(encoding="utf-8")
     m = re.search(r"^thigh_right_pos_y,(-?[0-9.e-]+),", snap, re.M)
     edit(root, "params/snapshot.csv", m.group(0), f"thigh_right_pos_y,{float(m.group(1)) - 0.0046:.6g},")
@@ -306,19 +313,20 @@ def test_mutation_a_changed_snapshot_makes_the_gates_products_stale(copy):
     # the trunk registration reads heights and the Dumas table, not the lateral offset; trunk_joints.json (when present) hashes the whole snapshot
     assert names == {f"{SCOPE}trunk_bodies.json", f"{SCOPE}arm_bodies.json"} | ({TRUNK_JOINTS} if TRUNK_JOINTS in files else set()), problems
     gates = [p for p in problems if not p.startswith(TRUNK_JOINTS)]
-    assert all("recomputed from the mesh, the snapshot and the ANSUR ratios" in p and "records inputs 5082ffd500dc" in p for p in gates), problems
+    assert all("recomputed from the mesh, the snapshot and the ANSUR ratios" in p and f"records inputs {rec}" in p for p in gates), problems
 
 
 def test_mutation_a_changed_dumas_table_makes_the_trunk_registration_stale(copy):
     import json
     root, files = copy
+    rec = recorded(root, f"{SCOPE}trunk_registration.json")
     path = Path(root) / masses.DUMAS_TABLE1_PATH
     table = json.loads(path.read_text(encoding="utf-8"))
     table["reference_length_mm"]["thorax"] += 1.0
     path.write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8", newline="\n")
     _, problems = check(root, files)
     reg = [p for p in problems if not p.startswith(TRUNK_JOINTS)]   # trunk_joints.json (when present) hashes the Dumas table too
-    assert len(reg) == 1 and reg[0].startswith(f"{SCOPE}trunk_registration.json: records inputs de2d44ddecec, but the hash recomputed from the mesh, the snapshot, "), problems
+    assert len(reg) == 1 and reg[0].startswith(f"{SCOPE}trunk_registration.json: records inputs {rec}, but the hash recomputed from the mesh, the snapshot, "), problems
     assert len(problems) == 1 + (TRUNK_JOINTS in files), problems
 
 

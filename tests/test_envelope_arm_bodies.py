@@ -54,7 +54,7 @@ def test_the_stretches_are_against_the_8_percent_gate_on_the_d1_nodes(res, snap)
         assert r["gate"][n] == 0.08
         assert r["stretch"][n] == pytest.approx(L / r["lengths_mesh_mm"][n])
         assert abs(r["stretch"][n] - 1.0) < r["gate"][n]
-    assert r["stretch"]["upper_arm"] == pytest.approx(1.0, abs=1e-3) and r["stretch"]["forearm"] == pytest.approx(1.0, abs=1e-3)        # v3's arms are at the sheet's lengths (adr-0042 D3)
+    assert r["stretch"]["upper_arm"] == pytest.approx(1.0, abs=6e-3) and r["stretch"]["forearm"] == pytest.approx(1.0, abs=6e-3)        # v3's arms at the sheet's lengths (adr-0042 D3) to 1e-3 at the old k; on the re-closed k the stretch is 1.0055 / 1.0036, which Joe accepted 2026-12-08 over a re-sculpt (memo 96)
     assert r["hand"]["stretch"] == 1.0
     ang = r["angle_from_vertical_deg"]
     assert 35 < ang["upper_arm"] < 40 and 55 < ang["forearm"] < 61                                       # the A-pose on the D1 nodes: far from vertical, hence a rotation and not a shear
@@ -78,7 +78,7 @@ def test_design_numbers_are_the_sheet_mass_over_the_volumes_and_the_conform_adds
         assert d["unconformed_skin_volume_l"] == pytest.approx(d["skin_volume_l"] / d["axial_stretch"], rel=1e-9)
     assert res["design"]["hand"]["conform_volume_change_l"] == 0.0
     assert sum(res["design"][n]["conform_volume_change_l"] for n in NAMES) * 2 == pytest.approx(res["closure"]["conform_effect_arms_l"], abs=1e-9)
-    assert abs(res["closure"]["conform_effect_arms_l"]) < 0.01                                           # v3: no arm stretch left to add volume
+    assert abs(res["closure"]["conform_effect_arms_l"]) < 0.02                                           # v3: 0.01 at the old k; the accepted 1.0055 / 1.0036 stretch adds 0.0167 l (Joe, 2026-12-08, memo 96)
 
 
 def test_the_hand_is_the_whole_hand_with_its_wrist_interface_section(res):
@@ -155,11 +155,11 @@ def test_the_ledger_matches_the_result_and_the_csv_has_a_row_every_10_mm(res, na
 @built
 def test_the_upper_arm_reaches_above_the_sjc_by_the_girdle_and_the_arm_frames_need_no_offset():
     ua = field.Segment.load(CACHE / "upper_arm_R.npz")
-    assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 255.2347, abs=0.01)
+    assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 256.2179, abs=0.01)     # the upper arm length, 255.2347 at k 1.0504 (adr-0040 D6)
     assert ua.meta["joint_station_mm"] == pytest.approx(ua.z_top)
     assert ua.meta["origin_xyz"] == [0.0, 0.0, 0.0]
     fa = field.Segment.load(CACHE / "forearm_R.npz")
-    assert fa.meta["origin_xyz"][2] == pytest.approx(-255.2347, abs=1e-3)
+    assert fa.meta["origin_xyz"][2] == pytest.approx(-256.2179, abs=1e-3)
     from envelope import frames
     assert frames.segment_offset_mm("upper_arm_R", ua.meta) == (0.0, 0.0, 0.0)
 
@@ -180,6 +180,6 @@ def test_the_union_across_the_elbow_holds_a_rod_neither_body_holds_alone():
     alone = cli("check", "--segment", "upper_arm_R", *args, "--poses", str(EX / "arm_union_feasible_poses.csv"))
     both = cli("check", "--segment", "upper_arm_R,forearm_R", *args, "--poses", str(EX / "arm_union_feasible_poses.csv"))
     bad = cli("check", "--segment", "upper_arm_R,forearm_R", *args, "--poses", str(EX / "arm_union_infeasible_poses.csv"))
-    assert alone.returncode == 1 and "slab overrun 80.00" in alone.stdout
+    assert alone.returncode == 1 and "slab overrun 79.02" in alone.stdout          # 80.00 at k 1.0504: the upper arm is 0.98 mm longer
     assert both.returncode == 0 and "FEASIBLE" in both.stdout and "slab overrun 0.00" in both.stdout, both.stdout
     assert bad.returncode == 1

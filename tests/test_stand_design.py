@@ -86,8 +86,9 @@ def test_a_tilt_beyond_a_joint_range_is_an_error_not_a_clipped_pose(model):
 def test_the_gait_context_stands_in_the_design_stance_and_in_the_old_one_without_a_tilt(model):
     path = fh.fixture_model_path()
     c = gait.Context(path, stand_tilt_deg=TILT)
-    assert np.allclose(c.stand, leanpose.design_stance(c.model, TILT, gait.STANDING_FEET).qpos, atol=1e-12)
-    old = gait.Context(path, stand_tilt_deg=0.0)
+    trunk = gait.snapshot_stand_trunk_deg()                                     # record 0040 D4: the trunk stands at the sheet's tilts
+    assert np.allclose(c.stand, leanpose.design_stance(c.model, TILT, gait.STANDING_FEET, trunk_deg=trunk).qpos, atol=1e-12)
+    old = gait.Context(path, stand_tilt_deg=0.0, stand_trunk_deg={})
     assert np.allclose(old.stand, leanpose.solve_lean(old.model, 0.0, gait.STANDING_FEET).qpos, atol=1e-12)
     assert not np.allclose(c.stand, old.stand)
 
@@ -98,7 +99,7 @@ def test_without_the_key_in_the_snapshot_the_context_keeps_the_old_standing_pose
     snap = tmp_path / "snapshot.csv"
     snap.write_text("placeholder,value,sheet_source\ntarget_mass,60,x\n", encoding="utf-8", newline="\n")
     assert gait.snapshot_stand_tilt_deg(snap) == 0.0 and gait.snapshot_stand_tilt_deg(tmp_path / "absent.csv") == 0.0
-    c = gait.Context(REPO / "sim" / "models" / "freyja.xml", stand_tilt_deg=gait.snapshot_stand_tilt_deg(snap))
+    c = gait.Context(REPO / "sim" / "models" / "freyja.xml", stand_tilt_deg=gait.snapshot_stand_tilt_deg(snap), stand_trunk_deg=gait.snapshot_stand_trunk_deg(snap))
     lean = leanpose.solve_lean(c.model, 0.0, gait.STANDING_FEET)
     assert np.allclose(c.stand, lean.qpos, atol=1e-12)
     assert 0.0 < np.degrees(lean.lean_rad) < 10.0

@@ -149,13 +149,9 @@ def test_every_gate_is_evaluated_from_its_own_numbers(result):
         assert row["pass"] == tj.evaluate_gate(name, row), name
 
 
-G6_XFAIL = pytest.mark.xfail(strict=True, reason="memo 95 finding 2: tilting the abdomen, thorax and head to the sculpt's angles lowers the vertex below ADR 0038's stature "
-                                                    "closure, which is closed with the pelvis tilt only. Owner: Joe (the sheet's k). Remove when k is closed on the sculpt stance. "
-                                                    "Review by 2027-01-31.")
-
 
 @needs_result
-@pytest.mark.parametrize("name", [pytest.param(n, marks=G6_XFAIL) if n == "G6_stature_in_the_sculpt_stance" else n for n in sorted(tj.GATES)])
+@pytest.mark.parametrize("name", [n for n in sorted(tj.GATES)])
 def test_gate(result, name):
     row = result["gates"][name]
     assert row["pass"], f"{name}: {row['measured']} against {row['limit']} ({row['why']})"

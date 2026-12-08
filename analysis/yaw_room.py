@@ -27,7 +27,7 @@ The yaw stage is a disc of radius R_B and stage_height directly below the ball, 
 without it begins at the ball's lower face. Both end at the elbow zone's upper face. part.arm.upper_member is reported, not subtracted.
 
 A1 is the table at the ledger's 10 mm stations; A2 the longest coaxial box of each diameter on 1 mm stations (both range faces sampled), whole and in
-the three zones split at the ledger's pinch rows (inputs zones/pinch_half_width); A3 what the ledger's pinch is.
+the three zones split at the pinch station (inputs zones/pinch_station, memo 81's row 120 mm, and zones/pinch_half_width); A3 what the ledger shows there.
 
 Input hashes are address-level (memo 73 finding 1): every value is read through INPUTS_DECL; the model and the polarity file, which the poses read, are
 declared whole. The caches are recorded by sha256 and tied to the ledgers, to data/shoulder/room.json and to the clearance file.
@@ -69,7 +69,7 @@ ARM_SECTIONS = "data/envelope/upper_arm_R_sections.csv"
 ARM_CAD = "data/envelope/components/cad/upper_arm_R.yaml"
 ARM, FORE = efc.HOST, efc.OWNER
 
-SECTION_STATIONS = [f"{float(s):.1f}" for s in range(0, 300, 10)] + ["291.2"]   # the ledger's rows: 10 mm, and its distal plane (checked against length_mm)
+SECTION_STATIONS = [f"{float(s):.1f}" for s in range(0, 300, 10)] + ["294.2"]   # the ledger's rows: 10 mm, and its distal plane (checked against length_mm; 291.2 before the adr-0040 D6 k re-closure)
 DIP_STATIONS = [100.0, 110.0, 120.0, 130.0, 140.0]                               # G-A2
 SIDES = ("ant", "med", "post", "lat")                                            # hw_ directions at 0, 90, 180, 270 deg from +x towards +y (y left: medial)
 VOXEL_MM = 2.0                                     # the cache's voxel (checked against the ledger's voxel_mm): G-A2's and G-A3's tolerance, the brief's
@@ -78,7 +78,7 @@ HALF_PIXEL = field.SECTION_MM / 2.0                # the ledger's Chebyshev conv
 FALL_CASE = "lc.fall-hand-arm"
 
 INPUT_KEYS = ["stage_height", "column/yield_strength", "column/min_wall", "box/diameter_from", "box/diameter_to", "box/diameter_step",
-              "box/lead_diameters", "box/station_step", "zones/pinch_half_width"]
+              "box/lead_diameters", "box/station_step", "zones/pinch_half_width", "zones/pinch_station"]   # pinch_station: memo 96c
 FORCE = f"{ARM_INPUTS}#/fall_contact_points/{FALL_CASE}/rating"
 WRENCH = f"{CHAR}#/load_cases/fall/0"
 INPUTS_DECL = Inputs(
@@ -89,7 +89,7 @@ INPUTS_DECL = Inputs(
        f"{CLEARANCE}#/keep_out/{ARM}", f"{CLEARANCE}#/keep_out/zone_h_mm", f"{CLEARANCE}#/keep_out/shell_mm", f"{CLEARANCE}#/keep_out/swept_deg",
        f"{CLEARANCE}#/keep_out/step_deg", f"{CLEARANCE}#/provenance/cache/{ARM}/sha256", f"{CLEARANCE}#/provenance/cache/{FORE}/sha256",
        f"{ARM_LEDGER}#/stations/joint_station_mm", f"{ARM_LEDGER}#/stations/top_z_mm", f"{ARM_LEDGER}#/length_mm", f"{ARM_LEDGER}#/sheet_length_mm",
-       f"{ARM_LEDGER}#/pinch_stations", f"{ARM_LEDGER}#/inputs_sha256_12", f"{ARM_LEDGER}#/joint_zone_volumes_l/zone_h_mm", f"{ARM_LEDGER}#/voxel_mm",
+       f"{ARM_LEDGER}#/inputs_sha256_12", f"{ARM_LEDGER}#/joint_zone_volumes_l/zone_h_mm", f"{ARM_LEDGER}#/voxel_mm",
        f"{FORE_LEDGER}#/inputs_sha256_12", f"{FORE_LEDGER}#/joint_zone_volumes_l/zone_h_mm", f"{THORAX_LEDGER}#/axilla_mesh_mm",
        f"{ARM_CAD}#/components/0/id", f"{ARM_CAD}#/components/0/status", f"{ARM_CAD}#/components/0/primitive"]
     + [f"{ARM_SECTIONS}#/{k}/cheb_r_t5_mm" for k in SECTION_STATIONS]
@@ -461,10 +461,9 @@ def load(root: Path = ROOT) -> dict:
     length = float(get(root, f"{ARM_LEDGER}#/length_mm"))
     zone = float(get(root, f"{ARM_LEDGER}#/joint_zone_volumes_l/zone_h_mm"))
     axilla = float(get(root, f"{THORAX_LEDGER}#/axilla_mesh_mm"))
-    pinches = get(root, f"{ARM_LEDGER}#/pinch_stations")
-    if len(pinches) != 1:
-        raise StopAndAsk(f"the arm ledger lists {len(pinches)} pinch stations; the zones need one")
-    s_p = float(pinches[0]["station_mm"])
+    s_p = float(inp(root, "zones/pinch_station"))      # authored since memo 96c: the ledger's pinch list held memo 81's pinhole, which the rebuilt envelope lost
+    if f"{s_p:.1f}" not in SECTION_STATIONS:
+        raise StopAndAsk(f"the pinch station {s_p} mm is not a ledger row")
     half_w = float(inp(root, "zones/pinch_half_width"))
     if zone != bodies.ZONE_H_MM or zone != float(get(root, f"{FORE_LEDGER}#/joint_zone_volumes_l/zone_h_mm")) or zone != float(get(root, f"{CLEARANCE}#/keep_out/zone_h_mm")):
         raise StopAndAsk(f"the elbow zone differs between bodies.ZONE_H_MM ({bodies.ZONE_H_MM}), the ledgers and the clearance file")

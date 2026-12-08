@@ -57,13 +57,13 @@ actuators:
         type: bowden
         params:
           r_cap: {address: "data/shoulder/packaging.json#/capstan/r_max_mm", unit: mm}
-          r_drum: {address: "data/shoulder/packaging.json#/chest/pitch/candidates/1/rescreen/on/best/r_cap=29.33|mu=0.10/r_drum_mm", unit: mm,
+          r_drum: {address: "data/shoulder/packaging.json#/chest/pitch/candidates/1/rescreen/on/best/r_cap=28.55|mu=0.10/r_drum_mm", unit: mm,
                    note: "memo 86's ratio for the placed pitch unit at the nominal mu, reservations on (candidates/1 is the placed id, chest/pitch/placed)"}
           capstan_efficiency: {address: "data/shoulder/inputs/packaging.yaml#/capstan/efficiency/value", unit: "1"}
           mu:
             nominal: {address: "data/shoulder/inputs/packaging.yaml#/bowden/mu/value/0", unit: "1", note: "source_needed in its home: unsourced conduit coefficient"}
             bound: {address: "data/shoulder/inputs/packaging.yaml#/bowden/mu/value/1", unit: "1", note: "source_needed in its home"}
-          bend: {address: "data/shoulder/packaging.json#/chest/pitch/candidates/1/rescreen/on/best/r_cap=29.33|mu=0.10/bend_deg", unit: deg,
+          bend: {address: "data/shoulder/packaging.json#/chest/pitch/candidates/1/rescreen/on/best/r_cap=28.55|mu=0.10/bend_deg", unit: deg,
                  note: "the fixed part (151.622 deg: the corridor to axis 1 plus 90 deg into the capstan plane) plus the bend at P of memo 86's placement"}
         omits:
           - effect: "the conduit friction of the return strand and of the preload, if pitch's cable is a preloaded closed loop as roll's is"
@@ -85,13 +85,13 @@ actuators:
         type: bowden
         params:
           r_cap: {address: "data/shoulder/packaging.json#/capstan/r_max_mm", unit: mm}
-          r_drum: {address: "data/shoulder/packaging.json#/chest/roll/candidates/0/rescreen/on/best/r_cap=29.33|mu=0.10/r_drum_mm", unit: mm,
+          r_drum: {address: "data/shoulder/packaging.json#/chest/roll/candidates/0/rescreen/on/best/r_cap=28.55|mu=0.10/r_drum_mm", unit: mm,
                    note: "memo 86's ratio for the placed roll unit at the nominal mu, reservations on (candidates/0 is the placed id, chest/roll/placed)"}
           capstan_efficiency: {address: "data/shoulder/inputs/packaging.yaml#/capstan/efficiency/value", unit: "1"}
           mu:
             nominal: {address: "data/shoulder/inputs/packaging.yaml#/bowden/mu/value/0", unit: "1", note: "source_needed in its home"}
             bound: {address: "data/shoulder/inputs/packaging.yaml#/bowden/mu/value/1", unit: "1", note: "source_needed in its home"}
-          bend: {address: "data/shoulder/packaging.json#/chest/roll/candidates/0/rescreen/on/best/r_cap=29.33|mu=0.10/bend_deg", unit: deg,
+          bend: {address: "data/shoulder/packaging.json#/chest/roll/candidates/0/rescreen/on/best/r_cap=28.55|mu=0.10/bend_deg", unit: deg,
                  note: "the fixed part (61.622 deg, the corridor to axis 1) plus the bend at P of memo 86's placement"}
           preload: {address: "drives/jnt.shoulder.yaml#/actuators/1/chain/0/params/preload/value", unit: N,
                     note: "the roll pair's preload: both strands of the closed loop run through the conduit (memo 94 decision 2, Joe 2026-12-07: map exactly)"}

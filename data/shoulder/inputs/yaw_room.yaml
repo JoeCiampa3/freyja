@@ -24,4 +24,5 @@ box:
   station_step: {value: 1, unit: mm, source: ["[design, Joe 2026-12-02] A2's box ends are resolved at 1 mm stations between the range's two faces, which are both sampled; A1's table stays at the ledger's 10 mm stations"]}
 
 zones:
+  pinch_station: {value: 120, unit: mm, source: ["[design, Joe 2026-12-08, memo 96c] the station the zones are cut at: memo 81 A3's pinch row, kept when the envelope rebuilt on the re-closed k (adr-0040 D6) lost the pinhole that made it a ledger pinch; the cut is a design choice, not a feature of the arm"]}
   pinch_half_width: {value: 10, unit: mm, source: ["[design, Joe 2026-12-02] A2's three zones split at the ledger's pinch rows: the pinch zone runs one ledger station (10 mm) either side of the ledger's pinch station; above it, a box lies wholly above the zone; through it, a box spans the whole zone; below it, a box lies wholly below the zone"]}

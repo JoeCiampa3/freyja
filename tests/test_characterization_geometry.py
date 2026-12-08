@@ -49,6 +49,21 @@ def test_a_ray_is_skin_only_when_its_value_cannot_be_a_step_multiple(text, label
     assert geometry.ray_label(text) == label
 
 
+def _row(s, area, cx="1.0"):
+    return {"s_mm": s, "area_mm2": area, "cheb_cx_mm": cx}
+
+
+def test_an_empty_end_section_is_skipped_and_an_interior_one_is_kept():
+    """memo 96c: the ledger rebuilt at k 1.054395 has an empty top row (station 0: area 0, no Chebyshev centre, nan rays). An end row of zero area holds
+    no section and is skipped, at either end; an empty row between two sections is kept, so its nan still stops the run."""
+    rows = [_row("0.0", "0.0", "nan"), _row("10.0", "5.0"), _row("20.0", "0.0", "nan"), _row("30.0", "4.0"), _row("40.0", "0.0", "nan")]
+    kept, skipped = geometry.strip_empty_ends(rows)
+    assert [r["s_mm"] for r in kept] == ["10.0", "20.0", "30.0"] and skipped == [0.0, 40.0]
+    assert geometry.strip_empty_ends(rows[1:4]) == (rows[1:4], [])
+    with pytest.raises(CharacterizationError, match="every section"):
+        geometry.strip_empty_ends([_row("0.0", "0.0", "nan")])
+
+
 def test_to_cad_is_the_transpose_of_isb_to_segment():
     P = np.array([[1.0, 2.0, 3.0], [-4.0, 5.0, -6.0]])
     assert np.allclose(registry.isb_to_segment(geometry.to_cad(P)), P) and np.allclose(geometry.to_cad(registry.isb_to_segment(P)), P)
@@ -72,7 +87,8 @@ def test_gg2_frames(run):
     assert fc["orthonormal_error"] <= 1e-9 and abs(fc["determinant"] - 1.0) <= 1e-9 and fc["axes_shared"]
     assert abs(fc["distal_distance_mm"] - L_MM) <= 0.1
     assert fc["distal_direction"] == [0.0, -1.0, 0.0]
-    assert abs(fc["ledger_length_less_joint_station_mm"] - L_MM) <= 0.1 and abs(fc["ledger_mesh_length_mm"] - L_MM) <= 0.1
+    assert abs(fc["ledger_length_less_joint_station_mm"] - L_MM) <= 0.1
+    assert abs(fc["ledger_mesh_length_mm"] / L_MM - 1.0) <= 6e-3         # the sculpt's arm is 1.0055 short of the sheet at k 1.054395 (adr-0042 Amendments, 2026-12-08)
     ifs = run["part"]["interfaces"]
     assert ifs["shoulder"]["frame"]["axes"] == ifs["elbow"]["frame"]["axes"] == [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
     assert run["part"]["frame"]["origin"] == "shoulder" and ifs["shoulder"]["frame"]["origin"]["mm"] == [0.0, 0.0, 0.0]
@@ -99,11 +115,12 @@ def test_the_wrist_is_the_two_sheet_lengths_below_the_shoulder_at_the_zero_pose(
 def test_gg4_each_interface_carries_its_two_bracketing_rows_uninterpolated(run):
     ifs, rows = run["part"]["interfaces"], csv_rows()
     sh, el = ifs["shoulder"], ifs["elbow"]
-    assert sh["joint_station_mm"] == yaml.safe_load(LEDGER.read_text(encoding="utf-8"))["stations"]["joint_station_mm"] == 36.0
+    # the ledger rebuilt at k 1.054395 (memo 96; memo 96c): the joint station 36 -> 38 mm and the last row 291.2 -> 294.2
+    assert sh["joint_station_mm"] == yaml.safe_load(LEDGER.read_text(encoding="utf-8"))["stations"]["joint_station_mm"] == 38.0
     assert [x["station_mm"] for x in sh["sections"]] == [30.0, 40.0]
-    assert [x["offset_from_joint_mm"] for x in sh["sections"]] == [6.0, -4.0]
-    assert [x["station_mm"] for x in el["sections"]] == [290.0, 291.2]
-    assert abs(el["joint_station_mm"] - (36.0 + L_MM)) < 1e-6
+    assert [x["offset_from_joint_mm"] for x in sh["sections"]] == [8.0, -2.0]
+    assert [x["station_mm"] for x in el["sections"]] == [290.0, 294.2]
+    assert abs(el["joint_station_mm"] - (38.0 + L_MM)) < 1e-6
     for i in (sh, el):
         for x in i["sections"]:
             r = rows[f"{x['station_mm']:.1f}"]
@@ -116,8 +133,8 @@ def test_gg4_every_ray_is_labelled_and_the_shoulder_s_first_lateral_skin_ray_is_
         for x in i["sections"]:
             assert len(x["rays"]) == 12 and all(v["label"] in ("skin", "cut_plane") for v in x["rays"].values())
     first = next(r for r in run["part"]["volume"]["stations"] if r["rays"]["hw_lat_mm"]["label"] == "skin")
-    assert first["station_mm"] == 40.0 and sh[1]["rays"]["hw_lat_mm"] == {"mm": 34.3, "label": "skin"}
-    assert abs(first["rays"]["hw_lat_mm"]["mm"] - 34.30) <= 0.01
+    assert first["station_mm"] == 40.0 and sh[1]["rays"]["hw_lat_mm"] == {"mm": 33.78, "label": "skin"}     # 34.3 before the k 1.054395 rebuild (memo 96c)
+    assert abs(first["rays"]["hw_lat_mm"]["mm"] - 33.78) <= 0.01
 
 
 def test_no_ray_labelled_skin_is_a_step_multiple(run):
@@ -136,7 +153,7 @@ def test_gg5_the_room_around_the_elbow_node(run):
     assert len(d["r_mm"]) == 8 and all(v > 0 for v in d["r_mm"].values())
     assert len(d["hw_mm"]) == 4 and all(v > 0 for v in d["hw_mm"].values())
     rows = csv_rows()
-    assert all(not all(geometry.ray_label(rows[s][k]) == "skin" for k in rows[s] if k.startswith(("hw_", "r_"))) for s in ("280.0", "290.0", "291.2"))
+    assert all(not all(geometry.ray_label(rows[s][k]) == "skin" for k in rows[s] if k.startswith(("hw_", "r_"))) for s in ("280.0", "290.0", "294.2"))
 
 
 # ---- G-G6 ROM ----------------------------------------------------------------------------------------------------------------------------
@@ -156,9 +173,10 @@ def test_gg7_volume_is_read_not_recomputed(run):
     led = yaml.safe_load(LEDGER.read_text(encoding="utf-8"))
     assert v["shell_mm"] == 5.0 and v["inner_volume_l"] == led["inner_volume_l"]["t5"]
     rows = csv_rows()
-    assert [r["station_mm"] for r in v["stations"]] == [float(s) for s in rows]
+    assert run["report"]["empty_end_rows_mm"] == [0.0]                                   # the rebuilt ledger's empty top row (memo 96c)
+    assert [r["station_mm"] for r in v["stations"]] == [float(s) for s in rows if float(s) not in run["report"]["empty_end_rows_mm"]]
     for r in v["stations"]:
-        assert r["y_mm"] == pytest.approx(36.0 - r["station_mm"], abs=1e-9)
+        assert r["y_mm"] == pytest.approx(38.0 - r["station_mm"], abs=1e-9)
 
 
 # ---- addresses, the schema fragment, the CLI ----------------------------------------------------------------------------------------------
@@ -222,6 +240,6 @@ def test_the_dry_run_prints_a_summary_and_writes_nothing(capsys):
     lines = []
     assert cli.main(["upper_arm", "--dry-run"], default_root=REPO, say=lines.append) == 0
     text = "\n".join(lines)
-    assert "seg.upper_arm" in text and "unstated" in text and "0.8346" in text and "station 36.0" in text
+    assert "seg.upper_arm" in text and "unstated" in text and "0.8351" in text and "station 38.0" in text
     assert "flexion clearance" in text and "first contact 78" in text and "zones 25 mm" in text
     assert len(lines) < 40 and all(len(ln) < 400 for ln in lines)          # the loads joined the summary at T11; writing is tested in test_characterization_file

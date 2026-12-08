@@ -46,8 +46,8 @@ def test_the_registration_is_the_decided_one(res):
     assert reg["primary_candidate"] == res["cjc_anchor"]
     st = reg["candidates"]["ansur_cervicale"]["modes"]["slope1"]["stretch"]
     assert all(abs(v - 1.0) < 0.08 for v in st.values())
-    assert st["head_neck"] == pytest.approx(265.738185 / (1698.95 - res["mesh_nodes_mm"]["cjc"]), rel=1e-4)       # the head and neck keeps the sheet's length
-    assert res["sheet_nodes_mm"]["vertex"] - res["sheet_nodes_mm"]["cjc"] == pytest.approx(265.738185, abs=1e-3)
+    assert st["head_neck"] == pytest.approx(266.761886 / (1698.95 - res["mesh_nodes_mm"]["cjc"]), rel=1e-4)       # the head and neck keeps the sheet's length (265.738185 before the adr-0040 D6 k re-closure)
+    assert res["sheet_nodes_mm"]["vertex"] - res["sheet_nodes_mm"]["cjc"] == pytest.approx(266.761886, abs=1e-3)   # 265.738185 before the k re-closure
 
 
 def test_design_numbers_are_the_sheet_mass_over_the_volumes_and_the_inner_volumes_shrink(res):
@@ -62,7 +62,7 @@ def test_design_numbers_are_the_sheet_mass_over_the_volumes_and_the_inner_volume
             assert d["required_density_inner_kg_per_l"][t] == pytest.approx(d["sheet_mass_kg"] / d["inner_volume_l"][t], rel=1e-9)
         assert d["min_inscribed_radius"]["r_mm"] > 0 and 0.0 <= d["min_inscribed_radius"]["station_mm"] <= d["length_mm"] + 0.05           # stations are rounded to 0.1 mm in the ledger
         assert d["length_mm"] == pytest.approx(res["sheet_nodes_mm"][bodies.PLANES[n][0]] - res["sheet_nodes_mm"][bodies.PLANES[n][1]], abs=1e-3)
-    assert res["design"]["head_neck"]["pinch_stations"][0]["station_mm"] == pytest.approx(170.0)          # the neck
+    assert res["design"]["head_neck"]["pinch_stations"][0]["station_mm"] == pytest.approx(180.0)          # the neck (170.0 before the k re-closure: the minimum moved one 10 mm station)
     assert res["design"]["head_neck"]["min_inscribed_radius"]["from_station_mm"] == bodies.FREE_END_MM
 
 
@@ -103,8 +103,8 @@ def test_joint_zones_report_each_body_with_and_without_the_slabs(res):
 
 def test_the_shoulder_cut_is_the_vertical_plane_through_the_sjc_with_a_sphere_zone_owned_jointly(res):
     s = res["shoulder"]
-    assert s["plane"]["lateral_mm"] == pytest.approx(192.328859146) and s["plane"]["below_cjc_mm"] == pytest.approx(77.5690978875) and s["plane"]["ahead_of_cjc_mm"] == pytest.approx(13.8136749663)
-    assert s["plane"]["dumas2015_cross_check"]["lateral_mm"] == pytest.approx(178.0 * 328.759098448 / 313.0)                  # Dumas 2015 Table 1 is a cross-check only
+    assert s["plane"]["lateral_mm"] == pytest.approx(193.069765699) and s["plane"]["below_cjc_mm"] == pytest.approx(77.8679165527) and s["plane"]["ahead_of_cjc_mm"] == pytest.approx(13.8668892491)   # 192.328859146 / 77.5690978875 / 13.8136749663 before the k re-closure
+    assert s["plane"]["dumas2015_cross_check"]["lateral_mm"] == pytest.approx(178.0 * 330.025573857 / 313.0)                  # Dumas 2015 Table 1 is a cross-check only
     assert s["plane"]["sheet_minus_dumas_mm"]["lateral"] == pytest.approx(5.4, abs=0.1) and s["plane"]["sheet_minus_dumas_mm"]["z"] == pytest.approx(10.7, abs=0.1)
     assert s["sphere_radius_mm"] == bodies.ZONE_H_MM
     assert s["thorax_with_zone_l"] > s["thorax_without_zone_l"] > 0 and s["thorax_in_spheres_l"] == pytest.approx(s["thorax_with_zone_l"] - s["thorax_without_zone_l"])

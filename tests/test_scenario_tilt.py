@@ -25,6 +25,7 @@ import simrun  # noqa: E402
 from runrecord_help import runrecord_in_a_fixture_repo  # noqa: E402,F401  (AC5: runrecord stamps from a fixture repo)
 
 TILT = gait.snapshot_stand_tilt_deg()
+TRUNK = gait.snapshot_stand_trunk_deg()
 
 
 def snapshot(tmp_path, tilt):
@@ -57,11 +58,12 @@ def test_the_applied_pose_is_the_design_stance_of_the_model():
     model = mujoco.MjModel.from_xml_path(str(REPO / "sim" / "models" / "freyja.xml"))
     data = mujoco.MjData(model)
     lean = simrun._apply_pose(mujoco, model, data, {"com_x_rel_ankle_m": 0.0})
-    want = leanpose.design_stance(model, TILT, gait.STANDING_FEET)
+    want = leanpose.design_stance(model, TILT, gait.STANDING_FEET, trunk_deg=TRUNK)
     assert np.allclose(data.qpos, want.qpos, atol=1e-12) and lean.lean_rad == pytest.approx(want.lean_rad, abs=1e-12)
     for n in ("hip_fe_right", "hip_fe_left"):  # the hips are flexed by the tilt, the lumbosacral joint extended by it
         assert abs(abs(np.degrees(data.qpos[model.jnt_qposadr[model.joint(n).id]])) - TILT) < 1e-9
-    assert abs(abs(np.degrees(data.qpos[model.jnt_qposadr[model.joint("lsj_fe").id]])) - TILT) < 1e-9
+    lsj = leanpose.design_pose(TILT, TRUNK)["lsj_fe_deg"]                       # record 0040 D4: the abdomen's tilt less the pelvis's (-TILT with a plumb trunk)
+    assert abs(abs(np.degrees(data.qpos[model.jnt_qposadr[model.joint("lsj_fe").id]])) - abs(lsj)) < 1e-9
 
 
 def test_stand_static_records_the_tilt_and_the_lean_of_the_design_stance():
@@ -69,7 +71,7 @@ def test_stand_static_records_the_tilt_and_the_lean_of_the_design_stance():
     with tempfile.TemporaryDirectory() as d:
         rec = simrun.run_scenario(scn, runs_dir=d, now=datetime(2026, 10, 21, 12, 0)).record
     model = mujoco.MjModel.from_xml_path(str(REPO / "sim" / "models" / "freyja.xml"))
-    lean = leanpose.design_stance(model, TILT, gait.STANDING_FEET)
+    lean = leanpose.design_stance(model, TILT, gait.STANDING_FEET, trunk_deg=TRUNK)
     assert rec["diagnostics"]["stand_pelvis_tilt_deg"] == pytest.approx(TILT)
     assert rec["diagnostics"]["lean_angle_deg"] == pytest.approx(np.degrees(lean.lean_rad), abs=1e-9)
     assert rec["scenario"]["params"]["pose"] == {"com_x_rel_ankle_m": 0.0}  # the record shows what the yaml says; the default is a diagnostic

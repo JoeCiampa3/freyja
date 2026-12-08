@@ -61,8 +61,9 @@ def test_the_forward_shift_is_the_best_d_less_the_sims_axis():
 def test_the_sim_axes_are_read_from_the_offsets_file():
     axes = corridor.sim_axes(json.loads((REPO / "data/envelope/trunk_offsets.json").read_text()))
     assert set(axes) == {"zero", "stance", "stance_lean"}
-    assert axes["zero"]["TJC"] == pytest.approx(-56.719, abs=1e-3) and axes["stance"]["LJC"] == pytest.approx(-35.17, abs=1e-2)
-    assert axes["stance_lean"]["CJC"] == pytest.approx(-17.369, abs=1e-3)
+    # k 1.05439 and the trunk at the sheet's tilts (adr-0040 D4, D6); with a plumb trunk at k 1.0504 they were -56.719, -35.17 and -17.369
+    assert axes["zero"]["TJC"] == pytest.approx(-56.937, abs=1e-3) and axes["stance"]["LJC"] == pytest.approx(-35.31, abs=1e-2)
+    assert axes["stance_lean"]["CJC"] == pytest.approx(27.837, abs=1e-3)
 
 
 def test_the_committed_result_has_the_sweep_the_axes_and_a_ledger_per_body():

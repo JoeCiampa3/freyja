@@ -11,6 +11,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
 
 from envelope import decompose, features, frames, oracle, trial  # noqa: E402
+from testkit import attest  # noqa: E402
 
 EX = REPO / "data" / "envelope" / "examples"
 
@@ -39,6 +40,11 @@ def body():
     return inp, arm, leg_outputs(inp)
 
 
+def _same(a, b) -> bool:
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    return a.shape == b.shape and bool(np.all(np.abs(a - b) <= np.maximum(attest.NOISE_ABS, attest.NOISE_REL * np.maximum(np.abs(a), np.abs(b)))))
+
+
 def moved(inp, V):
     return SimpleNamespace(**{**vars(inp), "V": V})
 
@@ -62,7 +68,10 @@ def scaled(V, arm):
 def test_moving_the_arms_leaves_every_leg_output_bit_identical(body, change):
     inp, arm, base = body
     got = leg_outputs(moved(inp, change(inp.V, arm)))
-    assert {k: got[k] for k in got if got[k] != base[k]} == {}
+    # within float noise (testkit.attest.NOISE_REL, 1e-9 relative, and NOISE_ABS), not bit-identical: Joe's ruling of 2026-12-08 (memo 96). On the re-closed k the
+    # right hand sets the size of the thigh grid, so moving it reorders the volume sum and the thigh volume moved by one bit (6444133.393847957 against
+    # ...958 mm3) with no voxel added.
+    assert {k: (got[k], base[k]) for k in got if not _same(got[k], base[k])} == {}
 
 
 @pytest.mark.slow
@@ -77,4 +86,5 @@ def test_mutation_the_bounding_box_origin_fails_the_above(body, monkeypatch):
         self.inside, self.odd = features.field.parity_inside(V, F, self.o, h, shape)
     monkeypatch.setattr(features.BodyRaster, "__init__", old)
     got = leg_outputs(moved(inp, displaced(inp.V, arm)))
-    assert any(got[k] != leg_outputs(inp)[k] for k in got)
+    ref = leg_outputs(inp)
+    assert any(not _same(got[k], ref[k]) for k in got)          # beyond float noise, as the test above now compares

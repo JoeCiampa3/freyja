@@ -1,6 +1,6 @@
 {
  "angles_deg": {
-  "abdomen_deg": 16.595,
+  "abdomen_deg": 16.869,
   "head_neck_deg": 2.465,
   "pelvis_tilt_deg": 12.0,
   "thorax_deg": 3.819
@@ -14,16 +14,16 @@
   },
   "stack": {
    "cjc": [
-    -35.17,
-    563.192
+    -35.306,
+    565.361
    ],
    "ljc": [
-    -35.17,
-    107.34
+    -35.306,
+    107.754
    ],
    "tjc": [
-    -35.17,
-    234.433
+    -35.306,
+    235.336
    ]
   }
  },
@@ -32,28 +32,28 @@
   "G1_joints_inside_the_shell": {
    "limit": 5.0,
    "measured": {
-    "cjc": 20.0,
+    "cjc": 18.974,
     "ljc": 44.0,
-    "tjc": 46.0
+    "tjc": 48.0
    },
    "pass": true,
    "why": "the model's LJC, TJC and CJC in the sculpt stance each lie inside the sculpt's horizontal section with at least the design shell t = 5 mm of margin (ADR 0007 D4): a joint outside the inner envelope cannot carry hardware"
   },
   "G2_cjc_height_agrees_with_the_anchor": {
    "limit": 11.594,
-   "measured": -1.976,
+   "measured": -1.863,
    "pass": true,
    "why": "the landmark CJC's height within 1 SD of the decided CJC anchor (ANSUR II cervicale less the Dumas C7 offset, memo 34; SD the ANSUR II cervicale SD x sculpt stature): two placements from the same table must agree within the anchor's own uncertainty"
   },
   "G3_abdomen_length_closes": {
-   "limit": 35.36,
-   "measured": -0.665,
+   "limit": 35.332,
+   "measured": 1.057,
    "pass": true,
    "why": "the abdomen's measured length (model LJC to landmark TJC) within 2 Monte Carlo SDs of the sheet's: otherwise the sculpt's trunk length disagrees with the sheet beyond what the inputs explain, and a re-sculpt (nape-to-waist / waist-to-hip targets) is the remedy, not the stance"
   },
   "G4_msr10_on_the_back_skin": {
-   "limit": 68.512,
-   "measured": -18.641,
+   "limit": 68.936,
+   "measured": -19.051,
    "pass": true,
    "why": "MSR10 predicted from the placed TJC and abdomen axis within 2 Monte Carlo SDs (floor 2 mm, one raster voxel) of the sculpt's back skin: Table 1's abdomen landmark must land on the surface it was measured on"
   },
@@ -62,22 +62,22 @@
     -40.0,
     69.9
    ],
-   "measured": 4.595,
+   "measured": 4.869,
    "pass": true,
    "why": "the sculpt stance's lumbosacral offset within the model's lsj_fe range (the tj and cj joints have none yet): the stance must be reachable"
   },
   "G6_stature_in_the_sculpt_stance": {
    "limit": 3.0,
-   "measured": -6.27,
-   "pass": false,
+   "measured": -0.173,
+   "pass": true,
    "why": "the model's vertex in the sculpt stance (upright, soles flat) within 3 mm of the stature (ADR 0038 decision 4)"
   }
  },
  "generated_by": "fy envelope trunk-joints; do not edit, rerun",
- "inputs": "mesh, snapshot, model, ANSUR II ratios, Dumas 2015 Table 1 (inputs sha256:8d039f6147c4)",
+ "inputs": "mesh, snapshot, model, ANSUR II ratios, Dumas 2015 Table 1 (inputs sha256:b2b29f9f2adc)",
  "inputs_used": {
-  "abdomen_table_scale": 1.05,
-  "cjc_anchor_z_mm": 552.283,
+  "abdomen_table_scale": 1.054,
+  "cjc_anchor_z_mm": 552.17,
   "frame_constants_mm": {
    "dx": -20.631,
    "dz": -874.229
@@ -94,9 +94,9 @@
    "tenth_rib": 1101.751
   },
   "lengths_mm": {
-   "abdomen": 127.092,
-   "head_neck": 265.738,
-   "thorax": 328.759
+   "abdomen": 127.582,
+   "head_neck": 266.762,
+   "thorax": 330.026
   },
   "mesh_sole_z_mm": -9.96,
   "mesh_y_mid_mm": 0.0,
@@ -115,8 +115,8 @@
    581.693
   ],
   "msr10_predicted": [
-   -64.085,
-   233.376
+   -64.34,
+   232.35
   ],
   "sup": [
    58.04,
@@ -130,16 +130,16 @@
  "mesh_file": "data/makehuman/freyja-body-v3.obj",
  "monte_carlo": {
   "abdomen_deg": {
-   "mean": 16.836,
-   "p2_5": 10.642,
-   "p97_5": 24.04,
-   "sd": 3.644
+   "mean": 17.119,
+   "p2_5": 10.826,
+   "p97_5": 24.44,
+   "sd": 3.7
   },
   "abdomen_measured_mm": {
-   "mean": 128.795,
-   "p2_5": 97.65,
-   "p97_5": 167.516,
-   "sd": 17.68
+   "mean": 127.576,
+   "p2_5": 96.421,
+   "p97_5": 166.276,
+   "sd": 17.666
   },
   "cjc_x_mm": {
    "mean": 13.072,
@@ -160,16 +160,16 @@
    "sd": 1.339
   },
   "msr10_skin_residual_mm": {
-   "mean": -14.016,
-   "p2_5": -64.504,
-   "p97_5": 60.638,
-   "sd": 34.256
+   "mean": -14.328,
+   "p2_5": -65.184,
+   "p97_5": 60.727,
+   "sd": 34.468
   },
   "msr10_z_mm": {
-   "mean": 235.032,
-   "p2_5": 217.576,
-   "p97_5": 260.195,
-   "sd": 10.95
+   "mean": 233.99,
+   "p2_5": 216.084,
+   "p97_5": 259.49,
+   "sd": 11.122
   },
   "n": 200,
   "seed": 0,
@@ -186,40 +186,40 @@
    "sd": 0.119
   },
   "tjc_back_x_mm": {
-   "mean": 1.411,
-   "p2_5": -5.22,
-   "p97_5": 6.772,
-   "sd": 3.161
+   "mean": 1.512,
+   "p2_5": -5.106,
+   "p97_5": 6.843,
+   "sd": 3.163
   },
   "tjc_back_z_mm": {
-   "mean": 254.594,
-   "p2_5": 225.034,
-   "p97_5": 287.411,
-   "sd": 15.346
+   "mean": 254.761,
+   "p2_5": 225.21,
+   "p97_5": 287.567,
+   "sd": 15.34
   },
   "tjc_neck_x_mm": {
-   "mean": -7.133,
-   "p2_5": -55.135,
-   "p97_5": 55.299,
-   "sd": 29.808
+   "mean": -7.21,
+   "p2_5": -55.435,
+   "p97_5": 55.511,
+   "sd": 29.939
   },
   "tjc_neck_z_mm": {
-   "mean": 223.564,
-   "p2_5": 207.413,
-   "p97_5": 238.592,
-   "sd": 8.62
+   "mean": 222.307,
+   "p2_5": 206.147,
+   "p97_5": 237.344,
+   "sd": 8.625
   },
   "tjc_x_mm": {
-   "mean": 1.347,
-   "p2_5": -5.25,
-   "p97_5": 6.783,
-   "sd": 3.153
+   "mean": 1.448,
+   "p2_5": -5.161,
+   "p97_5": 6.878,
+   "sd": 3.155
   },
   "tjc_z_mm": {
-   "mean": 230.279,
-   "p2_5": 215.438,
-   "p97_5": 248.083,
-   "sd": 7.811
+   "mean": 229.342,
+   "p2_5": 214.496,
+   "p97_5": 247.169,
+   "sd": 7.813
   }
  },
  "not_in_the_error_bar": [
@@ -228,7 +228,7 @@
   "how far the MakeHuman sculpt's posture is a real standing posture"
  ],
  "placed": {
-  "abdomen_measured_mm": 127.757,
+  "abdomen_measured_mm": 126.525,
   "ansur_tenth_rib_sd_mm": 18.811,
   "cjc": [
    12.375,
@@ -236,51 +236,51 @@
   ],
   "head_neck_measured_mm": 274.669,
   "ljc": [
-   -35.17,
-   107.34
+   -35.306,
+   107.754
   ],
-  "msr10_skin_residual_mm": -18.641,
-  "msr10_z_minus_ansur_tenth_rib_mm": 5.854,
+  "msr10_skin_residual_mm": -19.051,
+  "msr10_z_minus_ansur_tenth_rib_mm": 4.829,
   "thorax_depth_mm": 124.328,
   "thorax_scale": 0.981,
   "tjc": [
-   1.318,
-   229.776
+   1.411,
+   228.835
   ]
  },
  "schema": "trunk-joints/1",
  "sculpt_stance": {
-  "lsj_fe_qpos_deg": 4.595,
+  "lsj_fe_qpos_deg": 4.869,
   "model_stack": {
    "cjc": [
-    23.027,
-    557.168
+    23.7,
+    559.138
    ],
    "ljc": [
-    -35.17,
-    107.34
+    -35.306,
+    107.754
    ],
    "tjc": [
-    1.128,
-    229.139
+    1.717,
+    229.846
    ]
   },
   "model_vertex": [
-   34.456,
-   822.66,
-   1693.73
+   35.174,
+   825.653,
+   1699.827
   ],
   "pose": {
    "cj_fe_deg": -1.354,
-   "lsj_fe_deg": 4.595,
+   "lsj_fe_deg": 4.869,
    "pelvic_tilt_deg": 12.0,
-   "tj_fe_deg": -12.776
+   "tj_fe_deg": -13.05
   },
   "reachable": true,
   "skin_margin_mm": {
-   "cjc": 20.0,
+   "cjc": 18.974,
    "ljc": 44.0,
-   "tjc": 46.0
+   "tjc": 48.0
   }
  },
  "sources": {
@@ -291,53 +291,53 @@
  },
  "tjc_estimates": {
   "back": [
-   1.399,
-   256.93
+   1.492,
+   257.093
   ],
   "back_minus_neck_mm": [
-   10.923,
-   34.652
+   11.101,
+   36.079
   ],
   "combination": {
    "x": {
     "correlation": 0.036,
-    "sd_back_mm": 3.161,
-    "sd_combined_mm": 3.153,
-    "sd_neck_mm": 29.808,
+    "sd_back_mm": 3.163,
+    "sd_combined_mm": 3.155,
+    "sd_neck_mm": 29.939,
     "weight_on_neck_estimate": 0.007
    },
    "z": {
     "correlation": 0.097,
-    "sd_back_mm": 15.346,
-    "sd_combined_mm": 7.811,
-    "sd_neck_mm": 8.62,
-    "weight_on_neck_estimate": 0.784
+    "sd_back_mm": 15.34,
+    "sd_combined_mm": 7.813,
+    "sd_neck_mm": 8.625,
+    "weight_on_neck_estimate": 0.783
    }
   },
   "method": "neck: the CJC less the sheet's thorax length along the C7-SUP fit's axis; back: RR10's height at the ANSUR II tenth-rib height and MSR10 on the sculpt's back midline (Dumas 2015 Table 1, abdomen frame, scaled like MSR10); combined per coordinate with the least-variance weights of the two estimates' Monte Carlo covariance",
   "neck": [
-   -9.524,
-   222.278
+   -9.608,
+   221.014
   ]
  },
  "zero_pose": {
   "skin_margin_mm": {
-   "cjc": 2.0,
+   "cjc": -2.0,
    "ljc": 26.0,
    "tjc": -14.0
   },
   "stack": {
    "cjc": [
-    -56.719,
-    553.534
+    -56.937,
+    555.666
    ],
    "ljc": [
-    -56.719,
-    97.682
+    -56.937,
+    98.059
    ],
    "tjc": [
-    -56.719,
-    224.775
+    -56.937,
+    225.64
    ]
   }
  }

@@ -58,24 +58,27 @@ def test_the_old_zero_offset_figure_is_still_reported(sh):
 def test_the_trunk_nodes_chain_up_from_the_lumbosacral_joint_by_the_sheets_lengths(sh):
     n = trunk.sheet_nodes(sh)
     assert n["hjc"] == sh.hjc and n["ljc"] == sh.ljc
-    assert n["tjc"] - n["ljc"] == pytest.approx(127.092175438)
-    assert n["cjc"] - n["tjc"] == pytest.approx(328.759098448)
-    assert n["vertex"] - n["cjc"] == pytest.approx(265.738185008)
+    assert n["tjc"] - n["ljc"] == pytest.approx(sh.abdomen_length_mm) and sh.abdomen_length_mm == pytest.approx(127.581771363)   # k 1.05439 (adr-0040 D6)
+    assert n["cjc"] - n["tjc"] == pytest.approx(sh.thorax_length_mm) and sh.thorax_length_mm == pytest.approx(330.025573857)
+    assert n["vertex"] - n["cjc"] == pytest.approx(sh.head_neck_length_mm) and sh.head_neck_length_mm == pytest.approx(266.761885578)
 
 
 def test_the_zero_pose_top_is_below_the_stature_by_the_pelvis_non_verticality(sh):
     a = trunk.standing_head_top(sh, REPO)
-    assert a["zero_pose_vertex_mm"] == pytest.approx(1690.342, abs=0.001)
-    assert a["shortfall_mm"] == pytest.approx(9.658, abs=0.001)
+    assert a["zero_pose_vertex_mm"] == pytest.approx(1696.602, abs=0.001)     # 1690.342 at k 1.0504, before adr-0040 D6
+    assert a["shortfall_mm"] == pytest.approx(3.398, abs=0.001)
     assert a["tilt_deg"] == 12.0
-    # the shortfall is the vertical drop LJC to HJC at the design tilt (ADR 0038) minus the drop in the zero pose
+    # the shortfall is the vertical drop LJC to HJC at the design tilt (ADR 0038) minus the drop in the zero pose, less what the trunk's standing tilts take
+    # off the height (adr-0040 D6: k closes the stack with the trunk tilted, so the plumb zero pose stands taller by that much)
     assert a["vertical_drop_at_tilt_mm"] == pytest.approx(sh.k_pelvis * (54.0 * np.sin(np.radians(12.0)) + 93.0 * np.cos(np.radians(12.0))))
-    assert a["shortfall_mm"] == pytest.approx(a["vertical_drop_at_tilt_mm"] - a["zero_pose_drop_mm"], abs=0.01)
+    tilts = {"abdomen": 16.6, "thorax": 3.8, "head_neck": 2.5}
+    lost = sum(getattr(sh, f"{seg}_length_mm") * (1 - np.cos(np.radians(t))) for seg, t in tilts.items())
+    assert a["shortfall_mm"] == pytest.approx(a["vertical_drop_at_tilt_mm"] - a["zero_pose_drop_mm"] - lost, abs=0.01)
 
 
 def test_the_dumas_c7_and_sternal_notch_offsets_scale_with_the_thorax(sh):
     t = masses.load_dumas_table1(REPO)
-    s = 328.759098448 / 313.0
+    s = sh.thorax_length_mm / 313.0                                          # 330.03 / 313 at k 1.05439
     assert trunk.c7_above_cjc_mm(t, sh) == pytest.approx(28.0 * s)
     assert trunk.sup_below_cjc_mm(t, sh) == pytest.approx(35.0 * s)
 

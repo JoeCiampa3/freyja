@@ -21,7 +21,7 @@ TJ = json.loads((REPO / "data/envelope/trunk_joints.json").read_text(encoding="u
 
 def test_the_default_stand_is_still_the_design_stance():
     c = gait.Context(MODEL)
-    want = leanpose.design_stance(c.model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET).qpos
+    want = leanpose.design_stance(c.model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET, trunk_deg=gait.snapshot_stand_trunk_deg()).qpos
     assert np.allclose(c.stand, want, atol=1e-12)
 
 
