@@ -202,6 +202,57 @@ def test_the_tracer_records_reads_writes_listings_and_existence_probes(tmp_path,
     assert not raw["u"] and not raw["g"]
 
 
+PATH_PROBES = ("isfile", "isdir", "exists", "lexists", "islink", "isjunction")
+PATHLIB_PROBES = ("exists", "is_file", "is_dir", "is_symlink", "is_junction", "lexists")  # lexists: exists(follow_symlinks=False)
+
+
+def test_the_os_path_and_pathlib_existence_functions_are_probes_recorded_with_whether_the_path_exists(tmp_path):
+    """Tracer probes brief 1, T1. Since Python 3.12, Windows' ntpath answers isfile, isdir, exists, lexists, islink and isjunction in C
+    (nt._path_isfile and the others), never through os.stat. Each is called through os.path and through pathlib on a present file, a
+    present directory and an absent path, each its own path so that no probe hides another, and every probe records whether the path
+    exists, whatever the function answered (isfile on a directory, islink on a plain file: the path exists)."""
+    t = tmp_path / "p"
+    t.mkdir()
+    calls, expected = [], {}
+    for via, names in (("os", PATH_PROBES), ("pl", PATHLIB_PROBES)):
+        for name in names:
+            for kind in ("file", "dir", "absent"):
+                p = t / f"{via}_{name}_{kind}"
+                if kind == "file":
+                    p.write_text("x")
+                elif kind == "dir":
+                    p.mkdir()
+                expected[os.path.normcase(str(p))] = kind != "absent"
+                if via == "pl":
+                    calls.append(f"pathlib.Path({str(p)!r}).exists(follow_symlinks=False)" if name == "lexists"
+                                 else f"getattr(pathlib.Path({str(p)!r}), {name!r}, lambda: None)()")
+                else:
+                    calls.append(f"getattr(os.path, {name!r}, lambda p: None)({str(p)!r})")
+    code = ("import os, pathlib, ntpath, posixpath\n" + "\n".join(calls) + "\n"
+            f"names = {PATH_PROBES!r}\n"
+            "bare = [f'{m.__name__}.{n}' for m in (os.path, ntpath, posixpath) for n in names\n"
+            "        if hasattr(m, n) and not hasattr(getattr(m, n), '__wrapped__')]\n"
+            "assert not bare, bare\n")
+    raw = traced(tmp_path, code)
+    probes = {os.path.normcase(k): v for k, v in raw["p"].items()}
+    if not hasattr(os.path, "isjunction"):  # before Python 3.12 there is no isjunction to probe
+        expected = {k: v for k, v in expected.items() if "_isjunction_" not in k and "_is_junction_" not in k}
+    missing = sorted(os.path.basename(k) for k in expected if k not in probes)
+    assert not missing, f"no probe recorded for {missing}"
+    wrong = sorted(os.path.basename(k) for k, v in expected.items() if probes[k] is not v)
+    assert not wrong, f"probe value is not whether the path exists for {wrong}"
+    assert not raw["u"]
+
+
+def test_a_path_probe_through_a_descriptor_or_a_wrapped_function_called_twice_records_one_probe(tmp_path, tree):
+    """A descriptor is not a path, so it records nothing; the second call of another function on the same path keeps the first answer."""
+    code = (f"import os\nfd = os.open({str(tree / 'data.txt')!r}, os.O_RDONLY)\nos.path.exists(fd)\nos.close(fd)\n"
+            f"os.path.isfile({str(tree / 'data.txt')!r})\nos.path.isdir({str(tree / 'data.txt')!r})\n")
+    raw = traced(tmp_path, code)
+    probes = {os.path.normcase(k): v for k, v in raw["p"].items() if os.path.normcase(str(tree)) in os.path.normcase(k)}
+    assert probes == {os.path.normcase(str(tree / "data.txt")): True}
+
+
 def test_an_import_is_a_read_of_its_source_even_from_bytecode_and_records_where_a_shadowing_module_would_be_found(tmp_path, tree):
     code = f"import sys\nsys.path[:0] = [{str(tree / 'listed')!r}, {str(tree)!r}]\nimport pkg.mod\n"
     import compileall
