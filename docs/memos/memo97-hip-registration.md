@@ -88,3 +88,8 @@ Targeted runs while iterating: test_envelope_register 19 passed (4 failed before
 1. The fall_room fix (finding 2): right-half posterior ray, as recommended, or another rule?
 2. The AP coordinate (finding 3): open a proposed record to take Hara's AP, or keep Dumas's for coherence with the BSIPs?
 3. Hara's definition of pelvic depth (finding 4): can you read it from the supplement on your PC (data/literature/hara2016-srep37707-s1.pdf)?
+
+## Addendum (2026-12-08, after Joe's rulings)
+
+- Joe accepted all three recommendations. Finding 4 is settled from the paper (the PDF Joe uploaded): Hara's Table 1 defines pelvic depth as the distance from the ASIS midpoint to the PSIS midpoint, measured on CT bone, which is Dumas's RASIS-to-MPSIS distance. **The 58 mm difference is real, not a definition mismatch.** It means the AP correction depends on the anchor: 13.5 mm from the ASIS midpoint, 71.6 mm from the PSIS midpoint. `decisions/0047-hjc-anteroposterior.md` (proposed) anchors at the ASIS midpoint, keeps k on Dumas's HJC, and keeps the vertical. `analysis/hjc_ap.py`'s caveat now states the definition (`data/hip/hjc_ap.json` regenerated; only that string changed).
+- Finding 2's fix (a right-half posterior ray in `fall_room`) goes to the PC run (memo 97b), which has the Windows caches it must be built on.

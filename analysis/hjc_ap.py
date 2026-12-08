@@ -12,8 +12,8 @@ midpoint is therefore (HJC - RASIS) in x and y, times the pelvis factor k (ADR 0
 Method, as analysis/hjc_lateral.py: the 60 skeletally mature women, the bilateral mean per subject, ordinary least squares on height,
 Student's t with n - 2 degrees of freedom. Height is the predictor because Freyja's stature is a specification (1700 mm).
 
-Pelvic depth is reported beside it as information: Hara's `pelvic_depth_mm` against Dumas's RASIS-to-MPSIS x distance times k. The
-extract does not record Hara's definition of pelvic depth (the PDF stays outside git), so the comparison carries that caveat.
+Pelvic depth is reported beside it as information: Hara's `pelvic_depth_mm` against Dumas's RASIS-to-MPSIS x distance times k. Hara's
+paper (Table 1) defines pelvic depth as the distance from the ASIS midpoint to the PSIS midpoint, so the two are the same quantity (adr-0047).
 
 `python analysis/hjc_ap.py` writes data/hip/hjc_ap.json and prints it.
 """
@@ -92,7 +92,7 @@ def compute(extract: dict, snapshot: dict | None = None) -> dict:
                          "hara_residual_sd_mm": fits["pelvic_depth"]["residual_sd_mm"],
                          "hara_hjc_ap_over_depth": {"mean": float(pd_ratio.mean()), "sd": float(pd_ratio.std(ddof=1))},
                          "dumas_hjc_ap_over_depth": dumas["ap_mm"] / depth,
-                         "caveat": "the extract does not record Hara's definition of pelvic depth; read as ASIS midpoint to PSIS midpoint, which may not be the paper's"},
+                         "caveat": "same definition in both: Hara 2016 Table 1 defines pelvic depth as ASIS midpoint to PSIS midpoint (CT bone), Dumas's is RASIS to MPSIS; the difference is real (adr-0047)"},
     }
 
 
