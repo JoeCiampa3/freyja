@@ -38,7 +38,8 @@
 
     hip [--no-alternative]
                     brief 8, item 6b (report only): the model's HJC in the thigh and the pelvis frames (signed skin distance, lateral skin distance, the lateral step of the pelvis and thigh sections at the
-                    hip plane) and the volumes under the other shear target; writes <out>/hip_registration.json. Needs `build`
+                    hip plane), the hip-plane section centroid (adr-0039 D3), the thigh's shear, and the volumes under the status-quo shear target (adr-0039's rejected option);
+                    writes <out>/hip_registration.json. Needs `build`
 
 Defaults: mesh data/makehuman/freyja-body-v3.obj (the baseline since adr-0042; v1 and v2 are historical), sheet values from params/snapshot.csv, out data/envelope, cache data/envelope/cache (gitignored).
 """
@@ -84,7 +85,7 @@ def cmd_build(args, root):
     inp = trial.load_inputs(root, p["mesh"])
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, args.knee)
-    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel})
+    sha = trial.inputs_hash(inp, trial.legs_hash_extra(reg, args.voxel))
     out = p["out"]
     out.mkdir(parents=True, exist_ok=True)
     p["cache"].mkdir(parents=True, exist_ok=True)
@@ -107,7 +108,7 @@ def cmd_build(args, root):
         print(f"built {name}_R: L {res.seg.length:.1f} mm, skin volume {res.seg.volume() / 1e6:.3f} l, inputs {sha}")
     from . import bodies, masses
     tb = bodies.build(inp, feats, reg, masses.load_dumas_table1(root), args.voxel)
-    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})      # the trunk's ledgers also depend on the sheet's SJC
+    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "hip": reg.hip_target, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})      # the trunk's ledgers also depend on the sheet's SJC
     for name in bodies.BODIES:
         res, rows = tb.results[name], tb.rows[name]
         hdr = bodies.body_header(name, tb, rows, sha, _label(p["mesh"], root))
@@ -290,20 +291,26 @@ def cmd_hip(args, root):
             print(f"fy envelope hip: no built segment at {_label(cache / (n + '.npz'), root)}; run `fy envelope build` first", file=sys.stderr)
             return 2
     sh = trial.register.sheet_nodes(root / "params/snapshot.csv")
-    res = hipcheck.frame_numbers(field.Segment.load(cache / "thigh_R.npz"), field.Segment.load(cache / "pelvis.npz"), sh.lateral_y, sh.hjc_x_mm)
-    if not args.no_alternative:
-        mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj"
-        res["alternative_shear_target"] = hipcheck.alternative_target(root, mesh)
+    mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj"
+    live = hipcheck.registration_numbers(root, mesh, rebuild_status_quo=not args.no_alternative)
+    res = hipcheck.frame_numbers(field.Segment.load(cache / "thigh_R.npz"), field.Segment.load(cache / "pelvis.npz"), sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
+    res["registration"] = {k: v for k, v in live.items() if k not in ("status_quo_shear_target", "hip_section_centroid_y_mm")}
+    if "status_quo_shear_target" in live:
+        res["status_quo_shear_target"] = live["status_quo_shear_target"]
     res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun", **res}
     s, lat, st, f = res["signed_skin_distance_at_hjc_mm"], res["lateral_skin_distance_at_hjc_plane_mm"], res["lateral_extent_right_half_pelvis_frame_mm"], res["flag"]
     print(f"model HJC: signed skin distance {s['thigh_frame']:.1f} mm in the thigh frame, {s['pelvis_frame']:.1f} mm in the pelvis frame (difference {s['difference']:+.1f})")
     print(f"lateral skin distance at the HJC plane: {lat['thigh_frame']:.1f} mm thigh frame, {lat['pelvis_frame']:.1f} mm pelvis frame (difference {lat['difference']:+.1f})")
     print(f"lateral extent of the right half at the plane: pelvis {st['pelvis_section']:.1f} mm, thigh placed by the model {st['thigh_section_placed_by_the_model']:.1f} (step {st['step_model_frames']:+.1f}), "
           f"placed by the mesh {st['thigh_section_placed_by_the_mesh']:.1f} (step {st['step_conformed_mesh']:+.1f})")
-    print(f"hip spacing: sheet {abs(res['sheet_lateral_offset_mm']):.2f} mm, mesh {res['mesh_hjc_separation_from_midline_mm']:.2f} mm (difference {res['hip_spacing_difference_mm']:.2f}); FLAG (limit {f['limit_mm']:g} mm): {f['frames_differ_by_more_than_limit']}")
-    if "alternative_shear_target" in res:
-        a = res["alternative_shear_target"]
-        print(f"other shear target (the mesh's own HJC centroid y {a['target_lateral_y_mm']:.2f} mm): thigh {a['thigh_volume_l']:.4f} l, pelvis {a['pelvis_volume_l']:.4f} l")
+    print(f"model HJC {abs(res['sheet_lateral_offset_mm']):.2f} mm from the midline, hip-plane section centroid {res['hip_section_centroid_from_midline_mm']:.2f} mm "
+          f"(difference {res['model_hjc_minus_hip_section_centroid_mm']:.2f}); FLAG (limit {f['limit_mm']:g} mm): {f['frames_differ_by_more_than_limit']}")
+    r = res["registration"]
+    print(f"hip lateral target: {r['hip_target']}; thigh shear {r['thigh_shear_mm']['adr_0039']:.2f} mm ({r['thigh_shear_deg']['adr_0039']:.3f} deg), "
+          f"status quo {r['thigh_shear_mm']['status_quo']:.2f} mm ({r['thigh_shear_deg']['status_quo']:.3f} deg)")
+    if "status_quo_shear_target" in res:
+        a = res["status_quo_shear_target"]
+        print(f"status-quo shear target (the sheet's lateral offset at the hip, y {a['target_lateral_y_mm']:.2f} mm): thigh {a['thigh_volume_l']:.4f} l, pelvis {a['pelvis_volume_l']:.4f} l")
     (out / "hip_registration.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("wrote", _label(out / "hip_registration.json", root))
     return 0
@@ -549,7 +556,7 @@ def main(argv=None, default_root=None) -> int:
     co.add_argument("--required", type=float, default=5.0, help="skin margin t in mm (default 5, the design shell)")
     hp = sub.add_parser("hip")
     hp.add_argument("--cache-dir"), hp.add_argument("--out"), hp.add_argument("--mesh")
-    hp.add_argument("--no-alternative", action="store_true", help="skip the rebuild under the other shear target")
+    hp.add_argument("--no-alternative", action="store_true", help="skip the rebuild under the status-quo shear target (adr-0039's rejected option)")
     t = sub.add_parser("trunk")
     t.add_argument("--mesh"), t.add_argument("--out"), t.add_argument("--cache-dir")
     t.add_argument("--n", type=int, default=200, help="Monte Carlo samples")

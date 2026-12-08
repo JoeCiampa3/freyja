@@ -9,7 +9,7 @@ conditional mean (the design value for a representative woman) and the predictio
 Candidates, each read from where it lives, never retyped from a memo:
   sheet_dumas_scaled     Dumas 2007 Table 1's 88 mm (the snapshot's source landmark) times the pelvis factor: the model's value before adr-0039
   model                  the model's value, |thigh_right_pos_y| in the snapshot (87.8 mm since adr-0039)
-  mesh_section_centroid  the envelope's "mesh HJC", the right-half section centroid at the HJC plane (data/envelope/hip_registration.json)
+  mesh_section_centroid  the right-half section centroid at the HJC plane, once called the "mesh HJC" (adr-0039 D3; data/envelope/hip_registration.json)
   harrington_on_dumas    Harrington 2007's single-variable ML equation, 0.33 PW + 7.3 mm, on the sheet's inter-ASIS width (Dumas LASIS x 2 x k)
 For each: its distance from the regression at 1700 mm in residual standard deviations. Harrington's mean bias on these 60 women is reported
 beside it, as information.
@@ -76,8 +76,8 @@ def compute(extract: dict, snapshot: dict | None = None, hip_report: dict | None
         "sheet_dumas_scaled": {"value_mm": abs(float(snapshot["source_landmark_hjc_dumas_isb_z"])) * 1000.0 * k,
                                "source": f"{SNAPSHOT}#source_landmark_hjc_dumas_isb_z, pelvis_length"},
         "model": {"value_mm": abs(float(snapshot["thigh_right_pos_y"])) * 1000.0, "source": f"{SNAPSHOT}#thigh_right_pos_y"},
-        "mesh_section_centroid": {"value_mm": float(hip_report["mesh_hjc_separation_from_midline_mm"]),
-                                  "source": f"{HIP_REPORT}#/mesh_hjc_separation_from_midline_mm"},
+        "mesh_section_centroid": {"value_mm": float(hip_report["hip_section_centroid_from_midline_mm"]),
+                                  "source": f"{HIP_REPORT}#/hip_section_centroid_from_midline_mm"},
         "harrington_on_dumas": {"value_mm": HARRINGTON_ML[0] * pw + HARRINGTON_ML[1], "pw_mm": pw,
                                 "source": f"{SNAPSHOT}#source_landmark_lasis_isb_z, pelvis_length"},
     }

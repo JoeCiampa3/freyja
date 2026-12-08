@@ -145,14 +145,39 @@ def test_axial_map_hits_the_nodes_is_invertible_and_has_slope_one_outside():
     assert np.isclose(st["thigh"], sh.thigh_length / 400.0) and np.isclose(st["shank"], sh.shank_length / 420.0)
 
 
-def test_shear_puts_the_three_section_centres_on_one_vertical_line_at_the_sheets_lateral_offset():
+def test_shear_puts_the_knee_and_ankle_section_centres_on_the_vertical_leg_line_at_the_sheets_lateral_offset():
     reg = make_reg()
     sh = reg.sheet
-    for n, z in nodes().items():
-        dx, dy = reg.shear.at(z)
+    for n in ("ajc", "kjc"):
+        dx, dy = reg.shear.at(nodes()[n])
         cx, cy = reg.centroids[n]
         assert np.isclose(cx + dx, reg.target_xy[0]) and np.isclose(cy + dy, sh.lateral_y)
     assert np.isclose(reg.target_xy[0], reg.centroids["kjc"][0])           # the knee keeps its AP position
+    assert reg.target_xy[1] == sh.lateral_y                                 # the thigh frame's origin is the model's HJC (adr-0039 D2)
+
+
+def test_adr_0039_d2_the_shear_does_not_move_the_sculpt_laterally_at_the_hip_node():
+    reg = make_reg()
+    dx, dy = reg.shear.at(nodes()["hjc"])
+    assert reg.hip_target == "section" == register.HIP_LATERAL_TARGET
+    assert dy == 0.0                                                        # the hip-plane section keeps its own centroid's y: pelvis and thigh stay one surface
+    assert np.isclose(reg.centroids["hjc"][0] + dx, reg.target_xy[0])     # AP: still on the leg line through the knee (D2 is lateral only)
+    assert np.isclose(float(reg.shear.at(1000.0)[1]), 0.0)                 # above the hip (the trunk): no lateral translation either
+
+
+def test_adr_0039_d2_the_thigh_shear_changes_by_the_hip_section_centroid_minus_the_hjc():
+    new, old = make_reg(), register.make_registration(register.sheet_nodes(SNAP), nodes(), {"ajc": (-30.0, -178.0), "kjc": (-20.0, -134.0), "hjc": (-45.0, -73.0)},
+                                                      {"ajc": 5.0, "kjc": 17.0, "hjc": 17.0}, hip_target="model")
+    assert old.hip_target == "model" and np.isclose(old.shear.at(880.0)[1], old.sheet.lateral_y + 73.0)      # the rejected status quo, kept for the hip report's comparison
+    d_new = np.subtract(new.shear_at_node("hjc"), new.shear_at_node("kjc"))
+    d_old = np.subtract(old.shear_at_node("hjc"), old.shear_at_node("kjc"))
+    assert np.isclose(d_new[1] - d_old[1], -(new.sheet.lateral_y + 73.0)) and np.isclose(d_new[0], d_old[0])
+    assert np.allclose(new.shear_at_node("kjc"), old.shear_at_node("kjc")) and np.allclose(new.shear_at_node("ajc"), old.shear_at_node("ajc"))   # below the knee nothing moves
+
+
+def test_an_unknown_hip_target_is_an_error():
+    with pytest.raises(ValueError, match="hip_target"):
+        register.make_registration(register.sheet_nodes(SNAP), nodes(), {"ajc": (0, -1), "kjc": (0, -1), "hjc": (0, -1)}, {"ajc": 1, "kjc": 1, "hjc": 1}, hip_target="dumas")
 
 
 def test_conform_changes_no_cross_section_a_slanted_cylinder_keeps_its_horizontal_area_and_ends_up_upright():
@@ -170,10 +195,10 @@ def test_conform_changes_no_cross_section_a_slanted_cylinder_keeps_its_horizonta
     ar = a.section(350.0 - 275.0).area()
     br = b.section(hi - float(reg.axial.forward(275.0))).area()
     assert abs(br - ar) / ar < 0.01                       # an ellipse of area pi R^2 / cos(theta), unchanged by the conform
-    for z in (200.0, 275.0, 350.0):                       # the section centre is on the sheet's lateral line from the knee to the hip
+    for z, want in ((200.0, sh.lateral_y), (275.0, 0.5 * (sh.lateral_y - 70.0)), (350.0, -70.0)):   # on the sheet's lateral line at the knee, unmoved at the hip (adr-0039 D2), linear between
         sec = b.section(hi - float(reg.axial.forward(z)))
         yy = np.broadcast_to(sec.y[None, :], sec.mask().shape)[sec.mask()]      # the centroid: the ellipse has no unique Chebyshev centre
-        assert abs(yy.mean() - sh.lateral_y) < 3.0
+        assert abs(yy.mean() - want) < 3.0
 
 
 def test_apply_moves_x_and_y_only_by_the_shear_and_z_only_by_the_axial_map():

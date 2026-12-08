@@ -66,9 +66,10 @@ is 56.7 mm behind the hip line. In the conformed mesh frame, relative to the hip
 -6.01 mm (stance with the ankle lean): the mesh's SJC is 37.9, 16.3 and 1.0 mm ahead of the model's, y and z agree. That is the trunk's x offset (memo 37) seen at the shoulder. A part that
 crosses the shoulder between the thorax body and the upper arm body is placed in two frames that disagree by that amount in the zero pose.
 
-**The hip.** The mesh's hip joint centres are 75.6 mm either side of its midline, the sheet's 92.43 mm (a 16.8 mm difference the shear does not remove: it moves the trunk, not the pelvis width). In
-the model frames the thigh sits 17.3 mm lateral of where the pelvis body's section ends at the hip plane; in the conformed mesh the two sections meet to 0.5 mm. The model's HJC is 86.5 mm inside
-the skin read in the thigh frame and 70.3 mm in the pelvis frame (`data/envelope/hip_registration.json`). A part near the hip should be placed against one of the two frames, not across both.
+**The hip.** Registration at the hip is mesh-native (adr-0039 D2, memo 97): the conform does not move the sculpt sideways at the hip, and the thigh frame's origin is the model's HJC, 87.8 mm
+from the midline (adr-0039 D1), placed in the unmoved sculpt. The hip-plane section centroid, 75.95 mm from the midline, is a soft-tissue centroid and not a joint centre (D3). The pelvis and
+thigh frames now read the same hip: the model's HJC is 74.7 mm inside the skin in the thigh frame and 74.8 mm in the pelvis frame, and the two sections meet at the hip plane to 0.4 mm
+(`data/envelope/hip_registration.json`). A part near the hip can be placed against either frame.
 
 The model's trunk stack and the mesh's trunk centre line are not the same line: memo 37 reports the offset at the LJC, TJC, CJC and SJC planes in the zero pose and in the design stance. A
 trunk part placed in the model frame is where the simulation puts it; whether the mesh's soft tissue is there is what the oracle's margin says.

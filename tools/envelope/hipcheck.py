@@ -1,20 +1,21 @@
-"""The hip registration check (volume-extractor brief 8, item 6b): report only, nothing is fixed.
+"""The hip registration check (volume-extractor brief 8, item 6b; adr-0039 D2 to D4): report only, nothing is fixed.
 
-The model puts the thigh's origin (its HJC) at the sheet's lateral offset from the pelvis origin; the mesh's hip joint centres are 75.6 mm either side of its midline (the sheet's: 92.43 mm), and
-the conform moves the legs to the sheet's lateral position and the trunk by the shear at the HJC node, a translation. Read in the model frames, the same physical hip is then two points 16.8 mm
-apart in the mesh. This reports, in the thigh frame and in the pelvis frame:
+Since adr-0039 D2 the conform does not move the sculpt sideways at the hip: the shear's lateral target at the HJC node is the hip-plane section's
+own centroid, and the thigh frame's origin is the model's HJC (the sheet's lateral offset, 87.8 mm, adr-0039 D1) placed in that unmoved sculpt.
+The pelvis body's origin is then on the midline (y = 0), and the same physical hip should read the same in both frames. This reports, in the
+thigh frame and in the pelvis frame:
 
   * the signed skin distance (positive inside) at the model's HJC;
   * the skin distance, lateral, at the HJC plane from the HJC;
   * the lateral extent of the right half of the pelvis section at its HJC plane against the thigh's at its own, placed where the model places it, and the same two extents in the conformed
-    mesh frame (where they are one surface and agree);
-  * the pelvis and thigh volumes under the other shear target (the mesh's own HJC section centroid, not the sheet's lateral offset): a translation, so no change expected, checked.
+    mesh frame;
+  * the hip-plane section centroid (adr-0039 D3: a soft-tissue centroid, not a joint centre; it used to be called the "mesh HJC") and the model's HJC minus it;
+  * the thigh's shear under adr-0039 and under the rejected status quo, and the pelvis and thigh volumes under the status-quo target (the shear's lateral target at the hip the sheet's
+    lateral offset): a translation of the trunk and a re-shear of the thigh, so no volume change expected, checked.
 
-The flag is the brief's: the two frames differ by more than 5 mm.
+The flag is the brief's, kept by adr-0039 D4: the two frames differ by more than 5 mm in any of the three quantities.
 """
 from __future__ import annotations
-
-import dataclasses
 
 import numpy as np
 
@@ -35,7 +36,7 @@ def _extent_y(sec, half: str | None = None):
     return float(ys.min()), float(ys.max())
 
 
-def frame_numbers(thigh: field.Segment, pelvis: field.Segment, lateral_y_mm: float, hjc_x_mm: float) -> dict:
+def frame_numbers(thigh: field.Segment, pelvis: field.Segment, lateral_y_mm: float, hjc_x_mm: float, section_centroid_y_mm: float | None = None) -> dict:
     """Everything of the report that comes from the two built bodies. `lateral_y_mm` is the sheet's signed lateral offset of the right HJC (negative), `hjc_x_mm` the model's HJC x ahead of its
     pelvis origin. Heights: the thigh's origin is its HJC plane (z = 0); the pelvis body's lower plane is at z = -length."""
     t_o, p_o = np.array(thigh.meta["origin_xyz"], float), np.array(pelvis.meta["origin_xyz"], float)
@@ -59,26 +60,35 @@ def frame_numbers(thigh: field.Segment, pelvis: field.Segment, lateral_y_mm: flo
         "lateral_extent_right_half_pelvis_frame_mm": {"pelvis_section": pmin, "thigh_section_placed_by_the_model": model_t, "step_model_frames": model_t - pmin,
                                                       "thigh_section_placed_by_the_mesh": mesh_t, "step_conformed_mesh": mesh_t - pmin},
         "origins_conformed_mm": {"thigh": [float(v) for v in t_o], "pelvis": [float(v) for v in p_o], "thigh_minus_pelvis_y": float(t_o[1] - p_o[1])},
-        "sheet_lateral_offset_mm": lateral_y_mm, "mesh_hjc_separation_from_midline_mm": float(abs(t_o[1] - p_o[1])),
-        "hip_spacing_difference_mm": float(abs(lateral_y_mm) - abs(t_o[1] - p_o[1])),
+        "sheet_lateral_offset_mm": lateral_y_mm,
         "section_station_in_mm": STEP_IN_MM,
     }
+    if section_centroid_y_mm is not None:                                                   # adr-0039 D3: the hip-plane section centroid, not a joint centre
+        out["hip_section_centroid_from_midline_mm"] = float(abs(section_centroid_y_mm))
+        out["model_hjc_minus_hip_section_centroid_mm"] = float(abs(lateral_y_mm) - abs(section_centroid_y_mm))
     out["flag"] = {"limit_mm": FLAG_MM, "frames_differ_by_more_than_limit": bool(abs(sd_p - sd_t) > FLAG_MM or abs(lat_p - lat_t) > FLAG_MM or abs(out["lateral_extent_right_half_pelvis_frame_mm"]["step_model_frames"]) > FLAG_MM),
                    "signed_distance": bool(abs(sd_p - sd_t) > FLAG_MM), "lateral_distance": bool(abs(lat_p - lat_t) > FLAG_MM), "step": bool(abs(out["lateral_extent_right_half_pelvis_frame_mm"]["step_model_frames"]) > FLAG_MM)}
     return out
 
 
-def alternative_target(root, mesh_path, voxel=2.0) -> dict:
-    """The thigh and pelvis volumes if the shear's lateral target were the mesh's own HJC section centroid instead of the sheet's lateral offset (the conform then does not move the leg
-    sideways at the hip). Builds both bodies again; the volumes are expected unchanged (a translation does not change a section or a length)."""
+def registration_numbers(root, mesh_path, voxel=2.0, rebuild_status_quo=True) -> dict:
+    """The live registration's hip numbers: the hip-plane section centroid (y, from the midline), the thigh's shear under adr-0039 D2 and under the
+    rejected status quo (the sheet's lateral offset as the hip's lateral target), and, with `rebuild_status_quo`, the thigh and pelvis bodies built
+    again under the status quo: their volumes are expected unchanged (the trunk is translated and the thigh re-sheared; no section changes)."""
     inp = trial.load_inputs(root, mesh_path)
     feats = trial.find_features(inp)
     reg = trial.make_registration(inp, feats, "chords")
-    own_y = float(reg.centroids["hjc"][1])
-    alt_sheet = dataclasses.replace(inp.sheet, lateral_y=own_y)
-    inp_alt = dataclasses.replace(inp, sheet=alt_sheet)
-    reg_alt = trial.make_registration(inp_alt, feats, "chords")
-    thigh = trial.build_segment(inp_alt, feats, reg_alt, "thigh", voxel)
+    old = trial.make_registration(inp, feats, "chords", hip_target="model")
+    out = {"hip_target": reg.hip_target, "hip_section_centroid_y_mm": float(reg.centroids["hjc"][1]),
+           "thigh_shear_mm": {"adr_0039": reg.summary()["shear_mm"]["thigh"], "status_quo": old.summary()["shear_mm"]["thigh"]},
+           "thigh_shear_deg": {"adr_0039": reg.summary()["shear_deg"]["thigh"], "status_quo": old.summary()["shear_deg"]["thigh"]}}
+    if rebuild_status_quo:
+        out["status_quo_shear_target"] = _bodies_under(root, inp, feats, old, voxel)
+    return out
+
+
+def _bodies_under(root, inp, feats, reg, voxel) -> dict:
+    thigh = trial.build_segment(inp, feats, reg, "thigh", voxel)
     table = masses.load_dumas_table1(root)
     raster = features.BodyRaster(inp.V, inp.F, inp.stature_mesh + 10.0, h=bodies.RASTER_MM)
     prof = decompose.profile(raster)
@@ -86,7 +96,7 @@ def alternative_target(root, mesh_path, voxel=2.0) -> dict:
     ax = bodies.axilla(prof, feats["crotch_apex_mm"])
     sh = {"ajc": inp.sheet.ajc, "kjc": inp.sheet.kjc, **trunk.sheet_nodes(inp.sheet)}
     sj = bodies.sjc(table, inp.sheet)
-    tm = bodies.trunk_map(inp_alt, reg_alt, table)
-    pelvis = bodies.build_body(inp_alt, raster, tm, "pelvis", names == "arms", sh, ax["level_mm"], sj["lateral_mm"], voxel)
-    return {"target_lateral_y_mm": own_y, "sheet_lateral_y_mm": inp.sheet.lateral_y, "thigh_volume_l": thigh.seg.volume(0.0) / 1e6, "pelvis_volume_l": pelvis.seg.volume(0.0) / 1e6,
-            "thigh_origin_y_mm": float(thigh.origin_xyz[1]), "pelvis_origin_y_mm": float(pelvis.origin_xyz[1])}
+    tm = bodies.trunk_map(inp, reg, table)
+    pelvis = bodies.build_body(inp, raster, tm, "pelvis", names == "arms", sh, ax["level_mm"], sj["lateral_mm"], voxel)
+    return {"hip_target": reg.hip_target, "target_lateral_y_mm": float(reg.shear.dy[-1] + reg.centroids["hjc"][1]), "thigh_volume_l": thigh.seg.volume(0.0) / 1e6,
+            "pelvis_volume_l": pelvis.seg.volume(0.0) / 1e6, "thigh_origin_y_mm": float(thigh.origin_xyz[1]), "pelvis_origin_y_mm": float(pelvis.origin_xyz[1])}

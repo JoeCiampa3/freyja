@@ -179,7 +179,7 @@ def run(p, args, root, label) -> int:
 
     # the trunk bodies (brief 5): built, accounted, designed and closed against the mesh volume
     tb = bodies.build(inp, feats, reg, table1, args.voxel)
-    trunk_sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "trunk": True, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
+    trunk_sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "trunk": True, "hip": reg.hip_target, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
     ruler_m, arm_sheet = ruler.load(root), arms.sheet_arm(root / "params/snapshot.csv")
     arm_R = arms.build_side(inp, tb, ruler_m, arm_sheet, "R", args.voxel)              # brief 8: the right arm is the product, the left is built for the comparison
     arm_L = arms.build_side(inp, tb, ruler_m, arm_sheet, "L", args.voxel)
