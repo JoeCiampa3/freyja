@@ -1,7 +1,7 @@
 """analysis/shoulder_demand.py (shoulder demand brief): gates G1 to G7, the conventions, and the units the measures are built from.
 
 Everything here is offline and deterministic. G3 loads sim/models/freyja.xml read-only through mujoco. The output tests read the committed
-data/shoulder/demand.json; G7 builds twice and compares both with it."""
+data/shoulder/demand.json; G7 builds twice, compares the two byte for byte and the build with it within float noise."""
 import importlib.util
 import json
 import math
@@ -12,6 +12,7 @@ import numpy as np
 import pytest
 import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 import yaml
+from testkit import attest  # json_differences, the float-noise comparison (memo 99b, F1)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -195,11 +196,14 @@ def test_g7_the_committed_file_is_attested_or_a_fresh_build():
 
 
 @testkit.all_only()
-def test_g7_two_builds_are_byte_identical_and_equal_the_committed_file():
+def test_g7_two_builds_are_byte_identical_and_match_the_committed_file_within_float_noise():
+    """Two builds on one machine, byte for byte; the committed file, which may have been built on another platform, within float noise
+    (CONVENTIONS section 7; memo 99 finding 1 and Joe's ruling F1): attest.json_differences, the bounds rebuild_or_attest uses."""
     a = sd.render(sd.build(ROOT))
     b = sd.render(sd.build(ROOT))
     assert a == b
-    assert a == OUT.read_text(encoding="utf-8")
+    diffs = attest.json_differences(json.loads(OUT.read_text(encoding="utf-8")), json.loads(a))
+    assert not diffs, diffs[:5]
 
 
 def test_the_script_refuses_any_argument():
