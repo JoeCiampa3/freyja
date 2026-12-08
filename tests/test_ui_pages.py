@@ -155,6 +155,7 @@ def test_the_agents_tab(tmp_path):
     const audit = $(".auditbox[data-audit='audit/1']");
     check("the audit shows its top ten of twelve", audit && audit.querySelectorAll("table.audit tbody tr").length === 10 && audit.textContent.includes("12 ranked findings"));
     check("the audit's first finding is rank 1 with its owner", audit && audit.querySelector("table.audit tbody tr").textContent.startsWith("12") && audit.querySelector("table.audit tbody tr").textContent.includes("Joe"));
+    check("backticked text in a cell is code, not raw backticks", audit && audit.querySelector("table.audit tbody td code") && audit.querySelector("table.audit tbody td code").textContent === "tools/x1.py:10" && !audit.querySelector("table.audit").textContent.includes("`"));
     await go("#/agents/" + D.good);
     const ap = $$(".sec-agents table.approaches tbody tr");
     check("the approaches are a table: id, title, state, Athena, why", ap.length === 2 && ap[0].dataset.id === "A1" && ap[0].textContent.includes("promising") && ap[0].textContent.includes("upheld") && ap[1].textContent.includes("pruned"), ap.map((r) => r.textContent));
@@ -176,4 +177,4 @@ def test_the_agents_tab(tmp_path):
     good_commit = git(root, "rev-parse", f"origin/exp/daedalus-{GOOD}").stdout.strip()[:9]
     out = app_page(tmp_path, app, targets, script, data={"good": GOOD, "bad": BAD, "good_commit": good_commit}, start="#/home")
     assert out["fails"] == [], out["fails"][:8]
-    assert out["checks"] == 19
+    assert out["checks"] == 20

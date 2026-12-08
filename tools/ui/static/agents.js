@@ -25,12 +25,17 @@
     return h("div", { class: "banner" }, h("b", null, what + " (" + problems.length + ")"), h("ul", { class: "problems" }, problems.map((p) => h("li", null, p))));
   }
 
+  /** A table cell's text with its `backticked` spans as code elements (DOM construction, no HTML). */
+  function inline(U, text) {
+    return String(text).split("`").map((part, i) => (i % 2 ? U.h("code", null, part) : part)).filter((x) => x !== "");
+  }
+
   function findingsTable(U, rows) {
     const { h } = U;
     return h("table", { class: "agt audit" },
       h("thead", null, h("tr", null, ["Rank", "Criterion", "Location", "Evidence", "Severity", "Owner"].map((c) => h("th", null, c)))),
-      h("tbody", null, rows.map((f) => h("tr", null, h("td", null, String(f.rank)), h("td", null, f.criterion), h("td", null, f.location),
-        h("td", null, f.evidence), h("td", { class: f.severity.toLowerCase() === "high" ? "bad" : null }, f.severity), h("td", null, f.owner)))));
+      h("tbody", null, rows.map((f) => h("tr", null, h("td", null, String(f.rank)), h("td", null, f.criterion), h("td", null, inline(U, f.location)),
+        h("td", null, inline(U, f.evidence)), h("td", { class: f.severity.toLowerCase() === "high" ? "bad" : null }, f.severity), h("td", null, f.owner)))));
   }
 
   async function listPage(main, live, U) {
