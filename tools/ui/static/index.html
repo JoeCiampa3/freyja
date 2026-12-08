@@ -328,6 +328,17 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-tools .tchk i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 2px; }
 .sec-tools .tgates { padding-left: 16px; margin: 0 0 8px; }
 .sec-tools .tgates .bad { color: var(--bad); font-weight: 600; }
+.sec-agents { padding: 14px 18px; max-width: 1200px; }
+.sec-agents h1 { font-family: var(--serif); font-size: 22px; margin: 0 0 6px; }
+.sec-agents h2.sec { margin-top: 18px; }
+.sec-agents table.agt { border-collapse: collapse; width: 100%; font-size: 13px; }
+.sec-agents table.agt th, .sec-agents table.agt td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.sec-agents table.agt th { color: var(--muted); font-weight: 600; }
+.sec-agents .bad { color: var(--bad); font-weight: 600; }
+.sec-agents .pill { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 9px; font-size: 11.5px; }
+.sec-agents ul.findings, .sec-agents ul.problems { padding-left: 18px; margin: 4px 0; }
+.sec-agents .links a { margin-right: 8px; font-family: var(--mono); font-size: 11.5px; }
+.sec-agents pre.atext { white-space: pre-wrap; font-size: 12.5px; background: var(--panel2); padding: 10px; border-radius: 5px; }
 
 /* ---- data views (T16), inside the file page */
 .sec-files .dataview { font-size: 13px; }
@@ -439,6 +450,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <a href="#/body" data-sec="body">Body</a>
     <a href="#/library/decisions" data-sec="library">Library</a>
     <a href="#/files" data-sec="files">Files</a>
+    <a href="#/agents" data-sec="agents">Agents</a>
     <details id="toolsmenu"><summary>Tools</summary><div class="menu"><a href="#/tools/trunk-joints" data-sec="tools">Trunk joints in the sculpt</a></div></details>
   </nav>
   <a id="rework" href="#/thread" hidden></a>
@@ -475,6 +487,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <script src="/static/graph-render.js"></script>
 <script src="/static/body.js"></script>
 <script src="/static/tools.js"></script>
+<script src="/static/agents.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

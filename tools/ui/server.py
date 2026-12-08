@@ -10,6 +10,8 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/ (their one home each)
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
+    GET  /api/ui/agents...  the Agents tab (agent team brief 2, T8; agentsview.py): the goal and audit branches (/api/ui/agents), one goal
+                            (/goal?id=), a file at a goal or audit branch (/show?ref=&path=), from remote-tracking refs as they are; no fetch
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
@@ -34,7 +36,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import body, home, library, peek, repo, search, threadview, trunkview, views
+from . import agentsview, body, home, library, peek, repo, search, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -57,6 +59,12 @@ _json = rmserver._json
 _error = rmserver._error
 OWN_API = ("/api/ui/", "/api/thread/", "/api/library/", "/api/body")
 POLL_SECONDS = 2.0  # the change poll's interval (G-A11: at most 50 ms of work per cycle on the real repo)
+
+
+def _one_q(query, key) -> str:
+    """A query parameter given once, else "" (the route then answers 400)."""
+    vals = query.get(key) or []
+    return vals[0] if len(vals) == 1 else ""
 
 
 class App:
@@ -103,6 +111,10 @@ class App:
             "/api/library/requirements": ("GET", lambda q, h: _json(200, library.requirements_doc(self))),
             "/api/body": ("GET", lambda q, h: _json(200, body.body_doc(self))),
             "/api/ui/tools/trunk-joints": ("GET", lambda q, h: _json(*trunkview.trunk_joints_doc(self))),  # the Tools menu (record 0040, proposed)
+            # the Agents tab (agent team brief 2, T8): goal and audit branches as this clone's remote-tracking refs have them; no fetch
+            "/api/ui/agents": ("GET", lambda q, h: _json(200, agentsview.list_doc(self.root))),
+            "/api/ui/agents/goal": ("GET", lambda q, h: _json(*agentsview.goal_doc(self.root, _one_q(q, "id")))),
+            "/api/ui/agents/show": ("GET", lambda q, h: _json(*agentsview.show_doc(self.root, _one_q(q, "ref"), _one_q(q, "path")))),
         })
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S

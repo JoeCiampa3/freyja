@@ -455,3 +455,30 @@ def test_fy_agents_is_wired():
     sys.path.insert(0, str(ROOT / "tools"))
     from fy import cli as fy_cli
     assert "agents" in fy_cli.build_parser()._subparsers._group_actions[0].choices
+
+
+BRIEF2 = ROOT / "docs" / "briefs" / "architecture" / "agent-team-brief2.md"
+
+
+@pytest.mark.skipif(not BRIEF2.is_file(), reason="agent team brief 2 has been replaced")
+def test_g_b3_claude_md_carries_t10s_paragraph_verbatim_after_tracks():
+    """Brief 2, T10 and G-B3: the quoted Agents paragraph, byte for byte, directly after the Tracks paragraph."""
+    want = next(ln[2:] for ln in BRIEF2.read_text(encoding="utf-8").splitlines() if ln.startswith("> Agents. Sessions run as one of four roles"))
+    paras = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").split("\n\n")
+    i = next(k for k, p in enumerate(paras) if p.startswith("Tracks. "))
+    assert paras[i + 1] == want
+
+
+def test_g_b3_conventions_carries_every_agent_row():
+    """Brief 2, T10 and G-B3: brief 1 T11's rows less `.fy-cache/agents/` (dropped by brief 2) and `docs/agents/reports/` (no brief
+    creates it; memo 98b asks Joe), plus `experiments/<id>/status.json`, the Agents tab and `fy agents fetch`."""
+    text = (ROOT / "CONVENTIONS.md").read_text(encoding="utf-8")
+    rows = {m.group(1): m.group(0) for m in re.finditer(r"^\| `([^`]+)` \|.*$", text, re.M)}
+    for d in ("docs/agents/", "docs/audits/", "docs/briefs/daedalus/", "tools/agents/", "experiments/<id>/"):
+        assert d in rows, d
+    assert "status.json" in rows["experiments/<id>/"] and "exp/daedalus-<id>" in rows["experiments/<id>/"]
+    assert "audit/<n>" in rows["docs/audits/"] and "heimdall-prompt.md" in rows["docs/audits/"] and "Heimdall" in rows["docs/audits/"]
+    assert "`fy agents fetch`" in rows["tools/agents/"]
+    assert "Agents tab" in rows["tools/ui/"]
+    assert ".fy-cache/agents/" not in rows
+    assert "docs/agents/frozen.md" in text and "Frozen and negotiable" in text

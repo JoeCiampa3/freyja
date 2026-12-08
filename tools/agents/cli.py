@@ -7,6 +7,9 @@
     fy agents collect <goal-id> --round N       copy Athena's review-N.md from the scratch copy onto the branch, unedited
     fy agents verdicts <goal-id> [--json]       stable | cap | budget | continue, from the reviews, the ticket and status.json
     fy agents status-check <goal-id>            validate experiments/<id>/status.json; exit 1 on a problem
+    fy agents fetch                             fetch the goal and audit branches from origin into their remote-tracking refs and say
+                                                which changed (brief 2, T8): the only command that fetches; the app's Agents tab reads
+                                                the refs as they are
 """
 from __future__ import annotations
 
@@ -18,6 +21,9 @@ from pathlib import Path
 
 from . import layout, package, status, ticket, verdicts
 
+FETCH_REFSPECS = ("+refs/heads/exp/daedalus-*:refs/remotes/origin/exp/daedalus-*", "+refs/heads/audit/*:refs/remotes/origin/audit/*")
+FETCH_PATTERNS = ("refs/remotes/origin/exp/daedalus-*", "refs/remotes/origin/audit/*")
+
 
 def find_root(start) -> Path | None:
     start = Path(start).resolve()
@@ -27,9 +33,43 @@ def find_root(start) -> Path | None:
     return None
 
 
+def _agent_refs(root) -> dict:
+    out = subprocess.run(["git", "for-each-ref", "--format=%(refname) %(objectname)", *FETCH_PATTERNS], cwd=root, capture_output=True,
+                         text=True, check=True).stdout
+    return dict(line.split(" ", 1) for line in out.splitlines())
+
+
+def fetch(root) -> int:
+    """git fetch origin with the goal and audit refspecs only, then one line per ref: new, updated (old..new), unchanged; and a ref that
+    is still here but no longer on origin is left as it is (no prune) and said so by git's own output, which passes through."""
+    before = _agent_refs(root)
+    r = subprocess.run(["git", "fetch", "origin", *FETCH_REFSPECS], cwd=root, capture_output=True, text=True)
+    for line in (r.stderr or "").splitlines():
+        print(f"git: {line}")
+    if r.returncode != 0:
+        print(f"fy agents fetch: git fetch exited {r.returncode}", file=sys.stderr)
+        return 1
+    after = _agent_refs(root)
+    n = {"new": 0, "updated": 0, "unchanged": 0}
+    for ref in sorted(after):
+        branch = ref[len("refs/remotes/origin/"):]
+        if ref not in before:
+            print(f"new {branch} {after[ref][:9]}")
+            n["new"] += 1
+        elif before[ref] != after[ref]:
+            print(f"updated {branch} {before[ref][:9]}..{after[ref][:9]}")
+            n["updated"] += 1
+        else:
+            print(f"unchanged {branch}")
+            n["unchanged"] += 1
+    print(f"fy agents fetch: {n['new']} new, {n['updated']} updated, {n['unchanged']} unchanged")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="fy agents", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("fetch").add_argument("--root", default=None)
     for name in ("new", "package", "collect", "verdicts", "status-check"):
         p = sub.add_parser(name)
         p.add_argument("goal")
@@ -55,6 +95,8 @@ def main(argv=None, default_root=None) -> int:
     if root is None:
         print("fy agents: no repo root", file=sys.stderr)
         return 2
+    if ns.cmd == "fetch":
+        return fetch(root)
     try:
         if ns.cmd == "new":
             if ns.branch:
