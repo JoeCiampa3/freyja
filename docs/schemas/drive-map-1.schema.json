@@ -1,0 +1,35 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "drive-map-1.schema.json",
+ "title": "drive-map/1: a joint's generated actuator map (adr-0035 D7(c))",
+ "description": "Generated: data/drives/<joint id>.json by `fy drive map <joint id>`, tracked, banner keys, no timestamps. Per case and trial, every element's output samples (theta and omega per kinematics row, tau per trial, per friction variant from the first element with friction on), the sample spacing, and per element its ratio and eta ranges. No statistic that depends on a candidate (adr-0009 D3).",
+ "type": "object",
+ "required": ["schema", "generated_by", "inputs", "joint", "drive_file", "hinges", "sides", "chain", "cases", "summary", "ports", "checks", "consumes", "rounding_decimals"],
+ "properties": {
+  "schema": {"const": "drive-map/1"},
+  "generated_by": {"type": "string", "pattern": "^tools/drives "},
+  "inputs": {"type": "string", "pattern": "^sha256:[0-9a-f]{12}$"},
+  "joint": {"type": "string"},
+  "drive_file": {"type": "string"},
+  "hinges": {"type": "array", "items": {"type": "string"}},
+  "sides": {"type": "object", "required": ["authored", "mirrored", "rule"]},
+  "chain": {"type": "array", "items": {"type": "object", "required": ["id", "type", "input", "params"]}},
+  "cases": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": ["recurrence", "entry", "s", "n_trials", "kinematics", "trials"],
+    "properties": {
+     "s": {"type": "array", "items": {"type": "number"}},
+     "kinematics": {"type": "array", "items": {"type": "object", "required": ["id", "T_s", "dt_s", "theta", "omega"]}},
+     "trials": {"type": "array", "items": {"type": "object", "required": ["index", "kin", "tau"]}}
+    }
+   }
+  },
+  "summary": {"type": "object", "additionalProperties": {"type": "object", "required": ["type", "eta_range"]}},
+  "ports": {"type": "object", "additionalProperties": {"type": "object", "required": ["element", "chain", "cases"]}},
+  "checks": {"type": "object", "required": ["power_balance"]},
+  "consumes": {"type": "array", "items": {"type": "string"}},
+  "rounding_decimals": {"type": "object"}
+ }
+}
