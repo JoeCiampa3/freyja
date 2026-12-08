@@ -268,6 +268,28 @@ def _memo_lines(root) -> list:
     return [f"- {n}" for n in names[-MEMOS_LISTED:]] + ([f"({len(older)} older memos not listed)"] if older else [])
 
 
+BRIEFS_LISTED_PER_DIR = 5
+
+
+def _brief_lines(root, current) -> list:
+    """docs/briefs, recursively and sorted by path; a subdirectory holding more than BRIEFS_LISTED_PER_DIR files lists only the current briefs
+    in it, then a count of the rest (memo 98: every new brief added a line until the file passed MAX_LINES)."""
+    names = _names(root, "docs/briefs", recursive=True)
+    current = {Path(p).as_posix().removeprefix("docs/briefs/") for p in current}
+    by_dir = {}
+    for n in names:
+        by_dir.setdefault(n.rsplit("/", 1)[0] if "/" in n else "", []).append(n)
+    out = []
+    for d in sorted(by_dir):
+        files = by_dir[d]
+        if not d or len(files) <= BRIEFS_LISTED_PER_DIR:
+            out += [f"- {n}" for n in files]
+            continue
+        shown = [n for n in files if n in current]
+        out += [f"- {n}" for n in shown] + [f"({len(files) - len(shown)} other files in {d}/ not listed)"]
+    return out
+
+
 def roadmap_line(root) -> str:
     """One line for the roadmap: node count, frontier size and error count, computed from roadmap/nodes under root (tools/roadmap)."""
     tools = str(REPO / "tools")
@@ -336,7 +358,7 @@ def generate(root=None, run=True, runner=None) -> str:
     out += ["", "## Known failing (xfail)", ""] + (_xfails(root) or ["none"])
     out += ["", "## Latest run per scenario", ""] + [f"- {r}" for r in _latest_runs(root)] + [
         "", "## Latest gait record", "", _latest_gait(root), "", "## docs/memos", ""] + _memo_lines(root) + [
-        "", "## docs/briefs", ""] + [f"- {n}" for n in _names(root, "docs/briefs", recursive=True)]
+        "", "## docs/briefs", ""] + _brief_lines(root, paths.values())
     tracked = [f for f in _git(root, "ls-files").splitlines() if f != STATE_FILE]
     out += ["", f"Tracked files: {len(tracked)} ({STATE_FILE} not counted)", ""]
     if len(out) > MAX_LINES:
