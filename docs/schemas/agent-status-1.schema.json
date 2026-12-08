@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-status-1",
+  "title": "agent-status/1: a Daedalus goal's status file, experiments/<id>/status.json (agent team brief 2, T4)",
+  "description": "Kept current on the goal's branch by Daedalus and checked by `fy agents status-check <goal-id>` before every push. No timestamps (CONVENTIONS rule 2): updated_commit stands in for time.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "goal", "title", "phase", "placement", "models", "approaches", "findings", "questions", "rounds", "clock", "updated_commit"],
+  "properties": {
+    "schema": {"const": "agent-status/1"},
+    "goal": {"type": "string", "pattern": "^dg-[0-9]{3}-[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "phase": {"$ref": "#/$defs/phase"},
+    "placement": {"type": "string", "pattern": "^(cloud|pc: .+)$"},
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["daedalus", "athena"],
+      "properties": {
+        "daedalus": {"type": "string", "minLength": 1},
+        "athena": {"type": "string", "minLength": 1}
+      }
+    },
+    "approaches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "idea", "state", "why", "athena", "links"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^A[0-9]+$"},
+          "title": {"type": "string", "minLength": 1},
+          "idea": {"type": "string", "minLength": 1},
+          "state": {"enum": ["proposed", "pruned", "approved", "running", "promising", "disproven", "abandoned"]},
+          "why": {"type": "string"},
+          "athena": {"oneOf": [{"$ref": "#/$defs/verdict"}, {"type": "null"}]},
+          "links": {"$ref": "#/$defs/links"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "verdict", "links"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "verdict": {"oneOf": [{"$ref": "#/$defs/verdict"}, {"type": "null"}]},
+          "links": {"$ref": "#/$defs/links"}
+        }
+      }
+    },
+    "questions": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 1}},
+    "rounds": {"type": "integer", "minimum": 0},
+    "clock": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/phase"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["minutes", "turns"],
+        "properties": {
+          "minutes": {"type": "number", "minimum": 0},
+          "turns": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "updated_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}
+  },
+  "$defs": {
+    "phase": {"enum": ["p1-explore", "j1-awaiting-joe", "p2-execute", "p3-review", "p4-report", "j2-awaiting-joe", "closed"]},
+    "verdict": {"enum": ["upheld", "weakened", "refuted", "untested"]},
+    "links": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "examples": [
+    {
+      "schema": "agent-status/1",
+      "goal": "dg-000-toy",
+      "title": "Largest cylinder in the upper arm",
+      "phase": "p3-review",
+      "placement": "cloud",
+      "models": {"daedalus": "fable", "athena": "opus"},
+      "approaches": [
+        {"id": "A1", "title": "Axial grid", "idea": "Coarse grid over radius and length along the segment axis, then refine.", "state": "promising",
+         "why": "Volume 0.5 L at the ticket's shell, reproduced by Athena.", "athena": "upheld", "links": ["experiments/dg-000-toy/package/claims.md"]},
+        {"id": "A2", "title": "Tilted axis", "idea": "Let the axis tilt a few degrees.", "state": "pruned", "why": "Back of envelope: under 1% gain.", "athena": null, "links": []}
+      ],
+      "findings": [
+        {"text": "The binding section is the elbow end.", "verdict": "upheld", "links": ["experiments/dg-000-toy/package/claims.md"]}
+      ],
+      "questions": [],
+      "rounds": 1,
+      "clock": {"p1-explore": {"minutes": 20, "turns": 12}, "p2-execute": {"minutes": 40, "turns": 30}, "p3-review": {"minutes": 15, "turns": 6}},
+      "updated_commit": "0e46108"
+    }
+  ]
+}
