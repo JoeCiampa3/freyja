@@ -53,9 +53,14 @@ GLOBAL_RULES = (
     ("*.jsonl", "a session transcript"),
     ("*transcript*", "a session transcript"),
     ("tools/agents/plants/*", "a planted flaw"),
+    ("tools/agents/*", "the loop's own tooling (it names the plant mechanism)"),
+    ("tests/test_agents.py", "the loop's own tests"),
+    ("tests/agents_toy_*", "the toy goal's independent check"),
     ("docs/briefs/architecture/agent-team-*", "describes the referee loop and its planted flaw"),
     ("docs/memos/*agent-team*", "reports on the referee loop"),
 )
+# docs/agents/: Athena's copy keeps only her own prompt template and the frozen list her prompt points to
+DOCS_AGENTS_KEPT = ("docs/agents/athena-prompt.md", "docs/agents/frozen.md")
 FORBIDDEN_NAMES = ("ledger.md", "ideas.md")
 FORBIDDEN_DIRS = ("responses", "logs")
 
@@ -67,6 +72,8 @@ def excluded_by(rel: str, goal: str) -> str | None:
             return why
     if rel.startswith("experiments/") and not rel.startswith(f"experiments/{goal}/"):
         return "another goal's files"
+    if rel.startswith("docs/agents/") and rel not in DOCS_AGENTS_KEPT:
+        return "the other roles' charters and notes on the loop"
     for pat, why in GLOBAL_RULES:
         if fnmatch.fnmatchcase(rel, pat):
             return why
