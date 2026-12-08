@@ -21,7 +21,9 @@ what is not the repo's or external):
                            while it collects the named file: the conftest.py and __init__.py it looks for are probes.
     ["m", path]            a directory listed by importlib.metadata's distribution scan (every sys.path entry): keyed by its .dist-info,
                            .egg-info and .pth names only (Amendment 3, AC3)
-    ["p", path, exists]    an existence probe: os.stat or os.lstat (pathlib's exists, is_file and is_dir and os.path's go through them),
+    ["p", path, exists]    an existence probe: os.stat or os.lstat (pathlib's exists, is_file and is_dir go through them in 3.13), os.path's
+                           isfile, isdir, exists, lexists, islink and isjunction (native on Windows since 3.12, so wrapped themselves; see
+                           PATH_PROBES), each with whether the path exists, not with the function's answer,
                            and every place the import system would look for a module it was asked for (the name as a directory and with
                            each source, bytecode and extension suffix, in each directory it searches), so that a new file that would
                            shadow an import selects the test
@@ -252,6 +254,33 @@ class Recorder:
                 pass
             finally:
                 self.busy = False
+
+    def path_probe(self, path, answer, follow):
+        """An os.path existence function's call (see PATH_PROBES): recorded with whether the path exists, as an os.stat probe is, and not
+        with the function's own answer. Every one of them answers True only for a path that exists; on False, the real stat (or lstat for
+        the functions that do not follow a link) decides."""
+        if isinstance(path, int):
+            return  # a descriptor (os.path.exists takes one) is not a path
+        with self.lock:
+            if self.busy:
+                return
+            self.busy = True
+            try:
+                a = self.path(path)
+                if a is not None:
+                    exists = True if answer else self._exists(path, follow)
+                    self.emit(["p", a, exists])
+            except Exception:
+                pass
+            finally:
+                self.busy = False
+
+    def _exists(self, p, follow) -> bool:
+        try:
+            (self.real_stat if follow else self.real_lstat)(p)
+            return True
+        except (OSError, ValueError):
+            return False
 
     def model_load(self, path, xml):
         """Record what a MuJoCo load of `path` reads (see model_files); `xml` is False for a compiled .mjb, which reads only itself."""
@@ -501,8 +530,42 @@ def _wrap(real, rec):
     return stat
 
 
+# os.path's existence functions (tracer probes brief 1, T1). Since Python 3.12, Windows' ntpath answers these in C (nt._path_isfile and the
+# others) without calling os.stat, so the stat wrappers above never see them, nor the pathlib methods that call them (is_junction in 3.13;
+# exists, is_file, is_dir and is_symlink from 3.14). The value is True when the function follows a link (stat) and False when it looks at
+# the link itself (lstat), which decides what "exists" means when its answer is False.
+PATH_PROBES = {"isfile": True, "isdir": True, "exists": True, "lexists": False, "islink": False, "isjunction": False}
+
+
+def _wrap_path(real, rec, follow):
+    def probe(path, *args, **kw):
+        out = real(path, *args, **kw)
+        rec.path_probe(path, out, follow)
+        return out
+    probe.__name__, probe.__doc__, probe.__wrapped__ = getattr(real, "__name__", "probe"), getattr(real, "__doc__", None), real
+    return probe
+
+
+def patch_os_path(rec):
+    """Wrap PATH_PROBES on os.path and on both ntpath and posixpath, wherever the function exists (isjunction from 3.12). A module that
+    imports one of them after this (`from os.path import isfile`) gets the wrapper; one bound before the tracer started keeps the real one,
+    and at the shim's start no module but ntpath and posixpath holds one (memo 99)."""
+    import ntpath
+    import posixpath
+    mods = []
+    for m in (os.path, ntpath, posixpath):
+        if all(m is not k for k in mods):
+            mods.append(m)
+    for m in mods:
+        for name, follow in PATH_PROBES.items():
+            real = getattr(m, name, None)
+            if real is None or hasattr(real, "__wrapped__"):
+                continue
+            setattr(m, name, _wrap_path(real, rec, follow))
+
+
 def start(dirs):
-    """Install the tracer in this process: the audit hook, the stat wrappers and the import probe. Once per process."""
+    """Install the tracer in this process: the audit hook, the stat and os.path wrappers and the import probe. Once per process."""
     global _rec
     if _rec is not None:
         return _rec
@@ -513,6 +576,7 @@ def start(dirs):
     os.lstat = _wrap(rec.real_lstat, rec)
     sys.meta_path.insert(0, ImportProbe)
     sys.meta_path.insert(1, MujocoHook)
+    patch_os_path(rec)  # after the import probe, so that its own imports are probed like any other
     inject(os.environ)
     import atexit
     atexit.register(rec.close)

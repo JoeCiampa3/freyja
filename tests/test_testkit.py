@@ -202,6 +202,57 @@ def test_the_tracer_records_reads_writes_listings_and_existence_probes(tmp_path,
     assert not raw["u"] and not raw["g"]
 
 
+PATH_PROBES = ("isfile", "isdir", "exists", "lexists", "islink", "isjunction")
+PATHLIB_PROBES = ("exists", "is_file", "is_dir", "is_symlink", "is_junction", "lexists")  # lexists: exists(follow_symlinks=False)
+
+
+def test_the_os_path_and_pathlib_existence_functions_are_probes_recorded_with_whether_the_path_exists(tmp_path):
+    """Tracer probes brief 1, T1. Since Python 3.12, Windows' ntpath answers isfile, isdir, exists, lexists, islink and isjunction in C
+    (nt._path_isfile and the others), never through os.stat. Each is called through os.path and through pathlib on a present file, a
+    present directory and an absent path, each its own path so that no probe hides another, and every probe records whether the path
+    exists, whatever the function answered (isfile on a directory, islink on a plain file: the path exists)."""
+    t = tmp_path / "p"
+    t.mkdir()
+    calls, expected = [], {}
+    for via, names in (("os", PATH_PROBES), ("pl", PATHLIB_PROBES)):
+        for name in names:
+            for kind in ("file", "dir", "absent"):
+                p = t / f"{via}_{name}_{kind}"
+                if kind == "file":
+                    p.write_text("x")
+                elif kind == "dir":
+                    p.mkdir()
+                expected[os.path.normcase(str(p))] = kind != "absent"
+                if via == "pl":
+                    calls.append(f"pathlib.Path({str(p)!r}).exists(follow_symlinks=False)" if name == "lexists"
+                                 else f"getattr(pathlib.Path({str(p)!r}), {name!r}, lambda: None)()")
+                else:
+                    calls.append(f"getattr(os.path, {name!r}, lambda p: None)({str(p)!r})")
+    code = ("import os, pathlib, ntpath, posixpath\n" + "\n".join(calls) + "\n"
+            f"names = {PATH_PROBES!r}\n"
+            "bare = [f'{m.__name__}.{n}' for m in (os.path, ntpath, posixpath) for n in names\n"
+            "        if hasattr(m, n) and not hasattr(getattr(m, n), '__wrapped__')]\n"
+            "assert not bare, bare\n")
+    raw = traced(tmp_path, code)
+    probes = {os.path.normcase(k): v for k, v in raw["p"].items()}
+    if not hasattr(os.path, "isjunction"):  # before Python 3.12 there is no isjunction to probe
+        expected = {k: v for k, v in expected.items() if "_isjunction_" not in k and "_is_junction_" not in k}
+    missing = sorted(os.path.basename(k) for k in expected if k not in probes)
+    assert not missing, f"no probe recorded for {missing}"
+    wrong = sorted(os.path.basename(k) for k, v in expected.items() if probes[k] is not v)
+    assert not wrong, f"probe value is not whether the path exists for {wrong}"
+    assert not raw["u"]
+
+
+def test_a_path_probe_through_a_descriptor_or_a_wrapped_function_called_twice_records_one_probe(tmp_path, tree):
+    """A descriptor is not a path, so it records nothing; the second call of another function on the same path keeps the first answer."""
+    code = (f"import os\nfd = os.open({str(tree / 'data.txt')!r}, os.O_RDONLY)\nos.path.exists(fd)\nos.close(fd)\n"
+            f"os.path.isfile({str(tree / 'data.txt')!r})\nos.path.isdir({str(tree / 'data.txt')!r})\n")
+    raw = traced(tmp_path, code)
+    probes = {os.path.normcase(k): v for k, v in raw["p"].items() if os.path.normcase(str(tree)) in os.path.normcase(k)}
+    assert probes == {os.path.normcase(str(tree / "data.txt")): True}
+
+
 def test_an_import_is_a_read_of_its_source_even_from_bytecode_and_records_where_a_shadowing_module_would_be_found(tmp_path, tree):
     code = f"import sys\nsys.path[:0] = [{str(tree / 'listed')!r}, {str(tree)!r}]\nimport pkg.mod\n"
     import compileall
@@ -489,6 +540,32 @@ def test_git_rev_list_is_keyed_like_log(repo):
     assert k2 != k
     git(repo, "commit", "-q", "-m", "a")
     assert _gk(repo, "rev-list", "--count", "HEAD") != k2
+
+
+def test_git_for_each_ref_is_keyed_by_the_refs_and_not_by_the_working_tree_and_leaves_its_file_traceable(repo):
+    """Tracer probes brief 1, T2 (memo 98b, finding 4): for-each-ref lists refs and fields of the objects they name, which a ref's object
+    id fixes, so the refs (show-ref) and HEAD key it, as they key rev-parse, log, show and rev-list."""
+    args = ("for-each-ref", "--format=%(refname)%00%(objectname)%00%(committerdate:iso-strict)", "refs/heads", "refs/remotes/origin/exp/")
+    k = _gk(repo, *args)
+    assert k is not None
+    (repo / "src" / "a.txt").write_text("edited")
+    (repo / "untracked.txt").write_text("u")
+    assert _gk(repo, *args) == k  # the working tree is not a ref
+    seen = {k}
+    for edit in (lambda: git(repo, "branch", "side"),                                              # a new ref
+                 lambda: git(repo, "commit", "-q", "--allow-empty", "-m", "e"),                     # a ref moves
+                 lambda: git(repo, "update-ref", "refs/remotes/origin/exp/daedalus-x", "HEAD")):   # a remote-tracking ref, as the Agents tab lists
+        before = now if len(seen) > 1 else k
+        edit()
+        now = _gk(repo, *args)
+        assert now not in seen, f"edit {len(seen)} left the key unchanged"
+        seen.add(now)
+    git(repo, "update-ref", "-d", "refs/remotes/origin/exp/daedalus-x")
+    assert _gk(repo, *args) == before  # its removal: the same refs as before it, so the same key
+    (repo / "tests" / "test_x.py").write_text(TEST_FILE)
+    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "u": set(), "c": set(), "processes": 1, "g": {(str(repo), args)}}
+    rec = deps.record(repo, raw, "tests/test_x.py", deps.Hasher(repo), "b", {}, {}, 0, 0)
+    assert rec["untraceable"] == [] and rec["git"] == {json.dumps(["", list(args)]): _gk(repo, *args)}
 
 
 def test_any_other_git_subcommand_in_the_repo_leaves_its_file_untraceable_and_one_outside_the_repo_is_not_keyed(repo, tmp_path):
@@ -788,6 +865,49 @@ def test_all_runs_everything_writes_last_all_and_reports_a_trace_hole(suite, mon
     last = runner.last_all(suite)
     assert last["head"] == git(suite, "rev-parse", "HEAD").strip() and last["tree_key"] == testkit.tree_key(suite)
     assert last["outcomes"]["tests/test_a.py::test_env_a"] == "failed" and last["outcomes"]["checks/test_c.py::test_check"] == "passed"
+
+
+HELD = """import os, pytest
+
+ALL = os.environ.get("FY_TEST_ALL") == "1"  # attest.ALL_ENV, the switch all_only reads
+BROKEN = os.environ.get("FY_UNKEYED_TEST_VAR") == "e"  # unkeyed: the record of this file still holds when it is set
+
+
+def test_held():
+    assert not BROKEN  # (a) passed in the record, fails now: a hole
+
+
+@pytest.mark.skipif(not ALL, reason="all_only")
+def test_all_only():
+    assert False  # (b) skipped in the record, runs only under --all and fails there: not a hole
+
+
+if BROKEN:
+    def test_new():
+        assert False  # (c) absent from the record: not a hole
+"""
+
+
+def test_all_reports_a_hole_only_for_a_test_the_held_record_has_passed(suite, monkeypatch):
+    """memo 99 finding 2, Joe's ruling F2: a failure under --all in a file whose record held is a trace hole only when the held record has
+    that test as passed. A test the record has skipped (an all_only test outside --all) or does not have at all is no hole."""
+    (suite / "tests" / "test_e.py").write_text(HELD)
+    go(suite)
+    held = deps.load(suite)["tests/test_e.py"]["outcomes"]
+    assert held == {"tests/test_e.py::test_held": "passed", "tests/test_e.py::test_all_only": "skipped"}
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", "e")
+    assert go(suite)[0].ran == {}  # the record holds
+    res, said = go(suite, mode="all")
+    ran = res.ran["tests/test_e.py"].outcomes
+    assert ran == {"tests/test_e.py::test_held": "failed", "tests/test_e.py::test_all_only": "failed",
+                   "tests/test_e.py::test_new": "failed"}
+    assert res.holes == [("tests/test_e.py::test_held", "tests/test_e.py")]
+    shown = [line for line in said if line.startswith("TRACE HOLE")]
+    assert shown == ["TRACE HOLE tests/test_e.py::test_held (the record's reads are in .fy-cache/trace-holes.txt)"]
+    assert {"FAILED tests/test_e.py::test_all_only", "FAILED tests/test_e.py::test_new"} <= set(said)
+    holes = (suite / ".fy-cache" / "trace-holes.txt").read_text(encoding="utf-8")
+    assert [line for line in holes.splitlines() if line.startswith("TRACE HOLE")] == [
+        "TRACE HOLE tests/test_e.py::test_held: its file's record held on this tree and recorded it passed; reads of that record:"]
 
 
 def test_all_ignores_and_rewrites_every_record(suite):
