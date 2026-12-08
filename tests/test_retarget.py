@@ -254,7 +254,7 @@ def test_hip_midpoint_of_the_model_follows_the_dataset_hip_midpoint_scaled(model
     got = retarget.model_hip_mid(model, q)
     assert got[:2] == pytest.approx(expected[:2], abs=1e-9)
     # an offset between the two origins really exists: 74 mm and 69 mm in the dataset, 57 mm and 98 mm in Freyja
-    assert retarget.model_hip_offset(model) == pytest.approx([0.0566, 0.0, -0.0975], abs=2e-4)
+    assert retarget.model_hip_offset(model) == pytest.approx([0.0569, 0.0, -0.0981], abs=2e-4)   # [0.0566, 0, -0.0975] before the adr-0040 D6 k re-closure (memo 96)
 
 
 @data_needed
