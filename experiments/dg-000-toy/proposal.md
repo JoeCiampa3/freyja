@@ -46,3 +46,5 @@ r^2 for L. Upper bound on any cylinder: the inner volume at t = 5, 0.835 L (`upp
 
 Mark each approach `approve`, `prune` or `modify: <text>`, and set the order.
 
+Answered on the J1 card by Joe's tap, 2026-12-08 17:34 UTC (after P2 and P3 had run on the recommended option): A1 approve, A2 approve, in that order. A3 and A4 stay pruned. This matches what was run.
+
