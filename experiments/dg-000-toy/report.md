@@ -53,5 +53,8 @@ No negotiable item was crossed (the ticket lists none).
 
 ## Models, rounds, clock
 
-Daedalus Opus 5.5; Athena Sonnet (rounds 1 to 3, 6.3, 7.4 and 16.9 min each). Rounds 3, stop: cap. Wall clock (Daedalus, estimated
-from the thread): P1 15 min, P2 20 min, P3 65 min including Athena; turns as in `status.json`.
+Daedalus Opus 5.5; Athena Sonnet (rounds 1 to 3: 6.3, 7.4 and 16.9 min each, about 58,000 tokens each). Rounds 3, stop: cap.
+Wall clock from the branch's commit times: P1 about 4 min (ticket commit to proposal commit, plus reading the section table), P2 3 min,
+P3 45 min (three Athena rounds, two responses, the `vertical` run), P4 4 min; 56 min from ticket to report. The clock written in
+status.json before this commit was estimated by hand and overstated P1 to P3 (15, 20 and 65 min); this commit replaces it with the
+commit-time measurement. Turns are counted from the thread, to about +-20%.
