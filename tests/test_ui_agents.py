@@ -244,6 +244,19 @@ def test_the_audit_parser():
     assert problems == ["rank 1: criterion 9 is not 1 to 5", "rank 1: severity severe is not high, medium or low"]
 
 
+def test_heimdalls_prompt_defines_the_format_the_tab_parses():
+    """T9: docs/agents/heimdall-prompt.md fixes the audit file's layout; its own example table parses with no problem, its column rule is
+    the parser's, and it says that criterion 4 is out of reach until a nightly summary is pushed."""
+    text = (REPO / "docs" / "agents" / "heimdall-prompt.md").read_text(encoding="utf-8")
+    example = re.search(r"```\n(# Audit <n>.*?)```", text, re.S).group(1)
+    rows, problems = agentsview.parse_audit(example)
+    assert problems == [] and [r["rank"] for r in rows] == [1, 2]
+    assert "| " + " | ".join(c.capitalize() for c in agentsview.AUDIT_COLUMNS) + " |" in text
+    assert "exactly `high`, `medium` or `low`" in text and "exactly `Hephaestus brief`, `Joe` or `no action`" in text
+    assert "Criterion 4 (test-time regressions from the nightly run) cannot be reached until a nightly summary is pushed" in text
+    assert "docs/agents/heimdall-prompt.md" in (REPO / "docs" / "agents" / "heimdall.md").read_text(encoding="utf-8")
+
+
 def test_the_newest_audit_file():
     assert agentsview.newest_audit(["README.md", "audit1-baseline.md", "audit10-x.md", "audit2-y.md", "audit3.md"]) == "audit10-x.md"
     assert agentsview.newest_audit(["README.md"]) is None
