@@ -1,0 +1,44 @@
+{
+  "t_mm": 5.0,
+  "a1": {
+    "radius_mm": 24.5,
+    "length_mm": 150.0,
+    "centre_mm": [
+      -1.877993990809955,
+      1.651292583109047,
+      -173.0
+    ],
+    "rx_deg": 0.0,
+    "ry_deg": 0.0,
+    "volume_mm3": 282861.148547591,
+    "feasible": true,
+    "margin_mm": 5.296133380696257,
+    "slab_overrun_mm": 0.0,
+    "trimmed_mm": 0,
+    "t_mm": 5.0,
+    "seconds": 7.1
+  },
+  "a2": {
+    "radius_mm": 25.5,
+    "length_mm": 292.0,
+    "centre_mm": [
+      4.122006009190045,
+      4.651292583109047,
+      -109.108968766
+    ],
+    "rx_deg": -2.0,
+    "ry_deg": 2.0,
+    "volume_mm3": 596503.6219150547,
+    "start_tilt_deg": [
+      -4.0,
+      4.0
+    ],
+    "feasible": true,
+    "margin_mm": 5.157102258487792,
+    "slab_overrun_mm": 0.0,
+    "trimmed_mm": 0,
+    "t_mm": 5.0,
+    "oracle_calls": 8355,
+    "seconds": 86.2
+  }
+}

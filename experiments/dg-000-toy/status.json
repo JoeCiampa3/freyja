@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-000-toy",
   "title": "Largest cylinder in the upper arm (toy goal for the referee loop)",
-  "phase": "j1-awaiting-joe",
+  "phase": "p3-review",
   "placement": "cloud",
   "models": {
     "daedalus": "opus",
@@ -13,22 +13,24 @@
       "id": "A1",
       "title": "Straight axis, section distance transform",
       "idea": "Axis parallel to z; allowed radius per station from each section's distance transform; longest run per r.",
-      "state": "proposed",
-      "why": "Expected 0.4-0.55 L; under 5 min.",
+      "state": "disproven",
+      "why": "0.283 L: a z-parallel axis binds on the 9 mm centre drift; under 50% of A2.",
       "athena": null,
       "links": [
-        "experiments/dg-000-toy/proposal.md"
+        "experiments/dg-000-toy/package/claims.md",
+        "experiments/dg-000-toy/package/run.py"
       ]
     },
     {
       "id": "A2",
       "title": "Tilted axis, oracle refine",
       "idea": "From A1's optimum, tilt rx, ry in [-6, 6] deg and refine centre, r, L with the oracle itself.",
-      "state": "proposed",
-      "why": "Expected 0-10% over A1.",
+      "state": "running",
+      "why": "0.597 L, r 25.5, L 292, tilt (-2, 2); awaiting Athena.",
       "athena": null,
       "links": [
-        "experiments/dg-000-toy/proposal.md"
+        "experiments/dg-000-toy/package/claims.md",
+        "experiments/dg-000-toy/package/result.json"
       ]
     },
     {
@@ -54,16 +56,28 @@
       ]
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "text": "Largest cylinder at t = 5 mm: r 25.5 mm, L 292 mm, 0.597 L, axis tilted 2 deg about x and y.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-000-toy/package/claims.md"
+      ]
+    }
+  ],
   "questions": [
-    "J1: approve A1 then A2 in that order?"
+    "J1: approve A1 then A2 in that order? (proceeding on that order meanwhile)"
   ],
   "rounds": 0,
   "clock": {
     "p1-explore": {
       "minutes": 15,
       "turns": 8
+    },
+    "p2-execute": {
+      "minutes": 20,
+      "turns": 10
     }
   },
-  "updated_commit": "262c392"
+  "updated_commit": "99954a1"
 }
