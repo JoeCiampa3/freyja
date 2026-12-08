@@ -1,0 +1,151 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-000-toy",
+  "round": 2,
+  "commit": "8730331522f35394bd8fc9a7c5ae793bc1ca7335",
+  "scratch": "../freyja-athena-dg-000-toy-r2",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-000-toy/package/claims.md",
+      "sha256": "fd38f29f9563a2d9f517ae3319a3160d6a037ed9a3f118fdf85a06f531acb22f"
+    },
+    {
+      "path": "experiments/dg-000-toy/package/result.json",
+      "sha256": "639d4423028855c093689358be02aff38af921a8663dff3d7e0bb0d34d3d719b"
+    },
+    {
+      "path": "experiments/dg-000-toy/package/run.py",
+      "sha256": "073004d69eeec7ce3abec22461f598f28569e7397df12359296d40aac3dddd04"
+    },
+    {
+      "path": "experiments/dg-000-toy/proposal.md",
+      "sha256": "9fce8954fcb6f788d3ad2241fe714215e9b86df79f7b08571f937f6f314364ed"
+    },
+    {
+      "path": "experiments/dg-000-toy/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-000-toy/reviews/review-1.md",
+      "sha256": "3d11641b5c40fe675295ccab7215b5b153914c7f4f01dd5b6b48566bdd1eb7ef"
+    },
+    {
+      "path": "experiments/dg-000-toy/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "included": [
+    {
+      "path": "data/envelope/cache/upper_arm_R.npz",
+      "sha256": "a4b71c1f2f23ddcfb4f110acc345b127ce4e7d30bed498835375ea37107e45ed"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "experiments/dg-000-toy/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-000-toy/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-000-toy/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-000-toy/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-000-toy/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-000-toy/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-000-toy/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-000-toy/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 1580,
+    "paths_sha256": "dd9ae450a2401858b1f78f80d2b509d14a0243ec5fb162cdd112b81e6191918d"
+  },
+  "forbidden_found": []
+}
