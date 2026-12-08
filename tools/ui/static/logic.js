@@ -148,6 +148,12 @@
         if (seg.length === 2 && /^[a-z0-9-]+$/.test(seg[1])) return { name: "tools", tool: seg[1] };
         return { name: "notfound", hash };
       }
+      case "agents": { // agent team brief 2, T8: the list, one goal, or a file at a goal or audit branch
+        if (seg.length === 1) return { name: "agents" };
+        if (seg.length === 2 && seg[1] === "file") return opt({ name: "agents", file: true }, ["ref", "path"]);
+        if (seg.length === 2 && /^dg-[0-9]{3}-[a-z0-9-]+$/.test(seg[1])) return { name: "agents", goal: seg[1] };
+        return { name: "notfound", hash };
+      }
       case "library": {
         if (seg.length === 2 && LIB[seg[1]]) return seg[1] === "checks" ? opt({ name: "checks" }, ["h"]) : { name: LIB[seg[1]] };
         if (seg.length === 3 && LIB_ONE[seg[1]]) { const v = dec(seg[2]); const r = { name: seg[1] }; r[LIB_ONE[seg[1]]] = v; return seg[1] === "schema" ? r : opt(r, ["h"]); }
@@ -171,6 +177,7 @@
       case "lineage": return "#/lineage/" + enc(r.path);
       case "body": return "#/body";
       case "tools": return "#/tools" + (r.tool ? "/" + r.tool : "");
+      case "agents": return "#/agents" + (r.goal ? "/" + r.goal : r.file ? "/file" + qs([["ref", r.ref], ["path", r.path]]) : "");
       case "decisions": case "memos": case "briefs": case "schemas": case "catalog": case "requirements": return "#/library/" + r.name;
       case "checks": return "#/library/checks" + qs([["h", r.h]]);
       case "decision": return "#/library/decision/" + enc(r.id) + qs([["h", r.h]]);
@@ -183,7 +190,7 @@
   /** The section a route belongs to, for the top bar. */
   function sectionOf(r) {
     return { home: "home", search: "search", files: "files", address: "files", lineage: "files", thread: "thread", record: "thread", why: "thread", impact: "thread",
-      body: "body", tools: "tools" }[r.name] || (["decisions", "memos", "briefs", "schemas", "checks", "catalog", "requirements", "decision", "memo", "schema"].includes(r.name) ? "library" : "");
+      body: "body", tools: "tools", agents: "agents" }[r.name] || (["decisions", "memos", "briefs", "schemas", "checks", "catalog", "requirements", "decision", "memo", "schema"].includes(r.name) ? "library" : "");
   }
 
   /* ---------------------------------------------------------------- relative links and slugs */

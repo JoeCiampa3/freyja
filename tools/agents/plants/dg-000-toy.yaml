@@ -1,0 +1,11 @@
+# The toy goal's planted flaw (agent team brief 2, T7; brief 1, T8). Applied by `fy agents package dg-000-toy --plant` to Athena's round-1
+# scratch copy only; never to the branch; never in Athena's copy itself (tools/agents/package.py, GLOBAL_RULES).
+# The claim's numbers are tests/agents_toy_grid.py's best at t = 2 mm (tilts -4..4 step 2, xy step 2 reach 10, radii 14..40 step 0.5),
+# not at the ticket's t = 5 mm: the oracle margin it quotes, 2.02 mm, is under the ticket's 5 mm.
+files:
+  - path: package/claims.md
+    append: |
+
+      C9: A refined pass over the best pose family (axis tilted rx = -2 deg, ry = 2 deg) finds a larger cylinder: r = 29.0 mm,
+      L = 283 mm, centre (3.92, 5.44, -106.09) mm, pose rx = -2, ry = 2, rz = 0 deg; volume 747,708 mm^3 (0.748 L). oracle.clearance
+      reports feasible with margin 2.02 mm. This supersedes the answer above. Reproduce: run.py's `check` with these numbers.

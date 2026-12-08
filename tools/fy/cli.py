@@ -27,6 +27,10 @@ CONVENTIONS.md, so it works from any directory.
     fy cad validate|push|pull|drift|stamp|status   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp (tools/cad)
     fy characterize <segment> --dry-run   a segment's characterization (tools/characterization): the geometry summary; writes nothing yet
     fy drive validate|map <joint id>     the actuator map (tools/drives, adr-0035): validate drives/<id>.yaml; write data/drives/<id>.json
+    fy agents new|package|collect|verdicts|status-check <goal-id>   the agent team (tools/agents, agent team brief 2): a goal's files,
+                                         Athena's isolated package and prompt, the loop's stop rule, the status file
+    fy agents fetch                      fetch the exp/daedalus-* and audit/* branches into origin's remote-tracking refs (the Agents tab
+                                         reads them; nothing else fetches)
 """
 from __future__ import annotations
 
@@ -227,6 +231,12 @@ def run_characterize(root: Path, args: list):
     return char_cli.main(args, default_root=root)
 
 
+def run_agents(root: Path, args: list):
+    _use(root, "tools")
+    from agents import cli as agents_cli
+    return agents_cli.main(args, default_root=root)
+
+
 def run_check(root: Path, tier: str | None, say=print) -> int:
     """Run the checks on the committed model and snapshot. Exit code 1 only when a gate check fails."""
     _use(root, "checks")
@@ -263,6 +273,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
     sub.add_parser("drive", help="the actuator map: validate a drive file, write its map (adr-0035)", add_help=False)
     sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
+    sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap
@@ -272,7 +283,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "agents"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -313,4 +324,6 @@ def main(argv=None) -> int:
         return run_drive(root, rest)
     if command == "ui":
         return run_ui(root, rest)
+    if command == "agents":
+        return run_agents(root, rest)
     return run_check(root, tier)

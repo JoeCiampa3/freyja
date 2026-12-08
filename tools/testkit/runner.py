@@ -4,8 +4,8 @@ The suite runner behind `fy test` and `fy state` (test economy brief 1, T5 to T7
 in .fy-cache/deps.json (tools/testkit/deps.py).
 
     changed   select the files whose record does not hold on this tree and run only those (the default of `fy test`)
-    all       run every file fresh, ignore every record and rewrite them all; report a TRACE HOLE where a record that held failed now, and
-              write .fy-cache/last-all.json
+    all       run every file fresh, ignore every record and rewrite them all; report a TRACE HOLE where a test that a record that held
+              had as passed fails now (memo 99b, F2), and write .fy-cache/last-all.json
     subset    run the given files fresh (`fy test --quick`, `--ui`) and update their records
 
 A file's record is replaced only when the file ran whole: nothing narrowed by -k, -m, --deselect, --lf, --ff or --collect-only, and not
@@ -90,6 +90,7 @@ class Result:
     reused: dict = field(default_factory=dict)     # rel -> record
     holes: list = field(default_factory=list)      # (node id, rel)
     prior: dict = field(default_factory=dict)      # --all: rel -> the reads of a record that held before the run
+    prior_passed: dict = field(default_factory=dict)  # --all: rel -> the node ids that record had as passed (memo 99b, F2)
     untraceable: list = field(default_factory=list)
     wall: float = 0.0
     recorded: bool = True
@@ -210,6 +211,9 @@ class Runner:
             held = {f for f in everything if deps.reason(f, records.get(f), tree) is None}
             tree.hasher.save()
             res.prior = {f: sorted(records[f].get("reads", {})) for f in held}  # what --changed would have reused, and on what
+            # Only a test the held record has as passed can be a hole: one it has skipped (an all_only test outside --all) or does not have
+            # at all was never reported as passing on these inputs (memo 99 finding 2; Joe's ruling F2, memo 99b).
+            res.prior_passed = {f: {n for n, o in records[f].get("outcomes", {}).items() if o == "passed"} for f in held}
             res.selected = {f: "--all" for f in todo}
         else:
             res.selected = deps.select(self.root, everything, records)
@@ -233,10 +237,10 @@ class Runner:
             for f in [f for f in records if f not in everything]:
                 del records[f]
             for rel, fr in sorted(res.ran.items()):
-                if rel in held:
-                    for nodeid, o in sorted(fr.outcomes.items()):
-                        if o in deps.FAILED:
-                            res.holes.append((nodeid, rel))
+                passed = res.prior_passed.get(rel, set())
+                for nodeid, o in sorted(fr.outcomes.items()):
+                    if o in deps.FAILED and nodeid in passed:
+                        res.holes.append((nodeid, rel))
         if keep and self.trace:
             for f in [f for f in records if f not in everything]:
                 del records[f]
@@ -260,7 +264,7 @@ class Runner:
         if res.holes:
             lines = []
             for nodeid, rel in res.holes:
-                lines.append(f"TRACE HOLE {nodeid}: its file's record held on this tree and it passed there; reads of that record:")
+                lines.append(f"TRACE HOLE {nodeid}: its file's record held on this tree and recorded it passed; reads of that record:")
                 lines += [f"    {k}" for k in res.prior.get(rel, [])]
             (self.cache / HOLES_FILE).write_text("\n".join(lines) + "\n", encoding="utf-8")
         failed = [fr for _, fr in sorted(res.ran.items()) if fr.failed]

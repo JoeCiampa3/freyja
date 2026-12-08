@@ -182,7 +182,10 @@ def env_key(environ=None) -> dict:
 
 # Global options that take a value. -C is not among them: the tracer has already moved the command's directory by it.
 GIT_VALUED = ("-c", "--git-dir", "--work-tree", "--namespace", "--super-prefix", "--config-env")
-GIT_HEAD = ("rev-parse", "log", "show", "rev-list")  # HEAD, the index, and the status and content of the paths they name (rev-list: AC4)
+# HEAD, the index, and the status and content of the paths they name (rev-list: AC4). for-each-ref (tracer probes brief 1, T2) lists refs
+# and fields of the objects they name, which a ref's object id fixes, so show-ref keys it; its %(upstream) and %(push) fields would also
+# read the config, which this key leaves out (memo 99).
+GIT_HEAD = ("rev-parse", "log", "show", "rev-list", "for-each-ref")
 GIT_TREE = {"diff": "no", "status": "all"}  # the same, and the whole tree when they name no path (diff does not show untracked files)
 UNKEYED_GIT = "not a subcommand the records can key (Amendment 2, AB5)"
 
@@ -281,7 +284,7 @@ def git_read_key(root, cwd, args) -> str | None:
     for a subcommand outside AB5's list, which leaves its file untraceable.
       ls-files               the same command's output, run again where it ran: the list under its pathspec
       rev-parse, log, show,  HEAD (and every ref), the index (`ls-files -s`), and the status and content of the paths they name
-      rev-list
+      rev-list, for-each-ref
       diff, status           the same; with no path named, of the whole tree (diff: tracked files only)
       config                 the repo's config file and the user's (~/.gitconfig and the XDG one), by content
       check-ignore           the paths it names, their index entries and the ignore files that apply to them (_ignore_key; AC4)"""
