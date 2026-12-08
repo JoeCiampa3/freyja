@@ -542,6 +542,32 @@ def test_git_rev_list_is_keyed_like_log(repo):
     assert _gk(repo, "rev-list", "--count", "HEAD") != k2
 
 
+def test_git_for_each_ref_is_keyed_by_the_refs_and_not_by_the_working_tree_and_leaves_its_file_traceable(repo):
+    """Tracer probes brief 1, T2 (memo 98b, finding 4): for-each-ref lists refs and fields of the objects they name, which a ref's object
+    id fixes, so the refs (show-ref) and HEAD key it, as they key rev-parse, log, show and rev-list."""
+    args = ("for-each-ref", "--format=%(refname)%00%(objectname)%00%(committerdate:iso-strict)", "refs/heads", "refs/remotes/origin/exp/")
+    k = _gk(repo, *args)
+    assert k is not None
+    (repo / "src" / "a.txt").write_text("edited")
+    (repo / "untracked.txt").write_text("u")
+    assert _gk(repo, *args) == k  # the working tree is not a ref
+    seen = {k}
+    for edit in (lambda: git(repo, "branch", "side"),                                              # a new ref
+                 lambda: git(repo, "commit", "-q", "--allow-empty", "-m", "e"),                     # a ref moves
+                 lambda: git(repo, "update-ref", "refs/remotes/origin/exp/daedalus-x", "HEAD")):   # a remote-tracking ref, as the Agents tab lists
+        before = now if len(seen) > 1 else k
+        edit()
+        now = _gk(repo, *args)
+        assert now not in seen, f"edit {len(seen)} left the key unchanged"
+        seen.add(now)
+    git(repo, "update-ref", "-d", "refs/remotes/origin/exp/daedalus-x")
+    assert _gk(repo, *args) == before  # its removal: the same refs as before it, so the same key
+    (repo / "tests" / "test_x.py").write_text(TEST_FILE)
+    raw = {"r": set(), "w": set(), "l": set(), "p": {}, "u": set(), "c": set(), "processes": 1, "g": {(str(repo), args)}}
+    rec = deps.record(repo, raw, "tests/test_x.py", deps.Hasher(repo), "b", {}, {}, 0, 0)
+    assert rec["untraceable"] == [] and rec["git"] == {json.dumps(["", list(args)]): _gk(repo, *args)}
+
+
 def test_any_other_git_subcommand_in_the_repo_leaves_its_file_untraceable_and_one_outside_the_repo_is_not_keyed(repo, tmp_path):
     assert _gk(repo, "gc") is None and _gk(repo, "fsck") is None and _gk(repo) is None
     (repo / "tests" / "test_x.py").write_text(TEST_FILE)
