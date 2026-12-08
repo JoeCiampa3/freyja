@@ -867,6 +867,49 @@ def test_all_runs_everything_writes_last_all_and_reports_a_trace_hole(suite, mon
     assert last["outcomes"]["tests/test_a.py::test_env_a"] == "failed" and last["outcomes"]["checks/test_c.py::test_check"] == "passed"
 
 
+HELD = """import os, pytest
+
+ALL = os.environ.get("FY_TEST_ALL") == "1"  # attest.ALL_ENV, the switch all_only reads
+BROKEN = os.environ.get("FY_UNKEYED_TEST_VAR") == "e"  # unkeyed: the record of this file still holds when it is set
+
+
+def test_held():
+    assert not BROKEN  # (a) passed in the record, fails now: a hole
+
+
+@pytest.mark.skipif(not ALL, reason="all_only")
+def test_all_only():
+    assert False  # (b) skipped in the record, runs only under --all and fails there: not a hole
+
+
+if BROKEN:
+    def test_new():
+        assert False  # (c) absent from the record: not a hole
+"""
+
+
+def test_all_reports_a_hole_only_for_a_test_the_held_record_has_passed(suite, monkeypatch):
+    """memo 99 finding 2, Joe's ruling F2: a failure under --all in a file whose record held is a trace hole only when the held record has
+    that test as passed. A test the record has skipped (an all_only test outside --all) or does not have at all is no hole."""
+    (suite / "tests" / "test_e.py").write_text(HELD)
+    go(suite)
+    held = deps.load(suite)["tests/test_e.py"]["outcomes"]
+    assert held == {"tests/test_e.py::test_held": "passed", "tests/test_e.py::test_all_only": "skipped"}
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", "e")
+    assert go(suite)[0].ran == {}  # the record holds
+    res, said = go(suite, mode="all")
+    ran = res.ran["tests/test_e.py"].outcomes
+    assert ran == {"tests/test_e.py::test_held": "failed", "tests/test_e.py::test_all_only": "failed",
+                   "tests/test_e.py::test_new": "failed"}
+    assert res.holes == [("tests/test_e.py::test_held", "tests/test_e.py")]
+    shown = [line for line in said if line.startswith("TRACE HOLE")]
+    assert shown == ["TRACE HOLE tests/test_e.py::test_held (the record's reads are in .fy-cache/trace-holes.txt)"]
+    assert {"FAILED tests/test_e.py::test_all_only", "FAILED tests/test_e.py::test_new"} <= set(said)
+    holes = (suite / ".fy-cache" / "trace-holes.txt").read_text(encoding="utf-8")
+    assert [line for line in holes.splitlines() if line.startswith("TRACE HOLE")] == [
+        "TRACE HOLE tests/test_e.py::test_held: its file's record held on this tree and recorded it passed; reads of that record:"]
+
+
 def test_all_ignores_and_rewrites_every_record(suite):
     go(suite)
     recs = deps.load(suite)
