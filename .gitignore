@@ -56,3 +56,6 @@ cad/exports/*.step
 
 # Notebook entries (gitignored so they can easily be added to without dirtying the work tree)
 notebook/musings
+
+# Claude Code runtime lock (not repo content)
+.claude/scheduled_tasks.lock
