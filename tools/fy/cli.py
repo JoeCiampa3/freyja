@@ -24,7 +24,7 @@ CONVENTIONS.md, so it works from any directory.
                                          app below at its roadmap page
     fy ui [--port N] [--open QUERY] [--no-browser]   the local app over the repo, 127.0.0.1 only, read-only (tools/ui)
     fy thread validate|build|show|refs|impact|why|stamp|fixture   the system model: records, work status, impact (tools/thread)
-    fy cad validate|push|pull|drift|stamp|status   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp (tools/cad)
+    fy cad validate|push|pull|drift|stamp|status|workbench   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp, the workbench parameters (tools/cad)
     fy characterize <segment> --dry-run   a segment's characterization (tools/characterization): the geometry summary; writes nothing yet
     fy drive validate|map <joint id>     the actuator map (tools/drives, adr-0035): validate drives/<id>.yaml; write data/drives/<id>.json
     fy agents new|package|collect|verdicts|status-check <goal-id>   the agent team (tools/agents, agent team brief 2): a goal's files,
@@ -69,7 +69,22 @@ def _use(root: Path, *subdirs):
 def run_build(root: Path, args: list):
     _use(root, "sim/scripts")
     import pre_processor
-    return pre_processor.main(args)
+    rc = pre_processor.main(args)
+    if not rc and "--dry-run" not in args:
+        refresh_workbench(root)
+    return rc
+
+
+def refresh_workbench(root: Path):
+    """Regenerate cad/workbench/params.json after a build, so the Fusion add-in picks up the new values without a separate command. A failure is
+    reported and does not fail the build; `fy test` (tests/test_cad_workbench.py) catches a stale file."""
+    _use(root, "tools")
+    from cad import workbench as wb
+    try:
+        changed = wb.write(root)
+        print("fy build: CAD workbench " + ("updated" if changed.get(wb.PARAMS) else "unchanged"))
+    except Exception as e:          # noqa: BLE001 - a workbench problem must not hide the build's own result
+        print(f"fy build: CAD workbench NOT updated: {e}")
 
 
 def run_watch(root: Path, args: list):
@@ -267,7 +282,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("view", help="watch a scenario in the MuJoCo viewer", add_help=False)
     sub.add_parser("roadmap", help="the roadmap graph: validate, build, show, frontier, refs, open, fixture, install-hooks", add_help=False)
     sub.add_parser("thread", help="the system model: validate, build, show, refs, impact, why, stamp, fixture", add_help=False)
-    sub.add_parser("cad", help="the CAD bridge to Fusion: validate, push, pull, drift, stamp, status", add_help=False)
+    sub.add_parser("cad", help="the CAD bridge to Fusion: validate, push, pull, drift, stamp, status, workbench", add_help=False)
     sub.add_parser("envelope", help="body-envelope trial: build the conformed thigh, gates, clearance check", add_help=False)
     sub.add_parser("runs", help="list, show and compare run records; write the digest and envelope", add_help=False)
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
