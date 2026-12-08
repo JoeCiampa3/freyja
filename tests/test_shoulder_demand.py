@@ -53,7 +53,7 @@ def test_inputs_hold_no_value_an_address_holds():
 def test_the_addresses_resolve_and_the_segment_values_are_adr_0008s(ctx):
     a = ctx.arm
     assert (a.m_ua, a.m_fa, a.m_h) == (1.43, 0.845, 0.325)
-    assert round(a.L_ua * 1000, 1) == 255.2 and round(a.L_fa * 1000, 1) == 259.4
+    assert round(a.L_ua * 1000, 1) == 256.2 and round(a.L_fa * 1000, 1) == 260.4      # adr-0008 printed 255.2 / 259.4; k re-closed by adr-0040 D6 (memo 96)
     assert abs(-a.E[2] - a.L_ua) < 1e-12 and abs(-a.Hp[2] - a.L_fa) < 1e-12
     assert ctx.axial_deg == (-99.6, 67.1) and ctx.elbow_deg == (-4.7, 157.0)
 
@@ -62,7 +62,7 @@ def test_the_addresses_resolve_and_the_segment_values_are_adr_0008s(ctx):
 
 def test_g1_elbow_static_torque_at_forearm_horizontal(ctx):
     g = sd.gate_g1(ctx)
-    for k, ref in {"design": 5.00, "nominal": 3.45, "none": 1.89}.items():
+    for k, ref in {"design": 5.02, "nominal": 3.46, "none": 1.90}.items():     # adr-0008 printed 5.00 / 3.45 / 1.89 at the old k (memo 96)
         assert abs(g["values"][k] - ref) <= 0.005, (k, g["values"][k])
     assert g["pass"]
 

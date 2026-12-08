@@ -3406,12 +3406,12 @@
  "frame": "thorax model body frame: x anterior, y left, z up; right arm; moments about the SJC; SI units, angles in degrees",
  "gates": {
   "G1": {
-   "pass": false,
+   "pass": true,
    "pose": "humerus hanging, elbow 90 deg",
    "reference": {
-    "design": 5.0,
-    "nominal": 3.45,
-    "none": 1.89
+    "design": 5.02,
+    "nominal": 3.46,
+    "none": 1.9
    },
    "tolerance": 0.005,
    "values": {
@@ -3721,7 +3721,7 @@
   "G7": "tests/test_shoulder_demand.py builds twice and compares both with this file"
  },
  "generated_by": "analysis/shoulder_demand.py",
- "inputs": "sha256:72bd5776a72c",
+ "inputs": "sha256:d8e0af9c8e23",
  "inputs_file": "data/shoulder/inputs/demand.yaml",
  "ranges": {
   "axial_deg": [

@@ -162,7 +162,7 @@ def test_the_trunk_example_poses_are_in_the_model_frame_and_their_margins_are_un
             assert rows[0, 0] == pytest.approx(10.0 + HJC_X, abs=1e-6), (name, kind)
     def binding(out):
         return float(out.split("binds at pose")[1].split("margin ")[1].split(" mm")[0])
-    want = {("pelvis", "pelvis_box"): (37.12, -11.64), ("thorax", "thorax_box"): (17.51, -34.40)}
+    want = {("pelvis", "pelvis_box"): (37.11, -11.75), ("thorax", "thorax_box"): (17.94, -33.96)}   # on the k of adr-0040 D6; memo 55 printed (37.12, -11.64), (17.51, -34.40) (memo 96)
     for (body, name), (ok, bad) in want.items():
         for kind, margin in (("feasible", ok), ("infeasible", bad)):
             r = cli("check", "--segment", body, "--shapes", str(EX / f"{name}_shapes.yaml"), "--poses", str(EX / f"{name}_{kind}_poses.csv"))
@@ -170,5 +170,5 @@ def test_the_trunk_example_poses_are_in_the_model_frame_and_their_margins_are_un
     u = ("check", "--segment", "pelvis,abdomen", "--shapes", str(EX / "trunk_union_shapes.yaml"))
     ok, bad = cli(*u, "--poses", str(EX / "trunk_union_feasible_poses.csv")), cli(*u, "--poses", str(EX / "trunk_union_infeasible_poses.csv"))
     assert ok.returncode == 0 and bad.returncode == 1
-    assert abs(binding(ok.stdout) - 39.42) <= 0.01 and abs(float(bad.stdout.split("slab overrun ")[-1].split(" mm")[0]) - 37.32) <= 0.01
+    assert abs(binding(ok.stdout) - 39.35) <= 0.01 and abs(float(bad.stdout.split("slab overrun ")[-1].split(" mm")[0]) - 36.94) <= 0.01   # memo 55: 39.42 / 37.32 at the old k (memo 96)
     assert "frame:" in ok.stdout and "frame:" in bad.stdout

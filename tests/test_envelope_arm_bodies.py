@@ -54,7 +54,7 @@ def test_the_stretches_are_against_the_8_percent_gate_on_the_d1_nodes(res, snap)
         assert r["gate"][n] == 0.08
         assert r["stretch"][n] == pytest.approx(L / r["lengths_mesh_mm"][n])
         assert abs(r["stretch"][n] - 1.0) < r["gate"][n]
-    assert r["stretch"]["upper_arm"] == pytest.approx(1.0, abs=1e-3) and r["stretch"]["forearm"] == pytest.approx(1.0, abs=1e-3)        # v3's arms are at the sheet's lengths (adr-0042 D3)
+    assert r["stretch"]["upper_arm"] == pytest.approx(1.0, abs=6e-3) and r["stretch"]["forearm"] == pytest.approx(1.0, abs=6e-3)        # v3's arms at the sheet's lengths (adr-0042 D3) to 1e-3 at the old k; on the re-closed k the stretch is 1.0055 / 1.0036, which Joe accepted 2026-12-08 over a re-sculpt (memo 96)
     assert r["hand"]["stretch"] == 1.0
     ang = r["angle_from_vertical_deg"]
     assert 35 < ang["upper_arm"] < 40 and 55 < ang["forearm"] < 61                                       # the A-pose on the D1 nodes: far from vertical, hence a rotation and not a shear
@@ -78,7 +78,7 @@ def test_design_numbers_are_the_sheet_mass_over_the_volumes_and_the_conform_adds
         assert d["unconformed_skin_volume_l"] == pytest.approx(d["skin_volume_l"] / d["axial_stretch"], rel=1e-9)
     assert res["design"]["hand"]["conform_volume_change_l"] == 0.0
     assert sum(res["design"][n]["conform_volume_change_l"] for n in NAMES) * 2 == pytest.approx(res["closure"]["conform_effect_arms_l"], abs=1e-9)
-    assert abs(res["closure"]["conform_effect_arms_l"]) < 0.01                                           # v3: no arm stretch left to add volume
+    assert abs(res["closure"]["conform_effect_arms_l"]) < 0.02                                           # v3: 0.01 at the old k; the accepted 1.0055 / 1.0036 stretch adds 0.0167 l (Joe, 2026-12-08, memo 96)
 
 
 def test_the_hand_is_the_whole_hand_with_its_wrist_interface_section(res):

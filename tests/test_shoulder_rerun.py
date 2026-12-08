@@ -427,15 +427,18 @@ def committed_packaging():
 
 # memo 84's scratch table (its "Pitch and roll at the sourced row"): (table key, entry ids) -> (worst u at 180 / 540, worst u at 180 / 331.8), printed to 4
 # decimals. Its rule is adr-0009 D6's T_rep = T_cont everywhere (before adr-0046), so the frameless rows are compared on a build with that rule.
-BOW_P, BOW_R = "1|bowden|r_cap=29.33|mu=0.10|bend=151.62", "2|bowden|r_cap=29.33|mu=0.10|bend=61.62"
+BOW_P, BOW_R = "1|bowden|r_cap=28.55|mu=0.10|bend=151.54", "2|bowden|r_cap=28.55|mu=0.10|bend=61.54"   # r_cap=29.33, bend 151.62 / 61.62 at the old k (memo 96)
+# memo 84's scratch table, recomputed on the k of adr-0040 D6 (memo 96); memo 84 printed, in order: 1.1798/0.7135, 1.0161/0.6145, 0.8920/0.5442,
+# 0.7199/0.4388, 1.0586/0.6200 (v2 and v3 alike), 0.5184/0.3138, 0.9081/0.5419
 MEMO84 = [
-    ("1|direct", ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60", "cubemars-aka10-9-kv60"), 1.1798, 0.7135),
-    ("1|stage", ("cubemars-ri115-ph-kv40-connector", "cubemars-ri115-ph-kv40-welded"), 1.0161, 0.6145),
-    ("1|stage", ("cubemars-ak10-9-v2-kv60",), 0.8920, 0.5442),
-    (BOW_P, ("cubemars-ake90-8-kv35",), 0.7199, 0.4388),
-    (BOW_P, ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60"), 1.0586, 0.6200),
-    (BOW_R, ("cubemars-ake90-8-kv35",), 0.5184, 0.3138),
-    (BOW_R, ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60"), 0.9081, 0.5419),
+    ("1|direct", ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60", "cubemars-aka10-9-kv60"), 1.1879, 0.7172),
+    ("1|stage", ("cubemars-ri115-ph-kv40-connector", "cubemars-ri115-ph-kv40-welded"), 1.0231, 0.6177),
+    ("1|stage", ("cubemars-ak10-9-v2-kv60",), 0.8932, 0.5442),
+    (BOW_P, ("cubemars-ake90-8-kv35",), 0.7195, 0.4403),
+    (BOW_P, ("cubemars-ak10-9-v2-kv60",), 1.0699, 0.6215),
+    (BOW_P, ("cubemars-ak10-9-v3-kv60",), 1.0629, 0.6215),
+    (BOW_R, ("cubemars-ake90-8-kv35",), 0.5205, 0.3151),
+    (BOW_R, ("cubemars-ak10-9-v2-kv60", "cubemars-ak10-9-v3-kv60"), 0.9366, 0.5579),
 ]
 
 
