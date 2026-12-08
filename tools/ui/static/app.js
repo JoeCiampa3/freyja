@@ -1233,6 +1233,8 @@
     peekSoon: (el) => { clearTimeout(peekTimer); peekTimer = setTimeout(() => showPeek(el), PEEK_MS); }, peekHide: hidePeek });
   /* ---------------------------------------------------------------- the Tools menu's pages (record 0040, proposed): static/tools.js, handed this page's kit */
   VIEWS.tools = (main, r, live) => window.FreyjaTools.render(main, r, live, { h, add, api, section, banner, pathRef, idRef });
+  /* ---------------------------------------------------------------- the Agents tab (agent team brief 2, T8): static/agents.js, handed this page's kit */
+  VIEWS.agents = (main, r, live) => window.FreyjaAgents.render(main, r, live, { h, add, api, section, banner, pageHead, mdEl, L });
   /* ---------------------------------------------------------------- the library (T14, T15)
    * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
    * of them is shown whole. Every id in them is a link. */
