@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "drive-1.schema.json",
+ "title": "drive/1: one actuated joint's drive, from its hinges to its actuators' ports (adr-0035 D7(a))",
+ "description": "Authored: drives/<joint id>.yaml. The right side is authoritative and the left is its mirror (adr-0035 D7(b)). Every parameter is {value, unit, source} or {address, unit} (adr-0035 D3); a friction coefficient is {nominal, bound} of those (D6(b)). Which parameters a type takes, and in which units, is the type's (tools/drives/elements.py), checked by the loader, not by this schema.",
+ "type": "object",
+ "required": ["schema", "joint", "sides", "authored_side", "hinges", "cases", "coupling", "actuators"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "drive/1"},
+  "joint": {"type": "string", "pattern": "^jnt\\.[a-z0-9_-]+$"},
+  "sides": {"type": "array", "items": {"enum": ["left", "right"]}, "minItems": 1, "uniqueItems": true},
+  "authored_side": {"const": "right"},
+  "hinges": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+  "note": {"type": "string"},
+  "cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}},
+  "coupling": {"$ref": "#/$defs/element"},
+  "actuators": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/actuator"}}
+ },
+ "$defs": {
+  "source": {"type": "array", "minItems": 1, "items": {"anyOf": [{"type": "string"}, {"type": "object", "required": ["record"], "properties": {"record": {"type": "string"}, "clause": {"type": "string"}}}]}},
+  "param": {
+   "type": "object",
+   "required": ["unit"],
+   "properties": {
+    "value": {}, "address": {"type": "string"}, "unit": {"type": "string"}, "source": {"$ref": "#/$defs/source"},
+    "source_needed": {"type": "boolean"}, "note": {"type": "string"}
+   },
+   "additionalProperties": false,
+   "oneOf": [
+    {"required": ["value", "source"], "not": {"required": ["address"]}},
+    {"required": ["address"], "not": {"required": ["value"]}}
+   ]
+  },
+  "friction": {"type": "object", "required": ["nominal", "bound"], "additionalProperties": false,
+               "properties": {"nominal": {"$ref": "#/$defs/param"}, "bound": {"$ref": "#/$defs/param"}}},
+  "element": {
+   "type": "object",
+   "required": ["id", "type", "params"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "type": {"type": "string"},
+    "params": {"type": "object", "additionalProperties": {"anyOf": [{"$ref": "#/$defs/param"}, {"$ref": "#/$defs/friction"}]}},
+    "outputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "provisional": {"type": "string", "description": "why the element is provisional; absent when it is not"},
+    "omits": {"type": "array", "items": {"type": "object", "required": ["effect", "bound"], "properties": {"effect": {"type": "string"}, "bound": {"type": "string"}}},
+              "description": "adr-0035 D6(a): a geometric effect the element leaves out, with a bound on it"},
+    "note": {"type": "string"}
+   }
+  },
+  "case": {
+   "type": "object",
+   "required": ["id", "recurrence", "trials", "entry"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "recurrence": {"enum": ["recurring", "rare"]},
+    "recurrence_source": {"$ref": "#/$defs/source"},
+    "trials": {"type": "object", "required": ["adapter"], "properties": {"adapter": {"type": "string"}}},
+    "entry": {"enum": ["hinges", "coupling"]},
+    "admitted_by": {"type": "string", "description": "adr-0035 D4: the test in which the upstream elements reproduce the demand; required with entry: coupling"},
+    "selection_note": {"type": "string"}
+   },
+   "if": {"properties": {"entry": {"const": "coupling"}}},
+   "then": {"required": ["admitted_by"]}
+  },
+  "actuator": {
+   "type": "object",
+   "required": ["id", "input", "chain", "port"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "input": {"type": "string"},
+    "chain": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/element"}},
+    "port": {"type": "string", "description": "the output the actuator's catalog ratings refer to: the chain's last element (adr-0035 D7(a))"},
+    "note": {"type": "string"}
+   }
+  }
+ }
+}

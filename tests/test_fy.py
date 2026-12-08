@@ -99,6 +99,11 @@ class Dispatch(unittest.TestCase):
         self.assertEqual(code, 0)
         fn.assert_called_once_with(REPO, ["upper_arm", "--dry-run"])
 
+    def test_drive_passes_its_action_and_joint_to_the_map_library(self):
+        code, fn = self.run_from_subdir(["drive", "map", "jnt.shoulder"], "run_drive")
+        self.assertEqual(code, 0)
+        fn.assert_called_once_with(REPO, ["map", "jnt.shoulder"])
+
     def _suite_call(self, args):
         """What `fy test <args>` hands the runner (test economy brief 1, T5): (mode, files, pytest options)."""
         with mock.patch.object(cli, "run_suite", return_value=0) as rs:
