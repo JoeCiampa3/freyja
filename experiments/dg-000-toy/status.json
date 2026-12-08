@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-000-toy",
   "title": "Largest cylinder in the upper arm (toy goal for the referee loop)",
-  "phase": "p3-review",
+  "phase": "j2-awaiting-joe",
   "placement": "cloud",
   "models": {
     "daedalus": "opus",
@@ -25,12 +25,13 @@
       "id": "A2",
       "title": "Tilted axis, oracle refine",
       "idea": "From A1's optimum, tilt rx, ry in [-6, 6] deg and refine centre, r, L with the oracle itself.",
-      "state": "running",
-      "why": "0.597 L, r 25.5, L 292, tilt (-2, 2); awaiting Athena.",
+      "state": "promising",
+      "why": "0.597 L, r 25.5, L 292, tilt (-2, 2); upheld in round 3; brute-force comparison not in the package.",
       "athena": "upheld",
       "links": [
         "experiments/dg-000-toy/package/claims.md",
-        "experiments/dg-000-toy/package/result.json"
+        "experiments/dg-000-toy/package/result.json",
+        "experiments/dg-000-toy/report.md"
       ]
     },
     {
@@ -61,16 +62,16 @@
       "text": "Largest cylinder at t = 5 mm: r 25.5 mm, L 292 mm, 0.597 L, axis tilted 2 deg about x and y.",
       "verdict": "upheld",
       "links": [
-        "experiments/dg-000-toy/package/claims.md",
-        "experiments/dg-000-toy/reviews/review-1.md"
+        "experiments/dg-000-toy/report.md",
+        "experiments/dg-000-toy/reviews/review-3.md"
       ]
     },
     {
       "text": "A straight axis holds at least 0.546 L; the 2 deg tilt is worth at most 9.3%.",
-      "verdict": "weakened",
+      "verdict": "upheld",
       "links": [
         "experiments/dg-000-toy/package/claims.md",
-        "experiments/dg-000-toy/reviews/review-2.md"
+        "experiments/dg-000-toy/reviews/review-3.md"
       ]
     },
     {
@@ -82,9 +83,9 @@
     }
   ],
   "questions": [
-    "J1: approve A1 then A2 in that order? (proceeding on that order meanwhile)"
+    "J1 was answered by recommendation while you slept: does your answer change anything?"
   ],
-  "rounds": 2,
+  "rounds": 3,
   "clock": {
     "p1-explore": {
       "minutes": 15,
@@ -95,9 +96,13 @@
       "turns": 10
     },
     "p3-review": {
-      "minutes": 45,
-      "turns": 14
+      "minutes": 65,
+      "turns": 20
+    },
+    "p4-report": {
+      "minutes": 5,
+      "turns": 2
     }
   },
-  "updated_commit": "8730331"
+  "updated_commit": "070390e"
 }
