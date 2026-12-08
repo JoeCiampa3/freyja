@@ -29,6 +29,8 @@ CONVENTIONS.md, so it works from any directory.
     fy drive validate|map <joint id>     the actuator map (tools/drives, adr-0035): validate drives/<id>.yaml; write data/drives/<id>.json
     fy agents new|package|collect|verdicts|status-check <goal-id>   the agent team (tools/agents, agent team brief 2): a goal's files,
                                          Athena's isolated package and prompt, the loop's stop rule, the status file
+    fy agents fetch                      fetch the exp/daedalus-* and audit/* branches into origin's remote-tracking refs (the Agents tab
+                                         reads them; nothing else fetches)
 """
 from __future__ import annotations
 
@@ -271,7 +273,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
     sub.add_parser("drive", help="the actuator map: validate a drive file, write its map (adr-0035)", add_help=False)
     sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
-    sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check", add_help=False)
+    sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap

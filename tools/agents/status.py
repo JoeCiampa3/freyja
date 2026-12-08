@@ -52,6 +52,12 @@ def check(root: Path, goal: str) -> list[str]:
         d = json.loads(p.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         return [f"status.json is not JSON: {e}"]
+    return problems_of(d, goal, lambda link: (Path(root) / link).exists(), root)
+
+
+def problems_of(d, goal: str, exists, root: Path | None = None) -> list[str]:
+    """The status check of a parsed status file: `exists(link)` says whether a repo-relative link exists where the file lives (the working
+    tree for `status-check`, a ref for the app's Agents tab, brief 2 T8). The schema is read from `root` when it has one, else this repo's."""
     problems = []
     v = jsonschema.Draft202012Validator(schema(root))
     for err in sorted(v.iter_errors(d), key=lambda e: list(e.absolute_path)):
@@ -74,6 +80,6 @@ def check(root: Path, goal: str) -> list[str]:
                 continue
             if _bad_link(link):
                 problems.append(f"link {link} is not a repo-relative path")
-            elif not (Path(root) / link).exists():
+            elif not exists(link):
                 problems.append(f"link {link} does not exist")
     return problems

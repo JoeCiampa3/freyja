@@ -1,7 +1,8 @@
 """
 Thread viewer brief 1: the app's pages, booted for real in a headless browser on a git fixture, with every response taken beforehand from the
 composed App (tests/test_ui_harness.app_page). T5: the Files section: the tree, directory descriptions, kinds, the hide-generated filter,
-Markdown with front matter and contents, JSON and YAML trees opened at a pointer, a CSV cell marked, history and mentions.
+Markdown with front matter and contents, JSON and YAML trees opened at a pointer, a CSV cell marked, history and mentions. Agent team brief 2,
+T8: the Agents tab on tests/test_ui_agents.py's fixture (two goal branches and audit/1 as remote-tracking refs).
 
 Run from the repo root:
     python -m pytest tests/test_ui_pages.py
@@ -9,6 +10,7 @@ Run from the repo root:
 from urllib.parse import quote
 
 import pytest
+from test_ui_agents import BAD, GOOD, make_agents_repo
 from test_ui_harness import BROWSER, app_page
 from test_ui_repo import FILES, KIND_FILES, app_for, git, make_repo
 
@@ -131,3 +133,47 @@ def test_the_search_page(fx, tmp_path):
     out = app_page(tmp_path, app, targets, script, start="#/home")
     assert out["fails"] == [], out["fails"][:8]
     assert out["checks"] == 7
+
+
+def test_the_agents_tab(tmp_path):
+    """Brief 2, T8 and G-B1 (fixture half): the list, a goal with its approaches table, findings and questions, a goal that fails the status
+    check shown with its problems, the audit's top findings, and a file at a ref."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    app = app_for(root)
+    enc = lambda s: quote(s, safe="")  # noqa: E731 - encodeURIComponent's output for these strings
+    show = lambda ref, p: f"/api/ui/agents/show?ref={enc(ref)}&path={enc(p)}"  # noqa: E731
+    targets = ["/api/ui/index", "/api/ui/agents", f"/api/ui/agents/goal?id={GOOD}", f"/api/ui/agents/goal?id={BAD}",
+               show(f"exp/daedalus-{GOOD}", f"experiments/{GOOD}/report.md"), show("audit/1", "docs/audits/audit1-baseline.md")]
+    script = r"""
+    await go("#/agents");
+    check("the agents tab is current", $("#nav a[aria-current=page]") && $("#nav a[aria-current=page]").dataset.sec === "agents");
+    const rows = $$(".sec-agents table.goals tbody tr");
+    check("both goals are listed, in order", rows.map((r) => r.dataset.goal).join("|") === D.good + "|" + D.bad, rows.map((r) => r.dataset.goal));
+    check("the good goal's check is ok, the bad one's names its problems", rows[0].textContent.includes("ok") && /\d+ problems?/.test(rows[1].textContent));
+    check("ages are shown", rows.every((r) => /ago|\d+ (d|h|min)/.test(r.textContent)), rows.map((r) => r.textContent));
+    check("the fetch command is named", $(".sec-agents").textContent.includes("python tools/fy agents fetch"));
+    const audit = $(".auditbox[data-audit='audit/1']");
+    check("the audit shows its top ten of twelve", audit && audit.querySelectorAll("table.audit tbody tr").length === 10 && audit.textContent.includes("12 ranked findings"));
+    check("the audit's first finding is rank 1 with its owner", audit && audit.querySelector("table.audit tbody tr").textContent.startsWith("12") && audit.querySelector("table.audit tbody tr").textContent.includes("Joe"));
+    await go("#/agents/" + D.good);
+    const ap = $$(".sec-agents table.approaches tbody tr");
+    check("the approaches are a table: id, title, state, Athena, why", ap.length === 2 && ap[0].dataset.id === "A1" && ap[0].textContent.includes("promising") && ap[0].textContent.includes("upheld") && ap[1].textContent.includes("pruned"), ap.map((r) => r.textContent));
+    check("the findings are plain lines with their verdicts", $$(".sec-agents ul.findings li").length === 2 && $$(".sec-agents ul.findings li")[1].textContent.includes("no verdict"));
+    check("the questions are listed", $(".sec-agents ol") && $(".sec-agents ol").textContent.includes("Is 0.5 L enough?"));
+    check("phase, rounds, placement and models are shown", $("[data-fact=Phase]").textContent === "p3-review" && $("[data-fact=Rounds]").textContent === "1" && $("[data-fact=Placement]").textContent === "cloud" && $("[data-fact=Models]").textContent === "daedalus fable, athena opus", $$("[data-fact]").map((x) => x.dataset.fact + "=" + x.textContent));
+    check("the clock totals the phases", $(".sec-agents table.clock").textContent.includes("total3518"), $(".sec-agents table.clock") && $(".sec-agents table.clock").textContent);
+    check("no problem banner on a valid status", !$(".sec-agents .banner"));
+    const link = $$(".sec-agents .links a").find((a) => a.textContent === "report.md");
+    check("a link opens the file at the ref", link && link.getAttribute("href") === "#/agents/file?ref=" + encodeURIComponent("exp/daedalus-" + D.good) + "&path=" + encodeURIComponent("experiments/" + D.good + "/report.md"));
+    await go(link.getAttribute("href"));
+    check("the file at the ref is rendered", $(".sec-agents .md h1") && $(".sec-agents .md h1").textContent.startsWith("Report") && $(".sec-agents").textContent.includes("@ " + D.good_commit));
+    await go("#/agents/" + D.bad);
+    check("a status that fails the check is shown with its problems", $(".sec-agents .banner") && $(".sec-agents .banner").textContent.includes("'phase' is a required property") && $(".sec-agents .banner").textContent.includes("gone.md does not exist"));
+    check("and still rendered", $$(".sec-agents table.approaches tbody tr").length === 1 && $(".sec-agents .links .bad").textContent.endsWith("gone.md"));
+    await go("#/agents/file?ref=" + encodeURIComponent("audit/1") + "&path=" + encodeURIComponent("docs/audits/audit1-baseline.md"));
+    check("the audit file opens", $(".sec-agents .md h2") && $$(".sec-agents .md h2").some((x) => x.textContent.startsWith("Ranked findings")));
+    """
+    good_commit = git(root, "rev-parse", f"origin/exp/daedalus-{GOOD}").stdout.strip()[:9]
+    out = app_page(tmp_path, app, targets, script, data={"good": GOOD, "bad": BAD, "good_commit": good_commit}, start="#/home")
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 19
