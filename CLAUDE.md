@@ -4,6 +4,8 @@ Read in this order at the start of a session: `CONVENTIONS.md` (the contract for
 
 Tracks. **Ariadne** is the digital thread: the pipeline from the sheet to the model, sims, load envelopes and later CAD and FEA (Stages 2, 3 and on), with the system model in `thread/` as its data layer. **Architecture** is repo tooling, such as the roadmap.
 
+Agents. Sessions run as one of four roles with charters in `docs/agents/`: Hephaestus (builder, the default for a brief), Daedalus (researcher, one thread per goal, goals in `docs/briefs/daedalus/`, branches `exp/daedalus-*`, status in `experiments/<id>/status.json`), Athena (referee, a subagent Daedalus starts only through `fy agents package`) and Heimdall (read-only auditor, `docs/audits/`). Read your charter after this file. A Remote Control session on Joe's PC works in its own worktree and starts heavy work only after `tools/agents/wait-idle.ps1`. Nothing on an `exp/daedalus-*` branch merges to main except through a Hephaestus integration brief.
+
 Current Ariadne brief: `docs/briefs/ariadne/actuator-map-brief.md`.
 Current architecture brief: `docs/briefs/architecture/agent-team-brief2.md`.
 
