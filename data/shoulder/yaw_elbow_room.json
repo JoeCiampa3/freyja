@@ -3,19 +3,19 @@
  "cache": {
   "forearm_R": {
    "path": "data/envelope/cache/forearm_R.npz",
-   "sha256": "c3d1fbb714cf34d624553b53c780e1f2875976d27e8e231ccb9ff9bae87c05ba"
+   "sha256": "56b53397492f7559d286684e18a54d4635c7717adf7b675abe0559a54bb96c98"
   },
   "upper_arm_R": {
    "path": "data/envelope/cache/upper_arm_R.npz",
-   "sha256": "e7de32734252f9c11069f4f4c3d72e9931330bfbd5ab0c635cff56c85d98760b"
+   "sha256": "a4b71c1f2f23ddcfb4f110acc345b127ce4e7d30bed498835375ea37107e45ed"
   }
  },
- "end_below_sjc_mm": 230.235,
- "end_station_mm": 266.234699,
+ "end_below_sjc_mm": 231.218,
+ "end_station_mm": 269.217938,
  "frame": "the upper arm field's frame (upper_arm_R: origin at the SJC, x anterior, y left (medial for the right arm), z up, mm); stations are the ledger's; offsets are the cylinder axis's from axis 3; centre_cad_mm is (x anterior, z lateral) in the CAD frame via registry.isb_to_segment",
  "generated_by": "analysis/yaw_elbow_room.py",
  "harness_d_mm": 6.0,
- "inputs": "sha256:310ee226c065",
+ "inputs": "sha256:3b505b918eb7",
  "inputs_file": "data/shoulder/inputs/yaw_elbow_room.yaml",
  "rows": [
   {
@@ -24,190 +24,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       100.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 130.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 131.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      136.0,
-      266.235
+      138.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       100.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 130.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 131.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      136.0,
-      266.235
+      138.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       100.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 120.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 121.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      136.0,
-      256.0
+      138.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       100.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 114.0,
+     "length_mm": 116.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      136.0,
-      250.0
+      138.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       100.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 111.0,
+     "length_mm": 112.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      136.0,
-      247.0
+      138.0,
+      250.0
      ]
     },
     {
@@ -216,112 +216,112 @@
       100.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 107.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      136.0,
-      243.0
+      138.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       100.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 101.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 103.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      136.0,
-      237.0
+      138.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       100.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 97.0,
+     "length_mm": 99.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      136.0,
-      233.0
+      138.0,
+      237.0
      ]
     },
     {
@@ -330,270 +330,270 @@
       100.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 95.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      136.0,
-      231.0
+      138.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       100.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 91.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 92.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      136.0,
-      227.0
+      138.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       100.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 87.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 88.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      136.0,
-      223.0
+      138.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       100.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 83.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 84.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      136.0,
-      219.0
+      138.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       100.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 79.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 81.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      136.0,
-      215.0
+      138.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       100.0,
-      176.0
+      177.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.84,
-      -10.73
+      -10.88,
+      -11.15
      ],
      "centre_mm": [
-      -10.84,
-      10.73
+      -10.88,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       1.66,
-       -17.77
+       2.12,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 212.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 76.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 77.0,
      "offset_mm": {
-      "anterior": -10.84,
-      "from_axis": 15.25,
-      "medial": 10.73
+      "anterior": -10.88,
+      "from_axis": 15.58,
+      "medial": 11.15
      },
      "s_mm": [
-      136.0,
-      212.0
+      138.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       100.0,
-      171.0
+      172.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 4,
      "centre_cad_mm": [
-      -9.84,
-      -10.23
+      -9.88,
+      -10.15
      ],
      "centre_mm": [
-      -9.84,
-      10.23
+      -9.88,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       5.16,
-       -17.77
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.7,
+      "room_mm": 3.46,
       "side_of_axis": "lat",
-      "tightest_station_mm": 206.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 71.0,
+     "least_clearance_mm": 0.21,
+     "length_mm": 72.0,
      "offset_mm": {
-      "anterior": -9.84,
-      "from_axis": 14.2,
-      "medial": 10.23
+      "anterior": -9.88,
+      "from_axis": 14.16,
+      "medial": 10.15
      },
      "s_mm": [
-      136.0,
-      207.0
+      138.0,
+      210.0
      ]
     }
    ],
-   "free_volume_l": 0.3026,
+   "free_volume_l": 0.3058,
    "s0_below_sjc_mm": 100.0,
-   "s0_station_mm": 136.0
+   "s0_station_mm": 138.0
   },
   {
    "cylinders": [
@@ -601,190 +601,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       110.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 120.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 121.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      146.0,
-      266.235
+      148.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       110.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 120.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 121.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      146.0,
-      266.235
+      148.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       110.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 110.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 111.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      146.0,
-      256.0
+      148.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       110.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 104.0,
+     "length_mm": 106.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      146.0,
-      250.0
+      148.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       110.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 101.0,
+     "length_mm": 102.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      146.0,
-      247.0
+      148.0,
+      250.0
      ]
     },
     {
@@ -793,112 +793,112 @@
       110.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 97.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      146.0,
-      243.0
+      148.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       110.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 91.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 93.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      146.0,
-      237.0
+      148.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       110.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 87.0,
+     "length_mm": 89.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      146.0,
-      233.0
+      148.0,
+      237.0
      ]
     },
     {
@@ -907,270 +907,270 @@
       110.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 85.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      146.0,
-      231.0
+      148.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       110.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 81.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 82.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      146.0,
-      227.0
+      148.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       110.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 77.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 78.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      146.0,
-      223.0
+      148.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       110.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 73.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 74.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      146.0,
-      219.0
+      148.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       110.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 69.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 71.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      146.0,
-      215.0
+      148.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       110.0,
-      176.0
+      177.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -11.34,
-      -9.73
+      -11.38,
+      -9.65
      ],
      "centre_mm": [
-      -11.34,
-      9.73
+      -11.38,
+      9.65
      ],
      "harness": {
       "at_mm": [
-       3.16,
-       -17.77
+       2.62,
+       -18.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "lat",
-      "tightest_station_mm": 209.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.13,
-     "length_mm": 66.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 67.0,
      "offset_mm": {
-      "anterior": -11.34,
-      "from_axis": 14.94,
-      "medial": 9.73
+      "anterior": -11.38,
+      "from_axis": 14.92,
+      "medial": 9.65
      },
      "s_mm": [
-      146.0,
-      212.0
+      148.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       110.0,
-      172.0
+      173.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.34,
-      -9.73
+      -10.38,
+      -10.15
      ],
      "centre_mm": [
-      -10.34,
-      9.73
+      -10.38,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       4.16,
-       -18.27
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.42,
+      "room_mm": 3.55,
       "side_of_axis": "lat",
-      "tightest_station_mm": 208.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.21,
-     "length_mm": 62.0,
+     "least_clearance_mm": 0.11,
+     "length_mm": 63.0,
      "offset_mm": {
-      "anterior": -10.34,
-      "from_axis": 14.2,
-      "medial": 9.73
+      "anterior": -10.38,
+      "from_axis": 14.52,
+      "medial": 10.15
      },
      "s_mm": [
-      146.0,
-      208.0
+      148.0,
+      211.0
      ]
     }
    ],
-   "free_volume_l": 0.2692,
+   "free_volume_l": 0.2724,
    "s0_below_sjc_mm": 110.0,
-   "s0_station_mm": 146.0
+   "s0_station_mm": 148.0
   },
   {
    "cylinders": [
@@ -1178,190 +1178,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       120.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 110.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 111.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      156.0,
-      266.235
+      158.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       120.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 110.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 111.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      156.0,
-      266.235
+      158.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       120.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 100.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 101.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      156.0,
-      256.0
+      158.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       120.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 94.0,
+     "length_mm": 96.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      156.0,
-      250.0
+      158.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       120.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 91.0,
+     "length_mm": 92.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      156.0,
-      247.0
+      158.0,
+      250.0
      ]
     },
     {
@@ -1370,112 +1370,112 @@
       120.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 87.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      156.0,
-      243.0
+      158.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       120.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 81.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 83.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      156.0,
-      237.0
+      158.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       120.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 77.0,
+     "length_mm": 79.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      156.0,
-      233.0
+      158.0,
+      237.0
      ]
     },
     {
@@ -1484,270 +1484,270 @@
       120.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 75.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      156.0,
-      231.0
+      158.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       120.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 71.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 72.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      156.0,
-      227.0
+      158.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       120.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 67.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 68.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      156.0,
-      223.0
+      158.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       120.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 63.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 64.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      156.0,
-      219.0
+      158.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       120.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 59.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 61.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      156.0,
-      215.0
+      158.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       120.0,
-      176.0
+      177.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -11.34,
-      -9.73
+      -11.38,
+      -9.65
      ],
      "centre_mm": [
-      -11.34,
-      9.73
+      -11.38,
+      9.65
      ],
      "harness": {
       "at_mm": [
-       3.16,
-       -17.77
+       2.62,
+       -18.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "lat",
-      "tightest_station_mm": 209.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.13,
-     "length_mm": 56.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 57.0,
      "offset_mm": {
-      "anterior": -11.34,
-      "from_axis": 14.94,
-      "medial": 9.73
+      "anterior": -11.38,
+      "from_axis": 14.92,
+      "medial": 9.65
      },
      "s_mm": [
-      156.0,
-      212.0
+      158.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       120.0,
-      172.0
+      173.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.34,
-      -9.73
+      -10.38,
+      -10.15
      ],
      "centre_mm": [
-      -10.34,
-      9.73
+      -10.38,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       4.16,
-       -18.27
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.42,
+      "room_mm": 3.55,
       "side_of_axis": "lat",
-      "tightest_station_mm": 208.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.21,
-     "length_mm": 52.0,
+     "least_clearance_mm": 0.11,
+     "length_mm": 53.0,
      "offset_mm": {
-      "anterior": -10.34,
-      "from_axis": 14.2,
-      "medial": 9.73
+      "anterior": -10.38,
+      "from_axis": 14.52,
+      "medial": 10.15
      },
      "s_mm": [
-      156.0,
-      208.0
+      158.0,
+      211.0
      ]
     }
    ],
-   "free_volume_l": 0.2364,
+   "free_volume_l": 0.2396,
    "s0_below_sjc_mm": 120.0,
-   "s0_station_mm": 156.0
+   "s0_station_mm": 158.0
   },
   {
    "cylinders": [
@@ -1755,190 +1755,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       130.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 100.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 101.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      166.0,
-      266.235
+      168.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       130.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 100.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 101.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      166.0,
-      266.235
+      168.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       130.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 90.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 91.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      166.0,
-      256.0
+      168.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       130.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 84.0,
+     "length_mm": 86.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      166.0,
-      250.0
+      168.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       130.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 81.0,
+     "length_mm": 82.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      166.0,
-      247.0
+      168.0,
+      250.0
      ]
     },
     {
@@ -1947,112 +1947,112 @@
       130.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 77.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      166.0,
-      243.0
+      168.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       130.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 71.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 73.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      166.0,
-      237.0
+      168.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       130.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 67.0,
+     "length_mm": 69.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      166.0,
-      233.0
+      168.0,
+      237.0
      ]
     },
     {
@@ -2061,270 +2061,270 @@
       130.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 65.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      166.0,
-      231.0
+      168.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       130.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 61.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 62.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      166.0,
-      227.0
+      168.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       130.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 57.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 58.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      166.0,
-      223.0
+      168.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       130.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 53.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 54.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      166.0,
-      219.0
+      168.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       130.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 49.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 51.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      166.0,
-      215.0
+      168.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       130.0,
-      176.0
+      177.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -11.34,
-      -9.73
+      -11.38,
+      -9.65
      ],
      "centre_mm": [
-      -11.34,
-      9.73
+      -11.38,
+      9.65
      ],
      "harness": {
       "at_mm": [
-       3.16,
-       -17.77
+       2.62,
+       -18.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "lat",
-      "tightest_station_mm": 209.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.13,
-     "length_mm": 46.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 47.0,
      "offset_mm": {
-      "anterior": -11.34,
-      "from_axis": 14.94,
-      "medial": 9.73
+      "anterior": -11.38,
+      "from_axis": 14.92,
+      "medial": 9.65
      },
      "s_mm": [
-      166.0,
-      212.0
+      168.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       130.0,
-      172.0
+      173.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.34,
-      -9.73
+      -10.38,
+      -10.15
      ],
      "centre_mm": [
-      -10.34,
-      9.73
+      -10.38,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       4.16,
-       -18.27
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.42,
+      "room_mm": 3.55,
       "side_of_axis": "lat",
-      "tightest_station_mm": 208.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.21,
-     "length_mm": 42.0,
+     "least_clearance_mm": 0.11,
+     "length_mm": 43.0,
      "offset_mm": {
-      "anterior": -10.34,
-      "from_axis": 14.2,
-      "medial": 9.73
+      "anterior": -10.38,
+      "from_axis": 14.52,
+      "medial": 10.15
      },
      "s_mm": [
-      166.0,
-      208.0
+      168.0,
+      211.0
      ]
     }
    ],
-   "free_volume_l": 0.2043,
+   "free_volume_l": 0.2075,
    "s0_below_sjc_mm": 130.0,
-   "s0_station_mm": 166.0
+   "s0_station_mm": 168.0
   },
   {
    "cylinders": [
@@ -2332,190 +2332,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       140.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 90.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 91.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      176.0,
-      266.235
+      178.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       140.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 90.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 91.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      176.0,
-      266.235
+      178.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       140.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 80.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 81.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      176.0,
-      256.0
+      178.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       140.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 74.0,
+     "length_mm": 76.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      176.0,
-      250.0
+      178.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       140.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 71.0,
+     "length_mm": 72.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      176.0,
-      247.0
+      178.0,
+      250.0
      ]
     },
     {
@@ -2524,112 +2524,112 @@
       140.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 67.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      176.0,
-      243.0
+      178.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       140.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 61.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 63.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      176.0,
-      237.0
+      178.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       140.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 57.0,
+     "length_mm": 59.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      176.0,
-      233.0
+      178.0,
+      237.0
      ]
     },
     {
@@ -2638,270 +2638,270 @@
       140.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 55.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      176.0,
-      231.0
+      178.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       140.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 51.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 52.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      176.0,
-      227.0
+      178.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       140.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 47.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 48.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      176.0,
-      223.0
+      178.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       140.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 43.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 44.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      176.0,
-      219.0
+      178.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       140.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 39.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 41.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      176.0,
-      215.0
+      178.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       140.0,
-      176.0
+      177.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -11.34,
-      -9.73
+      -11.38,
+      -9.65
      ],
      "centre_mm": [
-      -11.34,
-      9.73
+      -11.38,
+      9.65
      ],
      "harness": {
       "at_mm": [
-       3.16,
-       -17.77
+       2.62,
+       -18.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "lat",
-      "tightest_station_mm": 209.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.13,
-     "length_mm": 36.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 37.0,
      "offset_mm": {
-      "anterior": -11.34,
-      "from_axis": 14.94,
-      "medial": 9.73
+      "anterior": -11.38,
+      "from_axis": 14.92,
+      "medial": 9.65
      },
      "s_mm": [
-      176.0,
-      212.0
+      178.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       140.0,
-      172.0
+      173.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.34,
-      -9.73
+      -10.38,
+      -10.15
      ],
      "centre_mm": [
-      -10.34,
-      9.73
+      -10.38,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       4.16,
-       -18.27
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.42,
+      "room_mm": 3.55,
       "side_of_axis": "lat",
-      "tightest_station_mm": 208.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.21,
-     "length_mm": 32.0,
+     "least_clearance_mm": 0.11,
+     "length_mm": 33.0,
      "offset_mm": {
-      "anterior": -10.34,
-      "from_axis": 14.2,
-      "medial": 9.73
+      "anterior": -10.38,
+      "from_axis": 14.52,
+      "medial": 10.15
      },
      "s_mm": [
-      176.0,
-      208.0
+      178.0,
+      211.0
      ]
     }
    ],
-   "free_volume_l": 0.1735,
+   "free_volume_l": 0.1764,
    "s0_below_sjc_mm": 140.0,
-   "s0_station_mm": 176.0
+   "s0_station_mm": 178.0
   },
   {
    "cylinders": [
@@ -2909,190 +2909,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       150.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 80.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 81.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      186.0,
-      266.235
+      188.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       150.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 80.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 81.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      186.0,
-      266.235
+      188.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       150.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 70.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 71.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      186.0,
-      256.0
+      188.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       150.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 64.0,
+     "length_mm": 66.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      186.0,
-      250.0
+      188.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       150.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 61.0,
+     "length_mm": 62.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      186.0,
-      247.0
+      188.0,
+      250.0
      ]
     },
     {
@@ -3101,112 +3101,112 @@
       150.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 57.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      186.0,
-      243.0
+      188.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       150.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 51.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 53.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      186.0,
-      237.0
+      188.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       150.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 47.0,
+     "length_mm": 49.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      186.0,
-      233.0
+      188.0,
+      237.0
      ]
     },
     {
@@ -3215,270 +3215,270 @@
       150.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 45.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      186.0,
-      231.0
+      188.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       150.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 41.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 42.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      186.0,
-      227.0
+      188.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       150.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 37.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 38.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      186.0,
-      223.0
+      188.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       150.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 33.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 34.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      186.0,
-      219.0
+      188.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       150.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 29.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 31.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      186.0,
-      215.0
+      188.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       150.0,
-      176.0
+      177.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -11.34,
-      -9.73
+      -11.38,
+      -9.65
      ],
      "centre_mm": [
-      -11.34,
-      9.73
+      -11.38,
+      9.65
      ],
      "harness": {
       "at_mm": [
-       3.16,
-       -17.77
+       2.62,
+       -18.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "lat",
-      "tightest_station_mm": 209.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.13,
-     "length_mm": 26.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 27.0,
      "offset_mm": {
-      "anterior": -11.34,
-      "from_axis": 14.94,
-      "medial": 9.73
+      "anterior": -11.38,
+      "from_axis": 14.92,
+      "medial": 9.65
      },
      "s_mm": [
-      186.0,
-      212.0
+      188.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       150.0,
-      172.0
+      173.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.34,
-      -9.73
+      -10.38,
+      -10.15
      ],
      "centre_mm": [
-      -10.34,
-      9.73
+      -10.38,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       4.16,
-       -18.27
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.42,
+      "room_mm": 3.55,
       "side_of_axis": "lat",
-      "tightest_station_mm": 208.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.21,
-     "length_mm": 22.0,
+     "least_clearance_mm": 0.11,
+     "length_mm": 23.0,
      "offset_mm": {
-      "anterior": -10.34,
-      "from_axis": 14.2,
-      "medial": 9.73
+      "anterior": -10.38,
+      "from_axis": 14.52,
+      "medial": 10.15
      },
      "s_mm": [
-      186.0,
-      208.0
+      188.0,
+      211.0
      ]
     }
    ],
-   "free_volume_l": 0.1444,
+   "free_volume_l": 0.1471,
    "s0_below_sjc_mm": 150.0,
-   "s0_station_mm": 186.0
+   "s0_station_mm": 188.0
   },
   {
    "cylinders": [
@@ -3486,190 +3486,190 @@
      "D_mm": 16.0,
      "below_sjc_mm": [
       160.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 98,
+     "candidates_at_length": 87,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       23.73
+       -22.88,
+       -1.85
       ],
       "fits": true,
-      "room_mm": 3.11,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.71,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 1.24,
-     "length_mm": 70.235,
+     "least_clearance_mm": 1.18,
+     "length_mm": 71.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      196.0,
-      266.235
+      198.0,
+      269.218
      ]
     },
     {
      "D_mm": 18.0,
      "below_sjc_mm": [
       160.0,
-      230.235
+      231.218
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 3,
      "centre_cad_mm": [
-      -19.34,
-      -11.23
+      -17.38,
+      -15.15
      ],
      "centre_mm": [
-      -19.34,
-      11.23
+      -17.38,
+      15.15
      ],
      "harness": {
       "at_mm": [
-       -6.34,
-       23.73
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 2.93,
-      "side_of_axis": "med",
-      "tightest_station_mm": 257.0,
+      "room_mm": 3.42,
+      "side_of_axis": "post",
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.24,
-     "length_mm": 70.235,
+     "least_clearance_mm": 0.18,
+     "length_mm": 71.218,
      "offset_mm": {
-      "anterior": -19.34,
-      "from_axis": 22.37,
-      "medial": 11.23
+      "anterior": -17.38,
+      "from_axis": 23.06,
+      "medial": 15.15
      },
      "s_mm": [
-      196.0,
-      266.235
+      198.0,
+      269.218
      ]
     },
     {
      "D_mm": 20.0,
      "below_sjc_mm": [
       160.0,
-      220.0
+      221.0
      ],
-     "candidates_at_length": 11,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -18.34,
-      -14.23
+      -17.38,
+      -16.15
      ],
      "centre_mm": [
-      -18.34,
-      14.23
+      -17.38,
+      16.15
      ],
      "harness": {
       "at_mm": [
-       -22.34,
-       -4.77
+       -22.88,
+       -2.85
       ],
       "fits": true,
-      "room_mm": 3.25,
+      "room_mm": 3.42,
       "side_of_axis": "post",
-      "tightest_station_mm": 255.0,
+      "tightest_station_mm": 259.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.3,
-     "length_mm": 60.0,
+     "least_clearance_mm": 0.01,
+     "length_mm": 61.0,
      "offset_mm": {
-      "anterior": -18.34,
-      "from_axis": 23.21,
-      "medial": 14.23
+      "anterior": -17.38,
+      "from_axis": 23.72,
+      "medial": 16.15
      },
      "s_mm": [
-      196.0,
-      256.0
+      198.0,
+      259.0
      ]
     },
     {
      "D_mm": 22.0,
      "below_sjc_mm": [
       160.0,
-      214.0
+      216.0
      ],
-     "candidates_at_length": 15,
+     "candidates_at_length": 10,
      "centre_cad_mm": [
-      -17.34,
-      -14.73
+      -17.38,
+      -14.65
      ],
      "centre_mm": [
-      -17.34,
-      14.73
+      -17.38,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -20.84,
-       -6.27
+       -20.88,
+       -6.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 249.0,
+      "tightest_station_mm": 254.0,
       "tried": 1
      },
      "least_clearance_mm": 0.38,
-     "length_mm": 54.0,
+     "length_mm": 56.0,
      "offset_mm": {
-      "anterior": -17.34,
-      "from_axis": 22.75,
-      "medial": 14.73
+      "anterior": -17.38,
+      "from_axis": 22.73,
+      "medial": 14.65
      },
      "s_mm": [
-      196.0,
-      250.0
+      198.0,
+      254.0
      ]
     },
     {
      "D_mm": 24.0,
      "below_sjc_mm": [
       160.0,
-      211.0
+      212.0
      ],
      "candidates_at_length": 1,
      "centre_cad_mm": [
-      -16.84,
-      -14.73
+      -16.88,
+      -14.65
      ],
      "centre_mm": [
-      -16.84,
-      14.73
+      -16.88,
+      14.65
      ],
      "harness": {
       "at_mm": [
-       -19.34,
-       -7.27
+       -18.88,
+       -7.35
       ],
       "fits": true,
       "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 245.0,
+      "tightest_station_mm": 248.0,
       "tried": 1
      },
      "least_clearance_mm": 0.05,
-     "length_mm": 51.0,
+     "length_mm": 52.0,
      "offset_mm": {
-      "anterior": -16.84,
-      "from_axis": 22.38,
-      "medial": 14.73
+      "anterior": -16.88,
+      "from_axis": 22.35,
+      "medial": 14.65
      },
      "s_mm": [
-      196.0,
-      247.0
+      198.0,
+      250.0
      ]
     },
     {
@@ -3678,112 +3678,112 @@
       160.0,
       207.0
      ],
-     "candidates_at_length": 1,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -16.34,
-      -13.73
+      -16.88,
+      -12.65
      ],
      "centre_mm": [
-      -16.34,
-      13.73
+      -16.88,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -17.34,
-       -9.27
+       -17.38,
+       -9.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 3.75,
       "side_of_axis": "post",
-      "tightest_station_mm": 243.0,
+      "tightest_station_mm": 245.0,
       "tried": 1
      },
      "least_clearance_mm": 0.04,
      "length_mm": 47.0,
      "offset_mm": {
-      "anterior": -16.34,
-      "from_axis": 21.34,
-      "medial": 13.73
+      "anterior": -16.88,
+      "from_axis": 21.09,
+      "medial": 12.65
      },
      "s_mm": [
-      196.0,
-      243.0
+      198.0,
+      245.0
      ]
     },
     {
      "D_mm": 28.0,
      "below_sjc_mm": [
       160.0,
-      201.0
+      203.0
      ],
-     "candidates_at_length": 8,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.84,
-      -14.73
+      -15.88,
+      -13.15
      ],
      "centre_mm": [
-      -14.84,
-      14.73
+      -15.88,
+      13.15
      ],
      "harness": {
       "at_mm": [
-       -14.84,
-       -10.27
+       -15.38,
+       -10.85
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.25,
       "side_of_axis": "post",
-      "tightest_station_mm": 235.0,
+      "tightest_station_mm": 240.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.25,
-     "length_mm": 41.0,
+     "least_clearance_mm": 0.07,
+     "length_mm": 43.0,
      "offset_mm": {
-      "anterior": -14.84,
-      "from_axis": 20.91,
-      "medial": 14.73
+      "anterior": -15.88,
+      "from_axis": 20.62,
+      "medial": 13.15
      },
      "s_mm": [
-      196.0,
-      237.0
+      198.0,
+      241.0
      ]
     },
     {
      "D_mm": 30.0,
      "below_sjc_mm": [
       160.0,
-      197.0
+      199.0
      ],
      "candidates_at_length": 2,
      "centre_cad_mm": [
-      -14.34,
-      -14.23
+      -14.38,
+      -14.15
      ],
      "centre_mm": [
-      -14.34,
-      14.23
+      -14.38,
+      14.15
      ],
      "harness": {
       "at_mm": [
-       -11.84,
-       -11.77
+       -13.88,
+       -11.35
       ],
       "fits": true,
-      "room_mm": 5.25,
+      "room_mm": 4.66,
       "side_of_axis": "post",
-      "tightest_station_mm": 230.0,
+      "tightest_station_mm": 237.0,
       "tried": 1
      },
      "least_clearance_mm": 0.09,
-     "length_mm": 37.0,
+     "length_mm": 39.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 20.2,
-      "medial": 14.23
+      "anterior": -14.38,
+      "from_axis": 20.17,
+      "medial": 14.15
      },
      "s_mm": [
-      196.0,
-      233.0
+      198.0,
+      237.0
      ]
     },
     {
@@ -3792,270 +3792,270 @@
       160.0,
       195.0
      ],
-     "candidates_at_length": 2,
+     "candidates_at_length": 6,
      "centre_cad_mm": [
-      -14.34,
-      -12.73
+      -14.38,
+      -12.65
      ],
      "centre_mm": [
-      -14.34,
-      12.73
+      -14.38,
+      12.65
      ],
      "harness": {
       "at_mm": [
-       -11.34,
-       -13.27
+       -9.88,
+       -13.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.38,
       "side_of_axis": "lat",
-      "tightest_station_mm": 231.0,
+      "tightest_station_mm": 233.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.04,
+     "least_clearance_mm": 0.07,
      "length_mm": 35.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 19.18,
-      "medial": 12.73
+      "anterior": -14.38,
+      "from_axis": 19.15,
+      "medial": 12.65
      },
      "s_mm": [
-      196.0,
-      231.0
+      198.0,
+      233.0
      ]
     },
     {
      "D_mm": 34.0,
      "below_sjc_mm": [
       160.0,
-      191.0
+      192.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -14.34,
-      -10.73
+      -13.88,
+      -12.15
      ],
      "centre_mm": [
-      -14.34,
-      10.73
+      -13.88,
+      12.15
      ],
      "harness": {
       "at_mm": [
-       -7.34,
-       -15.77
+       -7.88,
+       -14.85
       ],
       "fits": true,
-      "room_mm": 4.25,
+      "room_mm": 4.51,
       "side_of_axis": "lat",
-      "tightest_station_mm": 227.0,
+      "tightest_station_mm": 229.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.08,
-     "length_mm": 31.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 32.0,
      "offset_mm": {
-      "anterior": -14.34,
-      "from_axis": 17.91,
-      "medial": 10.73
+      "anterior": -13.88,
+      "from_axis": 18.45,
+      "medial": 12.15
      },
      "s_mm": [
-      196.0,
-      227.0
+      198.0,
+      230.0
      ]
     },
     {
      "D_mm": 36.0,
      "below_sjc_mm": [
       160.0,
-      187.0
+      188.0
      ],
      "candidates_at_length": 3,
      "centre_cad_mm": [
-      -12.84,
-      -12.23
+      -13.38,
+      -11.15
      ],
      "centre_mm": [
-      -12.84,
-      12.23
+      -13.38,
+      11.15
      ],
      "harness": {
       "at_mm": [
-       -5.84,
-       -15.77
+       -4.88,
+       -16.35
       ],
       "fits": true,
-      "room_mm": 4.66,
+      "room_mm": 4.18,
       "side_of_axis": "lat",
-      "tightest_station_mm": 223.0,
+      "tightest_station_mm": 225.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.11,
-     "length_mm": 27.0,
+     "least_clearance_mm": 0.09,
+     "length_mm": 28.0,
      "offset_mm": {
-      "anterior": -12.84,
-      "from_axis": 17.73,
-      "medial": 12.23
+      "anterior": -13.38,
+      "from_axis": 17.42,
+      "medial": 11.15
      },
      "s_mm": [
-      196.0,
-      223.0
+      198.0,
+      226.0
      ]
     },
     {
      "D_mm": 38.0,
      "below_sjc_mm": [
       160.0,
-      183.0
+      184.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 17,
      "centre_cad_mm": [
-      -11.84,
-      -12.23
+      -12.38,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      12.23
+      -12.38,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -3.34,
-       -16.27
+       -2.38,
+       -16.85
       ],
       "fits": true,
-      "room_mm": 4.51,
+      "room_mm": 4.13,
       "side_of_axis": "lat",
-      "tightest_station_mm": 219.0,
+      "tightest_station_mm": 222.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.06,
-     "length_mm": 23.0,
+     "least_clearance_mm": 0.53,
+     "length_mm": 24.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 17.02,
-      "medial": 12.23
+      "anterior": -12.38,
+      "from_axis": 16.33,
+      "medial": 10.65
      },
      "s_mm": [
-      196.0,
-      219.0
+      198.0,
+      222.0
      ]
     },
     {
      "D_mm": 40.0,
      "below_sjc_mm": [
       160.0,
-      179.0
+      181.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -11.84,
-      -10.73
+      -11.88,
+      -10.65
      ],
      "centre_mm": [
-      -11.84,
-      10.73
+      -11.88,
+      10.65
      ],
      "harness": {
       "at_mm": [
-       -0.34,
-       -17.27
+       -0.88,
+       -17.35
       ],
       "fits": true,
-      "room_mm": 4.13,
+      "room_mm": 3.91,
       "side_of_axis": "lat",
-      "tightest_station_mm": 215.0,
+      "tightest_station_mm": 219.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.1,
-     "length_mm": 19.0,
+     "least_clearance_mm": 0.05,
+     "length_mm": 21.0,
      "offset_mm": {
-      "anterior": -11.84,
-      "from_axis": 15.98,
-      "medial": 10.73
+      "anterior": -11.88,
+      "from_axis": 15.95,
+      "medial": 10.65
      },
      "s_mm": [
-      196.0,
-      215.0
+      198.0,
+      219.0
      ]
     },
     {
      "D_mm": 42.0,
      "below_sjc_mm": [
       160.0,
-      176.0
+      177.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 2,
      "centre_cad_mm": [
-      -11.34,
-      -9.73
+      -11.38,
+      -9.65
      ],
      "centre_mm": [
-      -11.34,
-      9.73
+      -11.38,
+      9.65
      ],
      "harness": {
       "at_mm": [
-       3.16,
-       -17.77
+       2.62,
+       -18.35
       ],
       "fits": true,
-      "room_mm": 3.91,
+      "room_mm": 3.75,
       "side_of_axis": "lat",
-      "tightest_station_mm": 209.0,
+      "tightest_station_mm": 215.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.13,
-     "length_mm": 16.0,
+     "least_clearance_mm": 0.02,
+     "length_mm": 17.0,
      "offset_mm": {
-      "anterior": -11.34,
-      "from_axis": 14.94,
-      "medial": 9.73
+      "anterior": -11.38,
+      "from_axis": 14.92,
+      "medial": 9.65
      },
      "s_mm": [
-      196.0,
-      212.0
+      198.0,
+      215.0
      ]
     },
     {
      "D_mm": 44.0,
      "below_sjc_mm": [
       160.0,
-      172.0
+      173.0
      ],
-     "candidates_at_length": 3,
+     "candidates_at_length": 1,
      "centre_cad_mm": [
-      -10.34,
-      -9.73
+      -10.38,
+      -10.15
      ],
      "centre_mm": [
-      -10.34,
-      9.73
+      -10.38,
+      10.15
      ],
      "harness": {
       "at_mm": [
-       4.16,
-       -18.27
+       4.62,
+       -17.85
       ],
       "fits": true,
-      "room_mm": 3.42,
+      "room_mm": 3.55,
       "side_of_axis": "lat",
-      "tightest_station_mm": 208.0,
+      "tightest_station_mm": 209.0,
       "tried": 1
      },
-     "least_clearance_mm": 0.21,
-     "length_mm": 12.0,
+     "least_clearance_mm": 0.11,
+     "length_mm": 13.0,
      "offset_mm": {
-      "anterior": -10.34,
-      "from_axis": 14.2,
-      "medial": 9.73
+      "anterior": -10.38,
+      "from_axis": 14.52,
+      "medial": 10.15
      },
      "s_mm": [
-      196.0,
-      208.0
+      198.0,
+      211.0
      ]
     }
    ],
-   "free_volume_l": 0.1174,
+   "free_volume_l": 0.1199,
    "s0_below_sjc_mm": 160.0,
-   "s0_station_mm": 196.0
+   "s0_station_mm": 198.0
   }
  ],
  "rules": {

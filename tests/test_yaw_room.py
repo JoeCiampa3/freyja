@@ -1,7 +1,7 @@
 """analysis/yaw_room.py (yaw concept brief, Group A): the humerus's coaxial room for the yaw actuator.
 
 G-A1 the free-centre radius under the ledger's own region rule equals the ledger's cheb_r_t5_mm at every station (committed file, by address);
-G-A2 the pinhole rule's disc against the ledger's inscribed radius at stations 100 to 140 (strict xfail at 120 and 130: memo 81 finding 1);
+G-A2 the pinhole rule's disc against the ledger's inscribed radius at stations 100 to 140 (memo 81 finding 1's xfail at 120 and 130 removed at memo 96c);
 G-A3 a synthetic tube with the column wall, a box keep-out and the pinhole rule reproduces its analytic budget and free lengths within a voxel;
 G-A4 is tests/test_analysis_inputs_hash.py's G-H1 run on this script (it is in that file's SCRIPTS);
 G-A5 two builds are byte-identical and the committed file equals a fresh build (needs data/envelope/cache/, gitignored).
@@ -209,15 +209,14 @@ def test_the_recomputed_m3_keep_out_equals_the_clearance_files_summary():
 
 def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
     rows = {r["station_mm"]: r for r in committed()["gates"]["G-A2"]["rows"]}
-    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(3.23, abs=0.1)
-    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(14.14, abs=0.1)
+    # re-recorded for memo 96c on the arm cache rebuilt at k 1.054395 (memo 96): the region field moved, so the held disc did (memo 75's values were 3.23 and 14.14)
+    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(9.46, abs=0.1)
+    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(0.0, abs=0.1)
     for s, r in rows.items():
         assert r["pass"] == (abs(r["pinhole_disc_mm"] - r["ledger_mm"]) <= VOXEL), s
 
 
-@pytest.mark.xfail(strict=True, reason="memo 81 finding 1: the ledger's own rows 120 and 130 are limited by region pinholes in tools/envelope (memo 75 finding 6), "
-                                       "so its inscribed radius there is not skin. Owner: Joe. Remove when the arm cache's pinholes are fixed and the ledger rebuilt. "
-                                       "Review by 2027-01-31.")
+# memo 81 finding 1's strict xfail removed (memo 96c): the ledger rebuilt at k 1.054395 has no pinhole at 120 or 130 (31.85 and 31.37 mm, were 19.21 and 21.11)
 def test_ga2_the_pinhole_rules_disc_is_within_a_voxel_of_the_ledger_at_100_to_140():
     g = committed()["gates"]["G-A2"]
     assert [r["station_mm"] for r in g["rows"]] == [100.0, 110.0, 120.0, 130.0, 140.0]
@@ -248,3 +247,15 @@ def test_ga5_two_builds_are_byte_identical_and_equal_the_committed_file():
     b = yr.render(yr.build(ROOT))
     assert a == b
     assert a == OUT.read_text(encoding="utf-8")
+
+
+def test_the_pinch_station_is_an_authored_input_not_the_ledgers_list():
+    """memo 96c (Joe, 2026-12-08): the zones are cut at memo 81's station 120 mm, typed in the inputs. The ledger's pinch list held one pinhole (memo 81 A3)
+    that the envelope rebuilt on the re-closed k no longer has, so the list is empty and no longer read."""
+    import yaml
+    doc = yaml.safe_load((ROOT / yr.INPUTS).read_text(encoding="utf-8"))
+    assert doc["zones"]["pinch_station"]["value"] == 120 and doc["zones"]["pinch_station"]["unit"] == "mm"
+    assert "zones/pinch_station" in yr.INPUT_KEYS
+    assert not any(a.endswith("#/pinch_stations") for a in yr.INPUTS_DECL.addresses)
+    out = json.loads((ROOT / yr.OUT).read_text(encoding="utf-8").split("\n", 1)[1] if (ROOT / yr.OUT).read_text(encoding="utf-8").startswith("#") else (ROOT / yr.OUT).read_text(encoding="utf-8"))
+    assert out["values"]["pinch_station_mm"] == 120.0

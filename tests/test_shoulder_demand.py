@@ -206,3 +206,12 @@ def test_the_script_refuses_any_argument():
     import subprocess
     r = subprocess.run([sys.executable, str(ROOT / "analysis" / "shoulder_demand.py"), "--out", "x"], capture_output=True, cwd=ROOT)
     assert r.returncode == 2
+
+
+def test_a_static_maximum_that_ties_within_float_noise_takes_the_first_pose():
+    """memo 96c: |M| is constant over a family of poses, so its maximum is a tie that float noise broke differently on Windows and Linux (axial -95 / phi 34
+    against -75 / 54, the value equal). Ties within attest's noise (1e-9 relative) go to the first pose in the search order on any platform."""
+    flat = np.array([[1.0, 3.0 - 2e-15], [3.0, 2.0]])
+    assert sd.first_max(flat) == 1                                  # flat index of 3 - 2e-15: within noise of 3.0, and first
+    assert sd.first_max(np.array([[1.0, 2.9], [3.0, 2.0]])) == 2     # a real maximum still wins
+    assert not sd.beats(3.0 + 1e-15, 3.0) and sd.beats(3.0 + 1e-6, 3.0)

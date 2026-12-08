@@ -60,6 +60,18 @@ def _num(text: str) -> float:
     return x
 
 
+def strip_empty_ends(rows: list) -> tuple:
+    """The rows (sorted by station) without the empty sections at either end, and the stations skipped. A section of zero area at an end of the field
+    holds no skin (its centre and rays are nan, memo 96c: the ledger rebuilt at k 1.054395 starts with one at station 0); an empty row between two
+    sections is kept, so a nan there still stops the run."""
+    empty = [_num(r["area_mm2"]) == 0.0 for r in rows]
+    if all(empty):
+        raise CharacterizationError("every section of the ledger is empty")
+    i0 = empty.index(False)
+    i1 = len(empty) - empty[::-1].index(False)
+    return rows[i0:i1], [_num(r["s_mm"]) for r in rows[:i0] + rows[i1:]]
+
+
 def _r(x, nd=6):
     return round(float(x), nd) + 0.0
 
@@ -83,7 +95,7 @@ class Segment:
         self.joint_station_mm = float(g(f"{self.ledger}#/stations/joint_station_mm"))
         self.top_z_mm = float(g(f"{self.ledger}#/stations/top_z_mm"))
         rows = g(f"{self.csv}#")
-        self.rows = sorted(rows.values(), key=lambda r: _num(r["s_mm"]))
+        self.rows, self.empty_end_rows_mm = strip_empty_ends(sorted(rows.values(), key=lambda r: _num(r["s_mm"])))
 
     # ---- anchors -----------------------------------------------------------------------------------------------------------------------
 
@@ -296,5 +308,5 @@ def geometry(reader: Reader, name: str) -> dict:
                       "origin": origin, "axes": {"x": "anterior", "y": "proximal", "z": "lateral"}, "units": dict(UNITS)},
             "anchors": anchors, "axis_tilt_bound": s.tilt_bound(), "interfaces": s.interfaces(), "rom": rom, "volume": s.volume()}
     report = {"provenance": s.provenance(), "frame_checks": s.frame_checks(), "distal_room": s.distal_room(),
-              "joint_stations_mm": {n: _r(s.joint_station_mm + depth) for n, _, depth in s.chain()[:2]}}
+              "joint_stations_mm": {n: _r(s.joint_station_mm + depth) for n, _, depth in s.chain()[:2]}, "empty_end_rows_mm": s.empty_end_rows_mm}
     return {"segment": s.id, "part": part, "report": report}

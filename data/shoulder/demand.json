@@ -371,11 +371,10 @@
     "M": {
      "max_Nm": 12.11157712,
      "pose": {
-      "axial_deg": -75.0,
+      "axial_deg": -99.6,
+      "beta_deg": 89.5,
       "elbow_deg": -4.7,
-      "entry": "B1",
-      "phi_deg": 54.0,
-      "theta_deg": 92.0
+      "entry": "A1"
      }
     },
     "axes": {
@@ -402,10 +401,11 @@
      "3": {
       "max_Nm": 4.757438224,
       "pose": {
-       "axial_deg": -90.0,
-       "beta_deg": 90.0,
+       "axial_deg": -95.0,
        "elbow_deg": 90.0,
-       "entry": "A1"
+       "entry": "B1",
+       "phi_deg": 85.0,
+       "theta_deg": 90.0
       }
      }
     },
@@ -416,7 +416,7 @@
       "1": 8.715452556,
       "2": 12.11086582,
       "3": 4.757455618,
-      "M": 12.11157713
+      "M": 12.11157712
      },
      "isb": {
       "1": 8.715459536,
@@ -457,13 +457,13 @@
       }
      },
      "M": {
-      "max_Nm": 12.11157713,
+      "max_Nm": 12.11157712,
       "pose": {
-       "axial_deg": 135.0,
+       "axial_deg": -180.0,
        "elbow_deg": -4.7,
        "entry": "sphere",
-       "phi_deg": 169.0415136,
-       "theta_deg": 91.51851592
+       "phi_deg": 7.853638016,
+       "theta_deg": 89.58173709
       }
      },
      "note": "upper bound: 10000 Fibonacci directions x the full axial circle at 5.0 deg x the elbow grid; sphere_bound_M_Nm is the exact bound g max_e |first moment|"
@@ -472,13 +472,13 @@
    },
    "nominal": {
     "M": {
-     "max_Nm": 9.296788113,
+     "max_Nm": 9.296788112,
      "pose": {
-      "axial_deg": 60.0,
+      "axial_deg": -99.6,
       "elbow_deg": -4.7,
       "entry": "B1",
-      "phi_deg": 77.0,
-      "theta_deg": 91.0
+      "phi_deg": -58.0,
+      "theta_deg": 92.0
      }
     },
     "axes": {
@@ -520,7 +520,7 @@
       "1": 6.689936977,
       "2": 9.296390126,
       "3": 3.198138918,
-      "M": 9.296788114
+      "M": 9.296788105
      },
      "isb": {
       "1": 6.689936804,
@@ -553,7 +553,7 @@
      "3": {
       "max_Nm": 3.198063641,
       "pose": {
-       "axial_deg": 10.0,
+       "axial_deg": -170.0,
        "elbow_deg": 90.0,
        "entry": "sphere",
        "phi_deg": -169.7783508,
@@ -561,13 +561,13 @@
       }
      },
      "M": {
-      "max_Nm": 9.296788114,
+      "max_Nm": 9.29678811,
       "pose": {
-       "axial_deg": 160.0,
+       "axial_deg": -180.0,
        "elbow_deg": -4.7,
        "entry": "sphere",
-       "phi_deg": 101.6191782,
-       "theta_deg": 87.71329138
+       "phi_deg": 165.4235145,
+       "theta_deg": 89.47860121
       }
      },
      "note": "upper bound: 10000 Fibonacci directions x the full axial circle at 5.0 deg x the elbow grid; sphere_bound_M_Nm is the exact bound g max_e |first moment|"
@@ -576,13 +576,13 @@
    },
    "none": {
     "M": {
-     "max_Nm": 6.482255399,
+     "max_Nm": 6.482255398,
      "pose": {
-      "axial_deg": 67.1,
+      "axial_deg": -99.6,
       "elbow_deg": -4.7,
       "entry": "B1",
-      "phi_deg": -12.0,
-      "theta_deg": 87.0
+      "phi_deg": -36.0,
+      "theta_deg": 93.0
      }
     },
     "axes": {
@@ -624,7 +624,7 @@
       "1": 4.664617229,
       "2": 6.481992308,
       "3": 1.639256946,
-      "M": 6.4822554
+      "M": 6.482255398
      },
      "isb": {
       "1": 4.664615577,
@@ -657,7 +657,7 @@
      "3": {
       "max_Nm": 1.639122544,
       "pose": {
-       "axial_deg": 5.0,
+       "axial_deg": -175.0,
        "elbow_deg": 90.0,
        "entry": "sphere",
        "phi_deg": -172.7053736,
@@ -665,13 +665,13 @@
       }
      },
      "M": {
-      "max_Nm": 6.4822554,
+      "max_Nm": 6.482255396,
       "pose": {
-       "axial_deg": -130.0,
+       "axial_deg": -175.0,
        "elbow_deg": -4.7,
        "entry": "sphere",
-       "phi_deg": 11.47163711,
-       "theta_deg": 91.62168707
+       "phi_deg": 26.10675087,
+       "theta_deg": 88.47002087
       }
      },
      "note": "upper bound: 10000 Fibonacci directions x the full axial circle at 5.0 deg x the elbow grid; sphere_bound_M_Nm is the exact bound g max_e |first moment|"
@@ -3288,10 +3288,11 @@
    },
    "static_pose": {
     "design": {
-     "axial_deg": -90.0,
-     "beta_deg": 90.0,
+     "axial_deg": -95.0,
      "elbow_deg": 90.0,
-     "entry": "A1"
+     "entry": "B1",
+     "phi_deg": 85.0,
+     "theta_deg": 90.0
     },
     "nominal": {
      "axial_deg": -99.6,
@@ -3721,7 +3722,7 @@
   "G7": "tests/test_shoulder_demand.py builds twice and compares both with this file"
  },
  "generated_by": "analysis/shoulder_demand.py",
- "inputs": "sha256:d8e0af9c8e23",
+ "inputs": "sha256:8e92107024d9",
  "inputs_file": "data/shoulder/inputs/demand.yaml",
  "ranges": {
   "axial_deg": [

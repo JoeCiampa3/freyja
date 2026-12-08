@@ -267,7 +267,7 @@ def test_ga3_the_allowance_is_the_inputs_files_and_the_fraction_rule_stays_as_an
     assert d["fit"]["allowance_mm"] == yaml.safe_load((ROOT / yc.INPUTS).read_text(encoding="utf-8"))["fit"]["allowance"]["value"] == 8
     assert all(c["allowance_mm"] == 8.0 and c["length_mm"] == pytest.approx(c["parts_length_mm"] + 8.0) for c in d["concepts"])
     fr = d["fraction_rule"]                                                            # memo 84's screen as it was: its closest K032100 + GP 32 HP 79:1 in the Ø32 box
-    assert len(fr["concepts"]) == 195 and not fr["passing"]
+    assert len(fr["concepts"]) == 237 and not fr["passing"]                     # 195 before memo 96c: the baseline boxes are about 3 mm longer on the k 1.054395 arm
     k = next(c for c in fr["concepts"] if c["box_D_mm"] == 32.0 and c["motor"] == "parker-k032100-7y" and c["reducer"] == "maxon-gp-32-hp" and c["ratio"] == 79
              and c["fraction"] == 0.5)
     assert (k["worst_u"], k["worst_row"], k["at"], k["length_mm"]) == (1.2517, "reducer_speed", "basis_unloaded", 102.6)

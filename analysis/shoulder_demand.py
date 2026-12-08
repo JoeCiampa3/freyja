@@ -565,6 +565,26 @@ def d1(ctx: Context, rs: dict, speeds: list, sourced: list) -> dict:
 
 # ---- D2: static -------------------------------------------------------------------------------------------------------------------------------
 
+TIE_REL, TIE_ABS = 1e-9, 1e-12   # memo 96c: maxima within float noise are ties (testkit.attest's NOISE_REL and NOISE_ABS), broken by the search order
+
+
+def _noise(x: float) -> float:
+    return max(TIE_ABS, TIE_REL * abs(x))
+
+
+def first_max(a) -> int:
+    """The flat index of the first element within float noise of the maximum: |M| is constant over a family of poses, and a plain argmax lets the last
+    bit, which differs between platforms, pick the pose (memo 96c)."""
+    f = np.asarray(a, float).ravel()
+    m = float(f.max())
+    return int(np.flatnonzero(f >= m - _noise(m))[0])
+
+
+def beats(v: float, best: float) -> bool:
+    """v is a new maximum only beyond float noise of the one held, so a tie keeps the earlier pose."""
+    return v > best + _noise(best)
+
+
 def static_max(ctx: Context, phi, th, labels, axial, elbows, payload_kg, zero: str):
     """max |tau_j| and |M| over directions x axial x elbow, with the pose of each maximum."""
     gb = ctx.gimbal
@@ -591,9 +611,9 @@ def static_max(ctx: Context, phi, th, labels, axial, elbows, payload_kg, zero: s
         vals = np.concatenate([tau, np.linalg.norm(M, axis=1)[:, None, :]], 1)    # (n, 4, ne)
         for j in range(4):
             flat = vals[:, j, :]
-            i = int(np.argmax(flat))
+            i = first_max(flat)
             v = flat.flat[i]
-            if v > best[j]:
+            if best[j] < 0 or beats(v, best[j]):
                 di, ei = divmod(i, flat.shape[1])
                 best[j], arg[j] = v, (di, psi, elbows[ei])
     out = {}
