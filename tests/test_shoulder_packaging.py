@@ -66,7 +66,7 @@ def test_g1_every_demand_figure_equals_its_address():
                 assert d["swing_peak_loaded_Nm"] == demand["D4"][str(a)]["swing_peak_1kg_Nm"]["360"]
     # the packaging brief's table (360 / 720), to its printed digits, from the information pair that keeps those rows
     old = out["information_rows"]["screens"]["360/720"]["demand"]
-    want = {1: (8.7, 20.5, 27.4), 2: (12.1, 31.3, 42.2), 3: (4.7, 9.8, 9.0)}
+    want = {1: (8.7, 20.7, 27.6), 2: (12.1, 31.5, 42.5), 3: (4.8, 9.9, 9.0)}   # on the k of adr-0040 D6; the brief printed (8.7, 20.5, 27.4), (12.1, 31.3, 42.2), (4.7, 9.8, 9.0) (memo 96)
     for a, (st, l, u) in want.items():
         d = old[str(a)]
         assert (round(d["static_Nm"], 1), round(d["swing_peak_loaded_Nm"], 1), round(d["swing_peak_unloaded_from_samples_Nm"], 1)) == (st, l, u)

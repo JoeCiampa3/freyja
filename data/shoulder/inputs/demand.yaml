@@ -81,5 +81,5 @@ swing:
     abduction: {source: ["shoulder demand brief, Inputs: A3 abduction about its own fixed axis"]}
 
 gates:
-  G1_elbow_static: {value: {design: 5.00, nominal: 3.45, none: 1.89}, unit: N m, tolerance: 0.005, source: ["adr-0008 D2 and D7: 5.00, 3.45 and 1.89 N m at forearm horizontal; tolerance from the brief, G1"]}
+  G1_elbow_static: {value: {design: 5.02, nominal: 3.46, none: 1.90}, unit: N m, tolerance: 0.005, source: ["adr-0008 D2 and D7: 5.00, 3.45 and 1.89 N m at forearm horizontal at the old k; 5.02, 3.46 and 1.90 on the k of adr-0040 D6 (adr-0008 Amendments, memo 96); tolerance from the brief, G1"]}
   G2_hand_estimate: {value: 12.1, unit: N m, source: ["shoulder demand brief, Purpose and G2: Claude's hand arithmetic, reported beside the value, not a gate"]}
