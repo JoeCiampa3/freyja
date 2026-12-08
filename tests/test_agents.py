@@ -74,6 +74,12 @@ def make_repo(tmp_path, extra=None):
         "docs/briefs/architecture/agent-team-brief2.md": "the brief that describes the plant\n",
         "docs/memos/memo98-agent-team-part-a.md": "memo about the plant\n",
         "src/keep.py": "x = 1\n",
+        "tools/agents/package.py": "# the package builder, which knows about --plant\n",
+        "docs/agents/athena.md": "how the loop checks her\n",
+        "docs/agents/daedalus.md": "his charter\n",
+        "docs/agents/frozen.md": "the frozen list\n",
+        "tests/test_agents.py": "tests of the loop\n",
+        "tests/agents_toy_grid.py": "the independent check\n",
     }
     files.update(extra or {})
     for rel, text in files.items():
@@ -100,6 +106,11 @@ FORBIDDEN_IN_SCRATCH = (
     "tools/agents/plants/dg-900-fixture.yaml",
     "docs/briefs/architecture/agent-team-brief2.md",
     "docs/memos/memo98-agent-team-part-a.md",
+    "tools/agents/package.py",
+    "docs/agents/athena.md",
+    "docs/agents/daedalus.md",
+    "tests/test_agents.py",
+    "tests/agents_toy_grid.py",
 )
 
 
@@ -117,7 +128,8 @@ def test_the_scratch_keeps_the_ticket_proposal_package_and_earlier_reviews_and_h
     scratch = tmp_path / "scratch"
     res = package.build(repo, GOAL, scratch=scratch)
     for rel in (f"docs/briefs/daedalus/{GOAL}.md", f"experiments/{GOAL}/proposal.md", f"experiments/{GOAL}/package/claims.md",
-                f"experiments/{GOAL}/package/run.py", f"experiments/{GOAL}/reviews/review-1.md", "src/keep.py"):
+                f"experiments/{GOAL}/package/run.py", f"experiments/{GOAL}/reviews/review-1.md", "src/keep.py",
+                "docs/agents/frozen.md", "docs/agents/athena-prompt.md"):
         assert (scratch / rel).is_file(), rel
     assert not (scratch / ".git").exists()          # no history, so `git show` cannot reach the ledger
     assert res.manifest["forbidden_found"] == []
