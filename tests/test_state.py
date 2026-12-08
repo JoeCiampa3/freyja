@@ -274,6 +274,22 @@ def test_briefs_are_listed_recursively_under_docs_briefs(repo):
     assert section.index("architecture/a.md") < section.index("ariadne/b.md")  # sorted by path
 
 
+def test_a_briefs_directory_with_many_files_lists_its_current_brief_and_counts_the_rest(repo):
+    """Memo 98: every new brief added a line until the real file passed MAX_LINES; a large directory now lists only the current brief."""
+    d = repo / "docs" / "briefs" / "architecture"
+    for i in range(12):
+        (d / f"old-brief{i}.md").write_text("b\n")
+    claude = repo / "CLAUDE.md"
+    claude.write_text(claude.read_text().replace("Current architecture brief: `docs/briefs/architecture/a.md`.",
+                                                 "Current architecture brief: `docs/briefs/architecture/old-brief7.md`."))
+    text = state.generate(repo, run=False)
+    section = text.split("## docs/briefs")[1].split("Tracked files")[0]
+    listed = [l[2:] for l in section.splitlines() if l.startswith("- ")]
+    assert "architecture/old-brief7.md" in listed and "ariadne/b.md" in listed
+    assert not any(n.startswith("architecture/old-brief1") or n == "architecture/a.md" for n in listed)
+    assert "(12 other files in architecture/ not listed)" in section
+
+
 # ---- memo 61: the argument guard, the reuse of the last full run, the input-keyed skips -------------------------------------------
 
 @pytest.mark.parametrize("argv, code", [(["--help"], 0), (["-h"], 0), (["--norun"], 2), (["--no-run", "extra"], 2), (["--no-run", "--rerun"], 2),
