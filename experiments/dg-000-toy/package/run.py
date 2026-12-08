@@ -150,9 +150,38 @@ def a2(seg, start, t=T_MM, tilts=(-4.0, 0.0, 4.0)):
     return out
 
 
+def vertical(seg, t=T_MM):
+    """The best strictly z-parallel axis by the oracle itself: centre x in [-4, 8], y in [0, 10] on a 1 mm grid, z at mid-segment and
+    +-10 mm, r from 22 to 27 mm in 0.5 mm steps, L the longest feasible whole millimetre by bisection (about 4 min)."""
+    def longest(c, r):
+        lo, hi = 0, int(seg.length)
+        while lo < hi:
+            m = (lo + hi + 1) // 2
+            if check(seg, r, float(m), c, 0.0, 0.0, t)["feasible"]:
+                lo = m
+            else:
+                hi = m - 1
+        return float(lo)
+    zm = seg.z_top - seg.length / 2
+    best = None
+    for x in np.arange(-4.0, 8.01, 1.0):
+        for y in np.arange(0.0, 10.01, 1.0):
+            for z in (zm - 10, zm, zm + 10):
+                for r in np.arange(22.0, 27.01, 0.5):
+                    L = longest([x, y, z], r)
+                    v = np.pi * r * r * L
+                    if best is None or v > best["volume_mm3"]:
+                        best = {"radius_mm": float(r), "length_mm": L, "centre_mm": [float(x), float(y), float(z)], "rx_deg": 0.0,
+                                "ry_deg": 0.0, "volume_mm3": float(v)}
+    return confirm(seg, best, t)
+
+
 def main(argv):
     seg = segment()
     cmd = argv[0] if argv else "all"
+    if cmd == "vertical":
+        print("vertical", json.dumps(vertical(seg)))
+        return 0
     if cmd == "check":
         r, L, x, y, z, rx, ry = map(float, argv[1:8])
         print(json.dumps({"t_mm": T_MM, **check(seg, r, L, [x, y, z], rx, ry)}, indent=2))
