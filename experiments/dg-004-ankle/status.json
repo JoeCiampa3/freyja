@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-004-ankle",
   "title": "Ankle actuation concept (actuated DOF, mechanism, placement, governing load case)",
-  "phase": "p2-execute",
+  "phase": "p3-review",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -133,11 +133,15 @@
   ],
   "findings": [],
   "questions": [],
-  "rounds": 0,
+  "rounds": 1,
   "clock": {
     "p1-explore": {
       "minutes": 50,
       "turns": 30
+    },
+    "p2-execute": {
+      "minutes": 200,
+      "turns": 60
     }
   },
   "updated_commit": "ef3058678e26"

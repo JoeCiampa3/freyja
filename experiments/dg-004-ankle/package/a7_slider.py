@@ -156,6 +156,17 @@ def place_task(args):
     r = a3.place(od, lm, st, "inline")
     if r["knee_clearance_mm"] < 0.0:
         r = a3.place(od, lm, st, "inline", keep=True, start=r["centre_mm"] + (r["tilt_deg"] or [0.0, 0.0]))
+    return _finish_place(ci, eid, n, st, od, lm, r)
+
+
+def place_free_task(args):
+    """place_task without the knee keep-out: a3.place inline, free (no re-place)."""
+    ci, eid, n, st = args
+    od, lm = T.body(eid, n)
+    return _finish_place(ci, eid, n, st, od, lm, a3.place(od, lm, st, "inline"))
+
+
+def _finish_place(ci, eid, n, st, od, lm, r):
     S0, d = axis_from_pose(r["centre_mm"][0], r["centre_mm"][1], st, r["tilt_deg"][0], r["tilt_deg"][1])
     s_end = (S0[2] - Z_PROFILE_END) / -d[2]
     ps = np.arange(0.0, s_end + 1.0, 1.0)
@@ -430,6 +441,318 @@ def mass_rollup(eid, n, pl, geo, rec) -> dict:
     return T.finish_rollup([{"item": a, "kg": b, "basis": c, "station_mm": s} for a, b, c, s in lines])
 
 
+# ---------------------------------------------------------------------------------------------------------------- referee additions
+# Three sections added after the search, nothing upstream changed: ie_range (rod, tube, guide over wider ie sets), no_knee_keepout, threshold_sensitivity.
+
+IE_SETS = (("a_locked", (0.0,)),                                         # an inversion hinge that is locked
+           ("b_search", tuple(L.IE_SET)),                                # the search's set (a4 IE_SET)
+           ("c_model_limits", (L.IE_MODEL[0], 0.0, L.IE_MODEL[1])),     # sim/models/freyja.xml ankle_ie_right
+           ("d_trial_extremes", (-41.6, -30.6, 0.0, 31.8)))              # the trials' ie extremes (a1_demand.json, claims C4)
+IE_SCAN = tuple(float(i) for i in range(-45, 46))                         # 1 deg grid for the largest ranges
+ROD_ANGLE_TIGHT = (12.0, 10.0)
+DC_TIGHT = 0.30
+KNEE_TIGHT = 47.0
+SKIN_TIGHT = 6.0
+TILT_RELAX = 15.0
+TIGHT_ORDER = ["base"] + [f"rod_angle_{a:g}" for a in ROD_ANGLE_TIGHT] + [f"dc_ratio_{DC_TIGHT:.2f}", f"knee_keepout_{KNEE_TIGHT:g}",
+                                                                          f"motor_skin_{SKIN_TIGHT:g}"]
+
+
+def _capsule_at(pts0, P, A, Lr, pf_deg, ie_deg) -> tuple:
+    """capsule_rod's method at one pose: least union_margin of the rod's capsule surface sample, and where it binds (mm from the nut pivot along the
+    rod; < 0 or > Lr on the end caps)."""
+    u = (A - P) / Lr
+    z = np.array([0.0, 0.0, 1.0])
+    kx = np.cross(z, u)
+    s, c = np.linalg.norm(kx), float(z @ u)
+    if s < 1e-12:
+        R = np.eye(3) if c > 0 else np.diag([1.0, -1.0, -1.0])
+    else:
+        kx = kx / s
+        K = np.array([[0, -kx[2], kx[1]], [kx[2], 0, -kx[0]], [-kx[1], kx[0], 0]])
+        R = np.eye(3) + s * K + (1 - c) * K @ K
+    pts = pts0 @ R.T + (P + A) / 2.0
+    m = g.union_margin(pts, pf_deg, ie_deg)
+    j = int(np.argmin(m))
+    return float(m[j]), float((pts[j] - P) @ u)
+
+
+def _axis_pts(S0, d, a, b):
+    """The axis samples of place_task's profile (1 mm from S0) with a <= s <= b."""
+    s_end = (S0[2] - Z_PROFILE_END) / -d[2]
+    ps = np.arange(0.0, s_end + 1.0, 1.0)
+    ps = ps[(ps >= a) & (ps <= b)]
+    return S0 + ps[:, None] * d
+
+
+def ie_ref_task(args) -> dict:
+    """One reference geometry: rod (10 mm capsule), tube and guide margins over PF_SET x each ie set; the largest ie ranges keeping the rod at 5 mm."""
+    key, geo, lm, tube_end, s_min, s_max = args
+    from envelope import oracle
+    S0, d, Lr, pin = geo["S0"], geo["d"], geo["Lr"], geo["pin"]
+    pts0 = oracle.sample_shape({"type": "capsule", "diameter": L.RODS[0], "length": Lr})
+    tube_pts = _axis_pts(S0, d, lm / 2.0, tube_end)
+    guide_pts = _axis_pts(S0, d, s_min - NUT_LEN / 2.0, s_max + NUT_LEN / 2.0)
+    cache = {}
+
+    def pose(pf, ie):
+        if (pf, ie) not in cache:
+            kk = nut_kin(S0, d, Lr, pin, math.radians(pf), math.radians(ie))
+            if bool(kk["ok"]):
+                s = float(kk["s"])
+                rm, at = _capsule_at(pts0, S0 + s * d, np.asarray(kk["A"], float), Lr, pf, ie)
+                cache[(pf, ie)] = {"ok": True, "rod": rm, "at": at, "angle": float(np.degrees(kk["angle"])), "s": s}
+            else:
+                cache[(pf, ie)] = {"ok": False, "rod": -np.inf, "at": None, "angle": None, "s": None}
+        return cache[(pf, ie)]
+
+    sets = {}
+    for name, ies in IE_SETS:
+        poses = [(pf, ie) for pf in L.PF_SET for ie in ies]
+        rs = [pose(*p) for p in poses]
+        tube = [float(g.union_margin(tube_pts, *p).min()) - L.TUBE_D_MM / 2.0 for p in poses]
+        guide = [float(g.union_margin(guide_pts, *p).min()) - GUIDE_D / 2.0 for p in poses]
+        jr = int(np.argmin([r["rod"] for r in rs]))
+        jt, jg = int(np.argmin(tube)), int(np.argmin(guide))
+        el = {"rod": rs[jr]["rod"], "tube": tube[jt], "guide": guide[jg]}
+        b = min(el, key=lambda x: el[x])
+        ss = [r["s"] for r in rs if r["ok"]]
+        angs = [r["angle"] for r in rs if r["ok"]]
+        sets[name] = {"ie_deg": list(ies), "rod_capsule_mm": el["rod"], "rod_pose": list(poses[jr]), "rod_at_mm_from_nut": rs[jr]["at"],
+                      "tube_mm": el["tube"], "tube_pose": list(poses[jt]), "guide_mm": el["guide"], "guide_pose": list(poses[jg]),
+                      "least_mm": el[b], "binding": b, "meets_5mm": bool(el[b] >= T5 - SLACK_TOL),
+                      "all_roots": all(r["ok"] for r in rs), "poses_without_root": sum(not r["ok"] for r in rs),
+                      "rod_angle_max_deg": max(angs) if angs else None, "rod_angle_within_15": bool(angs and max(angs) <= ROD_ANGLE_MAX),
+                      "nut_above_designed_travel_mm": max(s_min - min(ss), 0.0) if ss else None,
+                      "nut_below_designed_travel_mm": max(max(ss) - s_max, 0.0) if ss else None}
+    okm = {ie: all(pose(pf, ie)["ok"] and pose(pf, ie)["rod"] >= T5 - SLACK_TOL for pf in L.PF_SET) for ie in IE_SCAN}
+
+    def reach(sides):
+        if not okm[0.0]:
+            return None
+        x = 0
+        while x + 1 <= 45 and all(okm[float(sg * (x + 1))] for sg in sides):
+            x += 1
+        return x
+
+    def fail_at(ie):
+        if ie is None or abs(ie) > 45:
+            return None
+        rr = [pose(pf, float(ie)) for pf in L.PF_SET]
+        j = int(np.argmin([r["rod"] for r in rr]))
+        return {"ie_deg": float(ie), "pf_deg": L.PF_SET[j], "rod_capsule_mm": rr[j]["rod"], "all_roots": all(r["ok"] for r in rr)}
+
+    sym, inv, ev = reach((-1, 1)), reach((1,)), reach((-1,))
+    sym_angs = [] if sym is None else [pose(pf, float(i))["angle"] for pf in L.PF_SET for i in range(-sym, sym + 1) if pose(pf, float(i))["ok"]]
+    rng = {"symmetric_deg": sym, "inversion_deg": inv, "eversion_deg": ev, "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+           "inversion_first_fail": None if inv is None else fail_at(inv + 1), "eversion_first_fail": None if ev is None else fail_at(-(ev + 1)),
+           "rod_angle_max_in_symmetric_deg": max(sym_angs) if sym_angs else None}
+    return {"key": key, "rod_length_mm": Lr, "sets": sets, "ranges": rng}
+
+
+def rod_axis_poses(S0, d, Lr, pin, poses) -> np.ndarray:
+    """rod_margins at arbitrary (pf, ie) poses (degrees), less the 10 mm rod's radius: the search's axis gate; -inf where there is no real root."""
+    kk = nut_kin(S0, d, Lr, pin, np.radians([p for p, _ in poses]), np.radians([i for _, i in poses]))
+    out = np.full(len(poses), -np.inf)
+    for j, (pf, ie) in enumerate(poses):
+        if not kk["ok"][j]:
+            continue
+        P = S0 + kk["s"][j] * d
+        A = kk["A"][j]
+        ss = np.append(np.arange(0.0, Lr, 1.0), Lr)
+        out[j] = float(g.union_margin(P + ss[:, None] * ((A - P) / Lr), pf, ie).min())
+    return out - L.RODS[0] / 2.0
+
+
+def ie_count_task(args) -> dict:
+    gi, geo = args
+    out = {"gi": gi}
+    for name, ies in IE_SETS[2:]:
+        out[name] = float(rod_axis_poses(geo["S0"], geo["d"], geo["Lr"], geo["pin"], [(pf, ie) for pf in L.PF_SET for ie in ies]).min())
+    return out
+
+
+def tilt_task(args) -> dict:
+    """a5's placement rule (free, re-placed with the keep-out where it intrudes) with a3's tilt bound set to tmax."""
+    ci, eid, n, st, tmax = args
+    old = a3.TILT_MAX
+    a3.TILT_MAX = tmax
+    try:
+        od, lm = T.body(eid, n)
+        r = a3.place(od, lm, st, "inline")
+        if r["knee_clearance_mm"] < 0.0:
+            r = a3.place(od, lm, st, "inline", keep=True, start=r["centre_mm"] + (r["tilt_deg"] or [0.0, 0.0]))
+    finally:
+        a3.TILT_MAX = old
+    over = r["slab_overrun_mm"]
+    eff = r["raw_margin_mm"] if over <= 1e-9 else min(r["raw_margin_mm"], -over)
+    return {"ci": ci, "station": st, "motor_margin_mm": float(eff), "knee_clearance_mm": r["knee_clearance_mm"], "tilt_deg": r["tilt_deg"]}
+
+
+def _tally(geos_, rows_by, pls_) -> dict:
+    rr = [x for r in geos_ for x in rows_by.get(r["gi"], [])]
+    return {"admissible_geometries": len(geos_), "pass_D_sag": sum((x["D_sag"] or 9) <= 1 for x in rr), "pass_A_sag": sum((x["A_sag"] or 9) <= 1 for x in rr),
+            "best_D_sag": min((x["D_sag"] for x in rr if x["D_sag"] is not None), default=None),
+            "best_A_sag": min((x["A_sag"] for x in rr if x["A_sag"] is not None), default=None),
+            "best_motor_margin_mm": max((pls_[r["pl"]]["motor_margin_mm"] for r in geos_), default=None)}
+
+
+def referee(res, a5, pls, geos, evald, adm, rows_by, tand, ref_recs, pins_xz, workers) -> None:
+    def geo_at(rec, pls_):
+        pl = pls_[rec["pl"]]
+        return {"S0": pl["S0"], "d": pl["d"], "Lr": rec["Lr"], "pin": rec["pin"], "s_n": rec["s_n"]}
+
+    pool = Pool(workers)
+    # ---- 1. ie_range: references, then the search-level rod count under sets c and d
+    rjobs = [((bk, name), geo_at(r, pls), pls[r["pl"]]["lm"], r["tube_end_s"], r["s_min"], r["s_max"])
+             for bk, d_ in ref_recs.items() for name, r in d_.items()]
+    rout = {o["key"]: o for o in pool.map(ie_ref_task, rjobs, chunksize=1)}
+    cjobs = [(r["gi"], geo_at(r, pls)) for ci in range(len(CASES)) for r in adm[ci]]
+    cout = {o["gi"]: o for o in pool.map(ie_count_task, cjobs, chunksize=8)}
+    # ---- 2. no_knee_keepout: free placements at the body's stations and at a5's 10 mm grid stations above its 3 mm span
+    ftasks, below = [], {}
+    for ci, (eid, n) in enumerate(CASES):
+        h = a5["inline_fit"]["by_kit"][eid][str(n)]["housed"]
+        below[ci] = [float(s) for s in np.arange(h["centre_stations_mm"][0], h["span_3mm"]["from_mm"] - 1e-9, STATION_STEP)]
+        ftasks += [(ci, eid, n, st) for st in below[ci] + body_stations(a5, eid, n)]
+    free = pool.map(place_free_task, ftasks, chunksize=1)
+    # ---- 3. tilt bound relaxed (n = 4 bodies), with 10 deg rerun as the control
+    ttasks = [(ci, eid, n, st, tm) for ci, (eid, n) in enumerate(CASES) if n == 4 for st in body_stations(a5, eid, n) for tm in (a3.TILT_MAX, TILT_RELAX)]
+    tout = pool.map(tilt_task, ttasks, chunksize=1)
+    pool.close()
+    pool.join()
+
+    existing = {(pl["ci"], pl["station"]): pl for pl in pls}
+    new_pls, span_start, added = [], {}, {}
+    for ci in range(len(CASES)):
+        fr = [p for p in free if p["ci"] == ci]
+        ok3 = sorted(p["station"] for p in fr if p["motor_margin_mm"] >= 3.0)
+        span_start[ci] = ok3[0] if ok3 else None
+        added[ci] = [s for s in below[ci] if span_start[ci] is not None and s >= span_start[ci]]
+        for p in fr:
+            ex = existing.get((ci, p["station"]))
+            if ex is not None:
+                if np.allclose(ex["S0"], p["S0"], atol=1e-9) and np.allclose(ex["d"], p["d"], atol=1e-12):
+                    continue
+            elif p["station"] not in added[ci]:
+                continue
+            new_pls.append(p)
+    base_n = len(pls)
+    allpl = list(pls) + new_pls
+    _PLS[:] = allpl
+    new_geos = []
+    if new_pls:
+        pool = Pool(workers)
+        gout = pool.map(geom_task, [(base_n + i, x, z) for i in range(len(new_pls)) for x, z in pins_xz], chunksize=8)
+        gi = len(geos)
+        for ti, recs in enumerate(gout):
+            for rec in recs:
+                rec["gi"], rec["pl"] = gi, base_n + ti // len(pins_xz)
+                gi += 1
+                if "pruned" not in rec:
+                    new_geos.append(rec)
+
+    def adm_nk(r):
+        pl = allpl[r["pl"]]
+        if not hard_ok(pl, r):
+            return False
+        s = slacks(pl, r)
+        s.pop("knee")
+        return all(v >= -SLACK_TOL for v in s.values())
+
+    nk_adm = {ci: [r for r in evald + new_geos if allpl[r["pl"]]["ci"] == ci and adm_nk(r)] for ci in range(len(CASES))}
+    rows_nk = dict(rows_by)
+    need = [(r["gi"], geo_at(r, allpl), tand[ci], None) for ci in range(len(CASES)) for r in nk_adm[ci] if r["gi"] not in rows_by]
+    if need:
+        if not new_pls:
+            pool = Pool(workers)
+        for chunk in pool.map(rows_task, need, chunksize=2):
+            for rr in chunk:
+                rows_nk.setdefault(rr["key"], []).append(rr)
+    if new_pls or need:
+        pool.close()
+        pool.join()
+
+    res["referee_additions"] = {
+        "note": "added after the search; nothing upstream of these keys changed. Counts per (geometry, lead) as the body's counts.",
+        "ie_range": {"ie_sets_deg": {k_: list(v) for k_, v in IE_SETS}, "pf_set_deg": list(L.PF_SET),
+                     "rod": "10 mm capsule, oracle surface sample, union_margin (capsule_rod's method), >= 5 mm; at_mm_from_nut along the rod from the nut pivot",
+                     "tube_guide": "axis profile margin less the radius (tube_mm, guide_mm as the search), >= 5 mm; tube and guide extents as designed",
+                     "search_count": "admissible geometries (set b) that keep the search's axis-method rod gate (rod10 >= 5 mm, a root at every pose) over "
+                                     "PF_SET x set c and x set d; the other constraints as admitted"},
+        "no_knee_keepout": "candidates: every placement of the search (keep-out rule) plus a3.place free (no keep-out) at the body's stations where it "
+                           "differs and at a5's 10 mm grid stations from the first with a free margin >= 3 mm up to a5's 3 mm span; the knee slack dropped",
+        "threshold_sensitivity": "each limit tightened alone over the base admissible set, same placements and rows (knee 47 mm: the 42 mm "
+                                 "placements filtered on clearance >= 5, not re-placed: a lower bound on the count)",
+        "tilt_relax_deg": TILT_RELAX}
+
+    for ci, (eid, n) in enumerate(CASES):
+        bk = f"{eid}|{n}"
+        e = res["bodies"][bk]
+        # ---- ie_range
+        ir = {"refs": {}}
+        for name, r in ref_recs.get(bk, {}).items():
+            o = rout[(bk, name)]
+            ir["refs"][name] = {"gi": r["gi"], "rod_length_mm": o["rod_length_mm"], "sets": o["sets"], "ranges": o["ranges"]}
+        srch = {"admissible_b": len(adm[ci])}
+        for name, _ in IE_SETS[2:]:
+            keep = [r for r in adm[ci] if cout[r["gi"]][name] >= T5 - SLACK_TOL]
+            t_ = _tally(keep, rows_by, pls)
+            srch[name] = {"admissible": len(keep), "pass_D_sag": t_["pass_D_sag"], "best_D_sag": t_["best_D_sag"],
+                          "best_rod_axis_mm_over_admissible": max((cout[r["gi"]][name] for r in adm[ci]), default=None)}
+        ir["search"] = srch
+        e["ie_range"] = ir
+        # ---- no_knee_keepout
+        w = _tally(adm[ci], rows_by, pls)
+        wo = _tally(nk_adm[ci], rows_nk, allpl)
+        delta = {x: (None if (w[x] is None or wo[x] is None) else wo[x] - w[x]) for x in w}
+        bm = max(nk_adm[ci], key=lambda r: allpl[r["pl"]]["motor_margin_mm"], default=None)
+        e["no_knee_keepout"] = {"free_3mm_span_start_mm": span_start[ci], "stations_added_mm": added[ci],
+                                "placements_added": sum(p["ci"] == ci for p in new_pls),
+                                "free_differs_at_existing_stations": sum(p["ci"] == ci and p["station"] not in added[ci] for p in new_pls),
+                                "with_keepout": w, "without_keepout": wo, "difference": delta,
+                                "changed": any(v not in (None, 0) and abs(v) > 1e-9 for v in delta.values()) or (w["best_D_sag"] is None) != (wo["best_D_sag"] is None),
+                                "best_motor_station_mm": None if bm is None else allpl[bm["pl"]]["station"],
+                                "best_motor_knee_clearance_mm": None if bm is None else allpl[bm["pl"]]["knee_clearance_mm"]}
+        # ---- threshold_sensitivity
+        filt = {f"rod_angle_{a:g}": (lambda pl, r, a=a: r["rod_angle_walk_deg"] <= a) for a in ROD_ANGLE_TIGHT}
+        filt[f"dc_ratio_{DC_TIGHT:.2f}"] = lambda pl, r: r["dc_ratio"] >= DC_TIGHT
+        filt[f"knee_keepout_{KNEE_TIGHT:g}"] = lambda pl, r: pl["knee_clearance_mm"] - (KNEE_TIGHT - L.KNEE_R) >= -SLACK_TOL
+        filt[f"motor_skin_{SKIN_TIGHT:g}"] = lambda pl, r: pl["motor_margin_mm"] - SKIN_TIGHT >= -SLACK_TOL
+        ts = {"base": w}
+        for nm, f in filt.items():
+            ts[nm] = _tally([r for r in adm[ci] if f(pls[r["pl"]], r)], rows_by, pls)
+        tilt = {"bound_deg": a3.TILT_MAX, "admissible_at_bound": sum(max(abs(v) for v in pls[r["pl"]]["tilt_deg"]) >= a3.TILT_MAX - 1e-6 for r in adm[ci]),
+                "refs": {}}
+        for name in ("reference_D", "reference_A", "best_compromise_detail"):
+            if name in e:
+                tdeg = e[name]["body_tilt_deg"]
+                tilt["refs"][name] = {"tilt_deg": tdeg, "at_bound": bool(max(abs(v) for v in tdeg) >= a3.TILT_MAX - 1e-6)}
+        if n == 4:
+            per = {}
+            for o in tout:
+                if o["ci"] == ci:
+                    per.setdefault(o["station"], []).append(o)
+            best = {}
+            for tm_i, tm in enumerate((a3.TILT_MAX, TILT_RELAX)):
+                ok = [v[tm_i] for v in per.values() if v[tm_i]["knee_clearance_mm"] >= 0.0]
+                b = max(ok, key=lambda o: o["motor_margin_mm"], default=None)
+                best[f"tilt_{tm:g}"] = None if b is None else {"motor_margin_mm": b["motor_margin_mm"], "station_mm": b["station"], "tilt_deg": b["tilt_deg"]}
+            ex = [pl for pl in pls if pl["ci"] == ci and pl["knee_clearance_mm"] >= 0.0]
+            best["search_placements_tilt_10"] = max((pl["motor_margin_mm"] for pl in ex), default=None)
+            mine_pl = {pl["station"]: pl for pl in pls if pl["ci"] == ci}
+            best["control_tilt_10_max_abs_diff_mm"] = max(abs(v[0]["motor_margin_mm"] - mine_pl[s_]["motor_margin_mm"]) for s_, v in per.items())
+            best["stations_improved_by_0.01mm"] = sum(v[1]["motor_margin_mm"] > v[0]["motor_margin_mm"] + 0.01 for v in per.values())
+            best["at_reference_station"] = {
+                name: {"station_mm": e[name]["station_mm"], "tilt_10_mm": per[e[name]["station_mm"]][0]["motor_margin_mm"],
+                       "tilt_15_mm": per[e[name]["station_mm"]][1]["motor_margin_mm"], "tilt_15_deg": per[e[name]["station_mm"]][1]["tilt_deg"],
+                       "tilt_15_knee_clearance_mm": per[e[name]["station_mm"]][1]["knee_clearance_mm"]}
+                for name in ("reference_D", "reference_A", "best_compromise_detail") if name in e and e[name]["station_mm"] in per}
+            tilt["best_motor_margin_relaxed"] = best
+        ts["tilt"] = tilt
+        e["threshold_sensitivity"] = ts
+
+
 # ---------------------------------------------------------------------------------------------------------------- main
 
 def body_stations(a5, eid, n) -> list:
@@ -547,6 +870,7 @@ def main() -> None:
         return d, geo
 
     hold_jobs, spring, stand = [], {}, {}
+    ref_recs = {}                              # body -> reference name -> geometry record (for the referee additions)
     for ci, (eid, n) in enumerate(CASES):
         bk = f"{eid}|{n}"
         mine = [r for r in evald if pls[r["pl"]]["ci"] == ci]
@@ -597,6 +921,7 @@ def main() -> None:
             ent["no_admissible"] = True
             if best is not None:
                 r = best[2]
+                ref_recs.setdefault(bk, {})["best_compromise_detail"] = r
                 geo = geo_of(r)
                 ds = {ld: rows_g(L.sag(tand[ci]), "D", geo, ld, L.trials())["worst_u"] for ld in LEADS}
                 ld = min(LEADS, key=lambda x: (ds[x], x))
@@ -609,6 +934,7 @@ def main() -> None:
         for name, b in (("reference_D", "D"), ("reference_A", "A")):
             passing = [x for x in rr if x[b + "_sag"] is not None and x[b + "_sag"] <= 1.0]
             bx = min(passing, key=lambda x: x[b + "_sag"]) if passing else min(rr, key=lambda x: x[b])
+            ref_recs.setdefault(bk, {})[name] = byg[bx["key"]]
             det, geo = full_ref(ci, byg[bx["key"]], bx["lead"])
             ent[name] = dict(det, passes=bool(passing), rank_value=bx[b + "_sag"] if passing else bx[b],
                              rank_on=f"{b} at bus sag" if passing else f"{b} nominal (nothing passes at the sag)")
@@ -667,6 +993,9 @@ def main() -> None:
     res["holdout"] = {"groups": [subjects[0::2], subjects[1::2]], "picks": holds}
     res["spring"] = spring
     res["stand_and_stairs"] = {"note": "static joint torque available = T x N(q) x 0.90, N = 2 pi / lead x |ds/dpf| at ie 0", "by_body": stand}
+    t_hold = time.time() - t0
+    referee(res, a5, pls, geos, evald, adm, rows_by, tand, ref_recs, pins_xz, workers)
+    print(f"wall seconds (not stored): holdout done {t_hold:.0f}, referee additions {time.time() - t0 - t_hold:.0f}")
     OUT.mkdir(exist_ok=True)
     (OUT / "a7_slider.json").write_text(json.dumps(L.rnd(res), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     summary(L.rnd(res))
@@ -745,6 +1074,55 @@ def summary(res):
                                             f"({h['passing_on_picking_group']}/{h['of_those_passing_held_out_at_sag']})")
     for bk, v in sorted(hb.items(), key=lambda x: order.index(x[0])):
         print(f"  {bk}: " + "; ".join(v))
+    if "referee_additions" in res:
+        summary_referee(res, order)
+
+
+def f1(v):
+    return "-" if v is None else f"{v:.1f}"
+
+
+def summary_referee(res, order):
+    ra = res["referee_additions"]["ie_range"]["ie_sets_deg"]
+    print(" referee: ie sets " + " | ".join(f"{k_[0]} {','.join(f'{x:g}' for x in v)}" for k_, v in ra.items())
+          + "; set: rod capsule @pf,ie/mm from nut, t tube, g guide (all vs 5 mm), ang max rod angle; then largest ie +-sym, +inv, -ev (rod >= 5)")
+    short = {"reference_D": "D", "reference_A": "A", "best_compromise_detail": "BC"}
+    for bk in order:
+        refs = res["bodies"][bk]["ie_range"]["refs"]
+        for nm, o in sorted(refs.items(), key=lambda x: list(short).index(x[0])):    # fixed order: the json is written with sorted keys
+            ss = []
+            for sk, s in o["sets"].items():
+                ss.append(f"{sk[0]} {f1(s['rod_capsule_mm'])}@{s['rod_pose'][0]:g},{s['rod_pose'][1]:g}/{f1(s['rod_at_mm_from_nut'])} t {f1(s['tube_mm'])} "
+                          f"g {f1(s['guide_mm'])} ang {f1(s['rod_angle_max_deg'])}{'' if s['all_roots'] else ' NOROOT'}")
+            g_ = o["ranges"]
+            cap = lambda x: f">={x}" if x == 45 else f"{x}"  # noqa: E731  (45 = the scan's end)
+            nut = max((s["nut_above_designed_travel_mm"] or 0.0) for s in o["sets"].values())
+            print(f"  {bk} {short[nm]} gi {o['gi']}: " + " | ".join(ss) + f" | +-{cap(g_['symmetric_deg'])} +{cap(g_['inversion_deg'])} "
+                  f"-{cap(g_['eversion_deg'])} nut up {nut:.1f}")
+    for bk in order:
+        e = res["bodies"][bk]
+        s = e["ie_range"]["search"]
+        nk = e["no_knee_keepout"]
+        w, wo = nk["with_keepout"], nk["without_keepout"]
+        print(f"  {bk}: ie rod gate adm b/c/d {s['admissible_b']}/{s['c_model_limits']['admissible']}/{s['d_trial_extremes']['admissible']} Ds "
+              f"{s['c_model_limits']['pass_D_sag']}/{s['d_trial_extremes']['pass_D_sag']} best Ds {f2(s['c_model_limits']['best_D_sag'])}/"
+              f"{f2(s['d_trial_extremes']['best_D_sag'])} | no keep-out (span from {nk['free_3mm_span_start_mm']}, +{len(nk['stations_added_mm'])} st, "
+              f"+{nk['placements_added']} pl): adm {w['admissible_geometries']}->{wo['admissible_geometries']} Ds {w['pass_D_sag']}->{wo['pass_D_sag']} "
+              f"As {w['pass_A_sag']}->{wo['pass_A_sag']} best Ds {f2(w['best_D_sag'])}->{f2(wo['best_D_sag'])} As {f2(w['best_A_sag'])}->"
+              f"{f2(wo['best_A_sag'])} motor {f2(w['best_motor_margin_mm'])}->{f2(wo['best_motor_margin_mm'])}{'' if nk['changed'] else ' (no change)'}")
+        ts = e["threshold_sensitivity"]
+        parts = [f"{nm.replace('rod_angle_', 'ang').replace('dc_ratio_', 'dc').replace('knee_keepout_', 'knee').replace('motor_skin_', 'skin')} "
+                 f"{v['admissible_geometries']}/{v['pass_D_sag']}/{v['pass_A_sag']}/{f2(v['best_D_sag'])}/{f2(v['best_A_sag'])}"
+                 for nm, v in sorted(((a, b) for a, b in ts.items() if a != "tilt"), key=lambda x: TIGHT_ORDER.index(x[0]))]
+        tl = ts["tilt"]
+        tr = " ".join(f"{short[nm]} ({x['tilt_deg'][0]:.1f},{x['tilt_deg'][1]:.1f}){'*' if x['at_bound'] else ''}"
+                      for nm, x in sorted(tl["refs"].items(), key=lambda x: list(short).index(x[0])))
+        rl = tl.get("best_motor_margin_relaxed")
+        rs = "" if rl is None else (f" motor best tilt {TILT_RELAX:g}: {f2((rl['tilt_15'] or {}).get('motor_margin_mm'))}@"
+                                    f"{(rl['tilt_15'] or {}).get('station_mm')} (10: {f2((rl['tilt_10'] or {}).get('motor_margin_mm'))}), at ref st "
+                                    + " ".join(f"{short[nm]} {x['station_mm']:g} {x['tilt_10_mm']:.2f}->{x['tilt_15_mm']:.2f}"
+                                               for nm, x in sorted(rl["at_reference_station"].items(), key=lambda x: list(short).index(x[0]))))
+        print("   tighten adm/Ds/As/bestDs/bestAs: " + " | ".join(parts) + f" | tilt (* at 10 bound) {tr}, adm at bound {tl['admissible_at_bound']}{rs}")
 
 
 if __name__ == "__main__":

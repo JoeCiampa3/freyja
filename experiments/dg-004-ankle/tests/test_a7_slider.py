@@ -125,3 +125,63 @@ def test_json_references_meet_their_claims(res):
     for v in c.values():
         assert v["pass_D_sag"] <= v["pass_D"] and v["pass_A_sag"] <= v["pass_A"] and v["pass_everything_cited_lead"] <= v["pass_A_sag"]
     assert seen >= 0
+
+
+REFS = ("reference_D", "reference_A", "best_compromise_detail")
+
+
+def _bodies_with_ref(res):
+    out = [(bk, e) for bk, e in res["bodies"].items() if any(nm in e for nm in REFS)]
+    assert out
+    return out
+
+
+def test_referee_sections_exist(res):
+    assert "referee_additions" in res
+    for bk, e in _bodies_with_ref(res):
+        for sec in ("ie_range", "no_knee_keepout", "threshold_sensitivity"):
+            assert sec in e, (bk, sec)
+        for nm in REFS:
+            if nm in e:
+                o = e["ie_range"]["refs"][nm]
+                assert set(o["sets"]) == {"a_locked", "b_search", "c_model_limits", "d_trial_extremes"}
+                assert set(o["ranges"]) >= {"symmetric_deg", "inversion_deg", "eversion_deg"}
+                assert e["threshold_sensitivity"]["tilt"]["refs"][nm]["tilt_deg"] == e[nm]["body_tilt_deg"]
+        assert {"c_model_limits", "d_trial_extremes"} <= set(e["ie_range"]["search"])
+
+
+def test_ie_set_b_matches_reference_capsule_margin(res):
+    """Set (b) is the search's pose set: its rod margin is the reference's capsule check, its tube margin the reference's tube margin."""
+    n = 0
+    for bk, e in _bodies_with_ref(res):
+        for nm in REFS:
+            if nm not in e:
+                continue
+            b = e["ie_range"]["refs"][nm]["sets"]["b_search"]
+            assert abs(b["rod_capsule_mm"] - e[nm]["margins"]["rod_capsule_oracle"]["10"]["full"]) <= 0.05, (bk, nm)
+            assert abs(b["tube_mm"] - e[nm]["margins"]["tube_mm"]) <= 0.05, (bk, nm)
+            assert abs(b["guide_mm"] - e[nm]["margins"]["guide_mm"]) <= 0.05, (bk, nm)
+            n += 1
+    assert n > 0
+
+
+def test_tightened_limits_never_add(res):
+    for bk, e in res["bodies"].items():
+        ts = e["threshold_sensitivity"]
+        base, c = ts["base"], e["counts"]
+        assert (base["admissible_geometries"], base["pass_D_sag"], base["pass_A_sag"]) == (c["admissible_geometries"], c["pass_D_sag"], c["pass_A_sag"])
+        for nm, v in ts.items():
+            if nm in ("base", "tilt"):
+                continue
+            for x in ("admissible_geometries", "pass_D_sag", "pass_A_sag"):
+                assert v[x] <= base[x], (bk, nm, x)
+            for x in ("best_D_sag", "best_A_sag"):
+                if v[x] is not None:
+                    assert base[x] is not None and v[x] >= base[x] - 1e-9, (bk, nm, x)
+        s = e["ie_range"]["search"]
+        assert s["admissible_b"] == c["admissible_geometries"]
+        for nm in ("c_model_limits", "d_trial_extremes"):
+            assert s[nm]["admissible"] <= s["admissible_b"]
+        nk = e["no_knee_keepout"]
+        for x in ("admissible_geometries", "pass_D_sag", "pass_A_sag"):     # removing a constraint over a superset of placements never removes
+            assert nk["without_keepout"][x] >= nk["with_keepout"][x]
