@@ -198,6 +198,8 @@ def specs(quick=False) -> list:
     # 6. the joint sphere as a sensitivity on the turned two-unit hip (35 and 55 mm against 45)
     for rj in (35.0, 55.0):
         out.append({"id": f"hip/{A}x2+{Y}/PC/none/turn-27/rj{rj:.0f}", "cans": [["pelvis", A], ["carrier", A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0, "phi": -27.0})
+    # 7. the fallback when a spine module stays on the pelvis midline (the trunk goal's `tp`): both main units below the joint
+    add(f"hip/{A}x2+{Y}/CC/trunk-tp/turn-25", [("carrier", A), ("carrier", A), ("thigh", Y)], "trunk-tp", thigh_depth=250.0, phi=-25.0)
     # Not packed: the AKH70-16 and AKH70-48 (verdict L rules both out before fit matters: results/candidates.json).
     if quick:
         out = [dict(s, maxiter=8, popsize=6, seeds=(1,)) for s in out if s["id"] in ("pelvis/akh70-16x1/none", "thigh/akh70-16x1/d160")]

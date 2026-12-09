@@ -26,6 +26,13 @@ Daedalus's attempt log. Athena never reads it.
 | 20 | 03:39 | The session's machine restarted a second time; every background job stopped (packs at 8 of 33, the chart candidates table, the coupled study, the deep pack, the refined scan). | files intact; nothing committed was lost | about 15 min of 4 CPUs. Every study now writes each entry as it finishes and resumes from its results file (`study_load.resume`) |
 | 21 | 03:40 | Ratios made continuous (`study_turned.refine`: the 61-point grid, then a bounded search between the grid's neighbours); scan, final, needed and hold-out rerun under both boundaries. | - | running |
 | 22 | 03:45 | Read the trunk goal's shortlist (its branch, commit 55e2c94; copied to `package/data/trunk_shortlist.json`). Its five arrangements leave the pelvis empty (t3, t3t), put one module on the pelvis midline (tp, m2p) or three in the pelvis (p3). Packs added against tp, m2p and p3. | 45 mm joint sphere against tp / m2p: 2.6 / 2.8 mm short of the 5 mm clearance; against p3: 49 mm overlap | 5 min |
+| 23 | 03:50 | The continuous optimum is a knife edge: it puts the fastest sample on the boundary, so with the ratios held any added torque at that sample sends the utilization to 2, 11 or 1e6 (friction 0.8, the dataset's own flexion moment, a 3 degree turn error). Added a "speed margin" design point (fastest sample at 0.90 of the zero-torque speed) and reported both. | chart: 1.123 bare, 1.235 with the margin; two-point: 0.957, 1.027 | 30 min. My mistake: the first sensitivity table was read at the knife edge and meant nothing |
+| 24 | 04:00 | `needed` with a turn scan for three units and the 1+2 and 2+2 layouts (the first version scored 2+1 at the two-unit turn, which is the wrong turn for it). | chart, AKE90-8: pair closes at 1.127 (bare) / 1.237 (margin) x T_cont; three units 0.921 / 1.002 at +15 deg; four 0.592 / 0.640 | 40 min CPU |
+| 25 | 04:12 | `coupled` done (chart, frozen): any 2 x 2 coupling, both units pelvis-fixed, both units on the carrier, at five turns. | any: 1.124 to 1.128 (no gain over 1.123); both in the pelvis on the model's axes with c = 0.49: 1.131; both on the carrier at -25 deg: 1.145 | 30 min CPU |
+| 26 | 04:15 | Fit: carrier parts made to follow the turned chain (they followed the model's first two hinges, which is a different link when the axes are turned). PC and CC packs rerun turned. | PC turned -27: +4.06 mm (was -3.98 on the model's axes); CC turned -25: +2.39 | my mistake, found before any claim was written; the model-axes PC / CC rows are kept and labelled |
+| 27 | 04:20 | Second-stage pack search (finer sampling from the first stage's placement), because the coarse search's optimum lost 2 to 6 mm at verification. | PC on the model's axes: -3.98 to -0.19 mm | 5 to 15 min a pack |
+| 28 | 04:07 | Relay from the trunk goal: its proposed record 0041 puts all three spine modules in the thorax; alternative `tp` keeps one on the pelvis midline. | one pelvis AKE90-8 beside `tp`'s module: -9.0 mm (first stage); beside `m2p`'s: -5.0 | - |
+| 29 | 04:37 | The session's machine shut down a third time, and the turn was cut by an API error until 07:42. Jobs resumed from their files. | lost: about 3 h of wall clock, no results | - |
 
 ## Decisions taken in the run (J-gates answered by Daedalus under Joe's standing instruction)
 
@@ -41,3 +48,11 @@ Daedalus's attempt log. Athena never reads it.
   the scan, not after it.
 - **The envelope row.** Implemented as adr-0009 D4 writes it: every sample, factor 1.5, torque no higher than T_rep. It makes the largest of 988 strides govern. Not softened;
   the 95th-percentile reading is reported beside it as a what-if only.
+- **Speed margin (03:50).** adr-0009 puts no factor on speed, and the ticket's L verdict reads the bare optimum. A design at the bare optimum has zero torque allowance at its
+  fastest sample, so I report a second point with the fastest sample at 0.90 of the zero-torque speed [design, this goal] and make the recommendation on it. The ticket's verdict is
+  still given at the bare optimum, as written.
+- **Verdict L of the turned pair, self-assessed (04:30).** By the ticket's letter (two-point boundary, bare optimum) the turned AKE90-8 pair is promising at 0.957. I report it as
+  open: it is 1.027 with the speed margin, and 1.123 / 1.235 under the vendor's chart. The single change that closes it is a repeatable torque of 62 to 68 N m (1.13 to 1.24 x the
+  continuous rating), which a vendor statement or a bench test settles. Reading my own ticket more strictly than written is allowed; reading it more loosely is not.
+- **The PR.** It carries the proposed record, the memo and its figures, and no experiment code (charter: experiment code reaches main only through an integration brief). The
+  trunk goal's PR carries its experiment directory; I did not copy that.

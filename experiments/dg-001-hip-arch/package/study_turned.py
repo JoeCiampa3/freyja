@@ -288,9 +288,26 @@ def needed_doc(basis="a_filtered") -> dict:
             rec["turn_scan_2_plus_1"] = sc
             dump(f"trep_needed{tag}.json", out)
         phi_21 = float(min(rec["turn_scan_2_plus_1"], key=rec["turn_scan_2_plus_1"].get))
-        for label, phi, gangs in (("model axes, 1 + 1", 0.0, (1, 1)), (f"turned {phi_t:g} deg, 1 + 1", phi_t, (1, 1)), ("model axes, 2 + 1", 0.0, (2, 1)),
-                                  (f"turned {phi_21:g} deg (the best turn for it), 2 + 1", phi_21, (2, 1)), (f"turned {phi_t:g} deg, 1 + 2", phi_t, (1, 2)),
-                                  (f"turned {phi_t:g} deg, 2 + 2", phi_t, (2, 2))):
+        todo = [("model axes, 1 + 1", 0.0, (1, 1)), (f"turned {phi_t:g} deg, 1 + 1", phi_t, (1, 1)), ("model axes, 2 + 1", 0.0, (2, 1)),
+                (f"turned {phi_21:g} deg (the best turn for it), 2 + 1", phi_21, (2, 1)), (f"turned {phi_t:g} deg, 1 + 2", phi_t, (1, 2)),
+                (f"turned {phi_t:g} deg, 2 + 2", phi_t, (2, 2))]
+        if True:
+            # phi_t is the bare optimum's best turn on the a_filtered basis (the scan's). The two-unit hip also gets a 5 degree scan here on this run's basis, bare and with the
+            # speed margin, so that the two bases can be compared turn by turn (summary.py, "robust turn").
+            if "turn_scan_1_plus_1" not in rec:
+                sc = {}
+                for phi in np.arange(-40.0, 21.0, 5.0):
+                    if k_floor(float(phi))["sigma_floor"] < K_FLOOR:
+                        continue
+                    tc = [chain.to_chain(c, float(phi)) for c in cs]
+                    sc[f"{phi:g}"] = {"bare": max(best_ratio(base, tc, k)[0] for k in (0, 1)), "with_speed_margin": max(best_ratio(base, tc, k, SPEED_MARGIN)[0] for k in (0, 1))}
+                    print(f"  {name:9s} 1 + 1 at {phi:g} deg: {sc[f'{phi:g}']}", flush=True)
+                rec["turn_scan_1_plus_1"] = sc
+                dump(f"trep_needed{tag}.json", out)
+            phi_b = float(min(rec["turn_scan_1_plus_1"], key=lambda q: rec["turn_scan_1_plus_1"][q]["with_speed_margin"]))
+            if phi_b != phi_t:
+                todo.append((f"turned {phi_b:g} deg (the best turn on this basis, with the speed margin), 1 + 1", phi_b, (1, 1)))
+        for label, phi, gangs in todo:
             if label in rec["layouts"]:
                 continue
             tc = [chain.to_chain(c, phi) for c in cs]

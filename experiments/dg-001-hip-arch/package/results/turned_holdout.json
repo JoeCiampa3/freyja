@@ -1,4 +1,11 @@
 {
+ "boundary": "two_point",
+ "chosen_phi_deg": {
+  "folds": 17,
+  "folds_at_the_all_subjects_choice": 16,
+  "max": -25.0,
+  "min": -27.5
+ },
  "folds": {
   "AB06": {
    "chosen_phi_deg": -27.5,
@@ -127,9 +134,14 @@
   }
  },
  "held_out_folds_over_1": 2,
+ "held_out_over_fit": {
+  "folds_where_held_out_is_worse": 3,
+  "max": 1000000.0,
+  "median": 0.8498
+ },
  "held_out_u_max": 1000000.0,
  "held_out_u_median": 0.8223,
- "note": "envelope row only (the binding row); AKE90-8 at T_rep = T_cont on both main axes",
+ "note": "envelope row only (the binding row); AKE90-8 at T_rep = T_cont on both main axes; ratios on the 61-point grid (no refinement: the grid's 5 % step is the speed margin here)",
  "phi_grid_deg": [
   -32.5,
   25.0,

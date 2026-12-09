@@ -62,6 +62,22 @@ def needed():
                 m = r.get("with_speed_margin", {})
                 print(f"    {label:48s} {r['u_at_t_cont']:6.3f} | {r['closes_at']} | {r['u_at_t_pk']:6.3f} || {m.get('u_at_t_cont', float('nan')):6.3f} | {m.get('closes_at')} | {m.get('u_at_t_pk', float('nan')):6.3f}"
                       f"   n {[round(x, 2) for x in r['n_at_t_cont']]}")
+    # the robust turn: per boundary, the two-unit hip's utilization at each turn on both flexion bases, and the turn with the least worse-of-the-two
+    for tag, said in TAGS:
+        a, b = _get(f"trep_needed{tag}.json"), _get(f"trep_needed_dataset_direct_fe{tag}.json")
+        for unit in ("ake90-8",):
+            sa = (a or {}).get("units", {}).get(unit, {}).get("turn_scan_1_plus_1")
+            sb = (b or {}).get("units", {}).get(unit, {}).get("turn_scan_1_plus_1")
+            if not sa or not sb:
+                continue
+            print(f"\n== robust turn, {said}, {unit}, one unit an axis: turn | a_filtered bare, margin | dataset_direct_fe bare, margin | worse of the two bare, margin")
+            worst = {}
+            for phi in sorted(set(sa) & set(sb), key=float):
+                worst[phi] = (max(sa[phi]["bare"], sb[phi]["bare"]), max(sa[phi]["with_speed_margin"], sb[phi]["with_speed_margin"]))
+                print(f"   {float(phi):6.1f} | {sa[phi]['bare']:.3f} {sa[phi]['with_speed_margin']:.3f} | {sb[phi]['bare']:.3f} {sb[phi]['with_speed_margin']:.3f} | {worst[phi][0]:.3f} {worst[phi][1]:.3f}")
+            for j, word in ((0, "bare"), (1, "with the speed margin")):
+                best = min(worst, key=lambda q: worst[q][j])
+                print(f"   least worse-of-the-two, {word}: {worst[best][j]:.3f} at {best} deg")
 
 
 def candidates():
