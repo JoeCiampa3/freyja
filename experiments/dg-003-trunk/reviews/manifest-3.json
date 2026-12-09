@@ -1,0 +1,295 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-003-trunk",
+  "round": 3,
+  "commit": "508aeee6065ff9509f2c85d8c0d4cffd7cec0156",
+  "scratch": "../freyja-athena-dg-003-trunk-r3",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-003-trunk/package/HANDOVER.md",
+      "sha256": "3eb50ccd2ffb5c2c5cc9ff6eb122ec3acb3286f21702ad54e237ac4bd1459c7e"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/check_fine.py",
+      "sha256": "ac5075c44ed6c8b39bbf2ca714857e0a7a27c9fa298d039beebc448edc27d6bd"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/claims.md",
+      "sha256": "1bce599499105925ee301f033ec1ba85c60fe4894bc009b06716be294791ccab"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/b1_baseline.json",
+      "sha256": "34519ffdfbf84fec948584e4d9dcf8c5587fe98eb84b7428b384eb497ea2fe20"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/candidates.json",
+      "sha256": "92f6cac910b254b03c9af07abba25acd4d7697b7e56fd05e2cb577254ecd2682"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/fine_check.json",
+      "sha256": "724d0c867a3df53fd86322fa6c94d8ccf5bdbf91f35588b8e285bdb3774ec329"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/breast_cap.csv",
+      "sha256": "ac96cda3809d894ee474c25419fc12593f7de196b27ea991163e78856377483d"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/fusion_parameters.csv",
+      "sha256": "8a40c989c643e98877714ac8645a7ab6e76e4d2b23a00a8652dec75de96b98e5"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/keepouts.csv",
+      "sha256": "1ae015725cdd6fff0fefdc25be98c849e6e45dbb672cf59442e01098303557a9"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/sections.csv",
+      "sha256": "c73a20689d9e25d79805376b2a87696341bf1595b5503f89478c4c6964993fb3"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/sections_3d.dxf",
+      "sha256": "5cbe46e37d714d3fed8783889f76711b4ffe86d4e19fef30c94fa6280870a2f3"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/shortlist.json",
+      "sha256": "8ceda54e3a7e40c71cf4bcf9bb0d2ec9a267b27ad92fb86758f74775c305a1a8"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/handover/shortlist.png",
+      "sha256": "3c6bfe4b1cb340b095e8528873a282bc84f0dbaa359813f1cda7b679bf306c98"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/hip_cr_walk_treadmill.npy",
+      "sha256": "70af6d823eb532a02710ae00fc6b5c591c88fc14401c4dfa9979b91fdbb33f93"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/modes.json",
+      "sha256": "a084a3873493cbd1226ef1912c84eaba15369d03e67427a6dedfca1726b194a0"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/root_walk_treadmill.json",
+      "sha256": "60aa49dfc629a338a3a4b8374be618e29beea16ac5d4aa475dfbbc0dcc819031"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/root_walk_treadmill.npy",
+      "sha256": "4cdc969d05a4d69f421d6e5586401f8299d17604776b572998b7aa31ebe78c2d"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/root_walk_treadmill_q0.npy",
+      "sha256": "1743bb440fded447d5a1e4ea30ad209a3d589b453e43407acaab7fb3f2b49c45"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/search_s1.json",
+      "sha256": "20c1299973ac4549f57b7177b5cf3d0378e285a5e84576c3c3117f9d69585483"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/search_s2.json",
+      "sha256": "ecf4d8a0f4ec249476e06a7bf323ac0592f04f451eb12a4f00b8885e6ba1416e"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/data/tube_trade.json",
+      "sha256": "4ccb0f69db72b6ac3ccd6ccc2cd55842d295655450fd489a0ee712d9827267fa"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/export_root.py",
+      "sha256": "c2426995b5ed44a1622ce6709008313f927adbfd00b4e67d0ccb2f43c15b14ea"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/handover.py",
+      "sha256": "f7538d5b8ffb00b926f81a525a82eee2696f179d2241d93582aff6e67666d2bd"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/modes.py",
+      "sha256": "276be1c2ad8197bf1573de0c567ed2f95b86d2163d638e09abb3c5ce66175e89"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/run_b1.py",
+      "sha256": "c11a3b352cd16e040a93f16364afed5d67b4736ea1211660e5eb03f08f2a026e"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/run_candidates.py",
+      "sha256": "463295831b73e28ff058940e8566a7b25eddf839d476ba9c27186dc0c9b745ff"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/run_tube.py",
+      "sha256": "d3208e4f769db51600194df27702b52f4cb385f1c2cdfaec1bdc9e30c641402e"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/search.py",
+      "sha256": "7787c7033d4bc234e2ecd5218c59a07b8b41e9d19ffaa2df688467c76c2e15d0"
+    },
+    {
+      "path": "experiments/dg-003-trunk/package/trunkfit.py",
+      "sha256": "8a189e2aecf2c222adec9e443456952578eca5ee0ef6230b8983d16b91f20696"
+    },
+    {
+      "path": "experiments/dg-003-trunk/proposal.md",
+      "sha256": "7aa4be2a2260ba8c89a84688b95a74c949106af7f2a3a99cdbcb9c784cb5058f"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/review-1.md",
+      "sha256": "3f7c330d1f86ae398b1839f7d2437a1a269f3e56c969bd265289853e8199f682"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/review-2.md",
+      "sha256": "0295228ad44896c6e86da02d5bc9e2f956b26a856a47fd41c79c0d756c869e9e"
+    },
+    {
+      "path": "experiments/dg-003-trunk/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-003-trunk/tests/test_dg003.py",
+      "sha256": "d05dab58bd73f39b00407298f97401f8e45a1b0139f6d9910bc36febf83759e7"
+    }
+  ],
+  "included": [
+    {
+      "path": "data/envelope/cache/thorax.npz",
+      "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec"
+    },
+    {
+      "path": "data/envelope/cache/abdomen.npz",
+      "sha256": "e0c5fc0ebc48727a9d9f2b23610746edc7a48f117184a4f984b0dbfc68c8711e"
+    },
+    {
+      "path": "data/envelope/cache/pelvis.npz",
+      "sha256": "7419891e7cdd918580cd524ec00bde796b8c4d584ded7ab82cce6dac3cdd1f34"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-003-trunk/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-003-trunk/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-003-trunk/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-003-trunk/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-003-trunk/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-003-trunk/responses/response-2.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/manifest-2.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-003-trunk/reviews/prompt-2.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-003-trunk/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 1639,
+    "paths_sha256": "907498265cce2ada72ecd5fff9428a45462a4ed3f33dfab52d87aeeb2daf3f83"
+  },
+  "forbidden_found": []
+}

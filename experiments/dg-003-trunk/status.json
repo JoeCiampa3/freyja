@@ -1,0 +1,169 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-003-trunk",
+  "title": "Trunk modes and the spine reservation - which trunk mode v1 walks in and is sized for, and where the v2 spine modules go",
+  "phase": "j2-awaiting-joe",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Extract audit of the three trunk modes",
+      "idea": "The lumbosacral rows of the tracked gait extract and the static rows, per hinge and mode, against the reference module's ratings with adr-0009's balance factor.",
+      "state": "promising",
+      "why": "Reproduced exactly from the stride export; every row is in package/data/modes.json.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "What the sagittal lumbosacral row is made of",
+      "idea": "Mass, centre of mass and inertia above the lumbosacral joint on the model; gravity torque against trunk pitch; torque per unit pelvis acceleration.",
+      "state": "promising",
+      "why": "Rigid lsj_fe at 1.4 m/s: gravity mean 18.7 N m, gravity plus linear acceleration p95 56.8, full 97.0; the pelvis pitch acceleration is the largest part.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Synthetic-pelvis dynamic model",
+      "idea": "One-harmonic pelvis motion driving the model's trunk, for RMS and a compliant mode.",
+      "state": "pruned",
+      "why": "At most about 62 N m against the extract's 94.7 N m p95: the missing harmonics are not in the cloud, and tuning to match would be circular.",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A4",
+      "title": "Recompute the strides with a sagittal mode and RMS",
+      "idea": "Rerun the gait strides on Joe's PC with an upright-trunk sagittal mode and a time-weighted RMS.",
+      "state": "promising",
+      "why": "The pelvis motion was exported on the PC and the modes recomputed in the cloud. Holding the trunk's pitch takes lsj_fe p95 from 119.4 to 55.5 N m at 1.6 m/s; the sizing answer built on it was weakened in round 2 and raised to cover the pipeline's human-like reference (62.9 / 38.6 / 5.9 N m).",
+      "athena": "weakened",
+      "links": []
+    },
+    {
+      "id": "A5",
+      "title": "Literature placement of the modes",
+      "idea": "Published lumbosacral net moments in walking, scaled to 65 kg, beside the three modes.",
+      "state": "promising",
+      "why": "One source with numbers (Sibson 2024, RMS moments). Same statistic computed here: human lateral 7.6-9.7 N m lies between the level mode (6.8) and the human-like reference (11.2-13.4); rigid is four times it. Flexion is 1.7-1.9 times human in the level mode. The referee could not reach the source.",
+      "athena": "untested",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Baseline audit of the committed placements (B1)",
+      "idea": "Score the committed pelvis and thorax arrangements on the ticket's vector and the shoulder channel rule.",
+      "state": "promising",
+      "why": "Harness reproduces the committed numbers; the committed thorax placement fails the shoulder channel gate (-0.2 mm against 5 mm).",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "One body, free orientation and height (B2)",
+      "idea": "Three modules in one body with 13 axis directions and free heights.",
+      "state": "promising",
+      "why": "Free axes: three modules in the thorax at 48.0 mm of skin margin (committed 14.2), lateral axes.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Split across bodies and the column (B3)",
+      "idea": "Modules in different bodies, including the midline column.",
+      "state": "promising",
+      "why": "Splits and midline stacks scored; pelvis midline plus thorax pair reaches 50.8 mm.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Shortlist under the keep-outs and the CAD hand-over (B4)",
+      "idea": "Shoulder channel, breast cap and spine tube on; non-dominated candidates as Fusion parameter rows.",
+      "state": "promising",
+      "why": "Five arrangements shortlisted and handed over as Fusion parameters; a 28 mm tube through the thorax costs the all-thorax reservation everything, a 12 mm one leaves 13.7 mm.",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "The thorax placement on main touches the shoulder channel (0.2 mm inside; the rule asks 5 mm clear). (C2)",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md"
+      ]
+    },
+    {
+      "text": "With lateral axes three modules fit in the thorax with 48 mm of skin margin, against 14 mm today; they leave no straight vertical column to the neck. (C3)",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md"
+      ]
+    },
+    {
+      "text": "Holding the trunk's pitch with the flexion hinge halves its peak torque: 55 N m against 119 N m rigid or counter-rotating at 1.6 m/s. (C13, C24)",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md"
+      ]
+    },
+    {
+      "text": "By adr-0009's default rule no mode fits one AKH70-48 on the flexion hinge (by the ticket's looser rule all do); a two-actuator differential sits at 0.7 to 0.8. (C15, C17, C23)",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md"
+      ]
+    },
+    {
+      "text": "Walk in counter_rotate and size on the frozen-mode row 120.8 / 38.0 / 5.4 N m today; holding the trunk's pitch would take flexion to 55-63 N m but has no independent check. Round 3's two answers disagreed with each other (referee); the report and records resolve it this way. (C25, C26)",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md",
+        "experiments/dg-003-trunk/report.md"
+      ]
+    }
+  ],
+  "questions": [
+    "Reserve the thorax with sideways modules (t3), or keep a straight corridor to the neck with one module in the pelvis (tp)?",
+    "Add a pitch-holding trunk mode to the pipeline now, before the lumbosacral concept starts?",
+    "Trunk parts in CAD: translated zero-pose frames (adr-0007 D9) or sculpt-stance frames (adr-0040 D5)?",
+    "Are the three reserved modules for the v2 spine only, or may v1's lumbosacral drive use that volume?",
+    "Is 1.5 kg/l the right bar when the pelvis is at 1.85 with nothing reserved in it?"
+  ],
+  "rounds": 3,
+  "clock": {
+    "p1-explore": {
+      "minutes": 12,
+      "turns": 45
+    },
+    "p2-execute": {
+      "minutes": 62,
+      "turns": 95
+    },
+    "p3-review": {
+      "minutes": 72,
+      "turns": 110
+    }
+  },
+  "updated_commit": "2aa8749e554d"
+}

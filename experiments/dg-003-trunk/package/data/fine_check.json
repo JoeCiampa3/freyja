@@ -1,0 +1,273 @@
+{
+ "segment_step_mm": 0.02,
+ "largest_abs_difference_mm": 0.008,
+ "gate3_verdicts_changed": [],
+ "rows": [
+  {
+   "name": "S1 abdomen mid + pelvis pair, axes y/x [g0_ticket]",
+   "channel_gap_sampled_mm": 289.97,
+   "channel_gap_fine_mm": 289.972,
+   "difference_mm": 0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + thorax pair, axes y/x [g0_ticket]",
+   "channel_gap_sampled_mm": 55.35,
+   "channel_gap_fine_mm": 55.354,
+   "difference_mm": 0.004,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + pelvis pair, axes z/z [g0_ticket]",
+   "channel_gap_sampled_mm": 372.42,
+   "channel_gap_fine_mm": 372.42,
+   "difference_mm": 0.0,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + thorax pair, axes y/y [g0_ticket]",
+   "channel_gap_sampled_mm": 39.48,
+   "channel_gap_fine_mm": 39.485,
+   "difference_mm": 0.005,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 thorax mid + pelvis pair, axes x/y [g0_ticket]",
+   "channel_gap_sampled_mm": 115.96,
+   "channel_gap_fine_mm": 115.965,
+   "difference_mm": 0.005,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 thorax mid + thorax pair, axes y/y [g0_ticket]",
+   "channel_gap_sampled_mm": 28.94,
+   "channel_gap_fine_mm": 28.938,
+   "difference_mm": -0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + pelvis pair, axes y/x [g1_cap_member]",
+   "channel_gap_sampled_mm": 289.97,
+   "channel_gap_fine_mm": 289.972,
+   "difference_mm": 0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + thorax pair, axes y/x [g1_cap_member]",
+   "channel_gap_sampled_mm": 55.35,
+   "channel_gap_fine_mm": 55.354,
+   "difference_mm": 0.004,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + pelvis pair, axes z/z [g1_cap_member]",
+   "channel_gap_sampled_mm": 372.42,
+   "channel_gap_fine_mm": 372.42,
+   "difference_mm": 0.0,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + thorax pair, axes y/y [g1_cap_member]",
+   "channel_gap_sampled_mm": 39.48,
+   "channel_gap_fine_mm": 39.485,
+   "difference_mm": 0.005,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 thorax mid + pelvis pair, axes x/y [g1_cap_member]",
+   "channel_gap_sampled_mm": 115.96,
+   "channel_gap_fine_mm": 115.965,
+   "difference_mm": 0.005,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 thorax mid + thorax pair, axes y/y [g1_cap_member]",
+   "channel_gap_sampled_mm": 28.94,
+   "channel_gap_fine_mm": 28.938,
+   "difference_mm": -0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + pelvis pair, axes y/x [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 292.77,
+   "channel_gap_fine_mm": 292.767,
+   "difference_mm": -0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + thorax pair, axes y/x [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 55.35,
+   "channel_gap_fine_mm": 55.354,
+   "difference_mm": 0.004,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + pelvis pair, axes z/z [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 374.97,
+   "channel_gap_fine_mm": 374.972,
+   "difference_mm": 0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + thorax pair, axes y/x [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 56.68,
+   "channel_gap_fine_mm": 56.682,
+   "difference_mm": 0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 thorax mid + pelvis pair, axes x/x [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 116.66,
+   "channel_gap_fine_mm": 116.662,
+   "difference_mm": 0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 thorax mid + thorax pair, axes y/y [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 28.94,
+   "channel_gap_fine_mm": 28.938,
+   "difference_mm": -0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + pelvis pair, axes y/x [g3_full_tube]",
+   "channel_gap_sampled_mm": 292.77,
+   "channel_gap_fine_mm": 292.767,
+   "difference_mm": -0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 abdomen mid + thorax pair, axes y/x [g3_full_tube]",
+   "channel_gap_sampled_mm": 10.25,
+   "channel_gap_fine_mm": 10.247,
+   "difference_mm": -0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + pelvis pair, axes z/z [g3_full_tube]",
+   "channel_gap_sampled_mm": 374.97,
+   "channel_gap_fine_mm": 374.972,
+   "difference_mm": 0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "S1 pelvis mid + thorax pair, axes y/y [g3_full_tube]",
+   "channel_gap_sampled_mm": 6.2,
+   "channel_gap_fine_mm": 6.204,
+   "difference_mm": 0.004,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+abdomen+pelvis, axes y/z/y [g0_ticket]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+abdomen, axes z/y/z [g0_ticket]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+pelvis, axes y/y/y [g0_ticket]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+thorax, axes y/y/z [g0_ticket]",
+   "channel_gap_sampled_mm": 66.79,
+   "channel_gap_fine_mm": 66.79,
+   "difference_mm": 0.0,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+abdomen+pelvis, axes y/z/y [g1_cap_member]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+abdomen, axes z/y/z [g1_cap_member]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+pelvis, axes y/y/y [g1_cap_member]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+thorax, axes y/y/z [g1_cap_member]",
+   "channel_gap_sampled_mm": 66.79,
+   "channel_gap_fine_mm": 66.79,
+   "difference_mm": 0.0,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+abdomen+pelvis, axes y/y/y [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+abdomen, axes y/y/y [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 66.79,
+   "channel_gap_fine_mm": 66.79,
+   "difference_mm": 0.0,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+pelvis, axes y/y/y [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 71.98,
+   "channel_gap_fine_mm": 71.983,
+   "difference_mm": 0.003,
+   "gate3_fine": true
+  },
+  {
+   "name": "S2 midline thorax+thorax+thorax, axes y/y/y [g2_lumbar_tube]",
+   "channel_gap_sampled_mm": 66.79,
+   "channel_gap_fine_mm": 66.79,
+   "difference_mm": 0.0,
+   "gate3_fine": true
+  },
+  {
+   "name": "committed pelvis (fy envelope reserve)",
+   "channel_gap_sampled_mm": 373.41,
+   "channel_gap_fine_mm": 373.408,
+   "difference_mm": -0.002,
+   "gate3_fine": true
+  },
+  {
+   "name": "committed thorax (fy envelope reserve)",
+   "channel_gap_sampled_mm": -0.2,
+   "channel_gap_fine_mm": -0.201,
+   "difference_mm": -0.001,
+   "gate3_fine": false
+  },
+  {
+   "name": "joint-coaxial pair on the lateral axis through the stance LJC (snapshot HJC x)",
+   "channel_gap_sampled_mm": 314.69,
+   "channel_gap_fine_mm": 314.682,
+   "difference_mm": -0.008,
+   "gate3_fine": true
+  },
+  {
+   "name": "joint-coaxial pair on the lateral axis through the stance LJC (adr-0047 HJC x, predicted)",
+   "channel_gap_sampled_mm": 316.41,
+   "channel_gap_fine_mm": 316.411,
+   "difference_mm": 0.001,
+   "gate3_fine": true
+  }
+ ]
+}
