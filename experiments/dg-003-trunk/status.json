@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-003-trunk",
   "title": "Trunk modes and the spine reservation - which trunk mode v1 walks in and is sized for, and where the v2 spine modules go",
-  "phase": "p3-review",
+  "phase": "p4-report",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -99,7 +99,7 @@
       "idea": "Shoulder channel, breast cap and spine tube on; non-dominated candidates as Fusion parameter rows.",
       "state": "promising",
       "why": "Five arrangements shortlisted and handed over as Fusion parameters; a 28 mm tube through the thorax costs the all-thorax reservation everything, a 12 mm one leaves 13.7 mm.",
-      "athena": "upheld",
+      "athena": "weakened",
       "links": [
         "experiments/dg-003-trunk/proposal.md"
       ]
@@ -135,15 +135,22 @@
       ]
     },
     {
-      "text": "Walk in counter_rotate; size the hardware on the pitch-holding rows, 62.9 / 38.6 / 5.9 N m (flexion / lateral / axial). Both are judgements; the flexion row has no independent check. (C25, C26)",
+      "text": "Walk in counter_rotate and size on the frozen-mode row 120.8 / 38.0 / 5.4 N m today; holding the trunk's pitch would take flexion to 55-63 N m but has no independent check. Round 3's two answers disagreed with each other (referee); the report and records resolve it this way. (C25, C26)",
       "verdict": "weakened",
       "links": [
-        "experiments/dg-003-trunk/package/claims.md"
+        "experiments/dg-003-trunk/package/claims.md",
+        "experiments/dg-003-trunk/report.md"
       ]
     }
   ],
-  "questions": [],
-  "rounds": 2,
+  "questions": [
+    "Reserve the thorax with sideways modules (t3), or keep a straight corridor to the neck with one module in the pelvis (tp)?",
+    "Add a pitch-holding trunk mode to the pipeline now, before the lumbosacral concept starts?",
+    "Trunk parts in CAD: translated zero-pose frames (adr-0007 D9) or sculpt-stance frames (adr-0040 D5)?",
+    "Are the three reserved modules for the v2 spine only, or may v1's lumbosacral drive use that volume?",
+    "Is 1.5 kg/l the right bar when the pelvis is at 1.85 with nothing reserved in it?"
+  ],
+  "rounds": 3,
   "clock": {
     "p1-explore": {
       "minutes": 12,
@@ -155,8 +162,8 @@
     },
     "p3-review": {
       "minutes": 72,
-      "turns": 75
+      "turns": 110
     }
   },
-  "updated_commit": "1b2360f547d2"
+  "updated_commit": "7d0129ec834d"
 }
