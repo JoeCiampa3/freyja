@@ -119,3 +119,25 @@ def test_a_carrier_part_does_not_follow_rotation(world):
     side = fit.can("s", "thigh", 30, 40, (0, 52, -150), (0, 0, 1))
     r = fit.check([off_c, side], world, use_reserved=False)
     assert fit.gap(off_c, side, 3.0) > 5.0 and r["terms"]["rom_pair"] < 0.0
+
+
+# ---- the pack study's helpers (study_fit.py) ------------------------------------------------------------------------------------------------
+
+def test_x_of_is_the_inverse_of_build():
+    import study_fit
+    spec = {"id": "t", "cans": [["pelvis", "ake90-8"], ["carrier", "ake90-8"], ["thigh", "ak80-64"]], "res": "none", "joint_radius": 45.0}
+    rng = np.random.default_rng(2)
+    x = np.concatenate([np.r_[rng.uniform(-80, 80, 3), rng.uniform(0.05, np.pi / 2), rng.uniform(0, 2 * np.pi)] for _ in range(3)])
+    parts = study_fit.build(x, spec)
+    stored = [{"owner": p.owner, "centre": list(p.centre), "axis": list(p.axis)} for p in parts]
+    assert np.abs(np.array(study_fit.x_of(stored)) - x).max() < 1e-9
+
+
+def test_trunk_shortlist_maps_onto_the_reserved_modules():
+    """The trunk goal's frame reaches H by one shift (checked inside trunk_modules against the committed placement); an arrangement's midline module lands on the midline."""
+    import study_fit
+    w = fit.World()
+    mods = study_fit.trunk_modules("tp", w)
+    assert len(mods) == 1 and mods[0][0].centre[1] == pytest.approx(w.y_mid, abs=0.01) and abs(mods[0][0].axis[1]) == pytest.approx(1.0)
+    assert 0.0 < mods[0][0].centre[2] < w.z_top
+    assert len(study_fit.trunk_modules("p3", w)) == 3 and len(study_fit.trunk_modules("t3", w)) == 0

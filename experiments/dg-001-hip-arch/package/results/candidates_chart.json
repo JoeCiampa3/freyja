@@ -1,0 +1,2492 @@
+{
+ "boundary": "chart",
+ "cable_efficiency": 0.95,
+ "note": "u_L of a pair is the largest closing-row utilization of its two ports over the sizing cases (walk 1.4 and 1.6 m/s, both limbs, method A_filtered); the rotation unit is in rotation_menu. t_pk entries are what-ifs.",
+ "pairs": {
+  "diff-cable/ak10-9x1+ak10-9x1": {
+   "frozen": {
+    "J": [
+     [
+      2.9546,
+      2.8542,
+      0.0
+     ],
+     [
+      2.9546,
+      -2.8542,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.8766,
+     1.8766
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 1.88,
+    "params": [
+     2.9546,
+     0.966
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 11.1747,
+      "envelope_outside_fraction": 0.1648,
+      "peak_max_nm": 37.3258,
+      "peak_p95_nm": 24.305,
+      "rms_nm": 9.6274,
+      "speed_max_rad_s": 24.9539,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 3.1105,
+      "u_recurring_peak": 2.0254,
+      "u_speed": 0.9713,
+      "u_tail_boundary": 0.7043,
+      "u_tail_peak": 0.7043,
+      "u_thermal": 0.6686,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     },
+     "m2": {
+      "dissipation_w": 5.8608,
+      "envelope_outside_fraction": 0.094,
+      "peak_max_nm": 30.3535,
+      "peak_p95_nm": 21.8462,
+      "rms_nm": 6.9722,
+      "speed_max_rad_s": 25.6653,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 3.1104,
+      "u_recurring_peak": 1.8205,
+      "u_speed": 0.999,
+      "u_tail_boundary": 2.0736,
+      "u_tail_peak": 0.5727,
+      "u_thermal": 0.4842,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 0.9826,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 3.1105,
+    "u_L_at_0.5_m_s": 1.8119,
+    "u_L_dataset_direct_fe": 19.3754,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      2.9371,
+      2.8432,
+      0.0
+     ],
+     [
+      2.9371,
+      -2.8432,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.8666,
+     1.8666
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 1.88,
+    "params": [
+     2.9371,
+     0.968
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 11.2888,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 37.5165,
+      "peak_p95_nm": 24.4118,
+      "rms_nm": 9.6765,
+      "speed_max_rad_s": 24.8222,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 1.0618,
+      "u_recurring_peak": 0.6909,
+      "u_speed": 0.9662,
+      "u_tail_boundary": 0.7079,
+      "u_tail_peak": 0.7079,
+      "u_thermal": 0.672,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     },
+     "m2": {
+      "dissipation_w": 5.9087,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 30.4879,
+      "peak_p95_nm": 21.9359,
+      "rms_nm": 7.0007,
+      "speed_max_rad_s": 25.5296,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 1.0618,
+      "u_recurring_peak": 0.6208,
+      "u_speed": 0.9937,
+      "u_tail_boundary": 0.7078,
+      "u_tail_peak": 0.5752,
+      "u_thermal": 0.4862,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 0.9836,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": false,
+     "largest_multiple": 2.9444,
+     "u_L_at_the_largest_multiple": 1.0618
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 1.0618,
+    "u_L_at_0.5_m_s": 0.6183,
+    "u_L_dataset_direct_fe": 3.7912,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  },
+  "diff-cable/ak10-9x2+ak10-9x2": {
+   "frozen": {
+    "J": [
+     [
+      2.9677,
+      2.8224,
+      0.0
+     ],
+     [
+      2.9677,
+      -2.8224,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.8768,
+     1.8768
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 4,
+    "mass_kg_main_units": 3.76,
+    "params": [
+     2.9677,
+     0.951
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 5.6089,
+      "envelope_outside_fraction": 0.0055,
+      "peak_max_nm": 37.9118,
+      "peak_p95_nm": 25.4097,
+      "rms_nm": 9.646,
+      "speed_max_rad_s": 24.948,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.5797,
+      "u_recurring_peak": 1.0587,
+      "u_speed": 0.9711,
+      "u_tail_boundary": 0.3577,
+      "u_tail_peak": 0.3577,
+      "u_thermal": 0.3349,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     },
+     "m2": {
+      "dissipation_w": 3.3031,
+      "envelope_outside_fraction": 0.0016,
+      "peak_max_nm": 31.1157,
+      "peak_p95_nm": 23.2127,
+      "rms_nm": 7.4023,
+      "speed_max_rad_s": 25.6611,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.5796,
+      "u_recurring_peak": 0.9672,
+      "u_speed": 0.9989,
+      "u_tail_boundary": 1.0531,
+      "u_tail_peak": 0.2935,
+      "u_thermal": 0.257,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 0.9746,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.5797,
+    "u_L_at_0.5_m_s": 0.9105,
+    "u_L_dataset_direct_fe": 7.6483,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     2,
+     2
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      2.9389,
+      2.8165,
+      0.0
+     ],
+     [
+      2.9389,
+      -2.8165,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.8625,
+     1.8625
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 4,
+    "mass_kg_main_units": 3.76,
+    "params": [
+     2.9389,
+     0.9584
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 5.6837,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 38.1745,
+      "peak_p95_nm": 25.5632,
+      "rms_nm": 9.7101,
+      "speed_max_rad_s": 24.7624,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.5402,
+      "u_recurring_peak": 0.3617,
+      "u_speed": 0.9639,
+      "u_tail_boundary": 0.3601,
+      "u_tail_peak": 0.3601,
+      "u_thermal": 0.3372,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     },
+     "m2": {
+      "dissipation_w": 3.3269,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 31.2535,
+      "peak_p95_nm": 23.281,
+      "rms_nm": 7.4289,
+      "speed_max_rad_s": 25.4693,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.5402,
+      "u_recurring_peak": 0.3294,
+      "u_speed": 0.9914,
+      "u_tail_boundary": 0.3601,
+      "u_tail_peak": 0.2948,
+      "u_thermal": 0.2579,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 0.9785,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      28.6309,
+      28.6309
+     ],
+     "t_rep_over_t_cont": 1.5906,
+     "t_rep_over_t_pk": [
+      0.5402,
+      0.5402
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.5402,
+    "u_L_at_0.5_m_s": 0.3108,
+    "u_L_dataset_direct_fe": 1.6183,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     2,
+     2
+    ]
+   }
+  },
+  "diff-cable/ake90-8x1+ake90-8x1": {
+   "frozen": {
+    "J": [
+     [
+      2.062,
+      1.99,
+      0.0
+     ],
+     [
+      2.062,
+      -1.99,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.3093,
+     1.3093
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 780,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [
+     2.062,
+     0.9651
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 6.5561,
+      "envelope_outside_fraction": 0.002,
+      "peak_max_nm": 53.7418,
+      "peak_p95_nm": 35.3333,
+      "rms_nm": 13.8004,
+      "speed_max_rad_s": 17.4101,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.4657,
+      "u_recurring_peak": 0.9636,
+      "u_speed": 0.9646,
+      "u_tail_boundary": 0.4062,
+      "u_tail_peak": 0.3161,
+      "u_thermal": 0.3136,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 3.5536,
+      "envelope_outside_fraction": 0.0005,
+      "peak_max_nm": 43.7742,
+      "peak_p95_nm": 31.7519,
+      "rms_nm": 10.1603,
+      "speed_max_rad_s": 17.9065,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.4657,
+      "u_recurring_peak": 0.866,
+      "u_speed": 0.9921,
+      "u_tail_boundary": 0.9771,
+      "u_tail_peak": 0.2575,
+      "u_thermal": 0.2309,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 0.9821,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.4657,
+    "u_L_at_0.5_m_s": 0.8502,
+    "u_L_dataset_direct_fe": 4.925,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      1.852,
+      2.1917,
+      0.0
+     ],
+     [
+      1.852,
+      -2.1917,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.2502,
+     1.2502
+    ],
+    "binding": {
+     "case": "walk_1.6",
+     "port": "m2",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [
+     1.852,
+     1.1835
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 6.9577,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 56.2363,
+      "peak_p95_nm": 35.5714,
+      "rms_nm": 14.2168,
+      "speed_max_rad_s": 16.6998,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.4962,
+      "u_recurring_peak": 0.3139,
+      "u_speed": 0.9252,
+      "u_tail_boundary": 0.3308,
+      "u_tail_peak": 0.3308,
+      "u_thermal": 0.3231,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 3.4724,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 43.0692,
+      "peak_p95_nm": 31.3584,
+      "rms_nm": 10.0435,
+      "speed_max_rad_s": 17.2292,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.4962,
+      "u_recurring_peak": 0.2767,
+      "u_speed": 0.9545,
+      "u_tail_boundary": 0.3308,
+      "u_tail_peak": 0.2533,
+      "u_thermal": 0.2283,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 0.9128,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      84.3544,
+      84.3544
+     ],
+     "t_rep_over_t_cont": 1.5337,
+     "t_rep_over_t_pk": [
+      0.4962,
+      0.4962
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.4962,
+    "u_L_at_0.5_m_s": 0.2727,
+    "u_L_dataset_direct_fe": 1.2452,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  },
+  "diff-cable/ake90-8x2+ake90-8x2": {
+   "frozen": {
+    "J": [
+     [
+      2.0659,
+      1.9638,
+      0.0
+     ],
+     [
+      2.0659,
+      -1.9638,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.3063,
+     1.3063
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 4,
+    "mass_kg_main_units": 5.6,
+    "params": [
+     2.0659,
+     0.9506
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 3.306,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 54.9394,
+      "peak_p95_nm": 37.3914,
+      "rms_nm": 13.8592,
+      "speed_max_rad_s": 17.3646,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 0.7492,
+      "u_recurring_peak": 0.5099,
+      "u_speed": 0.962,
+      "u_tail_boundary": 0.2107,
+      "u_tail_peak": 0.1616,
+      "u_thermal": 0.1575,
+      "unit": "2xcubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 2.0753,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 45.2103,
+      "peak_p95_nm": 34.5585,
+      "rms_nm": 10.9807,
+      "speed_max_rad_s": 17.861,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 0.7491,
+      "u_recurring_peak": 0.4713,
+      "u_speed": 0.9895,
+      "u_tail_boundary": 0.4994,
+      "u_tail_peak": 0.133,
+      "u_thermal": 0.1248,
+      "unit": "2xcubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 0.9744,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 0.7492,
+    "u_L_at_0.5_m_s": 0.4282,
+    "u_L_dataset_direct_fe": 2.0556,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     2,
+     2
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      1.8066,
+      2.1009,
+      0.0
+     ],
+     [
+      1.8066,
+      -2.1009,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.2127,
+     1.2127
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units share flexion and adduction through a cable differential, ratio and axis weighting free",
+    "evaluations": 820,
+    "main_unit_count": 4,
+    "mass_kg_main_units": 5.6,
+    "params": [
+     1.8066,
+     1.1629
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 3.7022,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 58.944,
+      "peak_p95_nm": 38.3518,
+      "rms_nm": 14.666,
+      "speed_max_rad_s": 16.1928,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.26,
+      "u_recurring_peak": 0.1692,
+      "u_speed": 0.8971,
+      "u_tail_boundary": 0.1734,
+      "u_tail_peak": 0.1734,
+      "u_thermal": 0.1667,
+      "unit": "2xcubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 2.1058,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 45.5516,
+      "peak_p95_nm": 34.6662,
+      "rms_nm": 11.0609,
+      "speed_max_rad_s": 16.7001,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.26,
+      "u_recurring_peak": 0.1529,
+      "u_speed": 0.9252,
+      "u_tail_boundary": 0.1734,
+      "u_tail_peak": 0.134,
+      "u_thermal": 0.1257,
+      "unit": "2xcubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 0.9221,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_over_t_cont": 1.0
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.26,
+    "u_L_at_0.5_m_s": 0.1412,
+    "u_L_dataset_direct_fe": 0.4259,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     2,
+     2
+    ]
+   }
+  },
+  "rot-cable/ake90-8x1+ake90-8x1": {
+   "frozen": {
+    "J": [
+     [
+      1.5305,
+      3.3496,
+      0.0
+     ],
+     [
+      -2.4503,
+      1.1196,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.3156,
+     1.3273
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units on orthogonal axes turned by a free angle, each through its own cable stage, ratios free",
+    "evaluations": 1230,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [
+     65.4435,
+     3.6827,
+     2.694
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 3.5355,
+      "envelope_outside_fraction": 0.0002,
+      "peak_max_nm": 40.862,
+      "peak_p95_nm": 27.8892,
+      "rms_nm": 10.1343,
+      "speed_max_rad_s": 17.98,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.1144,
+      "u_recurring_peak": 0.7606,
+      "u_speed": 0.9961,
+      "u_tail_boundary": 0.6667,
+      "u_tail_peak": 0.2404,
+      "u_thermal": 0.2303,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 3.5092,
+      "envelope_outside_fraction": 0.0002,
+      "peak_max_nm": 40.8589,
+      "peak_p95_nm": 31.2526,
+      "rms_nm": 10.0966,
+      "speed_max_rad_s": 17.9672,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.1143,
+      "u_recurring_peak": 0.8523,
+      "u_speed": 0.9954,
+      "u_tail_boundary": 0.709,
+      "u_tail_peak": 0.2403,
+      "u_thermal": 0.2295,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.1144,
+    "u_L_at_0.5_m_s": 0.7394,
+    "u_L_dataset_direct_fe": 11.3348,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      1.6939,
+      2.8894,
+      0.0
+     ],
+     [
+      -2.1871,
+      1.2822,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.306,
+     1.2366
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m2",
+     "row": "u_envelope"
+    },
+    "description": "two units on orthogonal axes turned by a free angle, each through its own cable stage, ratios free",
+    "evaluations": 1230,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [
+     59.6187,
+     3.3494,
+     2.5353
+    ],
+    "ports": {
+     "m1": {
+      "dissipation_w": 4.1332,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 44.5889,
+      "peak_p95_nm": 30.7575,
+      "rms_nm": 10.9576,
+      "speed_max_rad_s": 17.6513,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.3976,
+      "u_recurring_peak": 0.2714,
+      "u_speed": 0.9779,
+      "u_tail_boundary": 0.265,
+      "u_tail_peak": 0.2623,
+      "u_thermal": 0.249,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 3.9639,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 45.0549,
+      "peak_p95_nm": 33.8535,
+      "rms_nm": 10.7308,
+      "speed_max_rad_s": 16.7896,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.3976,
+      "u_recurring_peak": 0.2987,
+      "u_speed": 0.9302,
+      "u_tail_boundary": 0.2651,
+      "u_tail_peak": 0.265,
+      "u_thermal": 0.2439,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      67.5823,
+      67.5823
+     ],
+     "t_rep_over_t_cont": 1.2288,
+     "t_rep_over_t_pk": [
+      0.3975,
+      0.3975
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.3976,
+    "u_L_at_0.5_m_s": 0.2664,
+    "u_L_dataset_direct_fe": 1.1566,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  },
+  "rot45-direct/ake90-8x1+ake90-8x1": {
+   "frozen": {
+    "J": [
+     [
+      0.7071,
+      0.7071,
+      0.0
+     ],
+     [
+      -0.7071,
+      0.7071,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     0.4535,
+     0.4535
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units on orthogonal axes turned 45 degrees from the model's, no external ratio (Joe's earlier 45/45 concept, hip-packing family A)",
+    "evaluations": 1,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [],
+    "ports": {
+     "m1": {
+      "dissipation_w": 60.0369,
+      "envelope_outside_fraction": 1.0,
+      "peak_max_nm": 144.6525,
+      "peak_p95_nm": 92.1691,
+      "rms_nm": 41.7617,
+      "speed_max_rad_s": 6.0353,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 3.9451,
+      "u_recurring_peak": 2.5137,
+      "u_speed": 0.3344,
+      "u_tail_boundary": 0.8509,
+      "u_tail_peak": 0.8509,
+      "u_thermal": 0.9491,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 25.7096,
+      "envelope_outside_fraction": 0.1753,
+      "peak_max_nm": 115.9542,
+      "peak_p95_nm": 81.2351,
+      "rms_nm": 27.3286,
+      "speed_max_rad_s": 6.2063,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 3.1624,
+      "u_recurring_peak": 2.2155,
+      "u_speed": 0.3438,
+      "u_tail_boundary": 0.6821,
+      "u_tail_peak": 0.6821,
+      "u_thermal": 0.6211,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 3.9451,
+    "u_L_at_0.5_m_s": 2.3472,
+    "u_L_dataset_direct_fe": 3.409,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      0.7071,
+      0.7071,
+      0.0
+     ],
+     [
+      -0.7071,
+      0.7071,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     0.4535,
+     0.4535
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "m1",
+     "row": "u_envelope"
+    },
+    "description": "two units on orthogonal axes turned 45 degrees from the model's, no external ratio (Joe's earlier 45/45 concept, hip-packing family A)",
+    "evaluations": 1,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [],
+    "ports": {
+     "m1": {
+      "dissipation_w": 60.0369,
+      "envelope_outside_fraction": 0.0005,
+      "peak_max_nm": 144.6525,
+      "peak_p95_nm": 92.1691,
+      "rms_nm": 41.7617,
+      "speed_max_rad_s": 6.0353,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 1.2763,
+      "u_recurring_peak": 0.8133,
+      "u_speed": 0.3344,
+      "u_tail_boundary": 0.8509,
+      "u_tail_peak": 0.8509,
+      "u_thermal": 0.9491,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "m2": {
+      "dissipation_w": 25.7096,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 115.9542,
+      "peak_p95_nm": 81.2351,
+      "rms_nm": 27.3286,
+      "speed_max_rad_s": 6.2063,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 1.0231,
+      "u_recurring_peak": 0.7168,
+      "u_speed": 0.3438,
+      "u_tail_boundary": 0.6821,
+      "u_tail_peak": 0.6821,
+      "u_thermal": 0.6211,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": false,
+     "largest_multiple": 3.0909,
+     "u_L_at_the_largest_multiple": 1.2763
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 1.2763,
+    "u_L_at_0.5_m_s": 0.7594,
+    "u_L_dataset_direct_fe": 1.1029,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  },
+  "serial-cable/ak10-9x2+ak10-9x1": {
+   "frozen": {
+    "J": [
+     [
+      3.1486,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      5.6452,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.4414,
+     1.0365
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 760,
+    "main_unit_count": 3,
+    "mass_kg_main_units": 2.82,
+    "params": [
+     3.1486,
+     5.6452
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 4.7894,
+      "envelope_outside_fraction": 0.0593,
+      "peak_max_nm": 23.8506,
+      "peak_p95_nm": 16.8085,
+      "rms_nm": 6.3028,
+      "speed_max_rad_s": 25.6548,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.9875,
+      "u_recurring_peak": 1.4007,
+      "u_speed": 0.9986,
+      "u_tail_boundary": 1.325,
+      "u_tail_peak": 0.45,
+      "u_thermal": 0.4377,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     },
+     "fe": {
+      "dissipation_w": 6.9705,
+      "envelope_outside_fraction": 0.0097,
+      "peak_max_nm": 46.5954,
+      "peak_p95_nm": 27.8833,
+      "rms_nm": 10.7533,
+      "speed_max_rad_s": 19.5001,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.9415,
+      "u_recurring_peak": 1.1618,
+      "u_speed": 0.759,
+      "u_tail_boundary": 0.4396,
+      "u_tail_peak": 0.4396,
+      "u_thermal": 0.3734,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.9875,
+    "u_L_at_0.5_m_s": 1.2647,
+    "u_L_dataset_direct_fe": 1.9875,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     2,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      3.9766,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      5.5961,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.8204,
+     1.0275
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 780,
+    "main_unit_count": 3,
+    "mass_kg_main_units": 2.82,
+    "params": [
+     3.9766,
+     5.5961
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 4.8666,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 24.0422,
+      "peak_p95_nm": 16.9469,
+      "rms_nm": 6.3534,
+      "speed_max_rad_s": 25.4315,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.6804,
+      "u_recurring_peak": 0.4796,
+      "u_speed": 0.9899,
+      "u_tail_boundary": 0.4536,
+      "u_tail_peak": 0.4536,
+      "u_thermal": 0.4412,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     },
+     "fe": {
+      "dissipation_w": 4.37,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 36.9945,
+      "peak_p95_nm": 22.9394,
+      "rms_nm": 8.5142,
+      "speed_max_rad_s": 24.6282,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.5235,
+      "u_recurring_peak": 0.3246,
+      "u_speed": 0.9587,
+      "u_tail_boundary": 0.349,
+      "u_tail_peak": 0.349,
+      "u_thermal": 0.2956,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      36.0632,
+      36.0632
+     ],
+     "t_rep_over_t_cont": 2.0035,
+     "t_rep_over_t_pk": [
+      0.6804,
+      0.6804
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.6804,
+    "u_L_at_0.5_m_s": 0.4333,
+    "u_L_dataset_direct_fe": 0.6804,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     2,
+     1
+    ]
+   }
+  },
+  "serial-cable/ak10-9x3+ak10-9x2": {
+   "frozen": {
+    "J": [
+     [
+      4.065,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      5.636,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.8609,
+     1.0348
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 820,
+    "main_unit_count": 5,
+    "mass_kg_main_units": 4.7,
+    "params": [
+     4.065,
+     5.636
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 2.6561,
+      "envelope_outside_fraction": 0.0001,
+      "peak_max_nm": 24.9048,
+      "peak_p95_nm": 17.6136,
+      "rms_nm": 6.6379,
+      "speed_max_rad_s": 25.6128,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.0377,
+      "u_recurring_peak": 0.7339,
+      "u_speed": 0.997,
+      "u_tail_boundary": 0.6918,
+      "u_tail_peak": 0.235,
+      "u_thermal": 0.2305,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     },
+     "fe": {
+      "dissipation_w": 2.7881,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 36.3411,
+      "peak_p95_nm": 23.8977,
+      "rms_nm": 8.3292,
+      "speed_max_rad_s": 25.1752,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.0095,
+      "u_recurring_peak": 0.6638,
+      "u_speed": 0.9799,
+      "u_tail_boundary": 0.2286,
+      "u_tail_peak": 0.2286,
+      "u_thermal": 0.1928,
+      "unit": "3xcubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.0377,
+    "u_L_at_0.5_m_s": 0.6376,
+    "u_L_dataset_direct_fe": 1.0377,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     3,
+     2
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      4.1395,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      5.5878,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.895,
+     1.026
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 820,
+    "main_unit_count": 5,
+    "mass_kg_main_units": 4.7,
+    "params": [
+     4.1395,
+     5.5878
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 2.6917,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 25.0847,
+      "peak_p95_nm": 17.739,
+      "rms_nm": 6.6822,
+      "speed_max_rad_s": 25.3937,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.355,
+      "u_recurring_peak": 0.251,
+      "u_speed": 0.9885,
+      "u_tail_boundary": 0.2366,
+      "u_tail_peak": 0.2366,
+      "u_thermal": 0.232,
+      "unit": "2xcubemars-ak10-9-v3-kv60"
+     },
+     "fe": {
+      "dissipation_w": 2.6886,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 35.7022,
+      "peak_p95_nm": 23.5537,
+      "rms_nm": 8.1793,
+      "speed_max_rad_s": 25.6366,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.3368,
+      "u_recurring_peak": 0.2222,
+      "u_speed": 0.9979,
+      "u_tail_boundary": 0.2245,
+      "u_tail_peak": 0.2245,
+      "u_thermal": 0.1893,
+      "unit": "3xcubemars-ak10-9-v3-kv60"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      18.8135,
+      18.8135
+     ],
+     "t_rep_over_t_cont": 1.0452,
+     "t_rep_over_t_pk": [
+      0.355,
+      0.355
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.355,
+    "u_L_at_0.5_m_s": 0.2183,
+    "u_L_dataset_direct_fe": 3.5732,
+    "units": [
+     "cubemars-ak10-9-v3-kv60",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     3,
+     2
+    ]
+   }
+  },
+  "serial-cable/ake90-8x1+ak10-9x1": {
+   "frozen": {
+    "J": [
+     [
+      2.385,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      5.6452,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.0918,
+     1.0365
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 800,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.34,
+    "params": [
+     2.385,
+     5.6452
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 4.7894,
+      "envelope_outside_fraction": 0.0593,
+      "peak_max_nm": 23.8506,
+      "peak_p95_nm": 16.8085,
+      "rms_nm": 6.3028,
+      "speed_max_rad_s": 25.6548,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.9875,
+      "u_recurring_peak": 1.4007,
+      "u_speed": 0.9986,
+      "u_tail_boundary": 1.325,
+      "u_tail_peak": 0.45,
+      "u_thermal": 0.4377,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     },
+     "fe": {
+      "dissipation_w": 6.9375,
+      "envelope_outside_fraction": 0.0024,
+      "peak_max_nm": 61.447,
+      "peak_p95_nm": 35.8838,
+      "rms_nm": 14.1962,
+      "speed_max_rad_s": 14.7709,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.6758,
+      "u_recurring_peak": 0.9786,
+      "u_speed": 0.8183,
+      "u_tail_boundary": 0.4621,
+      "u_tail_peak": 0.3615,
+      "u_thermal": 0.3226,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.9875,
+    "u_L_at_0.5_m_s": 1.2647,
+    "u_L_dataset_direct_fe": 1.9875,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      2.2712,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      5.5961,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.0397,
+     1.0275
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 660,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.34,
+    "params": [
+     2.2712,
+     5.5961
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 4.8666,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 24.0422,
+      "peak_p95_nm": 16.9469,
+      "rms_nm": 6.3534,
+      "speed_max_rad_s": 25.4315,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.6804,
+      "u_recurring_peak": 0.4796,
+      "u_speed": 0.9899,
+      "u_tail_boundary": 0.4536,
+      "u_tail_peak": 0.4536,
+      "u_thermal": 0.4412,
+      "unit": "cubemars-ak10-9-v3-kv60"
+     },
+     "fe": {
+      "dissipation_w": 7.6503,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 64.5052,
+      "peak_p95_nm": 37.4981,
+      "rms_nm": 14.9076,
+      "speed_max_rad_s": 14.066,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.6329,
+      "u_recurring_peak": 0.3309,
+      "u_speed": 0.7793,
+      "u_tail_boundary": 0.4219,
+      "u_tail_peak": 0.3794,
+      "u_thermal": 0.3388,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      110.1932,
+      36.0632
+     ],
+     "t_rep_over_t_cont": 2.0035,
+     "t_rep_over_t_pk": [
+      0.6482,
+      0.6804
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.6804,
+    "u_L_at_0.5_m_s": 0.4333,
+    "u_L_dataset_direct_fe": 0.7048,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ak10-9-v3-kv60"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  },
+  "serial-cable/ake90-8x1+ake90-8x1": {
+   "frozen": {
+    "J": [
+     [
+      2.7916,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.7257,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.2779,
+     0.5005
+    ],
+    "binding": {
+     "case": "walk_1.6",
+     "port": "fe",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 720,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [
+     2.7916,
+     2.7257
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 5.6805,
+      "envelope_outside_fraction": 0.0022,
+      "peak_max_nm": 48.596,
+      "peak_p95_nm": 34.3842,
+      "rms_nm": 12.8459,
+      "speed_max_rad_s": 12.387,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.3253,
+      "u_recurring_peak": 0.9378,
+      "u_speed": 0.6863,
+      "u_tail_boundary": 0.2859,
+      "u_tail_peak": 0.2859,
+      "u_thermal": 0.292,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "fe": {
+      "dissipation_w": 5.0639,
+      "envelope_outside_fraction": 0.0008,
+      "peak_max_nm": 52.5661,
+      "peak_p95_nm": 31.5351,
+      "rms_nm": 12.1286,
+      "speed_max_rad_s": 17.2889,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 1.4336,
+      "u_recurring_peak": 0.86,
+      "u_speed": 0.9579,
+      "u_tail_boundary": 0.9557,
+      "u_tail_peak": 0.3092,
+      "u_thermal": 0.2756,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 1.4336,
+    "u_L_at_0.5_m_s": 0.8566,
+    "u_L_dataset_direct_fe": 1.6282,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      2.1751,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      3.0918,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     0.9957,
+     0.5677
+    ],
+    "binding": {
+     "case": "walk_1.6",
+     "port": "fe",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 560,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [
+     2.1751,
+     3.0918
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 4.4812,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 43.1734,
+      "peak_p95_nm": 30.4965,
+      "rms_nm": 11.4095,
+      "speed_max_rad_s": 14.0507,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.3809,
+      "u_recurring_peak": 0.2691,
+      "u_speed": 0.7784,
+      "u_tail_boundary": 0.254,
+      "u_tail_peak": 0.254,
+      "u_thermal": 0.2593,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "fe": {
+      "dissipation_w": 8.3413,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 67.3377,
+      "peak_p95_nm": 39.023,
+      "rms_nm": 15.5663,
+      "speed_max_rad_s": 13.4707,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.5942,
+      "u_recurring_peak": 0.3443,
+      "u_speed": 0.7463,
+      "u_tail_boundary": 0.3961,
+      "u_tail_peak": 0.3961,
+      "u_thermal": 0.3538,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      101.0066,
+      101.0066
+     ],
+     "t_rep_over_t_cont": 1.8365,
+     "t_rep_over_t_pk": [
+      0.5942,
+      0.5942
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.5942,
+    "u_L_at_0.5_m_s": 0.261,
+    "u_L_dataset_direct_fe": 0.6562,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  },
+  "serial-cable/ake90-8x2+ake90-8x1": {
+   "frozen": {
+    "J": [
+     [
+      2.661,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      3.914,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     1.2181,
+     0.7187
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 780,
+    "main_unit_count": 3,
+    "mass_kg_main_units": 4.2,
+    "params": [
+     2.661,
+     3.914
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 2.9157,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 34.812,
+      "peak_p95_nm": 24.4772,
+      "rms_nm": 9.2032,
+      "speed_max_rad_s": 17.7874,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 0.9494,
+      "u_recurring_peak": 0.6676,
+      "u_speed": 0.9855,
+      "u_tail_boundary": 0.6329,
+      "u_tail_peak": 0.2048,
+      "u_thermal": 0.2092,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "fe": {
+      "dissipation_w": 2.7866,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 55.3636,
+      "peak_p95_nm": 34.9988,
+      "rms_nm": 12.7239,
+      "speed_max_rad_s": 16.48,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 0.755,
+      "u_recurring_peak": 0.4773,
+      "u_speed": 0.913,
+      "u_tail_boundary": 0.3644,
+      "u_tail_peak": 0.1628,
+      "u_thermal": 0.1446,
+      "unit": "2xcubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 0.9494,
+    "u_L_at_0.5_m_s": 0.5974,
+    "u_L_dataset_direct_fe": 0.9494,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     2,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      2.1261,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      3.5882,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     0.9733,
+     0.6588
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "aa",
+     "row": "u_envelope"
+    },
+    "description": "one unit per hinge through its own cable stage, ratios free",
+    "evaluations": 620,
+    "main_unit_count": 3,
+    "mass_kg_main_units": 4.2,
+    "params": [
+     2.1261,
+     3.5882
+    ],
+    "ports": {
+     "aa": {
+      "dissipation_w": 3.4073,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 37.6458,
+      "peak_p95_nm": 26.5158,
+      "rms_nm": 9.9489,
+      "speed_max_rad_s": 16.3064,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.3322,
+      "u_recurring_peak": 0.234,
+      "u_speed": 0.9034,
+      "u_tail_boundary": 0.2214,
+      "u_tail_peak": 0.2214,
+      "u_thermal": 0.2261,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "fe": {
+      "dissipation_w": 4.3651,
+      "envelope_outside_fraction": 0.0,
+      "peak_max_nm": 69.0735,
+      "peak_p95_nm": 41.6941,
+      "rms_nm": 15.925,
+      "speed_max_rad_s": 13.1673,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 0.3055,
+      "u_recurring_peak": 0.1839,
+      "u_speed": 0.7295,
+      "u_tail_boundary": 0.2037,
+      "u_tail_peak": 0.2032,
+      "u_thermal": 0.181,
+      "unit": "2xcubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": true,
+     "t_rep_nm_per_unit": [
+      56.4687,
+      56.4687
+     ],
+     "t_rep_over_t_cont": 1.0267,
+     "t_rep_over_t_pk": [
+      0.3322,
+      0.3322
+     ]
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 0.3322,
+    "u_L_at_0.5_m_s": 0.2117,
+    "u_L_dataset_direct_fe": 0.3329,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     2,
+     1
+    ]
+   }
+  },
+  "serial-direct/ake90-8x1+ake90-8x1": {
+   "frozen": {
+    "J": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     0.4578,
+     0.1836
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "fe",
+     "row": "u_envelope"
+    },
+    "description": "one unit on each hinge axis, no external ratio (the usual humanoid hip; hip-packing family B)",
+    "evaluations": 1,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [],
+    "ports": {
+     "aa": {
+      "dissipation_w": 40.5157,
+      "envelope_outside_fraction": 0.3533,
+      "peak_max_nm": 123.0091,
+      "peak_p95_nm": 87.3809,
+      "rms_nm": 34.3069,
+      "speed_max_rad_s": 4.5445,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 3.3548,
+      "u_recurring_peak": 2.3831,
+      "u_speed": 0.2518,
+      "u_tail_boundary": 0.7236,
+      "u_tail_peak": 0.7236,
+      "u_thermal": 0.7797,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "fe": {
+      "dissipation_w": 43.7257,
+      "envelope_outside_fraction": 0.1598,
+      "peak_max_nm": 138.8244,
+      "peak_p95_nm": 78.7876,
+      "rms_nm": 35.64,
+      "speed_max_rad_s": 6.1932,
+      "t_rep_rule": "t_cont",
+      "u_envelope": 3.7861,
+      "u_recurring_peak": 2.1488,
+      "u_speed": 0.3431,
+      "u_tail_boundary": 0.8166,
+      "u_tail_peak": 0.8166,
+      "u_thermal": 0.81,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_rule": "t_cont",
+    "u_L": 3.7861,
+    "u_L_at_0.5_m_s": 2.216,
+    "u_L_dataset_direct_fe": 3.3548,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   },
+   "what_if_t_pk": {
+    "J": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "actuator_travel_turns_over_the_range": [
+     0.4578,
+     0.1836
+    ],
+    "binding": {
+     "case": "walk_1.4",
+     "port": "fe",
+     "row": "u_envelope"
+    },
+    "description": "one unit on each hinge axis, no external ratio (the usual humanoid hip; hip-packing family B)",
+    "evaluations": 1,
+    "main_unit_count": 2,
+    "mass_kg_main_units": 2.8,
+    "params": [],
+    "ports": {
+     "aa": {
+      "dissipation_w": 40.5157,
+      "envelope_outside_fraction": 0.0004,
+      "peak_max_nm": 123.0091,
+      "peak_p95_nm": 87.3809,
+      "rms_nm": 34.3069,
+      "speed_max_rad_s": 4.5445,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 1.0854,
+      "u_recurring_peak": 0.771,
+      "u_speed": 0.2518,
+      "u_tail_boundary": 0.7236,
+      "u_tail_peak": 0.7236,
+      "u_thermal": 0.7797,
+      "unit": "cubemars-ake90-8-kv35"
+     },
+     "fe": {
+      "dissipation_w": 43.7257,
+      "envelope_outside_fraction": 0.0001,
+      "peak_max_nm": 138.8244,
+      "peak_p95_nm": 78.7876,
+      "rms_nm": 35.64,
+      "speed_max_rad_s": 6.1932,
+      "t_rep_rule": "what-if: T_rep = T_pk",
+      "u_envelope": 1.2249,
+      "u_recurring_peak": 0.6952,
+      "u_speed": 0.3431,
+      "u_tail_boundary": 0.8166,
+      "u_tail_peak": 0.8166,
+      "u_thermal": 0.81,
+      "unit": "cubemars-ake90-8-kv35"
+     }
+    },
+    "sigma_floor": 1.0,
+    "speed_infeasible": false,
+    "t_rep_needed": {
+     "closes": false,
+     "largest_multiple": 3.0909,
+     "u_L_at_the_largest_multiple": 1.2249
+    },
+    "t_rep_rule": "what-if: T_rep = T_pk",
+    "u_L": 1.2249,
+    "u_L_at_0.5_m_s": 0.7486,
+    "u_L_dataset_direct_fe": 1.0854,
+    "units": [
+     "cubemars-ake90-8-kv35",
+     "cubemars-ake90-8-kv35"
+    ],
+    "units_per_port": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "rotation_menu": {
+  "ak10-9|t_cont": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 5.1935,
+    "peak_p95_nm": 5.6391,
+    "rms_nm": 1.4101,
+    "speed_max_rad_s": 25.2837,
+    "u_L": 1.0521,
+    "u_envelope": 1.0521,
+    "u_recurring_peak": 0.4699,
+    "u_speed": 0.9842,
+    "u_tail_boundary": 0.2382,
+    "u_tail_peak": 0.2382,
+    "u_thermal": 0.0979
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 26.6274,
+    "rms_nm": 6.4498,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 4.7379,
+    "u_envelope": 4.7379,
+    "u_recurring_peak": 2.219,
+    "u_speed": 0.1895,
+    "u_tail_boundary": 1.0727,
+    "u_tail_peak": 1.0727,
+    "u_thermal": 0.4479
+   },
+   "mass_kg": 0.94,
+   "unit": "cubemars-ak10-9-v3-kv60"
+  },
+  "ak10-9|t_pk": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 5.1935,
+    "peak_p95_nm": 5.6391,
+    "rms_nm": 1.4101,
+    "speed_max_rad_s": 25.2837,
+    "u_L": 0.3573,
+    "u_envelope": 0.3573,
+    "u_recurring_peak": 0.1596,
+    "u_speed": 0.9842,
+    "u_tail_boundary": 0.2382,
+    "u_tail_peak": 0.2382,
+    "u_thermal": 0.0979
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 26.6274,
+    "rms_nm": 6.4498,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 1.6091,
+    "u_envelope": 1.6091,
+    "u_recurring_peak": 0.7536,
+    "u_speed": 0.1895,
+    "u_tail_boundary": 1.0727,
+    "u_tail_peak": 1.0727,
+    "u_thermal": 0.4479
+   },
+   "mass_kg": 0.94,
+   "unit": "cubemars-ak10-9-v3-kv60"
+  },
+  "ak80-64|t_cont": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 1.4837,
+    "peak_p95_nm": 28.8582,
+    "rms_nm": 8.1121,
+    "speed_max_rad_s": 7.2232,
+    "u_L": 1.8224,
+    "u_envelope": 1.8224,
+    "u_recurring_peak": 0.9018,
+    "u_speed": 0.9197,
+    "u_tail_boundary": 0.904,
+    "u_tail_peak": 0.486,
+    "u_thermal": 0.2113
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 32.2093,
+    "rms_nm": 8.3785,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 2.1285,
+    "u_envelope": 2.1285,
+    "u_recurring_peak": 1.0065,
+    "u_speed": 0.6199,
+    "u_tail_boundary": 0.5887,
+    "u_tail_peak": 0.5676,
+    "u_thermal": 0.2182
+   },
+   "mass_kg": 0.85,
+   "unit": "cubemars-ak80-64-kv80"
+  },
+  "ak80-64|t_pk": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 1.3033,
+    "peak_p95_nm": 29.3111,
+    "rms_nm": 8.033,
+    "speed_max_rad_s": 6.3449,
+    "u_L": 0.8351,
+    "u_envelope": 0.8351,
+    "u_recurring_peak": 0.3664,
+    "u_speed": 0.8079,
+    "u_tail_boundary": 0.5567,
+    "u_tail_peak": 0.512,
+    "u_thermal": 0.2092
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 32.2093,
+    "rms_nm": 8.3785,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 0.883,
+    "u_envelope": 0.883,
+    "u_recurring_peak": 0.4026,
+    "u_speed": 0.6199,
+    "u_tail_boundary": 0.5887,
+    "u_tail_peak": 0.5676,
+    "u_thermal": 0.2182
+   },
+   "mass_kg": 0.85,
+   "unit": "cubemars-ak80-64-kv80"
+  },
+  "ake90-8|t_cont": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 3.6759,
+    "peak_p95_nm": 8.2933,
+    "rms_nm": 2.1571,
+    "speed_max_rad_s": 17.8955,
+    "u_L": 0.5126,
+    "u_envelope": 0.5126,
+    "u_recurring_peak": 0.2262,
+    "u_speed": 0.9915,
+    "u_tail_boundary": 0.1807,
+    "u_tail_peak": 0.1106,
+    "u_thermal": 0.049
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 26.7041,
+    "rms_nm": 6.4664,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 1.5462,
+    "u_envelope": 1.5462,
+    "u_recurring_peak": 0.7283,
+    "u_speed": 0.2697,
+    "u_tail_boundary": 0.3335,
+    "u_tail_peak": 0.3335,
+    "u_thermal": 0.147
+   },
+   "mass_kg": 1.4,
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "ake90-8|t_pk": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 3.5204,
+    "peak_p95_nm": 8.5715,
+    "rms_nm": 2.1919,
+    "speed_max_rad_s": 17.1385,
+    "u_L": 0.1703,
+    "u_envelope": 0.1703,
+    "u_recurring_peak": 0.0756,
+    "u_speed": 0.9495,
+    "u_tail_boundary": 0.1135,
+    "u_tail_peak": 0.1135,
+    "u_thermal": 0.0498
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 26.7041,
+    "rms_nm": 6.4664,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 0.5002,
+    "u_envelope": 0.5002,
+    "u_recurring_peak": 0.2356,
+    "u_speed": 0.2697,
+    "u_tail_boundary": 0.3335,
+    "u_tail_peak": 0.3335,
+    "u_thermal": 0.147
+   },
+   "mass_kg": 1.4,
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "akh70-16|t_cont": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 2.1888,
+    "peak_p95_nm": 13.3342,
+    "rms_nm": 3.1479,
+    "speed_max_rad_s": 10.6558,
+    "u_L": 1.6775,
+    "u_envelope": 1.6775,
+    "u_recurring_peak": 0.7693,
+    "u_speed": 0.9691,
+    "u_tail_boundary": 0.3728,
+    "u_tail_peak": 0.3728,
+    "u_thermal": 0.1513
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 26.7668,
+    "rms_nm": 6.4262,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 3.2201,
+    "u_envelope": 3.2201,
+    "u_recurring_peak": 1.5442,
+    "u_speed": 0.4428,
+    "u_tail_boundary": 0.7156,
+    "u_tail_peak": 0.7156,
+    "u_thermal": 0.3089
+   },
+   "mass_kg": 0.879,
+   "unit": "cubemars-akh70-16-v1-kv41"
+  },
+  "akh70-16|t_pk": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 2.1888,
+    "peak_p95_nm": 13.3342,
+    "rms_nm": 3.1479,
+    "speed_max_rad_s": 10.6558,
+    "u_L": 0.5592,
+    "u_envelope": 0.5592,
+    "u_recurring_peak": 0.2564,
+    "u_speed": 0.9691,
+    "u_tail_boundary": 0.3728,
+    "u_tail_peak": 0.3728,
+    "u_thermal": 0.1513
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 26.7668,
+    "rms_nm": 6.4262,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 1.0734,
+    "u_envelope": 1.0734,
+    "u_recurring_peak": 0.5147,
+    "u_speed": 0.4428,
+    "u_tail_boundary": 0.7156,
+    "u_tail_peak": 0.7156,
+    "u_thermal": 0.3089
+   },
+   "mass_kg": 0.879,
+   "unit": "cubemars-akh70-16-v1-kv41"
+  },
+  "akh70-48|t_cont": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 0.7433,
+    "peak_p95_nm": 39.2934,
+    "rms_nm": 9.2982,
+    "speed_max_rad_s": 3.6186,
+    "u_L": 1.7411,
+    "u_envelope": 1.7411,
+    "u_recurring_peak": 0.7965,
+    "u_speed": 0.9873,
+    "u_tail_boundary": 0.3869,
+    "u_tail_peak": 0.3869,
+    "u_thermal": 0.1571
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 30.5583,
+    "rms_nm": 7.8693,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 1000000.0,
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 0.6194,
+    "u_speed": 1.3283,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 0.304,
+    "u_thermal": 0.1329
+   },
+   "mass_kg": 1.396,
+   "unit": "cubemars-akh70-48-v1-kv41"
+  },
+  "akh70-48|t_pk": {
+   "cable": {
+    "binding_row": "u_envelope",
+    "n": 0.7433,
+    "peak_p95_nm": 39.2934,
+    "rms_nm": 9.2982,
+    "speed_max_rad_s": 3.6186,
+    "u_L": 0.5804,
+    "u_envelope": 0.5804,
+    "u_recurring_peak": 0.2655,
+    "u_speed": 0.9873,
+    "u_tail_boundary": 0.3869,
+    "u_tail_peak": 0.3869,
+    "u_thermal": 0.1571
+   },
+   "direct": {
+    "binding_row": "u_envelope",
+    "n": 1.0,
+    "peak_p95_nm": 30.5583,
+    "rms_nm": 7.8693,
+    "speed_max_rad_s": 4.8683,
+    "u_L": 1000000.0,
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 0.2065,
+    "u_speed": 1.3283,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 0.304,
+    "u_thermal": 0.1329
+   },
+   "mass_kg": 1.396,
+   "unit": "cubemars-akh70-48-v1-kv41"
+  }
+ },
+ "search": {
+  "maxiter": 40,
+  "popsize": 10,
+  "ratio_bounds": [
+   0.3,
+   8.0
+  ],
+  "seeds": [
+   1,
+   2
+  ]
+ },
+ "sizing_cases": [
+  "walk_1.4",
+  "walk_1.6",
+  "stand_static",
+  "rom_sweep"
+ ]
+}

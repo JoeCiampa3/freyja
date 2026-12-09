@@ -1,0 +1,144 @@
+{
+ "boundary": "two_point",
+ "joint_radius_mm": 45.0,
+ "note": "per pack: the verified row of the best of the seeded searches; fits = verified slack >= 0 (skin at 5 mm; rom_skin at its spec's requirement)",
+ "packs": {
+  "hip/ake90-8x2+ak80-64/PC/none": {
+   "evaluations": 451,
+   "fits": false,
+   "id": "hip/ake90-8x2+ak80-64/PC/none",
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 90.0,
+     "length": 0.0,
+     "name": "joint",
+     "owner": "joint"
+    },
+    {
+     "axis": [
+      -0.8203,
+      0.1502,
+      0.5518
+     ],
+     "centre": [
+      -50.5929,
+      30.6822,
+      39.8168
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "p1.ake90-8",
+     "owner": "pelvis"
+    },
+    {
+     "axis": [
+      0.2249,
+      0.4021,
+      0.8875
+     ],
+     "centre": [
+      6.3241,
+      -4.7826,
+      -91.2392
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "c2.ake90-8",
+     "owner": "carrier"
+    },
+    {
+     "axis": [
+      -0.0669,
+      0.0171,
+      0.9976
+     ],
+     "centre": [
+      11.2049,
+      -0.9532,
+      -190.6396
+     ],
+     "diameter": 98.0,
+     "length": 61.9,
+     "name": "t3.ak80-64",
+     "owner": "thigh"
+    }
+   ],
+   "search_slack_mm": 1.4143,
+   "seeds": [
+    {
+     "evaluations": 451,
+     "search_slack_mm": 1.4143,
+     "seed": "fine stage from the first stage's placement"
+    }
+   ],
+   "spec": {
+    "cans": [
+     [
+      "pelvis",
+      "ake90-8"
+     ],
+     [
+      "carrier",
+      "ake90-8"
+     ],
+     [
+      "thigh",
+      "ak80-64"
+     ]
+    ],
+    "joint_radius": 45.0,
+    "res": "none",
+    "thigh_depth": 250.0
+   },
+   "verified": {
+    "binding": "rom_skin",
+    "m_F": 8.0648,
+    "slack_mm": -0.1899,
+    "terms": {
+     "mirror": 1.422,
+     "pair": 1.3358,
+     "reserved": null,
+     "rom_pair": 5.5921,
+     "rom_skin": -0.1899,
+     "skin": 8.0648,
+     "slab": 1.4146
+    },
+    "where": {
+     "mirror": "p1.ake90-8|p1.ake90-8'",
+     "pair": "joint|p1.ake90-8",
+     "rom_pair": "c2.ake90-8|p1.ake90-8@102",
+     "rom_skin": "p1.ake90-8",
+     "skin": "p1.ake90-8",
+     "slab": "p1.ake90-8"
+    }
+   },
+   "x": [
+    -50.5929,
+    30.6822,
+    39.8168,
+    0.9862,
+    2.9605,
+    6.3241,
+    -4.7826,
+    -91.2392,
+    0.4788,
+    1.0608,
+    11.2049,
+    -0.9532,
+    -190.6396,
+    0.0691,
+    2.8908
+   ]
+  }
+ }
+}
