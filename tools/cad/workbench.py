@@ -128,6 +128,14 @@ def check(doc: dict) -> list:
         if p.get("mirror"):
             for ax in "xyz":
                 problems += _define(f"{p['name']}_l_{ax}", defined)
+    point_names, seen = {p["name"] for p in doc["points"]}, set()
+    for s in doc.get("sketches", []):
+        if s["name"] in seen:
+            problems.append(f"sketch {s['name']}: defined twice")
+        seen.add(s["name"])
+        if s.get("offset") is not None and s["offset"] not in defined:
+            problems.append(f"sketch {s['name']}: offset {s['offset']!r} is not a parameter")
+        problems += [f"sketch {s['name']}: {n!r} is not a point" for n in s["points"] if n not in point_names]
     return problems
 
 
@@ -255,8 +263,23 @@ def build(root=REPO, doc: dict | None = None) -> dict:
                 problems.append(f"{label}: {[round(v, 3) for v in got]} mm against {joint} at {[round(v, 3) for v in want]} mm ({err:.4g} mm off)")
     if problems:
         raise WorkbenchError("points disagree with the model: " + "; ".join(problems))
-    return {"schema": OUT_SCHEMA, "generated_by": GENERATED_BY, "inputs": f"sha256:{decl.hash(root)}", "document": doc["document"],
+    sketches = [_sketch(s, env, doc["point_tolerance_mm"]) for s in doc.get("sketches", [])]
+    return {"sketches": sketches, "schema": OUT_SCHEMA, "generated_by": GENERATED_BY, "inputs": f"sha256:{decl.hash(root)}", "document": doc["document"],
             "owner_tag": OWNER_TAG, "frame": FRAME, "point_tolerance_mm": tol, "point_checks": checks, "parameters": rows}
+
+
+def _sketch(s: dict, env: dict, tol: float) -> dict:
+    """One joint sketch for the add-in: a plane parallel to the sagittal XY plane at `offset` (a parameter name; None is the XY plane itself), and
+    each point's in-plane parameters with its starting position in Fusion's internal cm. WorkbenchError when a point is off the plane."""
+    z = env[s["offset"]] if s.get("offset") else 0.0
+    pts = []
+    for n in s["points"]:
+        if abs(env[f"{n}_z"] - z) > tol:
+            raise WorkbenchError(f"sketch {s['name']}: {n} is at z = {env[f'{n}_z']:.3f} mm, not on its plane at z = {z:.3f} mm")
+        pts.append({"name": n, "x": f"{n}_x", "y": f"{n}_y",
+                    "init_cm": [units.mm_to_fusion_length(env[f"{n}_{ax}"]) for ax in "xyz"],
+                    "values_mm": [round(env[f"{n}_{ax}"], 9) + 0.0 for ax in "xy"]})
+    return {"name": s["name"], "offset": s.get("offset"), "comment": s["comment"], "points": pts}
 
 
 def render_json(out: dict) -> str:
@@ -270,6 +293,10 @@ def render_table(out: dict) -> str:
              "| Name | Unit | Expression | Value | Source |", "|---|---|---|---|---|"]
     for r in out["parameters"]:
         lines.append(f"| `{r['name']}` | {r['unit'] or '-'} | `{r['expression']}` | {r['value']:.6g} | {r['source']} |")
+    if out.get("sketches"):
+        lines += ["", "## Joint sketches (Build Joint Sketches)", "", "| Sketch | Plane | Points |", "|---|---|---|"]
+        for s in out["sketches"]:
+            lines.append(f"| `fy joints {s['name']}` | {'XY offset by `' + s['offset'] + '`' if s['offset'] else 'XY'} | {', '.join(p['name'] for p in s['points'])} |")
     return "\n".join(lines) + "\n"
 
 

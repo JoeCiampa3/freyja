@@ -240,10 +240,55 @@ def test_addin_imports_only_adsk_stdlib_and_wbsync():
 def test_addin_never_assigns_value_and_never_saves():
     src = (ADDIN / "FreyjaWorkbench.py").read_text(encoding="utf-8")
     assigned = {t.attr for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Attribute)}
-    assert assigned <= {"expression", "comment"}
+    assert assigned <= {"expression", "comment", "name", "action"}       # name: the add-in's own new sketches and planes; action: its handlers
     assert ".save(" not in src and "saveAs(" not in src and "deleteMe()" not in src.split("def stop")[0]
+
+
+def test_sketch_builder_only_adds_and_names():
+    """Build Joint Sketches adds planes, sketches, points, dimensions and constraints, and never edits a sketch it did not just make."""
+    src = (ADDIN / "FreyjaWorkbench.py").read_text(encoding="utf-8")
+    body = src.split("def build_sketches")[1].split("\nclass ")[0]
+    assert "sketch_plan(" in body and "deleteMe" not in body and ".save" not in body
+    assert "itemByName" not in body                     # it looks sketches up only to skip them
 
 
 def test_manifest_parses():
     m = json.loads((ADDIN / "FreyjaWorkbench.manifest").read_text(encoding="utf-8"))
     assert m["type"] == "addin" and m["autodeskProduct"] == "Fusion360"
+
+
+# ---- joint sketches (memo 100c) ----------------------------------------------------------------------------------------------------------
+
+def test_sketches_are_generated(built):
+    sk = {s["name"]: s for s in built["sketches"]}
+    assert set(sk) == {"midline", "leg", "arm"}
+    assert sk["midline"]["offset"] is None and sk["leg"]["offset"] == "hjc_z" and sk["arm"]["offset"] == "sjc_z"
+    assert [p["name"] for p in sk["leg"]["points"]] == ["hjc", "kjc", "ajc"]
+    hjc = sk["leg"]["points"][0]
+    assert hjc["x"] == "hjc_x" and hjc["y"] == "hjc_y"
+    assert hjc["init_cm"] == pytest.approx([units.mm_to_fusion_length(v) for v in (56.9373194515, 874.173685912, 87.8)], abs=1e-9)
+
+
+def test_a_point_off_its_sketch_plane_is_refused(spec):
+    bad = copy.deepcopy(spec)
+    leg = next(s for s in bad["sketches"] if s["name"] == "leg")
+    leg["points"].append("sjc")                     # 193 mm lateral, not on the 87.8 mm plane
+    with pytest.raises(wb.WorkbenchError, match="sjc"):
+        wb.build(REPO, bad)
+
+
+def test_a_sketch_naming_an_unknown_point_is_a_problem(spec):
+    bad = copy.deepcopy(spec)
+    bad["sketches"][0]["points"].append("zzz")
+    assert any("zzz" in p for p in wb.check(bad))
+
+
+@pytest.mark.parametrize("name,value,want", [("hjc_x", 56.9, "hjc_x"), ("a_x", -3.0, "abs(a_x)"), ("ljc_x", 0.0, None), ("t", 1e-12, None)])
+def test_dimension_expression(name, value, want):
+    assert wbsync.dimension_expression(name, value) == want
+
+
+def test_sketch_plan_skips_what_exists(built):
+    plan = wbsync.sketch_plan({"fy joints leg", "my sketch"}, built["sketches"])
+    assert [(a["op"], a["name"]) for a in plan] == [("build", "midline"), ("skip", "leg"), ("build", "arm")]
+    assert plan[0]["sketch_name"] == "fy joints midline"

@@ -69,3 +69,26 @@ def summary(actions: list) -> str:
     for a in actions:
         counts[a["op"]] = counts.get(a["op"], 0) + 1
     return ", ".join(f"{k} {counts[k]}" for k in ("create", "update", "keep", "conflict", "orphan") if k in counts) or "nothing to do"
+
+
+# ---- joint sketches (memo 100c) ----------------------------------------------------------------------------------------------------------
+
+SKETCH_PREFIX = "fy joints "
+ZERO_MM = 1e-6          # a coordinate this close to 0 gets no dimension (Fusion refuses a zero-length one): the point is constrained onto the axis instead
+
+
+def dimension_expression(name: str, value_mm: float):
+    """The expression of a sketch dimension from the origin to a point along one axis, or None when the coordinate is zero. Sketch dimensions are
+    unsigned distances, so a negative coordinate is dimensioned as abs(name) with the point placed on the negative side."""
+    if abs(value_mm) < ZERO_MM:
+        return None
+    return name if value_mm > 0 else f"abs({name})"
+
+
+def sketch_plan(existing_sketch_names, sketches: list) -> list:
+    """Build each sketch whose name ('fy joints <name>') is not in the document yet; skip the rest. Never rebuilds: delete a sketch to rebuild it."""
+    out = []
+    for s in sketches:
+        full = SKETCH_PREFIX + s["name"]
+        out.append({"op": "skip" if full in existing_sketch_names else "build", "name": s["name"], "sketch_name": full})
+    return out
