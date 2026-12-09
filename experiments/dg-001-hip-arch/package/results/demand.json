@@ -1,0 +1,391 @@
+{
+ "attribution": "Data: Camargo, Ramanathan, Flanagan & Young (2021), J. Biomech. 119:110320, Mendeley Data v2 (10.17632/fcgm3chfff.2, k9kvm5tn3f.2, jj3r5f9pnf.2), CC BY 4.0. Processed here; the authors have not endorsed this work.",
+ "hinge_order": [
+  "hip_fe",
+  "hip_aa",
+  "hip_ier"
+ ],
+ "source": {
+  "dataset_manifest_sha256": "ca427c3733c86d9f301742e4dc5b3b0389dcad0d6310469ef9916a5b9ea8ea0e",
+  "git_commit": "76c9d85d57acd136e2f76c83d94fe4c9d3b2d3fc",
+  "method": "A_filtered",
+  "model_sha256": "d27c0791439b8b970c61ca4ed2f38856412cdda515f2ea5b2c556e2e03875d44",
+  "npy_sha256": "de6058753aaa6275504f4630f1781fb7465146582b18544895a237e9badd9907",
+  "snapshot_sha256": "a5b1487ee8639bec3e4e89917390647a4f9aed996bf5d1b8ea35a962330dbe3b",
+  "spec": "walk_treadmill"
+ },
+ "speeds": {
+  "0.5": {
+   "a_filtered": {
+    "aa_torque_at_fe_peak_median_nm": 43.6301,
+    "angle_range_deg": [
+     [
+      -26.0421,
+      -21.7197,
+      -31.2903
+     ],
+     [
+      47.0614,
+      10.3761,
+      16.6988
+     ]
+    ],
+    "fe_torque_at_aa_peak_median_nm": 12.2598,
+    "peak_acc_p95_rad_s2": [
+     24.6916,
+     16.1341,
+     27.2793
+    ],
+    "peak_power_pos_max_w": [
+     54.1495,
+     90.3674,
+     11.4679
+    ],
+    "peak_power_pos_p95_w": [
+     36.5229,
+     52.0741,
+     3.0425
+    ],
+    "peak_speed_max_rad_s": [
+     2.7664,
+     3.2215,
+     2.931
+    ],
+    "peak_speed_p95_rad_s": [
+     2.5291,
+     1.4681,
+     1.8756
+    ],
+    "peak_torque_max_nm": [
+     62.7037,
+     81.2414,
+     21.3962
+    ],
+    "peak_torque_p95_nm": [
+     47.1094,
+     71.3255,
+     10.7704
+    ],
+    "rms_torque_nm": [
+     12.315,
+     32.9138,
+     2.9047
+    ],
+    "sum_abs_fe_aa_peak_p95_nm": 97.2367,
+    "sum_of_separate_fe_aa_p95_nm": 118.4349,
+    "total_hip_power_pos_max_w": 94.8435,
+    "total_hip_power_pos_p95_w": 49.9413,
+    "trials": 594
+   },
+   "dataset_direct_fe": {
+    "aa_torque_at_fe_peak_median_nm": 37.3963,
+    "angle_range_deg": [
+     [
+      -26.0421,
+      -21.7197,
+      -31.2903
+     ],
+     [
+      47.0614,
+      10.3761,
+      16.6988
+     ]
+    ],
+    "fe_torque_at_aa_peak_median_nm": 10.2017,
+    "peak_acc_p95_rad_s2": [
+     24.6916,
+     16.1341,
+     27.2793
+    ],
+    "peak_power_pos_max_w": [
+     53.5118,
+     90.3674,
+     11.4679
+    ],
+    "peak_power_pos_p95_w": [
+     38.1108,
+     52.0741,
+     3.0425
+    ],
+    "peak_speed_max_rad_s": [
+     2.7664,
+     3.2215,
+     2.931
+    ],
+    "peak_speed_p95_rad_s": [
+     2.5291,
+     1.4681,
+     1.8756
+    ],
+    "peak_torque_max_nm": [
+     52.1512,
+     81.2414,
+     21.3962
+    ],
+    "peak_torque_p95_nm": [
+     45.8748,
+     71.3255,
+     10.7704
+    ],
+    "rms_torque_nm": [
+     11.7644,
+     32.9138,
+     2.9047
+    ],
+    "sum_abs_fe_aa_peak_p95_nm": 95.7774,
+    "sum_of_separate_fe_aa_p95_nm": 117.2003,
+    "total_hip_power_pos_max_w": 107.0477,
+    "total_hip_power_pos_p95_w": 46.4986,
+    "trials": 594
+   }
+  },
+  "1.4": {
+   "a_filtered": {
+    "aa_torque_at_fe_peak_median_nm": 22.9319,
+    "angle_range_deg": [
+     [
+      -32.6222,
+      -25.6781,
+      -31.6844
+     ],
+     [
+      49.7163,
+      11.2629,
+      18.4524
+     ]
+    ],
+    "fe_torque_at_aa_peak_median_nm": 18.9932,
+    "peak_acc_p95_rad_s2": [
+     49.7641,
+     38.894,
+     51.5935
+    ],
+    "peak_power_pos_max_w": [
+     413.7196,
+     146.669,
+     54.2824
+    ],
+    "peak_power_pos_p95_w": [
+     186.1248,
+     108.3409,
+     11.1276
+    ],
+    "peak_speed_max_rad_s": [
+     5.3283,
+     2.872,
+     4.2401
+    ],
+    "peak_speed_p95_rad_s": [
+     4.6019,
+     2.4816,
+     2.9123
+    ],
+    "peak_torque_max_nm": [
+     138.7336,
+     122.5501,
+     56.9517
+    ],
+    "peak_torque_p95_nm": [
+     70.6808,
+     86.9633,
+     23.5157
+    ],
+    "rms_torque_nm": [
+     21.4497,
+     34.1991,
+     5.6879
+    ],
+    "sum_abs_fe_aa_peak_p95_nm": 125.0291,
+    "sum_of_separate_fe_aa_p95_nm": 157.6442,
+    "total_hip_power_pos_max_w": 323.6871,
+    "total_hip_power_pos_p95_w": 157.7415,
+    "trials": 938
+   },
+   "dataset_direct_fe": {
+    "aa_torque_at_fe_peak_median_nm": 8.8587,
+    "angle_range_deg": [
+     [
+      -32.6222,
+      -25.6781,
+      -31.6844
+     ],
+     [
+      49.7163,
+      11.2629,
+      18.4524
+     ]
+    ],
+    "fe_torque_at_aa_peak_median_nm": 27.0884,
+    "peak_acc_p95_rad_s2": [
+     49.7641,
+     38.894,
+     51.5935
+    ],
+    "peak_power_pos_max_w": [
+     265.2277,
+     146.669,
+     54.2824
+    ],
+    "peak_power_pos_p95_w": [
+     179.2309,
+     108.3409,
+     11.1276
+    ],
+    "peak_speed_max_rad_s": [
+     5.3283,
+     2.872,
+     4.2401
+    ],
+    "peak_speed_p95_rad_s": [
+     4.6019,
+     2.4816,
+     2.9123
+    ],
+    "peak_torque_max_nm": [
+     81.9975,
+     122.5501,
+     56.9517
+    ],
+    "peak_torque_p95_nm": [
+     66.8721,
+     86.9633,
+     23.5157
+    ],
+    "rms_torque_nm": [
+     27.7528,
+     34.1991,
+     5.6879
+    ],
+    "sum_abs_fe_aa_peak_p95_nm": 128.4929,
+    "sum_of_separate_fe_aa_p95_nm": 153.8354,
+    "total_hip_power_pos_max_w": 261.3286,
+    "total_hip_power_pos_p95_w": 183.4111,
+    "trials": 938
+   }
+  },
+  "1.6": {
+   "a_filtered": {
+    "aa_torque_at_fe_peak_median_nm": 22.9136,
+    "angle_range_deg": [
+     [
+      -31.6728,
+      -25.4461,
+      -30.0547
+     ],
+     [
+      52.887,
+      12.0322,
+      17.4293
+     ]
+    ],
+    "fe_torque_at_aa_peak_median_nm": 22.6865,
+    "peak_acc_p95_rad_s2": [
+     59.7369,
+     44.6368,
+     59.112
+    ],
+    "peak_power_pos_max_w": [
+     406.5183,
+     154.4632,
+     39.1534
+    ],
+    "peak_power_pos_p95_w": [
+     220.3097,
+     111.7819,
+     15.3066
+    ],
+    "peak_speed_max_rad_s": [
+     6.1932,
+     4.5445,
+     4.8683
+    ],
+    "peak_speed_p95_rad_s": [
+     5.0984,
+     2.4828,
+     3.0047
+    ],
+    "peak_torque_max_nm": [
+     125.3503,
+     115.3258,
+     43.817
+    ],
+    "peak_torque_p95_nm": [
+     78.2724,
+     86.8607,
+     26.5964
+    ],
+    "rms_torque_nm": [
+     25.437,
+     33.7834,
+     6.443
+    ],
+    "sum_abs_fe_aa_peak_p95_nm": 131.742,
+    "sum_of_separate_fe_aa_p95_nm": 165.1331,
+    "total_hip_power_pos_max_w": 323.8006,
+    "total_hip_power_pos_p95_w": 189.309,
+    "trials": 1038
+   },
+   "dataset_direct_fe": {
+    "aa_torque_at_fe_peak_median_nm": 8.3303,
+    "angle_range_deg": [
+     [
+      -31.6728,
+      -25.4461,
+      -30.0547
+     ],
+     [
+      52.887,
+      12.0322,
+      17.4293
+     ]
+    ],
+    "fe_torque_at_aa_peak_median_nm": 29.7761,
+    "peak_acc_p95_rad_s2": [
+     59.7369,
+     44.6368,
+     59.112
+    ],
+    "peak_power_pos_max_w": [
+     379.0193,
+     154.4632,
+     39.1534
+    ],
+    "peak_power_pos_p95_w": [
+     258.6127,
+     111.7819,
+     15.3066
+    ],
+    "peak_speed_max_rad_s": [
+     6.1932,
+     4.5445,
+     4.8683
+    ],
+    "peak_speed_p95_rad_s": [
+     5.0984,
+     2.4828,
+     3.0047
+    ],
+    "peak_torque_max_nm": [
+     93.0632,
+     115.3258,
+     43.817
+    ],
+    "peak_torque_p95_nm": [
+     79.1279,
+     86.8607,
+     26.5964
+    ],
+    "rms_torque_nm": [
+     33.1703,
+     33.7834,
+     6.443
+    ],
+    "sum_abs_fe_aa_peak_p95_nm": 135.3609,
+    "sum_of_separate_fe_aa_p95_nm": 165.9886,
+    "total_hip_power_pos_max_w": 363.5236,
+    "total_hip_power_pos_p95_w": 247.3911,
+    "trials": 1038
+   }
+  }
+ }
+}

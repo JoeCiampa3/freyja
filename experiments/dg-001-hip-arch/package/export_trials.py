@@ -97,6 +97,23 @@ def _sha_file(p: Path) -> str:
     return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def whatif_model(hjc_x_mm: float, out_dir: Path) -> Path:
+    """A copy of the generated model with the hip joint centres moved to `hjc_x_mm` ahead of the pelvis origin (the thigh bodies' pos x), for a
+    sensitivity run only (record 0047 moves it from 56.94 to 43.47 mm; the sheet and the tracked model are not touched). The model has no file
+    references, so the copy can live anywhere; it is written under `out_dir` and is not an output."""
+    import re
+    import gait
+    text = Path(gait.simrun.MODEL_FILE).read_text(encoding="utf-8")
+    pat = re.compile(r'(<body name="thigh_(?:right|left)" pos=")([-0-9.eE]+)( )')
+    new, n = pat.subn(lambda m: f"{m.group(1)}{hjc_x_mm / 1000.0:.13g}{m.group(3)}", text)
+    if n != 2:
+        raise SystemExit(f"whatif_model: expected the two thigh bodies, replaced {n}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    p = out_dir / "_whatif_model.xml"
+    p.write_text(new, encoding="utf-8", newline="\n")
+    return p
+
+
 def build(spec_name: str, workers: int = 1, cap=None, processed=None, model_path=None) -> tuple:
     import gait
     import runrecord
@@ -161,9 +178,15 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "data"))
     ap.add_argument("--processed", default=None, help="the processed Camargo arrays, when they are not under this checkout (a worktree)")
     ap.add_argument("--tag", default="", help="appended to the output file names (a capped run that must not overwrite the full one)")
+    ap.add_argument("--hjc-x-mm", type=float, default=None, help="a what-if: the hip joint centre this far ahead of the pelvis origin (record 0047: 43.47)")
     ns = ap.parse_args(argv)
-    arr, arr_cr, meta = build(ns.spec, workers=ns.workers, cap=ns.cap, processed=ns.processed)
+    model_path = None
+    if ns.hjc_x_mm is not None:
+        import tempfile
+        model_path = whatif_model(ns.hjc_x_mm, Path(tempfile.mkdtemp(prefix="dg001-")))
+    arr, arr_cr, meta = build(ns.spec, workers=ns.workers, cap=ns.cap, processed=ns.processed, model_path=model_path)
     meta["tag"] = ns.tag
+    meta["whatif_hjc_x_mm"] = ns.hjc_x_mm
     paths = write(arr, arr_cr, meta, Path(ns.out))
     by = {}
     for s in meta["strides"]:
