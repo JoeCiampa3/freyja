@@ -1,0 +1,98 @@
+# The CAD workbench (cad-workbench/1, schema docs/schemas/cad-workbench-1.schema.json; CONVENTIONS section 3, CAD terms, Workbench).
+# Authored. `fy cad workbench` turns it into cad/workbench/params.json and PARAMS.md, which the Fusion add-in in cad/workbench/FreyjaWorkbench/
+# applies to the open document named below.
+#
+# Frame: the model's world frame at its zero pose (q = 0), in mm: x anterior, y left, z up, origin on the floor under the lumbosacral joint.
+# Set the Fusion document to Z up. Unsuffixed points are the right side; `mirror: true` adds `<point>_l_x/_y/_z` as expressions of the right.
+#
+# A `scalars` entry comes from an address (`address` plus `address_unit`) or is an expression of earlier names (`expr`). A `points` entry gives
+# x, y and z as expressions of earlier names and names the model joint whose world position at q = 0 it must equal (`joint`); the build checks
+# every point and its mirror against sim/models/freyja.xml and refuses on a difference over point_tolerance_mm. Expressions use names, + - * / and
+# parentheses; a number may appear only as a factor of * or /, because a bare number added to a length has no unit in Fusion.
+schema: cad-workbench/1
+document: Freyja Workbench
+# The model file prints the snapshot's values, so a correct point agrees to about 1e-9 mm; a wrong chain is off by a segment offset (tens of mm).
+# 0.001 mm sits between the two by six orders either way; it was not tuned toward a result.
+point_tolerance_mm: 0.001
+scalars:
+  # whole body
+  - {name: stature, unit: mm, address: "snapshot#/target_stature", address_unit: m, comment: "target stature"}
+  - {name: body_mass, unit: kg, address: "snapshot#/target_mass", address_unit: kg, comment: "target body mass"}
+  # the root: the lumbosacral joint centre is the pelvis body origin
+  - {name: ljc_x0, unit: mm, address: "snapshot#/pelvis_pos_x", address_unit: m, comment: "pelvis origin x (world)"}
+  - {name: ljc_y0, unit: mm, address: "snapshot#/pelvis_pos_y", address_unit: m, comment: "pelvis origin y (world)"}
+  - {name: ljc_z0, unit: mm, address: "snapshot#/pelvis_pos_z", address_unit: m, comment: "pelvis origin z (world)"}
+  # offsets of the limb roots from their parent body origins (right side)
+  - {name: hip_off_x, unit: mm, address: "snapshot#/thigh_right_pos_x", address_unit: m, comment: "HJC from the pelvis origin, x"}
+  - {name: hip_off_y, unit: mm, address: "snapshot#/thigh_right_pos_y", address_unit: m, comment: "HJC from the pelvis origin, y (negative is right)"}
+  - {name: hip_off_z, unit: mm, address: "snapshot#/thigh_right_pos_z", address_unit: m, comment: "HJC from the pelvis origin, z"}
+  - {name: sh_off_x, unit: mm, address: "snapshot#/upper_arm_right_pos_x", address_unit: m, comment: "SJC from the thorax origin (the CJC), x"}
+  - {name: sh_off_y, unit: mm, address: "snapshot#/upper_arm_right_pos_y", address_unit: m, comment: "SJC from the thorax origin (the CJC), y"}
+  - {name: sh_off_z, unit: mm, address: "snapshot#/upper_arm_right_pos_z", address_unit: m, comment: "SJC from the thorax origin (the CJC), z"}
+  # segment lengths (joint to joint)
+  - {name: pelvis_len, unit: mm, address: "snapshot#/pelvis_length", address_unit: m, comment: "pelvis length"}
+  - {name: abdomen_len, unit: mm, address: "snapshot#/abdomen_length", address_unit: m, comment: "LJC to TJC"}
+  - {name: thorax_len, unit: mm, address: "snapshot#/thorax_length", address_unit: m, comment: "TJC to CJC"}
+  - {name: head_neck_len, unit: mm, address: "snapshot#/head_neck_length", address_unit: m, comment: "CJC to vertex"}
+  - {name: thigh_len, unit: mm, address: "snapshot#/thigh_right_length", address_unit: m, comment: "HJC to KJC"}
+  - {name: shank_len, unit: mm, address: "snapshot#/shank_right_length", address_unit: m, comment: "KJC to AJC"}
+  - {name: foot_len, unit: mm, address: "snapshot#/foot_right_length", address_unit: m, comment: "foot length"}
+  - {name: upper_arm_len, unit: mm, address: "snapshot#/upper_arm_right_length", address_unit: m, comment: "SJC to EJC"}
+  - {name: forearm_len, unit: mm, address: "snapshot#/forearm_right_length", address_unit: m, comment: "EJC to WJC"}
+  - {name: hand_len, unit: mm, address: "snapshot#/hand_right_length", address_unit: m, comment: "hand length"}
+  # segment masses (one side)
+  - {name: pelvis_mass, unit: kg, address: "snapshot#/pelvis_mass", address_unit: kg, comment: "pelvis mass"}
+  - {name: abdomen_mass, unit: kg, address: "snapshot#/abdomen_mass", address_unit: kg, comment: "abdomen mass"}
+  - {name: thorax_mass, unit: kg, address: "snapshot#/thorax_mass", address_unit: kg, comment: "thorax mass"}
+  - {name: head_neck_mass, unit: kg, address: "snapshot#/head_neck_mass", address_unit: kg, comment: "head and neck mass"}
+  - {name: thigh_mass, unit: kg, address: "snapshot#/thigh_right_mass", address_unit: kg, comment: "thigh mass"}
+  - {name: shank_mass, unit: kg, address: "snapshot#/shank_right_mass", address_unit: kg, comment: "shank mass"}
+  - {name: foot_mass, unit: kg, address: "snapshot#/foot_right_mass", address_unit: kg, comment: "foot mass"}
+  - {name: upper_arm_mass, unit: kg, address: "snapshot#/upper_arm_right_mass", address_unit: kg, comment: "upper arm mass"}
+  - {name: forearm_mass, unit: kg, address: "snapshot#/forearm_right_mass", address_unit: kg, comment: "forearm mass"}
+  - {name: hand_mass, unit: kg, address: "snapshot#/hand_right_mass", address_unit: kg, comment: "hand mass"}
+  # standing posture (the sheet's design inputs; the points below stay at the zero pose)
+  - {name: stand_pelvis_tilt, unit: deg, address: "snapshot#/stand_pelvis_tilt_deg", address_unit: deg, comment: "standing pelvic tilt"}
+  - {name: stand_abdomen_tilt, unit: deg, address: "snapshot#/stand_abdomen_tilt_deg", address_unit: deg, comment: "standing abdomen tilt"}
+  - {name: stand_thorax_tilt, unit: deg, address: "snapshot#/stand_thorax_tilt_deg", address_unit: deg, comment: "standing thorax tilt"}
+  - {name: stand_head_neck_tilt, unit: deg, address: "snapshot#/stand_head_neck_tilt_deg", address_unit: deg, comment: "standing head and neck tilt"}
+  # range of motion
+  - {name: rom_ls_flex, unit: deg, address: "snapshot#/lumbosacral_flexion", address_unit: deg, comment: "lumbosacral flexion"}
+  - {name: rom_ls_ext, unit: deg, address: "snapshot#/lumbosacral_extension", address_unit: deg, comment: "lumbosacral extension"}
+  - {name: rom_ls_lat, unit: deg, address: "snapshot#/lumbosacral_lateral_bending", address_unit: deg, comment: "lumbosacral lateral bending, each side"}
+  - {name: rom_ls_ax, unit: deg, address: "snapshot#/lumbosacral_axial_rotation", address_unit: deg, comment: "lumbosacral axial rotation, each side"}
+  - {name: rom_hip_flex, unit: deg, address: "snapshot#/hip_flexion", address_unit: deg, comment: "hip flexion"}
+  - {name: rom_hip_ext, unit: deg, address: "snapshot#/hip_extension", address_unit: deg, comment: "hip extension"}
+  - {name: rom_hip_abd, unit: deg, address: "snapshot#/hip_abduction", address_unit: deg, comment: "hip abduction"}
+  - {name: rom_hip_add, unit: deg, address: "snapshot#/hip_adduction", address_unit: deg, comment: "hip adduction"}
+  - {name: rom_hip_ir, unit: deg, address: "snapshot#/hip_internal_rotation", address_unit: deg, comment: "hip internal rotation"}
+  - {name: rom_hip_er, unit: deg, address: "snapshot#/hip_external_rotation", address_unit: deg, comment: "hip external rotation"}
+  - {name: rom_knee_flex, unit: deg, address: "snapshot#/knee_flexion", address_unit: deg, comment: "knee flexion"}
+  - {name: rom_knee_ext, unit: deg, address: "snapshot#/knee_extension", address_unit: deg, comment: "knee extension"}
+  - {name: rom_ankle_df, unit: deg, address: "snapshot#/ankle_dorsiflexion", address_unit: deg, comment: "ankle dorsiflexion"}
+  - {name: rom_ankle_pf, unit: deg, address: "snapshot#/ankle_plantarflexion", address_unit: deg, comment: "ankle plantarflexion"}
+  - {name: rom_ankle_inv, unit: deg, address: "snapshot#/ankle_inversion", address_unit: deg, comment: "ankle inversion"}
+  - {name: rom_ankle_ev, unit: deg, address: "snapshot#/ankle_eversion", address_unit: deg, comment: "ankle eversion"}
+  - {name: rom_sh_flex, unit: deg, address: "snapshot#/shoulder_flexion", address_unit: deg, comment: "shoulder flexion"}
+  - {name: rom_sh_ext, unit: deg, address: "snapshot#/shoulder_extension", address_unit: deg, comment: "shoulder extension"}
+  - {name: rom_sh_abd, unit: deg, address: "snapshot#/shoulder_abduction", address_unit: deg, comment: "shoulder abduction"}
+  - {name: rom_sh_add, unit: deg, address: "snapshot#/shoulder_adduction", address_unit: deg, comment: "shoulder adduction"}
+  - {name: rom_sh_ir, unit: deg, address: "snapshot#/shoulder_internal_rotation", address_unit: deg, comment: "shoulder internal rotation"}
+  - {name: rom_sh_er, unit: deg, address: "snapshot#/shoulder_external_rotation", address_unit: deg, comment: "shoulder external rotation"}
+  - {name: rom_elbow_flex, unit: deg, address: "snapshot#/elbow_flexion", address_unit: deg, comment: "elbow flexion"}
+  - {name: rom_elbow_ext, unit: deg, address: "snapshot#/elbow_extension", address_unit: deg, comment: "elbow extension"}
+  - {name: rom_wrist_flex, unit: deg, address: "snapshot#/wrist_flexion", address_unit: deg, comment: "wrist flexion"}
+  - {name: rom_wrist_ext, unit: deg, address: "snapshot#/wrist_extension", address_unit: deg, comment: "wrist extension"}
+points:
+  # spine stack: the model's LJC, TJC and CJC at the zero pose lie on one vertical line
+  - {name: ljc, joint: lsj_fe, x: ljc_x0, y: ljc_y0, z: ljc_z0, comment: "lumbosacral joint centre"}
+  - {name: tjc, joint: tj_fe, x: ljc_x, y: ljc_y, z: ljc_z + abdomen_len, comment: "thoracic joint centre"}
+  - {name: cjc, joint: cj_fe, x: tjc_x, y: tjc_y, z: tjc_z + thorax_len, comment: "cervical joint centre"}
+  # leg
+  - {name: hjc, joint: hip_fe_right, mirror: true, x: ljc_x + hip_off_x, y: ljc_y + hip_off_y, z: ljc_z + hip_off_z, comment: "hip joint centre"}
+  - {name: kjc, joint: knee_right, mirror: true, x: hjc_x, y: hjc_y, z: hjc_z - thigh_len, comment: "knee joint centre"}
+  - {name: ajc, joint: ankle_pdflex_right, mirror: true, x: kjc_x, y: kjc_y, z: kjc_z - shank_len, comment: "ankle joint centre"}
+  # arm
+  - {name: sjc, joint: shoulder_fe_right, mirror: true, x: cjc_x + sh_off_x, y: cjc_y + sh_off_y, z: cjc_z + sh_off_z, comment: "shoulder joint centre"}
+  - {name: ejc, joint: elbow_right, mirror: true, x: sjc_x, y: sjc_y, z: sjc_z - upper_arm_len, comment: "elbow joint centre"}
+  - {name: wjc, joint: wrist_right, mirror: true, x: ejc_x, y: ejc_y, z: ejc_z - forearm_len, comment: "wrist joint centre"}

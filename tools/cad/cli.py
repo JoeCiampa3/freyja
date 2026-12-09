@@ -7,17 +7,21 @@
     drift <part id>                        inherited values in Fusion against the current addresses; exit 1 on drift. Reads only
     stamp <part id> [--note TEXT] [--by NAME]   stamp the part's work item for the addresses it consumed; refuses on drift, an unhealthy timeline, stale hashes or active work on an unsourced load case
     status                                 one line per binding: revision, document version, drift, timeline, work status (from the sidecar and thread/graph.json)
+    workbench [--check]                    regenerate cad/workbench/params.json and PARAMS.md from workbench.yaml (every point checked against the model);
+                                           --check writes nothing and exits 1 when they are stale. Needs no Fusion: the Freyja Workbench add-in applies the file
 
 Fusion must be running with its MCP server (port FUSION_MCP_PORT, default 27182) and the bound document active. Nothing here saves a document.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from . import binding as cb
 from . import ops, transport
+from . import workbench as wb
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -38,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--note", default="")
     sp.add_argument("--by", default=None)
     sub.add_parser("status", parents=[common])
+    sub.add_parser("workbench", parents=[common]).add_argument("--check", action="store_true", help="write nothing; exit 1 when the generated files are stale")
     return p
 
 
@@ -69,7 +74,7 @@ def main(argv=None, default_root=None, say=print, context=None) -> int:
     ctx = context or make_context(root, say)
     try:
         return COMMANDS[args.command](args, ctx, say)
-    except (ops.Refused, cb.BindingError, transport.FusionError) as e:
+    except (ops.Refused, cb.BindingError, transport.FusionError, wb.WorkbenchError) as e:
         say(f"fy cad {args.command}: refused: {e}")
         return 1
 
@@ -130,7 +135,21 @@ def cmd_status(args, ctx, say) -> int:
     return 0
 
 
-COMMANDS = {"validate": cmd_validate, "push": cmd_push, "pull": cmd_pull, "drift": cmd_drift, "stamp": cmd_stamp, "status": cmd_status}
+def cmd_workbench(args, ctx, say) -> int:
+    if args.check:
+        bad = wb.stale(ctx.root)
+        say("workbench: " + ("fresh" if not bad else "STALE: " + ", ".join(bad) + "; run `fy cad workbench`"))
+        return 1 if bad else 0
+    changed = wb.write(ctx.root)
+    out = json.loads((ctx.root / wb.PARAMS).read_text(encoding="utf-8"))
+    worst = max((c["max_abs_error_mm"] for c in out["point_checks"]), default=0.0)
+    say(f"workbench: {len(out['parameters'])} parameters for {out['document']!r}, {len(out['point_checks'])} points within {worst:.3g} mm of the model; "
+        + ", ".join(f"{k} {'written' if v else 'unchanged'}" for k, v in changed.items()))
+    return 0
+
+
+COMMANDS = {"validate": cmd_validate, "push": cmd_push, "pull": cmd_pull, "drift": cmd_drift, "stamp": cmd_stamp, "status": cmd_status,
+            "workbench": cmd_workbench}
 
 if __name__ == "__main__":
     sys.exit(main())

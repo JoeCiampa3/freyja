@@ -17,7 +17,7 @@ KG_M3_PER_KG_CM3 = 1.0e6        # (100 cm / m)^3: Fusion density (kg/cm^3) to kg
 DEG_PER_RAD = 180.0 / math.pi
 RAD_PER_DEG = math.pi / 180.0
 
-UNITS = ("mm", "deg", "unitless")
+UNITS = ("mm", "deg", "kg", "unitless")   # kg: the workbench's masses; Fusion holds mass in kg, so it needs no factor
 _TO_MM = {"m": 1000.0, "mm": 1.0}
 _TO_DEG = {"rad": DEG_PER_RAD, "deg": 1.0}
 SIG_DIGITS = 12                 # expression digits: a relative error of 5e-13, inside the 1e-9 gate of the round trip
@@ -57,7 +57,7 @@ def fusion_value_to_unit(value: float, unit: str) -> float:
         return fusion_length_to_mm(value)
     if unit == "deg":
         return fusion_angle_to_deg(value)
-    if unit == "unitless":
+    if unit in ("unitless", "kg"):
         return float(value)
     raise ValueError(f"unknown unit {unit!r} (expected one of {UNITS})")
 
@@ -68,7 +68,7 @@ def unit_to_fusion_value(value: float, unit: str) -> float:
         return mm_to_fusion_length(value)
     if unit == "deg":
         return deg_to_fusion_angle(value)
-    if unit == "unitless":
+    if unit in ("unitless", "kg"):
         return float(value)
     raise ValueError(f"unknown unit {unit!r} (expected one of {UNITS})")
 
@@ -79,7 +79,7 @@ def convert(value: float, from_unit: str, to_unit: str) -> float:
         return value * _TO_MM[from_unit]
     if to_unit == "deg" and from_unit in _TO_DEG:
         return value * _TO_DEG[from_unit]
-    if to_unit == "unitless" and from_unit == "unitless":
+    if to_unit == from_unit and to_unit in ("unitless", "kg"):
         return float(value)
     raise ValueError(f"cannot convert {from_unit!r} to {to_unit!r}")
 
