@@ -37,3 +37,12 @@ Daedalus's attempt log. Athena never reads it.
 - a4_lever rerun 7 min 27 s (896 geometries, sag rows for the admissible ones); a4_thigh_fit 3 min. The cloud environment restarted once
   mid-run; nothing was lost but the background run, which was repeated in the foreground.
 - New evidence for the basis: Lerner et al. 2013, D at 1.02 times the literature mean, A at 1.47 times.
+
+## P3 round 2 (Athena on Sonnet, 9 min, 129k tokens)
+
+- 12 upheld, 6 weakened, 0 refuted. C5, C7, C12 recovered. Accepted the rest (responses/response-2.md).
+- My mistake in round 2's C8: I argued A3's disproof through fit plus a reducer width I had no source for. The ticket's second condition
+  (every candidate that fits at 5 mm fails the rows on both bases) is the one that holds; C8 now rests on it.
+- a4_holdout: 1 min 8 s. The split shows the speed margin is set by the fastest subjects; picked on the slower group it fails at the sag on
+  the other. Not a refutation of C10 (the full-set geometry passes everywhere) but a real limit, now C20.
+- The 20 kN cap is not shown; the record will enter 40 kN and name 20 kN as a target.
