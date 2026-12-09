@@ -1,0 +1,144 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-004-ankle",
+  "title": "Ankle actuation concept (actuated DOF, mechanism, placement, governing load case)",
+  "phase": "p2-execute",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Governing load case",
+      "idea": "Which walking series and statistic size plantarflexion, what inversion demand a concept must carry, standing and stairs.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Integrated geared modules",
+      "idea": "AKH70, AKE and AK units on the axis or through cranks and rods, alone or as a pair, any ratio.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "One calf screw drive, inversion not driven",
+      "idea": "Frameless motor in line with a ball screw in the calf, a rod to a heel lever; inversion sprung or locked.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Two equal calf screw drives, two rods",
+      "idea": "Both hinges driven in parallel through two rods to the heel.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Unequal pair",
+      "idea": "A large drive for plantarflexion and a small one mostly for inversion.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Parallel spring",
+      "idea": "A one-way Achilles spring on A3 to A5, scored from the trials.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Remote drive across the knee",
+      "idea": "Rod or cable from the thigh or pelvis.",
+      "state": "pruned",
+      "why": "Crosses a knee that flexes 78 degrees in walking, 5.9 kN in the run, and the thigh is taken by the hip and knee drives.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Actuator in the foot",
+      "idea": "Motor and stage inside the foot.",
+      "state": "pruned",
+      "why": "The foot's inner volume is 0.37 l against 0.36 l for one housed motor; 2.8 times the swing inertia of a calf placement; takes every heel strike.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Cable instead of a rod",
+      "idea": "An Achilles tendon pulled by the screw.",
+      "state": "pruned",
+      "why": "Pulls only; needs a second cable or spring and a preload on a screw force already twice the knee's.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Hydraulic or pneumatic",
+      "idea": "Fluid drive.",
+      "state": "pruned",
+      "why": "No catalog entry and no rating method in the repo.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Series spring",
+      "idea": "A spring between drive and foot.",
+      "state": "pruned",
+      "why": "Changes the controller's problem, not the placement; moved to ideas.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "rounds": 0,
+  "clock": {
+    "p1-explore": {
+      "minutes": 50,
+      "turns": 30
+    }
+  },
+  "updated_commit": "ef3058678e26"
+}
