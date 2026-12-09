@@ -194,7 +194,12 @@ def cmd_reserve(args, root):
         seg = field.Segment.load(fn)
         off = frames.segment_offset_mm(b, seg.meta)
         r = reserve.search(seg, mod, cl, (off[0], 0.0))
-        entry = {"search": r, "frame_offset_mm": list(off)}
+        pins = (doc["spine_v2"].get("pinned_centres_mm") or {}).get(b)
+        search_best = None
+        if pins:                   # memo 106: a pinned layout is checked, not searched; the search's best is reported beside it
+            search_best = {k: r.get(k) for k in ("none", "max_skin_margin_mm", "centres_mm", "centroid_offset_from_trunk_axis_mm", "station_of_centre_mm")}
+            r = reserve.pinned(seg, mod, cl, pins, (off[0], 0.0))
+        entry = {"search": r, "frame_offset_mm": list(off), **({"search_best": search_best} if search_best is not None else {})}
         rdoc = reserve.registry_doc(b, r, mod, cl, off)
         base = reserve.free_numbers(seg, [], args.required, sheet_mass[b], 0.0)
         entry["without_modules"] = base

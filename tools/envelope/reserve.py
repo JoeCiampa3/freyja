@@ -151,6 +151,44 @@ def search(seg: field.Segment, module: dict, clearance_mm: float, axis_xy, margi
             "station_of_centre_mm": float(seg.z_top - zc), "heights_tried": len(best), "margin_step_mm": MARGIN_STEP_MM}
 
 
+def pinned(seg: field.Segment, module: dict, clearance_mm: float, centres_mm, axis_xy) -> dict:
+    """A pinned layout (the reservation file's `pinned_centres_mm`, segment frame): the largest skin margin on the search's 0.5 mm grid at which every module's disc fits at every layer of
+    its length, in the same result shape as `search`. The centres are kept as given. Stops if two modules are closer than D + clearance, or the layout does not fit even at the skin.
+    Memo 106: the search's best flips between near-mirror layouts on sub-percent geometry changes (memo 96 finding 1, memo 104b finding 3)."""
+    R, L, h = module["diameter_mm"] / 2.0, module["length_mm"], seg.h
+    C = np.asarray(centres_mm, float)
+    if C.shape != (module["count"], 3):
+        raise StopAndAsk(f"a pinned layout needs {module['count']} centres (x, y, z)")
+    d = [float(np.linalg.norm(C[i, :2] - C[j, :2])) for i in range(len(C)) for j in range(i + 1, len(C))]
+    if min(d) < module["diameter_mm"] + clearance_mm - 1e-9:
+        raise StopAndAsk(f"the pinned modules are {min(d):.2f} mm apart, less than D + clearance ({module['diameter_mm'] + clearance_mm:g} mm)")
+    if np.ptp(C[:, 2]) > 1e-9:
+        raise StopAndAsk("the pinned modules are not at one height")
+    nz = int(math.ceil(L / h))
+    ix = np.rint((C[:, 0] - seg.o[0]) / h - 0.5).astype(int)
+    iy = np.rint((C[:, 1] - seg.o[1]) / h - 0.5).astype(int)
+
+    def fits(margin):
+        D, zs = _layers(seg, margin)
+        if nz > len(zs):
+            return False
+        k0 = int(np.argmin(np.abs(zs[nz // 2: len(zs) - nz + 1 + nz // 2] - C[0, 2])))
+        if abs(zs[k0 + nz // 2] - C[0, 2]) > h:
+            return False
+        ok = (ix >= 0) & (ix < D.shape[0]) & (iy >= 0) & (iy < D.shape[1])
+        return bool(ok.all() and (D[ix, iy, k0:k0 + nz].min(axis=1) >= R).all())
+
+    best, m = None, 0.0
+    while m <= MAX_MARGIN_MM + 1e-9 and fits(m):
+        best, m = m, m + MARGIN_STEP_MM
+    if best is None:
+        raise StopAndAsk("the pinned layout does not fit in the body even at the skin")
+    zc = float(C[0, 2])
+    return {"none": False, "pinned": True, "max_skin_margin_mm": best, "centres_mm": [list(map(float, c)) for c in centres_mm],
+            "centroid_offset_from_trunk_axis_mm": float(np.linalg.norm(C[:, :2].mean(axis=0) - np.asarray(axis_xy, float))), "module_centre_height_mm": zc,
+            "station_of_centre_mm": float(seg.z_top - zc), "margin_step_mm": MARGIN_STEP_MM}
+
+
 def registry_doc(body: str, search_result: dict, module: dict, clearance_mm: float, offset_mm, src="reservations.yaml spine_v2") -> dict | None:
     """The components/1 document of the three reserved modules in the model body frame of `body`: the segment-frame centres less the model-to-segment offset."""
     if search_result.get("none"):
