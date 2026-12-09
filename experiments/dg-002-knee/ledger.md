@@ -46,3 +46,10 @@ Daedalus's attempt log. Athena never reads it.
 - a4_holdout: 1 min 8 s. The split shows the speed margin is set by the fastest subjects; picked on the slower group it fails at the sag on
   the other. Not a refutation of C10 (the full-set geometry passes everywhere) but a real limit, now C20.
 - The 20 kN cap is not shown; the record will enter 40 kN and name 20 kN as a target.
+
+## P3 round 3 (Athena on Sonnet, 9 min, 115k tokens)
+
+- 16 upheld, 4 weakened, 0 refuted. Accepted all four (responses/response-3.md).
+- My mistakes: (1) C18 quoted DIGEST's hold_pose knee row (1.49) as stand_static (0.78 / 0.79); (2) C8 called A3 disproven on a reading of
+  "fitting" that the ticket does not state. A3 is abandoned, not disproven. (3) C19 said "shows" where the truth is "names, conditional".
+- Round 4 is the cap; the loop stops after it whatever the verdicts.

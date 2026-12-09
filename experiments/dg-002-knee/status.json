@@ -35,8 +35,8 @@
       "id": "A3",
       "title": "Coaxial at the knee",
       "idea": "Frameless motor and compact reducer, or an integrated module, on the knee axis.",
-      "state": "disproven",
-      "why": "Nothing that passes the walking rows fits on the knee axis with 5 mm, and a coaxial body leaves no linear fall stroke at any cap.",
+      "state": "abandoned",
+      "why": "Not promising: nothing that passes the walking rows keeps 5 mm on the knee axis even bare, and it needs a coaxial reducer the catalog does not hold. Not disproven by the ticket's letter (the bare RI85-PH keeps 4.14 mm and passes basis D).",
       "athena": null,
       "links": [
         "experiments/dg-002-knee/package/claims.md"
@@ -114,7 +114,7 @@
   ],
   "findings": [],
   "questions": [],
-  "rounds": 2,
+  "rounds": 3,
   "clock": {
     "p1-explore": {
       "minutes": 45,
@@ -125,8 +125,8 @@
       "turns": 70
     },
     "p3-review": {
-      "minutes": 60,
-      "turns": 60
+      "minutes": 80,
+      "turns": 80
     }
   },
   "updated_commit": "dd2b1cdd42a0"
