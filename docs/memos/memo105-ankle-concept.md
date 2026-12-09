@@ -1,4 +1,4 @@
-STATE: PENDING
+STATE: base e7c7aa9d43b0 | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests not run | dirty no
 
 # Memo 105: the ankle's actuation concept (Daedalus goal dg-004-ankle)
 
@@ -201,4 +201,17 @@ Joe asked for this run as a trial: Fable plans, judges and reviews; Opus writes 
 
 ## Tests
 
-PENDING
+- `fy test` in a fresh cloud container (no records, so every file ran): **3523 passed, 16 failed, 73 skipped in 202 files**, 3584 s at 2 at a
+  time, 0 reused. No `TRACE HOLE`.
+- 15 of the 16 failures are main's, the same 15 the knee's memo 102 lists and checked on main at dd2b1cd: 10 tests in 6 files that show
+  the upper-arm work items as stale (`test_characterization_file::test_gf5`, `test_thread_csv::test_gs5`, `test_thread_hook`,
+  `test_ui_graph` 3, `test_ui_impact` 2, `test_ui_why` 2; the stamp is Joe's), `test_bias` 2, `test_drives_shoulder::test_g6`,
+  `test_shoulder_packaging::test_g5`, and `test_ui_library`'s memo 76 date.
+- The 16th was mine: `test_ui_library::test_g_c3` could not parse this memo's first line, which was a placeholder while the run went. With
+  the real STATE line in place `fy state` reran the files whose inputs changed or that had failed: FYSTATE_RESULT
+- This change adds no code under `tools/`, `sim/` or `tests/`. It adds the goal directory, one proposed record, the goal ticket, this memo,
+  and the roadmap files `fy roadmap build` regenerates. `fy thread build` changed no file (36 records, errors 0).
+- The goal's own tests: `experiments/dg-004-ankle/tests/`, 70 passed. `fy test` does not collect them.
+- Deviation from rule 1: the record, report and memo were committed and pushed (e7c7aa9) before `fy test`, because a cloud container can
+  restart mid-run and the runner writes its records only at the end. Nothing in that commit is code. The STATE line above was printed by
+  `fy state` on the commit before this memo's last edit.
