@@ -10,6 +10,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
@@ -72,10 +73,9 @@ def test_forward_reference_and_duplicate_are_problems(spec):
 
 def test_mirror_name_clash_is_a_problem(spec):
     bad = copy.deepcopy(spec)
-    bad["scalars"].append({"name": "hjc_l_x", "unit": "mm", "expr": "stature * 0", "comment": "clashes with the mirror"})
-    bad["scalars"] = bad["scalars"]
+    bad["scalars"].append({"name": "zp_hjc_l_x", "unit": "mm", "expr": "stature * 0", "comment": "clashes with the mirror"})
     # the clash is found when the mirrored point is defined after the scalar
-    assert any("hjc_l_x" in p and "defined twice" in p for p in wb.check(bad))
+    assert any("zp_hjc_l_x" in p and "defined twice" in p for p in wb.check(bad))
 
 
 def test_schema_rejects_address_without_unit(spec):
@@ -116,16 +116,16 @@ def test_model_joints_refuse_a_rotated_body(tmp_path):
 
 def test_every_point_matches_its_joint(spec, built):
     checks = {c["point"]: c for c in built["point_checks"]}
-    assert set(checks) == {"ljc", "tjc", "cjc", "hjc", "hjc_l", "kjc", "kjc_l", "ajc", "ajc_l", "sjc", "sjc_l", "ejc", "ejc_l", "wjc", "wjc_l"}
+    assert set(checks) == {"zp_" + n for n in ("ljc", "tjc", "cjc", "hjc", "hjc_l", "kjc", "kjc_l", "ajc", "ajc_l", "sjc", "sjc_l", "ejc", "ejc_l", "wjc", "wjc_l")}
     assert max(c["max_abs_error_mm"] for c in checks.values()) <= spec["point_tolerance_mm"] == 0.001
 
 
 def test_wrong_chain_is_refused(spec):
     """Mutation: the knee one shank length below the hip (instead of one thigh length) must fail the model check."""
     bad = copy.deepcopy(spec)
-    knee = next(p for p in bad["points"] if p["name"] == "kjc")
-    knee["z"] = "hjc_z - shank_len"
-    with pytest.raises(wb.WorkbenchError, match="kjc"):
+    knee = next(p for p in bad["points"] if p["name"] == "zp_kjc")
+    knee["y"] = "zp_hjc_y - shank_len"
+    with pytest.raises(wb.WorkbenchError, match="zp_kjc"):
         wb.build(REPO, bad)
 
 
@@ -135,22 +135,28 @@ def test_parameter_names_and_tags(built):
     assert len(names) == len(set(names))
     assert all(r["comment"].startswith(wb.OWNER_TAG) for r in rows)
     assert all(r["unit"] in ("mm", "deg", "kg", "") for r in rows)
-    assert {"hjc_x", "hjc_y", "hjc_z", "tjc_y", "hjc_l_z"} <= set(names)
+    assert {"hjc_x", "hjc_y", "hjc_z", "tjc_y", "zp_hjc_l_z", "mesh_ref_y"} <= set(names)
 
 
 def test_known_values(built):
     by = {r["name"]: r for r in built["parameters"]}
     # ISB axes (memo 100b): x anterior, y up, z right
-    assert by["ljc_y"]["value"] == pytest.approx(972.232402745)
-    assert by["hjc_z"]["value"] == pytest.approx(87.8)           # right side: z is right, so positive
-    assert by["hjc_y"]["value"] == pytest.approx(972.232402745 - 98.0587168331)
-    assert by["hjc_x"]["value"] == pytest.approx(56.9373194515)
-    assert by["hjc_l_z"]["value"] == pytest.approx(-87.8)
-    assert by["hjc_l_z"]["expression"] == "-hjc_z"
-    assert by["hjc_l_y"]["expression"] == "hjc_y"
-    assert by["kjc_y"]["expression"] == "hjc_y - thigh_len"
+    # the zero pose, prefixed zp_ since memo 100d
+    assert by["zp_ljc_y"]["value"] == pytest.approx(972.232402745)
+    assert by["zp_hjc_z"]["value"] == pytest.approx(87.8)           # right side: z is right, so positive
+    assert by["zp_hjc_y"]["value"] == pytest.approx(972.232402745 - 98.0587168331)
+    assert by["zp_hjc_x"]["value"] == pytest.approx(56.9373194515)
+    assert by["zp_hjc_l_z"]["value"] == pytest.approx(-87.8)
+    assert by["zp_hjc_l_z"]["expression"] == "-zp_hjc_z"
+    assert by["zp_hjc_l_y"]["expression"] == "zp_hjc_y"
+    assert by["zp_kjc_y"]["expression"] == "zp_hjc_y - thigh_len"
     assert by["hip_off_z"]["value"] == pytest.approx(87.8) and by["hip_off_z"]["source"] == "-snapshot#/thigh_right_pos_y"
-    assert by["sjc_z"]["value"] == pytest.approx(193.069765699)
+    assert by["zp_sjc_z"]["value"] == pytest.approx(193.069765699)
+    # the mesh's posture (memo 100d)
+    assert by["ljc_z"]["expression"] == "0 mm" and by["mesh_ref_x"]["expression"] == "0 mm"
+    assert by["mesh_ref_y"]["value"] == pytest.approx(9.96)       # the original OBJ's sole is 9.96 mm below its origin
+    assert by["hjc_z"]["value"] == pytest.approx(87.8) and by["hjc_x"]["value"] == pytest.approx(20.631303893389074)
+    assert by["kjc_z"]["value"] == pytest.approx(138.30905511811022)
     assert by["thigh_len"]["expression"] == "399.615630965 mm"
     assert by["thigh_mass"]["expression"] == "9.49 kg"
 
@@ -261,18 +267,18 @@ def test_manifest_parses():
 
 def test_sketches_are_generated(built):
     sk = {s["name"]: s for s in built["sketches"]}
-    assert set(sk) == {"midline", "leg", "arm"}
-    assert sk["midline"]["offset"] is None and sk["leg"]["offset"] == "hjc_z" and sk["arm"]["offset"] == "sjc_z"
-    assert [p["name"] for p in sk["leg"]["points"]] == ["hjc", "kjc", "ajc"]
-    hjc = sk["leg"]["points"][0]
+    assert set(sk) == {"midline", "hjc", "kjc", "ajc", "sjc", "ejc", "wjc"}
+    assert sk["midline"]["offset"] is None and sk["hjc"]["offset"] == "hjc_z" and sk["wjc"]["offset"] == "wjc_z"
+    assert [p["name"] for p in sk["midline"]["points"]] == ["ljc", "tjc", "cjc"]
+    hjc = sk["hjc"]["points"][0]
     assert hjc["x"] == "hjc_x" and hjc["y"] == "hjc_y"
-    assert hjc["init_cm"] == pytest.approx([units.mm_to_fusion_length(v) for v in (56.9373194515, 874.173685912, 87.8)], abs=1e-9)
+    assert hjc["init_cm"] == pytest.approx([units.mm_to_fusion_length(v) for v in (20.631303893389074, 874.2289379187658, 87.8)], abs=1e-9)
 
 
 def test_a_point_off_its_sketch_plane_is_refused(spec):
     bad = copy.deepcopy(spec)
-    leg = next(s for s in bad["sketches"] if s["name"] == "leg")
-    leg["points"].append("sjc")                     # 193 mm lateral, not on the 87.8 mm plane
+    leg = next(s for s in bad["sketches"] if s["name"] == "hjc")
+    leg["points"].append("sjc")                     # 193 mm lateral, not on the hip's 87.8 mm plane
     with pytest.raises(wb.WorkbenchError, match="sjc"):
         wb.build(REPO, bad)
 
@@ -289,6 +295,67 @@ def test_dimension_expression(name, value, want):
 
 
 def test_sketch_plan_skips_what_exists(built):
-    plan = wbsync.sketch_plan({"fy joints leg", "my sketch"}, built["sketches"])
-    assert [(a["op"], a["name"]) for a in plan] == [("build", "midline"), ("skip", "leg"), ("build", "arm")]
+    plan = wbsync.sketch_plan({"fy joints kjc", "my sketch"}, built["sketches"])
+    assert [(a["op"], a["name"]) for a in plan] == [("build", "midline"), ("build", "hjc"), ("skip", "kjc"), ("build", "ajc"), ("build", "sjc"),
+                                                    ("build", "ejc"), ("build", "wjc")]
     assert plan[0]["sketch_name"] == "fy joints midline"
+
+
+# ---- the mesh's posture (memo 100d): each point against the registration it comes from ------------------------------------------------------
+
+def _mesh_frame(by, n):
+    """A workbench point back in the envelope's mesh frame (x anterior, y left, z up)."""
+    return np.array([by[f"{n}_x"]["value"], -by[f"{n}_z"]["value"], by[f"{n}_y"]["value"]])
+
+
+@pytest.fixture(scope="module")
+def registration():
+    from envelope import trial
+    inp = trial.load_inputs(REPO, REPO / wb.MESH_SRC)
+    return inp, trial.make_registration(inp, trial.find_features(inp), "chords")
+
+
+def test_mesh_leg_joints_conform_onto_the_model_leg(built, registration):
+    """The leg registration maps each mesh-posture leg joint onto one vertical line at the model's lateral, at the model's joint heights."""
+    _, reg = registration
+    by = {r["name"]: r for r in built["parameters"]}
+    P = np.array([_mesh_frame(by, n) for n in ("hjc", "kjc", "ajc")])
+    C = reg.apply(P)
+    assert np.ptp(C[:, 0]) < 1e-6                                       # one vertical line in x
+    assert C[:, 1] == pytest.approx([-87.8] * 3, abs=1e-6)               # the model's right lateral (y left)
+    assert C[:, 2] == pytest.approx([by[f"zp_{n}_y"]["value"] for n in ("hjc", "kjc", "ajc")], abs=1e-6)
+
+
+def test_mesh_trunk_joints_are_the_model_in_the_sculpt_stance():
+    """Forward kinematics of the model in trunk_joints.json's sculpt-stance pose, moved by its frame constants, gives the mesh-posture LJC, TJC, CJC."""
+    import mujoco
+    from envelope import offsets, trunk_joints as tj
+    d = json.loads((REPO / "data/envelope/trunk_joints.json").read_text(encoding="utf-8"))
+    built = wb.build(REPO)
+    by = {r["name"]: r for r in built["parameters"]}
+    model = offsets.load_model(None)
+    data = mujoco.MjData(model)
+    data.qpos[:] = tj.stance_qpos(model, d["sculpt_stance"]["pose"])
+    mujoco.mj_forward(model, data)
+    fr = d["inputs_used"]["frame_constants_mm"]
+    hjc = data.xpos[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "thigh_right")] * 1000
+    for n, j in (("ljc", "lsj_fe"), ("tjc", "tj_fe"), ("cjc", "cj_fe")):
+        p = data.xanchor[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, j)] * 1000 - hjc
+        assert [by[f"{n}_x"]["value"], by[f"{n}_y"]["value"]] == pytest.approx([p[0] - fr["dx"], p[2] - fr["dz"]], abs=0.01)   # json keeps 3 decimals
+        assert by[f"{n}_z"]["value"] == 0.0
+
+
+def test_mesh_arm_joints_are_the_arm_registration_nodes(built):
+    d = json.loads((REPO / "data/envelope/arm_bodies.json").read_text(encoding="utf-8"))["registration"]["nodes_mesh_mm"]
+    by = {r["name"]: r for r in built["parameters"]}
+    for n, node in (("sjc", "sjc"), ("ejc", "elbow"), ("wjc", "wrist")):
+        assert _mesh_frame(by, n) == pytest.approx(d[node], abs=1e-6)
+
+
+def test_converted_mesh_is_the_envelope_mesh_frame(built, registration):
+    """The converted OBJ is the envelope's mesh (sole at 0, midline at 0) in workbench axes, vertex for vertex."""
+    inp, _ = registration
+    V = np.array([[float(v) for v in line.split()[1:]] for line in (REPO / wb.MESH_OUT).read_text(encoding="utf-8").splitlines() if line.startswith("v ")])
+    assert V.shape == inp.V.shape == (13380, 3)
+    assert V == pytest.approx(np.column_stack([inp.V[:, 0], inp.V[:, 2], -inp.V[:, 1]]), abs=1e-3)
+    assert V[:, 1].min() == pytest.approx(0.0, abs=1e-3)

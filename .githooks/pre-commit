@@ -26,5 +26,5 @@ fi
 # The CAD workbench's parameter file follows the snapshot and the model; the Fusion add-in applies it after a pull.
 if [ -f cad/workbench/workbench.yaml ]; then
     "$PY" tools/fy cad workbench
-    git add -- cad/workbench/params.json cad/workbench/PARAMS.md
+    git add -- cad/workbench/params.json cad/workbench/PARAMS.md cad/workbench/mesh
 fi
