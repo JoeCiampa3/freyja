@@ -45,11 +45,11 @@ def test_design_stance_is_the_pelvis_rotated_about_the_hip_and_the_trunk_plumb()
     x = -HJC_X * np.cos(th) + HJC_Z * np.sin(th)                             # the zero-pose LSJ (-56.7, 97.7) rotated forward by the tilt about the hip
     z = HJC_X * np.sin(th) + HJC_Z * np.cos(th)
     assert s["ljc"]["x"] == pytest.approx(x, abs=0.01) and s["ljc"]["z"] == pytest.approx(z, abs=0.01)
-    assert z - HJC_Z == pytest.approx(9.70, abs=0.02)                         # memo 34's 9.66 mm at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6)
+    assert z - HJC_Z == pytest.approx(6.90, abs=0.02)                         # 6.896 since adr-0047 D1 (HJC x 56.937 -> 43.472: -13.465 sin 12 = -2.800); memo 34's 9.66 mm at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6)
     for k in ("tjc", "cjc"):
         assert s[k]["x"] == pytest.approx(s["ljc"]["x"], abs=1e-6)            # the trunk stack is vertical
     assert s["tjc"]["z"] - s["ljc"]["z"] == pytest.approx(MM("abdomen_length"), abs=1e-6)
-    assert -35.5 < s["ljc"]["x"] < -34.5 and 107.0 < s["ljc"]["z"] < 108.0     # ADR 0004: about 34 forward and 107.5 below at 12.43 degrees
+    assert -22.33 < s["ljc"]["x"] < -21.33 and 104.20 < s["ljc"]["z"] < 105.20  # (-22.134, 104.954) since adr-0047 D1: ADR 0004's band (-35.5..-34.5, 107.0..108.0; "about 34 forward and 107.5 below at 12.43 degrees") shifted by the hip move, +13.465 cos 12 = +13.171 in x, -13.465 sin 12 = -2.800 in z
 
 
 def test_the_centroid_of_a_section_is_the_centre_of_an_offset_cylinder():

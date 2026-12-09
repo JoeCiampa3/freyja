@@ -254,7 +254,7 @@ def test_hip_midpoint_of_the_model_follows_the_dataset_hip_midpoint_scaled(model
     got = retarget.model_hip_mid(model, q)
     assert got[:2] == pytest.approx(expected[:2], abs=1e-9)
     # an offset between the two origins really exists: 74 mm and 69 mm in the dataset, 57 mm and 98 mm in Freyja
-    assert retarget.model_hip_offset(model) == pytest.approx([0.0569, 0.0, -0.0981], abs=2e-4)   # [0.0566, 0, -0.0975] before the adr-0040 D6 k re-closure (memo 96)
+    assert retarget.model_hip_offset(model) == pytest.approx([0.0435, 0.0, -0.0981], abs=2e-4)   # adr-0047 D1: x 0.0569 -> 0.0435 (87 k - 48.26 mm, -13.465 mm); [0.0566, 0, -0.0975] before the adr-0040 D6 k re-closure (memo 96)
 
 
 @data_needed
@@ -391,7 +391,9 @@ def test_rigid_trunk_output_is_unchanged_from_before_the_trunk_modes(model, stan
     # re-recorded for the adr-0039 HJC lateral (92.43 -> 87.8 mm): the root height moves +0.0277 mm, constant, and nothing else (was 0a97e13ba9070cf1 on the
     # Stage 2g model, 0414050b96c62295 on the Stage 2 model): the root height and the hip positions follow the model's geometry
     # re-recorded for adr-0040 D4/D6 (the sculpt stance and k 1.054395; was 1d8bdf9e30782a49), from Joe's PC run with the Camargo data (memo 96c)
-    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "9576b383433ba79f"
+    # re-recorded for adr-0047 D1 (the HJC 13.465 mm back in the pelvis; was 9576b383433ba79f), memo 104: only the root translation moves, by
+    # R(pelvis) (13.465, 0, 0) mm to 1.1e-16 m (x +13.41 to +13.46 mm, z +0.07 to +0.59 mm), with its rates; joint angles and root orientation are unchanged
+    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "8934a28d30325a8a"
     # Stage 2g: the model has two more hinges (the toes, held at zero here), so the joint columns are hashed without them and the hash is the one recorded before
     toe_q = [int(model.jnt_qposadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
     toe_v = [int(model.jnt_dofadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]

@@ -2,7 +2,7 @@
  "document": "Freyja Workbench",
  "frame": "the model's world frame at its zero pose (q = 0), mm: x anterior, y left, z up, origin on the floor under the lumbosacral joint; set the Fusion document to Z up. Unsuffixed points are the right side, <point>_l_* the left",
  "generated_by": "tools/cad (fy cad workbench)",
- "inputs": "sha256:d53ded049d02",
+ "inputs": "sha256:c36ac85c3e2a",
  "owner_tag": "fy:",
  "parameters": [
   {
@@ -47,11 +47,11 @@
   },
   {
    "comment": "fy: HJC from the pelvis origin, x [snapshot#/thigh_right_pos_x]",
-   "expression": "56.9373194515 mm",
+   "expression": "43.4723480051 mm",
    "name": "hip_off_x",
    "source": "snapshot#/thigh_right_pos_x",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: HJC from the pelvis origin, y (negative is right) [snapshot#/thigh_right_pos_y]",
@@ -571,7 +571,7 @@
    "name": "hjc_x",
    "source": "joint hip_fe_right",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: hip joint centre, y [joint hip_fe_right]",
@@ -595,7 +595,7 @@
    "name": "hjc_l_x",
    "source": "joint hip_fe_left",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: hip joint centre (left), y [joint hip_fe_left]",
@@ -619,7 +619,7 @@
    "name": "kjc_x",
    "source": "joint knee_right",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: knee joint centre, y [joint knee_right]",
@@ -643,7 +643,7 @@
    "name": "kjc_l_x",
    "source": "joint knee_left",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: knee joint centre (left), y [joint knee_left]",
@@ -667,7 +667,7 @@
    "name": "ajc_x",
    "source": "joint ankle_pdflex_right",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: ankle joint centre, y [joint ankle_pdflex_right]",
@@ -691,7 +691,7 @@
    "name": "ajc_l_x",
    "source": "joint ankle_pdflex_left",
    "unit": "mm",
-   "value": 56.937319451
+   "value": 43.472348005
   },
   {
    "comment": "fy: ankle joint centre (left), y [joint ankle_pdflex_left]",

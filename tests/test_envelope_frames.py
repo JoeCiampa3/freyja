@@ -36,7 +36,7 @@ def test_the_hip_x_is_the_models_and_is_read_from_the_snapshot():
     mujoco.mj_forward(m, d)
     pel, thigh = (d.xpos[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, n)] for n in ("pelvis", "thigh_right"))
     assert frames.hjc_x_in_pelvis_mm(SNAPSHOT) == pytest.approx((thigh[0] - pel[0]) * 1000.0, abs=1e-6)
-    assert 56.0 < HJC_X < 57.5                                                 # 56.7 mm: ADR 0004's "56.6 now"
+    assert 42.5 < HJC_X < 44.0                                                 # 43.47 mm: adr-0047 D1, 87 k - 48.26 (was 56.0 < x < 57.5 on 56.94 = 54 k, ADR 0004's "56.6 now"; shifted -13.465)
 
 
 def test_the_trunk_bodies_shift_by_the_hip_x_and_the_legs_do_not_move():
