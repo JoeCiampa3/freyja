@@ -12,12 +12,12 @@ Freyja's numbers as Fusion user parameters with short names, kept in step with t
 ## Set up once (Joe's PC)
 
 1. In Fusion: Utilities > Add-Ins > Scripts and Add-Ins > Add-Ins tab > the green **+** > pick `cad\workbench\FreyjaWorkbench` in the clone (`C:\Users\joejj\Documents\code\freyja`). Select it, **Run**, and tick **Run on Startup**.
-2. Preferences > General > Design: set the default modelling orientation to **Z up** before you create the document (the workbench frame is x forward, y left, z up, mm, origin on the floor under the lumbosacral joint).
+2. Keep Fusion's default **Y up** (Preferences > General > Design, default modelling orientation). The workbench uses ISB axes, the same axes as every part's CAD frame: x forward, y up, z to Freyja's right, mm, origin on the floor under the lumbosacral joint. Right-side points have z positive; the left side's `_l_` points are the mirror (`hjc_l_z = -hjc_z`).
 3. File > New Design, then save it once as **Freyja Workbench** (any project folder). Within about 2 s every parameter appears under Modify > Change Parameters. The Text Commands palette (File > View > Show Text Commands) shows a line like `Freyja Workbench: create 106`.
 
 ## Daily use
 
-- Place geometry on the names: a sketch point at (`hjc_x`, `hjc_y`, `hjc_z`), a construction plane offset `tjc_z`, a length `thigh_len`. Your own parameters can have any name; the add-in only touches parameters whose comment starts with `fy:`.
+- Place geometry on the names: a sketch point at (`hjc_x`, `hjc_y`, `hjc_z`), a construction plane offset `tjc_y` from the floor, a length `thigh_len`. Your own parameters can have any name; the add-in only touches parameters whose comment starts with `fy:`.
 - Do not edit an `fy:` parameter in Fusion: the next sync sets it back. Make your own parameter from it instead (`my_offset = tjc_z + 20 mm`).
 - When the repo changes (`git pull`, or `fy build` after a sheet edit, which regenerates `params.json`), the add-in applies it within about 2 s if the workbench document is open, or when you next switch to it. **Sync Workbench** under Utilities > Add-Ins forces it now.
 - The add-in never saves. Save the document yourself when you like the result.

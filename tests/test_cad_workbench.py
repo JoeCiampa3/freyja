@@ -101,6 +101,10 @@ def test_model_joints_known_answer(tmp_path):
     assert j["jc"] == pytest.approx([100.0, -200.0, 300.0])
 
 
+def test_model_to_isb_axes():
+    assert wb.to_isb([1.0, 2.0, 3.0]) == [1.0, 3.0, -2.0]      # x anterior stays, y up is the model's z, z right is minus the model's y
+
+
 def test_model_joints_refuse_a_rotated_body(tmp_path):
     p = tmp_path / "m.xml"
     p.write_text(FIXTURE.replace('name="c" pos', 'name="c" euler="0 0 90" pos'), encoding="utf-8")
@@ -131,23 +135,29 @@ def test_parameter_names_and_tags(built):
     assert len(names) == len(set(names))
     assert all(r["comment"].startswith(wb.OWNER_TAG) for r in rows)
     assert all(r["unit"] in ("mm", "deg", "kg", "") for r in rows)
-    assert {"hjc_x", "hjc_y", "hjc_z", "tjc_z", "hjc_l_y"} <= set(names)
+    assert {"hjc_x", "hjc_y", "hjc_z", "tjc_y", "hjc_l_z"} <= set(names)
 
 
 def test_known_values(built):
     by = {r["name"]: r for r in built["parameters"]}
-    assert by["ljc_z"]["value"] == pytest.approx(972.232402745)
-    assert by["hjc_y"]["value"] == pytest.approx(-87.8)          # right side: y is left, so negative
-    assert by["hjc_l_y"]["value"] == pytest.approx(87.8)
-    assert by["hjc_l_y"]["expression"] == "-hjc_y"
-    assert by["kjc_z"]["expression"] == "hjc_z - thigh_len"
+    # ISB axes (memo 100b): x anterior, y up, z right
+    assert by["ljc_y"]["value"] == pytest.approx(972.232402745)
+    assert by["hjc_z"]["value"] == pytest.approx(87.8)           # right side: z is right, so positive
+    assert by["hjc_y"]["value"] == pytest.approx(972.232402745 - 98.0587168331)
+    assert by["hjc_x"]["value"] == pytest.approx(56.9373194515)
+    assert by["hjc_l_z"]["value"] == pytest.approx(-87.8)
+    assert by["hjc_l_z"]["expression"] == "-hjc_z"
+    assert by["hjc_l_y"]["expression"] == "hjc_y"
+    assert by["kjc_y"]["expression"] == "hjc_y - thigh_len"
+    assert by["hip_off_z"]["value"] == pytest.approx(87.8) and by["hip_off_z"]["source"] == "-snapshot#/thigh_right_pos_y"
+    assert by["sjc_z"]["value"] == pytest.approx(193.069765699)
     assert by["thigh_len"]["expression"] == "399.615630965 mm"
     assert by["thigh_mass"]["expression"] == "9.49 kg"
 
 
 def test_address_rows_are_plain_numbers_with_units(built):
     for r in built["parameters"]:
-        if r["source"].startswith("snapshot#/"):
+        if r["source"].lstrip("-").startswith("snapshot#/"):
             num, _, unit = r["expression"].partition(" ")
             float(num)
             assert "e" not in num.lower() and unit == r["unit"]
