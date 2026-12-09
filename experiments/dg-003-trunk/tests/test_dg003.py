@@ -203,6 +203,11 @@ def test_modes_file_matches_the_committed_extract_and_orders_the_tracking_gains(
             row = [d["modes"][m][sp][h]["peak_p95_nm"] for m in ("level", "level_g80", "level_g50", "rigid")]
             assert row == sorted(row), (sp, h, row)
     assert d["hjc_x_shift"]["largest_p95_change_nm"] < 2.0
+    # the pipeline's human-like reference, rebuilt with the pipeline's own functions, against the extract's lumbosacral rows
+    assert len(d["checks"]["extract"]["first_harmonic_rows"]) == 6
+    assert d["checks"]["extract"]["first_harmonic_largest_abs_difference_nm"] < 0.01
+    for sp in ("1.4", "1.6"):
+        assert d["modes"]["fh_level"][sp]["lsj_fe"]["peak_p95_nm"] < 0.6 * d["modes"]["first_harmonic"][sp]["lsj_fe"]["peak_p95_nm"]
 
 
 def test_fine_channel_gap_agrees_with_the_sampled_one():

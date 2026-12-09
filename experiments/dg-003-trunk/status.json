@@ -15,7 +15,7 @@
       "idea": "The lumbosacral rows of the tracked gait extract and the static rows, per hinge and mode, against the reference module's ratings with adr-0009's balance factor.",
       "state": "promising",
       "why": "Reproduced exactly from the stride export; every row is in package/data/modes.json.",
-      "athena": "weakened",
+      "athena": "upheld",
       "links": [
         "experiments/dg-003-trunk/proposal.md"
       ]
@@ -45,8 +45,8 @@
       "title": "Recompute the strides with a sagittal mode and RMS",
       "idea": "Rerun the gait strides on Joe's PC with an upright-trunk sagittal mode and a time-weighted RMS.",
       "state": "promising",
-      "why": "Revived in P2 (ledger): the hip goal exported strides on the PC, so the pelvis motion was exported the same way and the modes recomputed in the cloud. Level trunk: lsj_fe p95 55.5 N m at 1.6 m/s against 119.4 rigid.",
-      "athena": "upheld",
+      "why": "The pelvis motion was exported on the PC and the modes recomputed in the cloud. Holding the trunk's pitch takes lsj_fe p95 from 119.4 to 55.5 N m at 1.6 m/s; the sizing answer built on it was weakened in round 2 and raised to cover the pipeline's human-like reference (62.9 / 38.6 / 5.9 N m).",
+      "athena": "weakened",
       "links": []
     },
     {
@@ -54,7 +54,7 @@
       "title": "Literature placement of the modes",
       "idea": "Published lumbosacral net moments in walking, scaled to 65 kg, beside the three modes.",
       "state": "promising",
-      "why": "One source with numbers (Sibson 2024, RMS moments): the level mode lateral RMS 7.7 N m sits inside the human 7.6 to 9.7 N m; rigid is 4 to 5 times it.",
+      "why": "One source with numbers (Sibson 2024, RMS moments). Same statistic computed here: human lateral 7.6-9.7 N m lies between the level mode (6.8) and the human-like reference (11.2-13.4); rigid is four times it. Flexion is 1.7-1.9 times human in the level mode. The referee could not reach the source.",
       "athena": "untested",
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -77,7 +77,7 @@
       "idea": "Three modules in one body with 13 axis directions and free heights.",
       "state": "promising",
       "why": "Free axes: three modules in the thorax at 48.0 mm of skin margin (committed 14.2), lateral axes.",
-      "athena": "weakened",
+      "athena": "upheld",
       "links": [
         "experiments/dg-003-trunk/proposal.md"
       ]
@@ -88,7 +88,7 @@
       "idea": "Modules in different bodies, including the midline column.",
       "state": "promising",
       "why": "Splits and midline stacks scored; pelvis midline plus thorax pair reaches 50.8 mm.",
-      "athena": "weakened",
+      "athena": "upheld",
       "links": [
         "experiments/dg-003-trunk/proposal.md"
       ]
@@ -99,7 +99,7 @@
       "idea": "Shoulder channel, breast cap and spine tube on; non-dominated candidates as Fusion parameter rows.",
       "state": "promising",
       "why": "Five arrangements shortlisted and handed over as Fusion parameters; a 28 mm tube through the thorax costs the all-thorax reservation everything, a 12 mm one leaves 13.7 mm.",
-      "athena": "weakened",
+      "athena": "upheld",
       "links": [
         "experiments/dg-003-trunk/proposal.md"
       ]
@@ -115,20 +115,27 @@
     },
     {
       "text": "With lateral axes three modules fit in the thorax with 48 mm of skin margin, against 14 mm today; they leave no straight vertical column to the neck. (C3)",
-      "verdict": "weakened",
-      "links": [
-        "experiments/dg-003-trunk/package/claims.md"
-      ]
-    },
-    {
-      "text": "A level trunk (three hinges hold the trunk still) halves the sagittal lumbosacral peak: 55 N m against 119 N m rigid at 1.6 m/s. (C13)",
       "verdict": "upheld",
       "links": [
         "experiments/dg-003-trunk/package/claims.md"
       ]
     },
     {
-      "text": "By adr-0009's default rule no mode fits one AKH70-48 on the flexion hinge (by the ticket's looser rule all do); a two-actuator differential in the level mode sits at 0.68. (C15, C17)",
+      "text": "Holding the trunk's pitch with the flexion hinge halves its peak torque: 55 N m against 119 N m rigid or counter-rotating at 1.6 m/s. (C13, C24)",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md"
+      ]
+    },
+    {
+      "text": "By adr-0009's default rule no mode fits one AKH70-48 on the flexion hinge (by the ticket's looser rule all do); a two-actuator differential sits at 0.7 to 0.8. (C15, C17, C23)",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-003-trunk/package/claims.md"
+      ]
+    },
+    {
+      "text": "Walk in counter_rotate; size the hardware on the pitch-holding rows, 62.9 / 38.6 / 5.9 N m (flexion / lateral / axial). Both are judgements; the flexion row has no independent check. (C25, C26)",
       "verdict": "weakened",
       "links": [
         "experiments/dg-003-trunk/package/claims.md"
@@ -136,7 +143,7 @@
     }
   ],
   "questions": [],
-  "rounds": 1,
+  "rounds": 2,
   "clock": {
     "p1-explore": {
       "minutes": 12,
@@ -147,9 +154,9 @@
       "turns": 95
     },
     "p3-review": {
-      "minutes": 32,
-      "turns": 40
+      "minutes": 72,
+      "turns": 75
     }
   },
-  "updated_commit": "2736c433f103"
+  "updated_commit": "1b2360f547d2"
 }

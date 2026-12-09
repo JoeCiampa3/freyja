@@ -61,3 +61,17 @@ Daedalus's attempt log. Athena never reads it.
   (16.53 instead of the stand_static 16.15), fixed before any commit; tracking-fraction modes `level_g80` / `level_g50`; pelvis-origin shift for
   adr-0047 (largest p95 change 1.15 N m); `check_fine.py` (channel gap without the 1 mm sampling, 0.008 mm at most); Sibson Table 4 re-read from the
   table page with SDs. Claims C3, C5, C6, C7, C11, C12, C14, C15, C19, C20 reworded, C21 to C26 new. 17 tests pass.
+- Round 2 packaged at 55e2c94 (same includes, `.venv` linked into the scratch copy again). Review 2: 23 upheld, 2 weakened (C25, C26), 1 untested
+  (C19, the publisher refused her proxy). Her reruns were byte-identical except `modes.json` at 1e-6 N m.
+- Her finding that mattered: the repo's own human-like trunk reference (`first_harmonic`) puts the lateral hinge at 38.0 N m p95, above my level row
+  and my 80 % margin. I had not looked at it. Rebuilt it in `modes.py` with the pipeline's functions (matches the extract to 0.0004 N m), added
+  `fh_level`, raised the sizing answer to 62.9 / 38.6 / 5.9 N m and the fallback to 120.8 / 38.0 / 5.4.
+- C19 recomputed with the table's own statistic (per-subject RMS of the mean curve): the human lateral value lies between level and the human-like
+  reference; the axial row (omitted before) is far below human because the model has no arm swing.
+- New claims C27 (s5) and C28 (hand-over and its limits). `responses/response-2.md`.
+- 03:54 UTC: the baseline `fy test` finished: 3524 passed, 15 failed, 73 skipped in 202 files, 3759 s on 2 workers. The 15 are in 10 files, none
+  under `experiments/`: test_bias (2), test_characterization_file, test_drives_shoulder (g6), test_shoulder_packaging (g5), test_thread_csv,
+  test_thread_hook, test_ui_graph (3), test_ui_impact (2), test_ui_library, test_ui_why (2). The branch differed from main only under `experiments/`
+  and the ticket when it ran.
+- 03:5x UTC: the container restarted again; the scratch fields under the temp directory are gone (rebuildable in 6 minutes, not needed again).
+

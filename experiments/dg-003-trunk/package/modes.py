@@ -42,7 +42,7 @@ import mujoco  # noqa: E402
 
 HINGES = ("lsj_fe", "lsj_lat", "lsj_ax")
 LOCKED = ("tj_fe", "cj_fe")
-MODES = ("rigid", "hip_cr", "counter_rotate", "sagittal", "level", "level_g80", "level_g50")
+MODES = ("rigid", "hip_cr", "counter_rotate", "sagittal", "level", "level_g80", "level_g50", "first_harmonic", "fh_level")
 HJC_SHIFT_M = 0.05694 - 0.04347      # adr-0047 D1: thigh_right_pos_x 56.94 -> 43.47 mm
 HIP_REF = "origin/exp/daedalus-dg-001-hip-arch:experiments/dg-001-hip-arch/package/data/trials_walk_treadmill_cr.npy"
 # the reference module (catalog/actuators/cubemars-akh70-48-v1-kv41.md) and adr-0009 D4's factors
@@ -124,6 +124,18 @@ def hinge_angles(root_quat_wxyz, q_stand_hinges):
     return ang
 
 
+def first_harmonic_angles(lat_cr, ax_cr, speed):
+    """(N, 2) lateral and axial hinge angles of the pipeline's `first_harmonic` trunk reference at its median gain and lag for the speed, by the pipeline's
+    own functions (`sim/scripts/retarget.py`: `trunk_joint_angles`, `FIRST_HARMONIC_DEFAULTS`). The pipeline's counter_rotate angles are exactly minus the
+    pelvis's roll and yaw (`trunk_joint_angles` with zero gains), so the pelvis's roll and yaw are read from the hip goal's exported counter_rotate
+    angles; the pelvis's pitch cancels in the formula and is set to zero."""
+    sys.path.insert(0, str(REPO / "sim" / "scripts"))
+    import retarget
+    d = retarget.FIRST_HARMONIC_DEFAULTS[speed]
+    gains, lags = (d["roll"]["median"][0], d["yaw"]["median"][0]), (d["roll"]["median"][1], d["yaw"]["median"][1])
+    return retarget.trunk_joint_angles(np.zeros(len(lat_cr)), -np.asarray(ax_cr), -np.asarray(lat_cr), gains, lags)
+
+
 def stride_series(M: Model, root, q0, T, hinge_q):
     """Inverse dynamics of one stride. root (N, 24); hinge_q (N, 3) or None for rigid. Returns tau (N, 5) for HINGES + LOCKED, q (N, 3), qd (N, 3)."""
     n = len(root)
@@ -203,6 +215,23 @@ def static_rows(M: Model, meta) -> dict:
     return out
 
 
+def ensemble_rms(tau, speeds, subjects) -> dict:
+    """The statistic of Sibson et al. 2024, Table 4: per subject the RMS over the cycle of the subject's ensemble-averaged torque curve, then the mean
+    and SD over subjects. (The pooled `rms_nm` of `stats` also holds the stride-to-stride variance.)"""
+    out = {}
+    speeds, subjects = np.asarray(speeds), np.asarray(subjects)
+    for sp in sorted(set(speeds)):
+        row = {}
+        for i, h in enumerate(HINGES + LOCKED):
+            v = []
+            for sub in sorted(set(subjects[speeds == sp])):
+                s = np.flatnonzero((speeds == sp) & (subjects == sub))
+                v.append(float(np.sqrt((tau[s, :, i].mean(axis=0) ** 2).mean())))
+            row[h] = {"mean_nm": float(np.mean(v)), "sd_nm": float(np.std(v, ddof=1)) if len(v) > 1 else 0.0, "subjects": len(v)}
+        out[sp] = row
+    return out
+
+
 def extract_check(doc) -> dict:
     """This package's rigid and hip_cr stride-peak statistics beside the committed extract's (sim/benchmarks/gait_extract.json)."""
     ex = json.loads((REPO / "sim" / "benchmarks" / "gait_extract.json").read_text(encoding="utf-8"))["results"]
@@ -217,7 +246,16 @@ def extract_check(doc) -> dict:
                 d = max(abs(e["p95"] - o["peak_p95_nm"]), abs(e["max"] - o["peak_max_nm"]))
                 rows[f"{sp}/{mode_ex}/{h}"] = {"extract_p95": e["p95"], "own_p95": o["peak_p95_nm"], "extract_max": e["max"], "own_max": o["peak_max_nm"]}
                 worst = max(worst, d)
-    return {"largest_abs_difference_nm": worst, "rows": rows}
+    fh, worst_fh = {}, 0.0
+    lumb = json.loads((REPO / "sim" / "benchmarks" / "gait_extract.json").read_text(encoding="utf-8")).get("lumbosacral", {})
+    if "first_harmonic" in doc["modes"]:
+        for sp, r in lumb.items():
+            for h in ("lsj_lat", "lsj_ax"):
+                e = r[h]["first_harmonic median"]["peak_torque_nm"]
+                o = doc["modes"]["first_harmonic"][sp][h]
+                fh[f"{sp}/{h}"] = {"extract_p95": e["p95"], "own_p95": o["peak_p95_nm"], "extract_max": e["max"], "own_max": o["peak_max_nm"]}
+                worst_fh = max(worst_fh, abs(e["p95"] - o["peak_p95_nm"]), abs(e["max"] - o["peak_max_nm"]))
+    return {"largest_abs_difference_nm": worst, "rows": rows, "first_harmonic_largest_abs_difference_nm": worst_fh, "first_harmonic_rows": fh}
 
 
 def stats(tau, qd, q, speeds, limits_deg):
@@ -240,7 +278,7 @@ def stats(tau, qd, q, speeds, limits_deg):
                           "power_peak_p95_w": float(np.percentile(np.abs(p).max(axis=1), 95)), "power_positive_mean_w": float(np.clip(p, 0, None).mean()),
                           "angle_min_deg": float(np.degrees(q[s, :, i].min())), "angle_max_deg": float(np.degrees(q[s, :, i].max())),
                           "angle_p2_5_deg": float(np.degrees(np.percentile(q[s, :, i], 2.5))), "angle_p97_5_deg": float(np.degrees(np.percentile(q[s, :, i], 97.5))),
-                          "range_deg": limits_deg[h],
+                          "angle_swing_p95_deg": float(np.degrees(np.percentile(np.ptp(q[s, :, i], axis=1), 95))), "range_deg": limits_deg[h],
                           "util_peak": float(F_PEAK * r["peak_p95_nm"] / AKH70_48["peak_nm"]), "util_rms": float(F_RMS * r["rms_nm"] / AKH70_48["rated_nm"]),
                           "util_speed": float(np.percentile(wk, 95) / AKH70_48["rated_rad_s"]),
                           "unfactored_p95_over_peak": float(r["peak_p95_nm"] / AKH70_48["peak_nm"])})
@@ -269,7 +307,8 @@ def main(argv=None) -> int:
     stand = np.array([meta["stand_qpos"][M.qadr[h]] for h in HINGES])
     hip = None if a.no_hip else load_hip_cr(a.cr)
 
-    res = {m: {"tau": np.zeros((ns, nf, 5)), "q": np.zeros((ns, nf, 3)), "qd": np.zeros((ns, nf, 3))} for m in MODES if not (m == "hip_cr" and hip is None)}
+    res = {m: {"tau": np.zeros((ns, nf, 5)), "q": np.zeros((ns, nf, 3)), "qd": np.zeros((ns, nf, 3))} for m in MODES
+           if not (m in ("hip_cr", "first_harmonic", "fh_level") and hip is None)}
     terms = np.zeros((ns, 3, nf, 3))
     shifted = {m: {"tau": np.zeros((ns, nf, 5)), "q": np.zeros((ns, nf, 3)), "qd": np.zeros((ns, nf, 3))} for m in ("rigid", "level")}
     for s in range(ns):
@@ -283,6 +322,11 @@ def main(argv=None) -> int:
                  "level_g80": rigid_q + 0.8 * (ang - rigid_q), "level_g50": rigid_q + 0.5 * (ang - rigid_q)}
         if hip is not None:
             plans["hip_cr"] = np.column_stack([rigid_q[:, 0], hip[s, :, 3], hip[s, :, 6]])
+            # the pipeline's human-like reference (trunk IMU first harmonic, median gain and lag), flexion rigid as the pipeline has it, and the same
+            # with the flexion hinge holding the trunk's pitch as in the level mode
+            fh = first_harmonic_angles(hip[s, :, 3], hip[s, :, 6], speeds[s])
+            plans["first_harmonic"] = np.column_stack([rigid_q[:, 0], fh[:, 0], fh[:, 1]])
+            plans["fh_level"] = np.column_stack([ang[:, 0], fh[:, 0], fh[:, 1]])
         for m, hq in plans.items():
             tau, q, qd = stride_series(M, root[s], q0[s], T[s], hq)
             res[m]["tau"][s], res[m]["q"][s], res[m]["qd"][s] = tau, q, qd
@@ -316,6 +360,7 @@ def main(argv=None) -> int:
         doc["modes"][m] = stats(res[m]["tau"], res[m]["qd"], res[m]["q"], speeds, limits)
     doc["static"] = static_rows(M, meta)
     doc["checks"]["extract"] = extract_check(doc)
+    doc["ensemble_rms"] = {m: ensemble_rms(res[m]["tau"], speeds, [x["subject"] for x in meta["strides"]]) for m in res}
     # adr-0047 sensitivity: the pelvis origin 13.47 mm forward of where the retarget put it (see shift_root)
     doc["hjc_x_shift"] = {"shift_m": HJC_SHIFT_M, "modes": {m: stats(shifted[m]["tau"], shifted[m]["qd"], shifted[m]["q"], speeds, limits) for m in shifted}}
     doc["hjc_x_shift"]["largest_p95_change_nm"] = max(abs(doc["hjc_x_shift"]["modes"][m][sp][h]["peak_p95_nm"] - doc["modes"][m][sp][h]["peak_p95_nm"])
@@ -337,7 +382,8 @@ def main(argv=None) -> int:
     np.savez_compressed(Path(tempfile.gettempdir()) / "dg-003-modes-series.npz", **{f"{m}_{k}": v.astype(np.float32) for m, r in res.items() for k, v in r.items()})
 
     print(json.dumps({k: v for k, v in doc["checks"].items() if k != "extract"}, indent=1))
-    print("extract: largest |difference| of p95 or max", doc["checks"]["extract"]["largest_abs_difference_nm"])
+    print("extract: largest |difference| of p95 or max", doc["checks"]["extract"]["largest_abs_difference_nm"],
+          "; first_harmonic rows", doc["checks"]["extract"]["first_harmonic_largest_abs_difference_nm"])
     print("static", json.dumps({k: v for k, v in doc["static"].items()}, indent=None)[:900])
     print("hjc shift: largest p95 change", doc["hjc_x_shift"]["largest_p95_change_nm"],
           {m: {sp: [round(doc["hjc_x_shift"]["modes"][m][sp][h]["peak_p95_nm"], 1) for h in HINGES] for sp in ("1.4", "1.6")} for m in shifted})
