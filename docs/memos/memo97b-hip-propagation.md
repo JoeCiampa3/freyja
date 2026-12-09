@@ -174,3 +174,10 @@ Committed (built before memo 97, on the cloud ledgers ba5326486ef3 / c0badc04c21
 | knee/v1 (shank top hw_ant) room_mm | 51.11 | 51.08 |
 | knee/v1 skin_to_node_mm | 56.11 | 56.08 |
 | knee/vertex_minus_ledger_mm | 0.34 | 0.39 |
+
+## Addendum (2026-12-09, Joe's rulings, applied in the cloud)
+
+1. Decision 1, approved: `tests/fixtures/falls/room_pre_t1.json` now holds the regenerated `room.json`'s values, keeping its own banner keys and its two pre-T1 "mesh SJC x" rows, as in memo 96b. The diff is the moved numbers in this memo's appendix and the two reading (a) labels. `test_fall_room.py`: 21 passed, 1 skipped, on the pulled cache.
+2. Decision 2, done by Joe: `envelope-cache-d06247595f10` is published (2026-12-09 00:28 UTC). A cloud session pulled it (10 files, 267.5 MB, every sha256 checked) to run step 1.
+3. Decision 3, Joe: the back's room is read as **marginal at 20 kN** (0.72 mm short of the 57 mm stroke, inside one voxel), not as settled at 40 kN.
+4. Question 3 had no answer, so the default holds: `room.json`'s inputs hash keeps the pelvis and thorax caches, and a clone needs the cache to compute it (`fy envelope cache pull`).
