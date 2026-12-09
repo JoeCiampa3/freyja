@@ -159,22 +159,20 @@ None was tuned toward a result; where one was changed after a result, the reason
 
 ## Tests
 
-**Interim: the full `fy test` run had not finished when this memo was first committed. This section is replaced when it does.**
-
-- The goal's own tests: `experiments/dg-002-knee/tests/test_knee_package.py`, 7 passed. `fy test` does not collect them (`pytest.ini` lists
-  `tests` and `checks` only).
+- `fy test` in a fresh cloud container (no records, so every file ran): **3524 passed, 15 failed, 73 skipped in 202 files**, 3525 s at 2 at a
+  time, 0 reused. No `TRACE HOLE`. Main's own `docs/STATE.md` at dd2b1cd reads 3538 passed, 15 failed, 25 skipped (Joe's PC).
+- All 15 failures are main's. Each was run on main at dd2b1cd in an untouched worktree and fails the same way there:
+  - 10 tests in 6 files show the upper-arm work items as stale: `test_characterization_file::test_gf5`, `test_thread_csv::test_gs5`,
+    `test_thread_hook` (state line, rework 2 against 0), `test_ui_graph` (3), `test_ui_impact` (2), `test_ui_why` (2). The stamp is Joe's.
+  - `test_bias` (2, hold gains), `test_drives_shoulder::test_g6` (roll loop slack), `test_shoulder_packaging::test_g5` (13.36 against 8.68),
+    `test_ui_library` (memo 76's date, 2026-12-03 against 2026-12-06).
 - This change adds no code under `tools/`, `sim/` or `tests/`. It adds the goal directory, two proposed records, this memo, and the thread and
   roadmap files that `fy thread build` and `fy roadmap build` regenerate from them.
-- First `fy test` run in a fresh cloud container (no records, so all 202 files): the container was restarted when 133 files had finished, and
-  the runner writes its records only at the end, so that run left none. Of those 133 files, 129 passed and 4 had failures (5 tests). All 5 fail
-  the same way on main at dd2b1cd in an untouched worktree:
-  `test_characterization_file::test_gf5` (the unstamped upper-arm work item), `test_bias` (2, hold gains), `test_drives_shoulder::test_g6`
-  (roll loop slack), `test_shoulder_packaging::test_g5` (13.36 against 8.68).
-- The files that run had not reached and that read the thread, the app or the state (55 files: `test_thread_*`, `test_ui_*`,
-  `test_state`, `test_snapshot*`, `test_stage2*`, `test_split_audit`, `test_template`, `test_watch`, `test_testkit_untraceable`) were run
-  directly with pytest: 945 passed, 12 failed, 5 skipped. 10 of the 12 fail the same way on main (9 show the upper-arm work items as stale,
-  1 memo-date test). The other 2 (`test_ui_library`, the decision list) failed only because the two new records were not yet tracked by
-  git; they pass once the files are staged.
-- A second full run is in progress. Its counts and the `fy state` line go here when it ends.
-- Deviation from rule 1: this commit was made before a complete `fy test`, on the dispatcher's instruction to push finished work before a
-  long job because the cloud container can restart. Nothing in it is code.
+- The goal's own tests: `experiments/dg-002-knee/tests/test_knee_package.py`, 7 passed. `fy test` does not collect them (`pytest.ini` lists
+  `tests` and `checks` only).
+- A first full run was lost: the container restarted at 133 of 202 files, and the runner writes its records only when the whole run ends.
+  The second run is the one reported here.
+- Deviation from rule 1: the records and this memo were first committed (12954ec) before a complete `fy test`, on the dispatcher's
+  instruction to push finished work before a long job because the cloud container can restart. Nothing in that commit is code. The full run
+  above was made on the same working tree; this memo's state line and this section were filled in while it ran, and `fy state` then reran
+  the files that read the memo.
