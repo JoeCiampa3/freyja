@@ -47,3 +47,4 @@ Proposed; Joe to accept, amend or decline each point.
 **Scale Hara's AP by pelvic depth (Hara's -0.317 of depth on Dumas's 205.6 mm, -65.2 mm).** It applies Hara's proportion to a Dumas depth that Hara's own data say is 58 mm too large.
 
 ## Amendments
+- 2026-12-09. Accepted by Joe, D1 to D3 as written (the project thread: "0047 is good, I have read and approve it"). The sheet edit under Consequences is his to apply; the snapshot, model, runs, gait records and envelope follow it in one propagation run on his PC (memo 104). The value to type is Hara's fit at 1700 mm to two decimals, -48.26 mm (`data/hip/hjc_ap.json#/fits/ap/at_design_stature_mm`, -48.259816), so `thigh_right_pos_x` becomes 87 x k - 48.26 = 43.47 mm at k 1.054395.
