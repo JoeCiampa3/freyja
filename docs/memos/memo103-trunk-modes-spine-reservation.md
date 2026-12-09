@@ -1,6 +1,6 @@
 # Memo 103: trunk modes and the spine reservation (research goal dg-003-trunk)
 
-STATE: base 2fa8fd37d81f | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests not run | dirty yes
+STATE: base 0db9491cf9d3 | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests 3524/3612 | dirty no
 
 Branch `claude/project-thread-hkay5v`. Daedalus (researcher) on Fable in the cloud, refereed by Athena on Sonnet over three rounds. The run was
 autonomous under Joe's rule of 2026-12-09: no questions mid-run, Joe reviews the product. The product is two **proposed** decision records
@@ -125,6 +125,6 @@ written after that review and to it: 0005 sizes on the current modes and keeps t
   15 failed, 73 skipped in 202 files, 3759 s. The 15 are in `test_bias` (2), `test_characterization_file`, `test_drives_shoulder` (g6),
   `test_shoulder_packaging` (g5), `test_thread_csv`, `test_thread_hook`, `test_ui_graph` (3), `test_ui_impact` (2), `test_ui_library`,
   `test_ui_why` (2); none is under `experiments/`. Memo 99b lists 14 reds on main on the PC; I did not match them one by one.
-- `fy test` on the records and this memo: FY_TEST_RESULT_PENDING (running at this commit; a container restart emptied the cache's view of its inputs, so all
-  202 files rerun, about an hour on 2 workers). The 12 test files that read decision records, memos, the roadmap and the thread were run directly
-  first: 340 passed, 1 failed, 1 skipped; the failure is `test_ui_library`'s memo-date test, red in the baseline too.
+- `fy test` on the records, this memo and the hand-over (cloud, 2 workers; a container restart made every file rerun): 3524 passed, 15 failed,
+  73 skipped in 202 files, 3586 s. The 15 failures are the baseline's 15, the same test ids in the same 10 files; nothing new is red. `fy state`
+  after it reran the 12 failing and 3 untraceable files and reused 187 (STATE line above).
