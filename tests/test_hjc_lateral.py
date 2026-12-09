@@ -84,7 +84,7 @@ def test_the_result_and_its_intervals_are_the_numbers_adr_0039_quotes():
     assert round(res["mean_ci95_half_mm"], 1) == 1.4
     assert round(res["prediction_pi95_half_mm"], 1) == 7.5
     sheet = hl.compute(EXTRACT)["candidates"]
-    assert round(sheet["sheet_dumas_scaled"]["z_residual_sd"], 2) == 1.35     # Dumas 88 mm x k 1.05439 (adr-0040 D6); adr-0039 quotes 1.26 at k 1.0504
+    assert round(sheet["sheet_dumas_scaled"]["z_residual_sd"], 2) == 1.31     # Dumas 88 mm x k 1.052736 (memo 104b); 1.35 at k 1.05439 (adr-0040 D6); adr-0039 quotes 1.26 at k 1.0504
     assert round(sheet["mesh_section_centroid"]["z_residual_sd"], 2) == -3.21
     assert round(sheet["model"]["value_mm"], 1) == 87.8                     # the sheet carries adr-0039's value
 

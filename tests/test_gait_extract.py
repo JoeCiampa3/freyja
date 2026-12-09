@@ -237,9 +237,9 @@ def test_the_tracked_extract_exists_validates_and_has_memo6s_lateral_lumbosacral
     ge.validate(e)
     assert ge.dumps(e) == TRACKED.read_text(encoding="utf-8")  # canonical form: sorted keys, LF
     p95 = lambda sp, v: e["lumbosacral"][sp]["lsj_lat"][v]["peak_torque_nm"]["p95"]
-    assert (round(p95("1.4", "first_harmonic median"), 1), round(p95("1.6", "first_harmonic median"), 1)) == (30.0, 38.0)  # (30.3, 37.9) before adr-0040 D4/D6 (the sculpt stance and k 1.054395, memo 96); memo6, T9.1 gave 32.1 and 40.7; Stage 2c moved them to (31.8, 40.0); Stage 2g (new model, frame offset measured) to these
-    assert (round(p95("1.4", "counter_rotate"), 1), round(p95("1.6", "counter_rotate"), 1)) == (21.3, 22.1)  # adr-0040 D4/D6 (memo 96), was (21.2, 23.5) at Stage 2g; was (23.3, 26.9) at Stage 2c and (23.5, 27.6) before
-    assert (round(p95("1.4", "rigid"), 1), round(p95("1.6", "rigid"), 1)) == (94.7, 113.3)  # adr-0040 D4/D6 (memo 96), was (93.8, 112.1) at Stage 2g; was (92.7, 110.5) at Stage 2c and (93.0, 110.4) before
+    assert (round(p95("1.4", "first_harmonic median"), 1), round(p95("1.6", "first_harmonic median"), 1)) == (30.4, 38.1)  # memo 104b (abdomen 11.9 deg, k 1.052736): was (30.0, 38.0) at memo 96, (30.2, 38.0) on memo 104's model (adr-0047 D1, left red); (30.3, 37.9) before adr-0040 D4/D6 (the sculpt stance and k 1.054395, memo 96); memo6, T9.1 gave 32.1 and 40.7; Stage 2c moved them to (31.8, 40.0); Stage 2g (new model, frame offset measured) to these
+    assert (round(p95("1.4", "counter_rotate"), 1), round(p95("1.6", "counter_rotate"), 1)) == (20.9, 22.8)  # memo 104b: was (21.3, 22.1) at adr-0040 D4/D6 (memo 96), (21.4, 22.8) on memo 104's model; was (21.2, 23.5) at Stage 2g; was (23.3, 26.9) at Stage 2c and (23.5, 27.6) before
+    assert (round(p95("1.4", "rigid"), 1), round(p95("1.6", "rigid"), 1)) == (93.9, 111.8)  # memo 104b: was (94.7, 113.3) at adr-0040 D4/D6 (memo 96), (93.7, 112.2) on memo 104's model; was (93.8, 112.1) at Stage 2g; was (92.7, 110.5) at Stage 2c and (93.0, 110.4) before
     assert e["results"]["1.4"]["rigid"]["n_strides"] == 469 and e["results"]["1.6"]["rigid"]["n_strides"] == 519
 
 

@@ -16,15 +16,15 @@
   "thigh_section_placed_by_the_model": -164.05
  },
  "lateral_skin_distance_at_hjc_plane_mm": {
-  "difference": -0.21599258432274837,
-  "pelvis_frame": 75.76083878659344,
-  "thigh_frame": 75.97683137091619
+  "difference": -0.23212022895464202,
+  "pelvis_frame": 75.74567776721122,
+  "thigh_frame": 75.97779799616586
  },
  "model_hjc": {
   "pelvis_frame_mm": [
    0.0,
    -87.8,
-   -98.0587168330552
+   -97.90445703905539
   ],
   "thigh_frame_mm": [
    0.0,
@@ -37,20 +37,20 @@
   "pelvis": [
    50.0255905511811,
    0.0,
-   972.232402745
+   970.8059143260001
   ],
   "thigh": [
    50.0255905511811,
    -87.8,
-   874.1736859119447
+   872.9014572869447
   ],
   "thigh_minus_pelvis_y": -87.8
  },
  "registration": {
   "hip_target": "section",
   "thigh_shear_deg": {
-   "adr_0039": 8.31993432646322,
-   "status_quo": 9.787626695720167
+   "adr_0039": 8.332859416118223,
+   "status_quo": 9.802749273608919
   },
   "thigh_shear_mm": {
    "adr_0039": 58.43961616099773,
@@ -60,16 +60,16 @@
  "section_station_in_mm": 1.0,
  "sheet_lateral_offset_mm": -87.8,
  "signed_skin_distance_at_hjc_mm": {
-  "difference": 0.03619248884083959,
-  "pelvis_frame": 74.78065180373716,
+  "difference": 0.02558846982417151,
+  "pelvis_frame": 74.77004778472049,
   "thigh_frame": 74.74445931489632
  },
  "status_quo_shear_target": {
   "hip_target": "model",
   "pelvis_origin_y_mm": -11.846772929187338,
-  "pelvis_volume_l": 5.563978482079782,
+  "pelvis_volume_l": 5.554330742627353,
   "target_lateral_y_mm": -87.8,
   "thigh_origin_y_mm": -87.8,
-  "thigh_volume_l": 6.444133393847958
+  "thigh_volume_l": 6.432472851495896
  }
 }

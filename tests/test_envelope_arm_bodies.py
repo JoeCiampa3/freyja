@@ -155,11 +155,11 @@ def test_the_ledger_matches_the_result_and_the_csv_has_a_row_every_10_mm(res, na
 @built
 def test_the_upper_arm_reaches_above_the_sjc_by_the_girdle_and_the_arm_frames_need_no_offset():
     ua = field.Segment.load(CACHE / "upper_arm_R.npz")
-    assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 256.2179, abs=0.01)     # the upper arm length, 255.2347 at k 1.0504 (adr-0040 D6)
+    assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 255.8149, abs=0.01)     # the upper arm length, 255.2347 at k 1.0504, 256.2179 at k 1.054395 (adr-0040 D6; memo 104b)
     assert ua.meta["joint_station_mm"] == pytest.approx(ua.z_top)
     assert ua.meta["origin_xyz"] == [0.0, 0.0, 0.0]
     fa = field.Segment.load(CACHE / "forearm_R.npz")
-    assert fa.meta["origin_xyz"][2] == pytest.approx(-256.2179, abs=1e-3)
+    assert fa.meta["origin_xyz"][2] == pytest.approx(-255.8149, abs=1e-3)                  # -256.2179 at k 1.054395 (memo 104b)
     from envelope import frames
     assert frames.segment_offset_mm("upper_arm_R", ua.meta) == (0.0, 0.0, 0.0)
 
@@ -180,6 +180,6 @@ def test_the_union_across_the_elbow_holds_a_rod_neither_body_holds_alone():
     alone = cli("check", "--segment", "upper_arm_R", *args, "--poses", str(EX / "arm_union_feasible_poses.csv"))
     both = cli("check", "--segment", "upper_arm_R,forearm_R", *args, "--poses", str(EX / "arm_union_feasible_poses.csv"))
     bad = cli("check", "--segment", "upper_arm_R,forearm_R", *args, "--poses", str(EX / "arm_union_infeasible_poses.csv"))
-    assert alone.returncode == 1 and "slab overrun 79.02" in alone.stdout          # 80.00 at k 1.0504: the upper arm is 0.98 mm longer
+    assert alone.returncode == 1 and "slab overrun 79.42" in alone.stdout          # 80.00 at k 1.0504: the upper arm is 0.98 mm longer; 79.02 at k 1.054395, the arm 0.40 mm shorter at 1.052736 (memo 104b)
     assert both.returncode == 0 and "FEASIBLE" in both.stdout and "slab overrun 0.00" in both.stdout, both.stdout
     assert bad.returncode == 1

@@ -21,13 +21,15 @@ for _p in (str(REPO / "tools"), str(REPO / "analysis")):
 from characterization import geometry, loads  # noqa: E402
 from characterization.reader import CharacterizationError, Reader  # noqa: E402
 
-ADR_0008 = {"design": 5.02, "nominal": 3.46, "none": 1.90}         # D2 and D7's static torques at forearm horizontal, N m, on the k of adr-0040 D6 (printed 5.00 / 3.45 / 1.89 at the old k; memo 96)
+ADR_0008 = {"design": 5.01, "nominal": 3.45, "none": 1.90}         # D2 and D7's static torques at forearm horizontal, N m, on the k of the abdomen tilt 11.9 (printed 5.00 / 3.45 / 1.89 at the old k;
+#                                                                   5.02 / 3.46 / 1.90 at memo 96's k; memo 104b)
 G_L1_TOL = 0.005                                                   # the brief's G-L1 tolerance, N m
 G_L2_SAMPLES = 2000                                                # the brief's G-L2 minimum
 G_L2_REL = 0.005                                                   # G-L2: within 0.5% of the analytic maximum
-INERTIA = {"none": 0.047, "nominal": 0.097, "design": 0.148}       # D3, kg m^2, on the new k (printed 0.046 / 0.097 / 0.147; memo 96)
+INERTIA = {"none": 0.047, "nominal": 0.097, "design": 0.147}       # D3, kg m^2, on the k of the abdomen tilt 11.9 (printed 0.046 / 0.097 / 0.147; 0.047 / 0.097 / 0.148 at memo 96's k; memo 104b)
 INERTIA_TOL = 0.0005                                               # G-L3
-SWING = {"S1": (0.42, 2.3, 2.95), "S2": (0.34, 5.4, 1.47), "S3": (1.34, 6.4, 2.95)}   # D7: inertial N m (2 dp), with static (1 dp), peak speed rad/s (2 dp), on the new k (printed S2 0.33 / 5.3, S3 1.33 / 6.3; memo 96)
+SWING = {"S1": (0.42, 2.3, 2.95), "S2": (0.33, 5.3, 1.47), "S3": (1.34, 6.3, 2.95)}   # D7: inertial N m (2 dp), with static (1 dp), peak speed rad/s (2 dp), on the k of the abdomen tilt 11.9
+#   (printed S2 0.33 / 5.3, S3 1.33 / 6.3; S2 0.34 / 5.4, S3 1.34 / 6.4 at memo 96's k; memo 104b)
 TILT_KN, TILT_TOL_KN = 0.8, 0.05                                   # G-L4: adr-0045 D6(a)'s transverse force at 30 kN
 CASES = ["lc.fall-hand-arm", "lc.fall-hand-arm-backward", "lc.fall-shoulder-lateral"]
 
@@ -219,7 +221,7 @@ def test_gl5_removing_a_flag_from_the_inputs_fails_generation():
 def test_gl6_the_shoulder_lateral_row(run):
     c = next(x for x in run["load_cases"]["fall"] if x["case"] == "lc.fall-shoulder-lateral")
     assert c["energy_j"] == 540 and c["flag"] == "structural" and c["basis"] == [{"record": "adr-0025", "clause": "D7(g)"}]
-    assert c["contact"]["station_mm"] == 40.0 and c["contact"]["skin_depth_mm"] == 33.78      # 34.3 before the arm ledger rebuilt on the new k (memo 96)
+    assert c["contact"]["station_mm"] == 40.0 and c["contact"]["skin_depth_mm"] == 33.97      # 34.3 before the arm ledger rebuilt on the new k (memo 96); 33.78 at k 1.054395 (memo 104b)
     assert c["contact"]["normal"] == [0.0, 0.0, -1.0], "the inward normal of a lateral skin point is medial, CAD -z"
     assert c["rating"]["value_n"] == 30000.0 and c["rating"]["basis"] == [{"record": "adr-0025", "clause": "D7(e)"}]
     w = c["wrenches"]

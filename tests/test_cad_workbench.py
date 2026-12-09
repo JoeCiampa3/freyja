@@ -142,22 +142,23 @@ def test_known_values(built):
     by = {r["name"]: r for r in built["parameters"]}
     # ISB axes (memo 100b): x anterior, y up, z right
     # the zero pose, prefixed zp_ since memo 100d
-    assert by["zp_ljc_y"]["value"] == pytest.approx(972.232402745)
+    # k 1.052736 since the abdomen tilt 16.6 -> 11.9 (adr-0040 D4 amendment of 2026-12-09, memo 104b); the old values were at k 1.054395
+    assert by["zp_ljc_y"]["value"] == pytest.approx(970.805914326)        # 860 k + 65.453; was 972.232402745
     assert by["zp_hjc_z"]["value"] == pytest.approx(87.8)           # right side: z is right, so positive
-    assert by["zp_hjc_y"]["value"] == pytest.approx(972.232402745 - 98.0587168331)
-    assert by["zp_hjc_x"]["value"] == pytest.approx(56.9373194515)
+    assert by["zp_hjc_y"]["value"] == pytest.approx(970.805914326 - 97.904457039)        # was 972.232402745 - 98.0587168331
+    assert by["zp_hjc_x"]["value"] == pytest.approx(43.3280404558)        # 87 k - 48.26 (adr-0047 D1); was 56.9373194515
     assert by["zp_hjc_l_z"]["value"] == pytest.approx(-87.8)
     assert by["zp_hjc_l_z"]["expression"] == "-zp_hjc_z"
     assert by["zp_hjc_l_y"]["expression"] == "zp_hjc_y"
     assert by["zp_kjc_y"]["expression"] == "zp_hjc_y - thigh_len"
     assert by["hip_off_z"]["value"] == pytest.approx(87.8) and by["hip_off_z"]["source"] == "-snapshot#/thigh_right_pos_y"
-    assert by["zp_sjc_z"]["value"] == pytest.approx(193.069765699)
+    assert by["zp_sjc_z"]["value"] == pytest.approx(192.76604051)         # was 193.069765699
     # the mesh's posture (memo 100d)
     assert by["ljc_z"]["expression"] == "0 mm" and by["mesh_ref_x"]["expression"] == "0 mm"
     assert by["mesh_ref_y"]["value"] == pytest.approx(9.96)       # the original OBJ's sole is 9.96 mm below its origin
     assert by["hjc_z"]["value"] == pytest.approx(87.8) and by["hjc_x"]["value"] == pytest.approx(20.631303893389074)
     assert by["kjc_z"]["value"] == pytest.approx(138.30905511811022)
-    assert by["thigh_len"]["expression"] == "399.615630965 mm"
+    assert by["thigh_len"]["expression"] == "398.986980836 mm"         # was 399.615630965 mm
     assert by["thigh_mass"]["expression"] == "9.49 kg"
 
 

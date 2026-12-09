@@ -1,19 +1,19 @@
 placeholder,value,sheet_source
-abdomen_com_x,0.0311299522127,'MuJoCo Reference'!D17
-abdomen_com_y,-0.000637908856817,'MuJoCo Reference'!E17
-abdomen_com_z,-0.0529464351158,'MuJoCo Reference'!F17
-abdomen_ixx,0.0194726058866,'MuJoCo Reference'!G17
-abdomen_ixy,3.90406444596e-05,'MuJoCo Reference'!J17
-abdomen_ixz,0.00173513975376,'MuJoCo Reference'!K17
-abdomen_iyy,0.0131219943878,'MuJoCo Reference'!H17
-abdomen_iyz,0.00010844623461,'MuJoCo Reference'!L17
-abdomen_izz,0.0257191090001,'MuJoCo Reference'!I17
-abdomen_jpos_z,-0.127581771363,'MuJoCo Positions '!E6
-abdomen_length,0.127581771363,'MuJoCo Reference'!C17
+abdomen_com_x,0.0310809805335,'MuJoCo Reference'!D17
+abdomen_com_y,-0.000636905338802,'MuJoCo Reference'!E17
+abdomen_com_z,-0.0528631431206,'MuJoCo Reference'!F17
+abdomen_ixx,0.0194113879236,'MuJoCo Reference'!G17
+abdomen_ixy,3.89179085125e-05,'MuJoCo Reference'!J17
+abdomen_ixz,0.00172968482278,'MuJoCo Reference'!K17
+abdomen_iyy,0.0130807414722,'MuJoCo Reference'!H17
+abdomen_iyz,0.000108105301423,'MuJoCo Reference'!L17
+abdomen_izz,0.0256382532856,'MuJoCo Reference'!I17
+abdomen_jpos_z,-0.12738106776,'MuJoCo Positions '!E6
+abdomen_length,0.12738106776,'MuJoCo Reference'!C17
 abdomen_mass,2.665,'MuJoCo Reference'!B17
 abdomen_pos_x,0,'MuJoCo Positions '!B6
 abdomen_pos_y,0,'MuJoCo Positions '!C6
-abdomen_pos_z,0.127581771363,'MuJoCo Positions '!D6
+abdomen_pos_z,0.12738106776,'MuJoCo Positions '!D6
 ankle_dorsiflexion,25,'MuJoCo Reference'!G77
 ankle_eversion,19.2,'MuJoCo Reference'!G80
 ankle_inversion,36.2,'MuJoCo Reference'!G79
@@ -26,109 +26,109 @@ elbow_extension,4.7,'MuJoCo Reference'!G92
 elbow_flexion,157,'MuJoCo Reference'!G91
 foot_ball_length,0.190095179613,'Design Inputs'!B29
 foot_half_width,0.05,'Design Inputs'!B32
-foot_heel_behind_ankle,0.0622092934747,'Design Inputs'!B27
-foot_left_com_x,0.0469732885474,'MuJoCo Reference'!D24 (mirrored)
-foot_left_com_y,0.00678503056796,'MuJoCo Reference'!E24 (mirrored)
-foot_left_com_z,-0.0379265811235,'MuJoCo Reference'!F24 (mirrored)
-foot_left_ixx,0.000568572175409,'MuJoCo Reference'!G24 (mirrored)
-foot_left_ixy,7.0825599705e-05,'MuJoCo Reference'!J24 (mirrored)
-foot_left_ixz,-0.000196737776958,'MuJoCo Reference'!K24 (mirrored)
-foot_left_iyy,0.00241003776774,'MuJoCo Reference'!H24 (mirrored)
-foot_left_iyz,-3.14780443133e-05,'MuJoCo Reference'!L24 (mirrored)
-foot_left_izz,0.00254972158938,'MuJoCo Reference'!I24 (mirrored)
+foot_heel_behind_ankle,0.0621114297344,'Design Inputs'!B27
+foot_left_com_x,0.04689939313,'MuJoCo Reference'!D24 (mirrored)
+foot_left_com_y,0.00677435678544,'MuJoCo Reference'!E24 (mirrored)
+foot_left_com_z,-0.0378669174161,'MuJoCo Reference'!F24 (mirrored)
+foot_left_ixx,0.000566784698654,'MuJoCo Reference'!G24 (mirrored)
+foot_left_ixy,7.06029382407e-05,'MuJoCo Reference'!J24 (mirrored)
+foot_left_ixz,-0.000196119272891,'MuJoCo Reference'!K24 (mirrored)
+foot_left_iyy,0.00240246109291,'MuJoCo Reference'!H24 (mirrored)
+foot_left_iyz,-3.13790836625e-05,'MuJoCo Reference'!L24 (mirrored)
+foot_left_izz,0.00254170577666,'MuJoCo Reference'!I24 (mirrored)
 foot_left_jpos_z,0,'MuJoCo Positions '!E14 (mirrored)
-foot_left_length,0.173975142768,'MuJoCo Reference'!C24 (mirrored)
+foot_left_length,0.173701456037,'MuJoCo Reference'!C24 (mirrored)
 foot_left_mass,0.65,'MuJoCo Reference'!B24 (mirrored)
 foot_left_pos_x,0,'MuJoCo Positions '!B14 (mirrored)
 foot_left_pos_y,0,'MuJoCo Positions '!C14 (mirrored)
-foot_left_pos_z,-0.409105184207,'MuJoCo Positions '!D14 (mirrored)
+foot_left_pos_z,-0.408461605711,'MuJoCo Positions '!D14 (mirrored)
 foot_length_total,0.257113908505,'Design Inputs'!B28
-foot_right_com_x,0.0469732885474,'MuJoCo Reference'!D24
-foot_right_com_y,-0.00678503056796,'MuJoCo Reference'!E24
-foot_right_com_z,-0.0379265811235,'MuJoCo Reference'!F24
-foot_right_ixx,0.000568572175409,'MuJoCo Reference'!G24
-foot_right_ixy,-7.0825599705e-05,'MuJoCo Reference'!J24
-foot_right_ixz,-0.000196737776958,'MuJoCo Reference'!K24
-foot_right_iyy,0.00241003776774,'MuJoCo Reference'!H24
-foot_right_iyz,3.14780443133e-05,'MuJoCo Reference'!L24
-foot_right_izz,0.00254972158938,'MuJoCo Reference'!I24
+foot_right_com_x,0.04689939313,'MuJoCo Reference'!D24
+foot_right_com_y,-0.00677435678544,'MuJoCo Reference'!E24
+foot_right_com_z,-0.0378669174161,'MuJoCo Reference'!F24
+foot_right_ixx,0.000566784698654,'MuJoCo Reference'!G24
+foot_right_ixy,-7.06029382407e-05,'MuJoCo Reference'!J24
+foot_right_ixz,-0.000196119272891,'MuJoCo Reference'!K24
+foot_right_iyy,0.00240246109291,'MuJoCo Reference'!H24
+foot_right_iyz,3.13790836625e-05,'MuJoCo Reference'!L24
+foot_right_izz,0.00254170577666,'MuJoCo Reference'!I24
 foot_right_jpos_z,0,'MuJoCo Positions '!E14
-foot_right_length,0.173975142768,'MuJoCo Reference'!C24
+foot_right_length,0.173701456037,'MuJoCo Reference'!C24
 foot_right_mass,0.65,'MuJoCo Reference'!B24
 foot_right_pos_x,0,'MuJoCo Positions '!B14
 foot_right_pos_y,0,'MuJoCo Positions '!C14
-foot_right_pos_z,-0.409105184207,'MuJoCo Positions '!D14
-forearm_left_com_x,0.00546914585175,'MuJoCo Reference'!D20 (mirrored)
-forearm_left_com_y,0.00494827481825,'MuJoCo Reference'!E20 (mirrored)
-forearm_left_com_z,-0.107038997384,'MuJoCo Reference'!F20 (mirrored)
-forearm_left_ixx,0.00387439438026,'MuJoCo Reference'!G20 (mirrored)
-forearm_left_ixy,9.17016421364e-05,'MuJoCo Reference'!J20 (mirrored)
-forearm_left_ixz,0.000573135263353,'MuJoCo Reference'!K20 (mirrored)
-forearm_left_iyy,0.00358209539595,'MuJoCo Reference'!H20 (mirrored)
-forearm_left_iyz,-0.000968598595066,'MuJoCo Reference'!L20 (mirrored)
-forearm_left_izz,0.00112334511617,'MuJoCo Reference'!I20 (mirrored)
+foot_right_pos_z,-0.408461605711,'MuJoCo Positions '!D14
+forearm_left_com_x,0.00546054213614,'MuJoCo Reference'!D20 (mirrored)
+forearm_left_com_y,0.00494049050413,'MuJoCo Reference'!E20 (mirrored)
+forearm_left_com_z,-0.106870610379,'MuJoCo Reference'!F20 (mirrored)
+forearm_left_ixx,0.00386221406228,'MuJoCo Reference'!G20 (mirrored)
+forearm_left_ixy,9.14133505865e-05,'MuJoCo Reference'!J20 (mirrored)
+forearm_left_ixz,0.000571333441166,'MuJoCo Reference'!K20 (mirrored)
+forearm_left_iyy,0.00357083400728,'MuJoCo Reference'!H20 (mirrored)
+forearm_left_iyz,-0.00096555351557,'MuJoCo Reference'!L20 (mirrored)
+forearm_left_izz,0.00111981354468,'MuJoCo Reference'!I20 (mirrored)
 forearm_left_jpos_z,0,'MuJoCo Positions '!E10 (mirrored)
-forearm_left_length,0.26043551675,'MuJoCo Reference'!C20 (mirrored)
+forearm_left_length,0.260025816007,'MuJoCo Reference'!C20 (mirrored)
 forearm_left_mass,0.845,'MuJoCo Reference'!B20 (mirrored)
 forearm_left_pos_x,0,'MuJoCo Positions '!B10 (mirrored)
 forearm_left_pos_y,0,'MuJoCo Positions '!C10 (mirrored)
-forearm_left_pos_z,-0.256217937532,'MuJoCo Positions '!D10 (mirrored)
-forearm_right_com_x,0.00546914585175,'MuJoCo Reference'!D20
-forearm_right_com_y,-0.00494827481825,'MuJoCo Reference'!E20
-forearm_right_com_z,-0.107038997384,'MuJoCo Reference'!F20
-forearm_right_ixx,0.00387439438026,'MuJoCo Reference'!G20
-forearm_right_ixy,-9.17016421364e-05,'MuJoCo Reference'!J20
-forearm_right_ixz,0.000573135263353,'MuJoCo Reference'!K20
-forearm_right_iyy,0.00358209539595,'MuJoCo Reference'!H20
-forearm_right_iyz,0.000968598595066,'MuJoCo Reference'!L20
-forearm_right_izz,0.00112334511617,'MuJoCo Reference'!I20
+forearm_left_pos_z,-0.255814871618,'MuJoCo Positions '!D10 (mirrored)
+forearm_right_com_x,0.00546054213614,'MuJoCo Reference'!D20
+forearm_right_com_y,-0.00494049050413,'MuJoCo Reference'!E20
+forearm_right_com_z,-0.106870610379,'MuJoCo Reference'!F20
+forearm_right_ixx,0.00386221406228,'MuJoCo Reference'!G20
+forearm_right_ixy,-9.14133505865e-05,'MuJoCo Reference'!J20
+forearm_right_ixz,0.000571333441166,'MuJoCo Reference'!K20
+forearm_right_iyy,0.00357083400728,'MuJoCo Reference'!H20
+forearm_right_iyz,0.00096555351557,'MuJoCo Reference'!L20
+forearm_right_izz,0.00111981354468,'MuJoCo Reference'!I20
 forearm_right_jpos_z,0,'MuJoCo Positions '!E10
-forearm_right_length,0.26043551675,'MuJoCo Reference'!C20
+forearm_right_length,0.260025816007,'MuJoCo Reference'!C20
 forearm_right_mass,0.845,'MuJoCo Reference'!B20
 forearm_right_pos_x,0,'MuJoCo Positions '!B10
 forearm_right_pos_y,0,'MuJoCo Positions '!C10
-forearm_right_pos_z,-0.256217937532,'MuJoCo Positions '!D10
-hand_left_com_x,0.00576437639706,'MuJoCo Reference'!D21 (mirrored)
-hand_left_com_y,0.00359337749427,'MuJoCo Reference'!E21 (mirrored)
-hand_left_com_z,-0.0574940399083,'MuJoCo Reference'!F21 (mirrored)
-hand_left_ixx,0.000722915725517,'MuJoCo Reference'!G21 (mirrored)
-hand_left_ixy,9.63523352982e-05,'MuJoCo Reference'!J21 (mirrored)
-hand_left_ixz,0.000153180177667,'MuJoCo Reference'!K21 (mirrored)
-hand_left_iyy,0.000612720710668,'MuJoCo Reference'!H21 (mirrored)
-hand_left_iyz,-0.000142798168003,'MuJoCo Reference'!L21 (mirrored)
-hand_left_izz,0.000336777822243,'MuJoCo Reference'!I21 (mirrored)
+forearm_right_pos_z,-0.255814871618,'MuJoCo Positions '!D10
+hand_left_com_x,0.00575530824336,'MuJoCo Reference'!D21 (mirrored)
+hand_left_com_y,0.00358772461924,'MuJoCo Reference'!E21 (mirrored)
+hand_left_com_z,-0.0574035939078,'MuJoCo Reference'!F21 (mirrored)
+hand_left_ixx,0.000720643023632,'MuJoCo Reference'!G21 (mirrored)
+hand_left_ixy,9.60494229028e-05,'MuJoCo Reference'!J21 (mirrored)
+hand_left_ixz,0.000152698609946,'MuJoCo Reference'!K21 (mirrored)
+hand_left_iyy,0.000610794439783,'MuJoCo Reference'!H21 (mirrored)
+hand_left_iyz,-0.000142349239236,'MuJoCo Reference'!L21 (mirrored)
+hand_left_izz,0.000335719060392,'MuJoCo Reference'!I21 (mirrored)
 hand_left_jpos_z,0,'MuJoCo Positions '!E11 (mirrored)
-hand_left_length,0.0748620311306,'MuJoCo Reference'!C21 (mirrored)
+hand_left_length,0.0747442629007,'MuJoCo Reference'!C21 (mirrored)
 hand_left_mass,0.325,'MuJoCo Reference'!B21 (mirrored)
 hand_left_pos_x,0,'MuJoCo Positions '!B11 (mirrored)
 hand_left_pos_y,0,'MuJoCo Positions '!C11 (mirrored)
-hand_left_pos_z,-0.26043551675,'MuJoCo Positions '!D11 (mirrored)
-hand_right_com_x,0.00576437639706,'MuJoCo Reference'!D21
-hand_right_com_y,-0.00359337749427,'MuJoCo Reference'!E21
-hand_right_com_z,-0.0574940399083,'MuJoCo Reference'!F21
-hand_right_ixx,0.000722915725517,'MuJoCo Reference'!G21
-hand_right_ixy,-9.63523352982e-05,'MuJoCo Reference'!J21
-hand_right_ixz,0.000153180177667,'MuJoCo Reference'!K21
-hand_right_iyy,0.000612720710668,'MuJoCo Reference'!H21
-hand_right_iyz,0.000142798168003,'MuJoCo Reference'!L21
-hand_right_izz,0.000336777822243,'MuJoCo Reference'!I21
+hand_left_pos_z,-0.260025816007,'MuJoCo Positions '!D11 (mirrored)
+hand_right_com_x,0.00575530824336,'MuJoCo Reference'!D21
+hand_right_com_y,-0.00358772461924,'MuJoCo Reference'!E21
+hand_right_com_z,-0.0574035939078,'MuJoCo Reference'!F21
+hand_right_ixx,0.000720643023632,'MuJoCo Reference'!G21
+hand_right_ixy,-9.60494229028e-05,'MuJoCo Reference'!J21
+hand_right_ixz,0.000152698609946,'MuJoCo Reference'!K21
+hand_right_iyy,0.000610794439783,'MuJoCo Reference'!H21
+hand_right_iyz,0.000142349239236,'MuJoCo Reference'!L21
+hand_right_izz,0.000335719060392,'MuJoCo Reference'!I21
 hand_right_jpos_z,0,'MuJoCo Positions '!E11
-hand_right_length,0.0748620311306,'MuJoCo Reference'!C21
+hand_right_length,0.0747442629007,'MuJoCo Reference'!C21
 hand_right_mass,0.325,'MuJoCo Reference'!B21
 hand_right_pos_x,0,'MuJoCo Positions '!B11
 hand_right_pos_y,0,'MuJoCo Positions '!C11
-hand_right_pos_z,-0.26043551675,'MuJoCo Positions '!D11
-head_neck_com_x,0.00426819016925,'MuJoCo Reference'!D15
-head_neck_com_y,-0.000266761885578,'MuJoCo Reference'!E15
-head_neck_com_z,0.153388084207,'MuJoCo Reference'!F15
-head_neck_ixx,0.0260634385829,'MuJoCo Reference'!G15
-head_neck_ixy,-3.09910090166e-05,'MuJoCo Reference'!J15
-head_neck_ixz,-0.000495856144265,'MuJoCo Reference'!K15
-head_neck_iyy,0.0278919081149,'MuJoCo Reference'!H15
+hand_right_pos_z,-0.260025816007,'MuJoCo Positions '!D11
+head_neck_com_x,0.00426147572144,'MuJoCo Reference'!D15
+head_neck_com_y,-0.00026634223259,'MuJoCo Reference'!E15
+head_neck_com_z,0.153146783739,'MuJoCo Reference'!F15
+head_neck_ixx,0.0259815003654,'MuJoCo Reference'!G15
+head_neck_ixy,-3.0893579507e-05,'MuJoCo Reference'!J15
+head_neck_ixz,-0.000494297272112,'MuJoCo Reference'!K15
+head_neck_iyy,0.0278042215563,'MuJoCo Reference'!H15
 head_neck_iyz,0,'MuJoCo Reference'!L15
-head_neck_izz,0.0163942437698,'MuJoCo Reference'!I15
+head_neck_izz,0.0163427035592,'MuJoCo Reference'!I15
 head_neck_jpos_z,0,'MuJoCo Positions '!E8
-head_neck_length,0.266761885578,'MuJoCo Reference'!C15
+head_neck_length,0.26634223259,'MuJoCo Reference'!C15
 head_neck_mass,4.355,'MuJoCo Reference'!B15
 head_neck_pos_x,0,'MuJoCo Positions '!B8
 head_neck_pos_y,0,'MuJoCo Positions '!C8
@@ -145,51 +145,51 @@ lumbosacral_axial_rotation,38.5,'MuJoCo Reference'!G84
 lumbosacral_extension,40,'MuJoCo Reference'!G82
 lumbosacral_flexion,69.9,'MuJoCo Reference'!G81
 lumbosacral_lateral_bending,36.3,'MuJoCo Reference'!G83
-pelvis_com_x,-0.00101538219688,'MuJoCo Reference'!D18
-pelvis_com_y,-0.000225640488197,'MuJoCo Reference'!E18
-pelvis_com_z,-0.0261742966308,'MuJoCo Reference'!F18
-pelvis_ixx,0.10002834127,'MuJoCo Reference'!G18
-pelvis_ixy,1.2079258697e-05,'MuJoCo Reference'!J18
-pelvis_ixz,-0.0139636230537,'MuJoCo Reference'!K18
-pelvis_iyy,0.0753866535279,'MuJoCo Reference'!H18
-pelvis_iyz,1.2079258697e-05,'MuJoCo Reference'!L18
-pelvis_izz,0.12079258697,'MuJoCo Reference'!I18
+pelvis_com_x,-0.0010137848616,'MuJoCo Reference'!D18
+pelvis_com_y,-0.000225285524799,'MuJoCo Reference'!E18
+pelvis_com_z,-0.0261331208767,'MuJoCo Reference'!F18
+pelvis_ixx,0.0997138722497,'MuJoCo Reference'!G18
+pelvis_ixy,1.20412839331e-05,'MuJoCo Reference'!J18
+pelvis_ixz,-0.0139197242266,'MuJoCo Reference'!K18
+pelvis_iyy,0.0751496530263,'MuJoCo Reference'!H18
+pelvis_iyz,1.20412839331e-05,'MuJoCo Reference'!L18
+pelvis_izz,0.120412839331,'MuJoCo Reference'!I18
 pelvis_jpos_z,0,'MuJoCo Positions '!E5
-pelvis_length,0.112820244098,'MuJoCo Reference'!C18
+pelvis_length,0.1126427624,'MuJoCo Reference'!C18
 pelvis_mass,9.49,'MuJoCo Reference'!B18
 pelvis_pos_x,0,'MuJoCo Positions '!B5
 pelvis_pos_y,0,'MuJoCo Positions '!C5
-pelvis_pos_z,0.972232402745,'MuJoCo Positions '!D5
-shank_left_com_x,-0.0200461540261,'MuJoCo Reference'!D23 (mirrored)
-shank_left_com_y,0.0126822607104,'MuJoCo Reference'!E23 (mirrored)
-shank_left_com_z,-0.16527849442,'MuJoCo Reference'!F23 (mirrored)
-shank_left_ixx,0.0383806123061,'MuJoCo Reference'!G23 (mirrored)
-shank_left_ixy,4.89548626354e-05,'MuJoCo Reference'!J23 (mirrored)
-shank_left_ixz,0.000195819450541,'MuJoCo Reference'!K23 (mirrored)
-shank_left_iyy,0.0383806123061,'MuJoCo Reference'!H23 (mirrored)
-shank_left_iyz,0.00176237505487,'MuJoCo Reference'!L23 (mirrored)
-shank_left_izz,0.00489548626354,'MuJoCo Reference'!I23 (mirrored)
+pelvis_pos_z,0.970805914326,'MuJoCo Positions '!D5
+shank_left_com_x,-0.0200146186798,'MuJoCo Reference'!D23 (mirrored)
+shank_left_com_y,0.012662309777,'MuJoCo Reference'!E23 (mirrored)
+shank_left_com_z,-0.165018488707,'MuJoCo Reference'!F23 (mirrored)
+shank_left_ixx,0.0382599513676,'MuJoCo Reference'!G23 (mirrored)
+shank_left_ixy,4.8800958377e-05,'MuJoCo Reference'!J23 (mirrored)
+shank_left_ixz,0.000195203833508,'MuJoCo Reference'!K23 (mirrored)
+shank_left_iyy,0.0382599513676,'MuJoCo Reference'!H23 (mirrored)
+shank_left_iyz,0.00175683450157,'MuJoCo Reference'!L23 (mirrored)
+shank_left_izz,0.0048800958377,'MuJoCo Reference'!I23 (mirrored)
 shank_left_jpos_z,0,'MuJoCo Positions '!E13 (mirrored)
-shank_left_length,0.409105184207,'MuJoCo Reference'!C23 (mirrored)
+shank_left_length,0.408461605711,'MuJoCo Reference'!C23 (mirrored)
 shank_left_mass,2.925,'MuJoCo Reference'!B23 (mirrored)
 shank_left_pos_x,0,'MuJoCo Positions '!B13 (mirrored)
 shank_left_pos_y,0,'MuJoCo Positions '!C13 (mirrored)
-shank_left_pos_z,-0.399615630965,'MuJoCo Positions '!D13 (mirrored)
-shank_right_com_x,-0.0200461540261,'MuJoCo Reference'!D23
-shank_right_com_y,-0.0126822607104,'MuJoCo Reference'!E23
-shank_right_com_z,-0.16527849442,'MuJoCo Reference'!F23
-shank_right_ixx,0.0383806123061,'MuJoCo Reference'!G23
-shank_right_ixy,-4.89548626354e-05,'MuJoCo Reference'!J23
-shank_right_ixz,0.000195819450541,'MuJoCo Reference'!K23
-shank_right_iyy,0.0383806123061,'MuJoCo Reference'!H23
-shank_right_iyz,-0.00176237505487,'MuJoCo Reference'!L23
-shank_right_izz,0.00489548626354,'MuJoCo Reference'!I23
+shank_left_pos_z,-0.398986980836,'MuJoCo Positions '!D13 (mirrored)
+shank_right_com_x,-0.0200146186798,'MuJoCo Reference'!D23
+shank_right_com_y,-0.012662309777,'MuJoCo Reference'!E23
+shank_right_com_z,-0.165018488707,'MuJoCo Reference'!F23
+shank_right_ixx,0.0382599513676,'MuJoCo Reference'!G23
+shank_right_ixy,-4.8800958377e-05,'MuJoCo Reference'!J23
+shank_right_ixz,0.000195203833508,'MuJoCo Reference'!K23
+shank_right_iyy,0.0382599513676,'MuJoCo Reference'!H23
+shank_right_iyz,-0.00175683450157,'MuJoCo Reference'!L23
+shank_right_izz,0.0048800958377,'MuJoCo Reference'!I23
 shank_right_jpos_z,0,'MuJoCo Positions '!E13
-shank_right_length,0.409105184207,'MuJoCo Reference'!C23
+shank_right_length,0.408461605711,'MuJoCo Reference'!C23
 shank_right_mass,2.925,'MuJoCo Reference'!B23
 shank_right_pos_x,0,'MuJoCo Positions '!B13
 shank_right_pos_y,0,'MuJoCo Positions '!C13
-shank_right_pos_z,-0.399615630965,'MuJoCo Positions '!D13
+shank_right_pos_z,-0.398986980836,'MuJoCo Positions '!D13
 shoulder_abduction,182.7,'MuJoCo Reference'!G87
 shoulder_adduction,0,'MuJoCo Reference'!G88
 shoulder_extension,57.3,'MuJoCo Reference'!G86
@@ -226,95 +226,95 @@ source_landmark_sjc_isb_z,0.181,'MuJoCo Reference'!F37
 source_landmark_sjc_mjc_x,0.013,'MuJoCo Reference'!G37
 source_landmark_sjc_mjc_y,-0.181,'MuJoCo Reference'!H37
 source_landmark_sjc_mjc_z,-0.073,'MuJoCo Reference'!I37
-stand_abdomen_tilt_deg,16.6,'Design Inputs'!B24
+stand_abdomen_tilt_deg,11.9,'Design Inputs'!B24
 stand_head_neck_tilt_deg,2.5,'Design Inputs'!B26
 stand_pelvis_tilt_deg,12,'Design Inputs'!B23
 stand_thorax_tilt_deg,3.8,'Design Inputs'!B25
 target_mass,65,'BSIP Reference'!B1
 target_stature,1.7,'BSIP Reference'!B2
-thigh_left_com_x,-0.0307704035843,'MuJoCo Reference'!D22 (mirrored)
-thigh_left_com_y,0.00359654067868,'MuJoCo Reference'!E22 (mirrored)
-thigh_left_com_z,-0.150655092874,'MuJoCo Reference'!F22 (mirrored)
-thigh_left_ixx,0.145637942471,'MuJoCo Reference'!G22 (mirrored)
-thigh_left_ixy,-0.000606193308933,'MuJoCo Reference'!J22 (mirrored)
-thigh_left_ixz,0.00742586803443,'MuJoCo Reference'!K22 (mirrored)
-thigh_left_iyy,0.155185487087,'MuJoCo Reference'!H22 (mirrored)
-thigh_left_iyz,-0.00742586803443,'MuJoCo Reference'!L22 (mirrored)
-thigh_left_izz,0.0547089461312,'MuJoCo Reference'!I22 (mirrored)
+thigh_left_com_x,-0.0307219975244,'MuJoCo Reference'!D22 (mirrored)
+thigh_left_com_y,0.00359088282753,'MuJoCo Reference'!E22 (mirrored)
+thigh_left_com_z,-0.150418091775,'MuJoCo Reference'!F22 (mirrored)
+thigh_left_ixx,0.145180086023,'MuJoCo Reference'!G22 (mirrored)
+thigh_left_ixy,-0.000604287558889,'MuJoCo Reference'!J22 (mirrored)
+thigh_left_ixz,0.00740252259639,'MuJoCo Reference'!K22 (mirrored)
+thigh_left_iyy,0.154697615076,'MuJoCo Reference'!H22 (mirrored)
+thigh_left_iyz,-0.00740252259639,'MuJoCo Reference'!L22 (mirrored)
+thigh_left_izz,0.0545369521897,'MuJoCo Reference'!I22 (mirrored)
 thigh_left_jpos_z,0,'MuJoCo Positions '!E12 (mirrored)
-thigh_left_length,0.399615630965,'MuJoCo Reference'!C22 (mirrored)
+thigh_left_length,0.398986980836,'MuJoCo Reference'!C22 (mirrored)
 thigh_left_mass,9.49,'MuJoCo Reference'!B22 (mirrored)
-thigh_left_pos_x,0.0569373194515,'MuJoCo Positions '!B12 (mirrored)
+thigh_left_pos_x,0.0433280404558,'MuJoCo Positions '!B12 (mirrored)
 thigh_left_pos_y,0.0878,'MuJoCo Positions '!C12 (mirrored)
-thigh_left_pos_z,-0.0980587168331,'MuJoCo Positions '!D12 (mirrored)
-thigh_right_com_x,-0.0307704035843,'MuJoCo Reference'!D22
-thigh_right_com_y,-0.00359654067868,'MuJoCo Reference'!E22
-thigh_right_com_z,-0.150655092874,'MuJoCo Reference'!F22
-thigh_right_ixx,0.145637942471,'MuJoCo Reference'!G22
-thigh_right_ixy,0.000606193308933,'MuJoCo Reference'!J22
-thigh_right_ixz,0.00742586803443,'MuJoCo Reference'!K22
-thigh_right_iyy,0.155185487087,'MuJoCo Reference'!H22
-thigh_right_iyz,0.00742586803443,'MuJoCo Reference'!L22
-thigh_right_izz,0.0547089461312,'MuJoCo Reference'!I22
+thigh_left_pos_z,-0.097904457039,'MuJoCo Positions '!D12 (mirrored)
+thigh_right_com_x,-0.0307219975244,'MuJoCo Reference'!D22
+thigh_right_com_y,-0.00359088282753,'MuJoCo Reference'!E22
+thigh_right_com_z,-0.150418091775,'MuJoCo Reference'!F22
+thigh_right_ixx,0.145180086023,'MuJoCo Reference'!G22
+thigh_right_ixy,0.000604287558889,'MuJoCo Reference'!J22
+thigh_right_ixz,0.00740252259639,'MuJoCo Reference'!K22
+thigh_right_iyy,0.154697615076,'MuJoCo Reference'!H22
+thigh_right_iyz,0.00740252259639,'MuJoCo Reference'!L22
+thigh_right_izz,0.0545369521897,'MuJoCo Reference'!I22
 thigh_right_jpos_z,0,'MuJoCo Positions '!E12
-thigh_right_length,0.399615630965,'MuJoCo Reference'!C22
+thigh_right_length,0.398986980836,'MuJoCo Reference'!C22
 thigh_right_mass,9.49,'MuJoCo Reference'!B22
-thigh_right_pos_x,0.0569373194515,'MuJoCo Positions '!B12
+thigh_right_pos_x,0.0433280404558,'MuJoCo Positions '!B12
 thigh_right_pos_y,-0.0878,'MuJoCo Positions '!C12
-thigh_right_pos_z,-0.0980587168331,'MuJoCo Positions '!D12
-thorax_com_x,0.00693053705101,'MuJoCo Reference'!D16
-thorax_com_y,-0.000330025573857,'MuJoCo Reference'!E16
-thorax_com_z,-0.174253502997,'MuJoCo Reference'!F16
-thorax_ixx,0.283200169513,'MuJoCo Reference'!G16
-thorax_ixy,0.00167574064801,'MuJoCo Reference'!J16
-thorax_ixz,-0.0268118503681,'MuJoCo Reference'!K16
-thorax_iyy,0.228086921534,'MuJoCo Reference'!H16
-thorax_iyz,-0.000186193405334,'MuJoCo Reference'!L16
-thorax_izz,0.202764618409,'MuJoCo Reference'!I16
-thorax_jpos_z,-0.330025573857,'MuJoCo Positions '!E7
-thorax_length,0.330025573857,'MuJoCo Reference'!C16
+thigh_right_pos_z,-0.097904457039,'MuJoCo Positions '!D12
+thorax_com_x,0.00691963436685,'MuJoCo Reference'!D16
+thorax_com_y,-0.000329506398422,'MuJoCo Reference'!E16
+thorax_com_z,-0.173979378367,'MuJoCo Reference'!F16
+thorax_ixx,0.282309845045,'MuJoCo Reference'!G16
+thorax_ixy,0.00167047245589,'MuJoCo Reference'!J16
+thorax_ixz,-0.0267275592942,'MuJoCo Reference'!K16
+thorax_iyy,0.227369862051,'MuJoCo Reference'!H16
+thorax_iyz,-0.000185608050654,'MuJoCo Reference'!L16
+thorax_izz,0.202127167162,'MuJoCo Reference'!I16
+thorax_jpos_z,-0.329506398422,'MuJoCo Positions '!E7
+thorax_length,0.329506398422,'MuJoCo Reference'!C16
 thorax_mass,17.095,'MuJoCo Reference'!B16
 thorax_pos_x,0,'MuJoCo Positions '!B7
 thorax_pos_y,0,'MuJoCo Positions '!C7
-thorax_pos_z,0.330025573857,'MuJoCo Positions '!D7
+thorax_pos_z,0.329506398422,'MuJoCo Positions '!D7
 toe_com_fraction,0.436,'Design Inputs'!B35
 toe_damping_nm_s_per_rad,0.05,'Design Inputs'!B37
 toe_extension,80,'MuJoCo Reference'!G95
 toe_flexion,0,'MuJoCo Reference'!G96
 toe_height,0.025,'Design Inputs'!B33
-toe_hinge_ahead_ankle,0.127885886138,'Design Inputs'!B30
+toe_hinge_ahead_ankle,0.127983749879,'Design Inputs'!B30
 toe_mass_fraction,0.144,'Design Inputs'!B34
 toe_stiffness_nm_per_rad,14.3239448783,'Design Inputs'!B36
-toe_tip_ahead_ankle,0.19490461503,'Design Inputs'!B31
-upper_arm_left_com_x,-0.0187039094398,'MuJoCo Reference'!D19 (mirrored)
-upper_arm_left_com_y,-0.00717410225088,'MuJoCo Reference'!E19 (mirrored)
-upper_arm_left_com_z,-0.116322943639,'MuJoCo Reference'!F19 (mirrored)
-upper_arm_left_ixx,0.0102231087126,'MuJoCo Reference'!G19 (mirrored)
-upper_arm_left_ixy,-0.000234690282659,'MuJoCo Reference'!J19 (mirrored)
-upper_arm_left_ixz,8.44885017571e-05,'MuJoCo Reference'!K19 (mirrored)
-upper_arm_left_iyy,0.0102231087126,'MuJoCo Reference'!H19 (mirrored)
-upper_arm_left_iyz,0.00183997181604,'MuJoCo Reference'!L19 (mirrored)
-upper_arm_left_izz,0.00271301966753,'MuJoCo Reference'!I19 (mirrored)
+toe_tip_ahead_ankle,0.19500247877,'Design Inputs'!B31
+upper_arm_left_com_x,-0.0186744856281,'MuJoCo Reference'!D19 (mirrored)
+upper_arm_left_com_y,-0.00716281640531,'MuJoCo Reference'!E19 (mirrored)
+upper_arm_left_com_z,-0.116139951715,'MuJoCo Reference'!F19 (mirrored)
+upper_arm_left_ixx,0.0101909693115,'MuJoCo Reference'!G19 (mirrored)
+upper_arm_left_ixy,-0.000233952463534,'MuJoCo Reference'!J19 (mirrored)
+upper_arm_left_ixz,8.42228868722e-05,'MuJoCo Reference'!K19 (mirrored)
+upper_arm_left_iyy,0.0101909693115,'MuJoCo Reference'!H19 (mirrored)
+upper_arm_left_iyz,0.00183418731411,'MuJoCo Reference'!L19 (mirrored)
+upper_arm_left_izz,0.00270449047845,'MuJoCo Reference'!I19 (mirrored)
 upper_arm_left_jpos_z,0,'MuJoCo Positions '!E9 (mirrored)
-upper_arm_left_length,0.256217937532,'MuJoCo Reference'!C19 (mirrored)
+upper_arm_left_length,0.255814871618,'MuJoCo Reference'!C19 (mirrored)
 upper_arm_left_mass,1.43,'MuJoCo Reference'!B19 (mirrored)
-upper_arm_left_pos_x,0.0138668892491,'MuJoCo Positions '!B9 (mirrored)
-upper_arm_left_pos_y,0.193069765699,'MuJoCo Positions '!C9 (mirrored)
-upper_arm_left_pos_z,-0.0778679165527,'MuJoCo Positions '!D9 (mirrored)
-upper_arm_right_com_x,-0.0187039094398,'MuJoCo Reference'!D19
-upper_arm_right_com_y,0.00717410225088,'MuJoCo Reference'!E19
-upper_arm_right_com_z,-0.116322943639,'MuJoCo Reference'!F19
-upper_arm_right_ixx,0.0102231087126,'MuJoCo Reference'!G19
-upper_arm_right_ixy,0.000234690282659,'MuJoCo Reference'!J19
-upper_arm_right_ixz,8.44885017571e-05,'MuJoCo Reference'!K19
-upper_arm_right_iyy,0.0102231087126,'MuJoCo Reference'!H19
-upper_arm_right_iyz,-0.00183997181604,'MuJoCo Reference'!L19
-upper_arm_right_izz,0.00271301966753,'MuJoCo Reference'!I19
+upper_arm_left_pos_x,0.0138450747328,'MuJoCo Positions '!B9 (mirrored)
+upper_arm_left_pos_y,0.19276604051,'MuJoCo Positions '!C9 (mirrored)
+upper_arm_left_pos_z,-0.0777454196534,'MuJoCo Positions '!D9 (mirrored)
+upper_arm_right_com_x,-0.0186744856281,'MuJoCo Reference'!D19
+upper_arm_right_com_y,0.00716281640531,'MuJoCo Reference'!E19
+upper_arm_right_com_z,-0.116139951715,'MuJoCo Reference'!F19
+upper_arm_right_ixx,0.0101909693115,'MuJoCo Reference'!G19
+upper_arm_right_ixy,0.000233952463534,'MuJoCo Reference'!J19
+upper_arm_right_ixz,8.42228868722e-05,'MuJoCo Reference'!K19
+upper_arm_right_iyy,0.0101909693115,'MuJoCo Reference'!H19
+upper_arm_right_iyz,-0.00183418731411,'MuJoCo Reference'!L19
+upper_arm_right_izz,0.00270449047845,'MuJoCo Reference'!I19
 upper_arm_right_jpos_z,0,'MuJoCo Positions '!E9
-upper_arm_right_length,0.256217937532,'MuJoCo Reference'!C19
+upper_arm_right_length,0.255814871618,'MuJoCo Reference'!C19
 upper_arm_right_mass,1.43,'MuJoCo Reference'!B19
-upper_arm_right_pos_x,0.0138668892491,'MuJoCo Positions '!B9
-upper_arm_right_pos_y,-0.193069765699,'MuJoCo Positions '!C9
-upper_arm_right_pos_z,-0.0778679165527,'MuJoCo Positions '!D9
+upper_arm_right_pos_x,0.0138450747328,'MuJoCo Positions '!B9
+upper_arm_right_pos_y,-0.19276604051,'MuJoCo Positions '!C9
+upper_arm_right_pos_z,-0.0777454196534,'MuJoCo Positions '!D9
 wrist_extension,74,'MuJoCo Reference'!G94
 wrist_flexion,74.8,'MuJoCo Reference'!G93

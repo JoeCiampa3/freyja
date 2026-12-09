@@ -24,7 +24,7 @@ def test_sheet_nodes_chain_up_from_the_scaled_ankle_height_and_agree_with_the_mo
     assert abs(n.ajc - 62.7 * 1700 / 1628.5) < 1e-6                         # ADR 0038: the malleolus scales with stature
     assert abs(n.kjc - n.ajc - n.shank_length) < 1e-9 and abs(n.hjc - n.kjc - n.thigh_length) < 1e-9
     assert abs(n.checks["hjc_height_chain_minus_model_mm"]) < 0.01          # pelvis origin + thigh offset in the snapshot gives the same hip height
-    assert abs(n.k_pelvis - 1.05439) < 0.0005                               # ADR 0038's factor, re-closed on the trunk tilts by adr-0040 D6 (was 1.0504)
+    assert abs(n.k_pelvis - 1.05274) < 0.0005                               # ADR 0038's factor, re-closed on the trunk tilts by adr-0040 D6 (was 1.0504), 1.05439 -> 1.05274 with the abdomen tilt 16.6 -> 11.9 (memo 104b)
     assert n.lateral_y < 0 and abs(n.lateral_y + 87.8) < 0.01               # right side; adr-0039: Hara 2016, 87.8 mm from the midplane
     assert abs(n.checks["lateral_y_minus_dumas_times_k_mm"] - (88 * n.k_pelvis - 87.8)) < 0.01   # adr-0039's documented departure from Dumas 88 mm x k (92.43 at k 1.0504)
 
