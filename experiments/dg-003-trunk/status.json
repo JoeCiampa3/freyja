@@ -1,0 +1,118 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-003-trunk",
+  "title": "Trunk modes and the spine reservation - which trunk mode v1 walks in and is sized for, and where the v2 spine modules go",
+  "phase": "p2-execute",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Extract audit of the three trunk modes",
+      "idea": "The lumbosacral rows of the tracked gait extract and the static rows, per hinge and mode, against the reference module's ratings with adr-0009's balance factor.",
+      "state": "approved",
+      "why": "The base of the trunk-mode record.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "What the sagittal lumbosacral row is made of",
+      "idea": "Mass, centre of mass and inertia above the lumbosacral joint on the model; gravity torque against trunk pitch; torque per unit pelvis acceleration.",
+      "state": "approved",
+      "why": "No mode moves lsj_fe, and it is the largest row.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Synthetic-pelvis dynamic model",
+      "idea": "One-harmonic pelvis motion driving the model's trunk, for RMS and a compliant mode.",
+      "state": "pruned",
+      "why": "At most about 62 N m against the extract's 94.7 N m p95: the missing harmonics are not in the cloud, and tuning to match would be circular.",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A4",
+      "title": "Recompute the strides with a sagittal mode and RMS",
+      "idea": "Rerun the gait strides on Joe's PC with an upright-trunk sagittal mode and a time-weighted RMS.",
+      "state": "pruned",
+      "why": "The Camargo strides are not in the cloud and the change is outside the goal's write scope; first next check of the report.",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A5",
+      "title": "Literature placement of the modes",
+      "idea": "Published lumbosacral net moments in walking, scaled to 65 kg, beside the three modes.",
+      "state": "approved",
+      "why": "An independent cross-check, bounded at 30 minutes.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Baseline audit of the committed placements (B1)",
+      "idea": "Score the committed pelvis and thorax arrangements on the ticket's vector and the shoulder channel rule.",
+      "state": "approved",
+      "why": "The harness's own test.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "One body, free orientation and height (B2)",
+      "idea": "Three modules in one body with 13 axis directions and free heights.",
+      "state": "approved",
+      "why": "Drops the two assumptions of fy envelope reserve.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Split across bodies and the column (B3)",
+      "idea": "Modules in different bodies, including the midline column.",
+      "state": "approved",
+      "why": "Spreads 4.2 kg over the bodies.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Shortlist under the keep-outs and the CAD hand-over (B4)",
+      "idea": "Shoulder channel, breast cap and spine tube on; non-dominated candidates as Fusion parameter rows.",
+      "state": "approved",
+      "why": "Joe's CAD session waits on it.",
+      "athena": null,
+      "links": [
+        "experiments/dg-003-trunk/proposal.md"
+      ]
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "rounds": 0,
+  "clock": {
+    "p1-explore": {
+      "minutes": 75,
+      "turns": 45
+    }
+  },
+  "updated_commit": "dd2b1cdd42a0"
+}
