@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-002-knee",
   "title": "Knee actuation concept and knee design load case",
-  "phase": "p3-review",
+  "phase": "j2-awaiting-joe",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -13,9 +13,9 @@
       "id": "A1",
       "title": "Load basis (record 0003)",
       "idea": "Which walking series, speeds and statistics size the knee; stairs and sit-to-stand from literature; the knee fall basis.",
-      "state": "running",
-      "why": "Both bases carried through every approach; the record will name D with A reported.",
-      "athena": null,
+      "state": "promising",
+      "why": "Basis D recommended: one independent mean sits 2 % from D and 47 % under A; the envelope report already sets A aside.",
+      "athena": "upheld",
       "links": [
         "experiments/dg-002-knee/package/claims.md"
       ]
@@ -26,7 +26,7 @@
       "idea": "AKH70, AKE and AK modules with a free external ratio.",
       "state": "disproven",
       "why": "Every integrated module fails a walking row at any ratio under adr-0009 as written (best AKE90-8, 2.14 on A and 1.24 on D). The AKE90-8 passes only if its datasheet peak may be used every stride.",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-002-knee/package/claims.md"
       ]
@@ -37,7 +37,7 @@
       "idea": "Frameless motor and compact reducer, or an integrated module, on the knee axis.",
       "state": "abandoned",
       "why": "Not promising: nothing that passes the walking rows keeps 5 mm on the knee axis even bare, and it needs a coaxial reducer the catalog does not hold. Not disproven by the ticket's letter (the bare RI85-PH keeps 4.14 mm and passes basis D).",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-002-knee/package/claims.md"
       ]
@@ -48,7 +48,7 @@
       "idea": "Frameless motor in line with a screw in the thigh, a crank on the shank.",
       "state": "promising",
       "why": "RI85-PH with a 16 mm screw and a 30 mm crank passes every row on basis D with speed in hand (0.79, also at a 10 % bus sag), fits with 14.4 mm and keeps the front of the knee free. It fails basis A (1.52).",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-002-knee/package/claims.md"
       ]
@@ -59,7 +59,7 @@
       "idea": "The same screw pulling an antagonist cable pair over a round knee pulley.",
       "state": "abandoned",
       "why": "The loaded tendon and pulley sit in the fall contact zone; at a 20 kN cap the tension is 5.6 kN before preload.",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-002-knee/package/claims.md"
       ]
@@ -70,7 +70,7 @@
       "idea": "Motor and reducer high in the thigh, a cable pair or belt to a knee pulley.",
       "state": "abandoned",
       "why": "No reducer of this class is in the catalog; the cited stand-in passes basis D only and weighs more than the screw.",
-      "athena": null,
+      "athena": "weakened",
       "links": [
         "experiments/dg-002-knee/package/claims.md"
       ]
@@ -112,9 +112,65 @@
       "links": []
     }
   ],
-  "findings": [],
-  "questions": [],
-  "rounds": 3,
+  "findings": [
+    {
+      "text": "A screw in the thigh on a crank behind the knee, with an RI85-PH, passes every walking row on basis D (worst 0.79, also at a 10 % bus sag) and fits with 14.4 mm.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    },
+    {
+      "text": "Basis A is 1.41 to 1.42 times basis D; one published measurement sits 2 % from D and 47 % under A.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    },
+    {
+      "text": "No integrated geared module passes under adr-0009 as written; the AKH70s are out by five times.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    },
+    {
+      "text": "Nothing that passes fits on the knee axis with 5 mm, and the fall stroke needs the knee's hard core within 35.8 mm of the axis at 40 kN.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    },
+    {
+      "text": "One crank leaves 34 N m at a deep squat (140 degrees) against 211 N m at 60 degrees.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    },
+    {
+      "text": "The fall stroke home is named and conditional; no cap is shown.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    },
+    {
+      "text": "The stand-in strain-wave reducer passes basis D by 5 % and weighs 1.1 kg.",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-002-knee/package/claims.md"
+      ]
+    }
+  ],
+  "questions": [
+    "Does basis D size the knee, with basis A reported beside it?",
+    "Is a powered rise from below about 120 degrees of knee flexion outside v1?",
+    "Are 103 N m (stairs) and 65 N m (sit-to-stand) acceptable stand-in rows until both are simulated?",
+    "Should the AKE90-8 be pursued with CubeMars for a repeated-peak rating, or left as the fallback?",
+    "Should the PR carry the goal directory into main, or only the two records and the memo?"
+  ],
+  "rounds": 4,
   "clock": {
     "p1-explore": {
       "minutes": 45,
@@ -126,7 +182,11 @@
     },
     "p3-review": {
       "minutes": 80,
-      "turns": 80
+      "turns": 90
+    },
+    "p4-report": {
+      "minutes": 30,
+      "turns": 20
     }
   },
   "updated_commit": "dd2b1cdd42a0"

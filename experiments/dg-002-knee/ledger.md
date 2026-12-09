@@ -53,3 +53,11 @@ Daedalus's attempt log. Athena never reads it.
 - My mistakes: (1) C18 quoted DIGEST's hold_pose knee row (1.49) as stand_static (0.78 / 0.79); (2) C8 called A3 disproven on a reading of
   "fitting" that the ticket does not state. A3 is abandoned, not disproven. (3) C19 said "shows" where the truth is "names, conditional".
 - Round 4 is the cap; the loop stops after it whatever the verdicts.
+
+## P3 round 4 and P4
+
+- Round 4 (Athena on Sonnet, 10 min, 91k tokens): 19 upheld, 1 weakened (C15), 0 refuted. `fy agents verdicts`: cap, stop and report.
+- Two wording points from review 4 not turned into another round (the cap is reached): "no reducer in the catalog" should read "none of the
+  knee's torque class" (fixed in record 0014, left in C8 and C15 as reviewed); C18 calls the stair and sit-to-stand values "no source" where it
+  means the shares and classes have no source and the torques are from papers (record 0003 says it correctly).
+- P4: report.md, decisions 0003 and 0014 (proposed), memo 102.
