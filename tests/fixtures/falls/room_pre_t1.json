@@ -111,7 +111,7 @@
      "file": "data/envelope/cache/thorax.npz",
      "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec",
+     "sha256": "489fb4b0b332cf14201e48cdcfcf5c27c79f04274974bbdb14fb137274e07dab",
      "shell_mm": 5.0,
      "station_mm": 100.0,
      "value_mm": [
@@ -124,7 +124,7 @@
      "file": "data/envelope/cache/thorax.npz",
      "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec",
+     "sha256": "489fb4b0b332cf14201e48cdcfcf5c27c79f04274974bbdb14fb137274e07dab",
      "shell_mm": 5.0,
      "station_mm": 100.0,
      "value_mm": 99.51
@@ -258,7 +258,7 @@
      "file": "data/envelope/cache/pelvis.npz",
      "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "7419891e7cdd918580cd524ec00bde796b8c4d584ded7ab82cce6dac3cdd1f34",
+     "sha256": "1e0c0b2ebd981341420a4d1ae2a90500d1ef59227475192cd0ee03efeca8e41e",
      "shell_mm": 5.0,
      "station_mm": 70.0,
      "value_mm": [
@@ -271,7 +271,7 @@
      "file": "data/envelope/cache/pelvis.npz",
      "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "7419891e7cdd918580cd524ec00bde796b8c4d584ded7ab82cce6dac3cdd1f34",
+     "sha256": "1e0c0b2ebd981341420a4d1ae2a90500d1ef59227475192cd0ee03efeca8e41e",
      "shell_mm": 5.0,
      "station_mm": 70.0,
      "value_mm": 121.29
@@ -674,22 +674,22 @@
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-43.07 mm), spine modules in the thorax",
+     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.61 mm), spine modules in the thorax",
      "lowest_cap_kN": 10,
-     "occupant": "the midline (nothing named on the ray)",
-     "room_mm": 193.07,
+     "occupant": "part.spine.corridor",
+     "room_mm": 179.71,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 193.07
+     "sjc_to_occupant_mm": 179.71
     },
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-43.07 mm), modules elsewhere, corridor only",
+     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.61 mm), modules elsewhere, corridor only",
      "lowest_cap_kN": 10,
-     "occupant": "the midline (nothing named on the ray)",
-     "room_mm": 193.07,
+     "occupant": "part.spine.corridor",
+     "room_mm": 179.71,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 193.07
+     "sjc_to_occupant_mm": 179.71
     },
     {
      "claim_released_kg": 0.2,

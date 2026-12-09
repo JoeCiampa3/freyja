@@ -41,19 +41,19 @@
  "d_step_mm": 5.0,
  "forward_shift_of_best_d_mm": {
   "stance": {
-   "CJC": -28.015,
-   "LJC": 30.305999999999997,
-   "TJC": -6.143
+   "CJC": -41.186,
+   "LJC": 17.135,
+   "TJC": -19.314
   },
   "stance_lean": {
-   "CJC": -32.837,
-   "LJC": 29.375,
-   "TJC": -8.126
+   "CJC": -41.03,
+   "LJC": 17.164,
+   "TJC": -19.25
   },
   "zero": {
-   "CJC": 51.937,
-   "LJC": 51.937,
-   "TJC": 51.937
+   "CJC": 38.472,
+   "LJC": 38.472,
+   "TJC": 38.472
   }
  },
  "generated_by": "fy envelope corridor; do not edit, rerun",
@@ -338,19 +338,19 @@
  "required_skin_margin_mm": 5.0,
  "sim_stack_axis_x_mm": {
   "stance": {
-   "CJC": 23.015,
-   "LJC": -35.306,
-   "TJC": 1.143
+   "CJC": 36.186,
+   "LJC": -22.135,
+   "TJC": 14.314
   },
   "stance_lean": {
-   "CJC": 27.837,
-   "LJC": -34.375,
-   "TJC": 3.126
+   "CJC": 36.03,
+   "LJC": -22.164,
+   "TJC": 14.25
   },
   "zero": {
-   "CJC": -56.937,
-   "LJC": -56.937,
-   "TJC": -56.937
+   "CJC": -43.472,
+   "LJC": -43.472,
+   "TJC": -43.472
   }
  },
  "stations": "every 2 mm layer of the abdomen (LJC to TJC) and the thorax (TJC to CJC); the profile is reported every 10 mm",

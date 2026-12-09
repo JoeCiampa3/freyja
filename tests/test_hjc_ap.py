@@ -55,7 +55,8 @@ def test_the_dumas_candidate_is_the_source_landmark_from_the_asis_midpoint_times
     d = res["candidates"]["dumas_scaled"]
     assert d["ap_mm"] == pytest.approx((54 - 87) * k, abs=1e-9)                            # Dumas 2007 Table 1: HJC x 54, RASIS x 87 (ISB, mm)
     assert d["vertical_mm"] == pytest.approx((-93 + 13) * k, abs=1e-9)                     # HJC y -93, RASIS y -13: the ASIS-PSIS plane is Dumas's transverse plane, as Hara's is
-    assert res["candidates"]["model"]["ap_mm"] == pytest.approx(d["ap_mm"], abs=0.01)      # the model carries the Dumas AP and vertical (adr-0039 D1)
+    assert res["candidates"]["model"]["ap_mm"] == pytest.approx(res["fits"]["ap"]["at_design_stature_mm"], abs=0.01)   # the model carries Hara's AP at 1700 mm, -48.26 (adr-0047 D1; was the Dumas -34.795 of adr-0039 D1, -13.465)
+    assert res["candidates"]["model"]["vertical_mm"] == pytest.approx(d["vertical_mm"], abs=0.01)                       # and still the Dumas vertical (adr-0039 D1; adr-0047 moves only the AP)
 
 
 def test_the_numbers_memo_97_quotes():

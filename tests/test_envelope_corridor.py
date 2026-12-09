@@ -62,7 +62,8 @@ def test_the_sim_axes_are_read_from_the_offsets_file():
     axes = corridor.sim_axes(json.loads((REPO / "data/envelope/trunk_offsets.json").read_text()))
     assert set(axes) == {"zero", "stance", "stance_lean"}
     # k 1.05439 and the trunk at the sheet's tilts (adr-0040 D4, D6); with a plumb trunk at k 1.0504 they were -56.719, -35.17 and -17.369
-    assert axes["zero"]["TJC"] == pytest.approx(-56.937, abs=1e-3) and axes["stance"]["LJC"] == pytest.approx(-35.31, abs=1e-2)
+    # adr-0047 D1 (memo 104), the HJC 13.465 mm back: zero -56.937 -> -43.472 (+13.465); stance LJC -35.306 -> -22.135 (+13.465 cos 12 = +13.171)
+    assert axes["zero"]["TJC"] == pytest.approx(-43.472, abs=1e-3) and axes["stance"]["LJC"] == pytest.approx(-22.135, abs=1e-2)
     assert axes["stance_lean"]["CJC"] == pytest.approx(27.837, abs=1e-3)
 
 

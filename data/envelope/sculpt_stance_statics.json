@@ -1,14 +1,14 @@
 {
  "generated_by": "python analysis/sculpt_stance_statics.py; do not edit, rerun",
- "inputs": "the model and data/envelope/trunk_joints.json (inputs sha256:4a75a0ccc9b4)",
+ "inputs": "the model and data/envelope/trunk_joints.json (inputs sha256:69f41211efa0)",
  "note": "torques in the model's sign convention, N m; both stances leaned about the ankle so the CoM is over it (stand_static)",
  "schema": "sculpt-stance-statics/1",
  "stances": {
   "design_stance": {
-   "above_pelvis_com_x_rel_hjc_mm": -14.302,
-   "ankle_pdflex_deg": 1.81,
+   "above_pelvis_com_x_rel_hjc_mm": -4.671,
+   "ankle_pdflex_deg": 1.304,
    "com_x_rel_ankle_mm": -0.0,
-   "com_x_rel_hjc_mm": -25.537,
+   "com_x_rel_hjc_mm": -18.404,
    "feasible": true,
    "pose": {
     "lsj_fe_deg": -12.0,
@@ -17,33 +17,33 @@
    "support_margin_mm": 62.209,
    "torque_nm": {
     "ankle_pdflex_right": 0.3,
-    "cj_fe": -0.389,
-    "hip_fe_right": 3.893,
-    "knee_right": -3.615,
-    "lsj_fe": -5.056,
-    "tj_fe": -3.128
+    "cj_fe": -0.331,
+    "hip_fe_right": 1.928,
+    "knee_right": -2.528,
+    "lsj_fe": -4.334,
+    "tj_fe": -2.717
    }
   },
   "sculpt_stance": {
-   "above_pelvis_com_x_rel_hjc_mm": 22.261,
-   "ankle_pdflex_deg": 0.477,
+   "above_pelvis_com_x_rel_hjc_mm": 23.688,
+   "ankle_pdflex_deg": 0.27,
    "com_x_rel_ankle_mm": -0.0,
-   "com_x_rel_hjc_mm": -6.735,
+   "com_x_rel_hjc_mm": -3.809,
    "feasible": true,
    "pose": {
     "cj_fe_deg": -1.354,
-    "lsj_fe_deg": 4.869,
+    "lsj_fe_deg": -0.147,
     "pelvic_tilt_deg": 12.0,
-    "tj_fe_deg": -13.05
+    "tj_fe_deg": -8.034
    },
    "support_margin_mm": 62.209,
    "torque_nm": {
     "ankle_pdflex_right": 0.3,
-    "cj_fe": -0.518,
-    "hip_fe_right": -1.286,
-    "knee_right": -0.75,
-    "lsj_fe": -16.297,
-    "tj_fe": -4.993
+    "cj_fe": -0.495,
+    "hip_fe_right": -2.091,
+    "knee_right": -0.305,
+    "lsj_fe": -13.036,
+    "tj_fe": -4.825
    }
   }
  }
