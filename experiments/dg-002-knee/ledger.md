@@ -15,3 +15,17 @@ Daedalus's attempt log. Athena never reads it.
   4f1ee8497051 here): mine hashes the file as checked out on Windows, so line endings are the likely cause; the numbers agree, not chased.
 - First screen (fixed ratio, best ratio per entry, both speeds): numbers in `proposal.md` A2 and A4.
 - Known wart: `emit_knee_trials.py`'s last print fails when `--out` is outside the repo (`relative_to`); the arrays are written before it.
+
+## P2 (cloud, about 60 min)
+
+- a1_demand: A/D ratio 1.41 to 1.42; the A excess is broad (18.6 % of stride-limbs above D's maximum at 1.6 m/s), the extreme tail is AB15.
+- a2_screen: first run 5.5 min; AKH70-48 came out inf because the ratio grid stopped at 0.5 (it needs 0.4): grid widened to 0.2. Added the
+  angle-only linkage bound after seeing that the per-sample bound (cvt) does not disprove the AKE90-8 (0.80 / 0.44). Second run about 7 min.
+- a3_knee_fit: 9 s. The swept-section rule for the flexed knee is mine; the mesh has no flexed pose.
+- a4_lever: first version put the RI85-PH trunnion at x = -30 mm where the motor cannot be (the thigh is only 57 mm deep behind the hip-knee
+  line). My mistake: the search had no motor fit in it. Added the oracle check of the housed motor to admissibility and moved the grid forward
+  (px -10..20). 3 min 49 s. The RO100 lite and RI115-PH then have no in-line position at all.
+- a4_thigh_fit: 2 min 39 s. a5_a6_checks: seconds.
+- Not done: a slider-crank (nut carrier in a thigh tube, the legacy layout) as its own geometry; the trunnion element stands in. A four-bar from
+  a rotary actuator (the AKE90-8 option) is not modelled; its numbers are the fixed-ratio screen's.
+- System Python had no scipy; installed the requirements' version so Athena's rerun works in her scratch copy.
