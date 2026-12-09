@@ -69,9 +69,9 @@ Daedalus's attempt log. Athena never reads it.
 - C19 recomputed with the table's own statistic (per-subject RMS of the mean curve): the human lateral value lies between level and the human-like
   reference; the axial row (omitted before) is far below human because the model has no arm swing.
 - New claims C27 (s5) and C28 (hand-over and its limits). `responses/response-2.md`.
-- 03:54 UTC: the baseline `fy test` finished: 3524 passed, 15 failed, 73 skipped in 202 files, 3759 s on 2 workers. The 15 are in 10 files, none
+- About 03:46 UTC: the baseline `fy test` finished: 3524 passed, 15 failed, 73 skipped in 202 files, 3759 s on 2 workers. The 15 are in 10 files, none
   under `experiments/`: test_bias (2), test_characterization_file, test_drives_shoulder (g6), test_shoulder_packaging (g5), test_thread_csv,
   test_thread_hook, test_ui_graph (3), test_ui_impact (2), test_ui_library, test_ui_why (2). The branch differed from main only under `experiments/`
   and the ticket when it ran.
-- 03:5x UTC: the container restarted again; the scratch fields under the temp directory are gone (rebuildable in 6 minutes, not needed again).
+- About 03:47 UTC: the container restarted again; the scratch fields under the temp directory are gone (rebuildable in 6 minutes, not needed again).
 
