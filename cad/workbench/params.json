@@ -2,7 +2,7 @@
  "document": "Freyja Workbench",
  "frame": "ISB axes on the model's world origin at its zero pose (q = 0), mm: x anterior, y up, z right, origin on the floor under the lumbosacral joint; Fusion's default Y up. Unsuffixed points are the right side (z positive), <point>_l_* the left",
  "generated_by": "tools/cad (fy cad workbench)",
- "inputs": "sha256:c24868966e60",
+ "inputs": "sha256:cb6af8b921ac",
  "owner_tag": "fy:",
  "parameters": [
   {
@@ -932,5 +932,154 @@
   }
  ],
  "point_tolerance_mm": 0.001,
- "schema": "cad-workbench-params/1"
+ "schema": "cad-workbench-params/1",
+ "sketches": [
+  {
+   "comment": "spine stack, zero pose",
+   "name": "midline",
+   "offset": null,
+   "points": [
+    {
+     "init_cm": [
+      0.0,
+      97.2232402745,
+      -0.0
+     ],
+     "name": "ljc",
+     "values_mm": [
+      0.0,
+      972.232402745
+     ],
+     "x": "ljc_x",
+     "y": "ljc_y"
+    },
+    {
+     "init_cm": [
+      0.0,
+      109.98141741079999,
+      -0.0
+     ],
+     "name": "tjc",
+     "values_mm": [
+      0.0,
+      1099.814174108
+     ],
+     "x": "tjc_x",
+     "y": "tjc_y"
+    },
+    {
+     "init_cm": [
+      0.0,
+      142.98397479649998,
+      -0.0
+     ],
+     "name": "cjc",
+     "values_mm": [
+      0.0,
+      1429.839747965
+     ],
+     "x": "cjc_x",
+     "y": "cjc_y"
+    }
+   ]
+  },
+  {
+   "comment": "right leg plane",
+   "name": "leg",
+   "offset": "hjc_z",
+   "points": [
+    {
+     "init_cm": [
+      5.69373194515,
+      87.41736859119,
+      8.78
+     ],
+     "name": "hjc",
+     "values_mm": [
+      56.937319451,
+      874.173685912
+     ],
+     "x": "hjc_x",
+     "y": "hjc_y"
+    },
+    {
+     "init_cm": [
+      5.69373194515,
+      47.45580549469,
+      8.78
+     ],
+     "name": "kjc",
+     "values_mm": [
+      56.937319451,
+      474.558054947
+     ],
+     "x": "kjc_x",
+     "y": "kjc_y"
+    },
+    {
+     "init_cm": [
+      5.69373194515,
+      6.545287073989994,
+      8.78
+     ],
+     "name": "ajc",
+     "values_mm": [
+      56.937319451,
+      65.45287074
+     ],
+     "x": "ajc_x",
+     "y": "ajc_y"
+    }
+   ]
+  },
+  {
+   "comment": "right arm plane",
+   "name": "arm",
+   "offset": "sjc_z",
+   "points": [
+    {
+     "init_cm": [
+      1.38668892491,
+      135.19718314122997,
+      19.3069765699
+     ],
+     "name": "sjc",
+     "values_mm": [
+      13.866889249,
+      1351.971831412
+     ],
+     "x": "sjc_x",
+     "y": "sjc_y"
+    },
+    {
+     "init_cm": [
+      1.38668892491,
+      109.57538938802998,
+      19.3069765699
+     ],
+     "name": "ejc",
+     "values_mm": [
+      13.866889249,
+      1095.75389388
+     ],
+     "x": "ejc_x",
+     "y": "ejc_y"
+    },
+    {
+     "init_cm": [
+      1.38668892491,
+      83.53183771302997,
+      19.3069765699
+     ],
+     "name": "wjc",
+     "values_mm": [
+      13.866889249,
+      835.31837713
+     ],
+     "x": "wjc_x",
+     "y": "wjc_y"
+    }
+   ]
+  }
+ ]
 }

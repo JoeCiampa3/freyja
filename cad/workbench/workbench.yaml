@@ -98,3 +98,10 @@ points:
   - {name: sjc, joint: shoulder_fe_right, mirror: true, x: cjc_x + sh_off_x, y: cjc_y + sh_off_y, z: cjc_z + sh_off_z, comment: "shoulder joint centre"}
   - {name: ejc, joint: elbow_right, mirror: true, x: sjc_x, y: sjc_y - upper_arm_len, z: sjc_z, comment: "elbow joint centre"}
   - {name: wjc, joint: wrist_right, mirror: true, x: ejc_x, y: ejc_y - forearm_len, z: ejc_z, comment: "wrist joint centre"}
+sketches:
+  # Joint sketches the add-in builds on request (Build Joint Sketches; memo 100c): each on a sagittal plane parallel to Fusion's XY plane, offset
+  # by a parameter (none: the XY plane itself), every point dimensioned from the origin by its _x and _y parameters. The build refuses a point
+  # that is not on its sketch's plane. The left side is the mirror of the right and gets no sketch.
+  - {name: midline, points: [ljc, tjc, cjc], comment: "spine stack, zero pose"}
+  - {name: leg, offset: hjc_z, points: [hjc, kjc, ajc], comment: "right leg plane"}
+  - {name: arm, offset: sjc_z, points: [sjc, ejc, wjc], comment: "right arm plane"}

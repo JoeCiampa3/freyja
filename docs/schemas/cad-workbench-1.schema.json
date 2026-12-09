@@ -11,7 +11,8 @@
     "document": {"type": "string", "minLength": 1, "description": "The Fusion document name the add-in acts on (its version suffix ignored)."},
     "point_tolerance_mm": {"type": "number", "exclusiveMinimum": 0, "description": "The largest distance, per coordinate, between a point and its model joint before the build refuses."},
     "scalars": {"type": "array", "items": {"$ref": "#/$defs/scalar"}},
-    "points": {"type": "array", "items": {"$ref": "#/$defs/point"}}
+    "points": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+    "sketches": {"type": "array", "items": {"$ref": "#/$defs/sketch"}, "description": "Joint sketches the add-in builds on request (memo 100c)."}
   },
   "$defs": {
     "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
@@ -33,6 +34,17 @@
         {"required": ["address", "address_unit"], "not": {"required": ["expr"]}},
         {"required": ["expr"], "not": {"anyOf": [{"required": ["address"]}, {"required": ["address_unit"]}, {"required": ["negate"]}]}}
       ]
+    },
+    "sketch": {
+      "type": "object",
+      "required": ["name", "points", "comment"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "offset": {"$ref": "#/$defs/name", "description": "The parameter giving the plane's offset from Fusion's XY plane (ISB z); absent: the XY plane."},
+        "points": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/name"}},
+        "comment": {"$ref": "#/$defs/comment"}
+      }
     },
     "point": {
       "type": "object",

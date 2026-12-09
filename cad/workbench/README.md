@@ -23,6 +23,25 @@ Freyja's numbers as Fusion user parameters with short names, kept in step with t
 - The add-in never saves. Save the document yourself when you like the result.
 - A parameter the repo drops stays in the document and is logged as an orphan, because a feature may still use it. A name clash with one of your own is logged as a conflict and left alone.
 
+## Joint sketches
+
+**Build Joint Sketches** (Utilities > Add-Ins, next to Sync Workbench) syncs, then builds each sketch listed under `sketches` in `workbench.yaml` that the document does not have yet:
+
+- `fy joints midline` on the XY plane: `ljc`, `tjc`, `cjc`;
+- `fy joints leg` on a plane offset from XY by `hjc_z`: `hjc`, `kjc`, `ajc`;
+- `fy joints arm` on a plane offset by `sjc_z`: `sjc`, `ejc`, `wjc`.
+
+Each joint is a sketch point with a horizontal dimension `<point>_x` and a vertical dimension `<point>_y` from the sketch origin, so it follows the
+parameters on every sync. A coordinate that is exactly 0 (the spine's x at the zero pose) gets a coincident constraint onto the projected axis
+instead of a dimension, because Fusion refuses a zero dimension; the message box names each one. The button never edits or deletes a sketch that
+exists: delete `fy joints <name>` (and its plane) and press it again to rebuild. The left side is the mirror of the right and has no sketch.
+
+## A worktree just for CAD
+
+The add-in applies whatever `params.json` is on disk in the clone it was installed from. If Code sessions work in that clone, a branch checkout
+there changes what Fusion sees. To keep Fusion on `main` only: `git worktree add ..\freyja-cad main` once, install the add-in from
+`..\freyja-cad\cad\workbench\FreyjaWorkbench`, and `git -C ..\freyja-cad pull` when you want the latest values.
+
 ## Adding parameters
 
 Add a row to `workbench.yaml` (a scalar with `address` and `address_unit`, or `expr` over earlier names), run `python tools/fy cad workbench`, and commit the three files. A point needs the model joint it stands for; the build refuses when it is more than 0.001 mm off.
