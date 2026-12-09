@@ -96,7 +96,7 @@ def unit_rows(unit: Unit, tau, w, dt, static: bool = False) -> dict:
         "u_envelope": float(u_env.max()), "envelope_outside_fraction": float((u_env > 1.0).mean()),
         "envelope_trials_outside_fraction": float((u_env.max(axis=1) > 1.0).mean()),
         "u_envelope_p95_of_trial_max": float(np.percentile(np.minimum(u_env.max(axis=1), BIG), PCTL)),
-        "u_speed": float(aw.max() / unit.w_noload), "speed_exceedance_fraction": float(over.mean()),
+        "u_speed": float(aw.max() / unit.w_free), "speed_exceedance_fraction": float(over.mean()),
         "u_recurring_peak": FACTORS["recurring_peak"] * p95 / unit.t_rep,
         "u_tail_peak": FACTORS["tail"] * float(peak.max()) / unit.t_mom,
         "u_tail_boundary": float(u_tail_b.max()),
@@ -104,6 +104,11 @@ def unit_rows(unit: Unit, tau, w, dt, static: bool = False) -> dict:
         "dissipation_w": rms ** 2 / unit.km ** 2,
     }
     return out
+
+
+def envelope_per_trial(unit: Unit, tau, w) -> np.ndarray:
+    """The envelope row's utilization of each trial (its worst sample): what unit_rows takes the maximum of."""
+    return np.minimum(_ray(FACTORS["envelope"] * np.abs(tau), _allow(unit, tau, w, unit.t_rep)).max(axis=1), BIG)
 
 
 CLOSING = ("u_envelope", "u_recurring_peak", "u_tail_peak", "u_tail_boundary", "u_thermal")

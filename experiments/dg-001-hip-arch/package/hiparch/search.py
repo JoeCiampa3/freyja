@@ -22,7 +22,7 @@ def objective(layout: rows.Layout, cases: list, ports=None) -> float:
         for k, unit in enumerate(layout.units):
             if ports is not None and k not in ports:
                 continue
-            s = float(np.abs(w[:, :, k]).max() / unit.w_noload)
+            s = float(np.abs(w[:, :, k]).max() / unit.w_free)
             speed = max(speed, s)
             if s <= 1.0:
                 r = rows.unit_rows(unit, tau[:, :, k], w[:, :, k], case.dt)

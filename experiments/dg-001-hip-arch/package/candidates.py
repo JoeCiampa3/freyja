@@ -160,7 +160,11 @@ def build() -> dict:
                    "rotation_menu. t_pk entries are what-ifs.",
            "sizing_cases": [c.name for c in scorer_cases()], "search": {"seeds": list(SEEDS), "maxiter": MAXITER, "popsize": POPSIZE, "ratio_bounds": list(N)}, "cable_efficiency": layouts.CABLE_ETA,
            "pairs": {}, "rotation_menu": _yaw_menu()}
+    from hiparch import curves
+    charted = {k for k, v in UNITS.items() if v in curves.CALIB}
     for pid, a, b in LIST:
+        if catalog.BOUNDARY == "chart" and not ({a[0], b[0]} <= charted):
+            continue                                                   # under the chart boundary only the pairs whose units have a chart are rerun
         key = key_of(pid, a, b)
         frozen, _ = _pair(pid, a, b, "t_cont")
         whatif, lay = _pair(pid, a, b, "t_pk")

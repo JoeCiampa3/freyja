@@ -169,3 +169,75 @@ def test_identity_layout_gives_the_hinge_statistics_and_both_limbs_share_signs()
     pk = np.abs(c.tau).max(axis=1)
     for k, p in enumerate(("fe", "aa", "ier")):
         assert res["ports"][p]["cases"]["walk_1.4"]["peak_p95_nm"] == pytest.approx(np.percentile(pk[:, k], 95))
+
+
+# ---- the turned chain (hiparch/chain.py) ----------------------------------------------------------------------------------------------------
+
+def test_chain_model_rotation_is_mujocos():
+    """R(q) built from the three hinge axes against the model's own kinematics over the 590 sampled poses."""
+    fit = pytest.importorskip("hiparch.fit")
+    from hiparch import chain
+    _, ang, R = fit.hip_rotations()
+    assert np.abs(chain.model_rotation(np.radians(ang)) - R).max() < 1e-9
+
+
+def test_chain_at_zero_turn_is_the_model_and_keeps_power():
+    from hiparch import chain
+    rng = np.random.default_rng(3)
+    q = np.radians(rng.uniform([-30, -40, -44], [133, 25, 44], size=(50, 3)))
+    p, M = chain.solve(q, 0.0)
+    assert np.abs(p - q).max() < 1e-9 and np.abs(M - np.eye(3)).max() < 1e-9
+    for phi in (25.0, -25.0, 45.0):
+        p, M = chain.solve(q, phi)
+        b1, b2, b3 = chain.axes(phi)
+        R = chain.rot(b1, p[:, 0]) @ chain.rot(b2, p[:, 1]) @ chain.rot(b3, p[:, 2])
+        assert np.abs(R - chain.model_rotation(q)).max() < 1e-9                 # the mechanism's angles reach the model's orientation
+        qd, tau = rng.normal(size=(50, 3)), rng.normal(size=(50, 3))
+        pd = np.einsum("nij,nj->ni", M, qd)
+        tp = np.einsum("nji,nj->ni", np.linalg.inv(M), tau)
+        assert np.abs((pd * tp).sum(axis=1) - (qd * tau).sum(axis=1)).max() < 1e-9   # adr-0035 D8a: power in equals power out
+        h = 1e-6                                                               # the rate map is the derivative of the angle map
+        num = np.stack([(chain.solve(q + h * np.eye(3)[k], phi)[0] - chain.solve(q - h * np.eye(3)[k], phi)[0]) / (2 * h) for k in range(3)], axis=-1)
+        assert np.abs(num - M).max() < 1e-6
+
+
+def test_chain_at_the_zero_pose_is_the_constant_rotation():
+    from hiparch import chain, layouts
+    from hiparch.catalog import load
+    p, M = chain.solve(np.zeros((1, 3)), 30.0)
+    u = load("cubemars-ake90-8-kv35", 48)
+    J = layouts.rotated([u, u, u], psi_deg=30.0, eta=[1, 1, 1]).J
+    assert np.abs(M[0] - J).max() < 1e-12
+
+
+# ---- the vendor chart boundary (hiparch/curves.py) ------------------------------------------------------------------------------------------
+
+def test_chart_reads_the_printed_rated_point():
+    """The AK10-9 V3's chart at its rated torque gives the entry's rated speed (18 N m, 235 rpm): the calibration typed from the axis labels is right."""
+    from hiparch import curves, catalog
+    T, S = curves.read("cubemars-ak10-9-v3-kv60")
+    u = catalog.load("cubemars-ak10-9-v3-kv60", 48)
+    assert np.interp(u.t_cont, T, S) == pytest.approx(u.w_rated, rel=0.01)
+    for uid in curves.CALIB:
+        T, S = curves.read(uid)
+        assert np.all(np.diff(T) > 0) and np.all(np.diff(S) <= 1e-12) and T[0] == 0.0
+    T, S = curves.read("cubemars-ake90-8-kv35")                      # read by eye off the chart: 97 rpm at 108 N m, 54 rpm at 170 N m, 172 rpm at zero
+    assert np.interp(108.0, T, S) / curves.RPM == pytest.approx(97.0, abs=2.0)
+    assert np.interp(170.0, T, S) / curves.RPM == pytest.approx(54.0, abs=2.0)
+    assert S[0] / curves.RPM == pytest.approx(172.0, abs=2.5)
+
+
+def test_chart_boundary_in_a_unit():
+    from hiparch import catalog
+    a = catalog.load("cubemars-ake90-8-kv35", 48)
+    c = catalog.load("cubemars-ake90-8-kv35", 48, boundary="chart")
+    assert a.curve is None and c.curve is not None and a.w_free == a.w_noload and c.w_free < a.w_noload
+    w = np.array([0.0, 5.0, 10.0, c.w_free, c.w_free + 1.0])
+    tb = c.t_boundary(w)
+    assert tb[0] == pytest.approx(c.curve[0][-1]) and tb[-1] == 0.0 and tb[-2] == pytest.approx(0.0, abs=1e-9) and np.all(np.diff(tb) <= 1e-9)
+    assert float(np.interp(float(c.t_boundary(10.0)), c.curve[0], c.curve[1])) == pytest.approx(10.0, abs=1e-6)        # the trace read back
+    g = c.geared_by(3.0)
+    assert float(g.t_boundary(10.0 / 3.0)) == pytest.approx(3.0 * float(c.t_boundary(10.0)))
+    k = catalog.gang(c, 2)
+    assert float(k.t_boundary(10.0)) == pytest.approx(2.0 * float(c.t_boundary(10.0)))
+    assert catalog.load("cubemars-akh70-48-v1-kv41", 48, boundary="chart").curve is None                             # no chart in the catalog: the two-point line stays

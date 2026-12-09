@@ -7,9 +7,13 @@
 With the spine modules ("base", "r0047") the joint sphere is left out of the reserved term (the modules overlap any joint sphere as reserved today, results/fit_probe.json): those
 packs ask what the cans alone can do beside the modules.
 
-A pack is a list of cans, each owned by the pelvis or the thigh, free in position and direction (5 numbers a can), with the joint keep-out sphere at the hip joint centre. The search
-maximises `fit.slack` (the least of each term minus its requirement, the skin term at 5 mm) by scipy's differential evolution from a seed, then a Nelder-Mead refinement from the best
-point; the result is then verified at the fine sampling over all 590 poses and that verified row is what the file holds. A pack "fits" when its verified slack is >= 0.
+Owners. A pelvis can is fixed in the pelvis. A thigh can is fixed in the thigh's skin: for a main unit that means the thigh's shell above the rotation unit does not turn in
+internal-external rotation (the rotation hinge is a swivel lower in the thigh, a seam in the shell). A carrier can sits between the two-axis joint and the rotation hinge and assumes no
+seam: the whole thigh skin turns over it by the rotation range.
+
+A pack is a list of cans, each owned by the pelvis, the carrier or the thigh, free in position and direction (5 numbers a can), with the joint keep-out sphere at the hip joint centre. The search
+maximises `fit.slack` (the least of each term minus its requirement, the skin term at 5 mm) by scipy's differential evolution from two seeds (population 8 per dimension, 45
+generations, surface samples 12 mm apart, every 8th pose), then a Nelder-Mead refinement from each best point; the result is then verified at the fine sampling over all 590 poses and that verified row is what the file holds. A pack "fits" when its verified slack is >= 0.
 
 The cans' sizes come from catalog/actuators/ (diameter x length of the listed envelope). Cables, pulleys, structure, bearings and electronics are not placed: a pack that fits says the
 actuators and a joint of the stated radius have room, not that the mechanism is designed. Deterministic: seeded, sorted keys, no timestamps.
@@ -31,8 +35,9 @@ from hiparch import catalog, fit  # noqa: E402
 from study_load import UNITS, dump, rnd  # noqa: E402
 
 JOINT_RADIUS_MM = 45.0            # [design] the keep-out at the hip joint centre for the two-axis joint, its pulleys and bearings; 35 and 55 are run as a sensitivity
-SEARCH_EVERY = 6                  # a search samples every 6th pose (99 of 590); the verification all of them
+SEARCH_EVERY = 8                  # a search samples every 8th pose (74 of 590); the verification all of them
 BOUNDS = {"pelvis": ((-115.0, 115.0), (-80.0, 95.0), (-30.0, 98.0)), "thigh": ((-110.0, 110.0), (-85.0, 95.0), (None, 40.0))}
+BOUNDS["carrier"] = BOUNDS["thigh"]
 _W = {}
 
 
@@ -79,10 +84,10 @@ def pack(spec: dict) -> dict:
     b = bounds(spec)
     best = None
     for seed in spec.get("seeds", (1, 2)):
-        r = differential_evolution(_neg_slack, b, args=(spec, SEARCH_EVERY), seed=seed, maxiter=spec.get("maxiter", 150), popsize=spec.get("popsize", 12), tol=0.0, atol=0.0,
+        r = differential_evolution(_neg_slack, b, args=(spec, SEARCH_EVERY), seed=seed, maxiter=spec.get("maxiter", 45), popsize=spec.get("popsize", 8), tol=0.0, atol=0.0,
                                    mutation=(0.4, 1.0), recombination=0.8, polish=False, updating="immediate", init="sobol")
         evals = r.nfev
-        m = minimize(_neg_slack, r.x, args=(spec, SEARCH_EVERY), method="Nelder-Mead", options={"maxfev": 60 * len(b), "xatol": 0.05, "fatol": 0.01})
+        m = minimize(_neg_slack, r.x, args=(spec, SEARCH_EVERY), method="Nelder-Mead", options={"maxfev": 40 * len(b), "xatol": 0.05, "fatol": 0.01})
         x = np.clip(m.x, [lo for lo, _ in b], [hi for _, hi in b]) if m.fun < r.fun else r.x
         evals += m.nfev
         cand = {"seed": seed, "x": x, "search_slack_mm": -float(min(m.fun, r.fun)), "evaluations": int(evals)}
@@ -106,39 +111,39 @@ def specs(quick=False) -> list:
     def add(id_, cans, res, **kw):
         out.append({"id": id_, "cans": [list(c) for c in cans], "res": res, "joint_radius": JOINT_RADIUS_MM, **kw})
 
-    cls2 = (("PP", ("pelvis", "pelvis")), ("PT", ("pelvis", "thigh")), ("TT", ("thigh", "thigh")))
-    cls3 = (("PPP", ("pelvis",) * 3), ("PPT", ("pelvis", "pelvis", "thigh")), ("PTT", ("pelvis", "thigh", "thigh")), ("TTT", ("thigh",) * 3))
+    A, Y = "ake90-8", "ak80-64"
     # The rotation unit's can is the AK80-64's, 98 x 62 mm: the AK10-9 V3 has the same listed envelope, so one pack serves both.
-    # 1. how many AKE90-8 cans the right half of the pelvis holds, by reservation
-    for n in (1, 2, 3, 4):
-        for res in ("none", "base", "r0047"):
-            add(f"pelvis/ake90-8x{n}/{res}", [("pelvis", "ake90-8")] * n, res)
-    # 2. complete hips with two main units, by placement class, rotation unit in the thigh
-    for cls, owners in cls2:
+    # 1. how many AKE90-8 cans the right half of the pelvis holds, without and with the spine modules
+    for n in (1, 2, 3):
         for res in ("none", "r0047"):
-            add(f"hip/ake90-8x2+ak80-64/{cls}/{res}", [(owners[0], "ake90-8"), (owners[1], "ake90-8"), ("thigh", "ak80-64")], res, thigh_depth=250.0)
+            add(f"pelvis/{A}x{n}/{res}", [("pelvis", A)] * n, res)
+    # 2. complete hips with two main units, by placement class, the rotation unit in the thigh.
+    #    P pelvis; C carrier (no seam: the thigh's skin turns over the can); T thigh (the shell above the rotation unit does not turn: a seam)
+    for cls in ("PP", "PC", "CC", "PT", "TT"):
+        own = [{"P": "pelvis", "C": "carrier", "T": "thigh"}[c] for c in cls]
+        add(f"hip/{A}x2+{Y}/{cls}/none", [(own[0], A), (own[1], A), ("thigh", Y)], "none", thigh_depth=250.0)
+    for cls in ("PP", "PC"):
+        own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
+        add(f"hip/{A}x2+{Y}/{cls}/r0047", [(own[0], A), (own[1], A), ("thigh", Y)], "r0047", thigh_depth=250.0)
     # 3. complete hips with three main units (flexion doubled)
-    for cls, owners in cls3:
-        add(f"hip/ake90-8x3+ak80-64/{cls}/none", [(o, "ake90-8") for o in owners] + [("thigh", "ak80-64")], "none", thigh_depth=250.0)
-    # 4. how many cans the upper thigh holds within a depth below the hip joint centre
-    for unit in ("ake90-8", "akh70-16"):
-        for n in (1, 2, 3):
+    for cls in ("PPP", "PPC", "PCC", "PPT"):
+        own = [{"P": "pelvis", "C": "carrier", "T": "thigh"}[c] for c in cls]
+        add(f"hip/{A}x3+{Y}/{cls}/none", [(o, A) for o in own] + [("thigh", Y)], "none", thigh_depth=250.0)
+    # 4. how many AKE90-8 cans the upper thigh holds within a depth below the hip joint centre, on the carrier and in a seamed shell
+    for owner in ("carrier", "thigh"):
+        for n in (1, 2):
             for depth in (160.0, 250.0):
-                add(f"thigh/{unit}x{n}/d{depth:.0f}", [("thigh", unit)] * n, "none", thigh_depth=depth)
-    # 5. the smaller cans a bench T_rep could allow: two and four AKH70-16, two AKH70-48 (the earlier concept's pair)
-    for big, n in (("akh70-16", 2), ("akh70-48", 2)):
-        for cls, owners in cls2:
-            add(f"hip/{big}x2+ak80-64/{cls}/none", [(owners[0], big), (owners[1], big), ("thigh", "ak80-64")], "none", thigh_depth=250.0)
+                add(f"{owner}/{A}x{n}/d{depth:.0f}", [(owner, A)] * n, "none", thigh_depth=depth)
+    # 5. the smaller cans a bench T_rep could allow (AKH70-16), and the earlier concept's pair (AKH70-48)
+    for big in ("akh70-16", "akh70-48"):
+        for cls in ("PP", "PC"):
+            own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
+            add(f"hip/{big}x2+{Y}/{cls}/none", [(own[0], big), (own[1], big), ("thigh", Y)], "none", thigh_depth=250.0)
     # 6. the joint sphere as a sensitivity on the two-unit hip
     for rj in (35.0, 55.0):
-        for cls, owners in cls2:
-            out.append({"id": f"hip/ake90-8x2+ak80-64/{cls}/none/rj{rj:.0f}", "cans": [[owners[0], "ake90-8"], [owners[1], "ake90-8"], ["thigh", "ak80-64"]], "res": "none",
-                        "joint_radius": rj, "thigh_depth": 250.0})
-    # 7. the other cans in the pelvis, by reservation
-    for unit in ("akh70-16", "akh70-48", "ak80-64"):
-        for n in (1, 2, 3):
-            for res in ("none", "r0047"):
-                add(f"pelvis/{unit}x{n}/{res}", [("pelvis", unit)] * n, res)
+        for cls in ("PP", "PC"):
+            own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
+            out.append({"id": f"hip/{A}x2+{Y}/{cls}/none/rj{rj:.0f}", "cans": [[own[0], A], [own[1], A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0})
     if quick:
         out = [dict(s, maxiter=8, popsize=6, seeds=(1,)) for s in out if s["id"] in ("pelvis/akh70-16x1/none", "thigh/akh70-16x1/d160")]
     assert len({s["id"] for s in out}) == len(out)

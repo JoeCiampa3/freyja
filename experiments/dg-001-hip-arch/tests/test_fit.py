@@ -102,3 +102,20 @@ def test_a_thigh_part_turns_with_the_hip(world):
     r2 = fit.check([t, front], world, use_reserved=False)
     assert r2["terms"]["rom_pair"] < 0
     assert fit.gap(t, front, 3.0) > 100
+
+
+def test_a_carrier_part_does_not_follow_rotation(world):
+    """On the thigh's axis a carrier part and a thigh part are the same thing; off the axis the thigh's skin turns over the carrier part and its range margin can only be lower."""
+    on_t = fit.can("t", "thigh", 60, 40, (0, 0, -150), (0, 0, 1))
+    on_c = fit.can("c", "carrier", 60, 40, (0, 0, -150), (0, 0, 1))
+    a, b = fit.check([on_t], world, use_reserved=False), fit.check([on_c], world, use_reserved=False)
+    assert b["terms"]["rom_skin"] == pytest.approx(a["terms"]["rom_skin"], abs=0.3)          # a round can on the axis: equal but for the sampling of the ring
+    off_t = fit.can("t", "thigh", 60, 40, (35, 0, -150), (0, 0, 1))
+    off_c = fit.can("c", "carrier", 60, 40, (35, 0, -150), (0, 0, 1))
+    a, b = fit.check([off_t], world, use_reserved=False), fit.check([off_c], world, use_reserved=False)
+    assert a["terms"]["rom_skin"] == pytest.approx(a["terms"]["skin"], abs=1e-6)
+    assert b["terms"]["rom_skin"] < a["terms"]["rom_skin"] - 1.0
+    # a thigh part beside the carrier part: clear at the neutral pose, met when the thigh turns 44 degrees about its axis
+    side = fit.can("s", "thigh", 30, 40, (0, 52, -150), (0, 0, 1))
+    r = fit.check([off_c, side], world, use_reserved=False)
+    assert fit.gap(off_c, side, 3.0) > 5.0 and r["terms"]["rom_pair"] < 0.0

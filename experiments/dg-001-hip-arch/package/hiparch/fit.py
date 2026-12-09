@@ -1,7 +1,8 @@
 """dg-001-hip-arch, verdict F: do the parts of a hip layout sit inside the sculpted skin, clear of each other, of the reserved spine modules and of the other hip, over the hip's range.
 
 Frame H. Origin the right hip joint centre (HJC), axes the model's at q = 0 (x anterior, y left, z up), mm: the thigh_R segment frame of the envelope at the neutral pose. The pelvis
-slab is 0 <= z <= 98.06 in H, the thigh slab -399.6 <= z <= 0, the midline is the plane y = +87.8. A thigh-owned part turns about the origin with the hip; a pelvis-owned part does not.
+slab is 0 <= z <= 98.06 in H, the thigh slab -399.6 <= z <= 0, the midline is the plane y = +87.8. A thigh-owned part turns about the origin with the hip; a pelvis-owned part does not;
+a carrier-owned part sits on the link between the two-axis joint and the rotation hinge, so it follows flexion and adduction and the thigh turns about its long axis under it.
 
 The skin is the envelope's cached signed-distance fields (`data/envelope/cache/{pelvis,thigh_R,abdomen}.npz`, 2 mm voxels, positive inside), read through `tools/envelope/field.Segment`
 and combined by the rule of `tools/envelope/oracle.clearance_union`: a point takes the value of the part whose slab holds it (the larger where two do), and the nearest part's where none
@@ -37,7 +38,7 @@ CACHE = REPO / "data" / "envelope" / "cache"
 RESERVED = REPO / "data" / "envelope" / "reserved" / "pelvis.yaml"
 SKIN_REQUIRED_MM = 5.0            # frozen: the envelope thickness t (docs/agents/frozen.md)
 HJC_X_0047_MM = 43.47             # adr-0047 D1: thigh_right_pos_x after the sheet edit (56.94 at the base commit)
-SEARCH_SPACING_MM = 9.0           # surface sample spacing inside a search [design: speed]; verification uses VERIFY_SPACING_MM
+SEARCH_SPACING_MM = 12.0          # surface sample spacing inside a search [design: speed]; verification uses VERIFY_SPACING_MM
 VERIFY_SPACING_MM = 3.0
 
 
@@ -46,7 +47,7 @@ VERIFY_SPACING_MM = 3.0
 @dataclass(frozen=True)
 class Part:
     name: str
-    owner: str                    # "pelvis", "thigh" or "joint" (the sphere at the HJC)
+    owner: str                    # "pelvis", "thigh", "carrier" (follows flexion and adduction, not rotation) or "joint" (the sphere at the HJC)
     kind: str                     # "cylinder" or "sphere"
     diameter: float
     length: float = 0.0
@@ -166,7 +167,7 @@ def hip_rotations(model=None):
 class World:
     """The skin fields in H, the reserved spine modules and the sampled hip range."""
 
-    def __init__(self, cache=CACHE, reserved=RESERVED, hjc_x_mm=None, rotations=None):
+    def __init__(self, cache=CACHE, reserved=RESERVED, hjc_x_mm=None):
         self.segs = {n: field.Segment.load(Path(cache) / f"{n}.npz") for n in ("pelvis", "thigh_R", "abdomen")}
         o = {n: np.asarray(s.meta["origin_xyz"], float) for n, s in self.segs.items()}
         self.off = {n: o[n] - o["thigh_R"] for n in o}                 # each segment frame's origin in H
@@ -176,9 +177,7 @@ class World:
         self.hjc_x_base = float(self.segs["pelvis"].meta["model_hjc_x_mm"])
         self.hjc_x = self.hjc_x_base if hjc_x_mm is None else float(hjc_x_mm)
         self.reserved = self._reserved(reserved)
-        self.angles, self.R = (None, None)
-        if rotations is not None:
-            self.angles, self.R = rotations
+        self.angles, self.R, self.R12, self.R3 = None, None, None, None
 
     def _reserved(self, path):
         """The reserved modules as (Part, clearance) in H. They are given in the pelvis model frame, whose origin is `hjc_x` behind the HJC: under adr-0047 the skin and the HJC stay
@@ -195,8 +194,16 @@ class World:
         return out
 
     def with_rotations(self, model=None, every: int = 1):
+        """Sample the hip range. R is the thigh in the pelvis; R12 the carrier (the link between the two main axes' joint and the rotation hinge: it follows flexion and adduction
+        and not rotation) in the pelvis; R3 the thigh in the carrier (rotation about the thigh's axis), R = R12 R3, built from the model's hinge axes (hiparch/chain.py)."""
+        from . import chain
         _, ang, R = hip_rotations(model)
-        self.angles, self.R = ang[::every], R[::every]
+        q = np.radians(ang)
+        R12 = chain.rot(chain.A1, q[:, 0]) @ chain.rot(chain.A2, q[:, 1])
+        R3 = chain.rot(chain.A3, q[:, 2])
+        if np.abs(R12 @ R3 - R).max() > 1e-9:
+            raise ValueError("the hinge axes of hiparch/chain.py do not reproduce the model's hip rotations")
+        self.angles, self.R, self.R12, self.R3 = ang[::every], R[::every], R12[::every], R3[::every]
         return self
 
     def skin(self, P, R=None) -> np.ndarray:
@@ -233,6 +240,7 @@ def check(parts, world: World, spacing=VERIFY_SPACING_MM, use_reserved=True, thi
     pts = {p.name: surface(p, spacing) for p in parts}
     pel = [p for p in parts if p.owner == "pelvis"]
     thi = [p for p in parts if p.owner == "thigh"]
+    car = [p for p in parts if p.owner == "carrier"]
     jnt = [p for p in parts if p.owner == "joint"]
     t = {"skin": np.inf, "slab": np.inf, "pair": np.inf, "mirror": np.inf, "reserved": np.inf, "rom_pair": np.inf, "rom_skin": np.inf}
     where = {}
@@ -247,14 +255,14 @@ def check(parts, world: World, spacing=VERIFY_SPACING_MM, use_reserved=True, thi
     depth = world.thigh_length if thigh_depth_mm is None else float(thigh_depth_mm)
     for p in pel:
         take("slab", world.z_top - z_extent(p)[1], p.name)
-    for p in thi:
+    for p in thi + car:
         take("slab", z_extent(p)[0] + depth, p.name)
-    for group in (pel, thi):
+    for group in (pel, thi, car):
         for i, a in enumerate(group):
             for b in group[i + 1:]:
                 take("pair", gap(a, b, spacing, pts[a.name], pts[b.name]), f"{a.name}|{b.name}")
     for j in jnt:
-        for p in pel + thi:
+        for p in pel + thi + car:
             take("pair", gap(j, p, spacing, pts[j.name], pts[p.name]), f"{j.name}|{p.name}")
     for i, a in enumerate(pel):
         for b in pel[i:]:
@@ -266,27 +274,36 @@ def check(parts, world: World, spacing=VERIFY_SPACING_MM, use_reserved=True, thi
             for p in pel + (jnt if joint_reserved else []):
                 take("reserved", gap(p, r, spacing, pts[p.name], pr) - clear, f"{p.name}|{r.name}")
     if rom and world.R is not None:
-        R = world.R
+        n = len(world.R)
+        eye = np.broadcast_to(np.eye(3), (n, 3, 3))
+        # per moving owner: its rotation in the pelvis (to H) and the thigh's rotation relative to it
+        frames = {"thigh": (world.R, eye), "carrier": (world.R12, world.R3)}
         fixed = pel + ([r for r, _ in world.reserved] if use_reserved else [])
         clear = [0.0] * len(pel) + ([c for _, c in world.reserved] if use_reserved else [])
-        for p in thi:
-            X = np.einsum("pij,nj->pni", R, pts[p.name])                    # (poses, points, 3) in H
-            flat = X.reshape(-1, 3)
-            s = world.skin_both(flat, np.tile(pts[p.name], (len(R), 1))).reshape(len(R), -1).min(axis=1)
-            take("rom_skin", s.min(), f"{p.name}@{int(s.argmin())}")
+
+        def over_range(a, pa, b, pb, Rab):
+            """Least sampled distance per pose between part a and part b, where a point x of a's frame is Rab[k] x in b's frame."""
+            d = sdf(b, np.einsum("pij,nj->pni", Rab, pa).reshape(-1, 3)).reshape(n, -1).min(axis=1)
+            return np.minimum(d, sdf(a, np.einsum("pji,nj->pni", Rab, pb).reshape(-1, 3)).reshape(n, -1).min(axis=1))
+
+        for p in thi + car:
+            RH, RT = frames[p.owner]
+            XH = np.einsum("pij,nj->pni", RH, pts[p.name]).reshape(-1, 3)                 # in H
+            XT = np.einsum("pji,nj->pni", RT, pts[p.name]).reshape(-1, 3)                 # in the thigh's frame
+            sk = world.skin_both(XH, XT).reshape(n, -1).min(axis=1)
+            take("rom_skin", sk.min(), f"{p.name}@{int(sk.argmin())}")
             for f, c in zip(fixed, clear):
-                d = sdf(f, flat).reshape(len(R), -1).min(axis=1)
-                # the other direction: the fixed part's surface in the turned part, done in the thigh frame (x_t = R^T x_H)
-                pf = surface(f, spacing)
-                back = np.einsum("pji,nj->pni", R, pf).reshape(-1, 3)
-                d = np.minimum(d, sdf(p, back).reshape(len(R), -1).min(axis=1))
-                term = "reserved" if c > 0 else "rom_pair"
-                take(term, d.min() - c, f"{p.name}|{f.name}@{int(d.argmin())}")
+                d = over_range(p, pts[p.name], f, surface(f, spacing), RH)
+                take("reserved" if c > 0 else "rom_pair", d.min() - c, f"{p.name}|{f.name}@{int(d.argmin())}")
+        for c_ in car:                                                                   # a carrier part against a thigh part: the thigh turns about its axis under it
+            for th in thi:
+                d = over_range(th, pts[th.name], c_, pts[c_.name], world.R3)
+                take("rom_pair", d.min(), f"{c_.name}|{th.name}@{int(d.argmin())}")
         for p in pel + jnt:
-            below = pts[p.name][pts[p.name][:, 2] < 25.0]                   # only points near or below the hip plane can meet the turned thigh's skin
+            below = pts[p.name][pts[p.name][:, 2] < 0.0]                    # a point at or above the hip plane is held by the pelvis's slab at every pose: only points below it can lose margin
             if len(below):
-                back = np.einsum("pji,nj->pni", R, below).reshape(-1, 3)    # the same points in the turned thigh's frame
-                take("rom_skin", world.skin_both(np.tile(below, (len(R), 1)), back).min(), p.name)
+                back = np.einsum("pji,nj->pni", world.R, below).reshape(-1, 3)    # the same points in the turned thigh's frame
+                take("rom_skin", world.skin_both(np.tile(below, (n, 1)), back).min(), p.name)
     req = {"skin": SKIN_REQUIRED_MM, "slab": 0.0, "pair": 0.0, "mirror": 0.0, "reserved": 0.0, "rom_pair": 0.0}
     slack = min((t[k] - req[k], k) for k in req if np.isfinite(t[k]))
     return {"terms": {k: (None if not np.isfinite(v) else v) for k, v in t.items()}, "where": where, "slack_mm": slack[0], "binding": slack[1], "m_F": t["skin"]}

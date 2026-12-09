@@ -66,9 +66,16 @@ def rnd(x, n=4):
     return x
 
 
+def result_name(name: str) -> str:
+    """Results scored with the vendor-chart boundary carry `_chart` in their name."""
+    return name if catalog.BOUNDARY == "two_point" else name.replace(".json", f"_{catalog.BOUNDARY}.json")
+
+
 def dump(name: str, doc: dict) -> Path:
     RESULTS.mkdir(exist_ok=True)
-    p = RESULTS / name
+    if isinstance(doc, dict):
+        doc = dict(doc, boundary=catalog.BOUNDARY)
+    p = RESULTS / result_name(name)
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rnd(doc), indent=1, sort_keys=True) + "\n")
     return p
@@ -132,7 +139,7 @@ def families_doc(jobs: int, units=("akh70-16", "akh70-48", "ake90-8", "ak10-9", 
                  fams=("serial", "diff", "rotated45", "rotated", "planar", "full"), seeds=(1, 2), maxiter=40, popsize=10, name="families.json") -> dict:
     """Runs are written as they finish, and a rerun keeps the runs the file already holds (same key, same search settings)."""
     settings = {"optimizer": "scipy differential_evolution, updating immediate, polish off", "maxiter": maxiter, "popsize": popsize, "seeds": list(seeds)}
-    path = RESULTS / name
+    path = RESULTS / result_name(name)
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     done = {f"{r['unit']}|{r['trep']}|{r['family']}|{r['seed']}": r for r in old.get("runs", [])} if old.get("search") == settings else {}
     tasks = [{"unit": u, "trep": tr, "family": f, "seed": s, "maxiter": maxiter, "popsize": popsize}
@@ -167,9 +174,10 @@ def sweep_doc(ratios=None, gangs=(1, 2, 3)) -> dict:
     cs = cases()
     out = {"note": "u = the largest closing-row utilization of that hinge's port over the two sizing cases, at the best external ratio of the grid; u <= 1 passes",
            "ratios": [float(ratios[0]), float(ratios[-1]), len(ratios)], "units": {}, "skipped": {}}
+    from hiparch import curves
     for path in sorted(catalog.CATALOG.glob("*.md")):
-        if path.name.startswith("_"):
-            continue
+        if path.name.startswith("_") or (catalog.BOUNDARY == "chart" and path.stem not in curves.CALIB):
+            continue                                                   # under the chart boundary only the units with a chart are rerun
         d = catalog.front_matter(path)
         if not (d["integration"]["gearbox"] and d["integration"]["housed"]):
             out["skipped"][path.stem] = "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)"
@@ -237,7 +245,9 @@ def main(argv=None) -> int:
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--quick", action="store_true", help="a smoke run: one seed, few generations (not for results)")
     ap.add_argument("--units", default="ake90-8,ak10-9,akh70-16,akh70-48,ak80-64", help="families: the units, in the order they are searched")
+    ap.add_argument("--boundary", choices=("two_point", "chart"), default="two_point", help="chart: the vendor chart's speed trace for the units that have one (hiparch/curves.py)")
     ns = ap.parse_args(argv)
+    catalog.BOUNDARY = ns.boundary
     if ns.what == "demand":
         print(dump("demand.json", demand_doc()))
     elif ns.what == "sweep":
