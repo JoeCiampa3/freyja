@@ -1,0 +1,8 @@
+name,x1_from_hjc_x_mm,y1_mm,z1_from_cjc_z_mm,x2_from_hjc_x_mm,y2_mm,z2_from_cjc_z_mm,radius_mm,note
+shoulder_channel_right,-5.07,-193.07,-77.86,7.75,-136.09,-64.11,28.55,adr-0025 D8(a): the ball swept 60 mm medially along the member; keep modules 5 mm clear (ticket gate 3)
+clavicle_member_right,32.73,-25.00,-37.30,-5.07,-193.07,-77.86,13.36,"adr-0025 D6(b), c = 25 mm: the member capsule the skin allows (room.json, off state)"
+shoulder_channel_left,-5.07,193.07,-77.86,7.75,136.09,-64.11,28.55,adr-0025 D8(a): the ball swept 60 mm medially along the member; keep modules 5 mm clear (ticket gate 3)
+clavicle_member_left,32.73,25.00,-37.30,-5.07,193.07,-77.86,13.36,"adr-0025 D6(b), c = 25 mm: the member capsule the skin allows (room.json, off state)"
+spine_tube_ljc_tjc,-35.31,0.00,-447.91,1.72,0.00,-325.82,28.00,[design] 28 mm tube on the sculpt-stance joint line (adr-0040); the committed corridor's 56 mm diameter
+spine_tube_tjc_cjc,1.72,0.00,-325.82,23.70,0.00,3.47,28.00,[design] 28 mm tube on the sculpt-stance joint line (adr-0040); the committed corridor's 56 mm diameter
+spine_tube_ljc_tjc_after_adr0047,-22.13,0.00,-450.71,1.69,0.00,-325.37,28.00,"predicted with the HJC 13.47 mm back (adr-0047), until fy envelope trunk-joints is rerun"

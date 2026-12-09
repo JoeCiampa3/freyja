@@ -58,12 +58,14 @@ def light(T: Trunk, mods, gate: str) -> tuple:
     """(objective, ok): the least exact skin margin, and whether the exact gates of `gate` hold."""
     s = T.score(mods, None, heavy=False)
     ok = s["feasible"]
+    gate, _, r = gate.partition("@")                       # "g3_full_tube@20": the same gate with another tube radius (run_tube.py)
+    tube_r = float(r) if r else TUBE_R
     gi = GATES.index(gate)
     if ok and gi >= 1:
         ok = (not s["cap_crossed"]) and T.member_radius(mods) >= MEMBER_MIN
     if ok and gi >= 2:
         tb = T.tube(mods)
-        ok = tb["module_radius_lumbar_mm"] >= TUBE_R and (gi < 3 or tb["module_radius_full_mm"] >= TUBE_R)
+        ok = tb["module_radius_lumbar_mm"] >= tube_r and (gi < 3 or tb["module_radius_full_mm"] >= tube_r)
     return s["s1_skin_margin_mm"], bool(ok)
 
 

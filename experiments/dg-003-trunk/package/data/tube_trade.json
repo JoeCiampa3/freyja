@@ -1,0 +1,494 @@
+{
+ "generated_by": "experiments/dg-003-trunk/package/run_tube.py",
+ "radii_mm": [
+  0.0,
+  8.0,
+  12.0,
+  16.0,
+  20.0,
+  24.0,
+  28.0
+ ],
+ "rows": [
+  {
+   "axes": [
+    "x",
+    "z",
+    "z"
+   ],
+   "channel_gap_min_mm": 20.01,
+   "column_best_min_diameter_mm": 18.0,
+   "holds_exactly": true,
+   "module_radius_full_adr0047_mm": 0.06,
+   "module_radius_full_mm": 0.01,
+   "modules": [
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -20.81,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      53.94,
+      0.0,
+      -274.0
+     ],
+     "channel_gap_mm": 176.67,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 25.65,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -46.33,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -0.06,
+      -55.07,
+      -137.0
+     ],
+     "channel_gap_mm": 20.01,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 41.43,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -46.33,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -0.06,
+      55.07,
+      -137.0
+     ],
+     "channel_gap_mm": 20.01,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 41.44,
+     "slab_overrun_mm": 0.0
+    }
+   ],
+   "name": "R 0: S1 thorax mid + thorax pair, axes x/z",
+   "rest_density_thorax_kg_per_l": 1.0427,
+   "s1_skin_margin_mm": 25.65,
+   "s3_member_radius_mm": 13.36,
+   "tube_radius_mm": 0.0,
+   "workbench_mm": [
+    [
+     110.88,
+     0.0,
+     1155.84
+    ],
+    [
+     56.88,
+     -55.07,
+     1292.84
+    ],
+    [
+     56.88,
+     55.07,
+     1292.84
+    ]
+   ]
+  },
+  {
+   "axes": [
+    "y",
+    "x",
+    "x"
+   ],
+   "channel_gap_min_mm": 71.74,
+   "column_best_min_diameter_mm": 0.0,
+   "holds_exactly": true,
+   "module_radius_full_adr0047_mm": 0.04,
+   "module_radius_full_mm": 0.09,
+   "modules": [
+    {
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -8.06,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      60.94,
+      0.0,
+      -199.0
+     ],
+     "channel_gap_mm": 109.62,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 12.64,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -18.81,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      55.94,
+      0.0,
+      -301.0
+     ],
+     "channel_gap_mm": 199.77,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": true,
+     "skin_margin_mm": 19.51,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -68.92,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -33.06,
+      0.0,
+      -115.0
+     ],
+     "channel_gap_mm": 71.74,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 12.57,
+     "slab_overrun_mm": 0.0
+    }
+   ],
+   "name": "R 0: S2 midline thorax x3, axes y/x/x",
+   "rest_density_thorax_kg_per_l": 1.0358,
+   "s1_skin_margin_mm": 12.57,
+   "s3_member_radius_mm": 13.36,
+   "tube_radius_mm": 0.0,
+   "workbench_mm": [
+    [
+     117.88,
+     0.0,
+     1230.84
+    ],
+    [
+     112.88,
+     0.0,
+     1128.84
+    ],
+    [
+     23.88,
+     0.0,
+     1314.84
+    ]
+   ]
+  },
+  {
+   "axes": [
+    "x",
+    "z",
+    "z"
+   ],
+   "channel_gap_min_mm": 10.65,
+   "column_best_min_diameter_mm": 19.540659228538015,
+   "holds_exactly": true,
+   "module_radius_full_adr0047_mm": 8.11,
+   "module_radius_full_mm": 8.05,
+   "modules": [
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -12.81,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      61.94,
+      0.0,
+      -275.0
+     ],
+     "channel_gap_mm": 177.88,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 17.72,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -48.22,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -8.06,
+      -59.07,
+      -125.0
+     ],
+     "channel_gap_mm": 10.65,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 37.26,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -48.22,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -8.06,
+      59.07,
+      -125.0
+     ],
+     "channel_gap_mm": 10.65,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 37.26,
+     "slab_overrun_mm": 0.0
+    }
+   ],
+   "name": "R 8: S1 thorax mid + thorax pair, axes x/z",
+   "rest_density_thorax_kg_per_l": 1.0423,
+   "s1_skin_margin_mm": 17.72,
+   "s3_member_radius_mm": 13.36,
+   "tube_radius_mm": 8.0,
+   "workbench_mm": [
+    [
+     118.88,
+     0.0,
+     1154.84
+    ],
+    [
+     48.88,
+     -59.07,
+     1304.84
+    ],
+    [
+     48.88,
+     59.07,
+     1304.84
+    ]
+   ]
+  },
+  {
+   "axes": [
+    "x",
+    "z",
+    "z"
+   ],
+   "channel_gap_min_mm": 9.73,
+   "column_best_min_diameter_mm": 27.120439557122072,
+   "holds_exactly": true,
+   "module_radius_full_adr0047_mm": 12.1,
+   "module_radius_full_mm": 12.04,
+   "modules": [
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -8.81,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      65.94,
+      0.0,
+      -275.0
+     ],
+     "channel_gap_mm": 178.18,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 13.72,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -50.26,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -8.06,
+      -63.07,
+      -129.0
+     ],
+     "channel_gap_mm": 9.73,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 35.21,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -50.26,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -8.06,
+      63.07,
+      -129.0
+     ],
+     "channel_gap_mm": 9.73,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 35.21,
+     "slab_overrun_mm": 0.0
+    }
+   ],
+   "name": "R 12: S1 thorax mid + thorax pair, axes x/z",
+   "rest_density_thorax_kg_per_l": 1.0423,
+   "s1_skin_margin_mm": 13.72,
+   "s3_member_radius_mm": 13.36,
+   "tube_radius_mm": 12.0,
+   "workbench_mm": [
+    [
+     122.88,
+     0.0,
+     1154.84
+    ],
+    [
+     48.88,
+     -63.07,
+     1300.84
+    ],
+    [
+     48.88,
+     63.07,
+     1300.84
+    ]
+   ]
+  },
+  {
+   "axes": [
+    "x",
+    "z",
+    "z"
+   ],
+   "channel_gap_min_mm": 9.63,
+   "column_best_min_diameter_mm": 34.22154055254967,
+   "holds_exactly": true,
+   "module_radius_full_adr0047_mm": 16.09,
+   "module_radius_full_mm": 16.03,
+   "modules": [
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -4.81,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      69.94,
+      0.0,
+      -275.0
+     ],
+     "channel_gap_mm": 178.55,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 9.72,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -52.3,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -8.06,
+      -67.07,
+      -133.0
+     ],
+     "channel_gap_mm": 9.63,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 31.25,
+     "slab_overrun_mm": 0.0
+    },
+    {
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "body": "thorax",
+     "cap_excess_mm": -52.3,
+     "cap_volume_share": 0.0,
+     "centre_mm": [
+      -8.06,
+      67.07,
+      -133.0
+     ],
+     "channel_gap_mm": 9.63,
+     "crosses_lsj_plane": false,
+     "crosses_tj_plane": false,
+     "skin_margin_mm": 31.24,
+     "slab_overrun_mm": 0.0
+    }
+   ],
+   "name": "R 16: S1 thorax mid + thorax pair, axes x/z",
+   "rest_density_thorax_kg_per_l": 1.0423,
+   "s1_skin_margin_mm": 9.72,
+   "s3_member_radius_mm": 13.36,
+   "tube_radius_mm": 16.0,
+   "workbench_mm": [
+    [
+     126.88,
+     0.0,
+     1154.84
+    ],
+    [
+     48.88,
+     -67.07,
+     1296.84
+    ],
+    [
+     48.88,
+     67.07,
+     1296.84
+    ]
+   ]
+  }
+ ]
+}

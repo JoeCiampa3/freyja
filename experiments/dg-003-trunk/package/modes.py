@@ -2,7 +2,8 @@
 
 Inputs: `package/data/root_walk_treadmill.{npy,json}` and `_q0.npy` (the pelvis motion of every retargeted stride of `walk_treadmill`, method A_filtered,
 exported on Joe's PC by `export_root.py`), the generated model, and, for one cross-check only, the hip goal's `trials_walk_treadmill_cr.npy`
-(branch exp/daedalus-dg-001-hip-arch, read with `git show` into a temp file: the lumbosacral hinges under the pipeline's own counter_rotate).
+(branch exp/daedalus-dg-001-hip-arch, commit 6b4215d; copied unchanged to `package/data/hip_cr_walk_treadmill.npy`: the lumbosacral hinges under the
+pipeline's own counter_rotate, same stride order).
 
 The lumbosacral torque of a prescribed motion is the inverse dynamics of the bodies above the joint only (`sim/scripts/dynamics.inverse_frame`, the pipeline's
 own call): it depends on the pelvis motion and on what the three hinges do, not on the legs or the ground forces. So any trunk mode can be recomputed here from the
@@ -67,6 +68,9 @@ def load_root(data_dir: Path = HERE / "data"):
 
 
 def load_hip_cr(path=None):
+    local = HERE / "data" / "hip_cr_walk_treadmill.npy"       # a copy of the hip goal's file (sha256 70af6d82..., its commit 6b4215d), so the check runs without git
+    if path is None and local.exists():
+        path = local
     if path:
         return np.load(path).astype(float)
     with tempfile.TemporaryDirectory() as td:
