@@ -127,3 +127,11 @@ Daedalus and the coordinator decide in-run, no card mid-run, Joe reviews the fin
   stated intent is the only source, and a candidate he would reject on sight is not a result. The crossing is costed in the report as the ticket
   requires.
 - Order: B1, A1, B2, A2, B3, B4, A5. The spine placement goes first because Joe's CAD session waits on it.
+
+## Amendment in P2 (2026-12-09, Daedalus, under the same standing rule)
+
+A4 was pruned because no stride data existed in the cloud. At 01:52 UTC the coordinator reported that the hip goal had exported per-stride trials
+on Joe's PC. A4 is revived in this form: `package/export_root.py` exports the pelvis motion of every stride (run on the PC by the hip thread,
+read-only on the pipeline), and `package/modes.py` recomputes the lumbosacral rows of any trunk mode from it in the cloud. Its kill criterion,
+written before the run: the rigid mode must reproduce the exported pipeline torques to 0.01 N m and the hip goal's counter_rotate torques to
+0.1 N m, or nothing else is read from it. A3 stays pruned. Nothing else in the plan changed.

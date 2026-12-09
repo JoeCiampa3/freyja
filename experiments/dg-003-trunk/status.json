@@ -13,8 +13,8 @@
       "id": "A1",
       "title": "Extract audit of the three trunk modes",
       "idea": "The lumbosacral rows of the tracked gait extract and the static rows, per hinge and mode, against the reference module's ratings with adr-0009's balance factor.",
-      "state": "approved",
-      "why": "The base of the trunk-mode record.",
+      "state": "promising",
+      "why": "Reproduced exactly from the stride export; every row is in package/data/modes.json.",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -24,8 +24,8 @@
       "id": "A2",
       "title": "What the sagittal lumbosacral row is made of",
       "idea": "Mass, centre of mass and inertia above the lumbosacral joint on the model; gravity torque against trunk pitch; torque per unit pelvis acceleration.",
-      "state": "approved",
-      "why": "No mode moves lsj_fe, and it is the largest row.",
+      "state": "promising",
+      "why": "Rigid lsj_fe at 1.4 m/s: gravity mean 18.7 N m, gravity plus linear acceleration p95 56.8, full 97.0; the pelvis pitch acceleration is the largest part.",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -44,8 +44,8 @@
       "id": "A4",
       "title": "Recompute the strides with a sagittal mode and RMS",
       "idea": "Rerun the gait strides on Joe's PC with an upright-trunk sagittal mode and a time-weighted RMS.",
-      "state": "pruned",
-      "why": "The Camargo strides are not in the cloud and the change is outside the goal's write scope; first next check of the report.",
+      "state": "promising",
+      "why": "Revived in P2 (ledger): the hip goal exported strides on the PC, so the pelvis motion was exported the same way and the modes recomputed in the cloud. Level trunk: lsj_fe p95 55.5 N m at 1.6 m/s against 119.4 rigid.",
       "athena": null,
       "links": []
     },
@@ -53,8 +53,8 @@
       "id": "A5",
       "title": "Literature placement of the modes",
       "idea": "Published lumbosacral net moments in walking, scaled to 65 kg, beside the three modes.",
-      "state": "approved",
-      "why": "An independent cross-check, bounded at 30 minutes.",
+      "state": "promising",
+      "why": "One source with numbers (Sibson 2024, RMS moments): the level mode lateral RMS 7.7 N m sits inside the human 7.6 to 9.7 N m; rigid is 4 to 5 times it.",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -64,8 +64,8 @@
       "id": "A6",
       "title": "Baseline audit of the committed placements (B1)",
       "idea": "Score the committed pelvis and thorax arrangements on the ticket's vector and the shoulder channel rule.",
-      "state": "approved",
-      "why": "The harness's own test.",
+      "state": "promising",
+      "why": "Harness reproduces the committed numbers; the committed thorax placement fails the shoulder channel gate (-0.2 mm against 5 mm).",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -75,8 +75,8 @@
       "id": "A7",
       "title": "One body, free orientation and height (B2)",
       "idea": "Three modules in one body with 13 axis directions and free heights.",
-      "state": "approved",
-      "why": "Drops the two assumptions of fy envelope reserve.",
+      "state": "promising",
+      "why": "Free axes: three modules in the thorax at 48.0 mm of skin margin (committed 14.2), lateral axes.",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -86,8 +86,8 @@
       "id": "A8",
       "title": "Split across bodies and the column (B3)",
       "idea": "Modules in different bodies, including the midline column.",
-      "state": "approved",
-      "why": "Spreads 4.2 kg over the bodies.",
+      "state": "promising",
+      "why": "Splits and midline stacks scored; pelvis midline plus thorax pair reaches 50.8 mm.",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -97,8 +97,8 @@
       "id": "A9",
       "title": "Shortlist under the keep-outs and the CAD hand-over (B4)",
       "idea": "Shoulder channel, breast cap and spine tube on; non-dominated candidates as Fusion parameter rows.",
-      "state": "approved",
-      "why": "Joe's CAD session waits on it.",
+      "state": "running",
+      "why": "Keep-outs on: with a 28 mm tube along the whole spine line no midline module fits in the thorax; best is a thorax pair plus a pelvis midline module, 28.3 mm.",
       "athena": null,
       "links": [
         "experiments/dg-003-trunk/proposal.md"
@@ -110,8 +110,12 @@
   "rounds": 0,
   "clock": {
     "p1-explore": {
-      "minutes": 75,
+      "minutes": 12,
       "turns": 45
+    },
+    "p2-execute": {
+      "minutes": 52,
+      "turns": 60
     }
   },
   "updated_commit": "dd2b1cdd42a0"

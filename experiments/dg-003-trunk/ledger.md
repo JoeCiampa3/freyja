@@ -2,7 +2,7 @@
 
 Daedalus's attempt log. Athena never reads it.
 
-## P1 (2026-12-09, 01:41 to 02:55 UTC)
+## P1 (2026-12-09, 01:41 to 01:53 UTC)
 
 - Branch: the session's harness allows pushes to `claude/project-thread-hkay5v` only, so the goal runs there, not on `exp/daedalus-dg-003-trunk`
   (the app's Agents tab reads `exp/daedalus-*` refs and will not show this status file). Charter deviation, recorded.
@@ -12,3 +12,40 @@ Daedalus's attempt log. Athena never reads it.
 - Coarse single-module margin fields on the union skin field (7 mm surface samples, voxel-rounded shifts, 3 s per axis): one module fits with
   42 to 53 mm of margin on the midline in every body and for every axis tried; the lateral axis is best (53.0 mm in the thorax at z = -153).
 - Coordinator's design input 01:46 UTC: adr-0047 accepted, HJC x 56.94 -> 43.47 mm from the LSJ once the sheet edit lands; main still has 56.94.
+
+## P2 (from 01:53 UTC)
+
+- Clock correction: P1 ran 01:41 to 01:53 UTC (12 minutes by the commit times), not the 75 minutes first written into status.json. Fixed there.
+- 01:52 UTC, coordinator: the hip goal exported per-stride trials on Joe's PC. That removes P1's reason for pruning A4 (no stride data in the cloud).
+  Change of plan, decided in-run: `export_root.py` (the pelvis motion of every stride) written here, run on the PC by the hip thread (commit 42295d3,
+  1285 strides), and the trunk modes recomputed in the cloud from it (`modes.py`). A4 is revived in that form; A3 stays pruned.
+- B1 (`run_b1.py`). Harness against committed numbers: inner volumes identical (14.478 / 4.0228 / 5.1244 l); column 70.0 mm at d = -5; the oracle's
+  least skin distance of the committed placements 17.92 (search margin 17.0) and 14.24 mm (13.5), inside the search's 0.5 mm step plus one voxel.
+  Rest density 1.6953 against the committed 1.7088 (pelvis) and 1.0413 against 1.0448 (thorax): my taken volume is 1.2 to 1.9% smaller (analytic
+  dilated cylinder on the voxel ramp against the tool's lattice dilation). Kill criterion passed.
+- B1 finding: the committed thorax placement fails the ticket's gate 3. Module 2 is 0.2 mm inside the shoulder's axial channel (adr-0025 D8(a)),
+  module 3 is 0.39 mm clear; the gate asks 5 mm. My P1 guess that it sat in the breast volume was wrong: it is 20 to 68 mm behind the cap.
+- Frame error caught before use: the sculpt-stance joint points (adr-0040) are positions in the unmoved sculpt (hip-line frame, the oracle's x),
+  and the envelope tools place parts by a pure translation of the zero-pose body frames (adr-0007 D9, `frames.py`). adr-0040 D5 says trunk parts
+  are placed in the model frames posed by the stance. The two differ by the stance's tilts and by 21.6 / 58.7 / 80.6 mm in x at the LJC / TJC / CJC.
+  This goal judges fit against the skin (oracle frame), places the spine line by the stance (physical), the shoulder keep-outs by adr-0025's own
+  registered SJC, and hands positions over in workbench coordinates by the translation convention together with the skin outlines in the same frame.
+  The conflict itself goes to Joe as a question.
+- adr-0047: the hip line does not move in the mesh; the model's trunk axis moves 13.47 mm forward in it. Skin-fixed positions keep their oracle x;
+  their workbench x is `hjc_x + constant`. The stance LJC moves 13.2 mm forward and 2.8 mm down in the skin (`Trunk.stack_for`, which reproduces
+  the committed stack to 0.001 mm at the snapshot's HJC x).
+- Modes (`modes.py`): rigid reproduces the exported torques to 1.3e-5 N m; the hip goal's counter_rotate angles through this script reproduce its
+  torques to 0.003 N m. New modes: `sagittal` and `level`. Level at 1.6 m/s: lsj_fe p95 55.5 (rigid 119.4), lsj_lat 22.7 (113.3), lsj_ax 2.1 (21.4).
+- Ticket mistake, mine: Promising A tests 1.5 x p95 against the module's PEAK torque. adr-0009 D4/D6 test it against T_rep, which defaults to the
+  continuous rating (74 N m) for a unit with no repeated-peak rating. The ticket's gate stands as written (it is never loosened or re-cut after
+  results); both rows are reported and the report says which is the accepted record's.
+- A5: one source with numbers, Sibson et al. 2024 (Sci. Rep. 14:234, Table 4): L5/S1 RMS moments in walking, normalised to body weight x height.
+  Hendershot and Wolf 2014: abstract only, no absolute values; not used. Callaghan 1999: not reached. 20 minutes.
+- Search (`search.py`): coarse fields 13 axes in 4.5 min, 65 gap tables in 1.3 min, S1 10 s, S2 12 s. 34 proposals polished and scored exactly
+  (`run_candidates.py`, about 8 minutes with the baseline test run competing for the CPUs).
+- The breast cap and the member radius never bind on a best arrangement (cap excess -40 mm or less; member 13.36 mm kept everywhere but one row).
+- Joint-coaxial idea scored: a module pair on the model's lateral axis through the stance LJC pokes 12.5 mm through the skin (0.2 mm through
+  with adr-0047's HJC x, predicted). Disproven as placed.
+- 02:26 UTC: the session's container restarted mid-turn. Files on disk survived; the baseline `fy test` run was killed part-way (to be rerun).
+- Hip goal's note (02:18 UTC), not checked here: pelvis modules 2 and 3 of the committed reservation sit directly above each hip joint centre
+  (bottom face 0.3 mm above the hip plane), where hip hardware wants to be.
