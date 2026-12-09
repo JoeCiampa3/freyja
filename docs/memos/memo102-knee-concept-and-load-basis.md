@@ -1,4 +1,4 @@
-STATE: base 1133279ae1fd | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests not run | dirty yes
+STATE: base 92df38fe1c65 | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests 3524/3612 | dirty no
 
 # Memo 102: the knee's actuation concept and design load (Daedalus goal dg-002-knee)
 
@@ -174,5 +174,5 @@ None was tuned toward a result; where one was changed after a result, the reason
   The second run is the one reported here.
 - Deviation from rule 1: the records and this memo were first committed (12954ec) before a complete `fy test`, on the dispatcher's
   instruction to push finished work before a long job because the cloud container can restart. Nothing in that commit is code. The full run
-  above was made on the same working tree; this memo's state line and this section were filled in while it ran, and `fy state` then reran
-  the files that read the memo.
+  above was made on the same working tree; this memo's state line and this section were filled in afterwards, and `fy state` then reran
+  the 36 files whose inputs had changed or that had failed (616 passed, the same 15 failed, 166 files reused).
