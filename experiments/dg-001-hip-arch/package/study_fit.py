@@ -104,13 +104,53 @@ def _kw(spec):
     return {"use_reserved": spec["res"] != "none", "joint_reserved": False, "thigh_depth_mm": spec.get("thigh_depth", 250.0), "rom_skin_required": spec.get("rom_skin_required", 0.0)}
 
 
-def _neg_slack(x, spec, every):
-    return -fit.slack(build(x, spec), world(spec["res"], every), **_kw(spec))
+def _neg_slack(x, spec, every, spacing=fit.SEARCH_SPACING_MM):
+    return -fit.slack(build(x, spec), world(spec["res"], every), spacing=spacing, **_kw(spec))
+
+
+FINE_EVERY, FINE_SPACING_MM = 2, 6.0   # the second stage's sampling: every 2nd pose (295 of 590) and 6 mm on the parts' surfaces
+
+
+def _verified(spec, x, seeds, search_slack) -> dict:
+    parts = build(x, spec)
+    kw = _kw(spec)
+    rsr = kw.pop("rom_skin_required")
+    v = fit.check(parts, world(spec["res"], 1), spacing=fit.VERIFY_SPACING_MM, **kw)
+    slack = v["slack_mm"] if v["terms"]["rom_skin"] is None else min(v["slack_mm"], v["terms"]["rom_skin"] - rsr)
+    return {"id": spec["id"], "spec": {k: spec[k] for k in sorted(spec) if k not in ("id",)}, "seeds": seeds, "evaluations": int(sum(a["evaluations"] for a in seeds)),
+            "search_slack_mm": search_slack, "x": [float(v_) for v_ in np.asarray(x).ravel()],
+            "verified": {"slack_mm": slack, "binding": v["binding"] if slack == v["slack_mm"] else "rom_skin", "m_F": v["m_F"], "terms": v["terms"], "where": v["where"]},
+            "fits": bool(slack >= 0.0),
+            "parts": [{"name": p.name, "owner": p.owner, "diameter": p.diameter, "length": p.length, "centre": list(p.centre), "axis": list(p.axis)} for p in parts]}
+
+
+def x_of(parts: list) -> list:
+    """The search vector of a stored pack: per can its centre, the polar angle of its axis from +z and the azimuth (the inverse of build())."""
+    x = []
+    for p in parts:
+        if p["owner"] == "joint":
+            continue
+        a = np.asarray(p["axis"], float)
+        x += list(p["centre"]) + [float(np.arccos(np.clip(a[2], -1.0, 1.0))), float(np.arctan2(a[1], a[0]) % (2 * np.pi))]
+    return x
+
+
+def pack_fine(spec: dict) -> dict:
+    """The second stage: from the first stage's placement (spec["start"], results/fit_packs.json), a Nelder-Mead search at the finer sampling, then the same verification. The first
+    stage samples every 8th pose and 12 mm, so its optimum can sit several mm worse at the verification's 590 poses and 3 mm; this stage searches closer to what is verified."""
+    b = bounds(spec)
+    x0 = np.asarray(spec["start"], float)
+    f0 = _neg_slack(x0, spec, FINE_EVERY, FINE_SPACING_MM)
+    m = minimize(_neg_slack, x0, args=(spec, FINE_EVERY, FINE_SPACING_MM), method="Nelder-Mead", options={"maxfev": spec.get("maxfev", 30 * len(b)), "xatol": 0.05, "fatol": 0.01})
+    x = np.clip(m.x, [lo for lo, _ in b], [hi for _, hi in b]) if m.fun < f0 else x0
+    spec = {k: v for k, v in spec.items() if k != "start"}
+    return _verified(spec, x, [{"seed": "fine stage from the first stage's placement", "search_slack_mm": -float(min(m.fun, f0)), "evaluations": int(m.nfev) + 1}], -float(min(m.fun, f0)))
+
 
 
 def pack(spec: dict) -> dict:
     b = bounds(spec)
-    best = None
+    best, seeds = None, []
     for seed in spec.get("seeds", (1, 2)):
         r = differential_evolution(_neg_slack, b, args=(spec, SEARCH_EVERY), seed=seed, maxiter=spec.get("maxiter", 45), popsize=spec.get("popsize", 8), tol=0.0, atol=0.0,
                                    mutation=(0.4, 1.0), recombination=0.8, polish=False, updating="immediate", init="sobol")
@@ -119,18 +159,10 @@ def pack(spec: dict) -> dict:
         x = np.clip(m.x, [lo for lo, _ in b], [hi for _, hi in b]) if m.fun < r.fun else r.x
         evals += m.nfev
         cand = {"seed": seed, "x": x, "search_slack_mm": -float(min(m.fun, r.fun)), "evaluations": int(evals)}
+        seeds.append({"seed": seed, "search_slack_mm": cand["search_slack_mm"], "evaluations": int(evals)})
         if best is None or cand["search_slack_mm"] > best["search_slack_mm"]:
             best = cand
-        best.setdefault("all", []).append({"seed": seed, "search_slack_mm": cand["search_slack_mm"], "evaluations": int(evals)})
-    parts = build(best["x"], spec)
-    kw = _kw(spec)
-    rsr = kw.pop("rom_skin_required")
-    v = fit.check(parts, world(spec["res"], 1), spacing=fit.VERIFY_SPACING_MM, **kw)
-    slack = v["slack_mm"] if v["terms"]["rom_skin"] is None else min(v["slack_mm"], v["terms"]["rom_skin"] - rsr)
-    return {"id": spec["id"], "spec": {k: spec[k] for k in sorted(spec) if k not in ("id",)}, "seeds": best["all"], "evaluations": int(sum(a["evaluations"] for a in best["all"])),
-            "search_slack_mm": best["search_slack_mm"], "verified": {"slack_mm": slack, "binding": v["binding"] if slack == v["slack_mm"] else "rom_skin", "m_F": v["m_F"], "terms": v["terms"], "where": v["where"]},
-            "fits": bool(slack >= 0.0),
-            "parts": [{"name": p.name, "owner": p.owner, "diameter": p.diameter, "length": p.length, "centre": list(p.centre), "axis": list(p.axis)} for p in parts]}
+    return _verified(spec, best["x"], seeds, best["search_slack_mm"])
 
 
 def specs(quick=False) -> list:
@@ -158,24 +190,17 @@ def specs(quick=False) -> list:
         add(f"pelvis/{A}x1/trunk-{arr}", [("pelvis", A)], f"trunk-{arr}")
         add(f"hip/{A}x2+{Y}/PC/trunk-{arr}", [("pelvis", A), ("carrier", A), ("thigh", Y)], f"trunk-{arr}", thigh_depth=250.0)
     # 3. complete hips with three main units (flexion doubled)
-    for cls in ("PPP", "PPC", "PCC", "PPT"):
+    for cls in ("PPC", "PCC"):
         own = [{"P": "pelvis", "C": "carrier", "T": "thigh"}[c] for c in cls]
         add(f"hip/{A}x3+{Y}/{cls}/none", [(o, A) for o in own] + [("thigh", Y)], "none", thigh_depth=250.0)
-    # 4. how many AKE90-8 cans the upper thigh holds within a depth below the hip joint centre, on the carrier and in a seamed shell
+    # 4. how many AKE90-8 cans the upper thigh holds within 250 mm below the hip joint centre, on the carrier and in a seamed shell
     for owner in ("carrier", "thigh"):
         for n in (1, 2):
-            for depth in (160.0, 250.0):
-                add(f"{owner}/{A}x{n}/d{depth:.0f}", [(owner, A)] * n, "none", thigh_depth=depth)
-    # 5. the smaller cans a bench T_rep could allow (AKH70-16), and the earlier concept's pair (AKH70-48)
-    for big in ("akh70-16", "akh70-48"):
-        for cls in ("PP", "PC"):
-            own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
-            add(f"hip/{big}x2+{Y}/{cls}/none", [(own[0], big), (own[1], big), ("thigh", Y)], "none", thigh_depth=250.0)
-    # 6. the joint sphere as a sensitivity on the two-unit hip
+            add(f"{owner}/{A}x{n}/d250", [(owner, A)] * n, "none", thigh_depth=250.0)
+    # 5. the joint sphere as a sensitivity on the two-unit hip (35 and 55 mm against 45)
     for rj in (35.0, 55.0):
-        for cls in ("PP", "PC"):
-            own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
-            out.append({"id": f"hip/{A}x2+{Y}/{cls}/none/rj{rj:.0f}", "cans": [[own[0], A], [own[1], A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0})
+        out.append({"id": f"hip/{A}x2+{Y}/PC/none/rj{rj:.0f}", "cans": [["pelvis", A], ["carrier", A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0})
+    # Not packed: the AKH70-16 and AKH70-48 (verdict L rules both out before fit matters: results/candidates.json).
     if quick:
         out = [dict(s, maxiter=8, popsize=6, seeds=(1,)) for s in out if s["id"] in ("pelvis/akh70-16x1/none", "thigh/akh70-16x1/d160")]
     assert len({s["id"] for s in out}) == len(out)
@@ -218,7 +243,7 @@ def main(argv=None) -> int:
     ap.add_argument("what", choices=("probe", "packs"))
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--only", default="", help="run the specs whose id starts with this, and merge them into the results file")
-    ap.add_argument("--deep", action="store_true", help="a longer search (population 14 per dimension, 150 generations, three seeds) into results/fit_packs_deep.json")
+    ap.add_argument("--deep", action="store_true", help="the second stage: from each pack of results/fit_packs.json, a finer-sampled local search, into results/fit_packs_deep.json")
     ap.add_argument("--redo", action="store_true", help="run again the packs the results file already holds")
     ap.add_argument("--quick", action="store_true", help="a smoke run (not for results)")
     ns = ap.parse_args(argv)
@@ -229,12 +254,15 @@ def main(argv=None) -> int:
     path = HERE / "results" / name
     doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"packs": {}}
     todo = [s for s in specs(ns.quick) if s["id"].startswith(ns.only) and (ns.redo or s["id"] not in doc["packs"])]
+    run = pack
     if ns.deep:
-        todo = [dict(s, maxiter=150, popsize=14, seeds=(1, 2, 3)) for s in todo]
+        first = json.loads((HERE / "results" / "fit_packs.json").read_text(encoding="utf-8"))["packs"]
+        todo = [dict(s, start=x_of(first[s["id"]]["parts"])) for s in todo if s["id"] in first]
+        run = pack_fine
     doc["note"] = "per pack: the verified row of the best of the seeded searches; fits = verified slack >= 0 (skin at 5 mm; rom_skin at its spec's requirement)"
     doc["joint_radius_mm"] = JOINT_RADIUS_MM
     with ProcessPoolExecutor(max_workers=ns.jobs) as ex:
-        for r in ex.map(pack, todo):
+        for r in ex.map(run, todo):
             doc["packs"][r["id"]] = r
             v = r["verified"]
             print(f"  {r['id']:44s} slack {v['slack_mm']:8.2f} ({v['binding']:9s}) m_F {v['m_F']:7.2f}  evals {r['evaluations']}", flush=True)

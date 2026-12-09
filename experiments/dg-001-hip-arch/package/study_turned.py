@@ -57,10 +57,24 @@ def refine(u, tc, k: int, j: int, col) -> tuple:
     return float(col[j]), float(RATIOS[j]), axis_u(u, tc, k, float(RATIOS[j]))[1]
 
 
-def best_ratio(u, tc, k: int) -> tuple:
-    """(u, n, binding row) of axis k at its best ratio: the grid, then refine()."""
-    col = [axis_u(u, tc, k, float(n))[0] for n in RATIOS]
-    return refine(u, tc, k, int(np.argmin(col)), col)
+SPEED_MARGIN = 0.90              # [design, this goal] a design point keeps the fastest sample at or below this share of the unit's zero-torque speed; 1.0 is the bare optimum
+
+
+def speed_cap(u, tc, k: int, margin: float) -> float:
+    """The largest ratio at which the fastest sample of the cases on axis k stays at `margin` of the unit's zero-torque speed."""
+    return margin * u.w_free / max(float(np.abs(c.qd[:, :, k]).max()) for c in tc)
+
+
+def best_ratio(u, tc, k: int, margin: float | None = None) -> tuple:
+    """(u, n, binding row) of axis k at its best ratio: the grid, then refine(). With `margin`, among the ratios no larger than speed_cap()."""
+    if margin is None:
+        col = [axis_u(u, tc, k, float(n))[0] for n in RATIOS]
+        return refine(u, tc, k, int(np.argmin(col)), col)
+    cap = speed_cap(u, tc, k, margin)
+    ns = [float(n) for n in RATIOS if n < cap] + [cap]
+    col = [axis_u(u, tc, k, n) for n in ns]
+    j = int(np.argmin([c[0] for c in col]))
+    return float(col[j][0]), ns[j], col[j][1]
 
 
 def at_phi(u, phi, cs, per_trial=False):
@@ -170,8 +184,13 @@ def holdout_doc() -> dict:
         folds["all" if s is None else s] = rec
         print(f"  {s}: {rec}", flush=True)
     held = [v["u_pair_on_the_held_out_subject"] for k, v in folds.items() if k != "all"]
-    return {"note": "envelope row only (the binding row); AKE90-8 at T_rep = T_cont on both main axes", "phi_grid_deg": [float(phis[0]), float(phis[-1]), len(phis)],
-            "folds": folds, "held_out_u_max": max(held), "held_out_u_median": float(np.median(held)), "held_out_folds_over_1": int(sum(h > 1.0 for h in held))}
+    over = [v["u_pair_on_the_held_out_subject"] / v["u_pair_on_the_fitting_subjects"] for k, v in folds.items() if k != "all"]
+    chosen = [v["chosen_phi_deg"] for k, v in folds.items() if k != "all"]
+    return {"note": "envelope row only (the binding row); AKE90-8 at T_rep = T_cont on both main axes; ratios on the 61-point grid (no refinement: the grid's 5 % step is the "
+                    "speed margin here)", "phi_grid_deg": [float(phis[0]), float(phis[-1]), len(phis)],
+            "folds": folds, "held_out_u_max": max(held), "held_out_u_median": float(np.median(held)), "held_out_folds_over_1": int(sum(h > 1.0 for h in held)),
+            "held_out_over_fit": {"median": float(np.median(over)), "max": float(min(max(over), rows.BIG)), "folds_where_held_out_is_worse": int(sum(o > 1.0 for o in over))},
+            "chosen_phi_deg": {"min": min(chosen), "max": max(chosen), "folds_at_the_all_subjects_choice": int(sum(c == folds["all"]["chosen_phi_deg"] for c in chosen)), "folds": len(chosen)}}
 
 
 def _coupled_k(phi: float, Jc) -> float:
@@ -187,6 +206,7 @@ def coupled_doc(name="ake90-8", trep="t_cont", phis=None, seeds=(1, 2), maxiter=
         routed   unit 1 drives axis 1 alone; unit 2's cable passes axis 1 on an idler and drives axis 2: rows [n1, 0], [n2 c, n2], with |c| >= 0.25 (the idler's radius over
                  axis 2's pulley radius cannot be zero) [design: 0.25, a 10 mm idler under a 40 mm pulley]
         any      any invertible 2 x 2 (a cable differential with unequal radii realises it): the bound
+        routed_from_below   both units on the link below the joint: rows [n1, n1 c], [0, n2], |c| >= 0.25
     The rotation unit is apart (axis 3)."""
     from scipy.optimize import differential_evolution
     from hiparch import search
@@ -197,16 +217,21 @@ def coupled_doc(name="ake90-8", trep="t_cont", phis=None, seeds=(1, 2), maxiter=
     fams = {
         "routed": (lambda p: np.array([[p[0], 0.0, 0.0], [p[1] * p[2], p[1], 0.0], [0.0, 0.0, 1.0]]), [(0.5, 10.0), (0.5, 10.0), (-2.0, 2.0)], lambda p: abs(p[2]) >= 0.25),
         "any": (lambda p: np.array([[p[0], p[1], 0.0], [p[2], p[3], 0.0], [0.0, 0.0, 1.0]]), [(-10.0, 10.0)] * 4, lambda p: True),
+        # both main units on the link below the joint: unit 2 drives axis 2 alone, unit 1's cable passes axis 2 on an idler to reach axis 1
+        "routed_from_below": (lambda p: np.array([[p[0], p[0] * p[2], 0.0], [0.0, p[1], 0.0], [0.0, 0.0, 1.0]]), [(0.5, 10.0), (0.5, 10.0), (-2.0, 2.0)], lambda p: abs(p[2]) >= 0.25),
     }
     out = {"note": "u = max over the two main ports of the largest closing-row utilization, the ticket's cases, exact map of hiparch/chain.py; sigma_floor is verdict K's over the hip range",
            "unit": u.id, "t_rep_rule": u.trep_rule, "search": {"seeds": list(seeds), "maxiter": maxiter, "popsize": popsize}, "by_phi": {}}
     out["by_phi"] = resume(f"turned_coupled_{name}_{trep}.json", "by_phi", {"search": out["search"]})
     for phi in phis:
-        if f"{phi:g}" in out["by_phi"]:
+        rec = out["by_phi"].get(f"{phi:g}", {"chain_K": k_floor(float(phi))["sigma_floor"]})
+        if all(fam in rec for fam in fams):
             continue
         tc = [chain.to_chain(c, float(phi)) for c in cs]
-        rec = {"chain_K": k_floor(float(phi))["sigma_floor"]}
         for fam, (J, bounds, ok) in fams.items():
+            if fam in rec:
+                continue
+
             def f(p, J=J, ok=ok):
                 if not ok(p):
                     return 1e6
@@ -224,8 +249,7 @@ def coupled_doc(name="ake90-8", trep="t_cont", phis=None, seeds=(1, 2), maxiter=
             uL = max(min(r[row], rows.BIG) for port in ("m1", "m2") for r in ev["ports"][port]["cases"].values() for row in rows.CLOSING)
             rec[fam] = {"u": float(uL), "params": [float(x) for x in best.x], "Jc": Jc[:2, :2].tolist(), "sigma_floor": _coupled_k(float(phi), Jc)}
         out["by_phi"][f"{phi:g}"] = rec
-        print(f"  phi {phi:g} (chain K {rec['chain_K']:.2f}): routed {rec['routed']['u']:.3f} (K {rec['routed']['sigma_floor']:.2f}, p {np.round(rec['routed']['params'], 2).tolist()})"
-              f"   any {rec['any']['u']:.3f} (K {rec['any']['sigma_floor']:.2f})", flush=True)
+        print(f"  phi {phi:g} (chain K {rec['chain_K']:.2f}): " + "   ".join(f"{fam} {rec[fam]['u']:.3f} (K {rec[fam]['sigma_floor']:.2f}, p {np.round(rec[fam]['params'], 2).tolist()})" for fam in fams), flush=True)
         dump(f"turned_coupled_{name}_{trep}.json", out)
     return out
 
@@ -242,7 +266,8 @@ def needed_doc(basis="a_filtered") -> dict:
     cs = scorer_cases(basis)
     tag = "" if basis == "a_filtered" else "_" + basis
     out = {"demand_basis": basis, "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk; "
-                                          "ratios continuous (the grid, then a bounded search)", "units": {}}
+                                          "ratios continuous (the grid, then a bounded search); with_speed_margin: the same with every ratio held at or below the one that puts the fastest sample at "
+                                          f"{SPEED_MARGIN} of the unit's zero-torque speed", "units": {}}
     out["units"] = resume(f"trep_needed{tag}.json", "units", {"note": out["note"]})
     for name in ("ake90-8", "ak10-9", "akh70-16"):
         if catalog.BOUNDARY == "chart" and UNITS[name] not in curves.CALIB:
@@ -270,31 +295,36 @@ def needed_doc(basis="a_filtered") -> dict:
                 continue
             tc = [chain.to_chain(c, phi) for c in cs]
 
-            def pair(mult, tc=tc, gangs=gangs):
+            def pair(mult, margin=None, tc=tc, gangs=gangs):
                 best = []
                 for k, g in enumerate(gangs):
                     u = base.with_trep(mult * base.t_cont, f"what-if: T_rep = {mult:.3f} T_cont")
                     u = catalog.gang(u, g) if g > 1 else u
-                    b = best_ratio(u, tc, k)
+                    b = best_ratio(u, tc, k, margin)
                     best.append((b[0], b[1]))
                 return max(b[0] for b in best), [b[1] for b in best]
 
-            u1, n_1 = pair(1.0)
-            r = {"u_at_t_cont": u1, "n_at_t_cont": n_1}
-            uh, n_h = pair(hi)
-            r["u_at_t_pk"], r["n_at_t_pk"] = uh, n_h
-            if u1 <= 1.0:
-                r["closes_at"] = 1.0
-            elif uh > 1.0:
-                r["closes_at"] = None
-            else:
-                lo, h = 1.0, hi
-                for _ in range(9):
-                    mid = 0.5 * (lo + h)
-                    lo, h = (lo, mid) if pair(mid)[0] <= 1.0 else (mid, h)
-                r["closes_at"], r["t_rep_nm"], r["t_rep_over_t_pk"], r["n_at_closing"] = h, h * base.t_cont, h * base.t_cont / base.t_pk, pair(h)[1]
+            def closing(margin):
+                u1, n_1 = pair(1.0, margin)
+                uh, n_h = pair(hi, margin)
+                r = {"u_at_t_cont": u1, "n_at_t_cont": n_1, "u_at_t_pk": uh, "n_at_t_pk": n_h}
+                if u1 <= 1.0:
+                    r["closes_at"] = 1.0
+                elif uh > 1.0:
+                    r["closes_at"] = None
+                else:
+                    lo, h = 1.0, hi
+                    for _ in range(9):
+                        mid = 0.5 * (lo + h)
+                        lo, h = (lo, mid) if pair(mid, margin)[0] <= 1.0 else (mid, h)
+                    r["closes_at"], r["t_rep_nm"], r["t_rep_over_t_pk"], r["n_at_closing"] = h, h * base.t_cont, h * base.t_cont / base.t_pk, pair(h, margin)[1]
+                return r
+
+            r = closing(None)
+            r["with_speed_margin"] = closing(SPEED_MARGIN)
+            u1, uh = r["u_at_t_cont"], r["u_at_t_pk"]
             rec["layouts"][label] = r
-            print(f"  {name:9s} {label:46s} u at T_cont {u1:6.3f}   closes at T_rep = {r['closes_at']} x T_cont   u at T_pk {uh:6.3f}", flush=True)
+            print(f"  {name:9s} {label:46s} u at T_cont {u1:6.3f}   closes at T_rep = {r['closes_at']} x T_cont   u at T_pk {uh:6.3f}   | with the speed margin: {r['with_speed_margin']['u_at_t_cont']:6.3f}, closes at {r['with_speed_margin']['closes_at']}", flush=True)
             dump(f"trep_needed{tag}.json", out)
     return out
 
@@ -370,30 +400,41 @@ def final_doc(trep="t_cont") -> dict:
     ev, pair, all3 = run()
     out["rows"] = {port: {"unit": ev["ports"][port]["unit"], "n": n[k], "cases": ev["ports"][port]["cases"]} for k, port in enumerate(AX)}
     out["u_L_pair"], out["binding_pair"], out["u_L"], out["binding"] = pair[0], pair[1], all3[0], all3[1]
-    sens = {}
-    for e in (0.90, 1.00):
-        sens[f"cable efficiency {e:.2f} (0.95 used)"] = run(eta=[e] * 3)[1][0]
-    for fr in (0.8, 2.2):
-        Af = replace(A, friction=fr)
-        sens[f"AKE90-8 friction {fr} N m at its output (the entry cites none: 0 used)"] = run(units=(Af, Af, Y))[1][0]
-    sens["AKE90-8 inertia doubled (gear inertia is not published)"] = run(units=(replace(A, inertia=2 * A.inertia),) * 2 + (Y,))[1][0]
-    sens["flexion torque from the dataset's own moment (dataset_direct_fe)"] = run(cases_=[chain.to_chain(c, phi) for c in scorer_cases("dataset_direct_fe")])[1][0]
+    out["strides_outside"] = {c: {port: ev["ports"][port]["cases"][c]["envelope_trials_outside_fraction"] for port in AX[:2]} for c in ("walk_1.4", "walk_1.6")}
+    # The bare optimum puts the fastest sample on the boundary, where the allowed torque is near zero: any added torque there sends the utilization up without bound.
+    # A design point therefore keeps a speed margin [design: SPEED_MARGIN]; the sensitivities with the ratios held are taken there.
+    nm = tuple(min(n[k], speed_cap(A, tc, k, SPEED_MARGIN)) for k in range(2)) + (n3,)
+    evm, pairm, _ = run(n=nm)
+    out["margin_design"] = {"speed_margin": SPEED_MARGIN, "n": list(nm), "u_L_pair": pairm[0], "binding_pair": pairm[1],
+                            "rows": {port: {"n": nm[k], "cases": evm["ports"][port]["cases"]} for k, port in enumerate(AX[:2])},
+                            "strides_outside": {c: {port: evm["ports"][port]["cases"][c]["envelope_trials_outside_fraction"] for port in AX[:2]} for c in ("walk_1.4", "walk_1.6")}}
     slow = [chain.to_chain(c, phi) for c in cases("a_filtered", ("0.5",))]
     for c in slow:
         c.sizing = True
-    sens["walking at 0.5 m/s only (the acceptance speed)"] = run(cases_=slow)[1][0]
+    variants = {}
+    for e in (0.90, 1.00):
+        variants[f"cable efficiency {e:.2f} (0.95 used)"] = (A, tc, e)
+    for fr in (0.8, 2.2):
+        variants[f"AKE90-8 friction {fr} N m at its output (the entry cites none: 0 used)"] = (replace(A, friction=fr), tc, None)
+    variants["AKE90-8 inertia doubled (gear inertia is not published)"] = (replace(A, inertia=2 * A.inertia), tc, None)
+    variants["flexion torque from the dataset's own moment (dataset_direct_fe)"] = (A, [chain.to_chain(c, phi) for c in scorer_cases("dataset_direct_fe")], None)
+    variants["walking at 0.5 m/s only (the acceptance speed)"] = (A, slow, None)
     for sp in ("walk_1.4", "walk_1.6"):
-        sens[f"{sp} only"] = run(cases_=[c for c in tc if c.name == sp])[1][0]
+        variants[f"{sp} only"] = (A, [c for c in tc if c.name == sp], None)
     for dphi in (-5.0, -3.0, 3.0, 5.0):
-        sens[f"turn {phi + dphi:g} deg with the same ratios"] = run(cases_=[chain.to_chain(c, phi + dphi) for c in cs])[1][0]
-    for m in (0.90, 0.85, 0.80):
-        # ratios lowered until the fastest sample is at m of the no-load speed on each main axis
-        wmax = [max(np.abs(c.qd[:, :, k]).max() for c in tc) for k in range(2)]
-        nn = [min(n[k], m * A.w_free / wmax[k]) for k in range(2)]
-        sens[f"ratios lowered for a speed margin: fastest sample at {m:.2f} of the zero-torque speed (n = {nn[0]:.2f}, {nn[1]:.2f})"] = run(n=(nn[0], nn[1], n3))[1][0]
-    p95 = max(ev["ports"][port]["cases"][c]["u_envelope_p95_of_trial_max"] for port in AX[:2] for c in ("walk_1.4", "walk_1.6"))
-    sens["what-if, not adr-0009: the envelope row read at the 95th percentile of the strides' worst samples"] = p95
-    out["sensitivity_u_L_pair"] = sens
+        variants[f"turn {phi + dphi:g} deg"] = (A, [chain.to_chain(c, phi + dphi) for c in cs], None)
+    held, again, again_m = {}, {}, {}
+    for label, (Av, cases_v, e) in variants.items():
+        held[label] = run(units=(Av, Av, Y), n=nm, eta=None if e is None else [e] * 3, cases_=cases_v)[1][0]
+        both = [[best_ratio(Av, cases_v, k, m) if e is None else min(((axis_u(Av, cases_v, k, float(x), e)[0], float(x)) for x in RATIOS if m is None or x <= speed_cap(Av, cases_v, k, m)))
+                 for k in range(2)] for m in (None, SPEED_MARGIN)]
+        again[label] = {"u": max(b[0] for b in both[0]), "n": [b[1] for b in both[0]]}
+        again_m[label] = {"u": max(b[0] for b in both[1]), "n": [b[1] for b in both[1]]}
+    held["what-if, not adr-0009: the envelope row read at the 95th percentile of the strides' worst samples"] = max(
+        evm["ports"][port]["cases"][c]["u_envelope_p95_of_trial_max"] for port in AX[:2] for c in ("walk_1.4", "walk_1.6"))
+    out["sensitivity_u_L_pair"] = {"note": "the pair's utilization under each change. held: the margin design's ratios kept. again: the two ratios chosen again for the changed case, bare "
+                                           "optimum (grid only for the efficiency rows). again_with_margin: chosen again under the speed margin.",
+                                   "held": held, "again": again, "again_with_margin": again_m}
     # reported numbers
     walk = [c for c in tc if not c.info.get("static")]
     tq = np.concatenate([np.abs(c.tau).reshape(-1, 3) for c in walk])
@@ -428,8 +469,10 @@ def main(argv=None) -> int:
         doc = final_doc(ns.trep)
         print(dump("turned_final.json" if ns.trep == "t_cont" else f"turned_final_{ns.trep}.json", doc))
         print(doc["design"], doc["rotation_pick"], doc["u_L_pair"], doc["u_L"], doc["binding"])
-        for k, v in doc["sensitivity_u_L_pair"].items():
-            print(f"   {v:8.3f}  {k}")
+        print("margin design", doc["margin_design"]["n"], doc["margin_design"]["u_L_pair"], doc["margin_design"]["strides_outside"])
+        sv = doc["sensitivity_u_L_pair"]
+        for k, v in sv["held"].items():
+            print(f"   held {v:8.3f}   again {sv['again'].get(k, {}).get('u', float('nan')):8.3f}   again with margin {sv['again_with_margin'].get(k, {}).get('u', float('nan')):8.3f}   {k}")
     else:
         print(dump("turned_holdout.json", holdout_doc()))
     return 0

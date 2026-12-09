@@ -1,0 +1,100 @@
+{
+ "boundary": "chart",
+ "by_phi": {
+  "-25": {
+   "any": {
+    "Jc": [
+     [
+      -2.7072,
+      -0.0146
+     ],
+     [
+      -0.1165,
+      -3.67
+     ]
+    ],
+    "params": [
+     -2.7072,
+     -0.0146,
+     -0.1165,
+     -3.67
+    ],
+    "sigma_floor": 0.6673,
+    "u": 1.1245
+   },
+   "chain_K": 0.6677,
+   "routed": {
+    "Jc": [
+     [
+      2.5892,
+      0.0
+     ],
+     [
+      0.7798,
+      3.1187
+     ]
+    ],
+    "params": [
+     2.5892,
+     3.1187,
+     0.25
+    ],
+    "sigma_floor": 0.6492,
+    "u": 1.2979
+   }
+  },
+  "-30": {
+   "any": {
+    "Jc": [
+     [
+      2.7054,
+      -0.0045
+     ],
+     [
+      -0.1979,
+      3.6865
+     ]
+    ],
+    "params": [
+     2.7054,
+     -0.0045,
+     -0.1979,
+     3.6865
+    ],
+    "sigma_floor": 0.5802,
+    "u": 1.1255
+   },
+   "chain_K": 0.5807,
+   "routed": {
+    "Jc": [
+     [
+      2.7225,
+      0.0
+     ],
+     [
+      -0.8112,
+      3.2448
+     ]
+    ],
+    "params": [
+     2.7225,
+     3.2448,
+     -0.25
+    ],
+    "sigma_floor": 0.568,
+    "u": 1.352
+   }
+  }
+ },
+ "note": "u = max over the two main ports of the largest closing-row utilization, the ticket's cases, exact map of hiparch/chain.py; sigma_floor is verdict K's over the hip range",
+ "search": {
+  "maxiter": 40,
+  "popsize": 10,
+  "seeds": [
+   1,
+   2
+  ]
+ },
+ "t_rep_rule": "t_cont",
+ "unit": "cubemars-ake90-8-kv35"
+}

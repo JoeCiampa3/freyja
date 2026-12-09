@@ -1,0 +1,227 @@
+{
+ "boundary": "chart",
+ "demand_basis": "a_filtered",
+ "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk; ratios continuous (the grid, then a bounded search); with_speed_margin: the same with every ratio held at or below the one that puts the fastest sample at 0.9 of the unit's zero-torque speed",
+ "units": {
+  "ake90-8": {
+   "layouts": {
+    "model axes, 1 + 1": {
+     "closes_at": 1.5186,
+     "n_at_closing": [
+      2.6368,
+      3.856
+     ],
+     "n_at_t_cont": [
+      2.7909,
+      3.9137
+     ],
+     "n_at_t_pk": [
+      2.1751,
+      3.588
+     ],
+     "t_rep_nm": 83.5254,
+     "t_rep_over_t_pk": 0.4913,
+     "u_at_t_cont": 1.434,
+     "u_at_t_pk": 0.5942,
+     "with_speed_margin": {
+      "closes_at": 1.5268,
+      "n_at_closing": [
+       2.623,
+       3.5746
+      ],
+      "n_at_t_cont": [
+       2.623,
+       3.5746
+      ],
+      "n_at_t_pk": [
+       2.2033,
+       3.5746
+      ],
+      "t_rep_nm": 83.9746,
+      "t_rep_over_t_pk": 0.494,
+      "u_at_t_cont": 1.5249,
+      "u_at_t_pk": 0.6043
+     }
+    },
+    "model axes, 2 + 1": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.7787,
+      3.9137
+     ],
+     "n_at_t_pk": [
+      2.1236,
+      3.588
+     ],
+     "u_at_t_cont": 0.9495,
+     "u_at_t_pk": 0.3322,
+     "with_speed_margin": {
+      "closes_at": 1.0327,
+      "n_at_closing": [
+       2.623,
+       3.5746
+      ],
+      "n_at_t_cont": [
+       2.623,
+       3.5746
+      ],
+      "n_at_t_pk": [
+       2.0896,
+       3.5746
+      ],
+      "t_rep_nm": 56.7969,
+      "t_rep_over_t_pk": 0.3341,
+      "u_at_t_cont": 1.0302,
+      "u_at_t_pk": 0.3333
+     }
+    },
+    "turned -27 deg, 1 + 1": {
+     "closes_at": 1.1266,
+     "n_at_closing": [
+      2.7021,
+      3.6822
+     ],
+     "n_at_t_cont": [
+      2.7102,
+      3.6852
+     ],
+     "n_at_t_pk": [
+      2.3499,
+      3.6242
+     ],
+     "t_rep_nm": 61.9629,
+     "t_rep_over_t_pk": 0.3645,
+     "u_at_t_cont": 1.1225,
+     "u_at_t_pk": 0.4159,
+     "with_speed_margin": {
+      "closes_at": 1.2369,
+      "n_at_closing": [
+       2.45,
+       3.3314
+      ],
+      "n_at_t_cont": [
+       2.45,
+       3.3314
+      ],
+      "n_at_t_pk": [
+       2.3231,
+       3.3314
+      ],
+      "t_rep_nm": 68.0273,
+      "t_rep_over_t_pk": 0.4002,
+      "u_at_t_cont": 1.2353,
+      "u_at_t_pk": 0.4205
+     }
+    },
+    "turned -27 deg, 1 + 2": {
+     "closes_at": 1.1266,
+     "n_at_closing": [
+      2.7021,
+      3.6662
+     ],
+     "n_at_t_cont": [
+      2.7102,
+      3.6711
+     ],
+     "n_at_t_pk": [
+      2.3499,
+      3.5074
+     ],
+     "t_rep_nm": 61.9629,
+     "t_rep_over_t_pk": 0.3645,
+     "u_at_t_cont": 1.1225,
+     "u_at_t_pk": 0.4159,
+     "with_speed_margin": {
+      "closes_at": 1.2369,
+      "n_at_closing": [
+       2.45,
+       3.3314
+      ],
+      "n_at_t_cont": [
+       2.45,
+       3.3314
+      ],
+      "n_at_t_pk": [
+       2.3231,
+       3.3314
+      ],
+      "t_rep_nm": 68.0273,
+      "t_rep_over_t_pk": 0.4002,
+      "u_at_t_cont": 1.2353,
+      "u_at_t_pk": 0.4205
+     }
+    },
+    "turned -27 deg, 2 + 2": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.6898,
+      3.6711
+     ],
+     "n_at_t_pk": [
+      2.361,
+      3.5074
+     ],
+     "u_at_t_cont": 0.592,
+     "u_at_t_pk": 0.2124,
+     "with_speed_margin": {
+      "closes_at": 1.0,
+      "n_at_t_cont": [
+       2.45,
+       3.3314
+      ],
+      "n_at_t_pk": [
+       2.3231,
+       3.3314
+      ],
+      "u_at_t_cont": 0.6401,
+      "u_at_t_pk": 0.2154
+     }
+    },
+    "turned 15 deg (the best turn for it), 2 + 1": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.7289,
+      3.917
+     ],
+     "n_at_t_pk": [
+      1.9654,
+      3.5852
+     ],
+     "u_at_t_cont": 0.9211,
+     "u_at_t_pk": 0.345,
+     "with_speed_margin": {
+      "closes_at": 1.0041,
+      "n_at_closing": [
+       2.4789,
+       3.5573
+      ],
+      "n_at_t_cont": [
+       2.4789,
+       3.5573
+      ],
+      "n_at_t_pk": [
+       1.9818,
+       3.5573
+      ],
+      "t_rep_nm": 55.2246,
+      "t_rep_over_t_pk": 0.3249,
+      "u_at_t_cont": 1.0019,
+      "u_at_t_pk": 0.347
+     }
+    }
+   },
+   "t_cont_nm": 55.0,
+   "t_pk_nm": 170.0,
+   "turn_scan_2_plus_1": {
+    "-10": 0.9682,
+    "-15": 0.9664,
+    "-5": 0.9579,
+    "0": 0.9495,
+    "10": 0.9348,
+    "15": 0.9211,
+    "20": 0.9302,
+    "5": 0.9392
+   }
+  }
+ }
+}
