@@ -2,16 +2,112 @@
   "schema": "agent-status/1",
   "goal": "dg-002-knee",
   "title": "Knee actuation concept and knee design load case",
-  "phase": "p1-explore",
+  "phase": "p2-execute",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
     "athena": "sonnet"
   },
-  "approaches": [],
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Load basis (record 0003)",
+      "idea": "Which walking series, speeds and statistics size the knee; stairs and sit-to-stand from literature; the knee fall basis.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A2",
+      "title": "Integrated geared actuator, any ratio",
+      "idea": "AKH70, AKE and AK modules with a free external ratio.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A3",
+      "title": "Coaxial at the knee",
+      "idea": "Frameless motor and compact reducer, or an integrated module, on the knee axis.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A4",
+      "title": "Thigh screw and lever",
+      "idea": "Frameless motor in line with a screw in the thigh, a crank on the shank.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A5",
+      "title": "Thigh screw and tendon",
+      "idea": "The same screw pulling an antagonist cable pair over a round knee pulley.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A6",
+      "title": "Thigh rotary and cable",
+      "idea": "Motor and reducer high in the thigh, a cable pair or belt to a knee pulley.",
+      "state": "approved",
+      "why": "",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A7",
+      "title": "Remote Bowden drive",
+      "idea": "Motor in the pelvis or torso, Bowden cable across the hip.",
+      "state": "pruned",
+      "why": "At least 4.1 kN of cable tension and about 0.77 efficiency each way that changes with hip angle.",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A8",
+      "title": "Motor in the shank",
+      "idea": "Knee drive carried at the calf.",
+      "state": "pruned",
+      "why": "6.8 times the swing inertia of a mid-thigh motor; the calf radius is under the motor's.",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A9",
+      "title": "Four-bar knee",
+      "idea": "Polycentric linkage to vary the ratio with angle.",
+      "state": "pruned",
+      "why": "Walking torque and speed peaks share the 20 to 50 degree band, so a varying ratio cannot separate them.",
+      "athena": null,
+      "links": []
+    },
+    {
+      "id": "A10",
+      "title": "Parallel spring",
+      "idea": "A spring takes the stance peak.",
+      "state": "pruned",
+      "why": "Needs a gait re-solve to score; moved to ideas.",
+      "athena": null,
+      "links": []
+    }
+  ],
   "findings": [],
   "questions": [],
   "rounds": 0,
-  "clock": {},
+  "clock": {
+    "p1-explore": {
+      "minutes": 45,
+      "turns": 60
+    }
+  },
   "updated_commit": "dd2b1cdd42a0"
 }
