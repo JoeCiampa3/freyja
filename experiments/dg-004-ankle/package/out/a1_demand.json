@@ -1,0 +1,1482 @@
+{
+ "schema": "dg-004-ankle-a1/1",
+ "speeds": {
+  "0.5": {
+   "by_side": {
+    "left": {
+     "A": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       105.304,
+       122.44
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       12.23,
+       17.13,
+       20.412
+      ],
+      "dorsiflexion_peak_p95_max": [
+       19.462,
+       57.03
+      ],
+      "drive_power_1p5_w_p95_max": [
+       161.80871999999997,
+       229.359375
+      ],
+      "heat": {
+       "rms": 32.484392476515175,
+       "rms_stance_only": 39.483524217026684,
+       "rms_swing_only": 0.3297917899677531,
+       "stance_share_of_mean_square": 0.9999666948218344,
+       "stance_time_share": 0.6768668014409703
+      },
+      "negative_power_w_p95_max": [
+       56.12014800000001,
+       69.8099
+      ],
+      "plantarflexion_peak_mean": 74.79279461279461,
+      "plantarflexion_peak_p95_max": [
+       105.304,
+       122.44
+      ],
+      "positive_power_w_p95_max": [
+       107.87248,
+       152.90625
+      ],
+      "rms": 32.484392476515175,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -0.11019999999999999,
+       0.187,
+       0.5468
+      ],
+      "work_neg_j_mean": 9.617950463456568,
+      "work_pos_j_mean": 9.85609602612761
+     },
+     "A_over_D": {
+      "dorsiflexion_peak_p95_max": [
+       1.9742341245688784,
+       3.400715563506261
+      ],
+      "plantarflexion_peak_p95_max": [
+       0.9861402457296974,
+       1.090973892898512
+      ]
+     },
+     "D": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       106.78399999999999,
+       112.23
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       11.886,
+       16.94,
+       20.096
+      ],
+      "dorsiflexion_peak_p95_max": [
+       9.857999999999999,
+       16.77
+      ],
+      "drive_power_1p5_w_p95_max": [
+       153.303312,
+       214.78125
+      ],
+      "heat": {
+       "rms": 33.0024958573332,
+       "rms_stance_only": 40.10723027551697,
+       "rms_swing_only": 1.0607969038270932,
+       "stance_share_of_mean_square": 0.9996661491425045,
+       "stance_time_share": 0.6768668014409703
+      },
+      "negative_power_w_p95_max": [
+       56.501152,
+       71.88218
+      ],
+      "plantarflexion_peak_mean": 75.04851851851852,
+      "plantarflexion_peak_p95_max": [
+       106.78399999999999,
+       112.23
+      ],
+      "positive_power_w_p95_max": [
+       102.202208,
+       143.1875
+      ],
+      "rms": 33.0024958573332,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -0.1006,
+       0.20400000000000001,
+       0.6349999999999999
+      ],
+      "work_neg_j_mean": 10.900432772917172,
+      "work_pos_j_mean": 8.948670261877105
+     },
+     "ie": {
+      "abs_at_pf_peak_p50_p95_max": [
+       5.3100000000000005,
+       19.052,
+       27.52
+      ],
+      "abs_peak_p95_max": [
+       23.522,
+       35.49
+      ],
+      "angle_deg_min_p1_p99_max": [
+       -31.340000000000003,
+       -24.0802,
+       12.540099999999985,
+       18.72
+      ],
+      "corr_with_pf_stance": {
+       "A": -0.05382355509469023,
+       "D": -0.06541844182412902
+      },
+      "peak_sign_fraction": {
+       "eversion": 0.5723905723905723,
+       "inversion": 0.4276094276094276
+      },
+      "positive_power_w_p95_max": [
+       9.903699999999997,
+       23.146199999999997
+      ],
+      "ratio_to_pf_at_pf_peak_p50_p95": [
+       0.06673485042188698,
+       0.2792997267402891
+      ],
+      "rms": 6.665252226864213,
+      "speed_peak_p95_max": [
+       3.9649999999999994,
+       5.3
+      ]
+     },
+     "pf_angle_deg_min_p1_p99_max": [
+      -31.07,
+      -9.71,
+      19.610099999999985,
+      22.69
+     ],
+     "pf_speed_peak_p95_max": [
+      3.4463999999999997,
+      5.147
+     ],
+     "stride_limbs": 297,
+     "subjects": 17
+    },
+    "right": {
+     "A": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       99.614,
+       111.72
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       15.222,
+       18.94,
+       22.238
+      ],
+      "dorsiflexion_peak_p95_max": [
+       14.869999999999997,
+       59.63
+      ],
+      "drive_power_1p5_w_p95_max": [
+       156.369078,
+       232.21477500000003
+      ],
+      "heat": {
+       "rms": 32.977946888020675,
+       "rms_stance_only": 40.27719864750076,
+       "rms_swing_only": 0.3119820318570898,
+       "stance_share_of_mean_square": 0.9999704990529185,
+       "stance_time_share": 0.6703720552502264
+      },
+      "negative_power_w_p95_max": [
+       50.732214,
+       58.68036
+      ],
+      "plantarflexion_peak_mean": 74.96,
+      "plantarflexion_peak_p95_max": [
+       99.614,
+       111.72
+      ],
+      "positive_power_w_p95_max": [
+       104.246052,
+       154.80985000000004
+      ],
+      "rms": 32.977946888020675,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -0.2116,
+       0.07,
+       0.416
+      ],
+      "work_neg_j_mean": 9.781319542931987,
+      "work_pos_j_mean": 10.161213379127274
+     },
+     "A_over_D": {
+      "dorsiflexion_peak_p95_max": [
+       1.617007394519356,
+       4.534600760456274
+      ],
+      "plantarflexion_peak_p95_max": [
+       0.9806071822334226,
+       1.0144374829746663
+      ]
+     },
+     "D": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       101.584,
+       110.13
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       15.122,
+       18.86,
+       22.226
+      ],
+      "dorsiflexion_peak_p95_max": [
+       9.196,
+       13.15
+      ],
+      "drive_power_1p5_w_p95_max": [
+       152.577624,
+       198.91755000000003
+      ],
+      "heat": {
+       "rms": 33.641099581188556,
+       "rms_stance_only": 41.08168877831278,
+       "rms_swing_only": 1.0054173525093142,
+       "stance_share_of_mean_square": 0.9997055738294168,
+       "stance_time_share": 0.6703720552502264
+      },
+      "negative_power_w_p95_max": [
+       50.080791999999995,
+       58.561
+      ],
+      "plantarflexion_peak_mean": 74.40255892255892,
+      "plantarflexion_peak_p95_max": [
+       101.584,
+       110.13
+      ],
+      "positive_power_w_p95_max": [
+       101.71841599999999,
+       132.6117
+      ],
+      "rms": 33.641099581188556,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -0.1842,
+       0.10400000000000001,
+       0.4436
+      ],
+      "work_neg_j_mean": 11.286682248845118,
+      "work_pos_j_mean": 9.466537024910775
+     },
+     "ie": {
+      "abs_at_pf_peak_p50_p95_max": [
+       7.140000000000001,
+       23.564,
+       41.230000000000004
+      ],
+      "abs_peak_p95_max": [
+       24.866,
+       41.730000000000004
+      ],
+      "angle_deg_min_p1_p99_max": [
+       -27.46,
+       -22.19,
+       13.010299999999951,
+       19.01
+      ],
+      "corr_with_pf_stance": {
+       "A": 0.2992725978957941,
+       "D": 0.35115051479252
+      },
+      "peak_sign_fraction": {
+       "eversion": 0.8383838383838383,
+       "inversion": 0.16161616161616163
+      },
+      "positive_power_w_p95_max": [
+       11.503215999999991,
+       22.16382
+      ],
+      "ratio_to_pf_at_pf_peak_p50_p95": [
+       0.09839906286606795,
+       0.31348062634461243
+      ],
+      "rms": 6.760170839296905,
+      "speed_peak_p95_max": [
+       3.4615999999999993,
+       4.24
+      ]
+     },
+     "pf_angle_deg_min_p1_p99_max": [
+      -29.500000000000004,
+      -11.3102,
+      21.20009999999999,
+      26.35
+     ],
+     "pf_speed_peak_p95_max": [
+      3.4159999999999995,
+      4.221
+     ],
+     "stride_limbs": 297,
+     "subjects": 17
+    }
+   },
+   "for_sizing": false,
+   "mean_stride_s": 1.5505824915824917,
+   "pooled": {
+    "A": {
+     "abs_peak_is_plantarflexion_fraction": 1.0,
+     "abs_peak_p95_max": [
+      102.66300000000003,
+      122.44
+     ],
+     "angle_at_pf_peak_deg_p5_p50_p95": [
+      13.7465,
+      17.915,
+      21.399500000000003
+     ],
+     "dorsiflexion_peak_p95_max": [
+      17.3505,
+      59.63
+     ],
+     "drive_power_1p5_w_p95_max": [
+      160.23361725000004,
+      232.21477500000003
+     ],
+     "heat": {
+      "rms": 32.732099959499905,
+      "rms_stance_only": 39.88042276867142,
+      "rms_swing_only": 0.3209218674664935,
+      "stance_share_of_mean_square": 0.9999686256178105,
+      "stance_time_share": 0.6736194283455983
+     },
+     "negative_power_w_p95_max": [
+      53.327421000000015,
+      69.8099
+     ],
+     "plantarflexion_peak_mean": 74.87639730639731,
+     "plantarflexion_peak_p95_max": [
+      102.66300000000003,
+      122.44
+     ],
+     "positive_power_w_p95_max": [
+      106.82241150000002,
+      154.80985000000004
+     ],
+     "rms": 32.73209995949991,
+     "speed_at_pf_peak_rad_s_p5_p50_p95": [
+      -0.16735,
+      0.122,
+      0.5117500000000001
+     ],
+     "work_neg_j_mean": 9.699635003194276,
+     "work_pos_j_mean": 10.008654702627442
+    },
+    "A_over_D": {
+     "dorsiflexion_peak_p95_max": [
+      1.8321541710665257,
+      3.555754323196184
+     ],
+     "plantarflexion_peak_p95_max": [
+      0.9903915723670883,
+      1.090973892898512
+     ]
+    },
+    "D": {
+     "abs_peak_is_plantarflexion_fraction": 1.0,
+     "abs_peak_p95_max": [
+      103.65900000000002,
+      112.23
+     ],
+     "angle_at_pf_peak_deg_p5_p50_p95": [
+      12.7415,
+      17.815,
+      21.343500000000002
+     ],
+     "dorsiflexion_peak_p95_max": [
+      9.47,
+      16.77
+     ],
+     "drive_power_1p5_w_p95_max": [
+      153.31071225,
+      214.78125
+     ],
+     "heat": {
+      "rms": 33.32332751875733,
+      "rms_stance_only": 40.595034646387504,
+      "rms_swing_only": 1.0332026966759713,
+      "stance_share_of_mean_square": 0.9996862392332917,
+      "stance_time_share": 0.6736194283455983
+     },
+     "negative_power_w_p95_max": [
+      53.75096700000001,
+      71.88218
+     ],
+     "plantarflexion_peak_mean": 74.72553872053872,
+     "plantarflexion_peak_p95_max": [
+      103.65900000000002,
+      112.23
+     ],
+     "positive_power_w_p95_max": [
+      102.2071415,
+      143.1875
+     ],
+     "rms": 33.32332751875733,
+     "speed_at_pf_peak_rad_s_p5_p50_p95": [
+      -0.16875,
+      0.149,
+      0.57935
+     ],
+     "work_neg_j_mean": 11.093557510881146,
+     "work_pos_j_mean": 9.20760364339394
+    },
+    "ie": {
+     "abs_at_pf_peak_p50_p95_max": [
+      6.3100000000000005,
+      21.335000000000004,
+      41.230000000000004
+     ],
+     "abs_peak_p95_max": [
+      24.501000000000012,
+      41.730000000000004
+     ],
+     "angle_deg_min_p1_p99_max": [
+      -31.340000000000003,
+      -23.0001,
+      12.82,
+      19.01
+     ],
+     "corr_with_pf_stance": {
+      "A": 0.10817051767898302,
+      "D": 0.12701877571835005
+     },
+     "peak_sign_fraction": {
+      "eversion": 0.7053872053872053,
+      "inversion": 0.2946127946127946
+     },
+     "positive_power_w_p95_max": [
+      10.874703000000007,
+      23.146199999999997
+     ],
+     "ratio_to_pf_at_pf_peak_p50_p95": [
+      0.08775654266380131,
+      0.29358764725398834
+     ],
+     "rms": 6.712879301171688,
+     "speed_peak_p95_max": [
+      3.744,
+      5.3
+     ]
+    },
+    "pf_angle_deg_min_p1_p99_max": [
+     -31.07,
+     -10.230200000000002,
+     20.55,
+     26.35
+    ],
+    "pf_speed_peak_p95_max": [
+     3.4442000000000004,
+     5.147
+    ],
+    "stride_limbs": 594,
+    "subjects": 17
+   }
+  },
+  "1.4": {
+   "by_side": {
+    "left": {
+     "A": {
+      "abs_peak_is_plantarflexion_fraction": 0.9872068230277186,
+      "abs_peak_p95_max": [
+       142.426,
+       182.0
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       10.192,
+       15.91,
+       20.394
+      ],
+      "dorsiflexion_peak_p95_max": [
+       43.70999999999996,
+       182.0
+      ],
+      "drive_power_1p5_w_p95_max": [
+       650.1614819999999,
+       739.8758400000002
+      ],
+      "heat": {
+       "rms": 47.59643442575312,
+       "rms_stance_only": 60.85373093932856,
+       "rms_swing_only": 0.6756383179190409,
+       "stance_share_of_mean_square": 0.9999217572670918,
+       "stance_time_share": 0.6117027570780003
+      },
+      "negative_power_w_p95_max": [
+       128.23968599999998,
+       274.16400000000004
+      ],
+      "plantarflexion_peak_mean": 117.18609808102345,
+      "plantarflexion_peak_p95_max": [
+       141.6,
+       160.89000000000001
+      ],
+      "positive_power_w_p95_max": [
+       433.44098799999995,
+       493.25056000000006
+      ],
+      "rms": 47.59643442575311,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -2.6572,
+       -1.163,
+       -0.4656000000000002
+      ],
+      "work_neg_j_mean": 11.065126521375053,
+      "work_pos_j_mean": 30.312453029127294
+     },
+     "A_over_D": {
+      "dorsiflexion_peak_p95_max": [
+       2.6839002824511833,
+       8.078118064802485
+      ],
+      "plantarflexion_peak_p95_max": [
+       1.0372714486638541,
+       1.0731723585912487
+      ]
+     },
+     "D": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       136.51199999999994,
+       149.92000000000002
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       10.272,
+       16.580000000000002,
+       21.61
+      ],
+      "dorsiflexion_peak_p95_max": [
+       16.285999999999994,
+       22.53
+      ],
+      "drive_power_1p5_w_p95_max": [
+       608.351613,
+       744.96801
+      ],
+      "heat": {
+       "rms": 45.39280904424774,
+       "rms_stance_only": 57.999768739312096,
+       "rms_swing_only": 2.6638755892781774,
+       "stance_share_of_mean_square": 0.9986627331922371,
+       "stance_time_share": 0.6117027570780003
+      },
+      "negative_power_w_p95_max": [
+       103.65781599999998,
+       125.47331999999999
+      ],
+      "plantarflexion_peak_mean": 106.93313432835821,
+      "plantarflexion_peak_p95_max": [
+       136.51199999999994,
+       149.92000000000002
+      ],
+      "positive_power_w_p95_max": [
+       405.567742,
+       496.64534000000003
+      ],
+      "rms": 45.39280904424774,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -2.052,
+       -0.932,
+       -0.29680000000000006
+      ],
+      "work_neg_j_mean": 13.073734880714072,
+      "work_pos_j_mean": 26.16850701970192
+     },
+     "ie": {
+      "abs_at_pf_peak_p50_p95_max": [
+       13.030000000000001,
+       41.83399999999998,
+       71.8
+      ],
+      "abs_peak_p95_max": [
+       47.94999999999998,
+       95.9
+      ],
+      "angle_deg_min_p1_p99_max": [
+       -41.61,
+       -26.6103,
+       15.860000000000003,
+       23.63
+      ],
+      "corr_with_pf_stance": {
+       "A": 0.29241991527128325,
+       "D": 0.23821916253099912
+      },
+      "peak_sign_fraction": {
+       "eversion": 0.7142857142857143,
+       "inversion": 0.2857142857142857
+      },
+      "positive_power_w_p95_max": [
+       40.241451999999995,
+       92.98122000000001
+      ],
+      "ratio_to_pf_at_pf_peak_p50_p95": [
+       0.11857790170791216,
+       0.36145239937274926
+      ],
+      "rms": 10.082712259229657,
+      "speed_peak_p95_max": [
+       5.061999999999999,
+       5.655
+      ]
+     },
+     "pf_angle_deg_min_p1_p99_max": [
+      -27.85,
+      -19.280100000000004,
+      21.32,
+      25.510000000000005
+     ],
+     "pf_speed_peak_p95_max": [
+      6.3248,
+      7.517
+     ],
+     "stride_limbs": 469,
+     "subjects": 17
+    },
+    "right": {
+     "A": {
+      "abs_peak_is_plantarflexion_fraction": 0.9957356076759062,
+      "abs_peak_p95_max": [
+       128.148,
+       142.72
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       11.112,
+       17.77,
+       22.372
+      ],
+      "dorsiflexion_peak_p95_max": [
+       34.19799999999998,
+       139.84
+      ],
+      "drive_power_1p5_w_p95_max": [
+       653.331888,
+       775.2250800000002
+      ],
+      "heat": {
+       "rms": 45.86046498899994,
+       "rms_stance_only": 58.714612721579336,
+       "rms_swing_only": 0.6602187220586444,
+       "stance_share_of_mean_square": 0.9999191774105167,
+       "stance_time_share": 0.6100274869514191
+      },
+      "negative_power_w_p95_max": [
+       119.59466,
+       242.8326
+      ],
+      "plantarflexion_peak_mean": 110.90176972281449,
+      "plantarflexion_peak_p95_max": [
+       127.768,
+       142.72
+      ],
+      "positive_power_w_p95_max": [
+       435.554592,
+       516.81672
+      ],
+      "rms": 45.86046498899994,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -1.8004,
+       -1.083,
+       -0.3002000000000001
+      ],
+      "work_neg_j_mean": 10.699251073595736,
+      "work_pos_j_mean": 29.973774217063326
+     },
+     "A_over_D": {
+      "dorsiflexion_peak_p95_max": [
+       2.179327045628346,
+       7.825405707890319
+      ],
+      "plantarflexion_peak_p95_max": [
+       1.0314518212348232,
+       1.0501066882495769
+      ]
+     },
+     "D": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       123.872,
+       135.91
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       11.342,
+       17.990000000000002,
+       22.626
+      ],
+      "dorsiflexion_peak_p95_max": [
+       15.69199999999999,
+       17.87
+      ],
+      "drive_power_1p5_w_p95_max": [
+       588.861804,
+       700.5655800000001
+      ],
+      "heat": {
+       "rms": 44.261566290447966,
+       "rms_stance_only": 56.63991938596707,
+       "rms_swing_only": 2.303359003684934,
+       "stance_share_of_mean_square": 0.9989439032500801,
+       "stance_time_share": 0.6100274869514191
+      },
+      "negative_power_w_p95_max": [
+       109.82039999999999,
+       137.11246
+      ],
+      "plantarflexion_peak_mean": 103.03660980810234,
+      "plantarflexion_peak_p95_max": [
+       123.872,
+       135.91
+      ],
+      "positive_power_w_p95_max": [
+       392.57453599999997,
+       467.04372
+      ],
+      "rms": 44.261566290447966,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -1.6116,
+       -0.886,
+       -0.19420000000000046
+      ],
+      "work_neg_j_mean": 13.251967482888059,
+      "work_pos_j_mean": 26.17828437636013
+     },
+     "ie": {
+      "abs_at_pf_peak_p50_p95_max": [
+       18.81,
+       44.13399999999997,
+       63.160000000000004
+      ],
+      "abs_peak_p95_max": [
+       46.641999999999996,
+       113.07000000000001
+      ],
+      "angle_deg_min_p1_p99_max": [
+       -33.660000000000004,
+       -23.66,
+       18.11,
+       31.839999999999996
+      ],
+      "corr_with_pf_stance": {
+       "A": 0.49468914346518883,
+       "D": 0.5220785562627873
+      },
+      "peak_sign_fraction": {
+       "eversion": 0.8848614072494669,
+       "inversion": 0.11513859275053305
+      },
+      "positive_power_w_p95_max": [
+       65.57509200000001,
+       97.88311
+      ],
+      "ratio_to_pf_at_pf_peak_p50_p95": [
+       0.1684276504297994,
+       0.39616819939750186
+      ],
+      "rms": 10.07237878404415,
+      "speed_peak_p95_max": [
+       4.5282,
+       5.448
+      ]
+     },
+     "pf_angle_deg_min_p1_p99_max": [
+      -34.0,
+      -18.9502,
+      22.150200000000044,
+      27.0
+     ],
+     "pf_speed_peak_p95_max": [
+      6.3838,
+      7.565
+     ],
+     "stride_limbs": 469,
+     "subjects": 17
+    }
+   },
+   "for_sizing": true,
+   "mean_stride_s": 0.9665373134328358,
+   "pooled": {
+    "A": {
+     "abs_peak_is_plantarflexion_fraction": 0.9914712153518124,
+     "abs_peak_p95_max": [
+      136.8355,
+      182.0
+     ],
+     "angle_at_pf_peak_deg_p5_p50_p95": [
+      10.6285,
+      16.845,
+      21.833000000000002
+     ],
+     "dorsiflexion_peak_p95_max": [
+      38.2545,
+      182.0
+     ],
+     "drive_power_1p5_w_p95_max": [
+      651.5817974999999,
+      775.2250800000002
+     ],
+     "heat": {
+      "rms": 46.73651045516933,
+      "rms_stance_only": 59.795204808873144,
+      "rms_swing_only": 0.6679564201414631,
+      "stance_share_of_mean_square": 0.9999205152433194,
+      "stance_time_share": 0.6108651220147098
+     },
+     "negative_power_w_p95_max": [
+      125.854557,
+      274.16400000000004
+     ],
+     "plantarflexion_peak_mean": 114.04393390191896,
+     "plantarflexion_peak_p95_max": [
+      135.545,
+      160.89000000000001
+     ],
+     "positive_power_w_p95_max": [
+      434.3878649999999,
+      516.81672
+     ],
+     "rms": 46.73651045516933,
+     "speed_at_pf_peak_rad_s_p5_p50_p95": [
+      -2.4091500000000003,
+      -1.122,
+      -0.423
+     ],
+     "work_neg_j_mean": 10.882188797485396,
+     "work_pos_j_mean": 30.14311362309531
+    },
+    "A_over_D": {
+     "dorsiflexion_peak_p95_max": [
+      2.385985155616541,
+      8.078118064802485
+     ],
+     "plantarflexion_peak_p95_max": [
+      1.0610342236277672,
+      1.0731723585912487
+     ]
+    },
+    "D": {
+     "abs_peak_is_plantarflexion_fraction": 1.0,
+     "abs_peak_p95_max": [
+      127.74799999999999,
+      149.92000000000002
+     ],
+     "angle_at_pf_peak_deg_p5_p50_p95": [
+      10.984,
+      17.25,
+      22.243000000000002
+     ],
+     "dorsiflexion_peak_p95_max": [
+      16.033,
+      22.53
+     ],
+     "drive_power_1p5_w_p95_max": [
+      600.4412565000001,
+      744.96801
+     ],
+     "heat": {
+      "rms": 44.83075597963556,
+      "rms_stance_only": 57.32480879266006,
+      "rms_swing_only": 2.4897631533204074,
+      "stance_share_of_mean_square": 0.9987997710327764,
+      "stance_time_share": 0.6108651220147098
+     },
+     "negative_power_w_p95_max": [
+      108.128387,
+      137.11246
+     ],
+     "plantarflexion_peak_mean": 104.98487206823027,
+     "plantarflexion_peak_p95_max": [
+      127.74799999999999,
+      149.92000000000002
+     ],
+     "positive_power_w_p95_max": [
+      400.294171,
+      496.64534000000003
+     ],
+     "rms": 44.83075597963556,
+     "speed_at_pf_peak_rad_s_p5_p50_p95": [
+      -1.73645,
+      -0.9,
+      -0.26610000000000017
+     ],
+     "work_neg_j_mean": 13.162851181801065,
+     "work_pos_j_mean": 26.173395698031023
+    },
+    "ie": {
+     "abs_at_pf_peak_p50_p95_max": [
+      15.56,
+      43.173,
+      71.8
+     ],
+     "abs_peak_p95_max": [
+      47.1435,
+      113.07000000000001
+     ],
+     "angle_deg_min_p1_p99_max": [
+      -41.61,
+      -25.52,
+      16.700099999999946,
+      31.839999999999996
+     ],
+     "corr_with_pf_stance": {
+      "A": 0.377356998717549,
+      "D": 0.36074812397248673
+     },
+     "peak_sign_fraction": {
+      "eversion": 0.7995735607675906,
+      "inversion": 0.20042643923240938
+     },
+     "positive_power_w_p95_max": [
+      56.615472,
+      97.88311
+     ],
+     "ratio_to_pf_at_pf_peak_p50_p95": [
+      0.1384645974874709,
+      0.38123131354575346
+     ],
+     "rms": 10.077546846124871,
+     "speed_peak_p95_max": [
+      4.8066,
+      5.655
+     ]
+    },
+    "pf_angle_deg_min_p1_p99_max": [
+     -34.0,
+     -19.14,
+     21.78,
+     27.0
+    ],
+    "pf_speed_peak_p95_max": [
+     6.3543,
+     7.565
+    ],
+    "stride_limbs": 938,
+    "subjects": 17
+   }
+  },
+  "1.6": {
+   "by_side": {
+    "left": {
+     "A": {
+      "abs_peak_is_plantarflexion_fraction": 0.9980732177263969,
+      "abs_peak_p95_max": [
+       148.096,
+       177.0
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       7.254,
+       13.35,
+       18.855
+      ],
+      "dorsiflexion_peak_p95_max": [
+       38.876999999999995,
+       120.66
+      ],
+      "drive_power_1p5_w_p95_max": [
+       754.6329000000001,
+       957.7788599999999
+      ],
+      "heat": {
+       "rms": 48.850294764568886,
+       "rms_stance_only": 63.112093571580246,
+       "rms_swing_only": 0.7610790572727522,
+       "stance_share_of_mean_square": 0.9999026783165241,
+       "stance_time_share": 0.5990553278125904
+      },
+      "negative_power_w_p95_max": [
+       119.597319,
+       213.2312
+      ],
+      "plantarflexion_peak_mean": 121.41510597302505,
+      "plantarflexion_peak_p95_max": [
+       148.096,
+       177.0
+      ],
+      "positive_power_w_p95_max": [
+       503.08860000000004,
+       638.51924
+      ],
+      "rms": 48.85029476456889,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -3.4972,
+       -1.723,
+       -0.888
+      ],
+      "work_neg_j_mean": 8.804360357715606,
+      "work_pos_j_mean": 34.912832980543165
+     },
+     "A_over_D": {
+      "dorsiflexion_peak_p95_max": [
+       2.4900403509895597,
+       6.21318228630278
+      ],
+      "plantarflexion_peak_p95_max": [
+       1.064213854555907,
+       1.167469164303146
+      ]
+     },
+     "D": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       139.16,
+       151.61
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       7.588,
+       14.0,
+       20.557
+      ],
+      "dorsiflexion_peak_p95_max": [
+       15.613,
+       19.42
+      ],
+      "drive_power_1p5_w_p95_max": [
+       692.142657,
+       822.2121750000001
+      ],
+      "heat": {
+       "rms": 45.962017401517926,
+       "rms_stance_only": 59.3383681470536,
+       "rms_swing_only": 2.8286722604586916,
+       "stance_share_of_mean_square": 0.9984813715059278,
+       "stance_time_share": 0.5990553278125904
+      },
+      "negative_power_w_p95_max": [
+       108.008808,
+       126.32490000000001
+      ],
+      "plantarflexion_peak_mean": 109.43809248554913,
+      "plantarflexion_peak_p95_max": [
+       139.16,
+       151.61
+      ],
+      "positive_power_w_p95_max": [
+       461.42843799999997,
+       548.14145
+      ],
+      "rms": 45.962017401517926,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -2.621,
+       -1.545,
+       -0.6496000000000002
+      ],
+      "work_neg_j_mean": 11.358527729798844,
+      "work_pos_j_mean": 30.032263537965513
+     },
+     "ie": {
+      "abs_at_pf_peak_p50_p95_max": [
+       15.34,
+       43.826,
+       74.51
+      ],
+      "abs_peak_p95_max": [
+       47.46399999999998,
+       78.0
+      ],
+      "angle_deg_min_p1_p99_max": [
+       -30.600000000000005,
+       -24.37,
+       15.970000000000002,
+       22.91
+      ],
+      "corr_with_pf_stance": {
+       "A": 0.3509937338208378,
+       "D": 0.2799873006502488
+      },
+      "peak_sign_fraction": {
+       "eversion": 0.789980732177264,
+       "inversion": 0.21001926782273603
+      },
+      "positive_power_w_p95_max": [
+       49.15953800000001,
+       104.30044
+      ],
+      "ratio_to_pf_at_pf_peak_p50_p95": [
+       0.13072928426281327,
+       0.3827244352348074
+      ],
+      "rms": 10.798313806523202,
+      "speed_peak_p95_max": [
+       5.063,
+       5.9750000000000005
+      ]
+     },
+     "pf_angle_deg_min_p1_p99_max": [
+      -26.61,
+      -19.14,
+      20.61,
+      27.01
+     ],
+     "pf_speed_peak_p95_max": [
+      6.1674,
+      6.659
+     ],
+     "stride_limbs": 519,
+     "subjects": 17
+    },
+    "right": {
+     "A": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       136.99499999999998,
+       151.56
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       8.107,
+       15.35,
+       20.213
+      ],
+      "dorsiflexion_peak_p95_max": [
+       34.105,
+       69.47
+      ],
+      "drive_power_1p5_w_p95_max": [
+       758.0990025,
+       923.3103
+      ],
+      "heat": {
+       "rms": 46.78472088067822,
+       "rms_stance_only": 60.207108923902446,
+       "rms_swing_only": 0.7346263036402797,
+       "stance_share_of_mean_square": 0.9999023045394968,
+       "stance_time_share": 0.6037680231981026
+      },
+      "negative_power_w_p95_max": [
+       121.3598,
+       237.65687000000003
+      ],
+      "plantarflexion_peak_mean": 115.38768786127169,
+      "plantarflexion_peak_p95_max": [
+       136.99499999999998,
+       151.56
+      ],
+      "positive_power_w_p95_max": [
+       505.399335,
+       615.5402
+      ],
+      "rms": 46.78472088067822,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -2.5770999999999997,
+       -1.56,
+       -0.6830000000000007
+      ],
+      "work_neg_j_mean": 8.504603614381697,
+      "work_pos_j_mean": 33.723224563033526
+     },
+     "A_over_D": {
+      "dorsiflexion_peak_p95_max": [
+       2.3273508939538696,
+       3.8191313908741065
+      ],
+      "plantarflexion_peak_p95_max": [
+       1.041557375179618,
+       1.0701122643507732
+      ]
+     },
+     "D": {
+      "abs_peak_is_plantarflexion_fraction": 1.0,
+      "abs_peak_p95_max": [
+       131.529,
+       141.63
+      ],
+      "angle_at_pf_peak_deg_p5_p50_p95": [
+       8.566,
+       15.570000000000002,
+       20.846
+      ],
+      "dorsiflexion_peak_p95_max": [
+       14.653999999999996,
+       18.19
+      ],
+      "drive_power_1p5_w_p95_max": [
+       673.7867744999998,
+       761.37516
+      ],
+      "heat": {
+       "rms": 44.4576536034638,
+       "rms_stance_only": 57.17686048107812,
+       "rms_swing_only": 2.5854058938595887,
+       "stance_share_of_mean_square": 0.9986599718711376,
+       "stance_time_share": 0.6037680231981026
+      },
+      "negative_power_w_p95_max": [
+       115.04871200000001,
+       135.37186000000003
+      ],
+      "plantarflexion_peak_mean": 105.4428323699422,
+      "plantarflexion_peak_p95_max": [
+       131.529,
+       141.63
+      ],
+      "positive_power_w_p95_max": [
+       449.19118299999985,
+       507.58344000000005
+      ],
+      "rms": 44.457653603463804,
+      "speed_at_pf_peak_rad_s_p5_p50_p95": [
+       -2.3441,
+       -1.364,
+       -0.5676000000000009
+      ],
+      "work_neg_j_mean": 11.323956022924856,
+      "work_pos_j_mean": 29.236538789831986
+     },
+     "ie": {
+      "abs_at_pf_peak_p50_p95_max": [
+       21.56,
+       49.422,
+       71.12
+      ],
+      "abs_peak_p95_max": [
+       49.974999999999994,
+       71.12
+      ],
+      "angle_deg_min_p1_p99_max": [
+       -30.210000000000004,
+       -21.1201,
+       16.86,
+       29.57
+      ],
+      "corr_with_pf_stance": {
+       "A": 0.49991977016558087,
+       "D": 0.5264339126365393
+      },
+      "peak_sign_fraction": {
+       "eversion": 0.8554913294797688,
+       "inversion": 0.14450867052023122
+      },
+      "positive_power_w_p95_max": [
+       79.13639299999994,
+       127.69632
+      ],
+      "ratio_to_pf_at_pf_peak_p50_p95": [
+       0.18561638180166792,
+       0.4244525813829245
+      ],
+      "rms": 10.901835120850874,
+      "speed_peak_p95_max": [
+       4.5171,
+       5.035
+      ]
+     },
+     "pf_angle_deg_min_p1_p99_max": [
+      -36.77,
+      -18.7601,
+      20.82,
+      24.97
+     ],
+     "pf_speed_peak_p95_max": [
+      6.109999999999999,
+      6.698
+     ],
+     "stride_limbs": 519,
+     "subjects": 17
+    }
+   },
+   "for_sizing": true,
+   "mean_stride_s": 0.9123063583815029,
+   "pooled": {
+    "A": {
+     "abs_peak_is_plantarflexion_fraction": 0.9990366088631984,
+     "abs_peak_p95_max": [
+      143.886,
+      177.0
+     ],
+     "angle_at_pf_peak_deg_p5_p50_p95": [
+      7.7810000000000015,
+      14.250000000000002,
+      19.903000000000002
+     ],
+     "dorsiflexion_peak_p95_max": [
+      35.9005,
+      120.66
+     ],
+     "drive_power_1p5_w_p95_max": [
+      755.1837435,
+      957.7788599999999
+     ],
+     "heat": {
+      "rms": 47.828659851956104,
+      "rms_stance_only": 61.67101719664674,
+      "rms_swing_only": 0.7480478053693591,
+      "stance_share_of_mean_square": 0.9999024994972732,
+      "stance_time_share": 0.6014116755053465
+     },
+     "negative_power_w_p95_max": [
+      120.5564025,
+      237.65687000000003
+     ],
+     "plantarflexion_peak_mean": 118.40139691714836,
+     "plantarflexion_peak_p95_max": [
+      143.886,
+      177.0
+     ],
+     "positive_power_w_p95_max": [
+      503.455829,
+      638.51924
+     ],
+     "rms": 47.828659851956104,
+     "speed_at_pf_peak_rad_s_p5_p50_p95": [
+      -2.8904,
+      -1.6445,
+      -0.7879500000000002
+     ],
+     "work_neg_j_mean": 8.654481986048653,
+     "work_pos_j_mean": 34.31802877178835
+    },
+    "A_over_D": {
+     "dorsiflexion_peak_p95_max": [
+      2.385177557054115,
+      6.21318228630278
+     ],
+     "plantarflexion_peak_p95_max": [
+      1.0730434069273593,
+      1.167469164303146
+     ]
+    },
+    "D": {
+     "abs_peak_is_plantarflexion_fraction": 1.0,
+     "abs_peak_p95_max": [
+      134.0915,
+      151.61
+     ],
+     "angle_at_pf_peak_deg_p5_p50_p95": [
+      8.0955,
+      14.760000000000002,
+      20.7545
+     ],
+     "dorsiflexion_peak_p95_max": [
+      15.051499999999995,
+      19.42
+     ],
+     "drive_power_1p5_w_p95_max": [
+      686.925162,
+      822.2121750000001
+     ],
+     "heat": {
+      "rms": 45.216092309834856,
+      "rms_stance_only": 58.2634042910163,
+      "rms_swing_only": 2.710488564670107,
+      "stance_share_of_mean_square": 0.9985677010343779,
+      "stance_time_share": 0.6014116755053465
+     },
+     "negative_power_w_p95_max": [
+      111.76350299999997,
+      135.37186000000003
+     ],
+     "plantarflexion_peak_mean": 107.44046242774567,
+     "plantarflexion_peak_p95_max": [
+      134.0915,
+      151.61
+     ],
+     "positive_power_w_p95_max": [
+      457.950108,
+      548.14145
+     ],
+     "rms": 45.21609230983486,
+     "speed_at_pf_peak_rad_s_p5_p50_p95": [
+      -2.44915,
+      -1.4675,
+      -0.5917
+     ],
+     "work_neg_j_mean": 11.341241876361849,
+     "work_pos_j_mean": 29.634401163898747
+    },
+    "ie": {
+     "abs_at_pf_peak_p50_p95_max": [
+      18.235,
+      47.22149999999999,
+      74.51
+     ],
+     "abs_peak_p95_max": [
+      48.96,
+      78.0
+     ],
+     "angle_deg_min_p1_p99_max": [
+      -30.600000000000005,
+      -22.9701,
+      16.320099999999947,
+      29.57
+     ],
+     "corr_with_pf_stance": {
+      "A": 0.40997996937871767,
+      "D": 0.38377295091729313
+     },
+     "peak_sign_fraction": {
+      "eversion": 0.8227360308285164,
+      "inversion": 0.17726396917148363
+     },
+     "positive_power_w_p95_max": [
+      67.445619,
+      127.69632
+     ],
+     "ratio_to_pf_at_pf_peak_p50_p95": [
+      0.1542183147927973,
+      0.40731349034113196
+     ],
+     "rms": 10.850197925991194,
+     "speed_peak_p95_max": [
+      4.6843,
+      5.9750000000000005
+     ]
+    },
+    "pf_angle_deg_min_p1_p99_max": [
+     -36.77,
+     -19.01,
+     20.72,
+     27.01
+    ],
+    "pf_speed_peak_p95_max": [
+     6.1610000000000005,
+     6.698
+    ],
+    "stride_limbs": 1038,
+    "subjects": 17
+   },
+   "top5pct_concentration": {
+    "A": {
+     "by_subject": {
+      "AB06": 16,
+      "AB07": 5,
+      "AB08": 1,
+      "AB09": 1,
+      "AB10": 3,
+      "AB11": 1,
+      "AB12": 3,
+      "AB13": 1,
+      "AB14": 1,
+      "AB15": 4,
+      "AB19": 7,
+      "AB21": 7,
+      "AB23": 2
+     },
+     "n_top": 52,
+     "subjects": 13,
+     "subjects_total": 17,
+     "threshold_nm": 143.92000000000002,
+     "top_subject": "AB06",
+     "top_subject_share": 0.3076923076923077
+    },
+    "D": {
+     "by_subject": {
+      "AB06": 12,
+      "AB07": 40
+     },
+     "n_top": 52,
+     "subjects": 2,
+     "subjects_total": 17,
+     "threshold_nm": 134.1,
+     "top_subject": "AB07",
+     "top_subject_share": 0.7692307692307693
+    }
+   }
+  }
+ }
+}
