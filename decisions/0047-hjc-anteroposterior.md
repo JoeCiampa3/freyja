@@ -1,6 +1,6 @@
 ---
 id: adr-0047
-status: proposed
+status: accepted
 date: 2026-12-08
 links: [adr-0038, adr-0039, adr-0040]
 ---
