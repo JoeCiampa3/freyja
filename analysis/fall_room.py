@@ -2,7 +2,10 @@
 
 Writes data/falls/room.json. Takes no arguments. Read-only on data/envelope/: it decides nothing and applies nothing.
 
-Skin depths come from the ledgers (`*_sections.csv`): `hw_*` is the ray from the body's frame axis, `r_*` the ray from the section's Chebyshev centre. A ledger holds a shell thickness only as
+Skin depths come from the ledgers (`*_sections.csv`): `hw_*` is the ray from the body's frame axis, `r_*` the ray from the section's Chebyshev centre. The buttock's and the back's
+posterior ray is the exception (Joe's ruling on memo 97 finding 2, 2026-12-08): it starts at the Chebyshev centre of the right half (y < 0) of the body's section, read from the
+body's cache (data/envelope/cache/, gitignored, its inputs hash checked against the ledger's), because the pelvis section has two near-equal inscribed circles, one per buttock,
+and the whole section's centre can fall in either. A ledger holds a shell thickness only as
 `cheb_r_t*` and `area_t*`, so the depth inside the shell along the normal is the ray less t. Contact points are vertices of the conformed baseline mesh, used to name the station and pick the
 ledger row; no room number comes from a vertex. Occupants come from the component registries, in the built bodies' frames. Strokes and claims are read from the decision records, never typed.
 """
@@ -22,7 +25,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from envelope import bodies, frames, liveorigin, masses, register, trial  # noqa: E402
+from envelope import bodies, field, frames, liveorigin, masses, register, trial  # noqa: E402
+from envelope.sheet import StopAndAsk  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "analysis"))
 from shoulder_room import REGISTRATION_FILES, conformed_sjc  # noqa: E402  (shoulder-room Amendment 1 R1's chain, shared; shoulder fall arc brief, T1)
@@ -41,13 +45,16 @@ HIP_REG, TRUNK, RESERVED_RESULT, MEMBER = ("data/envelope/hip_registration.json"
                                            "data/envelope/components/cad/upper_arm_R.yaml")
 REGISTRIES = ("data/envelope/reserved/pelvis.yaml", "data/envelope/reserved/thorax.yaml", "data/envelope/corridor/thorax.yaml")
 TIE_BODIES = ("pelvis", "thorax")
+CACHES = {b: f"data/envelope/cache/{b}.npz" for b in ("pelvis", "thorax")}   # the posterior rays' sections (memo 97 finding 2): gitignored, built by `fy envelope build`
 # The inputs hash (upper-arm brief Amendment 3, T7g): the addresses this script resolves; adr-0037's rows it reads by pattern, as their matched
 # text (`texts`), so a Revisions entry elsewhere moves nothing (memo 73 finding 1); and the files read whole by design: the six ledgers and
-# their section tables, the three registries (`cylinders`), and the registration's inputs (`conformed_mesh`, `conformed_sjc`).
+# their section tables, the three registries (`cylinders`), the registration's inputs (`conformed_mesh`, `conformed_sjc`), and the pelvis and thorax
+# caches the posterior rays are read from (memo 97b), by their bytes: a cache rebuilt on another platform moves the hash.
 INPUTS_DECL = Inputs([f"{HIP_REG}#/origins_conformed_mm", f"{HIP_REG}#/lateral_skin_distance_at_hjc_plane_mm", f"{TRUNK}#/shoulder/plane/lateral_mm",
                       f"{TRUNK}#/shoulder/plane/below_cjc_mm", f"{MEMBER}#/components/0"]
                      + [f"{RESERVED_RESULT}#/bodies/{b}/with_modules/at_required_margin/inner_volume_l" for b in TIE_BODIES],
-                     [f"data/envelope/{n}.yaml" for n in LEDGERS] + [f"data/envelope/{n}_sections.csv" for n in LEDGERS] + list(REGISTRIES) + list(REGISTRATION_FILES))
+                     [f"data/envelope/{n}.yaml" for n in LEDGERS] + [f"data/envelope/{n}_sections.csv" for n in LEDGERS] + list(REGISTRIES) + list(REGISTRATION_FILES)
+                     + list(CACHES.values()))
 TEXT_FILES = (ADR_0037,)
 NOT_READ = ("data/envelope/reservations.yaml", "data/envelope/components/thigh_R.yaml")   # in the old whole-file list; nothing reads them
 ARM_EXCLUDE_MM = 180.0                                   # trunk vertices further than this from the midline are arm or shoulder: below the SJC's 192 mm
@@ -220,6 +227,31 @@ def support(V, mask, direction) -> int:
     return int(idx[np.argmax(V[idx] @ np.array(direction, float))])
 
 
+def right_half_ray(seg: field.Segment, s_mm: float):
+    """(cx, cy, depth) at station `s_mm`: the Chebyshev centre of the right half (y < 0) of the section, and the skin distance along -x from it
+    (Joe's ruling on memo 97 finding 2). The half is the section with its region cut at the midplane, so the midplane bounds the circle."""
+    sec = seg.section(s_mm)
+    sec.region = sec.region & (sec.y < 0.0)[None, :]
+    cx, cy, _ = sec.chebyshev(0.0)
+    if not np.isfinite(cx):
+        raise StopAndAsk(f"station {s_mm} mm: the section has no right half")
+    return cx, cy, sec.ray((cx, cy), 180.0)
+
+
+def load_cache(root: Path, body: str, ledger: "Ledger") -> tuple:
+    """The body's cached field and its file's sha256; StopAndAsk when the cache was built from other inputs than the ledger (as analysis/shoulder_room.py)."""
+    p = Path(root) / CACHES[body]
+    seg = field.Segment.load(p)
+    if seg.meta.get("inputs_sha256_12") != ledger.header["inputs_sha256_12"]:
+        raise StopAndAsk(f"{body}: the cache was built from inputs {seg.meta.get('inputs_sha256_12')}, the ledger from {ledger.header['inputs_sha256_12']}")
+    return seg, hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def cache_source(body: str, sha: str, ledger: "Ledger", s_mm: float, column: str, value) -> dict:
+    return {"file": CACHES[body], "sha256": sha, "mesh_file": ledger.header["mesh_file"], "inputs_sha256_12": ledger.header["inputs_sha256_12"],
+            "station_mm": s_mm, "column": column, "value_mm": value, "shell_mm": SHELL_MM}
+
+
 def inputs_hash(root: Path) -> str:
     return INPUTS_DECL.hash(root, texts(root))
 
@@ -303,23 +335,24 @@ def build(root: Path = ROOT) -> dict:
         "not_in_a_file": ["the hip mechanism: components/thigh_R.yaml holds two hand-typed worked examples, the higher ending 40 mm below the HJC, outside the hip zone, and neither is a hip part", "any pelvis structure or the LSJ actuators"],
     }
 
-    # buttock and back: the posterior support vertex on the right; the ledger ray is r_post from the section's Chebyshev centre, which sits in the right half at these rows
-    def posterior(zone, ledger, origin, lo, hi, cyls, spine_elsewhere):
+    # buttock and back: the posterior support vertex on the right; the ray runs along -x from the Chebyshev centre of the right half (y < 0) of the body's section at the
+    # ledger's station, read from the body's cache (Joe's ruling on memo 97 finding 2: the whole section's centre sits on either buttock as the voxel phase moves)
+    def posterior(zone, ledger, body, origin, lo, hi, cyls, spine_elsewhere):
         band = (V[:, 2] >= lo) & (V[:, 2] <= hi) & right & (np.abs(V[:, 1] - pelvis_o[1]) < ARM_EXCLUDE_MM)
         vid = support(V, band, (-1, 0, 0))
         q = V[vid] - origin
         r = ledger.row(origin[2] - V[vid, 2])
-        if not r["cheb_cy_mm"] < 0.0:
-            raise ValueError(f"{zone}: the row's centre is not in the right half")
-        depth = r["r_post_mm"]
-        o = (r["cheb_cx_mm"] - depth, r["cheb_cy_mm"])
-        c = ray_case("ledger ray r_post through the section's centre, at the support vertex's side", depth, o, (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone])
+        seg, sha = load_cache(root, body, ledger)
+        cx, cy, depth = (round(float(v), 2) for v in right_half_ray(seg, r["s_mm"]))
+        o = (cx - depth, cy)
+        c = ray_case("ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side", depth, o, (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone])
         mid = r["hw_post_mm"]
         return {
             "outcome": "answered",
             "station": station(vid, ledger.name, r["s_mm"], q, f"{ledger.name} ledger frame: origin on the hip line and midline at the body's upper plane, x anterior, y left, z up", "-x (posterior)"),
-            "sources": [ledger.source(r, "r_post_mm"), ledger.source(r, "hw_post_mm")],
-            "skin_depth_mm": depth, "ray_origin_mm": [r["cheb_cx_mm"], r["cheb_cy_mm"]], "vertex_minus_ledger_mm": round(float(-q[0] - (depth - r["cheb_cx_mm"])), 2),
+            "sources": [cache_source(body, sha, ledger, r["s_mm"], "right_half_cheb_centre_mm", [cx, cy]), cache_source(body, sha, ledger, r["s_mm"], "right_half_r_post_mm", depth),
+                        ledger.source(r, "hw_post_mm")],
+            "skin_depth_mm": depth, "ray_origin_mm": [cx, cy], "vertex_minus_ledger_mm": round(float(-q[0] - (depth - cx)), 2),
             "reading_b": reading(depth - SHELL_MM, strokes[zone], claims[zone]), "reading_a": c,
             "variants": [
                 ray_case("midline ray hw_post from the frame axis", mid, (-mid, 0.0), (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone]),
@@ -330,9 +363,9 @@ def build(root: Path = ROOT) -> dict:
         }
 
     pelvis_top = pelvis_o[2]
-    zones["buttock"] = posterior("buttock", pelvis_ledger, pelvis_o, thigh_o[2], pelvis_top, pelvis_cyl, [])
+    zones["buttock"] = posterior("buttock", pelvis_ledger, "pelvis", pelvis_o, thigh_o[2], pelvis_top, pelvis_cyl, [])
     zones["buttock"]["not_in_a_file"] = ["the LSJ actuators and pelvis structure", "the hip mechanism"]
-    zones["back"] = posterior("back", led["thorax"], thorax_o, thorax_o[2] - led["thorax"].header["length_mm"], thorax_o[2], thorax_cyl, corridor)
+    zones["back"] = posterior("back", led["thorax"], "thorax", thorax_o, thorax_o[2] - led["thorax"].header["length_mm"], thorax_o[2], thorax_cyl, corridor)
     zones["back"]["not_in_a_file"] = ["the thorax structure and any spine other than the v2 modules and the corridor", "the shoulder mechanism"]
 
     # shoulder: right lateral skin of the deltoid at the SJC height; the contact lies in the upper arm's ledger and the thorax ledger stops at the shoulder plane, which is not skin
