@@ -217,3 +217,25 @@ def test_fine_channel_gap_agrees_with_the_sampled_one():
     d = json.loads(p.read_text(encoding="utf-8"))
     assert d["largest_abs_difference_mm"] < 0.05
     assert d["gate3_verdicts_changed"] == []
+
+
+def test_isb_parameter_rows_are_the_z_up_rows_turned_about_x():
+    """The hand-over's second parameter file: (x, y, z) of the z-up workbench is (x, z, -y) on ISB axes, with heights named *_y from cjc_y / hjc_y."""
+    import csv
+    hd = PKG / "data" / "handover"
+    if not (hd / "fusion_parameters_isb.csv").exists():
+        pytest.skip("hand-over not built")
+    zup = {r["Name"]: r for r in csv.DictReader(open(hd / "fusion_parameters.csv", encoding="utf-8"))}
+    isb = {r["Name"]: r for r in csv.DictReader(open(hd / "fusion_parameters_isb.csv", encoding="utf-8"))}
+    assert len(zup) == len(isb) == 54
+    for n, r in zup.items():
+        if n.endswith("_x") or not n[-2:] in ("_y", "_z"):
+            assert isb[n]["Value"] == r["Value"] and isb[n]["Expression"] == r["Expression"]
+        elif n.endswith("_z"):                                   # a height
+            m = isb[n[:-2] + "_y"]
+            assert float(m["Value"]) == float(r["Value"])
+            assert "cjc_y" in m["Expression"] or "hjc_y" in m["Expression"]
+            assert "_z" not in m["Expression"]
+        else:                                                    # a lateral position
+            assert float(isb[n[:-2] + "_z"]["Value"]) == -float(r["Value"])
+

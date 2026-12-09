@@ -19,6 +19,17 @@ Two things in the workbench document are **not** where the skin has them, and th
   (adr-0040): the parameters `ss_ljc_*`, `ss_tjc_*`, `ss_cjc_*` in `fusion_parameters.csv` are those. The zero-pose TJC is 14 mm outside the back skin.
 - `sjc_*` is the model's shoulder joint. The shoulder keep-outs here use adr-0025's shoulder centre, registered to the skin, 38.0 mm ahead of it (memo 39).
 
+## If the workbench is on ISB axes (y up)
+
+The CAD workbench thread reported on 2026-12-09 that the workbench is moving from the axes above (z up) to ISB axes on the same origin: x forward,
+**y up, z right**, Fusion's default Y-up document, with `cjc_y` and `hjc_y` as the heights and right-side points at positive z. That change was not on
+any branch when these files were written, so both sets are here. A point (x, y, z) in the z-up set is (x, z, -y) in the ISB set. Use the files whose
+names end `_isb` (`fusion_parameters_isb.csv`, `sections_3d_isb.dxf`, and the meshes `trunk_skin_isb.obj`, `trunk_shell_isb.obj`) with the Y-up
+workbench, and the plain names with the Z-up one. In the ISB parameter file a module's rows are `sp_<id>_m<n>_x` (forward), `_y` (up, from `cjc_y`)
+and `_z` (right positive), and a lateral axis is the z axis. `keepouts.csv`, `breast_cap.csv` and `sections.csv` name their columns by direction
+(`x_from_hjc_x`, `y_mm` meaning leftward, `z_from_cjc_z` meaning height) and are the same for both. Check the parameter names against
+`cad/workbench/PARAMS.md` once that change has merged; they follow the thread's description, not a file.
+
 ## Files
 
 | File | What it is | How to use it |

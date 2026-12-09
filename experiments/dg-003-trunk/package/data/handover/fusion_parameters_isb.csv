@@ -1,0 +1,55 @@
+Name,Unit,Expression,Value,Comments,Favorite
+sp_dia,mm,90 mm,90.000,dg-003: spine module diameter (data/envelope/reservations.yaml),false
+sp_len,mm,81.5 mm,81.500,dg-003: spine module length,false
+sp_clear,mm,5 mm,5.000,dg-003: clearance kept around a spine module,false
+ss_ljc_x,mm,hjc_x - 35.31 mm,21.631,"dg-003: sculpt-stance LJC in the skin (adr-0040, data/envelope/trunk_joints.json); after adr-0047 about hjc_x -22.1 mm",false
+ss_ljc_y,mm,hjc_y + 107.75 mm,981.928,"dg-003: sculpt-stance LJC, height",false
+ss_tjc_x,mm,hjc_x + 1.72 mm,58.654,"dg-003: sculpt-stance TJC in the skin (adr-0040, data/envelope/trunk_joints.json); after adr-0047 about hjc_x +1.7 mm",false
+ss_tjc_y,mm,hjc_y + 229.85 mm,1104.020,"dg-003: sculpt-stance TJC, height",false
+ss_cjc_x,mm,hjc_x + 23.70 mm,80.637,"dg-003: sculpt-stance CJC in the skin (adr-0040, data/envelope/trunk_joints.json); after adr-0047 about hjc_x +23.7 mm",false
+ss_cjc_y,mm,hjc_y + 559.14 mm,1433.312,"dg-003: sculpt-stance CJC, height",false
+sp_t3_m1_x,mm,hjc_x + 28.44 mm,85.377,"dg-003: candidate t3 module 1 (thorax), axis lateral (z), centre x",false
+sp_t3_m1_z,mm,0.00 mm,0.000,"dg-003: candidate t3 module 1 (thorax), axis lateral (z), centre z (right positive)",false
+sp_t3_m1_y,mm,cjc_y - 227.50 mm,1202.340,"dg-003: candidate t3 module 1 (thorax), axis lateral (z), centre y (up)",false
+sp_t3_m2_x,mm,hjc_x + 3.94 mm,60.877,"dg-003: candidate t3 module 2 (thorax), axis lateral (z), centre x",false
+sp_t3_m2_z,mm,43.57 mm,43.570,"dg-003: candidate t3 module 2 (thorax), axis lateral (z), centre z (right positive)",false
+sp_t3_m2_y,mm,cjc_y - 134.00 mm,1295.840,"dg-003: candidate t3 module 2 (thorax), axis lateral (z), centre y (up)",false
+sp_t3_m3_x,mm,hjc_x + 3.94 mm,60.877,"dg-003: candidate t3 module 3 (thorax), axis lateral (z), centre x",false
+sp_t3_m3_z,mm,-43.57 mm,-43.570,"dg-003: candidate t3 module 3 (thorax), axis lateral (z), centre z (right positive)",false
+sp_t3_m3_y,mm,cjc_y - 134.00 mm,1295.840,"dg-003: candidate t3 module 3 (thorax), axis lateral (z), centre y (up)",false
+sp_m2p_m1_x,mm,hjc_x + 31.94 mm,88.877,"dg-003: candidate m2p module 1 (thorax), axis lateral (z), centre x",false
+sp_m2p_m1_z,mm,0.00 mm,0.000,"dg-003: candidate m2p module 1 (thorax), axis lateral (z), centre z (right positive)",false
+sp_m2p_m1_y,mm,cjc_y - 253.00 mm,1176.840,"dg-003: candidate m2p module 1 (thorax), axis lateral (z), centre y (up)",false
+sp_m2p_m2_x,mm,hjc_x + 7.94 mm,64.877,"dg-003: candidate m2p module 2 (thorax), axis lateral (z), centre x",false
+sp_m2p_m2_z,mm,0.00 mm,0.000,"dg-003: candidate m2p module 2 (thorax), axis lateral (z), centre z (right positive)",false
+sp_m2p_m2_y,mm,cjc_y - 141.00 mm,1288.840,"dg-003: candidate m2p module 2 (thorax), axis lateral (z), centre y (up)",false
+sp_m2p_m3_x,mm,hjc_x + 13.94 mm,70.877,"dg-003: candidate m2p module 3 (pelvis), axis lateral (z), centre x",false
+sp_m2p_m3_z,mm,0.00 mm,0.000,"dg-003: candidate m2p module 3 (pelvis), axis lateral (z), centre z (right positive)",false
+sp_m2p_m3_y,mm,cjc_y - 509.00 mm,920.840,"dg-003: candidate m2p module 3 (pelvis), axis lateral (z), centre y (up)",false
+sp_tp_m1_x,mm,hjc_x + 19.94 mm,76.877,"dg-003: candidate tp module 1 (pelvis), axis lateral (z), centre x",false
+sp_tp_m1_z,mm,0.00 mm,0.000,"dg-003: candidate tp module 1 (pelvis), axis lateral (z), centre z (right positive)",false
+sp_tp_m1_y,mm,cjc_y - 509.00 mm,920.840,"dg-003: candidate tp module 1 (pelvis), axis lateral (z), centre y (up)",false
+sp_tp_m2_x,mm,hjc_x + 11.44 mm,68.377,"dg-003: candidate tp module 2 (thorax), axis lateral (z), centre x",false
+sp_tp_m2_z,mm,74.07 mm,74.070,"dg-003: candidate tp module 2 (thorax), axis lateral (z), centre z (right positive)",false
+sp_tp_m2_y,mm,cjc_y - 136.50 mm,1293.340,"dg-003: candidate tp module 2 (thorax), axis lateral (z), centre y (up)",false
+sp_tp_m3_x,mm,hjc_x + 11.44 mm,68.377,"dg-003: candidate tp module 3 (thorax), axis lateral (z), centre x",false
+sp_tp_m3_z,mm,-74.07 mm,-74.070,"dg-003: candidate tp module 3 (thorax), axis lateral (z), centre z (right positive)",false
+sp_tp_m3_y,mm,cjc_y - 136.50 mm,1293.340,"dg-003: candidate tp module 3 (thorax), axis lateral (z), centre y (up)",false
+sp_t3t_m1_x,mm,hjc_x + 65.94 mm,122.877,"dg-003: candidate t3t module 1 (thorax), axis fore-aft (x), centre x",false
+sp_t3t_m1_z,mm,0.00 mm,0.000,"dg-003: candidate t3t module 1 (thorax), axis fore-aft (x), centre z (right positive)",false
+sp_t3t_m1_y,mm,cjc_y - 275.00 mm,1154.840,"dg-003: candidate t3t module 1 (thorax), axis fore-aft (x), centre y (up)",false
+sp_t3t_m2_x,mm,hjc_x - 8.06 mm,48.877,"dg-003: candidate t3t module 2 (thorax), axis vertical (y), centre x",false
+sp_t3t_m2_z,mm,63.07 mm,63.070,"dg-003: candidate t3t module 2 (thorax), axis vertical (y), centre z (right positive)",false
+sp_t3t_m2_y,mm,cjc_y - 129.00 mm,1300.840,"dg-003: candidate t3t module 2 (thorax), axis vertical (y), centre y (up)",false
+sp_t3t_m3_x,mm,hjc_x - 8.06 mm,48.877,"dg-003: candidate t3t module 3 (thorax), axis vertical (y), centre x",false
+sp_t3t_m3_z,mm,-63.07 mm,-63.070,"dg-003: candidate t3t module 3 (thorax), axis vertical (y), centre z (right positive)",false
+sp_t3t_m3_y,mm,cjc_y - 129.00 mm,1300.840,"dg-003: candidate t3t module 3 (thorax), axis vertical (y), centre y (up)",false
+sp_p3_m1_x,mm,hjc_x + 41.94 mm,98.877,"dg-003: candidate p3 module 1 (pelvis), axis vertical (y), centre x",false
+sp_p3_m1_z,mm,0.00 mm,0.000,"dg-003: candidate p3 module 1 (pelvis), axis vertical (y), centre z (right positive)",false
+sp_p3_m1_y,mm,cjc_y - 498.50 mm,931.340,"dg-003: candidate p3 module 1 (pelvis), axis vertical (y), centre y (up)",false
+sp_p3_m2_x,mm,hjc_x - 21.56 mm,35.377,"dg-003: candidate p3 module 2 (pelvis), axis vertical (y), centre x",false
+sp_p3_m2_z,mm,71.07 mm,71.070,"dg-003: candidate p3 module 2 (pelvis), axis vertical (y), centre z (right positive)",false
+sp_p3_m2_y,mm,cjc_y - 514.50 mm,915.340,"dg-003: candidate p3 module 2 (pelvis), axis vertical (y), centre y (up)",false
+sp_p3_m3_x,mm,hjc_x - 21.56 mm,35.377,"dg-003: candidate p3 module 3 (pelvis), axis vertical (y), centre x",false
+sp_p3_m3_z,mm,-71.07 mm,-71.070,"dg-003: candidate p3 module 3 (pelvis), axis vertical (y), centre z (right positive)",false
+sp_p3_m3_y,mm,cjc_y - 514.50 mm,915.340,"dg-003: candidate p3 module 3 (pelvis), axis vertical (y), centre y (up)",false

@@ -75,3 +75,13 @@ Daedalus's attempt log. Athena never reads it.
   and the ticket when it ran.
 - About 03:47 UTC: the container restarted again; the scratch fields under the temp directory are gone (rebuildable in 6 minutes, not needed again).
 
+## P4
+
+- Report, records 0005 and 0041 (proposed) and memo 103 written after review 3 and to its objection (walking mode and sizing row made one pair).
+  PR 100 opened. Committed before the full `fy test` finished (the coordinator's instruction after three container restarts); the related test
+  files were run directly first.
+- 04:29 UTC, from the CAD workbench thread: Joe is switching the workbench to ISB axes (x forward, y up, z right; `cjc_y`, `hjc_y` heights). No
+  branch carried it yet. `handover.py` now also writes `fusion_parameters_isb.csv`, `sections_3d_isb.dxf` and the two `_isb` meshes: (x, y, z) of
+  the z-up set is (x, z, -y). Names follow that thread's description, not a file; HANDOVER.md says so.
+- The session paused for about three hours on a usage limit; the full `fy test` was killed after 4 of 202 files and restarted at 07:5x UTC.
+

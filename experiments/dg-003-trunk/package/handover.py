@@ -68,7 +68,26 @@ def expr(base: str, off: float) -> str:
     return f"{base} {'+' if off >= 0 else '-'} {abs(off):.2f} mm"
 
 
-def parameter_rows(T: Trunk, short: dict) -> list:
+ISB_AXIS_WORD = {"y": "z", "z": "y"}         # a z-up axis letter in the ISB workbench (x anterior, y up, z right)
+
+
+def parameter_rows(T: Trunk, short: dict, isb: bool = False) -> list:
+    """Rows for Fusion's parameter import. isb=False: the workbench as merged in PR 98 (x forward, y left, z up; heights from `cjc_z`, `hjc_z`).
+    isb=True: the workbench after its switch to ISB axes (x forward, y up, z right; heights from `cjc_y`, `hjc_y`; lateral is z, with right positive),
+    as the CAD workbench thread described it on 2026-12-09 before its pull request existed: a point (x, y, z) here becomes (x, z, -y) there."""
+    if isb:
+        out = []
+        for n, u, e, v, c in parameter_rows(T, short, isb=False):
+            if n.endswith("_z"):                                                 # a height: the name ends _y and the base parameter is *_y
+                n, e = n[:-2] + "_y", e.replace("cjc_z", "cjc_y").replace("hjc_z", "hjc_y")
+                c = c.replace("centre z", "centre y (up)")
+            elif n.endswith("_y"):                                               # a lateral position: the name ends _z and the sign flips
+                n, v = n[:-2] + "_z", 0.0 - v
+                e, c = f"{v:.2f} mm", c.replace("centre y", "centre z (right positive)")
+            for a, b in (("axis lateral (y)", "axis lateral (z)"), ("axis vertical (z)", "axis vertical (y)")):
+                c = c.replace(a, b)
+            out.append((n, u, e, v, c))
+        return out
     rows = [("sp_dia", "mm", f"{2 * T.R:g} mm", 2 * T.R, "dg-003: spine module diameter (data/envelope/reservations.yaml)"),
             ("sp_len", "mm", f"{T.L:g} mm", T.L, "dg-003: spine module length"),
             ("sp_clear", "mm", f"{T.clearance:g} mm", T.clearance, "dg-003: clearance kept around a spine module")]
@@ -201,13 +220,14 @@ def write_csv(path: Path, header, rows):
         w.writerows(rows)
 
 
-def write_dxf(path: Path, loops, T: Trunk):
-    """ASCII DXF (R12): one closed 3D polyline per outline, layers SKIN and SHELL, workbench mm."""
+def write_dxf(path: Path, loops, T: Trunk, isb: bool = False):
+    """ASCII DXF (R12): one closed 3D polyline per outline, layers SKIN and SHELL, workbench mm (isb: x forward, y up, z right)."""
     L = ["0", "SECTION", "2", "ENTITIES"]
     for name, z, _, xy in loops:
         L += ["0", "POLYLINE", "8", name.upper(), "66", "1", "70", "9"]
         for x, y in xy:
-            L += ["0", "VERTEX", "8", name.upper(), "10", f"{x + T.hjc_x:.2f}", "20", f"{y:.2f}", "30", f"{z + T.cjc_z:.2f}", "70", "32"]
+            wx, wy, wz = (x + T.hjc_x, z + T.cjc_z, -y) if isb else (x + T.hjc_x, y, z + T.cjc_z)
+            L += ["0", "VERTEX", "8", name.upper(), "10", f"{wx:.2f}", "20", f"{wy:.2f}", "30", f"{wz:.2f}", "70", "32"]
         L += ["0", "SEQEND"]
     L += ["0", "ENDSEC", "0", "EOF"]
     path.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
@@ -302,6 +322,10 @@ def main(argv=None) -> int:
             rows.append((name, f"{z:.1f}", j, i, f"{x:.2f}", f"{y:.2f}", f"{x + T.hjc_x:.2f}", f"{y:.2f}", f"{z + T.cjc_z:.2f}"))
     write_csv(OUT / "sections.csv", ("surface", "z_from_cjc_z_mm", "loop", "point", "x_from_hjc_x_mm", "y_mm", "workbench_x_mm", "workbench_y_mm", "workbench_z_mm"), rows)
     write_dxf(OUT / "sections_3d.dxf", loops, T)
+    # the same two imports for the workbench on ISB axes (see parameter_rows)
+    write_csv(OUT / "fusion_parameters_isb.csv", ("Name", "Unit", "Expression", "Value", "Comments", "Favorite"),
+              [(n, u, e, f"{v:.3f}", c, "false") for n, u, e, v, c in parameter_rows(T, short, isb=True)])
+    write_dxf(OUT / "sections_3d_isb.dxf", loops, T, isb=True)
     figure(OUT / "shortlist.png", T, short)
     print(f"shortlist {len(short)}, parameters {len(parameter_rows(T, short))}, outlines {len(loops)}, section points {len(rows)}")
     if a.mesh:
@@ -312,6 +336,9 @@ def main(argv=None) -> int:
         for name, lev in (("trunk_skin", 0.0), ("trunk_shell", trunkfit.SHELL_MM)):
             V, F = marching_tets(sd, T.U.o, T.U.h, lev)
             write_obj(d / f"{name}.obj", V + wb, F, f"dg-003-trunk {name}: sd = {lev:g} mm of the union trunk field, workbench coordinates, mm (x = oracle x + hjc_x {T.hjc_x:.3f})")
+            W = V + wb
+            write_obj(d / f"{name}_isb.obj", np.column_stack([W[:, 0], W[:, 2], -W[:, 1]]), F,
+                      f"dg-003-trunk {name}: the same surface for the workbench on ISB axes (x forward, y up, z right), mm")
             print(f"{name}: {len(V)} vertices, {len(F)} triangles")
     return 0
 

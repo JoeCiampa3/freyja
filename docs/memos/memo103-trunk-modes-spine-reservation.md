@@ -53,7 +53,8 @@ work claiming or freeing pelvis volume; you wanting the neck corridor.
 Start with `experiments/dg-003-trunk/package/HANDOVER.md`. It lists the files, the frame and five arrangements (`t3`, `tp`, `m2p`, `t3t`, `p3`) as
 ready parameter rows (`sp_<id>_m<n>_x/_y/_z`, written as `hjc_x + ...` and `cjc_z - ...` so they follow the hip-position change of record 0047).
 The trunk skin and the 5 mm shell as meshes are in the project files (`dg-003-trunk/trunk_skin.obj`, `trunk_shell.obj`), not in the repo.
-**None of it has been opened in Fusion.** The first import is the test. If you place modules by hand, send the three centres and axes back and
+The CAD workbench thread reports you are switching the workbench to ISB axes (y up, z right); the files ending `_isb` are the same data for that
+workbench, and HANDOVER.md says which to use. **None of it has been opened in Fusion.** The first import is the test. If you place modules by hand, send the three centres and axes back and
 they can be scored in seconds.
 
 ## Findings
