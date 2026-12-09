@@ -3425,14 +3425,14 @@
      -0.483197546586,
      0.730096063505
     ],
-    "norm_residual_as_read": 5.219158438762861e-13,
-    "norm_residual_used": 0.0,
+    "norm_residual_as_read": 5.218048215738236e-13,
+    "norm_residual_used": 1.1102230246251565e-16,
     "pass": true,
     "tolerance": 1e-12,
     "used": [
-     0.4831975465862522,
-     -0.4831975465862522,
-     0.730096063505381
+     0.48319754658625214,
+     -0.48319754658625214,
+     0.7300960635053809
     ]
    }
   }
@@ -3456,9 +3456,9 @@
  },
  "cache": {
   "thorax": {
-   "bytes": 46520695,
+   "bytes": 46520892,
    "path": "data/envelope/cache/thorax.npz",
-   "sha256": "91749268f51e2d8db81671e52014689ea3693ec466f7c74b7eb1add15df0fa97"
+   "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec"
   },
   "upper_arm_R": {
    "bytes": 6341159,
@@ -3518,7 +3518,7 @@
    "chain": {
     "conformed_mm": [
      44.95,
-     -204.92,
+     -193.07,
      1351.98
     ],
     "mesh_mm": [
@@ -3528,7 +3528,7 @@
     ],
     "shear_above_hip_mm": [
      29.39,
-     -11.85
+     0.0
     ],
     "thorax_model_to_segment_mm": [
      -56.94,
@@ -3537,7 +3537,7 @@
     ],
     "thorax_origin_xyz_mm": [
      50.03,
-     -11.85,
+     0.0,
      1429.84
     ]
    },
@@ -3634,11 +3634,11 @@
   }
  },
  "generated_by": "analysis/shoulder_room.py",
- "inputs": "sha256:2e5043602074",
+ "inputs": "sha256:292d57c01076",
  "ledgers": {
   "thorax": {
    "file": "data/envelope/thorax.yaml",
-   "inputs_sha256_12": "ba5326486ef3"
+   "inputs_sha256_12": "fc556080a119"
   },
   "upper_arm_R": {
    "file": "data/envelope/upper_arm_R.yaml",

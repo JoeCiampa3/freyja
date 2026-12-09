@@ -3434,7 +3434,7 @@
   "G3": {
    "cases": [
     {
-     "difference_Nm": 2.498001805e-16,
+     "difference_Nm": 4.440892099e-16,
      "elbow_deg": 0.0,
      "mujoco_Nm": [
       -4.303971246,
@@ -3455,7 +3455,7 @@
      ]
     },
     {
-     "difference_Nm": 8.881784197e-16,
+     "difference_Nm": 4.440892099e-16,
      "elbow_deg": 90.0,
      "mujoco_Nm": [
       -4.288868364,
@@ -3497,7 +3497,7 @@
      ]
     },
     {
-     "difference_Nm": 7.771561172e-16,
+     "difference_Nm": 4.440892099e-16,
      "elbow_deg": 90.0,
      "mujoco_Nm": [
       -3.031280467,
@@ -3518,7 +3518,7 @@
      ]
     },
     {
-     "difference_Nm": 4.787836794e-16,
+     "difference_Nm": 4.440892099e-16,
      "elbow_deg": 0.0,
      "mujoco_Nm": [
       4.200135536,
@@ -3539,7 +3539,7 @@
      ]
     },
     {
-     "difference_Nm": 9.228728892e-16,
+     "difference_Nm": 6.245004514e-16,
      "elbow_deg": 90.0,
      "mujoco_Nm": [
       2.978456369,
@@ -3682,7 +3682,7 @@
    "worst_rate_gain": 3.145512399
   },
   "G5": {
-   "alpha_difference": 2.323474746e-12,
+   "alpha_difference": 1.939781669e-12,
    "alpha_numeric_rad_s2": 41.2740122,
    "alpha_reference_rad_s2": 41.2740122,
    "omega_difference": 1.243449788e-14,
@@ -3722,7 +3722,7 @@
   "G7": "tests/test_shoulder_demand.py builds twice and compares both with this file"
  },
  "generated_by": "analysis/shoulder_demand.py",
- "inputs": "sha256:8e92107024d9",
+ "inputs": "sha256:55550a6ca2ea",
  "inputs_file": "data/shoulder/inputs/demand.yaml",
  "ranges": {
   "axial_deg": [
