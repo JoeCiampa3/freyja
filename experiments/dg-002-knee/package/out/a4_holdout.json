@@ -1,0 +1,95 @@
+{
+ "bus_sag": 0.9,
+ "groups": [
+  [
+   "AB06",
+   "AB08",
+   "AB10",
+   "AB12",
+   "AB14",
+   "AB16",
+   "AB18",
+   "AB20",
+   "AB23"
+  ],
+  [
+   "AB07",
+   "AB09",
+   "AB11",
+   "AB13",
+   "AB15",
+   "AB17",
+   "AB19",
+   "AB21"
+  ]
+ ],
+ "motor": "cubemars-ri85-ph-kv85-welded",
+ "picks": [
+  {
+   "admissible_on_picking_group": 173,
+   "geometry": [
+    30.0,
+    125.0,
+    10.0,
+    200.0,
+    4.0
+   ],
+   "held_out": {
+    "D": 0.7908970840797375,
+    "D_sag": 0.7908970840797375
+   },
+   "in_sample": {
+    "D": 0.7551294465596202,
+    "D_sag": 0.7551294465596202
+   },
+   "of_those_passing_held_out": {
+    "D": 173,
+    "D_sag": 168
+   },
+   "picked_on_group": 0,
+   "scored_on_group": 1,
+   "stride_limbs_picked_on": {
+    "1.4": 500,
+    "1.6": 550
+   },
+   "stride_limbs_scored_on": {
+    "1.4": 438,
+    "1.6": 488
+   }
+  },
+  {
+   "admissible_on_picking_group": 250,
+   "geometry": [
+    34.0,
+    120.0,
+    10.0,
+    240.0,
+    4.0
+   ],
+   "held_out": {
+    "D": 0.7503179526191338,
+    "D_sag": Infinity
+   },
+   "in_sample": {
+    "D": 0.7361315766620968,
+    "D_sag": 0.7361315766620968
+   },
+   "of_those_passing_held_out": {
+    "D": 173,
+    "D_sag": 117
+   },
+   "picked_on_group": 1,
+   "scored_on_group": 0,
+   "stride_limbs_picked_on": {
+    "1.4": 438,
+    "1.6": 488
+   },
+   "stride_limbs_scored_on": {
+    "1.4": 500,
+    "1.6": 550
+   }
+  }
+ ],
+ "schema": "dg-002-knee-a4holdout/1",
+ "scored": 842
+}
