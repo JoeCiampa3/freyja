@@ -179,3 +179,36 @@ def test_modes_file_checks_and_ordering():
         rigid, level = d["modes"]["rigid"][sp], d["modes"]["level"][sp]
         for h in modes.HINGES:
             assert level[h]["peak_p95_nm"] < rigid[h]["peak_p95_nm"]
+
+
+def test_standing_inverse_dynamics_matches_stand_static():
+    """The ticket's A2 kill criterion: this package's standing lumbosacral flexion torque within 2 % of the digest's stand_static row (16.15 N m)."""
+    _, _, meta = modes.load_root()
+    st = modes.static_rows(modes.Model(), meta)
+    assert st["stand_static_run"].endswith("stand_static")
+    assert st["stand_static_digest_nm"]["lsj_fe"] == pytest.approx(16.15, abs=0.5)
+    assert st["standing_lsj_fe_relative_difference"] < 0.02
+    assert st["rom_sweep_envelope_nm"]["lsj_fe"]["peak_nm"] > st["stand_static_digest_nm"]["lsj_fe"]
+
+
+def test_modes_file_matches_the_committed_extract_and_orders_the_tracking_gains():
+    p = PKG / "data" / "modes.json"
+    if not p.exists():
+        pytest.skip("modes.json not built")
+    d = json.loads(p.read_text(encoding="utf-8"))
+    assert d["checks"]["extract"]["largest_abs_difference_nm"] < 0.01
+    assert len(d["checks"]["extract"]["rows"]) >= 12
+    for sp in ("1.4", "1.6"):
+        for h in modes.HINGES:
+            row = [d["modes"][m][sp][h]["peak_p95_nm"] for m in ("level", "level_g80", "level_g50", "rigid")]
+            assert row == sorted(row), (sp, h, row)
+    assert d["hjc_x_shift"]["largest_p95_change_nm"] < 2.0
+
+
+def test_fine_channel_gap_agrees_with_the_sampled_one():
+    p = PKG / "data" / "fine_check.json"
+    if not p.exists():
+        pytest.skip("fine_check.json not built")
+    d = json.loads(p.read_text(encoding="utf-8"))
+    assert d["largest_abs_difference_mm"] < 0.05
+    assert d["gate3_verdicts_changed"] == []

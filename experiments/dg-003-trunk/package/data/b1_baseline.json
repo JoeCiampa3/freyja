@@ -61,13 +61,36 @@
    "harness_taken_l": 2.0948
   },
   "tube_no_modules": {
-   "at_mm": [
-    23.433539393939395,
+   "module_radius_full_mm": null,
+   "module_radius_lumbar_mm": null,
+   "skin_binds_full_at_mm": [
+    23.4,
     0.0,
-    -0.519418181818196
+    -0.5
    ],
-   "binds": "skin",
-   "radius_mm": 11.355553158899923
+   "skin_binds_lumbar_at_mm": [
+    -21.3,
+    0.0,
+    -401.8
+   ],
+   "skin_radius_full_mm": 11.36,
+   "skin_radius_lumbar_mm": 28.33
+  },
+  "tube_no_modules_adr0047_predicted": {
+   "module_radius_full_mm": null,
+   "module_radius_lumbar_mm": null,
+   "skin_binds_full_at_mm": [
+    23.4,
+    0.0,
+    -0.1
+   ],
+   "skin_binds_lumbar_at_mm": [
+    -6.2,
+    0.0,
+    -366.8
+   ],
+   "skin_radius_full_mm": 11.42,
+   "skin_radius_lumbar_mm": 34.26
   }
  },
  "cjc_z_mm": 1429.8397479649998,
@@ -183,15 +206,6 @@
     "best_d_mm": -5.0,
     "best_min_diameter_mm": 70.0
    },
-   "s4_tube": {
-    "at_mm": [
-     23.433539393939395,
-     0.0,
-     -0.519418181818196
-    ],
-    "binds": "skin",
-    "radius_mm": 11.355553158899923
-   },
    "s5_com": {
     "pelvis": {
      "first_order_com_shift_mm": [
@@ -206,7 +220,23 @@
      ]
     }
    },
-   "s6_cap_volume_share": 0.0
+   "s6_cap_volume_share": 0.0,
+   "tube": {
+    "module_radius_full_mm": 20.95,
+    "module_radius_lumbar_mm": 20.95,
+    "skin_binds_full_at_mm": [
+     23.4,
+     0.0,
+     -0.5
+    ],
+    "skin_binds_lumbar_at_mm": [
+     -21.3,
+     0.0,
+     -401.8
+    ],
+    "skin_radius_full_mm": 11.36,
+    "skin_radius_lumbar_mm": 28.33
+   }
   },
   "committed_thorax": {
    "cap_crossed": false,
@@ -317,15 +347,6 @@
     "best_d_mm": 30.0,
     "best_min_diameter_mm": 10.0
    },
-   "s4_tube": {
-    "at_mm": [
-     12.442039393939394,
-     0.0,
-     -165.1654181818182
-    ],
-    "binds": "module 1",
-    "radius_mm": -13.379239398956791
-   },
    "s5_com": {
     "thorax": {
      "first_order_com_shift_mm": [
@@ -340,7 +361,23 @@
      ]
     }
    },
-   "s6_cap_volume_share": 0.0
+   "s6_cap_volume_share": 0.0,
+   "tube": {
+    "module_radius_full_mm": -13.38,
+    "module_radius_lumbar_mm": 147.07,
+    "skin_binds_full_at_mm": [
+     23.4,
+     0.0,
+     -0.5
+    ],
+    "skin_binds_lumbar_at_mm": [
+     -21.3,
+     0.0,
+     -401.8
+    ],
+    "skin_radius_full_mm": 11.36,
+    "skin_radius_lumbar_mm": 28.33
+   }
   }
  },
  "sheet_com_mm": {

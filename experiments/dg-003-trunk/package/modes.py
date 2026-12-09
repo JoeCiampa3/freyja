@@ -42,7 +42,8 @@ import mujoco  # noqa: E402
 
 HINGES = ("lsj_fe", "lsj_lat", "lsj_ax")
 LOCKED = ("tj_fe", "cj_fe")
-MODES = ("rigid", "hip_cr", "counter_rotate", "sagittal", "level")
+MODES = ("rigid", "hip_cr", "counter_rotate", "sagittal", "level", "level_g80", "level_g50")
+HJC_SHIFT_M = 0.05694 - 0.04347      # adr-0047 D1: thigh_right_pos_x 56.94 -> 43.47 mm
 HIP_REF = "origin/exp/daedalus-dg-001-hip-arch:experiments/dg-001-hip-arch/package/data/trials_walk_treadmill_cr.npy"
 # the reference module (catalog/actuators/cubemars-akh70-48-v1-kv41.md) and adr-0009 D4's factors
 AKH70_48 = {"peak_nm": 222.0, "rated_nm": 74.0, "rated_rad_s": 28.0 * 2 * np.pi / 60.0, "no_load_rad_s": 35.0 * 2 * np.pi / 60.0}
@@ -159,6 +160,66 @@ def rigid_terms(M: Model, root, q0):
     return out
 
 
+def shift_root(root, dx_m):
+    """The same stride with the pelvis origin moved dx forward in the pelvis frame (the retarget places the pelvis from the dataset's hip midpoint, so
+    moving the HJC back by dx in the pelvis moves the pelvis origin, the LSJ, forward by dx relative to the measured hips): position, velocity and
+    acceleration of the origin from the rigid-body relations, rotation unchanged."""
+    out = root.copy()
+    R = Rotation.from_quat(root[:, [4, 5, 6, 3]]).as_matrix()
+    e = np.array([dx_m, 0.0, 0.0])
+    w, al = root[:, 10:13], root[:, 16:19]                                    # body-frame angular velocity and acceleration (MuJoCo free joint)
+    out[:, 0:3] += R @ e
+    out[:, 7:10] += np.einsum("nij,nj->ni", R, np.cross(w, e))
+    out[:, 13:16] += np.einsum("nij,nj->ni", R, np.cross(al, e) + np.cross(w, np.cross(w, e)))
+    return out
+
+
+def static_rows(M: Model, meta) -> dict:
+    """The static rows the ticket's scorer A asks for: this package's inverse dynamics of the standing pose beside `stand_static` (sim/runs/DIGEST.md), the
+    range-of-motion holds of `rom_sweep` (sim/runs/ENVELOPE.md, read from the files), and each against the reference unit's continuous rating (adr-0009 thermal row)."""
+    import re
+    stand = np.asarray(meta["stand_qpos"], float)
+    f = M.inverse(stand, np.zeros(M.m.nv), np.zeros(M.m.nv)).copy()
+    own = {h: float(f[M.dof[h]]) for h in HINGES + LOCKED}
+    dig = (REPO / "sim" / "runs" / "DIGEST.md").read_text(encoding="utf-8")
+    env = (REPO / "sim" / "runs" / "ENVELOPE.md").read_text(encoding="utf-8")
+    out = {"standing_inverse_dynamics_nm": own, "stand_static_digest_nm": {}, "rom_sweep_envelope_nm": {}}
+    sec = re.search(r"^## stand_static\n(.*?)(?=^## |\Z)", dig, re.M | re.S)
+    dig = sec.group(1) if sec else ""
+    run = re.search(r"Latest: (run\.[0-9-]+-stand_static)", dig)
+    out["stand_static_run"] = run.group(1) if run else None
+    for h in HINGES:
+        m = re.search(rf"^\| {h} \| ([-0-9.]+) \| ([-0-9.]+) \|", dig, re.M)
+        if m:
+            out["stand_static_digest_nm"][h] = float(m.group(1))
+        m = re.search(rf"^\| {h} \| ([-0-9.]+) \| (run\.[0-9-]+-rom_sweep) \|", env, re.M)
+        if m:
+            out["rom_sweep_envelope_nm"][h] = {"peak_nm": float(m.group(1)), "run": m.group(2)}
+    ref = out["stand_static_digest_nm"].get("lsj_fe")
+    if ref:
+        out["standing_lsj_fe_relative_difference"] = abs(abs(own["lsj_fe"]) - abs(ref)) / abs(ref)
+        out["standing_u_thermal_akh70_48"] = F_RMS * abs(ref) / AKH70_48["rated_nm"]
+    out["rom_sweep_hold_u_thermal_akh70_48"] = {h: F_RMS * v["peak_nm"] / AKH70_48["rated_nm"] for h, v in out["rom_sweep_envelope_nm"].items()}
+    return out
+
+
+def extract_check(doc) -> dict:
+    """This package's rigid and hip_cr stride-peak statistics beside the committed extract's (sim/benchmarks/gait_extract.json)."""
+    ex = json.loads((REPO / "sim" / "benchmarks" / "gait_extract.json").read_text(encoding="utf-8"))["results"]
+    worst, rows = 0.0, {}
+    for sp, r in ex.items():
+        for mode_ex, mode_own in (("rigid", "rigid"), ("counter_rotate", "hip_cr")):
+            if mode_ex not in r or mode_own not in doc["modes"] or sp not in doc["modes"][mode_own]:
+                continue
+            for h in HINGES:
+                e = r[mode_ex]["joints"][h]["B"]["peak_torque_nm"]["all"]
+                o = doc["modes"][mode_own][sp][h]
+                d = max(abs(e["p95"] - o["peak_p95_nm"]), abs(e["max"] - o["peak_max_nm"]))
+                rows[f"{sp}/{mode_ex}/{h}"] = {"extract_p95": e["p95"], "own_p95": o["peak_p95_nm"], "extract_max": e["max"], "own_max": o["peak_max_nm"]}
+                worst = max(worst, d)
+    return {"largest_abs_difference_nm": worst, "rows": rows}
+
+
 def stats(tau, qd, q, speeds, limits_deg):
     """Per speed and hinge: the extract's statistics (p95 and max over strides of the stride's peak |tau|), the pooled RMS, speed and power, and the
     utilisation of the reference module with adr-0009 D4's factors."""
@@ -170,7 +231,7 @@ def stats(tau, qd, q, speeds, limits_deg):
             t = tau[s, :, i]
             pk = np.abs(t).max(axis=1)
             r = {"peak_p95_nm": float(np.percentile(pk, 95)), "peak_max_nm": float(pk.max()), "rms_nm": float(np.sqrt((t ** 2).mean())),
-                 "mean_nm": float(t.mean())}
+                 "mean_nm": float(t.mean()), "rms_about_mean_nm": float(t.std())}
             if i < 3:
                 w = qd[s, :, i]
                 p = t * w
@@ -210,19 +271,26 @@ def main(argv=None) -> int:
 
     res = {m: {"tau": np.zeros((ns, nf, 5)), "q": np.zeros((ns, nf, 3)), "qd": np.zeros((ns, nf, 3))} for m in MODES if not (m == "hip_cr" and hip is None)}
     terms = np.zeros((ns, 3, nf, 3))
+    shifted = {m: {"tau": np.zeros((ns, nf, 5)), "q": np.zeros((ns, nf, 3)), "qd": np.zeros((ns, nf, 3))} for m in ("rigid", "level")}
     for s in range(ns):
         ang = hinge_angles(root[s, :, 3:7], [q0[s, M.qadr[h]] for h in HINGES])
         rigid_q = np.tile([q0[s, M.qadr[h]] for h in HINGES], (nf, 1))
         plans = {"rigid": None,
                  "counter_rotate": np.column_stack([rigid_q[:, 0], ang[:, 1], ang[:, 2]]),
                  "sagittal": np.column_stack([ang[:, 0], rigid_q[:, 1], rigid_q[:, 2]]),
-                 "level": ang}
+                 "level": ang,
+                 # the level mode tracked only in part: the hinges make 80% and 50% of the compensating motion about the rigid pose
+                 "level_g80": rigid_q + 0.8 * (ang - rigid_q), "level_g50": rigid_q + 0.5 * (ang - rigid_q)}
         if hip is not None:
             plans["hip_cr"] = np.column_stack([rigid_q[:, 0], hip[s, :, 3], hip[s, :, 6]])
         for m, hq in plans.items():
             tau, q, qd = stride_series(M, root[s], q0[s], T[s], hq)
             res[m]["tau"][s], res[m]["q"][s], res[m]["qd"][s] = tau, q, qd
         terms[s] = rigid_terms(M, root[s], q0[s])
+        rs = shift_root(root[s], HJC_SHIFT_M)
+        ang_s = hinge_angles(rs[:, 3:7], [q0[s, M.qadr[h]] for h in HINGES])
+        for m, hq in (("rigid", None), ("level", ang_s)):
+            shifted[m]["tau"][s], shifted[m]["q"][s], shifted[m]["qd"][s] = stride_series(M, rs, q0[s], T[s], hq)
         if s % 200 == 0:
             print(f"stride {s}/{ns}", flush=True)
 
@@ -246,6 +314,12 @@ def main(argv=None) -> int:
         doc["checks"]["own_counter_rotate_angles_vs_hip_cr_max_abs_deg_mean_removed"] = float(np.degrees(np.abs(da).max()))
     for m in res:
         doc["modes"][m] = stats(res[m]["tau"], res[m]["qd"], res[m]["q"], speeds, limits)
+    doc["static"] = static_rows(M, meta)
+    doc["checks"]["extract"] = extract_check(doc)
+    # adr-0047 sensitivity: the pelvis origin 13.47 mm forward of where the retarget put it (see shift_root)
+    doc["hjc_x_shift"] = {"shift_m": HJC_SHIFT_M, "modes": {m: stats(shifted[m]["tau"], shifted[m]["qd"], shifted[m]["q"], speeds, limits) for m in shifted}}
+    doc["hjc_x_shift"]["largest_p95_change_nm"] = max(abs(doc["hjc_x_shift"]["modes"][m][sp][h]["peak_p95_nm"] - doc["modes"][m][sp][h]["peak_p95_nm"])
+                                                      for m in shifted for sp in doc["modes"][m] for h in HINGES)
     for sp in sorted(set(speeds)):
         s = np.flatnonzero(np.asarray(speeds) == sp)
         row = {}
@@ -262,7 +336,11 @@ def main(argv=None) -> int:
         f.write(json.dumps(doc, indent=1, sort_keys=True) + "\n")
     np.savez_compressed(Path(tempfile.gettempdir()) / "dg-003-modes-series.npz", **{f"{m}_{k}": v.astype(np.float32) for m, r in res.items() for k, v in r.items()})
 
-    print(json.dumps(doc["checks"], indent=1))
+    print(json.dumps({k: v for k, v in doc["checks"].items() if k != "extract"}, indent=1))
+    print("extract: largest |difference| of p95 or max", doc["checks"]["extract"]["largest_abs_difference_nm"])
+    print("static", json.dumps({k: v for k, v in doc["static"].items()}, indent=None)[:900])
+    print("hjc shift: largest p95 change", doc["hjc_x_shift"]["largest_p95_change_nm"],
+          {m: {sp: [round(doc["hjc_x_shift"]["modes"][m][sp][h]["peak_p95_nm"], 1) for h in HINGES] for sp in ("1.4", "1.6")} for m in shifted})
     for m in res:
         for sp in ("1.4", "1.6"):
             r = doc["modes"][m][sp]

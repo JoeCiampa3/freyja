@@ -49,3 +49,15 @@ Daedalus's attempt log. Athena never reads it.
 - 02:26 UTC: the session's container restarted mid-turn. Files on disk survived; the baseline `fy test` run was killed part-way (to be rerun).
 - Hip goal's note (02:18 UTC), not checked here: pelvis modules 2 and 3 of the committed reservation sit directly above each hip joint centre
   (bottom face 0.3 mm above the hip plane), where hip hardware wants to be.
+
+## P3
+
+- 02:54 UTC: phase p3-review. Round 1 packaged at commit fc774f6 with the three trunk caches included; Athena on Sonnet, fresh subagent, the printed
+  prompt verbatim. Her scratch copy had no interpreter with scipy; I linked the repo's `.venv` into the scratch directory before starting her (nothing
+  else added). She installed the packages into the system Python instead.
+- Review 1: 13 upheld, 6 weakened (C3, C5, C6, C7, C15, C20), 1 untested (C19), 0 refuted. Her reruns of modes, candidates, tube trade and both
+  searches were byte-identical; the committed `b1_baseline.json` was stale (my refactor of `tube` after the run).
+- Answer (`responses/response-1.md`): static rows and the extract check added to `modes.py`; first cut of the digest parser read the wrong table
+  (16.53 instead of the stand_static 16.15), fixed before any commit; tracking-fraction modes `level_g80` / `level_g50`; pelvis-origin shift for
+  adr-0047 (largest p95 change 1.15 N m); `check_fine.py` (channel gap without the 1 mm sampling, 0.008 mm at most); Sibson Table 4 re-read from the
+  table page with SDs. Claims C3, C5, C6, C7, C11, C12, C14, C15, C19, C20 reworded, C21 to C26 new. 17 tests pass.

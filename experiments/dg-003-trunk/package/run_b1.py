@@ -45,6 +45,7 @@ def main() -> int:
     chk["corridor_min_diameter_mm"] = {"harness": col, "committed_best_d_mm": cor.get("best", {}).get("d_mm"),
                                        "committed_best_min_diameter_mm": cor.get("best", {}).get("min_diameter_mm")}
     chk["tube_no_modules"] = T.tube([])
+    chk["tube_no_modules_adr0047_predicted"] = T.tube([], T.stack_for(43.47))          # the joint line predicted for adr-0047's HJC x
 
     for n in ("pelvis", "thorax"):
         mods = trunkfit.registry_modules(T, REPO / ref[n]["registry"])
