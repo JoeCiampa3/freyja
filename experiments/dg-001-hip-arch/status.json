@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-001-hip-arch",
   "title": "Which hip actuation layout meets the walking loads inside the slim pelvis and thigh",
-  "phase": "p3-review",
+  "phase": "p4-report",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -64,8 +64,8 @@
       "id": "A5",
       "title": "Two units on rotated axes",
       "idea": "Joe's earlier 45/45 concept and its generalisation with cable stages.",
-      "state": "running",
-      "why": "Recommended, and open on two counts. Load: two AKE90-8 on axes turned 27 degrees are at 0.957 at a bare optimum on the ticket's two-point line, 1.03 with a speed margin, 1.08 on the dataset's own flexion and 1.12 to 1.29 under the vendor's chart; closes at T_rep = 62 to 71 N m. Fit: the cans fit by 4.1 mm (skin margin 9.2 mm) only with the spine reservation out of the pelvis; against the reservation as the ticket writes it the layout is 10 mm short. K 0.63.",
+      "state": "promising",
+      "why": "Recommended, and open: by the ticket as written it is NOT promising. Load: two AKE90-8 on axes turned 25 to 27 degrees are at 0.957 at a bare optimum on the ticket's two-point line, 1.03 with a speed margin, 1.08 on the dataset's own flexion and 1.12 to 1.29 under the vendor's chart; closes at T_rep = 62 to 71 N m (a vendor or bench question). Fit: the motor cans fit by 4.1 mm (skin margin 9.2 mm) only with the spine reservation out of the pelvis; against the reservation as the ticket writes it the layout is 10 mm short. No transmission element is placed. K 0.63.",
       "athena": "weakened",
       "links": [
         "experiments/dg-001-hip-arch/package/claims.md",
@@ -73,7 +73,8 @@
         "experiments/dg-001-hip-arch/package/results/turned_final_chart.json",
         "experiments/dg-001-hip-arch/package/results/trep_needed_dataset_direct_fe_chart.json",
         "experiments/dg-001-hip-arch/package/results/fit_packs.json",
-        "experiments/dg-001-hip-arch/figures/turn_basis.png"
+        "experiments/dg-001-hip-arch/figures/turn_basis.png",
+        "experiments/dg-001-hip-arch/report.md"
       ]
     },
     {
@@ -207,8 +208,14 @@
       ]
     }
   ],
-  "questions": [],
-  "rounds": 3,
+  "questions": [
+    "Accept record 0010 as conditional on the AKE90-8's repeatable torque?",
+    "Ask CubeMars for the AKE90-8's 48 V torque-speed data and repeatable torque, and bench one unit?",
+    "Spine modules out of the pelvis (record 0041 as proposed)?",
+    "Leave the turn at 25 degrees until the sagittal basis is settled?",
+    "A builder's brief to bring the turned-axis map and the chart reader into the main tools?"
+  ],
+  "rounds": 4,
   "clock": {
     "p1-explore": {
       "minutes": 85,
@@ -219,9 +226,9 @@
       "turns": 300
     },
     "p3-review": {
-      "minutes": 185,
-      "turns": 110
+      "minutes": 200,
+      "turns": 130
     }
   },
-  "updated_commit": "5ae5d94"
+  "updated_commit": "dbc73f6"
 }

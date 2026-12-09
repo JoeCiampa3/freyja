@@ -40,6 +40,7 @@ Daedalus's attempt log. Athena never reads it.
 | 34 | 09:30 | Athena round 2 (Sonnet subagent). | 14 upheld, 1 weakened (C23), 8 untested, 0 refuted | C19 and C23 narrowed to a sphere-free geometric fact plus best-found search values |
 | 35 | 10:16 | Athena round 3 (Sonnet subagent). | 10 upheld, 8 weakened, 5 untested, 0 refuted | new finding: the frameless kits were never scored although adr-0046 gives them T_rep = T_mom |
 | 36 | 10:50 | Frameless kits under adr-0046: one kit per main axis through an external ratio, both bases, four turns (`study_frameless.py`). | motor rows close: RI115 0.48, RO100 lite 0.52, RI85 0.63 (-25 deg, two stages, with margin); 8 of 21 close on both bases; ratios 23:1 to 87:1, no catalog reducer in the torque class | 25 min of 4 CPUs. My mistake: I pruned the kits in P2 without checking what adr-0046 allows them. A second mistake cost 10 min: the first resume read the results file from the workers while the parent rewrote it, and 10 kits had to be rerun |
+| 37 | 11:00 | Athena round 4 (Sonnet subagent, 9 min, 30 tool calls), the cap. | 12 upheld, 3 weakened (C5, C20, C21), 9 untested, 0 refuted; `fy agents verdicts`: stop on the cap | C5 reworded after the round (the chart is slower than the table line only below about 43 N m); report.md written |
 
 ## Decisions taken in the run (J-gates answered by Daedalus under Joe's standing instruction)
 
