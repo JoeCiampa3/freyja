@@ -1,0 +1,7689 @@
+{
+ "bodies": {
+  "ri70-kv95|3": {
+   "best_compromise": {
+    "binding": "travel",
+    "gi": 9078,
+    "least_slack_mm": 0.0,
+    "slacks": {
+     "guide": 2.806,
+     "knee": 33.305,
+     "motor": 0.971,
+     "rod10_full": 4.039,
+     "travel": 0.0,
+     "tube": 1.298
+    }
+   },
+   "by_y_option": {
+    "axis": {
+     "admissible": 2,
+     "best_D_sag": null,
+     "evaluated": 378,
+     "pass_D_sag": 0
+    },
+    "y0": {
+     "admissible": 56,
+     "best_D_sag": null,
+     "evaluated": 1302,
+     "pass_D_sag": 0
+    }
+   },
+   "compare_a5": {
+    "a5_inline_best_margin_mm": 5.971,
+    "a5_screen_D_sag_fixed_ratio": 1.099,
+    "a5_trunnion": "not searched: no n passes D at the sag with a housed 5 mm inline fit"
+   },
+   "counts": {
+    "admissible_geometries": 58,
+    "admissible_ie0": 63,
+    "admissible_with_lead": 232,
+    "best_A": 1.161,
+    "best_D": 1.001,
+    "geometries_evaluated": 1680,
+    "hard_ok": 339,
+    "pass_A": 0,
+    "pass_A_sag": 0,
+    "pass_D": 0,
+    "pass_D_sag": 0,
+    "pass_everything_cited_lead": 0
+   },
+   "failures_by_constraint": {
+    "guide": 190,
+    "hard_dead_centre": 240,
+    "hard_rod_angle": 1101,
+    "motor": 188,
+    "rod10_full": 152,
+    "tube": 205
+   },
+   "housed_mm": [
+    82.0,
+    104.0
+   ],
+   "ie_range": {
+    "refs": {
+     "reference_A": {
+      "gi": 8784,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 13.345,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 179.226,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.716,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 7.254,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 12.882,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 179.226,
+        "rod_capsule_mm": 11.738,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 7.254,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.716,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 7.254,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.2,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 180.202,
+        "rod_capsule_mm": 9.89,
+        "rod_pose": [
+         10.0,
+         -25.0
+        ],
+        "tube_mm": 7.254,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.716,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 7.254,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.02,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.138,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 153.338,
+        "rod_capsule_mm": 10.093,
+        "rod_pose": [
+         20.0,
+         36.2
+        ],
+        "tube_mm": 7.254,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.716,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 7.254,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.863,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.329,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 179.226,
+        "rod_capsule_mm": 8.892,
+        "rod_pose": [
+         10.0,
+         -41.6
+        ],
+        "tube_mm": 7.254,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     },
+     "reference_D": {
+      "gi": 9244,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 11.715,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 178.077,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 12.452,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 11.261,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.715,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 178.077,
+        "rod_capsule_mm": 15.888,
+        "rod_pose": [
+         0.0,
+         0.0
+        ],
+        "tube_mm": 11.261,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 12.452,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 11.261,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.715,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 176.087,
+        "rod_capsule_mm": 15.666,
+        "rod_pose": [
+         10.0,
+         17.0
+        ],
+        "tube_mm": 11.261,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 12.452,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 11.261,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.715,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 171.113,
+        "rod_capsule_mm": 14.441,
+        "rod_pose": [
+         27.0,
+         36.2
+        ],
+        "tube_mm": 11.261,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 12.452,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 11.261,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.715,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 173.103,
+        "rod_capsule_mm": 14.7,
+        "rod_pose": [
+         20.0,
+         31.8
+        ],
+        "tube_mm": 11.261,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     }
+    },
+    "search": {
+     "admissible_b": 58,
+     "c_model_limits": {
+      "admissible": 53,
+      "best_D_sag": null,
+      "best_rod_axis_mm_over_admissible": 16.664,
+      "pass_D_sag": 0
+     },
+     "d_trial_extremes": {
+      "admissible": 53,
+      "best_D_sag": null,
+      "best_rod_axis_mm_over_admissible": 16.904,
+      "pass_D_sag": 0
+     }
+    }
+   },
+   "motor": {
+    "J_output": 0.0,
+    "T_cont": 2.82,
+    "T_peak": 8.04,
+    "km": 0.348,
+    "mass_kg": 0.811,
+    "w_noload": 409.664,
+    "w_rated": 283.791
+   },
+   "no_knee_keepout": {
+    "best_motor_knee_clearance_mm": 33.305,
+    "best_motor_station_mm": 126.0,
+    "changed": false,
+    "difference": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 0.0,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "free_3mm_span_start_mm": 60.0,
+    "free_differs_at_existing_stations": 0,
+    "placements_added": 4,
+    "stations_added_mm": [
+     60.0,
+     70.0,
+     80.0,
+     90.0
+    ],
+    "with_keepout": {
+     "admissible_geometries": 58,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.971,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "without_keepout": {
+     "admissible_geometries": 58,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.971,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    }
+   },
+   "placements": [
+    {
+     "centre_mm": [
+      -19.75,
+      -10.75
+     ],
+     "knee_clearance_mm": 5.129,
+     "motor_margin_mm": 5.286,
+     "station": 100.0,
+     "tilt_deg": [
+      -4.062,
+      9.688
+     ]
+    },
+    {
+     "centre_mm": [
+      -21.75,
+      -11.0
+     ],
+     "knee_clearance_mm": 15.701,
+     "motor_margin_mm": 5.489,
+     "station": 110.0,
+     "tilt_deg": [
+      -3.438,
+      9.062
+     ]
+    },
+    {
+     "centre_mm": [
+      -23.25,
+      -11.0
+     ],
+     "knee_clearance_mm": 26.468,
+     "motor_margin_mm": 5.84,
+     "station": 120.0,
+     "tilt_deg": [
+      -2.188,
+      7.188
+     ]
+    },
+    {
+     "centre_mm": [
+      -24.75,
+      -10.75
+     ],
+     "knee_clearance_mm": 33.305,
+     "motor_margin_mm": 5.971,
+     "station": 126.0,
+     "tilt_deg": [
+      -0.938,
+      6.25
+     ]
+    },
+    {
+     "centre_mm": [
+      -25.0,
+      -10.5
+     ],
+     "knee_clearance_mm": 36.981,
+     "motor_margin_mm": 5.652,
+     "station": 130.0,
+     "tilt_deg": [
+      -1.25,
+      5.625
+     ]
+    },
+    {
+     "centre_mm": [
+      -23.0,
+      -11.5
+     ],
+     "knee_clearance_mm": 47.747,
+     "motor_margin_mm": 4.491,
+     "station": 140.0,
+     "tilt_deg": [
+      0.0,
+      6.875
+     ]
+    },
+    {
+     "centre_mm": [
+      -23.5,
+      -12.5
+     ],
+     "knee_clearance_mm": 56.719,
+     "motor_margin_mm": 3.297,
+     "station": 150.0,
+     "tilt_deg": [
+      1.25,
+      5.625
+     ]
+    }
+   ],
+   "reference_A": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 1.305,
+      "recurring_peak": 0.737,
+      "tail": 0.87,
+      "thermal": 0.546,
+      "worst_row": "envelope",
+      "worst_u": 1.305
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 11.544,
+      "1.6": 12.511
+     },
+     "envelope": 1.161,
+     "eta_0.85_worst_u": 1.227,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.045,
+      "1.6": 0.043
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.759,
+      "1.6": 1.832
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1768.303,
+      "max_compression_n": 5607.625,
+      "max_tension_n": 4889.815,
+      "peak_force_max_n": 5607.625,
+      "peak_force_p95_n": 4179.011,
+      "required_Ca_n": 13331.843,
+      "required_revs": 428548754.514,
+      "revs_per_stride": 8.571,
+      "u_life": 1.32
+     },
+     "nut_side": {
+      "rod_force_max_n": 5715.117,
+      "rod_force_p95_n": 4393.071,
+      "side_force_at_max_rod_force_n": 1103.226,
+      "side_force_max_n": 1103.226,
+      "side_force_p95_n": 867.079
+     },
+     "omega_max_over_noload": 0.721,
+     "omega_max_over_noload_at_sag": 0.801,
+     "pooled_rms_nm": {
+      "1.4": 1.183,
+      "1.6": 1.232
+     },
+     "recurring_peak": 0.737,
+     "tail": 0.774,
+     "thermal": 0.546,
+     "worst_row": "envelope",
+     "worst_u": 1.161
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 1.151,
+      "recurring_peak": 0.689,
+      "tail": 0.767,
+      "thermal": 0.511,
+      "worst_row": "envelope",
+      "worst_u": 1.151
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 10.434,
+      "1.6": 10.97
+     },
+     "envelope": 1.007,
+     "eta_0.85_worst_u": 1.064,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.048,
+      "1.6": 0.046
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.732,
+      "1.6": 1.671
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1651.771,
+      "max_compression_n": 705.487,
+      "max_tension_n": 4662.03,
+      "peak_force_max_n": 4662.03,
+      "peak_force_p95_n": 3904.711,
+      "required_Ca_n": 12453.263,
+      "required_revs": 428548754.514,
+      "revs_per_stride": 8.571,
+      "u_life": 1.233
+     },
+     "nut_side": {
+      "rod_force_max_n": 4763.358,
+      "rod_force_p95_n": 4104.364,
+      "side_force_at_max_rod_force_n": 977.27,
+      "side_force_max_n": 979.267,
+      "side_force_p95_n": 816.409
+     },
+     "omega_max_over_noload": 0.721,
+     "omega_max_over_noload_at_sag": 0.801,
+     "pooled_rms_nm": {
+      "1.4": 1.125,
+      "1.6": 1.154
+     },
+     "recurring_peak": 0.689,
+     "tail": 0.671,
+     "thermal": 0.511,
+     "worst_row": "envelope",
+     "worst_u": 1.007
+    },
+    "N": {
+     "-20": 35.468,
+     "-37": 26.944,
+     "-62.1": 8.517,
+     "0": 40.662,
+     "15": 41.247,
+     "25": 40.242
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.125,
+     -0.038,
+     -0.991
+    ],
+    "body_centre_mm": [
+     -23.25,
+     -11.0,
+     -120.0
+    ],
+    "body_tilt_deg": [
+     -2.188,
+     7.188
+    ],
+    "gi": 8784,
+    "housed_mm": [
+     82.0,
+     104.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.206,
+     "lever_pf_mm": 32.347,
+     "rod_angle_full_deg": 13.2,
+     "rod_angle_walk_deg": 12.882,
+     "s_max": 122.484,
+     "s_min": 82.0,
+     "stroke_mm": 40.484,
+     "stroke_model_mm": 38.679,
+     "stroke_walk_mm": 33.498,
+     "tube_end_s": 162.484
+    },
+    "kit": "ri70-kv95",
+    "lead_mm": 5.0,
+    "margins": {
+     "guide_mm": 8.716,
+     "motor": {
+      "binding_station_mm": 169.57,
+      "knee_clearance_mm": 26.468,
+      "motor_margin_mm": 5.84,
+      "raw_margin_mm": 5.84,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 9.061,
+     "rod_axis": {
+      "10": {
+       "full": 9.888,
+       "ie0": 11.708,
+       "reduced": 11.708,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      },
+      "12": {
+       "full": 8.888,
+       "ie0": 10.708,
+       "reduced": 10.708,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 9.89,
+       "ie0": 11.738,
+       "reduced": 11.738
+      },
+      "12": {
+       "full": 8.852,
+       "ie0": 10.738,
+       "reduced": 10.738
+      }
+     },
+     "rod_tube_interference_mm": 12.259,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 7.254
+    },
+    "mass": {
+     "I_hip_kgm2": 0.726,
+     "I_knee_kgm2": 0.061,
+     "com_station_mm": 163.479,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 3 x ri70-kv95",
+       "kg": 0.811,
+       "station_mm": 120.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 134 mm",
+       "kg": 0.212,
+       "station_mm": 238.219
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 225.571
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (104 mm)",
+       "kg": 0.656,
+       "station_mm": 120.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 226.322
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 179 mm",
+       "kg": 0.11,
+       "station_mm": 314.838
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 225.571
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.396,
+      "I_knee_kgm2": 0.021,
+      "kg": 1.467,
+      "station_mm": 120.0
+     },
+     "total_kg": 2.29
+    },
+    "n": 3,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 106.485,
+    "passes": false,
+    "pin_foot_mm": [
+     -32.0,
+     0.0,
+     5.0
+    ],
+    "rank_on": "A nominal (nothing passes at the sag)",
+    "rank_value": 1.161,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10581.491,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9884.162,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 14361.293,
+       "u_life": 1.614
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13414.871,
+       "u_life": 1.507
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13331.843,
+       "u_life": 1.32
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 12453.263,
+       "u_life": 1.233
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 11398.566,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10647.39,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 179.226,
+    "station_mm": 120.0,
+    "torque_at_T_cont_nm": {
+     "-20": 90.018,
+     "-37": 68.384,
+     "-62.1": 21.617,
+     "0": 103.199,
+     "15": 104.685,
+     "25": 102.134
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 256.648,
+     "-37": 194.968,
+     "-62.1": 61.632,
+     "0": 294.227,
+     "15": 298.464,
+     "25": 291.189
+    },
+    "y_option": "y0"
+   },
+   "reference_D": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 1.286,
+      "recurring_peak": 0.805,
+      "tail": 0.857,
+      "thermal": 0.594,
+      "worst_row": "envelope",
+      "worst_u": 1.286
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 13.738,
+      "1.6": 14.79
+     },
+     "envelope": 1.169,
+     "eta_0.85_worst_u": 1.235,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.04,
+      "1.6": 0.039
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.905,
+      "1.6": 1.974
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2394.984,
+      "max_compression_n": 7479.693,
+      "max_tension_n": 6747.65,
+      "peak_force_max_n": 7479.693,
+      "peak_force_p95_n": 5725.516,
+      "required_Ca_n": 17666.345,
+      "required_revs": 401358493.323,
+      "revs_per_stride": 8.027,
+      "u_life": 1.985
+     },
+     "nut_side": {
+      "rod_force_max_n": 7610.503,
+      "rod_force_p95_n": 5995.168,
+      "side_force_at_max_rod_force_n": 1404.972,
+      "side_force_max_n": 1404.972,
+      "side_force_p95_n": 1147.021
+     },
+     "omega_max_over_noload": 0.689,
+     "omega_max_over_noload_at_sag": 0.765,
+     "pooled_rms_nm": {
+      "1.4": 1.291,
+      "1.6": 1.34
+     },
+     "recurring_peak": 0.805,
+     "tail": 0.779,
+     "thermal": 0.594,
+     "worst_row": "envelope",
+     "worst_u": 1.169
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 1.122,
+      "recurring_peak": 0.752,
+      "tail": 0.748,
+      "thermal": 0.557,
+      "worst_row": "envelope",
+      "worst_u": 1.122
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 12.436,
+      "1.6": 12.996
+     },
+     "envelope": 1.001,
+     "eta_0.85_worst_u": 1.058,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.043,
+      "1.6": 0.041
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.877,
+      "1.6": 1.808
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2238.866,
+      "max_compression_n": 932.096,
+      "max_tension_n": 6502.968,
+      "peak_force_max_n": 6502.968,
+      "peak_force_p95_n": 5374.234,
+      "required_Ca_n": 16514.758,
+      "required_revs": 401358493.323,
+      "revs_per_stride": 8.027,
+      "u_life": 1.856
+     },
+     "nut_side": {
+      "rod_force_max_n": 6637.406,
+      "rod_force_p95_n": 5619.941,
+      "side_force_at_max_rod_force_n": 1329.117,
+      "side_force_max_n": 1329.117,
+      "side_force_p95_n": 1085.394
+     },
+     "omega_max_over_noload": 0.689,
+     "omega_max_over_noload_at_sag": 0.765,
+     "pooled_rms_nm": {
+      "1.4": 1.228,
+      "1.6": 1.256
+     },
+     "recurring_peak": 0.752,
+     "tail": 0.667,
+     "thermal": 0.557,
+     "worst_row": "envelope",
+     "worst_u": 1.001
+    },
+    "N": {
+     "-20": 35.034,
+     "-37": 28.673,
+     "-62.1": 13.778,
+     "0": 38.185,
+     "15": 37.61,
+     "25": 35.978
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.098,
+     -0.022,
+     -0.995
+    ],
+    "body_centre_mm": [
+     -25.0,
+     -10.5,
+     -130.0
+    ],
+    "body_tilt_deg": [
+     -1.25,
+     5.625
+    ],
+    "gi": 9244,
+    "housed_mm": [
+     82.0,
+     104.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.36,
+     "lever_pf_mm": 24.306,
+     "rod_angle_full_deg": 11.715,
+     "rod_angle_walk_deg": 11.715,
+     "s_max": 113.585,
+     "s_min": 82.0,
+     "stroke_mm": 31.585,
+     "stroke_model_mm": 30.75,
+     "stroke_walk_mm": 25.532,
+     "tube_end_s": 153.585
+    },
+    "kit": "ri70-kv95",
+    "lead_mm": 4.0,
+    "margins": {
+     "guide_mm": 12.452,
+     "motor": {
+      "binding_station_mm": 178.957,
+      "knee_clearance_mm": 36.981,
+      "motor_margin_mm": 5.652,
+      "raw_margin_mm": 5.652,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 12.861,
+     "rod_axis": {
+      "10": {
+       "full": 15.602,
+       "ie0": 15.861,
+       "reduced": 15.861,
+       "worst_pose": [
+        10.0,
+        17.0
+       ]
+      },
+      "12": {
+       "full": 14.602,
+       "ie0": 14.861,
+       "reduced": 14.861,
+       "worst_pose": [
+        10.0,
+        17.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 15.666,
+       "ie0": 15.888,
+       "reduced": 15.888
+      },
+      "12": {
+       "full": 14.644,
+       "ie0": 14.881,
+       "reduced": 14.881
+      }
+     },
+     "rod_tube_interference_mm": 8.392,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 11.261
+    },
+    "mass": {
+     "I_hip_kgm2": 0.742,
+     "I_knee_kgm2": 0.067,
+     "com_station_mm": 171.561,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 3 x ri70-kv95",
+       "kg": 0.811,
+       "station_mm": 130.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 126 mm",
+       "kg": 0.198,
+       "station_mm": 244.212
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 231.827
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (104 mm)",
+       "kg": 0.656,
+       "station_mm": 130.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 232.273
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 178 mm",
+       "kg": 0.11,
+       "station_mm": 320.466
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 231.827
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.411,
+      "I_knee_kgm2": 0.025,
+      "kg": 1.467,
+      "station_mm": 130.0
+     },
+     "total_kg": 2.275
+    },
+    "n": 3,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 102.344,
+    "passes": false,
+    "pin_foot_mm": [
+     -24.0,
+     0.0,
+     0.0
+    ],
+    "rank_on": "D nominal (nothing passes at the sag)",
+    "rank_value": 1.001,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 13016.674,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 12168.178,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 17666.345,
+       "u_life": 1.985
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 16514.758,
+       "u_life": 1.856
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 16399.982,
+       "u_life": 1.624
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 15330.944,
+       "u_life": 1.518
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14021.788,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 13107.772,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 178.077,
+    "station_mm": 130.0,
+    "torque_at_T_cont_nm": {
+     "-20": 88.916,
+     "-37": 72.772,
+     "-62.1": 34.967,
+     "0": 96.913,
+     "15": 95.455,
+     "25": 91.313
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 253.504,
+     "-37": 207.478,
+     "-62.1": 99.694,
+     "0": 276.304,
+     "15": 272.148,
+     "25": 260.338
+    },
+    "y_option": "y0"
+   },
+   "threshold_sensitivity": {
+    "base": {
+     "admissible_geometries": 58,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.971,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "dc_ratio_0.30": {
+     "admissible_geometries": 52,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.971,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "knee_keepout_47": {
+     "admissible_geometries": 58,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.971,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "motor_skin_6": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_10": {
+     "admissible_geometries": 1,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.652,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_12": {
+     "admissible_geometries": 18,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": 5.971,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "tilt": {
+     "admissible_at_bound": 0,
+     "bound_deg": 10.0,
+     "refs": {
+      "reference_A": {
+       "at_bound": false,
+       "tilt_deg": [
+        -2.188,
+        7.188
+       ]
+      },
+      "reference_D": {
+       "at_bound": false,
+       "tilt_deg": [
+        -1.25,
+        5.625
+       ]
+      }
+     }
+    }
+   }
+  },
+  "ri70-kv95|4": {
+   "best_compromise": {
+    "binding": "motor",
+    "gi": 10996,
+    "least_slack_mm": -0.35,
+    "slacks": {
+     "guide": 6.46,
+     "knee": 19.127,
+     "motor": -0.35,
+     "rod10_full": 12.558,
+     "travel": 0.0,
+     "tube": 4.7
+    }
+   },
+   "best_compromise_detail": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 0.992,
+      "recurring_peak": 0.714,
+      "tail": 0.661,
+      "thermal": 0.527,
+      "worst_row": "envelope",
+      "worst_u": 0.992
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 14.41,
+      "1.6": 15.538
+     },
+     "envelope": 0.96,
+     "eta_0.85_worst_u": 1.015,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.035,
+      "1.6": 0.034
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.261,
+      "1.6": 2.346
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2844.873,
+      "max_compression_n": 8920.397,
+      "max_tension_n": 7966.427,
+      "peak_force_max_n": 8920.397,
+      "peak_force_p95_n": 6783.17,
+      "required_Ca_n": 19790.374,
+      "required_revs": 336646062.299,
+      "revs_per_stride": 6.733,
+      "u_life": 2.224
+     },
+     "nut_side": {
+      "rod_force_max_n": 9147.557,
+      "rod_force_p95_n": 7158.054,
+      "side_force_at_max_rod_force_n": 2025.911,
+      "side_force_max_n": 2025.911,
+      "side_force_p95_n": 1629.524
+     },
+     "omega_max_over_noload": 0.575,
+     "omega_max_over_noload_at_sag": 0.639,
+     "pooled_rms_nm": {
+      "1.4": 1.527,
+      "1.6": 1.585
+     },
+     "recurring_peak": 0.714,
+     "tail": 0.64,
+     "thermal": 0.527,
+     "worst_row": "envelope",
+     "worst_u": 0.96
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 0.858,
+      "recurring_peak": 0.667,
+      "tail": 0.572,
+      "thermal": 0.494,
+      "worst_row": "envelope",
+      "worst_u": 0.858
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 13.038,
+      "1.6": 13.642
+     },
+     "envelope": 0.826,
+     "eta_0.85_worst_u": 0.874,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.038,
+      "1.6": 0.036
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.227,
+      "1.6": 2.146
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2658.913,
+      "max_compression_n": 1114.205,
+      "max_tension_n": 7667.347,
+      "peak_force_max_n": 7667.347,
+      "peak_force_p95_n": 6346.208,
+      "required_Ca_n": 18496.746,
+      "required_revs": 336646062.299,
+      "revs_per_stride": 6.733,
+      "u_life": 2.078
+     },
+     "nut_side": {
+      "rod_force_max_n": 7889.4,
+      "rod_force_p95_n": 6711.143,
+      "side_force_at_max_rod_force_n": 1858.606,
+      "side_force_max_n": 1863.228,
+      "side_force_p95_n": 1538.05
+     },
+     "omega_max_over_noload": 0.575,
+     "omega_max_over_noload_at_sag": 0.639,
+     "pooled_rms_nm": {
+      "1.4": 1.452,
+      "1.6": 1.486
+     },
+     "recurring_peak": 0.667,
+     "tail": 0.551,
+     "thermal": 0.494,
+     "worst_row": "envelope",
+     "worst_u": 0.826
+    },
+    "D_sag_by_lead": {
+     "10": 1.9,
+     "4": 0.858,
+     "5": 0.993,
+     "8": 1.522
+    },
+    "N": {
+     "-20": 29.052,
+     "-37": 23.536,
+     "-62.1": 10.989,
+     "0": 32.001,
+     "15": 31.759,
+     "25": 30.53
+    },
+    "admissible": false,
+    "admissible_full": false,
+    "admissible_ie0": false,
+    "axis_down": [
+     -0.114,
+     -0.016,
+     -0.993
+    ],
+    "body_centre_mm": [
+     -22.75,
+     -10.25,
+     -126.0
+    ],
+    "body_tilt_deg": [
+     -0.938,
+     6.562
+    ],
+    "gi": 10996,
+    "housed_mm": [
+     82.0,
+     132.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.342,
+     "lever_pf_mm": 20.369,
+     "rod_angle_full_deg": 13.814,
+     "rod_angle_walk_deg": 13.814,
+     "s_max": 122.268,
+     "s_min": 96.0,
+     "stroke_mm": 26.268,
+     "stroke_model_mm": 25.559,
+     "stroke_walk_mm": 21.348,
+     "tube_end_s": 162.268
+    },
+    "kit": "ri70-kv95",
+    "lead_mm": 4.0,
+    "lead_rule": "lowest D at the bus sag over the leads",
+    "margins": {
+     "guide_mm": 11.46,
+     "motor": {
+      "binding_station_mm": 188.824,
+      "knee_clearance_mm": 19.127,
+      "motor_margin_mm": 4.65,
+      "raw_margin_mm": 4.65,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 14.691,
+     "rod_axis": {
+      "10": {
+       "full": 17.558,
+       "ie0": 17.621,
+       "reduced": 17.621,
+       "worst_pose": [
+        20.0,
+        17.0
+       ]
+      },
+      "12": {
+       "full": 16.558,
+       "ie0": 16.621,
+       "reduced": 16.621,
+       "worst_pose": [
+        20.0,
+        17.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 17.522,
+       "ie0": 17.676,
+       "reduced": 17.71
+      },
+      "12": {
+       "full": 16.545,
+       "ie0": 16.678,
+       "reduced": 16.689
+      }
+     },
+     "rod_tube_interference_mm": 9.826,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 9.7
+    },
+    "mass": {
+     "I_hip_kgm2": 0.859,
+     "I_knee_kgm2": 0.072,
+     "com_station_mm": 163.285,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 4 x ri70-kv95",
+       "kg": 1.082,
+       "station_mm": 126.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 120 mm",
+       "kg": 0.19,
+       "station_mm": 251.291
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 238.03
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (132 mm)",
+       "kg": 0.832,
+       "station_mm": 126.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 239.371
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 172 mm",
+       "kg": 0.106,
+       "station_mm": 323.568
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 238.03
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.529,
+      "I_knee_kgm2": 0.03,
+      "kg": 1.914,
+      "station_mm": 126.0
+     },
+     "total_kg": 2.71
+    },
+    "n": 4,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 112.784,
+    "pin_foot_mm": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14581.672,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 13628.519,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 19790.374,
+       "u_life": 2.224
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 18496.746,
+       "u_life": 2.078
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 18371.756,
+       "u_life": 1.819
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 17170.858,
+       "u_life": 1.7
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 15707.631,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14680.877,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 172.214,
+    "station_mm": 126.0,
+    "torque_at_T_cont_nm": {
+     "-20": 98.311,
+     "-37": 79.645,
+     "-62.1": 37.188,
+     "0": 108.292,
+     "15": 107.474,
+     "25": 103.315
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 280.29,
+     "-37": 227.074,
+     "-62.1": 106.024,
+     "0": 308.747,
+     "15": 306.416,
+     "25": 294.557
+    },
+    "y_option": "y0"
+   },
+   "by_y_option": {
+    "axis": {
+     "admissible": 0,
+     "best_D_sag": null,
+     "evaluated": 216,
+     "pass_D_sag": 0
+    },
+    "y0": {
+     "admissible": 0,
+     "best_D_sag": null,
+     "evaluated": 744,
+     "pass_D_sag": 0
+    }
+   },
+   "compare_a5": {
+    "a5_inline_best_margin_mm": 4.774,
+    "a5_screen_D_sag_fixed_ratio": 0.829,
+    "a5_trunnion": "not searched: no n passes D at the sag with a housed 5 mm inline fit"
+   },
+   "counts": {
+    "admissible_geometries": 0,
+    "admissible_ie0": 0,
+    "admissible_with_lead": 0,
+    "best_A": null,
+    "best_D": null,
+    "geometries_evaluated": 960,
+    "hard_ok": 65,
+    "pass_A": 0,
+    "pass_A_sag": 0,
+    "pass_D": 0,
+    "pass_D_sag": 0,
+    "pass_everything_cited_lead": 0
+   },
+   "failures_by_constraint": {
+    "guide": 42,
+    "hard_dead_centre": 139,
+    "hard_rod_angle": 756,
+    "motor": 65,
+    "rod10_full": 19,
+    "tube": 47
+   },
+   "housed_mm": [
+    82.0,
+    132.0
+   ],
+   "ie_range": {
+    "refs": {
+     "best_compromise_detail": {
+      "gi": 10996,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 13.814,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 172.214,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 11.46,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 9.7,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.814,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 122.441,
+        "rod_capsule_mm": 17.676,
+        "rod_pose": [
+         -37.0,
+         0.0
+        ],
+        "tube_mm": 9.7,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 11.46,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 9.7,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.814,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 170.223,
+        "rod_capsule_mm": 17.522,
+        "rod_pose": [
+         10.0,
+         17.0
+        ],
+        "tube_mm": 9.7,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 11.46,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 9.7,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.814,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 166.241,
+        "rod_capsule_mm": 16.556,
+        "rod_pose": [
+         27.0,
+         36.2
+        ],
+        "tube_mm": 9.7,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 11.46,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 9.7,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.814,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 167.236,
+        "rod_capsule_mm": 16.819,
+        "rod_pose": [
+         27.0,
+         31.8
+        ],
+        "tube_mm": 9.7,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     }
+    },
+    "search": {
+     "admissible_b": 0,
+     "c_model_limits": {
+      "admissible": 0,
+      "best_D_sag": null,
+      "best_rod_axis_mm_over_admissible": null,
+      "pass_D_sag": 0
+     },
+     "d_trial_extremes": {
+      "admissible": 0,
+      "best_D_sag": null,
+      "best_rod_axis_mm_over_admissible": null,
+      "pass_D_sag": 0
+     }
+    }
+   },
+   "motor": {
+    "J_output": 0.0,
+    "T_cont": 3.76,
+    "T_peak": 10.72,
+    "km": 0.402,
+    "mass_kg": 1.082,
+    "w_noload": 409.664,
+    "w_rated": 283.791
+   },
+   "no_admissible": true,
+   "no_knee_keepout": {
+    "best_motor_knee_clearance_mm": null,
+    "best_motor_station_mm": null,
+    "changed": false,
+    "difference": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "free_3mm_span_start_mm": 80.0,
+    "free_differs_at_existing_stations": 1,
+    "placements_added": 4,
+    "stations_added_mm": [
+     80.0,
+     90.0,
+     100.0
+    ],
+    "with_keepout": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "without_keepout": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    }
+   },
+   "placements": [
+    {
+     "centre_mm": [
+      -21.25,
+      -8.5
+     ],
+     "knee_clearance_mm": 0.046,
+     "motor_margin_mm": 3.646,
+     "station": 106.0,
+     "tilt_deg": [
+      0.0,
+      9.375
+     ]
+    },
+    {
+     "centre_mm": [
+      -21.0,
+      -10.25
+     ],
+     "knee_clearance_mm": 3.204,
+     "motor_margin_mm": 4.774,
+     "station": 111.0,
+     "tilt_deg": [
+      -2.5,
+      9.062
+     ]
+    },
+    {
+     "centre_mm": [
+      -20.75,
+      -10.5
+     ],
+     "knee_clearance_mm": 8.185,
+     "motor_margin_mm": 4.599,
+     "station": 116.0,
+     "tilt_deg": [
+      -2.188,
+      7.188
+     ]
+    },
+    {
+     "centre_mm": [
+      -22.75,
+      -10.25
+     ],
+     "knee_clearance_mm": 19.127,
+     "motor_margin_mm": 4.65,
+     "station": 126.0,
+     "tilt_deg": [
+      -0.938,
+      6.562
+     ]
+    }
+   ],
+   "threshold_sensitivity": {
+    "base": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "dc_ratio_0.30": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "knee_keepout_47": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "motor_skin_6": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_10": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_12": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "tilt": {
+     "admissible_at_bound": 0,
+     "best_motor_margin_relaxed": {
+      "at_reference_station": {
+       "best_compromise_detail": {
+        "station_mm": 126.0,
+        "tilt_10_mm": 4.65,
+        "tilt_15_deg": [
+         -0.938,
+         6.562
+        ],
+        "tilt_15_knee_clearance_mm": 19.127,
+        "tilt_15_mm": 4.65
+       }
+      },
+      "control_tilt_10_max_abs_diff_mm": 0.0,
+      "search_placements_tilt_10": 4.774,
+      "stations_improved_by_0.01mm": 0,
+      "tilt_10": {
+       "motor_margin_mm": 4.774,
+       "station_mm": 111.0,
+       "tilt_deg": [
+        -2.5,
+        9.062
+       ]
+      },
+      "tilt_15": {
+       "motor_margin_mm": 4.774,
+       "station_mm": 111.0,
+       "tilt_deg": [
+        -2.5,
+        9.062
+       ]
+      }
+     },
+     "bound_deg": 10.0,
+     "refs": {
+      "best_compromise_detail": {
+       "at_bound": false,
+       "tilt_deg": [
+        -0.938,
+        6.562
+       ]
+      }
+     }
+    }
+   }
+  },
+  "ri75-ph-kv70-welded|3": {
+   "best_compromise": {
+    "binding": "travel",
+    "gi": 6302,
+    "least_slack_mm": 0.0,
+    "slacks": {
+     "guide": 2.088,
+     "knee": 8.484,
+     "motor": 2.558,
+     "rod10_full": 4.888,
+     "travel": 0.0,
+     "tube": 0.699
+    }
+   },
+   "by_y_option": {
+    "axis": {
+     "admissible": 4,
+     "best_D_sag": 1.02,
+     "evaluated": 243,
+     "pass_D_sag": 0
+    },
+    "y0": {
+     "admissible": 30,
+     "best_D_sag": 1.014,
+     "evaluated": 1116,
+     "pass_D_sag": 0
+    }
+   },
+   "compare_a5": {
+    "a5_inline_best_margin_mm": 7.678,
+    "a5_screen_D_sag_fixed_ratio": 1.004,
+    "a5_trunnion": "not searched: no n passes D at the sag with a housed 5 mm inline fit"
+   },
+   "counts": {
+    "admissible_geometries": 34,
+    "admissible_ie0": 36,
+    "admissible_with_lead": 136,
+    "best_A": 1.064,
+    "best_D": 0.919,
+    "geometries_evaluated": 1359,
+    "hard_ok": 168,
+    "pass_A": 0,
+    "pass_A_sag": 0,
+    "pass_D": 35,
+    "pass_D_sag": 0,
+    "pass_everything_cited_lead": 0
+   },
+   "failures_by_constraint": {
+    "guide": 120,
+    "hard_dead_centre": 203,
+    "hard_rod_angle": 988,
+    "motor": 33,
+    "rod10_full": 63,
+    "tube": 129
+   },
+   "housed_mm": [
+    76.0,
+    134.0
+   ],
+   "ie_range": {
+    "refs": {
+     "reference_A": {
+      "gi": 6548,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 11.751,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 162.648,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.182,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 6.878,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.751,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 163.624,
+        "rod_capsule_mm": 13.884,
+        "rod_pose": [
+         27.0,
+         0.0
+        ],
+        "tube_mm": 6.878,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.182,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 6.878,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.751,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 160.652,
+        "rod_capsule_mm": 13.689,
+        "rod_pose": [
+         10.0,
+         17.0
+        ],
+        "tube_mm": 6.878,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.182,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 6.878,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.751,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 156.661,
+        "rod_capsule_mm": 12.458,
+        "rod_pose": [
+         20.0,
+         36.2
+        ],
+        "tube_mm": 6.878,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 8.182,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 6.878,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 11.751,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 155.663,
+        "rod_capsule_mm": 12.835,
+        "rod_pose": [
+         27.0,
+         31.8
+        ],
+        "tube_mm": 6.878,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     },
+     "reference_D": {
+      "gi": 6429,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 14.437,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 169.758,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 10.157,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 8.737,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 12.537,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 135.807,
+        "rod_capsule_mm": 8.958,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 8.737,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 10.157,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 8.737,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.399,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 135.807,
+        "rod_capsule_mm": 8.958,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 8.737,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 10.157,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 8.737,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 3.931,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.096,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 135.807,
+        "rod_capsule_mm": 8.958,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 8.737,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 10.157,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 8.737,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 1.78,
+        "nut_below_designed_travel_mm": 3.087,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.02,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 135.807,
+        "rod_capsule_mm": 8.958,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 8.737,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     }
+    },
+    "search": {
+     "admissible_b": 34,
+     "c_model_limits": {
+      "admissible": 34,
+      "best_D_sag": 1.014,
+      "best_rod_axis_mm_over_admissible": 16.623,
+      "pass_D_sag": 0
+     },
+     "d_trial_extremes": {
+      "admissible": 34,
+      "best_D_sag": 1.014,
+      "best_rod_axis_mm_over_admissible": 16.871,
+      "pass_D_sag": 0
+     }
+    }
+   },
+   "motor": {
+    "J_output": 0.0,
+    "T_cont": 3.6,
+    "T_peak": 11.4,
+    "km": 0.352,
+    "mass_kg": 1.044,
+    "w_noload": 351.858,
+    "w_rated": 247.662
+   },
+   "no_knee_keepout": {
+    "best_motor_knee_clearance_mm": 8.484,
+    "best_motor_station_mm": 117.0,
+    "changed": false,
+    "difference": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": 0.0,
+     "best_motor_margin_mm": 0.0,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "free_3mm_span_start_mm": 70.0,
+    "free_differs_at_existing_stations": 1,
+    "placements_added": 5,
+    "stations_added_mm": [
+     70.0,
+     80.0,
+     90.0,
+     100.0
+    ],
+    "with_keepout": {
+     "admissible_geometries": 34,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.558,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "without_keepout": {
+     "admissible_geometries": 34,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.558,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    }
+   },
+   "placements": [
+    {
+     "centre_mm": [
+      -21.25,
+      -8.5
+     ],
+     "knee_clearance_mm": 0.011,
+     "motor_margin_mm": 6.602,
+     "station": 107.0,
+     "tilt_deg": [
+      0.0,
+      9.062
+     ]
+    },
+    {
+     "centre_mm": [
+      -22.0,
+      -9.5
+     ],
+     "knee_clearance_mm": 1.945,
+     "motor_margin_mm": 7.678,
+     "station": 110.0,
+     "tilt_deg": [
+      -1.875,
+      10.0
+     ]
+    },
+    {
+     "centre_mm": [
+      -20.75,
+      -10.5
+     ],
+     "knee_clearance_mm": 8.484,
+     "motor_margin_mm": 7.558,
+     "station": 117.0,
+     "tilt_deg": [
+      -1.875,
+      7.188
+     ]
+    },
+    {
+     "centre_mm": [
+      -23.0,
+      -10.5
+     ],
+     "knee_clearance_mm": 19.351,
+     "motor_margin_mm": 7.377,
+     "station": 127.0,
+     "tilt_deg": [
+      -0.625,
+      6.25
+     ]
+    },
+    {
+     "centre_mm": [
+      -24.75,
+      -8.5
+     ],
+     "knee_clearance_mm": 28.007,
+     "motor_margin_mm": 6.031,
+     "station": 137.0,
+     "tilt_deg": [
+      -2.5,
+      4.375
+     ]
+    },
+    {
+     "centre_mm": [
+      -23.0,
+      -8.75
+     ],
+     "knee_clearance_mm": 37.907,
+     "motor_margin_mm": 4.646,
+     "station": 147.0,
+     "tilt_deg": [
+      -2.5,
+      5.0
+     ]
+    }
+   ],
+   "reference_A": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 1.271,
+      "recurring_peak": 0.633,
+      "tail": 0.847,
+      "thermal": 0.519,
+      "worst_row": "envelope",
+      "worst_u": 1.271
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 16.74,
+      "1.6": 18.057
+     },
+     "envelope": 1.064,
+     "eta_0.85_worst_u": 1.123,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.121,
+      "1.6": 0.116
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.079,
+      "1.6": 2.153
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2056.114,
+      "max_compression_n": 6415.251,
+      "max_tension_n": 5798.53,
+      "peak_force_max_n": 6415.251,
+      "peak_force_p95_n": 4920.139,
+      "required_Ca_n": 14819.385,
+      "required_revs": 374411411.14,
+      "revs_per_stride": 7.488,
+      "u_life": 1.467
+     },
+     "nut_side": {
+      "rod_force_max_n": 6520.831,
+      "rod_force_p95_n": 5144.358,
+      "side_force_at_max_rod_force_n": 1168.673,
+      "side_force_max_n": 1176.928,
+      "side_force_p95_n": 972.759
+     },
+     "omega_max_over_noload": 0.749,
+     "omega_max_over_noload_at_sag": 0.832,
+     "pooled_rms_nm": {
+      "1.4": 1.439,
+      "1.6": 1.494
+     },
+     "recurring_peak": 0.633,
+     "tail": 0.709,
+     "thermal": 0.519,
+     "worst_row": "envelope",
+     "worst_u": 1.064
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 1.075,
+      "recurring_peak": 0.59,
+      "tail": 0.716,
+      "thermal": 0.487,
+      "worst_row": "envelope",
+      "worst_u": 1.075
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 15.186,
+      "1.6": 15.926
+     },
+     "envelope": 0.938,
+     "eta_0.85_worst_u": 0.988,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.129,
+      "1.6": 0.125
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.048,
+      "1.6": 1.975
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1922.152,
+      "max_compression_n": 798.727,
+      "max_tension_n": 5587.205,
+      "peak_force_max_n": 5587.205,
+      "peak_force_p95_n": 4618.433,
+      "required_Ca_n": 13853.859,
+      "required_revs": 374411411.14,
+      "revs_per_stride": 7.488,
+      "u_life": 1.372
+     },
+     "nut_side": {
+      "rod_force_max_n": 5702.277,
+      "rod_force_p95_n": 4827.03,
+      "side_force_at_max_rod_force_n": 1140.274,
+      "side_force_max_n": 1140.274,
+      "side_force_p95_n": 921.029
+     },
+     "omega_max_over_noload": 0.749,
+     "omega_max_over_noload_at_sag": 0.832,
+     "pooled_rms_nm": {
+      "1.4": 1.37,
+      "1.6": 1.403
+     },
+     "recurring_peak": 0.59,
+     "tail": 0.625,
+     "thermal": 0.487,
+     "worst_row": "envelope",
+     "worst_u": 0.938
+    },
+    "N": {
+     "-20": 32.827,
+     "-37": 26.934,
+     "-62.1": 12.775,
+     "0": 35.623,
+     "15": 35.016,
+     "25": 33.502
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.109,
+     -0.011,
+     -0.994
+    ],
+    "body_centre_mm": [
+     -23.0,
+     -10.5,
+     -127.0
+    ],
+    "body_tilt_deg": [
+     -0.625,
+     6.25
+    ],
+    "gi": 6548,
+    "housed_mm": [
+     76.0,
+     134.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.358,
+     "lever_pf_mm": 28.345,
+     "rod_angle_full_deg": 11.751,
+     "rod_angle_walk_deg": 11.751,
+     "s_max": 133.905,
+     "s_min": 97.0,
+     "stroke_mm": 36.905,
+     "stroke_model_mm": 35.934,
+     "stroke_walk_mm": 29.815,
+     "tube_end_s": 173.905
+    },
+    "kit": "ri75-ph-kv70-welded",
+    "lead_mm": 5.0,
+    "margins": {
+     "guide_mm": 8.182,
+     "motor": {
+      "binding_station_mm": 194.838,
+      "knee_clearance_mm": 19.351,
+      "motor_margin_mm": 7.377,
+      "raw_margin_mm": 7.377,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 10.965,
+     "rod_axis": {
+      "10": {
+       "full": 13.786,
+       "ie0": 13.965,
+       "reduced": 13.965,
+       "worst_pose": [
+        10.0,
+        17.0
+       ]
+      },
+      "12": {
+       "full": 12.786,
+       "ie0": 12.965,
+       "reduced": 12.965,
+       "worst_pose": [
+        10.0,
+        17.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 13.689,
+       "ie0": 13.884,
+       "reduced": 13.889
+      },
+      "12": {
+       "full": 12.692,
+       "ie0": 12.852,
+       "reduced": 12.87
+      }
+     },
+     "rod_tube_interference_mm": 9.192,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 6.878
+    },
+    "mass": {
+     "I_hip_kgm2": 0.865,
+     "I_knee_kgm2": 0.075,
+     "com_station_mm": 166.816,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 3 x ri75-ph-kv70-welded",
+       "kg": 1.044,
+       "station_mm": 127.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 131 mm",
+       "kg": 0.207,
+       "station_mm": 258.658
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 247.092
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (134 mm)",
+       "kg": 0.845,
+       "station_mm": 127.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 246.73
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 163 mm",
+       "kg": 0.1,
+       "station_mm": 328.099
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 247.092
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.524,
+      "I_knee_kgm2": 0.03,
+      "kg": 1.889,
+      "station_mm": 127.0
+     },
+     "total_kg": 2.696
+    },
+    "n": 3,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 120.817,
+    "passes": false,
+    "pin_foot_mm": [
+     -28.0,
+     0.0,
+     0.0
+    ],
+    "rank_on": "A nominal (nothing passes at the sag)",
+    "rank_value": 1.064,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 11762.154,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10995.815,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 15963.699,
+       "u_life": 1.794
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 14923.617,
+       "u_life": 1.677
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 14819.385,
+       "u_life": 1.467
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13853.859,
+       "u_life": 1.372
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 12670.396,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 11844.883,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 162.648,
+    "station_mm": 127.0,
+    "torque_at_T_cont_nm": {
+     "-20": 106.361,
+     "-37": 87.265,
+     "-62.1": 41.392,
+     "0": 115.419,
+     "15": 113.452,
+     "25": 108.548
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 336.81,
+     "-37": 276.341,
+     "-62.1": 131.075,
+     "0": 365.494,
+     "15": 359.264,
+     "25": 343.735
+    },
+    "y_option": "y0"
+   },
+   "reference_D": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 1.167,
+      "recurring_peak": 0.692,
+      "tail": 0.778,
+      "thermal": 0.568,
+      "worst_row": "envelope",
+      "worst_u": 1.167
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 20.064,
+      "1.6": 21.667
+     },
+     "envelope": 1.074,
+     "eta_0.85_worst_u": 1.133,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.098,
+      "1.6": 0.094
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.295,
+      "1.6": 2.378
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2852.462,
+      "max_compression_n": 8943.201,
+      "max_tension_n": 7989.047,
+      "peak_force_max_n": 8943.201,
+      "peak_force_p95_n": 6801.514,
+      "required_Ca_n": 19826.111,
+      "required_revs": 335778458.964,
+      "revs_per_stride": 6.716,
+      "u_life": 2.228
+     },
+     "nut_side": {
+      "rod_force_max_n": 9125.2,
+      "rod_force_p95_n": 7141.179,
+      "side_force_at_max_rod_force_n": 1813.399,
+      "side_force_max_n": 1813.399,
+      "side_force_p95_n": 1464.459
+     },
+     "omega_max_over_noload": 0.667,
+     "omega_max_over_noload_at_sag": 0.742,
+     "pooled_rms_nm": {
+      "1.4": 1.575,
+      "1.6": 1.637
+     },
+     "recurring_peak": 0.692,
+     "tail": 0.716,
+     "thermal": 0.568,
+     "worst_row": "envelope",
+     "worst_u": 1.074
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 1.024,
+      "recurring_peak": 0.646,
+      "tail": 0.683,
+      "thermal": 0.533,
+      "worst_row": "envelope",
+      "worst_u": 1.024
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 18.181,
+      "1.6": 19.075
+     },
+     "envelope": 0.919,
+     "eta_0.85_worst_u": 0.969,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.105,
+      "1.6": 0.101
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.261,
+      "1.6": 2.18
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2666.021,
+      "max_compression_n": 1117.006,
+      "max_tension_n": 7689.45,
+      "peak_force_max_n": 7689.45,
+      "peak_force_p95_n": 6364.223,
+      "required_Ca_n": 18530.246,
+      "required_revs": 335778458.964,
+      "revs_per_stride": 6.716,
+      "u_life": 2.082
+     },
+     "nut_side": {
+      "rod_force_max_n": 7871.21,
+      "rod_force_p95_n": 6695.225,
+      "side_force_at_max_rod_force_n": 1681.757,
+      "side_force_max_n": 1686.731,
+      "side_force_p95_n": 1386.074
+     },
+     "omega_max_over_noload": 0.667,
+     "omega_max_over_noload_at_sag": 0.742,
+     "pooled_rms_nm": {
+      "1.4": 1.499,
+      "1.6": 1.536
+     },
+     "recurring_peak": 0.646,
+     "tail": 0.613,
+     "thermal": 0.533,
+     "worst_row": "envelope",
+     "worst_u": 0.919
+    },
+    "N": {
+     "-20": 28.98,
+     "-37": 23.472,
+     "-62.1": 10.937,
+     "0": 31.92,
+     "15": 31.673,
+     "25": 30.442
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.109,
+     -0.011,
+     -0.994
+    ],
+    "body_centre_mm": [
+     -23.0,
+     -10.5,
+     -127.0
+    ],
+    "body_tilt_deg": [
+     -0.625,
+     6.25
+    ],
+    "gi": 6429,
+    "housed_mm": [
+     76.0,
+     134.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.341,
+     "lever_pf_mm": 20.318,
+     "rod_angle_full_deg": 13.399,
+     "rod_angle_walk_deg": 12.537,
+     "s_max": 127.015,
+     "s_min": 97.0,
+     "stroke_mm": 30.015,
+     "stroke_model_mm": 25.49,
+     "stroke_walk_mm": 21.293,
+     "tube_end_s": 167.015
+    },
+    "kit": "ri75-ph-kv70-welded",
+    "lead_mm": 4.0,
+    "margins": {
+     "guide_mm": 10.157,
+     "motor": {
+      "binding_station_mm": 194.838,
+      "knee_clearance_mm": 19.351,
+      "motor_margin_mm": 7.377,
+      "raw_margin_mm": 7.377,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 7.122,
+     "rod_axis": {
+      "10": {
+       "full": 8.873,
+       "ie0": 8.873,
+       "reduced": 8.873,
+       "worst_pose": [
+        10.0,
+        0.0
+       ]
+      },
+      "12": {
+       "full": 7.873,
+       "ie0": 7.873,
+       "reduced": 7.873,
+       "worst_pose": [
+        10.0,
+        0.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 8.958,
+       "ie0": 8.958,
+       "reduced": 8.958
+      },
+      "12": {
+       "full": 7.972,
+       "ie0": 7.972,
+       "reduced": 7.972
+      }
+     },
+     "rod_tube_interference_mm": 11.529,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 8.737
+    },
+    "mass": {
+     "I_hip_kgm2": 0.858,
+     "I_knee_kgm2": 0.073,
+     "com_station_mm": 165.282,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 3 x ri75-ph-kv70-welded",
+       "kg": 1.044,
+       "station_mm": 127.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 124 mm",
+       "kg": 0.196,
+       "station_mm": 255.233
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 240.055
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (134 mm)",
+       "kg": 0.845,
+       "station_mm": 127.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 243.305
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 170 mm",
+       "kg": 0.105,
+       "station_mm": 324.58
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 240.055
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.524,
+      "I_knee_kgm2": 0.03,
+      "kg": 1.889,
+      "station_mm": 127.0
+     },
+     "total_kg": 2.689
+    },
+    "n": 3,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 113.738,
+    "passes": false,
+    "pin_foot_mm": [
+     -20.0,
+     -13.596,
+     0.0
+    ],
+    "rank_on": "D nominal (nothing passes at the sag)",
+    "rank_value": 0.919,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14608.003,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 13653.202,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 19826.111,
+       "u_life": 2.228
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 18530.246,
+       "u_life": 2.082
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 18404.931,
+       "u_life": 1.822
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 17201.957,
+       "u_life": 1.703
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 15735.995,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14707.466,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 169.758,
+    "station_mm": 127.0,
+    "torque_at_T_cont_nm": {
+     "-20": 93.896,
+     "-37": 76.05,
+     "-62.1": 35.436,
+     "0": 103.42,
+     "15": 102.619,
+     "25": 98.632
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 297.336,
+     "-37": 240.825,
+     "-62.1": 112.213,
+     "0": 327.498,
+     "15": 324.961,
+     "25": 312.336
+    },
+    "y_option": "axis"
+   },
+   "threshold_sensitivity": {
+    "base": {
+     "admissible_geometries": 34,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.558,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "dc_ratio_0.30": {
+     "admissible_geometries": 33,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.558,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "knee_keepout_47": {
+     "admissible_geometries": 33,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.558,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "motor_skin_6": {
+     "admissible_geometries": 34,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.558,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_10": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_12": {
+     "admissible_geometries": 5,
+     "best_A_sag": null,
+     "best_D_sag": 1.014,
+     "best_motor_margin_mm": 7.377,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "tilt": {
+     "admissible_at_bound": 0,
+     "bound_deg": 10.0,
+     "refs": {
+      "reference_A": {
+       "at_bound": false,
+       "tilt_deg": [
+        -0.625,
+        6.25
+       ]
+      },
+      "reference_D": {
+       "at_bound": false,
+       "tilt_deg": [
+        -0.625,
+        6.25
+       ]
+      }
+     }
+    }
+   }
+  },
+  "ri75-ph-kv70-welded|4": {
+   "best_compromise": {
+    "binding": "motor",
+    "gi": 7554,
+    "least_slack_mm": -0.421,
+    "slacks": {
+     "guide": 2.008,
+     "knee": 0.647,
+     "motor": -0.421,
+     "rod10_full": 12.535,
+     "travel": 0.0,
+     "tube": 1.143
+    }
+   },
+   "best_compromise_detail": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 0.89,
+      "recurring_peak": 0.524,
+      "tail": 0.593,
+      "thermal": 0.431,
+      "worst_row": "envelope",
+      "worst_u": 0.89
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 15.335,
+      "1.6": 16.583
+     },
+     "envelope": 0.82,
+     "eta_0.85_worst_u": 0.864,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.128,
+      "1.6": 0.122
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.3,
+      "1.6": 2.387
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2839.973,
+      "max_compression_n": 8915.494,
+      "max_tension_n": 7936.341,
+      "peak_force_max_n": 8915.494,
+      "peak_force_p95_n": 6770.096,
+      "required_Ca_n": 19760.886,
+      "required_revs": 336880919.107,
+      "revs_per_stride": 6.738,
+      "u_life": 2.22
+     },
+     "nut_side": {
+      "rod_force_max_n": 9161.054,
+      "rod_force_p95_n": 7155.367,
+      "side_force_at_max_rod_force_n": 2106.862,
+      "side_force_max_n": 2106.862,
+      "side_force_p95_n": 1694.56
+     },
+     "omega_max_over_noload": 0.669,
+     "omega_max_over_noload_at_sag": 0.743,
+     "pooled_rms_nm": {
+      "1.4": 1.59,
+      "1.6": 1.653
+     },
+     "recurring_peak": 0.524,
+     "tail": 0.547,
+     "thermal": 0.431,
+     "worst_row": "envelope",
+     "worst_u": 0.82
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 0.785,
+      "recurring_peak": 0.489,
+      "tail": 0.523,
+      "thermal": 0.404,
+      "worst_row": "envelope",
+      "worst_u": 0.785
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 13.906,
+      "1.6": 14.619
+     },
+     "envelope": 0.704,
+     "eta_0.85_worst_u": 0.742,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.136,
+      "1.6": 0.131
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 2.266,
+      "1.6": 2.186
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 2654.166,
+      "max_compression_n": 1114.212,
+      "max_tension_n": 7633.695,
+      "peak_force_max_n": 7633.695,
+      "peak_force_p95_n": 6326.681,
+      "required_Ca_n": 18468.015,
+      "required_revs": 336880919.107,
+      "revs_per_stride": 6.738,
+      "u_life": 2.075
+     },
+     "nut_side": {
+      "rod_force_max_n": 7874.891,
+      "rod_force_p95_n": 6705.798,
+      "side_force_at_max_rod_force_n": 1934.065,
+      "side_force_max_n": 1938.952,
+      "side_force_p95_n": 1600.349
+     },
+     "omega_max_over_noload": 0.669,
+     "omega_max_over_noload_at_sag": 0.743,
+     "pooled_rms_nm": {
+      "1.4": 1.514,
+      "1.6": 1.552
+     },
+     "recurring_peak": 0.489,
+     "tail": 0.469,
+     "thermal": 0.404,
+     "worst_row": "envelope",
+     "worst_u": 0.704
+    },
+    "D_sag_by_lead": {
+     "10": 1.351,
+     "4": 0.785,
+     "5": 0.804,
+     "8": 1.124
+    },
+    "N": {
+     "-20": 28.982,
+     "-37": 23.361,
+     "-62.1": 10.56,
+     "0": 32.015,
+     "15": 31.841,
+     "25": 30.674
+    },
+    "admissible": false,
+    "admissible_full": false,
+    "admissible_ie0": false,
+    "axis_down": [
+     -0.109,
+     -0.022,
+     -0.994
+    ],
+    "body_centre_mm": [
+     -20.25,
+     -9.5,
+     -128.0
+    ],
+    "body_tilt_deg": [
+     -1.25,
+     6.25
+    ],
+    "gi": 7554,
+    "housed_mm": [
+     76.0,
+     172.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.328,
+     "lever_pf_mm": 20.378,
+     "rod_angle_full_deg": 14.427,
+     "rod_angle_walk_deg": 14.427,
+     "s_max": 142.182,
+     "s_min": 116.0,
+     "stroke_mm": 26.182,
+     "stroke_model_mm": 25.47,
+     "stroke_walk_mm": 21.343,
+     "tube_end_s": 182.182
+    },
+    "kit": "ri75-ph-kv70-welded",
+    "lead_mm": 4.0,
+    "lead_rule": "lowest D at the bus sag over the leads",
+    "margins": {
+     "guide_mm": 7.008,
+     "motor": {
+      "binding_station_mm": 215.01,
+      "knee_clearance_mm": 0.647,
+      "motor_margin_mm": 4.579,
+      "raw_margin_mm": 4.579,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 14.691,
+     "rod_axis": {
+      "10": {
+       "full": 17.535,
+       "ie0": 17.572,
+       "reduced": 17.578,
+       "worst_pose": [
+        10.0,
+        17.0
+       ]
+      },
+      "12": {
+       "full": 16.535,
+       "ie0": 16.572,
+       "reduced": 16.578,
+       "worst_pose": [
+        10.0,
+        17.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 17.517,
+       "ie0": 17.718,
+       "reduced": 17.718
+      },
+      "12": {
+       "full": 16.54,
+       "ie0": 16.696,
+       "reduced": 16.717
+      }
+     },
+     "rod_tube_interference_mm": 10.506,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 6.143
+    },
+    "mass": {
+     "I_hip_kgm2": 1.03,
+     "I_knee_kgm2": 0.086,
+     "com_station_mm": 162.643,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 4 x ri75-ph-kv70-welded",
+       "kg": 1.392,
+       "station_mm": 128.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 120 mm",
+       "kg": 0.19,
+       "station_mm": 273.188
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 259.854
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (172 mm)",
+       "kg": 1.085,
+       "station_mm": 128.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 261.262
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 150 mm",
+       "kg": 0.093,
+       "station_mm": 334.48
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 259.854
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.689,
+      "I_knee_kgm2": 0.041,
+      "kg": 2.477,
+      "station_mm": 128.0
+     },
+     "total_kg": 3.259
+    },
+    "n": 4,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 132.674,
+    "pin_foot_mm": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14559.946,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 13607.35,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 19760.886,
+       "u_life": 2.22
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 18468.015,
+       "u_life": 2.075
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 18344.382,
+       "u_life": 1.816
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 17144.186,
+       "u_life": 1.697
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 15684.226,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 14658.073,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 150.483,
+    "station_mm": 128.0,
+    "torque_at_T_cont_nm": {
+     "-20": 125.2,
+     "-37": 100.921,
+     "-62.1": 45.617,
+     "0": 138.304,
+     "15": 137.554,
+     "25": 132.511
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 396.468,
+     "-37": 319.582,
+     "-62.1": 144.454,
+     "0": 437.962,
+     "15": 435.589,
+     "25": 419.618
+    },
+    "y_option": "y0"
+   },
+   "by_y_option": {
+    "axis": {
+     "admissible": 0,
+     "best_D_sag": null,
+     "evaluated": 291,
+     "pass_D_sag": 0
+    },
+    "y0": {
+     "admissible": 0,
+     "best_D_sag": null,
+     "evaluated": 558,
+     "pass_D_sag": 0
+    }
+   },
+   "compare_a5": {
+    "a5_inline_best_margin_mm": 4.579,
+    "a5_screen_D_sag_fixed_ratio": 0.765,
+    "a5_trunnion": "not searched: no n passes D at the sag with a housed 5 mm inline fit"
+   },
+   "counts": {
+    "admissible_geometries": 0,
+    "admissible_ie0": 0,
+    "admissible_with_lead": 0,
+    "best_A": null,
+    "best_D": null,
+    "geometries_evaluated": 849,
+    "hard_ok": 72,
+    "pass_A": 0,
+    "pass_A_sag": 0,
+    "pass_D": 0,
+    "pass_D_sag": 0,
+    "pass_everything_cited_lead": 0
+   },
+   "failures_by_constraint": {
+    "guide": 64,
+    "hard_dead_centre": 137,
+    "hard_rod_angle": 640,
+    "motor": 72,
+    "rod10_full": 28,
+    "tube": 66
+   },
+   "housed_mm": [
+    76.0,
+    172.0
+   ],
+   "ie_range": {
+    "refs": {
+     "best_compromise_detail": {
+      "gi": 7554,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 14.427,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 150.483,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 7.008,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 6.143,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.427,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 151.459,
+        "rod_capsule_mm": 17.718,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 6.143,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 7.008,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 6.143,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.427,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 148.49,
+        "rod_capsule_mm": 17.517,
+        "rod_pose": [
+         10.0,
+         17.0
+        ],
+        "tube_mm": 6.143,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 7.008,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 6.143,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.427,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 144.504,
+        "rod_capsule_mm": 16.446,
+        "rod_pose": [
+         27.0,
+         36.2
+        ],
+        "tube_mm": 6.143,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 7.008,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 6.143,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.427,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 145.5,
+        "rod_capsule_mm": 16.833,
+        "rod_pose": [
+         27.0,
+         31.8
+        ],
+        "tube_mm": 6.143,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     }
+    },
+    "search": {
+     "admissible_b": 0,
+     "c_model_limits": {
+      "admissible": 0,
+      "best_D_sag": null,
+      "best_rod_axis_mm_over_admissible": null,
+      "pass_D_sag": 0
+     },
+     "d_trial_extremes": {
+      "admissible": 0,
+      "best_D_sag": null,
+      "best_rod_axis_mm_over_admissible": null,
+      "pass_D_sag": 0
+     }
+    }
+   },
+   "motor": {
+    "J_output": 0.0,
+    "T_cont": 4.8,
+    "T_peak": 15.2,
+    "km": 0.406,
+    "mass_kg": 1.392,
+    "w_noload": 351.858,
+    "w_rated": 247.662
+   },
+   "no_admissible": true,
+   "no_knee_keepout": {
+    "best_motor_knee_clearance_mm": -28.447,
+    "best_motor_station_mm": 100.0,
+    "changed": true,
+    "difference": {
+     "admissible_geometries": 27,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 27,
+     "pass_D_sag": 44
+    },
+    "free_3mm_span_start_mm": 90.0,
+    "free_differs_at_existing_stations": 1,
+    "placements_added": 5,
+    "stations_added_mm": [
+     90.0,
+     100.0,
+     110.0,
+     120.0
+    ],
+    "with_keepout": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "without_keepout": {
+     "admissible_geometries": 27,
+     "best_A_sag": 0.89,
+     "best_D_sag": 0.769,
+     "best_motor_margin_mm": 6.258,
+     "pass_A_sag": 27,
+     "pass_D_sag": 44
+    }
+   },
+   "placements": [
+    {
+     "centre_mm": [
+      -24.0,
+      -11.0
+     ],
+     "knee_clearance_mm": 0.013,
+     "motor_margin_mm": 3.218,
+     "station": 126.0,
+     "tilt_deg": [
+      0.0,
+      7.188
+     ]
+    },
+    {
+     "centre_mm": [
+      -20.25,
+      -9.5
+     ],
+     "knee_clearance_mm": 0.647,
+     "motor_margin_mm": 4.579,
+     "station": 128.0,
+     "tilt_deg": [
+      -1.25,
+      6.25
+     ]
+    },
+    {
+     "centre_mm": [
+      -19.0,
+      -11.5
+     ],
+     "knee_clearance_mm": 9.26,
+     "motor_margin_mm": 3.472,
+     "station": 136.0,
+     "tilt_deg": [
+      0.0,
+      6.25
+     ]
+    }
+   ],
+   "threshold_sensitivity": {
+    "base": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "dc_ratio_0.30": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "knee_keepout_47": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "motor_skin_6": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_10": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "rod_angle_12": {
+     "admissible_geometries": 0,
+     "best_A_sag": null,
+     "best_D_sag": null,
+     "best_motor_margin_mm": null,
+     "pass_A_sag": 0,
+     "pass_D_sag": 0
+    },
+    "tilt": {
+     "admissible_at_bound": 0,
+     "best_motor_margin_relaxed": {
+      "at_reference_station": {
+       "best_compromise_detail": {
+        "station_mm": 128.0,
+        "tilt_10_mm": 4.579,
+        "tilt_15_deg": [
+         -1.25,
+         6.25
+        ],
+        "tilt_15_knee_clearance_mm": 0.647,
+        "tilt_15_mm": 4.579
+       }
+      },
+      "control_tilt_10_max_abs_diff_mm": 0.0,
+      "search_placements_tilt_10": 4.579,
+      "stations_improved_by_0.01mm": 0,
+      "tilt_10": {
+       "motor_margin_mm": 4.579,
+       "station_mm": 128.0,
+       "tilt_deg": [
+        -1.25,
+        6.25
+       ]
+      },
+      "tilt_15": {
+       "motor_margin_mm": 4.579,
+       "station_mm": 128.0,
+       "tilt_deg": [
+        -1.25,
+        6.25
+       ]
+      }
+     },
+     "bound_deg": 10.0,
+     "refs": {
+      "best_compromise_detail": {
+       "at_bound": false,
+       "tilt_deg": [
+        -1.25,
+        6.25
+       ]
+      }
+     }
+    }
+   }
+  },
+  "ro60-kv115-lite|3": {
+   "best_compromise": {
+    "binding": "motor",
+    "gi": 1521,
+    "least_slack_mm": 2.572,
+    "slacks": {
+     "guide": 4.671,
+     "knee": 50.305,
+     "motor": 2.572,
+     "rod10_full": 12.572,
+     "travel": 30.282,
+     "tube": 4.339
+    }
+   },
+   "by_y_option": {
+    "axis": {
+     "admissible": 82,
+     "best_D_sag": 0.923,
+     "evaluated": 585,
+     "pass_D_sag": 19
+    },
+    "y0": {
+     "admissible": 257,
+     "best_D_sag": 0.904,
+     "evaluated": 2046,
+     "pass_D_sag": 104
+    }
+   },
+   "compare_a5": {
+    "a5_inline_best_margin_mm": 7.764,
+    "a5_screen_D_sag_fixed_ratio": 0.898,
+    "a5_trunnion": {
+     "D_sag": 0.955,
+     "admissible": false,
+     "motor_margin_mm": 4.493,
+     "note": "best compromise, centre trunnion (NOT admissible)"
+    }
+   },
+   "counts": {
+    "admissible_geometries": 339,
+    "admissible_ie0": 466,
+    "admissible_with_lead": 1356,
+    "best_A": 0.977,
+    "best_D": 0.848,
+    "geometries_evaluated": 2631,
+    "hard_ok": 1296,
+    "pass_A": 13,
+    "pass_A_sag": 0,
+    "pass_D": 178,
+    "pass_D_sag": 123,
+    "pass_everything_cited_lead": 0
+   },
+   "failures_by_constraint": {
+    "guide": 374,
+    "hard_dead_centre": 377,
+    "hard_rod_angle": 958,
+    "motor": 441,
+    "rod10_full": 645,
+    "tube": 203
+   },
+   "housed_mm": [
+    80.5,
+    77.0
+   ],
+   "ie_range": {
+    "refs": {
+     "reference_A": {
+      "gi": 149,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 14.537,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 202.621,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 13.951,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 11.3,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.341,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 202.621,
+        "rod_capsule_mm": 11.727,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 11.3,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 13.951,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 9.888,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.498,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 202.621,
+        "rod_capsule_mm": 9.888,
+        "rod_pose": [
+         10.0,
+         -25.0
+        ],
+        "tube_mm": 11.3,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 13.951,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 10.309,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.167,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.472,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 202.621,
+        "rod_capsule_mm": 10.309,
+        "rod_pose": [
+         10.0,
+         -19.2
+        ],
+        "tube_mm": 11.3,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 13.951,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 8.871,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.836,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.537,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 202.621,
+        "rod_capsule_mm": 8.871,
+        "rod_pose": [
+         10.0,
+         -41.6
+        ],
+        "tube_mm": 11.3,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     },
+     "reference_D": {
+      "gi": 193,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 13.868,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 198.878,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "tube",
+        "guide_mm": 11.999,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 8.749,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.616,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 198.878,
+        "rod_capsule_mm": 9.707,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 8.749,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 11.999,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 7.889,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.791,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 198.878,
+        "rod_capsule_mm": 7.889,
+        "rod_pose": [
+         10.0,
+         -25.0
+        ],
+        "tube_mm": 8.749,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 11.999,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 8.241,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.154,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.761,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 177.891,
+        "rod_capsule_mm": 8.241,
+        "rod_pose": [
+         10.0,
+         36.2
+        ],
+        "tube_mm": 8.749,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 11.999,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 6.921,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.832,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.84,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 198.878,
+        "rod_capsule_mm": 6.921,
+        "rod_pose": [
+         10.0,
+         -41.6
+        ],
+        "tube_mm": 8.749,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     }
+    },
+    "search": {
+     "admissible_b": 339,
+     "c_model_limits": {
+      "admissible": 291,
+      "best_D_sag": 0.904,
+      "best_rod_axis_mm_over_admissible": 17.56,
+      "pass_D_sag": 120
+     },
+     "d_trial_extremes": {
+      "admissible": 290,
+      "best_D_sag": 0.904,
+      "best_rod_axis_mm_over_admissible": 17.586,
+      "pass_D_sag": 120
+     }
+    }
+   },
+   "motor": {
+    "J_output": 0.0,
+    "T_cont": 2.4,
+    "T_peak": 7.2,
+    "km": 0.294,
+    "mass_kg": 0.585,
+    "w_noload": 578.053,
+    "w_rated": 439.823
+   },
+   "no_knee_keepout": {
+    "best_motor_knee_clearance_mm": 47.775,
+    "best_motor_station_mm": 127.0,
+    "changed": true,
+    "difference": {
+     "admissible_geometries": 10,
+     "best_A_sag": 0.0,
+     "best_D_sag": 0.0,
+     "best_motor_margin_mm": 0.0,
+     "pass_A_sag": 0,
+     "pass_D_sag": 13
+    },
+    "free_3mm_span_start_mm": 50.0,
+    "free_differs_at_existing_stations": 1,
+    "placements_added": 4,
+    "stations_added_mm": [
+     50.0,
+     60.0,
+     70.0
+    ],
+    "with_keepout": {
+     "admissible_geometries": 339,
+     "best_A_sag": 1.051,
+     "best_D_sag": 0.904,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 123
+    },
+    "without_keepout": {
+     "admissible_geometries": 349,
+     "best_A_sag": 1.051,
+     "best_D_sag": 0.904,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 136
+    }
+   },
+   "placements": [
+    {
+     "centre_mm": [
+      -16.75,
+      -8.25
+     ],
+     "knee_clearance_mm": 0.113,
+     "motor_margin_mm": 5.229,
+     "station": 80.0,
+     "tilt_deg": [
+      -1.562,
+      10.0
+     ]
+    },
+    {
+     "centre_mm": [
+      -18.25,
+      -10.5
+     ],
+     "knee_clearance_mm": 7.746,
+     "motor_margin_mm": 6.299,
+     "station": 90.0,
+     "tilt_deg": [
+      -5.312,
+      10.0
+     ]
+    },
+    {
+     "centre_mm": [
+      -21.0,
+      -11.0
+     ],
+     "knee_clearance_mm": 18.478,
+     "motor_margin_mm": 6.621,
+     "station": 100.0,
+     "tilt_deg": [
+      -4.688,
+      10.0
+     ]
+    },
+    {
+     "centre_mm": [
+      -23.0,
+      -11.0
+     ],
+     "knee_clearance_mm": 29.543,
+     "motor_margin_mm": 7.088,
+     "station": 110.0,
+     "tilt_deg": [
+      -3.125,
+      8.125
+     ]
+    },
+    {
+     "centre_mm": [
+      -24.25,
+      -11.25
+     ],
+     "knee_clearance_mm": 39.798,
+     "motor_margin_mm": 7.504,
+     "station": 120.0,
+     "tilt_deg": [
+      -2.188,
+      5.312
+     ]
+    },
+    {
+     "centre_mm": [
+      -26.25,
+      -11.25
+     ],
+     "knee_clearance_mm": 47.775,
+     "motor_margin_mm": 7.764,
+     "station": 127.0,
+     "tilt_deg": [
+      -1.25,
+      6.25
+     ]
+    },
+    {
+     "centre_mm": [
+      -26.0,
+      -11.5
+     ],
+     "knee_clearance_mm": 50.305,
+     "motor_margin_mm": 7.572,
+     "station": 130.0,
+     "tilt_deg": [
+      -1.25,
+      4.375
+     ]
+    },
+    {
+     "centre_mm": [
+      -24.5,
+      -12.5
+     ],
+     "knee_clearance_mm": 60.803,
+     "motor_margin_mm": 6.157,
+     "station": 140.0,
+     "tilt_deg": [
+      0.0,
+      3.75
+     ]
+    },
+    {
+     "centre_mm": [
+      -29.5,
+      -12.5
+     ],
+     "knee_clearance_mm": 68.75,
+     "motor_margin_mm": 5.588,
+     "station": 150.0,
+     "tilt_deg": [
+      2.5,
+      1.25
+     ]
+    },
+    {
+     "centre_mm": [
+      -30.0,
+      -11.5
+     ],
+     "knee_clearance_mm": 77.627,
+     "motor_margin_mm": 4.405,
+     "station": 160.0,
+     "tilt_deg": [
+      0.0,
+      -3.125
+     ]
+    },
+    {
+     "centre_mm": [
+      -29.75,
+      -11.5
+     ],
+     "knee_clearance_mm": 87.835,
+     "motor_margin_mm": 3.101,
+     "station": 170.0,
+     "tilt_deg": [
+      0.0,
+      -2.812
+     ]
+    }
+   ],
+   "reference_A": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 1.054,
+      "recurring_peak": 0.803,
+      "tail": 0.703,
+      "thermal": 0.635,
+      "worst_row": "envelope",
+      "worst_u": 1.054
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 15.668,
+      "1.6": 17.171
+     },
+     "envelope": 0.977,
+     "eta_0.85_worst_u": 1.023,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.393,
+      "1.6": 0.37
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.547,
+      "1.6": 1.677
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1754.046,
+      "max_compression_n": 5569.101,
+      "max_tension_n": 4850.528,
+      "peak_force_max_n": 5569.101,
+      "peak_force_p95_n": 4140.724,
+      "required_Ca_n": 14280.132,
+      "required_revs": 539602377.835,
+      "revs_per_stride": 10.792,
+      "u_life": 1.605
+     },
+     "nut_side": {
+      "rod_force_max_n": 5709.489,
+      "rod_force_p95_n": 4383.597,
+      "side_force_at_max_rod_force_n": 1258.322,
+      "side_force_max_n": 1258.322,
+      "side_force_p95_n": 989.97
+     },
+     "omega_max_over_noload": 0.643,
+     "omega_max_over_noload_at_sag": 0.714,
+     "pooled_rms_nm": {
+      "1.4": 1.166,
+      "1.6": 1.22
+     },
+     "recurring_peak": 0.803,
+     "tail": 0.651,
+     "thermal": 0.635,
+     "worst_row": "envelope",
+     "worst_u": 0.977
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 0.943,
+      "recurring_peak": 0.746,
+      "tail": 0.628,
+      "thermal": 0.603,
+      "worst_row": "envelope",
+      "worst_u": 0.943
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 14.404,
+      "1.6": 15.456
+     },
+     "envelope": 0.849,
+     "eta_0.85_worst_u": 0.886,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.421,
+      "1.6": 0.398
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.522,
+      "1.6": 1.496
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1638.357,
+      "max_compression_n": 700.899,
+      "max_tension_n": 4613.515,
+      "peak_force_max_n": 4613.515,
+      "peak_force_p95_n": 3873.403,
+      "required_Ca_n": 13338.277,
+      "required_revs": 539602377.835,
+      "revs_per_stride": 10.792,
+      "u_life": 1.499
+     },
+     "nut_side": {
+      "rod_force_max_n": 4746.161,
+      "rod_force_p95_n": 4095.184,
+      "side_force_at_max_rod_force_n": 1114.235,
+      "side_force_max_n": 1116.303,
+      "side_force_p95_n": 931.451
+     },
+     "omega_max_over_noload": 0.643,
+     "omega_max_over_noload_at_sag": 0.714,
+     "pooled_rms_nm": {
+      "1.4": 1.118,
+      "1.6": 1.158
+     },
+     "recurring_peak": 0.746,
+     "tail": 0.566,
+     "thermal": 0.603,
+     "worst_row": "envelope",
+     "worst_u": 0.849
+    },
+    "N": {
+     "-20": 44.643,
+     "-37": 34.1,
+     "-62.1": 11.407,
+     "0": 51.174,
+     "15": 52.017,
+     "25": 50.842
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.174,
+     -0.027,
+     -0.984
+    ],
+    "body_centre_mm": [
+     -16.75,
+     -8.25,
+     -80.0
+    ],
+    "body_tilt_deg": [
+     -1.562,
+     10.0
+    ],
+    "gi": 149,
+    "housed_mm": [
+     80.5,
+     77.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.219,
+     "lever_pf_mm": 32.567,
+     "rod_angle_full_deg": 14.498,
+     "rod_angle_walk_deg": 14.341,
+     "s_max": 139.919,
+     "s_min": 99.058,
+     "stroke_mm": 40.861,
+     "stroke_model_mm": 39.098,
+     "stroke_walk_mm": 33.769,
+     "tube_end_s": 179.919
+    },
+    "kit": "ro60-kv115-lite",
+    "lead_mm": 4.0,
+    "margins": {
+     "guide_mm": 13.951,
+     "motor": {
+      "binding_station_mm": 35.124,
+      "knee_clearance_mm": 0.113,
+      "motor_margin_mm": 5.229,
+      "raw_margin_mm": 5.229,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 9.061,
+     "rod_axis": {
+      "10": {
+       "full": 9.888,
+       "ie0": 11.708,
+       "reduced": 11.708,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      },
+      "12": {
+       "full": 8.888,
+       "ie0": 10.708,
+       "reduced": 10.708,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 9.888,
+       "ie0": 11.727,
+       "reduced": 11.727
+      },
+      "12": {
+       "full": 8.866,
+       "ie0": 10.733,
+       "reduced": 10.733
+      }
+     },
+     "rod_tube_interference_mm": 14.097,
+     "travel_slack_mm": 30.558,
+     "tube_mm": 11.3
+    },
+    "mass": {
+     "I_hip_kgm2": 0.549,
+     "I_knee_kgm2": 0.036,
+     "com_station_mm": 136.662,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 3 x ro60-kv115-lite",
+       "kg": 0.585,
+       "station_mm": 80.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 135 mm",
+       "kg": 0.213,
+       "station_mm": 184.282
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 201.914
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (77 mm)",
+       "kg": 0.486,
+       "station_mm": 80.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 187.51
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 203 mm",
+       "kg": 0.125,
+       "station_mm": 303.01
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 201.914
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.246,
+      "I_knee_kgm2": 0.007,
+      "kg": 1.071,
+      "station_mm": 80.0
+     },
+     "total_kg": 1.908
+    },
+    "n": 3,
+    "neutral_offset_mm": 30.0,
+    "nut_neutral_s_mm": 123.841,
+    "passes": false,
+    "pin_foot_mm": [
+     -32.0,
+     0.0,
+     5.0
+    ],
+    "rank_on": "A nominal (nothing passes at the sag)",
+    "rank_value": 0.977,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10521.691,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9827.726,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 14280.132,
+       "u_life": 1.605
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13338.277,
+       "u_life": 1.499
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13256.5,
+       "u_life": 1.313
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 12382.159,
+       "u_life": 1.226
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 11334.148,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10586.597,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 202.621,
+    "station_mm": 80.0,
+    "torque_at_T_cont_nm": {
+     "-20": 96.43,
+     "-37": 73.657,
+     "-62.1": 24.638,
+     "0": 110.535,
+     "15": 112.358,
+     "25": 109.819
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 289.289,
+     "-37": 220.97,
+     "-62.1": 73.915,
+     "0": 331.606,
+     "15": 337.073,
+     "25": 329.458
+    },
+    "y_option": "y0"
+   },
+   "reference_D": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 1.049,
+      "recurring_peak": 0.861,
+      "tail": 0.699,
+      "thermal": 0.676,
+      "worst_row": "envelope",
+      "worst_u": 1.049
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 17.782,
+      "1.6": 19.418
+     },
+     "envelope": 1.049,
+     "eta_0.85_worst_u": 1.1,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.333,
+      "1.6": 0.314
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.683,
+      "1.6": 1.804
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1566.702,
+      "max_compression_n": 4953.421,
+      "max_tension_n": 4336.337,
+      "peak_force_max_n": 4953.421,
+      "peak_force_p95_n": 3714.51,
+      "required_Ca_n": 12311.277,
+      "required_revs": 485232990.431,
+      "revs_per_stride": 9.705,
+      "u_life": 1.219
+     },
+     "nut_side": {
+      "rod_force_max_n": 5062.503,
+      "rod_force_p95_n": 3910.6,
+      "side_force_at_max_rod_force_n": 1045.255,
+      "side_force_max_n": 1045.255,
+      "side_force_p95_n": 834.499
+     },
+     "omega_max_over_noload": 0.581,
+     "omega_max_over_noload_at_sag": 0.646,
+     "pooled_rms_nm": {
+      "1.4": 1.242,
+      "1.6": 1.298
+     },
+     "recurring_peak": 0.861,
+     "tail": 0.699,
+     "thermal": 0.676,
+     "worst_row": "envelope",
+     "worst_u": 1.049
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 0.904,
+      "recurring_peak": 0.798,
+      "tail": 0.603,
+      "thermal": 0.639,
+      "worst_row": "envelope",
+      "worst_u": 0.904
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 16.281,
+      "1.6": 17.377
+     },
+     "envelope": 0.904,
+     "eta_0.85_worst_u": 0.949,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.356,
+      "1.6": 0.338
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.659,
+      "1.6": 1.615
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1463.666,
+      "max_compression_n": 621.726,
+      "max_tension_n": 4151.472,
+      "peak_force_max_n": 4151.472,
+      "peak_force_p95_n": 3462.595,
+      "required_Ca_n": 11501.615,
+      "required_revs": 485232990.431,
+      "revs_per_stride": 9.705,
+      "u_life": 1.139
+     },
+     "nut_side": {
+      "rod_force_max_n": 4259.549,
+      "rod_force_p95_n": 3657.289,
+      "side_force_at_max_rod_force_n": 953.438,
+      "side_force_max_n": 956.145,
+      "side_force_p95_n": 787.715
+     },
+     "omega_max_over_noload": 0.581,
+     "omega_max_over_noload_at_sag": 0.646,
+     "pooled_rms_nm": {
+      "1.4": 1.188,
+      "1.6": 1.227
+     },
+     "recurring_peak": 0.798,
+     "tail": 0.603,
+     "thermal": 0.639,
+     "worst_row": "envelope",
+     "worst_u": 0.904
+    },
+    "N": {
+     "-20": 40.723,
+     "-37": 31.601,
+     "-62.1": 11.345,
+     "0": 46.055,
+     "15": 46.434,
+     "25": 45.179
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.174,
+     -0.027,
+     -0.984
+    ],
+    "body_centre_mm": [
+     -16.75,
+     -8.25,
+     -80.0
+    ],
+    "body_tilt_deg": [
+     -1.562,
+     10.0
+    ],
+    "gi": 193,
+    "housed_mm": [
+     80.5,
+     77.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.243,
+     "lever_pf_mm": 36.639,
+     "rod_angle_full_deg": 13.791,
+     "rod_angle_walk_deg": 13.616,
+     "s_max": 145.469,
+     "s_min": 99.085,
+     "stroke_mm": 46.384,
+     "stroke_model_mm": 44.491,
+     "stroke_walk_mm": 38.116,
+     "tube_end_s": 185.469
+    },
+    "kit": "ro60-kv115-lite",
+    "lead_mm": 5.0,
+    "margins": {
+     "guide_mm": 11.999,
+     "motor": {
+      "binding_station_mm": 35.124,
+      "knee_clearance_mm": 0.113,
+      "motor_margin_mm": 5.229,
+      "raw_margin_mm": 5.229,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 6.932,
+     "rod_axis": {
+      "10": {
+       "full": 7.889,
+       "ie0": 9.69,
+       "reduced": 9.69,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      },
+      "12": {
+       "full": 6.889,
+       "ie0": 8.69,
+       "reduced": 8.69,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 7.889,
+       "ie0": 9.707,
+       "reduced": 9.707
+      },
+      "12": {
+       "full": 6.876,
+       "ie0": 8.679,
+       "reduced": 8.679
+      }
+     },
+     "rod_tube_interference_mm": 14.193,
+     "travel_slack_mm": 30.585,
+     "tube_mm": 8.749
+    },
+    "mass": {
+     "I_hip_kgm2": 0.553,
+     "I_knee_kgm2": 0.036,
+     "com_station_mm": 137.973,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 3 x ro60-kv115-lite",
+       "kg": 0.585,
+       "station_mm": 80.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 140 mm",
+       "kg": 0.222,
+       "station_mm": 187.001
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 205.594
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (77 mm)",
+       "kg": 0.486,
+       "station_mm": 80.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 190.242
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 199 mm",
+       "kg": 0.123,
+       "station_mm": 304.85
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 205.594
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.246,
+      "I_knee_kgm2": 0.007,
+      "kg": 1.071,
+      "station_mm": 80.0
+     },
+     "total_kg": 1.915
+    },
+    "n": 3,
+    "neutral_offset_mm": 30.0,
+    "nut_neutral_s_mm": 127.579,
+    "passes": true,
+    "pin_foot_mm": [
+     -36.0,
+     0.0,
+     5.0
+    ],
+    "rank_on": "D at bus sag",
+    "rank_value": 0.904,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9771.467,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9128.838,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13261.921,
+       "u_life": 1.49
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 12389.739,
+       "u_life": 1.392
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 12311.277,
+       "u_life": 1.219
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 11501.615,
+       "u_life": 1.139
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10525.994,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9833.743,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 198.878,
+    "station_mm": 80.0,
+    "torque_at_T_cont_nm": {
+     "-20": 87.962,
+     "-37": 68.258,
+     "-62.1": 24.504,
+     "0": 99.478,
+     "15": 100.297,
+     "25": 97.586
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 263.885,
+     "-37": 204.774,
+     "-62.1": 73.513,
+     "0": 298.434,
+     "15": 300.892,
+     "25": 292.757
+    },
+    "y_option": "y0"
+   },
+   "threshold_sensitivity": {
+    "base": {
+     "admissible_geometries": 339,
+     "best_A_sag": 1.051,
+     "best_D_sag": 0.904,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 123
+    },
+    "dc_ratio_0.30": {
+     "admissible_geometries": 315,
+     "best_A_sag": 1.062,
+     "best_D_sag": 0.925,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 94
+    },
+    "knee_keepout_47": {
+     "admissible_geometries": 314,
+     "best_A_sag": 1.051,
+     "best_D_sag": 0.908,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 105
+    },
+    "motor_skin_6": {
+     "admissible_geometries": 175,
+     "best_A_sag": 1.052,
+     "best_D_sag": 0.908,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 65
+    },
+    "rod_angle_10": {
+     "admissible_geometries": 181,
+     "best_A_sag": 1.051,
+     "best_D_sag": 0.916,
+     "best_motor_margin_mm": 7.572,
+     "pass_A_sag": 0,
+     "pass_D_sag": 73
+    },
+    "rod_angle_12": {
+     "admissible_geometries": 245,
+     "best_A_sag": 1.051,
+     "best_D_sag": 0.91,
+     "best_motor_margin_mm": 7.764,
+     "pass_A_sag": 0,
+     "pass_D_sag": 92
+    },
+    "tilt": {
+     "admissible_at_bound": 25,
+     "bound_deg": 10.0,
+     "refs": {
+      "reference_A": {
+       "at_bound": true,
+       "tilt_deg": [
+        -1.562,
+        10.0
+       ]
+      },
+      "reference_D": {
+       "at_bound": true,
+       "tilt_deg": [
+        -1.562,
+        10.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "ro60-kv115-lite|4": {
+   "best_compromise": {
+    "binding": "tube",
+    "gi": 4411,
+    "least_slack_mm": 0.089,
+    "slacks": {
+     "guide": 0.777,
+     "knee": 41.034,
+     "motor": 1.772,
+     "rod10_full": 12.276,
+     "travel": 30.351,
+     "tube": 0.089
+    }
+   },
+   "by_y_option": {
+    "axis": {
+     "admissible": 2,
+     "best_D_sag": 0.937,
+     "evaluated": 321,
+     "pass_D_sag": 2
+    },
+    "y0": {
+     "admissible": 79,
+     "best_D_sag": 0.718,
+     "evaluated": 1674,
+     "pass_D_sag": 112
+    }
+   },
+   "compare_a5": {
+    "a5_inline_best_margin_mm": 7.081,
+    "a5_screen_D_sag_fixed_ratio": 0.716,
+    "a5_trunnion": {
+     "D_sag": 0.794,
+     "admissible": false,
+     "motor_margin_mm": 3.331,
+     "note": "best compromise, centre trunnion (NOT admissible)"
+    }
+   },
+   "counts": {
+    "admissible_geometries": 81,
+    "admissible_ie0": 94,
+    "admissible_with_lead": 324,
+    "best_A": 0.785,
+    "best_D": 0.685,
+    "geometries_evaluated": 1995,
+    "hard_ok": 577,
+    "pass_A": 96,
+    "pass_A_sag": 82,
+    "pass_D": 120,
+    "pass_D_sag": 114,
+    "pass_everything_cited_lead": 0
+   },
+   "failures_by_constraint": {
+    "guide": 269,
+    "hard_dead_centre": 277,
+    "hard_rod_angle": 1141,
+    "motor": 347,
+    "rod10_full": 289,
+    "tube": 234
+   },
+   "housed_mm": [
+    80.5,
+    96.0
+   ],
+   "ie_range": {
+    "refs": {
+     "reference_A": {
+      "gi": 3298,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 13.897,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 209.473,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 14.007,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 9.708,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.433,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 209.473,
+        "rod_capsule_mm": 9.708,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 12.392,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 14.007,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 7.88,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.657,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 209.473,
+        "rod_capsule_mm": 7.88,
+        "rod_pose": [
+         10.0,
+         -25.0
+        ],
+        "tube_mm": 12.392,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 14.007,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 8.261,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.112,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.615,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 188.526,
+        "rod_capsule_mm": 8.261,
+        "rod_pose": [
+         10.0,
+         36.2
+        ],
+        "tube_mm": 12.392,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 14.007,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 6.911,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.836,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 13.834,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 209.473,
+        "rod_capsule_mm": 6.911,
+        "rod_pose": [
+         10.0,
+         -41.6
+        ],
+        "tube_mm": 12.392,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     },
+     "reference_D": {
+      "gi": 3210,
+      "ranges": {
+       "eversion_deg": 45,
+       "eversion_first_fail": null,
+       "grid": "1 deg, 0..45, every pf of PF_SET, rod capsule >= 5 mm with a root",
+       "inversion_deg": 45,
+       "inversion_first_fail": null,
+       "rod_angle_max_in_symmetric_deg": 14.997,
+       "symmetric_deg": 45
+      },
+      "rod_length_mm": 216.869,
+      "sets": {
+       "a_locked": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 17.227,
+        "guide_pose": [
+         -37.0,
+         0.0
+        ],
+        "ie_deg": [
+         0.0
+        ],
+        "least_mm": 13.708,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.746,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 216.869,
+        "rod_capsule_mm": 13.708,
+        "rod_pose": [
+         10.0,
+         0.0
+        ],
+        "tube_mm": 16.486,
+        "tube_pose": [
+         -37.0,
+         0.0
+        ]
+       },
+       "b_search": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 17.227,
+        "guide_pose": [
+         -37.0,
+         -25.0
+        ],
+        "ie_deg": [
+         -25.0,
+         -12.0,
+         0.0,
+         12.0,
+         17.0
+        ],
+        "least_mm": 11.922,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.0,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.932,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 216.869,
+        "rod_capsule_mm": 11.922,
+        "rod_pose": [
+         10.0,
+         -25.0
+        ],
+        "tube_mm": 16.486,
+        "tube_pose": [
+         -37.0,
+         -25.0
+        ]
+       },
+       "c_model_limits": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 17.227,
+        "guide_pose": [
+         -37.0,
+         -19.2
+        ],
+        "ie_deg": [
+         -19.2,
+         0.0,
+         36.2
+        ],
+        "least_mm": 12.291,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.141,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.898,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 216.869,
+        "rod_capsule_mm": 12.291,
+        "rod_pose": [
+         10.0,
+         -19.2
+        ],
+        "tube_mm": 16.486,
+        "tube_pose": [
+         -37.0,
+         -19.2
+        ]
+       },
+       "d_trial_extremes": {
+        "all_roots": true,
+        "binding": "rod",
+        "guide_mm": 17.227,
+        "guide_pose": [
+         -37.0,
+         -41.6
+        ],
+        "ie_deg": [
+         -41.6,
+         -30.6,
+         0.0,
+         31.8
+        ],
+        "least_mm": 10.883,
+        "meets_5mm": true,
+        "nut_above_designed_travel_mm": 0.0,
+        "nut_below_designed_travel_mm": 0.842,
+        "poses_without_root": 0,
+        "rod_angle_max_deg": 14.992,
+        "rod_angle_within_15": true,
+        "rod_at_mm_from_nut": 217.844,
+        "rod_capsule_mm": 10.883,
+        "rod_pose": [
+         20.0,
+         -41.6
+        ],
+        "tube_mm": 16.486,
+        "tube_pose": [
+         -37.0,
+         -41.6
+        ]
+       }
+      }
+     }
+    },
+    "search": {
+     "admissible_b": 81,
+     "c_model_limits": {
+      "admissible": 73,
+      "best_D_sag": 0.718,
+      "best_rod_axis_mm_over_admissible": 16.536,
+      "pass_D_sag": 105
+     },
+     "d_trial_extremes": {
+      "admissible": 73,
+      "best_D_sag": 0.718,
+      "best_rod_axis_mm_over_admissible": 16.793,
+      "pass_D_sag": 105
+     }
+    }
+   },
+   "motor": {
+    "J_output": 0.0,
+    "T_cont": 3.2,
+    "T_peak": 9.6,
+    "km": 0.34,
+    "mass_kg": 0.78,
+    "w_noload": 578.053,
+    "w_rated": 439.823
+   },
+   "no_knee_keepout": {
+    "best_motor_knee_clearance_mm": 38.309,
+    "best_motor_station_mm": 127.0,
+    "changed": true,
+    "difference": {
+     "admissible_geometries": 1,
+     "best_A_sag": 0.0,
+     "best_D_sag": 0.0,
+     "best_motor_margin_mm": 0.0,
+     "pass_A_sag": 1,
+     "pass_D_sag": 3
+    },
+    "free_3mm_span_start_mm": 60.0,
+    "free_differs_at_existing_stations": 1,
+    "placements_added": 4,
+    "stations_added_mm": [
+     60.0,
+     70.0,
+     80.0
+    ],
+    "with_keepout": {
+     "admissible_geometries": 81,
+     "best_A_sag": 0.828,
+     "best_D_sag": 0.718,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 82,
+     "pass_D_sag": 114
+    },
+    "without_keepout": {
+     "admissible_geometries": 82,
+     "best_A_sag": 0.828,
+     "best_D_sag": 0.718,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 83,
+     "pass_D_sag": 117
+    }
+   },
+   "placements": [
+    {
+     "centre_mm": [
+      -18.25,
+      -9.0
+     ],
+     "knee_clearance_mm": 0.095,
+     "motor_margin_mm": 5.484,
+     "station": 90.0,
+     "tilt_deg": [
+      -2.5,
+      10.0
+     ]
+    },
+    {
+     "centre_mm": [
+      -20.25,
+      -11.0
+     ],
+     "knee_clearance_mm": 9.072,
+     "motor_margin_mm": 6.172,
+     "station": 100.0,
+     "tilt_deg": [
+      -4.375,
+      10.0
+     ]
+    },
+    {
+     "centre_mm": [
+      -22.25,
+      -11.0
+     ],
+     "knee_clearance_mm": 19.819,
+     "motor_margin_mm": 6.495,
+     "station": 110.0,
+     "tilt_deg": [
+      -3.438,
+      9.062
+     ]
+    },
+    {
+     "centre_mm": [
+      -25.0,
+      -10.5
+     ],
+     "knee_clearance_mm": 31.34,
+     "motor_margin_mm": 6.936,
+     "station": 120.0,
+     "tilt_deg": [
+      -1.562,
+      8.75
+     ]
+    },
+    {
+     "centre_mm": [
+      -25.25,
+      -11.0
+     ],
+     "knee_clearance_mm": 38.309,
+     "motor_margin_mm": 7.081,
+     "station": 127.0,
+     "tilt_deg": [
+      -0.938,
+      5.938
+     ]
+    },
+    {
+     "centre_mm": [
+      -26.0,
+      -10.5
+     ],
+     "knee_clearance_mm": 41.034,
+     "motor_margin_mm": 6.772,
+     "station": 130.0,
+     "tilt_deg": [
+      -1.25,
+      5.312
+     ]
+    },
+    {
+     "centre_mm": [
+      -25.0,
+      -10.5
+     ],
+     "knee_clearance_mm": 50.944,
+     "motor_margin_mm": 5.775,
+     "station": 140.0,
+     "tilt_deg": [
+      -1.25,
+      5.625
+     ]
+    },
+    {
+     "centre_mm": [
+      -24.0,
+      -10.5
+     ],
+     "knee_clearance_mm": 60.787,
+     "motor_margin_mm": 4.567,
+     "station": 150.0,
+     "tilt_deg": [
+      -1.25,
+      5.625
+     ]
+    },
+    {
+     "centre_mm": [
+      -26.5,
+      -12.5
+     ],
+     "knee_clearance_mm": 69.82,
+     "motor_margin_mm": 3.16,
+     "station": 160.0,
+     "tilt_deg": [
+      1.25,
+      1.25
+     ]
+    }
+   ],
+   "reference_A": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 0.828,
+      "recurring_peak": 0.683,
+      "tail": 0.552,
+      "thermal": 0.543,
+      "worst_row": "envelope",
+      "worst_u": 0.828
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 15.229,
+      "1.6": 16.686
+     },
+     "envelope": 0.828,
+     "eta_0.85_worst_u": 0.867,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.416,
+      "1.6": 0.393
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.755,
+      "1.6": 1.897
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1567.195,
+      "max_compression_n": 4947.266,
+      "max_tension_n": 4340.399,
+      "peak_force_max_n": 4947.266,
+      "peak_force_p95_n": 3721.653,
+      "required_Ca_n": 12319.665,
+      "required_revs": 485766612.61,
+      "revs_per_stride": 9.715,
+      "u_life": 1.22
+     },
+     "nut_side": {
+      "rod_force_max_n": 5057.304,
+      "rod_force_p95_n": 3915.615,
+      "side_force_at_max_rod_force_n": 1049.23,
+      "side_force_max_n": 1049.23,
+      "side_force_p95_n": 838.559
+     },
+     "omega_max_over_noload": 0.583,
+     "omega_max_over_noload_at_sag": 0.648,
+     "pooled_rms_nm": {
+      "1.4": 1.327,
+      "1.6": 1.389
+     },
+     "recurring_peak": 0.683,
+     "tail": 0.552,
+     "thermal": 0.543,
+     "worst_row": "envelope",
+     "worst_u": 0.828
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 0.723,
+      "recurring_peak": 0.634,
+      "tail": 0.482,
+      "thermal": 0.515,
+      "worst_row": "envelope",
+      "worst_u": 0.723
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 14.026,
+      "1.6": 15.059
+     },
+     "envelope": 0.714,
+     "eta_0.85_worst_u": 0.748,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.447,
+      "1.6": 0.424
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.715,
+      "1.6": 1.694
+     },
+     "life": {
+      "Ca_n": 10100.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1464.245,
+      "max_compression_n": 620.419,
+      "max_tension_n": 4166.106,
+      "peak_force_max_n": 4166.106,
+      "peak_force_p95_n": 3469.552,
+      "required_Ca_n": 11510.377,
+      "required_revs": 485766612.61,
+      "revs_per_stride": 9.715,
+      "u_life": 1.14
+     },
+     "nut_side": {
+      "rod_force_max_n": 4274.499,
+      "rod_force_p95_n": 3666.037,
+      "side_force_at_max_rod_force_n": 956.506,
+      "side_force_max_n": 959.073,
+      "side_force_p95_n": 791.453
+     },
+     "omega_max_over_noload": 0.583,
+     "omega_max_over_noload_at_sag": 0.648,
+     "pooled_rms_nm": {
+      "1.4": 1.273,
+      "1.6": 1.319
+     },
+     "recurring_peak": 0.634,
+     "tail": 0.476,
+     "thermal": 0.515,
+     "worst_row": "envelope",
+     "worst_u": 0.714
+    },
+    "N": {
+     "-20": 40.961,
+     "-37": 32.003,
+     "-62.1": 12.046,
+     "0": 46.121,
+     "15": 46.364,
+     "25": 45.007
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.173,
+     -0.044,
+     -0.984
+    ],
+    "body_centre_mm": [
+     -18.25,
+     -9.0,
+     -90.0
+    ],
+    "body_tilt_deg": [
+     -2.5,
+     10.0
+    ],
+    "gi": 3298,
+    "housed_mm": [
+     80.5,
+     96.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.258,
+     "lever_pf_mm": 36.692,
+     "rod_angle_full_deg": 13.657,
+     "rod_angle_walk_deg": 13.433,
+     "s_max": 124.683,
+     "s_min": 78.0,
+     "stroke_mm": 46.683,
+     "stroke_model_mm": 44.782,
+     "stroke_walk_mm": 38.211,
+     "tube_end_s": 164.683
+    },
+    "kit": "ro60-kv115-lite",
+    "lead_mm": 5.0,
+    "margins": {
+     "guide_mm": 14.007,
+     "motor": {
+      "binding_station_mm": 85.302,
+      "knee_clearance_mm": 0.095,
+      "motor_margin_mm": 5.484,
+      "raw_margin_mm": 5.484,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 6.932,
+     "rod_axis": {
+      "10": {
+       "full": 7.889,
+       "ie0": 9.69,
+       "reduced": 9.69,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      },
+      "12": {
+       "full": 6.889,
+       "ie0": 8.69,
+       "reduced": 8.69,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 7.88,
+       "ie0": 9.708,
+       "reduced": 9.708
+      },
+      "12": {
+       "full": 6.881,
+       "ie0": 8.672,
+       "reduced": 8.672
+      }
+     },
+     "rod_tube_interference_mm": 14.023,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 12.392
+    },
+    "mass": {
+     "I_hip_kgm2": 0.644,
+     "I_knee_kgm2": 0.042,
+     "com_station_mm": 137.112,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 4 x ro60-kv115-lite",
+       "kg": 0.78,
+       "station_mm": 90.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 141 mm",
+       "kg": 0.222,
+       "station_mm": 206.433
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 195.079
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (96 mm)",
+       "kg": 0.605,
+       "station_mm": 90.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 194.626
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 209 mm",
+       "kg": 0.129,
+       "station_mm": 299.592
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 195.079
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.332,
+      "I_knee_kgm2": 0.011,
+      "kg": 1.385,
+      "station_mm": 90.0
+     },
+     "total_kg": 2.237
+    },
+    "n": 4,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 106.802,
+    "passes": true,
+    "pin_foot_mm": [
+     -36.0,
+     0.0,
+     5.0
+    ],
+    "rank_on": "A at bus sag",
+    "rank_value": 0.828,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9778.124,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9135.792,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13270.956,
+       "u_life": 1.491
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 12399.177,
+       "u_life": 1.393
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 12319.665,
+       "u_life": 1.22
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 11510.377,
+       "u_life": 1.14
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10533.165,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 9841.234,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 209.473,
+    "station_mm": 90.0,
+    "torque_at_T_cont_nm": {
+     "-20": 117.969,
+     "-37": 92.17,
+     "-62.1": 34.692,
+     "0": 132.828,
+     "15": 133.529,
+     "25": 129.619
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 353.906,
+     "-37": 276.509,
+     "-62.1": 104.075,
+     "0": 398.483,
+     "15": 400.588,
+     "25": 388.857
+    },
+    "y_option": "y0"
+   },
+   "reference_D": {
+    "A": {
+     "at_bus_sag": {
+      "envelope": 0.836,
+      "recurring_peak": 0.688,
+      "tail": 0.558,
+      "thermal": 0.544,
+      "worst_row": "envelope",
+      "worst_u": 0.836
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 15.289,
+      "1.6": 16.768
+     },
+     "envelope": 0.836,
+     "eta_0.85_worst_u": 0.876,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.395,
+      "1.6": 0.372
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.76,
+      "1.6": 1.914
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1995.389,
+      "max_compression_n": 6355.216,
+      "max_tension_n": 5513.75,
+      "peak_force_max_n": 6355.216,
+      "peak_force_p95_n": 4697.628,
+      "required_Ca_n": 15546.138,
+      "required_revs": 472916752.468,
+      "revs_per_stride": 9.458,
+      "u_life": 1.747
+     },
+     "nut_side": {
+      "rod_force_max_n": 6533.364,
+      "rod_force_p95_n": 4987.057,
+      "side_force_at_max_rod_force_n": 1515.281,
+      "side_force_max_n": 1515.281,
+      "side_force_p95_n": 1176.351
+     },
+     "omega_max_over_noload": 0.561,
+     "omega_max_over_noload_at_sag": 0.623,
+     "pooled_rms_nm": {
+      "1.4": 1.329,
+      "1.6": 1.392
+     },
+     "recurring_peak": 0.688,
+     "tail": 0.558,
+     "thermal": 0.544,
+     "worst_row": "envelope",
+     "worst_u": 0.836
+    },
+    "D": {
+     "at_bus_sag": {
+      "envelope": 0.718,
+      "recurring_peak": 0.638,
+      "tail": 0.479,
+      "thermal": 0.516,
+      "worst_row": "envelope",
+      "worst_u": 0.718
+     },
+     "at_speed": {
+      "envelope": "1.6",
+      "recurring_peak": "1.6",
+      "tail": "1.6",
+      "thermal": "1.6"
+     },
+     "dissipation_w": {
+      "1.4": 14.057,
+      "1.6": 15.096
+     },
+     "envelope": 0.718,
+     "eta_0.85_worst_u": 0.752,
+     "inertia_share_of_peak_p95": {
+      "1.4": 0.424,
+      "1.6": 0.4
+     },
+     "largest_single_trial_rms_nm": {
+      "1.4": 1.734,
+      "1.6": 1.705
+     },
+     "life": {
+      "Ca_n": 8900.0,
+      "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+      "cubic_mean_force_n": 1863.505,
+      "max_compression_n": 801.529,
+      "max_tension_n": 5220.937,
+      "peak_force_max_n": 5220.937,
+      "peak_force_p95_n": 4401.159,
+      "required_Ca_n": 14518.627,
+      "required_revs": 472916752.468,
+      "revs_per_stride": 9.458,
+      "u_life": 1.631
+     },
+     "nut_side": {
+      "rod_force_max_n": 5382.019,
+      "rod_force_p95_n": 4660.407,
+      "side_force_at_max_rod_force_n": 1306.886,
+      "side_force_max_n": 1308.058,
+      "side_force_p95_n": 1104.213
+     },
+     "omega_max_over_noload": 0.561,
+     "omega_max_over_noload_at_sag": 0.623,
+     "pooled_rms_nm": {
+      "1.4": 1.275,
+      "1.6": 1.321
+     },
+     "recurring_peak": 0.638,
+     "tail": 0.479,
+     "thermal": 0.516,
+     "worst_row": "envelope",
+     "worst_u": 0.718
+    },
+    "N": {
+     "-20": 38.696,
+     "-37": 29.231,
+     "-62.1": 9.426,
+     "0": 44.823,
+     "15": 45.842,
+     "25": 44.94
+    },
+    "admissible_full": true,
+    "admissible_ie0": true,
+    "axis_down": [
+     -0.173,
+     -0.044,
+     -0.984
+    ],
+    "body_centre_mm": [
+     -18.25,
+     -9.0,
+     -90.0
+    ],
+    "body_tilt_deg": [
+     -2.5,
+     10.0
+    ],
+    "gi": 3210,
+    "housed_mm": [
+     80.5,
+     96.0
+    ],
+    "kin": {
+     "dc_at_deg": -62.1,
+     "dc_ratio": 0.205,
+     "lever_pf_mm": 28.525,
+     "rod_angle_full_deg": 14.932,
+     "rod_angle_walk_deg": 14.746,
+     "s_max": 113.617,
+     "s_min": 78.0,
+     "stroke_mm": 35.617,
+     "stroke_model_mm": 33.981,
+     "stroke_walk_mm": 29.503,
+     "tube_end_s": 153.617
+    },
+    "kit": "ro60-kv115-lite",
+    "lead_mm": 4.0,
+    "margins": {
+     "guide_mm": 17.227,
+     "motor": {
+      "binding_station_mm": 85.302,
+      "knee_clearance_mm": 0.095,
+      "motor_margin_mm": 5.484,
+      "raw_margin_mm": 5.484,
+      "slab_overrun_mm": 0.0
+     },
+     "pin_margin_minus_radius_mm": 11.126,
+     "rod_axis": {
+      "10": {
+       "full": 11.937,
+       "ie0": 13.781,
+       "reduced": 13.781,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      },
+      "12": {
+       "full": 10.937,
+       "ie0": 12.781,
+       "reduced": 12.781,
+       "worst_pose": [
+        10.0,
+        -25.0
+       ]
+      }
+     },
+     "rod_capsule_oracle": {
+      "10": {
+       "full": 11.922,
+       "ie0": 13.708,
+       "reduced": 13.708
+      },
+      "12": {
+       "full": 10.924,
+       "ie0": 12.663,
+       "reduced": 12.663
+      }
+     },
+     "rod_tube_interference_mm": 13.558,
+     "travel_slack_mm": 0.0,
+     "tube_mm": 16.486
+    },
+    "mass": {
+     "I_hip_kgm2": 0.635,
+     "I_knee_kgm2": 0.04,
+     "com_station_mm": 134.706,
+     "lines": [
+      {
+       "basis": "catalog",
+       "item": "motor, 4 x ro60-kv115-lite",
+       "kg": 0.78,
+       "station_mm": 90.0
+      },
+      {
+       "basis": "derived (solid), [est.] journals",
+       "item": "screw, 16 mm steel, 130 mm",
+       "kg": 0.205,
+       "station_mm": 200.989
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "ball nut",
+       "kg": 0.15,
+       "station_mm": 187.776
+      },
+      {
+       "basis": "[est.] knee 0.35 kg x length / 55.5 mm",
+       "item": "housing, bearings, mount (96 mm)",
+       "kg": 0.605,
+       "station_mm": 90.0
+      },
+      {
+       "basis": "[est.] (knee)",
+       "item": "nut tube, rod end, pin and lug",
+       "kg": 0.2,
+       "station_mm": 189.182
+      },
+      {
+       "basis": "[est.] material, diameter",
+       "item": "rod, 10 mm steel, 217 mm",
+       "kg": 0.134,
+       "station_mm": 295.941
+      },
+      {
+       "basis": "[est.] no part chosen",
+       "item": "linear guide (nut side load)",
+       "kg": 0.15,
+       "station_mm": 187.776
+      }
+     ],
+     "motor_and_housing": {
+      "I_hip_kgm2": 0.332,
+      "I_knee_kgm2": 0.011,
+      "kg": 1.385,
+      "station_mm": 90.0
+     },
+     "total_kg": 2.224
+    },
+    "n": 4,
+    "neutral_offset_mm": 0.0,
+    "nut_neutral_s_mm": 99.379,
+    "passes": true,
+    "pin_foot_mm": [
+     -28.0,
+     0.0,
+     5.0
+    ],
+    "rank_on": "D at bus sag",
+    "rank_value": 0.718,
+    "required_Ca_by_lead": {
+     "10": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 11454.493,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 10697.416,
+       "u_life": null
+      }
+     },
+     "4": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 15546.138,
+       "u_life": 1.747
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 14518.627,
+       "u_life": 1.631
+      }
+     },
+     "5": {
+      "A": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 14431.756,
+       "u_life": 1.429
+      },
+      "D": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "required_Ca_n": 13477.9,
+       "u_life": 1.334
+      }
+     },
+     "8": {
+      "A": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 12338.978,
+       "u_life": null
+      },
+      "D": {
+       "Ca_source": "source needed (no cited Ca at this lead)",
+       "required_Ca_n": 11523.442,
+       "u_life": null
+      }
+     }
+    },
+    "rod_length_mm": 216.869,
+    "station_mm": 90.0,
+    "torque_at_T_cont_nm": {
+     "-20": 111.444,
+     "-37": 84.185,
+     "-62.1": 27.146,
+     "0": 129.091,
+     "15": 132.026,
+     "25": 129.428
+    },
+    "torque_at_T_rep_nm": {
+     "-20": 334.333,
+     "-37": 252.556,
+     "-62.1": 81.439,
+     "0": 387.272,
+     "15": 396.077,
+     "25": 388.283
+    },
+    "y_option": "y0"
+   },
+   "threshold_sensitivity": {
+    "base": {
+     "admissible_geometries": 81,
+     "best_A_sag": 0.828,
+     "best_D_sag": 0.718,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 82,
+     "pass_D_sag": 114
+    },
+    "dc_ratio_0.30": {
+     "admissible_geometries": 73,
+     "best_A_sag": 0.839,
+     "best_D_sag": 0.731,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 67,
+     "pass_D_sag": 98
+    },
+    "knee_keepout_47": {
+     "admissible_geometries": 73,
+     "best_A_sag": 0.835,
+     "best_D_sag": 0.721,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 69,
+     "pass_D_sag": 99
+    },
+    "motor_skin_6": {
+     "admissible_geometries": 52,
+     "best_A_sag": 0.835,
+     "best_D_sag": 0.721,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 48,
+     "pass_D_sag": 69
+    },
+    "rod_angle_10": {
+     "admissible_geometries": 6,
+     "best_A_sag": 0.836,
+     "best_D_sag": 0.721,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 8,
+     "pass_D_sag": 11
+    },
+    "rod_angle_12": {
+     "admissible_geometries": 35,
+     "best_A_sag": 0.835,
+     "best_D_sag": 0.721,
+     "best_motor_margin_mm": 7.081,
+     "pass_A_sag": 51,
+     "pass_D_sag": 63
+    },
+    "tilt": {
+     "admissible_at_bound": 8,
+     "best_motor_margin_relaxed": {
+      "at_reference_station": {
+       "reference_A": {
+        "station_mm": 90.0,
+        "tilt_10_mm": 5.484,
+        "tilt_15_deg": [
+         -2.812,
+         14.062
+        ],
+        "tilt_15_knee_clearance_mm": 0.491,
+        "tilt_15_mm": 5.926
+       },
+       "reference_D": {
+        "station_mm": 90.0,
+        "tilt_10_mm": 5.484,
+        "tilt_15_deg": [
+         -2.812,
+         14.062
+        ],
+        "tilt_15_knee_clearance_mm": 0.491,
+        "tilt_15_mm": 5.926
+       }
+      },
+      "control_tilt_10_max_abs_diff_mm": 0.0,
+      "search_placements_tilt_10": 7.081,
+      "stations_improved_by_0.01mm": 2,
+      "tilt_10": {
+       "motor_margin_mm": 7.081,
+       "station_mm": 127.0,
+       "tilt_deg": [
+        -0.938,
+        5.938
+       ]
+      },
+      "tilt_15": {
+       "motor_margin_mm": 7.081,
+       "station_mm": 127.0,
+       "tilt_deg": [
+        -0.938,
+        5.938
+       ]
+      }
+     },
+     "bound_deg": 10.0,
+     "refs": {
+      "reference_A": {
+       "at_bound": true,
+       "tilt_deg": [
+        -2.5,
+        10.0
+       ]
+      },
+      "reference_D": {
+       "at_bound": true,
+       "tilt_deg": [
+        -2.5,
+        10.0
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "constants": {
+  "bus_sag": 0.9,
+  "dc_ratio_min": 0.2,
+  "est_tags": [
+   "guide envelope 30 mm",
+   "guide 0.15 kg",
+   "nut 40 mm, pivot at centre",
+   "tube end s_max + 40",
+   "a5 housing and mass lines",
+   "eta 0.90",
+   "screw inertia",
+   "bus sag scaling",
+   "tandem model (a5)"
+  ],
+  "eta_screw": 0.9,
+  "eta_sens": 0.85,
+  "face_gap_mm": 10.0,
+  "guide_d_mm": 30.0,
+  "guide_kg": 0.15,
+  "knee_keepout_mm": 42.0,
+  "leads_mm": [
+   4.0,
+   5.0,
+   8.0,
+   10.0
+  ],
+  "neutral_offsets_mm": [
+   0.0,
+   30.0,
+   60.0
+  ],
+  "nut_len_mm": 40.0,
+  "pin_r_mm": 8.0,
+  "rod_angle_max_deg": 15.0,
+  "rods_mm": [
+   10.0,
+   12.0
+  ],
+  "screw_inertia_kgm2": 0.0,
+  "springs_S1_q0_0_k": [
+   200.0,
+   300.0
+  ],
+  "station_step_mm": 10.0,
+  "tube_d_mm": 20.0,
+  "tube_extra_mm": 40.0
+ },
+ "element_type_note": "slider-crank (fixed screw + connecting rod) is not an admitted element type under adr-0035 D2; map_1dof (D1) used as a4/a5",
+ "grid": {
+  "evaluated": 9474,
+  "geometries": 11276,
+  "pins_xz_admissible_B1_at_y0": 62,
+  "placements": 40
+ },
+ "holdout": {
+  "groups": [
+   [
+    "AB06",
+    "AB08",
+    "AB10",
+    "AB12",
+    "AB14",
+    "AB16",
+    "AB18",
+    "AB20",
+    "AB23"
+   ],
+   [
+    "AB07",
+    "AB09",
+    "AB11",
+    "AB13",
+    "AB15",
+    "AB17",
+    "AB19",
+    "AB21"
+   ]
+  ],
+  "picks": [
+   {
+    "body": "ro60-kv115-lite|3",
+    "candidates": 1356,
+    "gi": 193,
+    "held_out": {
+     "A": 1.049,
+     "D": 0.904,
+     "D_sag": 0.904
+    },
+    "in_sample": {
+     "D": 0.841,
+     "D_sag": 0.843
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 123,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 272,
+    "picked_on_group": 0,
+    "rule": "reference_D",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ro60-kv115-lite|3",
+    "candidates": 1356,
+    "gi": 193,
+    "held_out": {
+     "A": 0.939,
+     "D": 0.841,
+     "D_sag": 0.843
+    },
+    "in_sample": {
+     "D": 0.904,
+     "D_sag": 0.904
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 123,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 123,
+    "picked_on_group": 1,
+    "rule": "reference_D",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ro60-kv115-lite|3",
+    "candidates": 1356,
+    "gi": 1444,
+    "held_out": {
+     "A": 1.058,
+     "A_sag": 1.058,
+     "D": 0.913
+    },
+    "in_sample": {
+     "A": 0.945,
+     "A_sag": 0.949
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 61,
+    "picked_on_group": 0,
+    "rule": "reference_A",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ro60-kv115-lite|3",
+    "candidates": 1356,
+    "gi": 149,
+    "held_out": {
+     "A": 0.902,
+     "A_sag": 0.998,
+     "D": 0.804
+    },
+    "in_sample": {
+     "A": 0.977,
+     "A_sag": 1.054
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 1,
+    "rule": "reference_A",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ro60-kv115-lite|4",
+    "candidates": 324,
+    "gi": 3210,
+    "held_out": {
+     "A": 0.836,
+     "D": 0.718,
+     "D_sag": 0.718
+    },
+    "in_sample": {
+     "D": 0.677,
+     "D_sag": 0.677
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 114,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 158,
+    "picked_on_group": 0,
+    "rule": "reference_D",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ro60-kv115-lite|4",
+    "candidates": 324,
+    "gi": 3210,
+    "held_out": {
+     "A": 0.759,
+     "D": 0.677,
+     "D_sag": 0.677
+    },
+    "in_sample": {
+     "D": 0.718,
+     "D_sag": 0.718
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 114,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 114,
+    "picked_on_group": 1,
+    "rule": "reference_D",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ro60-kv115-lite|4",
+    "candidates": 324,
+    "gi": 3210,
+    "held_out": {
+     "A": 0.836,
+     "A_sag": 0.836,
+     "D": 0.718
+    },
+    "in_sample": {
+     "A": 0.759,
+     "A_sag": 0.759
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 82,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 107,
+    "picked_on_group": 0,
+    "rule": "reference_A",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ro60-kv115-lite|4",
+    "candidates": 324,
+    "gi": 3298,
+    "held_out": {
+     "A": 0.754,
+     "A_sag": 0.769,
+     "D": 0.672
+    },
+    "in_sample": {
+     "A": 0.828,
+     "A_sag": 0.828
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 82,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 85,
+    "picked_on_group": 1,
+    "rule": "reference_A",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ri75-ph-kv70-welded|3",
+    "candidates": 136,
+    "gi": 6770,
+    "held_out": {
+     "A": 1.084,
+     "D": 0.934,
+     "D_sag": 1.014
+    },
+    "in_sample": {
+     "D": 0.823,
+     "D_sag": 0.905
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 38,
+    "picked_on_group": 0,
+    "rule": "reference_D",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ri75-ph-kv70-welded|3",
+    "candidates": 136,
+    "gi": 6429,
+    "held_out": {
+     "A": 0.955,
+     "D": 0.823,
+     "D_sag": 0.915
+    },
+    "in_sample": {
+     "D": 0.919,
+     "D_sag": 1.024
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 1,
+    "rule": "reference_D",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ri75-ph-kv70-welded|3",
+    "candidates": 136,
+    "gi": 6429,
+    "held_out": {
+     "A": 1.074,
+     "A_sag": 1.167,
+     "D": 0.919
+    },
+    "in_sample": {
+     "A": 0.955,
+     "A_sag": 1.063
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 0,
+    "rule": "reference_A",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ri75-ph-kv70-welded|3",
+    "candidates": 136,
+    "gi": 6548,
+    "held_out": {
+     "A": 0.975,
+     "A_sag": 1.153,
+     "D": 0.842
+    },
+    "in_sample": {
+     "A": 1.064,
+     "A_sag": 1.271
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 1,
+    "rule": "reference_A",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ri70-kv95|3",
+    "candidates": 232,
+    "gi": 9294,
+    "held_out": {
+     "A": 1.195,
+     "D": 1.036,
+     "D_sag": 1.108
+    },
+    "in_sample": {
+     "D": 0.896,
+     "D_sag": 0.978
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": true,
+    "passing_on_picking_group": 17,
+    "picked_on_group": 0,
+    "rule": "reference_D",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ri70-kv95|3",
+    "candidates": 232,
+    "gi": 9244,
+    "held_out": {
+     "A": 1.035,
+     "D": 0.885,
+     "D_sag": 1.003
+    },
+    "in_sample": {
+     "D": 1.001,
+     "D_sag": 1.122
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 1,
+    "rule": "reference_D",
+    "scored_on_group": 0
+   },
+   {
+    "body": "ri70-kv95|3",
+    "candidates": 232,
+    "gi": 8968,
+    "held_out": {
+     "A": 1.168,
+     "A_sag": 1.286,
+     "D": 1.001
+    },
+    "in_sample": {
+     "A": 1.035,
+     "A_sag": 1.175
+    },
+    "lead": 4.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 0,
+    "rule": "reference_A",
+    "scored_on_group": 1
+   },
+   {
+    "body": "ri70-kv95|3",
+    "candidates": 232,
+    "gi": 8784,
+    "held_out": {
+     "A": 1.043,
+     "A_sag": 1.225,
+     "D": 0.891
+    },
+    "in_sample": {
+     "A": 1.161,
+     "A_sag": 1.305
+    },
+    "lead": 5.0,
+    "of_those_passing_held_out_at_sag": 0,
+    "passes_on_picking_group": false,
+    "passing_on_picking_group": 0,
+    "picked_on_group": 1,
+    "rule": "reference_A",
+    "scored_on_group": 0
+   }
+  ]
+ },
+ "referee_additions": {
+  "ie_range": {
+   "ie_sets_deg": {
+    "a_locked": [
+     0.0
+    ],
+    "b_search": [
+     -25.0,
+     -12.0,
+     0.0,
+     12.0,
+     17.0
+    ],
+    "c_model_limits": [
+     -19.2,
+     0.0,
+     36.2
+    ],
+    "d_trial_extremes": [
+     -41.6,
+     -30.6,
+     0.0,
+     31.8
+    ]
+   },
+   "pf_set_deg": [
+    -37.0,
+    -30.0,
+    -20.0,
+    -10.0,
+    0.0,
+    10.0,
+    20.0,
+    27.0
+   ],
+   "rod": "10 mm capsule, oracle surface sample, union_margin (capsule_rod's method), >= 5 mm; at_mm_from_nut along the rod from the nut pivot",
+   "search_count": "admissible geometries (set b) that keep the search's axis-method rod gate (rod10 >= 5 mm, a root at every pose) over PF_SET x set c and x set d; the other constraints as admitted",
+   "tube_guide": "axis profile margin less the radius (tube_mm, guide_mm as the search), >= 5 mm; tube and guide extents as designed"
+  },
+  "no_knee_keepout": "candidates: every placement of the search (keep-out rule) plus a3.place free (no keep-out) at the body's stations where it differs and at a5's 10 mm grid stations from the first with a free margin >= 3 mm up to a5's 3 mm span; the knee slack dropped",
+  "note": "added after the search; nothing upstream of these keys changed. Counts per (geometry, lead) as the body's counts.",
+  "threshold_sensitivity": "each limit tightened alone over the base admissible set, same placements and rows (knee 47 mm: the 42 mm placements filtered on clearance >= 5, not re-placed: a lower bound on the count)",
+  "tilt_relax_deg": 15.0
+ },
+ "schema": "dg-004-ankle-a7-slider/1",
+ "shell_mm": 5.0,
+ "sign_convention": "pf > 0 dorsiflexion; for a pin behind the ankle ds/dpf > 0 (nut moves away from the motor in dorsiflexion): lengthening dorsiflexes, push-off is carried with the rod in tension (F < 0), as a4. F = tau / (ds/dq), > 0 compression.",
+ "spring": {
+  "ri70-kv95|3": {
+   "by_k": {
+    "k200": {
+     "A": {
+      "at_bus_sag": 1.197,
+      "at_bus_sag_row": "envelope",
+      "envelope": 1.1,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 7623.149,
+       "max_tension_n": 5187.727,
+       "peak_force_max_n": 7623.149,
+       "peak_force_p95_n": 3970.156,
+       "required_Ca_n": 10837.526,
+       "u_life": 1.218
+      },
+      "recurring_peak": 0.594,
+      "tail": 0.733,
+      "thermal": 0.379,
+      "worst_row": "envelope",
+      "worst_u": 1.1
+     },
+     "D": {
+      "at_bus_sag": 0.982,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.859,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 1973.651,
+       "max_tension_n": 4191.686,
+       "peak_force_max_n": 4191.686,
+       "peak_force_p95_n": 3353.532,
+       "required_Ca_n": 9212.507,
+       "u_life": 1.035
+      },
+      "recurring_peak": 0.504,
+      "tail": 0.572,
+      "thermal": 0.317,
+      "worst_row": "envelope",
+      "worst_u": 0.859
+     }
+    },
+    "k300": {
+     "A": {
+      "at_bus_sag": 1.173,
+      "at_bus_sag_row": "envelope",
+      "envelope": 1.065,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 7694.878,
+       "max_tension_n": 4513.796,
+       "peak_force_max_n": 7694.878,
+       "peak_force_p95_n": 3429.933,
+       "required_Ca_n": 9569.506,
+       "u_life": 1.075
+      },
+      "recurring_peak": 0.54,
+      "tail": 0.71,
+      "thermal": 0.364,
+      "worst_row": "envelope",
+      "worst_u": 1.065
+     },
+     "D": {
+      "at_bus_sag": 0.982,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.859,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 2962.735,
+       "max_tension_n": 3801.08,
+       "peak_force_max_n": 3801.08,
+       "peak_force_p95_n": 2748.888,
+       "required_Ca_n": 7822.625,
+       "u_life": 0.879
+      },
+      "recurring_peak": 0.453,
+      "tail": 0.572,
+      "thermal": 0.295,
+      "worst_row": "envelope",
+      "worst_u": 0.859
+     }
+    }
+   },
+   "gi": 9244,
+   "lead": 4.0,
+   "model": "a6 S1, q0 = 0"
+  },
+  "ri75-ph-kv70-welded|3": {
+   "by_k": {
+    "k200": {
+     "A": {
+      "at_bus_sag": 1.098,
+      "at_bus_sag_row": "envelope",
+      "envelope": 1.013,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 9114.727,
+       "max_tension_n": 6176.445,
+       "peak_force_max_n": 9114.727,
+       "peak_force_p95_n": 4729.625,
+       "required_Ca_n": 12181.123,
+       "u_life": 1.369
+      },
+      "recurring_peak": 0.52,
+      "tail": 0.675,
+      "thermal": 0.367,
+      "worst_row": "envelope",
+      "worst_u": 1.013
+     },
+     "D": {
+      "at_bus_sag": 0.877,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.777,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 2346.955,
+       "max_tension_n": 5000.747,
+       "peak_force_max_n": 5000.747,
+       "peak_force_p95_n": 3986.076,
+       "required_Ca_n": 10353.777,
+       "u_life": 1.163
+      },
+      "recurring_peak": 0.444,
+      "tail": 0.518,
+      "thermal": 0.31,
+      "worst_row": "envelope",
+      "worst_u": 0.777
+     }
+    },
+    "k300": {
+     "A": {
+      "at_bus_sag": 1.065,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.982,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 9200.49,
+       "max_tension_n": 5376.413,
+       "peak_force_max_n": 9200.49,
+       "peak_force_p95_n": 4099.921,
+       "required_Ca_n": 10760.827,
+       "u_life": 1.209
+      },
+      "recurring_peak": 0.476,
+      "tail": 0.655,
+      "thermal": 0.348,
+      "worst_row": "envelope",
+      "worst_u": 0.982
+     },
+     "D": {
+      "at_bus_sag": 0.877,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.773,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 3508.085,
+       "max_tension_n": 4534.747,
+       "peak_force_max_n": 4534.747,
+       "peak_force_p95_n": 3263.477,
+       "required_Ca_n": 8796.705,
+       "u_life": 0.988
+      },
+      "recurring_peak": 0.401,
+      "tail": 0.516,
+      "thermal": 0.283,
+      "worst_row": "envelope",
+      "worst_u": 0.773
+     }
+    }
+   },
+   "gi": 6429,
+   "lead": 4.0,
+   "model": "a6 S1, q0 = 0"
+  },
+  "ro60-kv115-lite|3": {
+   "by_k": {
+    "k200": {
+     "A": {
+      "at_bus_sag": 0.987,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.925,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 5048.425,
+       "max_tension_n": 3390.186,
+       "peak_force_max_n": 5048.425,
+       "peak_force_p95_n": 2600.011,
+       "required_Ca_n": 7589.89,
+       "u_life": 0.751
+      },
+      "recurring_peak": 0.684,
+      "tail": 0.616,
+      "thermal": 0.471,
+      "worst_row": "envelope",
+      "worst_u": 0.925
+     },
+     "D": {
+      "at_bus_sag": 0.79,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.719,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 1284.798,
+       "max_tension_n": 2756.822,
+       "peak_force_max_n": 2756.822,
+       "peak_force_p95_n": 2186.441,
+       "required_Ca_n": 6450.047,
+       "u_life": 0.639
+      },
+      "recurring_peak": 0.6,
+      "tail": 0.479,
+      "thermal": 0.417,
+      "worst_row": "envelope",
+      "worst_u": 0.719
+     }
+    },
+    "k300": {
+     "A": {
+      "at_bus_sag": 0.962,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.901,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 5095.927,
+       "max_tension_n": 2955.107,
+       "peak_force_max_n": 5095.927,
+       "peak_force_p95_n": 2268.534,
+       "required_Ca_n": 6711.54,
+       "u_life": 0.665
+      },
+      "recurring_peak": 0.633,
+      "tail": 0.601,
+      "thermal": 0.434,
+      "worst_row": "envelope",
+      "worst_u": 0.901
+     },
+     "D": {
+      "at_bus_sag": 0.79,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.715,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 1900.853,
+       "max_tension_n": 2502.594,
+       "peak_force_max_n": 2502.594,
+       "peak_force_p95_n": 1784.477,
+       "required_Ca_n": 5486.746,
+       "u_life": 0.543
+      },
+      "recurring_peak": 0.549,
+      "tail": 0.477,
+      "thermal": 0.372,
+      "worst_row": "envelope",
+      "worst_u": 0.715
+     }
+    }
+   },
+   "gi": 193,
+   "lead": 5.0,
+   "model": "a6 S1, q0 = 0"
+  },
+  "ro60-kv115-lite|4": {
+   "by_k": {
+    "k200": {
+     "A": {
+      "at_bus_sag": 0.783,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.735,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 6477.105,
+       "max_tension_n": 4312.958,
+       "peak_force_max_n": 6477.105,
+       "peak_force_p95_n": 3301.248,
+       "required_Ca_n": 9612.267,
+       "u_life": 1.08
+      },
+      "recurring_peak": 0.555,
+      "tail": 0.49,
+      "thermal": 0.39,
+      "worst_row": "envelope",
+      "worst_u": 0.735
+     },
+     "D": {
+      "at_bus_sag": 0.626,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.574,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 1630.828,
+       "max_tension_n": 3521.07,
+       "peak_force_max_n": 3521.07,
+       "peak_force_p95_n": 2781.473,
+       "required_Ca_n": 8167.274,
+       "u_life": 0.918
+      },
+      "recurring_peak": 0.489,
+      "tail": 0.383,
+      "thermal": 0.35,
+      "worst_row": "envelope",
+      "worst_u": 0.574
+     }
+    },
+    "k300": {
+     "A": {
+      "at_bus_sag": 0.764,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.718,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 6538.05,
+       "max_tension_n": 3766.191,
+       "peak_force_max_n": 6538.05,
+       "peak_force_p95_n": 2893.165,
+       "required_Ca_n": 8507.771,
+       "u_life": 0.956
+      },
+      "recurring_peak": 0.518,
+      "tail": 0.478,
+      "thermal": 0.358,
+      "worst_row": "envelope",
+      "worst_u": 0.718
+     },
+     "D": {
+      "at_bus_sag": 0.626,
+      "at_bus_sag_row": "envelope",
+      "envelope": 0.57,
+      "life": {
+       "Ca_source": "Steinmeyer 1416 (dg-002 sources.md)",
+       "max_compression_n": 2395.344,
+       "max_tension_n": 3206.203,
+       "peak_force_max_n": 3206.203,
+       "peak_force_p95_n": 2280.696,
+       "required_Ca_n": 6955.429,
+       "u_life": 0.782
+      },
+      "recurring_peak": 0.451,
+      "tail": 0.38,
+      "thermal": 0.313,
+      "worst_row": "envelope",
+      "worst_u": 0.57
+     }
+    }
+   },
+   "gi": 3210,
+   "lead": 4.0,
+   "model": "a6 S1, q0 = 0"
+  }
+ },
+ "stand_and_stairs": {
+  "by_body": {
+   "ri70-kv95|3": {
+    "reference_A": {
+     "pf_0": {
+      "N": 40.662,
+      "T_cont_nm": 103.199,
+      "T_rep_nm": 294.227
+     },
+     "pf_10": {
+      "N": 41.346,
+      "T_cont_nm": 104.936,
+      "T_rep_nm": 299.18
+     }
+    },
+    "reference_D": {
+     "pf_0": {
+      "N": 38.185,
+      "T_cont_nm": 96.913,
+      "T_rep_nm": 276.304
+     },
+     "pf_10": {
+      "N": 38.064,
+      "T_cont_nm": 96.605,
+      "T_rep_nm": 275.428
+     }
+    }
+   },
+   "ri75-ph-kv70-welded|3": {
+    "reference_A": {
+     "pf_0": {
+      "N": 35.623,
+      "T_cont_nm": 115.419,
+      "T_rep_nm": 365.494
+     },
+     "pf_10": {
+      "N": 35.454,
+      "T_cont_nm": 114.87,
+      "T_rep_nm": 363.754
+     }
+    },
+    "reference_D": {
+     "pf_0": {
+      "N": 31.92,
+      "T_cont_nm": 103.42,
+      "T_rep_nm": 327.498
+     },
+     "pf_10": {
+      "N": 31.977,
+      "T_cont_nm": 103.605,
+      "T_rep_nm": 328.082
+     }
+    }
+   },
+   "ro60-kv115-lite|3": {
+    "reference_A": {
+     "pf_0": {
+      "N": 51.174,
+      "T_cont_nm": 110.535,
+      "T_rep_nm": 331.606
+     },
+     "pf_10": {
+      "N": 52.1,
+      "T_cont_nm": 112.536,
+      "T_rep_nm": 337.607
+     }
+    },
+    "reference_D": {
+     "pf_0": {
+      "N": 46.055,
+      "T_cont_nm": 99.478,
+      "T_rep_nm": 298.434
+     },
+     "pf_10": {
+      "N": 46.626,
+      "T_cont_nm": 100.712,
+      "T_rep_nm": 302.137
+     }
+    }
+   },
+   "ro60-kv115-lite|4": {
+    "reference_A": {
+     "pf_0": {
+      "N": 46.121,
+      "T_cont_nm": 132.828,
+      "T_rep_nm": 398.483
+     },
+     "pf_10": {
+      "N": 46.604,
+      "T_cont_nm": 134.218,
+      "T_rep_nm": 402.655
+     }
+    },
+    "reference_D": {
+     "pf_0": {
+      "N": 44.823,
+      "T_cont_nm": 129.091,
+      "T_rep_nm": 387.272
+     },
+     "pf_10": {
+      "N": 45.83,
+      "T_cont_nm": 131.991,
+      "T_rep_nm": 395.972
+     }
+    }
+   }
+  },
+  "note": "static joint torque available = T x N(q) x 0.90, N = 2 pi / lead x |ds/dpf| at ie 0"
+ }
+}

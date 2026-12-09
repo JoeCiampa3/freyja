@@ -1,0 +1,723 @@
+{
+ "independent_check_1p4": {
+  "A_over_literature": 1.470894067038847,
+  "A_subject_mean_nm": 65.9036293077856,
+  "D_over_literature": 1.022605021552925,
+  "D_subject_mean_nm": 45.81797138143203,
+  "literature_nm_at_freyja_mass": 44.80515,
+  "literature_nm_per_kg": 0.69
+ },
+ "schema": "dg-002-knee-a1/1",
+ "speeds": {
+  "0.5": {
+   "A": {
+    "abs_peak_p95_max": [
+     49.995000000000005,
+     62.39
+    ],
+    "angle_at_extension_peak_deg_p5_p50_p95": [
+     5.4,
+     16.075000000000003,
+     42.36000000000003
+    ],
+    "by_band": {
+     "-5..10": {
+      "extension_max": 40.33,
+      "extension_max_p95_of_samples": 18.79449999999999,
+      "flexion_moment_max": 58.33,
+      "share_of_time": 0.177979797979798,
+      "speed_abs_max": 3.21,
+      "speed_abs_p95": 1.095449999999999
+     },
+     "10..20": {
+      "extension_max": 55.800000000000004,
+      "extension_max_p95_of_samples": 30.51,
+      "flexion_moment_max": 50.19,
+      "share_of_time": 0.447979797979798,
+      "speed_abs_max": 4.674,
+      "speed_abs_p95": 2.22
+     },
+     "20..45": {
+      "extension_max": 62.39,
+      "extension_max_p95_of_samples": 39.59,
+      "flexion_moment_max": 24.330000000000002,
+      "share_of_time": 0.22262626262626262,
+      "speed_abs_max": 5.674,
+      "speed_abs_p95": 4.382
+     },
+     "45..70": {
+      "extension_max": 16.51,
+      "extension_max_p95_of_samples": 1.56,
+      "flexion_moment_max": 6.01,
+      "share_of_time": 0.15141414141414142,
+      "speed_abs_max": 5.248,
+      "speed_abs_p95": 3.8823500000000006
+     }
+    },
+    "by_side_extension_p95_max": {
+     "left": [
+      50.84999999999999,
+      62.39
+     ],
+     "right": [
+      46.86,
+      62.06
+     ]
+    },
+    "extension_peak_mean_p50": [
+     24.297777777777778,
+     23.685000000000002
+    ],
+    "extension_peak_p95_max": [
+     48.36,
+     62.39
+    ],
+    "extension_peak_subject_mean": 24.087939355308688,
+    "flexion_moment_peak_p95_max": [
+     35.12500000000001,
+     58.33
+    ],
+    "mean_abs_power_w": 6.1956457420875415,
+    "negative_power_w_p95_max": [
+     40.92656350000001,
+     82.81002000000001
+    ],
+    "positive_power_w_p95_max": [
+     41.51254550000001,
+     69.72323
+    ],
+    "rms": 13.694334897150942,
+    "speed_at_extension_peak_abs_p50_p95": [
+     0.2025,
+     3.174350000000001
+    ]
+   },
+   "A_over_D_extension_p95": 1.3637517272496547,
+   "A_top5_extension": [
+    {
+     "nm": 62.39,
+     "side": "left",
+     "subject": "AB10"
+    },
+    {
+     "nm": 62.230000000000004,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 62.06,
+     "side": "right",
+     "subject": "AB10"
+    },
+    {
+     "nm": 61.78,
+     "side": "right",
+     "subject": "AB10"
+    },
+    {
+     "nm": 61.77,
+     "side": "left",
+     "subject": "AB15"
+    }
+   ],
+   "A_trials_above_D_max": {
+    "count": 27,
+    "share": 0.045454545454545456,
+    "subjects": [
+     "AB10",
+     "AB11",
+     "AB13",
+     "AB15",
+     "AB21"
+    ]
+   },
+   "D": {
+    "abs_peak_p95_max": [
+     39.604000000000006,
+     49.29
+    ],
+    "angle_at_extension_peak_deg_p5_p50_p95": [
+     6.628500000000001,
+     18.325000000000003,
+     56.797000000000004
+    ],
+    "by_band": {
+     "-5..10": {
+      "extension_max": 22.12,
+      "extension_max_p95_of_samples": 10.274499999999989,
+      "flexion_moment_max": 44.99,
+      "share_of_time": 0.177979797979798,
+      "speed_abs_max": 3.21,
+      "speed_abs_p95": 1.095449999999999
+     },
+     "10..20": {
+      "extension_max": 46.69,
+      "extension_max_p95_of_samples": 21.065499999999993,
+      "flexion_moment_max": 45.07,
+      "share_of_time": 0.447979797979798,
+      "speed_abs_max": 4.674,
+      "speed_abs_p95": 2.22
+     },
+     "20..45": {
+      "extension_max": 49.29,
+      "extension_max_p95_of_samples": 27.96,
+      "flexion_moment_max": 26.23,
+      "share_of_time": 0.22262626262626262,
+      "speed_abs_max": 5.674,
+      "speed_abs_p95": 4.382
+     },
+     "45..70": {
+      "extension_max": 9.120000000000001,
+      "extension_max_p95_of_samples": 3.93,
+      "flexion_moment_max": 8.01,
+      "share_of_time": 0.15141414141414142,
+      "speed_abs_max": 5.248,
+      "speed_abs_p95": 3.8823500000000006
+     }
+    },
+    "by_side_extension_p95_max": {
+     "left": [
+      33.672,
+      44.910000000000004
+     ],
+     "right": [
+      36.129999999999995,
+      49.29
+     ]
+    },
+    "extension_peak_mean_p50": [
+     15.60996632996633,
+     13.84
+    ],
+    "extension_peak_p95_max": [
+     35.461,
+     49.29
+    ],
+    "extension_peak_subject_mean": 15.442364143851558,
+    "flexion_moment_peak_p95_max": [
+     38.12650000000001,
+     45.07
+    ],
+    "mean_abs_power_w": 6.12308205993266,
+    "negative_power_w_p95_max": [
+     46.92745400000001,
+     77.68254000000002
+    ],
+    "positive_power_w_p95_max": [
+     40.708310000000004,
+     58.0601
+    ],
+    "rms": 10.92240726687044,
+    "speed_at_extension_peak_abs_p50_p95": [
+     0.262,
+     3.07975
+    ]
+   },
+   "accel_peak_p95_max": [
+    53.28157466216715,
+    70.80848243870113
+   ],
+   "flexion_deg_min_p95max_max": [
+    -1.92,
+    65.94800000000001,
+    69.08
+   ],
+   "mean_stride_s": 1.5505824915824917,
+   "speed_peak_p95_max": [
+    4.96035,
+    5.674
+   ],
+   "stride_limbs": 594,
+   "subjects": 17
+  },
+  "1.4": {
+   "A": {
+    "abs_peak_p95_max": [
+     94.88099999999999,
+     158.96
+    ],
+    "angle_at_extension_peak_deg_p5_p50_p95": [
+     19.098,
+     27.78,
+     36.8375
+    ],
+    "by_band": {
+     "-5..10": {
+      "extension_max": 158.96,
+      "extension_max_p95_of_samples": 3.72,
+      "flexion_moment_max": 67.01,
+      "share_of_time": 0.08371002132196162,
+      "speed_abs_max": 4.541,
+      "speed_abs_p95": 2.101
+     },
+     "10..20": {
+      "extension_max": 147.53,
+      "extension_max_p95_of_samples": 26.64149999999998,
+      "flexion_moment_max": 68.2,
+      "share_of_time": 0.3260127931769723,
+      "speed_abs_max": 6.7170000000000005,
+      "speed_abs_p95": 4.0120499999999995
+     },
+     "20..45": {
+      "extension_max": 148.9,
+      "extension_max_p95_of_samples": 74.56,
+      "flexion_moment_max": 45.64,
+      "share_of_time": 0.3622601279317697,
+      "speed_abs_max": 7.862,
+      "speed_abs_p95": 6.507000000000001
+     },
+     "45..70": {
+      "extension_max": 87.08,
+      "extension_max_p95_of_samples": 6.3500000000000005,
+      "flexion_moment_max": 17.93,
+      "share_of_time": 0.21717484008528784,
+      "speed_abs_max": 7.553,
+      "speed_abs_p95": 6.0875
+     },
+     "70..142": {
+      "extension_max": 10.41,
+      "extension_max_p95_of_samples": 4.5600000000000005,
+      "flexion_moment_max": 0.0,
+      "share_of_time": 0.010842217484008529,
+      "speed_abs_max": 3.849,
+      "speed_abs_p95": 2.6073999999999993
+     }
+    },
+    "by_side_extension_p95_max": {
+     "left": [
+      106.148,
+      158.96
+     ],
+     "right": [
+      89.306,
+      120.9
+     ]
+    },
+    "extension_peak_mean_p50": [
+     65.87952025586354,
+     66.84
+    ],
+    "extension_peak_p95_max": [
+     94.88099999999999,
+     158.96
+    ],
+    "extension_peak_subject_mean": 65.9036293077856,
+    "flexion_moment_peak_p95_max": [
+     45.6575,
+     68.2
+    ],
+    "mean_abs_power_w": 31.11105143006397,
+    "negative_power_w_p95_max": [
+     242.151815,
+     563.23344
+    ],
+    "positive_power_w_p95_max": [
+     123.11745299999998,
+     248.1864
+    ],
+    "rms": 25.512679303194798,
+    "speed_at_extension_peak_abs_p50_p95": [
+     0.2235,
+     1.1582499999999996
+    ]
+   },
+   "A_over_D_extension_p95": 1.4099054921540652,
+   "A_top5_extension": [
+    {
+     "nm": 158.96,
+     "side": "left",
+     "subject": "AB21"
+    },
+    {
+     "nm": 148.9,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 147.53,
+     "side": "left",
+     "subject": "AB21"
+    },
+    {
+     "nm": 122.5,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 121.4,
+     "side": "left",
+     "subject": "AB18"
+    }
+   ],
+   "A_trials_above_D_max": {
+    "count": 147,
+    "share": 0.15671641791044777,
+    "subjects": [
+     "AB07",
+     "AB08",
+     "AB09",
+     "AB10",
+     "AB11",
+     "AB12",
+     "AB13",
+     "AB14",
+     "AB15",
+     "AB17",
+     "AB18",
+     "AB20",
+     "AB21",
+     "AB23"
+    ]
+   },
+   "D": {
+    "abs_peak_p95_max": [
+     67.296,
+     82.82000000000001
+    ],
+    "angle_at_extension_peak_deg_p5_p50_p95": [
+     19.8465,
+     28.26,
+     47.88849999999999
+    ],
+    "by_band": {
+     "-5..10": {
+      "extension_max": 13.200000000000001,
+      "extension_max_p95_of_samples": 0.0,
+      "flexion_moment_max": 54.61,
+      "share_of_time": 0.08371002132196162,
+      "speed_abs_max": 4.541,
+      "speed_abs_p95": 2.101
+     },
+     "10..20": {
+      "extension_max": 46.45,
+      "extension_max_p95_of_samples": 15.47,
+      "flexion_moment_max": 48.5,
+      "share_of_time": 0.3260127931769723,
+      "speed_abs_max": 6.7170000000000005,
+      "speed_abs_p95": 4.0120499999999995
+     },
+     "20..45": {
+      "extension_max": 82.82000000000001,
+      "extension_max_p95_of_samples": 53.320999999999984,
+      "flexion_moment_max": 40.59,
+      "share_of_time": 0.3622601279317697,
+      "speed_abs_max": 7.862,
+      "speed_abs_p95": 6.507000000000001
+     },
+     "45..70": {
+      "extension_max": 26.39,
+      "extension_max_p95_of_samples": 15.780000000000001,
+      "flexion_moment_max": 12.59,
+      "share_of_time": 0.21717484008528784,
+      "speed_abs_max": 7.553,
+      "speed_abs_p95": 6.0875
+     },
+     "70..142": {
+      "extension_max": 17.080000000000002,
+      "extension_max_p95_of_samples": 11.981999999999996,
+      "flexion_moment_max": 0.0,
+      "share_of_time": 0.010842217484008529,
+      "speed_abs_max": 3.849,
+      "speed_abs_p95": 2.6073999999999993
+     }
+    },
+    "by_side_extension_p95_max": {
+     "left": [
+      66.928,
+      82.82000000000001
+     ],
+     "right": [
+      67.50599999999999,
+      79.75
+     ]
+    },
+    "extension_peak_mean_p50": [
+     45.80147121535181,
+     46.739999999999995
+    ],
+    "extension_peak_p95_max": [
+     67.296,
+     82.82000000000001
+    ],
+    "extension_peak_subject_mean": 45.81797138143203,
+    "flexion_moment_peak_p95_max": [
+     44.4695,
+     54.61
+    ],
+    "mean_abs_power_w": 32.50143550522388,
+    "negative_power_w_p95_max": [
+     167.896912,
+     249.72944000000004
+    ],
+    "positive_power_w_p95_max": [
+     91.19300799999999,
+     129.12447
+    ],
+    "rms": 20.30960495544272,
+    "speed_at_extension_peak_abs_p50_p95": [
+     0.3615,
+     4.65995
+    ]
+   },
+   "accel_peak_p95_max": [
+    105.0390608177125,
+    126.66666666666667
+   ],
+   "flexion_deg_min_p95max_max": [
+    -0.1,
+    72.32000000000001,
+    77.66000000000001
+   ],
+   "mean_stride_s": 0.9665373134328358,
+   "speed_peak_p95_max": [
+    7.12415,
+    7.862
+   ],
+   "stride_limbs": 938,
+   "subjects": 17
+  },
+  "1.6": {
+   "A": {
+    "abs_peak_p95_max": [
+     114.2815,
+     174.92000000000002
+    ],
+    "angle_at_extension_peak_deg_p5_p50_p95": [
+     22.439500000000002,
+     30.445,
+     40.1075
+    ],
+    "by_band": {
+     "-5..10": {
+      "extension_max": 99.27,
+      "extension_max_p95_of_samples": 0.0,
+      "flexion_moment_max": 88.09,
+      "share_of_time": 0.08926782273603083,
+      "speed_abs_max": 5.181,
+      "speed_abs_p95": 2.45
+     },
+     "10..20": {
+      "extension_max": 63.120000000000005,
+      "extension_max_p95_of_samples": 20.870999999999988,
+      "flexion_moment_max": 86.43,
+      "share_of_time": 0.286888246628131,
+      "speed_abs_max": 6.891,
+      "speed_abs_p95": 4.3100000000000005
+     },
+     "20..45": {
+      "extension_max": 165.36,
+      "extension_max_p95_of_samples": 86.606,
+      "flexion_moment_max": 44.980000000000004,
+      "share_of_time": 0.3925722543352601,
+      "speed_abs_max": 8.749,
+      "speed_abs_p95": 6.779
+     },
+     "45..70": {
+      "extension_max": 174.92000000000002,
+      "extension_max_p95_of_samples": 6.86,
+      "flexion_moment_max": 19.97,
+      "share_of_time": 0.21953757225433526,
+      "speed_abs_max": 8.619,
+      "speed_abs_p95": 6.459649999999998
+     },
+     "70..142": {
+      "extension_max": 6.91,
+      "extension_max_p95_of_samples": 5.441499999999999,
+      "flexion_moment_max": 0.0,
+      "share_of_time": 0.011734104046242774,
+      "speed_abs_max": 4.0120000000000005,
+      "speed_abs_p95": 2.6091499999999996
+     }
+    },
+    "by_side_extension_p95_max": {
+     "left": [
+      116.34999999999997,
+      174.92000000000002
+     ],
+     "right": [
+      111.66199999999999,
+      133.76
+     ]
+    },
+    "extension_peak_mean_p50": [
+     77.35290944123315,
+     76.72999999999999
+    ],
+    "extension_peak_p95_max": [
+     114.2815,
+     174.92000000000002
+    ],
+    "extension_peak_subject_mean": 77.13528417694816,
+    "flexion_moment_peak_p95_max": [
+     53.6075,
+     88.09
+    ],
+    "mean_abs_power_w": 40.2544536371869,
+    "negative_power_w_p95_max": [
+     305.3938995,
+     587.2162400000001
+    ],
+    "positive_power_w_p95_max": [
+     168.35792699999996,
+     366.1587
+    ],
+    "rms": 29.613981388790684,
+    "speed_at_extension_peak_abs_p50_p95": [
+     0.322,
+     0.91
+    ]
+   },
+   "A_over_D_extension_p95": 1.4177790735181002,
+   "A_top5_extension": [
+    {
+     "nm": 174.92000000000002,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 152.75,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 149.05,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 147.78,
+     "side": "left",
+     "subject": "AB15"
+    },
+    {
+     "nm": 143.25,
+     "side": "left",
+     "subject": "AB15"
+    }
+   ],
+   "A_trials_above_D_max": {
+    "count": 193,
+    "share": 0.1859344894026975,
+    "subjects": [
+     "AB07",
+     "AB08",
+     "AB09",
+     "AB10",
+     "AB11",
+     "AB12",
+     "AB13",
+     "AB15",
+     "AB16",
+     "AB21",
+     "AB23"
+    ]
+   },
+   "D": {
+    "abs_peak_p95_max": [
+     80.60600000000001,
+     96.46000000000001
+    ],
+    "angle_at_extension_peak_deg_p5_p50_p95": [
+     22.166500000000003,
+     30.650000000000002,
+     43.9625
+    ],
+    "by_band": {
+     "-5..10": {
+      "extension_max": 12.82,
+      "extension_max_p95_of_samples": 0.0,
+      "flexion_moment_max": 56.52,
+      "share_of_time": 0.08926782273603083,
+      "speed_abs_max": 5.181,
+      "speed_abs_p95": 2.45
+     },
+     "10..20": {
+      "extension_max": 48.24,
+      "extension_max_p95_of_samples": 10.53,
+      "flexion_moment_max": 54.550000000000004,
+      "share_of_time": 0.286888246628131,
+      "speed_abs_max": 6.891,
+      "speed_abs_p95": 4.3100000000000005
+     },
+     "20..45": {
+      "extension_max": 96.46000000000001,
+      "extension_max_p95_of_samples": 62.42,
+      "flexion_moment_max": 43.74,
+      "share_of_time": 0.3925722543352601,
+      "speed_abs_max": 8.749,
+      "speed_abs_p95": 6.779
+     },
+     "45..70": {
+      "extension_max": 90.48,
+      "extension_max_p95_of_samples": 18.276499999999977,
+      "flexion_moment_max": 12.05,
+      "share_of_time": 0.21953757225433526,
+      "speed_abs_max": 8.619,
+      "speed_abs_p95": 6.459649999999998
+     },
+     "70..142": {
+      "extension_max": 22.79,
+      "extension_max_p95_of_samples": 15.21349999999999,
+      "flexion_moment_max": 0.0,
+      "share_of_time": 0.011734104046242774,
+      "speed_abs_max": 4.0120000000000005,
+      "speed_abs_p95": 2.6091499999999996
+     }
+    },
+    "by_side_extension_p95_max": {
+     "left": [
+      79.031,
+      96.46000000000001
+     ],
+     "right": [
+      81.835,
+      94.69
+     ]
+    },
+    "extension_peak_mean_p50": [
+     54.76673410404624,
+     54.575
+    ],
+    "extension_peak_p95_max": [
+     80.60600000000001,
+     96.46000000000001
+    ],
+    "extension_peak_subject_mean": 54.58692160752797,
+    "flexion_moment_peak_p95_max": [
+     48.8765,
+     56.52
+    ],
+    "mean_abs_power_w": 41.23073627591523,
+    "negative_power_w_p95_max": [
+     203.29370250000002,
+     285.4263
+    ],
+    "positive_power_w_p95_max": [
+     120.607432,
+     204.05700000000002
+    ],
+    "rms": 23.390128097104565,
+    "speed_at_extension_peak_abs_p50_p95": [
+     0.47900000000000004,
+     1.2252499999999997
+    ]
+   },
+   "accel_peak_p95_max": [
+    114.34331797235022,
+    134.16370106761565
+   ],
+   "flexion_deg_min_p95max_max": [
+    -4.24,
+    72.39,
+    77.77
+   ],
+   "mean_stride_s": 0.9123063583815029,
+   "speed_peak_p95_max": [
+    7.53075,
+    8.749
+   ],
+   "stride_limbs": 1038,
+   "subjects": 17
+  }
+ }
+}

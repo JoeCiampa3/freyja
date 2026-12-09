@@ -1,0 +1,188 @@
+{
+ "a5": {
+  "10": {
+   "note": "no stroke home at this cap",
+   "pulley_radius_mm": -5.25
+  },
+  "20": {
+   "lead_for_N48_mm": 2.8470683423157497,
+   "pulley_radius_mm": 21.75,
+   "tension_recurring_n": {
+    "A": 7881.48275862069,
+    "D": 5559.034482758622
+   },
+   "tension_tail_n": {
+    "A": 8042.298850574714,
+    "D": 4434.942528735633
+   }
+  },
+  "40": {
+   "lead_for_N48_mm": 4.679664056909796,
+   "pulley_radius_mm": 35.75,
+   "tension_recurring_n": {
+    "A": 4795.027972027972,
+    "D": 3382.0699300699307
+   },
+   "tension_tail_n": {
+    "A": 4892.8671328671335,
+    "D": 2698.1818181818185
+   }
+  }
+ },
+ "a6": {
+  "average_nm": 72.0,
+  "mass_kg_lw_unit": 1.1,
+  "momentary_nm": 242.0,
+  "repeated_peak_nm": 127.0,
+  "u_average": {
+   "A": 0.5141316213331716,
+   "D": 0.40607861279695423
+  },
+  "u_momentary": {
+   "A": 0.7228099173553719,
+   "D": 0.3985950413223141
+  },
+  "u_repeated_peak": {
+   "A": 1.3497814960629921,
+   "D": 0.9520393700787403
+  },
+  "unit": "Harmonic Drive CSG-25-50 (LW unit)"
+ },
+ "extension_max_nm": {
+  "A": 174.92000000000002,
+  "D": 96.46000000000001
+ },
+ "extension_p95_nm": {
+  "A": 114.2815,
+  "D": 80.60600000000001
+ },
+ "integrated": {
+  "cubemars-ak10-9-v3-kv60": {
+   "N": 3.8171489227539617,
+   "mass_kg": 0.94,
+   "u_T_rep_peak": {
+    "A": 1.4483745168099933,
+    "D": 0.8342411171268636
+   },
+   "u_as_written": {
+    "A": 4.264658299496092,
+    "D": 2.4563766226513204
+   },
+   "u_linkage_bound": {
+    "A": 3.8241342799245683,
+    "D": 2.11363221159041
+   }
+  },
+  "cubemars-ake90-8-kv35": {
+   "N": 2.5048438638318027,
+   "mass_kg": 1.4,
+   "u_T_rep_peak": {
+    "A": 0.9803488522174723,
+    "D": 0.5708774297990759
+   },
+   "u_as_written": {
+    "A": 2.1370987384282802,
+    "D": 1.2365499780841664
+   },
+   "u_linkage_bound": {
+    "A": 1.8640292516536219,
+    "D": 1.0579934855407342
+   }
+  },
+  "cubemars-akh70-16-v1-kv41": {
+   "N": 1.2165714291333571,
+   "mass_kg": 0.879,
+   "u_T_rep_peak": {
+    "A": 3.024973135782835,
+    "D": 1.7076036323476949
+   },
+   "u_as_written": {
+    "A": 9.074919407348505,
+    "D": 5.122810897043085
+   },
+   "u_linkage_bound": {
+    "A": 8.077178084409876,
+    "D": 4.464326440518608
+   }
+  },
+  "cubemars-akh70-48-v1-kv41": {
+   "N": 0.41178738935471554,
+   "mass_kg": 1.396,
+   "u_T_rep_peak": {
+    "A": 3.14120542791802,
+    "D": 1.7739040240592336
+   },
+   "u_as_written": {
+    "A": 9.42361628375406,
+    "D": 5.321712072177701
+   },
+   "u_linkage_bound": {
+    "A": 8.43130245663539,
+    "D": 4.660054054994489
+   }
+  }
+ },
+ "legacy": {
+  "N": 78.53981633974483,
+  "N_stated": 71.0,
+  "best_fixed_ratio_u": {
+   "A": 2.362212903683922,
+   "D": 1.3237946442162924
+  },
+  "largest_N_at_fastest_sample": {
+   "max": 46.82405783839398,
+   "p95": 54.398789234552865
+  },
+  "motor_speed_needed_rad_s": {
+   "max": 687.1448531564275,
+   "p95": 591.4637219005334
+  },
+  "no_load_rad_s": 409.663682028109,
+  "worst_u": {
+   "A": Infinity,
+   "D": Infinity
+  }
+ },
+ "rms_nm": {
+  "A": 29.613981388790684,
+  "D": 23.390128097104565
+ },
+ "rollup": {
+  "compare_kg": {
+   "AKE90-8 alone": 1.4,
+   "AKH70-48 alone": 1.396,
+   "RI85-PH + CSG-25-50 LW unit, no housing": 1.5110000000000001,
+   "RI85-PH + screw + nut, no housing": 0.7972993265355316
+  },
+  "lines": [
+   {
+    "basis": "catalog",
+    "item": "motor, RI85-PH frameless kit",
+    "kg": 0.411
+   },
+   {
+    "basis": "derived from the cited diameter, solid",
+    "item": "screw, 16 mm steel, 150 mm",
+    "kg": 0.2362993265355316
+   },
+   {
+    "basis": "[est.]",
+    "item": "ball nut",
+    "kg": 0.15
+   },
+   {
+    "basis": "[est.]",
+    "item": "motor housing, two bearings, trunnion",
+    "kg": 0.35
+   },
+   {
+    "basis": "[est.]",
+    "item": "nut tube, rod end, crank pin and lug",
+    "kg": 0.2
+   }
+  ],
+  "screw_length_mm": 149.71419533206898,
+  "total_kg": 1.3472993265355315
+ },
+ "schema": "dg-002-knee-a5a6/1"
+}

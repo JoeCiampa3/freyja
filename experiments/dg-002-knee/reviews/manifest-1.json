@@ -1,0 +1,227 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-002-knee",
+  "round": 1,
+  "commit": "44c15247631dad50e660811940f81aaeeba4d987",
+  "scratch": "../freyja-athena-dg-002-knee-r1",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-002-knee/package/a1_demand.py",
+      "sha256": "14d2d47e972898722632734c998deee19bdeea0e96c5819217c4615e6acda489"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a2_screen.py",
+      "sha256": "724db3908d6da389fa729090e965e5b170afffa2734514d32b9171a3882d2c48"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a3_knee_fit.py",
+      "sha256": "91c6d3664f386eab169f2c96f1e65d8ad577d9f502bdd4c420e4f1778ef32606"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a4_lever.py",
+      "sha256": "0ddfb705cca39246955344523781931246ad0217570ed0f3c83c4fd9d50794de"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a4_thigh_fit.py",
+      "sha256": "4948235c387f1af273d3dfccfa97ddcf1918096e1a99a4946aa36b68bb2e7b68"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a5_a6_checks.py",
+      "sha256": "ec8b92af0b45ea3aa3ae86b340174fa84bfc63add8c0b07f8cc797b738f3b5ea"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/claims.md",
+      "sha256": "869ac9ae2f911fe365dfacca27dda98075804a693a595d92387154b9f7e20e94"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials.json",
+      "sha256": "78c223cdfb4fd37ffe612e074939f3e71b6f8e10900df878af08a2a7b0eb7590"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials_0p5.npy",
+      "sha256": "62e07a836026c1cf3805230135167b15b08620fdea0b58437c21f2721acfe2d9"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials_1p4.npy",
+      "sha256": "816b3b45e8f28683565db10d570a4bacb308aebf3c004bc4e4c94f18bf00f6ae"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials_1p6.npy",
+      "sha256": "bd5e2e97027f3767355170d280c6466f5b19a10a11ced1ac5ed9f2e03f87044c"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/emit_knee_trials.py",
+      "sha256": "e86d23157af87bfec5311d7a034a1df4cb206050befe8a58601f0043f9d9a57f"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/kneegeom.py",
+      "sha256": "fc07558a986ee2588f094480fe7a567356a778c67f1001e10681413db3482814"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/kneelib.py",
+      "sha256": "155abaf79972e822dd5d0e8dc458597623577b013c753a307a07459e7d527d96"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a1_demand.json",
+      "sha256": "2cd746414cbc828735502dfcc28b0559da51d7020e9fc8e58533505ffe34dc4b"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a2_screen.json",
+      "sha256": "1a7395b9847d5d5f930a23d8458ba07d919bd2619e91a9acfa3c19e6c1201ecd"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a3_knee_fit.json",
+      "sha256": "2284515da67e4c2480df0d245dbf544756f91065eb8d38f8b43edd33a6d0d7f8"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a4_lever.json",
+      "sha256": "2b6e655bf71f4f8214c629de308b43da22a7d55123aced9b086457b3af1eb890"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a4_thigh_fit.json",
+      "sha256": "af45c231e67362da2e103a729fd3cf0abaaedfacc0bc11922e76dc1adb6c260e"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a5_a6_checks.json",
+      "sha256": "1c94ce0c7eebb7ccac9d5f611e8065c025f7295244da09c4f4229f420520d3dd"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/sources.md",
+      "sha256": "96409f49f03546e1975642dff0444414df825b6c84a8b6edc8f64e8208920cec"
+    },
+    {
+      "path": "experiments/dg-002-knee/proposal.md",
+      "sha256": "499f8735c1dc2927f99e04b3e94d6637c804610eaff4be2d17244fb82bab351a"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-002-knee/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-002-knee/tests/test_knee_package.py",
+      "sha256": "006637b34126f9c1f22daa40b19673eec4f6d7c634e8c63b4ae7dbb43cb2f8a9"
+    }
+  ],
+  "included": [
+    {
+      "path": "data/envelope/cache/thigh_R.npz",
+      "sha256": "c79d9bff3bab6935a2d67220d3fb6092a5c1c45dfdd7cafc296f3b4437cfb928"
+    },
+    {
+      "path": "data/envelope/cache/shank_R.npz",
+      "sha256": "723a6e0b2221ede98959a43d2baef3e5ee2d313c5f9bf7cd1154b051834b3f23"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-002-knee/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-002-knee/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-002-knee/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-002-knee/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-002-knee/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 1628,
+    "paths_sha256": "0f16ef9c9d4142ef42e0dc08bf10e68301a7af6cd5db5ecbc00839f9eb2078b8"
+  },
+  "forbidden_found": []
+}

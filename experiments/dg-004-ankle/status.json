@@ -1,0 +1,212 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-004-ankle",
+  "title": "Ankle actuation concept (actuated DOF, mechanism, placement, governing load case)",
+  "phase": "j2-awaiting-joe",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Governing load case",
+      "idea": "Which walking series and statistic size plantarflexion, what inversion demand a concept must carry, standing and stairs.",
+      "state": "promising",
+      "why": "Walking at 1.4 and 1.6 m/s governs through the envelope row. The two torque series are 6 to 7 % apart at push-off; D sizes by the repo's rule, with no independent check. Stairs have no source.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Integrated geared modules",
+      "idea": "AKH70, AKE and AK units on the axis or through cranks and rods, alone or as a pair, any ratio.",
+      "state": "disproven",
+      "why": "Every scorable integrated module fails a walking row on both bases at every ratio, alone or as a pair (best AKE90-8: 1.86 on D, 2.18 on A).",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "One calf screw drive, inversion not driven",
+      "idea": "Frameless motor in line with a ball screw in the calf, a rod to a heel lever; inversion sprung or locked.",
+      "state": "promising",
+      "why": "One catalog kit fails (best 2.66 on D). The variant that works: RO60 lite kits stacked on one shaft, fixed screw, guided nut and rod. Four kits: 0.71 (D), 0.83 (A), 5.48 mm, about 2.24 kg. Screw life open (1.14).",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Two equal calf screw drives, two rods",
+      "idea": "Both hinges driven in parallel through two rods to the heel.",
+      "state": "disproven",
+      "why": "No stacked pair keeps 5 mm and clears itself; the heel has no room for two pins apart.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Unequal pair",
+      "idea": "A large drive for plantarflexion and a small one mostly for inversion.",
+      "state": "disproven",
+      "why": "A small inversion drive has the torque (68 to 82 N m) and no place beside a single-kit drive. Not placed beside the stack; what the undriven hinge is instead is not designed.",
+      "athena": "weakened",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Parallel spring",
+      "idea": "A one-way Achilles spring on A3 to A5, scored from the trials.",
+      "state": "abandoned",
+      "why": "Not adopted. A standing-neutral spring lowers the screw's required rating from 11.5 to 6.45 kN and is kept as one way to close screw life. The preloaded spring the rows prefer fails held-out subjects.",
+      "athena": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Remote drive across the knee",
+      "idea": "Rod or cable from the thigh or pelvis.",
+      "state": "pruned",
+      "why": "Crosses a knee that flexes 78 degrees in walking, 5.9 kN in the run, and the thigh is taken by the hip and knee drives.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Actuator in the foot",
+      "idea": "Motor and stage inside the foot.",
+      "state": "pruned",
+      "why": "The foot's inner volume is 0.37 l against 0.36 l for one housed motor; 2.8 times the swing inertia of a calf placement; takes every heel strike.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Cable instead of a rod",
+      "idea": "An Achilles tendon pulled by the screw.",
+      "state": "pruned",
+      "why": "Pulls only; needs a second cable or spring and a preload on a screw force already twice the knee's.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Hydraulic or pneumatic",
+      "idea": "Fluid drive.",
+      "state": "pruned",
+      "why": "No catalog entry and no rating method in the repo.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Series spring",
+      "idea": "A spring between drive and foot.",
+      "state": "pruned",
+      "why": "Changes the controller's problem, not the placement; moved to ideas.",
+      "athena": null,
+      "links": [
+        "experiments/dg-004-ankle/proposal.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "The ankle is power-limited: 134 N m at the 95th percentile of push-off at 1.6 m/s (D) with the joint moving; the envelope row binds every candidate.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "text": "No integrated geared module passes at any ratio, alone or paired; the AKH70s are out by 7 to 9 times.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "text": "The single motors that pass on D miss the calf's 5 mm rule by 15.7 and 17.4 mm; the kits that fit fail alone by 2.1 to 5.3 times.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "text": "The heel takes one pin and the calf does not take two stacked drives, so only plantarflexion is driven; the inversion hinge is undriven and not designed.",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "text": "Four RO60 lite kits on one shaft with a fixed screw and a rod to the heel pass on both bases (0.71, 0.83) and keep 5.48 mm; three pass on D only (0.90, 1.05).",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "text": "The cited 16 mm screw fails the life row (1.14 at best); a standing-neutral spring lowers the required rating from 11.5 to 6.45 kN.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    },
+    {
+      "text": "The reference drive is about 2.24 kg per ankle, of which 0.78 kg is catalog motor mass.",
+      "verdict": "upheld",
+      "links": [
+        "experiments/dg-004-ankle/package/claims.md"
+      ]
+    }
+  ],
+  "questions": [
+    "Accept the concept as the direction: stacked motors fixed in the upper calf, a fixed screw, a rod to the heel?",
+    "Is an ankle that cannot actively tilt sideways acceptable for v1?",
+    "Three kits or four as the reference?",
+    "Close the screw's life with a bigger screw or with a spring that is slack at standing?",
+    "Carry about 2.2 kg per ankle drive into the mass budget as an estimate?"
+  ],
+  "rounds": 4,
+  "clock": {
+    "p1-explore": {
+      "minutes": 50,
+      "turns": 30
+    },
+    "p2-execute": {
+      "minutes": 200,
+      "turns": 60
+    },
+    "p3-review": {
+      "minutes": 140,
+      "turns": 40
+    },
+    "p4-report": {
+      "minutes": 60,
+      "turns": 25
+    }
+  },
+  "updated_commit": "ef3058678e26"
+}

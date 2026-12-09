@@ -1,0 +1,479 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-004-ankle",
+  "round": 3,
+  "commit": "8752044d1fb19af17e095a42c9b83f46fea3e56e",
+  "scratch": "../freyja-athena-dg-004-ankle-r3",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-004-ankle/package/a1_demand.py",
+      "sha256": "8a2965069ba940a0eb2f553faaa3d62e2f2ae565767e459a9972226ed65d7396"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/a2_screen.py",
+      "sha256": "7824c0d7204d9e1c6a55b8d5935ddcedebcc9d4c44f17d87558cb722475c1fb5"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/a3_fit_survey.py",
+      "sha256": "0c22a37c20a269bb752f161e44768cf2f9b7188a79894d3539ba78bf15a61673"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/a4_lever.py",
+      "sha256": "72e1d119386f546274416bec5b310d07aa2ddf24fd13841e8fb3b0916cce578e"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/a5_tandem.py",
+      "sha256": "bdb6297878722b8dba4cd3e496ffd8520b83943864ad385c087c9d1546f279f0"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/a6_spring.py",
+      "sha256": "66beb775d0d1544daa9c5de882e44428b24768c3a8f909a4a608ec48d0046c6f"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/a7_slider.py",
+      "sha256": "1b65a6c70737419b052ed2e24fa63d0f5819918a5d1edbb3ffb4ebe695e68b67"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/anklegeom.py",
+      "sha256": "36a6d69daa026bec9fe73387157d3bb20b2b5d09ab18779ae1b793c13ed1085e"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/anklelib.py",
+      "sha256": "988db5447a61b70a5391166f045671db7cd360894540147f29491b6f05c9ef13"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/claims.md",
+      "sha256": "dd508650219b609334b45562ce0c216c531c85216af67ad7e1a0b214bf2485a7"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/data/ankle_trials.json",
+      "sha256": "e531617be9cbb446b782cfcdce309b023d503817cd8fa77781c1efc1a6d474ba"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/data/ankle_trials_0p5.npy",
+      "sha256": "59df7ac9419e70751d32a81e3ee08254a777aca073740d40775ba990b3b7b26f"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/data/ankle_trials_1p4.npy",
+      "sha256": "29f8e65d4c7db1326c825aa0a8ae47b764e3f19632ccfe0027cd6b6f102f627c"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/data/ankle_trials_1p6.npy",
+      "sha256": "035d63b900914103d494c1a098a44f6736a42124b707176c9299d9cfd7e11166"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/extract_ankle_trials.py",
+      "sha256": "47488f9e4ffdbde0fccb42e757d3c74a695b829e9f765106e412d5364bb53cb4"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a1_demand.json",
+      "sha256": "fe747b34d44f20a7dc74e11a2e966bf34278b19b3e306ddf682727763dd5fef7"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a2_screen.json",
+      "sha256": "0cb61528cb1fe5a7db97faa15df39fa24d54a1b7b2d90a077259991471dff58b"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a3_fit_survey.json",
+      "sha256": "e2fe3f17323bba52118b3602f8880a0ba4012f37626ecc5e0095cacd05caac8a"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a4_lever.json",
+      "sha256": "496ad260defe21326b67d2ca074dd3a3e120f04baa401df236a3857827e4be88"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a5_tandem.json",
+      "sha256": "945f63bd6aebae2581fae400c3515d3be4202b935ca804d06aa04791276027d8"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a6_spring.json",
+      "sha256": "30267a16f3c261aadaf045e6a383bc4334783673d4d0fffc3aa24854e20de90e"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/out/a7_slider.json",
+      "sha256": "35122462c8663c66623d749a7b188685051a8c2cbdd5dbb1f6647b0fd43efc11"
+    },
+    {
+      "path": "experiments/dg-004-ankle/package/sources.md",
+      "sha256": "80c78cc7ecf627578aac0d315ebe4cee3e469e96a8cb5826df742686fecb8ade"
+    },
+    {
+      "path": "experiments/dg-004-ankle/proposal.md",
+      "sha256": "64e6fb62c9da8802c3e8d5aab9f83845684371d7a7aede086fb33b547452e748"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/review-1.md",
+      "sha256": "6331af658b45442d6322201c8468e06d16f15c87153e45242a9a0b5e14c2d438"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/review-2.md",
+      "sha256": "31b248b85b6940691bbb3095fcd9fac6c40ba203a442ea5f061aeaa01e0c6ebe"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/test_a2_screen.py",
+      "sha256": "b214cf109060e5565e35687fb7043bc4ce1a49f9b088daf042e7d97d35c1a292"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/test_a4_lever.py",
+      "sha256": "79f21abf304e98adf90315ce1e0361026e0726338f726b62f1aa0c6e73d59cba"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/test_a5_tandem.py",
+      "sha256": "c0dcb39387493b201d54d88c5dfb6d357d4cfdc58c7ad45e681c8f2395daa0f3"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/test_a6_spring.py",
+      "sha256": "111f6c0449096e2b4b79242ca06f434a8da881487415c9d1323f31196af514ef"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/test_a7_slider.py",
+      "sha256": "b1e3bdbb43f8388c67fc9f668b915e06cbb0d2ee4250cd87fe881c97e5c3aeec"
+    },
+    {
+      "path": "experiments/dg-004-ankle/tests/test_ankle_package.py",
+      "sha256": "d79fb2316372622dabaa2d01e7e1e5c38c4b3093a6df85fe481875cd529f08c5"
+    }
+  ],
+  "included": [
+    {
+      "path": "data/envelope/cache/shank_R.npz",
+      "sha256": "723a6e0b2221ede98959a43d2baef3e5ee2d313c5f9bf7cd1154b051834b3f23"
+    },
+    {
+      "path": "data/envelope/cache/foot_R.npz",
+      "sha256": "3769224896a62fc03b2d048b5ff8ef63c738a472dc10339c2dfbed1d1492e427"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-002-knee/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a1_demand.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a2_screen.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a3_knee_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a4_holdout.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a4_lever.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a4_thigh_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/a5_a6_checks.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials_0p5.npy",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials_1p4.npy",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/data/knee_trials_1p6.npy",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/emit_knee_trials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/kneegeom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/kneelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a1_demand.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a2_screen.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a3_knee_fit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a4_holdout.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a4_lever.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a4_thigh_fit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/out/a5_a6_checks.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/package/sources.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/manifest-4.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/prompt-4.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/reviews/review-4.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-002-knee/tests/test_knee_package.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-004-ankle/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-004-ankle/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-004-ankle/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-004-ankle/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-004-ankle/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-004-ankle/responses/response-2.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/manifest-2.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-004-ankle/reviews/prompt-2.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-004-ankle/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 1641,
+    "paths_sha256": "04b57b0553f25dfb06282d3dd1b2254df10d3d394b77067d4425be9ede7f8f06"
+  },
+  "forbidden_found": []
+}
