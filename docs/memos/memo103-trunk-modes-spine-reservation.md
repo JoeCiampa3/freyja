@@ -127,4 +127,4 @@ written after that review and to it: 0005 sizes on the current modes and keeps t
   `test_ui_why` (2); none is under `experiments/`. Memo 99b lists 14 reds on main on the PC; I did not match them one by one.
 - `fy test` on the records, this memo and the hand-over (cloud, 2 workers; a container restart made every file rerun): 3524 passed, 15 failed,
   73 skipped in 202 files, 3586 s. The 15 failures are the baseline's 15, the same test ids in the same 10 files; nothing new is red. `fy state`
-  after it reran the 12 failing and 3 untraceable files and reused 187 (STATE line above).
+  after it reran 15 files (the 10 with failures and the 3 the tracer cannot follow among them) and reused 187 (STATE line above).
