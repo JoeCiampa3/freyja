@@ -23,13 +23,22 @@ Freyja's numbers as Fusion user parameters with short names, kept in step with t
 - The add-in never saves. Save the document yourself when you like the result.
 - A parameter the repo drops stays in the document and is logged as an orphan, because a feature may still use it. A name clash with one of your own is logged as a conflict and left alone.
 
+## The mesh's posture and the overlay
+
+The unprefixed joint names (`hjc_x`, `tjc_y`, ...) are **in the mesh's posture**: where the repo's registrations put each joint inside the
+MakeHuman sculpt (the trunk is the model posed in the sculpt stance; the legs and arms come from their registrations). The `zp_` names are the
+model's zero pose (the upright stack the sims start from).
+
+To overlay the body: Insert > Insert Mesh > `cad\workbench\mesh\freyja-body-v3-workbench.obj`, units **mm**, at the origin, no move. It is
+the sculpt converted to workbench axes, so it lands on the joints. `mesh_ref_x/y/z` is where the original MakeHuman OBJ's own origin lands, if
+you ever bring in another mesh exported from the same MakeHuman file: snap its origin to that point (the original is in decimetres).
+
 ## Joint sketches
 
 **Build Joint Sketches** (Utilities > Add-Ins, next to Sync Workbench) syncs, then builds each sketch listed under `sketches` in `workbench.yaml` that the document does not have yet:
 
-- `fy joints midline` on the XY plane: `ljc`, `tjc`, `cjc`;
-- `fy joints leg` on a plane offset from XY by `hjc_z`: `hjc`, `kjc`, `ajc`;
-- `fy joints arm` on a plane offset by `sjc_z`: `sjc`, `ejc`, `wjc`.
+- `fy joints midline` on the XY plane: `ljc`, `tjc`, `cjc` (mesh posture);
+- `fy joints hjc`, `kjc`, `ajc`, `sjc`, `ejc`, `wjc`: one plane each, offset from XY by the joint's `_z`, because in the mesh's posture the limbs splay.
 
 Each joint is a sketch point with a horizontal dimension `<point>_x` and a vertical dimension `<point>_y` from the sketch origin, so it follows the
 parameters on every sync. A coordinate that is exactly 0 (the spine's x at the zero pose) gets a coincident constraint onto the projected axis
