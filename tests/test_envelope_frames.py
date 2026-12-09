@@ -162,7 +162,7 @@ def test_the_trunk_example_poses_are_in_the_model_frame_and_their_margins_are_un
             assert rows[0, 0] == pytest.approx(10.0 + HJC_X, abs=1e-6), (name, kind)
     def binding(out):
         return float(out.split("binds at pose")[1].split("margin ")[1].split(" mm")[0])
-    want = {("pelvis", "pelvis_box"): (37.11, -11.75), ("thorax", "thorax_box"): (17.94, -33.96)}   # on the k of adr-0040 D6; memo 55 printed (37.12, -11.64), (17.51, -34.40) (memo 96)
+    want = {("pelvis", "pelvis_box"): (37.12, -11.67), ("thorax", "thorax_box"): (17.94, -33.96)}   # adr-0039 D2 (memo 97): the pelvis is no longer translated 11.85 mm at the hip, so its voxel phase moved (was 37.11, -11.75 at memo 96); memo 55 printed (37.12, -11.64), (17.51, -34.40)
     for (body, name), (ok, bad) in want.items():
         for kind, margin in (("feasible", ok), ("infeasible", bad)):
             r = cli("check", "--segment", body, "--shapes", str(EX / f"{name}_shapes.yaml"), "--poses", str(EX / f"{name}_{kind}_poses.csv"))

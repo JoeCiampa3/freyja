@@ -83,7 +83,7 @@ def exceeding(stretch: dict) -> list:
 
 
 def monte_carlo(sheet: dict, hjc_m, cjc_m, top_m, sd_hjc, sd_cjc, mode, n=MC_N, seed=MC_SEED) -> dict:
-    """Stretch per sub-segment under normal uncertainty in the mesh HJC and CJC heights (independent); the top is fixed."""
+    """Stretch per sub-segment under normal uncertainty in the HJC and CJC node heights in the mesh (independent); the top is fixed."""
     rng = np.random.default_rng(seed)
     hjc = hjc_m + sd_hjc * rng.standard_normal(n)
     cjc = cjc_m + sd_cjc * rng.standard_normal(n)

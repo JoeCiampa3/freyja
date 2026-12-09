@@ -86,69 +86,69 @@
    ],
    "length_mm": 409.105184207,
    "sheet_length_mm": 409.105184207,
-   "volume_conformed_l": 2.4793905048365974,
+   "volume_conformed_l": 2.479395588663197,
    "volume_profile_nominal_l": 2.4803186090500926
   },
   "thigh": {
    "areas": [
     {
-     "conformed_mm2": 28298.7517856889,
-     "relative": -0.0004889007010169728,
+     "conformed_mm2": 28209.494004171705,
+     "relative": -0.003641482977467606,
      "u": 0.1,
      "unconformed_mm2": 28312.593832661296
     },
     {
-     "conformed_mm2": 20669.445354129315,
-     "relative": -0.00016237027463108567,
+     "conformed_mm2": 20662.827454525708,
+     "relative": -0.00048249618706196326,
      "u": 0.2,
      "unconformed_mm2": 20672.802002667882
     },
     {
-     "conformed_mm2": 17697.938754474217,
-     "relative": 0.00020430670253334011,
+     "conformed_mm2": 17694.89831674572,
+     "relative": 3.247545413242713e-05,
      "u": 0.3,
      "unconformed_mm2": 17694.323685548465
     },
     {
-     "conformed_mm2": 15620.29681890448,
-     "relative": 0.0004516974518494505,
+     "conformed_mm2": 15606.964417239073,
+     "relative": -0.0004022187081254529,
      "u": 0.4,
      "unconformed_mm2": 15613.244356213676
     },
     {
-     "conformed_mm2": 14378.603521914181,
-     "relative": -0.00022374213864796588,
+     "conformed_mm2": 14379.397301809444,
+     "relative": -0.00016854885843534562,
      "u": 0.5,
      "unconformed_mm2": 14381.821341378754
     },
     {
-     "conformed_mm2": 13365.581646033199,
-     "relative": -0.0012596217395055385,
+     "conformed_mm2": 13367.072330624165,
+     "relative": -0.001148230635722885,
      "u": 0.6,
      "unconformed_mm2": 13382.438456440526
     },
     {
-     "conformed_mm2": 12099.59471775858,
-     "relative": 0.0002460546544944994,
+     "conformed_mm2": 12105.163881998855,
+     "relative": 0.0007064448319342025,
      "u": 0.7,
      "unconformed_mm2": 12096.618288525046
     },
     {
-     "conformed_mm2": 10618.659056523713,
-     "relative": 0.0008535845568431077,
+     "conformed_mm2": 10614.60079790126,
+     "relative": 0.0004710764955407647,
      "u": 0.8,
      "unconformed_mm2": 10609.602863365306
     },
     {
-     "conformed_mm2": 9083.66123185591,
-     "relative": 0.0005280631889317351,
+     "conformed_mm2": 9090.011621366491,
+     "relative": 0.0012275325719637664,
      "u": 0.9,
      "unconformed_mm2": 9078.867016387348
     }
    ],
    "length_mm": 399.61563096500004,
    "sheet_length_mm": 399.61563096500004,
-   "volume_conformed_l": 6.444133393847958,
+   "volume_conformed_l": 6.443311662647668,
    "volume_profile_nominal_l": 6.445778155195023
   }
  },
@@ -230,13 +230,13 @@
    "abdomen_ri_m10": 2728043.187888585,
    "abdomen_ri_p10": 1995452.0975640963,
    "abdomen_rr10": 1758212.4651985753,
-   "lumped": 22979788.76574009,
-   "lumped_hi": 23550507.171253957,
-   "lumped_lo": 22449246.13312438,
-   "lumped_msr10": 22895110.530828603,
-   "lumped_msr10_m10": 22612533.001895875,
-   "lumped_msr10_p10": 23187946.26618526,
-   "lumped_rr10": 22305047.122733787,
+   "lumped": 22978967.388588697,
+   "lumped_hi": 23549685.794102572,
+   "lumped_lo": 22448424.755972996,
+   "lumped_msr10": 22894289.15367721,
+   "lumped_msr10_m10": 22611711.624744482,
+   "lumped_msr10_p10": 23187124.88903387,
+   "lumped_rr10": 22304225.745582394,
    "pelvis_crotch": 9287191.820830006,
    "pelvis_crotch_ilio": 11985685.606007257,
    "pelvis_crotch_ilio_hi": 12648767.219050469,
@@ -251,9 +251,9 @@
    "pelvis_hjc_ri": 7648465.614397822,
    "pelvis_hjc_ri_m10": 7268688.776956357,
    "pelvis_hjc_ri_p10": 8001285.602151559,
-   "thigh_crotch": 4585492.529775827,
-   "thigh_in": 6444133.393847957,
-   "thigh_out": 5255616.678731463
+   "thigh_crotch": 4585081.841200133,
+   "thigh_in": 6443311.662647668,
+   "thigh_out": 5255703.728411907
   }
  },
  "diagnostics": {
@@ -268,10 +268,10 @@
  "example": {
   "feasible": {
    "feasible": true,
-   "margin_mm": 16.631931487544374,
+   "margin_mm": 12.96137350569661,
    "point_mm": [
-    -2.738841331159465,
-    -44.87471754113723,
+    -3.7303111394245487,
+    -44.76717619800516,
     -275.0
    ],
    "pose_index": 3,
@@ -279,7 +279,7 @@
   },
   "infeasible": {
    "feasible": false,
-   "margin_mm": -8.19028675950665,
+   "margin_mm": -11.89511085103654,
    "point_mm": [
     -3.7303111394245487,
     -69.76717619800516,
@@ -405,7 +405,7 @@
    "pass": true
   },
   {
-   "detail": "conformed length 399.616 mm vs sheet 399.616 mm (diff 0.0000); worst area change 0.126% over u = 0.1..0.9",
+   "detail": "conformed length 399.616 mm vs sheet 399.616 mm (diff 0.0000); worst area change 0.364% over u = 0.1..0.9",
    "gate": "3 thigh: length = sheet within 0.5 mm; matched-station areas within 1%",
    "pass": true
   },
@@ -435,7 +435,7 @@
    "pass": true
   },
   {
-   "detail": "feasible case: margin 16.63 mm at station 275.0 mm; infeasible case: margin -8.19 mm at station 275.0 mm (pose 3)",
+   "detail": "feasible case: margin 12.96 mm at station 275.0 mm; infeasible case: margin -11.90 mm at station 275.0 mm (pose 3)",
    "gate": "5 oracle CLI: margin and binding station, feasible and infeasible",
    "pass": true
   },
@@ -470,12 +470,12 @@
    "pass": true
   },
   {
-   "detail": "worst 0.083% over u = 0.1..0.9",
+   "detail": "worst 0.084% over u = 0.1..0.9",
    "gate": "3 pelvis: matched-station areas within 1% of the raster layers",
    "pass": true
   },
   {
-   "detail": "field 5.5640 l, raster 5.5675 l (-0.062%)",
+   "detail": "field 5.5640 l, raster 5.5675 l (-0.063%)",
    "gate": "3b pelvis: field volume within 1% of the raster accounting",
    "pass": true
   },
@@ -510,22 +510,22 @@
    "pass": true
   },
   {
-   "detail": "sum 52.7287 l against mesh 52.7155 l (+0.025%); remainder 0.0000 l; conform effect +0.0640 l; raster minus mesh +0.0022 l",
+   "detail": "sum 52.7270 l against mesh 52.7155 l (+0.022%); remainder 0.0000 l; conform effect +0.0640 l; raster minus mesh +0.0022 l",
    "gate": "7 closure: conformed bodies + remainder = mesh volume within 0.5%",
    "pass": true
   },
   {
-   "detail": "feasible: margin 37.33 mm at station 75.0 mm; infeasible: margin -11.83 mm at station 25.0 mm (pose 1); frame: model body frame of pelvis (origin at the lumbosacral joint); oracle = model + (-56.937, 0.000, 0.000) mm [model HJC x 56.937 mm; mesh hip line x 50.026 mm; mesh-to-model trunk shift -6.912 mm]",
+   "detail": "feasible: margin 37.12 mm at station 75.0 mm; infeasible: margin -11.67 mm at station 25.0 mm (pose 1); frame: model body frame of pelvis (origin at the lumbosacral joint); oracle = model + (-56.937, 0.000, 0.000) mm [model HJC x 56.937 mm; mesh hip line x 50.026 mm; mesh-to-model trunk shift -6.912 mm]",
    "gate": "5 oracle example pelvis_box: box in the pelvis, feasible and infeasible",
    "pass": true
   },
   {
-   "detail": "feasible: margin 17.76 mm at station 210.0 mm; infeasible: margin -34.05 mm at station 210.0 mm (pose 1); frame: model body frame of thorax (origin at the CJC); oracle = model + (-56.937, 0.000, 0.000) mm [model HJC x 56.937 mm; mesh hip line x 50.026 mm; mesh-to-model trunk shift -6.912 mm]",
+   "detail": "feasible: margin 17.94 mm at station 210.0 mm; infeasible: margin -33.96 mm at station 210.0 mm (pose 1); frame: model body frame of thorax (origin at the CJC); oracle = model + (-56.937, 0.000, 0.000) mm [model HJC x 56.937 mm; mesh hip line x 50.026 mm; mesh-to-model trunk shift -6.912 mm]",
    "gate": "5 oracle example thorax_box: box in the thorax, feasible and infeasible",
    "pass": true
   },
   {
-   "detail": "feasible in the union: margin 39.15 mm (the pelvis alone overruns its slab by 75.0 mm); infeasible: margin 34.83 mm, overrun 36.9 mm; frame: model body frame of pelvis (origin at the lumbosacral joint); oracle = model + (-56.937, 0.000, 0.000) mm [model HJC x 56.937 mm; mesh hip line x 50.026 mm; mesh-to-model trunk shift -6.912 mm]",
+   "detail": "feasible in the union: margin 39.35 mm (the pelvis alone overruns its slab by 75.0 mm); infeasible: margin 34.77 mm, overrun 36.9 mm; frame: model body frame of pelvis (origin at the lumbosacral joint); oracle = model + (-56.937, 0.000, 0.000) mm [model HJC x 56.937 mm; mesh hip line x 50.026 mm; mesh-to-model trunk shift -6.912 mm]",
    "gate": "5 oracle union query trunk_union: rod across the pelvis-abdomen plane, feasible and infeasible",
    "pass": true
   },
@@ -712,11 +712,11 @@
    },
    "shear_deg": {
     "shank": 7.143716856490402,
-    "thigh": 9.592133137908256
+    "thigh": 8.15169104518412
    },
    "shear_mm": {
     "shank": 51.27376587809274,
-    "thigh": 67.53348813066388
+    "thigh": 57.241601138416755
    },
    "sheet_nodes_mm": {
     "ajc": 65.45287073994474,
@@ -742,11 +742,11 @@
    },
    "shear_deg": {
     "shank": 6.79555086567635,
-    "thigh": 9.787626695720167
+    "thigh": 8.31993432646322
    },
    "shear_mm": {
     "shank": 48.750620498615056,
-    "thigh": 68.9367346164916
+    "thigh": 58.43961616099773
    },
    "sheet_nodes_mm": {
     "ajc": 65.45287073994474,
@@ -772,11 +772,11 @@
    },
    "shear_deg": {
     "shank": 7.143716856490402,
-    "thigh": 9.592133137908256
+    "thigh": 8.15169104518412
    },
    "shear_mm": {
     "shank": 51.27376587809274,
-    "thigh": 67.53348813066388
+    "thigh": 57.241601138416755
    },
    "sheet_nodes_mm": {
     "ajc": 65.45287073994474,
@@ -1083,210 +1083,210 @@
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.1089826109726777,
-      "normalised_ratio": 1.0721187370696765
+      "implied_density_kg_per_l": 1.1090222512647128,
+      "normalised_ratio": 1.0721570596722252
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.0632513692830832,
-      "normalised_ratio": 1.0279076551286592
+      "implied_density_kg_per_l": 1.0632893749239,
+      "normalised_ratio": 1.0279443974177007
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.0955532485708417,
-      "normalised_ratio": 1.0591357823186733
+      "implied_density_kg_per_l": 1.0955924088338462,
+      "normalised_ratio": 1.059173640848916
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.0999230489891076,
+    "ratio": 1.0999623654494801,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3548862575455125,
-    "volume_l": 22.97978876574009,
-    "volume_share": 0.4359209309416223
+    "sheet_mass_per_skin_volume_kg_per_l": 1.354934687598781,
+    "volume_l": 22.978967388588696,
+    "volume_share": 0.4359053496194379
    },
    "lumped_hi": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.0821077422968355,
-      "normalised_ratio": 1.046137220336618
+      "implied_density_kg_per_l": 1.0821454845657825,
+      "normalised_ratio": 1.0461737080085771
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.037484742614492,
-      "normalised_ratio": 1.0029975411474794
+      "implied_density_kg_per_l": 1.0375209285012144,
+      "normalised_ratio": 1.0030325241731723
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.0690038244487539,
-      "normalised_ratio": 1.0334688919832746
+      "implied_density_kg_per_l": 1.0690411096730166,
+      "normalised_ratio": 1.033504937803247
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.073267727974482,
+    "ratio": 1.0733051619172014,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3220522077759653,
-    "volume_l": 23.550507171253958,
-    "volume_share": 0.44674731847604715
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3220983189421993,
+    "volume_l": 23.549685794102572,
+    "volume_share": 0.4467317371538629
    },
    "lumped_lo": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.1351911771963046,
-      "normalised_ratio": 1.0974561000202432
+      "implied_density_kg_per_l": 1.1352327132998636,
+      "normalised_ratio": 1.097496255415332
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.0883791698892407,
-      "normalised_ratio": 1.0522001783699242
+      "implied_density_kg_per_l": 1.088418993163787,
+      "normalised_ratio": 1.0522386778724322
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.1214444389128566,
-      "normalised_ratio": 1.0841663193316615
+      "implied_density_kg_per_l": 1.1214854720298206,
+      "normalised_ratio": 1.084205988460016
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.1259175107463035,
+    "ratio": 1.1259587075308317,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3869062602534163,
-    "volume_l": 22.44924613312438,
-    "volume_share": 0.4258566679202468
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3869570064917678,
+    "volume_l": 22.448424755972997,
+    "volume_share": 0.4258410865980626
    },
    "lumped_msr10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.113084215545333,
-      "normalised_ratio": 1.0760839995281544
+      "implied_density_kg_per_l": 1.1131241496064472,
+      "normalised_ratio": 1.0761226061345555
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.0671838355228456,
-      "normalised_ratio": 1.031709401609468
+      "implied_density_kg_per_l": 1.0672221228185528,
+      "normalised_ratio": 1.031746416190863
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.0996051842544718,
-      "normalised_ratio": 1.0630530269398593
+      "implied_density_kg_per_l": 1.0996446347291224,
+      "normalised_ratio": 1.0630911660347744
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.1039911465071977,
+    "ratio": 1.1040307543367744,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "result",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.35989734393622,
-    "volume_l": 22.895110530828603,
-    "volume_share": 0.4343146056890534
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3599461328983518,
+    "volume_l": 22.89428915367721,
+    "volume_share": 0.43429902436686896
    },
    "lumped_msr10_m10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.1269938729506515,
-      "normalised_ratio": 1.0895312837172018
+      "implied_density_kg_per_l": 1.127034811338349,
+      "normalised_ratio": 1.089570861265201
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.0805198988083569,
-      "normalised_ratio": 1.044602158615462
+      "implied_density_kg_per_l": 1.0805591490151185,
+      "normalised_ratio": 1.044640104099626
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.1133464009391394,
-      "normalised_ratio": 1.0763374695740362
+      "implied_density_kg_per_l": 1.1133868435783563,
+      "normalised_ratio": 1.0763765678528119
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.117787172371149,
+    "ratio": 1.1178277763227094,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3768913017126205,
-    "volume_l": 22.612533001895876,
-    "volume_share": 0.42895417958891513
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3769413176987584,
+    "volume_l": 22.611711624744483,
+    "volume_share": 0.4289385982667307
    },
    "lumped_msr10_p10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.0990273072261847,
-      "normalised_ratio": 1.0624943592171927
+      "implied_density_kg_per_l": 1.0990662390007464,
+      "normalised_ratio": 1.0625319968542142
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.0537065935261363,
-      "normalised_ratio": 1.0186801588371026
+      "implied_density_kg_per_l": 1.0537439198666954,
+      "normalised_ratio": 1.0187162444066182
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.0857184998091691,
-      "normalised_ratio": 1.0496279520628737
+      "implied_density_kg_per_l": 1.0857569601345807,
+      "normalised_ratio": 1.049665133922264
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.0900490726597123,
+    "ratio": 1.0900876863906714,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3427234841148414,
-    "volume_l": 23.18794626618526,
-    "volume_share": 0.43986962743755453
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3427710485453506,
+    "volume_l": 23.187124889033868,
+    "volume_share": 0.4398540461153701
    },
    "lumped_rr10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 25.484186145031053,
       "expected_tissue_ratio": 1.0259339856287057,
-      "implied_density_kg_per_l": 1.1425300294056326,
-      "normalised_ratio": 1.1045510002327044
+      "implied_density_kg_per_l": 1.1425721043053239,
+      "normalised_ratio": 1.1045916765137145
      },
      "f=0.35": {
       "expected_mass_kg": 24.43329187100916,
       "expected_tissue_ratio": 1.0700601785589723,
-      "implied_density_kg_per_l": 1.0954153890177718,
-      "normalised_ratio": 1.0590025053777479
+      "implied_density_kg_per_l": 1.095455728870053,
+      "normalised_ratio": 1.059041504286345
      },
      "nominal": {
       "expected_mass_kg": 25.175582233778286,
       "expected_tissue_ratio": 1.0385099506138318,
-      "implied_density_kg_per_l": 1.1286944203816,
-      "normalised_ratio": 1.0911753029704854
+      "implied_density_kg_per_l": 1.1287359857700776,
+      "normalised_ratio": 1.0912154866770283
      }
     },
     "mass_kg_sheet": 31.135,
     "mass_share": 0.4794794794794795,
-    "ratio": 1.1331964099989118,
+    "ratio": 1.133238141178009,
     "reference_density_kg_per_l": 1.034384133611691,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3958724152735162,
-    "volume_l": 22.305047122733786,
-    "volume_share": 0.4231212482220447
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3959238197796058,
+    "volume_l": 22.304225745582393,
+    "volume_share": 0.4231056668998603
    },
    "pelvis_crotch": {
     "cases": {
@@ -1712,577 +1712,577 @@
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 2.3941302223933136,
-      "implied_density_kg_per_l": 0.9656124026138824
+      "implied_density_kg_per_l": 0.9656104226934373
      },
      "f=0.35": {
       "expected_mass_kg": 2.2954032029131777,
-      "implied_density_kg_per_l": 0.9257933344648566
+      "implied_density_kg_per_l": 0.9257914361906154
      },
      "nominal": {
       "expected_mass_kg": 2.3651382056785444,
-      "implied_density_kg_per_l": 0.9539191995229559
+      "implied_density_kg_per_l": 0.9539172435786029
      }
     },
     "inner_volume_l": {
-     "t10": 1.4751077866843436,
-     "t3": 2.1537479820694214,
-     "t5": 1.9451988798172193,
-     "t8": 1.654485958655722
+     "t10": 1.4751069913930175,
+     "t3": 2.1537465717599393,
+     "t5": 1.945195840175022,
+     "t8": 1.6544812437802137
     },
     "mass_kg_sheet": 2.925,
     "mass_share": 0.04504504504504504,
-    "ratio": 0.9577240684533389,
+    "ratio": 0.9577221047073693,
     "reference_density_kg_per_l": 1.09,
     "role": "result",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.1797254181195511,
-    "volume_l": 2.4793905048365974,
-    "volume_share": 0.04703342698465312
+    "sheet_mass_per_skin_volume_kg_per_l": 1.1797229991753986,
+    "volume_l": 2.479395588663197,
+    "volume_share": 0.04703352342359112
    },
    "thigh": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 7.76762249932053,
       "expected_tissue_ratio": 1.0414222820190073,
-      "implied_density_kg_per_l": 1.2053789120405347,
-      "normalised_ratio": 1.1479799162290807
+      "implied_density_kg_per_l": 1.2055326369435124,
+      "normalised_ratio": 1.1481263208985832
      },
      "f=0.35": {
       "expected_mass_kg": 7.447308169451643,
       "expected_tissue_ratio": 1.0862146382348783,
-      "implied_density_kg_per_l": 1.1556725651522655,
-      "normalised_ratio": 1.1006405382402529
+      "implied_density_kg_per_l": 1.1558199508839864,
+      "normalised_ratio": 1.1007809056037965
      },
      "nominal": {
       "expected_mass_kg": 7.673559511757056,
       "expected_tissue_ratio": 1.0541881035405305,
-      "implied_density_kg_per_l": 1.1907822266812167,
-      "normalised_ratio": 1.1340783111249682
+      "implied_density_kg_per_l": 1.190934090033425,
+      "normalised_ratio": 1.1342229428889765
      }
     },
     "inner_volume_l": {
-     "t10": 4.795724304926758,
-     "t3": 5.930573466080183,
-     "t5": 5.592407473226451,
-     "t8": 5.1060037181334135
+     "t10": 4.795182990335851,
+     "t3": 5.930240371672431,
+     "t5": 5.592098948069198,
+     "t8": 5.105610363126913
     },
     "mass_kg_sheet": 9.49,
     "mass_share": 0.14614614614614616,
-    "ratio": 1.195531864071278,
+    "ratio": 1.1956843331562896,
     "reference_density_kg_per_l": 1.05,
     "role": "non_result",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.4726572868680605,
-    "volume_l": 6.444133393847958,
-    "volume_share": 0.12224362272408064
+    "sheet_mass_per_skin_volume_kg_per_l": 1.4728450984319446,
+    "volume_l": 6.443311662647668,
+    "volume_share": 0.12222803468567585
    },
    "thigh_crotch": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 7.76762249932053,
       "expected_tissue_ratio": 1.0414222820190073,
-      "implied_density_kg_per_l": 1.693955981583568,
-      "normalised_ratio": 1.6132914110319696
+      "implied_density_kg_per_l": 1.6941077102535154,
+      "normalised_ratio": 1.613435914527157
      },
      "f=0.35": {
       "expected_mass_kg": 7.447308169451643,
       "expected_tissue_ratio": 1.0862146382348783,
-      "implied_density_kg_per_l": 1.6241021266729057,
-      "normalised_ratio": 1.5467639301646723
+      "implied_density_kg_per_l": 1.624247598490484,
+      "normalised_ratio": 1.546902474752842
      },
      "nominal": {
       "expected_mass_kg": 7.673559511757056,
       "expected_tissue_ratio": 1.0541881035405305,
-      "implied_density_kg_per_l": 1.6734428116345,
-      "normalised_ratio": 1.5937550586995242
+      "implied_density_kg_per_l": 1.6735927029273097,
+      "normalised_ratio": 1.5938978123117233
      }
     },
     "mass_kg_sheet": 9.49,
     "mass_share": 0.14614614614614616,
-    "ratio": 1.6801176228385781,
+    "ratio": 1.680268111998296,
     "reference_density_kg_per_l": 1.05,
     "role": "non_result",
-    "sheet_mass_per_skin_volume_kg_per_l": 2.0695704852590704,
-    "volume_l": 4.585492529775827,
-    "volume_share": 0.08698566347945959
+    "sheet_mass_per_skin_volume_kg_per_l": 2.0697558579490956,
+    "volume_l": 4.585081841200133,
+    "volume_share": 0.08697787281836743
    },
    "thigh_in": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 7.76762249932053,
       "expected_tissue_ratio": 1.0414222820190073,
-      "implied_density_kg_per_l": 1.2053789120405347,
-      "normalised_ratio": 1.1479799162290807
+      "implied_density_kg_per_l": 1.2055326369435124,
+      "normalised_ratio": 1.1481263208985832
      },
      "f=0.35": {
       "expected_mass_kg": 7.447308169451643,
       "expected_tissue_ratio": 1.0862146382348783,
-      "implied_density_kg_per_l": 1.1556725651522655,
-      "normalised_ratio": 1.1006405382402529
+      "implied_density_kg_per_l": 1.1558199508839864,
+      "normalised_ratio": 1.1007809056037965
      },
      "nominal": {
       "expected_mass_kg": 7.673559511757056,
       "expected_tissue_ratio": 1.0541881035405305,
-      "implied_density_kg_per_l": 1.1907822266812167,
-      "normalised_ratio": 1.1340783111249682
+      "implied_density_kg_per_l": 1.190934090033425,
+      "normalised_ratio": 1.1342229428889765
      }
     },
     "mass_kg_sheet": 9.49,
     "mass_share": 0.14614614614614616,
-    "ratio": 1.195531864071278,
+    "ratio": 1.1956843331562896,
     "reference_density_kg_per_l": 1.05,
     "role": "non_result",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.4726572868680605,
-    "volume_l": 6.444133393847958,
-    "volume_share": 0.12224362272408064
+    "sheet_mass_per_skin_volume_kg_per_l": 1.4728450984319446,
+    "volume_l": 6.443311662647668,
+    "volume_share": 0.12222803468567585
    },
    "thigh_out": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 7.76762249932053,
       "expected_tissue_ratio": 1.0414222820190073,
-      "implied_density_kg_per_l": 1.4779659503621532,
-      "normalised_ratio": 1.4075866193925266
+      "implied_density_kg_per_l": 1.4779414709640868,
+      "normalised_ratio": 1.4075633056800825
      },
      "f=0.35": {
       "expected_mass_kg": 7.447308169451643,
       "expected_tissue_ratio": 1.0862146382348783,
-      "implied_density_kg_per_l": 1.4170189008626832,
-      "normalised_ratio": 1.3495418103454127
+      "implied_density_kg_per_l": 1.416995430924331,
+      "normalised_ratio": 1.3495194580231724
      },
      "nominal": {
       "expected_mass_kg": 7.673559511757056,
       "expected_tissue_ratio": 1.0541881035405305,
-      "implied_density_kg_per_l": 1.4600683384712156,
-      "normalised_ratio": 1.3905412747344912
+      "implied_density_kg_per_l": 1.4600441555094548,
+      "normalised_ratio": 1.390518243342338
      }
     },
     "mass_kg_sheet": 9.49,
     "mass_share": 0.14614614614614616,
-    "ratio": 1.465892069307185,
+    "ratio": 1.4658677898875692,
     "reference_density_kg_per_l": 1.05,
     "role": "non_result",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.8056872447346335,
-    "volume_l": 5.255616678731463,
-    "volume_share": 0.09969775347459124
+    "sheet_mass_per_skin_volume_kg_per_l": 1.8056573373224658,
+    "volume_l": 5.255703728411907,
+    "volume_share": 0.09969940478558127
    },
    "thigh_pelvis_crotch": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.2624685335380617,
-      "normalised_ratio": 1.2178153056637249
+      "implied_density_kg_per_l": 1.2625247150862584,
+      "normalised_ratio": 1.2178695000832074
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.2104079754540182,
-      "normalised_ratio": 1.1675961178013035
+      "implied_density_kg_per_l": 1.2104618402373408,
+      "normalised_ratio": 1.1676480773993638
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.247180514330144,
-      "normalised_ratio": 1.2030680202541577
+      "implied_density_kg_per_l": 1.2472360155409181,
+      "normalised_ratio": 1.2031215583995993
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.2521551058803788,
+    "ratio": 1.2522108284671698,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.5424058499655753,
-    "volume_l": 18.458176880381657,
-    "volume_share": 0.35014706754733577
+    "sheet_mass_per_skin_volume_kg_per_l": 1.5424744891009647,
+    "volume_l": 18.457355503230275,
+    "volume_share": 0.3501314862251515
    },
    "thigh_pelvis_crotch_ilio": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1014430326174374,
-      "normalised_ratio": 1.0624852404669813
+      "implied_density_kg_per_l": 1.101485796211005,
+      "normalised_ratio": 1.0625264915218695
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0560227013754815,
-      "normalised_ratio": 1.0186714161178274
+      "implied_density_kg_per_l": 1.0560637015218917,
+      "normalised_ratio": 1.0187109660982874
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.0881049716743327,
-      "normalised_ratio": 1.0496189437372982
+      "implied_density_kg_per_l": 1.088147217416863,
+      "normalised_ratio": 1.0496596952574238
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.0924450633737024,
+    "ratio": 1.09248747762056,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.345674867754429,
-    "volume_l": 21.156670665558913,
-    "volume_share": 0.4013368297756295
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3457271136640356,
+    "volume_l": 21.155849288407524,
+    "volume_share": 0.4013212484534452
    },
    "thigh_pelvis_crotch_ilio_hi": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.0679712216904451,
-      "normalised_ratio": 1.0301973199586285
+      "implied_density_kg_per_l": 1.0680114256382829,
+      "normalised_ratio": 1.0302361019018804
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.023931171311458,
-      "normalised_ratio": 0.9877149562489945
+      "implied_density_kg_per_l": 1.0239697173645397,
+      "normalised_ratio": 0.9877521389368545
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.055038491791071,
-      "normalised_ratio": 1.0177220178048911
+      "implied_density_kg_per_l": 1.0550782088842183,
+      "normalised_ratio": 1.0177603301133935
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.059246692212848,
+    "ratio": 1.059286567724375,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3047810825936619,
-    "volume_l": 21.819752278602124,
-    "volume_share": 0.41391532459969893
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3048302012866742,
+    "volume_l": 21.818930901450734,
+    "volume_share": 0.41389974327751455
    },
    "thigh_pelvis_crotch_ilio_lo": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1425729246672727,
-      "normalised_ratio": 1.1021603774925457
+      "implied_density_kg_per_l": 1.1426189416988,
+      "normalised_ratio": 1.1022047669120254
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0954565154026432,
-      "normalised_ratio": 1.0567104650186265
+      "implied_density_kg_per_l": 1.095500634824623,
+      "normalised_ratio": 1.0567530239465812
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.128736796197752,
-      "normalised_ratio": 1.0888136297727509
+      "implied_density_kg_per_l": 1.1287822559803316,
+      "normalised_ratio": 1.0888574816530525
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1332389548382118,
+    "ratio": 1.133284595944864,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3959248220470173,
-    "volume_l": 20.395081132127814,
-    "volume_share": 0.3868896639729726
+    "sheet_mass_per_skin_volume_kg_per_l": 1.395981042805587,
+    "volume_l": 20.39425975497642,
+    "volume_share": 0.38687408265078815
    },
    "thigh_pelvis_crotch_ri": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1341341896418915,
-      "normalised_ratio": 1.0940201186256187
+      "implied_density_kg_per_l": 1.1341795294313832,
+      "normalised_ratio": 1.094063854756961
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0873657694504737,
-      "normalised_ratio": 1.048905886929717
+      "implied_density_kg_per_l": 1.0874092395579242,
+      "normalised_ratio": 1.0489478195092514
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1204002510802626,
-      "normalised_ratio": 1.080771946379674
+      "implied_density_kg_per_l": 1.120445041821953,
+      "normalised_ratio": 1.0808151528829124
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1248691579929868,
+    "ratio": 1.1249141273901664,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3856148983351129,
-    "volume_l": 20.546834502290757,
-    "volume_share": 0.38976838801475244
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3856702916813155,
+    "volume_l": 20.546013125139364,
+    "volume_share": 0.389752806692568
    },
    "thigh_pelvis_crotch_ri_m10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1554916191452067,
-      "normalised_ratio": 1.1146221406545402
+      "implied_density_kg_per_l": 1.1555386826797553,
+      "normalised_ratio": 1.1146675395624648
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.1078424802113842,
-      "normalised_ratio": 1.0686583410399202
+      "implied_density_kg_per_l": 1.1078876029816214,
+      "normalised_ratio": 1.0687018678279303
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1414990501434483,
-      "normalised_ratio": 1.101124485668921
+      "implied_density_kg_per_l": 1.1415455437562911,
+      "normalised_ratio": 1.1011693348131424
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1460521132038466,
+    "ratio": 1.14609879226437,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.4117080827044861,
-    "volume_l": 20.167058862097374,
-    "volume_share": 0.3825641376924489
+    "sheet_mass_per_skin_volume_kg_per_l": 1.411765582015621,
+    "volume_l": 20.166237484945984,
+    "volume_share": 0.3825485563702645
    },
    "thigh_pelvis_crotch_ri_p10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.114988147086927,
-      "normalised_ratio": 1.0755512672864245
+      "implied_density_kg_per_l": 1.1150319689484118,
+      "normalised_ratio": 1.0755935391785323
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0690092544235488,
-      "normalised_ratio": 1.031198637707603
+      "implied_density_kg_per_l": 1.0690512691979623,
+      "normalised_ratio": 1.0312391664289022
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1014860599010432,
-      "normalised_ratio": 1.0625267458852503
+      "implied_density_kg_per_l": 1.1015293510962643,
+      "normalised_ratio": 1.0625685058806404
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1058795243461066,
+    "ratio": 1.105922988215621,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3622234495536476,
-    "volume_l": 20.899654905609363,
-    "volume_share": 0.3964613041349887
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3622769883894406,
+    "volume_l": 20.898833528457978,
+    "volume_share": 0.3964457228128044
    },
    "thigh_pelvis_hjc": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.2631595993542868,
-      "normalised_ratio": 1.2184819286375754
+      "implied_density_kg_per_l": 1.2632721390021207,
+      "normalised_ratio": 1.218590487783396
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.2110705437108114,
-      "normalised_ratio": 1.1682352511679848
+      "implied_density_kg_per_l": 1.2111784425484253,
+      "normalised_ratio": 1.1683393336479984
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.2478632115991999,
-      "normalised_ratio": 1.203726570674469
+      "implied_density_kg_per_l": 1.2479743884342176,
+      "normalised_ratio": 1.2038338152098558
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.2528405262035773,
+    "ratio": 1.2529521464863058,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.543250151371385,
-    "volume_l": 18.44807854041069,
-    "volume_share": 0.34995550452619645
+    "sheet_mass_per_skin_volume_kg_per_l": 1.5433876453417779,
+    "volume_l": 18.44643507801011,
+    "volume_share": 0.34992432844938687
    },
    "thigh_pelvis_hjc_ilio": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1019695017757132,
-      "normalised_ratio": 1.0629930885296268
+      "implied_density_kg_per_l": 1.1020551509757102,
+      "normalised_ratio": 1.0630757083366975
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0565274604653747,
-      "normalised_ratio": 1.0191583219923226
+      "implied_density_kg_per_l": 1.0566095777395985,
+      "normalised_ratio": 1.01923753479704
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.088625065489073,
-      "normalised_ratio": 1.050120641950874
+      "implied_density_kg_per_l": 1.0887096775094651,
+      "normalised_ratio": 1.0502022612631492
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.0929672316710588,
+    "ratio": 1.0930521811808813,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3463180751595873,
-    "volume_l": 21.146563004158786,
-    "volume_share": 0.4011450899292757
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3464227160465565,
+    "volume_l": 21.14491954175821,
+    "volume_share": 0.40111391385246625
    },
    "thigh_pelvis_hjc_ilio_hi": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.0684660234969787,
-      "normalised_ratio": 1.0306746207366353
+      "implied_density_kg_per_l": 1.0685465436454913,
+      "normalised_ratio": 1.0307522929056185
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.024405568919784,
-      "normalised_ratio": 0.9881725745206916
+      "implied_density_kg_per_l": 1.0244827686498013,
+      "normalised_ratio": 0.9882470437136344
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.0555273017337905,
-      "normalised_ratio": 1.0181935386499583
+      "implied_density_kg_per_l": 1.0556068468135829,
+      "normalised_ratio": 1.0182702702381827
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.0597374518571407,
+    "ratio": 1.0598173142160099,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.305385600790113,
-    "volume_l": 21.809647649528163,
-    "volume_share": 0.4137236422758253
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3054839753197007,
+    "volume_l": 21.808004187127587,
+    "volume_share": 0.41369246619901584
    },
    "thigh_pelvis_hjc_ilio_lo": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1431391314897212,
-      "normalised_ratio": 1.1027065577071264
+      "implied_density_kg_per_l": 1.1432313002200496,
+      "normalised_ratio": 1.1027954664502084
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0959993734901454,
-      "normalised_ratio": 1.0572341223377606
+      "implied_density_kg_per_l": 1.0960877414480892,
+      "normalised_ratio": 1.0573193647409216
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1292961464684945,
-      "normalised_ratio": 1.089353195950316
+      "implied_density_kg_per_l": 1.1293871990701574,
+      "normalised_ratio": 1.0894410280419522
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1338005361726204,
+    "ratio": 1.1338919519530675,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3966165784686904,
-    "volume_l": 20.384979269840628,
-    "volume_share": 0.38669803413436243
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3967291845139627,
+    "volume_l": 20.38333580744005,
+    "volume_share": 0.3866668580575529
    },
    "thigh_pelvis_hjc_ri": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1346920747521567,
-      "normalised_ratio": 1.0945582714651028
+      "implied_density_kg_per_l": 1.134782886326753,
+      "normalised_ratio": 1.0946458710547453
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0879006489891816,
-      "normalised_ratio": 1.0494218478995316
+      "implied_density_kg_per_l": 1.0879877157565778,
+      "normalised_ratio": 1.0495058351349622
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1209513804116271,
-      "normalised_ratio": 1.081303582390637
+      "implied_density_kg_per_l": 1.1210410922922034,
+      "normalised_ratio": 1.0813901211821895
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1254224855974029,
+    "ratio": 1.1255125553090692,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.3862964878043333,
-    "volume_l": 20.536732402093737,
-    "volume_share": 0.3895767536630514
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3864074357608018,
+    "volume_l": 20.53508893969316,
+    "volume_share": 0.38954557758624186
    },
    "thigh_pelvis_hjc_ri_m10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1560707877347343,
-      "normalised_ratio": 1.1151808241814152
+      "implied_density_kg_per_l": 1.1561650536464905,
+      "normalised_ratio": 1.1152717559290901
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.1083977655601063,
-      "normalised_ratio": 1.0691939860708415
+      "implied_density_kg_per_l": 1.1084881442177694,
+      "normalised_ratio": 1.069281168055726
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1420712052191448,
-      "normalised_ratio": 1.1016764037483706
+      "implied_density_kg_per_l": 1.142164329606157,
+      "normalised_ratio": 1.101766234346775
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.1466265504173505,
+    "ratio": 1.1467200462468152,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.4124156750102523,
-    "volume_l": 20.15695556465227,
-    "volume_share": 0.3823724806292467
+    "sheet_mass_per_skin_volume_kg_per_l": 1.412530843261882,
+    "volume_l": 20.155312102251692,
+    "volume_share": 0.38234130455243714
    },
    "thigh_pelvis_hjc_ri_p10": {
     "cases": {
      "f=0.15": {
       "expected_mass_kg": 23.302867497961586,
       "expected_tissue_ratio": 1.0281978720886074,
-      "implied_density_kg_per_l": 1.1155273728740596,
-      "normalised_ratio": 1.0760714207788353
+      "implied_density_kg_per_l": 1.115615142659944,
+      "normalised_ratio": 1.0761560861671484
      },
      "f=0.35": {
       "expected_mass_kg": 22.34192450835493,
       "expected_tissue_ratio": 1.072421436479515,
-      "implied_density_kg_per_l": 1.0695262440957483,
-      "normalised_ratio": 1.0316973415714608
+      "implied_density_kg_per_l": 1.0696103945090187,
+      "normalised_ratio": 1.0317785156035548
      },
      "nominal": {
       "expected_mass_kg": 23.020678535271166,
       "expected_tissue_ratio": 1.040801587940016,
-      "implied_density_kg_per_l": 1.1020187558666619,
-      "normalised_ratio": 1.0630406005144644
+      "implied_density_kg_per_l": 1.102105462793444,
+      "normalised_ratio": 1.0631242406367623
      }
     },
     "mass_kg_sheet": 28.47,
     "mass_share": 0.4384384384384384,
-    "ratio": 1.106414345060163,
+    "ratio": 1.106501397832266,
     "reference_density_kg_per_l": 1.0366666666666668,
     "role": "sensitivity",
-    "sheet_mass_per_skin_volume_kg_per_l": 1.362882242217727,
-    "volume_l": 20.889552389847474,
-    "volume_share": 0.3962696619001244
+    "sheet_mass_per_skin_volume_kg_per_l": 1.3629894739051724,
+    "volume_l": 20.887908927446894,
+    "volume_share": 0.39623848582331483
    }
   },
   "stature_mesh_m": 1.69895,
@@ -3438,9 +3438,9 @@
    },
    "segment": "thigh",
    "shear_mm": {
-    "nominal": 68.9367346164916,
-    "p2_5": 53.813775207487865,
-    "p97_5": 83.96090648784556
+    "nominal": 58.43961616099773,
+    "p2_5": 43.921942099345785,
+    "p97_5": 73.80371073565544
    },
    "spread": {
     "area_t0": {
@@ -4082,11 +4082,11 @@
   },
   "shear_deg": {
    "shank": 6.79555086567635,
-   "thigh": 9.787626695720167
+   "thigh": 8.31993432646322
   },
   "shear_mm": {
    "shank": 48.750620498615056,
-   "thigh": 68.9367346164916
+   "thigh": 58.43961616099773
   },
   "sheet_nodes_mm": {
    "ajc": 65.45287073994474,

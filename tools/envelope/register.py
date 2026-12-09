@@ -4,6 +4,11 @@ Monte Carlo over the mesh node heights.
 Heights are millimetres above the floor (sheet) or above the mesh's sole plane (mesh). The conform moves every vertex by (a) a piecewise-linear
 map of its height through the nodes sole, AJC, KJC, HJC (slope 1 outside) and (b) a horizontal translation that depends on height only, linear
 between the nodes. Both leave every horizontal cross-section unchanged in shape and size.
+
+Registration at the hip is mesh-native (adr-0039 D2): the shear's lateral target at the HJC node is the hip-plane section's own centroid, so
+the sculpt is not moved sideways at or above the hip and the pelvis and thigh bodies stay one surface. The knee and ankle section centres go to
+the vertical leg line (x of the knee section, y the sheet's lateral HJC offset), and the thigh frame's origin is the model's HJC on that line,
+placed in the unmoved sculpt. `centroids["hjc"]` is that hip-plane section centroid, a soft-tissue centroid and not a joint centre (D3).
 """
 from __future__ import annotations
 
@@ -22,6 +27,9 @@ ROBUST_RADIUS_MM = 5.0             # gate 2: robust minimum inscribed radius wit
 ROBUST_VOLUME = 0.10               # gate 2: robust interior volume within this fraction of nominal (the brief; provisional)
 DUMAS_GT_ABOVE_HJC_MM = 8.0        # Dumas 2007 Table 1B (female), greater trochanter Y in the thigh frame (up), unscaled; times the pelvis scale it is the expected trochanterion-above-HJC offset (brief 5, step 0)
 TROCH_OFFSET_FLAG_MM = 10.0        # brief 5: flag when the ANSUR trochanterion, scaled, is more than this from the HJC plus the expected offset (the old 20 mm flag assumed zero offset)
+
+HIP_LATERAL_TARGET = "section"    # adr-0039 D2: the shear's lateral target at the HJC node. "model" (the sheet's lateral offset, the rejected status quo) is kept for the hip report's comparison
+HIP_TARGETS = ("section", "model")
 
 # Values the brief asks to be asserted from the sheet pull (ISB frame, metres in the snapshot)
 EXPECTED = {"rasis": (0.087, -0.013, 0.119), "mpsis": (-0.108, -0.013, 0.0), "hjc_dumas": (0.054, -0.093, 0.088)}
@@ -141,9 +149,10 @@ class Registration:
     axial: AxialMap
     shear: Shear
     target_xy: tuple            # the common vertical line (x*, y*) of the three section centres, mm, mesh frame (y from the midplane)
-    centroids: dict             # node name -> (x, y) of the right-of-midplane section centroid before the shear
+    centroids: dict             # node name -> (x, y) of the right-of-midplane section centroid before the shear ("hjc": the hip-plane section centroid, not a joint centre)
     sigmas: dict                # node name -> SD of the mesh height used in the Monte Carlo, mm
     knee_source: str = ""       # where the mesh KJC height came from
+    hip_target: str = HIP_LATERAL_TARGET     # the shear's lateral target at the HJC node: "section" (adr-0039 D2) or "model" (the rejected status quo)
 
     def apply(self, V):
         """Conformed vertices (sheet frame, floor at z = 0, y from the midplane)."""
@@ -174,13 +183,16 @@ class Registration:
         return (self.shear.dx[i], self.shear.dy[i])
 
 
-def make_registration(sh: SheetNodes, mesh_nodes: dict, centroids: dict, sigmas: dict) -> Registration:
+def make_registration(sh: SheetNodes, mesh_nodes: dict, centroids: dict, sigmas: dict, hip_target: str = HIP_LATERAL_TARGET) -> Registration:
+    if hip_target not in HIP_TARGETS:
+        raise ValueError(f"hip_target {hip_target!r} is not one of {HIP_TARGETS}")
     names = ("ajc", "kjc", "hjc")
     axial = AxialMap(tuple(mesh_nodes[n] for n in names), (sh.ajc, sh.kjc, sh.hjc))
     xs = centroids["kjc"][0]            # the knee section keeps its anterior-posterior position; the line is vertical through it
-    ys = sh.lateral_y                   # the hip's lateral position is the sheet's (pelvis factor x Dumas), from the midplane
-    shear = Shear(tuple(mesh_nodes[n] for n in names), tuple(xs - centroids[n][0] for n in names), tuple(ys - centroids[n][1] for n in names))
-    return Registration(sh, mesh_nodes, axial, shear, (xs, ys), centroids, sigmas)
+    ys = sh.lateral_y                   # the model's HJC, from the midplane (adr-0039 D1): the leg line, and the thigh frame's origin
+    lateral = {"ajc": ys, "kjc": ys, "hjc": ys if hip_target == "model" else centroids["hjc"][1]}     # D2: the hip-plane section stays where the sculpt has it
+    shear = Shear(tuple(mesh_nodes[n] for n in names), tuple(xs - centroids[n][0] for n in names), tuple(lateral[n] - centroids[n][1] for n in names))
+    return Registration(sh, mesh_nodes, axial, shear, (xs, ys), centroids, sigmas, hip_target=hip_target)
 
 
 def diagnostics(sh: SheetNodes, ansur: dict) -> dict:

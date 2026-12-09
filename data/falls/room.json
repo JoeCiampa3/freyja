@@ -2,7 +2,7 @@
  "arguments": {},
  "baseline_mesh": "data/makehuman/freyja-body-v3.obj",
  "generated_by": "analysis/fall_room.py",
- "inputs": "sha256:994d4139b6a9",
+ "inputs": "sha256:1af968e87ea7",
  "registry_ties": {
   "pelvis": {
    "ledger_inner_volume_t5_l": 5.1244,
@@ -57,68 +57,82 @@
    ],
    "outcome": "answered",
    "ray_origin_mm": [
-    1.19,
-    -61.82
+    0.19,
+    -85.82
    ],
    "reading_a": {
     "beside_the_ray": {
-     "gap_mm": 14.75,
+     "gap_mm": 38.75,
      "occupant": "part.spine.m1"
     },
-    "claim_released_kg": 0.15,
+    "claim_released_kg": 0.0,
     "clearance_mm": 5.0,
-    "label": "ledger ray r_post through the section's centre, at the support vertex's side",
-    "lowest_cap_kN": 20,
+    "label": "ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side",
+    "lowest_cap_kN": 40,
     "occupant": "part.spine.m2",
     "occupant_file": "data/envelope/reserved/thorax.yaml",
     "occupant_status": "reserved",
-    "room_mm": 61.95,
-    "s_res_mm": 57,
-    "skin_to_occupant_mm": 71.95
+    "room_mm": 56.28,
+    "s_res_mm": 29,
+    "skin_to_occupant_mm": 66.28
    },
    "reading_b": {
     "claim_released_kg": 0.15,
     "lowest_cap_kN": 20,
-    "room_mm": 93.45,
+    "room_mm": 94.51,
     "s_res_mm": 57
    },
    "shell_sensitivity": {
     "t10": {
      "cheb_r_mm": 85.75,
-     "reading_a_mm": 56.95,
-     "reading_b_mm": 88.45
+     "reading_a_mm": 51.28,
+     "reading_b_mm": 89.51
     },
     "t3": {
      "cheb_r_mm": 93.59,
-     "reading_a_mm": 63.95,
-     "reading_b_mm": 95.45
+     "reading_a_mm": 58.28,
+     "reading_b_mm": 96.51
     },
     "t5": {
      "cheb_r_mm": 91.34,
-     "reading_a_mm": 61.95,
-     "reading_b_mm": 93.45
+     "reading_a_mm": 56.28,
+     "reading_b_mm": 94.51
     },
     "t8": {
      "cheb_r_mm": 88.0,
-     "reading_a_mm": 58.95,
-     "reading_b_mm": 90.45
+     "reading_a_mm": 53.28,
+     "reading_b_mm": 91.51
     }
    },
-   "skin_depth_mm": 98.45,
+   "skin_depth_mm": 99.51,
    "sources": [
     {
-     "column": "r_post_mm",
-     "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "ba5326486ef3",
+     "column": "right_half_cheb_centre_mm",
+     "file": "data/envelope/cache/thorax.npz",
+     "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
+     "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec",
      "shell_mm": 5.0,
      "station_mm": 100.0,
-     "value_mm": 98.45
+     "value_mm": [
+      0.19,
+      -85.82
+     ]
+    },
+    {
+     "column": "right_half_r_post_mm",
+     "file": "data/envelope/cache/thorax.npz",
+     "inputs_sha256_12": "fc556080a119",
+     "mesh_file": "data/makehuman/freyja-body-v3.obj",
+     "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec",
+     "shell_mm": 5.0,
+     "station_mm": 100.0,
+     "value_mm": 99.51
     },
     {
      "column": "hw_post_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "ba5326486ef3",
+     "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 100.0,
@@ -156,14 +170,14 @@
     },
     {
      "beside_the_ray": {
-      "gap_mm": 33.82,
+      "gap_mm": 57.82,
       "occupant": "part.spine.corridor"
      },
      "claim_released_kg": 0.15,
      "label": "spine modules not in this body: the support-vertex ray",
      "lowest_cap_kN": 20,
      "occupant": null,
-     "room_mm": 93.45,
+     "room_mm": 94.51,
      "s_res_mm": 57,
      "skin_to_occupant_mm": null
     },
@@ -181,7 +195,7 @@
      "skin_to_occupant_mm": 56.14
     }
    ],
-   "vertex_minus_ledger_mm": 2.8
+   "vertex_minus_ledger_mm": 0.74
   },
   "buttock": {
    "not_in_a_file": [
@@ -190,72 +204,86 @@
    ],
    "outcome": "answered",
    "ray_origin_mm": [
-    -1.66,
-    -53.58
+    12.84,
+    -79.61
    ],
    "reading_a": {
     "beside_the_ray": {
-     "gap_mm": 4.25,
+     "gap_mm": 29.25,
      "occupant": "part.spine.m1"
     },
     "claim_released_kg": 0.15,
     "clearance_mm": 5.0,
-    "label": "ledger ray r_post through the section's centre, at the support vertex's side",
+    "label": "ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side",
     "lowest_cap_kN": 20,
     "occupant": "part.spine.m2",
     "occupant_file": "data/envelope/reserved/pelvis.yaml",
     "occupant_status": "reserved",
-    "room_mm": 97.62,
+    "room_mm": 82.79,
     "s_res_mm": 57,
-    "skin_to_occupant_mm": 107.62
+    "skin_to_occupant_mm": 92.79
    },
    "reading_b": {
-    "claim_released_kg": 0.15,
-    "lowest_cap_kN": 20,
-    "room_mm": 105.63,
-    "s_res_mm": 57
+    "claim_released_kg": 0.25,
+    "lowest_cap_kN": 10,
+    "room_mm": 116.29,
+    "s_res_mm": 113
    },
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 91.63,
-     "reading_a_mm": 92.62,
-     "reading_b_mm": 100.63
+     "cheb_r_mm": 91.6,
+     "reading_a_mm": 77.79,
+     "reading_b_mm": 111.29
     },
     "t3": {
      "cheb_r_mm": 98.65,
-     "reading_a_mm": 99.62,
-     "reading_b_mm": 107.63
+     "reading_a_mm": 84.79,
+     "reading_b_mm": 118.29
     },
     "t5": {
-     "cheb_r_mm": 96.58,
-     "reading_a_mm": 97.62,
-     "reading_b_mm": 105.63
+     "cheb_r_mm": 96.63,
+     "reading_a_mm": 82.79,
+     "reading_b_mm": 116.29
     },
     "t8": {
      "cheb_r_mm": 93.59,
-     "reading_a_mm": 94.62,
-     "reading_b_mm": 102.63
+     "reading_a_mm": 79.79,
+     "reading_b_mm": 113.29
     }
    },
-   "skin_depth_mm": 110.63,
+   "skin_depth_mm": 121.29,
    "sources": [
     {
-     "column": "r_post_mm",
-     "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "ba5326486ef3",
+     "column": "right_half_cheb_centre_mm",
+     "file": "data/envelope/cache/pelvis.npz",
+     "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
+     "sha256": "7419891e7cdd918580cd524ec00bde796b8c4d584ded7ab82cce6dac3cdd1f34",
      "shell_mm": 5.0,
      "station_mm": 70.0,
-     "value_mm": 110.63
+     "value_mm": [
+      12.84,
+      -79.61
+     ]
+    },
+    {
+     "column": "right_half_r_post_mm",
+     "file": "data/envelope/cache/pelvis.npz",
+     "inputs_sha256_12": "fc556080a119",
+     "mesh_file": "data/makehuman/freyja-body-v3.obj",
+     "sha256": "7419891e7cdd918580cd524ec00bde796b8c4d584ded7ab82cce6dac3cdd1f34",
+     "shell_mm": 5.0,
+     "station_mm": 70.0,
+     "value_mm": 121.29
     },
     {
      "column": "hw_post_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "ba5326486ef3",
+     "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 70.0,
-     "value_mm": 88.63
+     "value_mm": 88.21
     }
    ],
    "station": {
@@ -273,8 +301,8 @@
    "variants": [
     {
      "beside_the_ray": {
-      "gap_mm": 33.33,
-      "occupant": "part.spine.m2"
+      "gap_mm": 33.64,
+      "occupant": "part.spine.m3"
      },
      "claim_released_kg": null,
      "clearance_mm": 5.0,
@@ -283,18 +311,18 @@
      "occupant": "part.spine.m1",
      "occupant_file": "data/envelope/reserved/pelvis.yaml",
      "occupant_status": "reserved",
-     "room_mm": 14.72,
+     "room_mm": 14.3,
      "s_res_mm": null,
-     "skin_to_occupant_mm": 24.72
+     "skin_to_occupant_mm": 24.3
     },
     {
      "beside_the_ray": null,
-     "claim_released_kg": 0.15,
+     "claim_released_kg": 0.25,
      "label": "spine modules not in this body: the support-vertex ray",
-     "lowest_cap_kN": 20,
+     "lowest_cap_kN": 10,
      "occupant": null,
-     "room_mm": 105.63,
-     "s_res_mm": 57,
+     "room_mm": 116.29,
+     "s_res_mm": 113,
      "skin_to_occupant_mm": null
     },
     {
@@ -303,12 +331,12 @@
      "label": "spine modules not in this body: the midline ray",
      "lowest_cap_kN": 20,
      "occupant": null,
-     "room_mm": 83.63,
+     "room_mm": 83.21,
      "s_res_mm": 57,
      "skin_to_occupant_mm": null
     }
    ],
-   "vertex_minus_ledger_mm": 0.62
+   "vertex_minus_ledger_mm": 4.46
   },
   "hand_arm": {
    "fits_45_mm": null,
@@ -332,57 +360,57 @@
     "occupant": "part.spine.m2",
     "occupant_file": "data/envelope/reserved/pelvis.yaml",
     "occupant_status": "reserved",
-    "room_mm": 34.95,
+    "room_mm": 34.27,
     "s_res_mm": 29,
-    "skin_to_occupant_mm": 44.95
+    "skin_to_occupant_mm": 44.27
    },
    "reading_b": {
     "claim_released_kg": 0.5,
     "lowest_cap_kN": 10,
-    "room_mm": 157.61,
+    "room_mm": 157.96,
     "s_res_mm": 113
    },
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 90.26,
-     "reading_a_mm": 29.95,
-     "reading_b_mm": 152.61
+     "cheb_r_mm": 90.15,
+     "reading_a_mm": 29.27,
+     "reading_b_mm": 152.96
     },
     "t3": {
      "cheb_r_mm": 97.47,
-     "reading_a_mm": 36.95,
-     "reading_b_mm": 159.61
+     "reading_a_mm": 36.27,
+     "reading_b_mm": 159.96
     },
     "t5": {
      "cheb_r_mm": 95.36,
-     "reading_a_mm": 34.95,
-     "reading_b_mm": 157.61
+     "reading_a_mm": 34.27,
+     "reading_b_mm": 157.96
     },
     "t8": {
      "cheb_r_mm": 92.26,
-     "reading_a_mm": 31.95,
-     "reading_b_mm": 154.61
+     "reading_a_mm": 31.27,
+     "reading_b_mm": 154.96
     }
    },
-   "skin_depth_mm": 162.61,
+   "skin_depth_mm": 162.96,
    "sources": [
     {
      "column": "hw_right_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "ba5326486ef3",
+     "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 90.0,
-     "value_mm": 162.61
+     "value_mm": 162.96
     },
     {
      "column": "hw_lat_mm",
      "file": "data/envelope/thigh_R_sections.csv",
-     "inputs_sha256_12": "c0badc04c210",
+     "inputs_sha256_12": "525cdd39e786",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 0.0,
-     "value_mm": 87.66
+     "value_mm": 75.89
     }
    ],
    "station": {
@@ -407,9 +435,9 @@
      "occupant": "part.spine.m2",
      "occupant_file": "data/envelope/reserved/pelvis.yaml",
      "occupant_status": "reserved",
-     "room_mm": 26.21,
+     "room_mm": 25.54,
      "s_res_mm": null,
-     "skin_to_occupant_mm": 36.21
+     "skin_to_occupant_mm": 35.54
     },
     {
      "beside_the_ray": null,
@@ -417,7 +445,7 @@
      "label": "spine modules not in the pelvis (thorax candidate): nothing named on the ray",
      "lowest_cap_kN": 10,
      "occupant": null,
-     "room_mm": 157.61,
+     "room_mm": 157.96,
      "s_res_mm": 113,
      "skin_to_occupant_mm": null
     },
@@ -427,7 +455,7 @@
      "label": "10 mm below the HJC plane, in the hip zone: below the modules, nothing named",
      "lowest_cap_kN": 10,
      "occupant": null,
-     "room_mm": 158.61,
+     "room_mm": 158.69,
      "s_res_mm": 113,
      "skin_to_occupant_mm": null
     },
@@ -435,28 +463,28 @@
      "claim_released_kg": 0.3,
      "label": "to the HJC node, pelvis frame (a node, not an occupant; the mesh places the hip)",
      "lowest_cap_kN": 20,
-     "room_mm": 70.78,
+     "room_mm": 70.76,
      "s_res_mm": 57,
-     "skin_to_node_mm": 75.78
+     "skin_to_node_mm": 75.76
     },
     {
      "claim_released_kg": 0.3,
      "label": "to the HJC node, thigh frame (the model places the hip)",
      "lowest_cap_kN": 20,
-     "room_mm": 82.75,
+     "room_mm": 70.98,
      "s_res_mm": 57,
-     "skin_to_node_mm": 87.75
+     "skin_to_node_mm": 75.98
     },
     {
      "claim_released_kg": 0.3,
      "label": "thigh ledger radius from its axis, hw_lat at station 0",
      "lowest_cap_kN": 20,
-     "room_mm": 82.66,
+     "room_mm": 70.89,
      "s_res_mm": 57,
-     "skin_to_node_mm": 87.66
+     "skin_to_node_mm": 75.89
     }
    ],
-   "vertex_minus_ledger_mm": 0.65
+   "vertex_minus_ledger_mm": 0.3
   },
   "knee": {
    "not_in_a_file": [
@@ -469,58 +497,58 @@
     "label": "ledger ray at the KJC plane; nothing named on it",
     "lowest_cap_kN": 20,
     "occupant": null,
-    "room_mm": 51.08,
+    "room_mm": 51.03,
     "s_res_mm": 28,
     "skin_to_occupant_mm": null
    },
    "reading_b": {
     "claim_released_kg": 0.3,
     "lowest_cap_kN": 20,
-    "room_mm": 51.08,
+    "room_mm": 51.03,
     "s_res_mm": 28
    },
    "shank_min_inscribed_t5": {
     "r_mm": 19.75,
     "station_mm": 370.0
    },
-   "shank_top_hw_ant_mm": 56.11,
+   "shank_top_hw_ant_mm": 56.08,
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 36.52,
-     "reading_b_mm": 46.08
+     "cheb_r_mm": 36.63,
+     "reading_b_mm": 46.03
     },
     "t3": {
-     "cheb_r_mm": 43.58,
-     "reading_b_mm": 53.08
+     "cheb_r_mm": 43.66,
+     "reading_b_mm": 53.03
     },
     "t5": {
-     "cheb_r_mm": 41.55,
-     "reading_b_mm": 51.08
+     "cheb_r_mm": 41.68,
+     "reading_b_mm": 51.03
     },
     "t8": {
-     "cheb_r_mm": 38.57,
-     "reading_b_mm": 48.08
+     "cheb_r_mm": 38.64,
+     "reading_b_mm": 48.03
     }
    },
-   "skin_depth_mm": 56.08,
+   "skin_depth_mm": 56.03,
    "sources": [
     {
      "column": "hw_ant_mm",
      "file": "data/envelope/thigh_R_sections.csv",
-     "inputs_sha256_12": "c0badc04c210",
+     "inputs_sha256_12": "525cdd39e786",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 399.6,
-     "value_mm": 56.08
+     "value_mm": 56.03
     },
     {
      "column": "hw_ant_mm",
      "file": "data/envelope/shank_R_sections.csv",
-     "inputs_sha256_12": "c0badc04c210",
+     "inputs_sha256_12": "525cdd39e786",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 0.0,
-     "value_mm": 56.11
+     "value_mm": 56.08
     }
    ],
    "station": {
@@ -536,7 +564,7 @@
     "vertex": 4605
    },
    "thigh_min_inscribed_t5": {
-    "r_mm": 41.55,
+    "r_mm": 41.68,
     "station_mm": 399.6
    },
    "variants": [
@@ -544,20 +572,20 @@
      "claim_released_kg": 0.3,
      "label": "the inscribed radius at the same row, cheb_r_t5",
      "lowest_cap_kN": 20,
-     "room_mm": 41.55,
+     "room_mm": 41.68,
      "s_res_mm": 28,
-     "skin_to_node_mm": 41.55
+     "skin_to_node_mm": 41.68
     },
     {
      "claim_released_kg": 0.3,
      "label": "shank top, hw_ant at station 0",
      "lowest_cap_kN": 20,
-     "room_mm": 51.11,
+     "room_mm": 51.08,
      "s_res_mm": 28,
-     "skin_to_node_mm": 56.11
+     "skin_to_node_mm": 56.08
     }
    ],
-   "vertex_minus_ledger_mm": 0.34
+   "vertex_minus_ledger_mm": 0.39
   },
   "shoulder": {
    "not_in_a_file": [
@@ -622,7 +650,7 @@
     {
      "column": "hw_right_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "ba5326486ef3",
+     "inputs_sha256_12": "fc556080a119",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 80.0,

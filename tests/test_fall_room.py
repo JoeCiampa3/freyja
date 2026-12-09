@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 import testkit  # test economy brief 1, T12: rebuild_or_attest and all_only
 
@@ -62,6 +63,30 @@ def test_a_ledger_built_from_another_mesh_stops_the_room(tmp_path):
     (tmp_path / "pelvis_sections.csv").write_text("# banner\ns_mm,hw_right_mm\n0.0,100.0\n", encoding="utf-8")
     with pytest.raises(fr.NotBaseline):
         fr.Ledger(tmp_path, "pelvis")
+
+
+def _two_lobes(r_left=62.0, r_right=60.0, cy=60.0):
+    """A synthetic body of two overlapping vertical cylinders, one each side of the midline (memo 97 finding 2: the pelvis section's two
+    near-equal inscribed circles, one per buttock). The left lobe is the larger, so the whole section's Chebyshev centre lies in the left half."""
+    h = 2.0
+    o = np.array([-100.0, -150.0, -30.0])
+    n = (100, 150, 20)
+    c = [o[i] + h * (np.arange(n[i]) + 0.5) for i in range(3)]
+    X, Y, _ = np.meshgrid(*c, indexing="ij")
+    sd = np.maximum(r_left - np.hypot(X, Y - cy), r_right - np.hypot(X, Y + cy))
+    return fr.field.Segment(o=o, h=h, sd=sd, region=np.ones(n, bool), length=20.0, z_top=0.0, zweight=np.ones(n[2]), meta={})
+
+
+def test_memo97_f2_a_two_lobed_section_gives_a_right_half_ray_origin():
+    """Joe's ruling on memo 97 finding 2 (2026-12-08): the posterior ray starts at the Chebyshev centre of the section's right half (y < 0), and
+    its depth is the skin distance along -x from there, even when the whole section's centre falls in the left half."""
+    seg = _two_lobes()
+    whole = seg.section(10.0).chebyshev(0.0)
+    assert whole[1] > 0.0                                   # the premise: the whole section's centre is in the left lobe
+    cx, cy, depth = fr.right_half_ray(seg, 10.0)
+    assert cy < 0.0
+    assert cy == pytest.approx(-60.0, abs=2.0) and cx == pytest.approx(0.0, abs=2.0)
+    assert depth == pytest.approx(60.0 + cx, abs=1.0)      # the right lobe's skin along -x from the origin
 
 
 def test_strokes_are_read_from_the_decision_records():
@@ -127,6 +152,19 @@ def test_g4_every_zone_has_an_outcome(outputs):
             assert set(z["station"]) >= {"vertex", "segment", "section_station_mm", "frame", "point_mm"}, name
         else:
             assert z["reason"], name
+
+
+@pytest.mark.parametrize("zone", ["buttock", "back"])
+def test_memo97_f2_the_posterior_ray_starts_in_the_right_half(outputs, zone):
+    """On the real build, the buttock's and the back's ray origins lie in the right half (y < 0), and the origin and depth name the body's cache
+    file and the station as their source, not the ledger's cheb_cx_mm, cheb_cy_mm and r_post_mm."""
+    z = json.loads(outputs[0])["zones"][zone]
+    assert z["ray_origin_mm"][1] < 0.0
+    cols = {s["column"] for s in z["sources"]}
+    assert not cols & {"cheb_cx_mm", "cheb_cy_mm", "r_post_mm"}
+    cache = [s for s in z["sources"] if s["file"].startswith("data/envelope/cache/")]
+    assert len(cache) == 2 and all(s["station_mm"] == z["station"]["section_station_mm"] for s in cache)
+    assert "hw_post_mm" in cols                             # the midline variant stays on the ledger
 
 
 def test_the_spine_registries_belong_to_the_ledgers_they_are_read_with(outputs):

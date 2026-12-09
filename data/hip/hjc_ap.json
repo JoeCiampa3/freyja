@@ -1,0 +1,84 @@
+{
+ "candidates": {
+  "dumas_scaled": {
+   "ap_minus_regression_mm": 13.464787,
+   "ap_mm": -34.795029,
+   "ap_z_residual_sd": 2.403364,
+   "source": "params/snapshot.csv#source_landmark_hjc_dumas_isb_x/y, source_landmark_rasis_isb_x/y, pelvis_length",
+   "vertical_minus_regression_mm": -4.202351,
+   "vertical_mm": -84.351584,
+   "vertical_z_residual_sd": -0.803957
+  },
+  "model": {
+   "ap_minus_regression_mm": 13.464787,
+   "ap_mm": -34.795029,
+   "ap_z_residual_sd": 2.403364,
+   "source": "params/snapshot.csv#thigh_right_pos_x/z, with the Dumas RASIS times k",
+   "vertical_minus_regression_mm": -4.202351,
+   "vertical_mm": -84.351584,
+   "vertical_z_residual_sd": -0.803957
+  }
+ },
+ "fits": {
+  "ap": {
+   "at_design_stature_mm": -48.259816,
+   "intercept_mm": 28.913186,
+   "mean_ci95_half_mm": 2.181294,
+   "mean_mm": -45.1275,
+   "n": 60,
+   "prediction_pi95_half_mm": 11.424742,
+   "predictor": "height_mm",
+   "r": -0.450503,
+   "residual_sd_mm": 5.602476,
+   "response": "hjc_x_mm",
+   "sd_mm": 6.221943,
+   "slope_mm_per_mm": -0.045396
+  },
+  "pelvic_depth": {
+   "at_design_stature_mm": 147.451227,
+   "intercept_mm": 16.718098,
+   "mean_ci95_half_mm": 2.71096,
+   "mean_mm": 142.145,
+   "n": 60,
+   "prediction_pi95_half_mm": 14.198916,
+   "predictor": "height_mm",
+   "r": 0.566701,
+   "residual_sd_mm": 6.962879,
+   "response": "pelvic_depth_mm",
+   "sd_mm": 8.378957,
+   "slope_mm_per_mm": 0.076902
+  },
+  "vertical": {
+   "at_design_stature_mm": -80.149233,
+   "intercept_mm": -5.146388,
+   "mean_ci95_half_mm": 2.035137,
+   "mean_mm": -77.105,
+   "n": 60,
+   "prediction_pi95_half_mm": 10.65923,
+   "predictor": "height_mm",
+   "r": -0.465278,
+   "residual_sd_mm": 5.227084,
+   "response": "hjc_z_mm",
+   "sd_mm": 5.854954,
+   "slope_mm_per_mm": -0.044119
+  }
+ },
+ "generated_by": "python analysis/hjc_ap.py; do not edit, rerun",
+ "inputs": [
+  "data/hip/sources/hara2016.yaml",
+  "params/snapshot.csv"
+ ],
+ "k_pelvis": 1.054395,
+ "ljc_shift_if_hara_ap_mm": 13.464787,
+ "pelvic_depth": {
+  "caveat": "same definition in both: Hara 2016 Table 1 defines pelvic depth as ASIS midpoint to PSIS midpoint (CT bone), Dumas's is RASIS to MPSIS; the difference is real (adr-0047)",
+  "dumas_hjc_ap_over_depth": -0.169231,
+  "dumas_scaled_asis_to_psis_mm": 205.606987,
+  "hara_at_design_stature_mm": 147.451227,
+  "hara_hjc_ap_over_depth": {
+   "mean": -0.316842,
+   "sd": 0.033856
+  },
+  "hara_residual_sd_mm": 6.962879
+ }
+}

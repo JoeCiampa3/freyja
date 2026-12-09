@@ -95,7 +95,7 @@ def ledger_hashes(root, files):
 def gates_hash(root):
     """`fy envelope gates`' inputs hash (gates.py): the mesh, the snapshot, the ANSUR ratios and the trunk's SJC."""
     inp = trial.load_inputs(Path(root), Path(root) / MESH)
-    return trial.inputs_hash(inp, {"knee": "chords", "voxel": trial.VOXEL_MM, "trunk": True, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
+    return trial.inputs_hash(inp, {"knee": "chords", "voxel": trial.VOXEL_MM, "trunk": True, "hip": "section", "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
 
 
 def trunk_registration_hash(root):

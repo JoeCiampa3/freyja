@@ -308,7 +308,7 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
     dz_rr = rng.standard_normal(n) * sd["tenth_rib"]                     # drawn last, so the draws above are those of the one-estimate run
     raw = []
     for a, b, c, t, e in zip(dz_c7, dz_sup, dz_h, tilts, dz_rr):
-        lj = _ljc(hjc_ahead, ljc_above, t) + np.array([0.0, c])          # a mesh HJC higher by c lowers every landmark relative to it by c: the same as the LJC rising by c
+        lj = _ljc(hjc_ahead, ljc_above, t) + np.array([0.0, c])          # an HJC node higher in the mesh by c lowers every landmark relative to it by c: the same as the LJC rising by c
         raw.append(_place(segs, fr, z["cervicale"] + a, z["suprasternale"] + b, z["tenth_rib"] + e, lj, vertex, L, table, s_ab))
 
     # the two TJC estimates combined coordinate by coordinate with the least-variance weights of their Monte Carlo covariance (record 0040 open item 1)

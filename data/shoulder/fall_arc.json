@@ -20,9 +20,9 @@
  },
  "arguments": {},
  "cache": {
-  "bytes": 46520695,
+  "bytes": 46520892,
   "path": "data/envelope/cache/thorax.npz",
-  "sha256": "91749268f51e2d8db81671e52014689ea3693ec466f7c74b7eb1add15df0fa97"
+  "sha256": "b4dc2cfb79391f885c9072827bc01c44f75a422a2b597b867ace3d747b4bd8ec"
  },
  "constants": {
   "axial_not_loaded_below": 0.1,
@@ -2162,7 +2162,7 @@
   },
   "G2": {
    "pass": true,
-   "radius_dev_max_mm": 5.684341886080802e-14,
+   "radius_dev_max_mm": 8.526512829121202e-14,
    "s_dev_max_mm": 8.526512829121202e-14,
    "tolerance_mm": 1e-09
   },
@@ -2174,14 +2174,14 @@
   "G6": "tests/test_shoulder_fall_arc.py rebuilds and compares with this file"
  },
  "generated_by": "analysis/shoulder_fall_arc.py",
- "inputs": "sha256:ac99c7e997f4",
+ "inputs": "sha256:67d066a6867e",
  "inputs_file": "data/shoulder/inputs/fall_arc.yaml",
  "reserved_items": [
   "part.spine.m1",
   "part.spine.m2",
   "part.spine.m3"
  ],
- "room_json_inputs": "sha256:2e5043602074",
+ "room_json_inputs": "sha256:292d57c01076",
  "rows": [
   {
    "a": -0.0668,
