@@ -1,0 +1,395 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-001-hip-arch",
+  "round": 3,
+  "commit": "dbbc268a21986508d1598550e48fccb497c43a83",
+  "scratch": "../freyja-athena-dg-001-hip-arch-r3",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-001-hip-arch/figures/fit_hip_ake90-8x2_ak80-64_CC_none_turn-25.png",
+      "sha256": "1ed2ff87213eaacbbb465bfeb260098e4be4f119f59819c4e24010c1c11a8198"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/figures/fit_hip_ake90-8x2_ak80-64_PC_none.png",
+      "sha256": "67936d0a19db14a92bbd92ca99db22ebc84eb14eda4996df8b24908fbf2b60cc"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/figures/fit_hip_ake90-8x2_ak80-64_PC_none_turn-27.png",
+      "sha256": "7de0ebde721ec4cd7c605c31257d256f1cf30083194c726e753ac56b91b30d78"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/figures/torque_speed.png",
+      "sha256": "9e6ddaa2e7bd595e366801c1b9de4ce5f064d7f5426377875d4189e808a59b14"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/figures/turn_angle.png",
+      "sha256": "ef9d33e87ca4af11bbb4200ce7f4eebf11b97cf34d5ae7be694efb3915099ee9"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/figures/turn_basis.png",
+      "sha256": "111f581cf790c3baa9f3d9d525b04466562eb33fe3d9e97cfed606180039218b"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/candidates.py",
+      "sha256": "e747c908228f92c9def8afee147934f57c3d052395140b71701f802eaeeaab2c"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/claims.md",
+      "sha256": "7fc14e36cb5092cf7574bd5ce90021c82d87b5597b2b57a3f109a3e93ba0cc8b"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trials_walk_treadmill.json",
+      "sha256": "5c7dcc7a5a8be007b4c9d82784ed710c40e80a0ad0243b418fafcbbbb5d50aff"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trials_walk_treadmill.npy",
+      "sha256": "de6058753aaa6275504f4630f1781fb7465146582b18544895a237e9badd9907"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trials_walk_treadmill_cr.npy",
+      "sha256": "70af6d823eb532a02710ae00fc6b5c591c88fc14401c4dfa9979b91fdbb33f93"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trials_walk_treadmill_sculpt_cap2.json",
+      "sha256": "4121ca7e4ae3a7487c81da4ee73e834fa0af0282ef69a493b25b6c340266332a"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trials_walk_treadmill_sculpt_cap2.npy",
+      "sha256": "608a36f8b9f99c56a5a52948b772e18b75428fa0e64bccdbee2747e14833954a"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trials_walk_treadmill_sculpt_cap2_cr.npy",
+      "sha256": "3b76bb228befd284608e3adf6ef376b48b7890296c9ff6895609b84019f6e015"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/data/trunk_shortlist.json",
+      "sha256": "8ceda54e3a7e40c71cf4bcf9bb0d2ec9a267b27ad92fb86758f74775c305a1a8"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/export_trials.py",
+      "sha256": "d1e4bb085e54c76af30d474bc6eb3a1f78b2fc6a0b746588ecce76cbe0e21a4e"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/figures.py",
+      "sha256": "963740c9de8fd431de1ba6ac75f918d865fc94c3afc6982910fd94cc362b5b9a"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/catalog.py",
+      "sha256": "3dfa65c579c316e9fa555ec072f2ff3031c2456467766ea31356eaac7a5ba5a6"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/chain.py",
+      "sha256": "fae298f03f4ea0ec446f653232c8d52a115cf4645ee671433b8a1107226926fe"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/curves.py",
+      "sha256": "e7e17986d955ab8cbb8b08a45f32c1294f762349d8516ce19b8dfb0063cad972"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/demand.py",
+      "sha256": "8fe26653ffce43d1cc3b86760d8f049bac5cf67a6795ed14a8e668c7fd58c714"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/fit.py",
+      "sha256": "9c0dd463a6db2f2b549fb36b40c4dfd04dd7c8f7534bf7d221c3c1c8f171e1e7"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/layouts.py",
+      "sha256": "ba0cd4c8736638cd071c98ff3a942b1820ab6c43b01ed1c63946846bbd206bbe"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/rows.py",
+      "sha256": "85a8fca5989707795833bb5e1396d1ee8141980d80bc6fee1f3af438bd134108"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/hiparch/search.py",
+      "sha256": "b7861e4e0015fb46d7155b65cbe5f8d9cc5a3f53f9b6648790cefc1c94d20da6"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/candidates.json",
+      "sha256": "d546e0053c038eb6671e8209ff78c5ac89bb6af7024228d1696c42a4a5bc700a"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/candidates_chart.json",
+      "sha256": "83b426c665356021382f3fadb61ba6d81735e26e8eab6108191fb2a863505627"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/catalog_direct.json",
+      "sha256": "e796a86e6346a2aef6a3237887bb2a88d6050b1ed67c3b5d6829445e209d5cdd"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/catalog_sweep.json",
+      "sha256": "c71cc43fca3d2a4e947c162e01a63f4ecf80dbdf0b69126abfdac0d514f584fa"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/catalog_sweep_chart.json",
+      "sha256": "ccbd3bd0fa0f4cca81335f9be2838c7bec062649a1d0cce5883c2d7ccca847ec"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/demand.json",
+      "sha256": "dfe5747105af22fb668d23799ae14a70ad0aadb0bf1ceffe66d386e642702715"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/families.json",
+      "sha256": "1556da169dc5f44f25aabd7ce608495b42b7076ae3d2b76f6509a2a1b6274110"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/fit_packs.json",
+      "sha256": "5da17c02fbc2179d6aae1168ab1a0105a7912b69f6f66d3ce01691e88c018816"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/fit_packs_deep.json",
+      "sha256": "6834ede1146c2590382c861a0df7db78123ebf72d85042c107d8cad9e7bbcc20"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/fit_probe.json",
+      "sha256": "dfaed367b62be49943ede94b194589c08ef9c28795c23b56373fcf979e0eb5d5"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/trep_needed.json",
+      "sha256": "577fe4dba9b6edda61abc8c0f8f8409a8461b4fdf1d3ffae41b0886d41b430c9"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json",
+      "sha256": "ed04b74c12e53e31307abb8e3da5f36cf495f86dc3f39171028314889045bab6"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/trep_needed_dataset_direct_fe.json",
+      "sha256": "fc23aea76033851ea7bf89462471cb3dfd06b1afa64c35189d58cf80f2333a4b"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/trep_needed_dataset_direct_fe_chart.json",
+      "sha256": "d41fda83a4fa770a92fb94a917a041adb54d021a455daf92cb6f5ac78451d277"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_coupled_ake90-8_t_cont_chart.json",
+      "sha256": "c1f7f00539442d7aa0574261ed2a7cd002e14f5d2545aea750b2105f49133677"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_final.json",
+      "sha256": "61c450e8d9eceafcd5404f5bf8540f5b5aaea33a15a3410a0ee7e424faa6523d"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_final_chart.json",
+      "sha256": "e87febafc1e5eb376917c0ee31f1336ef0e8ace3fec6b105eef446289babd315"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_final_t_pk.json",
+      "sha256": "2313fe373373a50c2faf91ef2068fda4d3979cad0b58729d28878327e9fe18af"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_final_t_pk_chart.json",
+      "sha256": "1e129bb13c156af87ce2e50ac67cc81f0c521790361b3117feab4fa29ce8c1fe"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_holdout.json",
+      "sha256": "67fdc02e65b13d4c18be89d2d8786a844e475bc4a7100389ca53624afe843d4d"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_holdout_chart.json",
+      "sha256": "0d03f3f4a630d730bd7e4c335db55ead21d69037b5a5ff06194d8bd3d2cadf44"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_scan.json",
+      "sha256": "21bdad44c0b25f7d7bb0e82bb86d142cb4abf4f2ef96e1d97959a106d7978580"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/results/turned_scan_chart.json",
+      "sha256": "308f6cb7fcaa93674be00699bcd103ece62c57e4fab55e133f3a8924c06a291e"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/study_fit.py",
+      "sha256": "67bff76f64ecdb16a8635ae81eab2d2bc38890436ae8a9dd2847edffaa47b740"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/study_load.py",
+      "sha256": "181917e599fbdb6e4ea3c17ba55d08b94f37ec1c59f34a1c6e943d5806708b68"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/study_turned.py",
+      "sha256": "bca6b085c5cc452a7171d2f184f8139b5f19f9116553df93ac21a4cff4c9065b"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/package/summary.py",
+      "sha256": "501d9205fec5651a7080024632227a287841b5537327b0d2b0514e1404b92f7f"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/proposal.md",
+      "sha256": "df6c3b131e33356d4109bfcf1a01b6c17b88c08501f403d85d5c5a569ad1e9ff"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/review-1.md",
+      "sha256": "4352264b9e5f4c61e92a0659ade673a9e7b674201c8d9131b08f8411fa6a5251"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/review-2.md",
+      "sha256": "d30898a5353924f801d4560e0151423d0f864d92ca88448e0f1342c50446be95"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/tests/test_engine.py",
+      "sha256": "6c2a9804a9ce7f472d23f648fa94b0e9b6597c6c9e3e2c5d3a1126cf1a7ed937"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/tests/test_fit.py",
+      "sha256": "a30c4fa2d2dec21455b7328e5d04ea4341a44d749f253496209edca40daaed7b"
+    }
+  ],
+  "included": [
+    {
+      "path": "data/envelope/cache/pelvis.npz",
+      "sha256": "7419891e7cdd918580cd524ec00bde796b8c4d584ded7ab82cce6dac3cdd1f34"
+    },
+    {
+      "path": "data/envelope/cache/thigh_R.npz",
+      "sha256": "c79d9bff3bab6935a2d67220d3fb6092a5c1c45dfdd7cafc296f3b4437cfb928"
+    },
+    {
+      "path": "data/envelope/cache/abdomen.npz",
+      "sha256": "e0c5fc0ebc48727a9d9f2b23610746edc7a48f117184a4f984b0dbfc68c8711e"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/responses/response-2.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/manifest-2.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/reviews/prompt-2.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-001-hip-arch/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 1664,
+    "paths_sha256": "101b501443a3865c73c6001fb5ca4ebc3aa20adca9c054691b07113938c12499"
+  },
+  "forbidden_found": []
+}

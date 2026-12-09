@@ -265,3 +265,21 @@ def test_axis_u_is_evaluates_port_and_refine_is_never_worse_than_the_grid():
         fine = st.refine(u, tc, k, j, col)
         assert fine[0] <= col[j] + 1e-12 and st.RATIOS[max(j - 1, 0)] <= fine[1] <= st.RATIOS[min(j + 1, len(st.RATIOS) - 1)]
         assert st.axis_u(u, tc, k, fine[1])[0] == pytest.approx(fine[0], rel=1e-12)
+
+
+# ---- frameless kits under adr-0046 (study_frameless.py) -----------------------------------------------------------------------------------------
+
+def test_a_frameless_kit_takes_t_mom_as_its_repeated_peak_and_a_geared_unit_is_refused():
+    import study_frameless as sf
+    u = sf.kit("cubemars-ro100-kv55-standard")
+    assert u.t_cont == 4.0 and u.t_rep == u.t_mom == 12.0 and not u.geared and u.trep_rule.startswith("adr-0046 D1")
+    with pytest.raises(ValueError):
+        sf.kit("cubemars-ake90-8-kv35")                                # adr-0046 D1: an integrated actuator with a gear stage keeps T_rep = T_cont
+
+
+def test_a_kit_through_a_ratio_keeps_the_thermal_row_on_t_cont():
+    import study_frameless as sf
+    u = sf.kit("cubemars-ro100-kv55-standard").geared_by(20.0)
+    tau = np.full((2, 50, 1), 100.0)
+    r = rows.unit_rows(u, tau[:, :, 0], np.full((2, 50), 1.0), np.full(2, 0.01))
+    assert r["u_thermal"] == pytest.approx(1.25 * 100.0 / 80.0) and r["u_recurring_peak"] == pytest.approx(1.5 * 100.0 / 240.0)   # adr-0046 D2: heat against T_cont, the peak against T_mom
