@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-001-hip-arch",
   "title": "Which hip actuation layout meets the walking loads inside the slim pelvis and thigh",
-  "phase": "p2-execute",
+  "phase": "p3-review",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -25,11 +25,11 @@
       "id": "A2",
       "title": "Serial through cable stages",
       "idea": "One unit per hinge, each on its own ratio.",
-      "state": "running",
-      "why": "One AKE90-8 per hinge at its best ratio: 1.28 under the ticket's two-point boundary, 1.47 under the vendor chart. Open; closes at T_rep = 1.55 x T_cont (chart).",
+      "state": "abandoned",
+      "why": "Open, and worse than A5: one AKE90-8 per hinge on the model's axes is at 1.28 (ticket's two-point line) and 1.43 (vendor chart). It would close at T_rep = 1.45 to 1.52 x T_cont.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/claims.md",
         "experiments/dg-001-hip-arch/package/results/candidates.json",
         "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json"
       ]
@@ -38,51 +38,53 @@
       "id": "A3",
       "title": "Serial through cable stages, flexion doubled",
       "idea": "Two equal units share flexion, one on adduction.",
-      "state": "running",
-      "why": "Two AKE90-8 on flexion, one on adduction: 0.82 (two-point), 0.95 to 0.99 (vendor chart). Load passes; fit running.",
+      "state": "abandoned",
+      "why": "Kept as the fallback, not shown to fit: two AKE90-8 on the first axis and one on the second pass the load rows as rated (0.80 to 0.82 two-point, 0.92 to 0.95 chart) but the best three-unit pack found is 4.4 mm short.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md",
-        "experiments/dg-001-hip-arch/package/results/candidates.json",
-        "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json"
+        "experiments/dg-001-hip-arch/package/claims.md",
+        "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json",
+        "experiments/dg-001-hip-arch/package/results/fit_packs.json"
       ]
     },
     {
       "id": "A4",
       "title": "Cable differential",
       "idea": "Two pelvis-fixed equal units share flexion and adduction.",
-      "state": "running",
-      "why": "Constant-map differential, two AKE90-8: 1.23 (two-point). The exact coupled form on the turned chain is running.",
+      "state": "abandoned",
+      "why": "No gain: the best 2 x 2 coupling of two AKE90-8 is 1.124 against the uncoupled turned pair's 1.123 (chart). A constant-ratio differential on the model's axes is at 1.23 / 1.47. Four units pass the load but two cans do not fit in the pelvis half.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md",
-        "experiments/dg-001-hip-arch/package/results/candidates.json",
-        "experiments/dg-001-hip-arch/package/results/families.json"
+        "experiments/dg-001-hip-arch/package/claims.md",
+        "experiments/dg-001-hip-arch/package/results/turned_coupled_ake90-8_t_cont_chart.json",
+        "experiments/dg-001-hip-arch/package/results/candidates.json"
       ]
     },
     {
       "id": "A5",
       "title": "Two units on rotated axes",
       "idea": "Joe's earlier 45/45 concept and its generalisation with cable stages.",
-      "state": "running",
-      "why": "Two AKE90-8 on axes turned 27 degrees about the vertical (exact map): 0.966 under the two-point boundary, 1.175 under the vendor chart; closes at T_rep = 1.18 x T_cont. Fit running.",
+      "state": "promising",
+      "why": "Two AKE90-8, each on its own cable stage, axes turned 27 degrees: 0.957 with 9.2 mm of skin margin and K 0.63, promising by the ticket as written. Reported as open on stricter readings: 1.03 with a speed margin, 1.08 on the dataset's own flexion, 1.12 to 1.29 under the vendor's chart. Closes at T_rep = 62 to 71 N m.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/claims.md",
         "experiments/dg-001-hip-arch/package/results/turned_final.json",
         "experiments/dg-001-hip-arch/package/results/turned_final_chart.json",
-        "experiments/dg-001-hip-arch/package/results/turned_holdout.json"
+        "experiments/dg-001-hip-arch/package/results/trep_needed_dataset_direct_fe_chart.json",
+        "experiments/dg-001-hip-arch/package/results/fit_packs.json",
+        "experiments/dg-001-hip-arch/figures/turn_basis.png"
       ]
     },
     {
       "id": "A6",
       "title": "Full coupling",
       "idea": "Any 3 x 3 map: a bound, not a mechanism.",
-      "state": "running",
-      "why": "Bound only: 0.79 with three AKE90-8 (seed 1; seed 2 unconverged at 1.08).",
+      "state": "abandoned",
+      "why": "A bound, not a mechanism, and not converged: 0.79 on one seed, 1.08 on the other. Not pursued.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/claims.md",
         "experiments/dg-001-hip-arch/package/results/families.json"
       ]
     },
@@ -129,38 +131,71 @@
       ]
     },
     {
-      "text": "Only the AKE90-8 comes near with one unit an axis; the AKH70-48 pair of the earlier concept is too slow (3.67 rad/s no-load against 4.6 to 6.2 needed) and the AKH70-16 needs four units.",
+      "text": "Only the AKE90-8 comes near with one unit an axis. The AKH70-48 of the earlier concept is too slow at any ratio (3.67 rad/s no-load against 5.3 to 6.2 needed); the AKH70-16 pair is at 3.9 and four of them at 2.0.",
       "verdict": null,
       "links": [
-        "experiments/dg-001-hip-arch/package/results/candidates.json",
-        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json",
+        "experiments/dg-001-hip-arch/package/results/trep_needed.json"
       ]
     },
     {
-      "text": "Turning the two main axes 27 degrees about the vertical balances the load between two AKE90-8: 1.28 to 0.97 (two-point boundary), 1.47 to 1.18 (vendor chart).",
+      "text": "Turning the two main axes 27 degrees about the vertical shares the load between two AKE90-8: 1.43 to 1.12 under the vendor chart, 1.28 to 0.96 under the two-point line.",
       "verdict": null,
       "links": [
         "experiments/dg-001-hip-arch/package/results/turned_scan.json",
-        "experiments/dg-001-hip-arch/package/results/turned_scan_chart.json"
+        "experiments/dg-001-hip-arch/package/results/turned_scan_chart.json",
+        "experiments/dg-001-hip-arch/figures/turn_angle.png"
       ]
     },
     {
-      "text": "The result turns on the torque-speed boundary: the ticket's two-point line passes the turned pair at 0.966; the vendor's 48 V chart does not (1.175).",
+      "text": "The answer turns on the torque-speed boundary: the vendor's 48 V chart is slower than the line through the catalog's two points (172 against 210 rpm at zero torque), and under it the turned pair is open at 1.12 (1.24 with a speed margin).",
       "verdict": null,
       "links": [
-        "experiments/dg-001-hip-arch/package/results/turned_final.json",
-        "experiments/dg-001-hip-arch/package/results/turned_final_chart.json"
+        "experiments/dg-001-hip-arch/package/results/turned_final_chart.json",
+        "experiments/dg-001-hip-arch/figures/torque_speed.png"
       ]
     },
     {
-      "text": "The spine modules as reserved overlap any hip joint at the hip joint centre (49 mm into a 45 mm joint sphere).",
+      "text": "Only the envelope row is open (recurring peak 0.86, thermal 0.23). It closes at a repeatable torque of 62 to 71 N m for the AKE90-8 (rated 55 continuous, 170 peak): a vendor or bench question.",
       "verdict": null,
       "links": [
-        "experiments/dg-001-hip-arch/package/results/fit_probe.json"
+        "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json",
+        "experiments/dg-001-hip-arch/package/results/trep_needed_dataset_direct_fe_chart.json"
       ]
     },
     {
-      "text": "A hip joint centre moved by adr-0047 changes no hip torque (PC what-if export; files not yet in the repo).",
+      "text": "The flexion basis moves the best turn: 27 degrees on A_filtered, 10 on the dataset's own moment. The worse of the two is least at 25 degrees (1.22; 1.27 with margin).",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/trep_needed_dataset_direct_fe_chart.json",
+        "experiments/dg-001-hip-arch/figures/turn_basis.png"
+      ]
+    },
+    {
+      "text": "No coupling of the two units beats the uncoupled turned pair (1.124 against 1.123).",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/turned_coupled_ake90-8_t_cont_chart.json"
+      ]
+    },
+    {
+      "text": "The motor cans fit with one main unit in the pelvis and one on the link below the joint: +4.1 mm, 9.2 mm of skin margin. Both in the pelvis is 7.7 mm short.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/fit_packs.json",
+        "experiments/dg-001-hip-arch/figures/fit_hip_ake90-8x2_ak80-64_PC_none_turn-27.png"
+      ]
+    },
+    {
+      "text": "A spine module in the pelvis takes the pelvis unit's place: main's reservation overlaps a 45 mm joint sphere by 44 mm, and the trunk goal's midline alternative leaves the layout 5.3 mm short.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/fit_probe.json",
+        "experiments/dg-001-hip-arch/package/results/fit_packs.json"
+      ]
+    },
+    {
+      "text": "A hip joint centre moved by adr-0047 changes no hip torque (PC what-if export; the files are not in the repo).",
       "verdict": null,
       "links": []
     }
@@ -173,9 +208,13 @@
       "turns": 60
     },
     "p2-execute": {
-      "minutes": 110,
-      "turns": 120
+      "minutes": 360,
+      "turns": 300
+    },
+    "p3-review": {
+      "minutes": 0,
+      "turns": 0
     }
   },
-  "updated_commit": "d41bd58"
+  "updated_commit": "a8fd31a"
 }
