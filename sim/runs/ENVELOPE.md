@@ -4,50 +4,50 @@
 
 Worst case per joint across the latest run of every scenario, with the run that drives it. Joint torque is about the model's own hinge axes (the decoupled hip architecture), not actuator torque.
 
-Scenario classes included: rom_sweep (run.20261207-1938-rom_sweep), stand_static (run.20261207-1937-stand_static), walk_treadmill (gait.20261207-1943-walk_treadmill, gait rows below).
+Scenario classes included: rom_sweep (run.20261208-2127-rom_sweep), stand_static (run.20261208-2127-stand_static), walk_treadmill (gait.20261208-2129-walk_treadmill, gait rows below).
 Not yet included: stairs, sit-to-stand, overground walking, ramps (they need reference kinematics with citable provenance; running is out of scope).
 This is not a complete sizing basis: do not size an actuator from it.
-Excluded latest runs: run.20261207-1937-hold_pose (hold_pose): verification only (envelope: false), so it never drives a row.
+Excluded latest runs: run.20261208-2127-hold_pose (hold_pose): verification only (envelope: false), so it never drives a row.
 
 | joint | peak torque Nm | driving run | peak speed rad/s | driving run | peak power W | driving run | ROM used deg | limit deg |
 |---|---|---|---|---|---|---|---|---|
-| ankle_ie_left | 0.12 | run.20261207-1938-rom_sweep | 0.150 | run.20261207-1938-rom_sweep | 0.01 | run.20261207-1938-rom_sweep | -19.0..35.8 | -19.2..36.2 |
-| ankle_ie_right | 0.12 | run.20261207-1938-rom_sweep | 0.150 | run.20261207-1938-rom_sweep | 0.01 | run.20261207-1938-rom_sweep | -19.0..35.8 | -19.2..36.2 |
-| ankle_pdflex_left | 0.37 | run.20261207-1938-rom_sweep | 0.236 | run.20261207-1938-rom_sweep | 0.08 | run.20261207-1938-rom_sweep | -61.5..24.8 | -62.1..25.0 |
-| ankle_pdflex_right | 0.37 | run.20261207-1938-rom_sweep | 0.236 | run.20261207-1938-rom_sweep | 0.08 | run.20261207-1938-rom_sweep | -61.5..24.8 | -62.1..25.0 |
-| cj_ax | 0.00 | run.20261207-1937-stand_static | 0.000 | run.20261207-1937-stand_static | 0.00 | run.20261207-1937-stand_static | 0.0..0.0 | unlimited |
-| cj_fe | 0.52 | run.20261207-1937-stand_static | 0.000 | run.20261207-1937-stand_static | 0.00 | run.20261207-1937-stand_static | -1.3..-1.3 | unlimited |
-| cj_lat | 0.01 | run.20261207-1937-stand_static | 0.000 | run.20261207-1937-stand_static | 0.00 | run.20261207-1937-stand_static | 0.0..0.0 | unlimited |
-| elbow_left | 1.90 | run.20261207-1938-rom_sweep | 0.440 | run.20261207-1938-rom_sweep | 0.83 | run.20261207-1938-rom_sweep | -4.7..155.4 | -4.7..157.0 |
-| elbow_right | 1.90 | run.20261207-1938-rom_sweep | 0.440 | run.20261207-1938-rom_sweep | 0.83 | run.20261207-1938-rom_sweep | -4.7..155.4 | -4.7..157.0 |
-| hip_aa_left | 23.42 | run.20261207-1938-rom_sweep | 0.179 | run.20261207-1938-rom_sweep | 2.87 | run.20261207-1938-rom_sweep | -40.1..25.3 | -40.5..25.6 |
-| hip_aa_right | 23.42 | run.20261207-1938-rom_sweep | 0.179 | run.20261207-1938-rom_sweep | 2.87 | run.20261207-1938-rom_sweep | -40.1..25.3 | -40.5..25.6 |
-| hip_fe_left | 35.64 | run.20261207-1938-rom_sweep | 0.447 | run.20261207-1938-rom_sweep | 15.11 | run.20261207-1938-rom_sweep | -30.7..132.5 | -31.0..133.8 |
-| hip_fe_right | 35.64 | run.20261207-1938-rom_sweep | 0.447 | run.20261207-1938-rom_sweep | 15.11 | run.20261207-1938-rom_sweep | -30.7..132.5 | -31.0..133.8 |
-| hip_ier_left | 0.01 | run.20261207-1938-rom_sweep | 0.241 | run.20261207-1938-rom_sweep | 0.00 | run.20261207-1938-rom_sweep | -43.8..44.0 | -44.2..44.4 |
-| hip_ier_right | 0.01 | run.20261207-1938-rom_sweep | 0.241 | run.20261207-1938-rom_sweep | 0.00 | run.20261207-1938-rom_sweep | -43.8..44.0 | -44.2..44.4 |
-| knee_left | 7.59 | run.20261207-1938-rom_sweep | 0.389 | run.20261207-1938-rom_sweep | 2.90 | run.20261207-1938-rom_sweep | -1.6..140.5 | -1.6..141.9 |
-| knee_right | 7.59 | run.20261207-1938-rom_sweep | 0.389 | run.20261207-1938-rom_sweep | 2.90 | run.20261207-1938-rom_sweep | -1.6..140.5 | -1.6..141.9 |
-| lsj_ax | 0.06 | run.20261207-1938-rom_sweep | 0.209 | run.20261207-1938-rom_sweep | 0.01 | run.20261207-1938-rom_sweep | -38.1..38.1 | -38.5..38.5 |
-| lsj_fe | 78.05 | run.20261207-1938-rom_sweep | 0.298 | run.20261207-1938-rom_sweep | 17.28 | run.20261207-1938-rom_sweep | -39.6..69.2 | -40.0..69.9 |
-| lsj_lat | 48.66 | run.20261207-1938-rom_sweep | 0.197 | run.20261207-1938-rom_sweep | 6.40 | run.20261207-1938-rom_sweep | -35.9..35.9 | -36.3..36.3 |
-| shoulder_aa_left | 6.47 | run.20261207-1938-rom_sweep | 0.496 | run.20261207-1938-rom_sweep | 3.21 | run.20261207-1938-rom_sweep | -180.9..0.0 | -182.7..0.0 |
-| shoulder_aa_right | 6.47 | run.20261207-1938-rom_sweep | 0.496 | run.20261207-1938-rom_sweep | 3.21 | run.20261207-1938-rom_sweep | -180.9..0.0 | -182.7..0.0 |
-| shoulder_fe_left | 6.47 | run.20261207-1938-rom_sweep | 0.623 | run.20261207-1938-rom_sweep | 4.02 | run.20261207-1938-rom_sweep | -56.7..170.3 | -57.3..172.0 |
-| shoulder_fe_right | 6.47 | run.20261207-1938-rom_sweep | 0.623 | run.20261207-1938-rom_sweep | 4.02 | run.20261207-1938-rom_sweep | -56.7..170.3 | -57.3..172.0 |
-| shoulder_ier_left | 0.00 | run.20261207-1937-stand_static | 0.453 | run.20261207-1938-rom_sweep | 0.00 | run.20261207-1938-rom_sweep | -98.6..66.4 | -99.6..67.1 |
-| shoulder_ier_right | 0.00 | run.20261207-1937-stand_static | 0.453 | run.20261207-1938-rom_sweep | 0.00 | run.20261207-1938-rom_sweep | -98.6..66.4 | -99.6..67.1 |
-| tj_ax | 0.00 | run.20261207-1937-stand_static | 0.000 | run.20261207-1937-stand_static | 0.00 | run.20261207-1937-stand_static | 0.0..0.0 | unlimited |
-| tj_fe | 5.00 | run.20261207-1937-stand_static | 0.000 | run.20261207-1937-stand_static | 0.00 | run.20261207-1937-stand_static | -12.8..-12.8 | unlimited |
-| tj_lat | 0.07 | run.20261207-1937-stand_static | 0.000 | run.20261207-1937-stand_static | 0.00 | run.20261207-1937-stand_static | 0.0..0.0 | unlimited |
-| toe_left | 19.81 | run.20261207-1938-rom_sweep | 0.217 | run.20261207-1938-rom_sweep | 2.80 | run.20261207-1938-rom_sweep | 0.0..79.2 | 0.0..80.0 |
-| toe_right | 19.81 | run.20261207-1938-rom_sweep | 0.217 | run.20261207-1938-rom_sweep | 2.80 | run.20261207-1938-rom_sweep | 0.0..79.2 | 0.0..80.0 |
-| wrist_left | 0.18 | run.20261207-1938-rom_sweep | 0.404 | run.20261207-1938-rom_sweep | 0.06 | run.20261207-1938-rom_sweep | -73.3..74.1 | -74.0..74.8 |
-| wrist_right | 0.18 | run.20261207-1938-rom_sweep | 0.404 | run.20261207-1938-rom_sweep | 0.06 | run.20261207-1938-rom_sweep | -73.3..74.1 | -74.0..74.8 |
+| ankle_ie_left | 0.12 | run.20261208-2127-rom_sweep | 0.150 | run.20261208-2127-rom_sweep | 0.01 | run.20261208-2127-rom_sweep | -19.0..35.8 | -19.2..36.2 |
+| ankle_ie_right | 0.12 | run.20261208-2127-rom_sweep | 0.150 | run.20261208-2127-rom_sweep | 0.01 | run.20261208-2127-rom_sweep | -19.0..35.8 | -19.2..36.2 |
+| ankle_pdflex_left | 0.37 | run.20261208-2127-rom_sweep | 0.236 | run.20261208-2127-rom_sweep | 0.08 | run.20261208-2127-rom_sweep | -61.5..24.8 | -62.1..25.0 |
+| ankle_pdflex_right | 0.37 | run.20261208-2127-rom_sweep | 0.236 | run.20261208-2127-rom_sweep | 0.08 | run.20261208-2127-rom_sweep | -61.5..24.8 | -62.1..25.0 |
+| cj_ax | 0.00 | run.20261208-2127-stand_static | 0.000 | run.20261208-2127-stand_static | 0.00 | run.20261208-2127-stand_static | 0.0..0.0 | unlimited |
+| cj_fe | 0.47 | run.20261208-2127-stand_static | 0.000 | run.20261208-2127-stand_static | 0.00 | run.20261208-2127-stand_static | -1.3..-1.3 | unlimited |
+| cj_lat | 0.01 | run.20261208-2127-stand_static | 0.000 | run.20261208-2127-stand_static | 0.00 | run.20261208-2127-stand_static | 0.0..0.0 | unlimited |
+| elbow_left | 1.90 | run.20261208-2127-rom_sweep | 0.440 | run.20261208-2127-rom_sweep | 0.83 | run.20261208-2127-rom_sweep | -4.7..155.4 | -4.7..157.0 |
+| elbow_right | 1.90 | run.20261208-2127-rom_sweep | 0.440 | run.20261208-2127-rom_sweep | 0.83 | run.20261208-2127-rom_sweep | -4.7..155.4 | -4.7..157.0 |
+| hip_aa_left | 23.42 | run.20261208-2127-rom_sweep | 0.179 | run.20261208-2127-rom_sweep | 2.87 | run.20261208-2127-rom_sweep | -40.1..25.3 | -40.5..25.6 |
+| hip_aa_right | 23.42 | run.20261208-2127-rom_sweep | 0.179 | run.20261208-2127-rom_sweep | 2.87 | run.20261208-2127-rom_sweep | -40.1..25.3 | -40.5..25.6 |
+| hip_fe_left | 35.64 | run.20261208-2127-rom_sweep | 0.447 | run.20261208-2127-rom_sweep | 15.11 | run.20261208-2127-rom_sweep | -30.7..132.5 | -31.0..133.8 |
+| hip_fe_right | 35.64 | run.20261208-2127-rom_sweep | 0.447 | run.20261208-2127-rom_sweep | 15.11 | run.20261208-2127-rom_sweep | -30.7..132.5 | -31.0..133.8 |
+| hip_ier_left | 0.01 | run.20261208-2127-rom_sweep | 0.241 | run.20261208-2127-rom_sweep | 0.00 | run.20261208-2127-rom_sweep | -43.8..44.0 | -44.2..44.4 |
+| hip_ier_right | 0.01 | run.20261208-2127-rom_sweep | 0.241 | run.20261208-2127-rom_sweep | 0.00 | run.20261208-2127-rom_sweep | -43.8..44.0 | -44.2..44.4 |
+| knee_left | 7.59 | run.20261208-2127-rom_sweep | 0.389 | run.20261208-2127-rom_sweep | 2.90 | run.20261208-2127-rom_sweep | -1.6..140.5 | -1.6..141.9 |
+| knee_right | 7.59 | run.20261208-2127-rom_sweep | 0.389 | run.20261208-2127-rom_sweep | 2.90 | run.20261208-2127-rom_sweep | -1.6..140.5 | -1.6..141.9 |
+| lsj_ax | 0.06 | run.20261208-2127-rom_sweep | 0.209 | run.20261208-2127-rom_sweep | 0.01 | run.20261208-2127-rom_sweep | -38.1..38.1 | -38.5..38.5 |
+| lsj_fe | 78.05 | run.20261208-2127-rom_sweep | 0.298 | run.20261208-2127-rom_sweep | 17.28 | run.20261208-2127-rom_sweep | -39.6..69.2 | -40.0..69.9 |
+| lsj_lat | 48.66 | run.20261208-2127-rom_sweep | 0.197 | run.20261208-2127-rom_sweep | 6.40 | run.20261208-2127-rom_sweep | -35.9..35.9 | -36.3..36.3 |
+| shoulder_aa_left | 6.47 | run.20261208-2127-rom_sweep | 0.496 | run.20261208-2127-rom_sweep | 3.21 | run.20261208-2127-rom_sweep | -180.9..0.0 | -182.7..0.0 |
+| shoulder_aa_right | 6.47 | run.20261208-2127-rom_sweep | 0.496 | run.20261208-2127-rom_sweep | 3.21 | run.20261208-2127-rom_sweep | -180.9..0.0 | -182.7..0.0 |
+| shoulder_fe_left | 6.47 | run.20261208-2127-rom_sweep | 0.623 | run.20261208-2127-rom_sweep | 4.02 | run.20261208-2127-rom_sweep | -56.7..170.3 | -57.3..172.0 |
+| shoulder_fe_right | 6.47 | run.20261208-2127-rom_sweep | 0.623 | run.20261208-2127-rom_sweep | 4.02 | run.20261208-2127-rom_sweep | -56.7..170.3 | -57.3..172.0 |
+| shoulder_ier_left | 0.00 | run.20261208-2127-stand_static | 0.453 | run.20261208-2127-rom_sweep | 0.00 | run.20261208-2127-rom_sweep | -98.6..66.4 | -99.6..67.1 |
+| shoulder_ier_right | 0.00 | run.20261208-2127-stand_static | 0.453 | run.20261208-2127-rom_sweep | 0.00 | run.20261208-2127-rom_sweep | -98.6..66.4 | -99.6..67.1 |
+| tj_ax | 0.00 | run.20261208-2127-stand_static | 0.000 | run.20261208-2127-stand_static | 0.00 | run.20261208-2127-stand_static | 0.0..0.0 | unlimited |
+| tj_fe | 4.58 | run.20261208-2127-stand_static | 0.000 | run.20261208-2127-stand_static | 0.00 | run.20261208-2127-stand_static | -12.8..-12.8 | unlimited |
+| tj_lat | 0.07 | run.20261208-2127-stand_static | 0.000 | run.20261208-2127-stand_static | 0.00 | run.20261208-2127-stand_static | 0.0..0.0 | unlimited |
+| toe_left | 19.81 | run.20261208-2127-rom_sweep | 0.217 | run.20261208-2127-rom_sweep | 2.80 | run.20261208-2127-rom_sweep | 0.0..79.2 | 0.0..80.0 |
+| toe_right | 19.81 | run.20261208-2127-rom_sweep | 0.217 | run.20261208-2127-rom_sweep | 2.80 | run.20261208-2127-rom_sweep | 0.0..79.2 | 0.0..80.0 |
+| wrist_left | 0.18 | run.20261208-2127-rom_sweep | 0.404 | run.20261208-2127-rom_sweep | 0.06 | run.20261208-2127-rom_sweep | -73.3..74.1 | -74.0..74.8 |
+| wrist_right | 0.18 | run.20261208-2127-rom_sweep | 0.404 | run.20261208-2127-rom_sweep | 0.06 | run.20261208-2127-rom_sweep | -73.3..74.1 | -74.0..74.8 |
 
 Joints with no ROM data (unlimited, so never swept; each row reflects the static standing solve only, or no data): cj_ax, cj_fe, cj_lat, tj_ax, tj_fe, tj_lat.
 
-## Gait: walk_treadmill (gait.20261207-1943-walk_treadmill)
+## Gait: walk_treadmill (gait.20261208-2129-walk_treadmill)
 
 Level treadmill walking at 0.5, 1.4 and 1.6 m/s from the Camargo et al. 2021 kinematics (CC BY 4.0) on Freyja's mass distribution, 17 subjects; each cell is the 95th percentile across subject-strides with the maximum beside it (offset subjects AB13, AB15 included; `sim/benchmarks/gait_extract.json` also keeps the statistics without them and without the pitch-flagged subjects). Rigid at the standing pose from stand_static, arms at the sides; arm swing is not modelled; the arms are excluded. Trunk modes of the record: rigid, counter_rotate (`rigid` is a locked spine; `counter_rotate` is an actuated lumbosacral roll and yaw cancelling the pelvis's roll and yaw by feed-forward; `first_harmonic` is a human-like reference point from the trunk IMU, a diagnostic and never a record mode; no mode is the v1 headline, so every row that depends on the trunk names its mode). Gait torque is about the model's hinge axes and is a different statistic from the worst-case rows above; the two are not merged.
 
@@ -121,12 +121,12 @@ The dataset's moment is about an oblique subtalar axis and Freyja's `ankle_ie` i
 
 | source | joint | m/s | A_filtered | B rigid | B counter_rotate | H rigid | H counter_rotate | flags |
 |---|---|---|---|---|---|---|---|---|
-| gait | ankle_ie_right | 0.5 (acceptance speed, not for sizing) | 24.9 / 41.7 | 138.9 / 208.8 | 62.0 / 151.2 | 23.6 / 41.2 | 25.4 / 44.7 | unverified, not comparable with the dataset |
-| gait | ankle_ie_left | 0.5 (acceptance speed, not for sizing) | 23.5 / 35.5 | 133.9 / 281.2 | 60.2 / 215.3 | 25.8 / 38.1 | 25.5 / 34.5 | unverified, not comparable with the dataset |
-| gait | ankle_ie_right | 1.4 | 46.6 / 113.1 | 311.7 / 431.8 | 124.5 / 195.8 | 37.2 / 63.0 | 46.7 / 70.3 | unverified, not comparable with the dataset |
-| gait | ankle_ie_left | 1.4 | 48.0 / 95.9 | 301.8 / 379.8 | 118.1 / 172.7 | 41.8 / 85.4 | 50.0 / 91.9 | unverified, not comparable with the dataset |
-| gait | ankle_ie_right | 1.6 | 50.0 / 71.1 | 366.3 / 491.1 | 162.3 / 366.8 | 40.4 / 78.3 | 52.3 / 83.4 | unverified, not comparable with the dataset |
-| gait | ankle_ie_left | 1.6 | 47.5 / 78.0 | 378.5 / 580.8 | 163.6 / 254.7 | 48.2 / 82.0 | 52.5 / 89.1 | unverified, not comparable with the dataset |
+| gait | ankle_ie_right | 0.5 (acceptance speed, not for sizing) | 24.9 / 41.7 | 138.5 / 207.8 | 61.8 / 145.2 | 23.2 / 40.9 | 25.4 / 44.7 | unverified, not comparable with the dataset |
+| gait | ankle_ie_left | 0.5 (acceptance speed, not for sizing) | 23.5 / 35.5 | 133.3 / 284.9 | 59.1 / 221.1 | 25.6 / 37.8 | 25.4 / 34.5 | unverified, not comparable with the dataset |
+| gait | ankle_ie_right | 1.4 | 46.6 / 113.1 | 305.2 / 423.5 | 119.5 / 194.0 | 36.9 / 62.8 | 46.5 / 70.2 | unverified, not comparable with the dataset |
+| gait | ankle_ie_left | 1.4 | 48.0 / 95.9 | 292.9 / 370.3 | 111.8 / 165.0 | 42.0 / 85.3 | 50.0 / 91.7 | unverified, not comparable with the dataset |
+| gait | ankle_ie_right | 1.6 | 50.0 / 71.1 | 359.6 / 506.3 | 156.6 / 363.8 | 40.5 / 78.9 | 52.7 / 84.0 | unverified, not comparable with the dataset |
+| gait | ankle_ie_left | 1.6 | 47.5 / 78.0 | 365.0 / 600.2 | 153.2 / 249.9 | 48.9 / 81.9 | 52.7 / 89.0 | unverified, not comparable with the dataset |
 
 ### Joints above the pelvis (kinematics only: the bracket across trunk modes)
 
@@ -134,21 +134,21 @@ The torques depend on the kinematics and the trunk mode alone (the foot Jacobian
 
 | source | joint | m/s | torque p95 Nm (min .. max over modes) | torque max Nm | power+ p95 W | speed p95 rad/s | speed max rad/s | flags |
 |---|---|---|---|---|---|---|---|---|
-| gait | cj_fe | 0.5 (acceptance speed, not for sizing) | 6.1 .. 6.1 | 14.3 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | 1.5 .. 8.8 | 32.2 | 0 .. 1 | 0.00 .. 0.89 | 2.40 | kinematics only, bracket |
-| gait | lsj_fe | 0.5 (acceptance speed, not for sizing) | 54.4 .. 55.1 | 112.6 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | 14.9 .. 59.7 | 138.1 | 0 .. 6 | 0.00 .. 0.80 | 1.62 | kinematics only, bracket |
-| gait | tj_fe | 0.5 (acceptance speed, not for sizing) | 37.7 .. 38.1 | 78.4 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | cj_fe | 1.4 | 10.6 .. 11.0 | 13.9 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_ax | 1.4 | 1.8 .. 17.8 | 28.8 | 0 .. 1 | 0.00 .. 1.37 | 1.81 | kinematics only, bracket |
-| gait | lsj_fe | 1.4 | 97.0 .. 98.0 | 121.8 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_lat | 1.4 | 21.3 .. 94.7 | 116.2 | 0 .. 17 | 0.00 .. 1.43 | 1.75 | kinematics only, bracket |
-| gait | tj_fe | 1.4 | 66.0 .. 67.9 | 85.0 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | cj_fe | 1.6 | 13.5 .. 13.9 | 16.9 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_ax | 1.6 | 2.0 .. 21.4 | 46.7 | 0 .. 2 | 0.00 .. 1.68 | 3.17 | kinematics only, bracket |
-| gait | lsj_fe | 1.6 | 119.4 .. 120.0 | 144.6 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_lat | 1.6 | 22.1 .. 113.3 | 168.0 | 0 .. 13 | 0.00 .. 1.62 | 2.68 | kinematics only, bracket |
-| gait | tj_fe | 1.6 | 82.0 .. 83.2 | 99.4 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | cj_fe | 0.5 (acceptance speed, not for sizing) | 6.0 .. 6.1 | 14.1 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | 1.5 .. 8.7 | 31.4 | 0 .. 1 | 0.00 .. 0.89 | 2.40 | kinematics only, bracket |
+| gait | lsj_fe | 0.5 (acceptance speed, not for sizing) | 54.2 .. 54.9 | 111.1 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | 14.4 .. 59.3 | 138.0 | 0 .. 6 | 0.00 .. 0.80 | 1.62 | kinematics only, bracket |
+| gait | tj_fe | 0.5 (acceptance speed, not for sizing) | 37.5 .. 38.0 | 77.3 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | cj_fe | 1.4 | 10.6 .. 10.9 | 13.9 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_ax | 1.4 | 1.8 .. 17.5 | 28.2 | 0 .. 1 | 0.00 .. 1.37 | 1.81 | kinematics only, bracket |
+| gait | lsj_fe | 1.4 | 96.5 .. 97.5 | 121.1 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_lat | 1.4 | 21.4 .. 93.7 | 114.3 | 0 .. 18 | 0.00 .. 1.43 | 1.75 | kinematics only, bracket |
+| gait | tj_fe | 1.4 | 65.7 .. 67.5 | 84.5 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | cj_fe | 1.6 | 13.4 .. 13.9 | 16.8 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_ax | 1.6 | 1.9 .. 21.1 | 45.7 | 0 .. 2 | 0.00 .. 1.68 | 3.17 | kinematics only, bracket |
+| gait | lsj_fe | 1.6 | 118.7 .. 119.3 | 143.3 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_lat | 1.6 | 22.8 .. 112.2 | 170.1 | 0 .. 14 | 0.00 .. 1.62 | 2.68 | kinematics only, bracket |
+| gait | tj_fe | 1.6 | 81.4 .. 82.8 | 98.5 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
 
 ### Lumbosacral lateral and axial joints, three trunk modes
 
@@ -156,24 +156,24 @@ Over every subject-stride, from the trunk-mode diagnostic's code (`gait_diag.py 
 
 | source | joint | m/s | trunk mode | angle med / p95 / max deg | torque med / p95 / max Nm | speed p95 rad/s | power+ p95 W | regen p95 W | quartile-corner spread (p95): angle deg; torque Nm |
 |---|---|---|---|---|---|---|---|---|---|
-| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | rigid | 0.0 / 0.0 / 0.0 | 30.6 / 59.7 / 138.1 | 0.00 | 0 | 0 | - |
-| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | counter_rotate | 3.6 / 6.8 / 8.5 | 10.3 / 14.9 / 48.5 | 0.80 | 6 | 4 | - |
-| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | first_harmonic | 3.4 / 6.9 / 9.3 | 13.6 / 26.9 / 50.5 | 0.80 | 13 | 7 | angle 7.3 .. 12.9; torque 18.0 .. 30.3 |
-| gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | rigid | 0.0 / 0.0 / 0.0 | 5.2 / 8.8 / 32.2 | 0.00 | 0 | 0 | - |
+| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | rigid | 0.0 / 0.0 / 0.0 | 30.1 / 59.3 / 138.0 | 0.00 | 0 | 0 | - |
+| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | counter_rotate | 3.6 / 6.8 / 8.5 | 10.0 / 14.4 / 48.9 | 0.80 | 6 | 5 | - |
+| gait | lsj_lat | 0.5 (acceptance speed, not for sizing) | first_harmonic | 3.4 / 6.9 / 9.3 | 13.5 / 27.2 / 50.9 | 0.80 | 13 | 7 | angle 7.3 .. 12.9; torque 17.7 .. 30.5 |
+| gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | rigid | 0.0 / 0.0 / 0.0 | 5.1 / 8.7 / 31.4 | 0.00 | 0 | 0 | - |
 | gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | counter_rotate | 6.5 / 11.8 / 18.0 | 1.0 / 1.5 / 4.4 | 0.89 | 1 | 1 | - |
-| gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | first_harmonic | 5.1 / 10.3 / 13.7 | 1.8 / 3.4 / 5.6 | 0.67 | 1 | 1 | angle 8.4 .. 13.5; torque 1.9 .. 4.0 |
-| gait | lsj_lat | 1.4 | rigid | 0.0 / 0.0 / 0.0 | 72.5 / 94.7 / 116.2 | 0.00 | 0 | 0 | - |
-| gait | lsj_lat | 1.4 | counter_rotate | 5.7 / 7.8 / 8.9 | 14.0 / 21.3 / 30.1 | 1.43 | 17 | 13 | - |
-| gait | lsj_lat | 1.4 | first_harmonic | 6.7 / 8.9 / 10.4 | 19.1 / 30.0 / 36.4 | 1.55 | 15 | 28 | angle 7.2 .. 10.0; torque 23.8 .. 34.5 |
-| gait | lsj_ax | 1.4 | rigid | 0.0 / 0.0 / 0.0 | 11.1 / 17.8 / 28.8 | 0.00 | 0 | 0 | - |
-| gait | lsj_ax | 1.4 | counter_rotate | 7.5 / 12.7 / 16.4 | 1.3 / 1.8 / 2.7 | 1.37 | 1 | 1 | - |
-| gait | lsj_ax | 1.4 | first_harmonic | 8.0 / 13.9 / 19.2 | 3.1 / 4.8 / 5.8 | 1.39 | 1 | 6 | angle 11.8 .. 17.0; torque 3.7 .. 6.6 |
-| gait | lsj_lat | 1.6 | rigid | 0.0 / 0.0 / 0.0 | 84.5 / 113.3 / 168.0 | 0.00 | 0 | 0 | - |
-| gait | lsj_lat | 1.6 | counter_rotate | 6.0 / 8.6 / 10.7 | 14.8 / 22.1 / 72.7 | 1.62 | 13 | 25 | - |
-| gait | lsj_lat | 1.6 | first_harmonic | 7.6 / 10.2 / 12.6 | 23.1 / 38.0 / 80.0 | 1.87 | 19 | 47 | angle 8.7 .. 11.1; torque 32.1 .. 41.4 |
-| gait | lsj_ax | 1.6 | rigid | 0.0 / 0.0 / 0.0 | 13.7 / 21.4 / 46.7 | 0.00 | 0 | 0 | - |
-| gait | lsj_ax | 1.6 | counter_rotate | 7.8 / 13.6 / 20.7 | 1.4 / 2.0 / 5.7 | 1.68 | 2 | 2 | - |
-| gait | lsj_ax | 1.6 | first_harmonic | 7.9 / 14.3 / 18.7 | 3.6 / 5.4 / 6.3 | 1.46 | 1 | 6 | angle 13.0 .. 18.8; torque 4.3 .. 7.6 |
+| gait | lsj_ax | 0.5 (acceptance speed, not for sizing) | first_harmonic | 5.1 / 10.3 / 13.7 | 1.7 / 3.4 / 5.7 | 0.67 | 1 | 1 | angle 8.4 .. 13.5; torque 1.9 .. 4.0 |
+| gait | lsj_lat | 1.4 | rigid | 0.0 / 0.0 / 0.0 | 71.1 / 93.7 / 114.3 | 0.00 | 0 | 0 | - |
+| gait | lsj_lat | 1.4 | counter_rotate | 5.7 / 7.8 / 8.9 | 13.6 / 21.4 / 30.8 | 1.43 | 18 | 13 | - |
+| gait | lsj_lat | 1.4 | first_harmonic | 6.7 / 8.9 / 10.4 | 18.9 / 30.2 / 36.2 | 1.55 | 15 | 28 | angle 7.2 .. 10.0; torque 24.0 .. 34.6 |
+| gait | lsj_ax | 1.4 | rigid | 0.0 / 0.0 / 0.0 | 11.0 / 17.5 / 28.2 | 0.00 | 0 | 0 | - |
+| gait | lsj_ax | 1.4 | counter_rotate | 7.5 / 12.7 / 16.4 | 1.3 / 1.8 / 2.6 | 1.37 | 1 | 1 | - |
+| gait | lsj_ax | 1.4 | first_harmonic | 8.0 / 13.9 / 19.2 | 3.0 / 4.7 / 5.6 | 1.39 | 1 | 6 | angle 11.8 .. 17.0; torque 3.6 .. 6.5 |
+| gait | lsj_lat | 1.6 | rigid | 0.0 / 0.0 / 0.0 | 83.3 / 112.2 / 170.1 | 0.00 | 0 | 0 | - |
+| gait | lsj_lat | 1.6 | counter_rotate | 6.0 / 8.6 / 10.7 | 14.5 / 22.8 / 72.7 | 1.62 | 14 | 24 | - |
+| gait | lsj_lat | 1.6 | first_harmonic | 7.6 / 10.2 / 12.6 | 22.5 / 38.0 / 80.0 | 1.87 | 18 | 46 | angle 8.7 .. 11.1; torque 32.6 .. 42.0 |
+| gait | lsj_ax | 1.6 | rigid | 0.0 / 0.0 / 0.0 | 13.6 / 21.1 / 45.7 | 0.00 | 0 | 0 | - |
+| gait | lsj_ax | 1.6 | counter_rotate | 7.8 / 13.6 / 20.7 | 1.3 / 1.9 / 5.8 | 1.68 | 2 | 2 | - |
+| gait | lsj_ax | 1.6 | first_harmonic | 7.9 / 14.3 / 18.7 | 3.5 / 5.3 / 6.3 | 1.46 | 1 | 6 | angle 13.0 .. 18.8; torque 4.3 .. 7.5 |
 
 ### Findings for the Joint ROM sheet's functional-demand column (not clipped; the lumbosacral joints are unlimited today)
 
