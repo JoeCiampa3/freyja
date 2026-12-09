@@ -134,6 +134,34 @@ def turn():
     _save(fig, "turn_angle.png")
 
 
+def basis():
+    """The two flexion torques against the turn (vendor chart, one AKE90-8 an axis, with the speed margin): why the turn stays near -25 degrees."""
+    plt = _style()
+    fig, ax = plt.subplots(figsize=(7.6, 4.2))
+    a = json.loads((RES / "trep_needed_chart.json").read_text(encoding="utf-8"))["units"]["ake90-8"]["turn_scan_1_plus_1"]
+    b = json.loads((RES / "trep_needed_dataset_direct_fe_chart.json").read_text(encoding="utf-8"))["units"]["ake90-8"]["turn_scan_1_plus_1"]
+    x = np.array(sorted(float(k) for k in set(a) & set(b)))
+    ya = np.array([a[f"{v:g}"]["with_speed_margin"] for v in x])
+    yb = np.array([b[f"{v:g}"]["with_speed_margin"] for v in x])
+    ax.plot(x, ya, color=BLUE, lw=2, marker="o", ms=5, zorder=3, label="flexion torque from the model's inverse dynamics (A_filtered)")
+    ax.plot(x, yb, color=ORANGE, lw=2, marker="o", ms=5, zorder=3, label="flexion torque from the dataset's own moment")
+    w = np.maximum(ya, yb)
+    j = int(np.argmin(w))
+    ax.scatter([x[j]], [w[j]], s=90, facecolors="none", edgecolors=INK, linewidths=1.5, zorder=5)
+    ax.annotate(f"the worse of the two is least here:\n{w[j]:.2f} at {abs(x[j]):.0f}° turn", xy=(x[j], w[j] - 0.012), xytext=(x[j] - 5.5, 1.04), fontsize=9, color=INK, ha="left",
+                arrowprops={"arrowstyle": "-", "color": INK2, "lw": 1})
+    ax.axhline(1.0, color=INK2, lw=1.2, ls=(0, (1, 2)), zorder=2)
+    ax.text(x.max(), 0.98, "passes below 1.0", fontsize=8.5, color=INK2, ha="right", va="top")
+    ax.legend(loc="upper left", frameon=False, fontsize=9, handlelength=2.6)
+    ax.set_xlim(x.min() - 2, x.max() + 2)
+    ax.set_ylim(0.9, 1.95)
+    ax.set_xlabel("turn of the two main axes about the vertical, degrees (0 = the model's flexion and adduction axes)")
+    ax.set_ylabel("worst-sample utilization of the pair")
+    ax.set_title("Two AKE90-8 against the vendor chart, with the speed margin:\nthe best turn depends on which flexion torque is right")
+    fig.tight_layout()
+    _save(fig, "turn_basis.png")
+
+
 def _outline(points2):
     from scipy.spatial import ConvexHull
     h = ConvexHull(points2)
@@ -214,10 +242,10 @@ def fit_figures(ids=None):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("speed", "turn", "fit"))
+    ap.add_argument("what", choices=("speed", "turn", "basis", "fit"))
     ap.add_argument("ids", nargs="*", help="fit: pack ids (default FIT_PACKS)")
     ns = ap.parse_args(argv)
-    {"speed": speed, "turn": turn, "fit": lambda: fit_figures(ns.ids)}[ns.what]()
+    {"speed": speed, "turn": turn, "basis": basis, "fit": lambda: fit_figures(ns.ids)}[ns.what]()
     return 0
 
 

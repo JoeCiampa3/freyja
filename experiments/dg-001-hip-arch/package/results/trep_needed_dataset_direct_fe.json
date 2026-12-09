@@ -1,0 +1,527 @@
+{
+ "boundary": "two_point",
+ "demand_basis": "dataset_direct_fe",
+ "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk; ratios continuous (the grid, then a bounded search); with_speed_margin: the same with every ratio held at or below the one that puts the fastest sample at 0.9 of the unit's zero-torque speed",
+ "units": {
+  "ak10-9": {
+   "layouts": {
+    "model axes, 1 + 1": {
+     "closes_at": null,
+     "n_at_t_cont": [
+      4.848,
+      7.223
+     ],
+     "n_at_t_pk": [
+      2.9501,
+      6.5405
+     ],
+     "u_at_t_cont": 1.9196,
+     "u_at_t_pk": 1.0999,
+     "with_speed_margin": {
+      "closes_at": null,
+      "n_at_t_cont": [
+       4.8697,
+       6.6364
+      ],
+      "n_at_t_pk": [
+       3.0275,
+       6.3553
+      ],
+      "u_at_t_cont": 1.9533,
+      "u_at_t_pk": 1.1006
+     }
+    },
+    "model axes, 2 + 1": {
+     "closes_at": 1.6304,
+     "n_at_closing": [
+      4.2968,
+      7.0593
+     ],
+     "n_at_t_cont": [
+      4.9718,
+      7.223
+     ],
+     "n_at_t_pk": [
+      2.8407,
+      6.5405
+     ],
+     "t_rep_nm": 29.3477,
+     "t_rep_over_t_pk": 0.5537,
+     "u_at_t_cont": 1.5957,
+     "u_at_t_pk": 0.5912,
+     "with_speed_margin": {
+      "closes_at": 1.7216,
+      "n_at_closing": [
+       4.1602,
+       6.6364
+      ],
+      "n_at_t_cont": [
+       4.8697,
+       6.6364
+      ],
+      "n_at_t_pk": [
+       2.8714,
+       6.3553
+      ],
+      "t_rep_nm": 30.9883,
+      "t_rep_over_t_pk": 0.5847,
+      "u_at_t_cont": 1.7183,
+      "u_at_t_pk": 0.6065
+     }
+    },
+    "turned -15 deg (the best turn for it), 2 + 1": {
+     "closes_at": 1.5393,
+     "n_at_closing": [
+      4.5573,
+      7.5757
+     ],
+     "n_at_t_cont": [
+      4.7892,
+      7.7219
+     ],
+     "n_at_t_pk": [
+      3.3867,
+      7.1077
+     ],
+     "t_rep_nm": 27.707,
+     "t_rep_over_t_pk": 0.5228,
+     "u_at_t_cont": 1.5136,
+     "u_at_t_pk": 0.5513,
+     "with_speed_margin": {
+      "closes_at": 1.6418,
+      "n_at_closing": [
+       4.3865,
+       7.017
+      ],
+      "n_at_t_cont": [
+       4.5894,
+       7.017
+      ],
+      "n_at_t_pk": [
+       3.3659,
+       7.017
+      ],
+      "t_rep_nm": 29.5527,
+      "t_rep_over_t_pk": 0.5576,
+      "u_at_t_cont": 1.6411,
+      "u_at_t_pk": 0.5574
+     }
+    },
+    "turned -27 deg, 1 + 1": {
+     "closes_at": 2.2267,
+     "n_at_closing": [
+      4.3871,
+      6.4628
+     ],
+     "n_at_t_cont": [
+      4.7875,
+      6.6964
+     ],
+     "n_at_t_pk": [
+      3.8017,
+      6.3674
+     ],
+     "t_rep_nm": 40.0801,
+     "t_rep_over_t_pk": 0.7562,
+     "u_at_t_cont": 2.0635,
+     "u_at_t_pk": 0.8581,
+     "with_speed_margin": {
+      "closes_at": 2.2267,
+      "n_at_closing": [
+       4.3865,
+       6.185
+      ],
+      "n_at_t_cont": [
+       4.5486,
+       6.185
+      ],
+      "n_at_t_pk": [
+       3.9455,
+       6.185
+      ],
+      "t_rep_nm": 40.0801,
+      "t_rep_over_t_pk": 0.7562,
+      "u_at_t_cont": 2.1559,
+      "u_at_t_pk": 0.8623
+     }
+    },
+    "turned -27 deg, 1 + 2": {
+     "closes_at": 2.2267,
+     "n_at_closing": [
+      4.3871,
+      6.3049
+     ],
+     "n_at_t_cont": [
+      4.7875,
+      6.6623
+     ],
+     "n_at_t_pk": [
+      3.8017,
+      6.1165
+     ],
+     "t_rep_nm": 40.0801,
+     "t_rep_over_t_pk": 0.7562,
+     "u_at_t_cont": 2.0635,
+     "u_at_t_pk": 0.8581,
+     "with_speed_margin": {
+      "closes_at": 2.2267,
+      "n_at_closing": [
+       4.3865,
+       6.185
+      ],
+      "n_at_t_cont": [
+       4.5486,
+       6.185
+      ],
+      "n_at_t_pk": [
+       3.9455,
+       6.0275
+      ],
+      "t_rep_nm": 40.0801,
+      "t_rep_over_t_pk": 0.7562,
+      "u_at_t_cont": 2.1559,
+      "u_at_t_pk": 0.8623
+     }
+    }
+   },
+   "t_cont_nm": 18.0,
+   "t_pk_nm": 53.0,
+   "turn_scan_1_plus_1": {
+    "-10": {
+     "bare": 1.8227,
+     "with_speed_margin": 1.8659
+    },
+    "-15": {
+     "bare": 1.8561,
+     "with_speed_margin": 1.9193
+    },
+    "-20": {
+     "bare": 1.9514,
+     "with_speed_margin": 2.0267
+    },
+    "-25": {
+     "bare": 2.036,
+     "with_speed_margin": 2.1247
+    },
+    "-30": {
+     "bare": 2.0965,
+     "with_speed_margin": 2.1937
+    },
+    "-5": {
+     "bare": 1.8627,
+     "with_speed_margin": 1.9009
+    },
+    "0": {
+     "bare": 1.9196,
+     "with_speed_margin": 1.9533
+    },
+    "10": {
+     "bare": 2.0239,
+     "with_speed_margin": 2.0339
+    },
+    "15": {
+     "bare": 2.0661,
+     "with_speed_margin": 2.1111
+    },
+    "20": {
+     "bare": 2.1064,
+     "with_speed_margin": 2.1894
+    },
+    "5": {
+     "bare": 1.9753,
+     "with_speed_margin": 2.0222
+    }
+   },
+   "turn_scan_2_plus_1": {
+    "-10": 1.5462,
+    "-15": 1.5136,
+    "-5": 1.5679,
+    "0": 1.5957,
+    "10": 1.6614,
+    "15": 1.6724,
+    "20": 1.7311,
+    "5": 1.6399
+   }
+  },
+  "ake90-8": {
+   "layouts": {
+    "model axes, 1 + 1": {
+     "closes_at": 1.1266,
+     "n_at_closing": [
+      2.5842,
+      4.5611
+     ],
+     "n_at_t_cont": [
+      2.7535,
+      4.6131
+     ],
+     "n_at_t_pk": [
+      1.9248,
+      4.1733
+     ],
+     "t_rep_nm": 61.9629,
+     "t_rep_over_t_pk": 0.3645,
+     "u_at_t_cont": 1.0768,
+     "u_at_t_pk": 0.8902,
+     "with_speed_margin": {
+      "closes_at": 1.1266,
+      "n_at_closing": [
+       2.5827,
+       4.3552
+      ],
+      "n_at_t_cont": [
+       2.7232,
+       4.3552
+      ],
+      "n_at_t_pk": [
+       1.8796,
+       4.1602
+      ],
+      "t_rep_nm": 61.9629,
+      "t_rep_over_t_pk": 0.3645,
+      "u_at_t_cont": 1.0848,
+      "u_at_t_pk": 0.8906
+     }
+    },
+    "model axes, 2 + 1": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.856,
+      4.6131
+     ],
+     "n_at_t_pk": [
+      1.8748,
+      4.1733
+     ],
+     "u_at_t_cont": 0.8225,
+     "u_at_t_pk": 0.4644,
+     "with_speed_margin": {
+      "closes_at": 1.0,
+      "n_at_t_cont": [
+       2.8714,
+       4.3552
+      ],
+      "n_at_t_pk": [
+       1.8796,
+       4.1602
+      ],
+      "u_at_t_cont": 0.8642,
+      "u_at_t_pk": 0.4645
+     }
+    },
+    "turned -10 deg (the best turn on this basis, with the speed margin), 1 + 1": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.9641,
+      4.7898
+     ],
+     "n_at_t_pk": [
+      2.2499,
+      4.3567
+     ],
+     "u_at_t_cont": 0.9737,
+     "u_at_t_pk": 0.8284,
+     "with_speed_margin": {
+      "closes_at": 1.0,
+      "n_at_t_cont": [
+       2.8714,
+       4.4877
+      ],
+      "n_at_t_pk": [
+       2.2033,
+       4.3865
+      ],
+      "u_at_t_cont": 0.9929,
+      "u_at_t_pk": 0.8287
+     }
+    },
+    "turned -15 deg (the best turn for it), 2 + 1": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.9733,
+      4.9379
+     ],
+     "n_at_t_pk": [
+      2.2083,
+      4.5587
+     ],
+     "u_at_t_cont": 0.7805,
+     "u_at_t_pk": 0.4308,
+     "with_speed_margin": {
+      "closes_at": 1.0,
+      "n_at_t_cont": [
+       2.8714,
+       4.6049
+      ],
+      "n_at_t_pk": [
+       2.2033,
+       4.3865
+      ],
+      "u_at_t_cont": 0.8269,
+      "u_at_t_pk": 0.4416
+     }
+    },
+    "turned -27 deg, 1 + 1": {
+     "closes_at": 1.0898,
+     "n_at_closing": [
+      2.9752,
+      4.2931
+     ],
+     "n_at_t_cont": [
+      3.0065,
+      4.3117
+     ],
+     "n_at_t_pk": [
+      2.3836,
+      4.1689
+     ],
+     "t_rep_nm": 59.9414,
+     "t_rep_over_t_pk": 0.3526,
+     "u_at_t_cont": 1.0793,
+     "u_at_t_pk": 0.691,
+     "with_speed_margin": {
+      "closes_at": 1.1225,
+      "n_at_closing": [
+       2.8714,
+       4.0589
+      ],
+      "n_at_t_cont": [
+       2.985,
+       4.0589
+      ],
+      "n_at_t_pk": [
+       2.3231,
+       4.0589
+      ],
+      "t_rep_nm": 61.7383,
+      "t_rep_over_t_pk": 0.3632,
+      "u_at_t_cont": 1.0859,
+      "u_at_t_pk": 0.6914
+     }
+    },
+    "turned -27 deg, 1 + 2": {
+     "closes_at": 1.0898,
+     "n_at_closing": [
+      2.9752,
+      4.2102
+     ],
+     "n_at_t_cont": [
+      3.0065,
+      4.2455
+     ],
+     "n_at_t_pk": [
+      2.3836,
+      3.9571
+     ],
+     "t_rep_nm": 59.9414,
+     "t_rep_over_t_pk": 0.3526,
+     "u_at_t_cont": 1.0793,
+     "u_at_t_pk": 0.691,
+     "with_speed_margin": {
+      "closes_at": 1.1225,
+      "n_at_closing": [
+       2.8714,
+       4.0589
+      ],
+      "n_at_t_cont": [
+       2.985,
+       4.0589
+      ],
+      "n_at_t_pk": [
+       2.3231,
+       3.9455
+      ],
+      "t_rep_nm": 61.7383,
+      "t_rep_over_t_pk": 0.3632,
+      "u_at_t_cont": 1.0859,
+      "u_at_t_pk": 0.6914
+     }
+    },
+    "turned -27 deg, 2 + 2": {
+     "closes_at": 1.0,
+     "n_at_t_cont": [
+      2.9862,
+      4.2455
+     ],
+     "n_at_t_pk": [
+      2.3363,
+      3.9571
+     ],
+     "u_at_t_cont": 0.5848,
+     "u_at_t_pk": 0.3525,
+     "with_speed_margin": {
+      "closes_at": 1.0,
+      "n_at_t_cont": [
+       2.985,
+       4.0589
+      ],
+      "n_at_t_pk": [
+       2.3231,
+       3.9455
+      ],
+      "u_at_t_cont": 0.5849,
+      "u_at_t_pk": 0.3525
+     }
+    }
+   },
+   "t_cont_nm": 55.0,
+   "t_pk_nm": 170.0,
+   "turn_scan_1_plus_1": {
+    "-10": {
+     "bare": 0.9737,
+     "with_speed_margin": 0.9929
+    },
+    "-15": {
+     "bare": 0.977,
+     "with_speed_margin": 1.007
+    },
+    "-20": {
+     "bare": 1.0249,
+     "with_speed_margin": 1.0514
+    },
+    "-25": {
+     "bare": 1.0666,
+     "with_speed_margin": 1.0704
+    },
+    "-30": {
+     "bare": 1.0942,
+     "with_speed_margin": 1.1047
+    },
+    "-5": {
+     "bare": 1.0237,
+     "with_speed_margin": 1.025
+    },
+    "0": {
+     "bare": 1.0768,
+     "with_speed_margin": 1.0848
+    },
+    "10": {
+     "bare": 1.1814,
+     "with_speed_margin": 1.1874
+    },
+    "15": {
+     "bare": 1.231,
+     "with_speed_margin": 1.2533
+    },
+    "20": {
+     "bare": 1.2806,
+     "with_speed_margin": 1.2994
+    },
+    "5": {
+     "bare": 1.1303,
+     "with_speed_margin": 1.1523
+    }
+   },
+   "turn_scan_2_plus_1": {
+    "-10": 0.7992,
+    "-15": 0.7805,
+    "-5": 0.8093,
+    "0": 0.8225,
+    "10": 0.8539,
+    "15": 0.8624,
+    "20": 0.8855,
+    "5": 0.8435
+   }
+  }
+ }
+}
