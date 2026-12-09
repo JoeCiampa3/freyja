@@ -1,0 +1,10462 @@
+{
+ "boundary": "two_point",
+ "kits": {
+  "cubemars-ri100-kv105": {
+   "diameter_mm": 104.0,
+   "length_mm": 26.0,
+   "mass_kg": 0.5,
+   "rotor_inertia_g_cm2": 215.5,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.5076,
+      96.3586
+     ],
+     "u": [
+      1.0892,
+      0.5377
+     ],
+     "u_pair": 1.0892
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.5076,
+      93.3446
+     ],
+     "u": [
+      1.0892,
+      0.5487
+     ],
+     "u_pair": 1.0892
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.542,
+      96.507
+     ],
+     "u": [
+      1.1458,
+      0.5648
+     ],
+     "u_pair": 1.1458
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.542,
+      93.3446
+     ],
+     "u": [
+      1.1458,
+      0.5769
+     ],
+     "u_pair": 1.1458
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.8473,
+      94.6737
+     ],
+     "u": [
+      0.8445,
+      0.6393
+     ],
+     "u_pair": 0.8445
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.8473,
+      86.628
+     ],
+     "u": [
+      0.8445,
+      0.6717
+     ],
+     "u_pair": 0.8445
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.8731,
+      94.7255
+     ],
+     "u": [
+      0.8885,
+      0.6725
+     ],
+     "u_pair": 0.8885
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.8731,
+      86.628
+     ],
+     "u": [
+      0.8885,
+      0.7066
+     ],
+     "u_pair": 0.8885
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0064,
+      92.2589
+     ],
+     "u": [
+      0.8028,
+      0.6615
+     ],
+     "u_pair": 0.8028
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0064,
+      84.425
+     ],
+     "u": [
+      0.8028,
+      0.6943
+     ],
+     "u_pair": 0.8028
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0313,
+      92.3032
+     ],
+     "u": [
+      0.8447,
+      0.6958
+     ],
+     "u_pair": 0.8447
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0313,
+      84.425
+     ],
+     "u": [
+      0.8447,
+      0.7304
+     ],
+     "u_pair": 0.8447
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.9667,
+      92.3522
+     ],
+     "u": [
+      1.1654,
+      0.5328
+     ],
+     "u_pair": 1.1654
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.9667,
+      90.5875
+     ],
+     "u": [
+      1.1654,
+      0.5396
+     ],
+     "u_pair": 1.1654
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      56.0112,
+      92.5194
+     ],
+     "u": [
+      1.2257,
+      0.5594
+     ],
+     "u_pair": 1.2257
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      56.0112,
+      90.5875
+     ],
+     "u": [
+      1.2257,
+      0.5674
+     ],
+     "u_pair": 1.2257
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.5992,
+      96.9301
+     ],
+     "u": [
+      1.0085,
+      0.4961
+     ],
+     "u_pair": 1.0085
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.5992,
+      93.3446
+     ],
+     "u": [
+      1.0085,
+      0.5076
+     ],
+     "u_pair": 1.0085
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.6046,
+      97.0948
+     ],
+     "u": [
+      1.0609,
+      0.5212
+     ],
+     "u_pair": 1.0609
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.6046,
+      93.3446
+     ],
+     "u": [
+      1.0609,
+      0.5337
+     ],
+     "u_pair": 1.0609
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.6108,
+      89.9844
+     ],
+     "u": [
+      0.8725,
+      0.6065
+     ],
+     "u_pair": 0.8725
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.6108,
+      86.628
+     ],
+     "u": [
+      0.8725,
+      0.6209
+     ],
+     "u_pair": 0.8725
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.635,
+      90.0283
+     ],
+     "u": [
+      0.918,
+      0.6375
+     ],
+     "u_pair": 0.918
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.635,
+      86.628
+     ],
+     "u": [
+      0.918,
+      0.6529
+     ],
+     "u_pair": 0.918
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.1761,
+      87.6385
+     ],
+     "u": [
+      0.8455,
+      0.6493
+     ],
+     "u_pair": 0.8455
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.1761,
+      84.425
+     ],
+     "u": [
+      0.8455,
+      0.6632
+     ],
+     "u_pair": 0.8455
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.1993,
+      87.677
+     ],
+     "u": [
+      0.8896,
+      0.6825
+     ],
+     "u_pair": 0.8896
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.1993,
+      84.425
+     ],
+     "u": [
+      0.8896,
+      0.6974
+     ],
+     "u_pair": 0.8896
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1141,
+      92.3522
+     ],
+     "u": [
+      1.0734,
+      0.5328
+     ],
+     "u_pair": 1.0734
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1141,
+      90.5875
+     ],
+     "u": [
+      1.0734,
+      0.5396
+     ],
+     "u_pair": 1.0734
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1583,
+      92.5194
+     ],
+     "u": [
+      1.1287,
+      0.5594
+     ],
+     "u_pair": 1.1287
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1583,
+      90.5875
+     ],
+     "u": [
+      1.1287,
+      0.5674
+     ],
+     "u_pair": 1.1287
+    }
+   },
+   "t_cont_nm": 1.76,
+   "t_mom_nm": 4.95,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 457.4159,
+   "w_rated_rad_s": 295.8333
+  },
+  "cubemars-ri115-ph-kv40-connector": {
+   "diameter_mm": 115.0,
+   "length_mm": 42.0,
+   "mass_kg": 1.108,
+   "rotor_inertia_g_cm2": 3461.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.9156,
+      39.7419
+     ],
+     "u": [
+      0.588,
+      0.35
+     ],
+     "u_pair": 0.588
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.9156,
+      39.744
+     ],
+     "u": [
+      0.588,
+      0.35
+     ],
+     "u_pair": 0.588
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.958,
+      39.9451
+     ],
+     "u": [
+      0.6178,
+      0.3653
+     ],
+     "u_pair": 0.6178
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.958,
+      39.9448
+     ],
+     "u": [
+      0.6178,
+      0.3653
+     ],
+     "u_pair": 0.6178
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.7108,
+      40.41
+     ],
+     "u": [
+      0.4538,
+      0.3671
+     ],
+     "u_pair": 0.4538
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.7108,
+      38.0783
+     ],
+     "u": [
+      0.4538,
+      0.385
+     ],
+     "u_pair": 0.4538
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.6924,
+      40.5509
+     ],
+     "u": [
+      0.4769,
+      0.3833
+     ],
+     "u_pair": 0.4769
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.6924,
+      38.0783
+     ],
+     "u": [
+      0.4769,
+      0.4034
+     ],
+     "u_pair": 0.4769
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.426,
+      39.4171
+     ],
+     "u": [
+      0.4324,
+      0.376
+     ],
+     "u_pair": 0.4324
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.426,
+      37.1099
+     ],
+     "u": [
+      0.4324,
+      0.3948
+     ],
+     "u_pair": 0.4324
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3989,
+      39.5462
+     ],
+     "u": [
+      0.4544,
+      0.3927
+     ],
+     "u_pair": 0.4544
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3989,
+      37.1099
+     ],
+     "u": [
+      0.4544,
+      0.4138
+     ],
+     "u_pair": 0.4544
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8295,
+      38.1053
+     ],
+     "u": [
+      0.6328,
+      0.3446
+     ],
+     "u_pair": 0.6328
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8295,
+      38.1032
+     ],
+     "u": [
+      0.6328,
+      0.3446
+     ],
+     "u_pair": 0.6328
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8832,
+      38.3172
+     ],
+     "u": [
+      0.6646,
+      0.3596
+     ],
+     "u_pair": 0.6646
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8832,
+      38.3158
+     ],
+     "u": [
+      0.6646,
+      0.3596
+     ],
+     "u_pair": 0.6646
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.3714,
+      39.9523
+     ],
+     "u": [
+      0.5448,
+      0.3325
+     ],
+     "u_pair": 0.5448
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.3714,
+      39.9514
+     ],
+     "u": [
+      0.5448,
+      0.3325
+     ],
+     "u_pair": 0.5448
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.4101,
+      40.1672
+     ],
+     "u": [
+      0.5724,
+      0.3468
+     ],
+     "u_pair": 0.5724
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.4101,
+      40.1659
+     ],
+     "u": [
+      0.5724,
+      0.3469
+     ],
+     "u_pair": 0.5724
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.2125,
+      38.448
+     ],
+     "u": [
+      0.4715,
+      0.3481
+     ],
+     "u_pair": 0.4715
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.2125,
+      38.0783
+     ],
+     "u": [
+      0.4715,
+      0.3509
+     ],
+     "u_pair": 0.4715
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.1645,
+      38.5888
+     ],
+     "u": [
+      0.4953,
+      0.3638
+     ],
+     "u_pair": 0.4953
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.1645,
+      38.0783
+     ],
+     "u": [
+      0.4953,
+      0.3679
+     ],
+     "u_pair": 0.4953
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3409,
+      37.4604
+     ],
+     "u": [
+      0.4601,
+      0.3621
+     ],
+     "u_pair": 0.4601
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3409,
+      37.1099
+     ],
+     "u": [
+      0.4601,
+      0.3638
+     ],
+     "u_pair": 0.4601
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.2877,
+      37.5939
+     ],
+     "u": [
+      0.4832,
+      0.3793
+     ],
+     "u_pair": 0.4832
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.2877,
+      37.1099
+     ],
+     "u": [
+      0.4832,
+      0.3818
+     ],
+     "u_pair": 0.4832
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.337,
+      38.1053
+     ],
+     "u": [
+      0.5885,
+      0.3446
+     ],
+     "u_pair": 0.5885
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.337,
+      38.1032
+     ],
+     "u": [
+      0.5885,
+      0.3446
+     ],
+     "u_pair": 0.5885
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.3875,
+      38.3172
+     ],
+     "u": [
+      0.6177,
+      0.3596
+     ],
+     "u_pair": 0.6177
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.3875,
+      38.3158
+     ],
+     "u": [
+      0.6177,
+      0.3596
+     ],
+     "u_pair": 0.6177
+    }
+   },
+   "t_cont_nm": 5.5,
+   "t_mom_nm": 16.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 201.0619,
+   "w_rated_rad_s": 149.7492
+  },
+  "cubemars-ri115-ph-kv40-welded": {
+   "diameter_mm": 115.0,
+   "length_mm": 41.0,
+   "mass_kg": 1.108,
+   "rotor_inertia_g_cm2": 3461.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.9156,
+      39.7419
+     ],
+     "u": [
+      0.588,
+      0.35
+     ],
+     "u_pair": 0.588
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.9156,
+      39.744
+     ],
+     "u": [
+      0.588,
+      0.35
+     ],
+     "u_pair": 0.588
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.958,
+      39.9451
+     ],
+     "u": [
+      0.6178,
+      0.3653
+     ],
+     "u_pair": 0.6178
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      22.958,
+      39.9448
+     ],
+     "u": [
+      0.6178,
+      0.3653
+     ],
+     "u_pair": 0.6178
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.7108,
+      40.41
+     ],
+     "u": [
+      0.4538,
+      0.3671
+     ],
+     "u_pair": 0.4538
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.7108,
+      38.0783
+     ],
+     "u": [
+      0.4538,
+      0.385
+     ],
+     "u_pair": 0.4538
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.6924,
+      40.5509
+     ],
+     "u": [
+      0.4769,
+      0.3833
+     ],
+     "u_pair": 0.4769
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.6924,
+      38.0783
+     ],
+     "u": [
+      0.4769,
+      0.4034
+     ],
+     "u_pair": 0.4769
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.426,
+      39.4171
+     ],
+     "u": [
+      0.4324,
+      0.376
+     ],
+     "u_pair": 0.4324
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.426,
+      37.1099
+     ],
+     "u": [
+      0.4324,
+      0.3948
+     ],
+     "u_pair": 0.4324
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3989,
+      39.5462
+     ],
+     "u": [
+      0.4544,
+      0.3927
+     ],
+     "u_pair": 0.4544
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3989,
+      37.1099
+     ],
+     "u": [
+      0.4544,
+      0.4138
+     ],
+     "u_pair": 0.4544
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8295,
+      38.1053
+     ],
+     "u": [
+      0.6328,
+      0.3446
+     ],
+     "u_pair": 0.6328
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8295,
+      38.1032
+     ],
+     "u": [
+      0.6328,
+      0.3446
+     ],
+     "u_pair": 0.6328
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8832,
+      38.3172
+     ],
+     "u": [
+      0.6646,
+      0.3596
+     ],
+     "u_pair": 0.6646
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.8832,
+      38.3158
+     ],
+     "u": [
+      0.6646,
+      0.3596
+     ],
+     "u_pair": 0.6646
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.3714,
+      39.9523
+     ],
+     "u": [
+      0.5448,
+      0.3325
+     ],
+     "u_pair": 0.5448
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.3714,
+      39.9514
+     ],
+     "u": [
+      0.5448,
+      0.3325
+     ],
+     "u_pair": 0.5448
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.4101,
+      40.1672
+     ],
+     "u": [
+      0.5724,
+      0.3468
+     ],
+     "u_pair": 0.5724
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      20.4101,
+      40.1659
+     ],
+     "u": [
+      0.5724,
+      0.3469
+     ],
+     "u_pair": 0.5724
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.2125,
+      38.448
+     ],
+     "u": [
+      0.4715,
+      0.3481
+     ],
+     "u_pair": 0.4715
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.2125,
+      38.0783
+     ],
+     "u": [
+      0.4715,
+      0.3509
+     ],
+     "u_pair": 0.4715
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.1645,
+      38.5888
+     ],
+     "u": [
+      0.4953,
+      0.3638
+     ],
+     "u_pair": 0.4953
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      23.1645,
+      38.0783
+     ],
+     "u": [
+      0.4953,
+      0.3679
+     ],
+     "u_pair": 0.4953
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3409,
+      37.4604
+     ],
+     "u": [
+      0.4601,
+      0.3621
+     ],
+     "u_pair": 0.4601
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.3409,
+      37.1099
+     ],
+     "u": [
+      0.4601,
+      0.3638
+     ],
+     "u_pair": 0.4601
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.2877,
+      37.5939
+     ],
+     "u": [
+      0.4832,
+      0.3793
+     ],
+     "u_pair": 0.4832
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      24.2877,
+      37.1099
+     ],
+     "u": [
+      0.4832,
+      0.3818
+     ],
+     "u_pair": 0.4832
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.337,
+      38.1053
+     ],
+     "u": [
+      0.5885,
+      0.3446
+     ],
+     "u_pair": 0.5885
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.337,
+      38.1032
+     ],
+     "u": [
+      0.5885,
+      0.3446
+     ],
+     "u_pair": 0.5885
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.3875,
+      38.3172
+     ],
+     "u": [
+      0.6177,
+      0.3596
+     ],
+     "u_pair": 0.6177
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      17.3875,
+      38.3158
+     ],
+     "u": [
+      0.6177,
+      0.3596
+     ],
+     "u_pair": 0.6177
+    }
+   },
+   "t_cont_nm": 5.5,
+   "t_mom_nm": 16.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 201.0619,
+   "w_rated_rad_s": 149.7492
+  },
+  "cubemars-ri20-kv600": {
+   "diameter_mm": 25.0,
+   "length_mm": 14.5,
+   "mass_kg": 0.02,
+   "rotor_inertia_g_cm2": 1.38,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      124.6714,
+      221.3202
+     ],
+     "u": [
+      22.7786,
+      12.795
+     ],
+     "u_pair": 22.7786
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      124.6714,
+      205.153
+     ],
+     "u": [
+      22.7786,
+      13.8013
+     ],
+     "u_pair": 22.7786
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      124.6749,
+      221.327
+     ],
+     "u": [
+      23.9769,
+      13.4673
+     ],
+     "u_pair": 23.9769
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      124.6749,
+      205.153
+     ],
+     "u": [
+      23.9769,
+      14.5271
+     ],
+     "u_pair": 23.9769
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      132.2444,
+      208.5249
+     ],
+     "u": [
+      17.971,
+      14.2461
+     ],
+     "u_pair": 17.971
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      132.2442,
+      190.3913
+     ],
+     "u": [
+      17.971,
+      15.6001
+     ],
+     "u_pair": 17.971
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      132.2464,
+      208.5249
+     ],
+     "u": [
+      18.9165,
+      14.9951
+     ],
+     "u_pair": 18.9165
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      132.2468,
+      190.3913
+     ],
+     "u": [
+      18.9166,
+      16.4204
+     ],
+     "u_pair": 18.9166
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      134.1769,
+      203.4371
+     ],
+     "u": [
+      17.1544,
+      14.6386
+     ],
+     "u_pair": 17.1544
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      134.1794,
+      185.5494
+     ],
+     "u": [
+      17.1545,
+      16.047
+     ],
+     "u_pair": 17.1545
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      134.1796,
+      203.4343
+     ],
+     "u": [
+      18.0571,
+      15.4085
+     ],
+     "u_pair": 18.0571
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      134.182,
+      185.5494
+     ],
+     "u": [
+      18.0572,
+      16.8908
+     ],
+     "u_pair": 18.0572
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      125.4978,
+      213.9566
+     ],
+     "u": [
+      24.2447,
+      12.574
+     ],
+     "u_pair": 24.2447
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      125.4978,
+      199.0933
+     ],
+     "u": [
+      24.2447,
+      13.5109
+     ],
+     "u_pair": 24.2447
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      125.4984,
+      213.9557
+     ],
+     "u": [
+      25.5201,
+      13.2352
+     ],
+     "u_pair": 25.5201
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      125.4984,
+      199.0933
+     ],
+     "u": [
+      25.5201,
+      14.2213
+     ],
+     "u_pair": 25.5201
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      102.1479,
+      223.2292
+     ],
+     "u": [
+      21.1042,
+      12.0638
+     ],
+     "u_pair": 21.1042
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      102.1479,
+      205.153
+     ],
+     "u": [
+      21.1042,
+      13.1245
+     ],
+     "u_pair": 21.1042
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      102.1493,
+      223.2403
+     ],
+     "u": [
+      22.2146,
+      12.6974
+     ],
+     "u_pair": 22.2146
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      102.1493,
+      205.153
+     ],
+     "u": [
+      22.2146,
+      13.8147
+     ],
+     "u_pair": 22.2146
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      121.6993,
+      199.0243
+     ],
+     "u": [
+      18.4695,
+      13.7692
+     ],
+     "u_pair": 18.4695
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      121.6993,
+      190.3913
+     ],
+     "u": [
+      18.4695,
+      14.3927
+     ],
+     "u_pair": 18.4695
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      121.6966,
+      199.0243
+     ],
+     "u": [
+      19.4411,
+      14.4935
+     ],
+     "u_pair": 19.4411
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      121.6966,
+      190.3913
+     ],
+     "u": [
+      19.4411,
+      15.1497
+     ],
+     "u_pair": 19.4411
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      126.6757,
+      193.6078
+     ],
+     "u": [
+      18.0533,
+      14.2375
+     ],
+     "u_pair": 18.0533
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      126.6757,
+      185.5494
+     ],
+     "u": [
+      18.0533,
+      14.8549
+     ],
+     "u_pair": 18.0533
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      126.6732,
+      193.6062
+     ],
+     "u": [
+      19.0029,
+      14.9864
+     ],
+     "u_pair": 19.0029
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      126.6732,
+      185.5494
+     ],
+     "u": [
+      19.0029,
+      15.6363
+     ],
+     "u_pair": 19.0029
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      92.2802,
+      213.9566
+     ],
+     "u": [
+      22.2148,
+      12.574
+     ],
+     "u_pair": 22.2148
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      92.2802,
+      199.0933
+     ],
+     "u": [
+      22.2148,
+      13.5109
+     ],
+     "u_pair": 22.2148
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      92.2834,
+      213.9557
+     ],
+     "u": [
+      23.3831,
+      13.2352
+     ],
+     "u_pair": 23.3831
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      92.2834,
+      199.0933
+     ],
+     "u": [
+      23.3831,
+      14.2213
+     ],
+     "u_pair": 23.3831
+    }
+   },
+   "t_cont_nm": 0.024,
+   "t_mom_nm": 0.072,
+   "voltage_v": 16.0,
+   "w_noload_rad_s": 1005.3096,
+   "w_rated_rad_s": 780.3716
+  },
+  "cubemars-ri30-kv260": {
+   "diameter_mm": 38.0,
+   "length_mm": 14.0,
+   "mass_kg": 0.04,
+   "rotor_inertia_g_cm2": 4.23,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      77.4067,
+      142.0261
+     ],
+     "u": [
+      16.8479,
+      8.0512
+     ],
+     "u_pair": 16.8479
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      77.4067,
+      133.3494
+     ],
+     "u": [
+      16.8479,
+      8.3985
+     ],
+     "u_pair": 16.8479
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      77.4088,
+      142.0381
+     ],
+     "u": [
+      17.7341,
+      8.4741
+     ],
+     "u_pair": 17.7341
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      77.4088,
+      133.3494
+     ],
+     "u": [
+      17.7341,
+      8.8401
+     ],
+     "u_pair": 17.7341
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.215,
+      135.4215
+     ],
+     "u": [
+      13.1034,
+      9.9201
+     ],
+     "u_pair": 13.1034
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.215,
+      123.7543
+     ],
+     "u": [
+      13.1034,
+      10.4316
+     ],
+     "u_pair": 13.1034
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.2165,
+      135.4215
+     ],
+     "u": [
+      13.7928,
+      10.442
+     ],
+     "u_pair": 13.7928
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.2165,
+      123.7543
+     ],
+     "u": [
+      13.7928,
+      10.9805
+     ],
+     "u_pair": 13.7928
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.4161,
+      132.1396
+     ],
+     "u": [
+      12.4619,
+      10.2597
+     ],
+     "u_pair": 12.4619
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.4161,
+      120.6071
+     ],
+     "u": [
+      12.4619,
+      10.7858
+     ],
+     "u_pair": 12.4619
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.4176,
+      132.133
+     ],
+     "u": [
+      13.1176,
+      10.7998
+     ],
+     "u_pair": 13.1176
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      76.4176,
+      120.6071
+     ],
+     "u": [
+      13.1176,
+      11.3533
+     ],
+     "u_pair": 13.1176
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      81.2092,
+      136.9054
+     ],
+     "u": [
+      17.9718,
+      7.9395
+     ],
+     "u_pair": 17.9718
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      81.2092,
+      129.4107
+     ],
+     "u": [
+      17.9718,
+      8.2602
+     ],
+     "u_pair": 17.9718
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      81.2119,
+      136.9146
+     ],
+     "u": [
+      18.9171,
+      8.3565
+     ],
+     "u_pair": 18.9171
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      81.2119,
+      129.4107
+     ],
+     "u": [
+      18.9171,
+      8.6945
+     ],
+     "u_pair": 18.9171
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      66.3906,
+      143.3224
+     ],
+     "u": [
+      15.643,
+      7.4448
+     ],
+     "u_pair": 15.643
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      66.3906,
+      133.3494
+     ],
+     "u": [
+      15.643,
+      7.8374
+     ],
+     "u_pair": 15.643
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      66.3918,
+      143.3359
+     ],
+     "u": [
+      16.466,
+      7.8357
+     ],
+     "u_pair": 16.466
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      66.3918,
+      133.3494
+     ],
+     "u": [
+      16.466,
+      8.2497
+     ],
+     "u_pair": 16.466
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      71.5482,
+      128.5232
+     ],
+     "u": [
+      13.5379,
+      9.3016
+     ],
+     "u_pair": 13.5379
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      71.5482,
+      123.7543
+     ],
+     "u": [
+      13.5379,
+      9.536
+     ],
+     "u_pair": 13.5379
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      71.5497,
+      128.5191
+     ],
+     "u": [
+      14.2502,
+      9.7909
+     ],
+     "u_pair": 14.2502
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      71.5497,
+      123.7543
+     ],
+     "u": [
+      14.2502,
+      10.0374
+     ],
+     "u_pair": 14.2502
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      72.3269,
+      125.3192
+     ],
+     "u": [
+      13.1256,
+      9.95
+     ],
+     "u_pair": 13.1256
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      72.3269,
+      120.6071
+     ],
+     "u": [
+      13.1256,
+      10.1854
+     ],
+     "u_pair": 13.1256
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      72.3282,
+      125.3177
+     ],
+     "u": [
+      13.8162,
+      10.4733
+     ],
+     "u_pair": 13.8162
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      72.3282,
+      120.6071
+     ],
+     "u": [
+      13.8162,
+      10.7211
+     ],
+     "u_pair": 13.8162
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      59.969,
+      136.9054
+     ],
+     "u": [
+      16.4682,
+      7.9395
+     ],
+     "u_pair": 16.4682
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      59.969,
+      129.4107
+     ],
+     "u": [
+      16.4682,
+      8.2602
+     ],
+     "u_pair": 16.4682
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      59.9717,
+      136.9146
+     ],
+     "u": [
+      17.3342,
+      8.3565
+     ],
+     "u_pair": 17.3342
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      59.9717,
+      129.4107
+     ],
+     "u": [
+      17.3342,
+      8.6945
+     ],
+     "u_pair": 17.3342
+    }
+   },
+   "t_cont_nm": 0.076,
+   "t_mom_nm": 0.23,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 653.4513,
+   "w_rated_rad_s": 430.3982
+  },
+  "cubemars-ri50-kv100": {
+   "diameter_mm": 54.0,
+   "length_mm": 27.0,
+   "mass_kg": 0.1808,
+   "rotor_inertia_g_cm2": 22.8,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.6867,
+      91.0704
+     ],
+     "u": [
+      3.5396,
+      1.6941
+     ],
+     "u_pair": 3.5396
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.6867,
+      85.6514
+     ],
+     "u": [
+      3.5396,
+      1.7654
+     ],
+     "u_pair": 3.5396
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.6897,
+      91.0816
+     ],
+     "u": [
+      3.7257,
+      1.7829
+     ],
+     "u_pair": 3.7257
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.6897,
+      85.6514
+     ],
+     "u": [
+      3.7257,
+      1.8581
+     ],
+     "u_pair": 3.7257
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.9303,
+      87.0097
+     ],
+     "u": [
+      2.7525,
+      2.0834
+     ],
+     "u_pair": 2.7525
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.9303,
+      79.4884
+     ],
+     "u": [
+      2.7525,
+      2.191
+     ],
+     "u_pair": 2.7525
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.9324,
+      87.0063
+     ],
+     "u": [
+      2.8972,
+      2.193
+     ],
+     "u_pair": 2.8972
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.9324,
+      79.4884
+     ],
+     "u": [
+      2.8972,
+      2.3062
+     ],
+     "u_pair": 2.8972
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.0599,
+      84.8993
+     ],
+     "u": [
+      2.6177,
+      2.1547
+     ],
+     "u_pair": 2.6177
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.0599,
+      77.4669
+     ],
+     "u": [
+      2.6177,
+      2.2653
+     ],
+     "u_pair": 2.6177
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.0619,
+      84.8955
+     ],
+     "u": [
+      2.7553,
+      2.2681
+     ],
+     "u_pair": 2.7553
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      49.0619,
+      77.4669
+     ],
+     "u": [
+      2.7553,
+      2.3845
+     ],
+     "u_pair": 2.7553
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.1187,
+      87.7561
+     ],
+     "u": [
+      3.7763,
+      1.6715
+     ],
+     "u_pair": 3.7763
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.1187,
+      83.1215
+     ],
+     "u": [
+      3.7763,
+      1.7363
+     ],
+     "u_pair": 3.7763
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.1225,
+      87.7728
+     ],
+     "u": [
+      3.9748,
+      1.759
+     ],
+     "u_pair": 3.9748
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.1225,
+      83.1215
+     ],
+     "u": [
+      3.9748,
+      1.8275
+     ],
+     "u_pair": 3.9748
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.6243,
+      91.8881
+     ],
+     "u": [
+      3.2858,
+      1.5667
+     ],
+     "u_pair": 3.2858
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.6243,
+      85.6514
+     ],
+     "u": [
+      3.2858,
+      1.6466
+     ],
+     "u_pair": 3.2858
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.6261,
+      91.9004
+     ],
+     "u": [
+      3.4585,
+      1.6488
+     ],
+     "u_pair": 3.4585
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.6261,
+      85.6514
+     ],
+     "u": [
+      3.4585,
+      1.7331
+     ],
+     "u_pair": 3.4585
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9334,
+      82.5847
+     ],
+     "u": [
+      2.8437,
+      1.9545
+     ],
+     "u_pair": 2.8437
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9334,
+      79.4884
+     ],
+     "u": [
+      2.8437,
+      2.0041
+     ],
+     "u_pair": 2.8437
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9355,
+      82.5814
+     ],
+     "u": [
+      2.9933,
+      2.0572
+     ],
+     "u_pair": 2.9933
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9355,
+      79.4884
+     ],
+     "u": [
+      2.9933,
+      2.1094
+     ],
+     "u_pair": 2.9933
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.4345,
+      80.5258
+     ],
+     "u": [
+      2.7571,
+      2.0908
+     ],
+     "u_pair": 2.7571
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.4345,
+      77.4669
+     ],
+     "u": [
+      2.7571,
+      2.1406
+     ],
+     "u_pair": 2.7571
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.4365,
+      80.5233
+     ],
+     "u": [
+      2.902,
+      2.2007
+     ],
+     "u_pair": 2.902
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.4365,
+      77.4669
+     ],
+     "u": [
+      2.902,
+      2.2531
+     ],
+     "u_pair": 2.902
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.4766,
+      87.7561
+     ],
+     "u": [
+      3.4613,
+      1.6715
+     ],
+     "u_pair": 3.4613
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.4766,
+      83.1215
+     ],
+     "u": [
+      3.4613,
+      1.7363
+     ],
+     "u_pair": 3.4613
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.4804,
+      87.7728
+     ],
+     "u": [
+      3.6431,
+      1.759
+     ],
+     "u_pair": 3.6431
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.4804,
+      83.1215
+     ],
+     "u": [
+      3.6431,
+      1.8275
+     ],
+     "u_pair": 3.6431
+    }
+   },
+   "t_cont_nm": 0.58,
+   "t_mom_nm": 1.67,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 419.7168,
+   "w_rated_rad_s": 272.2714
+  },
+  "cubemars-ri60-kv120": {
+   "diameter_mm": 60.0,
+   "length_mm": 23.0,
+   "mass_kg": 0.1559,
+   "rotor_inertia_g_cm2": 33.05,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.6802,
+      114.6057
+     ],
+     "u": [
+      3.0076,
+      1.4456
+     ],
+     "u_pair": 3.0076
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.6802,
+      108.2182
+     ],
+     "u": [
+      3.0076,
+      1.502
+     ],
+     "u_pair": 3.0076
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.6888,
+      114.6466
+     ],
+     "u": [
+      3.1654,
+      1.5209
+     ],
+     "u_pair": 3.1654
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.6888,
+      108.2182
+     ],
+     "u": [
+      3.1654,
+      1.5806
+     ],
+     "u_pair": 3.1654
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.7493,
+      110.0095
+     ],
+     "u": [
+      2.3378,
+      1.7687
+     ],
+     "u_pair": 2.3378
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.7493,
+      100.4314
+     ],
+     "u": [
+      2.3378,
+      1.8605
+     ],
+     "u_pair": 2.3378
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.7557,
+      110.0005
+     ],
+     "u": [
+      2.4606,
+      1.8617
+     ],
+     "u_pair": 2.4606
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.7557,
+      100.4314
+     ],
+     "u": [
+      2.4606,
+      1.9582
+     ],
+     "u_pair": 2.4606
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.9159,
+      107.3476
+     ],
+     "u": [
+      2.2232,
+      1.8292
+     ],
+     "u_pair": 2.2232
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.9159,
+      97.8773
+     ],
+     "u": [
+      2.2232,
+      1.9236
+     ],
+     "u_pair": 2.2232
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.922,
+      107.3377
+     ],
+     "u": [
+      2.34,
+      1.9254
+     ],
+     "u_pair": 2.34
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.922,
+      97.8773
+     ],
+     "u": [
+      2.34,
+      2.0246
+     ],
+     "u_pair": 2.34
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.7232,
+      110.3522
+     ],
+     "u": [
+      3.2099,
+      1.4272
+     ],
+     "u_pair": 3.2099
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.7232,
+      105.0217
+     ],
+     "u": [
+      3.2099,
+      1.4772
+     ],
+     "u_pair": 3.2099
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.7332,
+      110.3992
+     ],
+     "u": [
+      3.3783,
+      1.5014
+     ],
+     "u_pair": 3.3783
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.7332,
+      105.0217
+     ],
+     "u": [
+      3.3783,
+      1.5546
+     ],
+     "u_pair": 3.3783
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.7982,
+      115.5867
+     ],
+     "u": [
+      2.7905,
+      1.3365
+     ],
+     "u_pair": 2.7905
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.7982,
+      108.2182
+     ],
+     "u": [
+      2.7905,
+      1.3991
+     ],
+     "u_pair": 2.7905
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8031,
+      115.6329
+     ],
+     "u": [
+      2.9371,
+      1.4061
+     ],
+     "u_pair": 2.9371
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8031,
+      108.2182
+     ],
+     "u": [
+      2.9371,
+      1.4725
+     ],
+     "u_pair": 2.9371
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9675,
+      104.4398
+     ],
+     "u": [
+      2.4154,
+      1.6615
+     ],
+     "u_pair": 2.4154
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9675,
+      100.4314
+     ],
+     "u": [
+      2.4154,
+      1.7044
+     ],
+     "u_pair": 2.4154
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9735,
+      104.4312
+     ],
+     "u": [
+      2.5422,
+      1.7487
+     ],
+     "u_pair": 2.5422
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9735,
+      100.4314
+     ],
+     "u": [
+      2.5422,
+      1.7937
+     ],
+     "u_pair": 2.5422
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.6037,
+      101.8412
+     ],
+     "u": [
+      2.3416,
+      1.7775
+     ],
+     "u_pair": 2.3416
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.6037,
+      97.8773
+     ],
+     "u": [
+      2.3416,
+      1.8205
+     ],
+     "u_pair": 2.3416
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.6094,
+      101.8332
+     ],
+     "u": [
+      2.4646,
+      1.8707
+     ],
+     "u_pair": 2.4646
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.6094,
+      97.8773
+     ],
+     "u": [
+      2.4646,
+      1.9159
+     ],
+     "u_pair": 2.4646
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.4881,
+      110.3522
+     ],
+     "u": [
+      2.9441,
+      1.4272
+     ],
+     "u_pair": 2.9441
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.4881,
+      105.0217
+     ],
+     "u": [
+      2.9441,
+      1.4772
+     ],
+     "u_pair": 2.9441
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.4992,
+      110.3992
+     ],
+     "u": [
+      3.0984,
+      1.5014
+     ],
+     "u_pair": 3.0984
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.4992,
+      105.0217
+     ],
+     "u": [
+      3.0984,
+      1.5546
+     ],
+     "u_pair": 3.0984
+    }
+   },
+   "t_cont_nm": 0.57,
+   "t_mom_nm": 1.63,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 530.3008,
+   "w_rated_rad_s": 334.056
+  },
+  "cubemars-ri70-kv95": {
+   "diameter_mm": 76.0,
+   "length_mm": 24.0,
+   "mass_kg": 0.2704,
+   "rotor_inertia_g_cm2": 92.15,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.3338,
+      88.1288
+     ],
+     "u": [
+      1.9637,
+      0.9485
+     ],
+     "u_pair": 1.9637
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.3338,
+      83.5998
+     ],
+     "u": [
+      1.9637,
+      0.9822
+     ],
+     "u_pair": 1.9637
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.3448,
+      88.1777
+     ],
+     "u": [
+      2.0666,
+      0.9975
+     ],
+     "u_pair": 2.0666
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      48.3448,
+      83.5998
+     ],
+     "u": [
+      2.0666,
+      1.0334
+     ],
+     "u_pair": 2.0666
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.6368,
+      85.0538
+     ],
+     "u": [
+      1.5257,
+      1.1537
+     ],
+     "u_pair": 1.5257
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.6368,
+      77.5844
+     ],
+     "u": [
+      1.5257,
+      1.2138
+     ],
+     "u_pair": 1.5257
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.6449,
+      85.0433
+     ],
+     "u": [
+      1.6058,
+      1.2143
+     ],
+     "u_pair": 1.6058
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.6449,
+      77.5844
+     ],
+     "u": [
+      1.6058,
+      1.2775
+     ],
+     "u_pair": 1.6058
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.7681,
+      83.0012
+     ],
+     "u": [
+      1.4509,
+      1.1931
+     ],
+     "u_pair": 1.4509
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.7681,
+      75.6114
+     ],
+     "u": [
+      1.4509,
+      1.2549
+     ],
+     "u_pair": 1.4509
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.7759,
+      82.9903
+     ],
+     "u": [
+      1.527,
+      1.2558
+     ],
+     "u_pair": 1.527
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.7759,
+      75.6114
+     ],
+     "u": [
+      1.527,
+      1.3208
+     ],
+     "u_pair": 1.527
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.6578,
+      84.785
+     ],
+     "u": [
+      2.0967,
+      0.937
+     ],
+     "u_pair": 2.0967
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.6578,
+      81.1305
+     ],
+     "u": [
+      2.0967,
+      0.966
+     ],
+     "u_pair": 2.0967
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.6721,
+      84.8438
+     ],
+     "u": [
+      2.2065,
+      0.9854
+     ],
+     "u_pair": 2.2065
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.6721,
+      81.1305
+     ],
+     "u": [
+      2.2065,
+      1.0164
+     ],
+     "u_pair": 2.2065
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5086,
+      88.8413
+     ],
+     "u": [
+      1.8209,
+      0.8766
+     ],
+     "u_pair": 1.8209
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5086,
+      83.5998
+     ],
+     "u": [
+      1.8209,
+      0.9135
+     ],
+     "u_pair": 1.8209
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.515,
+      88.8973
+     ],
+     "u": [
+      1.9164,
+      0.922
+     ],
+     "u_pair": 1.9164
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.515,
+      83.5998
+     ],
+     "u": [
+      1.9164,
+      0.9614
+     ],
+     "u_pair": 1.9164
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.72,
+      80.7682
+     ],
+     "u": [
+      1.5763,
+      1.0854
+     ],
+     "u_pair": 1.5763
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.72,
+      77.5844
+     ],
+     "u": [
+      1.5763,
+      1.1139
+     ],
+     "u_pair": 1.5763
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.7276,
+      80.7552
+     ],
+     "u": [
+      1.659,
+      1.1422
+     ],
+     "u_pair": 1.659
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.7276,
+      77.5844
+     ],
+     "u": [
+      1.659,
+      1.1722
+     ],
+     "u_pair": 1.659
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.2137,
+      78.7628
+     ],
+     "u": [
+      1.5281,
+      1.1612
+     ],
+     "u_pair": 1.5281
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.2137,
+      75.6114
+     ],
+     "u": [
+      1.5281,
+      1.1899
+     ],
+     "u_pair": 1.5281
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.221,
+      78.7486
+     ],
+     "u": [
+      1.6082,
+      1.222
+     ],
+     "u_pair": 1.6082
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.221,
+      75.6114
+     ],
+     "u": [
+      1.6082,
+      1.252
+     ],
+     "u_pair": 1.6082
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.345,
+      84.785
+     ],
+     "u": [
+      1.9246,
+      0.937
+     ],
+     "u_pair": 1.9246
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.345,
+      81.1305
+     ],
+     "u": [
+      1.9246,
+      0.966
+     ],
+     "u_pair": 1.9246
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.3591,
+      84.8438
+     ],
+     "u": [
+      2.0251,
+      0.9854
+     ],
+     "u_pair": 2.0251
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.3591,
+      81.1305
+     ],
+     "u": [
+      2.0251,
+      1.0164
+     ],
+     "u_pair": 2.0251
+    }
+   },
+   "t_cont_nm": 0.94,
+   "t_mom_nm": 2.68,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 409.6637,
+   "w_rated_rad_s": 283.7905
+  },
+  "cubemars-ri75-ph-kv70-connector": {
+   "diameter_mm": 70.0,
+   "length_mm": 36.2,
+   "mass_kg": 0.348,
+   "rotor_inertia_g_cm2": 416.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.084,
+      73.6106
+     ],
+     "u": [
+      1.7441,
+      0.8663
+     ],
+     "u_pair": 1.7441
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.084,
+      71.8035
+     ],
+     "u": [
+      1.7441,
+      0.88
+     ],
+     "u_pair": 1.7441
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1139,
+      73.8282
+     ],
+     "u": [
+      1.8346,
+      0.9089
+     ],
+     "u_pair": 1.8346
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1139,
+      71.8035
+     ],
+     "u": [
+      1.8346,
+      0.925
+     ],
+     "u_pair": 1.8346
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.5958,
+      72.7155
+     ],
+     "u": [
+      1.3517,
+      1.0242
+     ],
+     "u_pair": 1.3517
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.5958,
+      66.6369
+     ],
+     "u": [
+      1.3517,
+      1.0756
+     ],
+     "u_pair": 1.3517
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.6183,
+      72.7603
+     ],
+     "u": [
+      1.422,
+      1.077
+     ],
+     "u_pair": 1.422
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.6183,
+      66.6369
+     ],
+     "u": [
+      1.422,
+      1.1314
+     ],
+     "u_pair": 1.422
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7201,
+      70.8727
+     ],
+     "u": [
+      1.2849,
+      1.0594
+     ],
+     "u_pair": 1.2849
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7201,
+      64.9423
+     ],
+     "u": [
+      1.2849,
+      1.1117
+     ],
+     "u_pair": 1.2849
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7418,
+      70.9116
+     ],
+     "u": [
+      1.3519,
+      1.1143
+     ],
+     "u_pair": 1.3519
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7418,
+      64.9423
+     ],
+     "u": [
+      1.3519,
+      1.1694
+     ],
+     "u_pair": 1.3519
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9546,
+      70.6785
+     ],
+     "u": [
+      1.8669,
+      0.8574
+     ],
+     "u_pair": 1.8669
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9546,
+      69.6827
+     ],
+     "u": [
+      1.8669,
+      0.8655
+     ],
+     "u_pair": 1.8669
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9934,
+      70.8219
+     ],
+     "u": [
+      1.9633,
+      0.9001
+     ],
+     "u_pair": 1.9633
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9934,
+      69.6827
+     ],
+     "u": [
+      1.9633,
+      0.9098
+     ],
+     "u_pair": 1.9633
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.546,
+      74.0243
+     ],
+     "u": [
+      1.615,
+      0.7989
+     ],
+     "u_pair": 1.615
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.546,
+      71.8035
+     ],
+     "u": [
+      1.615,
+      0.8136
+     ],
+     "u_pair": 1.615
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.5734,
+      74.2636
+     ],
+     "u": [
+      1.6987,
+      0.8383
+     ],
+     "u_pair": 1.6987
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.5734,
+      71.8035
+     ],
+     "u": [
+      1.6987,
+      0.8554
+     ],
+     "u_pair": 1.6987
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1096,
+      69.1193
+     ],
+     "u": [
+      1.3965,
+      0.9732
+     ],
+     "u_pair": 1.3965
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1096,
+      66.6369
+     ],
+     "u": [
+      1.3965,
+      0.9953
+     ],
+     "u_pair": 1.3965
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1307,
+      69.1605
+     ],
+     "u": [
+      1.4692,
+      1.0228
+     ],
+     "u_pair": 1.4692
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1307,
+      66.6369
+     ],
+     "u": [
+      1.4692,
+      1.0464
+     ],
+     "u_pair": 1.4692
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5464,
+      67.3328
+     ],
+     "u": [
+      1.3532,
+      1.0417
+     ],
+     "u_pair": 1.3532
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5464,
+      64.9423
+     ],
+     "u": [
+      1.3532,
+      1.0632
+     ],
+     "u_pair": 1.3532
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5666,
+      67.3659
+     ],
+     "u": [
+      1.4237,
+      1.0949
+     ],
+     "u_pair": 1.4237
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5666,
+      64.9423
+     ],
+     "u": [
+      1.4237,
+      1.1178
+     ],
+     "u_pair": 1.4237
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5333,
+      70.6785
+     ],
+     "u": [
+      1.7208,
+      0.8574
+     ],
+     "u_pair": 1.7208
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5333,
+      69.6827
+     ],
+     "u": [
+      1.7208,
+      0.8655
+     ],
+     "u_pair": 1.7208
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5708,
+      70.8219
+     ],
+     "u": [
+      1.8092,
+      0.9001
+     ],
+     "u_pair": 1.8092
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5708,
+      69.6827
+     ],
+     "u": [
+      1.8092,
+      0.9098
+     ],
+     "u_pair": 1.8092
+    }
+   },
+   "t_cont_nm": 1.2,
+   "t_mom_nm": 3.8,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 351.8584,
+   "w_rated_rad_s": 247.6622
+  },
+  "cubemars-ri75-ph-kv70-welded": {
+   "diameter_mm": 70.0,
+   "length_mm": 34.0,
+   "mass_kg": 0.348,
+   "rotor_inertia_g_cm2": 416.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.084,
+      73.6106
+     ],
+     "u": [
+      1.7441,
+      0.8663
+     ],
+     "u_pair": 1.7441
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.084,
+      71.8035
+     ],
+     "u": [
+      1.7441,
+      0.88
+     ],
+     "u_pair": 1.7441
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1139,
+      73.8282
+     ],
+     "u": [
+      1.8346,
+      0.9089
+     ],
+     "u_pair": 1.8346
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.1139,
+      71.8035
+     ],
+     "u": [
+      1.8346,
+      0.925
+     ],
+     "u_pair": 1.8346
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.5958,
+      72.7155
+     ],
+     "u": [
+      1.3517,
+      1.0242
+     ],
+     "u_pair": 1.3517
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.5958,
+      66.6369
+     ],
+     "u": [
+      1.3517,
+      1.0756
+     ],
+     "u_pair": 1.3517
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.6183,
+      72.7603
+     ],
+     "u": [
+      1.422,
+      1.077
+     ],
+     "u_pair": 1.422
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.6183,
+      66.6369
+     ],
+     "u": [
+      1.422,
+      1.1314
+     ],
+     "u_pair": 1.422
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7201,
+      70.8727
+     ],
+     "u": [
+      1.2849,
+      1.0594
+     ],
+     "u_pair": 1.2849
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7201,
+      64.9423
+     ],
+     "u": [
+      1.2849,
+      1.1117
+     ],
+     "u_pair": 1.2849
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7418,
+      70.9116
+     ],
+     "u": [
+      1.3519,
+      1.1143
+     ],
+     "u_pair": 1.3519
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7418,
+      64.9423
+     ],
+     "u": [
+      1.3519,
+      1.1694
+     ],
+     "u_pair": 1.3519
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9546,
+      70.6785
+     ],
+     "u": [
+      1.8669,
+      0.8574
+     ],
+     "u_pair": 1.8669
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9546,
+      69.6827
+     ],
+     "u": [
+      1.8669,
+      0.8655
+     ],
+     "u_pair": 1.8669
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9934,
+      70.8219
+     ],
+     "u": [
+      1.9633,
+      0.9001
+     ],
+     "u_pair": 1.9633
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9934,
+      69.6827
+     ],
+     "u": [
+      1.9633,
+      0.9098
+     ],
+     "u_pair": 1.9633
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.546,
+      74.0243
+     ],
+     "u": [
+      1.615,
+      0.7989
+     ],
+     "u_pair": 1.615
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.546,
+      71.8035
+     ],
+     "u": [
+      1.615,
+      0.8136
+     ],
+     "u_pair": 1.615
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.5734,
+      74.2636
+     ],
+     "u": [
+      1.6987,
+      0.8383
+     ],
+     "u_pair": 1.6987
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.5734,
+      71.8035
+     ],
+     "u": [
+      1.6987,
+      0.8554
+     ],
+     "u_pair": 1.6987
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1096,
+      69.1193
+     ],
+     "u": [
+      1.3965,
+      0.9732
+     ],
+     "u_pair": 1.3965
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1096,
+      66.6369
+     ],
+     "u": [
+      1.3965,
+      0.9953
+     ],
+     "u_pair": 1.3965
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1307,
+      69.1605
+     ],
+     "u": [
+      1.4692,
+      1.0228
+     ],
+     "u_pair": 1.4692
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.1307,
+      66.6369
+     ],
+     "u": [
+      1.4692,
+      1.0464
+     ],
+     "u_pair": 1.4692
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5464,
+      67.3328
+     ],
+     "u": [
+      1.3532,
+      1.0417
+     ],
+     "u_pair": 1.3532
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5464,
+      64.9423
+     ],
+     "u": [
+      1.3532,
+      1.0632
+     ],
+     "u_pair": 1.3532
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5666,
+      67.3659
+     ],
+     "u": [
+      1.4237,
+      1.0949
+     ],
+     "u_pair": 1.4237
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.5666,
+      64.9423
+     ],
+     "u": [
+      1.4237,
+      1.1178
+     ],
+     "u_pair": 1.4237
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5333,
+      70.6785
+     ],
+     "u": [
+      1.7208,
+      0.8574
+     ],
+     "u_pair": 1.7208
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5333,
+      69.6827
+     ],
+     "u": [
+      1.7208,
+      0.8655
+     ],
+     "u_pair": 1.7208
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5708,
+      70.8219
+     ],
+     "u": [
+      1.8092,
+      0.9001
+     ],
+     "u_pair": 1.8092
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5708,
+      69.6827
+     ],
+     "u": [
+      1.8092,
+      0.9098
+     ],
+     "u_pair": 1.8092
+    }
+   },
+   "t_cont_nm": 1.2,
+   "t_mom_nm": 3.8,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 351.8584,
+   "w_rated_rad_s": 247.6622
+  },
+  "cubemars-ri80-v2-kv75": {
+   "diameter_mm": 85.0,
+   "length_mm": 27.0,
+   "mass_kg": 0.411,
+   "rotor_inertia_g_cm2": 212.49,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.7255,
+      68.7033
+     ],
+     "u": [
+      1.1155,
+      0.7344
+     ],
+     "u_pair": 1.1155
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.0946,
+      63.2555
+     ],
+     "u": [
+      1.1577,
+      0.7955
+     ],
+     "u_pair": 1.1577
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.7319,
+      68.7329
+     ],
+     "u": [
+      1.174,
+      0.772
+     ],
+     "u_pair": 1.174
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.0946,
+      63.2555
+     ],
+     "u": [
+      1.2186,
+      0.8368
+     ],
+     "u_pair": 1.2186
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9728,
+      64.6436
+     ],
+     "u": [
+      0.9067,
+      0.8193
+     ],
+     "u_pair": 0.9067
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0181,
+      58.704
+     ],
+     "u": [
+      0.9923,
+      0.8997
+     ],
+     "u_pair": 0.9923
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9807,
+      64.6383
+     ],
+     "u": [
+      0.9544,
+      0.8618
+     ],
+     "u_pair": 0.9544
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0181,
+      58.704
+     ],
+     "u": [
+      1.0446,
+      0.9464
+     ],
+     "u_pair": 1.0446
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9549,
+      63.0583
+     ],
+     "u": [
+      0.8783,
+      0.8415
+     ],
+     "u_pair": 0.8783
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0744,
+      57.2111
+     ],
+     "u": [
+      0.9595,
+      0.9249
+     ],
+     "u_pair": 0.9595
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.9649,
+      63.0534
+     ],
+     "u": [
+      0.9244,
+      0.8851
+     ],
+     "u_pair": 0.9244
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0744,
+      57.2111
+     ],
+     "u": [
+      1.0101,
+      0.973
+     ],
+     "u_pair": 1.0101
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9407,
+      66.3041
+     ],
+     "u": [
+      1.2457,
+      0.7227
+     ],
+     "u_pair": 1.2457
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9407,
+      61.3871
+     ],
+     "u": [
+      1.2457,
+      0.7789
+     ],
+     "u_pair": 1.2457
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9445,
+      66.3162
+     ],
+     "u": [
+      1.311,
+      0.7601
+     ],
+     "u_pair": 1.311
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.9445,
+      61.3871
+     ],
+     "u": [
+      1.311,
+      0.8194
+     ],
+     "u_pair": 1.311
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.8644,
+      69.101
+     ],
+     "u": [
+      0.9386,
+      0.6946
+     ],
+     "u_pair": 0.9386
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.8644,
+      63.2555
+     ],
+     "u": [
+      0.9386,
+      0.7569
+     ],
+     "u_pair": 0.9386
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.8513,
+      69.1325
+     ],
+     "u": [
+      0.9876,
+      0.7303
+     ],
+     "u_pair": 0.9876
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.8513,
+      63.2555
+     ],
+     "u": [
+      0.9876,
+      0.7962
+     ],
+     "u_pair": 0.9876
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5906,
+      62.4552
+     ],
+     "u": [
+      0.9637,
+      0.7782
+     ],
+     "u_pair": 0.9637
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.592,
+      58.704
+     ],
+     "u": [
+      0.9636,
+      0.8269
+     ],
+     "u_pair": 0.9636
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5867,
+      62.4453
+     ],
+     "u": [
+      1.0137,
+      0.8188
+     ],
+     "u_pair": 1.0137
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5877,
+      58.704
+     ],
+     "u": [
+      1.0136,
+      0.87
+     ],
+     "u_pair": 1.0136
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.7946,
+      60.7957
+     ],
+     "u": [
+      0.9755,
+      0.8053
+     ],
+     "u_pair": 0.9755
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.7922,
+      57.2111
+     ],
+     "u": [
+      0.9755,
+      0.8543
+     ],
+     "u_pair": 0.9755
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.7912,
+      60.7886
+     ],
+     "u": [
+      1.0261,
+      0.8471
+     ],
+     "u_pair": 1.0261
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.7898,
+      57.2111
+     ],
+     "u": [
+      1.0261,
+      0.8987
+     ],
+     "u_pair": 1.0261
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      34.8753,
+      66.3041
+     ],
+     "u": [
+      1.0307,
+      0.7227
+     ],
+     "u_pair": 1.0307
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      34.8753,
+      61.3871
+     ],
+     "u": [
+      1.0307,
+      0.7789
+     ],
+     "u_pair": 1.0307
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      34.8638,
+      66.3162
+     ],
+     "u": [
+      1.0842,
+      0.7601
+     ],
+     "u_pair": 1.0842
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      34.8638,
+      61.3871
+     ],
+     "u": [
+      1.0842,
+      0.8194
+     ],
+     "u_pair": 1.0842
+    }
+   },
+   "t_cont_nm": 1.45,
+   "t_mom_nm": 4.1,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 309.9705,
+   "w_rated_rad_s": 254.469
+  },
+  "cubemars-ri85-ph-kv85-connector": {
+   "diameter_mm": 85.0,
+   "length_mm": 32.0,
+   "mass_kg": 0.411,
+   "rotor_inertia_g_cm2": 652.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8048,
+      88.4281
+     ],
+     "u": [
+      0.7615,
+      0.5004
+     ],
+     "u_pair": 0.7615
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8048,
+      87.19
+     ],
+     "u": [
+      0.7615,
+      0.5064
+     ],
+     "u_pair": 0.7615
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8873,
+      88.795
+     ],
+     "u": [
+      0.8003,
+      0.5228
+     ],
+     "u_pair": 0.8003
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8873,
+      87.19
+     ],
+     "u": [
+      0.8003,
+      0.5309
+     ],
+     "u_pair": 0.8003
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.5336,
+      87.5084
+     ],
+     "u": [
+      0.6016,
+      0.5359
+     ],
+     "u_pair": 0.6016
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.5312,
+      80.9163
+     ],
+     "u": [
+      0.6017,
+      0.5718
+     ],
+     "u_pair": 0.6017
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.4893,
+      87.5978
+     ],
+     "u": [
+      0.632,
+      0.561
+     ],
+     "u_pair": 0.632
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.4898,
+      80.9163
+     ],
+     "u": [
+      0.632,
+      0.5995
+     ],
+     "u_pair": 0.632
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.8698,
+      85.3742
+     ],
+     "u": [
+      0.5769,
+      0.549
+     ],
+     "u_pair": 0.5769
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9945,
+      78.8585
+     ],
+     "u": [
+      0.5845,
+      0.5867
+     ],
+     "u_pair": 0.5867
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.8186,
+      85.4534
+     ],
+     "u": [
+      0.6059,
+      0.5749
+     ],
+     "u_pair": 0.6059
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9945,
+      78.8585
+     ],
+     "u": [
+      0.6136,
+      0.6152
+     ],
+     "u_pair": 0.6152
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0276,
+      85.2222
+     ],
+     "u": [
+      0.8306,
+      0.4908
+     ],
+     "u_pair": 0.8306
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0276,
+      84.6147
+     ],
+     "u": [
+      0.8306,
+      0.4938
+     ],
+     "u_pair": 0.8306
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.1314,
+      85.4781
+     ],
+     "u": [
+      0.8723,
+      0.5134
+     ],
+     "u_pair": 0.8723
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.1314,
+      84.6147
+     ],
+     "u": [
+      0.8723,
+      0.5179
+     ],
+     "u_pair": 0.8723
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.5363,
+      88.859
+     ],
+     "u": [
+      0.6988,
+      0.4754
+     ],
+     "u_pair": 0.6988
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.5363,
+      87.19
+     ],
+     "u": [
+      0.6988,
+      0.4829
+     ],
+     "u_pair": 0.6988
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.6079,
+      89.2423
+     ],
+     "u": [
+      0.7344,
+      0.4965
+     ],
+     "u_pair": 0.7344
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.6079,
+      87.19
+     ],
+     "u": [
+      0.7344,
+      0.5063
+     ],
+     "u_pair": 0.7344
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7225,
+      83.917
+     ],
+     "u": [
+      0.6422,
+      0.506
+     ],
+     "u_pair": 0.6422
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7225,
+      80.9163
+     ],
+     "u": [
+      0.6422,
+      0.522
+     ],
+     "u_pair": 0.6422
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7566,
+      83.9918
+     ],
+     "u": [
+      0.673,
+      0.5302
+     ],
+     "u_pair": 0.673
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7566,
+      80.9163
+     ],
+     "u": [
+      0.673,
+      0.5475
+     ],
+     "u_pair": 0.673
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.096,
+      81.6955
+     ],
+     "u": [
+      0.6486,
+      0.5239
+     ],
+     "u_pair": 0.6486
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.096,
+      78.8585
+     ],
+     "u": [
+      0.6486,
+      0.54
+     ],
+     "u_pair": 0.6486
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.128,
+      81.7588
+     ],
+     "u": [
+      0.6797,
+      0.5491
+     ],
+     "u_pair": 0.6797
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.128,
+      78.8585
+     ],
+     "u": [
+      0.6797,
+      0.5664
+     ],
+     "u_pair": 0.6797
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9423,
+      85.2222
+     ],
+     "u": [
+      0.76,
+      0.4908
+     ],
+     "u_pair": 0.76
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9423,
+      84.6147
+     ],
+     "u": [
+      0.76,
+      0.4938
+     ],
+     "u_pair": 0.76
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9246,
+      85.4781
+     ],
+     "u": [
+      0.7975,
+      0.5134
+     ],
+     "u_pair": 0.7975
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9246,
+      84.6147
+     ],
+     "u": [
+      0.7975,
+      0.5179
+     ],
+     "u_pair": 0.7975
+    }
+   },
+   "t_cont_nm": 2.0,
+   "t_mom_nm": 5.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 427.2566,
+   "w_rated_rad_s": 318.5575
+  },
+  "cubemars-ri85-ph-kv85-welded": {
+   "diameter_mm": 85.0,
+   "length_mm": 31.5,
+   "mass_kg": 0.411,
+   "rotor_inertia_g_cm2": 652.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8048,
+      88.4281
+     ],
+     "u": [
+      0.7615,
+      0.5004
+     ],
+     "u_pair": 0.7615
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8048,
+      87.19
+     ],
+     "u": [
+      0.7615,
+      0.5064
+     ],
+     "u_pair": 0.7615
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8873,
+      88.795
+     ],
+     "u": [
+      0.8003,
+      0.5228
+     ],
+     "u_pair": 0.8003
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.8873,
+      87.19
+     ],
+     "u": [
+      0.8003,
+      0.5309
+     ],
+     "u_pair": 0.8003
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.5336,
+      87.5084
+     ],
+     "u": [
+      0.6016,
+      0.5359
+     ],
+     "u_pair": 0.6016
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.5312,
+      80.9163
+     ],
+     "u": [
+      0.6017,
+      0.5718
+     ],
+     "u_pair": 0.6017
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.4893,
+      87.5978
+     ],
+     "u": [
+      0.632,
+      0.561
+     ],
+     "u_pair": 0.632
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.4898,
+      80.9163
+     ],
+     "u": [
+      0.632,
+      0.5995
+     ],
+     "u_pair": 0.632
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.8698,
+      85.3742
+     ],
+     "u": [
+      0.5769,
+      0.549
+     ],
+     "u_pair": 0.5769
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9945,
+      78.8585
+     ],
+     "u": [
+      0.5845,
+      0.5867
+     ],
+     "u_pair": 0.5867
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      58.8186,
+      85.4534
+     ],
+     "u": [
+      0.6059,
+      0.5749
+     ],
+     "u_pair": 0.6059
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      57.9945,
+      78.8585
+     ],
+     "u": [
+      0.6136,
+      0.6152
+     ],
+     "u_pair": 0.6152
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0276,
+      85.2222
+     ],
+     "u": [
+      0.8306,
+      0.4908
+     ],
+     "u_pair": 0.8306
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.0276,
+      84.6147
+     ],
+     "u": [
+      0.8306,
+      0.4938
+     ],
+     "u_pair": 0.8306
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.1314,
+      85.4781
+     ],
+     "u": [
+      0.8723,
+      0.5134
+     ],
+     "u_pair": 0.8723
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.1314,
+      84.6147
+     ],
+     "u": [
+      0.8723,
+      0.5179
+     ],
+     "u_pair": 0.8723
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.5363,
+      88.859
+     ],
+     "u": [
+      0.6988,
+      0.4754
+     ],
+     "u_pair": 0.6988
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.5363,
+      87.19
+     ],
+     "u": [
+      0.6988,
+      0.4829
+     ],
+     "u_pair": 0.6988
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.6079,
+      89.2423
+     ],
+     "u": [
+      0.7344,
+      0.4965
+     ],
+     "u_pair": 0.7344
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.6079,
+      87.19
+     ],
+     "u": [
+      0.7344,
+      0.5063
+     ],
+     "u_pair": 0.7344
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7225,
+      83.917
+     ],
+     "u": [
+      0.6422,
+      0.506
+     ],
+     "u_pair": 0.6422
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7225,
+      80.9163
+     ],
+     "u": [
+      0.6422,
+      0.522
+     ],
+     "u_pair": 0.6422
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7566,
+      83.9918
+     ],
+     "u": [
+      0.673,
+      0.5302
+     ],
+     "u_pair": 0.673
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.7566,
+      80.9163
+     ],
+     "u": [
+      0.673,
+      0.5475
+     ],
+     "u_pair": 0.673
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.096,
+      81.6955
+     ],
+     "u": [
+      0.6486,
+      0.5239
+     ],
+     "u_pair": 0.6486
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.096,
+      78.8585
+     ],
+     "u": [
+      0.6486,
+      0.54
+     ],
+     "u_pair": 0.6486
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.128,
+      81.7588
+     ],
+     "u": [
+      0.6797,
+      0.5491
+     ],
+     "u_pair": 0.6797
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.128,
+      78.8585
+     ],
+     "u": [
+      0.6797,
+      0.5664
+     ],
+     "u_pair": 0.6797
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9423,
+      85.2222
+     ],
+     "u": [
+      0.76,
+      0.4908
+     ],
+     "u_pair": 0.76
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9423,
+      84.6147
+     ],
+     "u": [
+      0.76,
+      0.4938
+     ],
+     "u_pair": 0.76
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9246,
+      85.4781
+     ],
+     "u": [
+      0.7975,
+      0.5134
+     ],
+     "u_pair": 0.7975
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.9246,
+      84.6147
+     ],
+     "u": [
+      0.7975,
+      0.5179
+     ],
+     "u_pair": 0.7975
+    }
+   },
+   "t_cont_nm": 2.0,
+   "t_mom_nm": 5.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 427.2566,
+   "w_rated_rad_s": 318.5575
+  },
+  "cubemars-ro100-kv55-lite": {
+   "diameter_mm": 108.3,
+   "length_mm": 28.0,
+   "mass_kg": 0.525,
+   "rotor_inertia_g_cm2": 5290.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.7806,
+      48.122
+     ],
+     "u": [
+      0.5666,
+      0.4307
+     ],
+     "u_pair": 0.5666
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.7806,
+      48.122
+     ],
+     "u": [
+      0.5666,
+      0.4307
+     ],
+     "u_pair": 0.5666
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.0412,
+      48.5794
+     ],
+     "u": [
+      0.5891,
+      0.4463
+     ],
+     "u_pair": 0.5891
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.0412,
+      48.5794
+     ],
+     "u": [
+      0.5891,
+      0.4463
+     ],
+     "u_pair": 0.5891
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.1837,
+      47.0485
+     ],
+     "u": [
+      0.498,
+      0.4673
+     ],
+     "u_pair": 0.498
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.1837,
+      47.0485
+     ],
+     "u": [
+      0.498,
+      0.4673
+     ],
+     "u_pair": 0.498
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5419,
+      48.2699
+     ],
+     "u": [
+      0.5164,
+      0.4794
+     ],
+     "u_pair": 0.5164
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5419,
+      48.2699
+     ],
+     "u": [
+      0.5164,
+      0.4794
+     ],
+     "u_pair": 0.5164
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.2171,
+      46.9321
+     ],
+     "u": [
+      0.4959,
+      0.4707
+     ],
+     "u_pair": 0.4959
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.2171,
+      46.9317
+     ],
+     "u": [
+      0.4959,
+      0.4707
+     ],
+     "u_pair": 0.4959
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5476,
+      48.1525
+     ],
+     "u": [
+      0.5138,
+      0.483
+     ],
+     "u_pair": 0.5138
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5476,
+      48.1522
+     ],
+     "u": [
+      0.5138,
+      0.483
+     ],
+     "u_pair": 0.5138
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.5125,
+      45.8224
+     ],
+     "u": [
+      0.6268,
+      0.419
+     ],
+     "u_pair": 0.6268
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.5125,
+      45.8224
+     ],
+     "u": [
+      0.6268,
+      0.419
+     ],
+     "u_pair": 0.6268
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.7364,
+      46.2122
+     ],
+     "u": [
+      0.6545,
+      0.435
+     ],
+     "u_pair": 0.6545
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.7364,
+      46.2122
+     ],
+     "u": [
+      0.6545,
+      0.435
+     ],
+     "u_pair": 0.6545
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.9958,
+      45.0741
+     ],
+     "u": [
+      0.5676,
+      0.4295
+     ],
+     "u_pair": 0.5676
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.9958,
+      45.0741
+     ],
+     "u": [
+      0.5676,
+      0.4295
+     ],
+     "u_pair": 0.5676
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.9715,
+      46.2433
+     ],
+     "u": [
+      0.5858,
+      0.4407
+     ],
+     "u_pair": 0.5858
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.9715,
+      46.2433
+     ],
+     "u": [
+      0.5858,
+      0.4407
+     ],
+     "u_pair": 0.5858
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.2744,
+      42.5921
+     ],
+     "u": [
+      0.53,
+      0.4666
+     ],
+     "u_pair": 0.53
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.2744,
+      42.5921
+     ],
+     "u": [
+      0.53,
+      0.4666
+     ],
+     "u_pair": 0.53
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.4685,
+      43.6997
+     ],
+     "u": [
+      0.5505,
+      0.4788
+     ],
+     "u_pair": 0.5505
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.4685,
+      43.6997
+     ],
+     "u": [
+      0.5505,
+      0.4788
+     ],
+     "u_pair": 0.5505
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5594,
+      42.2821
+     ],
+     "u": [
+      0.5349,
+      0.47
+     ],
+     "u_pair": 0.5349
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.5594,
+      42.2821
+     ],
+     "u": [
+      0.5349,
+      0.47
+     ],
+     "u_pair": 0.5349
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.754,
+      43.3819
+     ],
+     "u": [
+      0.5555,
+      0.4822
+     ],
+     "u_pair": 0.5555
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      31.754,
+      43.3819
+     ],
+     "u": [
+      0.5555,
+      0.4822
+     ],
+     "u_pair": 0.5555
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.3705,
+      45.8224
+     ],
+     "u": [
+      0.6134,
+      0.419
+     ],
+     "u_pair": 0.6134
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.3705,
+      45.8224
+     ],
+     "u": [
+      0.6134,
+      0.419
+     ],
+     "u_pair": 0.6134
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.2641,
+      46.2122
+     ],
+     "u": [
+      0.6361,
+      0.435
+     ],
+     "u_pair": 0.6361
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.2641,
+      46.2122
+     ],
+     "u": [
+      0.6361,
+      0.435
+     ],
+     "u_pair": 0.6361
+    }
+   },
+   "t_cont_nm": 4.0,
+   "t_mom_nm": 12.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 267.0354,
+   "w_rated_rad_s": 209.4395
+  },
+  "cubemars-ro100-kv55-standard": {
+   "diameter_mm": 113.5,
+   "length_mm": 36.2,
+   "mass_kg": 0.71,
+   "rotor_inertia_g_cm2": 8700.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.7033,
+      37.6322
+     ],
+     "u": [
+      0.685,
+      0.5513
+     ],
+     "u_pair": 0.685
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.7033,
+      37.6322
+     ],
+     "u": [
+      0.685,
+      0.5513
+     ],
+     "u_pair": 0.685
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.449,
+      38.6102
+     ],
+     "u": [
+      0.7028,
+      0.5656
+     ],
+     "u_pair": 0.7028
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.449,
+      38.6102
+     ],
+     "u": [
+      0.7028,
+      0.5656
+     ],
+     "u_pair": 0.7028
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      26.2488,
+      36.6874
+     ],
+     "u": [
+      0.627,
+      0.5993
+     ],
+     "u_pair": 0.627
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      26.2488,
+      36.6874
+     ],
+     "u": [
+      0.627,
+      0.5993
+     ],
+     "u_pair": 0.627
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      26.9288,
+      37.6416
+     ],
+     "u": [
+      0.6433,
+      0.6149
+     ],
+     "u_pair": 0.6433
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      26.9288,
+      37.6416
+     ],
+     "u": [
+      0.6433,
+      0.6149
+     ],
+     "u_pair": 0.6433
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.077,
+      36.5958
+     ],
+     "u": [
+      0.6214,
+      0.6037
+     ],
+     "u_pair": 0.6214
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.077,
+      36.5958
+     ],
+     "u": [
+      0.6214,
+      0.6037
+     ],
+     "u_pair": 0.6214
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.6309,
+      37.549
+     ],
+     "u": [
+      0.6375,
+      0.6194
+     ],
+     "u_pair": 0.6375
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.6309,
+      37.549
+     ],
+     "u": [
+      0.6375,
+      0.6194
+     ],
+     "u_pair": 0.6375
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.7006,
+      41.1032
+     ],
+     "u": [
+      0.7119,
+      0.4915
+     ],
+     "u_pair": 0.7119
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.7006,
+      41.1032
+     ],
+     "u": [
+      0.7119,
+      0.4915
+     ],
+     "u_pair": 0.7119
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.6329,
+      41.6056
+     ],
+     "u": [
+      0.7321,
+      0.5083
+     ],
+     "u_pair": 0.7321
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.6329,
+      41.6056
+     ],
+     "u": [
+      0.7321,
+      0.5083
+     ],
+     "u_pair": 0.7321
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.8359,
+      35.1471
+     ],
+     "u": [
+      0.7121,
+      0.5508
+     ],
+     "u_pair": 0.7121
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.8359,
+      35.1471
+     ],
+     "u": [
+      0.7121,
+      0.5508
+     ],
+     "u_pair": 0.7121
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.6116,
+      36.0607
+     ],
+     "u": [
+      0.7306,
+      0.5651
+     ],
+     "u_pair": 0.7306
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      30.6116,
+      36.0607
+     ],
+     "u": [
+      0.7306,
+      0.5651
+     ],
+     "u_pair": 0.7306
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.0071,
+      33.2123
+     ],
+     "u": [
+      0.6597,
+      0.5984
+     ],
+     "u_pair": 0.6597
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.0071,
+      33.2123
+     ],
+     "u": [
+      0.6597,
+      0.5984
+     ],
+     "u_pair": 0.6597
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.7353,
+      34.0744
+     ],
+     "u": [
+      0.6769,
+      0.614
+     ],
+     "u_pair": 0.6769
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.7353,
+      34.0744
+     ],
+     "u": [
+      0.6769,
+      0.614
+     ],
+     "u_pair": 0.6769
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.6506,
+      32.9696
+     ],
+     "u": [
+      0.6515,
+      0.6027
+     ],
+     "u_pair": 0.6515
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      27.6506,
+      32.9696
+     ],
+     "u": [
+      0.6515,
+      0.6027
+     ],
+     "u_pair": 0.6515
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.3706,
+      33.8264
+     ],
+     "u": [
+      0.6685,
+      0.6184
+     ],
+     "u_pair": 0.6685
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.3706,
+      33.8264
+     ],
+     "u": [
+      0.6685,
+      0.6184
+     ],
+     "u_pair": 0.6685
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.5441,
+      41.1032
+     ],
+     "u": [
+      0.7388,
+      0.4915
+     ],
+     "u_pair": 0.7388
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.5441,
+      41.1032
+     ],
+     "u": [
+      0.7388,
+      0.4915
+     ],
+     "u_pair": 0.7388
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.416,
+      41.6056
+     ],
+     "u": [
+      0.7601,
+      0.5083
+     ],
+     "u_pair": 0.7601
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.416,
+      41.6056
+     ],
+     "u": [
+      0.7601,
+      0.5083
+     ],
+     "u_pair": 0.7601
+    }
+   },
+   "t_cont_nm": 4.0,
+   "t_mom_nm": 12.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 267.0354,
+   "w_rated_rad_s": 209.4395
+  },
+  "cubemars-ro40-kv140-lite": {
+   "diameter_mm": 46.3,
+   "length_mm": 13.0,
+   "mass_kg": 0.06,
+   "rotor_inertia_g_cm2": 122.11,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0076,
+      76.592
+     ],
+     "u": [
+      9.6568,
+      4.6643
+     ],
+     "u_pair": 9.6568
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0076,
+      72.6583
+     ],
+     "u": [
+      9.6568,
+      4.8299
+     ],
+     "u_pair": 9.6568
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0172,
+      76.6355
+     ],
+     "u": [
+      10.1628,
+      4.9057
+     ],
+     "u_pair": 10.1628
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.0172,
+      72.6583
+     ],
+     "u": [
+      10.1628,
+      5.082
+     ],
+     "u_pair": 10.1628
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.402,
+      73.9203
+     ],
+     "u": [
+      7.503,
+      5.6737
+     ],
+     "u_pair": 7.503
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.402,
+      67.4302
+     ],
+     "u": [
+      7.503,
+      5.9691
+     ],
+     "u_pair": 7.503
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.4091,
+      73.9143
+     ],
+     "u": [
+      7.8966,
+      5.9716
+     ],
+     "u_pair": 7.8966
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.4091,
+      67.4302
+     ],
+     "u": [
+      7.8966,
+      6.2824
+     ],
+     "u_pair": 7.8966
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5161,
+      72.135
+     ],
+     "u": [
+      7.1349,
+      5.8674
+     ],
+     "u_pair": 7.1349
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5161,
+      65.7154
+     ],
+     "u": [
+      7.1349,
+      6.1714
+     ],
+     "u_pair": 7.1349
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5229,
+      72.1308
+     ],
+     "u": [
+      7.5091,
+      6.1754
+     ],
+     "u_pair": 7.5091
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5229,
+      65.7154
+     ],
+     "u": [
+      7.5091,
+      6.4953
+     ],
+     "u_pair": 7.5091
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.0275,
+      73.689
+     ],
+     "u": [
+      10.3111,
+      4.608
+     ],
+     "u_pair": 10.3111
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.0275,
+      70.5122
+     ],
+     "u": [
+      10.3111,
+      4.7503
+     ],
+     "u_pair": 10.3111
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.0399,
+      73.7378
+     ],
+     "u": [
+      10.8507,
+      4.8461
+     ],
+     "u_pair": 10.8507
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.0399,
+      70.5122
+     ],
+     "u": [
+      10.8507,
+      4.9982
+     ],
+     "u_pair": 10.8507
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0759,
+      77.2121
+     ],
+     "u": [
+      8.9545,
+      4.3107
+     ],
+     "u_pair": 8.9545
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0759,
+      72.6583
+     ],
+     "u": [
+      8.9545,
+      4.4924
+     ],
+     "u_pair": 8.9545
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0815,
+      77.2604
+     ],
+     "u": [
+      9.4244,
+      4.534
+     ],
+     "u_pair": 9.4244
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0815,
+      72.6583
+     ],
+     "u": [
+      9.4244,
+      4.7277
+     ],
+     "u_pair": 9.4244
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.8674,
+      70.1938
+     ],
+     "u": [
+      7.7519,
+      5.338
+     ],
+     "u_pair": 7.7519
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.8674,
+      67.4302
+     ],
+     "u": [
+      7.7519,
+      5.478
+     ],
+     "u_pair": 7.7519
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.874,
+      70.1866
+     ],
+     "u": [
+      8.1585,
+      5.6172
+     ],
+     "u_pair": 8.1585
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      38.874,
+      67.4302
+     ],
+     "u": [
+      8.1585,
+      5.7643
+     ],
+     "u_pair": 8.1585
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.296,
+      68.4518
+     ],
+     "u": [
+      7.5146,
+      5.7107
+     ],
+     "u_pair": 7.5146
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.296,
+      65.7154
+     ],
+     "u": [
+      7.5146,
+      5.8513
+     ],
+     "u_pair": 7.5146
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.3023,
+      68.4435
+     ],
+     "u": [
+      7.9088,
+      6.0093
+     ],
+     "u_pair": 7.9088
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.3023,
+      65.7154
+     ],
+     "u": [
+      7.9088,
+      6.1571
+     ],
+     "u_pair": 7.9088
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      32.4571,
+      73.689
+     ],
+     "u": [
+      9.4645,
+      4.608
+     ],
+     "u_pair": 9.4645
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      32.4571,
+      70.5122
+     ],
+     "u": [
+      9.4645,
+      4.7503
+     ],
+     "u_pair": 9.4645
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      32.4693,
+      73.7378
+     ],
+     "u": [
+      9.9589,
+      4.8461
+     ],
+     "u_pair": 9.9589
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      32.4693,
+      70.5122
+     ],
+     "u": [
+      9.9589,
+      4.9982
+     ],
+     "u_pair": 9.9589
+    }
+   },
+   "t_cont_nm": 0.2,
+   "t_mom_nm": 0.6,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 356.0472,
+   "w_rated_rad_s": 256.5634
+  },
+  "cubemars-ro50-kv108-lite": {
+   "diameter_mm": 61.7,
+   "length_mm": 14.5,
+   "mass_kg": 0.105,
+   "rotor_inertia_g_cm2": 327.21,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.8533,
+      59.7584
+     ],
+     "u": [
+      6.0048,
+      3.857
+     ],
+     "u_pair": 6.0048
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.8534,
+      55.5623
+     ],
+     "u": [
+      6.0048,
+      4.1372
+     ],
+     "u_pair": 6.0048
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.8663,
+      59.7964
+     ],
+     "u": [
+      6.3187,
+      4.0535
+     ],
+     "u_pair": 6.3187
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      37.8534,
+      55.5623
+     ],
+     "u": [
+      6.3203,
+      4.3512
+     ],
+     "u_pair": 6.3203
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.4905,
+      56.735
+     ],
+     "u": [
+      4.808,
+      4.2654
+     ],
+     "u_pair": 4.808
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.9078,
+      51.5643
+     ],
+     "u": [
+      5.1453,
+      4.6776
+     ],
+     "u_pair": 5.1453
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.5024,
+      56.7269
+     ],
+     "u": [
+      5.06,
+      4.4863
+     ],
+     "u_pair": 5.06
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.9078,
+      51.5643
+     ],
+     "u": [
+      5.4165,
+      4.9199
+     ],
+     "u_pair": 5.4165
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.9628,
+      55.3214
+     ],
+     "u": [
+      4.6,
+      4.382
+     ],
+     "u_pair": 4.6
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.9573,
+      50.2529
+     ],
+     "u": [
+      4.9752,
+      4.8085
+     ],
+     "u_pair": 4.9752
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.975,
+      55.3326
+     ],
+     "u": [
+      4.8412,
+      4.6075
+     ],
+     "u_pair": 4.8412
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.9573,
+      50.2529
+     ],
+     "u": [
+      5.2375,
+      5.0578
+     ],
+     "u_pair": 5.2375
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.2344,
+      57.8102
+     ],
+     "u": [
+      6.7255,
+      3.786
+     ],
+     "u_pair": 6.7255
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.2344,
+      53.9211
+     ],
+     "u": [
+      6.7255,
+      4.0497
+     ],
+     "u_pair": 6.7255
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.2502,
+      57.8506
+     ],
+     "u": [
+      7.0759,
+      3.9791
+     ],
+     "u_pair": 7.0759
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.2502,
+      53.9211
+     ],
+     "u": [
+      7.0759,
+      4.2596
+     ],
+     "u_pair": 7.0759
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.1708,
+      60.1458
+     ],
+     "u": [
+      5.4011,
+      3.645
+     ],
+     "u_pair": 5.4011
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.1708,
+      55.5623
+     ],
+     "u": [
+      5.4011,
+      3.9351
+     ],
+     "u_pair": 5.4011
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.1627,
+      60.1838
+     ],
+     "u": [
+      5.6837,
+      3.831
+     ],
+     "u_pair": 5.6837
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      29.1627,
+      55.5623
+     ],
+     "u": [
+      5.6837,
+      4.1389
+     ],
+     "u_pair": 5.6837
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      35.8312,
+      54.5482
+     ],
+     "u": [
+      5.1074,
+      4.0689
+     ],
+     "u_pair": 5.1074
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      35.8312,
+      51.5643
+     ],
+     "u": [
+      5.1074,
+      4.2966
+     ],
+     "u_pair": 5.1074
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      35.8355,
+      54.5364
+     ],
+     "u": [
+      5.3707,
+      4.2803
+     ],
+     "u_pair": 5.3707
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      35.8347,
+      51.5643
+     ],
+     "u": [
+      5.3708,
+      4.5197
+     ],
+     "u_pair": 5.3708
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0263,
+      53.0682
+     ],
+     "u": [
+      5.1671,
+      4.2132
+     ],
+     "u_pair": 5.1671
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0279,
+      50.2529
+     ],
+     "u": [
+      5.1669,
+      4.4413
+     ],
+     "u_pair": 5.1669
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0327,
+      53.0786
+     ],
+     "u": [
+      5.4332,
+      4.4303
+     ],
+     "u_pair": 5.4332
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      36.0309,
+      50.2529
+     ],
+     "u": [
+      5.4334,
+      4.6715
+     ],
+     "u_pair": 5.4334
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.1641,
+      57.8102
+     ],
+     "u": [
+      5.8145,
+      3.786
+     ],
+     "u_pair": 5.8145
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.1641,
+      53.9211
+     ],
+     "u": [
+      5.8145,
+      4.0497
+     ],
+     "u_pair": 5.8145
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.161,
+      57.8506
+     ],
+     "u": [
+      6.1157,
+      3.9791
+     ],
+     "u_pair": 6.1157
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      28.161,
+      53.9211
+     ],
+     "u": [
+      6.1157,
+      4.2596
+     ],
+     "u_pair": 6.1157
+    }
+   },
+   "t_cont_nm": 0.3,
+   "t_mom_nm": 0.9,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 272.2714,
+   "w_rated_rad_s": 219.9115
+  },
+  "cubemars-ro60-kv115-lite": {
+   "diameter_mm": 70.5,
+   "length_mm": 15.0,
+   "mass_kg": 0.195,
+   "rotor_inertia_g_cm2": 800.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.8001,
+      106.707
+     ],
+     "u": [
+      1.3604,
+      0.9236
+     ],
+     "u_pair": 1.3604
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.8001,
+      106.707
+     ],
+     "u": [
+      1.3604,
+      0.9236
+     ],
+     "u_pair": 1.3604
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.004,
+      107.4511
+     ],
+     "u": [
+      1.4274,
+      0.9602
+     ],
+     "u_pair": 1.4274
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.004,
+      107.4511
+     ],
+     "u": [
+      1.4274,
+      0.9602
+     ],
+     "u_pair": 1.4274
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.3522,
+      109.3116
+     ],
+     "u": [
+      1.0971,
+      0.9691
+     ],
+     "u_pair": 1.0971
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.3522,
+      109.3114
+     ],
+     "u": [
+      1.0971,
+      0.9691
+     ],
+     "u_pair": 1.0971
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.9844,
+      110.1451
+     ],
+     "u": [
+      1.1407,
+      1.0065
+     ],
+     "u_pair": 1.1407
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.9844,
+      109.475
+     ],
+     "u": [
+      1.1407,
+      1.0107
+     ],
+     "u_pair": 1.1407
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      67.6573,
+      106.8872
+     ],
+     "u": [
+      1.0851,
+      0.9884
+     ],
+     "u_pair": 1.0851
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      67.6573,
+      106.6909
+     ],
+     "u": [
+      1.0851,
+      0.9897
+     ],
+     "u_pair": 1.0851
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.2302,
+      107.6878
+     ],
+     "u": [
+      1.1275,
+      1.0269
+     ],
+     "u_pair": 1.1275
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.2302,
+      106.6909
+     ],
+     "u": [
+      1.1275,
+      1.0336
+     ],
+     "u_pair": 1.1275
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.1487,
+      101.5932
+     ],
+     "u": [
+      1.4746,
+      0.906
+     ],
+     "u_pair": 1.4746
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.1487,
+      101.5932
+     ],
+     "u": [
+      1.4746,
+      0.906
+     ],
+     "u_pair": 1.4746
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.7623,
+      102.3827
+     ],
+     "u": [
+      1.5459,
+      0.9422
+     ],
+     "u_pair": 1.5459
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.7623,
+      102.3827
+     ],
+     "u": [
+      1.5459,
+      0.9422
+     ],
+     "u_pair": 1.5459
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      56.6724,
+      106.8529
+     ],
+     "u": [
+      1.2615,
+      0.8805
+     ],
+     "u_pair": 1.2615
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      56.6724,
+      106.8529
+     ],
+     "u": [
+      1.2615,
+      0.8805
+     ],
+     "u_pair": 1.2615
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      56.8606,
+      107.6276
+     ],
+     "u": [
+      1.3235,
+      0.915
+     ],
+     "u_pair": 1.3235
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      56.8606,
+      107.6276
+     ],
+     "u": [
+      1.3235,
+      0.915
+     ],
+     "u_pair": 1.3235
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      67.8894,
+      103.7213
+     ],
+     "u": [
+      1.1551,
+      0.9088
+     ],
+     "u_pair": 1.1551
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      67.8894,
+      103.7213
+     ],
+     "u": [
+      1.1551,
+      0.9088
+     ],
+     "u_pair": 1.1551
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.275,
+      104.565
+     ],
+     "u": [
+      1.2023,
+      0.9446
+     ],
+     "u_pair": 1.2023
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.275,
+      104.565
+     ],
+     "u": [
+      1.2023,
+      0.9446
+     ],
+     "u_pair": 1.2023
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.5302,
+      101.453
+     ],
+     "u": [
+      1.1636,
+      0.9384
+     ],
+     "u_pair": 1.1636
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.5302,
+      101.453
+     ],
+     "u": [
+      1.1636,
+      0.9384
+     ],
+     "u_pair": 1.1636
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.9131,
+      102.2361
+     ],
+     "u": [
+      1.2114,
+      0.9756
+     ],
+     "u_pair": 1.2114
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      68.9131,
+      102.2361
+     ],
+     "u": [
+      1.2114,
+      0.9756
+     ],
+     "u_pair": 1.2114
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.4757,
+      101.5932
+     ],
+     "u": [
+      1.4006,
+      0.906
+     ],
+     "u_pair": 1.4006
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.4757,
+      101.5932
+     ],
+     "u": [
+      1.4006,
+      0.906
+     ],
+     "u_pair": 1.4006
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.2903,
+      102.3827
+     ],
+     "u": [
+      1.4631,
+      0.9422
+     ],
+     "u_pair": 1.4631
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      50.2903,
+      102.3827
+     ],
+     "u": [
+      1.4631,
+      0.9422
+     ],
+     "u_pair": 1.4631
+    }
+   },
+   "t_cont_nm": 0.8,
+   "t_mom_nm": 2.4,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 578.053,
+   "w_rated_rad_s": 439.823
+  },
+  "cubemars-ro60-kv115-standard": {
+   "diameter_mm": 73.8,
+   "length_mm": 23.0,
+   "mass_kg": 0.248,
+   "rotor_inertia_g_cm2": 1161.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.0432,
+      99.7192
+     ],
+     "u": [
+      1.3989,
+      1.0277
+     ],
+     "u_pair": 1.3989
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.0432,
+      99.7192
+     ],
+     "u": [
+      1.3989,
+      1.0277
+     ],
+     "u_pair": 1.3989
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.3142,
+      100.74
+     ],
+     "u": [
+      1.4662,
+      1.0649
+     ],
+     "u_pair": 1.4662
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.3142,
+      100.74
+     ],
+     "u": [
+      1.4662,
+      1.0649
+     ],
+     "u_pair": 1.4662
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.2343,
+      100.4246
+     ],
+     "u": [
+      1.2129,
+      1.0946
+     ],
+     "u_pair": 1.2129
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.2343,
+      100.4246
+     ],
+     "u": [
+      1.2129,
+      1.0946
+     ],
+     "u_pair": 1.2129
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.9934,
+      103.0327
+     ],
+     "u": [
+      1.2577,
+      1.1231
+     ],
+     "u_pair": 1.2577
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.9934,
+      103.0327
+     ],
+     "u": [
+      1.2577,
+      1.1231
+     ],
+     "u_pair": 1.2577
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.8239,
+      100.1831
+     ],
+     "u": [
+      1.2077,
+      1.1027
+     ],
+     "u_pair": 1.2077
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      62.8239,
+      100.1831
+     ],
+     "u": [
+      1.2077,
+      1.1027
+     ],
+     "u_pair": 1.2077
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.5529,
+      101.6602
+     ],
+     "u": [
+      1.251,
+      1.1387
+     ],
+     "u_pair": 1.251
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      63.5529,
+      101.6602
+     ],
+     "u": [
+      1.251,
+      1.1387
+     ],
+     "u_pair": 1.251
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      59.9379,
+      94.7822
+     ],
+     "u": [
+      1.541,
+      1.003
+     ],
+     "u_pair": 1.541
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      59.9379,
+      94.7822
+     ],
+     "u": [
+      1.541,
+      1.003
+     ],
+     "u_pair": 1.541
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      60.4151,
+      95.8307
+     ],
+     "u": [
+      1.6087,
+      1.0396
+     ],
+     "u_pair": 1.6087
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      60.4151,
+      95.8307
+     ],
+     "u": [
+      1.6087,
+      1.0396
+     ],
+     "u_pair": 1.6087
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.9084,
+      96.2152
+     ],
+     "u": [
+      1.3509,
+      1.0061
+     ],
+     "u_pair": 1.3509
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.9084,
+      96.2152
+     ],
+     "u": [
+      1.3509,
+      1.0061
+     ],
+     "u_pair": 1.3509
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.848,
+      98.7123
+     ],
+     "u": [
+      1.3965,
+      1.0322
+     ],
+     "u_pair": 1.3965
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      61.848,
+      98.7123
+     ],
+     "u": [
+      1.3965,
+      1.0322
+     ],
+     "u_pair": 1.3965
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.8626,
+      90.9166
+     ],
+     "u": [
+      1.2643,
+      1.0931
+     ],
+     "u_pair": 1.2643
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      64.8626,
+      90.9166
+     ],
+     "u": [
+      1.2643,
+      1.0931
+     ],
+     "u_pair": 1.2643
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.3021,
+      93.2774
+     ],
+     "u": [
+      1.3131,
+      1.1215
+     ],
+     "u_pair": 1.3131
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.3021,
+      93.2774
+     ],
+     "u": [
+      1.3131,
+      1.1215
+     ],
+     "u_pair": 1.3131
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.531,
+      90.2543
+     ],
+     "u": [
+      1.2746,
+      1.1008
+     ],
+     "u_pair": 1.2746
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.531,
+      90.2543
+     ],
+     "u": [
+      1.2746,
+      1.1008
+     ],
+     "u_pair": 1.2746
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.9677,
+      92.5987
+     ],
+     "u": [
+      1.3237,
+      1.1294
+     ],
+     "u_pair": 1.3237
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      65.9677,
+      92.5987
+     ],
+     "u": [
+      1.3237,
+      1.1294
+     ],
+     "u_pair": 1.3237
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.0726,
+      94.7822
+     ],
+     "u": [
+      1.5043,
+      1.003
+     ],
+     "u_pair": 1.5043
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.0726,
+      94.7822
+     ],
+     "u": [
+      1.5043,
+      1.003
+     ],
+     "u_pair": 1.5043
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      51.8294,
+      95.8307
+     ],
+     "u": [
+      1.5651,
+      1.0396
+     ],
+     "u_pair": 1.5651
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      51.8294,
+      95.8307
+     ],
+     "u": [
+      1.5651,
+      1.0396
+     ],
+     "u_pair": 1.5651
+    }
+   },
+   "t_cont_nm": 0.8,
+   "t_mom_nm": 2.4,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 578.053,
+   "w_rated_rad_s": 439.823
+  },
+  "cubemars-ro80-kv105-lite": {
+   "diameter_mm": 88.6,
+   "length_mm": 17.7,
+   "mass_kg": 0.265,
+   "rotor_inertia_g_cm2": 1600.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.4071,
+      81.1863
+     ],
+     "u": [
+      1.1416,
+      0.7455
+     ],
+     "u_pair": 1.1416
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      54.4071,
+      81.1863
+     ],
+     "u": [
+      1.1416,
+      0.7455
+     ],
+     "u_pair": 1.1416
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.5761,
+      82.1448
+     ],
+     "u": [
+      1.1953,
+      0.772
+     ],
+     "u_pair": 1.1953
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      55.5761,
+      82.1448
+     ],
+     "u": [
+      1.1953,
+      0.772
+     ],
+     "u_pair": 1.1953
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.6288,
+      81.5923
+     ],
+     "u": [
+      0.9586,
+      0.8009
+     ],
+     "u_pair": 0.9586
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.6288,
+      81.5923
+     ],
+     "u": [
+      0.9586,
+      0.8009
+     ],
+     "u_pair": 0.9586
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.2739,
+      83.3124
+     ],
+     "u": [
+      0.9932,
+      0.8286
+     ],
+     "u_pair": 0.9932
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.2739,
+      83.3124
+     ],
+     "u": [
+      0.9932,
+      0.8286
+     ],
+     "u_pair": 0.9932
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.8265,
+      80.9003
+     ],
+     "u": [
+      0.9537,
+      0.8159
+     ],
+     "u_pair": 0.9537
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.8265,
+      80.9003
+     ],
+     "u": [
+      0.9537,
+      0.8159
+     ],
+     "u_pair": 0.9537
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.3813,
+      82.5937
+     ],
+     "u": [
+      0.9879,
+      0.8444
+     ],
+     "u_pair": 0.9879
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.3813,
+      82.5937
+     ],
+     "u": [
+      0.9879,
+      0.8444
+     ],
+     "u_pair": 0.9879
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      51.8145,
+      76.5342
+     ],
+     "u": [
+      1.2555,
+      0.7337
+     ],
+     "u_pair": 1.2555
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      51.8145,
+      76.5342
+     ],
+     "u": [
+      1.2555,
+      0.7337
+     ],
+     "u_pair": 1.2555
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.86,
+      77.5055
+     ],
+     "u": [
+      1.3113,
+      0.76
+     ],
+     "u_pair": 1.3113
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.86,
+      77.5055
+     ],
+     "u": [
+      1.3113,
+      0.76
+     ],
+     "u_pair": 1.3113
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.3249,
+      81.225
+     ],
+     "u": [
+      1.0886,
+      0.7119
+     ],
+     "u_pair": 1.0886
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.3249,
+      81.225
+     ],
+     "u": [
+      1.0886,
+      0.7119
+     ],
+     "u_pair": 1.0886
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.9545,
+      82.2124
+     ],
+     "u": [
+      1.1305,
+      0.7369
+     ],
+     "u_pair": 1.1305
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.9545,
+      82.2124
+     ],
+     "u": [
+      1.1305,
+      0.7369
+     ],
+     "u_pair": 1.1305
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.1687,
+      75.3225
+     ],
+     "u": [
+      0.9249,
+      0.7944
+     ],
+     "u_pair": 0.9249
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.1687,
+      75.3225
+     ],
+     "u": [
+      0.9249,
+      0.7944
+     ],
+     "u_pair": 0.9249
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.7185,
+      76.8722
+     ],
+     "u": [
+      0.9587,
+      0.8214
+     ],
+     "u_pair": 0.9587
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.7185,
+      76.8722
+     ],
+     "u": [
+      0.9587,
+      0.8214
+     ],
+     "u_pair": 0.9587
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.8941,
+      77.6134
+     ],
+     "u": [
+      0.9296,
+      0.8185
+     ],
+     "u_pair": 0.9296
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      52.8941,
+      77.6134
+     ],
+     "u": [
+      0.9296,
+      0.8185
+     ],
+     "u_pair": 0.9296
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.4433,
+      79.2253
+     ],
+     "u": [
+      0.9636,
+      0.8469
+     ],
+     "u_pair": 0.9636
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      53.4433,
+      79.2253
+     ],
+     "u": [
+      0.9636,
+      0.8469
+     ],
+     "u_pair": 0.9636
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5545,
+      76.5342
+     ],
+     "u": [
+      1.2247,
+      0.7337
+     ],
+     "u_pair": 1.2247
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.5545,
+      76.5342
+     ],
+     "u": [
+      1.2247,
+      0.7337
+     ],
+     "u_pair": 1.2247
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.8069,
+      77.5055
+     ],
+     "u": [
+      1.2769,
+      0.76
+     ],
+     "u_pair": 1.2769
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.8069,
+      77.5055
+     ],
+     "u": [
+      1.2769,
+      0.76
+     ],
+     "u_pair": 1.2769
+    }
+   },
+   "t_cont_nm": 1.3,
+   "t_mom_nm": 4.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 527.7876,
+   "w_rated_rad_s": 376.9911
+  },
+  "cubemars-ro80-kv105-standard": {
+   "diameter_mm": 92.6,
+   "length_mm": 26.4,
+   "mass_kg": 0.352,
+   "rotor_inertia_g_cm2": 2612.0,
+   "rows": {
+    "a_filtered|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.0253,
+      68.6775
+     ],
+     "u": [
+      1.2458,
+      0.9062
+     ],
+     "u_pair": 1.2458
+    },
+    "a_filtered|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.0253,
+      68.6775
+     ],
+     "u": [
+      1.2458,
+      0.9062
+     ],
+     "u_pair": 1.2458
+    },
+    "a_filtered|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.2927,
+      70.461
+     ],
+     "u": [
+      1.2947,
+      0.9298
+     ],
+     "u_pair": 1.2947
+    },
+    "a_filtered|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      44.2927,
+      70.461
+     ],
+     "u": [
+      1.2947,
+      0.9298
+     ],
+     "u_pair": 1.2947
+    },
+    "a_filtered|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.0751,
+      66.9517
+     ],
+     "u": [
+      1.1357,
+      0.9851
+     ],
+     "u_pair": 1.1357
+    },
+    "a_filtered|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.0751,
+      66.9517
+     ],
+     "u": [
+      1.1357,
+      0.9851
+     ],
+     "u_pair": 1.1357
+    },
+    "a_filtered|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7786,
+      68.6913
+     ],
+     "u": [
+      1.1729,
+      1.0107
+     ],
+     "u_pair": 1.1729
+    },
+    "a_filtered|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      40.7786,
+      68.6913
+     ],
+     "u": [
+      1.1729,
+      1.0107
+     ],
+     "u_pair": 1.1729
+    },
+    "a_filtered|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.3294,
+      66.792
+     ],
+     "u": [
+      1.1355,
+      0.9923
+     ],
+     "u_pair": 1.1355
+    },
+    "a_filtered|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.3294,
+      66.792
+     ],
+     "u": [
+      1.1355,
+      0.9923
+     ],
+     "u_pair": 1.1355
+    },
+    "a_filtered|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.9734,
+      68.5259
+     ],
+     "u": [
+      1.1728,
+      1.0181
+     ],
+     "u_pair": 1.1728
+    },
+    "a_filtered|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      39.9734,
+      68.5259
+     ],
+     "u": [
+      1.1728,
+      1.0181
+     ],
+     "u_pair": 1.1728
+    },
+    "a_filtered|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.3764,
+      67.1937
+     ],
+     "u": [
+      1.3839,
+      0.8659
+     ],
+     "u_pair": 1.3839
+    },
+    "a_filtered|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.3764,
+      67.1937
+     ],
+     "u": [
+      1.3839,
+      0.8659
+     ],
+     "u_pair": 1.3839
+    },
+    "a_filtered|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.3121,
+      68.1709
+     ],
+     "u": [
+      1.4393,
+      0.895
+     ],
+     "u_pair": 1.4393
+    },
+    "a_filtered|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      43.3121,
+      68.1709
+     ],
+     "u": [
+      1.4393,
+      0.895
+     ],
+     "u_pair": 1.4393
+    },
+    "dataset_direct_fe|-10|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.8417,
+      64.1465
+     ],
+     "u": [
+      1.2649,
+      0.9054
+     ],
+     "u_pair": 1.2649
+    },
+    "dataset_direct_fe|-10|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.8417,
+      64.1465
+     ],
+     "u": [
+      1.2649,
+      0.9054
+     ],
+     "u_pair": 1.2649
+    },
+    "dataset_direct_fe|-10|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.5987,
+      65.812
+     ],
+     "u": [
+      1.3078,
+      0.929
+     ],
+     "u_pair": 1.3078
+    },
+    "dataset_direct_fe|-10|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      42.5987,
+      65.812
+     ],
+     "u": [
+      1.3078,
+      0.929
+     ],
+     "u_pair": 1.3078
+    },
+    "dataset_direct_fe|-25|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.4136,
+      60.6127
+     ],
+     "u": [
+      1.1035,
+      0.9837
+     ],
+     "u_pair": 1.1035
+    },
+    "dataset_direct_fe|-25|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      45.4136,
+      60.6127
+     ],
+     "u": [
+      1.1035,
+      0.9837
+     ],
+     "u_pair": 1.1035
+    },
+    "dataset_direct_fe|-25|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.2197,
+      62.1872
+     ],
+     "u": [
+      1.1376,
+      1.0093
+     ],
+     "u_pair": 1.1376
+    },
+    "dataset_direct_fe|-25|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      46.2197,
+      62.1872
+     ],
+     "u": [
+      1.1376,
+      1.0093
+     ],
+     "u_pair": 1.1376
+    },
+    "dataset_direct_fe|-27|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.1986,
+      61.197
+     ],
+     "u": [
+      1.0946,
+      0.9908
+     ],
+     "u_pair": 1.0946
+    },
+    "dataset_direct_fe|-27|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.1986,
+      61.197
+     ],
+     "u": [
+      1.0946,
+      0.9908
+     ],
+     "u_pair": 1.0946
+    },
+    "dataset_direct_fe|-27|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.8699,
+      63.3435
+     ],
+     "u": [
+      1.1307,
+      1.0168
+     ],
+     "u_pair": 1.1307
+    },
+    "dataset_direct_fe|-27|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      47.8699,
+      63.3435
+     ],
+     "u": [
+      1.1307,
+      1.0168
+     ],
+     "u_pair": 1.1307
+    },
+    "dataset_direct_fe|0|one_stage|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.2141,
+      67.1937
+     ],
+     "u": [
+      1.3793,
+      0.8659
+     ],
+     "u_pair": 1.3793
+    },
+    "dataset_direct_fe|0|one_stage|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.2141,
+      67.1937
+     ],
+     "u": [
+      1.3793,
+      0.8659
+     ],
+     "u_pair": 1.3793
+    },
+    "dataset_direct_fe|0|two_stages|bare": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.638,
+      68.1709
+     ],
+     "u": [
+      1.4303,
+      0.895
+     ],
+     "u_pair": 1.4303
+    },
+    "dataset_direct_fe|0|two_stages|with_speed_margin": {
+     "binding_row": [
+      "u_envelope",
+      "u_envelope"
+     ],
+     "n": [
+      41.638,
+      68.1709
+     ],
+     "u": [
+      1.4303,
+      0.895
+     ],
+     "u_pair": 1.4303
+    }
+   },
+   "t_cont_nm": 1.3,
+   "t_mom_nm": 4.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 527.7876,
+   "w_rated_rad_s": 376.9911
+  }
+ },
+ "note": "one frameless kit per main mechanism axis through an external ratio n; T_rep = T_mom (adr-0046 D1), thermal row on T_cont (D2); u_pair = the larger of the two axes' largest closing row; key = basis|turn in degrees|one_stage (efficiency 0.95) or two_stages (0.9025)|bare or with_speed_margin. The ratio stage is not scored and no catalog reducer is in the hip's torque class: a u_pair under 1 closes the motor's rows only.",
+ "ratios": [
+  2.0,
+  400.0,
+  93
+ ],
+ "reducer_must_carry": {
+  "a_filtered|-10": [
+   {
+    "envelope_x1.5_nm": 194.2407,
+    "recurring_p95_x1.5_nm": 108.0548
+   },
+   {
+    "envelope_x1.5_nm": 193.4979,
+    "recurring_p95_x1.5_nm": 132.1877
+   }
+  ],
+  "a_filtered|-25": [
+   {
+    "envelope_x1.5_nm": 173.9417,
+    "recurring_p95_x1.5_nm": 110.783
+   },
+   {
+    "envelope_x1.5_nm": 202.9692,
+    "recurring_p95_x1.5_nm": 136.0256
+   }
+  ],
+  "a_filtered|-27": [
+   {
+    "envelope_x1.5_nm": 170.8179,
+    "recurring_p95_x1.5_nm": 111.9892
+   },
+   {
+    "envelope_x1.5_nm": 203.4822,
+    "recurring_p95_x1.5_nm": 136.1157
+   }
+  ],
+  "a_filtered|0": [
+   {
+    "envelope_x1.5_nm": 208.1003,
+    "recurring_p95_x1.5_nm": 114.0697
+   },
+   {
+    "envelope_x1.5_nm": 183.8252,
+    "recurring_p95_x1.5_nm": 130.3711
+   }
+  ],
+  "dataset_direct_fe|-10": [
+   {
+    "envelope_x1.5_nm": 142.2595,
+    "recurring_p95_x1.5_nm": 115.6554
+   },
+   {
+    "envelope_x1.5_nm": 184.0008,
+    "recurring_p95_x1.5_nm": 133.6687
+   }
+  ],
+  "dataset_direct_fe|-25": [
+   {
+    "envelope_x1.5_nm": 153.5994,
+    "recurring_p95_x1.5_nm": 119.36
+   },
+   {
+    "envelope_x1.5_nm": 187.3127,
+    "recurring_p95_x1.5_nm": 138.2509
+   }
+  ],
+  "dataset_direct_fe|-27": [
+   {
+    "envelope_x1.5_nm": 156.2713,
+    "recurring_p95_x1.5_nm": 120.6937
+   },
+   {
+    "envelope_x1.5_nm": 188.4112,
+    "recurring_p95_x1.5_nm": 138.5151
+   }
+  ],
+  "dataset_direct_fe|0": [
+   {
+    "envelope_x1.5_nm": 139.5947,
+    "recurring_p95_x1.5_nm": 114.9276
+   },
+   {
+    "envelope_x1.5_nm": 183.8252,
+    "recurring_p95_x1.5_nm": 130.3711
+   }
+  ]
+ },
+ "rule": "adr-0046 D1: T_rep = T_mom (a gearless electromagnetic element)",
+ "skipped": {
+  "parker-k032050-7y": "parker-k032050-7y: no complete rating (parker-k032050-7y: the 340 V rating lacks ['rated_speed_rpm', 'no_load_speed_rpm)",
+  "parker-k032100-7y": "parker-k032100-7y: no complete rating (parker-k032100-7y: the 340 V rating lacks ['rated_speed_rpm', 'no_load_speed_rpm)",
+  "parker-k032200-7y": "parker-k032200-7y: no complete rating (parker-k032200-7y: the 340 V rating lacks ['rated_speed_rpm', 'no_load_speed_rpm)",
+  "parker-k044050-7y": "parker-k044050-7y: no complete rating (parker-k044050-7y: the 340 V rating lacks ['rated_speed_rpm', 'no_load_speed_rpm)",
+  "parker-k044100-7y": "parker-k044100-7y: no complete rating (parker-k044100-7y: the 340 V rating lacks ['rated_speed_rpm', 'no_load_speed_rpm)",
+  "parker-k044200-7y": "parker-k044200-7y: no complete rating (parker-k044200-7y: the 340 V rating lacks ['rated_speed_rpm', 'no_load_speed_rpm)"
+ },
+ "speed_margin": 0.9,
+ "turns_deg": [
+  0.0,
+  -10.0,
+  -25.0,
+  -27.0
+ ]
+}

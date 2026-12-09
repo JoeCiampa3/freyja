@@ -198,10 +198,17 @@
       "text": "A hip joint centre moved by adr-0047 changes no hip torque (PC what-if export; the files are not in the repo).",
       "verdict": null,
       "links": []
+    },
+    {
+      "text": "Frameless kits (adr-0046, T_rep = T_mom): the motor's rows close on the turned hip (RI115 0.48, RO100 lite 0.52), but each needs a 23:1 to 87:1 gear stage and the catalog holds no reducer of the hip's torque class, so this is a route and not a scored candidate.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/frameless.json"
+      ]
     }
   ],
   "questions": [],
-  "rounds": 2,
+  "rounds": 3,
   "clock": {
     "p1-explore": {
       "minutes": 85,
@@ -212,9 +219,9 @@
       "turns": 300
     },
     "p3-review": {
-      "minutes": 105,
-      "turns": 70
+      "minutes": 185,
+      "turns": 110
     }
   },
-  "updated_commit": "a8fd31a"
+  "updated_commit": "5ae5d94"
 }

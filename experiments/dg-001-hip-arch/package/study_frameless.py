@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from hiparch import catalog, chain, layouts, rows  # noqa: E402
 from candidates import scorer_cases  # noqa: E402
-from study_load import RESULTS, dump  # noqa: E402
+from study_load import RESULTS, dump, resume  # noqa: E402
 from study_turned import SPEED_MARGIN, axis_u, speed_cap  # noqa: E402
 
 RATIOS = np.round(np.geomspace(2.0, 400.0, 93), 4)
@@ -79,13 +79,16 @@ def best(u, tc, k: int, eta: float, margin: float | None = None) -> tuple:
     return out
 
 
-def _kit_task(unit_id: str) -> tuple:
+def _kit_task(task: tuple) -> tuple:
+    unit_id, old = task
     try:
         u = kit(unit_id)
     except ValueError as e:
         return unit_id, {"skipped": str(e)}
     rec = {"voltage_v": u.voltage, "t_cont_nm": u.t_cont, "t_mom_nm": u.t_pk, "w_noload_rad_s": u.w_noload, "w_rated_rad_s": u.w_rated, "mass_kg": u.mass,
-           "diameter_mm": u.diameter, "length_mm": u.length, "rotor_inertia_kg_m2": u.inertia, "rows": {}}
+           "diameter_mm": u.diameter, "length_mm": u.length, "rotor_inertia_g_cm2": u.inertia * 1e7, "rows": {}}
+    if old and len(old.get("rows", {})) == len(BASES) * len(TURNS) * len(ETAS) * 2:
+        return unit_id, dict(rec, rows=old["rows"])               # a finished kit of an earlier run with the same settings: its rows are kept, its catalog fields read again
     for basis in BASES:
         cs = scorer_cases(basis)
         for phi in TURNS:
@@ -120,8 +123,10 @@ def run_doc(jobs: int = 4) -> dict:
                    "scored and no catalog reducer is in the hip's torque class: a u_pair under 1 closes the motor's rows only.",
            "rule": RULE, "ratios": [float(RATIOS[0]), float(RATIOS[-1]), len(RATIOS)], "turns_deg": list(TURNS), "speed_margin": SPEED_MARGIN,
            "reducer_must_carry": reducer_must_carry(), "kits": {}, "skipped": {}}
+    # the finished kits of an earlier run with the same settings, read once here (a worker must not read the file the parent is rewriting)
+    old = resume(NAME, "kits", {"rule": RULE, "ratios": out["ratios"], "turns_deg": out["turns_deg"], "speed_margin": SPEED_MARGIN})
     with ProcessPoolExecutor(max_workers=jobs) as ex:
-        for unit_id, rec in ex.map(_kit_task, ids):
+        for unit_id, rec in ex.map(_kit_task, [(i, old.get(i)) for i in ids]):
             if "skipped" in rec:
                 out["skipped"][unit_id] = rec["skipped"]
             else:
@@ -142,7 +147,8 @@ def table() -> None:
                 vals = [r["rows"][f"{basis}|{t:g}|{eta}|with_speed_margin"] for t in TURNS]
                 b = min(vals, key=lambda v: v["u_pair"])
                 print(f"{uid:34s} {r['mass_kg']:5.2f} {r['t_cont_nm']:5.2f} {r['t_mom_nm']:5.2f} " + " ".join(f"{v['u_pair']:7.3f}" for v in vals)
-                      + f"   {b['n'][0]:.1f} / {b['n'][1]:.1f}, {b['binding_row'][0][2:]} / {b['binding_row'][1][2:]}")
+                      + f"   {b['n'][0]:.1f} / {b['n'][1]:.1f}, {b['binding_row'][0][2:]} / {b['binding_row'][1][2:]}, rotor inertia at the axes "
+                      + f"{r['rotor_inertia_g_cm2'] * 1e-7 * b['n'][0] ** 2:.2f} / {r['rotor_inertia_g_cm2'] * 1e-7 * b['n'][1] ** 2:.2f} kg m2")
     print("\nskipped:", json.dumps(doc["skipped"], indent=1))
     print("\nreducer_must_carry (N m at the mechanism axis, axis 1 / axis 2):")
     for k, v in doc["reducer_must_carry"].items():
