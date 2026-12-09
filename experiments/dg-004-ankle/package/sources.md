@@ -21,8 +21,9 @@ Every number in `claims.md` that is not computed from the repo, with how it was 
 
 ## Stairs and other cases the gait data does not hold
 
-- Not sourced in this run. One table of stair moments (PMC7160724, table 8) was requested twice and not served (the fetch service's rate
-  limit). The record states "no source" for the ankle's stair row and gives the drive's static capability instead (claim C17).
+- No source: no stair, ramp or sit-to-stand ankle moment was read in this run, so the package cites none and scales none to Freyja. (One
+  table of stair moments, PMC7160724 table 8, was requested twice and not served.) The ankle's stair row is open; the drive's static
+  capability is given instead (claim C17).
 
 ## The screw (a4_lever.py, a5_tandem.py, a7_slider.py)
 
