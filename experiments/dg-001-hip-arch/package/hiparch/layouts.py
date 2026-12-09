@@ -52,9 +52,8 @@ def full(units, J, eta=None, name="full") -> Layout:
 
 
 def sigma_floor(J) -> float:
-    """K's conditioning number (hip-packing brief, constraint 7): the smallest singular value of the hinge-to-actuator map, normalised so a
-    decoupled 1:1 drive scores 1. For a constant J it is one number over the whole range of motion. Each actuator row is first scaled to unit
-    largest entry... no: ratios are removed by normalising each row to unit Euclidean length, so that a pure gear ratio does not move it."""
+    """K's conditioning number (hip-packing brief, constraint 7): the smallest singular value of the hinge-to-actuator map with each actuator row scaled to unit Euclidean length,
+    so that a pure gear ratio does not move it and a decoupled drive scores 1. For a constant J it is one number over the whole range of motion."""
     Jn = np.asarray(J, float)
     Jn = Jn / np.linalg.norm(Jn, axis=1, keepdims=True)
     return float(np.linalg.svd(Jn, compute_uv=False).min())

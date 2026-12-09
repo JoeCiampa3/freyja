@@ -1,6 +1,7 @@
 """dg-001-hip-arch, verdict L: the walking demand against hip layouts, scored by adr-0009's rows on adr-0035's map.
 
     python study_load.py demand                   results/demand.json      what the trials hold: per-hinge statistics and their simultaneity
+    python study_load.py sweep                    results/catalog_sweep.json  every housed geared catalog unit on each hinge alone, at its best external ratio
     python study_load.py families [--jobs N]      results/families.json    the least u_L each layout family can reach, per unit and T_rep rule
     python study_load.py candidates               results/candidates.json  named candidates, every row
 
@@ -127,32 +128,97 @@ def _family_task(t: dict) -> dict:
 
 
 def families_doc(jobs: int, units=("akh70-16", "akh70-48", "ake90-8", "ak10-9", "ak80-64"), treps=("t_cont", "t_pk"),
-                 fams=("serial", "diff", "rotated45", "rotated", "planar", "full"), seeds=(1, 2), maxiter=80, popsize=15) -> dict:
+                 fams=("serial", "diff", "rotated45", "rotated", "planar", "full"), seeds=(1, 2), maxiter=40, popsize=10, name="families.json") -> dict:
+    """Runs are written as they finish, and a rerun keeps the runs the file already holds (same key, same search settings)."""
+    settings = {"optimizer": "scipy differential_evolution, updating immediate, polish off", "maxiter": maxiter, "popsize": popsize, "seeds": list(seeds)}
+    path = RESULTS / name
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    done = {f"{r['unit']}|{r['trep']}|{r['family']}|{r['seed']}": r for r in old.get("runs", [])} if old.get("search") == settings else {}
     tasks = [{"unit": u, "trep": tr, "family": f, "seed": s, "maxiter": maxiter, "popsize": popsize}
              for u in units for tr in treps for f in fams for s in seeds]
+    todo = [t for t in tasks if f"{t['unit']}|{t['trep']}|{t['family']}|{t['seed']}" not in done]
+
+    def doc():
+        res = sorted(done.values(), key=lambda r: (r["unit"], r["trep"], r["family"], r["seed"]))
+        best = {}
+        for r in res:
+            k = f"{r['unit']}|{r['trep']}|{r['family']}"
+            if k not in best or r["u_L"] < best[k]["u_L"]:
+                best[k] = r
+        return {"note": "the least u_L found per (unit on all three ports, T_rep rule, family); t_pk rows are what-ifs and never make a candidate promising",
+                "search": settings, "runs": res, "best": best}
+
     with ProcessPoolExecutor(max_workers=jobs) as ex:
-        res = list(ex.map(_family_task, tasks))
-    best = {}
-    for r in res:
-        k = f"{r['unit']}|{r['trep']}|{r['family']}"
-        if k not in best or r["u_L"] < best[k]["u_L"]:
-            best[k] = r
-    return {"note": "the least u_L found per (unit on all three ports, T_rep rule, family); t_pk rows are what-ifs and never make a candidate promising",
-            "search": {"optimizer": "scipy differential_evolution, updating immediate, polish off", "maxiter": maxiter, "popsize": popsize, "seeds": list(seeds)},
-            "runs": res, "best": best}
+        for r in ex.map(_family_task, todo):
+            done[f"{r['unit']}|{r['trep']}|{r['family']}|{r['seed']}"] = rnd(r)
+            dump(name, doc())
+            print(f"  {r['unit']}|{r['trep']}|{r['family']}|{r['seed']}  u_L {r['u_L']:.3f}", flush=True)
+    return doc()
+
+
+# ------------------------------------------------------------------------------ catalog sweep
+
+def sweep_doc(ratios=None, gangs=(1, 2, 3)) -> dict:
+    """Every geared, housed catalog unit with a complete rating, on each hinge by itself through an ideal external ratio n (cable efficiency where n != 1): the least port utilization
+    over n, under the frozen T_rep = T_cont and under the what-if T_rep = T_pk, for 1, 2 and 3 ganged units. One unit per hinge is the serial family; a coupled family is searched
+    in `families` only for the units this sweep does not rule out by a wide margin."""
+    ratios = np.round(np.geomspace(0.25, 16.0, 97), 4) if ratios is None else ratios
+    cs = cases()
+    out = {"note": "u = the largest closing-row utilization of that hinge's port over the two sizing cases, at the best external ratio of the grid; u <= 1 passes",
+           "ratios": [float(ratios[0]), float(ratios[-1]), len(ratios)], "units": {}, "skipped": {}}
+    for path in sorted(catalog.CATALOG.glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        d = catalog.front_matter(path)
+        if not (d["integration"]["gearbox"] and d["integration"]["housed"]):
+            out["skipped"][path.stem] = "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)"
+            continue
+        best_v = None
+        for r in d["ratings"]:
+            try:
+                u = catalog.load(path.stem, r["voltage_v"])
+            except (ValueError, TypeError) as e:
+                out["skipped"].setdefault(path.stem, f"incomplete rating: {str(e)[:80]}")
+                continue
+            if best_v is None or u.voltage > best_v.voltage:
+                best_v = u
+        if best_v is None:
+            continue
+        out["skipped"].pop(path.stem, None)
+        rec = {"voltage_v": best_v.voltage, "t_cont_nm": best_v.t_cont, "t_pk_nm": best_v.t_pk, "w_noload_rad_s": best_v.w_noload, "mass_kg": best_v.mass,
+               "diameter_mm": best_v.diameter, "length_mm": best_v.length, "driver": best_v.driver, "rows": {}}
+        for trep in ("t_cont", "t_pk"):
+            for g in gangs:
+                u = best_v if trep == "t_cont" else best_v.with_trep(best_v.t_pk, "what-if: T_rep = T_pk")
+                u = catalog.gang(u, g) if g > 1 else u
+                grid = np.full((len(ratios), 3), np.inf)
+                bind = [[None] * 3 for _ in ratios]
+                for i, n in enumerate(ratios):
+                    ev = rows.evaluate(layouts.serial([u] * 3, n=(n, n, n)), cs)
+                    for k, port in enumerate(("fe", "aa", "ier")):
+                        worst = max(((r[row], row) for r in ev["ports"][port]["cases"].values() for row in rows.CLOSING), key=lambda t: t[0])
+                        grid[i, k], bind[i][k] = min(worst[0], rows.BIG), worst[1]
+                j = grid.argmin(axis=0)
+                rec["rows"][f"{trep}/x{g}"] = {h: {"u": float(grid[j[k], k]), "n": float(ratios[j[k]]), "binding_row": bind[j[k]][k]} for k, h in enumerate(("fe", "aa", "ier"))}
+        out["units"][path.stem] = rec
+    return out
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("demand", "families", "candidates"))
+    ap.add_argument("what", choices=("demand", "sweep", "families", "candidates"))
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--quick", action="store_true", help="a smoke run: one seed, few generations (not for results)")
     ns = ap.parse_args(argv)
     if ns.what == "demand":
         print(dump("demand.json", demand_doc()))
+    elif ns.what == "sweep":
+        doc = sweep_doc()
+        print(dump("catalog_sweep.json", doc))
+        for k, r in doc["units"].items():
+            print(f"  {k:28s}", "  ".join(f"{key}: " + "/".join(f"{r['rows'][key][h]['u']:.2f}" for h in ("fe", "aa", "ier")) for key in ("t_cont/x1", "t_cont/x2", "t_pk/x1", "t_pk/x2")))
     elif ns.what == "families":
-        doc = families_doc(ns.jobs, **({"seeds": (1,), "maxiter": 5, "popsize": 5, "units": ("akh70-16",), "fams": ("serial", "diff")} if ns.quick else {}))
-        print(dump("families_quick.json" if ns.quick else "families.json", doc))
+        doc = families_doc(ns.jobs, **({"seeds": (1,), "maxiter": 5, "popsize": 5, "units": ("akh70-16",), "fams": ("serial", "diff"), "name": "families_quick.json"} if ns.quick else {}))
         for k, r in sorted(doc["best"].items()):
             print(f"  {k:32s} u_L {r['u_L']:10.3f}  {r['binding']['row']:16s} sigma {r['sigma_floor']:.2f}  p {np.round(r['params'], 3).tolist()}")
     else:
