@@ -141,17 +141,18 @@ def test_parameter_names_and_tags(built):
 def test_known_values(built):
     by = {r["name"]: r for r in built["parameters"]}
     # ISB axes (memo 100b): x anterior, y up, z right
-    assert by["ljc_y"]["value"] == pytest.approx(972.232402745)
+    # k 1.052736 since the abdomen tilt 16.6 -> 11.9 (adr-0040 D4 amendment of 2026-12-09, memo 104b); the old values were at k 1.054395
+    assert by["ljc_y"]["value"] == pytest.approx(970.805914326)        # 860 k + 65.453; was 972.232402745
     assert by["hjc_z"]["value"] == pytest.approx(87.8)           # right side: z is right, so positive
-    assert by["hjc_y"]["value"] == pytest.approx(972.232402745 - 98.0587168331)
-    assert by["hjc_x"]["value"] == pytest.approx(43.4723480051)        # adr-0047 D1 (87 k - 48.26); main's 56.9373194515 predates the hip move
+    assert by["hjc_y"]["value"] == pytest.approx(970.805914326 - 97.904457039)        # was 972.232402745 - 98.0587168331
+    assert by["hjc_x"]["value"] == pytest.approx(43.3280404558)        # 87 k - 48.26; was 43.4723480051 (adr-0047 D1); main's 56.9373194515 predates the hip move
     assert by["hjc_l_z"]["value"] == pytest.approx(-87.8)
     assert by["hjc_l_z"]["expression"] == "-hjc_z"
     assert by["hjc_l_y"]["expression"] == "hjc_y"
     assert by["kjc_y"]["expression"] == "hjc_y - thigh_len"
     assert by["hip_off_z"]["value"] == pytest.approx(87.8) and by["hip_off_z"]["source"] == "-snapshot#/thigh_right_pos_y"
-    assert by["sjc_z"]["value"] == pytest.approx(193.069765699)
-    assert by["thigh_len"]["expression"] == "399.615630965 mm"
+    assert by["sjc_z"]["value"] == pytest.approx(192.76604051)         # was 193.069765699
+    assert by["thigh_len"]["expression"] == "398.986980836 mm"         # was 399.615630965 mm
     assert by["thigh_mass"]["expression"] == "9.49 kg"
 
 

@@ -153,9 +153,10 @@ def fy(*args):
 def test_the_committed_groin_poses_are_what_the_command_in_their_header_writes(tmp_path):
     first = (EX / "components" / "groin_poses.csv").read_text().splitlines()[0]
     # the placement is the model's right HJC plus (45, 30, 25) mm in the pelvis frame; it moved with the HJC lateral, 92.4307 -> 87.8 mm (adr-0039, Joe's ruling; and with k 1.0504 -> 1.05439, adr-0040 D6
-    # in the snapshot propagation brief; and with the HJC AP move 56.9373 -> 43.4723 mm, adr-0047 D1, so x 101.9373 -> 88.4723), so the poses in the thigh frame stay (45, 30, 25) at zero
-    assert "pelvis part 88.4723,-57.8,-73.0587,0,0,0 in thigh_R" in first
-    r = fy("foreign", "--owner", "pelvis", "--host", "thigh_R", "--placement", "88.4723,-57.8,-73.0587,0,0,0", "--samples", "data/envelope/examples/thigh_foreign/hip_flexion_samples.csv",
+    # in the snapshot propagation brief; and with the HJC AP move 56.9373 -> 43.4723 mm, adr-0047 D1, so x 101.9373 -> 88.4723; and with k 1.054395 -> 1.052736 when the abdomen tilt went
+    # 16.6 -> 11.9, adr-0040 D4 amendment of 2026-12-09, memo 104b: HJC x 43.4723 -> 43.3280, z -98.0587 -> -97.9045, so (88.4723, -73.0587) -> (88.3280, -72.9045)), so the poses in the thigh frame stay (45, 30, 25) at zero
+    assert "pelvis part 88.328,-57.8,-72.9045,0,0,0 in thigh_R" in first
+    r = fy("foreign", "--owner", "pelvis", "--host", "thigh_R", "--placement", "88.3280,-57.8,-72.9045,0,0,0", "--samples", "data/envelope/examples/thigh_foreign/hip_flexion_samples.csv",
            "--out", str(tmp_path / "g.csv"))
     assert r.returncode == 0, r.stderr
     assert (tmp_path / "g.csv").read_text() == (EX / "components" / "groin_poses.csv").read_text()

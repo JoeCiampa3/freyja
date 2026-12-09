@@ -393,7 +393,11 @@ def test_rigid_trunk_output_is_unchanged_from_before_the_trunk_modes(model, stan
     # re-recorded for adr-0040 D4/D6 (the sculpt stance and k 1.054395; was 1d8bdf9e30782a49), from Joe's PC run with the Camargo data (memo 96c)
     # re-recorded for adr-0047 D1 (the HJC 13.465 mm back in the pelvis; was 9576b383433ba79f), memo 104: only the root translation moves, by
     # R(pelvis) (13.465, 0, 0) mm to 1.1e-16 m (x +13.41 to +13.46 mm, z +0.07 to +0.59 mm), with its rates; joint angles and root orientation are unchanged
-    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "8934a28d30325a8a"
+    # re-recorded for k 1.054395 -> 1.052736 (the abdomen tilt 16.6 -> 11.9, adr-0040 D4 amendment of 2026-12-09; was 8934a28d30325a8a), memo 104b: only the root
+    # translation moves (x +0.145 to +0.151, y -0.012 to +0.021, z -1.156 to -1.150 mm), with its rates: the hip midpoint's horizontal path is unchanged (0.0000 mm) and
+    # its height drops 1.00 mm with the k-scaled leg (thigh + shank -1.272 mm), the hip offset in the pelvis moves (43.472, -98.059) -> (43.328, -97.904) mm; joint
+    # angles, root orientation and their rates are bit-identical
+    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "da3cf7465a717284"
     # Stage 2g: the model has two more hinges (the toes, held at zero here), so the joint columns are hashed without them and the hash is the one recorded before
     toe_q = [int(model.jnt_qposadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
     toe_v = [int(model.jnt_dofadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
