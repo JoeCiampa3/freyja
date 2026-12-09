@@ -193,17 +193,20 @@ class World:
             out.append((Part(c["name"], "pelvis", "cylinder", float(pr["diameter"]), float(pr["length"])).at(centre, (0, 0, 1)), float(c["clearance_mm"])))
         return out
 
-    def with_rotations(self, model=None, every: int = 1):
-        """Sample the hip range. R is the thigh in the pelvis; R12 the carrier (the link between the two main axes' joint and the rotation hinge: it follows flexion and adduction
-        and not rotation) in the pelvis; R3 the thigh in the carrier (rotation about the thigh's axis), R = R12 R3, built from the model's hinge axes (hiparch/chain.py)."""
+    def with_rotations(self, model=None, every: int = 1, phi_deg: float = 0.0):
+        """Sample the hip range. R is the thigh in the pelvis; R12 the carrier (the link between the two main axes' joint and the rotation hinge: it follows the two main axes
+        and not the third) in the pelvis; R3 the thigh in the carrier (rotation about the thigh's axis), R = R12 R3. `phi_deg` is the turn of the two main axes about the vertical
+        (hiparch/chain.py): at 0 the carrier follows the model's flexion and adduction hinges; at another turn the same thigh orientations are reached with other mechanism angles,
+        so the carrier sits at another angle about the thigh's axis at each pose (and the third axis travels further)."""
         from . import chain
         _, ang, R = hip_rotations(model)
-        q = np.radians(ang)
-        R12 = chain.rot(chain.A1, q[:, 0]) @ chain.rot(chain.A2, q[:, 1])
-        R3 = chain.rot(chain.A3, q[:, 2])
+        p, _ = chain.solve(np.radians(ang), float(phi_deg))
+        b1, b2, b3 = chain.axes(float(phi_deg))
+        R12 = chain.rot(b1, p[:, 0]) @ chain.rot(b2, p[:, 1])
+        R3 = chain.rot(b3, p[:, 2])
         if np.abs(R12 @ R3 - R).max() > 1e-9:
             raise ValueError("the hinge axes of hiparch/chain.py do not reproduce the model's hip rotations")
-        self.angles, self.R, self.R12, self.R3 = ang[::every], R[::every], R12[::every], R3[::every]
+        self.angles, self.R, self.R12, self.R3, self.phi_deg = ang[::every], R[::every], R12[::every], R3[::every], float(phi_deg)
         return self
 
     def skin(self, P, R=None) -> np.ndarray:

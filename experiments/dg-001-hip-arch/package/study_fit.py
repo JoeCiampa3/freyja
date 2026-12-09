@@ -70,12 +70,13 @@ def trunk_modules(arrangement: str, w: fit.World) -> list:
     return out
 
 
-def world(res: str, every: int = 1) -> fit.World:
+def world(res: str, every: int = 1, phi: float = 0.0) -> fit.World:
     """`res`: "none" (no spine modules), "base" (as reserved, hip at the base commit's 56.94 mm), "r0047" (as reserved, hip 43.47 mm ahead of the pelvis origin, adr-0047) or
-    "trunk-<id>" (the pelvis modules of the trunk goal's shortlisted arrangement <id>; they are given from the skin's hip line, so adr-0047 does not move them)."""
-    key = (res, every)
+    "trunk-<id>" (the pelvis modules of the trunk goal's shortlisted arrangement <id>; they are given from the skin's hip line, so adr-0047 does not move them).
+    `phi`: the turn of the two main axes, which sets how a carrier part moves (fit.World.with_rotations)."""
+    key = (res, every, float(phi))
     if key not in _W:
-        w = fit.World(hjc_x_mm=fit.HJC_X_0047_MM if res == "r0047" else None).with_rotations(every=every)
+        w = fit.World(hjc_x_mm=fit.HJC_X_0047_MM if res == "r0047" else None).with_rotations(every=every, phi_deg=phi)
         if res.startswith("trunk-"):
             w.reserved = trunk_modules(res[6:], w)
         _W[key] = w
@@ -105,7 +106,7 @@ def _kw(spec):
 
 
 def _neg_slack(x, spec, every, spacing=fit.SEARCH_SPACING_MM):
-    return -fit.slack(build(x, spec), world(spec["res"], every), spacing=spacing, **_kw(spec))
+    return -fit.slack(build(x, spec), world(spec["res"], every, spec.get("phi", 0.0)), spacing=spacing, **_kw(spec))
 
 
 FINE_EVERY, FINE_SPACING_MM = 2, 6.0   # the second stage's sampling: every 2nd pose (295 of 590) and 6 mm on the parts' surfaces
@@ -115,7 +116,7 @@ def _verified(spec, x, seeds, search_slack) -> dict:
     parts = build(x, spec)
     kw = _kw(spec)
     rsr = kw.pop("rom_skin_required")
-    v = fit.check(parts, world(spec["res"], 1), spacing=fit.VERIFY_SPACING_MM, **kw)
+    v = fit.check(parts, world(spec["res"], 1, spec.get("phi", 0.0)), spacing=fit.VERIFY_SPACING_MM, **kw)
     slack = v["slack_mm"] if v["terms"]["rom_skin"] is None else min(v["slack_mm"], v["terms"]["rom_skin"] - rsr)
     return {"id": spec["id"], "spec": {k: spec[k] for k in sorted(spec) if k not in ("id",)}, "seeds": seeds, "evaluations": int(sum(a["evaluations"] for a in seeds)),
             "search_slack_mm": search_slack, "x": [float(v_) for v_ in np.asarray(x).ravel()],
@@ -182,24 +183,21 @@ def specs(quick=False) -> list:
     for cls in ("PP", "PC", "CC", "PT", "TT"):
         own = [{"P": "pelvis", "C": "carrier", "T": "thigh"}[c] for c in cls]
         add(f"hip/{A}x2+{Y}/{cls}/none", [(own[0], A), (own[1], A), ("thigh", Y)], "none", thigh_depth=250.0)
-    for cls in ("PP", "PC"):
-        own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
-        add(f"hip/{A}x2+{Y}/{cls}/r0047", [(own[0], A), (own[1], A), ("thigh", Y)], "r0047", thigh_depth=250.0)
-    # 2b. against the trunk goal's shortlisted arrangements that put modules in the pelvis (one on the midline: m2p, tp; three: p3). t3 and t3t leave the pelvis empty: "none".
+    add(f"hip/{A}x2+{Y}/PP/r0047", [("pelvis", A), ("pelvis", A), ("thigh", Y)], "r0047", thigh_depth=250.0)
+    # 3. the same with the two main axes turned about the vertical (hiparch/chain.py): a carrier can then sits at another angle about the thigh's axis at each pose.
+    #    -27 degrees is the turn of the uncoupled two-unit hip (results/turned_scan*.json); -25 the best turn with both units below the joint (results/turned_coupled*.json).
+    add(f"hip/{A}x2+{Y}/PC/none/turn-27", [("pelvis", A), ("carrier", A), ("thigh", Y)], "none", thigh_depth=250.0, phi=-27.0)
+    add(f"hip/{A}x2+{Y}/CC/none/turn-25", [("carrier", A), ("carrier", A), ("thigh", Y)], "none", thigh_depth=250.0, phi=-25.0)
+    # 4. against the trunk goal's shortlisted arrangements that put a module in the pelvis (one on the midline: tp, m2p; three: p3). t3 and t3t leave the pelvis empty: "none".
     for arr in ("tp", "m2p", "p3"):
         add(f"pelvis/{A}x1/trunk-{arr}", [("pelvis", A)], f"trunk-{arr}")
-        add(f"hip/{A}x2+{Y}/PC/trunk-{arr}", [("pelvis", A), ("carrier", A), ("thigh", Y)], f"trunk-{arr}", thigh_depth=250.0)
-    # 3. complete hips with three main units (flexion doubled)
-    for cls in ("PPC", "PCC"):
-        own = [{"P": "pelvis", "C": "carrier", "T": "thigh"}[c] for c in cls]
-        add(f"hip/{A}x3+{Y}/{cls}/none", [(o, A) for o in own] + [("thigh", Y)], "none", thigh_depth=250.0)
-    # 4. how many AKE90-8 cans the upper thigh holds within 250 mm below the hip joint centre, on the carrier and in a seamed shell
-    for owner in ("carrier", "thigh"):
-        for n in (1, 2):
-            add(f"{owner}/{A}x{n}/d250", [(owner, A)] * n, "none", thigh_depth=250.0)
-    # 5. the joint sphere as a sensitivity on the two-unit hip (35 and 55 mm against 45)
+    add(f"hip/{A}x2+{Y}/PC/trunk-tp/turn-27", [("pelvis", A), ("carrier", A), ("thigh", Y)], "trunk-tp", thigh_depth=250.0, phi=-27.0)
+    # 5. three main units: two on the pelvis-fixed first axis and one on the second, the chain turned +15 degrees (results/trep_needed*.json)
+    add(f"hip/{A}x3+{Y}/PPC/none/turn15", [("pelvis", A), ("pelvis", A), ("carrier", A), ("thigh", Y)], "none", thigh_depth=250.0, phi=15.0)
+    add(f"hip/{A}x3+{Y}/PCC/none/turn15", [("pelvis", A), ("carrier", A), ("carrier", A), ("thigh", Y)], "none", thigh_depth=250.0, phi=15.0)
+    # 6. the joint sphere as a sensitivity on the turned two-unit hip (35 and 55 mm against 45)
     for rj in (35.0, 55.0):
-        out.append({"id": f"hip/{A}x2+{Y}/PC/none/rj{rj:.0f}", "cans": [["pelvis", A], ["carrier", A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0})
+        out.append({"id": f"hip/{A}x2+{Y}/PC/none/turn-27/rj{rj:.0f}", "cans": [["pelvis", A], ["carrier", A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0, "phi": -27.0})
     # Not packed: the AKH70-16 and AKH70-48 (verdict L rules both out before fit matters: results/candidates.json).
     if quick:
         out = [dict(s, maxiter=8, popsize=6, seeds=(1,)) for s in out if s["id"] in ("pelvis/akh70-16x1/none", "thigh/akh70-16x1/d160")]
