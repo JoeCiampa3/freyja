@@ -142,6 +142,24 @@ def run_hold(tmpdir, *sets):
     return simrun.run_scenario(scn, runs_dir=tmpdir, now=NOW)
 
 
+def leaned_as_the_stance(q_ankle_rad: float, lean_rad: float) -> bool:
+    """The ankle stands at least half the stance's solved lean, in the lean's own direction, forward or back. The comparison is against the lean the stance
+    reports, not an assumed forward one (Joe's ruling on memo 104, question 3: the lean was +0.494 deg at memo 96, -0.016 at memo 104, +0.265 at memo 104b)."""
+    return math.copysign(1.0, lean_rad) * q_ankle_rad > 0.5 * abs(lean_rad)
+
+
+class LeanedAsTheStance(unittest.TestCase):
+    """The lean check's mutation test: it fails on a start leaned the wrong way, on an upright start and on one leaned less than half, for either sign of lean."""
+
+    def test_the_check_follows_the_stances_sign_and_size(self):
+        for lean_deg in (0.265, -0.016):                                  # the design-stance leans of memo 104b and memo 104
+            lean = math.radians(lean_deg)
+            self.assertTrue(leaned_as_the_stance(lean, lean), lean_deg)
+            self.assertFalse(leaned_as_the_stance(-lean, lean), lean_deg)        # leaned the other way
+            self.assertFalse(leaned_as_the_stance(0.0, lean), lean_deg)          # upright
+            self.assertFalse(leaned_as_the_stance(0.4 * lean, lean), lean_deg)   # less than half the lean
+
+
 class HoldPose(unittest.TestCase):
     """The neutral pose has no static equilibrium (CoM 1.29 mm in front of the heel edge, so the Stage 1 hold fell at
     1.355 s). hold_pose now starts from the solved lean pose (Stage 1b), which does stand."""
@@ -338,7 +356,8 @@ class ViewerSetup(unittest.TestCase):
         self.assertEqual(model.opt.timestep, 0.0001)
         import gait
         want = leanpose.design_stance(model, gait.snapshot_stand_tilt_deg(), gait.STANDING_FEET, trunk_deg=gait.snapshot_stand_trunk_deg())
-        self.assertGreater(data.qpos[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ankle_pdflex_right")]], 0.5 * want.lean_rad)  # leaned, as the design stance is
+        q = float(data.qpos[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ankle_pdflex_right")]])
+        self.assertTrue(leaned_as_the_stance(q, want.lean_rad), (q, want.lean_rad))  # leaned, as the design stance is, whichever way it leans
         for _ in range(int(round(1.0 / model.opt.timestep))):  # 1 s
             viewscenario.advance(model, data, ctrl, scn)
         self.assertGreater(data.xpos[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "pelvis")][2], 0.9)

@@ -26,6 +26,15 @@ def rms(record):
     return {n: j["torque_rms_nm"] for n, j in record["joints"].items()}
 
 
+# memo 96 finding 7 and memo 104b: on the tilted-trunk models the hold's ankle bias does not shrink as the gain rises. At k 1.052736 (abdomen 11.9 deg, design-stance
+# lean +0.265 deg) the held ankle torque is 1.306 N m at kp 1000 and 1.636 at kp 2000 against the static 0.299, and the knee's bias grows with the gain too (0.23 -> 0.61
+# N m above static); at memo 96 (lean +0.494 deg) it was 1.31 < 1.64. So the bias is not a gravity sag shrinking as 1/kp, and the lean's sign is not the cause (memo 104
+# had attributed all three tests to it). Joe's ruling of 2026-12-09: strict xfail.
+GAIN_ORDER_XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
+    "memo 96 finding 7, memo 104b: the PD hold's ankle bias grows with the gain on the tilted-trunk model (kp1000 1.306 < kp2000 1.636 N m, static 0.299); "
+    "owner Joe; remove when the hold's gain dependence is explained; review 2027-01-09"))
+
+
 @pytest.mark.slow
 class HoldBias(unittest.TestCase):
     @classmethod
@@ -44,10 +53,12 @@ class HoldBias(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    @GAIN_ORDER_XFAIL
     def test_the_held_ankle_torque_falls_as_the_gain_rises(self):
         self.assertGreater(self.held[1000.0]["ankle_pdflex_right"], self.held[2000.0]["ankle_pdflex_right"])
 
-    def test_the_hold_minus_static_difference_shrinks_with_the_gain_at_the_ankle_and_hip(self):
+    @GAIN_ORDER_XFAIL
+    def test_the_hold_minus_static_difference_shrinks_with_the_gain_at_the_ankle_and_hip(self):     # the hip's does (0.453 -> 0.022 N m), the ankle's does not (1.007 -> 1.337)
         for joint in JOINTS:
             d1000 = abs(self.held[1000.0][joint] - self.static[joint])
             d2000 = abs(self.held[2000.0][joint] - self.static[joint])

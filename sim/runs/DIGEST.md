@@ -6,104 +6,104 @@ Latest run of each scenario, with the change against the run before it. Joint to
 
 ## hold_pose
 
-Latest: run.20261208-2127-hold_pose, completed, ground, commit 9b35aa4, snapshot 1ed8073bf4a0, model fa38bed63250
-Window 7.0..8.0 s, duration 8.000 s, timestep 0.0001 s, runs recorded 9
-Previous run: run.20261207-1937-hold_pose, completed; inputs that differ: commit, env.python, model, snapshot
+Latest: run.20261209-1439-hold_pose, completed, ground, commit bcf43db, snapshot 933100a9c2a0, model 603afe702c74
+Window 7.0..8.0 s, duration 8.000 s, timestep 0.0001 s, runs recorded 10
+Previous run: run.20261208-2127-hold_pose, completed; inputs that differ: commit, model, snapshot
 
 | joint | peak torque Nm | rms torque Nm | peak speed rad/s | peak power W | ROM used deg | limit deg | limit hit | d peak torque |
 |---|---|---|---|---|---|---|---|---|
-| ankle_ie_left | 0.15 | 0.15 | 0.000 | 0.00 | -0.0..-0.0 | -19.2..36.2 | 0.000 | -0.1% |
-| ankle_ie_right | 0.18 | 0.18 | 0.000 | 0.00 | -0.0..-0.0 | -19.2..36.2 | 0.000 | +0.3% |
-| ankle_pdflex_left | 1.56 | 1.45 | 0.000 | 0.00 | -0.1..-0.1 | -62.1..25.0 | 0.000 | -12.3% |
-| ankle_pdflex_right | 1.55 | 1.44 | 0.000 | 0.00 | -0.1..-0.1 | -62.1..25.0 | 0.000 | -12.2% |
-| cj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | -13.6% |
-| cj_fe | 0.51 | 0.51 | 0.000 | 0.00 | -1.3..-1.3 | - | - | -8.9% |
-| cj_lat | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | - | - | +0.1% |
-| elbow_left | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | -16.3% |
-| elbow_right | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | -16.3% |
-| hip_aa_left | 0.60 | 0.60 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | -0.0% |
+| ankle_ie_left | 0.15 | 0.15 | 0.000 | 0.00 | -0.0..-0.0 | -19.2..36.2 | 0.000 | -0.2% |
+| ankle_ie_right | 0.18 | 0.18 | 0.000 | 0.00 | -0.0..-0.0 | -19.2..36.2 | 0.000 | -0.4% |
+| ankle_pdflex_left | 1.76 | 1.65 | 0.000 | 0.00 | 0.2..0.2 | -62.1..25.0 | 0.000 | +13.5% |
+| ankle_pdflex_right | 1.75 | 1.64 | 0.000 | 0.00 | 0.2..0.2 | -62.1..25.0 | 0.000 | +13.4% |
+| cj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | +5.2% |
+| cj_fe | 0.53 | 0.52 | 0.000 | 0.00 | -1.3..-1.3 | - | - | +3.1% |
+| cj_lat | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | - | - | -0.2% |
+| elbow_left | 0.08 | 0.08 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | +6.4% |
+| elbow_right | 0.08 | 0.08 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | +6.4% |
+| hip_aa_left | 0.60 | 0.60 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | -0.1% |
 | hip_aa_right | 0.58 | 0.58 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | -0.1% |
-| hip_fe_left | 3.37 | 3.33 | 0.000 | 0.00 | 12.1..12.1 | -31.0..133.8 | 0.000 | +158.6% |
-| hip_fe_right | 3.39 | 3.34 | 0.000 | 0.00 | 12.1..12.1 | -31.0..133.8 | 0.000 | +157.5% |
-| hip_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -44.2..44.4 | 0.000 | +132.0% |
-| hip_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -44.2..44.4 | 0.000 | +119.0% |
-| knee_left | 0.21 | 0.15 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | -86.2% |
-| knee_right | 0.19 | 0.14 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | -86.9% |
-| lsj_ax | 0.03 | 0.03 | 0.000 | 0.00 | 0.0..0.0 | -38.5..38.5 | 0.000 | -2.3% |
-| lsj_fe | 15.92 | 15.86 | 0.000 | 0.00 | 5.1..5.1 | -40.0..69.9 | 0.000 | -3.7% |
-| lsj_lat | 0.09 | 0.09 | 0.000 | 0.00 | 0.0..0.0 | -36.3..36.3 | 0.000 | +0.3% |
-| shoulder_aa_left | 0.05 | 0.05 | 0.000 | 0.00 | -0.0..-0.0 | -182.7..0.0 | 1.000 | +0.0% |
-| shoulder_aa_right | 0.05 | 0.05 | 0.000 | 0.00 | -0.0..-0.0 | -182.7..0.0 | 1.000 | +0.1% |
-| shoulder_fe_left | 0.67 | 0.66 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | -6.8% |
-| shoulder_fe_right | 0.67 | 0.66 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | -6.8% |
-| shoulder_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -99.6..67.1 | 0.000 | -9.4% |
-| shoulder_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -99.6..67.1 | 0.000 | -9.5% |
-| tj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | -9.7% |
-| tj_fe | 4.92 | 4.88 | 0.000 | 0.00 | -12.7..-12.7 | - | - | -6.7% |
-| tj_lat | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | - | - | +0.1% |
-| toe_left | 0.28 | 0.28 | 0.000 | 0.00 | 0.0..0.0 | 0.0..80.0 | 1.000 | +2.6% |
-| toe_right | 0.28 | 0.28 | 0.000 | 0.00 | 0.0..0.0 | 0.0..80.0 | 1.000 | +2.6% |
-| wrist_left | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | +0.1% |
-| wrist_right | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | +0.1% |
+| hip_fe_left | 2.16 | 2.12 | 0.000 | 0.00 | 12.1..12.1 | -31.0..133.8 | 0.000 | -35.8% |
+| hip_fe_right | 2.18 | 2.13 | 0.000 | 0.00 | 12.1..12.1 | -31.0..133.8 | 0.000 | -35.7% |
+| hip_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -44.2..44.4 | 0.000 | -65.7% |
+| hip_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -44.2..44.4 | 0.000 | -68.0% |
+| knee_left | 0.99 | 0.92 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | +382.7% |
+| knee_right | 0.98 | 0.91 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | +407.8% |
+| lsj_ax | 0.02 | 0.02 | 0.000 | 0.00 | 0.0..0.0 | -38.5..38.5 | 0.000 | -27.1% |
+| lsj_fe | 13.32 | 13.25 | 0.000 | 0.00 | 0.3..0.3 | -40.0..69.9 | 0.000 | -16.3% |
+| lsj_lat | 0.09 | 0.09 | 0.000 | 0.00 | 0.0..0.0 | -36.3..36.3 | 0.000 | +1.9% |
+| shoulder_aa_left | 0.05 | 0.05 | 0.000 | 0.00 | -0.0..-0.0 | -182.7..0.0 | 1.000 | -0.2% |
+| shoulder_aa_right | 0.05 | 0.05 | 0.000 | 0.00 | -0.0..-0.0 | -182.7..0.0 | 1.000 | -0.2% |
+| shoulder_fe_left | 0.68 | 0.68 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | +2.3% |
+| shoulder_fe_right | 0.68 | 0.68 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | +2.3% |
+| shoulder_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -99.6..67.1 | 0.000 | +3.4% |
+| shoulder_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | -0.0..-0.0 | -99.6..67.1 | 0.000 | +3.4% |
+| tj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | +3.5% |
+| tj_fe | 5.03 | 4.99 | 0.000 | 0.00 | -8.0..-8.0 | - | - | +2.3% |
+| tj_lat | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | - | - | -0.2% |
+| toe_left | 0.27 | 0.27 | 0.000 | 0.00 | 0.0..0.0 | 0.0..80.0 | 1.000 | -3.0% |
+| toe_right | 0.27 | 0.27 | 0.000 | 0.00 | 0.0..0.0 | 0.0..80.0 | 1.000 | -3.0% |
+| wrist_left | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | -0.2% |
+| wrist_right | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | -0.2% |
 
-Contact foot_left: peak normal force 298.6 N, peak friction ratio 0.000
-Contact foot_right: peak normal force 299.6 N, peak friction ratio 0.000
-Balance: support margin min 0.0583 m
-Pose: com_x_rel_ankle_m 0.0; lean angle -0.016 deg; window-mean CoM offset -3.5 mm; sag -3.5 mm
-Stops: joints standing on a zero-width stop (range edge 0 at the neutral): shoulder_aa_left, shoulder_aa_right, toe_left, toe_right; smallest margin among the others 1.60 deg (knee_right)
+Contact foot_left: peak normal force 299.0 N, peak friction ratio 0.000
+Contact foot_right: peak normal force 300.0 N, peak friction ratio 0.000
+Balance: support margin min 0.0576 m
+Pose: com_x_rel_ankle_m 0.0; lean angle 0.265 deg; window-mean CoM offset -4.1 mm; sag -4.1 mm
+Stops: joints standing on a zero-width stop (range edge 0 at the neutral): shoulder_aa_left, shoulder_aa_right, toe_left, toe_right; smallest margin among the others 1.62 deg (knee_right)
 - body_weight_n: 637.012
 - com_offset_commanded_m: 0
-- com_offset_initial_m: 3.46945e-17
-- com_offset_window_mean_m: -0.00349123
-- com_sag_m: -0.00349123
+- com_offset_initial_m: -1.38778e-17
+- com_offset_window_mean_m: -0.00409174
+- com_sag_m: -0.00409174
 - force_closure_ratio: 1
-- inverse_closure_max_joint_abs_nm: 2.63456e-13
+- inverse_closure_max_joint_abs_nm: 4.36762e-13
 - inverse_closure_tolerance_rel: 1e-09
-- lean_angle_deg: -0.0160739
-- normal_force_total_peak_n: 637.016
-- penetration_max_m: 0.00163047
-- penetration_max_run_m: 0.001735
+- lean_angle_deg: 0.265062
+- normal_force_total_peak_n: 637.017
+- penetration_max_m: 0.00163876
+- penetration_max_run_m: 0.00175905
 - stand_pelvis_tilt_deg: 12
-- support_margin_first_step_m: 0.0622093
-- vertical_force_mean_n: 637.013
+- support_margin_first_step_m: 0.0621114
+- vertical_force_mean_n: 637.014
 
 Checks at run start: passed check.mjcf.com_lateral, check.mjcf.com_pct_stature, check.mjcf.floor_contact, check.mjcf.joint_signs, check.mjcf.mass_closure, check.mjcf.mass_closure.target, check.mjcf.mirror, check.mjcf.stature_chain, check.mjcf.top_of_head, check.thread.coverage; failed none; waived none; status current
 
 ## rom_sweep
 
-Latest: run.20261208-2127-rom_sweep, completed, gantry, commit 9b35aa4, snapshot 1ed8073bf4a0, model fa38bed63250
-Window 0.0..540.0 s, duration 540.000 s, timestep 0.002 s, runs recorded 8
-Previous run: run.20261207-1938-rom_sweep, completed; inputs that differ: commit, env.python, model, snapshot
+Latest: run.20261209-1439-rom_sweep, completed, gantry, commit bcf43db, snapshot 933100a9c2a0, model 603afe702c74
+Window 0.0..540.0 s, duration 540.000 s, timestep 0.002 s, runs recorded 9
+Previous run: run.20261208-2127-rom_sweep, completed; inputs that differ: commit, model, snapshot
 
 | joint | peak torque Nm | rms torque Nm | peak speed rad/s | peak power W | ROM used deg | limit deg | limit hit | d peak torque |
 |---|---|---|---|---|---|---|---|---|
-| ankle_ie_left | 0.12 | 0.08 | 0.150 | 0.01 | -19.0..35.8 | -19.2..36.2 | 0.000 | = |
-| ankle_ie_right | 0.12 | 0.08 | 0.150 | 0.01 | -19.0..35.8 | -19.2..36.2 | 0.000 | = |
-| ankle_pdflex_left | 0.37 | 0.24 | 0.236 | 0.08 | -61.5..24.8 | -62.1..25.0 | 0.000 | = |
-| ankle_pdflex_right | 0.37 | 0.24 | 0.236 | 0.08 | -61.5..24.8 | -62.1..25.0 | 0.000 | = |
-| elbow_left | 1.90 | 1.23 | 0.440 | 0.83 | -4.7..155.4 | -4.7..157.0 | 0.007 | = |
-| elbow_right | 1.90 | 1.23 | 0.440 | 0.83 | -4.7..155.4 | -4.7..157.0 | 0.007 | = |
-| hip_aa_left | 23.42 | 13.66 | 0.179 | 2.87 | -40.1..25.3 | -40.5..25.6 | 0.000 | = |
-| hip_aa_right | 23.42 | 13.66 | 0.179 | 2.87 | -40.1..25.3 | -40.5..25.6 | 0.000 | = |
-| hip_fe_left | 35.64 | 24.41 | 0.447 | 15.11 | -30.7..132.5 | -31.0..133.8 | 0.000 | = |
-| hip_fe_right | 35.64 | 24.41 | 0.447 | 15.11 | -30.7..132.5 | -31.0..133.8 | 0.000 | = |
-| hip_ier_left | 0.01 | 0.01 | 0.241 | 0.00 | -43.8..44.0 | -44.2..44.4 | 0.000 | = |
-| hip_ier_right | 0.01 | 0.01 | 0.241 | 0.00 | -43.8..44.0 | -44.2..44.4 | 0.000 | = |
-| knee_left | 7.59 | 5.28 | 0.389 | 2.90 | -1.6..140.5 | -1.6..141.9 | 0.009 | = |
-| knee_right | 7.59 | 5.28 | 0.389 | 2.90 | -1.6..140.5 | -1.6..141.9 | 0.009 | = |
-| lsj_ax | 0.06 | 0.03 | 0.209 | 0.01 | -38.1..38.1 | -38.5..38.5 | 0.000 | = |
-| lsj_fe | 78.05 | 48.36 | 0.298 | 17.28 | -39.6..69.2 | -40.0..69.9 | 0.000 | = |
-| lsj_lat | 48.66 | 32.57 | 0.197 | 6.40 | -35.9..35.9 | -36.3..36.3 | 0.000 | = |
-| shoulder_aa_left | 6.47 | 3.81 | 0.496 | 3.21 | -180.9..0.0 | -182.7..0.0 | 0.015 | = |
-| shoulder_aa_right | 6.47 | 3.81 | 0.496 | 3.21 | -180.9..0.0 | -182.7..0.0 | 0.015 | = |
-| shoulder_fe_left | 6.47 | 4.05 | 0.623 | 4.02 | -56.7..170.3 | -57.3..172.0 | 0.000 | = |
-| shoulder_fe_right | 6.47 | 4.05 | 0.623 | 4.02 | -56.7..170.3 | -57.3..172.0 | 0.000 | = |
-| shoulder_ier_left | 0.00 | 0.00 | 0.453 | 0.00 | -98.6..66.4 | -99.6..67.1 | 0.000 | = |
-| shoulder_ier_right | 0.00 | 0.00 | 0.453 | 0.00 | -98.6..66.4 | -99.6..67.1 | 0.000 | = |
+| ankle_ie_left | 0.12 | 0.08 | 0.150 | 0.01 | -19.0..35.8 | -19.2..36.2 | 0.000 | -0.2% |
+| ankle_ie_right | 0.12 | 0.08 | 0.150 | 0.01 | -19.0..35.8 | -19.2..36.2 | 0.000 | -0.2% |
+| ankle_pdflex_left | 0.37 | 0.24 | 0.236 | 0.08 | -61.5..24.8 | -62.1..25.0 | 0.000 | -0.2% |
+| ankle_pdflex_right | 0.37 | 0.24 | 0.236 | 0.08 | -61.5..24.8 | -62.1..25.0 | 0.000 | -0.2% |
+| elbow_left | 1.90 | 1.23 | 0.440 | 0.83 | -4.7..155.4 | -4.7..157.0 | 0.007 | -0.2% |
+| elbow_right | 1.90 | 1.23 | 0.440 | 0.83 | -4.7..155.4 | -4.7..157.0 | 0.007 | -0.2% |
+| hip_aa_left | 23.38 | 13.64 | 0.179 | 2.86 | -40.1..25.3 | -40.5..25.6 | 0.000 | -0.2% |
+| hip_aa_right | 23.38 | 13.64 | 0.179 | 2.86 | -40.1..25.3 | -40.5..25.6 | 0.000 | -0.2% |
+| hip_fe_left | 35.58 | 24.37 | 0.447 | 15.09 | -30.7..132.5 | -31.0..133.8 | 0.000 | -0.2% |
+| hip_fe_right | 35.58 | 24.37 | 0.447 | 15.09 | -30.7..132.5 | -31.0..133.8 | 0.000 | -0.2% |
+| hip_ier_left | 0.01 | 0.01 | 0.241 | 0.00 | -43.8..44.0 | -44.2..44.4 | 0.000 | -0.3% |
+| hip_ier_right | 0.01 | 0.01 | 0.241 | 0.00 | -43.8..44.0 | -44.2..44.4 | 0.000 | -0.3% |
+| knee_left | 7.58 | 5.28 | 0.389 | 2.90 | -1.6..140.5 | -1.6..141.9 | 0.009 | -0.2% |
+| knee_right | 7.58 | 5.28 | 0.389 | 2.90 | -1.6..140.5 | -1.6..141.9 | 0.009 | -0.2% |
+| lsj_ax | 0.06 | 0.03 | 0.209 | 0.01 | -38.1..38.1 | -38.5..38.5 | 0.000 | -0.3% |
+| lsj_fe | 77.93 | 48.28 | 0.298 | 17.26 | -39.6..69.2 | -40.0..69.9 | 0.000 | -0.2% |
+| lsj_lat | 48.58 | 32.52 | 0.197 | 6.39 | -35.9..35.9 | -36.3..36.3 | 0.000 | -0.2% |
+| shoulder_aa_left | 6.46 | 3.80 | 0.496 | 3.21 | -180.9..0.0 | -182.7..0.0 | 0.015 | -0.2% |
+| shoulder_aa_right | 6.46 | 3.80 | 0.496 | 3.21 | -180.9..0.0 | -182.7..0.0 | 0.015 | -0.2% |
+| shoulder_fe_left | 6.46 | 4.05 | 0.623 | 4.01 | -56.7..170.3 | -57.3..172.0 | 0.000 | -0.2% |
+| shoulder_fe_right | 6.46 | 4.05 | 0.623 | 4.01 | -56.7..170.3 | -57.3..172.0 | 0.000 | -0.2% |
+| shoulder_ier_left | 0.00 | 0.00 | 0.453 | 0.00 | -98.6..66.4 | -99.6..67.1 | 0.000 | -0.3% |
+| shoulder_ier_right | 0.00 | 0.00 | 0.453 | 0.00 | -98.6..66.4 | -99.6..67.1 | 0.000 | -0.3% |
 | toe_left | 19.81 | 12.14 | 0.217 | 2.80 | 0.0..79.2 | 0.0..80.0 | 0.023 | = |
 | toe_right | 19.81 | 12.14 | 0.217 | 2.80 | 0.0..79.2 | 0.0..80.0 | 0.023 | = |
-| wrist_left | 0.18 | 0.13 | 0.404 | 0.06 | -73.3..74.1 | -74.0..74.8 | 0.000 | = |
-| wrist_right | 0.18 | 0.13 | 0.404 | 0.06 | -73.3..74.1 | -74.0..74.8 | 0.000 | = |
+| wrist_left | 0.18 | 0.13 | 0.404 | 0.06 | -73.3..74.1 | -74.0..74.8 | 0.000 | -0.2% |
+| wrist_right | 0.18 | 0.13 | 0.404 | 0.06 | -73.3..74.1 | -74.0..74.8 | 0.000 | -0.2% |
 
 Skipped: cj_ax (unlimited), cj_fe (unlimited), cj_lat (unlimited), tj_ax (unlimited), tj_fe (unlimited), tj_lat (unlimited)
 
@@ -113,64 +113,64 @@ Checks at run start: passed check.mjcf.com_lateral, check.mjcf.com_pct_stature, 
 
 ## stand_static
 
-Latest: run.20261208-2127-stand_static, completed, ground_wrench, commit 9b35aa4, snapshot 1ed8073bf4a0, model fa38bed63250
-Window 0.0..0.0 s, duration 0.000 s, timestep 0.002 s, runs recorded 7
-Previous run: run.20261207-1937-stand_static, completed; inputs that differ: commit, env.python, model, snapshot
+Latest: run.20261209-1439-stand_static, completed, ground_wrench, commit bcf43db, snapshot 933100a9c2a0, model 603afe702c74
+Window 0.0..0.0 s, duration 0.000 s, timestep 0.002 s, runs recorded 8
+Previous run: run.20261208-2127-stand_static, completed; inputs that differ: commit, model, snapshot
 
 | joint | peak torque Nm | rms torque Nm | peak speed rad/s | peak power W | ROM used deg | limit deg | limit hit | d peak torque |
 |---|---|---|---|---|---|---|---|---|
-| ankle_ie_left | 0.04 | 0.04 | 0.000 | 0.00 | 0.0..0.0 | -19.2..36.2 | 0.000 | = |
-| ankle_ie_right | 0.04 | 0.04 | 0.000 | 0.00 | 0.0..0.0 | -19.2..36.2 | 0.000 | = |
-| ankle_pdflex_left | 0.30 | 0.30 | 0.000 | 0.00 | -0.0..-0.0 | -62.1..25.0 | 0.000 | = |
-| ankle_pdflex_right | 0.30 | 0.30 | 0.000 | 0.00 | -0.0..-0.0 | -62.1..25.0 | 0.000 | = |
-| cj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | -17.0% |
-| cj_fe | 0.47 | 0.47 | 0.000 | 0.00 | -1.3..-1.3 | - | - | -11.1% |
-| cj_lat | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | - | - | +0.0% |
-| elbow_left | 0.06 | 0.06 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | -21.5% |
-| elbow_right | 0.06 | 0.06 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | -21.5% |
-| hip_aa_left | 0.74 | 0.74 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | +0.0% |
-| hip_aa_right | 0.74 | 0.74 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | +0.0% |
-| hip_fe_left | 3.20 | 3.20 | 0.000 | 0.00 | 12.0..12.0 | -31.0..133.8 | 0.000 | +160.7% |
-| hip_fe_right | 3.20 | 3.20 | 0.000 | 0.00 | 12.0..12.0 | -31.0..133.8 | 0.000 | +162.5% |
-| hip_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -44.2..44.4 | 0.000 | -96.7% |
-| hip_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -44.2..44.4 | 0.000 | -96.7% |
-| knee_left | 0.31 | 0.31 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | -60.4% |
-| knee_right | 0.31 | 0.31 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | -60.6% |
-| lsj_ax | 0.02 | 0.02 | 0.000 | 0.00 | 0.0..0.0 | -38.5..38.5 | 0.000 | -2.9% |
-| lsj_fe | 15.44 | 15.44 | 0.000 | 0.00 | 4.6..4.6 | -40.0..69.9 | 0.000 | -4.4% |
-| lsj_lat | 0.08 | 0.08 | 0.000 | 0.00 | 0.0..0.0 | -36.3..36.3 | 0.000 | +0.3% |
-| shoulder_aa_left | 0.05 | 0.05 | 0.000 | 0.00 | 0.0..0.0 | -182.7..0.0 | 1.000 | +0.1% |
-| shoulder_aa_right | 0.05 | 0.05 | 0.000 | 0.00 | 0.0..0.0 | -182.7..0.0 | 1.000 | +0.1% |
-| shoulder_fe_left | 0.63 | 0.63 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | -8.4% |
-| shoulder_fe_right | 0.63 | 0.63 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | -8.4% |
-| shoulder_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -99.6..67.1 | 0.000 | -11.9% |
-| shoulder_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -99.6..67.1 | 0.000 | -11.9% |
-| tj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | -11.9% |
-| tj_fe | 4.58 | 4.58 | 0.000 | 0.00 | -12.8..-12.8 | - | - | -8.3% |
-| tj_lat | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | - | - | +0.1% |
+| ankle_ie_left | 0.04 | 0.04 | 0.000 | 0.00 | 0.0..0.0 | -19.2..36.2 | 0.000 | -0.2% |
+| ankle_ie_right | 0.04 | 0.04 | 0.000 | 0.00 | 0.0..0.0 | -19.2..36.2 | 0.000 | -0.2% |
+| ankle_pdflex_left | 0.30 | 0.30 | 0.000 | 0.00 | 0.3..0.3 | -62.1..25.0 | 0.000 | -0.2% |
+| ankle_pdflex_right | 0.30 | 0.30 | 0.000 | 0.00 | 0.3..0.3 | -62.1..25.0 | 0.000 | -0.2% |
+| cj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | +11.1% |
+| cj_fe | 0.50 | 0.50 | 0.000 | 0.00 | -1.3..-1.3 | - | - | +6.7% |
+| cj_lat | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | - | - | -0.2% |
+| elbow_left | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | +14.9% |
+| elbow_right | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | -4.7..157.0 | 0.000 | +14.9% |
+| hip_aa_left | 0.74 | 0.74 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | -0.2% |
+| hip_aa_right | 0.74 | 0.74 | 0.000 | 0.00 | 0.0..0.0 | -40.5..25.6 | 0.000 | -0.2% |
+| hip_fe_left | 2.11 | 2.11 | 0.000 | 0.00 | 12.0..12.0 | -31.0..133.8 | 0.000 | -34.1% |
+| hip_fe_right | 2.11 | 2.11 | 0.000 | 0.00 | 12.0..12.0 | -31.0..133.8 | 0.000 | -34.2% |
+| hip_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -44.2..44.4 | 0.000 | +1546.4% |
+| hip_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -44.2..44.4 | 0.000 | +1546.4% |
+| knee_left | 0.29 | 0.29 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | -6.0% |
+| knee_right | 0.29 | 0.29 | 0.000 | 0.00 | 0.0..0.0 | -1.6..141.9 | 0.000 | -5.3% |
+| lsj_ax | 0.02 | 0.02 | 0.000 | 0.00 | 0.0..0.0 | -38.5..38.5 | 0.000 | -26.3% |
+| lsj_fe | 13.03 | 13.03 | 0.000 | 0.00 | -0.1..-0.1 | -40.0..69.9 | 0.000 | -15.6% |
+| lsj_lat | 0.08 | 0.08 | 0.000 | 0.00 | 0.0..0.0 | -36.3..36.3 | 0.000 | +1.8% |
+| shoulder_aa_left | 0.05 | 0.05 | 0.000 | 0.00 | 0.0..0.0 | -182.7..0.0 | 1.000 | -0.2% |
+| shoulder_aa_right | 0.05 | 0.05 | 0.000 | 0.00 | 0.0..0.0 | -182.7..0.0 | 1.000 | -0.2% |
+| shoulder_fe_left | 0.66 | 0.66 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | +4.9% |
+| shoulder_fe_right | 0.66 | 0.66 | 0.000 | 0.00 | 0.0..0.0 | -57.3..172.0 | 0.000 | +4.9% |
+| shoulder_ier_left | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -99.6..67.1 | 0.000 | +7.2% |
+| shoulder_ier_right | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | -99.6..67.1 | 0.000 | +7.2% |
+| tj_ax | 0.00 | 0.00 | 0.000 | 0.00 | 0.0..0.0 | - | - | +7.2% |
+| tj_fe | 4.80 | 4.80 | 0.000 | 0.00 | -8.1..-8.1 | - | - | +4.8% |
+| tj_lat | 0.07 | 0.07 | 0.000 | 0.00 | 0.0..0.0 | - | - | -0.2% |
 | toe_left | 0.03 | 0.03 | 0.000 | 0.00 | 0.0..0.0 | 0.0..80.0 | 1.000 | = |
 | toe_right | 0.03 | 0.03 | 0.000 | 0.00 | 0.0..0.0 | 0.0..80.0 | 1.000 | = |
-| wrist_left | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | +0.1% |
-| wrist_right | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | +0.1% |
+| wrist_left | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | -0.2% |
+| wrist_right | 0.01 | 0.01 | 0.000 | 0.00 | 0.0..0.0 | -74.0..74.8 | 0.000 | -0.2% |
 
 Contact foot_left: peak normal force 317.9 N, peak friction ratio 0.000
 Contact foot_right: peak normal force 319.1 N, peak friction ratio 0.000
-Balance: support margin min 0.0622 m
-Pose: com_x_rel_ankle_m 0.0; lean angle -0.016 deg; no CoM offset measured (the run ended before its window)
+Balance: support margin min 0.0621 m
+Pose: com_x_rel_ankle_m 0.0; lean angle 0.265 deg; no CoM offset measured (the run ended before its window)
 Stops: joints standing on a zero-width stop (range edge 0 at the neutral): shoulder_aa_left, shoulder_aa_right, toe_left, toe_right; smallest margin among the others 1.60 deg (knee_left)
 - body_weight_n: 637.012
 - com_offset_commanded_m: 0
-- com_offset_initial_m: 3.46945e-17
-- cop_x_rel_ankle_m: 3.46945e-17
+- com_offset_initial_m: -1.38778e-17
+- cop_x_rel_ankle_m: -1.38778e-17
 - equilibrium_residual_force_n: 1.13687e-13
-- equilibrium_residual_moment_nm: 5.96745e-16
+- equilibrium_residual_moment_nm: 6.78624e-15
 - feasible: 1
-- force_left_n: 317.911
-- force_right_n: 319.101
-- lean_angle_deg: -0.0160739
+- force_left_n: 317.912
+- force_right_n: 319.1
+- lean_angle_deg: 0.265062
 - limit_margin_min_deg: 1.6
 - stand_pelvis_tilt_deg: 12
-- support_margin_m: 0.0622093
+- support_margin_m: 0.0621114
 
 Checks at run start: passed check.mjcf.com_lateral, check.mjcf.com_pct_stature, check.mjcf.floor_contact, check.mjcf.joint_signs, check.mjcf.mass_closure, check.mjcf.mass_closure.target, check.mjcf.mirror, check.mjcf.stature_chain, check.mjcf.top_of_head, check.thread.coverage; failed none; waived none; status current
 
