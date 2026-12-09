@@ -1,0 +1,638 @@
+{
+ "binding": {
+  "case": "walk_1.4",
+  "port": "axis3",
+  "row": "u_envelope"
+ },
+ "binding_pair": {
+  "case": "walk_1.6",
+  "port": "axis1",
+  "row": "u_envelope"
+ },
+ "boundary": "chart",
+ "cases": [
+  "walk_1.4",
+  "walk_1.6",
+  "stand_static",
+  "rom_sweep"
+ ],
+ "design": {
+  "K": {
+   "p2_abs_max_deg": 54.6,
+   "range_deg": [
+    [
+     -38.5378,
+     150.0388
+    ],
+    [
+     -49.2785,
+     54.6
+    ],
+    [
+     -100.9583,
+     54.9936
+    ]
+   ],
+   "sigma_floor": 0.5985
+  },
+  "main_unit": "cubemars-ake90-8-kv35",
+  "n": [
+   2.4495,
+   3.3659
+  ],
+  "phi_deg": -29.0
+ },
+ "reported": {
+  "actuator_travel_turns": [
+   1.2831,
+   0.9712,
+   1.5374
+  ],
+  "cable_tension_n_at_the_largest_torque": {
+   "joint pulley radius 35 mm": [
+    3190.2075,
+    3881.7075
+   ],
+   "joint pulley radius 45 mm": [
+    2481.2725,
+    3019.1059
+   ],
+   "joint pulley radius 55 mm": [
+    2030.132,
+    2470.1775
+   ]
+  },
+  "dissipation_w": {
+   "walk_1.4": {
+    "axis1": 3.3325,
+    "axis2": 3.8856,
+    "axis3": 0.1426
+   },
+   "walk_1.6": {
+    "axis1": 4.2113,
+    "axis2": 4.0431,
+    "axis3": 0.1845
+   }
+  },
+  "inertia_at_the_mechanism_axis_kg_m2": [
+   0.1297,
+   0.2449,
+   0.2722
+  ],
+  "mass_kg": {
+   "main_units": 2.8,
+   "rotation_unit": 1.4,
+   "total": 4.2
+  },
+  "mechanism_axis_torque_nm": {
+   "largest": [
+    111.6573,
+    135.8598,
+    56.9517
+   ],
+   "p95_of_stride_peaks": [
+    74.96,
+    90.4449,
+    25.8873
+   ]
+  },
+  "zero_torque_speed_at_the_mechanism_axis_rad_s": [
+   7.3687,
+   5.3625,
+   5.0858
+  ]
+ },
+ "rotation_menu": {
+  "cubemars-ak10-9-v2-kv60": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.7,
+   "mass_kg": 0.96,
+   "n_best": 6.3553,
+   "u_best": 1.006,
+   "u_direct": 4.6697
+  },
+  "cubemars-ak10-9-v3-kv60": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.7,
+   "mass_kg": 0.94,
+   "n_best": 5.1419,
+   "u_best": 1.068,
+   "u_direct": 4.7364
+  },
+  "cubemars-ak40-10-kv170": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 37.0,
+   "mass_kg": 0.185,
+   "n_best": 9.208,
+   "u_best": 7.4879,
+   "u_direct": 65.6283
+  },
+  "cubemars-ak40-10-v3-kv170": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 40.2,
+   "mass_kg": 0.19,
+   "n_best": 9.208,
+   "u_best": 7.4879,
+   "u_direct": 65.6283
+  },
+  "cubemars-ak45-10-kv75": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 43.0,
+   "mass_kg": 0.26,
+   "n_best": 3.742,
+   "u_best": 9.0608,
+   "u_direct": 34.0976
+  },
+  "cubemars-ak45-10-v3-kv75": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 45.2,
+   "mass_kg": 0.262,
+   "n_best": 3.1922,
+   "u_best": 10.5539,
+   "u_direct": 34.0976
+  },
+  "cubemars-ak45-36-kv80": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 55.0,
+   "driver": true,
+   "length_mm": 54.0,
+   "mass_kg": 0.34,
+   "n_best": 1.1067,
+   "u_best": 9.7193,
+   "u_direct": 10.4656
+  },
+  "cubemars-ak45-36-v3-kv80": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 55.0,
+   "driver": true,
+   "length_mm": 56.5,
+   "mass_kg": 0.349,
+   "n_best": 1.1067,
+   "u_best": 9.7193,
+   "u_direct": 10.4656
+  },
+  "cubemars-ak60-39-v3-kv80": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 79.0,
+   "driver": true,
+   "length_mm": 67.0,
+   "mass_kg": 0.75,
+   "n_best": 1.9818,
+   "u_best": 2.1139,
+   "u_direct": 3.5012
+  },
+  "cubemars-ak60-6-v1.1-kv140": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 79.0,
+   "driver": true,
+   "length_mm": 39.5,
+   "mass_kg": 0.368,
+   "n_best": 11.3809,
+   "u_best": 2.77,
+   "u_direct": 28.3696
+  },
+  "cubemars-ak60-6-v3-kv80": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 79.0,
+   "driver": true,
+   "length_mm": 43.0,
+   "mass_kg": 0.38,
+   "n_best": 12.0,
+   "u_best": 2.6591,
+   "u_direct": 28.3696
+  },
+  "cubemars-ak70-10-kv100": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 89.0,
+   "driver": true,
+   "length_mm": 50.25,
+   "mass_kg": 0.621,
+   "n_best": 9.208,
+   "u_best": 1.8023,
+   "u_direct": 10.1864
+  },
+  "cubemars-ak70-9-v3-kv60": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 89.0,
+   "driver": true,
+   "length_mm": 49.0,
+   "mass_kg": 0.54,
+   "n_best": 6.701,
+   "u_best": 2.0108,
+   "u_direct": 9.8915
+  },
+  "cubemars-ak80-6-kv100": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 38.5,
+   "mass_kg": 0.485,
+   "n_best": 12.0,
+   "u_best": 1.5686,
+   "u_direct": 14.1401
+  },
+  "cubemars-ak80-64-kv80": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.9,
+   "mass_kg": 0.85,
+   "n_best": 1.4422,
+   "u_best": 1.8674,
+   "u_direct": 2.1466
+  },
+  "cubemars-ak80-8-kv60": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 43.9,
+   "mass_kg": 0.575,
+   "n_best": 7.0656,
+   "u_best": 1.7044,
+   "u_direct": 8.4134
+  },
+  "cubemars-ak80-9-v3-kv100": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 38.5,
+   "mass_kg": 0.49,
+   "n_best": 10.7938,
+   "u_best": 1.7607,
+   "u_direct": 9.3855
+  },
+  "cubemars-aka10-9-kv60": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 100.0,
+   "driver": true,
+   "length_mm": 70.0,
+   "mass_kg": 1.06,
+   "n_best": 5.4216,
+   "u_best": 1.0982,
+   "u_direct": 4.6697
+  },
+  "cubemars-ake40-6-kv90": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 51.0,
+   "driver": false,
+   "length_mm": 24.5,
+   "mass_kg": 0.14,
+   "n_best": 6.701,
+   "u_best": 7.0761,
+   "u_direct": 47.41
+  },
+  "cubemars-ake50-8-kv110": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 61.2,
+   "driver": false,
+   "length_mm": 22.5,
+   "mass_kg": 0.19,
+   "n_best": 6.701,
+   "u_best": 5.1809,
+   "u_direct": 34.1086
+  },
+  "cubemars-ake60-8-kv80": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 69.0,
+   "driver": false,
+   "length_mm": 25.0,
+   "mass_kg": 0.26,
+   "n_best": 4.8766,
+   "u_best": 3.6919,
+   "u_direct": 17.0678
+  },
+  "cubemars-ake80-8-kv30": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 87.0,
+   "driver": false,
+   "length_mm": 32.0,
+   "mass_kg": 0.57,
+   "n_best": 4.1602,
+   "u_best": 1.9014,
+   "u_direct": 7.1022
+  },
+  "cubemars-ake90-8-kv35": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 107.5,
+   "driver": false,
+   "length_mm": 43.5,
+   "mass_kg": 1.4,
+   "n_best": 3.549,
+   "u_best": 0.5289,
+   "u_direct": 1.5448
+  },
+  "cubemars-akh70-16-v1-kv41": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 90.0,
+   "driver": true,
+   "length_mm": 60.5,
+   "mass_kg": 0.879,
+   "n_best": 2.2033,
+   "u_best": 1.6786,
+   "u_direct": 3.2161
+  },
+  "cubemars-akh70-48-v1-kv41": {
+   "binding_row": "u_envelope",
+   "diameter_mm": 90.0,
+   "driver": true,
+   "length_mm": 80.5,
+   "mass_kg": 1.396,
+   "n_best": 0.7244,
+   "u_best": 1.7852,
+   "u_direct": 1000000.0
+  }
+ },
+ "rotation_pick": {
+  "binding_row": "u_envelope",
+  "diameter_mm": 107.5,
+  "driver": false,
+  "length_mm": 43.5,
+  "mass_kg": 1.4,
+  "n_best": 3.549,
+  "rule": "the lightest unit that closes at its best ratio",
+  "u_best": 0.5289,
+  "u_direct": 1.5448,
+  "unit": "cubemars-ake90-8-kv35"
+ },
+ "rows": {
+  "axis1": {
+   "cases": {
+    "rom_sweep": {
+     "cubic_mean_nm": null,
+     "dissipation_w": 2.0335,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 7.6858,
+     "peak_p95_nm": 7.6858,
+     "rms_nm": 7.6858,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 0.0,
+     "speed_p95_of_trial_max_rad_s": 0.0,
+     "u_envelope": 0.0678,
+     "u_envelope_p95_of_trial_max": 0.0678,
+     "u_recurring_peak": 0.0678,
+     "u_speed": 0.0,
+     "u_tail_boundary": 0.0452,
+     "u_tail_peak": 0.0452,
+     "u_thermal": 0.1747
+    },
+    "stand_static": {
+     "cubic_mean_nm": null,
+     "dissipation_w": 0.0038,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 0.3315,
+     "peak_p95_nm": 0.3315,
+     "rms_nm": 0.3315,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 0.0,
+     "speed_p95_of_trial_max_rad_s": 0.0,
+     "u_envelope": 0.0029,
+     "u_envelope_p95_of_trial_max": 0.0029,
+     "u_recurring_peak": 0.0029,
+     "u_speed": 0.0,
+     "u_tail_boundary": 0.002,
+     "u_tail_peak": 0.002,
+     "u_thermal": 0.0075
+    },
+    "walk_1.4": {
+     "cubic_mean_nm": 10.5639,
+     "dissipation_w": 3.3325,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 43.3526,
+     "peak_p95_nm": 32.6411,
+     "rms_nm": 9.8391,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 11.7552,
+     "speed_p95_of_trial_max_rad_s": 10.4215,
+     "u_envelope": 0.4017,
+     "u_envelope_p95_of_trial_max": 0.2917,
+     "u_recurring_peak": 0.288,
+     "u_speed": 0.6513,
+     "u_tail_boundary": 0.2678,
+     "u_tail_peak": 0.255,
+     "u_thermal": 0.2236
+    },
+    "walk_1.6": {
+     "cubic_mean_nm": 11.6139,
+     "dissipation_w": 4.2113,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 46.1117,
+     "peak_p95_nm": 34.5715,
+     "rms_nm": 11.0605,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 16.2014,
+     "speed_p95_of_trial_max_rad_s": 11.4815,
+     "u_envelope": 0.4069,
+     "u_envelope_p95_of_trial_max": 0.3102,
+     "u_recurring_peak": 0.305,
+     "u_speed": 0.8976,
+     "u_tail_boundary": 0.2712,
+     "u_tail_peak": 0.2712,
+     "u_thermal": 0.2514
+    }
+   },
+   "n": 2.4495,
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "axis2": {
+   "cases": {
+    "rom_sweep": {
+     "cubic_mean_nm": null,
+     "dissipation_w": 3.9104,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 10.6581,
+     "peak_p95_nm": 10.6581,
+     "rms_nm": 10.6581,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 0.0,
+     "speed_p95_of_trial_max_rad_s": 0.0,
+     "u_envelope": 0.094,
+     "u_envelope_p95_of_trial_max": 0.094,
+     "u_recurring_peak": 0.094,
+     "u_speed": 0.0,
+     "u_tail_boundary": 0.0627,
+     "u_tail_peak": 0.0627,
+     "u_thermal": 0.2422
+    },
+    "stand_static": {
+     "cubic_mean_nm": null,
+     "dissipation_w": 0.0037,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 0.3274,
+     "peak_p95_nm": 0.3274,
+     "rms_nm": 0.3274,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 0.0,
+     "speed_p95_of_trial_max_rad_s": 0.0,
+     "u_envelope": 0.0029,
+     "u_envelope_p95_of_trial_max": 0.0029,
+     "u_recurring_peak": 0.0029,
+     "u_speed": 0.0,
+     "u_tail_boundary": 0.0019,
+     "u_tail_peak": 0.0019,
+     "u_thermal": 0.0074
+    },
+    "walk_1.4": {
+     "cubic_mean_nm": 11.8966,
+     "dissipation_w": 3.8856,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 44.5491,
+     "peak_p95_nm": 29.3282,
+     "rms_nm": 10.6242,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 13.3113,
+     "speed_p95_of_trial_max_rad_s": 10.5281,
+     "u_envelope": 0.3931,
+     "u_envelope_p95_of_trial_max": 0.2588,
+     "u_recurring_peak": 0.2588,
+     "u_speed": 0.7375,
+     "u_tail_boundary": 0.2621,
+     "u_tail_peak": 0.2621,
+     "u_thermal": 0.2415
+    },
+    "walk_1.6": {
+     "cubic_mean_nm": 12.131,
+     "dissipation_w": 4.0431,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 40.9,
+     "peak_p95_nm": 30.6857,
+     "rms_nm": 10.8374,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 16.8114,
+     "speed_p95_of_trial_max_rad_s": 11.5511,
+     "u_envelope": 0.3609,
+     "u_envelope_p95_of_trial_max": 0.2708,
+     "u_recurring_peak": 0.2708,
+     "u_speed": 0.9314,
+     "u_tail_boundary": 0.2406,
+     "u_tail_peak": 0.2406,
+     "u_thermal": 0.2463
+    }
+   },
+   "n": 3.3659,
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "axis3": {
+   "cases": {
+    "rom_sweep": {
+     "cubic_mean_nm": null,
+     "dissipation_w": 0.0,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 0.0027,
+     "peak_p95_nm": 0.0027,
+     "rms_nm": 0.0027,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 0.0,
+     "speed_p95_of_trial_max_rad_s": 0.0,
+     "u_envelope": 0.0001,
+     "u_envelope_p95_of_trial_max": 0.0001,
+     "u_recurring_peak": 0.0001,
+     "u_speed": 0.0,
+     "u_tail_boundary": 0.0,
+     "u_tail_peak": 0.0,
+     "u_thermal": 0.0001
+    },
+    "stand_static": {
+     "cubic_mean_nm": null,
+     "dissipation_w": 0.0,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 0.0,
+     "peak_p95_nm": 0.0,
+     "rms_nm": 0.0,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 0.0,
+     "speed_p95_of_trial_max_rad_s": 0.0,
+     "u_envelope": 0.0,
+     "u_envelope_p95_of_trial_max": 0.0,
+     "u_recurring_peak": 0.0,
+     "u_speed": 0.0,
+     "u_tail_boundary": 0.0,
+     "u_tail_peak": 0.0,
+     "u_thermal": 0.0
+    },
+    "walk_1.4": {
+     "cubic_mean_nm": 2.3009,
+     "dissipation_w": 0.1426,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 19.3913,
+     "peak_p95_nm": 7.6651,
+     "rms_nm": 2.035,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 15.0575,
+     "speed_p95_of_trial_max_rad_s": 10.6458,
+     "u_envelope": 0.5289,
+     "u_envelope_p95_of_trial_max": 0.209,
+     "u_recurring_peak": 0.209,
+     "u_speed": 0.8342,
+     "u_tail_boundary": 0.1141,
+     "u_tail_peak": 0.1141,
+     "u_thermal": 0.0462
+    },
+    "walk_1.6": {
+     "cubic_mean_nm": 2.7331,
+     "dissipation_w": 0.1845,
+     "envelope_outside_fraction": 0.0,
+     "envelope_trials_outside_fraction": 0.0,
+     "peak_max_nm": 12.5805,
+     "peak_p95_nm": 8.8525,
+     "rms_nm": 2.3149,
+     "speed_exceedance_fraction": 0.0,
+     "speed_max_rad_s": 17.3832,
+     "speed_p95_of_trial_max_rad_s": 10.87,
+     "u_envelope": 0.3431,
+     "u_envelope_p95_of_trial_max": 0.2424,
+     "u_recurring_peak": 0.2414,
+     "u_speed": 0.9631,
+     "u_tail_boundary": 0.178,
+     "u_tail_peak": 0.074,
+     "u_thermal": 0.0526
+    }
+   },
+   "n": 3.549,
+   "unit": "cubemars-ake90-8-kv35"
+  }
+ },
+ "sensitivity_u_L_pair": {
+  "AKE90-8 friction 0.8 N m at its output (the entry cites none: 0 used)": 0.4139,
+  "AKE90-8 friction 2.2 N m at its output (the entry cites none: 0 used)": 0.4333,
+  "AKE90-8 inertia doubled (gear inertia is not published)": 0.4489,
+  "cable efficiency 0.90 (0.95 used)": 0.429,
+  "cable efficiency 1.00 (0.95 used)": 0.3972,
+  "flexion torque from the dataset's own moment (dataset_direct_fe)": 0.7021,
+  "ratios lowered for a speed margin: fastest sample at 0.80 of the zero-torque speed (n = 2.18, 2.89)": 0.4545,
+  "ratios lowered for a speed margin: fastest sample at 0.85 of the zero-torque speed (n = 2.32, 3.07)": 0.4287,
+  "ratios lowered for a speed margin: fastest sample at 0.90 of the zero-torque speed (n = 2.45, 3.25)": 0.4069,
+  "turn -24 deg with the same ratios": 0.4596,
+  "turn -26 deg with the same ratios": 0.4372,
+  "turn -32 deg with the same ratios": 0.4161,
+  "turn -34 deg with the same ratios": 0.4216,
+  "walk_1.4 only": 0.4017,
+  "walk_1.6 only": 0.4069,
+  "walking at 0.5 m/s only (the acceptance speed)": 0.2672,
+  "what-if, not adr-0009: the envelope row read at the 95th percentile of the strides' worst samples": 0.3102
+ },
+ "u_L": 0.5289,
+ "u_L_pair": 0.4069
+}

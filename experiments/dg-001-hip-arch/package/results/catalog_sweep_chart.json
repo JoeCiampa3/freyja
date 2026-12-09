@@ -1,0 +1,240 @@
+{
+ "boundary": "chart",
+ "note": "u = the largest closing-row utilization of that hinge's port over the two sizing cases, at the best external ratio of the grid; u <= 1 passes",
+ "ratios": [
+  0.25,
+  16.0,
+  97
+ ],
+ "skipped": {},
+ "units": {
+  "cubemars-ak10-9-v3-kv60": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.7,
+   "mass_kg": 0.94,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 2.0643
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 2.9253
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 1.0529
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 1.0729
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 1.4686
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.611
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.7425
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.983
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.4637
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.7011
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.9935
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.3576
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.3644
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.5205
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.2075
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.2522
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.3483
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.1575
+     }
+    }
+   },
+   "t_cont_nm": 18.0,
+   "t_pk_nm": 53.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 33.5103
+  },
+  "cubemars-ake90-8-kv35": {
+   "diameter_mm": 107.5,
+   "driver": false,
+   "length_mm": 43.5,
+   "mass_kg": 1.4,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.9679
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.7085,
+      "u": 1.4772
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.668,
+      "u": 0.5133
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.5091
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.7085,
+      "u": 0.7419
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.668,
+      "u": 0.3088
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.3574
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.7085,
+      "u": 0.4969
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 0.2422
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 0.3387
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 0.5962
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 0.1705
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.3636,
+      "u": 0.1833
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 0.3102
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 0.105
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 0.1314
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 0.2102
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.0844,
+      "u": 0.0808
+     }
+    }
+   },
+   "t_cont_nm": 55.0,
+   "t_pk_nm": 170.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 21.9911
+  }
+ }
+}

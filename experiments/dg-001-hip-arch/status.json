@@ -13,8 +13,8 @@
       "id": "A1",
       "title": "Serial, on-axis, direct",
       "idea": "One unit on each hinge axis, no external ratio (the reference; hip-packing family B).",
-      "state": "running",
-      "why": "Direct table: the least recurring-peak utilization of any unit fast enough is 2.15 on flexion (AKE90-8).",
+      "state": "disproven",
+      "why": "Recurring-peak row: the least utilization of any unit fast enough is 2.15 on flexion and 2.38 on adduction (AKE90-8), above the ticket's 1.5.",
       "athena": null,
       "links": [
         "experiments/dg-001-hip-arch/proposal.md",
@@ -26,11 +26,12 @@
       "title": "Serial through cable stages",
       "idea": "One unit per hinge, each on its own ratio.",
       "state": "running",
-      "why": "Sweep: flexion 1.30 with the best unit (AKE90-8, 3.08:1), adduction 0.83.",
+      "why": "One AKE90-8 per hinge at its best ratio: 1.28 under the ticket's two-point boundary, 1.47 under the vendor chart. Open; closes at T_rep = 1.55 x T_cont (chart).",
       "athena": null,
       "links": [
         "experiments/dg-001-hip-arch/proposal.md",
-        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+        "experiments/dg-001-hip-arch/package/results/candidates.json",
+        "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json"
       ]
     },
     {
@@ -38,11 +39,12 @@
       "title": "Serial through cable stages, flexion doubled",
       "idea": "Two equal units share flexion, one on adduction.",
       "state": "running",
-      "why": "Sweep: AKE90-8 0.68 and 0.83 under the frozen rule.",
+      "why": "Two AKE90-8 on flexion, one on adduction: 0.82 (two-point), 0.95 to 0.99 (vendor chart). Load passes; fit running.",
       "athena": null,
       "links": [
         "experiments/dg-001-hip-arch/proposal.md",
-        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+        "experiments/dg-001-hip-arch/package/results/candidates.json",
+        "experiments/dg-001-hip-arch/package/results/trep_needed_chart.json"
       ]
     },
     {
@@ -50,10 +52,12 @@
       "title": "Cable differential",
       "idea": "Two pelvis-fixed equal units share flexion and adduction.",
       "state": "running",
-      "why": "First search: 1.228 with AKE90-8 against serial's 1.283.",
+      "why": "Constant-map differential, two AKE90-8: 1.23 (two-point). The exact coupled form on the turned chain is running.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md"
+        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/results/candidates.json",
+        "experiments/dg-001-hip-arch/package/results/families.json"
       ]
     },
     {
@@ -61,10 +65,13 @@
       "title": "Two units on rotated axes",
       "idea": "Joe's earlier 45/45 concept and its generalisation with cable stages.",
       "state": "running",
-      "why": "Search running.",
+      "why": "Two AKE90-8 on axes turned 27 degrees about the vertical (exact map): 0.966 under the two-point boundary, 1.175 under the vendor chart; closes at T_rep = 1.18 x T_cont. Fit running.",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md"
+        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/results/turned_final.json",
+        "experiments/dg-001-hip-arch/package/results/turned_final_chart.json",
+        "experiments/dg-001-hip-arch/package/results/turned_holdout.json"
       ]
     },
     {
@@ -72,10 +79,11 @@
       "title": "Full coupling",
       "idea": "Any 3 x 3 map: a bound, not a mechanism.",
       "state": "running",
-      "why": "Search running.",
+      "why": "Bound only: 0.79 with three AKE90-8 (seed 1; seed 2 unconverged at 1.08).",
       "athena": null,
       "links": [
-        "experiments/dg-001-hip-arch/proposal.md"
+        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/results/families.json"
       ]
     },
     {
@@ -114,17 +122,34 @@
   ],
   "findings": [
     {
-      "text": "No single catalog unit carries hip flexion under adr-0009's T_rep = T_cont at any ratio: best 1.30 (AKE90-8 at 3.08:1); the AKH70-48 and AKH70-16 are at 5.26 and 4.85.",
+      "text": "Direct drive is out: no catalog unit fast enough carries the recurring hip peak without a ratio (best 2.15).",
       "verdict": null,
       "links": [
+        "experiments/dg-001-hip-arch/package/results/catalog_direct.json"
+      ]
+    },
+    {
+      "text": "Only the AKE90-8 comes near with one unit an axis; the AKH70-48 pair of the earlier concept is too slow (3.67 rad/s no-load against 4.6 to 6.2 needed) and the AKH70-16 needs four units.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/candidates.json",
         "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
       ]
     },
     {
-      "text": "The envelope row binds every unit on every hinge: the largest of 988 strides, times 1.5, sets the hardware.",
+      "text": "Turning the two main axes 27 degrees about the vertical balances the load between two AKE90-8: 1.28 to 0.97 (two-point boundary), 1.47 to 1.18 (vendor chart).",
       "verdict": null,
       "links": [
-        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+        "experiments/dg-001-hip-arch/package/results/turned_scan.json",
+        "experiments/dg-001-hip-arch/package/results/turned_scan_chart.json"
+      ]
+    },
+    {
+      "text": "The result turns on the torque-speed boundary: the ticket's two-point line passes the turned pair at 0.966; the vendor's 48 V chart does not (1.175).",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/turned_final.json",
+        "experiments/dg-001-hip-arch/package/results/turned_final_chart.json"
       ]
     },
     {
@@ -146,7 +171,11 @@
     "p1-explore": {
       "minutes": 85,
       "turns": 60
+    },
+    "p2-execute": {
+      "minutes": 110,
+      "turns": 120
     }
   },
-  "updated_commit": "ae82da9b6b76"
+  "updated_commit": "d41bd58"
 }

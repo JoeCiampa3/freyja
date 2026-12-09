@@ -1,0 +1,8883 @@
+{
+ "cable_efficiency": 0.95,
+ "note": "u = the largest closing-row utilization of that mechanism axis's port over the ticket's cases at its best ratio of the grid; pair = max(axis 1, axis 2); u <= 1 passes",
+ "ratios": [
+  0.5,
+  12.0,
+  61
+ ],
+ "sets": {
+  "ak10-9|t_cont": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 52.6,
+     "range_deg": [
+      [
+       -38.2781,
+       148.4139
+      ],
+      [
+       -49.1533,
+       52.6
+      ],
+      [
+       -96.5934,
+       53.9635
+      ]
+     ],
+     "sigma_floor": 0.6335
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 4.8766,
+      "u": 1.9182
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.701,
+      "u": 1.9029
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.701,
+      "u": 0.9125
+     }
+    ],
+    "pair": 1.9182
+   },
+   "best_phi_deg": -27.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.2138
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.4499,
+       "u": 1.6344
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.904
+      }
+     ],
+     "pair": 2.2138
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.2189
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.4499,
+       "u": 1.6742
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9058
+      }
+     ],
+     "pair": 2.2189
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.0871
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.4499,
+       "u": 1.7082
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9082
+      }
+     ],
+     "pair": 2.0871
+    },
+    "-21": {
+     "K": {
+      "p2_abs_max_deg": 48.3021,
+      "range_deg": [
+       [
+        -37.2807,
+        144.0407
+       ],
+       [
+        -48.3021,
+        46.6
+       ],
+       [
+        -83.9628,
+        51.4498
+       ]
+      ],
+      "sigma_floor": 0.7332
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.0587
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.792
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9087
+      }
+     ],
+     "pair": 2.0587
+    },
+    "-22": {
+     "K": {
+      "p2_abs_max_deg": 48.4924,
+      "range_deg": [
+       [
+        -37.4701,
+        144.7188
+       ],
+       [
+        -48.4924,
+        47.6
+       ],
+       [
+        -86.0214,
+        51.8037
+       ]
+      ],
+      "sigma_floor": 0.7172
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.0298
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.7975
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9093
+      }
+     ],
+     "pair": 2.0298
+    },
+    "-23": {
+     "K": {
+      "p2_abs_max_deg": 48.6636,
+      "range_deg": [
+       [
+        -37.6501,
+        145.4169
+       ],
+       [
+        -48.6636,
+        48.6
+       ],
+       [
+        -88.0981,
+        52.154
+       ]
+      ],
+      "sigma_floor": 0.7009
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.0006
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.8026
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9099
+      }
+     ],
+     "pair": 2.0006
+    },
+    "-24": {
+     "K": {
+      "p2_abs_max_deg": 49.6,
+      "range_deg": [
+       [
+        -37.8208,
+        146.1351
+       ],
+       [
+        -48.8156,
+        49.6
+       ],
+       [
+        -90.1934,
+        52.5001
+       ]
+      ],
+      "sigma_floor": 0.6844
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9808
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.8073
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9105
+      }
+     ],
+     "pair": 1.9808
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9605
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 1.8955
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9112
+      }
+     ],
+     "pair": 1.9605
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9396
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 1.8995
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9118
+      }
+     ],
+     "pair": 1.9396
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9182
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 1.9029
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9125
+      }
+     ],
+     "pair": 1.9182
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9347
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 1.906
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9132
+      }
+     ],
+     "pair": 1.9347
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9503
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 1.9982
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.914
+      }
+     ],
+     "pair": 1.9982
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 1.9653
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 2.0003
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9147
+      }
+     ],
+     "pair": 2.0003
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.0334
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 2.098
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9189
+      }
+     ],
+     "pair": 2.098
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 1.9914
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.7165,
+       "u": 2.1859
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9236
+      }
+     ],
+     "pair": 2.1859
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.039
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.7165,
+       "u": 2.1795
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9289
+      }
+     ],
+     "pair": 2.1795
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.3064
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.6604
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.903
+      }
+     ],
+     "pair": 2.3064
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.3814
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.6265
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9027
+      }
+     ],
+     "pair": 2.3814
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.477
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.5948
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9044
+      }
+     ],
+     "pair": 2.477
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.6297
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.5841
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9066
+      }
+     ],
+     "pair": 2.6297
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.6306
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.5638
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9098
+      }
+     ],
+     "pair": 2.6306
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.6119
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 1.7309
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9141
+      }
+     ],
+     "pair": 2.6119
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.5737
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 1.8187
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.9445
+      }
+     ],
+     "pair": 2.5737
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 2.5163
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.7165,
+       "u": 1.901
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.9506
+      }
+     ],
+     "pair": 2.5163
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.3201
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.4216,
+       "u": 1.9735
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.9848
+      }
+     ],
+     "pair": 2.3201
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.239
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.04
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.9923
+      }
+     ],
+     "pair": 2.239
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 2.4384
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 1.5991
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.9031
+      }
+     ],
+     "pair": 2.4384
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 5.1419,
+      "u": 2.3814
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 7.0656,
+      "u": 1.6265
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.701,
+      "u": 0.9027
+     }
+    ],
+    "pair": 2.3814
+   },
+   "t_rep_rule": "t_cont",
+   "unit": "cubemars-ak10-9-v3-kv60"
+  },
+  "ak10-9|t_pk": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 56.6,
+     "range_deg": [
+      [
+       -38.7618,
+       151.7498
+      ],
+      [
+       -49.3228,
+       56.6
+      ],
+      [
+       -105.4038,
+       56.0345
+      ]
+     ],
+     "sigma_floor": 0.5628
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 4.3865,
+      "u": 0.7431
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.3553,
+      "u": 0.7187
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.0275,
+      "u": 0.329
+     }
+    ],
+    "pair": 0.7431
+   },
+   "best_phi_deg": -31.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 1.1077
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.6086
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3255
+      }
+     ],
+     "pair": 1.1077
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 1.0393
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 0.6147
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.326
+      }
+     ],
+     "pair": 1.0393
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.9545
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 7.0656,
+       "u": 0.6088
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3268
+      }
+     ],
+     "pair": 0.9545
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.8566
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.6627
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3277
+      }
+     ],
+     "pair": 0.8566
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.8354
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.6694
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3279
+      }
+     ],
+     "pair": 0.8354
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.8139
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.6928
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3281
+      }
+     ],
+     "pair": 0.8139
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.7964
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.7011
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3283
+      }
+     ],
+     "pair": 0.7964
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.7738
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.7071
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3285
+      }
+     ],
+     "pair": 0.7738
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.7597
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.713
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3288
+      }
+     ],
+     "pair": 0.7597
+    },
+    "-31": {
+     "K": {
+      "p2_abs_max_deg": 56.6,
+      "range_deg": [
+       [
+        -38.7618,
+        151.7498
+       ],
+       [
+        -49.3228,
+        56.6
+       ],
+       [
+        -105.4038,
+        56.0345
+       ]
+      ],
+      "sigma_floor": 0.5628
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.7431
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.7187
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.329
+      }
+     ],
+     "pair": 0.7431
+    },
+    "-32": {
+     "K": {
+      "p2_abs_max_deg": 57.6,
+      "range_deg": [
+       [
+        -38.8605,
+        152.6379
+       ],
+       [
+        -49.3145,
+        57.6
+       ],
+       [
+        -107.6572,
+        56.5685
+       ]
+      ],
+      "sigma_floor": 0.5448
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.7483
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.7505
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3293
+      }
+     ],
+     "pair": 0.7505
+    },
+    "-33": {
+     "K": {
+      "p2_abs_max_deg": 58.6,
+      "range_deg": [
+       [
+        -38.9505,
+        153.5476
+       ],
+       [
+        -49.2859,
+        58.6
+       ],
+       [
+        -109.9311,
+        57.1015
+       ]
+      ],
+      "sigma_floor": 0.5267
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.7501
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.7697
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3295
+      }
+     ],
+     "pair": 0.7697
+    },
+    "-34": {
+     "K": {
+      "p2_abs_max_deg": 59.6,
+      "range_deg": [
+       [
+        -39.0317,
+        154.4791
+       ],
+       [
+        -49.2371,
+        59.6
+       ],
+       [
+        -112.2255,
+        57.632
+       ]
+      ],
+      "sigma_floor": 0.5085
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.7453
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.7896
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3298
+      }
+     ],
+     "pair": 0.7896
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.74
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.8104
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.33
+      }
+     ],
+     "pair": 0.8104
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.7476
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.7165,
+       "u": 0.9313
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3315
+      }
+     ],
+     "pair": 0.9313
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 0.728
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 1.0561
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3331
+      }
+     ],
+     "pair": 1.0561
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 1.1577
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.701,
+       "u": 0.6151
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3155
+      }
+     ],
+     "pair": 1.1577
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 1.1888
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.6065
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3154
+      }
+     ],
+     "pair": 1.1888
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.549,
+       "u": 1.2267
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.5934
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3159
+      }
+     ],
+     "pair": 1.2267
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 1.2971
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.5886
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3166
+      }
+     ],
+     "pair": 1.2971
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.3745
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.5825
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.32
+      }
+     ],
+     "pair": 1.3745
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.4431
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.6168
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3247
+      }
+     ],
+     "pair": 1.4431
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 1.4909
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.7165,
+       "u": 0.6483
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3299
+      }
+     ],
+     "pair": 1.4909
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 1.5167
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.4216,
+       "u": 0.6781
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3356
+      }
+     ],
+     "pair": 1.5167
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.549,
+       "u": 1.5155
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 5.1419,
+       "u": 0.7043
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3452
+      }
+     ],
+     "pair": 1.5155
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 1.486
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 0.7283
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.0275,
+       "u": 0.3509
+      }
+     ],
+     "pair": 1.486
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 1.2103
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.5959
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 6.3553,
+       "u": 0.3155
+      }
+     ],
+     "pair": 1.2103
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 3.9455,
+      "u": 1.1888
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.3553,
+      "u": 0.6065
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 6.3553,
+      "u": 0.3154
+     }
+    ],
+    "pair": 1.1888
+   },
+   "t_rep_rule": "what-if: T_rep = T_pk",
+   "unit": "cubemars-ak10-9-v3-kv60"
+  },
+  "ak80-64|t_pk": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 56.6,
+     "range_deg": [
+      [
+       -38.7618,
+       151.7498
+      ],
+      [
+       -49.3228,
+       56.6
+      ],
+      [
+       -105.4038,
+       56.0345
+      ]
+     ],
+     "sigma_floor": 0.5628
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 0.8954,
+      "u": 1.7127
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 1.3678,
+      "u": 1.7252
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 1.2304,
+      "u": 0.8426
+     }
+    ],
+    "pair": 1.7252
+   },
+   "best_phi_deg": -31.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 2.5365
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.4422,
+       "u": 1.4021
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.8291
+      }
+     ],
+     "pair": 2.5365
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 2.3834
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.4273
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.8387
+      }
+     ],
+     "pair": 2.3834
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 2.1951
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.478
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8396
+      }
+     ],
+     "pair": 2.1951
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 1.978
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.5575
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8403
+      }
+     ],
+     "pair": 1.978
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 1.9316
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.4422,
+       "u": 1.6138
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8406
+      }
+     ],
+     "pair": 1.9316
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 1.8843
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.4422,
+       "u": 1.6281
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8409
+      }
+     ],
+     "pair": 1.8843
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 1.8362
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.4422,
+       "u": 1.642
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8412
+      }
+     ],
+     "pair": 1.8362
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 1.7873
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.4422,
+       "u": 1.6556
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8417
+      }
+     ],
+     "pair": 1.7873
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 1.7375
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.4422,
+       "u": 1.6697
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8421
+      }
+     ],
+     "pair": 1.7375
+    },
+    "-31": {
+     "K": {
+      "p2_abs_max_deg": 56.6,
+      "range_deg": [
+       [
+        -38.7618,
+        151.7498
+       ],
+       [
+        -49.3228,
+        56.6
+       ],
+       [
+        -105.4038,
+        56.0345
+       ]
+      ],
+      "sigma_floor": 0.5628
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 1.7127
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.7252
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8426
+      }
+     ],
+     "pair": 1.7252
+    },
+    "-32": {
+     "K": {
+      "p2_abs_max_deg": 57.6,
+      "range_deg": [
+       [
+        -38.8605,
+        152.6379
+       ],
+       [
+        -49.3145,
+        57.6
+       ],
+       [
+        -107.6572,
+        56.5685
+       ]
+      ],
+      "sigma_floor": 0.5448
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 1.7075
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.7674
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8432
+      }
+     ],
+     "pair": 1.7674
+    },
+    "-33": {
+     "K": {
+      "p2_abs_max_deg": 58.6,
+      "range_deg": [
+       [
+        -38.9505,
+        153.5476
+       ],
+       [
+        -49.2859,
+        58.6
+       ],
+       [
+        -109.9311,
+        57.1015
+       ]
+      ],
+      "sigma_floor": 0.5267
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 1.7015
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.8111
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8438
+      }
+     ],
+     "pair": 1.8111
+    },
+    "-34": {
+     "K": {
+      "p2_abs_max_deg": 59.6,
+      "range_deg": [
+       [
+        -39.0317,
+        154.4791
+       ],
+       [
+        -49.2371,
+        59.6
+       ],
+       [
+        -112.2255,
+        57.632
+       ]
+      ],
+      "sigma_floor": 0.5085
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 1.7067
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.8564
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8444
+      }
+     ],
+     "pair": 1.8564
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.9441,
+       "u": 1.7128
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.9035
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8451
+      }
+     ],
+     "pair": 1.9035
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.9441,
+       "u": 1.6837
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 2.1716
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8492
+      }
+     ],
+     "pair": 2.1716
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.9954,
+       "u": 1.6419
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.1669,
+       "u": 2.4421
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2304,
+       "u": 0.8546
+      }
+     ],
+     "pair": 2.4421
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 2.6495
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.4197
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.8319
+      }
+     ],
+     "pair": 2.6495
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8954,
+       "u": 2.7216
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.4013
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.8361
+      }
+     ],
+     "pair": 2.7216
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8054,
+       "u": 2.8104
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.3599
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 0.8441
+      }
+     ],
+     "pair": 2.8104
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 2.947
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.3643
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 0.8482
+      }
+     ],
+     "pair": 2.947
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 3.1309
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.3591
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 0.8657
+      }
+     ],
+     "pair": 3.1309
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 3.2783
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 1.4119
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.8781
+      }
+     ],
+     "pair": 3.2783
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 3.3794
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.1669,
+       "u": 1.5091
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.891
+      }
+     ],
+     "pair": 3.3794
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8054,
+       "u": 3.433
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.1067,
+       "u": 1.5612
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.9051
+      }
+     ],
+     "pair": 3.433
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8054,
+       "u": 3.4275
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.0496,
+       "u": 1.6017
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.9202
+      }
+     ],
+     "pair": 3.4275
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 3.3598
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.9954,
+       "u": 1.6428
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 0.9322
+      }
+     ],
+     "pair": 3.3598
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8492,
+       "u": 2.772
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.3678,
+       "u": 1.3758
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.2973,
+       "u": 0.8415
+      }
+     ],
+     "pair": 2.772
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 0.8954,
+      "u": 2.7216
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 1.3678,
+      "u": 1.4013
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 1.2973,
+      "u": 0.8361
+     }
+    ],
+    "pair": 2.7216
+   },
+   "t_rep_rule": "what-if: T_rep = T_pk",
+   "unit": "cubemars-ak80-64-kv80"
+  },
+  "ake90-8|t_cont": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 52.6,
+     "range_deg": [
+      [
+       -38.2781,
+       148.4139
+      ],
+      [
+       -49.1533,
+       52.6
+      ],
+      [
+       -96.5934,
+       53.9635
+      ]
+     ],
+     "sigma_floor": 0.6335
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 3.1922,
+      "u": 0.9656
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 4.3865,
+      "u": 0.9607
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 4.1602,
+      "u": 0.4842
+     }
+    ],
+    "pair": 0.9656
+   },
+   "best_phi_deg": -27.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.1671
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.8632
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4796
+      }
+     ],
+     "pair": 1.1671
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.1094
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 0.8465
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4806
+      }
+     ],
+     "pair": 1.1094
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.0431
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.8766,
+       "u": 0.864
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4819
+      }
+     ],
+     "pair": 1.0431
+    },
+    "-21": {
+     "K": {
+      "p2_abs_max_deg": 48.3021,
+      "range_deg": [
+       [
+        -37.2807,
+        144.0407
+       ],
+       [
+        -48.3021,
+        46.6
+       ],
+       [
+        -83.9628,
+        51.4498
+       ]
+      ],
+      "sigma_floor": 0.7332
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.0288
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.9054
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4822
+      }
+     ],
+     "pair": 1.0288
+    },
+    "-22": {
+     "K": {
+      "p2_abs_max_deg": 48.4924,
+      "range_deg": [
+       [
+        -37.4701,
+        144.7188
+       ],
+       [
+        -48.4924,
+        47.6
+       ],
+       [
+        -86.0214,
+        51.8037
+       ]
+      ],
+      "sigma_floor": 0.7172
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.0169
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.9083
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4825
+      }
+     ],
+     "pair": 1.0169
+    },
+    "-23": {
+     "K": {
+      "p2_abs_max_deg": 48.6636,
+      "range_deg": [
+       [
+        -37.6501,
+        145.4169
+       ],
+       [
+        -48.6636,
+        48.6
+       ],
+       [
+        -88.0981,
+        52.154
+       ]
+      ],
+      "sigma_floor": 0.7009
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.0069
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.9109
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4828
+      }
+     ],
+     "pair": 1.0069
+    },
+    "-24": {
+     "K": {
+      "p2_abs_max_deg": 49.6,
+      "range_deg": [
+       [
+        -37.8208,
+        146.1351
+       ],
+       [
+        -48.8156,
+        49.6
+       ],
+       [
+        -90.1934,
+        52.5001
+       ]
+      ],
+      "sigma_floor": 0.6844
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.997
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.9546
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4831
+      }
+     ],
+     "pair": 0.997
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.9868
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.9569
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4835
+      }
+     ],
+     "pair": 0.9868
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.9764
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.9589
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4838
+      }
+     ],
+     "pair": 0.9764
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.9656
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.9607
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4842
+      }
+     ],
+     "pair": 0.9656
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.9717
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.9623
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4846
+      }
+     ],
+     "pair": 0.9717
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.9794
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 1.0079
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.485
+      }
+     ],
+     "pair": 1.0079
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.9869
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 1.009
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4854
+      }
+     ],
+     "pair": 1.009
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.0207
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 1.0576
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4877
+      }
+     ],
+     "pair": 1.0576
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.0506
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 1.1016
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4902
+      }
+     ],
+     "pair": 1.1016
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 1.0238
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 1.0947
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4931
+      }
+     ],
+     "pair": 1.0947
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 1.2736
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.8376
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.4669
+      }
+     ],
+     "pair": 1.2736
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.323
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.8432
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.4667
+      }
+     ],
+     "pair": 1.323
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.3758
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.8424
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.4677
+      }
+     ],
+     "pair": 1.3758
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.3867
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.8052
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.4689
+      }
+     ],
+     "pair": 1.3867
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.4114
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.8263
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.4708
+      }
+     ],
+     "pair": 1.4114
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.4236
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.8712
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.485
+      }
+     ],
+     "pair": 1.4236
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.4099
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.915
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4879
+      }
+     ],
+     "pair": 1.4099
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.3787
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.9555
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4914
+      }
+     ],
+     "pair": 1.3787
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.3303
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.549,
+       "u": 0.9916
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.5082
+      }
+     ],
+     "pair": 1.3303
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.2612
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 1.0244
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.5125
+      }
+     ],
+     "pair": 1.2612
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 1.3545
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.8445
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.467
+      }
+     ],
+     "pair": 1.3545
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 3.0275,
+      "u": 1.323
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 4.6251,
+      "u": 0.8432
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 4.3865,
+      "u": 0.4667
+     }
+    ],
+    "pair": 1.323
+   },
+   "t_rep_rule": "t_cont",
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "ake90-8|t_pk": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 56.6,
+     "range_deg": [
+      [
+       -38.7618,
+       151.7498
+      ],
+      [
+       -49.3228,
+       56.6
+      ],
+      [
+       -105.4038,
+       56.0345
+      ]
+     ],
+     "sigma_floor": 0.5628
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 2.5827,
+      "u": 0.584
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 4.1602,
+      "u": 0.5815
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 3.742,
+      "u": 0.2617
+     }
+    ],
+    "pair": 0.584
+   },
+   "best_phi_deg": -31.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.8946
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4784
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2569
+      }
+     ],
+     "pair": 0.8946
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 0.839
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.4782
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2563
+      }
+     ],
+     "pair": 0.839
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 0.7704
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.6251,
+       "u": 0.4926
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2561
+      }
+     ],
+     "pair": 0.7704
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 0.691
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.5361
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2611
+      }
+     ],
+     "pair": 0.691
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 0.674
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.5415
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2611
+      }
+     ],
+     "pair": 0.674
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.6566
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.3865,
+       "u": 0.5614
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2612
+      }
+     ],
+     "pair": 0.6566
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.6389
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.567
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2613
+      }
+     ],
+     "pair": 0.6389
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.6209
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.5718
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2614
+      }
+     ],
+     "pair": 0.6209
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.6026
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.5766
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2616
+      }
+     ],
+     "pair": 0.6026
+    },
+    "-31": {
+     "K": {
+      "p2_abs_max_deg": 56.6,
+      "range_deg": [
+       [
+        -38.7618,
+        151.7498
+       ],
+       [
+        -49.3228,
+        56.6
+       ],
+       [
+        -105.4038,
+        56.0345
+       ]
+      ],
+      "sigma_floor": 0.5628
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.584
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.5815
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2617
+      }
+     ],
+     "pair": 0.584
+    },
+    "-32": {
+     "K": {
+      "p2_abs_max_deg": 57.6,
+      "range_deg": [
+       [
+        -38.8605,
+        152.6379
+       ],
+       [
+        -49.3145,
+        57.6
+       ],
+       [
+        -107.6572,
+        56.5685
+       ]
+      ],
+      "sigma_floor": 0.5448
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.5653
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.6085
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2619
+      }
+     ],
+     "pair": 0.6085
+    },
+    "-33": {
+     "K": {
+      "p2_abs_max_deg": 58.6,
+      "range_deg": [
+       [
+        -38.9505,
+        153.5476
+       ],
+       [
+        -49.2859,
+        58.6
+       ],
+       [
+        -109.9311,
+        57.1015
+       ]
+      ],
+      "sigma_floor": 0.5267
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.5618
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.624
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.262
+      }
+     ],
+     "pair": 0.624
+    },
+    "-34": {
+     "K": {
+      "p2_abs_max_deg": 59.6,
+      "range_deg": [
+       [
+        -39.0317,
+        154.4791
+       ],
+       [
+        -49.2371,
+        59.6
+       ],
+       [
+        -112.2255,
+        57.632
+       ]
+      ],
+      "sigma_floor": 0.5085
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.5593
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.6402
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2622
+      }
+     ],
+     "pair": 0.6402
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.5592
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.657
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2624
+      }
+     ],
+     "pair": 0.657
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.8714,
+       "u": 0.555
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.7547
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2637
+      }
+     ],
+     "pair": 0.7547
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 0.5458
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 0.855
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.742,
+       "u": 0.2653
+      }
+     ],
+     "pair": 0.855
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.9353
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4681
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2579
+      }
+     ],
+     "pair": 0.9353
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.5827,
+       "u": 0.9607
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4624
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2594
+      }
+     ],
+     "pair": 0.9607
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 0.9919
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4581
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.2598
+      }
+     ],
+     "pair": 0.9919
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.0424
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4504
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.2628
+      }
+     ],
+     "pair": 1.0424
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.1109
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4488
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.2662
+      }
+     ],
+     "pair": 1.1109
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.1658
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.4721
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2734
+      }
+     ],
+     "pair": 1.1658
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.2041
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.549,
+       "u": 0.4999
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2776
+      }
+     ],
+     "pair": 1.2041
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.2245
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.3659,
+       "u": 0.5173
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2823
+      }
+     ],
+     "pair": 1.2245
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.2232
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.1922,
+       "u": 0.5307
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2872
+      }
+     ],
+     "pair": 1.2232
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 1.1991
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.0275,
+       "u": 0.5451
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2922
+      }
+     ],
+     "pair": 1.1991
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 0.9783
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 4.1602,
+       "u": 0.4644
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 3.9455,
+       "u": 0.2612
+      }
+     ],
+     "pair": 0.9783
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 2.5827,
+      "u": 0.9607
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 4.1602,
+      "u": 0.4624
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 3.9455,
+      "u": 0.2594
+     }
+    ],
+    "pair": 0.9607
+   },
+   "t_rep_rule": "what-if: T_rep = T_pk",
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "akh70-16|t_cont": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 52.6,
+     "range_deg": [
+      [
+       -38.2781,
+       148.4139
+      ],
+      [
+       -49.1533,
+       52.6
+      ],
+      [
+       -96.5934,
+       53.9635
+      ]
+     ],
+     "sigma_floor": 0.6335
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 1.6034,
+      "u": 4.0101
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.2033,
+      "u": 3.8849
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.2033,
+      "u": 1.6774
+     }
+    ],
+    "pair": 4.0101
+   },
+   "best_phi_deg": -27.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.7006
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 3.3369
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6703
+      }
+     ],
+     "pair": 4.7006
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.7176
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 3.4137
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6718
+      }
+     ],
+     "pair": 4.7176
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.4462
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 3.4722
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6738
+      }
+     ],
+     "pair": 4.4462
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.1411
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 3.8745
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6763
+      }
+     ],
+     "pair": 4.1411
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.0762
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 3.8802
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6768
+      }
+     ],
+     "pair": 4.0762
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.0101
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 3.8849
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6774
+      }
+     ],
+     "pair": 4.0101
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.0405
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 3.8901
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.678
+      }
+     ],
+     "pair": 4.0405
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.0738
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 4.0923
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6786
+      }
+     ],
+     "pair": 4.0923
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.1058
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 4.0961
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6793
+      }
+     ],
+     "pair": 4.1058
+    },
+    "-31": {
+     "K": {
+      "p2_abs_max_deg": 56.6,
+      "range_deg": [
+       [
+        -38.7618,
+        151.7498
+       ],
+       [
+        -49.3228,
+        56.6
+       ],
+       [
+        -105.4038,
+        56.0345
+       ]
+      ],
+      "sigma_floor": 0.5628
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.1367
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 4.0988
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.68
+      }
+     ],
+     "pair": 4.1367
+    },
+    "-32": {
+     "K": {
+      "p2_abs_max_deg": 57.6,
+      "range_deg": [
+       [
+        -38.8605,
+        152.6379
+       ],
+       [
+        -49.3145,
+        57.6
+       ],
+       [
+        -107.6572,
+        56.5685
+       ]
+      ],
+      "sigma_floor": 0.5448
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.1663
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 4.1004
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6806
+      }
+     ],
+     "pair": 4.1663
+    },
+    "-33": {
+     "K": {
+      "p2_abs_max_deg": 58.6,
+      "range_deg": [
+       [
+        -38.9505,
+        153.5476
+       ],
+       [
+        -49.2859,
+        58.6
+       ],
+       [
+        -109.9311,
+        57.1015
+       ]
+      ],
+      "sigma_floor": 0.5267
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.1946
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 4.101
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6813
+      }
+     ],
+     "pair": 4.1946
+    },
+    "-34": {
+     "K": {
+      "p2_abs_max_deg": 59.6,
+      "range_deg": [
+       [
+        -39.0317,
+        154.4791
+       ],
+       [
+        -49.2371,
+        59.6
+       ],
+       [
+        -112.2255,
+        57.632
+       ]
+      ],
+      "sigma_floor": 0.5085
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.2227
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 4.3096
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6821
+      }
+     ],
+     "pair": 4.3096
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 4.2523
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 4.3078
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6828
+      }
+     ],
+     "pair": 4.3078
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.162
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.8796,
+       "u": 4.4995
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6868
+      }
+     ],
+     "pair": 4.4995
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.2605
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.8796,
+       "u": 4.5436
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6912
+      }
+     ],
+     "pair": 4.5436
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.8891
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 3.4067
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6694
+      }
+     ],
+     "pair": 4.8891
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 5.0408
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 3.3351
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6691
+      }
+     ],
+     "pair": 5.0408
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 5.2296
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 3.2487
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6706
+      }
+     ],
+     "pair": 5.2296
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 5.5467
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 3.214
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6724
+      }
+     ],
+     "pair": 5.5467
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 5.5424
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 3.2159
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6751
+      }
+     ],
+     "pair": 5.5424
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 5.4965
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 3.584
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6787
+      }
+     ],
+     "pair": 5.4965
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 5.4096
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 3.7774
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.7514
+      }
+     ],
+     "pair": 5.4096
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 5.2821
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.8796,
+       "u": 3.956
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.7566
+      }
+     ],
+     "pair": 5.2821
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.8585
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.7826,
+       "u": 4.1179
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 1.8349
+      }
+     ],
+     "pair": 4.8585
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.6645
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 4.261
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 1.8413
+      }
+     ],
+     "pair": 4.6645
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 5.1545
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 3.2743
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.6695
+      }
+     ],
+     "pair": 5.1545
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 1.6906,
+      "u": 5.0408
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.3231,
+      "u": 3.3351
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.2033,
+      "u": 1.6691
+     }
+    ],
+    "pair": 5.0408
+   },
+   "t_rep_rule": "t_cont",
+   "unit": "cubemars-akh70-16-v1-kv41"
+  },
+  "akh70-16|t_pk": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 52.6,
+     "range_deg": [
+      [
+       -38.2781,
+       148.4139
+      ],
+      [
+       -49.1533,
+       52.6
+      ],
+      [
+       -96.5934,
+       53.9635
+      ]
+     ],
+     "sigma_floor": 0.6335
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 1.6034,
+      "u": 1.3367
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.2033,
+      "u": 1.295
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.2033,
+      "u": 0.5604
+     }
+    ],
+    "pair": 1.3367
+   },
+   "best_phi_deg": -27.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.6511
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.1685
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5568
+      }
+     ],
+     "pair": 1.6511
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.5725
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 1.1379
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5573
+      }
+     ],
+     "pair": 1.5725
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.4821
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.4495,
+       "u": 1.1574
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5579
+      }
+     ],
+     "pair": 1.4821
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3804
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.2915
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5588
+      }
+     ],
+     "pair": 1.3804
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3587
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.2934
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5589
+      }
+     ],
+     "pair": 1.3587
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3367
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.295
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5604
+      }
+     ],
+     "pair": 1.3367
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3468
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.3625
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5737
+      }
+     ],
+     "pair": 1.3625
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3579
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.3641
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5824
+      }
+     ],
+     "pair": 1.3641
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3686
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.3654
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5826
+      }
+     ],
+     "pair": 1.3686
+    },
+    "-31": {
+     "K": {
+      "p2_abs_max_deg": 56.6,
+      "range_deg": [
+       [
+        -38.7618,
+        151.7498
+       ],
+       [
+        -49.3228,
+        56.6
+       ],
+       [
+        -105.4038,
+        56.0345
+       ]
+      ],
+      "sigma_floor": 0.5628
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3789
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.3663
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5828
+      }
+     ],
+     "pair": 1.3789
+    },
+    "-32": {
+     "K": {
+      "p2_abs_max_deg": 57.6,
+      "range_deg": [
+       [
+        -38.8605,
+        152.6379
+       ],
+       [
+        -49.3145,
+        57.6
+       ],
+       [
+        -107.6572,
+        56.5685
+       ]
+      ],
+      "sigma_floor": 0.5448
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3888
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.3668
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.583
+      }
+     ],
+     "pair": 1.3888
+    },
+    "-33": {
+     "K": {
+      "p2_abs_max_deg": 58.6,
+      "range_deg": [
+       [
+        -38.9505,
+        153.5476
+       ],
+       [
+        -49.2859,
+        58.6
+       ],
+       [
+        -109.9311,
+        57.1015
+       ]
+      ],
+      "sigma_floor": 0.5267
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.3982
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 1.4367
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5832
+      }
+     ],
+     "pair": 1.4367
+    },
+    "-34": {
+     "K": {
+      "p2_abs_max_deg": 59.6,
+      "range_deg": [
+       [
+        -39.0317,
+        154.4791
+       ],
+       [
+        -49.2371,
+        59.6
+       ],
+       [
+        -112.2255,
+        57.632
+       ]
+      ],
+      "sigma_floor": 0.5085
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.4076
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 1.4365
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5834
+      }
+     ],
+     "pair": 1.4365
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.4174
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 1.4359
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5837
+      }
+     ],
+     "pair": 1.4359
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.4602
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.8796,
+       "u": 1.4998
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5682
+      }
+     ],
+     "pair": 1.4998
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 1.4202
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.8796,
+       "u": 1.5145
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5637
+      }
+     ],
+     "pair": 1.5145
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6034,
+       "u": 1.7714
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.1356
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5565
+      }
+     ],
+     "pair": 1.7714
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.8654
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.1117
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5564
+      }
+     ],
+     "pair": 1.8654
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.9348
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.0829
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5569
+      }
+     ],
+     "pair": 1.9348
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.9478
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.0713
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5575
+      }
+     ],
+     "pair": 1.9478
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.9901
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 1.1268
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5584
+      }
+     ],
+     "pair": 1.9901
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 2.0122
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 1.1947
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5596
+      }
+     ],
+     "pair": 2.0122
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.9974
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 1.2591
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5838
+      }
+     ],
+     "pair": 1.9974
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.9478
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.8796,
+       "u": 1.3187
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.0896,
+       "u": 0.5855
+      }
+     ],
+     "pair": 1.9478
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.8669
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.7826,
+       "u": 1.3726
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 0.6116
+      }
+     ],
+     "pair": 1.8669
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.7608
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.6906,
+       "u": 1.4203
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 1.9818,
+       "u": 0.6138
+      }
+     ],
+     "pair": 1.7608
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 1.5207,
+       "u": 1.9073
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.3231,
+       "u": 1.0914
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 2.2033,
+       "u": 0.5565
+      }
+     ],
+     "pair": 1.9073
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 1.5207,
+      "u": 1.8654
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.3231,
+      "u": 1.1117
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 2.2033,
+      "u": 0.5564
+     }
+    ],
+    "pair": 1.8654
+   },
+   "t_rep_rule": "what-if: T_rep = T_pk",
+   "unit": "cubemars-akh70-16-v1-kv41"
+  },
+  "akh70-48|t_pk": {
+   "best": {
+    "K": {
+     "p2_abs_max_deg": 53.6,
+     "range_deg": [
+      [
+       -38.4124,
+       149.2157
+      ],
+      [
+       -49.226,
+       53.6
+      ],
+      [
+       -98.7659,
+       54.4771
+      ]
+     ],
+     "sigma_floor": 0.6161
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 0.5272,
+      "u": 1.4377
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 0.7244,
+      "u": 1.3836
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 0.7244,
+      "u": 0.5949
+     }
+    ],
+    "pair": 1.4377
+   },
+   "best_phi_deg": -28.0,
+   "by_phi": {
+    "-10": {
+     "K": {
+      "p2_abs_max_deg": 45.0391,
+      "range_deg": [
+       [
+        -34.5588,
+        137.8
+       ],
+       [
+        -45.0391,
+        35.6
+       ],
+       [
+        -62.4371,
+        47.5196
+       ]
+      ],
+      "sigma_floor": 0.8812
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 1.8962
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 1.2468
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5922
+      }
+     ],
+     "pair": 1.8962
+    },
+    "-15": {
+     "K": {
+      "p2_abs_max_deg": 46.776,
+      "range_deg": [
+       [
+        -35.9442,
+        140.372
+       ],
+       [
+        -46.776,
+        40.6
+       ],
+       [
+        -71.9702,
+        49.2901
+       ]
+      ],
+      "sigma_floor": 0.823
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 1.7911
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8054,
+       "u": 1.2139
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5927
+      }
+     ],
+     "pair": 1.7911
+    },
+    "-20": {
+     "K": {
+      "p2_abs_max_deg": 48.093,
+      "range_deg": [
+       [
+        -37.0819,
+        143.3822
+       ],
+       [
+        -48.093,
+        45.6
+       ],
+       [
+        -81.922,
+        51.0931
+       ]
+      ],
+      "sigma_floor": 0.7489
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 1.6682
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.8054,
+       "u": 1.2347
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5934
+      }
+     ],
+     "pair": 1.6682
+    },
+    "-25": {
+     "K": {
+      "p2_abs_max_deg": 50.6,
+      "range_deg": [
+       [
+        -37.9824,
+        146.8739
+       ],
+       [
+        -48.9479,
+        50.6
+       ],
+       [
+        -92.3074,
+        52.9494
+       ]
+      ],
+      "sigma_floor": 0.6677
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.5274
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 1.3782
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5942
+      }
+     ],
+     "pair": 1.5274
+    },
+    "-26": {
+     "K": {
+      "p2_abs_max_deg": 51.6,
+      "range_deg": [
+       [
+        -38.1348,
+        147.6334
+       ],
+       [
+        -49.0606,
+        51.6
+       ],
+       [
+        -94.4407,
+        53.4539
+       ]
+      ],
+      "sigma_floor": 0.6507
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4895
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 1.3802
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5944
+      }
+     ],
+     "pair": 1.4895
+    },
+    "-27": {
+     "K": {
+      "p2_abs_max_deg": 52.6,
+      "range_deg": [
+       [
+        -38.2781,
+        148.4139
+       ],
+       [
+        -49.1533,
+        52.6
+       ],
+       [
+        -96.5934,
+        53.9635
+       ]
+      ],
+      "sigma_floor": 0.6335
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4506
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 1.3819
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5946
+      }
+     ],
+     "pair": 1.4506
+    },
+    "-28": {
+     "K": {
+      "p2_abs_max_deg": 53.6,
+      "range_deg": [
+       [
+        -38.4124,
+        149.2157
+       ],
+       [
+        -49.226,
+        53.6
+       ],
+       [
+        -98.7659,
+        54.4771
+       ]
+      ],
+      "sigma_floor": 0.6161
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4377
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 1.3836
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5949
+      }
+     ],
+     "pair": 1.4377
+    },
+    "-29": {
+     "K": {
+      "p2_abs_max_deg": 54.6,
+      "range_deg": [
+       [
+        -38.5378,
+        150.0388
+       ],
+       [
+        -49.2785,
+        54.6
+       ],
+       [
+        -100.9583,
+        54.9936
+       ]
+      ],
+      "sigma_floor": 0.5985
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4495
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 1.4555
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5951
+      }
+     ],
+     "pair": 1.4555
+    },
+    "-30": {
+     "K": {
+      "p2_abs_max_deg": 55.6,
+      "range_deg": [
+       [
+        -38.6542,
+        150.8835
+       ],
+       [
+        -49.3108,
+        55.6
+       ],
+       [
+        -103.1709,
+        55.5116
+       ]
+      ],
+      "sigma_floor": 0.5807
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4609
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 1.4569
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5953
+      }
+     ],
+     "pair": 1.4609
+    },
+    "-31": {
+     "K": {
+      "p2_abs_max_deg": 56.6,
+      "range_deg": [
+       [
+        -38.7618,
+        151.7498
+       ],
+       [
+        -49.3228,
+        56.6
+       ],
+       [
+        -105.4038,
+        56.0345
+       ]
+      ],
+      "sigma_floor": 0.5628
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4719
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 1.4578
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5955
+      }
+     ],
+     "pair": 1.4719
+    },
+    "-32": {
+     "K": {
+      "p2_abs_max_deg": 57.6,
+      "range_deg": [
+       [
+        -38.8605,
+        152.6379
+       ],
+       [
+        -49.3145,
+        57.6
+       ],
+       [
+        -107.6572,
+        56.5685
+       ]
+      ],
+      "sigma_floor": 0.5448
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4825
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 1.4584
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5958
+      }
+     ],
+     "pair": 1.4825
+    },
+    "-33": {
+     "K": {
+      "p2_abs_max_deg": 58.6,
+      "range_deg": [
+       [
+        -38.9505,
+        153.5476
+       ],
+       [
+        -49.2859,
+        58.6
+       ],
+       [
+        -109.9311,
+        57.1015
+       ]
+      ],
+      "sigma_floor": 0.5267
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.4926
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 1.4586
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.596
+      }
+     ],
+     "pair": 1.4926
+    },
+    "-34": {
+     "K": {
+      "p2_abs_max_deg": 59.6,
+      "range_deg": [
+       [
+        -39.0317,
+        154.4791
+       ],
+       [
+        -49.2371,
+        59.6
+       ],
+       [
+        -112.2255,
+        57.632
+       ]
+      ],
+      "sigma_floor": 0.5085
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.5026
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6516,
+       "u": 1.5331
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5962
+      }
+     ],
+     "pair": 1.5331
+    },
+    "-35": {
+     "K": {
+      "p2_abs_max_deg": 60.6,
+      "range_deg": [
+       [
+        -39.1042,
+        155.4321
+       ],
+       [
+        -49.1681,
+        60.6
+       ],
+       [
+        -114.5404,
+        58.1588
+       ]
+      ],
+      "sigma_floor": 0.4902
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5272,
+       "u": 1.5131
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6516,
+       "u": 1.5324
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5965
+      }
+     ],
+     "pair": 1.5324
+    },
+    "-40": {
+     "K": {
+      "p2_abs_max_deg": 65.6,
+      "range_deg": [
+       [
+        -39.3372,
+        160.5127
+       ],
+       [
+        -48.5251,
+        65.6
+       ],
+       [
+        -126.416,
+        60.6969
+       ]
+      ],
+      "sigma_floor": 0.3984
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5559,
+       "u": 1.4809
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.618,
+       "u": 1.6008
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5979
+      }
+     ],
+     "pair": 1.6008
+    },
+    "-45": {
+     "K": {
+      "p2_abs_max_deg": 70.6,
+      "range_deg": [
+       [
+        -39.3557,
+        166.0778
+       ],
+       [
+        -47.4052,
+        70.6
+       ],
+       [
+        -138.7563,
+        62.9778
+       ]
+      ],
+      "sigma_floor": 0.308
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5559,
+       "u": 1.516
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5861,
+       "u": 1.7386
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5994
+      }
+     ],
+     "pair": 1.7386
+    },
+    "-5": {
+     "K": {
+      "p2_abs_max_deg": 42.9305,
+      "range_deg": [
+       [
+        -32.9146,
+        135.6229
+       ],
+       [
+        -42.9305,
+        30.6
+       ],
+       [
+        -53.521,
+        45.9633
+       ]
+      ],
+      "sigma_floor": 0.9369
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.0647
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 1.2116
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5919
+      }
+     ],
+     "pair": 2.0647
+    },
+    "0": {
+     "K": {
+      "p2_abs_max_deg": 40.5,
+      "range_deg": [
+       [
+        -31.0,
+        133.8
+       ],
+       [
+        -40.5,
+        25.6
+       ],
+       [
+        -44.2,
+        44.4
+       ]
+      ],
+      "sigma_floor": 1.0
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.278
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 1.1861
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5918
+      }
+     ],
+     "pair": 2.278
+    },
+    "10": {
+     "K": {
+      "p2_abs_max_deg": 50.5,
+      "range_deg": [
+       [
+        -37.4071,
+        140.9002
+       ],
+       [
+        -50.5,
+        30.4095
+       ],
+       [
+        -47.3196,
+        64.6079
+       ]
+      ],
+      "sigma_floor": 0.8583
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.617
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 1.2135
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5923
+      }
+     ],
+     "pair": 2.617
+    },
+    "15": {
+     "K": {
+      "p2_abs_max_deg": 55.5,
+      "range_deg": [
+       [
+        -39.9722,
+        145.4765
+       ],
+       [
+        -55.5,
+        32.519
+       ],
+       [
+        -49.0901,
+        75.6858
+       ]
+      ],
+      "sigma_floor": 0.7645
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.7674
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 1.1428
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5929
+      }
+     ],
+     "pair": 2.7674
+    },
+    "20": {
+     "K": {
+      "p2_abs_max_deg": 60.5,
+      "range_deg": [
+       [
+        -42.1581,
+        150.8445
+       ],
+       [
+        -60.5,
+        34.3946
+       ],
+       [
+        -50.8931,
+        87.5288
+       ]
+      ],
+      "sigma_floor": 0.6554
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.863
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 1.1438
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5938
+      }
+     ],
+     "pair": 2.863
+    },
+    "25": {
+     "K": {
+      "p2_abs_max_deg": 65.5,
+      "range_deg": [
+       [
+        -43.9992,
+        157.0428
+       ],
+       [
+        -65.5,
+        36.0081
+       ],
+       [
+        -52.7494,
+        100.1811
+       ]
+      ],
+      "sigma_floor": 0.535
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.9043
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 1.2748
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5951
+      }
+     ],
+     "pair": 2.9043
+    },
+    "30": {
+     "K": {
+      "p2_abs_max_deg": 70.5,
+      "range_deg": [
+       [
+        -45.5268,
+        164.0342
+       ],
+       [
+        -70.5,
+        37.3323
+       ],
+       [
+        -55.3116,
+        113.6111
+       ]
+      ],
+      "sigma_floor": 0.4103
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.8927
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6516,
+       "u": 1.3439
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 0.621
+      }
+     ],
+     "pair": 2.8927
+    },
+    "35": {
+     "K": {
+      "p2_abs_max_deg": 75.5,
+      "range_deg": [
+       [
+        -46.7682,
+        171.6694
+       ],
+       [
+        -75.5,
+        38.3423
+       ],
+       [
+        -57.8841,
+        127.6747
+       ]
+      ],
+      "sigma_floor": 0.289
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.8306
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.618,
+       "u": 1.4075
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6871,
+       "u": 0.6228
+      }
+     ],
+     "pair": 2.8306
+    },
+    "40": {
+     "K": {
+      "p2_abs_max_deg": 80.5,
+      "range_deg": [
+       [
+        -47.746,
+        179.6765
+       ],
+       [
+        -80.5,
+        39.0175
+       ],
+       [
+        -61.9016,
+        142.105
+       ]
+      ],
+      "sigma_floor": 0.1773
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.7223
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5861,
+       "u": 1.4653
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6516,
+       "u": 0.6508
+      }
+     ],
+     "pair": 2.7223
+    },
+    "45": {
+     "K": {
+      "p2_abs_max_deg": 85.5,
+      "range_deg": [
+       [
+        -172.3014,
+        179.0322
+       ],
+       [
+        -85.5,
+        39.3434
+       ],
+       [
+        -67.5997,
+        157.7997
+       ]
+      ],
+      "sigma_floor": 0.0781
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.5788
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5559,
+       "u": 1.5161
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.6516,
+       "u": 0.653
+      }
+     ],
+     "pair": 2.5788
+    },
+    "5": {
+     "K": {
+      "p2_abs_max_deg": 45.5,
+      "range_deg": [
+       [
+        -34.4274,
+        137.038
+       ],
+       [
+        -45.5,
+        28.0943
+       ],
+       [
+        -45.7633,
+        54.2115
+       ]
+      ],
+      "sigma_floor": 0.9363
+     },
+     "axis": [
+      {
+       "binding_row": "u_envelope",
+       "n": 0.5,
+       "u": 2.4469
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7638,
+       "u": 1.215
+      },
+      {
+       "binding_row": "u_envelope",
+       "n": 0.7244,
+       "u": 0.5919
+      }
+     ],
+     "pair": 2.4469
+    }
+   },
+   "model_axes_phi_0": {
+    "K": {
+     "p2_abs_max_deg": 40.5,
+     "range_deg": [
+      [
+       -31.0,
+       133.8
+      ],
+      [
+       -40.5,
+       25.6
+      ],
+      [
+       -44.2,
+       44.4
+      ]
+     ],
+     "sigma_floor": 1.0
+    },
+    "axis": [
+     {
+      "binding_row": "u_envelope",
+      "n": 0.5,
+      "u": 2.278
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 0.7638,
+      "u": 1.1861
+     },
+     {
+      "binding_row": "u_envelope",
+      "n": 0.7244,
+      "u": 0.5918
+     }
+    ],
+    "pair": 2.278
+   },
+   "t_rep_rule": "what-if: T_rep = T_pk",
+   "unit": "cubemars-akh70-48-v1-kv41"
+  }
+ }
+}

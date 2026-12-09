@@ -15,6 +15,14 @@ Daedalus's attempt log. Athena never reads it.
 | 9 | 02:58 | Family search restarted, resumable, AKE90-8 first. | AKE90-8 x 3 same unit: serial 1.283, diff 1.228 | running |
 | 10 | 03:00 | Pack searches, 64 specs in priority order, resumable. | pelvis, one AKE90-8: +4.7 mm without the modules, -15.6 / -12.6 mm with them | running |
 | 11 | 03:05 | Direct-drive table (A1). | least recurring-peak utilization of any unit fast enough: flexion 2.15, adduction 2.38 (AKE90-8) | 1 min |
+| 12 | 03:06 | Family search stopped after the AKE90-8 (same unit on every port, T_rep = T_cont). | serial 1.283, diff 1.228, rotated45 1.186, rotated 0.950, planar 0.96, full 0.794 (seed 2 unconverged, 1.077) | 45 min of 3 CPUs; the other units were not run: the sweep already ranks them |
+| 13 | 03:08 | `chain.py`: the exact map for two main axes turned about the vertical (the constant-map `rotated` family is its zero-pose value). Scan over the turn. | AKE90-8 pair 0.966 at -27 deg (K 0.63); model axes 1.283 | 10 min CPU |
+| 14 | 03:09 | Hold-out by subject of the turned optimum. | turn -27.5 in 16 of 17 folds; 15 of 17 held-out subjects pass; AB14, AB15 fail on speed | 2 min |
+| 15 | 03:12 | Found the vendor's 48 V test charts in `catalog/actuators/actuator-torque-curves/`. Digitised two (`curves.py`), tested against the table's points. The ticket's two-point line is faster than the AKE90-8's chart (210 against 172 rpm at zero torque). Both boundaries kept from here on. | turned pair 1.175 under the chart | 20 min. My mistake: the charts were in the repo and I scored without looking for them |
+| 16 | 03:15 | Candidates table (23 pairings, two-point). | serial 2+1 AKE90-8 0.822; AK10-9 3+2 0.859; AKH70-16 2+2 2.43 | 25 min CPU |
+| 17 | 03:20 | Pack search found too slow (0.1 s an evaluation), cut: 12 mm surface spacing and every 8th pose in the search, 33 specs; every result verified at 3 mm over 590 poses. | 7 of 33 so far | running. The first 64-spec run was thrown away |
+| 18 | 03:25 | `needed`: the least T_rep that closes, ratios chosen again at each trial value. | chart: turned 1+1 closes at 1.18 x T_cont; model axes 1+1 at 1.55; model axes 2+1 at 1.0 | running |
+| 19 | 03:33 | `coupled` (both main units pelvis-fixed on the turned chain), chart boundary. | - | running |
 
 ## Decisions taken in the run (J-gates answered by Daedalus under Joe's standing instruction)
 
@@ -23,5 +31,10 @@ Daedalus's attempt log. Athena never reads it.
   for a PR and the session may push only there; the charter's "never a PR against main" is for experiment branches, and the PR carries no experiment code. Stated in the report.
 - **The what-if export.** Not rerun: the result matches the argument (method A references the root to the hip midpoint, so a hip torque depends on the leg below it and the foot
   force only) and the PC's check of 66 channels. The demand is taken as independent of adr-0047.
+- **Two boundaries (03:12).** The ticket says "built from the entry's cited points at its rated voltage"; the catalog entries cite the table's two points and do not link the
+  chart images. The verdicts of the ticket are given under the ticket's boundary as written. The vendor chart is the better evidence and gives the opposite answer for the turned
+  pair, so every headline number is given under both and the recommendation is made on the chart. The gate itself is not changed.
+- **Best turn restricted to K >= 0.5 (03:10).** The first scan chose +65 deg, where the chain is near-singular inside the range (K 0.07). The ticket's K gate is applied inside
+  the scan, not after it.
 - **The envelope row.** Implemented as adr-0009 D4 writes it: every sample, factor 1.5, torque no higher than T_rep. It makes the largest of 988 strides govern. Not softened;
   the 95th-percentile reading is reported beside it as a what-if only.

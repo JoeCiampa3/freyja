@@ -3,6 +3,7 @@
     python study_turned.py scan       results/turned_scan.json    per unit and T_rep rule: over the turn phi, each mechanism axis's least utilization at its best cable ratio
     python study_turned.py holdout    results/turned_holdout.json the AKE90-8 optimum chosen without one subject and judged on that subject (15 folds)
     python study_turned.py final      results/turned_final.json   every row of the scan's best turned hip, the rotation unit's menu, sensitivities, reported numbers
+    python study_turned.py needed     results/trep_needed.json    the least T_rep / T_cont at which each layout closes (the bench question)
     python study_turned.py coupled    results/turned_coupled_ake90-8_t_cont.json  both main units fixed in the pelvis: the routed and the general coupling per turn
 
 One unit per mechanism axis through its own cable stage (ratio n, efficiency hiparch/layouts.CABLE_ETA): axis 1 is pelvis-fixed and turned by phi from the model's flexion axis toward
@@ -189,6 +190,62 @@ def coupled_doc(name="ake90-8", trep="t_cont", phis=None, seeds=(1, 2), maxiter=
     return out
 
 
+def needed_doc(basis="a_filtered") -> dict:
+    """The bench question. Per unit and layout, the least repeated-peak rating T_rep (as a multiple of the unit's continuous rating, the same on both main axes) at which the two
+    main ports close every row, the ratios chosen again at each trial value (bisection between T_cont and T_pk). Layouts: the model's own axes (phi = 0, approach A2) and the turned
+    chain at the T_cont scan's best turn; one unit an axis, and two units on axis 1 with one on axis 2 (approach A3 and its turned form, at the turn that suits it best)."""
+    import json
+    from hiparch import catalog, curves
+    from study_load import UNITS
+    scan = json.loads((HERE / "results" / result_name("turned_scan.json")).read_text(encoding="utf-8"))["sets"]
+    cs = scorer_cases(basis)
+    tag = "" if basis == "a_filtered" else "_" + basis
+    out = {"demand_basis": basis, "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk", "units": {}}
+    for name in ("ake90-8", "ak10-9", "akh70-16"):
+        if catalog.BOUNDARY == "chart" and UNITS[name] not in curves.CALIB:
+            continue
+        base = unit(name, "t_cont")
+        hi = base.t_pk / base.t_cont
+        phi_t = float(scan[f"{name}|t_cont"]["best_phi_deg"])
+        rec = {"t_cont_nm": base.t_cont, "t_pk_nm": base.t_pk, "layouts": {}}
+        for label, phi, gangs in (("model axes, 1 + 1", 0.0, (1, 1)), (f"turned {phi_t:g} deg, 1 + 1", phi_t, (1, 1)), ("model axes, 2 + 1", 0.0, (2, 1)),
+                                  (f"turned {phi_t:g} deg, 2 + 1", phi_t, (2, 1)), ("turned -10 deg, 2 + 1", -10.0, (2, 1)), ("turned 10 deg, 2 + 1", 10.0, (2, 1))):
+            tc = [chain.to_chain(c, phi) for c in cs]
+
+            def pair(mult, tc=tc, gangs=gangs):
+                best = []
+                for k, g in enumerate(gangs):
+                    u = base.with_trep(mult * base.t_cont, f"what-if: T_rep = {mult:.3f} T_cont")
+                    u = catalog.gang(u, g) if g > 1 else u
+                    col = []
+                    for n in RATIOS:
+                        ev = rows.evaluate(layouts.serial([u] * 3, n=(n, n, n), eta=[layouts.CABLE_ETA] * 3), tc)
+                        col.append(max(min(r[row], rows.BIG) for r in ev["ports"][PORTS[k]]["cases"].values() for row in rows.CLOSING))
+                    j = int(np.argmin(col))
+                    best.append((col[j], float(RATIOS[j])))
+                return max(b[0] for b in best), [b[1] for b in best]
+
+            u1, n_1 = pair(1.0)
+            r = {"u_at_t_cont": u1, "n_at_t_cont": n_1}
+            uh, n_h = pair(hi)
+            r["u_at_t_pk"], r["n_at_t_pk"] = uh, n_h
+            if u1 <= 1.0:
+                r["closes_at"] = 1.0
+            elif uh > 1.0:
+                r["closes_at"] = None
+            else:
+                lo, h = 1.0, hi
+                for _ in range(9):
+                    mid = 0.5 * (lo + h)
+                    lo, h = (lo, mid) if pair(mid)[0] <= 1.0 else (mid, h)
+                r["closes_at"], r["t_rep_nm"], r["t_rep_over_t_pk"], r["n_at_closing"] = h, h * base.t_cont, h * base.t_cont / base.t_pk, pair(h)[1]
+            rec["layouts"][label] = r
+            print(f"  {name:9s} {label:26s} u at T_cont {u1:6.3f}   closes at T_rep = {r['closes_at']} x T_cont   u at T_pk {uh:6.3f}", flush=True)
+        out["units"][name] = rec
+        dump(f"trep_needed{tag}.json", out)
+    return out
+
+
 AX = ("axis1", "axis2", "axis3")
 
 
@@ -301,8 +358,9 @@ def final_doc(trep="t_cont") -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("scan", "holdout", "coupled", "final"))
+    ap.add_argument("what", choices=("scan", "holdout", "coupled", "final", "needed"))
     ap.add_argument("--boundary", choices=("two_point", "chart"), default="two_point")
+    ap.add_argument("--basis", choices=("a_filtered", "dataset_direct_fe"), default="a_filtered", help="needed: the flexion demand's basis (the ticket's is a_filtered)")
     ap.add_argument("--trep", choices=("t_cont", "t_pk"), default="t_cont", help="final: which rule's best turn and ratios")
     ns = ap.parse_args(argv)
     from hiparch import catalog
@@ -311,6 +369,8 @@ def main(argv=None) -> int:
         print(dump("turned_scan.json", scan_doc()))
     elif ns.what == "coupled":
         coupled_doc()
+    elif ns.what == "needed":
+        needed_doc(ns.basis)
     elif ns.what == "final":
         doc = final_doc(ns.trep)
         print(dump("turned_final.json" if ns.trep == "t_cont" else f"turned_final_{ns.trep}.json", doc))

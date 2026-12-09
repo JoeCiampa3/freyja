@@ -3,6 +3,8 @@
     python study_fit.py probe                 results/fit_probe.json      the skin around the hip joint centre, the joint sphere, a can on the thigh's axis
     python study_fit.py packs [--jobs N] [--only PREFIX] [--quick]
                                               results/fit_packs.json      seeded searches: the largest slack a set of cans reaches, per placement class and reservation
+    python study_fit.py packs --deep --only PREFIX
+                                              results/fit_packs_deep.json the same packs searched longer, for the ones the first search left within a few mm of fitting
 
 With the spine modules ("base", "r0047") the joint sphere is left out of the reserved term (the modules overlap any joint sphere as reserved today, results/fit_probe.json): those
 packs ask what the cans alone can do beside the modules.
@@ -186,16 +188,19 @@ def main(argv=None) -> int:
     ap.add_argument("what", choices=("probe", "packs"))
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--only", default="", help="run the specs whose id starts with this, and merge them into the results file")
+    ap.add_argument("--deep", action="store_true", help="a longer search (population 14 per dimension, 150 generations, three seeds) into results/fit_packs_deep.json")
     ap.add_argument("--redo", action="store_true", help="run again the packs the results file already holds")
     ap.add_argument("--quick", action="store_true", help="a smoke run (not for results)")
     ns = ap.parse_args(argv)
     if ns.what == "probe":
         print(dump("fit_probe.json", probe_doc()))
         return 0
-    name = "fit_packs_quick.json" if ns.quick else "fit_packs.json"
+    name = "fit_packs_quick.json" if ns.quick else ("fit_packs_deep.json" if ns.deep else "fit_packs.json")
     path = HERE / "results" / name
     doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"packs": {}}
     todo = [s for s in specs(ns.quick) if s["id"].startswith(ns.only) and (ns.redo or s["id"] not in doc["packs"])]
+    if ns.deep:
+        todo = [dict(s, maxiter=150, popsize=14, seeds=(1, 2, 3)) for s in todo]
     doc["note"] = "per pack: the verified row of the best of the seeded searches; fits = verified slack >= 0 (skin at 5 mm; rom_skin at its spec's requirement)"
     doc["joint_radius_mm"] = JOINT_RADIUS_MM
     with ProcessPoolExecutor(max_workers=ns.jobs) as ex:
