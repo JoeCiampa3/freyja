@@ -124,9 +124,14 @@
  },
  "legacy": {
   "N": 78.53981633974483,
+  "N_stated": 71.0,
   "best_fixed_ratio_u": {
    "A": 2.362212903683922,
    "D": 1.3237946442162924
+  },
+  "largest_N_at_fastest_sample": {
+   "max": 46.82405783839398,
+   "p95": 54.398789234552865
   },
   "motor_speed_needed_rad_s": {
    "max": 687.1448531564275,
@@ -146,7 +151,8 @@
   "compare_kg": {
    "AKE90-8 alone": 1.4,
    "AKH70-48 alone": 1.396,
-   "RI85-PH + CSG-25-50 LW unit, no housing": 1.5110000000000001
+   "RI85-PH + CSG-25-50 LW unit, no housing": 1.5110000000000001,
+   "RI85-PH + screw + nut, no housing": 0.7972993265355316
   },
   "lines": [
    {
@@ -156,8 +162,8 @@
    },
    {
     "basis": "derived from the cited diameter, solid",
-    "item": "screw, 16 mm steel, 157 mm",
-    "kg": 0.24812167239303706
+    "item": "screw, 16 mm steel, 150 mm",
+    "kg": 0.2362993265355316
    },
    {
     "basis": "[est.]",
@@ -175,8 +181,8 @@
     "kg": 0.2
    }
   ],
-  "screw_length_mm": 157.20458061138422,
-  "total_kg": 1.359121672393037
+  "screw_length_mm": 149.71419533206898,
+  "total_kg": 1.3472993265355315
  },
  "schema": "dg-002-knee-a5a6/1"
 }

@@ -29,3 +29,11 @@ Daedalus's attempt log. Athena never reads it.
 - Not done: a slider-crank (nut carrier in a thigh tube, the legacy layout) as its own geometry; the trunnion element stands in. A four-bar from
   a rotary actuator (the AKE90-8 option) is not modelled; its numbers are the fixed-ratio screen's.
 - System Python had no scipy; installed the requirements' version so Athena's rerun works in her scratch copy.
+
+## P3 round 1 (Athena on Sonnet, 12 min, 150k tokens)
+
+- 9 upheld, 6 weakened, 0 refuted. All six weakenings accepted (responses/response-1.md). The one that mattered: my C10 reference ran at 0.9976
+  of the motor's no-load speed, an artefact of picking the geometry by the basis A row. Second reference rule added (bus sag 0.90).
+- a4_lever rerun 7 min 27 s (896 geometries, sag rows for the admissible ones); a4_thigh_fit 3 min. The cloud environment restarted once
+  mid-run; nothing was lost but the background run, which was repeated in the foreground.
+- New evidence for the basis: Lerner et al. 2013, D at 1.02 times the literature mean, A at 1.47 times.

@@ -57,7 +57,7 @@ def test_efficiency_follows_power_flow():
 
 
 @needs_cache
-def test_lever_formula_is_the_admitted_element():
+def test_lever_formula_is_the_admitted_element():  # geometry: the RI85-PH reference_A of round 1
     import a4_lever
     from drives.ballscrew import BallscrewLever
     a, t0, px, h, lead = 34.0, 130.0, 20.0, 160.0, 4.0

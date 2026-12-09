@@ -9,8 +9,9 @@ reading). Tension = 1.5 x the 95th-percentile extension moment / radius (adr-000
 A6 (a rotary reducer in the thigh). The repo's reducer catalog holds nothing of the knee's class, so one cited strain-wave unit stands in
 (sources.md): its repeated-peak limit against 1.5 x p95, its average-torque limit against 1.25 x pooled RMS, its mass.
 
-Legacy (the pre-repo knee: RI70, a 2 mm lead, a 25 mm crank, so N = 2 pi 25 / 2 = 78.5 at the crank's best angle): the rows at that fixed ratio,
-and the motor speed walking asks for against the RI70's no-load speed at 48 V.
+Legacy (the pre-repo knee as the project's notes give it, not a repo file: RI70, a 2 mm lead, a 25 mm crank, "about 71:1"). 78.5 = 2 pi 25 / 2 is
+the crank's best angle, so the speeds at 78.5 are an upper bound; the bound that needs no geometry is the largest ratio the RI70's no-load speed
+allows at walking's fastest sample, set against the stated 71.
 
 Mass roll-up of the reference screw drive: cited masses where a source exists, [est.] where it does not; each line says which.
 """
@@ -56,10 +57,10 @@ def main() -> None:
     N_leg = 2.0 * math.pi * 25.0 / 2.0
     wmax = max(a1["speeds"][s]["speed_peak_p95_max"][1] for s in k.SIZING_SPEEDS)
     wp95 = max(a1["speeds"][s]["speed_peak_p95_max"][0] for s in k.SIZING_SPEEDS)
-    res["legacy"] = {"N": N_leg, "motor_speed_needed_rad_s": {"p95": wp95 * N_leg, "max": wmax * N_leg}, "no_load_rad_s": ri70["w_noload"],
+    res["legacy"] = {"N": N_leg, "N_stated": 71.0, "largest_N_at_fastest_sample": {"p95": ri70["w_noload"] / wp95, "max": ri70["w_noload"] / wmax}, "motor_speed_needed_rad_s": {"p95": wp95 * N_leg, "max": wmax * N_leg}, "no_load_rad_s": ri70["w_noload"],
                      "worst_u": {b: k.worst_over_speeds(ri70, b, N_leg, 0.90)["worst_u"] for b in ("A", "D")},
                      "best_fixed_ratio_u": {b: a2["entries"]["cubemars-ri70-kv95"][b]["real"]["u"] for b in ("A", "D")}}
-    ref = a4["motors"]["cubemars-ri85-ph-kv85-welded"]["reference"]
+    ref = a4["motors"]["cubemars-ri85-ph-kv85-welded"]["reference_D"]
     m = k.motor("cubemars-ri85-ph-kv85-welded")
     screw_len = ref["stroke_mm"] + 54.0 + 40.0        # stroke + the cited nut's length + [est.] 40 mm of journals
     lines = [("motor, RI85-PH frameless kit", m["mass_kg"], "catalog"),
@@ -68,7 +69,8 @@ def main() -> None:
     res["rollup"] = {"lines": [{"item": a, "kg": b, "basis": c} for a, b, c in lines], "total_kg": sum(b for _, b, _ in lines),
                      "screw_length_mm": screw_len, "compare_kg": {"AKE90-8 alone": e["cubemars-ake90-8-kv35"]["mass_kg"],
                                                                   "AKH70-48 alone": e["cubemars-akh70-48-v1-kv41"]["mass_kg"],
-                                                                  "RI85-PH + CSG-25-50 LW unit, no housing": m["mass_kg"] + CSG25_50["mass_kg_lw_unit"]}}
+                                                                  "RI85-PH + CSG-25-50 LW unit, no housing": m["mass_kg"] + CSG25_50["mass_kg_lw_unit"],
+                                                                  "RI85-PH + screw + nut, no housing": sum(b for _, b, _ in lines[:3])}}
     OUT.mkdir(exist_ok=True)
     (OUT / "a5_a6_checks.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"joint demand used: extension p95 A {p95['A']:.1f} D {p95['D']:.1f} N m, max A {mx['A']:.1f} D {mx['D']:.1f}, rms A {rms['A']:.1f} D {rms['D']:.1f}")
@@ -87,6 +89,8 @@ def main() -> None:
               f"ideal linkage bound A {v['u_linkage_bound']['A']:.2f} D {v['u_linkage_bound']['D']:.2f}; with T_rep = peak A {v['u_T_rep_peak']['A']:.2f} "
               f"D {v['u_T_rep_peak']['D']:.2f}")
     lg = res["legacy"]
+    print(f"legacy RI70: the no-load speed allows N <= {lg['largest_N_at_fastest_sample']['max']:.1f} at walking's fastest sample "
+          f"({lg['largest_N_at_fastest_sample']['p95']:.1f} at the p95 peak speed); the notes state about {lg['N_stated']:.0f}")
     print(f"legacy RI70, N = {lg['N']:.1f}: motor speed needed {lg['motor_speed_needed_rad_s']['p95']:.0f} (p95) to {lg['motor_speed_needed_rad_s']['max']:.0f} rad/s "
           f"against a no-load speed of {lg['no_load_rad_s']:.0f} rad/s; worst row A {lg['worst_u']['A']:.2f} D {lg['worst_u']['D']:.2f}; the RI70 at its best fixed "
           f"ratio: A {lg['best_fixed_ratio_u']['A']:.2f} D {lg['best_fixed_ratio_u']['D']:.2f}")

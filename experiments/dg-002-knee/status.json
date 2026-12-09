@@ -36,7 +36,7 @@
       "title": "Coaxial at the knee",
       "idea": "Frameless motor and compact reducer, or an integrated module, on the knee axis.",
       "state": "disproven",
-      "why": "Nothing that passes the walking rows fits on the knee axis with 5 mm, and a coaxial body leaves no fall stroke at any cap.",
+      "why": "Nothing that passes the walking rows fits on the knee axis with 5 mm, and a coaxial body leaves no linear fall stroke at any cap.",
       "athena": null,
       "links": [
         "experiments/dg-002-knee/package/claims.md"
@@ -47,7 +47,7 @@
       "title": "Thigh screw and lever",
       "idea": "Frameless motor in line with a screw in the thigh, a crank on the shank.",
       "state": "promising",
-      "why": "RI85-PH with a 16 mm screw and a 34 mm crank passes every row on basis D, fits with 9.1 mm and keeps the front of the knee free. It fails basis A (1.37).",
+      "why": "RI85-PH with a 16 mm screw and a 30 mm crank passes every row on basis D with speed in hand (0.79, also at a 10 % bus sag), fits with 14.4 mm and keeps the front of the knee free. It fails basis A (1.52).",
       "athena": null,
       "links": [
         "experiments/dg-002-knee/package/claims.md"
@@ -114,7 +114,7 @@
   ],
   "findings": [],
   "questions": [],
-  "rounds": 0,
+  "rounds": 1,
   "clock": {
     "p1-explore": {
       "minutes": 45,
@@ -123,6 +123,10 @@
     "p2-execute": {
       "minutes": 60,
       "turns": 70
+    },
+    "p3-review": {
+      "minutes": 35,
+      "turns": 40
     }
   },
   "updated_commit": "dd2b1cdd42a0"

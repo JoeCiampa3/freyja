@@ -28,6 +28,13 @@ CANDIDATES = ["cubemars-akh70-48-v1-kv41", "cubemars-akh70-16-v1-kv41", "cubemar
               "cubemars-ak80-9-v3-kv100", "cubemars-ak70-10-kv100", "cubemars-ri115-ph-kv40-welded", "cubemars-ro100-kv55-lite", "cubemars-ri100-kv105",
               "cubemars-ri85-ph-kv85-welded", "cubemars-ro80-kv105-lite", "cubemars-ri70-kv95"]
 S_RES = {10: 55.0, 20: 28.0, 40: 14.0}      # adr-0037 D3, knee row
+ETA_STROKE = 0.6                             # adr-0037 D2(a)
+E_SENS_J = 360.0                             # adr-0037 Consequences: a 0.55 m knee drop instead of 0.40 m
+
+
+def s_res(energy_j: float, cap_kn: float) -> float:
+    """adr-0037 D3: s_res = 1.25 E / (eta F_cap), rounded up to the next millimetre."""
+    return float(np.ceil(1.25 * energy_j / (ETA_STROKE * cap_kn * 1000.0) * 1000.0 - 1e-9))
 FLEX = (0, 20, 45, 70, 90, 120, 140)
 
 
@@ -56,6 +63,11 @@ def main() -> None:
         b = best_disc(m["od_mm"], m["length_mm"])
         res["coaxial"][eid] = {"od_mm": m["od_mm"], "length_mm": m["length_mm"], "gearless": m["gearless"], **b,
                                "pass_5mm": b["margin_mm"] >= 5.0, "above_kill_3mm": b["margin_mm"] >= 3.0}
+    m85 = k.motor("cubemars-ri85-ph-kv85-welded")
+    res["ri85_beside_a_reducer"] = {}
+    for w in (0.0, 10.0, 20.0, 30.0):      # the bare disc pushed sideways from its best centre to leave w mm beside it on the axis
+        y0 = res["coaxial"]["cubemars-ri85-ph-kv85-welded"]["yc_mm"]
+        res["ri85_beside_a_reducer"][f"{w:.0f}"] = max(disc_margin(m85["od_mm"], m85["length_mm"], y0 + sgn * w / 2.0)["margin_mm"] for sgn in (-1.0, 1.0))
     betas = np.arange(-180.0, 180.0, 3.0)
     for w in (20.0, 40.0, 60.0, 80.0):
         best = None
@@ -76,13 +88,18 @@ def main() -> None:
     band_min = min(v["band_min_mm"] for v in fan.values())
     res["fall"] = {"s_res_mm": {str(c): s for c, s in S_RES.items()}, "fan": fan, "room_ray_mm": ray_min, "room_band_mm": band_min,
                    "anterior_ray_zero_pose_mm": g.radial_room(0.0, 0.0, 0.0, 0.0, step=0.01),
-                   "hard_core_radius_mm": {str(c): {"ray": ray_min - s, "band": band_min - s} for c, s in S_RES.items()}}
+                   "hard_core_radius_mm": {str(c): {"ray": ray_min - s, "band": band_min - s} for c, s in S_RES.items()},
+                   "s_res_formula_check_mm": {str(c): s_res(260.0, c) for c in S_RES},
+                   "drop_0p55_m": {"energy_j": E_SENS_J, "s_res_mm": {str(c): s_res(E_SENS_J, c) for c in S_RES},
+                                   "hard_core_radius_mm": {str(c): {"ray": ray_min - s_res(E_SENS_J, c), "band": band_min - s_res(E_SENS_J, c)} for c in S_RES}}}
     OUT.mkdir(exist_ok=True)
     (OUT / "a3_knee_fit.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print("coaxial discs at the knee, bare catalog dimensions, best lateral centre (margin to the skin; 5 mm passes, under 3 mm is the kill line):")
     for eid, r in res["coaxial"].items():
         print(f"   {eid[9:]:28} dia {r['od_mm']:6.1f} x {r['length_mm']:5.1f}  margin {r['margin_mm']:6.2f} mm at yc {r['yc_mm']:+.0f}  "
               f"{'pass' if r['pass_5mm'] else 'above kill line' if r['above_kill_3mm'] else 'below kill line'}")
+    print("RI85-PH bare disc pushed sideways to leave room beside it on the axis (mm left: margin): " +
+          ", ".join(f"{w}: {v:.2f}" for w, v in res["ri85_beside_a_reducer"].items()))
     print("largest bare disc about the knee axis at t = 5 mm, by lateral width:")
     for w, r in res["largest_disc"].items():
         print(f"   width {w:>2} mm: radius {r['radius_mm']:.1f} mm (dia {2 * r['radius_mm']:.0f}), binding at beta {r['binding_beta_deg']:.0f} deg, yc {r['yc_mm']:+.0f}")
@@ -93,6 +110,10 @@ def main() -> None:
         print(f"   flexion {flex:>3}: ray min {v['ray_min_mm']:.2f} at beta {v['ray_min_at_beta']:.0f}; band min {v['band_min_mm']:.2f} at beta {v['band_min_at_beta']:.0f}")
     for c, v in f["hard_core_radius_mm"].items():
         print(f"   cap {c} kN, stroke {S_RES[int(c)]:.0f} mm: hard core radius in the fan at most {v['ray']:.1f} mm (ray) / {v['band']:.1f} mm (band)")
+
+    d = f["drop_0p55_m"]
+    print(f"sensitivity, a 0.55 m drop ({d['energy_j']:.0f} J): strokes " + " / ".join(f"{v:.0f}" for v in d["s_res_mm"].values()) + " mm; hard core radius at most " +
+          ", ".join(f"{c} kN: {v['ray']:.1f} (ray) / {v['band']:.1f} (band)" for c, v in d["hard_core_radius_mm"].items()))
 
 
 if __name__ == "__main__":

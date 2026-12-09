@@ -10,6 +10,13 @@ them is accepted.
   `data/knee_trials_*.npy` are the repo's own gait pipeline (`walk_treadmill`, method A_filtered, rigid trunk) run on the PC by
   `emit_knee_trials.py`; `knee_trials.json` holds the commit, the model and snapshot hashes and each file's sha256.
 
+## An independent walking measurement (a1_demand.py, C17)
+
+- Lerner, Haight, DeMers, Board, Browning 2013, J. Appl. Biomech. 30(2):197-205, "The effects of walking speed on tibiofemoral loading estimated
+  via musculoskeletal modeling", Table 2, 10 healthy adults, level walking, net muscle moments by inverse dynamics: peak knee extension moment
+  0.32 (SE 0.10) N m/kg at 0.75 m/s, 0.57 (0.10) at 1.25 m/s, 0.77 (0.08) at 1.50 m/s. Read through a text extraction of the PMC copy
+  (PMC4423394). Used: linear interpolation to 1.4 m/s (0.69 N m/kg), times 64.935 kg.
+
 ## Stairs and sit-to-stand (the `[design]` rows of a4_lever.py)
 
 - Whatling, Holt 2010, Proc. IMechE Part H 224(9):1085-1093, stair climbing in 10 subjects, step 0.16 m. Peak knee flexion moment, two reported

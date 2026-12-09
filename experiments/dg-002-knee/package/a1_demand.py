@@ -14,6 +14,8 @@ import kneelib as k
 
 OUT = k.HERE / "out"
 BANDS = [(-5, 10), (10, 20), (20, 45), (45, 70), (70, 142)]  # degrees of flexion
+# An independent measurement (sources.md): Lerner et al. 2013, peak knee extension moment in level walking, mean of 10 adults, N m/kg by speed.
+LERNER = {0.75: 0.32, 1.25: 0.57, 1.50: 0.77}
 
 
 def stats(tr: dict, basis: str) -> dict:
@@ -24,6 +26,8 @@ def stats(tr: dict, basis: str) -> dict:
     p = tau * qd
     out = {
         "extension_peak_p95_max": k.p95_max(ext.max(axis=1)),
+        "extension_peak_mean_p50": [float(ext.max(axis=1).mean()), float(np.median(ext.max(axis=1)))],
+        "extension_peak_subject_mean": float(np.mean([ext.max(axis=1)[tr["subject"] == sb].mean() for sb in sorted(set(tr["subject"]))])),
         "flexion_moment_peak_p95_max": k.p95_max(flx.max(axis=1)),
         "abs_peak_p95_max": k.p95_max(k.trial_peaks(tau)),
         "rms": k.pooled_rms(tau, T),
@@ -63,6 +67,13 @@ def main() -> None:
         s["A_trials_above_D_max"] = {"count": int(over.sum()), "share": float(over.mean()), "subjects": sorted(set(tr["subject"][over]))}
         top = np.argsort(extA)[-5:][::-1]
         s["A_top5_extension"] = [{"nm": float(extA[i]), "subject": str(tr["subject"][i]), "side": str(tr["side"][i])} for i in top]
+    lit = LERNER[1.25] + (LERNER[1.50] - LERNER[1.25]) * (1.4 - 1.25) / 0.25      # linear between the two cited speeds
+    s14 = res["speeds"]["1.4"]
+    mass = float(k.load_trials("1.4")["mass"])
+    res["independent_check_1p4"] = {"literature_nm_per_kg": lit, "literature_nm_at_freyja_mass": lit * mass,
+                                    "A_subject_mean_nm": s14["A"]["extension_peak_subject_mean"], "D_subject_mean_nm": s14["D"]["extension_peak_subject_mean"]}
+    c = res["independent_check_1p4"]
+    c["A_over_literature"], c["D_over_literature"] = c["A_subject_mean_nm"] / c["literature_nm_at_freyja_mass"], c["D_subject_mean_nm"] / c["literature_nm_at_freyja_mass"]
     OUT.mkdir(exist_ok=True)
     (OUT / "a1_demand.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     for sp, s in res["speeds"].items():
@@ -79,11 +90,18 @@ def main() -> None:
         print(f"   A/D ext p95 ratio {s['A_over_D_extension_p95']:.2f}; A trials above D's max: {s['A_trials_above_D_max']['count']} "
               f"({100 * s['A_trials_above_D_max']['share']:.1f} %), subjects {len(s['A_trials_above_D_max']['subjects'])}; top5 A "
               + ", ".join(f"{r['nm']:.0f} {r['subject']}{r['side'][0]}" for r in s["A_top5_extension"]))
+        print(f"   extension peak mean/median: A {s['A']['extension_peak_mean_p50'][0]:.1f}/{s['A']['extension_peak_mean_p50'][1]:.1f}  "
+              f"D {s['D']['extension_peak_mean_p50'][0]:.1f}/{s['D']['extension_peak_mean_p50'][1]:.1f}; mean of subject means: A "
+              f"{s['A']['extension_peak_subject_mean']:.1f}  D {s['D']['extension_peak_subject_mean']:.1f}")
         for band, v in s["A"]["by_band"].items():
             d = s["D"]["by_band"][band]
             print(f"      {band:>8} deg: time {100 * v['share_of_time']:4.1f} %  ext max A {v['extension_max']:6.1f} D {d['extension_max']:6.1f}  "
                   f"flex-moment max A {v['flexion_moment_max']:5.1f} D {d['flexion_moment_max']:5.1f}  |speed| p95/max {v['speed_abs_p95']:.2f}/"
                   f"{v['speed_abs_max']:.2f}")
+
+    c = res["independent_check_1p4"]
+    print(f"independent check at 1.4 m/s: literature mean {c['literature_nm_per_kg']:.2f} N m/kg = {c['literature_nm_at_freyja_mass']:.1f} N m at Freyja's mass; "
+          f"mean of subject means here: A {c['A_subject_mean_nm']:.1f} ({c['A_over_literature']:.2f} x), D {c['D_subject_mean_nm']:.1f} ({c['D_over_literature']:.2f} x)")
 
 
 if __name__ == "__main__":

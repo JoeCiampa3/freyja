@@ -16,8 +16,13 @@ A geometry is admissible when (all stated before any result was read):
     walking: every closable adr-0009 D4 row passes on basis D at both sizing speeds;
     stairs [design]: 1.5 x STAIRS_NM <= T_rep J eta everywhere in 40..90 degrees of flexion (source and scaling in sources.md);
     sit-to-stand [design]: 1.5 x STS_NM <= T_rep J eta everywhere in 85..100 degrees.
-Among the admissible ones the reference geometry is the one with the lowest worst row on basis A. The screw is one cited 16 mm ball screw
-per lead (sources.md); its inertia is added at the port; its efficiency is [est.] with a sensitivity.
+Two reference geometries are reported per motor, each picked among the admissible ones by a rule stated here:
+    reference_A   the lowest worst row on basis A (round 1's rule; it drives the ratio up until the motor runs at its no-load speed);
+    reference_D   the lowest worst row on basis D with the motor's speeds scaled by BUS_SAG (round 2: a geometry that keeps speed in hand;
+                  the sag is [design], adr-0028 is not written, and scaling both cited speeds with the voltage is [est.]).
+A frameless kit is checked housed (kneegeom.housing's [est.] allowances); a kit with no housed position on the grid is searched again with its
+bare catalog dimensions and marked `fit_basis: bare`, which is an upper bound on fit, not a design. The screw is one cited 16 mm ball screw per
+lead (sources.md); its inertia is added at the port; its efficiency is [est.] with a sensitivity.
 """
 from __future__ import annotations
 
@@ -42,7 +47,8 @@ STS_NM = 1.00 * MASS                 # sit-to-stand, [design] 1.0 N m/kg per kne
 LIFE_STRIDES = 5e7                   # adr-0019: thighs, shanks and feet, once per stride
 ARMS = (24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0)
 THETA0 = (95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0)
-HEIGHTS = (160.0, 200.0, 240.0)
+HEIGHTS = (160.0, 200.0, 240.0, 250.0)
+BUS_SAG = 0.90
 PXS = (-10.0, 0.0, 10.0, 20.0)
 YCS = (-6.0, -3.0, 0.0, 3.0, 6.0)
 J_SCREW = math.pi / 32.0 * STEEL * (SCREW_D_MM / 1000.0) ** 4 * (SCREW_LEN_MM / 1000.0)
@@ -71,9 +77,9 @@ def lug_margin(a, theta0) -> float:
     return float(worst)
 
 
-def motor_fit(m, a, theta0, px, h) -> dict:
-    """The housed motor on the trunnion, its axis along the screw, at three flexions: the best lateral centre's worst oracle margin."""
-    od, length = g.housing(m)
+def motor_fit(m, a, theta0, px, h, bare=False) -> dict:
+    """The housed (or bare) motor on the trunnion, its axis along the screw, at three flexions: the best lateral centre's worst oracle margin."""
+    od, length = (m["od_mm"], m["length_mm"]) if bare else g.housing(m)
     kz = float(g.kjc()[2])
     best = None
     for yc in YCS:
@@ -138,50 +144,62 @@ def main() -> None:
         geoms.append((a, t0, px, h))
     res = {"schema": "dg-002-knee-a4/1", "eta_screw": ETA_SCREW, "screw_inertia_kgm2": J_SCREW, "stairs_nm": STAIRS_NM, "sts_nm": STS_NM,
            "grid": {"arms_mm": ARMS, "theta0_deg": THETA0, "heights_mm": HEIGHTS, "px_mm": PXS, "leads_mm": sorted(SCREWS)},
-           "lug_margin_mm": {f"{a:.0f}/{t0:.0f}": v for (a, t0), v in lug.items()}, "geometries_without_dead_centre_and_inside": len(geoms), "motors": {}}
+           "lug_margin_mm": {f"{a:.0f}/{t0:.0f}": v for (a, t0), v in lug.items()}, "geometries_without_dead_centre_and_inside": len(geoms), "bus_sag": BUS_SAG, "motors": {}}
     res["grid"]["yc_mm"] = YCS
     print(f"{len(geoms)} of {len(ARMS) * len(THETA0) * len(HEIGHTS) * len(PXS)} geometries have no dead centre in range and keep the lug inside t = 5 mm")
     for eid in MOTORS:
         m = k.motor(eid)
-        rows, n_adm = [], 0
+        m_sag = dict(m, w_noload=m["w_noload"] * BUS_SAG, w_rated=m["w_rated"] * BUS_SAG)
+        basis_fit = "housed"
         fits = {gm: motor_fit(m, *gm) for gm in geoms}
+        housed_best = max(f["margin_mm"] for f in fits.values())
+        if housed_best < g.SHELL_MM:
+            basis_fit = "bare"
+            fits = {gm: motor_fit(m, *gm, bare=True) for gm in geoms}
         fitting = [gm for gm in geoms if fits[gm]["margin_mm"] >= g.SHELL_MM]
+        entry = {"fit_basis": basis_fit, "housed_mm": list(g.housing(m)), "best_housed_margin_mm": housed_best, "fitting_geometries": len(fitting)}
+        print(f"{eid[9:]:26} housed {entry['housed_mm'][0]:.0f} x {entry['housed_mm'][1]:.0f} mm, best housed margin {housed_best:.1f} mm; fit basis {basis_fit}; "
+              f"{len(fitting)} trunnion geometries keep 5 mm")
+        if not fitting:
+            res["motors"][eid] = entry
+            continue
+        rows = []
         for (a, t0, px, h), lead in itertools.product(fitting, sorted(SCREWS)):
             e = evaluate(m, a, t0, px, h, lead, trs)
             adm = e["D"]["worst_u"] <= 1.0 and e["stairs_u"] <= 1.0 and e["sts_u"] <= 1.0
-            n_adm += adm
-            rows.append((adm, e["A"]["worst_u"], e["D"]["worst_u"], (a, t0, px, h, lead)))
-        best_fit = max(fits.values(), key=lambda f: f["margin_mm"])
-        if not rows:
-            res["motors"][eid] = {"scored": 0, "admissible": 0, "housing_mm": best_fit["housing_mm"], "best_motor_margin_mm": best_fit["margin_mm"]}
-            print(f"{eid[9:]:26} housed {best_fit['housing_mm'][0]:.0f} x {best_fit['housing_mm'][1]:.0f} mm: no trunnion position on the grid keeps 5 mm "
-                  f"(best margin {best_fit['margin_mm']:.1f} mm)")
-            continue
-        entry = {"scored": len(rows), "admissible": int(n_adm), "min_u_A_any": min(r[1] for r in rows), "min_u_D_any": min(r[2] for r in rows),
-                 "housing_mm": best_fit["housing_mm"], "best_motor_margin_mm": best_fit["margin_mm"]}
-        pool = [r for r in rows if r[0]] or rows
-        best = min(pool, key=lambda r: r[1] if rows[0][0] or n_adm else r[2])
-        a, t0, px, h, lead = best[3]
-        entry["reference"] = {"arm_mm": a, "theta0_deg": t0, "pivot_mm": [px, -h], "lead_mm": lead, "admissible": bool(best[0]), "motor_fit": fits[(a, t0, px, h)],
-                              **evaluate(m, a, t0, px, h, lead, trs, full=True)}
-        entry["reference"]["eta_sensitivity"] = {b: evaluate(m, a, t0, px, h, lead, trs, eta=ETA_SENS)[b]["worst_u"] for b in ("A", "D")}
-        entry["reference"]["eta_sensitivity"]["stairs_u"] = evaluate(m, a, t0, px, h, lead, trs, eta=ETA_SENS)["stairs_u"]
+            jac = lambda q, a=a, t0=t0, px=px, h=h, lead=lead: 2.0 * math.pi / (lead / 1000.0) * ds_dtheta(q, a, t0, px, h)
+            d_sag = k.worst_over_speeds(m_sag, "D", jac, ETA_SCREW, j_extra=J_SCREW)["worst_u"] if adm else float("inf")
+            rows.append({"adm": adm, "A": e["A"]["worst_u"], "D": e["D"]["worst_u"], "D_sag": d_sag, "g": (a, t0, px, h, lead)})
+        adm_rows = [r for r in rows if r["adm"]]
+        entry.update({"scored": len(rows), "admissible": len(adm_rows), "admissible_passing_A": sum(r["A"] <= 1.0 for r in adm_rows),
+                      "admissible_passing_D_at_sag": sum(r["D_sag"] <= 1.0 for r in adm_rows),
+                      "min_u_A_any": min(r["A"] for r in rows), "min_u_D_any": min(r["D"] for r in rows)})
+        print(f"   admissible {len(adm_rows)}/{len(rows)}; of those {entry['admissible_passing_A']} also pass basis A and {entry['admissible_passing_D_at_sag']} "
+              f"pass basis D at {BUS_SAG:.2f} of the bus; min worst u over the grid A {entry['min_u_A_any']:.2f} D {entry['min_u_D_any']:.2f}")
+        for name, key in (("reference_A", "A"), ("reference_D", "D_sag")):
+            if not adm_rows:
+                continue
+            best = min(adm_rows, key=lambda r: r[key])
+            a, t0, px, h, lead = best["g"]
+            r = {"arm_mm": a, "theta0_deg": t0, "pivot_mm": [px, -h], "lead_mm": lead, "motor_fit": fits[(a, t0, px, h)], "D_at_bus_sag": best["D_sag"],
+                 **evaluate(m, a, t0, px, h, lead, trs, full=True)}
+            sens = evaluate(m, a, t0, px, h, lead, trs, eta=ETA_SENS)
+            r["eta_sensitivity"] = {"A": sens["A"]["worst_u"], "D": sens["D"]["worst_u"], "stairs_u": sens["stairs_u"]}
+            entry[name] = r
+            print(f"   {name}: arm {a:.0f} theta0 {t0:.0f} pivot ({px:.0f}, {-h:.0f}) lead {lead:.0f}  motor margin {r['motor_fit']['margin_mm']:.1f} mm ({basis_fit}; "
+                  f"top at station {r['motor_fit']['top_station_mm']:.0f})  stroke {r['stroke_mm']:.0f} mm  N at 0/max/90/120/140 deg: {r['N']['at_0']:.1f}/"
+                  f"{r['N']['max']:.1f} (at {r['N']['at_max_deg']:.0f})/{r['N']['at_90']:.1f}/{r['N']['at_120']:.1f}/{r['N']['at_140']:.1f}")
+            for b in ("A", "D"):
+                x = r[b]
+                print(f"      {b}: envelope {x['envelope']:.2f} recurring {x['recurring_peak']:.2f} tail {x['tail']:.2f} thermal {x['thermal']:.2f} | life u {x['life']['u_life']:.2f} "
+                      f"(Fm {x['life']['cubic_mean_force_n']:.0f} N, {x['life']['revs_per_stride']:.1f} rev/stride) | nut force p95/max {x['life']['peak_force_p95_n']:.0f}/"
+                      f"{x['life']['peak_force_max_n']:.0f} N | heat {x['dissipation_w']['1.4']:.0f} W at 1.4, {x['dissipation_w']['1.6']:.0f} W at 1.6 | "
+                      f"max speed / no-load {x['omega_max_over_noload']:.2f}")
+            print(f"      D at {BUS_SAG:.2f} of the bus: {r['D_at_bus_sag']:.2f}  stairs u {r['stairs_u']:.2f}  sit-to-stand u {r['sts_u']:.2f}  torque at T_rep (N m) " +
+                  " ".join(f"{d}:{v:.0f}" for d, v in r["capability_nm_at_T_rep"].items()) + "  continuous " +
+                  " ".join(f"{d}:{v:.0f}" for d, v in r["continuous_nm"].items()) +
+                  f"  | at eta {ETA_SENS}: A {r['eta_sensitivity']['A']:.2f} D {r['eta_sensitivity']['D']:.2f} stairs {r['eta_sensitivity']['stairs_u']:.2f}")
         res["motors"][eid] = entry
-        r = entry["reference"]
-        print(f"{eid[9:]:26} admissible {n_adm:4d}/{len(rows)}  min worst u over the grid A {entry['min_u_A_any']:.2f} D {entry['min_u_D_any']:.2f}")
-        print(f"   reference: arm {a:.0f} theta0 {t0:.0f} pivot ({px:.0f}, {-h:.0f}) lead {lead:.0f}  admissible {best[0]}  motor margin "
-              f"{r['motor_fit']['margin_mm']:.1f} mm (housing top at station {r['motor_fit']['top_station_mm']:.0f})  stroke {r['stroke_mm']:.0f} mm  "
-              f"N at 0/max/90/120/140 deg: {r['N']['at_0']:.1f}/{r['N']['max']:.1f} (at {r['N']['at_max_deg']:.0f})/{r['N']['at_90']:.1f}/{r['N']['at_120']:.1f}/{r['N']['at_140']:.1f}")
-        for b in ("A", "D"):
-            x = r[b]
-            print(f"   {b}: envelope {x['envelope']:.2f} recurring {x['recurring_peak']:.2f} tail {x['tail']:.2f} thermal {x['thermal']:.2f} | life u {x['life']['u_life']:.2f} "
-                  f"(Fm {x['life']['cubic_mean_force_n']:.0f} N, {x['life']['revs_per_stride']:.1f} rev/stride) | nut force p95/max {x['life']['peak_force_p95_n']:.0f}/"
-                  f"{x['life']['peak_force_max_n']:.0f} N | heat {x['dissipation_w']['1.4']:.0f} W at 1.4, {x['dissipation_w']['1.6']:.0f} W at 1.6 | "
-                  f"max speed / no-load {x['omega_max_over_noload']:.2f}")
-        print(f"   stairs u {r['stairs_u']:.2f}  sit-to-stand u {r['sts_u']:.2f}  torque at T_rep (N m) " +
-              " ".join(f"{d}:{v:.0f}" for d, v in r["capability_nm_at_T_rep"].items()) + "  continuous " +
-              " ".join(f"{d}:{v:.0f}" for d, v in r["continuous_nm"].items()) +
-              f"  | at eta {ETA_SENS}: A {r['eta_sensitivity']['A']:.2f} D {r['eta_sensitivity']['D']:.2f} stairs {r['eta_sensitivity']['stairs_u']:.2f}")
     OUT.mkdir(exist_ok=True)
     (OUT / "a4_lever.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 

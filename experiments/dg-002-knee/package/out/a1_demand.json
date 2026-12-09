@@ -1,4 +1,12 @@
 {
+ "independent_check_1p4": {
+  "A_over_literature": 1.470894067038847,
+  "A_subject_mean_nm": 65.9036293077856,
+  "D_over_literature": 1.022605021552925,
+  "D_subject_mean_nm": 45.81797138143203,
+  "literature_nm_at_freyja_mass": 44.80515,
+  "literature_nm_per_kg": 0.69
+ },
  "schema": "dg-002-knee-a1/1",
  "speeds": {
   "0.5": {
@@ -56,10 +64,15 @@
       62.06
      ]
     },
+    "extension_peak_mean_p50": [
+     24.297777777777778,
+     23.685000000000002
+    ],
     "extension_peak_p95_max": [
      48.36,
      62.39
     ],
+    "extension_peak_subject_mean": 24.087939355308688,
     "flexion_moment_peak_p95_max": [
      35.12500000000001,
      58.33
@@ -172,10 +185,15 @@
       49.29
      ]
     },
+    "extension_peak_mean_p50": [
+     15.60996632996633,
+     13.84
+    ],
     "extension_peak_p95_max": [
      35.461,
      49.29
     ],
+    "extension_peak_subject_mean": 15.442364143851558,
     "flexion_moment_peak_p95_max": [
      38.12650000000001,
      45.07
@@ -275,10 +293,15 @@
       120.9
      ]
     },
+    "extension_peak_mean_p50": [
+     65.87952025586354,
+     66.84
+    ],
     "extension_peak_p95_max": [
      94.88099999999999,
      158.96
     ],
+    "extension_peak_subject_mean": 65.9036293077856,
     "flexion_moment_peak_p95_max": [
      45.6575,
      68.2
@@ -408,10 +431,15 @@
       79.75
      ]
     },
+    "extension_peak_mean_p50": [
+     45.80147121535181,
+     46.739999999999995
+    ],
     "extension_peak_p95_max": [
      67.296,
      82.82000000000001
     ],
+    "extension_peak_subject_mean": 45.81797138143203,
     "flexion_moment_peak_p95_max": [
      44.4695,
      54.61
@@ -511,10 +539,15 @@
       133.76
      ]
     },
+    "extension_peak_mean_p50": [
+     77.35290944123315,
+     76.72999999999999
+    ],
     "extension_peak_p95_max": [
      114.2815,
      174.92000000000002
     ],
+    "extension_peak_subject_mean": 77.13528417694816,
     "flexion_moment_peak_p95_max": [
      53.6075,
      88.09
@@ -641,10 +674,15 @@
       94.69
      ]
     },
+    "extension_peak_mean_p50": [
+     54.76673410404624,
+     54.575
+    ],
     "extension_peak_p95_max": [
      80.60600000000001,
      96.46000000000001
     ],
+    "extension_peak_subject_mean": 54.58692160752797,
     "flexion_moment_peak_p95_max": [
      48.8765,
      56.52
