@@ -1,0 +1,22 @@
+{
+ "boundary": "two_point",
+ "demand_basis": "a_filtered",
+ "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk; ratios continuous (the grid, then a bounded search); with_speed_margin: the same with every ratio held at or below the one that puts the fastest sample at 0.9 of the unit's zero-torque speed",
+ "units": {
+  "ake90-8": {
+   "layouts": {},
+   "t_cont_nm": 55.0,
+   "t_pk_nm": 170.0,
+   "turn_scan_2_plus_1": {
+    "-10": 0.8402,
+    "-15": 0.8413,
+    "-5": 0.8301,
+    "0": 0.8225,
+    "10": 0.8092,
+    "15": 0.8015,
+    "20": 0.7964,
+    "5": 0.8127
+   }
+  }
+ }
+}
