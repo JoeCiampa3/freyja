@@ -2,7 +2,7 @@
  "bodies": {
   "abdomen": {
    "frame_offset_mm": [
-    -43.472348005099995,
+    -43.3280404558,
     0.0,
     0.0
    ],
@@ -11,17 +11,17 @@
     "reason": "no three modules fit even with a skin margin of 0"
    },
    "without_modules": {
-    "density_remaining_inside_budget_kg_per_l": 0.6624673426160984,
-    "density_remaining_modules_additional_kg_per_l": 0.6624673426160984,
-    "density_without_modules_kg_per_l": 0.6624673426160984,
-    "free_volume_l": 4.022839811960926,
-    "inner_volume_l": 4.022839811960926,
+    "density_remaining_inside_budget_kg_per_l": 0.6635443190012572,
+    "density_remaining_modules_additional_kg_per_l": 0.6635443190012572,
+    "density_without_modules_kg_per_l": 0.6635443190012572,
+    "free_volume_l": 4.0163104764596,
+    "inner_volume_l": 4.0163104764596,
     "largest_free_sphere_centre_mm": [
      21.838696106610925,
      -0.7600000000000193,
      -125.0
     ],
-    "largest_free_sphere_mm": 181.02128459214964,
+    "largest_free_sphere_mm": 180.9683044083663,
     "module_mass_fraction_of_sheet_mass": 0.0,
     "module_mass_kg": 0.0,
     "occupied_volume_l": 0.0,
@@ -32,7 +32,7 @@
   },
   "pelvis": {
    "frame_offset_mm": [
-    -43.472348005099995,
+    -43.3280404558,
     0.0,
     0.0
    ],
@@ -55,8 +55,8 @@
       -57.0
      ]
     ],
-    "centroid_offset_from_trunk_axis_mm": 56.562165978636685,
-    "heights_tried": 1,
+    "centroid_offset_from_trunk_axis_mm": 56.41786129888664,
+    "heights_tried": 2,
     "margin_step_mm": 0.5,
     "max_skin_margin_mm": 17.0,
     "module_centre_height_mm": -57.0,
@@ -65,20 +65,20 @@
    },
    "with_modules": {
     "at_required_margin": {
-     "density_remaining_inside_budget_kg_per_l": 1.708764068067887,
-     "density_remaining_modules_additional_kg_per_l": 3.0654387534904055,
-     "density_without_modules_kg_per_l": 1.8519073573737022,
-     "free_volume_l": 3.0958047976637557,
-     "inner_volume_l": 5.12444640506117,
+     "density_remaining_inside_budget_kg_per_l": 1.7112118179829716,
+     "density_remaining_modules_additional_kg_per_l": 3.0698298965327786,
+     "density_without_modules_kg_per_l": 1.8551074177694231,
+     "free_volume_l": 3.0913764996290145,
+     "inner_volume_l": 5.115606734736016,
      "largest_free_sphere_centre_mm": [
       71.08869610661093,
       -0.3562431584425383,
       -1.0
      ],
-     "largest_free_sphere_mm": 82.39471273570143,
+     "largest_free_sphere_mm": 82.35202576751182,
      "module_mass_fraction_of_sheet_mass": 0.4425711275026343,
      "module_mass_kg": 4.199999999999999,
-     "occupied_volume_l": 2.0286416073974145,
+     "occupied_volume_l": 2.024230235107001,
      "remaining_mass_if_inside_budget_kg": 5.290000000000001,
      "required_skin_margin_mm": 5.0,
      "sheet_mass_kg": 9.49
@@ -86,17 +86,17 @@
     "feasible_at_required_margin": true
    },
    "without_modules": {
-    "density_remaining_inside_budget_kg_per_l": 1.8519073573737022,
-    "density_remaining_modules_additional_kg_per_l": 1.8519073573737022,
-    "density_without_modules_kg_per_l": 1.8519073573737022,
-    "free_volume_l": 5.12444640506117,
-    "inner_volume_l": 5.12444640506117,
+    "density_remaining_inside_budget_kg_per_l": 1.8551074177694231,
+    "density_remaining_modules_additional_kg_per_l": 1.8551074177694231,
+    "density_without_modules_kg_per_l": 1.8551074177694231,
+    "free_volume_l": 5.115606734736016,
+    "inner_volume_l": 5.115606734736016,
     "largest_free_sphere_centre_mm": [
      1.088696106610925,
      -48.35624315844254,
      -55.0
     ],
-    "largest_free_sphere_mm": 192.28156318354945,
+    "largest_free_sphere_mm": 192.26316800024694,
     "module_mass_fraction_of_sheet_mass": 0.0,
     "module_mass_kg": 0.0,
     "occupied_volume_l": 0.0,
@@ -107,7 +107,7 @@
   },
   "thorax": {
    "frame_offset_mm": [
-    -43.472348005099995,
+    -43.3280404558,
     0.0,
     0.0
    ],
@@ -116,21 +116,21 @@
     "centres_mm": [
      [
       -24.06130389338908,
-      2.930234301000013,
+      -2.766040509999982,
       -133.0
      ],
      [
       11.93869610661092,
-      -87.06976569899999,
+      87.23395949000002,
       -133.0
      ],
      [
       23.93869610661092,
-      86.93023430100001,
+      -86.76604050999998,
       -133.0
      ]
     ],
-    "centroid_offset_from_trunk_axis_mm": 47.42016912261443,
+    "centroid_offset_from_trunk_axis_mm": 47.27294367101878,
     "heights_tried": 1,
     "margin_step_mm": 0.5,
     "max_skin_margin_mm": 13.5,
@@ -140,20 +140,20 @@
    },
    "with_modules": {
     "at_required_margin": {
-     "density_remaining_inside_budget_kg_per_l": 1.04479004503468,
-     "density_remaining_modules_additional_kg_per_l": 1.3850861434562123,
-     "density_without_modules_kg_per_l": 1.1807556695345554,
-     "free_volume_l": 12.342192636006567,
-     "inner_volume_l": 14.478016444112196,
+     "density_remaining_inside_budget_kg_per_l": 1.0492370051240496,
+     "density_remaining_modules_additional_kg_per_l": 1.3909815124153257,
+     "density_without_modules_kg_per_l": 1.1850372610904398,
+     "free_volume_l": 12.289882969268174,
+     "inner_volume_l": 14.425706736233453,
      "largest_free_sphere_centre_mm": [
       33.93869610661092,
-      -27.069765698999987,
+      27.233959490000018,
       -263.0
      ],
-     "largest_free_sphere_mm": 171.8158144482827,
+     "largest_free_sphere_mm": 171.829301496481,
      "module_mass_fraction_of_sheet_mass": 0.2456858730622989,
      "module_mass_kg": 4.199999999999999,
-     "occupied_volume_l": 2.135823808105629,
+     "occupied_volume_l": 2.135823766965279,
      "remaining_mass_if_inside_budget_kg": 12.895,
      "required_skin_margin_mm": 5.0,
      "sheet_mass_kg": 17.095
@@ -161,17 +161,17 @@
     "feasible_at_required_margin": true
    },
    "without_modules": {
-    "density_remaining_inside_budget_kg_per_l": 1.1807556695345554,
-    "density_remaining_modules_additional_kg_per_l": 1.1807556695345554,
-    "density_without_modules_kg_per_l": 1.1807556695345554,
-    "free_volume_l": 14.478016444112196,
-    "inner_volume_l": 14.478016444112196,
+    "density_remaining_inside_budget_kg_per_l": 1.1850372610904398,
+    "density_remaining_modules_additional_kg_per_l": 1.1850372610904398,
+    "density_without_modules_kg_per_l": 1.1850372610904398,
+    "free_volume_l": 14.425706736233453,
+    "inner_volume_l": 14.425706736233453,
     "largest_free_sphere_centre_mm": [
-     15.93869610661092,
-     -41.06976569899999,
-     -165.0
+     13.93869610661092,
+     43.23395949000002,
+     -159.0
     ],
-    "largest_free_sphere_mm": 195.36321754498633,
+    "largest_free_sphere_mm": 195.10758589503223,
     "module_mass_fraction_of_sheet_mass": 0.0,
     "module_mass_kg": 0.0,
     "occupied_volume_l": 0.0,

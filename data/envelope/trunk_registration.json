@@ -1,20 +1,20 @@
 {
  "candidates": {
   "ansur_cervicale": {
-   "cjc_in_sheet_frame_mm": 1426.3433771924672,
-   "cjc_minus_sheet_cjc_mm": -3.4963707725326003,
-   "cjc_mm": 1426.3986291992883,
-   "head_neck_stretch_if_closed_at_stature": 0.9912269061106285,
+   "cjc_in_sheet_frame_mm": 1425.117592376349,
+   "cjc_minus_sheet_cjc_mm": -2.5757881316512794,
+   "cjc_mm": 1426.44507300817,
+   "head_neck_stretch_if_closed_at_stature": 0.999272279213373,
    "landmark": "ANSUR II female cervicale height ratio x mesh stature; CJC = cervicale - Dumas C7 offset",
    "landmark_mm": 1455.921683729627,
    "modes": {
     "slope1": {
      "exceeding_8_percent": [],
      "mesh_nodes_mm": {
-      "cjc": 1426.3986291992883,
+      "cjc": 1426.44507300817,
       "hjc": 874.2289379187658,
-      "ljc": 972.287654751821,
-      "tjc": 1099.869426114821,
+      "ljc": 972.1333949578212,
+      "tjc": 1099.5144627178213,
       "vertex": 1698.95
      },
      "monte_carlo": {
@@ -26,229 +26,11 @@
        "sd": 6.23285059088303e-16
       },
       "head_neck": {
-       "fraction_beyond_8_percent": 0.07,
-       "mean": 0.9769497251342111,
-       "p2_5": 0.9125627202202645,
-       "p97_5": 1.071466912820317,
-       "sd": 0.04308835672240385
-      },
-      "n": 200,
-      "pelvis": {
-       "fraction_beyond_8_percent": 0.0,
-       "mean": 1.0,
-       "p2_5": 1.0,
-       "p97_5": 1.0,
-       "sd": 0.0
-      },
-      "seed": 0,
-      "thorax": {
-       "fraction_beyond_8_percent": 0.24,
-       "mean": 1.018938520050705,
-       "p2_5": 0.9039311343879312,
-       "p97_5": 1.1553174422859471,
-       "sd": 0.06602261092956685
-      }
-     },
-     "stretch": {
-      "abdomen": 1.0,
-      "head_neck": 0.9787581871054141,
-      "pelvis": 1.0,
-      "thorax": 1.0107076817004577
-     }
-    },
-    "uniform": {
-     "exceeding_8_percent": [],
-     "mesh_nodes_mm": {
-      "cjc": 1426.3986291992883,
-      "hjc": 874.2289379187658,
-      "ljc": 971.6706481449025,
-      "tjc": 1098.4496474709467,
-      "vertex": 1698.95
-     },
-     "monte_carlo": {
-      "abdomen": {
-       "fraction_beyond_8_percent": 0.05,
-       "mean": 1.0101437095699397,
-       "p2_5": 0.9406257600353236,
-       "p97_5": 1.0867743361165154,
-       "sd": 0.038497635309724325
-      },
-      "head_neck": {
-       "fraction_beyond_8_percent": 0.07,
-       "mean": 0.9769497251342111,
-       "p2_5": 0.9125627202202645,
-       "p97_5": 1.071466912820317,
-       "sd": 0.04308835672240385
-      },
-      "n": 200,
-      "pelvis": {
-       "fraction_beyond_8_percent": 0.05,
-       "mean": 1.0101437095699397,
-       "p2_5": 0.9406257600353239,
-       "p97_5": 1.0867743361165152,
-       "sd": 0.03849763530972431
-      },
-      "seed": 0,
-      "thorax": {
-       "fraction_beyond_8_percent": 0.05,
-       "mean": 1.0101437095699397,
-       "p2_5": 0.9406257600353238,
-       "p97_5": 1.086774336116515,
-       "sd": 0.0384976353097243
-      }
-     },
-     "stretch": {
-      "abdomen": 1.00633205847359,
-      "head_neck": 0.9787581871054141,
-      "pelvis": 1.0063320584735898,
-      "thorax": 1.0063320584735906
-     }
-    }
-   },
-   "neck_plane_above_cjc_mm": 46.60137080071172,
-   "offset_to_cjc_mm": -29.52305453033866,
-   "sd_mm": 11.594380909597719
-  },
-  "ansur_suprasternale": {
-   "cjc_in_sheet_frame_mm": 1423.9315655683822,
-   "cjc_minus_sheet_cjc_mm": -5.908182396617576,
-   "cjc_mm": 1423.9868175752033,
-   "head_neck_stretch_if_closed_at_stature": 0.9825324599917659,
-   "landmark": "ANSUR II female suprasternale height ratio x mesh stature; CJC = suprasternale + Dumas SUP offset",
-   "landmark_mm": 1387.08299941228,
-   "modes": {
-    "slope1": {
-     "exceeding_8_percent": [],
-     "mesh_nodes_mm": {
-      "cjc": 1423.9868175752033,
-      "hjc": 874.2289379187658,
-      "ljc": 972.287654751821,
-      "tjc": 1099.869426114821,
-      "vertex": 1698.95
-     },
-     "monte_carlo": {
-      "abdomen": {
-       "fraction_beyond_8_percent": 0.0,
-       "mean": 1.0,
-       "p2_5": 0.9999999999999991,
-       "p97_5": 1.0000000000000009,
-       "sd": 6.23285059088303e-16
-      },
-      "head_neck": {
-       "fraction_beyond_8_percent": 0.125,
-       "mean": 0.9683857839636909,
-       "p2_5": 0.9023974456780771,
-       "p97_5": 1.0656426046619443,
-       "sd": 0.04424924508038382
-      },
-      "n": 200,
-      "pelvis": {
-       "fraction_beyond_8_percent": 0.0,
-       "mean": 1.0,
-       "p2_5": 1.0,
-       "p97_5": 1.0,
-       "sd": 0.0
-      },
-      "seed": 0,
-      "thorax": {
-       "fraction_beyond_8_percent": 0.27,
-       "mean": 1.0269022786340942,
-       "p2_5": 0.9081246548558284,
-       "p97_5": 1.1687528703570802,
-       "sd": 0.06814636588732269
-      }
-     },
-     "stretch": {
-      "abdomen": 1.0,
-      "head_neck": 0.9701731090887425,
-      "pelvis": 1.0,
-      "thorax": 1.0182285263064625
-     }
-    },
-    "uniform": {
-     "exceeding_8_percent": [],
-     "mesh_nodes_mm": {
-      "cjc": 1423.9868175752033,
-      "hjc": 874.2289379187658,
-      "ljc": 971.2450343288867,
-      "tjc": 1097.4702780448479,
-      "vertex": 1698.95
-     },
-     "monte_carlo": {
-      "abdomen": {
-       "fraction_beyond_8_percent": 0.055,
-       "mean": 1.014730971095812,
-       "p2_5": 0.9433179664834858,
-       "p97_5": 1.093799267829995,
-       "sd": 0.03946937661762046
-      },
-      "head_neck": {
-       "fraction_beyond_8_percent": 0.125,
-       "mean": 0.9683857839636909,
-       "p2_5": 0.9023974456780771,
-       "p97_5": 1.0656426046619443,
-       "sd": 0.04424924508038382
-      },
-      "n": 200,
-      "pelvis": {
-       "fraction_beyond_8_percent": 0.055,
-       "mean": 1.0147309710958117,
-       "p2_5": 0.9433179664834859,
-       "p97_5": 1.0937992678299957,
-       "sd": 0.03946937661762053
-      },
-      "seed": 0,
-      "thorax": {
-       "fraction_beyond_8_percent": 0.055,
-       "mean": 1.0147309710958117,
-       "p2_5": 0.943317966483486,
-       "p97_5": 1.0937992678299957,
-       "sd": 0.03946937661762046
-      }
-     },
-     "stretch": {
-      "abdomen": 1.0107468807910667,
-      "head_neck": 0.9701731090887425,
-      "pelvis": 1.0107468807910678,
-      "thorax": 1.0107468807910671
-     }
-    }
-   },
-   "neck_plane_above_cjc_mm": 49.013182424796696,
-   "offset_to_cjc_mm": 36.90381816292332,
-   "sd_mm": 12.111116078569024
-  },
-  "nape_as_cjc": {
-   "cjc_in_sheet_frame_mm": 1426.884747993179,
-   "cjc_minus_sheet_cjc_mm": -2.9549999718208255,
-   "cjc_mm": 1426.94,
-   "head_neck_stretch_if_closed_at_stature": 0.9931997060218383,
-   "landmark": "nape vertex 1491 taken as the CJC (diagnostic)",
-   "landmark_mm": 1426.94,
-   "modes": {
-    "slope1": {
-     "exceeding_8_percent": [],
-     "mesh_nodes_mm": {
-      "cjc": 1426.94,
-      "hjc": 874.2289379187658,
-      "ljc": 972.287654751821,
-      "tjc": 1099.869426114821,
-      "vertex": 1698.95
-     },
-     "monte_carlo": {
-      "abdomen": {
-       "fraction_beyond_8_percent": 0.0,
-       "mean": 1.0,
-       "p2_5": 0.9999999999999991,
-       "p97_5": 1.0000000000000009,
-       "sd": 6.23285059088303e-16
-      },
-      "head_neck": {
-       "fraction_beyond_8_percent": 0.06,
-       "mean": 0.9788942814643653,
-       "p2_5": 0.9142558943010852,
-       "p97_5": 1.0738018535501737,
-       "sd": 0.043261478207703
+       "fraction_beyond_8_percent": 0.08,
+       "mean": 0.9755791059069403,
+       "p2_5": 0.911271916141447,
+       "p97_5": 1.0699809486929008,
+       "sd": 0.04303536058217699
       },
       "n": 200,
       "pelvis": {
@@ -261,90 +43,87 @@
       "seed": 0,
       "thorax": {
        "fraction_beyond_8_percent": 0.23,
-       "mean": 1.0172311710633846,
-       "p2_5": 0.902592769705756,
-       "p97_5": 1.1531320578061726,
-       "sd": 0.06580100328739116
+       "mean": 1.0160710930199122,
+       "p2_5": 0.9015179587457928,
+       "p97_5": 1.1518813422884544,
+       "sd": 0.06575458522967892
       }
      },
      "stretch": {
       "abdomen": 1.0,
-      "head_neck": 0.9807061710157721,
+      "head_neck": 0.977385016594527,
       "pelvis": 1.0,
-      "thorax": 1.0090347472617889
+      "thorax": 1.007878699793096
      }
     },
     "uniform": {
      "exceeding_8_percent": [],
      "mesh_nodes_mm": {
-      "cjc": 1426.94,
+      "cjc": 1426.44507300817,
       "hjc": 874.2289379187658,
-      "ljc": 971.7661841685576,
-      "tjc": 1098.6694830522601,
+      "ljc": 971.678844111059,
+      "tjc": 1098.468507005919,
       "vertex": 1698.95
      },
      "monte_carlo": {
       "abdomen": {
        "fraction_beyond_8_percent": 0.05,
-       "mean": 1.0091491151220544,
-       "p2_5": 0.9397645345164233,
-       "p97_5": 1.085624859382288,
-       "sd": 0.03842185567870902
+       "mean": 1.0084693469706745,
+       "p2_5": 0.9390721973835312,
+       "p97_5": 1.0849661382754752,
+       "sd": 0.038430573615368405
       },
       "head_neck": {
-       "fraction_beyond_8_percent": 0.06,
-       "mean": 0.9788942814643653,
-       "p2_5": 0.9142558943010852,
-       "p97_5": 1.0738018535501737,
-       "sd": 0.043261478207703
+       "fraction_beyond_8_percent": 0.08,
+       "mean": 0.9755791059069403,
+       "p2_5": 0.911271916141447,
+       "p97_5": 1.0699809486929008,
+       "sd": 0.04303536058217699
       },
       "n": 200,
       "pelvis": {
        "fraction_beyond_8_percent": 0.05,
-       "mean": 1.0091491151220544,
-       "p2_5": 0.9397645345164234,
-       "p97_5": 1.0856248593822873,
-       "sd": 0.03842185567870901
+       "mean": 1.0084693469706743,
+       "p2_5": 0.939072197383532,
+       "p97_5": 1.084966138275474,
+       "sd": 0.03843057361536833
       },
       "seed": 0,
       "thorax": {
        "fraction_beyond_8_percent": 0.05,
-       "mean": 1.0091491151220544,
-       "p2_5": 0.9397645345164234,
-       "p97_5": 1.0856248593822873,
-       "sd": 0.03842185567870898
+       "mean": 1.0084693469706745,
+       "p2_5": 0.9390721973835319,
+       "p97_5": 1.0849661382754745,
+       "sd": 0.038430573615368335
       }
      },
      "stretch": {
-      "abdomen": 1.0053463738552546,
-      "head_neck": 0.9807061710157721,
-      "pelvis": 1.0053463738552546,
-      "thorax": 1.0053463738552537
+      "abdomen": 1.0046644564835734,
+      "head_neck": 0.977385016594527,
+      "pelvis": 1.0046644564835732,
+      "thorax": 1.0046644564835725
      }
     }
    },
-   "neck_plane_above_cjc_mm": 46.059999999999945,
-   "offset_to_cjc_mm": 0.0,
+   "neck_plane_above_cjc_mm": 46.554926991829916,
+   "offset_to_cjc_mm": -29.476610721456872,
    "sd_mm": 11.594380909597719
   },
-  "nape_c7": {
-   "cjc_in_sheet_frame_mm": 1397.3616934628403,
-   "cjc_minus_sheet_cjc_mm": -32.478054502159466,
-   "cjc_mm": 1397.4169454696614,
-   "head_neck_stretch_if_closed_at_stature": 0.8959556770842122,
-   "landmark": "nape vertex 1491 as the C7 proxy; CJC = nape - Dumas C7 offset",
-   "landmark_mm": 1426.94,
+  "ansur_suprasternale": {
+   "cjc_in_sheet_frame_mm": 1422.60128218228,
+   "cjc_minus_sheet_cjc_mm": -5.092098325720144,
+   "cjc_mm": 1423.9287628141012,
+   "head_neck_stretch_if_closed_at_stature": 0.9901294251975743,
+   "landmark": "ANSUR II female suprasternale height ratio x mesh stature; CJC = suprasternale + Dumas SUP offset",
+   "landmark_mm": 1387.08299941228,
    "modes": {
     "slope1": {
-     "exceeding_8_percent": [
-      "thorax",
-      "head_neck"
-     ],
+     "exceeding_8_percent": [],
      "mesh_nodes_mm": {
-      "cjc": 1397.4169454696614,
+      "cjc": 1423.9287628141012,
       "hjc": 874.2289379187658,
-      "ljc": 972.287654751821,
-      "tjc": 1099.869426114821,
+      "ljc": 972.1333949578212,
+      "tjc": 1099.5144627178213,
       "vertex": 1698.95
      },
      "monte_carlo": {
@@ -356,11 +135,11 @@
        "sd": 6.23285059088303e-16
       },
       "head_neck": {
-       "fraction_beyond_8_percent": 0.865,
-       "mean": 0.8830595788809649,
-       "p2_5": 0.8302492152259696,
-       "p97_5": 0.9597455096994141,
-       "sd": 0.03515045252782425
+       "fraction_beyond_8_percent": 0.125,
+       "mean": 0.9666582365121585,
+       "p2_5": 0.9008009455886666,
+       "p97_5": 1.0637195110149726,
+       "sd": 0.04416081735506422
       },
       "n": 200,
       "pelvis": {
@@ -372,18 +151,239 @@
       },
       "seed": 0,
       "thorax": {
-       "fraction_beyond_8_percent": 0.645,
-       "mean": 1.1195779615680397,
-       "p2_5": 0.9818722058989362,
-       "p97_5": 1.2857660926709773,
-       "sd": 0.07975132278212588
+       "fraction_beyond_8_percent": 0.275,
+       "mean": 1.0243363384788085,
+       "p2_5": 0.9059558866963464,
+       "p97_5": 1.1656885720911014,
+       "sd": 0.06791272262980304
       }
      },
      "stretch": {
       "abdomen": 1.0,
-      "head_neck": 0.8846853821499029,
+      "head_neck": 0.968442420357406,
       "pelvis": 1.0,
-      "thorax": 1.1091524962889296
+      "thorax": 1.0156962819586217
+     }
+    },
+    "uniform": {
+     "exceeding_8_percent": [],
+     "mesh_nodes_mm": {
+      "cjc": 1423.9287628141012,
+      "hjc": 874.2289379187658,
+      "ljc": 971.234789370929,
+      "tjc": 1097.4467036254073,
+      "vertex": 1698.95
+     },
+     "monte_carlo": {
+      "abdomen": {
+       "fraction_beyond_8_percent": 0.055,
+       "mean": 1.0132422427509793,
+       "p2_5": 0.9419268304343186,
+       "p97_5": 1.0922033862850948,
+       "sd": 0.03941565721287933
+      },
+      "head_neck": {
+       "fraction_beyond_8_percent": 0.125,
+       "mean": 0.9666582365121585,
+       "p2_5": 0.9008009455886666,
+       "p97_5": 1.0637195110149726,
+       "sd": 0.04416081735506422
+      },
+      "n": 200,
+      "pelvis": {
+       "fraction_beyond_8_percent": 0.055,
+       "mean": 1.0132422427509793,
+       "p2_5": 0.9419268304343191,
+       "p97_5": 1.0922033862850968,
+       "sd": 0.03941565721287931
+      },
+      "seed": 0,
+      "thorax": {
+       "fraction_beyond_8_percent": 0.055,
+       "mean": 1.0132422427509793,
+       "p2_5": 0.9419268304343198,
+       "p97_5": 1.0922033862850968,
+       "sd": 0.03941565721287935
+      }
+     },
+     "stretch": {
+      "abdomen": 1.0092634163139655,
+      "head_neck": 0.968442420357406,
+      "pelvis": 1.009263416313967,
+      "thorax": 1.009263416313967
+     }
+    }
+   },
+   "neck_plane_above_cjc_mm": 49.07123718589878,
+   "offset_to_cjc_mm": 36.84576340182109,
+   "sd_mm": 12.111116078569024
+  },
+  "nape_as_cjc": {
+   "cjc_in_sheet_frame_mm": 1425.612519368179,
+   "cjc_minus_sheet_cjc_mm": -2.080861139821309,
+   "cjc_mm": 1426.94,
+   "head_neck_stretch_if_closed_at_stature": 1.0010904727473247,
+   "landmark": "nape vertex 1491 taken as the CJC (diagnostic)",
+   "landmark_mm": 1426.94,
+   "modes": {
+    "slope1": {
+     "exceeding_8_percent": [],
+     "mesh_nodes_mm": {
+      "cjc": 1426.94,
+      "hjc": 874.2289379187658,
+      "ljc": 972.1333949578212,
+      "tjc": 1099.5144627178213,
+      "vertex": 1698.95
+     },
+     "monte_carlo": {
+      "abdomen": {
+       "fraction_beyond_8_percent": 0.0,
+       "mean": 1.0,
+       "p2_5": 0.9999999999999991,
+       "p97_5": 1.0000000000000009,
+       "sd": 6.23285059088303e-16
+      },
+      "head_neck": {
+       "fraction_beyond_8_percent": 0.07,
+       "mean": 0.9773543466672234,
+       "p2_5": 0.9128176445413462,
+       "p97_5": 1.0721126161413663,
+       "sd": 0.04319342197637211
+      },
+      "n": 200,
+      "pelvis": {
+       "fraction_beyond_8_percent": 0.0,
+       "mean": 1.0,
+       "p2_5": 1.0,
+       "p97_5": 1.0,
+       "sd": 0.0
+      },
+      "seed": 0,
+      "thorax": {
+       "fraction_beyond_8_percent": 0.23,
+       "mean": 1.0145163321042654,
+       "p2_5": 0.9002988613327524,
+       "p97_5": 1.1498918499473245,
+       "sd": 0.06555302213943534
+      }
+     },
+     "stretch": {
+      "abdomen": 1.0,
+      "head_neck": 0.979163385868167,
+      "pelvis": 1.0,
+      "thorax": 1.0063552194404066
+     }
+    },
+    "uniform": {
+     "exceeding_8_percent": [],
+     "mesh_nodes_mm": {
+      "cjc": 1426.94,
+      "hjc": 874.2289379187658,
+      "ljc": 971.7661841684408,
+      "tjc": 1098.669483051937,
+      "vertex": 1698.95
+     },
+     "monte_carlo": {
+      "abdomen": {
+       "fraction_beyond_8_percent": 0.045,
+       "mean": 1.0075615853284463,
+       "p2_5": 0.9382861561725642,
+       "p97_5": 1.083917022767137,
+       "sd": 0.03836141283661388
+      },
+      "head_neck": {
+       "fraction_beyond_8_percent": 0.07,
+       "mean": 0.9773543466672234,
+       "p2_5": 0.9128176445413462,
+       "p97_5": 1.0721126161413663,
+       "sd": 0.04319342197637211
+      },
+      "n": 200,
+      "pelvis": {
+       "fraction_beyond_8_percent": 0.045,
+       "mean": 1.007561585328446,
+       "p2_5": 0.9382861561725646,
+       "p97_5": 1.083917022767138,
+       "sd": 0.03836141283661398
+      },
+      "seed": 0,
+      "thorax": {
+       "fraction_beyond_8_percent": 0.045,
+       "mean": 1.007561585328446,
+       "p2_5": 0.9382861561725641,
+       "p97_5": 1.0839170227671382,
+       "sd": 0.038361412836614005
+      }
+     },
+     "stretch": {
+      "abdomen": 1.0037648262945662,
+      "head_neck": 0.979163385868167,
+      "pelvis": 1.0037648262945673,
+      "thorax": 1.0037648262945666
+     }
+    }
+   },
+   "neck_plane_above_cjc_mm": 46.059999999999945,
+   "offset_to_cjc_mm": 0.0,
+   "sd_mm": 11.594380909597719
+  },
+  "nape_c7": {
+   "cjc_in_sheet_frame_mm": 1396.135908646722,
+   "cjc_minus_sheet_cjc_mm": -31.557471861278145,
+   "cjc_mm": 1397.4633892785432,
+   "head_neck_stretch_if_closed_at_stature": 0.9032129779838998,
+   "landmark": "nape vertex 1491 as the C7 proxy; CJC = nape - Dumas C7 offset",
+   "landmark_mm": 1426.94,
+   "modes": {
+    "slope1": {
+     "exceeding_8_percent": [
+      "thorax",
+      "head_neck"
+     ],
+     "mesh_nodes_mm": {
+      "cjc": 1397.4633892785432,
+      "hjc": 874.2289379187658,
+      "ljc": 972.1333949578212,
+      "tjc": 1099.5144627178213,
+      "vertex": 1698.95
+     },
+     "monte_carlo": {
+      "abdomen": {
+       "fraction_beyond_8_percent": 0.0,
+       "mean": 1.0,
+       "p2_5": 0.9999999999999991,
+       "p97_5": 1.0000000000000009,
+       "sd": 6.23285059088303e-16
+      },
+      "head_neck": {
+       "fraction_beyond_8_percent": 0.875,
+       "mean": 0.8818061900903327,
+       "p2_5": 0.8290629590092409,
+       "p97_5": 0.9583958410327965,
+       "sd": 0.03510604181862914
+      },
+      "n": 200,
+      "pelvis": {
+       "fraction_beyond_8_percent": 0.0,
+       "mean": 1.0,
+       "p2_5": 1.0,
+       "p97_5": 1.0,
+       "sd": 0.0
+      },
+      "seed": 0,
+      "thorax": {
+       "fraction_beyond_8_percent": 0.64,
+       "mean": 1.1162889606439714,
+       "p2_5": 0.9791582338833191,
+       "p97_5": 1.2817389371304662,
+       "sd": 0.07940764714280509
+      }
+     },
+     "stretch": {
+      "abdomen": 1.0,
+      "head_neck": 0.8834297216471527,
+      "pelvis": 1.0,
+      "thorax": 1.105915709197384
      }
     },
     "uniform": {
@@ -391,70 +391,70 @@
       "head_neck"
      ],
      "mesh_nodes_mm": {
-      "cjc": 1397.4169454696614,
+      "cjc": 1397.4633892785432,
       "hjc": 874.2289379187658,
-      "ljc": 966.5562333690775,
-      "tjc": 1086.6809941158451,
+      "ljc": 966.5644293352401,
+      "tjc": 1086.6998536508347,
       "vertex": 1698.95
      },
      "monte_carlo": {
       "abdomen": {
-       "fraction_beyond_8_percent": 0.4,
-       "mean": 1.0664142310841256,
-       "p2_5": 0.9891535294178933,
-       "p97_5": 1.1520769687675425,
-       "sd": 0.04290684960006029
+       "fraction_beyond_8_percent": 0.36,
+       "mean": 1.064641567586609,
+       "p2_5": 0.9875158118967019,
+       "p97_5": 1.1501538419085755,
+       "sd": 0.0428317015429171
       },
       "head_neck": {
-       "fraction_beyond_8_percent": 0.865,
-       "mean": 0.8830595788809649,
-       "p2_5": 0.8302492152259696,
-       "p97_5": 0.9597455096994141,
-       "sd": 0.03515045252782425
+       "fraction_beyond_8_percent": 0.875,
+       "mean": 0.8818061900903327,
+       "p2_5": 0.8290629590092409,
+       "p97_5": 0.9583958410327965,
+       "sd": 0.03510604181862914
       },
       "n": 200,
       "pelvis": {
-       "fraction_beyond_8_percent": 0.4,
-       "mean": 1.0664142310841256,
-       "p2_5": 0.989153529417894,
-       "p97_5": 1.1520769687675427,
-       "sd": 0.0429068496000603
+       "fraction_beyond_8_percent": 0.36,
+       "mean": 1.0646415675866092,
+       "p2_5": 0.987515811896702,
+       "p97_5": 1.1501538419085735,
+       "sd": 0.04283170154291712
       },
       "seed": 0,
       "thorax": {
-       "fraction_beyond_8_percent": 0.4,
-       "mean": 1.0664142310841256,
-       "p2_5": 0.9891535294178938,
-       "p97_5": 1.1520769687675425,
-       "sd": 0.04290684960006024
+       "fraction_beyond_8_percent": 0.36,
+       "mean": 1.064641567586609,
+       "p2_5": 0.9875158118967017,
+       "p97_5": 1.1501538419085735,
+       "sd": 0.042831701542917135
       }
      },
      "stretch": {
-      "abdomen": 1.0620772151376208,
-      "head_neck": 0.8846853821499029,
-      "pelvis": 1.0620772151376192,
-      "thorax": 1.0620772151376192
+      "abdomen": 1.0603122974400225,
+      "head_neck": 0.8834297216471527,
+      "pelvis": 1.0603122974400234,
+      "thorax": 1.0603122974400232
      }
     }
    },
-   "neck_plane_above_cjc_mm": 75.58305453033859,
-   "offset_to_cjc_mm": -29.52305453033866,
+   "neck_plane_above_cjc_mm": 75.53661072145678,
+   "offset_to_cjc_mm": -29.476610721456872,
    "sd_mm": 11.594380909597719
   }
  },
  "generated_by": "fy envelope trunk",
- "inputs": "mesh, snapshot, ANSUR II ratios, Dumas 2015 Table 1 (inputs sha256:063c465040bd)",
+ "inputs": "mesh, snapshot, ANSUR II ratios, Dumas 2015 Table 1 (inputs sha256:159732eaa2c1)",
  "mesh": {
-  "c7_above_cjc_mm": 29.52305453033866,
+  "c7_above_cjc_mm": 29.476610721456872,
   "frame_note": "mesh heights are above the sole; the mesh-to-sheet map is slope 1 above the HJC node",
   "hjc_mm": 874.2289379187658,
   "hjc_sd_mm": 17.160909987450445,
   "nape_vertex_id": 1491,
   "nape_vertex_mm": 1426.94,
   "neck_plane_mm": 1473.0,
-  "sheet_cjc_in_mesh_frame_mm": 1429.894999971821,
+  "sheet_cjc_in_mesh_frame_mm": 1429.0208611398216,
   "stature_mm": 1698.95,
-  "sup_below_cjc_mm": 36.90381816292332
+  "sup_below_cjc_mm": 36.84576340182109
  },
  "mesh_file": "data/makehuman/freyja-body-v3.obj",
  "monte_carlo": {
@@ -468,17 +468,17 @@
  "schema": "trunk-registration/1",
  "sheet": {
   "lengths_mm": {
-   "abdomen": 127.581771363,
-   "head_neck": 266.76188557800003,
-   "hjc_to_ljc": 98.0587168330552,
-   "thorax": 330.025573857
+   "abdomen": 127.38106776,
+   "head_neck": 266.34223259,
+   "hjc_to_ljc": 97.90445703905539,
+   "thorax": 329.506398422
   },
   "nodes_mm": {
-   "cjc": 1429.8397479649998,
-   "hjc": 874.1736859119447,
-   "ljc": 972.232402745,
-   "tjc": 1099.8141741079999,
-   "vertex": 1696.601633543
+   "cjc": 1427.6933805080002,
+   "hjc": 872.9014572869447,
+   "ljc": 970.8059143260001,
+   "tjc": 1098.1869820860002,
+   "vertex": 1694.0356130980003
   },
   "target_stature_mm": 1700.0
  },
@@ -486,12 +486,12 @@
   "dumas_hjc_ahead_of_ljc_ref_mm": 54.0,
   "dumas_hjc_below_ljc_ref_mm": 93.0,
   "note": "shortfall = vertical drop LJC to HJC at the design tilt minus the same drop in the zero pose (pelvis upright), both in the sheet's frame",
-  "shortfall_mm": 3.3983664570000656,
+  "shortfall_mm": 5.96438690199966,
   "stature_mm": 1700.0,
   "tilt_deg": 12.0,
-  "vertical_drop_at_tilt_mm": 107.7538329588355,
-  "zero_pose_drop_mm": 98.0587168330552,
-  "zero_pose_vertex_mm": 1696.601633543
+  "vertical_drop_at_tilt_mm": 107.58432141955066,
+  "zero_pose_drop_mm": 97.90445703905539,
+  "zero_pose_vertex_mm": 1694.0356130980003
  },
  "stop_and_ask": false
 }

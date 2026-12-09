@@ -2,16 +2,16 @@
  "arguments": {},
  "baseline_mesh": "data/makehuman/freyja-body-v3.obj",
  "generated_by": "analysis/fall_room.py",
- "inputs": "sha256:78a27e99e297",
+ "inputs": "sha256:86c5be054c11",
  "registry_ties": {
   "pelvis": {
-   "ledger_inner_volume_t5_l": 5.1244,
-   "reserved_inner_volume_l": 5.1244,
+   "ledger_inner_volume_t5_l": 5.1156,
+   "reserved_inner_volume_l": 5.1156,
    "ties": true
   },
   "thorax": {
-   "ledger_inner_volume_t5_l": 14.478,
-   "reserved_inner_volume_l": 14.478,
+   "ledger_inner_volume_t5_l": 14.4257,
+   "reserved_inner_volume_l": 14.4257,
    "ties": true
   }
  },
@@ -57,86 +57,86 @@
    ],
    "outcome": "answered",
    "ray_origin_mm": [
-    0.19,
-    -85.82
+    0.69,
+    -85.52
    ],
    "reading_a": {
     "beside_the_ray": {
-     "gap_mm": 38.75,
+     "gap_mm": 32.75,
      "occupant": "part.spine.m1"
     },
-    "claim_released_kg": 0.0,
+    "claim_released_kg": 0.15,
     "clearance_mm": 5.0,
     "label": "ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side",
-    "lowest_cap_kN": 40,
-    "occupant": "part.spine.m2",
+    "lowest_cap_kN": 20,
+    "occupant": "part.spine.m3",
     "occupant_file": "data/envelope/reserved/thorax.yaml",
     "occupant_status": "reserved",
-    "room_mm": 56.28,
-    "s_res_mm": 29,
-    "skin_to_occupant_mm": 66.28
+    "room_mm": 68.37,
+    "s_res_mm": 57,
+    "skin_to_occupant_mm": 78.37
    },
    "reading_b": {
     "claim_released_kg": 0.15,
     "lowest_cap_kN": 20,
-    "room_mm": 94.51,
+    "room_mm": 95.1,
     "s_res_mm": 57
    },
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 85.75,
-     "reading_a_mm": 51.28,
-     "reading_b_mm": 89.51
+     "cheb_r_mm": 85.85,
+     "reading_a_mm": 63.37,
+     "reading_b_mm": 90.1
     },
     "t3": {
-     "cheb_r_mm": 93.59,
-     "reading_a_mm": 58.28,
-     "reading_b_mm": 96.51
+     "cheb_r_mm": 93.69,
+     "reading_a_mm": 70.37,
+     "reading_b_mm": 97.1
     },
     "t5": {
-     "cheb_r_mm": 91.34,
-     "reading_a_mm": 56.28,
-     "reading_b_mm": 94.51
+     "cheb_r_mm": 91.41,
+     "reading_a_mm": 68.37,
+     "reading_b_mm": 95.1
     },
     "t8": {
-     "cheb_r_mm": 88.0,
-     "reading_a_mm": 53.28,
-     "reading_b_mm": 91.51
+     "cheb_r_mm": 88.03,
+     "reading_a_mm": 65.37,
+     "reading_b_mm": 92.1
     }
    },
-   "skin_depth_mm": 99.51,
+   "skin_depth_mm": 100.1,
    "sources": [
     {
      "column": "right_half_cheb_centre_mm",
      "file": "data/envelope/cache/thorax.npz",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "489fb4b0b332cf14201e48cdcfcf5c27c79f04274974bbdb14fb137274e07dab",
+     "sha256": "678e714786b300c868b30c4bdbd867129667b4dfb3890d318e1d70e50910b905",
      "shell_mm": 5.0,
      "station_mm": 100.0,
      "value_mm": [
-      0.19,
-      -85.82
+      0.69,
+      -85.52
      ]
     },
     {
      "column": "right_half_r_post_mm",
      "file": "data/envelope/cache/thorax.npz",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "489fb4b0b332cf14201e48cdcfcf5c27c79f04274974bbdb14fb137274e07dab",
+     "sha256": "678e714786b300c868b30c4bdbd867129667b4dfb3890d318e1d70e50910b905",
      "shell_mm": 5.0,
      "station_mm": 100.0,
-     "value_mm": 99.51
+     "value_mm": 100.1
     },
     {
      "column": "hw_post_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 100.0,
-     "value_mm": 89.14
+     "value_mm": 89.13
     }
    ],
    "station": {
@@ -145,7 +145,7 @@
     "point_mm": [
      -100.06,
      -82.45,
-     -99.71
+     -99.47
     ],
     "section_station_mm": 100.0,
     "segment": "thorax",
@@ -154,7 +154,7 @@
    "variants": [
     {
      "beside_the_ray": {
-      "gap_mm": 36.93,
+      "gap_mm": 36.77,
       "occupant": "part.spine.m3"
      },
      "claim_released_kg": null,
@@ -164,20 +164,20 @@
      "occupant": "part.spine.m1",
      "occupant_file": "data/envelope/reserved/thorax.yaml",
      "occupant_status": "reserved",
-     "room_mm": 10.17,
+     "room_mm": 10.15,
      "s_res_mm": null,
-     "skin_to_occupant_mm": 20.17
+     "skin_to_occupant_mm": 20.15
     },
     {
      "beside_the_ray": {
-      "gap_mm": 57.82,
+      "gap_mm": 57.52,
       "occupant": "part.spine.corridor"
      },
      "claim_released_kg": 0.15,
      "label": "spine modules not in this body: the support-vertex ray",
      "lowest_cap_kN": 20,
      "occupant": null,
-     "room_mm": 94.51,
+     "room_mm": 95.1,
      "s_res_mm": 57,
      "skin_to_occupant_mm": null
     },
@@ -190,12 +190,12 @@
      "occupant": "part.spine.corridor",
      "occupant_file": "data/envelope/corridor/thorax.yaml",
      "occupant_status": "reserved",
-     "room_mm": 51.14,
+     "room_mm": 51.13,
      "s_res_mm": 29,
-     "skin_to_occupant_mm": 56.14
+     "skin_to_occupant_mm": 56.13
     }
    ],
-   "vertex_minus_ledger_mm": 0.74
+   "vertex_minus_ledger_mm": 0.65
   },
   "buttock": {
    "not_in_a_file": [
@@ -204,7 +204,7 @@
    ],
    "outcome": "answered",
    "ray_origin_mm": [
-    12.84,
+    13.34,
     -79.61
    ],
    "reading_a": {
@@ -219,71 +219,71 @@
     "occupant": "part.spine.m2",
     "occupant_file": "data/envelope/reserved/pelvis.yaml",
     "occupant_status": "reserved",
-    "room_mm": 82.79,
+    "room_mm": 82.82,
     "s_res_mm": 57,
-    "skin_to_occupant_mm": 92.79
+    "skin_to_occupant_mm": 92.82
    },
    "reading_b": {
     "claim_released_kg": 0.25,
     "lowest_cap_kN": 10,
-    "room_mm": 116.29,
+    "room_mm": 116.82,
     "s_res_mm": 113
    },
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 91.6,
-     "reading_a_mm": 77.79,
-     "reading_b_mm": 111.29
+     "cheb_r_mm": 91.56,
+     "reading_a_mm": 77.82,
+     "reading_b_mm": 111.82
     },
     "t3": {
      "cheb_r_mm": 98.65,
-     "reading_a_mm": 84.79,
-     "reading_b_mm": 118.29
+     "reading_a_mm": 84.82,
+     "reading_b_mm": 118.82
     },
     "t5": {
      "cheb_r_mm": 96.63,
-     "reading_a_mm": 82.79,
-     "reading_b_mm": 116.29
+     "reading_a_mm": 82.82,
+     "reading_b_mm": 116.82
     },
     "t8": {
-     "cheb_r_mm": 93.59,
-     "reading_a_mm": 79.79,
-     "reading_b_mm": 113.29
+     "cheb_r_mm": 93.51,
+     "reading_a_mm": 79.82,
+     "reading_b_mm": 113.82
     }
    },
-   "skin_depth_mm": 121.29,
+   "skin_depth_mm": 121.82,
    "sources": [
     {
      "column": "right_half_cheb_centre_mm",
      "file": "data/envelope/cache/pelvis.npz",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "1e0c0b2ebd981341420a4d1ae2a90500d1ef59227475192cd0ee03efeca8e41e",
+     "sha256": "01fe48918c6955a783f3494449185b660fd49bf65f18cac380d5982591779a61",
      "shell_mm": 5.0,
      "station_mm": 70.0,
      "value_mm": [
-      12.84,
+      13.34,
       -79.61
      ]
     },
     {
      "column": "right_half_r_post_mm",
      "file": "data/envelope/cache/pelvis.npz",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
-     "sha256": "1e0c0b2ebd981341420a4d1ae2a90500d1ef59227475192cd0ee03efeca8e41e",
+     "sha256": "01fe48918c6955a783f3494449185b660fd49bf65f18cac380d5982591779a61",
      "shell_mm": 5.0,
      "station_mm": 70.0,
-     "value_mm": 121.29
+     "value_mm": 121.82
     },
     {
      "column": "hw_post_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 70.0,
-     "value_mm": 88.21
+     "value_mm": 88.22
     }
    ],
    "station": {
@@ -292,7 +292,7 @@
     "point_mm": [
      -112.91,
      -46.74,
-     -71.02
+     -70.86
     ],
     "section_station_mm": 70.0,
     "segment": "pelvis",
@@ -311,9 +311,9 @@
      "occupant": "part.spine.m1",
      "occupant_file": "data/envelope/reserved/pelvis.yaml",
      "occupant_status": "reserved",
-     "room_mm": 14.3,
+     "room_mm": 14.31,
      "s_res_mm": null,
-     "skin_to_occupant_mm": 24.3
+     "skin_to_occupant_mm": 24.31
     },
     {
      "beside_the_ray": null,
@@ -321,7 +321,7 @@
      "label": "spine modules not in this body: the support-vertex ray",
      "lowest_cap_kN": 10,
      "occupant": null,
-     "room_mm": 116.29,
+     "room_mm": 116.82,
      "s_res_mm": 113,
      "skin_to_occupant_mm": null
     },
@@ -331,12 +331,12 @@
      "label": "spine modules not in this body: the midline ray",
      "lowest_cap_kN": 20,
      "occupant": null,
-     "room_mm": 83.21,
+     "room_mm": 83.22,
      "s_res_mm": 57,
      "skin_to_occupant_mm": null
     }
    ],
-   "vertex_minus_ledger_mm": 4.46
+   "vertex_minus_ledger_mm": 4.43
   },
   "hand_arm": {
    "fits_45_mm": null,
@@ -345,7 +345,7 @@
    "reason": "the stroke home is a swept arc about the sternal end of the clavicle (adr-0008 D6(c)). No file holds that pivot (adr-0008 D6(c), D9), no ledger or registry holds the shoulder shell's sweep, and the repo's sweeps cover the model's hinges and the column corridor, not this arc. Answering needs a new sweep tool and a pivot choice adr-0007 does not make. Not built (brief, T1)."
   },
   "hip": {
-   "greater_trochanter_above_hjc_mm": 8.44,
+   "greater_trochanter_above_hjc_mm": 8.42,
    "not_in_a_file": [
     "the hip mechanism: components/thigh_R.yaml holds two hand-typed worked examples, the higher ending 40 mm below the HJC, outside the hip zone, and neither is a hip part",
     "any pelvis structure or the LSJ actuators"
@@ -360,53 +360,53 @@
     "occupant": "part.spine.m2",
     "occupant_file": "data/envelope/reserved/pelvis.yaml",
     "occupant_status": "reserved",
-    "room_mm": 34.27,
+    "room_mm": 34.3,
     "s_res_mm": 29,
-    "skin_to_occupant_mm": 44.27
+    "skin_to_occupant_mm": 44.3
    },
    "reading_b": {
     "claim_released_kg": 0.5,
     "lowest_cap_kN": 10,
-    "room_mm": 157.96,
+    "room_mm": 157.99,
     "s_res_mm": 113
    },
    "shell_sensitivity": {
     "t10": {
      "cheb_r_mm": 90.15,
-     "reading_a_mm": 29.27,
-     "reading_b_mm": 152.96
+     "reading_a_mm": 29.3,
+     "reading_b_mm": 152.99
     },
     "t3": {
-     "cheb_r_mm": 97.47,
-     "reading_a_mm": 36.27,
-     "reading_b_mm": 159.96
+     "cheb_r_mm": 97.43,
+     "reading_a_mm": 36.3,
+     "reading_b_mm": 159.99
     },
     "t5": {
-     "cheb_r_mm": 95.36,
-     "reading_a_mm": 34.27,
-     "reading_b_mm": 157.96
+     "cheb_r_mm": 95.33,
+     "reading_a_mm": 34.3,
+     "reading_b_mm": 157.99
     },
     "t8": {
      "cheb_r_mm": 92.26,
-     "reading_a_mm": 31.27,
-     "reading_b_mm": 154.96
+     "reading_a_mm": 31.3,
+     "reading_b_mm": 154.99
     }
    },
-   "skin_depth_mm": 162.96,
+   "skin_depth_mm": 162.99,
    "sources": [
     {
      "column": "hw_right_mm",
      "file": "data/envelope/pelvis_sections.csv",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 90.0,
-     "value_mm": 162.96
+     "value_mm": 162.99
     },
     {
      "column": "hw_lat_mm",
      "file": "data/envelope/thigh_R_sections.csv",
-     "inputs_sha256_12": "525cdd39e786",
+     "inputs_sha256_12": "f269df2a27d2",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 0.0,
@@ -419,7 +419,7 @@
     "point_mm": [
      16.04,
      -163.26,
-     -88.8
+     -88.64
     ],
     "section_station_mm": 90.0,
     "segment": "pelvis (lower plane) / thigh_R (top)",
@@ -435,9 +435,9 @@
      "occupant": "part.spine.m2",
      "occupant_file": "data/envelope/reserved/pelvis.yaml",
      "occupant_status": "reserved",
-     "room_mm": 25.54,
+     "room_mm": 25.57,
      "s_res_mm": null,
-     "skin_to_occupant_mm": 35.54
+     "skin_to_occupant_mm": 35.57
     },
     {
      "beside_the_ray": null,
@@ -445,7 +445,7 @@
      "label": "spine modules not in the pelvis (thorax candidate): nothing named on the ray",
      "lowest_cap_kN": 10,
      "occupant": null,
-     "room_mm": 157.96,
+     "room_mm": 157.99,
      "s_res_mm": 113,
      "skin_to_occupant_mm": null
     },
@@ -463,9 +463,9 @@
      "claim_released_kg": 0.3,
      "label": "to the HJC node, pelvis frame (a node, not an occupant; the mesh places the hip)",
      "lowest_cap_kN": 20,
-     "room_mm": 70.76,
+     "room_mm": 70.75,
      "s_res_mm": 57,
-     "skin_to_node_mm": 75.76
+     "skin_to_node_mm": 75.75
     },
     {
      "claim_released_kg": 0.3,
@@ -484,7 +484,7 @@
      "skin_to_node_mm": 75.89
     }
    ],
-   "vertex_minus_ledger_mm": 0.3
+   "vertex_minus_ledger_mm": 0.27
   },
   "knee": {
    "not_in_a_file": [
@@ -497,54 +497,54 @@
     "label": "ledger ray at the KJC plane; nothing named on it",
     "lowest_cap_kN": 20,
     "occupant": null,
-    "room_mm": 51.03,
+    "room_mm": 51.01,
     "s_res_mm": 28,
     "skin_to_occupant_mm": null
    },
    "reading_b": {
     "claim_released_kg": 0.3,
     "lowest_cap_kN": 20,
-    "room_mm": 51.03,
+    "room_mm": 51.01,
     "s_res_mm": 28
    },
    "shank_min_inscribed_t5": {
     "r_mm": 19.75,
-    "station_mm": 370.0
+    "station_mm": 360.0
    },
    "shank_top_hw_ant_mm": 56.08,
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 36.63,
-     "reading_b_mm": 46.03
+     "cheb_r_mm": 36.59,
+     "reading_b_mm": 46.01
     },
     "t3": {
-     "cheb_r_mm": 43.66,
-     "reading_b_mm": 53.03
+     "cheb_r_mm": 43.73,
+     "reading_b_mm": 53.01
     },
     "t5": {
      "cheb_r_mm": 41.68,
-     "reading_b_mm": 51.03
+     "reading_b_mm": 51.01
     },
     "t8": {
      "cheb_r_mm": 38.64,
-     "reading_b_mm": 48.03
+     "reading_b_mm": 48.01
     }
    },
-   "skin_depth_mm": 56.03,
+   "skin_depth_mm": 56.01,
    "sources": [
     {
      "column": "hw_ant_mm",
      "file": "data/envelope/thigh_R_sections.csv",
-     "inputs_sha256_12": "525cdd39e786",
+     "inputs_sha256_12": "f269df2a27d2",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
-     "station_mm": 399.6,
-     "value_mm": 56.03
+     "station_mm": 399.0,
+     "value_mm": 56.01
     },
     {
      "column": "hw_ant_mm",
      "file": "data/envelope/shank_R_sections.csv",
-     "inputs_sha256_12": "525cdd39e786",
+     "inputs_sha256_12": "f269df2a27d2",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 0.0,
@@ -557,15 +557,15 @@
     "point_mm": [
      56.42,
      3.8,
-     -405.8
+     -405.17
     ],
-    "section_station_mm": 399.6,
+    "section_station_mm": 399.0,
     "segment": "thigh_R (distal end)",
     "vertex": 4605
    },
    "thigh_min_inscribed_t5": {
     "r_mm": 41.68,
-    "station_mm": 399.6
+    "station_mm": 399.0
    },
    "variants": [
     {
@@ -585,7 +585,7 @@
      "skin_to_node_mm": 56.08
     }
    ],
-   "vertex_minus_ledger_mm": 0.39
+   "vertex_minus_ledger_mm": 0.41
   },
   "shoulder": {
    "not_in_a_file": [
@@ -602,59 +602,59 @@
     "occupant": "part.arm.upper_member",
     "occupant_file": "data/envelope/components/cad/upper_arm_R.yaml",
     "occupant_status": "designed",
-    "room_mm": 13.79,
+    "room_mm": 13.98,
     "s_res_mm": null,
-    "skin_to_occupant_mm": 18.79
+    "skin_to_occupant_mm": 18.98
    },
    "reading_b": {
     "claim_released_kg": 0.2,
     "lowest_cap_kN": 10,
-    "room_mm": 221.85,
+    "room_mm": 221.74,
     "s_res_mm": 113
    },
    "shell_sensitivity": {
     "t10": {
-     "cheb_r_mm": 77.42,
-     "reading_a_mm": 8.79,
-     "reading_b_mm": 216.85
+     "cheb_r_mm": 77.52,
+     "reading_a_mm": 8.98,
+     "reading_b_mm": 216.74
     },
     "t3": {
-     "cheb_r_mm": 85.48,
-     "reading_a_mm": 15.79,
-     "reading_b_mm": 223.85
+     "cheb_r_mm": 85.55,
+     "reading_a_mm": 15.98,
+     "reading_b_mm": 223.74
     },
     "t5": {
-     "cheb_r_mm": 83.18,
-     "reading_a_mm": 13.79,
-     "reading_b_mm": 221.85
+     "cheb_r_mm": 83.21,
+     "reading_a_mm": 13.98,
+     "reading_b_mm": 221.74
     },
     "t8": {
-     "cheb_r_mm": 79.67,
-     "reading_a_mm": 10.79,
-     "reading_b_mm": 218.85
+     "cheb_r_mm": 79.77,
+     "reading_a_mm": 10.98,
+     "reading_b_mm": 218.74
     }
    },
-   "shoulder_plane_lateral_mm": 193.069765699,
-   "skin_depth_mm": 226.85,
-   "skin_to_sjc_mm": 33.78,
+   "shoulder_plane_lateral_mm": 192.76604050999998,
+   "skin_depth_mm": 226.74,
+   "skin_to_sjc_mm": 33.97,
    "sources": [
     {
      "column": "hw_lat_mm",
      "file": "data/envelope/upper_arm_R_sections.csv",
-     "inputs_sha256_12": "c201287211a2",
+     "inputs_sha256_12": "797ac6f4cc83",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 40.0,
-     "value_mm": 33.78
+     "value_mm": 33.97
     },
     {
      "column": "hw_right_mm",
      "file": "data/envelope/thorax_sections.csv",
-     "inputs_sha256_12": "fc556080a119",
+     "inputs_sha256_12": "6d12bde747a3",
      "mesh_file": "data/makehuman/freyja-body-v3.obj",
      "shell_mm": 5.0,
      "station_mm": 80.0,
-     "value_mm": 194.0
+     "value_mm": 193.75
     }
    ],
    "station": {
@@ -663,56 +663,56 @@
     "point_mm": [
      -36.51,
      -223.19,
-     -85.23
+     -85.04
     ],
     "section_station_mm": 40.0,
     "segment": "upper_arm_R (the zone is housed in the thorax)",
     "vertex": 1671
    },
-   "thorax_ray_is_the_cut_plane_not_skin": 194.0,
+   "thorax_ray_is_the_cut_plane_not_skin": 193.75,
    "variants": [
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.61 mm), spine modules in the thorax",
+     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.48 mm), spine modules in the thorax",
      "lowest_cap_kN": 10,
      "occupant": "part.spine.corridor",
-     "room_mm": 179.71,
+     "room_mm": 179.18,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 179.71
+     "sjc_to_occupant_mm": 179.18
     },
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.61 mm), modules elsewhere, corridor only",
+     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.48 mm), modules elsewhere, corridor only",
      "lowest_cap_kN": 10,
      "occupant": "part.spine.corridor",
-     "room_mm": 179.71,
+     "room_mm": 179.18,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 179.71
+     "sjc_to_occupant_mm": 179.18
     },
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-5.07 mm), spine modules in the thorax",
+     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-5.09 mm), spine modules in the thorax",
      "lowest_cap_kN": 10,
      "occupant": "part.spine.corridor",
-     "room_mm": 165.07,
+     "room_mm": 164.77,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 165.07
+     "sjc_to_occupant_mm": 164.77
     },
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-5.07 mm), modules elsewhere, corridor only",
+     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-5.09 mm), modules elsewhere, corridor only",
      "lowest_cap_kN": 10,
      "occupant": "part.spine.corridor",
-     "room_mm": 165.07,
+     "room_mm": 164.77,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 165.07
+     "sjc_to_occupant_mm": 164.77
     }
    ],
-   "vertex_minus_ledger_mm": -3.66
+   "vertex_minus_ledger_mm": -3.55
   }
  }
 }

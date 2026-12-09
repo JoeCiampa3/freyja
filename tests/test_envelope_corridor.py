@@ -63,8 +63,10 @@ def test_the_sim_axes_are_read_from_the_offsets_file():
     assert set(axes) == {"zero", "stance", "stance_lean"}
     # k 1.05439 and the trunk at the sheet's tilts (adr-0040 D4, D6); with a plumb trunk at k 1.0504 they were -56.719, -35.17 and -17.369
     # adr-0047 D1 (memo 104), the HJC 13.465 mm back: zero -56.937 -> -43.472 (+13.465); stance LJC -35.306 -> -22.135 (+13.465 cos 12 = +13.171)
-    assert axes["zero"]["TJC"] == pytest.approx(-43.472, abs=1e-3) and axes["stance"]["LJC"] == pytest.approx(-22.135, abs=1e-2)
-    assert axes["stance_lean"]["CJC"] == pytest.approx(27.837, abs=1e-3)
+    # memo 104b, the abdomen tilt 16.6 -> 11.9 and k 1.054395 -> 1.052736: zero -43.472 -> -43.328 (the HJC x, 87 k - 48.26); stance LJC -22.135 -> -22.026
+    # (= -43.328 cos 12 + 97.904 sin 12); stance_lean CJC through the stance re-solve (Joe's ruling): 27.837 (memo 96) and 36.030 (memo 104, left unpinned) -> 28.661
+    assert axes["zero"]["TJC"] == pytest.approx(-43.328, abs=1e-3) and axes["stance"]["LJC"] == pytest.approx(-22.026, abs=1e-2)
+    assert axes["stance_lean"]["CJC"] == pytest.approx(28.661, abs=1e-3)
 
 
 def test_the_committed_result_has_the_sweep_the_axes_and_a_ledger_per_body():
