@@ -81,6 +81,18 @@ def dump(name: str, doc: dict) -> Path:
     return p
 
 
+def resume(name: str, key: str, same: dict | None = None) -> dict:
+    """The dict under `key` of a results file a stopped run left behind ({} when there is none, or when one of the `same` fields differs): a study that writes as it goes
+    takes its finished entries from here and runs only the rest. The session's machine restarts without warning (ledger, attempts 4 and 20)."""
+    p = RESULTS / result_name(name)
+    if not p.exists():
+        return {}
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    if any(doc.get(k) != v for k, v in (same or {}).items()):
+        return {}
+    return doc.get(key, {})
+
+
 # ------------------------------------------------------------------------------ demand
 
 def demand_doc() -> dict:

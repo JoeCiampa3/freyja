@@ -48,11 +48,37 @@ def can_size(unit: str) -> tuple:
     return float(u.diameter), float(u.length)
 
 
+TRUNK = HERE / "data" / "trunk_shortlist.json"   # a copy of experiments/dg-003-trunk/package/data/handover/shortlist.json at the trunk goal's commit 55e2c94 (read, not written there)
+
+
+def trunk_modules(arrangement: str, w: fit.World) -> list:
+    """The spine modules of one of the trunk goal's shortlisted arrangements as (Part, clearance) in H, the pelvis's and the abdomen's only (a thorax module is 250 mm above
+    anything here). Their frame is the envelope oracle's (x from the hip line, y from the midline, z from the neck joint's plane); the shift to H is read from the arrangement
+    `committed_pelvis`, which must land on the modules `World` reads from `data/envelope/reserved/pelvis.yaml` (checked here to 0.01 mm)."""
+    doc = json.loads(TRUNK.read_text(encoding="utf-8"))["shortlist"]
+    mine = {p.name: np.array(p.centre) for p, _ in fit.World().reserved}
+    theirs = [np.array(m["centre_mm"]) for m in doc["committed_pelvis"]["modules"]]
+    shift = mine["spine_module_1"] - theirs[0]
+    for k, m in enumerate(theirs):
+        if np.abs(m + shift - mine[f"spine_module_{k + 1}"]).max() > 0.01:
+            raise ValueError("the trunk goal's frame does not map onto the reserved modules by one shift")
+    size = fit.World().reserved[0][0]
+    out = []
+    for k, m in enumerate(doc[arrangement]["modules"]):
+        if m["body"] in ("pelvis", "abdomen"):
+            out.append((fit.Part(f"{arrangement}_module_{k + 1}", "pelvis", "cylinder", size.diameter, size.length).at(np.array(m["centre_mm"]) + shift, m["axis"]), 5.0))
+    return out
+
+
 def world(res: str, every: int = 1) -> fit.World:
-    """`res`: "none" (no spine modules), "base" (as reserved, hip at the base commit's 56.94 mm) or "r0047" (as reserved, hip 43.47 mm ahead of the pelvis origin, adr-0047)."""
+    """`res`: "none" (no spine modules), "base" (as reserved, hip at the base commit's 56.94 mm), "r0047" (as reserved, hip 43.47 mm ahead of the pelvis origin, adr-0047) or
+    "trunk-<id>" (the pelvis modules of the trunk goal's shortlisted arrangement <id>; they are given from the skin's hip line, so adr-0047 does not move them)."""
     key = (res, every)
     if key not in _W:
-        _W[key] = fit.World(hjc_x_mm=fit.HJC_X_0047_MM if res == "r0047" else None).with_rotations(every=every)
+        w = fit.World(hjc_x_mm=fit.HJC_X_0047_MM if res == "r0047" else None).with_rotations(every=every)
+        if res.startswith("trunk-"):
+            w.reserved = trunk_modules(res[6:], w)
+        _W[key] = w
     return _W[key]
 
 
@@ -127,6 +153,10 @@ def specs(quick=False) -> list:
     for cls in ("PP", "PC"):
         own = [{"P": "pelvis", "C": "carrier"}[c] for c in cls]
         add(f"hip/{A}x2+{Y}/{cls}/r0047", [(own[0], A), (own[1], A), ("thigh", Y)], "r0047", thigh_depth=250.0)
+    # 2b. against the trunk goal's shortlisted arrangements that put modules in the pelvis (one on the midline: m2p, tp; three: p3). t3 and t3t leave the pelvis empty: "none".
+    for arr in ("tp", "m2p", "p3"):
+        add(f"pelvis/{A}x1/trunk-{arr}", [("pelvis", A)], f"trunk-{arr}")
+        add(f"hip/{A}x2+{Y}/PC/trunk-{arr}", [("pelvis", A), ("carrier", A), ("thigh", Y)], f"trunk-{arr}", thigh_depth=250.0)
     # 3. complete hips with three main units (flexion doubled)
     for cls in ("PPP", "PPC", "PCC", "PPT"):
         own = [{"P": "pelvis", "C": "carrier", "T": "thigh"}[c] for c in cls]
@@ -165,7 +195,7 @@ def probe_doc() -> dict:
             row[name] = float(r[np.argmax(sd < 0)]) if (sd < 0).any() else None
         doc["skin_from_the_hip_line_mm"][f"z={z}"] = row
     doc["joint_sphere"] = {}
-    for res in ("none", "base", "r0047"):
+    for res in ("none", "base", "r0047", "trunk-tp", "trunk-m2p", "trunk-p3"):
         wr = world(res)
         for rj in (35.0, 45.0, 55.0, 65.0):
             c = fit.check([fit.sphere("joint", rj)], wr, use_reserved=res != "none")

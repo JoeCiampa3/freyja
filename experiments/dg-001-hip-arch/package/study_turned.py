@@ -23,13 +23,44 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from hiparch import chain, demand, layouts, rows  # noqa: E402
 from candidates import scorer_cases  # noqa: E402
-from study_load import dump, result_name, unit  # noqa: E402
+from study_load import dump, result_name, resume, unit  # noqa: E402
 
 RATIOS = np.round(np.geomspace(0.5, 12.0, 61), 4)
 PHI_COARSE = np.arange(-45.0, 46.0, 5.0)
 K_FLOOR = 0.5                     # the ticket's verdict K
 SETS = (("ake90-8", "t_cont"), ("ake90-8", "t_pk"), ("ak10-9", "t_cont"), ("ak10-9", "t_pk"), ("akh70-16", "t_cont"), ("akh70-16", "t_pk"), ("akh70-48", "t_pk"), ("ak80-64", "t_pk"))
 PORTS = ("fe", "aa", "ier")       # hiparch/layouts.serial's port names; here they are mechanism axes 1, 2 and 3
+
+
+def axis_u(u, tc, k: int, n: float, eta: float | None = None) -> tuple:
+    """(utilization, binding row) of the unit behind mechanism axis k at ratio n: the largest closing row over the (already turned) cases. The same number as rows.evaluate's for
+    that port of a diagonal layout (tests/test_engine.py), computed for the one port."""
+    lay = layouts.serial([u] * 3, n=(n, n, n), eta=[layouts.CABLE_ETA if eta is None else eta] * 3)
+    worst = (0.0, None)
+    for c in tc:
+        tau, w = rows.port_trials(c, lay)
+        r = rows.unit_rows(u, tau[:, :, k], w[:, :, k], c.dt)
+        for row in rows.CLOSING:
+            if r[row] > worst[0]:
+                worst = (min(r[row], rows.BIG), row)
+    return worst
+
+
+def refine(u, tc, k: int, j: int, col) -> tuple:
+    """The grid's best ratio RATIOS[j] for axis k made continuous: a bounded scalar search between the grid's two neighbours (the utilization falls with the ratio until a speed
+    limit binds, so there is one minimum). Returns (u, n, binding row); never worse than the grid's value."""
+    from scipy.optimize import minimize_scalar
+    lo, hi = RATIOS[max(j - 1, 0)], RATIOS[min(j + 1, len(RATIOS) - 1)]
+    m = minimize_scalar(lambda n: axis_u(u, tc, k, float(n))[0], bounds=(float(lo), float(hi)), method="bounded", options={"xatol": 2e-3})
+    if m.fun < col[j]:
+        return float(m.fun), float(m.x), axis_u(u, tc, k, float(m.x))[1]
+    return float(col[j]), float(RATIOS[j]), axis_u(u, tc, k, float(RATIOS[j]))[1]
+
+
+def best_ratio(u, tc, k: int) -> tuple:
+    """(u, n, binding row) of axis k at its best ratio: the grid, then refine()."""
+    col = [axis_u(u, tc, k, float(n))[0] for n in RATIOS]
+    return refine(u, tc, k, int(np.argmin(col)), col)
 
 
 def at_phi(u, phi, cs, per_trial=False):
@@ -68,13 +99,16 @@ def k_floor(phi: float) -> dict:
 
 def scan_doc() -> dict:
     cs = scorer_cases()
-    out = {"note": "u = the largest closing-row utilization of that mechanism axis's port over the ticket's cases at its best ratio of the grid; pair = max(axis 1, axis 2); u <= 1 passes",
+    out = {"note": "u = the largest closing-row utilization of that mechanism axis's port over the ticket's cases at its best ratio (the grid, then a bounded search between the grid's neighbours; u_grid, n_grid: the grid's own best); pair = max(axis 1, axis 2); u <= 1 passes",
            "ratios": [float(RATIOS[0]), float(RATIOS[-1]), len(RATIOS)], "cable_efficiency": layouts.CABLE_ETA, "sets": {}}
     from hiparch import catalog, curves
     from study_load import UNITS
+    out["sets"] = resume("turned_scan.json", "sets", {"note": out["note"]})
     for name, trep in SETS:
         if catalog.BOUNDARY == "chart" and UNITS[name] not in curves.CALIB:
             continue                                                   # no chart: the two-point result stands
+        if f"{name}|{trep}" in out["sets"]:
+            continue
         u = unit(name, trep)
         phis = list(PHI_COARSE)
         res = {}
@@ -84,7 +118,10 @@ def scan_doc() -> dict:
                     continue
                 grid, bind, p2 = at_phi(u, float(phi), cs)
                 j = grid.argmin(axis=0)
-                res[phi] = {"axis": [{"u": float(grid[j[k], k]), "n": float(RATIOS[j[k]]), "binding_row": bind[j[k]][k]} for k in range(3)], "K": k_floor(float(phi))}
+                tc_ = [chain.to_chain(c, float(phi)) for c in cs]
+                fine = [refine(u, tc_, k, int(j[k]), grid[:, k]) for k in range(3)]
+                res[phi] = {"axis": [{"u": fine[k][0], "n": fine[k][1], "binding_row": fine[k][2], "u_grid": float(grid[j[k], k]), "n_grid": float(RATIOS[j[k]])} for k in range(3)],
+                            "K": k_floor(float(phi))}
                 res[phi]["pair"] = max(res[phi]["axis"][0]["u"], res[phi]["axis"][1]["u"])
             ok = [p for p in res if res[p]["K"]["sigma_floor"] >= K_FLOOR]
             best = min(ok, key=lambda p: res[p]["pair"])
@@ -156,14 +193,17 @@ def coupled_doc(name="ake90-8", trep="t_cont", phis=None, seeds=(1, 2), maxiter=
     cs = scorer_cases()
     u = unit(name, trep)
     yaw = unit("ak80-64")
-    phis = [p for p in np.arange(-30.0, 26.0, 5.0)] if phis is None else phis
+    phis = [-30.0, -25.0, -20.0, -10.0, 0.0] if phis is None else phis
     fams = {
         "routed": (lambda p: np.array([[p[0], 0.0, 0.0], [p[1] * p[2], p[1], 0.0], [0.0, 0.0, 1.0]]), [(0.5, 10.0), (0.5, 10.0), (-2.0, 2.0)], lambda p: abs(p[2]) >= 0.25),
         "any": (lambda p: np.array([[p[0], p[1], 0.0], [p[2], p[3], 0.0], [0.0, 0.0, 1.0]]), [(-10.0, 10.0)] * 4, lambda p: True),
     }
     out = {"note": "u = max over the two main ports of the largest closing-row utilization, the ticket's cases, exact map of hiparch/chain.py; sigma_floor is verdict K's over the hip range",
            "unit": u.id, "t_rep_rule": u.trep_rule, "search": {"seeds": list(seeds), "maxiter": maxiter, "popsize": popsize}, "by_phi": {}}
+    out["by_phi"] = resume(f"turned_coupled_{name}_{trep}.json", "by_phi", {"search": out["search"]})
     for phi in phis:
+        if f"{phi:g}" in out["by_phi"]:
+            continue
         tc = [chain.to_chain(c, float(phi)) for c in cs]
         rec = {"chain_K": k_floor(float(phi))["sigma_floor"]}
         for fam, (J, bounds, ok) in fams.items():
@@ -193,23 +233,41 @@ def coupled_doc(name="ake90-8", trep="t_cont", phis=None, seeds=(1, 2), maxiter=
 def needed_doc(basis="a_filtered") -> dict:
     """The bench question. Per unit and layout, the least repeated-peak rating T_rep (as a multiple of the unit's continuous rating, the same on both main axes) at which the two
     main ports close every row, the ratios chosen again at each trial value (bisection between T_cont and T_pk). Layouts: the model's own axes (phi = 0, approach A2) and the turned
-    chain at the T_cont scan's best turn; one unit an axis, and two units on axis 1 with one on axis 2 (approach A3 and its turned form, at the turn that suits it best)."""
+    chain at the T_cont scan's best turn; one unit an axis; two units on axis 1 with one on axis 2 (approach A3) on the model's axes and at the turn that suits three units best
+    (a 5 degree scan, kept in turn_scan_2_plus_1); and the scan's best turn with the second axis, or both, doubled."""
     import json
     from hiparch import catalog, curves
     from study_load import UNITS
     scan = json.loads((HERE / "results" / result_name("turned_scan.json")).read_text(encoding="utf-8"))["sets"]
     cs = scorer_cases(basis)
     tag = "" if basis == "a_filtered" else "_" + basis
-    out = {"demand_basis": basis, "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk", "units": {}}
+    out = {"demand_basis": basis, "note": "multiple = T_rep / T_cont; u_at_t_cont is the pair's utilization under the frozen default; closes_at None: not even at T_rep = T_pk; "
+                                          "ratios continuous (the grid, then a bounded search)", "units": {}}
+    out["units"] = resume(f"trep_needed{tag}.json", "units", {"note": out["note"]})
     for name in ("ake90-8", "ak10-9", "akh70-16"):
         if catalog.BOUNDARY == "chart" and UNITS[name] not in curves.CALIB:
             continue
         base = unit(name, "t_cont")
         hi = base.t_pk / base.t_cont
         phi_t = float(scan[f"{name}|t_cont"]["best_phi_deg"])
-        rec = {"t_cont_nm": base.t_cont, "t_pk_nm": base.t_pk, "layouts": {}}
+        rec = out["units"].get(name, {"t_cont_nm": base.t_cont, "t_pk_nm": base.t_pk, "layouts": {}})
+        out["units"][name] = rec
+        if "turn_scan_2_plus_1" not in rec:
+            # three main units: which turn suits two units on axis 1 and one on axis 2 (frozen rule, turns with K >= 0.5 only)
+            sc = {}
+            for phi in np.arange(-15.0, 21.0, 5.0):
+                if k_floor(float(phi))["sigma_floor"] < K_FLOOR:
+                    continue
+                tc = [chain.to_chain(c, float(phi)) for c in cs]
+                sc[f"{phi:g}"] = max(best_ratio(catalog.gang(base, g) if g > 1 else base, tc, k)[0] for k, g in enumerate((2, 1)))
+            rec["turn_scan_2_plus_1"] = sc
+            dump(f"trep_needed{tag}.json", out)
+        phi_21 = float(min(rec["turn_scan_2_plus_1"], key=rec["turn_scan_2_plus_1"].get))
         for label, phi, gangs in (("model axes, 1 + 1", 0.0, (1, 1)), (f"turned {phi_t:g} deg, 1 + 1", phi_t, (1, 1)), ("model axes, 2 + 1", 0.0, (2, 1)),
-                                  (f"turned {phi_t:g} deg, 2 + 1", phi_t, (2, 1)), ("turned -10 deg, 2 + 1", -10.0, (2, 1)), ("turned 10 deg, 2 + 1", 10.0, (2, 1))):
+                                  (f"turned {phi_21:g} deg (the best turn for it), 2 + 1", phi_21, (2, 1)), (f"turned {phi_t:g} deg, 1 + 2", phi_t, (1, 2)),
+                                  (f"turned {phi_t:g} deg, 2 + 2", phi_t, (2, 2))):
+            if label in rec["layouts"]:
+                continue
             tc = [chain.to_chain(c, phi) for c in cs]
 
             def pair(mult, tc=tc, gangs=gangs):
@@ -217,12 +275,8 @@ def needed_doc(basis="a_filtered") -> dict:
                 for k, g in enumerate(gangs):
                     u = base.with_trep(mult * base.t_cont, f"what-if: T_rep = {mult:.3f} T_cont")
                     u = catalog.gang(u, g) if g > 1 else u
-                    col = []
-                    for n in RATIOS:
-                        ev = rows.evaluate(layouts.serial([u] * 3, n=(n, n, n), eta=[layouts.CABLE_ETA] * 3), tc)
-                        col.append(max(min(r[row], rows.BIG) for r in ev["ports"][PORTS[k]]["cases"].values() for row in rows.CLOSING))
-                    j = int(np.argmin(col))
-                    best.append((col[j], float(RATIOS[j])))
+                    b = best_ratio(u, tc, k)
+                    best.append((b[0], b[1]))
                 return max(b[0] for b in best), [b[1] for b in best]
 
             u1, n_1 = pair(1.0)
@@ -240,9 +294,8 @@ def needed_doc(basis="a_filtered") -> dict:
                     lo, h = (lo, mid) if pair(mid)[0] <= 1.0 else (mid, h)
                 r["closes_at"], r["t_rep_nm"], r["t_rep_over_t_pk"], r["n_at_closing"] = h, h * base.t_cont, h * base.t_cont / base.t_pk, pair(h)[1]
             rec["layouts"][label] = r
-            print(f"  {name:9s} {label:26s} u at T_cont {u1:6.3f}   closes at T_rep = {r['closes_at']} x T_cont   u at T_pk {uh:6.3f}", flush=True)
-        out["units"][name] = rec
-        dump(f"trep_needed{tag}.json", out)
+            print(f"  {name:9s} {label:46s} u at T_cont {u1:6.3f}   closes at T_rep = {r['closes_at']} x T_cont   u at T_pk {uh:6.3f}", flush=True)
+            dump(f"trep_needed{tag}.json", out)
     return out
 
 

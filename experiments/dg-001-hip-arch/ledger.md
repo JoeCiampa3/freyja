@@ -23,6 +23,9 @@ Daedalus's attempt log. Athena never reads it.
 | 17 | 03:20 | Pack search found too slow (0.1 s an evaluation), cut: 12 mm surface spacing and every 8th pose in the search, 33 specs; every result verified at 3 mm over 590 poses. | 7 of 33 so far | running. The first 64-spec run was thrown away |
 | 18 | 03:25 | `needed`: the least T_rep that closes, ratios chosen again at each trial value. | chart: turned 1+1 closes at 1.18 x T_cont; model axes 1+1 at 1.55; model axes 2+1 at 1.0 | running |
 | 19 | 03:33 | `coupled` (both main units pelvis-fixed on the turned chain), chart boundary. | - | running |
+| 20 | 03:39 | The session's machine restarted a second time; every background job stopped (packs at 8 of 33, the chart candidates table, the coupled study, the deep pack, the refined scan). | files intact; nothing committed was lost | about 15 min of 4 CPUs. Every study now writes each entry as it finishes and resumes from its results file (`study_load.resume`) |
+| 21 | 03:40 | Ratios made continuous (`study_turned.refine`: the 61-point grid, then a bounded search between the grid's neighbours); scan, final, needed and hold-out rerun under both boundaries. | - | running |
+| 22 | 03:45 | Read the trunk goal's shortlist (its branch, commit 55e2c94; copied to `package/data/trunk_shortlist.json`). Its five arrangements leave the pelvis empty (t3, t3t), put one module on the pelvis midline (tp, m2p) or three in the pelvis (p3). Packs added against tp, m2p and p3. | 45 mm joint sphere against tp / m2p: 2.6 / 2.8 mm short of the 5 mm clearance; against p3: 49 mm overlap | 5 min |
 
 ## Decisions taken in the run (J-gates answered by Daedalus under Joe's standing instruction)
 

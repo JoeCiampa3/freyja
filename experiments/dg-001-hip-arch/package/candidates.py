@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 from hiparch import catalog, demand, layouts, rows, search
-from study_load import SIZING, UNITS, cases, unit
+from study_load import SIZING, UNITS, cases, dump, resume, unit
 
 SEEDS = (1, 2)
 MAXITER, POPSIZE = 40, 10
@@ -159,16 +159,19 @@ def build() -> dict:
     doc = {"note": "u_L of a pair is the largest closing-row utilization of its two ports over the sizing cases (walk 1.4 and 1.6 m/s, both limbs, method A_filtered); the rotation unit is in "
                    "rotation_menu. t_pk entries are what-ifs.",
            "sizing_cases": [c.name for c in scorer_cases()], "search": {"seeds": list(SEEDS), "maxiter": MAXITER, "popsize": POPSIZE, "ratio_bounds": list(N)}, "cable_efficiency": layouts.CABLE_ETA,
-           "pairs": {}, "rotation_menu": _yaw_menu()}
+           "pairs": resume("candidates.json", "pairs"), "rotation_menu": _yaw_menu()}
     from hiparch import curves
     charted = {k for k, v in UNITS.items() if v in curves.CALIB}
     for pid, a, b in LIST:
         if catalog.BOUNDARY == "chart" and not ({a[0], b[0]} <= charted):
             continue                                                   # under the chart boundary only the pairs whose units have a chart are rerun
         key = key_of(pid, a, b)
+        if key in doc["pairs"]:
+            continue
         frozen, _ = _pair(pid, a, b, "t_cont")
         whatif, lay = _pair(pid, a, b, "t_pk")
         whatif["t_rep_needed"] = _trep_needed(lay, a, b)
         doc["pairs"][key] = {"frozen": frozen, "what_if_t_pk": whatif}
+        dump("candidates.json", doc)
         print(f"  {key:40s} frozen u_L {frozen['u_L']:10.3f} ({frozen['binding']['row']}, {frozen['binding']['case']})   T_pk u_L {whatif['u_L']:10.3f}   T_rep needed {whatif['t_rep_needed']}", flush=True)
     return doc

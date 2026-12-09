@@ -241,3 +241,27 @@ def test_chart_boundary_in_a_unit():
     k = catalog.gang(c, 2)
     assert float(k.t_boundary(10.0)) == pytest.approx(2.0 * float(c.t_boundary(10.0)))
     assert catalog.load("cubemars-akh70-48-v1-kv41", 48, boundary="chart").curve is None                             # no chart in the catalog: the two-point line stays
+
+
+# ---- the turned study's single-axis evaluator and its continuous ratio (study_turned.py) --------------------------------------------------------
+
+def test_axis_u_is_evaluates_port_and_refine_is_never_worse_than_the_grid():
+    import study_turned as st
+    from hiparch import chain, layouts
+    rng = np.random.default_rng(5)
+    t = np.linspace(0, 1, 100, endpoint=False)
+    tau = 30 * np.sin(2 * np.pi * t)[None, :, None] * rng.uniform(0.5, 1.5, size=(4, 1, 3))
+    qd = 3 * np.cos(2 * np.pi * t)[None, :, None] * rng.uniform(0.5, 1.5, size=(4, 1, 3))
+    q = np.cumsum(qd, axis=1) * 0.01
+    case = demand.Case("w", q, qd, np.gradient(qd, 0.01, axis=1), tau, np.full(4, 0.01), sizing=True, info={})
+    u = catalog.load("cubemars-ake90-8-kv35", 48)
+    tc = [chain.to_chain(case, -20.0)]
+    for k in range(3):
+        ev = rows.evaluate(layouts.serial([u] * 3, n=(2.0, 2.0, 2.0), eta=[layouts.CABLE_ETA] * 3), tc)
+        want = max(ev["ports"][st.PORTS[k]]["cases"]["w"][r] for r in rows.CLOSING)
+        assert st.axis_u(u, tc, k, 2.0)[0] == pytest.approx(min(want, rows.BIG), rel=1e-12)
+        col = [st.axis_u(u, tc, k, float(n))[0] for n in st.RATIOS]
+        j = int(np.argmin(col))
+        fine = st.refine(u, tc, k, j, col)
+        assert fine[0] <= col[j] + 1e-12 and st.RATIOS[max(j - 1, 0)] <= fine[1] <= st.RATIOS[min(j + 1, len(st.RATIOS) - 1)]
+        assert st.axis_u(u, tc, k, fine[1])[0] == pytest.approx(fine[0], rel=1e-12)
