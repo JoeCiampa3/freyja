@@ -26,13 +26,17 @@ SPEC = "cad/workbench/workbench.yaml"
 PARAMS = "cad/workbench/params.json"
 TABLE = "cad/workbench/PARAMS.md"
 MODEL = "sim/models/freyja.xml"
+MESH_SRC = "data/makehuman/freyja-body-v3.obj"         # the sculpt the envelope registrations read (tools/envelope/trunk_joints.MESH)
+MESH_OUT = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
+ZERO = "0"                      # the one numeric literal allowed alone: a zero in the parameter's unit
 SCHEMA_PATH = REPO / "docs" / "schemas" / "cad-workbench-1.schema.json"
 OUT_SCHEMA = "cad-workbench-params/1"
 GENERATED_BY = "tools/cad (fy cad workbench)"
 OWNER_TAG = "fy:"               # every parameter the add-in owns carries a comment starting with this; it never touches any other parameter
 FUSION_UNIT = {"mm": "mm", "deg": "deg", "kg": "kg", "unitless": ""}
-FRAME = ("ISB axes on the model's world origin at its zero pose (q = 0), mm: x anterior, y up, z right, origin on the floor under the lumbosacral "
-         "joint; Fusion's default Y up. Unsuffixed points are the right side (z positive), <point>_l_* the left")
+FRAME = ("ISB axes, mm: x anterior, y up, z right; Fusion's default Y up. Unsuffixed points are in the mesh's posture (memo 100d), origin on the "
+         "floor under the mesh's own x = 0 on its midline, so the converted mesh overlays them; zp_ points are the model's zero pose, origin on the "
+         "floor under its lumbosacral joint. The right side has z positive; zp_<point>_l_* is the left")
 
 
 class WorkbenchError(ValueError):
@@ -45,6 +49,8 @@ _BINOPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: l
 
 
 def _parse(expr: str) -> ast.AST:
+    if isinstance(expr, str) and expr.strip() == ZERO:
+        return ast.Constant(0.0)
     if not isinstance(expr, str) or not expr.strip():
         raise WorkbenchError(f"{expr!r}: an expression must be non-empty text")
     try:
@@ -128,6 +134,14 @@ def check(doc: dict) -> list:
         if p.get("mirror"):
             for ax in "xyz":
                 problems += _define(f"{p['name']}_l_{ax}", defined)
+    point_names, seen = {p["name"] for p in doc["points"]}, set()
+    for s in doc.get("sketches", []):
+        if s["name"] in seen:
+            problems.append(f"sketch {s['name']}: defined twice")
+        seen.add(s["name"])
+        if s.get("offset") is not None and s["offset"] not in defined:
+            problems.append(f"sketch {s['name']}: offset {s['offset']!r} is not a parameter")
+        problems += [f"sketch {s['name']}: {n!r} is not a point" for n in s["points"] if n not in point_names]
     return problems
 
 
@@ -151,7 +165,7 @@ def addresses(doc: dict) -> list:
 
 
 def declaration(doc: dict) -> ti.Inputs:
-    return ti.Inputs(addresses(doc), files=[SPEC, MODEL])
+    return ti.Inputs(addresses(doc), files=[SPEC, MODEL, MESH_SRC])
 
 
 # ---- the model's joint centres -------------------------------------------------------------------------------------------------------------
@@ -197,7 +211,13 @@ def left_joint(joint: str) -> str:
 
 # ---- the build -----------------------------------------------------------------------------------------------------------------------------
 
+def _fusion_expr(expr: str, unit: str) -> str:
+    """The expression Fusion gets: the literal zero carries the parameter's unit."""
+    return units.format_expression(0.0, unit) if expr.strip() == ZERO else expr
+
+
 def _row(name, unit, expression, value, comment, source):
+    expression = _fusion_expr(expression, unit)
     return {"name": name, "unit": FUSION_UNIT[unit], "expression": expression, "value": round(value, 9) + 0.0,   # + 0.0 turns a negated zero into 0
             "comment": f"{OWNER_TAG} {comment} [{source}]", "source": source}
 
@@ -233,7 +253,9 @@ def build(root=REPO, doc: dict | None = None) -> dict:
             v = evaluate(p[ax], env)
             env[name] = v
             right.append(v)
-            rows.append(_row(name, "mm", p[ax], v, f"{p['comment']}, {ax}", f"joint {p['joint']}"))
+            rows.append(_row(name, "mm", p[ax], v, f"{p['comment']}, {ax}", f"joint {p['joint']}" if p.get("joint") else p["basis"]))
+        if not p.get("joint"):
+            continue                # a mesh-posture point: checked by its test against the registration it comes from, not against the zero pose
         sides = [(p["name"], p["joint"], right)]
         if p.get("mirror"):
             lj, left = left_joint(p["joint"]), []
@@ -255,8 +277,45 @@ def build(root=REPO, doc: dict | None = None) -> dict:
                 problems.append(f"{label}: {[round(v, 3) for v in got]} mm against {joint} at {[round(v, 3) for v in want]} mm ({err:.4g} mm off)")
     if problems:
         raise WorkbenchError("points disagree with the model: " + "; ".join(problems))
-    return {"schema": OUT_SCHEMA, "generated_by": GENERATED_BY, "inputs": f"sha256:{decl.hash(root)}", "document": doc["document"],
+    sketches = [_sketch(s, env, doc["point_tolerance_mm"]) for s in doc.get("sketches", [])]
+    return {"sketches": sketches, "schema": OUT_SCHEMA, "generated_by": GENERATED_BY, "inputs": f"sha256:{decl.hash(root)}", "document": doc["document"],
             "owner_tag": OWNER_TAG, "frame": FRAME, "point_tolerance_mm": tol, "point_checks": checks, "parameters": rows}
+
+
+def _sketch(s: dict, env: dict, tol: float) -> dict:
+    """One joint sketch for the add-in: a plane parallel to the sagittal XY plane at `offset` (a parameter name; None is the XY plane itself), and
+    each point's in-plane parameters with its starting position in Fusion's internal cm. WorkbenchError when a point is off the plane."""
+    z = env[s["offset"]] if s.get("offset") else 0.0
+    pts = []
+    for n in s["points"]:
+        if abs(env[f"{n}_z"] - z) > tol:
+            raise WorkbenchError(f"sketch {s['name']}: {n} is at z = {env[f'{n}_z']:.3f} mm, not on its plane at z = {z:.3f} mm")
+        pts.append({"name": n, "x": f"{n}_x", "y": f"{n}_y",
+                    "init_cm": [units.mm_to_fusion_length(env[f"{n}_{ax}"]) for ax in "xyz"],
+                    "values_mm": [round(env[f"{n}_{ax}"], 9) + 0.0 for ax in "xy"]})
+    return {"name": s["name"], "offset": s.get("offset"), "comment": s["comment"], "points": pts}
+
+
+def render_mesh(root, env: dict, inputs: str) -> str:
+    """The sculpt in workbench coordinates (mm, x anterior, y up, z right; the sole at y = 0 and the midline at z = 0), so Insert Mesh with units mm
+    puts it on the mesh-posture joints. MakeHuman's OBJ is decimetres with x to the subject's left, y up and z anterior; the envelope's mesh frame
+    moves it by the sole's height and the midline (mesh_ref_*). Vertices and faces only (texture indices dropped)."""
+    src = (Path(root) / MESH_SRC).read_text(encoding="utf-8").splitlines()
+    ox, oy, oz = env["mesh_ref_x"], env["mesh_ref_y"], env["mesh_ref_z"]
+    out = [f"# GENERATED by {GENERATED_BY} from {MESH_SRC} (inputs {inputs}). Do not edit; change the inputs and rebuild.",
+           "# Workbench coordinates, mm: x anterior, y up, z right. Insert Mesh with units mm at the origin."]
+    for line in src:
+        if line.startswith("v "):
+            x, y, z = (float(v) for v in line.split()[1:4])
+            out.append("v {:.4f} {:.4f} {:.4f}".format(units.dm_to_mm(z) + ox, units.dm_to_mm(y) + oy, -units.dm_to_mm(x) + oz))
+        elif line.startswith("f "):
+            out.append("f " + " ".join(tok.split("/")[0] for tok in line.split()[1:]))
+    return "\n".join(out) + "\n"
+
+
+def _outputs(root, out: dict) -> tuple:
+    env = {r["name"]: r["value"] for r in out["parameters"]}
+    return ((PARAMS, render_json(out)), (TABLE, render_table(out)), (MESH_OUT, render_mesh(root, env, out["inputs"])))
 
 
 def render_json(out: dict) -> str:
@@ -270,16 +329,21 @@ def render_table(out: dict) -> str:
              "| Name | Unit | Expression | Value | Source |", "|---|---|---|---|---|"]
     for r in out["parameters"]:
         lines.append(f"| `{r['name']}` | {r['unit'] or '-'} | `{r['expression']}` | {r['value']:.6g} | {r['source']} |")
+    if out.get("sketches"):
+        lines += ["", "## Joint sketches (Build Joint Sketches)", "", "| Sketch | Plane | Points |", "|---|---|---|"]
+        for s in out["sketches"]:
+            lines.append(f"| `fy joints {s['name']}` | {'XY offset by `' + s['offset'] + '`' if s['offset'] else 'XY'} | {', '.join(p['name'] for p in s['points'])} |")
     return "\n".join(lines) + "\n"
 
 
 def write(root=REPO) -> dict:
-    """Build and write params.json and PARAMS.md when their content changed; {path: changed}."""
+    """Build and write params.json, PARAMS.md and the converted mesh when their content changed; {path: changed}."""
     root = Path(root)
     out = build(root)
     changed = {}
-    for rel, text in ((PARAMS, render_json(out)), (TABLE, render_table(out))):
+    for rel, text in _outputs(root, out):
         p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
         old = p.read_text(encoding="utf-8") if p.is_file() else None
         changed[rel] = old != text
         if old != text:
@@ -292,7 +356,7 @@ def stale(root=REPO) -> list:
     root = Path(root)
     out = build(root)
     bad = []
-    for rel, text in ((PARAMS, render_json(out)), (TABLE, render_table(out))):
+    for rel, text in _outputs(root, out):
         p = root / rel
         if not p.is_file() or p.read_text(encoding="utf-8").replace("\r\n", "\n") != text:
             bad.append(rel)

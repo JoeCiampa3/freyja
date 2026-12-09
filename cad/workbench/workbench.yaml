@@ -2,8 +2,9 @@
 # Authored. `fy cad workbench` turns it into cad/workbench/params.json and PARAMS.md, which the Fusion add-in in cad/workbench/FreyjaWorkbench/
 # applies to the open document named below.
 #
-# Frame: ISB axes (x anterior, y up, z right; the CAD frame's axes, so a part designed in its ISB segment frame enters by translation alone) on
-# the model's world origin at its zero pose (q = 0), in mm: origin on the floor under the lumbosacral joint. Fusion's default Y up fits.
+# Frame: ISB axes (x anterior, y up, z right; the CAD frame's axes, so a part designed in its ISB segment frame enters by translation alone),
+# in mm; Fusion's default Y up fits. The unprefixed points are in the mesh's posture (origin on the floor under the mesh's x = 0, on its midline);
+# the zp_ points are the model's zero pose (origin on the floor under the lumbosacral joint).
 # Unsuffixed points are the right side (z positive); `mirror: true` adds `<point>_l_x/_y/_z` as expressions of the right (memo 100b).
 # `negate: true` on an address takes minus its value (a model y, positive left, is an ISB z, positive right).
 #
@@ -85,16 +86,69 @@ scalars:
   - {name: rom_elbow_ext, unit: deg, address: "snapshot#/elbow_extension", address_unit: deg, comment: "elbow extension"}
   - {name: rom_wrist_flex, unit: deg, address: "snapshot#/wrist_flexion", address_unit: deg, comment: "wrist flexion"}
   - {name: rom_wrist_ext, unit: deg, address: "snapshot#/wrist_extension", address_unit: deg, comment: "wrist extension"}
+  # the mesh's posture (memo 100d): where each joint sits in the MakeHuman sculpt, in the envelope's mesh frame (mm, x anterior, y left, z up,
+  # sole at z = 0, midline at y = 0), read from the registrations' generated files
+  - {name: tr_dx, unit: mm, address: "data/envelope/trunk_joints.json#/inputs_used/frame_constants_mm/dx", address_unit: mm, comment: "trunk frame x = mesh x + tr_dx"}
+  - {name: tr_dz, unit: mm, address: "data/envelope/trunk_joints.json#/inputs_used/frame_constants_mm/dz", address_unit: mm, comment: "trunk frame z = mesh z + tr_dz"}
+  - {name: st_ljc_x, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/ljc/0", address_unit: mm, comment: "sculpt-stance LJC, trunk frame x"}
+  - {name: st_ljc_z, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/ljc/1", address_unit: mm, comment: "sculpt-stance LJC, trunk frame z"}
+  - {name: st_tjc_x, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/0", address_unit: mm, comment: "sculpt-stance TJC, trunk frame x"}
+  - {name: st_tjc_z, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/1", address_unit: mm, comment: "sculpt-stance TJC, trunk frame z"}
+  - {name: st_cjc_x, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/0", address_unit: mm, comment: "sculpt-stance CJC, trunk frame x"}
+  - {name: st_cjc_z, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/1", address_unit: mm, comment: "sculpt-stance CJC, trunk frame z"}
+  - {name: leg_hjc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/hjc/0", address_unit: mm, comment: "mesh hip section centroid x (the HJC's x in the mesh)"}
+  - {name: leg_kjc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/kjc/0", address_unit: mm, comment: "mesh knee section centroid x"}
+  - {name: leg_kjc_mz, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/kjc/1", address_unit: mm, negate: true, comment: "mesh knee section centroid, right"}
+  - {name: leg_ajc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/ajc/0", address_unit: mm, comment: "mesh ankle section centroid x"}
+  - {name: leg_ajc_mz, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/ajc/1", address_unit: mm, negate: true, comment: "mesh ankle section centroid, right"}
+  - {name: leg_hjc_h, unit: mm, address: "data/envelope/leg_R_trial.json#/registration/mesh_nodes_mm/hjc", address_unit: mm, comment: "HJC height in the mesh"}
+  - {name: leg_kjc_h, unit: mm, address: "data/envelope/leg_R_trial.json#/registration/mesh_nodes_mm/kjc", address_unit: mm, comment: "KJC height in the mesh"}
+  - {name: leg_ajc_h, unit: mm, address: "data/envelope/leg_R_trial.json#/registration/mesh_nodes_mm/ajc", address_unit: mm, comment: "AJC height in the mesh"}
+  - {name: arm_sjc_mx, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/0", address_unit: mm, comment: "arm registration SJC x"}
+  - {name: arm_sjc_mz, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/1", address_unit: mm, negate: true, comment: "arm registration SJC, right"}
+  - {name: arm_sjc_h, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/2", address_unit: mm, comment: "arm registration SJC height"}
+  - {name: arm_ejc_mx, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/0", address_unit: mm, comment: "arm registration elbow x"}
+  - {name: arm_ejc_mz, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/1", address_unit: mm, negate: true, comment: "arm registration elbow, right"}
+  - {name: arm_ejc_h, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/2", address_unit: mm, comment: "arm registration elbow height"}
+  - {name: arm_wjc_mx, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/0", address_unit: mm, comment: "arm registration wrist x"}
+  - {name: arm_wjc_mz, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/1", address_unit: mm, negate: true, comment: "arm registration wrist, right"}
+  - {name: arm_wjc_h, unit: mm, address: "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/2", address_unit: mm, comment: "arm registration wrist height"}
+  # where the original OBJ's origin lands in the workbench (it is in decimetres, MakeHuman axes); the converted mesh needs no move
+  - {name: mesh_ref_x, unit: mm, expr: "0", comment: "original OBJ origin, x"}
+  - {name: mesh_ref_y, unit: mm, address: "data/envelope/trunk_joints.json#/inputs_used/mesh_sole_z_mm", address_unit: mm, negate: true, comment: "original OBJ origin, y (the sole sits at y = 0)"}
+  - {name: mesh_ref_z, unit: mm, address: "data/envelope/trunk_joints.json#/inputs_used/mesh_y_mid_mm", address_unit: mm, comment: "original OBJ origin, z (the midline sits at z = 0)"}
 points:
-  # spine stack: the model's LJC, TJC and CJC at the zero pose lie on one vertical line
-  - {name: ljc, joint: lsj_fe, x: ljc_x0, y: ljc_y0, z: ljc_z0, comment: "lumbosacral joint centre"}
-  - {name: tjc, joint: tj_fe, x: ljc_x, y: ljc_y + abdomen_len, z: ljc_z, comment: "thoracic joint centre"}
-  - {name: cjc, joint: cj_fe, x: tjc_x, y: tjc_y + thorax_len, z: tjc_z, comment: "cervical joint centre"}
-  # leg
-  - {name: hjc, joint: hip_fe_right, mirror: true, x: ljc_x + hip_off_x, y: ljc_y + hip_off_y, z: ljc_z + hip_off_z, comment: "hip joint centre"}
-  - {name: kjc, joint: knee_right, mirror: true, x: hjc_x, y: hjc_y - thigh_len, z: hjc_z, comment: "knee joint centre"}
-  - {name: ajc, joint: ankle_pdflex_right, mirror: true, x: kjc_x, y: kjc_y - shank_len, z: kjc_z, comment: "ankle joint centre"}
-  # arm
-  - {name: sjc, joint: shoulder_fe_right, mirror: true, x: cjc_x + sh_off_x, y: cjc_y + sh_off_y, z: cjc_z + sh_off_z, comment: "shoulder joint centre"}
-  - {name: ejc, joint: elbow_right, mirror: true, x: sjc_x, y: sjc_y - upper_arm_len, z: sjc_z, comment: "elbow joint centre"}
-  - {name: wjc, joint: wrist_right, mirror: true, x: ejc_x, y: ejc_y - forearm_len, z: ejc_z, comment: "wrist joint centre"}
+  # THE MESH'S POSTURE (memo 100d; Joe 2026-12-09): the joints where the repo's registrations put them in the MakeHuman sculpt, so the converted
+  # mesh (cad/workbench/mesh/) overlays them with no move. Origin: the floor under the mesh's own x = 0, on its midline. Trunk: the model posed
+  # in the sculpt stance (trunk_joints.json). Legs: the leg registration's section centroids, the HJC at the model's lateral (adr-0039 D2 does not
+  # shear the hip laterally). Arms: the arm registration's nodes. Checked by tests/test_cad_workbench.py against the registration and the model.
+  - {name: ljc, basis: "sculpt stance, trunk_joints.json", x: st_ljc_x - tr_dx, y: st_ljc_z - tr_dz, z: "0", comment: "lumbosacral joint centre, mesh posture"}
+  - {name: tjc, basis: "sculpt stance, trunk_joints.json", x: st_tjc_x - tr_dx, y: st_tjc_z - tr_dz, z: "0", comment: "thoracic joint centre, mesh posture"}
+  - {name: cjc, basis: "sculpt stance, trunk_joints.json", x: st_cjc_x - tr_dx, y: st_cjc_z - tr_dz, z: "0", comment: "cervical joint centre, mesh posture"}
+  - {name: hjc, basis: "leg registration, leg_R_trial.json", x: leg_hjc_mx, y: leg_hjc_h, z: hip_off_z, comment: "hip joint centre, mesh posture"}
+  - {name: kjc, basis: "leg registration, leg_R_trial.json", x: leg_kjc_mx, y: leg_kjc_h, z: leg_kjc_mz, comment: "knee joint centre, mesh posture"}
+  - {name: ajc, basis: "leg registration, leg_R_trial.json", x: leg_ajc_mx, y: leg_ajc_h, z: leg_ajc_mz, comment: "ankle joint centre, mesh posture"}
+  - {name: sjc, basis: "arm registration, arm_bodies.json", x: arm_sjc_mx, y: arm_sjc_h, z: arm_sjc_mz, comment: "shoulder joint centre, mesh posture"}
+  - {name: ejc, basis: "arm registration, arm_bodies.json", x: arm_ejc_mx, y: arm_ejc_h, z: arm_ejc_mz, comment: "elbow joint centre, mesh posture"}
+  - {name: wjc, basis: "arm registration, arm_bodies.json", x: arm_wjc_mx, y: arm_wjc_h, z: arm_wjc_mz, comment: "wrist joint centre, mesh posture"}
+  # THE MODEL'S ZERO POSE (memo 100b), prefixed zp_: the MuJoCo model at q = 0, checked against sim/models/freyja.xml
+  - {name: zp_ljc, joint: lsj_fe, x: ljc_x0, y: ljc_y0, z: ljc_z0, comment: "lumbosacral joint centre, zero pose"}
+  - {name: zp_tjc, joint: tj_fe, x: zp_ljc_x, y: zp_ljc_y + abdomen_len, z: zp_ljc_z, comment: "thoracic joint centre, zero pose"}
+  - {name: zp_cjc, joint: cj_fe, x: zp_tjc_x, y: zp_tjc_y + thorax_len, z: zp_tjc_z, comment: "cervical joint centre, zero pose"}
+  - {name: zp_hjc, joint: hip_fe_right, mirror: true, x: zp_ljc_x + hip_off_x, y: zp_ljc_y + hip_off_y, z: zp_ljc_z + hip_off_z, comment: "hip joint centre, zero pose"}
+  - {name: zp_kjc, joint: knee_right, mirror: true, x: zp_hjc_x, y: zp_hjc_y - thigh_len, z: zp_hjc_z, comment: "knee joint centre, zero pose"}
+  - {name: zp_ajc, joint: ankle_pdflex_right, mirror: true, x: zp_kjc_x, y: zp_kjc_y - shank_len, z: zp_kjc_z, comment: "ankle joint centre, zero pose"}
+  - {name: zp_sjc, joint: shoulder_fe_right, mirror: true, x: zp_cjc_x + sh_off_x, y: zp_cjc_y + sh_off_y, z: zp_cjc_z + sh_off_z, comment: "shoulder joint centre, zero pose"}
+  - {name: zp_ejc, joint: elbow_right, mirror: true, x: zp_sjc_x, y: zp_sjc_y - upper_arm_len, z: zp_sjc_z, comment: "elbow joint centre, zero pose"}
+  - {name: zp_wjc, joint: wrist_right, mirror: true, x: zp_ejc_x, y: zp_ejc_y - forearm_len, z: zp_ejc_z, comment: "wrist joint centre, zero pose"}
+sketches:
+  # Joint sketches the add-in builds on request (Build Joint Sketches; memo 100c), in the mesh's posture: each on a plane parallel to Fusion's
+  # XY plane, offset by a parameter (none: the XY plane itself), every point dimensioned from the origin by its _x and _y parameters. The build
+  # refuses a point that is not on its sketch's plane. In the mesh's posture the limbs splay, so each limb joint has its own plane.
+  - {name: midline, points: [ljc, tjc, cjc], comment: "spine stack, mesh posture"}
+  - {name: hjc, offset: hjc_z, points: [hjc], comment: "right hip"}
+  - {name: kjc, offset: kjc_z, points: [kjc], comment: "right knee"}
+  - {name: ajc, offset: ajc_z, points: [ajc], comment: "right ankle"}
+  - {name: sjc, offset: sjc_z, points: [sjc], comment: "right shoulder"}
+  - {name: ejc, offset: ejc_z, points: [ejc], comment: "right elbow"}
+  - {name: wjc, offset: wjc_z, points: [wjc], comment: "right wrist"}

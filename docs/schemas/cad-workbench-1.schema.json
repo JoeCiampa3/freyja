@@ -11,7 +11,8 @@
     "document": {"type": "string", "minLength": 1, "description": "The Fusion document name the add-in acts on (its version suffix ignored)."},
     "point_tolerance_mm": {"type": "number", "exclusiveMinimum": 0, "description": "The largest distance, per coordinate, between a point and its model joint before the build refuses."},
     "scalars": {"type": "array", "items": {"$ref": "#/$defs/scalar"}},
-    "points": {"type": "array", "items": {"$ref": "#/$defs/point"}}
+    "points": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+    "sketches": {"type": "array", "items": {"$ref": "#/$defs/sketch"}, "description": "Joint sketches the add-in builds on request (memo 100c)."}
   },
   "$defs": {
     "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
@@ -34,12 +35,26 @@
         {"required": ["expr"], "not": {"anyOf": [{"required": ["address"]}, {"required": ["address_unit"]}, {"required": ["negate"]}]}}
       ]
     },
-    "point": {
+    "sketch": {
       "type": "object",
-      "required": ["name", "joint", "x", "y", "z", "comment"],
+      "required": ["name", "points", "comment"],
       "additionalProperties": false,
       "properties": {
         "name": {"$ref": "#/$defs/name"},
+        "offset": {"$ref": "#/$defs/name", "description": "The parameter giving the plane's offset from Fusion's XY plane (ISB z); absent: the XY plane."},
+        "points": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/name"}},
+        "comment": {"$ref": "#/$defs/comment"}
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["name", "x", "y", "z", "comment"],
+      "oneOf": [{"required": ["joint"], "not": {"required": ["basis"]}},
+                {"required": ["basis"], "not": {"anyOf": [{"required": ["joint"]}, {"required": ["mirror"]}]}}],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "basis": {"type": "string", "minLength": 1, "description": "A point not checked against the zero-pose model: where it comes from (a mesh-posture point; memo 100d). Its test checks it."},
         "joint": {"type": "string", "minLength": 1, "description": "The model joint (sim/models/freyja.xml) whose world position at q = 0 the point equals; ends _right when mirrored."},
         "mirror": {"type": "boolean", "default": false, "description": "Also emit <name>_l_x/_y/_z as the mirror expressions, checked against the _left joint."},
         "x": {"type": "string", "minLength": 1},
