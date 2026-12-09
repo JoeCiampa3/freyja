@@ -33,6 +33,10 @@ Daedalus's attempt log. Athena never reads it.
 | 27 | 04:20 | Second-stage pack search (finer sampling from the first stage's placement), because the coarse search's optimum lost 2 to 6 mm at verification. | PC on the model's axes: -3.98 to -0.19 mm | 5 to 15 min a pack |
 | 28 | 04:07 | Relay from the trunk goal: its proposed record 0041 puts all three spine modules in the thorax; alternative `tp` keeps one on the pelvis midline. | one pelvis AKE90-8 beside `tp`'s module: -9.0 mm (first stage); beside `m2p`'s: -5.0 | - |
 | 29 | 04:37 | The session's machine shut down a third time, and the turn was cut by an API error until 07:42. Jobs resumed from their files. | lost: about 3 h of wall clock, no results | - |
+| 30 | 07:45 | Second flexion basis (the dataset's own moment) run through `needed` with a two-unit turn scan, both boundaries. | chart: model's axes 1.11, best turn -10 deg 1.06, -27 deg 1.23; worse of the two bases least at -25 deg (1.22; 1.27 with margin). Two-point at -27: 1.08 | 40 min CPU. My mistake: ENVELOPE.md names this basis for the sagittal hip and I ran it last |
+| 31 | 08:10 | Last packs: three units (PPC, PCC at +15 deg), joint sphere 35 and 55 mm, both units below the joint beside `tp`'s module. | -4.37, -4.59; +5.99, -1.90; -15.75 | 45 min of 2 CPUs |
+| 32 | 08:48 | Athena round 1 (Sonnet subagent, 35 min, 37 tool calls). | 13 upheld, 7 weakened, 3 untested, 0 refuted | she reran demand, direct, sweep, final (both), needed (chart), the fit verification and K |
+| 33 | 09:24 | After review 1: the recommended layout against the reservation as the ticket writes it, and with an AKE90-8 as the rotation can. | base -9.96 (m_F -0.80), r0047 -10.41 (m_F 0.72); AKE90-8 rotation can +3.11 | 20 min of 3 CPUs. My mistake: C23 said "promising by the ticket as written" for an F scored with the reservation removed |
 
 ## Decisions taken in the run (J-gates answered by Daedalus under Joe's standing instruction)
 

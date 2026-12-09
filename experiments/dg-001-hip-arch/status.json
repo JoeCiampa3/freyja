@@ -15,7 +15,7 @@
       "idea": "One unit on each hinge axis, no external ratio (the reference; hip-packing family B).",
       "state": "disproven",
       "why": "Recurring-peak row: the least utilization of any unit fast enough is 2.15 on flexion and 2.38 on adduction (AKE90-8), above the ticket's 1.5.",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-001-hip-arch/proposal.md",
         "experiments/dg-001-hip-arch/package/results/catalog_direct.json"
@@ -64,9 +64,9 @@
       "id": "A5",
       "title": "Two units on rotated axes",
       "idea": "Joe's earlier 45/45 concept and its generalisation with cable stages.",
-      "state": "promising",
-      "why": "Two AKE90-8, each on its own cable stage, axes turned 27 degrees: 0.957 with 9.2 mm of skin margin and K 0.63, promising by the ticket as written. Reported as open on stricter readings: 1.03 with a speed margin, 1.08 on the dataset's own flexion, 1.12 to 1.29 under the vendor's chart. Closes at T_rep = 62 to 71 N m.",
-      "athena": null,
+      "state": "running",
+      "why": "Recommended, and open on two counts. Load: two AKE90-8 on axes turned 27 degrees are at 0.957 at a bare optimum on the ticket's two-point line, 1.03 with a speed margin, 1.08 on the dataset's own flexion and 1.12 to 1.29 under the vendor's chart; closes at T_rep = 62 to 71 N m. Fit: the cans fit by 4.1 mm (skin margin 9.2 mm) only with the spine reservation out of the pelvis; against the reservation as the ticket writes it the layout is 10 mm short. K 0.63.",
+      "athena": "weakened",
       "links": [
         "experiments/dg-001-hip-arch/package/claims.md",
         "experiments/dg-001-hip-arch/package/results/turned_final.json",
@@ -201,7 +201,7 @@
     }
   ],
   "questions": [],
-  "rounds": 0,
+  "rounds": 1,
   "clock": {
     "p1-explore": {
       "minutes": 85,
@@ -212,8 +212,8 @@
       "turns": 300
     },
     "p3-review": {
-      "minutes": 0,
-      "turns": 0
+      "minutes": 60,
+      "turns": 40
     }
   },
   "updated_commit": "a8fd31a"

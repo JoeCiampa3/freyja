@@ -412,6 +412,150 @@
     3.7772
    ]
   },
+  "hip/ake90-8x2+ak80-64/PC/base/turn-27": {
+   "evaluations": 12637,
+   "fits": false,
+   "id": "hip/ake90-8x2+ak80-64/PC/base/turn-27",
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 90.0,
+     "length": 0.0,
+     "name": "joint",
+     "owner": "joint"
+    },
+    {
+     "axis": [
+      -0.8292,
+      -0.4637,
+      0.3119
+     ],
+     "centre": [
+      -60.5416,
+      6.9188,
+      45.4615
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "p1.ake90-8",
+     "owner": "pelvis"
+    },
+    {
+     "axis": [
+      -0.2883,
+      0.0233,
+      0.9572
+     ],
+     "centre": [
+      4.0672,
+      2.6068,
+      -214.4359
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "c2.ake90-8",
+     "owner": "carrier"
+    },
+    {
+     "axis": [
+      0.1993,
+      -0.1046,
+      0.9743
+     ],
+     "centre": [
+      5.9653,
+      -10.2799,
+      -142.1508
+     ],
+     "diameter": 98.0,
+     "length": 61.9,
+     "name": "t3.ak80-64",
+     "owner": "thigh"
+    }
+   ],
+   "search_slack_mm": -5.5148,
+   "seeds": [
+    {
+     "evaluations": 6488,
+     "search_slack_mm": -6.289,
+     "seed": 1
+    },
+    {
+     "evaluations": 6149,
+     "search_slack_mm": -5.5148,
+     "seed": 2
+    }
+   ],
+   "spec": {
+    "cans": [
+     [
+      "pelvis",
+      "ake90-8"
+     ],
+     [
+      "carrier",
+      "ake90-8"
+     ],
+     [
+      "thigh",
+      "ak80-64"
+     ]
+    ],
+    "joint_radius": 45.0,
+    "phi": -27.0,
+    "res": "base",
+    "thigh_depth": 250.0
+   },
+   "verified": {
+    "binding": "rom_skin",
+    "m_F": -0.8004,
+    "slack_mm": -9.9606,
+    "terms": {
+     "mirror": 46.3478,
+     "pair": -5.5731,
+     "reserved": -8.6446,
+     "rom_pair": -4.2635,
+     "rom_skin": -9.9606,
+     "skin": -0.8004,
+     "slab": -5.2553
+    },
+    "where": {
+     "mirror": "p1.ake90-8|p1.ake90-8'",
+     "pair": "joint|p1.ake90-8",
+     "reserved": "t3.ak80-64|spine_module_2@563",
+     "rom_pair": "c2.ake90-8|t3.ak80-64@309",
+     "rom_skin": "p1.ake90-8",
+     "skin": "p1.ake90-8",
+     "slab": "p1.ake90-8"
+    }
+   },
+   "x": [
+    -60.5416,
+    6.9188,
+    45.4615,
+    1.2536,
+    3.6515,
+    4.0672,
+    2.6068,
+    -214.4359,
+    0.2935,
+    3.0609,
+    5.9653,
+    -10.2799,
+    -142.1508,
+    0.227,
+    5.7999
+   ]
+  },
   "hip/ake90-8x2+ak80-64/PC/none": {
    "evaluations": 6386,
    "fits": false,
@@ -959,6 +1103,150 @@
     -182.1792,
     0.2632,
     3.3616
+   ]
+  },
+  "hip/ake90-8x2+ak80-64/PC/r0047/turn-27": {
+   "evaluations": 12976,
+   "fits": false,
+   "id": "hip/ake90-8x2+ak80-64/PC/r0047/turn-27",
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 90.0,
+     "length": 0.0,
+     "name": "joint",
+     "owner": "joint"
+    },
+    {
+     "axis": [
+      -0.7959,
+      -0.4054,
+      0.4496
+     ],
+     "centre": [
+      -61.5147,
+      12.6146,
+      43.1369
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "p1.ake90-8",
+     "owner": "pelvis"
+    },
+    {
+     "axis": [
+      0.0004,
+      0.0031,
+      1.0
+     ],
+     "centre": [
+      6.2962,
+      -11.5441,
+      -141.2645
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "c2.ake90-8",
+     "owner": "carrier"
+    },
+    {
+     "axis": [
+      0.356,
+      -0.0446,
+      0.9334
+     ],
+     "centre": [
+      14.0573,
+      -12.0472,
+      -207.6256
+     ],
+     "diameter": 98.0,
+     "length": 61.9,
+     "name": "t3.ak80-64",
+     "owner": "thigh"
+    }
+   ],
+   "search_slack_mm": -4.12,
+   "seeds": [
+    {
+     "evaluations": 6488,
+     "search_slack_mm": -5.0201,
+     "seed": 1
+    },
+    {
+     "evaluations": 6488,
+     "search_slack_mm": -4.12,
+     "seed": 2
+    }
+   ],
+   "spec": {
+    "cans": [
+     [
+      "pelvis",
+      "ake90-8"
+     ],
+     [
+      "carrier",
+      "ake90-8"
+     ],
+     [
+      "thigh",
+      "ak80-64"
+     ]
+    ],
+    "joint_radius": 45.0,
+    "phi": -27.0,
+    "res": "r0047",
+    "thigh_depth": 250.0
+   },
+   "verified": {
+    "binding": "rom_skin",
+    "m_F": 0.7177,
+    "slack_mm": -10.4139,
+    "terms": {
+     "mirror": 34.4709,
+     "pair": -3.4946,
+     "reserved": -5.2558,
+     "rom_pair": -1.9494,
+     "rom_skin": -10.4139,
+     "skin": 0.7177,
+     "slab": -4.0946
+    },
+    "where": {
+     "mirror": "p1.ake90-8|p1.ake90-8'",
+     "pair": "joint|p1.ake90-8",
+     "reserved": "c2.ake90-8|spine_module_2@34",
+     "rom_pair": "c2.ake90-8|t3.ak80-64@583",
+     "rom_skin": "p1.ake90-8",
+     "skin": "t3.ak80-64",
+     "slab": "t3.ak80-64"
+    }
+   },
+   "x": [
+    -61.5147,
+    12.6146,
+    43.1369,
+    1.1045,
+    3.6127,
+    6.2962,
+    -11.5441,
+    -141.2645,
+    0.0031,
+    1.4566,
+    14.0573,
+    -12.0472,
+    -207.6256,
+    0.3669,
+    6.1585
    ]
   },
   "hip/ake90-8x2+ak80-64/PC/trunk-tp/turn-27": {
@@ -1631,6 +1919,149 @@
     -127.6981,
     0.0485,
     1.8334
+   ]
+  },
+  "hip/ake90-8x2+ake90-8/PC/none/turn-27": {
+   "evaluations": 12976,
+   "fits": true,
+   "id": "hip/ake90-8x2+ake90-8/PC/none/turn-27",
+   "parts": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "diameter": 90.0,
+     "length": 0.0,
+     "name": "joint",
+     "owner": "joint"
+    },
+    {
+     "axis": [
+      0.0266,
+      0.0717,
+      0.9971
+     ],
+     "centre": [
+      -16.8828,
+      21.4542,
+      68.943
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "p1.ake90-8",
+     "owner": "pelvis"
+    },
+    {
+     "axis": [
+      0.6109,
+      -0.4024,
+      0.6818
+     ],
+     "centre": [
+      5.411,
+      -3.3701,
+      -100.9275
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "c2.ake90-8",
+     "owner": "carrier"
+    },
+    {
+     "axis": [
+      0.0103,
+      0.0015,
+      0.9999
+     ],
+     "centre": [
+      8.4751,
+      -1.0562,
+      -180.5063
+     ],
+     "diameter": 107.5,
+     "length": 43.5,
+     "name": "t3.ake90-8",
+     "owner": "thigh"
+    }
+   ],
+   "search_slack_mm": 3.3204,
+   "seeds": [
+    {
+     "evaluations": 6488,
+     "search_slack_mm": 3.3204,
+     "seed": 1
+    },
+    {
+     "evaluations": 6488,
+     "search_slack_mm": 2.2511,
+     "seed": 2
+    }
+   ],
+   "spec": {
+    "cans": [
+     [
+      "pelvis",
+      "ake90-8"
+     ],
+     [
+      "carrier",
+      "ake90-8"
+     ],
+     [
+      "thigh",
+      "ake90-8"
+     ]
+    ],
+    "joint_radius": 45.0,
+    "phi": -27.0,
+    "res": "none",
+    "thigh_depth": 250.0
+   },
+   "verified": {
+    "binding": "pair",
+    "m_F": 8.2915,
+    "slack_mm": 3.1068,
+    "terms": {
+     "mirror": 22.3505,
+     "pair": 3.1068,
+     "reserved": null,
+     "rom_pair": 3.3066,
+     "rom_skin": 6.0448,
+     "skin": 8.2915,
+     "slab": 3.3204
+    },
+    "where": {
+     "mirror": "p1.ake90-8|p1.ake90-8'",
+     "pair": "joint|p1.ake90-8",
+     "rom_pair": "c2.ake90-8|p1.ake90-8@583",
+     "rom_skin": "c2.ake90-8@549",
+     "skin": "t3.ake90-8",
+     "slab": "p1.ake90-8"
+    }
+   },
+   "x": [
+    -16.8828,
+    21.4542,
+    68.943,
+    0.0765,
+    1.2155,
+    5.411,
+    -3.3701,
+    -100.9275,
+    0.8206,
+    5.7007,
+    8.4751,
+    -1.0562,
+    -180.5063,
+    0.0104,
+    0.1443
    ]
   },
   "hip/ake90-8x3+ak80-64/PCC/none/turn15": {

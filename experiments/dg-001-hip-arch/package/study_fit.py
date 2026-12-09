@@ -200,6 +200,11 @@ def specs(quick=False) -> list:
         out.append({"id": f"hip/{A}x2+{Y}/PC/none/turn-27/rj{rj:.0f}", "cans": [["pelvis", A], ["carrier", A], ["thigh", Y]], "res": "none", "joint_radius": rj, "thigh_depth": 250.0, "phi": -27.0})
     # 7. the fallback when a spine module stays on the pelvis midline (the trunk goal's `tp`): both main units below the joint
     add(f"hip/{A}x2+{Y}/CC/trunk-tp/turn-25", [("carrier", A), ("carrier", A), ("thigh", Y)], "trunk-tp", thigh_depth=250.0, phi=-25.0)
+    # 8. after review 1. (a) The ticket's F as written: the recommended layout against the reservation as main has it, at the base commit's hip and at adr-0047's.
+    for res in ("base", "r0047"):
+        add(f"hip/{A}x2+{Y}/PC/{res}/turn-27", [("pelvis", A), ("carrier", A), ("thigh", Y)], res, thigh_depth=250.0, phi=-27.0)
+    #    (b) The chart's rotation pick is a third AKE90-8: its can in the thigh in place of the 98 x 62 mm one.
+    add(f"hip/{A}x2+{A}/PC/none/turn-27", [("pelvis", A), ("carrier", A), ("thigh", A)], "none", thigh_depth=250.0, phi=-27.0)
     # Not packed: the AKH70-16 and AKH70-48 (verdict L rules both out before fit matters: results/candidates.json).
     if quick:
         out = [dict(s, maxiter=8, popsize=6, seeds=(1,)) for s in out if s["id"] in ("pelvis/akh70-16x1/none", "thigh/akh70-16x1/d160")]
