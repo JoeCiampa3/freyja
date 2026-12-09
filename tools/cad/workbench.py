@@ -31,8 +31,8 @@ OUT_SCHEMA = "cad-workbench-params/1"
 GENERATED_BY = "tools/cad (fy cad workbench)"
 OWNER_TAG = "fy:"               # every parameter the add-in owns carries a comment starting with this; it never touches any other parameter
 FUSION_UNIT = {"mm": "mm", "deg": "deg", "kg": "kg", "unitless": ""}
-FRAME = ("the model's world frame at its zero pose (q = 0), mm: x anterior, y left, z up, origin on the floor under the lumbosacral joint; "
-         "set the Fusion document to Z up. Unsuffixed points are the right side, <point>_l_* the left")
+FRAME = ("ISB axes on the model's world origin at its zero pose (q = 0), mm: x anterior, y up, z right, origin on the floor under the lumbosacral "
+         "joint; Fusion's default Y up. Unsuffixed points are the right side (z positive), <point>_l_* the left")
 
 
 class WorkbenchError(ValueError):
@@ -183,6 +183,12 @@ def model_joints(path) -> dict:
     return out
 
 
+def to_isb(v) -> list:
+    """A model world vector (x anterior, y left, z up) in the workbench's ISB axes (x anterior, y up, z right): the CAD frame's axes, so a part
+    designed in its ISB segment frame enters the assembly by translation alone (memo 100b)."""
+    return [v[0], v[2], -v[1]]
+
+
 def left_joint(joint: str) -> str:
     if not joint.endswith("_right"):
         raise WorkbenchError(f"{joint}: a mirrored point needs a right-side joint (name ending _right)")
@@ -192,7 +198,7 @@ def left_joint(joint: str) -> str:
 # ---- the build -----------------------------------------------------------------------------------------------------------------------------
 
 def _row(name, unit, expression, value, comment, source):
-    return {"name": name, "unit": FUSION_UNIT[unit], "expression": expression, "value": round(value, 9),
+    return {"name": name, "unit": FUSION_UNIT[unit], "expression": expression, "value": round(value, 9) + 0.0,   # + 0.0 turns a negated zero into 0
             "comment": f"{OWNER_TAG} {comment} [{source}]", "source": source}
 
 
@@ -209,7 +215,10 @@ def build(root=REPO, doc: dict | None = None) -> dict:
             except KeyError as e:
                 raise WorkbenchError(f"{s['name']}: {e}") from None
             v = units.convert(float(raw), s["address_unit"], s["unit"])
-            rows.append(_row(s["name"], s["unit"], units.format_expression(v, s["unit"]), v, s["comment"], s["address"]))
+            src = s["address"]
+            if s.get("negate"):
+                v, src = -v, "-" + src
+            rows.append(_row(s["name"], s["unit"], units.format_expression(v, s["unit"]), v, s["comment"], src))
         else:
             v = evaluate(s["expr"], env)
             rows.append(_row(s["name"], s["unit"], s["expr"], v, s["comment"], "expression"))
@@ -228,7 +237,7 @@ def build(root=REPO, doc: dict | None = None) -> dict:
         sides = [(p["name"], p["joint"], right)]
         if p.get("mirror"):
             lj, left = left_joint(p["joint"]), []
-            for ax, expr in zip("xyz", (f"{p['name']}_x", f"-{p['name']}_y", f"{p['name']}_z")):
+            for ax, expr in zip("xyz", (f"{p['name']}_x", f"{p['name']}_y", f"-{p['name']}_z")):
                 name = f"{p['name']}_l_{ax}"
                 v = evaluate(expr, env)
                 env[name] = v
@@ -239,10 +248,11 @@ def build(root=REPO, doc: dict | None = None) -> dict:
             if joint not in joints:
                 problems.append(f"{label}: no joint {joint!r} in {MODEL}")
                 continue
-            err = max(abs(a - b) for a, b in zip(got, joints[joint]))
+            want = to_isb(joints[joint])
+            err = max(abs(a - b) for a, b in zip(got, want))
             checks.append({"point": label, "joint": joint, "max_abs_error_mm": float(f"{err:.3g}")})
             if err > tol:
-                problems.append(f"{label}: {[round(v, 3) for v in got]} mm against {joint} at {[round(v, 3) for v in joints[joint]]} mm ({err:.4g} mm off)")
+                problems.append(f"{label}: {[round(v, 3) for v in got]} mm against {joint} at {[round(v, 3) for v in want]} mm ({err:.4g} mm off)")
     if problems:
         raise WorkbenchError("points disagree with the model: " + "; ".join(problems))
     return {"schema": OUT_SCHEMA, "generated_by": GENERATED_BY, "inputs": f"sha256:{decl.hash(root)}", "document": doc["document"],

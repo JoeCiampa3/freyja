@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cad-workbench/1",
   "title": "cad-workbench/1",
-  "description": "The authored CAD workbench: cad/workbench/workbench.yaml (CONVENTIONS section 3, CAD terms, Workbench). Freyja's numbers as Fusion user parameters with short names. A scalar comes from an address (with the unit of the value there) or is an expression of earlier names; a point is three expressions (x, y, z, in mm, the model's world frame at q = 0) and names the model joint it must equal. That names are unique, that an expression reads only earlier names and uses only + - * / with numbers as factors, and that each point equals its joint are checked by tools/cad/workbench.py.",
+  "description": "The authored CAD workbench: cad/workbench/workbench.yaml (CONVENTIONS section 3, CAD terms, Workbench). Freyja's numbers as Fusion user parameters with short names. A scalar comes from an address (with the unit of the value there) or is an expression of earlier names; a point is three expressions (x, y, z, in mm, ISB axes on the model's world origin at q = 0: x anterior, y up, z right) and names the model joint it must equal. That names are unique, that an expression reads only earlier names and uses only + - * / with numbers as factors, and that each point equals its joint are checked by tools/cad/workbench.py.",
   "type": "object",
   "required": ["schema", "document", "point_tolerance_mm", "scalars", "points"],
   "additionalProperties": false,
@@ -25,12 +25,13 @@
         "unit": {"enum": ["mm", "deg", "kg", "unitless"]},
         "address": {"type": "string", "pattern": "^[^#\\s]+#/[^\\s]+$"},
         "address_unit": {"enum": ["m", "mm", "rad", "deg", "kg", "unitless"]},
+        "negate": {"type": "boolean", "description": "Address only: the parameter is minus the address's value (a model y, positive left, becoming an ISB z, positive right)."},
         "expr": {"type": "string", "minLength": 1},
         "comment": {"$ref": "#/$defs/comment"}
       },
       "oneOf": [
         {"required": ["address", "address_unit"], "not": {"required": ["expr"]}},
-        {"required": ["expr"], "not": {"anyOf": [{"required": ["address"]}, {"required": ["address_unit"]}]}}
+        {"required": ["expr"], "not": {"anyOf": [{"required": ["address"]}, {"required": ["address_unit"]}, {"required": ["negate"]}]}}
       ]
     },
     "point": {

@@ -2,8 +2,10 @@
 # Authored. `fy cad workbench` turns it into cad/workbench/params.json and PARAMS.md, which the Fusion add-in in cad/workbench/FreyjaWorkbench/
 # applies to the open document named below.
 #
-# Frame: the model's world frame at its zero pose (q = 0), in mm: x anterior, y left, z up, origin on the floor under the lumbosacral joint.
-# Set the Fusion document to Z up. Unsuffixed points are the right side; `mirror: true` adds `<point>_l_x/_y/_z` as expressions of the right.
+# Frame: ISB axes (x anterior, y up, z right; the CAD frame's axes, so a part designed in its ISB segment frame enters by translation alone) on
+# the model's world origin at its zero pose (q = 0), in mm: origin on the floor under the lumbosacral joint. Fusion's default Y up fits.
+# Unsuffixed points are the right side (z positive); `mirror: true` adds `<point>_l_x/_y/_z` as expressions of the right (memo 100b).
+# `negate: true` on an address takes minus its value (a model y, positive left, is an ISB z, positive right).
 #
 # A `scalars` entry comes from an address (`address` plus `address_unit`) or is an expression of earlier names (`expr`). A `points` entry gives
 # x, y and z as expressions of earlier names and names the model joint whose world position at q = 0 it must equal (`joint`); the build checks
@@ -18,17 +20,17 @@ scalars:
   # whole body
   - {name: stature, unit: mm, address: "snapshot#/target_stature", address_unit: m, comment: "target stature"}
   - {name: body_mass, unit: kg, address: "snapshot#/target_mass", address_unit: kg, comment: "target body mass"}
-  # the root: the lumbosacral joint centre is the pelvis body origin
-  - {name: ljc_x0, unit: mm, address: "snapshot#/pelvis_pos_x", address_unit: m, comment: "pelvis origin x (world)"}
-  - {name: ljc_y0, unit: mm, address: "snapshot#/pelvis_pos_y", address_unit: m, comment: "pelvis origin y (world)"}
-  - {name: ljc_z0, unit: mm, address: "snapshot#/pelvis_pos_z", address_unit: m, comment: "pelvis origin z (world)"}
+  # the root: the lumbosacral joint centre is the pelvis body origin. ISB axes: x = model x, y = model z, z = minus model y
+  - {name: ljc_x0, unit: mm, address: "snapshot#/pelvis_pos_x", address_unit: m, comment: "pelvis origin, anterior"}
+  - {name: ljc_y0, unit: mm, address: "snapshot#/pelvis_pos_z", address_unit: m, comment: "pelvis origin, up (height above the floor)"}
+  - {name: ljc_z0, unit: mm, address: "snapshot#/pelvis_pos_y", address_unit: m, negate: true, comment: "pelvis origin, right"}
   # offsets of the limb roots from their parent body origins (right side)
-  - {name: hip_off_x, unit: mm, address: "snapshot#/thigh_right_pos_x", address_unit: m, comment: "HJC from the pelvis origin, x"}
-  - {name: hip_off_y, unit: mm, address: "snapshot#/thigh_right_pos_y", address_unit: m, comment: "HJC from the pelvis origin, y (negative is right)"}
-  - {name: hip_off_z, unit: mm, address: "snapshot#/thigh_right_pos_z", address_unit: m, comment: "HJC from the pelvis origin, z"}
-  - {name: sh_off_x, unit: mm, address: "snapshot#/upper_arm_right_pos_x", address_unit: m, comment: "SJC from the thorax origin (the CJC), x"}
-  - {name: sh_off_y, unit: mm, address: "snapshot#/upper_arm_right_pos_y", address_unit: m, comment: "SJC from the thorax origin (the CJC), y"}
-  - {name: sh_off_z, unit: mm, address: "snapshot#/upper_arm_right_pos_z", address_unit: m, comment: "SJC from the thorax origin (the CJC), z"}
+  - {name: hip_off_x, unit: mm, address: "snapshot#/thigh_right_pos_x", address_unit: m, comment: "HJC from the pelvis origin, anterior"}
+  - {name: hip_off_y, unit: mm, address: "snapshot#/thigh_right_pos_z", address_unit: m, comment: "HJC from the pelvis origin, up (negative is below)"}
+  - {name: hip_off_z, unit: mm, address: "snapshot#/thigh_right_pos_y", address_unit: m, negate: true, comment: "HJC from the pelvis origin, right"}
+  - {name: sh_off_x, unit: mm, address: "snapshot#/upper_arm_right_pos_x", address_unit: m, comment: "SJC from the thorax origin (the CJC), anterior"}
+  - {name: sh_off_y, unit: mm, address: "snapshot#/upper_arm_right_pos_z", address_unit: m, comment: "SJC from the thorax origin (the CJC), up"}
+  - {name: sh_off_z, unit: mm, address: "snapshot#/upper_arm_right_pos_y", address_unit: m, negate: true, comment: "SJC from the thorax origin (the CJC), right"}
   # segment lengths (joint to joint)
   - {name: pelvis_len, unit: mm, address: "snapshot#/pelvis_length", address_unit: m, comment: "pelvis length"}
   - {name: abdomen_len, unit: mm, address: "snapshot#/abdomen_length", address_unit: m, comment: "LJC to TJC"}
@@ -86,13 +88,13 @@ scalars:
 points:
   # spine stack: the model's LJC, TJC and CJC at the zero pose lie on one vertical line
   - {name: ljc, joint: lsj_fe, x: ljc_x0, y: ljc_y0, z: ljc_z0, comment: "lumbosacral joint centre"}
-  - {name: tjc, joint: tj_fe, x: ljc_x, y: ljc_y, z: ljc_z + abdomen_len, comment: "thoracic joint centre"}
-  - {name: cjc, joint: cj_fe, x: tjc_x, y: tjc_y, z: tjc_z + thorax_len, comment: "cervical joint centre"}
+  - {name: tjc, joint: tj_fe, x: ljc_x, y: ljc_y + abdomen_len, z: ljc_z, comment: "thoracic joint centre"}
+  - {name: cjc, joint: cj_fe, x: tjc_x, y: tjc_y + thorax_len, z: tjc_z, comment: "cervical joint centre"}
   # leg
   - {name: hjc, joint: hip_fe_right, mirror: true, x: ljc_x + hip_off_x, y: ljc_y + hip_off_y, z: ljc_z + hip_off_z, comment: "hip joint centre"}
-  - {name: kjc, joint: knee_right, mirror: true, x: hjc_x, y: hjc_y, z: hjc_z - thigh_len, comment: "knee joint centre"}
-  - {name: ajc, joint: ankle_pdflex_right, mirror: true, x: kjc_x, y: kjc_y, z: kjc_z - shank_len, comment: "ankle joint centre"}
+  - {name: kjc, joint: knee_right, mirror: true, x: hjc_x, y: hjc_y - thigh_len, z: hjc_z, comment: "knee joint centre"}
+  - {name: ajc, joint: ankle_pdflex_right, mirror: true, x: kjc_x, y: kjc_y - shank_len, z: kjc_z, comment: "ankle joint centre"}
   # arm
   - {name: sjc, joint: shoulder_fe_right, mirror: true, x: cjc_x + sh_off_x, y: cjc_y + sh_off_y, z: cjc_z + sh_off_z, comment: "shoulder joint centre"}
-  - {name: ejc, joint: elbow_right, mirror: true, x: sjc_x, y: sjc_y, z: sjc_z - upper_arm_len, comment: "elbow joint centre"}
-  - {name: wjc, joint: wrist_right, mirror: true, x: ejc_x, y: ejc_y, z: ejc_z - forearm_len, comment: "wrist joint centre"}
+  - {name: ejc, joint: elbow_right, mirror: true, x: sjc_x, y: sjc_y - upper_arm_len, z: sjc_z, comment: "elbow joint centre"}
+  - {name: wjc, joint: wrist_right, mirror: true, x: ejc_x, y: ejc_y - forearm_len, z: ejc_z, comment: "wrist joint centre"}
