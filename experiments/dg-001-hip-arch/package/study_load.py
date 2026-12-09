@@ -2,6 +2,7 @@
 
     python study_load.py demand                   results/demand.json      what the trials hold: per-hinge statistics and their simultaneity
     python study_load.py sweep                    results/catalog_sweep.json  every housed geared catalog unit on each hinge alone, at its best external ratio
+    python study_load.py direct                   results/catalog_direct.json every housed geared catalog unit on each hinge with no external ratio
     python study_load.py families [--jobs N]      results/families.json    the least u_L each layout family can reach, per unit and T_rep rule
     python study_load.py candidates               results/candidates.json  named candidates, every row
 
@@ -204,11 +205,38 @@ def sweep_doc(ratios=None, gangs=(1, 2, 3)) -> dict:
     return out
 
 
+def direct_doc() -> dict:
+    """Every housed geared unit on each hinge with no external ratio (approach A1's best catalog pairing): the rows that the ticket's Disproven gate reads, and the rest."""
+    cs = cases()
+    out = {"note": "one unit on its hinge, ratio 1, efficiency 1; the largest value of each row over the two sizing cases", "units": {}}
+    for path in sorted(catalog.CATALOG.glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        d = catalog.front_matter(path)
+        if not (d["integration"]["gearbox"] and d["integration"]["housed"]):
+            continue
+        u = None
+        for r in d["ratings"]:
+            try:
+                c = catalog.load(path.stem, r["voltage_v"])
+            except (ValueError, TypeError):
+                continue
+            u = c if u is None or c.voltage > u.voltage else u
+        if u is None:
+            continue
+        ev = rows.evaluate(layouts.serial([u] * 3), cs)
+        out["units"][path.stem] = {h: {row: max(min(r[row], rows.BIG) for r in ev["ports"][h]["cases"].values()) for row in rows.CLOSING + ("u_speed",)} for h in ("fe", "aa", "ier")}
+    best = {h: min(((v[h]["u_recurring_peak"], k) for k, v in out["units"].items() if v[h]["u_speed"] <= 1.0), default=(None, None)) for h in ("fe", "aa", "ier")}
+    out["least_recurring_peak_among_units_fast_enough"] = {h: {"unit": b[1], "u_recurring_peak": b[0]} for h, b in best.items()}
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("demand", "sweep", "families", "candidates"))
+    ap.add_argument("what", choices=("demand", "sweep", "direct", "families", "candidates"))
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--quick", action="store_true", help="a smoke run: one seed, few generations (not for results)")
+    ap.add_argument("--units", default="ake90-8,ak10-9,akh70-16,akh70-48,ak80-64", help="families: the units, in the order they are searched")
     ns = ap.parse_args(argv)
     if ns.what == "demand":
         print(dump("demand.json", demand_doc()))
@@ -217,8 +245,14 @@ def main(argv=None) -> int:
         print(dump("catalog_sweep.json", doc))
         for k, r in doc["units"].items():
             print(f"  {k:28s}", "  ".join(f"{key}: " + "/".join(f"{r['rows'][key][h]['u']:.2f}" for h in ("fe", "aa", "ier")) for key in ("t_cont/x1", "t_cont/x2", "t_pk/x1", "t_pk/x2")))
+    elif ns.what == "direct":
+        doc = direct_doc()
+        print(dump("catalog_direct.json", doc))
+        print(doc["least_recurring_peak_among_units_fast_enough"])
+        for k, v in doc["units"].items():
+            print(f"  {k:28s}", "  ".join(f"{h}: rep {v[h]['u_recurring_peak']:.2f} th {v[h]['u_thermal']:.2f} speed {v[h]['u_speed']:.2f}" for h in ("fe", "aa", "ier")))
     elif ns.what == "families":
-        doc = families_doc(ns.jobs, **({"seeds": (1,), "maxiter": 5, "popsize": 5, "units": ("akh70-16",), "fams": ("serial", "diff"), "name": "families_quick.json"} if ns.quick else {}))
+        doc = families_doc(ns.jobs, **({"seeds": (1,), "maxiter": 5, "popsize": 5, "units": ("akh70-16",), "fams": ("serial", "diff"), "name": "families_quick.json"} if ns.quick else {"units": tuple(ns.units.split(","))}))
         for k, r in sorted(doc["best"].items()):
             print(f"  {k:32s} u_L {r['u_L']:10.3f}  {r['binding']['row']:16s} sigma {r['sigma_floor']:.2f}  p {np.round(r['params'], 3).tolist()}")
     else:

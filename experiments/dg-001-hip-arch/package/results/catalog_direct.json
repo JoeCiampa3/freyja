@@ -1,0 +1,669 @@
+{
+ "least_recurring_peak_among_units_fast_enough": {
+  "aa": {
+   "u_recurring_peak": 2.3831,
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "fe": {
+   "u_recurring_peak": 2.1488,
+   "unit": "cubemars-ake90-8-kv35"
+  },
+  "ier": {
+   "u_recurring_peak": 0.7283,
+   "unit": "cubemars-ake90-8-kv35"
+  }
+ },
+ "note": "one unit on its hinge, ratio 1, efficiency 1; the largest value of each row over the two sizing cases",
+ "units": {
+  "cubemars-ak10-9-v2-kv60": {
+   "aa": {
+    "u_envelope": 10.2935,
+    "u_recurring_peak": 7.3171,
+    "u_speed": 0.1356,
+    "u_tail_boundary": 2.5734,
+    "u_tail_peak": 2.5734,
+    "u_thermal": 2.3753
+   },
+   "fe": {
+    "u_envelope": 11.6306,
+    "u_recurring_peak": 6.6034,
+    "u_speed": 0.1848,
+    "u_tail_boundary": 2.9077,
+    "u_tail_peak": 2.9077,
+    "u_thermal": 1.7904
+   },
+   "ier": {
+    "u_envelope": 4.6712,
+    "u_recurring_peak": 2.2069,
+    "u_speed": 0.1453,
+    "u_tail_boundary": 1.1678,
+    "u_tail_peak": 1.1678,
+    "u_thermal": 0.4441
+   }
+  },
+  "cubemars-ak10-9-v3-kv60": {
+   "aa": {
+    "u_envelope": 10.2269,
+    "u_recurring_peak": 7.26,
+    "u_speed": 0.1356,
+    "u_tail_boundary": 2.3155,
+    "u_tail_peak": 2.3155,
+    "u_thermal": 2.3777
+   },
+   "fe": {
+    "u_envelope": 11.564,
+    "u_recurring_peak": 6.5382,
+    "u_speed": 0.1848,
+    "u_tail_boundary": 2.6183,
+    "u_tail_peak": 2.6183,
+    "u_thermal": 1.7737
+   },
+   "ier": {
+    "u_envelope": 4.7379,
+    "u_recurring_peak": 2.219,
+    "u_speed": 0.1453,
+    "u_tail_boundary": 1.0727,
+    "u_tail_peak": 1.0727,
+    "u_thermal": 0.4479
+   }
+  },
+  "cubemars-ak40-10-kv170": {
+   "aa": {
+    "u_envelope": 141.4971,
+    "u_recurring_peak": 100.4333,
+    "u_speed": 0.0998,
+    "u_tail_boundary": 29.91,
+    "u_tail_peak": 29.91,
+    "u_thermal": 32.8852
+   },
+   "fe": {
+    "u_envelope": 160.1511,
+    "u_recurring_peak": 90.4092,
+    "u_speed": 0.136,
+    "u_tail_boundary": 33.8531,
+    "u_tail_peak": 33.8531,
+    "u_thermal": 24.4873
+   },
+   "ier": {
+    "u_envelope": 65.6309,
+    "u_recurring_peak": 30.6597,
+    "u_speed": 0.1069,
+    "u_tail_boundary": 13.8732,
+    "u_tail_peak": 13.8732,
+    "u_thermal": 6.1887
+   }
+  },
+  "cubemars-ak40-10-v3-kv170": {
+   "aa": {
+    "u_envelope": 141.4971,
+    "u_recurring_peak": 100.4333,
+    "u_speed": 0.0998,
+    "u_tail_boundary": 29.91,
+    "u_tail_peak": 29.91,
+    "u_thermal": 32.8852
+   },
+   "fe": {
+    "u_envelope": 160.1511,
+    "u_recurring_peak": 90.4092,
+    "u_speed": 0.136,
+    "u_tail_boundary": 33.8531,
+    "u_tail_peak": 33.8531,
+    "u_thermal": 24.4873
+   },
+   "ier": {
+    "u_envelope": 65.6309,
+    "u_recurring_peak": 30.6597,
+    "u_speed": 0.1069,
+    "u_tail_boundary": 13.8732,
+    "u_tail_peak": 13.8732,
+    "u_thermal": 6.1887
+   }
+  },
+  "cubemars-ak45-10-kv75": {
+   "aa": {
+    "u_envelope": 73.6101,
+    "u_recurring_peak": 52.2563,
+    "u_speed": 0.2411,
+    "u_tail_boundary": 17.5262,
+    "u_tail_peak": 17.5262,
+    "u_thermal": 17.1008
+   },
+   "fe": {
+    "u_envelope": 83.3041,
+    "u_recurring_peak": 47.045,
+    "u_speed": 0.3286,
+    "u_tail_boundary": 19.8343,
+    "u_tail_peak": 19.8343,
+    "u_thermal": 12.743
+   },
+   "ier": {
+    "u_envelope": 34.0998,
+    "u_recurring_peak": 15.9561,
+    "u_speed": 0.2583,
+    "u_tail_boundary": 8.119,
+    "u_tail_peak": 8.119,
+    "u_thermal": 3.216
+   }
+  },
+  "cubemars-ak45-10-v3-kv75": {
+   "aa": {
+    "u_envelope": 73.6101,
+    "u_recurring_peak": 52.2563,
+    "u_speed": 0.2893,
+    "u_tail_boundary": 17.5262,
+    "u_tail_peak": 17.5262,
+    "u_thermal": 17.1008
+   },
+   "fe": {
+    "u_envelope": 83.3041,
+    "u_recurring_peak": 47.045,
+    "u_speed": 0.3943,
+    "u_tail_boundary": 19.8343,
+    "u_tail_peak": 19.8343,
+    "u_thermal": 12.743
+   },
+   "ier": {
+    "u_envelope": 34.0998,
+    "u_recurring_peak": 15.9561,
+    "u_speed": 0.3099,
+    "u_tail_boundary": 8.119,
+    "u_tail_peak": 8.119,
+    "u_thermal": 3.216
+   }
+  },
+  "cubemars-ak45-36-kv80": {
+   "aa": {
+    "u_envelope": 23.222,
+    "u_recurring_peak": 16.5115,
+    "u_speed": 0.8346,
+    "u_tail_boundary": 5.1604,
+    "u_tail_peak": 5.1604,
+    "u_thermal": 5.3566
+   },
+   "fe": {
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 14.9271,
+    "u_speed": 1.1373,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 5.818,
+    "u_thermal": 4.0595
+   },
+   "ier": {
+    "u_envelope": 10.4758,
+    "u_recurring_peak": 5.0011,
+    "u_speed": 0.894,
+    "u_tail_boundary": 2.3279,
+    "u_tail_peak": 2.3279,
+    "u_thermal": 1.0024
+   }
+  },
+  "cubemars-ak45-36-v3-kv80": {
+   "aa": {
+    "u_envelope": 23.222,
+    "u_recurring_peak": 16.5115,
+    "u_speed": 0.8346,
+    "u_tail_boundary": 5.1604,
+    "u_tail_peak": 5.1604,
+    "u_thermal": 5.3566
+   },
+   "fe": {
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 14.9271,
+    "u_speed": 1.1373,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 5.818,
+    "u_thermal": 4.0595
+   },
+   "ier": {
+    "u_envelope": 10.4758,
+    "u_recurring_peak": 5.0011,
+    "u_speed": 0.894,
+    "u_tail_boundary": 2.3279,
+    "u_tail_peak": 2.3279,
+    "u_thermal": 1.0024
+   }
+  },
+  "cubemars-ak60-39-v3-kv80": {
+   "aa": {
+    "u_envelope": 7.8084,
+    "u_recurring_peak": 5.5626,
+    "u_speed": 0.4428,
+    "u_tail_boundary": 1.7352,
+    "u_tail_peak": 1.7352,
+    "u_thermal": 1.7909
+   },
+   "fe": {
+    "u_envelope": 8.7705,
+    "u_recurring_peak": 5.044,
+    "u_speed": 0.6035,
+    "u_tail_boundary": 2.065,
+    "u_tail_peak": 1.949,
+    "u_thermal": 1.3787
+   },
+   "ier": {
+    "u_envelope": 3.4939,
+    "u_recurring_peak": 1.68,
+    "u_speed": 0.4744,
+    "u_tail_boundary": 0.7764,
+    "u_tail_peak": 0.7764,
+    "u_thermal": 0.3377
+   }
+  },
+  "cubemars-ak60-6-v1.1-kv140": {
+   "aa": {
+    "u_envelope": 61.3844,
+    "u_recurring_peak": 43.5495,
+    "u_speed": 0.0775,
+    "u_tail_boundary": 13.641,
+    "u_tail_peak": 13.641,
+    "u_thermal": 14.2471
+   },
+   "fe": {
+    "u_envelope": 69.4686,
+    "u_recurring_peak": 39.2281,
+    "u_speed": 0.1056,
+    "u_tail_boundary": 15.4375,
+    "u_tail_peak": 15.4375,
+    "u_thermal": 10.6277
+   },
+   "ier": {
+    "u_envelope": 28.3706,
+    "u_recurring_peak": 13.2567,
+    "u_speed": 0.083,
+    "u_tail_boundary": 6.3046,
+    "u_tail_peak": 6.3046,
+    "u_thermal": 2.6753
+   }
+  },
+  "cubemars-ak60-6-v3-kv80": {
+   "aa": {
+    "u_envelope": 61.3844,
+    "u_recurring_peak": 43.5495,
+    "u_speed": 0.0678,
+    "u_tail_boundary": 13.641,
+    "u_tail_peak": 13.641,
+    "u_thermal": 14.2471
+   },
+   "fe": {
+    "u_envelope": 69.4686,
+    "u_recurring_peak": 39.2281,
+    "u_speed": 0.0924,
+    "u_tail_boundary": 15.4375,
+    "u_tail_peak": 15.4375,
+    "u_thermal": 10.6277
+   },
+   "ier": {
+    "u_envelope": 28.3706,
+    "u_recurring_peak": 13.2567,
+    "u_speed": 0.0726,
+    "u_tail_boundary": 6.3046,
+    "u_tail_peak": 6.3046,
+    "u_thermal": 2.6753
+   }
+  },
+  "cubemars-ak70-10-kv100": {
+   "aa": {
+    "u_envelope": 22.2633,
+    "u_recurring_peak": 15.8148,
+    "u_speed": 0.0904,
+    "u_tail_boundary": 5.3097,
+    "u_tail_peak": 4.9673,
+    "u_thermal": 5.1526
+   },
+   "fe": {
+    "u_envelope": 25.1648,
+    "u_recurring_peak": 14.26,
+    "u_speed": 0.1232,
+    "u_tail_boundary": 5.9671,
+    "u_tail_peak": 5.6147,
+    "u_thermal": 3.8668
+   },
+   "ier": {
+    "u_envelope": 10.1895,
+    "u_recurring_peak": 4.7884,
+    "u_speed": 0.0969,
+    "u_tail_boundary": 2.3141,
+    "u_tail_peak": 2.2735,
+    "u_thermal": 0.9646
+   }
+  },
+  "cubemars-ak70-9-v3-kv60": {
+   "aa": {
+    "u_envelope": 21.794,
+    "u_recurring_peak": 15.4922,
+    "u_speed": 0.1356,
+    "u_tail_boundary": 4.2294,
+    "u_tail_peak": 4.2294,
+    "u_thermal": 5.0293
+   },
+   "fe": {
+    "u_envelope": 24.6288,
+    "u_recurring_peak": 13.9784,
+    "u_speed": 0.1848,
+    "u_tail_boundary": 4.7796,
+    "u_tail_peak": 4.7796,
+    "u_thermal": 3.7894
+   },
+   "ier": {
+    "u_envelope": 9.8944,
+    "u_recurring_peak": 4.6709,
+    "u_speed": 0.1453,
+    "u_tail_boundary": 1.9201,
+    "u_tail_peak": 1.9201,
+    "u_thermal": 0.9404
+   }
+  },
+  "cubemars-ak80-6-kv100": {
+   "aa": {
+    "u_envelope": 30.7391,
+    "u_recurring_peak": 21.8211,
+    "u_speed": 0.0542,
+    "u_tail_boundary": 10.2464,
+    "u_tail_peak": 10.2464,
+    "u_thermal": 7.1233
+   },
+   "fe": {
+    "u_envelope": 34.7757,
+    "u_recurring_peak": 19.6619,
+    "u_speed": 0.0739,
+    "u_tail_boundary": 11.5919,
+    "u_tail_peak": 11.5919,
+    "u_thermal": 5.3272
+   },
+   "ier": {
+    "u_envelope": 14.1414,
+    "u_recurring_peak": 6.6,
+    "u_speed": 0.0581,
+    "u_tail_boundary": 4.7138,
+    "u_tail_peak": 4.7138,
+    "u_thermal": 1.335
+   }
+  },
+  "cubemars-ak80-64-kv80": {
+   "aa": {
+    "u_envelope": 4.134,
+    "u_recurring_peak": 2.9587,
+    "u_speed": 0.5786,
+    "u_tail_boundary": 1.1036,
+    "u_tail_peak": 1.1024,
+    "u_thermal": 0.9247
+   },
+   "fe": {
+    "u_envelope": 4.5127,
+    "u_recurring_peak": 2.8437,
+    "u_speed": 0.7885,
+    "u_tail_boundary": 1.9198,
+    "u_tail_peak": 1.2034,
+    "u_thermal": 0.7878
+   },
+   "ier": {
+    "u_envelope": 2.1285,
+    "u_recurring_peak": 1.0065,
+    "u_speed": 0.6199,
+    "u_tail_boundary": 0.5887,
+    "u_tail_peak": 0.5676,
+    "u_thermal": 0.2182
+   }
+  },
+  "cubemars-ak80-8-kv60": {
+   "aa": {
+    "u_envelope": 18.5201,
+    "u_recurring_peak": 13.1676,
+    "u_speed": 0.1205,
+    "u_tail_boundary": 4.9387,
+    "u_tail_peak": 4.9387,
+    "u_thermal": 4.2756
+   },
+   "fe": {
+    "u_envelope": 20.9275,
+    "u_recurring_peak": 11.8777,
+    "u_speed": 0.1643,
+    "u_tail_boundary": 5.5807,
+    "u_tail_peak": 5.5807,
+    "u_thermal": 3.2204
+   },
+   "ier": {
+    "u_envelope": 8.4161,
+    "u_recurring_peak": 3.9794,
+    "u_speed": 0.1291,
+    "u_tail_boundary": 2.2443,
+    "u_tail_peak": 2.2443,
+    "u_thermal": 0.7995
+   }
+  },
+  "cubemars-ak80-9-v3-kv100": {
+   "aa": {
+    "u_envelope": 20.5421,
+    "u_recurring_peak": 14.5947,
+    "u_speed": 0.0761,
+    "u_tail_boundary": 5.6024,
+    "u_tail_peak": 5.6024,
+    "u_thermal": 4.7527
+   },
+   "fe": {
+    "u_envelope": 23.2136,
+    "u_recurring_peak": 13.1628,
+    "u_speed": 0.1038,
+    "u_tail_boundary": 6.331,
+    "u_tail_peak": 6.331,
+    "u_thermal": 3.57
+   },
+   "ier": {
+    "u_envelope": 9.389,
+    "u_recurring_peak": 4.4218,
+    "u_speed": 0.0816,
+    "u_tail_boundary": 2.5606,
+    "u_tail_peak": 2.5606,
+    "u_thermal": 0.8896
+   }
+  },
+  "cubemars-aka10-9-kv60": {
+   "aa": {
+    "u_envelope": 10.2935,
+    "u_recurring_peak": 7.3171,
+    "u_speed": 0.155,
+    "u_tail_boundary": 4.2667,
+    "u_tail_peak": 2.3306,
+    "u_thermal": 2.3753
+   },
+   "fe": {
+    "u_envelope": 11.6306,
+    "u_recurring_peak": 6.6034,
+    "u_speed": 0.2112,
+    "u_tail_boundary": 4.7701,
+    "u_tail_peak": 2.6334,
+    "u_thermal": 1.7904
+   },
+   "ier": {
+    "u_envelope": 4.6712,
+    "u_recurring_peak": 2.2069,
+    "u_speed": 0.166,
+    "u_tail_boundary": 1.8804,
+    "u_tail_peak": 1.0576,
+    "u_thermal": 0.4441
+   }
+  },
+  "cubemars-ake40-6-kv90": {
+   "aa": {
+    "u_envelope": 102.1788,
+    "u_recurring_peak": 72.5221,
+    "u_speed": 0.1315,
+    "u_tail_boundary": 22.2936,
+    "u_tail_peak": 22.2936,
+    "u_thermal": 23.7498
+   },
+   "fe": {
+    "u_envelope": 115.6554,
+    "u_recurring_peak": 65.2816,
+    "u_speed": 0.1792,
+    "u_tail_boundary": 25.2339,
+    "u_tail_peak": 25.2339,
+    "u_thermal": 17.6807
+   },
+   "ier": {
+    "u_envelope": 47.4113,
+    "u_recurring_peak": 22.138,
+    "u_speed": 0.1409,
+    "u_tail_boundary": 10.3443,
+    "u_tail_peak": 10.3443,
+    "u_thermal": 4.4703
+   }
+  },
+  "cubemars-ake50-8-kv110": {
+   "aa": {
+    "u_envelope": 73.5966,
+    "u_recurring_peak": 52.2434,
+    "u_speed": 0.1356,
+    "u_tail_boundary": 16.3548,
+    "u_tail_peak": 16.3548,
+    "u_thermal": 17.0996
+   },
+   "fe": {
+    "u_envelope": 83.2966,
+    "u_recurring_peak": 47.0309,
+    "u_speed": 0.1848,
+    "u_tail_boundary": 18.5104,
+    "u_tail_peak": 18.5104,
+    "u_thermal": 12.7378
+   },
+   "ier": {
+    "u_envelope": 34.11,
+    "u_recurring_peak": 15.9501,
+    "u_speed": 0.1453,
+    "u_tail_boundary": 7.58,
+    "u_tail_peak": 7.58,
+    "u_thermal": 3.2163
+   }
+  },
+  "cubemars-ake60-8-kv80": {
+   "aa": {
+    "u_envelope": 36.7914,
+    "u_recurring_peak": 26.1131,
+    "u_speed": 0.1808,
+    "u_tail_boundary": 9.811,
+    "u_tail_peak": 9.811,
+    "u_thermal": 8.5549
+   },
+   "fe": {
+    "u_envelope": 41.6253,
+    "u_recurring_peak": 23.5101,
+    "u_speed": 0.2464,
+    "u_tail_boundary": 11.1001,
+    "u_tail_peak": 11.1001,
+    "u_thermal": 6.3725
+   },
+   "ier": {
+    "u_envelope": 17.0707,
+    "u_recurring_peak": 7.9984,
+    "u_speed": 0.1937,
+    "u_tail_boundary": 4.5522,
+    "u_tail_peak": 4.5522,
+    "u_thermal": 1.6115
+   }
+  },
+  "cubemars-ake80-8-kv30": {
+   "aa": {
+    "u_envelope": 15.3438,
+    "u_recurring_peak": 10.8932,
+    "u_speed": 0.2225,
+    "u_tail_boundary": 4.0917,
+    "u_tail_peak": 4.0917,
+    "u_thermal": 3.5673
+   },
+   "fe": {
+    "u_envelope": 17.3466,
+    "u_recurring_peak": 9.811,
+    "u_speed": 0.3033,
+    "u_tail_boundary": 4.6258,
+    "u_tail_peak": 4.6258,
+    "u_thermal": 2.6623
+   },
+   "ier": {
+    "u_envelope": 7.1049,
+    "u_recurring_peak": 3.327,
+    "u_speed": 0.2384,
+    "u_tail_boundary": 1.8946,
+    "u_tail_peak": 1.8946,
+    "u_thermal": 0.672
+   }
+  },
+  "cubemars-ake90-8-kv35": {
+   "aa": {
+    "u_envelope": 3.3548,
+    "u_recurring_peak": 2.3831,
+    "u_speed": 0.2067,
+    "u_tail_boundary": 0.9833,
+    "u_tail_peak": 0.7236,
+    "u_thermal": 0.7797
+   },
+   "fe": {
+    "u_envelope": 3.7861,
+    "u_recurring_peak": 2.1488,
+    "u_speed": 0.2816,
+    "u_tail_boundary": 1.0924,
+    "u_tail_peak": 0.8166,
+    "u_thermal": 0.5845
+   },
+   "ier": {
+    "u_envelope": 1.5462,
+    "u_recurring_peak": 0.7283,
+    "u_speed": 0.2214,
+    "u_tail_boundary": 0.436,
+    "u_tail_peak": 0.3335,
+    "u_thermal": 0.147
+   }
+  },
+  "cubemars-akh70-16-v1-kv41": {
+   "aa": {
+    "u_envelope": 7.1519,
+    "u_recurring_peak": 5.0865,
+    "u_speed": 0.4133,
+    "u_tail_boundary": 1.5893,
+    "u_tail_peak": 1.5893,
+    "u_thermal": 1.6498
+   },
+   "fe": {
+    "u_envelope": 8.0561,
+    "u_recurring_peak": 4.6002,
+    "u_speed": 0.5632,
+    "u_tail_boundary": 1.7902,
+    "u_tail_peak": 1.7902,
+    "u_thermal": 1.2528
+   },
+   "ier": {
+    "u_envelope": 3.2201,
+    "u_recurring_peak": 1.5442,
+    "u_speed": 0.4428,
+    "u_tail_boundary": 0.7156,
+    "u_tail_peak": 0.7156,
+    "u_thermal": 0.3089
+   }
+  },
+  "cubemars-akh70-48-v1-kv41": {
+   "aa": {
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 1.8785,
+    "u_speed": 1.2399,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 0.5886,
+    "u_thermal": 0.6018
+   },
+   "fe": {
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 1.8239,
+    "u_speed": 1.6897,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 0.64,
+    "u_thermal": 0.5058
+   },
+   "ier": {
+    "u_envelope": 1000000.0,
+    "u_recurring_peak": 0.6194,
+    "u_speed": 1.3283,
+    "u_tail_boundary": 1000000.0,
+    "u_tail_peak": 0.304,
+    "u_thermal": 0.1329
+   }
+  }
+ }
+}

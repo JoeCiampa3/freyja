@@ -106,29 +106,42 @@ def specs(quick=False) -> list:
     def add(id_, cans, res, **kw):
         out.append({"id": id_, "cans": [list(c) for c in cans], "res": res, "joint_radius": JOINT_RADIUS_MM, **kw})
 
-    # capacity of the right half of the pelvis: n equal cans, by reservation
-    for unit in ("ake90-8", "akh70-16", "akh70-48", "ak80-64"):
-        for n in (1, 2, 3):
-            for res in ("none", "base", "r0047"):
-                add(f"pelvis/{unit}x{n}/{res}", [("pelvis", unit)] * n, res)
-    # capacity of the upper thigh: n equal cans within a depth below the hip joint centre
-    for unit in ("ake90-8", "akh70-16", "akh70-48", "ak80-64"):
+    cls2 = (("PP", ("pelvis", "pelvis")), ("PT", ("pelvis", "thigh")), ("TT", ("thigh", "thigh")))
+    cls3 = (("PPP", ("pelvis",) * 3), ("PPT", ("pelvis", "pelvis", "thigh")), ("PTT", ("pelvis", "thigh", "thigh")), ("TTT", ("thigh",) * 3))
+    # The rotation unit's can is the AK80-64's, 98 x 62 mm: the AK10-9 V3 has the same listed envelope, so one pack serves both.
+    # 1. how many AKE90-8 cans the right half of the pelvis holds, by reservation
+    for n in (1, 2, 3, 4):
+        for res in ("none", "base", "r0047"):
+            add(f"pelvis/ake90-8x{n}/{res}", [("pelvis", "ake90-8")] * n, res)
+    # 2. complete hips with two main units, by placement class, rotation unit in the thigh
+    for cls, owners in cls2:
+        for res in ("none", "r0047"):
+            add(f"hip/ake90-8x2+ak80-64/{cls}/{res}", [(owners[0], "ake90-8"), (owners[1], "ake90-8"), ("thigh", "ak80-64")], res, thigh_depth=250.0)
+    # 3. complete hips with three main units (flexion doubled)
+    for cls, owners in cls3:
+        add(f"hip/ake90-8x3+ak80-64/{cls}/none", [(o, "ake90-8") for o in owners] + [("thigh", "ak80-64")], "none", thigh_depth=250.0)
+    # 4. how many cans the upper thigh holds within a depth below the hip joint centre
+    for unit in ("ake90-8", "akh70-16"):
         for n in (1, 2, 3):
             for depth in (160.0, 250.0):
                 add(f"thigh/{unit}x{n}/d{depth:.0f}", [("thigh", unit)] * n, "none", thigh_depth=depth)
-    # complete hips: the two flexion and abduction units by placement class, with the rotation unit in the thigh
-    for big in ("ake90-8", "akh70-16", "akh70-48"):
-        for yaw in ("ak80-64", "akh70-16"):
-            for cls, owners in (("PP", ("pelvis", "pelvis")), ("PT", ("pelvis", "thigh")), ("TT", ("thigh", "thigh"))):
-                for res in ("none", "r0047"):
-                    add(f"hip/{big}x2+{yaw}/{cls}/{res}", [(owners[0], big), (owners[1], big), ("thigh", yaw)], res, thigh_depth=250.0)
-    # the joint sphere as a sensitivity on the complete hips that matter
+    # 5. the smaller cans a bench T_rep could allow: two and four AKH70-16, two AKH70-48 (the earlier concept's pair)
+    for big, n in (("akh70-16", 2), ("akh70-48", 2)):
+        for cls, owners in cls2:
+            add(f"hip/{big}x2+ak80-64/{cls}/none", [(owners[0], big), (owners[1], big), ("thigh", "ak80-64")], "none", thigh_depth=250.0)
+    # 6. the joint sphere as a sensitivity on the two-unit hip
     for rj in (35.0, 55.0):
-        for cls, owners in (("PP", ("pelvis", "pelvis")), ("PT", ("pelvis", "thigh")), ("TT", ("thigh", "thigh"))):
+        for cls, owners in cls2:
             out.append({"id": f"hip/ake90-8x2+ak80-64/{cls}/none/rj{rj:.0f}", "cans": [[owners[0], "ake90-8"], [owners[1], "ake90-8"], ["thigh", "ak80-64"]], "res": "none",
                         "joint_radius": rj, "thigh_depth": 250.0})
+    # 7. the other cans in the pelvis, by reservation
+    for unit in ("akh70-16", "akh70-48", "ak80-64"):
+        for n in (1, 2, 3):
+            for res in ("none", "r0047"):
+                add(f"pelvis/{unit}x{n}/{res}", [("pelvis", unit)] * n, res)
     if quick:
         out = [dict(s, maxiter=8, popsize=6, seeds=(1,)) for s in out if s["id"] in ("pelvis/akh70-16x1/none", "thigh/akh70-16x1/d160")]
+    assert len({s["id"] for s in out}) == len(out)
     return out
 
 

@@ -2,16 +2,151 @@
   "schema": "agent-status/1",
   "goal": "dg-001-hip-arch",
   "title": "Which hip actuation layout meets the walking loads inside the slim pelvis and thigh",
-  "phase": "p1-explore",
+  "phase": "p2-execute",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
     "athena": "sonnet"
   },
-  "approaches": [],
-  "findings": [],
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Serial, on-axis, direct",
+      "idea": "One unit on each hinge axis, no external ratio (the reference; hip-packing family B).",
+      "state": "running",
+      "why": "Direct table: the least recurring-peak utilization of any unit fast enough is 2.15 on flexion (AKE90-8).",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/results/catalog_direct.json"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Serial through cable stages",
+      "idea": "One unit per hinge, each on its own ratio.",
+      "state": "running",
+      "why": "Sweep: flexion 1.30 with the best unit (AKE90-8, 3.08:1), adduction 0.83.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Serial through cable stages, flexion doubled",
+      "idea": "Two equal units share flexion, one on adduction.",
+      "state": "running",
+      "why": "Sweep: AKE90-8 0.68 and 0.83 under the frozen rule.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md",
+        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Cable differential",
+      "idea": "Two pelvis-fixed equal units share flexion and adduction.",
+      "state": "running",
+      "why": "First search: 1.228 with AKE90-8 against serial's 1.283.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Two units on rotated axes",
+      "idea": "Joe's earlier 45/45 concept and its generalisation with cable stages.",
+      "state": "running",
+      "why": "Search running.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Full coupling",
+      "idea": "Any 3 x 3 map: a bound, not a mechanism.",
+      "state": "running",
+      "why": "Search running.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Frameless kit with our own gearbox",
+      "idea": "A purpose-built unit.",
+      "state": "pruned",
+      "why": "No output rating to score (adr-0009 D2d).",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Linear struts",
+      "idea": "Screw actuators between pelvis and thigh.",
+      "state": "pruned",
+      "why": "No catalog entry.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Rotation unit proximal in the pelvis",
+      "idea": "Vertical rotation axis above the joint.",
+      "state": "pruned",
+      "why": "Changes the model's hinge order; the volume is the spine module's.",
+      "athena": null,
+      "links": [
+        "experiments/dg-001-hip-arch/proposal.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "No single catalog unit carries hip flexion under adr-0009's T_rep = T_cont at any ratio: best 1.30 (AKE90-8 at 3.08:1); the AKH70-48 and AKH70-16 are at 5.26 and 4.85.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+      ]
+    },
+    {
+      "text": "The envelope row binds every unit on every hinge: the largest of 988 strides, times 1.5, sets the hardware.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/catalog_sweep.json"
+      ]
+    },
+    {
+      "text": "The spine modules as reserved overlap any hip joint at the hip joint centre (49 mm into a 45 mm joint sphere).",
+      "verdict": null,
+      "links": [
+        "experiments/dg-001-hip-arch/package/results/fit_probe.json"
+      ]
+    },
+    {
+      "text": "A hip joint centre moved by adr-0047 changes no hip torque (PC what-if export; files not yet in the repo).",
+      "verdict": null,
+      "links": []
+    }
+  ],
   "questions": [],
   "rounds": 0,
-  "clock": {},
-  "updated_commit": "92e98075495b"
+  "clock": {
+    "p1-explore": {
+      "minutes": 85,
+      "turns": 60
+    }
+  },
+  "updated_commit": "ae82da9b6b76"
 }

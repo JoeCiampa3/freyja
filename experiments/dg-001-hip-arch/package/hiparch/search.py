@@ -12,13 +12,16 @@ from scipy.optimize import differential_evolution
 from . import layouts, rows
 
 
-def objective(layout: rows.Layout, cases: list) -> float:
+def objective(layout: rows.Layout, cases: list, ports=None) -> float:
+    """`ports`: the indices of the actuator ports that count (default all)."""
     worst, speed = 0.0, 0.0
     for case in cases:
         if not case.sizing:
             continue
         tau, w = rows.port_trials(case, layout)
         for k, unit in enumerate(layout.units):
+            if ports is not None and k not in ports:
+                continue
             s = float(np.abs(w[:, :, k]).max() / unit.w_noload)
             speed = max(speed, s)
             if s <= 1.0:
@@ -38,21 +41,31 @@ FAMILIES = {
 }
 
 
-def best(family: str, units: list, cases: list, seed: int = 1, maxiter: int = 150, popsize: int = 20, tol: float = 1e-6) -> dict:
-    build, bounds = FAMILIES[family]
-
+def best_of(build, bounds, units: list, cases: list, seed: int = 1, maxiter: int = 150, popsize: int = 20, tol: float = 1e-6, name: str = "layout", ports=None) -> dict:
+    """The least-u_L point of `build(units, p)` over `bounds` (no bounds: the layout is fixed and only evaluated). `ports`: the port indices the search ranks by (default all)."""
     def f(p):
         try:
             lay = build(units, p)
             if abs(np.linalg.det(lay.J)) < 1e-6:
                 return 1e9
-            return objective(lay, cases)
+            return objective(lay, cases, ports)
         except np.linalg.LinAlgError:
             return 1e9
 
-    r = differential_evolution(f, bounds, seed=seed, maxiter=maxiter, popsize=popsize, tol=tol, polish=False, updating="immediate")
-    lay = build(units, r.x)
-    lay.name = f"{family}*"
+    if bounds:
+        r = differential_evolution(f, bounds, seed=seed, maxiter=maxiter, popsize=popsize, tol=tol, polish=False, updating="immediate")
+        x, fun, nfev = r.x, float(r.fun), int(r.nfev)
+    else:
+        x, fun, nfev = np.zeros(0), float(f(np.zeros(0))), 1
+    lay = build(units, x)
+    lay.name = name
     ev = rows.evaluate(lay, cases)
-    return {"family": family, "params": [float(x) for x in r.x], "J": lay.J.tolist(), "objective": float(r.fun), "u_L": ev["u_L"], "binding": ev["binding"],
-            "evaluations": int(r.nfev), "seed": seed, "sigma_floor": layouts.sigma_floor(lay.J), "layout": lay, "rows": ev}
+    return {"family": name, "params": [float(v) for v in x], "J": lay.J.tolist(), "objective": fun, "u_L": ev["u_L"], "binding": ev["binding"],
+            "evaluations": nfev, "seed": seed, "sigma_floor": layouts.sigma_floor(lay.J), "layout": lay, "rows": ev}
+
+
+def best(family: str, units: list, cases: list, seed: int = 1, maxiter: int = 150, popsize: int = 20, tol: float = 1e-6) -> dict:
+    build, bounds = FAMILIES[family]
+    out = best_of(build, bounds, units, cases, seed=seed, maxiter=maxiter, popsize=popsize, tol=tol, name=f"{family}*")
+    out["family"] = family
+    return out

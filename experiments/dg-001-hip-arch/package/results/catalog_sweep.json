@@ -1,0 +1,2890 @@
+{
+ "note": "u = the largest closing-row utilization of that hinge's port over the two sizing cases, at the best external ratio of the grid; u <= 1 passes",
+ "ratios": [
+  0.25,
+  16.0,
+  97
+ ],
+ "skipped": {
+  "cubemars-aka60-6-kv80": "incomplete rating: float() argument must be a string or a real number, not 'NoneType'",
+  "cubemars-ri100-kv105": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri115-ph-kv40-connector": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri115-ph-kv40-welded": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri20-kv600": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri30-kv260": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri50-kv100": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri60-kv120": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri70-kv95": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri75-ph-kv70-connector": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri75-ph-kv70-welded": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri80-v2-kv75": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri85-ph-kv85-connector": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ri85-ph-kv85-welded": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro100-kv55-lite": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro100-kv55-standard": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro40-kv140-lite": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro50-kv108-lite": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro60-kv115-lite": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro60-kv115-standard": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro80-kv105-lite": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "cubemars-ro80-kv105-standard": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "parker-k032050-7y": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "parker-k032100-7y": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "parker-k032200-7y": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "parker-k044050-7y": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "parker-k044100-7y": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)",
+  "parker-k044200-7y": "not a housed geared unit (a frameless kit needs a gearbox and housing of our own: outside this goal's catalog scoring)"
+ },
+ "units": {
+  "cubemars-ak10-9-v2-kv60": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.7,
+   "mass_kg": 0.96,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.7013
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 2.5307
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.9675
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.9662
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.3057
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 0.6325
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.7002
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 0.9077
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 0.5155
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 0.6913
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 1.323
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 0.3791
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.3998
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.698
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.2499
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.3034
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 0.4894
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 0.2011
+     }
+    }
+   },
+   "t_cont_nm": 18.0,
+   "t_pk_nm": 48.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 33.5103
+  },
+  "cubemars-ak10-9-v3-kv60": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.7,
+   "mass_kg": 0.94,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.6347
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 2.4326
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.9008
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 0.8702
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.2391
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.5601
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 0.6154
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 0.8411
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 0.4472
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 0.5992
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 1.1883
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 0.3207
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.339
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.6121
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.6569,
+      "u": 0.2003
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.6569,
+      "u": 0.2439
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.668,
+      "u": 0.4196
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.1575
+     }
+    }
+   },
+   "t_cont_nm": 18.0,
+   "t_pk_nm": 53.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 33.5103
+  },
+  "cubemars-ak40-10-kv170": {
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 37.0,
+   "mass_kg": 0.185,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.9349,
+      "u": 15.2884
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 23.0731
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 7.5307
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.9349,
+      "u": 7.8817
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 11.5885
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 4.0466
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 5.5176
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 7.7603
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 2.8852
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 5.0547
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 8.4876
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 2.3878
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 2.5755
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 4.3198
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 1.2831
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 1.7495
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 2.9182
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 0.9148
+     }
+    }
+   },
+   "t_cont_nm": 1.3,
+   "t_pk_nm": 4.1,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 45.5531
+  },
+  "cubemars-ak40-10-v3-kv170": {
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 40.2,
+   "mass_kg": 0.19,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.9349,
+      "u": 15.2884
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 23.0731
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 7.5307
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.9349,
+      "u": 7.8817
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 11.5885
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 4.0466
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 5.5176
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 7.7603
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 2.8852
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 5.0547
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 8.4876
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 2.3878
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 2.5755
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 4.3198
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 1.2831
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 1.7495
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 2.9182
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 0.9148
+     }
+    }
+   },
+   "t_cont_nm": 1.3,
+   "t_pk_nm": 4.1,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 45.5531
+  },
+  "cubemars-ak45-10-kv75": {
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 43.0,
+   "mass_kg": 0.26,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 19.4902
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.9537,
+      "u": 29.7366
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 8.8524
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 9.8152
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.9537,
+      "u": 14.9042
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 4.5433
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 6.5902
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.9537,
+      "u": 9.96
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 3.107
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 6.9608
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.5937,
+      "u": 12.0902
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 3.1616
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 3.5054
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.5937,
+      "u": 6.0577
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 1.6226
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 2.3536
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.5937,
+      "u": 4.0468
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 1.1096
+     }
+    }
+   },
+   "t_cont_nm": 2.5,
+   "t_pk_nm": 7.0,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 18.8496
+  },
+  "cubemars-ak45-10-v3-kv75": {
+   "diameter_mm": 53.0,
+   "driver": true,
+   "length_mm": 45.2,
+   "mass_kg": 0.262,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.3636,
+      "u": 23.1385
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.4837,
+      "u": 35.3483
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 10.4552
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.3636,
+      "u": 11.633
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.4837,
+      "u": 17.7091
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 5.3309
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.3636,
+      "u": 7.7978
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.4837,
+      "u": 11.8293
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 3.6228
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 8.6266
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 15.008
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 3.734
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 4.3355
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 7.5162
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 1.9039
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 2.9052
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 5.0189
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 1.2938
+     }
+    }
+   },
+   "t_cont_nm": 2.5,
+   "t_pk_nm": 7.0,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 15.708
+  },
+  "cubemars-ak45-36-kv80": {
+   "diameter_mm": 55.0,
+   "driver": true,
+   "length_mm": 54.0,
+   "mass_kg": 0.34,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 21.4964
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 32.7279
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 9.8421
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 10.8766
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 16.4468
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 5.1122
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 7.3367
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 11.0197
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 3.5356
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 7.1655
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 13.9467
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 3.2807
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 3.7335
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 7.0258
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 1.7041
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 2.5486
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 4.7189
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 1.1785
+     }
+    }
+   },
+   "t_cont_nm": 8.0,
+   "t_pk_nm": 24.0,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 5.4454
+  },
+  "cubemars-ak45-36-v3-kv80": {
+   "diameter_mm": 55.0,
+   "driver": true,
+   "length_mm": 56.5,
+   "mass_kg": 0.349,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 21.4964
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 32.7279
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 9.8421
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 10.8766
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 16.4468
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 5.1122
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 7.3367
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 11.0197
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 3.5356
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 7.1655
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 13.9467
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 3.2807
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 3.7335
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 7.0258
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 1.7041
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 2.5486
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 4.7189
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 1.1785
+     }
+    }
+   },
+   "t_cont_nm": 8.0,
+   "t_pk_nm": 24.0,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 5.4454
+  },
+  "cubemars-ak60-39-v3-kv80": {
+   "diameter_mm": 79.0,
+   "driver": true,
+   "length_mm": 67.0,
+   "mass_kg": 0.75,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 3.9217
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 6.0246
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 2.0258
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 2.075
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 3.0654
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.0,
+      "u": 1.2267
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 1.508
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 2.0791
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.0,
+      "u": 0.9401
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.0,
+      "u": 1.4768
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 3.0975
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.0,
+      "u": 0.7474
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.9152,
+      "u": 0.797
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 1.5869
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.834,
+      "u": 0.4495
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.7563,
+      "u": 0.5787
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 1.0834
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.6818,
+      "u": 0.3457
+     }
+    }
+   },
+   "t_cont_nm": 24.0,
+   "t_pk_nm": 72.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 10.2625
+  },
+  "cubemars-ak60-6-v1.1-kv140": {
+   "diameter_mm": 79.0,
+   "driver": true,
+   "length_mm": 39.5,
+   "mass_kg": 0.368,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 12.3377,
+      "u": 5.4436
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 8.1316
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 11.8146,
+      "u": 2.678
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 12.3377,
+      "u": 2.832
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 4.194
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 11.8146,
+      "u": 1.5138
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 12.3377,
+      "u": 1.9615
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 8.7241,
+      "u": 2.9059
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 11.3137,
+      "u": 1.1495
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 11.8146,
+      "u": 1.8899
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 3.8048
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 11.8146,
+      "u": 0.8927
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 11.3137,
+      "u": 1.0195
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.9457
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 10.834,
+      "u": 0.5328
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 11.3137,
+      "u": 0.7215
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.3261
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 10.3747,
+      "u": 0.401
+     }
+    }
+   },
+   "t_cont_nm": 3.0,
+   "t_pk_nm": 9.0,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 58.6431
+  },
+  "cubemars-ak60-6-v3-kv80": {
+   "diameter_mm": 79.0,
+   "driver": true,
+   "length_mm": 43.0,
+   "mass_kg": 0.38,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 14.05,
+      "u": 4.8237
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 10.3747,
+      "u": 7.1572
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 13.4543,
+      "u": 2.4289
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 14.05,
+      "u": 2.5304
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 10.3747,
+      "u": 3.6381
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 13.4543,
+      "u": 1.4065
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 14.05,
+      "u": 1.766
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 10.3747,
+      "u": 2.4651
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 12.8839,
+      "u": 1.0839
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 13.4543,
+      "u": 1.6737
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 8.0,
+      "u": 3.1368
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 13.4543,
+      "u": 0.8096
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 12.8839,
+      "u": 0.9089
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 8.0,
+      "u": 1.6114
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 12.3377,
+      "u": 0.4918
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 12.3377,
+      "u": 0.6538
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 8.0,
+      "u": 1.1029
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 11.8146,
+      "u": 0.3752
+     }
+    }
+   },
+   "t_cont_nm": 3.0,
+   "t_pk_nm": 9.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 67.0206
+  },
+  "cubemars-ak70-10-kv100": {
+   "diameter_mm": 89.0,
+   "driver": true,
+   "length_mm": 50.25,
+   "mass_kg": 0.621,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 10.3747,
+      "u": 2.674
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 3.8347
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 1.7563
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 1.5993
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 2.2237
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 8.7241,
+      "u": 1.2292
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 8.3542,
+      "u": 1.2917
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 1.8316
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.0196
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 8.7241,
+      "u": 1.2773
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.6569,
+      "u": 2.4235
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 8.0,
+      "u": 0.7869
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 0.7562
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.3118
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.5213
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 0.5809
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 0.9445
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.4177
+     }
+    }
+   },
+   "t_cont_nm": 8.3,
+   "t_pk_nm": 24.8,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 50.2655
+  },
+  "cubemars-ak70-9-v3-kv60": {
+   "diameter_mm": 89.0,
+   "driver": true,
+   "length_mm": 49.0,
+   "mass_kg": 0.54,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 3.5725
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 5.1361
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 1.9859
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.9537
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 2.6522
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 1.2792
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.4141
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 1.8242
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 1.0281
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 1.1205
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 1.8704
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 0.6064
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 0.6272
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.9849
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.383
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.4621
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.6997
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.3091
+     }
+    }
+   },
+   "t_cont_nm": 8.5,
+   "t_pk_nm": 29.2,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 33.5103
+  },
+  "cubemars-ak80-6-kv100": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 38.5,
+   "mass_kg": 0.485,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 16.0,
+      "u": 2.2984
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 12.8839,
+      "u": 2.9532
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 16.0,
+      "u": 1.371
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 16.0,
+      "u": 1.2915
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 12.8839,
+      "u": 1.6824
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 16.0,
+      "u": 0.9411
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 15.3217,
+      "u": 0.9863
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 10.834,
+      "u": 1.3897
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 13.4543,
+      "u": 0.785
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 16.0,
+      "u": 1.1492
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 11.3137,
+      "u": 1.7261
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 15.3217,
+      "u": 0.6956
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 15.3217,
+      "u": 0.6639
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 10.834,
+      "u": 0.9295
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 14.05,
+      "u": 0.4747
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 14.6721,
+      "u": 0.5002
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 10.3747,
+      "u": 0.6954
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 13.4543,
+      "u": 0.3925
+     }
+    }
+   },
+   "t_cont_nm": 6.0,
+   "t_pk_nm": 12.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 83.7758
+  },
+  "cubemars-ak80-64-kv80": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 61.9,
+   "mass_kg": 0.85,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.6105,
+      "u": 2.9068
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.1388,
+      "u": 4.1888
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.4768,
+      "u": 1.8254
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 1.7008
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 2.2724
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.4142,
+      "u": 1.2473
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.4768,
+      "u": 1.2983
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 1.7762
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 1.0396
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.3543,
+      "u": 1.4097
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.917,
+      "u": 2.7206
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.2968,
+      "u": 0.8361
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.1892,
+      "u": 0.8307
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.8409,
+      "u": 1.4645
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 0.5442
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 1.0905,
+      "u": 0.6255
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.7711,
+      "u": 1.0485
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 1.0,
+      "u": 0.4369
+     }
+    }
+   },
+   "t_cont_nm": 48.0,
+   "t_pk_nm": 120.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 7.854
+  },
+  "cubemars-ak80-8-kv60": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 43.9,
+   "mass_kg": 0.575,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.6608,
+      "u": 2.8379
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 4.1832
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 1.6559
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.6608,
+      "u": 1.5761
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 2.1613
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.1006
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 1.1842
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 1.596
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 0.9048
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.2418
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 2.4132
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.6979
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 0.7368
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 1.2808
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.461
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 0.554
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.9032
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.3755
+     }
+    }
+   },
+   "t_cont_nm": 10.0,
+   "t_pk_nm": 25.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 37.6991
+  },
+  "cubemars-ak80-9-v3-kv100": {
+   "diameter_mm": 98.0,
+   "driver": true,
+   "length_mm": 38.5,
+   "mass_kg": 0.49,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 11.8146,
+      "u": 2.3003
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 8.7241,
+      "u": 3.1448
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 11.3137,
+      "u": 1.7188
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.1103,
+      "u": 1.5732
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 2.2457
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 8.0,
+      "u": 1.2403
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.6608,
+      "u": 1.3042
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 1.8495
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 1.0282
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 9.5137,
+      "u": 1.0893
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 6.1688,
+      "u": 1.7573
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 8.7241,
+      "u": 0.7245
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 8.3542,
+      "u": 0.6888
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 1.008
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 0.5088
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 0.5349
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.7568,
+      "u": 0.7653
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.442,
+      "u": 0.4206
+     }
+    }
+   },
+   "t_cont_nm": 9.0,
+   "t_pk_nm": 22.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 59.6903
+  },
+  "cubemars-aka10-9-kv60": {
+   "diameter_mm": 100.0,
+   "driver": true,
+   "length_mm": 70.0,
+   "mass_kg": 1.06,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.9073,
+      "u": 1.9738
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.668,
+      "u": 3.3949
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.6569,
+      "u": 1.0616
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.6569,
+      "u": 1.1046
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.668,
+      "u": 1.793
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.6777
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.8232
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 1.2315
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 0.5363
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.6569,
+      "u": 1.5243
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 3.1786
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 0.8235
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 0.8534
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.3636,
+      "u": 1.6632
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.7568,
+      "u": 0.5168
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.7568,
+      "u": 0.6282
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 1.1564
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 0.4039
+     }
+    }
+   },
+   "t_cont_nm": 18.0,
+   "t_pk_nm": 53.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 29.3215
+  },
+  "cubemars-ake40-6-kv90": {
+   "diameter_mm": 51.0,
+   "driver": false,
+   "length_mm": 24.5,
+   "mass_kg": 0.14,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 14.7837
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 22.5201
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 6.7599
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 7.4568
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 11.2874
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 3.4967
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 5.0145
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 7.5431
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 2.4089
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.336,
+      "u": 4.8748
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 9.1477
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 2.2123
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 2.5453
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 4.5823
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.1444
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 1.7106
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 3.0606
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 0.7884
+     }
+    }
+   },
+   "t_cont_nm": 1.8,
+   "t_pk_nm": 5.5,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 34.5575
+  },
+  "cubemars-ake50-8-kv110": {
+   "diameter_mm": 61.2,
+   "driver": false,
+   "length_mm": 22.5,
+   "mass_kg": 0.19,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 11.1599
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 16.958
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 5.1526
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 5.651
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 8.5125
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 2.699
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 7.025,
+      "u": 3.8157
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 5.6973
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 1.8812
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 3.8813
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 7.8566
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 1.7175
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 1.9637
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 3.9578
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.8997
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 1.3247
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 2.6583
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 6.7272,
+      "u": 0.6271
+     }
+    }
+   },
+   "t_cont_nm": 2.5,
+   "t_pk_nm": 7.5,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 33.5103
+  },
+  "cubemars-ake60-8-kv80": {
+   "diameter_mm": 69.0,
+   "driver": false,
+   "length_mm": 25.0,
+   "mass_kg": 0.26,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 7.2876
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 11.4576
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 3.6203
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 3.7188
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 5.7388
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.959
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.417,
+      "u": 2.5292
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 3.8325
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.4052
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 3.0389
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 5.4473
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.4481
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 5.1874,
+      "u": 1.5482
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 2.7414
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 0.7836
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 1.0928
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 1.8726
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.9674,
+      "u": 0.5621
+     }
+    }
+   },
+   "t_cont_nm": 5.0,
+   "t_pk_nm": 12.5,
+   "voltage_v": 24.0,
+   "w_noload_rad_s": 25.1327
+  },
+  "cubemars-ake80-8-kv30": {
+   "diameter_mm": 87.0,
+   "driver": false,
+   "length_mm": 32.0,
+   "mass_kg": 0.57,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 3.8077
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 5.8722
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 1.8835
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 1.961
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.0844,
+      "u": 2.9744
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 1.0603
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 1.3455
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.0844,
+      "u": 1.988
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.8001
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 1.5865
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.7085,
+      "u": 2.715
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.7534
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.8152
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.7085,
+      "u": 1.4118
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.4347
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.579
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.5937,
+      "u": 0.9435
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.8304,
+      "u": 0.3263
+     }
+    }
+   },
+   "t_cont_nm": 12.0,
+   "t_pk_nm": 30.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 20.4204
+  },
+  "cubemars-ake90-8-kv35": {
+   "diameter_mm": 107.5,
+   "driver": false,
+   "length_mm": 43.5,
+   "mass_kg": 1.4,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.5552,
+      "u": 0.8314
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 3.0844,
+      "u": 1.2989
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 0.4679
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.362,
+      "u": 0.4602
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.9537,
+      "u": 0.6815
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.2983
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.3353
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.9537,
+      "u": 0.4568
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.2387
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 4.1771,
+      "u": 0.4628
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.5937,
+      "u": 0.9606
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 4.0,
+      "u": 0.2583
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.668,
+      "u": 0.2611
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.4837,
+      "u": 0.4966
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.5125,
+      "u": 0.161
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 3.3636,
+      "u": 0.1908
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 2.2776,
+      "u": 0.343
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 3.221,
+      "u": 0.1247
+     }
+    }
+   },
+   "t_cont_nm": 55.0,
+   "t_pk_nm": 170.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 21.9911
+  },
+  "cubemars-akh70-16-v1-kv41": {
+   "diameter_mm": 90.0,
+   "driver": true,
+   "length_mm": 60.5,
+   "mass_kg": 0.879,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.3784,
+      "u": 3.2628
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.7563,
+      "u": 4.8548
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 1.682
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.3784,
+      "u": 1.6997
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.7563,
+      "u": 2.4563
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 0.9543
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.3784,
+      "u": 1.1786
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.7563,
+      "u": 1.6568
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 0.7118
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.2776,
+      "u": 1.1324
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 1.8397
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 0.5607
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.2776,
+      "u": 0.5883
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 0.9292
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.181,
+      "u": 0.3181
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 2.2776,
+      "u": 0.4126
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 1.5422,
+      "u": 0.6257
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 2.0885,
+      "u": 0.2419
+     }
+    }
+   },
+   "t_cont_nm": 26.0,
+   "t_pk_nm": 78.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 10.9956
+  },
+  "cubemars-akh70-48-v1-kv41": {
+   "diameter_mm": 90.0,
+   "driver": true,
+   "length_mm": 80.5,
+   "mass_kg": 1.396,
+   "rows": {
+    "t_cont/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 0.7711,
+      "u": 3.5268
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.5694,
+      "u": 5.2568
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 0.7384,
+      "u": 1.7498
+     }
+    },
+    "t_cont/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 0.7711,
+      "u": 1.8328
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.5694,
+      "u": 2.6575
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 0.7384,
+      "u": 0.9946
+     }
+    },
+    "t_cont/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 0.7711,
+      "u": 1.2682
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.5694,
+      "u": 1.791
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 0.7384,
+      "u": 0.7429
+     }
+    },
+    "t_pk/x1": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 0.7384,
+      "u": 1.2243
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.4788,
+      "u": 2.0958
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 0.7384,
+      "u": 0.5833
+     }
+    },
+    "t_pk/x2": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 0.7384,
+      "u": 0.6346
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.4585,
+      "u": 1.0945
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 0.7071,
+      "u": 0.3399
+     }
+    },
+    "t_pk/x3": {
+     "aa": {
+      "binding_row": "u_envelope",
+      "n": 0.7071,
+      "u": 0.4542
+     },
+     "fe": {
+      "binding_row": "u_envelope",
+      "n": 0.4585,
+      "u": 0.7359
+     },
+     "ier": {
+      "binding_row": "u_envelope",
+      "n": 0.6771,
+      "u": 0.2575
+     }
+    }
+   },
+   "t_cont_nm": 74.0,
+   "t_pk_nm": 222.0,
+   "voltage_v": 48.0,
+   "w_noload_rad_s": 3.6652
+  }
+ }
+}
