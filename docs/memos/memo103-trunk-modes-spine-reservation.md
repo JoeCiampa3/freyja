@@ -36,6 +36,8 @@ forcing it to do that is what costs 120 N m. If the forward-back joint instead h
 
 1. **Record 0041, spine reservation.** Recommended: accept. Chest, sideways, at the positions in the record (arrangement `t3` in the hand-over).
    The alternative if you want a straight corridor to the neck is `tp`: a pair in the chest and one in the pelvis, 28 mm of clearance.
+   Added after the hip run answered: `tp`'s pelvis module does not fit beside the hip layout that run recommends (5 mm short, by its own
+   first-pass numbers), so choosing `tp` means changing the hip layout. The chest-only arrangement is the one the hip needs.
 2. **Record 0005, trunk modes.** Recommended: accept. Walk in `counter_rotate`; size on 121 / 38 / 5 N m today; revisit the forward-back number
    when the steady-chest mode has been run.
 3. **Run the steady-chest check now?** Recommended: yes, before the waist-joint concept starts. It decides whether forward-back needs one actuator

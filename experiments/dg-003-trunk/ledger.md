@@ -84,4 +84,7 @@ Daedalus's attempt log. Athena never reads it.
   branch carried it yet. `handover.py` now also writes `fusion_parameters_isb.csv`, `sections_3d_isb.dxf` and the two `_isb` meshes: (x, y, z) of
   the z-up set is (x, z, -y). Names follow that thread's description, not a file; HANDOVER.md says so.
 - The session paused for about three hours on a usage limit; the full `fy test` was killed after 4 of 202 files and restarted at 07:5x UTC.
+- 08:44 UTC: full `fy test` finished, 3524 passed, 15 failed, 73 skipped in 202 files, the baseline's 15 ids. Memo and PR updated; phase j2-awaiting-joe.
+- 09:25 UTC, from the hip goal (dg-001): tp's pelvis module is 5.3 mm short beside its recommended hip layout (m2p 5.0, p3 11.5); the all-thorax
+  record is what the hip needs. Added to record 0041 (D5 and Context) and memo 103 as reported, not checked here.
 
