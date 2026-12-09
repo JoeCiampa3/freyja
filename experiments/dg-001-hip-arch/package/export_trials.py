@@ -6,7 +6,7 @@ angle, speed and torque of the leg and lumbosacral hinges, the dataset's own mom
 stance flags and the pelvis orientation. It changes nothing in `sim/`; it needs the processed Camargo arrays
 (`data/camargo2021/processed/`, gitignored), so it runs where they are (Joe's PC).
 
-    python experiments/dg-001-hip-arch/package/export_trials.py --spec walk_treadmill [--workers N] [--cap N] [--out DIR]
+    python experiments/dg-001-hip-arch/package/export_trials.py --spec walk_treadmill [--workers N] [--cap N] [--out DIR] [--processed DIR] [--tag T]
 
 Output, under experiments/dg-001-hip-arch/package/data/ by default:
     trials_<spec>.npy    float32, (strides, 100 frames, channels)
@@ -142,7 +142,7 @@ def build(spec_name: str, workers: int = 1, cap=None, processed=None, model_path
 
 def write(arr, arr_cr, meta, out_dir: Path) -> list:
     out_dir.mkdir(parents=True, exist_ok=True)
-    name = meta["spec"]
+    name = meta["spec"] + meta.get("tag", "")
     paths = [out_dir / f"trials_{name}.npy", out_dir / f"trials_{name}_cr.npy", out_dir / f"trials_{name}.json"]
     np.save(paths[0], arr)
     np.save(paths[1], arr_cr)
@@ -159,8 +159,11 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--cap", type=int, default=None, help="first N strides per subject and speed (a smoke run); default: the spec's")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "data"))
+    ap.add_argument("--processed", default=None, help="the processed Camargo arrays, when they are not under this checkout (a worktree)")
+    ap.add_argument("--tag", default="", help="appended to the output file names (a capped run that must not overwrite the full one)")
     ns = ap.parse_args(argv)
-    arr, arr_cr, meta = build(ns.spec, workers=ns.workers, cap=ns.cap)
+    arr, arr_cr, meta = build(ns.spec, workers=ns.workers, cap=ns.cap, processed=ns.processed)
+    meta["tag"] = ns.tag
     paths = write(arr, arr_cr, meta, Path(ns.out))
     by = {}
     for s in meta["strides"]:
