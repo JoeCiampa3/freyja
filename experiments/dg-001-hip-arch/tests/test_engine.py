@@ -1,0 +1,171 @@
+"""dg-001-hip-arch: the map and the adr-0009 rows (adr-0035 D8's admission tests for the constant-Jacobian element, and the rows' arithmetic)."""
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+PKG = Path(__file__).resolve().parents[1] / "package"
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(PKG))
+from hiparch import catalog, demand, rows  # noqa: E402
+
+
+def ideal(t_cont=10.0, t_pk=30.0, w_r=8.0, w_nl=10.0, inertia=0.0, friction=0.0):
+    return catalog.Unit(id="ideal", t_cont=t_cont, t_pk=t_pk, w_rated=w_r, w_noload=w_nl, inertia=inertia, friction=friction, km=1.0, mass=1.0,
+                        diameter=1.0, length=1.0, ratio=1.0, voltage=48.0, geared=True, driver=True)
+
+
+def random_case(seed=0, trials=7, frames=100):
+    rng = np.random.default_rng(seed)
+    T = rng.uniform(0.9, 1.2, trials)
+    ph = np.arange(frames) / frames
+    q = np.stack([sum(rng.normal() / k * np.sin(2 * np.pi * k * ph + rng.uniform(0, 6)) for k in (1, 2, 3)) for _ in range(trials * 3)]).reshape(trials, 3, frames).transpose(0, 2, 1)
+    qd = demand.spectral_derivative(q, T)
+    tau = rng.normal(size=(trials, frames, 3)) * 40
+    return demand.Case("random", q=q, qd=qd, qdd=demand.spectral_derivative(qd, T), tau=tau, dt=T / frames)
+
+
+def test_spectral_derivative_of_a_sine_is_its_cosine():
+    T = np.array([1.1, 0.8])
+    ph = np.arange(100) / 100
+    x = np.stack([np.sin(2 * np.pi * 2 * ph), np.sin(2 * np.pi * 3 * ph + 0.3)])[:, :, None]
+    want = np.stack([2 * np.pi * 2 / T[0] * np.cos(2 * np.pi * 2 * ph), 2 * np.pi * 3 / T[1] * np.cos(2 * np.pi * 3 * ph + 0.3)])[:, :, None]
+    assert np.abs(demand.spectral_derivative(x, T) - want).max() < 1e-9
+
+
+def test_power_balance_closes_for_any_invertible_jacobian_and_fails_on_its_transpose():
+    """adr-0035 D8(a) and (d): sum tau_in w_in = sum tau_out w_out to 1e-9 relative at eta = 1; the transposed Jacobian breaks it."""
+    c = random_case()
+    rng = np.random.default_rng(3)
+    J = rng.normal(size=(3, 3)) + 2 * np.eye(3)
+    lay = rows.Layout("j", J, [ideal()] * 3, [1.0] * 3, ["a", "b", "c"])
+    tau, w = rows.port_trials(c, lay)
+    p_in, p_out = (c.tau * c.qd).sum(axis=2), (tau * w).sum(axis=2)
+    assert np.abs(p_in - p_out).max() <= 1e-9 * np.abs(p_in).max()
+    bad_tau = c.tau @ np.linalg.inv(J.T)   # the mutation: J^-1 in place of J^-T
+    assert np.abs(p_in - (bad_tau * w).sum(axis=2)).max() > 1e-3 * np.abs(p_in).max()
+
+
+def test_round_trip_through_the_jacobian():
+    """adr-0035 D8(b): hinge rates and torques come back through the inverse map to 1e-12."""
+    c = random_case(1)
+    J = np.array([[1.0, 1.0, 0.0], [1.0, -1.0, 0.0], [0.0, 0.0, 2.0]])
+    lay = rows.Layout("d", J, [ideal()] * 3, [1.0] * 3, ["m1", "m2", "y"])
+    tau, w = rows.port_trials(c, lay)
+    assert np.abs(w @ np.linalg.inv(J).T - c.qd).max() < 1e-12
+    assert np.abs(tau @ J - c.tau).max() < 1e-10
+
+
+def test_differential_shares_are_the_closed_form():
+    """adr-0035 D8(c): a 1:1 differential on flexion and adduction: tau_1 = (fe + aa) / 2, tau_2 = (fe - aa) / 2, rates the sum and difference."""
+    c = random_case(2)
+    J = np.array([[1.0, 1.0, 0.0], [1.0, -1.0, 0.0], [0.0, 0.0, 1.0]])
+    tau, w = rows.port_trials(c, rows.Layout("d", J, [ideal()] * 3, [1.0] * 3, ["m1", "m2", "y"]))
+    assert np.abs(tau[:, :, 0] - (c.tau[:, :, 0] + c.tau[:, :, 1]) / 2).max() < 1e-12
+    assert np.abs(tau[:, :, 1] - (c.tau[:, :, 0] - c.tau[:, :, 1]) / 2).max() < 1e-12
+    assert np.abs(w[:, :, 0] - (c.qd[:, :, 0] + c.qd[:, :, 1])).max() < 1e-12
+
+
+def test_efficiency_follows_the_direction_of_power_flow():
+    """adr-0009 D2(c): demand divided by eta where the actuator drives, multiplied where it is driven."""
+    c = random_case(4)
+    eta = 0.9
+    ideal_tau, w = rows.port_trials(c, rows.Layout("i", np.eye(3), [ideal()] * 3, [1.0] * 3, list("abc")))
+    tau, _ = rows.port_trials(c, rows.Layout("e", np.eye(3), [ideal()] * 3, [eta] * 3, list("abc")))
+    drive = ideal_tau * w > 0
+    assert np.allclose(tau[drive], ideal_tau[drive] / eta) and np.allclose(tau[~drive], ideal_tau[~drive] * eta)
+    assert drive.any() and (~drive).any()
+
+
+def test_candidate_inertia_and_friction_are_added_at_the_port():
+    """adr-0009 D3: the unit's own inertia torque (output inertia x output acceleration) and its friction (opposing motion) join every sample."""
+    c = random_case(5)
+    base, w = rows.port_trials(c, rows.Layout("i", 2 * np.eye(3), [ideal()] * 3, [1.0] * 3, list("abc")))
+    tau, _ = rows.port_trials(c, rows.Layout("i", 2 * np.eye(3), [ideal(inertia=0.05, friction=1.5)] * 3, [1.0] * 3, list("abc")))
+    assert np.allclose(tau - base, 0.05 * 2 * c.qdd + 1.5 * np.sign(w))
+
+
+def test_rows_on_a_constant_trial():
+    u = ideal(t_cont=10, t_pk=30, w_r=8, w_nl=10)
+    tau = np.full((4, 100), 6.0)
+    w = np.full((4, 100), 4.0)
+    r = rows.unit_rows(u, tau, w, np.full(4, 0.01))
+    assert r["u_recurring_peak"] == pytest.approx(1.5 * 6 / 10)
+    assert r["u_thermal"] == pytest.approx(1.25 * 6 / 10)
+    assert r["u_tail_peak"] == pytest.approx(6 / 30)
+    assert r["u_envelope"] == pytest.approx(0.9)       # at 4 rad/s the boundary allows 30 N m, so T_rep = 10 caps: 1.5 * 6 / 10
+    assert r["cubic_mean_nm"] == pytest.approx(6.0) and r["dissipation_w"] == pytest.approx(36.0)
+
+
+def test_the_boundary_passes_through_the_rated_and_no_load_points():
+    u = ideal(t_cont=10, t_pk=30, w_r=8, w_nl=10)
+    assert u.t_boundary(8.0) == pytest.approx(10.0) and u.t_boundary(10.0) == pytest.approx(0.0) and u.w_max(10.0) == pytest.approx(8.0)
+    # a sample on the rated point with the factor already in it sits exactly on the envelope row
+    r = rows.unit_rows(u, np.full((1, 10), 10 / 1.5), np.full((1, 10), 8.0), np.ones(1))
+    assert r["u_envelope"] == pytest.approx(1.0)
+    # between rated and no-load speed the boundary, not T_rep, limits: at 9 rad/s 5 N m are allowed
+    r = rows.unit_rows(u, np.full((1, 10), 2.0), np.full((1, 10), 9.0), np.ones(1))
+    assert r["u_envelope"] == pytest.approx(1.5 * 2 / 5)
+    # faster than no-load: no capability, counted as a speed exceedance
+    r = rows.unit_rows(u, np.full((1, 10), 2.0), np.full((1, 10), 10.5), np.ones(1))
+    assert r["u_envelope"] >= rows.BIG and r["speed_exceedance_fraction"] == 1.0 and r["u_speed"] == pytest.approx(1.05)
+    # braking: the torque cap holds up to the no-load speed
+    r = rows.unit_rows(u, np.full((1, 10), -6.0), np.full((1, 10), 9.5), np.ones(1))
+    assert r["u_envelope"] == pytest.approx(0.9)
+
+
+def test_external_ratio_trades_torque_for_speed():
+    u = ideal().geared_by(3.0)
+    assert (u.t_cont, u.t_pk, u.w_noload, u.w_rated) == pytest.approx((30.0, 90.0, 10 / 3, 8 / 3))
+    g = catalog.gang(ideal(inertia=0.1), 2)
+    assert (g.t_cont, g.t_pk, g.w_noload, g.inertia, g.km) == pytest.approx((20.0, 60.0, 10.0, 0.2, math.sqrt(2)))
+
+
+def test_catalog_reads_the_akh70_entries():
+    a48, a16 = catalog.load("cubemars-akh70-48-v1-kv41"), catalog.load("cubemars-akh70-16-v1-kv41")
+    assert (a48.t_cont, a48.t_pk, a48.ratio, a48.mass) == (74.0, 222.0, 48.0, 1.396)
+    assert a48.w_noload == pytest.approx(35 * 2 * math.pi / 60) and a48.w_rated == pytest.approx(28 * 2 * math.pi / 60)
+    assert (a16.t_cont, a16.t_pk) == (26.0, 78.0) and a16.w_noload == pytest.approx(105 * 2 * math.pi / 60)
+    assert a48.inertia == pytest.approx(1170e-7 * 48 ** 2) and a48.friction == 2.22 and a48.t_rep == a48.t_cont and a48.t_mom == 222.0
+
+
+DATA = PKG / "data" / "trials_walk_treadmill.npy"
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="the exported trials are not in this checkout")
+def test_export_reproduces_the_tracked_gait_record():
+    """The export's per-stride peak torques give the statistics the tracked gait extract holds (sim/benchmarks/gait_extract.json, same model)."""
+    arr, meta = demand.load_export()
+    ext = json.loads((REPO / "sim" / "benchmarks" / "gait_extract.json").read_text(encoding="utf-8"))
+    assert meta["model_sha256"] == ext["model_sha256"]
+    ch = meta["channels"]
+    n = 0
+    for sp in ("0.5", "1.4", "1.6"):
+        sel = np.array([s["speed"] == sp for s in meta["strides"]])
+        for j in ("hip_fe_right", "hip_fe_left", "hip_aa_right", "hip_aa_left", "hip_ier_right", "hip_ier_left"):
+            want = ext["results"][sp]["rigid"]["joints"][j]["A_filtered"]["peak_torque_nm"]["all"]
+            pk = np.abs(arr[sel][:, :, ch.index(f"{j}.tau_nm")]).max(axis=1)
+            assert np.percentile(pk, 95) == pytest.approx(want["p95"], rel=2e-5, abs=2e-4), (sp, j)
+            assert pk.max() == pytest.approx(want["max"], rel=2e-5, abs=2e-4), (sp, j)
+            n += 1
+    assert n == 18
+
+
+@pytest.mark.skipif(not DATA.exists(), reason="the exported trials are not in this checkout")
+def test_identity_layout_gives_the_hinge_statistics_and_both_limbs_share_signs():
+    arr, meta = demand.load_export()
+    cases = demand.walking_cases(arr, meta)
+    c = cases["1.4"]
+    assert c.trials == 2 * 469 and c.tau.shape == (938, 100, 3)
+    side = np.array(c.info["side"])
+    for k in range(3):   # the two limbs' mean torques agree in sign and within 1.5 N m: no mirror flip is hiding in the export
+        r, l = c.tau[side == "right"][:, :, k].mean(), c.tau[side == "left"][:, :, k].mean()
+        assert r * l > 0 and abs(r - l) < 1.5
+    zero = catalog.Unit(id="z", t_cont=1, t_pk=1, w_rated=50, w_noload=100, inertia=0, friction=0, km=1, mass=0, diameter=0, length=0, ratio=1, voltage=48, geared=True, driver=True)
+    res = rows.evaluate(rows.Layout("id", np.eye(3), [zero] * 3, [1.0] * 3, ["fe", "aa", "ier"]), [c])
+    pk = np.abs(c.tau).max(axis=1)
+    for k, p in enumerate(("fe", "aa", "ier")):
+        assert res["ports"][p]["cases"]["walk_1.4"]["peak_p95_nm"] == pytest.approx(np.percentile(pk[:, k], 95))
