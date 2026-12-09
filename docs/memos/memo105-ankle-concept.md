@@ -1,4 +1,4 @@
-STATE: base e7c7aa9d43b0 | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests not run | dirty no
+STATE: base 39a1ce89462c | brief architecture sha256:4919c5693a8f, ariadne sha256:80f142218342 | snapshot sha256:a5b1487ee863 | tests 3524/3612 | dirty no
 
 # Memo 105: the ankle's actuation concept (Daedalus goal dg-004-ankle)
 
@@ -208,7 +208,8 @@ Joe asked for this run as a trial: Fable plans, judges and reviews; Opus writes 
   `test_ui_graph` 3, `test_ui_impact` 2, `test_ui_why` 2; the stamp is Joe's), `test_bias` 2, `test_drives_shoulder::test_g6`,
   `test_shoulder_packaging::test_g5`, and `test_ui_library`'s memo 76 date.
 - The 16th was mine: `test_ui_library::test_g_c3` could not parse this memo's first line, which was a placeholder while the run went. With
-  the real STATE line in place `fy state` reran the files whose inputs changed or that had failed: FYSTATE_RESULT
+  the real STATE line in place `fy state` reran the files whose inputs changed or that had failed: 668 passed, the same
+  15 failed, 3 skipped in 39 files; 2926 tests in 163 files reused; 191 s. `test_g_c3` passes.
 - This change adds no code under `tools/`, `sim/` or `tests/`. It adds the goal directory, one proposed record, the goal ticket, this memo,
   and the roadmap files `fy roadmap build` regenerates. `fy thread build` changed no file (36 records, errors 0).
 - The goal's own tests: `experiments/dg-004-ankle/tests/`, 70 passed. `fy test` does not collect them.
