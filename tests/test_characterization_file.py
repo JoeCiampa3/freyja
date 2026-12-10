@@ -123,8 +123,9 @@ def test_the_lateral_case_carries_its_direction_family_with_gamma_0_governing_an
     gov = [r for r in fam["rows"] if r["governs"]]
     assert len(gov) == 1 and gov[0]["gamma_deg"] == 0.0
     assert [r["gamma_deg"] for r in fam["rows"]] == [-15.0, 0.0, 15.0, 30.0, 45.0]
-    assert fam["worst"]["gamma_deg"] == 45.0 and abs(fam["worst"]["moment_magnitude_nm"] - 635.76) < 0.05     # memo 74: 643 N m at 45 degrees; 674.16 on the ledger rebuilt at k 1.054395 (memo 96c: the contact row is 2 mm below the joint station, was 4)
-    #   635.76 at k 1.052736 (memo 104b: the joint station 38 -> 36, the contact row 4 mm below it again)
+    assert fam["worst"]["gamma_deg"] == 45.0 and abs(fam["worst"]["moment_magnitude_nm"] - 678.82) < 0.05     # memo 74: 643 N m at 45 degrees; 674.16 on the ledger rebuilt at k 1.054395 (memo 96c: the contact row is 2 mm below the joint station, was 4)
+    #   635.76 at k 1.052736 (memo 104b: the joint station 38 -> 36, the contact row 4 mm below it again); 678.82 with the top authored at 38 (memo 106: the contact row 2 mm
+    #   below the joint again, its skin depth 34.00 against 33.78 at memo 104, +0.65%, the moment +0.69%)
     assert "proximal structure" in fam["worst"]["note"] and "rating" in fam["worst"]["note"]
     for i, r in enumerate(fam["rows"]):
         assert r["source"] == f"data/shoulder/inputs/fall_arc.yaml#/directions/lateral/gamma/value/{i}" and r["source"] in made["consumes"]

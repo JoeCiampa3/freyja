@@ -230,7 +230,7 @@
      -5.91,
      -216.4
     ],
-    "inner_separation_mm": -30.06
+    "inner_separation_mm": -30.05
    },
    {
     "angle_deg": 141.0,
@@ -239,7 +239,7 @@
      -5.91,
      -216.05
     ],
-    "inner_separation_mm": -30.67
+    "inner_separation_mm": -30.65
    },
    {
     "angle_deg": 142.0,
@@ -248,7 +248,7 @@
      -5.91,
      -215.72
     ],
-    "inner_separation_mm": -31.19
+    "inner_separation_mm": -31.17
    },
    {
     "angle_deg": 143.0,
@@ -257,7 +257,7 @@
      -5.91,
      -215.41
     ],
-    "inner_separation_mm": -31.72
+    "inner_separation_mm": -31.7
    },
    {
     "angle_deg": 144.0,
@@ -293,7 +293,7 @@
      -3.91,
      -214.76
     ],
-    "inner_separation_mm": -34.06
+    "inner_separation_mm": -34.05
    },
    {
     "angle_deg": 148.0,
@@ -390,7 +390,7 @@
   "step_deg": 1.0,
   "zone_h_mm": 25.0
  },
- "inputs": "sha256:2e56e92856a7",
+ "inputs": "sha256:77812fe40239",
  "keep_out": {
   "definition": "per body: the voxels of its inner set outside its zone that the other body's posed inner set holds at some step; deepest = max sd - t there; stations in that body's ledger",
   "forearm_R": {
@@ -423,8 +423,8 @@
     "post": 0.0033
    },
    "stations_mm": [
-    163.0,
-    265.0
+    165.0,
+    267.0
    ],
    "volume_l": 0.0961
   },
@@ -506,7 +506,7 @@
    },
    {
     "angle_deg": 130.0,
-    "inner_separation_mm": -36.4,
+    "inner_separation_mm": -36.41,
     "skin_interpenetration_mm": 43.0
    },
    {
@@ -654,9 +654,9 @@
     "sha256": "0f4388428b78d21d7c5bbda5fcf3f2119c18d6181c4223c0ce39694891ace76b"
    },
    "upper_arm_R": {
-    "bytes": 6271644,
+    "bytes": 6306270,
     "path": "data/envelope/cache/upper_arm_R.npz",
-    "sha256": "4064e7e9552628dc4b863a1e87942877037b14e38d7d1666c1dbddbd4bf86571"
+    "sha256": "3185e0b8a2be24f85724f2c9bd58a180e2732ed9ce1d0bb3f631e3e153c5db9d"
    }
   },
   "forearm_origin_vs_model_mm": 0.0,

@@ -69,7 +69,7 @@ ARM_SECTIONS = "data/envelope/upper_arm_R_sections.csv"
 ARM_CAD = "data/envelope/components/cad/upper_arm_R.yaml"
 ARM, FORE = efc.HOST, efc.OWNER
 
-SECTION_STATIONS = [f"{float(s):.1f}" for s in range(0, 300, 10)] + ["294.2"]   # the ledger's rows: 10 mm, and its distal plane (checked against length_mm; 291.2 before the adr-0040 D6 k re-closure)
+SECTION_STATIONS = [f"{float(s):.1f}" for s in range(0, 300, 10)] + ["293.8"]   # the ledger's rows: 10 mm, and its distal plane (checked against length_mm): 255.8149 + the authored 38 mm top at k 1.052736 (memo 106); 294.2 at k 1.054395, 291.2 before the adr-0040 D6 k re-closure
 DIP_STATIONS = [100.0, 110.0, 120.0, 130.0, 140.0]                               # G-A2
 SIDES = ("ant", "med", "post", "lat")                                            # hw_ directions at 0, 90, 180, 270 deg from +x towards +y (y left: medial)
 VOXEL_MM = 2.0                                     # the cache's voxel (checked against the ledger's voxel_mm): G-A2's and G-A3's tolerance, the brief's

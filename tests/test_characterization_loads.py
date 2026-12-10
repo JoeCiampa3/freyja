@@ -221,7 +221,7 @@ def test_gl5_removing_a_flag_from_the_inputs_fails_generation():
 def test_gl6_the_shoulder_lateral_row(run):
     c = next(x for x in run["load_cases"]["fall"] if x["case"] == "lc.fall-shoulder-lateral")
     assert c["energy_j"] == 540 and c["flag"] == "structural" and c["basis"] == [{"record": "adr-0025", "clause": "D7(g)"}]
-    assert c["contact"]["station_mm"] == 40.0 and c["contact"]["skin_depth_mm"] == 33.97      # 34.3 before the arm ledger rebuilt on the new k (memo 96); 33.78 at k 1.054395 (memo 104b)
+    assert c["contact"]["station_mm"] == 40.0 and c["contact"]["skin_depth_mm"] == 34.0       # 34.3 before the arm ledger rebuilt on the new k (memo 96); 33.78 at k 1.054395; 33.97 at memo 104b's 36 mm top (memo 106)
     assert c["contact"]["normal"] == [0.0, 0.0, -1.0], "the inward normal of a lateral skin point is medial, CAD -z"
     assert c["rating"]["value_n"] == 30000.0 and c["rating"]["basis"] == [{"record": "adr-0025", "clause": "D7(e)"}]
     w = c["wrenches"]

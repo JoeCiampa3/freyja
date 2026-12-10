@@ -2,46 +2,46 @@
  "accounting_l": {
   "conformed": {
    "abdomen": 4.476913530985025,
-   "arms": 3.4997397598791244,
+   "arms": 3.4997397598785804,
    "foot_L": 0.565694952544355,
    "foot_R": 0.5657109475548522,
    "head_neck": 3.794902841463574,
    "pelvis": 5.559916648919757,
    "shank_L": 2.4777428745758305,
    "shank_R": 2.477480929054101,
-   "shoulder_L": 0.2724175180098349,
-   "shoulder_R": 0.2726271567793914,
+   "shoulder_L": 0.2668801895603074,
+   "shoulder_R": 0.2670836517225584,
    "thigh_L": 6.436092082103018,
    "thigh_R": 6.436488557587153,
-   "thorax": 15.873326613301003
+   "thorax": 15.884407446807812
   },
   "raster_total": 52.717736,
   "unconformed": {
    "abdomen": 4.476913530985025,
-   "arms": 3.4817760000002163,
+   "arms": 3.4817760000002016,
    "foot_L": 0.5658714161011773,
    "foot_R": 0.5658874161011773,
    "head_neck": 3.8827102698334475,
    "pelvis": 5.559916648919757,
    "shank_L": 2.4703126238987463,
    "shank_R": 2.4700514638987427,
-   "shoulder_L": 0.270288,
-   "shoulder_R": 0.270496,
+   "shoulder_L": 0.2647939574622705,
+   "shoulder_R": 0.26499582913819014,
    "thigh_L": 6.476935291818181,
    "thigh_R": 6.477334283321526,
-   "thorax": 15.749243055120651
+   "thorax": 15.760237268520632
   }
  },
  "arm_rule_cross_check": {
   "core_by_layer_topology_l": 30.295655504861482,
-  "core_by_vertex_label_l": 30.20956750485888,
-  "difference_l": -0.08608800000260075,
-  "relative": -0.0028415955544776506
+  "core_by_vertex_label_l": 30.209567504859322,
+  "difference_l": -0.08608800000216021,
+  "relative": -0.0028415955544631093
  },
  "cjc_anchor": "ansur_cervicale",
  "closure": {
-  "arms_and_girdles_raster_l": 4.022560000000216,
-  "arms_built_minus_raster_l": -0.04044301572132669,
+  "arms_and_girdles_raster_l": 4.011565786600662,
+  "arms_built_minus_raster_l": -0.029448802321772494,
   "arms_built_unconformed_l": 3.9821169842788895,
   "built_l": {
    "abdomen": 4.456096936507624,
@@ -56,7 +56,7 @@
    "upper_arms": 2.2229130027006136
   },
   "conform_effect_arms_l": 0.009884809949988638,
-  "conform_effect_l": -0.02102121195977369,
+  "conform_effect_l": -0.020934591852945994,
   "mesh_volume_l": 52.715497547002386,
   "raster_minus_mesh_l": 0.0022384529976164913,
   "raster_total_l": 52.717736,
@@ -270,7 +270,7 @@
   },
   "thorax": {
    "field": 15.877983534328465,
-   "raster": 15.873326613301003
+   "raster": 15.884407446807812
   }
  },
  "free_end_mm": 20.0,
@@ -804,8 +804,8 @@
    "x_sheet_minus_previous_rule_mm": 1.2889205721879247
   },
   "shoulder_girdle_assigned_to_the_arm_side_l": {
-   "left": 0.2724175180098349,
-   "right": 0.2726271567793914
+   "left": 0.2668801895603074,
+   "right": 0.2670836517225584
   },
   "sphere_radius_mm": 25.0,
   "spheres": {
@@ -821,8 +821,8 @@
    }
   },
   "thorax_in_spheres_l": 0.06131127706581367,
-  "thorax_with_zone_l": 15.873326613301003,
-  "thorax_without_zone_l": 15.81201533623519
+  "thorax_with_zone_l": 15.884407446807812,
+  "thorax_without_zone_l": 15.823096169741998
  },
  "whole_body_density": {
   "comparator": "robot_kg_per_l (sheet total mass over the mesh volume) is the comparator for a packaging density; tissue_kg_per_l is the same mass over the volume less the lung gas",
@@ -922,12 +922,12 @@
     "cjc": 0.6447798306519914,
     "tjc": 0.7595823489095226
    },
-   "with_zones_l": 15.873326613301003,
-   "without_all_and_spheres_l": 14.407653156673677,
-   "without_all_l": 14.46896443373949,
+   "with_zones_l": 15.884407446807812,
+   "without_all_and_spheres_l": 14.418733990180483,
+   "without_all_l": 14.480045267246297,
    "without_each_l": {
-    "cjc": 15.228546782649012,
-    "tjc": 15.113744264391482
+    "cjc": 15.23962761615582,
+    "tjc": 15.124825097898288
    }
   },
   "zone_h_mm": 25.0

@@ -495,7 +495,7 @@
    "pass": true
   },
   {
-   "detail": "field 15.8780 l, raster 15.8733 l (+0.029%)",
+   "detail": "field 15.8780 l, raster 15.8844 l (-0.040%)",
    "gate": "3b thorax: field volume within 1% of the raster accounting",
    "pass": true
   },
@@ -510,7 +510,7 @@
    "pass": true
   },
   {
-   "detail": "sum 52.6168 l against mesh 52.7155 l (-0.187%); remainder 0.0000 l; conform effect -0.0210 l; raster minus mesh +0.0022 l",
+   "detail": "sum 52.6168 l against mesh 52.7155 l (-0.187%); remainder 0.0000 l; conform effect -0.0209 l; raster minus mesh +0.0022 l",
    "gate": "7 closure: conformed bodies + remainder = mesh volume within 0.5%",
    "pass": true
   },
@@ -550,12 +550,12 @@
    "pass": true
   },
   {
-   "detail": "field 3.9821 l, raster 4.0226 l (-1.005%)",
+   "detail": "field 3.9821 l, raster 4.0116 l (-0.734%)",
    "gate": "3b arms: field volume (unconformed, both sides) within 1% of the raster accounting of arms and girdles",
-   "pass": false
+   "pass": true
   },
   {
-   "detail": "feasible: margin 3.73 mm at station 147.0 mm; infeasible: margin -5.33 mm at station 216.0 mm (pose 0)",
+   "detail": "feasible: margin 3.73 mm at station 149.0 mm; infeasible: margin -5.33 mm at station 218.0 mm (pose 0)",
    "gate": "5 oracle example upper_arm_cylinder: in the upper_arm_R, feasible and infeasible",
    "pass": true
   },

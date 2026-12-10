@@ -153,6 +153,16 @@ def test_the_ledger_matches_the_result_and_the_csv_has_a_row_every_10_mm(res, na
 
 
 @built
+def test_the_upper_arm_top_is_authored_not_the_girdle_rounded_to_the_voxel():
+    """Memo 104b finding 2: the top was the highest girdle vertex + 6 mm rounded up to the 2 mm voxel, so a 0.16% k change flipped it 38 -> 36 (memo 96c: 36 -> 38) and every
+    station below it moved 2 mm. The top is now an authored constant; the girdle must still clear it by the 6 mm pad, or the build stops."""
+    assert arms.UPPER_ARM_TOP_MM == 38.0
+    assert arms.upper_arm_top(29.9) == arms.upper_arm_top(30.1) == 38.0          # the old rule gave 36 and 38
+    assert arms.upper_arm_top(32.0) == 38.0
+    with pytest.raises(arms.StopAndAsk):
+        arms.upper_arm_top(32.01)
+
+
 def test_the_upper_arm_reaches_above_the_sjc_by_the_girdle_and_the_arm_frames_need_no_offset():
     ua = field.Segment.load(CACHE / "upper_arm_R.npz")
     assert ua.z_top > 20.0 and ua.length == pytest.approx(ua.z_top + 255.8149, abs=0.01)     # the upper arm length, 255.2347 at k 1.0504, 256.2179 at k 1.054395 (adr-0040 D6; memo 104b)

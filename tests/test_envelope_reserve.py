@@ -80,6 +80,36 @@ def test_the_free_numbers_take_the_modules_and_their_clearance_out_of_the_inner_
     assert n["density_remaining_modules_additional_kg_per_l"] == pytest.approx(9.49 / n["free_volume_l"])
 
 
+def test_a_pinned_layout_is_checked_not_searched_and_reports_its_own_margin():
+    """Memo 104b finding 3 (memo 96 finding 1): the search's best layout flips between near-mirror arrangements on sub-percent geometry changes. A body with pinned centres keeps
+    them: reserve reports the margin they hold, and stops if they do not fit even at the skin."""
+    R = 110.0
+    body = cylinder_body(R)
+    r = reserve.search(body, MODULE, 5.0, (0.0, 0.0))
+    p = reserve.pinned(body, MODULE, 5.0, r["centres_mm"], (0.0, 0.0))
+    assert p["pinned"] and not p["none"] and p["centres_mm"] == r["centres_mm"]
+    assert p["max_skin_margin_mm"] == r["max_skin_margin_mm"]                          # the same cells, the same 0.5 mm grid
+    assert p["centroid_offset_from_trunk_axis_mm"] == pytest.approx(r["centroid_offset_from_trunk_axis_mm"], abs=1e-9)
+    assert p["station_of_centre_mm"] == r["station_of_centre_mm"]
+    mirrored = [[c[0], -c[1], c[2]] for c in r["centres_mm"]]                          # a mirror of a feasible layout in a symmetric body is feasible and kept as given
+    assert reserve.pinned(body, MODULE, 5.0, mirrored, (0.0, 0.0))["centres_mm"] == mirrored
+    close = [r["centres_mm"][0], r["centres_mm"][0], r["centres_mm"][1]]
+    with pytest.raises(reserve.StopAndAsk):
+        reserve.pinned(body, MODULE, 5.0, close, (0.0, 0.0))                           # closer than D + clearance
+    with pytest.raises(reserve.StopAndAsk):
+        reserve.pinned(body, MODULE, 5.0, [[c[0] + 60.0, c[1], c[2]] for c in r["centres_mm"]], (0.0, 0.0))   # outside the skin
+
+
+def test_the_committed_result_uses_the_pinned_layouts_of_the_reservation_file():
+    doc = reserve.load(REPO)
+    pins = doc["spine_v2"]["pinned_centres_mm"]
+    res = json.loads((REPO / "data/envelope/reservations_result.json").read_text())
+    for b, cs in pins.items():
+        s = res["bodies"][b]["search"]
+        assert s["pinned"] and s["centres_mm"] == cs and s["max_skin_margin_mm"] >= 5.0
+        assert "search_best" in res["bodies"][b]
+
+
 def test_the_committed_result_is_for_the_file_and_has_an_answer_per_candidate():
     res = json.loads((REPO / "data/envelope/reservations_result.json").read_text())
     assert res["module_check"]["within_2_percent"] and set(res["bodies"]) == {"abdomen", "pelvis", "thorax"}

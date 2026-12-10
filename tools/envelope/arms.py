@@ -30,7 +30,8 @@ SECTION_STEP_MM = 5.0
 MIN_SECTION_AREA_MM2 = 300.0     # memo 50: the arm's loop is above this, a finger's (150 to 250 mm2) below it
 ZONE_H_MM = bodies.ZONE_H_MM
 UPPER_ID, FORE_ID = ("measure/measure-upperarm-length-decr|incr", "measure/measure-lowerarm-length-decr|incr")
-GIRDLE_PAD_MM = 6.0              # the upper arm's top: the highest frame z of the girdle and arm vertices plus this, rounded up to a voxel
+GIRDLE_PAD_MM = 6.0              # the least room between the highest frame z of the girdle and arm vertices and the upper arm's top
+UPPER_ARM_TOP_MM = 38.0          # the upper arm's top above its SJC, authored (memo 106): the old rule (highest vertex + pad, rounded up to the 2 mm voxel) flipped 36 <-> 38 on a 0.16% k change
 SEG_KEY = {"upper_arm": "upper_arm_R", "forearm": "forearm_R", "hand": "hand_R"}
 
 
@@ -294,6 +295,13 @@ class Membership:
         return self.sgn * np.atleast_2d(P)[:, 1] > 0.0
 
 
+def upper_arm_top(highest_mm: float) -> float:
+    """The upper arm's top (frame z above the SJC): the authored UPPER_ARM_TOP_MM, which must clear the highest girdle or arm vertex by GIRDLE_PAD_MM."""
+    if highest_mm + GIRDLE_PAD_MM > UPPER_ARM_TOP_MM:
+        raise StopAndAsk(f"the girdle reaches {highest_mm:.2f} mm above the SJC: the authored top {UPPER_ARM_TOP_MM} mm leaves less than the {GIRDLE_PAD_MM} mm pad")
+    return UPPER_ARM_TOP_MM
+
+
 def build_segment(inp, tb, reg, mem, name, voxel=trial.VOXEL_MM, h_zone=ZONE_H_MM) -> trial.SegResult:
     """One arm segment of one side as a voxel field in its own frame (origin at the proximal node, z up, the distal plane at z = -sheet length; the upper arm reaches above the SJC by the
     girdle: its z_top is that height and its stations are measured down from it)."""
@@ -310,9 +318,10 @@ def build_segment(inp, tb, reg, mem, name, voxel=trial.VOXEL_MM, h_zone=ZONE_H_M
     own = mem.arm_mask & mem.side_ok(inp.V)           # vertices bearing on the segment
     gird = mem.girdle_rule(inp.V) & mem.side_ok(inp.V)
     cand = (own | gird) if name == "upper_arm" else own
-    z_top = 0.0
+    z_top, highest = 0.0, None
     if name == "upper_arm":
-        z_top = float(np.ceil((Vf[cand & (Vf[:, 2] > -L - 40.0), 2].max() + GIRDLE_PAD_MM) / voxel) * voxel)
+        highest = float(Vf[cand & (Vf[:, 2] > -L - 40.0), 2].max())
+        z_top = upper_arm_top(highest)
     length = L + z_top
     slab = (Vf[:, 2] <= z_top + trial.MARGIN_MM) & (Vf[:, 2] >= z_top - length - trial.MARGIN_MM)
     sel = Vf[cand & slab]
@@ -346,7 +355,7 @@ def build_segment(inp, tb, reg, mem, name, voxel=trial.VOXEL_MM, h_zone=ZONE_H_M
     stack = {"upper_arm": 0.0, "forearm": -L_sheet["upper_arm"], "hand": -(L_sheet["upper_arm"] + L_sheet["forearm"])}[name]
     origin = (0.0, 0.0, stack)
     seg.meta = {"segment": SEG_KEY[name], "origin_xyz": list(origin), "origin_note": "the position in a model-frame stack of the arm (zero-pose): upper arm 0, forearm -L_upper_arm, hand -(L_upper_arm + L_forearm); the oracle's union query only",
-                "frame_origin_mesh_mm": [float(v) for v in frame.origin], "rotation_mesh_to_segment": frame.R.tolist(), "axial_stretch": frame.k, "z_top_mm": z_top, "side": mem.side,
+                "frame_origin_mesh_mm": [float(v) for v in frame.origin], "rotation_mesh_to_segment": frame.R.tolist(), "axial_stretch": frame.k, "z_top_mm": z_top, **({"girdle_highest_mm": highest} if highest is not None else {}), "side": mem.side,
                 "joint_station_mm": z_top if name == "upper_arm" else 0.0}
     return trial.SegResult(SEG_KEY[name], seg, tb.tm.reg, checks, origin, reg["masses_kg"][name])
 

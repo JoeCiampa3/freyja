@@ -27,8 +27,8 @@
   }
  },
  "closure": {
-  "arms_and_girdles_raster_l": 4.022560000000216,
-  "arms_built_minus_raster_l": -0.04044301572132669,
+  "arms_and_girdles_raster_l": 4.011565786600662,
+  "arms_built_minus_raster_l": -0.029448802321772494,
   "arms_built_unconformed_l": 3.9821169842788895,
   "built_l": {
    "abdomen": 4.456096936507624,
@@ -43,7 +43,7 @@
    "upper_arms": 2.2229130027006136
   },
   "conform_effect_arms_l": 0.009884809949988638,
-  "conform_effect_l": -0.02102121195977369,
+  "conform_effect_l": -0.020934591852945994,
   "mesh_volume_l": 52.715497547002386,
   "raster_minus_mesh_l": 0.0022384529976164913,
   "raster_total_l": 52.717736,
@@ -163,45 +163,45 @@
    "axial_stretch": 1.0032546165506269,
    "conform_volume_change_l": 0.0036056297822317784,
    "inner_volume_l": {
-    "t10": 0.5967771366214971,
+    "t10": 0.5967910087915044,
     "t3": 0.9426943969298657,
     "t5": 0.8350714611379537,
     "t8": 0.6869272920417799
    },
-   "length_mm": 291.814871618,
+   "length_mm": 293.814871618,
    "min_inscribed_radius": {
-    "from_station_mm": 36.0,
-    "r_mm": 18.25,
+    "from_station_mm": 38.0,
+    "r_mm": 17.25,
     "station_mm": 40.0,
-    "to_station_mm": 276.814871618
+    "to_station_mm": 278.814871618
    },
    "min_inscribed_radius_inner": {
     "t10": {
-     "r_mm": 13.25,
+     "r_mm": 12.25,
      "station_mm": 40.0
     },
     "t3": {
-     "r_mm": 16.75,
+     "r_mm": 15.76,
      "station_mm": 40.0
     },
     "t5": {
-     "r_mm": 15.75,
+     "r_mm": 14.76,
      "station_mm": 40.0
     },
     "t8": {
-     "r_mm": 14.25,
+     "r_mm": 13.25,
      "station_mm": 40.0
     }
    },
    "pinch_stations": [
     {
-     "prominence_mm": 9.889999999999997,
-     "r_mm": 25.62,
+     "prominence_mm": 8.719999999999999,
+     "r_mm": 27.03,
      "station_mm": 130.0
     }
    ],
    "required_density_inner_kg_per_l": {
-    "t10": 2.3962043990082855,
+    "t10": 2.396148700188589,
     "t3": 1.5169285026591588,
     "t5": 1.7124282969164528,
     "t8": 2.0817341464910455
@@ -285,8 +285,8 @@
     "right_l": 0.25570164059381595
    },
    "upper_arm": {
-    "left_l": 1.1115644204693358,
-    "left_minus_right_percent": 0.009709702439803488,
+    "left_l": 1.1115657209263863,
+    "left_minus_right_percent": 0.009826707203274708,
     "right_l": 1.1114565013503068
    }
   },
@@ -295,13 +295,13 @@
    "upper_arm": 1.0032546165506269
   },
   "raster_girdle_l": {
-   "left": 0.270288,
-   "left_minus_right_percent": -0.07689577664735947,
-   "right": 0.270496
+   "left": 0.2647939574622705,
+   "left_minus_right_percent": -0.07617918990504037,
+   "right": 0.26499582913819014
   },
   "whole_arm": {
-   "left_l": 1.9959857303961142,
-   "left_minus_right_percent": -0.0007598552859844685,
+   "left_l": 1.9959870308531646,
+   "left_minus_right_percent": -0.0006947021564257366,
    "right_l": 1.9960008971144392
   }
  },
@@ -356,7 +356,7 @@
     ],
     "pose_index": 0,
     "slab_overrun_mm": 0.0,
-    "station_mm": 147.0
+    "station_mm": 149.0
    },
    "infeasible": {
     "feasible": false,
@@ -368,7 +368,7 @@
     ],
     "pose_index": 0,
     "slab_overrun_mm": 0.0,
-    "station_mm": 216.0
+    "station_mm": 218.0
    }
   }
  },
@@ -450,7 +450,7 @@
    },
    "upper_arm": {
     "distal_node_skin_distance_mm": 28.344468976767587,
-    "proximal_node_skin_distance_mm": 34.10224344501395,
+    "proximal_node_skin_distance_mm": 34.102572105825445,
     "section_inscribed_centre_at_proximal_node_mm": {
      "offset_from_axis_mm": 17.808434659013216,
      "r": 16.75735135169495,
