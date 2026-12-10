@@ -17,6 +17,12 @@ For one body plan, a segment's contents are its allowances, its fit-out's tenant
   centre-of-mass shift places each scoped segment's mass difference at its body's centre of mass in the model's zero pose (both sides
   of a bilateral segment), every other body at its model mass (equal to the sheet's by check.mjcf.mass_closure).
 Rank: clear, tight, over, blocked; inside a band by worst-segment fill, then mean fill, then id.
+
+Zones (body plans brief 1b), only when bodyplan/zones.yaml exists: a segment may declare zones, each with a usable volume read by address from
+an analysis output. A zone's contents are the segment's tenants that name it; fill and band as for a segment; tenants that name no zone count
+against the segment only (the segment's walls, allowances that form the zones' boundary, are not counted as unzoned), and each zone also reports the fill it would have if every one of them went there (`fill_if_unzoned_pct`, never
+banded). A body plan takes the worst band of its segments and their zones; the rank inside a band is unchanged. Without a zones file no key
+of level0.json changes (gate G1).
 """
 from __future__ import annotations
 
@@ -102,7 +108,7 @@ def tenant_row(t: dict, origin: str, policy: dict) -> dict:
             "clearance_mm": None if "volume_l" in t else t.get("clearance_mm", policy["clearance_mm"]),
             "volume_l": r_l(tenant_volume_l(t, policy)), "mass_each_kg": t["mass_kg"], "mass_kg": r_kg(t["mass_kg"] * n),
             "heat_w": None if t.get("heat_w") is None else r_l(t["heat_w"] * t.get("count", 1)),
-            "confidence": t["confidence"], "source": t.get("source")}
+            "confidence": t["confidence"], "source": t.get("source"), **({"zone": t["zone"]} if "zone" in t else {})}
 
 
 # ---- the join -----------------------------------------------------------------------------------------------------------------------
@@ -182,6 +188,8 @@ def inputs_hash(inp: ld.Inputs) -> str:
          "splits": {k: s.text for k, s in inp.split_sets.items()}, "fitouts": {k: s.text for k, s in inp.fitouts.items()},
          "records": {k: inp.records.get(k) for k in sorted(set(segs) | {k for k in inp.split_sets if k.startswith("jnt.")})},
          "ledgers": {}, "model": com.model_hash(inp.root)}
+    if inp.zones is not None:
+        h["zones"] = {"text": inp.zones.text, "values": zone_volumes(inp)}
     for seg in segs:
         rec = inp.records.get(seg)
         if isinstance(rec, dict) and "id" in rec:
@@ -189,6 +197,23 @@ def inputs_hash(inp: ld.Inputs) -> str:
             if led:
                 h["ledgers"][led.stem] = [led.inner_volume_l, led.sheet_mass_kg, led.length_mm, led.widths]
     return hashlib.sha256(_canon(h).encode()).hexdigest()[:12]
+
+
+def zone_volumes(inp: ld.Inputs) -> dict:
+    """seg -> zone id -> (address, value or None) for a zones file that parsed; {} otherwise."""
+    d = inp.zones.data if inp.zones is not None else None
+    if not isinstance(d, dict) or not isinstance(d.get("segments"), dict):
+        return {}
+    out = {}
+    for seg, e in sorted(d["segments"].items()):
+        try:
+            out[seg] = {}
+            for z in e["zones"]:
+                addr, err = vd.zone_address(e, z)
+                out[seg][z["id"]] = (addr, None if err else ld.zone_value(inp.root, e["file"], addr)[0])
+        except (KeyError, TypeError, AttributeError):
+            out[seg] = None
+    return out
 
 
 def _segment_info(inp: ld.Inputs, seg: str, policy: dict) -> dict:
@@ -219,6 +244,12 @@ def build_doc(inp: ld.Inputs, model) -> dict:
     doc["policy"] = policy
     for seg in scope:
         doc["segments"][seg] = _segment_info(inp, seg, policy)
+    if inp.zones is not None:
+        vols = zone_volumes(inp)
+        doc["zones"] = {seg: {"file": e["file"], "params": e["params"], "source": e.get("source"), "walls": e.get("walls") or [],
+                              "zones": {z["id"]: {"name": z["name"], "at": vols[seg][z["id"]][0], "usable_l": vols[seg][z["id"]][1]}
+                                        for z in e["zones"]}}
+                        for seg, e in sorted(inp.zones.data["segments"].items()) if seg in scope}
     allow = inp.allowances.data["segments"]
     doc["allowances"] = {seg: [tenant_row(t, "allowance", policy) for t in allow.get(seg, [])] for seg in scope}
     fitouts = {seg: [] for seg in scope}
@@ -291,7 +322,7 @@ def _raw_volume(row: dict, policy: dict) -> float:
 
 
 def _score(doc: dict, policy: dict, fitouts: dict, splits: dict, model) -> dict:
-    segs, blocked, raw_fill = {}, [], {}
+    segs, blocked, raw_fill, raw_zone = {}, [], {}, {}
     for seg in doc["scope"]:
         info = doc["segments"][seg]
         rows = contents(doc, fitouts, splits, seg)
@@ -305,6 +336,17 @@ def _score(doc: dict, policy: dict, fitouts: dict, splits: dict, model) -> dict:
         segs[seg] = {"volume_l": r_l(vol), "usable_l": info["usable_l"], "fill_pct": fill, "band": band(fill, policy),
                      "mass_kg": r_kg(mass), "sheet_mass_kg": info["sheet_mass_kg"], "mass_diff_kg": r_kg(mass - info["sheet_mass_kg"]),
                      "estimate_share_pct": r_pct(100 * est / vol) if vol > 0 else 0.0, "heat_w": r_l(heat), "tenants": len(rows)}
+        if seg in doc.get("zones", {}):
+            walls = set(doc["zones"][seg]["walls"])
+            unzoned = sum(v for v, r in zip(vols, rows) if "zone" not in r and not (r["from"] == "allowance" and r["id"] in walls))
+            segs[seg]["unzoned_l"] = r_l(unzoned)
+            segs[seg]["zones"] = {}
+            for zid, z in doc["zones"][seg]["zones"].items():
+                zv = sum(v for v, r in zip(vols, rows) if r.get("zone") == zid)
+                zf = r_pct(zv / z["usable_l"] * 100)
+                raw_zone[(seg, zid)] = zv / z["usable_l"] * 100
+                segs[seg]["zones"][zid] = {"volume_l": r_l(zv), "usable_l": z["usable_l"], "fill_pct": zf, "band": band(zf, policy),
+                                           "fill_if_unzoned_pct": r_pct((zv + unzoned) / z["usable_l"] * 100)}
         box = sorted(info["box_mm"], reverse=True)
         for r in rows:
             if "type" in r["shape"] and r["inside_fraction"] == 1.0:
@@ -312,12 +354,17 @@ def _score(doc: dict, policy: dict, fitouts: dict, splits: dict, model) -> dict:
                 if any(e > b for e, b in zip(ext, box)):
                     blocked.append({"segment": seg, "tenant": r["id"], "from": r["from"], "extents_mm": [r_mm(e) for e in ext], "box_mm": box})
     worst = max(doc["scope"], key=lambda s: (raw_fill[s], s))
-    worst_band = max((segs[s]["band"] for s in segs), key=BANDS.index)
+    worst_band = max([segs[s]["band"] for s in segs] + [z["band"] for s in segs for z in segs[s].get("zones", {}).values()],
+                     key=BANDS.index)
     total_dm = sum(segs[s]["mass_diff_kg"] * (2 if doc["segments"][s]["bilateral"] else 1) for s in segs)
-    return {"id": plan_id(fitouts.values(), splits.values()), "fitouts": dict(sorted(fitouts.items())), "splits": dict(sorted(splits.items())),
-            "band": "blocked" if blocked else worst_band, "blocked": blocked, "worst_segment": worst, "worst_fill_pct": segs[worst]["fill_pct"],
-            "mean_fill_pct": r_pct(sum(raw_fill.values()) / len(raw_fill)), "segments": segs, "mass_diff_kg": r_kg(total_dm),
-            "com_shift_mm": _com_shift(doc, segs, model)}
+    out = {"id": plan_id(fitouts.values(), splits.values()), "fitouts": dict(sorted(fitouts.items())), "splits": dict(sorted(splits.items())),
+           "band": "blocked" if blocked else worst_band, "blocked": blocked, "worst_segment": worst, "worst_fill_pct": segs[worst]["fill_pct"],
+           "mean_fill_pct": r_pct(sum(raw_fill.values()) / len(raw_fill)), "segments": segs, "mass_diff_kg": r_kg(total_dm),
+           "com_shift_mm": _com_shift(doc, segs, model)}
+    if raw_zone:
+        ws, wz = max(raw_zone, key=lambda k: (raw_zone[k], k))
+        out["worst_zone"] = {"segment": ws, "zone": wz, "fill_pct": segs[ws]["zones"][wz]["fill_pct"]}
+    return out
 
 
 def _com_shift(doc: dict, segs: dict, model):

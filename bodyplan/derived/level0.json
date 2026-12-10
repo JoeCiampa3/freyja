@@ -207,7 +207,8 @@
      "volume_l": 0.8
     },
     "source": "Joe, 2026-11-28",
-    "volume_l": 0.8
+    "volume_l": 0.8,
+    "zone": "outside-cage"
    },
    {
     "clearance_mm": null,
@@ -241,7 +242,8 @@
      "volume_l": 0.15
     },
     "source": "torso tenant list",
-    "volume_l": 0.15
+    "volume_l": 0.15,
+    "zone": "inside-cage"
    },
    {
     "clearance_mm": null,
@@ -258,7 +260,8 @@
      "volume_l": 0.05
     },
     "source": "torso tenant list",
-    "volume_l": 0.05
+    "volume_l": 0.05,
+    "zone": "inside-cage"
    },
    {
     "clearance_mm": null,
@@ -275,7 +278,8 @@
      "volume_l": 0.6
     },
     "source": "adr-0044 D1, D6 (mass known, volume an estimate)",
-    "volume_l": 0.6
+    "volume_l": 0.6,
+    "zone": "outside-cage"
    },
    {
     "clearance_mm": null,
@@ -292,7 +296,8 @@
      "volume_l": 0.6
     },
     "source": "adr-0044",
-    "volume_l": 0.6
+    "volume_l": 0.6,
+    "zone": "outside-cage"
    },
    {
     "clearance_mm": null,
@@ -309,7 +314,8 @@
      "volume_l": 0.05
     },
     "source": "rm.v1-trial-rig-concept",
-    "volume_l": 0.05
+    "volume_l": 0.05,
+    "zone": "outside-cage"
    }
   ]
  },
@@ -386,7 +392,7 @@
   }
  },
  "generated_by": "fy bodyplan build (tools/bodyplan/level0.py)",
- "inputs": "e66dcfbb3396",
+ "inputs": "b55104d555d8",
  "notes": [],
  "open_ports": [
   {
@@ -456,8 +462,25 @@
      "mass_kg": 14.86,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 10.914
+     "volume_l": 10.914,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 82.457,
+       "fill_pct": 56.905,
+       "usable_l": 7.3489,
+       "volume_l": 4.1819
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -469,7 +492,12 @@
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
    "worst_fill_pct": 75.657,
-   "worst_segment": "seg.thorax"
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 56.905,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "tight",
@@ -521,8 +549,25 @@
      "mass_kg": 13.46,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 10.1953
+     "volume_l": 10.1953,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 72.678,
+       "fill_pct": 47.126,
+       "usable_l": 7.3489,
+       "volume_l": 3.4633
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -534,7 +579,12 @@
     "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
    },
    "worst_fill_pct": 79.734,
-   "worst_segment": "seg.pelvis"
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 56.702,
+    "segment": "seg.thorax",
+    "zone": "outside-cage"
+   }
   },
   {
    "band": "tight",
@@ -586,8 +636,25 @@
      "mass_kg": 13.96,
      "sheet_mass_kg": 17.095,
      "tenants": 15,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 10.942
+     "volume_l": 10.942,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 82.838,
+       "fill_pct": 57.286,
+       "usable_l": 7.3489,
+       "volume_l": 4.2099
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -599,7 +666,12 @@
     "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
    },
    "worst_fill_pct": 79.734,
-   "worst_segment": "seg.pelvis"
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 57.286,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "tight",
@@ -651,8 +723,25 @@
      "mass_kg": 15.36,
      "sheet_mass_kg": 17.095,
      "tenants": 15,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 11.6606
+     "volume_l": 11.6606,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 92.617,
+       "fill_pct": 67.065,
+       "usable_l": 7.3489,
+       "volume_l": 4.9286
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -664,7 +753,12 @@
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
    "worst_fill_pct": 80.832,
-   "worst_segment": "seg.thorax"
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 67.065,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "tight",
@@ -716,8 +810,25 @@
      "mass_kg": 16.76,
      "sheet_mass_kg": 17.095,
      "tenants": 17,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 11.7953
+     "volume_l": 11.7953,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 94.45,
+       "fill_pct": 68.898,
+       "usable_l": 7.3489,
+       "volume_l": 5.0633
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -729,7 +840,12 @@
     "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
    },
    "worst_fill_pct": 81.766,
-   "worst_segment": "seg.thorax"
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 68.898,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "over",
@@ -781,8 +897,25 @@
      "mass_kg": 18.16,
      "sheet_mass_kg": 17.095,
      "tenants": 17,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 12.514
+     "volume_l": 12.514,
+     "zones": {
+      "inside-cage": {
+       "band": "tight",
+       "fill_if_unzoned_pct": 104.229,
+       "fill_pct": 78.677,
+       "usable_l": 7.3489,
+       "volume_l": 5.7819
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -794,7 +927,12 @@
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
    "worst_fill_pct": 86.748,
-   "worst_segment": "seg.thorax"
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 78.677,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "over",
@@ -846,8 +984,25 @@
      "mass_kg": 17.26,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 12.542
+     "volume_l": 12.542,
+     "zones": {
+      "inside-cage": {
+       "band": "tight",
+       "fill_if_unzoned_pct": 104.61,
+       "fill_pct": 79.058,
+       "usable_l": 7.3489,
+       "volume_l": 5.8099
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -859,7 +1014,12 @@
     "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
    },
    "worst_fill_pct": 86.942,
-   "worst_segment": "seg.thorax"
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 79.058,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "over",
@@ -911,8 +1071,25 @@
      "mass_kg": 18.66,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 13.2606
+     "volume_l": 13.2606,
+     "zones": {
+      "inside-cage": {
+       "band": "over",
+       "fill_if_unzoned_pct": 114.389,
+       "fill_pct": 88.837,
+       "usable_l": 7.3489,
+       "volume_l": 6.5286
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -924,7 +1101,12 @@
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
    "worst_fill_pct": 91.924,
-   "worst_segment": "seg.thorax"
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 88.837,
+    "segment": "seg.thorax",
+    "zone": "inside-cage"
+   }
   },
   {
    "band": "over",
@@ -976,8 +1158,25 @@
      "mass_kg": 13.46,
      "sheet_mass_kg": 17.095,
      "tenants": 15,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 9.8581
+     "volume_l": 9.8581,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 68.089,
+       "fill_pct": 42.537,
+       "usable_l": 7.3489,
+       "volume_l": 3.126
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -989,7 +1188,12 @@
     "sys.spine-modules": "sp.spine-modules.all-pelvis"
    },
    "worst_fill_pct": 117.604,
-   "worst_segment": "seg.pelvis"
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 56.702,
+    "segment": "seg.thorax",
+    "zone": "outside-cage"
+   }
   },
   {
    "band": "over",
@@ -1041,8 +1245,25 @@
      "mass_kg": 13.96,
      "sheet_mass_kg": 17.095,
      "tenants": 14,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 10.6047
+     "volume_l": 10.6047,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 78.249,
+       "fill_pct": 52.697,
+       "usable_l": 7.3489,
+       "volume_l": 3.8726
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -1054,7 +1275,12 @@
     "sys.spine-modules": "sp.spine-modules.all-pelvis"
    },
    "worst_fill_pct": 117.604,
-   "worst_segment": "seg.pelvis"
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 56.702,
+    "segment": "seg.thorax",
+    "zone": "outside-cage"
+   }
   },
   {
    "band": "over",
@@ -1106,8 +1332,25 @@
      "mass_kg": 10.16,
      "sheet_mass_kg": 17.095,
      "tenants": 14,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 8.2581
+     "volume_l": 8.2581,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 46.317,
+       "fill_pct": 20.765,
+       "usable_l": 7.3489,
+       "volume_l": 1.526
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -1119,7 +1362,12 @@
     "sys.spine-modules": "sp.spine-modules.all-pelvis"
    },
    "worst_fill_pct": 117.604,
-   "worst_segment": "seg.pelvis"
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 56.702,
+    "segment": "seg.thorax",
+    "zone": "outside-cage"
+   }
   },
   {
    "band": "over",
@@ -1171,8 +1419,25 @@
      "mass_kg": 10.66,
      "sheet_mass_kg": 17.095,
      "tenants": 13,
+     "unzoned_l": 1.8778,
      "usable_l": 14.4257,
-     "volume_l": 9.0047
+     "volume_l": 9.0047,
+     "zones": {
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 56.477,
+       "fill_pct": 30.925,
+       "usable_l": 7.3489,
+       "volume_l": 2.2726
+      },
+      "outside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 91.112,
+       "fill_pct": 56.702,
+       "usable_l": 5.4571,
+       "volume_l": 3.0943
+      }
+     }
     }
    },
    "splits": {
@@ -1184,7 +1449,12 @@
     "sys.spine-modules": "sp.spine-modules.all-pelvis"
    },
    "worst_fill_pct": 117.604,
-   "worst_segment": "seg.pelvis"
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 56.702,
+    "segment": "seg.thorax",
+    "zone": "outside-cage"
+   }
   }
  ],
  "policy": {
@@ -1497,7 +1767,8 @@
          "type": "cylinder"
         },
         "source": "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)",
-        "volume_l": 0.4443
+        "volume_l": 0.4443,
+        "zone": "outside-cage"
        },
        {
         "clearance_mm": 5.0,
@@ -1533,7 +1804,8 @@
          "volume_l": 0.6
         },
         "source": "torso tenant list",
-        "volume_l": 0.6
+        "volume_l": 0.6,
+        "zone": "outside-cage"
        }
       ],
       "seg.upper_arm": []
@@ -1606,7 +1878,8 @@
          "volume_l": 1.6
         },
         "source": "torso tenant list",
-        "volume_l": 1.6
+        "volume_l": 1.6,
+        "zone": "inside-cage"
        }
       ]
      },
@@ -1650,7 +1923,8 @@
          "type": "box"
         },
         "source": "torso tenant list; module 100 x 87 mm known, carrier size an estimate",
-        "volume_l": 0.726
+        "volume_l": 0.726,
+        "zone": "inside-cage"
        },
        {
         "clearance_mm": null,
@@ -1667,7 +1941,8 @@
          "volume_l": 0.6
         },
         "source": "torso tenant list",
-        "volume_l": 0.6
+        "volume_l": 0.6,
+        "zone": "inside-cage"
        }
       ]
      },
@@ -1704,7 +1979,8 @@
          "type": "box"
         },
         "source": "size known (NVIDIA), mass an estimate",
-        "volume_l": 2.0726
+        "volume_l": 2.0726,
+        "zone": "inside-cage"
        }
       ]
      },
@@ -1796,7 +2072,8 @@
          "type": "cylinder"
         },
         "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2",
-        "volume_l": 2.1559
+        "volume_l": 2.1559,
+        "zone": "inside-cage"
        },
        {
         "clearance_mm": null,
@@ -1813,7 +2090,8 @@
          "volume_l": 0.5
         },
         "source": "torso tenant list",
-        "volume_l": 0.5
+        "volume_l": 0.5,
+        "zone": "inside-cage"
        }
       ]
      },
@@ -1868,7 +2146,8 @@
          "type": "cylinder"
         },
         "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2",
-        "volume_l": 1.4373
+        "volume_l": 1.4373,
+        "zone": "inside-cage"
        },
        {
         "clearance_mm": null,
@@ -1885,7 +2164,8 @@
          "volume_l": 0.5
         },
         "source": "torso tenant list",
-        "volume_l": 0.5
+        "volume_l": 0.5,
+        "zone": "inside-cage"
        }
       ]
      },
@@ -1909,5 +2189,30 @@
   "sys.battery",
   "sys.compute",
   "sys.spine-modules"
- ]
+ ],
+ "zones": {
+  "seg.thorax": {
+   "file": "data/skeleton/ribcage_fit.json",
+   "params": {
+    "frame_mm": 3,
+    "rule": "wide"
+   },
+   "source": "memo 108 (fit), memo 109 (zones)",
+   "walls": [
+    "frame"
+   ],
+   "zones": {
+    "inside-cage": {
+     "at": "/fits/wide/volumes/thorax/cavity_t3_l",
+     "name": "Inside the ribcage, after the frame",
+     "usable_l": 7.3489
+    },
+    "outside-cage": {
+     "at": "/fits/wide/volumes/thorax/outside_cage_l",
+     "name": "Between the ribcage and the shell",
+     "usable_l": 5.4571
+    }
+   }
+  }
+ }
 }

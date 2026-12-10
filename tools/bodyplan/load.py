@@ -16,7 +16,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 SCHEMA_DIR = REPO / "docs" / "schemas"
 BODYPLAN = "bodyplan"
-SCHEMAS = {"policy": "bodyplan-policy-1", "allowances": "allowances-1", "split-set": "split-set-1", "fitout": "fitout-1"}
+SCHEMAS = {"policy": "bodyplan-policy-1", "allowances": "allowances-1", "split-set": "split-set-1", "fitout": "fitout-1", "zones": "zones-1"}
 
 
 @dataclass
@@ -50,6 +50,7 @@ class Inputs:
     fitouts: dict               # fit-out id (the filename stem) -> Source
     records: dict               # record id -> parsed record, for every thread/records/seg.* and jnt.* file
     ledgers: dict = field(default_factory=dict)    # ledger stem -> Ledger, filled on demand by ledger()
+    zones: Source | None = None                    # bodyplan/zones.yaml (body plans brief 1b), None when the file does not exist
 
     def ledger(self, stem: str) -> Ledger | None:
         if stem not in self.ledgers:
@@ -77,7 +78,7 @@ def _yaml_files(d: Path) -> list:
 def load(root) -> Inputs:
     root = Path(root)
     bp = root / BODYPLAN
-    pol, alw = bp / "policy.yaml", bp / "allowances.yaml"
+    pol, alw, zon = bp / "policy.yaml", bp / "allowances.yaml", bp / "zones.yaml"
     records = {}
     for p in _yaml_files(root / "thread" / "records"):
         if p.stem.startswith(("seg.", "jnt.")):
@@ -90,7 +91,24 @@ def load(root) -> Inputs:
                   allowances=_source(root, alw) if alw.is_file() else None,
                   split_sets={p.stem: _source(root, p) for p in _yaml_files(bp / "splits")},
                   fitouts={p.stem: _source(root, p) for p in _yaml_files(bp / "fitouts")},
-                  records=records)
+                  records=records,
+                  zones=_source(root, zon) if zon.is_file() else None)
+
+
+def zone_value(root: Path, file: str, address: str):
+    """(value, error) of a slash address into a JSON file (keys only, no escapes): ('/fits/wide/volumes/thorax/cavity_t3_l')."""
+    path = Path(root) / file
+    if not path.is_file():
+        return None, f"{file} does not exist"
+    try:
+        node = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return None, f"{file} does not parse as JSON ({e})"
+    for k in address.strip("/").split("/"):
+        if not isinstance(node, dict) or k not in node:
+            return None, f"{address} is not in {file}"
+        node = node[k]
+    return node, None
 
 
 def schema(kind: str) -> dict:

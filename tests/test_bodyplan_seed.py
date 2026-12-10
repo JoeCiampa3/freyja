@@ -104,3 +104,34 @@ def test_the_committed_files_match_a_fresh_build(fresh):
     assert not diffs, f"{level0.OUT_JSON} is stale: run `python tools/fy bodyplan build`; first differences: {diffs[:5]}"
     assert (ROOT / level0.OUT_MD).read_text(encoding="utf-8") == render.status_md(fresh), \
         f"{level0.OUT_MD} is stale: run `python tools/fy bodyplan build`"
+
+
+# ---- body plans brief 1b (memo 109): the thorax's zones
+
+MEMO108_INSIDE = {"neck-unit": 0.9892, "roll-unit": 0.8886, "compute": 0.726, "cooling": 0.6, "spine-module": 2.1559, "spine-drivetrain": 0.5,
+                  "harness": 0.15, "comms-imu": 0.05}      # memo 108 finding 2: 6.06 l inside the cage, 82.5 % of 7.35 l
+MEMO108_OUTSIDE = {"breast-padding": 0.8, "chest-fall-zone": 0.6, "back-fall-zone": 0.6, "pitch-unit": 0.4443, "fall-sweep": 0.6,
+                   "catch-rig-hardpoint": 0.05}            # 3.09 l, 56.7 % of 5.46 l
+TOL_ZONE_PCT = 0.1                                          # G2: the brief's gate, percent of the hand sum
+
+
+def test_g2_the_leaders_cage_fills_equal_memo_108s_hand_sums(fresh):
+    """Joe did not place the shoulder roll units or the neck units (2026-12-10), so they carry no zone; memo 108's inside sum (all of
+    them inside) is the inside zone's fill if every unzoned tenant went there, and its 'both moved out' sum is the assigned fill."""
+    s = fresh["plans"][0]["segments"]["seg.thorax"]
+    z = fresh["zones"]["seg.thorax"]["zones"]
+    inside, outside = sum(MEMO108_INSIDE.values()), sum(MEMO108_OUTSIDE.values())
+    unplaced = MEMO108_INSIDE["neck-unit"] + MEMO108_INSIDE["roll-unit"]
+    close = lambda got, want: abs(got - want) <= TOL_ZONE_PCT / 100 * want
+    assert z["inside-cage"]["usable_l"] == 7.3489 and z["outside-cage"]["usable_l"] == 5.4571
+    assert close(s["zones"]["inside-cage"]["fill_if_unzoned_pct"], 100 * inside / 7.3489)
+    assert close(s["zones"]["inside-cage"]["fill_pct"], 100 * (inside - unplaced) / 7.3489)
+    assert close(s["zones"]["outside-cage"]["fill_pct"], 100 * outside / 5.4571)
+    assert close(s["unzoned_l"], unplaced)
+    assert abs(s["zones"]["inside-cage"]["fill_if_unzoned_pct"] - 82.5) < 0.05     # as memo 108 printed it
+
+
+def test_the_zones_change_no_band_on_the_seed(fresh):
+    """Every plan's band is still its worst segment's: no zone of the seed is worse than the thorax as a whole."""
+    for p in fresh["plans"]:
+        assert p["band"] == max((s["band"] for s in p["segments"].values()), key=level0.BANDS.index)

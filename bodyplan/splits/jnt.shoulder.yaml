@@ -9,7 +9,7 @@ splits:
     source: adr-0025 (accepted)
     hosts:
       seg.thorax:
-        - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)"}
+        - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)", zone: outside-cage}
         - {id: roll-unit, name: "Roll unit, Bowden to the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)"}
-        - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list}
+        - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list, zone: outside-cage}
       seg.upper_arm: []
