@@ -1,0 +1,11 @@
+# Harmonia's level 0 policy (body plans brief 1). Joe's numbers: Code does not change them without asking.
+# fill_clear / fill_tight: a segment at or below 75 % of its usable volume is clear, at or below 85 % tight, above that over (Joe,
+# 2026-12-10: above 75-85 % is too tight to spend time on unless nothing else works; over plans are parked, never deleted).
+# shell: the inner shell whose volume is usable (data/envelope/<body>.yaml inner_volume_l.t5, 5 mm wall).
+# clearance_mm: grown on every face of a primitive tenant. max_plans: more body plans than this stops the build as a finding.
+schema: bodyplan-policy/1
+fill_clear: 0.75
+fill_tight: 0.85
+shell: t5
+clearance_mm: 5.0
+max_plans: 200000

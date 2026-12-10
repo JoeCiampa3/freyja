@@ -1,0 +1,12 @@
+# The first pelvis fit-out (body plans brief 1, appendix): no tenants of its own beyond the pelvis allowances.
+schema: fitout/1
+id: fo.pelvis.torque-box-a
+segment: seg.pelvis
+status: proposed
+summary: Two-ring torque box carrying the hips (the box itself is in the pelvis allowances).
+source: torso tenant list, 2026-12-10; Joe's earlier hip work
+answers: null
+supports:
+  sys.spine-modules: [sp.spine-modules.thorax-pair-pelvis-one, sp.spine-modules.all-pelvis]
+  jnt.hip: [sp.hip.two-ake90-turned]
+tenants: []

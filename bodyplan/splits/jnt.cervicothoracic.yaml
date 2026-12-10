@@ -1,0 +1,13 @@
+# The neck's hardware (body plans brief 1, appendix). The head and neck have no fit-out yet, so this split is an open port there.
+schema: split-set/1
+subject: jnt.cervicothoracic
+summary: How the neck's actuators divide between the thorax and the head and neck.
+splits:
+  - id: sp.cervicothoracic.three-units-thorax
+    status: proposed
+    summary: Three neck units in the top of the thorax.
+    source: torso tenant list
+    hosts:
+      seg.thorax:
+        - {id: neck-unit, name: "Neck unit, AK60-6 class", primitive: {type: cylinder, diameter: 79, length: 43}, count: 3, mass_kg: 0.38, confidence: estimate, source: "torso tenant list; catalog/actuators/cubemars-ak60-6-v3-kv80.md (class)"}
+      seg.head_neck: []

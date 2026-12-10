@@ -1,0 +1,19 @@
+# The main battery pack (body plans brief 1, appendix). Pack size and mass are estimates for 13S3P P50B, about 700 Wh.
+schema: split-set/1
+subject: sys.battery
+summary: Where the main battery pack sits.
+splits:
+  - id: sp.battery.thorax
+    status: proposed
+    summary: One pack in the chest.
+    source: Joe, 13S P50B choice; pack size an estimate
+    hosts:
+      seg.thorax:
+        - {id: battery-pack, name: "Battery 13S3P P50B, about 700 Wh", volume_l: 1.6, mass_kg: 3.3, confidence: estimate, source: torso tenant list}
+  - id: sp.battery.abdomen
+    status: proposed
+    summary: The same pack in the abdomen.
+    source: Joe, 13S P50B choice; torso tenant list (battery to the abdomen); pack size an estimate
+    hosts:
+      seg.abdomen:
+        - {id: battery-pack, name: "Battery 13S3P P50B, about 700 Wh", volume_l: 1.6, mass_kg: 3.3, confidence: estimate, source: torso tenant list}

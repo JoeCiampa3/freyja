@@ -1,0 +1,15 @@
+# The shoulder's hardware (body plans brief 1, appendix). The upper arm has no fit-out yet, so this split is an open port there.
+schema: split-set/1
+subject: jnt.shoulder
+summary: How the shoulder's actuators divide between the thorax and the upper arm.
+splits:
+  - id: sp.shoulder.pitch-roll-thorax
+    status: proposed
+    summary: Pitch and roll driven from the thorax (pitch unit at the joint, roll by Bowden), yaw in the upper arm.
+    source: adr-0025 (accepted)
+    hosts:
+      seg.thorax:
+        - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)"}
+        - {id: roll-unit, name: "Roll unit, Bowden to the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)"}
+        - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list}
+      seg.upper_arm: []

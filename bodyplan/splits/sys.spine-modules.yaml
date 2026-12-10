@@ -1,0 +1,31 @@
+# The three spine actuator modules (AKH70-48, data/envelope/reservations.yaml spine_v2) and where they sit (body plans brief 1, appendix).
+schema: split-set/1
+subject: sys.spine-modules
+summary: Where the three reserved spine actuator modules and their drivetrain sit.
+splits:
+  - id: sp.spine-modules.all-thorax
+    status: proposed
+    summary: All three modules and the drivetrain in the thorax.
+    source: record 0041 (proposed, PR 100)
+    hosts:
+      seg.thorax:
+        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2}
+        - {id: spine-drivetrain, name: Spine drivetrain, volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list}
+  - id: sp.spine-modules.thorax-pair-pelvis-one
+    status: proposed
+    summary: Two modules and the drivetrain in the thorax, one module in the pelvis.
+    source: record 0041's tp arrangement (proposed, PR 100)
+    hosts:
+      seg.thorax:
+        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 2, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2}
+        - {id: spine-drivetrain, name: Spine drivetrain, volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list}
+      seg.pelvis:
+        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 1, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2}
+  - id: sp.spine-modules.all-pelvis
+    status: proposed
+    summary: All three modules and the drivetrain in the pelvis.
+    source: main's pelvis placement (data/envelope/reservations.yaml spine_v2)
+    hosts:
+      seg.pelvis:
+        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2}
+        - {id: spine-drivetrain, name: Spine drivetrain, volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list}

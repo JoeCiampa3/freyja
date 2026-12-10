@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "split-set-1",
+  "title": "split-set/1: bodyplan/splits/<subject>.yaml, the ways one subject's hardware can be divided between segments (body plans brief 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "subject",
+    "summary",
+    "splits"
+  ],
+  "properties": {
+    "schema": {
+      "const": "split-set/1"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^(jnt|sys)\\.[a-z0-9_-]+$",
+      "description": "a jnt. thread record or a shared system sys.<slug>; equals the filename stem"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "splits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "summary",
+          "source",
+          "hosts"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "retired"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "retired_because"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^sp\\.[a-z0-9_-]+\\.[a-z0-9-]+$",
+            "description": "sp.<subject tail>.<slug>"
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "accepted",
+              "retired"
+            ],
+            "description": "Joe's: Code writes proposed only"
+          },
+          "retired_because": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "answers": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "the finding or problem this split was written to get around"
+          },
+          "hosts": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "pattern": "^seg\\.[a-z0-9_-]+$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/tenant"
+              }
+            },
+            "description": "the involved segments and what each hosts for this split; an empty list for a segment the split only passes through"
+          },
+          "drives": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "proximal",
+                "distal",
+                "remote",
+                "passive",
+                "locked"
+              ]
+            },
+            "description": "joint subjects only: each of the record's hinges to how it is driven; validated, not yet used"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tenant": {
+      "type": "object",
+      "description": "One thing that takes room or mass in a segment. Exactly one of primitive and volume_l. count is the total in a midline segment and per side in a bilateral one.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "mass_kg",
+        "confidence"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "primitive"
+          ],
+          "not": {
+            "required": [
+              "volume_l"
+            ]
+          }
+        },
+        {
+          "required": [
+            "volume_l"
+          ],
+          "not": {
+            "required": [
+              "primitive"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "volume_l": {
+          "type": "number",
+          "minimum": 0,
+          "description": "taken as already including its clearance"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "inside_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "clearance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "default policy.clearance_mm; ignored with volume_l"
+        },
+        "mass_kg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "each"
+        },
+        "heat_w": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "steady dissipation, each"
+        },
+        "confidence": {
+          "enum": [
+            "known",
+            "estimate"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "primitive": {
+      "type": "object",
+      "description": "The components/1 shapes (docs/schemas/envelope-oracle.md): cylinder and capsule take diameter or radius and length (a capsule's length is the straight part); box takes half extents. offset and rpy_deg are allowed and ignored by level 0.",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cylinder",
+            "capsule",
+            "box"
+          ]
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "half": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rpy_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "box"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "half"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "diameter"
+                  ]
+                },
+                {
+                  "required": [
+                    "radius"
+                  ]
+                },
+                {
+                  "required": [
+                    "length"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "length"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "diameter"
+                ]
+              },
+              {
+                "required": [
+                  "radius"
+                ]
+              }
+            ],
+            "not": {
+              "required": [
+                "half"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

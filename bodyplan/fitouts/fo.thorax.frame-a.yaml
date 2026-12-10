@@ -1,0 +1,16 @@
+# The first thorax fit-out (body plans brief 1, appendix): no tenants of its own beyond the thorax allowances; it can host every seeded split
+# that involves the thorax.
+schema: fitout/1
+id: fo.thorax.frame-a
+segment: seg.thorax
+status: proposed
+summary: Backbone frame with shoulder and sternal mounts (the frame itself is in the thorax allowances).
+source: torso tenant list, 2026-12-10
+answers: null
+supports:
+  sys.spine-modules: [sp.spine-modules.all-thorax, sp.spine-modules.thorax-pair-pelvis-one]
+  sys.battery: [sp.battery.thorax]
+  sys.compute: [sp.compute.carrier-thorax, sp.compute.devkit-thorax]
+  jnt.shoulder: [sp.shoulder.pitch-roll-thorax]
+  jnt.cervicothoracic: [sp.cervicothoracic.three-units-thorax]
+tenants: []
