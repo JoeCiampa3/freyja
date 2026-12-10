@@ -23,6 +23,13 @@ an analysis output. A zone's contents are the segment's tenants that name it; fi
 against the segment only (the segment's walls, allowances that form the zones' boundary, are not counted as unzoned), and each zone also reports the fill it would have if every one of them went there (`fill_if_unzoned_pct`, never
 banded). A body plan takes the worst band of its segments and their zones; the rank inside a band is unchanged. Without a zones file no key
 of level0.json changes (gate G1).
+
+Memo 110 (every segment in scope) adds two views that do not depend on the rank, because a segment that is full in every plan sets every
+plan's band and hides the other choices: `segments[seg]` gains the fill range, bands and number of distinct contents over all plans, and
+`reach[subject][split]["segments"]` what the split itself adds to each segment it involves (fill is additive, so that is one number
+whatever else is chosen) and the fill range there over the plans that use it. The file (bodyplan-level0/2) stores each segment's distinct
+contents once under `local[seg]` and each plan as one line that picks them by index (`pick`, in scope order); `expand` gives back the
+document `build_doc` made.
 """
 from __future__ import annotations
 
@@ -38,7 +45,8 @@ BANDS = ("clear", "tight", "over", "blocked")
 OUT_JSON = "bodyplan/derived/level0.json"
 OUT_MD = "bodyplan/STATUS.md"
 GENERATED_BY = "fy bodyplan build (tools/bodyplan/level0.py)"
-SCHEMA = "bodyplan-level0/1"
+SCHEMA = "bodyplan-level0/2"
+PLAN_KEYS = ("id", "rank", "band", "worst_segment", "worst_fill_pct", "mean_fill_pct", "mass_diff_kg", "com_shift_mm")
 
 
 def r_l(x):
@@ -298,8 +306,31 @@ def build_doc(inp: ld.Inputs, model) -> dict:
             best = using[0] if using else None
             doc["reach"][subject][sp["id"]] = {"plans": len(using), "best_rank": best and best["rank"], "best_band": best and best["band"],
                                                "best_worst_fill_pct": best and best["worst_fill_pct"],
-                                               "best_worst_segment": best and best["worst_segment"]}
+                                               "best_worst_segment": best and best["worst_segment"],
+                                               "segments": _split_costs(doc, policy, subject, sp["id"], using)}
+    for seg in scope:
+        fills = [p["segments"][seg]["fill_pct"] for p in plans]
+        doc["segments"][seg].update({"configs": len({_canon(_local_key(doc, p, seg)) for p in plans}),
+                                     "fill_min_pct": min(fills) if fills else None, "fill_max_pct": max(fills) if fills else None,
+                                     "bands": sorted({p["segments"][seg]["band"] for p in plans}, key=BANDS.index)})
     return doc
+
+
+def _split_costs(doc: dict, policy: dict, subject: str, split_id: str, using: list) -> dict:
+    """What one split puts in each scoped segment it involves (volume as level 0 counts it, points of that segment's usable volume, mass),
+    and that segment's fill range over the body plans that use the split."""
+    sp = doc["subjects"][subject]["splits"][split_id]
+    out = {}
+    for seg in sp["involves"]:
+        if seg not in doc["scope"]:
+            continue
+        rows = sp["hosts"].get(seg, [])
+        vol = sum(_raw_volume(r, policy) for r in rows)
+        fills = [p["segments"][seg]["fill_pct"] for p in using]
+        out[seg] = {"adds_l": r_l(vol), "adds_pct": r_pct(vol / doc["segments"][seg]["usable_l"] * 100),
+                    "adds_kg": r_kg(sum(r["mass_each_kg"] * r["count"] * r["inside_fraction"] for r in rows)),
+                    "fill_min_pct": min(fills) if fills else None, "fill_max_pct": max(fills) if fills else None}
+    return out
 
 
 def contents(doc: dict, fitouts: dict, splits: dict, seg: str) -> list:
@@ -388,8 +419,69 @@ def _com_shift(doc: dict, segs: dict, model):
 
 # ---- writing ------------------------------------------------------------------------------------------------------------------------
 
+def _local_key(doc: dict, p: dict, seg: str) -> dict:
+    """What decides a segment's contents in one plan: its fit-out and the chosen splits that involve it."""
+    return {"fitout": p["fitouts"][seg],
+            "splits": {s: v for s, v in sorted(p["splits"].items()) if seg in doc["subjects"][s]["splits"][v]["involves"]}}
+
+
+def compact(doc: dict) -> dict:
+    """The document as level0.json stores it: each scoped segment's distinct contents once under local[seg] (fit-out, the splits that
+    involve it, its level 0 numbers and its single-part screen failures), in order of first use by rank, and each plan as PLAN_KEYS plus
+    `pick`, one index into local[seg] per scoped segment in scope order."""
+    out = {k: v for k, v in doc.items() if k != "plans"}
+    local = {seg: [] for seg in doc["scope"]}
+    index = {seg: {} for seg in doc["scope"]}
+    rows = []
+    for p in doc["plans"]:
+        pick = []
+        for seg in doc["scope"]:
+            entry = {**_local_key(doc, p, seg), **p["segments"][seg], "blocked": [b for b in p["blocked"] if b["segment"] == seg]}
+            k = _canon(entry)
+            if k not in index[seg]:
+                index[seg][k] = len(local[seg])
+                local[seg].append(entry)
+            pick.append(index[seg][k])
+        # every plan-level key that is not per segment (PLAN_KEYS, and worst_zone when zones are declared) stays on the row
+        rows.append({**{k: v for k, v in p.items() if k not in ("fitouts", "splits", "segments", "blocked")}, "pick": pick})
+    out["local"], out["plans"] = local, rows
+    return out
+
+
+def expand(stored: dict) -> dict:
+    """The inverse of compact: every plan with its fitouts, splits, segments and blocked list, as build_doc made it."""
+    doc = {k: v for k, v in stored.items() if k != "local"}
+    local = stored.get("local") or {}
+    plans = []
+    for row in stored.get("plans", []):
+        p = {k: v for k, v in row.items() if k != "pick"}
+        p.update({"fitouts": {}, "splits": {}, "segments": {}, "blocked": []})
+        for seg, i in zip(stored["scope"], row["pick"]):
+            e = local[seg][i]
+            p["fitouts"][seg] = e["fitout"]
+            p["splits"].update(e["splits"])
+            p["segments"][seg] = {k: v for k, v in e.items() if k not in ("fitout", "splits", "blocked")}
+            p["blocked"] += e["blocked"]
+        p["fitouts"] = dict(sorted(p["fitouts"].items()))
+        p["splits"] = dict(sorted(p["splits"].items()))
+        plans.append(p)
+    doc["plans"] = plans
+    return doc
+
+
+def read(path) -> dict:
+    """level0.json, expanded."""
+    return expand(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
 def dumps(doc: dict) -> str:
-    return json.dumps(doc, sort_keys=True, indent=1, ensure_ascii=False) + "\n"
+    """The compact document, sorted keys, one plan per line (so a diff of the file shows which plans moved)."""
+    c = compact(doc)
+    rows = c.pop("plans")
+    c["plans"] = "\x00PLANS\x00"
+    text = json.dumps(c, sort_keys=True, indent=1, ensure_ascii=False)
+    body = "[\n" + ",\n".join("  " + json.dumps(r, sort_keys=True, ensure_ascii=False) for r in rows) + "\n ]" if rows else "[]"
+    return text.replace('"\\u0000PLANS\\u0000"', body) + "\n"
 
 
 def build_cli(root, model="auto", say=print) -> int:
