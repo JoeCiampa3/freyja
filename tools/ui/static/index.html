@@ -339,6 +339,33 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-agents ul.findings, .sec-agents ul.problems { padding-left: 18px; margin: 4px 0; }
 .sec-agents .links a { margin-right: 8px; font-family: var(--mono); font-size: 11.5px; }
 .sec-agents pre.atext { white-space: pre-wrap; font-size: 12.5px; background: var(--panel2); padding: 10px; border-radius: 5px; }
+/* the Harmonia tab (body plans brief 1): bands, fill bars against the clear and tight lines */
+.sec-harmonia { padding: 14px 18px; max-width: 1200px; }
+.sec-harmonia h1 { font-family: var(--serif); font-size: 22px; margin: 0 0 6px; }
+.sec-harmonia h2.sec { margin-top: 20px; }
+.sec-harmonia h3 { font-size: 14px; margin: 14px 0 4px; }
+.sec-harmonia table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.sec-harmonia th, .sec-harmonia td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+.sec-harmonia th { color: var(--muted); font-weight: 600; }
+.sec-harmonia td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sec-harmonia tr.est td:first-child::after { content: " (est.)"; color: var(--muted); font-size: 11px; }
+.sec-harmonia .hintro { background: var(--panel2); border-radius: 6px; padding: 8px 14px; margin: 8px 0 10px; font-size: 13.5px; }
+.sec-harmonia .hintro ul { margin: 4px 0; padding-left: 18px; }
+.sec-harmonia .hsum { font-size: 14px; }
+.sec-harmonia .hlist { padding-left: 18px; margin: 4px 0; font-size: 13px; }
+.sec-harmonia .hpill { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
+.sec-harmonia .b-clear { background: #2e7d4f; } .sec-harmonia .b-tight { background: #b57700; } .sec-harmonia .b-over { background: #b3261e; } .sec-harmonia .b-blocked { background: #5d5c57; }
+.sec-harmonia tr.b-row-over td, .sec-harmonia tr.b-row-blocked td { opacity: .72; }
+.sec-harmonia .hbarw { display: flex; align-items: center; gap: 6px; }
+.sec-harmonia .hbar { position: relative; flex: 1; height: 14px; min-width: 110px; background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.sec-harmonia .hbarw.big { max-width: 700px; }
+.sec-harmonia .hbarw.big .hbar { height: 22px; }
+.sec-harmonia .hbar .fill { position: absolute; left: 0; top: 0; bottom: 0; opacity: .85; }
+.sec-harmonia .hbar .line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink); opacity: .55; }
+.sec-harmonia .hbar .line.full { border-left: 2px solid var(--ink); opacity: .7; }
+.sec-harmonia .hbarw .lbl { flex: none; width: 58px; text-align: right; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.sec-harmonia .hbarw.big .lbl { font-size: 13px; width: 66px; }
+.sec-harmonia .hfrom.allow { color: var(--muted); font-style: italic; }
 
 /* ---- data views (T16), inside the file page */
 .sec-files .dataview { font-size: 13px; }
@@ -451,6 +478,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <a href="#/library/decisions" data-sec="library">Library</a>
     <a href="#/files" data-sec="files">Files</a>
     <a href="#/agents" data-sec="agents">Agents</a>
+    <a href="#/harmonia" data-sec="harmonia">Harmonia</a>
     <details id="toolsmenu"><summary>Tools</summary><div class="menu"><a href="#/tools/trunk-joints" data-sec="tools">Trunk joints in the sculpt</a></div></details>
   </nav>
   <a id="rework" href="#/thread" hidden></a>
@@ -488,6 +516,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <script src="/static/body.js"></script>
 <script src="/static/tools.js"></script>
 <script src="/static/agents.js"></script>
+<script src="/static/harmonia.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>
