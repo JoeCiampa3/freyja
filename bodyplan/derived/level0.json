@@ -1,0 +1,1896 @@
+{
+ "allowances": {
+  "seg.abdomen": [
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "waist-link",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.5,
+    "mass_kg": 0.5,
+    "name": "Link from the waist joint to the thorax",
+    "shape": {
+     "volume_l": 0.3
+    },
+    "source": "torso tenant list",
+    "volume_l": 0.3
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "harness",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.2,
+    "mass_kg": 0.2,
+    "name": "Harness",
+    "shape": {
+     "volume_l": 0.1
+    },
+    "source": "torso tenant list",
+    "volume_l": 0.1
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "power-distribution",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.5,
+    "mass_kg": 0.5,
+    "name": "Power distribution: contactor, e-stop path, fuses, DC-DC, brake resistor",
+    "shape": {
+     "volume_l": 0.4
+    },
+    "source": "rm.v1-power-architecture",
+    "volume_l": 0.4
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "shell-skin",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.4,
+    "mass_kg": 0.4,
+    "name": "Shell and skin",
+    "shape": {
+     "volume_l": 0.0
+    },
+    "source": "outside the inner volume; torso tenant list",
+    "volume_l": 0.0
+   }
+  ],
+  "seg.pelvis": [
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "torque-box",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 1.5,
+    "mass_kg": 1.5,
+    "name": "Two-ring torque box",
+    "shape": {
+     "volume_l": 0.8
+    },
+    "source": "Joe's earlier hip work",
+    "volume_l": 0.8
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "fall-zones",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.4,
+    "mass_kg": 0.4,
+    "name": "Fall zones: buttock backward, hip lateral",
+    "shape": {
+     "volume_l": 0.4
+    },
+    "source": "lc.fall-buttock-backward, lc.fall-hip-lateral",
+    "volume_l": 0.4
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "harness",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.1,
+    "mass_kg": 0.1,
+    "name": "Harness",
+    "shape": {
+     "volume_l": 0.05
+    },
+    "source": "torso tenant list",
+    "volume_l": 0.05
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "comms-imu",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.05,
+    "mass_kg": 0.05,
+    "name": "Comms hubs and IMU",
+    "shape": {
+     "volume_l": 0.05
+    },
+    "source": "torso tenant list",
+    "volume_l": 0.05
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "shell-skin",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.6,
+    "mass_kg": 0.6,
+    "name": "Shell and skin",
+    "shape": {
+     "volume_l": 0.0
+    },
+    "source": "outside the inner volume; torso tenant list",
+    "volume_l": 0.0
+   }
+  ],
+  "seg.thorax": [
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "frame",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 2.5,
+    "mass_kg": 2.5,
+    "name": "Thorax frame: backbone, shoulder and sternal mounts",
+    "shape": {
+     "volume_l": 1.5
+    },
+    "source": "torso tenant list, 2026-12-10",
+    "volume_l": 1.5
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "breast-padding",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.8,
+    "mass_kg": 0.8,
+    "name": "Breast padding (silicone, holds no hardware)",
+    "shape": {
+     "volume_l": 0.8
+    },
+    "source": "Joe, 2026-11-28",
+    "volume_l": 0.8
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "shell-skin",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 1.5,
+    "mass_kg": 1.5,
+    "name": "Shell and skin",
+    "shape": {
+     "volume_l": 0.0
+    },
+    "source": "outside the inner volume; torso tenant list",
+    "volume_l": 0.0
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "harness",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.3,
+    "mass_kg": 0.3,
+    "name": "Harness",
+    "shape": {
+     "volume_l": 0.15
+    },
+    "source": "torso tenant list",
+    "volume_l": 0.15
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "comms-imu",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.05,
+    "mass_kg": 0.05,
+    "name": "Comms hubs and IMU",
+    "shape": {
+     "volume_l": 0.05
+    },
+    "source": "torso tenant list",
+    "volume_l": 0.05
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "chest-fall-zone",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.4,
+    "mass_kg": 0.4,
+    "name": "Chest fall zone stroke",
+    "shape": {
+     "volume_l": 0.6
+    },
+    "source": "adr-0044 D1, D6 (mass known, volume an estimate)",
+    "volume_l": 0.6
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "back-fall-zone",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.4,
+    "mass_kg": 0.4,
+    "name": "Back fall zone stroke",
+    "shape": {
+     "volume_l": 0.6
+    },
+    "source": "adr-0044",
+    "volume_l": 0.6
+   },
+   {
+    "clearance_mm": null,
+    "confidence": "estimate",
+    "count": 1,
+    "from": "allowance",
+    "heat_w": null,
+    "id": "catch-rig-hardpoint",
+    "inside_fraction": 1.0,
+    "mass_each_kg": 0.1,
+    "mass_kg": 0.1,
+    "name": "Catch-rig hardpoint",
+    "shape": {
+     "volume_l": 0.05
+    },
+    "source": "rm.v1-trial-rig-concept",
+    "volume_l": 0.05
+   }
+  ]
+ },
+ "counts": {
+  "blocked": 0,
+  "clear": 1,
+  "over": 6,
+  "plans": 12,
+  "tight": 5
+ },
+ "fitouts": {
+  "fo.abdomen.link-a": {
+   "answers": null,
+   "file": "bodyplan/fitouts/fo.abdomen.link-a.yaml",
+   "retired_because": null,
+   "segment": "seg.abdomen",
+   "source": "torso tenant list, 2026-12-10",
+   "status": "proposed",
+   "summary": "Waist link to the thorax with power distribution (both in the abdomen allowances).",
+   "supports": {
+    "sys.battery": [
+     "sp.battery.abdomen"
+    ]
+   },
+   "tenants": []
+  },
+  "fo.pelvis.torque-box-a": {
+   "answers": null,
+   "file": "bodyplan/fitouts/fo.pelvis.torque-box-a.yaml",
+   "retired_because": null,
+   "segment": "seg.pelvis",
+   "source": "torso tenant list, 2026-12-10; Joe's earlier hip work",
+   "status": "proposed",
+   "summary": "Two-ring torque box carrying the hips (the box itself is in the pelvis allowances).",
+   "supports": {
+    "jnt.hip": [
+     "sp.hip.two-ake90-turned"
+    ],
+    "sys.spine-modules": [
+     "sp.spine-modules.thorax-pair-pelvis-one",
+     "sp.spine-modules.all-pelvis"
+    ]
+   },
+   "tenants": []
+  },
+  "fo.thorax.frame-a": {
+   "answers": null,
+   "file": "bodyplan/fitouts/fo.thorax.frame-a.yaml",
+   "retired_because": null,
+   "segment": "seg.thorax",
+   "source": "torso tenant list, 2026-12-10",
+   "status": "proposed",
+   "summary": "Backbone frame with shoulder and sternal mounts (the frame itself is in the thorax allowances).",
+   "supports": {
+    "jnt.cervicothoracic": [
+     "sp.cervicothoracic.three-units-thorax"
+    ],
+    "jnt.shoulder": [
+     "sp.shoulder.pitch-roll-thorax"
+    ],
+    "sys.battery": [
+     "sp.battery.thorax"
+    ],
+    "sys.compute": [
+     "sp.compute.carrier-thorax",
+     "sp.compute.devkit-thorax"
+    ],
+    "sys.spine-modules": [
+     "sp.spine-modules.all-thorax",
+     "sp.spine-modules.thorax-pair-pelvis-one"
+    ]
+   },
+   "tenants": []
+  }
+ },
+ "generated_by": "fy bodyplan build (tools/bodyplan/level0.py)",
+ "inputs": "de9f7aed84f3",
+ "notes": [],
+ "open_ports": [
+  {
+   "segment": "seg.head_neck",
+   "split": "sp.cervicothoracic.three-units-thorax",
+   "subject": "jnt.cervicothoracic"
+  },
+  {
+   "segment": "seg.thigh",
+   "split": "sp.hip.two-ake90-turned",
+   "subject": "jnt.hip"
+  },
+  {
+   "segment": "seg.upper_arm",
+   "split": "sp.shoulder.pitch-roll-thorax",
+   "subject": "jnt.shoulder"
+  }
+ ],
+ "plans": [
+  {
+   "band": "clear",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 1.48,
+    "dz": -7.54
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.14fc71adb020",
+   "mass_diff_kg": -3.04,
+   "mean_fill_pct": 66.432,
+   "rank": 1,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 59.756,
+     "heat_w": 0.0,
+     "mass_diff_kg": 2.235,
+     "mass_kg": 4.9,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 2.4
+    },
+    "seg.pelvis": {
+     "band": "clear",
+     "estimate_share_pct": 65.471,
+     "fill_pct": 65.686,
+     "heat_w": 0.0,
+     "mass_diff_kg": -3.04,
+     "mass_kg": 6.45,
+     "sheet_mass_kg": 9.49,
+     "tenants": 8,
+     "usable_l": 5.1156,
+     "volume_l": 3.3602
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 67.253,
+     "fill_pct": 73.854,
+     "heat_w": 130.0,
+     "mass_diff_kg": -2.235,
+     "mass_kg": 14.86,
+     "sheet_mass_kg": 17.095,
+     "tenants": 16,
+     "usable_l": 14.4257,
+     "volume_l": 10.654
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.abdomen",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-thorax"
+   },
+   "worst_fill_pct": 73.854,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 1.43,
+    "dz": -5.0
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.98f5b7d0b560",
+   "mass_diff_kg": -2.54,
+   "mean_fill_pct": 68.158,
+   "rank": 2,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 59.756,
+     "heat_w": 0.0,
+     "mass_diff_kg": 2.235,
+     "mass_kg": 4.9,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 2.4
+    },
+    "seg.pelvis": {
+     "band": "clear",
+     "estimate_share_pct": 65.471,
+     "fill_pct": 65.686,
+     "heat_w": 0.0,
+     "mass_diff_kg": -3.04,
+     "mass_kg": 6.45,
+     "sheet_mass_kg": 9.49,
+     "tenants": 8,
+     "usable_l": 5.1156,
+     "volume_l": 3.3602
+    },
+    "seg.thorax": {
+     "band": "tight",
+     "estimate_share_pct": 69.398,
+     "fill_pct": 79.03,
+     "heat_w": 130.0,
+     "mass_diff_kg": -1.735,
+     "mass_kg": 15.36,
+     "sheet_mass_kg": 17.095,
+     "tenants": 15,
+     "usable_l": 14.4257,
+     "volume_l": 11.4006
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.abdomen",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-thorax"
+   },
+   "worst_fill_pct": 79.03,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 1.3,
+    "dz": -14.53
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.d27deed0afb6",
+   "mass_diff_kg": -3.04,
+   "mean_fill_pct": 69.454,
+   "rank": 3,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 59.756,
+     "heat_w": 0.0,
+     "mass_diff_kg": 2.235,
+     "mass_kg": 4.9,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 2.4
+    },
+    "seg.pelvis": {
+     "band": "tight",
+     "estimate_share_pct": 53.936,
+     "fill_pct": 79.734,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.64,
+     "mass_kg": 7.85,
+     "sheet_mass_kg": 9.49,
+     "tenants": 9,
+     "usable_l": 5.1156,
+     "volume_l": 4.0789
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 72.118,
+     "fill_pct": 68.873,
+     "heat_w": 130.0,
+     "mass_diff_kg": -3.635,
+     "mass_kg": 13.46,
+     "sheet_mass_kg": 17.095,
+     "tenants": 16,
+     "usable_l": 14.4257,
+     "volume_l": 9.9353
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.abdomen",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
+   },
+   "worst_fill_pct": 79.734,
+   "worst_segment": "seg.pelvis"
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 1.25,
+    "dz": -11.93
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.bf45928459dd",
+   "mass_diff_kg": -2.54,
+   "mean_fill_pct": 71.18,
+   "rank": 4,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 59.756,
+     "heat_w": 0.0,
+     "mass_diff_kg": 2.235,
+     "mass_kg": 4.9,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 2.4
+    },
+    "seg.pelvis": {
+     "band": "tight",
+     "estimate_share_pct": 53.936,
+     "fill_pct": 79.734,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.64,
+     "mass_kg": 7.85,
+     "sheet_mass_kg": 9.49,
+     "tenants": 9,
+     "usable_l": 5.1156,
+     "volume_l": 4.0789
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 74.067,
+     "fill_pct": 74.048,
+     "heat_w": 130.0,
+     "mass_diff_kg": -3.135,
+     "mass_kg": 13.96,
+     "sheet_mass_kg": 17.095,
+     "tenants": 15,
+     "usable_l": 14.4257,
+     "volume_l": 10.682
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.abdomen",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
+   },
+   "worst_fill_pct": 79.734,
+   "worst_segment": "seg.pelvis"
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 0.01,
+    "dz": -3.42
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.4e9c1d1a613b",
+   "mass_diff_kg": -3.04,
+   "mean_fill_pct": 59.872,
+   "rank": 5,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 19.919,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.065,
+     "mass_kg": 1.6,
+     "sheet_mass_kg": 2.665,
+     "tenants": 4,
+     "usable_l": 4.0163,
+     "volume_l": 0.8
+    },
+    "seg.pelvis": {
+     "band": "tight",
+     "estimate_share_pct": 53.936,
+     "fill_pct": 79.734,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.64,
+     "mass_kg": 7.85,
+     "sheet_mass_kg": 9.49,
+     "tenants": 9,
+     "usable_l": 5.1156,
+     "volume_l": 4.0789
+    },
+    "seg.thorax": {
+     "band": "tight",
+     "estimate_share_pct": 75.985,
+     "fill_pct": 79.964,
+     "heat_w": 130.0,
+     "mass_diff_kg": -0.335,
+     "mass_kg": 16.76,
+     "sheet_mass_kg": 17.095,
+     "tenants": 17,
+     "usable_l": 14.4257,
+     "volume_l": 11.5353
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
+   },
+   "worst_fill_pct": 79.964,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 0.19,
+    "dz": 3.57
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.dba937db0703",
+   "mass_diff_kg": -3.04,
+   "mean_fill_pct": 56.85,
+   "rank": 6,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 19.919,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.065,
+     "mass_kg": 1.6,
+     "sheet_mass_kg": 2.665,
+     "tenants": 4,
+     "usable_l": 4.0163,
+     "volume_l": 0.8
+    },
+    "seg.pelvis": {
+     "band": "clear",
+     "estimate_share_pct": 65.471,
+     "fill_pct": 65.686,
+     "heat_w": 0.0,
+     "mass_diff_kg": -3.04,
+     "mass_kg": 6.45,
+     "sheet_mass_kg": 9.49,
+     "tenants": 8,
+     "usable_l": 5.1156,
+     "volume_l": 3.3602
+    },
+    "seg.thorax": {
+     "band": "tight",
+     "estimate_share_pct": 71.529,
+     "fill_pct": 84.946,
+     "heat_w": 130.0,
+     "mass_diff_kg": 1.065,
+     "mass_kg": 18.16,
+     "sheet_mass_kg": 17.095,
+     "tenants": 17,
+     "usable_l": 14.4257,
+     "volume_l": 12.254
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-thorax"
+   },
+   "worst_fill_pct": 84.946,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "band": "over",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": -0.03,
+    "dz": -0.91
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.bff2931df4bb",
+   "mass_diff_kg": -2.54,
+   "mean_fill_pct": 61.598,
+   "rank": 7,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 19.919,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.065,
+     "mass_kg": 1.6,
+     "sheet_mass_kg": 2.665,
+     "tenants": 4,
+     "usable_l": 4.0163,
+     "volume_l": 0.8
+    },
+    "seg.pelvis": {
+     "band": "tight",
+     "estimate_share_pct": 53.936,
+     "fill_pct": 79.734,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.64,
+     "mass_kg": 7.85,
+     "sheet_mass_kg": 9.49,
+     "tenants": 9,
+     "usable_l": 5.1156,
+     "volume_l": 4.0789
+    },
+    "seg.thorax": {
+     "band": "over",
+     "estimate_share_pct": 77.445,
+     "fill_pct": 85.14,
+     "heat_w": 130.0,
+     "mass_diff_kg": 0.165,
+     "mass_kg": 17.26,
+     "sheet_mass_kg": 17.095,
+     "tenants": 16,
+     "usable_l": 14.4257,
+     "volume_l": 12.282
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
+   },
+   "worst_fill_pct": 85.14,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "band": "over",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 0.15,
+    "dz": 6.02
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.271336708cfd",
+   "mass_diff_kg": -2.54,
+   "mean_fill_pct": 58.575,
+   "rank": 8,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 19.919,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.065,
+     "mass_kg": 1.6,
+     "sheet_mass_kg": 2.665,
+     "tenants": 4,
+     "usable_l": 4.0163,
+     "volume_l": 0.8
+    },
+    "seg.pelvis": {
+     "band": "clear",
+     "estimate_share_pct": 65.471,
+     "fill_pct": 65.686,
+     "heat_w": 0.0,
+     "mass_diff_kg": -3.04,
+     "mass_kg": 6.45,
+     "sheet_mass_kg": 9.49,
+     "tenants": 8,
+     "usable_l": 5.1156,
+     "volume_l": 3.3602
+    },
+    "seg.thorax": {
+     "band": "over",
+     "estimate_share_pct": 73.164,
+     "fill_pct": 90.121,
+     "heat_w": 130.0,
+     "mass_diff_kg": 1.565,
+     "mass_kg": 18.66,
+     "sheet_mass_kg": 17.095,
+     "tenants": 16,
+     "usable_l": 14.4257,
+     "volume_l": 13.0006
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-thorax"
+   },
+   "worst_fill_pct": 90.121,
+   "worst_segment": "seg.thorax"
+  },
+  {
+   "band": "over",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": -0.41,
+    "dz": -19.89
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.b30ea694b4f3",
+   "mass_diff_kg": -3.04,
+   "mean_fill_pct": 68.019,
+   "rank": 9,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 19.919,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.065,
+     "mass_kg": 1.6,
+     "sheet_mass_kg": 2.665,
+     "tenants": 4,
+     "usable_l": 4.0163,
+     "volume_l": 0.8
+    },
+    "seg.pelvis": {
+     "band": "over",
+     "estimate_share_pct": 44.879,
+     "fill_pct": 117.604,
+     "heat_w": 0.0,
+     "mass_diff_kg": 1.66,
+     "mass_kg": 11.15,
+     "sheet_mass_kg": 9.49,
+     "tenants": 10,
+     "usable_l": 5.1156,
+     "volume_l": 6.0162
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 86.113,
+     "fill_pct": 66.535,
+     "heat_w": 130.0,
+     "mass_diff_kg": -3.635,
+     "mass_kg": 13.46,
+     "sheet_mass_kg": 17.095,
+     "tenants": 15,
+     "usable_l": 14.4257,
+     "volume_l": 9.5981
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-pelvis"
+   },
+   "worst_fill_pct": 117.604,
+   "worst_segment": "seg.pelvis"
+  },
+  {
+   "band": "over",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": -0.44,
+    "dz": -17.26
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.c43106ea4264",
+   "mass_diff_kg": -2.54,
+   "mean_fill_pct": 69.744,
+   "rank": 10,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 19.919,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.065,
+     "mass_kg": 1.6,
+     "sheet_mass_kg": 2.665,
+     "tenants": 4,
+     "usable_l": 4.0163,
+     "volume_l": 0.8
+    },
+    "seg.pelvis": {
+     "band": "over",
+     "estimate_share_pct": 44.879,
+     "fill_pct": 117.604,
+     "heat_w": 0.0,
+     "mass_diff_kg": 1.66,
+     "mass_kg": 11.15,
+     "sheet_mass_kg": 9.49,
+     "tenants": 10,
+     "usable_l": 5.1156,
+     "volume_l": 6.0162
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 87.115,
+     "fill_pct": 71.71,
+     "heat_w": 130.0,
+     "mass_diff_kg": -3.135,
+     "mass_kg": 13.96,
+     "sheet_mass_kg": 17.095,
+     "tenants": 14,
+     "usable_l": 14.4257,
+     "volume_l": 10.3447
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-pelvis"
+   },
+   "worst_fill_pct": 117.604,
+   "worst_segment": "seg.pelvis"
+  },
+  {
+   "band": "over",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 0.88,
+    "dz": -31.0
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.ab22870b7b00",
+   "mass_diff_kg": -3.04,
+   "mean_fill_pct": 77.601,
+   "rank": 11,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 59.756,
+     "heat_w": 0.0,
+     "mass_diff_kg": 2.235,
+     "mass_kg": 4.9,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 2.4
+    },
+    "seg.pelvis": {
+     "band": "over",
+     "estimate_share_pct": 44.879,
+     "fill_pct": 117.604,
+     "heat_w": 0.0,
+     "mass_diff_kg": 1.66,
+     "mass_kg": 11.15,
+     "sheet_mass_kg": 9.49,
+     "tenants": 10,
+     "usable_l": 5.1156,
+     "volume_l": 6.0162
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 83.335,
+     "fill_pct": 55.443,
+     "heat_w": 130.0,
+     "mass_diff_kg": -6.935,
+     "mass_kg": 10.16,
+     "sheet_mass_kg": 17.095,
+     "tenants": 14,
+     "usable_l": 14.4257,
+     "volume_l": 7.9981
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.abdomen",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-pelvis"
+   },
+   "worst_fill_pct": 117.604,
+   "worst_segment": "seg.pelvis"
+  },
+  {
+   "band": "over",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 0.83,
+    "dz": -28.28
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.b6365fce52d5",
+   "mass_diff_kg": -2.54,
+   "mean_fill_pct": 79.327,
+   "rank": 12,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 59.756,
+     "heat_w": 0.0,
+     "mass_diff_kg": 2.235,
+     "mass_kg": 4.9,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 2.4
+    },
+    "seg.pelvis": {
+     "band": "over",
+     "estimate_share_pct": 44.879,
+     "fill_pct": 117.604,
+     "heat_w": 0.0,
+     "mass_diff_kg": 1.66,
+     "mass_kg": 11.15,
+     "sheet_mass_kg": 9.49,
+     "tenants": 10,
+     "usable_l": 5.1156,
+     "volume_l": 6.0162
+    },
+    "seg.thorax": {
+     "band": "clear",
+     "estimate_share_pct": 84.758,
+     "fill_pct": 60.619,
+     "heat_w": 130.0,
+     "mass_diff_kg": -6.435,
+     "mass_kg": 10.66,
+     "sheet_mass_kg": 17.095,
+     "tenants": 13,
+     "usable_l": 14.4257,
+     "volume_l": 8.7447
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.abdomen",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-pelvis"
+   },
+   "worst_fill_pct": 117.604,
+   "worst_segment": "seg.pelvis"
+  }
+ ],
+ "policy": {
+  "clearance_mm": 5.0,
+  "fill_clear": 0.75,
+  "fill_tight": 0.85,
+  "max_plans": 200000,
+  "shell": "t5"
+ },
+ "problems": [],
+ "reach": {
+  "jnt.cervicothoracic": {
+   "sp.cervicothoracic.three-units-thorax": {
+    "best_band": "clear",
+    "best_rank": 1,
+    "best_worst_fill_pct": 73.854,
+    "best_worst_segment": "seg.thorax",
+    "plans": 12
+   }
+  },
+  "jnt.hip": {
+   "sp.hip.two-ake90-turned": {
+    "best_band": "clear",
+    "best_rank": 1,
+    "best_worst_fill_pct": 73.854,
+    "best_worst_segment": "seg.thorax",
+    "plans": 12
+   }
+  },
+  "jnt.shoulder": {
+   "sp.shoulder.pitch-roll-thorax": {
+    "best_band": "clear",
+    "best_rank": 1,
+    "best_worst_fill_pct": 73.854,
+    "best_worst_segment": "seg.thorax",
+    "plans": 12
+   }
+  },
+  "sys.battery": {
+   "sp.battery.abdomen": {
+    "best_band": "clear",
+    "best_rank": 1,
+    "best_worst_fill_pct": 73.854,
+    "best_worst_segment": "seg.thorax",
+    "plans": 6
+   },
+   "sp.battery.thorax": {
+    "best_band": "tight",
+    "best_rank": 5,
+    "best_worst_fill_pct": 79.964,
+    "best_worst_segment": "seg.thorax",
+    "plans": 6
+   }
+  },
+  "sys.compute": {
+   "sp.compute.carrier-thorax": {
+    "best_band": "clear",
+    "best_rank": 1,
+    "best_worst_fill_pct": 73.854,
+    "best_worst_segment": "seg.thorax",
+    "plans": 6
+   },
+   "sp.compute.devkit-thorax": {
+    "best_band": "tight",
+    "best_rank": 2,
+    "best_worst_fill_pct": 79.03,
+    "best_worst_segment": "seg.thorax",
+    "plans": 6
+   }
+  },
+  "sys.spine-modules": {
+   "sp.spine-modules.all-pelvis": {
+    "best_band": "over",
+    "best_rank": 9,
+    "best_worst_fill_pct": 117.604,
+    "best_worst_segment": "seg.pelvis",
+    "plans": 4
+   },
+   "sp.spine-modules.all-thorax": {
+    "best_band": "clear",
+    "best_rank": 1,
+    "best_worst_fill_pct": 73.854,
+    "best_worst_segment": "seg.thorax",
+    "plans": 4
+   },
+   "sp.spine-modules.thorax-pair-pelvis-one": {
+    "best_band": "tight",
+    "best_rank": 3,
+    "best_worst_fill_pct": 79.734,
+    "best_worst_segment": "seg.pelvis",
+    "plans": 4
+   }
+  }
+ },
+ "schema": "bodyplan-level0/1",
+ "scope": [
+  "seg.abdomen",
+  "seg.pelvis",
+  "seg.thorax"
+ ],
+ "segments": {
+  "seg.abdomen": {
+   "bilateral": false,
+   "box_mm": [
+    127.38,
+    276.28,
+    191.06
+   ],
+   "ledger": "data/envelope/abdomen.yaml",
+   "model_bodies": [
+    "abdomen"
+   ],
+   "sheet_mass_kg": 2.665,
+   "usable_l": 4.0163
+  },
+  "seg.pelvis": {
+   "bilateral": false,
+   "box_mm": [
+    97.9,
+    318.39,
+    194.53
+   ],
+   "ledger": "data/envelope/pelvis.yaml",
+   "model_bodies": [
+    "pelvis"
+   ],
+   "sheet_mass_kg": 9.49,
+   "usable_l": 5.1156
+  },
+  "seg.thorax": {
+   "bilateral": false,
+   "box_mm": [
+    329.51,
+    376.0,
+    189.81
+   ],
+   "ledger": "data/envelope/thorax.yaml",
+   "model_bodies": [
+    "thorax"
+   ],
+   "sheet_mass_kg": 17.095,
+   "usable_l": 14.4257
+  }
+ },
+ "stopped": null,
+ "subjects": {
+  "jnt.cervicothoracic": {
+   "file": "bodyplan/splits/jnt.cervicothoracic.yaml",
+   "in_play": true,
+   "splits": {
+    "sp.cervicothoracic.three-units-thorax": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.head_neck": [],
+      "seg.thorax": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "estimate",
+        "count": 3,
+        "from": "sp.cervicothoracic.three-units-thorax",
+        "heat_w": null,
+        "id": "neck-unit",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.38,
+        "mass_kg": 1.14,
+        "name": "Neck unit, AK60-6 class",
+        "shape": {
+         "diameter": 79,
+         "length": 43,
+         "type": "cylinder"
+        },
+        "source": "torso tenant list; catalog/actuators/cubemars-ak60-6-v3-kv80.md (class)",
+        "volume_l": 0.9892
+       }
+      ]
+     },
+     "involves": [
+      "seg.head_neck",
+      "seg.thorax"
+     ],
+     "retired_because": null,
+     "source": "torso tenant list",
+     "status": "proposed",
+     "summary": "Three neck units in the top of the thorax."
+    }
+   },
+   "summary": "How the neck's actuators divide between the thorax and the head and neck."
+  },
+  "jnt.hip": {
+   "file": "bodyplan/splits/jnt.hip.yaml",
+   "in_play": true,
+   "splits": {
+    "sp.hip.two-ake90-turned": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.pelvis": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 2,
+        "from": "sp.hip.two-ake90-turned",
+        "heat_w": null,
+        "id": "hip-unit-1",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.4,
+        "mass_kg": 2.8,
+        "name": "Hip unit 1, AKE90-8",
+        "shape": {
+         "diameter": 107.5,
+         "length": 43.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-ake90-8-kv35.md",
+        "volume_l": 1.1602
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.hip.two-ake90-turned",
+        "heat_w": null,
+        "id": "cable-stages",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.6,
+        "mass_kg": 0.6,
+        "name": "Cable stages, about 3:1",
+        "shape": {
+         "volume_l": 0.6
+        },
+        "source": "record 0010 (proposed)",
+        "volume_l": 0.6
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.hip.two-ake90-turned",
+        "heat_w": null,
+        "id": "joint-spheres",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.4,
+        "mass_kg": 0.4,
+        "name": "Joint spheres with bearings",
+        "shape": {
+         "volume_l": 0.3
+        },
+        "source": "record 0010 (proposed)",
+        "volume_l": 0.3
+       }
+      ],
+      "seg.thigh": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 1,
+        "from": "sp.hip.two-ake90-turned",
+        "heat_w": null,
+        "id": "hip-unit-2",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.4,
+        "mass_kg": 1.4,
+        "name": "Hip unit 2, AKE90-8",
+        "shape": {
+         "diameter": 107.5,
+         "length": 43.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-ake90-8-kv35.md",
+        "volume_l": 0.5801
+       }
+      ]
+     },
+     "involves": [
+      "seg.pelvis",
+      "seg.thigh"
+     ],
+     "retired_because": null,
+     "source": "record 0010 (proposed)",
+     "status": "proposed",
+     "summary": "Two AKE90-8 on turned axes, one in the pelvis per side with cable stages, one in the thigh."
+    }
+   },
+   "summary": "How the hip's actuators divide between the pelvis and the thigh."
+  },
+  "jnt.shoulder": {
+   "file": "bodyplan/splits/jnt.shoulder.yaml",
+   "in_play": true,
+   "splits": {
+    "sp.shoulder.pitch-roll-thorax": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.thorax": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 2,
+        "from": "sp.shoulder.pitch-roll-thorax",
+        "heat_w": null,
+        "id": "pitch-unit",
+        "inside_fraction": 0.5,
+        "mass_each_kg": 0.49,
+        "mass_kg": 0.49,
+        "name": "Pitch unit at the joint, AK80-9 class",
+        "shape": {
+         "diameter": 98,
+         "length": 38.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)",
+        "volume_l": 0.4443
+       },
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 2,
+        "from": "sp.shoulder.pitch-roll-thorax",
+        "heat_w": null,
+        "id": "roll-unit",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.49,
+        "mass_kg": 0.98,
+        "name": "Roll unit, Bowden to the joint, AK80-9 class",
+        "shape": {
+         "diameter": 98,
+         "length": 38.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)",
+        "volume_l": 0.8886
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.shoulder.pitch-roll-thorax",
+        "heat_w": null,
+        "id": "fall-sweep",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.4,
+        "mass_kg": 0.4,
+        "name": "Swept volume of module and clavicle member over the fall strokes",
+        "shape": {
+         "volume_l": 0.6
+        },
+        "source": "torso tenant list",
+        "volume_l": 0.6
+       }
+      ],
+      "seg.upper_arm": []
+     },
+     "involves": [
+      "seg.thorax",
+      "seg.upper_arm"
+     ],
+     "retired_because": null,
+     "source": "adr-0025 (accepted)",
+     "status": "proposed",
+     "summary": "Pitch and roll driven from the thorax (pitch unit at the joint, roll by Bowden), yaw in the upper arm."
+    }
+   },
+   "summary": "How the shoulder's actuators divide between the thorax and the upper arm."
+  },
+  "sys.battery": {
+   "file": "bodyplan/splits/sys.battery.yaml",
+   "in_play": true,
+   "splits": {
+    "sp.battery.abdomen": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.abdomen": [
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.battery.abdomen",
+        "heat_w": null,
+        "id": "battery-pack",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 3.3,
+        "mass_kg": 3.3,
+        "name": "Battery 13S3P P50B, about 700 Wh",
+        "shape": {
+         "volume_l": 1.6
+        },
+        "source": "torso tenant list",
+        "volume_l": 1.6
+       }
+      ]
+     },
+     "involves": [
+      "seg.abdomen"
+     ],
+     "retired_because": null,
+     "source": "Joe, 13S P50B choice; torso tenant list (battery to the abdomen); pack size an estimate",
+     "status": "proposed",
+     "summary": "The same pack in the abdomen."
+    },
+    "sp.battery.thorax": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.thorax": [
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.battery.thorax",
+        "heat_w": null,
+        "id": "battery-pack",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 3.3,
+        "mass_kg": 3.3,
+        "name": "Battery 13S3P P50B, about 700 Wh",
+        "shape": {
+         "volume_l": 1.6
+        },
+        "source": "torso tenant list",
+        "volume_l": 1.6
+       }
+      ]
+     },
+     "involves": [
+      "seg.thorax"
+     ],
+     "retired_because": null,
+     "source": "Joe, 13S P50B choice; pack size an estimate",
+     "status": "proposed",
+     "summary": "One pack in the chest."
+    }
+   },
+   "summary": "Where the main battery pack sits."
+  },
+  "sys.compute": {
+   "file": "bodyplan/splits/sys.compute.yaml",
+   "in_play": true,
+   "splits": {
+    "sp.compute.carrier-thorax": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.thorax": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.compute.carrier-thorax",
+        "heat_w": 130.0,
+        "id": "compute",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.6,
+        "mass_kg": 0.6,
+        "name": "Jetson T5000 on a compact carrier with a cold plate",
+        "shape": {
+         "half": [
+          55,
+          50,
+          22.5
+         ],
+         "type": "box"
+        },
+        "source": "torso tenant list; module 100 x 87 mm known, carrier size an estimate",
+        "volume_l": 0.726
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.compute.carrier-thorax",
+        "heat_w": null,
+        "id": "cooling",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.5,
+        "mass_kg": 0.5,
+        "name": "Cooling loop or heatsink and fan",
+        "shape": {
+         "volume_l": 0.6
+        },
+        "source": "torso tenant list",
+        "volume_l": 0.6
+       }
+      ]
+     },
+     "involves": [
+      "seg.thorax"
+     ],
+     "retired_because": null,
+     "source": "torso tenant list (Thor form); module 100 x 87 mm from NVIDIA",
+     "status": "proposed",
+     "summary": "T5000 module on a compact carrier with a cold plate, and its cooling, in the thorax."
+    },
+    "sp.compute.devkit-thorax": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.thorax": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.compute.devkit-thorax",
+        "heat_w": 130.0,
+        "id": "devkit",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.6,
+        "mass_kg": 1.6,
+        "name": "Jetson AGX Thor developer kit",
+        "shape": {
+         "half": [
+          121.595,
+          56.2,
+          28.44
+         ],
+         "type": "box"
+        },
+        "source": "size known (NVIDIA), mass an estimate",
+        "volume_l": 2.0726
+       }
+      ]
+     },
+     "involves": [
+      "seg.thorax"
+     ],
+     "retired_because": null,
+     "source": "torso tenant list (Thor form); dev kit 243.19 x 112.40 x 56.88 mm from NVIDIA",
+     "status": "proposed",
+     "summary": "The Jetson AGX Thor developer kit as sold, in the thorax."
+    }
+   },
+   "summary": "The main computer and its cooling."
+  },
+  "sys.spine-modules": {
+   "file": "bodyplan/splits/sys.spine-modules.yaml",
+   "in_play": true,
+   "splits": {
+    "sp.spine-modules.all-pelvis": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.pelvis": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 3,
+        "from": "sp.spine-modules.all-pelvis",
+        "heat_w": null,
+        "id": "spine-module",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.4,
+        "mass_kg": 4.2,
+        "name": "Spine module AKH70-48",
+        "shape": {
+         "diameter": 90,
+         "length": 81.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2",
+        "volume_l": 2.1559
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.spine-modules.all-pelvis",
+        "heat_w": null,
+        "id": "spine-drivetrain",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.5,
+        "mass_kg": 0.5,
+        "name": "Spine drivetrain",
+        "shape": {
+         "volume_l": 0.5
+        },
+        "source": "torso tenant list",
+        "volume_l": 0.5
+       }
+      ]
+     },
+     "involves": [
+      "seg.pelvis"
+     ],
+     "retired_because": null,
+     "source": "main's pelvis placement (data/envelope/reservations.yaml spine_v2)",
+     "status": "proposed",
+     "summary": "All three modules and the drivetrain in the pelvis."
+    },
+    "sp.spine-modules.all-thorax": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.thorax": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 3,
+        "from": "sp.spine-modules.all-thorax",
+        "heat_w": null,
+        "id": "spine-module",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.4,
+        "mass_kg": 4.2,
+        "name": "Spine module AKH70-48",
+        "shape": {
+         "diameter": 90,
+         "length": 81.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2",
+        "volume_l": 2.1559
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.spine-modules.all-thorax",
+        "heat_w": null,
+        "id": "spine-drivetrain",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.5,
+        "mass_kg": 0.5,
+        "name": "Spine drivetrain",
+        "shape": {
+         "volume_l": 0.5
+        },
+        "source": "torso tenant list",
+        "volume_l": 0.5
+       }
+      ]
+     },
+     "involves": [
+      "seg.thorax"
+     ],
+     "retired_because": null,
+     "source": "record 0041 (proposed, PR 100)",
+     "status": "proposed",
+     "summary": "All three modules and the drivetrain in the thorax."
+    },
+    "sp.spine-modules.thorax-pair-pelvis-one": {
+     "answers": null,
+     "drives": null,
+     "hosts": {
+      "seg.pelvis": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 1,
+        "from": "sp.spine-modules.thorax-pair-pelvis-one",
+        "heat_w": null,
+        "id": "spine-module",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.4,
+        "mass_kg": 1.4,
+        "name": "Spine module AKH70-48",
+        "shape": {
+         "diameter": 90,
+         "length": 81.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2",
+        "volume_l": 0.7186
+       }
+      ],
+      "seg.thorax": [
+       {
+        "clearance_mm": 5.0,
+        "confidence": "known",
+        "count": 2,
+        "from": "sp.spine-modules.thorax-pair-pelvis-one",
+        "heat_w": null,
+        "id": "spine-module",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 1.4,
+        "mass_kg": 2.8,
+        "name": "Spine module AKH70-48",
+        "shape": {
+         "diameter": 90,
+         "length": 81.5,
+         "type": "cylinder"
+        },
+        "source": "catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2",
+        "volume_l": 1.4373
+       },
+       {
+        "clearance_mm": null,
+        "confidence": "estimate",
+        "count": 1,
+        "from": "sp.spine-modules.thorax-pair-pelvis-one",
+        "heat_w": null,
+        "id": "spine-drivetrain",
+        "inside_fraction": 1.0,
+        "mass_each_kg": 0.5,
+        "mass_kg": 0.5,
+        "name": "Spine drivetrain",
+        "shape": {
+         "volume_l": 0.5
+        },
+        "source": "torso tenant list",
+        "volume_l": 0.5
+       }
+      ]
+     },
+     "involves": [
+      "seg.pelvis",
+      "seg.thorax"
+     ],
+     "retired_because": null,
+     "source": "record 0041's tp arrangement (proposed, PR 100)",
+     "status": "proposed",
+     "summary": "Two modules and the drivetrain in the thorax, one module in the pelvis."
+    }
+   },
+   "summary": "Where the three reserved spine actuator modules and their drivetrain sit."
+  }
+ },
+ "subjects_in_play": [
+  "jnt.cervicothoracic",
+  "jnt.hip",
+  "jnt.shoulder",
+  "sys.battery",
+  "sys.compute",
+  "sys.spine-modules"
+ ]
+}

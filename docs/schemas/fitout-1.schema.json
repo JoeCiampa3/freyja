@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fitout-1",
+  "title": "fitout/1: bodyplan/fitouts/<id>.yaml, one alternative for one segment (body plans brief 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "segment",
+    "status",
+    "summary",
+    "source",
+    "supports",
+    "tenants"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "retired"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "retired_because"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "fitout/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^fo\\.[a-z0-9_-]+\\.[a-z0-9-]+$",
+      "description": "fo.<segment tail>.<slug>; equals the filename stem"
+    },
+    "segment": {
+      "type": "string",
+      "pattern": "^seg\\.[a-z0-9_-]+$"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "retired"
+      ],
+      "description": "Joe's: Code writes proposed only"
+    },
+    "retired_because": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "answers": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supports": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(jnt|sys)\\.[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "description": "for every subject in play that involves this segment, the splits this fit-out can host (an empty list: none)"
+    },
+    "tenants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tenant"
+      }
+    }
+  },
+  "$defs": {
+    "tenant": {
+      "type": "object",
+      "description": "One thing that takes room or mass in a segment. Exactly one of primitive and volume_l. count is the total in a midline segment and per side in a bilateral one.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "mass_kg",
+        "confidence"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "primitive"
+          ],
+          "not": {
+            "required": [
+              "volume_l"
+            ]
+          }
+        },
+        {
+          "required": [
+            "volume_l"
+          ],
+          "not": {
+            "required": [
+              "primitive"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "volume_l": {
+          "type": "number",
+          "minimum": 0,
+          "description": "taken as already including its clearance"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "inside_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "clearance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "default policy.clearance_mm; ignored with volume_l"
+        },
+        "mass_kg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "each"
+        },
+        "heat_w": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "steady dissipation, each"
+        },
+        "confidence": {
+          "enum": [
+            "known",
+            "estimate"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "primitive": {
+      "type": "object",
+      "description": "The components/1 shapes (docs/schemas/envelope-oracle.md): cylinder and capsule take diameter or radius and length (a capsule's length is the straight part); box takes half extents. offset and rpy_deg are allowed and ignored by level 0.",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cylinder",
+            "capsule",
+            "box"
+          ]
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "half": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rpy_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "box"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "half"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "diameter"
+                  ]
+                },
+                {
+                  "required": [
+                    "radius"
+                  ]
+                },
+                {
+                  "required": [
+                    "length"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "length"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "diameter"
+                ]
+              },
+              {
+                "required": [
+                  "radius"
+                ]
+              }
+            ],
+            "not": {
+              "required": [
+                "half"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

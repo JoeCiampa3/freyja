@@ -1235,6 +1235,8 @@
   VIEWS.tools = (main, r, live) => window.FreyjaTools.render(main, r, live, { h, add, api, section, banner, pathRef, idRef });
   /* ---------------------------------------------------------------- the Agents tab (agent team brief 2, T8): static/agents.js, handed this page's kit */
   VIEWS.agents = (main, r, live) => window.FreyjaAgents.render(main, r, live, { h, add, api, section, banner, pageHead, mdEl, L });
+  /* ---------------------------------------------------------------- the Harmonia tab (body plans brief 1): static/harmonia.js, handed this page's kit */
+  VIEWS.harmonia = (main, r, live) => window.FreyjaHarmonia.render(main, r, live, { h, add, api, section, banner, pageHead, L });
   /* ---------------------------------------------------------------- the library (T14, T15)
    * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
    * of them is shown whole. Every id in them is a link. */

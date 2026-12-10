@@ -1,0 +1,20 @@
+# The main computer, Jetson AGX Thor (T5000 module 100 x 87 mm, known; carrier, cold plate and cooling estimates). Body plans brief 1, appendix.
+schema: split-set/1
+subject: sys.compute
+summary: The main computer and its cooling.
+splits:
+  - id: sp.compute.carrier-thorax
+    status: proposed
+    summary: T5000 module on a compact carrier with a cold plate, and its cooling, in the thorax.
+    source: torso tenant list (Thor form); module 100 x 87 mm from NVIDIA
+    hosts:
+      seg.thorax:
+        - {id: compute, name: Jetson T5000 on a compact carrier with a cold plate, primitive: {type: box, half: [55, 50, 22.5]}, mass_kg: 0.6, heat_w: 130, confidence: estimate, source: "torso tenant list; module 100 x 87 mm known, carrier size an estimate"}
+        - {id: cooling, name: Cooling loop or heatsink and fan, volume_l: 0.6, mass_kg: 0.5, confidence: estimate, source: torso tenant list}
+  - id: sp.compute.devkit-thorax
+    status: proposed
+    summary: The Jetson AGX Thor developer kit as sold, in the thorax.
+    source: torso tenant list (Thor form); dev kit 243.19 x 112.40 x 56.88 mm from NVIDIA
+    hosts:
+      seg.thorax:
+        - {id: devkit, name: Jetson AGX Thor developer kit, primitive: {type: box, half: [121.595, 56.2, 28.44]}, mass_kg: 1.6, heat_w: 130, confidence: estimate, source: "size known (NVIDIA), mass an estimate"}

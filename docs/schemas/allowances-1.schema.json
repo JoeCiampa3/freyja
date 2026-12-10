@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "allowances-1",
+  "title": "allowances/1: bodyplan/allowances.yaml, per segment the tenants every body plan carries (body plans brief 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "segments"
+  ],
+  "properties": {
+    "schema": {
+      "const": "allowances/1"
+    },
+    "segments": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^seg\\.[a-z0-9_-]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/tenant"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tenant": {
+      "type": "object",
+      "description": "One thing that takes room or mass in a segment. Exactly one of primitive and volume_l. count is the total in a midline segment and per side in a bilateral one.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "mass_kg",
+        "confidence"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "primitive"
+          ],
+          "not": {
+            "required": [
+              "volume_l"
+            ]
+          }
+        },
+        {
+          "required": [
+            "volume_l"
+          ],
+          "not": {
+            "required": [
+              "primitive"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "volume_l": {
+          "type": "number",
+          "minimum": 0,
+          "description": "taken as already including its clearance"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "inside_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "clearance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "default policy.clearance_mm; ignored with volume_l"
+        },
+        "mass_kg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "each"
+        },
+        "heat_w": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "steady dissipation, each"
+        },
+        "confidence": {
+          "enum": [
+            "known",
+            "estimate"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "primitive": {
+      "type": "object",
+      "description": "The components/1 shapes (docs/schemas/envelope-oracle.md): cylinder and capsule take diameter or radius and length (a capsule's length is the straight part); box takes half extents. offset and rpy_deg are allowed and ignored by level 0.",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cylinder",
+            "capsule",
+            "box"
+          ]
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "half": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rpy_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "box"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "half"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "diameter"
+                  ]
+                },
+                {
+                  "required": [
+                    "radius"
+                  ]
+                },
+                {
+                  "required": [
+                    "length"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "length"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "diameter"
+                ]
+              },
+              {
+                "required": [
+                  "radius"
+                ]
+              }
+            ],
+            "not": {
+              "required": [
+                "half"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -31,6 +31,8 @@ CONVENTIONS.md, so it works from any directory.
                                          Athena's isolated package and prompt, the loop's stop rule, the status file
     fy agents fetch                      fetch the exp/daedalus-* and audit/* branches into origin's remote-tracking refs (the Agents tab
                                          reads them; nothing else fetches)
+    fy bodyplan validate|build|show      Harmonia, the body plans (tools/bodyplan, body plans brief 1): fit-outs and splits joined into
+                                         body plans and screened by volume and mass; build writes bodyplan/derived/level0.json and STATUS.md
 """
 from __future__ import annotations
 
@@ -252,6 +254,12 @@ def run_agents(root: Path, args: list):
     return agents_cli.main(args, default_root=root)
 
 
+def run_bodyplan(root: Path, args: list):
+    _use(root, "tools")
+    from bodyplan import cli as bodyplan_cli
+    return bodyplan_cli.main(args, default_root=root)
+
+
 def run_check(root: Path, tier: str | None, say=print) -> int:
     """Run the checks on the committed model and snapshot. Exit code 1 only when a gate check fails."""
     _use(root, "checks")
@@ -289,6 +297,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("drive", help="the actuator map: validate a drive file, write its map (adr-0035)", add_help=False)
     sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
     sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
+    sub.add_parser("bodyplan", help="Harmonia, the body plans: validate, build, show", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap
@@ -298,7 +307,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "agents"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "agents", "bodyplan"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -341,4 +350,6 @@ def main(argv=None) -> int:
         return run_ui(root, rest)
     if command == "agents":
         return run_agents(root, rest)
+    if command == "bodyplan":
+        return run_bodyplan(root, rest)
     return run_check(root, tier)

@@ -1,0 +1,25 @@
+# Allowances (body plans brief 1, appendix): per segment, the tenants every body plan carries, so that a thinly described fit-out does not
+# look roomier than a detailed one. Every number here is a first guess from the torso tenant list (2026-12-10) unless marked known; Joe
+# replaces them. Shell and skin sit outside the inner volume, so they carry mass and no volume.
+schema: allowances/1
+segments:
+  seg.thorax:
+    - {id: frame, name: "Thorax frame: backbone, shoulder and sternal mounts", volume_l: 1.5, mass_kg: 2.5, confidence: estimate, source: "torso tenant list, 2026-12-10"}
+    - {id: breast-padding, name: "Breast padding (silicone, holds no hardware)", volume_l: 0.8, mass_kg: 0.8, confidence: estimate, source: "Joe, 2026-11-28"}
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 1.5, confidence: estimate, source: outside the inner volume; torso tenant list}
+    - {id: harness, name: Harness, volume_l: 0.15, mass_kg: 0.3, confidence: estimate, source: torso tenant list}
+    - {id: comms-imu, name: Comms hubs and IMU, volume_l: 0.05, mass_kg: 0.05, confidence: estimate, source: torso tenant list}
+    - {id: chest-fall-zone, name: Chest fall zone stroke, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: "adr-0044 D1, D6 (mass known, volume an estimate)"}
+    - {id: back-fall-zone, name: Back fall zone stroke, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: adr-0044}
+    - {id: catch-rig-hardpoint, name: Catch-rig hardpoint, volume_l: 0.05, mass_kg: 0.1, confidence: estimate, source: rm.v1-trial-rig-concept}
+  seg.abdomen:
+    - {id: waist-link, name: Link from the waist joint to the thorax, volume_l: 0.3, mass_kg: 0.5, confidence: estimate, source: torso tenant list}
+    - {id: harness, name: Harness, volume_l: 0.1, mass_kg: 0.2, confidence: estimate, source: torso tenant list}
+    - {id: power-distribution, name: "Power distribution: contactor, e-stop path, fuses, DC-DC, brake resistor", volume_l: 0.4, mass_kg: 0.5, confidence: estimate, source: rm.v1-power-architecture}
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.4, confidence: estimate, source: outside the inner volume; torso tenant list}
+  seg.pelvis:
+    - {id: torque-box, name: Two-ring torque box, volume_l: 0.8, mass_kg: 1.5, confidence: estimate, source: Joe's earlier hip work}
+    - {id: fall-zones, name: "Fall zones: buttock backward, hip lateral", volume_l: 0.4, mass_kg: 0.4, confidence: estimate, source: "lc.fall-buttock-backward, lc.fall-hip-lateral"}
+    - {id: harness, name: Harness, volume_l: 0.05, mass_kg: 0.1, confidence: estimate, source: torso tenant list}
+    - {id: comms-imu, name: Comms hubs and IMU, volume_l: 0.05, mass_kg: 0.05, confidence: estimate, source: torso tenant list}
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.6, confidence: estimate, source: outside the inner volume; torso tenant list}

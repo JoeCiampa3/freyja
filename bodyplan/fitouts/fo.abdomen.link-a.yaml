@@ -1,0 +1,11 @@
+# The first abdomen fit-out (body plans brief 1, appendix): no tenants of its own beyond the abdomen allowances.
+schema: fitout/1
+id: fo.abdomen.link-a
+segment: seg.abdomen
+status: proposed
+summary: Waist link to the thorax with power distribution (both in the abdomen allowances).
+source: torso tenant list, 2026-12-10
+answers: null
+supports:
+  sys.battery: [sp.battery.abdomen]
+tenants: []
