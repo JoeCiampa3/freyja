@@ -11,6 +11,6 @@ supports:
   sys.spine-modules: [sp.spine-modules.all-thorax, sp.spine-modules.thorax-pair-pelvis-one]
   sys.battery: [sp.battery.thorax]
   sys.compute: [sp.compute.carrier-thorax, sp.compute.devkit-thorax]
-  jnt.shoulder: [sp.shoulder.pitch-roll-thorax]
+  jnt.shoulder: [sp.shoulder.pitch-roll-thorax, sp.shoulder.chest-bowden, sp.shoulder.chest-bowden-yaw-chest]
   jnt.cervicothoracic: [sp.cervicothoracic.three-units-thorax]
 tenants: []

@@ -24,3 +24,28 @@ segments:
     - {id: harness, name: Harness, volume_l: 0.05, mass_kg: 0.1, confidence: estimate, source: torso tenant list}
     - {id: comms-imu, name: Comms hubs and IMU, volume_l: 0.05, mass_kg: 0.05, confidence: estimate, source: torso tenant list}
     - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.6, confidence: estimate, source: outside the inner volume; torso tenant list}
+  # Memo 110: the segments outside the trunk. Shell and skin mass is the ledger's 5 mm wall, skin_volume_l less inner_volume_l.t5, at
+  # 1.07 kg/l, the trunk's own guess (2.5 kg over 2.331 l of wall in thorax, abdomen and pelvis); it is a first guess like the trunk's. No
+  # limb has a structure allowance yet: the fit-outs say so. A bilateral segment's allowances are per side.
+  seg.head_neck:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.879, confidence: estimate, source: "data/envelope/head_neck.yaml, (3.7893 - 2.9681) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.05, mass_kg: 0.1, confidence: estimate, source: memo 110 first guess}
+  seg.upper_arm:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.296, confidence: estimate, source: "data/envelope/upper_arm_R.yaml, (1.1115 - 0.8351) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.02, mass_kg: 0.05, confidence: estimate, source: memo 110 first guess}
+  seg.forearm:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.216, confidence: estimate, source: "data/envelope/forearm_R.yaml, (0.6288 - 0.4265) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.02, mass_kg: 0.05, confidence: estimate, source: memo 110 first guess}
+  seg.hand:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.146, confidence: estimate, source: "data/envelope/hand_R.yaml, (0.2557 - 0.1189) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.01, mass_kg: 0.02, confidence: estimate, source: memo 110 first guess}
+  seg.thigh:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.909, confidence: estimate, source: "data/envelope/thigh_R.yaml, (6.4315 - 5.5819) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.03, mass_kg: 0.08, confidence: estimate, source: memo 110 first guess}
+    - {id: knee-fall-zone, name: "Knee fall zone: absorber at the front of the knee and its stroke", volume_l: 0.1, mass_kg: 0.4, confidence: estimate, source: "mass adr-0037 D7 (40 kN element, 0.40 kg per knee, housed in the thigh); volume a guess: 14 mm stroke over about 80 x 80 mm plus the element"}
+  seg.shank:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.571, confidence: estimate, source: "data/envelope/shank_R.yaml, (2.4762 - 1.9425) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.02, mass_kg: 0.05, confidence: estimate, source: memo 110 first guess}
+  seg.foot:
+    - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 0.213, confidence: estimate, source: "data/envelope/foot_R.yaml, (0.5659 - 0.3671) l at 1.07 kg/l"}
+    - {id: harness, name: Harness, volume_l: 0.01, mass_kg: 0.02, confidence: estimate, source: memo 110 first guess}
