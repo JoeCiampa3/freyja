@@ -242,7 +242,8 @@ def test_asb_gb3_the_d45_box_is_yaw_rooms_function_on_the_profile_and_reproduces
     for z in ("overall", "above", "through", "below"):
         assert got[z]["s_mm"] == mine[z]["s_mm"] and got[z]["length_mm"] == mine[z]["length_mm"], z
     # memo 96c: on the arm rebuilt at k 1.054395 r_box is 22.1 mm from 120 to 185 mm (22.5 before), under the 22.5 mm a 45 mm box needs; was [80.33, 178.0], 97.67
-    assert got["overall"]["s_mm"] == [81.55, 119.0] and got["overall"]["length_mm"] == 37.45
+    # memo 106 (top authored at 38, k 1.052736): [81.94, 130.0], 48.06 (was [81.55, 119.0], 37.45)
+    assert got["overall"]["s_mm"] == [81.94, 130.0] and got["overall"]["length_mm"] == 48.06
     for b in room["a2"]["baseline"]:                                       # the reconstruction is Group A's: every committed baseline box
         r = yc.d45_box(ROOT, b["D_mm"])
         for z in ("overall", "above", "through", "below"):

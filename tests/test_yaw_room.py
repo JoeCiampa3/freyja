@@ -210,7 +210,8 @@ def test_the_recomputed_m3_keep_out_equals_the_clearance_files_summary():
 def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
     rows = {r["station_mm"]: r for r in committed()["gates"]["G-A2"]["rows"]}
     # re-recorded for memo 96c on the arm cache rebuilt at k 1.054395 (memo 96): the region field moved, so the held disc did (memo 75's values were 3.23 and 14.14)
-    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(9.46, abs=0.1)
+    # memo 106 (top authored at 38, k 1.052736): 0.89 at 100 (9.46 at k 1.054395)
+    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(0.89, abs=0.1)
     assert rows[110.0]["region_held_disc_mm"] == pytest.approx(0.0, abs=0.1)
     for s, r in rows.items():
         assert r["pass"] == (abs(r["pinhole_disc_mm"] - r["ledger_mm"]) <= VOXEL), s

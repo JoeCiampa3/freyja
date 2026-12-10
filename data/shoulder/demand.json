@@ -3455,7 +3455,7 @@
      ]
     },
     {
-     "difference_Nm": 1.33226763e-15,
+     "difference_Nm": 1.998401444e-15,
      "elbow_deg": 90.0,
      "mujoco_Nm": [
       -4.282121386,
@@ -3518,7 +3518,7 @@
      ]
     },
     {
-     "difference_Nm": 1.33226763e-15,
+     "difference_Nm": 1.408595462e-15,
      "elbow_deg": 0.0,
      "mujoco_Nm": [
       4.193528147,
@@ -3539,7 +3539,7 @@
      ]
     },
     {
-     "difference_Nm": 8.881784197e-16,
+     "difference_Nm": 5.689893001e-16,
      "elbow_deg": 90.0,
      "mujoco_Nm": [
       2.973770849,
@@ -3602,7 +3602,7 @@
      ]
     },
     {
-     "difference_Nm": 2.220446049e-16,
+     "difference_Nm": 2.255140519e-16,
      "elbow_deg": 0.0,
      "mujoco_Nm": [
       -4.055011851,
@@ -3623,7 +3623,7 @@
      ]
     },
     {
-     "difference_Nm": 8.881784197e-16,
+     "difference_Nm": 3.885780586e-16,
      "elbow_deg": 90.0,
      "mujoco_Nm": [
       -4.040515203,
@@ -3654,7 +3654,7 @@
     0.0,
     -9.81
    ],
-   "max_abs_difference_Nm": 1.33226763e-15,
+   "max_abs_difference_Nm": 1.998401444e-15,
    "pass": true,
    "tolerance": 1e-06
   },
@@ -3682,7 +3682,7 @@
    "worst_rate_gain": 3.145512399
   },
   "G5": {
-   "alpha_difference": 1.939781669e-12,
+   "alpha_difference": 2.323474746e-12,
    "alpha_numeric_rad_s2": 41.2740122,
    "alpha_reference_rad_s2": 41.2740122,
    "omega_difference": 1.243449788e-14,
@@ -3706,7 +3706,7 @@
    "delta_energy_J": 4.45370855874428,
    "delta_kinetic_J": 0.0,
    "delta_potential_J": 4.453708559,
-   "difference_J": 7.105427358e-15,
+   "difference_J": 7.993605777e-15,
    "nodes": 64,
    "pass": true,
    "tolerance": 1e-06,
@@ -3722,7 +3722,7 @@
   "G7": "tests/test_shoulder_demand.py builds twice and compares both with this file"
  },
  "generated_by": "analysis/shoulder_demand.py",
- "inputs": "sha256:c1f0f60acabc",
+ "inputs": "sha256:0bdd301aaf5b",
  "inputs_file": "data/shoulder/inputs/demand.yaml",
  "ranges": {
   "axial_deg": [
