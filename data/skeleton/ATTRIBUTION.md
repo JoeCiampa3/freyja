@@ -1,0 +1,18 @@
+# BodyParts3D attribution
+
+The bones fitted by `analysis/ribcage_fit.py`, and every mesh it writes under `cad/workbench/mesh/ribcage/`, are derived from:
+
+BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan
+(https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Version 3.0 (20110915), one adult male; the binary STL conversion of
+the `BodyParts3D_3.0_obj_95` set mirrored at https://github.com/Kevin-Mattheus-Moerman/BodyParts3D.
+
+Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. BodyParts3D: 3D structure database for anatomical concepts.
+Nucleic Acids Res. 2009;37(Database issue):D782-5. doi:10.1093/nar/gkn613. Data archive: doi:10.18908/lsdba.nbdc00837-000.
+
+What the licence asks of us: credit the source (this file, and the header of every exported mesh), and share any redistributed adaptation
+of the meshes under the same licence. The fitted meshes stay out of git and out of anything published. A frame designed in CAD with
+these meshes as a reference is likely new work rather than an adaptation of them, but that is a reading, not legal advice: check with
+Joe before anything here is published or sent outside the project.
+
+The raw STL files stay outside the repo (CLAUDE.md rule 8): pass their folder to `analysis/ribcage_fit.py --source`.
+The script reads the 67 parts listed in `tools/skeleton/fit.py` (`PARTS`), skin included.
