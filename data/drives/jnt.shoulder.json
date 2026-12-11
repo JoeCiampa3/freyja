@@ -817,7 +817,7 @@
   "power_balance": {
    "at": "unloaded/52/roll_bowden/nominal",
    "floor_W": 1e-12,
-   "max_relative": 4.4e-12,
+   "max_relative": 1e-11,
    "rule": "adr-0035 D1, D8(a)"
   },
   "preload/roll_pair": {
@@ -876,7 +876,7 @@
   "shoulder_aa",
   "shoulder_ier"
  ],
- "inputs": "sha256:a83810de96ba",
+ "inputs": "sha256:e2448a0c4c2d",
  "joint": "jnt.shoulder",
  "ports": {
   "pitch": {

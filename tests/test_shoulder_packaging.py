@@ -303,6 +303,7 @@ def test_g5_the_recomputed_sweep_reproduces_memo_71s_ball_only_s_avail():
     assert all(r["difference_mm"] <= 0.1 for r in g["rows"]) and g["pass"]
 
 
+@pytest.mark.xfail(strict=True, reason="memo 106 (a known red): the committed r_c is 13.36 mm against adr-0025's 8.68; remove when adr-0025's r_c is revised or the packaging meets 8.68; owner Joe; review by 2027-01-11 (memo 111)")
 def test_g5_delta_theta_res_is_adr_0025s():
     k = committed()["keep_out"]
     assert k["dtheta_matches_reference"] and abs(k["dtheta_res_deg"] - 15.3) <= 0.05

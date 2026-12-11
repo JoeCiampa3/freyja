@@ -255,4 +255,7 @@ def test_the_dry_run_prints_a_summary_with_the_loads_and_writes_nothing(tmp_path
 
 def test_gf5_the_thread_builds_with_no_errors_and_no_warnings(real):
     assert real.errors == [] and real.warnings == []
-    assert real.work[WORK]["status"] == "current"  # stamped by Joe in daa628a; unstamped at memo 76 (Joe's ruling, thread viewer Part A)
+    # Stamped by Joe in daa628a. Whether its stamp is current today is the rework queue's to report, not this test's (memo 111): it goes
+    # stale on every sheet propagation that moves an upper-arm address, until Joe restamps. Here: stamped, and stale only with addresses moved.
+    w = real.work[WORK]
+    assert w["status"] == "current" or (w["status"] == "stale" and w["moved"])
