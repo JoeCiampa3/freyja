@@ -134,7 +134,7 @@ roll unit, because where they sit in the chest is the open question.
 
 0. Run `python tools/fy test` on the PC before merging (the cloud run was cut off twice; see the top).
 
-1. Shoulder: hold until the cage zones land? (Recommended.)
+1. Shoulder: keep it open, framed by the zone numbers (something goes inside the cage and something outside; level 1 decides which). Recommended.
 2. Which placeholder to replace first: limb structure (recommended), the head's contents, or the elbow drive?
 3. The compact board file (recommended yes).
 4. Ranked table and tie-break: discuss with the app presentation.
