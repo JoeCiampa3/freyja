@@ -206,3 +206,36 @@ def test_a_listing_leaves_out_what_a_run_leaves_behind(tmp_path):
     assert deps.listing(tmp_path) == before
     (tmp_path / "b.txt").write_text("b")
     assert deps.listing(tmp_path) != before
+
+
+def test_a_listing_leaves_out_the_checks_last_run_report_which_a_run_writes(tmp_path):
+    """memo 111's third trial: 21 files' records listed checks/ with last_run.json in it (the checks write it during the run, gitignored),
+    a fresh clone's checks/ has none. A read of it stays keyed."""
+    (tmp_path / "checklib.py").write_text("x")
+    before = deps.listing(tmp_path)
+    (tmp_path / "last_run.json").write_text("{}")
+    assert deps.listing(tmp_path) == before
+
+
+def test_a_published_attestation_leaves_out_run_litter_too(origin, tmp_path):
+    store = tmp_path / "store"
+    (origin / "out.txt").write_text("o\n")
+    (origin / "gen.py").write_text("g\n")
+    git(origin, "add", "-A")
+    git(origin, "commit", "-q", "-m", "gen")
+    raw = {"r": {str(origin / "src" / "a.txt")}, "w": {str(origin / "out.txt")}, "l": set(), "m": set(),
+           "p": {str(origin / "MUJOCO_LOG.TXT"): True}, "g": set(), "u": set(), "c": set(), "processes": 1}
+    attest._write_attestations(origin, raw, "gen.py", say=lambda m: None)
+    share.publish_attestations(origin, store)
+    got = [share._load(p) for p in (store / share.tag() / "attest").rglob("*" + share.SUFFIX)]
+    assert len(got) == 1 and "MUJOCO_LOG.TXT" not in got[0]["record"]["probes"]
+    assert share.adopt_attestations(clone(origin, tmp_path, "c1"), store) == ["out.txt"]
+
+
+def test_a_published_record_leaves_out_this_clones_own_cache_whose_attestations_are_adopted_on_their_own_terms():
+    """A rebuild test reads its attestation in .fy-cache/attest/; a fresh clone adopts the shared attestation only when attest.stale holds it,
+    and the test's record keys the generator's inputs as well, so the file's bytes are not a key between clones (memo 111)."""
+    rec = {"reads": {".fy-cache/attest/data/x.json.json": "h", "src/a.txt": "h"}, "probes": {".fy-cache": True}, "outcomes": {"t": "passed"},
+           "untraceable": []}
+    got = share.portable(rec)
+    assert got["reads"] == {"src/a.txt": "h"} and got["probes"] == {}

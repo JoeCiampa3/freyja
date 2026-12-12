@@ -108,11 +108,14 @@ class Hasher:
 # What a run leaves behind that no test reads: the bytecode caches and MuJoCo's error log. A directory's listing leaves them out, and a shared
 # record drops the paths under them (share.portable), because whether they exist depends on which file of a clone ran first (memo 111).
 RUN_LITTER = ("__pycache__", "MUJOCO_LOG.TXT")
+# The checks' report (checks/last_run.json, gitignored) is written during a run too, so a listing leaves it out; a read of it stays keyed,
+# since a run record quotes it.
+LISTING_LITTER = RUN_LITTER + ("last_run.json",)
 
 
 def listing(path) -> str:
     try:
-        names = sorted(n for n in os.listdir(path) if n not in RUN_LITTER)
+        names = sorted(n for n in os.listdir(path) if n not in LISTING_LITTER)
     except FileNotFoundError:
         return "missing"
     except NotADirectoryError:

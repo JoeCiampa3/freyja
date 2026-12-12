@@ -113,9 +113,11 @@ NOISE_PARTS = deps.RUN_LITTER
 
 
 def portable(rec: dict) -> dict:
-    """The record without its paths under deps.RUN_LITTER."""
+    """The record without its paths under deps.RUN_LITTER or in this clone's own .fy-cache (an attestation there is adopted only when
+    attest.stale holds it, and the test that reads it keys the generator's inputs too)."""
     def keep(path):
-        return not any(part in NOISE_PARTS for part in path.replace("\\", "/").split("/"))
+        parts = path.replace("\\", "/").split("/")
+        return parts[0] != CACHE_DIR and not any(part in NOISE_PARTS for part in parts)
     out = dict(rec)
     for k in ("reads", "listings", "metadata", "probes", "external", "external_listings", "external_probes"):
         if isinstance(rec.get(k), dict):
@@ -183,6 +185,7 @@ def attest_schema():
 def publish_attestations(root, store) -> int:
     root, n = Path(root), 0
     for out, data in _local_attestations(root).items():
+        data = {**data, "record": portable(data.get("record") or {})}
         key = hashlib.sha256(json.dumps(data, sort_keys=True).encode("utf-8")).hexdigest()[:24]
         _store(Path(store) / tag() / "attest" / out / (key + SUFFIX), data)
         n += 1
