@@ -254,7 +254,7 @@ def test_hip_midpoint_of_the_model_follows_the_dataset_hip_midpoint_scaled(model
     got = retarget.model_hip_mid(model, q)
     assert got[:2] == pytest.approx(expected[:2], abs=1e-9)
     # an offset between the two origins really exists: 74 mm and 69 mm in the dataset, 57 mm and 98 mm in Freyja
-    assert retarget.model_hip_offset(model) == pytest.approx([0.0435, 0.0, -0.0981], abs=2e-4)   # adr-0047 D1: x 0.0569 -> 0.0435 (87 k - 48.26 mm, -13.465 mm); [0.0566, 0, -0.0975] before the adr-0040 D6 k re-closure (memo 96)
+    assert retarget.model_hip_offset(model) == pytest.approx([0.0432, 0.0, -0.0978], abs=2e-4)   # k 1.051120 (memo 113b: 0.04319, -0.09775; was [0.0435, 0, -0.0981]); adr-0047 D1: x 0.0569 -> 0.0435 (87 k - 48.26 mm, -13.465 mm); [0.0566, 0, -0.0975] before the adr-0040 D6 k re-closure (memo 96)
 
 
 @data_needed
@@ -397,7 +397,10 @@ def test_rigid_trunk_output_is_unchanged_from_before_the_trunk_modes(model, stan
     # translation moves (x +0.145 to +0.151, y -0.012 to +0.021, z -1.156 to -1.150 mm), with its rates: the hip midpoint's horizontal path is unchanged (0.0000 mm) and
     # its height drops 1.00 mm with the k-scaled leg (thigh + shank -1.272 mm), the hip offset in the pelvis moves (43.472, -98.059) -> (43.328, -97.904) mm; joint
     # angles, root orientation and their rates are bit-identical
-    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "da3cf7465a717284"
+    # re-recorded for k 1.052736 -> 1.051120 (the abdomen tilt 11.9 -> 3.4, adr-0048 D3; was da3cf7465a717284), memo 113b: only the root translation moves
+    # (x +0.141 to +0.147, y -0.011 to +0.020, z -1.126 to -1.120 mm); the hip offset in the pelvis moves (43.328, -97.904) -> (43.187, -97.754) mm; every other
+    # q, qd and qdd column is bit-identical (max difference 0.0)
+    assert h(np.concatenate([q.ravel(), qd.ravel(), qdd.ravel()])) == "6457745d78c85039"
     # Stage 2g: the model has two more hinges (the toes, held at zero here), so the joint columns are hashed without them and the hash is the one recorded before
     toe_q = [int(model.jnt_qposadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
     toe_v = [int(model.jnt_dofadr[model.joint(n).id]) for n in ("toe_right", "toe_left")]
