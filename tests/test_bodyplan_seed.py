@@ -27,7 +27,10 @@ LEDGERS = {"thorax": (14.4257, 17.095), "abdomen": (4.0163, 2.665), "pelvis": (5
 # 73.854 - 3.050 = 70.804, 19.919 + 0.996 = 20.915).
 # Joe's card of 2026-12-12 (memo 109c): the breasts are the chest's fall stroke, so the chest stroke's 0.6 l leaves the thorax budget (its 0.4 kg
 # mass claim stays, in the breast zone): a further 0.6 / 14.4257 = 4.1592 points off every thorax fill (row 1: 70.804 - 4.159 = 66.645).
-D_T, D_A = -(0.44 + 0.6) / 14.4257 * 100, 0.04 / 4.0163 * 100
+# Joe's choice of 2026-12-12 (memo 112c): the ribcage fit re-anchored with T12/L1 45 mm higher; the frame 1.06 -> 0.99 l takes a further
+# 0.07 / 14.4257 = 0.4852 points off every thorax fill and the lower ribs 0.04 -> 0.01 l take 0.03 / 4.0163 = 0.7470 off every abdomen fill
+# (row 1: 66.645 - 0.485 = 66.160, 60.752 - 0.747 = 60.005).
+D_T, D_A = -(0.44 + 0.6 + 0.07) / 14.4257 * 100, 0.01 / 4.0163 * 100
 APPENDIX = {
     ("all-thorax", "abdomen", "carrier-thorax"): (73.854, 59.756, 65.686),
     ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"): (68.873, 59.756, 79.734),
@@ -116,8 +119,8 @@ def test_g3_the_fills_match_the_appendix(fresh):
 def test_g3_the_appendix_masses(fresh):
     by = {key(p): p for p in brief_shoulder(fresh["plans"])}
     m = lambda k: tuple(by[k]["segments"][s]["mass_kg"] for s in ("seg.thorax", "seg.abdomen", "seg.pelvis"))
-    assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.16, 1.65, 6.45)      # lower ribs 0.15 -> 0.05 kg (memo 109b)
-    assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.86, 4.95, 6.45)
+    assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.16, 1.62, 6.45)      # lower ribs 0.15 -> 0.05 (memo 109b) -> 0.02 kg (112c)
+    assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.86, 4.92, 6.45)
 
 
 def test_no_open_ports_once_every_segment_has_a_fit_out(fresh):

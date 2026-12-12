@@ -2,7 +2,7 @@
  "constants": {
   "axilla_mm": 1294.0,
   "back_deg": 135.0,
-  "back_y_mm": 1232.97,
+  "back_y_mm": 1260.37,
   "breast_deg": [
    10.0,
    80.0
@@ -27,296 +27,296 @@
  },
  "cover": {
   "10": {
-   "inside_gain_l": 1.2383,
-   "perimeter_ratio": 1.3346,
+   "inside_gain_l": 1.3437,
+   "perimeter_ratio": 1.2828,
    "regions_l": {
-    "back": 0.3207,
-    "breast": 0.8413,
-    "rib_cover": 0.5389,
-    "shoulder": 2.5179
+    "back": 0.2452,
+    "breast": 0.8107,
+    "rib_cover": 0.5163,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 10.206,
-     "cavity_l": 9.1824,
+     "cage_enclosure_l": 10.4553,
+     "cavity_l": 9.4994,
      "frame_face_under_skin_mm": 10.0,
-     "frame_l": 1.0359,
-     "outside_cage_l": 4.2188
+     "frame_l": 0.9649,
+     "outside_cage_l": 3.9695
     },
     "t2": {
-     "cage_enclosure_l": 10.206,
-     "cavity_l": 8.5301,
+     "cage_enclosure_l": 10.4553,
+     "cavity_l": 8.869,
      "frame_face_under_skin_mm": 8.0,
-     "frame_l": 1.7588,
-     "outside_cage_l": 4.2188
+     "frame_l": 1.6608,
+     "outside_cage_l": 3.9695
     },
     "t3": {
-     "cage_enclosure_l": 10.206,
-     "cavity_l": 8.149,
+     "cage_enclosure_l": 10.4553,
+     "cavity_l": 8.4954,
      "frame_face_under_skin_mm": 7.0,
-     "frame_l": 2.203,
-     "outside_cage_l": 4.2188
+     "frame_l": 2.0938,
+     "outside_cage_l": 3.9695
     },
     "t4": {
-     "cage_enclosure_l": 10.206,
-     "cavity_l": 7.7905,
+     "cage_enclosure_l": 10.4553,
+     "cavity_l": 8.1437,
      "frame_face_under_skin_mm": 6.0,
-     "frame_l": 2.6554,
-     "outside_cage_l": 4.2188
+     "frame_l": 2.5343,
+     "outside_cage_l": 3.9695
     }
    }
   },
   "12": {
-   "inside_gain_l": 1.0207,
-   "perimeter_ratio": 1.3017,
+   "inside_gain_l": 1.1166,
+   "perimeter_ratio": 1.2527,
    "regions_l": {
-    "back": 0.3558,
-    "breast": 0.8413,
-    "rib_cover": 0.7215,
-    "shoulder": 2.5179
+    "back": 0.2751,
+    "breast": 0.8107,
+    "rib_cover": 0.7135,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 9.9884,
-     "cavity_l": 8.9839,
+     "cage_enclosure_l": 10.2282,
+     "cavity_l": 9.2888,
      "frame_face_under_skin_mm": 12.0,
-     "frame_l": 1.0168,
-     "outside_cage_l": 4.4364
+     "frame_l": 0.9484,
+     "outside_cage_l": 4.1966
     },
     "t2": {
-     "cage_enclosure_l": 9.9884,
-     "cavity_l": 8.346,
+     "cage_enclosure_l": 10.2282,
+     "cavity_l": 8.6714,
      "frame_face_under_skin_mm": 10.0,
-     "frame_l": 1.7252,
-     "outside_cage_l": 4.4364
+     "frame_l": 1.6312,
+     "outside_cage_l": 4.1966
     },
     "t3": {
-     "cage_enclosure_l": 9.9884,
-     "cavity_l": 7.9744,
+     "cage_enclosure_l": 10.2282,
+     "cavity_l": 8.3067,
      "frame_face_under_skin_mm": 9.0,
-     "frame_l": 2.16,
-     "outside_cage_l": 4.4364
+     "frame_l": 2.0554,
+     "outside_cage_l": 4.1966
     },
     "t4": {
-     "cage_enclosure_l": 9.9884,
-     "cavity_l": 7.6257,
+     "cage_enclosure_l": 10.2282,
+     "cavity_l": 7.964,
      "frame_face_under_skin_mm": 8.0,
-     "frame_l": 2.6025,
-     "outside_cage_l": 4.4364
+     "frame_l": 2.4868,
+     "outside_cage_l": 4.1966
     }
    }
   },
   "15": {
-   "inside_gain_l": 0.7086,
-   "perimeter_ratio": 1.2519,
+   "inside_gain_l": 0.7825,
+   "perimeter_ratio": 1.2079,
    "regions_l": {
-    "back": 0.4068,
-    "breast": 0.8413,
-    "rib_cover": 0.9826,
-    "shoulder": 2.5179
+    "back": 0.3184,
+    "breast": 0.8107,
+    "rib_cover": 1.0043,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 9.6763,
-     "cavity_l": 8.7008,
+     "cage_enclosure_l": 9.8941,
+     "cavity_l": 8.9793,
      "frame_face_under_skin_mm": 15.0,
-     "frame_l": 0.9878,
-     "outside_cage_l": 4.7485
+     "frame_l": 0.9238,
+     "outside_cage_l": 4.5307
     },
     "t2": {
-     "cage_enclosure_l": 9.6763,
-     "cavity_l": 8.0848,
+     "cage_enclosure_l": 9.8941,
+     "cavity_l": 8.3813,
      "frame_face_under_skin_mm": 13.0,
-     "frame_l": 1.6744,
-     "outside_cage_l": 4.7485
+     "frame_l": 1.5873,
+     "outside_cage_l": 4.5307
     },
     "t3": {
-     "cage_enclosure_l": 9.6763,
-     "cavity_l": 7.7277,
+     "cage_enclosure_l": 9.8941,
+     "cavity_l": 8.0296,
      "frame_face_under_skin_mm": 12.0,
-     "frame_l": 2.0947,
-     "outside_cage_l": 4.7485
+     "frame_l": 1.9984,
+     "outside_cage_l": 4.5307
     },
     "t4": {
-     "cage_enclosure_l": 9.6763,
-     "cavity_l": 7.3938,
+     "cage_enclosure_l": 9.8941,
+     "cavity_l": 7.7004,
      "frame_face_under_skin_mm": 11.0,
-     "frame_l": 2.5224,
-     "outside_cage_l": 4.7485
+     "frame_l": 2.4164,
+     "outside_cage_l": 4.5307
     }
    }
   },
   "20": {
-   "inside_gain_l": 0.3671,
-   "perimeter_ratio": 1.1738,
+   "inside_gain_l": 0.3831,
+   "perimeter_ratio": 1.138,
    "regions_l": {
-    "back": 0.4842,
-    "breast": 0.8413,
-    "rib_cover": 1.2467,
-    "shoulder": 2.5179
+    "back": 0.3841,
+    "breast": 0.8107,
+    "rib_cover": 1.338,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 9.3348,
-     "cavity_l": 8.4046,
+     "cage_enclosure_l": 9.4947,
+     "cavity_l": 8.6182,
      "frame_face_under_skin_mm": 20.0,
-     "frame_l": 0.9425,
-     "outside_cage_l": 5.09
+     "frame_l": 0.8855,
+     "outside_cage_l": 4.9301
     },
     "t2": {
-     "cage_enclosure_l": 9.3348,
-     "cavity_l": 7.8228,
+     "cage_enclosure_l": 9.4947,
+     "cavity_l": 8.0505,
      "frame_face_under_skin_mm": 18.0,
-     "frame_l": 1.5947,
-     "outside_cage_l": 5.09
+     "frame_l": 1.5187,
+     "outside_cage_l": 4.9301
     },
     "t3": {
-     "cage_enclosure_l": 9.3348,
-     "cavity_l": 7.4883,
+     "cage_enclosure_l": 9.4947,
+     "cavity_l": 7.7191,
      "frame_face_under_skin_mm": 17.0,
-     "frame_l": 1.9925,
-     "outside_cage_l": 5.09
+     "frame_l": 1.9094,
+     "outside_cage_l": 4.9301
     },
     "t4": {
-     "cage_enclosure_l": 9.3348,
-     "cavity_l": 7.1777,
+     "cage_enclosure_l": 9.4947,
+     "cavity_l": 7.4109,
      "frame_face_under_skin_mm": 16.0,
-     "frame_l": 2.397,
-     "outside_cage_l": 5.09
+     "frame_l": 2.3065,
+     "outside_cage_l": 4.9301
     }
    }
   },
   "5": {
-   "inside_gain_l": 1.7354,
-   "perimeter_ratio": 1.4192,
+   "inside_gain_l": 1.8618,
+   "perimeter_ratio": 1.3607,
    "regions_l": {
-    "back": 0.2421,
-    "breast": 0.8413,
-    "rib_cover": 0.1205,
-    "shoulder": 2.5179
+    "back": 0.1779,
+    "breast": 0.8107,
+    "rib_cover": 0.0655,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 10.7031,
-     "cavity_l": 9.6304,
+     "cage_enclosure_l": 10.9734,
+     "cavity_l": 9.9748,
      "frame_face_under_skin_mm": 5.0,
-     "frame_l": 1.085,
-     "outside_cage_l": 3.7217
+     "frame_l": 1.0076,
+     "outside_cage_l": 3.4514
     },
     "t2": {
-     "cage_enclosure_l": 10.7031,
-     "cavity_l": 8.9409,
+     "cage_enclosure_l": 10.9734,
+     "cavity_l": 9.3106,
      "frame_face_under_skin_mm": 3.0,
-     "frame_l": 1.845,
-     "outside_cage_l": 3.7217
+     "frame_l": 1.7373,
+     "outside_cage_l": 3.4514
     },
     "t3": {
-     "cage_enclosure_l": 10.7031,
-     "cavity_l": 8.5353,
+     "cage_enclosure_l": 10.9734,
+     "cavity_l": 8.9144,
      "frame_face_under_skin_mm": 2.0,
-     "frame_l": 2.3138,
-     "outside_cage_l": 3.7217
+     "frame_l": 2.1929,
+     "outside_cage_l": 3.4514
     },
     "t4": {
-     "cage_enclosure_l": 10.7031,
-     "cavity_l": 8.1516,
+     "cage_enclosure_l": 10.9734,
+     "cavity_l": 8.5393,
      "frame_face_under_skin_mm": 1.0,
-     "frame_l": 2.7914,
-     "outside_cage_l": 3.7217
+     "frame_l": 2.6567,
+     "outside_cage_l": 3.4514
     }
    }
   },
   "7": {
-   "inside_gain_l": 1.5192,
-   "perimeter_ratio": 1.3846,
+   "inside_gain_l": 1.6378,
+   "perimeter_ratio": 1.329,
    "regions_l": {
-    "back": 0.2781,
-    "breast": 0.8413,
-    "rib_cover": 0.3007,
-    "shoulder": 2.5179
+    "back": 0.2087,
+    "breast": 0.8107,
+    "rib_cover": 0.2587,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 10.4869,
-     "cavity_l": 9.4342,
+     "cage_enclosure_l": 10.7494,
+     "cavity_l": 9.7681,
      "frame_face_under_skin_mm": 7.0,
-     "frame_l": 1.0649,
-     "outside_cage_l": 3.9379
+     "frame_l": 0.9902,
+     "outside_cage_l": 3.6754
     },
     "t2": {
-     "cage_enclosure_l": 10.4869,
-     "cavity_l": 8.7599,
+     "cage_enclosure_l": 10.7494,
+     "cavity_l": 9.1177,
      "frame_face_under_skin_mm": 5.0,
-     "frame_l": 1.8098,
-     "outside_cage_l": 3.9379
+     "frame_l": 1.7061,
+     "outside_cage_l": 3.6754
     },
     "t3": {
-     "cage_enclosure_l": 10.4869,
-     "cavity_l": 8.3643,
+     "cage_enclosure_l": 10.7494,
+     "cavity_l": 8.7307,
      "frame_face_under_skin_mm": 4.0,
-     "frame_l": 2.2685,
-     "outside_cage_l": 3.9379
+     "frame_l": 2.1525,
+     "outside_cage_l": 3.6754
     },
     "t4": {
-     "cage_enclosure_l": 10.4869,
-     "cavity_l": 7.991,
+     "cage_enclosure_l": 10.7494,
+     "cavity_l": 8.3652,
      "frame_face_under_skin_mm": 3.0,
-     "frame_l": 2.7358,
-     "outside_cage_l": 3.9379
+     "frame_l": 2.6069,
+     "outside_cage_l": 3.6754
     }
    }
   },
   "8": {
-   "inside_gain_l": 1.4689,
-   "perimeter_ratio": 1.3676,
+   "inside_gain_l": 1.5837,
+   "perimeter_ratio": 1.3134,
    "regions_l": {
-    "back": 0.283,
-    "breast": 0.8413,
-    "rib_cover": 0.3461,
-    "shoulder": 2.5179
+    "back": 0.2128,
+    "breast": 0.8107,
+    "rib_cover": 0.3087,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 10.4366,
-     "cavity_l": 9.3938,
+     "cage_enclosure_l": 10.6953,
+     "cavity_l": 9.7226,
      "frame_face_under_skin_mm": 8.0,
-     "frame_l": 1.0551,
-     "outside_cage_l": 3.9882
+     "frame_l": 0.9817,
+     "outside_cage_l": 3.7295
     },
     "t2": {
-     "cage_enclosure_l": 10.4366,
-     "cavity_l": 8.727,
+     "cage_enclosure_l": 10.6953,
+     "cavity_l": 9.0789,
      "frame_face_under_skin_mm": 6.0,
-     "frame_l": 1.7924,
-     "outside_cage_l": 3.9882
+     "frame_l": 1.6908,
+     "outside_cage_l": 3.7295
     },
     "t3": {
-     "cage_enclosure_l": 10.4366,
-     "cavity_l": 8.3363,
+     "cage_enclosure_l": 10.6953,
+     "cavity_l": 8.6965,
      "frame_face_under_skin_mm": 5.0,
-     "frame_l": 2.2463,
-     "outside_cage_l": 3.9882
+     "frame_l": 2.1327,
+     "outside_cage_l": 3.7295
     },
     "t4": {
-     "cage_enclosure_l": 10.4366,
-     "cavity_l": 7.968,
+     "cage_enclosure_l": 10.6953,
+     "cavity_l": 8.3356,
      "frame_face_under_skin_mm": 4.0,
-     "frame_l": 2.7085,
-     "outside_cage_l": 3.9882
+     "frame_l": 2.5823,
+     "outside_cage_l": 3.7295
     }
    }
   },
@@ -324,73 +324,73 @@
    "inside_gain_l": 0.0,
    "perimeter_ratio": 1.0,
    "regions_l": {
-    "back": 0.6749,
-    "breast": 0.8413,
-    "rib_cover": 1.423,
-    "shoulder": 2.5179
+    "back": 0.5329,
+    "breast": 0.8107,
+    "rib_cover": 1.5723,
+    "shoulder": 2.3973
    },
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 8.9677,
-     "cavity_l": 8.1385,
-     "frame_l": 0.8415,
-     "outside_cage_l": 5.4571
+     "cage_enclosure_l": 9.1116,
+     "cavity_l": 8.3108,
+     "frame_l": 0.8098,
+     "outside_cage_l": 5.3132
     },
     "t2": {
-     "cage_enclosure_l": 8.9677,
-     "cavity_l": 7.6331,
-     "frame_l": 1.4174,
-     "outside_cage_l": 5.4571
+     "cage_enclosure_l": 9.1116,
+     "cavity_l": 7.8029,
+     "frame_l": 1.3832,
+     "outside_cage_l": 5.3132
     },
     "t3": {
-     "cage_enclosure_l": 8.9677,
-     "cavity_l": 7.3489,
-     "frame_l": 1.7648,
-     "outside_cage_l": 5.4571
+     "cage_enclosure_l": 9.1116,
+     "cavity_l": 7.5118,
+     "frame_l": 1.7337,
+     "outside_cage_l": 5.3132
     },
     "t4": {
-     "cage_enclosure_l": 8.9677,
-     "cavity_l": 7.0901,
-     "frame_l": 2.1175,
-     "outside_cage_l": 5.4571
+     "cage_enclosure_l": 9.1116,
+     "cavity_l": 7.2449,
+     "frame_l": 2.0894,
+     "outside_cage_l": 5.3132
     }
    }
   },
   "profile": {
-   "inside_gain_l": 0.9098,
-   "perimeter_ratio": 1.2688,
+   "inside_gain_l": 0.9685,
+   "perimeter_ratio": 1.2224,
    "regions_l": {
-    "back": 0.4532,
-    "breast": 0.8413,
-    "rib_cover": 0.735,
-    "shoulder": 2.5179
+    "back": 0.3575,
+    "breast": 0.8107,
+    "rib_cover": 0.7792,
+    "shoulder": 2.3973
    },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
     "t0": {
-     "cage_enclosure_l": 9.8775,
-     "cavity_l": 8.8922,
-     "frame_l": 0.9976,
-     "outside_cage_l": 4.5473
+     "cage_enclosure_l": 10.0801,
+     "cavity_l": 9.1573,
+     "frame_l": 0.9318,
+     "outside_cage_l": 4.3447
     },
     "t2": {
-     "cage_enclosure_l": 9.8775,
-     "cavity_l": 8.2687,
-     "frame_l": 1.6916,
-     "outside_cage_l": 4.5473
+     "cage_enclosure_l": 10.0801,
+     "cavity_l": 8.5531,
+     "frame_l": 1.6015,
+     "outside_cage_l": 4.3447
     },
     "t3": {
-     "cage_enclosure_l": 9.8775,
-     "cavity_l": 7.9067,
-     "frame_l": 2.1168,
-     "outside_cage_l": 4.5473
+     "cage_enclosure_l": 10.0801,
+     "cavity_l": 8.1971,
+     "frame_l": 2.0169,
+     "outside_cage_l": 4.3447
     },
     "t4": {
-     "cage_enclosure_l": 9.8775,
-     "cavity_l": 7.5678,
-     "frame_l": 2.5496,
-     "outside_cage_l": 4.5473
+     "cage_enclosure_l": 10.0801,
+     "cavity_l": 7.8635,
+     "frame_l": 2.4392,
+     "outside_cage_l": 4.3447
     }
    }
   }
@@ -398,11 +398,11 @@
  "fitted_regions_note": "fitted regions measured on the decimated hull; rib_cover is the remainder against ribcage_fit.json's band",
  "generated_by": "analysis/cage_cover.py",
  "hull_check": {
-  "decimated_l": 8.974,
-  "diff_pct": 0.071,
-  "json_l": 8.9677
+  "decimated_l": 9.1094,
+  "diff_pct": -0.024,
+  "json_l": 9.1116
  },
- "inputs": "sha256:f54daff9b351",
+ "inputs": "sha256:50465d1acf2d",
  "profile": {
   "back_deg": 120.0,
   "back_mm": 18.0,
@@ -411,7 +411,7 @@
   "name": "published, normal-BMI women",
   "side_mm": 10.0
  },
- "ribcage_fit_inputs": "sha256:1bef962e435d",
+ "ribcage_fit_inputs": "sha256:9bbd3afe53e5",
  "rule": "wide",
  "schema": "cage-cover/1",
  "segment": "thorax"
