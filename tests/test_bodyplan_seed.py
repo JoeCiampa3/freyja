@@ -25,7 +25,9 @@ LEDGERS = {"thorax": (14.4257, 17.095), "abdomen": (4.0163, 2.665), "pelvis": (5
 # (memo 109b, 2026-12-11: bone-sized ribs 7 mm under the skin): the thorax frame 1.5 -> 1.06 l takes 0.44 / 14.4257 = 3.0501 points off every
 # thorax fill, the abdomen's lower ribs 0.04 l add 0.04 / 4.0163 = 0.9959 points to every abdomen fill (hand-checked on rows 1 and 5:
 # 73.854 - 3.050 = 70.804, 19.919 + 0.996 = 20.915).
-D_T, D_A = -0.44 / 14.4257 * 100, 0.04 / 4.0163 * 100
+# Joe's card of 2026-12-12 (memo 109c): the breasts are the chest's fall stroke, so the chest stroke's 0.6 l leaves the thorax budget (its 0.4 kg
+# mass claim stays, in the breast zone): a further 0.6 / 14.4257 = 4.1592 points off every thorax fill (row 1: 70.804 - 4.159 = 66.645).
+D_T, D_A = -(0.44 + 0.6) / 14.4257 * 100, 0.04 / 4.0163 * 100
 APPENDIX = {
     ("all-thorax", "abdomen", "carrier-thorax"): (73.854, 59.756, 65.686),
     ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"): (68.873, 59.756, 79.734),
@@ -37,14 +39,14 @@ APPENDIX = {
     ("all-thorax", "thorax", "devkit-thorax"): (90.121, 19.919, 65.686),
 }
 ALL_PELVIS_THORAX = (66.535, 71.710, 55.443, 60.619)   # the four all-pelvis plans' thorax fills on main b53e159 (they were a 55.4 to 71.7 range)
-BANDS = ["clear", "tight", "tight", "tight", "tight", "tight", "tight", "over"]
+BANDS = ["clear", "tight", "tight", "clear", "tight", "tight", "tight", "tight"]
 EXPECTED = {k: (t + D_T, a + D_A, pv, b) for (k, (t, a, pv)), b in zip(APPENDIX.items(), BANDS)}
-# ranks 1 to 8 (then the four all-pelvis plans): by band, then worst-segment fill (75.980; three plans tie on the pelvis's 79.734 and go by
-# mean fill; 81.895; 82.090), as level 0 ranks
+# ranks 1 to 8 (then the four all-pelvis plans): by band, then worst-segment fill (66.645, 71.821 clear; 77.736; four plans tie on the
+# pelvis's 79.734 and go by mean fill; 82.912), as level 0 ranks (memo 109c)
 ORDER = [("all-thorax", "abdomen", "carrier-thorax"), ("all-thorax", "abdomen", "devkit-thorax"),
-         ("thorax-pair-pelvis-one", "thorax", "carrier-thorax"), ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"),
-         ("thorax-pair-pelvis-one", "abdomen", "devkit-thorax"), ("all-thorax", "thorax", "carrier-thorax"),
-         ("thorax-pair-pelvis-one", "thorax", "devkit-thorax"), ("all-thorax", "thorax", "devkit-thorax")]
+         ("all-thorax", "thorax", "carrier-thorax"), ("thorax-pair-pelvis-one", "thorax", "carrier-thorax"),
+         ("thorax-pair-pelvis-one", "thorax", "devkit-thorax"), ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"),
+         ("thorax-pair-pelvis-one", "abdomen", "devkit-thorax"), ("all-thorax", "thorax", "devkit-thorax")]
 TOL_PP = 0.01                   # G3: percentage points of fill (the brief's gate)
 
 
@@ -92,7 +94,7 @@ def test_g1_the_seed_validates():
 
 def test_g2_the_body_plans_and_their_bands(fresh):
     """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288."""
-    assert fresh["counts"] == {"plans": 288, "clear": 8, "tight": 104, "over": 176, "blocked": 0}   # bands after memo 109b's zones
+    assert fresh["counts"] == {"plans": 288, "clear": 24, "tight": 104, "over": 160, "blocked": 0}   # bands after memo 109c (chest stroke in the breasts)
     assert fresh["scope"] == SCOPE
 
 
@@ -160,9 +162,9 @@ def test_the_committed_files_match_a_fresh_build(fresh):
 # the skin, the outer band split into shoulder, breast, back and rib cover); the hand sums below are on those zones.
 
 LEADER = {"inside-cage": {"compute": 0.726, "cooling": 0.6, "spine-module": 2.1559, "spine-drivetrain": 0.5, "harness": 0.15, "comms-imu": 0.05},
-          "shoulder": {"pitch-unit": 0.4443, "fall-sweep": 0.6}, "breast": {"breast-padding": 0.8}, "back": {"catch-rig-hardpoint": 0.05},
+          "shoulder": {"pitch-unit": 0.4443, "fall-sweep": 0.6}, "breast": {"breast-padding": 0.8, "chest-fall-zone": 0.0}, "back": {"catch-rig-hardpoint": 0.05},
           "rib-cover": {}}
-UNZONED = {"neck-unit": 0.9892, "roll-unit": 0.8886, "chest-fall-zone": 0.6, "back-fall-zone": 0.6}   # Joe has placed none of them yet
+UNZONED = {"neck-unit": 0.9892, "roll-unit": 0.8886, "back-fall-zone": 0.6}   # Joe has placed none of them yet
 TOL_ZONE_PCT = 0.1                                          # the brief's G2 tolerance, percent of the hand sum
 
 
