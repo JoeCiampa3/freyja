@@ -106,13 +106,14 @@ def publishable(rec: dict) -> bool:
     return bool(outcomes) and not rec.get("untraceable") and not any(o in deps.FAILED for o in outcomes.values())
 
 
-# Bytecode caches: a clone's first process writes them and its later ones probe them, so a record's answer for them depends on which of its
-# files ran first, and a fresh clone has none. The import system checks a .pyc against its source, which the record keys as a read.
-NOISE_PARTS = ("__pycache__",)
+# Bytecode caches and MuJoCo's log (deps.RUN_LITTER): a clone's first process writes them and its later ones probe them, so a record's
+# answer for them depends on which of its files ran first, and a fresh clone has none. The import system checks a .pyc against its source,
+# which the record keys as a read.
+NOISE_PARTS = deps.RUN_LITTER
 
 
 def portable(rec: dict) -> dict:
-    """The record without its paths under a bytecode cache."""
+    """The record without its paths under deps.RUN_LITTER."""
     def keep(path):
         return not any(part in NOISE_PARTS for part in path.replace("\\", "/").split("/"))
     out = dict(rec)

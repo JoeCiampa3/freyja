@@ -96,6 +96,7 @@ class Result:
     prior_passed: dict = field(default_factory=dict)  # --all: rel -> the node ids that record had as passed (memo 99b, F2)
     untraceable: list = field(default_factory=list)
     adopted: list = field(default_factory=list)    # rel: reused through a shared record (share.py)
+    adopted_attestations: list = field(default_factory=list)  # outputs whose shared attestation was adopted
     wall: float = 0.0
     recorded: bool = True
 
@@ -233,6 +234,8 @@ class Runner:
             tree = deps.Tree(self.root)
             res.selected = deps.select(self.root, everything, records, tree)
             if self.share and keep and self.trace:
+                # attestations first: a test file's record keys the attestation files it read, so they must be in place before it is checked
+                res.adopted_attestations = share.adopt_attestations(self.root, self.share) if res.selected else []
                 for f in sorted(res.selected):
                     rec = share.adopt(self.share, f, tree)
                     if rec is not None:
@@ -246,7 +249,7 @@ class Runner:
                     res.reused[f] = records[f]
         if mode == "changed":
             if self.share and keep and self.trace:
-                n_att = len(share.adopt_attestations(self.root, self.share)) if todo else 0
+                n_att = len(res.adopted_attestations)
                 self.say(f"testkit: {len(res.adopted)} files adopted from the shared records ({share.ENV}, {share.tag()}); "
                          f"{n_att} attestations adopted")
             for f in todo:

@@ -105,9 +105,14 @@ class Hasher:
             self.dirty = False
 
 
+# What a run leaves behind that no test reads: the bytecode caches and MuJoCo's error log. A directory's listing leaves them out, and a shared
+# record drops the paths under them (share.portable), because whether they exist depends on which file of a clone ran first (memo 111).
+RUN_LITTER = ("__pycache__", "MUJOCO_LOG.TXT")
+
+
 def listing(path) -> str:
     try:
-        names = sorted(os.listdir(path))
+        names = sorted(n for n in os.listdir(path) if n not in RUN_LITTER)
     except FileNotFoundError:
         return "missing"
     except NotADirectoryError:
@@ -166,10 +171,21 @@ PATH_EXES = ("git", "python", "msedge", "chrome", "chromium", "chromium-browser"
              "taskkill", "cmd", "fyedit")
 
 
+def _resolved(path):
+    """An executable's path, case-normalised; one inside the running Python's prefix (the clone's venv) by its place there, so that two
+    clones, each with its own venv, key PATH alike (memo 111: shared records)."""
+    if not path:
+        return "-"
+    p, prefix = os.path.normcase(os.path.abspath(path)), os.path.normcase(os.path.abspath(sys.prefix))
+    if p.startswith(prefix + os.sep):
+        return "<sys.prefix>" + p[len(prefix):].replace(os.sep, "/")
+    return p
+
+
 def _env_value(k, environ):
     if k != "PATH":
         return environ[k]
-    return "\n".join(f"{n}={os.path.normcase(shutil.which(n, path=environ[k]) or '-')}" for n in PATH_EXES)
+    return "\n".join(f"{n}={_resolved(shutil.which(n, path=environ[k]))}" for n in PATH_EXES)
 
 
 def env_key(environ=None) -> dict:

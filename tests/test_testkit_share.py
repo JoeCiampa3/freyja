@@ -8,6 +8,7 @@ are published; records are kept apart by platform and Python version. Every case
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -181,3 +182,27 @@ def test_the_test_processes_do_not_see_the_share_directory(origin, tmp_path, mon
     monkeypatch.setenv(share.ENV, str(tmp_path / "store"))
     res, _ = go(origin)
     assert res.ok and "tests/test_env.py" in res.ran
+
+
+def test_the_path_key_names_an_executable_in_the_running_pythons_prefix_by_its_place_there_so_each_clones_venv_keys_alike(tmp_path):
+    """Each clone has its own .venv, so `python` on PATH resolves to a different absolute file in each, and every shared record failed on
+    `environment variable PATH changed` in the first trial (memo 111). An executable under sys.prefix is keyed by its path inside it."""
+    bindir = Path(sys.prefix) / ("Scripts" if os.name == "nt" else "bin")
+    other = tmp_path / "elsewhere" / bindir.name
+    other.mkdir(parents=True)
+    exe = "python.exe" if os.name == "nt" else "python"
+    shutil.copy(bindir / exe, other / exe) if (bindir / exe).exists() else None
+    ours = deps._env_value("PATH", {"PATH": str(bindir)})
+    assert "<sys.prefix>" in ours and sys.prefix not in ours
+    assert deps._env_value("PATH", {"PATH": str(other)}) != ours  # a python outside the prefix is still its own file
+
+
+def test_a_listing_leaves_out_what_a_run_leaves_behind(tmp_path):
+    """memo 111's second trial: the producing clone's root listed MUJOCO_LOG.TXT and its tools/ listed __pycache__, a fresh clone's did not."""
+    (tmp_path / "a.txt").write_text("a")
+    before = deps.listing(tmp_path)
+    (tmp_path / "__pycache__").mkdir()
+    (tmp_path / "MUJOCO_LOG.TXT").write_text("log")
+    assert deps.listing(tmp_path) == before
+    (tmp_path / "b.txt").write_text("b")
+    assert deps.listing(tmp_path) != before
