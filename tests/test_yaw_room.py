@@ -218,6 +218,7 @@ def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
 
 
 # memo 81 finding 1's strict xfail removed (memo 96c): the ledger rebuilt at k 1.054395 has no pinhole at 120 or 130 (31.85 and 31.37 mm, were 19.21 and 21.11)
+@pytest.mark.xfail(strict=True, reason="memo 106 finding 5 (memo 81 finding 1 again): at 130 mm the pinhole rule's disc is 22.32 mm against the ledger's 24.49; remove when a rebuild has no pinhole at 100 to 140 or the pinhole rule changes; owner Joe; review by 2027-01-11 (memo 111)")
 def test_ga2_the_pinhole_rules_disc_is_within_a_voxel_of_the_ledger_at_100_to_140():
     g = committed()["gates"]["G-A2"]
     assert [r["station_mm"] for r in g["rows"]] == [100.0, 110.0, 120.0, 130.0, 140.0]

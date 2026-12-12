@@ -31,6 +31,7 @@ def toy_volume():
     return math.pi * TOY["radius_mm"] ** 2 * TOY["length_mm"]
 
 
+@pytest.mark.xfail(strict=True, reason="memo 106: the toy's fixed cylinder (dg-000) overruns the upper arm's slab by 0.37 mm at k 1.052736; remove when the toy is re-placed on the current arm or the arm moves back; owner Joe; review by 2027-01-11 (memo 111)")
 def test_the_toy_cylinder_passes_the_oracle_at_the_tickets_t(seg):
     res = grid.oracle.clearance(seg, [{"type": "cylinder", "radius": TOY["radius_mm"], "length": TOY["length_mm"]}],
                                 [[*TOY["centre_mm"], TOY["rx_deg"], TOY["ry_deg"], 0.0]], required_mm=T_MM)

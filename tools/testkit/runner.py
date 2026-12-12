@@ -12,6 +12,9 @@ A file's record is replaced only when the file ran whole: nothing narrowed by -k
 stopped early by -x or --maxfail. FY_NO_TRACE=1 runs the files untraced and writes no records, to measure the tracer's cost (G-B6).
 
 Each file's process writes its pytest output to .fy-cache/run/; a file that fails has its output printed after the run.
+
+With FY_SHARE_DIR set (tools/testkit/share.py, memo 111), `changed` first adopts any shared record that holds on this tree for a file its own
+records would run, and the shared attestations that hold; after any recorded run it publishes its passing records and its attestations there.
 """
 from __future__ import annotations
 
@@ -25,7 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import CACHE_DIR, _read, _write, say as console_say, tree_key, workers
-from . import deps
+from . import deps, share
 from .attest import ALL_ENV
 from .trace import ENV as TRACE_ENV, SHIM
 
@@ -92,6 +95,8 @@ class Result:
     prior: dict = field(default_factory=dict)      # --all: rel -> the reads of a record that held before the run
     prior_passed: dict = field(default_factory=dict)  # --all: rel -> the node ids that record had as passed (memo 99b, F2)
     untraceable: list = field(default_factory=list)
+    adopted: list = field(default_factory=list)    # rel: reused through a shared record (share.py)
+    adopted_attestations: list = field(default_factory=list)  # outputs whose shared attestation was adopted
     wall: float = 0.0
     recorded: bool = True
 
@@ -120,8 +125,9 @@ class Result:
 
 
 class Runner:
-    def __init__(self, root, say=None, jobs=None):
+    def __init__(self, root, say=None, jobs=None, share_dir=None):
         self.root = Path(root).resolve()
+        self.share = Path(share_dir) if share_dir else share.from_env()  # None: nothing is shared
         self.say = say or console_say  # an escaping print: a console that cannot encode the log does not lose the report (T2)
         self.jobs = jobs or workers()
         self.cache = self.root / CACHE_DIR
@@ -144,6 +150,7 @@ class Runner:
         else:
             env.pop(TRACE_ENV, None)
         env[RESULT_ENV] = str(result)
+        env.pop(share.ENV, None)  # the runner shares records; a test's own runner (test_testkit, test_state) must not reach the real folder
         if self.mode == "all":
             env[ALL_ENV] = "1"  # the rebuild tests build fresh, whatever their attestations say (T12)
         else:
@@ -200,6 +207,14 @@ class Runner:
         args = list(args)
         keep = not narrowed(args)
         res = Result(mode=mode, recorded=keep and self.trace)
+        self.cache.mkdir(exist_ok=True)  # every run's processes find it there: a fresh clone's first selection must see what a record probed
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=self.root, capture_output=True, text=True).stdout.strip()
+        if shallow == "true":
+            self.say("testkit: this clone is shallow: tests that read the history (a memo's first commit) differ in one; "
+                     "`git fetch --unshallow` once (memo 111)")
+        if self.share and not self.share.parent.is_dir():
+            self.say(f"testkit: not shared: {self.share.parent} does not exist ({share.ENV})")
+            self.share = None
         records = deps.load(self.root)
         everything = suite_files(self.root)
         if mode == "subset":
@@ -216,12 +231,27 @@ class Runner:
             res.prior_passed = {f: {n for n, o in records[f].get("outcomes", {}).items() if o == "passed"} for f in held}
             res.selected = {f: "--all" for f in todo}
         else:
-            res.selected = deps.select(self.root, everything, records)
+            tree = deps.Tree(self.root)
+            res.selected = deps.select(self.root, everything, records, tree)
+            if self.share and keep and self.trace:
+                # attestations first: a test file's record keys the attestation files it read, so they must be in place before it is checked
+                res.adopted_attestations = share.adopt_attestations(self.root, self.share) if res.selected else []
+                for f in sorted(res.selected):
+                    rec = share.adopt(self.share, f, tree)
+                    if rec is not None:
+                        records[f] = rec
+                        res.adopted.append(f)
+                        del res.selected[f]
+                tree.hasher.save()
             todo = [f for f in everything if f in res.selected]
             for f in everything:
                 if f not in res.selected:
                     res.reused[f] = records[f]
         if mode == "changed":
+            if self.share and keep and self.trace:
+                n_att = len(res.adopted_attestations)
+                self.say(f"testkit: {len(res.adopted)} files adopted from the shared records ({share.ENV}, {share.tag()}); "
+                         f"{n_att} attestations adopted")
             for f in todo:
                 self.say(f"run   {f}: {res.selected[f]}")
             n_tests = sum(len(r.get("outcomes", {})) for r in res.reused.values())
@@ -245,6 +275,12 @@ class Runner:
             for f in [f for f in records if f not in everything]:
                 del records[f]
             deps.save(self.root, records)
+            if self.share:
+                try:
+                    share.publish_records(self.share, records)
+                    share.publish_attestations(self.root, self.share)
+                except OSError as e:  # the shared folder is a convenience: losing it never fails a run
+                    self.say(f"testkit: publishing to {self.share} failed: {e}")
         res.untraceable = sorted(f for f, r in records.items() if r.get("untraceable"))
         res.wall = time.monotonic() - t0
         if mode == "all" and keep and self.trace:
