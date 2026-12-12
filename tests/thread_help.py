@@ -58,3 +58,47 @@ def edit_snapshot(root, key, value):
 
 def codes(issues):
     return sorted(i.code for i in issues)
+
+
+RESTAMP = "99991231-2359"  # sorts after any real stamp, so it is each work item's baseline
+
+
+def restamped(monkeypatch, root=REPO):
+    """Load `root`'s thread as if every stale work item had just been restamped, in memory only (nothing is written): each gets a stamp
+    named RESTAMP of its current `consumes`, as `build.write_stamp` would write it. The app tests that read the real repo's work items use
+    it, so they test the app on the real thread in a known state instead of on whether Joe has restamped since the last sheet propagation
+    (memo 111; the rework queue itself is reported by thread/STATUS.md and the STATE line). The app's generated files are served from that
+    build too."""
+    from thread import addr, build, store as st
+    real = st.load
+    target = Path(root).resolve()
+
+    def load(r):
+        s = real(r)
+        if Path(r).resolve() != target:
+            return s
+        b = build.Build(s)
+        for work, item in b.work.items():
+            if item["status"] != "stale":
+                continue
+            rows = []
+            for a in b.recs[work]["consumes"]:
+                ok, value = b.resolve(a)
+                assert ok, a
+                rows.append({"address": a, "hash": addr.hash_value(value), "value": value if len(addr.canonical(value)) <= build.VALUE_BYTES else None})
+            last = s.stamps[work][-1][1]
+            s.stamps[work].append((RESTAMP, {**last, "stamp": RESTAMP, "consumes": rows, "note": "restamped in memory by a test", "pinned": False}))
+        return s
+
+    monkeypatch.setattr(st, "load", load)
+    # The app serves the generated files as written (thread/graph.json, thread/derived/, STATUS.md), which hold the unrestamped statuses: serve
+    # the restamped build's outputs in their place, and so nothing is behind them.
+    from ui import threadview
+    written, behind = threadview.ThreadCache.written, threadview.ThreadCache.behind
+
+    def ours(cache):
+        return Path(cache.root).resolve() == target
+
+    monkeypatch.setattr(threadview.ThreadCache, "written",
+                        lambda self, rel, b: (b.outputs[rel], "file") if ours(self) and rel in b.outputs else written(self, rel, b))
+    monkeypatch.setattr(threadview.ThreadCache, "behind", lambda self: None if ours(self) else behind(self))

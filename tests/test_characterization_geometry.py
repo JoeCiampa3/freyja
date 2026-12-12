@@ -128,6 +128,7 @@ def test_gg4_each_interface_carries_its_two_bracketing_rows_uninterpolated(run):
             assert {**x["values"], **{k: v["mm"] for k, v in x["rays"].items()}} == {k: float(v) for k, v in r.items() if k != "s_mm"}  # unchanged in value
 
 
+@pytest.mark.xfail(strict=True, reason="memo 106 finding 6: the skin distance at station 40 is exactly 34.00 mm, a 0.25 mm step multiple, so the documented label rule calls it cut_plane and the first lateral skin ray is at 50; remove when a rebuild moves it off the step or the rule or premise is ruled on; owner Joe; review by 2027-01-11 (memo 111)")
 def test_gg4_every_ray_is_labelled_and_the_shoulder_s_first_lateral_skin_ray_is_station_40(run):
     sh = run["part"]["interfaces"]["shoulder"]["sections"]
     for i in run["part"]["interfaces"].values():

@@ -141,7 +141,10 @@ def test_the_state_line_counts_records_work_items_rework_and_errors(tmp_path):
     sys.path.insert(0, str(REPO / "tools"))
     import state
     recs = REPO / "thread" / "records"
-    assert state.thread_line(REPO).startswith(f"Thread: {len(list(recs.glob('*.yaml')))} records | {len(list(recs.glob('work.*.yaml')))} work items | rework 0 | errors 0")
+    from thread import build
+    b = build.build_root(REPO)  # the repo's rework count is whatever its stamps make it today (memo 111): the line must report it, not be 0
+    rework = sum(w["status"] in ("stale", "drifted", "unknown") for w in b.work.values())
+    assert state.thread_line(REPO).startswith(f"Thread: {len(list(recs.glob('*.yaml')))} records | {len(list(recs.glob('work.*.yaml')))} work items | rework {rework} | errors 0")
     fixture.generate(tmp_path / "f", 0)
     assert state.thread_line(tmp_path / "f") == "Thread: 46 records | 6 work items | rework 3 | errors 0"
     edit_record(tmp_path / "f", "part.hip.m1", housed_in="seg.nowhere")
