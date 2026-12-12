@@ -55,7 +55,7 @@ def test_the_route_on_the_real_repo_serves_the_committed_board_fresh():
     assert r.status == 200
     d = json.loads(r.body)
     assert d["built"] and d["stale"] is False, "bodyplan/derived/level0.json is stale: run python tools/fy bodyplan build"
-    assert d["level0"]["counts"]["plans"] == 12
+    assert d["level0"]["counts"]["plans"] == 288
 
 
 def test_the_harmonia_view_imports_neither_mujoco_nor_adsk():

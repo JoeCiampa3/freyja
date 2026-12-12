@@ -1,4 +1,5 @@
-# The shoulder's hardware (body plans brief 1, appendix). The upper arm has no fit-out yet, so this split is an open port there.
+# The shoulder's hardware (body plans brief 1, appendix; memo 110 fills the upper arm and adds the two chest-Bowden splits). count is the
+# total for both sides in the thorax (midline) and per side in the upper arm (bilateral).
 schema: split-set/1
 subject: jnt.shoulder
 summary: How the shoulder's actuators divide between the thorax and the upper arm.
@@ -11,5 +12,29 @@ splits:
       seg.thorax:
         - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)", zone: shoulder}
         - {id: roll-unit, name: "Roll unit, Bowden to the joint, AK80-9 class", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class)"}
+        - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list, zone: shoulder}
+      seg.upper_arm:
+        - {id: pitch-unit, name: "Pitch unit at the joint, AK80-9 class (the half outside the thorax)", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 1, inside_fraction: 0.5, mass_kg: 0.49, confidence: known, source: "catalog/actuators/cubemars-ak80-9-v3-kv100.md (class); memo 110 adds the other half of the thorax's straddling unit"}
+        - {id: yaw-unit, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "adr-0025 D4(c) (yaw in the proximal upper arm); memo 86 (94.0 mm, 373 g with the Kendrion brake; RI30 38 mm across)"}
+  - id: sp.shoulder.chest-bowden
+    status: proposed
+    summary: Pitch (AK10-9) and roll (AKE90-8) both in the chest, each by Bowden to the joint; yaw with a brake in the upper arm.
+    source: memo 86 (shoulder rerun at the sourced basis; both placed with reservations on, pitch fit margin 0.917 mm)
+    hosts:
+      seg.thorax:
+        - {id: pitch-unit, name: "Pitch unit, AK10-9 V3, Bowden to the joint", primitive: {type: cylinder, diameter: 98, length: 61.7}, count: 2, mass_kg: 0.94, confidence: known, source: catalog/actuators/cubemars-ak10-9-v3-kv60.md; memo 86}
+        - {id: roll-unit, name: "Roll unit, AKE90-8, Bowden to the joint", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 2, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md; memo 86}
+        - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list, zone: shoulder}
+      seg.upper_arm:
+        - {id: yaw-unit, name: "Yaw unit, RI30 (48 V) on a GP 32 HP 51:1 with a brake", primitive: {type: cylinder, diameter: 38, length: 94}, mass_kg: 0.373, confidence: known, source: "memo 86 (94.0 mm, 373 g with the Kendrion brake; RI30 38 mm across)"}
+  - id: sp.shoulder.chest-bowden-yaw-chest
+    status: proposed
+    summary: All three shoulder units in the chest by Bowden (pitch AK10-9, roll AKE90-8, yaw AK80-9); the upper arm carries conduits only.
+    source: "memo 86 for pitch and roll; memo 75 Y3 for yaw (fits the chest, but its two extra conduits do not fit the clavicle corridor with the spine reservation on)"
+    hosts:
+      seg.thorax:
+        - {id: pitch-unit, name: "Pitch unit, AK10-9 V3, Bowden to the joint", primitive: {type: cylinder, diameter: 98, length: 61.7}, count: 2, mass_kg: 0.94, confidence: known, source: catalog/actuators/cubemars-ak10-9-v3-kv60.md; memo 86}
+        - {id: roll-unit, name: "Roll unit, AKE90-8, Bowden to the joint", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 2, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md; memo 86}
+        - {id: yaw-unit, name: "Yaw unit, AK80-9, Bowden to the arm", primitive: {type: cylinder, diameter: 98, length: 38.5}, count: 2, mass_kg: 0.49, confidence: known, source: catalog/actuators/cubemars-ak80-9-v3-kv100.md; memo 75 Y3}
         - {id: fall-sweep, name: Swept volume of module and clavicle member over the fall strokes, volume_l: 0.6, mass_kg: 0.4, confidence: estimate, source: torso tenant list, zone: shoulder}
       seg.upper_arm: []

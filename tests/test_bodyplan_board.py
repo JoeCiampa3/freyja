@@ -43,7 +43,9 @@ def test_the_board_opens_with_its_banner_and_a_one_line_summary(built):
 def test_the_sections_come_in_the_briefs_order(built):
     text = board(built)
     heads = [ln for ln in text.splitlines() if ln.startswith("## ")]
-    assert heads == ["## Ranked body plans", "## The leading body plan", "## What decides the ranking", "## Open ports and problems"]
+    # memo 110 puts the two rank-independent views before the brief's four sections
+    assert heads == ["## Segments at a glance", "## What each choice costs", "## Ranked body plans", "## The leading body plan",
+                     "## What decides the ranking", "## Open ports and problems"]
 
 
 def test_the_ranked_table_lists_the_choices_that_vary_by_short_slug(built):
