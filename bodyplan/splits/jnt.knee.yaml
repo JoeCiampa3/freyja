@@ -1,0 +1,24 @@
+# The knee's hardware (memo 110), from the knee research (dg-002-knee, memo 102, proposed record 0014 on PR 102). count is per side: the
+# thigh and the shank are bilateral. Mass splits between tenants are memo 110's; the totals are the record's.
+schema: split-set/1
+subject: jnt.knee
+summary: How the knee's drive divides between the thigh and the shank.
+splits:
+  - id: sp.knee.ri85-screw-crank
+    status: proposed
+    summary: Frameless RI85-PH in the thigh on a 16 mm ball screw, pushing a 30 mm crank behind the knee (record 0014's reference drive).
+    source: record 0014 D1, D2, D6 (proposed, PR 102)
+    hosts:
+      seg.thigh:
+        - {id: knee-motor, name: "Knee motor, RI85-PH frameless, housed", primitive: {type: cylinder, diameter: 91, length: 56}, mass_kg: 0.81, confidence: estimate, source: "record 0014 D6 (housed 91 x 56 mm, est. allowances); mass the RI85-PH's 0.411 kg plus about 0.4 kg of housing and bearings, memo 110's share of the record's 1.35 kg"}
+        - {id: knee-screw, name: "Ball screw 16 mm with nut, trunnion, rod end and crank", volume_l: 0.08, mass_kg: 0.54, confidence: estimate, source: "record 0014 D6; mass the rest of the record's 1.35 kg; volume a guess (nut and screw over about 130 mm of travel)"}
+      seg.shank: []
+  - id: sp.knee.ake90-rod
+    status: proposed
+    summary: AKE90-8 lying across the thigh with a 2.5:1 rod linkage (record 0014's fallback; passes only on a vendor repeated-peak rating).
+    source: record 0014 Consequences (proposed, PR 102), not recommended there
+    hosts:
+      seg.thigh:
+        - {id: knee-motor, name: "Knee unit, AKE90-8, across the thigh", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md; record 0014 (fits across the thigh at stations 180 to 260)}
+        - {id: knee-rod, name: "Rod linkage, 2.5:1", volume_l: 0.05, mass_kg: 0.15, confidence: estimate, source: memo 110 guess}
+      seg.shank: []

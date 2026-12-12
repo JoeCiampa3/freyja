@@ -3,7 +3,10 @@ read the real repo: bodyplan/, the trunk records and ledgers, and the model thro
 
 G3's expected table is the brief's appendix, hand-computed from the rules at main ca212b1 (ledger inputs 6d12bde747a3): thorax 14.4257 l
 and 17.095 kg, abdomen 4.0163 l and 2.665 kg, pelvis 5.1156 l and 9.49 kg. If the ledgers move, these numbers move with them, and the
-first test below says so before the table is compared."""
+first test below says so before the table is compared.
+
+Memo 110 brings every segment into scope. The brief's appendix still holds for the plans that keep the brief's shoulder split
+(pitch-roll-thorax): the two hip splits put the same parts in the pelvis, and the new splits touch no trunk segment. G2 becomes 288 plans."""
 import json
 import sys
 from pathlib import Path
@@ -57,6 +60,27 @@ def key(p):
     return tuple(render.short(s[k]) for k in ("sys.spine-modules", "sys.battery", "sys.compute"))
 
 
+def brief_shoulder(plans):
+    """The plans that keep the brief's shoulder split, in rank order, first per trunk key (memo 110)."""
+    seen, out = set(), []
+    for p in plans:
+        if p["splits"]["jnt.shoulder"] == "sp.shoulder.pitch-roll-thorax" and key(p) not in seen:
+            seen.add(key(p))
+            out.append(p)
+    return out
+
+
+SCOPE = ["seg.abdomen", "seg.foot", "seg.forearm", "seg.hand", "seg.head_neck", "seg.pelvis", "seg.shank", "seg.thigh", "seg.thorax",
+         "seg.upper_arm"]
+SHELL = 5.0     # policy clearance, mm
+
+
+def cyl_l(d, length):
+    """A cylinder grown by the 5 mm clearance on every face, litres (the brief's rule, computed here independently of level0)."""
+    import math
+    return math.pi * ((d + 2 * SHELL) / 2) ** 2 * (length + 2 * SHELL) / 1e6
+
+
 def test_the_ledgers_are_the_ones_the_appendix_was_computed_on():
     for stem, (usable, sheet) in LEDGERS.items():
         led = load.read_ledger(ROOT, stem)
@@ -68,13 +92,14 @@ def test_g1_the_seed_validates():
     assert [str(p) for p in validate.validate(load.load(ROOT))] == []
 
 
-def test_g2_twelve_body_plans_in_the_expected_bands(fresh):
-    assert fresh["counts"] == {"plans": 12, "clear": 2, "tight": 6, "over": 4, "blocked": 0}
-    assert fresh["scope"] == ["seg.abdomen", "seg.pelvis", "seg.thorax"]
+def test_g2_the_body_plans_and_their_bands(fresh):
+    """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288."""
+    assert fresh["counts"] == {"plans": 288, "clear": 24, "tight": 104, "over": 160, "blocked": 0}   # bands after memo 109c (chest stroke in the breasts)
+    assert fresh["scope"] == SCOPE
 
 
 def test_g3_the_fills_match_the_appendix(fresh):
-    plans = fresh["plans"]
+    plans = brief_shoulder(fresh["plans"])
     assert [key(p) for p in plans[:8]] == ORDER
     for p in plans[:8]:
         t, a, pv, b = EXPECTED[key(p)]
@@ -89,15 +114,33 @@ def test_g3_the_fills_match_the_appendix(fresh):
 
 
 def test_g3_the_appendix_masses(fresh):
-    by = {key(p): p for p in fresh["plans"]}
+    by = {key(p): p for p in brief_shoulder(fresh["plans"])}
     m = lambda k: tuple(by[k]["segments"][s]["mass_kg"] for s in ("seg.thorax", "seg.abdomen", "seg.pelvis"))
     assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.16, 1.65, 6.45)      # lower ribs 0.15 -> 0.05 kg (memo 109b)
     assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.86, 4.95, 6.45)
 
 
-def test_the_open_ports_are_the_shoulder_the_neck_and_the_hip(fresh):
-    assert sorted((o["subject"], o["segment"]) for o in fresh["open_ports"]) == [
-        ("jnt.cervicothoracic", "seg.head_neck"), ("jnt.hip", "seg.thigh"), ("jnt.shoulder", "seg.upper_arm")]
+def test_no_open_ports_once_every_segment_has_a_fit_out(fresh):
+    assert fresh["open_ports"] == []
+
+
+def test_memo110_new_segments_match_hand_sums(fresh):
+    """Memo 110's hand rows, from the split files' sizes and the 5 mm clearance, computed here without level0."""
+    reach = fresh["reach"]
+    ua = {s: reach["jnt.shoulder"][s]["segments"]["seg.upper_arm"]["fill_max_pct"] for s in reach["jnt.shoulder"]}
+    elbow = cyl_l(44, 71)
+    hand = {"sp.shoulder.pitch-roll-thorax": 0.02 + 0.5 * cyl_l(98, 38.5) + cyl_l(38, 94) + elbow,
+            "sp.shoulder.chest-bowden": 0.02 + cyl_l(38, 94) + elbow, "sp.shoulder.chest-bowden-yaw-chest": 0.02 + elbow}
+    for sid, vol in hand.items():
+        assert abs(ua[sid] - vol / 0.8351 * 100) <= TOL_PP, (sid, ua[sid])
+    # the thorax: what the memo 86 split adds over the brief's (two AK10-9 and two AKE90-8 in place of one and a half AK80-9 pairs)
+    cb = reach["jnt.shoulder"]["sp.shoulder.chest-bowden"]["segments"]["seg.thorax"]["adds_pct"]
+    pr = reach["jnt.shoulder"]["sp.shoulder.pitch-roll-thorax"]["segments"]["seg.thorax"]["adds_pct"]
+    delta = 2 * cyl_l(98, 61.7) + 2 * cyl_l(107.5, 43.5) - 3 * cyl_l(98, 38.5)
+    assert abs((cb - pr) - delta / 14.4257 * 100) <= TOL_PP
+    shank = {sid: c["segments"]["seg.shank"]["fill_max_pct"] for sid, c in reach["jnt.ankle"].items()}
+    assert abs(shank["sp.ankle.ro60-stack-4"] - (0.02 + cyl_l(80.5, 96) + 0.12) / 1.9425 * 100) <= TOL_PP
+    assert abs(shank["sp.ankle.ro60-stack-3"] - (0.02 + cyl_l(80.5, 77) + 0.12) / 1.9425 * 100) <= TOL_PP
 
 
 def test_the_model_is_read_and_the_centre_of_mass_shift_is_reported(fresh):

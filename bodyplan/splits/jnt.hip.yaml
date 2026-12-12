@@ -1,4 +1,5 @@
-# The hip's hardware (body plans brief 1, appendix). The thigh has no fit-out yet, so this split is an open port there. count is per side
+# The hip's hardware (body plans brief 1, appendix; memo 110 adds the rotation unit in the thigh, record 0010 D3, and the AKE90-8
+# rotation alternative). count is per side
 # in a bilateral segment (the thigh) and the total for both sides in a midline one (the pelvis).
 schema: split-set/1
 subject: jnt.hip
@@ -15,3 +16,16 @@ splits:
         - {id: joint-spheres, name: Joint spheres with bearings, volume_l: 0.3, mass_kg: 0.4, confidence: estimate, source: record 0010 (proposed)}
       seg.thigh:
         - {id: hip-unit-2, name: "Hip unit 2, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 1, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md}
+        - {id: rotation-unit, name: "Hip rotation unit on the thigh axis, AK10-9 V3 (its ratio stage not placed)", primitive: {type: cylinder, diameter: 98, length: 61.7}, count: 1, mass_kg: 0.94, confidence: known, source: "record 0010 D3 (proposed, PR 103): the lightest housed unit that closes rotation through a ratio; catalog/actuators/cubemars-ak10-9-v3-kv60.md"}
+  - id: sp.hip.two-ake90-turned-ake90-rotation
+    status: proposed
+    summary: As two-ake90-turned, with an AKE90-8 can as the rotation unit (passes rotation on the vendor chart at 3.5:1; the layout still fits by 3.1 mm).
+    source: record 0010 D3(b) (proposed, PR 103)
+    hosts:
+      seg.pelvis:
+        - {id: hip-unit-1, name: "Hip unit 1, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 2, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md}
+        - {id: cable-stages, name: "Cable stages, about 3:1", volume_l: 0.6, mass_kg: 0.6, confidence: estimate, source: record 0010 (proposed)}
+        - {id: joint-spheres, name: Joint spheres with bearings, volume_l: 0.3, mass_kg: 0.4, confidence: estimate, source: record 0010 (proposed)}
+      seg.thigh:
+        - {id: hip-unit-2, name: "Hip unit 2, AKE90-8", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 1, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-ake90-8-kv35.md}
+        - {id: rotation-unit, name: "Hip rotation unit on the thigh axis, AKE90-8 (its ratio stage not placed)", primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 1, mass_kg: 1.4, confidence: known, source: "record 0010 D3(b) (proposed, PR 103); catalog/actuators/cubemars-ake90-8-kv35.md"}

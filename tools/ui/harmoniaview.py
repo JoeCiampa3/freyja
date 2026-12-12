@@ -25,8 +25,8 @@ def board_doc(root) -> tuple:
     if not path.is_file():
         return 200, {"built": False, "path": bp_level0.OUT_JSON, "hint": BUILD_HINT}
     try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
-    except ValueError as e:
+        doc = bp_level0.expand(json.loads(path.read_text(encoding="utf-8")))   # the browser gets every plan whole (memo 110)
+    except (ValueError, KeyError, IndexError, TypeError) as e:
         return 500, {"error": f"{bp_level0.OUT_JSON} does not parse: {e}"}
     try:
         now = bp_level0.inputs_hash(bp_load.load(root))

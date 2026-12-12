@@ -1,0 +1,13 @@
+# Memo 110: the first upper arm fit-out. Its structure concept is not described yet, so it carries only the allowances; the
+# memo lists this among the things that make a segment look roomier than it is.
+schema: fitout/1
+id: fo.upper_arm.bare-a
+segment: seg.upper_arm
+status: proposed
+summary: Upper arm with no structure concept described yet; it can host every seeded split that involves it.
+source: memo 110 (Harmonia on every segment)
+answers: null
+supports:
+  jnt.shoulder: [sp.shoulder.pitch-roll-thorax, sp.shoulder.chest-bowden, sp.shoulder.chest-bowden-yaw-chest]
+  jnt.elbow: [sp.elbow.upper-arm-room]
+tenants: []
