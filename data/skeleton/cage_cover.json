@@ -1,6 +1,8 @@
 {
  "constants": {
   "axilla_mm": 1294.0,
+  "back_deg": 135.0,
+  "back_y_mm": 1232.97,
   "breast_deg": [
    10.0,
    80.0
@@ -10,6 +12,12 @@
    1300.0
   ],
   "girdle_gap_mm": 5.0,
+  "regions": [
+   "breast",
+   "shoulder",
+   "back",
+   "rib_cover"
+  ],
   "shell_mm": 5.0,
   "shoulder_deg": [
    45.0,
@@ -21,6 +29,12 @@
   "10": {
    "inside_gain_l": 1.2383,
    "perimeter_ratio": 1.3346,
+   "regions_l": {
+    "back": 0.3207,
+    "breast": 0.8413,
+    "rib_cover": 0.5389,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -57,6 +71,12 @@
   "12": {
    "inside_gain_l": 1.0207,
    "perimeter_ratio": 1.3017,
+   "regions_l": {
+    "back": 0.3558,
+    "breast": 0.8413,
+    "rib_cover": 0.7215,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -93,6 +113,12 @@
   "15": {
    "inside_gain_l": 0.7086,
    "perimeter_ratio": 1.2519,
+   "regions_l": {
+    "back": 0.4068,
+    "breast": 0.8413,
+    "rib_cover": 0.9826,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -129,6 +155,12 @@
   "20": {
    "inside_gain_l": 0.3671,
    "perimeter_ratio": 1.1738,
+   "regions_l": {
+    "back": 0.4842,
+    "breast": 0.8413,
+    "rib_cover": 1.2467,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -165,6 +197,12 @@
   "5": {
    "inside_gain_l": 1.7354,
    "perimeter_ratio": 1.4192,
+   "regions_l": {
+    "back": 0.2421,
+    "breast": 0.8413,
+    "rib_cover": 0.1205,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -198,9 +236,57 @@
     }
    }
   },
+  "7": {
+   "inside_gain_l": 1.5192,
+   "perimeter_ratio": 1.3846,
+   "regions_l": {
+    "back": 0.2781,
+    "breast": 0.8413,
+    "rib_cover": 0.3007,
+    "shoulder": 2.5179
+   },
+   "rows": 163,
+   "rows_unmoved": 0,
+   "volumes": {
+    "t0": {
+     "cage_enclosure_l": 10.4869,
+     "cavity_l": 9.4342,
+     "frame_face_under_skin_mm": 7.0,
+     "frame_l": 1.0649,
+     "outside_cage_l": 3.9379
+    },
+    "t2": {
+     "cage_enclosure_l": 10.4869,
+     "cavity_l": 8.7599,
+     "frame_face_under_skin_mm": 5.0,
+     "frame_l": 1.8098,
+     "outside_cage_l": 3.9379
+    },
+    "t3": {
+     "cage_enclosure_l": 10.4869,
+     "cavity_l": 8.3643,
+     "frame_face_under_skin_mm": 4.0,
+     "frame_l": 2.2685,
+     "outside_cage_l": 3.9379
+    },
+    "t4": {
+     "cage_enclosure_l": 10.4869,
+     "cavity_l": 7.991,
+     "frame_face_under_skin_mm": 3.0,
+     "frame_l": 2.7358,
+     "outside_cage_l": 3.9379
+    }
+   }
+  },
   "8": {
    "inside_gain_l": 1.4689,
    "perimeter_ratio": 1.3676,
+   "regions_l": {
+    "back": 0.283,
+    "breast": 0.8413,
+    "rib_cover": 0.3461,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -237,6 +323,12 @@
   "fitted": {
    "inside_gain_l": 0.0,
    "perimeter_ratio": 1.0,
+   "regions_l": {
+    "back": 0.6749,
+    "breast": 0.8413,
+    "rib_cover": 1.423,
+    "shoulder": 2.5179
+   },
    "volumes": {
     "t0": {
      "cage_enclosure_l": 8.9677,
@@ -267,6 +359,12 @@
   "profile": {
    "inside_gain_l": 0.9098,
    "perimeter_ratio": 1.2688,
+   "regions_l": {
+    "back": 0.4532,
+    "breast": 0.8413,
+    "rib_cover": 0.735,
+    "shoulder": 2.5179
+   },
    "rows": 163,
    "rows_unmoved": 0,
    "volumes": {
@@ -297,13 +395,14 @@
    }
   }
  },
+ "fitted_regions_note": "fitted regions measured on the decimated hull; rib_cover is the remainder against ribcage_fit.json's band",
  "generated_by": "analysis/cage_cover.py",
  "hull_check": {
   "decimated_l": 8.974,
   "diff_pct": 0.071,
   "json_l": 8.9677
  },
- "inputs": "sha256:c9369dd82d89",
+ "inputs": "sha256:f54daff9b351",
  "profile": {
   "back_deg": 120.0,
   "back_mm": 18.0,

@@ -81,9 +81,13 @@ def plan_sections(doc: dict, p: dict, level: str = "###") -> list:
                     + ", ".join(f"{k} {v}" for k, v in sorted(zd["params"].items())) + "):", "",
                     "| Zone | Usable (l) | Tenants (l) | Fill | Band | If every unzoned tenant went here |", "|---|---|---|---|---|---|"]
             for zid, z in s["zones"].items():
-                out.append(f"| {zid} | {z['usable_l']:g} | {z['volume_l']:.4f} | {z['fill_pct']:.3f} % | {z['band']} | "
+                band_txt = z["band"] + (" (filled solid: clear to 100 %)" if z.get("banded") is False else "")
+                out.append(f"| {zid} | {z['usable_l']:g} | {z['volume_l']:.4f} | {z['fill_pct']:.3f} % | {band_txt} | "
                            f"{z['fill_if_unzoned_pct']:.3f} % |")
-            walls = f" The wall ({', '.join(zd['walls'])}) is left out of both zones' room and of the unzoned tenants." if zd["walls"] else ""
+            uses = [(zid, zd["zones"][zid]["use"]) for zid in s["zones"] if "use" in zd["zones"][zid]]
+            if uses:
+                out += [""] + [f"- {zid}: {u}" for zid, u in uses]
+            walls = f" The wall ({', '.join(zd['walls'])}) is left out of every zone's room and of the unzoned tenants." if zd["walls"] else ""
             out += ["", f"Tenants with no zone: {s['unzoned_l']:.4f} l; they count against the segment only. The last column is not banded."
                     + walls, ""]
     if p["blocked"]:

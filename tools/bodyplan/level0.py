@@ -21,7 +21,8 @@ Rank: clear, tight, over, blocked; inside a band by worst-segment fill, then mea
 Zones (body plans brief 1b), only when bodyplan/zones.yaml exists: a segment may declare zones, each with a usable volume read by address from
 an analysis output. A zone's contents are the segment's tenants that name it; fill and band as for a segment; tenants that name no zone count
 against the segment only (the segment's walls, allowances that form the zones' boundary, are not counted as unzoned), and each zone also reports the fill it would have if every one of them went there (`fill_if_unzoned_pct`, never
-banded). A body plan takes the worst band of its segments and their zones; the rank inside a band is unchanged. Without a zones file no key
+banded). A zone marked `banded: false` (filled solid, like padding) is clear up to 100 % and over past it. A body plan takes the worst band
+of its segments and their zones; the rank inside a band is unchanged. Without a zones file no key
 of level0.json changes (gate G1).
 
 Memo 110 (every segment in scope) adds two views that do not depend on the rank, because a segment that is full in every plan sets every
@@ -255,7 +256,9 @@ def build_doc(inp: ld.Inputs, model) -> dict:
     if inp.zones is not None:
         vols = zone_volumes(inp)
         doc["zones"] = {seg: {"file": e["file"], "params": e["params"], "source": e.get("source"), "walls": e.get("walls") or [],
-                              "zones": {z["id"]: {"name": z["name"], "at": vols[seg][z["id"]][0], "usable_l": vols[seg][z["id"]][1]}
+                              "zones": {z["id"]: {"name": z["name"], "at": vols[seg][z["id"]][0], "usable_l": vols[seg][z["id"]][1],
+                                                  **({"use": z["use"]} if "use" in z else {}),
+                                                  **({"banded": False} if z.get("banded") is False else {})}
                                         for z in e["zones"]}}
                         for seg, e in sorted(inp.zones.data["segments"].items()) if seg in scope}
     allow = inp.allowances.data["segments"]
@@ -378,6 +381,8 @@ def _score(doc: dict, policy: dict, fitouts: dict, splits: dict, model) -> dict:
                 raw_zone[(seg, zid)] = zv / z["usable_l"] * 100
                 segs[seg]["zones"][zid] = {"volume_l": r_l(zv), "usable_l": z["usable_l"], "fill_pct": zf, "band": band(zf, policy),
                                            "fill_if_unzoned_pct": r_pct((zv + unzoned) / z["usable_l"] * 100)}
+                if z.get("banded") is False:          # filled solid (padding): clear up to full, over past it
+                    segs[seg]["zones"][zid].update(band="clear" if zf <= 100.0 else "over", banded=False)
         box = sorted(info["box_mm"], reverse=True)
         for r in rows:
             if "type" in r["shape"] and r["inside_fraction"] == 1.0:

@@ -63,9 +63,11 @@
       h("p", { class: "small" }, h("b", null, "Zones"), " (bodyplan/zones.yaml, read from ", h("code", null, zd.file), " with " +
         Object.entries(zd.params).map(([k, v]) => k + " " + v).join(", ") + "):"),
       ...Object.entries(s.zones).map(([zid, z]) => h("div", { class: "hzone" },
-        h("span", { class: "small", title: zd.zones[zid].at }, zid + " ", pill(U, z.band), " " + fmt(z.volume_l, 3) + " of " + z.usable_l + " l"),
+        h("span", { class: "small", title: zd.zones[zid].at + (zd.zones[zid].use ? " · may hold: " + zd.zones[zid].use : "") },
+          zid + " ", pill(U, z.band), " " + fmt(z.volume_l, 3) + " of " + z.usable_l + " l" + (z.banded === false ? " (filled solid)" : "")),
         fillBar(U, z.fill_pct, z.band, d.policy, false),
-        h("span", { class: "muted small" }, " " + fmt(z.fill_if_unzoned_pct, 1) + " % if every unzoned tenant went here"))),
+        h("span", { class: "muted small" }, " " + fmt(z.fill_if_unzoned_pct, 1) + " % if every unzoned tenant went here" +
+          (zd.zones[zid].use ? " · may hold: " + zd.zones[zid].use : "")))),
       h("p", { class: "muted small" }, fmt(s.unzoned_l, 3) + " l of tenants have no zone yet; they count against the segment only" +
         (zd.walls.length ? "; the wall (" + zd.walls.join(", ") + ") is in neither zone's room." : ".")));
   }
