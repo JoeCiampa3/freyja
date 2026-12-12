@@ -9,7 +9,7 @@ splits:
     source: Joe, 13S P50B choice; pack size an estimate
     hosts:
       seg.thorax:
-        - {id: battery-pack, name: "Battery 13S3P P50B, about 700 Wh", volume_l: 1.6, mass_kg: 3.3, confidence: estimate, source: torso tenant list}
+        - {id: battery-pack, name: "Battery 13S3P P50B, about 700 Wh", volume_l: 1.6, mass_kg: 3.3, confidence: estimate, source: torso tenant list, zone: inside-cage}
   - id: sp.battery.abdomen
     status: proposed
     summary: The same pack in the abdomen.

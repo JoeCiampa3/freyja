@@ -8,9 +8,13 @@
    ledger must carry the policy's shell, a sheet mass, a length and a readable section table.
 3. A fit-out that is not retired lists `supports` for every subject in play that involves its segment (an empty list is allowed).
 4. Every split id under `supports` exists, belongs to that subject and involves that segment.
+Zones (body plans brief 1b): bodyplan/zones.yaml, when it exists, passes its schema; each of its segments is a segment record; zone ids are
+unique within a segment; every wall is an allowance of that segment; every {param} in a zone's address is set; the address resolves in the named file to a positive number. A tenant's
+`zone` must be one its segment declares (gate G3).
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import jsonschema
@@ -143,6 +147,80 @@ def involves(inp: ld.Inputs, subject: str, seg: str) -> bool:
     return bool(src and any(live(sp) and seg in hosts_of(sp) for sp in splits_in(src)))
 
 
+PARAM = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+
+def zone_address(seg_entry: dict, zone: dict):
+    """(address, error): the zone's usable address with the segment's params substituted, or the first placeholder params does not set."""
+    params = seg_entry.get("params") or {}
+    for name in PARAM.findall(zone["usable"]):
+        if name not in params:
+            return None, f"names {{{name}}}, which params does not set"
+    return PARAM.sub(lambda m: str(params[m.group(1)]), zone["usable"]), None
+
+
+def declared_zones(inp: ld.Inputs):
+    """seg -> [zone ids] from a zones file that passes its schema; {} without a zones file; None when the file is broken."""
+    if inp.zones is None:
+        return {}
+    if inp.zones.error or _schema_problems(inp.zones, "zones"):
+        return None
+    return {seg: [z["id"] for z in e["zones"]] for seg, e in inp.zones.data["segments"].items()}
+
+
+def _zones_file(inp: ld.Inputs, shell, out: list):
+    src = inp.zones
+    if src is None:
+        return
+    if src.error:
+        out.append(Problem(src.path, "", src.error))
+        return
+    ps = _schema_problems(src, "zones")
+    out += ps
+    if ps:
+        return
+    for seg, e in src.data["segments"].items():
+        key = f"segments/{seg}"
+        rec = inp.records.get(seg)
+        if not isinstance(rec, dict) or rec.get("kind") != "segment":
+            out.append(Problem(src.path, key, f"{seg} is not a segment record in thread/records/"))
+            continue
+        if not (inp.root / e["file"]).is_file():
+            out.append(Problem(src.path, f"{key}/file", f"{e['file']} does not exist"))
+            continue
+        allowed = [t.get("id") for t in ((inp.allowances.data or {}).get("segments") or {}).get(seg, []) or [] if isinstance(t, dict)] \
+            if inp.allowances is not None and isinstance(inp.allowances.data, dict) else []
+        for i, w in enumerate(e.get("walls") or []):
+            if w not in allowed:
+                out.append(Problem(src.path, f"{key}/walls/{i}", f"{w} is not an allowance of {seg} in bodyplan/allowances.yaml"))
+        seen = set()
+        for i, z in enumerate(e["zones"]):
+            if z["id"] in seen:
+                out.append(Problem(src.path, f"{key}/zones/{i}/id", f"zone id {z['id']!r} is used twice"))
+            seen.add(z["id"])
+            addr, err = zone_address(e, z)
+            if err is None:
+                v, err = ld.zone_value(inp.root, e["file"], addr)
+                if err is None and not (_number(v) and v > 0):
+                    err = f"{addr} is {v}, not a positive number"
+            if err:
+                out.append(Problem(src.path, f"{key}/zones/{i}/usable", err))
+
+
+def _tenant_zones(inp: ld.Inputs, declared, path: str, key: str, seg: str, tenants, out: list):
+    """G3: a tenant's zone must be one its segment declares."""
+    if declared is None:
+        return
+    for i, t in enumerate(tenants or []):
+        z = t.get("zone") if isinstance(t, dict) else None
+        if z is None:
+            continue
+        if seg not in declared:
+            out.append(Problem(path, f"{key}/{i}/zone", f"{seg} declares no zones in bodyplan/zones.yaml"))
+        elif z not in declared[seg]:
+            out.append(Problem(path, f"{key}/{i}/zone", f"{seg} has no zone {z!r} (bodyplan/zones.yaml declares {', '.join(declared[seg])})"))
+
+
 def validate(inp: ld.Inputs) -> list:
     out: list = []
     shell = None
@@ -159,6 +237,7 @@ def validate(inp: ld.Inputs) -> list:
             shell = p["shell"]
             if p["fill_tight"] < p["fill_clear"]:
                 out.append(Problem(inp.policy.path, "fill_tight", f"{p['fill_tight']} is below fill_clear {p['fill_clear']}"))
+    declared = declared_zones(inp)
     # ---- allowances
     if inp.allowances is None:
         out.append(Problem("bodyplan/allowances.yaml", "", "missing"))
@@ -171,6 +250,7 @@ def validate(inp: ld.Inputs) -> list:
             for seg, tenants in inp.allowances.data["segments"].items():
                 _segment(inp, seg, inp.allowances.path, f"segments/{seg}", out, shell)
                 _tenant_ids(inp.allowances.path, f"segments/{seg}", tenants, out)
+                _tenant_zones(inp, declared, inp.allowances.path, f"segments/{seg}", seg, tenants, out)
     # ---- split sets
     seen_split: dict = {}
     for subject, src in sorted(inp.split_sets.items()):
@@ -202,6 +282,7 @@ def validate(inp: ld.Inputs) -> list:
             for seg, tenants in sp["hosts"].items():
                 _segment(inp, seg, src.path, f"{key}/hosts/{seg}", out, shell)
                 _tenant_ids(src.path, f"{key}/hosts/{seg}", tenants, out)
+                _tenant_zones(inp, declared, src.path, f"{key}/hosts/{seg}", seg, tenants, out)
             if "drives" in sp:
                 if not subject.startswith("jnt."):
                     out.append(Problem(src.path, f"{key}/drives", "drives is for joint subjects only"))
@@ -226,7 +307,10 @@ def validate(inp: ld.Inputs) -> list:
             out.append(Problem(src.path, "id", f"{fid} must start with fo.{tail(d['segment'])}. (fo.<segment tail>.<slug>)"))
         _segment(inp, d["segment"], src.path, "segment", out, shell)
         _tenant_ids(src.path, "tenants", d["tenants"], out)
+        _tenant_zones(inp, declared, src.path, "tenants", d["segment"], d["tenants"], out)
         fit_ok[fid] = d
+    # ---- zones
+    _zones_file(inp, shell, out)
     # ---- rules 3 and 4 (on what parsed)
     scope = scope_of(inp)
     play = subjects_in_play(inp, scope)

@@ -40,9 +40,13 @@ def _varying(doc: dict):
     return vary_seg, vary_sub, fixed
 
 
-def _plan_row(p: dict, vary_seg, vary_sub) -> str:
+def _plan_row(p: dict, vary_seg, vary_sub, zones: bool = False) -> str:
     cells = [str(p["rank"]), f"`{p['id']}`", *[short(p["fitouts"][s]) for s in vary_seg], *[short(p["splits"][s]) for s in vary_sub],
-             seg_short(p["worst_segment"]), f"{p['worst_fill_pct']:.3f} %", p["band"]]
+             seg_short(p["worst_segment"]), f"{p['worst_fill_pct']:.3f} %"]
+    if zones:
+        w = p.get("worst_zone")
+        cells.append(f"{seg_short(w['segment'])} {w['zone']} {w['fill_pct']:.3f} %" if w else "")
+    cells.append(p["band"])
     return "| " + " | ".join(cells) + " |"
 
 
@@ -60,14 +64,32 @@ def plan_sections(doc: dict, p: dict, level: str = "###") -> list:
     out = []
     for seg in doc["scope"]:
         s = p["segments"][seg]
-        out += [f"{level} {seg_short(seg)}", "", f"Fit-out `{p['fitouts'][seg]}`.", "",
-                "| Tenant | From | Volume (l) | Mass (kg) | Confidence | Source |", "|---|---|---|---|---|---|"]
+        zoned = "zones" in s
+        out += [f"{level} {seg_short(seg)}", "", f"Fit-out `{p['fitouts'][seg]}`.", ""]
+        out += (["| Tenant | From | Zone | Volume (l) | Mass (kg) | Confidence | Source |", "|---|---|---|---|---|---|---|"] if zoned else
+                ["| Tenant | From | Volume (l) | Mass (kg) | Confidence | Source |", "|---|---|---|---|---|---|"])
         for r in l0.contents(doc, p["fitouts"], p["splits"], seg):
             src = (r["source"] or "").replace("|", "/")
-            out.append(f"| {_tenant_name(r)} | {r['from']} | {r['volume_l']:.4f} | {r['mass_kg']:.3f} | {r['confidence']} | {src} |")
+            zone = f" {r.get('zone') or 'none'} |" if zoned else ""
+            out.append(f"| {_tenant_name(r)} | {r['from']} |{zone} {r['volume_l']:.4f} | {r['mass_kg']:.3f} | {r['confidence']} | {src} |")
         out += ["", f"Fill {s['fill_pct']:.3f} % of {s['usable_l']} l ({s['band']}); mass {s['mass_kg']:.3f} kg against the sheet's "
                     f"{s['sheet_mass_kg']:.3f} kg ({s['mass_diff_kg']:+.3f} kg); estimates are {s['estimate_share_pct']:.1f} % of the volume"
                     + (f"; heat {s['heat_w']:g} W." if s["heat_w"] else "."), ""]
+        if zoned:
+            zd = doc["zones"][seg]
+            out += [f"Zones of {seg_short(seg)} (bodyplan/zones.yaml, read from `{zd['file']}` with "
+                    + ", ".join(f"{k} {v}" for k, v in sorted(zd["params"].items())) + "):", "",
+                    "| Zone | Usable (l) | Tenants (l) | Fill | Band | If every unzoned tenant went here |", "|---|---|---|---|---|---|"]
+            for zid, z in s["zones"].items():
+                band_txt = z["band"] + (" (filled solid: clear to 100 %)" if z.get("banded") is False else "")
+                out.append(f"| {zid} | {z['usable_l']:g} | {z['volume_l']:.4f} | {z['fill_pct']:.3f} % | {band_txt} | "
+                           f"{z['fill_if_unzoned_pct']:.3f} % |")
+            uses = [(zid, zd["zones"][zid]["use"]) for zid in s["zones"] if "use" in zd["zones"][zid]]
+            if uses:
+                out += [""] + [f"- {zid}: {u}" for zid, u in uses]
+            walls = f" The wall ({', '.join(zd['walls'])}) is left out of every zone's room and of the unzoned tenants." if zd["walls"] else ""
+            out += ["", f"Tenants with no zone: {s['unzoned_l']:.4f} l; they count against the segment only. The last column is not banded."
+                    + walls, ""]
     if p["blocked"]:
         out += ["Blocked by the single-part screen: " + "; ".join(
             f"{b['tenant']} ({b['from']}, {' x '.join(f'{e:g}' for e in b['extents_mm'])} mm) does not fit {seg_short(b['segment'])}'s "
@@ -123,7 +145,9 @@ def status_md(doc: dict) -> str:
         out += ["No body plan: some subject has no split that every fit-out it involves can host.", ""]
     else:
         vary_seg, vary_sub, fixed = _varying(doc)
-        head = ["Rank", "Body plan", *[seg_short(s) for s in vary_seg], *[seg_short(s) for s in vary_sub], "Worst segment", "Fill", "Band"]
+        zones = any("worst_zone" in p for p in doc["plans"])
+        head = ["Rank", "Body plan", *[seg_short(s) for s in vary_seg], *[seg_short(s) for s in vary_sub], "Worst segment", "Fill",
+                *(["Worst zone"] if zones else []), "Band"]
         live = [p for p in doc["plans"] if p["band"] in ("clear", "tight")]
         parked = [p for p in doc["plans"] if p["band"] not in ("clear", "tight")]
         if fixed:
@@ -131,14 +155,14 @@ def status_md(doc: dict) -> str:
         if doc["open_ports"]:
             out += [ports_caveat(doc), ""]
         if live:
-            out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + [_plan_row(p, vary_seg, vary_sub) for p in live] + [""]
+            out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + [_plan_row(p, vary_seg, vary_sub, zones) for p in live] + [""]
         else:
             out += ["No body plan is clear or tight.", ""]
         if parked:
             least = sorted(parked, key=lambda p: (p["worst_fill_pct"], p["mean_fill_pct"], p["id"]))[:5]
             out += [f"{len(parked)} body plan{'s are' if len(parked) > 1 else ' is'} parked (over {_pct(pol['fill_tight'])} % or blocked); "
                     f"the {len(least)} least full, next to try:", "",
-                    "| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + [_plan_row(p, vary_seg, vary_sub) for p in least] + [""]
+                    "| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + [_plan_row(p, vary_seg, vary_sub, zones) for p in least] + [""]
     # ---- 3. leader
     out += ["## The leading body plan", ""]
     if doc["plans"]:

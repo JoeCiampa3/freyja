@@ -22,6 +22,7 @@ The sheet-to-model pipeline, load simulations, body envelope, system model and C
 
 - [roadmap/STATUS.md](roadmap/STATUS.md): counts and what is workable now. `python tools/fy roadmap serve` opens the local viewer.
 - [docs/memos/](docs/memos/): numbered checkpoint reports. The highest number is the latest.
+- [docs/levers.md](docs/levers.md): the constraints that could be relaxed when parts don't fit, what each buys and costs, and what v1 has given up so far.
 - [sim/runs/ENVELOPE.md](sim/runs/ENVELOPE.md): worst-case load per joint, with what it does not cover.
 
 ## Method
