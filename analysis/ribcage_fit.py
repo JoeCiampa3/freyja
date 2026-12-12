@@ -12,6 +12,10 @@ shoulder planes); this reproduces data/envelope/thorax.yaml's inner_volume_l.t5 
 hull of the cage bones (ribs, costal cartilage, sternum) within 8 mm of that height. "Frame" is the cage plus the vertebrae, grown by t mm on every
 face for t = 0, 2, 3, 4 (real ribs are thin; a printed or machined rib needs more section).
 
+Heights (memo 112c, Joe's choice of 2026-12-12): the source's femoral head, T12/L1 disc and C7/T1 disc map to Freyja's HJC height, the T12/L1
+height that data/skeleton/tjc_audit.json estimates without the TJC (the mean of three), and the CJC height. Memo 108 mapped T12/L1 to the TJC,
+which is Dumas's thorax/abdomen boundary at the 10th-rib level, about L1/L2, not T12/L1 (memo 112b); the model's TJC is unchanged.
+
 Writes data/skeleton/ribcage_fit.json (generated, banner keys, no timestamps), data/skeleton/ribcage_fit.png, and the fitted bones (the wide rule)
 as cad/workbench/mesh/ribcage/freyja-ribcage-<group>.obj, decimated to 2 mm, for Insert Mesh (mm, at the origin) in the workbench document.
 """
@@ -34,6 +38,7 @@ from skeleton import fit, geometry as g  # noqa: E402
 MESH = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
 PARAMS = "cad/workbench/params.json"
 THORAX = "data/envelope/thorax.yaml"
+AUDIT = "data/skeleton/tjc_audit.json"
 OUT_JSON = "data/skeleton/ribcage_fit.json"
 OUT_PNG = "data/skeleton/ribcage_fit.png"
 OUT_MESH = "cad/workbench/mesh/ribcage"
@@ -62,7 +67,7 @@ def load(root: Path, source: Path):
 
 def inputs_hash(root: Path, source: Path) -> str:
     h = hashlib.sha256()
-    for rel in (MESH, PARAMS, THORAX, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "analysis/ribcage_fit.py"):
+    for rel in (MESH, PARAMS, THORAX, AUDIT, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "analysis/ribcage_fit.py"):
         h.update((root / rel).read_bytes())
     for k in sorted(fit.PARTS):
         h.update((source / f"{k}.stl").read_bytes())
@@ -201,8 +206,9 @@ def run(root: Path, source: Path) -> dict:
     src = {k: v for k, v in parts.items()}
     d = fit.disc_centres(src)
     fem = fit.head_centre(src["FMA24474"][0])[0]
+    t12_y = json.loads((root / AUDIT).read_text())["mean_t12_l1_height_mm"]
     hmap = fit.HeightMap(bp=[float(fem[1]), float(d["t12_l1"][1]), float(d["c7_t1"][1])],
-                         fr=[prm["hjc_y"], prm["tjc_y"], prm["cjc_y"]])
+                         fr=[prm["hjc_y"], float(t12_y), prm["cjc_y"]])
     cage_src = np.vstack([v for k, (v, _) in src.items() if fit.PARTS[k][1] in fit.FRAME])
     st = fit.stations(fr_skin, skin_bp, cage_src, hmap, STATIONS)
     czb = float(np.median([fit.body_centre(src[k][0])[2] for k in fit.SPINE_ORDER]))
@@ -214,7 +220,8 @@ def run(root: Path, source: Path) -> dict:
                       "attribution": "data/skeleton/ATTRIBUTION.md", "parts": len(fit.PARTS)},
            "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json)",
            "height_map": {"bodyparts3d_mm": [round(x, 2) for x in hmap.bp], "freyja_mm": [round(x, 3) for x in hmap.fr],
-                          "landmarks": ["femoral head centre / hjc_y", "T12/L1 disc / tjc_y", "C7/T1 disc / cjc_y"]},
+                          "landmarks": ["femoral head centre / hjc_y", "T12/L1 disc / data/skeleton/tjc_audit.json mean_t12_l1_height_mm",
+                                        "C7/T1 disc / cjc_y"]},
            "constants": {"arm_halfwidth_mm": fit.ARM_HALFWIDTH_MM, "smooth_stations": fit.SMOOTH_STATIONS, "station_step_mm": 10.0,
                          "grid_mm": GRID.h, "shell_mm": SHELL_MM, "hull_half_mm": HULL_HALF_MM, "decimate_mm": DECIMATE_MM},
            "planes_mm": {k: [round(a, 2), round(b, 2)] for k, (a, b) in planes.items()},
