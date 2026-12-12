@@ -1,6 +1,7 @@
 # BodyParts3D attribution
 
-The bones fitted by `analysis/ribcage_fit.py`, and every mesh it writes under `cad/workbench/mesh/ribcage/`, are derived from:
+The bones fitted by `analysis/ribcage_fit.py` and `analysis/torso_skeleton_fit.py`, and every mesh they write under `cad/workbench/mesh/ribcage/` and
+`cad/workbench/mesh/skeleton/`, are derived from:
 
 BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan
 (https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Version 3.0 (20110915), one adult male; the binary STL conversion of
@@ -14,5 +15,7 @@ of the meshes under the same licence. The fitted meshes stay out of git and out 
 these meshes as a reference is likely new work rather than an adaptation of them, but that is a reading, not legal advice: check with
 Joe before anything here is published or sent outside the project.
 
-The raw STL files stay outside the repo (CLAUDE.md rule 8): pass their folder to `analysis/ribcage_fit.py --source`.
-The script reads the 67 parts listed in `tools/skeleton/fit.py` (`PARTS`), skin included.
+The raw STL files stay outside the repo (CLAUDE.md rule 8): pass their folder to `analysis/ribcage_fit.py --source` (and to
+`analysis/torso_skeleton_fit.py --source`). The first reads the 67 parts listed in `tools/skeleton/fit.py` (`PARTS`), skin included; the second
+reads those and the 22 more listed in `tools/skeleton/torso.py` (`PARTS`: L2 to L5 and 18 intervertebral discs; the hip bones, sacrum and femurs
+are already in the first list).

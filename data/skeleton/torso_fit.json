@@ -1,0 +1,493 @@
+{
+ "against_model": {
+  "anterior_pelvic_plane_tilt_deg": -4.6,
+  "asis_r_fitted_minus_model_mm": [
+   -9.2,
+   20.9,
+   0.2
+  ],
+  "asis_r_fitted_mm": [
+   76.2,
+   967.5,
+   125.4
+  ],
+  "asis_r_model_mm": [
+   85.3,
+   946.6,
+   125.3
+  ],
+  "hjc_from_fitted_asis_midpoint_mm": {
+   "ap": -56.3,
+   "hara_ap": -48.26,
+   "hara_ap_pi": 11.42,
+   "hara_vertical": -80.15,
+   "hara_vertical_pi": 10.66,
+   "lateral": 90.3,
+   "vertical": -93.2
+  },
+  "inter_asis_mm": 254.0,
+  "inter_asis_model_mm": 250.6,
+  "k": 1.052736,
+  "ljc_hjc_length_mismatch_mm": -0.00023,
+  "model_asis_skin_depth_mm": 13.1,
+  "mpsis_fitted_minus_model_mm": [
+   41.5,
+   -21.6,
+   -0.7
+  ],
+  "mpsis_fitted_mm": [
+   -74.0,
+   967.6,
+   -0.7
+  ],
+  "mpsis_model_mm": [
+   -115.5,
+   989.3,
+   0.0
+  ],
+  "pelvic_depth_mm": {
+   "dumas_x_k": 205.6,
+   "fitted": 150.0,
+   "hara_sd": 7.0,
+   "hara_women": 147.5
+  },
+  "pelvis_turn_zero_pose_to_mesh_deg": -12.0
+ },
+ "bone": {
+  "cartilage": {
+   "abdomen_t5_l": 0.0191,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.0,
+   "pelvis_t5_l": 0.0
+  },
+  "discs": {
+   "abdomen_t5_l": 0.0395,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.0,
+   "pelvis_t5_l": 0.0024
+  },
+  "femurs": {
+   "abdomen_t5_l": 0.0,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.0,
+   "pelvis_t5_l": 0.0549
+  },
+  "lumbar": {
+   "abdomen_t5_l": 0.1351,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.7,
+   "pelvis_t5_l": 0.0
+  },
+  "pelvis": {
+   "abdomen_t5_l": 0.1176,
+   "outside_skin_ml": 33.0,
+   "outside_t5_shell_ml": 36.2,
+   "pelvis_t5_l": 0.5859
+  },
+  "ribs": {
+   "abdomen_t5_l": 0.0194,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.0,
+   "pelvis_t5_l": 0.0
+  },
+  "spine": {
+   "abdomen_t5_l": 0.0218,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.0,
+   "pelvis_t5_l": 0.0
+  }
+ },
+ "constants": {
+  "above_head_mm": 40.0,
+  "decimate_mm": 2.0,
+  "dumas_pelvis_length_mm": 107.0,
+  "grid_mm": 2.0,
+  "midline_mm": 15.0,
+  "shell_mm": 5.0
+ },
+ "femur_map": {
+  "l": {
+   "scale": 1.0198,
+   "turn_deg": 11.0
+  },
+  "r": {
+   "scale": 1.0196,
+   "turn_deg": 11.0
+  }
+ },
+ "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
+ "generated_by": "analysis/torso_skeleton_fit.py",
+ "inputs": "sha256:829169285220",
+ "landmarks": {
+  "asis_l": {
+   "mm": [
+    75.9,
+    970.2,
+    -128.6
+   ],
+   "skin_depth_mm": 9.8
+  },
+  "asis_r": {
+   "mm": [
+    76.2,
+    967.5,
+    125.4
+   ],
+   "skin_depth_mm": 12.9
+  },
+  "crest_lateral_l": {
+   "mm": [
+    34.6,
+    992.8,
+    -144.2
+   ],
+   "skin_depth_mm": -3.8
+  },
+  "crest_lateral_r": {
+   "mm": [
+    35.5,
+    991.8,
+    142.0
+   ],
+   "skin_depth_mm": -1.4
+  },
+  "crest_top_l": {
+   "mm": [
+    -16.4,
+    1030.4,
+    -105.1
+   ],
+   "skin_depth_mm": -4.4
+  },
+  "crest_top_r": {
+   "mm": [
+    -15.9,
+    1029.9,
+    103.4
+   ],
+   "skin_depth_mm": -2.9
+  },
+  "greater_trochanter_l": {
+   "mm": [
+    17.3,
+    855.2,
+    -155.7
+   ],
+   "skin_depth_mm": 12.0
+  },
+  "greater_trochanter_r": {
+   "mm": [
+    15.8,
+    855.3,
+    155.7
+   ],
+   "skin_depth_mm": 11.9
+  },
+  "psis_l": {
+   "mm": [
+    -74.0,
+    968.1,
+    -50.5
+   ],
+   "skin_depth_mm": -6.1
+  },
+  "psis_r": {
+   "mm": [
+    -73.9,
+    967.2,
+    49.1
+   ],
+   "skin_depth_mm": -5.6
+  },
+  "sacrum_posterior": {
+   "mm": [
+    -76.2,
+    896.4,
+    -11.2
+   ],
+   "skin_depth_mm": 2.8
+  },
+  "spinous_L1": {
+   "mm": [
+    -13.9,
+    1066.5,
+    -0.7
+   ],
+   "skin_depth_mm": 10.6
+  },
+  "spinous_L2": {
+   "mm": [
+    -31.0,
+    1043.5,
+    -1.4
+   ],
+   "skin_depth_mm": 0.1
+  },
+  "spinous_L3": {
+   "mm": [
+    -41.7,
+    1023.1,
+    -1.7
+   ],
+   "skin_depth_mm": -1.8
+  },
+  "spinous_L4": {
+   "mm": [
+    -47.6,
+    1005.0,
+    -0.5
+   ],
+   "skin_depth_mm": 1.0
+  },
+  "spinous_L5": {
+   "mm": [
+    -55.3,
+    988.4,
+    -0.8
+   ],
+   "skin_depth_mm": 0.7
+  },
+  "symphysis_l": {
+   "mm": [
+    84.0,
+    868.6,
+    -15.9
+   ],
+   "skin_depth_mm": 28.7
+  },
+  "symphysis_r": {
+   "mm": [
+    84.4,
+    868.2,
+    14.7
+   ],
+   "skin_depth_mm": 28.3
+  }
+ },
+ "literature": {
+  "hara2016_at_1700_mm": {
+   "ap_mm": -48.26,
+   "ap_pi_mm": 11.42,
+   "depth_mm": 147.5,
+   "depth_sd_mm": 7.0,
+   "vertical_mm": -80.15,
+   "vertical_pi_mm": 10.66
+  },
+  "hay2015_lumbar_mm": {
+   "mean": 179.0,
+   "n": 77,
+   "sd": 13.0,
+   "what": "straight length of the lumbar curve, about T12 to S1, CT, women"
+  },
+  "town2023_soft_tissue_mm": {
+   "greater_trochanter": [
+    35.3,
+    38.4
+   ],
+   "greater_trochanter_sd": [
+    14.6,
+    14.9
+   ],
+   "iliac_crest": [
+    21.3,
+    24.8
+   ],
+   "iliac_crest_sd": [
+    11.2,
+    12.2
+   ],
+   "what": "horizontal soft tissue over the most lateral point, DXA, 37 women and 37 men aged under 40, left and right"
+  }
+ },
+ "lumbar": {
+  "blend_mm": {
+   "y_bottom_source": 918.6,
+   "y_top_source": 1051.5
+  },
+  "body_height_ratio": {
+   "L1": 0.877,
+   "L2": 0.769,
+   "L3": 0.776,
+   "L4": 0.755,
+   "L5": 0.691
+  },
+  "ljc_mm": [
+   -1.4,
+   979.0,
+   0.0
+  ],
+  "min_vertical_stretch": 0.73,
+  "t12_l1_fitted_mm": [
+   38.7,
+   1105.6,
+   -0.0
+  ],
+  "t12_l1_to_ljc_mm": {
+   "fitted": 132.8,
+   "hay2015_women": {
+    "mean": 179.0,
+    "n": 77,
+    "sd": 13.0,
+    "what": "straight length of the lumbar curve, about T12 to S1, CT, women"
+   },
+   "source": 165.0,
+   "source_at_pelvis_scale": 178.2
+  }
+ },
+ "memo108_warp": {
+  "height_map_bodyparts3d_mm": [
+   820.14,
+   1083.3,
+   1384.96
+  ],
+  "rule": "wide",
+  "unchanged": "C7 to L1, ribs, cartilage, sternum, girdle: the memo 108 vertices exactly"
+ },
+ "meshes": {
+  "discs": {
+   "file": "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj",
+   "parts": 18,
+   "sha256_12": "652923324cdf",
+   "triangles": 23284
+  },
+  "femurs": {
+   "file": "cad/workbench/mesh/skeleton/freyja-skeleton-femurs.obj",
+   "parts": 2,
+   "sha256_12": "46b6c6612244",
+   "triangles": 19303
+  },
+  "lumbar": {
+   "file": "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj",
+   "parts": 4,
+   "sha256_12": "6ae68b6c383a",
+   "triangles": 18178
+  },
+  "pelvis": {
+   "file": "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj",
+   "parts": 3,
+   "sha256_12": "7e1316bf3946",
+   "triangles": 33414
+  }
+ },
+ "pelvis_map": {
+  "anchors_freyja_mm": {
+   "hjc_l": [
+    20.6,
+    874.2,
+    -87.8
+   ],
+   "hjc_r": [
+    20.6,
+    874.2,
+    87.8
+   ],
+   "ljc": [
+    -1.4,
+    979.0,
+    0.0
+   ]
+  },
+  "anchors_source_mm": {
+   "hjc_l": [
+    92.9,
+    820.0,
+    -80.1
+   ],
+   "hjc_r": [
+    92.9,
+    820.1,
+    81.4
+   ],
+   "ljc": [
+    81.8,
+    918.6,
+    -0.1
+   ]
+  },
+  "residual_mm": {
+   "hjc_l": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hjc_r": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ljc_by_disc": [
+    0.0,
+    0.0,
+    -0.8
+   ],
+   "ljc_by_pelvis": [
+    0.0,
+    0.0,
+    -0.8
+   ]
+  },
+  "scale_lateral": 1.0873,
+  "scale_sagittal": 1.0799,
+  "tilt_deg": 5.4
+ },
+ "pelvis_tilt_sensitivity": {
+  "forward_tilt_to_clear_deg": null,
+  "ljc_moves_mm": null,
+  "outside_at_fit": 910,
+  "outside_by_tilt": {
+   "0.0": 910,
+   "1.0": 834,
+   "10.0": 290,
+   "11.0": 285,
+   "12.0": 287,
+   "13.0": 301,
+   "14.0": 310,
+   "15.0": 326,
+   "2.0": 735,
+   "3.0": 639,
+   "4.0": 564,
+   "5.0": 509,
+   "6.0": 473,
+   "7.0": 409,
+   "8.0": 351,
+   "9.0": 323
+  },
+  "step_deg": 0.5,
+  "vertices": 15542
+ },
+ "schema": "torso-fit/1",
+ "segments": {
+  "abdomen": {
+   "inner_t5_l": 4.0804,
+   "ledger_t5_l": 4.0163,
+   "planes_mm": [
+    972.13,
+    1099.51
+   ]
+  },
+  "pelvis": {
+   "inner_t5_l": 5.1594,
+   "ledger_t5_l": 5.1156,
+   "planes_mm": [
+    874.23,
+    972.13
+   ]
+  }
+ },
+ "source": {
+  "attribution": "data/skeleton/ATTRIBUTION.md",
+  "licence": "CC BY-SA 2.1 JP",
+  "name": "BodyParts3D v3.0 (20110915)",
+  "parts_added": 27,
+  "subject": "one adult Japanese male"
+ },
+ "waist": {
+  "freyja_halfwidth_mm": 103.3,
+  "freyja_minus_carried_mm": 19.7,
+  "freyja_mm": 1080.0,
+  "source_halfwidth_mm": 139.9,
+  "source_mm": 1030.0,
+  "source_waist_carried_by_fit_mm": 1060.3,
+  "source_waist_level": "L2"
+ }
+}

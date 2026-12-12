@@ -38,6 +38,7 @@ Rank: Joe's order, where 1 is pulled first. "–" means not ranked yet.
 | – | Battery size and place | In the abdomen | A smaller pack (2P instead of 3P or 4P) frees abdomen room | Run time | body plans memo 107 |
 | – | Mass budget | 65 kg target, checked loosely | Moving mass between segments is the first lever; it is cheap while the whole-body centre of mass shifts little | Load and actuator demand rise with mass | Joe, 2026-12-10 |
 | – | v1 performance specs | Arm speed, gait speed, actuator demand as specified | Smaller actuators, fewer units | What v1 can do. Joe wants each step recorded here, so it can't become an uncontrolled slide. | Joe, 2026-12-10 |
+| – | Where the thoracic joint sits on the spine | The model's TJC (Dumas 2015's abdomen, 121 mm x k) sits at the fitted T12/L1, so the lumbar column from the LJC is 133 mm: the vertebrae are squashed to about 75 % of their height | An anatomical lumbar column (178 mm for this pelvis; women 179 ± 13 mm, Hay 2015) gives the lumbar zone about 45 mm more height for the waist joints and the spine mechanism | The thorax gets about 45 mm shorter between its joints: chest room, the ribcage fit of memo 108 and the cage zones move with it, and the trunk joints of record 0040 change | memo 112 |
 | – | The body's outer form | A hard constraint (README) | Everything | The look and proportions. Last resort, Joe only. | README |
 
 ## Pulled
