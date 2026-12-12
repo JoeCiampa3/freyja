@@ -211,6 +211,11 @@
             "string",
             "null"
           ]
+        },
+        "zone": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "optional: a zone the segment declares in bodyplan/zones.yaml (body plans brief 1b); none counts against the segment only"
         }
       }
     },

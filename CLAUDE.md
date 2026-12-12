@@ -6,8 +6,10 @@ Tracks. **Ariadne** is the digital thread: the pipeline from the sheet to the mo
 
 Agents. Sessions run as one of four roles with charters in `docs/agents/`: Hephaestus (builder, the default for a brief), Daedalus (researcher, one thread per goal, goals in `docs/briefs/daedalus/`, branches `exp/daedalus-*`, status in `experiments/<id>/status.json`), Athena (referee, a subagent Daedalus starts only through `fy agents package`) and Heimdall (read-only auditor, `docs/audits/`). Read your charter after this file. A Remote Control session on Joe's PC works in its own worktree and starts heavy work only after `tools/agents/wait-idle.ps1`. Nothing on an `exp/daedalus-*` branch merges to main except through a Hephaestus integration brief.
 
+Levers. `docs/levers.md` lists the constraints that could be relaxed when a fit fails, what each would buy and cost, and Joe's ranking. When you find a new lever, add it there with its number and source. Never pull one: Joe decides.
+
 Current Ariadne brief: `docs/briefs/ariadne/actuator-map-brief.md`.
-Current architecture brief: `docs/briefs/architecture/body-plans-brief1.md`.
+Current architecture brief: `docs/briefs/architecture/cage-zones-brief1.md`.
 
 The prompt names which brief to execute; if it does not, ask. If the prompt gives a hash prefix, check `sha256sum` of the brief against it before starting; on a mismatch look for CRLF line endings, report the actual hash, and stop if it still differs. Never edit a brief; Joe overwrites them. Code updates the two `Current ... brief` lines above when the prompt or a brief names the current brief, and the timing figures in this file when a memo measures new ones; it changes nothing else here unless Joe asks.
 

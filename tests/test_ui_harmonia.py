@@ -76,3 +76,13 @@ def test_the_routes_are_parsed_and_formatted():
     logic = (REPO / "tools" / "ui" / "static" / "logic.js").read_text(encoding="utf-8")
     assert 'case "harmonia": return "#/harmonia" + (r.item ? "/" + enc(r.item) : "");' in logic
     assert re.search(r'harmonia: "harmonia"', logic)
+
+
+def test_the_tab_draws_a_segments_zones_from_the_build():
+    """Body plans brief 1b: the zones come from level0.json as built (the script computes no fill), drawn only for a segment that has them."""
+    js = (REPO / "tools" / "ui" / "static" / "harmonia.js").read_text(encoding="utf-8")
+    assert "function zoneBlock(" in js and "if (!s.zones) return null;" in js
+    for key in ("fill_if_unzoned_pct", "unzoned_l", "d.zones", "zd.walls"):
+        assert key in js, key
+    status, body = harmoniaview.board_doc(REPO)
+    assert status == 200 and "inside-cage" in body["level0"]["zones"]["seg.thorax"]["zones"]

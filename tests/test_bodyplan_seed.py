@@ -18,10 +18,13 @@ from testkit.attest import json_differences  # noqa: E402
 
 LEDGERS = {"thorax": (14.4257, 17.095), "abdomen": (4.0163, 2.665), "pelvis": (5.1156, 9.49)}
 
-# (spine modules, battery, compute) -> (thorax, abdomen, pelvis fill %, band): the brief's appendix, moved by memo 108's allowances (Joe's
-# choice, 2026-12-10): the thorax frame 1.5 -> 1.76 l adds 0.26 / 14.4257 = 1.8024 points to every thorax fill, the abdomen's new lower ribs
-# 0.11 l add 0.11 / 4.0163 = 2.7388 points to every abdomen fill (hand-checked on rows 1 and 5: 73.854 + 1.802 = 75.656, 19.919 + 2.739 = 22.658).
-D_T, D_A = 0.26 / 14.4257 * 100, 0.11 / 4.0163 * 100
+# (spine modules, battery, compute) -> (thorax, abdomen, pelvis fill %, band): the brief's appendix, moved by the frame allowances Joe chose
+# (memo 109b, 2026-12-11: bone-sized ribs 7 mm under the skin): the thorax frame 1.5 -> 1.06 l takes 0.44 / 14.4257 = 3.0501 points off every
+# thorax fill, the abdomen's lower ribs 0.04 l add 0.04 / 4.0163 = 0.9959 points to every abdomen fill (hand-checked on rows 1 and 5:
+# 73.854 - 3.050 = 70.804, 19.919 + 0.996 = 20.915).
+# Joe's card of 2026-12-12 (memo 109c): the breasts are the chest's fall stroke, so the chest stroke's 0.6 l leaves the thorax budget (its 0.4 kg
+# mass claim stays, in the breast zone): a further 0.6 / 14.4257 = 4.1592 points off every thorax fill (row 1: 70.804 - 4.159 = 66.645).
+D_T, D_A = -(0.44 + 0.6) / 14.4257 * 100, 0.04 / 4.0163 * 100
 APPENDIX = {
     ("all-thorax", "abdomen", "carrier-thorax"): (73.854, 59.756, 65.686),
     ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"): (68.873, 59.756, 79.734),
@@ -33,9 +36,14 @@ APPENDIX = {
     ("all-thorax", "thorax", "devkit-thorax"): (90.121, 19.919, 65.686),
 }
 ALL_PELVIS_THORAX = (66.535, 71.710, 55.443, 60.619)   # the four all-pelvis plans' thorax fills on main b53e159 (they were a 55.4 to 71.7 range)
-BANDS = ["tight", "tight", "tight", "tight", "tight", "over", "over", "over"]
+BANDS = ["clear", "tight", "tight", "clear", "tight", "tight", "tight", "tight"]
 EXPECTED = {k: (t + D_T, a + D_A, pv, b) for (k, (t, a, pv)), b in zip(APPENDIX.items(), BANDS)}
-ORDER = list(EXPECTED)          # ranks 1 to 8, then the four all-pelvis plans
+# ranks 1 to 8 (then the four all-pelvis plans): by band, then worst-segment fill (66.645, 71.821 clear; 77.736; four plans tie on the
+# pelvis's 79.734 and go by mean fill; 82.912), as level 0 ranks (memo 109c)
+ORDER = [("all-thorax", "abdomen", "carrier-thorax"), ("all-thorax", "abdomen", "devkit-thorax"),
+         ("all-thorax", "thorax", "carrier-thorax"), ("thorax-pair-pelvis-one", "thorax", "carrier-thorax"),
+         ("thorax-pair-pelvis-one", "thorax", "devkit-thorax"), ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"),
+         ("thorax-pair-pelvis-one", "abdomen", "devkit-thorax"), ("all-thorax", "thorax", "devkit-thorax")]
 TOL_PP = 0.01                   # G3: percentage points of fill (the brief's gate)
 
 
@@ -61,7 +69,7 @@ def test_g1_the_seed_validates():
 
 
 def test_g2_twelve_body_plans_in_the_expected_bands(fresh):
-    assert fresh["counts"] == {"plans": 12, "clear": 0, "tight": 5, "over": 7, "blocked": 0}
+    assert fresh["counts"] == {"plans": 12, "clear": 2, "tight": 6, "over": 4, "blocked": 0}
     assert fresh["scope"] == ["seg.abdomen", "seg.pelvis", "seg.thorax"]
 
 
@@ -83,8 +91,8 @@ def test_g3_the_fills_match_the_appendix(fresh):
 def test_g3_the_appendix_masses(fresh):
     by = {key(p): p for p in fresh["plans"]}
     m = lambda k: tuple(by[k]["segments"][s]["mass_kg"] for s in ("seg.thorax", "seg.abdomen", "seg.pelvis"))
-    assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.16, 1.75, 6.45)
-    assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.86, 5.05, 6.45)
+    assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.16, 1.65, 6.45)      # lower ribs 0.15 -> 0.05 kg (memo 109b)
+    assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.86, 4.95, 6.45)
 
 
 def test_the_open_ports_are_the_shoulder_the_neck_and_the_hip(fresh):
@@ -104,3 +112,43 @@ def test_the_committed_files_match_a_fresh_build(fresh):
     assert not diffs, f"{level0.OUT_JSON} is stale: run `python tools/fy bodyplan build`; first differences: {diffs[:5]}"
     assert (ROOT / level0.OUT_MD).read_text(encoding="utf-8") == render.status_md(fresh), \
         f"{level0.OUT_MD} is stale: run `python tools/fy bodyplan build`"
+
+
+# ---- body plans brief 1b: the thorax's zones. G2 (memo 108's hand sums to 0.1 %) was met on the memo 109 zones at f38d578: inside 82.457 %
+# if every unzoned tenant went there = 6.0597 / 7.3489. Memo 109b moved the zones to Joe's choice of 2026-12-11 (bone-sized ribs 7 mm under
+# the skin, the outer band split into shoulder, breast, back and rib cover); the hand sums below are on those zones.
+
+LEADER = {"inside-cage": {"compute": 0.726, "cooling": 0.6, "spine-module": 2.1559, "spine-drivetrain": 0.5, "harness": 0.15, "comms-imu": 0.05},
+          "shoulder": {"pitch-unit": 0.4443, "fall-sweep": 0.6}, "breast": {"breast-padding": 0.8, "chest-fall-zone": 0.0}, "back": {"catch-rig-hardpoint": 0.05},
+          "rib-cover": {}}
+UNZONED = {"neck-unit": 0.9892, "roll-unit": 0.8886, "back-fall-zone": 0.6}   # Joe has placed none of them yet
+TOL_ZONE_PCT = 0.1                                          # the brief's G2 tolerance, percent of the hand sum
+
+
+def test_the_zones_read_joes_cover_and_rib_size_and_split_the_whole_cage_room():
+    cover = json.loads((ROOT / "data" / "skeleton" / "cage_cover.json").read_text(encoding="utf-8"))["cover"]["7"]
+    z = level0.build_doc(load.load(ROOT), None)["zones"]["seg.thorax"]
+    assert z["params"] == {"cover": 7, "frame_mm": 0} and z["walls"] == ["frame"]
+    u = {k: v["usable_l"] for k, v in z["zones"].items()}
+    assert u["inside-cage"] == cover["volumes"]["t0"]["cavity_l"]
+    assert sum(u.values()) - u["inside-cage"] == pytest.approx(cover["volumes"]["t0"]["outside_cage_l"], abs=2e-4)
+    assert z["zones"]["breast"]["banded"] is False
+
+
+def test_g2_the_leaders_zone_fills_equal_the_hand_sums(fresh):
+    s = fresh["plans"][0]["segments"]["seg.thorax"]
+    z = fresh["zones"]["seg.thorax"]["zones"]
+    close = lambda got, want: abs(got - want) <= TOL_ZONE_PCT / 100 * max(want, 1e-9)
+    unz = sum(UNZONED.values())
+    assert close(s["unzoned_l"], unz)
+    for zid, tenants in LEADER.items():
+        want = 100 * sum(tenants.values()) / z[zid]["usable_l"]
+        assert close(s["zones"][zid]["fill_pct"], want), (zid, s["zones"][zid]["fill_pct"], want)
+        assert close(s["zones"][zid]["fill_if_unzoned_pct"], want + 100 * unz / z[zid]["usable_l"]), zid
+    assert fresh["plans"][0]["band"] == "clear"
+
+
+def test_the_zones_change_no_band_on_the_seed(fresh):
+    """Every plan's band is still its worst segment's: no zone of the seed is worse than the thorax as a whole."""
+    for p in fresh["plans"]:
+        assert p["band"] == max((s["band"] for s in p["segments"].values()), key=level0.BANDS.index)

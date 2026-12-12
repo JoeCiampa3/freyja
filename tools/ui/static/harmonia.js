@@ -4,6 +4,8 @@
  *   #/harmonia          what the system is, the counts, every body plan ranked with its segment fills drawn against the clear and tight
  *                       lines, the leading plan, what decides the ranking, the fit-outs and splits, the open ports and problems
  *   #/harmonia/<id>     one body plan (bp.), fit-out (fo.) or split (sp.): its segment tables or its definition and the plans that use it
+ * A segment with zones (bodyplan/zones.yaml, body plans brief 1b: the thorax inside and outside the ribcage) also shows each zone's fill
+ * against the same lines, the zone of every tenant, and the fill a zone would reach if every tenant with no zone went there.
  * app.js hands render() its page kit (U); nothing here keeps state between pages, and nothing here computes a fill: every number is the
  * build's.
  */
@@ -52,6 +54,24 @@
     return link(U, r.from, r.from);
   }
 
+  /** A segment's zones: one bar per zone, then what is not yet in a zone. Nothing here when the segment declares none. */
+  function zoneBlock(U, d, s, seg) {
+    const { h } = U;
+    if (!s.zones) return null;
+    const zd = d.zones[seg];
+    return h("div", { class: "hzones", "data-zones": seg },
+      h("p", { class: "small" }, h("b", null, "Zones"), " (bodyplan/zones.yaml, read from ", h("code", null, zd.file), " with " +
+        Object.entries(zd.params).map(([k, v]) => k + " " + v).join(", ") + "):"),
+      ...Object.entries(s.zones).map(([zid, z]) => h("div", { class: "hzone" },
+        h("span", { class: "small", title: zd.zones[zid].at + (zd.zones[zid].use ? " · may hold: " + zd.zones[zid].use : "") },
+          zid + " ", pill(U, z.band), " " + fmt(z.volume_l, 3) + " of " + z.usable_l + " l" + (z.banded === false ? " (filled solid)" : "")),
+        fillBar(U, z.fill_pct, z.band, d.policy, false),
+        h("span", { class: "muted small" }, " " + fmt(z.fill_if_unzoned_pct, 1) + " % if every unzoned tenant went here" +
+          (zd.zones[zid].use ? " · may hold: " + zd.zones[zid].use : "")))),
+      h("p", { class: "muted small" }, fmt(s.unzoned_l, 3) + " l of tenants have no zone yet; they count against the segment only" +
+        (zd.walls.length ? "; the wall (" + zd.walls.join(", ") + ") is in neither zone's room." : ".")));
+  }
+
   /** The segment tables of one body plan. */
   function planDetail(U, d, p) {
     const { h } = U;
@@ -65,10 +85,11 @@
         h("p", { class: "small" }, fmt(s.volume_l, 3) + " l of " + s.usable_l + " l usable (" + fmt(s.fill_pct, 3) + " %); mass " + fmt(s.mass_kg, 3) +
           " kg against the sheet's " + fmt(s.sheet_mass_kg, 3) + " kg (" + signed(s.mass_diff_kg, 3) + " kg); " + fmt(s.estimate_share_pct, 0) +
           " % of the volume is estimates" + (s.heat_w ? "; " + s.heat_w + " W of heat" : "") + "."),
+        zoneBlock(U, d, s, seg),
         h("table", { class: "hplan" },
-          h("thead", null, h("tr", null, ["Tenant", "From", "Volume (l)", "Mass (kg)", "Confidence", "Source"].map((c) => h("th", null, c)))),
+          h("thead", null, h("tr", null, ["Tenant", "From", ...(s.zones ? ["Zone"] : []), "Volume (l)", "Mass (kg)", "Confidence", "Source"].map((c) => h("th", null, c)))),
           h("tbody", null, rows.map((r) => h("tr", { class: r.confidence === "estimate" ? "est" : null },
-            h("td", null, tenantName(r)), h("td", null, fromCell(U, r)), h("td", { class: "num" }, fmt(r.volume_l, 3)),
+            h("td", null, tenantName(r)), h("td", null, fromCell(U, r)), ...(s.zones ? [h("td", null, r.zone || "—")] : []), h("td", { class: "num" }, fmt(r.volume_l, 3)),
             h("td", { class: "num" }, fmt(r.mass_kg, 3)), h("td", null, r.confidence), h("td", { class: "muted small" }, r.source || ""))))));
     });
     const c = p.com_shift_mm;
@@ -124,6 +145,7 @@
     else if (!d.plans.length) table = h("p", { class: "muted" }, "No body plan.");
     else {
       const [vs, vj] = varying(d);
+      const zcols = Object.entries(d.zones || {}).flatMap(([s, zd]) => Object.keys(zd.zones).map((z) => [s, z]));
       const fixed = d.scope.filter((s) => !vs.includes(s)).map((s) => tail(s) + " " + short(d.plans[0].fitouts[s]))
         .concat(d.subjects_in_play.filter((s) => !vj.includes(s)).map((s) => tail(s) + " " + short(d.plans[0].splits[s])));
       table = [
@@ -131,11 +153,13 @@
         d.open_ports.length ? h("p", { class: "small" }, h("b", null, "Not counted: "), "whatever the splits put in " +
           [...new Set(d.open_ports.map((o) => tail(o.segment)))].sort().join(", ") + ", which have no fit-out yet (open ports, below). A split that moves hardware out of the scope therefore looks roomier here than it is.") : null,
         h("table", { class: "hrank" },
-          h("thead", null, h("tr", null, ["#", ...vs.map(tail), ...vj.map(tail), ...d.scope.map((s) => tail(s) + " fill"), "Band"].map((x) => h("th", null, x)))),
+          h("thead", null, h("tr", null, ["#", ...vs.map(tail), ...vj.map(tail), ...d.scope.map((s) => tail(s) + " fill"), ...zcols.map(([s, z]) => tail(s) + " " + z),
+            "Band"].map((x) => h("th", null, x)))),
           h("tbody", null, d.plans.slice(0, 200).map((p) => h("tr", { class: "b-row-" + p.band, "data-plan": p.id },
             h("td", null, link(U, p.id, String(p.rank))),
             ...vs.map((s) => h("td", null, short(p.fitouts[s]))), ...vj.map((s) => h("td", null, short(p.splits[s]))),
             ...d.scope.map((s) => h("td", { class: "barcell" }, fillBar(U, p.segments[s].fill_pct, p.segments[s].band, pol))),
+            ...zcols.map(([s, z]) => h("td", { class: "barcell" }, fillBar(U, p.segments[s].zones[z].fill_pct, p.segments[s].zones[z].band, pol))),
             h("td", null, pill(U, p.band)))))),
         d.plans.length > 200 ? h("p", { class: "muted small" }, "The first 200 of " + d.plans.length + " are shown; the board file lists the rest by band.") : null,
       ];
