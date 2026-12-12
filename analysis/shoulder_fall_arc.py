@@ -51,6 +51,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 import shoulder_room as sr  # noqa: E402
 from envelope import field, frames, occupancy, oracle, registry  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
+import parallel  # noqa: E402  (memo 114: the path units run in worker processes)
 from thread.inputs import Inputs  # noqa: E402
 
 OUT = "data/shoulder/fall_arc.json"
@@ -542,6 +543,82 @@ def kinematics_check(path: Path_, P, r0, f) -> dict:
     return {"radius_mm": dev_r, "s_mm": dev_s}
 
 
+# ---- the path units (memo 114): what one worker process needs, built once per worker, and one row --------------------------------------------
+
+_UNIT = {}
+
+
+def _path_init(root: str, shared: dict):
+    """A worker's context: the scalars and frames the build computed, and what does not pickle (the thorax field, the reserved items' signed
+    distances), rebuilt here from the same files the build read."""
+    root = Path(root)
+    T = field.Segment.load(root / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz")
+    thorax = sr.Body(sr.THORAX, T, shared["off_T"])
+    _UNIT.clear()
+    _UNIT.update(shared, seam=Seam(thorax, shared["t"], shared["plane_y"]), module_set=module_items(root / sr.RESERVED))
+
+
+def _path_unit(unit):
+    """One (direction, pivot, state): its row, its G2 deviations [(key, value)] and its flags [(key, entry)], as the serial loop made them."""
+    d, cc, ii, g, st = unit
+    c = _UNIT
+    sjc, R_B, s_res, s_res_d3, caps, seam = c["sjc"], c["R_B"], c["s_res"], c["s_res_d3"], c["caps"], c["seam"]
+    rot_step, tr_step, bis, gf_min = c["rot_step"], c["tr_step"], c["bis"], c["gf_min"]
+    kcs, fl = [], []
+    zone = d["zone"]
+    ek = ENERGY_KEY[d["family"]]
+    lim = s_res[ek][min(caps)]
+    f = d["f"]
+    P = g["P"]
+    r0 = sjc - P
+    uc = r0 / np.linalg.norm(r0)
+    a = float(f @ -uc)
+    lev = float(np.linalg.norm(np.cross(r0, f)))
+    r_c = g["r_c"][MEMBER_STATE]
+    rest = [Part("ball", sjc, sjc, R_B), Part("capsule", P, sjc, r_c)]
+    fixed = c["module_set"] if st == "on" else []
+    left = left_items(rest)
+    res, paths_built = {}, {}
+    rp = rotation_path(P, sjc, f, rest, lim, rot_step)
+    if rp is None:
+        res["R"] = {"not_loaded": "f lies along the clavicle (lever 0)"}
+    else:
+        res["R"] = run(rp, fixed, bis, seam)
+        paths_built["R"] = rp
+        res["R"]["n"] = [_r4(v) for v in rotation_axis(r0, f)[0]]
+        kc = kinematics_check(rp, P, r0, f)
+        kcs += [("radius_dev_max_mm", kc["radius_mm"]), ("s_dev_max_mm", kc["s_mm"])]
+    for name, gvec in (("A-A", -uc), ("A-B", AXES["y"])):
+        gfv = float(gvec @ f)
+        if gfv < gf_min:
+            res[name] = {"not_loaded": True, "g_dot_f": _r4(gfv)}
+            continue
+        path = axial_member_path(P, sjc, f, rest, lim, tr_step, r_c) if name == "A-A" else axial_shared_path(P, sjc, f, rest, lim, tr_step)
+        res[name] = run(path, fixed + left, bis, seam)
+        paths_built[name] = path
+        res[name]["g_dot_f"] = _r4(gfv)
+    for name, r in res.items():
+        if "s_avail_mm" not in r:
+            continue
+        raw_s = r.pop("_s_raw")
+        r["candidate_cap_kN"] = lowest_cap(raw_s, s_res[ek])
+        # adr-0037 D3 rounds s_res up to the next mm; judged only where contact ended the path (the run limit is the unrounded s_res)
+        r["candidate_cap_kN_d3_rounded"] = None if r["reached_run_limit"] else lowest_cap(raw_s, s_res_d3[ek])
+        if (r.get("binding") or {}).get("part") == "capsule":
+            # diagnostic, not gated: the same path with the ball alone, to show what the member's radius costs
+            bo = run(_ball_only(paths_built[name]), fixed + (left[:1] if name != "R" else []), bis)
+            r["diagnostic_ball_only"] = {"s_avail_mm": bo["s_avail_mm"], "p_at_s_avail": bo["p_at_s_avail"], "reached_run_limit": bo["reached_run_limit"],
+                                         "binding": bo["binding"], "candidate_cap_kN": lowest_cap(bo.pop("_s_raw"), s_res[ek])}
+        tag = {"family": d["family"], d["param"]: d["deg"], "c_mm": cc, "i_mm": ii, "state": st, "path": name}
+        if name == "R" and r["p_at_s_avail"] > THETA_FLAG_DEG:
+            fl.append(("theta_over_45", {**tag, "theta_deg": r["p_at_s_avail"]}))
+        if zone == "shoulder_lateral" and name != "R" and st == "off" and r["s_avail_mm"] < s_res[ek][max(caps)]:
+            fl.append(("lateral_axial_off_below_40kN", {**tag, "s_avail_mm": r["s_avail_mm"]}))
+    row = {"zone": zone, "family": d["family"], "param": d["param"], "deg": d["deg"], "f": [_r4(v) for v in f], "c_mm": cc, "i_mm": ii, "state": st,
+           "r_c_mm": r_c, "a": _r4(a), "lever_mm": _mm(lev), "paths": res}
+    return row, kcs, fl
+
+
 # ---- build ------------------------------------------------------------------------------------------------------------------------------------
 
 def build(root: Path = ROOT, only=None) -> dict:
@@ -582,7 +659,6 @@ def build(root: Path = ROOT, only=None) -> dict:
     _, modules_sr = sr.reserved_modules(root)
     room = sr.Room(thorax, None, None, t, sjc, R_B, modules_sr)
     plane_y = -float(read_address(root, PLANE_ADDR))
-    seam = Seam(thorax, t, plane_y)
     g1_nodes = []
     for k, cc in enumerate(c_rows):
         row = next(r for r in m4_rows if abs(float(r["c_mm"]) - cc) < 1e-9)
@@ -639,66 +715,19 @@ def build(root: Path = ROOT, only=None) -> dict:
     for e in element["P-A"] + element["P-B"]:
         e["lateral_s_res_mm"] = {"20": _r4(lat[20.0]), "40": _r4(lat[40.0])}
 
-    # the paths
+    # the paths: one unit per (direction, pivot, state), independent of every other, run by tools/parallel in worker processes and merged in
+    # this loop order (memo 114), so the rows, the G2 maxima and the flags are those of the serial loop
     rows, g2 = [], {"radius_dev_max_mm": 0.0, "s_dev_max_mm": 0.0, "tolerance_mm": KINEMATIC_TOL_MM}
     flags = {"theta_over_45": [], "lateral_axial_off_below_40kN": []}
-    for d in dirs:
-        if fams is not None and d["family"] not in fams:
-            continue
-        zone = d["zone"]
-        ek = ENERGY_KEY[d["family"]]
-        lim = s_res[ek][min(caps)]
-        f = d["f"]
-        for (cc, ii), g in geom.items():
-            P = g["P"]
-            r0 = sjc - P
-            uc = r0 / np.linalg.norm(r0)
-            a = float(f @ -uc)
-            lev = float(np.linalg.norm(np.cross(r0, f)))
-            for st in STATES:
-                r_c = g["r_c"][MEMBER_STATE]
-                rest =[Part("ball", sjc, sjc, R_B), Part("capsule", P, sjc, r_c)]
-                fixed = module_set if st == "on" else []
-                left = left_items(rest)
-                res, paths_built = {}, {}
-                rp = rotation_path(P, sjc, f, rest, lim, rot_step)
-                if rp is None:
-                    res["R"] = {"not_loaded": "f lies along the clavicle (lever 0)"}
-                else:
-                    res["R"] = run(rp, fixed, bis, seam)
-                    paths_built["R"] = rp
-                    res["R"]["n"] = [_r4(v) for v in rotation_axis(r0, f)[0]]
-                    kc = kinematics_check(rp, P, r0, f)
-                    g2["radius_dev_max_mm"] = max(g2["radius_dev_max_mm"], kc["radius_mm"])
-                    g2["s_dev_max_mm"] = max(g2["s_dev_max_mm"], kc["s_mm"])
-                for name, gvec in (("A-A", -uc), ("A-B", AXES["y"])):
-                    gfv = float(gvec @ f)
-                    if gfv < gf_min:
-                        res[name] = {"not_loaded": True, "g_dot_f": _r4(gfv)}
-                        continue
-                    path = axial_member_path(P, sjc, f, rest, lim, tr_step, r_c) if name == "A-A" else axial_shared_path(P, sjc, f, rest, lim, tr_step)
-                    res[name] = run(path, fixed + left, bis, seam)
-                    paths_built[name] = path
-                    res[name]["g_dot_f"] = _r4(gfv)
-                for name, r in res.items():
-                    if "s_avail_mm" not in r:
-                        continue
-                    raw_s = r.pop("_s_raw")
-                    r["candidate_cap_kN"] = lowest_cap(raw_s, s_res[ek])
-                    # adr-0037 D3 rounds s_res up to the next mm; judged only where contact ended the path (the run limit is the unrounded s_res)
-                    r["candidate_cap_kN_d3_rounded"] = None if r["reached_run_limit"] else lowest_cap(raw_s, s_res_d3[ek])
-                    if (r.get("binding") or {}).get("part") == "capsule":
-                        # diagnostic, not gated: the same path with the ball alone, to show what the member's radius costs
-                        bo = run(_ball_only(paths_built[name]), fixed + (left[:1] if name != "R" else []), bis)
-                        r["diagnostic_ball_only"] = {"s_avail_mm": bo["s_avail_mm"], "p_at_s_avail": bo["p_at_s_avail"], "reached_run_limit": bo["reached_run_limit"],
-                                                     "binding": bo["binding"], "candidate_cap_kN": lowest_cap(bo.pop("_s_raw"), s_res[ek])}
-                    tag = {"family": d["family"], d["param"]: d["deg"], "c_mm": cc, "i_mm": ii, "state": st, "path": name}
-                    if name == "R" and r["p_at_s_avail"] > THETA_FLAG_DEG:
-                        flags["theta_over_45"].append({**tag, "theta_deg": r["p_at_s_avail"]})
-                    if zone == "shoulder_lateral" and name != "R" and st == "off" and r["s_avail_mm"] < s_res[ek][max(caps)]:
-                        flags["lateral_axial_off_below_40kN"].append({**tag, "s_avail_mm": r["s_avail_mm"]})
-                rows.append({"zone": zone, "family": d["family"], "param": d["param"], "deg": d["deg"], "f": [_r4(v) for v in f], "c_mm": cc, "i_mm": ii, "state": st,
-                             "r_c_mm": r_c, "a": _r4(a), "lever_mm": _mm(lev), "paths": res})
+    units = [(d, cc, ii, g, st) for d in dirs if fams is None or d["family"] in fams for (cc, ii), g in geom.items() for st in STATES]
+    shared = {"sjc": sjc, "R_B": R_B, "s_res": s_res, "s_res_d3": s_res_d3, "caps": caps, "rot_step": rot_step, "tr_step": tr_step, "bis": bis,
+              "gf_min": gf_min, "t": t, "plane_y": plane_y, "off_T": off_T}
+    for row, kc, fl in parallel.ordered_map(_path_unit, units, init=_path_init, initargs=(str(root), shared)):
+        rows.append(row)
+        for k, v in kc:
+            g2[k] = max(g2[k], v)
+        for k, v in fl:
+            flags[k].append(v)
 
     # G4: reservations on never above off, row by row
     g4 = {"violations": [], "pass": True}
