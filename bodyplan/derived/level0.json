@@ -273,12 +273,13 @@
     "inside_fraction": 1.0,
     "mass_each_kg": 0.4,
     "mass_kg": 0.4,
-    "name": "Chest fall zone stroke",
+    "name": "Chest fall zone stroke, housed in the breast padding (no volume of its own)",
     "shape": {
-     "volume_l": 0.6
+     "volume_l": 0.0
     },
-    "source": "adr-0044 D1, D6 (mass known, volume an estimate)",
-    "volume_l": 0.6
+    "source": "adr-0044 D1, D6 (mass claim at the 40 kN element); Joe chose 2026-12-12 (memo 109c): the breasts are the chest's stroke home, about 39 mm usable against 29 mm at 40 kN; the cap is not set (adr-0044 D2)",
+    "volume_l": 0.0,
+    "zone": "breast"
    },
    {
     "clearance_mm": null,
@@ -319,8 +320,8 @@
  },
  "counts": {
   "blocked": 0,
-  "clear": 1,
-  "over": 5,
+  "clear": 2,
+  "over": 4,
   "plans": 12,
   "tight": 6
  },
@@ -390,7 +391,7 @@
   }
  },
  "generated_by": "fy bodyplan build (tools/bodyplan/level0.py)",
- "inputs": "d0e786d0863b",
+ "inputs": "397f0b844784",
  "notes": [],
  "open_ports": [
   {
@@ -424,7 +425,7 @@
    },
    "id": "bp.14fc71adb020",
    "mass_diff_kg": -2.99,
-   "mean_fill_pct": 65.748,
+   "mean_fill_pct": 64.361,
    "rank": 1,
    "segments": {
     "seg.abdomen": {
@@ -453,20 +454,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 65.843,
-     "fill_pct": 70.804,
+     "estimate_share_pct": 63.711,
+     "fill_pct": 66.645,
      "heat_w": 130.0,
      "mass_diff_kg": -2.235,
      "mass_kg": 14.86,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 10.214,
+     "volume_l": 9.614,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -474,28 +475,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 76.951,
+       "fill_if_unzoned_pct": 70.591,
        "fill_pct": 44.327,
        "usable_l": 9.4342,
        "volume_l": 4.1819
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -511,7 +512,7 @@
     "sys.compute": "sp.compute.carrier-thorax",
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
-   "worst_fill_pct": 70.804,
+   "worst_fill_pct": 66.645,
    "worst_segment": "seg.thorax",
    "worst_zone": {
     "fill_pct": 95.091,
@@ -520,7 +521,7 @@
    }
   },
   {
-   "band": "tight",
+   "band": "clear",
    "blocked": [],
    "com_shift_mm": {
     "dx": 1.45,
@@ -533,7 +534,7 @@
    },
    "id": "bp.98f5b7d0b560",
    "mass_diff_kg": -2.49,
-   "mean_fill_pct": 67.473,
+   "mean_fill_pct": 66.086,
    "rank": 2,
    "segments": {
     "seg.abdomen": {
@@ -561,21 +562,21 @@
      "volume_l": 3.3602
     },
     "seg.thorax": {
-     "band": "tight",
-     "estimate_share_pct": 68.169,
-     "fill_pct": 75.98,
+     "band": "clear",
+     "estimate_share_pct": 66.326,
+     "fill_pct": 71.821,
      "heat_w": 130.0,
      "mass_diff_kg": -1.735,
      "mass_kg": 15.36,
      "sheet_mass_kg": 17.095,
      "tenants": 15,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 10.9606,
+     "volume_l": 10.3606,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -583,28 +584,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 84.865,
+       "fill_if_unzoned_pct": 78.505,
        "fill_pct": 52.241,
        "usable_l": 9.4342,
        "volume_l": 4.9286
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -620,7 +621,116 @@
     "sys.compute": "sp.compute.devkit-thorax",
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
-   "worst_fill_pct": 75.98,
+   "worst_fill_pct": 71.821,
+   "worst_segment": "seg.thorax",
+   "worst_zone": {
+    "fill_pct": 95.091,
+    "segment": "seg.thorax",
+    "zone": "breast"
+   }
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
+    "dx": 0.21,
+    "dz": 3.65
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.dba937db0703",
+   "mass_diff_kg": -2.99,
+   "mean_fill_pct": 54.779,
+   "rank": 3,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 20.915,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.015,
+     "mass_kg": 1.65,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 0.84
+    },
+    "seg.pelvis": {
+     "band": "clear",
+     "estimate_share_pct": 65.471,
+     "fill_pct": 65.686,
+     "heat_w": 0.0,
+     "mass_diff_kg": -3.04,
+     "mass_kg": 6.45,
+     "sheet_mass_kg": 9.49,
+     "tenants": 8,
+     "usable_l": 5.1156,
+     "volume_l": 3.3602
+    },
+    "seg.thorax": {
+     "band": "tight",
+     "estimate_share_pct": 68.889,
+     "fill_pct": 77.736,
+     "heat_w": 130.0,
+     "mass_diff_kg": 1.065,
+     "mass_kg": 18.16,
+     "sheet_mass_kg": 17.095,
+     "tenants": 17,
+     "unzoned_l": 2.4778,
+     "usable_l": 14.4257,
+     "volume_l": 11.214,
+     "zones": {
+      "back": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 908.942,
+       "fill_pct": 17.979,
+       "usable_l": 0.2781,
+       "volume_l": 0.05
+      },
+      "breast": {
+       "band": "clear",
+       "banded": false,
+       "fill_if_unzoned_pct": 389.607,
+       "fill_pct": 95.091,
+       "usable_l": 0.8413,
+       "volume_l": 0.8
+      },
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 87.55,
+       "fill_pct": 61.287,
+       "usable_l": 9.4342,
+       "volume_l": 5.7819
+      },
+      "rib-cover": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 824.0,
+       "fill_pct": 0.0,
+       "usable_l": 0.3007,
+       "volume_l": 0.0
+      },
+      "shoulder": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 139.881,
+       "fill_pct": 41.475,
+       "usable_l": 2.5179,
+       "volume_l": 1.0443
+      }
+     }
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.carrier-thorax",
+    "sys.spine-modules": "sp.spine-modules.all-thorax"
+   },
+   "worst_fill_pct": 77.736,
    "worst_segment": "seg.thorax",
    "worst_zone": {
     "fill_pct": 95.091,
@@ -642,8 +752,8 @@
    },
    "id": "bp.4e9c1d1a613b",
    "mass_diff_kg": -2.99,
-   "mean_fill_pct": 59.188,
-   "rank": 3,
+   "mean_fill_pct": 57.801,
+   "rank": 4,
    "segments": {
     "seg.abdomen": {
      "band": "clear",
@@ -670,21 +780,21 @@
      "volume_l": 4.0789
     },
     "seg.thorax": {
-     "band": "tight",
-     "estimate_share_pct": 75.033,
-     "fill_pct": 76.914,
+     "band": "clear",
+     "estimate_share_pct": 73.606,
+     "fill_pct": 72.755,
      "heat_w": 130.0,
      "mass_diff_kg": -0.335,
      "mass_kg": 16.76,
      "sheet_mass_kg": 17.095,
      "tenants": 17,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 11.0953,
+     "volume_l": 10.4953,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -692,28 +802,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 86.293,
+       "fill_if_unzoned_pct": 79.933,
        "fill_pct": 53.669,
        "usable_l": 9.4342,
        "volume_l": 5.0633
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -741,6 +851,115 @@
    "band": "tight",
    "blocked": [],
    "com_shift_mm": {
+    "dx": -0.01,
+    "dz": -0.83
+   },
+   "fitouts": {
+    "seg.abdomen": "fo.abdomen.link-a",
+    "seg.pelvis": "fo.pelvis.torque-box-a",
+    "seg.thorax": "fo.thorax.frame-a"
+   },
+   "id": "bp.bff2931df4bb",
+   "mass_diff_kg": -2.49,
+   "mean_fill_pct": 59.526,
+   "rank": 5,
+   "segments": {
+    "seg.abdomen": {
+     "band": "clear",
+     "estimate_share_pct": 100.0,
+     "fill_pct": 20.915,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.015,
+     "mass_kg": 1.65,
+     "sheet_mass_kg": 2.665,
+     "tenants": 5,
+     "usable_l": 4.0163,
+     "volume_l": 0.84
+    },
+    "seg.pelvis": {
+     "band": "tight",
+     "estimate_share_pct": 53.936,
+     "fill_pct": 79.734,
+     "heat_w": 0.0,
+     "mass_diff_kg": -1.64,
+     "mass_kg": 7.85,
+     "sheet_mass_kg": 9.49,
+     "tenants": 9,
+     "usable_l": 5.1156,
+     "volume_l": 4.0789
+    },
+    "seg.thorax": {
+     "band": "tight",
+     "estimate_share_pct": 75.359,
+     "fill_pct": 77.93,
+     "heat_w": 130.0,
+     "mass_diff_kg": 0.165,
+     "mass_kg": 17.26,
+     "sheet_mass_kg": 17.095,
+     "tenants": 16,
+     "unzoned_l": 2.4778,
+     "usable_l": 14.4257,
+     "volume_l": 11.242,
+     "zones": {
+      "back": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 908.942,
+       "fill_pct": 17.979,
+       "usable_l": 0.2781,
+       "volume_l": 0.05
+      },
+      "breast": {
+       "band": "clear",
+       "banded": false,
+       "fill_if_unzoned_pct": 389.607,
+       "fill_pct": 95.091,
+       "usable_l": 0.8413,
+       "volume_l": 0.8
+      },
+      "inside-cage": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 87.847,
+       "fill_pct": 61.584,
+       "usable_l": 9.4342,
+       "volume_l": 5.8099
+      },
+      "rib-cover": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 824.0,
+       "fill_pct": 0.0,
+       "usable_l": 0.3007,
+       "volume_l": 0.0
+      },
+      "shoulder": {
+       "band": "clear",
+       "fill_if_unzoned_pct": 139.881,
+       "fill_pct": 41.475,
+       "usable_l": 2.5179,
+       "volume_l": 1.0443
+      }
+     }
+    }
+   },
+   "splits": {
+    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
+    "jnt.hip": "sp.hip.two-ake90-turned",
+    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
+    "sys.battery": "sp.battery.thorax",
+    "sys.compute": "sp.compute.devkit-thorax",
+    "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
+   },
+   "worst_fill_pct": 79.734,
+   "worst_segment": "seg.pelvis",
+   "worst_zone": {
+    "fill_pct": 95.091,
+    "segment": "seg.thorax",
+    "zone": "breast"
+   }
+  },
+  {
+   "band": "tight",
+   "blocked": [],
+   "com_shift_mm": {
     "dx": 1.31,
     "dz": -14.43
    },
@@ -751,8 +970,8 @@
    },
    "id": "bp.d27deed0afb6",
    "mass_diff_kg": -2.99,
-   "mean_fill_pct": 68.77,
-   "rank": 4,
+   "mean_fill_pct": 67.383,
+   "rank": 6,
    "segments": {
     "seg.abdomen": {
      "band": "clear",
@@ -780,20 +999,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 70.826,
-     "fill_pct": 65.822,
+     "estimate_share_pct": 68.858,
+     "fill_pct": 61.663,
      "heat_w": 130.0,
      "mass_diff_kg": -3.635,
      "mass_kg": 13.46,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 9.4953,
+     "volume_l": 8.8953,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -801,28 +1020,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 69.333,
+       "fill_if_unzoned_pct": 62.973,
        "fill_pct": 36.71,
        "usable_l": 9.4342,
        "volume_l": 3.4633
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -860,8 +1079,8 @@
    },
    "id": "bp.bf45928459dd",
    "mass_diff_kg": -2.49,
-   "mean_fill_pct": 70.495,
-   "rank": 5,
+   "mean_fill_pct": 69.109,
+   "rank": 7,
    "segments": {
     "seg.abdomen": {
      "band": "clear",
@@ -889,20 +1108,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 72.953,
-     "fill_pct": 70.998,
+     "estimate_share_pct": 71.27,
+     "fill_pct": 66.839,
      "heat_w": 130.0,
      "mass_diff_kg": -3.135,
      "mass_kg": 13.96,
      "sheet_mass_kg": 17.095,
      "tenants": 15,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 10.242,
+     "volume_l": 9.642,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -910,28 +1129,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 77.248,
+       "fill_if_unzoned_pct": 70.888,
        "fill_pct": 44.624,
        "usable_l": 9.4342,
        "volume_l": 4.2099
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -959,224 +1178,6 @@
    "band": "tight",
    "blocked": [],
    "com_shift_mm": {
-    "dx": 0.21,
-    "dz": 3.65
-   },
-   "fitouts": {
-    "seg.abdomen": "fo.abdomen.link-a",
-    "seg.pelvis": "fo.pelvis.torque-box-a",
-    "seg.thorax": "fo.thorax.frame-a"
-   },
-   "id": "bp.dba937db0703",
-   "mass_diff_kg": -2.99,
-   "mean_fill_pct": 56.165,
-   "rank": 6,
-   "segments": {
-    "seg.abdomen": {
-     "band": "clear",
-     "estimate_share_pct": 100.0,
-     "fill_pct": 20.915,
-     "heat_w": 0.0,
-     "mass_diff_kg": -1.015,
-     "mass_kg": 1.65,
-     "sheet_mass_kg": 2.665,
-     "tenants": 5,
-     "usable_l": 4.0163,
-     "volume_l": 0.84
-    },
-    "seg.pelvis": {
-     "band": "clear",
-     "estimate_share_pct": 65.471,
-     "fill_pct": 65.686,
-     "heat_w": 0.0,
-     "mass_diff_kg": -3.04,
-     "mass_kg": 6.45,
-     "sheet_mass_kg": 9.49,
-     "tenants": 8,
-     "usable_l": 5.1156,
-     "volume_l": 3.3602
-    },
-    "seg.thorax": {
-     "band": "tight",
-     "estimate_share_pct": 70.469,
-     "fill_pct": 81.895,
-     "heat_w": 130.0,
-     "mass_diff_kg": 1.065,
-     "mass_kg": 18.16,
-     "sheet_mass_kg": 17.095,
-     "tenants": 17,
-     "unzoned_l": 3.0778,
-     "usable_l": 14.4257,
-     "volume_l": 11.814,
-     "zones": {
-      "back": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
-       "fill_pct": 17.979,
-       "usable_l": 0.2781,
-       "volume_l": 0.05
-      },
-      "breast": {
-       "band": "clear",
-       "banded": false,
-       "fill_if_unzoned_pct": 460.926,
-       "fill_pct": 95.091,
-       "usable_l": 0.8413,
-       "volume_l": 0.8
-      },
-      "inside-cage": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 93.91,
-       "fill_pct": 61.287,
-       "usable_l": 9.4342,
-       "volume_l": 5.7819
-      },
-      "rib-cover": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
-       "fill_pct": 0.0,
-       "usable_l": 0.3007,
-       "volume_l": 0.0
-      },
-      "shoulder": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
-       "fill_pct": 41.475,
-       "usable_l": 2.5179,
-       "volume_l": 1.0443
-      }
-     }
-    }
-   },
-   "splits": {
-    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
-    "jnt.hip": "sp.hip.two-ake90-turned",
-    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
-    "sys.battery": "sp.battery.thorax",
-    "sys.compute": "sp.compute.carrier-thorax",
-    "sys.spine-modules": "sp.spine-modules.all-thorax"
-   },
-   "worst_fill_pct": 81.895,
-   "worst_segment": "seg.thorax",
-   "worst_zone": {
-    "fill_pct": 95.091,
-    "segment": "seg.thorax",
-    "zone": "breast"
-   }
-  },
-  {
-   "band": "tight",
-   "blocked": [],
-   "com_shift_mm": {
-    "dx": -0.01,
-    "dz": -0.83
-   },
-   "fitouts": {
-    "seg.abdomen": "fo.abdomen.link-a",
-    "seg.pelvis": "fo.pelvis.torque-box-a",
-    "seg.thorax": "fo.thorax.frame-a"
-   },
-   "id": "bp.bff2931df4bb",
-   "mass_diff_kg": -2.49,
-   "mean_fill_pct": 60.913,
-   "rank": 7,
-   "segments": {
-    "seg.abdomen": {
-     "band": "clear",
-     "estimate_share_pct": 100.0,
-     "fill_pct": 20.915,
-     "heat_w": 0.0,
-     "mass_diff_kg": -1.015,
-     "mass_kg": 1.65,
-     "sheet_mass_kg": 2.665,
-     "tenants": 5,
-     "usable_l": 4.0163,
-     "volume_l": 0.84
-    },
-    "seg.pelvis": {
-     "band": "tight",
-     "estimate_share_pct": 53.936,
-     "fill_pct": 79.734,
-     "heat_w": 0.0,
-     "mass_diff_kg": -1.64,
-     "mass_kg": 7.85,
-     "sheet_mass_kg": 9.49,
-     "tenants": 9,
-     "usable_l": 5.1156,
-     "volume_l": 4.0789
-    },
-    "seg.thorax": {
-     "band": "tight",
-     "estimate_share_pct": 76.607,
-     "fill_pct": 82.09,
-     "heat_w": 130.0,
-     "mass_diff_kg": 0.165,
-     "mass_kg": 17.26,
-     "sheet_mass_kg": 17.095,
-     "tenants": 16,
-     "unzoned_l": 3.0778,
-     "usable_l": 14.4257,
-     "volume_l": 11.842,
-     "zones": {
-      "back": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
-       "fill_pct": 17.979,
-       "usable_l": 0.2781,
-       "volume_l": 0.05
-      },
-      "breast": {
-       "band": "clear",
-       "banded": false,
-       "fill_if_unzoned_pct": 460.926,
-       "fill_pct": 95.091,
-       "usable_l": 0.8413,
-       "volume_l": 0.8
-      },
-      "inside-cage": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 94.207,
-       "fill_pct": 61.584,
-       "usable_l": 9.4342,
-       "volume_l": 5.8099
-      },
-      "rib-cover": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
-       "fill_pct": 0.0,
-       "usable_l": 0.3007,
-       "volume_l": 0.0
-      },
-      "shoulder": {
-       "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
-       "fill_pct": 41.475,
-       "usable_l": 2.5179,
-       "volume_l": 1.0443
-      }
-     }
-    }
-   },
-   "splits": {
-    "jnt.cervicothoracic": "sp.cervicothoracic.three-units-thorax",
-    "jnt.hip": "sp.hip.two-ake90-turned",
-    "jnt.shoulder": "sp.shoulder.pitch-roll-thorax",
-    "sys.battery": "sp.battery.thorax",
-    "sys.compute": "sp.compute.devkit-thorax",
-    "sys.spine-modules": "sp.spine-modules.thorax-pair-pelvis-one"
-   },
-   "worst_fill_pct": 82.09,
-   "worst_segment": "seg.thorax",
-   "worst_zone": {
-    "fill_pct": 95.091,
-    "segment": "seg.thorax",
-    "zone": "breast"
-   }
-  },
-  {
-   "band": "over",
-   "blocked": [],
-   "com_shift_mm": {
     "dx": 0.17,
     "dz": 6.1
    },
@@ -1187,7 +1188,7 @@
    },
    "id": "bp.271336708cfd",
    "mass_diff_kg": -2.49,
-   "mean_fill_pct": 57.891,
+   "mean_fill_pct": 56.504,
    "rank": 8,
    "segments": {
     "seg.abdomen": {
@@ -1215,21 +1216,21 @@
      "volume_l": 3.3602
     },
     "seg.thorax": {
-     "band": "over",
-     "estimate_share_pct": 72.224,
-     "fill_pct": 87.071,
+     "band": "tight",
+     "estimate_share_pct": 70.831,
+     "fill_pct": 82.912,
      "heat_w": 130.0,
      "mass_diff_kg": 1.565,
      "mass_kg": 18.66,
      "sheet_mass_kg": 17.095,
      "tenants": 16,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 12.5606,
+     "volume_l": 11.9606,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -1237,28 +1238,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 101.824,
+       "fill_if_unzoned_pct": 95.465,
        "fill_pct": 69.201,
        "usable_l": 9.4342,
        "volume_l": 6.5286
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -1274,7 +1275,7 @@
     "sys.compute": "sp.compute.devkit-thorax",
     "sys.spine-modules": "sp.spine-modules.all-thorax"
    },
-   "worst_fill_pct": 87.071,
+   "worst_fill_pct": 82.912,
    "worst_segment": "seg.thorax",
    "worst_zone": {
     "fill_pct": 95.091,
@@ -1296,7 +1297,7 @@
    },
    "id": "bp.b30ea694b4f3",
    "mass_diff_kg": -2.99,
-   "mean_fill_pct": 67.334,
+   "mean_fill_pct": 65.948,
    "rank": 9,
    "segments": {
     "seg.abdomen": {
@@ -1325,20 +1326,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 85.446,
-     "fill_pct": 63.484,
+     "estimate_share_pct": 84.425,
+     "fill_pct": 59.325,
      "heat_w": 130.0,
      "mass_diff_kg": -3.635,
      "mass_kg": 13.46,
      "sheet_mass_kg": 17.095,
      "tenants": 15,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 9.1581,
+     "volume_l": 8.5581,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -1346,28 +1347,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 65.758,
+       "fill_if_unzoned_pct": 59.398,
        "fill_pct": 33.135,
        "usable_l": 9.4342,
        "volume_l": 3.126
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -1405,7 +1406,7 @@
    },
    "id": "bp.c43106ea4264",
    "mass_diff_kg": -2.49,
-   "mean_fill_pct": 69.06,
+   "mean_fill_pct": 67.673,
    "rank": 10,
    "segments": {
     "seg.abdomen": {
@@ -1434,20 +1435,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 86.543,
-     "fill_pct": 68.66,
+     "estimate_share_pct": 85.675,
+     "fill_pct": 64.501,
      "heat_w": 130.0,
      "mass_diff_kg": -3.135,
      "mass_kg": 13.96,
      "sheet_mass_kg": 17.095,
      "tenants": 14,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 9.9047,
+     "volume_l": 9.3047,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -1455,28 +1456,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 73.672,
+       "fill_if_unzoned_pct": 67.313,
        "fill_pct": 41.049,
        "usable_l": 9.4342,
        "volume_l": 3.8726
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -1514,7 +1515,7 @@
    },
    "id": "bp.ab22870b7b00",
    "mass_diff_kg": -2.99,
-   "mean_fill_pct": 76.917,
+   "mean_fill_pct": 75.53,
    "rank": 11,
    "segments": {
     "seg.abdomen": {
@@ -1543,20 +1544,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 82.364,
-     "fill_pct": 52.393,
+     "estimate_share_pct": 80.844,
+     "fill_pct": 48.234,
      "heat_w": 130.0,
      "mass_diff_kg": -6.935,
      "mass_kg": 10.16,
      "sheet_mass_kg": 17.095,
      "tenants": 14,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 7.5581,
+     "volume_l": 6.9581,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -1564,28 +1565,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 48.799,
+       "fill_if_unzoned_pct": 42.439,
        "fill_pct": 16.175,
        "usable_l": 9.4342,
        "volume_l": 1.526
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -1623,7 +1624,7 @@
    },
    "id": "bp.b6365fce52d5",
    "mass_diff_kg": -2.49,
-   "mean_fill_pct": 78.642,
+   "mean_fill_pct": 77.255,
    "rank": 12,
    "segments": {
     "seg.abdomen": {
@@ -1652,20 +1653,20 @@
     },
     "seg.thorax": {
      "band": "clear",
-     "estimate_share_pct": 83.95,
-     "fill_pct": 57.569,
+     "estimate_share_pct": 82.7,
+     "fill_pct": 53.41,
      "heat_w": 130.0,
      "mass_diff_kg": -6.435,
      "mass_kg": 10.66,
      "sheet_mass_kg": 17.095,
      "tenants": 13,
-     "unzoned_l": 3.0778,
+     "unzoned_l": 2.4778,
      "usable_l": 14.4257,
-     "volume_l": 8.3047,
+     "volume_l": 7.7047,
      "zones": {
       "back": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1124.691,
+       "fill_if_unzoned_pct": 908.942,
        "fill_pct": 17.979,
        "usable_l": 0.2781,
        "volume_l": 0.05
@@ -1673,28 +1674,28 @@
       "breast": {
        "band": "clear",
        "banded": false,
-       "fill_if_unzoned_pct": 460.926,
+       "fill_if_unzoned_pct": 389.607,
        "fill_pct": 95.091,
        "usable_l": 0.8413,
        "volume_l": 0.8
       },
       "inside-cage": {
        "band": "clear",
-       "fill_if_unzoned_pct": 56.713,
+       "fill_if_unzoned_pct": 50.353,
        "fill_pct": 24.089,
        "usable_l": 9.4342,
        "volume_l": 2.2726
       },
       "rib-cover": {
        "band": "clear",
-       "fill_if_unzoned_pct": 1023.534,
+       "fill_if_unzoned_pct": 824.0,
        "fill_pct": 0.0,
        "usable_l": 0.3007,
        "volume_l": 0.0
       },
       "shoulder": {
        "band": "clear",
-       "fill_if_unzoned_pct": 163.711,
+       "fill_if_unzoned_pct": 139.881,
        "fill_pct": 41.475,
        "usable_l": 2.5179,
        "volume_l": 1.0443
@@ -1732,7 +1733,7 @@
    "sp.cervicothoracic.three-units-thorax": {
     "best_band": "clear",
     "best_rank": 1,
-    "best_worst_fill_pct": 70.804,
+    "best_worst_fill_pct": 66.645,
     "best_worst_segment": "seg.thorax",
     "plans": 12
    }
@@ -1741,7 +1742,7 @@
    "sp.hip.two-ake90-turned": {
     "best_band": "clear",
     "best_rank": 1,
-    "best_worst_fill_pct": 70.804,
+    "best_worst_fill_pct": 66.645,
     "best_worst_segment": "seg.thorax",
     "plans": 12
    }
@@ -1750,7 +1751,7 @@
    "sp.shoulder.pitch-roll-thorax": {
     "best_band": "clear",
     "best_rank": 1,
-    "best_worst_fill_pct": 70.804,
+    "best_worst_fill_pct": 66.645,
     "best_worst_segment": "seg.thorax",
     "plans": 12
    }
@@ -1759,15 +1760,15 @@
    "sp.battery.abdomen": {
     "best_band": "clear",
     "best_rank": 1,
-    "best_worst_fill_pct": 70.804,
+    "best_worst_fill_pct": 66.645,
     "best_worst_segment": "seg.thorax",
     "plans": 6
    },
    "sp.battery.thorax": {
     "best_band": "tight",
     "best_rank": 3,
-    "best_worst_fill_pct": 79.734,
-    "best_worst_segment": "seg.pelvis",
+    "best_worst_fill_pct": 77.736,
+    "best_worst_segment": "seg.thorax",
     "plans": 6
    }
   },
@@ -1775,14 +1776,14 @@
    "sp.compute.carrier-thorax": {
     "best_band": "clear",
     "best_rank": 1,
-    "best_worst_fill_pct": 70.804,
+    "best_worst_fill_pct": 66.645,
     "best_worst_segment": "seg.thorax",
     "plans": 6
    },
    "sp.compute.devkit-thorax": {
-    "best_band": "tight",
+    "best_band": "clear",
     "best_rank": 2,
-    "best_worst_fill_pct": 75.98,
+    "best_worst_fill_pct": 71.821,
     "best_worst_segment": "seg.thorax",
     "plans": 6
    }
@@ -1798,13 +1799,13 @@
    "sp.spine-modules.all-thorax": {
     "best_band": "clear",
     "best_rank": 1,
-    "best_worst_fill_pct": 70.804,
+    "best_worst_fill_pct": 66.645,
     "best_worst_segment": "seg.thorax",
     "plans": 4
    },
    "sp.spine-modules.thorax-pair-pelvis-one": {
     "best_band": "tight",
-    "best_rank": 3,
+    "best_rank": 4,
     "best_worst_fill_pct": 79.734,
     "best_worst_segment": "seg.pelvis",
     "plans": 4
