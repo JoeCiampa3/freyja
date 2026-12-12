@@ -239,3 +239,18 @@ def test_a_published_record_leaves_out_this_clones_own_cache_whose_attestations_
            "untraceable": []}
     got = share.portable(rec)
     assert got["reads"] == {"src/a.txt": "h"} and got["probes"] == {}
+
+
+def test_a_shared_record_s_wall_orders_a_file_this_clone_has_no_record_of(tmp_path):
+    """Memo 114: a fresh clone has no record to order its files by, so it took them alphabetically and could start its longest file last. The newest
+    shared record of a file gives its wall time, whether or not that record holds on this tree; a local record still wins."""
+    store = tmp_path / "store"
+    for rel, wall in (("tests/test_a.py", 9.5), ("tests/test_b.py", 900.0)):
+        share._store(store / share.tag() / "deps" / share._slug(rel) / ("k" + share.SUFFIX), {"file": rel, "record": {"wall": wall, "outcomes": {}}})
+    hints = share.walls(store, ["tests/test_a.py", "tests/test_b.py", "tests/test_new.py"])
+    assert hints == {"tests/test_a.py": {"wall": 9.5}, "tests/test_b.py": {"wall": 900.0}}
+    local = {"tests/test_a.py": {"wall": 2000.0}}
+    files = ["tests/test_a.py", "tests/test_b.py", "tests/test_c.py", "tests/test_new.py"]
+    assert runner.order(files, runner.with_hints(local, share.walls(store, [f for f in files if f not in local]))) == [
+        "tests/test_c.py", "tests/test_new.py", "tests/test_a.py", "tests/test_b.py"]
+    assert share.walls(None, files) == {}
