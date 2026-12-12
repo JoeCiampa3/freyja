@@ -2,7 +2,7 @@
  "document": "Freyja Workbench",
  "frame": "ISB axes, mm: x anterior, y up, z right; Fusion's default Y up. Unsuffixed points are in the mesh's posture (memo 100d), origin on the floor under the mesh's own x = 0 on its midline, so the converted mesh overlays them; zp_ points are the model's zero pose, origin on the floor under its lumbosacral joint. The right side has z positive; zp_<point>_l_* is the left",
  "generated_by": "tools/cad (fy cad workbench)",
- "inputs": "sha256:2eacfe080d75",
+ "inputs": "sha256:74f745aec98c",
  "owner_tag": "fy:",
  "parameters": [
   {
@@ -31,11 +31,11 @@
   },
   {
    "comment": "fy: pelvis origin, up (height above the floor) [snapshot#/pelvis_pos_z]",
-   "expression": "970.805914326 mm",
+   "expression": "969.415949638 mm",
    "name": "ljc_y0",
    "source": "snapshot#/pelvis_pos_z",
    "unit": "mm",
-   "value": 970.805914326
+   "value": 969.415949638
   },
   {
    "comment": "fy: pelvis origin, right [-snapshot#/pelvis_pos_y]",
@@ -47,19 +47,19 @@
   },
   {
    "comment": "fy: HJC from the pelvis origin, anterior [snapshot#/thigh_right_pos_x]",
-   "expression": "43.3280404558 mm",
+   "expression": "43.1874277489 mm",
    "name": "hip_off_x",
    "source": "snapshot#/thigh_right_pos_x",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: HJC from the pelvis origin, up (negative is below) [snapshot#/thigh_right_pos_z]",
-   "expression": "-97.904457039 mm",
+   "expression": "-97.754146904 mm",
    "name": "hip_off_y",
    "source": "snapshot#/thigh_right_pos_z",
    "unit": "mm",
-   "value": -97.904457039
+   "value": -97.754146904
   },
   {
    "comment": "fy: HJC from the pelvis origin, right [-snapshot#/thigh_right_pos_y]",
@@ -71,107 +71,107 @@
   },
   {
    "comment": "fy: SJC from the thorax origin (the CJC), anterior [snapshot#/upper_arm_right_pos_x]",
-   "expression": "13.8450747328 mm",
+   "expression": "13.8238187541 mm",
    "name": "sh_off_x",
    "source": "snapshot#/upper_arm_right_pos_x",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: SJC from the thorax origin (the CJC), up [snapshot#/upper_arm_right_pos_z]",
-   "expression": "-77.7454196534 mm",
+   "expression": "-77.6260591577 mm",
    "name": "sh_off_y",
    "source": "snapshot#/upper_arm_right_pos_z",
    "unit": "mm",
-   "value": -77.745419653
+   "value": -77.626059158
   },
   {
    "comment": "fy: SJC from the thorax origin (the CJC), right [-snapshot#/upper_arm_right_pos_y]",
-   "expression": "192.76604051 mm",
+   "expression": "192.470091884 mm",
    "name": "sh_off_z",
    "source": "-snapshot#/upper_arm_right_pos_y",
    "unit": "mm",
-   "value": 192.76604051
+   "value": 192.470091884
   },
   {
    "comment": "fy: pelvis length [snapshot#/pelvis_length]",
-   "expression": "112.6427624 mm",
+   "expression": "112.469824933 mm",
    "name": "pelvis_len",
    "source": "snapshot#/pelvis_length",
    "unit": "mm",
-   "value": 112.6427624
+   "value": 112.469824933
   },
   {
    "comment": "fy: LJC to TJC [snapshot#/abdomen_length]",
-   "expression": "127.38106776 mm",
+   "expression": "127.185502961 mm",
    "name": "abdomen_len",
    "source": "snapshot#/abdomen_length",
    "unit": "mm",
-   "value": 127.38106776
+   "value": 127.185502961
   },
   {
    "comment": "fy: TJC to CJC [snapshot#/thorax_length]",
-   "expression": "329.506398422 mm",
+   "expression": "329.000515924 mm",
    "name": "thorax_len",
    "source": "snapshot#/thorax_length",
    "unit": "mm",
-   "value": 329.506398422
+   "value": 329.000515924
   },
   {
    "comment": "fy: CJC to vertex [snapshot#/head_neck_length]",
-   "expression": "266.34223259 mm",
+   "expression": "265.933324373 mm",
    "name": "head_neck_len",
    "source": "snapshot#/head_neck_length",
    "unit": "mm",
-   "value": 266.34223259
+   "value": 265.933324373
   },
   {
    "comment": "fy: HJC to KJC [snapshot#/thigh_right_length]",
-   "expression": "398.986980836 mm",
+   "expression": "398.37442663 mm",
    "name": "thigh_len",
    "source": "snapshot#/thigh_right_length",
    "unit": "mm",
-   "value": 398.986980836
+   "value": 398.37442663
   },
   {
    "comment": "fy: KJC to AJC [snapshot#/shank_right_length]",
-   "expression": "408.461605711 mm",
+   "expression": "407.834505363 mm",
    "name": "shank_len",
    "source": "snapshot#/shank_right_length",
    "unit": "mm",
-   "value": 408.461605711
+   "value": 407.834505363
   },
   {
    "comment": "fy: foot length [snapshot#/foot_right_length]",
-   "expression": "173.701456037 mm",
+   "expression": "173.434776765 mm",
    "name": "foot_len",
    "source": "snapshot#/foot_right_length",
    "unit": "mm",
-   "value": 173.701456037
+   "value": 173.434776765
   },
   {
    "comment": "fy: SJC to EJC [snapshot#/upper_arm_right_length]",
-   "expression": "255.814871618 mm",
+   "expression": "255.422125782 mm",
    "name": "upper_arm_len",
    "source": "snapshot#/upper_arm_right_length",
    "unit": "mm",
-   "value": 255.814871618
+   "value": 255.422125782
   },
   {
    "comment": "fy: EJC to WJC [snapshot#/forearm_right_length]",
-   "expression": "260.025816007 mm",
+   "expression": "259.626605218 mm",
    "name": "forearm_len",
    "source": "snapshot#/forearm_right_length",
    "unit": "mm",
-   "value": 260.025816007
+   "value": 259.626605218
   },
   {
    "comment": "fy: hand length [snapshot#/hand_right_length]",
-   "expression": "74.7442629007 mm",
+   "expression": "74.629510002 mm",
    "name": "hand_len",
    "source": "snapshot#/hand_right_length",
    "unit": "mm",
-   "value": 74.744262901
+   "value": 74.629510002
   },
   {
    "comment": "fy: pelvis mass [snapshot#/pelvis_mass]",
@@ -263,11 +263,11 @@
   },
   {
    "comment": "fy: standing abdomen tilt [snapshot#/stand_abdomen_tilt_deg]",
-   "expression": "11.9 deg",
+   "expression": "3.4 deg",
    "name": "stand_abdomen_tilt",
    "source": "snapshot#/stand_abdomen_tilt_deg",
    "unit": "deg",
-   "value": 11.9
+   "value": 3.4
   },
   {
    "comment": "fy: standing thorax tilt [snapshot#/stand_thorax_tilt_deg]",
@@ -495,11 +495,11 @@
   },
   {
    "comment": "fy: trunk frame x = mesh x + tr_dx [data/envelope/trunk_joints.json#/inputs_used/frame_constants_mm/dx]",
-   "expression": "-20.631 mm",
+   "expression": "-41.631 mm",
    "name": "tr_dx",
    "source": "data/envelope/trunk_joints.json#/inputs_used/frame_constants_mm/dx",
    "unit": "mm",
-   "value": -20.631
+   "value": -41.631
   },
   {
    "comment": "fy: trunk frame z = mesh z + tr_dz [data/envelope/trunk_joints.json#/inputs_used/frame_constants_mm/dz]",
@@ -511,59 +511,67 @@
   },
   {
    "comment": "fy: sculpt-stance LJC, trunk frame x [data/envelope/trunk_joints.json#/sculpt_stance/model_stack/ljc/0]",
-   "expression": "-22.026 mm",
+   "expression": "-21.919 mm",
    "name": "st_ljc_x",
    "source": "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/ljc/0",
    "unit": "mm",
-   "value": -22.026
+   "value": -21.919
   },
   {
    "comment": "fy: sculpt-stance LJC, trunk frame z [data/envelope/trunk_joints.json#/sculpt_stance/model_stack/ljc/1]",
-   "expression": "104.773 mm",
+   "expression": "104.597 mm",
    "name": "st_ljc_z",
    "source": "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/ljc/1",
    "unit": "mm",
-   "value": 104.773
+   "value": 104.597
   },
   {
    "comment": "fy: sculpt-stance TJC, trunk frame x [data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/0]",
-   "expression": "3.877 mm",
+   "expression": "-14.305 mm",
    "name": "st_tjc_x",
    "source": "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/0",
    "unit": "mm",
-   "value": 3.877
+   "value": -14.305
   },
   {
    "comment": "fy: sculpt-stance TJC, trunk frame z [data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/1]",
-   "expression": "229.493 mm",
+   "expression": "231.555 mm",
    "name": "st_tjc_z",
    "source": "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/1",
    "unit": "mm",
-   "value": 229.493
+   "value": 231.555
   },
   {
    "comment": "fy: sculpt-stance CJC, trunk frame x [data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/0]",
-   "expression": "25.826 mm",
+   "expression": "7.61 mm",
    "name": "st_cjc_x",
    "source": "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/0",
    "unit": "mm",
-   "value": 25.826
+   "value": 7.61
   },
   {
    "comment": "fy: sculpt-stance CJC, trunk frame z [data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/1]",
-   "expression": "558.268 mm",
+   "expression": "559.824 mm",
    "name": "st_cjc_z",
    "source": "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/1",
    "unit": "mm",
-   "value": 558.268
+   "value": 559.824
   },
   {
-   "comment": "fy: mesh hip section centroid x (the HJC's x in the mesh) [data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/hjc/0]",
+   "comment": "fy: mesh hip-plane section centroid x (a soft-tissue centroid, adr-0039 D3) [data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/hjc/0]",
    "expression": "20.6313038934 mm",
    "name": "leg_hjc_mx",
    "source": "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/hjc/0",
    "unit": "mm",
    "value": 20.631303893
+  },
+  {
+   "comment": "fy: the HJC anterior of the hip-plane section centroid (adr-0048 D1) [data/envelope/leg_R_trial.json#/registration/hip_ap_offset_mm]",
+   "expression": "21 mm",
+   "name": "leg_hjc_ap",
+   "source": "data/envelope/leg_R_trial.json#/registration/hip_ap_offset_mm",
+   "unit": "mm",
+   "value": 21.0
   },
   {
    "comment": "fy: mesh knee section centroid x [data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/kjc/0]",
@@ -623,75 +631,75 @@
   },
   {
    "comment": "fy: arm registration SJC x [data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/0]",
-   "expression": "15.5409498202 mm",
+   "expression": "15.5196938415 mm",
    "name": "arm_sjc_mx",
    "source": "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/0",
    "unit": "mm",
-   "value": 15.54094982
+   "value": 15.519693841
   },
   {
    "comment": "fy: arm registration SJC, right [-data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/1]",
-   "expression": "192.76604051 mm",
+   "expression": "192.470091884 mm",
    "name": "arm_sjc_mz",
    "source": "-data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/1",
    "unit": "mm",
-   "value": 192.76604051
+   "value": 192.470091884
   },
   {
    "comment": "fy: arm registration SJC height [data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/2]",
-   "expression": "1349.30739794 mm",
+   "expression": "1349.26036749 mm",
    "name": "arm_sjc_h",
    "source": "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/sjc/2",
    "unit": "mm",
-   "value": 1349.307397939
+   "value": 1349.260367492
   },
   {
    "comment": "fy: arm registration elbow x [data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/0]",
-   "expression": "25.4463583008 mm",
+   "expression": "25.4512178973 mm",
    "name": "arm_ejc_mx",
    "source": "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/0",
    "unit": "mm",
-   "value": 25.446358301
+   "value": 25.451217897
   },
   {
    "comment": "fy: arm registration elbow, right [-data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/1]",
-   "expression": "345.786972172 mm",
+   "expression": "345.804394204 mm",
    "name": "arm_ejc_mz",
    "source": "-data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/1",
    "unit": "mm",
-   "value": 345.786972172
+   "value": 345.804394204
   },
   {
    "comment": "fy: arm registration elbow height [data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/2]",
-   "expression": "1145.58252432 mm",
+   "expression": "1145.56178369 mm",
    "name": "arm_ejc_h",
    "source": "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/elbow/2",
    "unit": "mm",
-   "value": 1145.582524316
+   "value": 1145.561783692
   },
   {
    "comment": "fy: arm registration wrist x [data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/0]",
-   "expression": "200.916481978 mm",
+   "expression": "200.867893152 mm",
    "name": "arm_wjc_mx",
    "source": "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/0",
    "unit": "mm",
-   "value": 200.916481978
+   "value": 200.867893152
   },
   {
    "comment": "fy: arm registration wrist, right [-data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/1]",
-   "expression": "478.333148458 mm",
+   "expression": "478.413604272 mm",
    "name": "arm_wjc_mz",
    "source": "-data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/1",
    "unit": "mm",
-   "value": 478.333148458
+   "value": 478.413604272
   },
   {
    "comment": "fy: arm registration wrist height [data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/2]",
-   "expression": "1007.85810321 mm",
+   "expression": "1007.86286495 mm",
    "name": "arm_wjc_h",
    "source": "data/envelope/arm_bodies.json#/registration/nodes_mesh_mm/wrist/2",
    "unit": "mm",
-   "value": 1007.858103211
+   "value": 1007.862864947
   },
   {
    "comment": "fy: original OBJ origin, x [expression]",
@@ -723,7 +731,7 @@
    "name": "ljc_x",
    "source": "sculpt stance, trunk_joints.json",
    "unit": "mm",
-   "value": -1.395
+   "value": 19.712
   },
   {
    "comment": "fy: lumbosacral joint centre, mesh posture, y [sculpt stance, trunk_joints.json]",
@@ -731,7 +739,7 @@
    "name": "ljc_y",
    "source": "sculpt stance, trunk_joints.json",
    "unit": "mm",
-   "value": 979.002
+   "value": 978.826
   },
   {
    "comment": "fy: lumbosacral joint centre, mesh posture, z [sculpt stance, trunk_joints.json]",
@@ -747,7 +755,7 @@
    "name": "tjc_x",
    "source": "sculpt stance, trunk_joints.json",
    "unit": "mm",
-   "value": 24.508
+   "value": 27.326
   },
   {
    "comment": "fy: thoracic joint centre, mesh posture, y [sculpt stance, trunk_joints.json]",
@@ -755,7 +763,7 @@
    "name": "tjc_y",
    "source": "sculpt stance, trunk_joints.json",
    "unit": "mm",
-   "value": 1103.722
+   "value": 1105.784
   },
   {
    "comment": "fy: thoracic joint centre, mesh posture, z [sculpt stance, trunk_joints.json]",
@@ -771,7 +779,7 @@
    "name": "cjc_x",
    "source": "sculpt stance, trunk_joints.json",
    "unit": "mm",
-   "value": 46.457
+   "value": 49.241
   },
   {
    "comment": "fy: cervical joint centre, mesh posture, y [sculpt stance, trunk_joints.json]",
@@ -779,7 +787,7 @@
    "name": "cjc_y",
    "source": "sculpt stance, trunk_joints.json",
    "unit": "mm",
-   "value": 1432.497
+   "value": 1434.053
   },
   {
    "comment": "fy: cervical joint centre, mesh posture, z [sculpt stance, trunk_joints.json]",
@@ -791,11 +799,11 @@
   },
   {
    "comment": "fy: hip joint centre, mesh posture, x [leg registration, leg_R_trial.json]",
-   "expression": "leg_hjc_mx",
+   "expression": "leg_hjc_mx + leg_hjc_ap",
    "name": "hjc_x",
    "source": "leg registration, leg_R_trial.json",
    "unit": "mm",
-   "value": 20.631303893
+   "value": 41.631303893
   },
   {
    "comment": "fy: hip joint centre, mesh posture, y [leg registration, leg_R_trial.json]",
@@ -867,7 +875,7 @@
    "name": "sjc_x",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 15.54094982
+   "value": 15.519693841
   },
   {
    "comment": "fy: shoulder joint centre, mesh posture, y [arm registration, arm_bodies.json]",
@@ -875,7 +883,7 @@
    "name": "sjc_y",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 1349.307397939
+   "value": 1349.260367492
   },
   {
    "comment": "fy: shoulder joint centre, mesh posture, z [arm registration, arm_bodies.json]",
@@ -883,7 +891,7 @@
    "name": "sjc_z",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 192.76604051
+   "value": 192.470091884
   },
   {
    "comment": "fy: elbow joint centre, mesh posture, x [arm registration, arm_bodies.json]",
@@ -891,7 +899,7 @@
    "name": "ejc_x",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 25.446358301
+   "value": 25.451217897
   },
   {
    "comment": "fy: elbow joint centre, mesh posture, y [arm registration, arm_bodies.json]",
@@ -899,7 +907,7 @@
    "name": "ejc_y",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 1145.582524316
+   "value": 1145.561783692
   },
   {
    "comment": "fy: elbow joint centre, mesh posture, z [arm registration, arm_bodies.json]",
@@ -907,7 +915,7 @@
    "name": "ejc_z",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 345.786972172
+   "value": 345.804394204
   },
   {
    "comment": "fy: wrist joint centre, mesh posture, x [arm registration, arm_bodies.json]",
@@ -915,7 +923,7 @@
    "name": "wjc_x",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 200.916481978
+   "value": 200.867893152
   },
   {
    "comment": "fy: wrist joint centre, mesh posture, y [arm registration, arm_bodies.json]",
@@ -923,7 +931,7 @@
    "name": "wjc_y",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 1007.858103211
+   "value": 1007.862864947
   },
   {
    "comment": "fy: wrist joint centre, mesh posture, z [arm registration, arm_bodies.json]",
@@ -931,7 +939,7 @@
    "name": "wjc_z",
    "source": "arm registration, arm_bodies.json",
    "unit": "mm",
-   "value": 478.333148458
+   "value": 478.413604272
   },
   {
    "comment": "fy: lumbosacral joint centre, zero pose, x [joint lsj_fe]",
@@ -947,7 +955,7 @@
    "name": "zp_ljc_y",
    "source": "joint lsj_fe",
    "unit": "mm",
-   "value": 970.805914326
+   "value": 969.415949638
   },
   {
    "comment": "fy: lumbosacral joint centre, zero pose, z [joint lsj_fe]",
@@ -971,7 +979,7 @@
    "name": "zp_tjc_y",
    "source": "joint tj_fe",
    "unit": "mm",
-   "value": 1098.186982086
+   "value": 1096.601452599
   },
   {
    "comment": "fy: thoracic joint centre, zero pose, z [joint tj_fe]",
@@ -995,7 +1003,7 @@
    "name": "zp_cjc_y",
    "source": "joint cj_fe",
    "unit": "mm",
-   "value": 1427.693380508
+   "value": 1425.601968523
   },
   {
    "comment": "fy: cervical joint centre, zero pose, z [joint cj_fe]",
@@ -1011,7 +1019,7 @@
    "name": "zp_hjc_x",
    "source": "joint hip_fe_right",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: hip joint centre, zero pose, y [joint hip_fe_right]",
@@ -1019,7 +1027,7 @@
    "name": "zp_hjc_y",
    "source": "joint hip_fe_right",
    "unit": "mm",
-   "value": 872.901457287
+   "value": 871.661802734
   },
   {
    "comment": "fy: hip joint centre, zero pose, z [joint hip_fe_right]",
@@ -1035,7 +1043,7 @@
    "name": "zp_hjc_l_x",
    "source": "joint hip_fe_left",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: hip joint centre, zero pose (left), y [joint hip_fe_left]",
@@ -1043,7 +1051,7 @@
    "name": "zp_hjc_l_y",
    "source": "joint hip_fe_left",
    "unit": "mm",
-   "value": 872.901457287
+   "value": 871.661802734
   },
   {
    "comment": "fy: hip joint centre, zero pose (left), z [joint hip_fe_left]",
@@ -1059,7 +1067,7 @@
    "name": "zp_kjc_x",
    "source": "joint knee_right",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: knee joint centre, zero pose, y [joint knee_right]",
@@ -1067,7 +1075,7 @@
    "name": "zp_kjc_y",
    "source": "joint knee_right",
    "unit": "mm",
-   "value": 473.914476451
+   "value": 473.287376104
   },
   {
    "comment": "fy: knee joint centre, zero pose, z [joint knee_right]",
@@ -1083,7 +1091,7 @@
    "name": "zp_kjc_l_x",
    "source": "joint knee_left",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: knee joint centre, zero pose (left), y [joint knee_left]",
@@ -1091,7 +1099,7 @@
    "name": "zp_kjc_l_y",
    "source": "joint knee_left",
    "unit": "mm",
-   "value": 473.914476451
+   "value": 473.287376104
   },
   {
    "comment": "fy: knee joint centre, zero pose (left), z [joint knee_left]",
@@ -1107,7 +1115,7 @@
    "name": "zp_ajc_x",
    "source": "joint ankle_pdflex_right",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: ankle joint centre, zero pose, y [joint ankle_pdflex_right]",
@@ -1115,7 +1123,7 @@
    "name": "zp_ajc_y",
    "source": "joint ankle_pdflex_right",
    "unit": "mm",
-   "value": 65.45287074
+   "value": 65.452870741
   },
   {
    "comment": "fy: ankle joint centre, zero pose, z [joint ankle_pdflex_right]",
@@ -1131,7 +1139,7 @@
    "name": "zp_ajc_l_x",
    "source": "joint ankle_pdflex_left",
    "unit": "mm",
-   "value": 43.328040456
+   "value": 43.187427749
   },
   {
    "comment": "fy: ankle joint centre, zero pose (left), y [joint ankle_pdflex_left]",
@@ -1139,7 +1147,7 @@
    "name": "zp_ajc_l_y",
    "source": "joint ankle_pdflex_left",
    "unit": "mm",
-   "value": 65.45287074
+   "value": 65.452870741
   },
   {
    "comment": "fy: ankle joint centre, zero pose (left), z [joint ankle_pdflex_left]",
@@ -1155,7 +1163,7 @@
    "name": "zp_sjc_x",
    "source": "joint shoulder_fe_right",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: shoulder joint centre, zero pose, y [joint shoulder_fe_right]",
@@ -1163,7 +1171,7 @@
    "name": "zp_sjc_y",
    "source": "joint shoulder_fe_right",
    "unit": "mm",
-   "value": 1349.947960855
+   "value": 1347.975909365
   },
   {
    "comment": "fy: shoulder joint centre, zero pose, z [joint shoulder_fe_right]",
@@ -1171,7 +1179,7 @@
    "name": "zp_sjc_z",
    "source": "joint shoulder_fe_right",
    "unit": "mm",
-   "value": 192.76604051
+   "value": 192.470091884
   },
   {
    "comment": "fy: shoulder joint centre, zero pose (left), x [joint shoulder_fe_left]",
@@ -1179,7 +1187,7 @@
    "name": "zp_sjc_l_x",
    "source": "joint shoulder_fe_left",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: shoulder joint centre, zero pose (left), y [joint shoulder_fe_left]",
@@ -1187,7 +1195,7 @@
    "name": "zp_sjc_l_y",
    "source": "joint shoulder_fe_left",
    "unit": "mm",
-   "value": 1349.947960855
+   "value": 1347.975909365
   },
   {
    "comment": "fy: shoulder joint centre, zero pose (left), z [joint shoulder_fe_left]",
@@ -1195,7 +1203,7 @@
    "name": "zp_sjc_l_z",
    "source": "joint shoulder_fe_left",
    "unit": "mm",
-   "value": -192.76604051
+   "value": -192.470091884
   },
   {
    "comment": "fy: elbow joint centre, zero pose, x [joint elbow_right]",
@@ -1203,7 +1211,7 @@
    "name": "zp_ejc_x",
    "source": "joint elbow_right",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: elbow joint centre, zero pose, y [joint elbow_right]",
@@ -1211,7 +1219,7 @@
    "name": "zp_ejc_y",
    "source": "joint elbow_right",
    "unit": "mm",
-   "value": 1094.133089237
+   "value": 1092.553783583
   },
   {
    "comment": "fy: elbow joint centre, zero pose, z [joint elbow_right]",
@@ -1219,7 +1227,7 @@
    "name": "zp_ejc_z",
    "source": "joint elbow_right",
    "unit": "mm",
-   "value": 192.76604051
+   "value": 192.470091884
   },
   {
    "comment": "fy: elbow joint centre, zero pose (left), x [joint elbow_left]",
@@ -1227,7 +1235,7 @@
    "name": "zp_ejc_l_x",
    "source": "joint elbow_left",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: elbow joint centre, zero pose (left), y [joint elbow_left]",
@@ -1235,7 +1243,7 @@
    "name": "zp_ejc_l_y",
    "source": "joint elbow_left",
    "unit": "mm",
-   "value": 1094.133089237
+   "value": 1092.553783583
   },
   {
    "comment": "fy: elbow joint centre, zero pose (left), z [joint elbow_left]",
@@ -1243,7 +1251,7 @@
    "name": "zp_ejc_l_z",
    "source": "joint elbow_left",
    "unit": "mm",
-   "value": -192.76604051
+   "value": -192.470091884
   },
   {
    "comment": "fy: wrist joint centre, zero pose, x [joint wrist_right]",
@@ -1251,7 +1259,7 @@
    "name": "zp_wjc_x",
    "source": "joint wrist_right",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: wrist joint centre, zero pose, y [joint wrist_right]",
@@ -1259,7 +1267,7 @@
    "name": "zp_wjc_y",
    "source": "joint wrist_right",
    "unit": "mm",
-   "value": 834.10727323
+   "value": 832.927178365
   },
   {
    "comment": "fy: wrist joint centre, zero pose, z [joint wrist_right]",
@@ -1267,7 +1275,7 @@
    "name": "zp_wjc_z",
    "source": "joint wrist_right",
    "unit": "mm",
-   "value": 192.76604051
+   "value": 192.470091884
   },
   {
    "comment": "fy: wrist joint centre, zero pose (left), x [joint wrist_left]",
@@ -1275,7 +1283,7 @@
    "name": "zp_wjc_l_x",
    "source": "joint wrist_left",
    "unit": "mm",
-   "value": 13.845074733
+   "value": 13.823818754
   },
   {
    "comment": "fy: wrist joint centre, zero pose (left), y [joint wrist_left]",
@@ -1283,7 +1291,7 @@
    "name": "zp_wjc_l_y",
    "source": "joint wrist_left",
    "unit": "mm",
-   "value": 834.10727323
+   "value": 832.927178365
   },
   {
    "comment": "fy: wrist joint centre, zero pose (left), z [joint wrist_left]",
@@ -1291,7 +1299,7 @@
    "name": "zp_wjc_l_z",
    "source": "joint wrist_left",
    "unit": "mm",
-   "value": -192.76604051
+   "value": -192.470091884
   }
  ],
  "point_checks": [
@@ -1302,12 +1310,12 @@
   },
   {
    "joint": "tj_fe",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 2.27e-13,
    "point": "zp_tjc"
   },
   {
    "joint": "cj_fe",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 2.27e-13,
    "point": "zp_cjc"
   },
   {
@@ -1322,52 +1330,52 @@
   },
   {
    "joint": "knee_right",
-   "max_abs_error_mm": 0.0,
+   "max_abs_error_mm": 5.68e-14,
    "point": "zp_kjc"
   },
   {
    "joint": "knee_left",
-   "max_abs_error_mm": 0.0,
+   "max_abs_error_mm": 5.68e-14,
    "point": "zp_kjc_l"
   },
   {
    "joint": "ankle_pdflex_right",
-   "max_abs_error_mm": 1.42e-14,
+   "max_abs_error_mm": 7.11e-14,
    "point": "zp_ajc"
   },
   {
    "joint": "ankle_pdflex_left",
-   "max_abs_error_mm": 1.42e-14,
+   "max_abs_error_mm": 7.11e-14,
    "point": "zp_ajc_l"
   },
   {
    "joint": "shoulder_fe_right",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 2.27e-13,
    "point": "zp_sjc"
   },
   {
    "joint": "shoulder_fe_left",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 2.27e-13,
    "point": "zp_sjc_l"
   },
   {
    "joint": "elbow_right",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 2.27e-13,
    "point": "zp_ejc"
   },
   {
    "joint": "elbow_left",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 2.27e-13,
    "point": "zp_ejc_l"
   },
   {
    "joint": "wrist_right",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 3.41e-13,
    "point": "zp_wjc"
   },
   {
    "joint": "wrist_left",
-   "max_abs_error_mm": 4.55e-13,
+   "max_abs_error_mm": 3.41e-13,
    "point": "zp_wjc_l"
   }
  ],
@@ -1381,42 +1389,42 @@
    "points": [
     {
      "init_cm": [
-      -0.13949999999999996,
-      97.90020000000001,
+      1.9712,
+      97.88260000000001,
       0.0
      ],
      "name": "ljc",
      "values_mm": [
-      -1.395,
-      979.002
+      19.712,
+      978.826
      ],
      "x": "ljc_x",
      "y": "ljc_y"
     },
     {
      "init_cm": [
-      2.4508,
-      110.3722,
+      2.7326,
+      110.57840000000002,
       0.0
      ],
      "name": "tjc",
      "values_mm": [
-      24.508,
-      1103.722
+      27.326,
+      1105.784
      ],
      "x": "tjc_x",
      "y": "tjc_y"
     },
     {
      "init_cm": [
-      4.645700000000001,
-      143.24970000000002,
+      4.9241,
+      143.40529999999998,
       0.0
      ],
      "name": "cjc",
      "values_mm": [
-      46.457,
-      1432.497
+      49.241,
+      1434.053
      ],
      "x": "cjc_x",
      "y": "cjc_y"
@@ -1430,13 +1438,13 @@
    "points": [
     {
      "init_cm": [
-      2.0631303893389075,
+      4.1631303893389076,
       87.42289379187659,
       8.78
      ],
      "name": "hjc",
      "values_mm": [
-      20.631303893,
+      41.631303893,
       874.228937919
      ],
      "x": "hjc_x",
@@ -1493,14 +1501,14 @@
    "points": [
     {
      "init_cm": [
-      1.5540949820192218,
-      134.93073979393748,
-      19.276604051
+      1.5519693841492217,
+      134.926036749218,
+      19.2470091884
      ],
      "name": "sjc",
      "values_mm": [
-      15.54094982,
-      1349.307397939
+      15.519693841,
+      1349.260367492
      ],
      "x": "sjc_x",
      "y": "sjc_y"
@@ -1514,14 +1522,14 @@
    "points": [
     {
      "init_cm": [
-      2.5446358300766114,
-      114.5582524315514,
-      34.57869721722661
+      2.5451217897277236,
+      114.55617836919478,
+      34.5804394204384
      ],
      "name": "ejc",
      "values_mm": [
-      25.446358301,
-      1145.582524316
+      25.451217897,
+      1145.561783692
      ],
      "x": "ejc_x",
      "y": "ejc_y"
@@ -1535,14 +1543,14 @@
    "points": [
     {
      "init_cm": [
-      20.09164819776619,
-      100.78581032106914,
-      47.833314845756604
+      20.086789315230448,
+      100.78628649473593,
+      47.84136042724176
      ],
      "name": "wjc",
      "values_mm": [
-      200.916481978,
-      1007.858103211
+      200.867893152,
+      1007.862864947
      ],
      "x": "wjc_x",
      "y": "wjc_y"

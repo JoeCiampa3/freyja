@@ -2,52 +2,52 @@
  "against_model": {
   "anterior_pelvic_plane_tilt_deg": 8.2,
   "asis_r_fitted_minus_model_mm": [
-   -7.7,
+   -7.8,
    -10.0,
-   -10.1
+   -9.9
   ],
   "asis_r_fitted_mm": [
-   77.6,
-   936.6,
+   98.6,
+   936.4,
    115.2
   ],
   "asis_r_model_mm": [
-   85.3,
-   946.6,
-   125.3
+   106.3,
+   946.4,
+   125.1
   ],
   "hjc_from_fitted_asis_midpoint_mm": {
-   "ap": -45.8,
+   "ap": -45.7,
    "hara_ap": -48.26,
    "hara_ap_pi": 11.42,
    "hara_vertical": -80.15,
    "hara_vertical_pi": 10.66,
    "lateral": 86.9,
-   "vertical": -71.3
+   "vertical": -71.2
   },
   "inter_asis_mm": 226.9,
-  "inter_asis_model_mm": 250.6,
-  "k": 1.052736,
-  "ljc_hjc_length_mismatch_mm": -0.00023,
-  "model_asis_skin_depth_mm": 13.1,
+  "inter_asis_model_mm": 250.2,
+  "k": 1.05112,
+  "ljc_hjc_length_mismatch_mm": -0.000121,
+  "model_asis_skin_depth_mm": -0.6,
   "mpsis_fitted_minus_model_mm": [
-   47.3,
-   -26.7,
+   47.2,
+   -26.6,
    0.8
   ],
   "mpsis_fitted_mm": [
-   -68.2,
-   962.6,
+   -47.0,
+   962.5,
    0.8
   ],
   "mpsis_model_mm": [
-   -115.5,
-   989.3,
+   -94.2,
+   989.1,
    0.0
   ],
   "pelvic_depth_mm": {
    "dumas_x_k": 205.6,
-   "fitted": 148.7,
+   "fitted": 148.4,
    "hara_sd": 7.0,
    "hara_women": 147.5
   },
@@ -55,43 +55,43 @@
  },
  "bone": {
   "cartilage": {
-   "abdomen_t5_l": 0.0072,
+   "abdomen_t5_l": 0.0067,
    "outside_skin_ml": 0.0,
    "outside_t5_shell_ml": 0.0,
    "pelvis_t5_l": 0.0
   },
   "discs": {
-   "abdomen_t5_l": 0.0457,
+   "abdomen_t5_l": 0.0466,
    "outside_skin_ml": 0.0,
    "outside_t5_shell_ml": 0.0,
-   "pelvis_t5_l": 0.0024
+   "pelvis_t5_l": 0.0025
   },
   "femurs": {
    "abdomen_t5_l": 0.0,
    "outside_skin_ml": 0.0,
    "outside_t5_shell_ml": 0.0,
-   "pelvis_t5_l": 0.0549
+   "pelvis_t5_l": 0.055
   },
   "lumbar": {
-   "abdomen_t5_l": 0.1685,
-   "outside_skin_ml": 0.5,
-   "outside_t5_shell_ml": 1.5,
+   "abdomen_t5_l": 0.1725,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.0,
    "pelvis_t5_l": 0.0
   },
   "pelvis": {
-   "abdomen_t5_l": 0.1334,
-   "outside_skin_ml": 6.6,
-   "outside_t5_shell_ml": 8.4,
-   "pelvis_t5_l": 0.5377
+   "abdomen_t5_l": 0.1336,
+   "outside_skin_ml": 0.0,
+   "outside_t5_shell_ml": 0.4,
+   "pelvis_t5_l": 0.5494
   },
   "ribs": {
-   "abdomen_t5_l": 0.0049,
+   "abdomen_t5_l": 0.0043,
    "outside_skin_ml": 0.0,
    "outside_t5_shell_ml": 0.0,
    "pelvis_t5_l": 0.0
   },
   "spine": {
-   "abdomen_t5_l": 0.0003,
+   "abdomen_t5_l": 0.0002,
    "outside_skin_ml": 0.0,
    "outside_t5_shell_ml": 0.0,
    "pelvis_t5_l": 0.0
@@ -107,170 +107,170 @@
  },
  "femur_map": {
   "l": {
-   "scale": 1.0198,
-   "turn_deg": 11.0
+   "scale": 1.0174,
+   "turn_deg": 9.29
   },
   "r": {
-   "scale": 1.0196,
-   "turn_deg": 11.0
+   "scale": 1.0171,
+   "turn_deg": 9.29
   }
  },
  "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
  "generated_by": "analysis/torso_skeleton_fit.py",
- "inputs": "sha256:fcb931ceda33",
+ "inputs": "sha256:3bbf1438644a",
  "l5_on_sacrum": {
-  "closest_mm": 0.4,
+  "closest_mm": 0.1,
   "ljc_by_disc_minus_by_pelvis_mm": [
    0.0,
    0.0,
    -0.7
   ],
-  "overlap_ml": 0.18
+  "overlap_ml": 0.1
  },
  "landmarks": {
   "asis_l": {
    "mm": [
-    79.1,
-    938.5,
+    100.1,
+    938.3,
     -111.7
    ],
-   "skin_depth_mm": 29.2
+   "skin_depth_mm": 13.9
   },
   "asis_r": {
    "mm": [
-    77.6,
-    936.6,
+    98.6,
+    936.4,
     115.2
    ],
-   "skin_depth_mm": 27.3
+   "skin_depth_mm": 13.1
   },
   "crest_lateral_l": {
    "mm": [
-    45.0,
-    976.8,
+    66.0,
+    976.6,
     -137.5
    ],
-   "skin_depth_mm": 5.8
+   "skin_depth_mm": 3.5
   },
   "crest_lateral_r": {
    "mm": [
-    49.6,
-    971.2,
+    70.6,
+    971.0,
     135.0
    ],
-   "skin_depth_mm": 9.3
+   "skin_depth_mm": 5.7
   },
   "crest_top_l": {
    "mm": [
-    -1.1,
-    1009.2,
+    20.0,
+    1009.0,
     -103.7
    ],
-   "skin_depth_mm": 15.3
+   "skin_depth_mm": 23.3
   },
   "crest_top_r": {
    "mm": [
-    1.7,
-    1010.5,
+    22.8,
+    1010.3,
     98.1
    ],
-   "skin_depth_mm": 19.9
+   "skin_depth_mm": 27.6
   },
   "greater_trochanter_l": {
    "mm": [
-    17.3,
-    855.2,
-    -155.7
+    37.1,
+    855.4,
+    -155.6
    ],
-   "skin_depth_mm": 12.0
+   "skin_depth_mm": 12.4
   },
   "greater_trochanter_r": {
    "mm": [
-    15.8,
-    855.3,
-    155.7
+    35.6,
+    855.7,
+    155.5
    ],
-   "skin_depth_mm": 11.9
+   "skin_depth_mm": 12.4
   },
   "psis_l": {
    "mm": [
-    -68.8,
-    961.2,
+    -47.5,
+    961.1,
     -47.4
    ],
-   "skin_depth_mm": 1.8
+   "skin_depth_mm": 20.3
   },
   "psis_r": {
    "mm": [
-    -67.6,
-    963.9,
+    -46.4,
+    963.8,
     49.1
    ],
-   "skin_depth_mm": 1.6
+   "skin_depth_mm": 20.0
   },
   "sacrum_posterior": {
    "mm": [
-    -86.3,
+    -65.0,
     924.1,
     9.5
    ],
-   "skin_depth_mm": -8.2
+   "skin_depth_mm": 8.8
   },
   "spinous_L1": {
    "mm": [
-    -11.6,
-    1104.4,
+    -11.7,
+    1106.3,
     -0.7
    ],
-   "skin_depth_mm": 12.6
+   "skin_depth_mm": 12.8
   },
   "spinous_L2": {
    "mm": [
-    -25.6,
-    1070.7,
+    -18.7,
+    1072.1,
     -1.3
    ],
-   "skin_depth_mm": -1.1
+   "skin_depth_mm": 5.7
   },
   "spinous_L3": {
    "mm": [
-    -37.1,
-    1042.3,
+    -25.9,
+    1043.2,
     -1.6
    ],
-   "skin_depth_mm": -5.5
+   "skin_depth_mm": 5.1
   },
   "spinous_L4": {
    "mm": [
-    -45.7,
-    1017.1,
+    -30.8,
+    1017.7,
     -0.5
    ],
-   "skin_depth_mm": -2.7
+   "skin_depth_mm": 10.4
   },
   "spinous_L5": {
    "mm": [
-    -54.9,
-    994.2,
+    -36.8,
+    994.4,
     -0.8
    ],
-   "skin_depth_mm": -1.1
+   "skin_depth_mm": 15.4
   },
   "symphysis_l": {
    "mm": [
-    65.8,
+    86.7,
     851.8,
     -12.7
    ],
-   "skin_depth_mm": 29.4
+   "skin_depth_mm": 16.3
   },
   "symphysis_r": {
    "mm": [
-    66.2,
+    87.1,
     851.6,
     9.6
    ],
-   "skin_depth_mm": 29.2
+   "skin_depth_mm": 16.0
   }
  },
  "literature": {
@@ -314,25 +314,25 @@
    "y_top_source": 1051.5
   },
   "body_height_ratio": {
-   "L1": 1.042,
-   "L2": 1.068,
-   "L3": 1.076,
-   "L4": 1.055,
-   "L5": 0.961
+   "L1": 1.051,
+   "L2": 1.084,
+   "L3": 1.092,
+   "L4": 1.071,
+   "L5": 0.976
   },
   "ljc_mm": [
-   -1.4,
-   979.0,
+   19.7,
+   978.8,
    0.0
   ],
-  "min_vertical_stretch": 1.029,
+  "min_vertical_stretch": 1.046,
   "t12_l1_fitted_mm": [
-   35.9,
-   1147.9,
-   -0.2
+   35.6,
+   1150.0,
+   -0.3
   ],
   "t12_l1_to_ljc_mm": {
-   "fitted": 173.0,
+   "fitted": 172.0,
    "hay2015_women": {
     "mean": 179.0,
     "n": 77,
@@ -340,24 +340,24 @@
     "what": "straight length of the lumbar curve, about T12 to S1, CT, women"
    },
    "source": 165.0,
-   "source_at_pelvis_scale": 178.2
+   "source_at_pelvis_scale": 177.8
   }
  },
  "male_pelvis": {
   "landmark_skin_depth_mm": {
-   "asis_l": 9.8,
-   "asis_r": 12.9,
-   "crest_lateral_l": -3.8,
-   "crest_lateral_r": -1.4,
-   "psis_l": -6.1,
-   "psis_r": -5.6
+   "asis_l": -1.4,
+   "asis_r": 1.1,
+   "crest_lateral_l": -4.3,
+   "crest_lateral_r": -1.9,
+   "psis_l": 12.4,
+   "psis_r": 12.8
   },
-  "outside_skin_ml": 33.0,
-  "outside_skin_vertices_at_fit": 910,
+  "outside_skin_ml": 12.9,
+  "outside_skin_vertices_at_fit": 361,
   "pelvis_map": {
    "scale_lateral": 1.0873,
-   "scale_sagittal": 1.0799,
-   "tilt_deg": 5.4
+   "scale_sagittal": 1.0779,
+   "tilt_deg": 5.36
   },
   "vertices": 15542,
   "volume_ml": 746.8
@@ -369,50 +369,50 @@
    1384.96
   ],
   "rule": "wide",
-  "t12_l1_freyja_mm": 1149.0,
+  "t12_l1_freyja_mm": 1151.3,
   "unchanged": "C7 to L1, ribs, cartilage, sternum, girdle: the memo 108 vertices exactly"
  },
  "meshes": {
   "discs": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj",
    "parts": 18,
-   "sha256_12": "40220e10178f",
-   "triangles": 23776
+   "sha256_12": "5740fbbb6fcd",
+   "triangles": 23855
   },
   "femurs": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-femurs.obj",
    "parts": 2,
-   "sha256_12": "70d315e10648",
-   "triangles": 19303
+   "sha256_12": "312bbd2fd883",
+   "triangles": 19345
   },
   "lumbar": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj",
    "parts": 4,
-   "sha256_12": "9b146307ba06",
-   "triangles": 19973
+   "sha256_12": "75ca48138ab9",
+   "triangles": 19989
   },
   "pelvis": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj",
    "parts": 4,
-   "sha256_12": "5db1a0536e72",
-   "triangles": 50593
+   "sha256_12": "89c3d7820015",
+   "triangles": 50590
   }
  },
  "pelvis_map": {
   "anchors_freyja_mm": {
    "hjc_l": [
-    20.6,
+    41.6,
     874.2,
     -87.8
    ],
    "hjc_r": [
-    20.6,
+    41.6,
     874.2,
     87.8
    ],
    "ljc": [
-    -1.4,
-    979.0,
+    19.7,
+    978.8,
     0.0
    ]
   },
@@ -445,9 +445,9 @@
     0.0
    ],
    "hjc_l": [
-    -0.0,
-    -0.0,
-    0.0
+    0.0,
+    0.0,
+    -0.0
    ],
    "hjc_r": [
     0.0,
@@ -466,8 +466,8 @@
    ]
   },
   "scale_lateral": 1.0246,
-  "scale_sagittal": 1.077,
-  "tilt_deg": -4.77
+  "scale_sagittal": 1.0751,
+  "tilt_deg": -4.81
  },
  "pelvis_source": {
   "acetabulum_radius_mm": {
@@ -565,26 +565,30 @@
   }
  },
  "pelvis_tilt_sensitivity": {
-  "forward_tilt_to_clear_deg": null,
-  "ljc_moves_mm": null,
-  "outside_at_fit": 587,
+  "forward_tilt_to_clear_deg": 0.0,
+  "ljc_moves_mm": [
+   0.0,
+   0.0,
+   -0.2
+  ],
+  "outside_at_fit": 0,
   "outside_by_tilt": {
-   "0.0": 587,
-   "1.0": 512,
-   "10.0": 134,
-   "11.0": 98,
-   "12.0": 65,
-   "13.0": 38,
-   "14.0": 15,
-   "15.0": 9,
-   "2.0": 457,
-   "3.0": 420,
-   "4.0": 374,
-   "5.0": 332,
-   "6.0": 291,
-   "7.0": 252,
-   "8.0": 211,
-   "9.0": 172
+   "0.0": 0,
+   "1.0": 0,
+   "10.0": 70,
+   "11.0": 96,
+   "12.0": 114,
+   "13.0": 139,
+   "14.0": 174,
+   "15.0": 213,
+   "2.0": 0,
+   "3.0": 0,
+   "4.0": 1,
+   "5.0": 0,
+   "6.0": 7,
+   "7.0": 15,
+   "8.0": 30,
+   "9.0": 46
   },
   "step_deg": 0.5,
   "vertices": 21103
@@ -593,18 +597,18 @@
  "segments": {
   "abdomen": {
    "inner_t5_l": 4.0804,
-   "ledger_t5_l": 4.0163,
+   "ledger_t5_l": 4.0117,
    "planes_mm": [
-    972.13,
-    1099.51
+    971.98,
+    1099.17
    ]
   },
   "pelvis": {
    "inner_t5_l": 5.1594,
-   "ledger_t5_l": 5.1156,
+   "ledger_t5_l": 5.102,
    "planes_mm": [
     874.23,
-    972.13
+    971.98
    ]
   }
  },
@@ -617,11 +621,11 @@
  },
  "waist": {
   "freyja_halfwidth_mm": 103.3,
-  "freyja_minus_carried_mm": -13.7,
+  "freyja_minus_carried_mm": -15.3,
   "freyja_mm": 1080.0,
   "source_halfwidth_mm": 139.9,
   "source_mm": 1030.0,
-  "source_waist_carried_by_fit_mm": 1093.7,
+  "source_waist_carried_by_fit_mm": 1095.3,
   "source_waist_level": "L2"
  }
 }

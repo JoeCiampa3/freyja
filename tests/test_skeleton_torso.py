@@ -161,7 +161,7 @@ def test_the_fit_reports_every_landmark_with_its_skin_depth_and_the_model_compar
             assert set(d["landmarks"][f"{n}_{side}"]) == {"mm", "skin_depth_mm"}
     assert {f"spinous_L{i}" for i in range(1, 6)} <= set(d["landmarks"])
     m = d["against_model"]
-    assert m["k"] == pytest.approx(1.052736, abs=1e-6) and abs(m["ljc_hjc_length_mismatch_mm"]) < 0.01
+    assert m["k"] == pytest.approx(1.051120, abs=1e-6) and abs(m["ljc_hjc_length_mismatch_mm"]) < 0.01     # 1.052736 before record 0048 D3 (memo 113b)
     assert set(d["meshes"]) == {"lumbar", "discs", "pelvis", "femurs"}
     assert all(e["file"].startswith("cad/workbench/mesh/skeleton/") for e in d["meshes"].values())
 
