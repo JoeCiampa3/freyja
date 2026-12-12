@@ -8,7 +8,8 @@ The sculpt is never moved to meet a joint. The joints are placed inside it:
   which is how Reed et al. 1999 type regressions use the depth (Dumas 2015 p.114: the TJC at 53% of the C7-to-SUP depth).
 - TJC: the CJC less the sheet's thorax length along that axis. The sheet sets every length (ADR 0007 D1).
 - LJC: the model's own, in the design stance (Dumas 2007 pelvis, ADR 0038 scale, ADR 0004 tilt), relative to the hip line. The hip line's anterior-posterior position is the
-  registration's (the knee section's vertical): a known weakness, see the record.
+  registration's: in the unmoved sculpt the model's HJC sits 21 mm anterior of the hip-plane section centroid (adr-0048 D1, +-8 mm), and that point is the one the shear puts
+  on the knee section's vertical.
 - Head and neck axis: the CJC to the sculpt's vertex (Dumas's head frame runs CJC to head vertex).
 The abdomen axis is LJC to TJC. The model can take these directions (the sculpt stance: pose offsets on the existing lsj, tj and cj joints) but keeps its lengths, so the
 abdomen's measured length against the sheet's is the closure. MSR10 (Table 1, abdomen frame) predicted from the placed TJC and abdomen axis is checked against the sculpt's back
@@ -376,7 +377,7 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
     h.update(np.round(inp.V, 4).tobytes())
     h.update(json.dumps(table, sort_keys=True).encode())
     h.update(json.dumps({k: snap[k] for k in sorted(snap)}, sort_keys=True, default=str).encode())
-    h.update(json.dumps({"n": n, "seed": seed, "L": L}, sort_keys=True).encode())
+    h.update(json.dumps({"n": n, "seed": seed, "L": L, "hip_ap_mm": reg.hip_ap_offset_mm}, sort_keys=True).encode())     # adr-0048 D1: the hip line's AP place sets the frame's dx
     corridor = json.loads((root / "data/envelope/corridor_result.json").read_text(encoding="utf-8"))["best_d_mm"]
     res = {
         "schema": SCHEMA,
@@ -411,7 +412,7 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
         "monte_carlo": mc,
         "gates": gates,
         "not_in_the_error_bar": ["the reference women's spread about Dumas 2015's mean landmark positions (not published)",
-                                 "the hip line's anterior-posterior position (the knee section's vertical, not an anatomical HJC)",
+                                 "the hip line's anterior-posterior position (adr-0048 D1: the model's HJC 21 mm anterior of the hip-plane section centroid, +-8 mm; the band is not sampled)",
                                  "how far the MakeHuman sculpt's posture is a real standing posture"],
     }
     return _r(res)
