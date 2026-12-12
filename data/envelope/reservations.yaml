@@ -7,8 +7,11 @@ spine_v2:
   v1_ballast: false   # true: v1 fills the bay with equal mass at the same place
   # memo 106: the layouts reserve keeps (segment frame of each body's cache, mm), so a sub-percent geometry change cannot mirror them (memo 96 finding 1, memo 104b finding 3).
   # The layout every committed packaging result used (memo 104, before 104b's flip). A placeholder until record 0041 or Joe's CAD placement decides the modules.
+  # memo 113b, record 0048 D1 (Joe, 2026-12-12): a frame correction, not a design change. The segment frame follows the model's joints and the sculpt's trunk
+  # now sits 21 mm further back in it, so every x is memo 106's less 21.0 mm and the modules keep their place in the body (memo 106 x: pelvis -18.911 / 29.089 / 29.089,
+  # thorax -24.061 / 11.939 / 23.939). Not searched or tuned: the modules become Harmonia components.
   pinned_centres_mm:
-    pelvis: [[-18.911303893389075, -0.3562431584425383, -57.0], [29.088696106610925, -84.35624315844254, -57.0], [29.088696106610925, 83.64375684155746, -57.0]]
-    thorax: [[-24.06130389338908, 2.930234301000013, -133.0], [11.93869610661092, -87.06976569899999, -133.0], [23.93869610661092, 86.93023430100001, -133.0]]
+    pelvis: [[-39.911303893389075, -0.3562431584425383, -57.0], [8.088696106610925, -84.35624315844254, -57.0], [8.088696106610925, 83.64375684155746, -57.0]]
+    thorax: [[-45.06130389338908, 2.930234301000013, -133.0], [-9.06130389338908, -87.06976569899999, -133.0], [2.9386961066109194, 86.93023430100001, -133.0]]
 hands: {reserve: none, note: "v1 placeholder, modular swap in v2; interface at the wrist only"}
 face:  {reserve: none, note: "v1 placeholder head, v2 rebuild; interface at the neck"}

@@ -110,6 +110,28 @@ def test_the_committed_result_uses_the_pinned_layouts_of_the_reservation_file():
         assert "search_best" in res["bodies"][b]
 
 
+MEMO_106_PINS = {   # memo 106: memo 104's search output, the layout every committed packaging result used; segment frame, before adr-0048
+    "pelvis": [[-18.911303893389075, -0.3562431584425383, -57.0], [29.088696106610925, -84.35624315844254, -57.0], [29.088696106610925, 83.64375684155746, -57.0]],
+    "thorax": [[-24.06130389338908, 2.930234301000013, -133.0], [11.93869610661092, -87.06976569899999, -133.0], [23.93869610661092, 86.93023430100001, -133.0]]}
+
+
+def test_adr_0048_the_pins_are_memo_106s_layout_held_to_the_sculpt_and_keep_its_margins():
+    """Memo 113b, record 0048 D1 (Joe's ruling of 2026-12-12: a frame correction, not a design change). The segment frame follows the model's joints, and the sculpt's
+    trunk now sits 21 mm further back in it, so each pinned centre moves -21.0 mm in x and the modules keep their place in the body. Unmoved, the thorax layout
+    overran the skin by 3.95 mm and the pelvis held 2.5 mm. Held to the sculpt they keep memo 106's margins, pelvis 17.0 and thorax 13.0 mm. No layout is searched or tuned:
+    the reservation is a placeholder until the modules become Harmonia components."""
+    from envelope import register
+    pins = reserve.load(REPO)["spine_v2"]["pinned_centres_mm"]
+    assert set(pins) == set(MEMO_106_PINS)
+    for b, cs in MEMO_106_PINS.items():
+        assert np.allclose(pins[b], [[x - register.HIP_AP_OFFSET_MM, y, z] for x, y, z in cs], rtol=0.0, atol=1e-9), b
+    res = json.loads((REPO / "data/envelope/reservations_result.json").read_text())
+    hjc_x = json.loads((REPO / "data/envelope/trunk_offsets.json").read_text())["model_hjc_x_mm"]
+    for b, margin in (("pelvis", 17.0), ("thorax", 13.0)):
+        assert res["bodies"][b]["frame_offset_mm"][0] == pytest.approx(-hjc_x, abs=1e-3), b       # built on the current model
+        assert res["bodies"][b]["search"]["max_skin_margin_mm"] == margin, b
+
+
 def test_the_committed_result_is_for_the_file_and_has_an_answer_per_candidate():
     res = json.loads((REPO / "data/envelope/reservations_result.json").read_text())
     assert res["module_check"]["within_2_percent"] and set(res["bodies"]) == {"abdomen", "pelvis", "thorax"}
