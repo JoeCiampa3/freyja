@@ -18,8 +18,9 @@ def test_the_design_row_is_stand_static():
     rows = sss.compare(REPO)
     d = rows["design_stance"]["torque_nm"]
     # the plumb-trunk stance of decisions/0004 at k 1.052736 (memo 104b; through the stance re-solve, Joe's ruling). It was stand_static's until adr-0040 D4 (DIGEST.md run.20261028-1653:
-    # 5.04, 3.88, 3.60, 0.30, 0.39 at k 1.0504); 5.056, 3.893, 3.615, 0.30, 0.389 at k 1.05439 before adr-0047 D1; 4.334, 1.928, 2.528, 0.30, 0.331 at memo 104 (unpinned)
-    for joint, want in {"lsj_fe": 4.323, "hip_fe_right": 1.914, "knee_right": 2.518, "ankle_pdflex_right": 0.299, "cj_fe": 0.331}.items():
+    # 5.04, 3.88, 3.60, 0.30, 0.39 at k 1.0504); 5.056, 3.893, 3.615, 0.30, 0.389 at k 1.05439 before adr-0047 D1; 4.334, 1.928, 2.528, 0.30, 0.331 at memo 104 (unpinned);
+    # 4.323, 1.914, 2.518, 0.299, 0.331 at k 1.052736 (memo 104b); at k 1.051120 (the abdomen tilt 3.4, record 0048 D3, memo 113b):
+    for joint, want in {"lsj_fe": 4.312, "hip_fe_right": 1.900, "knee_right": 2.508, "ankle_pdflex_right": 0.299, "cj_fe": 0.330}.items():
         assert abs(d[joint]) == pytest.approx(want, abs=0.006), joint
     assert rows["design_stance"]["feasible"] and rows["sculpt_stance"]["feasible"]
 
