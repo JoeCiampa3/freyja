@@ -8,7 +8,11 @@ fit: the refits are sensitivities.
   rib 10:     her ANSUR II tenth-rib height (the lowest point of the 10th rib, the landmark the model's back TJC estimate uses) plus the source's
               own rise from its 10th rib's lowest point to its T12/L1 disc, scaled by the trunk's LJC-to-CJC ratio.
   proportion: T12/L1 at the source's fraction of the way from L5/S1 to C7/T1, between her LJC and CJC.
-  lumbar:     her LJC plus a lumbar column of the women's mean length (Hay 2015, 179 mm) at the lean the fitted lumbar column has now.
+  lumbar:     her LJC plus a lumbar column of the women's mean length (Hay 2015, 179 mm) at the lean of the LJC-to-T12/L1 chord in the
+              memo 108 anchoring (its own first refit, so the audit reads no fit output and the ribcage fit can read the audit).
+
+Memo 112c: Joe chose to re-anchor (2026-12-12), so analysis/ribcage_fit.py now maps T12/L1 to this audit's mean; the 'memo 108' refit
+here stays as the before row.
 
 Writes data/skeleton/tjc_audit.json (generated, banner keys, no timestamps) and data/skeleton/tjc_audit.png.
 """
@@ -31,7 +35,6 @@ import torso_skeleton_fit as tf  # noqa: E402
 from skeleton import fit, geometry as g, torso  # noqa: E402
 
 TRUNK_JOINTS = "data/envelope/trunk_joints.json"
-TORSO_FIT = "data/skeleton/torso_fit.json"
 OUT_JSON = "data/skeleton/tjc_audit.json"
 OUT_PNG = "data/skeleton/tjc_audit.png"
 RIB10 = {"r": "FMA8445", "l": "FMA8472"}
@@ -39,7 +42,7 @@ RIB10 = {"r": "FMA8445", "l": "FMA8472"}
 
 def inputs_hash(root: Path, source: Path) -> str:
     h = hashlib.sha256()
-    for rel in (rf.MESH, rf.PARAMS, rf.THORAX, TRUNK_JOINTS, TORSO_FIT, "tools/skeleton/fit.py", "tools/skeleton/geometry.py",
+    for rel in (rf.MESH, rf.PARAMS, rf.THORAX, TRUNK_JOINTS, "tools/skeleton/fit.py", "tools/skeleton/geometry.py",
                 "tools/skeleton/torso.py", "analysis/ribcage_fit.py", "analysis/tjc_audit.py"):
         h.update((root / rel).read_bytes())
     for k in sorted(set(fit.PARTS) | {torso.L5_S1_DISC} | set(torso.LUMBAR_ORDER)):
@@ -126,10 +129,14 @@ def run(root: Path, source: Path) -> dict:
     tj = json.loads((root / TRUNK_JOINTS).read_text())
     tenth = tj["inputs_used"]["landmark_heights_mesh_mm"]["tenth_rib"]
     tenth_sd = tj["inputs_used"]["landmark_height_sd_mm"]["tenth_rib"]
-    tor = json.loads((root / TORSO_FIT).read_text())
-    t12_now = np.array(tor["lumbar"]["t12_l1_fitted_mm"])
-    lean = float(np.degrees(np.arctan2(t12_now[0] - prm["ljc_x"], t12_now[1] - prm["ljc_y"])))
-    hay = tor["literature"]["hay2015_lumbar_mm"]
+    nodes = th["mesh_nodes_mm"]
+    planes = {"abdomen": (nodes["tjc"] - prm["abdomen_len"], nodes["tjc"]), "thorax": (nodes["tjc"], nodes["cjc"])}
+    _, shell = rf.body_masks(fr_skin, planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
+    base_name = "memo 108 (T12/L1 at the TJC)"
+    base, base_fitted = refit(src, skin_bp, fr_skin, prm, prm["tjc_y"], shell, planes)
+    t12_base = np.array(base["t12_l1_mm"])
+    lean = float(np.degrees(np.arctan2(t12_base[0] - prm["ljc_x"], t12_base[1] - prm["ljc_y"])))
+    hay = tf.HAY2015_LUMBAR_MM
     est = {
         "rib10": torso.t12_l1_from_rib10(tenth, rise, trunk_scale),
         "proportion": torso.t12_l1_from_proportion(prm["ljc_y"], prm["cjc_y"], float(l5s1[1]), float(d["t12_l1"][1]), float(d["c7_t1"][1])),
@@ -138,14 +145,11 @@ def run(root: Path, source: Path) -> dict:
     sd = {"rib10": tenth_sd, "lumbar": hay["sd"] * np.cos(np.radians(lean))}
     mean = float(np.mean(list(est.values())))
 
-    nodes = th["mesh_nodes_mm"]
-    planes = {"abdomen": (nodes["tjc"] - prm["abdomen_len"], nodes["tjc"]), "thorax": (nodes["tjc"], nodes["cjc"])}
-    _, shell = rf.body_masks(fr_skin, planes, th["axilla_mesh_mm"], th["shoulder_plane_lateral_mm"])
-    variants = {"memo 108 (T12/L1 at the TJC)": prm["tjc_y"], "lowest estimate": min(est.values()), "mean of the three": mean,
+    variants = {base_name: prm["tjc_y"], "lowest estimate": min(est.values()), "mean of the three": round(mean, 1),   # the value written, which analysis/ribcage_fit.py reads
                 "highest estimate": max(est.values())}
     out, figs = {}, {}
     for name, y in variants.items():
-        out[name], fitted = refit(src, skin_bp, fr_skin, prm, y, shell, planes)
+        out[name], fitted = (base, base_fitted) if name == base_name else refit(src, skin_bp, fr_skin, prm, y, shell, planes)
         out[name]["t12_l1_height_set_mm"] = round(float(y), 1)
         if name in ("memo 108 (T12/L1 at the TJC)", "mean of the three"):
             figs[f"{name}: T12/L1 at {y:.0f} mm"] = fitted

@@ -16,8 +16,8 @@ How to use it:
 - Never pull a lever from this file. Joe pulls it. Then the row moves to "Pulled", with what was given up.
 - Numbers go stale. Each row names the memo its number came from. Re-measure before you lean on it.
 
-State at memo 109c: the leading plan's chest is at 66.6 % (clear). The best plan with the real shoulder was at 83.6 % (memo 110, before the
-cage zones).
+State at memo 112c: the leading plan's chest is at 66.2 % (clear; 66.6 % at memo 109c). The best plan with the real shoulder was at
+83.6 % (memo 110, before the cage zones).
 
 ## Open levers
 
@@ -38,7 +38,6 @@ Rank: Joe's order, where 1 is pulled first. "–" means not ranked yet.
 | – | Battery size and place | In the abdomen | A smaller pack (2P instead of 3P or 4P) frees abdomen room | Run time | body plans memo 107 |
 | – | Mass budget | 65 kg target, checked loosely | Moving mass between segments is the first lever; it is cheap while the whole-body centre of mass shifts little | Load and actuator demand rise with mass | Joe, 2026-12-10 |
 | – | v1 performance specs | Arm speed, gait speed, actuator demand as specified | Smaller actuators, fewer units | What v1 can do. Joe wants each step recorded here, so it can't become an uncontrolled slide. | Joe, 2026-12-10 |
-| – | Where T12/L1 sits in the skeleton fit | Memo 108 put the fitted T12/L1 at the model's TJC height, so the lumbar column from the LJC is 133 mm and L2 to L5 are squashed to about 75 %. Memo 112b's three estimates that do not use the TJC put T12/L1 45 mm higher (1139 to 1158 mm); the TJC is Dumas's segment boundary at the 10th-rib level, about 1.3 lumbar levels lower | Re-anchoring the fit there gives a 173 mm lumbar column (women 179 ± 13 mm), the fitted 10th rib within 0.7 SD of her ANSUR tenth-rib height (now 2.6 SD low) and 0.14 l more inside the cage. The model's TJC does not have to move | The ribcage fit, the cage cover and zone numbers (memos 108, 109) and the abdomen's lower-ribs allowance are rerun; the sternum comes 2.5 mm out of the skin at one station (now 0.2) | memo 112, memo 112b |
 | – | The body's outer form | A hard constraint (README) | Everything | The look and proportions. Last resort, Joe only. | README |
 
 ## Pulled
@@ -47,4 +46,5 @@ Rank: Joe's order, where 1 is pulled first. "–" means not ranked yet.
 |---|---|---|---|---|
 | 2026-12-11 | Rib size | Bone size, printed for v1, CFRP later | Fall strength in v1 (ribs carry no designed fall load until the CFRP swap) | memo 109b |
 | 2026-12-12 | Chest fall stroke lives in the breasts | The breast padding is the chest's stroke home; the separate 0.6 l leaves the chest (about 4.2 points); the 0.4 kg mass claim stays | Breast padding is now load-bearing protection, not only shape. It works only at a high cap (about 39 mm usable against 29 mm at 40 kN, 57 mm at 20 kN), so the ribs, sternum, strut and every part in the chest must carry that cap in v2. A fall onto the sternum that misses the breasts is not covered. The cap itself is not set (adr-0044 D2). | memo 109c |
+| 2026-12-12 | Where T12/L1 sits in the skeleton fit | At memo 112b's mean, 1149 mm, 45 mm above the TJC; the model's TJC is not moved | The skeleton fit and the model no longer share the T12/L1 height: the model's thorax/abdomen plane (TJC) cuts the fitted spine near L1/L2, so read spine zones from the anatomy, not the TJC. The sternum comes 2.5 mm out of the skin at one station (was 0.2). In exchange: lumbar 173 mm (was 133), cage +0.14 l, chest 0.49 points emptier | memo 112b, memo 112c |
 | 2026-12-11 | Skin over the ribs | 7 mm, the ribs as the shell | Thickness of soft tissue over the ribs (human: about 7 to 20 mm by region) | memo 109b |

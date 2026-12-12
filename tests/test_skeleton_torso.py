@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from skeleton import torso  # noqa: E402
+from test_skeleton import icosphere  # noqa: E402
 
 
 def test_the_pelvis_map_puts_both_hip_centres_and_the_lumbosacral_joint_on_their_targets():
@@ -165,6 +166,24 @@ def test_the_fit_reports_every_landmark_with_its_skin_depth_and_the_model_compar
     assert all(e["file"].startswith("cad/workbench/mesh/skeleton/") for e in d["meshes"].values())
 
 
+def test_the_pelvis_is_the_nih_female_pelvis_registered_from_any_orientation_and_placed_on_the_joints():
+    """Memo 112c (Joe, 2026-12-12): the NIH 3D female pelvis replaces BodyParts3D's male one. Its file's orientation is not trusted: it is
+    registered onto BodyParts3D's pelvis, its hip centres and L5/S1 found on its own surface, then placed on the model's joints like the male."""
+    d = json.loads(FIT.read_text())
+    ps = d["pelvis_source"]
+    assert ps["name"].startswith("NIH 3D") and ps["pieces"] == ["hip_r", "hip_l", "sacrum", "coccyx"]
+    reg = ps["registration"]
+    assert 0.9 < reg["scale"] < 1.1 and reg["rms_mm"] < 8.0 and reg["starts"] == 24
+    assert reg["runner_up_rms_mm"] > 1.3 * reg["rms_mm"]                         # the orientation is not a near tie
+    for k in ("hjc_r", "hjc_l", "ljc"):
+        assert set(ps["anchors_own_surface_mm"][k]) >= {"mm", "transfer_minus_refined_mm"}
+    assert max(abs(x) for x in ps["squared_hip_axis_deg"].values()) < 5.0
+    assert 20.0 < ps["acetabulum_radius_mm"]["r"] < 30.0 and 20.0 < ps["acetabulum_radius_mm"]["l"] < 30.0
+    res = d["pelvis_map"]["residual_mm"]
+    assert max(abs(x) for x in res["hjc_r"] + res["hjc_l"]) < 0.05 and max(abs(x) for x in res["ljc_by_pelvis"][:2]) < 0.05
+    assert "male_pelvis" in d and set(d["male_pelvis"]) >= {"pelvis_map", "outside_skin_ml"}
+
+
 def test_the_fitted_meshes_are_not_tracked():
     text = (ROOT / ".gitignore").read_text()
     assert "\ncad/workbench/mesh/skeleton/\n" in text
@@ -189,13 +208,19 @@ def test_t12_l1_from_a_lumbar_length_takes_its_vertical_share():
 AUDIT = ROOT / "data/skeleton/tjc_audit.json"
 
 
-def test_the_audits_memo108_refit_reproduces_the_committed_ribcage_fit():
+def test_the_ribcage_fit_is_anchored_at_the_audits_mean_t12_l1_and_the_audit_reproduces_it():
+    """Memo 112c (Joe chose re-anchoring, 2026-12-12): memo 108's fit maps the source's T12/L1 to the audit's mean, not to the TJC."""
     a, r = json.loads(AUDIT.read_text()), json.loads((ROOT / "data/skeleton/ribcage_fit.json").read_text())
-    base = a["refits"]["memo 108 (T12/L1 at the TJC)"]
+    assert r["height_map"]["freyja_mm"][1] == pytest.approx(a["mean_t12_l1_height_mm"], abs=1e-6)
+    assert r["height_map"]["landmarks"][1].startswith("T12/L1 disc / data/skeleton/tjc_audit.json")
+    mean = a["refits"]["mean of the three"]
     wide = r["fits"]["wide"]["volumes"]["thorax"]
     for k in ("cage_enclosure_l", "frame_t0_l", "cavity_t0_l", "frame_t3_l", "cavity_t3_l"):
-        assert base["thorax"][k] == wide[k]
-    assert base["t12_l1_height_set_mm"] == pytest.approx(a["model_tjc_mm"][1], abs=0.05)
+        assert mean["thorax"][k] == wide[k]
+    assert a["refits"]["memo 108 (T12/L1 at the TJC)"]["t12_l1_height_set_mm"] == pytest.approx(a["model_tjc_mm"][1], abs=0.05)
+    t = json.loads(FIT.read_text())
+    assert t["memo108_warp"]["height_map_bodyparts3d_mm"] == r["height_map"]["bodyparts3d_mm"]
+    assert t["memo108_warp"]["t12_l1_freyja_mm"] == pytest.approx(a["mean_t12_l1_height_mm"], abs=1e-6)
 
 
 def test_the_audits_estimates_are_independent_of_the_tjc_and_their_mean_is_refit():
@@ -204,3 +229,39 @@ def test_the_audits_estimates_are_independent_of_the_tjc_and_their_mean_is_refit
     assert set(est) == {"rib10", "proportion", "lumbar"}
     assert a["mean_t12_l1_height_mm"] == pytest.approx(sum(est.values()) / 3, abs=0.1)
     assert a["refits"]["mean of the three"]["t12_l1_height_set_mm"] == pytest.approx(a["mean_t12_l1_height_mm"], abs=0.1)
+
+
+# ---------------------------------------------------------------- memo 112c: the NIH 3D female pelvis
+def test_the_socket_sphere_refits_on_the_points_near_its_surface_and_ignores_the_rest():
+    rng = np.random.default_rng(2)
+    u = rng.normal(size=(3000, 3))
+    u = u[u[:, 0] < 0.2] / np.linalg.norm(u[u[:, 0] < 0.2], axis=1)[:, None]        # a cup, not a whole sphere
+    c, r = np.array([95.0, 820.0, 80.0]), 24.0
+    P = np.vstack([c + r * u + rng.normal(0, 0.3, u.shape), c + rng.uniform(-60, 60, (800, 3))])     # plus bone around it
+    c2, r2 = torso.sphere_refine(P, c + [4.0, -3.0, 2.0], 27.0)
+    assert np.linalg.norm(c2 - c) < 0.5 and r2 == pytest.approx(r, abs=0.5)
+
+
+def test_the_nih_pieces_are_named_by_size_and_side():
+    def ball(c, r):
+        v, f = icosphere(r, levels=2, centre=c)
+        return v, f
+    parts = [ball((0, 0, -70), 30.0), ball((0, 0, 70), 31.0), ball((-80, 40, 0), 22.0), ball((-70, -40, 0), 6.0)]
+    V = np.vstack([p[0] for p in parts])
+    F = np.vstack([p[1] + sum(len(q[0]) for q in parts[:i]) for i, p in enumerate(parts)])
+    pieces = torso.nih_pieces(V, F, lambda v: v)
+    assert list(pieces) == torso.NIH_PIECES
+    assert pieces["hip_r"][0].mean(0)[2] > 0 and pieces["hip_l"][0].mean(0)[2] < 0      # ISB z is right
+    assert pieces["sacrum"][0].mean(0)[1] == pytest.approx(40.0, abs=0.5)
+    assert set(torso.NIH_PARTS) == {f"NIH:{p}" for p in torso.NIH_PIECES}
+
+
+def test_squaring_the_hips_turns_the_hip_axis_onto_the_lateral_axis_by_the_smallest_turn():
+    """The NIH pelvis comes out of registration with its hip axis 2.7 degrees off lateral (its own asymmetry against the male's); the
+    PelvisMap turns only in the side view, so the axis is squared first, about the hip midpoint."""
+    r, l = np.array([104.3, 820.0, 84.8]), np.array([108.4, 821.8, -86.5])
+    sq = torso.HipSquare(r, l)
+    a, b = sq(r[None])[0], sq(l[None])[0]
+    assert np.allclose(a[:2], b[:2], atol=1e-9) and a[2] > b[2]
+    assert np.allclose((a + b) / 2, (r + l) / 2)
+    assert sq.yaw_deg == pytest.approx(np.degrees(np.arctan2(-4.1, 171.3)), abs=0.05)

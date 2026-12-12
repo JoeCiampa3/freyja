@@ -25,7 +25,7 @@
  },
  "frame": "CAD workbench, ISB mm: x anterior, y up, z right, the mesh posture",
  "generated_by": "analysis/tjc_audit.py",
- "inputs": "sha256:0b106ed2c347",
+ "inputs": "sha256:a590e0e6b3f0",
  "mean_above_tjc_mm": 45.2,
  "mean_t12_l1_height_mm": 1149.0,
  "model_tjc_basis": {
@@ -208,9 +208,9 @@
     1432.5,
     0.8
    ],
-   "lumbar_chord_ljc_to_t12_l1_mm": 172.9,
+   "lumbar_chord_ljc_to_t12_l1_mm": 173.0,
    "rib10_lowest_mm": {
-    "l": 1088.5,
+    "l": 1088.6,
     "r": 1088.5
    },
    "skin_to_bone_mm": {
@@ -236,7 +236,7 @@
     },
     "60": {
      "median": 30.1,
-     "min": 15.3
+     "min": 15.6
     },
     "90": {
      "median": 21.5,
@@ -246,31 +246,31 @@
    "t12_l1_height_set_mm": 1149.0,
    "t12_l1_mm": [
     35.9,
-    1147.8,
+    1147.9,
     -0.2
    ],
    "thorax": {
-    "cage_enclosure_l": 9.1122,
-    "cavity_t0_l": 8.3114,
-    "cavity_t3_l": 7.5121,
-    "frame_t0_l": 0.8097,
+    "cage_enclosure_l": 9.1116,
+    "cavity_t0_l": 8.3108,
+    "cavity_t3_l": 7.5118,
+    "frame_t0_l": 0.8098,
     "frame_t0_outside_shell_l": 0.0026,
-    "frame_t3_l": 1.7336,
+    "frame_t3_l": 1.7337,
     "inner_t5_l": 14.4248
    },
    "thorax_change_from_memo108_l": {
-    "cage_enclosure_l": 0.1445,
-    "cavity_t0_l": 0.1729,
-    "cavity_t3_l": 0.1632,
-    "frame_t0_l": -0.0318,
+    "cage_enclosure_l": 0.1439,
+    "cavity_t0_l": 0.1723,
+    "cavity_t3_l": 0.1629,
+    "frame_t0_l": -0.0317,
     "frame_t0_outside_shell_l": 0.0007,
-    "frame_t3_l": -0.0312,
+    "frame_t3_l": -0.0311,
     "inner_t5_l": 0.0
    },
    "tjc_lumbar_levels_below_t12_l1": 1.31,
    "tjc_minus_t12_l1_mm": [
     -11.4,
-    -44.1,
+    -44.2,
     0.2
    ]
   },

@@ -1,4 +1,4 @@
-# BodyParts3D attribution
+# Skeleton sources and attribution
 
 The bones fitted by `analysis/ribcage_fit.py` and `analysis/torso_skeleton_fit.py`, and every mesh they write under `cad/workbench/mesh/ribcage/` and
 `cad/workbench/mesh/skeleton/`, are derived from:
@@ -19,3 +19,12 @@ The raw STL files stay outside the repo (CLAUDE.md rule 8): pass their folder to
 `analysis/torso_skeleton_fit.py --source`). The first reads the 67 parts listed in `tools/skeleton/fit.py` (`PARTS`), skin included; the second
 reads those and the 22 more listed in `tools/skeleton/torso.py` (`PARTS`: L2 to L5 and 18 intervertebral discs; the hip bones, sacrum and femurs
 are already in the first list).
+
+## The pelvis: NIH 3D female pelvis (memo 112c)
+
+Since memo 112c the hip bones, sacrum and coccyx in `cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj` come from the NIH 3D model
+`vh_f_pelvis` (the Visible Human Project female pelvis, NIH 3D, https://3d.nih.gov), which Joe downloaded and uploaded on 2026-12-12 (one ASCII
+STL, four pieces). The file stays outside the repo: pass it to `analysis/torso_skeleton_fit.py --pelvis-source`. Its licence is not yet
+recorded here: NIH 3D states one per entry (often public domain or a Creative Commons licence). Joe to confirm it from the entry page before
+anything derived from it is published or sent outside the project. BodyParts3D's male hip bones and sacrum are still read, for the comparison
+and to place the lumbar column.

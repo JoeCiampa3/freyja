@@ -221,3 +221,52 @@ def t12_l1_from_proportion(ljc_y, cjc_y, src_ljc_y, src_t12_y, src_cjc_y):
 def t12_l1_from_lumbar_length(ljc_y, length_mm, lean_deg):
     """The LJC plus the vertical share of a lumbar column `length_mm` long (L5/S1 to T12/L1) leaning `lean_deg` from vertical."""
     return float(ljc_y + length_mm * np.cos(np.radians(lean_deg)))
+
+
+# ---------------------------------------------------------------- memo 112c: the NIH 3D female pelvis
+# Joe's female pelvis (NIH 3D, Visible Human female, one ASCII STL of four pieces) replaces BodyParts3D's male hip bones and sacrum. It is
+# registered onto BodyParts3D's pelvis (tools/skeleton/register.py: any orientation), its hip centres and L5/S1 carried over by a local match
+# (register.transfer) and the hip centres refit on its own socket surface (sphere_refine); then the PelvisMap above places it on the model's
+# joints exactly as it placed the male.
+NIH_PIECES = ["hip_r", "hip_l", "sacrum", "coccyx"]
+NIH_PARTS = {"NIH:hip_r": ("right hip bone (NIH 3D female)", "pelvis"), "NIH:hip_l": ("left hip bone (NIH 3D female)", "pelvis"),
+             "NIH:sacrum": ("sacrum (NIH 3D female)", "pelvis"), "NIH:coccyx": ("coccyx (NIH 3D female)", "pelvis")}
+LANDMARK_WINDOW_MM = 45.0     # the surface matched around a landmark: about a hip socket's span; the result moves <= 3 mm over 30 to 60 mm
+SPHERE_KEEP_MM = 3.0          # the socket refit keeps the points within this of the current sphere
+
+
+def nih_pieces(v, f, to_bp):
+    """The NIH file's four connected pieces by size (two hip bones, sacrum, coccyx), carried into BodyParts3D's frame by `to_bp`; the hip
+    bones are named by side there (ISB z is right)."""
+    from skeleton import geometry as g
+    comps = g.components(v, f)
+    if len(comps) != 4:
+        raise ValueError(f"expected 4 pieces (2 hip bones, sacrum, coccyx), found {len(comps)}")
+    moved = [(to_bp(cv), cf) for cv, cf in comps]
+    hips = sorted(moved[:2], key=lambda p: -p[0].mean(0)[2])
+    return dict(zip(NIH_PIECES, hips + moved[2:]))
+
+
+def sphere_refine(P, c, r, keep=SPHERE_KEEP_MM, iters=15):
+    """A socket's sphere from a starting guess: refit on the points within `keep` mm of the current sphere, `iters` times."""
+    from skeleton import geometry as g
+    for _ in range(iters):
+        sel = P[np.abs(np.linalg.norm(P - c, axis=1) - r) < keep]
+        c, r = g.sphere_fit(sel)
+    return np.asarray(c), float(r)
+
+
+class HipSquare:
+    """The smallest turn, about the hip-centre midpoint, that puts the right-to-left hip axis along ISB z (lateral). The PelvisMap turns only
+    in the side view and the model's HJCs are mirror images, so a second-source pelvis whose sockets are not level and square (its own
+    asymmetry, or a yaw left by the registration) is squared first. yaw_deg is the turn about the vertical, roll_deg about the forward axis."""
+
+    def __init__(self, hjc_r, hjc_l):
+        self.c = (np.asarray(hjc_r, float) + np.asarray(hjc_l, float)) / 2
+        d = np.asarray(hjc_r, float) - np.asarray(hjc_l, float)
+        self.R = rotation_between(d, np.array([0.0, 0.0, 1.0]))
+        self.yaw_deg = float(np.degrees(np.arctan2(d[0], d[2])))
+        self.roll_deg = float(np.degrees(np.arctan2(d[1], np.hypot(d[0], d[2]))))
+
+    def __call__(self, v):
+        return (np.asarray(v, float) - self.c) @ self.R.T + self.c

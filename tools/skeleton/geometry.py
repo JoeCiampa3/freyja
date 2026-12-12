@@ -25,15 +25,42 @@ def bp3d_to_isb(v):
 
 # ---------------------------------------------------------------- reading and writing
 def read_stl(path):
-    """Binary STL -> (vertices, faces), vertices merged on 1e-4 mm."""
+    """Binary or ASCII STL -> (vertices, faces), vertices merged on 1e-4 mm."""
     b = Path(path).read_bytes()
-    n = struct.unpack("<I", b[80:84])[0]
-    if 84 + 50 * n != len(b):
-        raise ValueError(f"{Path(path).name}: not a binary STL")
-    a = np.frombuffer(b[84:84 + 50 * n], dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))
-    tri = a["v"].astype(float).reshape(-1, 3)
+    n = struct.unpack("<I", b[80:84])[0] if len(b) >= 84 else -1
+    if 84 + 50 * n == len(b):
+        a = np.frombuffer(b[84:84 + 50 * n], dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))
+        tri = a["v"].astype(float).reshape(-1, 3)
+    elif b.lstrip()[:5].lower() == b"solid":
+        rows = [ln.split()[1:4] for ln in b.decode("ascii", "replace").splitlines() if ln.lstrip().startswith("vertex")]
+        tri = np.array(rows, float)
+        if len(tri) % 3:
+            raise ValueError(f"{Path(path).name}: an ASCII STL facet without three vertices")
+    else:
+        raise ValueError(f"{Path(path).name}: not an STL")
     v, inv = np.unique(tri.round(4), axis=0, return_inverse=True)
     return v, inv.reshape(-1, 3)
+
+
+def components(v, f):
+    """The mesh's connected pieces (faces sharing a vertex), each as (vertices, faces), largest by face count first."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    f = np.asarray(f)
+    rows = np.r_[f[:, 0], f[:, 1], f[:, 2]]
+    cols = np.r_[f[:, 1], f[:, 2], f[:, 0]]
+    n, lab = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(len(v), len(v))), directed=False)
+    flab = lab[f[:, 0]]
+    out = []
+    for c in np.argsort(-np.bincount(flab, minlength=n)):
+        ff = f[flab == c]
+        if not len(ff):
+            continue
+        used = np.unique(ff)
+        remap = np.full(len(v), -1)
+        remap[used] = np.arange(len(used))
+        out.append((np.asarray(v)[used], remap[ff]))
+    return out
 
 
 def read_obj(path):

@@ -11,6 +11,14 @@ processes) with their signed depth under the skin; the fitted ASIS against the m
 the HJC from the fitted ASIS midpoint against Hara 2016's fit (record 0047); the pelvic depth; the lumbar column's length and how much each
 vertebra is squashed; the waist; the bone outside the skin and outside the t5 shell; the bone volume in the abdomen and pelvis segments.
 
+Memo 112c (Joe, 2026-12-12): two changes. (1) The pelvis is the NIH 3D female pelvis (Visible Human female, --pelvis-source, outside the
+repo) in place of BodyParts3D's male hip bones and sacrum. Its file's orientation is not trusted: tools/skeleton/register.py registers it onto
+the male pelvis from all 24 axis-aligned starts; the male's hip centres and L5/S1 disc centre are carried onto it by a local match of the surface
+around each (register.transfer) and the hip centres refit on its own sockets (torso.sphere_refine); then the same PelvisMap puts it on the
+model's HJCs and LJC. So its orientation comes from its anatomy and its posture (tilt) from the model's joints; the skin checks it. The male
+pelvis is still fitted, as before, for the comparison (male_pelvis) and as the lower end of the lumbar blend (L5 sits on the male's L5/S1).
+(2) Memo 108's warp now maps T12/L1 to data/skeleton/tjc_audit.json's mean (analysis/ribcage_fit.py), not to the TJC.
+
 Writes data/skeleton/torso_fit.json (generated, banner keys, no timestamps), data/skeleton/torso_fit.png, and the fitted bones as
 cad/workbench/mesh/skeleton/freyja-skeleton-<group>.obj (gitignored), decimated to 2 mm, for Insert Mesh (mm, at the origin) beside the memo 108
 ribcage meshes.
@@ -29,13 +37,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from skeleton import fit, geometry as g, torso  # noqa: E402
+from skeleton import fit, geometry as g, register as rg, torso  # noqa: E402
 
 MESH = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
 PARAMS = "cad/workbench/params.json"
 THORAX = "data/envelope/thorax.yaml"
 PELVIS = "data/envelope/pelvis.yaml"
 ABDOMEN = "data/envelope/abdomen.yaml"
+AUDIT = "data/skeleton/tjc_audit.json"
+MALE_PELVIS = ("FMA16586", "FMA16587", "FMA16202")
 OUT_JSON = "data/skeleton/torso_fit.json"
 OUT_PNG = "data/skeleton/torso_fit.png"
 OUT_VIEWS = "data/skeleton/torso_fit_views.png"
@@ -62,22 +72,27 @@ def part_ids():
     return sorted(set(fit.PARTS) | set(torso.PARTS))
 
 
-def inputs_hash(root: Path, source: Path) -> str:
+def inputs_hash(root: Path, source: Path, pelvis_source: Path) -> str:
     h = hashlib.sha256()
-    for rel in (MESH, PARAMS, THORAX, PELVIS, ABDOMEN, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "tools/skeleton/torso.py",
-                "analysis/torso_skeleton_fit.py"):
+    for rel in (MESH, PARAMS, THORAX, PELVIS, ABDOMEN, AUDIT, "tools/skeleton/fit.py", "tools/skeleton/geometry.py", "tools/skeleton/torso.py",
+                "tools/skeleton/register.py", "analysis/torso_skeleton_fit.py"):
         h.update((root / rel).read_bytes())
     for k in part_ids():
         h.update((source / f"{k}.stl").read_bytes())
+    h.update(pelvis_source.read_bytes())
     return h.hexdigest()[:12]
 
 
+def _part(k):
+    return torso.NIH_PARTS.get(k) or torso.PARTS.get(k) or fit.PARTS[k]
+
+
 def group_of(k):
-    return torso.PARTS[k][1] if k in torso.PARTS else fit.PARTS[k][1]
+    return _part(k)[1]
 
 
 def name_of(k):
-    return torso.PARTS[k][0] if k in torso.PARTS else fit.PARTS[k][0]
+    return _part(k)[0]
 
 
 def mesh_centroid(v, f):
@@ -87,11 +102,12 @@ def mesh_centroid(v, f):
     return ((a + b + c) / 4.0 * vol[:, None]).sum(0) / vol.sum()
 
 
-def memo108_warp(src, skin_bp, fr_skin, prm):
-    """fit.SliceWarp (wide) exactly as analysis/ribcage_fit.py builds it, so C7 to L1 and the cage land where memo 108 put them."""
+def memo108_warp(src, skin_bp, fr_skin, prm, t12_y):
+    """fit.SliceWarp (wide) exactly as analysis/ribcage_fit.py builds it, so C7 to L1 and the cage land where that fit put them (T12/L1 at
+    t12_y, the audit's mean, memo 112c)."""
     d = fit.disc_centres(src)
     fem = fit.head_centre(src["FMA24474"][0])[0]
-    hmap = fit.HeightMap(bp=[float(fem[1]), float(d["t12_l1"][1]), float(d["c7_t1"][1])], fr=[prm["hjc_y"], prm["tjc_y"], prm["cjc_y"]])
+    hmap = fit.HeightMap(bp=[float(fem[1]), float(d["t12_l1"][1]), float(d["c7_t1"][1])], fr=[prm["hjc_y"], float(t12_y), prm["cjc_y"]])
     cage_src = np.vstack([v for k, (v, _) in src.items() if k in fit.PARTS and fit.PARTS[k][1] in fit.FRAME])
     st = fit.stations(fr_skin, skin_bp, cage_src, hmap, STATIONS)
     czb = float(np.median([fit.body_centre(src[k][0])[2] for k in fit.SPINE_ORDER]))
@@ -234,7 +250,8 @@ def views(path, fr_skin, fitted, cell=3.0):
         a.set_ylim(430, 1500)
         a.set_aspect("equal")
         a.set_title(f"{name} (mm)", fontsize=10)
-    fig.suptitle("Freyja's fitted skeleton inside her skin: memo 108 ribcage and spine, memo 112 lumbar spine, discs, pelvis and femurs", fontsize=10)
+    fig.suptitle("Freyja's fitted skeleton inside her skin: ribcage and spine (memo 108, T12/L1 re-anchored 112c), lumbar spine, discs and femurs "
+                 "(memo 112), NIH female pelvis (memo 112c)", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=80)
     plt.close(fig)
@@ -261,7 +278,7 @@ def r1(a):
     return [round(float(x), 1) for x in np.atleast_1d(a)]
 
 
-def run(root: Path, source: Path) -> dict:
+def run(root: Path, source: Path, pelvis_source: Path) -> dict:
     src = {}
     for k in part_ids():
         v, f = g.read_stl(source / f"{k}.stl")
@@ -272,34 +289,76 @@ def run(root: Path, source: Path) -> dict:
     th = yaml.safe_load((root / THORAX).read_text())
     pe, ab = yaml.safe_load((root / PELVIS).read_text()), yaml.safe_load((root / ABDOMEN).read_text())
 
-    warp, hmap = memo108_warp(src, skin_bp, fr_skin, prm)
+    warp, hmap = memo108_warp(src, skin_bp, fr_skin, prm, json.loads((root / AUDIT).read_text())["mean_t12_l1_height_mm"])
 
     # ---- anchors and maps
-    head = {s: fit.head_centre(src[k][0])[0] for s, k in (("r", "FMA24474"), ("l", "FMA24475"))}
+    heads = {s: fit.head_centre(src[k][0]) for s, k in (("r", "FMA24474"), ("l", "FMA24475"))}
+    head = {s: c for s, (c, _) in heads.items()}
     l5s1 = mesh_centroid(*src[torso.L5_S1_DISC])
     l1l2 = mesh_centroid(*src["FMA16033"])
     a_src = {"hjc_r": head["r"], "hjc_l": head["l"], "ljc": l5s1}
     hjc_r = np.array([prm["hjc_x"], prm["hjc_y"], prm["hjc_z"]])
     a_dst = {"hjc_r": hjc_r, "hjc_l": hjc_r * [1, 1, -1], "ljc": np.array([prm["ljc_x"], prm["ljc_y"], prm["ljc_z"]])}
-    pmap = torso.PelvisMap.from_anchors(a_src, a_dst)
-    blend = torso.Blend(warp, pmap, y_top=float(l1l2[1]), y_bottom=float(l5s1[1]), column=(float(l1l2[0]), float(l5s1[0])))
+    male_map = torso.PelvisMap.from_anchors(a_src, a_dst)
+
+    # ---- the NIH female pelvis: registered onto the male (any orientation), its anchors on its own surface, then the same joint map
+    nv, nf = g.read_stl(pelvis_source)
+    male_pts = np.vstack([src[k][0] for k in MALE_PELVIS])
+    reg = rg.align(np.vstack([cv for cv, _ in g.components(nv, nf)[:3]]), male_pts)
+    pieces = torso.nih_pieces(nv, nf, reg.apply)
+    for p, vf in pieces.items():
+        src[f"NIH:{p}"] = vf
+    nih_anchor, nih_detail, acet_r = {}, {}, {}
+    for s, hb in (("r", "FMA16586"), ("l", "FMA16587")):
+        hip = pieces[f"hip_{s}"][0]
+        moved = rg.transfer(head[s], src[hb][0], hip, torso.LANDMARK_WINDOW_MM)
+        c, r = torso.sphere_refine(hip, moved, heads[s][1])
+        nih_anchor[f"hjc_{s}"], acet_r[s] = c, round(r, 1)
+        nih_detail[f"hjc_{s}"] = {"mm": r1(c), "transfer_minus_refined_mm": r1(moved - c), "male_minus_nih_mm": r1(head[s] - c)}
+    ljc_nih = rg.transfer(l5s1, src["FMA16202"][0], pieces["sacrum"][0], torso.LANDMARK_WINDOW_MM)
+    nih_anchor["ljc"] = ljc_nih
+    nih_detail["ljc"] = {"mm": r1(ljc_nih), "transfer_minus_refined_mm": [0.0, 0.0, 0.0], "male_minus_nih_mm": r1(l5s1 - ljc_nih),
+                         "how": "transferred only: the disc is not part of the bone, so there is no own surface to refit on"}
+    sq = torso.HipSquare(nih_anchor["hjc_r"], nih_anchor["hjc_l"])          # its hip axis made lateral before the side-view map
+    pieces = {p: (sq(v), f) for p, (v, f) in pieces.items()}
+    for p, vf in pieces.items():
+        src[f"NIH:{p}"] = vf
+    nih_anchor = {k: sq(v[None])[0] for k, v in nih_anchor.items()}
+    ljc_nih = nih_anchor["ljc"]
+    pmap = torso.PelvisMap.from_anchors(nih_anchor, a_dst)
+    turn = float(np.degrees(np.arccos(np.clip((np.trace(reg.R) - 1) / 2, -1, 1))))
+    pelvis_source_info = {
+        "name": "NIH 3D vh_f_pelvis (Visible Human Project female pelvis), as uploaded by Joe 2026-12-12",
+        "file_sha256_12": sha12(pelvis_source.read_bytes()), "licence": "not yet confirmed (memo 112c asks Joe)",
+        "pieces": torso.NIH_PIECES,
+        "volumes_ml": {p: round(g.mesh_volume(*vf) / 1000.0, 1) for p, vf in pieces.items()},
+        "registration": {"onto": "BodyParts3D hip bones and sacrum (ISB)", "starts": len(reg.start_rms), "scale": round(reg.scale, 4),
+                         "rms_mm": round(reg.rms, 2), "best_start_rms_mm": round(reg.start_rms[0], 2),
+                         "runner_up_rms_mm": round(reg.start_rms[1], 2), "turn_from_file_deg": round(turn, 1), "trim": rg.TRIM},
+        "squared_hip_axis_deg": {"yaw": round(sq.yaw_deg, 2), "roll": round(sq.roll_deg, 2)},
+        "anchors_own_surface_mm": nih_detail, "acetabulum_radius_mm": acet_r,
+        "male_femoral_head_radius_mm": {s: round(r, 1) for s, (_, r) in heads.items()},
+        "landmark_window_mm": torso.LANDMARK_WINDOW_MM, "sphere_keep_mm": torso.SPHERE_KEEP_MM}
+    blend = torso.Blend(warp, male_map, y_top=float(l1l2[1]), y_bottom=float(l5s1[1]), column=(float(l1l2[0]), float(l5s1[0])))
     kjc_r = np.array([prm["kjc_x"], prm["kjc_y"], prm["kjc_z"]])
     fmap = {"r": torso.FemurMap(head["r"], torso.knee_centre(src["FMA24474"][0]), a_dst["hjc_r"], kjc_r),
             "l": torso.FemurMap(head["l"], torso.knee_centre(src["FMA24475"][0]), a_dst["hjc_l"], kjc_r * [1, 1, -1])}
 
     def place(k, v):
-        gr = group_of(k)
-        if gr == "pelvis" or k in ("FMA16586", "FMA16587", "FMA16202"):
+        if k in MALE_PELVIS:
+            return male_map(v)
+        if k in torso.NIH_PARTS:
             return pmap(v)
         if k == "FMA24474":
             return fmap["r"](v)
         if k == "FMA24475":
             return fmap["l"](v)
-        if gr in ("lumbar", "discs"):
+        if group_of(k) in ("lumbar", "discs"):
             return blend(v)
         return warp(v)                    # memo 108's parts, unchanged
 
-    fitted = {k: (place(k, v), f) for k, (v, f) in src.items()}
+    fitted = {k: (place(k, v), f) for k, (v, f) in src.items() if k not in MALE_PELVIS}
+    male = {k: (place(k, src[k][0]), src[k][1]) for k in MALE_PELVIS}
     for k in fit.PARTS:                   # memo 108's bones must not move: same warp, same vertices
         if k != "FMA7163" and group_of(k) in fit.FRAME + ("girdle",) and not np.array_equal(fitted[k][0], warp(src[k][0])):
             raise AssertionError(f"{k} moved")
@@ -307,19 +366,21 @@ def run(root: Path, source: Path) -> dict:
     def at(k, p):
         return place(k, np.atleast_2d(p))[0]
 
-    anchors = {"hjc_r": at("FMA24474", head["r"]), "hjc_l": at("FMA24475", head["l"]), "ljc_by_pelvis": at("FMA16202", l5s1),
-               "ljc_by_disc": at(torso.L5_S1_DISC, l5s1)}
-    res_anchor = {k: r1(anchors[k] - (a_dst["ljc"] if k.startswith("ljc") else a_dst[k])) for k in anchors}
+    anchors = {"hjc_r": at("NIH:hip_r", nih_anchor["hjc_r"]), "hjc_l": at("NIH:hip_l", nih_anchor["hjc_l"]),
+               "ljc_by_pelvis": at("NIH:sacrum", ljc_nih), "ljc_by_disc": at(torso.L5_S1_DISC, l5s1),
+               "femur_head_r": at("FMA24474", head["r"]), "femur_head_l": at("FMA24475", head["l"])}
+    res_anchor = {k: r1(anchors[k] - (a_dst["ljc"] if k.startswith("ljc") else a_dst["hjc_" + k[-1]])) for k in anchors}
 
     # ---- landmarks (found on the source, carried by the same maps)
     lm_src = {}
-    for side, k in (("r", "FMA16586"), ("l", "FMA16587")):
-        for n, p in torso.hip_bone_landmarks(src[k][0], head_y=float(head[side][1])).items():
-            lm_src[f"{n}_{side}"] = ("FMA16202" if n == "symphysis" else k, p)
+    for side in "rl":
+        k = f"NIH:hip_{side}"
+        for n, p in torso.hip_bone_landmarks(src[k][0], head_y=float(nih_anchor[f"hjc_{side}"][1])).items():
+            lm_src[f"{n}_{side}"] = (k, p)
     for side, k in (("r", "FMA24474"), ("l", "FMA24475")):
         lm_src[f"greater_trochanter_{side}"] = (k, torso.greater_trochanter(src[k][0]))
-    sv = src["FMA16202"][0]
-    lm_src["sacrum_posterior"] = ("FMA16202", sv[np.argmin(sv[:, 0])])
+    sv = src["NIH:sacrum"][0]
+    lm_src["sacrum_posterior"] = ("NIH:sacrum", sv[np.argmin(sv[:, 0])])
     for lab, k in zip(torso.LUMBAR_LABELS, torso.LUMBAR_ORDER):
         v = src[k][0]
         lm_src[f"spinous_{lab}"] = (k, v[np.argmin(v[:, 0])])
@@ -358,7 +419,7 @@ def run(root: Path, source: Path) -> dict:
     lumbar = {
         "t12_l1_fitted_mm": r1(t12l1_fit), "ljc_mm": r1(a_dst["ljc"]),
         "t12_l1_to_ljc_mm": {"fitted": round(chord_fit, 1), "source": round(chord_src, 1),
-                             "source_at_pelvis_scale": round(chord_src * pmap.scale_sagittal, 1), "hay2015_women": HAY2015_LUMBAR_MM},
+                             "source_at_pelvis_scale": round(chord_src * male_map.scale_sagittal, 1), "hay2015_women": HAY2015_LUMBAR_MM},
         "body_height_ratio": {lab: round(torso.height_ratio(src[k][0], fitted[k][0]), 3) for lab, k in zip(torso.LUMBAR_LABELS, torso.LUMBAR_ORDER)},
         "blend_mm": {"y_top_source": round(float(l1l2[1]), 1), "y_bottom_source": round(float(l5s1[1]), 1)},
     }
@@ -397,11 +458,11 @@ def run(root: Path, source: Path) -> dict:
         vols[gr] = e
     # ---- sensitivity, not used for the fit: the forward tilt of the pelvis about the hip axis at which none of it is outside the skin
     lookup = lambda P: ins[tuple(np.clip(np.floor((P - GRID.o) / GRID.h).astype(int), 0, np.array(GRID.shape) - 1).T)]
-    pel = np.vstack([g.decimate(*src[k], DECIMATE_MM)[0] for k in ("FMA16586", "FMA16587", "FMA16202")])
+    pel = np.vstack([g.decimate(*src[k], DECIMATE_MM)[0] for k in torso.NIH_PARTS])
     sweep = []
     for dt in np.arange(0.0, 15.01, 0.5):
         m = torso.PelvisMap(pmap.c_src, pmap.c_dst, pmap.scale_sagittal, pmap.tilt_deg - dt, pmap.scale_lateral)
-        sweep.append((dt, int((~lookup(m(pel))).sum()), m(l5s1[None])[0] - a_dst["ljc"]))
+        sweep.append((dt, int((~lookup(m(pel))).sum()), m(ljc_nih[None])[0] - a_dst["ljc"]))
     clear = next((t for t in sweep if t[1] == 0), None)
     tilt_sens = {"step_deg": 0.5, "vertices": len(pel), "outside_at_fit": sweep[0][1],
                  "forward_tilt_to_clear_deg": None if clear is None else clear[0],
@@ -411,14 +472,41 @@ def run(root: Path, source: Path) -> dict:
     segs = {seg: {"inner_t5_l": round(GRID.litres(shell & band(lo, hi)), 4), "ledger_t5_l": (pe if seg == "pelvis" else ab)["inner_volume_l"]["t5"],
                   "planes_mm": [round(lo, 2), round(hi, 2)]} for seg, (lo, hi) in planes.items()}
 
-    res = {"schema": "torso-fit/1", "generated_by": "analysis/torso_skeleton_fit.py", "inputs": f"sha256:{inputs_hash(root, source)}",
+    # ---- the male pelvis (memo 112), for the comparison; and where L5 meets the female sacrum
+    from scipy.spatial import cKDTree
+    male_vox = np.zeros(GRID.shape, bool)
+    for k in MALE_PELVIS:
+        male_vox |= g.voxel_inside(*male[k], GRID.o, GRID.h, GRID.shape)
+    male_dec = np.vstack([g.decimate(*src[k], DECIMATE_MM)[0] for k in MALE_PELVIS])
+    l5_vox = g.voxel_inside(*fitted["FMA13076"], GRID.o, GRID.h, GRID.shape)
+    sac_vox = g.voxel_inside(*fitted["NIH:sacrum"], GRID.o, GRID.h, GRID.shape)
+    gap = float(cKDTree(fitted["NIH:sacrum"][0]).query(fitted["FMA13076"][0])[0].min())
+    male_lm = {}
+    for side, k in (("r", "FMA16586"), ("l", "FMA16587")):
+        for n, p in torso.hip_bone_landmarks(src[k][0], head_y=float(head[side][1])).items():
+            if n in ("asis", "psis", "crest_lateral"):
+                male_lm[f"{n}_{side}"] = male_map(p[None])[0]
+    mdepth = torso.skin_depth(*fr_skin, np.vstack(list(male_lm.values())))
+    male_report = {
+        "pelvis_map": {"scale_sagittal": round(male_map.scale_sagittal, 4), "scale_lateral": round(male_map.scale_lateral, 4),
+                       "tilt_deg": round(male_map.tilt_deg, 2)},
+        "outside_skin_ml": round(1000 * GRID.litres(male_vox & ~ins), 1),
+        "outside_skin_vertices_at_fit": int((~lookup(male_map(male_dec))).sum()), "vertices": len(male_dec),
+        "landmark_skin_depth_mm": {n: round(float(d), 1) for n, d in zip(male_lm, mdepth)},
+        "volume_ml": round(sum(g.mesh_volume(*src[k]) for k in MALE_PELVIS) / 1000.0, 1)}
+    l5_sacrum = {"overlap_ml": round(1000 * GRID.litres(l5_vox & sac_vox), 2), "closest_mm": round(gap, 1),
+                 "ljc_by_disc_minus_by_pelvis_mm": r1(anchors["ljc_by_disc"] - anchors["ljc_by_pelvis"])}
+
+    res = {"schema": "torso-fit/1", "generated_by": "analysis/torso_skeleton_fit.py",
+           "inputs": f"sha256:{inputs_hash(root, source, pelvis_source)}",
            "source": {"name": "BodyParts3D v3.0 (20110915)", "subject": "one adult Japanese male", "licence": "CC BY-SA 2.1 JP",
                       "attribution": "data/skeleton/ATTRIBUTION.md", "parts_added": len(torso.PARTS)},
            "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
-           "memo108_warp": {"rule": "wide", "height_map_bodyparts3d_mm": [round(x, 2) for x in hmap.bp],
+           "pelvis_source": pelvis_source_info, "male_pelvis": male_report, "l5_on_sacrum": l5_sacrum,
+           "memo108_warp": {"rule": "wide", "height_map_bodyparts3d_mm": [round(x, 2) for x in hmap.bp], "t12_l1_freyja_mm": float(hmap.fr[1]),
                             "unchanged": "C7 to L1, ribs, cartilage, sternum, girdle: the memo 108 vertices exactly"},
            "pelvis_map": {"scale_sagittal": round(pmap.scale_sagittal, 4), "scale_lateral": round(pmap.scale_lateral, 4),
-                          "tilt_deg": round(pmap.tilt_deg, 2), "anchors_source_mm": {k: r1(v) for k, v in a_src.items()},
+                          "tilt_deg": round(pmap.tilt_deg, 2), "anchors_source_mm": {k: r1(v) for k, v in nih_anchor.items()},
                           "anchors_freyja_mm": {k: r1(v) for k, v in a_dst.items()}, "residual_mm": res_anchor},
            "femur_map": {s: {"scale": round(m.scale, 4), "turn_deg": round(float(np.degrees(np.arccos(np.clip((np.trace(m.R) - 1) / 2, -1, 1)))), 2)}
                          for s, m in fmap.items()},
@@ -429,6 +517,7 @@ def run(root: Path, source: Path) -> dict:
                          "midline_mm": torso.MIDLINE_MM, "dumas_pelvis_length_mm": DUMAS_PELVIS_LENGTH_MM}}
     header = [f"GENERATED by analysis/torso_skeleton_fit.py from BodyParts3D v3.0 and {MESH} (inputs sha256:{res['inputs'][7:]}). Do not edit; rerun.",
               "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan; fitted to Freyja.",
+              "Pelvis (hip bones, sacrum, coccyx): NIH 3D vh_f_pelvis, Visible Human Project female (memo 112c); fitted to Freyja.",
               "CAD workbench frame, mm: x anterior, y up, z right. Insert Mesh with units mm at the origin."]
     res["meshes"] = export_meshes(root, {k: v for k, v in fitted.items() if group_of(k) in EXPORT_GROUPS}, header)
     (root / OUT_PNG).parent.mkdir(parents=True, exist_ok=True)
@@ -441,8 +530,9 @@ def run(root: Path, source: Path) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--source", required=True, help="folder of the BodyParts3D v3.0 binary STL files")
+    ap.add_argument("--pelvis-source", required=True, help="the NIH 3D female pelvis STL (vh_f_pelvis), ASCII or binary")
     a = ap.parse_args(argv)
-    res = run(ROOT, Path(a.source))
+    res = run(ROOT, Path(a.source), Path(a.pelvis_source))
     out = ROOT / OUT_JSON
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
