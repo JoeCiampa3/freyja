@@ -168,3 +168,39 @@ def test_the_fit_reports_every_landmark_with_its_skin_depth_and_the_model_compar
 def test_the_fitted_meshes_are_not_tracked():
     text = (ROOT / ".gitignore").read_text()
     assert "\ncad/workbench/mesh/skeleton/\n" in text
+
+
+# ---------------------------------------------------------------- memo 112b: where T12/L1 sits, three ways
+def test_t12_l1_from_the_tenth_rib_adds_the_sources_rib_to_disc_offset_scaled():
+    assert torso.t12_l1_from_rib10(1101.75, 57.9, 0.97) == pytest.approx(1101.75 + 57.9 * 0.97)
+
+
+def test_t12_l1_from_proportion_keeps_the_sources_split_of_ljc_to_cjc():
+    # source LJC 918.6, T12/L1 1083.3, C7/T1 1385.0; Freyja LJC 979.0, CJC 1432.5
+    y = torso.t12_l1_from_proportion(979.0, 1432.5, 918.6, 1083.3, 1385.0)
+    assert (y - 979.0) / (1432.5 - 979.0) == pytest.approx((1083.3 - 918.6) / (1385.0 - 918.6))
+
+
+def test_t12_l1_from_a_lumbar_length_takes_its_vertical_share():
+    # a 179 mm column leaning 20 degrees from vertical rises 179 cos 20
+    assert torso.t12_l1_from_lumbar_length(979.0, 179.0, 20.0) == pytest.approx(979.0 + 179.0 * np.cos(np.radians(20.0)))
+
+
+AUDIT = ROOT / "data/skeleton/tjc_audit.json"
+
+
+def test_the_audits_memo108_refit_reproduces_the_committed_ribcage_fit():
+    a, r = json.loads(AUDIT.read_text()), json.loads((ROOT / "data/skeleton/ribcage_fit.json").read_text())
+    base = a["refits"]["memo 108 (T12/L1 at the TJC)"]
+    wide = r["fits"]["wide"]["volumes"]["thorax"]
+    for k in ("cage_enclosure_l", "frame_t0_l", "cavity_t0_l", "frame_t3_l", "cavity_t3_l"):
+        assert base["thorax"][k] == wide[k]
+    assert base["t12_l1_height_set_mm"] == pytest.approx(a["model_tjc_mm"][1], abs=0.05)
+
+
+def test_the_audits_estimates_are_independent_of_the_tjc_and_their_mean_is_refit():
+    a = json.loads(AUDIT.read_text())
+    est = a["estimates_t12_l1_height_mm"]
+    assert set(est) == {"rib10", "proportion", "lumbar"}
+    assert a["mean_t12_l1_height_mm"] == pytest.approx(sum(est.values()) / 3, abs=0.1)
+    assert a["refits"]["mean of the three"]["t12_l1_height_set_mm"] == pytest.approx(a["mean_t12_l1_height_mm"], abs=0.1)

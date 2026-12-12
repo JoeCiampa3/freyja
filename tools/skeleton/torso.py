@@ -205,3 +205,19 @@ def skin_depth(V, F, points, search_mm=80.0):
         d = float(_point_triangle(p, *(V[F[near]][:, k] for k in range(3))).min())
         out.append(d if _inside(V, F, p) else -d)
     return np.array(out)
+
+
+# ---------------------------------------------------------------- memo 112b: three estimates of T12/L1's height that do not use the TJC
+def t12_l1_from_rib10(tenth_rib_mm, src_offset_mm, scale):
+    """The tenth rib's lowest point (ANSUR II tenth-rib height on her) plus the source's height from that point up to its T12/L1 disc, scaled."""
+    return float(tenth_rib_mm + src_offset_mm * scale)
+
+
+def t12_l1_from_proportion(ljc_y, cjc_y, src_ljc_y, src_t12_y, src_cjc_y):
+    """T12/L1 at the source's own fraction of the way from L5/S1 up to C7/T1."""
+    return float(ljc_y + (cjc_y - ljc_y) * (src_t12_y - src_ljc_y) / (src_cjc_y - src_ljc_y))
+
+
+def t12_l1_from_lumbar_length(ljc_y, length_mm, lean_deg):
+    """The LJC plus the vertical share of a lumbar column `length_mm` long (L5/S1 to T12/L1) leaning `lean_deg` from vertical."""
+    return float(ljc_y + length_mm * np.cos(np.radians(lean_deg)))
