@@ -201,3 +201,34 @@ def test_the_board_shows_the_zones(root):
     assert "| core | 4 | 0.0000 | 0.000 % | clear | 25.000 % |" in md          # the leader puts the box in beta
     assert "alpha core 100.000 % | over |" in md
     assert "Worst zone" in md
+
+
+# ---- memo 109b: what a zone may hold, and zones that are filled solid rather than packed
+
+def test_a_zone_says_what_it_may_hold(root):
+    z = json.loads(json.dumps(ZONES))
+    z["segments"]["seg.alpha"]["zones"][1]["use"] = "padding only"
+    doc = doc_of(with_zones(root, zones=z))
+    assert doc["zones"]["seg.alpha"]["zones"]["rim"]["use"] == "padding only"
+    assert "use" not in doc["zones"]["seg.alpha"]["zones"]["core"]
+    assert "padding only" in render.status_md(doc)
+
+
+def test_an_unbanded_zone_is_clear_up_to_full_and_over_only_past_it(root):
+    z = json.loads(json.dumps(ZONES))
+    z["segments"]["seg.alpha"]["zones"][0]["banded"] = False          # core: the box fills it to 100 %
+    doc = doc_of(with_zones(root, zones=z))
+    p = plan_by(doc, "fo.alpha.a", "sp.box.alpha")
+    core = p["segments"]["seg.alpha"]["zones"]["core"]
+    assert core["fill_pct"] == 100.0 and core["band"] == "clear" and core["banded"] is False
+    assert p["band"] == "clear"
+    z["segments"]["seg.alpha"]["params"]["frame_mm"] = 3             # 3.5 l: the 4 l box no longer fits at all
+    doc = doc_of(with_zones(root, zones=z))
+    p = plan_by(doc, "fo.alpha.a", "sp.box.alpha")
+    assert p["segments"]["seg.alpha"]["zones"]["core"]["band"] == "over" and p["band"] == "over"
+
+
+def test_a_banded_zone_row_carries_no_banded_key(root):
+    doc = doc_of(with_zones(root))
+    p = plan_by(doc, "fo.alpha.a", "sp.box.alpha")
+    assert "banded" not in p["segments"]["seg.alpha"]["zones"]["core"]

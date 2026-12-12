@@ -78,3 +78,24 @@ def test_the_committed_output_starts_from_the_committed_fit():
         for t in cc.FRAMES_MM:
             x = v["volumes"][f"t{t}"]
             assert x["cage_enclosure_l"] + x["outside_cage_l"] == pytest.approx(base["cage_enclosure_l"] + base["outside_cage_l"], abs=2e-4)
+
+
+# ---- memo 109b: the outer band's regions (Joe, 2026-12-11: keep the shoulder, breast, back and rib-cover distinction)
+
+@pytest.mark.parametrize("y, deg, want", [
+    (1250.0, 30.0, "breast"), (1250.0, -60.0, "breast"), (1310.0, 30.0, "rib_cover"),      # the breast rows end at 1300
+    (1310.0, 90.0, "shoulder"), (1310.0, -120.0, "shoulder"), (1250.0, 90.0, "rib_cover"),  # above the axilla only
+    (1250.0, 170.0, "back"), (1220.0, 170.0, "rib_cover"),                                  # back from the scapula's lowest point
+    (1310.0, 140.0, "back"), (1150.0, 0.0, "rib_cover"),
+])
+def test_the_outer_band_regions(y, deg, want):
+    assert cc.region_of(y, np.array([deg]), AXILLA, 1233.0)[0] == want
+
+
+def test_every_cover_splits_its_outer_band_into_the_four_regions_exactly():
+    cover = json.loads((ROOT / cc.OUT_JSON).read_text(encoding="utf-8"))
+    assert "7" in cover["cover"]
+    for k, v in cover["cover"].items():
+        r = v["regions_l"]
+        assert sorted(r) == sorted(cc.REGIONS)
+        assert sum(r.values()) == pytest.approx(v["volumes"]["t0"]["outside_cage_l"], abs=2e-4), k

@@ -23,7 +23,7 @@ decimated cage gives a hull within HULL_CHECK_PCT of the JSON's; every volume wr
 measured on the decimated meshes, so the "fitted" row repeats data/skeleton/ribcage_fit.json exactly.
 
 Writes data/skeleton/cage_cover.json (generated, banner keys, no timestamps) and data/skeleton/cage_cover.png (six sections: the fitted
-cage, the 10 mm cover and the published profile).
+cage, the 7 mm cover Joe chose and the published profile).
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ FIG_HEIGHTS_MM = (1130.0, 1180.0, 1230.0, 1270.0, 1320.0, 1380.0)
 MESH_DIR = "cad/workbench/mesh/ribcage"
 RULE = "wide"                       # Joe's choice of 2026-12-10 (memo 108 decision 1); the exported meshes are the wide fit
 SHELL_MM = 5.0
-COVERS_MM = (20.0, 15.0, 12.0, 10.0, 8.0, 5.0)
+COVERS_MM = (20.0, 15.0, 12.0, 10.0, 8.0, 7.0, 5.0)    # 7: Joe's choice of 2026-12-11 (memo 109b), with bone-sized ribs as the shell
 FRAMES_MM = (0, 2, 3, 4)
 STEP_DEG = 1.0
 BREAST_Y_MM = (1180.0, 1300.0)      # her skin stands more than 5 mm proud of the sternum line at z 30 to 100 mm from y 1190 to 1290 (memo 109)
@@ -56,6 +56,11 @@ BREAST_DEG = (10.0, 80.0)           # from anterior, either side
 SHOULDER_DEG = (45.0, 135.0)        # above the axilla, either side
 GIRDLE_GAP_MM = 5.0
 HULL_CHECK_PCT = 1.0
+# The outer band's regions (memo 109b, Joe 2026-12-11), by the same rules as the holds: the breasts, the shoulder above the axilla, the back
+# beside and behind the shoulder blades (from the fitted scapula's lowest point up, more than 135 deg from the front), and the rest, the cover
+# over the ribs. Angles from the row's cage hull centre (rows without a hull: the shell's centroid).
+REGIONS = ("breast", "shoulder", "back", "rib_cover")
+BACK_DEG = 135.0
 # Published soft tissue over the ribs of normal-BMI women, by region (memo 109 table). Angles from anterior, either side.
 PROFILE = {"name": "published, normal-BMI women", "front_mm": 10.0, "side_mm": 10.0, "back_mm": 18.0,
            "front_deg": 45.0, "back_deg": 120.0}
@@ -71,6 +76,19 @@ def cover_at(theta_deg, cover):
         return np.full_like(theta_deg, float(cover), dtype=float)
     a = np.abs(theta_deg)
     return np.where(a <= cover["front_deg"], cover["front_mm"], np.where(a <= cover["back_deg"], cover["side_mm"], cover["back_mm"]))
+
+
+def region_of(y, theta_deg, axilla, back_y):
+    """The outer-band region of each direction (deg from anterior) at height y. Pure: the unit test drives it."""
+    a = np.abs(np.asarray(theta_deg, float))
+    out = np.full(a.shape, "rib_cover", dtype=object)
+    back = (a > BACK_DEG) & (y >= back_y)
+    out[back] = "back"
+    if y > axilla:
+        out[(a >= SHOULDER_DEG[0]) & (a <= SHOULDER_DEG[1])] = "shoulder"
+    if BREAST_Y_MM[0] <= y <= BREAST_Y_MM[1]:
+        out[(a >= BREAST_DEG[0]) & (a <= BREAST_DEG[1])] = "breast"
+    return out
 
 
 def moved_radius(r_hull, r_shell, theta_deg, y, cover, axilla, r_girdle, r_spine=None):
@@ -180,12 +198,30 @@ def run(root: Path) -> dict:
     fig_rows = {int(np.argmin([abs(geo[j][0] - h) if j in geo else 1e9 for j in range(len(yc))])): h for h in FIG_HEIGHTS_MM}
     walls = {}
 
+    back_y = float(meshes["girdle"][:, 1].min())
+    Xg, Zg = np.meshgrid(xc, zc, indexing="ij")
+
+    def regions(new):
+        """Litres of the outer band (T outside the new hull) per region; rib_cover takes the remainder so the sum is the JSON's band."""
+        acc = dict.fromkeys(REGIONS, 0.0)
+        for j in rows:
+            out = T[:, j, :] & ~new[:, j, :]
+            if not out.any():
+                continue
+            c = geo[j][1] if j in geo else np.array([Xg[T[:, j, :]].mean(), Zg[T[:, j, :]].mean()])
+            names = region_of(yc[j], np.degrees(np.arctan2(Zg[out] - c[1], Xg[out] - c[0])), th["axilla_mesh_mm"], back_y)
+            for r in REGIONS:
+                acc[r] += float((names == r).sum()) * G.h ** 3 / 1e6
+        return acc
+
     def evaluate(cover):
         new = hull.copy()
         per_old = per_new = 0.0
         held_rows = 0
         for j, (y, c, r_h, r_s, r_g, r_v, per) in geo.items():
-            r_n = moved_radius(r_h, r_s, deg, y, cover, th["axilla_mesh_mm"], r_g, r_v)
+            r_n = r_h if cover is None else moved_radius(r_h, r_s, deg, y, cover, th["axilla_mesh_mm"], r_g, r_v)
+            if cover is None:
+                continue
             if j in fig_rows:
                 walls[(j, "profile" if isinstance(cover, dict) else f"{cover:g}")] = r_n
             if np.allclose(r_n, r_h):
@@ -195,9 +231,13 @@ def run(root: Path) -> dict:
             per_old += per
             per_new += float(np.sum(np.hypot(*np.diff(np.vstack([Pn, Pn[:1]]), axis=0).T)))
         gain = G.litres(new & T) - hull_l
-        ratio = per_new / per_old
+        ratio = per_new / per_old if per_old else 1.0
         out = {"inside_gain_l": round(gain, 4), "perimeter_ratio": round(ratio, 4), "rows": len(geo), "rows_unmoved": held_rows,
                "volumes": {}}
+        reg = regions(new)
+        band_l = base["outside_cage_l"] - gain
+        reg["rib_cover"] = band_l - sum(v for k, v in reg.items() if k != "rib_cover")
+        out["regions_l"] = {k: round(v, 4) for k, v in reg.items()}
         for t in FRAMES_MM:
             dframe = cage_frame[t] * (ratio - 1)
             out["volumes"][f"t{t}"] = {"cage_enclosure_l": round(base["cage_enclosure_l"] + gain, 4),
@@ -211,11 +251,13 @@ def run(root: Path) -> dict:
            "ribcage_fit_inputs": fj["inputs"], "rule": RULE, "segment": "thorax",
            "constants": {"shell_mm": SHELL_MM, "step_deg": STEP_DEG, "breast_y_mm": list(BREAST_Y_MM), "breast_deg": list(BREAST_DEG),
                          "shoulder_deg": list(SHOULDER_DEG), "axilla_mm": th["axilla_mesh_mm"], "girdle_gap_mm": GIRDLE_GAP_MM},
+           "fitted_regions_note": "fitted regions measured on the decimated hull; rib_cover is the remainder against ribcage_fit.json's band",
            "hull_check": {"decimated_l": round(hull_l, 4), "json_l": base["cage_enclosure_l"], "diff_pct": round(check_pct, 3)},
            "profile": PROFILE,
-           "cover": {"fitted": {"inside_gain_l": 0.0, "perimeter_ratio": 1.0, "volumes": {
+           "cover": {"fitted": {"inside_gain_l": 0.0, "perimeter_ratio": 1.0, "regions_l": evaluate(None)["regions_l"], "volumes": {
                f"t{t}": {"cage_enclosure_l": base["cage_enclosure_l"], "outside_cage_l": base["outside_cage_l"],
                          "frame_l": base[f"frame_t{t}_l"], "cavity_l": base[f"cavity_t{t}_l"]} for t in FRAMES_MM}}}}
+    res["constants"].update(back_deg=BACK_DEG, back_y_mm=round(back_y, 2), regions=list(REGIONS))
     for c in COVERS_MM:
         res["cover"][f"{c:g}"] = evaluate(c)
     res["cover"]["profile"] = evaluate(PROFILE)
@@ -242,7 +284,7 @@ def figure(path, G, T, geo, walls, fig_rows, thetas, cage, meshes):
             a.plot(P[:, 2], P[:, 0], ",", c=col)
         ring = lambda r: (c[1] + np.sin(thetas) * r, c[0] + np.cos(thetas) * r)
         a.plot(*ring(r_h), c="tab:purple", lw=1.0, label="cage as fitted")
-        a.plot(*ring(walls[(j, "10")]), c="tab:orange", lw=1.0, label="10 mm cover")
+        a.plot(*ring(walls[(j, "7")]), c="tab:orange", lw=1.0, label="7 mm cover (Joe, memo 109b)")
         a.plot(*ring(walls[(j, "profile")]), c="tab:olive", lw=1.0, ls="--", label="published profile")
         a.set_aspect("equal")
         a.set_xlim(-230, 230)

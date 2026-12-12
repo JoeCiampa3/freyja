@@ -1,24 +1,40 @@
-# Zones inside a segment (body plans brief 1b, memo 109). Joe owns this file: Code proposed it and does not change it without asking.
+# Zones inside a segment (body plans brief 1b, memos 109 and 109b). Joe owns this file: Code proposed it and does not change it without asking.
 # A segment may split its usable volume into zones, each read by address from an analysis output (never a build input of fy test). params
 # fills the {name} placeholders in every address. A tenant names its zone with `zone:`; a tenant with none counts against the segment only.
+# `use` says in words what a zone may hold (shown, not checked). `banded: false` marks a zone that is filled solid rather than packed: it is
+# clear up to 100 % and over past it.
 #
-# Thorax: the fitted ribcage of memo 108 (data/skeleton/ribcage_fit.json). rule: wide or narrow (Joe chose wide, 2026-12-10). frame_mm: how
-# much thicker than bone the cage is, 0, 2, 3 or 4 (3 matches the thorax frame allowance in allowances.yaml, 1.76 l; a CFRP rib at bone
-# size is 0, and then that allowance would be frame_t0_l, 0.84 l). walls: the frame allowance is the cage itself; both zones' room already
-# leaves it out, so it counts against the thorax only and never as a tenant waiting for a zone. The outer band is the t5 shell outside the cage's hull; about 0.15 l of
-# the 3 mm frame lies in it. A thinner cover over the ribs (memo 109, data/skeleton/cage_cover.json) moves room from the outer band into the
-# cage: to try one, point file at cage_cover.json and the addresses at /cover/<cover>/volumes/t{frame_mm}/cavity_l and .../outside_cage_l.
+# Thorax (Joe, 2026-12-11, memo 109b): the wide ribcage fit of memo 108, moved out to 7 mm under the skin with bone-sized ribs (printed for
+# v1; CFRP later), the ribs being the shell there; read from data/skeleton/cage_cover.json (analysis/cage_cover.py). cover: fitted, 5, 7, 8,
+# 10, 12, 15, 20 or profile; frame_mm: 0 (bone size), 2, 3 or 4. The outer band is split into the regions Joe asked to keep: the shoulder
+# above the armpit, the breasts, the back beside and behind the shoulder blades, and the skin's cover over the ribs. walls: the frame
+# allowance is the cage itself; every zone's room already leaves it out.
 schema: zones/1
 segments:
   seg.thorax:
-    file: data/skeleton/ribcage_fit.json
-    params: {rule: wide, frame_mm: 3}
+    file: data/skeleton/cage_cover.json
+    params: {cover: 7, frame_mm: 0}
     walls: [frame]
-    source: "memo 108 (fit), memo 109 (zones)"
+    source: "memo 108 (fit), memo 109 (zones), memo 109b (Joe's cover, rib size and regions)"
     zones:
       - id: inside-cage
-        name: Inside the ribcage, after the frame
-        usable: "/fits/{rule}/volumes/thorax/cavity_t{frame_mm}_l"
-      - id: outside-cage
-        name: Between the ribcage and the shell
-        usable: "/fits/{rule}/volumes/thorax/outside_cage_l"
+        name: Inside the ribcage
+        usable: "/cover/{cover}/volumes/t{frame_mm}/cavity_l"
+        use: anything
+      - id: shoulder
+        name: Shoulder region above the armpit, between the upper ribs and the shoulder cut
+        usable: "/cover/{cover}/regions_l/shoulder"
+        use: "shoulder drive parts and shoulder girdle structure (where a human has the shoulder blade, collarbone and shoulder muscles)"
+      - id: breast
+        name: Breasts
+        usable: "/cover/{cover}/regions_l/breast"
+        use: "breast padding and fall-stroke padding only"
+        banded: false
+      - id: back
+        name: Back beside and behind the shoulder blades
+        usable: "/cover/{cover}/regions_l/back"
+        use: "thin parts beside the shoulder blades (proposed: the catch-rig hardpoint; Joe has not said)"
+      - id: rib-cover
+        name: Skin over the ribs
+        usable: "/cover/{cover}/regions_l/rib_cover"
+        use: "nothing: the skin's own thickness over the ribs"
