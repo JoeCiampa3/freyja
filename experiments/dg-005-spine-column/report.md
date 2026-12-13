@@ -19,7 +19,8 @@ spine model. Ticket `docs/briefs/daedalus/dg-005-spine-column.md`. The spec is `
   behind the joint carries at most 1.07 kN and adjusts three times finer (C14).
 - **Smaller holes.** A universal joint at every disc does not fit (34 mm joint, 27.6 mm pitch; C6). One fixed pulley per axis leaves
   12 deg of lost motion; a profiled pulley and a take-up leave 5.2 deg, more than the nod, and that is not solved (C21). Walking twist
-  (12.7 to 13.9 deg in the model) cannot come from the free lumbar levels (4.0 to 7.6 deg; C7). Three encoders and one IMU do not give
+  (a stride peak of 12.7 to 13.9 deg each way at p95 in the model, median 7.5 to 8.0) cannot come from the free lumbar levels, which are
+  not driven in twist; the junction's drive gives 6.6 deg each way (C7). Three encoders and one IMU do not give
   the column's shape (C8). The lumbar mesh copies in the project files are up to 19.1 mm behind the committed fit (C27).
 - **Referee.** Three rounds on Sonnet. Final: 26 claims upheld, 5 weakened, none refuted. The five reproduce; their inputs are unsourced
   or rest on the stale lumbar meshes.
@@ -130,7 +131,8 @@ Round 3, commit 0eaedf7, copied unedited from `reviews/review-3.md`.
 | C31 | upheld | 112 mm x 3100 N = 347 N m (349 reported); 50 mm x 2011 N = 101 N m; the 25 d minimum is consistent with C5. |
 
 Round by round: round 1, 18 upheld and 11 weakened; round 2, 22 and 9; round 3, 26 and 5. None refuted in any round. One sentence was
-added to the spec after round 3 (the nod's thin margin in PETG, response 3) and no referee has read it.
+added to the spec after round 3 (the nod's thin margin in PETG), and the spec's walking-twist paragraph was corrected after round 3 (it
+had called the model's 12.7 deg stride peak a peak-to-peak figure). Both are in response 3 and no referee has read either.
 
 ## Questions for Joe
 
@@ -141,8 +143,8 @@ added to the spec after round 3 (the nod's thin margin in PETG, response 3) and 
    "one actuator per axis".
 3. **Twist driven at the junction only (6.6 deg each way), with its input at the block or T12?** Recommended: yes for V1. It is a
    placement constraint Harmonia must be told about; the alternative shaft does not fit.
-4. **Walking: free the bottom three levels, and leave the junction's twist free and driven?** Recommended: yes, and rerun the gait rows
-   with the twist at the junction in the spine-loads work.
+4. **Walking: free the bottom three levels, and leave the junction's twist free and driven?** Recommended: yes, with the gait's trunk
+   twist capped at what the column gives (6.6 deg each way under control), and the gait rows rerun that way in the spine-loads work.
 5. **Add a second IMU on L1?** Recommended: yes.
 
 Not questions, but Hephaestus needs them before the model: regenerate the lumbar meshes from the committed fit (C27), and take PA12-CF
@@ -161,7 +163,7 @@ as the material for anything loaded past the preload until a creep coupon says o
 | P1 explore | 13 min | 60 | J1 answered by Daedalus under Joe's standing rule of 2026-12-09 |
 | P2 execute | 55 min | 360 with P3 | 19 min of it the three parallel Opus agents |
 | P3 referee loop | 25 min | | three rounds, stopped on the cap |
-| P4 report | see memo 118 | | includes the one `fy test` |
+| P4 report | about 95 min | | about 5 min of writing; the rest is the one `fy test` (219 files, 5336.5 s, 3820 passed, 0 failed) |
 
 Turn counts were not logged per phase; `status.json` carries estimates (22, 40, 45 tool rounds). The clock in `status.json` was kept by
 hand and ran up to 8 minutes ahead; the table above is from the commit times.

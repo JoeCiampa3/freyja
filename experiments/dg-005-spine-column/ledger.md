@@ -19,7 +19,8 @@ Models: Daedalus on Fable 5.2 (high effort); Athena on Sonnet; Opus subagents fo
 | 10 | 20:45 to 20:49 | Athena round 2 (Sonnet, package at c7e25fd) | 22 upheld, 9 weakened, 0 refuted | 3 min, 97 k tokens |
 | 11 | 20:49 to 20:51 | Response 2: stop depth under the skin from the committed tip depths; C21 reworded (5.2 deg lost motion not solved); C29, C30 | junction stops 17 to 31 mm under the skin against tips at 7 to 13 mm | 2 min of edits after the review (most of the change was prepared while the referee ran) |
 | 12 | 20:52 to 20:55 | Athena round 3, the cap (Sonnet, package at 0eaedf7) | 26 upheld, 5 weakened (C6, C7, C21, C23, C24), 0 refuted | 3 min, 92 k tokens |
-| 13 | 20:55 on | Response 3 (one spec sentence on the thin nod margin in PETG); P4: report, memo 118, ideas; one `fy test`; the pull request | | see the report |
+| 13 | 20:55 to 21:05 | Response 3 (one spec sentence on the thin nod margin in PETG); P4: report, memo 118, ideas. Found and corrected my own error in the spec's walking-twist paragraph (stride peak called peak-to-peak) | 26 upheld, 5 weakened carried into the report | 10 min |
+| 14 | 20:57 to 22:32 | The one `fy test` (first started on the system Python, which lacks the simulator; restarted on the repo's venv at 21:00), then `fy state` | 219 files, 3820 passed, 0 failed, 5336.5 s; `fy state` reran 32 files, 470 passed | 95 min, nearly all waiting |
 
 Times: the phase boundaries are the commit times (P1 closed 19:38, P2 closed 20:32, round 1 closed 20:45, round 2 closed 20:51). The
 times inside P2 (rows 2 to 7) were not logged as they happened and are rebuilt to fit those boundaries; treat them as within 5 minutes.

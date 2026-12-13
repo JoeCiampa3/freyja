@@ -23,3 +23,12 @@ Final state of the 31 claims: 26 upheld, 5 weakened. The five weakened claims re
 | C21 | One shaft per axis for bending | A bias tension or a second take-up shown on Rig B to bring the 5.2 deg of lost motion under the nod |
 | C23 | Junction-only twist drive; lumbar facets carry the rest | Lumbar levels re-measured from regenerated meshes; the same catalogue rows and backlash as C6 |
 | C24 | Bearing stress on the printed vertebrae | A sustained-load test of the chosen print material (creep at 25 % and 50 % of short-term strength) |
+
+## Correction made after this response, not reviewed
+
+While writing the report I found an error of mine in the spec's section 9 that no round had caught. It said the junction's 6.6 deg each
+way was "near the 12.7 deg peak-to-peak" of the gait model's walking twist. The model's figure is not peak-to-peak: `inputs/spine_gait.json`
+gives the peak angle over each stride (12.68 to 13.87 deg at p95, 7.49 to 8.01 deg at the median, all three trunk modes). C7 quotes it
+correctly; the spec's gloss was wrong. Section 9 and open question 3 now say: 6.6 deg each way under control, at most 12.1 deg counting
+all 5.5 deg of undriven facet clearance, enough for the median stride and 0.6 to 1.8 deg short of the p95 stride, so the gait's trunk
+twist needs a cap. No claim changed.

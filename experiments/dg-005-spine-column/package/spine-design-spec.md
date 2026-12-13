@@ -413,9 +413,12 @@ carrying the profiled pulley pair, one for side bend, one for twist, and the pre
   54.5 N m (p95) and 70.1 N m (max) of forward-bending moment at T12/L1, and at the preload alone a front block can resist only about
   18 N m `[design]` (1200 N at a 15 mm lever). With the drive holding, the back tendon carries it (about 1.6 kN). If walking with the spine
   drives off is ever wanted, replace the back block with a bolted bar along the spinous processes.
-- **Twist in walking is a hole.** The gait model turns its base joint 12.7 to 13.9 deg (p95) in the counter-rotating modes. The three free
-  levels allow 4.0 to 7.6 deg each way and are not driven in twist. Either the junction's twist stays free and driven in walking (6.6 deg
-  each way, near the 12.7 deg peak-to-peak), or the gait is run without counter-rotation. Open question 3.
+- **Twist in walking is a hole.** The gait model turns its base joint to a peak of 12.7 to 13.9 deg from neutral (p95 of strides; the
+  median stride peaks at 7.5 to 8.0 deg; `inputs/spine_gait.json`, 1.4 m/s, all three trunk modes). The three free levels have 4.0 to
+  7.6 deg each way in the body (C7), are built here with 1.0 deg of facet clearance each, and are not driven in twist. With the junction's
+  twist left free and driven in walking the column gives 6.6 deg each way under control, and at most 12.1 deg if all 5.5 deg of undriven
+  facet clearance below it is counted: enough for the median stride, and 0.6 to 1.8 deg short of the p95 stride even then. So the
+  junction's twist stays free and driven, and the gait's trunk twist is capped at what the column gives. Open question 3.
 
 **Sensing** (C8). Three encoders on the input shafts and an IMU on the block give the block's three angles twice. They do not say where
 along the column the bend sits, and that moves the block 45 mm per 10 deg. Recommended: a second IMU on L1. With the block's IMU it splits
@@ -529,8 +532,10 @@ Each with a recommended answer and what would settle it.
    do not fit the junction's pitches and 20 mm of slide. Settled by: Joe's call on whether a twist input at the block is acceptable to
    Harmonia; the 3D model's check 8.
 2. **Crown or disc as the lead.** Recommended: crowns in the model, both on Rig A. Settled by Rig A.
-3. **Walking twist.** Recommended: keep the junction's twist free and driven in walking and seal only bend and side bend above L3.
-   Settled by: rerunning the gait rows with the twist placed at the junction, in the spine-loads work.
+3. **Walking twist.** Recommended: keep the junction's twist free and driven in walking and seal only bend and side bend above L3. That
+   gives 6.6 deg each way under control (12.1 deg with all the facet clearance) against a p95 stride peak of 12.7 to 13.9 deg (median 7.5
+   to 8.0), so the gait's trunk twist also needs a cap.
+   Settled by: rerunning the gait rows with the twist placed at the junction and capped, in the spine-loads work.
 4. **A second IMU on L1.** Recommended: yes. Settled by Joe.
 5. **Wiring through the junction** now that the shaft is in the canal. Recommended: beside the shaft in a canal widened sideways (about 20 mm, `[design]`).
    Settled by the 3D model.
