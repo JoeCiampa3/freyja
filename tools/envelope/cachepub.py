@@ -20,7 +20,8 @@ other pulls it (Joe, 2026-12-06: either direction).
   mode 0644. Its first member, MANIFEST.json, gives the schema, the key and each file's sha256, size and inputs hash.
 - push refuses a cache that is incomplete, whose inputs hash is not its committed ledger's, or whose metadata names an absolute path
   (the release is public when the repo is). It does nothing when the tag already holds the same manifest, and refuses when it holds
-  another. pull refuses an asset whose manifest key or any file's sha256 is not the expected one, and writes nothing until every file
+  another. An asset that a failed upload left part-way (GitHub state other than `uploaded`) is deleted and uploaded again (memo 116b).
+  pull refuses an asset whose manifest key or any file's sha256 is not the expected one, and writes nothing until every file
   has been checked.
 
 Reaching GitHub: push needs the GitHub CLI (`gh`, signed in). pull uses it too when it is on PATH, and otherwise downloads the public
@@ -197,6 +198,9 @@ class Gh:
         url = release["upload_url"].split("{")[0] + f"?name={ASSET}"
         self._api("-X", "POST", url, "-H", "Content-Type: application/x-tar", "--input", str(path))
 
+    def delete_asset(self, release: dict, asset: dict) -> None:
+        self._api("-X", "DELETE", f"repos/{self.repo}/releases/assets/{asset['id']}")
+
     def download(self, asset: dict, dest: Path) -> None:
         if "public_url" in asset:
             try:
@@ -223,6 +227,11 @@ def push(root: Path, cache: Path, gh, say=print) -> int:
         tar = Path(tmp) / ASSET
         pack(manifest, files, tar)
         rel = gh.release(tag)
+        if rel is not None and _asset(rel) is not None and _asset(rel).get("state", "uploaded") != "uploaded":
+            # an upload that failed part-way leaves the asset in GitHub's `starter` state, never finished and unreadable (memo 116b
+            # finding 2): it is this command's own leftover, so it is deleted and the upload runs again
+            say(f"fy envelope cache: {tag} holds a partial {ASSET} (state {_asset(rel).get('state')}) from a failed upload; deleting it")
+            gh.delete_asset(rel, _asset(rel))
         if rel is not None and _asset(rel) is not None:
             got = Path(tmp) / "published.tar"
             gh.download(_asset(rel), got)
