@@ -1,0 +1,119 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-005-spine-column",
+  "title": "Pick holes in the cable-strung spine concept and fill its gaps, so Hephaestus can build the 3D spine model from a complete spec",
+  "phase": "p2-execute",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Audit the doc's claims (part A)",
+      "idea": "One first-order script per claim group; verdict holds, wrong or untested with the governing number and its source.",
+      "state": "approved",
+      "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (dispatch prompt, memo 118).",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "K1: the column as drawn",
+      "idea": "Solid unbonded disc at every level, through spring cables, tendons at a fixed lever, rim flexion stops, universal joint chain on the centre line.",
+      "state": "approved",
+      "why": "The ticket's subject and the baseline; P1 expects it to fail the added nod entry (s8) in the lumbar spine.",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "K2: split the disc's two jobs",
+      "idea": "Hard pivot inside a soft ring at the lumbar levels, plain discs at the junction, back tendon lever tapered with the load profile.",
+      "state": "approved",
+      "why": "P1: the solid disc ties tilt stiffness to squeeze stiffness (k_tilt = k_squeeze a^2/4).",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "K3: ball joints with per-level springs (named fallback)",
+      "idea": "A ball joint per level, cables kept for connection and squeeze, per-level springs for the share.",
+      "state": "approved",
+      "why": "The ticket asks for the fallback to the same depth when the lead concept changes.",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Hard solid disc",
+      "idea": "A disc stiff enough in squeeze to hold the nod.",
+      "state": "pruned",
+      "why": "Edge opens at 0.6 deg (0.15 mm squeeze over a 14 mm half-depth at 1.5 kN); beyond it the level rocks and the share is undefined.",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Spiral tendons for twist",
+      "idea": "Two tendons wound as opposite spirals (doc option B).",
+      "state": "pruned",
+      "why": "1.8 kN for 17 N m at a 9 mm effective lever; 27 % tension lost over the half-turn at friction 0.1; side bend and twist share cable length.",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Plain torsion rod up the centre",
+      "idea": "A solid rod that bends with the column and carries the twist.",
+      "state": "pruned",
+      "why": "Steel 6 mm: 1.9 % bending strain at L4/5; nitinol 8 mm: 29 deg wind-up under 17 N m.",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Spring in series with each tendon",
+      "idea": "The same cables as both squeeze spring and drive tendon.",
+      "state": "pruned",
+      "why": "100 N/mm at a 50 mm lever is 250 N m/rad: 33 deg of sag under 143 N m.",
+      "athena": null,
+      "links": [
+        "experiments/dg-005-spine-column/proposal.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "Run branch: claude/project-thread-v3wjwm (the session's assigned branch; the dispatch prompt for memo 118 overrides the charter's exp/daedalus-<id>).",
+      "verdict": null,
+      "links": [
+        "docs/briefs/daedalus/dg-005-spine-column.md"
+      ]
+    }
+  ],
+  "questions": [],
+  "rounds": 0,
+  "clock": {
+    "p1-explore": {
+      "minutes": 55,
+      "turns": 22
+    }
+  },
+  "updated_commit": "823de57eb8ce"
+}
