@@ -378,7 +378,6 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
     h.update(json.dumps(table, sort_keys=True).encode())
     h.update(json.dumps({k: snap[k] for k in sorted(snap)}, sort_keys=True, default=str).encode())
     h.update(json.dumps({"n": n, "seed": seed, "L": L, "hip_ap_mm": reg.hip_ap_offset_mm}, sort_keys=True).encode())     # adr-0048 D1: the hip line's AP place sets the frame's dx
-    corridor = json.loads((root / "data/envelope/corridor_result.json").read_text(encoding="utf-8"))["best_d_mm"]
     res = {
         "schema": SCHEMA,
         "generated_by": "fy envelope trunk-joints; do not edit, rerun",
@@ -408,7 +407,6 @@ def run(root: Path, mesh_path=None, n=MC_N, seed=MC_SEED, model_path=None) -> di
                           "model_stack": {k: v for k, v in model_pts.items()}, "model_vertex": top, "skin_margin_mm": margins},
         "design_stance": {"stack": design_pts, "skin_margin_mm": design_margins},
         "zero_pose": {"stack": zero_pts, "skin_margin_mm": zero_margins},
-        "corridor_best_d_mm": corridor,
         "monte_carlo": mc,
         "gates": gates,
         "not_in_the_error_bar": ["the reference women's spread about Dumas 2015's mean landmark positions (not published)",

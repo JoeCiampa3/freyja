@@ -21,7 +21,7 @@ This list was one cell of the layout table in `CONVENTIONS.md` section 2 until 2
 - `free/<segment>.yaml`, by `fy envelope free`: the free-space ledger at 10 mm stations.
 - The arm bodies' ledgers, silhouettes and result: `<upper_arm_R|forearm_R|hand_R>.yaml`, `_sections.csv`, `_sagittal.png`, `_coronal.png`, by `fy envelope build`; `arm_bodies.json`, by `fy envelope gates`: registration, design numbers, closure and the share table.
 - `column_result.json` and `reserved/<body>.yaml`, by `fy envelope column` (memo 115): the spine column (`data/skeleton/spine_column.json`, one cylinder per vertebra T1 to L5) cut at the body planes, a reserved registry per trunk body that holds part of it (thorax, abdomen). It replaced `fy envelope reserve`'s pinned AKH70 modules.
-- `corridor_result.json` and `corridor/`, by `fy envelope corridor`: the sweep, the corridor registries and their free-space ledgers. A report since memo 115: no analysis reads the corridor cylinder; `trunk_joints.json` quotes its best d.
+- `corridor_result.json` and `corridor/` (`fy envelope corridor`, the spine corridor sweep) were deleted in memo 116, with the command: a report no analysis read after memo 115's spine column (Joe, memo 115 decision 3). Its last best d was -25 mm; `git show` before memo 116 has the files.
 - `hip_registration.json`, by `fy envelope hip`.
 - `trunk_joints.json`, by `fy envelope trunk-joints`: the trunk joint centres placed in the unmoved sculpt from surface landmarks, the segment tilts, the sculpt stance and its gates (record 0040, proposed).
 - `sculpt_stance_statics.json`, by `python analysis/sculpt_stance_statics.py`: standing statics in the design stance and in the sculpt stance (record 0040, proposed).

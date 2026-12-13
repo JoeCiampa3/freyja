@@ -20,7 +20,7 @@ This list was one cell of the layout table in `CONVENTIONS.md` section 2 until 2
 - The occupancy of a segment (`occupancy.py`): margin to the registry's components, the exact mesh distance of the binding pair, the free field.
 - The arm bodies (`arms.py`, `arms_report.py`, brief 8): each arm segment is the mesh rotated rigidly about its proximal joint centre onto the zero-pose axis, anterior preserved, and stretched along it, on the adr-0042 nodes (the proximal segment's section centre line at the joint station), gate 8%; the hand rotated with the forearm, no stretch; the closure with every body built, the final share table.
 - The spine column (`column.py`, memo 115): `data/skeleton/spine_column.json`'s cylinders carried by the live trunk map into each trunk body's model frame, cut at the body planes; the reserved registries. It replaced `reserve.py` (the pinned modules).
-- The corridor sweep (`corridor.py`) and the hip registration check (`hipcheck.py`, report only).
+- The hip registration check (`hipcheck.py`, report only). The corridor sweep (`corridor.py`) was deleted in memo 116.
 - Gates (`gates.py`).
 - The live registration against the caches and the hip report that the `analysis/` generators read beside it (`liveorigin.py`: the origin the live registration gives each segment, and the check that raises `StopAndAsk` when a cache's `origin_xyz` differs by more than 1e-6 mm; pipeline guards brief 1, T1).
 - Moving the cache between machines (`cachepub.py`, `fy envelope cache key | push | pull`): a GitHub release keyed by the committed ledgers' bytes (memo 116; before, their inputs hashes), every file checked by sha256.
