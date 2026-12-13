@@ -83,7 +83,7 @@ def fresh():
 
 def key(p):
     s = p["splits"]
-    return tuple(render.short(s[k]) for k in ("sys.spine-modules", "sys.battery", "sys.compute"))
+    return tuple(render.short(s[k]) for k in ("sys.spine", "sys.battery", "sys.compute"))
 
 
 def brief_shoulder(plans):
