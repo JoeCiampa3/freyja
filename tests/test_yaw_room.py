@@ -245,11 +245,12 @@ def test_ga5_the_committed_file_is_attested_or_a_fresh_build():
 @testkit.all_only()
 @pytest.mark.slow
 @pytest.mark.skipif(not HAS_CACHE, reason="data/envelope/cache/ is absent (gitignored): G-A5 rebuilds data/shoulder/yaw_room.json from the upper-arm and forearm caches")
-def test_ga5_two_builds_are_byte_identical_and_equal_the_committed_file():
+def test_ga5_two_builds_are_byte_identical_and_match_the_committed_file_within_float_noise():
     a = yr.render(yr.build(ROOT))
     b = yr.render(yr.build(ROOT))
     assert a == b
-    assert a == OUT.read_text(encoding="utf-8")
+    diffs = testkit.differences_from_committed(OUT, a)  # the committed file may come from the other OS: float noise (memo 116)
+    assert not diffs, diffs[:5]
 
 
 def test_the_pinch_station_is_an_authored_input_not_the_ledgers_list():

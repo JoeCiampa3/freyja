@@ -1175,6 +1175,17 @@ def test_a_json_build_that_differs_beyond_float_noise_still_fails(gen):
         testkit.rebuild_or_attest(out, lambda: json.dumps({"inputs": "sha256:2", "v": [0.5]}))
 
 
+def test_a_determinism_test_compares_its_build_with_the_committed_json_within_float_noise(gen):
+    """Memo 116 (memo 99b decision 1): the --all-only tests that also compared a build with the committed file byte for byte now do it
+    through testkit.differences_from_committed, so a committed file built on the other OS passes when only last bits differ."""
+    out = _json_out(gen, {"inputs": "sha256:1", "v": [1.31363359814e-15, 0.5]})
+    noise = json.dumps({"inputs": "sha256:1", "v": [1.1322097734e-15, 0.5]}, indent=1, sort_keys=True) + "\n"
+    assert testkit.differences_from_committed(out, noise) == []
+    assert testkit.differences_from_committed(out, out.read_text(encoding="utf-8")) == []
+    assert testkit.differences_from_committed(out, json.dumps({"inputs": "sha256:1", "v": [1.31363359814e-15, 0.5000001]})) == ["/v/1: 0.5 != 0.5000001"]
+    assert testkit.differences_from_committed(out, json.dumps({"inputs": "sha256:2", "v": [1.31363359814e-15, 0.5]}))[0].startswith("/inputs")
+
+
 def test_a_text_output_that_is_not_json_is_still_compared_byte_for_byte(gen):
     (gen / ".fy-cache" / "attest" / "out.txt.json").unlink()  # so the helper builds
     with pytest.raises(AssertionError, match="differs from a fresh build"):
