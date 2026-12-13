@@ -66,6 +66,11 @@ def order(files, records) -> list:
     return sorted(files, key=lambda f: (-float((records.get(f) or {}).get("wall", float("inf"))), f))
 
 
+def with_hints(records, hints) -> dict:
+    """The records to order by: this clone's own, and for a file it has none of, the wall time of a shared record (share.walls; memo 114)."""
+    return {**(hints or {}), **records}
+
+
 def _slug(rel: str) -> str:
     return rel.replace("/", "__")
 
@@ -177,7 +182,8 @@ class Runner:
     def _run(self, files, args, records, keep):
         hasher = deps.Hasher(self.root)
         ctx = {"records": records, "hasher": hasher, "base": deps.base_key(self.root, hasher), "env": deps.env_key()}
-        queue, running, done = order(files, records), {}, {}
+        hints = share.walls(self.share, [f for f in files if f not in records]) if self.share else {}
+        queue, running, done = order(files, with_hints(records, hints)), {}, {}
         try:
             while queue or running:
                 while queue and len(running) < self.jobs:
