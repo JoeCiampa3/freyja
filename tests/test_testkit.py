@@ -867,6 +867,20 @@ def test_all_runs_everything_writes_last_all_and_reports_a_trace_hole(suite, mon
     assert last["outcomes"]["tests/test_a.py::test_env_a"] == "failed" and last["outcomes"]["checks/test_c.py::test_check"] == "passed"
 
 
+def test_a_clean_all_removes_the_trace_holes_an_earlier_all_wrote(suite, monkeypatch):
+    """Memo 99b finding 1 / decision 2, done in memo 116: trace-holes.txt describes only the latest --all, so it is removed as an --all
+    starts and written again only when that run finds a hole."""
+    go(suite)
+    monkeypatch.setenv("FY_UNKEYED_TEST_VAR", "a")
+    go(suite)
+    go(suite, mode="all")
+    holes = suite / ".fy-cache" / "trace-holes.txt"
+    assert holes.exists()
+    monkeypatch.delenv("FY_UNKEYED_TEST_VAR")
+    res, _ = go(suite, mode="all")
+    assert res.ok and res.holes == [] and not holes.exists()
+
+
 HELD = """import os, pytest
 
 ALL = os.environ.get("FY_TEST_ALL") == "1"  # attest.ALL_ENV, the switch all_only reads
