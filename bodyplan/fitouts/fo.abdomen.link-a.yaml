@@ -7,5 +7,6 @@ summary: Waist link to the thorax with power distribution (both in the abdomen a
 source: torso tenant list, 2026-12-10
 answers: null
 supports:
+  sys.spine-modules: [sp.spine-modules.all-thorax, sp.spine-modules.thorax-pair-pelvis-one, sp.spine-modules.all-pelvis]
   sys.battery: [sp.battery.abdomen]
 tenants: []

@@ -30,6 +30,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import yaml
@@ -278,7 +279,9 @@ def r1(a):
     return [round(float(x), 1) for x in np.atleast_1d(a)]
 
 
-def run(root: Path, source: Path, pelvis_source: Path) -> dict:
+def fit_bones(root: Path, source: Path, pelvis_source: Path) -> SimpleNamespace:
+    """Every bone fitted (the part of run() that places them; analysis/spine_column.py reads the vertebrae from it): the namespace of its locals,
+    of which `fitted` ({part id: (vertices, faces)}, workbench frame) is the result and the rest the maps and anchors run() reports."""
     src = {}
     for k in part_ids():
         v, f = g.read_stl(source / f"{k}.stl")
@@ -365,6 +368,16 @@ def run(root: Path, source: Path, pelvis_source: Path) -> dict:
 
     def at(k, p):
         return place(k, np.atleast_2d(p))[0]
+
+    return SimpleNamespace(**locals())
+
+
+def run(root: Path, source: Path, pelvis_source: Path) -> dict:
+    b = fit_bones(root, source, pelvis_source)
+    src, fitted, male, fr_skin, prm, th, pe, ab = b.src, b.fitted, b.male, b.fr_skin, b.prm, b.th, b.pe, b.ab
+    nih_anchor, head, heads, ljc_nih, l5s1, l1l2, a_dst = b.nih_anchor, b.head, b.heads, b.ljc_nih, b.l5s1, b.l1l2, b.a_dst
+    male_map, pmap, blend, fmap, at, pelvis_source_info, hmap = b.male_map, b.pmap, b.blend, b.fmap, b.at, b.pelvis_source_info, b.hmap
+    skin_bp = b.skin_bp
 
     anchors = {"hjc_r": at("NIH:hip_r", nih_anchor["hjc_r"]), "hjc_l": at("NIH:hip_l", nih_anchor["hjc_l"]),
                "ljc_by_pelvis": at("NIH:sacrum", ljc_nih), "ljc_by_disc": at(torso.L5_S1_DISC, l5s1),

@@ -167,9 +167,15 @@ def test_memo97_f2_the_posterior_ray_starts_in_the_right_half(outputs, zone):
     assert "hw_post_mm" in cols                             # the midline variant stays on the ledger
 
 
-def test_the_spine_registries_belong_to_the_ledgers_they_are_read_with(outputs):
+def test_memo115_the_spine_the_fall_room_reads_is_the_fitted_column(outputs):
+    """memo 115: the pinned modules and the corridor are gone; the thorax's occupants are the spine column's levels (`fy envelope column`)."""
+    assert fr.REGISTRIES == ("data/envelope/reserved/thorax.yaml",)
+    cyl = fr.cylinders(ROOT / fr.REGISTRIES[0], 40.0, 329.0, "thorax")
+    assert cyl and all(c["id"].startswith("part.spine.") and c["id"] not in ("part.spine.m1", "part.spine.m2", "part.spine.m3", "part.spine.corridor") for c in cyl)
     d = json.loads(outputs[0])
-    assert all(v["ties"] for v in d["registry_ties"].values())
+    assert "registry_ties" not in d
+    text = json.dumps(d)
+    assert "corridor/thorax.yaml" not in text and "spine modules" not in text
 
 
 # ---- G5 (shoulder fall arc brief, T1): memo 59's two "mesh SJC x" rows take the SJC from shoulder-room R1's chain -------------------------------
@@ -201,12 +207,12 @@ def test_g5_the_sjc_x_comes_from_the_shoulder_room_chain_by_import():
 
 def test_g5_the_two_mesh_sjc_rows_are_at_r1s_x(outputs):
     rows = [v for v in json.loads(outputs[0])["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]
-    assert len(rows) == 2
+    assert len(rows) == 1                                     # memo 115: one spine state (the column), was two (modules in the thorax, corridor only)
     for v in rows:
         assert f"({MEMO68_SJC_X_LEDGER_MM:.2f} mm)" in v["label"], v["label"]
 
 
 def test_g5_every_other_value_is_unchanged(outputs):
     before = json.loads(PRE_FIX.read_text(encoding="utf-8"))
-    assert len([v for v in before["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]) == 2
+    assert len([v for v in before["zones"]["shoulder"]["variants"] if MESH_ROWS in v["label"]]) == 1    # memo 115: the fixture follows the column
     assert _strip_rows(json.loads(outputs[0])) == _strip_rows(before)

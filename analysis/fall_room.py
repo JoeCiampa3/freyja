@@ -41,18 +41,17 @@ HIP_SLAB_MM = 15.0                                       # half height of the sl
 KNEE_SLAB_MM = 10.0                                      # the same at the KJC plane
 ADR_0037 = "decisions/0037-fall-design-basis.md"
 LEDGERS = ("pelvis", "abdomen", "thorax", "thigh_R", "shank_R", "upper_arm_R")
-HIP_REG, TRUNK, RESERVED_RESULT, MEMBER = ("data/envelope/hip_registration.json", "data/envelope/trunk_bodies.json", "data/envelope/reservations_result.json",
-                                           "data/envelope/components/cad/upper_arm_R.yaml")
-REGISTRIES = ("data/envelope/reserved/pelvis.yaml", "data/envelope/reserved/thorax.yaml", "data/envelope/corridor/thorax.yaml")
-TIE_BODIES = ("pelvis", "thorax")
+HIP_REG, TRUNK, MEMBER = ("data/envelope/hip_registration.json", "data/envelope/trunk_bodies.json", "data/envelope/components/cad/upper_arm_R.yaml")
+# memo 115: the spine is the fitted column (`fy envelope column`, one cylinder per vertebra, T1 to L2 in the thorax, L2 to L5 in the abdomen, none in the
+# pelvis); it replaced the pinned modules (reserved/pelvis.yaml, reserved/thorax.yaml) and the corridor (corridor/thorax.yaml)
+REGISTRIES = ("data/envelope/reserved/thorax.yaml",)
 CACHES = {b: f"data/envelope/cache/{b}.npz" for b in ("pelvis", "thorax")}   # the posterior rays' sections (memo 97 finding 2): gitignored, built by `fy envelope build`
 # The inputs hash (upper-arm brief Amendment 3, T7g): the addresses this script resolves; adr-0037's rows it reads by pattern, as their matched
 # text (`texts`), so a Revisions entry elsewhere moves nothing (memo 73 finding 1); and the files read whole by design: the six ledgers and
-# their section tables, the three registries (`cylinders`), the registration's inputs (`conformed_mesh`, `conformed_sjc`), and the pelvis and thorax
+# their section tables, the spine column's thorax registry (`cylinders`), the registration's inputs (`conformed_mesh`, `conformed_sjc`), and the pelvis and thorax
 # caches the posterior rays are read from (memo 97b), by their bytes: a cache rebuilt on another platform moves the hash.
 INPUTS_DECL = Inputs([f"{HIP_REG}#/origins_conformed_mm", f"{HIP_REG}#/lateral_skin_distance_at_hjc_plane_mm", f"{TRUNK}#/shoulder/plane/lateral_mm",
-                      f"{TRUNK}#/shoulder/plane/below_cjc_mm", f"{MEMBER}#/components/0"]
-                     + [f"{RESERVED_RESULT}#/bodies/{b}/with_modules/at_required_margin/inner_volume_l" for b in TIE_BODIES],
+                      f"{TRUNK}#/shoulder/plane/below_cjc_mm", f"{MEMBER}#/components/0"],
                      [f"data/envelope/{n}.yaml" for n in LEDGERS] + [f"data/envelope/{n}_sections.csv" for n in LEDGERS] + list(REGISTRIES) + list(REGISTRATION_FILES)
                      + list(CACHES.values()))
 TEXT_FILES = (ADR_0037,)
@@ -280,8 +279,6 @@ def build(root: Path = ROOT) -> dict:
         return INPUTS_DECL.get(root, a)
     hip_reg = {k: get(f"{HIP_REG}#/{k}") for k in ("origins_conformed_mm", "lateral_skin_distance_at_hjc_plane_mm")}
     trunk = {"shoulder": {"plane": {k: get(f"{TRUNK}#/shoulder/plane/{k}") for k in ("lateral_mm", "below_cjc_mm")}}}
-    reserved = {"bodies": {b: {"with_modules": {"at_required_margin": {"inner_volume_l": get(f"{RESERVED_RESULT}#/bodies/{b}/with_modules/at_required_margin/inner_volume_l")}}}
-                           for b in TIE_BODIES}}
     hjc_x = frames.hjc_x_in_pelvis_mm(root / "params/snapshot.csv")
     V = conformed_mesh(root, hip_reg["origins_conformed_mm"])
 
@@ -293,15 +290,8 @@ def build(root: Path = ROOT) -> dict:
     sjc_below = trunk["shoulder"]["plane"]["below_cjc_mm"]
     right = V[:, 1] < pelvis_o[1]
 
-    pelvis_cyl = cylinders(env / "reserved/pelvis.yaml", hjc_x, led["pelvis"].header["length_mm"], "pelvis")
-    thorax_mod = cylinders(env / "reserved/thorax.yaml", hjc_x, led["thorax"].header["length_mm"], "thorax")
-    corridor = cylinders(env / "corridor/thorax.yaml", hjc_x, led["thorax"].header["length_mm"], "thorax")
-    thorax_cyl = thorax_mod + corridor
-
-    ties = {b: {"reserved_inner_volume_l": round(reserved["bodies"][b]["with_modules"]["at_required_margin"]["inner_volume_l"], 4), "ledger_inner_volume_t5_l": led[b].header["inner_volume_l"]["t5"]}
-            for b in TIE_BODIES}
-    for t in ties.values():
-        t["ties"] = t["reserved_inner_volume_l"] == t["ledger_inner_volume_t5_l"]
+    pelvis_cyl = []                       # memo 115: the spine column ends at L5/S1, the LJC plane; nothing of it is in the pelvis
+    thorax_cyl = cylinders(env / "reserved/thorax.yaml", hjc_x, led["thorax"].header["length_mm"], "thorax")
 
     zones = {}
 
@@ -314,7 +304,7 @@ def build(root: Path = ROOT) -> dict:
     row = p.row(pelvis_o[2] - gt_z)
     skin = row["hw_right_mm"]
     th_row = led["thigh_R"].row(0.0)
-    case = ray_case("ledger ray at x = 0 (the hip line), spine modules in the pelvis", skin, (0.0, -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"])
+    case = ray_case("ledger ray at x = 0 (the hip line); no spine in the pelvis", skin, (0.0, -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"])
     hjc_pelvis = hip_reg["lateral_skin_distance_at_hjc_plane_mm"]["pelvis_frame"]
     hjc_thigh = hip_reg["lateral_skin_distance_at_hjc_plane_mm"]["thigh_frame"]
     zones["hip"] = {
@@ -325,8 +315,7 @@ def build(root: Path = ROOT) -> dict:
         "reading_b": reading(skin - SHELL_MM, strokes["hip"], claims["hip"]), "reading_a": case,
         "variants": [
             ray_case("the same ray at the contact vertex's own x", skin, (float(pt[0]), -skin), (0.0, 1.0), row["s_mm"], pelvis_cyl, strokes["hip"], claims["hip"]),
-            ray_case("spine modules not in the pelvis (thorax candidate): nothing named on the ray", skin, (0.0, -skin), (0.0, 1.0), row["s_mm"], [], strokes["hip"], claims["hip"]),
-            ray_case("10 mm below the HJC plane, in the hip zone: below the modules, nothing named", th_row["hw_lat_mm"] + hip_reg["origins_conformed_mm"]["thigh_minus_pelvis_y"] * -1.0, (0.0, 0.0), (0.0, 1.0), led["pelvis"].header["length_mm"] + 10.0, pelvis_cyl, strokes["hip"], claims["hip"]),
+            ray_case("10 mm below the HJC plane, in the hip zone: nothing named", th_row["hw_lat_mm"] + hip_reg["origins_conformed_mm"]["thigh_minus_pelvis_y"] * -1.0, (0.0, 0.0), (0.0, 1.0), led["pelvis"].header["length_mm"] + 10.0, pelvis_cyl, strokes["hip"], claims["hip"]),
             {"label": "to the HJC node, pelvis frame (a node, not an occupant; the mesh places the hip)", "skin_to_node_mm": round(hjc_pelvis, 2), **reading(hjc_pelvis - SHELL_MM, strokes["hip"], claims["hip"])},
             {"label": "to the HJC node, thigh frame (the model places the hip)", "skin_to_node_mm": round(hjc_thigh, 2), **reading(hjc_thigh - SHELL_MM, strokes["hip"], claims["hip"])},
             {"label": "thigh ledger radius from its axis, hw_lat at station 0", "skin_to_node_mm": th_row["hw_lat_mm"], **reading(th_row["hw_lat_mm"] - SHELL_MM, strokes["hip"], claims["hip"])},
@@ -337,7 +326,7 @@ def build(root: Path = ROOT) -> dict:
 
     # buttock and back: the posterior support vertex on the right; the ray runs along -x from the Chebyshev centre of the right half (y < 0) of the body's section at the
     # ledger's station, read from the body's cache (Joe's ruling on memo 97 finding 2: the whole section's centre sits on either buttock as the voxel phase moves)
-    def posterior(zone, ledger, body, origin, lo, hi, cyls, spine_elsewhere):
+    def posterior(zone, ledger, body, origin, lo, hi, cyls):
         band = (V[:, 2] >= lo) & (V[:, 2] <= hi) & right & (np.abs(V[:, 1] - pelvis_o[1]) < ARM_EXCLUDE_MM)
         vid = support(V, band, (-1, 0, 0))
         q = V[vid] - origin
@@ -356,17 +345,15 @@ def build(root: Path = ROOT) -> dict:
             "reading_b": reading(depth - SHELL_MM, strokes[zone], claims[zone]), "reading_a": c,
             "variants": [
                 ray_case("midline ray hw_post from the frame axis", mid, (-mid, 0.0), (1.0, 0.0), r["s_mm"], cyls, strokes[zone], claims[zone]),
-                ray_case("spine modules not in this body: the support-vertex ray", depth, o, (1.0, 0.0), r["s_mm"], spine_elsewhere, strokes[zone], claims[zone]),
-                ray_case("spine modules not in this body: the midline ray", mid, (-mid, 0.0), (1.0, 0.0), r["s_mm"], spine_elsewhere, strokes[zone], claims[zone]),
             ],
             "shell_sensitivity": shells(depth, r, c.get("skin_to_occupant_mm"), c.get("clearance_mm", 0.0)),
         }
 
     pelvis_top = pelvis_o[2]
-    zones["buttock"] = posterior("buttock", pelvis_ledger, "pelvis", pelvis_o, thigh_o[2], pelvis_top, pelvis_cyl, [])
+    zones["buttock"] = posterior("buttock", pelvis_ledger, "pelvis", pelvis_o, thigh_o[2], pelvis_top, pelvis_cyl)
     zones["buttock"]["not_in_a_file"] = ["the LSJ actuators and pelvis structure", "the hip mechanism"]
-    zones["back"] = posterior("back", led["thorax"], "thorax", thorax_o, thorax_o[2] - led["thorax"].header["length_mm"], thorax_o[2], thorax_cyl, corridor)
-    zones["back"]["not_in_a_file"] = ["the thorax structure and any spine other than the v2 modules and the corridor", "the shoulder mechanism"]
+    zones["back"] = posterior("back", led["thorax"], "thorax", thorax_o, thorax_o[2] - led["thorax"].header["length_mm"], thorax_o[2], thorax_cyl)
+    zones["back"]["not_in_a_file"] = ["the thorax structure other than the spine column", "the spine's actuators (Harmonia counts them, nothing places them)", "the shoulder mechanism"]
 
     # shoulder: right lateral skin of the deltoid at the SJC height; the contact lies in the upper arm's ledger and the thorax ledger stops at the shoulder plane, which is not skin
     ua = led["upper_arm_R"]
@@ -385,7 +372,7 @@ def build(root: Path = ROOT) -> dict:
     inboard = []
     for label, x in (("model SJC x", _snapshot(root, "upper_arm_right_pos_x") * 1000.0 - hjc_x),
                      ("mesh SJC x through the trunk map (shoulder-room R1)", envelope_sjc_x_ledger_mm(root))):
-        for sublabel, cyls in (("spine modules in the thorax", thorax_cyl), ("modules elsewhere, corridor only", corridor)):
+        for sublabel, cyls in (("the spine column", thorax_cyl),):
             d, c = nearest((x, -lateral_sjc), (0.0, 1.0), sjc_below, cyls)
             d, name, clearance = (lateral_sjc, "the midline (nothing named on the ray)", 0.0) if c is None else (d, c["id"], c["clearance"])
             inboard.append({"label": f"inboard of the SJC, arm moving as a block, ray at {label} ({x:.2f} mm), {sublabel}", "occupant": name, "clearance_mm": clearance, "sjc_to_occupant_mm": round(d, 2),
@@ -429,7 +416,7 @@ def build(root: Path = ROOT) -> dict:
         "fits_45_mm": None, "fits_90_mm": None,
     }
     return {"schema": "fall-room/1", "generated_by": "analysis/fall_room.py", "inputs": f"sha256:{inputs_hash(root)}", "arguments": {}, "baseline_mesh": BASELINE_MESH, "shell_mm": SHELL_MM,
-            "strokes_mm_by_cap_kN": strokes, "registry_ties": ties, "zones": zones}
+            "strokes_mm_by_cap_kN": strokes, "zones": zones}
 
 
 def envelope_sjc_x_ledger_mm(root: Path) -> float:

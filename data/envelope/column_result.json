@@ -1,0 +1,39 @@
+{
+ "allowance_mm": 10.0,
+ "bodies": {
+  "abdomen": {
+   "levels": [
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "registry": "data/envelope/reserved/abdomen.yaml",
+   "volume_l": 1.1322
+  },
+  "thorax": {
+   "levels": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "L1",
+    "L2"
+   ],
+   "registry": "data/envelope/reserved/thorax.yaml",
+   "volume_l": 2.0542
+  }
+ },
+ "clearance_mm": 5.0,
+ "generated_by": "fy envelope column; do not edit, rerun",
+ "model_hjc_x_mm": 43.187428,
+ "spine_column": "sha256:3836b301d981"
+}

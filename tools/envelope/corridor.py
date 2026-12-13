@@ -17,6 +17,7 @@ D_RANGE_MM = (-60.0, 60.0)
 D_STEP_MM = 5.0
 STATION_STEP_MM = 10.0                    # the profile that is reported; the minimum is over every 2 mm layer
 BODIES = ("abdomen", "thorax")            # LJC to TJC, TJC to CJC
+DIAMETER_FACTOR = 0.8                     # the corridor cylinder: 0.8 x the sweep's least diameter (reservations.yaml's corridor diameter was null; memo 115 moved the spine out of that file)
 
 
 def d_values(lo=D_RANGE_MM[0], hi=D_RANGE_MM[1], step=D_STEP_MM):
@@ -83,3 +84,10 @@ def sim_axes(offsets: dict) -> dict:
 def forward_shift(best_d: float, axes: dict) -> dict:
     """The best d less the sim's axis x, per pose and plane: how far the column would have to move forward of the sim's stack (positive = anterior)."""
     return {pose: {plane: float(best_d - x) for plane, x in planes.items()} for pose, planes in axes.items()}
+
+
+def free_volume_l(seg: field.Segment, required_mm: float) -> dict:
+    """The body's free volume and largest free sphere with nothing placed (memo 115: was reserve.free_numbers, retired with the pinned spine modules)."""
+    from . import occupancy
+    _, rep = occupancy.free_field([(seg, np.zeros(3))], [], required_mm, 0.0)
+    return {"free_volume_l": rep["free_volume_l"], "largest_free_sphere_mm": rep["largest_free_sphere"]["diameter_mm"]}

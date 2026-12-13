@@ -16,8 +16,8 @@ How to use it:
 - Never pull a lever from this file. Joe pulls it. Then the row moves to "Pulled", with what was given up.
 - Numbers go stale. Each row names the memo its number came from. Re-measure before you lean on it.
 
-State at memo 112c: the leading plan's chest is at 66.2 % (clear; 66.6 % at memo 109c). The best plan with the real shoulder was at
-83.6 % (memo 110, before the cage zones).
+State at memo 115: the leading plan is tight, with its abdomen at 75.5 % and its chest at 72.7 %, after the spine column moved in
+(chest 66.2 % and clear at memo 112c). The best plan with the real shoulder was at 83.6 % (memo 110, before the cage zones).
 
 ## Open levers
 
@@ -33,7 +33,9 @@ Rank: Joe's order, where 1 is pulled first. "–" means not ranked yet.
 | – | Where the shoulder roll units go | Not placed (0.89 l, no zone) | The shoulder zone, 2.52 l, holds the pitch units and their sweep at 41.5 %. Adding the roll units puts it at 76.8 %. | Room in the shoulder zone for anything else. | memo 109b |
 | – | Where the neck units go | Not placed (0.99 l, no zone) | Inside the cage at 44.3 % has the room | Room inside the cage | memo 109b |
 | – | Real shoulder or placeholder | Memo 86's real shoulder (AK10-9 pitch plus AKE90-8 roll, Bowden-driven from the chest) | The adr-0025 placeholder costs the chest 13.4 points against 21.3 for the real one | The real shoulder is the one with sourced parts | memo 110 |
-| – | Spine fully functional in v1 | Joe's intent: the full spine built in v1, locked during gait. The spine modules take 2.16 l in the chest. | Rigid thoracic and cervical spine in v1 (what the roadmap and record 0041 D5 say now) frees most of that | Spine behaviour in v1. The conflict between Joe's intent and 0041 D5 is still open. | body plans memo 107; record 0041 |
+| – | Spine fully functional in v1 | Joe's intent: the full spine built in v1, locked during gait. Its three stand-in actuators and drivetrain take 2.66 l in the chest (memo 115). | Rigid thoracic and cervical spine in v1 (what the roadmap and record 0041 D5 say now) frees most of that | Spine behaviour in v1. The conflict between Joe's intent and 0041 D5 is still open. | body plans memo 107; record 0041 |
+| – | Spine column route allowance | 10 mm grown around the fitted vertebrae (Joe chose the skeleton column, 2026-12-12; 10 mm was the proposal) | 5 mm: the column falls from 0.926 to 0.476 l in the thorax and from 0.620 to 0.400 l in the abdomen. The leading plan's abdomen goes from 75.5 % to about 70 % (clear) | Less room for cables, tendons and the column's own structure around the bone, before any route is drawn | memo 115; `data/skeleton/spine_column.json` |
+| – | Spine column shape the placing analyses read | One circle per vertebra, around the whole bone plus the allowance: about 1.7 times the grown bone, and up to 11.8 mm out of the back skin | The grown-bone shape Harmonia counts would give the shoulder and fall analyses back the room behind the transverse processes and the gaps between spinous processes | Needs a voxel or mesh keep-out in the envelope registries, which take only primitives today | memo 115 |
 | – | Compute form | Thor on a carrier board (0.73 l) | – | The dev kit instead costs about 5 chest points (the second plan, 76.0 %, is tight) | `bodyplan/STATUS.md` |
 | – | Battery size and place | In the abdomen | A smaller pack (2P instead of 3P or 4P) frees abdomen room | Run time | body plans memo 107 |
 | – | Mass budget | 65 kg target, checked loosely | Moving mass between segments is the first lever; it is cheap while the whole-body centre of mass shifts little | Load and actuator demand rise with mass | Joe, 2026-12-10 |

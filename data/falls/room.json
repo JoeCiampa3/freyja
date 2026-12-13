@@ -2,19 +2,7 @@
  "arguments": {},
  "baseline_mesh": "data/makehuman/freyja-body-v3.obj",
  "generated_by": "analysis/fall_room.py",
- "inputs": "sha256:5bd2eb1e6a50",
- "registry_ties": {
-  "pelvis": {
-   "ledger_inner_volume_t5_l": 5.102,
-   "reserved_inner_volume_l": 5.102,
-   "ties": true
-  },
-  "thorax": {
-   "ledger_inner_volume_t5_l": 14.3916,
-   "reserved_inner_volume_l": 14.3916,
-   "ties": true
-  }
- },
+ "inputs": "sha256:523d160f7322",
  "schema": "fall-room/1",
  "shell_mm": 5.0,
  "strokes_mm_by_cap_kN": {
@@ -52,7 +40,8 @@
  "zones": {
   "back": {
    "not_in_a_file": [
-    "the thorax structure and any spine other than the v2 modules and the corridor",
+    "the thorax structure other than the spine column",
+    "the spine's actuators (Harmonia counts them, nothing places them)",
     "the shoulder mechanism"
    ],
    "outcome": "answered",
@@ -62,19 +51,16 @@
    ],
    "reading_a": {
     "beside_the_ray": {
-     "gap_mm": 38.15,
-     "occupant": "part.spine.m1"
+     "gap_mm": 31.86,
+     "occupant": "part.spine.t6"
     },
-    "claim_released_kg": 0.0,
-    "clearance_mm": 5.0,
+    "claim_released_kg": 0.15,
     "label": "ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side",
-    "lowest_cap_kN": 40,
-    "occupant": "part.spine.m2",
-    "occupant_file": "data/envelope/reserved/thorax.yaml",
-    "occupant_status": "reserved",
-    "room_mm": 56.4,
-    "s_res_mm": 29,
-    "skin_to_occupant_mm": 66.4
+    "lowest_cap_kN": 20,
+    "occupant": null,
+    "room_mm": 94.11,
+    "s_res_mm": 57,
+    "skin_to_occupant_mm": null
    },
    "reading_b": {
     "claim_released_kg": 0.15,
@@ -85,22 +71,18 @@
    "shell_sensitivity": {
     "t10": {
      "cheb_r_mm": 85.94,
-     "reading_a_mm": 51.4,
      "reading_b_mm": 89.11
     },
     "t3": {
      "cheb_r_mm": 93.78,
-     "reading_a_mm": 58.4,
      "reading_b_mm": 96.11
     },
     "t5": {
      "cheb_r_mm": 91.53,
-     "reading_a_mm": 56.4,
      "reading_b_mm": 94.11
     },
     "t8": {
      "cheb_r_mm": 88.1,
-     "reading_a_mm": 53.4,
      "reading_b_mm": 91.11
     }
    },
@@ -153,46 +135,17 @@
    },
    "variants": [
     {
-     "beside_the_ray": {
-      "gap_mm": 36.93,
-      "occupant": "part.spine.m3"
-     },
+     "beside_the_ray": null,
      "claim_released_kg": null,
      "clearance_mm": 5.0,
      "label": "midline ray hw_post from the frame axis",
      "lowest_cap_kN": null,
-     "occupant": "part.spine.m1",
+     "occupant": "part.spine.t6",
      "occupant_file": "data/envelope/reserved/thorax.yaml",
      "occupant_status": "reserved",
-     "room_mm": 10.17,
+     "room_mm": -21.35,
      "s_res_mm": null,
-     "skin_to_occupant_mm": 20.17
-    },
-    {
-     "beside_the_ray": {
-      "gap_mm": 57.22,
-      "occupant": "part.spine.corridor"
-     },
-     "claim_released_kg": 0.15,
-     "label": "spine modules not in this body: the support-vertex ray",
-     "lowest_cap_kN": 20,
-     "occupant": null,
-     "room_mm": 94.11,
-     "s_res_mm": 57,
-     "skin_to_occupant_mm": null
-    },
-    {
-     "beside_the_ray": null,
-     "claim_released_kg": 0.0,
-     "clearance_mm": 0.0,
-     "label": "spine modules not in this body: the midline ray",
-     "lowest_cap_kN": 40,
-     "occupant": "part.spine.corridor",
-     "occupant_file": "data/envelope/corridor/thorax.yaml",
-     "occupant_status": "reserved",
-     "room_mm": 52.14,
-     "s_res_mm": 29,
-     "skin_to_occupant_mm": 57.14
+     "skin_to_occupant_mm": -11.35
     }
    ],
    "vertex_minus_ledger_mm": 0.64
@@ -208,20 +161,14 @@
     -79.61
    ],
    "reading_a": {
-    "beside_the_ray": {
-     "gap_mm": 29.25,
-     "occupant": "part.spine.m1"
-    },
-    "claim_released_kg": 0.15,
-    "clearance_mm": 5.0,
+    "beside_the_ray": null,
+    "claim_released_kg": 0.25,
     "label": "ray along -x from the right half's Chebyshev centre (the body's cache), at the support vertex's side",
-    "lowest_cap_kN": 20,
-    "occupant": "part.spine.m2",
-    "occupant_file": "data/envelope/reserved/pelvis.yaml",
-    "occupant_status": "reserved",
-    "room_mm": 82.83,
-    "s_res_mm": 57,
-    "skin_to_occupant_mm": 92.83
+    "lowest_cap_kN": 10,
+    "occupant": null,
+    "room_mm": 116.83,
+    "s_res_mm": 113,
+    "skin_to_occupant_mm": null
    },
    "reading_b": {
     "claim_released_kg": 0.25,
@@ -232,22 +179,18 @@
    "shell_sensitivity": {
     "t10": {
      "cheb_r_mm": 91.53,
-     "reading_a_mm": 77.83,
      "reading_b_mm": 111.83
     },
     "t3": {
      "cheb_r_mm": 98.65,
-     "reading_a_mm": 84.83,
      "reading_b_mm": 118.83
     },
     "t5": {
      "cheb_r_mm": 96.58,
-     "reading_a_mm": 82.83,
      "reading_b_mm": 116.83
     },
     "t8": {
      "cheb_r_mm": 93.51,
-     "reading_a_mm": 79.83,
      "reading_b_mm": 113.83
     }
    },
@@ -300,35 +243,9 @@
    },
    "variants": [
     {
-     "beside_the_ray": {
-      "gap_mm": 33.64,
-      "occupant": "part.spine.m3"
-     },
-     "claim_released_kg": null,
-     "clearance_mm": 5.0,
-     "label": "midline ray hw_post from the frame axis",
-     "lowest_cap_kN": null,
-     "occupant": "part.spine.m1",
-     "occupant_file": "data/envelope/reserved/pelvis.yaml",
-     "occupant_status": "reserved",
-     "room_mm": 14.31,
-     "s_res_mm": null,
-     "skin_to_occupant_mm": 24.31
-    },
-    {
-     "beside_the_ray": null,
-     "claim_released_kg": 0.25,
-     "label": "spine modules not in this body: the support-vertex ray",
-     "lowest_cap_kN": 10,
-     "occupant": null,
-     "room_mm": 116.83,
-     "s_res_mm": 113,
-     "skin_to_occupant_mm": null
-    },
-    {
      "beside_the_ray": null,
      "claim_released_kg": 0.15,
-     "label": "spine modules not in this body: the midline ray",
+     "label": "midline ray hw_post from the frame axis",
      "lowest_cap_kN": 20,
      "occupant": null,
      "room_mm": 104.22,
@@ -353,16 +270,13 @@
    "outcome": "answered",
    "reading_a": {
     "beside_the_ray": null,
-    "claim_released_kg": null,
-    "clearance_mm": 5.0,
-    "label": "ledger ray at x = 0 (the hip line), spine modules in the pelvis",
-    "lowest_cap_kN": null,
-    "occupant": "part.spine.m2",
-    "occupant_file": "data/envelope/reserved/pelvis.yaml",
-    "occupant_status": "reserved",
-    "room_mm": 24.29,
-    "s_res_mm": null,
-    "skin_to_occupant_mm": 34.29
+    "claim_released_kg": 0.5,
+    "label": "ledger ray at x = 0 (the hip line); no spine in the pelvis",
+    "lowest_cap_kN": 10,
+    "occupant": null,
+    "room_mm": 157.91,
+    "s_res_mm": 113,
+    "skin_to_occupant_mm": null
    },
    "reading_b": {
     "claim_released_kg": 0.5,
@@ -373,22 +287,18 @@
    "shell_sensitivity": {
     "t10": {
      "cheb_r_mm": 90.15,
-     "reading_a_mm": 19.29,
      "reading_b_mm": 152.91
     },
     "t3": {
      "cheb_r_mm": 97.41,
-     "reading_a_mm": 26.29,
      "reading_b_mm": 159.91
     },
     "t5": {
      "cheb_r_mm": 95.31,
-     "reading_a_mm": 24.29,
      "reading_b_mm": 157.91
     },
     "t8": {
      "cheb_r_mm": 92.26,
-     "reading_a_mm": 21.29,
      "reading_b_mm": 154.91
     }
    },
@@ -428,21 +338,8 @@
    "variants": [
     {
      "beside_the_ray": null,
-     "claim_released_kg": null,
-     "clearance_mm": 5.0,
-     "label": "the same ray at the contact vertex's own x",
-     "lowest_cap_kN": null,
-     "occupant": "part.spine.m2",
-     "occupant_file": "data/envelope/reserved/pelvis.yaml",
-     "occupant_status": "reserved",
-     "room_mm": 25.49,
-     "s_res_mm": null,
-     "skin_to_occupant_mm": 35.49
-    },
-    {
-     "beside_the_ray": null,
      "claim_released_kg": 0.5,
-     "label": "spine modules not in the pelvis (thorax candidate): nothing named on the ray",
+     "label": "the same ray at the contact vertex's own x",
      "lowest_cap_kN": 10,
      "occupant": null,
      "room_mm": 157.91,
@@ -452,7 +349,7 @@
     {
      "beside_the_ray": null,
      "claim_released_kg": 0.5,
-     "label": "10 mm below the HJC plane, in the hip zone: below the modules, nothing named",
+     "label": "10 mm below the HJC plane, in the hip zone: nothing named",
      "lowest_cap_kN": 10,
      "occupant": null,
      "room_mm": 158.64,
@@ -673,43 +570,23 @@
    "variants": [
     {
      "claim_released_kg": 0.2,
-     "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.36 mm), spine modules in the thorax",
+     "clearance_mm": 5.0,
+     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.36 mm), the spine column",
      "lowest_cap_kN": 10,
-     "occupant": "part.spine.corridor",
-     "room_mm": 164.81,
+     "occupant": "part.spine.t5",
+     "room_mm": 174.96,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 164.81
+     "sjc_to_occupant_mm": 179.96
     },
     {
      "claim_released_kg": 0.2,
      "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at model SJC x (-29.36 mm), modules elsewhere, corridor only",
+     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-26.11 mm), the spine column",
      "lowest_cap_kN": 10,
-     "occupant": "part.spine.corridor",
-     "room_mm": 164.81,
+     "occupant": "the midline (nothing named on the ray)",
+     "room_mm": 192.47,
      "s_res_mm": 113,
-     "sjc_to_occupant_mm": 164.81
-    },
-    {
-     "claim_released_kg": 0.2,
-     "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-26.11 mm), spine modules in the thorax",
-     "lowest_cap_kN": 10,
-     "occupant": "part.spine.corridor",
-     "room_mm": 164.49,
-     "s_res_mm": 113,
-     "sjc_to_occupant_mm": 164.49
-    },
-    {
-     "claim_released_kg": 0.2,
-     "clearance_mm": 0.0,
-     "label": "inboard of the SJC, arm moving as a block, ray at mesh SJC x through the trunk map (shoulder-room R1) (-26.11 mm), modules elsewhere, corridor only",
-     "lowest_cap_kN": 10,
-     "occupant": "part.spine.corridor",
-     "room_mm": 164.49,
-     "s_res_mm": 113,
-     "sjc_to_occupant_mm": 164.49
+     "sjc_to_occupant_mm": 192.47
     }
    ],
    "vertex_minus_ledger_mm": 1.72

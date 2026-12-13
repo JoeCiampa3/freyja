@@ -8,7 +8,7 @@ summary: Backbone frame with shoulder and sternal mounts (the frame itself is in
 source: torso tenant list, 2026-12-10
 answers: null
 supports:
-  sys.spine-modules: [sp.spine-modules.all-thorax, sp.spine-modules.thorax-pair-pelvis-one]
+  sys.spine-modules: [sp.spine-modules.all-thorax, sp.spine-modules.thorax-pair-pelvis-one, sp.spine-modules.all-pelvis]
   sys.battery: [sp.battery.thorax]
   sys.compute: [sp.compute.carrier-thorax, sp.compute.devkit-thorax]
   jnt.shoulder: [sp.shoulder.pitch-roll-thorax, sp.shoulder.chest-bowden, sp.shoulder.chest-bowden-yaw-chest]

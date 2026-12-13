@@ -1,31 +1,53 @@
-# The three spine actuator modules (AKH70-48, data/envelope/reservations.yaml spine_v2) and where they sit (body plans brief 1, appendix).
+# The spine (memo 115, Joe's choice of 2026-12-12): the column (the fitted vertebrae grown by a route allowance, by Joe's zones), and three
+# actuators, one per axis (bend, side bend, twist) for T10 to the sacrum, that Harmonia counts and nothing places. The splits differ only in where
+# the actuators and their drivetrain sit; every split carries the same column, because the column's place is the skeleton's.
+# Column volumes: data/skeleton/spine_column.json#/zones/<zone>/harmonia_l (each zone's vertebrae grown by the route allowance, inside the t5 shell, per segment, less the T1 to L1
+# bone the thorax frame allowance already counts). No route is assumed (discrete joints, continuum, printed vertebrae with rubber discs).
+# The actuator envelope is a stand-in (the AKH70 cylinder record 0041 used, never accepted); its size is not chosen. The subject keeps its id
+# from body plans brief 1 so no split had to be retired; renaming it sys.spine is open for Joe (memo 115).
 schema: split-set/1
 subject: sys.spine-modules
-summary: Where the three reserved spine actuator modules and their drivetrain sit.
+summary: The spine column by zone, and where its three actuators and their drivetrain sit.
 splits:
   - id: sp.spine-modules.all-thorax
     status: proposed
-    summary: All three modules and the drivetrain in the thorax.
-    source: record 0041 (proposed, PR 100)
+    summary: The column by zone; all three actuators and the drivetrain in the thorax.
+    source: Joe, spine design 2026-12-12 (four zones, one actuator per axis); memo 115 column
     hosts:
       seg.thorax:
-        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2, zone: inside-cage}
-        - {id: spine-drivetrain, name: Spine drivetrain, volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list, zone: inside-cage}
+        - {id: spine-column-block, name: "Spine column T1 to T9 (cage block): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.5435, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/cage_block/harmonia_l/thorax (memo 115: fitted vertebrae grown by the 10 mm route allowance); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: spine-actuator, name: "Spine actuator, one per axis (bend, side bend, twist); stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen", zone: inside-cage}
+        - {id: spine-drivetrain, name: "Spine drivetrain (tendons, pulleys, brakes)", volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list, zone: inside-cage}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
   - id: sp.spine-modules.thorax-pair-pelvis-one
     status: proposed
-    summary: Two modules and the drivetrain in the thorax, one module in the pelvis.
-    source: record 0041's tp arrangement (proposed, PR 100)
+    summary: The column by zone; two actuators and the drivetrain in the thorax, one actuator in the pelvis.
+    source: Joe, spine design 2026-12-12; the twist drive's option A (a pelvis motor and a shaft up the middle); memo 115 column
     hosts:
       seg.thorax:
-        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 2, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2, zone: inside-cage}
-        - {id: spine-drivetrain, name: Spine drivetrain, volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list, zone: inside-cage}
+        - {id: spine-column-block, name: "Spine column T1 to T9 (cage block): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.5435, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/cage_block/harmonia_l/thorax (memo 115: fitted vertebrae grown by the 10 mm route allowance); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+        - {id: spine-actuator, name: "Spine actuator, one per axis (bend, side bend); stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 2, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen", zone: inside-cage}
+        - {id: spine-drivetrain, name: "Spine drivetrain (tendons, pulleys, brakes)", volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list, zone: inside-cage}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
       seg.pelvis:
-        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 1, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2}
+        - {id: spine-actuator, name: "Spine actuator, twist; stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 1, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen"}
   - id: sp.spine-modules.all-pelvis
     status: proposed
-    summary: All three modules and the drivetrain in the pelvis.
-    source: main's pelvis placement (data/envelope/reservations.yaml spine_v2)
+    summary: The column by zone; all three actuators and the drivetrain in the pelvis.
+    source: Joe, spine design 2026-12-12; memo 115 column
     hosts:
+      seg.thorax:
+        - {id: spine-column-block, name: "Spine column T1 to T9 (cage block): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.5435, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/cage_block/harmonia_l/thorax (memo 115: fitted vertebrae grown by the 10 mm route allowance); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-junction, name: "Spine column T10 to L1 (junction): the vertebrae grown by the 10 mm route allowance, less the bone the frame counts", volume_l: 0.3219, mass_kg: 0.0, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax (memo 115); its bone and mass are in the thorax frame allowance"}
+        - {id: spine-column-lumbar, name: "Spine column, top of L2 above the TJC plane (lumbar)", volume_l: 0.0609, mass_kg: 0.02, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax (memo 115); mass: bone 0.0142 l at about 1.3 kg/l"}
+      seg.abdomen:
+        - {id: spine-column-lumbar, name: "Spine column L2 to L5 (lumbar)", volume_l: 0.6201, mass_kg: 0.22, confidence: estimate, source: "data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen (memo 115); mass: bone 0.1725 l at about 1.3 kg/l"}
       seg.pelvis:
-        - {id: spine-module, name: Spine module AKH70-48, primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: known, source: catalog/actuators/cubemars-akh70-48-v1-kv41.md; reservations.yaml spine_v2}
-        - {id: spine-drivetrain, name: Spine drivetrain, volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list}
+        - {id: spine-actuator, name: "Spine actuator, one per axis (bend, side bend, twist); stand-in envelope", primitive: {type: cylinder, diameter: 90, length: 81.5}, count: 3, mass_kg: 1.4, confidence: estimate, source: "Joe, spine design 2026-12-12 (one actuator per axis); envelope: catalog/actuators/cubemars-akh70-48-v1-kv41.md as a stand-in, size not chosen"}
+        - {id: spine-drivetrain, name: "Spine drivetrain (tendons, pulleys, brakes)", volume_l: 0.5, mass_kg: 0.5, confidence: estimate, source: torso tenant list}

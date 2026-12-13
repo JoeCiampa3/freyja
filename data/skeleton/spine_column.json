@@ -1,0 +1,739 @@
+{
+ "allowance_mm": 10.0,
+ "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
+ "generated_by": "analysis/spine_column.py",
+ "inputs": "sha256:5598ec087255",
+ "levels": [
+  {
+   "body_centre_mm": [
+    11.85,
+    1427.54,
+    1.1
+   ],
+   "bone_radius_mm": 37.122,
+   "centre_behind_body_mm": 5.81,
+   "centre_xz_mm": [
+    6.04,
+    0.77
+   ],
+   "diameter_mm": 94.243,
+   "keep_out_back_inside_skin_mm": -3.8,
+   "level": "T1",
+   "part": "FMA9165",
+   "spinous_tip": {
+    "mm": [
+     -30.67,
+     1417.77,
+     1.17
+    ],
+    "skin_depth_mm": 10.4
+   },
+   "y_mm": [
+    1420.017,
+    1435.07
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    4.73,
+    1412.49,
+    0.73
+   ],
+   "bone_radius_mm": 36.325,
+   "centre_behind_body_mm": 11.04,
+   "centre_xz_mm": [
+    -6.31,
+    0.27
+   ],
+   "diameter_mm": 92.65,
+   "keep_out_back_inside_skin_mm": -6.9,
+   "level": "T2",
+   "part": "FMA9187",
+   "spinous_tip": {
+    "mm": [
+     -39.23,
+     1399.25,
+     0.36
+    ],
+    "skin_depth_mm": 11.7
+   },
+   "y_mm": [
+    1403.506,
+    1420.017
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    -2.97,
+    1394.52,
+    0.02
+   ],
+   "bone_radius_mm": 33.122,
+   "centre_behind_body_mm": 17.48,
+   "centre_xz_mm": [
+    -20.45,
+    0.33
+   ],
+   "diameter_mm": 86.245,
+   "keep_out_back_inside_skin_mm": -8.5,
+   "level": "T3",
+   "part": "FMA9209",
+   "spinous_tip": {
+    "mm": [
+     -51.85,
+     1376.21,
+     -0.71
+    ],
+    "skin_depth_mm": 9.9
+   },
+   "y_mm": [
+    1382.808,
+    1403.506
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    -6.06,
+    1371.09,
+    0.5
+   ],
+   "bone_radius_mm": 35.549,
+   "centre_behind_body_mm": 23.31,
+   "centre_xz_mm": [
+    -29.37,
+    -1.09
+   ],
+   "diameter_mm": 91.098,
+   "keep_out_back_inside_skin_mm": -11.6,
+   "level": "T4",
+   "part": "FMA9248",
+   "spinous_tip": {
+    "mm": [
+     -53.61,
+     1358.63,
+     -0.44
+    ],
+    "skin_depth_mm": 11.8
+   },
+   "y_mm": [
+    1358.937,
+    1382.808
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    -5.35,
+    1346.78,
+    -0.5
+   ],
+   "bone_radius_mm": 36.455,
+   "centre_behind_body_mm": 27.28,
+   "centre_xz_mm": [
+    -32.63,
+    0.58
+   ],
+   "diameter_mm": 92.911,
+   "keep_out_back_inside_skin_mm": -11.8,
+   "level": "T5",
+   "part": "FMA9922",
+   "spinous_tip": {
+    "mm": [
+     -51.84,
+     1330.42,
+     -1.89
+    ],
+    "skin_depth_mm": 16.1
+   },
+   "y_mm": [
+    1334.801,
+    1358.937
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    -3.88,
+    1322.82,
+    0.28
+   ],
+   "bone_radius_mm": 37.595,
+   "centre_behind_body_mm": 28.4,
+   "centre_xz_mm": [
+    -32.27,
+    0.76
+   ],
+   "diameter_mm": 95.191,
+   "keep_out_back_inside_skin_mm": -10.5,
+   "level": "T6",
+   "part": "FMA9945",
+   "spinous_tip": {
+    "mm": [
+     -51.1,
+     1292.42,
+     -0.43
+    ],
+    "skin_depth_mm": 17.4
+   },
+   "y_mm": [
+    1310.951,
+    1334.801
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    -0.99,
+    1299.08,
+    -0.22
+   ],
+   "bone_radius_mm": 37.522,
+   "centre_behind_body_mm": 29.15,
+   "centre_xz_mm": [
+    -30.14,
+    -0.05
+   ],
+   "diameter_mm": 95.044,
+   "keep_out_back_inside_skin_mm": -8.9,
+   "level": "T7",
+   "part": "FMA9968",
+   "spinous_tip": {
+    "mm": [
+     -48.81,
+     1272.47,
+     -0.76
+    ],
+    "skin_depth_mm": 17.6
+   },
+   "y_mm": [
+    1286.565,
+    1310.951
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    3.56,
+    1274.05,
+    -0.18
+   ],
+   "bone_radius_mm": 35.352,
+   "centre_behind_body_mm": 25.75,
+   "centre_xz_mm": [
+    -22.19,
+    -0.62
+   ],
+   "diameter_mm": 90.704,
+   "keep_out_back_inside_skin_mm": -0.5,
+   "level": "T8",
+   "part": "FMA9991",
+   "spinous_tip": {
+    "mm": [
+     -48.09,
+     1244.76,
+     -0.31
+    ],
+    "skin_depth_mm": 11.7
+   },
+   "y_mm": [
+    1261.647,
+    1286.565
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    9.35,
+    1249.25,
+    -0.59
+   ],
+   "bone_radius_mm": 34.686,
+   "centre_behind_body_mm": 24.58,
+   "centre_xz_mm": [
+    -15.23,
+    -0.15
+   ],
+   "diameter_mm": 89.373,
+   "keep_out_back_inside_skin_mm": 2.2,
+   "level": "T9",
+   "part": "FMA10014",
+   "spinous_tip": {
+    "mm": [
+     -42.64,
+     1223.38,
+     -1.21
+    ],
+    "skin_depth_mm": 10.3
+   },
+   "y_mm": [
+    1236.086,
+    1261.647
+   ],
+   "zone": "cage_block"
+  },
+  {
+   "body_centre_mm": [
+    14.87,
+    1222.93,
+    0.73
+   ],
+   "bone_radius_mm": 33.139,
+   "centre_behind_body_mm": 21.92,
+   "centre_xz_mm": [
+    -7.05,
+    0.17
+   ],
+   "diameter_mm": 86.278,
+   "keep_out_back_inside_skin_mm": 4.0,
+   "level": "T10",
+   "part": "FMA10037",
+   "spinous_tip": {
+    "mm": [
+     -36.55,
+     1190.25,
+     -0.16
+    ],
+    "skin_depth_mm": 7.4
+   },
+   "y_mm": [
+    1209.455,
+    1236.086
+   ],
+   "zone": "junction"
+  },
+  {
+   "body_centre_mm": [
+    23.25,
+    1195.98,
+    0.06
+   ],
+   "bone_radius_mm": 31.551,
+   "centre_behind_body_mm": 20.83,
+   "centre_xz_mm": [
+    2.42,
+    -0.34
+   ],
+   "diameter_mm": 83.102,
+   "keep_out_back_inside_skin_mm": 6.3,
+   "level": "T11",
+   "part": "FMA10059",
+   "spinous_tip": {
+    "mm": [
+     -29.12,
+     1171.55,
+     -1.16
+    ],
+    "skin_depth_mm": 10.7
+   },
+   "y_mm": [
+    1181.538,
+    1209.455
+   ],
+   "zone": "junction"
+  },
+  {
+   "body_centre_mm": [
+    31.47,
+    1167.09,
+    -0.34
+   ],
+   "bone_radius_mm": 31.256,
+   "centre_behind_body_mm": 20.27,
+   "centre_xz_mm": [
+    11.2,
+    0.43
+   ],
+   "diameter_mm": 82.512,
+   "keep_out_back_inside_skin_mm": 9.6,
+   "level": "T12",
+   "part": "FMA10081",
+   "spinous_tip": {
+    "mm": [
+     -20.0,
+     1139.57,
+     -1.34
+    ],
+    "skin_depth_mm": 10.9
+   },
+   "y_mm": [
+    1150.039,
+    1181.538
+   ],
+   "zone": "junction"
+  },
+  {
+   "body_centre_mm": [
+    39.82,
+    1132.99,
+    -0.19
+   ],
+   "bone_radius_mm": 31.874,
+   "centre_behind_body_mm": 19.74,
+   "centre_xz_mm": [
+    20.08,
+    -1.58
+   ],
+   "diameter_mm": 83.749,
+   "keep_out_back_inside_skin_mm": 9.1,
+   "level": "L1",
+   "part": "FMA13072",
+   "spinous_tip": {
+    "mm": [
+     -11.79,
+     1107.22,
+     -0.94
+    ],
+    "skin_depth_mm": 12.9
+   },
+   "y_mm": [
+    1116.913,
+    1150.039
+   ],
+   "zone": "junction"
+  },
+  {
+   "body_centre_mm": [
+    42.74,
+    1100.84,
+    -0.15
+   ],
+   "bone_radius_mm": 37.342,
+   "centre_behind_body_mm": 24.21,
+   "centre_xz_mm": [
+    18.53,
+    -0.54
+   ],
+   "diameter_mm": 94.683,
+   "keep_out_back_inside_skin_mm": -3.9,
+   "level": "L2",
+   "part": "FMA13073",
+   "spinous_tip": {
+    "mm": [
+     -18.8,
+     1071.48,
+     -1.32
+    ],
+    "skin_depth_mm": 5.6
+   },
+   "y_mm": [
+    1084.121,
+    1116.913
+   ],
+   "zone": "lumbar"
+  },
+  {
+   "body_centre_mm": [
+    42.86,
+    1067.4,
+    -1.4
+   ],
+   "bone_radius_mm": 41.397,
+   "centre_behind_body_mm": 27.55,
+   "centre_xz_mm": [
+    15.3,
+    -0.37
+   ],
+   "diameter_mm": 102.795,
+   "keep_out_back_inside_skin_mm": -11.2,
+   "level": "L3",
+   "part": "FMA13074",
+   "spinous_tip": {
+    "mm": [
+     -26.07,
+     1042.07,
+     -1.69
+    ],
+    "skin_depth_mm": 5.2
+   },
+   "y_mm": [
+    1049.244,
+    1084.121
+   ],
+   "zone": "lumbar"
+  },
+  {
+   "body_centre_mm": [
+    37.79,
+    1031.09,
+    0.95
+   ],
+   "bone_radius_mm": 41.872,
+   "centre_behind_body_mm": 26.83,
+   "centre_xz_mm": [
+    10.96,
+    -0.23
+   ],
+   "diameter_mm": 103.744,
+   "keep_out_back_inside_skin_mm": -5.3,
+   "level": "L4",
+   "part": "FMA13075",
+   "spinous_tip": {
+    "mm": [
+     -30.91,
+     1016.49,
+     -0.88
+    ],
+    "skin_depth_mm": 10.8
+   },
+   "y_mm": [
+    1013.45,
+    1049.244
+   ],
+   "zone": "lumbar"
+  },
+  {
+   "body_centre_mm": [
+    33.21,
+    995.82,
+    -0.64
+   ],
+   "bone_radius_mm": 52.6,
+   "centre_behind_body_mm": 34.95,
+   "centre_xz_mm": [
+    -1.74,
+    0.45
+   ],
+   "diameter_mm": 125.2,
+   "keep_out_back_inside_skin_mm": -11.2,
+   "level": "L5",
+   "part": "FMA13076",
+   "spinous_tip": {
+    "mm": [
+     -36.76,
+     994.36,
+     -0.83
+    ],
+    "skin_depth_mm": 15.4
+   },
+   "y_mm": [
+    978.18,
+    1013.45
+   ],
+   "zone": "lumbar"
+  }
+ ],
+ "literature": {
+  "spinous_soft_tissue": "none found for women by level (memo 115); depths are reported, not gated"
+ },
+ "model_joints_xy_mm": {
+  "cjc": [
+   49.24,
+   1434.05
+  ],
+  "ljc": [
+   19.71,
+   978.83
+  ],
+  "tjc": [
+   27.33,
+   1105.78
+  ]
+ },
+ "rule": "per level: the smallest circle around the fitted vertebra seen from above, grown by allowance_mm; from halfway to the level above to halfway to the level below",
+ "schema": "spine-column/1",
+ "zones": {
+  "cage_block": {
+   "bone_in_t5_shell_l": {
+    "abdomen": 0.0,
+    "thorax": 0.1561
+   },
+   "bone_in_thorax_frame_allowance": true,
+   "bone_volume_l": 0.1618,
+   "cylinders_less_frame_bone_l_by_allowance_mm": {
+    "0": {
+     "abdomen": 0.0,
+     "thorax": 0.5974
+    },
+    "10": {
+     "abdomen": 0.0,
+     "thorax": 1.0078
+    },
+    "5": {
+     "abdomen": 0.0,
+     "thorax": 0.796
+    }
+   },
+   "diameter_mm": [
+    86.245,
+    95.191
+   ],
+   "grown_bone_less_frame_bone_l_by_allowance_mm": {
+    "0": {
+     "abdomen": 0.0,
+     "thorax": -0.0018
+    },
+    "10": {
+     "abdomen": 0.0,
+     "thorax": 0.5435
+    },
+    "5": {
+     "abdomen": 0.0,
+     "thorax": 0.2745
+    }
+   },
+   "harmonia_l": {
+    "abdomen": 0.0,
+    "thorax": 0.5435
+   },
+   "in_t5_shell_l": {
+    "abdomen": 0.0,
+    "above_cjc": 0.0654,
+    "thorax": 1.1639
+   },
+   "keep_out_l": 1.3206,
+   "levels": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+   ],
+   "spinous_skin_depth_mm": [
+    9.9,
+    17.6
+   ],
+   "y_mm": [
+    1236.086,
+    1435.07
+   ]
+  },
+  "junction": {
+   "bone_in_t5_shell_l": {
+    "abdomen": 0.0002,
+    "thorax": 0.1009
+   },
+   "bone_in_thorax_frame_allowance": true,
+   "bone_volume_l": 0.1013,
+   "cylinders_less_frame_bone_l_by_allowance_mm": {
+    "0": {
+     "abdomen": 0.0,
+     "thorax": 0.284
+    },
+    "10": {
+     "abdomen": 0.0,
+     "thorax": 0.5604
+    },
+    "5": {
+     "abdomen": 0.0,
+     "thorax": 0.4119
+    }
+   },
+   "diameter_mm": [
+    82.512,
+    86.278
+   ],
+   "grown_bone_less_frame_bone_l_by_allowance_mm": {
+    "0": {
+     "abdomen": 0.0,
+     "thorax": -0.0005
+    },
+    "10": {
+     "abdomen": 0.0,
+     "thorax": 0.3219
+    },
+    "5": {
+     "abdomen": 0.0,
+     "thorax": 0.1633
+    }
+   },
+   "harmonia_l": {
+    "abdomen": 0.0,
+    "thorax": 0.3219
+   },
+   "in_t5_shell_l": {
+    "abdomen": 0.0,
+    "above_cjc": 0.0,
+    "thorax": 0.6613
+   },
+   "keep_out_l": 0.658,
+   "levels": [
+    "T10",
+    "T11",
+    "T12",
+    "L1"
+   ],
+   "spinous_skin_depth_mm": [
+    7.4,
+    12.9
+   ],
+   "y_mm": [
+    1116.913,
+    1236.086
+   ]
+  },
+  "lumbar": {
+   "bone_in_t5_shell_l": {
+    "abdomen": 0.1725,
+    "thorax": 0.0142
+   },
+   "bone_in_thorax_frame_allowance": false,
+   "bone_volume_l": 0.1869,
+   "cylinders_less_frame_bone_l_by_allowance_mm": {
+    "0": {
+     "abdomen": 0.7472,
+     "thorax": 0.0698
+    },
+    "10": {
+     "abdomen": 1.0597,
+     "thorax": 0.1088
+    },
+    "5": {
+     "abdomen": 0.9026,
+     "thorax": 0.0891
+    }
+   },
+   "diameter_mm": [
+    94.683,
+    125.2
+   ],
+   "grown_bone_less_frame_bone_l_by_allowance_mm": {
+    "0": {
+     "abdomen": 0.1723,
+     "thorax": 0.0165
+    },
+    "10": {
+     "abdomen": 0.6201,
+     "thorax": 0.0609
+    },
+    "5": {
+     "abdomen": 0.4,
+     "thorax": 0.0385
+    }
+   },
+   "harmonia_l": {
+    "abdomen": 0.6201,
+    "thorax": 0.0609
+   },
+   "in_t5_shell_l": {
+    "abdomen": 1.0597,
+    "above_cjc": 0.0,
+    "thorax": 0.1088
+   },
+   "keep_out_l": 1.2571,
+   "levels": [
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "spinous_skin_depth_mm": [
+    5.2,
+    15.4
+   ],
+   "y_mm": [
+    978.18,
+    1116.913
+   ]
+  }
+ },
+ "zones_not_placed": {
+  "neck": "C1 to C7: the head and neck segment; the cervicothoracic split carries the neck units"
+ }
+}

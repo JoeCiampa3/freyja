@@ -1,6 +1,6 @@
 {
  "akh70_marks": {
-  "address": "data/envelope/reservations.yaml#/spine_v2/module",
+  "address": "analysis/shoulder_room.py AKH70_MARKS_MM (catalog/actuators/cubemars-akh70-48-v1-kv41.md)",
   "diameter_mm": 90.0,
   "length_mm": 81.5,
   "note": "scale marks only: a serial roll actuator lying along axis 2 has axial thickness along u1 equal to its diameter and radial extent its distance from the SJC plus its length",
@@ -120,34 +120,34 @@
       0.0
      ],
      "N_on": [
+      24.27,
+      23.88,
+      23.49,
+      23.1,
+      22.71,
+      21.93,
+      21.54,
+      20.76,
+      20.37,
+      19.98,
+      19.2,
+      18.81,
+      18.03,
+      17.64,
+      16.87,
+      16.09,
+      15.31,
+      14.53,
+      13.75,
+      12.97,
+      12.19,
+      11.41,
+      10.24,
+      9.46,
+      8.68,
+      7.9,
       7.51,
-      5.57,
-      4.01,
-      2.45,
-      1.67,
-      0.89,
-      0.89,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.89,
-      0.89,
-      1.28,
-      1.67,
-      1.67,
-      2.06,
-      2.45,
-      2.84,
-      3.62,
-      4.01,
-      4.4,
-      5.18,
-      5.96,
-      6.34,
+      6.73,
       6.34,
       5.57,
       5.18,
@@ -336,34 +336,34 @@
       0.0
      ],
      "S_on": [
+      24.27,
+      23.88,
+      23.49,
+      23.1,
+      22.71,
+      21.93,
+      21.54,
+      20.76,
+      20.37,
+      19.98,
+      19.2,
+      18.81,
+      18.03,
+      17.64,
+      16.87,
+      16.09,
+      15.31,
+      14.53,
+      13.75,
+      12.97,
+      12.19,
+      11.41,
+      10.24,
+      9.46,
+      8.68,
+      7.9,
       7.51,
-      5.57,
-      4.01,
-      2.45,
-      1.67,
-      0.89,
-      0.89,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.89,
-      0.89,
-      1.28,
-      1.67,
-      1.67,
-      2.06,
-      2.45,
-      2.84,
-      3.62,
-      4.01,
-      4.4,
-      5.18,
-      5.96,
-      6.34,
+      6.73,
       6.34,
       5.57,
       5.18,
@@ -612,6 +612,10 @@
       "s_ranges_mm": {
        "r_ge_20": [
         [
+         -150.0,
+         -134.0
+        ],
+        [
          -54.0,
          -24.0
         ],
@@ -679,6 +683,10 @@
       "s_ranges_mm": {
        "r_ge_20": [
         [
+         -150.0,
+         -134.0
+        ],
+        [
          -20.0,
          20.0
         ]
@@ -691,44 +699,44 @@
     "table": [
      {
       "N_off": 24.27,
-      "N_on": 7.51,
+      "N_on": 24.27,
       "S_off": 24.27,
-      "S_on": 7.51,
+      "S_on": 24.27,
       "s_mm": -150.0
      },
      {
       "N_off": 21.93,
-      "N_on": 0.89,
+      "N_on": 21.93,
       "S_off": 21.93,
-      "S_on": 0.89,
+      "S_on": 21.93,
       "s_mm": -140.0
      },
      {
       "N_off": 19.2,
-      "N_on": 0.5,
+      "N_on": 19.2,
       "S_off": 19.2,
-      "S_on": 0.5,
+      "S_on": 19.2,
       "s_mm": -130.0
      },
      {
       "N_off": 16.09,
-      "N_on": 0.89,
+      "N_on": 16.09,
       "S_off": 16.09,
-      "S_on": 0.89,
+      "S_on": 16.09,
       "s_mm": -120.0
      },
      {
       "N_off": 12.19,
-      "N_on": 2.45,
+      "N_on": 12.19,
       "S_off": 12.19,
-      "S_on": 2.45,
+      "S_on": 12.19,
       "s_mm": -110.0
      },
      {
       "N_off": 7.9,
-      "N_on": 5.18,
+      "N_on": 7.9,
       "S_off": 7.9,
-      "S_on": 5.18,
+      "S_on": 7.9,
       "s_mm": -100.0
      },
      {
@@ -1476,41 +1484,41 @@
       5.18,
       5.57,
       6.34,
-      6.34,
-      5.96,
-      5.18,
-      4.4,
-      4.01,
-      3.62,
-      2.84,
-      2.45,
-      2.06,
-      1.67,
-      1.67,
-      1.28,
-      0.89,
-      0.89,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.89,
-      0.89,
-      1.67,
-      2.45,
-      4.01,
-      5.57,
+      6.73,
       7.51,
-      9.85,
+      7.9,
+      8.68,
+      9.46,
+      10.24,
+      11.41,
       12.19,
+      12.97,
+      13.75,
       14.53,
-      17.25,
+      15.31,
+      16.09,
+      16.87,
+      17.64,
+      18.03,
+      18.81,
+      19.2,
       19.98,
+      20.37,
+      20.76,
+      21.54,
+      21.93,
+      22.71,
+      23.1,
       23.49,
+      23.88,
+      24.27,
+      24.66,
+      25.05,
+      25.44,
+      26.22,
+      26.61,
       27.0,
+      27.39,
       27.39,
       27.39,
       27.39,
@@ -1807,10 +1815,10 @@
       },
       "blocked_at_s_mm": -64.0,
       "exists": false,
-      "path_min_at_s_mm": -124.0,
-      "path_min_r_mm": 0.5,
+      "path_min_at_s_mm": -72.0,
+      "path_min_r_mm": 2.45,
       "r_at_block_mm": 4.79,
-      "reached_target_at_s_mm": -164.0
+      "reached_target_at_s_mm": -154.0
      }
     },
     "table": [
@@ -1866,37 +1874,37 @@
      },
      {
       "T_off": 7.9,
-      "T_on": 5.18,
+      "T_on": 7.9,
       "s_mm": -100.0
      },
      {
       "T_off": 12.19,
-      "T_on": 2.45,
+      "T_on": 12.19,
       "s_mm": -110.0
      },
      {
       "T_off": 16.09,
-      "T_on": 0.89,
+      "T_on": 16.09,
       "s_mm": -120.0
      },
      {
       "T_off": 19.2,
-      "T_on": 0.5,
+      "T_on": 19.2,
       "s_mm": -130.0
      },
      {
       "T_off": 21.93,
-      "T_on": 0.89,
+      "T_on": 21.93,
       "s_mm": -140.0
      },
      {
       "T_off": 24.27,
-      "T_on": 7.51,
+      "T_on": 24.27,
       "s_mm": -150.0
      },
      {
       "T_off": 26.61,
-      "T_on": 19.98,
+      "T_on": 26.61,
       "s_mm": -160.0
      },
      {
@@ -3440,14 +3448,14 @@
      -0.483197546586,
      0.730096063505
     ],
-    "norm_residual_as_read": 5.218048215738236e-13,
-    "norm_residual_used": 1.1102230246251565e-16,
+    "norm_residual_as_read": 5.219158438762861e-13,
+    "norm_residual_used": 0.0,
     "pass": true,
     "tolerance": 1e-12,
     "used": [
-     0.48319754658625214,
-     -0.48319754658625214,
-     0.7300960635053809
+     0.4831975465862522,
+     -0.4831975465862522,
+     0.730096063505381
     ]
    }
   }
@@ -3502,30 +3510,30 @@
  "free_sphere_note": "a hint at off-axis motor room for a belt or cable drive: the largest free sphere (skin margin t, the reserved modules out) whose centre is within 150 mm of the SJC",
  "free_spheres": {
   "thorax": {
-   "basis_off_axis_mm": 141.08,
-   "basis_s_along_u1_mm": -45.94,
+   "basis_off_axis_mm": 45.66,
+   "basis_s_along_u1_mm": -141.55,
    "centre_mm": [
-    -1.87,
-    -50.47,
-    -39.0
+    70.13,
+    -74.47,
+    -151.0
    ],
-   "comparison_off_axis_mm": 139.85,
-   "comparison_s_along_u1_mm": -49.57,
-   "distance_from_sjc_mm": 148.37,
-   "radius_mm": 48.32
+   "comparison_off_axis_mm": 122.09,
+   "comparison_s_along_u1_mm": -84.95,
+   "distance_from_sjc_mm": 148.73,
+   "radius_mm": 63.87
   },
   "thorax+upper_arm_R": {
-   "basis_off_axis_mm": 141.08,
-   "basis_s_along_u1_mm": -45.94,
+   "basis_off_axis_mm": 45.66,
+   "basis_s_along_u1_mm": -141.55,
    "centre_mm": [
-    -1.87,
-    -50.47,
-    -39.0
+    70.13,
+    -74.47,
+    -151.0
    ],
-   "comparison_off_axis_mm": 139.85,
-   "comparison_s_along_u1_mm": -49.57,
-   "distance_from_sjc_mm": 148.37,
-   "radius_mm": 48.32
+   "comparison_off_axis_mm": 122.09,
+   "comparison_s_along_u1_mm": -84.95,
+   "distance_from_sjc_mm": 148.73,
+   "radius_mm": 63.87
   }
  },
  "gates": {
@@ -3649,7 +3657,7 @@
   }
  },
  "generated_by": "analysis/shoulder_room.py",
- "inputs": "sha256:616b63fc248d",
+ "inputs": "sha256:40f549e7443f",
  "ledgers": {
   "thorax": {
    "file": "data/envelope/thorax.yaml",
@@ -3890,15 +3898,59 @@
  "reserved_modules": [
   {
    "clearance_mm": 5.0,
-   "id": "part.spine.m1"
+   "id": "part.spine.t1"
   },
   {
    "clearance_mm": 5.0,
-   "id": "part.spine.m2"
+   "id": "part.spine.t2"
   },
   {
    "clearance_mm": 5.0,
-   "id": "part.spine.m3"
+   "id": "part.spine.t3"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t4"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t5"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t6"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t7"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t8"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t9"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t10"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t11"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.t12"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.l1"
+  },
+  {
+   "clearance_mm": 5.0,
+   "id": "part.spine.l2"
   }
  ],
  "schema": "shoulder-room/1",

@@ -45,7 +45,13 @@ def on_live_ledgers(t, a, pv):
 # Joe's ruling on memo 113b (memo 113c): the frame 0.99 -> 0.98 l, to the cover's frame_l at the hip line 21 mm forward (0.9775 l), takes a further
 # 0.01 / 14.4257 = 0.0693 points off every thorax fill on the appendix's ledger, 0.01 / 14.3916 = 0.0695 on the live one (row 1: 73.854 % x 14.4257
 # - 1.12 = 9.5340 l / 14.3916 = 66.247 %, was 66.316).
-D_T, D_A = -(0.44 + 0.6 + 0.07 + 0.01) / 14.4257 * 100, 0.01 / 4.0163 * 100
+# Memo 115 (Joe's choice of 2026-12-12, the spine into Harmonia): every spine split carries the column, the fitted vertebrae grown by the 10 mm route
+# allowance inside the t5 shell (data/skeleton/spine_column.json#/zones/<zone>/harmonia_l): thorax 0.5435 + 0.3219 + 0.0609 = 0.9263 l (the T1 to L1
+# bone the frame counts already taken off), abdomen 0.6201 l. On the appendix's ledgers that adds 0.9263 / 14.4257 = 6.4212 points to every thorax
+# fill and 0.6201 / 4.0163 = 15.4396 to every abdomen fill (row 1: 73.854 - 7.7650 + 6.4212 = 72.510 % x 14.4257 / 14.3916 = 72.682 %;
+# 59.756 + 0.2490 + 15.4396 = 75.4446 % x 4.0163 / 4.0117 = 75.531 %). The actuators keep the modules' sizes and places, so nothing else moves.
+COLUMN_T, COLUMN_A = 0.5435 + 0.3219 + 0.0609, 0.6201
+D_T, D_A = -(0.44 + 0.6 + 0.07 + 0.01 - COLUMN_T) / 14.4257 * 100, (0.01 + COLUMN_A) / 4.0163 * 100
 FRAME_ROUNDING_L = 0.005        # the thorax frame allowance is written to 0.01 l: it is the cover's frame_l to within half of that
 APPENDIX = {
     ("all-thorax", "abdomen", "carrier-thorax"): (73.854, 59.756, 65.686),
@@ -58,14 +64,15 @@ APPENDIX = {
     ("all-thorax", "thorax", "devkit-thorax"): (90.121, 19.919, 65.686),
 }
 ALL_PELVIS_THORAX = (66.535, 71.710, 55.443, 60.619)   # the four all-pelvis plans' thorax fills on main b53e159 (they were a 55.4 to 71.7 range)
-BANDS = ["clear", "tight", "tight", "clear", "tight", "tight", "tight", "tight"]
+BANDS = ["tight", "tight", "tight", "tight", "tight", "tight", "tight", "over"]     # memo 115: the column (was clear, tight, tight, clear, tight x 4)
 EXPECTED = {k: (*on_live_ledgers(t + D_T, a + D_A, pv), b) for (k, (t, a, pv)), b in zip(APPENDIX.items(), BANDS)}
-# ranks 1 to 8 (then the four all-pelvis plans): by band, then worst-segment fill (66.645, 71.821 clear; 77.736; four plans tie on the
-# pelvis's 79.734 and go by mean fill; 82.912), as level 0 ranks (memo 109c)
+# ranks 1 to 8 (then the four all-pelvis plans): by band, then worst-segment fill, as level 0 ranks. Memo 115: the abdomen's 75.531 % with the
+# lumbar column makes every abdomen-battery plan tight by 0.53 points, and those lead on their worst fill (75.531) over the thorax-battery plans
+# (78.807, 83.801, 83.995); the all-thorax, thorax-battery, devkit plan goes over at 88.989 %
 ORDER = [("all-thorax", "abdomen", "carrier-thorax"), ("all-thorax", "abdomen", "devkit-thorax"),
-         ("all-thorax", "thorax", "carrier-thorax"), ("thorax-pair-pelvis-one", "thorax", "carrier-thorax"),
-         ("thorax-pair-pelvis-one", "thorax", "devkit-thorax"), ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"),
-         ("thorax-pair-pelvis-one", "abdomen", "devkit-thorax"), ("all-thorax", "thorax", "devkit-thorax")]
+         ("thorax-pair-pelvis-one", "thorax", "carrier-thorax"), ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"),
+         ("thorax-pair-pelvis-one", "abdomen", "devkit-thorax"), ("all-thorax", "thorax", "carrier-thorax"),
+         ("thorax-pair-pelvis-one", "thorax", "devkit-thorax"), ("all-thorax", "thorax", "devkit-thorax")]
 TOL_PP = 0.01                   # G3: percentage points of fill (the brief's gate)
 
 
@@ -113,7 +120,7 @@ def test_g1_the_seed_validates():
 
 def test_g2_the_body_plans_and_their_bands(fresh):
     """Memo 110: 12 trunk plans x 3 shoulder x 2 hip x 2 knee x 2 ankle splits (elbow and neck have one each) = 288."""
-    assert fresh["counts"] == {"plans": 288, "clear": 24, "tight": 104, "over": 160, "blocked": 0}   # bands after memo 109c (chest stroke in the breasts)
+    assert fresh["counts"] == {"plans": 288, "clear": 0, "tight": 88, "over": 200, "blocked": 0}   # memo 115: the spine column (was 24 / 104 / 160 after memo 109c)
     assert fresh["scope"] == SCOPE
 
 
@@ -135,8 +142,8 @@ def test_g3_the_fills_match_the_appendix(fresh):
 def test_g3_the_appendix_masses(fresh):
     by = {key(p): p for p in brief_shoulder(fresh["plans"])}
     m = lambda k: tuple(by[k]["segments"][s]["mass_kg"] for s in ("seg.thorax", "seg.abdomen", "seg.pelvis"))
-    assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.16, 1.62, 6.45)      # lower ribs 0.15 -> 0.05 (memo 109b) -> 0.02 kg (112c)
-    assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.86, 4.92, 6.45)
+    assert m(("all-thorax", "thorax", "carrier-thorax")) == (18.18, 1.84, 6.45)      # lower ribs 0.15 -> 0.05 (memo 109b) -> 0.02 kg (112c); memo 115: column 0.02 / 0.22 kg
+    assert m(("all-thorax", "abdomen", "carrier-thorax")) == (14.88, 5.14, 6.45)
 
 
 def test_no_open_ports_once_every_segment_has_a_fit_out(fresh):
@@ -180,10 +187,11 @@ def test_the_committed_files_match_a_fresh_build(fresh):
 # if every unzoned tenant went there = 6.0597 / 7.3489. Memo 109b moved the zones to Joe's choice of 2026-12-11 (bone-sized ribs 7 mm under
 # the skin, the outer band split into shoulder, breast, back and rib cover); the hand sums below are on those zones.
 
-LEADER = {"inside-cage": {"compute": 0.726, "cooling": 0.6, "spine-module": 2.1559, "spine-drivetrain": 0.5, "harness": 0.15, "comms-imu": 0.05},
+LEADER = {"inside-cage": {"compute": 0.726, "cooling": 0.6, "spine-actuator": 2.1559, "spine-drivetrain": 0.5, "harness": 0.15, "comms-imu": 0.05},
           "shoulder": {"pitch-unit": 0.4443, "fall-sweep": 0.6}, "breast": {"breast-padding": 0.8, "chest-fall-zone": 0.0}, "back": {"catch-rig-hardpoint": 0.05},
           "rib-cover": {}}
-UNZONED = {"neck-unit": 0.9892, "roll-unit": 0.8886, "back-fall-zone": 0.6}   # Joe has placed none of them yet
+UNZONED = {"neck-unit": 0.9892, "roll-unit": 0.8886, "back-fall-zone": 0.6,   # Joe has placed none of them yet
+           "spine-column-block": 0.5435, "spine-column-junction": 0.3219, "spine-column-lumbar": 0.0609}   # memo 115: no zone named (listed for Joe)
 TOL_ZONE_PCT = 0.1                                          # the brief's G2 tolerance, percent of the hand sum
 
 
@@ -215,7 +223,7 @@ def test_g2_the_leaders_zone_fills_equal_the_hand_sums(fresh):
         want = 100 * sum(tenants.values()) / z[zid]["usable_l"]
         assert close(s["zones"][zid]["fill_pct"], want), (zid, s["zones"][zid]["fill_pct"], want)
         assert close(s["zones"][zid]["fill_if_unzoned_pct"], want + 100 * unz / z[zid]["usable_l"]), zid
-    assert fresh["plans"][0]["band"] == "clear"
+    assert fresh["plans"][0]["band"] == "tight"              # memo 115: the abdomen at 75.531 % with the lumbar column (was clear)
 
 
 def test_the_zones_change_no_band_on_the_seed(fresh):
