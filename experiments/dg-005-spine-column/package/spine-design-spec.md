@@ -268,7 +268,7 @@ more than half (C2). The design doc's kink figures hold (8.0 deg at 30 mm from t
 | Why a loop | Side bend moves 13.9 mm of cable from one side to the other through the pulley, and the spring does not move | Two separate springs would each have to stroke 13.9 mm and would fight the side bend |
 | Back bias | The spring cable sits 1.6 mm (T9/10) to 7.2 mm (L5/S1) behind the crown's apex | So the preload alone carries the standing moment at each level (1.9 to 8.6 N m) and the tendons are slack when standing |
 | Column compression | 1200 N standing; 4300 N in the governing bend; 4611 N peak | Under an insert's 24 mm flange: 2.7 MPa all the time, 10.2 MPa at the peak (C24) |
-| Stretch and squash | Under the governing tension the trunk nods 2.0 deg (PA12-CF) or 2.4 deg (PETG) | 0.79 mm cable stretch, 0.32 or 0.53 mm print squash, 0.11 mm at the contacts (C16) |
+| Stretch and squash | Under the governing tension the trunk nods 2.0 deg (PA12-CF) or 2.4 deg (PETG). The margin to 3 deg is thin in PETG: 2.83 deg with the back tendons at the pedicle limit, 2.63 deg with the first joint at T8/9, 2.90 deg at T7/8 | 0.79 mm cable stretch, 0.32 or 0.53 mm print squash, 0.11 mm at the contacts (C16, C26; `data/candidates.json` `K2b_sensitivity`) |
 
 Print material. PETG's strength across its layers is 13.4 MPa, so the 10.2 MPa peak leaves a factor of 1.3, and the 2.7 MPa standing load
 is near the 3.4 MPa that a 25 % sustained-load rule allows (`unsourced` rule; no creep data found). PA12-CF has 52.2 MPa. First cut: PETG
