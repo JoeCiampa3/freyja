@@ -14,3 +14,5 @@ Models: Daedalus on Fable 5.2 (high effort); Athena on Sonnet; Opus subagents fo
 | 5 | 20:15 to 20:20 | K2b first version: crown radius = travel / range, residual-over-capacity score | every lever layout scored the same (4.75): the worst case used the front tendon, so the score could not tell layouts apart; wrong tool | 5 min |
 | 6 | 20:20 to 20:30 | K2b second version: radius = c x lever / range, position-controlled shape solver, stops as straps, spring loop, pulley, twist options, cable patterns; K1 put through the same solver | worst level error 4.69 deg (K2b) and 6.05 deg (K1): the under-load share test fails for both | 10 min |
 | 7 | 20:30 | tests (23 pass), claims C1 to C29 | | 5 min |
+| 8 | 20:33 to 20:36 | Athena round 1 (Sonnet, fresh subagent, package at 656632f) | 18 upheld, 11 weakened, 0 refuted | 3 min, 101 k tokens |
+| 9 | 20:36 to 21:12 | Response 1: share-matched K1 disc set, profiled pulley, contact-stress source, facet stress, spinous fill, C16 text fixed; spec written | K1 share error 25 % (now promising); pulley mismatch 10.2 mm to 2.0 mm; claims C30, C31 added | 36 min |

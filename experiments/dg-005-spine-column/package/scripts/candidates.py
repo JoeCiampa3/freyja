@@ -271,6 +271,7 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
             "flex_stop_strap_force_n": r(stop_fe[i] * 1000 / (sp + x["e_flex"]), 0),
             "ext_stop_spinous_gap_mm": r(sl.rad(lv["ext_deg"]) * (sp - x["e_ext"] / 2), 2), "ext_stop_spinous_lever_mm": r(sp - x["e_ext"], 1),
             "spinous_gap_in_fit_mm": lv["spinous_gap"], "ext_stop_moment_nm": r(stop_ex[i], 1),
+            "spinous_gap_to_fill_mm": r(lv["spinous_gap"] - sl.rad(lv["ext_deg"]) * (sp - x["e_ext"] / 2), 1),
             "ext_stop_spinous_force_n": r(stop_ex[i] * 1000 / (sp - x["e_ext"]), 0),
             "side_stop_rim_gap_mm": r(sl.rad(lv["lb_deg"]) * (lv["width"] / 2 - x["e_lb"] / 2), 2),
             "side_stop_strap_slack_mm": r(sl.rad(lv["lb_deg"]) * (tr + x["e_lb"] / 2), 2), "side_stop_strap_at_mm": r(tr, 1),
@@ -299,6 +300,12 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
              "steel_on_steel_greased": tg["friction"]["steel_on_steel_greased"], "steel_on_steel_dry": tg["friction"]["steel_on_steel_dry"],
              "taut_cable_shear_stiffness_n_per_mm": r(n0 / GAP_TENDON, 0)}
 
+    peak_contact = max(q["contact_peak_mpa_peak"] for q in rows)
+    contact = {"peak_mpa": peak_contact, "yield_strength_needed_mpa": r(peak_contact / tg["contact"]["first_yield_over_yield_strength"], 0),
+               "hardened_bearing_steel_static_mpa": tg["contact"]["hardened_bearing_steel_static_mpa"],
+               "factor_on_the_bearing_static_limit": r(tg["contact"]["hardened_bearing_steel_static_mpa"] / peak_contact, 1),
+               "yield_strength_needed_at_preload_mpa": r(max(q["contact_peak_mpa_preload"] for q in rows) / tg["contact"]["first_yield_over_yield_strength"], 0)}
+
     # s11: printed stress under the insert and in the body
     flange = math.pi * (FLANGE / 2) ** 2
     body = min(lv["area"] for lv in lvls)
@@ -311,7 +318,7 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
     n_tw = sum(twisting)
     parts = {"vertebrae": n - 1, "crowns": n, "plates": n, "back tendons": 2, "front tendons": 2, "side tendons": 2, "spring cables": 2,
              "springs with screws": 2, "tubes": 8 * (n - 1), "flexion straps": n, "side straps": 2 * n, "extension stop screws": n,
-             "facet pads": 4 * n, "twist shaft joints": n_tw, "twist shaft with slider": 1}
+             "facet pads": 4 * n, "twist shaft joints": 2, "twist shaft with slider": 1}
     distinct = {"vertebrae": n - 1, "crown shapes": n, "plate": 1, "cable types": 2, "spring": 1, "tube": 2, "strap": 2, "stop screw": 1,
                 "facet pad": 1, "shaft joint": 1, "shaft": 1}
     verts = {v["vertebra"]: v for v in sl.load_json(sl.DATA / "levels.json")["vertebrae"]}
@@ -361,7 +368,41 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
     for x in rows_fe:
         lb_, lf_ = lengths([sl.rad(a) for a in x["angles_deg"]])
         slack_cases.append(lb_ + step * lf_)
-    pulley = {"back_over_front_radius": r(step, 2), "back_travel_full_flex_mm": r(full_b, 1), "front_travel_full_flex_mm": r(-full_f, 1),
+    even = []                                             # even motion: (back length, front length) pairs, back increasing
+    for k in range(-200, 201):
+        lam = k / 200
+        even.append(lengths([lam * f if lam >= 0 else lam * e for f, e in zip(flex_r, ext_r)]))
+
+    def front_on_cam(lb_):                                # a pulley profiled to the even-motion curve gives this front length for a back length
+        for (b0, f0), (b1, f1) in zip(even, even[1:]):
+            if b0 <= lb_ <= b1:
+                return f0 + (f1 - f0) * (lb_ - b0) / (b1 - b0) if b1 > b0 else f0
+        return even[0][1] if lb_ < even[0][0] else even[-1][1]
+    cam = []
+    for x in rows_fe:
+        lb_, lf_ = lengths([sl.rad(a) for a in x["angles_deg"]])
+        cam.append(lf_ - front_on_cam(lb_))
+    front_mean = sum(front) / n
+    ratio_fixed = sum(rb * a for rb, a in zip(back, flex_r)) / sum(rf * a for rf, a in zip(front, flex_r))
+    fixed = [sum((rb - ratio_fixed * rf) * sl.rad(a) for rb, rf, a in zip(back, front, x["angles_deg"])) / ratio_fixed for x in rows_fe]
+    r_min = bend_min_cable = tg["cable"][BACK_CABLE[0]]["min_bend_dia_per_d"] * BACK_CABLE[1] / 2
+    back_ext = -lengths([-e for e in ext_r])[0]
+    side_travel = sum(rs * sl.rad(2 * lv["lb_deg"]) for rs, lv in zip(side, lvls))
+    shafts = {"smallest_pulley_radius_mm": r(r_min, 0), "bend_front_radius_mm": r(r_min, 0), "bend_back_radius_mm": r(r_min * step, 0),
+              "bend_shaft_torque_nm": r(max(t_back * r_min * step, t_front * r_min) / 1000, 0),
+              "bend_shaft_stroke_deg": [r(math.degrees(full_b / (r_min * step)), 1), r(math.degrees(back_ext / (r_min * step)), 1)],
+              "side_radius_mm": r(r_min, 0), "side_shaft_torque_nm": r(t_side * r_min / 1000, 0),
+              "side_shaft_stroke_each_way_deg": r(math.degrees(side_travel / 2 / r_min), 1),
+              "twist_shaft_torque_nm": tg["loads"]["twist_nm"],
+              "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive"}
+    pulley = {"input_shafts": shafts, "profiled_pulley_mismatch_loaded_cases_mm": [r(min(cam), 1), r(max(cam), 1)],
+              "take_up_travel_needed_with_a_stepped_pulley_mm": r(max(slack + slack_cases) - min(slack + slack_cases), 1),
+              "take_up_travel_needed_with_a_profiled_pulley_mm": r(max(cam) - min(cam), 1),
+              "front_slack_with_a_stepped_pulley_mm": r((max(slack + slack_cases) - min(slack + slack_cases)) / step, 1),
+              "lost_motion_at_reversal_stepped_deg": r(math.degrees((max(slack + slack_cases) - min(slack + slack_cases)) / step / front_mean), 1),
+              "lost_motion_at_reversal_profiled_deg": r(math.degrees((max(cam) - min(cam)) / front_mean), 1),
+              "same_shapes_on_fixed_pivots_stepped_mm": [r(min(fixed), 1), r(max(fixed), 1)],
+              "back_over_front_radius": r(step, 2), "back_travel_full_flex_mm": r(full_b, 1), "front_travel_full_flex_mm": r(-full_f, 1),
               "back_travel_full_ext_mm": r(-lengths([-e for e in ext_r])[0], 1), "front_travel_full_ext_mm": r(lengths([-e for e in ext_r])[1], 1),
               "mismatch_even_motion_mm": [r(min(slack), 1), r(max(slack), 1)], "mismatch_loaded_cases_mm": [r(min(slack_cases), 1), r(max(slack_cases), 1)],
               "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"}
@@ -380,8 +421,11 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
     tq = tg["loads"]["twist_nm"]
     junction_tw = [i for i in range(n) if twisting[i]]
     lumbar_slop = sum(math.degrees(ar[i]) for i in range(n) if not twisting[i])
+    pad = tg["contact"]["facet_pad_mm2"]
     facet = [{"level": lv["level"], "facet_from_midline_mm": r(lv["facet_ml"], 1), "force_per_facet_n": r(tq * 1000 / (2 * lv["facet_ml"]), 0),
-              "force_if_moved_to_20mm_n": r(tq * 1000 / 40.0, 0)} for i, lv in enumerate(lvls) if not twisting[i]]
+              "bearing_stress_mpa": r(tq * 1000 / (2 * lv["facet_ml"]) / pad, 1),
+              "force_if_moved_to_20mm_n": r(tq * 1000 / 40.0, 0), "bearing_stress_if_moved_mpa": r(tq * 1000 / 40.0 / pad, 1)}
+             for i, lv in enumerate(lvls) if not twisting[i]]
     run = sum(lvls[i]["pitch_below"] for i in junction_tw)
     slide = sum(abs(lvls[i]["canal_centre_ap"] or 20.0) * sl.rad(lvls[i]["flex_deg"] + lvls[i]["ext_deg"]) for i in junction_tw)
     hw = tg["hardware"]
@@ -392,7 +436,7 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
              "cable_torque_to_reach_range_nm": [q["torque_to_reach_twist_range_nm"] for q, tw in zip(rows, twisting) if tw]}
 
     return {"first": first, "scheme": scheme, "travel_over_lever": {"bend": r(c, 3), "side": r(cl, 3)}, "levels": rows, "score": score, "parts": parts,
-            "distinct": distinct, "mass": mass, "shear": shear,
+            "distinct": distinct, "mass": mass, "shear": shear, "contact": contact, "nod_lever_mm": r(lever_mean, 1),
             "tendons_n": {"back_total": r(t_back, 0), "front_total": r(t_front, 0), "side_each": r(t_side, 0), "squeeze_governing": r(n_gov, 0),
                           "squeeze_peak": r(n_peak, 0), "full_bend_unloaded_back_n": r(n0 * c / (1 - c), 0),
                           "back_cable_safety_factor": r(sl.cable_mbl(kind, d) * count / t_back, 1),
@@ -405,6 +449,56 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
                                   "front": r(sum(rf * sl.rad(lv["flex_deg"] + lv["ext_deg"]) for rf, lv in zip(front, lvls)), 1),
                                   "side": r(sum(rs * sl.rad(2 * lv["lb_deg"]) for rs, lv in zip(side, lvls)), 1)},
             "column_length_mm": r(length - 40.0, 0)}
+
+
+def k1_share_matched(lvls, levers=None, n0=None):
+    """Ticket B2 for the doc's concept: among the discs that stay closed at the governing load inside their strain limits, the set whose
+    moments at full range match the tendon lever at each level within +/-25 % (so every level reaches its range together), with the
+    least total squash. Uniform lever unless given."""
+    tg = sl.targets()
+    n0 = N0 if n0 is None else n0
+    levers = [DOC_LEVER] * len(lvls) if levers is None else levers
+    t_gov = tg["loads"]["flexion_nm"] * 1000 / DOC_LEVER
+    options = [[o for o in audit.disc_options(lv, t_gov, n0=n0) if o["passes"]] for lv in lvls]
+    if not all(options):
+        return None
+    def err(pick):
+        per = [o["disc_moment_full_range_nm"] / lev for o, lev in zip(pick, levers)]
+        m = sum(per) / len(per)
+        return max(abs(x / m - 1) for x in per)
+
+    cands = []
+    refs = sorted({o["disc_moment_full_range_nm"] / lev for opts, lev in zip(options, levers) for o in opts})
+    for ref in refs:                                       # ref = moment per mm of lever; windows around ref x lever
+        for window in (0.25, 0.2, 0.15, 0.1):
+            pick = []
+            for opts, lev in zip(options, levers):
+                near = [o for o in opts if abs(o["disc_moment_full_range_nm"] / (ref * lev) - 1) <= window]
+                if not near:
+                    break
+                pick.append(min(near, key=lambda o: o["squash_under_tendon_mm"]))
+            else:
+                cands.append((sum(o["squash_under_tendon_mm"] for o in pick), ref, pick))
+    if not cands:
+        return None
+    inside = [c_ for c_ in cands if err(c_[2]) <= 0.25]
+    best = min(inside, key=lambda c_: c_[0]) if inside else min(cands, key=lambda c_: err(c_[2]))
+    squash, ref, pick = best
+    per_mm = [o["disc_moment_full_range_nm"] / lev for o, lev in zip(pick, levers)]
+    mean = sum(per_mm) / len(per_mm)
+    stay = max(o["squeeze_to_stay_closed_n"] for o in pick)
+    area = min(o["area_mm2"] for o in pick)
+    return {"discs": [{"level": lv["level"], "hardness": o["hardness"], "half_depth_mm": o["a"], "footprint_scale": o["footprint_scale"],
+                       "thickness_mm": o["t"], "pocket_each_side_mm": o["pocket_mm"], "faces": o["faces"],
+                       "moment_at_full_range_nm": o["disc_moment_full_range_nm"], "edge_strain_governing": o["edge_strain_governing"],
+                       "squeeze_to_stay_closed_n": o["squeeze_to_stay_closed_n"], "squash_under_tendon_mm": o["squash_under_tendon_mm"]}
+                      for lv, o in zip(lvls, pick)],
+            "s1_share_error_pct_bend": r(100 * max(abs(m / mean - 1) for m in per_mm), 0),
+            "squash_mm": r(squash), "nod_deg_at_50mm": r(math.degrees(squash / DOC_LEVER)),
+            "largest_squeeze_to_stay_closed_n": stay, "smallest_disc_area_mm2": area,
+            "stress_on_smallest_disc_at_that_squeeze_mpa": r(stay / area, 1),
+            "stress_on_smallest_disc_at_preload_mpa": r(n0 / area, 1),
+            "tilt_stiffness_n_mm_per_rad": [o["disc_moment_full_range_nm"] * 1000 / sl.rad(lv["fe_half_deg"]) for lv, o in zip(lvls, pick)]}
 
 
 def k1(base):
@@ -433,16 +527,31 @@ def k1(base):
         if ok_all:
             found = n0
             break
+    matched = k1_share_matched(lvls)
     k_disc = [a1["feasible_by_level"][lv["level"]]["least_squash"]["disc_moment_full_range_nm"] * 1000 / sl.rad(lv["fe_half_deg"]) for lv in lvls]
     dummy = [{"r_flex": 1.0, "r_ext": 1.0} for _ in lvls]
     front = [lv["rim_ap"] + FRONT_BOSS for lv in lvls]
     gov = next(p for label, _, p in fe_cases(lvls) if label.startswith("governing"))
     schemes, _ = lever_schemes(lvls, gov)
     shape = {name: shape_summary(shape_cases(lvls, lev, front, dummy, k_const=k_disc)) for name, lev in schemes.items()}
+    shape_matched = None
+    if matched:
+        shape_matched = {"uniform 50 (doc)": shape_summary(shape_cases(lvls, schemes["uniform 50 (doc)"], front, dummy,
+                                                                        k_const=matched.pop("tilt_stiffness_n_mm_per_rad")))}
+        tapered = k1_share_matched(lvls, levers=schemes[base["scheme"]])
+        if tapered:
+            shape_matched[base["scheme"]] = shape_summary(shape_cases(lvls, schemes[base["scheme"]], front, dummy,
+                                                                      k_const=tapered.pop("tilt_stiffness_n_mm_per_rad")))
+            matched["with_the_tapered_levers"] = {k: tapered[k] for k in ("s1_share_error_pct_bend", "squash_mm", "largest_squeeze_to_stay_closed_n")}
+    tgp = sl.targets()["print"]
+    mean_lever = sum(schemes[base["scheme"]]) / len(lvls)
     full = [a1["feasible_by_level"][lv["level"]]["least_squash"]["disc_moment_full_range_nm"] for lv in lvls]
     mean = sum(full) / len(full)
-    return {"s1_share_error_pct_bend": r(100 * max(abs(m / mean - 1) for m in full), 0), "disc_moment_at_full_range_nm": full,
-            "s1_note": "the discs that pass the closed-and-strain test were not sized for share; with a uniform lever every disc should reach its range at the same moment",
+    return {"least_squash_set": {"s1_share_error_pct_bend": r(100 * max(abs(m / mean - 1) for m in full), 0), "disc_moment_at_full_range_nm": full},
+            "share_matched_set": matched, "share_matched_shape_under_load": shape_matched,
+            "nod_deg_at_the_k2b_mean_lever": r(math.degrees(a1["squash_total_of_feasible_levels_mm"] / mean_lever), 2), "k2b_mean_lever_mm": r(mean_lever, 1),
+            "petg_sustained_allow_mpa": r(tgp["sustained_fraction"] * tgp["petg"]["uts_z_mpa"], 1),
+            "pa12_cf10_sustained_allow_mpa": r(tgp["sustained_fraction"] * tgp["pa12_cf10"]["uts_z_mpa"], 1),
             "s9_shape_under_load_by_lever_scheme": shape, "disc_tilt_stiffness_nm_per_deg": [r(k / 1000 * math.pi / 180, 2) for k in k_disc],
             "s2_closed_at_governing": f"{a1['levels_with_a_feasible_disc']} of {a1['levels']} levels have a disc that is closed at the governing load and inside the low-cycle strain limit",
             "preload_to_stay_closed_by_level_n": {k: v["least_squash"]["squeeze_to_stay_closed_n"] for k, v in a1["feasible_by_level"].items() if v["least_squash"]},
@@ -588,7 +697,8 @@ def main():
     (sl.DATA / "candidates.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     (sl.DATA / "tables.md").write_text(tables(base) + "\n", encoding="utf-8")
     sc = base["score"]
-    print("K1", json.dumps(out["K1"])[-420:]); print("K1 shape", out["K1"]["s9_shape_under_load_by_lever_scheme"], out["K1"]["disc_tilt_stiffness_nm_per_deg"])
+    print("K1 matched", json.dumps(out["K1"]["share_matched_set"])); print("K1 matched shape", out["K1"]["share_matched_shape_under_load"])
+    print("K1 nod at k2b lever", out["K1"]["nod_deg_at_the_k2b_mean_lever"], out["K1"]["k2b_mean_lever_mm"], "contact", base["contact"])
     print("pulley", base["pulley"]); print("spring", base["spring"]); print("twist", base["twist"])
     for p in out["patterns"]["rows"]: print(p)
     print(out["patterns"]["spring_in_series_with_a_tendon"])

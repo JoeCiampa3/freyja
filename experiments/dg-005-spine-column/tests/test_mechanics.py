@@ -141,3 +141,14 @@ def test_stated_k2b_numbers():
     assert k["tendons_n"]["back_cable_safety_factor"] >= 5.0
     assert max(x["contact_peak_mpa_peak"] for x in k["levels"]) < 2000.0
     assert abs(k["score"]["s9_shape_under_load"]["worst_level_deviation_deg"]) > 0.25 * 12.7   # the under-load share test fails, as claimed
+
+
+def test_share_matched_disc_set_and_pulley():
+    c = json.loads((PACKAGE / "data" / "candidates.json").read_text(encoding="utf-8"))
+    m = c["K1"]["share_matched_set"]
+    assert len(m["discs"]) == 9 and m["s1_share_error_pct_bend"] <= 25.0
+    moments = [d["moment_at_full_range_nm"] for d in m["discs"]]
+    mean = sum(moments) / len(moments)
+    assert max(abs(x / mean - 1) for x in moments) == pytest.approx(m["s1_share_error_pct_bend"] / 100, abs=0.006)
+    p = c["K2b"]["pulley"]
+    assert p["take_up_travel_needed_with_a_profiled_pulley_mm"] < p["take_up_travel_needed_with_a_stepped_pulley_mm"]

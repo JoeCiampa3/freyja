@@ -47,39 +47,47 @@ def chebyshev_mismatch(moments, levers):
     return best
 
 
+def disc_options(lv, t_gov, n0=None):
+    """Every solid unbonded disc in the sweep for one level (hardness x footprint x pocket x face model), disc neutral at mid-range."""
+    n0 = N0 if n0 is None else n0
+    pu = sl.targets()["elastomer"]["cast_pu"]
+    a_full, b_full = min(lv["half_ant"], lv["half_post"]) - 1.0, lv["width"] / 2 - 1.0
+    th = sl.rad(lv["fe_half_deg"])
+    out = []
+    for hard, mat in pu.items():
+        for scale in (1.0, 0.8, 0.6, 0.4):
+            for pocket in (0.0, 3.0, 5.0):
+                a, b, t = a_full * scale, b_full * scale, lv["t_mean"] + 2 * pocket
+                for faces, pad in (("bonded-formula", sl.solid_pad(a, b, t, mat["e0_mpa"])),
+                                   ("free-slip", sl.solid_pad(a, b, t, mat["e0_mpa"], k_shape=0.0, tilt_coeff=0.0))):
+                    m_disc = pad["k_fe"] * th                                   # N mm, the disc's own elastic moment at full range
+                    n_closed = m_disc / sl.kern_solid(a)                        # squeeze that keeps the opening edge in contact
+                    n_gov = n0 + t_gov
+                    eps_c0 = n0 / pad["k_axial"] / t
+                    eps_c = n_gov / pad["k_axial"] / t
+                    eps_edge = eps_c + a * th / t
+                    squash = t_gov / pad["k_axial"]
+                    ok = n_gov >= n_closed and eps_edge <= mat["dyn_016hz"] and eps_c0 <= mat["static"]
+                    out.append({"hardness": hard, "footprint_scale": scale, "pocket_mm": pocket, "faces": faces, "a": r(a, 1), "t": r(t, 1),
+                                "disc_moment_full_range_nm": r(m_disc / 1000), "squeeze_to_stay_closed_n": r(n_closed, 0),
+                                "strain_squeeze_at_preload": r(eps_c0, 3), "strain_squeeze_governing": r(eps_c, 3),
+                                "edge_strain_governing": r(eps_edge, 3), "limit_low_cycle": mat["dyn_016hz"],
+                                "squash_under_tendon_mm": r(squash, 2), "passes": ok, "area_mm2": r(pad["area"], 0)})
+    return out
+
+
 def a1_squeeze(lvls, gov):
     """A1. What pre-tension keeps a solid unbonded disc closed, and what that costs. Disc neutral at mid-range (the kindest case)."""
     tg = sl.targets()
-    pu = tg["elastomer"]["cast_pu"]
     t_gov = tg["loads"]["flexion_nm"] * 1000 / DOC_LEVER
     rows, feasible = [], {}
     for lv in lvls:
-        a_full, b_full = min(lv["half_ant"], lv["half_post"]) - 1.0, lv["width"] / 2 - 1.0
-        th = sl.rad(lv["fe_half_deg"])
         found = []
-        for hard, mat in pu.items():
-            for scale in (1.0, 0.8, 0.6, 0.4):
-                for pocket in (0.0, 3.0, 5.0):
-                    a, b, t = a_full * scale, b_full * scale, lv["t_mean"] + 2 * pocket
-                    for faces, pad in (("bonded-formula", sl.solid_pad(a, b, t, mat["e0_mpa"])),
-                                       ("free-slip", sl.solid_pad(a, b, t, mat["e0_mpa"], k_shape=0.0, tilt_coeff=0.0))):
-                        m_disc = pad["k_fe"] * th                                   # N mm, the disc's own elastic moment at full range
-                        n_closed = m_disc / sl.kern_solid(a)                        # squeeze that keeps the opening edge in contact
-                        n_gov = N0 + t_gov
-                        eps_c0 = N0 / pad["k_axial"] / t
-                        eps_c = n_gov / pad["k_axial"] / t
-                        eps_edge = eps_c + a * th / t
-                        squash = t_gov / pad["k_axial"]
-                        ok = n_gov >= n_closed and eps_edge <= mat["dyn_016hz"] and eps_c0 <= mat["static"]
-                        rec = {"hardness": hard, "footprint_scale": scale, "pocket_mm": pocket, "faces": faces, "a": r(a, 1), "t": r(t, 1),
-                               "disc_moment_full_range_nm": r(m_disc / 1000), "squeeze_to_stay_closed_n": r(n_closed, 0),
-                               "strain_squeeze_at_preload": r(eps_c0, 3), "strain_squeeze_governing": r(eps_c, 3),
-                               "edge_strain_governing": r(eps_edge, 3), "limit_low_cycle": mat["dyn_016hz"],
-                               "squash_under_tendon_mm": r(squash, 2), "passes": ok}
-                        if ok:
-                            found.append(rec)
-                        if hard == "60A" and scale == 1.0 and pocket == 0.0 and faces == "bonded-formula":
-                            rows.append({"level": lv["level"], **rec})
+        for rec in disc_options(lv, t_gov):
+            if rec["passes"]:
+                found.append(rec)
+            if rec["hardness"] == "60A" and rec["footprint_scale"] == 1.0 and rec["pocket_mm"] == 0.0 and rec["faces"] == "bonded-formula":
+                rows.append({"level": lv["level"], **rec})
         feasible[lv["level"]] = {"count": len(found), "least_squash": min(found, key=lambda x: x["squash_under_tendon_mm"]) if found else None}
     squash_total = sum(f["least_squash"]["squash_under_tendon_mm"] for f in feasible.values() if f["least_squash"])
     n_ok = sum(1 for f in feasible.values() if f["count"])

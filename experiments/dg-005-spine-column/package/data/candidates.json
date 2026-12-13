@@ -1,16 +1,5 @@
 {
  "K1": {
-  "disc_moment_at_full_range_nm": [
-   9.18,
-   8.17,
-   8.24,
-   5.53,
-   7.94,
-   10.67,
-   12.02,
-   8.9,
-   13.37
-  ],
   "disc_tilt_stiffness_nm_per_deg": [
    5.56,
    4.54,
@@ -22,6 +11,24 @@
    1.21,
    1.87
   ],
+  "k2b_mean_lever_mm": 34.9,
+  "least_squash_set": {
+   "disc_moment_at_full_range_nm": [
+    9.18,
+    8.17,
+    8.24,
+    5.53,
+    7.94,
+    10.67,
+    12.02,
+    8.9,
+    13.37
+   ],
+   "s1_share_error_pct_bend": 43.0
+  },
+  "nod_deg_at_the_k2b_mean_lever": 10.4,
+  "pa12_cf10_sustained_allow_mpa": 13.1,
+  "petg_sustained_allow_mpa": 3.4,
   "preload_to_stay_closed_by_level_n": {
    "L1/2": 2775.0,
    "L2/3": 3757.0,
@@ -34,12 +41,10 @@
    "T9/10": 2720.0
   },
   "s10_tension_lost_pct": 18.5,
-  "s1_note": "the discs that pass the closed-and-strain test were not sized for share; with a uniform lever every disc should reach its range at the same moment",
-  "s1_share_error_pct_bend": 43.0,
   "s2_closed_at_governing": "9 of 9 levels have a disc that is closed at the governing load and inside the low-cycle strain limit",
   "s5_distinct": 28,
   "s5_note": "same cables, stops and twist shaft as K2b, with one disc per level in place of a crown and a plate",
-  "s5_parts": 167,
+  "s5_parts": 166,
   "s8_nod_deg_squash_only": 7.25,
   "s8_squash_mm": 6.33,
   "s9_largest_residual_nm": 42.6,
@@ -96,6 +101,161 @@
     "worst_level_deviation_deg": 6.69
    }
   },
+  "share_matched_set": {
+   "discs": [
+    {
+     "edge_strain_governing": 0.137,
+     "faces": "bonded-formula",
+     "footprint_scale": 1.0,
+     "half_depth_mm": 13.5,
+     "hardness": "90A",
+     "level": "T9/10",
+     "moment_at_full_range_nm": 9.18,
+     "pocket_each_side_mm": 0.0,
+     "squash_under_tendon_mm": 0.29,
+     "squeeze_to_stay_closed_n": 2720.0,
+     "thickness_mm": 5.9
+    },
+    {
+     "edge_strain_governing": 0.16,
+     "faces": "free-slip",
+     "footprint_scale": 1.0,
+     "half_depth_mm": 13.3,
+     "hardness": "95A",
+     "level": "T10/11",
+     "moment_at_full_range_nm": 9.06,
+     "pocket_each_side_mm": 0.0,
+     "squash_under_tendon_mm": 0.44,
+     "squeeze_to_stay_closed_n": 2724.0,
+     "thickness_mm": 6.5
+    },
+    {
+     "edge_strain_governing": 0.157,
+     "faces": "free-slip",
+     "footprint_scale": 1.0,
+     "half_depth_mm": 13.6,
+     "hardness": "95A",
+     "level": "T11/12",
+     "moment_at_full_range_nm": 9.59,
+     "pocket_each_side_mm": 0.0,
+     "squash_under_tendon_mm": 0.46,
+     "squeeze_to_stay_closed_n": 2821.0,
+     "thickness_mm": 7.0
+    },
+    {
+     "edge_strain_governing": 0.156,
+     "faces": "free-slip",
+     "footprint_scale": 1.0,
+     "half_depth_mm": 13.2,
+     "hardness": "95A",
+     "level": "T12/L1",
+     "moment_at_full_range_nm": 9.66,
+     "pocket_each_side_mm": 0.0,
+     "squash_under_tendon_mm": 0.47,
+     "squeeze_to_stay_closed_n": 2928.0,
+     "thickness_mm": 7.4
+    },
+    {
+     "edge_strain_governing": 0.148,
+     "faces": "bonded-formula",
+     "footprint_scale": 1.0,
+     "half_depth_mm": 14.3,
+     "hardness": "95A",
+     "level": "L1/2",
+     "moment_at_full_range_nm": 13.82,
+     "pocket_each_side_mm": 5.0,
+     "squash_under_tendon_mm": 0.84,
+     "squeeze_to_stay_closed_n": 3865.0,
+     "thickness_mm": 16.4
+    },
+    {
+     "edge_strain_governing": 0.187,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "half_depth_mm": 11.4,
+     "hardness": "95A",
+     "level": "L2/3",
+     "moment_at_full_range_nm": 10.67,
+     "pocket_each_side_mm": 3.0,
+     "squash_under_tendon_mm": 0.77,
+     "squeeze_to_stay_closed_n": 3757.0,
+     "thickness_mm": 12.0
+    },
+    {
+     "edge_strain_governing": 0.177,
+     "faces": "free-slip",
+     "footprint_scale": 0.8,
+     "half_depth_mm": 13.0,
+     "hardness": "95A",
+     "level": "L3/4",
+     "moment_at_full_range_nm": 12.02,
+     "pocket_each_side_mm": 5.0,
+     "squash_under_tendon_mm": 1.06,
+     "squeeze_to_stay_closed_n": 3710.0,
+     "thickness_mm": 16.3
+    },
+    {
+     "edge_strain_governing": 0.249,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "half_depth_mm": 13.9,
+     "hardness": "80A",
+     "level": "L4/5",
+     "moment_at_full_range_nm": 12.15,
+     "pocket_each_side_mm": 3.0,
+     "squash_under_tendon_mm": 1.28,
+     "squeeze_to_stay_closed_n": 3493.0,
+     "thickness_mm": 14.5
+    },
+    {
+     "edge_strain_governing": 0.197,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "half_depth_mm": 14.1,
+     "hardness": "90A",
+     "level": "L5/S1",
+     "moment_at_full_range_nm": 13.37,
+     "pocket_each_side_mm": 3.0,
+     "squash_under_tendon_mm": 1.19,
+     "squeeze_to_stay_closed_n": 3797.0,
+     "thickness_mm": 17.5
+    }
+   ],
+   "largest_squeeze_to_stay_closed_n": 3865.0,
+   "nod_deg_at_50mm": 7.79,
+   "s1_share_error_pct_bend": 25.0,
+   "smallest_disc_area_mm2": 487.0,
+   "squash_mm": 6.8,
+   "stress_on_smallest_disc_at_preload_mpa": 2.5,
+   "stress_on_smallest_disc_at_that_squeeze_mpa": 7.9,
+   "with_the_tapered_levers": {
+    "largest_squeeze_to_stay_closed_n": 3797.0,
+    "s1_share_error_pct_bend": 18.0,
+    "squash_mm": 6.34
+   }
+  },
+  "share_matched_shape_under_load": {
+   "tapered, behind the lamina": {
+    "at": "L4/5",
+    "cases": 18,
+    "cases_with_a_level_on_a_stop": 12,
+    "in_case": "side lean 45",
+    "junction_case": "hang lean 60",
+    "largest_stop_moment_nm": 56.4,
+    "worst_junction_deviation_deg": -8.8,
+    "worst_level_deviation_deg": 6.15
+   },
+   "uniform 50 (doc)": {
+    "at": "L4/5",
+    "cases": 18,
+    "cases_with_a_level_on_a_stop": 15,
+    "in_case": "reach lean 45",
+    "junction_case": "reach lean 60",
+    "largest_stop_moment_nm": 72.3,
+    "worst_junction_deviation_deg": -10.6,
+    "worst_level_deviation_deg": 6.37
+   }
+  },
   "smallest_preload_closed_at_all_angles_n": 2600,
   "twist": {
    "cable_per_level_nm_per_rad_preload": 108.0,
@@ -126,6 +286,13 @@
    "side": 27.8
   },
   "column_length_mm": 265.0,
+  "contact": {
+   "factor_on_the_bearing_static_limit": 2.4,
+   "hardened_bearing_steel_static_mpa": 4200,
+   "peak_mpa": 1752.0,
+   "yield_strength_needed_at_preload_mpa": 699.0,
+   "yield_strength_needed_mpa": 1095.0
+  },
   "distinct": {
    "cable types": 2,
    "crown shapes": 9,
@@ -188,6 +355,7 @@
     "side_stop_strap_at_mm": 28.8,
     "side_stop_strap_slack_mm": 0.87,
     "spinous_gap_in_fit_mm": 10.0,
+    "spinous_gap_to_fill_mm": 9.1,
     "spring_cable_behind_centre_mm": 1.6,
     "standing_moment_nm": 1.9,
     "stiffness_flex_nm_per_deg_governing": 14.32,
@@ -245,6 +413,7 @@
     "side_stop_strap_at_mm": 21.9,
     "side_stop_strap_slack_mm": 0.76,
     "spinous_gap_in_fit_mm": 9.1,
+    "spinous_gap_to_fill_mm": 8.3,
     "spring_cable_behind_centre_mm": 2.1,
     "standing_moment_nm": 2.6,
     "stiffness_flex_nm_per_deg_governing": 13.23,
@@ -302,6 +471,7 @@
     "side_stop_strap_at_mm": 17.8,
     "side_stop_strap_slack_mm": 0.81,
     "spinous_gap_in_fit_mm": 12.1,
+    "spinous_gap_to_fill_mm": 11.3,
     "spring_cable_behind_centre_mm": 2.7,
     "standing_moment_nm": 3.3,
     "stiffness_flex_nm_per_deg_governing": 12.72,
@@ -359,6 +529,7 @@
     "side_stop_strap_at_mm": 17.1,
     "side_stop_strap_slack_mm": 0.75,
     "spinous_gap_in_fit_mm": 13.8,
+    "spinous_gap_to_fill_mm": 12.9,
     "spring_cable_behind_centre_mm": 3.4,
     "standing_moment_nm": 4.1,
     "stiffness_flex_nm_per_deg_governing": 9.77,
@@ -416,6 +587,7 @@
     "side_stop_strap_at_mm": 26.0,
     "side_stop_strap_slack_mm": 2.57,
     "spinous_gap_in_fit_mm": -2.6,
+    "spinous_gap_to_fill_mm": -5.6,
     "spring_cable_behind_centre_mm": 4.1,
     "standing_moment_nm": 4.9,
     "stiffness_flex_nm_per_deg_governing": 4.92,
@@ -473,6 +645,7 @@
     "side_stop_strap_at_mm": 29.8,
     "side_stop_strap_slack_mm": 3.22,
     "spinous_gap_in_fit_mm": 5.2,
+    "spinous_gap_to_fill_mm": 3.6,
     "spring_cable_behind_centre_mm": 4.8,
     "standing_moment_nm": 5.8,
     "stiffness_flex_nm_per_deg_governing": 3.23,
@@ -530,6 +703,7 @@
     "side_stop_strap_at_mm": 33.9,
     "side_stop_strap_slack_mm": 3.65,
     "spinous_gap_in_fit_mm": 4.5,
+    "spinous_gap_to_fill_mm": 3.8,
     "spring_cable_behind_centre_mm": 5.6,
     "standing_moment_nm": 6.7,
     "stiffness_flex_nm_per_deg_governing": 2.74,
@@ -587,6 +761,7 @@
     "side_stop_strap_at_mm": 40.1,
     "side_stop_strap_slack_mm": 3.26,
     "spinous_gap_in_fit_mm": 4.7,
+    "spinous_gap_to_fill_mm": 3.3,
     "spring_cable_behind_centre_mm": 6.4,
     "standing_moment_nm": 7.6,
     "stiffness_flex_nm_per_deg_governing": 2.57,
@@ -644,6 +819,7 @@
     "side_stop_strap_at_mm": 51.2,
     "side_stop_strap_slack_mm": 2.48,
     "spinous_gap_in_fit_mm": 3.3,
+    "spinous_gap_to_fill_mm": -0.6,
     "spring_cable_behind_centre_mm": 7.2,
     "standing_moment_nm": 8.6,
     "stiffness_flex_nm_per_deg_governing": 4.02,
@@ -662,6 +838,7 @@
    "printed_vertebrae_solid_g": 351.0,
    "total_kg": 0.85
   },
+  "nod_lever_mm": 34.9,
   "parts": {
    "back tendons": 2,
    "crowns": 9,
@@ -675,7 +852,7 @@
    "spring cables": 2,
    "springs with screws": 2,
    "tubes": 64,
-   "twist shaft joints": 3,
+   "twist shaft joints": 2,
    "twist shaft with slider": 1,
    "vertebrae": 8
   },
@@ -683,8 +860,26 @@
    "back_over_front_radius": 2.25,
    "back_travel_full_ext_mm": 12.1,
    "back_travel_full_flex_mm": 40.7,
+   "front_slack_with_a_stepped_pulley_mm": 4.5,
    "front_travel_full_ext_mm": 8.6,
    "front_travel_full_flex_mm": 18.1,
+   "input_shafts": {
+    "bend_back_radius_mm": 112.0,
+    "bend_front_radius_mm": 50.0,
+    "bend_shaft_stroke_deg": [
+     20.8,
+     6.2
+    ],
+    "bend_shaft_torque_nm": 349.0,
+    "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive",
+    "side_radius_mm": 50.0,
+    "side_shaft_stroke_each_way_deg": 15.9,
+    "side_shaft_torque_nm": 101.0,
+    "smallest_pulley_radius_mm": 50.0,
+    "twist_shaft_torque_nm": 16.9
+   },
+   "lost_motion_at_reversal_profiled_deg": 5.2,
+   "lost_motion_at_reversal_stepped_deg": 12.0,
    "mismatch_even_motion_mm": [
     -3.1,
     7.1
@@ -693,7 +888,17 @@
     -1.7,
     7.1
    ],
-   "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"
+   "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does",
+   "profiled_pulley_mismatch_loaded_cases_mm": [
+    -0.2,
+    1.8
+   ],
+   "same_shapes_on_fixed_pivots_stepped_mm": [
+    -0.4,
+    0.6
+   ],
+   "take_up_travel_needed_with_a_profiled_pulley_mm": 2.0,
+   "take_up_travel_needed_with_a_stepped_pulley_mm": 10.2
   },
   "scheme": "tapered, behind the lamina",
   "score": {
@@ -722,7 +927,7 @@
    "s4_bend_ratio": 1.0,
    "s4_note": "flares are cut at the cable's minimum radius (50 mm); longest flare 8.3 mm",
    "s5_distinct": 29,
-   "s5_parts": 176,
+   "s5_parts": 175,
    "s6_mass_kg": 0.85,
    "s7_fits": "every added boss is within 6 mm of the bone, inside memo 115's 10 mm allowance; nothing is added behind a spinous tip",
    "s8_nod_deg": {
@@ -1865,36 +2070,48 @@
    "lumbar_clearance_each_way_deg": 5.5,
    "lumbar_facets": [
     {
+     "bearing_stress_if_moved_mpa": 5.3,
+     "bearing_stress_mpa": 11.5,
      "facet_from_midline_mm": 9.2,
      "force_if_moved_to_20mm_n": 422.0,
      "force_per_facet_n": 923.0,
      "level": "T12/L1"
     },
     {
+     "bearing_stress_if_moved_mpa": 5.3,
+     "bearing_stress_mpa": 13.1,
      "facet_from_midline_mm": 8.1,
      "force_if_moved_to_20mm_n": 422.0,
      "force_per_facet_n": 1050.0,
      "level": "L1/2"
     },
     {
+     "bearing_stress_if_moved_mpa": 5.3,
+     "bearing_stress_mpa": 9.0,
      "facet_from_midline_mm": 11.7,
      "force_if_moved_to_20mm_n": 422.0,
      "force_per_facet_n": 722.0,
      "level": "L2/3"
     },
     {
+     "bearing_stress_if_moved_mpa": 5.3,
+     "bearing_stress_mpa": 6.3,
      "facet_from_midline_mm": 16.7,
      "force_if_moved_to_20mm_n": 422.0,
      "force_per_facet_n": 506.0,
      "level": "L3/4"
     },
     {
+     "bearing_stress_if_moved_mpa": 5.3,
+     "bearing_stress_mpa": 4.8,
      "facet_from_midline_mm": 21.9,
      "force_if_moved_to_20mm_n": 422.0,
      "force_per_facet_n": 387.0,
      "level": "L4/5"
     },
     {
+     "bearing_stress_if_moved_mpa": 5.3,
+     "bearing_stress_mpa": 4.7,
      "facet_from_midline_mm": 22.4,
      "force_if_moved_to_20mm_n": 422.0,
      "force_per_facet_n": 377.0,
@@ -1919,8 +2136,26 @@
     "back_over_front_radius": 2.23,
     "back_travel_full_ext_mm": 13.1,
     "back_travel_full_flex_mm": 42.4,
+    "front_slack_with_a_stepped_pulley_mm": 4.9,
     "front_travel_full_ext_mm": 9.3,
     "front_travel_full_flex_mm": 19.0,
+    "input_shafts": {
+     "bend_back_radius_mm": 112.0,
+     "bend_front_radius_mm": 50.0,
+     "bend_shaft_stroke_deg": [
+      21.7,
+      6.7
+     ],
+     "bend_shaft_torque_nm": 346.0,
+     "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive",
+     "side_radius_mm": 50.0,
+     "side_shaft_stroke_each_way_deg": 17.2,
+     "side_shaft_torque_nm": 101.0,
+     "smallest_pulley_radius_mm": 50.0,
+     "twist_shaft_torque_nm": 16.9
+    },
+    "lost_motion_at_reversal_profiled_deg": 6.8,
+    "lost_motion_at_reversal_stepped_deg": 13.0,
     "mismatch_even_motion_mm": [
      -3.2,
      7.7
@@ -1929,7 +2164,17 @@
      -1.4,
      7.7
     ],
-    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"
+    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does",
+    "profiled_pulley_mismatch_loaded_cases_mm": [
+     -0.2,
+     2.4
+    ],
+    "same_shapes_on_fixed_pivots_stepped_mm": [
+     -0.4,
+     0.8
+    ],
+    "take_up_travel_needed_with_a_profiled_pulley_mm": 2.5,
+    "take_up_travel_needed_with_a_stepped_pulley_mm": 11.0
    },
    "scheme": "tapered, behind the lamina",
    "score": {
@@ -1958,7 +2203,7 @@
     "s4_bend_ratio": 1.0,
     "s4_note": "flares are cut at the cable's minimum radius (50 mm); longest flare 8.3 mm",
     "s5_distinct": 33,
-    "s5_parts": 216,
+    "s5_parts": 213,
     "s6_mass_kg": 0.98,
     "s7_fits": "every added boss is within 6 mm of the bone, inside memo 115's 10 mm allowance; nothing is added behind a spinous tip",
     "s8_nod_deg": {
@@ -2072,36 +2317,48 @@
     "lumbar_clearance_each_way_deg": 5.5,
     "lumbar_facets": [
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 11.5,
       "facet_from_midline_mm": 9.2,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 923.0,
       "level": "T12/L1"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 13.1,
       "facet_from_midline_mm": 8.1,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 1050.0,
       "level": "L1/2"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 9.0,
       "facet_from_midline_mm": 11.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 722.0,
       "level": "L2/3"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 6.3,
       "facet_from_midline_mm": 16.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 506.0,
       "level": "L3/4"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.8,
       "facet_from_midline_mm": 21.9,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 387.0,
       "level": "L4/5"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.7,
       "facet_from_midline_mm": 22.4,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 377.0,
@@ -2125,8 +2382,26 @@
     "back_over_front_radius": 2.24,
     "back_travel_full_ext_mm": 12.7,
     "back_travel_full_flex_mm": 41.7,
+    "front_slack_with_a_stepped_pulley_mm": 4.8,
     "front_travel_full_ext_mm": 9.0,
     "front_travel_full_flex_mm": 18.6,
+    "input_shafts": {
+     "bend_back_radius_mm": 112.0,
+     "bend_front_radius_mm": 50.0,
+     "bend_shaft_stroke_deg": [
+      21.3,
+      6.5
+     ],
+     "bend_shaft_torque_nm": 347.0,
+     "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive",
+     "side_radius_mm": 50.0,
+     "side_shaft_stroke_each_way_deg": 16.5,
+     "side_shaft_torque_nm": 101.0,
+     "smallest_pulley_radius_mm": 50.0,
+     "twist_shaft_torque_nm": 16.9
+    },
+    "lost_motion_at_reversal_profiled_deg": 6.1,
+    "lost_motion_at_reversal_stepped_deg": 12.6,
     "mismatch_even_motion_mm": [
      -3.2,
      7.5
@@ -2135,7 +2410,17 @@
      -1.5,
      7.5
     ],
-    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"
+    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does",
+    "profiled_pulley_mismatch_loaded_cases_mm": [
+     -0.2,
+     2.1
+    ],
+    "same_shapes_on_fixed_pivots_stepped_mm": [
+     -0.4,
+     0.7
+    ],
+    "take_up_travel_needed_with_a_profiled_pulley_mm": 2.3,
+    "take_up_travel_needed_with_a_stepped_pulley_mm": 10.7
    },
    "scheme": "tapered, behind the lamina",
    "score": {
@@ -2164,7 +2449,7 @@
     "s4_bend_ratio": 1.0,
     "s4_note": "flares are cut at the cable's minimum radius (50 mm); longest flare 8.3 mm",
     "s5_distinct": 31,
-    "s5_parts": 196,
+    "s5_parts": 194,
     "s6_mass_kg": 0.92,
     "s7_fits": "every added boss is within 6 mm of the bone, inside memo 115's 10 mm allowance; nothing is added behind a spinous tip",
     "s8_nod_deg": {
@@ -2277,36 +2562,48 @@
     "lumbar_clearance_each_way_deg": 5.5,
     "lumbar_facets": [
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 11.5,
       "facet_from_midline_mm": 9.2,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 923.0,
       "level": "T12/L1"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 13.1,
       "facet_from_midline_mm": 8.1,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 1050.0,
       "level": "L1/2"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 9.0,
       "facet_from_midline_mm": 11.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 722.0,
       "level": "L2/3"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 6.3,
       "facet_from_midline_mm": 16.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 506.0,
       "level": "L3/4"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.8,
       "facet_from_midline_mm": 21.9,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 387.0,
       "level": "L4/5"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.7,
       "facet_from_midline_mm": 22.4,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 377.0,
@@ -2332,8 +2629,26 @@
     "back_over_front_radius": 2.07,
     "back_travel_full_ext_mm": 10.7,
     "back_travel_full_flex_mm": 38.0,
+    "front_slack_with_a_stepped_pulley_mm": 5.0,
     "front_travel_full_ext_mm": 8.6,
     "front_travel_full_flex_mm": 18.4,
+    "input_shafts": {
+     "bend_back_radius_mm": 103.0,
+     "bend_front_radius_mm": 50.0,
+     "bend_shaft_stroke_deg": [
+      21.1,
+      6.0
+     ],
+     "bend_shaft_torque_nm": 327.0,
+     "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive",
+     "side_radius_mm": 50.0,
+     "side_shaft_stroke_each_way_deg": 15.9,
+     "side_shaft_torque_nm": 101.0,
+     "smallest_pulley_radius_mm": 50.0,
+     "twist_shaft_torque_nm": 16.9
+    },
+    "lost_motion_at_reversal_profiled_deg": 6.0,
+    "lost_motion_at_reversal_stepped_deg": 13.3,
     "mismatch_even_motion_mm": [
      -2.8,
      6.9
@@ -2342,7 +2657,17 @@
      -3.5,
      7.0
     ],
-    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"
+    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does",
+    "profiled_pulley_mismatch_loaded_cases_mm": [
+     -0.8,
+     1.4
+    ],
+    "same_shapes_on_fixed_pivots_stepped_mm": [
+     -1.5,
+     1.1
+    ],
+    "take_up_travel_needed_with_a_profiled_pulley_mm": 2.3,
+    "take_up_travel_needed_with_a_stepped_pulley_mm": 10.4
    },
    "scheme": "tapered, through the pedicles",
    "score": {
@@ -2371,7 +2696,7 @@
     "s4_bend_ratio": 1.0,
     "s4_note": "flares are cut at the cable's minimum radius (50 mm); longest flare 8.0 mm",
     "s5_distinct": 29,
-    "s5_parts": 176,
+    "s5_parts": 175,
     "s6_mass_kg": 0.85,
     "s7_fits": "every added boss is within 6 mm of the bone, inside memo 115's 10 mm allowance; nothing is added behind a spinous tip",
     "s8_nod_deg": {
@@ -2483,36 +2808,48 @@
     "lumbar_clearance_each_way_deg": 5.5,
     "lumbar_facets": [
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 11.5,
       "facet_from_midline_mm": 9.2,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 923.0,
       "level": "T12/L1"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 13.1,
       "facet_from_midline_mm": 8.1,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 1050.0,
       "level": "L1/2"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 9.0,
       "facet_from_midline_mm": 11.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 722.0,
       "level": "L2/3"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 6.3,
       "facet_from_midline_mm": 16.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 506.0,
       "level": "L3/4"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.8,
       "facet_from_midline_mm": 21.9,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 387.0,
       "level": "L4/5"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.7,
       "facet_from_midline_mm": 22.4,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 377.0,
@@ -2536,8 +2873,26 @@
     "back_over_front_radius": 2.25,
     "back_travel_full_ext_mm": 12.1,
     "back_travel_full_flex_mm": 40.7,
+    "front_slack_with_a_stepped_pulley_mm": 4.5,
     "front_travel_full_ext_mm": 8.6,
     "front_travel_full_flex_mm": 18.1,
+    "input_shafts": {
+     "bend_back_radius_mm": 112.0,
+     "bend_front_radius_mm": 50.0,
+     "bend_shaft_stroke_deg": [
+      20.8,
+      6.2
+     ],
+     "bend_shaft_torque_nm": 349.0,
+     "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive",
+     "side_radius_mm": 50.0,
+     "side_shaft_stroke_each_way_deg": 15.9,
+     "side_shaft_torque_nm": 101.0,
+     "smallest_pulley_radius_mm": 50.0,
+     "twist_shaft_torque_nm": 16.9
+    },
+    "lost_motion_at_reversal_profiled_deg": 4.2,
+    "lost_motion_at_reversal_stepped_deg": 12.0,
     "mismatch_even_motion_mm": [
      -3.1,
      7.1
@@ -2546,7 +2901,17 @@
      -2.2,
      7.1
     ],
-    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"
+    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does",
+    "profiled_pulley_mismatch_loaded_cases_mm": [
+     -0.2,
+     1.4
+    ],
+    "same_shapes_on_fixed_pivots_stepped_mm": [
+     -0.2,
+     0.5
+    ],
+    "take_up_travel_needed_with_a_profiled_pulley_mm": 1.6,
+    "take_up_travel_needed_with_a_stepped_pulley_mm": 10.2
    },
    "scheme": "tapered, behind the lamina",
    "score": {
@@ -2575,7 +2940,7 @@
     "s4_bend_ratio": 1.0,
     "s4_note": "flares are cut at the cable's minimum radius (50 mm); longest flare 8.3 mm",
     "s5_distinct": 29,
-    "s5_parts": 176,
+    "s5_parts": 175,
     "s6_mass_kg": 0.85,
     "s7_fits": "every added boss is within 6 mm of the bone, inside memo 115's 10 mm allowance; nothing is added behind a spinous tip",
     "s8_nod_deg": {
@@ -2687,36 +3052,48 @@
     "lumbar_clearance_each_way_deg": 5.5,
     "lumbar_facets": [
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 11.5,
       "facet_from_midline_mm": 9.2,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 923.0,
       "level": "T12/L1"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 13.1,
       "facet_from_midline_mm": 8.1,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 1050.0,
       "level": "L1/2"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 9.0,
       "facet_from_midline_mm": 11.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 722.0,
       "level": "L2/3"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 6.3,
       "facet_from_midline_mm": 16.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 506.0,
       "level": "L3/4"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.8,
       "facet_from_midline_mm": 21.9,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 387.0,
       "level": "L4/5"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.7,
       "facet_from_midline_mm": 22.4,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 377.0,
@@ -2740,8 +3117,26 @@
     "back_over_front_radius": 2.25,
     "back_travel_full_ext_mm": 12.1,
     "back_travel_full_flex_mm": 40.7,
+    "front_slack_with_a_stepped_pulley_mm": 4.5,
     "front_travel_full_ext_mm": 8.6,
     "front_travel_full_flex_mm": 18.1,
+    "input_shafts": {
+     "bend_back_radius_mm": 112.0,
+     "bend_front_radius_mm": 50.0,
+     "bend_shaft_stroke_deg": [
+      20.8,
+      6.2
+     ],
+     "bend_shaft_torque_nm": 349.0,
+     "note": "smallest pulleys the 4 mm 7x19 cable allows (25 d); larger pulleys trade torque for stroke in proportion; not a choice of drive",
+     "side_radius_mm": 50.0,
+     "side_shaft_stroke_each_way_deg": 15.9,
+     "side_shaft_torque_nm": 101.0,
+     "smallest_pulley_radius_mm": 50.0,
+     "twist_shaft_torque_nm": 16.9
+    },
+    "lost_motion_at_reversal_profiled_deg": 6.0,
+    "lost_motion_at_reversal_stepped_deg": 12.0,
     "mismatch_even_motion_mm": [
      -3.1,
      7.1
@@ -2750,7 +3145,17 @@
      -1.5,
      7.1
     ],
-    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does"
+    "note": "length the idle tendon must take up or give beyond what a fixed stepped pulley does",
+    "profiled_pulley_mismatch_loaded_cases_mm": [
+     -0.1,
+     2.2
+    ],
+    "same_shapes_on_fixed_pivots_stepped_mm": [
+     -0.6,
+     0.7
+    ],
+    "take_up_travel_needed_with_a_profiled_pulley_mm": 2.3,
+    "take_up_travel_needed_with_a_stepped_pulley_mm": 10.2
    },
    "scheme": "tapered, behind the lamina",
    "score": {
@@ -2779,7 +3184,7 @@
     "s4_bend_ratio": 1.0,
     "s4_note": "flares are cut at the cable's minimum radius (50 mm); longest flare 8.3 mm",
     "s5_distinct": 29,
-    "s5_parts": 176,
+    "s5_parts": 175,
     "s6_mass_kg": 0.85,
     "s7_fits": "every added boss is within 6 mm of the bone, inside memo 115's 10 mm allowance; nothing is added behind a spinous tip",
     "s8_nod_deg": {
@@ -2891,36 +3296,48 @@
     "lumbar_clearance_each_way_deg": 5.5,
     "lumbar_facets": [
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 11.5,
       "facet_from_midline_mm": 9.2,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 923.0,
       "level": "T12/L1"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 13.1,
       "facet_from_midline_mm": 8.1,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 1050.0,
       "level": "L1/2"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 9.0,
       "facet_from_midline_mm": 11.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 722.0,
       "level": "L2/3"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 6.3,
       "facet_from_midline_mm": 16.7,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 506.0,
       "level": "L3/4"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.8,
       "facet_from_midline_mm": 21.9,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 387.0,
       "level": "L4/5"
      },
      {
+      "bearing_stress_if_moved_mpa": 5.3,
+      "bearing_stress_mpa": 4.7,
       "facet_from_midline_mm": 22.4,
       "force_if_moved_to_20mm_n": 422.0,
       "force_per_facet_n": 377.0,

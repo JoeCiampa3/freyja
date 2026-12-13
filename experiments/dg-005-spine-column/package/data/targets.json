@@ -3,39 +3,138 @@
   "note": "Design targets and sourced constants, entered by hand from the pinned design doc (inputs/spine-design-doc.md, per-level table) and from package/sources/*.md. Every entry carries its source or a [design] tag. Angles in degrees.",
   "ranges": {
     "source": "inputs/spine-design-doc.md, 'Per-level motion' table: thoracic bend Morita 2013 (PMC3940794 Table 1, confirmed in sources/anatomy-prior-art.md topic 2), side bend Fujimori 2014 (confirmed from the abstract), twist Fujimori 2012 (not re-read here); lumbar Widmer 2019 with Pearcy 1984 as the low end of twist (not re-read here: Springer unreachable).",
-    "fe_total": {"T7/8": 1.9, "T8/9": 2.7, "T9/10": 3.3, "T10/11": 3.6, "T11/12": 3.8, "T12/L1": 4.2, "L1/2": 9.9, "L2/3": 11.5, "L3/4": 12.2, "L4/5": 14.7, "L5/S1": 14.3},
-    "lb_each_way": {"T7/8": 1.7, "T8/9": 1.3, "T9/10": 1.6, "T10/11": 1.8, "T11/12": 2.3, "T12/L1": 2.2, "L1/2": 5.2, "L2/3": 5.7, "L3/4": 5.7, "L4/5": 4.3, "L5/S1": 2.6},
-    "ar_each_way": {"T7/8": 2.3, "T8/9": 2.5, "T9/10": 2.7, "T10/11": 2.6, "T11/12": 1.3, "T12/L1": 0.5, "L1/2": [1.0, 2.3], "L2/3": [1.0, 2.2], "L3/4": [1.5, 2.2], "L4/5": [1.5, 2.6], "L5/S1": [1.0, 2.8]}
+    "fe_total": {
+      "T7/8": 1.9,
+      "T8/9": 2.7,
+      "T9/10": 3.3,
+      "T10/11": 3.6,
+      "T11/12": 3.8,
+      "T12/L1": 4.2,
+      "L1/2": 9.9,
+      "L2/3": 11.5,
+      "L3/4": 12.2,
+      "L4/5": 14.7,
+      "L5/S1": 14.3
+    },
+    "lb_each_way": {
+      "T7/8": 1.7,
+      "T8/9": 1.3,
+      "T9/10": 1.6,
+      "T10/11": 1.8,
+      "T11/12": 2.3,
+      "T12/L1": 2.2,
+      "L1/2": 5.2,
+      "L2/3": 5.7,
+      "L3/4": 5.7,
+      "L4/5": 4.3,
+      "L5/S1": 2.6
+    },
+    "ar_each_way": {
+      "T7/8": 2.3,
+      "T8/9": 2.5,
+      "T9/10": 2.7,
+      "T10/11": 2.6,
+      "T11/12": 1.3,
+      "T12/L1": 0.5,
+      "L1/2": [
+        1.0,
+        2.3
+      ],
+      "L2/3": [
+        1.0,
+        2.2
+      ],
+      "L3/4": [
+        1.5,
+        2.2
+      ],
+      "L4/5": [
+        1.5,
+        2.6
+      ],
+      "L5/S1": [
+        1.0,
+        2.8
+      ]
+    }
   },
   "flexion_share_of_fe": {
     "note": "Share of each level's flexion-plus-extension total that is flexion from the standing posture.",
-    "lumbar": {"L1/2": 0.615, "L2/3": 0.769, "L3/4": 0.923, "L4/5": 0.867, "L5/S1": 0.643},
+    "lumbar": {
+      "L1/2": 0.615,
+      "L2/3": 0.769,
+      "L3/4": 0.923,
+      "L4/5": 0.867,
+      "L5/S1": 0.643
+    },
     "lumbar_source": "unsourced: Pearcy, Portek and Shepherd 1984 flexion/extension 8/5, 10/3, 12/1, 13/2, 9/5 deg as usually quoted through Bogduk; not found in an open source (sources/anatomy-prior-art.md topic 1). Ratios only are used, applied to the doc's totals.",
     "junction": 0.6,
     "junction_source": "[design] 60/40. Brackets: Wilke 2017 in vitro T7/8 2.8/2.8 (50/50); Coogan 2016 in vitro T12/L1 4.5/1.6 (74/26) (sources/anatomy-prior-art.md topic 1)."
   },
   "loads": {
     "source": "inputs/0049-spine-load-basis.md D3 and inputs/spine_articulation.json (PR 120 at 9763a195)",
-    "flexion_nm": 142.7, "flexion_hold_payload_nm": 125.0, "extension_hold_nm": 54.3, "extension_move_nm": 66.3,
-    "side_bend_nm": 65.6, "twist_nm": 16.9, "tl_flexion_hold_nm": 87.8,
+    "flexion_nm": 142.7,
+    "flexion_hold_payload_nm": 125.0,
+    "extension_hold_nm": 54.3,
+    "extension_move_nm": 66.3,
+    "side_bend_nm": 65.6,
+    "twist_nm": 16.9,
+    "tl_flexion_hold_nm": 87.8,
     "mass_above_lsj_kg": 29.315,
-    "model_masses_kg": {"abdomen": 2.665, "thorax": 17.095, "head_and_neck": 4.355, "arm_each": 2.6},
+    "model_masses_kg": {
+      "abdomen": 2.665,
+      "thorax": 17.095,
+      "head_and_neck": 4.355,
+      "arm_each": 2.6
+    },
     "model_masses_source": "sim/models/freyja.xml inertial masses (generated from the sheet); abdomen centre of mass 0.0528 m above the lumbosacral joint, thoracolumbar joint 0.1272 m above it",
-    "abdomen_com_above_lsj_m": 0.0528, "tj_above_lsj_m": 0.1272,
+    "abdomen_com_above_lsj_m": 0.0528,
+    "tj_above_lsj_m": 0.1272,
     "payload_kg_per_hand": 1.0
   },
   "heights_mm": {
     "source": "data/skeleton/spine_column.json: the y boundary between neighbouring vertebrae (memo 115's column on the current fit); model joints ljc 978.83, tjc 1105.78",
-    "T7/8": 1286.6, "T8/9": 1261.6, "T9/10": 1236.1, "T10/11": 1209.5, "T11/12": 1181.5, "T12/L1": 1150.0, "L1/2": 1116.9, "L2/3": 1084.1, "L3/4": 1049.2, "L4/5": 1013.5, "L5/S1": 978.2,
-    "ljc": 978.83, "tjc": 1105.78
+    "T7/8": 1286.6,
+    "T8/9": 1261.6,
+    "T9/10": 1236.1,
+    "T10/11": 1209.5,
+    "T11/12": 1181.5,
+    "T12/L1": 1150.0,
+    "L1/2": 1116.9,
+    "L2/3": 1084.1,
+    "L3/4": 1049.2,
+    "L4/5": 1013.5,
+    "L5/S1": 978.2,
+    "ljc": 978.83,
+    "tjc": 1105.78
   },
   "elastomer": {
     "source": "Gallagher Corp polyurethane design guide (sources/materials-hardware.md topics 1 and 2): Young's modulus and maximum compressive strain by hardness; 'approximations' per the supplier",
     "cast_pu": {
-      "60A": {"e0_mpa": 5.2, "static": 0.15, "dyn_032hz": 0.25, "dyn_016hz": 0.35},
-      "80A": {"e0_mpa": 27.6, "static": 0.15, "dyn_032hz": 0.20, "dyn_016hz": 0.35},
-      "90A": {"e0_mpa": 35.2, "static": 0.10, "dyn_032hz": 0.15, "dyn_016hz": 0.20},
-      "95A": {"e0_mpa": 69.0, "static": 0.10, "dyn_032hz": 0.10, "dyn_016hz": 0.20}
+      "60A": {
+        "e0_mpa": 5.2,
+        "static": 0.15,
+        "dyn_032hz": 0.25,
+        "dyn_016hz": 0.35
+      },
+      "80A": {
+        "e0_mpa": 27.6,
+        "static": 0.15,
+        "dyn_032hz": 0.2,
+        "dyn_016hz": 0.35
+      },
+      "90A": {
+        "e0_mpa": 35.2,
+        "static": 0.1,
+        "dyn_032hz": 0.15,
+        "dyn_016hz": 0.2
+      },
+      "95A": {
+        "e0_mpa": 69.0,
+        "static": 0.1,
+        "dyn_032hz": 0.1,
+        "dyn_016hz": 0.2
+      }
     },
     "note_60a": "The guide lists 5.2 MPa at 55A and at 65A; 5.2 is used for 60A. Its 90A row at 0.16 Hz was not extracted; 0.20 is the 95A value, used as the lower bound.",
     "k_shape": 0.6,
@@ -44,42 +143,137 @@
     "tilt_coeff_source": "Gent and Meinecke 1970 as quoted by Muhr 2017: Eb = E0 (1 + 2 S^2 / 3); Stanton 1990 quotes 0.5 instead of 0.667 (sources topic 2)"
   },
   "cable": {
-    "steel_7x19": {"e_rope_gpa": 47.5, "mbl_kn": {"2.0": 2.08, "2.5": 3.26, "3.0": 4.69}, "min_bend_dia_per_d": 25,
-                   "source": "s3i.co.uk 7x19 table and wire-rope technical page (sources topic 3)"},
-    "steel_7x7": {"e_rope_gpa": 57.3, "mbl_kn": {"1.5": 1.26, "2.0": 2.24, "2.5": 3.49, "3.0": 5.03}, "min_bend_dia_per_d": 40,
-                  "source": "s3i 7x7 data sheet (sources topic 3)"},
-    "vectran_12strand": {"mbl_kn": {"2.5": 6.7, "2.8": 10.0, "3.0": 12.5}, "ea_kn_3mm": 200.0,
-                         "source": "Ravenox Vectran 12-strand sheet for strength (sources topic 4); EA 200 kN for 3 mm is unsourced (fibre 65 to 75 GPa, braid 30 to 50 % of it)"},
+    "steel_7x19": {
+      "e_rope_gpa": 47.5,
+      "mbl_kn": {
+        "2.0": 2.08,
+        "2.5": 3.26,
+        "3.0": 4.69
+      },
+      "min_bend_dia_per_d": 25,
+      "source": "s3i.co.uk 7x19 table and wire-rope technical page (sources topic 3)"
+    },
+    "steel_7x7": {
+      "e_rope_gpa": 57.3,
+      "mbl_kn": {
+        "1.5": 1.26,
+        "2.0": 2.24,
+        "2.5": 3.49,
+        "3.0": 5.03
+      },
+      "min_bend_dia_per_d": 40,
+      "source": "s3i 7x7 data sheet (sources topic 3)"
+    },
+    "vectran_12strand": {
+      "mbl_kn": {
+        "2.5": 6.7,
+        "2.8": 10.0,
+        "3.0": 12.5
+      },
+      "ea_kn_3mm": 200.0,
+      "source": "Ravenox Vectran 12-strand sheet for strength (sources topic 4); EA 200 kN for 3 mm is unsourced (fibre 65 to 75 GPa, braid 30 to 50 % of it)"
+    },
     "mbl_4mm_7x19_kn": 8.34,
     "mbl_4mm_source": "computed: 4.69 kN x (4/3)^2; no 4 mm row was read"
   },
   "friction": {
-    "steel_on_ptfe": [0.05, 0.2], "ptfe_on_steel_pin": [0.06, 0.1], "steel_on_steel_greased": 0.16, "steel_on_steel_dry": 0.42, "pom": 0.2,
+    "steel_on_ptfe": [
+      0.05,
+      0.2
+    ],
+    "ptfe_on_steel_pin": [
+      0.06,
+      0.1
+    ],
+    "steel_on_steel_greased": 0.16,
+    "steel_on_steel_dry": 0.42,
+    "pom": 0.2,
     "source": "sources/materials-hardware.md topic 5 (Misumi table; Bi and Mueller 2019; Curbell acetal sheet)",
-    "design_liner_mu": 0.1, "design_liner_mu_note": "[design] PTFE-lined exit, upper end of the pin-on-plate range",
-    "design_pivot_mu": 0.1, "design_pivot_mu_note": "[design] greased or lined ball in cup; liner friction not sourced (0.03 to 0.15 recalled)"
+    "design_liner_mu": 0.1,
+    "design_liner_mu_note": "[design] PTFE-lined exit, upper end of the pin-on-plate range",
+    "design_pivot_mu": 0.1,
+    "design_pivot_mu_note": "[design] greased or lined ball in cup; liner friction not sourced (0.03 to 0.15 recalled)"
   },
   "print": {
     "source": "sources/materials-hardware.md topic 8 (Polymaker and Fiberon data sheets)",
-    "petg": {"e_xy_mpa": 1472, "e_z_mpa": 1087, "uts_xy_mpa": 31.9, "uts_z_mpa": 13.4},
-    "pa12_cf10": {"e_xy_mpa": 3311, "e_z_mpa": 1807, "uts_xy_mpa": 77.4, "uts_z_mpa": 52.2},
+    "petg": {
+      "e_xy_mpa": 1472,
+      "e_z_mpa": 1087,
+      "uts_xy_mpa": 31.9,
+      "uts_z_mpa": 13.4
+    },
+    "pa12_cf10": {
+      "e_xy_mpa": 3311,
+      "e_z_mpa": 1807,
+      "uts_xy_mpa": 77.4,
+      "uts_z_mpa": 52.2
+    },
     "sustained_fraction": 0.25,
     "sustained_fraction_note": "unsourced: hold sustained stress to 20 to 30 % of short-term strength; no creep data found",
     "density_g_cm3": 1.25
   },
   "hardware": {
     "source": "sources/materials-hardware.md topics 6, 7 and 9",
-    "ujoint_huco_t13": {"od_mm": 13, "bore_mm": 6, "length_mm": 34, "static_break_nm": 65, "max_angle_deg": 40},
-    "ujoint_huco_h16": {"od_mm": 16, "bore_mm": 8, "length_mm": 34, "static_break_nm": 40, "max_angle_deg": 45},
-    "ujoint_backlash_deg": [0.5, 1.0], "ujoint_backlash_note": "unsourced: pin-and-block joint, new",
-    "ge12e": {"bore_mm": 12, "od_mm": 22, "ball_mm": 18, "tilt_deg": 11, "c0_kn": 54},
-    "die_spring_16_red_25": {"rate_n_mm": 75.7, "long_life_n": 379, "max_n": 568},
-    "die_spring_16_blue_38": {"rate_n_mm": 33.9, "long_life_n": 386.5, "max_n": 488.2},
-    "disc_spring_16": {"force_n": 1000, "travel_mm": 0.26, "height_mm": 1.25}
+    "ujoint_huco_t13": {
+      "od_mm": 13,
+      "bore_mm": 6,
+      "length_mm": 34,
+      "static_break_nm": 65,
+      "max_angle_deg": 40
+    },
+    "ujoint_huco_h16": {
+      "od_mm": 16,
+      "bore_mm": 8,
+      "length_mm": 34,
+      "static_break_nm": 40,
+      "max_angle_deg": 45
+    },
+    "ujoint_backlash_deg": [
+      0.5,
+      1.0
+    ],
+    "ujoint_backlash_note": "unsourced: pin-and-block joint, new",
+    "ge12e": {
+      "bore_mm": 12,
+      "od_mm": 22,
+      "ball_mm": 18,
+      "tilt_deg": 11,
+      "c0_kn": 54
+    },
+    "die_spring_16_red_25": {
+      "rate_n_mm": 75.7,
+      "long_life_n": 379,
+      "max_n": 568
+    },
+    "die_spring_16_blue_38": {
+      "rate_n_mm": 33.9,
+      "long_life_n": 386.5,
+      "max_n": 488.2
+    },
+    "disc_spring_16": {
+      "force_n": 1000,
+      "travel_mm": 0.26,
+      "height_mm": 1.25
+    }
   },
   "human_reference": {
     "source": "sources/anatomy-prior-art.md topics 3 and 7",
-    "lumbar_fe_stiffness_nm_per_deg": [0.88, 1.9], "lumbar_compressive_stiffness_kn_mm": [0.41, 3.3],
+    "lumbar_fe_stiffness_nm_per_deg": [
+      0.88,
+      1.9
+    ],
+    "lumbar_compressive_stiffness_kn_mm": [
+      0.41,
+      3.3
+    ],
     "passive_moment_full_flexion_women_nm": 77
+  },
+  "contact": {
+    "hardened_bearing_steel_static_mpa": 4200,
+    "source": "JTEKT (Koyo) bearing knowledge, 'Basic static load rating': the ISO 76 static rating is the load giving 4200 MPa at the centre of the most loaded ball contact (4000 MPa rollers, 4600 MPa self-aligning balls), about 0.0001 of the ball diameter of permanent set. https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/5-5000.html",
+    "first_yield_over_yield_strength": 1.6,
+    "first_yield_note": "unsourced: textbook Hertz result (first yield below the surface when the peak pressure reaches about 1.6 x the yield strength); not looked up",
+    "facet_pad_mm2": 80.0,
+    "facet_pad_note": "[design] an 8 mm x 10 mm pad, close to the fitted facet patches (7 x 8 to 7 x 11 mm, levels.json)"
   }
 }

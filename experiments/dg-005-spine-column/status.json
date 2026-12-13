@@ -15,7 +15,7 @@
       "idea": "One first-order script per claim group; verdict holds, wrong or untested with the governing number and its source.",
       "state": "approved",
       "why": "Done: nine verdicts in package/claims.md C1 to C9 (two hold, four hold in part, three wrong; one sub-claim untested).",
-      "athena": null,
+      "athena": "upheld",
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
       ]
@@ -24,9 +24,9 @@
       "id": "A2",
       "title": "K1: the column as drawn",
       "idea": "Solid unbonded disc at every level, through spring cables, tendons at a fixed lever, rim flexion stops, universal joint chain on the centre line.",
-      "state": "approved",
-      "why": "Scored: not disproven (hard discs stay closed inside their strain limit) and not promising (share error 43 %, nod 7.25 deg from disc squash, open in unloaded bends at a 1.2 kN preload).",
-      "athena": null,
+      "state": "promising",
+      "why": "A share-matched hard-disc set passes the ticket's four tests (share error 25 %, closed at the governing load inside the strain limit); costs: 7.8 deg of nod from disc squash, 2.6 kN or more of constant preload, PA12-CF needed.",
+      "athena": "weakened",
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
       ]
@@ -37,7 +37,7 @@
       "idea": "A hardened crown rolling on a flat plate at every level: squeeze x crown radius is the stiffness, radius = c x tendon lever / range sets the share; straps as flexion stops; looped spring cable.",
       "state": "promising",
       "why": "Meets the ticket's four tests as written. The first reading (a ball in a cup inside a soft ring) was dropped: pivot friction is 0.66 to 2.24 of the ring's moment.",
-      "athena": null,
+      "athena": "weakened",
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
       ]
@@ -136,7 +136,7 @@
     }
   ],
   "questions": [],
-  "rounds": 0,
+  "rounds": 1,
   "clock": {
     "p1-explore": {
       "minutes": 22,
@@ -145,6 +145,10 @@
     "p2-execute": {
       "minutes": 46,
       "turns": 40
+    },
+    "p3-review": {
+      "minutes": 38,
+      "turns": 30
     }
   },
   "updated_commit": "ec08d9e9de13"
