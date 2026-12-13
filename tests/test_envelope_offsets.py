@@ -46,8 +46,8 @@ def test_design_stance_is_the_pelvis_rotated_about_the_hip_and_the_trunk_plumb()
     x = -HJC_X * np.cos(th) + HJC_Z * np.sin(th)                             # the zero-pose LSJ (-56.7, 97.7) rotated forward by the tilt about the hip
     z = HJC_X * np.sin(th) + HJC_Z * np.cos(th)
     assert s["ljc"]["x"] == pytest.approx(x, abs=0.01) and s["ljc"]["z"] == pytest.approx(z, abs=0.01)
-    assert z - HJC_Z == pytest.approx(6.87, abs=0.02)                         # 6.896 since adr-0047 D1 (HJC x 56.937 -> 43.472: -13.465 sin 12 = -2.800); memo 34's 9.66 mm at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6);
-    #                                                                           6.869 = 97.904 (cos 12 - 1) + 43.328 sin 12 at k 1.052736 (memo 104b)
+    assert z - HJC_Z == pytest.approx(6.843, abs=0.02)                        # 6.896 since adr-0047 D1 (HJC x 56.937 -> 43.472: -13.465 sin 12 = -2.800); memo 34's 9.66 mm at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6);
+    #                                                                           6.869 = 97.904 (cos 12 - 1) + 43.328 sin 12 at k 1.052736 (memo 104b); 6.843 = 97.754 (cos 12 - 1) + 43.187 sin 12 at k 1.051120 (memo 113b)
     for k in ("tjc", "cjc"):
         assert s[k]["x"] == pytest.approx(s["ljc"]["x"], abs=1e-6)            # the trunk stack is vertical
     assert s["tjc"]["z"] - s["ljc"]["z"] == pytest.approx(MM("abdomen_length"), abs=1e-6)
@@ -113,7 +113,7 @@ def test_the_report_is_sim_less_mesh_and_matches_the_committed_file():
     assert ln["cjc"]["sim"]["x"] > ln["tjc"]["sim"]["x"] > ln["ljc"]["sim"]["x"] > st["ljc"]["sim"]["x"] - 5.0           # the tilted stack goes forward with height
     assert lean_turns_the_stack(st, ln, stance_lean_rad(model()))     # by the solved lean, whichever way (was: the leaned CJC ahead of the unleaned, a forward lean assumed)
     assert ln["tjc"]["sim"]["x"] < ln["sjc"]["sim"]["x"] < ln["cjc"]["sim"]["x"]                   # the thorax axis at the SJC's height lies between the TJC and CJC origins
-    assert rep["poses"]["stance"]["rise_mm"] == pytest.approx(6.87, abs=0.02)     # 6.896 since adr-0047 D1 (-13.465 sin 12 = -2.800); 9.67 at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6); 6.869 at k 1.052736 (memo 104b)
+    assert rep["poses"]["stance"]["rise_mm"] == pytest.approx(6.843, abs=0.02)    # 6.896 since adr-0047 D1 (-13.465 sin 12 = -2.800); 9.67 at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6); 6.869 at k 1.052736 (memo 104b); 6.843 at k 1.051120 (memo 113b)
     assert rep["poses"]["stance"]["tilt_deg"] == 12.0 and rep["mesh_hip_line_x_mm"] == pytest.approx(field.Segment.load(CACHE / "pelvis.npz").meta["mesh_hip_line_x_mm"], abs=5.1e-4)      # the report rounds to 3 decimals
     committed = json.loads((ENV / "trunk_offsets.json").read_text())
     assert json.loads(json.dumps(rep, sort_keys=True)) == {k: v for k, v in committed.items() if k != "generated_by"}

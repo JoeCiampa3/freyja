@@ -197,8 +197,10 @@ def test_the_thigh_rod_example_is_reproduced_exactly_with_the_registry_ignored()
     """Gate 5 of the trial on v3: feasible margin 12.96 mm at station 275.0 mm, infeasible -11.90 mm at station 275.0 mm (pose 3); the output format is the old one.
     16.53 and -8.30 at k 1.0504; 16.63 and -8.19 at k 1.05439 (adr-0040 D6); 12.96 and -11.90 since adr-0039 D2 (memo 97): the hip-plane section is no longer
     moved 11.85 mm laterally, so at station 275 (0.69 of the way to the knee) the thigh's sections sit about 3.7 mm further medial in the thigh frame and the rod's lateral end is that much closer to the skin.
-    12.92 and -11.93 at k 1.052736 (memo 104b: the thigh 0.63 mm shorter, its sections re-conformed)."""
-    for poses, margin, feasible in (("rod_feasible_poses.csv", 12.92, True), ("rod_infeasible_poses.csv", -11.93, False)):
+    12.92 and -11.93 at k 1.052736 (memo 104b: the thigh 0.63 mm shorter, its sections re-conformed).
+    13.22 and -11.65 since adr-0048 D1 (memo 113b): the hip-plane section sits 21 mm further back in the thigh frame, so at station 275 the sections sit about
+    21 x (1 - 275 / 398.4) = 6.5 mm further back, and the rod binds on the lateral skin (y -44.8 / -69.8), which that shear barely moves; k 1.051120."""
+    for poses, margin, feasible in (("rod_feasible_poses.csv", 13.22, True), ("rod_infeasible_poses.csv", -11.65, False)):
         r = fy("check", "--segment", "thigh_R", "--shapes", str(EX / "rod_shapes.yaml"), "--poses", str(EX / poses), "--no-occupied")
         assert r.returncode == (0 if feasible else 1)
         assert f"margin {margin:.2f} mm at station 275.0 mm" in r.stdout.replace("binds at pose 0 on rod: ", "").replace("binds at pose 3 on rod: ", "")

@@ -2,293 +2,293 @@
  "definition": "offset = sim - mesh, mm, relative to the hip line (x anterior) and the midline (y left); sim = MuJoCo forward kinematics of the lumbosacral joint, TJC, CJC and the SJC (the thorax stack axis at the SJC's height; sjc.point_x is the joint itself); mesh = area centroid of the built body's section at that height",
  "generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun",
  "mesh_hip_line_x_mm": 50.026,
- "model_hjc_x_mm": 43.328,
+ "model_hjc_x_mm": 43.187,
  "poses": {
   "stance": {
    "planes": {
     "cjc": {
-     "height_above_hjc_mm": 558.199,
+     "height_above_hjc_mm": 559.836,
      "mesh": [
       {
-       "area_mm2": 14216.25,
+       "area_mm2": 13296.0,
        "body": "head_neck",
-       "centroid_x_mm": -15.67,
-       "centroid_y_mm": -0.003,
-       "offset_x_mm": 41.749,
-       "offset_y_mm": 0.003,
-       "skin_margin_at_stack_mm": 14.327,
-       "station_mm": 262.935
+       "centroid_x_mm": -35.058,
+       "centroid_y_mm": -0.032,
+       "offset_x_mm": 42.486,
+       "offset_y_mm": 0.032,
+       "skin_margin_at_stack_mm": 13.051,
+       "station_mm": 260.038
       }
      ],
      "sim": {
-      "x": 26.078,
+      "x": 7.428,
       "y": 0.0,
-      "z": 558.199
+      "z": 559.836
      }
     },
     "ljc": {
-     "height_above_hjc_mm": 104.773,
+     "height_above_hjc_mm": 104.597,
      "mesh": [
       {
-       "area_mm2": 47613.25,
+       "area_mm2": 47636.25,
        "body": "abdomen",
-       "centroid_x_mm": 15.135,
-       "centroid_y_mm": 0.006,
-       "offset_x_mm": -37.161,
-       "offset_y_mm": -0.006,
-       "skin_margin_at_stack_mm": 53.935,
-       "station_mm": 120.512
+       "centroid_x_mm": -5.919,
+       "centroid_y_mm": -0.008,
+       "offset_x_mm": -16.0,
+       "offset_y_mm": 0.008,
+       "skin_margin_at_stack_mm": 72.906,
+       "station_mm": 120.342
       }
      ],
      "sim": {
-      "x": -22.026,
+      "x": -21.919,
       "y": 0.0,
-      "z": 104.773
+      "z": 104.597
      }
     },
     "sjc": {
-     "height_above_hjc_mm": 479.707,
+     "height_above_hjc_mm": 481.464,
      "mesh": [
       {
-       "area_mm2": 59081.75,
+       "area_mm2": 58409.75,
        "body": "thorax",
-       "centroid_x_mm": -7.192,
-       "centroid_y_mm": -0.477,
-       "offset_x_mm": 28.057,
-       "offset_y_mm": 0.477,
-       "skin_margin_at_stack_mm": 51.306,
-       "station_mm": 75.085
+       "centroid_x_mm": -28.912,
+       "centroid_y_mm": -0.28,
+       "offset_x_mm": 31.134,
+       "offset_y_mm": 0.28,
+       "skin_margin_at_stack_mm": 47.864,
+       "station_mm": 72.476
       }
      ],
      "sim": {
-      "point_x": 34.741,
-      "x": 20.865,
+      "point_x": 16.076,
+      "x": 2.222,
       "y": 0.0,
-      "z": 479.707
+      "z": 481.464
      }
     },
     "tjc": {
-     "height_above_hjc_mm": 229.417,
+     "height_above_hjc_mm": 231.559,
      "mesh": [
       {
-       "area_mm2": 29111.25,
+       "area_mm2": 29394.0,
        "body": "thorax",
-       "centroid_x_mm": 35.499,
-       "centroid_y_mm": -0.025,
-       "offset_x_mm": -31.258,
-       "offset_y_mm": 0.025,
-       "skin_margin_at_stack_mm": 48.793,
-       "station_mm": 325.375
+       "centroid_x_mm": 14.479,
+       "centroid_y_mm": -0.035,
+       "offset_x_mm": -28.855,
+       "offset_y_mm": 0.035,
+       "skin_margin_at_stack_mm": 51.473,
+       "station_mm": 322.381
       }
      ],
      "sim": {
-      "x": 4.241,
+      "x": -14.377,
       "y": 0.0,
-      "z": 229.417
+      "z": 231.559
      }
     }
    },
-   "rise_mm": 6.869,
+   "rise_mm": 6.843,
    "tilt_deg": 12.0
   },
   "stance_lean": {
    "planes": {
     "cjc": {
-     "height_above_hjc_mm": 558.072,
+     "height_above_hjc_mm": 559.681,
      "mesh": [
       {
-       "area_mm2": 14253.25,
+       "area_mm2": 13345.25,
        "body": "head_neck",
-       "centroid_x_mm": -15.712,
-       "centroid_y_mm": -0.008,
-       "offset_x_mm": 44.373,
-       "offset_y_mm": 0.008,
-       "skin_margin_at_stack_mm": 11.901,
-       "station_mm": 263.062
+       "centroid_x_mm": -35.162,
+       "centroid_y_mm": -0.026,
+       "offset_x_mm": 50.282,
+       "offset_y_mm": 0.026,
+       "skin_margin_at_stack_mm": 5.765,
+       "station_mm": 260.192
       }
      ],
      "sim": {
-      "x": 28.661,
+      "x": 15.12,
       "y": 0.0,
-      "z": 558.072
+      "z": 559.681
      }
     },
     "ljc": {
-     "height_above_hjc_mm": 104.874,
+     "height_above_hjc_mm": 104.888,
      "mesh": [
       {
-       "area_mm2": 47587.75,
+       "area_mm2": 47577.5,
        "body": "abdomen",
-       "centroid_x_mm": 15.159,
-       "centroid_y_mm": -0.003,
-       "offset_x_mm": -36.7,
-       "offset_y_mm": 0.003,
-       "skin_margin_at_stack_mm": 54.327,
-       "station_mm": 120.411
+       "centroid_x_mm": -5.856,
+       "centroid_y_mm": -0.011,
+       "offset_x_mm": -14.624,
+       "offset_y_mm": 0.011,
+       "skin_margin_at_stack_mm": 74.073,
+       "station_mm": 120.051
       }
      ],
      "sim": {
-      "x": -21.541,
+      "x": -20.48,
       "y": 0.0,
-      "z": 104.874
+      "z": 104.888
      }
     },
     "sjc": {
-     "height_above_hjc_mm": 479.541,
+     "height_above_hjc_mm": 481.198,
      "mesh": [
       {
-       "area_mm2": 59114.5,
+       "area_mm2": 58490.5,
        "body": "thorax",
-       "centroid_x_mm": -7.163,
-       "centroid_y_mm": -0.472,
-       "offset_x_mm": 30.242,
-       "offset_y_mm": 0.472,
-       "skin_margin_at_stack_mm": 49.809,
-       "station_mm": 75.251
+       "centroid_x_mm": -28.832,
+       "centroid_y_mm": -0.281,
+       "offset_x_mm": 37.655,
+       "offset_y_mm": 0.281,
+       "skin_margin_at_stack_mm": 43.085,
+       "station_mm": 72.742
       }
      ],
      "sim": {
-      "point_x": 36.959,
-      "x": 23.079,
+      "point_x": 22.691,
+      "x": 8.823,
       "y": 0.0,
-      "z": 479.541
+      "z": 481.198
      }
     },
     "tjc": {
-     "height_above_hjc_mm": 229.395,
+     "height_above_hjc_mm": 231.734,
      "mesh": [
       {
-       "area_mm2": 29108.25,
+       "area_mm2": 29416.75,
        "body": "thorax",
-       "centroid_x_mm": 35.5,
-       "centroid_y_mm": -0.028,
-       "offset_x_mm": -30.198,
-       "offset_y_mm": 0.028,
-       "skin_margin_at_stack_mm": 49.851,
-       "station_mm": 325.397
+       "centroid_x_mm": 14.47,
+       "centroid_y_mm": -0.037,
+       "offset_x_mm": -25.663,
+       "offset_y_mm": 0.037,
+       "skin_margin_at_stack_mm": 54.679,
+       "station_mm": 322.206
       }
      ],
      "sim": {
-      "x": 5.302,
+      "x": -11.193,
       "y": 0.0,
-      "z": 229.395
+      "z": 231.734
      }
     }
    },
-   "rise_mm": 6.97,
+   "rise_mm": 7.134,
    "tilt_deg": 12.0
   },
   "zero": {
    "planes": {
     "cjc": {
-     "height_above_hjc_mm": 554.792,
+     "height_above_hjc_mm": 553.94,
      "mesh": [
       {
-       "area_mm2": 16287.0,
+       "area_mm2": 16244.0,
        "body": "thorax",
-       "centroid_x_mm": -18.165,
-       "centroid_y_mm": 0.054,
-       "offset_x_mm": -25.163,
-       "offset_y_mm": -0.054,
-       "skin_margin_at_stack_mm": 13.831,
+       "centroid_x_mm": -39.134,
+       "centroid_y_mm": 0.037,
+       "offset_x_mm": -4.053,
+       "offset_y_mm": -0.037,
+       "skin_margin_at_stack_mm": 32.59,
        "station_mm": 1.0
       },
       {
-       "area_mm2": 15217.25,
+       "area_mm2": 15244.5,
        "body": "head_neck",
-       "centroid_x_mm": -17.024,
-       "centroid_y_mm": -0.072,
-       "offset_x_mm": -26.304,
-       "offset_y_mm": 0.072,
-       "skin_margin_at_stack_mm": 12.852,
-       "station_mm": 265.342
+       "centroid_x_mm": -38.004,
+       "centroid_y_mm": -0.028,
+       "offset_x_mm": -5.183,
+       "offset_y_mm": 0.028,
+       "skin_margin_at_stack_mm": 31.963,
+       "station_mm": 264.933
       }
      ],
      "sim": {
-      "x": -43.328,
+      "x": -43.187,
       "y": 0.0,
-      "z": 554.792
+      "z": 553.94
      }
     },
     "ljc": {
-     "height_above_hjc_mm": 97.904,
+     "height_above_hjc_mm": 97.754,
      "mesh": [
       {
-       "area_mm2": 49275.75,
+       "area_mm2": 49314.0,
        "body": "pelvis",
-       "centroid_x_mm": 13.198,
-       "centroid_y_mm": -0.015,
-       "offset_x_mm": -56.526,
-       "offset_y_mm": 0.015,
-       "skin_margin_at_stack_mm": 37.373,
+       "centroid_x_mm": -7.842,
+       "centroid_y_mm": -0.005,
+       "offset_x_mm": -35.346,
+       "offset_y_mm": 0.005,
+       "skin_margin_at_stack_mm": 57.125,
        "station_mm": 1.0
       },
       {
-       "area_mm2": 48849.75,
+       "area_mm2": 48878.25,
        "body": "abdomen",
-       "centroid_x_mm": 13.712,
-       "centroid_y_mm": 0.01,
-       "offset_x_mm": -57.04,
-       "offset_y_mm": -0.01,
-       "skin_margin_at_stack_mm": 36.738,
-       "station_mm": 126.381
+       "centroid_x_mm": -7.319,
+       "centroid_y_mm": 0.007,
+       "offset_x_mm": -35.868,
+       "offset_y_mm": -0.007,
+       "skin_margin_at_stack_mm": 56.372,
+       "station_mm": 126.186
       }
      ],
      "sim": {
-      "x": -43.328,
+      "x": -43.187,
       "y": 0.0,
-      "z": 97.904
+      "z": 97.754
      }
     },
     "sjc": {
-     "height_above_hjc_mm": 477.047,
+     "height_above_hjc_mm": 476.314,
      "mesh": [
       {
-       "area_mm2": 59770.0,
+       "area_mm2": 59778.0,
        "body": "thorax",
-       "centroid_x_mm": -6.462,
-       "centroid_y_mm": -0.465,
-       "offset_x_mm": -36.866,
-       "offset_y_mm": 0.465,
-       "skin_margin_at_stack_mm": 44.095,
-       "station_mm": 77.745
+       "centroid_x_mm": -27.431,
+       "centroid_y_mm": -0.29,
+       "offset_x_mm": -15.756,
+       "offset_y_mm": 0.29,
+       "skin_margin_at_stack_mm": 64.803,
+       "station_mm": 77.626
       }
      ],
      "sim": {
-      "point_x": -29.483,
-      "x": -43.328,
+      "point_x": -29.364,
+      "x": -43.187,
       "y": 0.0,
-      "z": 477.047
+      "z": 476.314
      }
     },
     "tjc": {
-     "height_above_hjc_mm": 225.286,
+     "height_above_hjc_mm": 224.94,
      "mesh": [
       {
-       "area_mm2": 28577.5,
+       "area_mm2": 28549.5,
        "body": "abdomen",
-       "centroid_x_mm": 35.353,
-       "centroid_y_mm": 0.016,
-       "offset_x_mm": -78.681,
-       "offset_y_mm": -0.016,
-       "skin_margin_at_stack_mm": 1.082,
+       "centroid_x_mm": 14.354,
+       "centroid_y_mm": 0.013,
+       "offset_x_mm": -57.542,
+       "offset_y_mm": -0.013,
+       "skin_margin_at_stack_mm": 22.107,
        "station_mm": 1.0
       },
       {
-       "area_mm2": 28781.25,
+       "area_mm2": 28741.75,
        "body": "thorax",
-       "centroid_x_mm": 35.409,
-       "centroid_y_mm": 0.009,
-       "offset_x_mm": -78.738,
-       "offset_y_mm": -0.009,
-       "skin_margin_at_stack_mm": 1.419,
-       "station_mm": 328.506
+       "centroid_x_mm": 14.424,
+       "centroid_y_mm": 0.004,
+       "offset_x_mm": -57.611,
+       "offset_y_mm": -0.004,
+       "skin_margin_at_stack_mm": 22.152,
+       "station_mm": 328.001
       }
      ],
      "sim": {
-      "x": -43.328,
+      "x": -43.187,
       "y": 0.0,
-      "z": 225.286
+      "z": 224.94
      }
     }
    }

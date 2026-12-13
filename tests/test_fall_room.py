@@ -175,8 +175,9 @@ def test_the_spine_registries_belong_to_the_ledgers_they_are_read_with(outputs):
 # ---- G5 (shoulder fall arc brief, T1): memo 59's two "mesh SJC x" rows take the SJC from shoulder-room R1's chain -------------------------------
 
 PRE_FIX = ROOT / "tests" / "fixtures" / "falls" / "room_pre_t1.json"   # data/falls/room.json as committed at 8b822f7, before T1
-MEMO68_SJC_X_LEDGER_MM = -5.09                                        # memo 68 finding 3: R1's SJC x in the thorax ledger frame, on the k of the abdomen tilt 11.9 (memo 68 printed -5.12;
-#                                                                       -5.07 on the k of adr-0040 D6, memo 96; memo 104b)
+MEMO68_SJC_X_LEDGER_MM = -26.11                                       # memo 68 finding 3: R1's SJC x in the thorax ledger frame, on the k of the abdomen tilt 3.4 with the hip line 21 mm ahead (memo 68 printed -5.12;
+#                                                                       -5.07 on the k of adr-0040 D6, memo 96; -5.09 at the abdomen tilt 11.9, memo 104b; memo 113b: -21.0 from adr-0048 D1, the ledger
+#                                                                       frame's origin is the model's hip line and the sculpt's thorax sits 21 mm further back in it, and -0.02 from k)
 SJC_X_TOL_MM = 0.01                                                   # G5
 MESH_ROWS = "mesh SJC x"
 

@@ -95,7 +95,7 @@ def ledger_hashes(root, files):
 def gates_hash(root):
     """`fy envelope gates`' inputs hash (gates.py): the mesh, the snapshot, the ANSUR ratios and the trunk's SJC."""
     inp = trial.load_inputs(Path(root), Path(root) / MESH)
-    return trial.inputs_hash(inp, {"knee": "chords", "voxel": trial.VOXEL_MM, "trunk": True, "hip": "section", "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})
+    return trial.inputs_hash(inp, {"knee": "chords", "voxel": trial.VOXEL_MM, "trunk": True, "hip": "section", "hip_ap_mm": 21.0, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})   # adr-0048 D1
 
 
 def trunk_registration_hash(root):
@@ -119,7 +119,7 @@ def trunk_joints_hash(root):
     h.update(np.round(inp.V, 4).tobytes())
     h.update(json.dumps(masses.load_dumas_table1(root), sort_keys=True).encode())
     h.update(json.dumps({k: snap[k] for k in sorted(snap)}, sort_keys=True, default=str).encode())
-    h.update(json.dumps({"n": mc["n"], "seed": mc["seed"], "L": trunk_joints.model_lengths(offsets.load_model(root / MODEL))}, sort_keys=True).encode())
+    h.update(json.dumps({"n": mc["n"], "seed": mc["seed"], "L": trunk_joints.model_lengths(offsets.load_model(root / MODEL)), "hip_ap_mm": 21.0}, sort_keys=True).encode())   # adr-0048 D1
     return h.hexdigest()[:12]
 
 

@@ -142,23 +142,24 @@ def test_known_values(built):
     by = {r["name"]: r for r in built["parameters"]}
     # ISB axes (memo 100b): x anterior, y up, z right
     # the zero pose, prefixed zp_ since memo 100d
-    # k 1.052736 since the abdomen tilt 16.6 -> 11.9 (adr-0040 D4 amendment of 2026-12-09, memo 104b); the old values were at k 1.054395
-    assert by["zp_ljc_y"]["value"] == pytest.approx(970.805914326)        # 860 k + 65.453; was 972.232402745
+    # k 1.051120 since the abdomen tilt 11.9 -> 3.4 (adr-0048 D3, memo 113b); before it k 1.052736 (the abdomen tilt 16.6 -> 11.9, adr-0040 D4 amendment of 2026-12-09, memo 104b)
+    assert by["zp_ljc_y"]["value"] == pytest.approx(969.415949638)        # 860 k + 65.453; was 970.805914326 at k 1.052736, 972.232402745 at k 1.054395
     assert by["zp_hjc_z"]["value"] == pytest.approx(87.8)           # right side: z is right, so positive
-    assert by["zp_hjc_y"]["value"] == pytest.approx(970.805914326 - 97.904457039)        # was 972.232402745 - 98.0587168331
-    assert by["zp_hjc_x"]["value"] == pytest.approx(43.3280404558)        # 87 k - 48.26 (adr-0047 D1); was 56.9373194515
+    assert by["zp_hjc_y"]["value"] == pytest.approx(969.415949638 - 97.754146904)        # was 970.805914326 - 97.904457039
+    assert by["zp_hjc_x"]["value"] == pytest.approx(43.1874277489)        # 87 k - 48.26 (adr-0047 D1); was 43.3280404558 at k 1.052736, 56.9373194515 before adr-0047
     assert by["zp_hjc_l_z"]["value"] == pytest.approx(-87.8)
     assert by["zp_hjc_l_z"]["expression"] == "-zp_hjc_z"
     assert by["zp_hjc_l_y"]["expression"] == "zp_hjc_y"
     assert by["zp_kjc_y"]["expression"] == "zp_hjc_y - thigh_len"
     assert by["hip_off_z"]["value"] == pytest.approx(87.8) and by["hip_off_z"]["source"] == "-snapshot#/thigh_right_pos_y"
-    assert by["zp_sjc_z"]["value"] == pytest.approx(192.76604051)         # was 193.069765699
+    assert by["zp_sjc_z"]["value"] == pytest.approx(192.470091884)        # was 192.76604051 at k 1.052736, 193.069765699 at k 1.054395
     # the mesh's posture (memo 100d)
     assert by["ljc_z"]["expression"] == "0 mm" and by["mesh_ref_x"]["expression"] == "0 mm"
     assert by["mesh_ref_y"]["value"] == pytest.approx(9.96)       # the original OBJ's sole is 9.96 mm below its origin
-    assert by["hjc_z"]["value"] == pytest.approx(87.8) and by["hjc_x"]["value"] == pytest.approx(20.631303893389074)
+    assert by["hjc_z"]["value"] == pytest.approx(87.8) and by["hjc_x"]["value"] == pytest.approx(20.631303893389074 + 21.0)   # adr-0048 D1: the section centroid plus 21 mm; was 20.6313
+    assert by["leg_hjc_mx"]["value"] == pytest.approx(20.631303893389074)     # the hip-plane section centroid itself does not move (adr-0048 D2)
     assert by["kjc_z"]["value"] == pytest.approx(138.30905511811022)
-    assert by["thigh_len"]["expression"] == "398.986980836 mm"         # was 399.615630965 mm
+    assert by["thigh_len"]["expression"] == "398.37442663 mm"          # was 398.986980836 mm at k 1.052736, 399.615630965 mm at k 1.054395
     assert by["thigh_mass"]["expression"] == "9.49 kg"
 
 
@@ -273,7 +274,7 @@ def test_sketches_are_generated(built):
     assert [p["name"] for p in sk["midline"]["points"]] == ["ljc", "tjc", "cjc"]
     hjc = sk["hjc"]["points"][0]
     assert hjc["x"] == "hjc_x" and hjc["y"] == "hjc_y"
-    assert hjc["init_cm"] == pytest.approx([units.mm_to_fusion_length(v) for v in (20.631303893389074, 874.2289379187658, 87.8)], abs=1e-9)
+    assert hjc["init_cm"] == pytest.approx([units.mm_to_fusion_length(v) for v in (20.631303893389074 + 21.0, 874.2289379187658, 87.8)], abs=1e-9)   # adr-0048 D1
 
 
 def test_a_point_off_its_sketch_plane_is_refused(spec):
@@ -325,6 +326,16 @@ def test_mesh_leg_joints_conform_onto_the_model_leg(built, registration):
     assert np.ptp(C[:, 0]) < 1e-6                                       # one vertical line in x
     assert C[:, 1] == pytest.approx([-87.8] * 3, abs=1e-6)               # the model's right lateral (y left)
     assert C[:, 2] == pytest.approx([by[f"zp_{n}_y"]["value"] for n in ("hjc", "kjc", "ajc")], abs=1e-6)
+
+
+def test_adr_0048_the_mesh_hjc_point_is_the_section_centroid_plus_the_registrations_hip_line_offset(built, registration):
+    """The 21 mm enters the workbench as a parameter read from the registration's output, not a number in an expression (adr-0048 D2)."""
+    _, reg = registration
+    by = {r["name"]: r for r in built["parameters"]}
+    assert by["leg_hjc_ap"]["source"] == "data/envelope/leg_R_trial.json#/registration/hip_ap_offset_mm"
+    assert by["leg_hjc_ap"]["value"] == pytest.approx(reg.hip_ap_offset_mm, abs=1e-12) and reg.hip_ap_offset_mm == 21.0
+    assert by["hjc_x"]["expression"] == "leg_hjc_mx + leg_hjc_ap"
+    assert by["hjc_x"]["value"] == pytest.approx(reg.hjc_sculpt_x_mm, abs=1e-6)
 
 
 def test_mesh_trunk_joints_are_the_model_in_the_sculpt_stance():

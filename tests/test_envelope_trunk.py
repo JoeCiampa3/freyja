@@ -58,15 +58,15 @@ def test_the_old_zero_offset_figure_is_still_reported(sh):
 def test_the_trunk_nodes_chain_up_from_the_lumbosacral_joint_by_the_sheets_lengths(sh):
     n = trunk.sheet_nodes(sh)
     assert n["hjc"] == sh.hjc and n["ljc"] == sh.ljc
-    assert n["tjc"] - n["ljc"] == pytest.approx(sh.abdomen_length_mm) and sh.abdomen_length_mm == pytest.approx(127.38106776)    # k 1.052736 (memo 104b; 127.581771363 at k 1.05439, adr-0040 D6)
-    assert n["cjc"] - n["tjc"] == pytest.approx(sh.thorax_length_mm) and sh.thorax_length_mm == pytest.approx(329.506398422)    # 330.025573857 at k 1.05439
-    assert n["vertex"] - n["cjc"] == pytest.approx(sh.head_neck_length_mm) and sh.head_neck_length_mm == pytest.approx(266.34223259)  # 266.761885578 at k 1.05439
+    assert n["tjc"] - n["ljc"] == pytest.approx(sh.abdomen_length_mm) and sh.abdomen_length_mm == pytest.approx(127.185502961)   # k 1.051120 (memo 113b; 127.38106776 at k 1.052736, memo 104b; 127.581771363 at k 1.05439, adr-0040 D6)
+    assert n["cjc"] - n["tjc"] == pytest.approx(sh.thorax_length_mm) and sh.thorax_length_mm == pytest.approx(329.000515924)    # 329.506398422 at k 1.052736; 330.025573857 at k 1.05439
+    assert n["vertex"] - n["cjc"] == pytest.approx(sh.head_neck_length_mm) and sh.head_neck_length_mm == pytest.approx(265.933324373)  # 266.34223259 at k 1.052736; 266.761885578 at k 1.05439
 
 
 def test_the_zero_pose_top_is_below_the_stature_by_the_pelvis_non_verticality(sh):
     a = trunk.standing_head_top(sh, REPO)
-    assert a["zero_pose_vertex_mm"] == pytest.approx(1694.036, abs=0.001)     # k 1.052736 (memo 104b); 1696.602 at k 1.05439; 1690.342 at k 1.0504, before adr-0040 D6
-    assert a["shortfall_mm"] == pytest.approx(5.964, abs=0.001)               # 3.398 at k 1.05439
+    assert a["zero_pose_vertex_mm"] == pytest.approx(1691.535, abs=0.001)     # k 1.051120 (memo 113b); 1694.036 at k 1.052736 (memo 104b); 1696.602 at k 1.05439; 1690.342 at k 1.0504, before adr-0040 D6
+    assert a["shortfall_mm"] == pytest.approx(8.465, abs=0.001)               # 5.964 at k 1.052736; 3.398 at k 1.05439
     assert a["tilt_deg"] == 12.0
     # the shortfall is the vertical drop LJC to HJC at the design tilt (ADR 0038) minus the drop in the zero pose, less what the trunk's standing tilts take
     # off the height (adr-0040 D6: k closes the stack with the trunk tilted, so the plumb zero pose stands taller by that much)
