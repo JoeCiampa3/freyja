@@ -30,8 +30,12 @@ def rms(record):
 # lean +0.265 deg) the held ankle torque is 1.306 N m at kp 1000 and 1.636 at kp 2000 against the static 0.299, and the knee's bias grows with the gain too (0.23 -> 0.61
 # N m above static); at memo 96 (lean +0.494 deg) it was 1.31 < 1.64. So the bias is not a gravity sag shrinking as 1/kp, and the lean's sign is not the cause (memo 104
 # had attributed all three tests to it). Joe's ruling of 2026-12-09: strict xfail.
+# Memo 113b/113c: the stance change to the abdomen tilt 3.4 deg (record 0048, k 1.051120) flipped the ankle's order: 2.531 N m held at kp 1000 > 2.003 at
+# kp 2000 (static 0.299), so the first test passes and its marker is gone (Joe's ruling on memo 113b, decision 6). The hip's hold-minus-static now grows
+# with the gain (0.015 -> 0.046 N m, where it shrank 0.453 -> 0.022 at 11.9 deg), so the second test still fails and keeps the marker.
 GAIN_ORDER_XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
-    "memo 96 finding 7, memo 104b: the PD hold's ankle bias grows with the gain on the tilted-trunk model (kp1000 1.306 < kp2000 1.636 N m, static 0.299); "
+    "memo 96 finding 7, memo 104b: the PD hold's bias does not shrink with the gain on the tilted-trunk model (at 3.4 deg, memo 113c: the hip's "
+    "hold-minus-static 0.015 -> 0.046 N m from kp 1000 to 2000; at 11.9 deg the ankle's held torque was kp1000 1.306 < kp2000 1.636 N m, static 0.299); "
     "owner Joe; remove when the hold's gain dependence is explained; review 2027-01-09"))
 
 
@@ -53,12 +57,11 @@ class HoldBias(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    @GAIN_ORDER_XFAIL
     def test_the_held_ankle_torque_falls_as_the_gain_rises(self):
         self.assertGreater(self.held[1000.0]["ankle_pdflex_right"], self.held[2000.0]["ankle_pdflex_right"])
 
     @GAIN_ORDER_XFAIL
-    def test_the_hold_minus_static_difference_shrinks_with_the_gain_at_the_ankle_and_hip(self):     # the hip's does (0.453 -> 0.022 N m), the ankle's does not (1.007 -> 1.337)
+    def test_the_hold_minus_static_difference_shrinks_with_the_gain_at_the_ankle_and_hip(self):     # at 3.4 deg the ankle's does (2.232 -> 1.704 N m), the hip's does not (0.015 -> 0.046)
         for joint in JOINTS:
             d1000 = abs(self.held[1000.0][joint] - self.static[joint])
             d2000 = abs(self.held[2000.0][joint] - self.static[joint])
