@@ -210,7 +210,7 @@ def test_asb_gb2_the_basis_is_the_inputs_files_and_moves_the_verdicts_and_nothin
            {n: {k: v for k, v in r.items() if k != "basis"} for n, r in b["demand"]["rows"].items()}
     assert sorted(n for n, r in b["demand"]["rows"].items() if r["basis"]) == ["basis_loaded", "info_unloaded_540"]
     moved = 0      # over both blocks: every S-D45 concept binds at the loaded row, which the edit does not touch, so that block alone moves none
-    for block, n_min in ((lambda d: d["concepts"], 1), (lambda d: d["S_D45"]["concepts"], 0)):    # S-D45 is empty on the k 1.054395 arm (memo 96c)
+    for block, n_min in ((lambda d: d["concepts"], 1), (lambda d: d["S_D45"]["concepts"], 0)):    # S-D45 was empty on the k 1.054395 arm (memo 96c); 3 at k 1.051120 (memo 113c)
         ca, cb = block(a), block(b)
         assert len(ca) == len(cb) >= n_min
         key = lambda c: (c["box"]["D_mm"], c["motor"], c["reducer"], c["reducer_row"])  # noqa: E731
@@ -243,13 +243,18 @@ def test_asb_gb3_the_d45_box_is_yaw_rooms_function_on_the_profile_and_reproduces
         assert got[z]["s_mm"] == mine[z]["s_mm"] and got[z]["length_mm"] == mine[z]["length_mm"], z
     # memo 96c: on the arm rebuilt at k 1.054395 r_box is 22.1 mm from 120 to 185 mm (22.5 before), under the 22.5 mm a 45 mm box needs; was [80.33, 178.0], 97.67
     # memo 106 (top authored at 38, k 1.052736): [81.94, 130.0], 48.06 (was [81.55, 119.0], 37.45)
-    assert got["overall"]["s_mm"] == [81.94, 130.0] and got["overall"]["length_mm"] == 48.06
+    # memo 113c (Joe's ruling on memo 113b's decision 3), k 1.051120: [81.94, 172.0], 90.06. A knife-edge: r_box from 131 to 172 mm is 22.51 to
+    # 22.53 mm against the 22.5 mm a 45 mm box needs, a 0.01 to 0.03 mm margin that flips with k (memo 96c went the other way, 22.5 -> 22.1)
+    assert got["overall"]["s_mm"] == [81.94, 172.0] and got["overall"]["length_mm"] == 90.06
     for b in room["a2"]["baseline"]:                                       # the reconstruction is Group A's: every committed baseline box
         r = yc.d45_box(ROOT, b["D_mm"])
         for z in ("overall", "above", "through", "below"):
             assert r[z]["s_mm"] == b[z]["s_mm"] and r[z]["length_mm"] == b[z]["length_mm"], (b["D_mm"], z)
     sd45 = d["S_D45"]
-    assert sd45["concepts"] == [], "memo 96c: no K044 stack and reducer fits the 37.45 mm the 45 mm box has left"
+    # memo 96c to memo 106: empty (no K044 stack and reducer fit the box's 37.45 / 48.06 mm). Memo 113c: the 90.06 mm box holds three concepts, the
+    # K044050 on the GP 42 C at each of its rows, 87.4 mm long; none passes the basis (worst u 6.10 to 10.46, motor_cont)
+    assert sorted((c["motor"], c["reducer"], c["reducer_row"]) for c in sd45["concepts"]) == [("parker-k044050-7y", "maxon-gp-42-c", r) for r in (0, 1, 2)]
+    assert not any(c["pass"] for c in sd45["concepts"])
     assert set(sd45["motors"]) == {"parker-k044050-7y", "parker-k044100-7y", "parker-k044200-7y"}
 
 
@@ -272,7 +277,9 @@ def test_asb_gb3_k044s_values_equal_its_entry_and_a_mutation_moves_its_rows(tmp_
     key = lambda c: (c["motor"], c["reducer"], c["reducer_row"])  # noqa: E731
     ra, rb = {key(x): x["rows"] for x in a["S_D45"]["concepts"]}, {key(x): x["rows"] for x in b["S_D45"]["concepts"]}
     changed = {k for k in ra if ra[k] != rb[k]}
-    assert ra == rb == {} and not changed                                              # memo 96c: S-D45 is empty on the k 1.054395 arm, so the edit moves the hash only
+    # memo 96c to memo 106: S-D45 was empty, so the edit moved the hash only. Memo 113c (k 1.051120, the 90.06 mm box): the three K044050 concepts'
+    # rows move with its rated torque
+    assert sorted(ra) == sorted(rb) == [("parker-k044050-7y", "maxon-gp-42-c", r) for r in (0, 1, 2)] and changed == set(ra)
     assert [x["rows"] for x in a["concepts"]] == [x["rows"] for x in b["concepts"]], "the K044 fits no basis box: the basis screen does not move"
 
 
