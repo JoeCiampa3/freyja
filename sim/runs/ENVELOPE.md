@@ -51,7 +51,9 @@ Joints with no ROM data (unlimited, so never swept; each row reflects the static
 
 Level treadmill walking at 0.5, 1.4 and 1.6 m/s from the Camargo et al. 2021 kinematics (CC BY 4.0) on Freyja's mass distribution, 17 subjects; each cell is the 95th percentile across subject-strides with the maximum beside it (offset subjects AB13, AB15 included; `sim/benchmarks/gait_extract.json` also keeps the statistics without them and without the pitch-flagged subjects). Rigid at the standing pose from stand_static, arms at the sides; arm swing is not modelled; the arms are excluded. Trunk modes of the record: rigid, counter_rotate (`rigid` is a locked spine; `counter_rotate` is an actuated lumbosacral roll and yaw cancelling the pelvis's roll and yaw by feed-forward; `first_harmonic` is a human-like reference point from the trunk IMU, a diagnostic and never a record mode; no mode is the v1 headline, so every row that depends on the trunk names its mode). Gait torque is about the model's hinge axes and is a different statistic from the worst-case rows above; the two are not merged.
 
-0.5 m/s is v1's acceptance speed, not a sizing speed: its rows are shown beside the others, labelled `acceptance speed, not for sizing`, and enter no sizing statistic (the sizing speeds are 1.4 and 1.6). At an acceptance speed where no method meets the band, A_filtered's sagittal rows are listed with each row's own verdict (`within band` or `outside band`), as hip ab/adduction and rotation are, and are not for sizing; at a sizing speed that misses the band the rows are not entered.
+0.5 m/s is v1's acceptance speed, not a sizing speed: its rows are shown beside the others, labelled `acceptance speed, not for sizing`, and enter no sizing statistic (the sizing speed is 1.4). At an acceptance speed where no method meets the band, A_filtered's sagittal rows are listed with each row's own verdict (`within band` or `outside band`), as hip ab/adduction and rotation are, and are not for sizing; at a sizing speed that misses the band the rows are not entered.
+
+1.6 m/s is a reference speed, retired from v1's design envelope by adr-0050 (1.4 m/s is v1's fastest design walk): its rows are kept, labelled `reference speed, not for sizing`, and are not for sizing (the sizing speed is 1.4). The band applies to them as to a sizing speed.
 
 Band for a torque or power row to enter: correlation >= 0.9 and RMS <= 15% of the dataset's peak-to-peak, sagittal hip, knee and ankle, both limbs pooled (the band is not widened after seeing results). A's leg rows do not depend on the trunk mode (tested), so they name the first. `provisional`: A borrows the human centre of pressure, so its agreement verifies the pipeline against the dataset's own inverse dynamics and does not validate Freyja's loads.
 
@@ -79,16 +81,16 @@ Band for a torque or power row to enter: correlation >= 0.9 and RMS <= 15% of th
 | gait | hip_aa_left | 1.4 | A_filtered | rigid | 87.3 | 122.5 | 165.3 | 112 | 145 | 76 | 109 | 2.51 | 2.87 | 0.97 | 17 | provisional, outside band |
 | gait | hip_ier_right | 1.4 | A_filtered | rigid | 23.9 | 56.8 | 52.2 | 14 | 54 | 19 | 51 | 2.75 | 3.33 | 0.91 | 15 | provisional, outside band |
 | gait | hip_ier_left | 1.4 | A_filtered | rigid | 22.8 | 51.1 | 55.5 | 10 | 27 | 24 | 81 | 3.07 | 4.24 | 0.91 | 15 | provisional, outside band |
-| gait | hip_fe_right | 1.6 | A_filtered | rigid | 73.2 | 99.5 | 230.4 | 226 | 382 | 72 | 231 | 5.10 | 6.19 | 0.93 | 14 | provisional |
-| gait | hip_fe_left | 1.6 | A_filtered | rigid | 85.2 | 124.8 | 266.0 | 211 | 405 | 96 | 173 | 5.06 | 6.11 | 0.93 | 14 | provisional |
-| gait | knee_right | 1.6 | A_filtered | rigid | 111.5 | 133.6 | 151.7 | 169 | 365 | 298 | 585 | 7.42 | 8.75 | 0.93 | 14 | provisional |
-| gait | knee_left | 1.6 | A_filtered | rigid | 116.1 | 174.6 | 168.6 | 168 | 275 | 308 | 556 | 7.57 | 8.25 | 0.93 | 14 | provisional |
-| gait | ankle_pdflex_right | 1.6 | A_filtered | rigid | 136.6 | 151.2 | 155.1 | 504 | 614 | 121 | 237 | 6.11 | 6.70 | 0.97 | 9 | provisional |
-| gait | ankle_pdflex_left | 1.6 | A_filtered | rigid | 147.7 | 176.6 | 180.1 | 502 | 637 | 119 | 213 | 6.17 | 6.66 | 0.97 | 9 | provisional |
-| gait | hip_aa_right | 1.6 | A_filtered | rigid | 85.5 | 107.7 | 197.7 | 107 | 124 | 100 | 163 | 2.50 | 2.99 | 0.97 | 16 | provisional, outside band |
-| gait | hip_aa_left | 1.6 | A_filtered | rigid | 89.5 | 115.3 | 187.2 | 118 | 155 | 97 | 141 | 2.47 | 4.54 | 0.97 | 16 | provisional, outside band |
-| gait | hip_ier_right | 1.6 | A_filtered | rigid | 27.4 | 43.8 | 47.5 | 17 | 39 | 24 | 146 | 2.86 | 4.58 | 0.92 | 15 | provisional, within band |
-| gait | hip_ier_left | 1.6 | A_filtered | rigid | 25.4 | 37.9 | 51.8 | 15 | 23 | 21 | 70 | 3.12 | 4.87 | 0.92 | 15 | provisional, within band |
+| gait | hip_fe_right | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 73.2 | 99.5 | 230.4 | 226 | 382 | 72 | 231 | 5.10 | 6.19 | 0.93 | 14 | provisional |
+| gait | hip_fe_left | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 85.2 | 124.8 | 266.0 | 211 | 405 | 96 | 173 | 5.06 | 6.11 | 0.93 | 14 | provisional |
+| gait | knee_right | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 111.5 | 133.6 | 151.7 | 169 | 365 | 298 | 585 | 7.42 | 8.75 | 0.93 | 14 | provisional |
+| gait | knee_left | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 116.1 | 174.6 | 168.6 | 168 | 275 | 308 | 556 | 7.57 | 8.25 | 0.93 | 14 | provisional |
+| gait | ankle_pdflex_right | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 136.6 | 151.2 | 155.1 | 504 | 614 | 121 | 237 | 6.11 | 6.70 | 0.97 | 9 | provisional |
+| gait | ankle_pdflex_left | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 147.7 | 176.6 | 180.1 | 502 | 637 | 119 | 213 | 6.17 | 6.66 | 0.97 | 9 | provisional |
+| gait | hip_aa_right | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 85.5 | 107.7 | 197.7 | 107 | 124 | 100 | 163 | 2.50 | 2.99 | 0.97 | 16 | provisional, outside band |
+| gait | hip_aa_left | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 89.5 | 115.3 | 187.2 | 118 | 155 | 97 | 141 | 2.47 | 4.54 | 0.97 | 16 | provisional, outside band |
+| gait | hip_ier_right | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 27.4 | 43.8 | 47.5 | 17 | 39 | 24 | 146 | 2.86 | 4.58 | 0.92 | 15 | provisional, within band |
+| gait | hip_ier_left | 1.6 (reference speed, not for sizing) | A_filtered | rigid | 25.4 | 37.9 | 51.8 | 15 | 23 | 21 | 70 | 3.12 | 4.87 | 0.92 | 15 | provisional, within band |
 
 ### A_filtered's sagittal rows against the dataset's own moment (dataset-direct)
 
@@ -108,12 +110,12 @@ No threshold and no flag. `dataset-direct scaled peak` is the dataset's own peak
 | gait dataset-direct | knee_left | 1.4 | 47.2 / 66.7 / 82.6 | 1.068 | 1.37 |
 | gait dataset-direct | ankle_pdflex_right | 1.4 | 102.7 / 123.5 / 135.5 | 1.020 | 1.04 |
 | gait dataset-direct | ankle_pdflex_left | 1.4 | 106.6 / 136.1 / 149.5 | 1.020 | 1.06 |
-| gait dataset-direct | hip_fe_right | 1.6 | 62.3 / 77.9 / 91.4 | 0.651 | 0.83 |
-| gait dataset-direct | hip_fe_left | 1.6 | 64.4 / 81.1 / 92.8 | 0.641 | 0.86 |
-| gait dataset-direct | knee_right | 1.6 | 57.0 / 81.6 / 94.4 | 1.094 | 1.34 |
-| gait dataset-direct | knee_left | 1.6 | 55.8 / 78.8 / 96.2 | 1.085 | 1.34 |
-| gait dataset-direct | ankle_pdflex_right | 1.6 | 105.1 / 131.1 / 141.2 | 1.034 | 1.06 |
-| gait dataset-direct | ankle_pdflex_left | 1.6 | 109.1 / 138.7 / 151.1 | 1.031 | 1.07 |
+| gait dataset-direct | hip_fe_right | 1.6 (reference speed, not for sizing) | 62.3 / 77.9 / 91.4 | 0.651 | 0.83 |
+| gait dataset-direct | hip_fe_left | 1.6 (reference speed, not for sizing) | 64.4 / 81.1 / 92.8 | 0.641 | 0.86 |
+| gait dataset-direct | knee_right | 1.6 (reference speed, not for sizing) | 57.0 / 81.6 / 94.4 | 1.094 | 1.34 |
+| gait dataset-direct | knee_left | 1.6 (reference speed, not for sizing) | 55.8 / 78.8 / 96.2 | 1.085 | 1.34 |
+| gait dataset-direct | ankle_pdflex_right | 1.6 (reference speed, not for sizing) | 105.1 / 131.1 / 141.2 | 1.034 | 1.06 |
+| gait dataset-direct | ankle_pdflex_left | 1.6 (reference speed, not for sizing) | 109.1 / 138.7 / 151.1 | 1.031 | 1.07 |
 
 ### Ankle inversion (unverified)
 
@@ -125,8 +127,8 @@ The dataset's moment is about an oblique subtalar axis and Freyja's `ankle_ie` i
 | gait | ankle_ie_left | 0.5 (acceptance speed, not for sizing) | 23.6 / 35.6 | 139.3 / 307.7 | 58.9 / 227.8 | 25.6 / 38.1 | 25.2 / 34.1 | unverified, not comparable with the dataset |
 | gait | ankle_ie_right | 1.4 | 46.8 / 112.7 | 305.4 / 413.6 | 122.0 / 196.7 | 37.2 / 62.3 | 46.3 / 69.5 | unverified, not comparable with the dataset |
 | gait | ankle_ie_left | 1.4 | 47.8 / 95.5 | 285.1 / 369.8 | 113.5 / 166.5 | 42.2 / 84.9 | 49.7 / 90.9 | unverified, not comparable with the dataset |
-| gait | ankle_ie_right | 1.6 | 50.1 / 71.1 | 355.4 / 578.0 | 159.7 / 360.7 | 41.9 / 79.9 | 52.2 / 84.3 | unverified, not comparable with the dataset |
-| gait | ankle_ie_left | 1.6 | 47.6 / 77.7 | 349.5 / 676.8 | 156.2 / 260.8 | 47.8 / 81.4 | 52.5 / 88.4 | unverified, not comparable with the dataset |
+| gait | ankle_ie_right | 1.6 (reference speed, not for sizing) | 50.1 / 71.1 | 355.4 / 578.0 | 159.7 / 360.7 | 41.9 / 79.9 | 52.2 / 84.3 | unverified, not comparable with the dataset |
+| gait | ankle_ie_left | 1.6 (reference speed, not for sizing) | 47.6 / 77.7 | 349.5 / 676.8 | 156.2 / 260.8 | 47.8 / 81.4 | 52.5 / 88.4 | unverified, not comparable with the dataset |
 
 ### Joints above the pelvis (kinematics only: the bracket across trunk modes)
 
@@ -144,11 +146,11 @@ The torques depend on the kinematics and the trunk mode alone (the foot Jacobian
 | gait | lsj_fe | 1.4 | 83.6 .. 84.5 | 106.9 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
 | gait | lsj_lat | 1.4 | 21.0 .. 93.1 | 110.9 | 0 .. 16 | 0.00 .. 1.43 | 1.75 | kinematics only, bracket |
 | gait | tj_fe | 1.4 | 53.0 .. 54.5 | 70.1 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | cj_fe | 1.6 | 12.4 .. 12.5 | 18.3 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_ax | 1.6 | 0.7 .. 14.4 | 42.2 | 0 .. 1 | 0.00 .. 1.68 | 3.17 | kinematics only, bracket |
-| gait | lsj_fe | 1.6 | 107.5 .. 108.0 | 149.4 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
-| gait | lsj_lat | 1.6 | 23.7 .. 112.1 | 205.9 | 0 .. 13 | 0.00 .. 1.62 | 2.68 | kinematics only, bracket |
-| gait | tj_fe | 1.6 | 72.3 .. 73.6 | 105.1 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | cj_fe | 1.6 (reference speed, not for sizing) | 12.4 .. 12.5 | 18.3 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_ax | 1.6 (reference speed, not for sizing) | 0.7 .. 14.4 | 42.2 | 0 .. 1 | 0.00 .. 1.68 | 3.17 | kinematics only, bracket |
+| gait | lsj_fe | 1.6 (reference speed, not for sizing) | 107.5 .. 108.0 | 149.4 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
+| gait | lsj_lat | 1.6 (reference speed, not for sizing) | 23.7 .. 112.1 | 205.9 | 0 .. 13 | 0.00 .. 1.62 | 2.68 | kinematics only, bracket |
+| gait | tj_fe | 1.6 (reference speed, not for sizing) | 72.3 .. 73.6 | 105.1 | 0 .. 0 | 0.00 .. 0.00 | 0.00 | kinematics only, bracket |
 
 ### Lumbosacral lateral and axial joints, three trunk modes
 
@@ -168,12 +170,12 @@ Over every subject-stride, from the trunk-mode diagnostic's code (`gait_diag.py 
 | gait | lsj_ax | 1.4 | rigid | 0.0 / 0.0 / 0.0 | 5.3 / 8.4 / 20.6 | 0.00 | 0 | 0 | - |
 | gait | lsj_ax | 1.4 | counter_rotate | 7.5 / 12.7 / 16.4 | 0.4 / 0.6 / 0.9 | 1.37 | 0 | 0 | - |
 | gait | lsj_ax | 1.4 | first_harmonic | 8.0 / 13.9 / 19.2 | 1.4 / 2.4 / 3.1 | 1.39 | 1 | 3 | angle 11.8 .. 17.0; torque 1.7 .. 3.7 |
-| gait | lsj_lat | 1.6 | rigid | 0.0 / 0.0 / 0.0 | 82.0 / 112.1 / 205.9 | 0.00 | 0 | 0 | - |
-| gait | lsj_lat | 1.6 | counter_rotate | 6.0 / 8.6 / 10.7 | 14.6 / 23.7 / 74.9 | 1.62 | 13 | 27 | - |
-| gait | lsj_lat | 1.6 | first_harmonic | 7.6 / 10.2 / 12.6 | 22.6 / 38.2 / 82.6 | 1.87 | 16 | 50 | angle 8.7 .. 11.1; torque 33.4 .. 41.8 |
-| gait | lsj_ax | 1.6 | rigid | 0.0 / 0.0 / 0.0 | 6.4 / 14.4 / 42.2 | 0.00 | 0 | 0 | - |
-| gait | lsj_ax | 1.6 | counter_rotate | 7.8 / 13.6 / 20.7 | 0.4 / 0.7 / 1.7 | 1.68 | 1 | 1 | - |
-| gait | lsj_ax | 1.6 | first_harmonic | 7.9 / 14.3 / 18.7 | 1.4 / 2.4 / 2.9 | 1.46 | 1 | 3 | angle 13.0 .. 18.8; torque 2.1 .. 4.4 |
+| gait | lsj_lat | 1.6 (reference speed, not for sizing) | rigid | 0.0 / 0.0 / 0.0 | 82.0 / 112.1 / 205.9 | 0.00 | 0 | 0 | - |
+| gait | lsj_lat | 1.6 (reference speed, not for sizing) | counter_rotate | 6.0 / 8.6 / 10.7 | 14.6 / 23.7 / 74.9 | 1.62 | 13 | 27 | - |
+| gait | lsj_lat | 1.6 (reference speed, not for sizing) | first_harmonic | 7.6 / 10.2 / 12.6 | 22.6 / 38.2 / 82.6 | 1.87 | 16 | 50 | angle 8.7 .. 11.1; torque 33.4 .. 41.8 |
+| gait | lsj_ax | 1.6 (reference speed, not for sizing) | rigid | 0.0 / 0.0 / 0.0 | 6.4 / 14.4 / 42.2 | 0.00 | 0 | 0 | - |
+| gait | lsj_ax | 1.6 (reference speed, not for sizing) | counter_rotate | 7.8 / 13.6 / 20.7 | 0.4 / 0.7 / 1.7 | 1.68 | 1 | 1 | - |
+| gait | lsj_ax | 1.6 (reference speed, not for sizing) | first_harmonic | 7.9 / 14.3 / 18.7 | 1.4 / 2.4 / 2.9 | 1.46 | 1 | 3 | angle 13.0 .. 18.8; torque 2.1 .. 4.4 |
 
 ### Findings for the Joint ROM sheet's functional-demand column (not clipped; the lumbosacral joints are unlimited today)
 
@@ -185,7 +187,7 @@ Over every subject-stride, from the trunk-mode diagnostic's code (`gait_diag.py 
 - 1.4 m/s, counter_rotate: peak lumbosacral lateral bending angle mean / p95 / max 5.8 / 7.8 / 8.9 deg; axial rotation 7.9 / 12.7 / 16.4 deg.
 - 1.4 m/s: peak hip extension median 10.3, p95 29.4, max 32.6 deg against the model's 31.0 deg stop; 3% of strides go beyond it.
 - 1.4 m/s: the dataset's own peak hip extension (inverse kinematics, not retargeted) median / p95 / max, from the vertical 16.9 / 22.0 / 25.3 deg; relative to the pelvis 23.3 / 37.3 / 39.4 deg; median posterior pelvic tilt of the IK pelvis 7.6 deg. The pelvis-referenced figure is the vertical one plus that tilt: the functional demand is the vertical figure plus whatever posterior tilt the gait policy allows, and the pelvis-referenced figure is a finding about the IK pitch, not a ROM requirement.
-- 1.6 m/s, rigid: the lumbosacral lateral and axial joints are held at the standing pose (0 by construction).
-- 1.6 m/s, counter_rotate: peak lumbosacral lateral bending angle mean / p95 / max 6.1 / 8.6 / 10.7 deg; axial rotation 8.4 / 13.6 / 20.7 deg.
-- 1.6 m/s: peak hip extension median 11.3, p95 28.4, max 31.7 deg against the model's 31.0 deg stop; 0% of strides go beyond it.
-- 1.6 m/s: the dataset's own peak hip extension (inverse kinematics, not retargeted) median / p95 / max, from the vertical 20.3 / 24.1 / 28.1 deg; relative to the pelvis 24.3 / 36.4 / 38.2 deg; median posterior pelvic tilt of the IK pelvis 6.9 deg. The pelvis-referenced figure is the vertical one plus that tilt: the functional demand is the vertical figure plus whatever posterior tilt the gait policy allows, and the pelvis-referenced figure is a finding about the IK pitch, not a ROM requirement.
+- 1.6 m/s (reference speed, not for sizing), rigid: the lumbosacral lateral and axial joints are held at the standing pose (0 by construction).
+- 1.6 m/s (reference speed, not for sizing), counter_rotate: peak lumbosacral lateral bending angle mean / p95 / max 6.1 / 8.6 / 10.7 deg; axial rotation 8.4 / 13.6 / 20.7 deg.
+- 1.6 m/s (reference speed, not for sizing): peak hip extension median 11.3, p95 28.4, max 31.7 deg against the model's 31.0 deg stop; 0% of strides go beyond it.
+- 1.6 m/s (reference speed, not for sizing): the dataset's own peak hip extension (inverse kinematics, not retargeted) median / p95 / max, from the vertical 20.3 / 24.1 / 28.1 deg; relative to the pelvis 24.3 / 36.4 / 38.2 deg; median posterior pelvic tilt of the IK pelvis 6.9 deg. The pelvis-referenced figure is the vertical one plus that tilt: the functional demand is the vertical figure plus whatever posterior tilt the gait policy allows, and the pelvis-referenced figure is a finding about the IK pitch, not a ROM requirement.

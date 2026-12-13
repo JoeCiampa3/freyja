@@ -70,6 +70,16 @@ def test_the_load_cases_are_proposed_and_do_not_require_an_independent_source(re
         assert (REPO / "sim" / "scenarios" / f"{name}.yaml").is_file() or (REPO / "sim" / "scenarios" / "gait" / f"{name}.yaml").is_file(), name
 
 
+def test_the_1p6_case_is_a_reference_case_not_a_sizing_speed(real):
+    """adr-0050 (Joe, 2026-12-13): 1.6 m/s left v1's design envelope and 1.4 m/s is the fastest design walk. lc.walk-1p6 stays (its runs are kept)
+    and says it is a reference case and not a sizing speed; lc.walk-1p4 is the design speed. Both stay proposed."""
+    r, d = real.recs["lc.walk-1p6"], real.recs["lc.walk-1p4"]
+    assert r["status"] == "proposed" and d["status"] == "proposed"
+    assert "reference" in r["purpose"] and "not a sizing speed" in r["purpose"] and "adr-0050" in r["notes"]
+    assert "above the design speed" not in r["purpose"]
+    assert "fastest design walk" in d["purpose"] or "design speed" in d["purpose"]
+
+
 def test_the_acceptance_speed_case_says_what_it_is_and_states_no_verdict_and_no_number(real):
     """Stage 2f D1: lc.walk-0p5 is v1's acceptance speed, not a sizing speed; trust at this speed is carried by the envelope rows' band flags, so the
     record restates neither the band verdict nor any number."""

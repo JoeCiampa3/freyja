@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -185,7 +186,7 @@ class GaitEnvelope(unittest.TestCase):
         self.assertIn("outside band", aa)
         self.assertIn("0.97", aa)
         self.assertIn("18", aa)
-        ier = next(l for l in self.rows(text, "| gait ") if "hip_ier_left" in l and "| 1.6 |" in l)
+        ier = next(l for l in self.rows(text, "| gait ") if "hip_ier_left" in l and "| 1.6 (" in l)
         self.assertIn("outside band", ier)
         self.assertIn("0.86", ier)
 
@@ -589,7 +590,7 @@ class AcceptanceSpeedEnvelope(unittest.TestCase):
     def test_the_1p4_and_1p6_rows_are_unchanged_by_the_presence_of_0p5(self):
         with_05 = self.text()
         without = rp.envelope([summary("run.20261002-0900-sweep", "sweep")], gait=gait_extract_fixture())
-        pick = lambda text: [l for l in text.splitlines() if "| 1.4 |" in l or "| 1.6 |" in l or l.startswith("- 1.4 m/s") or l.startswith("- 1.6 m/s")]
+        pick = lambda text: [l for l in text.splitlines() if "| 1.4 |" in l or "| 1.6 " in l or l.startswith("- 1.4 m/s") or l.startswith("- 1.6 m/s")]
         self.assertEqual(pick(with_05), pick(without))
         self.assertGreater(len(pick(without)), 20)
         before, after = without.split("## Gait", 1)[0], with_05.split("## Gait", 1)[0]
@@ -600,7 +601,7 @@ class AcceptanceSpeedEnvelope(unittest.TestCase):
         self.assertIn("0.5, 1.4 and 1.6 m/s", intro)
         self.assertIn("acceptance speed", intro)
         self.assertIn("enter no sizing statistic", intro)
-        self.assertIn("sizing speeds are 1.4 and 1.6", intro)
+        self.assertIn("the sizing speed is 1.4", intro)  # 1.6 m/s is a reference speed since adr-0050
         self.assertNotIn("acceptance", rp.envelope([summary("run.20261002-0900-sweep", "sweep")], gait=gait_extract_fixture()))  # no acceptance speed, no such wording
 
     def test_mutation_changing_one_0p5_value_changes_the_envelope(self):
@@ -613,9 +614,72 @@ class AcceptanceSpeedEnvelope(unittest.TestCase):
 
     def test_a_sizing_speed_that_misses_the_band_still_has_its_rows_dropped(self):
         t = self.text(a_filtered_meets=False)  # 1.4 and 1.6 miss; 0.5 is listed per row, the sizing speeds are not
-        self.assertEqual([l for l in self.rows(t) if "knee_right" in l and "A_filtered" in l and ("| 1.4 |" in l or "| 1.6 |" in l)], [])
+        self.assertEqual([l for l in self.rows(t) if "knee_right" in l and "A_filtered" in l and ("| 1.4 |" in l or "| 1.6 " in l)], [])
         self.assertIn("no method meets the band at 1.4 m/s", t)
         self.assertTrue([l for l in self.rows(t) if "knee_right" in l and "A_filtered" in l and "| 0.5 " in l])
+
+
+class ReferenceSpeedEnvelope(unittest.TestCase):
+    """adr-0050 (Joe, 2026-12-13): 1.6 m/s left the design envelope; 1.4 m/s is v1's fastest design walk. 1.6's rows stay computed and shown,
+    labelled `reference speed, not for sizing` in every table and finding, as 0.5's carry their acceptance label; the band logic is unchanged."""
+
+    def text(self, **kw):
+        return rp.envelope([summary("run.20261002-0900-sweep", "sweep")], gait=gait_extract_fixture(**kw))
+
+    def gait_lines(self, text):
+        return [l for l in text.split("## Gait", 1)[1].splitlines() if l.startswith("| gait") or l.startswith("- ")]
+
+    def test_the_constants(self):
+        self.assertEqual(rp.GAIT_REFERENCE_SPEEDS, ("1.6",))
+        self.assertEqual(rp.REFERENCE_LABEL, "reference speed, not for sizing")
+        self.assertFalse(set(rp.GAIT_REFERENCE_SPEEDS) & set(rp.GAIT_ACCEPTANCE_SPEEDS))
+
+    def test_every_1p6_row_and_finding_carries_the_label_and_no_1p4_row_does(self):
+        lines = self.gait_lines(self.text())
+        speed = lambda l: l.split("|")[3].strip().split(" ")[0] if l.startswith("| gait") else l[2:].split(" ")[0]  # the m/s column, or a finding's speed
+        at_16 = [l for l in lines if speed(l) == "1.6"]
+        at_14 = [l for l in lines if speed(l) == "1.4"]
+        self.assertGreater(len(at_16), 20)
+        self.assertGreater(len(at_14), 20)
+        for l in at_16:
+            self.assertIn("reference speed, not for sizing", l, l)
+        for l in at_14:
+            self.assertNotIn("reference speed", l, l)
+            self.assertNotIn("not for sizing", l, l)
+
+    def test_the_header_names_the_reference_speed_the_record_and_the_one_sizing_speed(self):
+        intro = self.text().split("## Gait", 1)[1].split("###", 1)[0]
+        self.assertIn("1.6 m/s is a reference speed", intro)
+        self.assertIn("adr-0050", intro)
+        self.assertIn("the sizing speed is 1.4", intro)
+        self.assertIn("reference speed, not for sizing", intro)
+
+    def test_with_the_acceptance_speed_too_the_sizing_speed_is_1p4_alone(self):
+        intro = self.text(acceptance=True).split("## Gait", 1)[1].split("###", 1)[0]
+        self.assertIn("the sizing speed is 1.4", intro)
+        self.assertNotIn("sizing speeds are", intro)
+
+    def test_the_numbers_at_1p6_are_unchanged_by_the_label(self):
+        t = self.text()
+        row = next(l for l in t.splitlines() if l.startswith("| gait | knee_right | 1.6 (") and "A_filtered" in l)
+        self.assertIn("| 44.0 |", row)  # 1.1 x 40 N m, the fixture's A_filtered p95 at 1.6
+        with mock.patch.object(rp, "GAIT_REFERENCE_SPEEDS", ()):
+            unlabelled = self.text()
+        stripped = [l for l in t.replace(" (reference speed, not for sizing)", "").splitlines() if l and "is a reference speed" not in l]
+        self.assertEqual(stripped, [l for l in unlabelled.splitlines() if l])  # the label and its paragraph are the only differences
+
+    def test_an_extract_without_1p6_has_no_reference_wording(self):
+        ex = gait_extract_fixture()
+        for key in ("results", "a_filtered_sagittal", "lumbosacral", "hip_demand"):
+            ex.get(key, {}).pop("1.6", None)
+        ex["spec"]["speeds_mps"] = [s for s in ex["spec"].get("speeds_mps", []) if s != 1.6]
+        t = rp.envelope([summary("run.20261002-0900-sweep", "sweep")], gait=ex)
+        self.assertNotIn("reference speed", t)
+
+    def test_a_reference_speed_that_misses_the_band_has_its_rows_dropped_as_a_sizing_speed_does(self):
+        t = self.text(a_filtered_meets=False)
+        self.assertIn("no method meets the band at 1.6 m/s", t)
+        self.assertEqual([l for l in t.splitlines() if "knee_right" in l and "A_filtered" in l and "| 1.6 " in l], [])
 
 if __name__ == "__main__":
     unittest.main()
