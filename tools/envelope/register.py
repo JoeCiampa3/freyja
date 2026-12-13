@@ -9,6 +9,11 @@ Registration at the hip is mesh-native (adr-0039 D2): the shear's lateral target
 the sculpt is not moved sideways at or above the hip and the pelvis and thigh bodies stay one surface. The knee and ankle section centres go to
 the vertical leg line (x of the knee section, y the sheet's lateral HJC offset), and the thigh frame's origin is the model's HJC on that line,
 placed in the unmoved sculpt. `centroids["hjc"]` is that hip-plane section centroid, a soft-tissue centroid and not a joint centre (D3).
+
+Front to back (adr-0048 D1, D2): the model's HJC sits HIP_AP_OFFSET_MM (21 mm) anterior of that centroid in the unmoved sculpt, so the point the
+shear carries onto the knee section's vertical at the HJC node is the centroid's x plus 21 mm, not the centroid. The knee and ankle nodes and every
+height are unchanged; above the HJC node the trunk carries the HJC node's constant shear, so every trunk body and joint follows. The pre-0048
+target ("section", the centroid itself) is kept for the hip report's comparison.
 """
 from __future__ import annotations
 
@@ -30,6 +35,9 @@ TROCH_OFFSET_FLAG_MM = 10.0        # brief 5: flag when the ANSUR trochanterion,
 
 HIP_LATERAL_TARGET = "section"    # adr-0039 D2: the shear's lateral target at the HJC node. "model" (the sheet's lateral offset, the rejected status quo) is kept for the hip report's comparison
 HIP_TARGETS = ("section", "model")
+HIP_AP_OFFSET_MM = 21.0           # adr-0048 D1: the model's HJC sits this far anterior (ISB x) of the hip-plane section centroid in the unmoved sculpt, +-8 mm (Lockwood 2015 women's PSIS depth, 20 mm, on memo 113's sweep; the band assumes a 7 mm SD the paper does not print)
+HIP_AP_TARGET = "adr-0048"        # adr-0048 D2: the HJC node's AP target is the section centroid's x plus HIP_AP_OFFSET_MM. "section" (the centroid itself, before 0048) is kept for the hip report's comparison
+HIP_AP_TARGETS = ("adr-0048", "section")
 
 # Values the brief asks to be asserted from the sheet pull (ISB frame, metres in the snapshot)
 EXPECTED = {"rasis": (0.087, -0.013, 0.119), "mpsis": (-0.108, -0.013, 0.0), "hjc_dumas": (0.054, -0.093, 0.088)}
@@ -153,6 +161,17 @@ class Registration:
     sigmas: dict                # node name -> SD of the mesh height used in the Monte Carlo, mm
     knee_source: str = ""       # where the mesh KJC height came from
     hip_target: str = HIP_LATERAL_TARGET     # the shear's lateral target at the HJC node: "section" (adr-0039 D2) or "model" (the rejected status quo)
+    hip_ap_target: str = HIP_AP_TARGET       # the HJC node's AP target: "adr-0048" (the section centroid plus HIP_AP_OFFSET_MM) or "section" (the centroid itself, before adr-0048)
+
+    @property
+    def hip_ap_offset_mm(self) -> float:
+        """How far the model's HJC sits anterior of the hip-plane section centroid in the unmoved sculpt (adr-0048 D1; 0 under the pre-0048 target)."""
+        return hip_ap_offset_mm(self.hip_ap_target)
+
+    @property
+    def hjc_sculpt_x_mm(self) -> float:
+        """The model's HJC x in the unmoved sculpt (mesh frame): the point the shear carries onto the leg line at the HJC node."""
+        return float(self.target_xy[0] - self.shear.dx[-1])
 
     def apply(self, V):
         """Conformed vertices (sheet frame, floor at z = 0, y from the midplane)."""
@@ -176,6 +195,7 @@ class Registration:
             "shear_deg": {"thigh": float(np.degrees(np.arctan2(thigh_sh, L_th))), "shank": float(np.degrees(np.arctan2(shank_sh, L_sh)))},
             "section_centre_offset_before_shear_mm": {"thigh": float(np.hypot(h[0] - k[0], h[1] - k[1])), "shank": float(np.hypot(k[0] - a[0], k[1] - a[1]))},
             "mesh_nodes_mm": self.mesh_nodes, "sheet_nodes_mm": {"ajc": self.sheet.ajc, "kjc": self.sheet.kjc, "hjc": self.sheet.hjc},
+            "hip_ap_target": self.hip_ap_target, "hip_ap_offset_mm": self.hip_ap_offset_mm, "hjc_sculpt_x_mm": self.hjc_sculpt_x_mm,
         }
 
     def shear_at_node(self, name):
@@ -183,7 +203,15 @@ class Registration:
         return (self.shear.dx[i], self.shear.dy[i])
 
 
-def make_registration(sh: SheetNodes, mesh_nodes: dict, centroids: dict, sigmas: dict, hip_target: str = HIP_LATERAL_TARGET) -> Registration:
+def hip_ap_offset_mm(hip_ap_target: str) -> float:
+    """The HJC's AP offset from the hip-plane section centroid under a target: HIP_AP_OFFSET_MM under adr-0048, 0 under the pre-0048 'section'."""
+    if hip_ap_target not in HIP_AP_TARGETS:
+        raise ValueError(f"hip_ap_target {hip_ap_target!r} is not one of {HIP_AP_TARGETS}")
+    return HIP_AP_OFFSET_MM if hip_ap_target == "adr-0048" else 0.0
+
+
+def make_registration(sh: SheetNodes, mesh_nodes: dict, centroids: dict, sigmas: dict, hip_target: str = HIP_LATERAL_TARGET,
+                      hip_ap_target: str = HIP_AP_TARGET) -> Registration:
     if hip_target not in HIP_TARGETS:
         raise ValueError(f"hip_target {hip_target!r} is not one of {HIP_TARGETS}")
     names = ("ajc", "kjc", "hjc")
@@ -191,8 +219,9 @@ def make_registration(sh: SheetNodes, mesh_nodes: dict, centroids: dict, sigmas:
     xs = centroids["kjc"][0]            # the knee section keeps its anterior-posterior position; the line is vertical through it
     ys = sh.lateral_y                   # the model's HJC, from the midplane (adr-0039 D1): the leg line, and the thigh frame's origin
     lateral = {"ajc": ys, "kjc": ys, "hjc": ys if hip_target == "model" else centroids["hjc"][1]}     # D2: the hip-plane section stays where the sculpt has it
-    shear = Shear(tuple(mesh_nodes[n] for n in names), tuple(xs - centroids[n][0] for n in names), tuple(lateral[n] - centroids[n][1] for n in names))
-    return Registration(sh, mesh_nodes, axial, shear, (xs, ys), centroids, sigmas, hip_target=hip_target)
+    ahead = {"ajc": 0.0, "kjc": 0.0, "hjc": hip_ap_offset_mm(hip_ap_target)}                          # adr-0048 D1: the point that goes on the leg line at the hip is the HJC, this far ahead of the centroid
+    shear = Shear(tuple(mesh_nodes[n] for n in names), tuple(xs - (centroids[n][0] + ahead[n]) for n in names), tuple(lateral[n] - centroids[n][1] for n in names))
+    return Registration(sh, mesh_nodes, axial, shear, (xs, ys), centroids, sigmas, hip_target=hip_target, hip_ap_target=hip_ap_target)
 
 
 def diagnostics(sh: SheetNodes, ansur: dict) -> dict:

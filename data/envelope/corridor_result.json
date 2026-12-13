@@ -1,34 +1,34 @@
 {
- "best_d_mm": -5.0,
+ "best_d_mm": -25.0,
  "best_min_diameter_mm": 70.0,
  "best_station": {
   "body": "abdomen",
-  "height_above_lsj_mm": 96.38106776000006,
+  "height_above_lsj_mm": 96.18550296100011,
   "station_mm": 31.0
  },
  "bodies": {
   "abdomen": {
-   "free_volume_l": 3.704,
-   "inner_volume_l": 4.0163,
-   "largest_free_sphere_mm": 114.13,
+   "free_volume_l": 3.7004,
+   "inner_volume_l": 4.0117,
+   "largest_free_sphere_mm": 113.59,
    "ledger": "data/envelope/corridor/free/abdomen.yaml",
-   "occupied_volume_l": 0.3123,
+   "occupied_volume_l": 0.3113,
    "registry": "data/envelope/corridor/abdomen.yaml",
    "without_corridor": {
-    "free_volume_l": 4.0163104764596,
-    "largest_free_sphere_mm": 180.9683044083663
+    "free_volume_l": 4.011709568868027,
+    "largest_free_sphere_mm": 180.88877332247674
    }
   },
   "thorax": {
-   "free_volume_l": 13.6151,
-   "inner_volume_l": 14.4257,
-   "largest_free_sphere_mm": 136.34,
+   "free_volume_l": 13.5828,
+   "inner_volume_l": 14.3916,
+   "largest_free_sphere_mm": 136.45,
    "ledger": "data/envelope/corridor/free/thorax.yaml",
-   "occupied_volume_l": 0.8106,
+   "occupied_volume_l": 0.8088,
    "registry": "data/envelope/corridor/thorax.yaml",
    "without_corridor": {
-    "free_volume_l": 14.425706736233453,
-    "largest_free_sphere_mm": 195.10758589503223
+    "free_volume_l": 14.391624225337889,
+    "largest_free_sphere_mm": 195.10989220384403
    }
   }
  },
@@ -41,19 +41,19 @@
  "d_step_mm": 5.0,
  "forward_shift_of_best_d_mm": {
   "stance": {
-   "CJC": -31.078,
-   "LJC": 17.026,
-   "TJC": -9.241
+   "CJC": -32.428,
+   "LJC": -3.0809999999999995,
+   "TJC": -10.623
   },
   "stance_lean": {
-   "CJC": -33.661,
-   "LJC": 16.541,
-   "TJC": -10.302
+   "CJC": -40.12,
+   "LJC": -4.52,
+   "TJC": -13.807
   },
   "zero": {
-   "CJC": 38.328,
-   "LJC": 38.328,
-   "TJC": 38.328
+   "CJC": 18.186999999999998,
+   "LJC": 18.186999999999998,
+   "TJC": 18.186999999999998
   }
  },
  "generated_by": "fy envelope corridor; do not edit, rerun",
@@ -61,469 +61,469 @@
   {
    "body": "abdomen",
    "diameter_mm": 146.0,
-   "height_above_lsj_mm": 0.4,
+   "height_above_lsj_mm": 0.2,
    "station_mm": 127.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 138.0,
-   "height_above_lsj_mm": 10.4,
+   "height_above_lsj_mm": 10.2,
    "station_mm": 117.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 130.0,
-   "height_above_lsj_mm": 20.4,
+   "height_above_lsj_mm": 20.2,
    "station_mm": 107.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 122.0,
-   "height_above_lsj_mm": 30.4,
+   "height_above_lsj_mm": 30.2,
    "station_mm": 97.0
   },
   {
    "body": "abdomen",
-   "diameter_mm": 110.0,
-   "height_above_lsj_mm": 40.4,
+   "diameter_mm": 110.64,
+   "height_above_lsj_mm": 40.2,
    "station_mm": 87.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 102.0,
-   "height_above_lsj_mm": 50.4,
+   "height_above_lsj_mm": 50.2,
    "station_mm": 77.0
   },
   {
    "body": "abdomen",
-   "diameter_mm": 90.0,
-   "height_above_lsj_mm": 60.4,
+   "diameter_mm": 94.0,
+   "height_above_lsj_mm": 60.2,
    "station_mm": 67.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 86.0,
-   "height_above_lsj_mm": 70.4,
+   "height_above_lsj_mm": 70.2,
    "station_mm": 57.0
   },
   {
    "body": "abdomen",
-   "diameter_mm": 78.0,
-   "height_above_lsj_mm": 80.4,
+   "diameter_mm": 82.0,
+   "height_above_lsj_mm": 80.2,
    "station_mm": 47.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 74.0,
-   "height_above_lsj_mm": 90.4,
+   "height_above_lsj_mm": 90.2,
    "station_mm": 37.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 70.0,
-   "height_above_lsj_mm": 100.4,
+   "height_above_lsj_mm": 100.2,
    "station_mm": 27.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 70.0,
-   "height_above_lsj_mm": 110.4,
+   "height_above_lsj_mm": 110.2,
    "station_mm": 17.0
   },
   {
    "body": "abdomen",
    "diameter_mm": 70.0,
-   "height_above_lsj_mm": 120.4,
+   "height_above_lsj_mm": 120.2,
    "station_mm": 7.0
   },
   {
    "body": "thorax",
    "diameter_mm": 70.0,
-   "height_above_lsj_mm": 131.9,
+   "height_above_lsj_mm": 131.2,
    "station_mm": 325.0
   },
   {
    "body": "thorax",
    "diameter_mm": 74.0,
-   "height_above_lsj_mm": 141.9,
+   "height_above_lsj_mm": 141.2,
    "station_mm": 315.0
   },
   {
    "body": "thorax",
    "diameter_mm": 78.0,
-   "height_above_lsj_mm": 151.9,
+   "height_above_lsj_mm": 151.2,
    "station_mm": 305.0
   },
   {
    "body": "thorax",
    "diameter_mm": 82.0,
-   "height_above_lsj_mm": 161.9,
+   "height_above_lsj_mm": 161.2,
    "station_mm": 295.0
   },
   {
    "body": "thorax",
    "diameter_mm": 86.0,
-   "height_above_lsj_mm": 171.9,
+   "height_above_lsj_mm": 171.2,
    "station_mm": 285.0
   },
   {
    "body": "thorax",
    "diameter_mm": 94.0,
-   "height_above_lsj_mm": 181.9,
+   "height_above_lsj_mm": 181.2,
    "station_mm": 275.0
   },
   {
    "body": "thorax",
    "diameter_mm": 98.0,
-   "height_above_lsj_mm": 191.9,
+   "height_above_lsj_mm": 191.2,
    "station_mm": 265.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 106.0,
-   "height_above_lsj_mm": 201.9,
+   "diameter_mm": 102.0,
+   "height_above_lsj_mm": 201.2,
    "station_mm": 255.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 107.18,
-   "height_above_lsj_mm": 211.9,
+   "diameter_mm": 106.0,
+   "height_above_lsj_mm": 211.2,
    "station_mm": 245.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 110.29,
-   "height_above_lsj_mm": 221.9,
+   "diameter_mm": 110.07,
+   "height_above_lsj_mm": 221.2,
    "station_mm": 235.0
   },
   {
    "body": "thorax",
    "diameter_mm": 118.0,
-   "height_above_lsj_mm": 231.9,
+   "height_above_lsj_mm": 231.2,
    "station_mm": 225.0
   },
   {
    "body": "thorax",
    "diameter_mm": 122.0,
-   "height_above_lsj_mm": 241.9,
+   "height_above_lsj_mm": 241.2,
    "station_mm": 215.0
   },
   {
    "body": "thorax",
    "diameter_mm": 130.0,
-   "height_above_lsj_mm": 251.9,
+   "height_above_lsj_mm": 251.2,
    "station_mm": 205.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 138.0,
-   "height_above_lsj_mm": 261.9,
+   "diameter_mm": 134.0,
+   "height_above_lsj_mm": 261.2,
    "station_mm": 195.0
   },
   {
    "body": "thorax",
    "diameter_mm": 142.0,
-   "height_above_lsj_mm": 271.9,
+   "height_above_lsj_mm": 271.2,
    "station_mm": 185.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 150.0,
-   "height_above_lsj_mm": 281.9,
+   "diameter_mm": 146.0,
+   "height_above_lsj_mm": 281.2,
    "station_mm": 175.0
   },
   {
    "body": "thorax",
    "diameter_mm": 154.0,
-   "height_above_lsj_mm": 291.9,
+   "height_above_lsj_mm": 291.2,
    "station_mm": 165.0
   },
   {
    "body": "thorax",
    "diameter_mm": 158.0,
-   "height_above_lsj_mm": 301.9,
+   "height_above_lsj_mm": 301.2,
    "station_mm": 155.0
   },
   {
    "body": "thorax",
    "diameter_mm": 158.0,
-   "height_above_lsj_mm": 311.9,
+   "height_above_lsj_mm": 311.2,
    "station_mm": 145.0
   },
   {
    "body": "thorax",
    "diameter_mm": 162.0,
-   "height_above_lsj_mm": 321.9,
+   "height_above_lsj_mm": 321.2,
    "station_mm": 135.0
   },
   {
    "body": "thorax",
    "diameter_mm": 162.0,
-   "height_above_lsj_mm": 331.9,
+   "height_above_lsj_mm": 331.2,
    "station_mm": 125.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 162.0,
-   "height_above_lsj_mm": 341.9,
+   "diameter_mm": 158.0,
+   "height_above_lsj_mm": 341.2,
    "station_mm": 115.0
   },
   {
    "body": "thorax",
    "diameter_mm": 162.0,
-   "height_above_lsj_mm": 351.9,
+   "height_above_lsj_mm": 351.2,
    "station_mm": 105.0
   },
   {
    "body": "thorax",
    "diameter_mm": 158.0,
-   "height_above_lsj_mm": 361.9,
+   "height_above_lsj_mm": 361.2,
    "station_mm": 95.0
   },
   {
    "body": "thorax",
    "diameter_mm": 158.0,
-   "height_above_lsj_mm": 371.9,
+   "height_above_lsj_mm": 371.2,
    "station_mm": 85.0
   },
   {
    "body": "thorax",
    "diameter_mm": 158.0,
-   "height_above_lsj_mm": 381.9,
+   "height_above_lsj_mm": 381.2,
    "station_mm": 75.0
   },
   {
    "body": "thorax",
-   "diameter_mm": 152.56,
-   "height_above_lsj_mm": 391.9,
+   "diameter_mm": 154.0,
+   "height_above_lsj_mm": 391.2,
    "station_mm": 65.0
   },
   {
    "body": "thorax",
    "diameter_mm": 138.0,
-   "height_above_lsj_mm": 401.9,
+   "height_above_lsj_mm": 401.2,
    "station_mm": 55.0
   },
   {
    "body": "thorax",
    "diameter_mm": 122.0,
-   "height_above_lsj_mm": 411.9,
+   "height_above_lsj_mm": 411.2,
    "station_mm": 45.0
   },
   {
    "body": "thorax",
    "diameter_mm": 102.0,
-   "height_above_lsj_mm": 421.9,
+   "height_above_lsj_mm": 421.2,
    "station_mm": 35.0
   },
   {
    "body": "thorax",
    "diameter_mm": 90.0,
-   "height_above_lsj_mm": 431.9,
+   "height_above_lsj_mm": 431.2,
    "station_mm": 25.0
   },
   {
    "body": "thorax",
    "diameter_mm": 82.0,
-   "height_above_lsj_mm": 441.9,
+   "height_above_lsj_mm": 441.2,
    "station_mm": 15.0
   },
   {
    "body": "thorax",
    "diameter_mm": 78.0,
-   "height_above_lsj_mm": 451.9,
+   "height_above_lsj_mm": 451.2,
    "station_mm": 5.0
   }
  ],
  "required_skin_margin_mm": 5.0,
  "sim_stack_axis_x_mm": {
   "stance": {
-   "CJC": 26.078,
-   "LJC": -22.026,
-   "TJC": 4.241
+   "CJC": 7.428,
+   "LJC": -21.919,
+   "TJC": -14.377
   },
   "stance_lean": {
-   "CJC": 28.661,
-   "LJC": -21.541,
-   "TJC": 5.302
+   "CJC": 15.12,
+   "LJC": -20.48,
+   "TJC": -11.193
   },
   "zero": {
-   "CJC": -43.328,
-   "LJC": -43.328,
-   "TJC": -43.328
+   "CJC": -43.187,
+   "LJC": -43.187,
+   "TJC": -43.187
   }
  },
  "stations": "every 2 mm layer of the abdomen (LJC to TJC) and the thorax (TJC to CJC); the profile is reported every 10 mm",
  "sweep": [
   {
    "d_mm": -60.0,
-   "min_diameter_mm": 0.0,
+   "min_diameter_mm": 2.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 40.381067760000064,
-    "station_mm": 87.0
+    "height_above_lsj_mm": 96.18550296100011,
+    "station_mm": 31.0
    }
   },
   {
    "d_mm": -55.0,
-   "min_diameter_mm": 0.0,
+   "min_diameter_mm": 10.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 52.381067760000064,
-    "station_mm": 75.0
+    "height_above_lsj_mm": 96.18550296100011,
+    "station_mm": 31.0
    }
   },
   {
    "d_mm": -50.0,
-   "min_diameter_mm": 0.0,
+   "min_diameter_mm": 22.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 60.381067760000064,
-    "station_mm": 67.0
+    "height_above_lsj_mm": 96.18550296100011,
+    "station_mm": 31.0
    }
   },
   {
    "d_mm": -45.0,
-   "min_diameter_mm": 0.0,
+   "min_diameter_mm": 30.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 80.38106776000006,
-    "station_mm": 47.0
+    "height_above_lsj_mm": 96.18550296100011,
+    "station_mm": 31.0
    }
   },
   {
    "d_mm": -40.0,
-   "min_diameter_mm": 0.0,
+   "min_diameter_mm": 42.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
+    "height_above_lsj_mm": 96.18550296100011,
     "station_mm": 31.0
    }
   },
   {
    "d_mm": -35.0,
-   "min_diameter_mm": 10.0,
+   "min_diameter_mm": 50.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
+    "height_above_lsj_mm": 96.18550296100011,
     "station_mm": 31.0
    }
   },
   {
    "d_mm": -30.0,
-   "min_diameter_mm": 18.0,
+   "min_diameter_mm": 62.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
+    "height_above_lsj_mm": 96.18550296100011,
     "station_mm": 31.0
    }
   },
   {
    "d_mm": -25.0,
-   "min_diameter_mm": 30.0,
+   "min_diameter_mm": 70.0,
    "station": {
     "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
+    "height_above_lsj_mm": 96.18550296100011,
     "station_mm": 31.0
    }
   },
   {
    "d_mm": -20.0,
-   "min_diameter_mm": 38.0,
+   "min_diameter_mm": 66.0,
    "station": {
-    "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
-    "station_mm": 31.0
+    "body": "thorax",
+    "height_above_lsj_mm": 445.18601888500007,
+    "station_mm": 11.0
    }
   },
   {
    "d_mm": -15.0,
-   "min_diameter_mm": 50.0,
+   "min_diameter_mm": 58.0,
    "station": {
-    "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
-    "station_mm": 31.0
+    "body": "thorax",
+    "height_above_lsj_mm": 445.18601888500007,
+    "station_mm": 11.0
    }
   },
   {
    "d_mm": -10.0,
-   "min_diameter_mm": 58.0,
+   "min_diameter_mm": 46.0,
    "station": {
-    "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
-    "station_mm": 31.0
+    "body": "thorax",
+    "height_above_lsj_mm": 445.18601888500007,
+    "station_mm": 11.0
    }
   },
   {
    "d_mm": -5.0,
-   "min_diameter_mm": 70.0,
+   "min_diameter_mm": 38.0,
    "station": {
-    "body": "abdomen",
-    "height_above_lsj_mm": 96.38106776000006,
-    "station_mm": 31.0
+    "body": "thorax",
+    "height_above_lsj_mm": 445.18601888500007,
+    "station_mm": 11.0
    }
   },
   {
    "d_mm": 0.0,
-   "min_diameter_mm": 70.0,
+   "min_diameter_mm": 26.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
+    "height_above_lsj_mm": 445.18601888500007,
     "station_mm": 11.0
    }
   },
   {
    "d_mm": 5.0,
-   "min_diameter_mm": 58.0,
+   "min_diameter_mm": 18.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
+    "height_above_lsj_mm": 445.18601888500007,
     "station_mm": 11.0
    }
   },
   {
    "d_mm": 10.0,
-   "min_diameter_mm": 50.0,
+   "min_diameter_mm": 6.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
+    "height_above_lsj_mm": 445.18601888500007,
     "station_mm": 11.0
    }
   },
   {
    "d_mm": 15.0,
-   "min_diameter_mm": 38.0,
+   "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
+    "height_above_lsj_mm": 445.18601888500007,
     "station_mm": 11.0
    }
   },
   {
    "d_mm": 20.0,
-   "min_diameter_mm": 30.0,
+   "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
-    "station_mm": 11.0
+    "height_above_lsj_mm": 429.18601888500007,
+    "station_mm": 27.0
    }
   },
   {
    "d_mm": 25.0,
-   "min_diameter_mm": 18.0,
+   "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
-    "station_mm": 11.0
+    "height_above_lsj_mm": 425.18601888500007,
+    "station_mm": 31.0
    }
   },
   {
    "d_mm": 30.0,
-   "min_diameter_mm": 10.0,
+   "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
-    "station_mm": 11.0
+    "height_above_lsj_mm": 417.18601888500007,
+    "station_mm": 39.0
    }
   },
   {
@@ -531,8 +531,8 @@
    "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 445.88746618200014,
-    "station_mm": 11.0
+    "height_above_lsj_mm": 413.18601888500007,
+    "station_mm": 43.0
    }
   },
   {
@@ -540,8 +540,8 @@
    "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 433.88746618200014,
-    "station_mm": 23.0
+    "height_above_lsj_mm": 405.18601888500007,
+    "station_mm": 51.0
    }
   },
   {
@@ -549,8 +549,8 @@
    "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 425.88746618200014,
-    "station_mm": 31.0
+    "height_above_lsj_mm": 401.18601888500007,
+    "station_mm": 55.0
    }
   },
   {
@@ -558,8 +558,8 @@
    "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 419.88746618200014,
-    "station_mm": 37.0
+    "height_above_lsj_mm": 393.18601888500007,
+    "station_mm": 63.0
    }
   },
   {
@@ -567,8 +567,8 @@
    "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 413.88746618200014,
-    "station_mm": 43.0
+    "height_above_lsj_mm": 387.18601888500007,
+    "station_mm": 69.0
    }
   },
   {
@@ -576,8 +576,8 @@
    "min_diameter_mm": 0.0,
    "station": {
     "body": "thorax",
-    "height_above_lsj_mm": 407.88746618200014,
-    "station_mm": 49.0
+    "height_above_lsj_mm": 377.18601888500007,
+    "station_mm": 79.0
    }
   }
  ]

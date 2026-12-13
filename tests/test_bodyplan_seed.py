@@ -3,7 +3,8 @@ read the real repo: bodyplan/, the trunk records and ledgers, and the model thro
 
 G3's expected table is the brief's appendix, hand-computed from the rules at main ca212b1 (ledger inputs 6d12bde747a3): thorax 14.4257 l
 and 17.095 kg, abdomen 4.0163 l and 2.665 kg, pelvis 5.1156 l and 9.49 kg. If the ledgers move, these numbers move with them, and the
-first test below says so before the table is compared.
+first test below says so before the table is compared. Memo 113b's ledgers (14.3916, 4.0117, 5.1020 l) carry the appendix's claims over the
+new usable volumes (on_live_ledgers, hand-checked on two rows below).
 
 Memo 110 brings every segment into scope. The brief's appendix still holds for the plans that keep the brief's shoulder split
 (pitch-roll-thorax): the two hip splits put the same parts in the pelvis, and the new splits touch no trunk segment. G2 becomes 288 plans."""
@@ -19,7 +20,18 @@ sys.path.insert(0, str(ROOT / "tools"))
 from bodyplan import com, level0, load, render, validate  # noqa: E402
 from testkit.attest import json_differences  # noqa: E402
 
-LEDGERS = {"thorax": (14.4257, 17.095), "abdomen": (4.0163, 2.665), "pelvis": (5.1156, 9.49)}
+LEDGERS = {"thorax": (14.3916, 17.095), "abdomen": (4.0117, 2.665), "pelvis": (5.1020, 9.49)}
+# Memo 113b (record 0048: the hip line 21 mm forward in the sculpt, the abdomen tilt 3.4 deg, k 1.051120): the trunk ledgers rebuilt, usable volume
+# thorax 14.4257 -> 14.3916, abdomen 4.0163 -> 4.0117, pelvis 5.1156 -> 5.1020 l; masses unchanged. The claims (litres) do not move, so each fill is the
+# appendix's claims over the new usable volume. Hand-checked on rows 1 and 4: thorax 73.854 % x 14.4257 - 1.11 = 9.5440 l / 14.3916 = 66.316 %;
+# abdomen 59.756 % x 4.0163 + 0.01 = 2.4100 l / 4.0117 = 60.074 %; pelvis 65.686 % x 5.1156 = 3.3602 l / 5.1020 = 65.861 %; row 4: 79.964 % x 14.4257
+# - 1.11 = 10.4254 l / 14.3916 = 72.441 %, 19.919 % x 4.0163 + 0.01 = 0.8100 l / 4.0117 = 20.191 %, 79.734 % x 5.1156 = 4.0789 l / 5.1020 = 79.947 %.
+APPENDIX_LEDGERS = {"thorax": 14.4257, "abdomen": 4.0163, "pelvis": 5.1156}   # the usable volumes the brief's appendix was computed on (inputs 6d12bde747a3)
+
+
+def on_live_ledgers(t, a, pv):
+    """Fills on the appendix's ledgers -> the same claims over the live ledgers' usable volumes."""
+    return tuple(x * APPENDIX_LEDGERS[s] / LEDGERS[s][0] for x, s in ((t, "thorax"), (a, "abdomen"), (pv, "pelvis")))
 
 # (spine modules, battery, compute) -> (thorax, abdomen, pelvis fill %, band): the brief's appendix, moved by the frame allowances Joe chose
 # (memo 109b, 2026-12-11: bone-sized ribs 7 mm under the skin): the thorax frame 1.5 -> 1.06 l takes 0.44 / 14.4257 = 3.0501 points off every
@@ -30,7 +42,11 @@ LEDGERS = {"thorax": (14.4257, 17.095), "abdomen": (4.0163, 2.665), "pelvis": (5
 # Joe's choice of 2026-12-12 (memo 112c): the ribcage fit re-anchored with T12/L1 45 mm higher; the frame 1.06 -> 0.99 l takes a further
 # 0.07 / 14.4257 = 0.4852 points off every thorax fill and the lower ribs 0.04 -> 0.01 l take 0.03 / 4.0163 = 0.7470 off every abdomen fill
 # (row 1: 66.645 - 0.485 = 66.160, 60.752 - 0.747 = 60.005).
-D_T, D_A = -(0.44 + 0.6 + 0.07) / 14.4257 * 100, 0.01 / 4.0163 * 100
+# Joe's ruling on memo 113b (memo 113c): the frame 0.99 -> 0.98 l, to the cover's frame_l at the hip line 21 mm forward (0.9775 l), takes a further
+# 0.01 / 14.4257 = 0.0693 points off every thorax fill on the appendix's ledger, 0.01 / 14.3916 = 0.0695 on the live one (row 1: 73.854 % x 14.4257
+# - 1.12 = 9.5340 l / 14.3916 = 66.247 %, was 66.316).
+D_T, D_A = -(0.44 + 0.6 + 0.07 + 0.01) / 14.4257 * 100, 0.01 / 4.0163 * 100
+FRAME_ROUNDING_L = 0.005        # the thorax frame allowance is written to 0.01 l: it is the cover's frame_l to within half of that
 APPENDIX = {
     ("all-thorax", "abdomen", "carrier-thorax"): (73.854, 59.756, 65.686),
     ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"): (68.873, 59.756, 79.734),
@@ -43,7 +59,7 @@ APPENDIX = {
 }
 ALL_PELVIS_THORAX = (66.535, 71.710, 55.443, 60.619)   # the four all-pelvis plans' thorax fills on main b53e159 (they were a 55.4 to 71.7 range)
 BANDS = ["clear", "tight", "tight", "clear", "tight", "tight", "tight", "tight"]
-EXPECTED = {k: (t + D_T, a + D_A, pv, b) for (k, (t, a, pv)), b in zip(APPENDIX.items(), BANDS)}
+EXPECTED = {k: (*on_live_ledgers(t + D_T, a + D_A, pv), b) for (k, (t, a, pv)), b in zip(APPENDIX.items(), BANDS)}
 # ranks 1 to 8 (then the four all-pelvis plans): by band, then worst-segment fill (66.645, 71.821 clear; 77.736; four plans tie on the
 # pelvis's 79.734 and go by mean fill; 82.912), as level 0 ranks (memo 109c)
 ORDER = [("all-thorax", "abdomen", "carrier-thorax"), ("all-thorax", "abdomen", "devkit-thorax"),
@@ -112,8 +128,8 @@ def test_g3_the_fills_match_the_appendix(fresh):
         assert p["band"] == b
     for p in plans[8:]:
         assert key(p)[0] == "all-pelvis" and p["band"] == "over"
-        assert abs(p["segments"]["seg.pelvis"]["fill_pct"] - 117.604) <= TOL_PP
-        assert any(abs(p["segments"]["seg.thorax"]["fill_pct"] - (t + D_T)) <= TOL_PP for t in ALL_PELVIS_THORAX)
+        assert abs(p["segments"]["seg.pelvis"]["fill_pct"] - on_live_ledgers(0, 0, 117.604)[2]) <= TOL_PP          # 117.918 on the memo 113b ledgers
+        assert any(abs(p["segments"]["seg.thorax"]["fill_pct"] - on_live_ledgers(t + D_T, 0, 0)[0]) <= TOL_PP for t in ALL_PELVIS_THORAX)
 
 
 def test_g3_the_appendix_masses(fresh):
@@ -135,15 +151,15 @@ def test_memo110_new_segments_match_hand_sums(fresh):
     hand = {"sp.shoulder.pitch-roll-thorax": 0.02 + 0.5 * cyl_l(98, 38.5) + cyl_l(38, 94) + elbow,
             "sp.shoulder.chest-bowden": 0.02 + cyl_l(38, 94) + elbow, "sp.shoulder.chest-bowden-yaw-chest": 0.02 + elbow}
     for sid, vol in hand.items():
-        assert abs(ua[sid] - vol / 0.8351 * 100) <= TOL_PP, (sid, ua[sid])
+        assert abs(ua[sid] - vol / 0.8346 * 100) <= TOL_PP, (sid, ua[sid])       # the upper arm's usable 0.8351 -> 0.8346 l (memo 113b)
     # the thorax: what the memo 86 split adds over the brief's (two AK10-9 and two AKE90-8 in place of one and a half AK80-9 pairs)
     cb = reach["jnt.shoulder"]["sp.shoulder.chest-bowden"]["segments"]["seg.thorax"]["adds_pct"]
     pr = reach["jnt.shoulder"]["sp.shoulder.pitch-roll-thorax"]["segments"]["seg.thorax"]["adds_pct"]
     delta = 2 * cyl_l(98, 61.7) + 2 * cyl_l(107.5, 43.5) - 3 * cyl_l(98, 38.5)
-    assert abs((cb - pr) - delta / 14.4257 * 100) <= TOL_PP
+    assert abs((cb - pr) - delta / LEDGERS["thorax"][0] * 100) <= TOL_PP          # 14.4257 before memo 113b
     shank = {sid: c["segments"]["seg.shank"]["fill_max_pct"] for sid, c in reach["jnt.ankle"].items()}
-    assert abs(shank["sp.ankle.ro60-stack-4"] - (0.02 + cyl_l(80.5, 96) + 0.12) / 1.9425 * 100) <= TOL_PP
-    assert abs(shank["sp.ankle.ro60-stack-3"] - (0.02 + cyl_l(80.5, 77) + 0.12) / 1.9425 * 100) <= TOL_PP
+    assert abs(shank["sp.ankle.ro60-stack-4"] - (0.02 + cyl_l(80.5, 96) + 0.12) / 1.9402 * 100) <= TOL_PP     # the shank's usable 1.9425 -> 1.9402 l (memo 113b)
+    assert abs(shank["sp.ankle.ro60-stack-3"] - (0.02 + cyl_l(80.5, 77) + 0.12) / 1.9402 * 100) <= TOL_PP
 
 
 def test_the_model_is_read_and_the_centre_of_mass_shift_is_reported(fresh):
@@ -179,6 +195,14 @@ def test_the_zones_read_joes_cover_and_rib_size_and_split_the_whole_cage_room():
     assert u["inside-cage"] == cover["volumes"]["t0"]["cavity_l"]
     assert sum(u.values()) - u["inside-cage"] == pytest.approx(cover["volumes"]["t0"]["outside_cage_l"], abs=2e-4)
     assert z["zones"]["breast"]["banded"] is False
+
+
+def test_the_thorax_frame_allowance_is_the_covers_frame_volume():
+    """The allowance cites data/skeleton/cage_cover.json#/cover/7/volumes/t0/frame_l: it follows the cover when the cage is refit (memo 113c)."""
+    frame_l = json.loads((ROOT / "data" / "skeleton" / "cage_cover.json").read_text(encoding="utf-8"))["cover"]["7"]["volumes"]["t0"]["frame_l"]
+    frame = next(t for t in load.load(ROOT).allowances.data["segments"]["seg.thorax"] if t["id"] == "frame")
+    assert "cage_cover.json#/cover/7/volumes/t0/frame_l" in frame["source"]
+    assert abs(frame["volume_l"] - frame_l) <= FRAME_ROUNDING_L, (frame["volume_l"], frame_l)
 
 
 def test_g2_the_leaders_zone_fills_equal_the_hand_sums(fresh):

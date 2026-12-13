@@ -86,7 +86,7 @@ def find_features(inp: Inputs) -> dict:
             "kjc_estimates_mm": kjc_est, "hjc_estimates_mm": hjc_est, "ajc_estimates_mm": ajc_est}
 
 
-def make_registration(inp: Inputs, feats: dict, knee_source="chords", hip_target=register.HIP_LATERAL_TARGET) -> register.Registration:
+def make_registration(inp: Inputs, feats: dict, knee_source="chords", hip_target=register.HIP_LATERAL_TARGET, hip_ap_target=register.HIP_AP_TARGET) -> register.Registration:
     """Mesh nodes. AJC: the ANSUR lateral-malleolus ratio (ANSUR gives no offset from the Ruler ankle loop to the ankle joint, see memo 29). KJC: the
     mean of the Ruler upper-leg chord's lower end and the lower-leg chord's upper end ('chords', the trial's anchor, Joe's decision after memo 29), the
     Ruler knee loop plus the ANSUR epicondyle-above-midpatella offset ('ruler', assumes the loop sits at the midpatella), the ANSUR ratio ('ansur'), or
@@ -113,7 +113,7 @@ def make_registration(inp: Inputs, feats: dict, knee_source="chords", hip_target
         if not area > 0:
             raise StopAndAsk(f"no right-side section at the mesh {n.upper()} height {z:.1f} mm")
         cent[n] = c
-    reg = register.make_registration(inp.sheet, nodes, cent, sig, hip_target=hip_target)
+    reg = register.make_registration(inp.sheet, nodes, cent, sig, hip_target=hip_target, hip_ap_target=hip_ap_target)
     reg.knee_source = knee_source
     return reg
 
@@ -215,8 +215,9 @@ def build_profile(inp: Inputs, feats: dict, reg: register.Registration, name="th
 
 def legs_hash_extra(reg: register.Registration, voxel) -> dict:
     """The `extra` of the leg segments' inputs hash: the knee anchor, the voxel and the hip's lateral shear target (adr-0039 D2 moved the thigh's
-    sections, so a thigh cache built under the old target must not carry the new hash)."""
-    return {"knee": reg.knee_source, "voxel": voxel, "hip": reg.hip_target}
+    sections, so a thigh cache built under the old target must not carry the new hash), and the HJC's AP offset from the hip-plane section centroid
+    (adr-0048 D1 re-shears the thigh in x)."""
+    return {"knee": reg.knee_source, "voxel": voxel, "hip": reg.hip_target, "hip_ap_mm": reg.hip_ap_offset_mm}
 
 
 def inputs_hash(inp: Inputs, extra: dict) -> str:

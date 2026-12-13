@@ -162,8 +162,10 @@ def test_the_trunk_example_poses_are_in_the_model_frame_and_their_margins_are_un
             assert rows[0, 0] == pytest.approx(10.0 + HJC_X, abs=1e-6), (name, kind)
     def binding(out):
         return float(out.split("binds at pose")[1].split("margin ")[1].split(" mm")[0])
-    want = {("pelvis", "pelvis_box"): (37.12, -11.63), ("thorax", "thorax_box"): (17.76, -34.11)}   # adr-0039 D2 (memo 97): the pelvis is no longer translated 11.85 mm at the hip, so its voxel phase moved (was 37.11, -11.75 at memo 96); memo 55 printed (37.12, -11.64), (17.51, -34.40)
+    want = {("pelvis", "pelvis_box"): (16.13, -16.29), ("thorax", "thorax_box"): (9.01, -35.38)}   # adr-0039 D2 (memo 97): the pelvis is no longer translated 11.85 mm at the hip, so its voxel phase moved (was 37.11, -11.75 at memo 96); memo 55 printed (37.12, -11.64), (17.51, -34.40)
     # memo 104b, k 1.054395 -> 1.052736: (37.12, -11.67), (17.94, -33.96) -> (37.12, -11.63), (17.76, -34.11): the HJC x moves the poses 0.144 mm (voxel phase) and the thorax re-conforms (stretch 1.0107 -> 1.0079)
+    # memo 113b, adr-0048 D1: the trunk bodies sit 21 mm further back relative to the model, and these poses are in the model frame: (37.12, -11.63), (17.76, -34.11) -> (16.13, -16.29), (9.01, -35.38).
+    #   The same poses moved -21 mm in x (held to the sculpt) give (37.12, -11.59), (17.56, -34.31): the rest is k 1.052736 -> 1.051120 and the thorax re-conform.
     for (body, name), (ok, bad) in want.items():
         for kind, margin in (("feasible", ok), ("infeasible", bad)):
             r = cli("check", "--segment", body, "--shapes", str(EX / f"{name}_shapes.yaml"), "--poses", str(EX / f"{name}_{kind}_poses.csv"))
@@ -171,5 +173,6 @@ def test_the_trunk_example_poses_are_in_the_model_frame_and_their_margins_are_un
     u = ("check", "--segment", "pelvis,abdomen", "--shapes", str(EX / "trunk_union_shapes.yaml"))
     ok, bad = cli(*u, "--poses", str(EX / "trunk_union_feasible_poses.csv")), cli(*u, "--poses", str(EX / "trunk_union_infeasible_poses.csv"))
     assert ok.returncode == 0 and bad.returncode == 1
-    assert abs(binding(ok.stdout) - 39.38) <= 0.01 and abs(float(bad.stdout.split("slab overrun ")[-1].split(" mm")[0]) - 37.10) <= 0.01   # memo 55: 39.42 / 37.32 at the old k (memo 96); 39.35 / 36.94 at k 1.054395 (memo 104b)
+    assert abs(binding(ok.stdout) - 54.44) <= 0.01 and abs(float(bad.stdout.split("slab overrun ")[-1].split(" mm")[0]) - 37.25) <= 0.01   # memo 55: 39.42 / 37.32 at the old k (memo 96); 39.35 / 36.94 at k 1.054395 (memo 104b);
+    #   39.38 / 37.10 at k 1.052736; memo 113b (adr-0048 D1, the bodies 21 mm further back; k 1.051120): 54.44 / 37.25, and 39.40 / 37.25 with the poses moved -21 mm in x
     assert "frame:" in ok.stdout and "frame:" in bad.stdout

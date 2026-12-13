@@ -38,7 +38,8 @@
 
     hip [--no-alternative]
                     brief 8, item 6b (report only): the model's HJC in the thigh and the pelvis frames (signed skin distance, lateral skin distance, the lateral step of the pelvis and thigh sections at the
-                    hip plane), the hip-plane section centroid (adr-0039 D3), the thigh's shear, and the volumes under the status-quo shear target (adr-0039's rejected option);
+                    hip plane), the hip-plane section centroid (adr-0039 D3), the thigh's shear, the volumes under the status-quo shear target (adr-0039's rejected option), and the
+                    HJC's AP target with the thigh's shear and lean under the pre-0048 target (adr-0048);
                     writes <out>/hip_registration.json. Needs `build`
 
 Defaults: mesh data/makehuman/freyja-body-v3.obj (the baseline since adr-0042; v1 and v2 are historical), sheet values from params/snapshot.csv, out data/envelope, cache data/envelope/cache (gitignored).
@@ -108,7 +109,7 @@ def cmd_build(args, root):
         print(f"built {name}_R: L {res.seg.length:.1f} mm, skin volume {res.seg.volume() / 1e6:.3f} l, inputs {sha}")
     from . import bodies, masses
     tb = bodies.build(inp, feats, reg, masses.load_dumas_table1(root), args.voxel)
-    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "hip": reg.hip_target, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})      # the trunk's ledgers also depend on the sheet's SJC
+    sha = trial.inputs_hash(inp, {"knee": reg.knee_source, "voxel": args.voxel, "hip": reg.hip_target, "hip_ap_mm": reg.hip_ap_offset_mm, "sjc_mm": [round(v, 6) for v in inp.sheet.sjc_mm]})      # the trunk's ledgers also depend on the sheet's SJC
     for name in bodies.BODIES:
         res, rows = tb.results[name], tb.rows[name]
         hdr = bodies.body_header(name, tb, rows, sha, _label(p["mesh"], root))
@@ -313,6 +314,9 @@ def cmd_hip(args, root):
     r = res["registration"]
     print(f"hip lateral target: {r['hip_target']}; thigh shear {r['thigh_shear_mm']['adr_0039']:.2f} mm ({r['thigh_shear_deg']['adr_0039']:.3f} deg), "
           f"status quo {r['thigh_shear_mm']['status_quo']:.2f} mm ({r['thigh_shear_deg']['status_quo']:.3f} deg)")
+    print(f"hip AP target: {r['hip_ap_target']}, the HJC {r['hip_ap_offset_mm']:.1f} mm anterior of the hip-plane section centroid (x {r['hip_section_centroid_x_mm']:.2f} -> "
+          f"{r['hjc_sculpt_x_mm']:.2f} mm); hip-to-knee lean in x {r['thigh_lean_x_mm']['adr_0048']:.2f} mm, {r['thigh_lean_x_mm']['section_centroid']:.2f} on the centroid; "
+          f"thigh shear on the centroid {r['thigh_shear_mm']['section_centroid_ap']:.2f} mm")
     if "status_quo_shear_target" in res:
         a = res["status_quo_shear_target"]
         print(f"status-quo shear target (the sheet's lateral offset at the hip, y {a['target_lateral_y_mm']:.2f} mm): thigh {a['thigh_volume_l']:.4f} l, pelvis {a['pelvis_volume_l']:.4f} l")

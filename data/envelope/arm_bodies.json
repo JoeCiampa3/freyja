@@ -3,129 +3,129 @@
   "forearm_hand": {
    "ansur_scaled_mm": 458.8867921885658,
    "compared_with": "elbow to wrist plus the hand's extent along the forearm axis",
-   "mesh_node_to_node_mm": 433.23352493383265,
+   "mesh_node_to_node_mm": 433.19777818003575,
    "sd_mm": 15.993205350956694
   },
   "hand_length": {
    "ansur_scaled_mm": 188.9467895127978,
    "compared_with": "wrist to fingertip",
-   "mesh_node_to_node_mm": 179.53251645632963,
+   "mesh_node_to_node_mm": 179.54530350565798,
    "sd_mm": 8.022908312104828
   },
   "radiale_stylion": {
    "ansur_scaled_mm": 251.7343068174696,
    "compared_with": "elbow to wrist",
-   "mesh_node_to_node_mm": 259.47306087472236,
-   "mesh_over_ansur": 1.0307417536969408,
+   "mesh_node_to_node_mm": 259.4555930709999,
+   "mesh_over_ansur": 1.0306723638551536,
    "sd_mm": 11.5636423073561
   },
   "shoulder_elbow": {
    "ansur_scaled_mm": 348.7240450359619,
    "compared_with": "SJC to elbow (the ANSUR length runs acromion to olecranon: expect it longer)",
-   "mesh_node_to_node_mm": 254.98499323884334,
+   "mesh_node_to_node_mm": 255.15320197945758,
    "sd_mm": 10.348447801933938
   }
  },
  "closure": {
-  "arms_and_girdles_raster_l": 4.011565786600662,
-  "arms_built_minus_raster_l": -0.029448802321772494,
-  "arms_built_unconformed_l": 3.9821169842788895,
+  "arms_and_girdles_raster_l": 4.015813241280631,
+  "arms_built_minus_raster_l": -0.03079476107900936,
+  "arms_built_unconformed_l": 3.9850184802016213,
   "built_l": {
-   "abdomen": 4.456096936507624,
-   "foots": 1.1317418657244993,
-   "forearms": 1.2576855103406326,
-   "hands": 0.5114032811876319,
-   "head_neck": 3.78925776569146,
-   "pelvis": 5.554256685228646,
-   "shanks": 4.952386892388387,
-   "thighs": 12.863054927241674,
-   "thorax": 15.877983534328465,
-   "upper_arms": 2.2229130027006136
+   "abdomen": 4.4508805650817775,
+   "foots": 1.1317408668925861,
+   "forearms": 1.2549369970282425,
+   "hands": 0.5113096456985946,
+   "head_neck": 3.7866374990509075,
+   "pelvis": 5.539533658399377,
+   "shanks": 4.9461640779941,
+   "thighs": 12.84629465717126,
+   "thorax": 15.84159027635797,
+   "upper_arms": 2.2219378356533124
   },
-  "conform_effect_arms_l": 0.009884809949988638,
-  "conform_effect_l": -0.020934591852945994,
+  "conform_effect_arms_l": 0.00316599817852814,
+  "conform_effect_l": -0.1035100464001315,
   "mesh_volume_l": 52.715497547002386,
   "raster_minus_mesh_l": 0.0022384529976164913,
   "raster_total_l": 52.717736,
-  "relative_difference": -0.0018726399305011782,
+  "relative_difference": -0.003499378290222487,
   "remainder_l": {},
-  "share_denominator_l": 52.61678040133963,
+  "share_denominator_l": 52.53102607932813,
   "shares": {
-   "abdomen": 0.08468965418481156,
-   "foots": 0.021509143225640712,
-   "forearms": 0.02390274548817912,
-   "hands": 0.009719395167983548,
-   "head_neck": 0.0720161464990546,
-   "pelvis": 0.10556055773202029,
-   "shanks": 0.09412181540971477,
-   "thighs": 0.24446678092288174,
-   "thorax": 0.3017665355656046,
-   "upper_arms": 0.04224722580410902
+   "abdomen": 0.08472860511729613,
+   "foots": 0.021544236832220297,
+   "forearms": 0.023889443833309817,
+   "hands": 0.00973347912386969,
+   "head_neck": 0.07208382896105307,
+   "pelvis": 0.10545260718939735,
+   "shanks": 0.09415700486270344,
+   "thighs": 0.24454680625830189,
+   "thorax": 0.3015663591347954,
+   "upper_arms": 0.04229762868705288
   },
-  "sum_l": 52.61678040133963,
+  "sum_l": 52.53102607932813,
   "tolerance": 0.005,
   "within_tolerance": true
  },
  "design": {
   "forearm": {
-   "axial_stretch": 1.002130298730875,
-   "conform_volume_change_l": 0.0013367751927625404,
+   "axial_stretch": 1.0006591191385623,
+   "conform_volume_change_l": 0.0004133040795867293,
    "inner_volume_l": {
-    "t10": 0.2633782797297293,
-    "t3": 0.5037261800839287,
-    "t5": 0.42654085481737797,
-    "t8": 0.32354332012409337
+    "t10": 0.26288067746113664,
+    "t3": 0.502690911267922,
+    "t5": 0.42568734466491853,
+    "t8": 0.32290114279548443
    },
-   "length_mm": 260.025816007,
+   "length_mm": 259.626605218,
    "min_inscribed_radius": {
     "from_station_mm": 15.0,
     "r_mm": 16.25,
-    "station_mm": 260.0,
-    "to_station_mm": 260.025816007
+    "station_mm": 259.6,
+    "to_station_mm": 259.626605218
    },
    "min_inscribed_radius_inner": {
     "t10": {
      "r_mm": 6.25,
-     "station_mm": 260.0
+     "station_mm": 259.6
     },
     "t3": {
      "r_mm": 13.25,
-     "station_mm": 260.0
+     "station_mm": 259.6
     },
     "t5": {
      "r_mm": 11.25,
-     "station_mm": 260.0
+     "station_mm": 259.6
     },
     "t8": {
      "r_mm": 8.25,
-     "station_mm": 260.0
+     "station_mm": 259.6
     }
    },
    "pinch_stations": [],
    "required_density_inner_kg_per_l": {
-    "t10": 3.2083131565257124,
-    "t3": 1.6774986756876717,
-    "t5": 1.981052906085125,
-    "t8": 2.6117059059538135
+    "t10": 3.2143861167769616,
+    "t3": 1.6809534070721155,
+    "t5": 1.9850249498611359,
+    "t8": 2.616899998199129
    },
-   "required_density_skin_kg_per_l": 1.3437381492470872,
+   "required_density_skin_kg_per_l": 1.3466811513263295,
    "sheet_mass_kg": 0.845,
-   "skin_volume_l": 0.6288427551703163,
-   "unconformed_skin_volume_l": 0.6275059799775538
+   "skin_volume_l": 0.6274684985141212,
+   "unconformed_skin_volume_l": 0.6270551944345345
   },
   "hand": {
    "axial_stretch": 1.0,
    "conform_volume_change_l": 0.0,
    "inner_volume_l": {
-    "t10": 0.04353094985365043,
-    "t3": 0.16619281501150227,
-    "t5": 0.11894314923673062,
-    "t8": 0.06813825044483572
+    "t10": 0.04352575880908293,
+    "t3": 0.1661876651244799,
+    "t5": 0.11893826498969964,
+    "t8": 0.06813562423243276
    },
    "length_mm": 174.0,
    "min_inscribed_radius": {
     "from_station_mm": 0.0,
-    "r_mm": 6.91,
+    "r_mm": 6.86,
     "station_mm": 150.0,
     "to_station_mm": 154.0
    },
@@ -135,7 +135,7 @@
      "station_mm": 100.0
     },
     "t3": {
-     "r_mm": 3.87,
+     "r_mm": 3.78,
      "station_mm": 150.0
     },
     "t5": {
@@ -149,67 +149,67 @@
    },
    "pinch_stations": [],
    "required_density_inner_kg_per_l": {
-    "t10": 7.465952410701787,
-    "t3": 1.9555598716918456,
-    "t5": 2.732397805889247,
-    "t8": 4.769714483102525
+    "t10": 7.4668428280721715,
+    "t3": 1.955620471330195,
+    "t5": 2.7325100128890045,
+    "t8": 4.769898326480717
    },
-   "required_density_skin_kg_per_l": 1.2710125724858568,
+   "required_density_skin_kg_per_l": 1.2712453314114873,
    "sheet_mass_kg": 0.325,
-   "skin_volume_l": 0.25570164059381595,
-   "unconformed_skin_volume_l": 0.25570164059381595
+   "skin_volume_l": 0.2556548228492973,
+   "unconformed_skin_volume_l": 0.2556548228492973
   },
   "upper_arm": {
-   "axial_stretch": 1.0032546165506269,
-   "conform_volume_change_l": 0.0036056297822317784,
+   "axial_stretch": 1.0010539699304424,
+   "conform_volume_change_l": 0.0011696950096773406,
    "inner_volume_l": {
-    "t10": 0.5967910087915044,
-    "t3": 0.9426943969298657,
-    "t5": 0.8350714611379537,
-    "t8": 0.6869272920417799
+    "t10": 0.5966363642597285,
+    "t3": 0.9421229707912903,
+    "t5": 0.834641440014697,
+    "t8": 0.6867223167662995
    },
-   "length_mm": 293.814871618,
+   "length_mm": 293.422125782,
    "min_inscribed_radius": {
     "from_station_mm": 38.0,
-    "r_mm": 17.25,
+    "r_mm": 17.31,
     "station_mm": 40.0,
-    "to_station_mm": 278.814871618
+    "to_station_mm": 278.422125782
    },
    "min_inscribed_radius_inner": {
     "t10": {
-     "r_mm": 12.25,
+     "r_mm": 12.5,
      "station_mm": 40.0
     },
     "t3": {
-     "r_mm": 15.76,
+     "r_mm": 16.24,
      "station_mm": 40.0
     },
     "t5": {
-     "r_mm": 14.76,
+     "r_mm": 15.15,
      "station_mm": 40.0
     },
     "t8": {
-     "r_mm": 13.25,
+     "r_mm": 13.58,
      "station_mm": 40.0
     }
    },
    "pinch_stations": [
     {
-     "prominence_mm": 8.719999999999999,
-     "r_mm": 27.03,
-     "station_mm": 130.0
+     "prominence_mm": 16.49,
+     "r_mm": 20.26,
+     "station_mm": 110.0
     }
    ],
    "required_density_inner_kg_per_l": {
-    "t10": 2.396148700188589,
-    "t3": 1.5169285026591588,
-    "t5": 1.7124282969164528,
-    "t8": 2.0817341464910455
+    "t10": 2.3967697674181494,
+    "t3": 1.5178485657758043,
+    "t5": 1.7133105683978733,
+    "t8": 2.0823555097695294
    },
-   "required_density_skin_kg_per_l": 1.286600058808145,
+   "required_density_skin_kg_per_l": 1.2871647235617099,
    "sheet_mass_kg": 1.43,
-   "skin_volume_l": 1.1114565013503068,
-   "unconformed_skin_volume_l": 1.107850871568075
+   "skin_volume_l": 1.1109689178266562,
+   "unconformed_skin_volume_l": 1.1097992228169788
   }
  },
  "generated_by": "fy envelope gates",
@@ -219,110 +219,110 @@
    "y_lateral": 78.0,
    "z_axial": 172.0
   },
-  "volume_l": 0.25570164059381595,
+  "volume_l": 0.2556548228492973,
   "wrist_section": {
-   "area_mm2": 1232.7880112994076,
+   "area_mm2": 1232.5805795708684,
    "cheb_r_mm": 16.25,
-   "perimeter_mm": 111.87355335911414,
+   "perimeter_mm": 108.66031065492609,
    "width_x_mm": 46.0,
    "width_y_mm": 32.5
   }
  },
- "inputs": "mesh, snapshot, ANSUR II ratios (inputs sha256:848279e9c47e)",
+ "inputs": "mesh, snapshot, ANSUR II ratios (inputs sha256:b5e2dc9a6c00)",
  "interface_sections": {
   "elbow": {
-   "lower_side_area_mm2": 1586.4334941057236,
-   "relative": -0.07601363132750205,
-   "upper_side_area_mm2": 1716.9446951744226
+   "lower_side_area_mm2": 1585.5585815631257,
+   "relative": -0.056329581150032,
+   "upper_side_area_mm2": 1680.2037553486246
   },
   "wrist": {
-   "lower_side_area_mm2": 1232.7880112994076,
-   "relative": -0.0039367676418301575,
-   "upper_side_area_mm2": 1237.6603926849043
+   "lower_side_area_mm2": 1232.5805795708684,
+   "relative": -0.005120137617593711,
+   "upper_side_area_mm2": 1238.9240411593496
   }
  },
  "joint_zone_volumes_l": {
   "forearm": {
    "slab_l": {
-    "elbow": 0.07699458099595408,
-    "wrist": 0.03191747552591066
+    "elbow": 0.07700723641207464,
+    "wrist": 0.03156274977958433
    },
-   "with_zones_l": 0.6288427551703163,
-   "without_all_l": 0.5199306986484515,
+   "with_zones_l": 0.6274684985141212,
+   "without_all_l": 0.5188985123224623,
    "zone_h_mm": 25.0
   },
   "hand": {
    "slab_l": {
-    "wrist": 0.04065188369481738
+    "wrist": 0.040673899599552046
    },
-   "with_zones_l": 0.25570164059381595,
-   "without_all_l": 0.21504975689899858,
+   "with_zones_l": 0.2556548228492973,
+   "without_all_l": 0.21498092324974527,
    "zone_h_mm": 25.0
   },
   "upper_arm": {
-   "girdle_l": 0.26584026082724044,
+   "girdle_l": 0.2674767016544212,
    "slab_l": {
-    "elbow": 0.08144193028274935,
-    "sjc_sphere": 0.033376
+    "elbow": 0.08100910675031782,
+    "sjc_sphere": 0.033384
    },
-   "with_zones_l": 1.1114565013503068,
-   "without_all_l": 0.9966385710675575,
-   "without_girdle_and_zones_l": 0.730798310240317,
-   "without_girdle_l": 0.8456162405230664,
+   "with_zones_l": 1.1109689178266562,
+   "without_all_l": 0.9965758110763384,
+   "without_girdle_and_zones_l": 0.7290991094219171,
+   "without_girdle_l": 0.8434922161722349,
    "zone_h_mm": 25.0
   }
  },
  "left_right": {
   "bodies": {
    "forearm": {
-    "left_l": 0.6287712517674403,
-    "left_minus_right_percent": -0.011370633165141112,
-    "right_l": 0.6288427551703163
+    "left_l": 0.6273928557464383,
+    "left_minus_right_percent": -0.012055229523399217,
+    "right_l": 0.6274684985141212
    },
    "hand": {
-    "left_l": 0.25565005815933806,
-    "left_minus_right_percent": -0.02017289930487058,
-    "right_l": 0.25570164059381595
+    "left_l": 0.25565232331551957,
+    "left_minus_right_percent": -0.000977698660199653,
+    "right_l": 0.2556548228492973
    },
    "upper_arm": {
-    "left_l": 1.1115657209263863,
-    "left_minus_right_percent": 0.009826707203274708,
-    "right_l": 1.1114565013503068
+    "left_l": 1.1108096140021575,
+    "left_minus_right_percent": -0.014339179246376283,
+    "right_l": 1.1109689178266562
    }
   },
   "left_stretch": {
-   "forearm": 1.002130298730875,
-   "upper_arm": 1.0032546165506269
+   "forearm": 1.0006591191385623,
+   "upper_arm": 1.0010539699304424
   },
   "raster_girdle_l": {
-   "left": 0.2647939574622705,
-   "left_minus_right_percent": -0.07617918990504037,
-   "right": 0.26499582913819014
+   "left": 0.2669165010079452,
+   "left_minus_right_percent": -0.07645953089230247,
+   "right": 0.26712074027287386
   },
   "whole_arm": {
-   "left_l": 1.9959870308531646,
-   "left_minus_right_percent": -0.0006947021564257366,
-   "right_l": 1.9960008971144392
+   "left_l": 1.9938547930641155,
+   "left_minus_right_percent": -0.011907479568525286,
+   "right_l": 1.9940922391900746
   }
  },
  "oracle_examples": {
   "arm_union": {
    "feasible": {
     "feasible": true,
-    "margin_mm": 7.0941602633017204,
+    "margin_mm": 7.112501149224689,
     "slab_overrun_mm": 0.0
    },
    "infeasible": {
     "feasible": false,
-    "margin_mm": -15.05943102875393,
+    "margin_mm": -15.074526271606125,
     "slab_overrun_mm": 0.0
    },
-   "single_body_overrun_mm": 79.41982838199999
+   "single_body_overrun_mm": 79.81257421799995
   },
   "forearm_box": {
    "feasible": {
     "feasible": true,
-    "margin_mm": 3.885982849384225,
+    "margin_mm": 3.931917496849567,
     "point_mm": [
      15.0,
      15.0,
@@ -334,7 +334,7 @@
    },
    "infeasible": {
     "feasible": false,
-    "margin_mm": -12.521986789783748,
+    "margin_mm": -12.48955947468832,
     "point_mm": [
      15.0,
      34.0,
@@ -348,7 +348,7 @@
   "upper_arm_cylinder": {
    "feasible": {
     "feasible": true,
-    "margin_mm": 3.7293836989412656,
+    "margin_mm": 3.878885673633553,
     "point_mm": [
      -0.49705469162676047,
      -24.995058244251638,
@@ -360,7 +360,7 @@
    },
    "infeasible": {
     "feasible": false,
-    "margin_mm": -5.334919757186771,
+    "margin_mm": -5.426134830879114,
     "point_mm": [
      9.221598113100196,
      39.23708519243468,
@@ -374,18 +374,18 @@
  },
  "registration": {
   "angle_from_vertical_deg": {
-   "forearm": 57.941487275421935,
-   "hand": 48.38217577878964,
-   "upper_arm": 36.96832489293793
+   "forearm": 57.945716337698144,
+   "hand": 48.38376832435803,
+   "upper_arm": 37.02828277001496
   },
   "centre_line_residual_rms_mm": {
    "forearm": [
-    0.5614110927305692,
-    0.1902456967031548
+    0.5619523431233701,
+    0.17676557425347847
    ],
    "upper_arm": [
-    0.47432070027024376,
-    0.30426091407879596
+    0.474506288926731,
+    0.30507250544149683
    ]
   },
   "chord_nodes_mesh_mm": {
@@ -395,9 +395,9 @@
     1164.8899999999999
    ],
    "sjc": [
-    15.540949820192218,
-    -192.76604050999998,
-    1349.3073979393746
+    15.519693841492217,
+    -192.470091884,
+    1349.2603674921802
    ],
    "wrist": [
     204.35,
@@ -405,65 +405,65 @@
     1019.5400000000001
    ]
   },
-  "elbow_bend_deg": 40.8076526594771,
+  "elbow_bend_deg": 40.785431585042524,
   "gate": {
    "forearm": 0.08,
    "upper_arm": 0.08
   },
   "gate_rule": "8% (ADR 0007 D10, adr-0042 D3)",
   "hand": {
-   "extent_along_forearm_axis_mm": 173.7604640591103,
-   "fingertip_distance_from_wrist_mm": 179.53251645632963,
-   "sheet_scs_length_mm": 74.74426290070001,
+   "extent_along_forearm_axis_mm": 173.74218510903586,
+   "fingertip_distance_from_wrist_mm": 179.54530350565798,
+   "sheet_scs_length_mm": 74.62951000199999,
    "stretch": 1.0,
    "vertices": 1609
   },
   "lengths_mesh_mm": {
-   "forearm": 259.47306087472236,
-   "upper_arm": 254.98499323884334
+   "forearm": 259.4555930709999,
+   "upper_arm": 255.15320197945758
   },
   "lengths_sheet_mm": {
-   "forearm": 260.025816007,
-   "hand": 74.74426290070001,
-   "upper_arm": 255.81487161799998
+   "forearm": 259.626605218,
+   "hand": 74.62951000199999,
+   "upper_arm": 255.42212578200002
   },
   "mirror_gap_mm": 0.0,
   "node_skin_distance": {
    "forearm": {
-    "distal_node_skin_distance_mm": 14.378367532074737,
-    "proximal_node_skin_distance_mm": 28.326341665851785,
+    "distal_node_skin_distance_mm": 14.291549369768763,
+    "proximal_node_skin_distance_mm": 28.31681390436308,
     "section_inscribed_centre_at_proximal_node_mm": {
-     "offset_from_axis_mm": 16.34803325062035,
+     "offset_from_axis_mm": 16.32622003245042,
      "r": 15.75,
-     "x": -15.669189264957957,
-     "y": -4.662048792356742
+     "x": -15.647535385710057,
+     "y": -4.658336280362008
     }
    },
    "hand": {
-    "proximal_node_skin_distance_mm": 14.379327620085093,
+    "proximal_node_skin_distance_mm": 14.406048866948584,
     "section_inscribed_centre_at_proximal_node_mm": {
-     "offset_from_axis_mm": 2.0682607538416518,
+     "offset_from_axis_mm": 2.195402831712584,
      "r": 16.25,
-     "x": -0.19681817982706917,
-     "y": 2.0588747290622607
+     "x": -0.589848597660108,
+     "y": 2.114680170931301
     }
    },
    "upper_arm": {
-    "distal_node_skin_distance_mm": 28.344468976767587,
-    "proximal_node_skin_distance_mm": 34.102572105825445,
+    "distal_node_skin_distance_mm": 28.306442841763996,
+    "proximal_node_skin_distance_mm": 34.292136622921255,
     "section_inscribed_centre_at_proximal_node_mm": {
-     "offset_from_axis_mm": 17.808434659013216,
-     "r": 16.75735135169495,
-     "x": -5.862611420878608,
-     "y": -16.815770346080697
+     "offset_from_axis_mm": 17.82178806290601,
+     "r": 17.106554957709783,
+     "x": -4.347664156372858,
+     "y": -17.283343025657096
     }
    }
   },
   "nodes_mesh_mm": {
    "elbow": [
-    25.446358300766114,
-    -345.78697217226613,
-    1145.5825243155139
+    25.451217897277235,
+    -345.80439420438404,
+    1145.5617836919478
    ],
    "fingertip": [
     324.21000000000004,
@@ -471,19 +471,19 @@
     888.62
    ],
    "sjc": [
-    15.540949820192218,
-    -192.76604050999998,
-    1349.3073979393746
+    15.519693841492217,
+    -192.470091884,
+    1349.2603674921802
    ],
    "wrist": [
-    200.9164819776619,
-    -478.333148457566,
-    1007.8581032106913
+    200.86789315230445,
+    -478.41360427241756,
+    1007.8628649473593
    ]
   },
   "stretch": {
-   "forearm": 1.002130298730875,
-   "upper_arm": 1.0032546165506269
+   "forearm": 1.0006591191385623,
+   "upper_arm": 1.0010539699304424
   },
   "vertex_ids": {
    "forearm_chord_end": 3883,
@@ -491,121 +491,121 @@
    "upper_arm_chord_end": 3369,
    "upper_arm_chord_start": 1602
   },
-  "wrist_bend_deg": 14.56805884676363
+  "wrist_bend_deg": 14.606900061372077
  },
  "schema": "arm-bodies/1",
  "share_table": {
   "denominator": "sum of the conformed segment volumes (closure.sum_l)",
-  "denominator_l": 52.61678040133963,
+  "denominator_l": 52.53102607932813,
   "note": "raw ratio = sheet mass share / sculpt volume share; the lumped row is the frame bodies abdomen + pelvis + both thighs (planes LJC, TJC and the KJC), not memo 33's MSR10 region",
   "rows": {
    "abdomen": {
     "mass_share": 0.04104104104104104,
-    "raw_ratio": 0.4846051319501247,
-    "required_density_kg_per_l": 0.5980570077294234,
+    "raw_ratio": 0.4843823521492519,
+    "required_density_kg_per_l": 0.5987579224002465,
     "role": "diagnostic",
     "sheet_mass_kg": 2.665,
-    "volume_l": 4.456096936507624,
-    "volume_share": 0.08468965418481156
+    "volume_l": 4.4508805650817775,
+    "volume_share": 0.08472860511729613
    },
    "feet": {
     "mass_share": 0.02002002002002002,
-    "raw_ratio": 0.9307678976331548,
-    "required_density_kg_per_l": 1.1486718300093883,
+    "raw_ratio": 0.9292517611985797,
+    "required_density_kg_per_l": 1.1486728437839326,
     "role": "result",
     "sheet_mass_kg": 1.3,
-    "volume_l": 1.1317418657244993,
-    "volume_share": 0.021509143225640712
+    "volume_l": 1.1317408668925861,
+    "volume_share": 0.021544236832220297
    },
    "forearms": {
     "mass_share": 0.026026026026026026,
-    "raw_ratio": 1.0888299856138681,
-    "required_density_kg_per_l": 1.3437381492470872,
+    "raw_ratio": 1.0894362467215375,
+    "required_density_kg_per_l": 1.3466811513263295,
     "role": "result",
     "sheet_mass_kg": 1.69,
-    "volume_l": 1.2576855103406326,
-    "volume_share": 0.02390274548817912
+    "volume_l": 1.2549369970282425,
+    "volume_share": 0.023889443833309817
    },
    "hands": {
     "mass_share": 0.01001001001001001,
-    "raw_ratio": 1.0299005068734906,
-    "required_density_kg_per_l": 1.2710125724858568,
+    "raw_ratio": 1.0284102819373369,
+    "required_density_kg_per_l": 1.2712453314114873,
     "role": "result",
     "sheet_mass_kg": 0.65,
-    "volume_l": 0.5114032811876319,
-    "volume_share": 0.009719395167983548
+    "volume_l": 0.5113096456985946,
+    "volume_share": 0.00973347912386969
    },
    "head_neck": {
     "mass_share": 0.06706706706706707,
-    "raw_ratio": 0.9312781970074933,
-    "required_density_kg_per_l": 1.1493015965899338,
+    "raw_ratio": 0.9304037817317312,
+    "required_density_kg_per_l": 1.1500968870380512,
     "role": "result",
     "sheet_mass_kg": 4.355,
-    "volume_l": 3.78925776569146,
-    "volume_share": 0.0720161464990546
+    "volume_l": 3.7866374990509075,
+    "volume_share": 0.07208382896105307
    },
    "lumped_abdomen_to_thigh": {
     "mass_share": 0.4794794794794795,
-    "raw_ratio": 1.1029692590284146,
-    "required_density_kg_per_l": 1.3611875962138233,
+    "raw_ratio": 1.1029412851331857,
+    "required_density_kg_per_l": 1.3633750888849845,
     "role": "result",
     "sheet_mass_kg": 31.135,
-    "volume_l": 22.87340854897794,
-    "volume_share": 0.43471699283971355
+    "volume_l": 22.836708880652417,
+    "volume_share": 0.43472801856499543
    },
    "pelvis": {
     "mass_share": 0.14614614614614616,
-    "raw_ratio": 1.384476828145962,
-    "required_density_kg_per_l": 1.7085994648461833,
+    "raw_ratio": 1.385894100120839,
+    "required_density_kg_per_l": 1.7131405972433593,
     "role": "diagnostic",
     "sheet_mass_kg": 9.49,
-    "volume_l": 5.554256685228646,
-    "volume_share": 0.10556055773202029
+    "volume_l": 5.539533658399377,
+    "volume_share": 0.10545260718939735
    },
    "shanks": {
     "mass_share": 0.09009009009009009,
-    "raw_ratio": 0.957164815594828,
-    "required_density_kg_per_l": 1.1812485831814163,
+    "raw_ratio": 0.9568070928069177,
+    "required_density_kg_per_l": 1.1827347228586982,
     "role": "result",
     "sheet_mass_kg": 5.85,
-    "volume_l": 4.952386892388387,
-    "volume_share": 0.09412181540971477
+    "volume_l": 4.9461640779941,
+    "volume_share": 0.09415700486270344
    },
    "thighs": {
     "mass_share": 0.2922922922922923,
-    "raw_ratio": 1.1956319430757236,
-    "required_density_kg_per_l": 1.4755437263821147,
+    "raw_ratio": 1.1952406852680766,
+    "required_density_kg_per_l": 1.4774688349067788,
     "role": "diagnostic",
     "sheet_mass_kg": 18.98,
-    "volume_l": 12.863054927241674,
-    "volume_share": 0.24446678092288174
+    "volume_l": 12.84629465717126,
+    "volume_share": 0.24454680625830189
    },
    "thorax": {
     "mass_share": 0.2632632632632632,
-    "raw_ratio": 0.8724070837405007,
-    "required_density_kg_per_l": 1.0766480493596888,
+    "raw_ratio": 0.8729861779628698,
+    "required_density_kg_per_l": 1.079121458248584,
     "role": "result",
     "sheet_mass_kg": 17.095,
-    "volume_l": 15.877983534328465,
-    "volume_share": 0.3017665355656046
+    "volume_l": 15.84159027635797,
+    "volume_share": 0.3015663591347954
    },
    "upper_arms": {
     "mass_share": 0.044044044044044044,
-    "raw_ratio": 1.042531035014381,
-    "required_density_kg_per_l": 1.286600058808145,
+    "raw_ratio": 1.0412887296806248,
+    "required_density_kg_per_l": 1.2871647235617099,
     "role": "diagnostic",
     "sheet_mass_kg": 2.86,
-    "volume_l": 2.2229130027006136,
-    "volume_share": 0.04224722580410902
+    "volume_l": 2.2219378356533124,
+    "volume_share": 0.04229762868705288
    },
    "whole_arms": {
     "mass_share": 0.08008008008008008,
-    "raw_ratio": 1.0554995226171195,
-    "required_density_kg_per_l": 1.3026046249572056,
+    "raw_ratio": 1.054787911122399,
+    "required_density_kg_per_l": 1.3038514211639591,
     "role": "result",
     "sheet_mass_kg": 5.2,
-    "volume_l": 3.9920017942288784,
-    "volume_share": 0.0758693664602717
+    "volume_l": 3.9881844783801492,
+    "volume_share": 0.07592055164423238
    }
   },
   "sheet_total_mass_kg": 64.935

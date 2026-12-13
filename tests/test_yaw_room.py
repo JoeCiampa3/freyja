@@ -210,15 +210,16 @@ def test_the_recomputed_m3_keep_out_equals_the_clearance_files_summary():
 def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
     rows = {r["station_mm"]: r for r in committed()["gates"]["G-A2"]["rows"]}
     # re-recorded for memo 96c on the arm cache rebuilt at k 1.054395 (memo 96): the region field moved, so the held disc did (memo 75's values were 3.23 and 14.14)
-    # memo 106 (top authored at 38, k 1.052736): 0.89 at 100 (9.46 at k 1.054395)
-    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(0.89, abs=0.1)
-    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(0.0, abs=0.1)
+    # memo 106 (top authored at 38, k 1.052736): 0.89 at 100 (9.46 at k 1.054395), 0.0 at 110
+    # memo 113b (k 1.051120): 1.28 at 100 and 14.14 at 110; the ledger's pinhole moved from 130 to 110 (cheb_r_t5 32.28 -> 17.81 at 110, 24.49 -> 31.50 at 130)
+    assert rows[100.0]["region_held_disc_mm"] == pytest.approx(1.28, abs=0.1)
+    assert rows[110.0]["region_held_disc_mm"] == pytest.approx(14.14, abs=0.1)
     for s, r in rows.items():
         assert r["pass"] == (abs(r["pinhole_disc_mm"] - r["ledger_mm"]) <= VOXEL), s
 
 
 # memo 81 finding 1's strict xfail removed (memo 96c): the ledger rebuilt at k 1.054395 has no pinhole at 120 or 130 (31.85 and 31.37 mm, were 19.21 and 21.11)
-@pytest.mark.xfail(strict=True, reason="memo 106 finding 5 (memo 81 finding 1 again): at 130 mm the pinhole rule's disc is 22.32 mm against the ledger's 24.49; remove when a rebuild has no pinhole at 100 to 140 or the pinhole rule changes; owner Joe; review by 2027-01-11 (memo 111)")
+@pytest.mark.xfail(strict=True, reason="memo 106 finding 5 (memo 81 finding 1 again): at 110 mm the pinhole rule's disc is 15.31 mm against the ledger's 17.81 (memo 113b; it was at 130 mm, 22.32 against 24.49); remove when a rebuild has no pinhole at 100 to 140 or the pinhole rule changes; owner Joe; review by 2027-01-11 (memo 111)")
 def test_ga2_the_pinhole_rules_disc_is_within_a_voxel_of_the_ledger_at_100_to_140():
     g = committed()["gates"]["G-A2"]
     assert [r["station_mm"] for r in g["rows"]] == [100.0, 110.0, 120.0, 130.0, 140.0]

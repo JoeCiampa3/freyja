@@ -16,15 +16,15 @@
   "thigh_section_placed_by_the_model": -164.05
  },
  "lateral_skin_distance_at_hjc_plane_mm": {
-  "difference": -0.23212022895464202,
-  "pelvis_frame": 75.74567776721122,
-  "thigh_frame": 75.97779799616586
+  "difference": -0.31465939307891233,
+  "pelvis_frame": 75.66211827477731,
+  "thigh_frame": 75.97677766785623
  },
  "model_hjc": {
   "pelvis_frame_mm": [
    0.0,
    -87.8,
-   -97.90445703905539
+   -97.75414690505522
   ],
   "thigh_frame_mm": [
    0.0,
@@ -37,39 +37,49 @@
   "pelvis": [
    50.0255905511811,
    0.0,
-   970.8059143260001
+   969.415949638
   ],
   "thigh": [
    50.0255905511811,
    -87.8,
-   872.9014572869447
+   871.6618027329448
   ],
   "thigh_minus_pelvis_y": -87.8
  },
  "registration": {
+  "hip_ap_offset_mm": 21.0,
+  "hip_ap_target": "adr-0048",
+  "hip_section_centroid_x_mm": 20.631303893389074,
   "hip_target": "section",
+  "hjc_sculpt_x_mm": 41.631303893389074,
+  "thigh_lean_x_mm": {
+   "adr_0048": 8.394286657792023,
+   "section_centroid": 29.394286657792023
+  },
   "thigh_shear_deg": {
-   "adr_0039": 8.332859416118223,
-   "status_quo": 9.802749273608919
+   "adr_0039": 7.323898621236796,
+   "section_centroid_ap": 8.34549198639649,
+   "status_quo": 8.97502358586424
   },
   "thigh_shear_mm": {
-   "adr_0039": 58.43961616099773,
-   "status_quo": 68.9367346164916
+   "adr_0039": 51.20184271505745,
+   "section_centroid_ap": 58.43961616099773,
+   "status_quo": 62.91830687452839
   }
  },
  "section_station_in_mm": 1.0,
  "sheet_lateral_offset_mm": -87.8,
  "signed_skin_distance_at_hjc_mm": {
-  "difference": 0.02558846982417151,
-  "pelvis_frame": 74.77004778472049,
-  "thigh_frame": 74.74445931489632
+  "difference": 0.05196921290816192,
+  "pelvis_frame": 74.14591063371584,
+  "thigh_frame": 74.09394142080768
  },
  "status_quo_shear_target": {
   "hip_target": "model",
   "pelvis_origin_y_mm": -11.846772929187338,
-  "pelvis_volume_l": 5.554330742627353,
+  "pelvis_volume_l": 5.53945454102379,
   "target_lateral_y_mm": -87.8,
   "thigh_origin_y_mm": -87.8,
-  "thigh_volume_l": 6.432472851495896
+  "thigh_volume_l": 6.423686762489835
  }
 }

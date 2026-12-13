@@ -96,7 +96,8 @@ scalars:
   - {name: st_tjc_z, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/tjc/1", address_unit: mm, comment: "sculpt-stance TJC, trunk frame z"}
   - {name: st_cjc_x, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/0", address_unit: mm, comment: "sculpt-stance CJC, trunk frame x"}
   - {name: st_cjc_z, unit: mm, address: "data/envelope/trunk_joints.json#/sculpt_stance/model_stack/cjc/1", address_unit: mm, comment: "sculpt-stance CJC, trunk frame z"}
-  - {name: leg_hjc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/hjc/0", address_unit: mm, comment: "mesh hip section centroid x (the HJC's x in the mesh)"}
+  - {name: leg_hjc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/hjc/0", address_unit: mm, comment: "mesh hip-plane section centroid x (a soft-tissue centroid, adr-0039 D3)"}
+  - {name: leg_hjc_ap, unit: mm, address: "data/envelope/leg_R_trial.json#/registration/hip_ap_offset_mm", address_unit: mm, comment: "the HJC anterior of the hip-plane section centroid (adr-0048 D1)"}
   - {name: leg_kjc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/kjc/0", address_unit: mm, comment: "mesh knee section centroid x"}
   - {name: leg_kjc_mz, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/kjc/1", address_unit: mm, negate: true, comment: "mesh knee section centroid, right"}
   - {name: leg_ajc_mx, unit: mm, address: "data/envelope/leg_R_trial.json#/section_centroids_before_shear_mm/ajc/0", address_unit: mm, comment: "mesh ankle section centroid x"}
@@ -121,11 +122,11 @@ points:
   # THE MESH'S POSTURE (memo 100d; Joe 2026-12-09): the joints where the repo's registrations put them in the MakeHuman sculpt, so the converted
   # mesh (cad/workbench/mesh/) overlays them with no move. Origin: the floor under the mesh's own x = 0, on its midline. Trunk: the model posed
   # in the sculpt stance (trunk_joints.json). Legs: the leg registration's section centroids, the HJC at the model's lateral (adr-0039 D2 does not
-  # shear the hip laterally). Arms: the arm registration's nodes. Checked by tests/test_cad_workbench.py against the registration and the model.
+  # shear the hip laterally) and 21 mm anterior of its section centroid (adr-0048 D1). Arms: the arm registration's nodes. Checked by tests/test_cad_workbench.py against the registration and the model.
   - {name: ljc, basis: "sculpt stance, trunk_joints.json", x: st_ljc_x - tr_dx, y: st_ljc_z - tr_dz, z: "0", comment: "lumbosacral joint centre, mesh posture"}
   - {name: tjc, basis: "sculpt stance, trunk_joints.json", x: st_tjc_x - tr_dx, y: st_tjc_z - tr_dz, z: "0", comment: "thoracic joint centre, mesh posture"}
   - {name: cjc, basis: "sculpt stance, trunk_joints.json", x: st_cjc_x - tr_dx, y: st_cjc_z - tr_dz, z: "0", comment: "cervical joint centre, mesh posture"}
-  - {name: hjc, basis: "leg registration, leg_R_trial.json", x: leg_hjc_mx, y: leg_hjc_h, z: hip_off_z, comment: "hip joint centre, mesh posture"}
+  - {name: hjc, basis: "leg registration, leg_R_trial.json", x: leg_hjc_mx + leg_hjc_ap, y: leg_hjc_h, z: hip_off_z, comment: "hip joint centre, mesh posture"}
   - {name: kjc, basis: "leg registration, leg_R_trial.json", x: leg_kjc_mx, y: leg_kjc_h, z: leg_kjc_mz, comment: "knee joint centre, mesh posture"}
   - {name: ajc, basis: "leg registration, leg_R_trial.json", x: leg_ajc_mx, y: leg_ajc_h, z: leg_ajc_mz, comment: "ankle joint centre, mesh posture"}
   - {name: sjc, basis: "arm registration, arm_bodies.json", x: arm_sjc_mx, y: arm_sjc_h, z: arm_sjc_mz, comment: "shoulder joint centre, mesh posture"}

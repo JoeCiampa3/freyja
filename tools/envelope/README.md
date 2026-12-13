@@ -5,7 +5,7 @@ The body-envelope library (volume-extractor brief 1 onward). Authored. `fy envel
 This list was one cell of the layout table in `CONVENTIONS.md` section 2 until 2026-11-11 (memo 61). The wording is that cell's; each module's own docstring is the detail.
 
 - Landmarks schema (`landmarks.py`), MakeHuman mesh and frame map (`meshio.py`), ANSUR heights (`anthro.py`), mesh features (`features.py`).
-- Registration to the sheet's nodes (`register.py`): piecewise axial stretch plus horizontal shear.
+- Registration to the sheet's nodes (`register.py`): piecewise axial stretch plus horizontal shear. At the hip the shear keeps the sculpt's lateral place (adr-0039 D2) and puts the model's HJC 21 mm anterior of the hip-plane section centroid (adr-0048 D1, `HIP_AP_OFFSET_MM`).
 - Voxel signed-distance field (`field.py`), section ledger (`ledger.py`), clearance oracle (`oracle.py`).
 - Mass cuts (`cuts.py`): the Dumas 2015 Table 1 landmarks scaled to the sheet's abdomen. The mass base (`masses.py`).
 - The region split of a mesh's volume (`decompose.py`).

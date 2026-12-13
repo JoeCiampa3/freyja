@@ -73,8 +73,9 @@ PATHS =("R", "A-A", "A-B")
 
 SJC_TOL_MM = 0.01                  # G1: the SJC and P(c, 0) against data/shoulder/room.json
 LENGTH_TOL_MM = 0.1                # G1: |SJC - P| against memo 70's M4 lengths
-MEMO70_LENGTHS_MM = {15.0: 186.2, 25.0: 176.7, 35.0: 167.2}   # G1: memo 70's M4 lengths on the k of the abdomen tilt 11.9 (memo 70 printed 185.8 / 176.3 / 166.8 at the old k;
-#                                                                186.5 / 177.0 / 167.5 on the k of adr-0040 D6, memo 96; memo 104b)
+MEMO70_LENGTHS_MM = {15.0: 185.9, 25.0: 176.4, 35.0: 166.9}   # G1: memo 70's M4 lengths on the k of the abdomen tilt 3.4 (memo 70 printed 185.8 / 176.3 / 166.8 at the old k;
+#                                                                186.5 / 177.0 / 167.5 on the k of adr-0040 D6, memo 96; 186.2 / 176.7 / 167.2 at the tilt 11.9, memo 104b;
+#                                                                memo 113b, record 0048 D3: measured 185.924 / 176.404 / 166.940)
 UNIT_TOL = 1e-12                   # G1: each f unit after normalisation
 KINEMATIC_TOL_MM = 1e-9            # G2
 SEAM_TIE_MM = 1e-9                 # the seam's at_s_mm is the smallest s within this of the least seam distance (pipeline guards brief 1, T5). Fixed, not tuned: memo 91
