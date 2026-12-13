@@ -371,3 +371,14 @@ def test_converted_mesh_is_the_envelope_mesh_frame(built, registration):
     assert V.shape == inp.V.shape == (13380, 3)
     assert V == pytest.approx(np.column_stack([inp.V[:, 0], inp.V[:, 2], -inp.V[:, 1]]), abs=1e-3)
     assert V[:, 1].min() == pytest.approx(0.0, abs=1e-3)
+
+
+def test_to_isb_goes_through_the_registrys_rotation_not_its_own():
+    """Heimdall audit 2, rank 10 (memo 116): the model-to-ISB turn is the inverse of tools/envelope/registry's ISB_TO_SEGMENT, the one
+    route CONVENTIONS names for tools/cad, not a third inline copy; so a change to the registry's matrix reaches the workbench."""
+    import inspect
+    from envelope import registry
+    v = [12.5, -3.25, 1001.0]
+    assert wb.to_isb(v) == [12.5, 1001.0, 3.25]
+    assert np.allclose(registry.isb_to_segment(np.array(wb.to_isb(v)))[0], v)
+    assert "ISB_TO_SEGMENT" in inspect.getsource(wb.to_isb)
