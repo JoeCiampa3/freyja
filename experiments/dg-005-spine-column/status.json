@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-005-spine-column",
   "title": "Pick holes in the cable-strung spine concept and fill its gaps, so Hephaestus can build the 3D spine model from a complete spec",
-  "phase": "p2-execute",
+  "phase": "p3-review",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -14,7 +14,7 @@
       "title": "Audit the doc's claims (part A)",
       "idea": "One first-order script per claim group; verdict holds, wrong or untested with the governing number and its source.",
       "state": "approved",
-      "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (dispatch prompt, memo 118).",
+      "why": "Done: nine verdicts in package/claims.md C1 to C9 (two hold, four hold in part, three wrong; one sub-claim untested).",
       "athena": null,
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
@@ -25,7 +25,7 @@
       "title": "K1: the column as drawn",
       "idea": "Solid unbonded disc at every level, through spring cables, tendons at a fixed lever, rim flexion stops, universal joint chain on the centre line.",
       "state": "approved",
-      "why": "The ticket's subject and the baseline; P1 expects it to fail the added nod entry (s8) in the lumbar spine.",
+      "why": "Scored: not disproven (hard discs stay closed inside their strain limit) and not promising (share error 43 %, nod 7.25 deg from disc squash, open in unloaded bends at a 1.2 kN preload).",
       "athena": null,
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
@@ -33,10 +33,10 @@
     },
     {
       "id": "A3",
-      "title": "K2: split the disc's two jobs",
-      "idea": "Hard pivot inside a soft ring at the lumbar levels, plain discs at the junction, back tendon lever tapered with the load profile.",
-      "state": "approved",
-      "why": "P1: the solid disc ties tilt stiffness to squeeze stiffness (k_tilt = k_squeeze a^2/4).",
+      "title": "K2b: hard crowned rocker per level (was K2: split the disc's two jobs)",
+      "idea": "A hardened crown rolling on a flat plate at every level: squeeze x crown radius is the stiffness, radius = c x tendon lever / range sets the share; straps as flexion stops; looped spring cable.",
+      "state": "promising",
+      "why": "Meets the ticket's four tests as written. The first reading (a ball in a cup inside a soft ring) was dropped: pivot friction is 0.66 to 2.24 of the ring's moment.",
       "athena": null,
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
@@ -46,8 +46,8 @@
       "id": "A4",
       "title": "K3: ball joints with per-level springs (named fallback)",
       "idea": "A ball joint per level, cables kept for connection and squeeze, per-level springs for the share.",
-      "state": "approved",
-      "why": "The ticket asks for the fallback to the same depth when the lead concept changes.",
+      "state": "abandoned",
+      "why": "Not needed: the cable-strung concept did not fail. Scored far enough to compare: spring pair 6.93 N m against 4.05 N m of pivot friction, 72 extra parts.",
       "athena": null,
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
@@ -105,14 +105,46 @@
       "links": [
         "docs/briefs/daedalus/dg-005-spine-column.md"
       ]
+    },
+    {
+      "text": "Under load the stops and the tendon lever layout set the column's shape, for discs and crowns alike: worst level error 4.69 deg (K2b) and 6.05 deg (K1); no layout holds +/-25 % of range share.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-005-spine-column/package/claims.md"
+      ]
+    },
+    {
+      "text": "A front rim is the wrong flexion stop: up to 8.6 kN at a 7 mm lever and gaps under 0.6 mm at the junction; a strap behind the joint carries at most 1.07 kN with three times the adjustment resolution.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-005-spine-column/package/claims.md"
+      ]
+    },
+    {
+      "text": "The doc's rubber discs let the trunk nod 7.25 deg under the governing tendon force; a hard crowned rocker brings that to 2.0 to 2.4 deg.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-005-spine-column/package/claims.md"
+      ]
+    },
+    {
+      "text": "The skeleton mesh copies in the project files are stale below L1 (19.1 mm at L5) against the committed spine_column.json.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-005-spine-column/package/data/levels.json"
+      ]
     }
   ],
   "questions": [],
   "rounds": 0,
   "clock": {
     "p1-explore": {
-      "minutes": 55,
+      "minutes": 22,
       "turns": 22
+    },
+    "p2-execute": {
+      "minutes": 46,
+      "turns": 40
     }
   },
   "updated_commit": "823de57eb8ce"

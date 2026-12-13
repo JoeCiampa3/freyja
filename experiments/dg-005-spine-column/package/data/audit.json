@@ -1,0 +1,732 @@
+{
+ "A1": {
+  "feasible_by_level": {
+   "L1/2": {
+    "count": 10,
+    "least_squash": {
+     "a": 11.4,
+     "disc_moment_full_range_nm": 7.94,
+     "edge_strain_governing": 0.33,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "hardness": "80A",
+     "limit_low_cycle": 0.35,
+     "passes": true,
+     "pocket_mm": 0.0,
+     "squash_under_tendon_mm": 0.79,
+     "squeeze_to_stay_closed_n": 2775.0,
+     "strain_squeeze_at_preload": 0.052,
+     "strain_squeeze_governing": 0.176,
+     "t": 6.4
+    }
+   },
+   "L2/3": {
+    "count": 9,
+    "least_squash": {
+     "a": 11.4,
+     "disc_moment_full_range_nm": 10.67,
+     "edge_strain_governing": 0.187,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "hardness": "95A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 3.0,
+     "squash_under_tendon_mm": 0.77,
+     "squeeze_to_stay_closed_n": 3757.0,
+     "strain_squeeze_at_preload": 0.027,
+     "strain_squeeze_governing": 0.092,
+     "t": 12.0
+    }
+   },
+   "L3/4": {
+    "count": 8,
+    "least_squash": {
+     "a": 13.0,
+     "disc_moment_full_range_nm": 12.02,
+     "edge_strain_governing": 0.177,
+     "faces": "free-slip",
+     "footprint_scale": 0.8,
+     "hardness": "95A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 5.0,
+     "squash_under_tendon_mm": 1.06,
+     "squeeze_to_stay_closed_n": 3710.0,
+     "strain_squeeze_at_preload": 0.027,
+     "strain_squeeze_governing": 0.093,
+     "t": 16.3
+    }
+   },
+   "L4/5": {
+    "count": 10,
+    "least_squash": {
+     "a": 10.4,
+     "disc_moment_full_range_nm": 8.9,
+     "edge_strain_governing": 0.194,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.6,
+     "hardness": "95A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 3.0,
+     "squash_under_tendon_mm": 1.04,
+     "squeeze_to_stay_closed_n": 3408.0,
+     "strain_squeeze_at_preload": 0.03,
+     "strain_squeeze_governing": 0.101,
+     "t": 14.5
+    }
+   },
+   "L5/S1": {
+    "count": 15,
+    "least_squash": {
+     "a": 14.1,
+     "disc_moment_full_range_nm": 13.37,
+     "edge_strain_governing": 0.197,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "hardness": "90A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 3.0,
+     "squash_under_tendon_mm": 1.19,
+     "squeeze_to_stay_closed_n": 3797.0,
+     "strain_squeeze_at_preload": 0.029,
+     "strain_squeeze_governing": 0.097,
+     "t": 17.5
+    }
+   },
+   "T10/11": {
+    "count": 22,
+    "least_squash": {
+     "a": 13.3,
+     "disc_moment_full_range_nm": 8.17,
+     "edge_strain_governing": 0.143,
+     "faces": "bonded-formula",
+     "footprint_scale": 1.0,
+     "hardness": "90A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 0.0,
+     "squash_under_tendon_mm": 0.36,
+     "squeeze_to_stay_closed_n": 2458.0,
+     "strain_squeeze_at_preload": 0.023,
+     "strain_squeeze_governing": 0.079,
+     "t": 6.5
+    }
+   },
+   "T11/12": {
+    "count": 23,
+    "least_squash": {
+     "a": 13.6,
+     "disc_moment_full_range_nm": 8.24,
+     "edge_strain_governing": 0.146,
+     "faces": "bonded-formula",
+     "footprint_scale": 1.0,
+     "hardness": "90A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 0.0,
+     "squash_under_tendon_mm": 0.4,
+     "squeeze_to_stay_closed_n": 2425.0,
+     "strain_squeeze_at_preload": 0.024,
+     "strain_squeeze_governing": 0.081,
+     "t": 7.0
+    }
+   },
+   "T12/L1": {
+    "count": 23,
+    "least_squash": {
+     "a": 10.6,
+     "disc_moment_full_range_nm": 5.53,
+     "edge_strain_governing": 0.135,
+     "faces": "bonded-formula",
+     "footprint_scale": 0.8,
+     "hardness": "95A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 0.0,
+     "squash_under_tendon_mm": 0.43,
+     "squeeze_to_stay_closed_n": 2096.0,
+     "strain_squeeze_at_preload": 0.024,
+     "strain_squeeze_governing": 0.082,
+     "t": 7.4
+    }
+   },
+   "T9/10": {
+    "count": 23,
+    "least_squash": {
+     "a": 13.5,
+     "disc_moment_full_range_nm": 9.18,
+     "edge_strain_governing": 0.137,
+     "faces": "bonded-formula",
+     "footprint_scale": 1.0,
+     "hardness": "90A",
+     "limit_low_cycle": 0.2,
+     "passes": true,
+     "pocket_mm": 0.0,
+     "squash_under_tendon_mm": 0.29,
+     "squeeze_to_stay_closed_n": 2720.0,
+     "strain_squeeze_at_preload": 0.021,
+     "strain_squeeze_governing": 0.071,
+     "t": 5.9
+    }
+   }
+  },
+  "governing_tendon_n": 2854.0,
+  "levels": 9,
+  "levels_with_a_feasible_disc": 9,
+  "nod_from_that_squash_deg": 7.25,
+  "preload_n": 1200.0,
+  "reference_rows_60A_full_footprint": [
+   {
+    "a": 13.5,
+    "disc_moment_full_range_nm": 1.36,
+    "edge_strain_governing": 0.546,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "T9/10",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 1.99,
+    "squeeze_to_stay_closed_n": 402.0,
+    "strain_squeeze_at_preload": 0.142,
+    "strain_squeeze_governing": 0.48,
+    "t": 5.9
+   },
+   {
+    "a": 13.3,
+    "disc_moment_full_range_nm": 1.21,
+    "edge_strain_governing": 0.597,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "T10/11",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 2.44,
+    "squeeze_to_stay_closed_n": 363.0,
+    "strain_squeeze_at_preload": 0.158,
+    "strain_squeeze_governing": 0.533,
+    "t": 6.5
+   },
+   {
+    "a": 13.6,
+    "disc_moment_full_range_nm": 1.22,
+    "edge_strain_governing": 0.615,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "T11/12",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 2.71,
+    "squeeze_to_stay_closed_n": 358.0,
+    "strain_squeeze_at_preload": 0.163,
+    "strain_squeeze_governing": 0.55,
+    "t": 7.0
+   },
+   {
+    "a": 13.2,
+    "disc_moment_full_range_nm": 1.18,
+    "edge_strain_governing": 0.632,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "T12/L1",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 2.95,
+    "squeeze_to_stay_closed_n": 358.0,
+    "strain_squeeze_at_preload": 0.168,
+    "strain_squeeze_governing": 0.567,
+    "t": 7.4
+   },
+   {
+    "a": 14.3,
+    "disc_moment_full_range_nm": 4.38,
+    "edge_strain_governing": 0.66,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "L1/2",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 2.11,
+    "squeeze_to_stay_closed_n": 1224.0,
+    "strain_squeeze_at_preload": 0.138,
+    "strain_squeeze_governing": 0.467,
+    "t": 6.4
+   },
+   {
+    "a": 14.2,
+    "disc_moment_full_range_nm": 7.03,
+    "edge_strain_governing": 0.58,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "L2/3",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 1.45,
+    "squeeze_to_stay_closed_n": 1980.0,
+    "strain_squeeze_at_preload": 0.101,
+    "strain_squeeze_governing": 0.343,
+    "t": 6.0
+   },
+   {
+    "a": 16.2,
+    "disc_moment_full_range_nm": 13.22,
+    "edge_strain_governing": 0.508,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "L3/4",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 1.04,
+    "squeeze_to_stay_closed_n": 3264.0,
+    "strain_squeeze_at_preload": 0.069,
+    "strain_squeeze_governing": 0.234,
+    "t": 6.3
+   },
+   {
+    "a": 17.4,
+    "disc_moment_full_range_nm": 15.32,
+    "edge_strain_governing": 0.481,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "L4/5",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 1.3,
+    "squeeze_to_stay_closed_n": 3522.0,
+    "strain_squeeze_at_preload": 0.065,
+    "strain_squeeze_governing": 0.218,
+    "t": 8.5
+   },
+   {
+    "a": 17.6,
+    "disc_moment_full_range_nm": 9.87,
+    "edge_strain_governing": 0.46,
+    "faces": "bonded-formula",
+    "footprint_scale": 1.0,
+    "hardness": "60A",
+    "level": "L5/S1",
+    "limit_low_cycle": 0.35,
+    "passes": false,
+    "pocket_mm": 0.0,
+    "squash_under_tendon_mm": 2.18,
+    "squeeze_to_stay_closed_n": 2244.0,
+    "strain_squeeze_at_preload": 0.08,
+    "strain_squeeze_governing": 0.269,
+    "t": 11.5
+   }
+  ],
+  "squash_total_of_feasible_levels_mm": 6.33,
+  "tie_k_tilt_over_k_axial": "a^2/4 for a solid elliptical pad with linear pressure (I/A); see claims.md C2"
+ },
+ "A2": {
+  "best_tension_n": 2006.0,
+  "closed_disc_capacity_nm": 12.7,
+  "friction": {
+   "bend_wrap_rad": 0.676,
+   "mu": 0.1,
+   "tension_lost_bend": 0.065,
+   "tension_lost_bend_and_twist": 0.185,
+   "tension_lost_bend_and_twist_dry_steel": 0.576,
+   "twist_wrap_rad_at_30mm": 1.367
+  },
+  "governing_profile_nm": {
+   "L1/2": 96.3,
+   "L2/3": 107.0,
+   "L3/4": 118.3,
+   "L4/5": 130.4,
+   "L5/S1": 142.9,
+   "T10/11": 66.3,
+   "T11/12": 75.4,
+   "T12/L1": 85.6,
+   "T9/10": 57.7
+  },
+  "largest_residual_nm": 42.6,
+  "residual_by_level_nm": {
+   "L1/2": -4.0,
+   "L2/3": 6.7,
+   "L3/4": 18.0,
+   "L4/5": 30.1,
+   "L5/S1": 42.6,
+   "T10/11": -34.0,
+   "T11/12": -24.9,
+   "T12/L1": -14.7,
+   "T9/10": -42.6
+  },
+  "residual_over_capacity": 3.4,
+  "top_over_bottom": 0.404,
+  "uniform_lever_mm": 50.0
+ },
+ "A3": {
+  "doc_tilt_only_strain": 0.349,
+  "fatigue_claim": "untested: no cycle-life source found for rubber or polyurethane loaded only in compression (sources/materials-hardware.md topic 1)",
+  "limits_60A": {
+   "dyn_016hz": 0.35,
+   "dyn_032hz": 0.25,
+   "e0_mpa": 5.2,
+   "static": 0.15
+  },
+  "limits_95A": {
+   "dyn_016hz": 0.2,
+   "dyn_032hz": 0.1,
+   "e0_mpa": 69.0,
+   "static": 0.1
+  },
+  "thickness_for_25pct_closed_mm": 27.9,
+  "with_squeeze_to_stay_closed": 0.698
+ },
+ "A4": {
+  "cables": {
+   "1 x 3 mm steel_7x19": {
+    "nod_deg": 2.97,
+    "safety_factor_on_break": 1.64,
+    "stretch_mm": 2.6
+   },
+   "1 x 4 mm steel_7x19": {
+    "nod_deg": 1.67,
+    "safety_factor_on_break": 2.92,
+    "stretch_mm": 1.46
+   },
+   "2 x 3 mm steel_7x7": {
+    "nod_deg": 1.23,
+    "safety_factor_on_break": 3.52,
+    "stretch_mm": 1.08
+   },
+   "2 x 3 mm vectran_12strand": {
+    "nod_deg": 2.5,
+    "safety_factor_on_break": 8.76,
+    "stretch_mm": 2.18
+   },
+   "2 x 4 mm steel_7x19": {
+    "nod_deg": 0.84,
+    "safety_factor_on_break": 5.84,
+    "stretch_mm": 0.73
+   }
+  },
+  "column_length_mm": 305.0,
+  "doc_estimate_check": {
+   "nod_deg": 2.46,
+   "stretch_mm_3mm_7x19_300mm_2400n": 2.14
+  },
+  "lever_room": {
+   "L1/2": {
+    "lamina_back_ap": -36.8,
+    "spinous_contact_ap": -47.9,
+    "spinous_tip_ap": -75.0
+   },
+   "L2/3": {
+    "lamina_back_ap": -36.0,
+    "spinous_contact_ap": -37.4,
+    "spinous_tip_ap": -74.9
+   },
+   "L3/4": {
+    "lamina_back_ap": -39.1,
+    "spinous_contact_ap": -44.8,
+    "spinous_tip_ap": -70.4
+   },
+   "L4/5": {
+    "lamina_back_ap": null,
+    "spinous_contact_ap": -43.2,
+    "spinous_tip_ap": -63.4
+   },
+   "L5/S1": {
+    "lamina_back_ap": null,
+    "spinous_contact_ap": -46.5,
+    "spinous_tip_ap": -55.4
+   },
+   "T10/11": {
+    "lamina_back_ap": -34.3,
+    "spinous_contact_ap": -33.1,
+    "spinous_tip_ap": -49.9
+   },
+   "T11/12": {
+    "lamina_back_ap": -34.8,
+    "spinous_contact_ap": -32.5,
+    "spinous_tip_ap": -49.4
+   },
+   "T12/L1": {
+    "lamina_back_ap": -30.0,
+    "spinous_contact_ap": -31.6,
+    "spinous_tip_ap": -51.9
+   },
+   "T9/10": {
+    "lamina_back_ap": -34.0,
+    "spinous_contact_ap": -41.9,
+    "spinous_tip_ap": -51.6
+   }
+  },
+  "printed_bone_squash_pa12_cf10": {
+   "bone_length_mm": 206.0,
+   "mean_area_mm2": 1098.0,
+   "nod_deg": 0.34,
+   "squash_mm": 0.3
+  },
+  "printed_bone_squash_petg": {
+   "bone_length_mm": 206.0,
+   "mean_area_mm2": 1098.0,
+   "nod_deg": 0.56,
+   "squash_mm": 0.49
+  },
+  "tendon_force_n": 2854.0
+ },
+ "A5": {
+  "bend_kink_deg_largest_level": 6.4,
+  "cable_2mm_7x19_break_over_tendon_force": 0.73,
+  "kink_deg_30mm": 8.0,
+  "kink_deg_50mm": 13.3,
+  "steel_7x19 2 mm": {
+   "flare_depth_mm_15deg": 0.85,
+   "flare_length_mm_15deg": 6.5,
+   "min_bend_radius_mm": 25.0
+  },
+  "steel_7x19 4 mm": {
+   "flare_depth_mm_15deg": 1.7,
+   "flare_length_mm_15deg": 12.9,
+   "min_bend_radius_mm": 50.0
+  },
+  "steel_7x7 2 mm": {
+   "flare_depth_mm_15deg": 1.36,
+   "flare_length_mm_15deg": 10.4,
+   "min_bend_radius_mm": 40.0
+  },
+  "steel_7x7 4 mm": {
+   "flare_depth_mm_15deg": 2.73,
+   "flare_length_mm_15deg": 20.7,
+   "min_bend_radius_mm": 80.0
+  }
+ },
+ "A6": {
+  "backlash_total_deg": [
+   4.5,
+   9.0
+  ],
+  "canal_behind_centre_mm": {
+   "L1/2": -19.1,
+   "L2/3": -20.8,
+   "L3/4": -23.1,
+   "L4/5": null,
+   "L5/S1": null,
+   "T10/11": -19.8,
+   "T11/12": -18.6,
+   "T12/L1": -17.3,
+   "T9/10": -20.3
+  },
+  "canal_inscribed_mm": {
+   "L1/2": 14.5,
+   "L2/3": 14.8,
+   "L3/4": 16.6,
+   "L4/5": null,
+   "L5/S1": null,
+   "T10/11": 13.6,
+   "T11/12": 14.0,
+   "T12/L1": 12.7,
+   "T9/10": 13.8
+  },
+  "disc_area_lost_to_a_15mm_bore_pct": {
+   "L1/2": 21.0,
+   "L2/3": 17.0,
+   "L3/4": 14.0,
+   "L4/5": 11.0,
+   "L5/S1": 10.0,
+   "T10/11": 22.0,
+   "T11/12": 20.0,
+   "T12/L1": 20.0,
+   "T9/10": 22.0
+  },
+  "factor_on_break_13mm": 3.8,
+  "factor_on_break_16mm": 2.4,
+  "joint_length_mm": 34,
+  "joints": 9,
+  "largest_joint_angle_deg": 13.5,
+  "pitches_shorter_than_joint": 4,
+  "slip_if_run_in_the_canal_mm": 20.4,
+  "smallest_level_pitch_mm": 27.6,
+  "torque_nm": 16.9,
+  "twist_range_each_way_deg": 13.1,
+  "velocity_ripple_deg_at_that_angle": 0.79,
+  "wall_left_on_centre_line_mm": {
+   "L1/2": 7.8,
+   "L2/3": 8.6,
+   "L3/4": 10.0,
+   "L4/5": 11.1,
+   "L5/S1": 12.2,
+   "T10/11": 7.2,
+   "T11/12": 8.0,
+   "T12/L1": 7.5,
+   "T9/10": 7.2
+  }
+ },
+ "A7": {
+  "crosbie_lumbar_each_way_deg": {
+   "bend": 1.75,
+   "side_bend": 4.5,
+   "twist": 2.25
+  },
+  "free_levels": {
+   "bottom 1": {
+    "bend_total_deg": 14.3,
+    "levels": [
+     "L5/S1"
+    ],
+    "side_bend_each_way_deg": 2.6,
+    "twist_each_way_deg": [
+     1.0,
+     2.8
+    ]
+   },
+   "bottom 2": {
+    "bend_total_deg": 29.0,
+    "levels": [
+     "L4/5",
+     "L5/S1"
+    ],
+    "side_bend_each_way_deg": 6.9,
+    "twist_each_way_deg": [
+     2.5,
+     5.4
+    ]
+   },
+   "bottom 3": {
+    "bend_total_deg": 41.2,
+    "levels": [
+     "L3/4",
+     "L4/5",
+     "L5/S1"
+    ],
+    "side_bend_each_way_deg": 12.6,
+    "twist_each_way_deg": [
+     4.0,
+     7.6
+    ]
+   }
+  },
+  "model_walking_1p4": {
+   "counter_rotate": {
+    "lsj_flexion_moment_p95_nm": 84.54,
+    "side_bend_p95_deg": 7.75,
+    "tl_flexion_moment_max_nm": 70.11,
+    "tl_flexion_moment_p95_nm": 54.46,
+    "twist_p95_deg": 12.68
+   },
+   "first_harmonic median": {
+    "lsj_flexion_moment_p95_nm": 85.79,
+    "side_bend_p95_deg": 8.92,
+    "tl_flexion_moment_max_nm": 69.91,
+    "tl_flexion_moment_p95_nm": 54.4,
+    "twist_p95_deg": 13.87
+   },
+   "hold_pitch": {
+    "lsj_flexion_moment_p95_nm": 41.42,
+    "side_bend_p95_deg": 7.79,
+    "tl_flexion_moment_max_nm": 28.92,
+    "tl_flexion_moment_p95_nm": 23.55,
+    "twist_p95_deg": 12.69
+   }
+  },
+  "whole_column_twist_each_way_deg": [
+   13.1,
+   19.2
+  ]
+ },
+ "A8": {
+  "block_offset_per_10deg_moved_between_ends_mm": 45.0,
+  "column_height_mm": 258.0,
+  "note": "three encoders and one orientation give the block's three angles twice; they do not give its position, which depends on where along the column the bend sits",
+  "signals": 6,
+  "unknown_level_angles": 27
+ },
+ "E1": {
+  "cable_per_level_nm_per_rad_preload": 108.0,
+  "cable_per_level_nm_per_rad_with_tendon": 364.9,
+  "disc_60A_nm_per_rad": 17.9,
+  "disc_95A_nm_per_rad": 238.2,
+  "friction_torque_capacity_nm_mu_0p5": 5.6
+ },
+ "first_moving_level": "T9/10",
+ "load_profiles_nm": {
+  "governing move, calm reach with payload (142.7)": {
+   "L1/2": 96.3,
+   "L2/3": 107.0,
+   "L3/4": 118.3,
+   "L4/5": 130.4,
+   "L5/S1": 142.9,
+   "T10/11": 66.3,
+   "T11/12": 75.4,
+   "T12/L1": 85.6,
+   "T9/10": 57.7
+  },
+  "lean 90, arms hanging (hold 92.7)": {
+   "L1/2": 54.8,
+   "L2/3": 63.5,
+   "L3/4": 72.7,
+   "L4/5": 82.6,
+   "L5/S1": 92.9,
+   "T10/11": 30.3,
+   "T11/12": 37.7,
+   "T12/L1": 46.1,
+   "T9/10": 23.3
+  },
+  "lean 90, reach with payload (hold 125.0)": {
+   "L1/2": 84.4,
+   "L2/3": 93.7,
+   "L3/4": 103.6,
+   "L4/5": 114.3,
+   "L5/S1": 125.2,
+   "T10/11": 58.1,
+   "T11/12": 66.1,
+   "T12/L1": 75.0,
+   "T9/10": 50.6
+  },
+  "lean back 40 (extension hold 54.3)": {
+   "L1/2": -32.7,
+   "L2/3": -37.6,
+   "L3/4": -42.9,
+   "L4/5": -48.5,
+   "L5/S1": -54.4,
+   "T10/11": -18.8,
+   "T11/12": -23.0,
+   "T12/L1": -27.7,
+   "T9/10": -14.8
+  },
+  "upright, arms hanging": {
+   "L1/2": 4.9,
+   "L2/3": 5.8,
+   "L3/4": 6.7,
+   "L4/5": 7.6,
+   "L5/S1": 8.6,
+   "T10/11": 2.6,
+   "T11/12": 3.3,
+   "T12/L1": 4.1,
+   "T9/10": 1.9
+  },
+  "upright, reach with payload": {
+   "L1/2": 31.1,
+   "L2/3": 31.9,
+   "L3/4": 32.9,
+   "L4/5": 33.9,
+   "L5/S1": 34.9,
+   "T10/11": 28.6,
+   "T11/12": 29.3,
+   "T12/L1": 30.2,
+   "T9/10": 27.8
+  }
+ },
+ "schema": "dg-005-audit/1"
+}

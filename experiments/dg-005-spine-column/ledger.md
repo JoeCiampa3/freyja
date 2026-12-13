@@ -7,4 +7,10 @@ Models: Daedalus on Fable 5.2 (high effort); Athena on Sonnet; Opus subagents fo
 
 | # | when (UTC) | attempt | number | cost |
 |---|---|---|---|---|
-| 1 | 19:24 to 20:20 | P1: read the ticket, doc, record 0049, the column data; first-order mechanics by hand | three results in proposal.md (lift-off set by disc stiffness; k_tilt = k_squeeze a^2/4; load mismatch about 10 times the closed-disc capacity) | 55 min |
+| 1 | 19:24 to 19:46 | P1: read the ticket, doc, record 0049, the column data; first-order mechanics by hand | three results in proposal.md (lift-off set by disc stiffness; k_tilt = k_squeeze a^2/4; load mismatch "about 10 times" the closed-disc capacity, later corrected to 3.4) | 22 min (first logged as 55 by mistake) |
+| 2 | 19:46 to 20:05 | Three Opus agents in parallel: per-level geometry from the meshes (levels.py), materials and hardware sources, anatomy and prior-art sources | levels.json (11 levels), two source files; finding: mesh copies stale below L1 (19.1 mm at L5) | 19 min wall, about 76 searches |
+| 3 | 20:05 to 20:15 | Part A audit script (audit.py, spinelib.py) | 9 verdicts; K1 nod 7.25 deg; mismatch 3.4 x; three P1 magnitudes corrected | 10 min |
+| 4 | 20:10 | K2a (ball in a cup inside a soft ring): friction check | friction 0.66 to 2.24 of the ring's moment: dropped | minutes |
+| 5 | 20:15 to 20:20 | K2b first version: crown radius = travel / range, residual-over-capacity score | every lever layout scored the same (4.75): the worst case used the front tendon, so the score could not tell layouts apart; wrong tool | 5 min |
+| 6 | 20:20 to 20:30 | K2b second version: radius = c x lever / range, position-controlled shape solver, stops as straps, spring loop, pulley, twist options, cable patterns; K1 put through the same solver | worst level error 4.69 deg (K2b) and 6.05 deg (K1): the under-load share test fails for both | 10 min |
+| 7 | 20:30 | tests (23 pass), claims C1 to C29 | | 5 min |
