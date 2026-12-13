@@ -1,0 +1,13 @@
+---
+schema: roadmap-node/2
+id: rm.v1-placement-trunk
+title: "The leading trunk body plans placed in the thorax, abdomen and pelvis around the spine column, and ranked by placed fit"
+short: Place trunk
+parent: rm.v1-body-plans-placement
+blocked_by: [rm.v1-placement-one-segment, rm.v1-spine-column, rm.v1-cage-zones]
+estimate_days: 2.0
+tags: ["region:torso", "phase:sim"]
+done_when:
+  type: manual
+---
+Manual until brief 2 names the result file. The walking spine mode (rm.v1-trunk-modes-decided) is chosen from this fit.

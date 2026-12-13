@@ -10,5 +10,6 @@ tags: ["region:spine", "phase:spec"]
 done_when:
   type: decision
   record: decisions/0017-lsj-actuation-concept.md
+superseded_by: rm.v1-spine-concept
 ---
 Deferral trigger: if the fit is refuted, re-parent rm.v1-lsj-actuation to a later version root and edit the Muscular title.

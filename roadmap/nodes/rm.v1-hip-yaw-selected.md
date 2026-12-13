@@ -10,5 +10,6 @@ tags: ["region:pelvis", "phase:spec"]
 done_when:
   type: decision
   record: decisions/0013-hip-yaw-actuator.md
+superseded_by: rm.v1-hip-actuators-selected
 ---
 Spec values come from the sizing method and the envelope, not from this title. Waits for the regenerated loads (Stage 2 closed) and for the hip architecture, which fixes where the yaw axis sits.
