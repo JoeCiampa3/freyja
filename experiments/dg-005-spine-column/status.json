@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-005-spine-column",
   "title": "Pick holes in the cable-strung spine concept and fill its gaps, so Hephaestus can build the 3D spine model from a complete spec",
-  "phase": "p3-review",
+  "phase": "j2-awaiting-joe",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -14,8 +14,8 @@
       "title": "Audit the doc's claims (part A)",
       "idea": "One first-order script per claim group; verdict holds, wrong or untested with the governing number and its source.",
       "state": "approved",
-      "why": "Done: nine verdicts in package/claims.md C1 to C9 (two hold, four hold in part, three wrong; one sub-claim untested).",
-      "athena": "upheld",
+      "why": "Done: nine verdicts in package/claims.md C1 to C9 (two hold, four hold in part, three wrong; one sub-claim untested). Round 3: seven upheld; C6 and C7 weakened on unsourced inputs.",
+      "athena": "weakened",
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
       ]
@@ -25,8 +25,8 @@
       "title": "K1: the column as drawn",
       "idea": "Solid unbonded disc at every level, through spring cables, tendons at a fixed lever, rim flexion stops, universal joint chain on the centre line.",
       "state": "promising",
-      "why": "A share-matched hard-disc set passes the ticket's four tests (share error 25 %, closed at the governing load inside the strain limit); costs: 7.8 deg of nod from disc squash, 2.6 kN or more of constant preload, PA12-CF needed.",
-      "athena": "weakened",
+      "why": "A share-matched hard-disc set passes the ticket's four tests in PA12-CF (share error 25 % uniform lever, 18 % tapered; closed at the governing load inside the strain limit); costs: 7.3 to 7.8 deg of nod from disc squash and 2.6 kN or more of constant preload. Kept as the alternative to A3. Round 3: C1 and C29 upheld.",
+      "athena": "upheld",
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
       ]
@@ -36,7 +36,7 @@
       "title": "K2b: hard crowned rocker per level (was K2: split the disc's two jobs)",
       "idea": "A hardened crown rolling on a flat plate at every level: squeeze x crown radius is the stiffness, radius = c x tendon lever / range sets the share; straps as flexion stops; looped spring cable.",
       "state": "promising",
-      "why": "Meets the ticket's four tests as written. The first reading (a ball in a cup inside a soft ring) was dropped: pivot friction is 0.66 to 2.24 of the ring's moment.",
+      "why": "Lead. Meets the ticket's four tests as written; nod 2.0 to 2.4 deg at a 1.2 kN preload. Under load the share test fails for every layout tried (worst level 4.69 deg). Round 3: C21 (lost motion 5.2 deg at a load reversal), C23 and C24 weakened; the rest upheld. The first reading (a ball in a cup inside a soft ring) was dropped: pivot friction is 0.66 to 2.24 of the ring's moment.",
       "athena": "weakened",
       "links": [
         "experiments/dg-005-spine-column/proposal.md"
@@ -107,48 +107,69 @@
       ]
     },
     {
-      "text": "Under load the stops and the tendon lever layout set the column's shape, for discs and crowns alike: worst level error 4.69 deg (K2b) and 6.05 deg (K1); no layout holds +/-25 % of range share.",
-      "verdict": null,
+      "text": "Under load the stops and the tendon lever layout set the column's shape, for discs and crowns alike: worst level error 4.69 deg (K2b) and 6.15 to 6.37 deg (K1); none of the layouts tried holds +/-25 % of range share (C13).",
+      "verdict": "upheld",
       "links": [
         "experiments/dg-005-spine-column/package/claims.md"
       ]
     },
     {
       "text": "A front rim is the wrong flexion stop: up to 8.6 kN at a 7 mm lever and gaps under 0.6 mm at the junction; a strap behind the joint carries at most 1.07 kN with three times the adjustment resolution.",
-      "verdict": null,
+      "verdict": "upheld",
       "links": [
         "experiments/dg-005-spine-column/package/claims.md"
       ]
     },
     {
-      "text": "The doc's rubber discs let the trunk nod 7.25 deg under the governing tendon force; a hard crowned rocker brings that to 2.0 to 2.4 deg.",
-      "verdict": null,
+      "text": "The doc's rubber discs let the trunk nod 7.25 to 7.79 deg under the governing tendon force and need 2.6 kN or more of constant squeeze; a hard crowned rocker brings the nod to 2.0 to 2.4 deg at 1.2 kN (C1, C16, C29).",
+      "verdict": "upheld",
       "links": [
         "experiments/dg-005-spine-column/package/claims.md"
       ]
     },
     {
       "text": "The skeleton mesh copies in the project files are stale below L1 (19.1 mm at L5) against the committed spine_column.json.",
-      "verdict": null,
+      "verdict": "upheld",
       "links": [
         "experiments/dg-005-spine-column/package/data/levels.json"
       ]
+    },
+    {
+      "text": "One drive for the forward-and-back pair leaves 5.2 deg of lost motion at a load reversal even with a profiled pulley and a 2 mm take-up, more than the 2.0 to 2.4 deg nod; not solved (C21).",
+      "verdict": "weakened",
+      "links": [
+        "experiments/dg-005-spine-column/package/claims.md"
+      ]
+    },
+    {
+      "text": "Final referee table (round 3 of 3, stopped on the cap): 26 upheld, 5 weakened (C6, C7, C21, C23, C24), 0 refuted.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-005-spine-column/reviews/review-3.md",
+        "experiments/dg-005-spine-column/report.md"
+      ]
     }
   ],
-  "questions": [],
-  "rounds": 2,
+  "questions": [
+    "Crowns or discs as the lead build? Recommended: crowns in the 3D model, both on Rig A.",
+    "Is a bend whose shape changes with load acceptable, with strap stops setting its limits? Recommended: yes.",
+    "Twist driven at the junction only (6.6 deg each way), input at the block or T12? Recommended: yes for V1.",
+    "Walking: free the bottom three levels and leave the junction's twist free and driven? Recommended: yes.",
+    "Add a second IMU on L1? Recommended: yes."
+  ],
+  "rounds": 3,
   "clock": {
     "p1-explore": {
-      "minutes": 22,
+      "minutes": 13,
       "turns": 22
     },
     "p2-execute": {
-      "minutes": 46,
+      "minutes": 55,
       "turns": 40
     },
     "p3-review": {
-      "minutes": 52,
-      "turns": 45
+      "minutes": 25,
+      "turns": 30
     }
   },
   "updated_commit": "d09c4eab3463"
