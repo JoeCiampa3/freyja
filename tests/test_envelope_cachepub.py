@@ -32,7 +32,8 @@ def make_root(tmp_path, name="r", inputs="aaaaaaaaaaaa", meta_extra=None):
     root = tmp_path / name
     (root / "data" / "envelope" / "cache").mkdir(parents=True)
     for n in cp.SEGMENTS:
-        (root / "data" / "envelope" / f"{n}.yaml").write_text(f"segment: {n}\ninputs_sha256_12: {inputs}\n", encoding="utf-8")
+        # bytes, not write_text: on Windows write_text writes CRLF, and the key test below makes its own CRLF copy (memo 116b finding 1)
+        (root / "data" / "envelope" / f"{n}.yaml").write_bytes(f"segment: {n}\ninputs_sha256_12: {inputs}\n".encode("utf-8"))
         _seg({"inputs_sha256_12": inputs, "segment": n, **(meta_extra or {})}).save(root / "data" / "envelope" / "cache" / f"{n}.npz")
     return root
 
@@ -54,7 +55,11 @@ class FakeGh:
 
     def upload(self, release, path):
         self.calls.append(("upload", release["tag_name"]))
-        release["assets"].append({"name": cp.ASSET, "data": Path(path).read_bytes()})
+        release["assets"].append({"name": cp.ASSET, "data": Path(path).read_bytes(), "state": "uploaded", "id": len(self.calls)})
+
+    def delete_asset(self, release, asset):
+        self.calls.append(("delete_asset", release["tag_name"]))
+        release["assets"].remove(asset)
 
     def download(self, asset, dest):
         Path(dest).write_bytes(asset["data"])
@@ -81,9 +86,9 @@ def test_the_key_moves_when_the_build_code_changes_a_ledger_value_under_the_same
     root = make_root(tmp_path)
     led = root / "data" / "envelope" / "upper_arm_R.yaml"
     k = cp.key_of(cp.ledger_digests(root))
-    led.write_bytes(led.read_bytes().replace(b"\n", b"\r\n"))
+    led.write_bytes(led.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))  # a CRLF copy whatever the fixture wrote
     assert cp.key_of(cp.ledger_digests(root)) == k
-    led.write_text("segment: upper_arm_R\ninputs_sha256_12: aaaaaaaaaaaa\nlength_mm: 293.81\n", encoding="utf-8")
+    led.write_bytes(b"segment: upper_arm_R\ninputs_sha256_12: aaaaaaaaaaaa\nlength_mm: 293.81\n")
     assert cp.ledger_hashes(root)["upper_arm_R"] == "aaaaaaaaaaaa" and cp.key_of(cp.ledger_digests(root)) != k
     gh = FakeGh()
     old = make_root(tmp_path, "old")  # the ledgers before the code change
@@ -151,6 +156,25 @@ def test_a_second_push_of_the_same_cache_does_nothing_and_a_different_one_is_ref
     _seg({"inputs_sha256_12": "aaaaaaaaaaaa", "segment": "thorax", "other": 1}).save(cache_of(root) / "thorax.npz")  # another build, same ledgers
     with pytest.raises(cp.CacheError, match="different cache for the same ledgers"):
         cp.push(root, cache_of(root), gh)
+
+
+def test_push_replaces_a_partial_asset_its_own_failed_upload_left(tmp_path):
+    """Memo 116b finding 2: an upload that timed out left the release an asset of the cache's name in GitHub's `starter` state (declared,
+    never finished). push then downloaded it to compare and stopped; Joe deleted it by hand. push now deletes an asset of its name that is
+    not `uploaded` and uploads again; an `uploaded` one is still compared, never deleted."""
+    root = make_root(tmp_path)
+    gh = FakeGh()
+    tag = cp.tag_of(cp.key_of(cp.ledger_digests(root)))
+    gh.create(tag, "body")
+    gh.releases[tag]["assets"].append({"name": cp.ASSET, "data": b"", "state": "starter", "id": 99})
+    said = []
+    assert cp.push(root, cache_of(root), gh, say=said.append) == 0
+    assert [c[0] for c in gh.calls][-2:] == ["delete_asset", "upload"]
+    assert [a["state"] for a in gh.releases[tag]["assets"]] == ["uploaded"] and "partial" in " ".join(said)
+    b = make_root(tmp_path, "b")
+    for p in cache_of(b).glob("*.npz"):
+        p.unlink()
+    assert cp.pull(b, cache_of(b), gh, say=lambda m: None) == 0
 
 
 def test_pull_refuses_a_tampered_asset_and_writes_nothing(tmp_path):
