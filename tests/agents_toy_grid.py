@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from envelope import field, oracle  # noqa: E402
+import parallel  # noqa: E402
 
 CACHE = ROOT / "data" / "envelope" / "cache" / "upper_arm_R.npz"
 
@@ -41,7 +42,45 @@ def _runs(good):
     return best
 
 
-def search(seg, t=5.0, tilts=(-6, -3, 0, 3, 6), xy_step=2.0, xy_reach=16.0, radii=None, n_ring=48, keep=8):
+def _tilt_cands(seg, t, rx, ry, offs, radii, zs, ring, cx, cy, n_ring):
+    """The candidates of one axis tilt (rx, ry), in the search's order."""
+    z_top, z_bot = seg.z_top, seg.z_top - seg.length
+    out = []
+    R = Rotation.from_euler("xyz", [rx, ry, 0], degrees=True).as_matrix()
+    for ox in offs:
+        for oy in offs:
+            base = np.array([cx + ox, cy + oy, 0.0])
+            for r in radii:
+                pts = (ring * r)[None, :, :] + np.stack([np.zeros_like(zs), np.zeros_like(zs), zs], 1)[:, None, :]
+                P = pts.reshape(-1, 3) @ R.T + base
+                sd = seg.signed_distance(P).reshape(len(zs), n_ring)
+                inside = ((P[:, 2] <= z_top) & (P[:, 2] >= z_bot)).reshape(len(zs), n_ring)
+                good = np.all((sd >= t) & inside, axis=1)
+                s, n = _runs(good)
+                if n < 2:
+                    break  # larger radii only shrink the run
+                L = float(n - 1)
+                zc = float(zs[s] + L / 2)
+                out.append((np.pi * r * r * L, r, L, rx, ry, base + R @ np.array([0, 0, zc])))
+    return out
+
+
+_UNIT = {}
+
+
+def _tilt_init(cache, args):
+    _UNIT.clear()
+    _UNIT.update(args, seg=field.Segment.load(cache))
+
+
+def _tilt_unit(tilt):
+    a = _UNIT
+    return _tilt_cands(a["seg"], a["t"], *tilt, a["offs"], a["radii"], a["zs"], a["ring"], a["cx"], a["cy"], a["n_ring"])
+
+
+def search(seg, t=5.0, tilts=(-6, -3, 0, 3, 6), xy_step=2.0, xy_reach=16.0, radii=None, n_ring=48, keep=8, cache=None):
+    """The best `keep` candidates. With `cache` (the .npz `seg` was loaded from), the tilts run in worker processes (tools/parallel, memo 114),
+    each loading the field itself, and come back in the serial order."""
     radii = np.arange(14.0, 40.01, 0.5) if radii is None else np.asarray(radii, float)
     z_top, z_bot = seg.z_top, seg.z_top - seg.length
     zs = np.arange(z_bot, z_top + 1e-9, 1.0)
@@ -54,25 +93,13 @@ def search(seg, t=5.0, tilts=(-6, -3, 0, 3, 6), xy_step=2.0, xy_reach=16.0, radi
     except Exception:  # noqa: BLE001
         cx, cy = 0.0, 0.0
     offs = np.arange(-xy_reach, xy_reach + 1e-9, xy_step)
-    cands = []
-    for rx in tilts:
-        for ry in tilts:
-            R = Rotation.from_euler("xyz", [rx, ry, 0], degrees=True).as_matrix()
-            for ox in offs:
-                for oy in offs:
-                    base = np.array([cx + ox, cy + oy, 0.0])
-                    for r in radii:
-                        pts = (ring * r)[None, :, :] + np.stack([np.zeros_like(zs), np.zeros_like(zs), zs], 1)[:, None, :]
-                        P = pts.reshape(-1, 3) @ R.T + base
-                        sd = seg.signed_distance(P).reshape(len(zs), n_ring)
-                        inside = ((P[:, 2] <= z_top) & (P[:, 2] >= z_bot)).reshape(len(zs), n_ring)
-                        good = np.all((sd >= t) & inside, axis=1)
-                        s, n = _runs(good)
-                        if n < 2:
-                            break  # larger radii only shrink the run
-                        L = float(n - 1)
-                        zc = float(zs[s] + L / 2)
-                        cands.append((np.pi * r * r * L, r, L, rx, ry, base + R @ np.array([0, 0, zc])))
+    pairs = [(rx, ry) for rx in tilts for ry in tilts]
+    if cache is None:
+        per = [_tilt_cands(seg, t, rx, ry, offs, radii, zs, ring, cx, cy, n_ring) for rx, ry in pairs]
+    else:
+        args = {"t": t, "offs": offs, "radii": radii, "zs": zs, "ring": ring, "cx": cx, "cy": cy, "n_ring": n_ring}
+        per = parallel.ordered_map(_tilt_unit, pairs, init=_tilt_init, initargs=(str(cache), args))
+    cands = [c for cs in per for c in cs]
     cands.sort(key=lambda c: -c[0])
     return cands[:keep]
 
@@ -93,7 +120,8 @@ def confirm(seg, cand, t=5.0):
 
 
 def best(seg=None, t=5.0, **kw):
-    seg = seg or load()
+    if seg is None:
+        seg, kw = load(), {"cache": CACHE, **kw}
     out = [confirm(seg, c, t) for c in search(seg, t, **kw)]
     out = [o for o in out if o]
     return max(out, key=lambda o: o["volume_mm3"]) if out else None

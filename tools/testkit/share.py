@@ -143,6 +143,20 @@ def candidates(store, rel: str) -> list:
     return out
 
 
+def walls(store, files) -> dict:
+    """{rel: {"wall": seconds}} from the newest shared record of each file that has one, held or not (memo 114): the runner orders a file this
+    clone has no record of by it, so that a fresh clone also starts its longest files first. Order only; nothing is reused through it."""
+    out = {}
+    if not store:
+        return out
+    for rel in files:
+        for _p, rec in candidates(store, rel):
+            if isinstance(rec.get("wall"), (int, float)):
+                out[rel] = {"wall": float(rec["wall"])}
+            break
+    return out
+
+
 def adopt(store, rel: str, tree) -> dict | None:
     """The newest shared record of `rel` that holds on this tree, or None."""
     for p, rec in candidates(store, rel):

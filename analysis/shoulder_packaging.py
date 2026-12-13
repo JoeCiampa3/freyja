@@ -51,6 +51,7 @@ import shoulder_fall_arc as fa  # noqa: E402
 import shoulder_room as sr  # noqa: E402
 from envelope import field, frames, occupancy, oracle, registry  # noqa: E402
 from envelope.sheet import StopAndAsk  # noqa: E402
+import parallel  # noqa: E402  (memo 114: the chest placements and the arm fits run in worker processes)
 from thread import addr  # noqa: E402
 from thread.inputs import Inputs  # noqa: E402
 
@@ -1049,6 +1050,53 @@ def member_samples(member):
     return _MEMBER_SAMPLES[member[0]]
 
 
+# ---- the worker units (memo 114): tools/parallel runs them in worker processes; each worker rebuilds here, from the files the build read, what
+# does not pickle (the reserved modules' and the member's signed distances), and takes the rest from the build ------------------------------------
+
+_UNIT = {}
+
+
+def upper_member(root):
+    """part.arm.upper_member as arm_fit takes it, (id, signed distance, clearance), its samples kept in _MEMBER_SAMPLES."""
+    reg_A = registry.load_generated(Path(root) / sr.ARM_CAD)
+    comp = reg_A.placed()[0]
+    body = occupancy.Body(comp, reg_A)
+    Qm, fm = body.placed(reg_A.poses(comp)[0])
+    _MEMBER_SAMPLES[comp.id] = Qm
+    return (comp.id, fm, float(comp.clearance_mm))
+
+
+def _chest_init(root: str, state: dict):
+    """A worker's thorax as the build's stands before one axis: the parts placed so far and the two free grids the build computed for them."""
+    T = field.Segment.load(Path(root) / "data" / "envelope" / "cache" / f"{sr.THORAX}.npz")
+    _, modules = sr.reserved_modules(root)
+    th = Thorax(T, state["off_T"], state["t"], modules, state["ko"])
+    for name, solid, kind in state["placed"]:
+        th.add(name, solid, kind)
+    n = len(th.placed)
+    th._free = {(True, True, n): state["F_on"], (False, True, n): state["F_off"]}
+    _UNIT.clear()
+    _UNIT.update(state, th=th)
+
+
+def _chest_unit(unit):
+    e, od = unit
+    c = _UNIT
+    return place_chest(c["th"], e, c["dirs"], c["per_dir"], c["P"], c["sjc"], od)
+
+
+def _arm_init(root: str, t: float):
+    A = field.Segment.load(Path(root) / "data" / "envelope" / "cache" / f"{sr.ARM}.npz")
+    _UNIT.clear()
+    _UNIT.update(A=A, region=Region(A), t=t, member=upper_member(root))
+
+
+def _arm_unit(unit):
+    e, d_top = unit
+    c = _UNIT
+    return arm_fit(c["A"], c["region"], c["t"], e, c["member"], d_top)
+
+
 def dip_check(root, A: field.Segment, region, t, joint_station) -> list:
     """adr-0025 D4(f)'s dip: at stations around it, the largest 1 mm disc about the ledger's own Chebyshev centre (its cheb_cx, cheb_cy), by bisection on the
     oracle's samples (held by the arm region, sd >= t), and what fails just above it: skin (held, sd < t) or a region cut (sd >= t, not held)."""
@@ -1151,15 +1199,23 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
         key = f"{a}|bowden|r_cap={r_caps[1]:.2f}|mu={mu_lo:.2f}|bend={bend0:.2f}"
         passing = [r["id"] for r in s["tables"][key] if r.get("pass")]
         rows_axis, pls = [], {}
+        # the conduit pair's capsule, from the cable at the worst mu and the largest bend the path can have (180 deg at P): an upper bound on its size
+        g_worst = bowden_geometry(ctx, a, r_caps[1], mu_hi, bend0 + 180.0)
+        od = g_worst.get("conduit_od_mm")
+        entries = {e_id: next(x for x in ctx.entries if x["id"] == e_id) for e_id in passing}
+        # identical cylinders and conduits place identically: searched once. The searches of one axis are independent (each sees the parts placed
+        # before this axis), so they run in worker processes and come back in this order (memo 114)
+        gkeys = {e_id: (e["od_mm"], e["length_mm"], od, len(th.placed)) for e_id, e in entries.items()}
+        todo = list(dict.fromkeys(k for k in gkeys.values() if k not in placed_cache))
+        if todo:
+            first = {k: next(e for e_id, e in entries.items() if gkeys[e_id] == k) for k in todo}
+            state = {"off_T": off_T, "t": t, "ko": ko, "placed": list(th.placed), "F_on": th.free(True), "F_off": th.free(False), "dirs": dirs,
+                     "per_dir": per_dir, "P": P, "sjc": sjc}
+            placed_cache.update(zip(todo, parallel.ordered_map(_chest_unit, [(first[k], od) for k in todo], init=_chest_init,
+                                                               initargs=(str(root), state))))
         for e_id in passing:
-            e = next(x for x in ctx.entries if x["id"] == e_id)
-            # the conduit pair's capsule, from the cable at the worst mu and the largest bend the path can have (180 deg at P): an upper bound on its size
-            g_worst = bowden_geometry(ctx, a, r_caps[1], mu_hi, bend0 + 180.0)
-            od = g_worst.get("conduit_od_mm")
-            gkey = (e["od_mm"], e["length_mm"], od, len(th.placed))       # identical cylinders and conduits place identically: searched once
-            if gkey not in placed_cache:
-                placed_cache[gkey] = place_chest(th, e, dirs, per_dir, P, sjc, od)
-            pl = placed_cache[gkey]
+            e = entries[e_id]
+            pl = placed_cache[gkeys[e_id]]
             pls[e_id] = pl
             row = {"id": e_id, "mass_g": e["mass_g"], "price_usd": e["price_usd"], "od_mm": e["od_mm"], "length_mm": e["length_mm"], "conduit_cable_worst": g_worst, "conduit_od_mm": od,
                    "conduit_pair_radius_mm": od, "placement": {st: {k: v for k, v in pl[st].items() if not k.startswith("_")} for st in pl}}
@@ -1250,26 +1306,29 @@ def build(root: Path = ROOT, fits: bool = True) -> dict:
     # ---- yaw Y1 / Y2 (coaxial in the upper arm) ----
     joint_station = float(get(root, f"{ARM_LEDGER}#/stations/joint_station_mm"))
     sheet_len = float(get(root, f"{ARM_LEDGER}#/sheet_length_mm"))
-    reg_A = registry.load_generated(root / sr.ARM_CAD)
-    comp = reg_A.placed()[0]
-    body = occupancy.Body(comp, reg_A)
-    Qm, fm = body.placed(reg_A.poses(comp)[0])
-    member = (comp.id, fm, float(comp.clearance_mm))
-    _MEMBER_SAMPLES[comp.id] = Qm
+    upper_member(root)            # read here as well as in the workers: an attestation keys only what the building process itself read (memo 114)
     sec = [float(v) for v in inp(root, "yaw/section")]
     regA = Region(A)
     step = float(inp(root, "search/arm_step"))
     yaw = {}
+    # every arm fit is independent: all of them run in worker processes, in this order, and the loop below reads them back (memo 114)
+    fit_units = []
+    for opt in ("direct", "stage"):
+        for row in s["tables"][f"3|{opt}"]:
+            if row.get("pass"):
+                e = next(x for x in ctx.entries if x["id"] == row["id"])
+                fit_units += [(e, sec[0])] + [(e, float(d)) for d in np.arange(0.0, sheet_len - float(e["length_mm"]) + 1e-9, step)]
+    fits_done = iter(parallel.ordered_map(_arm_unit, fit_units, init=_arm_init, initargs=(str(root), t), chunksize=16))
     for opt in ("direct", "stage"):
         rows = []
         for row in s["tables"][f"3|{opt}"]:
             if not row.get("pass"):
                 continue
             e = next(x for x in ctx.entries if x["id"] == row["id"])
-            at45 = arm_fit(A, regA, t, e, member, sec[0])
+            at45 = next(fits_done)
             best = None
             for d in np.arange(0.0, sheet_len - float(e["length_mm"]) + 1e-9, step):
-                f_ = arm_fit(A, regA, t, e, member, float(d))
+                f_ = next(fits_done)
                 if best is None or f_["skin_margin_mm"] > best["skin_margin_mm"]:
                     best = f_
             free = lambda f_: _r(sheet_len - (f_["d_top_mm"] + float(e["length_mm"])), 2)

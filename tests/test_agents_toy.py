@@ -25,7 +25,7 @@ def seg():
 
 @pytest.fixture(scope="module")
 def best(seg):
-    return grid.best(seg, t=T_MM, tilts=(-4, -2, 0, 2, 4), xy_step=2, xy_reach=10)
+    return grid.best(seg, t=T_MM, tilts=(-4, -2, 0, 2, 4), xy_step=2, xy_reach=10, cache=grid.CACHE)   # the tilts in worker processes (memo 114)
 
 
 def toy_volume():

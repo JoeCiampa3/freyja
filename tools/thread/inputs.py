@@ -15,6 +15,7 @@ covers every value the script itself resolves.
 """
 from __future__ import annotations
 
+import copy
 import csv
 import hashlib
 import io
@@ -42,6 +43,22 @@ def _doc(root: Path, source: str):
     if not p.is_file():
         raise FileNotFoundError(f"{rel}: no such file")
     text = p.read_text(encoding="utf-8")
+    key = str(p.resolve())
+    kept = _PARSED.get(key)
+    if kept is not None and kept[0] == text:
+        return kept[1]
+    doc = _parse(text, rel)
+    _PARSED[key] = (text, doc)
+    return doc
+
+
+# A build resolves the same few files thousands of times (memo 114: data/shoulder/inputs/packaging.yaml 12,707 times in one packaging screen).
+# The parse is kept per file while its text is the same: the text is still read and compared on every call, so an edit is seen at once and the
+# tracer sees every read; `resolve` hands out a copy of the value, so no caller can change what is kept. The snapshot is parsed each time.
+_PARSED = {}
+
+
+def _parse(text: str, rel: str):
     if rel.endswith(".json"):
         return addr.strip_banner(json.loads(text))
     if rel.endswith((".yaml", ".yml")):
@@ -57,7 +74,7 @@ def resolve(root, address: str):
     ok, value = addr.pointer_get(_doc(Path(root), source), pointer)
     if not ok:
         raise KeyError(f"{address} does not resolve")
-    return value
+    return copy.deepcopy(value)
 
 
 def file_sha(root, rel: str) -> str:
