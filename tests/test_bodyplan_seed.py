@@ -42,7 +42,11 @@ def on_live_ledgers(t, a, pv):
 # Joe's choice of 2026-12-12 (memo 112c): the ribcage fit re-anchored with T12/L1 45 mm higher; the frame 1.06 -> 0.99 l takes a further
 # 0.07 / 14.4257 = 0.4852 points off every thorax fill and the lower ribs 0.04 -> 0.01 l take 0.03 / 4.0163 = 0.7470 off every abdomen fill
 # (row 1: 66.645 - 0.485 = 66.160, 60.752 - 0.747 = 60.005).
-D_T, D_A = -(0.44 + 0.6 + 0.07) / 14.4257 * 100, 0.01 / 4.0163 * 100
+# Joe's ruling on memo 113b (memo 113c): the frame 0.99 -> 0.98 l, to the cover's frame_l at the hip line 21 mm forward (0.9775 l), takes a further
+# 0.01 / 14.4257 = 0.0693 points off every thorax fill on the appendix's ledger, 0.01 / 14.3916 = 0.0695 on the live one (row 1: 73.854 % x 14.4257
+# - 1.12 = 9.5340 l / 14.3916 = 66.247 %, was 66.316).
+D_T, D_A = -(0.44 + 0.6 + 0.07 + 0.01) / 14.4257 * 100, 0.01 / 4.0163 * 100
+FRAME_ROUNDING_L = 0.005        # the thorax frame allowance is written to 0.01 l: it is the cover's frame_l to within half of that
 APPENDIX = {
     ("all-thorax", "abdomen", "carrier-thorax"): (73.854, 59.756, 65.686),
     ("thorax-pair-pelvis-one", "abdomen", "carrier-thorax"): (68.873, 59.756, 79.734),
@@ -191,6 +195,14 @@ def test_the_zones_read_joes_cover_and_rib_size_and_split_the_whole_cage_room():
     assert u["inside-cage"] == cover["volumes"]["t0"]["cavity_l"]
     assert sum(u.values()) - u["inside-cage"] == pytest.approx(cover["volumes"]["t0"]["outside_cage_l"], abs=2e-4)
     assert z["zones"]["breast"]["banded"] is False
+
+
+def test_the_thorax_frame_allowance_is_the_covers_frame_volume():
+    """The allowance cites data/skeleton/cage_cover.json#/cover/7/volumes/t0/frame_l: it follows the cover when the cage is refit (memo 113c)."""
+    frame_l = json.loads((ROOT / "data" / "skeleton" / "cage_cover.json").read_text(encoding="utf-8"))["cover"]["7"]["volumes"]["t0"]["frame_l"]
+    frame = next(t for t in load.load(ROOT).allowances.data["segments"]["seg.thorax"] if t["id"] == "frame")
+    assert "cage_cover.json#/cover/7/volumes/t0/frame_l" in frame["source"]
+    assert abs(frame["volume_l"] - frame_l) <= FRAME_ROUNDING_L, (frame["volume_l"], frame_l)
 
 
 def test_g2_the_leaders_zone_fills_equal_the_hand_sums(fresh):

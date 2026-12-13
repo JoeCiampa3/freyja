@@ -4,7 +4,7 @@
 schema: allowances/1
 segments:
   seg.thorax:
-    - {id: frame, name: "Thorax frame: ribcage, costal cartilage, sternum and thoracic spine at bone size, the ribs moved out to 7 mm under the skin as the shell", volume_l: 0.99, mass_kg: 2.5, confidence: estimate, source: "memo 109b, re-anchored memo 112c (T12/L1 at 1149 mm, Joe chose 2026-12-12; was 1.06 l), data/skeleton/cage_cover.json#/cover/7/volumes/t0/frame_l (Joe chose 2026-12-11: bone-sized printed ribs for v1, CFRP later; 7 mm of skin); mass kept from the torso tenant list"}
+    - {id: frame, name: "Thorax frame: ribcage, costal cartilage, sternum and thoracic spine at bone size, the ribs moved out to 7 mm under the skin as the shell", volume_l: 0.98, mass_kg: 2.5, confidence: estimate, source: "memo 109b, re-anchored memo 112c (T12/L1 at 1149 mm, Joe chose 2026-12-12; was 1.06 l), refit at the hip line 21 mm forward memo 113b (0.9775 l; Joe chose 0.98, memo 113c; was 0.99 l), data/skeleton/cage_cover.json#/cover/7/volumes/t0/frame_l (Joe chose 2026-12-11: bone-sized printed ribs for v1, CFRP later; 7 mm of skin); mass kept from the torso tenant list"}
     - {id: breast-padding, name: "Breast padding (silicone, holds no hardware)", volume_l: 0.8, mass_kg: 0.8, confidence: estimate, source: "Joe, 2026-11-28", zone: breast}
     - {id: shell-skin, name: Shell and skin, volume_l: 0.0, mass_kg: 1.5, confidence: estimate, source: outside the inner volume; torso tenant list}
     - {id: harness, name: Harness, volume_l: 0.15, mass_kg: 0.3, confidence: estimate, source: torso tenant list, zone: inside-cage}
