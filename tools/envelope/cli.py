@@ -26,13 +26,8 @@
     column [--out DIR]
                     memo 115: the spine column (data/skeleton/spine_column.json, one cylinder per vertebra T1 to L5 from the fitted skeleton, analysis/spine_column.py) as reserved
                     components of each trunk body, cut at the body planes, in the model body frame; writes <out>/reserved/<body>.yaml and <out>/column_result.json. It replaced
-                    `reserve` (the pinned spine modules of reservations.yaml, memo 106) and the corridor as the spine volume the fall and shoulder analyses read
-
-    corridor [--required MM] [--cache-dir DIR] [--out DIR]
-                    brief 8, item 6: the corridor sweep (the largest vertical column at each x offset d from the hip line, LSJ to CJC, at skin margin t), the sim's stack axis in the same x for the zero pose,
-                    the design stance and the stance with the ankle lean, the corridor cylinder (0.8 x the sweep's minimum) at the best d as a reserved component of
-                    the abdomen and the thorax, and their free-space ledgers; writes <out>/corridor_result.json and <out>/corridor/ (registries and free/). Needs `build` and `offsets`.
-                    A sweep report since memo 115: no analysis reads its cylinder (the spine column replaced it); trunk_joints.json reports its best d
+                    `reserve` (the pinned spine modules of reservations.yaml, memo 106) and the corridor as the spine volume the fall and shoulder analyses read;
+                    the corridor sweep (`corridor`), a report no analysis read after that, was deleted in memo 116 (Joe, memo 115 decision 3)
 
     hip [--no-alternative]
                     brief 8, item 6b (report only): the model's HJC in the thigh and the pelvis frames (signed skin distance, lateral skin distance, the lateral step of the pelvis and thigh sections at the
@@ -187,63 +182,6 @@ def cmd_column(args, root):
     res = out / "column_result.json"
     res.write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("wrote", _label(res, root))
-    return 0
-
-
-def cmd_corridor(args, root):
-    import argparse
-    import json
-    import yaml
-    from . import corridor, field, frames, registry
-    cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
-    out = Path(args.out) if args.out else root / "data/envelope"
-    offs_path = out / "trunk_offsets.json"
-    if not offs_path.exists():
-        print("fy envelope corridor: data/envelope/trunk_offsets.json is missing; run `fy envelope offsets` first", file=sys.stderr)
-        return 2
-    segs = {}
-    for n in corridor.BODIES:
-        fn = cache / f"{n}.npz"
-        if not fn.exists():
-            print(f"fy envelope corridor: no built segment at {_label(fn, root)}; run `fy envelope build` first", file=sys.stderr)
-            return 2
-        segs[n] = field.Segment.load(fn)
-    prof = corridor.profile(segs, args.required)
-    b = corridor.best(prof)
-    axes = corridor.sim_axes(json.loads(offs_path.read_text(encoding="utf-8")))
-    shift = corridor.forward_shift(b["best_d_mm"], axes)
-    given = None                      # memo 115: reservations.yaml no longer holds the spine; the corridor is a sweep report, read by no analysis
-    diameter = corridor.DIAMETER_FACTOR * b["best_min_diameter_mm"]
-    res = {"generated_by": "fy envelope corridor; do not edit, rerun", "required_skin_margin_mm": args.required, "d_range_mm": list(corridor.D_RANGE_MM), "d_step_mm": corridor.D_STEP_MM,
-           "stations": "every 2 mm layer of the abdomen (LJC to TJC) and the thorax (TJC to CJC); the profile is reported every 10 mm", "sweep": b["table"], "best_d_mm": b["best_d_mm"],
-           "best_min_diameter_mm": b["best_min_diameter_mm"], "best_station": b["best_station"], "profile_at_best_d": corridor.profile_at(prof, b["best_d_mm"]),
-           "sim_stack_axis_x_mm": axes, "forward_shift_of_best_d_mm": shift, "corridor_diameter_mm": diameter,
-           "corridor_diameter_source": "reservations.yaml spine_v2.corridor.diameter_mm" if given is not None else "0.8 x the sweep's minimum diameter (the file's value is null)", "bodies": {}}
-    print(f"corridor sweep, skin margin {args.required:g} mm: best d {b['best_d_mm']:+.0f} mm, least diameter {b['best_min_diameter_mm']:.1f} mm at {b['best_station']['body']} station {b['best_station']['station_mm']:.0f} mm "
-          f"({b['best_station']['height_above_lsj_mm']:.0f} mm above the LSJ); corridor cylinder {diameter:.1f} mm")
-    for pose, planes in axes.items():
-        print(f"  sim axis, {pose}: " + ", ".join(f"{p} {x:+.1f}" for p, x in planes.items()) + "; forward shift of the best d: " + ", ".join(f"{p} {shift[pose][p]:+.1f}" for p in planes))
-    cdir = out / "corridor"
-    cdir.mkdir(parents=True, exist_ok=True)
-    (cdir / "free").mkdir(exist_ok=True)
-    for n, seg in segs.items():
-        off = frames.segment_offset_mm(n, seg.meta)
-        comp = {"id": "part.spine.corridor", "name": "corridor_column", "status": "reserved", "owner": n, "primitive": {"type": "cylinder", "diameter": round(diameter, 3), "length": round(seg.length, 3)},
-                "pose": {"tx": round(b["best_d_mm"] - off[0], 3), "ty": 0 - off[1], "tz": round(-seg.length / 2 - off[2], 3), "rx": 0, "ry": 0, "rz": 0}, "clearance_mm": 0.0,
-                "source": "fy envelope corridor: best d of the sweep"}
-        rdoc = {"schema": registry.SCHEMA, "segment": n, "components": [comp]}
-        (cdir / f"{n}.yaml").write_text("# GENERATED by fy envelope corridor (components/1, the corridor column as a reserved component, model body frame). Do not edit; rerun.\n" + yaml.safe_dump(rdoc, sort_keys=False, default_flow_style=None), encoding="utf-8", newline="\n")
-        base = corridor.free_volume_l(seg, args.required)
-        ns = argparse.Namespace(segment=n, required=args.required, union=None, cache_dir=str(cache), components_dir=str(cdir), out=str(cdir), mesh=None)
-        rc = cmd_free(ns, root)
-        led = yaml.safe_load((cdir / "free" / f"{n}.yaml").read_text(encoding="utf-8").split("\n", 1)[1])
-        res["bodies"][n] = {"inner_volume_l": led["skin_volume_l"], "free_volume_l": led["free_volume_l"], "occupied_volume_l": led["occupied_volume_l"], "largest_free_sphere_mm": led["largest_free_sphere"]["diameter_mm"],
-                            "without_corridor": {"free_volume_l": base["free_volume_l"], "largest_free_sphere_mm": base["largest_free_sphere_mm"]}, "registry": _label(cdir / f"{n}.yaml", root),
-                            "ledger": _label(cdir / "free" / f"{n}.yaml", root)}
-        if rc:
-            return rc
-    (out / "corridor_result.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    print("wrote", _label(out / "corridor_result.json", root))
     return 0
 
 
@@ -519,9 +457,6 @@ def main(argv=None, default_root=None) -> int:
     o.add_argument("--tilt", type=float, help="design pelvis tilt in degrees (default the snapshot's stand_pelvis_tilt_deg)")
     cl = sub.add_parser("column")
     cl.add_argument("--out")
-    co = sub.add_parser("corridor")
-    co.add_argument("--cache-dir"), co.add_argument("--out")
-    co.add_argument("--required", type=float, default=5.0, help="skin margin t in mm (default 5, the design shell)")
     hp = sub.add_parser("hip")
     hp.add_argument("--cache-dir"), hp.add_argument("--out"), hp.add_argument("--mesh")
     hp.add_argument("--no-alternative", action="store_true", help="skip the rebuild under the status-quo shear target (adr-0039's rejected option)")
@@ -551,7 +486,7 @@ def main(argv=None, default_root=None) -> int:
     args = ap.parse_args(argv)
     from . import sheet
     try:
-        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "column": cmd_column, "corridor": cmd_corridor, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)
+        return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "column": cmd_column, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)
     except sheet.StopAndAsk as e:
         print(f"fy envelope: STOP, ask Joe: {e}", file=sys.stderr)
         return 3

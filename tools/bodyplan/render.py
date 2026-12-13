@@ -20,7 +20,7 @@ def seg_short(seg: str) -> str:
 
 
 def short(any_id: str) -> str:
-    """The last dotted part: sp.spine-modules.all-thorax -> all-thorax, fo.thorax.frame-a -> frame-a."""
+    """The last dotted part: sp.spine.all-thorax -> all-thorax, fo.thorax.frame-a -> frame-a."""
     return any_id.rsplit(".", 1)[1]
 
 

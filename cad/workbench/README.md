@@ -11,7 +11,7 @@ Freyja's numbers as Fusion user parameters with short names, kept in step with t
 
 ## Set up once (Joe's PC)
 
-1. In Fusion: Utilities > Add-Ins > Scripts and Add-Ins > Add-Ins tab > the green **+** > pick `cad\workbench\FreyjaWorkbench` in the clone (`C:\Users\joejj\Documents\code\freyja`). Select it, **Run**, and tick **Run on Startup**.
+1. In Fusion: Utilities > Add-Ins > Scripts and Add-Ins > Add-Ins tab > the green **+** > pick `cad\workbench\FreyjaWorkbench` in your clone of the repo. Select it, **Run**, and tick **Run on Startup**.
 2. Keep Fusion's default **Y up** (Preferences > General > Design, default modelling orientation). The workbench uses ISB axes, the same axes as every part's CAD frame: x forward, y up, z to Freyja's right, mm, origin on the floor under the lumbosacral joint. Right-side points have z positive; the left side's `_l_` points are the mirror (`hjc_l_z = -hjc_z`).
 3. File > New Design, then save it once as **Freyja Workbench** (any project folder). Within about 2 s every parameter appears under Modify > Change Parameters. The Text Commands palette (File > View > Show Text Commands) shows a line like `Freyja Workbench: create 106`.
 

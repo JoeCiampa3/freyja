@@ -54,7 +54,6 @@ def trunk_joints_doc(app) -> tuple[int, dict]:
         },
         "angles_deg": res["angles_deg"], "gates": {k: g["pass"] for k, g in res["gates"].items()},
         "margins_mm": {"sculpt_stance": ss["skin_margin_mm"], "design_stance": ds["skin_margin_mm"], "zero_pose": zp["skin_margin_mm"]},
-        "corridor_best_d_mm": res["corridor_best_d_mm"],
     }
     app._trunkview_cache = (key, doc)
     return 200, doc

@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from cad.units import RAD_PER_DEG  # noqa: E402  (degrees to radians: the shared constant, Heimdall audit 2 rank 12, memo 116)
 from thread.inputs import Inputs  # noqa: E402
 
 EXTRACT = "data/shoulder/sources/valevicius2019.yaml"
@@ -36,7 +37,6 @@ AXIAL_DOF = "internal/external rotation"
 MEAN, SD = "mean of peaks", "SD"
 SD_MULTIPLE = 2.0          # brief T2, R2: plus 2 SD
 MINJERK_PEAK_OVER_MEAN = 1.875   # a minimum-jerk stroke's peak over its mean speed (the demand's T = 1.875 A / omega_pk; memo 72)
-DEG = math.pi / 180.0
 # memo 82's one loaded-passing concept, found by its catalog ids, box and split (yaw_concepts.json#/concepts)
 CONCEPT_103 = {"motor": "parker-k032100-7y", "reducer": "maxon-gp-32-hp", "ratio": 103, "box_D_mm": 32.0}      # memo 82's concept; the fit rule no longer keys it (the shoulder rerun brief, T1), and its speed rows do not depend on the fit
 MEMO82_UNLOADED_DEG_S = 540.0      # memo 82's unloaded basis row, at which memo 83 stated the 205.13 deg/s limit
@@ -95,7 +95,7 @@ def cardan_bound(rows, context, r1) -> dict:
     peak = next(c["value"] for c in same if c["statistic"] == "mean of peak angle")
     rom = next(c["value"] for c in same if c["statistic"] == "mean of range of motion")
     beta = max(abs(peak), abs(peak - rom))
-    return {"beta_max_deg": beta, "cos": math.cos(beta * DEG), "lower": math.cos(beta * DEG) * r1["value"]}
+    return {"beta_max_deg": beta, "cos": math.cos(beta * RAD_PER_DEG), "lower": math.cos(beta * RAD_PER_DEG) * r1["value"]}
 
 
 def concept_103_limit(concepts, demand_rows) -> dict:
@@ -112,7 +112,7 @@ def concept_103_limit(concepts, demand_rows) -> dict:
 
 def q3_demand(d1, d3) -> dict:
     """What a stroke of each family speed asks of q3, deg/s: worst over R (D1) and the swing trials' peak (D3)."""
-    return {s: {"worst_over_R": d1[s] / DEG, "swing_trials": d3[s]["value"] / DEG, "gain": d1[s] / (float(s) * DEG)} for s in sorted(d1, key=float)}
+    return {s: {"worst_over_R": d1[s] / RAD_PER_DEG, "swing_trials": d3[s]["value"] / RAD_PER_DEG, "gain": d1[s] / (float(s) * RAD_PER_DEG)} for s in sorted(d1, key=float)}
 
 
 def build(root: Path = ROOT) -> dict:
