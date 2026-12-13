@@ -49,21 +49,21 @@ and its maximum (adr-0009 D1). Bending moves and holds are **recurring** [design
 counts 200 arm payload lifts a day, so the same count for bending is above adr-0009's 10^4 rare limit within months]. A hold is a
 continuous case for adr-0009's thermal row; its share of powered time is set when the actuator is selected [design; open, see consequences].
 
-**D3. The rows today** (N m at the lumbosacral joint, about the model's hinge axes; walking from `sim/benchmarks/gait_extract.json`, the
-post-0048 runs of memo 113b, until memo 117b replaces them from `spine_gait.json`):
+**D3. The rows today** (N m at the lumbosacral joint, about the model's hinge axes; walking from `sim/benchmarks/spine_gait.json`,
+memo 117b, 519 subject-strides at 1.6 m/s):
 
 | axis | walking 1.6 m/s p95 (max) | bending hold, empty / payload | bending move, brisk / calm with payload | governs |
 |---|---|---|---|---|
-| forward/back (flexion) | 108.0 (149.4) counter_rotate; `hold_pitch` in memo 117b | 92.7 / 125.0 | 128.3 / 142.7 | bending move (payload) |
-| side bend | 23.7 counter_rotate, 38.2 first_harmonic (82.6) | 48.3 / 65.6 (arm out to the side) | 60.1 / 62.8 | bending |
-| twist | 0.7 counter_rotate, 2.4 first_harmonic (2.9) | 0.1 / 16.3 (side-bent, reaching with payload) | 1.7 / 16.9 | bending with payload |
+| forward/back (flexion) | 108.0 (149.4) counter_rotate, 109.0 (148.1) first_harmonic, 44.2 (84.5) `hold_pitch` | 92.7 / 125.0 | 128.3 / 142.7 | bending move (payload) |
+| side bend | 23.7 (74.9) counter_rotate, 38.2 (82.6) first_harmonic, 21.4 (56.0) `hold_pitch` | 48.3 / 65.6 (arm out to the side) | 60.1 / 62.8 | bending |
+| twist | 0.66 (1.72) counter_rotate, 2.42 (2.93) first_harmonic, 0.65 (1.84) `hold_pitch` | 0.1 / 16.3 (side-bent, reaching with payload) | 1.7 / 16.9 | bending with payload |
 
 Extension: hold 54.3 N m (empty, at the 40 degree limit), brisk move 66.3. Combined corners (check only): 125.2 / 73.8 / 18.0. Peak joint
 speeds in the moves: 2.29 rad/s flexion (brisk forward bend), 1.19 side bend, 1.26 twist; walking reaches 1.62 and 1.68 rad/s on the side
 and twist hinges (counter_rotate, p95). Thoracolumbar (T12/L1): 87.8 N m flexion hold with payload, 73.6 walking p95 (counter_rotate).
 
 **D4. The flexion row's walking entry is fixed by memo 117b.** Record 0005 D4's trigger is met by `hold_pitch`: its 95th percentile at
-1.6 m/s replaces the 55 to 63 N m model estimate in record 0005's discussion. Because the bending moves govern the flexion axis either way,
+1.6 m/s, 44.2 N m (max 84.5, 519 subject-strides, `spine_gait.json`), replaces the 55 to 63 N m model estimate in record 0005's discussion. Because the bending moves govern the flexion axis either way,
 the choice of walking mode no longer sets the flexion actuator's class; it sets its fatigue and thermal duty.
 
 **D5. Not in this basis.** Falls and stumbles (record 0037's basis, its own cases), lifting more than the 1 kg design payload per hand,
