@@ -325,8 +325,22 @@ How the fitted shapes must change (C30):
 
 - **Spinous processes.** The fitted gaps are 3.3 to 13.8 mm and the stops need 0.7 to 3.9 mm. Fill 8.3 to 12.9 mm between the processes
   at the four junction levels (a screw boss on the lower edge of the upper process is enough), 3.3 to 3.8 mm at L2/3 to L4/5; trim 5.6 mm
-  at L1/2 and 0.6 mm at L5/S1. The fill is between the processes, not on their tips, so the tip depths under the skin (memo 115) do not
-  change. Lumbar values are from the stale meshes: recompute after regenerating.
+  at L1/2 and 0.6 mm at L5/S1. The fill is between the processes, not on their tips. At the junction it sits 8 to 19 mm ahead of the line joining
+  the two tips, so its back face is 17 to 31 mm under the skin where the tips are 7 to 13 mm under it (memo 115): it shortens the groove
+  between two tips and should not show, but that is a geometric estimate and the model must confirm it (check 4). Lumbar values are from
+  the stale meshes: recompute after regenerating.
+  | Level | Fill (+) or trim (-), mm | Stop sits ahead of the tip line by, mm | Tips under the skin (upper, lower), mm | Skin over the stop, mm |
+  |---|---|---|---|---|
+  | T9/10 | +9.1 | 8.2 | 10.3, 7.4 | 17.1 |
+  | T10/11 | +8.3 | 17.9 | 7.4, 10.7 | 26.9 |
+  | T11/12 | +11.3 | 16.9 | 10.7, 10.9 | 27.7 |
+  | T12/L1 | +12.9 | 18.9 | 10.9, 12.9 | 30.8 |
+  | L1/2 | -5.6 | 10.7 | 12.9, 5.6 | 20.0 |
+  | L2/3 | +3.6 | 21.2 | 5.6, 5.2 | 26.6 |
+  | L3/4 | +3.8 | 8.4 | 5.2, 10.8 | 16.4 |
+  | L4/5 | +3.3 | 1.5 | 10.8, 15.4 | 14.6 |
+  | L5/S1 | -0.6 | -7.3 | 15.4 | 8.1 |
+
 - **Bosses.** Tendon tubes sit in bosses up to 6 mm outside the bone ahead of and beside each body, inside memo 115's 10 mm allowance.
 - **Facets.** Faces reshaped to flat pads as described in 3.3. If the print is PETG, move the lumbar facets out to 20 mm from the
   mid-line: where the fit puts them (8 to 22 mm) the governing twist puts up to 1050 N and 13.1 MPa on a pad, at PETG's limit; at 20 mm it
@@ -373,7 +387,9 @@ cable decision.
 **The forward-and-back pair needs a profiled pulley and a take-up** (C21). Because each contact rolls toward the working tendon, the back
 and front tendon lengths do not stay in a fixed ratio. A plain stepped pulley (radius ratio 2.25) leaves the idle tendon up to 7 mm out,
 which is 12 deg of lost motion when the load reverses. A back pulley whose radius follows the even-motion curve leaves at most 2.0 mm in
-the loaded holds; a sprung idler on the front tendons takes that up. The column's own rolling stiffness holds it in the meantime. The side
+the loaded holds; a sprung idler on the front tendons takes that up. That is still up to 5.2 deg of lost motion when the load reverses,
+more than the nod, and it is not solved here (open question 12). On fixed pivots the same test gives 2.6 deg, so a disc column has
+about half the problem. The side
 pair is symmetric and needs neither.
 
 **Twist drive, first cut** (C23). A shaft in the canal from the block to T12, with two universal joints (13 mm across, 34 mm long, 65 N m
@@ -530,5 +546,8 @@ Each with a recommended answer and what would settle it.
 11. **Unsourced inputs to confirm:** the forward/back split of each lumbar level's range (Pearcy 1984; changes the crown radii behind the
     apex and the spinous gaps); universal joint backlash (0.5 to 1.0 deg assumed) and the catalogue rows; liner friction (0.1 assumed);
     fatigue of rubber in compression (only matters if the disc returns).
-12. **Not covered here:** combined-axis loads (record 0049's corners add up to 12 %), dynamics, fall loads, the neck, the ribcage, and
+12. **Lost motion when the load reverses** (C21). Up to 5.2 deg with a profiled pulley and a 2 mm take-up. Recommended: hold a bias
+    tension in the idle pair with the sprung idler (about 200 N `[design]` resists a 4 N m reversal at every level before any motion), and
+    measure the rest on Rig B. Settled by Rig B, or by a second drive on this axis if Joe relaxes one actuator per axis.
+13. **Not covered here:** combined-axis loads (record 0049's corners add up to 12 %), dynamics, fall loads, the neck, the ribcage, and
     any actuator.

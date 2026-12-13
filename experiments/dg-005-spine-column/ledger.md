@@ -15,4 +15,6 @@ Models: Daedalus on Fable 5.2 (high effort); Athena on Sonnet; Opus subagents fo
 | 6 | 20:20 to 20:30 | K2b second version: radius = c x lever / range, position-controlled shape solver, stops as straps, spring loop, pulley, twist options, cable patterns; K1 put through the same solver | worst level error 4.69 deg (K2b) and 6.05 deg (K1): the under-load share test fails for both | 10 min |
 | 7 | 20:30 | tests (23 pass), claims C1 to C29 | | 5 min |
 | 8 | 20:33 to 20:36 | Athena round 1 (Sonnet, fresh subagent, package at 656632f) | 18 upheld, 11 weakened, 0 refuted | 3 min, 101 k tokens |
-| 9 | 20:36 to 21:12 | Response 1: share-matched K1 disc set, profiled pulley, contact-stress source, facet stress, spinous fill, C16 text fixed; spec written | K1 share error 25 % (now promising); pulley mismatch 10.2 mm to 2.0 mm; claims C30, C31 added | 36 min |
+| 9 | 20:36 to 20:45 | Response 1: share-matched K1 disc set, profiled pulley, contact-stress source, facet stress, spinous fill, C16 text fixed; spec written | K1 share error 25 % (now promising); pulley mismatch 10.2 mm to 2.0 mm; claims C30, C31 added | 9 min |
+| 10 | 20:46 to 20:49 | Athena round 2 (Sonnet, package at c7e25fd) | 22 upheld, 9 weakened, 0 refuted | 3 min, 97 k tokens |
+| 11 | 20:49 to 20:58 | Response 2: stop depth under the skin from the committed tip depths; C21 reworded (5.2 deg lost motion not solved); C29, C30 | junction stops 17 to 31 mm under the skin against tips at 7 to 13 mm | 9 min |

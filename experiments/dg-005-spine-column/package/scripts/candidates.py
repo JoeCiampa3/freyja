@@ -238,7 +238,16 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
     ar_ref = max(a for a, tw in zip(ar, twisting) if tw)
     bend_min = tg["cable"][kind]["min_bend_dia_per_d"] * d / 2
     rows, wrap = [], 0.0
+    column = sl.load_json(sl.PKG.parents[2] / "data" / "skeleton" / "spine_column.json")       # committed fit: spinous tip depth under the skin
+    skin = {v["level"]: v["spinous_tip"]["skin_depth_mm"] for v in column["levels"] if v.get("spinous_tip")}
+    raw = {q["level"]: q for q in sl.load_json(sl.DATA / "levels.json")["levels"]}
     for i, (lv, x, rb, rf, rs, w) in enumerate(zip(lvls, cr, back, front, side, win)):
+        up, low = lv["level"].replace("S1", "S").split("/")
+        low = low if low[0] in "TLS" else up[0] + low
+        tips = [abs(t[0]) for t in (raw[lv["level"]]["local"]["spinous"].get("tip_local") or {}).values() if t]
+        depths = [skin[k] for k in (up, low) if k in skin]
+        fill_front = (sum(tips) / len(tips) - abs(lv["spinous_ap"])) if tips else None
+        skin_over_fill = (sum(depths) / len(depths) + fill_front) if (depths and fill_front is not None) else None
         gap = GAP_TENDON * ar[i] / ar_ref if twisting[i] else GAP_TENDON      # free cable length sets the twist share at the twisting levels
         gap = max(gap, GAP_MIN)
         k_bend = max(sl.rad(lv["flex_deg"]), sl.rad(lv["lb_deg"])) / 2
@@ -272,6 +281,8 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
             "ext_stop_spinous_gap_mm": r(sl.rad(lv["ext_deg"]) * (sp - x["e_ext"] / 2), 2), "ext_stop_spinous_lever_mm": r(sp - x["e_ext"], 1),
             "spinous_gap_in_fit_mm": lv["spinous_gap"], "ext_stop_moment_nm": r(stop_ex[i], 1),
             "spinous_gap_to_fill_mm": r(lv["spinous_gap"] - sl.rad(lv["ext_deg"]) * (sp - x["e_ext"] / 2), 1),
+            "spinous_stop_ahead_of_the_tips_mm": r(fill_front, 1), "tip_skin_depth_mm": [r(q, 1) for q in depths],
+            "skin_over_the_stop_mm": r(skin_over_fill, 1),
             "ext_stop_spinous_force_n": r(stop_ex[i] * 1000 / (sp - x["e_ext"]), 0),
             "side_stop_rim_gap_mm": r(sl.rad(lv["lb_deg"]) * (lv["width"] / 2 - x["e_lb"] / 2), 2),
             "side_stop_strap_slack_mm": r(sl.rad(lv["lb_deg"]) * (tr + x["e_lb"] / 2), 2), "side_stop_strap_at_mm": r(tr, 1),
@@ -402,6 +413,7 @@ def k2b(first="T9/10", scheme=None, n0=None, travel=None):
               "lost_motion_at_reversal_stepped_deg": r(math.degrees((max(slack + slack_cases) - min(slack + slack_cases)) / step / front_mean), 1),
               "lost_motion_at_reversal_profiled_deg": r(math.degrees((max(cam) - min(cam)) / front_mean), 1),
               "same_shapes_on_fixed_pivots_stepped_mm": [r(min(fixed), 1), r(max(fixed), 1)],
+              "lost_motion_fixed_pivots_stepped_deg": r(math.degrees((max(fixed) - min(fixed)) / front_mean), 1), "loaded_holds": len(rows_fe),
               "back_over_front_radius": r(step, 2), "back_travel_full_flex_mm": r(full_b, 1), "front_travel_full_flex_mm": r(-full_f, 1),
               "back_travel_full_ext_mm": r(-lengths([-e for e in ext_r])[0], 1), "front_travel_full_ext_mm": r(lengths([-e for e in ext_r])[1], 1),
               "mismatch_even_motion_mm": [r(min(slack), 1), r(max(slack), 1)], "mismatch_loaded_cases_mm": [r(min(slack_cases), 1), r(max(slack_cases), 1)],
