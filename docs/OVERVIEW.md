@@ -9,7 +9,7 @@ Freyja is a biomimetic humanoid android, 170 cm and 65 kg, built by one person (
 Two things shape every engineering decision:
 
 - **The aesthetic envelope is a hard constraint.** Slim legs, specific pelvic dimensions and a 0.68 waist-to-hip ratio are design invariants, more foundational than any single subsystem choice. Mechanisms must fit inside the form; they do not get to reshape it.
-- **Locomotion target:** brisk indoor walking, 1.4 to 1.6 m/s. Running is out of scope. The design envelope also covers sit-to-stand and stair ascent and descent; excess range of motion beyond these is for articulation only. v1's acceptance trial walks at 0.5 m/s, but the hardware is sized to the 1.4 to 1.6 m/s target so that v1 does not underbuild the structure.
+- **Locomotion target:** indoor walking up to 1.4 m/s, v1's fastest design walk (adr-0050, 2026-12-13: 1.6 m/s was retired from the design envelope and its runs are kept as a reference). Running is out of scope. The design envelope also covers sit-to-stand and stair ascent and descent; excess range of motion beyond these is for articulation only. v1's acceptance trial walks at 0.5 m/s, but the hardware is sized to the 1.4 m/s target so that v1 does not underbuild the structure.
 
 Joe is a physicist by training and is learning CAD, machining and controls through this project. He is rigorous, checks claims, and has caught real errors (cable tension physics, strain estimates, which load case governs the ankle). Give numbers and sources, say how sure you are, and expect to be verified.
 
