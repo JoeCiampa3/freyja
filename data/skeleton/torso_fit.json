@@ -117,7 +117,7 @@
  },
  "frame": "CAD workbench, ISB mm: x anterior, y up, z right (cad/workbench/params.json), the mesh posture",
  "generated_by": "analysis/torso_skeleton_fit.py",
- "inputs": "sha256:3bbf1438644a",
+ "inputs": "sha256:b5ed461f5c5d",
  "l5_on_sacrum": {
   "closest_mm": 0.1,
   "ljc_by_disc_minus_by_pelvis_mm": [
@@ -376,25 +376,25 @@
   "discs": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj",
    "parts": 18,
-   "sha256_12": "5740fbbb6fcd",
+   "sha256_12": "5c7ab4dc7df0",
    "triangles": 23855
   },
   "femurs": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-femurs.obj",
    "parts": 2,
-   "sha256_12": "312bbd2fd883",
+   "sha256_12": "4a491447b3d3",
    "triangles": 19345
   },
   "lumbar": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj",
    "parts": 4,
-   "sha256_12": "75ca48138ab9",
+   "sha256_12": "4bdb437b0b77",
    "triangles": 19989
   },
   "pelvis": {
    "file": "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj",
    "parts": 4,
-   "sha256_12": "89c3d7820015",
+   "sha256_12": "b5572660f204",
    "triangles": 50590
   }
  },
