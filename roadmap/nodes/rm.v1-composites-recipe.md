@@ -9,6 +9,6 @@ estimate_days: 1.5
 tags: ["phase:spec"]
 done_when:
   type: decision
-  record: decisions/0046-composite-recipe.md
+  record: decisions/0051-composite-recipe.md
 ---
 One fixed recipe, so measured properties describe the parts that are made (adr-0021 D6b). The cure temperature sets the mould material and heat source (adr-0021 D5c). It also chooses where the tests run: on rm.v1-load-rig or outsourced (adr-0021 Consequences).
