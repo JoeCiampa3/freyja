@@ -116,3 +116,7 @@ Nothing in a row is typed, so a change to any source makes the spec stale throug
 **D5.**
 - *A new `structural_spec` record kind.* It needs a schema and CONVENTIONS change, and an authored spec would hold typed copies of values that exist elsewhere.
 - *Factors written into requirement records.* That splits the factor across many files and mixes demand with margin.
+
+## Amendments
+
+- 2026-12-13: D3, legs: the leg stiffness load is the 95th percentile walking load at the 1.4 m/s sizing speed, not 1.6 m/s, by adr-0050 D3 (Joe retired 1.6 m/s from the design envelope; memo 117d). This record keeps its status.

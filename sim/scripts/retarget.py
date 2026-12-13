@@ -65,7 +65,8 @@ def _hinge_adr(model, name):
 
 ROOT_RULES = ("foot_min", "pelvis_dataset")
 ROOT_REFS = ("hip_midpoint", "pelvis_origin")
-TRUNK_MODES = ("rigid", "counter_rotate", "first_harmonic")  # first_harmonic is a reference point for the lumbosacral rows (T9.1), never a headline mode
+TRUNK_MODES = ("rigid", "counter_rotate", "first_harmonic", "hold_pitch")  # first_harmonic is a reference point for the lumbosacral rows (T9.1), never a headline mode;
+# hold_pitch (memo 117) also moves the flexion hinge, so the trunk keeps one world orientation: the stride-mean pitch, no roll, no yaw
 
 # T3c.2: the trunk IMU's first-harmonic trunk-to-pelvis amplitude ratio and phase lag (positive = the trunk follows later), median [lower, upper
 # quartile] across 17 subjects, each subject's value the median over its strides. Reproduce: `python sim/scripts/gait_diag.py trunk-imu`
@@ -319,6 +320,9 @@ class Cycle:
         elif trunk == "first_harmonic":
             Xf = np.column_stack([Xf, self._first_harmonic_trunk(Xf)])
             self._comp_adr = [_hinge_adr(model, "lsj_lat"), _hinge_adr(model, "lsj_ax")]
+        elif trunk == "hold_pitch":
+            Xf = np.column_stack([Xf, self._hold_pitch(Xf)])  # appended unfiltered, like counter_rotate's columns
+            self._comp_adr = [self._lsj_fe, _hinge_adr(model, "lsj_lat"), _hinge_adr(model, "lsj_ax")]
         self._spl = self._spline(Xf)
         # root height from the minimum rule on the filtered kinematics, then filtered like the rest
         if root_rule == "foot_min":
@@ -376,6 +380,27 @@ class Cycle:
             E, _, _ = euler_zxy(Xf[k, self._nj:self._nj + 3], np.zeros(3), np.zeros(3))
             _, a, l = Rotation.from_matrix(self.lab_to_model @ E @ self.B.T).as_euler("YZX")
             out[k] = (-l, -a)
+        return out
+
+    def _hold_pitch(self, Xf):
+        """(N, 3) lumbosacral flexion, lateral-bending and axial-rotation angles (memo 117) that hold the trunk at one world orientation: Ry(mean
+        pitch), the pelvis's stride-mean Y-Z-X pitch with no roll or yaw, the orientation counter_rotate's trunk swings about. The root turns by
+        P = lab_to_model E B^T C and the abdomen by P Ry(fe) Rx(lat) Rz(ax) (the hinges in the model's order), so the angles are the intrinsic Y-X-Z
+        decomposition of P^T Ry(mean pitch): exact, three joints for three degrees of freedom. The flexion column replaces the standing flexion
+        (which with a frame offset is the offset's extension, already inside C)."""
+        from scipy.spatial.transform import Rotation
+        m = self.model
+        for name, axis in (("lsj_fe", (0, 1, 0)), ("lsj_lat", (1, 0, 0)), ("lsj_ax", (0, 0, 1))):
+            j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, name)
+            if not np.array_equal(m.jnt_axis[j], np.array(axis, float)):
+                raise ValueError(f"hold_pitch assumes {name} turns about {axis} in the abdomen frame; the model has {m.jnt_axis[j]}")
+        pitch = self._pelvis_pyr(Xf)[:, 0].mean()
+        target = Rotation.from_euler("Y", pitch).as_matrix()
+        out = np.zeros((Xf.shape[0], 3))
+        for k in range(Xf.shape[0]):
+            E, _, _ = euler_zxy(Xf[k, self._nj:self._nj + 3], np.zeros(3), np.zeros(3))
+            P = self.lab_to_model @ E @ self.B.T @ self._C
+            out[k] = Rotation.from_matrix(P.T @ target).as_euler("YXZ")
         return out
 
     def _pelvis_pyr(self, Xf):

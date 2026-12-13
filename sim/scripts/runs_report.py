@@ -319,6 +319,10 @@ NOT_INCLUDED_GAIT = ("stairs", "sit-to-stand", "overground walking", "ramps")
 # v1's acceptance speed (Stage 2f): its rows are shown beside the sizing speeds, labelled, and enter no sizing statistic (none of these rows is a maximum across speeds).
 GAIT_ACCEPTANCE_SPEEDS = ("0.5",)
 ACCEPTANCE_LABEL = "acceptance speed, not for sizing"
+# A reference speed (adr-0050, Joe 2026-12-13): 1.6 m/s left the design envelope and 1.4 m/s is v1's fastest design walk. Its rows stay computed and
+# shown, labelled, and are not for sizing; the band logic is that of a sizing speed (rows dropped when no method meets the band), so only the label differs.
+GAIT_REFERENCE_SPEEDS = ("1.6",)
+REFERENCE_LABEL = "reference speed, not for sizing"
 # The trunk modes named for what they model (stage 2b Decisions, "Spine plan"). No mode is the v1 headline until Joe decides.
 TRUNK_WORDING = ("`rigid` is a locked spine; `counter_rotate` is an actuated lumbosacral roll and yaw cancelling the pelvis's roll and yaw by feed-forward; "
                  "`first_harmonic` is a human-like reference point from the trunk IMU, a diagnostic and never a record mode; no mode is the v1 headline, "
@@ -331,12 +335,24 @@ def _g(x, nd=1):
 
 
 def _sp(speed):
-    """A speed as a table cell: an acceptance speed carries its label in every row."""
-    return f"{speed} ({ACCEPTANCE_LABEL})" if speed in GAIT_ACCEPTANCE_SPEEDS else speed
+    """A speed as a table cell: an acceptance or reference speed carries its label in every row."""
+    return f"{speed}{_acc(speed)}"
 
 
 def _acc(speed):
-    return f" ({ACCEPTANCE_LABEL})" if speed in GAIT_ACCEPTANCE_SPEEDS else ""
+    if speed in GAIT_ACCEPTANCE_SPEEDS:
+        return f" ({ACCEPTANCE_LABEL})"
+    return f" ({REFERENCE_LABEL})" if speed in GAIT_REFERENCE_SPEEDS else ""
+
+
+def _sizing(speeds):
+    """The speeds that are neither acceptance nor reference speeds."""
+    return [a for a in speeds if a not in GAIT_ACCEPTANCE_SPEEDS and a not in GAIT_REFERENCE_SPEEDS]
+
+
+def _sizing_phrase(speeds):
+    s = _sizing(speeds)
+    return f"the sizing speed is {s[0]}" if len(s) == 1 else f"the sizing speeds are {_speeds_phrase(s)}"
 
 
 def _speeds_phrase(speeds):
@@ -376,9 +392,12 @@ def gait_section(rec: dict) -> list:
          "Gait torque is about the model's hinge axes and is a different statistic from the worst-case rows above; the two are not merged.",
          "",
          *([f"{', '.join(a for a in speeds if a in GAIT_ACCEPTANCE_SPEEDS)} m/s is v1's acceptance speed, not a sizing speed: its rows are shown beside the others, labelled `{ACCEPTANCE_LABEL}`, "
-            f"and enter no sizing statistic (the sizing speeds are {_speeds_phrase([a for a in speeds if a not in GAIT_ACCEPTANCE_SPEEDS])}). At an acceptance speed where no method meets the band, "
+            f"and enter no sizing statistic ({_sizing_phrase(speeds)}). At an acceptance speed where no method meets the band, "
             "A_filtered's sagittal rows are listed with each row's own verdict (`within band` or `outside band`), as hip ab/adduction and rotation are, and are not for sizing; at a sizing speed "
             "that misses the band the rows are not entered.", ""] if any(a in GAIT_ACCEPTANCE_SPEEDS for a in speeds) else []),
+         *([f"{', '.join(a for a in speeds if a in GAIT_REFERENCE_SPEEDS)} m/s is a reference speed, retired from v1's design envelope by adr-0050 (1.4 m/s is v1's fastest design walk): "
+            f"its rows are kept, labelled `{REFERENCE_LABEL}`, and are not for sizing ({_sizing_phrase(speeds)}). The band applies to them as to a sizing speed.", ""]
+           if any(a in GAIT_REFERENCE_SPEEDS for a in speeds) else []),
          f"Band for a torque or power row to enter: correlation >= {GAIT_BAND_CORR} and RMS <= {GAIT_BAND_RMS_PCT:.0f}% of the dataset's peak-to-peak, sagittal hip, knee and ankle, both limbs pooled "
          "(the band is not widened after seeing results). A's leg rows do not depend on the trunk mode (tested), so they name the first. `provisional`: A borrows the human centre of pressure, so its agreement verifies the pipeline against the dataset's "
          "own inverse dynamics and does not validate Freyja's loads.", ""]
