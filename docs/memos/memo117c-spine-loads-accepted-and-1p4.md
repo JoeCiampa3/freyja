@@ -1,4 +1,4 @@
-STATE: (filled at commit)
+STATE: base be5c7284fe37 | brief architecture sha256:892d421ea68b, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests 3860/3932 | dirty no (cloud, 2 workers; full fy test on the merge of main with PR 119: 221 files, 3860 passed, 0 failed, 72 skipped, 5 xfailed, 4097 s)
 
 # Memo 117c: record 0049 accepted; 1.4 m/s is v1's fastest design walk, and what still leans on 1.6 m/s
 
