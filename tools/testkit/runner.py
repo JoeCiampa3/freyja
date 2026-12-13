@@ -227,6 +227,9 @@ class Runner:
             todo = list(files or [])
             res.selected = {f: "named by the subset" for f in todo}
         elif mode == "all":
+            # trace-holes.txt describes the latest --all only: removed as one starts, written again only if it finds a hole (memo 99b
+            # finding 1 and decision 2, memo 116).
+            (self.cache / HOLES_FILE).unlink(missing_ok=True)
             todo = everything
             tree = deps.Tree(self.root)
             held = {f for f in everything if deps.reason(f, records.get(f), tree) is None}

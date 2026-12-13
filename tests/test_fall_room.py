@@ -119,8 +119,9 @@ def test_g3_two_runs_are_byte_identical(outputs):
     assert outputs[0] == fr.render(fr.build(ROOT))  # under --all, outputs[0] is itself a build: two builds
 
 
-def test_g3_the_committed_output_is_a_fresh_build(outputs):
-    assert (ROOT / fr.OUT).read_text(encoding="utf-8") == outputs[0]
+def test_g3_the_committed_output_is_a_fresh_build_within_float_noise(outputs):
+    diffs = testkit.differences_from_committed(ROOT / fr.OUT, outputs[0])  # the committed file may come from the other OS: float noise (memo 116)
+    assert not diffs, diffs[:5]
 
 
 def test_g3_the_script_refuses_any_argument():

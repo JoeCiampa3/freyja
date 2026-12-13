@@ -199,8 +199,11 @@ def model_joints(path) -> dict:
 
 def to_isb(v) -> list:
     """A model world vector (x anterior, y left, z up) in the workbench's ISB axes (x anterior, y up, z right): the CAD frame's axes, so a part
-    designed in its ISB segment frame enters the assembly by translation alone (memo 100b)."""
-    return [v[0], v[2], -v[1]]
+    designed in its ISB segment frame enters the assembly by translation alone (memo 100b). The turn is the inverse (the transpose) of
+    tools/envelope/registry's ISB_TO_SEGMENT, the one route CONVENTIONS names for tools/cad (Heimdall audit 2, rank 10; memo 116)."""
+    import numpy as np
+    from envelope import registry
+    return (np.asarray(v, float) @ registry.ISB_TO_SEGMENT).tolist()
 
 
 def left_joint(joint: str) -> str:

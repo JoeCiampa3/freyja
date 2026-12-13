@@ -77,3 +77,15 @@ def test_the_pins_and_the_reserve_command_are_retired():
     assert not (ROOT / "tools/envelope/reserve.py").exists() and not (ROOT / "data/envelope/reservations_result.json").exists()
     result = json.loads((ROOT / "data/envelope/column_result.json").read_text(encoding="utf-8"))
     assert result["spine_column"].startswith("sha256:") and set(result["bodies"]) <= set(column.BODIES)
+
+
+def test_the_corridor_is_retired():
+    """Memo 115 decision 3, done in memo 116: no analysis read the corridor cylinder once the column replaced it, so `fy envelope corridor`,
+    its module, its registries and its result are gone, and trunk_joints.json no longer quotes its best d."""
+    import subprocess
+    tracked = subprocess.run(["git", "ls-files", "data/envelope/corridor", "data/envelope/corridor_result.json", "tools/envelope/corridor.py"],
+                             cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert tracked == [] and not (ROOT / "tools/envelope/corridor.py").exists()
+    from envelope import cli
+    assert not hasattr(cli, "cmd_corridor")
+    assert "corridor_best_d_mm" not in json.loads((ROOT / "data/envelope/trunk_joints.json").read_text(encoding="utf-8"))

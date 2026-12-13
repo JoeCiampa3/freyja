@@ -54,6 +54,15 @@ def rebuild_or_attest(output, build, root=None) -> str:
     return helper(output, build, root)
 
 
+def differences_from_committed(output, built: str) -> list:
+    """JSON pointers where the build `built` differs from the committed JSON file `output` beyond float noise (attest.json_differences,
+    the bounds rebuild_or_attest uses; memo 99b decision 1, memo 116). The determinism tests compare two builds on one machine byte for
+    byte and the committed file, which may have been built on the other OS, through this."""
+    import json
+    from .attest import json_differences
+    return json_differences(json.loads(Path(output).read_text(encoding="utf-8")), json.loads(built))
+
+
 def all_only():
     """The mark for a determinism test that builds twice: `fy test --all` only (T12; see attest.py)."""
     from .attest import all_only as mark

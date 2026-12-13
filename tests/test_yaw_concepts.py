@@ -314,8 +314,9 @@ def test_gb4_the_committed_file_is_attested_or_a_fresh_build():
 
 
 @testkit.all_only()
-def test_gb4_two_builds_are_byte_identical_and_equal_the_committed_file():
+def test_gb4_two_builds_are_byte_identical_and_match_the_committed_file_within_float_noise():
     a = yc.render(yc.build(ROOT))
     assert a == yc.render(yc.build(ROOT))
-    assert a == OUT.read_text(encoding="utf-8")
+    diffs = testkit.differences_from_committed(OUT, a)  # the committed file may come from the other OS: float noise (memo 116)
+    assert not diffs, diffs[:5]
     assert committed()["inputs"] == f"sha256:{yc.inputs_hash(ROOT)}"

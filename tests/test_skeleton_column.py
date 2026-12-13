@@ -104,7 +104,9 @@ def test_harmonia_takes_the_bone_grown_by_the_allowance_and_the_cylinders_hold_m
 
 def test_every_spine_split_carries_the_column_volumes_of_the_result(res):
     import yaml
-    doc = yaml.safe_load((ROOT / "bodyplan/splits/sys.spine-modules.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "bodyplan/splits/sys.spine.yaml").read_text(encoding="utf-8"))
+    # the subject is the spine, no longer its pinned modules (memo 115 decision 2, renamed in memo 116)
+    assert doc["subject"] == "sys.spine" and all(sp["id"].startswith("sp.spine.") for sp in doc["splits"])
     want = {("seg.thorax", "spine-column-block"): res["zones"]["cage_block"]["harmonia_l"]["thorax"],
             ("seg.thorax", "spine-column-junction"): res["zones"]["junction"]["harmonia_l"]["thorax"],
             ("seg.thorax", "spine-column-lumbar"): res["zones"]["lumbar"]["harmonia_l"]["thorax"],

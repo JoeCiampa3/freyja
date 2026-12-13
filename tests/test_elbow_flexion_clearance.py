@@ -96,6 +96,29 @@ def test_v1_zone_exclusion_at_zero_leaves_two_parallel_faces_two_zones_apart(zon
     assert -m == pytest.approx(2 * zone, abs=VOXEL_TOL)
 
 
+def test_v1_the_binding_point_of_a_tie_does_not_depend_on_last_bit_noise():
+    """Memo 106b finding 2, done in memo 116: at zero the two zone faces are parallel, so many owner voxels tie for the maximum, and a
+    plain argmax let last-bit noise in map_coordinates pick the binding point (Linux and Windows differed by whole voxels). measure() now
+    takes the lowest index among the values within float noise of the maximum (attest's NOISE_REL / NOISE_ABS), so the point is the same
+    whichever tied voxel the noise lifts."""
+    a, b = cylinder(20.0, 100.0), cylinder(20.0, 100.0)
+    host, owner, T = efc.Clipped(a, 5.0, 25.0, "distal"), efc.Clipped(b, 5.0, 25.0, "proximal"), translate([0.0, 0.0, -100.0])
+    base = efc.measure(host, owner, T)
+    v = owner.S.ravel() + host.value(efc._apply(T, owner.points))
+    tied = np.flatnonzero(v >= v.max() - 1e-9 * max(1.0, abs(v.max())))
+    assert len(tied) > 10  # a real tie: the parallel faces
+    points, S0 = [], owner.S.copy()
+    for seed in (1, 2, 3):
+        S = S0.copy().ravel()
+        lift = np.random.default_rng(seed).choice(tied, size=5, replace=False)
+        S[lift] += 4e-14 * np.abs(S[lift]).max()  # last-bit noise on a few tied voxels, a different few each time
+        owner.S = S.reshape(S0.shape)
+        points.append(efc.measure(host, owner, T)["point_host_mm"])
+    owner.S = S0
+    assert all(np.array_equal(p, points[0]) for p in points)
+    assert np.allclose(points[0], base["point_host_mm"]) and np.allclose(points[0], efc._apply(T, owner.points[tied[0]:tied[0] + 1])[0])
+
+
 def test_v1_hinged_pair_at_90_degrees_reads_the_measures_analytic_value():
     """Radius 20, t = 5 (rho = 15), zones 25, hinged at the host's end node by 90 degrees. The inner sets are a truncated vertical cylinder and a truncated horizontal one.
     In the hinge plane, with a the distance from the host's axis and b the height above the host's end plane: S_host = min(rho - a, b - 25) <= (b - a - 10) / 2 and
