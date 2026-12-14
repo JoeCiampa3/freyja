@@ -2,7 +2,9 @@ schema: requirement/1
 id: req.upper_arm.mass_max
 segment: seg.upper_arm
 kind: mass
-statement: Everything housed in one upper arm weighs no more than the segment's mass target, the thread's mass budget for seg.upper_arm.
+statement: >-
+  Everything housed in one upper arm weighs no more than the segment's current mass target, the thread's mass budget for seg.upper_arm.
+  The target is not frozen: it moves as real parts are placed, aiming for the human value while humanlike kinetics are kept.
 bound: max
 address: snapshot#/upper_arm_right_mass
 unit: kg

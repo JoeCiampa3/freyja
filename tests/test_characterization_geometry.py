@@ -209,7 +209,7 @@ def test_a_missing_input_fails_naming_the_address(tmp_path):
     import shutil
     from thread import build
     root = tmp_path / "r"
-    for d in ("thread", "params", "sim/models", "decisions", "checks", "data/envelope", "data/characterization", "docs/schemas", "requirements", "cad/sidecars", "roadmap"):
+    for d in ("thread", "params", "sim/models", "decisions", "checks", "data/envelope", "data/characterization", "data/drives", "docs/schemas", "requirements", "cad/sidecars", "roadmap"):
         if (REPO / d).is_dir():
             shutil.copytree(REPO / d, root / d, ignore=shutil.ignore_patterns("cache", "*.png", "*.npz"))
     p = root / "data" / "characterization" / "inputs" / "upper_arm.yaml"

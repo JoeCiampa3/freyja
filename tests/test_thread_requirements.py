@@ -143,8 +143,17 @@ def test_the_repo_requirements_build_clean():
 
 
 def test_no_upper_arm_requirement_types_a_value_the_characterization_holds():
-    """Every load, room, range and interface value is an address into the characterization file; only decision-prose values are typed."""
+    """Every load, room, range and interface value is an address into the characterization file; only decision-prose values are typed,
+    and a typed one cites a decision clause for its value (the torque ceiling's 4, adr-0053 D1; memo 120b)."""
     b = build.build_root(REPO)
     for i, r in b.requirements.items():
         if r["segment"] == "seg.upper_arm" and r["kind"] in ("rom", "room", "interface", "strength", "fatigue"):
-            assert r.get("address", "").startswith("data/characterization/upper_arm.json#"), i
+            if "value" in r:
+                assert any("record" in c for c in r["source"]) and not isinstance(r["value"], list), i
+            else:
+                assert r["address"].startswith("data/characterization/upper_arm.json#"), i
+
+
+def test_the_torque_ceiling_is_four_times_peak_demand():
+    r = build.build_root(REPO).requirements["req.upper_arm.actuator_torque_ceiling"]
+    assert r["value"] == 4.0 and r["kind"] == "strength" and {"record": "adr-0053", "clause": "D1"} in r["source"]
