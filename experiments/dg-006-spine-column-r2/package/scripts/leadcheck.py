@@ -63,16 +63,23 @@ RULES (each written before the runs it governs)
     wall inside the inscribed circle (the catalogue rule) and 2 r_p + 2 mm inside the disc footprint's smaller axis (ring room). Choice
     (declared): the smallest r_p that passes fit and both pressure checks at every level at the B design point; if none, the r_p with the
     least largest ratio over (standing / long-term, peak / short-term x 1.5, fit need / room), flagged least-bad.
- J6 Carried columns. L1 D_keyed_core: keyed discs (tilt scale x1: real discs), taper 1, core 16 x 13; the disc set by choose_keyed at the
-    sized squeeze (fixed point as J3); preload = the least standing squeeze on column.py's grid meeting G2 at the hold_pitch p95 bound AND
-    both nod bars (governing <= 3.0 deg upright and mid; walking p95 <= 1.0 deg both unsealed, as the Promising bar is written, and with
-    T9/10..L2/3 sealed, as the design walks); if no grid
-    point meets the nod bars, G2 at hold_pitch p95 alone, flagged. L2 B_custom_core: B_custom (J5's r_p) + ring T_full 1200 + core;
-    preload = the least standing squeeze on the grid whose J2 dead band is zero (walking nod mode p95 and the 142.7 reference, both axes,
-    sealed and unsealed) and which meets both nod bars; the pivot radius is then re-chosen by J5's declared rule at this column's own
-    standing and estimated peak squeeze (column.py quick_peak), and the search repeated until r_p repeats (at most 3 rounds); also at
-    G2 for hold_pitch p95 and for the p95 set (85.8). Both also at the p95
-    (85.8) sizing. Each with every number the spec needs, retention, gates G1..G5 and `fails`.
+ J6 Carried columns. Floor on every rule below (revised after Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are
+    preloaded, so no group may idle at zero): every tendon group (back, front, each side) carries at least r2.leadcheck.min_group_preload_n
+    = 300 N standing [design: the side-preload grid step]; a grid point below the floor in any group is never chosen, and a G2 sizing that
+    lands below it is replaced by the least grid point at or above its squeeze that meets the floor and the same G2 set.
+    L1 D_keyed_core: keyed discs (tilt scale x1: real discs), taper 1, core 16 x 13; the disc set by choose_keyed at the
+    sized squeeze (fixed point as J3); preload = the least standing squeeze on column.py's grid meeting the floor, G2 at the hold_pitch p95
+    bound AND both nod bars (governing <= 3.0 deg upright and mid; walking p95 <= 1.0 deg both unsealed, as the Promising bar is written, and
+    with T9/10..L2/3 sealed, as the design walks); if no grid point meets the nod bars, the floor and G2 at hold_pitch p95 alone, flagged.
+    L2 B_custom_core: B_custom (J5's r_p) + ring T_full 1200 + core; preload = the least standing squeeze on the grid that meets the floor,
+    whose J2 dead band is zero (walking nod mode p95 and the 142.7 reference, both axes, sealed and unsealed) and which meets both nod bars;
+    the pivot radius is then re-chosen by J5's declared rule at this column's own standing and estimated peak squeeze (column.py
+    quick_peak), and the search repeated until r_p repeats (at most 3 rounds); also at G2 for hold_pitch p95 and for the p95 set (85.8),
+    each with the floor. Both also at the p95 (85.8) sizing. Each with every number the spec needs, retention, gates G1..G5 and `fails`.
+    B_custom_core also reports, for every r_p on J5's list, the pivot pressure at its own standing and peak squeeze (standing over the
+    upright projected area, peak over the full-tilt area, as J5) and the fit need with the cup seated in the aluminium end plate behind a
+    metal rim of pivot_custom.metal_rim_mm = 1.5 mm [design] in place of the 4 mm printed wall (need 2 r_p + 2 x 1.5 against the
+    inscribed circle); neither enters J5's choice.
  Static gates (no computation here): G1 in house: D_keyed discs cast at room temperature in printed moulds, tubes bought and cut, plates and
     B_custom's dome and cup milled on the DMC2 Mini (waits on its qualification, adr-0022); K's 17-4 crown needs the H900 heat treatment
     (round 1's route, not rechecked). G3: no bonded joint in D_keyed (keyed), B_custom (loose dome and cup) or K (glue only on the grease
@@ -622,6 +629,7 @@ def pivot_level(lv, rp, n_st, n_pk, bs, ring_k, t_full_moment):
     z_bore = rp * math.cos(bb)
     room_fp = 2 * (min(lv["half_ant"], lv["half_post"]) - 1.0)
     need_fit = 2 * rp + 2 * R2["fit"]["pivot_wall_mm"]
+    need_rim = 2 * rp + 2 * PIV["metal_rim_mm"]
     lt, st = POM["long_term_mpa"], POM["compressive_short_mpa"] / R2["print_gate"]["short_term_factor"]
     rec.update({"zone": True, "r_rim_mm": r_rim, "projected_area_mm2": a_up, "projected_area_full_tilt_mm2": a_tilt,
                 "pressure_standing_mpa": n_st / a_up, "pressure_peak_mpa": n_pk / a_tilt if a_tilt > 0 else None,
@@ -629,6 +637,8 @@ def pivot_level(lv, rp, n_st, n_pk, bs, ring_k, t_full_moment):
                 "tilt_before_rim_deg": 90.0 - deg(bc), "tilt_before_bore_edge_reaches_rim_deg": deg(bc - bb),
                 "f_zone": fz, "dome_height_mm": t / 2 + z_bore, "cup_recess_below_endplate_mm": max(z_bore + PIV["cup_t_mm"] - t / 2, 0.0),
                 "inscribed_mm": bs["inscribed_mm"], "needs_mm": need_fit, "fits_inscribed": need_fit <= bs["inscribed_mm"],
+                "needs_metal_rim_mm": need_rim, "fits_inscribed_metal_rim": need_rim <= bs["inscribed_mm"],
+                "margin_metal_rim_mm": bs["inscribed_mm"] - need_rim,
                 "footprint_room_mm": room_fp, "fits_footprint_with_ring": 2 * rp + 2.0 <= room_fp,
                 "ring_radial_room_mm": room_fp / 2 - rp - 1.0})
     rec["standing_ok"] = rec["pressure_standing_mpa"] <= lt
@@ -678,7 +688,9 @@ def pivot_options(n_st, n_pk):
                            "levels_failing": {r["level"]: r["fails"] for r in rows if r["fails"]},
                            "worst_ratio": max(r.get("worst_ratio", 1e9) for r in rows),
                            "largest_standing_pressure_mpa": max(r.get("pressure_standing_mpa", 0.0) for r in rows),
-                           "largest_peak_pressure_mpa": max((r.get("pressure_peak_mpa") or 0.0) for r in rows)}
+                           "largest_peak_pressure_mpa": max((r.get("pressure_peak_mpa") or 0.0) for r in rows),
+                           "levels_fitting_metal_rim": [r["level"] for r in rows if r.get("fits_inscribed_metal_rim")],
+                           "least_margin_metal_rim_mm": min((r["margin_metal_rim_mm"] for r in rows if r["zone"]), default=None)}
     ok = [rp for rp in PIV["r_p_mm"] if opts[f"{rp:g}"]["passes_every_level"]]
     if ok:
         ch, flag = min(ok), "passes every level"
@@ -1269,6 +1281,26 @@ def grid_candidates(an):
     return sorted(c, key=lambda p: (round(C.squeeze_of(p), 6), p["front"]))
 
 
+def meets_floor(pre):
+    """J6 floor: every tendon group (back, front, each side) at or above min_group_preload_n."""
+    m = LC["min_group_preload_n"]
+    return all(pre[g] >= m - 1e-9 for g in ("back", "front", "side"))
+
+
+def size_g2_floor(an, keys):
+    """column.py's size_g2, then, if it lands below the floor, the least grid point at or above its squeeze that meets the floor and the
+    same G2 set (grid order: standing squeeze, then front)."""
+    g2 = C.size_g2(an, keys)
+    if g2 is None or meets_floor(g2):
+        return g2
+    for p in grid_candidates(an):
+        if C.squeeze_of(p) < C.squeeze_of(g2) - 1e-9 or not meets_floor(p):
+            continue
+        if C.g2_check(an, p, keys)[0]:
+            return p
+    return None
+
+
 def nod_bars(an, pre):
     fe = an.models(pre)["fe"]
     ld, un = an.nod(fe, an.gov)
@@ -1289,18 +1321,18 @@ def carry_D():
     keys_hp = C.bound_sets()["hold_pitch"]
 
     def rule(an):
-        g2 = C.size_g2(an, keys_hp)
+        g2 = size_g2_floor(an, keys_hp)
         if g2 is None:
             return None
         for p in grid_candidates(an):
-            if C.squeeze_of(p) < C.squeeze_of(g2) - 1e-9:
+            if C.squeeze_of(p) < C.squeeze_of(g2) - 1e-9 or not meets_floor(p):
                 continue
             if not C.g2_check(an, p, keys_hp)[0]:
                 continue
             if nod_bars(an, p)[0]:
-                _CACHE["D_rule"] = "least grid preload meeting G2 at hold_pitch p95 and both nod bars"
+                _CACHE["D_rule"] = "least grid preload with every group at or above 300 N meeting G2 at hold_pitch p95 and both nod bars"
                 return p
-        _CACHE["D_rule"] = "no grid preload meets both nod bars: G2 at hold_pitch p95 alone (flagged)"
+        _CACHE["D_rule"] = "no grid preload meets both nod bars: every group at or above 300 N and G2 at hold_pitch p95 alone (flagged)"
         return g2
     fd0, _, _, _ = design_family("D_keyed")
     fd, an, pre, sel, hist, conv = keyed_fixed_point(lay, 1.0, None, core=tube, start_sel=fd0["discs"], preload_rule=rule)
@@ -1311,7 +1343,7 @@ def carry_D():
     main["levers_mm"] = {g: [float(x) for x in fd[g]] for g in ("back", "front", "side")}
     main["torsion_nm_per_rad"] = [r["torsion_nm_per_rad"] for r in main["disc_checks"]]
     main["reversal"] = reversal_check(fd, lay["pulley_rho"], pre, "D_keyed_core")
-    p95 = C.size_g2(an, C.bound_sets()["p95"])
+    p95 = size_g2_floor(an, C.bound_sets()["p95"])
     alt = {}
     if p95 is not None:
         e = carried_eval("D_keyed_core", fd, an, p95, lay, "D")
@@ -1331,17 +1363,19 @@ def carry_B():
         an = C.Analysis(lvls_(), fd, rho)
         chosen, why = None, None
         for p in grid_candidates(an):
+            if not meets_floor(p):
+                continue
             ok, _ = nod_bars(an, p)
             if not ok:
                 continue
             rc = reversal_check_fast(fd, rho, p)
             if rc < 1e-6:
-                chosen, why = p, ("least grid preload with zero dead band (frictionless, walking nod mode p95 and reference, both axes, sealed and "
-                                  "unsealed) and both nod bars (walking sealed and unsealed)")
+                chosen, why = p, ("least grid preload with every group at or above 300 N, zero dead band (frictionless, walking nod mode p95 and "
+                                  "reference, both axes, sealed and unsealed) and both nod bars (walking sealed and unsealed)")
                 break
         if chosen is None:
-            chosen = C.size_g2(an, C.bound_sets()["hold_pitch"])
-            why = "no grid preload met both nod bars with zero dead band: G2 at hold_pitch p95 (flagged)"
+            chosen = size_g2_floor(an, C.bound_sets()["hold_pitch"])
+            why = "no grid preload met the floor and both nod bars with zero dead band: floor and G2 at hold_pitch p95 (flagged)"
         # the pivot re-chosen by job 5's declared rule at this column's own squeeze; repeat until r_p repeats
         n_pk_est, _ = C.quick_peak(an, chosen)
         po = pivot_options(C.squeeze_of(chosen), n_pk_est)
@@ -1357,9 +1391,33 @@ def carry_B():
     main["pivot"] = {"r_p_mm": rp, "flag": po["chosen_flag"], "r_p_history": rp_hist, "rule": "job 5's choice at this column's standing and peak squeeze",
                      "at_carried_squeeze": {k: v for k, v in po["options"][f"{rp:g}"].items() if k != "levels"},
                      "squeeze_used_n": [po["n_standing"], po["n_peak"]]}
+    # every r_p on job 5's list at this column's own standing and peak squeeze (areas are squeeze-independent), and the metal-rim fit
+    n_st, n_pk = main["standing_squeeze_n"], main["peak_squeeze_n"]
+    by_rp = {}
+    for k, op in po["options"].items():
+        lv_rows = []
+        for r in op["levels"]:
+            if not r["zone"]:
+                lv_rows.append({"level": r["level"], "zone": False})
+                continue
+            lv_rows.append({"level": r["level"], "zone": True, "pressure_standing_mpa": n_st / r["projected_area_mm2"],
+                            "pressure_peak_mpa": (n_pk / r["projected_area_full_tilt_mm2"]) if r["projected_area_full_tilt_mm2"] > 0 else None,
+                            "needs_mm": r["needs_mm"], "needs_metal_rim_mm": r["needs_metal_rim_mm"], "inscribed_mm": r["inscribed_mm"],
+                            "fits_inscribed": r["fits_inscribed"], "fits_inscribed_metal_rim": r["fits_inscribed_metal_rim"]})
+        zs = [x for x in lv_rows if x["zone"]]
+        by_rp[k] = {"levels": lv_rows, "largest_standing_pressure_mpa": max(x["pressure_standing_mpa"] for x in zs),
+                    "largest_peak_pressure_mpa": max((x["pressure_peak_mpa"] or 0.0) for x in zs),
+                    "standing_ok_every_level": all(x["pressure_standing_mpa"] <= POM["long_term_mpa"] for x in zs),
+                    "peak_ok_every_level": all(x["pressure_peak_mpa"] is not None and
+                                               x["pressure_peak_mpa"] <= POM["compressive_short_mpa"] / R2["print_gate"]["short_term_factor"] for x in zs),
+                    "levels_fitting_printed_wall": [x["level"] for x in zs if x["fits_inscribed"]],
+                    "levels_fitting_metal_rim": [x["level"] for x in zs if x["fits_inscribed_metal_rim"]],
+                    "fits_every_level_metal_rim": len(zs) == len(lv_rows) and all(x["fits_inscribed_metal_rim"] for x in zs)}
+    main["pivot"]["by_r_p_at_carried_squeeze"] = {"n_standing": n_st, "n_peak": n_pk, "options": by_rp,
+                                                  "metal_rim_mm": PIV["metal_rim_mm"], "printed_wall_mm": R2["fit"]["pivot_wall_mm"]}
     also = {}
     for lab, keys in (("g2_hold_pitch_p95", C.bound_sets()["hold_pitch"]), ("g2_p95_85_8", C.bound_sets()["p95"])):
-        p = C.size_g2(an, keys)
+        p = size_g2_floor(an, keys)
         if p is None:
             also[lab] = None
             continue
@@ -1575,19 +1633,34 @@ def tables(o):
     L += [f"## 5. B_custom pivot (dome on cup, POM), at the B design squeeze (standing {f(j5['n_standing'], 0)} N, peak {f(j5['n_peak'], 0)} N)", "",
           f"Chosen r_p {j5['chosen_r_p_mm']:g} mm ({j5['chosen_flag']}). {j5['untested']}", ""]
     rows = []
+    bc = o["carried"]["B_custom_core"]["pivot"]["by_r_p_at_carried_squeeze"]
     for k, op in j5["options"].items():
-        for r in op["levels"]:
+        for i, r in enumerate(op["levels"]):
             if not r["zone"]:
-                rows.append([k, r["level"], "no zone"] + ["-"] * 10)
+                rows.append([k, r["level"], "no zone"] + ["-"] * 12)
                 continue
             fz = r["friction"]
+            cr = bc["options"][k]["levels"][i]
             rows.append([k, r["level"], f(r["tilt_need_pretilted_deg"], 1), f(r["r_rim_mm"], 1), f(r["projected_area_mm2"], 0), f(r["pressure_standing_mpa"], 1),
                          f(r["pressure_peak_mpa"], 1), f(r["tilt_before_bore_edge_reaches_rim_deg"], 1),
                          f(fz["0.2"]["friction_nm"], 2), f(fz["0.2"]["by_t_full"]["1200"]["over_ring_moment_full"]["forward"], 2),
                          f(fz["0.2"]["by_t_full"]["300"]["over_ring_moment_full"]["forward"], 2), f(fz["0.2"]["by_t_full"]["1200"]["stick_band_deg"]["forward"], 2),
-                         f"{f(r['needs_mm'], 0)}/{f(r['inscribed_mm'], 1)}; ring {f(r['ring_radial_room_mm'], 1)}"])
+                         f"{f(r['needs_mm'], 0)}/{f(r['inscribed_mm'], 1)}; ring {f(r['ring_radial_room_mm'], 1)}",
+                         f"{f(r['needs_metal_rim_mm'], 0)}/{f(r['inscribed_mm'], 1)} ({'fits' if r['fits_inscribed_metal_rim'] else 'no'})",
+                         f"{f(cr.get('pressure_standing_mpa'), 1)} / {f(cr.get('pressure_peak_mpa'), 1)}"])
+    L += [f"Last two columns: the fit need with the cup seated in the aluminium end plate behind a {bc['metal_rim_mm']:g} mm metal rim [design] (2 r_p + 2 x "
+          f"{bc['metal_rim_mm']:g}) in place of the {bc['printed_wall_mm']:g} mm printed wall; and the pressure at the carried column L2's own standing "
+          f"{f(bc['n_standing'], 0)} N and peak {f(bc['n_peak'], 0)} N (POM long-term {POM['long_term_mpa']:g} MPa [design, unsourced], short-term / 1.5 "
+          f"{POM['compressive_short_mpa'] / R2['print_gate']['short_term_factor']:.1f} MPa).", ""]
     L += T(["r_p", "Level", "Tilt need deg", "Rim r mm", "Area mm2", "p standing MPa", "p peak MPa", "Tilt to lose contact deg", "Friction mu 0.2 N m",
-            "/ ring full fwd (1200)", "(300)", "Stick band fwd deg (1200)", "Fit need/inscribed; ring room mm"], rows)
+            "/ ring full fwd (1200)", "(300)", "Stick band fwd deg (1200)", "Fit need/inscribed; ring room mm", "Fit need, metal rim / inscribed mm",
+            "p standing / peak at L2 squeeze MPa"], rows)
+    L.append("")
+    rows = [[k, ", ".join(v["levels_fitting_printed_wall"]) or "none", ", ".join(v["levels_fitting_metal_rim"]) or "none",
+             f(v["largest_standing_pressure_mpa"], 1), f(v["largest_peak_pressure_mpa"], 1), "yes" if v["standing_ok_every_level"] else "no",
+             "yes" if v["peak_ok_every_level"] else "no"] for k, v in bc["options"].items()]
+    L += T(["r_p", "Levels fitting, printed wall", "Levels fitting, metal rim", "Largest p standing at L2 MPa", "Largest p peak at L2 MPa",
+            "Standing within long-term", "Peak within short-term / 1.5"], rows)
     L.append("")
     # J6
     ca = o["carried"]

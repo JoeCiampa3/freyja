@@ -524,8 +524,12 @@
         "cup_lip_mm": 1.0,
         "_note": "[design] lead's dispatch: aluminium convex dome on the upper end plate in a concave POM cup on the lower end plate, both bored 14 mm, sphere centre at the disc centre; cup 3 mm thick under the spherical zone, 1 mm lip",
         "pom": {"compressive_short_mpa": 100.0, "long_term_mpa": 10.0, "e_mpa": 2800.0},
-        "pom_note": "compressive_short_mpa and e_mpa: recalled, unsourced (acetal, 100 MPa class short-term); long_term_mpa: [design, unsourced] 10 MPa (close to the PETG ratio 2.56 / 22.5 applied to 100 MPa, 11.4)"
-      }
+        "pom_note": "compressive_short_mpa and e_mpa: recalled, unsourced (acetal, 100 MPa class short-term); long_term_mpa: [design, unsourced] 10 MPa (close to the PETG ratio 2.56 / 22.5 applied to 100 MPa, 11.4)",
+        "metal_rim_mm": 1.5,
+        "metal_rim_note": "[design] lead's dispatch: the cup seated in the aluminium end plate with a 1.5 mm metal rim in place of the 4 mm printed wall (fit.pivot_wall_mm); fit need = 2 r_p + 2 x 1.5, reported beside the printed-wall need, not used by the choice rule"
+      },
+      "min_group_preload_n": 300.0,
+      "min_group_preload_note": "[design: Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are preloaded, so no tendon group of a carried column may idle at zero; the value is the grid step used for side preload (preload_grid.side_n)] every tendon group of both carried columns (back, front, each side) carries at least this standing preload"
     }
   }
 }

@@ -163,8 +163,8 @@ Held stiffnesses from column.py's full solver (design points) and leadcheck.json
 | K_3x4 | high | 47.7 | - | 28.9 | 23232 | 4.37 | 3.26 | 141.7 | 0.85 (lower bound) | 0.005 | 1.216 | - |
 | D_keyed_core | low | 7.4 | 115.5 | 4.5 | 9886 | 1.57 | 1.09 | 92.4 | 0.76 | 0.006 | 14.633 | 0.884 |
 | D_keyed_core | high | 7.4 | 115.5 | 4.5 | 9886 | 1.57 | 1.09 | 92.4 | 0.76 | 0.007 | 14.633 | 0.884 |
-| B_custom_core | low | 40.6 | 169.8 | 13.1 | 21394 | 4.02 | 2.12 | 136.0 | 0.63 (lower bound) | 0.005 | 1.167 | 0.497 |
-| B_custom_core | high | 40.6 | 169.8 | 13.1 | 21394 | 4.02 | 2.12 | 136.0 | 0.63 (lower bound) | 0.006 | 1.167 | 0.497 |
+| B_custom_core | low | 40.5 | 170.2 | 20.5 | 24870 | 4.02 | 2.71 | 146.6 | 0.68 (lower bound) | 0.005 | 1.173 | 0.496 |
+| B_custom_core | high | 40.5 | 170.2 | 20.5 | 24870 | 4.02 | 2.71 | 146.6 | 0.68 (lower bound) | 0.006 | 1.173 | 0.496 |
 
 ## Yaw
 

@@ -186,59 +186,67 @@ Loads left on the print with the core (mouth bearing 6 x 4 mm, pads 50 mm2 [desi
 
 Chosen r_p 14 mm (least-bad: no radius passes fit and both pressure checks at every level). The pivot's life and rating are untested: POM's long-term limit here is [design, unsourced]; no wear rate, creep law or fatigue figure is sourced for a POM cup under a sliding aluminium dome at tens of MPa. A rig must measure: creep of the cup (height loss) under the standing squeeze for at least 10^3 h, friction against squeeze and sliding speed (stick-slip), wear depth after a walking-duty cycle count, and the cup's short-term crush load.
 
-| r_p | Level | Tilt need deg | Rim r mm | Area mm2 | p standing MPa | p peak MPa | Tilt to lose contact deg | Friction mu 0.2 N m | / ring full fwd (1200) | (300) | Stick band fwd deg (1200) | Fit need/inscribed; ring room mm |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | T9/10 | 2.3 | 10.0 | 160 | 25.1 | 28.0 | 43.3 | 21.27 | 0.55 | 2.19 | 1.09 | 28/28.4; ring 2.6 |
-| 10 | T10/11 | 2.5 | 10.0 | 160 | 25.1 | 28.3 | 43.0 | 21.15 | 0.54 | 2.18 | 1.17 | 28/29.1; ring 2.3 |
-| 10 | T11/12 | 3.0 | 10.0 | 159 | 25.2 | 28.8 | 42.6 | 20.93 | 0.52 | 2.09 | 1.19 | 28/28.5; ring 2.6 |
-| 10 | T12/L1 | 3.0 | 10.0 | 159 | 25.2 | 28.9 | 42.5 | 20.91 | 0.46 | 1.84 | 1.16 | 28/27.7; ring 2.5 |
-| 10 | L1/2 | 7.2 | 9.9 | 155 | 25.8 | 35.5 | 38.4 | 19.12 | 0.37 | 1.49 | 2.27 | 28/27.0; ring 2.4 |
-| 10 | L2/3 | 8.1 | 9.9 | 154 | 26.0 | 37.5 | 37.5 | 18.76 | 0.34 | 1.35 | 2.97 | 28/29.1; ring 3.3 |
-| 10 | L3/4 | 8.3 | 9.9 | 154 | 26.1 | 38.1 | 37.2 | 18.67 | 0.33 | 1.33 | 3.74 | 28/34.0; ring 4.9 |
-| 10 | L4/5 | 8.5 | 9.9 | 153 | 26.2 | 38.5 | 37.1 | 18.60 | 0.32 | 1.27 | 4.05 | 28/36.5; ring 6.6 |
-| 10 | L5/S1 | 7.6 | 9.9 | 155 | 25.9 | 36.4 | 38.0 | 18.95 | 0.34 | 1.36 | 3.13 | 28/27.2; ring 7.9 |
-| 12 | T9/10 | 2.3 | 12.0 | 298 | 13.5 | 14.7 | 52.0 | 22.58 | 0.58 | 2.33 | 1.15 | 32/28.4; ring 0.6 |
-| 12 | T10/11 | 2.5 | 12.0 | 298 | 13.5 | 14.8 | 51.8 | 22.47 | 0.58 | 2.31 | 1.25 | 32/29.1; ring 0.3 |
-| 12 | T11/12 | 3.0 | 12.0 | 297 | 13.5 | 15.0 | 51.3 | 22.27 | 0.55 | 2.22 | 1.27 | 32/28.5; ring 0.6 |
-| 12 | T12/L1 | 3.0 | 12.0 | 297 | 13.5 | 15.1 | 51.3 | 22.24 | 0.49 | 1.95 | 1.23 | 32/27.7; ring 0.5 |
-| 12 | L1/2 | 7.2 | 11.9 | 291 | 13.8 | 17.5 | 47.1 | 20.54 | 0.40 | 1.60 | 2.44 | 32/27.0; ring 0.4 |
-| 12 | L2/3 | 8.1 | 11.9 | 289 | 13.9 | 18.2 | 46.2 | 20.20 | 0.36 | 1.45 | 3.20 | 32/29.1; ring 1.3 |
-| 12 | L3/4 | 8.3 | 11.9 | 289 | 13.9 | 18.4 | 46.0 | 20.10 | 0.36 | 1.43 | 4.03 | 32/34.0; ring 2.9 |
-| 12 | L4/5 | 8.5 | 11.9 | 289 | 13.9 | 18.5 | 45.8 | 20.04 | 0.34 | 1.37 | 4.36 | 32/36.5; ring 4.6 |
-| 12 | L5/S1 | 7.6 | 11.9 | 291 | 13.8 | 17.8 | 46.7 | 20.38 | 0.37 | 1.46 | 3.36 | 32/27.2; ring 5.9 |
-| 14 | T9/10 | 2.3 | 14.0 | 461 | 8.7 | 9.4 | 57.7 | 24.78 | 0.64 | 2.56 | 1.27 | 36/28.4; ring -1.4 |
-| 14 | T10/11 | 2.5 | 14.0 | 461 | 8.7 | 9.5 | 57.5 | 24.66 | 0.63 | 2.54 | 1.37 | 36/29.1; ring -1.7 |
-| 14 | T11/12 | 3.0 | 14.0 | 460 | 8.7 | 9.6 | 57.0 | 24.46 | 0.61 | 2.44 | 1.39 | 36/28.5; ring -1.4 |
-| 14 | T12/L1 | 3.0 | 14.0 | 460 | 8.7 | 9.6 | 57.0 | 24.43 | 0.54 | 2.14 | 1.35 | 36/27.7; ring -1.5 |
-| 14 | L1/2 | 7.2 | 13.9 | 452 | 8.9 | 10.8 | 52.8 | 22.66 | 0.44 | 1.77 | 2.69 | 36/27.0; ring -1.6 |
-| 14 | L2/3 | 8.1 | 13.9 | 450 | 8.9 | 11.2 | 51.9 | 22.30 | 0.40 | 1.60 | 3.54 | 36/29.1; ring -0.7 |
-| 14 | L3/4 | 8.3 | 13.9 | 449 | 8.9 | 11.3 | 51.7 | 22.21 | 0.40 | 1.58 | 4.45 | 36/34.0; ring 0.9 |
-| 14 | L4/5 | 8.5 | 13.8 | 448 | 8.9 | 11.4 | 51.5 | 22.14 | 0.38 | 1.51 | 4.82 | 36/36.5; ring 2.6 |
-| 14 | L5/S1 | 7.6 | 13.9 | 451 | 8.9 | 11.0 | 52.4 | 22.49 | 0.40 | 1.62 | 3.71 | 36/27.2; ring 3.9 |
+Last two columns: the fit need with the cup seated in the aluminium end plate behind a 1.5 mm metal rim [design] (2 r_p + 2 x 1.5) in place of the 4 mm printed wall; and the pressure at the carried column L2's own standing 2782 N and peak 3110 N (POM long-term 10 MPa [design, unsourced], short-term / 1.5 66.7 MPa).
+
+| r_p | Level | Tilt need deg | Rim r mm | Area mm2 | p standing MPa | p peak MPa | Tilt to lose contact deg | Friction mu 0.2 N m | / ring full fwd (1200) | (300) | Stick band fwd deg (1200) | Fit need/inscribed; ring room mm | Fit need, metal rim / inscribed mm | p standing / peak at L2 squeeze MPa |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | T9/10 | 2.3 | 10.0 | 160 | 25.1 | 28.0 | 43.3 | 21.27 | 0.55 | 2.19 | 1.09 | 28/28.4; ring 2.6 | 23/28.4 (fits) | 17.4 / 21.1 |
+| 10 | T10/11 | 2.5 | 10.0 | 160 | 25.1 | 28.3 | 43.0 | 21.15 | 0.54 | 2.18 | 1.17 | 28/29.1; ring 2.3 | 23/29.1 (fits) | 17.4 / 21.4 |
+| 10 | T11/12 | 3.0 | 10.0 | 159 | 25.2 | 28.8 | 42.6 | 20.93 | 0.52 | 2.09 | 1.19 | 28/28.5; ring 2.6 | 23/28.5 (fits) | 17.5 / 21.7 |
+| 10 | T12/L1 | 3.0 | 10.0 | 159 | 25.2 | 28.9 | 42.5 | 20.91 | 0.46 | 1.84 | 1.16 | 28/27.7; ring 2.5 | 23/27.7 (fits) | 17.5 / 21.8 |
+| 10 | L1/2 | 7.2 | 9.9 | 155 | 25.8 | 35.5 | 38.4 | 19.12 | 0.37 | 1.49 | 2.27 | 28/27.0; ring 2.4 | 23/27.0 (fits) | 17.9 / 26.7 |
+| 10 | L2/3 | 8.1 | 9.9 | 154 | 26.0 | 37.5 | 37.5 | 18.76 | 0.34 | 1.35 | 2.97 | 28/29.1; ring 3.3 | 23/29.1 (fits) | 18.1 / 28.3 |
+| 10 | L3/4 | 8.3 | 9.9 | 154 | 26.1 | 38.1 | 37.2 | 18.67 | 0.33 | 1.33 | 3.74 | 28/34.0; ring 4.9 | 23/34.0 (fits) | 18.1 / 28.7 |
+| 10 | L4/5 | 8.5 | 9.9 | 153 | 26.2 | 38.5 | 37.1 | 18.60 | 0.32 | 1.27 | 4.05 | 28/36.5; ring 6.6 | 23/36.5 (fits) | 18.1 / 29.0 |
+| 10 | L5/S1 | 7.6 | 9.9 | 155 | 25.9 | 36.4 | 38.0 | 18.95 | 0.34 | 1.36 | 3.13 | 28/27.2; ring 7.9 | 23/27.2 (fits) | 18.0 / 27.4 |
+| 12 | T9/10 | 2.3 | 12.0 | 298 | 13.5 | 14.7 | 52.0 | 22.58 | 0.58 | 2.33 | 1.15 | 32/28.4; ring 0.6 | 27/28.4 (fits) | 9.3 / 11.1 |
+| 12 | T10/11 | 2.5 | 12.0 | 298 | 13.5 | 14.8 | 51.8 | 22.47 | 0.58 | 2.31 | 1.25 | 32/29.1; ring 0.3 | 27/29.1 (fits) | 9.3 / 11.2 |
+| 12 | T11/12 | 3.0 | 12.0 | 297 | 13.5 | 15.0 | 51.3 | 22.27 | 0.55 | 2.22 | 1.27 | 32/28.5; ring 0.6 | 27/28.5 (fits) | 9.4 / 11.3 |
+| 12 | T12/L1 | 3.0 | 12.0 | 297 | 13.5 | 15.1 | 51.3 | 22.24 | 0.49 | 1.95 | 1.23 | 32/27.7; ring 0.5 | 27/27.7 (fits) | 9.4 / 11.3 |
+| 12 | L1/2 | 7.2 | 11.9 | 291 | 13.8 | 17.5 | 47.1 | 20.54 | 0.40 | 1.60 | 2.44 | 32/27.0; ring 0.4 | 27/27.0 (fits) | 9.5 / 13.2 |
+| 12 | L2/3 | 8.1 | 11.9 | 289 | 13.9 | 18.2 | 46.2 | 20.20 | 0.36 | 1.45 | 3.20 | 32/29.1; ring 1.3 | 27/29.1 (fits) | 9.6 / 13.7 |
+| 12 | L3/4 | 8.3 | 11.9 | 289 | 13.9 | 18.4 | 46.0 | 20.10 | 0.36 | 1.43 | 4.03 | 32/34.0; ring 2.9 | 27/34.0 (fits) | 9.6 / 13.9 |
+| 12 | L4/5 | 8.5 | 11.9 | 289 | 13.9 | 18.5 | 45.8 | 20.04 | 0.34 | 1.37 | 4.36 | 32/36.5; ring 4.6 | 27/36.5 (fits) | 9.6 / 14.0 |
+| 12 | L5/S1 | 7.6 | 11.9 | 291 | 13.8 | 17.8 | 46.7 | 20.38 | 0.37 | 1.46 | 3.36 | 32/27.2; ring 5.9 | 27/27.2 (fits) | 9.6 / 13.4 |
+| 14 | T9/10 | 2.3 | 14.0 | 461 | 8.7 | 9.4 | 57.7 | 24.78 | 0.64 | 2.56 | 1.27 | 36/28.4; ring -1.4 | 31/28.4 (no) | 6.0 / 7.1 |
+| 14 | T10/11 | 2.5 | 14.0 | 461 | 8.7 | 9.5 | 57.5 | 24.66 | 0.63 | 2.54 | 1.37 | 36/29.1; ring -1.7 | 31/29.1 (no) | 6.0 / 7.1 |
+| 14 | T11/12 | 3.0 | 14.0 | 460 | 8.7 | 9.6 | 57.0 | 24.46 | 0.61 | 2.44 | 1.39 | 36/28.5; ring -1.4 | 31/28.5 (no) | 6.0 / 7.2 |
+| 14 | T12/L1 | 3.0 | 14.0 | 460 | 8.7 | 9.6 | 57.0 | 24.43 | 0.54 | 2.14 | 1.35 | 36/27.7; ring -1.5 | 31/27.7 (no) | 6.0 / 7.2 |
+| 14 | L1/2 | 7.2 | 13.9 | 452 | 8.9 | 10.8 | 52.8 | 22.66 | 0.44 | 1.77 | 2.69 | 36/27.0; ring -1.6 | 31/27.0 (no) | 6.2 / 8.2 |
+| 14 | L2/3 | 8.1 | 13.9 | 450 | 8.9 | 11.2 | 51.9 | 22.30 | 0.40 | 1.60 | 3.54 | 36/29.1; ring -0.7 | 31/29.1 (no) | 6.2 / 8.4 |
+| 14 | L3/4 | 8.3 | 13.9 | 449 | 8.9 | 11.3 | 51.7 | 22.21 | 0.40 | 1.58 | 4.45 | 36/34.0; ring 0.9 | 31/34.0 (fits) | 6.2 / 8.5 |
+| 14 | L4/5 | 8.5 | 13.8 | 448 | 8.9 | 11.4 | 51.5 | 22.14 | 0.38 | 1.51 | 4.82 | 36/36.5; ring 2.6 | 31/36.5 (fits) | 6.2 / 8.6 |
+| 14 | L5/S1 | 7.6 | 13.9 | 451 | 8.9 | 11.0 | 52.4 | 22.49 | 0.40 | 1.62 | 3.71 | 36/27.2; ring 3.9 | 31/27.2 (no) | 6.2 / 8.3 |
+
+| r_p | Levels fitting, printed wall | Levels fitting, metal rim | Largest p standing at L2 MPa | Largest p peak at L2 MPa | Standing within long-term | Peak within short-term / 1.5 |
+|---|---|---|---|---|---|---|
+| 10 | T9/10, T10/11, T11/12, L2/3, L3/4, L4/5 | T9/10, T10/11, T11/12, T12/L1, L1/2, L2/3, L3/4, L4/5, L5/S1 | 18.1 | 29.0 | no | yes |
+| 12 | L3/4, L4/5 | T9/10, T10/11, T11/12, T12/L1, L1/2, L2/3, L3/4, L4/5, L5/S1 | 9.6 | 14.0 | yes | yes |
+| 14 | L4/5 | L3/4, L4/5 | 6.2 | 8.6 | yes | yes |
 
 ## 6. Carried columns
 
 | Row | L1 D_keyed_core | L2 B_custom_core | Round 1 K2b |
 |---|---|---|---|
-| Preload b / f / s N | 483/600/300 | 882/1300/0 | - |
-| Preload rule | no grid preload meets both nod bars: G2 at hold_pitch p95 alone (flagged) | least grid preload with zero dead band (frictionless, walking nod mode p95 and reference, both axes, sealed and unsealed) and both nod bars (walking sealed and unsealed) | - |
-| Standing / peak / lowest squeeze N | 1683 / 2071 / 1660 | 2182 / 2919 / 993 | 1200 / 4600 / - |
-| Nod gov upright / mid deg | 8.41 / 4.49 | -0.52 / -0.39 | 2 to 2.4 (one-sided) |
-| Nod walk p95 unsealed / sealed deg | 6.62 / 13.20 | 0.85 / 0.99 | - |
+| Preload b / f / s N | 483/600/300 | 882/1300/300 | - |
+| Preload rule | no grid preload meets both nod bars: every group at or above 300 N and G2 at hold_pitch p95 alone (flagged) | least grid preload with every group at or above 300 N, zero dead band (frictionless, walking nod mode p95 and reference, both axes, sealed and unsealed) and both nod bars (walking sealed and unsealed) | - |
+| Standing / peak / lowest squeeze N | 1683 / 2071 / 1660 | 2782 / 3110 / 1274 | 1200 / 4600 / - |
+| Nod gov upright / mid deg | 8.41 / 4.49 | -0.53 / -0.39 | 2 to 2.4 (one-sided) |
+| Nod walk p95 unsealed / sealed deg | 6.62 / 13.20 | 0.85 / 0.97 | - |
 | Dead band at reversal deg | 0.370 | 0.000 | 5.2 |
-| Hysteresis at zero, mu low / high deg | 0.283 / 1.014 | 0.801 / 1.335 | - |
-| Held fe / side N m/deg (unsealed) | 7.4 / 4.5 | 40.6 / 13.1 | - |
-| Held fe / side N m/deg (sealed) | 115.4 / 22.5 | 169.8 / 25.0 | - |
-| Held axial N/mm | 9885 | 21394 | - |
+| Hysteresis at zero, mu low / high deg | 0.283 / 1.014 | 0.943 / 0.717 | - |
+| Held fe / side N m/deg (unsealed) | 7.4 / 4.5 | 40.5 / 20.5 | - |
+| Held fe / side N m/deg (sealed) | 115.4 / 22.5 | 170.2 / 46.9 | - |
+| Held axial N/mm | 9885 | 24870 | - |
 | Worst level error loaded / unloaded deg | 8.50 / 1.32 | 3.06 / 0.06 | 4.7 |
-| Largest neighbour jump deg | 3.71 | 2.36 | - |
-| Cable factor x1.12 b / f / s | 7.8/7.2/4.2 | 8.3/6.2/6.1 | - |
-| Stops: strap / spinous / side strap N | 1327 / 1028 / 914 | 1344 / 1029 / 914 | - |
-| Shaft torque largest N m; pulley f/b | 167.7; 0.57 | 113.2; 0.57 | - |
-| Core: tube peak MPa / plate MPa / least wall mm | 30 / 322 / 3.25 | 43 / 572 / 3.25 | - |
+| Largest neighbour jump deg | 3.71 | 2.37 | - |
+| Cable factor x1.12 b / f / s | 7.8/7.2/4.2 | 8.2/6.2/6.0 | - |
+| Stops: strap / spinous / side strap N | 1327 / 1028 / 914 | 1346 / 1031 / 915 | - |
+| Shaft torque largest N m; pulley f/b | 167.7; 0.57 | 113.4; 0.57 | - |
+| Core: tube peak MPa / plate MPa / least wall mm | 30 / 322 / 3.25 | 46 / 584 / 3.25 | - |
 | Core added mass g | 95 | 127 | 175 parts, 0.85 kg (whole column) |
-| Plate thickness for yield at peak mm (3 mm [design] used) | 3.24 | 4.32 | - |
-| Pivot | keyed disc (no pivot) | dome/POM cup r_p 12 mm; standing / peak 7.6 / 15.1 MPa; least-bad: no radius passes fit and both pressure checks at every level | crown |
+| Plate thickness for yield at peak mm (3 mm [design] used) | 3.24 | 4.36 | - |
+| Pivot | keyed disc (no pivot) | dome/POM cup r_p 12 mm; standing / peak 9.6 / 16.0 MPa; least-bad: no radius passes fit and both pressure checks at every level | crown |
 | Retention: preload loss | disc compression set 415 to 581 N (25 to 34 %); 11 N per 0.1 mm seating | 614 N per 0.1 mm; 1658 N per 1 % cup creep | - |
 | Nod bars missed | nod_governing 8.41 > 3; nod_walk_unsealed 6.62 > 1; nod_walk_sealed 13.20 > 1 | none | - |
 | Fails | G5 core_plate, G5 print_remaining | G4, G5 core_plate, G5 print_remaining | - |

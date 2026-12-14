@@ -1,0 +1,2394 @@
+{
+ "counts": {
+  "changed": 12,
+  "holds": 9,
+  "overturned": 10
+ },
+ "levels_keys_missing": [],
+ "overturned": [
+  "C1",
+  "C15",
+  "C16",
+  "C18",
+  "C19",
+  "C20",
+  "C21",
+  "C23",
+  "C24",
+  "C29"
+ ],
+ "round1_claims_file": "experiments/dg-005-spine-column/package/claims.md",
+ "round1_reproduction": {
+  "audit_json_identical": true,
+  "candidates_json_identical": true
+ },
+ "rows": [
+  {
+   "causes": [
+    "new preload",
+    "sourced input"
+   ],
+   "claim": "C1",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "D_unbonded",
+      "nod_gov_upright_deg"
+     ],
+     "label": "D_unbonded nod gov upright deg",
+     "script": "column.py",
+     "value": -1.366
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "D_unbonded",
+      "nod_gov_mid_deg"
+     ],
+     "label": "D_unbonded nod gov mid deg",
+     "script": "column.py",
+     "value": -2.07
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "gates",
+      "D_unbonded",
+      "G2",
+      "standing_squeeze_n"
+     ],
+     "label": "D_unbonded G2 standing squeeze N",
+     "script": "column.py",
+     "value": 3696.0
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "gates",
+      "D_unbonded",
+      "G5",
+      "components",
+      "disc_strain",
+      "worst_miss"
+     ],
+     "label": "D_unbonded worst disc strain miss",
+     "script": "column.py",
+     "value": 1.152
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "gates",
+      "D_unbonded",
+      "G5",
+      "components",
+      "print_long_term_petg",
+      "allowable_mpa"
+     ],
+     "label": "PETG long-term allowable MPa",
+     "script": "column.py",
+     "value": 2.559
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "gates",
+      "D_unbonded",
+      "G5",
+      "components",
+      "print_long_term_petg",
+      "standing_stress_max_mpa"
+     ],
+     "label": "D_unbonded print standing MPa",
+     "script": "column.py",
+     "value": 15.5
+    }
+   ],
+   "geometry_drift_max_pct": 8.788,
+   "reason": "the 7.25 deg disc nod is the one-sided case; with both tendon pairs preloaded the unbonded disc column nods about 2 deg, but at the squeeze G2 needs the unbonded disc fails its sourced static strain limit at 4 levels and the print exceeds PETG's sourced long-term allowable (2.56 MPa, not the 3.4 MPa 25 % rule); the PA12-CF escape rests on an unsourced creep figure",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 9,
+     "label": "levels with a closed in-limit disc",
+     "round1": 9
+    },
+    {
+     "drift_pct": 4.398,
+     "fresh_geometry": [
+      2171.0,
+      3964.0
+     ],
+     "label": "squeeze to stay closed, least-squash discs N",
+     "round1": [
+      2096.0,
+      3797.0
+     ]
+    },
+    {
+     "drift_pct": 7.692,
+     "fresh_geometry": 2800,
+     "label": "smallest preload closed at every angle N",
+     "round1": 2600
+    },
+    {
+     "drift_pct": 3.791,
+     "fresh_geometry": 6.09,
+     "label": "squash under the tendon mm",
+     "round1": 6.33
+    },
+    {
+     "drift_pct": 3.724,
+     "fresh_geometry": 6.98,
+     "label": "nod at 50 mm deg",
+     "round1": 7.25
+    },
+    {
+     "drift_pct": 5.577,
+     "fresh_geometry": 9.82,
+     "label": "nod at the K2b mean lever deg",
+     "round1": 10.4
+    },
+    {
+     "drift_pct": 8.788,
+     "fresh_geometry": [
+      0.443,
+      0.718
+     ],
+     "label": "60A full-footprint edge strain at governing",
+     "round1": [
+      0.46,
+      0.66
+     ]
+    },
+    {
+     "drift_pct": 4.762,
+     "fresh_geometry": 6.6,
+     "label": "2600 N on the smallest passing disc MPa",
+     "round1": 6.3
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [],
+   "claim": "C2",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 2.941,
+   "reason": "round 1's uniform-lever, single-tendon arithmetic; fresh geometry moves the residual ratio 3.4 to 3.3",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 57.7,
+     "label": "governing moment T9/10 N m",
+     "round1": 57.7
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 142.9,
+     "label": "governing moment L5/S1 N m",
+     "round1": 142.9
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.404,
+     "label": "ratio top / bottom",
+     "round1": 0.404
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 2006.0,
+     "label": "best single tension N",
+     "round1": 2006.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 42.6,
+     "label": "largest residual N m",
+     "round1": 42.6
+    },
+    {
+     "drift_pct": 2.941,
+     "fresh_geometry": 3.3,
+     "label": "residual / closed-disc capacity",
+     "round1": 3.4
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.065,
+     "label": "tension lost, full bend",
+     "round1": 0.065
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.185,
+     "label": "tension lost, bend and twist",
+     "round1": 0.185
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [],
+   "claim": "C3",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "disc-only arithmetic with no geometry input that changed; fatigue in compression still has no source",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.349,
+     "label": "tilt-only edge strain",
+     "round1": 0.349
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.698,
+     "label": "with the closing squeeze",
+     "round1": 0.698
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 27.9,
+     "label": "thickness for 25 % mm",
+     "round1": 27.9
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [],
+   "claim": "C4",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/targets.json",
+     "key": [
+      "r2",
+      "sourced",
+      "cable_mbl_4mm_7x19_kn",
+      "stainless_316_s3i"
+     ],
+     "label": "4 mm 7x19 316 breaking load kN (sourced)",
+     "script": "(input, targets.json)",
+     "value": 8.34
+    }
+   ],
+   "geometry_drift_max_pct": 2.941,
+   "reason": "tendon force and one-sided stretch arithmetic; the 8.34 kN row behind the 5.84 factor is now sourced (S3i, fetch-summary)",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 2854.0,
+     "label": "tendon force N",
+     "round1": 2854.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 2.14,
+     "label": "doc check stretch mm",
+     "round1": 2.14
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 2.46,
+     "label": "doc check nod deg",
+     "round1": 2.46
+    },
+    {
+     "drift_pct": 1.19,
+     "fresh_geometry": 0.83,
+     "label": "2 x 4 mm nod deg",
+     "round1": 0.84
+    },
+    {
+     "drift_pct": 2.941,
+     "fresh_geometry": 0.33,
+     "label": "print squash nod PA12-CF deg",
+     "round1": 0.34
+    },
+    {
+     "drift_pct": 1.786,
+     "fresh_geometry": 0.55,
+     "label": "print squash nod PETG deg",
+     "round1": 0.56
+    },
+    {
+     "drift_pct": 0.3854,
+     "fresh_geometry": [
+      49.5,
+      51.7
+     ],
+     "label": "spinous tip behind centre T10/11..T12/L1 mm",
+     "round1": [
+      49.4,
+      51.9
+     ]
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [],
+   "claim": "C5",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "kink and flare geometry at T9/10 is unchanged by the regeneration",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 8.0,
+     "label": "kink at 30 mm deg",
+     "round1": 8.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 13.3,
+     "label": "kink at 50 mm deg",
+     "round1": 13.3
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 12.9,
+     "label": "4 mm 7x19 flare length mm",
+     "round1": 12.9
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.73,
+     "label": "2 mm break / tendon force",
+     "round1": 0.73
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [
+    "fresh geometry",
+    "sourced input"
+   ],
+   "claim": "C6",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "constants",
+      "joints",
+      "Ruland US10",
+      "length_mm"
+     ],
+     "label": "Ruland US10 length mm",
+     "script": "twist.py",
+     "value": 57.2
+    },
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "constants",
+      "joints",
+      "Ruland US14",
+      "length_mm"
+     ],
+     "label": "Ruland US14 length mm",
+     "script": "twist.py",
+     "value": 76.2
+    },
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "constants",
+      "backlash_single_arcmin"
+     ],
+     "label": "backlash per joint arcmin (low, high)",
+     "script": "twist.py",
+     "value": [
+      28.0,
+      45.0
+     ]
+    }
+   ],
+   "geometry_drift_max_pct": 15.58,
+   "reason": "the conclusion (no joint at every disc) stands and is stronger: the sourced joints are 57.2 to 76.2 mm long, not 34 mm; the canal slide grows to 22.6 mm on the regenerated canal positions",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 34,
+     "label": "joint length mm",
+     "round1": 34
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 4,
+     "label": "pitches shorter than a joint",
+     "round1": 4
+    },
+    {
+     "drift_pct": 0.3623,
+     "fresh_geometry": 27.5,
+     "label": "smallest pitch mm",
+     "round1": 27.6
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      4.5,
+      9.0
+     ],
+     "label": "backlash of nine joints deg",
+     "round1": [
+      4.5,
+      9.0
+     ]
+    },
+    {
+     "drift_pct": 15.58,
+     "fresh_geometry": [
+      17.5,
+      26.7
+     ],
+     "label": "canal behind the bend centre mm",
+     "round1": [
+      17.3,
+      23.1
+     ]
+    },
+    {
+     "drift_pct": 10.78,
+     "fresh_geometry": 22.6,
+     "label": "slide if run in the canal mm",
+     "round1": 20.4
+    },
+    {
+     "drift_pct": 7.377,
+     "fresh_geometry": [
+      7.2,
+      13.1
+     ],
+     "label": "wall left on the centre line mm",
+     "round1": [
+      7.2,
+      12.2
+     ]
+    },
+    {
+     "drift_pct": 10.0,
+     "fresh_geometry": [
+      9.0,
+      22.0
+     ],
+     "label": "disc area lost to a 15 mm bore %",
+     "round1": [
+      10.0,
+      22.0
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [],
+   "claim": "C7",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "job1_walking_sealed",
+      "free_level_ranges",
+      "three",
+      "side_each_way_deg"
+     ],
+     "label": "three free levels, side each way deg",
+     "script": "leadcheck.py",
+     "value": 12.6
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "job1_walking_sealed",
+      "free_level_ranges",
+      "two",
+      "side_each_way_deg"
+     ],
+     "label": "two free levels, side each way deg",
+     "script": "leadcheck.py",
+     "value": 6.9
+    }
+   ],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "free-level ranges come from targets.json ranges, unchanged; this round's leadcheck reproduces 12.6 and 6.9 deg; the lumbar split behind them is still unsourced",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 2.6,
+     "label": "side bend, bottom 1 deg",
+     "round1": 2.6
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 6.9,
+     "label": "side bend, bottom 2 deg",
+     "round1": 6.9
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 12.6,
+     "label": "side bend, bottom 3 deg",
+     "round1": 12.6
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      4.0,
+      7.6
+     ],
+     "label": "twist, bottom 3 deg",
+     "round1": [
+      4.0,
+      7.6
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      54.46,
+      70.11
+     ],
+     "label": "sealed-part moment p95 / max N m",
+     "round1": [
+      54.46,
+      70.11
+     ]
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [],
+   "claim": "C8",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "sensor count arithmetic; no input changed",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 6,
+     "label": "signals",
+     "round1": 6
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 27,
+     "label": "level angles",
+     "round1": 27
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 45.0,
+     "label": "block shift per 10 deg moved mm",
+     "round1": 45.0
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [
+    "new preload"
+   ],
+   "claim": "C9",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "options",
+      "cardan_junction",
+      "families",
+      "D_keyed",
+      "torque_to_full_twist_nm"
+     ],
+     "label": "cardan_junction D_keyed: torque to full junction twist N m",
+     "script": "twist.py",
+     "value": 10.4
+    }
+   ],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "the conclusion stands and is stronger: the stiffness scales with tension, and the tendons now carry 3 to 4 kN standing, not 1.2 kN",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 108.0,
+     "label": "cable twist stiffness at 1200 N, N m/rad per level",
+     "round1": 108.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 364.9,
+     "label": "with the governing tendon",
+     "round1": 364.9
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      17.9,
+      238.2
+     ],
+     "label": "disc 60A / 95A N m/rad",
+     "round1": [
+      17.9,
+      238.2
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 5.6,
+     "label": "unbonded disc friction torque N m",
+     "round1": 5.6
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "new preload",
+    "new family"
+   ],
+   "claim": "C10",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "job5_custom_pivot",
+      "options",
+      "14",
+      "levels",
+      0,
+      "friction",
+      "0.2",
+      "friction_nm"
+     ],
+     "label": "B_custom r_p 14, T9/10 friction mu 0.2 N m",
+     "script": "leadcheck.py",
+     "value": 24.78
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "job5_custom_pivot",
+      "options",
+      "14",
+      "levels",
+      7,
+      "friction",
+      "0.2",
+      "by_t_full",
+      "1200",
+      "stick_band_deg",
+      "forward"
+     ],
+     "label": "B_custom r_p 14, L4/5 stick band fwd deg",
+     "script": "leadcheck.py",
+     "value": 4.819
+    }
+   ],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "the friction scales with the squeeze, now about 4 kN: a custom POM cup at r_p 12 to 14 mm gives 19 to 25 N m (mu 0.2); a stiffer ring (T_full 1200) keeps friction below the ring's full-range moment (0.32 to 0.64) but leaves a stick band of 1.1 to 4.8 deg per level, so friction still blurs the share",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 1.2,
+     "label": "ball friction at preload N m",
+     "round1": 1.2
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 4.05,
+     "label": "at governing N m",
+     "round1": 4.05
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 1.81,
+     "label": "60A ring moment at full range N m",
+     "round1": 1.81
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      0.66,
+      2.24
+     ],
+     "label": "friction / ring, preload and governing",
+     "round1": [
+      0.66,
+      2.24
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [],
+   "claim": "C11",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": null,
+   "reason": "closed-form rolling statics checked by round 1's tests; no input",
+   "round1_numbers": [],
+   "verdict": "holds"
+  },
+  {
+   "causes": [
+    "fresh geometry"
+   ],
+   "claim": "C12",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 5.742,
+   "reason": "the radius rule is a design equation and stands; its lumbar radii move with the regenerated levels; the crown family itself is disproven under preload (C29 overturned)",
+   "round1_numbers": [
+    {
+     "drift_pct": 5.742,
+     "fresh_geometry": [
+      0.197,
+      0.21
+     ],
+     "label": "travel / lever bend, side",
+     "round1": [
+      0.209,
+      0.21
+     ]
+    },
+    {
+     "drift_pct": 5.155,
+     "fresh_geometry": [
+      38.0,
+      184.0
+     ],
+     "label": "crown radius ahead mm",
+     "round1": [
+      37.0,
+      194.0
+     ]
+    },
+    {
+     "drift_pct": 3.846,
+     "fresh_geometry": [
+      50.0,
+      273.0
+     ],
+     "label": "crown radius behind mm",
+     "round1": [
+      52.0,
+      277.0
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      50.0,
+      160.0
+     ],
+     "label": "crown radius side mm",
+     "round1": [
+      50.0,
+      160.0
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 9.1,
+     "label": "largest forward roll mm",
+     "round1": 9.1
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "fresh geometry",
+    "new preload"
+   ],
+   "claim": "C13",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "m1_worst_level_error_loaded_deg"
+     ],
+     "label": "L2 B_custom_core worst level error loaded deg",
+     "script": "leadcheck.py",
+     "value": 3.065
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "D_keyed_core",
+      "m1_worst_level_error_loaded_deg"
+     ],
+     "label": "L1 D_keyed_core worst level error loaded deg",
+     "script": "leadcheck.py",
+     "value": 8.497
+    }
+   ],
+   "geometry_drift_max_pct": 192.1,
+   "reason": "the conclusion (stops and lever layout set the loaded shape) stands; this round's preloaded, ratio-matched carried column has a worst loaded level error of about 3 deg",
+   "round1_numbers": [
+    {
+     "drift_pct": 192.1,
+     "fresh_geometry": -4.32,
+     "label": "K2b tapered behind the lamina: worst level deg",
+     "round1": 4.69
+    },
+    {
+     "drift_pct": 3.371,
+     "fresh_geometry": -8.6,
+     "label": "junction error deg",
+     "round1": -8.9
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 13,
+     "label": "cases with a level on a stop",
+     "round1": 13
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": -5.11,
+     "label": "through the pedicles: worst deg",
+     "round1": -5.11
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 6.37,
+     "label": "uniform 50: worst deg",
+     "round1": 6.37
+    },
+    {
+     "drift_pct": 190.4,
+     "fresh_geometry": [
+      3.08,
+      -5.11
+     ],
+     "label": "K2b at 2400 N / 600 N: worst deg",
+     "round1": [
+      4.09,
+      5.65
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "new preload"
+   ],
+   "claim": "C14",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "stops",
+      "largest_strap_n"
+     ],
+     "label": "L2 largest strap N",
+     "script": "leadcheck.py",
+     "value": 1346.0
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "stops",
+      "largest_spinous_n"
+     ],
+     "label": "L2 largest spinous N",
+     "script": "leadcheck.py",
+     "value": 1031.0
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "stops",
+      "largest_side_strap_n"
+     ],
+     "label": "L2 largest side strap N",
+     "script": "leadcheck.py",
+     "value": 914.9
+    }
+   ],
+   "geometry_drift_max_pct": 230.8,
+   "reason": "strap and spinous stops still carry the end-of-range moments; with the new preload the loads rise",
+   "round1_numbers": [
+    {
+     "drift_pct": 6.05,
+     "fresh_geometry": 55.9,
+     "label": "largest flexion-stop moment N m",
+     "round1": 59.5
+    },
+    {
+     "drift_pct": 4.953,
+     "fresh_geometry": 1017.0,
+     "label": "largest strap force N",
+     "round1": 1070.0
+    },
+    {
+     "drift_pct": 12.77,
+     "fresh_geometry": 7503.0,
+     "label": "largest front-rim force N",
+     "round1": 8601.0
+    },
+    {
+     "drift_pct": 1.463,
+     "fresh_geometry": 55.5,
+     "label": "largest extension-stop moment N m",
+     "round1": 54.7
+    },
+    {
+     "drift_pct": 2.757,
+     "fresh_geometry": 1342.0,
+     "label": "largest spinous force N",
+     "round1": 1306.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 42.6,
+     "label": "largest side-stop moment N m",
+     "round1": 42.6
+    },
+    {
+     "drift_pct": 230.8,
+     "fresh_geometry": [
+      3.4,
+      14.3
+     ],
+     "label": "fitted spinous gaps mm",
+     "round1": [
+      -2.6,
+      13.8
+     ]
+    },
+    {
+     "drift_pct": 4.286,
+     "fresh_geometry": [
+      0.67,
+      3.88
+     ],
+     "label": "gaps needed mm",
+     "round1": [
+      0.7,
+      3.94
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "sourced input",
+    "new preload"
+   ],
+   "claim": "C15",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/targets.json",
+     "key": [
+      "r2",
+      "sourced",
+      "cable_mbl_4mm_7x19_kn",
+      "stainless_316_s3i"
+     ],
+     "label": "4 mm 7x19 316 breaking load kN",
+     "script": "(input, targets.json)",
+     "value": 8.34
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "K",
+      "cable_factor_min_x1_12"
+     ],
+     "label": "K cable factor x1.12 (2 x 4 mm)",
+     "script": "leadcheck.py",
+     "value": 1.557
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "K_3x4",
+      "cable_factor_min_combined"
+     ],
+     "label": "K_3x4 least cable factor x1.12",
+     "script": "column.py",
+     "value": 3.325
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "cable_factor_x1_12",
+      "back"
+     ],
+     "label": "L2 cable factor x1.12 back",
+     "script": "leadcheck.py",
+     "value": 8.236
+    }
+   ],
+   "geometry_drift_max_pct": 7.233,
+   "reason": "the 8.34 kN was a real 4 mm stainless row, not a scaled one (now sourced, S3i fetch-summary); and for the crown under the required preload the 2 x 4 mm set falls to a factor of 1.56 at the x1.12 corner (3 x 4 mm gives 3.3), so 'enough' no longer holds for K2b; it does hold for the fixed-pivot columns",
+   "round1_numbers": [
+    {
+     "drift_pct": 5.419,
+     "fresh_geometry": 2932.0,
+     "label": "back tendon if alone N",
+     "round1": 3100.0
+    },
+    {
+     "drift_pct": 2.639,
+     "fresh_geometry": 3321.0,
+     "label": "front N",
+     "round1": 3411.0
+    },
+    {
+     "drift_pct": 0.1989,
+     "fresh_geometry": 2007.0,
+     "label": "side each N",
+     "round1": 2011.0
+    },
+    {
+     "drift_pct": 5.556,
+     "fresh_geometry": [
+      5.7,
+      5.0,
+      4.2
+     ],
+     "label": "factors back / front / side",
+     "round1": [
+      5.4,
+      4.9,
+      4.1
+     ]
+    },
+    {
+     "drift_pct": 1.952,
+     "fresh_geometry": 4521.0,
+     "label": "peak squeeze N",
+     "round1": 4611.0
+    },
+    {
+     "drift_pct": 7.233,
+     "fresh_geometry": 295.0,
+     "label": "unloaded full forward bend N",
+     "round1": 318.0
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "new preload"
+   ],
+   "claim": "C16",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "K",
+      "nod_gov_upright_deg"
+     ],
+     "label": "K nod gov upright deg",
+     "script": "column.py",
+     "value": -0.372
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "K",
+      "nod_gov_mid_deg"
+     ],
+     "label": "K nod gov mid deg",
+     "script": "column.py",
+     "value": 2.351
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "nod_gov_upright_deg"
+     ],
+     "label": "L2 nod gov upright deg",
+     "script": "leadcheck.py",
+     "value": -0.5266
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "nod_gov_mid_deg"
+     ],
+     "label": "L2 nod gov mid deg",
+     "script": "leadcheck.py",
+     "value": -0.3942
+    }
+   ],
+   "geometry_drift_max_pct": 8.051,
+   "reason": "2.0 to 2.4 deg (K2b) and 7.25 deg (K1) are one-sided nods; with both pairs taut the squash is pinned: K nods -0.37 / 2.35 deg and the carried fixed-pivot column about 0.5 deg at the governing load",
+   "round1_numbers": [
+    {
+     "drift_pct": 8.051,
+     "fresh_geometry": [
+      1.85,
+      2.17
+     ],
+     "label": "K2b nod PA12-CF / PETG deg",
+     "round1": [
+      2.01,
+      2.36
+     ]
+    },
+    {
+     "drift_pct": 5.063,
+     "fresh_geometry": 0.75,
+     "label": "cable stretch mm",
+     "round1": 0.79
+    },
+    {
+     "drift_pct": 3.724,
+     "fresh_geometry": 6.98,
+     "label": "K1 nod deg",
+     "round1": 7.25
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "new preload"
+   ],
+   "claim": "C17",
+   "derived": [
+    {
+     "label": "K crown contact pressure at its preloaded peak squeeze MPa (derived: round 1 peak x (N_K / N_r1)^(1/3), point contact)",
+     "value": 2378.0
+    },
+    {
+     "label": "yield strength needed at that peak MPa (derived: pressure / 1.6, round 1's rule)",
+     "value": 1486.0
+    }
+   ],
+   "dg006": [
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "K",
+      "peak_squeeze_n"
+     ],
+     "label": "K peak squeeze N",
+     "script": "column.py",
+     "value": 11270.0
+    }
+   ],
+   "geometry_drift_max_pct": 8.759,
+   "reason": "hardened steel is still needed; at K's preloaded peak squeeze the contact pressure rises by the cube root of the squeeze ratio (derived below); K's crown contact was not recomputed with its own solver this round",
+   "round1_numbers": [
+    {
+     "drift_pct": 2.155,
+     "fresh_geometry": [
+      474.0,
+      1127.0
+     ],
+     "label": "contact pressure at 1200 N MPa",
+     "round1": [
+      464.0,
+      1119.0
+     ]
+    },
+    {
+     "drift_pct": 0.1142,
+     "fresh_geometry": 1754.0,
+     "label": "at the peak squeeze MPa",
+     "round1": 1752.0
+    },
+    {
+     "drift_pct": 0.7153,
+     "fresh_geometry": [
+      1096.0,
+      704.0
+     ],
+     "label": "yield needed at peak / at preload MPa",
+     "round1": [
+      1095.0,
+      699.0
+     ]
+    },
+    {
+     "drift_pct": 8.759,
+     "fresh_geometry": [
+      0.11,
+      0.125
+     ],
+     "label": "junction crown height change mm",
+     "round1": [
+      0.116,
+      0.137
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "new preload"
+   ],
+   "claim": "C18",
+   "derived": [
+    {
+     "label": "friction needed at K's preloaded standing squeeze (derived: weight above / squeeze)",
+     "value": 0.06554
+    }
+   ],
+   "dg006": [
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "K",
+      "standing_squeeze_n"
+     ],
+     "label": "K standing squeeze N",
+     "script": "column.py",
+     "value": 4684.0
+    }
+   ],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "at the preloaded standing squeeze the friction needed to carry the weight above falls below greased steel (0.16), so friction alone no longer forces a shear keeper; moot for a disproven family",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 307.0,
+     "label": "weight above N",
+     "round1": 307.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.26,
+     "label": "friction needed at 1200 N",
+     "round1": 0.26
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.07,
+     "label": "friction needed at governing",
+     "round1": 0.07
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "new requirement"
+   ],
+   "claim": "C19",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "preload",
+      "back"
+     ],
+     "label": "L2 preload back N",
+     "script": "leadcheck.py",
+     "value": 881.9
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "preload",
+      "front"
+     ],
+     "label": "L2 preload front N",
+     "script": "leadcheck.py",
+     "value": 1300.0
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "preload",
+      "side"
+     ],
+     "label": "L2 preload side N",
+     "script": "leadcheck.py",
+     "value": 300.0
+    }
+   ],
+   "geometry_drift_max_pct": 5.128,
+   "reason": "Joe now requires the drives to hold the preload against each other (ruling 2); the spring loop that avoided it goes, and the 6-tendon pattern is the one carried, with every group at 300 N or more",
+   "round1_numbers": [
+    {
+     "drift_pct": 3.704,
+     "fresh_geometry": 2.8,
+     "label": "pattern 4: back factor",
+     "round1": 2.7
+    },
+    {
+     "drift_pct": 1.125,
+     "fresh_geometry": 9255.0,
+     "label": "pattern 2-each-side: governing tension N",
+     "round1": 9152.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 600.0,
+     "label": "pattern 6: drives hold at rest N",
+     "round1": 600.0
+    },
+    {
+     "drift_pct": 5.128,
+     "fresh_geometry": 37.0,
+     "label": "series spring pays out mm",
+     "round1": 39.0
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "new requirement"
+   ],
+   "claim": "C20",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "standing_squeeze_n"
+     ],
+     "label": "L2 standing squeeze N",
+     "script": "leadcheck.py",
+     "value": 2782.0
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "D_keyed_core",
+      "standing_squeeze_n"
+     ],
+     "label": "L1 standing squeeze N",
+     "script": "leadcheck.py",
+     "value": 1683.0
+    }
+   ],
+   "geometry_drift_max_pct": 1.099,
+   "reason": "the looped spring cable and its 1200 N spring are removed: the tendons supply the squeeze (standing squeeze of the carried column)",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 1200.0,
+     "label": "spring force N",
+     "round1": 1200.0
+    },
+    {
+     "drift_pct": 1.099,
+     "fresh_geometry": 9.0,
+     "label": "full forward bend lengthens each run mm",
+     "round1": 9.1
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      1.6,
+      7.2
+     ],
+     "label": "spring cable behind the apex mm",
+     "round1": [
+      1.6,
+      7.2
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      1.9,
+      8.6
+     ],
+     "label": "standing moment N m",
+     "round1": [
+      1.9,
+      8.6
+     ]
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "new requirement",
+    "fresh geometry"
+   ],
+   "claim": "C21",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "reversal",
+      "dead_band_deg"
+     ],
+     "label": "L2 dead band at reversal deg",
+     "script": "leadcheck.py",
+     "value": 0.0
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "variants",
+      "K crown (round 1 K2b, insert 2 mm forward)",
+      "mismatch",
+      "stepped_range_mm"
+     ],
+     "label": "K stepped mismatch range mm",
+     "script": "column.py",
+     "value": 4.013
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "variants",
+      "K crown (round 1 K2b, insert 2 mm forward)",
+      "mismatch",
+      "tension_swing_stepped_n"
+     ],
+     "label": "K tension swing stepped N",
+     "script": "column.py",
+     "value": 13950.0
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "variants",
+      "K crown (round 1 K2b, insert 2 mm forward)",
+      "mismatch",
+      "sprung_take_up",
+      "dead_band_deg"
+     ],
+     "label": "K sprung take-up dead band deg",
+     "script": "column.py",
+     "value": 2.05
+    }
+   ],
+   "geometry_drift_max_pct": 50.0,
+   "reason": "fixed pivots with ratio-matched levers have zero pair mismatch and zero dead band at any preload (no take-up, no lost motion); the crown's mismatch cannot be removed (pose-dependent lever ratio): a rigid loop gives about 14 kN of tension swing, a sprung take-up a 2.05 deg dead band",
+   "round1_numbers": [
+    {
+     "drift_pct": 3.306,
+     "fresh_geometry": [
+      41.9,
+      12.5
+     ],
+     "label": "back travel full flexion / extension mm",
+     "round1": [
+      40.7,
+      12.1
+     ]
+    },
+    {
+     "drift_pct": 3.867,
+     "fresh_geometry": [
+      18.8,
+      8.6
+     ],
+     "label": "front travel mm",
+     "round1": [
+      18.1,
+      8.6
+     ]
+    },
+    {
+     "drift_pct": 4.225,
+     "fresh_geometry": [
+      -3.0,
+      6.8
+     ],
+     "label": "stepped mismatch, even motion mm",
+     "round1": [
+      -3.1,
+      7.1
+     ]
+    },
+    {
+     "drift_pct": 4.167,
+     "fresh_geometry": [
+      11.5,
+      5.2
+     ],
+     "label": "lost motion stepped / profiled deg",
+     "round1": [
+      12.0,
+      5.2
+     ]
+    },
+    {
+     "drift_pct": 5.556,
+     "fresh_geometry": [
+      -0.2,
+      1.7
+     ],
+     "label": "profiled mismatch mm",
+     "round1": [
+      -0.2,
+      1.8
+     ]
+    },
+    {
+     "drift_pct": 50.0,
+     "fresh_geometry": [
+      -0.6,
+      0.6
+     ],
+     "label": "fixed pivots, stepped mm",
+     "round1": [
+      -0.4,
+      0.6
+     ]
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [],
+   "claim": "C22",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 0.5882,
+   "reason": "kink and flare geometry within 5 % on the regenerated levels",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 7.6,
+     "label": "largest kink deg",
+     "round1": 7.6
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 8.3,
+     "label": "longest flare mm",
+     "round1": 8.3
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.7,
+     "label": "deepest flare mm",
+     "round1": 0.7
+    },
+    {
+     "drift_pct": 0.5882,
+     "fresh_geometry": 17.1,
+     "label": "tension lost, bend + twist %",
+     "round1": 17.0
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [
+    "fresh geometry",
+    "sourced input"
+   ],
+   "claim": "C23",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "options",
+      "cardan_junction",
+      "cardan",
+      "largest_joint_angle_deg"
+     ],
+     "label": "largest joint angle deg",
+     "script": "twist.py",
+     "value": 7.567
+    },
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "options",
+      "cardan_junction",
+      "cardan",
+      "joints",
+      "Ruland US10",
+      "rated_at_angle_over_drive_torque",
+      "D_keyed"
+     ],
+     "label": "US10 rated at angle over drive torque (D_keyed)",
+     "script": "twist.py",
+     "value": 0.629
+    },
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "options",
+      "cardan_junction",
+      "cardan",
+      "joints",
+      "Ruland US10",
+      "fits_length"
+     ],
+     "label": "US10 fits length",
+     "script": "twist.py",
+     "value": false
+    },
+    {
+     "file": "package/data/twist.json",
+     "key": [
+      "options",
+      "cardan_junction",
+      "cardan",
+      "backlash_total_deg"
+     ],
+     "label": "backlash of the pair deg",
+     "script": "twist.py",
+     "value": [
+      0.933,
+      1.5
+     ]
+    }
+   ],
+   "geometry_drift_max_pct": 2.778,
+   "reason": "the joint angle is 6.1 to 6.7 deg in 3D (7.57 with twist), not 3.2; two sourced joints and a slider do not fit T9/10 to T11/12 (56.6 mm against 67.2 needed); no sourced joint both fits the canal and carries the drive torque at its angle",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 6.6,
+     "label": "driven twist each way deg",
+     "round1": 6.6
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 3.2,
+     "label": "joint angle deg",
+     "round1": 3.2
+    },
+    {
+     "drift_pct": 2.778,
+     "fresh_geometry": 3.7,
+     "label": "shaft slide mm",
+     "round1": 3.6
+    },
+    {
+     "drift_pct": 2.387,
+     "fresh_geometry": [
+      368.0,
+      1050.0
+     ],
+     "label": "facet force per facet N",
+     "round1": [
+      377.0,
+      1050.0
+     ]
+    },
+    {
+     "drift_pct": 2.679,
+     "fresh_geometry": [
+      8.1,
+      23.0
+     ],
+     "label": "facet distance from the mid-line mm",
+     "round1": [
+      8.1,
+      22.4
+     ]
+    },
+    {
+     "drift_pct": 2.128,
+     "fresh_geometry": [
+      4.6,
+      13.1
+     ],
+     "label": "facet stress MPa",
+     "round1": [
+      4.7,
+      13.1
+     ]
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "sourced input"
+   ],
+   "claim": "C24",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/targets.json",
+     "key": [
+      "r2",
+      "sourced",
+      "petg",
+      "compressive_yield_z_mpa"
+     ],
+     "label": "PETG compressive yield Z MPa",
+     "script": "(input, targets.json)",
+     "value": 22.5
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "gates",
+      "B",
+      "G5",
+      "components",
+      "print_long_term_petg",
+      "allowable_mpa"
+     ],
+     "label": "PETG long-term allowable MPa",
+     "script": "column.py",
+     "value": 2.559
+    },
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "design_points",
+      "B",
+      "print",
+      "standing_stress_max_mpa"
+     ],
+     "label": "B print standing MPa",
+     "script": "column.py",
+     "value": 9.579
+    }
+   ],
+   "geometry_drift_max_pct": 1.961,
+   "reason": "a tensile across-layer strength (13.4 MPa) and an unsourced 25 % rule were used for a compressive load; the sourced compressive yield across the layers is 22.5 MPa and the creep law gives 2.56 MPa long-term; every preloaded family's print exceeds it",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 2.7,
+     "label": "under the flange at 1200 N MPa",
+     "round1": 2.7
+    },
+    {
+     "drift_pct": 1.961,
+     "fresh_geometry": 10.0,
+     "label": "at the peak squeeze MPa",
+     "round1": 10.2
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      13.4,
+      3.4
+     ],
+     "label": "PETG strength used / sustained MPa",
+     "round1": [
+      13.4,
+      3.4
+     ]
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "new requirement"
+   ],
+   "claim": "C25",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/parts.json",
+     "key": [
+      "families",
+      "B_custom_core",
+      "totals",
+      "parts"
+     ],
+     "label": "L2 B_custom_core parts",
+     "script": "parts.py",
+     "value": 208
+    },
+    {
+     "file": "package/data/parts.json",
+     "key": [
+      "families",
+      "B_custom_core",
+      "totals",
+      "mass_g"
+     ],
+     "label": "L2 B_custom_core mass g",
+     "script": "parts.py",
+     "value": 857.8
+    },
+    {
+     "file": "package/data/parts.json",
+     "key": [
+      "families",
+      "D_keyed_core",
+      "totals",
+      "parts"
+     ],
+     "label": "L1 D_keyed_core parts",
+     "script": "parts.py",
+     "value": 343
+    }
+   ],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "the preload, keyed discs or pivots, the metal centre path and no spring loop change the counts",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      175,
+      29
+     ],
+     "label": "K2b parts / kinds",
+     "round1": [
+      175,
+      29
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 0.85,
+     "label": "K2b mass kg",
+     "round1": 0.85
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      166,
+      28
+     ],
+     "label": "K1 parts / kinds",
+     "round1": [
+      166,
+      28
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "new preload"
+   ],
+   "claim": "C26",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 185.5,
+   "reason": "length, driven twist and part count per added level stand; the nod figures are one-sided (C16 overturned) and the worst level error moves with the regenerated lumbar geometry",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.6849,
+     "fresh_geometry": [
+      290.0,
+      9.1,
+      194
+     ],
+     "label": "T8/9: length mm, driven deg, parts",
+     "round1": [
+      292.0,
+      9.1,
+      194
+     ]
+    },
+    {
+     "drift_pct": 7.623,
+     "fresh_geometry": [
+      2.06,
+      2.43
+     ],
+     "label": "T8/9: nod deg",
+     "round1": [
+      2.23,
+      2.63
+     ]
+    },
+    {
+     "drift_pct": 185.5,
+     "fresh_geometry": -4.42,
+     "label": "T8/9: worst level error deg",
+     "round1": 5.17
+    },
+    {
+     "drift_pct": 0.6289,
+     "fresh_geometry": [
+      316.0,
+      11.4,
+      213
+     ],
+     "label": "T7/8: length mm, driven deg, parts",
+     "round1": [
+      318.0,
+      11.4,
+      213
+     ]
+    },
+    {
+     "drift_pct": 182.4,
+     "fresh_geometry": -4.54,
+     "label": "T7/8: worst level error deg",
+     "round1": 5.51
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "fresh geometry"
+   ],
+   "claim": "C27",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/levels.json",
+     "key": [
+      "column",
+      "spine_column_check_max_mm"
+     ],
+     "label": "largest body-centre offset T9..L5, regenerated mm",
+     "script": "levels.py",
+     "value": 1.0
+    },
+    {
+     "file": "package/data/levels.json",
+     "key": [
+      "column",
+      "spine_column_check_pass_t9_to_l5"
+     ],
+     "label": "T9..L5 within 1 mm",
+     "script": "levels.py",
+     "value": true
+    }
+   ],
+   "geometry_drift_max_pct": 100.0,
+   "reason": "the copies are still stale (confirmed: 3.2 to 19.1 mm at L2 to L5); the lumbar meshes were regenerated from the committed fit, which reproduces torso_fit.json, and every level size here now comes from them",
+   "round1_numbers": [
+    {
+     "drift_pct": 100.0,
+     "fresh_geometry": [
+      0.0,
+      0.0,
+      0.5,
+      0.4
+     ],
+     "label": "body-centre offset along ap, L2 / L3 / L4 / L5 mm",
+     "round1": [
+      3.0,
+      7.6,
+      13.9,
+      19.1
+     ]
+    },
+    {
+     "drift_pct": 95.4,
+     "fresh_geometry": 0.88,
+     "label": "body-centre offset, length, T9..L5 largest mm",
+     "round1": 19.12
+    },
+    {
+     "drift_pct": 4.304,
+     "fresh_geometry": [
+      29.4,
+      41.2
+     ],
+     "label": "disc depth mm",
+     "round1": [
+      29.3,
+      39.5
+     ]
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      30.7,
+      54.7
+     ],
+     "label": "disc width mm",
+     "round1": [
+      30.7,
+      54.7
+     ]
+    },
+    {
+     "drift_pct": 2.609,
+     "fresh_geometry": [
+      5.9,
+      11.2
+     ],
+     "label": "disc thickness mm",
+     "round1": [
+      5.9,
+      11.5
+     ]
+    },
+    {
+     "drift_pct": 2.88,
+     "fresh_geometry": [
+      27.5,
+      37.1
+     ],
+     "label": "pitch mm",
+     "round1": [
+      27.6,
+      38.2
+     ]
+    },
+    {
+     "drift_pct": 3.614,
+     "fresh_geometry": [
+      12.5,
+      17.2
+     ],
+     "label": "canal inscribed mm",
+     "round1": [
+      12.7,
+      16.6
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [],
+   "claim": "C28",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 0.0,
+   "reason": "ranges from targets.json, unchanged",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": [
+      57.1,
+      20.4,
+      31.4,
+      12.1
+     ],
+     "label": "forward / back / side / twist range deg",
+     "round1": [
+      57.1,
+      20.4,
+      31.4,
+      12.1
+     ]
+    }
+   ],
+   "verdict": "holds"
+  },
+  {
+   "causes": [
+    "new preload",
+    "sourced input"
+   ],
+   "claim": "C29",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/column.json",
+     "key": [
+      "gates",
+      "D_unbonded",
+      "G5",
+      "components",
+      "disc_strain",
+      "worst_miss"
+     ],
+     "label": "D_unbonded worst disc strain miss",
+     "script": "column.py",
+     "value": 1.152
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "K",
+      "cable_factor_min_x1_12"
+     ],
+     "label": "K cable factor x1.12",
+     "script": "leadcheck.py",
+     "value": 1.557
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "K",
+      "sprung_take_up_dead_band_deg"
+     ],
+     "label": "K sprung take-up dead band deg",
+     "script": "leadcheck.py",
+     "value": 2.05
+    }
+   ],
+   "geometry_drift_max_pct": 32.0,
+   "reason": "K1 is not promising under preload: the unbonded disc fails its static strain limit at the G2 squeeze; K2b fails cables (1.56) and lost motion (rigid loop or a 2.05 deg take-up band) under preload, so neither round 1 lead survives",
+   "round1_numbers": [
+    {
+     "drift_pct": 32.0,
+     "fresh_geometry": [
+      17.0,
+      23.0
+     ],
+     "label": "share-matched set: share error uniform / tapered %",
+     "round1": [
+      25.0,
+      18.0
+     ]
+    },
+    {
+     "drift_pct": 6.471,
+     "fresh_geometry": 6.36,
+     "label": "its squash mm",
+     "round1": 6.8
+    },
+    {
+     "drift_pct": 6.418,
+     "fresh_geometry": 7.29,
+     "label": "its nod at 50 mm deg",
+     "round1": 7.79
+    },
+    {
+     "drift_pct": 4.424,
+     "fresh_geometry": 3694.0,
+     "label": "squeeze to stay closed at every angle N",
+     "round1": 3865.0
+    },
+    {
+     "drift_pct": 18.52,
+     "fresh_geometry": [
+      8.13,
+      11.26
+     ],
+     "label": "moments at full range N m",
+     "round1": [
+      9.06,
+      13.82
+     ]
+    }
+   ],
+   "verdict": "overturned"
+  },
+  {
+   "causes": [
+    "fresh geometry"
+   ],
+   "claim": "C30",
+   "derived": [],
+   "dg006": [],
+   "geometry_drift_max_pct": 1047.0,
+   "reason": "the junction fills stand; the lumbar values were from stale meshes and are replaced: L1/2 is now a +3.4 mm gap (a 0.2 mm fill, not a 5.6 mm trim), and the L4/5 and L5/S1 stops sit 12.6 to 17.2 mm ahead of the tip line, not 1.5 mm ahead and 7.3 mm behind",
+   "round1_numbers": [
+    {
+     "drift_pct": 3.876,
+     "fresh_geometry": [
+      8.3,
+      13.4
+     ],
+     "label": "junction fill mm",
+     "round1": [
+      8.3,
+      12.9
+     ]
+    },
+    {
+     "drift_pct": 7.895,
+     "fresh_geometry": [
+      3.4,
+      4.1
+     ],
+     "label": "L2/3..L4/5 fill mm",
+     "round1": [
+      3.3,
+      3.8
+     ]
+    },
+    {
+     "drift_pct": 103.6,
+     "fresh_geometry": [
+      0.2,
+      -0.3
+     ],
+     "label": "L1/2 and L5/S1 fill (negative = trim) mm",
+     "round1": [
+      -5.6,
+      -0.6
+     ]
+    },
+    {
+     "drift_pct": 4.878,
+     "fresh_geometry": [
+      8.6,
+      19.2
+     ],
+     "label": "junction fill ahead of the tip line mm",
+     "round1": [
+      8.2,
+      18.9
+     ]
+    },
+    {
+     "drift_pct": 1047.0,
+     "fresh_geometry": [
+      17.2,
+      12.6
+     ],
+     "label": "L4/5 and L5/S1 stop ahead of the tip line mm",
+     "round1": [
+      1.5,
+      -7.3
+     ]
+    }
+   ],
+   "verdict": "changed"
+  },
+  {
+   "causes": [
+    "new preload",
+    "new requirement"
+   ],
+   "claim": "C31",
+   "derived": [],
+   "dg006": [
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "drive",
+      "shaft_torque_largest_nm"
+     ],
+     "label": "L2 largest shaft torque N m",
+     "script": "leadcheck.py",
+     "value": 113.4
+    },
+    {
+     "file": "package/data/leadcheck.json",
+     "key": [
+      "carried",
+      "B_custom_core",
+      "drive",
+      "pulley_front_over_back"
+     ],
+     "label": "L2 pulley front / back",
+     "script": "leadcheck.py",
+     "value": 0.57
+    }
+   ],
+   "geometry_drift_max_pct": 6.304,
+   "reason": "ratio-matched levers and the preload change the drive: pulley front / back 0.57 and the largest shaft torque of the carried column",
+   "round1_numbers": [
+    {
+     "drift_pct": 0.8929,
+     "fresh_geometry": [
+      50.0,
+      111.0
+     ],
+     "label": "pulley radii front / back mm",
+     "round1": [
+      50.0,
+      112.0
+     ]
+    },
+    {
+     "drift_pct": 6.304,
+     "fresh_geometry": 327.0,
+     "label": "bend shaft torque N m",
+     "round1": 349.0
+    },
+    {
+     "drift_pct": 0.9901,
+     "fresh_geometry": 100.0,
+     "label": "side shaft torque N m",
+     "round1": 101.0
+    },
+    {
+     "drift_pct": 0.0,
+     "fresh_geometry": 16.9,
+     "label": "twist shaft N m",
+     "round1": 16.9
+    }
+   ],
+   "verdict": "changed"
+  }
+ ],
+ "rules": "(written before the run)\n R1 Rerun round 1's own scripts, unchanged. Round 1's `audit.py` and `candidates.py` are imported from\n    experiments/dg-005-spine-column/package/scripts in a child process (round 1's `spinelib` shares its module name with this package's, so\n    the two cannot live in one interpreter). In that process `spinelib.DATA` is pointed at a scratch folder in the system temp directory\n    holding round 1's committed targets.json and a levels.json; round 1's INPUTS (loads) and the committed spine_column.json are read\n    where round 1 reads them. Two runs: 'r1' with round 1's committed levels.json (a reproduction check: it must give round 1's\n    committed audit.json and candidates.json byte for byte) and 'r2geo' with this round's regenerated package/data/levels.json. Only the\n    geometry changes between them. Round 1's `spinelib.levels()` reads the new file unchanged: every key it reads exists (checked below\n    and recorded as `levels_keys_missing`).\n R2 Headline numbers. For each claim the numbers its claims.md line quotes are read from both runs by the getters in CLAIMS (ranges are\n    min and max over the levels the claim names). drift_pct = 100 |new - old| / |old| per number (absolute difference when old is 0);\n    geometry_drift_max_pct is the largest over the claim's numbers.\n R3 Verdict, one per claim. `holds`: geometry_drift_max_pct <= 5 and no requirement or sourced input of this round touches the claim.\n    `changed`: a new number, with its cause named (fresh geometry, a sourced input, or the new preload / requirement), and the claim's\n    conclusion still stands. `overturned`: the claim's conclusion no longer stands under this round's requirements or sources. The\n    verdict and its one-line reason are authored here (the judgement), but every number beside them is read at run time: round 1's\n    numbers from the two runs, this round's from the named dg-006 json file and key (`dg006`). A key that is missing stops the script.\n R4 Two derived numbers are computed here, each from a round 1 number and a dg-006 number, with the rule stated in its label: the crown's\n    Hertz contact pressure at K's preloaded peak squeeze (point contact, p ~ N^(1/3), same radii) and the friction a rolling contact needs\n    to carry the weight above at K's preloaded standing squeeze (weight / squeeze).\n R5 Athena's five weakened claims (C6, C7, C21, C23, C24) get a second table: what was unsourced or stale, what this round found (source id\n    and tag, or still unsourced), resolved yes / partly / no.",
+ "schema": "dg-006-carryover/1",
+ "tolerance_pct": 5.0,
+ "weakened": [
+  {
+   "claim": "C6",
+   "found": "Ruland US10 / US14 and HPC JCS02/SS rows (hardware.md, fetch-summary): 57.2 to 76.2 mm long; backlash per joint 28 to 45 arcmin from twist.py's constants (hardware.md lists per-size backlash as not sourced); canal from the regenerated meshes",
+   "resolved": "partly",
+   "was": "joint rows (Huco 13 mm, 65 N m break, 34 mm) unsourced; backlash 0.5 to 1.0 deg per joint unsourced; stale lumbar canal"
+  },
+  {
+   "claim": "C7",
+   "found": "anatomy-dynamics.md S1 (Pearcy 1985 thesis) holds the table but its OCR is unreadable through the fetch tool: still unsourced; S2 (upright MRI, fetch-summary) supports the shape only; meshes regenerated",
+   "resolved": "partly",
+   "was": "Pearcy 1984 per-level flexion / extension split unsourced; stale lumbar meshes"
+  },
+  {
+   "claim": "C21",
+   "found": "regenerated meshes; this round's full solve over the walking reversal cases, both axes, shows zero dead band for ratio-matched fixed pivots and no fix for the crown; the claim is overturned",
+   "resolved": "yes",
+   "was": "lumbar geometry from stale meshes; poses outside the 26 holds and combined axes not covered"
+  },
+  {
+   "claim": "C23",
+   "found": "joint rows re-read (hardware.md, fetch-summary; angle and speed basis of the Ruland rating not stated); backlash per size still unsourced; facets from the regenerated meshes; the claim is overturned",
+   "resolved": "partly",
+   "was": "joint rows 'matched by order', backlash unsourced, lumbar facet positions from stale meshes"
+  },
+  {
+   "claim": "C24",
+   "found": "materials.md P1 (Mercado-Colmenero 2020, compressive yield Z 22.5 MPa, fetch-summary) and P6 (Romeijn 2022 creep law, flexural, 22 h, fetch-summary): 2.56 MPa at 1 % in 10^4 h ([design] criterion); compressive creep of printed PETG still unsourced",
+   "resolved": "partly",
+   "was": "the 25 % sustained-load fraction unsourced; a tensile layer strength used"
+  }
+ ]
+}

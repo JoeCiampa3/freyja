@@ -5752,114 +5752,114 @@
     }
    },
    "B_custom_core": {
-    "axial_n_per_mm": 21394.0,
+    "axial_n_per_mm": 24870.0,
     "eta_pu_high": {
      "axial": {
-      "K_n_per_mm": 21394.0,
-      "f_n_hz": 135.96,
+      "K_n_per_mm": 24870.0,
+      "f_n_hz": 146.59,
       "zeta": 0.0082901
      },
      "pitch": {
-      "K_net_nm_per_rad": 2243.3,
-      "K_nm_per_rad": 2325.0,
-      "f_n_hz": 4.0195,
-      "zeta": 0.0055844
+      "K_net_nm_per_rad": 2240.3,
+      "K_nm_per_rad": 2322.0,
+      "f_n_hz": 4.0168,
+      "zeta": 0.0055847
      },
      "roll": {
-      "K_net_nm_per_rad": 669.89,
-      "K_nm_per_rad": 751.63,
-      "f_n_hz": 2.1238,
-      "zeta": 0.0069073
+      "K_net_nm_per_rad": 1093.6,
+      "K_nm_per_rad": 1175.4,
+      "f_n_hz": 2.7137,
+      "zeta": 0.0066163
      },
      "walk_sealed": {
-      "amplitude_deg": 0.49688,
-      "couple_nm_per_deg": 169.81,
-      "dmf": 1.0611,
-      "f_n_hz": 8.3356,
+      "amplitude_deg": 0.49559,
+      "couple_nm_per_deg": 170.25,
+      "dmf": 1.0609,
+      "f_n_hz": 8.3464,
       "lsj_nm": 85.79,
       "mode": "first_harmonic median",
-      "walking_profile_nm_per_deg": 184.63,
-      "zeta": 0.0054337
+      "walking_profile_nm_per_deg": 185.08,
+      "zeta": 0.0054336
      },
      "walk_unsealed": {
-      "amplitude_deg": 1.1675,
-      "couple_nm_per_deg": 40.579,
-      "dmf": 1.329,
-      "f_n_hz": 4.0195,
+      "amplitude_deg": 1.1733,
+      "couple_nm_per_deg": 40.527,
+      "dmf": 1.3296,
+      "f_n_hz": 4.0168,
       "lsj_nm": 85.79,
       "mode": "first_harmonic median",
-      "walking_profile_nm_per_deg": 99.083,
-      "zeta": 0.0055844
+      "walking_profile_nm_per_deg": 98.648,
+      "zeta": 0.0055847
      }
     },
     "eta_pu_low": {
      "axial": {
-      "K_n_per_mm": 21394.0,
-      "f_n_hz": 135.96,
+      "K_n_per_mm": 24870.0,
+      "f_n_hz": 146.59,
       "zeta": 0.0082901
      },
      "pitch": {
-      "K_net_nm_per_rad": 2243.3,
-      "K_nm_per_rad": 2325.0,
-      "f_n_hz": 4.0195,
-      "zeta": 0.0054574
+      "K_net_nm_per_rad": 2240.3,
+      "K_nm_per_rad": 2322.0,
+      "f_n_hz": 4.0168,
+      "zeta": 0.0054577
      },
      "roll": {
-      "K_net_nm_per_rad": 669.89,
-      "K_nm_per_rad": 751.63,
-      "f_n_hz": 2.1238,
-      "zeta": 0.0063439
+      "K_net_nm_per_rad": 1093.6,
+      "K_nm_per_rad": 1175.4,
+      "f_n_hz": 2.7137,
+      "zeta": 0.0060766
      },
      "walk_sealed": {
-      "amplitude_deg": 0.49688,
-      "couple_nm_per_deg": 169.81,
-      "dmf": 1.0611,
-      "f_n_hz": 8.3356,
+      "amplitude_deg": 0.49559,
+      "couple_nm_per_deg": 170.25,
+      "dmf": 1.0609,
+      "f_n_hz": 8.3464,
       "lsj_nm": 85.79,
       "mode": "first_harmonic median",
-      "walking_profile_nm_per_deg": 184.63,
-      "zeta": 0.0053102
+      "walking_profile_nm_per_deg": 185.08,
+      "zeta": 0.0053101
      },
      "walk_unsealed": {
-      "amplitude_deg": 1.1675,
-      "couple_nm_per_deg": 40.579,
-      "dmf": 1.329,
-      "f_n_hz": 4.0195,
+      "amplitude_deg": 1.1733,
+      "couple_nm_per_deg": 40.527,
+      "dmf": 1.3296,
+      "f_n_hz": 4.0168,
       "lsj_nm": 85.79,
       "mode": "first_harmonic median",
-      "walking_profile_nm_per_deg": 99.083,
-      "zeta": 0.0054574
+      "walking_profile_nm_per_deg": 98.648,
+      "zeta": 0.0054577
      }
     },
     "label": "B_custom_core",
     "note": "leadcheck.json carried column",
-    "pitch_couple_nm_per_deg": 40.579,
-    "pitch_walking_profile_nm_per_deg": 99.083,
+    "pitch_couple_nm_per_deg": 40.527,
+    "pitch_walking_profile_nm_per_deg": 98.648,
     "preload_n": {
      "back": 881.95,
      "front": 1300.0,
-     "side": 0.0
+     "side": 300.0
     },
-    "roll_couple_nm_per_deg": 13.118,
-    "sealed_pitch_couple_nm_per_deg": 169.81,
-    "sealed_pitch_walking_profile_nm_per_deg": 184.63,
-    "sealed_roll_couple_nm_per_deg": 25.022,
+    "roll_couple_nm_per_deg": 20.514,
+    "sealed_pitch_couple_nm_per_deg": 170.25,
+    "sealed_pitch_walking_profile_nm_per_deg": 185.08,
+    "sealed_roll_couple_nm_per_deg": 46.904,
     "yaw": {
-     "K_nm_per_deg": 0.12027,
-     "K_nm_per_rad": 6.8908,
+     "K_nm_per_deg": 0.14174,
+     "K_nm_per_rad": 8.1212,
      "disc_torsion_included": false,
-     "f_n_hz": 0.6262,
+     "f_n_hz": 0.67981,
      "lower_bound": true,
      "per_level_nm_per_rad": [
-      49.483,
-      47.052,
-      47.368,
-      54.363,
-      70.896,
-      78.969,
-      81.769,
-      83.724,
-      75.691
+      59.428,
+      56.717,
+      56.754,
+      63.299,
+      79.305,
+      88.69,
+      93.853,
+      99.568,
+      93.679
      ],
      "rule": "docstring 12"
     }

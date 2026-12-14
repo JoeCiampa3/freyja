@@ -182,37 +182,37 @@
     }
    },
    "bars": {
-    "nod_governing_deg": 0.5213,
+    "nod_governing_deg": 0.5266,
     "nod_governing_max_deg": 3.0,
     "nod_walk_max_deg": 1.0,
-    "nod_walk_sealed_deg": 0.9869,
-    "nod_walk_unsealed_deg": 0.8495
+    "nod_walk_sealed_deg": 0.9707,
+    "nod_walk_unsealed_deg": 0.8536
    },
    "bars_missed": [],
    "cable_factor_x1": {
-    "back": 9.2679,
-    "front": 6.9075,
-    "left": 6.7778,
-    "right": 7.0986
+    "back": 9.2239,
+    "front": 6.9043,
+    "left": 6.7725,
+    "right": 7.1031
    },
    "cable_factor_x1_12": {
-    "back": 8.2749,
-    "front": 6.1674,
-    "left": 6.0516,
-    "right": 6.338
+    "back": 8.2356,
+    "front": 6.1646,
+    "left": 6.0468,
+    "right": 6.3421
    },
    "core": {
     "added_mass_g": 127.1661,
     "al_props_tag": "recalled, unsourced",
     "aluminium_mass_g": 136.6262,
     "fits_every_passage": true,
-    "largest_plate_stress_kirchhoff_mpa": 571.6705,
-    "largest_plate_stress_strip_mpa": 454.2196,
-    "largest_rim_deflection_mm": 0.0534,
-    "largest_tube_stress_mpa": 42.7124,
-    "least_euler_margin": 772.3286,
+    "largest_plate_stress_kirchhoff_mpa": 583.7385,
+    "largest_plate_stress_strip_mpa": 458.5904,
+    "largest_rim_deflection_mm": 0.0569,
+    "largest_tube_stress_mpa": 45.5116,
+    "least_euler_margin": 724.8271,
     "least_wall_mm": 3.25,
-    "plate_t_for_yield_at_peak_mm": 4.3176,
+    "plate_t_for_yield_at_peak_mm": 4.3629,
     "plates_counted": 18,
     "plates_over_yield_at_peak": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
     "print_removed_g": 9.4601,
@@ -226,220 +226,220 @@
      "level": "T9/10",
      "outer_radius_mm": 11.9903,
      "peak": {
-      "pressure_mpa": 9.8028,
-      "rim_deflection_mm": 0.0534,
+      "pressure_mpa": 10.4452,
+      "rim_deflection_mm": 0.0569,
       "ring_line_load_stress_mpa": 246.4423,
-      "stress_kirchhoff_mpa": 433.3866,
-      "stress_strip_mpa": 315.7731
+      "stress_kirchhoff_mpa": 445.638,
+      "stress_strip_mpa": 320.3167
      },
      "plate_mass_g": 3.8911,
-     "plate_t_for_yield_at_peak_mm": 3.7593,
+     "plate_t_for_yield_at_peak_mm": 3.812,
      "standing": {
-      "pressure_mpa": 7.3288,
-      "rim_deflection_mm": 0.0399,
+      "pressure_mpa": 9.3441,
+      "rim_deflection_mm": 0.0509,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 139.7632,
-      "stress_strip_mpa": 51.8331
+      "stress_kirchhoff_mpa": 178.1959,
+      "stress_strip_mpa": 66.0863
      },
-     "yield_margin_kirchhoff_peak": 0.6368,
-     "yield_margin_strip_peak": 0.874
+     "yield_margin_kirchhoff_peak": 0.6193,
+     "yield_margin_strip_peak": 0.8616
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "T10/11",
      "outer_radius_mm": 11.9882,
      "peak": {
-      "pressure_mpa": 9.8082,
-      "rim_deflection_mm": 0.0534,
+      "pressure_mpa": 10.451,
+      "rim_deflection_mm": 0.0569,
       "ring_line_load_stress_mpa": 245.7202,
-      "stress_kirchhoff_mpa": 432.6149,
-      "stress_strip_mpa": 315.0039
+      "stress_kirchhoff_mpa": 444.8631,
+      "stress_strip_mpa": 319.5444
      },
      "plate_mass_g": 3.8831,
-     "plate_t_for_yield_at_peak_mm": 3.7559,
+     "plate_t_for_yield_at_peak_mm": 3.8087,
      "standing": {
-      "pressure_mpa": 7.3328,
-      "rim_deflection_mm": 0.0399,
+      "pressure_mpa": 9.3492,
+      "rim_deflection_mm": 0.0509,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 139.7262,
-      "stress_strip_mpa": 51.7978
+      "stress_kirchhoff_mpa": 178.1486,
+      "stress_strip_mpa": 66.0414
      },
-     "yield_margin_kirchhoff_peak": 0.638,
-     "yield_margin_strip_peak": 0.8762
+     "yield_margin_kirchhoff_peak": 0.6204,
+     "yield_margin_strip_peak": 0.8637
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "T11/12",
      "outer_radius_mm": 11.9837,
      "peak": {
-      "pressure_mpa": 9.8192,
-      "rim_deflection_mm": 0.0533,
+      "pressure_mpa": 10.4627,
+      "rim_deflection_mm": 0.0568,
       "ring_line_load_stress_mpa": 255.1755,
-      "stress_kirchhoff_mpa": 441.97,
-      "stress_strip_mpa": 324.3639
+      "stress_kirchhoff_mpa": 454.2116,
+      "stress_strip_mpa": 328.8982
      },
      "plate_mass_g": 4.0987,
-     "plate_t_for_yield_at_peak_mm": 3.7963,
+     "plate_t_for_yield_at_peak_mm": 3.8485,
      "standing": {
-      "pressure_mpa": 7.341,
-      "rim_deflection_mm": 0.0398,
+      "pressure_mpa": 9.3597,
+      "rim_deflection_mm": 0.0508,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 139.6513,
-      "stress_strip_mpa": 51.7267
+      "stress_kirchhoff_mpa": 178.0531,
+      "stress_strip_mpa": 65.9507
      },
-     "yield_margin_kirchhoff_peak": 0.6245,
-     "yield_margin_strip_peak": 0.8509
+     "yield_margin_kirchhoff_peak": 0.6076,
+     "yield_margin_strip_peak": 0.8392
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "T12/L1",
      "outer_radius_mm": 11.9831,
      "peak": {
-      "pressure_mpa": 9.8208,
-      "rim_deflection_mm": 0.0533,
+      "pressure_mpa": 10.4644,
+      "rim_deflection_mm": 0.0568,
       "ring_line_load_stress_mpa": 289.1788,
-      "stress_kirchhoff_mpa": 475.9588,
-      "stress_strip_mpa": 358.3535
+      "stress_kirchhoff_mpa": 488.1995,
+      "stress_strip_mpa": 362.8869
      },
      "plate_mass_g": 4.3183,
-     "plate_t_for_yield_at_peak_mm": 3.9396,
+     "plate_t_for_yield_at_peak_mm": 3.9899,
      "standing": {
-      "pressure_mpa": 7.3422,
-      "rim_deflection_mm": 0.0398,
+      "pressure_mpa": 9.3612,
+      "rim_deflection_mm": 0.0508,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 139.6404,
-      "stress_strip_mpa": 51.7164
+      "stress_kirchhoff_mpa": 178.0393,
+      "stress_strip_mpa": 65.9375
      },
-     "yield_margin_kirchhoff_peak": 0.5799,
-     "yield_margin_strip_peak": 0.7702
+     "yield_margin_kirchhoff_peak": 0.5653,
+     "yield_margin_strip_peak": 0.7606
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "L1/2",
      "outer_radius_mm": 11.9059,
      "peak": {
-      "pressure_mpa": 10.016,
-      "rim_deflection_mm": 0.0518,
+      "pressure_mpa": 10.6724,
+      "rim_deflection_mm": 0.0552,
       "ring_line_load_stress_mpa": 324.7777,
-      "stress_kirchhoff_mpa": 509.7996,
-      "stress_strip_mpa": 392.2923
+      "stress_kirchhoff_mpa": 521.925,
+      "stress_strip_mpa": 396.7169
      },
      "plate_mass_g": 3.9374,
-     "plate_t_for_yield_at_peak_mm": 4.0772,
+     "plate_t_for_yield_at_peak_mm": 4.1254,
      "standing": {
-      "pressure_mpa": 7.4882,
-      "rim_deflection_mm": 0.0387,
+      "pressure_mpa": 9.5473,
+      "rim_deflection_mm": 0.0494,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 138.326,
-      "stress_strip_mpa": 50.4753
+      "stress_kirchhoff_mpa": 176.3634,
+      "stress_strip_mpa": 64.3551
      },
-     "yield_margin_kirchhoff_peak": 0.5414,
-     "yield_margin_strip_peak": 0.7036
+     "yield_margin_kirchhoff_peak": 0.5288,
+     "yield_margin_strip_peak": 0.6957
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "L2/3",
      "outer_radius_mm": 11.8804,
      "peak": {
-      "pressure_mpa": 10.082,
-      "rim_deflection_mm": 0.0513,
+      "pressure_mpa": 10.7428,
+      "rim_deflection_mm": 0.0547,
       "ring_line_load_stress_mpa": 358.9999,
-      "stress_kirchhoff_mpa": 543.4365,
-      "stress_strip_mpa": 425.9663
+      "stress_kirchhoff_mpa": 555.5235,
+      "stress_strip_mpa": 430.3549
      },
      "plate_mass_g": 5.1292,
-     "plate_t_for_yield_at_peak_mm": 4.2096,
+     "plate_t_for_yield_at_peak_mm": 4.2562,
      "standing": {
-      "pressure_mpa": 7.5375,
-      "rim_deflection_mm": 0.0384,
+      "pressure_mpa": 9.6102,
+      "rim_deflection_mm": 0.0489,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 137.8885,
-      "stress_strip_mpa": 50.0654
+      "stress_kirchhoff_mpa": 175.8056,
+      "stress_strip_mpa": 63.8326
      },
-     "yield_margin_kirchhoff_peak": 0.5079,
-     "yield_margin_strip_peak": 0.6479
+     "yield_margin_kirchhoff_peak": 0.4968,
+     "yield_margin_strip_peak": 0.6413
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "L3/4",
      "outer_radius_mm": 11.8728,
      "peak": {
-      "pressure_mpa": 10.1017,
-      "rim_deflection_mm": 0.0512,
+      "pressure_mpa": 10.7637,
+      "rim_deflection_mm": 0.0546,
       "ring_line_load_stress_mpa": 368.4686,
-      "stress_kirchhoff_mpa": 552.7317,
-      "stress_strip_mpa": 435.2729
+      "stress_kirchhoff_mpa": 564.8074,
+      "stress_strip_mpa": 439.651
      },
      "plate_mass_g": 6.8349,
-     "plate_t_for_yield_at_peak_mm": 4.2455,
+     "plate_t_for_yield_at_peak_mm": 4.2916,
      "standing": {
-      "pressure_mpa": 7.5522,
-      "rim_deflection_mm": 0.0383,
+      "pressure_mpa": 9.629,
+      "rim_deflection_mm": 0.0488,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 137.7587,
-      "stress_strip_mpa": 49.9442
+      "stress_kirchhoff_mpa": 175.6401,
+      "stress_strip_mpa": 63.6781
      },
-     "yield_margin_kirchhoff_peak": 0.4993,
-     "yield_margin_strip_peak": 0.6341
+     "yield_margin_kirchhoff_peak": 0.4887,
+     "yield_margin_strip_peak": 0.6278
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "L4/5",
      "outer_radius_mm": 11.8677,
      "peak": {
-      "pressure_mpa": 10.1151,
-      "rim_deflection_mm": 0.0511,
+      "pressure_mpa": 10.778,
+      "rim_deflection_mm": 0.0545,
       "ring_line_load_stress_mpa": 387.5252,
-      "stress_kirchhoff_mpa": 571.6705,
-      "stress_strip_mpa": 454.2196
+      "stress_kirchhoff_mpa": 583.7385,
+      "stress_strip_mpa": 458.5904
      },
      "plate_mass_g": 9.808,
-     "plate_t_for_yield_at_peak_mm": 4.3176,
+     "plate_t_for_yield_at_peak_mm": 4.3629,
      "standing": {
-      "pressure_mpa": 7.5622,
-      "rim_deflection_mm": 0.0382,
+      "pressure_mpa": 9.6417,
+      "rim_deflection_mm": 0.0487,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 137.6707,
-      "stress_strip_mpa": 49.862
+      "stress_kirchhoff_mpa": 175.5279,
+      "stress_strip_mpa": 63.5733
      },
-     "yield_margin_kirchhoff_peak": 0.4828,
-     "yield_margin_strip_peak": 0.6076
+     "yield_margin_kirchhoff_peak": 0.4728,
+     "yield_margin_strip_peak": 0.6018
     },
     {
      "inner_support_radius_mm": 8.0,
      "level": "L5/S1",
      "outer_radius_mm": 11.8944,
      "peak": {
-      "pressure_mpa": 10.0458,
-      "rim_deflection_mm": 0.0516,
+      "pressure_mpa": 10.7042,
+      "rim_deflection_mm": 0.055,
       "ring_line_load_stress_mpa": 369.2358,
-      "stress_kirchhoff_mpa": 553.9931,
-      "stress_strip_mpa": 436.5023
+      "stress_kirchhoff_mpa": 566.1011,
+      "stress_strip_mpa": 440.9106
      },
      "plate_mass_g": 11.5978,
-     "plate_t_for_yield_at_peak_mm": 4.2503,
+     "plate_t_for_yield_at_peak_mm": 4.2965,
      "standing": {
-      "pressure_mpa": 7.5104,
-      "rim_deflection_mm": 0.0386,
+      "pressure_mpa": 9.5757,
+      "rim_deflection_mm": 0.0492,
       "ring_line_load_stress_mpa": 0.0,
-      "stress_kirchhoff_mpa": 138.1281,
-      "stress_strip_mpa": 50.2897
+      "stress_kirchhoff_mpa": 176.1112,
+      "stress_strip_mpa": 64.1186
      },
-     "yield_margin_kirchhoff_peak": 0.4982,
-     "yield_margin_strip_peak": 0.6323
+     "yield_margin_kirchhoff_peak": 0.4875,
+     "yield_margin_strip_peak": 0.626
     }
    ],
    "core_tubes": [
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 1737.7394,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 1630.8609,
      "euler_n": 5071633.3845,
      "fits_passage": true,
      "least_wall_mm": 5.25,
      "length_mm": 15.6,
      "print_removed_g": 0.9189,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 2.878,
      "vertebra": "T10",
      "wall_flag": false,
@@ -448,18 +448,18 @@
       "front": 6.4,
       "sides": 6.0
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 1534.6795,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 1440.29,
      "euler_n": 4478998.042,
      "fits_passage": true,
      "least_wall_mm": 5.25,
      "length_mm": 16.6,
      "print_removed_g": 0.9778,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 3.0625,
      "vertebra": "T11",
      "wall_flag": false,
@@ -468,18 +468,18 @@
       "front": 6.6,
       "sides": 6.4
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 1319.8598,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 1238.6827,
      "euler_n": 3852041.7604,
      "fits_passage": true,
      "least_wall_mm": 3.25,
      "length_mm": 17.9,
      "print_removed_g": 1.0544,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 3.3024,
      "vertebra": "T12",
      "wall_flag": false,
@@ -488,18 +488,18 @@
       "front": 7.4,
       "sides": 6.75
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 949.8804,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 891.4587,
      "euler_n": 2772248.3782,
      "fits_passage": true,
      "least_wall_mm": 3.25,
      "length_mm": 21.1,
      "print_removed_g": 1.2429,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 3.8927,
      "vertebra": "L1",
      "wall_flag": false,
@@ -508,18 +508,18 @@
       "front": 6.9,
       "sides": 7.25
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 968.147,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 908.6017,
      "euler_n": 2825559.6265,
      "fits_passage": true,
      "least_wall_mm": 4.25,
      "length_mm": 20.9,
      "print_removed_g": 1.2311,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 3.8558,
      "vertebra": "L2",
      "wall_flag": false,
@@ -528,18 +528,18 @@
       "front": 8.4,
       "sides": 7.6
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 772.3286,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 724.8271,
      "euler_n": 2254059.282,
      "fits_passage": true,
      "least_wall_mm": 5.75,
      "length_mm": 23.4,
      "print_removed_g": 1.3784,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 4.3171,
      "vertebra": "L3",
      "wall_flag": false,
@@ -548,18 +548,18 @@
       "front": 9.6,
       "sides": 9.4
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 835.3507,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 783.973,
      "euler_n": 2437990.5194,
      "fits_passage": true,
      "least_wall_mm": 7.0,
      "length_mm": 22.5,
      "print_removed_g": 1.3254,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 4.151,
      "vertebra": "L4",
      "wall_flag": false,
@@ -568,18 +568,18 @@
       "front": 9.4,
       "sides": 13.25
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     },
     {
-     "end_bearing_stress_peak_mpa": 42.7124,
-     "euler_margin": 827.9745,
+     "end_bearing_stress_peak_mpa": 45.5116,
+     "euler_margin": 777.0505,
      "euler_n": 2416463.1147,
      "fits_passage": true,
      "least_wall_mm": 10.75,
      "length_mm": 22.6,
      "print_removed_g": 1.3312,
-     "stress_peak_mpa": 42.7124,
-     "stress_standing_mpa": 31.9326,
+     "stress_peak_mpa": 45.5116,
+     "stress_standing_mpa": 40.7136,
      "tube_mass_g": 4.1695,
      "vertebra": "L5",
      "wall_flag": false,
@@ -588,28 +588,28 @@
       "front": 12.9,
       "sides": 19.4
      },
-     "yield_margin": 6.4618
+     "yield_margin": 6.0644
     }
    ],
    "drive": {
-    "back_travel_mm": 60.6129,
-    "front_travel_mm": 34.5494,
+    "back_travel_mm": 60.541,
+    "front_travel_mm": 34.5084,
     "pulley_back_radius_mm": 87.7193,
     "pulley_front_over_back": 0.57,
     "pulley_front_radius_mm": 50.0,
-    "shaft_stroke_deg": [29.6266, -9.9641],
-    "shaft_torque_largest_nm": 113.2092,
+    "shaft_stroke_deg": [29.5796, -9.9641],
+    "shaft_torque_largest_nm": 113.428,
     "shaft_torque_standing_nm": 12.3637,
-    "shaft_travel_full_ext_mm": -15.2549,
-    "shaft_travel_full_flex_mm": 45.358,
+    "shaft_travel_full_ext_mm": -15.255,
+    "shaft_travel_full_flex_mm": 45.286,
     "side_pulley_radius_mm": 50.0,
-    "side_shaft_stroke_each_way_deg": 16.8163,
-    "side_shaft_travel_each_way_mm": 14.675,
+    "side_shaft_stroke_each_way_deg": 16.5865,
+    "side_shaft_travel_each_way_mm": 14.4745,
     "side_unloaded_full_tensions_n": {
-     "back": 548.5978,
-     "front": 966.6522,
+     "back": 644.0659,
+     "front": 1062.1202,
      "left": 0.0,
-     "right": 1189.383
+     "right": 1188.6367
     },
     "unloaded_full_flex_tensions_n": {
      "back": 0.0,
@@ -618,10 +618,10 @@
      "right": 0.0
     },
     "upright_unloaded_tensions_n": {
-     "back": 780.9242,
-     "front": 1367.8834,
-     "left": 3.2806,
-     "right": 3.2806
+     "back": 780.8765,
+     "front": 1367.9186,
+     "left": 303.2832,
+     "right": 303.2832
     }
    },
    "fails": ["G4", "G5 core_plate", "G5 print_remaining"],
@@ -647,26 +647,26 @@
     "G5": {
      "components": {
       "cables": {
-       "min_factor_x1_12": 6.0516,
+       "min_factor_x1_12": 6.0468,
        "pass": true
       },
       "core_plate": {
        "pass": false,
        "rule": "[design] Kirchhoff stress <= yield / 1.5",
-       "stress_kirchhoff_mpa": 571.6705,
-       "stress_strip_mpa": 454.2196
+       "stress_kirchhoff_mpa": 583.7385,
+       "stress_strip_mpa": 458.5904
       },
       "core_tube": {
-       "euler_margin": 772.3286,
+       "euler_margin": 724.8271,
        "pass": true,
        "rule": "[design] stress <= yield / 1.5 (as the print's short-term gate) and Euler margin >= 3; 6061 recalled, unsourced",
-       "stress_mpa": 42.7124
+       "stress_mpa": 45.5116
       },
       "pivot_pressure": {
        "limits_mpa": [10.0, 66.6667],
        "pass": true,
-       "peak_mpa": 13.1119,
-       "standing_mpa": 7.5622,
+       "peak_mpa": 13.9712,
+       "standing_mpa": 9.6417,
        "tag": "POM limits recalled / [design], unsourced"
       },
       "print": {
@@ -678,7 +678,7 @@
        "pass": false,
        "sustained_mouth_mpa": 3.3164,
        "sustained_spread_mpa": 0.9536,
-       "transient_mpa": 26.8849
+       "transient_mpa": 26.9254
       }
      },
      "pass": false
@@ -686,45 +686,45 @@
    },
    "held_stiffness_sealed": {
     "axial_stiffness_joints_alone_n_per_mm": 14923.0546,
-    "axial_stiffness_tendons_sum_n_per_mm": 6952.855,
-    "held_axial_stiffness_n_per_mm": 21395.9352,
+    "axial_stiffness_tendons_sum_n_per_mm": 10429.2825,
+    "held_axial_stiffness_n_per_mm": 24872.719,
     "held_stiffness_nm_per_deg": {
      "fe_couple": {
-      "back": 170.3079,
-      "forward": 169.8073
+      "back": 170.2468,
+      "forward": 170.2456
      },
      "fe_walking_profile": {
-      "back": 187.3023,
-      "forward": 184.6284
+      "back": 187.2323,
+      "forward": 185.0768
      },
-     "side_couple": 25.0219,
-     "side_couple_each_way": [25.0219, 25.0219],
-     "side_walking_profile": [32.2285, 32.2285],
+     "side_couple": 46.9045,
+     "side_couple_each_way": [46.9045, 46.9045],
+     "side_walking_profile": [66.1577, 66.1577],
      "taut_at_reference": {
-      "fe": false,
-      "lat": false
+      "fe": true,
+      "lat": true
      }
     }
    },
    "held_stiffness_unsealed": {
     "axial_stiffness_joints_alone_n_per_mm": 14923.0546,
-    "axial_stiffness_tendons_sum_n_per_mm": 6952.855,
-    "held_axial_stiffness_n_per_mm": 21393.8635,
+    "axial_stiffness_tendons_sum_n_per_mm": 10429.2825,
+    "held_axial_stiffness_n_per_mm": 24870.3448,
     "held_stiffness_nm_per_deg": {
      "fe_couple": {
-      "back": 40.6121,
-      "forward": 40.5791
+      "back": 40.5287,
+      "forward": 40.5269
      },
      "fe_walking_profile": {
-      "back": 99.0834,
-      "forward": 99.2348
+      "back": 98.6476,
+      "forward": 98.6489
      },
-     "side_couple": 13.1184,
-     "side_couple_each_way": [13.1184, 13.1184],
-     "side_walking_profile": [54.6967, 54.6967],
+     "side_couple": 20.5141,
+     "side_couple_each_way": [20.5141, 20.5141],
+     "side_walking_profile": [1510.6048, 1510.6048],
      "taut_at_reference": {
-      "fe": false,
-      "lat": false
+      "fe": true,
+      "lat": true
      }
     }
    },
@@ -900,30 +900,31 @@
     "front": [18.411, 18.468, 19.0634, 21.6458, 24.3593, 26.5, 26.7, 27.816, 26.448],
     "side": [21.35, 21.65, 21.95, 22.7, 21.7, 24.05, 26.55, 31.3, 33.35]
    },
-   "lowest_squeeze_n": 992.927,
+   "lowest_squeeze_n": 1274.1643,
    "m1_at": "L5/S1",
    "m1_case": "hang lean 60",
    "m1_worst_level_error_loaded_deg": 3.065,
-   "m1_worst_level_error_unloaded_deg": 0.0557,
+   "m1_worst_level_error_unloaded_deg": 0.0631,
    "m2_jump_case": "reach lean 45",
-   "m2_largest_jump_deg": 2.3592,
-   "m2_largest_jump_share": 0.2375,
+   "m2_largest_jump_deg": 2.369,
+   "m2_largest_jump_share": 0.2377,
    "nod_bars_met_unsealed": true,
-   "nod_gov_mid_deg": -0.3895,
-   "nod_gov_upright_deg": -0.5213,
-   "nod_walk_p95_sealed_deg": 0.9869,
-   "nod_walk_p95_unsealed_deg": 0.8495,
-   "peak_squeeze_n": 2918.5235,
+   "nod_gov_mid_deg": -0.3942,
+   "nod_gov_upright_deg": -0.5266,
+   "nod_walk_p95_sealed_deg": 0.9707,
+   "nod_walk_p95_unsealed_deg": 0.8536,
+   "peak_squeeze_n": 3109.789,
    "peak_tension_n": {
-    "back": 1799.7594,
-    "front": 2414.765,
-    "left": 1230.4915,
-    "right": 1174.8795
+    "back": 1808.349,
+    "front": 2415.8861,
+    "left": 1231.4586,
+    "right": 1174.1332
    },
    "pivot": {
     "at_carried_squeeze": {
-     "largest_peak_pressure_mpa": 15.0918,
-     "largest_standing_pressure_mpa": 7.5622,
+     "largest_peak_pressure_mpa": 16.0027,
+     "largest_standing_pressure_mpa": 9.6417,
+     "least_margin_metal_rim_mm": 0.0,
      "levels_failing": {
       "L1/2": ["fit inscribed"],
       "L2/3": ["fit inscribed"],
@@ -933,28 +934,367 @@
       "T12/L1": ["fit inscribed"],
       "T9/10": ["fit inscribed"]
      },
+     "levels_fitting_metal_rim": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
      "passes_every_level": false,
      "r_p_mm": 12.0,
      "worst_ratio": 1.1852
+    },
+    "by_r_p_at_carried_squeeze": {
+     "metal_rim_mm": 1.5,
+     "n_peak": 3109.789,
+     "n_standing": 2781.9456,
+     "options": {
+      "10": {
+       "fits_every_level_metal_rim": true,
+       "largest_peak_pressure_mpa": 29.0098,
+       "largest_standing_pressure_mpa": 18.1432,
+       "levels": [
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 28.4,
+         "level": "T9/10",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 21.1378,
+         "pressure_standing_mpa": 17.4181,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 29.1,
+         "level": "T10/11",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 21.3507,
+         "pressure_standing_mpa": 17.4306,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 28.5,
+         "level": "T11/12",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 21.7425,
+         "pressure_standing_mpa": 17.4559,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 27.7,
+         "level": "T12/L1",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 21.7959,
+         "pressure_standing_mpa": 17.4595,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 27.0,
+         "level": "L1/2",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 26.7463,
+         "pressure_standing_mpa": 17.9117,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 29.1,
+         "level": "L2/3",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 28.2532,
+         "pressure_standing_mpa": 18.0658,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 34.0,
+         "level": "L3/4",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 28.7031,
+         "pressure_standing_mpa": 18.1118,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 36.5,
+         "level": "L4/5",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 29.0098,
+         "pressure_standing_mpa": 18.1432,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 27.2,
+         "level": "L5/S1",
+         "needs_metal_rim_mm": 23.0,
+         "needs_mm": 28.0,
+         "pressure_peak_mpa": 27.4267,
+         "pressure_standing_mpa": 17.9812,
+         "zone": true
+        }
+       ],
+       "levels_fitting_metal_rim": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
+       "levels_fitting_printed_wall": ["T9/10", "T10/11", "T11/12", "L2/3", "L3/4", "L4/5"],
+       "peak_ok_every_level": true,
+       "standing_ok_every_level": false
+      },
+      "12": {
+       "fits_every_level_metal_rim": true,
+       "largest_peak_pressure_mpa": 13.9712,
+       "largest_standing_pressure_mpa": 9.6417,
+       "levels": [
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 28.4,
+         "level": "T9/10",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 11.094,
+         "pressure_standing_mpa": 9.3441,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 29.1,
+         "level": "T10/11",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 11.1761,
+         "pressure_standing_mpa": 9.3492,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 28.5,
+         "level": "T11/12",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 11.3267,
+         "pressure_standing_mpa": 9.3597,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 27.7,
+         "level": "T12/L1",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 11.3472,
+         "pressure_standing_mpa": 9.3612,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 27.0,
+         "level": "L1/2",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 13.1786,
+         "pressure_standing_mpa": 9.5473,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 29.1,
+         "level": "L2/3",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 13.7094,
+         "pressure_standing_mpa": 9.6102,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 34.0,
+         "level": "L3/4",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 13.8655,
+         "pressure_standing_mpa": 9.629,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 36.5,
+         "level": "L4/5",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 13.9712,
+         "pressure_standing_mpa": 9.6417,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 27.2,
+         "level": "L5/S1",
+         "needs_metal_rim_mm": 27.0,
+         "needs_mm": 32.0,
+         "pressure_peak_mpa": 13.4198,
+         "pressure_standing_mpa": 9.5757,
+         "zone": true
+        }
+       ],
+       "levels_fitting_metal_rim": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
+       "levels_fitting_printed_wall": ["L3/4", "L4/5"],
+       "peak_ok_every_level": true,
+       "standing_ok_every_level": true
+      },
+      "14": {
+       "fits_every_level_metal_rim": false,
+       "largest_peak_pressure_mpa": 8.5558,
+       "largest_standing_pressure_mpa": 6.2054,
+       "levels": [
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 28.4,
+         "level": "T9/10",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 7.0844,
+         "pressure_standing_mpa": 6.0369,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 29.1,
+         "level": "T10/11",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 7.1271,
+         "pressure_standing_mpa": 6.0398,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 28.5,
+         "level": "T11/12",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 7.2053,
+         "pressure_standing_mpa": 6.0458,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 27.7,
+         "level": "T12/L1",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 7.2159,
+         "pressure_standing_mpa": 6.0466,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 27.0,
+         "level": "L1/2",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 8.1565,
+         "pressure_standing_mpa": 6.1521,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 29.1,
+         "level": "L2/3",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 8.4245,
+         "pressure_standing_mpa": 6.1876,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 34.0,
+         "level": "L3/4",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 8.5028,
+         "pressure_standing_mpa": 6.1982,
+         "zone": true
+        },
+        {
+         "fits_inscribed": true,
+         "fits_inscribed_metal_rim": true,
+         "inscribed_mm": 36.5,
+         "level": "L4/5",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 8.5558,
+         "pressure_standing_mpa": 6.2054,
+         "zone": true
+        },
+        {
+         "fits_inscribed": false,
+         "fits_inscribed_metal_rim": false,
+         "inscribed_mm": 27.2,
+         "level": "L5/S1",
+         "needs_metal_rim_mm": 31.0,
+         "needs_mm": 36.0,
+         "pressure_peak_mpa": 8.2785,
+         "pressure_standing_mpa": 6.1681,
+         "zone": true
+        }
+       ],
+       "levels_fitting_metal_rim": ["L3/4", "L4/5"],
+       "levels_fitting_printed_wall": ["L4/5"],
+       "peak_ok_every_level": true,
+       "standing_ok_every_level": true
+      }
+     },
+     "printed_wall_mm": 4.0
     },
     "flag": "least-bad: no radius passes fit and both pressure checks at every level",
     "r_p_history": [14.0, 12.0],
     "r_p_mm": 12.0,
     "rule": "job 5's choice at this column's standing and peak squeeze",
-    "squeeze_used_n": [2181.9456, 3359.2137]
+    "squeeze_used_n": [2781.9456, 3561.9633]
    },
    "preload": {
     "back": 881.9456,
     "front": 1300.0,
-    "side": 0.0
+    "side": 300.0
    },
-   "preload_rule": "least grid preload with zero dead band (frictionless, walking nod mode p95 and reference, both axes, sealed and unsealed) and both nod bars (walking sealed and unsealed)",
+   "preload_rule": "least grid preload with every group at or above 300 N, zero dead band (frictionless, walking nod mode p95 and reference, both axes, sealed and unsealed) and both nod bars (walking sealed and unsealed)",
    "remaining_print_loads": {
     "at_peak": "L5 side",
     "at_standing": "L5 front",
     "facets": "facet pad loads in twist not computed here (twist.json carries no facet force); the facet pads stay printed or cast urethane",
-    "largest_bearing_stress_transient_mpa": 26.8849,
-    "largest_mouth_stress_peak_mpa": 5.3329,
+    "largest_bearing_stress_transient_mpa": 26.9254,
+    "largest_mouth_stress_peak_mpa": 5.3371,
     "largest_mouth_stress_standing_mpa": 3.3164,
     "largest_spread_stress_standing_mpa": 0.9536,
     "mouth_area_mm2": 24.0,
@@ -963,14 +1303,14 @@
     "petg_long_term_mpa": 2.5591,
     "petg_short_term_gate_mpa": 13.3333,
     "stop_forces_n": {
-     "side_strap_n": 914.389,
-     "spinous_n": 1028.9379,
-     "strap_n": 1344.2425
+     "side_strap_n": 914.8755,
+     "spinous_n": 1030.8924,
+     "strap_n": 1346.2719
     },
     "stop_stress_mpa": {
-     "side_strap_n": 18.2878,
-     "spinous_n": 20.5788,
-     "strap_n": 26.8849
+     "side_strap_n": 18.2975,
+     "spinous_n": 20.6178,
+     "strap_n": 26.9254
     },
     "sustained_ok_at_mouths": false,
     "sustained_ok_spread": true,
@@ -998,20 +1338,20 @@
       "dead_band_low_deg": 0.0,
       "first_slack_at_nm": 68.632,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 0.2536,
-      "hysteresis_low_deg": 0.6992,
+      "hysteresis_high_deg": 0.0141,
+      "hysteresis_low_deg": 0.7505,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 123.2988,
-      "k_one_slack_nm_per_deg": 85.0556,
-      "k_taut_nm_per_deg": 123.2988,
+      "k_at_zero_nm_per_deg": 122.6623,
+      "k_one_slack_nm_per_deg": 91.7259,
+      "k_taut_nm_per_deg": 122.6623,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "first_harmonic median",
-      "rotation_plus_to_minus_deg": 1.0515,
+      "rotation_plus_to_minus_deg": 1.0671,
       "slack_at_zero": false,
       "steps_with_both_slack": 0,
-      "stiffness_ratio_slack_over_taut": 0.6898,
+      "stiffness_ratio_slack_over_taut": 0.7478,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1025,20 +1365,20 @@
       "dead_band_low_deg": 0.0,
       "first_slack_at_nm": 71.35,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 0.9579,
-      "hysteresis_low_deg": 0.8009,
+      "hysteresis_high_deg": 0.7166,
+      "hysteresis_low_deg": 0.9428,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 122.5655,
-      "k_one_slack_nm_per_deg": 76.8277,
-      "k_taut_nm_per_deg": 122.5655,
+      "k_at_zero_nm_per_deg": 121.9693,
+      "k_one_slack_nm_per_deg": 81.0933,
+      "k_taut_nm_per_deg": 121.9693,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "reference",
-      "rotation_plus_to_minus_deg": 0.5456,
+      "rotation_plus_to_minus_deg": 0.6072,
       "slack_at_zero": false,
       "steps_with_both_slack": 0,
-      "stiffness_ratio_slack_over_taut": 0.6268,
+      "stiffness_ratio_slack_over_taut": 0.6649,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1050,22 +1390,22 @@
       "dead_band_deg": 0.0,
       "dead_band_high_deg": 0.0,
       "dead_band_low_deg": 0.0,
-      "first_slack_at_nm": 0.0,
+      "first_slack_at_nm": 24.44,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 0.7362,
-      "hysteresis_low_deg": 0.4878,
+      "hysteresis_high_deg": 0.3142,
+      "hysteresis_low_deg": 0.2266,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 54.5817,
-      "k_one_slack_nm_per_deg": 54.404,
-      "k_taut_nm_per_deg": null,
+      "k_at_zero_nm_per_deg": 1507.398,
+      "k_one_slack_nm_per_deg": 54.449,
+      "k_taut_nm_per_deg": 1507.398,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "first_harmonic median",
-      "rotation_plus_to_minus_deg": 1.1212,
-      "slack_at_zero": true,
-      "steps_with_both_slack": 3,
-      "stiffness_ratio_slack_over_taut": null,
+      "rotation_plus_to_minus_deg": 0.2613,
+      "slack_at_zero": false,
+      "steps_with_both_slack": 0,
+      "stiffness_ratio_slack_over_taut": 0.0361,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1077,22 +1417,22 @@
       "dead_band_deg": 0.0,
       "dead_band_high_deg": 0.0,
       "dead_band_low_deg": 0.0,
-      "first_slack_at_nm": 0.0,
+      "first_slack_at_nm": 22.9909,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 1.3347,
-      "hysteresis_low_deg": 0.5708,
+      "hysteresis_high_deg": 0.7101,
+      "hysteresis_low_deg": 0.2689,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 33.8531,
-      "k_one_slack_nm_per_deg": 33.6966,
-      "k_taut_nm_per_deg": null,
+      "k_at_zero_nm_per_deg": 99.9962,
+      "k_one_slack_nm_per_deg": 33.705,
+      "k_taut_nm_per_deg": 99.9962,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "reference",
-      "rotation_plus_to_minus_deg": 3.8897,
-      "slack_at_zero": true,
-      "steps_with_both_slack": 1,
-      "stiffness_ratio_slack_over_taut": null,
+      "rotation_plus_to_minus_deg": 3.0297,
+      "slack_at_zero": false,
+      "steps_with_both_slack": 0,
+      "stiffness_ratio_slack_over_taut": 0.3371,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1106,20 +1446,20 @@
       "dead_band_low_deg": 0.0,
       "first_slack_at_nm": 60.053,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 0.157,
-      "hysteresis_low_deg": 0.0623,
+      "hysteresis_high_deg": 0.201,
+      "hysteresis_low_deg": 0.0862,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 187.0048,
-      "k_one_slack_nm_per_deg": 41.5559,
-      "k_taut_nm_per_deg": 187.0048,
+      "k_at_zero_nm_per_deg": 186.9356,
+      "k_one_slack_nm_per_deg": 43.0322,
+      "k_taut_nm_per_deg": 186.9356,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "first_harmonic median",
-      "rotation_plus_to_minus_deg": 1.4736,
+      "rotation_plus_to_minus_deg": 1.4564,
       "slack_at_zero": false,
       "steps_with_both_slack": 0,
-      "stiffness_ratio_slack_over_taut": 0.2222,
+      "stiffness_ratio_slack_over_taut": 0.2302,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1133,20 +1473,20 @@
       "dead_band_low_deg": 0.0,
       "first_slack_at_nm": 57.08,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 0.1487,
-      "hysteresis_low_deg": 0.0514,
+      "hysteresis_high_deg": 0.1909,
+      "hysteresis_low_deg": 0.0753,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 187.0048,
-      "k_one_slack_nm_per_deg": 41.4414,
-      "k_taut_nm_per_deg": 187.0048,
+      "k_at_zero_nm_per_deg": 186.9356,
+      "k_one_slack_nm_per_deg": 42.9483,
+      "k_taut_nm_per_deg": 186.9356,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "reference",
-      "rotation_plus_to_minus_deg": 3.1734,
+      "rotation_plus_to_minus_deg": 3.1043,
       "slack_at_zero": false,
       "steps_with_both_slack": 0,
-      "stiffness_ratio_slack_over_taut": 0.2216,
+      "stiffness_ratio_slack_over_taut": 0.2297,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1158,22 +1498,22 @@
       "dead_band_deg": 0.0,
       "dead_band_high_deg": 0.0,
       "dead_band_low_deg": 0.0,
-      "first_slack_at_nm": 0.0,
+      "first_slack_at_nm": 22.9125,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 0.7362,
-      "hysteresis_low_deg": 0.5235,
+      "hysteresis_high_deg": 0.3142,
+      "hysteresis_low_deg": 0.2445,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 32.1603,
-      "k_one_slack_nm_per_deg": 32.1175,
-      "k_taut_nm_per_deg": null,
+      "k_at_zero_nm_per_deg": 66.0172,
+      "k_one_slack_nm_per_deg": 32.1216,
+      "k_taut_nm_per_deg": 66.0172,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "first_harmonic median",
-      "rotation_plus_to_minus_deg": 1.9011,
-      "slack_at_zero": true,
-      "steps_with_both_slack": 1,
-      "stiffness_ratio_slack_over_taut": null,
+      "rotation_plus_to_minus_deg": 1.204,
+      "slack_at_zero": false,
+      "steps_with_both_slack": 0,
+      "stiffness_ratio_slack_over_taut": 0.4866,
       "unconverged_high": 0,
       "unconverged_low": 0
      },
@@ -1185,22 +1525,22 @@
       "dead_band_deg": 0.0,
       "dead_band_high_deg": 0.0,
       "dead_band_low_deg": 0.0,
-      "first_slack_at_nm": 0.0,
+      "first_slack_at_nm": 22.9909,
       "hysteresis_at_zero_deg": 0.0,
-      "hysteresis_high_deg": 1.3069,
-      "hysteresis_low_deg": 0.5985,
+      "hysteresis_high_deg": 0.7101,
+      "hysteresis_low_deg": 0.3711,
       "jump_candidates": 0,
       "jumps_confirmed": 0,
-      "k_at_zero_nm_per_deg": 30.51,
-      "k_one_slack_nm_per_deg": 30.4023,
-      "k_taut_nm_per_deg": null,
+      "k_at_zero_nm_per_deg": 61.2434,
+      "k_one_slack_nm_per_deg": 30.4049,
+      "k_taut_nm_per_deg": 61.2434,
       "largest_jump_deg": 0.0,
       "largest_residual": 0.0,
       "load": "reference",
-      "rotation_plus_to_minus_deg": 4.3136,
-      "slack_at_zero": true,
-      "steps_with_both_slack": 3,
-      "stiffness_ratio_slack_over_taut": null,
+      "rotation_plus_to_minus_deg": 3.6163,
+      "slack_at_zero": false,
+      "steps_with_both_slack": 0,
+      "stiffness_ratio_slack_over_taut": 0.4965,
       "unconverged_high": 0,
       "unconverged_low": 0
      }
@@ -1208,19 +1548,19 @@
     "dead_band_deg": 0.0,
     "dead_band_with_friction_deg": 0.0,
     "hysteresis_frictionless_deg": 0.0,
-    "hysteresis_high_deg": 1.3347,
-    "hysteresis_low_deg": 0.8009
+    "hysteresis_high_deg": 0.7166,
+    "hysteresis_low_deg": 0.9428
    },
    "side_loaded": {
-    "largest_jump_deg": 2.4756,
-    "worst_deviation_deg": 1.2269
+    "largest_jump_deg": 2.479,
+    "worst_deviation_deg": 1.2322
    },
-   "standing_squeeze_n": 2181.9456,
+   "standing_squeeze_n": 2781.9456,
    "stops": {
-    "largest_side_strap_n": 914.389,
-    "largest_spinous_n": 1028.9379,
-    "largest_stop_moment_nm": 61.5663,
-    "largest_strap_n": 1344.2425,
+    "largest_side_strap_n": 914.8755,
+    "largest_spinous_n": 1030.8924,
+    "largest_stop_moment_nm": 61.6593,
+    "largest_strap_n": 1346.2719,
     "side_strap_lever_mm": [28.8, 21.9, 17.9, 17.2, 26.1, 29.9, 33.9, 40.0, 51.1],
     "strap_and_spinous_lever_mm": [41.6, 33.6, 32.8, 31.7, 50.0, 35.0, 43.3, 42.8, 45.8]
    },
@@ -1230,7 +1570,7 @@
     "left": 0.0,
     "right": 0.0
    },
-   "walk_p95_largest_level_swing_deg": 3.6174,
+   "walk_p95_largest_level_swing_deg": 3.6297,
    "walk_p95_levels_on_stops": 1
   },
   "D_keyed_core": {
@@ -2519,7 +2859,7 @@
     "front": 600.0,
     "side": 300.0
    },
-   "preload_rule": "no grid preload meets both nod bars: G2 at hold_pitch p95 alone (flagged)",
+   "preload_rule": "no grid preload meets both nod bars: every group at or above 300 N and G2 at hold_pitch p95 alone (flagged)",
    "remaining_print_loads": {
     "at_peak": "L5 side",
     "at_standing": "L5 front",
@@ -2907,11 +3247,15 @@
    "tube_mouth_mu_note": "round 1 targets friction.steel_on_ptfe (round 1 sources topic 5): steel cable on a PTFE liner"
   },
   "gap_block_levers": "[design] the gap blocks bear where the first pass's stops bear: front block at the anterior rim (levels local.anterior_rim_ap_mm), back block at the spinous stop (|spinous_ap|), side blocks at the transverse process (transverse_ml, else width/2 + 10 mm), as column.py's stop-force levers",
+  "min_group_preload_n": 300.0,
+  "min_group_preload_note": "[design: Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are preloaded, so no tendon group of a carried column may idle at zero; the value is the grid step used for side preload (preload_grid.side_n)] every tendon group of both carried columns (back, front, each side) carries at least this standing preload",
   "pivot_custom": {
    "_note": "[design] lead's dispatch: aluminium convex dome on the upper end plate in a concave POM cup on the lower end plate, both bored 14 mm, sphere centre at the disc centre; cup 3 mm thick under the spherical zone, 1 mm lip",
    "bore_mm": 14.0,
    "cup_lip_mm": 1.0,
    "cup_t_mm": 3.0,
+   "metal_rim_mm": 1.5,
+   "metal_rim_note": "[design] lead's dispatch: the cup seated in the aluminium end plate with a 1.5 mm metal rim in place of the 4 mm printed wall (fit.pivot_wall_mm); fit need = 2 r_p + 2 x 1.5, reported beside the printed-wall need, not used by the choice rule",
    "pom": {
     "compressive_short_mpa": 100.0,
     "e_mpa": 2800.0,
@@ -44921,6 +45265,7 @@
    "10": {
     "largest_peak_pressure_mpa": 38.4854,
     "largest_standing_pressure_mpa": 26.1519,
+    "least_margin_metal_rim_mm": 4.0,
     "levels": [
      {
       "beta_bore_deg": 44.427,
@@ -44931,6 +45276,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 27.2,
       "friction": {
        "0.1": {
@@ -45018,6 +45364,8 @@
       },
       "inscribed_mm": 28.4,
       "level": "T9/10",
+      "margin_metal_rim_mm": 5.4,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45046,6 +45394,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 26.6,
       "friction": {
        "0.1": {
@@ -45133,6 +45482,8 @@
       },
       "inscribed_mm": 29.1,
       "level": "T10/11",
+      "margin_metal_rim_mm": 6.1,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45161,6 +45512,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 27.2,
       "friction": {
        "0.1": {
@@ -45248,6 +45600,8 @@
       },
       "inscribed_mm": 28.5,
       "level": "T11/12",
+      "margin_metal_rim_mm": 5.5,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45276,6 +45630,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 27.0,
       "friction": {
        "0.1": {
@@ -45363,6 +45718,8 @@
       },
       "inscribed_mm": 27.7,
       "level": "T12/L1",
+      "margin_metal_rim_mm": 4.7,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45391,6 +45748,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 26.8,
       "friction": {
        "0.1": {
@@ -45478,6 +45836,8 @@
       },
       "inscribed_mm": 27.0,
       "level": "L1/2",
+      "margin_metal_rim_mm": 4.0,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45506,6 +45866,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 28.6,
       "friction": {
        "0.1": {
@@ -45593,6 +45954,8 @@
       },
       "inscribed_mm": 29.1,
       "level": "L2/3",
+      "margin_metal_rim_mm": 6.1,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45621,6 +45984,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 31.8,
       "friction": {
        "0.1": {
@@ -45708,6 +46072,8 @@
       },
       "inscribed_mm": 34.0,
       "level": "L3/4",
+      "margin_metal_rim_mm": 11.0,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45736,6 +46102,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 35.2,
       "friction": {
        "0.1": {
@@ -45823,6 +46190,8 @@
       },
       "inscribed_mm": 36.5,
       "level": "L4/5",
+      "margin_metal_rim_mm": 13.5,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45851,6 +46220,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 37.8,
       "friction": {
        "0.1": {
@@ -45938,6 +46308,8 @@
       },
       "inscribed_mm": 27.2,
       "level": "L5/S1",
+      "margin_metal_rim_mm": 4.2,
+      "needs_metal_rim_mm": 23.0,
       "needs_mm": 28.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -45969,6 +46341,7 @@
      "T12/L1": ["fit inscribed", "standing pressure"],
      "T9/10": ["standing pressure"]
     },
+    "levels_fitting_metal_rim": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
     "passes_every_level": false,
     "r_p_mm": 10.0,
     "worst_ratio": 2.6152
@@ -45976,6 +46349,7 @@
    "12": {
     "largest_peak_pressure_mpa": 18.5347,
     "largest_standing_pressure_mpa": 13.8978,
+    "least_margin_metal_rim_mm": 0.0,
     "levels": [
      {
       "beta_bore_deg": 35.6853,
@@ -45986,6 +46360,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 27.2,
       "friction": {
        "0.1": {
@@ -46073,6 +46448,8 @@
       },
       "inscribed_mm": 28.4,
       "level": "T9/10",
+      "margin_metal_rim_mm": 1.4,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46101,6 +46478,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 26.6,
       "friction": {
        "0.1": {
@@ -46188,6 +46566,8 @@
       },
       "inscribed_mm": 29.1,
       "level": "T10/11",
+      "margin_metal_rim_mm": 2.1,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46216,6 +46596,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 27.2,
       "friction": {
        "0.1": {
@@ -46303,6 +46684,8 @@
       },
       "inscribed_mm": 28.5,
       "level": "T11/12",
+      "margin_metal_rim_mm": 1.5,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46331,6 +46714,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 27.0,
       "friction": {
        "0.1": {
@@ -46418,6 +46802,8 @@
       },
       "inscribed_mm": 27.7,
       "level": "T12/L1",
+      "margin_metal_rim_mm": 0.7,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46446,6 +46832,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 26.8,
       "friction": {
        "0.1": {
@@ -46533,6 +46920,8 @@
       },
       "inscribed_mm": 27.0,
       "level": "L1/2",
+      "margin_metal_rim_mm": 0.0,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46561,6 +46950,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 28.6,
       "friction": {
        "0.1": {
@@ -46648,6 +47038,8 @@
       },
       "inscribed_mm": 29.1,
       "level": "L2/3",
+      "margin_metal_rim_mm": 2.1,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46676,6 +47068,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 31.8,
       "friction": {
        "0.1": {
@@ -46763,6 +47156,8 @@
       },
       "inscribed_mm": 34.0,
       "level": "L3/4",
+      "margin_metal_rim_mm": 7.0,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46791,6 +47186,7 @@
       "fails": ["standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 35.2,
       "friction": {
        "0.1": {
@@ -46878,6 +47274,8 @@
       },
       "inscribed_mm": 36.5,
       "level": "L4/5",
+      "margin_metal_rim_mm": 9.5,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -46906,6 +47304,7 @@
       "fails": ["fit inscribed", "standing pressure"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 37.8,
       "friction": {
        "0.1": {
@@ -46993,6 +47392,8 @@
       },
       "inscribed_mm": 27.2,
       "level": "L5/S1",
+      "margin_metal_rim_mm": 0.2,
+      "needs_metal_rim_mm": 27.0,
       "needs_mm": 32.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47024,6 +47425,7 @@
      "T12/L1": ["fit inscribed", "standing pressure"],
      "T9/10": ["fit inscribed", "standing pressure"]
     },
+    "levels_fitting_metal_rim": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
     "passes_every_level": false,
     "r_p_mm": 12.0,
     "worst_ratio": 1.3898
@@ -47031,6 +47433,7 @@
    "14": {
     "largest_peak_pressure_mpa": 11.3504,
     "largest_standing_pressure_mpa": 8.9445,
+    "least_margin_metal_rim_mm": -4.0,
     "levels": [
      {
       "beta_bore_deg": 30.0,
@@ -47041,6 +47444,7 @@
       "fails": ["fit inscribed", "ring room"],
       "fits_footprint_with_ring": false,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 27.2,
       "friction": {
        "0.1": {
@@ -47128,6 +47532,8 @@
       },
       "inscribed_mm": 28.4,
       "level": "T9/10",
+      "margin_metal_rim_mm": -2.6,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47156,6 +47562,7 @@
       "fails": ["fit inscribed", "ring room"],
       "fits_footprint_with_ring": false,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 26.6,
       "friction": {
        "0.1": {
@@ -47243,6 +47650,8 @@
       },
       "inscribed_mm": 29.1,
       "level": "T10/11",
+      "margin_metal_rim_mm": -1.9,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47271,6 +47680,7 @@
       "fails": ["fit inscribed", "ring room"],
       "fits_footprint_with_ring": false,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 27.2,
       "friction": {
        "0.1": {
@@ -47358,6 +47768,8 @@
       },
       "inscribed_mm": 28.5,
       "level": "T11/12",
+      "margin_metal_rim_mm": -2.5,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47386,6 +47798,7 @@
       "fails": ["fit inscribed", "ring room"],
       "fits_footprint_with_ring": false,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 27.0,
       "friction": {
        "0.1": {
@@ -47473,6 +47886,8 @@
       },
       "inscribed_mm": 27.7,
       "level": "T12/L1",
+      "margin_metal_rim_mm": -3.3,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47501,6 +47916,7 @@
       "fails": ["fit inscribed", "ring room"],
       "fits_footprint_with_ring": false,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 26.8,
       "friction": {
        "0.1": {
@@ -47588,6 +48004,8 @@
       },
       "inscribed_mm": 27.0,
       "level": "L1/2",
+      "margin_metal_rim_mm": -4.0,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47616,6 +48034,7 @@
       "fails": ["fit inscribed", "ring room"],
       "fits_footprint_with_ring": false,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 28.6,
       "friction": {
        "0.1": {
@@ -47703,6 +48122,8 @@
       },
       "inscribed_mm": 29.1,
       "level": "L2/3",
+      "margin_metal_rim_mm": -1.9,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47731,6 +48152,7 @@
       "fails": ["fit inscribed"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 31.8,
       "friction": {
        "0.1": {
@@ -47818,6 +48240,8 @@
       },
       "inscribed_mm": 34.0,
       "level": "L3/4",
+      "margin_metal_rim_mm": 3.0,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47846,6 +48270,7 @@
       "fails": [],
       "fits_footprint_with_ring": true,
       "fits_inscribed": true,
+      "fits_inscribed_metal_rim": true,
       "footprint_room_mm": 35.2,
       "friction": {
        "0.1": {
@@ -47933,6 +48358,8 @@
       },
       "inscribed_mm": 36.5,
       "level": "L4/5",
+      "margin_metal_rim_mm": 5.5,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -47961,6 +48388,7 @@
       "fails": ["fit inscribed"],
       "fits_footprint_with_ring": true,
       "fits_inscribed": false,
+      "fits_inscribed_metal_rim": false,
       "footprint_room_mm": 37.8,
       "friction": {
        "0.1": {
@@ -48048,6 +48476,8 @@
       },
       "inscribed_mm": 27.2,
       "level": "L5/S1",
+      "margin_metal_rim_mm": -3.8,
+      "needs_metal_rim_mm": 31.0,
       "needs_mm": 36.0,
       "peak_ok": true,
       "pom_long_term_mpa": 10.0,
@@ -48078,6 +48508,7 @@
      "T12/L1": ["fit inscribed", "ring room"],
      "T9/10": ["fit inscribed", "ring room"]
     },
+    "levels_fitting_metal_rim": ["L3/4", "L4/5"],
     "passes_every_level": false,
     "r_p_mm": 14.0,
     "worst_ratio": 1.3333
@@ -48087,6 +48518,6 @@
   "untested": "The pivot's life and rating are untested: POM's long-term limit here is [design, unsourced]; no wear rate, creep law or fatigue figure is sourced for a POM cup under a sliding aluminium dome at tens of MPa. A rig must measure: creep of the cup (height loss) under the standing squeeze for at least 10^3 h, friction against squeeze and sliding speed (stick-slip), wear depth after a walking-duty cycle count, and the cup's short-term crush load."
  },
  "levels": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
- "rules": "(each written before the runs it governs)\n J1 Walking with the upper levels sealed. column.Column takes a per-level `locked` mask: a locked level keeps its reference angle (standing,\n    arms hanging, shaft at x = 0) in both axes and the lock carries the moment it must (`lock_moment_nm`, + = the lock pushes the level\n    forward or to the right). Sealed: r2.leadcheck.walking_lock (T9/10..L2/3), free: L3/4, L4/5, L5/S1. Gap blocks only push: a lock moment\n    is held by push alone when the block on the closing side can supply it with the joint still in compression, |M_lock| <= N e, N the\n    squeeze in that solved case and e the block's lever (front block at the anterior rim for a negative lock moment, back block at the\n    spinous stop for a positive one; side blocks at the transverse process) [design, gap_block_levers]. If not, the drive's tendon tension\n    would have to pull the block on the tension side, which a clip-in block cannot do: flagged. Cases: every trunk mode's walking profile\n    at p95 and max, both signs, both axes, from the unloaded column (M = 0, x = 0) as column.py's walking nod. Held stiffness: column.py's\n    held_stiffness() on the sealed column. G2 sizing: column.py's size_g2() on the sealed column for the p95, max and hold_pitch sets.\n J2 Lost motion at a reversal, measured. The shaft held at upright (x = 0); the load follows 0 -> +M -> -M -> +M in steps of M /\n    steps_per_half along a unit profile (the mode's walking p95 profile divided by its LSJ value; the 142.7 N m reference uses the walking\n    nod mode's shape; the side reference uses the first pass's governing side hold, scaled to its own LSJ value). Each step is solved from\n    the previous one (quasi-static). Recorded: (i) dead band = the larger of the largest block rotation over a run of steps with both bend\n    groups slack (back and front pairs; left and right on the side axis) and the largest jump (a step whose rotation change exceeds\n    jump_factor x the sweep's median step change and jump_floor_deg); (ii) hysteresis = block angle at zero load on the way down less on\n    the way up, frictionless and with Coulomb friction at mu low and mu high: tube mouths at every level, M_f,i = mu_t sum_g T_g |lev_g,i|\n    (kappa_i + |th_i|), kappa_i = half the standing angle between the disc normals on each side of the level (the cable's standing wrap\n    at that level's mouths, levels.json; 0 below L5/S1), and for B the pivot, M_f,i = mu_p N r_p f_zone (job 5's pivot); friction\n    moments lagged one step; per step an active set: a stuck level is locked at its last angle while |lock moment| <= M_f, a slipping level\n    takes the friction moment against its motion and sticks again if it would reverse (one level changed per iteration, the largest\n    violation first); (iii) tangent stiffness (LSJ moment per degree of block rotation) at zero load with both pairs taut, and the least\n    tangent with exactly one bend group slack, and their ratio; (iv) block rotation over the +M..-M half. K is solved with its stepped\n    pulley and rigid loop as in the second pass; its sprung take-up band is column.json's (analytic), quoted beside it.\n J3 Squeeze against the reversal bound. For each flexion bound in r2.leadcheck.reversal_bounds_nm, every trunk mode's walking p95 flexion\n    profile scaled to the bound at the LSJ, both signs; the lateral case is each mode's own p95 ('mode') or every mode's lateral profile\n    scaled to hold_pitch's p95 value ('hold_pitch'). G2 as written (every bend tendon taut in every case) is sized by column.py's grid\n    bisection (size_g2's rule) on the unsealed column, and the sealed column's sizing is reported beside it. At the sized preload: column.py's\n    eval_point (holds, side holds, walking p95), the sealed walking nod, print gate, cable factors. D_keyed's disc set is re-chosen at\n    the sized squeeze by the second pass's declared rule (choose_keyed, with walk tilts), then sized again, until the set repeats (at most\n    4 rounds) with the tilt scale x1 (real discs: the second pass's chosen x4 point is not a disc that exists, so a re-chosen real set\n    is evaluated at x1; the 85.8 row therefore does not reproduce the second pass's D_keyed design point). Gates other than print: G1, G3 static per family (below); G4:\n    B with job 5's pivot fit, D and K pass (second pass); G5: cables (x1.12 >= 4), D disc strain (static, 0.16 Hz, 0.32 Hz), B pivot\n    pressure (POM long-term [design] at standing, short-term / 1.5 at peak). break_even_bound_nm = the largest bound on the list at which\n    every gate but the print gate passes; `limited_by` = what fails at the next bound.\n J4 Metal centre path (`core`). Per vertebra T10..L5 a 6061 tube (r2.leadcheck.core.tubes_mm) between two 3 mm end plates; S1 and the\n    block end on metal [design, core.s1_end]. Axial compliance per level = joint + tube L / (E A), L = level pitch - disc space - 2 plates;\n    the print leaves the squeeze path. Tube: stress N / A, Euler P_cr = pi^2 E I / L^2 (pinned ends, conservative), margin on yield.\n    Plate: annular plate, inner edge simply supported on the tube's outside radius, outer edge free, uniform pressure over the annulus:\n    the case 'outer edge free, inner edge simply supported, uniform pressure' of Roark's Table 11.2 (case number not checked: recalled,\n    unsourced), solved here from the axisymmetric Kirchhoff general solution; and a conservative cantilever-ring strip (no hoop\n    stiffness): root moment per unit length q [(a^3 - b^3)/3 - b (a^2 - b^2)/2] / b. D: outer radius = the disc's larger semi-axis,\n    q = N / disc area; B: outer radius = the cup rim, q = N / projected cup area, plus the ring's full-range moment as a cos-distributed\n    line load M / (pi r_m^2) at the ring's mean radius on the strip. Walls: print left to the canal (centre_passage clear diameter less\n    the tube), to the sides (mid-section width) and to the front, flagged under wall_flag_mm. Mass: tubes and plates less the print the\n    larger bore removes. Remaining print loads: tendon kinks at the tube mouths (standing wrap kappa plus the lever taper over the pitch,\n    at the preload and at the peak tensions), stop and strap forces (the second pass's design rows) on stop_pad_area_mm2 [design].\n J5 Custom pivot (`B_custom`). Sphere radius r_p centred at the disc centre; bore r_b = 7 mm on both parts. Cup zone from polar angle\n    beta_b = asin(r_b / r_p) (from the downward axis) to the rim beta_c; the dome's spherical face runs to beta_d = beta_c + alpha (alpha =\n    the tilt need) and no further than the equator (beta_d <= 90 deg), so beta_c = 90 deg - alpha [design: the largest rim that keeps\n    full contact to the level's need]. Tilt need: pre-tilted cup, hypot((flex + ext) / 2, side) (as the catalogue check); the need without\n    pre-tilt is reported. Projected contact area pi (r_rim^2 - r_b^2) upright, and pi r_p^2 (sin^2 beta_c - sin^2(beta_b + alpha)) at full\n    tilt (the band the dome's bore uncovers taken off all round: conservative). Pressure = squeeze / area. Friction moment upper bound\n    mu r_p (integral of p dA) = mu N r_p f_zone, f_zone = 2 (cos beta_b - cos beta_c) / (sin^2 beta_c - sin^2 beta_b). Fit: 2 r_p + 2 x 4 mm\n    wall inside the inscribed circle (the catalogue rule) and 2 r_p + 2 mm inside the disc footprint's smaller axis (ring room). Choice\n    (declared): the smallest r_p that passes fit and both pressure checks at every level at the B design point; if none, the r_p with the\n    least largest ratio over (standing / long-term, peak / short-term x 1.5, fit need / room), flagged least-bad.\n J6 Carried columns. L1 D_keyed_core: keyed discs (tilt scale x1: real discs), taper 1, core 16 x 13; the disc set by choose_keyed at the\n    sized squeeze (fixed point as J3); preload = the least standing squeeze on column.py's grid meeting G2 at the hold_pitch p95 bound AND\n    both nod bars (governing <= 3.0 deg upright and mid; walking p95 <= 1.0 deg both unsealed, as the Promising bar is written, and with\n    T9/10..L2/3 sealed, as the design walks); if no grid\n    point meets the nod bars, G2 at hold_pitch p95 alone, flagged. L2 B_custom_core: B_custom (J5's r_p) + ring T_full 1200 + core;\n    preload = the least standing squeeze on the grid whose J2 dead band is zero (walking nod mode p95 and the 142.7 reference, both axes,\n    sealed and unsealed) and which meets both nod bars; the pivot radius is then re-chosen by J5's declared rule at this column's own\n    standing and estimated peak squeeze (column.py quick_peak), and the search repeated until r_p repeats (at most 3 rounds); also at\n    G2 for hold_pitch p95 and for the p95 set (85.8). Both also at the p95\n    (85.8) sizing. Each with every number the spec needs, retention, gates G1..G5 and `fails`.\n Static gates (no computation here): G1 in house: D_keyed discs cast at room temperature in printed moulds, tubes bought and cut, plates and\n    B_custom's dome and cup milled on the DMC2 Mini (waits on its qualification, adr-0022); K's 17-4 crown needs the H900 heat treatment\n    (round 1's route, not rechecked). G3: no bonded joint in D_keyed (keyed), B_custom (loose dome and cup) or K (glue only on the grease\n    side of a loose cover).",
+ "rules": "(each written before the runs it governs)\n J1 Walking with the upper levels sealed. column.Column takes a per-level `locked` mask: a locked level keeps its reference angle (standing,\n    arms hanging, shaft at x = 0) in both axes and the lock carries the moment it must (`lock_moment_nm`, + = the lock pushes the level\n    forward or to the right). Sealed: r2.leadcheck.walking_lock (T9/10..L2/3), free: L3/4, L4/5, L5/S1. Gap blocks only push: a lock moment\n    is held by push alone when the block on the closing side can supply it with the joint still in compression, |M_lock| <= N e, N the\n    squeeze in that solved case and e the block's lever (front block at the anterior rim for a negative lock moment, back block at the\n    spinous stop for a positive one; side blocks at the transverse process) [design, gap_block_levers]. If not, the drive's tendon tension\n    would have to pull the block on the tension side, which a clip-in block cannot do: flagged. Cases: every trunk mode's walking profile\n    at p95 and max, both signs, both axes, from the unloaded column (M = 0, x = 0) as column.py's walking nod. Held stiffness: column.py's\n    held_stiffness() on the sealed column. G2 sizing: column.py's size_g2() on the sealed column for the p95, max and hold_pitch sets.\n J2 Lost motion at a reversal, measured. The shaft held at upright (x = 0); the load follows 0 -> +M -> -M -> +M in steps of M /\n    steps_per_half along a unit profile (the mode's walking p95 profile divided by its LSJ value; the 142.7 N m reference uses the walking\n    nod mode's shape; the side reference uses the first pass's governing side hold, scaled to its own LSJ value). Each step is solved from\n    the previous one (quasi-static). Recorded: (i) dead band = the larger of the largest block rotation over a run of steps with both bend\n    groups slack (back and front pairs; left and right on the side axis) and the largest jump (a step whose rotation change exceeds\n    jump_factor x the sweep's median step change and jump_floor_deg); (ii) hysteresis = block angle at zero load on the way down less on\n    the way up, frictionless and with Coulomb friction at mu low and mu high: tube mouths at every level, M_f,i = mu_t sum_g T_g |lev_g,i|\n    (kappa_i + |th_i|), kappa_i = half the standing angle between the disc normals on each side of the level (the cable's standing wrap\n    at that level's mouths, levels.json; 0 below L5/S1), and for B the pivot, M_f,i = mu_p N r_p f_zone (job 5's pivot); friction\n    moments lagged one step; per step an active set: a stuck level is locked at its last angle while |lock moment| <= M_f, a slipping level\n    takes the friction moment against its motion and sticks again if it would reverse (one level changed per iteration, the largest\n    violation first); (iii) tangent stiffness (LSJ moment per degree of block rotation) at zero load with both pairs taut, and the least\n    tangent with exactly one bend group slack, and their ratio; (iv) block rotation over the +M..-M half. K is solved with its stepped\n    pulley and rigid loop as in the second pass; its sprung take-up band is column.json's (analytic), quoted beside it.\n J3 Squeeze against the reversal bound. For each flexion bound in r2.leadcheck.reversal_bounds_nm, every trunk mode's walking p95 flexion\n    profile scaled to the bound at the LSJ, both signs; the lateral case is each mode's own p95 ('mode') or every mode's lateral profile\n    scaled to hold_pitch's p95 value ('hold_pitch'). G2 as written (every bend tendon taut in every case) is sized by column.py's grid\n    bisection (size_g2's rule) on the unsealed column, and the sealed column's sizing is reported beside it. At the sized preload: column.py's\n    eval_point (holds, side holds, walking p95), the sealed walking nod, print gate, cable factors. D_keyed's disc set is re-chosen at\n    the sized squeeze by the second pass's declared rule (choose_keyed, with walk tilts), then sized again, until the set repeats (at most\n    4 rounds) with the tilt scale x1 (real discs: the second pass's chosen x4 point is not a disc that exists, so a re-chosen real set\n    is evaluated at x1; the 85.8 row therefore does not reproduce the second pass's D_keyed design point). Gates other than print: G1, G3 static per family (below); G4:\n    B with job 5's pivot fit, D and K pass (second pass); G5: cables (x1.12 >= 4), D disc strain (static, 0.16 Hz, 0.32 Hz), B pivot\n    pressure (POM long-term [design] at standing, short-term / 1.5 at peak). break_even_bound_nm = the largest bound on the list at which\n    every gate but the print gate passes; `limited_by` = what fails at the next bound.\n J4 Metal centre path (`core`). Per vertebra T10..L5 a 6061 tube (r2.leadcheck.core.tubes_mm) between two 3 mm end plates; S1 and the\n    block end on metal [design, core.s1_end]. Axial compliance per level = joint + tube L / (E A), L = level pitch - disc space - 2 plates;\n    the print leaves the squeeze path. Tube: stress N / A, Euler P_cr = pi^2 E I / L^2 (pinned ends, conservative), margin on yield.\n    Plate: annular plate, inner edge simply supported on the tube's outside radius, outer edge free, uniform pressure over the annulus:\n    the case 'outer edge free, inner edge simply supported, uniform pressure' of Roark's Table 11.2 (case number not checked: recalled,\n    unsourced), solved here from the axisymmetric Kirchhoff general solution; and a conservative cantilever-ring strip (no hoop\n    stiffness): root moment per unit length q [(a^3 - b^3)/3 - b (a^2 - b^2)/2] / b. D: outer radius = the disc's larger semi-axis,\n    q = N / disc area; B: outer radius = the cup rim, q = N / projected cup area, plus the ring's full-range moment as a cos-distributed\n    line load M / (pi r_m^2) at the ring's mean radius on the strip. Walls: print left to the canal (centre_passage clear diameter less\n    the tube), to the sides (mid-section width) and to the front, flagged under wall_flag_mm. Mass: tubes and plates less the print the\n    larger bore removes. Remaining print loads: tendon kinks at the tube mouths (standing wrap kappa plus the lever taper over the pitch,\n    at the preload and at the peak tensions), stop and strap forces (the second pass's design rows) on stop_pad_area_mm2 [design].\n J5 Custom pivot (`B_custom`). Sphere radius r_p centred at the disc centre; bore r_b = 7 mm on both parts. Cup zone from polar angle\n    beta_b = asin(r_b / r_p) (from the downward axis) to the rim beta_c; the dome's spherical face runs to beta_d = beta_c + alpha (alpha =\n    the tilt need) and no further than the equator (beta_d <= 90 deg), so beta_c = 90 deg - alpha [design: the largest rim that keeps\n    full contact to the level's need]. Tilt need: pre-tilted cup, hypot((flex + ext) / 2, side) (as the catalogue check); the need without\n    pre-tilt is reported. Projected contact area pi (r_rim^2 - r_b^2) upright, and pi r_p^2 (sin^2 beta_c - sin^2(beta_b + alpha)) at full\n    tilt (the band the dome's bore uncovers taken off all round: conservative). Pressure = squeeze / area. Friction moment upper bound\n    mu r_p (integral of p dA) = mu N r_p f_zone, f_zone = 2 (cos beta_b - cos beta_c) / (sin^2 beta_c - sin^2 beta_b). Fit: 2 r_p + 2 x 4 mm\n    wall inside the inscribed circle (the catalogue rule) and 2 r_p + 2 mm inside the disc footprint's smaller axis (ring room). Choice\n    (declared): the smallest r_p that passes fit and both pressure checks at every level at the B design point; if none, the r_p with the\n    least largest ratio over (standing / long-term, peak / short-term x 1.5, fit need / room), flagged least-bad.\n J6 Carried columns. Floor on every rule below (revised after Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are\n    preloaded, so no group may idle at zero): every tendon group (back, front, each side) carries at least r2.leadcheck.min_group_preload_n\n    = 300 N standing [design: the side-preload grid step]; a grid point below the floor in any group is never chosen, and a G2 sizing that\n    lands below it is replaced by the least grid point at or above its squeeze that meets the floor and the same G2 set.\n    L1 D_keyed_core: keyed discs (tilt scale x1: real discs), taper 1, core 16 x 13; the disc set by choose_keyed at the\n    sized squeeze (fixed point as J3); preload = the least standing squeeze on column.py's grid meeting the floor, G2 at the hold_pitch p95\n    bound AND both nod bars (governing <= 3.0 deg upright and mid; walking p95 <= 1.0 deg both unsealed, as the Promising bar is written, and\n    with T9/10..L2/3 sealed, as the design walks); if no grid point meets the nod bars, the floor and G2 at hold_pitch p95 alone, flagged.\n    L2 B_custom_core: B_custom (J5's r_p) + ring T_full 1200 + core; preload = the least standing squeeze on the grid that meets the floor,\n    whose J2 dead band is zero (walking nod mode p95 and the 142.7 reference, both axes, sealed and unsealed) and which meets both nod bars;\n    the pivot radius is then re-chosen by J5's declared rule at this column's own standing and estimated peak squeeze (column.py\n    quick_peak), and the search repeated until r_p repeats (at most 3 rounds); also at G2 for hold_pitch p95 and for the p95 set (85.8),\n    each with the floor. Both also at the p95 (85.8) sizing. Each with every number the spec needs, retention, gates G1..G5 and `fails`.\n    B_custom_core also reports, for every r_p on J5's list, the pivot pressure at its own standing and peak squeeze (standing over the\n    upright projected area, peak over the full-tilt area, as J5) and the fit need with the cup seated in the aluminium end plate behind a\n    metal rim of pivot_custom.metal_rim_mm = 1.5 mm [design] in place of the 4 mm printed wall (need 2 r_p + 2 x 1.5 against the\n    inscribed circle); neither enters J5's choice.\n Static gates (no computation here): G1 in house: D_keyed discs cast at room temperature in printed moulds, tubes bought and cut, plates and\n    B_custom's dome and cup milled on the DMC2 Mini (waits on its qualification, adr-0022); K's 17-4 crown needs the H900 heat treatment\n    (round 1's route, not rechecked). G3: no bonded joint in D_keyed (keyed), B_custom (loose dome and cup) or K (glue only on the grease\n    side of a loose cover).",
  "schema": "dg-006-leadcheck/1"
 }
