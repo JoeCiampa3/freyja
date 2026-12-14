@@ -1,0 +1,22 @@
+schema: requirement/1
+id: req.upper_arm.strength_payload
+segment: seg.upper_arm
+kind: strength
+statement: >-
+  The upper arm carries the static gravity sweep at the design, nominal and no payload, at both interfaces, without exceeding adr-0019's
+  static factor on yield.
+bound: carry
+address: data/characterization/upper_arm.json#/load_cases/static
+unit: N, N m
+source:
+  - {record: adr-0008, clause: D2}
+  - {record: adr-0019, clause: D1, note: "a case like any other; governs only where it exceeds the actuator-peak case"}
+  - {record: adr-0019, clause: D2}
+rationale: >-
+  The worst row is 12.07 N m and 35.3 N at the shoulder with 1 kg in the hand. It is a demand; the factor and the allowable are added in
+  the generated structural spec (adr-0019 D5).
+verified_by: []
+open:
+  - {quantity: "the loaded arc's bounds (Morrey's functional arc; payload is claimed only inside it)", waits_on: "a source for the arc (adr-0008 D2, source needed)"}
+notes: The actuator-peak case (adr-0019 D1(a)) is not here; it waits on the elbow and shoulder actuator selections (rm.v1-upper-arm-actuator-peak-req).
+status: proposed

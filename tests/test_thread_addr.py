@@ -74,7 +74,10 @@ def test_strip_banner_removes_only_the_top_level_banner_keys():
 def built(tmp_path):
     root = make_root(tmp_path / "r")
     (root / "requirements").mkdir()
-    (root / "requirements" / "req.knee.rom.yaml").write_text(yaml.safe_dump({"id": "req.knee.rom", "value": 140, "unit": "deg"}), encoding="utf-8")
+    (root / "requirements" / "req.knee.rom.yaml").write_text(yaml.safe_dump(   # requirement/1 since memo 120: the build checks it
+        {"schema": "requirement/1", "id": "req.knee.rom", "segment": "seg.shank", "kind": "rom", "statement": "A test.", "bound": "max",
+         "value": 140, "unit": "deg", "source": [{"address": "snapshot#/pelvis_mass"}], "rationale": "A test.", "verified_by": [],
+         "status": "proposed"}), encoding="utf-8")
     (root / "data").mkdir()
     (root / "data" / "t.json").write_text(json.dumps({"generated_by": "x", "inputs": "y", "a": {"b": [1, 2]}}), encoding="utf-8")
     (root / "data" / "t.yaml").write_text("k: [1, 2]\nwhen: 2026-01-02\n", encoding="utf-8")

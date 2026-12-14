@@ -1,0 +1,21 @@
+schema: requirement/1
+id: req.upper_arm.room
+segment: seg.upper_arm
+kind: room
+statement: >-
+  Everything the upper arm houses (structure, the elbow drive, the shoulder yaw drive, wiring) stays inside the body envelope less the 5 mm
+  shell, station by station, from the 38 mm top below the shoulder joint centre to the elbow.
+bound: inside
+address: data/characterization/upper_arm.json#/volume
+unit: mm
+source:
+  - {record: adr-0007, clause: D4, note: "the 5 mm shell"}
+  - {record: adr-0045, clause: D3, note: "the envelope section at each interface station"}
+  - {record: adr-0045, clause: D6, note: "positions carry the 7 mm elbow bar; the shoulder bar is unstated"}
+rationale: >-
+  The skin must keep its lifelike shape, so the hardware lives inside the inner sections. The 38 mm top is memo 106's authored
+  arms.UPPER_ARM_TOP_MM, already in the file as the shoulder interface's station. This states where the room is, not where any part goes in it.
+verified_by: []
+open:
+  - {quantity: "the shoulder joint centre's error bar", waits_on: "a record stating the SJC's bar as an anchor (adr-0045 D6(b))"}
+status: proposed

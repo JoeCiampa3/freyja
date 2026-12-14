@@ -1,0 +1,15 @@
+schema: requirement/1
+id: req.upper_arm.strength_swing
+segment: seg.upper_arm
+kind: strength
+statement: The upper arm carries the arm-swing rows S1 to S3 at both interfaces without exceeding adr-0019's static factor on yield.
+bound: carry
+address: data/characterization/upper_arm.json#/load_cases/inertial
+unit: N, N m
+source:
+  - {record: adr-0008, clause: D3, note: "the rows are provisional"}
+  - {record: adr-0019, clause: D1}
+  - {record: adr-0019, clause: D2}
+rationale: The worst row is S3 (1 kg, 90 deg in 1 s), 14.57 N m at the shoulder; it adds the swing inertia to the static term.
+verified_by: []
+status: proposed
