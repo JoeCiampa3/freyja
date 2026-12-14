@@ -217,13 +217,14 @@
   }
 
   /* ---------------------------------------------------------------- top bar, theme, keys, live */
-  const THEMES = ["system", "light", "dark"];
+  const THEMES = ["system", "light", "dark", "black"]; // black: the true dark theme (memo 122)
+  const THEME_ICON = { light: "☀", dark: "☾", black: "●" };
   function applyTheme(t) {
     const q = new URLSearchParams(location.search).get("theme"); // for captures
-    const v = q === "light" || q === "dark" ? q : t;
-    if (v === "light" || v === "dark") document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
-    $("theme").textContent = v === "light" ? "☀" : v === "dark" ? "☾" : "◐";
-    $("theme").title = "Theme: " + (v === "light" || v === "dark" ? v : "follows the system") + " (click to change)";
+    const v = THEME_ICON[q] ? q : t;
+    if (THEME_ICON[v]) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
+    $("theme").textContent = THEME_ICON[v] || "◐";
+    $("theme").title = "Theme: " + (THEME_ICON[v] ? v : "follows the system") + " (click to change: system, light, dark, black)";
   }
   function cycleTheme() {
     const cur = pref("theme") || "system";

@@ -1662,7 +1662,9 @@
     const q = new URLSearchParams(location.search);
     const appSearch = $("appsearch"); // T19: the shared top bar's search opens the app's
     if (appSearch) appSearch.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && appSearch.value.trim()) location.href = "/#/search?q=" + encodeURIComponent(appSearch.value.trim()); });
-    if (q.get("theme") === "light" || q.get("theme") === "dark") document.documentElement.dataset.theme = q.get("theme"); // for captures; otherwise the system setting decides
+    let theme = q.get("theme"); // for captures; otherwise the theme chosen with the app's button (memo 122), else the system's
+    if (!["light", "dark", "black"].includes(theme)) { try { theme = localStorage.getItem("freyja.theme"); } catch (e) { theme = null; } }
+    if (["light", "dark", "black"].includes(theme)) document.documentElement.dataset.theme = theme;
     S.showSuperseded = pref("superseded") === "1";
     S.workCollapsed = pref("workcollapsed") === "1";
     S.mapMode = q.get("layout") === "top" || (!q.get("layout") && pref("maplayout") === "top") ? "top" : "radial";

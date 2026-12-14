@@ -135,6 +135,30 @@ def test_the_search_page(fx, tmp_path):
     assert out["checks"] == 7
 
 
+def test_the_theme_button_cycles_through_a_true_black_theme(tmp_path):
+    """Memo 122 (Joe's edit list): a true dark theme, black rather than the warm dark grey, as one more step of the theme button: system,
+    light, dark, black, then back to the system's."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    script = r"""
+    try { localStorage.removeItem("freyja.theme"); } catch (e) {}
+    await go("#/home");
+    const seen = [];
+    const bg = () => getComputedStyle(document.body).backgroundColor;
+    for (let i = 0; i < 4; i++) {
+      click($("#theme")); await sleep(30);
+      seen.push([document.documentElement.dataset.theme || "system", localStorage.getItem("freyja.theme"), bg(), $("#theme").title]);
+    }
+    try { localStorage.removeItem("freyja.theme"); } catch (e) {}
+    check("light, dark, black, then the system's", seen.map((s) => s[0]).join() === "light,dark,black,system", seen);
+    check("each choice but the system's is remembered", seen.map((s) => s[1]).join() === "light,dark,black,", seen);
+    check("black is black and darker than dark", seen[2][2] === "rgb(0, 0, 0)" && seen[1][2] !== "rgb(0, 0, 0)", seen);
+    check("the button says which", /black/.test(seen[2][3]), seen[2][3]);
+    """
+    out = app_page(tmp_path, app_for(root), ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/agents"], script)
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 5
+
+
 def test_the_home_page_has_a_column_for_the_agent_team(tmp_path):
     """Memo 122 (Joe's edit list): on a wide screen the front door has a third column showing what each role is doing (Hephaestus's briefs and
     newest memos, Daedalus's goals, Athena's verdicts, Heimdall's newest audit), each linking into the Agents tab."""

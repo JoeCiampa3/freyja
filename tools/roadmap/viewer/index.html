@@ -23,8 +23,14 @@
   --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
   --sector-a: rgba(109,178,255,.10); --sector-b: rgba(255,154,82,.10); --sector-c: rgba(79,217,172,.10);
 }
+:root[data-theme="black"] { /* memo 122: the app's true dark theme */
+  --bg: #000000; --panel: #0b0b0b; --panel2: #171717; --ink: #e6e6e3; --muted: #9c9b95; --line: #303030; --accent: #6db2ff; --focus-ring: #6db2ff;
+  --card: #121212; --shadow: 0 1px 2px rgba(0,0,0,.9); --pin: #f0b429;
+  --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
+  --sector-a: rgba(109,178,255,.10); --sector-b: rgba(255,154,82,.10); --sector-c: rgba(79,217,172,.10);
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not([data-theme="black"]) {
     --bg: #161614; --panel: #1f1f1c; --panel2: #292926; --ink: #ecebe6; --muted: #a9a8a0; --line: #45443f; --accent: #6db2ff; --focus-ring: #6db2ff;
     --card: #262623; --shadow: 0 1px 2px rgba(0,0,0,.6); --pin: #f0b429;
     --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;

@@ -90,6 +90,19 @@ extra.reach = bar.contains(document.elementFromPoint(b.left + b.width / 2, b.top
     assert r["open"] and r["below"] and r["reach"], r
 
 
+def test_the_roadmap_page_follows_the_theme_chosen_in_the_app(tmp_path):
+    """Memo 122: the roadmap page had only the system's theme. It now takes the one chosen with the app's button (stored as freyja.theme on the
+    same origin), black included."""
+    r = app_page(tmp_path, app_for(REPO), ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(200);
+extra.theme = document.documentElement.dataset.theme || null;
+extra.bg = getComputedStyle(document.body).backgroundColor;
+try { localStorage.removeItem("freyja.theme"); } catch (e) {}
+""", page_path="/roadmap/", start="#/", pre='try { localStorage.setItem("freyja.theme", "black"); } catch (e) {}')
+    assert r["fails"] == [], r["fails"]
+    assert r["theme"] == "black" and r["bg"] == "rgb(0, 0, 0)", r
+
+
 def test_a_records_references_link_their_nodes_to_the_roadmap(tmp_path):
     app = app_for(REPO)
     r = app_page(tmp_path, app, ["/api/ui/index", "/api/thread/status", "/api/thread/graph", "/api/thread/record/work.upper-arm-characterization"], JS + r"""
