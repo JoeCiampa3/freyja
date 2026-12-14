@@ -114,6 +114,8 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 
 /* ---- reading views (Markdown) */
 .md { font-size: 15px; line-height: 1.6; max-width: 72ch; overflow-wrap: anywhere; }
+/* memo 122: on a wide screen (Joe's 2560 px) reading is 16 px and 120 characters wide, and a record's page drops the 1500 px cap */
+@media (min-width: 1800px) { .md { font-size: 16px; max-width: 120ch; } }
 .md h1, .md h2, .md h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; scroll-margin-top: 12px; }
 .md h1 { font-size: 26px; margin: .4em 0 .6em; } .md h2 { font-size: 20px; margin: 1.6em 0 .5em; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
 .md h3 { font-size: 16.5px; margin: 1.3em 0 .4em; } .md h4 { font-size: 14.5px; margin: 1.2em 0 .3em; }
@@ -512,6 +514,19 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-library .acts { margin: 6px 0 0; font-size: 12.5px; }
 .sec-library .libsplit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
 @media (max-width: 1000px) { .sec-library .libsplit { grid-template-columns: minmax(0, 1fr); } }
+.sec-library .libtoc { display: none; font-size: 12.5px; position: sticky; top: 8px; max-height: calc(100vh - 80px); overflow: auto; min-width: 0; }
+.sec-library .libtoc ul { list-style: none; padding: 0; margin: 0; }
+.sec-library .libtoc li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.sec-library .libtoc li.sub { padding-left: 12px; }
+@media (min-width: 1800px) {
+  .page.sec-library { max-width: none; }
+  .sec-library .libsplit { grid-template-columns: 240px minmax(0, 125ch) minmax(360px, 1fr); gap: 28px; }
+  .sec-library .libsplit > .libtoc:not(:empty) { display: block; }
+  .sec-library .libsplit > .libtoc:empty { display: block; visibility: hidden; }
+  .sec-library aside .citedby { column-width: 440px; column-gap: 28px; }
+  .sec-library aside .citedby > h2 { column-span: all; }
+  .sec-library aside .citedby li { break-inside: avoid; }
+}
 .sec-library aside { font-size: 12.5px; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 80px); overflow: auto; }
 .sec-library aside ul { list-style: none; padding: 0; margin: 0 0 10px; }
 .sec-library aside li { padding: 3px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

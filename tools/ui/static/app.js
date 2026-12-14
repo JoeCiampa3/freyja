@@ -1245,6 +1245,18 @@
     return h("nav", { class: "libnav" }, LIB_TABS.map(([n, label]) => h("a", { href: L.routeFormat({ name: n }), "aria-current": n === cur ? "page" : null }, label)));
   }
   function libPage(cur, ...kids) { return section("sec-library", libNav(cur), ...kids); }
+  /** A record's page: its contents (shown from 1800 px, memo 122), the record, and what cites it. The contents are read from the record's
+   * headings once the view has added them. */
+  function libSplit(body, side) {
+    const toc = h("nav", { class: "libtoc", "aria-label": "Contents" });
+    setTimeout(() => {
+      const heads = Array.from(body.querySelectorAll(".md h2, .md h3"));
+      if (!heads.length) return;
+      add(toc, h("h2", { class: "sec" }, "Contents"), h("ul", null, heads.map((x) => h("li", { class: x.tagName === "H3" ? "sub" : null },
+        h("a", { href: "#", onclick: (ev) => { ev.preventDefault(); x.scrollIntoView({ block: "start" }); } }, x.textContent.replace(/¶\s*$/, "").trim())))));
+    }, 0);
+    return h("div", { class: "libsplit" }, toc, body, side);
+  }
   const decHref = (id, label) => L.routeFormat({ name: "decision", id, h: label });
   const memoHref = (n) => L.routeFormat({ name: "memo", n });
   function citingHref(item) {
@@ -1306,7 +1318,7 @@
     const d = res.body;
     const body = h("div", { class: "libmain" }), side = h("aside");
     const page = libPage("decisions", pageHead(d.title, h("span", null, h("span", { class: "mono" }, d.id), "  ", d.status ? statusPill(d.status) : null, "  ", h("span", { class: "muted" }, d.date || "")),
-      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), h("div", { class: "libsplit" }, body, side));
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), libSplit(body, side));
     add(main, page);
     if (d.error) { add(body, banner("Unparsed: " + d.error + ". Shown whole."), mdEl(d.content, d.path, selfHeading).el); add(side, citedByEl(d.cited_by)); return; }
     if (d.superseded_by.length) add(body, banner("Superseded: " + d.id + " → " + d.superseded_by.join(" → ") + ". The last is the record in force."));
@@ -1346,7 +1358,7 @@
     const d = res.body;
     const body = h("div", { class: "libmain" }), side = h("aside");
     add(main, libPage("memos", pageHead(d.title, h("span", null, h("span", { class: "mono" }, d.id), "  ", h("span", { class: "muted" }, d.date ? "first committed " + d.date : "not committed")),
-      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), h("div", { class: "libsplit" }, body, side)));
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), libSplit(body, side)));
     if (d.state) add(body, h("div", { class: "stateline mono small" }, Object.entries(d.state).map(([k, v]) => h("span", null, h("b", null, k), " " + v))));
     if (d.brief) add(body, h("p", { class: "small" }, h("b", null, "Brief: "), linkText(d.brief)));
     if (d.summary !== null) add(body, h("section", { class: "summary" }, h("h2", { class: "sec" }, "Decision summary"), mdEl(d.summary, d.path, selfHeading).el));
@@ -1424,7 +1436,7 @@
     if (!res.ok) { const page = libPage("schemas", pageHead("No such schema", h("span", { class: "mono" }, r.id))); add(main, page); libFail(page, res, "The schema"); return; }
     const d = res.body, t = L.schemaTable(JSON.parse(d.text)); // the file text keeps the authored order of properties (the response is key-sorted)
     const body = h("div", { class: "libmain" }), side = h("aside");
-    add(main, libPage("schemas", pageHead(t.title || d.id, h("span", { class: "mono" }, d.id), h("div", { class: "acts" }, pathRef(d.path))), h("div", { class: "libsplit" }, body, side)));
+    add(main, libPage("schemas", pageHead(t.title || d.id, h("span", { class: "mono" }, d.id), h("div", { class: "acts" }, pathRef(d.path))), libSplit(body, side)));
     add(body, t.description ? h("p", null, linkText(t.description)) : null, t.closed ? h("p", { class: "small muted" }, "No keys other than these are allowed.") : null, schemaRowsEl(t.rows));
     if (t.branches.length) add(body, h("h2", null, "Conditional parts"), branchesEl(t.branches));
     add(side, h("section", { class: "declared" }, h("h2", { class: "sec" }, "Declared by " + d.declared_by.length),
