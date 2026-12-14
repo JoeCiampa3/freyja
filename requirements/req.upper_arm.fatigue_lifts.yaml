@@ -1,0 +1,16 @@
+schema: requirement/1
+id: req.upper_arm.fatigue_lifts
+segment: seg.upper_arm
+kind: fatigue
+statement: >-
+  The upper arm survives the design-payload gravity sweep as its payload-lift cycling for the working life, with adr-0019's fatigue factor
+  and the arms' reliability.
+bound: carry
+address: data/characterization/upper_arm.json#/load_cases/static
+unit: N, N m
+source:
+  - {record: adr-0019, clause: D2, note: "arms, payload lifts: 1e6 cycles from 200 lifts a day; 95% reliability; Goodman factor 1.5"}
+  - {record: adr-0008, clause: D2}
+rationale: Where this block and the swing block both come within a factor of two of the limit on one member, adr-0019 D2 combines them by Miner's rule.
+verified_by: []
+status: proposed

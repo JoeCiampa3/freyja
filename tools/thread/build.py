@@ -162,6 +162,7 @@ class Build:
         self.input_hashes: dict = {}  # output path -> 12 hex
         self.graph_core = None
         self.sourcing: dict = {}  # load case id -> {sourcing, evidence: graded entries}
+        self.requirements: dict = {}  # req id -> requirement that passed every check (memo 120)
         self._evidence_src: dict = {}  # load case id -> addresses its grading read
         self._row_cells: dict = {}  # the address standing for a cited literature row -> its cells
         self._literature: dict = {}  # file -> its qualifying rows, or None when it cannot be read
@@ -297,6 +298,7 @@ class Build:
         self._validate_schemas()
         self._check_references()
         self._grade_evidence()
+        self._check_requirements()
         self._bind()
         self._check_stamps()
         self._check_csv_sources()
@@ -341,6 +343,47 @@ class Build:
                     self._err("ref-kind", f"{id}: superseded_by names {t}, a {self._kind(t)} (expected {r['kind']})", (id,))
                 elif t in self.recs and self.recs[t]["status"] == "superseded":
                     self._err("superseded-by", f"{id}: superseded_by names {t}, which is itself superseded", (id,))
+
+    # ---- requirements ---------------------------------------------------------------------
+
+    def _check_requirements(self):
+        """requirement/1 records (CONVENTIONS section 8; memo 120): the schema; `segment` a segment record and each `load_cases` entry a
+        load-case record; every source a decision clause that exists; the `address` resolving. An address into the thread's own derived
+        outputs is not supported yet: they are built after this check."""
+        s = self.store
+        v = st.validator("requirement-1.schema.json")
+        for id in sorted(s.requirements):
+            r, rel = s.requirements[id], s.requirement_files[id]
+            msg = st.schema_message(v, r)
+            if msg is not None:
+                self._err("requirement-schema", f"{rel}: {msg}", (id,))
+                continue
+            bad = []
+            for field, kind, targets in (("segment", "segment", [r["segment"]]), ("load_cases", "load_case", r.get("load_cases", []))):
+                for t in targets:
+                    if t not in self.known or self._kind(t) != kind:
+                        bad.append(f"{field} names {t}, which is not a {kind.replace('_', ' ')} record")
+            for m in bad:
+                self._err("requirement-ref", f"{rel}: {m}", (id,))
+            for c in r["source"]:
+                if "address" in c:
+                    if not self.resolve(c["address"])[0]:
+                        self._err("requirement-source", f"{rel}: source {self.why_unresolved(c['address'])}", (id,))
+                        bad.append(c)
+                    continue
+                d = next((x for x in s.decisions if x["id"] == c["record"]), None)
+                label = evidence.clause_label(c["clause"])
+                if d is None:
+                    self._err("requirement-source", f"{rel}: source cites {c['record']}, which is not a decision in {st.DECISIONS_DIR}/", (id,))
+                    bad.append(c)
+                elif not evidence.has_clause(s.decision_bodies[d["id"]], label):
+                    self._err("requirement-source", f"{rel}: source cites {c['record']} {c['clause']}, but {d['path']} carries no {label} label", (id,))
+                    bad.append(c)
+            if "address" in r and not self.resolve(r["address"])[0]:
+                self._err("requirement-address", f"{rel}: address {self.why_unresolved(r['address'])}", (id,))
+                bad.append(r["address"])
+            if not bad:
+                self.requirements[id] = r
 
     # ---- evidence -------------------------------------------------------------------------
 
@@ -825,7 +868,7 @@ class Build:
             paths[f"thread/dossiers/{id}.md"] = self._src[id] | {f"refs/{id}#"}  # the references are the dossier's alone, not the derived file's
         everything = set().union(*paths.values()) if paths else set()
         paths["thread/graph.json"] = everything
-        paths["thread/STATUS.md"] = everything
+        paths["thread/STATUS.md"] = everything | {f"{i}#" for i in self.requirements}
         self.sources = paths
         for path, srcs in paths.items():
             self.input_hashes[path] = addr.hash_value(sorted([a, self._source_hash(a)] for a in srcs))
