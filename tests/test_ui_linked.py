@@ -90,6 +90,24 @@ extra.reach = bar.contains(document.elementFromPoint(b.left + b.width / 2, b.top
     assert r["open"] and r["below"] and r["reach"], r
 
 
+def test_the_roadmap_page_takes_the_apps_tab_keys(tmp_path):
+    """Memo 122: the app's tab keys work on the roadmap page too, and g m means Harmonia there, not the map (m alone still opens the map).
+    The page is left through window.FreyjaLeave when a test sets it, so the test page stays."""
+    r = app_page(tmp_path, app_for(REPO), ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(300);
+const went = []; window.FreyjaLeave = (u) => went.push(u);
+key("8"); key("g"); key("m"); key("1"); key("2");
+extra.went = went;
+extra.map = !$("#map").hidden;
+extra.titles = $$("#appbar nav a").map((a) => a.title);
+key("m"); await sleep(100);
+extra.mapAfterM = !$("#map").hidden;
+""", page_path="/roadmap/", start="#/")
+    assert r["fails"] == [], r["fails"]
+    assert r["went"] == ["/#/harmonia", "/#/harmonia", "/#/home"] and not r["map"] and r["mapAfterM"], r
+    assert all(re.search(r": \d or g [a-z]$", t) for t in r["titles"]), r["titles"]
+
+
 def test_the_roadmap_page_follows_the_theme_chosen_in_the_app(tmp_path):
     """Memo 122: the roadmap page had only the system's theme. It now takes the one chosen with the app's button (stored as freyja.theme on the
     same origin), black included."""

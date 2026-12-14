@@ -135,6 +135,41 @@ def test_the_search_page(fx, tmp_path):
     assert out["checks"] == 7
 
 
+def test_every_tab_has_a_key(tmp_path):
+    """Memo 122 (Joe's edit list: a hotkey for each tab). 1 to 9 are the tabs in the bar's order, and g plus a letter does the same (the
+    Agents, Harmonia and Tools tabs had none). A key taken as a tab key is not also a page's key: g b on a Harmonia plan, where b alone
+    means back to the board, goes to the Body tab."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    script = r"""
+    await go("#/home");
+    const nav = $$("#nav > a").map((a) => [a.getAttribute("href"), a.title]);
+    check("each tab's link names its keys", nav.every(([, t], i) => t.includes(String(i + 1)) && /g [a-z]/.test(t)), nav);
+    const want = { "1": "#/home", "3": "#/thread", "4": "#/body", "5": "#/library/decisions", "6": "#/files", "7": "#/agents", "8": "#/harmonia" };
+    const got = {};
+    for (const [k, h] of Object.entries(want)) { await go("#/nowhere", 60); key(k); got[k] = location.hash; }
+    check("1 to 8 open the tabs (2, the roadmap, leaves the page)", Object.keys(want).every((k) => got[k] === want[k]), got);
+    await go("#/nowhere", 60); key("g"); key("a"); const ga = location.hash;
+    await go("#/nowhere", 60); key("g"); key("m"); const gm = location.hash;
+    check("g a and g m open Agents and Harmonia", ga === "#/agents" && gm === "#/harmonia", [ga, gm]);
+    await go("#/home", 100); key("9");
+    check("9 opens the Tools menu", $("#toolsmenu").open === true);
+    key("Escape");
+    await go("#/harmonia/bp.000000000000", 150); key("g"); key("b"); const gb = location.hash; location.hash = "#/home";
+    check("g b on a Harmonia plan goes to Body, not back to the board", gb === "#/body", gb);
+    await go("#/home", 100);
+    const own = document.createElement("div"); own.tabIndex = 0; document.body.append(own); own.focus();
+    own.addEventListener("keydown", (ev) => { if (ev.key === "3") ev.preventDefault(); });
+    key("3", own); const kept = location.hash; own.remove();
+    check("a focused control that takes a digit keeps it (the body view's 3)", kept === "#/home", kept);
+    const rows = $$("#keys tr").map((r) => r.textContent);
+    check("the key list names the new tabs", rows.some((t) => /g\s*a/.test(t) && /agents/i.test(t)) && rows.some((t) => /g\s*m/.test(t) && /harmonia/i.test(t)) && rows.some((t) => /1.*9/.test(t)), rows);
+    await sleep(300);
+    """
+    out = app_page(tmp_path, app_for(root), ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/agents"], script)
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 8
+
+
 def test_the_theme_button_cycles_through_a_true_black_theme(tmp_path):
     """Memo 122 (Joe's edit list): a true dark theme, black rather than the warm dark grey, as one more step of the theme button: system,
     light, dark, black, then back to the system's."""

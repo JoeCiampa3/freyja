@@ -1580,6 +1580,23 @@
 
   /* ---- keyboard, resize, tabs */
   function typing(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
+  // The app's tab keys (memo 122): a digit in the bar's order or g plus a letter; this page is 2 / g r. Tools (9, g o) is the app's menu.
+  const TABKEYS = [["1", "h", "/#/home"], ["2", "r", "/roadmap/"], ["3", "t", "/#/thread"], ["4", "b", "/#/body"], ["5", "l", "/#/library/decisions"],
+    ["6", "f", "/#/files"], ["7", "a", "/#/agents"], ["8", "m", "/#/harmonia"], ["9", "o", null]];
+  const leave = (u) => (window.FreyjaLeave || ((x) => { location.href = x; }))(u); // a test sets FreyjaLeave to stay on the page
+  let gAt = 0;
+  document.querySelectorAll("#appbar nav a").forEach((a) => {
+    const t = TABKEYS.find((x) => x[2] === a.getAttribute("href"));
+    if (t) a.title = a.textContent + ": " + t[0] + " or g " + t[1];
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || typing(ev.target)) return;
+    const chord = Date.now() - gAt < 1500;
+    gAt = 0;
+    const t = chord ? TABKEYS.find((x) => x[1] === ev.key) : TABKEYS.find((x) => x[0] === ev.key);
+    if (t) { ev.preventDefault(); ev.stopImmediatePropagation(); if (t[2] && t[2] !== "/roadmap/") leave(t[2]); return; } // 2 is this page; 9, the Tools menu, is the app's
+    if (ev.key === "g") { gAt = Date.now(); ev.preventDefault(); ev.stopImmediatePropagation(); }
+  });
   document.addEventListener("keydown", (ev) => {
     if (!S.state || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const k = ev.key;

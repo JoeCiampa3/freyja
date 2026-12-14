@@ -239,9 +239,24 @@
     el.querySelector("span").textContent = state === "on" ? "live" : state === "off" ? "offline" : "connecting";
   }
   function typing(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
-  const GO = { h: "#/home", t: "#/thread", b: "#/body", l: "#/library/decisions", f: "#/files" };
+  // Every tab has a key (memo 122): a digit in the bar's order, and g plus a letter. Tools (9, g o) opens its menu.
+  const TABKEYS = [["1", "h", "#/home"], ["2", "r", "/roadmap/"], ["3", "t", "#/thread"], ["4", "b", "#/body"], ["5", "l", "#/library/decisions"],
+    ["6", "f", "#/files"], ["7", "a", "#/agents"], ["8", "m", "#/harmonia"], ["9", "o", null]];
+  function goTab(to) {
+    if (to === null) { const m = $("toolsmenu"); m.open = true; const a = m.querySelector("a"); if (a) a.focus(); }
+    else if (to.startsWith("/")) location.href = to;
+    else location.hash = to;
+  }
+  function tabTitles() {
+    for (const a of document.querySelectorAll("#nav > a")) {
+      const k = TABKEYS.find((t) => t[2] === a.getAttribute("href"));
+      if (k) a.title = a.textContent + ": " + k[0] + " or g " + k[1];
+    }
+    const t = $("toolsmenu") && $("toolsmenu").querySelector("summary");
+    if (t) t.title = "Tools: 9 or g o";
+  }
   function onKey(ev) {
-    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return; // a focused control that took the key keeps it (the body's 3 is a view)
     if (ev.key === "Escape") {
       hidePeek();
       $("keys").hidden = true;
@@ -251,12 +266,15 @@
     if (typing(ev.target)) return;
     if (ev.key === "/") { ev.preventDefault(); $("q").focus(); $("q").select(); return; }
     if (ev.key === "?") { $("keys").hidden = !$("keys").hidden; return; }
-    if (ev.key === "g") { S.gAt = Date.now(); return; }
+    const taken = () => { ev.preventDefault(); ev.stopImmediatePropagation(); }; // a tab key is no page's key too (page listeners come later)
     if (Date.now() - S.gAt < 1500) {
       S.gAt = 0;
-      if (ev.key === "r") { location.href = "/roadmap/"; return; }
-      if (GO[ev.key]) { location.hash = GO[ev.key]; }
+      const t = TABKEYS.find((x) => x[1] === ev.key);
+      if (t) { taken(); goTab(t[2]); return; }
     }
+    if (ev.key === "g") { S.gAt = Date.now(); taken(); return; }
+    const d = TABKEYS.find((x) => x[0] === ev.key);
+    if (d) { taken(); goTab(d[2]); }
   }
 
   /* ---------------------------------------------------------------- the index and the known names */
@@ -2157,6 +2175,7 @@
     $("keys").addEventListener("click", (ev) => { if (ev.target === $("keys")) $("keys").hidden = true; });
     $("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") location.hash = L.routeFormat({ name: "search", q: $("q").value }); });
     document.addEventListener("keydown", onKey);
+    tabTitles();
     wirePeeks();
     window.addEventListener("hashchange", render);
     await loadIndex();
