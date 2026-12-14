@@ -1,0 +1,24 @@
+schema: requirement/1
+id: req.upper_arm.strength_falls
+segment: seg.upper_arm
+kind: strength
+statement: >-
+  The upper arm's column and elbow stop carry the three fall cases that strike it, at the 30 kN rating along each case's load line,
+  grounding the load around the joint bearings into the clavicle.
+bound: carry
+address: data/characterization/upper_arm.json#/load_cases/fall
+unit: N, N m
+load_cases: [lc.fall-hand-arm, lc.fall-hand-arm-backward, lc.fall-shoulder-lateral]
+source:
+  - {record: adr-0008, clause: D6, note: "D6(f): elbow stop and upper-arm column rated to 30 kN axial"}
+  - {record: adr-0025, clause: D7, note: "D7(e) load path and bypass; D7(g) shoulder-lateral is structural on the upper arm"}
+  - {record: adr-0037, clause: D5}
+  - {record: adr-0019, clause: D1, note: "D1(c): fall cases enter with adr-0037's factor and independent source"}
+rationale: >-
+  Each case is flagged independent_source_required, so a row on it is not closed on simulation magnitudes alone (adr-0019 D5). v1 makes
+  no tested fall-survival claim (adr-0036).
+verified_by: []
+open:
+  - {quantity: "the off-line moment on the shoulder mounts (adr-0008 D6(h))", waits_on: "the shoulder detail design (adr-0025 D7(e))"}
+  - {quantity: "a committed script for the 430 J backward energy (assumed equal to the forward case)", waits_on: "T2 of docs/briefs/ariadne/fall-inputs-brief.md"}
+status: proposed

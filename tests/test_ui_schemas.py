@@ -118,7 +118,8 @@ def test_the_catalog_and_requirements():
     t = (REPO / one["path"]).read_text(encoding="utf-8")
     assert one["front"] == yaml.safe_load(t.split("\n---", 1)[0][4:]) or one["front"] is not None
     req = get(app, "/api/library/requirements")
-    assert req["files"] == [] and req["records"] == []  # "none yet" until a req. file exists
+    want = sorted(f for f in tracked() if f.startswith("requirements/req.") and f.endswith(".yaml"))   # the upper arm's, memo 120
+    assert sorted(x["path"] for x in req["records"]) == want and len(want) >= 12
 
 
 CASES = r"""
@@ -180,4 +181,4 @@ extra.req = $(".sec-library").textContent;
         assert p["rows"] > 0 and p["names"] == top, (s["id"], p["names"][:10], top)
         assert p["declared"] == len(s["declared_by"]), s["id"]
     assert r["pages"]["thread-record/2"]["tabs"] >= 7  # one per kind's if/then
-    assert r["checks"] == len(get(app, "/api/library/checks")["checks"]) and r["catalog"] > 40 and "None yet" in r["req"]
+    assert r["checks"] == len(get(app, "/api/library/checks")["checks"]) and r["catalog"] > 40 and "req.upper_arm.elbow_travel" in r["req"]

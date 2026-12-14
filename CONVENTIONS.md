@@ -253,15 +253,24 @@ The machinery is `checks/checklib.py` (registry, context, waivers, `run_checks`)
 **Requirement** (`requirements/<id>.yaml`):
 
 ```yaml
-id: req.ankle.df_min        # illustrative
+schema: requirement/1
+id: req.upper_arm.elbow_travel  # req.<segment name>.<quantity>; the filename stem
+segment: seg.upper_arm          # a segment record
+kind: rom                       # rom | room | mass | interface | strength | fatigue | stiffness
 statement: <what must be true>
-value: 0
+bound: range                    # max | min | range | inside | at | carry
+address: data/characterization/upper_arm.json#/rom/mechanism   # or value: <number, [min, max] or text>; exactly one of the two
 unit: deg
-source: <citation, or run id for sim-derived>
+advisory: false                 # optional; true: reported, blocks nothing
+load_cases: []                  # optional; lc. records behind the demand
+source: [{record: adr-0008, clause: D4}]   # each a decision clause, or {address: <thread address>}; optional note
 rationale: <why>
-verified_by: [check.mjcf.rom_ankle]
-status: active              # active | superseded | waived
+verified_by: []                 # check ids; empty until the part's validation names them
+open: []                        # optional; [{quantity, waits_on}]
+status: proposed                # proposed | active | superseded | waived
 ```
+
+Schema `requirement/1`, `docs/schemas/requirement-1.schema.json` (memo 120). A requirement states a demand and carries no factor and no margin (adr-0019 D5). A value that already lives at an address is given by `address`, never typed; `value` is for Joe's own acceptance values stated only in decision prose. `fy thread build` checks every file in `requirements/`: the schema and the id equal to the filename stem (`requirement-schema`), `segment` and `load_cases` naming records of their kind (`requirement-ref`), every source resolving, a decision by its `D<n>` label as for evidence (`requirement-source`), and the address resolving (`requirement-address`); an address into `thread/derived/` is not supported yet. A record is created `proposed`; Joe makes it `active`. `thread/STATUS.md` lists the requirements that pass, and its inputs hash moves when one changes.
 
 **Decision** (`decisions/NNNN-slug.md`):
 

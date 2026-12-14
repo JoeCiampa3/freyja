@@ -25,6 +25,7 @@ from . import addr
 RECORDS_DIR = "thread/records"
 STAMPS_DIR = "thread/stamps"
 DECISIONS_DIR = "decisions"
+REQUIREMENTS_DIR = "requirements"  # requirement/1 records, one file per id (CONVENTIONS section 8; memo 120)
 SNAPSHOT_PATH = "params/snapshot.csv"
 MODEL_PATH = "sim/models/freyja.xml"
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "docs" / "schemas"  # the schemas ship with the library, not with a fixture root
@@ -180,6 +181,8 @@ class Store:
     stamp_dirs: set = field(default_factory=set)
     decisions: list = field(default_factory=list)  # [{id, status, links, path}]
     decision_bodies: dict = field(default_factory=dict)  # decision id -> the text after its front matter (evidence checks clause labels in it)
+    requirements: dict = field(default_factory=dict)  # req id -> authored requirement (plain JSON), as read; build.py checks it
+    requirement_files: dict = field(default_factory=dict)  # req id -> repo-relative path
 
     def edited(self) -> "Store":
         """A deep copy for the in-memory what-if."""
@@ -194,6 +197,7 @@ def load(root) -> Store:
     _load_model(s)
     _load_stamps(s)
     _load_decisions(s)
+    _load_requirements(s)
     return s
 
 
@@ -294,6 +298,30 @@ def _load_decisions(s: Store):
         links = front.get("links") or []
         s.decisions.append({"id": front["id"], "status": front["status"], "links": [str(x) for x in links] if isinstance(links, list) else [], "path": rel})
         s.decision_bodies[front["id"]] = body
+
+
+def _load_requirements(s: Store):
+    """Every requirements/*.yaml as a plain-JSON mapping. A file that does not parse, is not a mapping, or whose id is not its filename
+    stem is a `requirement-schema` error and is not loaded; the schema and every other rule are build.py's."""
+    base = s.root / REQUIREMENTS_DIR
+    if not base.is_dir():
+        return
+    for p in sorted(base.glob("*.yaml")):
+        rel = p.relative_to(s.root).as_posix()
+        try:
+            doc = yaml.load(p.read_text(encoding="utf-8"), Loader=_YAML_LOADER)
+        except (yaml.YAMLError, UnicodeDecodeError) as e:
+            s.issues.append(error("requirement-schema", f"{rel}: not readable YAML: {str(e).splitlines()[0]}", (p.stem,)))
+            continue
+        if not isinstance(doc, dict):
+            s.issues.append(error("requirement-schema", f"{rel}: a requirement is a YAML mapping", (p.stem,)))
+            continue
+        doc = normalise(doc)
+        if doc.get("id") != p.stem:
+            s.issues.append(error("requirement-schema", f"{rel}: the id {doc.get('id')!r} differs from the filename stem {p.stem!r}", (p.stem,)))
+            continue
+        s.requirements[p.stem] = doc
+        s.requirement_files[p.stem] = rel
 
 
 def _read_decision(p: Path) -> tuple:

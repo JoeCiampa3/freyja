@@ -1,0 +1,17 @@
+schema: requirement/1
+id: req.upper_arm.mass_max
+segment: seg.upper_arm
+kind: mass
+statement: >-
+  Everything housed in one upper arm weighs no more than the segment's current mass target, the thread's mass budget for seg.upper_arm.
+  The target is not frozen: it moves as real parts are placed, aiming for the human value while humanlike kinetics are kept.
+bound: max
+address: snapshot#/upper_arm_right_mass
+unit: kg
+source:
+  - {address: "snapshot#/upper_arm_right_mass", note: "the sheet's 'MuJoCo Reference'!B19; ADR 0002 rule 2: total mass is a target, not a lock"}
+rationale: >-
+  The sim, the load cases and the swing inertias are built on this mass; a heavier arm moves every one of them. The thread's budget
+  already compares claims with it (thread/STATUS.md, Budgets).
+verified_by: []
+status: proposed

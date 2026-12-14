@@ -1,0 +1,18 @@
+schema: requirement/1
+id: req.upper_arm.wrist_deflection
+segment: seg.upper_arm
+kind: stiffness
+statement: >-
+  Under the design payload and the hand's reserved mass at the wrist interface, plus the arm's own weight at the worst pose, the upper-arm
+  and forearm members together deflect the wrist interface by no more than 1 mm, joints rigid.
+bound: max
+value: 1.0
+unit: mm
+advisory: true
+source:
+  - {record: adr-0019, clause: D3}
+rationale: >-
+  About 0.11 deg over the 0.515 m reach. No member gets an authored share; the upper arm's spec carries the deflection and rotation at
+  its elbow interface that the chain model gives. Advisory: reported, blocks nothing.
+verified_by: []
+status: proposed

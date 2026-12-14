@@ -18,7 +18,7 @@ from pathlib import Path
 from . import addr, build
 from . import store as st
 
-FIXED_DIRS = (st.RECORDS_DIR, st.STAMPS_DIR, st.DECISIONS_DIR, "roadmap/nodes")
+FIXED_DIRS = (st.RECORDS_DIR, st.STAMPS_DIR, st.DECISIONS_DIR, st.REQUIREMENTS_DIR, "roadmap/nodes")
 FIXED_FILES = (st.SNAPSHOT_PATH, st.MODEL_PATH, "checks/joint_polarity.yaml", "sim/scripts/pre_processor.py")
 GENERATED_DIRS = ("thread/derived", "thread/dossiers")
 GENERATED_FILES = ("thread/graph.json", "thread/STATUS.md")
