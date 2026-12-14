@@ -19,6 +19,7 @@ NOT_TREE = ("docs/STATE.md", "docs/memos/")  # what fy state's tree key leaves o
 CURRENT_BRIEF = re.compile(r"^Current (\w+) brief: `([^`]+)`", re.M)
 SUMMARY_HEADING = "## Decision summary"
 COMMITS_SHOWN = 15  # the brief
+RECENT_MEMOS = 5  # the newest memos on the builder card (memo 122)
 
 
 def state_line(text: str):
@@ -87,8 +88,12 @@ def digest(app) -> dict:
     memos = app.peeks.memos()
     newest = max(memos, key=memo_order) if memos else None
     newest_text = text(memos[newest]) if newest else None
+    recent = []  # the builder card: the newest memos, newest first (memo 122)
+    for m in sorted(memos, key=memo_order, reverse=True)[:RECENT_MEMOS]:
+        recent.append({"id": m, "path": memos[m], "title": peek.first_heading(text(memos[m]) or "") or m})
     out["standing"] = {"state": st, "state_date": state_date, "head": idx.head, "changed_since_state": {"count": len(changed), "files": changed[:20]},
-                       "briefs": briefs, "newest_memo": {"id": newest, "path": memos[newest], "title": peek.first_heading(newest_text) or newest} if newest else None}
+                       "briefs": briefs, "newest_memo": {"id": newest, "path": memos[newest], "title": peek.first_heading(newest_text) or newest} if newest else None,
+                       "recent_memos": recent}
 
     rm = app.roadmap.backend.snapshot().rm
     if rm is not None:

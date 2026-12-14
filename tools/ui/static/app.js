@@ -1489,7 +1489,7 @@
   function group(title, items, empty) { return items && items.length ? h("div", { class: "group" }, h("h2", { class: "sec" }, title + "  ", h("span", { class: "muted" }, String(items.length))), h("ul", { class: "lines" }, items)) : null; }
 
   VIEWS.home = async (main, r, live) => {
-    const [res, pinsRes] = await Promise.all([api("/api/ui/home"), api("/api/pins")]);
+    const [res, pinsRes, agentsRes] = await Promise.all([api("/api/ui/home"), api("/api/pins"), api("/api/ui/agents")]);
     if (!live()) return;
     const d = res.body;
     if (!res.ok || !d) { add(main, section("sec-home", banner("The front door did not load: " + ((d && d.error) || res.status)))); return; }
@@ -1576,8 +1576,45 @@
     add(p4, h("div", { class: "group" }, h("h2", { class: "sec" }, "Starred here"), st_.length ? h("ul", { class: "lines" }, st_.map((k) => line(S.known.paths.has(k) ? pathRef(k) : idRef(k), h("button", { type: "button", class: "copy", title: "Unstar", onclick: () => { setStar(k, false); render(); } }, "✕"))))
       : h("p", { class: "empty" }, "None. Star a file from its page; stars stay in this browser.")));
 
-    add(grid, h("div", { class: "col" }, p1, p3), h("div", { class: "col" }, p2, p4)); // two columns, each its own stack: a long panel never leaves a gap beside it
+    add(grid, h("div", { class: "col" }, p1, p3), h("div", { class: "col" }, p2), h("div", { class: "col agentscol" }, agentsPanel(st, agentsRes), p4)); // each column its own stack: a long panel never leaves a gap beside it
   };
+
+  /** Home's third column (memo 122): what each agent role is doing, from the same refs as the Agents tab, with links to it. */
+  function agentsPanel(st, res) {
+    const p = h("section", { class: "panel agents", "aria-label": "Agents" },
+      h("h2", null, "Agents", h("span", { class: "n" }, h("a", { href: "#/agents" }, "the Agents tab →"))));
+    const role = (name, what, charter, ...body) => h("div", { class: "role", "data-role": name.toLowerCase() },
+      h("h3", null, h("a", { href: L.routeFormat({ name: "files", path: charter }) }, name), h("span", { class: "muted small" }, " · " + what)), ...body);
+    const d = res && res.ok ? res.body : null;
+    const goals = d ? d.goals : [], audit = d && d.audits.length ? d.audits.reduce((a, b) => (b.age_s < a.age_s ? b : a)) : null; // the newest audit branch
+    const memos = st.recent_memos || (st.newest_memo ? [st.newest_memo] : []);
+    const verdictText = (v) => ["upheld", "weakened", "refuted", "untested", "none"].filter((k) => v && v[k]) // the server's JSON sorts keys
+      .map((k) => v[k] + " " + (k === "none" ? "without a verdict" : k)).join(" · ") || "no approach yet";
+    add(p, h("div", { class: "roles" },
+      role("Hephaestus", "builder", "docs/agents/hephaestus.md",
+        h("ul", { class: "lines" }, st.briefs.map((b) => line(h("span", { class: "muted small" }, b.track), b.tracked ? pathRef(b.path) : h("span", { class: "mono small" }, b.path + " (not tracked)")))),
+        memos.length ? h("ul", { class: "lines memos" }, memos.map((m) => line(idRef(m.id), h("span", { class: "small" }, m.title)))) : h("p", { class: "empty" }, "No memo yet.")),
+      role("Daedalus", "researcher", "docs/agents/daedalus.md",
+        !d ? h("p", { class: "empty" }, "The goal branches did not load.") : goals.length ? h("ul", { class: "lines" }, goals.map((g) => line(
+          h("a", { href: "#/agents/" + g.goal, "data-goal": g.goal }, g.goal), h("span", { class: "pill" }, g.phase || "no phase"),
+          h("span", { class: "muted small" }, (g.rounds === null || g.rounds === undefined ? "" : g.rounds + " rounds · ") + g.approaches + " approaches · " + g.age),
+          g.problems.length ? h("b", { class: "bad small" }, g.problems.length + " problem" + (g.problems.length > 1 ? "s" : "")) : null)))
+          : h("p", { class: "empty" }, "No exp/daedalus-* branch here.")),
+      role("Athena", "referee", "docs/agents/athena.md",
+        !d ? h("p", { class: "empty" }, "The goal branches did not load.") : goals.length ? h("ul", { class: "lines" }, goals.map((g) => line(
+          h("a", { href: "#/agents/" + g.goal }, g.goal), h("span", { class: "small" }, verdictText(g.verdicts)),
+          g.models && g.models.athena ? h("span", { class: "muted small" }, "on " + g.models.athena) : null)))
+          : h("p", { class: "empty" }, "Nothing to referee.")),
+      role("Heimdall", "auditor", "docs/agents/heimdall.md",
+        !d ? h("p", { class: "empty" }, "The audit branches did not load.") : audit ? [
+          h("p", { class: "small" }, h("a", { href: audit.file ? "#/agents/file?ref=" + encodeURIComponent(audit.branch) + "&path=" + encodeURIComponent(audit.file) : "#/agents", "data-audit": audit.branch }, audit.branch),
+            " ", h("span", { class: "pill" }, audit.merged ? "merged" : "open"), h("span", { class: "muted" }, " · " + audit.total + " ranked findings · " + audit.age)),
+          audit.findings.length ? h("ol", { class: "lines small findings" }, audit.findings.slice(0, 3).map((f) => h("li", null, h("b", null, f.severity), " ", linkText(String(f.location).replace(/`/g, "")),
+            h("span", { class: "muted" }, " · " + f.owner)))) : null]
+          : h("p", { class: "empty" }, "No audit/* branch here."))),
+      d ? h("p", { class: "small muted" }, "As this clone's remote-tracking refs have them; to update: ", cmd(d.fetch)) : null);
+    return p;
+  }
 
   /* ---------------------------------------------------------------- Files (T5) */
   const FILES = { open: new Set(), recent: null, schemas: new Map(), treeScroll: 0 };

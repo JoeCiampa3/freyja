@@ -145,6 +145,9 @@ def test_the_home_digest_agrees_with_its_sources_on_a_fixture(fx):
     assert d["standing"]["thread"]["rework"] == 3 and len(d["needs"]["rework"]) == 3  # the fixture's stale, drifted and unknown items
     assert d["standing"]["changed_since_state"]["count"] == 3  # the three notes after the STATE commit
     assert d["needs"]["decision_summary"]["memo"] == "memo3" and d["needs"]["decision_summary"]["markdown"].startswith("- **What this means.**")
+    recent = d["standing"]["recent_memos"]  # memo 122: the home page's builder card lists the newest memos
+    assert [m["id"] for m in recent] == ["memo3", "memo2", "memo1"] and recent[0] == d["standing"]["newest_memo"]
+    assert [m["title"] for m in recent[1:]] == ["Memo 2", "Memo 1"]
     assert all(x["command"].startswith("python tools/fy thread stamp ") for x in d["needs"]["rework"])
     assert app.handle("GET", "/api/ui/home", HOST).body == app.handle("GET", "/api/ui/home", HOST).body  # stable for a given tree
 

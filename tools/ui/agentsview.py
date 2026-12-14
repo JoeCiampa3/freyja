@@ -28,6 +28,7 @@ PATTERNS = (REMOTE + GOAL_BRANCH + "*", REMOTE + AUDIT_BRANCH + "*")
 GIT_SUBCOMMANDS = ("for-each-ref", "show", "rev-parse", "log", "rev-list")  # read-only; _git refuses any other
 FETCH_HINT = "python tools/fy agents fetch"
 TOP = 10  # an audit's findings shown in the list: the charter's top ten
+VERDICTS = ("upheld", "weakened", "refuted", "untested")  # docs/schemas/agent-status-1.schema.json, $defs.verdict
 SHOW_MAX = 1 << 20  # bytes: the largest file the show route returns
 GOAL_ID = re.compile(r"^dg-[0-9]{3}-[a-z0-9-]+$")
 BRANCH_NAME = re.compile(r"^(exp/daedalus-dg-[0-9]{3}-[a-z0-9-]+|audit/[A-Za-z0-9._-]+)$")
@@ -219,8 +220,14 @@ def list_doc(root, now: float | None = None) -> dict:
             goal = info["branch"][len(GOAL_BRANCH):]
             d, problems = _load_status(root, info, goal)
             dd = d if isinstance(d, dict) else {}
+            aps = [a for a in dd.get("approaches") or [] if isinstance(a, dict)]
+            verdicts = dict.fromkeys(VERDICTS + ("none",), 0)  # Athena's word on each approach, for the home page's cards (memo 122)
+            for a in aps:
+                v = a.get("athena")
+                verdicts[v if v in VERDICTS else "none"] += 1
             goals.append({**_dated(info, now), "goal": goal, "title": dd.get("title"), "phase": dd.get("phase"),
-                          "rounds": dd.get("rounds"), "approaches": len(dd.get("approaches") or []), "problems": problems})
+                          "rounds": dd.get("rounds"), "approaches": len(dd.get("approaches") or []), "problems": problems,
+                          "verdicts": verdicts, "models": dd.get("models") if isinstance(dd.get("models"), dict) else {}})
         else:
             audits.append(_dated(_audit_summary(root, info), now))
     return {"goals": goals, "audits": audits, "fetch": FETCH_HINT}

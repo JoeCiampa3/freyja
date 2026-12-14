@@ -135,6 +135,31 @@ def test_the_search_page(fx, tmp_path):
     assert out["checks"] == 7
 
 
+def test_the_home_page_has_a_column_for_the_agent_team(tmp_path):
+    """Memo 122 (Joe's edit list): on a wide screen the front door has a third column showing what each role is doing (Hephaestus's briefs and
+    newest memos, Daedalus's goals, Athena's verdicts, Heimdall's newest audit), each linking into the Agents tab."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    script = r"""
+    await go("#/home");
+    const cols = $$(".sec-home .grid4 > .col").map((c) => c.getBoundingClientRect());
+    check("three columns side by side on a 2560 px screen", cols.length === 3 && Math.abs(cols[0].top - cols[2].top) < 2 && cols[0].left < cols[1].left && cols[1].left < cols[2].left, cols.map((b) => [b.left, b.top]));
+    check("the page is not capped at 1500 px", $(".sec-home").getBoundingClientRect().width > 2000, $(".sec-home").getBoundingClientRect().width);
+    const roles = $$(".sec-home .agentscol .role").map((r) => r.dataset.role);
+    check("the four roles, in the team's order", roles.join() === "hephaestus,daedalus,athena,heimdall", roles);
+    const dae = $(".sec-home .role[data-role=daedalus]");
+    check("Daedalus lists each goal, linked to its page", $$(".sec-home .role[data-role=daedalus] a[data-goal]").map((a) => a.getAttribute("href")).join() === "#/agents/" + D.good + ",#/agents/" + D.bad && dae.textContent.includes("p3-review"));
+    check("a goal that fails its status check says so", / problems?/.test(dae.querySelector("b.bad") ? dae.querySelector("b.bad").textContent : ""), dae.textContent);
+    const ath = $(".sec-home .role[data-role=athena]");
+    check("Athena's verdicts and model per goal", ath.textContent.includes("1 upheld · 1 without a verdict") && ath.textContent.includes("on opus"), ath.textContent);
+    const hei = $(".sec-home .role[data-role=heimdall]");
+    check("Heimdall's newest audit opens in the Agents tab, with its top three findings", hei.querySelector("a[data-audit='audit/1']").getAttribute("href") === "#/agents/file?ref=audit%2F1&path=" + encodeURIComponent("docs/audits/audit1-baseline.md") && hei.querySelectorAll("ol.findings li").length === 3 && hei.textContent.includes("12 ranked findings"), hei.textContent);
+    check("the column links to the Agents tab", $(".sec-home .agentscol a[href='#/agents']"));
+    """
+    out = app_page(tmp_path, app_for(root), ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/agents"], script, data={"good": GOOD, "bad": BAD}, size=(2560, 1440))
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 9
+
+
 def test_the_agents_tab(tmp_path):
     """Brief 2, T8 and G-B1 (fixture half): the list, a goal with its approaches table, findings and questions, a goal that fails the status
     check shown with its problems, the audit's top findings, and a file at a ref."""
