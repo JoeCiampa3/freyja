@@ -23,6 +23,10 @@ Written by `package/scripts/sheaf.py` (no hand editing). Sheaf 12 mm [design], b
 | D_keyed | 12.5 | L1, T12 | yes | no | 0.25 |
 | B | 12.0 | every joint | yes | no | 0.00 |
 | K | 0.0 | every joint | no | no | -6.00 |
+| D_keyed_core | 13.0 | every tube bore | yes | no | 0.50 |
+| B_custom_core | 13.0 | every tube bore | yes | no | 0.50 |
+
+Core variants: tube 16 x 13 mm; print wall to the canal (mm): T10 5.25, T11 5.25, T12 3.25, L1 3.25, L2 4.25, L3 5.75, L4 7.00, L5 10.75; under 3 mm: none. no liner fits inside a 13 mm bore with a 12 mm sheaf (0.5 mm radial): the tube bore is the liner; deburr and chamfer the tube mouths.
 
 Canal route: 10.7 mm at L2 (passes 12 mm: False). Level canals (section, smaller of upper and lower): T9/10 13.6, T10/11 13.6, T11/12 13.6, T12/L1 12.7, L1/2 12.7, L2/3 14.0, L3/4 14.8, L4/5 17.0, L5/S1 12.5.
 

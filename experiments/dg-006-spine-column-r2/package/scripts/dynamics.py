@@ -46,6 +46,19 @@ MODEL (every assumption listed; first-order, linear, one axis at a time)
     every frequency), the tube-mouth friction (round 1 C2/C22), the soft tissue and skin, the pelvis's own motion coupling (translation
     with rotation), rate dependence of the urethane, nonlinearity of the disc and Hertz laws beyond their tangent at the operating squeeze.
 10. Noise (D12): a qualitative table drafted from the mechanics; every row is tagged `qualitative`.
+11. Full-solve block (third pass, `full_solve`): the held stiffnesses that column.py's full solver reports at each design point
+    (design_points.<name>.detail: held_stiffness_nm_per_deg fe_couple (the smaller of forward and back), side_couple, fe_walking_profile,
+    held_axial_stiffness_n_per_mm) and, from leadcheck.json, the same quantities with T9/10..L2/3 sealed (walking configuration) and for
+    the carried columns. The frozen-share blocks above stay as the second row. Loss: the frozen-share model's dissipated-energy ratio
+    eta_on_K of the same family (energy split assumed unchanged; [design]); zeta = eta_on_K K / (2 K_net). f_n pitch from fe_couple, roll
+    from side_couple, axial from the held axial stiffness with the mass above. Walking response: the sealed configuration's walking-profile
+    stiffness (block rotation per N m of the walking p95 profile at the LSJ), amplitude = M_lsj / (K_wp - m g h) x DMF(step frequency,
+    f_n and zeta of the sealed couple stiffness); the unsealed figure beside it. Selection: the K row uses the cable count that passes
+    (design point K_3x4) and the solver's 2/2/1 design point beside it; the frozen-share K model also takes K_3x4's group stiffness.
+12. Yaw (full-solve block): per level k_i = disc torsion (column.json torsion_nm_per_rad, D_keyed only) + sum over tendons T r_i^2 / h_i
+    (a tendon of tension T at radius r over a level of height h resists twist by T r^2 / h; r = the group lever, side tendons at their
+    lever, standing preload), levels in series. B's ring and pivot and K's crown add no number here (B ring torsion not computed; the
+    pivot and crown hold twist only by friction): those rows are lower bounds and say so.
 """
 from __future__ import annotations
 
@@ -221,12 +234,17 @@ def pick_primary(variants):
     return out
 
 
-def build_model(name, v, col, lvls, preload_scale=1.0):
+def build_model(name, v, col, lvls, preload_scale=1.0, k_actual=True):
     """Per-level data for the frozen-share model at the variant's design preload (times preload_scale)."""
     fam = family_of(name, v)
     n = len(lvls)
     notes = []
     k = col["constants"]["group_stiffness_n_per_mm"]
+    if fam == "K" and k_actual:
+        kk = (((col.get("design_points") or {}).get("K_3x4") or {}).get("detail") or {}).get("retention_inputs", {}).get("group_stiffness_n_per_mm")
+        if kk:
+            k = kk
+            notes.append("K group stiffness from design_points.K_3x4 (the cable count that passes G5; third pass)")
     kb, kf, ks = float(k["back"]), float(k["front"]), float(k["side"])
     pre = {g: float(x) * preload_scale for g, x in v["design"]["preload"].items()}
     N = pre["back"] + pre["front"] + 2 * pre["side"]
@@ -550,7 +568,18 @@ def analyse(name, v, col, lvls, inr, rev, full=True):
                 e["override_note"] = "column.json held stiffness present; this block keeps the derived value, the json value is recorded in stiffness_source"
             blk[f"eta_pu_{el}"] = e
         if sc == 1.0:
-            blk["table_check"] = table_check(md, v, col, lvls)
+            if md["family"] == "K":                       # column.json's frozen-share nod table is at the 2/2/1 cable count: compare like for like
+                mk = build_model(name, v, col, lvls, sc, k_actual=False)
+                blk["table_check"] = table_check(mk, v, col, lvls)
+                blk["table_check"]["K_this_script_same_cables_nm_per_rad"] = rot(mk, "fe")["K_nm_per_rad"]
+                tc = blk["table_check"]
+                if tc.get("available"):
+                    tc["like_for_like_within_2pct"] = abs(tc["K_this_script_same_cables_nm_per_rad"] / tc["K_from_table_nm_per_rad"] - 1) <= 0.02
+                tc["available_at_same_cables"] = tc.get("available", False)
+                tc["available"] = False                     # the K blocks below are at K_3x4's cable count, not the table's
+                tc["why"] = "column.json's frozen-share nod table is at 2/2/1 cables; the K blocks use K_3x4's cable count (compared like for like here)"
+            else:
+                blk["table_check"] = table_check(md, v, col, lvls)
             if hs:
                 blk["json_held_stiffness_nm_per_deg"] = hs[1]
             if ha:
@@ -570,6 +599,101 @@ def analyse(name, v, col, lvls, inr, rev, full=True):
     else:
         out["yaw"] = {"skipped": "no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated"}
     return out
+
+
+def _hs_pick(hs):
+    """(pitch couple, roll couple, pitch walking profile) in N m/deg from a held_stiffness_nm_per_deg dict; pitch = the smaller direction."""
+    fe = hs["fe_couple"]
+    wp = hs["fe_walking_profile"]
+    return min(fe["back"], fe["forward"]), float(hs["side_couple"]), min(wp["back"], wp["forward"])
+
+
+LVLS_CACHE = {}
+
+
+def yaw_of(lvls, pre, levers, torsion=None):
+    """Rule 12: per level disc torsion + tendon geometric twist stiffness, levels in series (N m/rad)."""
+    ks = []
+    for i in range(len(lvls)):
+        h = lvls[i]["pitch_below"] or lvls[i - 1]["pitch_below"]
+        kt = (pre["back"] * levers["back"][i] ** 2 + pre["front"] * levers["front"][i] ** 2 + 2 * pre["side"] * levers["side"][i] ** 2) / h / 1000.0
+        kd = float(torsion[i]) if torsion else 0.0
+        ks.append(kt + kd)
+    return 1.0 / sum(1.0 / x for x in ks), ks
+
+
+def full_row(label, hs_u, hax, hs_s, pre, levers, torsion, inr, rev, eta_on_k, note):
+    mgh = inr["mass_kg"] * cv("g") * inr["com_above_lsj_m"]
+    kp, kr, kwp = _hs_pick(hs_u)
+    out = {"label": label, "note": note, "preload_n": pre, "pitch_couple_nm_per_deg": kp, "roll_couple_nm_per_deg": kr,
+           "pitch_walking_profile_nm_per_deg": kwp, "axial_n_per_mm": hax}
+    r2d = 180.0 / math.pi
+    fe_mode = rev["largest_by_axis_and_bound"][f"fe_{cv('walk_bound')}"]["mode"]
+    m_lsj = rev["modes"][fe_mode]["reversal"]["fe"][cv("walk_bound")]["lsj_range_nm"][1]
+    for el in ("low", "high"):
+        ek = eta_on_k[el]
+        blk = {}
+        for ax, kdeg, I in (("pitch", kp, inr["I_pitch_kgm2"]), ("roll", kr, inr["I_roll_kgm2"])):
+            K = kdeg * r2d
+            Kn = K - mgh
+            blk[ax] = {"K_nm_per_rad": K, "K_net_nm_per_rad": Kn, "f_n_hz": math.sqrt(Kn / I) / (2 * math.pi) if Kn > 0 else None,
+                       "zeta": ek[ax] * K / (2 * Kn) if Kn > 0 else None}
+        Ka = hax * 1000.0
+        blk["axial"] = {"K_n_per_mm": hax, "f_n_hz": math.sqrt(Ka / inr["mass_kg"]) / (2 * math.pi), "zeta": ek["axial"] / 2}
+        for cfg, hs in (("unsealed", hs_u), ("sealed", hs_s)):
+            if hs is None:
+                continue
+            kc, _, kw = _hs_pick(hs)
+            Kc, Kw = kc * r2d - mgh, kw * r2d - mgh
+            if Kc <= 0 or Kw <= 0:
+                blk[f"walk_{cfg}"] = {"skipped": "K_net <= 0"}
+                continue
+            fn = math.sqrt(Kc / inr["I_pitch_kgm2"]) / (2 * math.pi)
+            z = ek["pitch"] * kc * r2d / (2 * Kc)
+            d = dmf(cv("step_hz") / fn, z)
+            blk[f"walk_{cfg}"] = {"mode": fe_mode, "lsj_nm": m_lsj, "f_n_hz": fn, "zeta": z, "dmf": d, "amplitude_deg": math.degrees(m_lsj / Kw * d),
+                                  "walking_profile_nm_per_deg": kw, "couple_nm_per_deg": kc}
+        out[f"eta_pu_{el}"] = blk
+    if hs_s is not None:
+        out["sealed_pitch_couple_nm_per_deg"], out["sealed_roll_couple_nm_per_deg"], out["sealed_pitch_walking_profile_nm_per_deg"] = _hs_pick(hs_s)
+    ky, per = yaw_of(LVLS_CACHE["lvls"], pre, levers, torsion)
+    out["yaw"] = {"K_nm_per_rad": ky, "K_nm_per_deg": ky / r2d, "f_n_hz": math.sqrt(ky / inr["I_yaw_kgm2"]) / (2 * math.pi),
+                  "per_level_nm_per_rad": per, "disc_torsion_included": bool(torsion), "lower_bound": not bool(torsion), "rule": "docstring 12"}
+    return out
+
+
+def full_solve(col, inr, rev, lvls, fam_out):
+    """Rules 11 and 12: rows per design point (column.json) and per carried column (leadcheck.json, if present)."""
+    LVLS_CACHE["lvls"] = lvls
+    lc_p = DATA / "leadcheck.json"
+    lc = load(lc_p) if lc_p.exists() else {}
+    j1 = (lc.get("job1_walking_sealed") or {}).get("families", {})
+    eta = {}
+    for f, r in fam_out.items():
+        eta[f] = {el: {"pitch": r["sized"][f"eta_pu_{el}"]["pitch"]["eta_on_K"] or 0.0, "roll": r["sized"][f"eta_pu_{el}"]["roll"]["eta_on_K"] or 0.0,
+                       "axial": r["sized"][f"eta_pu_{el}"]["axial"]["taut"]["eta_eff"]} for el in ("low", "high")}
+    rows = {}
+    for name in ("D_keyed", "B", "K", "K_3x4"):
+        dp = (col.get("design_points") or {}).get(name)
+        if not dp or name[0] not in eta:
+            continue
+        det = dp["detail"]
+        hs_s = ((j1.get(name) or {}).get("held_stiffness") or {}).get("sealed", {}).get("held_stiffness_nm_per_deg")
+        note = {"K": "solver design point, 2/2/1 cables (cables fail G5)", "K_3x4": "K with the cable count that passes (3 per group)"}.get(name, "second-pass design point")
+        rows[name] = full_row(name, det["held_stiffness_nm_per_deg"], det["held_axial_stiffness_n_per_mm"], hs_s, dp["preload"], det["levers"],
+                              det.get("torsion_nm_per_rad"), inr, rev, eta[name[0]], note)
+    for name, fam in (("D_keyed_core", "D"), ("B_custom_core", "B")):
+        c = (lc.get("carried") or {}).get(name)
+        if not c or fam not in eta:
+            continue
+        lev = c.get("levers_mm")
+        if not lev:
+            continue
+        tor = c.get("torsion_nm_per_rad") if fam == "D" else None
+        hu, hsl = c["held_stiffness_unsealed"], c["held_stiffness_sealed"]
+        rows[name] = full_row(name, hu["held_stiffness_nm_per_deg"], hu["held_axial_stiffness_n_per_mm"], hsl["held_stiffness_nm_per_deg"], c["preload"],
+                              lev, tor, inr, rev, eta[fam], "leadcheck.json carried column")
+    return {"rows": rows, "rule": "docstring 11 and 12", "leadcheck_json_used": bool(lc)}
 
 
 def sensitivity(name, v, col, lvls, inr):
@@ -641,6 +765,10 @@ def compute():
         r["selected_because"] = why
         r["sensitivity"] = sensitivity(nm, variants[nm], col, lvls, inr)
         fam_out[f] = r
+    fs = full_solve(col, inr, rev, lvls, fam_out)
+    for f, dpn in (("D", "D_keyed"), ("B", "B"), ("K", "K_3x4")):
+        if f in fam_out and dpn in fs["rows"]:
+            fam_out[f]["yaw_full_solve"] = {**fs["rows"][dpn]["yaw"], "design_point": dpn}
     others = {}
     for nm in sorted(variants):
         v = variants[nm]
@@ -657,6 +785,7 @@ def compute():
     return {"schema": "dg-006-dynamics/1", "constants": C, "eta_pu": {"low": ETA_PU["low"], "high": ETA_PU["high"],
             "from_rebound": [cv("rebound_high"), cv("rebound_low")], "tag": "derived/recalled: tan delta unsourced"},
             "inertia": inr, "levels": [lv["level"] for lv in lvls], "first_moving_level": first, "families": fam_out, "other_variants": others,
+            "full_solve": fs,
             "noise": noise(inr, lvls),
             "outside_estimate": ["the drives' own impedance: the shafts are 'held' by actuators; gearbox, belt and controller compliance in series lower every frequency here",
                                  "tube-mouth friction (round 1 C2/C22: 6.5 to 17 % of tension) as a damper",
@@ -766,8 +895,30 @@ def tables(o):
         rows = [[nm, x.get("family", "-"), fmt(x.get("axial_taut_f_n_hz"), 1), fmt(x.get("axial_joints_alone_f_n_hz"), 1), fmt(x.get("pitch_f_n_hz"), 2), fmt(x.get("roll_f_n_hz"), 2),
                  fmt(x.get("pitch_zeta_low"), 3), fmt(x.get("pitch_zeta_high"), 3)] for nm, x in o["other_variants"].items()]
         L += table(["Variant", "Family", "Axial f_n taut", "Axial f_n joints alone", "Pitch f_n", "Roll f_n", "Pitch zeta (PU low)", "(PU high)"], rows)
+    fsr = o.get("full_solve", {}).get("rows", {})
+    if fsr:
+        L += ["## Full-solve stiffness (third pass; the frozen-share rows above are the second row)", "",
+              "Held stiffnesses from column.py's full solver (design points) and leadcheck.json (sealed walking configuration, carried columns). "
+              "Loss ratio from the same family's frozen-share energy split. Walking amplitude = M_lsj / (K_walking_profile - m g h) x DMF at the step frequency. "
+              "Yaw: disc torsion (D) plus tendon twist T r^2 / h, levels in series; B and K rows are lower bounds.", ""]
+        rows = []
+        for nm, x in fsr.items():
+            for el in ("low", "high"):
+                b = x[f"eta_pu_{el}"]
+                wu, ws = b.get("walk_unsealed", {}), b.get("walk_sealed", {})
+                rows.append([nm, el, fmt(x["pitch_couple_nm_per_deg"], 1), fmt(x.get("sealed_pitch_couple_nm_per_deg"), 1), fmt(x["roll_couple_nm_per_deg"], 1),
+                             fmt(x["axial_n_per_mm"], 0), fmt(b["pitch"]["f_n_hz"], 2), fmt(b["roll"]["f_n_hz"], 2), fmt(b["axial"]["f_n_hz"], 1),
+                             fmt(x["yaw"]["f_n_hz"], 2) + (" (lower bound)" if x["yaw"]["lower_bound"] else ""), fmt(b["pitch"]["zeta"], 3),
+                             fmt(wu.get("amplitude_deg"), 3), fmt(ws.get("amplitude_deg"), 3)])
+        L += table(["Point", "eta PU", "Pitch N m/deg", "Pitch sealed", "Roll N m/deg", "Axial N/mm", "f_n pitch Hz", "f_n roll Hz", "f_n axial Hz",
+                    "f_n yaw Hz", "zeta pitch", "Walk amp unsealed deg", "Walk amp sealed deg"], rows)
     L += ["## Yaw", ""] + [f"- {f}: " + (f"f_n {fmt(r['yaw']['f_n_hz'], 2)} Hz from {r['yaw']['source']}" if "f_n_hz" in r["yaw"] else r["yaw"].get("skipped", "-"))
                            for f, r in o["families"].items()] + [""]
+    yf = [(f, r["yaw_full_solve"]) for f, r in o["families"].items() if "yaw_full_solve" in r]
+    if yf:
+        L += ["Full-solve yaw (docstring 12; replaces the skip above):", ""]
+        L += [f"- {f}: f_n {fmt(y['f_n_hz'], 2)} Hz, K {fmt(y['K_nm_per_deg'], 2)} N m/deg ({y['design_point']}; "
+              + ("disc torsion + tendon twist" if y["disc_torsion_included"] else "tendon twist only: a lower bound") + ")" for f, y in yf] + [""]
     L += ["## Noise (D12, qualitative)", ""]
     L += table(["Source", "Mechanism", "Families", "How to quiet it", "Tag"], [[x["source"], x["mechanism"], x["families"], x["quiet_it"], x["tag"]] for x in o["noise"]["rows"]])
     se = o["noise"]["stop_energy"]

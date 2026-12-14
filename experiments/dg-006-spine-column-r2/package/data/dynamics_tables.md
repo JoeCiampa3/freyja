@@ -21,21 +21,21 @@ Urethane loss factor from rebound 30 to 50 % via eta = -ln(R)/pi (recalled, unso
 | B | half_preload | low | joints_alone | 5114 | 66.5 | 0.030 | 1.08 | 1.16 | 1.56 | 1.15 |
 | B | half_preload | high | taut | 15543 | 115.9 | 0.017 | 1.02 | 1.05 | 1.14 | 1.08 |
 | B | half_preload | high | joints_alone | 5114 | 66.5 | 0.030 | 1.08 | 1.16 | 1.56 | 1.15 |
-| D | sized | low | taut | 10564 | 95.5 | 0.012 | 1.04 | 1.07 | 1.30 | 1.08 |
-| D | sized | low | joints_alone | 135 | 10.8 | 0.205 | 1.41 | 4.97 | 0.72 | 1.42 |
-| D | sized | high | taut | 10564 | 95.5 | 0.014 | 1.04 | 1.07 | 1.30 | 1.08 |
-| D | sized | high | joints_alone | 135 | 10.8 | 0.355 | 1.13 | 2.99 | 0.69 | 1.33 |
-| D | half_preload | low | taut | 10564 | 95.5 | 0.012 | 1.04 | 1.07 | 1.30 | 1.08 |
-| D | half_preload | low | joints_alone | 135 | 10.8 | 0.205 | 1.41 | 4.97 | 0.72 | 1.42 |
-| D | half_preload | high | taut | 10564 | 95.5 | 0.014 | 1.04 | 1.07 | 1.30 | 1.08 |
-| D | half_preload | high | joints_alone | 135 | 10.8 | 0.355 | 1.13 | 2.99 | 0.69 | 1.33 |
-| K | sized | low | taut | 14608 | 112.3 | 0.015 | 1.03 | 1.05 | 1.16 | 1.09 |
+| D | sized | low | taut | 10595 | 95.7 | 0.013 | 1.04 | 1.07 | 1.30 | 1.08 |
+| D | sized | low | joints_alone | 166 | 12.0 | 0.208 | 1.66 | 4.90 | 0.80 | 1.48 |
+| D | sized | high | taut | 10595 | 95.7 | 0.015 | 1.04 | 1.07 | 1.29 | 1.08 |
+| D | sized | high | joints_alone | 166 | 12.0 | 0.361 | 1.33 | 2.95 | 0.75 | 1.37 |
+| D | half_preload | low | taut | 10595 | 95.7 | 0.013 | 1.04 | 1.07 | 1.30 | 1.08 |
+| D | half_preload | low | joints_alone | 166 | 12.0 | 0.208 | 1.66 | 4.90 | 0.80 | 1.48 |
+| D | half_preload | high | taut | 10595 | 95.7 | 0.015 | 1.04 | 1.07 | 1.29 | 1.08 |
+| D | half_preload | high | joints_alone | 166 | 12.0 | 0.361 | 1.33 | 2.95 | 0.75 | 1.37 |
+| K | sized | low | taut | 25038 | 147.1 | 0.013 | 1.01 | 1.03 | 1.15 | 1.06 |
 | K | sized | low | joints_alone | 4179 | 60.1 | 0.028 | 1.10 | 1.21 | 1.62 | 1.15 |
-| K | sized | high | taut | 14608 | 112.3 | 0.015 | 1.03 | 1.05 | 1.16 | 1.09 |
+| K | sized | high | taut | 25038 | 147.1 | 0.013 | 1.01 | 1.03 | 1.15 | 1.06 |
 | K | sized | high | joints_alone | 4179 | 60.1 | 0.028 | 1.10 | 1.21 | 1.62 | 1.15 |
-| K | half_preload | low | taut | 14482 | 111.9 | 0.015 | 1.03 | 1.05 | 1.17 | 1.09 |
+| K | half_preload | low | taut | 24911 | 146.7 | 0.013 | 1.01 | 1.03 | 1.15 | 1.06 |
 | K | half_preload | low | joints_alone | 4053 | 59.2 | 0.027 | 1.10 | 1.22 | 1.63 | 1.14 |
-| K | half_preload | high | taut | 14482 | 111.9 | 0.015 | 1.03 | 1.05 | 1.17 | 1.09 |
+| K | half_preload | high | taut | 24911 | 146.7 | 0.013 | 1.01 | 1.03 | 1.15 | 1.06 |
 | K | half_preload | high | joints_alone | 4053 | 59.2 | 0.027 | 1.10 | 1.22 | 1.63 | 1.14 |
 
 Human reference: L3 / shank peak 0.21 (barefoot) to 0.30 (shod) in walking (S18). That ratio is shank to L3 and includes heel pad, knee, hip and pelvis; the column's figure is pelvis to block only.
@@ -52,10 +52,10 @@ Human reference: L3 / shank peak 0.21 (barefoot) to 0.30 (shod) in walking (S18)
 | D | low | roll | 3.8 | 0.074 | 0.31 | 0.76 |
 | D | high | pitch | 7.9 | 0.533 | 0.62 | 1.37 |
 | D | high | roll | 3.8 | 0.074 | 0.31 | 0.76 |
-| K | low | pitch | 7.0 | 0.333 | 0.55 | 1.25 |
-| K | low | roll | 3.8 | 0.076 | 0.31 | 0.76 |
-| K | high | pitch | 7.0 | 0.333 | 0.55 | 1.25 |
-| K | high | roll | 3.8 | 0.076 | 0.31 | 0.76 |
+| K | low | pitch | 8.6 | 0.846 | 0.67 | 1.44 |
+| K | low | roll | 6.7 | 0.293 | 0.53 | 1.21 |
+| K | high | pitch | 8.6 | 0.846 | 0.67 | 1.44 |
+| K | high | roll | 6.7 | 0.293 | 0.53 | 1.21 |
 
 ## Wobble (ii): trunk on the held column
 
@@ -69,22 +69,22 @@ Human reference: L3 / shank peak 0.21 (barefoot) to 0.30 (shod) in walking (S18)
 | B | half_preload | low | roll | 39.2 | 3.82 | 0.011 | 0.006 | 0.023 | 1.0 | 1.074 | 19.5 | 0.555 | 0.868 | 15.3 | yes |
 | B | half_preload | high | pitch | 156.1 | 7.99 | 0.011 | 0.005 | 0.006 | 2.0 | 1.067 | 64.5 | 0.445 | 0.592 | 33.5 | yes |
 | B | half_preload | high | roll | 39.2 | 3.82 | 0.012 | 0.006 | 0.023 | 1.0 | 1.074 | 19.5 | 0.555 | 0.868 | 15.3 | yes |
-| D | sized | low | pitch | 153.6 | 7.92 | 0.010 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.453 | 0.602 | 65.6 | yes |
-| D | sized | low | roll | 39.2 | 3.82 | 0.011 | 0.006 | - | 1.0 | 1.074 | 19.5 | 0.556 | 0.869 | 30.5 | no |
-| D | sized | high | pitch | 153.6 | 7.92 | 0.010 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.453 | 0.602 | 65.6 | yes |
-| D | sized | high | roll | 39.2 | 3.82 | 0.012 | 0.006 | - | 1.0 | 1.074 | 19.5 | 0.556 | 0.869 | 30.5 | no |
-| D | half_preload | low | pitch | 153.6 | 7.92 | 0.010 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.453 | 0.602 | 32.8 | yes |
-| D | half_preload | low | roll | 39.2 | 3.82 | 0.011 | 0.006 | - | 1.0 | 1.074 | 19.5 | 0.556 | 0.869 | 15.3 | yes |
-| D | half_preload | high | pitch | 153.6 | 7.92 | 0.010 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.453 | 0.602 | 32.8 | yes |
-| D | half_preload | high | roll | 39.2 | 3.82 | 0.012 | 0.006 | - | 1.0 | 1.074 | 19.5 | 0.556 | 0.869 | 15.3 | yes |
-| K | sized | low | pitch | 119.5 | 6.98 | 0.010 | 0.005 | - | 2.0 | 1.089 | 64.5 | 0.595 | 0.792 | 71.0 | no |
-| K | sized | low | roll | 39.8 | 3.85 | 0.010 | 0.005 | - | 1.0 | 1.073 | 19.5 | 0.546 | 0.855 | 31.0 | no |
-| K | sized | high | pitch | 119.5 | 6.98 | 0.010 | 0.005 | - | 2.0 | 1.089 | 64.5 | 0.595 | 0.792 | 71.0 | no |
-| K | sized | high | roll | 39.8 | 3.85 | 0.010 | 0.005 | - | 1.0 | 1.073 | 19.5 | 0.546 | 0.855 | 31.0 | no |
-| K | half_preload | low | pitch | 119.2 | 6.97 | 0.010 | 0.005 | - | 2.0 | 1.090 | 64.5 | 0.597 | 0.794 | 35.4 | yes |
-| K | half_preload | low | roll | 39.4 | 3.83 | 0.010 | 0.005 | - | 1.0 | 1.073 | 19.5 | 0.552 | 0.864 | 15.4 | yes |
-| K | half_preload | high | pitch | 119.2 | 6.97 | 0.010 | 0.005 | - | 2.0 | 1.090 | 64.5 | 0.597 | 0.794 | 35.4 | yes |
-| K | half_preload | high | roll | 39.4 | 3.83 | 0.010 | 0.005 | - | 1.0 | 1.073 | 19.5 | 0.552 | 0.864 | 15.4 | yes |
+| D | sized | low | pitch | 153.7 | 7.93 | 0.010 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.452 | 0.602 | 65.7 | yes |
+| D | sized | low | roll | 39.3 | 3.82 | 0.012 | 0.006 | - | 1.0 | 1.073 | 19.5 | 0.554 | 0.867 | 30.6 | no |
+| D | sized | high | pitch | 153.7 | 7.93 | 0.011 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.452 | 0.602 | 65.7 | yes |
+| D | sized | high | roll | 39.3 | 3.82 | 0.013 | 0.007 | - | 1.0 | 1.073 | 19.5 | 0.554 | 0.867 | 30.6 | no |
+| D | half_preload | low | pitch | 153.7 | 7.93 | 0.010 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.452 | 0.602 | 32.8 | yes |
+| D | half_preload | low | roll | 39.3 | 3.82 | 0.012 | 0.006 | - | 1.0 | 1.073 | 19.5 | 0.554 | 0.867 | 15.3 | yes |
+| D | half_preload | high | pitch | 153.7 | 7.93 | 0.011 | 0.005 | - | 2.0 | 1.068 | 64.5 | 0.452 | 0.602 | 32.8 | yes |
+| D | half_preload | high | roll | 39.3 | 3.82 | 0.013 | 0.007 | - | 1.0 | 1.073 | 19.5 | 0.554 | 0.867 | 15.3 | yes |
+| K | sized | low | pitch | 180.0 | 8.58 | 0.010 | 0.005 | - | 2.0 | 1.057 | 64.5 | 0.382 | 0.508 | 70.1 | no |
+| K | sized | low | roll | 117.8 | 6.70 | 0.010 | 0.005 | - | 1.0 | 1.023 | 19.5 | 0.172 | 0.269 | 30.6 | no |
+| K | sized | high | pitch | 180.0 | 8.58 | 0.010 | 0.005 | - | 2.0 | 1.057 | 64.5 | 0.382 | 0.508 | 70.1 | no |
+| K | sized | high | roll | 117.8 | 6.70 | 0.010 | 0.005 | - | 1.0 | 1.023 | 19.5 | 0.172 | 0.269 | 30.6 | no |
+| K | half_preload | low | pitch | 179.7 | 8.58 | 0.010 | 0.005 | - | 2.0 | 1.058 | 64.5 | 0.383 | 0.509 | 35.0 | yes |
+| K | half_preload | low | roll | 117.4 | 6.69 | 0.010 | 0.005 | - | 1.0 | 1.023 | 19.5 | 0.172 | 0.269 | 15.3 | yes |
+| K | half_preload | high | pitch | 179.7 | 8.58 | 0.010 | 0.005 | - | 2.0 | 1.058 | 64.5 | 0.383 | 0.509 | 35.0 | yes |
+| K | half_preload | high | roll | 117.4 | 6.69 | 0.010 | 0.005 | - | 1.0 | 1.023 | 19.5 | 0.172 | 0.269 | 15.3 | yes |
 
 Human reference (S25 trunk damping 33 to 48 N m s/rad, muscle): on this column's pitch stiffness and inertia it would give zeta 0.095 to 0.135; on the human trunk's own 590 N m/rad, zeta 0.37 to 0.52 at f_n 1.91 Hz. In vitro disc loss angle 3.4 to 7.7 deg at 1 Hz (S28) means eta 0.06 to 0.14 for the passive segment alone.
 
@@ -94,26 +94,26 @@ Dynamic magnification at the stride and step harmonics (sized preload, eta PU lo
 |---|---|---|---|---|---|---|---|---|
 | B | pitch | 7.99 | 1.016 | 1.067 | 1.164 | 1.335 | 2.294 | 90.691 |
 | B | roll | 3.82 | 1.074 | 1.378 | 2.612 | 10.188 | 0.681 | 0.295 |
-| D | pitch | 7.92 | 1.016 | 1.068 | 1.167 | 1.342 | 2.343 | 45.561 |
-| D | roll | 3.82 | 1.074 | 1.379 | 2.619 | 10.009 | 0.679 | 0.294 |
-| K | pitch | 6.98 | 1.021 | 1.089 | 1.226 | 1.489 | 3.827 | 3.188 |
-| K | roll | 3.85 | 1.073 | 1.371 | 2.554 | 12.130 | 0.697 | 0.301 |
+| D | pitch | 7.93 | 1.016 | 1.068 | 1.167 | 1.342 | 2.341 | 46.660 |
+| D | roll | 3.82 | 1.073 | 1.377 | 2.608 | 10.303 | 0.682 | 0.295 |
+| K | pitch | 8.58 | 1.014 | 1.057 | 1.139 | 1.277 | 1.955 | 7.587 |
+| K | roll | 6.70 | 1.023 | 1.098 | 1.251 | 1.554 | 5.046 | 2.347 |
 
 Check: frozen-share stiffness from column.json's nod table (governing share-weighted moment / frozen-share nod at the design preload) against this script's:
 
 | Family | Variant | K from table N m/rad | K this script N m/rad | Source used |
 |---|---|---|---|---|
 | B | B matched | 8944 | 8942 | derived (frozen-share model, this script) |
-| D | D matched, free-slip faces, least squash | 8799 | 8800 | derived (frozen-share model, this script) |
-| K | K crown (round 1 K2b, insert 2 mm forward) | 6861 | 6847 | derived (frozen-share model, this script) |
+| D | D_keyed matched, keyed faces, largest area | 8811 | 8806 | derived (frozen-share model, this script) |
+| K | K crown (round 1 K2b, insert 2 mm forward) | 6861 | 10313 | derived (frozen-share model, this script) |
 
 Energy shares of the pitch stiffness (sized, fraction of K):
 
 | Family | cable | disc_pu | ring_pu | print_petg | steel_hertz | geometric |
 |---|---|---|---|---|---|---|
 | B | 0.988 | 0.000 | 0.002 | 0.011 | 0.000 | -0.000 |
-| D | 0.999 | 0.001 | 0.000 | 0.000 | 0.000 | -0.000 |
-| K | 0.982 | 0.000 | 0.000 | 0.012 | 0.002 | 0.005 |
+| D | 0.998 | 0.002 | 0.000 | 0.000 | 0.000 | -0.000 |
+| K | 0.990 | 0.000 | 0.000 | 0.006 | 0.001 | 0.003 |
 
 ## Sensitivity (sized preload, eta PU low)
 
@@ -125,18 +125,18 @@ Energy shares of the pitch stiffness (sized, fraction of K):
 | B | joint_axial | 0.5 | 105.9 | 1.029 | 7.96 | 3.82 | 0.005 |
 | B | joint_axial | 1.0 | 115.9 | 1.024 | 7.99 | 3.82 | 0.005 |
 | B | joint_axial | 2.0 | 133.6 | 1.018 | 8.02 | 3.82 | 0.005 |
-| D | tendon | 0.5 | 68.0 | 1.073 | 5.58 | 2.65 | 0.005 |
-| D | tendon | 1.0 | 95.5 | 1.036 | 7.92 | 3.82 | 0.005 |
-| D | tendon | 2.0 | 134.7 | 1.018 | 11.23 | 5.44 | 0.005 |
-| D | joint_axial | 0.5 | 95.2 | 1.036 | 7.92 | 3.82 | 0.005 |
-| D | joint_axial | 1.0 | 95.5 | 1.036 | 7.92 | 3.82 | 0.005 |
-| D | joint_axial | 2.0 | 96.1 | 1.035 | 7.93 | 3.82 | 0.005 |
-| K | tendon | 0.5 | 90.1 | 1.040 | 4.94 | 2.70 | 0.005 |
-| K | tendon | 1.0 | 112.3 | 1.025 | 6.98 | 3.85 | 0.005 |
-| K | tendon | 2.0 | 147.1 | 1.015 | 9.85 | 5.46 | 0.005 |
-| K | joint_axial | 0.5 | 104.0 | 1.030 | 6.95 | 3.85 | 0.005 |
-| K | joint_axial | 1.0 | 112.3 | 1.025 | 6.98 | 3.85 | 0.005 |
-| K | joint_axial | 2.0 | 127.4 | 1.020 | 7.02 | 3.85 | 0.005 |
+| D | tendon | 0.5 | 68.2 | 1.073 | 5.58 | 2.66 | 0.006 |
+| D | tendon | 1.0 | 95.7 | 1.035 | 7.93 | 3.82 | 0.005 |
+| D | tendon | 2.0 | 134.8 | 1.018 | 11.23 | 5.44 | 0.005 |
+| D | joint_axial | 0.5 | 95.3 | 1.036 | 7.92 | 3.82 | 0.005 |
+| D | joint_axial | 1.0 | 95.7 | 1.035 | 7.93 | 3.82 | 0.005 |
+| D | joint_axial | 2.0 | 96.4 | 1.035 | 7.93 | 3.82 | 0.005 |
+| K | tendon | 0.5 | 112.3 | 1.025 | 6.07 | 4.72 | 0.005 |
+| K | tendon | 1.0 | 147.1 | 1.015 | 8.58 | 6.70 | 0.005 |
+| K | tendon | 2.0 | 199.1 | 1.008 | 12.13 | 9.49 | 0.005 |
+| K | joint_axial | 0.5 | 140.8 | 1.016 | 8.57 | 6.70 | 0.005 |
+| K | joint_axial | 1.0 | 147.1 | 1.015 | 8.58 | 6.70 | 0.005 |
+| K | joint_axial | 2.0 | 158.9 | 1.012 | 8.61 | 6.70 | 0.005 |
 
 ## Other column.json variants (sized, summary)
 
@@ -144,13 +144,39 @@ Energy shares of the pitch stiffness (sized, fraction of K):
 |---|---|---|---|---|---|---|---|
 | B round 1 layout | B | 115.9 | 66.5 | 6.91 | 3.82 | 0.005 | 0.005 |
 | D matched, bonded-formula faces, least squash | D | 95.6 | 11.0 | 7.92 | 3.81 | 0.005 | 0.005 |
+| D matched, free-slip faces, least squash | D | 95.5 | 10.8 | 7.92 | 3.82 | 0.005 | 0.005 |
 | D round 1 layout, free-slip faces, least closure squeeze | D | 95.5 | 10.7 | 6.86 | 3.81 | 0.005 | 0.005 |
+
+## Full-solve stiffness (third pass; the frozen-share rows above are the second row)
+
+Held stiffnesses from column.py's full solver (design points) and leadcheck.json (sealed walking configuration, carried columns). Loss ratio from the same family's frozen-share energy split. Walking amplitude = M_lsj / (K_walking_profile - m g h) x DMF at the step frequency. Yaw: disc torsion (D) plus tendon twist T r^2 / h, levels in series; B and K rows are lower bounds.
+
+| Point | eta PU | Pitch N m/deg | Pitch sealed | Roll N m/deg | Axial N/mm | f_n pitch Hz | f_n roll Hz | f_n axial Hz | f_n yaw Hz | zeta pitch | Walk amp unsealed deg | Walk amp sealed deg |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D_keyed | low | 30.5 | 163.6 | 20.2 | 10112 | 3.46 | 2.69 | 93.5 | 1.08 | 0.005 | 2.086 | 0.517 |
+| D_keyed | high | 30.5 | 163.6 | 20.2 | 10112 | 3.46 | 2.69 | 93.5 | 1.08 | 0.006 | 2.086 | 0.517 |
+| B | low | 40.2 | 168.2 | 20.4 | 15061 | 4.00 | 2.71 | 114.1 | 0.80 (lower bound) | 0.005 | 1.180 | 0.502 |
+| B | high | 40.2 | 168.2 | 20.4 | 15061 | 4.00 | 2.71 | 114.1 | 0.80 (lower bound) | 0.006 | 1.180 | 0.502 |
+| K | low | 37.4 | 102.2 | 18.3 | 13833 | 3.85 | 2.55 | 109.3 | 0.80 (lower bound) | 0.005 | 1.493 | 0.449 |
+| K | high | 37.4 | 102.2 | 18.3 | 13833 | 3.85 | 2.55 | 109.3 | 0.80 (lower bound) | 0.005 | 1.493 | 0.449 |
+| K_3x4 | low | 47.7 | - | 28.9 | 23232 | 4.37 | 3.26 | 141.7 | 0.85 (lower bound) | 0.005 | 1.216 | - |
+| K_3x4 | high | 47.7 | - | 28.9 | 23232 | 4.37 | 3.26 | 141.7 | 0.85 (lower bound) | 0.005 | 1.216 | - |
+| D_keyed_core | low | 7.4 | 115.5 | 4.5 | 9886 | 1.57 | 1.09 | 92.4 | 0.76 | 0.006 | 14.633 | 0.884 |
+| D_keyed_core | high | 7.4 | 115.5 | 4.5 | 9886 | 1.57 | 1.09 | 92.4 | 0.76 | 0.007 | 14.633 | 0.884 |
+| B_custom_core | low | 40.6 | 169.8 | 13.1 | 21394 | 4.02 | 2.12 | 136.0 | 0.63 (lower bound) | 0.005 | 1.167 | 0.497 |
+| B_custom_core | high | 40.6 | 169.8 | 13.1 | 21394 | 4.02 | 2.12 | 136.0 | 0.63 (lower bound) | 0.006 | 1.167 | 0.497 |
 
 ## Yaw
 
 - B: no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated
 - D: no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated
 - K: no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated
+
+Full-solve yaw (docstring 12; replaces the skip above):
+
+- B: f_n 0.80 Hz, K 0.20 N m/deg (B; tendon twist only: a lower bound)
+- D: f_n 1.08 Hz, K 0.36 N m/deg (D_keyed; disc torsion + tendon twist)
+- K: f_n 0.85 Hz, K 0.22 N m/deg (K_3x4; tendon twist only: a lower bound)
 
 ## Noise (D12, qualitative)
 

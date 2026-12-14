@@ -21,6 +21,14 @@ RULES
  5. Round 1's K2b (claim C25): 175 parts, 29 kinds, 0.85 kg, which included the twist shaft (3 parts, 2 kinds), a spring loop and a 150 g
     allowance for springs, tubes, straps, pads and the shaft [design]. The comparison is given both against the family total and against
     the family plus the Cardan shaft add-on.
+ 6. Core variants (third pass, from leadcheck.json `carried`, only if that file exists): D_keyed_core and B_custom_core. The squeeze runs
+    plate -> aluminium tube -> plate: one tube per printed vertebra (masses from leadcheck's core_tubes), two milled 6061 end plates per
+    level (core_plates plate_mass_g). The printed vertebra's bore is the tube's outside diameter. D_keyed_core: the end plates ARE the
+    keyed disc rings (no separate printed or aluminium rings; the keys are milled into the plate), screws and inserts kept to locate the
+    plate on the print [design]. B_custom_core: an aluminium dome milled on the upper plate and a POM cup on the lower (one design per
+    level each), the cast urethane ring, no catalogue pivot, washers, stud or retaining ring. Dome: spherical cap of radius r_p up to the
+    rim radius, less the 14 mm bore; cup: a disc of radius r_rim + lip, thickness cup_t + cap height, less the cap and the bore
+    (leadcheck job 5 geometry). Cable counts: targets.json r2.cables (the carried columns' cable factors are in leadcheck.json).
 """
 from __future__ import annotations
 
@@ -81,6 +89,7 @@ C = {
     "flex_shaft_g": {"value": 40.0, "src": "[design] flexible shaft, unsourced"},
     "skf61806": {"value": {"id_mm": 30.0, "od_mm": 42.0, "b_mm": 7.0, "fill": 0.6, "price": {"value": 28.16, "currency": "GBP"}},
                  "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]"},
+    "rho_pom_g_cm3": {"value": 1.41, "src": "POM density, recalled, unsourced"},
     "round1_k2b": {"value": {"parts": 175, "kinds": 29, "mass_kg": 0.85, "twist_shaft_parts": 3, "twist_shaft_kinds": 2, "allowance_g": 150.0},
                    "src": "dg-005 claims.md C25; candidates.py parts/distinct/mass"},
 }
@@ -271,6 +280,42 @@ def k_rows(lvls, v):
     return rows, spring
 
 
+def cap_vol(r, h):
+    return math.pi * h * h * (3 * r - h) / 3.0
+
+
+def core_rows(lvls, c, kind, piv=None, pv_opts=None):
+    """Rule 6: tube, plate and (B) dome and cup rows for a carried column."""
+    n = len(lvls)
+    rows = []
+    tubes = c["core_tubes"]
+    od, idd = c["core"]["tube_mm"]
+    rows.append(row(f"aluminium centre tube {od:g} x {idd:g} mm 6061", len(tubes), 1, sum(t["tube_mass_g"] for t in tubes) / len(tubes), "bought", "bought (cut to length)",
+                    note="one per printed vertebra; lengths per vertebra in leadcheck.json core_tubes", src="leadcheck.json carried core_tubes"))
+    pl = c["core_plates"]
+    pg = sum(x["plate_mass_g"] for x in pl) / n
+    if kind == "D":
+        rows.append(row("aluminium end plate = keyed disc ring (3 mm 6061, milled, keys milled in)", 2 * n, n, pg, "made", "milled aluminium",
+                        note="one design per level, used top and bottom [design]; replaces the printed or aluminium rings", src="leadcheck.json carried core_plates"))
+    else:
+        rows.append(row("aluminium end plate (3 mm 6061, milled)", 2 * n, n, pg, "made", "milled aluminium", note="one outline per level [design]",
+                        src="leadcheck.json carried core_plates"))
+        rp = piv["r_p_mm"]
+        bore = piv["bore_mm"]
+        dome_g, cup_g = [], []
+        for lv in pv_opts["levels"]:
+            rr = lv["r_rim_mm"]
+            h = rp - math.sqrt(max(rp * rp - rr * rr, 0.0))
+            dome = cap_vol(rp, h) - math.pi * (bore / 2) ** 2 * h
+            cup = math.pi * (rr + piv["cup_lip_mm"]) ** 2 * (piv["cup_t_mm"] + h) - cap_vol(rp, h) - math.pi * (bore / 2) ** 2 * piv["cup_t_mm"]
+            dome_g.append(g_of(dome, cv("rho_al_g_cm3")))
+            cup_g.append(g_of(cup, cv("rho_pom_g_cm3")))
+        rows.append(row(f"aluminium dome on the upper plate (r_p {rp:g} mm, bored {bore:g})", n, n, sum(dome_g) / n, "made", "milled aluminium",
+                        note="milled with its plate or screwed to it [design]; counted as its own part", src="leadcheck.json job5 geometry"))
+        rows.append(row(f"POM cup on the lower plate (r_p {rp:g} mm)", n, n, sum(cup_g) / n, "made", "milled POM", src="leadcheck.json job5 geometry; POM density recalled"))
+    return rows
+
+
 def addons():
     out = {}
     u = cv("ruland_us10")
@@ -356,6 +401,32 @@ def compute():
             krows, spring = k_rows(lvls, v)
             rows += krows
             fams["K"] = {"variant": nm, "cables": plan, "spring_loop": spring, "rows": rows, "totals": totals(rows)}
+    lc_p = DATA / "leadcheck.json"
+    lc = load(lc_p) if lc_p.exists() else {}
+    car = lc.get("carried") or {}
+    tg_lc = (sl.targets().get("r2") or {}).get("leadcheck") or {}
+    for lab, kind in (("D_keyed_core", "D"), ("B_custom_core", "B")):
+        c = car.get(lab)
+        if not c or "core_tubes" not in c:
+            continue
+        od = float(c["core"]["tube_mm"][0])
+        if kind == "D":
+            rows, plan = common_rows(lvls, verts, col, {}, od, 0.0, "bore = the aluminium tube's outside diameter")
+            dv = {"disc_checks": c["disc_checks"]}
+            rows += [r for r in d_rows(lvls, dv, "aluminium") if "end ring" not in r["name"]]
+            rows += core_rows(lvls, c, "D")
+            fams[lab] = {"variant": "leadcheck.json carried " + lab, "cables": plan, "rows": rows, "totals": totals(rows)}
+        else:
+            pc = tg_lc.get("pivot_custom") or {}
+            rp = float(c["pivot"]["r_p_mm"])
+            piv = {"r_p_mm": rp, "bore_mm": float(pc.get("bore_mm", 14.0)), "cup_t_mm": float(pc.get("cup_t_mm", 3.0)), "cup_lip_mm": float(pc.get("cup_lip_mm", 1.0))}
+            opts = lc["job5_custom_pivot"]["options"][f"{rp:g}"]
+            rows, plan = common_rows(lvls, verts, col, {}, od, 0.0, "bore = the aluminium tube's outside diameter; dome and cup sit in the disc space and the end-plate recesses")
+            rows.append(row("cast urethane ring", len(lvls), len(lvls), sum(cv("pu_ring_area_fraction") * lv["area"] * lv["t_mean"] * cv("rho_pu_g_cm3") / 1000.0 for lv in lvls) / len(lvls),
+                            "made", "cast", src=C["pu_ring_area_fraction"]["src"]))
+            rows += core_rows(lvls, c, "B", piv, opts)
+            fams[lab] = {"variant": "leadcheck.json carried " + lab, "cables": plan, "pivot": f"custom dome and POM cup r_p {rp:g} mm",
+                         "pivot_source": "leadcheck.json job5", "rows": rows, "totals": totals(rows)}
     ad = addons()
     ad_tot = {k: totals(r) for k, r in ad.items()}
     r1 = cv("round1_k2b")

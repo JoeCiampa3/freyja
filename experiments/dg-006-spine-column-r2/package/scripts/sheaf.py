@@ -12,6 +12,10 @@ Routes (guide points attached to the vertebrae, the cable straight between them)
   unchanged (the sheaf bends at the pivot): the change must be zero to rounding; D's squash change is added from column.json.
 - canal: the canal points (twist.py, levels.json chord path) with mid-vertebra guides, ending at the sacral canal centre.
 - anterior conduit (w4): disc centre + (anterior rim + boss allowance + conduit radius) along each level's ap.
+- core variants (third pass, leadcheck): the squeeze runs through an aluminium tube in each printed vertebra (targets.json
+  r2.leadcheck.core.tubes_mm, the first entry, 16 x 13 [design]); the sheaf passes the tube's 13 mm bore, the end plates bored to the
+  tube's bore [design] (D_keyed_core) or the 14 mm dome and cup bore (B_custom_core). The print's wall to the canal is then
+  (centre_passage clear diameter - tube OD) / 2, flagged under core.wall_flag_mm (T12 and L1 are the tightest).
 """
 from __future__ import annotations
 
@@ -104,6 +108,22 @@ def passages(geo):
                      "centre_route_fits_12mm": vals[tight] >= S["sheaf_d_mm"],
                      "centre_route_fits_14mm_bore": vals[tight] >= S["bore_d_mm"],
                      "radial_clearance_at_tightest_mm": (vals[tight] - S["sheaf_d_mm"]) / 2}
+    lc = ((tw.load(DATA / "targets.json").get("r2") or {}).get("leadcheck") or {})
+    core = lc.get("core")
+    if core:
+        od, idd = (float(x) for x in core["tubes_mm"][0])
+        flag = float(core["wall_flag_mm"])
+        piv_bore = float((lc.get("pivot_custom") or {}).get("bore_mm", 14.0))
+        walls = {v: (geo.vert[v]["centre_passage"]["clear_diameter_mm"] - od) / 2 for v in VERTS[1:]}
+        for fam, joint in (("D_keyed_core", idd), ("B_custom_core", piv_bore)):
+            vals = {**{f"tube {v}": idd for v in VERTS[1:]}, **{f"joint {n_}": joint for n_ in tw.MOVING}}
+            low = min(vals.values())
+            fams[fam] = {"centre_route_mm": low, "centre_tightest": "every tube bore" if low == idd else "every joint",
+                         "centre_route_fits_12mm": low >= S["sheaf_d_mm"], "centre_route_fits_14mm_bore": low >= S["bore_d_mm"],
+                         "radial_clearance_at_tightest_mm": (low - S["sheaf_d_mm"]) / 2, "tube_mm": [od, idd],
+                         "print_wall_to_canal_mm": walls, "walls_under_flag": [v for v in VERTS[1:] if walls[v] < flag],
+                         "wall_T12_mm": walls["T12"], "wall_L1_mm": walls["L1"], "wall_flag_mm": flag,
+                         "note": "no liner fits inside a 13 mm bore with a 12 mm sheaf (0.5 mm radial): the tube bore is the liner; deburr and chamfer the tube mouths"}
     cv = {**canal_proj, "sacrum": sac}
     ct = min(cv, key=lambda k: (cv[k], k))
     return {"centre_by_vertebra_mm": centre, "canal_projected_by_vertebra_mm": canal_proj, "canal_by_level_section_mm": canal_lvl,
@@ -232,6 +252,13 @@ def tables(d):
     rows = [[f, f1(x["centre_route_mm"]), x["centre_tightest"], "yes" if x["centre_route_fits_12mm"] else "no", "yes" if x["centre_route_fits_14mm_bore"] else "no",
              f1(x["radial_clearance_at_tightest_mm"], 2)] for f, x in w1["families"].items()]
     L += tw.table(["Family", "Centre route", "Tightest", "Passes 12 mm", "Passes 14 mm bore", "Radial clearance for the sheaf"], rows)
+    cores = {f: x for f, x in w1["families"].items() if "tube_mm" in x}
+    if cores:
+        x0 = next(iter(cores.values()))
+        L.append(f"Core variants: tube {f1(x0['tube_mm'][0], 0)} x {f1(x0['tube_mm'][1], 0)} mm; print wall to the canal (mm): " +
+                 ", ".join(f"{v} {f1(w, 2)}" for v, w in x0["print_wall_to_canal_mm"].items()) +
+                 f"; under {f1(x0['wall_flag_mm'], 0)} mm: {', '.join(x0['walls_under_flag']) or 'none'}. {x0['note']}.")
+        L.append("")
     L.append(f"Canal route: {f1(w1['canal_route_mm'])} mm at {w1['canal_tightest']} (passes 12 mm: {w1['canal_fits_12mm']}). "
              f"Level canals (section, smaller of upper and lower): " + ", ".join(f"{k} {f1(v)}" for k, v in w1["canal_by_level_section_mm"].items()) + ".")
     s1 = d["s1_exit"]

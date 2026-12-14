@@ -176,12 +176,64 @@
     "centre_tightest": "every joint",
     "radial_clearance_at_tightest_mm": 0.0
    },
+   "B_custom_core": {
+    "centre_route_fits_12mm": true,
+    "centre_route_fits_14mm_bore": false,
+    "centre_route_mm": 13.0,
+    "centre_tightest": "every tube bore",
+    "note": "no liner fits inside a 13 mm bore with a 12 mm sheaf (0.5 mm radial): the tube bore is the liner; deburr and chamfer the tube mouths",
+    "print_wall_to_canal_mm": {
+     "L1": 3.25,
+     "L2": 4.25,
+     "L3": 5.75,
+     "L4": 7.0,
+     "L5": 10.75,
+     "T10": 5.25,
+     "T11": 5.25,
+     "T12": 3.25
+    },
+    "radial_clearance_at_tightest_mm": 0.5,
+    "tube_mm": [
+     16.0,
+     13.0
+    ],
+    "wall_L1_mm": 3.25,
+    "wall_T12_mm": 3.25,
+    "wall_flag_mm": 3.0,
+    "walls_under_flag": []
+   },
    "D_keyed": {
     "centre_route_fits_12mm": true,
     "centre_route_fits_14mm_bore": false,
     "centre_route_mm": 12.5,
     "centre_tightest": "L1, T12",
     "radial_clearance_at_tightest_mm": 0.25
+   },
+   "D_keyed_core": {
+    "centre_route_fits_12mm": true,
+    "centre_route_fits_14mm_bore": false,
+    "centre_route_mm": 13.0,
+    "centre_tightest": "every tube bore",
+    "note": "no liner fits inside a 13 mm bore with a 12 mm sheaf (0.5 mm radial): the tube bore is the liner; deburr and chamfer the tube mouths",
+    "print_wall_to_canal_mm": {
+     "L1": 3.25,
+     "L2": 4.25,
+     "L3": 5.75,
+     "L4": 7.0,
+     "L5": 10.75,
+     "T10": 5.25,
+     "T11": 5.25,
+     "T12": 3.25
+    },
+    "radial_clearance_at_tightest_mm": 0.5,
+    "tube_mm": [
+     16.0,
+     13.0
+    ],
+    "wall_L1_mm": 3.25,
+    "wall_T12_mm": 3.25,
+    "wall_flag_mm": 3.0,
+    "walls_under_flag": []
    },
    "K": {
     "centre_route_fits_12mm": false,

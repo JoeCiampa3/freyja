@@ -297,7 +297,7 @@ class Column:
     """One axis. Arrays: lev (G x n) group levers, xc (G) drive coefficients, k (G), T0 (G); per level c_pos/c_neg (path curvature),
     kj_pos/kj_neg (joint tilt stiffness), lo/hi (stops, rad); axial law; standing moment for the reference."""
 
-    def __init__(self, names, lev, xc, k, T0, c_pos, c_neg, kj_pos, kj_neg, lo, hi, axial_c1, m_standing, axial_extra=None):
+    def __init__(self, names, lev, xc, k, T0, c_pos, c_neg, kj_pos, kj_neg, lo, hi, axial_c1, m_standing, axial_extra=None, locked=None):
         self.names = list(names)
         self.lev = np.asarray(lev, float)
         self.G, self.n = self.lev.shape
@@ -313,6 +313,16 @@ class Column:
         self.m_st = np.asarray(m_standing, float)
         self.th0 = self.reference()
         self.q0 = self._q(self.th0)
+        # third pass: sealed levels (walking lock). A locked level keeps its reference angle; the lock carries whatever moment it must.
+        self.locked_mask = np.zeros(self.n, bool) if locked is None else np.asarray(locked, bool)
+
+    def lock_vector(self, lock=None):
+        """Per-level lock angle (rad), NaN = free: the constructor's sealed levels at their reference angle, overridden where lock is given."""
+        out = np.where(self.locked_mask, self.th0, np.nan)
+        if lock is not None:
+            lk = np.asarray(lock, float)
+            out = np.where(np.isnan(lk), out, lk)
+        return out
 
     def _c(self, th):
         return np.where(th >= 0, self.c_pos, self.c_neg)
@@ -364,17 +374,22 @@ class Column:
         H[-1, -1] = self.axial.dN_dD(D) + kt.sum()
         return g, H, T, N
 
-    def solve(self, M, x=0.0, z0=None, tol=1e-10, maxit=200):
+    def solve(self, M, x=0.0, z0=None, tol=1e-10, maxit=200, lock=None):
+        """lock: per-level angles (rad, NaN = free) held fixed in addition to the constructor's sealed levels (column.lock_vector)."""
         M = np.asarray(M, float)
+        lk = self.lock_vector(lock)
+        is_lk = ~np.isnan(lk)
         z = np.append(self.th0.copy(), 0.0) if z0 is None else np.array(z0, float)
         z[:-1] = np.clip(z[:-1], self.lo, self.hi)
-        lo = np.append(self.lo, -np.inf)
-        hi = np.append(self.hi, np.inf)
+        z[:-1] = np.where(is_lk, lk, z[:-1])
+        lo = np.append(np.where(is_lk, lk, self.lo), -np.inf)
+        hi = np.append(np.where(is_lk, lk, self.hi), np.inf)
+        lk_full = np.append(is_lk, False)
         E = self.energy(z, M, x)
         for it in range(maxit):
             g, H, T, N = self.grad_hess(z, M, x)
             eps = 1e-12
-            act = ((z <= lo + eps) & (g > 0)) | ((z >= hi - eps) & (g < 0))
+            act = ((z <= lo + eps) & (g > 0)) | ((z >= hi - eps) & (g < 0)) | lk_full
             free = ~act
             scale = self.moment_scale(z, M, T)
             gf = g[free]
@@ -411,7 +426,7 @@ class Column:
                 z = zn
                 break
             z, E = zn, En
-        return self.result(z, M, x)
+        return self.result(z, M, x, lk)
 
     def moment_scale(self, z, M, T):
         th = z[:-1]
@@ -421,27 +436,29 @@ class Column:
         s[-1] = max(T.sum(), self.N_ref, 1.0)
         return s
 
-    def result(self, z, M, x):
+    def result(self, z, M, x, lk=None):
         g, H, T, N = self.grad_hess(z, M, x)
         th = z[:-1]
         stop = -g[:-1]
-        on = (th <= self.lo + 1e-12) | (th >= self.hi - 1e-12)
+        is_lk = np.zeros(self.n, bool) if lk is None else ~np.isnan(lk)
+        on = ((th <= self.lo + 1e-12) | (th >= self.hi - 1e-12)) & ~is_lk
         scale = self.moment_scale(z, M, T)
-        res = np.where(on, 0.0, np.abs(g[:-1]) / scale[:-1])
+        res = np.where(on | is_lk, 0.0, np.abs(g[:-1]) / scale[:-1])
         # a level on a stop must be pushed into it
         bad_stop = on & (((th >= self.hi - 1e-12) & (stop < -1e-6 * scale[:-1])) | ((th <= self.lo + 1e-12) & (stop > 1e-6 * scale[:-1])))
         res = np.where(bad_stop, np.abs(stop) / scale[:-1], res)
+        lock_m = np.where(is_lk, stop, 0.0)              # moment the lock must react (N mm; + = the level is driven forward / to the right, so the lock pushes back)
         stop = np.where(on, stop, 0.0)
         ax_res = abs(g[-1]) / scale[-1]
         return {"th": th.copy(), "D": float(z[-1]), "T": T.copy(), "N": float(N), "stop": stop, "x": float(x), "z": z.copy(),
-                "residual": float(max(res.max(), ax_res)), "sum": float(th.sum())}
+                "residual": float(max(res.max(), ax_res)), "sum": float(th.sum()), "lock": lock_m, "locked": is_lk}
 
-    def x_for_total(self, M, target, z0=None):
+    def x_for_total(self, M, target, z0=None, lock=None):
         """Shaft position at which the column's total angle equals target (rad); the sum is non-decreasing in x."""
         cache = {"z": z0}
 
         def f(x):
-            r = self.solve(M, x, cache["z"])
+            r = self.solve(M, x, cache["z"], lock=lock)
             cache["z"] = r["z"]
             cache["r"] = r
             return r["sum"] - target
@@ -459,7 +476,7 @@ class Column:
             if b > 1e5:
                 raise RuntimeError("no upper bracket")
         x = brentq(f, a, b, xtol=1e-10, rtol=1e-12, maxiter=200)
-        return self.solve(M, x, cache["z"])
+        return self.solve(M, x, cache["z"], lock=lock)
 
 
 # ================================================================================================================ lumped model (P1)
@@ -758,7 +775,7 @@ def preload_set(lvls, fdat, tf0, ts0):
     return {"back": tb0, "front": tf0, "side": ts0}
 
 
-def build(lvls, fdat, axis, pre, rho_p, axial_override=None):
+def build(lvls, fdat, axis, pre, rho_p, axial_override=None, locked=None):
     n = len(lvls)
     L = column_length(lvls) + R2["drive_run_mm"]
     cab = fdat.get("cables") or R2["cables"]
@@ -794,7 +811,7 @@ def build(lvls, fdat, axis, pre, rho_p, axial_override=None):
         nb = [nref for _ in cd]                          # sleeve engages at the standing squeeze (core_gap = squash there)
         c2 = [p + 1 / (q["k_axial"] + sk) for p, q, sk in zip(cp, fdat["discs"]["discs"], fdat["core"]["sleeve_k"])]
         extra = {"nb": nb, "c2": c2}
-    return Column(names, lev, xc, k, T0, ax["c_pos"], ax["c_neg"], ax["kj_pos"], ax["kj_neg"], lo, hi, fdat["axial_c1"], m_st, extra)
+    return Column(names, lev, xc, k, T0, ax["c_pos"], ax["c_neg"], ax["kj_pos"], ax["kj_neg"], lo, hi, fdat["axial_c1"], m_st, extra, locked)
 
 
 # ================================================================================================================ loads
@@ -834,11 +851,12 @@ class Analysis:
         self.lb = np.array([sl.rad(lv["lb_deg"]) for lv in lvls])
         self.walk_nod_mode = max(self.modes, key=lambda m: self.rev["modes"][m]["reversal"]["fe"]["p95"]["lsj_range_nm"][1])
         self._models = {}
+        self.locked = None                               # third pass: per-level sealed mask (both axes); None = every level free
 
     def models(self, pre):
         key = (round(pre["back"], 6), round(pre["front"], 6), round(pre["side"], 6))
         if key not in self._models:
-            self._models[key] = {ax: build(self.lvls, self.fdat, ax, pre, self.rho_p) for ax in ("fe", "lat")}
+            self._models[key] = {ax: build(self.lvls, self.fdat, ax, pre, self.rho_p, locked=self.locked) for ax in ("fe", "lat")}
         return self._models[key]
 
     # ---- nod
@@ -1969,7 +1987,7 @@ def held_stiffness(an, pre):
         if axis == "fe":
             g, H, T, N = col.grad_hess(base["z"], m0, 0.0)
             th = base["z"][:-1]
-            free = np.append(~((th <= col.lo + 1e-12) | (th >= col.hi - 1e-12)), True)
+            free = np.append(~((th <= col.lo + 1e-12) | (th >= col.hi - 1e-12) | col.locked_mask), True)
             Hf = H[np.ix_(free, free)]
             e = np.zeros(int(free.sum()))
             e[-1] = 1.0
