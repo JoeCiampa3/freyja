@@ -23,8 +23,14 @@
   --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
   --sector-a: rgba(109,178,255,.10); --sector-b: rgba(255,154,82,.10); --sector-c: rgba(79,217,172,.10);
 }
+:root[data-theme="black"] { /* memo 122: the app's true dark theme */
+  --bg: #000000; --panel: #0b0b0b; --panel2: #171717; --ink: #e6e6e3; --muted: #9c9b95; --line: #303030; --accent: #6db2ff; --focus-ring: #6db2ff;
+  --card: #121212; --shadow: 0 1px 2px rgba(0,0,0,.9); --pin: #f0b429;
+  --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
+  --sector-a: rgba(109,178,255,.10); --sector-b: rgba(255,154,82,.10); --sector-c: rgba(79,217,172,.10);
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not([data-theme="black"]) {
     --bg: #161614; --panel: #1f1f1c; --panel2: #292926; --ink: #ecebe6; --muted: #a9a8a0; --line: #45443f; --accent: #6db2ff; --focus-ring: #6db2ff;
     --card: #262623; --shadow: 0 1px 2px rgba(0,0,0,.6); --pin: #f0b429;
     --edge-blocker: #ff9a52; --edge-dependent: #4fd9ac;
@@ -183,7 +189,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--panel2); }
 
 /* the map: the whole tree, full screen */
-#map { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; }
+#map { position: fixed; inset: 36px 0 0 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; } /* below #appbar (memo 122) */
 #map[hidden] { display: none; }
 .maptools { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); flex: none; }
 .maptools .grow { flex: 1; } .maptools .hint { color: var(--muted); font-size: 12px; }
@@ -231,7 +237,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <header id="appbar" aria-label="Freyja">
   <a class="brand" href="/#/home">Freyja</a>
   <nav aria-label="Sections">
-    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a>
+    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a><a href="/#/agents">Agents</a><a href="/#/harmonia">Harmonia</a>
   </nav>
   <input id="appsearch" type="search" placeholder="Search the repo in the app" aria-label="Search the repo in the app" autocomplete="off">
 </header>

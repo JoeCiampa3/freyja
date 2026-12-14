@@ -124,6 +124,69 @@ def test_g_c13_every_ledger_is_drawn_and_its_rays_labelled():
     print("G-C13 sections, with a cut-plane ray, cut-plane rays:", counts)
 
 
+ISOLATED_MM = 5.0      # memo 122: half the 10 mm station spacing
+SHORT_INSIDE_MM = 10.0  # memo 122: a skin end this far inside the chord of its ring neighbours ...
+SHORT_RATIO = 0.6       # ... and shorter than this share of both their rays stopped inside the body
+
+
+def py_drawn(stations):
+    """Memo 122's drawing rule, written here from the ledger rows, not from body.js. Pass 1: a cut-plane end between two skin ends of the same
+    ray at the neighbouring stations, within ISOLATED_MM of their mean, is drawn as skin (the ray_label rule's ~4 % mislabels, memo 63).
+    Pass 2, on pass 1's labels: a skin end between two skin ends of its own section that lies more than SHORT_INSIDE_MM inside their chord and
+    is shorter than SHORT_RATIO of both is 'short' (drawn on the chord, dotted)."""
+    lab = [[e["label"] for e in s["ends"]] for s in stations]
+    out = [row[:] for row in lab]
+    for k in range(1, len(stations) - 1):
+        for i in range(8):
+            if lab[k][i] == "cut_plane" and lab[k - 1][i] == "skin" and lab[k + 1][i] == "skin":
+                mean = (stations[k - 1]["ends"][i]["ray_mm"] + stations[k + 1]["ends"][i]["ray_mm"]) / 2
+                if abs(stations[k]["ends"][i]["ray_mm"] - mean) <= ISOLATED_MM:
+                    out[k][i] = "skin"
+    final = [["skin" if x == "skin" else "cut" for x in row] for row in out]
+    for k, s in enumerate(stations):
+        for i in range(8):
+            a, b = (i - 1) % 8, (i + 1) % 8
+            if out[k][i] != "skin" or out[k][a] != "skin" or out[k][b] != "skin":
+                continue
+            ra, rb, r = s["ends"][a]["ray_mm"], s["ends"][b]["ray_mm"], s["ends"][i]["ray_mm"]
+            chord = ra * rb * math.sin(math.pi / 2) / ((ra + rb) * math.sin(math.pi / 4))
+            if chord - r > SHORT_INSIDE_MM and r < SHORT_RATIO * min(ra, rb):
+                final[k][i] = "short"
+    return final
+
+
+def test_the_body_page_draws_mislabelled_and_short_rays_by_one_stated_rule(tmp_path):
+    """Memo 122 (Joe's edit list: dark bands across the segments, a chunk of the face missing). Drawing only: the ledgers and /api/body are
+    unchanged. body.js's drawnSections agrees with py_drawn on every ledger, the relabelled ends are the isolated ones near their neighbours,
+    and the only short rays are the head's anterior rays below the nose."""
+    d = body_doc()
+    r = app_page(tmp_path, app_for(REPO), ["/api/ui/index", "/api/body"], JS + r"""
+const d = window.RESP["GET /api/body"][1];
+extra.drawn = d.rings.map((rg) => window.FreyjaBodyPage.drawnSections(rg.stations).map((s) => s.ends.map((e) => e.label)));
+const head = d.rings.findIndex((rg) => rg.record === "seg.head_neck");
+const hs = window.FreyjaBodyPage.drawnSections(d.rings[head].stations);
+extra.chord = hs.flatMap((s, k) => s.ends.map((e, i) => e.label === "short" ? [k, i, e.point_m, d.rings[head].stations[k].centre_m] : null)).filter(Boolean);
+""")
+    assert r["fails"] == [], r["fails"]
+    relabelled, short = 0, []
+    for rg, got in zip(d["rings"], r["drawn"]):
+        want = py_drawn(rg["stations"])
+        assert got == want, rg["record"]
+        relabelled += sum(e["label"] == "cut_plane" and g == "skin" for s, row in zip(rg["stations"], got) for e, g in zip(s["ends"], row))
+        short += [(rg["record"], k, rg["stations"][k]["ends"][i]["ray"]) for k, row in enumerate(got) for i, g in enumerate(row) if g == "short"]
+    cut = sum(e["label"] == "cut_plane" for rg in d["rings"] for s in rg["stations"] for e in s["ends"])
+    print(f"memo 122: {relabelled} of {cut} cut-plane ends drawn as skin; short rays {short}")
+    assert 0 < relabelled < cut
+    assert short and {x[0] for x in short} == {"seg.head_neck"} and {x[2] for x in short} == {"ant"}, short
+    for k, i, p, c in r["chord"]:   # a short end is drawn on its neighbours' chord, along its own ray
+        s = next(rg for rg in d["rings"] if rg["record"] == "seg.head_neck")["stations"][k]
+        a, b = s["ends"][(i - 1) % 8]["ray_mm"], s["ends"][(i + 1) % 8]["ray_mm"]
+        chord = a * b / ((a + b) * math.sin(math.pi / 4))
+        assert abs(np.linalg.norm(np.array(p) - np.array(c)) * 1000 - chord) < 1e-6
+        u = (np.array(s["ends"][i]["point_m"]) - np.array(c)) / np.linalg.norm(np.array(s["ends"][i]["point_m"]) - np.array(c))
+        assert np.allclose((np.array(p) - np.array(c)) / np.linalg.norm(np.array(p) - np.array(c)), u, atol=1e-9)
+
+
 def test_g_c8_and_the_page(tmp_path):
     d = body_doc()
     site = tmp_path / "site" / "vendor"
@@ -137,7 +200,7 @@ await sleep(1500);
 const B = window.FreyjaBody;
 check("the test handle is there", !!B);
 extra.parts = B.parts(); extra.counts = B.counts(); extra.hrefs = B.hrefs(); extra.lights = B.lights(); extra.gems = B.gems(); extra.metal = B.metal();
-extra.renderer = B.renderer(); extra.reduce = B.reduce; extra.moving = B.moving(); extra.cam = B.camera(); extra.view = B.view();
+extra.nonFinite = B.nonFinite(); extra.renderer = B.renderer(); extra.reduce = B.reduce; extra.moving = B.moving(); extra.cam = B.camera(); extra.view = B.view();
 extra.nimbus = {};
 for (const m of ["light", "mass", "falls"]) { const s = $(".sec-body select"); s.value = m; s.dispatchEvent(new Event("change")); await sleep(30); extra.nimbus[m] = { seg: B.nimbus(), legend: $(".glegend").textContent }; }
 extra.list = $$(".glist a").map((a) => a.getAttribute("href"));
@@ -169,6 +232,8 @@ extra.root = $(".sec-body").className;
     assert c["stations"] == sum(len(x["stations"]) for x in d["rings"]) and c["surfaces"] == len(d["rings"])
     assert c["cutArcs"] > 0 and c["skinArcs"] + c["cutArcs"] == 8 * c["stations"]
     assert c["schematic"] == [b["name"] for b in d["bodies"] if b["segment"] and b["name"] not in ledger_bodies] == ["toe_right", "toe_left"]
+    assert r["nonFinite"] == []  # memo 122: an error bar stated as "unstated" made a sphere of radius NaN (three.js logged it)
+    assert c["schematicLines"] == []  # memo 122: the toes' segment (the foot) has rings, so no bone line runs out past the foot
     assert c["hits"] == len(ledger_bodies) + len(c["schematic"]) and c["joints"] == sum(len(j["hinges"]) for j in d["joints"]) + len(d["other_hinges"])
     assert c["frames"] == sum(len(x["frames"]) for x in d["characterization"])
     assert {f"#/files/{p['sidecar'].replace('/', '%2F')}" for p in d["parts"]} <= set(r["hrefs"])

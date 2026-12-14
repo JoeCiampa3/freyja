@@ -135,6 +135,90 @@ def test_the_search_page(fx, tmp_path):
     assert out["checks"] == 7
 
 
+def test_every_tab_has_a_key(tmp_path):
+    """Memo 122 (Joe's edit list: a hotkey for each tab). 1 to 9 are the tabs in the bar's order, and g plus a letter does the same (the
+    Agents, Harmonia and Tools tabs had none). A key taken as a tab key is not also a page's key: g b on a Harmonia plan, where b alone
+    means back to the board, goes to the Body tab."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    script = r"""
+    await go("#/home");
+    const nav = $$("#nav > a").map((a) => [a.getAttribute("href"), a.title]);
+    check("each tab's link names its keys", nav.every(([, t], i) => t.includes(String(i + 1)) && /g [a-z]/.test(t)), nav);
+    const want = { "1": "#/home", "3": "#/thread", "4": "#/body", "5": "#/library/decisions", "6": "#/files", "7": "#/agents", "8": "#/harmonia" };
+    const got = {};
+    for (const [k, h] of Object.entries(want)) { await go("#/nowhere", 60); key(k); got[k] = location.hash; }
+    check("1 to 8 open the tabs (2, the roadmap, leaves the page)", Object.keys(want).every((k) => got[k] === want[k]), got);
+    await go("#/nowhere", 60); key("g"); key("a"); const ga = location.hash;
+    await go("#/nowhere", 60); key("g"); key("m"); const gm = location.hash;
+    check("g a and g m open Agents and Harmonia", ga === "#/agents" && gm === "#/harmonia", [ga, gm]);
+    await go("#/home", 100); key("9");
+    check("9 opens the Tools menu", $("#toolsmenu").open === true);
+    key("Escape");
+    await go("#/harmonia/bp.000000000000", 150); key("g"); key("b"); const gb = location.hash; location.hash = "#/home";
+    check("g b on a Harmonia plan goes to Body, not back to the board", gb === "#/body", gb);
+    await go("#/home", 100);
+    const own = document.createElement("div"); own.tabIndex = 0; document.body.append(own); own.focus();
+    own.addEventListener("keydown", (ev) => { if (ev.key === "3") ev.preventDefault(); });
+    key("3", own); const kept = location.hash; own.remove();
+    check("a focused control that takes a digit keeps it (the body view's 3)", kept === "#/home", kept);
+    const rows = $$("#keys tr").map((r) => r.textContent);
+    check("the key list names the new tabs", rows.some((t) => /g\s*a/.test(t) && /agents/i.test(t)) && rows.some((t) => /g\s*m/.test(t) && /harmonia/i.test(t)) && rows.some((t) => /1.*9/.test(t)), rows);
+    await sleep(300);
+    """
+    out = app_page(tmp_path, app_for(root), ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/agents"], script)
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 8
+
+
+def test_the_theme_button_cycles_through_a_true_black_theme(tmp_path):
+    """Memo 122 (Joe's edit list): a true dark theme, black rather than the warm dark grey, as one more step of the theme button: system,
+    light, dark, black, then back to the system's."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    script = r"""
+    try { localStorage.removeItem("freyja.theme"); } catch (e) {}
+    await go("#/home");
+    const seen = [];
+    const bg = () => getComputedStyle(document.body).backgroundColor;
+    for (let i = 0; i < 4; i++) {
+      click($("#theme")); await sleep(30);
+      seen.push([document.documentElement.dataset.theme || "system", localStorage.getItem("freyja.theme"), bg(), $("#theme").title]);
+    }
+    try { localStorage.removeItem("freyja.theme"); } catch (e) {}
+    check("light, dark, black, then the system's", seen.map((s) => s[0]).join() === "light,dark,black,system", seen);
+    check("each choice but the system's is remembered", seen.map((s) => s[1]).join() === "light,dark,black,", seen);
+    check("black is black and darker than dark", seen[2][2] === "rgb(0, 0, 0)" && seen[1][2] !== "rgb(0, 0, 0)", seen);
+    check("the button says which", /black/.test(seen[2][3]), seen[2][3]);
+    """
+    out = app_page(tmp_path, app_for(root), ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/agents"], script)
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 5
+
+
+def test_the_home_page_has_a_column_for_the_agent_team(tmp_path):
+    """Memo 122 (Joe's edit list): on a wide screen the front door has a third column showing what each role is doing (Hephaestus's briefs and
+    newest memos, Daedalus's goals, Athena's verdicts, Heimdall's newest audit), each linking into the Agents tab."""
+    root = make_agents_repo(tmp_path / "fx")[0]
+    script = r"""
+    await go("#/home");
+    const cols = $$(".sec-home .grid4 > .col").map((c) => c.getBoundingClientRect());
+    check("three columns side by side on a 2560 px screen", cols.length === 3 && Math.abs(cols[0].top - cols[2].top) < 2 && cols[0].left < cols[1].left && cols[1].left < cols[2].left, cols.map((b) => [b.left, b.top]));
+    check("the page is not capped at 1500 px", $(".sec-home").getBoundingClientRect().width > 2000, $(".sec-home").getBoundingClientRect().width);
+    const roles = $$(".sec-home .agentscol .role").map((r) => r.dataset.role);
+    check("the four roles, in the team's order", roles.join() === "hephaestus,daedalus,athena,heimdall", roles);
+    const dae = $(".sec-home .role[data-role=daedalus]");
+    check("Daedalus lists each goal, linked to its page", $$(".sec-home .role[data-role=daedalus] a[data-goal]").map((a) => a.getAttribute("href")).join() === "#/agents/" + D.good + ",#/agents/" + D.bad && dae.textContent.includes("p3-review"));
+    check("a goal that fails its status check says so", / problems?/.test(dae.querySelector("b.bad") ? dae.querySelector("b.bad").textContent : ""), dae.textContent);
+    const ath = $(".sec-home .role[data-role=athena]");
+    check("Athena's verdicts and model per goal", ath.textContent.includes("1 upheld · 1 without a verdict") && ath.textContent.includes("on opus"), ath.textContent);
+    const hei = $(".sec-home .role[data-role=heimdall]");
+    check("Heimdall's newest audit opens in the Agents tab, with its top three findings", hei.querySelector("a[data-audit='audit/1']").getAttribute("href") === "#/agents/file?ref=audit%2F1&path=" + encodeURIComponent("docs/audits/audit1-baseline.md") && hei.querySelectorAll("ol.findings li").length === 3 && hei.textContent.includes("12 ranked findings"), hei.textContent);
+    check("the column links to the Agents tab", $(".sec-home .agentscol a[href='#/agents']"));
+    """
+    out = app_page(tmp_path, app_for(root), ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/agents"], script, data={"good": GOOD, "bad": BAD}, size=(2560, 1440))
+    assert out["fails"] == [], out["fails"][:8]
+    assert out["checks"] == 9
+
+
 def test_the_agents_tab(tmp_path):
     """Brief 2, T8 and G-B1 (fixture half): the list, a goal with its approaches table, findings and questions, a goal that fails the status
     check shown with its problems, the audit's top findings, and a file at a ref."""

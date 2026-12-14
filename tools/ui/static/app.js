@@ -217,13 +217,14 @@
   }
 
   /* ---------------------------------------------------------------- top bar, theme, keys, live */
-  const THEMES = ["system", "light", "dark"];
+  const THEMES = ["system", "light", "dark", "black"]; // black: the true dark theme (memo 122)
+  const THEME_ICON = { light: "☀", dark: "☾", black: "●" };
   function applyTheme(t) {
     const q = new URLSearchParams(location.search).get("theme"); // for captures
-    const v = q === "light" || q === "dark" ? q : t;
-    if (v === "light" || v === "dark") document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
-    $("theme").textContent = v === "light" ? "☀" : v === "dark" ? "☾" : "◐";
-    $("theme").title = "Theme: " + (v === "light" || v === "dark" ? v : "follows the system") + " (click to change)";
+    const v = THEME_ICON[q] ? q : t;
+    if (THEME_ICON[v]) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
+    $("theme").textContent = THEME_ICON[v] || "◐";
+    $("theme").title = "Theme: " + (THEME_ICON[v] ? v : "follows the system") + " (click to change: system, light, dark, black)";
   }
   function cycleTheme() {
     const cur = pref("theme") || "system";
@@ -238,9 +239,24 @@
     el.querySelector("span").textContent = state === "on" ? "live" : state === "off" ? "offline" : "connecting";
   }
   function typing(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
-  const GO = { h: "#/home", t: "#/thread", b: "#/body", l: "#/library/decisions", f: "#/files" };
+  // Every tab has a key (memo 122): a digit in the bar's order, and g plus a letter. Tools (9, g o) opens its menu.
+  const TABKEYS = [["1", "h", "#/home"], ["2", "r", "/roadmap/"], ["3", "t", "#/thread"], ["4", "b", "#/body"], ["5", "l", "#/library/decisions"],
+    ["6", "f", "#/files"], ["7", "a", "#/agents"], ["8", "m", "#/harmonia"], ["9", "o", null]];
+  function goTab(to) {
+    if (to === null) { const m = $("toolsmenu"); m.open = true; const a = m.querySelector("a"); if (a) a.focus(); }
+    else if (to.startsWith("/")) location.href = to;
+    else location.hash = to;
+  }
+  function tabTitles() {
+    for (const a of document.querySelectorAll("#nav > a")) {
+      const k = TABKEYS.find((t) => t[2] === a.getAttribute("href"));
+      if (k) a.title = a.textContent + ": " + k[0] + " or g " + k[1];
+    }
+    const t = $("toolsmenu") && $("toolsmenu").querySelector("summary");
+    if (t) t.title = "Tools: 9 or g o";
+  }
   function onKey(ev) {
-    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return; // a focused control that took the key keeps it (the body's 3 is a view)
     if (ev.key === "Escape") {
       hidePeek();
       $("keys").hidden = true;
@@ -250,12 +266,15 @@
     if (typing(ev.target)) return;
     if (ev.key === "/") { ev.preventDefault(); $("q").focus(); $("q").select(); return; }
     if (ev.key === "?") { $("keys").hidden = !$("keys").hidden; return; }
-    if (ev.key === "g") { S.gAt = Date.now(); return; }
+    const taken = () => { ev.preventDefault(); ev.stopImmediatePropagation(); }; // a tab key is no page's key too (page listeners come later)
     if (Date.now() - S.gAt < 1500) {
       S.gAt = 0;
-      if (ev.key === "r") { location.href = "/roadmap/"; return; }
-      if (GO[ev.key]) { location.hash = GO[ev.key]; }
+      const t = TABKEYS.find((x) => x[1] === ev.key);
+      if (t) { taken(); goTab(t[2]); return; }
     }
+    if (ev.key === "g") { S.gAt = Date.now(); taken(); return; }
+    const d = TABKEYS.find((x) => x[0] === ev.key);
+    if (d) { taken(); goTab(d[2]); }
   }
 
   /* ---------------------------------------------------------------- the index and the known names */
@@ -1236,7 +1255,7 @@
   /* ---------------------------------------------------------------- the Agents tab (agent team brief 2, T8): static/agents.js, handed this page's kit */
   VIEWS.agents = (main, r, live) => window.FreyjaAgents.render(main, r, live, { h, add, api, section, banner, pageHead, mdEl, L });
   /* ---------------------------------------------------------------- the Harmonia tab (body plans brief 1): static/harmonia.js, handed this page's kit */
-  VIEWS.harmonia = (main, r, live) => window.FreyjaHarmonia.render(main, r, live, { h, add, api, section, banner, pageHead, L });
+  VIEWS.harmonia = (main, r, live) => window.FreyjaHarmonia.render(main, r, live, { h, add, api, section, banner, pageHead, L, pref });
   /* ---------------------------------------------------------------- the library (T14, T15)
    * Decisions, memos and briefs, parsed on the server only by the conventions the brief names (tools/ui/library.py); a file that follows none
    * of them is shown whole. Every id in them is a link. */
@@ -1245,6 +1264,18 @@
     return h("nav", { class: "libnav" }, LIB_TABS.map(([n, label]) => h("a", { href: L.routeFormat({ name: n }), "aria-current": n === cur ? "page" : null }, label)));
   }
   function libPage(cur, ...kids) { return section("sec-library", libNav(cur), ...kids); }
+  /** A record's page: its contents (shown from 1800 px, memo 122), the record, and what cites it. The contents are read from the record's
+   * headings once the view has added them. */
+  function libSplit(body, side) {
+    const toc = h("nav", { class: "libtoc", "aria-label": "Contents" });
+    setTimeout(() => {
+      const heads = Array.from(body.querySelectorAll(".md h2, .md h3"));
+      if (!heads.length) return;
+      add(toc, h("h2", { class: "sec" }, "Contents"), h("ul", null, heads.map((x) => h("li", { class: x.tagName === "H3" ? "sub" : null },
+        h("a", { href: "#", onclick: (ev) => { ev.preventDefault(); x.scrollIntoView({ block: "start" }); } }, x.textContent.replace(/¶\s*$/, "").trim())))));
+    }, 0);
+    return h("div", { class: "libsplit" }, toc, body, side);
+  }
   const decHref = (id, label) => L.routeFormat({ name: "decision", id, h: label });
   const memoHref = (n) => L.routeFormat({ name: "memo", n });
   function citingHref(item) {
@@ -1306,7 +1337,7 @@
     const d = res.body;
     const body = h("div", { class: "libmain" }), side = h("aside");
     const page = libPage("decisions", pageHead(d.title, h("span", null, h("span", { class: "mono" }, d.id), "  ", d.status ? statusPill(d.status) : null, "  ", h("span", { class: "muted" }, d.date || "")),
-      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), h("div", { class: "libsplit" }, body, side));
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), libSplit(body, side));
     add(main, page);
     if (d.error) { add(body, banner("Unparsed: " + d.error + ". Shown whole."), mdEl(d.content, d.path, selfHeading).el); add(side, citedByEl(d.cited_by)); return; }
     if (d.superseded_by.length) add(body, banner("Superseded: " + d.id + " → " + d.superseded_by.join(" → ") + ". The last is the record in force."));
@@ -1346,7 +1377,7 @@
     const d = res.body;
     const body = h("div", { class: "libmain" }), side = h("aside");
     add(main, libPage("memos", pageHead(d.title, h("span", null, h("span", { class: "mono" }, d.id), "  ", h("span", { class: "muted" }, d.date ? "first committed " + d.date : "not committed")),
-      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), h("div", { class: "libsplit" }, body, side)));
+      h("div", { class: "acts" }, h("a", { href: L.routeFormat({ name: "files", path: d.path }) }, d.path))), libSplit(body, side)));
     if (d.state) add(body, h("div", { class: "stateline mono small" }, Object.entries(d.state).map(([k, v]) => h("span", null, h("b", null, k), " " + v))));
     if (d.brief) add(body, h("p", { class: "small" }, h("b", null, "Brief: "), linkText(d.brief)));
     if (d.summary !== null) add(body, h("section", { class: "summary" }, h("h2", { class: "sec" }, "Decision summary"), mdEl(d.summary, d.path, selfHeading).el));
@@ -1424,7 +1455,7 @@
     if (!res.ok) { const page = libPage("schemas", pageHead("No such schema", h("span", { class: "mono" }, r.id))); add(main, page); libFail(page, res, "The schema"); return; }
     const d = res.body, t = L.schemaTable(JSON.parse(d.text)); // the file text keeps the authored order of properties (the response is key-sorted)
     const body = h("div", { class: "libmain" }), side = h("aside");
-    add(main, libPage("schemas", pageHead(t.title || d.id, h("span", { class: "mono" }, d.id), h("div", { class: "acts" }, pathRef(d.path))), h("div", { class: "libsplit" }, body, side)));
+    add(main, libPage("schemas", pageHead(t.title || d.id, h("span", { class: "mono" }, d.id), h("div", { class: "acts" }, pathRef(d.path))), libSplit(body, side)));
     add(body, t.description ? h("p", null, linkText(t.description)) : null, t.closed ? h("p", { class: "small muted" }, "No keys other than these are allowed.") : null, schemaRowsEl(t.rows));
     if (t.branches.length) add(body, h("h2", null, "Conditional parts"), branchesEl(t.branches));
     add(side, h("section", { class: "declared" }, h("h2", { class: "sec" }, "Declared by " + d.declared_by.length),
@@ -1489,7 +1520,7 @@
   function group(title, items, empty) { return items && items.length ? h("div", { class: "group" }, h("h2", { class: "sec" }, title + "  ", h("span", { class: "muted" }, String(items.length))), h("ul", { class: "lines" }, items)) : null; }
 
   VIEWS.home = async (main, r, live) => {
-    const [res, pinsRes] = await Promise.all([api("/api/ui/home"), api("/api/pins")]);
+    const [res, pinsRes, agentsRes] = await Promise.all([api("/api/ui/home"), api("/api/pins"), api("/api/ui/agents")]);
     if (!live()) return;
     const d = res.body;
     if (!res.ok || !d) { add(main, section("sec-home", banner("The front door did not load: " + ((d && d.error) || res.status)))); return; }
@@ -1576,8 +1607,45 @@
     add(p4, h("div", { class: "group" }, h("h2", { class: "sec" }, "Starred here"), st_.length ? h("ul", { class: "lines" }, st_.map((k) => line(S.known.paths.has(k) ? pathRef(k) : idRef(k), h("button", { type: "button", class: "copy", title: "Unstar", onclick: () => { setStar(k, false); render(); } }, "✕"))))
       : h("p", { class: "empty" }, "None. Star a file from its page; stars stay in this browser.")));
 
-    add(grid, h("div", { class: "col" }, p1, p3), h("div", { class: "col" }, p2, p4)); // two columns, each its own stack: a long panel never leaves a gap beside it
+    add(grid, h("div", { class: "col" }, p1, p3), h("div", { class: "col" }, p2), h("div", { class: "col agentscol" }, agentsPanel(st, agentsRes), p4)); // each column its own stack: a long panel never leaves a gap beside it
   };
+
+  /** Home's third column (memo 122): what each agent role is doing, from the same refs as the Agents tab, with links to it. */
+  function agentsPanel(st, res) {
+    const p = h("section", { class: "panel agents", "aria-label": "Agents" },
+      h("h2", null, "Agents", h("span", { class: "n" }, h("a", { href: "#/agents" }, "the Agents tab →"))));
+    const role = (name, what, charter, ...body) => h("div", { class: "role", "data-role": name.toLowerCase() },
+      h("h3", null, h("a", { href: L.routeFormat({ name: "files", path: charter }) }, name), h("span", { class: "muted small" }, " · " + what)), ...body);
+    const d = res && res.ok ? res.body : null;
+    const goals = d ? d.goals : [], audit = d && d.audits.length ? d.audits.reduce((a, b) => (b.age_s < a.age_s ? b : a)) : null; // the newest audit branch
+    const memos = st.recent_memos || (st.newest_memo ? [st.newest_memo] : []);
+    const verdictText = (v) => ["upheld", "weakened", "refuted", "untested", "none"].filter((k) => v && v[k]) // the server's JSON sorts keys
+      .map((k) => v[k] + " " + (k === "none" ? "without a verdict" : k)).join(" · ") || "no approach yet";
+    add(p, h("div", { class: "roles" },
+      role("Hephaestus", "builder", "docs/agents/hephaestus.md",
+        h("ul", { class: "lines" }, st.briefs.map((b) => line(h("span", { class: "muted small" }, b.track), b.tracked ? pathRef(b.path) : h("span", { class: "mono small" }, b.path + " (not tracked)")))),
+        memos.length ? h("ul", { class: "lines memos" }, memos.map((m) => line(idRef(m.id), h("span", { class: "small" }, m.title)))) : h("p", { class: "empty" }, "No memo yet.")),
+      role("Daedalus", "researcher", "docs/agents/daedalus.md",
+        !d ? h("p", { class: "empty" }, "The goal branches did not load.") : goals.length ? h("ul", { class: "lines" }, goals.map((g) => line(
+          h("a", { href: "#/agents/" + g.goal, "data-goal": g.goal }, g.goal), h("span", { class: "pill" }, g.phase || "no phase"),
+          h("span", { class: "muted small" }, (g.rounds === null || g.rounds === undefined ? "" : g.rounds + " rounds · ") + g.approaches + " approaches · " + g.age),
+          g.problems.length ? h("b", { class: "bad small" }, g.problems.length + " problem" + (g.problems.length > 1 ? "s" : "")) : null)))
+          : h("p", { class: "empty" }, "No exp/daedalus-* branch here.")),
+      role("Athena", "referee", "docs/agents/athena.md",
+        !d ? h("p", { class: "empty" }, "The goal branches did not load.") : goals.length ? h("ul", { class: "lines" }, goals.map((g) => line(
+          h("a", { href: "#/agents/" + g.goal }, g.goal), h("span", { class: "small" }, verdictText(g.verdicts)),
+          g.models && g.models.athena ? h("span", { class: "muted small" }, "on " + g.models.athena) : null)))
+          : h("p", { class: "empty" }, "Nothing to referee.")),
+      role("Heimdall", "auditor", "docs/agents/heimdall.md",
+        !d ? h("p", { class: "empty" }, "The audit branches did not load.") : audit ? [
+          h("p", { class: "small" }, h("a", { href: audit.file ? "#/agents/file?ref=" + encodeURIComponent(audit.branch) + "&path=" + encodeURIComponent(audit.file) : "#/agents", "data-audit": audit.branch }, audit.branch),
+            " ", h("span", { class: "pill" }, audit.merged ? "merged" : "open"), h("span", { class: "muted" }, " · " + audit.total + " ranked findings · " + audit.age)),
+          audit.findings.length ? h("ol", { class: "lines small findings" }, audit.findings.slice(0, 3).map((f) => h("li", null, h("b", null, f.severity), " ", linkText(String(f.location).replace(/`/g, "")),
+            h("span", { class: "muted" }, " · " + f.owner)))) : null]
+          : h("p", { class: "empty" }, "No audit/* branch here."))),
+      d ? h("p", { class: "small muted" }, "As this clone's remote-tracking refs have them; to update: ", cmd(d.fetch)) : null);
+    return p;
+  }
 
   /* ---------------------------------------------------------------- Files (T5) */
   const FILES = { open: new Set(), recent: null, schemas: new Map(), treeScroll: 0 };
@@ -2107,6 +2175,7 @@
     $("keys").addEventListener("click", (ev) => { if (ev.target === $("keys")) $("keys").hidden = true; });
     $("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") location.hash = L.routeFormat({ name: "search", q: $("q").value }); });
     document.addEventListener("keydown", onKey);
+    tabTitles();
     wirePeeks();
     window.addEventListener("hashchange", render);
     await loadIndex();

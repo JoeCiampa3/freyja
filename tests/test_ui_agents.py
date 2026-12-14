@@ -143,6 +143,8 @@ def test_the_list_names_every_goal_and_audit_ref(fx):
     assert good["title"] == "A good goal" and good["phase"] == "p3-review" and good["rounds"] == 1 and good["problems"] == []
     assert good["commit"] == g(app_root, "rev-parse", f"origin/exp/daedalus-{GOOD}").stdout.strip()
     assert bad["phase"] is None and any("phase" in p for p in bad["problems"]), bad["problems"]
+    # memo 122: the home page's agent cards show Athena's verdicts and the models without opening each goal
+    assert good["verdicts"] == {"upheld": 1, "weakened": 0, "refuted": 0, "untested": 0, "none": 1} and good["models"] == {"daedalus": "fable", "athena": "opus"}
     assert [a["branch"] for a in d["audits"]] == ["audit/1"]
     assert d["fetch"] == "python tools/fy agents fetch"
 

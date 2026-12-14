@@ -253,6 +253,37 @@ def test_g_c4_current_briefs_their_hashes_and_citing_memos(lib):
 
 # ---- the pages
 
+WIDE = r"""
+await go("#/library/decision/adr-0025", 400);
+const box = (s) => { const e = $(s); return e ? e.getBoundingClientRect() : null; };
+const toc = box(".sec-library .libsplit > .libtoc"), main = box(".sec-library .libmain"), side = box(".sec-library .libsplit > aside"), md = box(".sec-library .libmain .md");
+const heads = $$(".sec-library .libmain .md h2, .sec-library .libmain .md h3").length;
+extra.r = { toc: toc && toc.width, tocLinks: $$(".sec-library .libtoc a").length, heads, main: main && main.width, side: side && side.width, md: md && md.width,
+  order: !!(toc && main && side && toc.right <= main.left && main.right <= side.left), font: getComputedStyle($(".sec-library .libmain .md")).fontSize,
+  split: box(".sec-library .libsplit").width };
+const link = $$(".sec-library .libtoc a").find((a) => a.textContent === "Decision");
+if (link) { click(link); await sleep(100); extra.r.jumped = Math.abs($$(".sec-library .libmain .md h2").find((x) => x.textContent.startsWith("Decision")).getBoundingClientRect().top) < 120; }
+"""
+
+
+def test_an_open_record_fills_a_wide_screen(tmp_path):
+    """Memo 122 (Joe's edit list: an opened file used 60 % of his 2560 px screen). From 1800 px a record gets a contents column on the left, a
+    wider reading measure (120 characters at 16 px) and a wider cited-by column; below that the page is as before."""
+    app = app_for(REPO)
+    targets = ["/api/ui/index", "/api/thread/status", "/api/library/decision/adr-0025"]
+    (tmp_path / "w").mkdir(); (tmp_path / "n").mkdir()
+    wide = app_page(tmp_path / "w", app, targets, WIDE, start="#/library/briefs", size=(2560, 1440))
+    assert wide["fails"] == [], wide["fails"]
+    w = wide["r"]
+    assert w["split"] > 2400 and w["order"], w                      # not capped at 1500 px; contents | record | cited by
+    assert w["tocLinks"] == w["heads"] >= 3 and w["jumped"], w     # a link per heading, and a click scrolls to it
+    assert w["font"] == "16px" and w["md"] > 1000 and w["side"] > 500, w
+    narrow = app_page(tmp_path / "n", app, targets, WIDE, start="#/library/briefs", size=(1400, 900))
+    n = narrow["r"]
+    assert n["toc"] is None or n["toc"] == 0, n                    # hidden below 1800 px
+    assert n["font"] == "15px" and n["md"] < 800, n
+
+
 def test_the_library_pages(tmp_path):
     app = app_for(REPO)
     targets = ["/api/ui/index", "/api/thread/status", "/api/library/decisions", "/api/library/decision/adr-0025", "/api/library/decision/adr-0045",

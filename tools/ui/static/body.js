@@ -33,6 +33,38 @@
   const ramp = (t) => mix(RAMP[0], RAMP[1], t);
   const ease = (x) => x * x * (3 - 2 * x);
 
+  /* Memo 122 (Joe's edit list), drawing only: what each ray end is drawn as. The ledgers and /api/body are unchanged.
+   * Pass 1: a cut-plane end between two skin ends of the same ray at the neighbouring stations, within ISOLATED_MM of their mean, is drawn as
+   *   skin. These are the ray_label rule's ~4 % mislabels (memo 63; the crossing within 0.005 mm of a 0.25 mm step) that drew dark bands
+   *   across whole segments. ISOLATED_MM is half the 10 mm station spacing; on the ledgers of 2026-12-14 it sits in the gap of the
+   *   deviations (4.3 mm and below, then 6.9 mm and up).
+   * Pass 2, on pass 1's labels: a skin end between two skin ends of its own section that lies more than SHORT_INSIDE_MM inside their chord
+   *   and is shorter than SHORT_RATIO of both is "short": the ray met something inside the body first (on 2026-12-14 only the head's
+   *   anterior ray below the nose, where the face looked bitten away). It is drawn on the chord, dotted, never as skin. */
+  const ISOLATED_MM = 5, SHORT_INSIDE_MM = 10, SHORT_RATIO = 0.6;
+  function drawnSections(stations) {
+    const lab = stations.map((s) => s.ends.map((e) => e.label));
+    const out = lab.map((row) => row.slice());
+    for (let k = 1; k < stations.length - 1; k++) for (let i = 0; i < 8; i++) {
+      if (lab[k][i] !== "cut_plane" || lab[k - 1][i] !== "skin" || lab[k + 1][i] !== "skin") continue;
+      const mean = (stations[k - 1].ends[i].ray_mm + stations[k + 1].ends[i].ray_mm) / 2;
+      if (Math.abs(stations[k].ends[i].ray_mm - mean) <= ISOLATED_MM) out[k][i] = "skin";
+    }
+    return stations.map((s, k) => ({ centre_m: s.centre_m, ends: s.ends.map((e, i) => {
+      const a = (i + 7) % 8, b = (i + 1) % 8;
+      if (out[k][i] !== "skin") return { label: "cut", point_m: e.point_m, relabelled: false };
+      const relabelled = lab[k][i] !== "skin";
+      if (out[k][a] === "skin" && out[k][b] === "skin") {
+        const ra = s.ends[a].ray_mm, rb = s.ends[b].ray_mm, chord = ra * rb / ((ra + rb) * Math.SQRT1_2); // the chord's distance along this ray (45 deg apart)
+        if (chord - e.ray_mm > SHORT_INSIDE_MM && e.ray_mm < SHORT_RATIO * Math.min(ra, rb)) {
+          const c = s.centre_m, t = chord / e.ray_mm;
+          return { label: "short", point_m: [0, 1, 2].map((j) => c[j] + (e.point_m[j] - c[j]) * t), relabelled };
+        }
+      }
+      return { label: "skin", point_m: e.point_m, relabelled };
+    }) }));
+  }
+
   let threeLoading = null;
   function loadThree() { // relative: the page is served at /, so this is /vendor/three.min.js
     if (window.THREE) return Promise.resolve(window.THREE);
@@ -138,12 +170,15 @@
     // segments drawn from their ledgers
     const segVis = new Map(); // record -> {nimbus: [materials], glows: [sprites], centres: [Vector3 world], extent}
     const vis = (id) => { if (!segVis.has(id)) segVis.set(id, { shells: [], glows: [], centres: [], ledger: [] }); return segVis.get(id); };
-    let skinArcs = 0, cutArcs = 0, stationsDrawn = 0, surfaces = 0;
+    let skinArcs = 0, cutArcs = 0, stationsDrawn = 0, surfaces = 0, relabelled = 0, shortEnds = 0;
     for (const rg of d.rings) {
       const S = rg.stations;
       if (S.length < 2) continue;
-      const rings = S.map((s) => outline(THREE, s.ends));
-      const cutOf = S.map((s) => s.ends.map((e, i) => e.label === "cut_plane" || s.ends[(i + 1) % 8].label === "cut_plane"));
+      const D = drawnSections(S); // memo 122: mislabelled ends drawn as skin, short rays on their chord
+      relabelled += D.reduce((t, s) => t + s.ends.filter((e) => e.relabelled).length, 0);
+      shortEnds += D.reduce((t, s) => t + s.ends.filter((e) => e.label === "short").length, 0);
+      const rings = D.map((s) => outline(THREE, s.ends));
+      const cutOf = D.map((s) => s.ends.map((e, i) => e.label !== "skin" || s.ends[(i + 1) % 8].label !== "skin"));
       const skin = [], cut = [];
       rings.forEach((pts, k) => {
         for (let i = 0; i < 8; i++) {
@@ -157,11 +192,12 @@
       const skinGeo = new THREE.BufferGeometry().setFromPoints(skin);
       local.add(new THREE.LineSegments(skinGeo, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.34, depthWrite: false })));
       if (cut.length) {
-        const cl = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cut), new THREE.LineDashedMaterial({ color: HOT, dashSize: 0.004, gapSize: 0.005, transparent: true, opacity: 0.5, depthWrite: false }));
+        const cl = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cut), new THREE.LineDashedMaterial({ color: HOT, dashSize: 0.004, gapSize: 0.005, transparent: true, opacity: 0.3, depthWrite: false }));
         cl.computeLineDistances(); local.add(cl);
       }
-      // the faint surface, lofted between neighbouring sections through skin arcs only; the nimbus is the same loft pushed outward
-      const n = 8 * SUB, pos = [], shell = [], idx = [];
+      // the faint surface, lofted between neighbouring sections through skin arcs; the nimbus is the same loft pushed outward. Memo 122: the
+      // arcs on a cut plane (or a short ray's chord) get a fainter surface of their own, so a segment reads closed without passing for skin
+      const n = 8 * SUB, pos = [], shell = [], idx = [], cutIdx = [];
       rings.forEach((pts, k) => {
         const c = V(S[k].centre_m);
         for (const p of pts) {
@@ -172,13 +208,14 @@
       });
       for (let k = 0; k < S.length - 1; k++) for (let j = 0; j < n; j++) {
         const arc = Math.floor(j / SUB);
-        if (cutOf[k][arc] || cutOf[k + 1][arc]) continue;
         const a = k * n + j, b = k * n + (j + 1) % n, c = (k + 1) * n + j, e = (k + 1) * n + (j + 1) % n;
-        idx.push(a, b, c, b, e, c);
+        (cutOf[k][arc] || cutOf[k + 1][arc] ? cutIdx : idx).push(a, b, c, b, e, c);
       }
       const surf = new THREE.BufferGeometry(); surf.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); surf.setIndex(idx);
       const shellGeo = new THREE.BufferGeometry(); shellGeo.setAttribute("position", new THREE.Float32BufferAttribute(shell, 3)); shellGeo.setIndex(idx);
       const surfMesh = new THREE.Mesh(surf, new THREE.MeshBasicMaterial({ color: gem(rg.record), transparent: true, opacity: 0.085, side: THREE.DoubleSide, depthWrite: false }));
+      const cutGeo = new THREE.BufferGeometry(); cutGeo.setAttribute("position", surf.getAttribute("position")); cutGeo.setIndex(cutIdx);
+      const cutMesh = new THREE.Mesh(cutGeo, new THREE.MeshBasicMaterial({ color: gem(rg.record), transparent: true, opacity: 0.03, side: THREE.DoubleSide, depthWrite: false }));
       const shellMat = new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false });
       const shellMesh = new THREE.Mesh(shellGeo, shellMat);
       surfaces++;
@@ -194,6 +231,7 @@
       for (const [bn, mat] of copies) {
         const ring = local.clone(); ring.matrixAutoUpdate = false; ring.matrix.copy(mat); groups.rings.add(ring);
         const sm = surfMesh.clone(); sm.matrixAutoUpdate = false; sm.matrix.copy(mat); groups.surfaces.add(sm);
+        if (cutIdx.length) { const cm = cutMesh.clone(); cm.matrixAutoUpdate = false; cm.matrix.copy(mat); groups.surfaces.add(cm); }
         const sh = new THREE.Mesh(shellGeo, shellMat); sh.matrixAutoUpdate = false; sh.matrix.copy(mat); groups.nimbus.add(sh);
         const ht = hit.clone(); ht.matrixAutoUpdate = false; ht.updateMatrix(); ht.matrix.premultiply(mat); groups.hits.add(pick(ht, { kind: "segment", id: rg.record, body: bn }));
         const wc = mid.clone().applyMatrix4(mat);
@@ -207,14 +245,17 @@
     const firstHinge = new Map();
     const allHinges = [...d.joints.flatMap((j) => j.hinges.map((hg) => Object.assign({ joint: j.id }, hg))), ...d.other_hinges];
     for (const hg of allHinges) if (!firstHinge.has(hg.body)) firstHinge.set(hg.body, hg);
-    const schematic = [];
+    const schematic = [], schematicLines = [];
     for (const b of d.bodies) {
       if (!b.segment || ledgerBodies.has(b.name)) continue;
       const a = V(b.world_pos), kids = d.bodies.filter((k) => k.parent === b.name);
       let e;
       if (kids.length) { e = new THREE.Vector3(); kids.forEach((k) => e.add(V(k.world_pos))); e.multiplyScalar(1 / kids.length); }
       if (!e || e.distanceTo(a) < 0.02) { const p = b.parent ? V(bodies.get(b.parent).world_pos) : a.clone().add(new THREE.Vector3(0, 0, -0.1)); const dir = a.clone().sub(p); if (dir.length() < 0.02) dir.set(0.05, 0, 0); e = a.clone().add(dir.multiplyScalar(0.6)); }
-      groups.bones.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, e]), new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.85 })));
+      // memo 122: a body whose segment is already drawn by rings (the toes, in the foot's) gets no line: it ran out past the foot
+      const inRings = ringOf.has(b.segment);
+      if (inRings) e = a.clone().add(e.clone().sub(a).multiplyScalar(0.25)); // and a short hit target at its origin
+      else { groups.bones.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, e]), new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.85 }))); schematicLines.push(b.name); }
       const hit = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, Math.max(0.001, a.distanceTo(e)), 4, 8), new THREE.MeshBasicMaterial({ visible: false }));
       hit.position.copy(a.clone().add(e).multiplyScalar(0.5)); hit.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), e.clone().sub(a).normalize());
       groups.hits.add(pick(hit, { kind: "segment", id: b.segment, body: b.name, schematic: true }));
@@ -281,10 +322,11 @@
         const o = V(f.origin_body_m);
         f.axes_body.forEach((ax, i) => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([o, o.clone().add(V(ax).multiplyScalar(i ? 0.045 : 0.06))]), triadMat[i])));
         const mk = sprite("diamond", GOLD, 32, 0.009); mk.position.copy(o); g.add(pick(mk, { kind: "frame", id: c.path, frame: f.interface, href, file: c.path }));
-        if (f.bar_mm) { const s = new THREE.Mesh(new THREE.SphereGeometry(f.bar_mm / 1000, 18, 12), barMat); s.position.copy(o); g.add(s); }
+        if (typeof f.bar_mm === "number" && f.bar_mm > 0) { const s = new THREE.Mesh(new THREE.SphereGeometry(f.bar_mm / 1000, 18, 12), barMat); s.position.copy(o); g.add(s); }
         frameCount++;
       }
-      for (const a of c.anchors) if (a.bar_mm) { const s = new THREE.Mesh(new THREE.SphereGeometry(a.bar_mm / 1000, 18, 12), barMat); s.position.copy(V(a.body_m)); g.add(s); }
+      // a bar stated as "unstated" is not drawn: it made a sphere of radius NaN (memo 122)
+      for (const a of c.anchors) if (typeof a.bar_mm === "number" && a.bar_mm > 0) { const s = new THREE.Mesh(new THREE.SphereGeometry(a.bar_mm / 1000, 18, 12), barMat); s.position.copy(V(a.body_m)); g.add(s); }
       groups.frames.add(g);
     }
     scn.updateMatrixWorld(true);
@@ -319,8 +361,8 @@
       }
       const fromLedger = [...ringOf.keys()].sort(), schem = [...new Set(schematic.map((b) => bodies.get(b).segment))].filter((x) => !ringOf.has(x));
       add(legend, h("b", null, "Drawn"), h("span", { class: "gw" }, "from envelope ledgers: " + fromLedger.map(U.human).join(", ")),
-        h("span", { class: "gw" }, "schematic bone lines: " + (schem.length ? schem.map(U.human).join(", ") + "; " : "") + "the toes"),
-        h("span", { class: "gw" }, "dotted gold: a section edge on a cut plane, not skin"),
+        h("span", { class: "gw" }, schem.length ? "schematic bone lines: " + schem.map(U.human).join(", ") : "the toes: inside the foot's rings, no line of their own"),
+        h("span", { class: "gw" }, "dotted gold: a section edge on a cut plane, or where a ray stopped inside the body (the face below the nose); not skin"),
         provisional.length ? h("span", { class: "gw" }, h("a", { href: "/roadmap/#/node/" + TRUNK_NODE }, "trunk and head: provisional offset")) : null);
       kick();
     }
@@ -460,7 +502,8 @@
 
     window.FreyjaBody = { // for the tests and the memo
       parts: () => partInfo.map((p) => { const b = new THREE.Box3().setFromObject(p.mesh, true); return { id: p.id, side: p.side, min: b.min.toArray(), max: b.max.toArray() }; }),
-      counts: () => ({ stations: stationsDrawn, skinArcs, cutArcs, surfaces, hits: groups.hits.children.length, joints: allHinges.length, frames: frameCount, schematic: schematic.slice(), pickables: pickables.length }),
+      counts: () => ({ stations: stationsDrawn, skinArcs, cutArcs, surfaces, hits: groups.hits.children.length, joints: allHinges.length, frames: frameCount, schematic: schematic.slice(),
+        schematicLines: schematicLines.slice(), relabelled, shortEnds, pickables: pickables.length }),
       lights: () => Object.fromEntries([...segVis.keys()].map((id) => [id, lightOf(id)])),
       gems: () => Object.fromEntries([...segVis.keys()].map((id) => [id, gem(id)])),
       nimbus: () => Object.fromEntries([...segVis].map(([id, v_]) => [id, v_.shells.length ? (v_.shells[0].opacity > 0 ? "#" + v_.shells[0].color.getHexString() : null) : (v_.glows[0] && v_.glows[0].material.opacity > 0 ? "glow" : null)])),
@@ -469,8 +512,16 @@
       camera: () => ({ position: camera.position.toArray(), target: orbit.target.toArray(), az: orbit.az, el: orbit.el, r: orbit.r }),
       look: (target, r_, az, el) => { move = null; orbit.target.set(...target); orbit.r = r_; orbit.az = az; orbit.el = el; place(); kick(); },
       hrefs: () => pickables.map((o) => hrefOf(o.userData.pick)),
+      nonFinite: () => { // memo 122: what drew three.js's "computed radius is NaN" console errors
+        const bad = [];
+        for (const [name, g] of Object.entries(groups)) g.traverse((o) => {
+          const a = o.geometry && o.geometry.getAttribute && o.geometry.getAttribute("position");
+          if (a && Array.from(a.array).some((x) => !Number.isFinite(x))) bad.push(name + ":" + o.type + ":" + (o.userData.pick ? o.userData.pick.id : o.parent && o.parent.type));
+        });
+        return bad;
+      },
     };
   }
 
-  window.FreyjaBodyPage = { render, outline, RAMP };
+  window.FreyjaBodyPage = { render, outline, drawnSections, RAMP };
 })();
