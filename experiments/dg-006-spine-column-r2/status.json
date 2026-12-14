@@ -1,0 +1,97 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-006-spine-column-r2",
+  "title": "Second round on the spine column, against Joe's review of round 1, so Hephaestus can build the 3D spine model from one complete spec",
+  "phase": "p2-execute",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Carry over round 1",
+      "idea": "Regenerate the lumbar meshes, rerun round 1's scripts, mark each of the 31 claims holds, changed or overturned; source the five weakened claims.",
+      "state": "approved",
+      "why": "Approved at J1 by Daedalus under Joe's standing rule.",
+      "athena": null,
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "D: cast urethane disc with a centre passage",
+      "idea": "Unbonded hard disc per level with a centre hole for the sheaf; tendons preloaded against each other supply the squeeze.",
+      "state": "approved",
+      "why": "Approved at J1. P1: nod 0.95 deg at the governing load while both pairs are taut; needs about 3 to 4 kN of standing squeeze.",
+      "athena": null,
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "B: bought bored spherical pivot with a urethane ring",
+      "idea": "Catalogue spherical bearing or washer pair on the centre line with the sheaf through its bore; a urethane ring sets the share.",
+      "state": "approved",
+      "why": "Approved at J1. P1: nod 0.9 to 1.9 deg at any preload; risks are pivot friction, axial rating and fit.",
+      "athena": null,
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "K: round 1's crown on a plate in 17-4 PH",
+      "idea": "Round 1's lead with a preload answer, a loose grease cover and the in-house steel route.",
+      "state": "approved",
+      "why": "Approved at J1 as a scored comparison. P1 expects it to fail G2: 2.0 mm of pair mismatch is about 8 kN in a rigid loop.",
+      "athena": null,
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Twist options",
+      "idea": "Cardan shaft block to T12, a single twist joint at T9/10 to T12/L1, spiral tendons across the junction; ranked by movement likeness.",
+      "state": "approved",
+      "why": "Approved at J1.",
+      "athena": null,
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Lead column details and the first rig",
+      "idea": "Preload, print creep, damping, sheaf, service, in-house routes, mass, stops, reversal bound, rig plan.",
+      "state": "approved",
+      "why": "Approved at J1.",
+      "athena": null,
+      "links": [
+        "experiments/dg-006-spine-column-r2/proposal.md"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "text": "Run branch: claude/project-thread-fb455l (the session's assigned branch; the dispatch prompt for memo 121 overrides the charter's exp/daedalus-<id>). Base commit: main at 63f36a1; all geometry and data are pinned to it.",
+      "verdict": null,
+      "links": [
+        "docs/briefs/daedalus/dg-006-spine-column-r2.md"
+      ]
+    }
+  ],
+  "questions": [],
+  "rounds": 0,
+  "clock": {
+    "p1-explore": {
+      "minutes": 10,
+      "turns": 30
+    }
+  },
+  "updated_commit": "4be1e4ccab54"
+}
