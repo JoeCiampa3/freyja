@@ -131,8 +131,8 @@ Clock rebuilt from commit times (UTC, 2026-12-14).
 | P1 explore and proposal | 02:29 | 02:36 | 7 | Fable |
 | P2 execute | 02:36 | 05:37 | 181 | Fable plus 10 Opus agents in 3 batches |
 | P3 referee, 3 rounds | 05:37 | 07:07 | 90 | Sonnet (12, 19 and 18 min a round), 2 Opus fix agents, 2 Opus writers |
-| P4 report | 07:07 | see memo | | Fable |
+| P4 report, merge of main, tests, PR | 07:07 | 08:10 | about 60 | Fable |
 
-P2 plus P3: 271 of 360 minutes. `fy test` on the pre-merge tree: 221 files, 3869 passed, 72 skipped, 5 xfailed, 6438.6 s on 2 workers; the shared records adopted 0 files.
+P2 plus P3: 271 of 360 minutes. `fy test` on the pre-merge tree: 221 files, 3869 passed, 72 skipped, 5 xfailed, 6438.6 s on 2 workers; the shared records adopted 0 files. After merging main at e591e85: 91 files run, 131 reused, 1810 passed, 0 failed, 1737.3 s. `fy state` with the report and memo in place: 6 files run, 216 reused, 116 passed, 28.0 s.
 
 Process notes. Scripts in place of hand estimates held: every hand number I put in the proposal that a script later touched was wrong. The referee found a real error in each round, and the round 2 one (twist ranking) changed a recommendation. Drafting the spec in parallel with round 1 cost a rewrite when the ring check landed; the ring check should have been in P2. Sourcing failed for a second run in a row and needs the PC.

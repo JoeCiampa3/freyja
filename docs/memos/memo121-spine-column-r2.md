@@ -1,4 +1,4 @@
-STATE_LINE
+STATE: base b1e6367dbfb6 | brief architecture sha256:a65d8252c141, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests 3884/3956 | dirty no (cloud; fy state ran before this line was written; docs/STATE.md left as main has it)
 
 # Memo 121: the spine column, round 2 (Daedalus dg-006-spine-column-r2)
 
