@@ -639,12 +639,17 @@ the other eight levels is 1.42 deg each way. The drive torque and the pivot fric
 (3853 N squeeze), not L2's carried 2782 N; scaled linearly to L2 the drive torque is about 37.6 N m (C25, arithmetic). The ring's own
 torsion is not in it (there is no ring design, C39).
 
+Not yet checked (Athena round 3, not answered in the package): the single joint's tendon gain of 1215 N was not put through the cable
+gate (the referee's arithmetic gives a front-group factor of 4.10 against the 4.0 bar), and the 37.6 N m drive torque at L2's carried
+preload is a hand scaling. The recommendation is provisional until a script checks both.
+
 **Fallback: base yaw** (`base_yaw` in the data), if the rig shows the tendon kink at T9/10 is not acceptable or Joe wants the gait
 model's full range. It covers the p95 with a bought crossed-roller bearing whose moment rating is unsourced, and it is the worst of the ten
 on likeness; on Joe's ordering it is not recommended.
 
-**Most humanlike option not buildable today:** the junction Cardan with T12/L1 (RMS 1.15 deg, 7.1 deg each way): no sourced joint is
-rated for 27.3 N m at 9.35 deg (C23).
+**Most humanlike option not buildable today:** the junction Cardan with T12/L1 (RMS 1.15 deg, 7.1 deg each way): the 15.7 mm joint (US10) is rated 0.58 to 0.62 of
+the 27.3 N m drive torque at angle; the 22.1 mm joint (US14) is rated 1.07 to 1.14 and fits the length, but needs the canal opened
+11.5 mm, through the lamina (C23; corrected after Athena round 3, not re-reviewed).
 
 For either the joint or the fallback, the junction's other facet gaps can be built at their in-vivo twist values (T9/10 1.36, T10/11
 1.26, T11/12 0.65, T12/L1 0.26 mm at facet radii 29.0, 27.9, 28.7 and 29.8 mm) or at the 0.1 mm running fit; the lumbar facets are a
