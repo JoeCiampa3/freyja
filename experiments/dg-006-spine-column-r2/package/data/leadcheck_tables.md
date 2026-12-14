@@ -246,10 +246,12 @@ Last two columns: the fit need with the cup seated in the aluminium end plate be
 | Core: tube peak MPa / plate MPa / least wall mm | 30 / 322 / 3.25 | 46 / 584 / 3.25 | - |
 | Core added mass g | 95 | 127 | 175 parts, 0.85 kg (whole column) |
 | Plate thickness for yield at peak mm (3 mm [design] used) | 3.24 | 4.36 | - |
-| Pivot | keyed disc (no pivot) | dome/POM cup r_p 12 mm; standing / peak 9.6 / 16.0 MPa; least-bad: no radius passes fit and both pressure checks at every level | crown |
+| G2 as written (85.8 p95 set) / hold_pitch p95 / zero dead band | FAIL / pass / FAIL | FAIL / pass / pass | - |
+| First slack, LSJ moment fe / lat N m (J2 grid) | 30.0 to 42.8 / 21.4 to 23.0 | 57.1 to 71.3 / 22.9 to 24.4 | - |
+| Pivot | keyed disc (no pivot) | dome/POM cup r_p 12 mm; gate (full-solve peak 3110 N): standing / peak 9.6 / 14.0 MPa; selection estimate (quick_peak 3562 N): 9.6 / 16.0 MPa; least-bad: no radius passes fit and both pressure checks at every level | crown |
 | Retention: preload loss | disc compression set 415 to 581 N (25 to 34 %); 11 N per 0.1 mm seating | 614 N per 0.1 mm; 1658 N per 1 % cup creep | - |
 | Nod bars missed | nod_governing 8.41 > 3; nod_walk_unsealed 6.62 > 1; nod_walk_sealed 13.20 > 1 | none | - |
-| Fails | G5 core_plate, G5 print_remaining | G4, G5 core_plate, G5 print_remaining | - |
+| Fails | G2, G5 core_plate, G5 print_remaining | G2, G4, G5 core_plate, G5 print_remaining | - |
 
 D_keyed_core also:
 
@@ -261,7 +263,7 @@ B_custom_core also:
 
 | Sizing | Preload b/f/s | Standing N | Peak N | Nod gov | Nod walk unsealed | sealed | Fails |
 |---|---|---|---|---|---|---|---|
-| g2_hold_pitch_p95 | 597/800/300 | 1997 | 2782 | 0.40 | 0.85 | 1.35 | G4, G5 core_plate, G5 print_remaining |
+| g2_hold_pitch_p95 | 597/800/300 | 1997 | 2782 | 0.40 | 0.85 | 1.35 | G2, G4, G5 core_plate, G5 print_remaining |
 | g2_p95_85_8 | 1167/1800/600 | 4167 | 4371 | 0.53 | 0.86 | 0.59 | G4, G5 pivot_pressure, G5 core_plate, G5 print_remaining |
 
 K (for the record): standing 4684 N, peak 11272 N, cable factor x1.12 1.56, sprung take-up band 2.05 deg. the crown's rolling changes the lever ratio with pose, so no pulley keeps the pairs matched (second pass algebra); a rigid loop drives the peak squeeze to about 11 kN and the cable factor to 1.6 (2 x 4 mm) or 3.3 (3 x 4 mm); a sprung take-up that keeps the loads down is a dead band of about 2 deg at reversal: lost motion, so the ticket's second disproof rule applies.

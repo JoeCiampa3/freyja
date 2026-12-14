@@ -66,6 +66,19 @@ def test_densities_and_mass_formula():
     assert P.vol_ann(2.0, 0.0, 1.0) == pytest.approx(P.vol_cyl(2.0, 1.0))
 
 
+def test_base_yaw_bearing_is_the_twist_analysis_bearing():
+    """twist.py's base-yaw loads (142.7 N m bend, 65.6 N m side, 288 N axial) are stated against McMaster's 2010N12 crossed-roller;
+    the parts list must carry the same bearing, with its dimensions and no invented price."""
+    o = P.compute()
+    rows = o["addons"]["base_yaw_bearing"]["rows"]
+    assert len(rows) == 1 and "2010N12" in rows[0]["name"]
+    assert rows[0]["unit_price"] is None
+    twist = json.loads((HERE.parent / "package" / "data" / "twist.json").read_text(encoding="utf-8"))
+    assert "2010N12" in twist["options"]["base_yaw"]["bearing"]
+    b = P.cv("mcmaster2010n12")
+    assert (b["id_mm"], b["od_mm"], b["b_mm"]) == (20.0, 70.0, 12.0)
+
+
 def test_reproducible_bytes(out, tmp_path):
     d, _ = out
     P.main(["--out", str(tmp_path)])

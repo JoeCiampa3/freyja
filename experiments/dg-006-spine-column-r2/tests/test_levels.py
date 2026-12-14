@@ -171,9 +171,10 @@ def test_committed_json_matches_script():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     mesh_dir = module.REPO / module.DEFAULT_MESH_DIR
-    missing = [name for name in module.OBJ_FILES if not (mesh_dir / name).exists()]
+    missing = module.mesh_files_missing(mesh_dir)
     if missing:
-        pytest.skip("mesh directory %s lacks %s (meshes are kept out of git)" % (module.DEFAULT_MESH_DIR, ", ".join(missing)))
+        pytest.skip("neither %s nor %s holds %s (meshes are kept out of git)"
+                    % (module.DEFAULT_MESH_DIR, " / ".join(module.FALLBACK_MESH_DIRS), ", ".join(missing)))
     fresh = module.compute(mesh_dir, module.REPO / module.SPINE_COLUMN)
     committed = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     assert json.loads(json.dumps(fresh, sort_keys=True)) == committed

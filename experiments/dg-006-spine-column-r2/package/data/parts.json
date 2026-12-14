@@ -32,28 +32,23 @@
      "count": 1,
      "kinds": 1,
      "made_or_bought": "bought",
-     "mass_g": 22.23,
-     "name": "SKF 61806 thin-section ball bearing",
+     "mass_g": 198.5,
+     "name": "McMaster 2010N12 face-mount crossed-roller bearing",
      "note": "",
      "process": "bought",
-     "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]",
-     "unit_mass_g": 22.23,
-     "unit_price": {
-      "currency": "GBP",
-      "value": 28.16
-     }
+     "src": "hardware.md 3 S45 (McMaster high-load face-mount crossed-roller 2010N12, 20 x 70 x 12, 1700 / 1850 lbf, 8.2 kN; price not shown, unsourced; moment rating unsourced); fill 0.6 [design]. The bearing twist.py's base_yaw loads (142.7 N m bend, 65.6 N m side, 288 N axial) are stated against",
+     "unit_mass_g": 198.5,
+     "unit_price": null
     }
    ],
    "totals": {
-    "bought_cost_by_currency": {
-     "GBP": 28.16
-    },
+    "bought_cost_by_currency": {},
     "bought_rows": 1,
-    "bought_rows_without_price": 0,
+    "bought_rows_without_price": 1,
     "custom_parts": 0,
     "custom_parts_by_process": {},
     "kinds": 1,
-    "mass_g": 22.23,
+    "mass_g": 198.5,
     "parts": 1
    }
   },
@@ -269,6 +264,16 @@
    "src": "[design] M3 x 10 steel socket head, unsourced",
    "value": 0.6
   },
+  "mcmaster2010n12": {
+   "src": "hardware.md 3 S45 (McMaster high-load face-mount crossed-roller 2010N12, 20 x 70 x 12, 1700 / 1850 lbf, 8.2 kN; price not shown, unsourced; moment rating unsourced); fill 0.6 [design]. The bearing twist.py's base_yaw loads (142.7 N m bend, 65.6 N m side, 288 N axial) are stated against",
+   "value": {
+    "b_mm": 12.0,
+    "fill": 0.6,
+    "id_mm": 20.0,
+    "od_mm": 70.0,
+    "price": null
+   }
+  },
   "pivot_default": {
    "src": "hardware.md 1b S21 (d 12, D 35, T 13, 72 g; price not given)",
    "value": {
@@ -363,7 +368,7 @@
    "value": 14.0
   },
   "skf61806": {
-   "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]",
+   "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]. Not the base-yaw bearing: kept for the record only",
    "value": {
     "b_mm": 7.0,
     "fill": 0.6,

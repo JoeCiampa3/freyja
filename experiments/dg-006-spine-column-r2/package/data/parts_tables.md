@@ -178,7 +178,7 @@ Cables per group: back 2 x 4 mm (targets.json r2.cables); front 2 x 4 mm (target
 | cardan_shaft_set | 145.2 | 3 | 2 | USD 324.00 | 1 of 2 | U-joint Ruland US10; telescoping shaft with slider |
 | single_twist_joint_set | 73.7 | 8 | 3 | GBP 8.62 | 1 of 2 | needle thrust cage INA AXK2542; thrust washer INA AS2542; bearing retainer (milled aluminium) |
 | flexible_shaft | 40.0 | 1 | 1 | 0 | 1 of 1 | flexible shaft |
-| base_yaw_bearing | 22.2 | 1 | 1 | GBP 28.16 | 0 of 1 | SKF 61806 thin-section ball bearing |
+| base_yaw_bearing | 198.5 | 1 | 1 | 0 | 1 of 1 | McMaster 2010N12 face-mount crossed-roller bearing |
 | K_wiring_conduit_outside_spine | 9.0 | 1 | 1 | 0 | 1 of 1 | 16 mm conduit, 300 mm (volume moved into the thorax 60.3 cm3) |
 
 ## Notes

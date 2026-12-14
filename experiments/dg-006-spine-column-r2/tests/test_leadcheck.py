@@ -127,3 +127,36 @@ def test_fast_sections_reproduce_and_match_the_written_file():
         now = json.loads(a)
         assert now["job4_core"] == saved["job4_core"]
         assert now["job5_custom_pivot"] == saved["job5_custom_pivot"]
+
+
+def _carried_b_at_written_preload():
+    saved = json.loads((DATA / "leadcheck.json").read_text(encoding="utf-8"))["carried"]["B_custom_core"]
+    fd, lay, rho, _ = L.family_any(f"B_custom_core@{saved['pivot']['r_p_mm']:g}")
+    an = C.Analysis(L.lvls_(), fd, rho)
+    pre = C.preload_set(an.lvls, fd, saved["preload"]["front"], saved["preload"]["side"])
+    assert pre["back"] == pytest.approx(saved["preload"]["back"], abs=1e-3)
+    return an, pre
+
+
+def test_g2_reading_as_written_fails_and_hold_pitch_passes_for_the_carried_l2():
+    """G2 as written: no bend tendon slack anywhere inside the p95 bound set (85.8 N m fe). L2's carried preload is sized at the
+    hold_pitch p95 bound, so the as-written reading fails and the hold_pitch reading passes."""
+    an, pre = _carried_b_at_written_preload()
+    r = L.g2_readings(an, pre)
+    assert r["as_written"]["pass"] is False
+    assert r["as_written"]["lowest_tension_n"] <= 0.0
+    assert r["hold_pitch_p95"]["pass"] is True
+    assert r["hold_pitch_p95"]["lowest_tension_n"] > 0.0
+
+
+def test_written_gate_dict_reports_g2_as_written_for_the_carried_columns():
+    saved = json.loads((DATA / "leadcheck.json").read_text(encoding="utf-8"))["carried"]
+    b = saved["B_custom_core"]
+    assert b["gates"]["G2"]["pass"] is False
+    assert b["gates"]["G2"]["as_written"]["pass"] is False
+    assert b["gates"]["G2"]["hold_pitch_p95"]["pass"] is True
+    assert b["gates"]["G2"]["zero_dead_band_reading"]["pass"] is True
+    assert "G2" in b["fails"]
+    assert b["also"]["g2_p95_85_8"]["gates"]["G2"]["pass"] is True
+    d = saved["D_keyed_core"]
+    assert d["gates"]["G2"]["pass"] is False and "G2" in d["fails"]

@@ -1,6 +1,8 @@
 """Per-level geometry of Freyja's spine, T7/8 to L5/S1, measured from the fitted meshes.
 
 Usage: python levels.py [--mesh-dir DIR] [--out FILE] [--figure FILE]
+Mesh files: --mesh-dir (default inputs/meshes/) first; a file missing there is read from the repo-relative
+cad/workbench/mesh/skeleton/ or cad/workbench/mesh/ribcage/ (mesh_path), where a reviewer's export carries them.
 
 Inputs (all in mm, frame x anterior, y up, z right; meshes decimated to about 2 mm):
   freyja-skeleton-discs.obj   the intervertebral discs (objects "T9-T10_intervertebral_disc" ...)
@@ -175,6 +177,27 @@ OBJ_FILES = [
     "freyja-ribcage-spine.obj",
     "freyja-skeleton-pelvis.obj",
 ]
+
+FALLBACK_MESH_DIRS = ["cad/workbench/mesh/skeleton", "cad/workbench/mesh/ribcage"]   # repo-relative, where the workbench keeps the four OBJ files
+
+
+def mesh_path(mesh_dir, name):
+    """The OBJ file `name`: mesh_dir/name if it exists, else the first of FALLBACK_MESH_DIRS (repo-relative) that holds it, else
+    mesh_dir/name (so the caller's error names the primary path). A reviewer's export carries the meshes under cad/workbench/mesh/...
+    (`fy agents package --include`), not under inputs/meshes/."""
+    p = Path(mesh_dir) / name
+    if p.exists():
+        return p
+    for d in FALLBACK_MESH_DIRS:
+        q = REPO / d / name
+        if q.exists():
+            return q
+    return p
+
+
+def mesh_files_missing(mesh_dir):
+    return [name for name in OBJ_FILES if not mesh_path(mesh_dir, name).exists()]
+
 
 VERTEBRA_OBJECTS = {
     "T6": "sixth_thoracic_vertebra",
@@ -975,7 +998,7 @@ def compute(mesh_dir, spine_column_path):
     meshes = {}
     inputs = {}
     for name in OBJ_FILES:
-        path = mesh_dir / name
+        path = mesh_path(mesh_dir, name)
         inputs[name] = sha12(path)
         meshes.update(read_obj(path))
     inputs["spine_column.json"] = sha12(spine_column_path)
@@ -1397,7 +1420,7 @@ def draw_figure(result, mesh_dir, path):
 
     meshes = {}
     for name in OBJ_FILES:
-        meshes.update(read_obj(Path(mesh_dir) / name))
+        meshes.update(read_obj(mesh_path(mesh_dir, name)))
     fig, ax = plt.subplots(figsize=(6.5, 10.0))
     for label in VERTEBRAE + ["S"]:
         v, _ = meshes[VERTEBRA_OBJECTS[label]]

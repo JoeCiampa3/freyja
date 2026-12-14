@@ -10,15 +10,18 @@ the 3D spine model. Nothing here is accepted until Joe says so. Every choice bel
   loop then swings the tension by about 14 kN, and a sprung take-up leaves 2.05 deg of lost motion (C11).
 - The disc column fails either its nod bars or its strain limits. Sized for a small walking load it nods 8.41 deg; sized for the
   ticket's walking bound its discs strain 1.84 times their limit (C7, C8, C15).
-- The pivot column ("L2") passes every movement and function bar the ticket set. Its pivot is a custom part nobody has tested, and
-  three first-cut details fail: the pivot fit as the gate was written, the 3 mm end plates, and the print's bearing loads at the tube
-  mouths and stop pads (C10, C14, C16, C17).
+- The pivot column ("L2") fails four gates as the ticket wrote them: G2 (a bend tendon goes slack at 57 to 71 N m forward-back and
+  23 to 24 N m sideways, inside the 85.8 and 30.6 N m bounds; it has zero dead band), G4 (pivot fit), the 3 mm end plates, and the
+  print's bearing loads at the tube mouths and stop pads (C14, C10, C16, C17). Its pivot is a custom part nobody has tested.
+- Two holes in L2 are now measured and open (C39). No listed urethane ring gives the ring stiffness the solve assumes, at any level:
+  at the junction the ring has -0.2 to 0.1 mm of radial room beside the pivot's rim. And the 27 mm pivot seat, centred on the disc
+  centre where the solve puts the bend axis, breaks the real bone outline at 7 of 9 levels.
 
-So this spec makes the pivot column the **lead for the 3D model and the first rig**. It lists exactly what is not yet shown, and it
-keeps the keyed-disc column ("L1") on file as the runner-up (section 4.5).
+So this spec keeps the pivot column as the **lead for the 3D model and the first rig**, with the ring and the pivot placement open
+(section 17). It lists exactly what is not yet shown, and it keeps the keyed-disc column ("L1") on file as the runner-up (section 4.5).
 
 How to read it. Section 1 says what changed from round 1 and why. Sections 2 to 15 are the spec. Section 16 lists what the 3D model must
-check, section 17 what is still open. The rig plan is a separate file, `package/rig-plan.md`. Every number comes from the package's
+check, section 17 what is still open. The rig plan is a separate file, `package/rig-plan.md` (C36). Every number comes from the package's
 scripts (`package/scripts/`, outputs in `package/data/`) or its source files (`package/sources/*.md`), and is backed by a numbered claim in
 `package/claims.md`, cited as (C14). A value marked `[design]` is a first cut chosen here, with its reason. A value marked `unsourced`
 could not be traced to a source. A value marked "(arithmetic)" is simple arithmetic done in this file on numbers the data hold; the
@@ -49,7 +52,7 @@ Words used.
 | Hysteresis | Rotation lost to friction when the load reverses. The column is held, but not at quite the same angle |
 | Reversal bound | The walking moment, in each direction, through which no bend tendon may go slack (the ticket's gate G2) |
 | Pivot | At each level, an aluminium dome sitting in a plastic (POM) cup, both bored through. The upper vertebra rocks on it |
-| Ring | A cast urethane ring around the pivot. It sets how much of each bend this level takes. It carries none of the squeeze |
+| Ring | A cast urethane ring around the pivot. It sets how much of each bend this level takes. It carries 0.1 to 1.2 % of the squeeze (C39). No listed urethane ring meets its stiffness in the room: open (C39) |
 | Centre path | An aluminium tube through each printed vertebra, with an aluminium end plate at each end. It carries the squeeze so the print does not, and its bore is the wiring passage |
 | Sealed | A level fixed for walking by clip-in gap blocks |
 | Gates G1 to G5 | The ticket's pass or fail tests: G1 every custom part made in house; G2 no bend tendon slack inside the reversal bound; G3 no glued or sealed assembly at a level; G4 the column fits the fitted bone outlines; G5 strength (cables at least 4 on breaking load, print within its long-term and short-term limits, every contact and bearing within its rating) |
@@ -58,13 +61,13 @@ Words used.
 
 | Round 1 said | This spec says | Why (claims) |
 |---|---|---|
-| A hardened steel crown rolling on a flat plate at each level (K) | A **bored spherical pivot made in house** at each level: an aluminium dome in a POM cup, sphere radius 12 mm, 14 mm bore, seated in aluminium end plates, plus a **cast urethane ring** around it. The crown is disproven; the keyed urethane disc is the runner-up on file | The crown's contact rolls, so its front and back tendon lengths drift apart by 4.0 mm (stepped pulley) or 0.74 mm (best profile). Locked against each other that swings the tension by 14 kN; a take-up is 2.05 deg of lost motion (C11). No bought spherical bearing fits the bodies or is rated for a pure squeeze (C9). The custom pivot fits every level only with a 1.5 mm metal rim (C10) |
+| A hardened steel crown rolling on a flat plate at each level (K) | A **bored spherical pivot made in house** at each level: an aluminium dome in a POM cup, sphere radius 12 mm, 14 mm bore, seated in aluminium end plates, plus a **cast urethane ring** around it. The crown is disproven; the keyed urethane disc is the runner-up on file | The crown's contact rolls, so its front and back tendon lengths drift apart by 4.0 mm (stepped pulley) or 0.74 mm (best profile). Locked against each other that swings the tension by 14 kN; a take-up is 2.05 deg of lost motion (C11). No bought spherical bearing fits the bodies or is rated for a pure squeeze (C9). The custom pivot fits every level only with a 1.5 mm metal rim, and that on diameters alone; on the real outline it fits 2 of 9 levels centred on the disc centre (C10, C39) |
 | Preload of 1200 N from one looped spring cable; the drive tendons idle at zero | **No spring loop.** The six tendons are **preloaded against each other**: back 882, front 1300, each side 300 N | Joe's ruling 2: no idle tendons. The spring loop is removed (C19, C20 of round 1 overturned; C2). This is the smallest preload with zero dead band that meets both nod bars and keeps every group at 300 N or more (C14) |
 | Back tendons 32 to 43 mm behind, tapered; front tendons in bosses 6 mm ahead of the rim | **Ratio-matched levers**: at every level the front lever is 0.57 times the back lever. Back 32.3 to 48.8 mm, front 18.4 to 27.8 mm, front bosses 3.2 to 10.0 mm | With a fixed pivot and a fixed ratio, one stepped pulley keeps each pair in step: the lever part of the mismatch is 0.000 mm (C12). The regenerated lumbar geometry also raises the lower bound of the back-lever window to 42 to 46 mm at L1/2 to L3/4 (C1) |
 | The squeeze passes through the printed vertebra under a steel insert's flange | A **metal centre path**: a 16 x 13 mm aluminium tube through each vertebra's centre, an aluminium end plate at each end. The print carries no squeeze | With the correct property, every preloaded column's print fails its long-term limit if it carries the squeeze: 8.8 to 15.5 MPa standing against 2.56 MPa (C17). The tube runs at 46 MPa with an Euler margin of 725 (C16) |
 | Print rule: PETG at 13.4 MPa across layers, 25 % sustained | PETG's **compressive** yield across layers is 22.5 MPa; short-term gate 13.3 MPa; long-term **2.56 MPa** (1 % creep in 10^4 h) `[design criterion]`. With the centre path PETG is limited only by the tube mouths and stop pads, which get **metal bushes and metal-backed pads** | Round 1 used a tensile layer strength for a compressive load and an unsourced 25 % rule (C17, C24 of round 1 overturned). Without bushes the mouths run at 3.32 MPa standing and the pads at 26.9 MPa transient (C17) |
 | Strap flexion stops, spinous extension stops, side straps | **Kept**, with loads rechecked: strap 1346 N, spinous 1031 N, side strap 915 N | Joe leaned to the straps. The higher preload raises the stop loads (C20) |
-| Twist from a two-joint Cardan shaft in the canal, block to T12 | **Recommended for V1: a single yaw bearing under the column** (the sacral plate, the column and its drive module turn on the pelvis). Junction facet gaps built at their in-vivo twist values. The Cardan shaft is kept on file as the humanlike drive that cannot be built today. **This recommendation puts Joe's first criterion, humanlike movement, second** (section 10) | The shaft's joints work at 6.1 to 7.6 deg, not 3.2. Two sourced joints and a slider need 67.2 mm and the space is 56.6 mm. The smallest joint is rated 1.01 times the load and 0.63 times the drive torque. Backlash is 14 to 23 % of the range (C23). No full-length torque member fits (C24). Base yaw covers the walking twist; nothing distributed is buildable (C22, C27) |
+| Twist from a two-joint Cardan shaft in the canal, block to T12 | **Recommended for V1: a single yaw bearing under the column** (the sacral plate, the column and its drive module turn on the pelvis). Junction facet gaps built at their in-vivo twist values. The Cardan shaft is kept on file as the humanlike drive that cannot be built today. **Base yaw is recommended on buildability grounds only and gives up Joe's first criterion, humanlike movement, for twist**: it is sixth of ten on RMS error (1.76 deg) and puts a 15.1 mm step at the sacrum (section 10; C22, C27) | The shaft's joints work at 6.1 to 7.6 deg, not 3.2. Two sourced joints and a slider need 67.2 mm and the space is 56.6 mm. The smallest joint is rated 1.01 times the load and 0.63 times the drive torque. Backlash is 14 to 23 % of the range (C23). No full-length torque member fits (C24). Base yaw covers the walking twist; nothing distributed is buildable (C22, C27) |
 | Canal free for wiring below T12, shared with the twist shaft above | The **wiring sheaf runs through the 13 mm tube bores on the bend axis**. Its length does not change over the full range | 13.0 mm passage, 0.5 mm radial clearance for a 12 mm sheaf; 0.000 mm length change against 22.5 mm in the canal (C28) |
 | (not scored) | **Damping finding**: no joint family gives the column useful passive damping. Shock passes through; the drives must damp the trunk's wobble | With the tendons taut, the cables hold 0.988 of the strain energy; shock transmission is 1.01 to 1.04 for every family; damping ratio 0.005 to 0.007 (C29, C30) |
 | Walking: bottom three levels free, the rest sealed by gap blocks; drives powered | **Unchanged**. The blocks now hold without a pull from the tendons | Margins 1.61 to 1.98 on the push blocks (C20, C32) |
@@ -125,11 +128,11 @@ The lead column's headline numbers (all from `leadcheck.json` key `carried.B_cus
 | Held stiffness, forward-back / side, unsealed | 40.5 / 20.5 N m/deg | | C14 |
 | Held stiffness, sealed for walking | 170.2 / 46.9 N m/deg | | C14 |
 | Held axial stiffness | 24870 N/mm | | C14 |
-| Worst level error against its share, loaded / unloaded | 3.06 deg (hang lean 60, L5/S1) / 0.06 deg | round 1: 4.7 deg loaded | C13 |
+| Worst level error against its share, loaded / unloaded | 3.06 deg (hang lean 60, L5/S1) / 0.06 deg (rings assumed at target; none fits, C39) | round 1: 4.7 deg loaded | C13 |
 | Largest jump between neighbouring levels | 2.37 deg (reach lean 45) | | C13 |
 | Cable factor on breaking load at the x1.12 corner: back / front / side | 8.2 / 6.2 / 6.0 | gate 4 `[design]` | C19 |
 | Stop loads: flexion strap / spinous / side strap | 1346 / 1031 / 915 N; largest stop moment 61.7 N m | round 1 design load 1.5 kN | C20 |
-| Pivot pressure, standing / peak | 9.6 / 14.0 MPa | POM 10 / 66.7 MPa, both `unsourced` | C10 |
+| Pivot pressure, standing / peak | 9.6 MPa at 2782 N / 14.0 MPa at the full solve's 3110 N peak, r_p 12 | POM 10 / 66.7 MPa, both `unsourced` | C10 |
 | Largest drive shaft torque, forward-back axis | 113.4 N m | round 1: 349 N m | C21 |
 | Mass, parts, kinds | 0.858 kg, 208 parts, 54 kinds (no twist mechanism, 3 mm plates, no bushes) | round 1: 0.85 kg, 175, 29 | C31 |
 
@@ -137,16 +140,16 @@ The gates, for the lead.
 
 | Gate | Result | The number | Source |
 |---|---|---|---|
-| G1 in house | pass, waiting on qualifications | dome and cup milled on the DMC2 (not yet qualified, adr-0022); ring cast; tube bought | C14 |
-| G2 no slack inside the reversal bound | **pass in the sense the lead used, fail as written**. Zero dead band at every walking case, but a bend tendon goes slack at 57 to 71 N m (forward-back) and 23 to 24 N m (side), inside the 85.8 and 30.6 N m bounds | C6, C14 (`reversal.cases`) |
-| G3 no glued or sealed level | pass | no bonded joint anywhere in the column | C14 |
-| G4 fit | **fail as the gate is written** (a 4 mm printed wall round the pivot fits only L3/4 and L4/5). With the 1.5 mm metal rim it fits all 9 levels, with 0.0 mm to spare at L1/2 and 0.2 mm at L5/S1. The gate was not rewritten for the rim | C10 |
+| G1 in house | assessed, not demonstrated: every custom part has a named process on Joe's equipment, none has a demonstrated route | dome and cup milled on the DMC2 (not yet qualified, adr-0022); ring cast (no ring section meets its stiffness, C39); tube bought | C34 |
+| G2 no slack inside the reversal bound | **fail as written**. A bend tendon goes slack at 57.1 to 71.4 N m (forward-back) and 22.9 to 24.4 N m (side), inside the 85.8 and 30.6 N m bounds. It passes only the zero-dead-band reading (0.000 deg) and the hold_pitch p95 bound (about 41 N m) | C6, C14 (`gates.G2`) |
+| G3 no glued or sealed level | pass | no bonded joint anywhere in the column | C14, C35 |
+| G4 fit | **fail as the gate is written** (a 4 mm printed wall round the pivot fits only L3/4 and L4/5). With the 1.5 mm metal rim it fits all 9 levels on diameters alone (0.0 mm to spare at L1/2, 0.2 mm at L5/S1), but on the real outline, centred on the disc centre, it fits only L3/4 and L4/5 (T9/10..L2/3 -0.25 to -2.00 mm, L5/S1 -13.5 mm). The gate was not rewritten for the rim | C10, C39 |
 | G5 cables | pass | least 6.0 at x1.12 | C19 |
 | G5 centre tube | pass | 46 MPa peak; Euler margin 725 | C16 |
 | G5 end plates | **fail at 3 mm** | 584 MPa (plate formula) against 276 MPa yield (`recalled, unsourced`); 4.36 mm needed to reach yield. This spec specifies 6 mm (section 4.3) | C16 |
 | G5 print remaining loads | **fail without bushes and metal pads** | mouths 3.32 MPa standing against 2.56; pads 26.9 MPa transient against 13.3 | C17 |
 | G5 pivot pressure | pass on `unsourced` limits | 9.6 / 14.0 MPa against 10 / 66.7 MPa | C10 |
-| Nod bars | pass | -0.53 deg against 3.0; 0.97 deg against 1.0 (sealed walking, 0.03 deg to spare) | C14 |
+| Nod bars | pass with the ring stiffness the solve assumes, which no listed urethane gives in the room (open) | -0.53 deg against 3.0 (signed: shape redistribution cancels stretch and squash; the nearest frozen-share figure, 0.785 deg, also passes); 0.97 deg against 1.0 (sealed walking, 0.03 deg to spare). With the junction ring at half its stiffness the walking nod is 1.22 deg (fails) | C14, C39 |
 
 ## 3. Geometry
 
@@ -236,8 +239,9 @@ about 0.69 of these values (arithmetic: 2782 / 4010).
 | L5/S1 | 9.56 | 2.04 | 7.61 | 9.6 / 13.4 | 10.2 / 20.4 | 0.37 / 0.64 / 0.51 | 1.68 to 3.36 / 0.66 to 1.32 | 27 / 27.2 | **0.2** |
 
 Sources: `leadcheck.json` `job5_custom_pivot.options.12` and `carried.B_custom_core.pivot.by_r_p_at_carried_squeeze` (C10). Margins are
-inscribed circle less 27 mm (arithmetic). The pressure check that chose the radius used a quick peak estimate of 3562 N and gives 16.0
-MPa; the full solve's peak (3110 N) gives 14.0 MPa. Both are inside the 66.7 MPa short-term limit.
+inscribed circle less 27 mm on diameters only (arithmetic); the real-outline margins are in the Fit bullet below (C39). The quoted pivot
+pressure is the gate's: 14.0 MPa peak at the full solve's 3110 N and 9.6 MPa standing at 2782 N, r_p 12, against 66.7 and 10 MPa (C10).
+The 16.0 MPa in the radius-selection record is that loop's estimate at 3562 N and is not a design value (C10).
 
 What these mean:
 
@@ -250,11 +254,14 @@ What these mean:
   design, and the rig measures it.
 - **Hysteresis.** The full solve gives 0.94 deg of hysteresis at the low friction value and 0.72 deg at the high one, at the governing
   load reversal (C6). That the higher friction gives the smaller figure is what the solver reports; the rig checks it.
-- **Fit.** The fit test compared diameters only. The inscribed circles' centres sit 0.5 to 2.5 mm ahead of the disc centre where the pivot
-  is placed, and at S1 the circle's centre is 16.5 mm off the mid-line (`levels.json`). At L1/2 (0.0 mm margin, circle centre 2.0 mm
-  ahead) and L5/S1 (0.2 mm) the seat may break the bone outline. The 3D model must check the real outline (section 16, check 2). If it
-  does not fit, the choices are a seat that breaks the outline locally, a thinner rim, or a pivot moved forward with the tendon levers
-  recomputed around it.
+- **Fit, on the real outline (C39, open).** The fit test above compared diameters only. Measured on the meshes' 3 mm endplate sections
+  (`ringfit.json` `pivot`), the 27 mm seat centred on the disc centre, where the solve puts the bend axis, fits only L3/4 (+1.75 mm)
+  and L4/5 (+4.00 mm). It breaks the outline at T9/10 -1.25, T10/11 -0.25, T11/12 -1.25, T12/L1 -1.50, L1/2 -2.00 and L2/3 -1.25 mm.
+  At S1 the 3 mm section has no bone at the disc centre (the inscribed circle sits 16.5 mm off the mid-line, in the ala); 8 mm below
+  the face the clearance there is 14.5 mm (+1.0 mm), so the S1 seat must sit deeper. Moved to the best point (0.8 to 2.5 mm ahead of the
+  disc centre) the seat fits 8 of 9 levels with 0.00 to 4.75 mm; L1/2 has 0.00 mm. A forward move changes the lever ratio from 0.57 to
+  0.48 to 0.55 unless the front tube moves forward 1.57 times as far (0.8 to 3.9 mm) and the lever layout is rerun. On the disc centre
+  the largest radius that fits with the rim is 10.0 to 11.75 mm at T9/10..L2/3, and the junction's pressure needs at least 11.74 mm.
 - **Why radius 12.** Radius 10 fits but runs at 17.4 to 18.1 MPa standing, over the 10 MPa long-term figure. Radius 14 runs at 6.0 to 6.2
   MPa but fits only L3/4 and L4/5 even with the metal rim (C10).
 - **Height.** The dome stands 12.7 to 15.4 mm and the cup recess sits 7.2 to 9.8 mm below the endplate face (`job5_custom_pivot`, radius
@@ -264,39 +271,44 @@ What these mean:
 
 ### 4.2 The ring
 
-A cast urethane ring sits round each pivot between the two end plates. It sets how much of each bend the level takes. It carries none of
-the squeeze. Its stiffness follows one rule: **every level reaches its forward range at the same tendon tension, T_full = 1200 N**
+A cast urethane ring sits round each pivot between the two end plates. It sets how much of each bend the level takes. It carries 0.1 to 1.2 %
+of the squeeze (C39). Its stiffness follows one rule: **every level reaches its forward range at the same tendon tension, T_full = 1200 N**
 `[design]`, so stiffness = T_full x tendon lever / range (C12, C13). The same rule sets back and side.
 
-| Level | Stiffness needed, forward / back / side, N m/deg | Moment at full forward range, N m | Radial room for the ring inside the disc footprint, mm |
-|---|---|---|---|
-| T9/10 | 19.6 / 16.7 / 16.0 | 38.8 | 0.6 |
-| T10/11 | 18.0 / 15.4 / 14.4 | 38.9 | 0.3 |
-| T11/12 | 17.6 / 15.1 / 11.5 | 40.1 | 0.6 |
-| T12/L1 | 18.1 / 15.5 / 12.4 | 45.6 | 0.5 |
-| L1/2 | 8.4 / 7.7 / 5.0 | 51.3 | 0.4 |
-| L2/3 | 6.3 / 12.0 / 5.1 | 55.8 | 1.3 |
-| L3/4 | 5.0 / 34.1 / 5.6 | 56.2 | 2.9 |
-| L4/5 | 4.6 / 17.1 / 8.7 | 58.6 | 4.6 |
-| L5/S1 | 6.1 / 6.2 / 15.4 | 55.7 | 5.9 |
+| Level | Stiffness needed, forward / back / side, N m/deg | Moment at full forward range, N m | Radial room beside the 1.5 mm rim, footprint / mesh outline, mm | Best fraction of the needed stiffness a ring can give, circle / oval |
+|---|---|---|---|---|
+| T9/10 | 19.6 / 16.7 / 16.0 | 38.8 | 0.1 / -2.2 | 0.01 / 0.04 |
+| T10/11 | 18.0 / 15.4 / 14.4 | 38.9 | -0.2 / -1.2 | 0.00 / 0.03 |
+| T11/12 | 17.6 / 15.1 / 11.5 | 40.1 | 0.1 / -2.2 | 0.01 / 0.06 |
+| T12/L1 | 18.1 / 15.5 / 12.4 | 45.6 | 0.0 / -2.5 | 0.00 / 0.07 |
+| L1/2 | 8.4 / 7.7 / 5.0 | 51.3 | -0.1 / -3.0 | 0.00 / 0.02 |
+| L2/3 | 6.3 / 12.0 / 5.1 | 55.8 | 0.8 / -2.2 | 0.02 / 0.04 |
+| L3/4 | 5.0 / 34.1 / 5.6 | 56.2 | 2.4 / 0.8 | 0.03 / 0.04 |
+| L4/5 | 4.6 / 17.1 / 8.7 | 58.6 | 4.1 / 3.0 | 0.08 / 0.13 |
+| L5/S1 | 6.1 / 6.2 / 15.4 | 55.7 | 5.4 / -14.5 (S1 section) | 0.26 / 0.48 |
 
-Sources: stiffness and moment `leadcheck.json` `carried.B_custom_core.levels[].ring`; room `job5_custom_pivot.options.12.levels[].ring_radial_room_mm`
-(room = half the footprint's smaller axis less the pivot radius less 1 mm).
+Sources: stiffness and moment `leadcheck.json` `carried.B_custom_core.levels[].ring`; room and fractions `ringfit.json` `ring.levels[]`
+(`circle_radial_room_mm`, `circle_mesh_radial_room_mm`, `circle.best_least_k_avail_over_target`, `oval_footprint.best_least_k_avail_over_target`)
+(C39). The round's earlier figure, 0.3 to 0.6 mm at the junction, allowed 1.0 mm beside the dome instead of the 1.5 mm rim.
 
 What the ring does, and what is not yet shown:
 
 - **Forward bend.** The ring resists bending in proportion to the angle. Because every level needs the same tendon tension to reach its
-  limit, an unloaded column bends with every level at its own share: the worst unloaded error is 0.06 deg (C13).
+  limit, an unloaded column bends with every level at its own share: the worst unloaded error is 0.06 deg (C13), if each ring gives its target stiffness, which no listed ring does in the room (C39).
 - **Back bend and side bend.** Same rule, with the front lever and the side lever. Back-bend stiffness is high at L3/4 (34.1 N m/deg)
   because that level's back range is only 0.94 deg.
 - **Stiffer ring, better loaded shape.** Raising T_full from 300 to 1200 N cut the worst loaded level error from 6.37 to 3.08 deg and the
   levels on a stop in walking from 7 to 1 (`column_tables.md` sweep, B taper 1; C12, C13). The ring is not what makes the column stiff
   when held: the tendons hold 0.988 of the strain energy, the ring 0.002 (C13, C30).
-- **Not shown: hardness, section and strain.** No script sized the ring's hardness or section, and its own strain was not checked
-  (`column_tables.md` sweep note). The data give the stiffness it must have and the room it has. **At the four junction levels the room
-  is 0.3 to 0.6 mm radially** (above). A ring that thin cannot give 15 to 20 N m/deg. This is open (section 17, item 3). The ways out are
-  a ring that sits outside the pivot's footprint on the end plates' outer flange, separate urethane pads at the front, back and sides, or
-  a smaller pivot at the junction where the squeeze would allow it. Each needs a script before the model commits to it.
+- **No ring fits: open (section 17, item 3; C39).** `ringfit.py` sized an unbonded urethane ring (one-sided, edge strain at full range
+  against the 0.16 Hz limit) in every listed hardness, 60A to 60D. No ring meets the needed stiffness at any level, on the circle beside
+  the rim or on an oval over the whole body outline (fractions above). At the junction the oval would need a modulus of 629 to 7640 MPa
+  against 207 MPa for 60D; in the lumbar the forward edge strain over the whole oval is 0.29 to 0.49 against limits of 0.10 to 0.35, and
+  a taller, pocketed ring does not help (moment per edge strain does not depend on height). Alternatives evaluated, none chosen (C39):
+  a smaller junction pivot (r_p 10 runs 17.4 MPa standing against 10; the smallest radius meeting 10 MPa, 11.74 mm, leaves 0.06 to 0.36
+  mm of room); springs or ties (2878 to 5723 N/mm and 1.6 to 3.1 kN each at the outline, or 1.6 to 3.1 kN of added squeeze per level for
+  a tie pair); a softer junction ring (at half the stiffness the walking p95 nod is 1.22 deg against the 1.0 bar; with every level at
+  the best ring that fits, 2.50 deg, and the mid nod -3.31 deg against 3.0).
 - **Unbonded.** The ring is captured between the plates and keyed to them by its shape. No glue.
 
 ### 4.3 The centre path
@@ -555,7 +567,7 @@ The drive sets a tendon length, so it sets the sum of the level angles. How that
 | Dead band at reversal | 0.000 deg, any preload on the grid | C6 |
 | Hysteresis at reversal | 0.94 deg (friction 0.1), 0.72 deg (friction 0.2), forward-back; 0.23 to 0.71 deg in side bend | C6; `reversal.cases` |
 | Stiffness with one pair slack, over taut | 0.17 to 0.20 | C6 |
-| Worst level error, loaded / unloaded | 3.06 deg (hang lean 60, at L5/S1) / 0.06 deg | C13 |
+| Worst level error, loaded / unloaded | 3.06 deg (hang lean 60, at L5/S1) / 0.06 deg (rings assumed at target; none fits, C39) | C13 |
 | Largest neighbour jump | 2.37 deg (reach lean 45) | C13 |
 | Side-loaded: worst deviation / largest jump | 1.23 / 2.48 deg | `carried.B_custom_core.side_loaded` |
 | Walking p95: levels on a stop / largest single-level swing | 1 / 3.63 deg | `carried.B_custom_core.walk_p95_*` |
@@ -589,10 +601,13 @@ The smallest pulley is set by the steel cable's 25 d bend rule (50 mm radius). A
 
 ## 10. Twist
 
-**The recommendation puts Joe's first criterion second.** The options that spread the twist over the levels like a person (a torque
-shaft the whole length, or spiral tendons the whole length) are the most humanlike on every movement row. They are not recommended only
-because nothing sourced makes them today. Base yaw is behind every distributed and junction option on every movement row, and ahead only
-of the single-joint options on the overall error (C22). Joe can overrule; the full table is below.
+**The recommendation gives up Joe's first criterion, humanlike movement, for twist.** Base yaw is not second on likeness: it is sixth of
+ten on RMS error against in vivo (1.76 deg), behind both full-length options (0.00), the T12/L1 Cardan (1.15) and the junction Cardan
+and spiral (1.17), ahead only of the four single joints (2.11 to 2.81); no level twists, rib 10 does not move, and the whole 14.8 deg
+shows as a 15.1 mm step at the sacrum, 9.25 times in vivo (C22, C27). It is recommended for V1 on buildability grounds only: it is the
+one option built from a bought part that covers the walking twist. The options that spread the twist like a person (a torque shaft or
+spiral tendons the whole length) are not recommended only because nothing sourced makes them today. Joe can overrule; the full table
+is below.
 
 **Recommended for V1: a base yaw bearing.** The sacral plate, the whole column and its drive module turn together on a yaw bearing on the
 pelvis (`base_yaw` in the data). The junction's facet gaps are built at their in-vivo twist values (T9/10 1.36, T10/11 1.26, T11/12 0.65,
@@ -632,8 +647,7 @@ At the base, no tendon crosses a twisting joint: the tendons close inside the co
 | Item | Value | Status |
 |---|---|---|
 | Loads on the bearing | 288 N axial (weight above); 142.7 N m forward bend; 65.6 N m side bend; 16.9 N m twist | from the data |
-| Candidate bearing | McMaster 2010N12 face-mount crossed-roller, 20 x 70 x 12 mm, 8.2 kN (`hardware.md` S45, `fetch-summary`) | **moment rating `unsourced`**; no price |
-| Alternative in the parts add-on | SKF 61806 thin ball bearing, 30 x 42 x 7, GBP 28.16 (`hardware.md` S42) | moment rating not checked; the two data files name different bearings |
+| Bearing | McMaster 2010N12 face-mount crossed-roller, 20 x 70 x 12 mm, 1700 / 1850 lbf (8.2 kN) (`hardware.md` S45, `fetch-summary`); the same row in `twist.json` and, since this revision, in `parts.json` (198.5 g) | **moment rating `unsourced`**; no price (C27, C38). The SKF 61806 thin ball bearing that `parts.json` named before is dropped: the twist loads were never stated against it (C27) |
 | Room in the pelvis for the bearing and the turning drive module | not computed | Harmonia's job |
 | The sheaf at the base | takes the whole 14.8 deg of twist at the base joint, outside the column | needs a twist allowance in the pelvis (Harmonia) |
 
@@ -708,8 +722,9 @@ to 0.05 mm over 100 mm, Ra 1.6 µm on seats (adr-0024 D2). The review judged 0.0
 | Block bottom plate, S1 anchor plate | 1 + 1 | DMC2, 6061 | tendon anchor positions as the vertebrae | position ±0.05 mm | adr-0022 |
 | Stepped pulley (drive module) | 1 + side pulley | DMC2, 6061 | - | a 175 mm back pulley (2 x 87.7 mm) is wider than the 101.6 mm vise: it needs a fixture or table clamping (adr-0024 D7(a)) | outside this spec (drive module) |
 
-Nothing is outsourced. Every custom part has a route on Joe's equipment (G1), with the qualification it waits on named. The no-lathe rule
-holds: the dome and cup are milled spheres, the tube is bought.
+Nothing is outsourced. Every custom part has a named process on Joe's equipment, with the qualification it waits on named; none has a
+demonstrated route, so G1 is assessed from `parts.json` and this table, not demonstrated (C34). The ring has no section that meets its
+stiffness (C39), so its row is open. The no-lathe rule holds: the dome and cup are milled spheres, the tube is bought.
 
 ### 13.2 Bought parts
 
@@ -721,20 +736,20 @@ holds: the dome and cup are milled spheres, the tube is bought.
 | 6061 tube 16 x 13 mm | about 0.17 m (8 lengths) | no price sourced | `parts.json` |
 | Spinous stop screws | 9 | no price sourced | `parts.json` |
 | 6061 plate, POM stock, casting urethane | stock | no price sourced | |
-| Base yaw bearing | 1 | McMaster 2010N12: no price; SKF 61806: GBP 28.16 (RS UK, 2026-10) | `hardware.md` S42, S45 |
+| Base yaw bearing | 1 | McMaster 2010N12: no price sourced | `hardware.md` S45 (C27) |
 
-No bought row in the column itself has a sourced price (C31).
+No bought row in the column itself has a sourced price; the only sourced prices are catalogue rows in `hardware.md` (C31, C38).
 
 ### 13.3 Serviceability
 
 | Question | Answer | Source |
 |---|---|---|
-| Bonded joints | **None.** The cup sits loose in its plate's seat behind the rim, held by the squeeze. The dome is milled with its plate or screwed to it. The tube is a slip fit in the print, held between its plates. The ring is captured between the plates by shape. No glue anywhere | C14 (G3) |
+| Bonded joints | **None.** The cup sits loose in its plate's seat behind the rim, held by the squeeze. The dome is milled with its plate or screwed to it. The tube is a slip fit in the print, held between its plates. The ring is captured between the plates by shape. No glue anywhere | C14, C35 (G3) |
 | Grease | **None.** The cup runs dry; no grease cover is needed | 4.1 |
 | Worst-placed wear part | The **POM cup at a mid-column level** (L1/2 or T12/L1): four vertebrae either side of it | |
-| What comes off to replace that cup | The column comes out of the robot as a unit (base yaw: 6 bearing bolts, 1 sheaf connector, 1 drive cable, per `base_yaw.service`). On the bench: **all 6 tendons** de-tensioned and pulled out; the **sheaf** pulled out with one end connector off; then **4 vertebrae** slid off one end, with the flexion strap and 2 side straps opened at each of the **5 levels** crossed (15 straps) and the gap blocks removed. Each vertebra comes off with its tube, plates, dome or cup and ring loose | count from `parts.json` (arithmetic) |
+| What comes off to replace that cup | The column comes out of the robot as a unit (base yaw: 6 bearing bolts, 1 sheaf connector, 1 drive cable, per `base_yaw.service`, C35). On the bench: **all 6 tendons** de-tensioned and pulled out; the **sheaf** pulled out with one end connector off; then **4 vertebrae** slid off one end, with the flexion strap and 2 side straps opened at each of the **5 levels** crossed (15 straps) and the gap blocks removed. Each vertebra comes off with its tube, plates, dome or cup and ring loose | count from `parts.json` (arithmetic); C35 |
 | One vertebra without unstringing | **No.** The tendon tubes are closed, so the column must be unstrung. Slotted tubes that let a tendon drop out sideways are an option, `not analysed` | |
-| Time to restring and preload | Hours, not minutes (class only; not measured) | |
+| Time to restring and preload | Hours, not minutes (class only; not computed, not measured) | C35 |
 
 ### 13.4 Stringing, preloading and zeroing `[design]`
 
@@ -799,7 +814,8 @@ Walking amplitude for the lead: 1.17 deg unsealed, 0.50 deg sealed (C30). The dr
 series and lowers every frequency here; with base yaw the yaw mode is set by the yaw drive, not the column. A controller that damps pitch
 near 4 Hz and yaw near 1 Hz is the requirement this places on the drives.
 
-Noise (qualitative, `dynamics_tables.md` D12):
+Noise was not assessed (C37): no level, spectrum or impact energy was computed, and the rig plan has no noise test. The table is a
+qualitative list of sources (`dynamics_tables.md` D12):
 
 | Source | Mechanism | How to quiet it |
 |---|---|---|
@@ -837,8 +853,8 @@ shaft and a 150 g allowance (C31). The lead's count excludes the twist mechanism
 Source: `parts_tables.md` "B_custom_core" (C31).
 
 Not in the count, to add when the model sizes them: about +107 g for 6 mm plates (arithmetic, section 4.3); up to 96 tube-mouth bushes;
-36 stop pad backings; 24 gap blocks; the block and S1 anchor plates; the base yaw bearing (SKF 61806 row, 22.2 g, `parts_tables.md`
-add-ons). The custom parts by process: 54 cast, 27 milled aluminium, 9 milled POM, 8 printed, 27 assembled (C31).
+36 stop pad backings; 24 gap blocks; the block and S1 anchor plates; the base yaw bearing (McMaster 2010N12 row, 198.5 g at a [design] fill of
+0.6, `parts_tables.md` add-ons; C27). The custom parts by process: 54 cast, 27 milled aluminium, 9 milled POM, 8 printed, 27 assembled (C31).
 
 ## 16. What the 3D model must check
 
@@ -847,14 +863,14 @@ In this order. Each has the number that says pass.
 1. **Regenerate the meshes** from the committed fit (`levels_note.md` section 1) and rerun `levels.py`. Pass: body centres within 1 mm of
    `spine_column.json` at T9 to L5, and every value in `levels.json` reproduced within 1 mm.
 2. **Pivot fit with the metal rim, on the real outline.** Place each pivot (27 mm seat) on its disc centre. Pass: the seat lies inside the
-   body section 3 mm inside the endplate at every level, with at least 0.5 mm `[design]` of print outside the rim. Watch L1/2 (0.0 mm
-   margin on diameter, inscribed centre 2.0 mm ahead) and L5/S1 (0.2 mm; S1's inscribed circle centred 16.5 mm off the mid-line). If it
-   fails, report the overlap; do not move the pivot without rerunning the lever layout.
+   body section 3 mm inside the endplate at every level, with at least 0.5 mm `[design]` of print outside the rim. Expected to fail at 7
+   of 9 levels on the disc centre (T9/10..L2/3 -0.25 to -2.00 mm; L5/S1 has no bone at the disc centre 3 mm in, +1.0 mm at 8 mm in;
+   `ringfit.json` `pivot`, C39). Report the overlap; do not move the pivot without rerunning the lever layout.
 3. **Tube walls.** Pass: at least 3.0 mm of print from the tube to the canal at T12 and L1 (3.25 mm expected) and everywhere else.
 4. **Height stack.** Dome (12.7 to 15.4 mm), cup recess (7.2 to 9.8 mm), two 6 mm plates and the tube fit each vertebral body and disc
    space. Pass: no part breaks the body's top or bottom face outside the plate seat; at least 1.5 mm of print wall round every seat.
 5. **Ring room.** Pass: a ring section that can give section 4.2's stiffness fits round the pivot at every level. Expected to fail at
-   T9/10 to T12/L1 (0.3 to 0.6 mm of room): report the room the model finds.
+   every level (C39; -0.2 to 0.1 mm of room beside the rim at T9/10 to T12/L1): report the room the model finds.
 6. **Lever positions and bosses.** Pass: every tendon tube at its tabled lever within 0.2 mm `[design]`; every front and side boss inside
    memo 115's 10 mm allowance; back tubes behind the lamina or pillar and at least 12 mm short of the spinous tip.
 7. **Stops act before the rim.** Pass: at every level and direction the strap or spinous stop engages before the dome reaches its cup rim,
@@ -882,13 +898,18 @@ Each with a recommended answer and what settles it.
 
 1. **The pivot.** Untested: POM creep, wear, friction and stick-slip under 9.6 MPa standing. Recommended: build it, on the one-level rig
    first. Settled by: the rig plan's creep (10^3 h), friction, wear and crush tests (`package/rig-plan.md`) (C10).
-2. **G4 as written** (fail: a 4 mm printed wall fits only L3/4 and L4/5). Recommended: accept the 1.5 mm metal rim and reword G4 for it.
-   Settled by: Joe's ruling, then model check 2 at L1/2 and L5/S1 (C10).
-3. **The ring at the junction.** 0.3 to 0.6 mm of radial room for 15 to 20 N m/deg; hardness and section not sized; ring strain not
-   checked. Recommended: a ring-sizing script before the model fixes the ring, trying an outer ring on the plates' flange. Settled by: that
-   script and model check 5.
-4. **G2's wording and the bound.** Recommended: keep the carried preload (2782 N) and reword G2 as zero lost motion at reversal; G2 as
-   written needs 4167 N and breaks the pivot's pressure limit. Settled by: Joe, and the signed gait rerun on his PC
+2. **G4 as written** (fail: a 4 mm printed wall fits only L3/4 and L4/5). With the 1.5 mm metal rim it fits on diameters, but on the
+   real outline, centred on the disc centre, it fits only L3/4 and L4/5; at the best point (0.8 to 2.5 mm forward) it fits 8 of 9, with
+   the lever ratio to restore and the S1 seat set deeper (C39). Open. Settled by: Joe's ruling on the rim and the pivot position, a
+   lever-layout rerun around the moved pivot, then model check 2 (C10, C39).
+3. **The ring.** Sized by `ringfit.py` (C39): no listed urethane ring gives the needed stiffness inside its strain limit at any level,
+   circular or oval over the whole outline; at the junction the room beside the rim is -0.2 to 0.1 mm for 11.5 to 19.6 N m/deg. The
+   evaluated alternatives fail: a smaller junction pivot breaks the 10 MPa pressure figure, springs or ties need 2.9 to 5.7 kN/mm and
+   1.6 to 3.1 kN in sub-millimetre room, and a softer junction ring breaks the 1.0 deg walking nod bar. Open; no recommendation is made
+   here, because each way out moves a lever (`docs/levers.md`) that is Joe's. Settled by: Joe's choice of lever, then a rerun of the
+   carried solve with a ring that exists.
+4. **G2's wording and the bound.** L2 fails G2 as written (C14). Recommended: keep the carried preload (2782 N) and reword G2 as zero
+   lost motion at reversal; G2 as written needs 4167 N and breaks the pivot's pressure limit (14.4 MPa standing against 10). Settled by: Joe, and the signed gait rerun on his PC
    (`package/pc-prompt-signed-gait.md`) (C5, C6, C14).
 5. **Twist.** Recommended: base yaw for V1, junction facet gaps at in-vivo values; the Cardan shaft across the junction kept on file.
    Joe decides between likeness and control for the junction gaps (open: up to 6.6 deg of undriven twist under the 16.9 N m load; closed:

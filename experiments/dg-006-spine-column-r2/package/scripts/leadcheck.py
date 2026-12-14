@@ -80,6 +80,9 @@ RULES (each written before the runs it governs)
     upright projected area, peak over the full-tilt area, as J5) and the fit need with the cup seated in the aluminium end plate behind a
     metal rim of pivot_custom.metal_rim_mm = 1.5 mm [design] in place of the 4 mm printed wall (need 2 r_p + 2 x 1.5 against the
     inscribed circle); neither enters J5's choice.
+    G2 on a carried column (revised after Athena's review 1, C14): the gate's pass flag is G2 as written, no bend tendon slack in any
+    reversal case of the p95 set (85.8 N m fe), checked at the carried preload; the hold_pitch p95 reading and, at the main point, the
+    zero-dead-band reading (J2) are reported beside it and do not set the flag. J3 rows keep G2 = sized at their own bound.
  Static gates (no computation here): G1 in house: D_keyed discs cast at room temperature in printed moulds, tubes bought and cut, plates and
     B_custom's dome and cup milled on the DMC2 Mini (waits on its qualification, adr-0022); K's 17-4 crown needs the H900 heat treatment
     (round 1's route, not rechecked). G3: no bonded joint in D_keyed (keyed), B_custom (loose dome and cup) or K (glue only on the grease
@@ -1127,6 +1130,28 @@ def j3_summary(rows):
 
 # ================================================================================================================ J6 carried columns
 
+def g2_readings(an, pre):
+    """G2 at one carried preload, read two ways (column.py's g2_check, every case, no early stop). `as_written`: the ticket's G2, no bend
+    tendon slack in any walking reversal case of the p95 set (every mode's p95, 85.8 N m fe at the LSJ); this is the gate's pass flag.
+    `hold_pitch_p95`: the same check at the hold_pitch p95 bound alone (about 41 N m fe), the bound the carried columns are sized at."""
+    out = {}
+    for lab, keys in (("as_written", C.bound_sets()["p95"]), ("hold_pitch_p95", C.bound_sets()["hold_pitch"])):
+        ok, low_t, low_n = C.g2_check(an, pre, keys, early=False)
+        out[lab] = {"pass": bool(ok), "lowest_tension_n": low_t, "lowest_squeeze_n": low_n}
+    return out
+
+
+def g2_dead_band_reading(g, rev):
+    """Adds the zero-dead-band reading of G2 (J2's frictionless dead band over the walking nod mode p95 and the reference, both axes,
+    sealed and unsealed) and the first-slack moments to a carried column's G2 dict. It is reported, not the gate's pass flag."""
+    fe = [c["first_slack_at_nm"] for c in rev["cases"] if c["axis"] == "fe" and c["first_slack_at_nm"] is not None]
+    lat = [c["first_slack_at_nm"] for c in rev["cases"] if c["axis"] == "lat" and c["first_slack_at_nm"] is not None]
+    g["G2"]["zero_dead_band_reading"] = {"pass": rev["dead_band_deg"] < 1e-6, "dead_band_deg": rev["dead_band_deg"],
+                                         "first_slack_fe_nm": [min(fe), max(fe)] if fe else None,
+                                         "first_slack_lat_nm": [min(lat), max(lat)] if lat else None,
+                                         "note": "first-slack moments are LSJ moments on J2's step grid (M / steps_per_half resolution)"}
+
+
 def carried_eval(name, fd, an, pre, lay, kind, rp=None):
     """Every number the spec needs at one preload."""
     lvls = lvls_()
@@ -1161,6 +1186,10 @@ def carried_eval(name, fd, an, pre, lay, kind, rp=None):
                                                 "transient_mpa": rpl["largest_bearing_stress_transient_mpa"],
                                                 "allowable_mpa": [rpl["petg_long_term_mpa"], rpl["petg_short_term_gate_mpa"]]}
     g["G5"]["pass"] = all(v["pass"] for v in g["G5"]["components"].values())
+    g2r = g2_readings(an, pre)
+    g["G2"] = {"pass": g2r["as_written"]["pass"], "as_written": g2r["as_written"], "hold_pitch_p95": g2r["hold_pitch_p95"],
+               "rule": "pass = G2 as written: no bend tendon slack in any walking reversal case of the p95 set (85.8 N m fe); the hold_pitch p95 "
+                       "reading and (main point only) the zero-dead-band reading are reported beside it"}
     fails = [k for k in ("G1", "G2", "G3", "G4") if not g[k]["pass"]] + [f"G5 {k}" for k, v in g["G5"]["components"].items() if not v["pass"]]
     hs_u = C.held_stiffness(an, pre)
     hs_s = C.held_stiffness(an_s, pre)
@@ -1343,6 +1372,7 @@ def carry_D():
     main["levers_mm"] = {g: [float(x) for x in fd[g]] for g in ("back", "front", "side")}
     main["torsion_nm_per_rad"] = [r["torsion_nm_per_rad"] for r in main["disc_checks"]]
     main["reversal"] = reversal_check(fd, lay["pulley_rho"], pre, "D_keyed_core")
+    g2_dead_band_reading(main["gates"], main["reversal"])
     p95 = size_g2_floor(an, C.bound_sets()["p95"])
     alt = {}
     if p95 is not None:
@@ -1388,6 +1418,7 @@ def carry_B():
     main["levels"] = carried_levels(fd, lay, "B", rp=rp)
     main["levers_mm"] = {g: [float(x) for x in fd[g]] for g in ("back", "front", "side")}
     main["reversal"] = reversal_check(fd, rho, chosen, "B_custom_core")
+    g2_dead_band_reading(main["gates"], main["reversal"])
     main["pivot"] = {"r_p_mm": rp, "flag": po["chosen_flag"], "r_p_history": rp_hist, "rule": "job 5's choice at this column's standing and peak squeeze",
                      "at_carried_squeeze": {k: v for k, v in po["options"][f"{rp:g}"].items() if k != "levels"},
                      "squeeze_used_n": [po["n_standing"], po["n_peak"]]}
@@ -1699,7 +1730,15 @@ def tables(o):
                 f"{f(b['core']['largest_tube_stress_mpa'], 0)} / {f(b['core']['largest_plate_stress_kirchhoff_mpa'], 0)} / {f(b['core']['least_wall_mm'], 2)}", "-"),
             row("Core added mass g", f(d["core"]["added_mass_g"], 0), f(b["core"]["added_mass_g"], 0), f"{r1['parts']} parts, {r1['mass_kg']:g} kg (whole column)"),
             row("Plate thickness for yield at peak mm (3 mm [design] used)", f(d["core"]["plate_t_for_yield_at_peak_mm"], 2), f(b["core"]["plate_t_for_yield_at_peak_mm"], 2), "-"),
-            row("Pivot", "keyed disc (no pivot)", f"dome/POM cup r_p {f(b['pivot']['r_p_mm'], 0)} mm; standing / peak {f(b['pivot']['at_carried_squeeze']['largest_standing_pressure_mpa'], 1)} / "
+            row("G2 as written (85.8 p95 set) / hold_pitch p95 / zero dead band",
+                *[" / ".join("pass" if x else "FAIL" for x in (c["gates"]["G2"]["pass"], c["gates"]["G2"]["hold_pitch_p95"]["pass"],
+                                                               c["gates"]["G2"]["zero_dead_band_reading"]["pass"])) for c in (d, b)], "-"),
+            row("First slack, LSJ moment fe / lat N m (J2 grid)",
+                *[" / ".join("-" if v is None else f"{f(v[0], 1)} to {f(v[1], 1)}" for v in (c["gates"]["G2"]["zero_dead_band_reading"]["first_slack_fe_nm"],
+                                                                                         c["gates"]["G2"]["zero_dead_band_reading"]["first_slack_lat_nm"])) for c in (d, b)], "-"),
+            row("Pivot", "keyed disc (no pivot)", f"dome/POM cup r_p {f(b['pivot']['r_p_mm'], 0)} mm; gate (full-solve peak {f(b['peak_squeeze_n'], 0)} N): standing / peak "
+                f"{f(b['gates']['G5']['components']['pivot_pressure']['standing_mpa'], 1)} / {f(b['gates']['G5']['components']['pivot_pressure']['peak_mpa'], 1)} MPa; "
+                f"selection estimate (quick_peak {f(b['pivot']['squeeze_used_n'][1], 0)} N): {f(b['pivot']['at_carried_squeeze']['largest_standing_pressure_mpa'], 1)} / "
                 f"{f(b['pivot']['at_carried_squeeze']['largest_peak_pressure_mpa'], 1)} MPa; {b['pivot']['flag']}", "crown"),
             row("Retention: preload loss", (f"disc compression set {f(d['retention']['compression_set_loss_range_n'][0], 0)} to {f(d['retention']['compression_set_loss_range_n'][1], 0)} N "
                  f"({f(100 * d['retention']['compression_set_loss_range_fraction'][0], 0)} to {f(100 * d['retention']['compression_set_loss_range_fraction'][1], 0)} %); "

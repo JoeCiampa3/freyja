@@ -77,7 +77,19 @@ def test_drift_rule():
     assert CO.num_drift(True, False) is None
 
 
+def test_missing_round1_package_stops_with_a_message_naming_the_path(tmp_path, capsys):
+    absent = tmp_path / "experiments" / "dg-005-spine-column" / "package"
+    with pytest.raises(SystemExit) as e:
+        CO.main(["--out", str(tmp_path / "out")], r1_pkg=absent)
+    assert e.value.code == 2
+    err = capsys.readouterr().err
+    assert "experiments/dg-005-spine-column/" in err and "not found" in err
+    assert not (tmp_path / "out" / "carryover.json").exists()
+
+
 def test_written_files_reproduce(tmp_path, saved):
+    if CO.round1_missing():
+        pytest.skip("round 1's package experiments/dg-005-spine-column/ is not in this checkout")
     CO.main(["--out", str(tmp_path)])
     for name in ("carryover.json", "carryover.md"):
         assert (tmp_path / name).read_bytes() == (DATA / name).read_bytes(), name

@@ -9,14 +9,25 @@
       "left": 6.0664,
       "right": 6.3255
      },
-     "fails": ["G4", "G5 core_plate", "G5 print_remaining"],
+     "fails": ["G2", "G4", "G5 core_plate", "G5 print_remaining"],
      "gates": {
       "G1": {
        "note": "dome and cup milled on the DMC2 (waits on its qualification); ring cast",
        "pass": true
       },
       "G2": {
-       "pass": true
+       "as_written": {
+        "lowest_squeeze_n": 1833.0698,
+        "lowest_tension_n": 0.0,
+        "pass": false
+       },
+       "hold_pitch_p95": {
+        "lowest_squeeze_n": 1833.0698,
+        "lowest_tension_n": 42.8765,
+        "pass": true
+       },
+       "pass": false,
+       "rule": "pass = G2 as written: no bend tendon slack in any walking reversal case of the p95 set (85.8 N m fe); the hold_pitch p95 reading and (main point only) the zero-dead-band reading are reported beside it"
       },
       "G3": {
        "note": "no bonded joint (keyed disc, loose pivot parts, or glue only on a grease cover's grease side)",
@@ -105,7 +116,18 @@
        "pass": true
       },
       "G2": {
-       "pass": true
+       "as_written": {
+        "lowest_squeeze_n": 3823.1764,
+        "lowest_tension_n": 48.7256,
+        "pass": true
+       },
+       "hold_pitch_p95": {
+        "lowest_squeeze_n": 4002.4295,
+        "lowest_tension_n": 381.3214,
+        "pass": true
+       },
+       "pass": true,
+       "rule": "pass = G2 as written: no bend tendon slack in any walking reversal case of the p95 set (85.8 N m fe); the hold_pitch p95 reading and (main point only) the zero-dead-band reading are reported beside it"
       },
       "G3": {
        "note": "no bonded joint (keyed disc, loose pivot parts, or glue only on a grease cover's grease side)",
@@ -624,14 +646,32 @@
      "right": 303.2832
     }
    },
-   "fails": ["G4", "G5 core_plate", "G5 print_remaining"],
+   "fails": ["G2", "G4", "G5 core_plate", "G5 print_remaining"],
    "gates": {
     "G1": {
      "note": "dome and cup milled on the DMC2 (waits on its qualification); ring cast",
      "pass": true
     },
     "G2": {
-     "pass": true
+     "as_written": {
+      "lowest_squeeze_n": 2617.8413,
+      "lowest_tension_n": 0.0,
+      "pass": false
+     },
+     "hold_pitch_p95": {
+      "lowest_squeeze_n": 2617.8413,
+      "lowest_tension_n": 81.4893,
+      "pass": true
+     },
+     "pass": false,
+     "rule": "pass = G2 as written: no bend tendon slack in any walking reversal case of the p95 set (85.8 N m fe); the hold_pitch p95 reading and (main point only) the zero-dead-band reading are reported beside it",
+     "zero_dead_band_reading": {
+      "dead_band_deg": 0.0,
+      "first_slack_fe_nm": [57.08, 71.35],
+      "first_slack_lat_nm": [22.9125, 24.44],
+      "note": "first-slack moments are LSJ moments on J2's step grid (M / steps_per_half resolution)",
+      "pass": true
+     }
     },
     "G3": {
      "note": "no bonded joint (keyed disc, loose pivot parts, or glue only on a grease cover's grease side)",
@@ -1595,7 +1635,18 @@
        "pass": true
       },
       "G2": {
-       "pass": true
+       "as_written": {
+        "lowest_squeeze_n": 3689.1825,
+        "lowest_tension_n": 45.4426,
+        "pass": true
+       },
+       "hold_pitch_p95": {
+        "lowest_squeeze_n": 3692.138,
+        "lowest_tension_n": 360.6282,
+        "pass": true
+       },
+       "pass": true,
+       "rule": "pass = G2 as written: no bend tendon slack in any walking reversal case of the p95 set (85.8 N m fe); the hold_pitch p95 reading and (main point only) the zero-dead-band reading are reported beside it"
       },
       "G3": {
        "note": "no bonded joint (keyed disc, loose pivot parts, or glue only on a grease cover's grease side)",
@@ -2461,14 +2512,32 @@
      "right": 308.0411
     }
    },
-   "fails": ["G5 core_plate", "G5 print_remaining"],
+   "fails": ["G2", "G5 core_plate", "G5 print_remaining"],
    "gates": {
     "G1": {
      "note": "discs cast in printed moulds at room temperature; plates and tubes milled or cut (DMC2 qualification)",
      "pass": true
     },
     "G2": {
-     "pass": true
+     "as_written": {
+      "lowest_squeeze_n": 1678.8544,
+      "lowest_tension_n": 0.0,
+      "pass": false
+     },
+     "hold_pitch_p95": {
+      "lowest_squeeze_n": 1678.8544,
+      "lowest_tension_n": 10.9102,
+      "pass": true
+     },
+     "pass": false,
+     "rule": "pass = G2 as written: no bend tendon slack in any walking reversal case of the p95 set (85.8 N m fe); the hold_pitch p95 reading and (main point only) the zero-dead-band reading are reported beside it",
+     "zero_dead_band_reading": {
+      "dead_band_deg": 0.3704,
+      "first_slack_fe_nm": [30.0265, 42.81],
+      "first_slack_lat_nm": [21.385, 22.9909],
+      "note": "first-slack moments are LSJ moments on J2's step grid (M / steps_per_half resolution)",
+      "pass": false
+     }
     },
     "G3": {
      "note": "no bonded joint (keyed disc, loose pivot parts, or glue only on a grease cover's grease side)",
@@ -48518,6 +48587,6 @@
   "untested": "The pivot's life and rating are untested: POM's long-term limit here is [design, unsourced]; no wear rate, creep law or fatigue figure is sourced for a POM cup under a sliding aluminium dome at tens of MPa. A rig must measure: creep of the cup (height loss) under the standing squeeze for at least 10^3 h, friction against squeeze and sliding speed (stick-slip), wear depth after a walking-duty cycle count, and the cup's short-term crush load."
  },
  "levels": ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"],
- "rules": "(each written before the runs it governs)\n J1 Walking with the upper levels sealed. column.Column takes a per-level `locked` mask: a locked level keeps its reference angle (standing,\n    arms hanging, shaft at x = 0) in both axes and the lock carries the moment it must (`lock_moment_nm`, + = the lock pushes the level\n    forward or to the right). Sealed: r2.leadcheck.walking_lock (T9/10..L2/3), free: L3/4, L4/5, L5/S1. Gap blocks only push: a lock moment\n    is held by push alone when the block on the closing side can supply it with the joint still in compression, |M_lock| <= N e, N the\n    squeeze in that solved case and e the block's lever (front block at the anterior rim for a negative lock moment, back block at the\n    spinous stop for a positive one; side blocks at the transverse process) [design, gap_block_levers]. If not, the drive's tendon tension\n    would have to pull the block on the tension side, which a clip-in block cannot do: flagged. Cases: every trunk mode's walking profile\n    at p95 and max, both signs, both axes, from the unloaded column (M = 0, x = 0) as column.py's walking nod. Held stiffness: column.py's\n    held_stiffness() on the sealed column. G2 sizing: column.py's size_g2() on the sealed column for the p95, max and hold_pitch sets.\n J2 Lost motion at a reversal, measured. The shaft held at upright (x = 0); the load follows 0 -> +M -> -M -> +M in steps of M /\n    steps_per_half along a unit profile (the mode's walking p95 profile divided by its LSJ value; the 142.7 N m reference uses the walking\n    nod mode's shape; the side reference uses the first pass's governing side hold, scaled to its own LSJ value). Each step is solved from\n    the previous one (quasi-static). Recorded: (i) dead band = the larger of the largest block rotation over a run of steps with both bend\n    groups slack (back and front pairs; left and right on the side axis) and the largest jump (a step whose rotation change exceeds\n    jump_factor x the sweep's median step change and jump_floor_deg); (ii) hysteresis = block angle at zero load on the way down less on\n    the way up, frictionless and with Coulomb friction at mu low and mu high: tube mouths at every level, M_f,i = mu_t sum_g T_g |lev_g,i|\n    (kappa_i + |th_i|), kappa_i = half the standing angle between the disc normals on each side of the level (the cable's standing wrap\n    at that level's mouths, levels.json; 0 below L5/S1), and for B the pivot, M_f,i = mu_p N r_p f_zone (job 5's pivot); friction\n    moments lagged one step; per step an active set: a stuck level is locked at its last angle while |lock moment| <= M_f, a slipping level\n    takes the friction moment against its motion and sticks again if it would reverse (one level changed per iteration, the largest\n    violation first); (iii) tangent stiffness (LSJ moment per degree of block rotation) at zero load with both pairs taut, and the least\n    tangent with exactly one bend group slack, and their ratio; (iv) block rotation over the +M..-M half. K is solved with its stepped\n    pulley and rigid loop as in the second pass; its sprung take-up band is column.json's (analytic), quoted beside it.\n J3 Squeeze against the reversal bound. For each flexion bound in r2.leadcheck.reversal_bounds_nm, every trunk mode's walking p95 flexion\n    profile scaled to the bound at the LSJ, both signs; the lateral case is each mode's own p95 ('mode') or every mode's lateral profile\n    scaled to hold_pitch's p95 value ('hold_pitch'). G2 as written (every bend tendon taut in every case) is sized by column.py's grid\n    bisection (size_g2's rule) on the unsealed column, and the sealed column's sizing is reported beside it. At the sized preload: column.py's\n    eval_point (holds, side holds, walking p95), the sealed walking nod, print gate, cable factors. D_keyed's disc set is re-chosen at\n    the sized squeeze by the second pass's declared rule (choose_keyed, with walk tilts), then sized again, until the set repeats (at most\n    4 rounds) with the tilt scale x1 (real discs: the second pass's chosen x4 point is not a disc that exists, so a re-chosen real set\n    is evaluated at x1; the 85.8 row therefore does not reproduce the second pass's D_keyed design point). Gates other than print: G1, G3 static per family (below); G4:\n    B with job 5's pivot fit, D and K pass (second pass); G5: cables (x1.12 >= 4), D disc strain (static, 0.16 Hz, 0.32 Hz), B pivot\n    pressure (POM long-term [design] at standing, short-term / 1.5 at peak). break_even_bound_nm = the largest bound on the list at which\n    every gate but the print gate passes; `limited_by` = what fails at the next bound.\n J4 Metal centre path (`core`). Per vertebra T10..L5 a 6061 tube (r2.leadcheck.core.tubes_mm) between two 3 mm end plates; S1 and the\n    block end on metal [design, core.s1_end]. Axial compliance per level = joint + tube L / (E A), L = level pitch - disc space - 2 plates;\n    the print leaves the squeeze path. Tube: stress N / A, Euler P_cr = pi^2 E I / L^2 (pinned ends, conservative), margin on yield.\n    Plate: annular plate, inner edge simply supported on the tube's outside radius, outer edge free, uniform pressure over the annulus:\n    the case 'outer edge free, inner edge simply supported, uniform pressure' of Roark's Table 11.2 (case number not checked: recalled,\n    unsourced), solved here from the axisymmetric Kirchhoff general solution; and a conservative cantilever-ring strip (no hoop\n    stiffness): root moment per unit length q [(a^3 - b^3)/3 - b (a^2 - b^2)/2] / b. D: outer radius = the disc's larger semi-axis,\n    q = N / disc area; B: outer radius = the cup rim, q = N / projected cup area, plus the ring's full-range moment as a cos-distributed\n    line load M / (pi r_m^2) at the ring's mean radius on the strip. Walls: print left to the canal (centre_passage clear diameter less\n    the tube), to the sides (mid-section width) and to the front, flagged under wall_flag_mm. Mass: tubes and plates less the print the\n    larger bore removes. Remaining print loads: tendon kinks at the tube mouths (standing wrap kappa plus the lever taper over the pitch,\n    at the preload and at the peak tensions), stop and strap forces (the second pass's design rows) on stop_pad_area_mm2 [design].\n J5 Custom pivot (`B_custom`). Sphere radius r_p centred at the disc centre; bore r_b = 7 mm on both parts. Cup zone from polar angle\n    beta_b = asin(r_b / r_p) (from the downward axis) to the rim beta_c; the dome's spherical face runs to beta_d = beta_c + alpha (alpha =\n    the tilt need) and no further than the equator (beta_d <= 90 deg), so beta_c = 90 deg - alpha [design: the largest rim that keeps\n    full contact to the level's need]. Tilt need: pre-tilted cup, hypot((flex + ext) / 2, side) (as the catalogue check); the need without\n    pre-tilt is reported. Projected contact area pi (r_rim^2 - r_b^2) upright, and pi r_p^2 (sin^2 beta_c - sin^2(beta_b + alpha)) at full\n    tilt (the band the dome's bore uncovers taken off all round: conservative). Pressure = squeeze / area. Friction moment upper bound\n    mu r_p (integral of p dA) = mu N r_p f_zone, f_zone = 2 (cos beta_b - cos beta_c) / (sin^2 beta_c - sin^2 beta_b). Fit: 2 r_p + 2 x 4 mm\n    wall inside the inscribed circle (the catalogue rule) and 2 r_p + 2 mm inside the disc footprint's smaller axis (ring room). Choice\n    (declared): the smallest r_p that passes fit and both pressure checks at every level at the B design point; if none, the r_p with the\n    least largest ratio over (standing / long-term, peak / short-term x 1.5, fit need / room), flagged least-bad.\n J6 Carried columns. Floor on every rule below (revised after Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are\n    preloaded, so no group may idle at zero): every tendon group (back, front, each side) carries at least r2.leadcheck.min_group_preload_n\n    = 300 N standing [design: the side-preload grid step]; a grid point below the floor in any group is never chosen, and a G2 sizing that\n    lands below it is replaced by the least grid point at or above its squeeze that meets the floor and the same G2 set.\n    L1 D_keyed_core: keyed discs (tilt scale x1: real discs), taper 1, core 16 x 13; the disc set by choose_keyed at the\n    sized squeeze (fixed point as J3); preload = the least standing squeeze on column.py's grid meeting the floor, G2 at the hold_pitch p95\n    bound AND both nod bars (governing <= 3.0 deg upright and mid; walking p95 <= 1.0 deg both unsealed, as the Promising bar is written, and\n    with T9/10..L2/3 sealed, as the design walks); if no grid point meets the nod bars, the floor and G2 at hold_pitch p95 alone, flagged.\n    L2 B_custom_core: B_custom (J5's r_p) + ring T_full 1200 + core; preload = the least standing squeeze on the grid that meets the floor,\n    whose J2 dead band is zero (walking nod mode p95 and the 142.7 reference, both axes, sealed and unsealed) and which meets both nod bars;\n    the pivot radius is then re-chosen by J5's declared rule at this column's own standing and estimated peak squeeze (column.py\n    quick_peak), and the search repeated until r_p repeats (at most 3 rounds); also at G2 for hold_pitch p95 and for the p95 set (85.8),\n    each with the floor. Both also at the p95 (85.8) sizing. Each with every number the spec needs, retention, gates G1..G5 and `fails`.\n    B_custom_core also reports, for every r_p on J5's list, the pivot pressure at its own standing and peak squeeze (standing over the\n    upright projected area, peak over the full-tilt area, as J5) and the fit need with the cup seated in the aluminium end plate behind a\n    metal rim of pivot_custom.metal_rim_mm = 1.5 mm [design] in place of the 4 mm printed wall (need 2 r_p + 2 x 1.5 against the\n    inscribed circle); neither enters J5's choice.\n Static gates (no computation here): G1 in house: D_keyed discs cast at room temperature in printed moulds, tubes bought and cut, plates and\n    B_custom's dome and cup milled on the DMC2 Mini (waits on its qualification, adr-0022); K's 17-4 crown needs the H900 heat treatment\n    (round 1's route, not rechecked). G3: no bonded joint in D_keyed (keyed), B_custom (loose dome and cup) or K (glue only on the grease\n    side of a loose cover).",
+ "rules": "(each written before the runs it governs)\n J1 Walking with the upper levels sealed. column.Column takes a per-level `locked` mask: a locked level keeps its reference angle (standing,\n    arms hanging, shaft at x = 0) in both axes and the lock carries the moment it must (`lock_moment_nm`, + = the lock pushes the level\n    forward or to the right). Sealed: r2.leadcheck.walking_lock (T9/10..L2/3), free: L3/4, L4/5, L5/S1. Gap blocks only push: a lock moment\n    is held by push alone when the block on the closing side can supply it with the joint still in compression, |M_lock| <= N e, N the\n    squeeze in that solved case and e the block's lever (front block at the anterior rim for a negative lock moment, back block at the\n    spinous stop for a positive one; side blocks at the transverse process) [design, gap_block_levers]. If not, the drive's tendon tension\n    would have to pull the block on the tension side, which a clip-in block cannot do: flagged. Cases: every trunk mode's walking profile\n    at p95 and max, both signs, both axes, from the unloaded column (M = 0, x = 0) as column.py's walking nod. Held stiffness: column.py's\n    held_stiffness() on the sealed column. G2 sizing: column.py's size_g2() on the sealed column for the p95, max and hold_pitch sets.\n J2 Lost motion at a reversal, measured. The shaft held at upright (x = 0); the load follows 0 -> +M -> -M -> +M in steps of M /\n    steps_per_half along a unit profile (the mode's walking p95 profile divided by its LSJ value; the 142.7 N m reference uses the walking\n    nod mode's shape; the side reference uses the first pass's governing side hold, scaled to its own LSJ value). Each step is solved from\n    the previous one (quasi-static). Recorded: (i) dead band = the larger of the largest block rotation over a run of steps with both bend\n    groups slack (back and front pairs; left and right on the side axis) and the largest jump (a step whose rotation change exceeds\n    jump_factor x the sweep's median step change and jump_floor_deg); (ii) hysteresis = block angle at zero load on the way down less on\n    the way up, frictionless and with Coulomb friction at mu low and mu high: tube mouths at every level, M_f,i = mu_t sum_g T_g |lev_g,i|\n    (kappa_i + |th_i|), kappa_i = half the standing angle between the disc normals on each side of the level (the cable's standing wrap\n    at that level's mouths, levels.json; 0 below L5/S1), and for B the pivot, M_f,i = mu_p N r_p f_zone (job 5's pivot); friction\n    moments lagged one step; per step an active set: a stuck level is locked at its last angle while |lock moment| <= M_f, a slipping level\n    takes the friction moment against its motion and sticks again if it would reverse (one level changed per iteration, the largest\n    violation first); (iii) tangent stiffness (LSJ moment per degree of block rotation) at zero load with both pairs taut, and the least\n    tangent with exactly one bend group slack, and their ratio; (iv) block rotation over the +M..-M half. K is solved with its stepped\n    pulley and rigid loop as in the second pass; its sprung take-up band is column.json's (analytic), quoted beside it.\n J3 Squeeze against the reversal bound. For each flexion bound in r2.leadcheck.reversal_bounds_nm, every trunk mode's walking p95 flexion\n    profile scaled to the bound at the LSJ, both signs; the lateral case is each mode's own p95 ('mode') or every mode's lateral profile\n    scaled to hold_pitch's p95 value ('hold_pitch'). G2 as written (every bend tendon taut in every case) is sized by column.py's grid\n    bisection (size_g2's rule) on the unsealed column, and the sealed column's sizing is reported beside it. At the sized preload: column.py's\n    eval_point (holds, side holds, walking p95), the sealed walking nod, print gate, cable factors. D_keyed's disc set is re-chosen at\n    the sized squeeze by the second pass's declared rule (choose_keyed, with walk tilts), then sized again, until the set repeats (at most\n    4 rounds) with the tilt scale x1 (real discs: the second pass's chosen x4 point is not a disc that exists, so a re-chosen real set\n    is evaluated at x1; the 85.8 row therefore does not reproduce the second pass's D_keyed design point). Gates other than print: G1, G3 static per family (below); G4:\n    B with job 5's pivot fit, D and K pass (second pass); G5: cables (x1.12 >= 4), D disc strain (static, 0.16 Hz, 0.32 Hz), B pivot\n    pressure (POM long-term [design] at standing, short-term / 1.5 at peak). break_even_bound_nm = the largest bound on the list at which\n    every gate but the print gate passes; `limited_by` = what fails at the next bound.\n J4 Metal centre path (`core`). Per vertebra T10..L5 a 6061 tube (r2.leadcheck.core.tubes_mm) between two 3 mm end plates; S1 and the\n    block end on metal [design, core.s1_end]. Axial compliance per level = joint + tube L / (E A), L = level pitch - disc space - 2 plates;\n    the print leaves the squeeze path. Tube: stress N / A, Euler P_cr = pi^2 E I / L^2 (pinned ends, conservative), margin on yield.\n    Plate: annular plate, inner edge simply supported on the tube's outside radius, outer edge free, uniform pressure over the annulus:\n    the case 'outer edge free, inner edge simply supported, uniform pressure' of Roark's Table 11.2 (case number not checked: recalled,\n    unsourced), solved here from the axisymmetric Kirchhoff general solution; and a conservative cantilever-ring strip (no hoop\n    stiffness): root moment per unit length q [(a^3 - b^3)/3 - b (a^2 - b^2)/2] / b. D: outer radius = the disc's larger semi-axis,\n    q = N / disc area; B: outer radius = the cup rim, q = N / projected cup area, plus the ring's full-range moment as a cos-distributed\n    line load M / (pi r_m^2) at the ring's mean radius on the strip. Walls: print left to the canal (centre_passage clear diameter less\n    the tube), to the sides (mid-section width) and to the front, flagged under wall_flag_mm. Mass: tubes and plates less the print the\n    larger bore removes. Remaining print loads: tendon kinks at the tube mouths (standing wrap kappa plus the lever taper over the pitch,\n    at the preload and at the peak tensions), stop and strap forces (the second pass's design rows) on stop_pad_area_mm2 [design].\n J5 Custom pivot (`B_custom`). Sphere radius r_p centred at the disc centre; bore r_b = 7 mm on both parts. Cup zone from polar angle\n    beta_b = asin(r_b / r_p) (from the downward axis) to the rim beta_c; the dome's spherical face runs to beta_d = beta_c + alpha (alpha =\n    the tilt need) and no further than the equator (beta_d <= 90 deg), so beta_c = 90 deg - alpha [design: the largest rim that keeps\n    full contact to the level's need]. Tilt need: pre-tilted cup, hypot((flex + ext) / 2, side) (as the catalogue check); the need without\n    pre-tilt is reported. Projected contact area pi (r_rim^2 - r_b^2) upright, and pi r_p^2 (sin^2 beta_c - sin^2(beta_b + alpha)) at full\n    tilt (the band the dome's bore uncovers taken off all round: conservative). Pressure = squeeze / area. Friction moment upper bound\n    mu r_p (integral of p dA) = mu N r_p f_zone, f_zone = 2 (cos beta_b - cos beta_c) / (sin^2 beta_c - sin^2 beta_b). Fit: 2 r_p + 2 x 4 mm\n    wall inside the inscribed circle (the catalogue rule) and 2 r_p + 2 mm inside the disc footprint's smaller axis (ring room). Choice\n    (declared): the smallest r_p that passes fit and both pressure checks at every level at the B design point; if none, the r_p with the\n    least largest ratio over (standing / long-term, peak / short-term x 1.5, fit need / room), flagged least-bad.\n J6 Carried columns. Floor on every rule below (revised after Joe's ruling 2, joe-review-of-round-1.md section 1.2: the bend tendons are\n    preloaded, so no group may idle at zero): every tendon group (back, front, each side) carries at least r2.leadcheck.min_group_preload_n\n    = 300 N standing [design: the side-preload grid step]; a grid point below the floor in any group is never chosen, and a G2 sizing that\n    lands below it is replaced by the least grid point at or above its squeeze that meets the floor and the same G2 set.\n    L1 D_keyed_core: keyed discs (tilt scale x1: real discs), taper 1, core 16 x 13; the disc set by choose_keyed at the\n    sized squeeze (fixed point as J3); preload = the least standing squeeze on column.py's grid meeting the floor, G2 at the hold_pitch p95\n    bound AND both nod bars (governing <= 3.0 deg upright and mid; walking p95 <= 1.0 deg both unsealed, as the Promising bar is written, and\n    with T9/10..L2/3 sealed, as the design walks); if no grid point meets the nod bars, the floor and G2 at hold_pitch p95 alone, flagged.\n    L2 B_custom_core: B_custom (J5's r_p) + ring T_full 1200 + core; preload = the least standing squeeze on the grid that meets the floor,\n    whose J2 dead band is zero (walking nod mode p95 and the 142.7 reference, both axes, sealed and unsealed) and which meets both nod bars;\n    the pivot radius is then re-chosen by J5's declared rule at this column's own standing and estimated peak squeeze (column.py\n    quick_peak), and the search repeated until r_p repeats (at most 3 rounds); also at G2 for hold_pitch p95 and for the p95 set (85.8),\n    each with the floor. Both also at the p95 (85.8) sizing. Each with every number the spec needs, retention, gates G1..G5 and `fails`.\n    B_custom_core also reports, for every r_p on J5's list, the pivot pressure at its own standing and peak squeeze (standing over the\n    upright projected area, peak over the full-tilt area, as J5) and the fit need with the cup seated in the aluminium end plate behind a\n    metal rim of pivot_custom.metal_rim_mm = 1.5 mm [design] in place of the 4 mm printed wall (need 2 r_p + 2 x 1.5 against the\n    inscribed circle); neither enters J5's choice.\n    G2 on a carried column (revised after Athena's review 1, C14): the gate's pass flag is G2 as written, no bend tendon slack in any\n    reversal case of the p95 set (85.8 N m fe), checked at the carried preload; the hold_pitch p95 reading and, at the main point, the\n    zero-dead-band reading (J2) are reported beside it and do not set the flag. J3 rows keep G2 = sized at their own bound.\n Static gates (no computation here): G1 in house: D_keyed discs cast at room temperature in printed moulds, tubes bought and cut, plates and\n    B_custom's dome and cup milled on the DMC2 Mini (waits on its qualification, adr-0022); K's 17-4 crown needs the H900 heat treatment\n    (round 1's route, not rechecked). G3: no bonded joint in D_keyed (keyed), B_custom (loose dome and cup) or K (glue only on the grease\n    side of a loose cover).",
  "schema": "dg-006-leadcheck/1"
 }

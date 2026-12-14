@@ -610,10 +610,21 @@ def markdown(o):
     return "\n".join(L) + "\n"
 
 
-def main(argv=None):
+def round1_missing(r1_pkg=None):
+    """True when round 1's package (scripts and data) is not in this checkout."""
+    p = Path(r1_pkg) if r1_pkg else R1_PKG
+    return not ((p / "scripts" / "audit.py").exists() and (p / "scripts" / "candidates.py").exists() and (p / "data" / "levels.json").exists())
+
+
+def main(argv=None, r1_pkg=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
+    if round1_missing(r1_pkg):
+        sys.stderr.write("carryover.py: round 1's package experiments/dg-005-spine-column/ (package/scripts/audit.py, candidates.py and "
+                         "package/data/levels.json) was not found in this checkout. Include it in the export (fy agents package --include "
+                         "experiments/dg-005-spine-column) and rerun; nothing was written.\n")
+        raise SystemExit(2)
     o = rnd(run())
     d = Path(a.out) if a.out else DATA
     d.mkdir(parents=True, exist_ok=True)

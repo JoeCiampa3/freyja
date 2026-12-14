@@ -88,7 +88,11 @@ C = {
     "twist_retainer": {"value": {"od_mm": 50.0, "id_mm": 25.0, "t_mm": 4.0}, "src": "[design] milled aluminium retainer"},
     "flex_shaft_g": {"value": 40.0, "src": "[design] flexible shaft, unsourced"},
     "skf61806": {"value": {"id_mm": 30.0, "od_mm": 42.0, "b_mm": 7.0, "fill": 0.6, "price": {"value": 28.16, "currency": "GBP"}},
-                 "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]"},
+                 "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]. Not the base-yaw bearing: kept for the record only"},
+    "mcmaster2010n12": {"value": {"id_mm": 20.0, "od_mm": 70.0, "b_mm": 12.0, "fill": 0.6, "price": None},
+                        "src": "hardware.md 3 S45 (McMaster high-load face-mount crossed-roller 2010N12, 20 x 70 x 12, 1700 / 1850 lbf, 8.2 kN; "
+                               "price not shown, unsourced; moment rating unsourced); fill 0.6 [design]. The bearing twist.py's base_yaw loads "
+                               "(142.7 N m bend, 65.6 N m side, 288 N axial) are stated against"},
     "rho_pom_g_cm3": {"value": 1.41, "src": "POM density, recalled, unsourced"},
     "round1_k2b": {"value": {"parts": 175, "kinds": 29, "mass_kg": 0.85, "twist_shaft_parts": 3, "twist_shaft_kinds": 2, "allowance_g": 150.0},
                    "src": "dg-005 claims.md C25; candidates.py parts/distinct/mass"},
@@ -331,9 +335,9 @@ def addons():
         row("thrust washer INA AS2542", 4, 1, g_of(vol_ann(a["od_mm"], a["id_mm"], w["t_mm"]), cv("rho_steel_g_cm3")), "bought", "bought", src=C["as2542"]["src"]),
         row("bearing retainer (milled aluminium)", 2, 1, g_of(vol_ann(r["od_mm"], r["id_mm"], r["t_mm"]), cv("rho_al_g_cm3")), "made", "milled aluminium", src=C["twist_retainer"]["src"])]
     out["flexible_shaft"] = [row("flexible shaft", 1, 1, cv("flex_shaft_g"), "bought", "bought", src=C["flex_shaft_g"]["src"])]
-    b = cv("skf61806")
-    out["base_yaw_bearing"] = [row("SKF 61806 thin-section ball bearing", 1, 1, g_of(vol_ann(b["od_mm"], b["id_mm"], b["b_mm"]), cv("rho_steel_g_cm3")) * b["fill"], "bought", "bought",
-                                   price=b["price"], src=C["skf61806"]["src"])]
+    b = cv("mcmaster2010n12")
+    out["base_yaw_bearing"] = [row("McMaster 2010N12 face-mount crossed-roller bearing", 1, 1, g_of(vol_ann(b["od_mm"], b["id_mm"], b["b_mm"]), cv("rho_steel_g_cm3")) * b["fill"],
+                                   "bought", "bought", price=b["price"], src=C["mcmaster2010n12"]["src"])]
     c = cv("conduit")
     out["K_wiring_conduit_outside_spine"] = [row(f"{c['d_mm']:g} mm conduit, {c['length_mm']:g} mm", 1, 1, c["kg_per_m"] * c["length_mm"], "bought", "bought (cut to length)",
                                                  note=f"volume moved into the thorax {vol_cyl(c['d_mm'], c['length_mm']) / 1000:.1f} cm3", src=C["conduit"]["src"])]
