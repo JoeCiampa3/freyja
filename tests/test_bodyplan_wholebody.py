@@ -137,5 +137,6 @@ def test_the_app_serves_the_plans_expanded(root):
     st, d = harmoniaview.board_doc(root)
     assert st == 200 and d["stale"] is False
     p = d["level0"]["plans"][0]
-    assert set(p["segments"]) == {"seg.alpha", "seg.beta", "seg.delta", "seg.gamma"} and "pick" not in p
+    assert set(p["segments"]) == {"seg.alpha", "seg.beta", "seg.delta", "seg.gamma"}
+    assert p["pick"] == dict(zip(d["level0"]["scope"], p["pick"].values())) and set(p["pick"]) == set(p["segments"])  # memo 122: keyed, not the stored list
     assert p["splits"]["jnt.pin"] in ("sp.pin.gamma", "sp.pin.delta")

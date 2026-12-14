@@ -339,34 +339,122 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-agents ul.findings, .sec-agents ul.problems { padding-left: 18px; margin: 4px 0; }
 .sec-agents .links a { margin-right: 8px; font-family: var(--mono); font-size: 11.5px; }
 .sec-agents pre.atext { white-space: pre-wrap; font-size: 12.5px; background: var(--panel2); padding: 10px; border-radius: 5px; }
-/* the Harmonia tab (body plans brief 1): bands, fill bars against the clear and tight lines */
-.sec-harmonia { padding: 14px 18px; max-width: 1200px; }
-.sec-harmonia h1 { font-family: var(--serif); font-size: 22px; margin: 0 0 6px; }
-.sec-harmonia h2.sec { margin-top: 20px; }
-.sec-harmonia h3 { font-size: 14px; margin: 14px 0 4px; }
-.sec-harmonia table { border-collapse: collapse; width: 100%; font-size: 13px; }
+/* the Harmonia tab (body plans brief 1; the front page redesigned in memo 122): bands, shaded fill cells, the body diagram, fill bars */
+.page.sec-harmonia { padding: 14px 20px 40px; max-width: none; }
+.sec-harmonia h1 { font-family: var(--serif); font-size: 22px; margin: 0; }
+.sec-harmonia h1 .sub { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.sec-harmonia h2.sec { margin-top: 18px; }
+.sec-harmonia h3 { font-size: 14px; margin: 0 0 6px; }
+.sec-harmonia table { border-collapse: collapse; font-size: 13px; }
 .sec-harmonia th, .sec-harmonia td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
 .sec-harmonia th { color: var(--muted); font-weight: 600; }
 .sec-harmonia td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .sec-harmonia tr.est td:first-child::after { content: " (est.)"; color: var(--muted); font-size: 11px; }
-.sec-harmonia .hintro { background: var(--panel2); border-radius: 6px; padding: 8px 14px; margin: 8px 0 10px; font-size: 13.5px; }
+.sec-harmonia .hhead { display: flex; align-items: center; gap: 10px 28px; flex-wrap: wrap; margin-bottom: 6px; }
+.sec-harmonia .htitle { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.sec-harmonia .hsum { font-size: 14px; margin: 0; }
+.sec-harmonia .hviews { display: flex; gap: 4px; }
+.sec-harmonia .hview { padding: 3px 11px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font-size: 13px; }
+.sec-harmonia .hview.on { border-color: var(--thread); background: var(--thread-soft); font-weight: 600; }
+.sec-harmonia .hkeys { margin: 0; }
+.sec-harmonia .hintro { background: var(--panel2); border-radius: 6px; padding: 4px 14px; margin: 4px 0 10px; font-size: 13.5px; }
+.sec-harmonia .hintro summary { cursor: pointer; color: var(--muted); font-size: 12.5px; padding: 2px 0; }
 .sec-harmonia .hintro ul { margin: 4px 0; padding-left: 18px; }
-.sec-harmonia .hsum { font-size: 14px; }
 .sec-harmonia .hlist { padding-left: 18px; margin: 4px 0; font-size: 13px; }
 .sec-harmonia .hpill { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 11.5px; font-weight: 600; color: #fff; }
-.sec-harmonia .b-clear { background: #2e7d4f; } .sec-harmonia .b-tight { background: #b57700; } .sec-harmonia .b-over { background: #b3261e; } .sec-harmonia .b-blocked { background: #5d5c57; }
-.sec-harmonia tr.b-row-over td, .sec-harmonia tr.b-row-blocked td { opacity: .72; }
+.sec-harmonia .hpill.b-clear { background: #2e7d4f; } .sec-harmonia .hpill.b-tight { background: #b57700; } .sec-harmonia .hpill.b-over { background: #b3261e; } .sec-harmonia .hpill.b-blocked { background: #5d5c57; }
+.sec-harmonia button.hlink { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
+.sec-harmonia button.hlink:hover { text-decoration: underline; }
+/* the front page: the diagram and its legend beside the table */
+.sec-harmonia .hmain { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 1100px) { .sec-harmonia .hmain { grid-template-columns: minmax(0, 1fr); } }
+.sec-harmonia .hside { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sec-harmonia .hsegpanel { max-height: 62vh; overflow: auto; }
+.sec-harmonia .hfigcap { margin: 0; }
+.sec-harmonia .hfigw { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sec-harmonia svg.hfig { width: 100%; max-width: 260px; height: auto; }
+.sec-harmonia .hsegshape { cursor: pointer; }
+.sec-harmonia .hsegshape > :not(text):not(title) { stroke: var(--line); stroke-width: 1; }
+.sec-harmonia .hsegshape:hover > :not(text):not(title), .sec-harmonia .hsegshape:focus > :not(text):not(title) { stroke: var(--accent); stroke-width: 2; }
+.sec-harmonia .hsegshape:focus { outline: none; }
+.sec-harmonia .hsegshape.on > :not(text):not(title) { stroke: var(--thread); stroke-width: 3; }
+.sec-harmonia .hfigv { font: 600 10px system-ui, sans-serif; pointer-events: none; }
+.sec-harmonia .hothers { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.sec-harmonia .hsegchip { border-radius: 12px; font-size: 12px; }
+.sec-harmonia .hsegchip.on { outline: 3px solid var(--thread); }
+.sec-harmonia .hlegend { position: relative; padding-bottom: 2px; }
+.sec-harmonia .hlegbar { height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+.sec-harmonia .hlegticks, .sec-harmonia .hlegbands { position: relative; height: 15px; font-size: 10.5px; color: var(--muted); }
+.sec-harmonia .hlegticks span { position: absolute; transform: translateX(-50%); top: 1px; font-variant-numeric: tabular-nums; }
+.sec-harmonia .hlegticks span:first-child { transform: none; } .sec-harmonia .hlegticks span:last-child { transform: translateX(-100%); }
+.sec-harmonia .hlegbands span { position: absolute; text-align: center; top: 0; }
+.sec-harmonia .hlegend p { margin: 4px 0 0; }
+.sec-harmonia .hsegpanel h2.sec { margin: 4px 0 4px; }
+.sec-harmonia table.hcfg { width: 100%; }
+.sec-harmonia table.hcfg td { vertical-align: top; }
+.sec-harmonia table.hcfg tr.sel td { background: var(--thread-soft); }
+.sec-harmonia table.hcfg td.fc { width: 64px; }
+/* the table */
+.sec-harmonia .hcontrols { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0 0 6px; font-size: 13px; }
+.sec-harmonia .hcontrols select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
+.sec-harmonia .hfilter { padding: 1px 8px; border: 1px solid var(--thread); border-radius: 12px; background: var(--thread-soft); }
+.sec-harmonia .hscroll { overflow-x: auto; }
+.sec-harmonia table.hgrid { width: 100%; font-size: 12.5px; }
+.sec-harmonia table.hgrid th, .sec-harmonia table.hgrid td { padding: 3px 6px; white-space: nowrap; }
+.sec-harmonia table.hgrid tr.hgroup th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 0; padding-bottom: 0; }
+.sec-harmonia table.hgrid tr.hgroup th.g { border-left: 2px solid var(--line); }
+.sec-harmonia table.hgrid th.segh, .sec-harmonia table.hgrid th.zh { text-align: center; }
+.sec-harmonia table.hgrid th.segh button { color: var(--ink); font-weight: 600; }
+.sec-harmonia table.hgrid th.segh.on { background: var(--thread-soft); }
+.sec-harmonia table.hgrid td.ch { color: var(--ink); font-size: 12px; }
+.sec-harmonia table.hgrid td.rk { font-variant-numeric: tabular-nums; text-align: right; }
+.sec-harmonia table.hgrid tbody tr { cursor: pointer; }
+.sec-harmonia table.hgrid tbody tr:hover td:not(.fc) { background: var(--panel2); }
+.sec-harmonia table.hgrid tbody tr.sel td:not(.fc) { background: var(--thread-soft); }
+.sec-harmonia table.hgrid tbody tr.sel td.rk { box-shadow: inset 3px 0 0 var(--thread); }
+.sec-harmonia tr.b-row-over td:not(.fc), .sec-harmonia tr.b-row-blocked td:not(.fc) { opacity: .8; }
+.sec-harmonia td.fc { position: relative; min-width: 62px; text-align: center; padding: 4px 5px 7px; border: 1px solid var(--bg); font-variant-numeric: tabular-nums; }
+.sec-harmonia td.fc.on { outline: 2px solid var(--thread); outline-offset: -2px; }
+.sec-harmonia td.fc .v { font-weight: 600; font-size: 12.5px; }
+.sec-harmonia td.fc .v small { font-size: 9.5px; font-weight: 400; opacity: .8; margin-left: 1px; }
+.sec-harmonia td.fc .mini { position: absolute; left: 5px; right: 5px; bottom: 2px; height: 3px; border-radius: 2px; background: rgba(0,0,0,.14); }
+.sec-harmonia td.fc .mini .lvl { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; opacity: .55; border-radius: 2px; }
+.sec-harmonia td.fc .mini .tk { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1px dotted currentColor; opacity: .9; }
+.sec-harmonia td.fc .mini .tk.full { border-left-style: solid; }
+/* under the table, beside the figure: what decides the ranking and the fit-outs, side by side */
+.sec-harmonia .hpanels { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; }
+@media (max-width: 1700px) { .sec-harmonia .hpanels { grid-template-columns: minmax(0, 1fr); } }
+.sec-harmonia .hpanel { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 4px 14px 12px; min-width: 0; overflow-x: auto; }
+.sec-harmonia .hpanel table { width: 100%; }
+.sec-harmonia .hadd { display: inline-block; margin: 1px 6px 1px 0; padding: 0 6px; border: 1px solid var(--line); border-radius: 9px; white-space: nowrap; }
+/* the plan, fit-out and split pages: laid out across the screen */
+.sec-harmonia .hback { font-weight: 600; }
+.sec-harmonia .hplanhead { display: grid; grid-template-columns: 260px minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; margin: 6px 0 14px; }
+@media (max-width: 1500px) { .sec-harmonia .hplanhead { grid-template-columns: 220px minmax(0, 1fr); } .sec-harmonia .hplanhead table.hsummary { grid-column: 1 / -1; } }
+.sec-harmonia .hplanhead svg.hfig { max-width: 220px; }
+.sec-harmonia table.hsummary { width: 100%; }
+.sec-harmonia table.hsummary tbody tr { cursor: pointer; }
+.sec-harmonia table.hsummary tbody tr:hover td:not(.fc) { background: var(--panel2); }
+.sec-harmonia table.hsummary tr.worst td:first-child { font-weight: 700; }
+.sec-harmonia .hplanfig { display: flex; flex-direction: column; gap: 6px; }
+.sec-harmonia table.hchoices th { text-align: right; white-space: nowrap; }
+.sec-harmonia .hsegs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 760px), 1fr)); gap: 16px; align-items: start; }
+.sec-harmonia table.hplan td:first-child { min-width: 190px; }
+.sec-harmonia table.hplan td.muted.small { max-width: 360px; }
+.sec-harmonia .hseg { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 10px 14px; min-width: 0; overflow-x: auto; scroll-margin-top: 8px; }
+.sec-harmonia .hseg table.hplan { width: 100%; }
+.sec-harmonia .hcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 22px; align-items: start; }
 .sec-harmonia .hbarw { display: flex; align-items: center; gap: 6px; }
 .sec-harmonia .hbar { position: relative; flex: 1; height: 14px; min-width: 110px; background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
 .sec-harmonia .hbarw.big { max-width: 700px; }
 .sec-harmonia .hbarw.big .hbar { height: 22px; }
-.sec-harmonia .hbar .fill { position: absolute; left: 0; top: 0; bottom: 0; opacity: .85; }
+.sec-harmonia .hbar .fill { position: absolute; left: 0; top: 0; bottom: 0; }
 .sec-harmonia .hbar .line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink); opacity: .55; }
 .sec-harmonia .hbar .line.full { border-left: 2px solid var(--ink); opacity: .7; }
 .sec-harmonia .hbarw .lbl { flex: none; width: 58px; text-align: right; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .sec-harmonia .hbarw.big .lbl { font-size: 13px; width: 66px; }
 .sec-harmonia .hzones { margin: 4px 0 8px; }
-.sec-harmonia .hzone { display: grid; grid-template-columns: 260px minmax(200px, 520px) auto; align-items: center; gap: 8px; margin: 2px 0; }
+.sec-harmonia .hzone { display: grid; grid-template-columns: 240px minmax(160px, 420px) auto; align-items: center; gap: 8px; margin: 2px 0; }
 .sec-harmonia .hfrom.allow { color: var(--muted); font-style: italic; }
 
 /* ---- data views (T16), inside the file page */
