@@ -68,6 +68,28 @@ extra.bodyLinks = Array.from(document.querySelectorAll("#view .md a")).map((a) =
     assert all(h.startswith(("/#/", "#/node/", "/roadmap/", "http")) for _, h in r["bodyLinks"]), r["bodyLinks"]
 
 
+def test_the_roadmap_page_keeps_the_apps_tab_bar_with_the_map_open(tmp_path):
+    """Memo 122 (Joe's edit list): the map covered the tab bar. It now opens below the bar, and the bar lists every tab the app's own bar
+    does, in the same order (the Tools menu stays in the app)."""
+    app = app_for(REPO)
+    index = (REPO / "tools" / "ui" / "static" / "index.html").read_text(encoding="utf-8")
+    nav = index.split('<nav id="nav"', 1)[1].split("</nav>", 1)[0]
+    tabs = [h if h.startswith("/") else "/" + h for h in re.findall(r'<a href="([^"]+)" data-sec="(?!tools)', nav)]
+    r = app_page(tmp_path, app, ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(300);
+extra.bar = $$("#appbar nav a").map((a) => a.getAttribute("href"));
+key("m"); await sleep(200);
+const map = $("#map"), bar = $("#appbar");
+extra.open = !map.hidden;
+extra.below = map.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom - 0.5;
+const a = $$("#appbar nav a").pop(), b = a.getBoundingClientRect();
+extra.reach = bar.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2));
+""", page_path="/roadmap/", start="#/")
+    assert r["fails"] == [], r["fails"]
+    assert r["bar"] == tabs and "/#/agents" in tabs and "/#/harmonia" in tabs, (r["bar"], tabs)
+    assert r["open"] and r["below"] and r["reach"], r
+
+
 def test_a_records_references_link_their_nodes_to_the_roadmap(tmp_path):
     app = app_for(REPO)
     r = app_page(tmp_path, app, ["/api/ui/index", "/api/thread/status", "/api/thread/graph", "/api/thread/record/work.upper-arm-characterization"], JS + r"""

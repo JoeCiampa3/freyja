@@ -183,7 +183,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--panel2); }
 
 /* the map: the whole tree, full screen */
-#map { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; }
+#map { position: fixed; inset: 36px 0 0 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; } /* below #appbar (memo 122) */
 #map[hidden] { display: none; }
 .maptools { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); flex: none; }
 .maptools .grow { flex: 1; } .maptools .hint { color: var(--muted); font-size: 12px; }
@@ -231,7 +231,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <header id="appbar" aria-label="Freyja">
   <a class="brand" href="/#/home">Freyja</a>
   <nav aria-label="Sections">
-    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a>
+    <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a><a href="/#/agents">Agents</a><a href="/#/harmonia">Harmonia</a>
   </nav>
   <input id="appsearch" type="search" placeholder="Search the repo in the app" aria-label="Search the repo in the app" autocomplete="off">
 </header>
