@@ -4,18 +4,20 @@ Written by `package/scripts/twist.py` (no hand editing). Angles deg each way, le
 
 ## Movement likeness and walking (m3), per option
 
-| Option | Driven total | RMS err | Max err | Largest at | deg | / vivo | Rib 10 (vivo 2.7) | Step mm / vivo mm (where) | Step ratio | Tip skin depth | Short of gait p95 by | Covers gait median |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cardan_junction | 6.6 | 1.17 | 1.70 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | 6.1 to 7.3 | no |
-| cardan_junction_t12l1 | 7.1 | 1.15 | 1.70 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | 5.6 to 6.8 | no |
-| single_joint@T9/10 | 7.1 | 2.11 | 4.40 | T9/10 | 7.1 | 2.63 | 7.1 | 6.04 / 2.29 (T9/10) | 2.63 | 10.3 | 5.6 to 6.8 | no |
-| single_joint@T10/11 | 7.1 | 2.15 | 4.50 | T10/11 | 7.1 | 2.73 | 0.0 | 6.48 / 2.37 (T10/11) | 2.73 | 7.4 | 5.6 to 6.8 | no |
-| single_joint@T11/12 | 7.1 | 2.58 | 5.80 | T11/12 | 7.1 | 5.46 | 0.0 | 6.17 / 1.13 (T11/12) | 5.46 | 10.7 | 5.6 to 6.8 | no |
-| single_joint@T12/L1 | 7.1 | 2.81 | 6.60 | T12/L1 | 7.1 | 14.20 | 0.0 | 6.20 / 0.44 (T12/L1) | 14.20 | 10.9 | 5.6 to 6.8 | no |
-| spiral_junction | 6.6 | 1.17 | 1.70 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | 6.1 to 7.3 | no |
-| spiral_full | 14.8 | 0.00 | 0.00 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | -2.1 to -0.9 | yes |
-| torque_shaft_full | 14.8 | 0.00 | 0.00 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | -2.1 to -0.9 | yes |
-| base_yaw | 14.8 | 1.76 | 2.70 | base joint | 14.8 | 9.25 | 0.0 | 15.09 / 1.63 (sacral plate / pelvis (base joint)) | 9.25 | 15.4 | -2.1 to -0.9 | yes |
+| Option | Driven total | Joints in error vector | RMS err | Max err | Levels only RMS / max (round 2) | Largest at | deg | / vivo | Rib 10 (vivo 2.7) | Step mm / vivo mm (where) | Step ratio | Tip skin depth | Short of gait p95 by | Covers gait median |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cardan_junction | 6.6 | 9 | 1.17 | 1.70 | 1.17 / 1.70 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | 6.1 to 7.3 | no |
+| cardan_junction_t12l1 | 7.1 | 9 | 1.15 | 1.70 | 1.15 / 1.70 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | 5.6 to 6.8 | no |
+| single_joint@T9/10 | 7.1 | 9 | 2.11 | 4.40 | 2.11 / 4.40 | T9/10 | 7.1 | 2.63 | 7.1 | 6.04 / 2.29 (T9/10) | 2.63 | 10.3 | 5.6 to 6.8 | no |
+| single_joint@T10/11 | 7.1 | 9 | 2.15 | 4.50 | 2.15 / 4.50 | T10/11 | 7.1 | 2.73 | 0.0 | 6.48 / 2.37 (T10/11) | 2.73 | 7.4 | 5.6 to 6.8 | no |
+| single_joint@T11/12 | 7.1 | 9 | 2.58 | 5.80 | 2.58 / 5.80 | T11/12 | 7.1 | 5.46 | 0.0 | 6.17 / 1.13 (T11/12) | 5.46 | 10.7 | 5.6 to 6.8 | no |
+| single_joint@T12/L1 | 7.1 | 9 | 2.81 | 6.60 | 2.81 / 6.60 | T12/L1 | 7.1 | 14.20 | 0.0 | 6.20 / 0.44 (T12/L1) | 14.20 | 10.9 | 5.6 to 6.8 | no |
+| spiral_junction | 6.6 | 9 | 1.17 | 1.70 | 1.17 / 1.70 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | 6.1 to 7.3 | no |
+| spiral_full | 14.8 | 9 | 0.00 | 0.00 | 0.00 / 0.00 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | -2.1 to -0.9 | yes |
+| torque_shaft_full | 14.8 | 9 | 0.00 | 0.00 | 0.00 / 0.00 | T9/10 | 2.7 | 1.00 | 2.7 | 2.37 / 2.37 (T10/11) | 1.00 | 7.4 | -2.1 to -0.9 | yes |
+| base_yaw | 14.8 | 10 | 4.97 | 14.80 | 1.76 / 2.70 | base joint | 14.8 | 9.25 | 0.0 | 15.09 / 1.63 (sacral plate / pelvis (base joint)) | 9.25 | 15.4 | -2.1 to -0.9 | yes |
+
+Error vector: one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers.
 
 Gait model lumbosacral twist peaks: p95 12.68 to 13.87, median 7.49 to 8.01 (reversal.json). Human thorax-pelvis each way: {"S12_1p41_self": 7.2, "S12_1p4_m_s": 7.65, "S13_1p06": 3.0} (anatomy-dynamics.md S12, S13, halved).
 
@@ -299,20 +301,30 @@ Lead's hand check (r 25, 265 mm): quarter turn 3.67 N mm/N, 4.61 kN; full turn 1
 
 | Row | cardan_junction | cardan_junction_t12l1 | single_joint@T9/10 | single_joint@T10/11 | single_joint@T11/12 | single_joint@T12/L1 | spiral_junction | spiral_full | torque_shaft_full | base_yaw | Best |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m3 distribution RMS error, deg | 1.17 | 1.15 | 2.11 | 2.15 | 2.58 | 2.81 | 1.17 | 0.00 | 0.00 | 1.76 | spiral_full, torque_shaft_full |
+| m3 distribution RMS error, deg | 1.17 | 1.15 | 2.11 | 2.15 | 2.58 | 2.81 | 1.17 | 0.00 | 0.00 | 4.97 | spiral_full, torque_shaft_full |
+| m3 distribution max error, deg | 1.70 | 1.70 | 4.40 | 4.50 | 5.80 | 6.60 | 1.70 | 0.00 | 0.00 | 14.80 | spiral_full, torque_shaft_full |
 | m3 largest single-level twist / in vivo | 1.00 | 1.00 | 2.63 | 2.73 | 5.46 | 14.20 | 1.00 | 1.00 | 1.00 | 9.25 | cardan_junction, cardan_junction_t12l1, spiral_full, spiral_junction, torque_shaft_full |
 | m3 rib 10 rotation minus in vivo 2.7, |deg| | 0.00 | 0.00 | 4.40 | 2.70 | 2.70 | 2.70 | 0.00 | 0.00 | 0.00 | 2.70 | cardan_junction, cardan_junction_t12l1, spiral_full, spiral_junction, torque_shaft_full |
 | m3 visible step / in vivo | 1.00 | 1.00 | 2.63 | 2.73 | 5.46 | 14.20 | 1.00 | 1.00 | 1.00 | 9.25 | cardan_junction, cardan_junction_t12l1, spiral_full, spiral_junction, torque_shaft_full |
 | walking: driven each way vs p95 | 7.27 | 6.77 | 6.77 | 6.77 | 6.77 | 6.77 | 7.27 | 0.00 | 0.00 | 0.00 | base_yaw, spiral_full, torque_shaft_full |
 
+Order per row, best first:
+
+- m3 distribution RMS error, deg: spiral_full 0.00, torque_shaft_full 0.00, cardan_junction_t12l1 1.15, cardan_junction 1.17, spiral_junction 1.17, single_joint@T9/10 2.11, single_joint@T10/11 2.15, single_joint@T11/12 2.58, single_joint@T12/L1 2.81, base_yaw 4.97
+- m3 distribution max error, deg: spiral_full 0.00, torque_shaft_full 0.00, cardan_junction 1.70, cardan_junction_t12l1 1.70, spiral_junction 1.70, single_joint@T9/10 4.40, single_joint@T10/11 4.50, single_joint@T11/12 5.80, single_joint@T12/L1 6.60, base_yaw 14.80
+- m3 largest single-level twist / in vivo: cardan_junction 1.00, cardan_junction_t12l1 1.00, spiral_full 1.00, spiral_junction 1.00, torque_shaft_full 1.00, single_joint@T9/10 2.63, single_joint@T10/11 2.73, single_joint@T11/12 5.46, base_yaw 9.25, single_joint@T12/L1 14.20
+- m3 rib 10 rotation minus in vivo 2.7, |deg|: cardan_junction 0.00, cardan_junction_t12l1 0.00, spiral_full 0.00, spiral_junction 0.00, torque_shaft_full 0.00, base_yaw 2.70, single_joint@T10/11 2.70, single_joint@T11/12 2.70, single_joint@T12/L1 2.70, single_joint@T9/10 4.40
+- m3 visible step / in vivo: cardan_junction 1.00, cardan_junction_t12l1 1.00, spiral_full 1.00, spiral_junction 1.00, torque_shaft_full 1.00, single_joint@T9/10 2.63, single_joint@T10/11 2.73, single_joint@T11/12 5.46, base_yaw 9.25, single_joint@T12/L1 14.20
+- walking: driven each way vs p95: base_yaw 0.00, spiral_full 0.00, torque_shaft_full 0.00, cardan_junction_t12l1 6.77, single_joint@T10/11 6.77, single_joint@T11/12 6.77, single_joint@T12/L1 6.77, single_joint@T9/10 6.77, cardan_junction 7.27, spiral_junction 7.27
+
 ## Mechanical verdict per option
 
 - **cardan_junction** (round 1's shaft, T9/10..T11/12): distribution matches in vivo on the three driven levels and leaves T12/L1 and the lumbar at zero (RMS 1.17 deg); 6.6 deg each way is 6.1 to 7.3 short of the gait p95. The joint spacing T9/10 to T11/12 is 56.6 mm against 67.2 needed for two US10 joints and a slider: it does not fit. Worst operating angle 7.57 deg (with twist), US10 rated 17.2 N m there if HPC's angle rule applies (basis unstated) against a drive torque of 27.3 N m (D_keyed); every sourced joint needs the canal opened by about 5.1 mm, leaving 1.8 mm of lamina at the thinnest. Backlash 0.93 to 1.50 deg (14 to 23 % of the range). Slider stroke 3.68 mm.
 - **cardan_junction_t12l1**: adds T12/L1's 0.5 deg and makes the spacing fit (88.1 mm), at a worst joint angle of 9.35 deg and a 6.0 mm opening at L1; T12/L1's 0.5 deg needs a free cable shorter than the 6 mm minimum, so its share is set by its facet, not its stiffness.
-- **single_joint**: worst on likeness: 7.1 deg at one level is 2.63 to 14.20 x the in-vivo level, a 6.0 mm spinous step at T9/10, and rib 10 turns 7.1 deg (vivo 2.7) at T9/10 or 0 elsewhere. D_keyed needs a thrust pair whose 42 mm OD does not fit the 28.8 x 31.5 mm endplate; one row would lift off at the governing moment (e 15.6 mm against a 8.4 mm kern), so the stack is a clamped pair, 12.2 mm high. B needs no bearing: its pivot twists, so the level is an opened facet plus a drive. Tendons crossing a 7.1 deg level at 12 mm free length kink up to 19.1 deg and gain up to 1215 N.
+- **single_joint**: RMS 2.11 (T9/10) to 2.81 (T12/L1) deg, ahead of base_yaw's 4.97 once its base joint is in the error vector; 7.1 deg at one level is 2.63 to 14.20 x the in-vivo level, a 6.0 mm spinous step at T9/10, and rib 10 turns 7.1 deg (vivo 2.7) at T9/10 or 0 elsewhere. D_keyed needs a thrust pair whose 42 mm OD does not fit the 28.8 x 31.5 mm endplate; one row would lift off at the governing moment (e 15.6 mm against a 8.4 mm kern), so the stack is a clamped pair, 12.2 mm high. B needs no bearing: its pivot twists, so the level is an opened facet plus a drive. Tendons crossing a 7.1 deg level at 12 mm free length kink up to 19.1 deg and gain up to 1215 N.
 - **spiral_junction**: the junction run is only 85.4 mm, so a quarter turn at r 25 gives 10.45 N mm/N (2614 N with the elastic torque); but a full side bend with the pair held demands 12.4 deg of twist, so the pair cannot be held across side bend without its own compensation. Distribution as cardan_junction.
 - **spiral_full**: matches in vivo at every level at full drive and covers the gait p95, but a quarter turn over 294.3 mm needs 8.26 kN (adding about that to the squeeze) and a full turn 2.32 kN with 33 % capstan loss at full bend, and a full turn crosses the canal and the posterior elements at r 25. Not buildable as drawn.
 - **torque_shaft_full**: best on distribution (every level by its own stiffness to its facet, in vivo at full drive) and covers the gait p95. A Cardan chain cannot place a joint at each level (sourced joints 57.2 to 76.2 mm long, pitches 27.5 to 37.1): with 3 joints the worst angle is 34.8 deg and the shaft leaves the canal line by 17.4 mm. The sourced flexible shafts need a 200 to 305 mm bend radius against 107 mm in the canal at full range, and wind up 8.3 to 47.8 deg at the load (unit uncertain). No sourced part makes this option today.
-- **base_yaw**: simplest and best on walking range and service, worst on spine likeness after the single joint: no vertebral level twists, rib 10 does not move, and the whole 14.8 deg appears as a 15.1 mm step between L5 and the sacrum (9.2 x in vivo). The bearing carries the trunk's bend moments; its moment rating is unsourced.
+- **base_yaw**: simplest and best on walking range and service; on likeness RMS 4.97 deg and max error 14.80 deg over ten joints (the base joint counted against 0 in vivo), rank 10 of 10 on RMS; no vertebral level twists, rib 10 does not move, and the whole 14.8 deg appears as a 15.1 mm step between L5 and the sacrum (9.2 x in vivo). The bearing carries the trunk's bend moments; its moment rating is unsourced.
 - **Family notes**: B's pivot friction (2.77 N m per level) against its cable-only twist stiffness leaves a stick band up to 1.14 deg per level (42 % of a level's range) in every distributed option: the distribution is not deterministic in B. D_keyed's disc carries 24 to 45 % of the junction levels' twist stiffness, so its share drifts 11 % at half preload; B and K (cables only) do not drift with preload.
 

@@ -365,6 +365,19 @@
     "base_joint_deg": 14.8,
     "base_joint_ratio_to_l5s1_vivo": 9.25,
     "base_step_mm": 15.085,
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": -1.3,
+     "T12/L1": -0.5,
+     "T9/10": -2.7,
+     "base joint": 14.8
+    },
     "largest_level": "base joint",
     "largest_level_deg": 14.8,
     "largest_ratio_to_vivo": 9.25,
@@ -375,7 +388,8 @@
      "tip_skin_depth_mm": 15.4,
      "vivo_mm": 1.631
     },
-    "max_error_deg": 2.7,
+    "max_error_deg": 14.8,
+    "max_error_levels_only_deg": 2.7,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -389,7 +403,8 @@
     },
     "rib10_deg": 0.0,
     "rib10_vivo_deg": 2.7,
-    "rms_error_deg": 1.763,
+    "rms_error_deg": 4.97,
+    "rms_error_levels_only_deg": 1.763,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -1087,6 +1102,18 @@
    },
    "input_at": "block (round 1); T12/L1 variant ends in L1",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": -0.5,
+     "T9/10": 0.0
+    },
     "largest_level": "T9/10",
     "largest_level_deg": 2.7,
     "largest_ratio_to_vivo": 1.0,
@@ -1098,6 +1125,7 @@
      "vivo_mm": 2.374
     },
     "max_error_deg": 1.7,
+    "max_error_levels_only_deg": 1.7,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -1112,6 +1140,7 @@
     "rib10_deg": 2.7,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 1.166,
+    "rms_error_levels_only_deg": 1.166,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -1879,6 +1908,18 @@
    },
    "input_at": "block (round 1); T12/L1 variant ends in L1",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
     "largest_level": "T9/10",
     "largest_level_deg": 2.7,
     "largest_ratio_to_vivo": 1.0,
@@ -1890,6 +1931,7 @@
      "vivo_mm": 2.374
     },
     "max_error_deg": 1.7,
+    "max_error_levels_only_deg": 1.7,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -1904,6 +1946,7 @@
     "rib10_deg": 2.7,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 1.154,
+    "rms_error_levels_only_deg": 1.154,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -2241,6 +2284,18 @@
    },
    "input_at": "at T10/11 (drive link from the block or a cable pair; placement is Harmonia's)",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 4.5,
+     "T11/12": -1.3,
+     "T12/L1": -0.5,
+     "T9/10": -2.7
+    },
     "largest_level": "T10/11",
     "largest_level_deg": 7.1,
     "largest_ratio_to_vivo": 2.731,
@@ -2252,6 +2307,7 @@
      "vivo_mm": 2.374
     },
     "max_error_deg": 4.5,
+    "max_error_levels_only_deg": 4.5,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -2266,6 +2322,7 @@
     "rib10_deg": 0.0,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 2.147,
+    "rms_error_levels_only_deg": 2.147,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -2609,6 +2666,18 @@
    },
    "input_at": "at T11/12 (drive link from the block or a cable pair; placement is Harmonia's)",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": 5.8,
+     "T12/L1": -0.5,
+     "T9/10": -2.7
+    },
     "largest_level": "T11/12",
     "largest_level_deg": 7.1,
     "largest_ratio_to_vivo": 5.462,
@@ -2620,6 +2689,7 @@
      "vivo_mm": 1.13
     },
     "max_error_deg": 5.8,
+    "max_error_levels_only_deg": 5.8,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -2634,6 +2704,7 @@
     "rib10_deg": 0.0,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 2.58,
+    "rms_error_levels_only_deg": 2.58,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -2977,6 +3048,18 @@
    },
    "input_at": "at T12/L1 (drive link from the block or a cable pair; placement is Harmonia's)",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": -1.3,
+     "T12/L1": 6.6,
+     "T9/10": -2.7
+    },
     "largest_level": "T12/L1",
     "largest_level_deg": 7.1,
     "largest_ratio_to_vivo": 14.2,
@@ -2988,6 +3071,7 @@
      "vivo_mm": 0.436
     },
     "max_error_deg": 6.6,
+    "max_error_levels_only_deg": 6.6,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -3002,6 +3086,7 @@
     "rib10_deg": 0.0,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 2.814,
+    "rms_error_levels_only_deg": 2.814,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -3345,6 +3430,18 @@
    },
    "input_at": "at T9/10 (drive link from the block or a cable pair; placement is Harmonia's)",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": -2.6,
+     "T11/12": -1.3,
+     "T12/L1": -0.5,
+     "T9/10": 4.4
+    },
     "largest_level": "T9/10",
     "largest_level_deg": 7.1,
     "largest_ratio_to_vivo": 2.63,
@@ -3356,6 +3453,7 @@
      "vivo_mm": 2.295
     },
     "max_error_deg": 4.4,
+    "max_error_levels_only_deg": 4.4,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -3370,6 +3468,7 @@
     "rib10_deg": 7.1,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 2.11,
+    "rms_error_levels_only_deg": 2.11,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -4159,6 +4258,18 @@
     }
    },
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
     "largest_level": "T9/10",
     "largest_level_deg": 2.7,
     "largest_ratio_to_vivo": 1.0,
@@ -4170,6 +4281,7 @@
      "vivo_mm": 2.374
     },
     "max_error_deg": 0.0,
+    "max_error_levels_only_deg": 0.0,
     "per_level_deg": {
      "L1/2": 1.3,
      "L2/3": 1.4,
@@ -4184,6 +4296,7 @@
     "rib10_deg": 2.7,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 0.0,
+    "rms_error_levels_only_deg": 0.0,
     "step_mm": {
      "L1/2": 1.164,
      "L2/3": 1.442,
@@ -4622,6 +4735,18 @@
    },
    "input_at": "pelvis end (tendons run down to the drive module) or the block",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": -1.3,
+     "L2/3": -1.4,
+     "L3/4": -1.7,
+     "L4/5": -1.7,
+     "L5/S1": -1.6,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": -0.5,
+     "T9/10": 0.0
+    },
     "largest_level": "T9/10",
     "largest_level_deg": 2.7,
     "largest_ratio_to_vivo": 1.0,
@@ -4633,6 +4758,7 @@
      "vivo_mm": 2.374
     },
     "max_error_deg": 1.7,
+    "max_error_levels_only_deg": 1.7,
     "per_level_deg": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -4647,6 +4773,7 @@
     "rib10_deg": 2.7,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 1.166,
+    "rms_error_levels_only_deg": 1.166,
     "step_mm": {
      "L1/2": 0.0,
      "L2/3": 0.0,
@@ -5573,6 +5700,18 @@
    },
    "input_at": "pelvis (with the other drives)",
    "likeness": {
+    "error_vector_convention": "one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys are the round-2 nine-level numbers",
+    "error_vector_deg": {
+     "L1/2": 0.0,
+     "L2/3": 0.0,
+     "L3/4": 0.0,
+     "L4/5": 0.0,
+     "L5/S1": 0.0,
+     "T10/11": 0.0,
+     "T11/12": 0.0,
+     "T12/L1": 0.0,
+     "T9/10": 0.0
+    },
     "largest_level": "T9/10",
     "largest_level_deg": 2.7,
     "largest_ratio_to_vivo": 1.0,
@@ -5584,6 +5723,7 @@
      "vivo_mm": 2.374
     },
     "max_error_deg": 0.0,
+    "max_error_levels_only_deg": 0.0,
     "per_level_deg": {
      "L1/2": 1.3,
      "L2/3": 1.4,
@@ -5598,6 +5738,7 @@
     "rib10_deg": 2.7,
     "rib10_vivo_deg": 2.7,
     "rms_error_deg": 0.0,
+    "rms_error_levels_only_deg": 0.0,
     "step_mm": {
      "L1/2": 1.164,
      "L2/3": 1.442,
@@ -5733,9 +5874,21 @@
      "spiral_full",
      "torque_shaft_full"
     ],
+    "order_best_first": [
+     "spiral_full",
+     "torque_shaft_full",
+     "cardan_junction_t12l1",
+     "cardan_junction",
+     "spiral_junction",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "base_yaw"
+    ],
     "row": "m3 distribution RMS error, deg",
     "values": {
-     "base_yaw": 1.763,
+     "base_yaw": 4.97,
      "cardan_junction": 1.166,
      "cardan_junction_t12l1": 1.154,
      "single_joint@T10/11": 2.147,
@@ -5749,11 +5902,54 @@
    },
    {
     "best": [
+     "spiral_full",
+     "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "spiral_full",
+     "torque_shaft_full",
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_junction",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "base_yaw"
+    ],
+    "row": "m3 distribution max error, deg",
+    "values": {
+     "base_yaw": 14.8,
+     "cardan_junction": 1.7,
+     "cardan_junction_t12l1": 1.7,
+     "single_joint@T10/11": 4.5,
+     "single_joint@T11/12": 5.8,
+     "single_joint@T12/L1": 6.6,
+     "single_joint@T9/10": 4.4,
+     "spiral_full": 0.0,
+     "spiral_junction": 1.7,
+     "torque_shaft_full": 0.0
+    }
+   },
+   {
+    "best": [
      "cardan_junction",
      "cardan_junction_t12l1",
      "spiral_full",
      "spiral_junction",
      "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "base_yaw",
+     "single_joint@T12/L1"
     ],
     "row": "m3 largest single-level twist / in vivo",
     "values": {
@@ -5777,6 +5973,18 @@
      "spiral_junction",
      "torque_shaft_full"
     ],
+    "order_best_first": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full",
+     "base_yaw",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "single_joint@T9/10"
+    ],
     "row": "m3 rib 10 rotation minus in vivo 2.7, |deg|",
     "values": {
      "base_yaw": 2.7,
@@ -5799,6 +6007,18 @@
      "spiral_junction",
      "torque_shaft_full"
     ],
+    "order_best_first": [
+     "cardan_junction",
+     "cardan_junction_t12l1",
+     "spiral_full",
+     "spiral_junction",
+     "torque_shaft_full",
+     "single_joint@T9/10",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "base_yaw",
+     "single_joint@T12/L1"
+    ],
     "row": "m3 visible step / in vivo",
     "values": {
      "base_yaw": 9.25,
@@ -5818,6 +6038,18 @@
      "base_yaw",
      "spiral_full",
      "torque_shaft_full"
+    ],
+    "order_best_first": [
+     "base_yaw",
+     "spiral_full",
+     "torque_shaft_full",
+     "cardan_junction_t12l1",
+     "single_joint@T10/11",
+     "single_joint@T11/12",
+     "single_joint@T12/L1",
+     "single_joint@T9/10",
+     "cardan_junction",
+     "spiral_junction"
     ],
     "row": "walking: driven each way vs p95",
     "values": {

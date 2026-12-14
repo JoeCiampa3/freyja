@@ -95,6 +95,37 @@ def test_pose_rotates_about_disc_centre():
     assert np.allclose(tw.apply(V, k + 1, c), c, atol=1e-12)
 
 
+def test_likeness_error_vector_includes_added_base_joint():
+    geo = tw.Geo()
+    vivo = tw.C["vivo_twist_deg"]
+    total = sum(vivo.values())
+    lk = tw.likeness(geo, {}, {}, base_joint_deg=total)
+    # ten entries: nine levels at 0 against in vivo, plus the base joint against its in-vivo value 0
+    assert len(lk["error_vector_deg"]) == 10 and lk["error_vector_deg"]["base joint"] == total
+    ref = math.sqrt((sum(v * v for v in vivo.values()) + total * total) / 10)
+    assert math.isclose(lk["rms_error_deg"], ref, rel_tol=1e-12)
+    assert math.isclose(lk["max_error_deg"], total, rel_tol=1e-12)
+    # the round-2 nine-level number is kept under its own key
+    assert math.isclose(lk["rms_error_levels_only_deg"], math.sqrt(sum(v * v for v in vivo.values()) / 9), rel_tol=1e-12)
+    assert math.isclose(lk["max_error_levels_only_deg"], max(vivo.values()), rel_tol=1e-12)
+    assert "base joint" in lk["error_vector_convention"]
+
+
+def test_likeness_without_base_joint_has_nine_entries():
+    geo = tw.Geo()
+    lk = tw.likeness(geo, {}, {"T9/10": 7.0})
+    assert len(lk["error_vector_deg"]) == 9
+    assert math.isclose(lk["rms_error_deg"], lk["rms_error_levels_only_deg"], rel_tol=1e-12)
+
+
+def test_ranking_has_max_error_row_and_orders():
+    rows = {r_["row"]: r_ for r_ in json.loads((SCRIPTS.parent / "data" / "twist.json").read_text())["ranking"]["rows"]}
+    assert "m3 distribution max error, deg" in rows
+    for r_ in rows.values():
+        order = r_["order_best_first"]
+        assert len(order) == 10 and [r_["values"][k] for k in order] == sorted(r_["values"][k] for k in order)
+
+
 def test_reproducible_bytes(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
     a.mkdir(); b.mkdir()

@@ -17,8 +17,30 @@ the 3D spine model. Nothing here is accepted until Joe says so. Every choice bel
   at the junction the ring has -0.2 to 0.1 mm of radial room beside the pivot's rim. And the 27 mm pivot seat, centred on the disc
   centre where the solve puts the bend axis, breaks the real bone outline at 7 of 9 levels.
 
-So this spec keeps the pivot column as the **lead for the 3D model and the first rig**, with the ring and the pivot placement open
-(section 17). It lists exactly what is not yet shown, and it keeps the keyed-disc column ("L1") on file as the runner-up (section 4.5).
+So no column passes the ticket's hard gates as written. L2 remains only the **least-bad route**. It is **not ready to be modelled as
+the spec'd design**: its per-level stiffness element (the ring) has no design that fits (C39), and its pivot does not fit the real
+outline at 7 of 9 levels (C39). The first rig tests the pivot alone (`rig-plan.md`). This spec keeps the keyed-disc column ("L1") on file
+as the runner-up (section 4.5).
+
+What would rescue L2. Each is a lever that is Joe's to pull; this run pulls none. None is in `docs/levers.md` yet.
+
+- **(a) G2's wording.** "No tendon slack inside the reversal bound" to "no lost motion at reversal". This rescues G2 for a fixed pivot:
+  the dead band is 0.000 deg at the carried preload (C6, C14). The signed gait rerun on Joe's PC (`pc-prompt-signed-gait.md`) would also
+  shrink the 85.8 N m bound, which is the widest reading (plus and minus the unsigned p95 peak, C5).
+- **(b) The humanlike per-level share target at the junction** (the ticket's plus or minus 25 %). It sets the ring stiffness nobody can
+  fit. Relaxed, the junction can be softer (`ringfit.json` `alternatives.d_lower_junction_stiffness`): at half the junction stiffness
+  the unloaded share error rises from 0.06 to 0.90 deg and the walking p95 nod to 1.22 deg (bar 1.0, fails); at zero, 2.16 deg error,
+  a 4.04 deg jump and a 2.74 deg walking nod; with every level at its best fitting ring (0.02 to 0.48 of target) the loaded error is
+  9.38 deg, the jump 13.92 deg and the walking nod 2.50 deg. So relaxing the share target alone also needs the walking nod bar moved.
+- **(c) Where the per-level stiffness lives.** Outside the body outline: springs or elastic links between the posterior elements (not
+  computed this round; flagged as the next check). Or springs or ties at the outline's extreme (`ringfit.json`
+  `alternatives.c_springs_ties`): r 13.3 to 15.7 mm at the junction, 2878 to 5723 N/mm, 1.6 to 3.1 kN and 0.31 to 0.65 mm of travel per
+  spring, and a tie pair adds 1.6 to 3.1 kN of squeeze at its level (round 1's 16 mm disc spring row: 3846 N/mm, 1000 N).
+- **(d) The frozen "printed vertebrae in V1"** for the end-plate region, or a local metal rim, **and the 1:1 vertebra outline and wall
+  rule** for the pivot fit. On the real outline, centred on the disc centre, the 27 mm seat (r_p 12 plus a 1.5 mm rim) fits only L3/4
+  (+1.75 mm) and L4/5 (+4.00 mm) and fails T9/10 -1.25, T10/11 -0.25, T11/12 -1.25, T12/L1 -1.50, L1/2 -2.00, L2/3 -1.25 and L5/S1
+  -13.5 mm; at its best point, 0.8 to 2.5 mm ahead of the disc centre, it fits 8 of 9 with 0.00 to 4.75 mm (L5/S1 -0.92), at the cost of
+  a lever-layout rerun (C39). The margins at T10/11 and T11/12 sit inside the 0.25 mm raster.
 
 How to read it. Section 1 says what changed from round 1 and why. Sections 2 to 15 are the spec. Section 16 lists what the 3D model must
 check, section 17 what is still open. The rig plan is a separate file, `package/rig-plan.md` (C36). Every number comes from the package's
@@ -67,7 +89,7 @@ Words used.
 | The squeeze passes through the printed vertebra under a steel insert's flange | A **metal centre path**: a 16 x 13 mm aluminium tube through each vertebra's centre, an aluminium end plate at each end. The print carries no squeeze | With the correct property, every preloaded column's print fails its long-term limit if it carries the squeeze: 8.8 to 15.5 MPa standing against 2.56 MPa (C17). The tube runs at 46 MPa with an Euler margin of 725 (C16) |
 | Print rule: PETG at 13.4 MPa across layers, 25 % sustained | PETG's **compressive** yield across layers is 22.5 MPa; short-term gate 13.3 MPa; long-term **2.56 MPa** (1 % creep in 10^4 h) `[design criterion]`. With the centre path PETG is limited only by the tube mouths and stop pads, which get **metal bushes and metal-backed pads** | Round 1 used a tensile layer strength for a compressive load and an unsourced 25 % rule (C17, C24 of round 1 overturned). Without bushes the mouths run at 3.32 MPa standing and the pads at 26.9 MPa transient (C17) |
 | Strap flexion stops, spinous extension stops, side straps | **Kept**, with loads rechecked: strap 1346 N, spinous 1031 N, side strap 915 N | Joe leaned to the straps. The higher preload raises the stop loads (C20) |
-| Twist from a two-joint Cardan shaft in the canal, block to T12 | **Recommended for V1: a single yaw bearing under the column** (the sacral plate, the column and its drive module turn on the pelvis). Junction facet gaps built at their in-vivo twist values. The Cardan shaft is kept on file as the humanlike drive that cannot be built today. **Base yaw is recommended on buildability grounds only and gives up Joe's first criterion, humanlike movement, for twist**: it is sixth of ten on RMS error (1.76 deg) and puts a 15.1 mm step at the sacrum (section 10; C22, C27) | The shaft's joints work at 6.1 to 7.6 deg, not 3.2. Two sourced joints and a slider need 67.2 mm and the space is 56.6 mm. The smallest joint is rated 1.01 times the load and 0.63 times the drive torque. Backlash is 14 to 23 % of the range (C23). No full-length torque member fits (C24). Base yaw covers the walking twist; nothing distributed is buildable (C22, C27) |
+| Twist from a two-joint Cardan shaft in the canal, block to T12 | **Recommended for V1 (decision for Joe): a single twist joint at T9/10**, driven at the level; on the pivot column it needs no added bearing. Base yaw (a yaw bearing under the sacral plate) is the fallback. The junction Cardan with T12/L1 is kept on file as the most humanlike option not buildable today. Of the options buildable from sourced parts, T9/10 is the most humanlike (RMS 2.11 deg); base yaw is the worst of all ten on RMS and max error (4.97 / 14.80 deg with its base joint counted) (section 10; C22, C25, C27) | The shaft's joints work at 6.1 to 7.6 deg, not 3.2. Two sourced joints and a slider need 67.2 mm and the space is 56.6 mm. The smallest joint's estimated rating at angle is 0.63 times the drive torque. Backlash is 14 to 23 % of the range (C23). No full-length torque member fits (C24). Nothing distributed is buildable (C22) |
 | Canal free for wiring below T12, shared with the twist shaft above | The **wiring sheaf runs through the 13 mm tube bores on the bend axis**. Its length does not change over the full range | 13.0 mm passage, 0.5 mm radial clearance for a 12 mm sheaf; 0.000 mm length change against 22.5 mm in the canal (C28) |
 | (not scored) | **Damping finding**: no joint family gives the column useful passive damping. Shock passes through; the drives must damp the trunk's wobble | With the tendons taut, the cables hold 0.988 of the strain energy; shock transmission is 1.01 to 1.04 for every family; damping ratio 0.005 to 0.007 (C29, C30) |
 | Walking: bottom three levels free, the rest sealed by gap blocks; drives powered | **Unchanged**. The blocks now hold without a pull from the tendons | Margins 1.61 to 1.98 on the push blocks (C20, C32) |
@@ -93,7 +115,7 @@ The moving column runs from T9/10 to L5/S1.
 | Forward bend | 57.1 deg | C28 of round 1, holds (C2) |
 | Back bend | 20.4 deg | same |
 | Side bend, each way | 31.4 deg | same |
-| Twist, each way | 14.8 deg at the base yaw bearing (recommended). The levels' in-vivo sum is also 14.8 deg | C22, C27 |
+| Twist, each way | 7.1 deg driven at T9/10 (recommended, decision for Joe); 14.8 deg with the base yaw fallback. The levels' in-vivo sum is 14.8 deg | C22, C25, C27 |
 
 Per-level motion (deg, each way where it says so). Bend ranges come from round 1's table, which came from the design doc (Morita 2013,
 Fujimori 2014, Widmer 2019); the forward and back split is a `[design]` 60/40 at the junction and Pearcy's lumbar split, which is still
@@ -140,9 +162,9 @@ The gates, for the lead.
 
 | Gate | Result | The number | Source |
 |---|---|---|---|
-| G1 in house | assessed, not demonstrated: every custom part has a named process on Joe's equipment, none has a demonstrated route | dome and cup milled on the DMC2 (not yet qualified, adr-0022); ring cast (no ring section meets its stiffness, C39); tube bought | C34 |
+| G1 in house | assessed, not demonstrated (a note written by hand in `leadcheck.json`, not a check): every custom part has a named process on Joe's equipment, none has a demonstrated route; the ticket's D6 tolerance-against-process table was not done | dome and cup milled on the DMC2 (not yet qualified, adr-0022); ring cast (no ring section meets its stiffness, C39); tube bought | C34 |
 | G2 no slack inside the reversal bound | **fail as written**. A bend tendon goes slack at 57.1 to 71.4 N m (forward-back) and 22.9 to 24.4 N m (side), inside the 85.8 and 30.6 N m bounds. It passes only the zero-dead-band reading (0.000 deg) and the hold_pitch p95 bound (about 41 N m) | C6, C14 (`gates.G2`) |
-| G3 no glued or sealed level | pass | no bonded joint anywhere in the column | C14, C35 |
+| G3 no glued or sealed level | pass, assessed, not demonstrated (a note written by hand in `leadcheck.json`, not a check) | no bonded joint anywhere in the column as drawn; restring time not done | C14, C35 |
 | G4 fit | **fail as the gate is written** (a 4 mm printed wall round the pivot fits only L3/4 and L4/5). With the 1.5 mm metal rim it fits all 9 levels on diameters alone (0.0 mm to spare at L1/2, 0.2 mm at L5/S1), but on the real outline, centred on the disc centre, it fits only L3/4 and L4/5 (T9/10..L2/3 -0.25 to -2.00 mm, L5/S1 -13.5 mm). The gate was not rewritten for the rim | C10, C39 |
 | G5 cables | pass | least 6.0 at x1.12 | C19 |
 | G5 centre tube | pass | 46 MPa peak; Euler margin 725 | C16 |
@@ -461,7 +483,8 @@ deg at 30 mm, 13.3 deg at 50 mm; round 1 C5, holds). **Recompute every kink and 
 - **At the block:** all six tendons end on the block's bottom metal plate, each with a threaded swage stud and locknut (6 of each,
   `parts.json`). These are the adjusters for preload.
 - **At the pelvis end:** the six tendons pass the S1 anchor plate and run on to the drive module's pulleys. Where the drive module sits is
-  Harmonia's choice; with the recommended base yaw it turns with the column (section 10).
+  Harmonia's choice; with the recommended T9/10 twist joint it stays on the pelvis; with the base yaw fallback it turns with the column
+  (section 10).
 - Length of each tendon in the column: 343.4 mm (`parts.json`).
 
 ## 6. Preload
@@ -588,7 +611,7 @@ No drive is chosen or placed here. This is what a drive must do at the column's 
 |---|---|---|---|---|
 | Forward and back | back pair 60.5 mm end to end (45.3 to full forward, 15.3 to full back); front pair 34.5 mm | back 87.7 mm, front 50.0 mm on one stepped pulley (ratio 0.57) | +29.6 / -10.0 deg | 113.4 N m; 12.4 N m standing |
 | Side | 14.5 mm each way on each side tendon | 50.0 mm, both on one pulley | 16.6 deg each way | not tabled separately |
-| Twist | the whole column on the base yaw bearing | - | 14.8 deg each way | 16.9 N m twist load on the bearing (C27) |
+| Twist | recommended: a drive at T9/10 (link from the block or a cable pair; placement is Harmonia's); fallback: the whole column on the base yaw bearing | - | 7.1 deg each way at T9/10; 14.8 deg on the fallback | 44.5 N m drive torque at T9/10 (B design preload; about 37.6 N m scaled to L2's carried preload, C25); 16.9 N m on the fallback bearing (C27) |
 
 | Tensions at the drive | Back | Front | Left | Right |
 |---|---|---|---|---|
@@ -601,18 +624,31 @@ The smallest pulley is set by the steel cable's 25 d bend rule (50 mm radius). A
 
 ## 10. Twist
 
-**The recommendation gives up Joe's first criterion, humanlike movement, for twist.** Base yaw is not second on likeness: it is sixth of
-ten on RMS error against in vivo (1.76 deg), behind both full-length options (0.00), the T12/L1 Cardan (1.15) and the junction Cardan
-and spiral (1.17), ahead only of the four single joints (2.11 to 2.81); no level twists, rib 10 does not move, and the whole 14.8 deg
-shows as a 15.1 mm step at the sacrum, 9.25 times in vivo (C22, C27). It is recommended for V1 on buildability grounds only: it is the
-one option built from a bought part that covers the walking twist. The options that spread the twist like a person (a torque shaft or
-spiral tendons the whole length) are not recommended only because nothing sourced makes them today. Joe can overrule; the full table
-is below.
+**Decision for Joe.** Joe ranks humanlike movement first. The error against in vivo now counts every joint that twists, including an
+added base joint against its in-vivo value of 0 (C22; review 2 finding 1). On that metric base yaw is the worst of the ten options on
+RMS (4.97 deg) and max error (14.80 deg); the round-2 figure of 1.76 deg, "sixth of ten", left the base joint out and was the score of a
+column that twists nothing.
 
-**Recommended for V1: a base yaw bearing.** The sacral plate, the whole column and its drive module turn together on a yaw bearing on the
-pelvis (`base_yaw` in the data). The junction's facet gaps are built at their in-vivo twist values (T9/10 1.36, T10/11 1.26, T11/12 0.65,
-T12/L1 0.26 mm at facet radii 29.0, 27.9, 28.7 and 29.8 mm), so the column's passive twist under load spreads like a person's; the
-lumbar facets are a 0.1 mm running fit (`twist_tables.md`, B rows).
+**Recommended for V1: a single twist joint at T9/10.** Of the options buildable today from sourced parts it is the most humanlike: RMS
+2.11 deg, max 4.40 deg, largest level 2.63 times in vivo, a 6.0 mm step under the skin (in vivo 2.29 mm), rib 10 turns 7.1 deg against
+2.7 in vivo (C22, C25). On the pivot column it needs no added bearing: the pivot already turns, so the level is an opened facet gap plus a
+drive (`single_joint@T9/10.families.B`). It gives 7.1 deg each way, about the human walking value (7.2 to 7.65 deg each way, S12), but
+5.6 to 6.8 deg short of the gait model's p95 (12.68 to 13.87 deg), so **the gait model's trunk twist needs a cap at 7.1 deg each way**.
+Its costs (C25): tendons crossing T9/10 kink up to 19.1 deg and gain up to 1215 N; the drive torque is 44.5 N m; the undriven slop of
+the other eight levels is 1.42 deg each way. The drive torque and the pivot friction were computed at the B family's design preload
+(3853 N squeeze), not L2's carried 2782 N; scaled linearly to L2 the drive torque is about 37.6 N m (C25, arithmetic). The ring's own
+torsion is not in it (there is no ring design, C39).
+
+**Fallback: base yaw** (`base_yaw` in the data), if the rig shows the tendon kink at T9/10 is not acceptable or Joe wants the gait
+model's full range. It covers the p95 with a bought crossed-roller bearing whose moment rating is unsourced, and it is the worst of the ten
+on likeness; on Joe's ordering it is not recommended.
+
+**Most humanlike option not buildable today:** the junction Cardan with T12/L1 (RMS 1.15 deg, 7.1 deg each way): no sourced joint is
+rated for 27.3 N m at 9.35 deg (C23).
+
+For either the joint or the fallback, the junction's other facet gaps can be built at their in-vivo twist values (T9/10 1.36, T10/11
+1.26, T11/12 0.65, T12/L1 0.26 mm at facet radii 29.0, 27.9, 28.7 and 29.8 mm) or at the 0.1 mm running fit; the lumbar facets are a
+0.1 mm running fit (`twist_tables.md`, B rows).
 
 | Option | Driven each way, deg | Overall error vs in vivo (RMS), deg | Largest twist at one level / in vivo | Rib 10 turns, deg (in vivo 2.7) | Step under the skin, mm / in vivo | Short of the gait p95 by, deg | Buildable today from sourced parts? | Service: parts / cables off |
 |---|---|---|---|---|---|---|---|---|
@@ -621,28 +657,29 @@ lumbar facets are a 0.1 mm running fit (`twist_tables.md`, B rows).
 | Cardan shaft, junction to T12/L1 | 7.1 | 1.15 | 1.00 | 2.7 | 2.37 / 2.37 | 5.6 to 6.8 | **no**: fits (88.1 mm) but joints at up to 9.35 deg and the canal opened 6.0 mm at L1 (C23) | 4 / 0 |
 | Cardan shaft, junction (round 1) | 6.6 | 1.17 | 1.00 | 2.7 | 2.37 / 2.37 | 6.1 to 7.3 | **no**: 67.2 mm needed in 56.6 mm; US10 rated 17.2 N m at angle against 27.3 N m drive torque; canal opened 5.1 mm leaving 1.8 mm of lamina at T10; backlash 0.93 to 1.50 deg, 14 to 23 % of the range (C23) | 4 / 0 |
 | Spiral tendons, junction | 6.6 | 1.17 | 1.00 | 2.7 | 2.37 / 2.37 | 6.1 to 7.3 | **no**: a full side bend with the pair held demands 12.4 deg of twist (C26) | 4 / 2 |
-| **Base yaw (recommended)** | 14.8 | 1.76 | 9.25 (all at the base) | 0 | 15.1 / 1.6 (at the sacrum) | covers it | **yes**, apart from the bearing's moment rating (`unsourced`) | 8 / 0 |
-| Single joint at T9/10 | 7.1 | 2.11 | 2.63 | 7.1 | 6.04 / 2.29 | 5.6 to 6.8 | yes for this column (the pivot twists; a drive link is added) | 1 / 0 |
+| **Single joint at T9/10 (recommended, decision for Joe)** | 7.1 | 2.11 | 2.63 | 7.1 | 6.04 / 2.29 | 5.6 to 6.8 | yes for this column (the pivot twists; a drive link is added) | 1 / 0 |
 | Single joint at T10/11 | 7.1 | 2.15 | 2.73 | 0 | 6.48 / 2.37 | 5.6 to 6.8 | as above | 1 / 0 |
 | Single joint at T11/12 | 7.1 | 2.58 | 5.46 | 0 | 6.17 / 1.13 | 5.6 to 6.8 | as above | 1 / 0 |
 | Single joint at T12/L1 | 7.1 | 2.81 | 14.20 | 0 | 6.20 / 0.44 | 5.6 to 6.8 | as above | 1 / 0 |
+| Base yaw (fallback) | 14.8 | 4.97 (ten joints; 1.76 over the nine levels only) | 9.25 (all at the base) | 0 | 15.1 / 1.6 (at the sacrum) | covers it | **yes**, apart from the bearing's moment rating (`unsourced`) | 8 / 0 |
 
 Sources: `twist_tables.md` "Movement likeness" and "Ranking rows"; `twist.json` `options.<o>.service` (C22 to C27). The gait model's
-lumbosacral twist peaks are 12.68 to 13.87 deg p95 and 7.49 to 8.01 deg median.
+lumbosacral twist peaks are 12.68 to 13.87 deg p95 and 7.49 to 8.01 deg median. Order on RMS, best first: spiral_full and
+torque_shaft_full 0.00, Cardan T12/L1 1.15, junction Cardan and spiral 1.17, single joints T9/10 2.11, T10/11 2.15, T11/12 2.58, T12/L1
+2.81, base yaw 4.97; max error the same order (base yaw 14.80). On largest-level ratio and step ratio base yaw (9.25) is ninth, ahead of
+the single joint at T12/L1 (14.20); its 15.1 mm step is the largest in mm (`twist.json` `ranking.rows[].order_best_first`).
 
-**Why the base and not a single joint in the back.** For this column a single joint needs no extra bearing, because the pivot already
-turns (C25). The reasons are these (C25):
+**What the T9/10 joint costs, against the base** (C25):
 
-- It puts 7.1 deg at one level, 2.63 to 14.20 times that level in vivo, with a 6.0 to 6.5 mm step under the skin.
-- Rib 10 turns 7.1 deg at T9/10 (in vivo 2.7), or not at all elsewhere.
-- Every tendon crossing the twisting level kinks up to 19.1 deg (T9/10) to 22.0 deg (T12/L1) and gains up to 1215 to 1630 N.
-- It needs a drive torque of 44.5 to 51.7 N m in the middle of the back.
-- It covers less of the walking twist (7.1 against 14.8 deg).
+- It puts 7.1 deg at one level, 2.63 times T9/10 in vivo, with a 6.0 mm step under the skin (base: 15.1 mm at the sacrum).
+- Rib 10 turns 7.1 deg (in vivo 2.7); with base yaw it does not turn at all.
+- Every tendon crossing T9/10 kinks up to 19.1 deg and gains up to 1215 N. At the base no tendon crosses a twisting joint: the tendons
+  close inside the column and its drive module, which turn together (`base_yaw.loads_on_bearing`). The rig settles whether the kink is
+  acceptable.
+- It needs a drive torque of 44.5 N m at T9/10 (about 37.6 N m at L2's carried preload).
+- It covers less of the walking twist (7.1 against 14.8 deg): the gait model's twist needs a cap.
 
-At the base, no tendon crosses a twisting joint: the tendons close inside the column and its drive module, which turn together
-(`base_yaw.loads_on_bearing`).
-
-**What the base yaw needs** (C27; `twist.json` `options.base_yaw`):
+**What the base yaw fallback needs** (C27; `twist.json` `options.base_yaw`):
 
 | Item | Value | Status |
 |---|---|---|
@@ -653,7 +690,8 @@ At the base, no tendon crosses a twisting joint: the tendons close inside the co
 
 A crossed-roller **bearing** is a bought rolling bearing. It is not the crossed-cylinder line-contact joint Joe ruled out.
 
-**What the open junction gaps cost.** Built at in-vivo values, the junction can twist without the drive: the three junction levels reach
+**What the open junction gaps cost** (computed for the base yaw case; with the T9/10 joint the same applies to T10/11..T12/L1 and was
+not recomputed). Built at in-vivo values, the junction can twist without the drive: the three junction levels reach
 their facet stops at 6.58 N m, below the 16.9 N m twist load, so under that load the top of the column twists up to 6.6 deg each way that
 the base drive did not command. The pivot's friction (2.77 N m per level, at 3853 N of squeeze) leaves a stick band up to 1.14 deg per
 level, 42 % of a junction level's range, so where the twist lands is not repeatable (`twist_tables.md` "Family notes"; C26). If Joe
@@ -671,7 +709,7 @@ each way (`base_yaw.undriven_slop_each_way_deg`). Decision for Joe (section 17, 
 | Tightest walls | Tube to canal 3.25 mm at T12 and L1; no wall under 3 mm | C16, C28 |
 | Bottom exit | S1 has no straight bore: 16 mm of bone on the L5/S1 disc normal, then the line leaves S1's front face. The sheaf goes straight on along the disc normal (26.7 deg from vertical) and turns outside the bone: 106.1 mm of arc to horizontal-forward, 44.7 mm to straight down at R 96. Turning inside the bone would need R 17.9 | C1, C28 |
 | Connectors | A 10 x 25 mm connector `[design]` fits inside no vertebra's centre passage. Connectors sit at the block end and the pelvis end. (The canal at L1 to L5 has room for one, but the sheaf is not in the canal) | C28 |
-| Conflict with twist | None in the column with base yaw; the sheaf twists 14.8 deg at the base joint (section 10) | `sheaf_tables.md` w3 |
+| Conflict with twist | With the recommended T9/10 joint the sheaf on the axis twists 7.1 deg over the 5.9 mm disc space (1.20 deg/mm; `twist_tables.md` "Single twist joint"); with the base yaw fallback none in the column, and the sheaf twists 14.8 deg at the base joint (section 10) | `sheaf_tables.md` w3 |
 
 Consequence for service: the sheaf's end connectors do not pass a 13 mm bore, so taking a vertebra off the column means taking the
 sheaf out first, with one end connector removed (section 13.3).
@@ -688,7 +726,7 @@ sheaf out first, with one end connector removed (section 13.3).
 | Block margins | 1.98 (p95), 1.91 (max); no lock needs a pull from the tendons | C20, C32 |
 | Held stiffness sealed | 170.2 N m/deg forward-back, 46.9 N m/deg side | C14 |
 | Nod in sealed walking | 0.97 deg against the 1.0 deg bar | C14 |
-| Twist in walking | Covered by the base yaw (14.8 deg each way against 12.68 to 13.87 deg p95) | C22, C27 |
+| Twist in walking | With the recommended T9/10 joint, 7.1 deg each way: about the human 7.2 to 7.65 deg (S12) but 5.6 to 6.8 deg short of the gait model's 12.68 to 13.87 deg p95, so the gait model's trunk twist needs a cap at 7.1 deg. The base yaw fallback covers it (14.8 deg) | C22, C25, C27 |
 
 The drives stay powered while walking (round 1, unchanged). The gap blocks are not in the parts count (section 15).
 
@@ -736,7 +774,7 @@ stiffness (C39), so its row is open. The no-lathe rule holds: the dome and cup a
 | 6061 tube 16 x 13 mm | about 0.17 m (8 lengths) | no price sourced | `parts.json` |
 | Spinous stop screws | 9 | no price sourced | `parts.json` |
 | 6061 plate, POM stock, casting urethane | stock | no price sourced | |
-| Base yaw bearing | 1 | McMaster 2010N12: no price sourced | `hardware.md` S45 (C27) |
+| Base yaw bearing (fallback only; not needed with the recommended T9/10 joint) | 1 | McMaster 2010N12: no price sourced | `hardware.md` S45 (C27) |
 
 No bought row in the column itself has a sourced price; the only sourced prices are catalogue rows in `hardware.md` (C31, C38).
 
@@ -747,7 +785,7 @@ No bought row in the column itself has a sourced price; the only sourced prices 
 | Bonded joints | **None.** The cup sits loose in its plate's seat behind the rim, held by the squeeze. The dome is milled with its plate or screwed to it. The tube is a slip fit in the print, held between its plates. The ring is captured between the plates by shape. No glue anywhere | C14, C35 (G3) |
 | Grease | **None.** The cup runs dry; no grease cover is needed | 4.1 |
 | Worst-placed wear part | The **POM cup at a mid-column level** (L1/2 or T12/L1): four vertebrae either side of it | |
-| What comes off to replace that cup | The column comes out of the robot as a unit (base yaw: 6 bearing bolts, 1 sheaf connector, 1 drive cable, per `base_yaw.service`, C35). On the bench: **all 6 tendons** de-tensioned and pulled out; the **sheaf** pulled out with one end connector off; then **4 vertebrae** slid off one end, with the flexion strap and 2 side straps opened at each of the **5 levels** crossed (15 straps) and the gap blocks removed. Each vertebra comes off with its tube, plates, dome or cup and ring loose | count from `parts.json` (arithmetic); C35 |
+| What comes off to replace that cup | The column comes out of the robot as a unit (counted for the base yaw fallback: 6 bearing bolts, 1 sheaf connector, 1 drive cable, per `base_yaw.service`, C35; not recounted for the T9/10 joint). On the bench: **all 6 tendons** de-tensioned and pulled out; the **sheaf** pulled out with one end connector off; then **4 vertebrae** slid off one end, with the flexion strap and 2 side straps opened at each of the **5 levels** crossed (15 straps) and the gap blocks removed. Each vertebra comes off with its tube, plates, dome or cup and ring loose | count from `parts.json` (arithmetic); C35 |
 | One vertebra without unstringing | **No.** The tendon tubes are closed, so the column must be unstrung. Slotted tubes that let a tendon drop out sideways are an option, `not analysed` | |
 | Time to restring and preload | Hours, not minutes (class only; not computed, not measured) | C35 |
 
@@ -811,7 +849,8 @@ Natural frequencies of the trunk on the held lead column (full solve, `dynamics_
 | Axial | 146.6 | none | - |
 
 Walking amplitude for the lead: 1.17 deg unsealed, 0.50 deg sealed (C30). The drives' own compliance (gearbox, belt, controller) is in
-series and lowers every frequency here; with base yaw the yaw mode is set by the yaw drive, not the column. A controller that damps pitch
+series and lowers every frequency here; with the T9/10 joint or the base yaw fallback the yaw mode is set partly by the twist drive,
+not only the column. A controller that damps pitch
 near 4 Hz and yaw near 1 Hz is the requirement this places on the drives.
 
 Noise was not assessed (C37): no level, spectrum or impact energy was computed, and the rig plan has no noise test. The table is a
@@ -853,7 +892,7 @@ shaft and a 150 g allowance (C31). The lead's count excludes the twist mechanism
 Source: `parts_tables.md` "B_custom_core" (C31).
 
 Not in the count, to add when the model sizes them: about +107 g for 6 mm plates (arithmetic, section 4.3); up to 96 tube-mouth bushes;
-36 stop pad backings; 24 gap blocks; the block and S1 anchor plates; the base yaw bearing (McMaster 2010N12 row, 198.5 g at a [design] fill of
+36 stop pad backings; 24 gap blocks; the block and S1 anchor plates; the T9/10 twist drive (not sized), or with the fallback the base yaw bearing (McMaster 2010N12 row, 198.5 g at a [design] fill of
 0.6, `parts_tables.md` add-ons; C27). The custom parts by process: 54 cast, 27 milled aluminium, 9 milled POM, 8 printed, 27 assembled (C31).
 
 ## 16. What the 3D model must check
@@ -885,7 +924,8 @@ In this order. Each has the number that says pass.
 11. **Sheaf route.** Pass: a 12 mm rod passes from the block through every tube, dome, cup and plate to the S1 plate at every pose with no
     bend under 96 mm radius; the bore flares (14.05 to 15.32 mm) fit inside the domes and cups; the bottom exit leaves S1's front face
     along the disc normal and turns outside the bone.
-12. **Base yaw envelope.** The bearing (20 x 70 x 12 mm candidate) under the sacral plate and the sweep of the column and drive module
+12. **Twist envelope.** Recommended: the T9/10 drive (link or cable pair) and its sweep through 7.1 deg each way; pass: no collision
+    with the ribs, the block or the tendons' tubes. If the fallback is chosen, the base yaw bearing (20 x 70 x 12 mm candidate) under the sacral plate and the sweep of the column and drive module
     through 14.8 deg each way. Pass: no collision with the pelvis or body; report the volume for Harmonia.
 13. **Envelope containment.** Pass: the column with bosses, straps, bushes and plates inside memo 115's column allowance and the body
     envelope.
@@ -906,14 +946,20 @@ Each with a recommended answer and what settles it.
    circular or oval over the whole outline; at the junction the room beside the rim is -0.2 to 0.1 mm for 11.5 to 19.6 N m/deg. The
    evaluated alternatives fail: a smaller junction pivot breaks the 10 MPa pressure figure, springs or ties need 2.9 to 5.7 kN/mm and
    1.6 to 3.1 kN in sub-millimetre room, and a softer junction ring breaks the 1.0 deg walking nod bar. Open; no recommendation is made
-   here, because each way out moves a lever (`docs/levers.md`) that is Joe's. Settled by: Joe's choice of lever, then a rerun of the
-   carried solve with a ring that exists.
-4. **G2's wording and the bound.** L2 fails G2 as written (C14). Recommended: keep the carried preload (2782 N) and reword G2 as zero
-   lost motion at reversal; G2 as written needs 4167 N and breaks the pivot's pressure limit (14.4 MPa standing against 10). Settled by: Joe, and the signed gait rerun on his PC
-   (`package/pc-prompt-signed-gait.md`) (C5, C6, C14).
-5. **Twist.** Recommended: base yaw for V1, junction facet gaps at in-vivo values; the Cardan shaft across the junction kept on file.
-   Joe decides between likeness and control for the junction gaps (open: up to 6.6 deg of undriven twist under the 16.9 N m load; closed:
-   1.6 deg). Settled by: Joe; the bearing's moment rating from a data sheet; Harmonia's room in the pelvis (C22 to C27).
+   here, because each way out moves a lever that is Joe's: rescues (b), (c) and (d) at the top of this spec name them; none is in
+   `docs/levers.md` yet. Elastic links between the posterior elements, outside the body outline, are not computed and are the next
+   check. Settled by: Joe's choice of lever, then a rerun of the carried solve with a stiffness element that exists, then rig T2.
+4. **G2's wording and the bound.** L2 fails G2 as written (C14). Rescue (a), Joe's lever: reword G2 from "no tendon slack inside the
+   reversal bound" to "no lost motion at reversal" (dead band 0.000 deg at the carried 2782 N); G2 as written needs 4167 N and breaks the
+   pivot's pressure limit (14.4 MPa standing against 10). Settled by: Joe, and the signed gait rerun on his PC
+   (`package/pc-prompt-signed-gait.md`), which would shrink the bound (C5, C6, C14).
+5. **Twist. Decision for Joe.** Recommended: a single twist joint at T9/10 for V1 (most humanlike of the options buildable today: RMS
+   2.11 deg, largest level 2.63 x in vivo, 6.0 mm step), with the gait model's trunk twist capped at 7.1 deg each way. Fallback: base yaw,
+   if the rig shows the 19.1 deg tendon kink is not acceptable or Joe wants the gait model's full range; base yaw is worst of the ten on
+   likeness (RMS 4.97 deg) and is not recommended on Joe's ordering. The junction Cardan with T12/L1 stays named as the most humanlike
+   option not buildable today. Joe also decides between likeness and control for the other junction gaps (open: up to 6.6 deg of
+   undriven twist under the 16.9 N m load in the base yaw case; closed: 1.6 deg). Settled by: Joe; a rig check of the tendon kink at
+   T9/10; for the fallback, the bearing's moment rating from a data sheet and Harmonia's room in the pelvis (C22 to C27).
 6. **End plates.** Recommended: 6 mm `[design]`. Settled by: model check 10 with the real outline, and a 6061 stock entry with its
    specified minimum (adr-0021 D3(c)) (C16).
 7. **Tube-mouth bushes and stop pad backings.** Sizes and materials not sourced. Recommended: milled 6061, or bought bushing if a standard

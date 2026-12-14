@@ -391,12 +391,23 @@ def distributed_block(fam_name, fam, geo, levels, targets_deg):
 def likeness(geo, skin, twist_by_level, base_joint_deg=0.0):
     vivo = C["vivo_twist_deg"]
     err = [twist_by_level.get(n_, 0.0) - vivo[n_] for n_ in MOVING]
+    # every joint that twists is in the error vector: the nine levels against in vivo, and an added base joint
+    # (under the sacral plate; no such joint in vivo) against 0
+    vec = {n_: e for n_, e in zip(MOVING, err)}
+    if base_joint_deg:
+        vec["base joint"] = base_joint_deg - 0.0
     largest_level = max(MOVING, key=lambda n_: twist_by_level.get(n_, 0.0))
     largest = twist_by_level.get(largest_level, 0.0)
     steps = {n_: rad(twist_by_level.get(n_, 0.0)) * geo.tip_lever(n_) for n_ in MOVING}
     vsteps = {n_: rad(vivo[n_]) * geo.tip_lever(n_) for n_ in MOVING}
     out = {"per_level_deg": {n_: twist_by_level.get(n_, 0.0) for n_ in MOVING},
-           "rms_error_deg": math.sqrt(sum(e * e for e in err) / len(err)), "max_error_deg": max(abs(e) for e in err),
+           "error_vector_convention": ("one entry per joint that twists: the nine levels T9/10..L5/S1 (driven twist minus in vivo) plus, "
+                                       "when the option adds one, the base joint under the sacral plate (driven twist minus 0, its in-vivo value); "
+                                       "rms_error_deg and max_error_deg are over this vector (review 2 finding 1); the *_levels_only_deg keys "
+                                       "are the round-2 nine-level numbers"),
+           "error_vector_deg": vec,
+           "rms_error_deg": math.sqrt(sum(e * e for e in vec.values()) / len(vec)), "max_error_deg": max(abs(e) for e in vec.values()),
+           "rms_error_levels_only_deg": math.sqrt(sum(e * e for e in err) / len(err)), "max_error_levels_only_deg": max(abs(e) for e in err),
            "total_driven_deg": sum(twist_by_level.values()) + base_joint_deg,
            "largest_level": largest_level, "largest_level_deg": largest, "largest_ratio_to_vivo": largest / vivo[largest_level],
            "rib10_deg": twist_by_level.get("T9/10", 0.0), "rib10_vivo_deg": vivo["T9/10"],
@@ -965,6 +976,7 @@ def smallest_bend_radius(geo, V):
 # ======================================================================================================================= ranking
 
 ROWS = [("m3 distribution RMS error, deg", lambda o: o["likeness"]["rms_error_deg"], "min"),
+        ("m3 distribution max error, deg", lambda o: o["likeness"]["max_error_deg"], "min"),
         ("m3 largest single-level twist / in vivo", lambda o: o["likeness"]["largest_ratio_to_vivo"], "min"),
         ("m3 rib 10 rotation minus in vivo 2.7, |deg|", lambda o: abs(o["likeness"]["rib10_deg"] - C["vivo_twist_deg"]["T9/10"]), "min"),
         ("m3 visible step / in vivo", lambda o: o["likeness"]["largest_step"]["ratio"], "min"),
@@ -978,7 +990,8 @@ def ranking(opts):
     for label, f, sense in ROWS:
         vals = {k: f(opts[k]) for k in keys}
         best = min(vals.values())
-        out["rows"].append({"row": label, "values": vals, "best": sorted(k for k, v in vals.items() if abs(v - best) < 1e-6)})
+        out["rows"].append({"row": label, "values": vals, "best": sorted(k for k, v in vals.items() if abs(v - best) < 1e-6),
+                            "order_best_first": sorted(keys, key=lambda k: (round(vals[k], 6), k))})
     return out
 
 
@@ -1004,13 +1017,16 @@ def tables(d):
     rows = []
     for k in d["ranking"]["options"]:
         lk, w = o[k]["likeness"], o[k]["walking"]
-        rows.append([k, f1(lk["total_driven_deg"]), f1(lk["rms_error_deg"], 2), f1(lk["max_error_deg"], 2), lk["largest_level"],
+        rows.append([k, f1(lk["total_driven_deg"]), len(lk["error_vector_deg"]), f1(lk["rms_error_deg"], 2), f1(lk["max_error_deg"], 2),
+                     f"{f1(lk['rms_error_levels_only_deg'], 2)} / {f1(lk['max_error_levels_only_deg'], 2)}", lk["largest_level"],
                      f1(lk["largest_level_deg"]), f1(lk["largest_ratio_to_vivo"], 2), f1(lk["rib10_deg"]),
                      f"{f1(lk['largest_step']['mm'], 2)} / {f1(lk['largest_step']['vivo_mm'], 2)} ({lk['largest_step']['level']})",
                      f1(lk["largest_step"]["ratio"], 2), f1(lk["largest_step"]["tip_skin_depth_mm"]),
                      f"{f1(w['gap_to_p95_deg'][0])} to {f1(w['gap_to_p95_deg'][1])}", "yes" if w["covers_median"] else "no"])
-    L += table(["Option", "Driven total", "RMS err", "Max err", "Largest at", "deg", "/ vivo", "Rib 10 (vivo 2.7)", "Step mm / vivo mm (where)",
+    L += table(["Option", "Driven total", "Joints in error vector", "RMS err", "Max err", "Levels only RMS / max (round 2)", "Largest at", "deg", "/ vivo", "Rib 10 (vivo 2.7)", "Step mm / vivo mm (where)",
                 "Step ratio", "Tip skin depth", "Short of gait p95 by", "Covers gait median"], rows)
+    L.append("Error vector: " + o["base_yaw"]["likeness"]["error_vector_convention"] + ".")
+    L.append("")
     w = o["base_yaw"]["walking"]
     L.append(f"Gait model lumbosacral twist peaks: p95 {w['gait_p95_deg'][0]} to {w['gait_p95_deg'][1]}, median {w['gait_median_deg'][0]} to "
              f"{w['gait_median_deg'][1]} (reversal.json). Human thorax-pelvis each way: {json.dumps(w['human_thorax_pelvis_each_way_deg'], sort_keys=True)} "
@@ -1131,6 +1147,11 @@ def tables(d):
     keys = d["ranking"]["options"]
     rows = [[r_["row"]] + [f1(r_["values"][k], 2) for k in keys] + [", ".join(r_["best"])] for r_ in d["ranking"]["rows"]]
     L += table(["Row"] + keys + ["Best"], rows)
+    L.append("Order per row, best first:")
+    L.append("")
+    for r_ in d["ranking"]["rows"]:
+        L.append(f"- {r_['row']}: " + ", ".join(f"{k} {f1(r_['values'][k], 2)}" for k in r_["order_best_first"]))
+    L.append("")
     L += verdicts(d)
     return "\n".join(L) + "\n"
 
@@ -1161,7 +1182,9 @@ def verdicts(d):
     out.append(f"- **cardan_junction_t12l1**: adds T12/L1's 0.5 deg and makes the spacing fit ({f1(us10b['spacing_available_mm'][0])} mm), at a worst joint angle of "
                f"{f1(c4['largest_joint_angle_deg'], 2)} deg and a {f1(us10b['largest_opening_mm'])} mm opening at L1; T12/L1's 0.5 deg needs a free cable shorter than "
                f"the 6 mm minimum, so its share is set by its facet, not its stiffness.")
-    out.append(f"- **single_joint**: worst on likeness: 7.1 deg at one level is {f1(o['single_joint@T9/10']['likeness']['largest_ratio_to_vivo'], 2)} to "
+    out.append(f"- **single_joint**: RMS {f1(o['single_joint@T9/10']['likeness']['rms_error_deg'], 2)} (T9/10) to "
+               f"{f1(o['single_joint@T12/L1']['likeness']['rms_error_deg'], 2)} (T12/L1) deg, ahead of base_yaw's "
+               f"{f1(by['rms_error_deg'], 2)} once its base joint is in the error vector; 7.1 deg at one level is {f1(o['single_joint@T9/10']['likeness']['largest_ratio_to_vivo'], 2)} to "
                f"{f1(o['single_joint@T12/L1']['likeness']['largest_ratio_to_vivo'], 2)} x the in-vivo level, a {f1(o['single_joint@T9/10']['likeness']['largest_step']['mm'], 1)} mm "
                f"spinous step at T9/10, and rib 10 turns 7.1 deg (vivo 2.7) at T9/10 or 0 elsewhere. D_keyed needs a thrust pair whose 42 mm OD does not fit the "
                f"{f1(sj['endplate_depth_mm'])} x {f1(sj['endplate_width_mm'])} mm endplate; one row would lift off at the governing moment (e {f1(sj['eccentricity_governing_mm'])} "
@@ -1183,7 +1206,10 @@ def verdicts(d):
                f"flexible shafts need a 200 to 305 mm bend radius against {f1(min(r_['canal_smallest_bend_radius_mm'] for r_ in fs['rows'].values()), 0)} mm in the canal at "
                f"full range, and wind up {f1(fs['rows']['HPC FDS13']['wind_up_at_load_deg'][0], 1)} to {f1(fs['rows']['HPC FDS9']['wind_up_at_load_deg'][1], 1)} deg at the load "
                f"(unit uncertain). No sourced part makes this option today.")
-    out.append(f"- **base_yaw**: simplest and best on walking range and service, worst on spine likeness after the single joint: no vertebral level twists, rib 10 "
+    rms_order = d["ranking"]["rows"][0]["order_best_first"]
+    out.append(f"- **base_yaw**: simplest and best on walking range and service; on likeness RMS {f1(by['rms_error_deg'], 2)} deg and max error "
+               f"{f1(by['max_error_deg'], 2)} deg over ten joints (the base joint counted against 0 in vivo), rank {rms_order.index('base_yaw') + 1} of "
+               f"{len(rms_order)} on RMS; no vertebral level twists, rib 10 "
                f"does not move, and the whole {f1(by['base_joint_deg'])} deg appears as a {f1(by['base_step_mm'], 1)} mm step between L5 and the sacrum "
                f"({f1(by['base_joint_ratio_to_l5s1_vivo'], 1)} x in vivo). The bearing carries the trunk's bend moments; its moment rating is unsourced.")
     out.append(f"- **Family notes**: B's pivot friction ({f1(fb['pivot_friction_nm_per_level'], 2)} N m per level) against its cable-only twist stiffness leaves a stick "
