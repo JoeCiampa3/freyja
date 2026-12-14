@@ -98,9 +98,9 @@ Drive: back travel 59.7 mm, front 34.1 mm, pulley front/back 0.570, radii 88 / 5
 | T11/12 | 95A | 1.0 | 12.9 | 485 | 2593 | 2.58 | 1556 | yes | yes | 0.110 | 0.10 | 0.152 | 0.20 | 7.6 | 7.6 | 6.0 | 0 |
 | T12/L1 | 95A | 1.0 | 13.5 | 512 | 2616 | 2.54 | 1577 | yes | yes | 0.105 | 0.10 | 0.148 | 0.20 | 7.2 | 7.2 | 6.0 | 0 |
 | L1/2 | 95A | 0.8 | 12.7 | 242 | 1315 | 0.90 | 1498 | yes | yes | 0.221 | 0.10 | 0.310 | 0.20 | 15.3 | 15.3 | 11.4 | 0 |
-| L2/3 | 90A | 0.8 | 12.3 | 336 | 962 | 0.71 | 1699 | yes | yes | 0.312 | 0.10 | 0.454 | 0.20 | 11.0 | 11.0 | 17.7 | 0 |
+| L2/3 | 90A | 0.8 | 12.3 | 336 | 962 | 0.71 | 1699 | yes | yes | 0.312 | 0.10 | 0.454 | 0.25 | 11.0 | 11.0 | 17.7 | 0 |
 | L3/4 | 80A | 0.8 | 16.5 | 471 | 788 | 0.68 | 1970 | yes | yes | 0.284 | 0.15 | 0.434 | 0.35 | 7.8 | 7.9 | 16.7 | 0 |
-| L4/5 | 90A | 0.6 | 14.5 | 330 | 801 | 0.49 | 1880 | yes | yes | 0.318 | 0.10 | 0.478 | 0.20 | 11.2 | 11.2 | 23.5 | 0 |
+| L4/5 | 90A | 0.6 | 14.5 | 330 | 801 | 0.49 | 1880 | yes | yes | 0.318 | 0.10 | 0.478 | 0.25 | 11.2 | 11.2 | 23.5 | 0 |
 | L5/S1 | 80A | 0.6 | 11.2 | 409 | 1009 | 0.70 | 1836 | yes | yes | 0.327 | 0.15 | 0.488 | 0.35 | 9.0 | 9.0 | 12.1 | 0 |
 
 | Front pre | Side pre | Nod without sleeve | Nod with sleeve | Squash change without, mm | with, mm |
@@ -176,10 +176,10 @@ Drive: back travel 59.7 mm, front 34.0 mm, pulley front/back 0.570, radii 88 / 5
 | T10/11 | 95A | 0.8 | 6.5 | 238 | 2835 | 1.82 | 1082 | yes | yes | 0.201 | 0.10 | 0.261 | 0.20 | 15.5 | 15.6 | 4.0 | 0 |
 | T11/12 | 95A | 0.8 | 6.9 | 255 | 2860 | 1.90 | 1307 | yes | yes | 0.187 | 0.10 | 0.249 | 0.20 | 14.5 | 14.5 | 4.8 | 0 |
 | T12/L1 | 95A | 0.8 | 7.5 | 272 | 2791 | 1.80 | 1285 | yes | yes | 0.177 | 0.10 | 0.239 | 0.20 | 13.6 | 13.6 | 4.8 | 0 |
-| L1/2 | 90A | 0.8 | 6.7 | 242 | 1424 | 0.93 | 1545 | yes | yes | 0.387 | 0.10 | 0.555 | 0.20 | 15.3 | 15.3 | 11.4 | 0 |
-| L2/3 | 90A | 0.8 | 12.3 | 336 | 1019 | 0.73 | 1755 | yes | yes | 0.295 | 0.10 | 0.436 | 0.20 | 11.0 | 11.0 | 17.7 | 0 |
+| L1/2 | 90A | 0.8 | 6.7 | 242 | 1424 | 0.93 | 1545 | yes | yes | 0.387 | 0.10 | 0.555 | 0.25 | 15.3 | 15.3 | 11.4 | 0 |
+| L2/3 | 90A | 0.8 | 12.3 | 336 | 1019 | 0.73 | 1755 | yes | yes | 0.295 | 0.10 | 0.436 | 0.25 | 11.0 | 11.0 | 17.7 | 0 |
 | L3/4 | 80A | 0.8 | 16.5 | 471 | 831 | 0.70 | 2030 | yes | yes | 0.269 | 0.15 | 0.419 | 0.35 | 7.8 | 7.9 | 16.7 | 0 |
-| L4/5 | 90A | 0.6 | 14.5 | 330 | 833 | 0.50 | 1923 | yes | yes | 0.306 | 0.10 | 0.466 | 0.20 | 11.2 | 11.2 | 23.5 | 0 |
+| L4/5 | 90A | 0.6 | 14.5 | 330 | 833 | 0.50 | 1923 | yes | yes | 0.306 | 0.10 | 0.466 | 0.25 | 11.2 | 11.2 | 23.5 | 0 |
 | L5/S1 | 80A | 0.6 | 11.2 | 409 | 1105 | 0.73 | 1933 | yes | yes | 0.299 | 0.15 | 0.459 | 0.35 | 9.0 | 9.0 | 12.1 | 0 |
 
 | Front pre | Side pre | Nod without sleeve | Nod with sleeve | Squash change without, mm | with, mm |
@@ -256,9 +256,9 @@ Drive: back travel 51.6 mm, front 30.5 mm, pulley front/back 0.591, radii 85 / 5
 | T11/12 | 95A | 1.0 | 12.9 | 485 | 2593 | 2.58 | 1556 | yes | yes | 0.126 | 0.10 | 0.170 | 0.20 | 8.7 | 8.9 | 6.0 | 0 |
 | T12/L1 | 95A | 0.8 | 7.5 | 272 | 2504 | 1.69 | 1208 | yes | yes | 0.225 | 0.10 | 0.291 | 0.20 | 15.5 | 15.8 | 4.8 | 0 |
 | L1/2 | 95A | 0.8 | 12.7 | 242 | 1315 | 0.90 | 1498 | yes | yes | 0.253 | 0.10 | 0.345 | 0.20 | 17.5 | 17.8 | 11.4 | 0 |
-| L2/3 | 90A | 0.8 | 12.3 | 336 | 962 | 0.71 | 1699 | yes | yes | 0.357 | 0.10 | 0.505 | 0.20 | 12.6 | 12.8 | 17.7 | 0 |
+| L2/3 | 90A | 0.8 | 12.3 | 336 | 962 | 0.71 | 1699 | yes | yes | 0.357 | 0.10 | 0.505 | 0.25 | 12.6 | 12.8 | 17.7 | 0 |
 | L3/4 | 80A | 0.8 | 16.5 | 471 | 788 | 0.68 | 1970 | yes | yes | 0.325 | 0.15 | 0.480 | 0.35 | 9.0 | 9.2 | 16.7 | 0 |
-| L4/5 | 90A | 0.6 | 14.5 | 330 | 801 | 0.49 | 1880 | yes | yes | 0.364 | 0.10 | 0.530 | 0.20 | 12.8 | 13.1 | 23.5 | 0 |
+| L4/5 | 90A | 0.6 | 14.5 | 330 | 801 | 0.49 | 1880 | yes | yes | 0.364 | 0.10 | 0.530 | 0.25 | 12.8 | 13.1 | 23.5 | 0 |
 | L5/S1 | 80A | 0.6 | 11.2 | 409 | 1009 | 0.70 | 1836 | yes | yes | 0.374 | 0.15 | 0.541 | 0.35 | 10.3 | 10.5 | 12.1 | 0 |
 
 | Front pre | Side pre | Nod without sleeve | Nod with sleeve | Squash change without, mm | with, mm |
@@ -326,7 +326,7 @@ Drive: back travel 51.6 mm, front 30.5 mm, pulley front/back 0.591, radii 85 / 5
 
 Drive: back travel 59.8 mm, front 34.1 mm, pulley front/back 0.570, radii 88 / 50 mm, shaft stroke 29.0 / -10.0 deg, largest shaft torque 158 N m (standing 12), unloaded full-bend back tension 565 N; side travel 14.0 mm each way. Pair mismatch with the stepped pulley over the loaded holds -0.36 to -0.00 mm (lever part 0.000 to 0.000, second-order part -0.36 to -0.00).
 
-### Pivot friction against the ring (B)
+### Pivot friction against the ring (B; FIRST-PASS PLACEHOLDER mu 0.08, ball radius 9 mm: superseded by the catalogue section)
 
 | Level | Ring k fwd N m/deg | Ring moment full fwd | Friction standing | Stick band fwd deg | back | side | Friction / ring, fwd | back | side | Friction peak | Friction / ring at peak, fwd |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -401,7 +401,7 @@ Unloaded share error (tension to reach each level's range, largest departure fro
 
 Drive: back travel 51.7 mm, front 30.6 mm, pulley front/back 0.591, radii 85 / 50 mm, shaft stroke 24.8 / -10.2 deg, largest shaft torque 193 N m (standing 14), unloaded full-bend back tension 1392 N; side travel 14.0 mm each way. Pair mismatch with the stepped pulley over the loaded holds -0.96 to -0.02 mm (lever part -0.891 to 0.326, second-order part -0.37 to -0.03).
 
-### Pivot friction against the ring (B)
+### Pivot friction against the ring (B; FIRST-PASS PLACEHOLDER mu 0.08, ball radius 9 mm: superseded by the catalogue section)
 
 | Level | Ring k fwd N m/deg | Ring moment full fwd | Friction standing | Stick band fwd deg | back | side | Friction / ring, fwd | back | side | Friction peak | Friction / ring at peak, fwd |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -490,4 +490,235 @@ Drive: back travel 66.6 mm, front 25.6 mm, pulley front/back 0.384, radii 130 / 
 | Sprung take-up: dead band deg / stiffness inside N m/deg / rigid N m/deg | 2.05 / 11.94 / 25.9 |
 
 (b + c th) / (f - c th) = b / f for all th requires c th (b + f) = 0, i.e. c = R - gap/4 = 0: a crown of radius gap/4 (3 mm here) whose rolling stiffness N (R - gap/4) is zero, so the level has no restoring moment and the stiffness-share rule R = c x lever / range (C12) cannot hold; with the dispatch's sign (b - R th, f + R th) the same algebra gives the same result. No crown layout keeps the pair ratio fixed.
+
+## D_keyed matched, keyed faces, largest area
+
+### Nod at the governing load versus preload (selected rows)
+
+| Front pre | Side pre | Back pre | Standing squeeze | Nod gov upright (signed) | Nod gov mid-range | Frozen-share nod | of which path | of which shape | Nod walk p95 | Walk p95 from standing | Side nod gov | Side nod walk p95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 141 | 141 | 15.43 | 14.86 | 19.85 | 18.46 | -3.03 | 17.97 | 17.20 | 19.38 | 6.32 |
+| 500 | 0 | 426 | 926 | 10.08 | 7.83 | 13.91 | 12.81 | -2.73 | 12.32 | 11.53 | 10.99 | 0.58 |
+| 1000 | 0 | 711 | 1711 | 4.66 | 1.89 | 7.96 | 7.06 | -2.39 | 4.05 | 3.25 | 2.36 | 0.59 |
+| 1500 | 0 | 996 | 2496 | -0.44 | -2.76 | 1.99 | 1.55 | -1.99 | 2.12 | 2.95 | 1.35 | 0.61 |
+| 2000 | 0 | 1281 | 3281 | -1.21 | -2.76 | 0.76 | 0.71 | -1.92 | 2.12 | 2.97 | 1.35 | 0.63 |
+| 3000 | 0 | 1851 | 4851 | -1.23 | -2.71 | 0.76 | 0.71 | -1.94 | 2.14 | 3.03 | 1.36 | 0.66 |
+| 4000 | 0 | 2421 | 6421 | -1.24 | -2.62 | 0.76 | 0.71 | -1.95 | 2.15 | 3.09 | 1.37 | 0.69 |
+| 0 | 600 | 141 | 1341 | 7.36 | 4.93 | 10.92 | 9.92 | -2.56 | 8.28 | 7.48 | 5.72 | 1.29 |
+| 500 | 600 | 426 | 2126 | 2.06 | -1.10 | 4.96 | 4.26 | -2.20 | 1.31 | 1.09 | 0.30 | 1.31 |
+| 1000 | 600 | 711 | 2911 | -0.95 | -2.60 | 1.06 | 1.00 | -1.94 | 1.52 | 2.25 | 0.30 | 1.33 |
+| 1500 | 600 | 996 | 3696 | -1.23 | -2.78 | 0.74 | 0.69 | -1.93 | 2.13 | 2.98 | 0.30 | 1.34 |
+| 2000 | 600 | 1281 | 4481 | -1.24 | -2.74 | 0.74 | 0.69 | -1.93 | 2.13 | 3.01 | 0.30 | 1.36 |
+| 3000 | 600 | 1851 | 6051 | -1.25 | -2.66 | 0.74 | 0.69 | -1.95 | 2.15 | 3.07 | 0.31 | 1.40 |
+| 4000 | 600 | 2421 | 7621 | -1.27 | -2.56 | 0.74 | 0.69 | -1.97 | 2.17 | 3.14 | 0.32 | 1.44 |
+| 0 | 1200 | 141 | 2541 | -0.25 | -1.75 | 1.96 | 1.75 | -2.00 | 0.97 | 0.56 | -0.29 | 1.32 |
+| 500 | 1200 | 426 | 3326 | -0.60 | -2.21 | 1.44 | 1.37 | -1.98 | 1.32 | 1.43 | -0.29 | 1.34 |
+| 1000 | 1200 | 711 | 4111 | -0.95 | -2.57 | 1.06 | 1.00 | -1.95 | 1.53 | 2.29 | -0.29 | 1.35 |
+| 1500 | 1200 | 996 | 4896 | -1.24 | -2.72 | 0.74 | 0.69 | -1.94 | 2.14 | 3.03 | -0.29 | 1.37 |
+| 2000 | 1200 | 1281 | 5681 | -1.25 | -2.68 | 0.74 | 0.69 | -1.94 | 2.14 | 3.06 | -0.28 | 1.39 |
+| 3000 | 1200 | 1851 | 7251 | -1.27 | -2.58 | 0.74 | 0.69 | -1.96 | 2.16 | 3.12 | -0.28 | 1.43 |
+| 4000 | 1200 | 2421 | 8821 | -1.29 | -2.48 | 0.74 | 0.69 | -1.99 | 2.18 | 3.20 | -0.28 | 1.47 |
+
+### Preload sizing (G2: every bend tendon taut through the walking reversal bound, both axes)
+
+| Mode | Bound | Preload back / front / side | Standing squeeze | Peak squeeze | Lowest squeeze | Nod gov upright | Nod gov mid | Nod walk p95 | Nod gates met | Peak T back / front / side | Factor on break | Factor x1.12 (D9) | Cable that passes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| counter_rotate | max | 1224 / 1900 / 600 | 4324 | 4327 | 4289 | -1.24 | -2.75 | 2.13 | no | 2454 / 2897 / 1652 | 6.8 / 5.8 / 5.0 | 6.1 / 5.1 / 4.5 | - |
+| counter_rotate | p95 | 996 / 1500 / 300 | 3096 | 3113 | 3061 | -1.23 | -2.78 | 2.12 | no | 2137 / 2297 / 1645 | 7.8 / 7.3 / 5.1 | 7.0 / 6.5 / 4.5 | - |
+| first_harmonic median | max | 1224 / 1900 / 600 | 4324 | 4327 | 4289 | -1.24 | -2.75 | 2.13 | no | 2454 / 2897 / 1652 | 6.8 / 5.8 / 5.0 | 6.1 / 5.1 / 4.5 | - |
+| first_harmonic median | p95 | 996 / 1500 / 600 | 3696 | 3699 | 3661 | -1.23 | -2.78 | 2.13 | no | 2139 / 2297 / 1648 | 7.8 / 7.3 / 5.1 | 7.0 / 6.5 / 4.5 | - |
+| hold_pitch | max | 597 / 800 / 600 | 2597 | 2798 | 2562 | -0.81 | -2.44 | 1.51 | no | 1950 / 2798 / 1643 | 8.6 / 6.0 / 5.1 | 7.6 / 5.3 / 4.5 | - |
+| hold_pitch | p95 | 540 / 700 / 300 | 1840 | 2149 | 1805 | 3.85 | 0.99 | 2.81 | no | 1826 / 2149 / 1639 | 9.1 / 7.8 / 5.1 | 8.2 / 6.9 / 4.5 | - |
+
+| Mode | Bound | G2 alone: back / front / side | Best nod: back / front / side | its standing squeeze | nod gov upright | nod gov mid | nod walk p95 | largest nod / gate |
+|---|---|---|---|---|---|---|---|---|
+| counter_rotate | max | 1224 / 1900 / 600 | 1224 / 1900 / 600 | 4324 | -1.24 | -2.75 | 2.13 | 2.13 |
+| counter_rotate | p95 | 996 / 1500 / 300 | 996 / 1500 / 300 | 3096 | -1.23 | -2.78 | 2.12 | 2.12 |
+| first_harmonic median | max | 1224 / 1900 / 600 | 1224 / 1900 / 600 | 4324 | -1.24 | -2.75 | 2.13 | 2.13 |
+| first_harmonic median | p95 | 996 / 1500 / 600 | 996 / 1500 / 600 | 3696 | -1.23 | -2.78 | 2.13 | 2.13 |
+| hold_pitch | max | 597 / 800 / 600 | 597 / 800 / 600 | 2597 | -0.81 | -2.44 | 1.51 | 1.51 |
+| hold_pitch | p95 | 540 / 700 / 300 | 540 / 700 / 600 | 2440 | 0.05 | -2.37 | 1.45 | 1.45 |
+
+### Shape at the design preload (first_harmonic median|p95: back 996, front 1500, side 600)
+
+| Test | Worst level error | Case | At | Largest jump (share) | Largest jump | Even-share jump | Cases with a level on a stop | Largest stop moment | Strap N | Spinous N | Side strap N |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| forward/back loaded | 7.66 | hang lean 15 | L5/S1 | 1.28 | 3.62 | 2.97 | 15 of 18 | 59.6 | 1300 | 1049 | 0 |
+| forward/back unloaded | -0.55 | hang lean 75 | L2/3 | 0.23 | 2.44 | 2.97 | 3 of 18 | 5.5 | 63 | 128 | 0 |
+| side loaded | 2.85 | hang side -36.3 at 0.5 of range | L3/4 | 0.73 | 3.60 | 1.50 | 6 of 6 | 44.4 | 0 | 0 | 896 |
+| side unloaded | 0.99 | unloaded side at 0.5 | L5/S1 | 0.26 | 0.74 | 1.50 | 0 of 1 | 9.5 | 0 | 0 | 205 |
+
+Drive: back travel 59.8 mm, front 34.1 mm, pulley front/back 0.570, radii 88 / 50 mm, shaft stroke 29.3 / -9.7 deg, largest shaft torque 161 N m (standing 12), unloaded full-bend back tension 744 N; side travel 14.0 mm each way. Pair mismatch with the stepped pulley over the loaded holds -0.36 to -0.01 mm (lever part 0.000 to 0.000, second-order part -0.36 to -0.01).
+
+### Keyed discs at this variant's design preload (keyed FALLBACK: no option passes at some level; least largest strain ratio, share +/-25 %; share error 21 %)
+
+| Level | Hardness | Scale | Pocket | t mm | Area mm2 | k axial N/mm | k fe N m/deg | k side N m/deg | Torsion N m/rad | Static strain | limit | Gov strain (0.16 Hz) | limit | Walk strain (0.32 Hz) | limit | Tensile edge | flag | Print MPa standing | peak |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T9/10 | 95A | 1.0 | 3 | 11.9 | 459 | 2936 | 2.83 | 3.17 | 108.2 | 0.106 | 0.10 | 0.144 | 0.20 | 0.145 | 0.10 | -0.065 | - | 8.0 | 8.1 |
+| T10/11 | 95A | 1.0 | 3 | 12.5 | 458 | 2764 | 2.55 | 3.14 | 102.3 | 0.107 | 0.10 | 0.146 | 0.20 | 0.147 | 0.10 | -0.066 | - | 8.1 | 8.1 |
+| T11/12 | 95A | 1.0 | 3 | 12.9 | 485 | 2839 | 2.72 | 3.32 | 108.5 | 0.101 | 0.10 | 0.147 | 0.20 | 0.143 | 0.10 | -0.054 | - | 7.6 | 7.6 |
+| T12/L1 | 95A | 1.0 | 3 | 13.5 | 512 | 2861 | 2.67 | 3.67 | 112.4 | 0.096 | 0.10 | 0.140 | 0.20 | 0.127 | 0.10 | -0.051 | - | 7.2 | 7.2 |
+| L1/2 | 95A | 1.0 | 6 | 18.7 | 465 | 1788 | 1.71 | 2.08 | 70.0 | 0.111 | 0.10 | 0.186 | 0.20 | 0.158 | 0.10 | -0.033 | - | 8.0 | 8.0 |
+| L2/3 | 80A | 1.0 | 4 | 14.3 | 612 | 1309 | 1.33 | 1.92 | 56.7 | 0.197 | 0.15 | 0.350 | 0.35 | 0.244 | 0.20 | -0.041 | - | 6.0 | 6.0 |
+| L3/4 | 80A | 0.9 | 6 | 18.5 | 637 | 1015 | 1.04 | 1.60 | 46.6 | 0.197 | 0.15 | 0.348 | 0.35 | 0.224 | 0.20 | -0.043 | - | 5.8 | 5.8 |
+| L4/5 | 80A | 0.8 | 6 | 20.5 | 706 | 1011 | 0.99 | 1.93 | 48.5 | 0.178 | 0.15 | 0.330 | 0.35 | 0.207 | 0.20 | -0.024 | - | 5.2 | 5.2 |
+| L5/S1 | 80A | 0.8 | 6 | 23.2 | 847 | 1072 | 1.19 | 2.35 | 58.4 | 0.149 | 0.15 | 0.253 | 0.35 | 0.253 | 0.20 | -0.043 | - | 4.4 | 4.4 |
+
+# Second pass
+
+Sourced constants (r2.sourced, all fetch-summary): 4 mm 7x19 316 breaking load 8.34 kN per cable (S3i; Hobson 9.10, galvanized 10.25); PETG long-term allowable (total strain 1 % at 10^4 h, Romeijn 2022 creep law) 2.56 MPa at 23 C (2.65 with the paper's Table 12 row), 1.96 MPa at 45 C; short-term gate across the layers 13.3 MPa (20.0 / 1.5).
+
+## D_unbonded: whole option space at the G2-sized squeezes (standing 3696 N, lowest 3669 N, peak 3700 N)
+
+Best option per level (least max of closure, static and edge ratios; <= 1 passes all three; share match not imposed). Every level passes: no.
+
+| Level | Faces | Hardness | Scale | t mm | Area mm2 | Closure ratio | Static strain | limit | Edge strain | limit | Miss | t needed mm | t available mm | Miss free-slip | Miss bonded-formula |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T9/10 | bonded-formula | 60D | 1.0 | 17.9 | 459 | 0.70 | 0.037 | 0.05 | 0.063 | 0.10 | 0.74 | 9.3 | 17.9 | 0.78 | 0.74 |
+| T10/11 | bonded-formula | 60D | 1.0 | 18.5 | 458 | 0.72 | 0.037 | 0.05 | 0.065 | 0.10 | 0.75 | 9.9 | 18.5 | 0.78 | 0.75 |
+| T11/12 | free-slip | 60D | 1.0 | 18.9 | 485 | 0.87 | 0.037 | 0.05 | 0.069 | 0.10 | 0.87 | 12.1 | 18.9 | 0.87 | 0.89 |
+| T12/L1 | bonded-formula | 95A | 1.0 | 9.5 | 512 | 0.68 | 0.088 | 0.10 | 0.152 | 0.20 | 0.88 | 5.6 | 19.5 | 0.89 | 0.88 |
+| L1/2 | bonded-formula | 95A | 1.0 | 14.7 | 465 | 0.88 | 0.108 | 0.10 | 0.205 | 0.20 | 1.08 | 13.9 | 18.7 | 1.15 | 1.08 |
+| L2/3 | bonded-formula | 95A | 0.9 | 18.3 | 466 | 0.98 | 0.110 | 0.10 | 0.219 | 0.20 | 1.10 | 19.6 | 18.3 | 1.15 | 1.10 |
+| L3/4 | free-slip | 80A | 1.0 | 18.5 | 823 | 1.04 | 0.163 | 0.15 | 0.332 | 0.35 | 1.08 | 21.0 | 18.5 | 1.08 | 1.10 |
+| L4/5 | bonded-formula | 80A | 0.8 | 16.5 | 706 | 1.06 | 0.173 | 0.15 | 0.363 | 0.35 | 1.15 | 20.2 | 20.5 | 1.21 | 1.15 |
+| L5/S1 | bonded-formula | 85A | 0.8 | 23.2 | 847 | 0.81 | 0.127 | 0.15 | 0.231 | 0.25 | 0.93 | 15.9 | 23.2 | 0.96 | 0.93 |
+
+## D_keyed: disc selection on the matched layout (converged yes; options passing the pre-solve checks per level [0, 0, 0, 0, 0, 0, 2, 6, 0])
+
+| Round | Standing squeeze | Peak squeeze | Set (hardness, scale, pocket) |
+|---|---|---|---|
+| 0 | 4010 | 4045 | 60D 1 1; 60D 1 1; 60D 1 1; 60D 1 1; 60D 1 5; 95A 1 3; 90A 1 3; 85A 1 6; 85A 1 5 |
+| 1 | 3696 | 3715 | 60D 1 6; 60D 1 6; 60D 1 6; 60D 1 6; 95A 1 6; 80A 1 3; 85A 0.9 6; 80A 0.8 4; 80A 0.8 6 |
+| 2 | 3696 | 3709 | 95A 1 3; 95A 1 3; 95A 1 3; 95A 1 3; 95A 1 6; 80A 1 4; 80A 0.9 6; 80A 0.8 6; 80A 0.8 6 |
+
+Best keyed option per level with no share match (largest of static, governing and walking strain over its limit; walking tilt estimates from the last round):
+
+| Level | Hardness | Scale | Pocket | Largest ratio | Static | Governing (0.16 Hz) | Walking (0.32 Hz) | Walk tilt fe / side deg |
+|---|---|---|---|---|---|---|---|---|
+| T9/10 | 60D | 1.0 | 6 | 1.27 | 0.74 | 0.64 | 1.27 | 1.98 / 1.60 |
+| T10/11 | 60D | 1.0 | 6 | 1.29 | 0.75 | 0.65 | 1.29 | 2.16 / 1.80 |
+| T11/12 | 60D | 1.0 | 6 | 1.28 | 0.70 | 0.67 | 1.28 | 2.28 / 2.06 |
+| T12/L1 | 60D | 1.0 | 6 | 1.11 | 0.67 | 0.64 | 1.11 | 1.81 / 1.23 |
+| L1/2 | 95A | 1.0 | 6 | 1.59 | 1.10 | 0.94 | 1.59 | 3.81 / 0.59 |
+| L2/3 | 95A | 1.0 | 6 | 1.19 | 0.82 | 1.01 | 1.19 | 2.66 / 0.60 |
+| L3/4 | 80A | 1.0 | 5 | 0.97 | 0.97 | 0.96 | 0.90 | 0.94 / 1.66 |
+| L4/5 | 80A | 1.0 | 6 | 0.83 | 0.66 | 0.83 | 0.68 | 2.39 / 1.57 |
+| L5/S1 | 80A | 1.0 | 6 | 1.08 | 0.56 | 0.61 | 1.08 | 9.20 / 2.25 |
+
+## Lever taper family (sweep)
+
+Uniform lever 41.5 mm; the windows share no value: largest violation 4.05 mm at the uniform end.
+
+| Layout | T9/10 | T10/11 | T11/12 | T12/L1 | L1/2 | L2/3 | L3/4 | L4/5 | L5/S1 | Window violation mm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| taper 0 | 41.5 | 41.5 | 41.5 | 41.5 | 41.5 | 41.5 | 41.5 | 41.5 | 41.5 | 4.05 |
+| taper 0.25 | 39.2 | 39.3 | 39.5 | 40.7 | 41.8 | 42.8 | 42.9 | 43.4 | 42.8 | 2.84 |
+| taper 0.5 | 36.9 | 37.0 | 37.5 | 39.8 | 42.1 | 44.0 | 44.2 | 45.2 | 44.0 | 1.62 |
+| taper 0.75 | 34.6 | 34.7 | 35.5 | 38.9 | 42.4 | 45.3 | 45.5 | 47.0 | 45.2 | 0.41 |
+| taper 1 | 32.3 | 32.4 | 33.4 | 38.0 | 42.7 | 46.5 | 46.8 | 48.8 | 46.4 | 0.00 |
+
+### Sweep points (each at its own G2 sizing, p95 every mode)
+
+| Point | Preload b / f / s | Standing squeeze | Peak squeeze | Nod gov upright | Nod gov mid | Nod walk p95 | Worst level error | Case | Largest jump | Unloaded full-bend T back / front | Peak T b / f / s | Factor x1.12 b / f / s | Print standing MPa | Print peak MPa | Window violation mm | Walk p95: levels on a stop | Walk p95: largest level swing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B|taper 0|T_full 300 | 1064 / 1600 / 600 | 3864 | 3932 | 0.95 | 0.81 | 0.55 | 8.50 | hang lean 30 L4/5 | 7.20 | 569 / 1511 | 2150 / 2330 / 1706 | 6.9 / 6.4 / 4.4 | 9.2 | 9.4 | 4.0 | 7 | 9.17 |
+| B|taper 0|T_full 600 | 1121 / 1700 / 600 | 4021 | 4090 | 0.91 | 0.83 | 0.51 | 6.37 | hang lean 45 L4/5 | 4.85 | 412 / 1762 | 2135 / 2449 / 1539 | 7.0 / 6.1 / 4.8 | 9.6 | 9.8 | 4.0 | 5 | 7.09 |
+| B|taper 0|T_full 1200 | 1178 / 1800 / 600 | 4178 | 4275 | 0.86 | 0.84 | 0.48 | 4.09 | reach lean 60 L4/5 | 3.83 | 46 / 2172 | 2152 / 2608 / 1237 | 6.9 / 5.7 / 6.0 | 10.0 | 10.2 | 4.0 | 3 | 4.83 |
+| B|taper 0.25|T_full 300 | 1061 / 1600 / 600 | 3861 | 3935 | 0.32 | -0.14 | 0.28 | 8.50 | hang lean 30 L4/5 | 4.28 | 568 / 1509 | 2105 / 2328 / 1706 | 7.1 / 6.4 / 4.4 | 9.2 | 9.4 | 2.8 | 7 | 9.17 |
+| B|taper 0.25|T_full 600 | 1118 / 1700 / 600 | 4018 | 4087 | 0.29 | -0.06 | 0.18 | 6.10 | side lean 45 L4/5 | 3.86 | 412 / 1760 | 2099 / 2455 / 1539 | 7.1 / 6.1 / 4.8 | 9.6 | 9.8 | 2.8 | 5 | 6.98 |
+| B|taper 0.25|T_full 1200 | 1175 / 1800 / 600 | 4175 | 4278 | 0.30 | 0.21 | 0.07 | 3.60 | reach lean 45 L5/S1 | 3.43 | 46 / 2170 | 2130 / 2602 / 1237 | 7.0 / 5.7 / 6.0 | 10.0 | 10.2 | 2.8 | 2 | 4.48 |
+| B|taper 0.5|T_full 300 | 1058 / 1600 / 600 | 3858 | 3933 | -0.26 | -1.03 | 0.91 | 7.88 | side lean 30 L4/5 | 4.37 | 567 / 1506 | 2079 / 2327 / 1706 | 7.2 / 6.4 / 4.4 | 9.2 | 9.4 | 1.6 | 7 | 9.17 |
+| B|taper 0.5|T_full 600 | 1115 / 1700 / 600 | 4015 | 4084 | -0.27 | -0.81 | 0.69 | 5.34 | side lean 45 L4/5 | 4.10 | 411 / 1758 | 2068 / 2458 / 1539 | 7.2 / 6.1 / 4.8 | 9.6 | 9.8 | 1.6 | 4 | 6.83 |
+| B|taper 0.5|T_full 1200 | 1115 / 1700 / 600 | 4015 | 4123 | -0.15 | -0.20 | 0.39 | 3.39 | reach lean 45 L5/S1 | 2.61 | 0 / 2090 | 2052 / 2495 / 1236 | 7.3 / 6.0 / 6.0 | 9.6 | 9.8 | 1.6 | 2 | 4.16 |
+| B|taper 0.75|T_full 300 | 1056 / 1600 / 600 | 3856 | 3928 | -0.78 | -1.82 | 1.48 | 6.97 | side lean 30 L4/5 | 4.55 | 566 / 1504 | 2076 / 2328 / 1706 | 7.2 / 6.4 / 4.4 | 9.2 | 9.4 | 0.4 | 7 | 9.17 |
+| B|taper 0.75|T_full 600 | 1113 / 1700 / 600 | 4013 | 4081 | -0.79 | -1.33 | 1.09 | 5.06 | side lean 30 L5/S1 | 3.92 | 411 / 1756 | 2063 / 2455 / 1539 | 7.2 / 6.1 / 4.8 | 9.6 | 9.7 | 0.4 | 4 | 6.61 |
+| B|taper 0.75|T_full 1200 | 1113 / 1700 / 600 | 4013 | 4125 | -0.45 | -0.40 | 0.67 | 3.23 | side lean 45 L5/S1 | 2.50 | 0 / 2089 | 2034 / 2489 / 1236 | 7.3 / 6.0 / 6.0 | 9.6 | 9.9 | 0.4 | 1 | 3.85 |
+| B|taper 1|T_full 300 | 1053 / 1600 / 600 | 3853 | 3920 | -1.27 | -2.13 | 1.86 | 6.37 | hang lean 45 L4/5 | 3.55 | 565 / 1501 | 2082 / 2324 / 1706 | 7.2 / 6.4 / 4.4 | 9.2 | 9.4 | 0.0 | 7 | 9.17 |
+| B|taper 1|T_full 600 | 1110 / 1700 / 600 | 4010 | 4077 | -1.23 | -1.36 | 1.50 | 4.82 | side lean 30 L5/S1 | 4.96 | 410 / 1754 | 2061 / 2452 / 1539 | 7.2 / 6.1 / 4.8 | 9.6 | 9.7 | 0.0 | 3 | 6.37 |
+| B|taper 1|T_full 1200 | 1110 / 1700 / 600 | 4010 | 4126 | -0.53 | -0.39 | 0.85 | 3.08 | side lean 45 L5/S1 | 2.40 | 0 / 2088 | 2016 / 2483 / 1236 | 7.4 / 6.0 / 6.0 | 9.6 | 9.9 | 0.0 | 1 | 3.57 |
+| D_keyed|taper 0|x1 | 1007 / 1500 / 600 | 3707 | 3712 | 1.05 | 0.80 | 0.55 | 8.50 | hang lean 30 L4/5 | 4.17 | 679 / 1745 | 2171 / 2330 / 1671 | 6.9 / 6.4 / 4.5 | 8.1 | 8.1 | 4.0 | 8 | 9.14 |
+| D_keyed|taper 0|x2 | 1064 / 1600 / 600 | 3864 | 3868 | 0.92 | 0.82 | 0.52 | 6.37 | hang lean 45 L4/5 | 5.09 | 513 / 2029 | 2148 / 2452 / 1465 | 6.9 / 6.1 / 5.1 | 8.4 | 8.4 | 4.0 | 6 | 8.20 |
+| D_keyed|taper 0|x4 | 1121 / 1700 / 600 | 4021 | 4040 | 0.87 | 0.84 | 0.49 | 4.60 | reach lean 45 L5/S1 | 3.70 | 125 / 2497 | 2077 / 2625 / 1136 | 7.2 / 5.7 / 6.6 | 8.8 | 8.8 | 4.0 | 3 | 5.10 |
+| D_keyed|taper 0.25|x1 | 1061 / 1600 / 600 | 3861 | 3866 | 0.31 | -0.17 | 0.28 | 8.20 | side lean 30 L4/5 | 4.44 | 730 / 1846 | 2199 / 2428 / 1651 | 6.8 / 6.1 / 4.5 | 8.4 | 8.4 | 2.8 | 8 | 9.11 |
+| D_keyed|taper 0.25|x2 | 1061 / 1600 / 600 | 3861 | 3865 | 0.29 | -0.07 | 0.17 | 6.13 | hang lean 30 L5/S1 | 4.75 | 502 / 2034 | 2121 / 2453 / 1436 | 7.0 / 6.1 / 5.2 | 8.4 | 8.4 | 2.8 | 6 | 8.37 |
+| D_keyed|taper 0.25|x4 | 1175 / 1800 / 600 | 4175 | 4195 | 0.33 | 0.23 | 0.04 | 4.60 | hang lean 45 L5/S1 | 4.45 | 162 / 2610 | 2112 / 2728 / 1111 | 7.1 / 5.5 / 6.7 | 9.1 | 9.2 | 2.8 | 2 | 4.76 |
+| D_keyed|taper 0.5|x1 | 1001 / 1500 / 600 | 3701 | 3706 | -0.28 | -1.03 | 0.92 | 7.66 | hang lean 15 L5/S1 | 4.56 | 667 / 1749 | 2130 / 2323 / 1650 | 7.0 / 6.4 / 4.5 | 8.1 | 8.1 | 1.6 | 8 | 9.08 |
+| D_keyed|taper 0.5|x2 | 1058 / 1600 / 600 | 3858 | 3862 | -0.28 | -0.76 | 0.69 | 6.13 | hang lean 30 L5/S1 | 4.29 | 491 / 2041 | 2109 / 2458 / 1436 | 7.1 / 6.1 / 5.2 | 8.4 | 8.4 | 1.6 | 5 | 8.36 |
+| D_keyed|taper 0.5|x4 | 1172 / 1800 / 600 | 4172 | 4192 | -0.07 | -0.14 | 0.32 | 4.60 | hang lean 45 L5/S1 | 2.73 | 140 / 2625 | 2093 / 2722 / 1111 | 7.1 / 5.5 / 6.7 | 9.1 | 9.1 | 1.6 | 1 | 4.44 |
+| D_keyed|taper 0.75|x1 | 999 / 1500 / 600 | 3699 | 3703 | -0.82 | -1.75 | 1.42 | 7.66 | hang lean 15 L5/S1 | 4.75 | 660 / 1751 | 2122 / 2319 / 1630 | 7.0 / 6.4 / 4.6 | 8.1 | 8.1 | 0.4 | 8 | 9.09 |
+| D_keyed|taper 0.75|x2 | 1056 / 1600 / 600 | 3856 | 3860 | -0.78 | -1.12 | 1.09 | 6.13 | hang lean 30 L5/S1 | 3.65 | 479 / 2047 | 2085 / 2461 / 1402 | 7.1 / 6.0 / 5.3 | 8.4 | 8.4 | 0.4 | 4 | 8.36 |
+| D_keyed|taper 0.75|x4 | 1113 / 1700 / 600 | 4013 | 4033 | -0.30 | -0.27 | 0.52 | 4.60 | hang lean 45 L5/S1 | 2.24 | 60 / 2541 | 2016 / 2608 / 1081 | 7.4 / 5.7 / 6.9 | 8.8 | 8.8 | 0.4 | 0 | 4.25 |
+| D_keyed|taper 1|x1 | 996 / 1500 / 600 | 3696 | 3699 | -1.23 | -2.78 | 2.13 | 7.66 | hang lean 15 L5/S1 | 3.62 | 744 / 1686 | 2139 / 2297 / 1648 | 7.0 / 6.5 / 4.5 | 8.1 | 8.1 | 0.0 | 8 | 9.25 |
+| D_keyed|taper 1|x2 | 1053 / 1600 / 600 | 3853 | 3856 | -1.25 | -2.10 | 1.79 | 6.13 | hang lean 30 L5/S1 | 3.55 | 630 / 1927 | 2121 / 2430 / 1460 | 7.0 / 6.1 / 5.1 | 8.4 | 8.4 | 0.0 | 5 | 8.14 |
+| D_keyed|taper 1|x4 | 1110 / 1700 / 600 | 4010 | 4015 | -0.77 | -0.96 | 1.35 | 4.16 | side lean 45 L5/S1 | 2.72 | 339 / 2315 | 1990 / 2574 / 1169 | 7.5 / 5.8 / 6.4 | 8.8 | 8.8 | 0.0 | 2 | 4.44 |
+
+D_keyed x2 and x4 scale the chosen discs' tilt stiffness only (axial and torsion unchanged); no disc in the option space was chosen to realise them. B's T_full sets the ring stiffness by k = T_full x lever / range; the ring's own strain is not checked.
+
+Selection D_keyed: **D_keyed|taper 1|x4** (score max(|nod gov|/3, nod walk/1) = 1.35); candidate set: G2, G5 cables and short-term print, fit; no point meets the long-term print allowable (dropped, gate failed). Points meeting both nod bars among the candidates: none; any G2-sized point meeting both: yes.
+
+Selection B: **B|taper 1|T_full 1200** (score max(|nod gov|/3, nod walk/1) = 0.85); candidate set: G2, G5 cables and short-term print, fit; no point meets the long-term print allowable (dropped, gate failed). Points meeting both nod bars among the candidates: B|taper 1|T_full 1200; any G2-sized point meeting both: yes.
+
+## Family design points
+
+| Family | Layout | Preload b / f / s | Standing squeeze | Peak squeeze | Nod gov upright | Nod gov mid | Nod walk p95 | Worst level error | Largest jump | Factor x1.12 b / f / s | Held N m/deg fe / side (couple) | Axial N/mm all taut / joints | Standing squeeze sized p95 / max / hold_pitch | Print standing MPa | Print peak MPa |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B | taper 1 | 1110 / 1700 / 600 | 4010 | 4126 | -0.53 | -0.39 | 0.85 | 3.08 | 2.40 | 7.4 / 6.0 / 6.0 | 40.2 / 20.4 | 15061 / 5114 | 4010 / 4795 / 1840 | 9.6 | 9.9 |
+| D_keyed | taper 1 | 1110 / 1700 / 600 | 4010 | 4015 | -0.77 | -0.96 | 1.35 | 4.16 | 2.72 | 7.5 / 5.8 / 6.4 | 30.5 / 20.2 | 10112 / 166 | 4010 / 4638 / 1840 | 8.8 | 8.8 |
+| D_unbonded | ratio-matched | 996 / 1500 / 600 | 3696 | 3700 | -1.37 | -2.07 | 2.27 | 8.95 | 8.30 | 6.8 / 6.5 / 4.2 | 9.0 / 4.8 | 9848 / 135 | 3696 / 4324 / 1840 | 15.5 | 15.5 |
+| K | round 1 (unmatched) | 1284 / 2200 / 600 | 4684 | 11272 | -0.37 | 2.35 | 0.83 | -3.48 | 3.22 | 3.4 / 2.6 / 1.6 | 37.5 / 18.3 | 13833 / 4179 | 4684 / 5440 / 2269 | 10.4 | 24.9 |
+| K_3x4 | round 1 (unmatched) | 1489 / 2600 / 600 | 5289 | 16562 | -0.55 | 4.67 | 0.86 | -3.47 | 3.23 | 4.3 / 3.4 / 3.3 | 48.2 / 28.9 | 23232 / 4199 | 5289 / 6196 / 3625 | 11.7 | 36.6 |
+
+### D_keyed design point discs (keyed FALLBACK: no option passes at some level; least largest strain ratio, share +/-25 %; share error 21 %)
+
+| Level | Hardness | Scale | Pocket | t mm | Area mm2 | k axial N/mm | k fe N m/deg | k side N m/deg | Torsion N m/rad | Static strain | limit | Gov strain (0.16 Hz) | limit | Walk strain (0.32 Hz) | limit | Tensile edge | flag | Print MPa standing | peak |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T9/10 | 95A | 1.0 | 3 | 11.9 | 459 | 2936 | 2.83 | 3.17 | 108.2 | 0.115 | 0.10 | 0.153 | 0.20 | 0.154 | 0.10 | -0.074 | - | 8.7 | 8.7 |
+| T10/11 | 95A | 1.0 | 3 | 12.5 | 458 | 2764 | 2.55 | 3.14 | 102.3 | 0.116 | 0.10 | 0.155 | 0.20 | 0.145 | 0.10 | -0.075 | - | 8.8 | 8.8 |
+| T11/12 | 95A | 1.0 | 3 | 12.9 | 485 | 2839 | 2.72 | 3.32 | 108.5 | 0.109 | 0.10 | 0.156 | 0.20 | 0.129 | 0.10 | -0.063 | - | 8.3 | 8.3 |
+| T12/L1 | 95A | 1.0 | 3 | 13.5 | 512 | 2861 | 2.67 | 3.67 | 112.4 | 0.104 | 0.10 | 0.148 | 0.20 | 0.121 | 0.10 | -0.059 | - | 7.8 | 7.8 |
+| L1/2 | 95A | 1.0 | 6 | 18.7 | 465 | 1788 | 1.71 | 2.08 | 70.0 | 0.120 | 0.10 | 0.195 | 0.20 | 0.138 | 0.10 | -0.043 | - | 8.6 | 8.6 |
+| L2/3 | 80A | 1.0 | 4 | 14.3 | 612 | 1309 | 1.33 | 1.92 | 56.7 | 0.214 | 0.15 | 0.367 | 0.35 | 0.238 | 0.20 | -0.058 | - | 6.6 | 6.6 |
+| L3/4 | 80A | 0.9 | 6 | 18.5 | 637 | 1015 | 1.04 | 1.60 | 46.6 | 0.214 | 0.15 | 0.364 | 0.35 | 0.223 | 0.20 | -0.059 | - | 6.3 | 6.3 |
+| L4/5 | 80A | 0.8 | 6 | 20.5 | 706 | 1011 | 0.99 | 1.93 | 48.5 | 0.194 | 0.15 | 0.345 | 0.35 | 0.216 | 0.20 | -0.039 | - | 5.7 | 5.7 |
+| L5/S1 | 80A | 0.8 | 6 | 23.2 | 847 | 1072 | 1.19 | 2.35 | 58.4 | 0.161 | 0.15 | 0.265 | 0.35 | 0.212 | 0.20 | -0.055 | - | 4.7 | 4.7 |
+
+### B: catalogue pivots at the B design point (standing 4010 N, peak 4126 N, ring T_full 1200 N)
+
+Passing every check at every level: none. Chosen for the record: INA GE15-AX (least-bad: no catalogue pivot passes every check at every level).
+
+| Pivot | Kind | mu (sourced) | Levels passing all | Failed checks (levels) | Bore mm | Tilt deg | Needs dia mm | Friction / ring moment, fwd, low mu to high mu | Stick band fwd deg | Rating margin at peak |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DIN 6319 C+D M12 | washer | 0.08 to 0.22 | none | bore 9; fit 7; tilt 6 | 13 | 3.0 (recalled, unsourced) | 32 | 0.09 to 0.39 | 0.3 to 3.3 | 18.9 |
+| DIN 6319 C+D M16 | washer | 0.08 to 0.22 | none | fit 9; tilt 6 | 17 | 3.0 (recalled, unsourced) | 38 | 0.12 to 0.50 | 0.4 to 4.2 | 30.0 |
+| DIN 6319 C+D M20 | washer | 0.08 to 0.22 | none | fit 9; tilt 6 | 21 | 3.0 (recalled, unsourced) | 44 | 0.15 to 0.61 | 0.4 to 5.2 | 40.2 |
+| INA GE10-AW | axial | 0.02 to 0.2 | none | bore 9; fit 9 | 10 | 10.0 (maker) | 38 | 0.02 to 0.33 | 0.1 to 2.8 | 21.3 |
+| INA GE12-AW | axial | 0.02 to 0.2 | none | bore 9; fit 9 | 12 | 9.0 (maker) | 43 | 0.03 to 0.38 | 0.1 to 3.2 | 28.3 |
+| INA GE15-AX | axial | 0.08 to 0.22 | none | fit 9; tilt 5 | 15 | 7.0 (maker) | 50 | 0.12 to 0.51 | 0.4 to 4.3 | 19.8 |
+| INA GE15-UK | radial | 0.05 to 0.2 | none | fit 7; rating 9; tilt 3 | 15 | 8.0 (maker) | 34 | 0.04 to 0.23 | 0.1 to 1.9 | wrong type |
+| INA GE17-UK | radial | 0.05 to 0.2 | none | fit 9; rating 9 | 17 | 10.0 (maker) | 38 | 0.04 to 0.26 | 0.1 to 2.2 | wrong type |
+| igus KGLM-16 | polymer | 0.05 to 0.2 | none | fit 9; height 9; rating 9; tilt 9 | 16 | - (unsourced) | 40 | 0.04 to 0.25 | 0.1 to 2.1 | 0.7 |
+| igus KGLM-20 | polymer | 0.05 to 0.2 | none | fit 9; height 9; tilt 9 | 20 | - (unsourced) | 48 | 0.05 to 0.31 | 0.2 to 2.6 | 1.2 |
+
+| Level | Inscribed mm | Tilt need fe half-span / side / combined deg | Pre-tilt deg | Height available mm |
+|---|---|---|---|---|
+| T9/10 | 28.4 | 1.65 / 1.60 / 2.30 | 0.33 | 17.9 |
+| T10/11 | 29.1 | 1.80 / 1.80 / 2.55 | 0.36 | 18.5 |
+| T11/12 | 28.5 | 1.90 / 2.30 / 2.98 | 0.38 | 18.9 |
+| T12/L1 | 27.7 | 2.10 / 2.20 / 3.04 | 0.42 | 19.5 |
+| L1/2 | 27.0 | 4.95 / 5.20 / 7.18 | 1.14 | 18.7 |
+| L2/3 | 29.1 | 5.75 / 5.70 / 8.10 | 3.09 | 18.3 |
+| L3/4 | 34.0 | 6.10 / 5.70 / 8.35 | 5.16 | 18.5 |
+| L4/5 | 36.5 | 7.35 / 4.30 / 8.52 | 5.39 | 20.5 |
+| L5/S1 | 27.2 | 7.15 / 2.60 / 7.61 | 2.04 | 23.2 |
+
+## Gates at the family design points
+
+| Family | G2 | Lowest walking tension N | G5 | Least cable factor x1.12 | Print standing MPa vs allowable | Print peak MPa vs yield/1.5 | Other G5 parts | Not checked |
+|---|---|---|---|---|---|---|---|---|
+| B | yes | 27 | no | 6.00 | 9.6 vs 2.56 | 9.9 vs 13.3 | pivot_rating: yes | - |
+| D_keyed | yes | 53 | no | 5.79 | 8.8 vs 2.56 | 8.8 vs 13.3 | disc_strain: no | - |
+| D_unbonded | yes | 32 | no | 4.20 | 15.5 vs 2.56 | 15.5 vs 13.3 | disc_strain: no | - |
+| K | yes | 38 | no | 1.56 | 10.4 vs 2.56 | 24.9 vs 13.3 | - | crown contact stress not recomputed in this pass (round 1's figures stand) |
+| K_3x4 | yes | 14 | no | 3.33 | 11.7 vs 2.56 | 36.6 vs 13.3 | - | crown contact stress not recomputed in this pass (round 1's figures stand) |
 

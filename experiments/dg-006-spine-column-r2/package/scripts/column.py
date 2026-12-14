@@ -66,6 +66,34 @@ MODEL (first-order statics, one axis at a time, as round 1; every assumption is 
     family checks is the p95 sizing of the most demanding trunk mode.
 12. Not modelled: dynamics, damping, friction in the tube mouths (round 1 C2/C22: 6.5 to 17 % of tension), combined axes (a 1.12 factor
     on peak tensions stands in, ticket D9), twist, the disc's own lift-off nonlinearity (checked, not solved), shear.
+
+SECOND PASS (every rule below was written before the runs it governs; the functions named carry the detail)
+13. Sourced constants: targets.json r2.sourced (all read through a summarising fetch tool: fetch-summary). Gallagher's rows replace round
+    1's elastomer rows for every disc (the 90A 0.16 Hz limit becomes 0.25); the 4 mm 7x19 breaking load is S3i's 8.34 kN (unchanged);
+    PETG long-term allowable = the stress whose total creep strain reaches 1 % at 10^4 h on Romeijn 2022's 23 C law [design criterion]
+    (2.56 MPa), short-term gate = the lower sourced Z compressive yield (20.0 MPa) / 1.5. The first pass's keys and numbers are kept
+    (its B friction table still uses the placeholder mu 0.08 and 9 mm radius and says so).
+14. G2 sizing for the second pass (size_g2): least standing squeeze on the preload grid meeting G2 for every walking mode at the bound,
+    by bisection over the front preload at each side preload (assumes G2 is monotone in the front preload).
+15. D_unbonded (unbonded_search): the whole option space (hardness 80A to 60D, footprint 0.4 to 1.0, pocket 0 to 6 mm, both face models)
+    at its own G2-sized squeezes; per level the option with the least max(closure, static, edge) ratio, no share match imposed.
+16. D_keyed (choose_keyed, keyed_select, keyed_checks): faces keyed to end rings, bonded-face formulas with the hole, no closure
+    requirement, pivot at the disc centre, torsion G J / t (G = E0 / 3, J = solid-ellipse constant less the hole's polar moment).
+    Checks: static strain at standing (static limit); peak squeeze + full-range tilt (0.16 Hz limit, rare bends; holds and moves);
+    peak squeeze + walking tilt (0.32 Hz limit, walking p95); tensile edge strain flagged above 0.10. Rule: the share-matched set whose
+    smallest area is largest; fallback when no set passes: the least largest strain ratio. The squeezes and walking tilts the checks
+    need come from a fixed point (choose, size G2, solve, choose again until the set repeats); the solved design point is re-checked.
+17. B (pivot_catalogue): every catalogue pivot at every level: fit (od + 2 x 4 mm wall inside the facing endplate's inscribed circle),
+    height, sheaf bore, tilt (combined need, pre-tilted mount), rating (axial bearings min(C0a, 1.2 Ca); radial: wrong type; DIN 6319:
+    seat pressure vs SKF K0 500 MPa; igus: maker's static axial), friction moment mu N r over the sourced mu range, stick band, ratio to
+    the ring moment at full range. Friction is reported, not put into the statics.
+18. Sweep (taper_layouts, do_point, select_design): taper from the uniform lever (the windows share no value: the least-violation value,
+    flagged) to the matched layout in 5 steps, times tilt stiffness x1/x2/x4 (D_keyed, tilt only) or T_full 300/600/1200 N (B); each point
+    sized for G2 at p95. Selection rule in select_design's docstring.
+19. Held stiffness (held_stiffness): small-signal around upright standing with both shafts held: +/-1 N m as a pure couple and as the
+    walking p95 profile; axial by static condensation of the exact Hessian (levels free to tilt), and the joints alone.
+20. Gates (gates_for): G2 and G5 (cables x1.12, PETG long-term and short-term print, family parts) at each family design point: D_keyed
+    and B from the sweep, D_unbonded (matched layout), K and K with 3 x 4 mm cables per group (round 1 layout).
 """
 from __future__ import annotations
 
@@ -144,6 +172,8 @@ def crowns(back, front, side, lvls):
 # ================================================================================================================ small helpers
 
 def rnd(obj, n=3):
+    if isinstance(obj, np.bool_):
+        return bool(obj)
     if isinstance(obj, (float, np.floating)):
         v = round(float(obj), n)
         return 0.0 if v == 0 else v
@@ -491,7 +521,7 @@ def holed_ellipse(a, b, r):
 def disc_option(lv, hard, scale, pocket, faces, hole_d):
     """One cast urethane disc with a centre hole (round 1's solid_pad, corrected for the hole). Units N, mm, rad."""
     el = TG["elastomer"]
-    mat = el["cast_pu"][hard]
+    mat = sl.cast_pu(hard)                             # second pass: Gallagher's rows as sourced (r2.sourced.cast_pu)
     a = (min(lv["half_ant"], lv["half_post"]) - 1.0) * scale
     b = (lv["width"] / 2 - 1.0) * scale
     r = hole_d / 2
@@ -500,9 +530,11 @@ def disc_option(lv, hard, scale, pocket, faces, hole_d):
     t = lv["t_mean"] + 2 * pocket
     area, i_fe, i_lb, perim = holed_ellipse(a, b, r)
     S = area / (perim * t)
-    ks, kt = (el["k_shape"], el["tilt_coeff"]) if faces == "bonded-formula" else (0.0, 0.0)
+    ks, kt = (el["k_shape"], el["tilt_coeff"]) if faces in ("bonded-formula", "keyed") else (0.0, 0.0)
     ec = mat["e0_mpa"] * (1 + 2 * ks * S * S)
     eb = mat["e0_mpa"] * (1 + kt * S * S)
+    j_tors = math.pi * a ** 3 * b ** 3 / (a * a + b * b) - math.pi * r ** 4 / 2   # solid-ellipse St Venant constant less the hole's polar
+    g_mod = mat["e0_mpa"] / 3.0                                                       # incompressible: G = E0 / 3
     k_fe, k_lb = eb * i_fe / t, eb * i_lb / t
     kern_fe, kern_lb = i_fe / (area * a), i_lb / (area * b)
     th_fe = sl.rad(max(lv["flex_deg"], lv["ext_deg"]))
@@ -514,7 +546,9 @@ def disc_option(lv, hard, scale, pocket, faces, hole_d):
             "k_fe": k_fe, "k_lb": k_lb, "kern_fe_mm": kern_fe, "kern_lb_mm": kern_lb, "squeeze_to_stay_closed_n": n_closed,
             "static_limit": mat[lim["static_limit_key"]], "dynamic_limit": mat[lim["dynamic_limit_key"]],
             "squeeze_at_static_limit_n": mat[lim["static_limit_key"]] * ec * area,
-            "moment_full_forward_nm": k_fe * sl.rad(lv["flex_deg"]) / 1000, "tilt_edge_strain_full": max(a * th_fe, b * th_lb) / t}
+            "moment_full_forward_nm": k_fe * sl.rad(lv["flex_deg"]) / 1000, "tilt_edge_strain_full": max(a * th_fe, b * th_lb) / t,
+            "e0_mpa": mat["e0_mpa"], "dyn_032_limit": mat["dyn_032hz"], "dyn_016_limit": mat["dyn_016hz"], "compression_set": mat.get("compression_set"),
+            "j_torsion_mm4": j_tors, "torsion_nmm_per_rad": g_mod * j_tors / t}
 
 
 def choose_discs(lvls, back, faces, rule):
@@ -660,13 +694,16 @@ def family(fam, lvls, layout, variant=None):
     flex = np.array([sl.rad(lv["flex_deg"]) for lv in lvls])
     ext = np.array([sl.rad(lv["ext_deg"]) for lv in lvls])
     lb = np.array([sl.rad(lv["lb_deg"]) for lv in lvls])
+    if variant.get("cables"):
+        out["cables"] = variant["cables"]
     if fam == "D":
-        sel = choose_discs(lvls, back, variant.get("faces", "free-slip"), variant.get("rule", "least-squash"))
+        sel = variant.get("sel") or choose_discs(lvls, back, variant.get("faces", "free-slip"), variant.get("rule", "least-squash"))
         if sel is None:
             return None
         ds = sel["discs"]
-        k_fe = np.array([q["k_fe"] for q in ds])
-        k_lb = np.array([q["k_lb"] for q in ds])
+        ksc = variant.get("kj_scale", 1.0)                 # sweep: tilt stiffness scaled, axial and torsion unchanged
+        k_fe = np.array([q["k_fe"] for q in ds]) * ksc
+        k_lb = np.array([q["k_lb"] for q in ds]) * ksc
         cp = print_compliance(lvls, [q["area_mm2"] for q in ds])
         c1 = [p + 1 / q["k_axial"] for p, q in zip(cp, ds)]
         out.update({"back": back, "front": front, "fe": {"c_pos": [-gap / 4] * n, "c_neg": [-gap / 4] * n, "kj_pos": k_fe, "kj_neg": k_fe},
@@ -683,7 +720,7 @@ def family(fam, lvls, layout, variant=None):
         e = pv["offset_ap_mm"]
         back = [b + e for b in back]
         front = [f - e for f in front]
-        tf = pv["t_full_n"]
+        tf = variant.get("t_full", pv["t_full_n"])
         k_fwd = tf * np.array(back) / flex
         one_ring = variant.get("one_ring", False)
         k_back = k_fwd.copy() if one_ring else tf * np.array(front) / ext
@@ -694,7 +731,7 @@ def family(fam, lvls, layout, variant=None):
         c1 = [pv["bone_height_fraction_of_pitch"] * pitch(lvls, i) / (ez * wa) for i in range(n)]
         out.update({"back": back, "front": front, "fe": {"c_pos": [-gap / 4] * n, "c_neg": [-gap / 4] * n, "kj_pos": k_fwd, "kj_neg": k_back},
                     "lat": {"c_pos": [-gap / 4] * n, "c_neg": [-gap / 4] * n, "kj_pos": k_side, "kj_neg": k_side}, "axial_c1": c1,
-                    "ring": {"k_forward": k_fwd, "k_back": k_back, "k_side": k_side, "one_ring": one_ring}})
+                    "ring": {"k_forward": k_fwd, "k_back": k_back, "k_side": k_side, "one_ring": one_ring, "t_full_n": tf}, "print_compliance": c1})
     elif fam == "K":
         e = R2["crown"]["insert_forward_mm"]
         back = [b + e for b in back]
@@ -724,7 +761,7 @@ def preload_set(lvls, fdat, tf0, ts0):
 def build(lvls, fdat, axis, pre, rho_p, axial_override=None):
     n = len(lvls)
     L = column_length(lvls) + R2["drive_run_mm"]
-    cab = R2["cables"]
+    cab = fdat.get("cables") or R2["cables"]
     kb, kf, ks = group_stiffness(cab["back"], L), group_stiffness(cab["front"], L), group_stiffness(cab["side"], L)
     back, front, side = np.array(fdat["back"]), np.array(fdat["front"]), np.array(fdat["side"])
     z = np.zeros(n)
@@ -964,7 +1001,8 @@ class Analysis:
                     for sgn in (1, -1):
                         r = col.solve(sgn * walk_profile(self.rev, mode, axis, bound, self.lvls), 0.0)
                         walk.append({"case": f"walk {mode} {bound} {axis} {'+' if sgn > 0 else '-'}", "T": r["T"].tolist(), "N": r["N"],
-                                     "names": col.names, "residual": r["residual"], "bound": bound})
+                                     "names": col.names, "residual": r["residual"], "bound": bound, "mode": mode, "axis": axis,
+                                     "angles_deg": [deg(t) for t in r["th"]]})
         return rows, unl, side_rows, side_unl, walk
 
     def _shape_row(self, label, frac, r, target, col, axis):
@@ -1029,8 +1067,8 @@ def summarise_shape(rows):
             "largest_side_strap_n": max([max(x["side_strap_n"] or [0]) for x in rows] + [0])}
 
 
-def cable_check(peak, factor=1.0):
-    cab = R2["cables"]
+def cable_check(peak, factor=1.0, cab=None):
+    cab = cab or R2["cables"]
     gmin = R2["gates"]["cable_factor_min"]
     out = {}
     for gname, spec_key in (("back", "back"), ("front", "front"), ("left", "side"), ("right", "side")):
@@ -1081,7 +1119,7 @@ def run_variant(lvls, fdat, rho_p, quick=False):
             pre = preload_set(lvls, fdat, tf0, ts0)
             pts.append(an.point(pre))
     # D: closure needs the standing and the lowest walking squeeze at or above the disc set's closure squeeze
-    need = fdat["discs"]["closure_squeeze_n"] if fdat["family"] == "D" else None
+    need = fdat["discs"].get("closure_squeeze_n") if fdat["family"] == "D" else None      # keyed discs: None (no closure requirement)
     sizing = {}
     for mode in an.modes:
         for bound in an.bounds:
@@ -1143,8 +1181,8 @@ def run_variant(lvls, fdat, rho_p, quick=False):
         rec["peak_squeeze_n"] = max(r["N"] for r in allrows)
         rec["lowest_squeeze_n"] = min(r["N"] for r in allrows)
         rec["peak_tension_n"] = peak
-        rec["cables"] = cable_check(peak)
-        rec["cables_combined_axis"] = cable_check(peak, R2["gates"]["combined_axis_factor"])
+        rec["cables"] = cable_check(peak, cab=fdat.get("cables"))
+        rec["cables_combined_axis"] = cable_check(peak, R2["gates"]["combined_axis_factor"], cab=fdat.get("cables"))
         rec["max_residual"] = max(r["residual"] for r in allrows)
     out = {"grid": columnar([{"front": p["preload"]["front"], "side": p["preload"]["side"], "back": p["preload"]["back"], "standing_squeeze_n": p["standing_squeeze_n"],
                      "nod_gov_upright_deg": p["nod_gov_upright"]["nod_deg"], "nod_gov_mid_deg": p["nod_gov_mid"]["nod_deg"],
@@ -1401,30 +1439,6 @@ def variants(lvls):
     ]
 
 
-def run(quick=False):
-    first = R2["first_moving_level"]
-    lvls = sl.levels(first)
-    mat, r1, vs = variants(lvls)
-    out = {"schema": "dg-006-column/1", "levels_file": sl.LEVELS.relative_to(sl.PKG.parents[2]).as_posix(), "first_moving_level": first,
-           "levels": [lv["level"] for lv in lvls], "quick": quick,
-           "constants": {"column_length_mm": column_length(lvls), "tendon_length_mm": column_length(lvls) + R2["drive_run_mm"],
-                         "group_stiffness_n_per_mm": {g: group_stiffness(R2["cables"][g], column_length(lvls) + R2["drive_run_mm"]) for g in ("back", "front", "side")},
-                         "breaking_load_n": {g: group_mbl(R2["cables"][g]) for g in ("back", "front", "side")},
-                         "standing_moment_nm": standing(lvls), "governing_moment_nm": next(p for lab, _, p in fe_cases(lvls) if lab.startswith("governing")),
-                         "side_governing_moment_nm": max(lat_cases(lvls), key=lambda c: c[2][-1])[2]},
-           "layouts": {"ratio-matched": mat, "round 1 (unmatched)": r1}, "variants": {}}
-    items = [(name, fam, lay, var, quick) for name, fam, lay, var in vs]
-    workers = max(1, min(len(items), os.cpu_count() or 1))
-    if workers > 1:
-        with multiprocessing.get_context("spawn").Pool(workers) as pool:
-            done = pool.map(do_variant, items, chunksize=1)
-    else:
-        done = [do_variant(it) for it in items]
-    for name, v in done:                               # pool.map keeps the input order: the output does not depend on the workers
-        out["variants"][name] = v
-    return out
-
-
 def do_variant(item):
     """One variant: family data, the column runs and the family-specific checks."""
     name, fam, lay, var, quick = item
@@ -1461,6 +1475,10 @@ def do_variant(item):
                     rec[f"squash_change_{nm}_mm"] = ld["D"] - un["D"]
                 core.append(rec)
             v["core_sleeve"] = core
+    if fam == "D" and var.get("faces") == "keyed" and "design" in res:
+        pre = res["design"]["preload"]
+        rows, unl, side_rows, side_unl, walk = an.shape(pre)
+        v["keyed_checks"] = keyed_checks(an, pre, rows, side_rows, walk)
     if fam == "B" and "design" in res:
         sz = res["sizing"][res["design"]["from"]]
         v["friction"] = b_friction(an, res["design"]["preload"], sz["peak_squeeze_n"])
@@ -1475,6 +1493,793 @@ def do_variant(item):
             v["mismatch"]["solved_front_tension_range_holds_n"] = [min(x[1] for x in t), max(x[1] for x in t)]
             v["mismatch"]["solved_back_tension_range_holds_n"] = [min(x[0] for x in t), max(x[0] for x in t)]
     return name, v
+
+
+# ================================================================================================================ second pass
+
+SRC = R2["sourced"]
+KEY = R2["keyed"]
+SWP = R2["sweep"]
+
+
+def bound_sets():
+    """Reversal bounds used for preload sizing: p95 and max over every walking mode, and the hold_pitch mode alone at p95."""
+    modes = R2["loads"]["walk_modes"]
+    return {"p95": [(m, "p95") for m in modes], "max": [(m, "max") for m in modes], "hold_pitch": [("hold_pitch", "p95")]}
+
+
+def g2_check(an, pre, keys, early=True):
+    """G2 at one preload: every bend tendon taut in every walking reversal case of the (mode, bound) pairs, both axes and signs, upright,
+    shaft at x = 0. Returns (ok, lowest tension N, lowest squeeze N); with early=True it stops at the first slack tendon."""
+    m = an.models(pre)
+    low_t, low_n, ok = math.inf, math.inf, True
+    for axis in ("fe", "lat"):
+        col = m[axis]
+        base = col.solve(np.zeros(an.n), 0.0)
+        for mode, bound in keys:
+            for sgn in (1, -1):
+                r = col.solve(sgn * walk_profile(an.rev, mode, axis, bound, an.lvls), 0.0, base["z"])
+                low_t = min(low_t, float(r["T"].min()))
+                low_n = min(low_n, r["N"])
+                if np.any(r["T"] <= 0):
+                    ok = False
+                    if early:
+                        return ok, low_t, low_n
+    return ok, low_t, low_n
+
+
+def size_g2(an, keys, quick=False):
+    """Least standing squeeze on the preload grid that meets G2 for every (mode, bound) in keys: for each side preload, bisection over the
+    front grid for the smallest front that passes (assumes G2 is monotone in the front preload at a fixed side preload; the point found
+    passes and the grid point below it fails), then the side preload with the least standing squeeze (ties: smaller front)."""
+    fronts, sides = grid(quick)
+    best = None
+    for ts0 in sides:
+        cache = {}
+
+        def ok(i):
+            if i not in cache:
+                cache[i] = g2_check(an, preload_set(an.lvls, an.fdat, fronts[i], ts0), keys)[0]
+            return cache[i]
+        hi = len(fronts) - 1
+        if not ok(hi):
+            continue
+        lo = -1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if ok(mid):
+                hi = mid
+            else:
+                lo = mid
+        pre = preload_set(an.lvls, an.fdat, fronts[hi], ts0)
+        key = (round(pre["back"] + pre["front"] + 2 * pre["side"], 6), fronts[hi])
+        if best is None or key < best[0]:
+            best = (key, pre)
+    return None if best is None else best[1]
+
+
+def squeeze_of(pre):
+    return pre["back"] + pre["front"] + 2 * pre["side"]
+
+
+def quick_peak(an, pre):
+    """Largest and least squeeze over a reduced case set (governing load upright and at mid-range, every walking mode at the max bound,
+    the side governing load): the estimate used to choose keyed discs before the full case set is solved."""
+    m = an.models(pre)
+    fe, lat = m["fe"], m["lat"]
+    ns = []
+    ld, un = an.nod(fe, an.gov)
+    ns += [ld["N"], un["N"]]
+    ldm, _ = an.nod(fe, an.gov, 0.5 * an.flex.sum())
+    ns.append(ldm["N"])
+    for mode in an.modes:
+        for axis, col in (("fe", fe), ("lat", lat)):
+            for sgn in (1, -1):
+                ns.append(col.solve(sgn * walk_profile(an.rev, mode, axis, "max", an.lvls), 0.0)["N"])
+    ls, _ = an.nod(lat, an.lat_gov)
+    ns.append(ls["N"])
+    return max(ns), min(ns)
+
+
+# ---------------------------------------------------------------------------------------------------------------- D_unbonded: failure
+
+def unbonded_search(lvls, n_st, n_low, n_pk):
+    """Whole option space of the unbonded disc at the G2-sized squeezes, per level and per face model (free-slip = E0, the lower bound;
+    bonded-formula = the upper bound, the favourable one for an unbonded disc). Per option:
+        closure ratio = squeeze to stay closed over the full range / lowest squeeze      (<= 1 keeps the disc closed)
+        static ratio  = standing squeeze / (Ec A) / static limit
+        edge ratio    = (peak squeeze / (Ec A) + full-range tilt edge strain) / 0.16 Hz limit
+        miss          = max of the three (<= 1 passes all three).
+    Rule (declared before running): per level the option with the least miss (ties: larger area, then thicker, then hardness name).
+    Share matching is NOT imposed: it can only remove options, so a level that misses here misses in every share-matched set.
+    Thickness needed for closed-and-static at that option's footprint: t >= (Eb/Ec) x max(a th_fe, b th_lb) x (N_st / N_low) / static."""
+    hole = R2["sheaf_hole_mm"]
+    out = []
+    for lv in lvls:
+        rec = {"level": lv["level"], "t_available_mm": lv["t_mean"] + 2 * KEY["pocket_max_mm"]}
+        best_all = None
+        for faces in ("free-slip", "bonded-formula"):
+            best = None
+            for h in KEY["hardness"]:
+                for s in KEY["footprint_scale"]:
+                    for p in KEY["pocket_each_side_mm"]:
+                        q = disc_option(lv, h, s, p, faces, hole)
+                        if q is None:
+                            continue
+                        ea = q["ec_mpa"] * q["area_mm2"]
+                        cl = q["squeeze_to_stay_closed_n"] / n_low
+                        st = n_st / ea / q["static_limit"]
+                        ed = (n_pk / ea + q["tilt_edge_strain_full"]) / q["dynamic_limit"]
+                        miss = max(cl, st, ed)
+                        key = (round(miss, 9), -q["area_mm2"], -q["t_mm"], q["hardness"])
+                        if best is None or key < best[0]:
+                            t_need = (q["eb_mpa"] / q["ec_mpa"]) * q["tilt_edge_strain_full"] * q["t_mm"] * (n_st / n_low) / q["static_limit"]
+                            best = (key, {"faces": faces, "hardness": h, "footprint_scale": s, "pocket_each_side_mm": p, "t_mm": q["t_mm"],
+                                          "area_mm2": q["area_mm2"], "closure_ratio": cl, "static_ratio": st, "edge_ratio": ed, "miss": miss,
+                                          "static_strain": n_st / ea, "static_limit": q["static_limit"], "edge_strain": n_pk / ea + q["tilt_edge_strain_full"],
+                                          "dynamic_limit": q["dynamic_limit"], "closure_squeeze_n": q["squeeze_to_stay_closed_n"],
+                                          "t_needed_closed_and_static_mm": t_need})
+            rec[faces] = best[1]
+            if best_all is None or best[0] < best_all[0]:
+                best_all = best
+        rec["best"] = best_all[1]
+        rec["passes"] = best_all[1]["miss"] <= 1.0
+        out.append(rec)
+    return {"n_standing": n_st, "n_lowest": n_low, "n_peak": n_pk, "levels": out, "every_level_passes": all(r["passes"] for r in out),
+            "rule": "per level the least max(closure, static, edge) ratio over hardness x footprint scale x pocket x face model; share match not imposed"}
+
+
+# ---------------------------------------------------------------------------------------------------------------- D_keyed: discs
+
+def keyed_options(lv, n_st, n_pk, th_walk=(0.0, 0.0)):
+    """Keyed options at one level with the pre-solve strain estimates; th_walk = (forward/back, side) walking tilt in rad (largest |angle|
+    over the walking p95 cases of the previous fixed-point round; 0 in the first round)."""
+    out = []
+    for h in KEY["hardness"]:
+        for s in KEY["footprint_scale"]:
+            for p in KEY["pocket_each_side_mm"]:
+                q = disc_option(lv, h, s, p, "keyed", R2["sheaf_hole_mm"])
+                if q is None:
+                    continue
+                ea = q["ec_mpa"] * q["area_mm2"]
+                q["static_strain_est"] = n_st / ea
+                q["gov_strain_est"] = n_pk / ea + q["tilt_edge_strain_full"]
+                q["walk_strain_est"] = n_pk / ea + max(q["a_mm"] * th_walk[0], q["b_mm"] * th_walk[1]) / q["t_mm"]
+                q["passes_est"] = (q["static_strain_est"] <= q["static_limit"] and q["gov_strain_est"] <= q["dyn_016_limit"]
+                                   and q["walk_strain_est"] <= q["dyn_032_limit"])
+                out.append(q)
+    return out
+
+
+def keyed_ratio(q):
+    """Largest strain over its limit of one keyed option at the estimated squeezes (static at standing; peak + full-range tilt at 0.16 Hz;
+    peak + estimated walking tilt at 0.32 Hz)."""
+    return max(q["static_strain_est"] / q["static_limit"], q["gov_strain_est"] / q["dyn_016_limit"], q["walk_strain_est"] / q["dyn_032_limit"])
+
+
+def choose_keyed(lvls, back, n_st, n_pk, th_walk=None):
+    """Keyed disc set. Every option is checked before the column is solved: static strain at the standing squeeze within the static limit;
+    peak squeeze plus full-range tilt strain within the 0.16 Hz limit (the stops cap every level at its range, so this bounds every
+    hold and move); peak squeeze plus the estimated walking tilt within the 0.32 Hz limit (th_walk from the previous round). Share match: moment at full forward range over the back lever within +/-tol of the set's mean.
+    Rule (declared before running): the set whose SMALLEST disc area is largest (lowest worst print stress under the end rings); ties by
+    the larger total area, then the smaller share error. Per level the largest-area option within tol of the reference ratio is taken
+    (ties: closer to the reference, then thicker, then hardness name).
+    Fallback (declared before running): if some level has no option that passes, the share-matched set with the least largest strain
+    ratio (max over levels of max(static / limit, governing / limit)) is taken instead, ties by the larger smallest area; it is flagged
+    strict = False with the levels that fail and by how much."""
+    tol = KEY["share_tolerance"]
+    th_walk = th_walk or [(0.0, 0.0)] * len(lvls)
+    allopts = [keyed_options(lv, n_st, n_pk, tw) for lv, tw in zip(lvls, th_walk)]
+    opts = [[q for q in o if q["passes_est"]] for o in allopts]
+    counts = [len(o) for o in opts]
+    strict = all(opts)
+    if not strict:
+        opts = allopts
+    ratios = sorted({round(q["moment_full_forward_nm"] / b_, 6) for os_, b_ in zip(opts, back) for q in os_})
+    best = None
+    for ref in ratios:
+        pick = []
+        for os_, b_ in zip(opts, back):
+            near = [q for q in os_ if abs(q["moment_full_forward_nm"] / (ref * b_) - 1) <= tol]
+            if not near:
+                break
+            if strict:
+                pick.append(max(near, key=lambda q, b_=b_: (round(q["area_mm2"], 6), -round(abs(q["moment_full_forward_nm"] / (ref * b_) - 1), 9),
+                                                             q["t_mm"], q["hardness"])))
+            else:
+                pick.append(min(near, key=lambda q: (round(keyed_ratio(q), 9), -round(q["area_mm2"], 6), -q["t_mm"], q["hardness"])))
+        else:
+            per = [q["moment_full_forward_nm"] / b_ for q, b_ in zip(pick, back)]
+            m = sum(per) / len(per)
+            err = max(abs(p / m - 1) for p in per)
+            if err > tol:
+                continue
+            key = (-round(min(q["area_mm2"] for q in pick), 6), -round(sum(q["area_mm2"] for q in pick), 6), round(err, 9))
+            if not strict:
+                key = (round(max(keyed_ratio(q) for q in pick), 9),) + key
+            if best is None or key < best[0]:
+                best = (key, pick, ref, err)
+    if best is None:
+        return None
+    _, pick, ref, err = best
+    fails = [{"level": lv["level"], "ratio": keyed_ratio(q)} for lv, q in zip(lvls, pick) if keyed_ratio(q) > 1.0]
+    best_free = []
+    for lv, o in zip(lvls, allopts):
+        b = min(o, key=lambda q: (round(keyed_ratio(q), 9), -q["area_mm2"], q["hardness"]))
+        best_free.append({"level": lv["level"], "ratio": keyed_ratio(b), "hardness": b["hardness"], "footprint_scale": b["footprint_scale"],
+                          "pocket_each_side_mm": b["pocket_each_side_mm"], "static": b["static_strain_est"] / b["static_limit"],
+                          "governing": b["gov_strain_est"] / b["dyn_016_limit"], "walking": b["walk_strain_est"] / b["dyn_032_limit"]})
+    return {"discs": pick, "share_error": err, "closure_squeeze_n": None, "static_window_top_n": min(q["squeeze_at_static_limit_n"] for q in pick),
+            "rule": ("keyed: largest smallest area passing static and 0.16 Hz checks, share +/-25 %" if strict else
+                     "keyed FALLBACK: no option passes at some level; least largest strain ratio, share +/-25 %"), "faces": "keyed", "strict": strict,
+            "failing_levels": fails, "options_passing_per_level": counts, "estimates_n": {"standing": n_st, "peak": n_pk},
+            "walk_tilt_estimate_deg": [[deg(a), deg(b)] for a, b in th_walk], "best_option_per_level_without_share_match": best_free}
+
+
+def walk_tilts(an, pre):
+    """Largest |level angle| (rad) per level over the walking p95 cases of every mode, both signs, forward/back and side, shaft at x = 0."""
+    m = an.models(pre)
+    out = np.zeros((an.n, 2))
+    for j, axis in enumerate(("fe", "lat")):
+        col = m[axis]
+        base = col.solve(np.zeros(an.n), 0.0)
+        for mode in an.modes:
+            for sgn in (1, -1):
+                r = col.solve(sgn * walk_profile(an.rev, mode, axis, "p95", an.lvls), 0.0, base["z"])
+                out[:, j] = np.maximum(out[:, j], np.abs(r["th"]))
+    return [(float(a), float(b)) for a, b in out]
+
+
+def keyed_select(lvls, layout, quick=False):
+    """Fixed point between the disc set and what it sees: start with no squeeze and no walking tilt, choose a set, size G2 (p95 bound) on
+    it, take the standing and quick-peak squeezes and the solved walking tilts per level, choose again; stop when the set repeats (at most
+    8 rounds; otherwise the last set is used and flagged converged = False)."""
+    n_st = n_pk = 0.0
+    tw = None
+    prev, hist = None, []
+    sel = None
+    for it in range(8):
+        sel = choose_keyed(lvls, layout["back"], n_st, n_pk, tw)
+        if sel is None:
+            return None, {"history": hist, "converged": False}
+        sig = [[q["hardness"], q["footprint_scale"], q["pocket_each_side_mm"]] for q in sel["discs"]]
+        if sig == prev:
+            return sel, {"history": hist, "converged": True}
+        prev = sig
+        fd = family("D", lvls, layout, {"faces": "keyed", "sel": sel})
+        an = Analysis(lvls, fd, layout["pulley_rho"], quick)
+        pre = size_g2(an, bound_sets()["p95"], quick)
+        if pre is None:
+            return sel, {"history": hist, "converged": False, "note": "no G2 preload on the grid"}
+        n_st = squeeze_of(pre)
+        n_pk, _ = quick_peak(an, pre)
+        tw = walk_tilts(an, pre)
+        hist.append({"round": it, "set": sig, "standing_squeeze_n": n_st, "peak_squeeze_n": n_pk, "strict": sel["strict"],
+                     "walk_tilt_deg": [[deg(a), deg(b)] for a, b in tw]})
+    return sel, {"history": hist, "converged": False}
+
+
+def keyed_checks(an, pre, rows, side_rows, walk, bound="p95"):
+    """Solved-case checks of the keyed discs: static strain at the standing squeeze (static limit); squeeze plus tilt strain at every
+    hold and governing move, forward/back and side (0.16 Hz limit: rare bends); at every walking case of the bound (0.32 Hz limit:
+    walking-range tilts); the tensile edge strain on the opening side, tilt strain less squeeze strain, largest over every case (flagged
+    above r2.keyed.tensile_edge_flag)."""
+    ds = an.fdat["discs"]["discs"]
+    st = squeeze_of(pre)
+    wk = [w for w in walk if w["bound"] == bound]
+    peak = max(r["N"] for r in rows + side_rows + wk)
+    out = []
+    for i, (lv, q) in enumerate(zip(an.lvls, ds)):
+        ea = q["ec_mpa"] * q["area_mm2"]
+
+        def tilt(r, side):
+            return (q["b_mm"] if side else q["a_mm"]) * abs(math.radians(r["angles_deg"][i])) / q["t_mm"]
+        gov = [(r["N"] / ea + tilt(r, False), r["case"]) for r in rows] + [(r["N"] / ea + tilt(r, True), r["case"]) for r in side_rows]
+        wlk = [(r["N"] / ea + tilt(r, r["axis"] == "lat"), r["case"]) for r in wk]
+        ten = [(tilt(r, False) - r["N"] / ea, r["case"]) for r in rows] + [(tilt(r, True) - r["N"] / ea, r["case"]) for r in side_rows] + \
+              [(tilt(r, r["axis"] == "lat") - r["N"] / ea, r["case"]) for r in wk]
+        g, w, tn = max(gov), max(wlk), max(ten)
+        rec = {"level": lv["level"], "hardness": q["hardness"], "footprint_scale": q["footprint_scale"], "pocket_each_side_mm": q["pocket_each_side_mm"],
+               "t_mm": q["t_mm"], "a_mm": q["a_mm"], "b_mm": q["b_mm"], "area_mm2": q["area_mm2"], "shape_factor": q["shape_factor"],
+               "k_axial_n_per_mm": q["k_axial"], "k_fe_nm_per_deg": q["k_fe"] / 1000 * math.pi / 180, "k_lb_nm_per_deg": q["k_lb"] / 1000 * math.pi / 180,
+               "torsion_nm_per_rad": q["torsion_nmm_per_rad"] / 1000, "torsion_nm_per_deg": q["torsion_nmm_per_rad"] / 1000 * math.pi / 180,
+               "static_strain": st / ea, "static_limit": q["static_limit"], "governing_strain": g[0], "governing_case": g[1], "limit_016hz": q["dyn_016_limit"],
+               "walking_strain": w[0], "walking_case": w[1], "limit_032hz": q["dyn_032_limit"], "tensile_edge_strain": tn[0], "tensile_case": tn[1],
+               "stress_standing_mpa": st / q["area_mm2"], "stress_peak_mpa": peak / q["area_mm2"], "compression_set": q["compression_set"],
+               "squash_standing_mm": st / q["k_axial"]}
+        rec["static_ok"] = rec["static_strain"] <= rec["static_limit"]
+        rec["governing_ok"] = g[0] <= q["dyn_016_limit"]
+        rec["walking_ok"] = w[0] <= q["dyn_032_limit"]
+        rec["tensile_flag"] = tn[0] > KEY["tensile_edge_flag"]
+        out.append(rec)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------- B: catalogue pivots
+
+def pivot_names():
+    pv = SRC["pivots"]
+    return sorted(k for k, v in pv.items() if isinstance(v, dict) and "kind" in v)
+
+
+def pivot_catalogue(lvls, n_st, n_pk, ring):
+    """Every catalogue pivot at every level. Fit: od + 2 x wall inside the inscribed circle of the smaller facing endplate section (also
+    reported centred on the pivot axis: inscribed less twice the circle's offset from the disc-centre line); height within the disc space
+    + 2 x the largest pocket (unsourced height: not passed); bore >= the sheaf hole; tilt: the maker's tilt against the combined need
+    sqrt(((flex + ext) / 2)^2 + side^2), i.e. a mount pre-tilted to the middle of the forward/back range ((flex - ext) / 2) with a full
+    side bend at the same time (the forward/back half-span alone is also reported). Rating at the peak squeeze: axial bearing <= min(C0a,
+    1.2 Ca) (Schaeffler's limit without a closed housing); radial bearing: fails (makers: Fa/Fr <= 0.3, a pure axial load is the wrong
+    type, no axial rating published); DIN 6319 pair: pressure on the projected seat annulus pi/4 (seat_od^2 - d_seat^2) <= SKF K0 for
+    steel/steel; polymer: <= the maker's static axial load. Friction moment = mu x N_standing x r_slide over the sourced mu range;
+    stick band = friction moment / ring stiffness; ratio = friction moment / ring moment at full range."""
+    pv = SRC["pivots"]
+    fr = SRC["friction"]
+    wall = R2["fit"]["pivot_wall_mm"]
+    bs = sl.body_sections()
+    hole = R2["sheaf_hole_mm"]
+    hmax = 2 * KEY["pocket_max_mm"]
+    flex = [sl.rad(lv["flex_deg"]) for lv in lvls]
+    ext = [sl.rad(lv["ext_deg"]) for lv in lvls]
+    lb = [sl.rad(lv["lb_deg"]) for lv in lvls]
+    out = {}
+    for name in pivot_names():
+        c = pv[name]
+        mu = fr[c["mu"]]
+        rows = []
+        for i, lv in enumerate(lvls):
+            b = bs[lv["level"]]
+            need = c["od"] + 2 * wall
+            sag = (deg(flex[i]) + deg(ext[i])) / 2
+            side = deg(lb[i])
+            comb = math.hypot(sag, side)
+            tilt, tilt_src = c["tilt_deg"], "maker"
+            if tilt is None and c["kind"] == "washer":
+                tilt, tilt_src = max(pv["washer_pair_tilt_deg_recalled"]), "recalled, unsourced"
+            if tilt is None:
+                tilt_src = "unsourced"
+            if c["kind"] == "axial":
+                cap = min(c["axial_static_n"], pv["axial_bearing_housing_factor"] * c["axial_dynamic_n"])
+                rating_ok, rating = n_pk <= cap, {"capacity_n": cap, "peak_n": n_pk, "margin": cap / n_pk}
+            elif c["kind"] == "radial":
+                rating_ok, rating = False, {"note": "radial bearing under an axial load: Fa/Fr >> 0.3 (Schaeffler S1), no axial rating published"}
+            elif c["kind"] == "washer":
+                ann = math.pi / 4 * (c["seat_od"] ** 2 - c["d_seat"] ** 2)
+                p = n_pk / ann
+                lim = SRC["steel_steel_specific_static_load_mpa"]
+                rating_ok, rating = p <= lim, {"seat_annulus_mm2": ann, "pressure_peak_mpa": p, "limit_mpa": lim, "margin": lim / p}
+            else:
+                cap = c["axial_static_n"]
+                rating_ok, rating = n_pk <= cap, {"capacity_n": cap, "peak_n": n_pk, "margin": cap / n_pk, "standing_n": n_st, "standing_margin": cap / n_st}
+            fric = {}
+            for tag, m in (("low", mu[0]), ("high", mu[1])):
+                mf = m * n_st * c["r_slide"]
+                fric[tag] = {"mu": m, "friction_nm": mf / 1000,
+                             "stick_band_deg": {"forward": deg(mf / ring["k_forward"][i]), "back": deg(mf / ring["k_back"][i]), "side": deg(mf / ring["k_side"][i])},
+                             "over_ring_moment_full": {"forward": mf / (ring["k_forward"][i] * flex[i]), "back": mf / (ring["k_back"][i] * ext[i]),
+                                                       "side": mf / (ring["k_side"][i] * lb[i])}}
+            rec = {"level": lv["level"], "inscribed_mm": b["inscribed_mm"], "needs_mm": need, "fits": need <= b["inscribed_mm"],
+                   "fits_centred": need <= b["inscribed_mm"] - 2 * b["centre_offset_mm"], "height_mm": c["height"],
+                   "height_available_mm": lv["t_mean"] + hmax, "height_ok": None if c["height"] is None else c["height"] <= lv["t_mean"] + hmax,
+                   "bore_mm": c["d"], "bore_ok": c["d"] >= hole, "tilt_deg": tilt, "tilt_source": tilt_src, "tilt_need_fe_half_span_deg": sag,
+                   "tilt_need_side_deg": side, "tilt_need_combined_deg": comb, "pre_tilt_deg": (deg(flex[i]) - deg(ext[i])) / 2,
+                   "tilt_ok": None if tilt is None else tilt >= comb, "rating_ok": rating_ok, "rating": rating, "friction": fric}
+            rec["fails"] = [k for k, v in (("fit", rec["fits"]), ("height", rec["height_ok"]), ("bore", rec["bore_ok"]), ("tilt", rec["tilt_ok"]),
+                                           ("rating", rec["rating_ok"])) if v is not True]
+            rec["passes"] = not rec["fails"]
+            rows.append(rec)
+        out[name] = {"kind": c["kind"], "src": c["src"], "mu_pair": c["mu"], "mu_range": mu, "levels": rows,
+                     "levels_passing": [r["level"] for r in rows if r["passes"]],
+                     "levels_passing_but_bore": [r["level"] for r in rows if r["fails"] == ["bore"]]}
+    per_level = {lv["level"]: [nm for nm in out if out[nm]["levels"][i]["passes"]] for i, lv in enumerate(lvls)}
+    every = [nm for nm in out if len(out[nm]["levels_passing"]) == len(lvls)]
+    # rule (declared): most levels passing everything; ties: fewest failed checks summed over levels; then lower high-mu friction ratio
+    ranked = sorted(out, key=lambda nm: (-len(out[nm]["levels_passing"]), sum(len(r["fails"]) for r in out[nm]["levels"]),
+                                         max(r["friction"]["high"]["over_ring_moment_full"]["forward"] for r in out[nm]["levels"]), nm))
+    return {"candidates": out, "passing_per_level": per_level, "passing_every_level": every, "chosen": ranked[0],
+            "chosen_rule": "most levels passing every check; ties: fewest failed checks over the levels, then the lower high-mu friction ratio",
+            "chosen_flag": "passes every level" if ranked[0] in every else "least-bad: no catalogue pivot passes every check at every level",
+            "n_standing": n_st, "n_peak": n_pk}
+
+
+# ---------------------------------------------------------------------------------------------------------------- lever taper family
+
+def taper_layouts(mat, steps):
+    """Uniform to the matched (most tapered) layout: b_i(lam) = (1 - lam) b_u + lam b_i, front = rho b. b_u = the largest lever inside
+    every level's window (the matched layout's windows, which include the front-boss limits at its rho); if the windows share no value,
+    b_u is the value with the least largest violation (the middle of the gap) and every layout reports its violation."""
+    wins = mat["windows"]
+    lo_max = max(w[0] for w in wins)
+    hi_min = min(w[1] for w in wins)
+    if lo_max <= hi_min:
+        bu, viol0 = hi_min, 0.0
+    else:
+        bu, viol0 = (lo_max + hi_min) / 2, (lo_max - hi_min) / 2
+    out = []
+    for lam in steps:
+        b = [(1 - lam) * bu + lam * bm for bm in mat["back"]]
+        f = [mat["rho"] * x for x in b]
+        viol = max(max(w[0] - x, x - w[1], 0.0) for x, w in zip(b, wins))
+        out.append({"name": f"taper {lam:g}", "lam": lam, "rho": mat["rho"], "back": b, "front": f,
+                    "boss": [fi - (mat["front"][i] - mat["boss"][i]) for i, fi in enumerate(f)], "windows": wins, "pulley_rho": mat["rho"],
+                    "window_violation_mm": viol, "uniform_lever_mm": bu, "uniform_violation_mm": viol0, "fits_windows": viol <= 1e-9})
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------- areas and gates
+
+def print_areas(fam, lvls, fdat):
+    """Load-spreading areas on the print per level (mm2), by option, and which fit the body section. D: the disc's end ring (= the disc's
+    holed area); B: washers of 24 and 30 mm and the largest that fits (the inscribed circle), each less the sheaf hole; K: round 1's
+    24 mm flange (solid). The gate uses the largest option that fits at each level."""
+    bs = sl.body_sections()
+    hole = R2["sheaf_hole_mm"]
+    pg = R2["print_gate"]
+    out = {}
+    if fam == "D":
+        out["end ring (disc area)"] = {"area": [q["area_mm2"] for q in fdat["discs"]["discs"]], "fits": [True] * len(lvls)}
+    elif fam == "B":
+        for d in pg["areas_b_washer_mm"]:
+            out[f"washer {d:g} mm"] = {"area": [math.pi / 4 * (d * d - hole * hole)] * len(lvls),
+                                       "fits": [d <= bs[lv["level"]]["inscribed_mm"] for lv in lvls]}
+        out["washer, largest that fits"] = {"area": [math.pi / 4 * (bs[lv["level"]]["inscribed_mm"] ** 2 - hole * hole) for lv in lvls],
+                                            "diameter_mm": [bs[lv["level"]]["inscribed_mm"] for lv in lvls], "fits": [True] * len(lvls)}
+    else:
+        d = pg["k_flange_mm"]
+        out[f"flange {d:g} mm"] = {"area": [math.pi / 4 * d * d] * len(lvls), "fits": [d <= bs[lv["level"]]["inscribed_mm"] for lv in lvls]}
+    out["_body_section_area"] = [bs[lv["level"]]["area_mm2"] for lv in lvls]
+    best = []
+    for i in range(len(lvls)):
+        best.append(max(v["area"][i] for k, v in out.items() if not k.startswith("_") and v["fits"][i]))
+    out["_gate_area"] = best
+    return out
+
+
+def print_gate(n_st, n_pk, areas):
+    allow = sl.petg_allowable_mpa()
+    short = sl.petg_short_term_mpa() / R2["print_gate"]["short_term_factor"]
+    st = [n_st / a for a in areas]
+    pk = [n_pk / a for a in areas]
+    return {"standing_stress_max_mpa": max(st), "peak_stress_max_mpa": max(pk), "long_term_allowable_mpa": allow,
+            "short_term_allowable_mpa": short, "long_term_ok": max(st) <= allow, "short_term_ok": max(pk) <= short,
+            "standing_stress_mpa": st, "peak_stress_mpa": pk}
+
+
+# ---------------------------------------------------------------------------------------------------------------- held stiffness
+
+def held_stiffness(an, pre):
+    """Small-signal stiffness the gait controller feels with both shafts held, around upright standing (reference: M = standing moment,
+    x = 0). Rotation: block rotation = sum of the level angles under +/-1 N m added as (a) a pure couple between block and pelvis (the same
+    moment at every level) and (b) the walking p95 profile scaled to 1 N m at the lumbosacral joint; N m/deg = 1 / rotation. Axial: a
+    force on the block along the column, F = k D, with the levels free to tilt (static condensation of the solver's exact Hessian at the
+    reference: k = 1 / (e_D' H^-1 e_D) over the free coordinates), with every tendon taut there; and the joints alone (dN/dD)."""
+    m = an.models(pre)
+    out = {}
+    for axis in ("fe", "lat"):
+        col = m[axis]
+        m0 = col.m_st if axis == "fe" else np.zeros(an.n)
+        base = col.solve(m0, 0.0)
+        shape = walk_profile(an.rev, an.walk_nod_mode, axis, "p95", an.lvls)
+        shape = shape / abs(shape[-1])
+        rec = {"taut_at_reference": bool(np.all(base["T"] > 0))}
+        for lab, prof in (("couple", np.ones(an.n)), ("walking_profile", shape)):
+            for sgn, nm in ((1, "positive"), (-1, "negative")):
+                r = col.solve(m0 + sgn * 1000.0 * prof, 0.0, base["z"])
+                rec[f"{lab}_{nm}"] = 1.0 / abs(deg(r["sum"] - base["sum"]))
+        out[axis] = rec
+        if axis == "fe":
+            g, H, T, N = col.grad_hess(base["z"], m0, 0.0)
+            th = base["z"][:-1]
+            free = np.append(~((th <= col.lo + 1e-12) | (th >= col.hi - 1e-12)), True)
+            Hf = H[np.ix_(free, free)]
+            e = np.zeros(int(free.sum()))
+            e[-1] = 1.0
+            out["axial_all_taut_n_per_mm"] = float(1.0 / (e @ np.linalg.solve(Hf, e)))
+            out["axial_joints_alone_n_per_mm"] = float(col.axial.dN_dD(base["D"]))
+            out["axial_tendons_n_per_mm"] = float(np.sum(col.k * (T > 0)))
+    return {"held_stiffness_nm_per_deg": {"fe_couple": {"forward": out["fe"]["couple_positive"], "back": out["fe"]["couple_negative"]},
+                                          "fe_walking_profile": {"forward": out["fe"]["walking_profile_positive"], "back": out["fe"]["walking_profile_negative"]},
+                                          "side_couple": max(out["lat"]["couple_positive"], out["lat"]["couple_negative"]),
+                                          "side_couple_each_way": [out["lat"]["couple_positive"], out["lat"]["couple_negative"]],
+                                          "side_walking_profile": [out["lat"]["walking_profile_positive"], out["lat"]["walking_profile_negative"]],
+                                          "taut_at_reference": {"fe": out["fe"]["taut_at_reference"], "lat": out["lat"]["taut_at_reference"]}},
+            "held_axial_stiffness_n_per_mm": out["axial_all_taut_n_per_mm"], "axial_stiffness_joints_alone_n_per_mm": out["axial_joints_alone_n_per_mm"],
+            "axial_stiffness_tendons_sum_n_per_mm": out["axial_tendons_n_per_mm"]}
+
+
+# ---------------------------------------------------------------------------------------------------------------- one evaluated point
+
+def eval_point(an, pre, cab=None):
+    """Everything the sweep and the design points report at one preload: nods, shape, tensions, factors, squeezes."""
+    m = an.models(pre)
+    fe = m["fe"]
+    ld, un = an.nod(fe, an.gov)
+    ldm, unm = an.nod(fe, an.gov, 0.5 * an.flex.sum())
+    walk = []
+    for sgn in (1, -1):
+        r = fe.solve(sgn * walk_profile(an.rev, an.walk_nod_mode, "fe", "p95", an.lvls), 0.0, un["z"])
+        walk.append(deg(r["sum"] - un["sum"]))
+    rows, unl, side_rows, side_unl, wk = an.shape(pre)
+    wkb = [w for w in wk if w["bound"] == "p95"]
+    allrows = rows + side_rows + wkb
+    peak = {}
+    for r in allrows:
+        for nm, t in zip(r["names"], r["T"]):
+            peak[nm] = max(peak.get(nm, 0.0), t)
+    cab = cab or an.fdat.get("cables") or R2["cables"]
+    cc = cable_check(peak, R2["gates"]["combined_axis_factor"], cab=cab)
+    full_f = fe.x_for_total(np.zeros(an.n), float(an.flex.sum()) - 1e-7)
+    sl_ = summarise_shape(rows)
+    # walking p95 at the upright shaft position: levels driven onto a stop and the largest single-level swing from the unloaded column
+    on_stop, swing = 0, 0.0
+    base = {"fe": un["th"], "lat": np.zeros(an.n)}
+    for w in wkb:
+        th = np.radians(w["angles_deg"])
+        lo, hi = (-an.ext, an.flex) if w["axis"] == "fe" else (-an.lb, an.lb)
+        on_stop = max(on_stop, int(np.sum((th <= lo + 1e-7) | (th >= hi - 1e-7))))
+        swing = max(swing, float(np.max(np.abs(th - base[w["axis"]]))))
+    return {"preload": pre, "standing_squeeze_n": squeeze_of(pre), "peak_squeeze_n": max(r["N"] for r in allrows),
+            "lowest_squeeze_n": min(r["N"] for r in allrows),
+            "nod_gov_upright_deg": deg(ld["sum"] - un["sum"]), "nod_gov_mid_deg": deg(ldm["sum"] - unm["sum"]),
+            "nod_gov_largest_deg": max(abs(deg(ld["sum"] - un["sum"])), abs(deg(ldm["sum"] - unm["sum"]))),
+            "nod_walk_p95_deg": max(abs(w) for w in walk), "nod_walk_p95_signed_deg": walk,
+            "worst_level_error_deg": sl_["worst_deviation_deg"], "worst_level_error_case": sl_["case"], "worst_level_error_at": sl_["at"],
+            "largest_jump_deg": sl_["largest_jump_deg"], "largest_jump_share": sl_["largest_jump_share"], "jump_case": sl_["jump_case"],
+            "walk_p95_levels_on_stops_max": on_stop, "walk_p95_largest_level_swing_deg": deg(swing),
+            "unloaded_shape": summarise_shape(unl), "side_loaded": summarise_shape(side_rows), "side_unloaded": summarise_shape(side_unl),
+            "unloaded_full_bend_tension_n": dict(zip(fe.names, full_f["T"].tolist())),
+            "peak_tension_n": peak, "cable_factor_combined": {g: cc[g]["factor_on_break"] for g in cc}, "cables_pass": all(cc[g]["passes"] for g in cc),
+            "cable_factor_min_combined": min(v["factor_on_break"] for v in cc.values() if v["factor_on_break"] is not None),
+            "max_residual": max(r["residual"] for r in rows + unl + side_rows + side_unl + wkb + [ld, un, ldm, unm]),
+            "_rows": (rows, unl, side_rows, side_unl, wk)}
+
+
+def do_point(item):
+    """One sweep or design point: (tag, fam, layout, variant, quick, keyed estimates, what). Sizes G2 at p95 and evaluates the point."""
+    tag, fam, lay, var, quick, n_est = item
+    lvls = sl.levels(R2["first_moving_level"])
+    var = dict(var)
+    if fam == "D" and var.get("faces") == "keyed" and "sel" not in var:
+        var["sel"] = choose_keyed(lvls, lay["back"], *n_est)
+        if var["sel"] is None:
+            return tag, {"feasible": False, "note": "no keyed disc set passes on this layout"}
+    rho_p = lay["pulley_rho"]
+    fd = family(fam, lvls, lay, var)
+    if fam == "K":
+        pb, pf = paths([sl.rad(lv["flex_deg"]) for lv in lvls], fd["back"], fd["front"], np.array(fd["fe"]["c_pos"]), np.array(fd["fe"]["c_neg"]))
+        rho_p = -pf / pb
+    an = Analysis(lvls, fd, rho_p, quick)
+    pre = size_g2(an, bound_sets()["p95"], quick)
+    if pre is None:
+        return tag, {"feasible": True, "g2_sized": False}
+    ev = eval_point(an, pre)
+    ok, low_t, low_n = g2_check(an, pre, bound_sets()["p95"], early=False)
+    areas = print_areas(fam, lvls, fd)
+    pg = print_gate(ev["standing_squeeze_n"], ev["peak_squeeze_n"], areas["_gate_area"])
+    rows = ev.pop("_rows")
+    res = {"feasible": True, "g2_sized": True, **ev, "g2_lowest_tension_n": low_t, "print": {k: v for k, v in pg.items() if not isinstance(v, list)},
+           "fits_windows": lay.get("fits_windows", True), "window_violation_mm": lay.get("window_violation_mm", 0.0)}
+    if var.get("full"):
+        res["detail"] = design_detail(fam, lvls, lay, fd, an, pre, rows, areas, var)
+    return tag, res
+
+
+def design_detail(fam, lvls, lay, fd, an, pre, rows, areas, var):
+    """Extra outputs at a family's design point: shape rows, drive, held stiffness, sizing per reversal bound, data for retention.py and
+    the family checks (keyed discs, catalogue pivots)."""
+    rws, unl, side_rows, side_unl, wk = rows
+    out = {"layout": {k: lay[k] for k in ("name", "back", "front", "rho", "pulley_rho") if k in lay}, "levers": {"back": fd["back"], "front": fd["front"], "side": fd["side"]},
+           "drive": drive(an, pre, rws), "rows": rws, "side_rows": side_rows}
+    out.update(held_stiffness(an, pre))
+    sizing = {}
+    for b, keys in bound_sets().items():
+        p = size_g2(an, keys, an.quick)
+        sizing[b] = None if p is None else {"preload": p, "standing_squeeze_n": squeeze_of(p)}
+    out["sizing_by_bound"] = sizing
+    fe = an.models(pre)["fe"]
+    n_st = squeeze_of(pre)
+    if fam == "K":
+        a = np.asarray(fd["hertz"])
+        joint_sq = (a * n_st ** (2 / 3)).tolist()
+        joint_c = (a * (2 / 3) * n_st ** (-1 / 3)).tolist()
+    elif fam == "D":
+        joint_c = [1 / q["k_axial"] for q in fd["discs"]["discs"]]
+        joint_sq = [n_st * c for c in joint_c]
+    else:
+        joint_c = [0.0] * an.n
+        joint_sq = [0.0] * an.n
+    cab = {g: v for g, v in (fd.get("cables") or R2["cables"]).items() if not g.startswith("_")}
+    pc = fd.get("print_compliance", fd["axial_c1"])
+    out["retention_inputs"] = {"levels": [lv["level"] for lv in lvls], "pitch_mm": [pitch(lvls, i) for i in range(an.n)],
+                               "disc_space_mm": [lv["t_mean"] for lv in lvls], "joint_compliance_mm_per_kn": [1000 * c for c in joint_c],
+                               "print_compliance_mm_per_kn": [1000 * c for c in pc], "joint_squash_standing_mm": joint_sq,
+                               "column_axial_stiffness_n_per_mm": float(fe.axial.dN_dD(0.0)),
+                               "group_stiffness_n_per_mm": {"back": float(fe.k[0]), "front": float(fe.k[1]), "side": float(fe.k[2])},
+                               "group_cables": cab, "preload": pre, "standing_squeeze_n": n_st,
+                               "areas_mm2": {k: v for k, v in areas.items() if not k.startswith("_")}, "body_section_area_mm2": areas["_body_section_area"],
+                               "gate_area_mm2": areas["_gate_area"]}
+    if fam == "D" and fd["discs"].get("faces") == "keyed":
+        out["disc_checks"] = keyed_checks(an, pre, rws, side_rows, wk)
+        out["torsion_nm_per_rad"] = [r["torsion_nm_per_rad"] for r in out["disc_checks"]]
+        out["discs_rule"] = fd["discs"]["rule"]
+        out["discs_share_error"] = fd["discs"]["share_error"]
+    if fam == "B":
+        peak = max(r["N"] for r in rws + side_rows + [w for w in wk if w["bound"] == "p95"])
+        out["pivot_catalogue"] = pivot_catalogue(lvls, n_st, peak, fd["ring"])
+        out["ring"] = {k: (list(map(float, v)) if hasattr(v, "__len__") else v) for k, v in fd["ring"].items()}
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------- selection and gates
+
+def select_design(points):
+    """Sweep selection rule, declared before running ([design], the dispatch's rule plus the window fit):
+      1. candidates: G2 sized on the grid (p95, every mode), every cable factor >= 4 with the 1.12 combined-axis factor (G5 cables), the
+         peak print stress within the short-term strength / 1.5 (G5 short-term), levers inside every window (G4: a layout that violates
+         a window cannot be built);
+      2. if any candidate also meets the long-term print allowable at standing, only those; otherwise that check is dropped from the
+         selection and reported as a failed gate;
+      3. among them the least max(|nod gov| / 3.0, nod walk p95 / 1.0) (nod gov = the larger of upright and mid-range); ties: the smaller
+         |worst loaded level error|, then the tag;
+      4. if no point passes 1, the same score over every G2-sized point, flagged least-bad."""
+    g = R2["gates"]
+
+    def score(p):
+        return max(p["nod_gov_largest_deg"] / g["nod_governing_max_deg"], p["nod_walk_p95_deg"] / g["nod_walk_max_deg"])
+    sized = {t: p for t, p in points.items() if p.get("g2_sized")}
+    base = {t: p for t, p in sized.items() if p["cables_pass"] and p["print"]["short_term_ok"] and p["fits_windows"]}
+    lt = {t: p for t, p in base.items() if p["print"]["long_term_ok"]}
+    if lt:
+        use, note = lt, "G2, G5 (cables, short-term and long-term print) and fit"
+    elif base:
+        use, note = base, "G2, G5 cables and short-term print, fit; no point meets the long-term print allowable (dropped, gate failed)"
+    else:
+        use, note = sized, "least-bad: no point passes G2 + G5 cables + short-term print + fit"
+    if not use:
+        return None
+    tag = min(use, key=lambda t: (round(score(use[t]), 9), round(abs(use[t]["worst_level_error_deg"]), 9), t))
+    both = sorted(t for t, p in use.items() if score(p) <= 1.0)
+    return {"chosen": tag, "score": score(use[tag]), "candidate_set": note, "candidates": sorted(use),
+            "points_meeting_both_nod_bars": both, "any_point_meets_both_nod_bars": bool([t for t, p in sized.items() if score(p) <= 1.0])}
+
+
+def gates_for(name, dp, extra):
+    """G2 and G5 at one family design point, each with the numbers behind it."""
+    gmin = R2["gates"]["cable_factor_min"]
+    g2 = {"pass": bool(dp.get("g2_sized")), "bound": "p95, every walking mode, both axes and signs"}
+    if not dp.get("g2_sized"):
+        return {"G2": g2, "G5": {"pass": False, "note": "no G2 preload on the grid"}}
+    g2.update({"preload": dp["preload"], "standing_squeeze_n": dp["standing_squeeze_n"], "lowest_tension_in_walking_n": dp["g2_lowest_tension_n"]})
+    pr = dp["print"]
+    comp = {"cables": {"pass": dp["cables_pass"], "min_factor_x1_12": dp["cable_factor_min_combined"], "required": gmin},
+            "print_long_term_petg": {"pass": pr["long_term_ok"], "standing_stress_max_mpa": pr["standing_stress_max_mpa"], "allowable_mpa": pr["long_term_allowable_mpa"]},
+            "print_short_term_petg": {"pass": pr["short_term_ok"], "peak_stress_max_mpa": pr["peak_stress_max_mpa"], "allowable_mpa": pr["short_term_allowable_mpa"]}}
+    comp.update(extra)
+    return {"G2": g2, "G5": {"pass": all(v["pass"] for v in comp.values()), "components": comp}}
+
+
+def do_any(item):
+    kind = item[0]
+    if kind == "variant":
+        return kind, do_variant(item[1])
+    return kind, do_point(item[1])
+
+
+def run(quick=False):
+    first = R2["first_moving_level"]
+    lvls = sl.levels(first)
+    mat, r1, vs = variants(lvls)
+    out = {"schema": "dg-006-column/2", "levels_file": sl.LEVELS.relative_to(sl.PKG.parents[2]).as_posix(), "first_moving_level": first,
+           "levels": [lv["level"] for lv in lvls], "quick": quick,
+           "constants": {"column_length_mm": column_length(lvls), "tendon_length_mm": column_length(lvls) + R2["drive_run_mm"],
+                         "group_stiffness_n_per_mm": {g: group_stiffness(R2["cables"][g], column_length(lvls) + R2["drive_run_mm"]) for g in ("back", "front", "side")},
+                         "breaking_load_n": {g: group_mbl(R2["cables"][g]) for g in ("back", "front", "side")},
+                         "standing_moment_nm": standing(lvls), "governing_moment_nm": next(p for lab, _, p in fe_cases(lvls) if lab.startswith("governing")),
+                         "side_governing_moment_nm": max(lat_cases(lvls), key=lambda c: c[2][-1])[2],
+                         "petg_long_term_allowable_mpa": {"23c": sl.petg_allowable_mpa(), "45c": sl.petg_allowable_mpa("creep_45c"),
+                                                          "23c_table12": sl.petg_allowable_mpa("creep_23c_table12")},
+                         "petg_short_term_gate_mpa": sl.petg_short_term_mpa() / R2["print_gate"]["short_term_factor"]},
+           "layouts": {"ratio-matched": mat, "round 1 (unmatched)": r1}, "variants": {}}
+    # D_keyed: the disc set on the matched layout (fixed point between discs and squeeze)
+    sel, hist = keyed_select(lvls, mat, quick)
+    out["D_keyed_selection"] = {**hist, "options_passing_per_level": sel["options_passing_per_level"] if sel else None,
+                                "estimates_n": sel["estimates_n"] if sel else None, "strict": sel["strict"] if sel else None,
+                                "failing_levels": sel["failing_levels"] if sel else None, "walk_tilt_estimate_deg": sel["walk_tilt_estimate_deg"] if sel else None,
+                                "best_option_per_level_without_share_match": sel["best_option_per_level_without_share_match"] if sel else None}
+    n_est = (sel["estimates_n"]["standing"], sel["estimates_n"]["peak"], [tuple(map(math.radians, x)) for x in sel["walk_tilt_estimate_deg"]])
+    keyed_name = "D_keyed matched, keyed faces, largest area"
+    vs = vs + [(keyed_name, "D", mat, {"faces": "keyed", "sel": sel})]
+    # the sweep: taper x joint stiffness, D_keyed and B
+    steps = SWP["taper_steps"] if not quick else [0.0, 1.0]
+    lays = taper_layouts(mat, steps)
+    out["taper_layouts"] = lays
+    scales = SWP["stiffness_scale"] if not quick else [1.0]
+    tfull = SWP["b_t_full_n"] if not quick else [SWP["b_t_full_n"][0]]
+    pts = []
+    for lay in lays:
+        for s in scales:
+            pts.append((f"D_keyed|{lay['name']}|x{s:g}", "D", lay, {"faces": "keyed", "kj_scale": s}, quick, n_est))
+        for t in tfull:
+            pts.append((f"B|{lay['name']}|T_full {t:g}", "B", lay, {"t_full": t}, quick, None))
+    k34 = {g: {**R2["cables"][g], "count": 3} for g in ("back", "front", "side")}
+    fixed = [("design|D_unbonded", "D", mat, {"faces": "free-slip", "rule": "least-squash", "full": True}, quick, None),
+             ("design|K", "K", r1, {"full": True}, quick, None),
+             ("design|K_3x4", "K", r1, {"full": True, "cables": k34}, quick, None)]
+    items = [("variant", (name, fam, lay, var, quick)) for name, fam, lay, var in vs] + [("point", p) for p in pts + fixed]
+    done = pool_map(do_any, items)
+    sweep, designs = {}, {}
+    for kind, (name, v) in done:
+        if kind == "variant":
+            out["variants"][name] = v
+        elif name.startswith("design|"):
+            designs[name[7:]] = v
+        else:
+            sweep[name] = v
+    out["sweep"] = {"points": sweep, "rule": select_design.__doc__.strip()}
+    chosen = {}
+    for fam in ("D_keyed", "B"):
+        sel_ = select_design({t: p for t, p in sweep.items() if t.startswith(fam + "|")})
+        out["sweep"][f"selection_{fam}"] = sel_
+        chosen[fam] = sel_["chosen"] if sel_ else None
+    items = []
+    for fam, tag in chosen.items():
+        if tag is None:
+            continue
+        _, lname, sc = tag.split("|")
+        lay = next(x for x in lays if x["name"] == lname)
+        if fam == "D_keyed":
+            items.append(("point", ("design|D_keyed", "D", lay, {"faces": "keyed", "kj_scale": float(sc[1:]), "full": True}, quick, n_est)))
+        else:
+            items.append(("point", ("design|B", "B", lay, {"t_full": float(sc.split()[1]), "full": True}, quick, None)))
+    for kind, (name, v) in pool_map(do_any, items):
+        designs[name[7:]] = v
+    # D_unbonded failure search at its own G2-sized squeezes
+    du = designs["D_unbonded"]
+    out["D_unbonded"] = unbonded_search(lvls, du["standing_squeeze_n"], du["lowest_squeeze_n"], du["peak_squeeze_n"])
+    for nm, dp in designs.items():
+        if dp.get("detail"):
+            dp["design_from_sweep"] = chosen.get(nm)
+    out["design_points"] = designs
+    # gates
+    gates = {}
+    for nm, dp in sorted(designs.items()):
+        extra = {}
+        det = dp.get("detail", {})
+        if nm == "D_keyed" and det.get("disc_checks"):
+            dc = det["disc_checks"]
+            extra["disc_strain"] = {"pass": all(r["static_ok"] and r["governing_ok"] and r["walking_ok"] for r in dc),
+                                    "worst_static_over_limit": max(r["static_strain"] / r["static_limit"] for r in dc),
+                                    "worst_governing_over_limit": max(r["governing_strain"] / r["limit_016hz"] for r in dc),
+                                    "worst_walking_over_limit": max(r["walking_strain"] / r["limit_032hz"] for r in dc),
+                                    "largest_tensile_edge_strain": max(r["tensile_edge_strain"] for r in dc)}
+        if nm == "D_unbonded":
+            lv_ = out["D_unbonded"]["levels"]
+            extra["disc_strain"] = {"pass": out["D_unbonded"]["every_level_passes"], "worst_miss": max(r["best"]["miss"] for r in lv_),
+                                    "at": max(lv_, key=lambda r: r["best"]["miss"])["level"]}
+        if nm == "B" and det.get("pivot_catalogue"):
+            pc = det["pivot_catalogue"]
+            ch = pc["candidates"][pc["chosen"]]
+            extra["pivot_rating"] = {"pass": all(r["rating_ok"] for r in ch["levels"]), "pivot": pc["chosen"],
+                                     "rating": ch["levels"][0]["rating"]}
+        gates[nm] = gates_for(nm, dp, extra)
+        if nm == "B" and det.get("pivot_catalogue"):
+            pc = det["pivot_catalogue"]
+            gates[nm]["G4_pivot_fit"] = {"pass": bool(pc["passing_every_level"]), "passing_every_level": pc["passing_every_level"],
+                                         "passing_per_level": pc["passing_per_level"], "least_bad": pc["chosen"]}
+        if nm == "D_keyed" and dp.get("design_from_sweep", "").endswith(("x2", "x4")):
+            gates[nm]["note"] = ("design point uses a tilt-stiffness scale above x1: no disc in the option space was chosen for it; the disc strains "
+                                 "are those of the x1 disc set under the solved angles")
+        if nm.startswith("K"):
+            gates[nm]["G5"]["not_checked"] = "crown contact stress not recomputed in this pass (round 1's figures stand)"
+    out["gates"] = gates
+    return out
+
+
+def pool_map(fn, items):
+    workers = max(1, min(len(items), os.cpu_count() or 1))
+    if workers > 1:
+        with multiprocessing.get_context("spawn").Pool(workers) as pool:
+            return pool.map(fn, items, chunksize=1)          # map keeps the input order: the output does not depend on the workers
+    return [fn(it) for it in items]
 
 
 # ================================================================================================================ tables
@@ -1578,7 +2383,9 @@ def tables(o):
                      f"(lever part {fmt(pm['loaded']['lever_part_mm'][0], 3)} to {fmt(pm['loaded']['lever_part_mm'][1], 3)}, second-order part "
                      f"{fmt(pm['loaded']['second_order_part_mm'][0], 2)} to {fmt(pm['loaded']['second_order_part_mm'][1], 2)}).")
             L.append("")
-        if "disc_checks" in v:
+        if "keyed_checks" in v:
+            L += keyed_table(v["keyed_checks"], f"Keyed discs at this variant's design preload ({v['discs']['rule']}; share error {fmt(100 * v['discs']['share_error'], 0)} %)")
+        elif "disc_checks" in v:
             L.append(f"### Discs ({v['discs']['rule']}, {v['discs']['faces']} faces; share error {fmt(100 * v['discs']['share_error'], 0)} %, closure squeeze {fmt(v['discs']['closure_squeeze_n'], 0)} N)")
             L.append("")
             L += table(["Level", "Hardness", "Scale", "t mm", "Area mm2", "k axial N/mm", "k bend N m/deg", "Closure N", "Closed standing", "Closed lowest",
@@ -1593,7 +2400,7 @@ def tables(o):
                          fmt(c["squash_change_with_mm"], 3)] for c in v["core_sleeve"]])
             L.append("")
         if "friction" in v:
-            L.append("### Pivot friction against the ring (B)")
+            L.append("### Pivot friction against the ring (B; FIRST-PASS PLACEHOLDER mu 0.08, ball radius 9 mm: superseded by the catalogue section)")
             L.append("")
             L += table(["Level", "Ring k fwd N m/deg", "Ring moment full fwd", "Friction standing", "Stick band fwd deg", "back", "side", "Friction / ring, fwd", "back", "side",
                         "Friction peak", "Friction / ring at peak, fwd"],
@@ -1625,7 +2432,200 @@ def tables(o):
             L.append("")
             L.append(m["constant_ratio_algebra"])
             L.append("")
+    L += tables_second_pass(o)
     return "\n".join(L) + "\n"
+
+
+def tag_order(tag):
+    """Sweep tags 'family|taper lam|scale' in numeric order."""
+    fam, lay, sc = tag.split("|")
+    return (fam, float(lay.split()[1]), float(sc.replace("x", "").replace("T_full", "")))
+
+
+def keyed_table(dc, title):
+    L = [f"### {title}", ""]
+    L += table(["Level", "Hardness", "Scale", "Pocket", "t mm", "Area mm2", "k axial N/mm", "k fe N m/deg", "k side N m/deg", "Torsion N m/rad",
+                "Static strain", "limit", "Gov strain (0.16 Hz)", "limit", "Walk strain (0.32 Hz)", "limit", "Tensile edge", "flag",
+                "Print MPa standing", "peak"],
+               [[r["level"], r["hardness"], fmt(r["footprint_scale"], 1), fmt(r["pocket_each_side_mm"], 0), fmt(r["t_mm"]), fmt(r["area_mm2"], 0),
+                 fmt(r["k_axial_n_per_mm"], 0), fmt(r["k_fe_nm_per_deg"], 2), fmt(r["k_lb_nm_per_deg"], 2), fmt(r["torsion_nm_per_rad"], 1),
+                 fmt(r["static_strain"], 3), fmt(r["static_limit"], 2), fmt(r["governing_strain"], 3), fmt(r["limit_016hz"], 2),
+                 fmt(r["walking_strain"], 3), fmt(r["limit_032hz"], 2), fmt(r["tensile_edge_strain"], 3), "FLAG" if r["tensile_flag"] else "-",
+                 fmt(r["stress_standing_mpa"], 1), fmt(r["stress_peak_mpa"], 1)] for r in dc])
+    L.append("")
+    return L
+
+
+def tables_second_pass(o):
+    L = ["# Second pass", ""]
+    c = o["constants"]
+    pa = c["petg_long_term_allowable_mpa"]
+    L.append(f"Sourced constants (r2.sourced, all fetch-summary): 4 mm 7x19 316 breaking load {fmt(c['breaking_load_n']['side'] / 1000, 2)} kN per cable "
+             f"(S3i; Hobson 9.10, galvanized 10.25); PETG long-term allowable (total strain 1 % at 10^4 h, Romeijn 2022 creep law) {fmt(pa['23c'], 2)} MPa at 23 C "
+             f"({fmt(pa['23c_table12'], 2)} with the paper's Table 12 row), {fmt(pa['45c'], 2)} MPa at 45 C; short-term gate across the layers "
+             f"{fmt(c['petg_short_term_gate_mpa'], 1)} MPa (20.0 / 1.5).")
+    L.append("")
+    # D_unbonded
+    du = o.get("D_unbonded")
+    if du:
+        L.append(f"## D_unbonded: whole option space at the G2-sized squeezes (standing {fmt(du['n_standing'], 0)} N, lowest {fmt(du['n_lowest'], 0)} N, "
+                 f"peak {fmt(du['n_peak'], 0)} N)")
+        L.append("")
+        L.append("Best option per level (least max of closure, static and edge ratios; <= 1 passes all three; share match not imposed). "
+                 f"Every level passes: {fmt(du['every_level_passes'])}.")
+        L.append("")
+        rows = []
+        for r in du["levels"]:
+            b = r["best"]
+            rows.append([r["level"], b["faces"], b["hardness"], fmt(b["footprint_scale"], 1), fmt(b["t_mm"]), fmt(b["area_mm2"], 0), fmt(b["closure_ratio"], 2),
+                         fmt(b["static_strain"], 3), fmt(b["static_limit"], 2), fmt(b["edge_strain"], 3), fmt(b["dynamic_limit"], 2), fmt(b["miss"], 2),
+                         fmt(b["t_needed_closed_and_static_mm"], 1), fmt(r["t_available_mm"], 1), fmt(r["free-slip"]["miss"], 2), fmt(r["bonded-formula"]["miss"], 2)])
+        L += table(["Level", "Faces", "Hardness", "Scale", "t mm", "Area mm2", "Closure ratio", "Static strain", "limit", "Edge strain", "limit", "Miss",
+                    "t needed mm", "t available mm", "Miss free-slip", "Miss bonded-formula"], rows)
+        L.append("")
+    ks = o.get("D_keyed_selection")
+    if ks:
+        L.append(f"## D_keyed: disc selection on the matched layout (converged {fmt(ks['converged'])}; options passing the pre-solve checks per level "
+                 f"{ks['options_passing_per_level']})")
+        L.append("")
+        L += table(["Round", "Standing squeeze", "Peak squeeze", "Set (hardness, scale, pocket)"],
+                   [[str(h["round"]), fmt(h["standing_squeeze_n"], 0), fmt(h["peak_squeeze_n"], 0), "; ".join(f"{x[0]} {x[1]:g} {x[2]:g}" for x in h["set"])]
+                    for h in ks["history"]])
+        L.append("")
+        if ks.get("best_option_per_level_without_share_match"):
+            L.append("Best keyed option per level with no share match (largest of static, governing and walking strain over its limit; walking tilt "
+                     "estimates from the last round):")
+            L.append("")
+            L += table(["Level", "Hardness", "Scale", "Pocket", "Largest ratio", "Static", "Governing (0.16 Hz)", "Walking (0.32 Hz)", "Walk tilt fe / side deg"],
+                       [[r["level"], r["hardness"], fmt(r["footprint_scale"], 1), fmt(r["pocket_each_side_mm"], 0), fmt(r["ratio"], 2), fmt(r["static"], 2),
+                         fmt(r["governing"], 2), fmt(r["walking"], 2), f"{fmt(w[0], 2)} / {fmt(w[1], 2)}"]
+                        for r, w in zip(ks["best_option_per_level_without_share_match"], ks["walk_tilt_estimate_deg"])])
+            L.append("")
+    # taper layouts
+    L.append("## Lever taper family (sweep)")
+    L.append("")
+    lays = o.get("taper_layouts", [])
+    if lays:
+        L.append(f"Uniform lever {fmt(lays[0]['uniform_lever_mm'])} mm; the windows share no value: largest violation {fmt(lays[0]['uniform_violation_mm'], 2)} mm "
+                 "at the uniform end." if lays[0]["uniform_violation_mm"] > 0 else f"Uniform lever {fmt(lays[0]['uniform_lever_mm'])} mm fits every window.")
+        L.append("")
+        L += table(["Layout"] + o["levels"] + ["Window violation mm"],
+                   [[x["name"]] + [fmt(b) for b in x["back"]] + [fmt(x["window_violation_mm"], 2)] for x in lays])
+        L.append("")
+    sw = o.get("sweep", {})
+    pts = sw.get("points", {})
+    if pts:
+        L.append("### Sweep points (each at its own G2 sizing, p95 every mode)")
+        L.append("")
+        rows = []
+        for tag in sorted(pts, key=tag_order):
+            p = pts[tag]
+            if not p.get("g2_sized"):
+                rows.append([tag] + ["no G2 preload"] + ["-"] * 16)
+                continue
+            pr = p["preload"]
+            cf = p["cable_factor_combined"]
+            rows.append([tag, f"{fmt(pr['back'], 0)} / {fmt(pr['front'], 0)} / {fmt(pr['side'], 0)}", fmt(p["standing_squeeze_n"], 0), fmt(p["peak_squeeze_n"], 0),
+                         fmt(p["nod_gov_upright_deg"], 2), fmt(p["nod_gov_mid_deg"], 2), fmt(p["nod_walk_p95_deg"], 2), fmt(p["worst_level_error_deg"], 2),
+                         f"{p['worst_level_error_case']} {p['worst_level_error_at']}", fmt(p["largest_jump_deg"], 2), f"{fmt(p['unloaded_full_bend_tension_n']['back'], 0)} / {fmt(p['unloaded_full_bend_tension_n']['front'], 0)}",
+                         " / ".join(fmt(p["peak_tension_n"].get(g), 0) for g in ("back", "front", "left")),
+                         " / ".join(fmt(cf.get(g), 1) for g in ("back", "front", "left")), fmt(p["print"]["standing_stress_max_mpa"], 1),
+                         fmt(p["print"]["peak_stress_max_mpa"], 1), fmt(p["window_violation_mm"], 1), str(p["walk_p95_levels_on_stops_max"]),
+                         fmt(p["walk_p95_largest_level_swing_deg"], 2)])
+        L += table(["Point", "Preload b / f / s", "Standing squeeze", "Peak squeeze", "Nod gov upright", "Nod gov mid", "Nod walk p95", "Worst level error",
+                    "Case", "Largest jump", "Unloaded full-bend T back / front", "Peak T b / f / s", "Factor x1.12 b / f / s", "Print standing MPa", "Print peak MPa",
+                    "Window violation mm", "Walk p95: levels on a stop", "Walk p95: largest level swing"], rows)
+        L.append("")
+        L.append("D_keyed x2 and x4 scale the chosen discs' tilt stiffness only (axial and torsion unchanged); no disc in the option space was "
+                 "chosen to realise them. B's T_full sets the ring stiffness by k = T_full x lever / range; the ring's own strain is not checked.")
+        L.append("")
+        for fam in ("D_keyed", "B"):
+            s_ = sw.get(f"selection_{fam}")
+            if s_:
+                L.append(f"Selection {fam}: **{s_['chosen']}** (score max(|nod gov|/3, nod walk/1) = {fmt(s_['score'], 2)}); candidate set: {s_['candidate_set']}. "
+                         f"Points meeting both nod bars among the candidates: {', '.join(s_['points_meeting_both_nod_bars']) or 'none'}; "
+                         f"any G2-sized point meeting both: {fmt(s_['any_point_meets_both_nod_bars'])}.")
+                L.append("")
+    # design points
+    dps = o.get("design_points", {})
+    if dps:
+        L.append("## Family design points")
+        L.append("")
+        rows = []
+        for nm in sorted(dps):
+            p = dps[nm]
+            if not p.get("g2_sized"):
+                rows.append([nm, "no G2 preload"] + ["-"] * 14)
+                continue
+            d = p.get("detail", {})
+            hs = d.get("held_stiffness_nm_per_deg", {})
+            pr = p["preload"]
+            rows.append([nm, d.get("layout", {}).get("name", "-"), f"{fmt(pr['back'], 0)} / {fmt(pr['front'], 0)} / {fmt(pr['side'], 0)}",
+                         fmt(p["standing_squeeze_n"], 0), fmt(p["peak_squeeze_n"], 0), fmt(p["nod_gov_upright_deg"], 2), fmt(p["nod_gov_mid_deg"], 2),
+                         fmt(p["nod_walk_p95_deg"], 2), fmt(p["worst_level_error_deg"], 2), fmt(p["largest_jump_deg"], 2),
+                         " / ".join(fmt(p["cable_factor_combined"].get(g), 1) for g in ("back", "front", "left")),
+                         f"{fmt(hs.get('fe_couple', {}).get('forward'), 1)} / {fmt(hs.get('side_couple'), 1)}",
+                         f"{fmt(d.get('held_axial_stiffness_n_per_mm'), 0)} / {fmt(d.get('axial_stiffness_joints_alone_n_per_mm'), 0)}",
+                         " / ".join(fmt((d.get("sizing_by_bound", {}).get(b) or {}).get("standing_squeeze_n"), 0) for b in ("p95", "max", "hold_pitch")),
+                         fmt(p["print"]["standing_stress_max_mpa"], 1), fmt(p["print"]["peak_stress_max_mpa"], 1)])
+        L += table(["Family", "Layout", "Preload b / f / s", "Standing squeeze", "Peak squeeze", "Nod gov upright", "Nod gov mid", "Nod walk p95",
+                    "Worst level error", "Largest jump", "Factor x1.12 b / f / s", "Held N m/deg fe / side (couple)", "Axial N/mm all taut / joints",
+                    "Standing squeeze sized p95 / max / hold_pitch", "Print standing MPa", "Print peak MPa"], rows)
+        L.append("")
+        kd = dps.get("D_keyed", {}).get("detail", {})
+        if kd.get("disc_checks"):
+            L += keyed_table(kd["disc_checks"], f"D_keyed design point discs ({kd['discs_rule']}; share error {fmt(100 * kd['discs_share_error'], 0)} %)")
+        bd = dps.get("B", {}).get("detail", {})
+        if bd.get("pivot_catalogue"):
+            pc = bd["pivot_catalogue"]
+            L.append(f"### B: catalogue pivots at the B design point (standing {fmt(pc['n_standing'], 0)} N, peak {fmt(pc['n_peak'], 0)} N, ring T_full "
+                     f"{fmt(bd['ring']['t_full_n'], 0)} N)")
+            L.append("")
+            L.append(f"Passing every check at every level: {', '.join(pc['passing_every_level']) or 'none'}. Chosen for the record: {pc['chosen']} ({pc['chosen_flag']}).")
+            L.append("")
+            rows = []
+            for nm, cnd in pc["candidates"].items():
+                lv_ = cnd["levels"]
+                fails = {}
+                for r in lv_:
+                    for f in r["fails"]:
+                        fails[f] = fails.get(f, 0) + 1
+                fr_lo = [r["friction"]["low"]["over_ring_moment_full"]["forward"] for r in lv_]
+                fr_hi = [r["friction"]["high"]["over_ring_moment_full"]["forward"] for r in lv_]
+                sb_lo = [r["friction"]["low"]["stick_band_deg"]["forward"] for r in lv_]
+                sb_hi = [r["friction"]["high"]["stick_band_deg"]["forward"] for r in lv_]
+                rows.append([nm, cnd["kind"], f"{cnd['mu_range'][0]:g} to {cnd['mu_range'][1]:g}", ", ".join(cnd["levels_passing"]) or "none",
+                             "; ".join(f"{k} {v}" for k, v in sorted(fails.items())) or "-", fmt(lv_[0]["bore_mm"], 0),
+                             f"{fmt(lv_[0]['tilt_deg'], 1)} ({lv_[0]['tilt_source']})", fmt(lv_[0]["needs_mm"], 0),
+                             f"{fmt(min(fr_lo), 2)} to {fmt(max(fr_hi), 2)}", f"{fmt(min(sb_lo), 1)} to {fmt(max(sb_hi), 1)}",
+                             fmt(lv_[0]["rating"].get("margin"), 1) if lv_[0]["rating"].get("margin") is not None else "wrong type"])
+            L += table(["Pivot", "Kind", "mu (sourced)", "Levels passing all", "Failed checks (levels)", "Bore mm", "Tilt deg", "Needs dia mm",
+                        "Friction / ring moment, fwd, low mu to high mu", "Stick band fwd deg", "Rating margin at peak"], rows)
+            L.append("")
+            L += table(["Level", "Inscribed mm", "Tilt need fe half-span / side / combined deg", "Pre-tilt deg", "Height available mm"],
+                       [[r["level"], fmt(r["inscribed_mm"]), f"{fmt(r['tilt_need_fe_half_span_deg'], 2)} / {fmt(r['tilt_need_side_deg'], 2)} / "
+                         f"{fmt(r['tilt_need_combined_deg'], 2)}", fmt(r["pre_tilt_deg"], 2), fmt(r["height_available_mm"])]
+                        for r in pc["candidates"][pc["chosen"]]["levels"]])
+            L.append("")
+    g = o.get("gates")
+    if g:
+        L.append("## Gates at the family design points")
+        L.append("")
+        rows = []
+        for nm in sorted(g):
+            x = g[nm]
+            g5 = x["G5"]
+            comp = g5.get("components", {})
+            rows.append([nm, fmt(x["G2"]["pass"]), fmt(x["G2"].get("lowest_tension_in_walking_n"), 0), fmt(g5["pass"]),
+                         fmt(comp.get("cables", {}).get("min_factor_x1_12"), 2),
+                         f"{fmt(comp.get('print_long_term_petg', {}).get('standing_stress_max_mpa'), 1)} vs {fmt(comp.get('print_long_term_petg', {}).get('allowable_mpa'), 2)}",
+                         f"{fmt(comp.get('print_short_term_petg', {}).get('peak_stress_max_mpa'), 1)} vs {fmt(comp.get('print_short_term_petg', {}).get('allowable_mpa'), 1)}",
+                         "; ".join(f"{k}: {fmt(v['pass'])}" for k, v in comp.items() if k not in ("cables", "print_long_term_petg", "print_short_term_petg")) or "-",
+                         g5.get("not_checked", "-")])
+        L += table(["Family", "G2", "Lowest walking tension N", "G5", "Least cable factor x1.12", "Print standing MPa vs allowable", "Print peak MPa vs yield/1.5",
+                    "Other G5 parts", "Not checked"], rows)
+        L.append("")
+    return L
 
 
 def dumps(obj, ind=0):
@@ -1650,14 +2650,18 @@ def main(argv=None):
     a = ap.parse_args(argv)
     raw = run(quick=a.quick)
     worst = max([v.get("max_residual_grid", 0) for v in raw["variants"].values()] +
-                [v.get("design", {}).get("max_residual", 0) for v in raw["variants"].values()], default=0)
+                [v.get("design", {}).get("max_residual", 0) for v in raw["variants"].values()] +
+                [p.get("max_residual", 0) for p in raw["sweep"]["points"].values()] +
+                [p.get("max_residual", 0) for p in raw["design_points"].values()], default=0)
     raw["largest_equilibrium_residual_relative"] = float(f"{worst:.1e}")
     out = rnd(raw)
     out["largest_equilibrium_residual_relative"] = raw["largest_equilibrium_residual_relative"]
     d = Path(a.out) if a.out else sl.DATA
     d.mkdir(parents=True, exist_ok=True)
-    (d / "column.json").write_text(dumps(out) + "\n", encoding="utf-8")
-    (d / "column_tables.md").write_text(tables(out), encoding="utf-8")
+    for name, text in (("column.json", dumps(out) + "\n"), ("column_tables.md", tables(out))):
+        tmp = d / (name + ".tmp")                          # other scripts read these files: write a temp file and rename
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, d / name)
     print(f"column.json and column_tables.md written to {d} ({len(out['variants'])} variants, largest equilibrium residual {worst:.1e})")
 
 

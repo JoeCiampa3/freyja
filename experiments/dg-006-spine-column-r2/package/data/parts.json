@@ -1,0 +1,1494 @@
+{
+ "addons": {
+  "K_wiring_conduit_outside_spine": {
+   "rows": [
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 9.0,
+     "name": "16 mm conduit, 300 mm",
+     "note": "volume moved into the thorax 60.3 cm3",
+     "process": "bought (cut to length)",
+     "src": "[design] dispatch (16 mm conduit, about 300 mm); 30 g/m unsourced",
+     "unit_mass_g": 9.0,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {},
+    "bought_rows": 1,
+    "bought_rows_without_price": 1,
+    "custom_parts": 0,
+    "custom_parts_by_process": {},
+    "kinds": 1,
+    "mass_g": 9.0,
+    "parts": 1
+   }
+  },
+  "base_yaw_bearing": {
+   "rows": [
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 22.23,
+     "name": "SKF 61806 thin-section ball bearing",
+     "note": "",
+     "process": "bought",
+     "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]",
+     "unit_mass_g": 22.23,
+     "unit_price": {
+      "currency": "GBP",
+      "value": 28.16
+     }
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {
+     "GBP": 28.16
+    },
+    "bought_rows": 1,
+    "bought_rows_without_price": 0,
+    "custom_parts": 0,
+    "custom_parts_by_process": {},
+    "kinds": 1,
+    "mass_g": 22.23,
+    "parts": 1
+   }
+  },
+  "cardan_shaft_set": {
+   "rows": [
+    {
+     "count": 2,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 86.37,
+     "name": "U-joint Ruland US10",
+     "note": "",
+     "process": "bought",
+     "src": "hardware.md 2 S32/S33 (OD 15.7, L 57.2; USD 161.99 Zoro); fill 0.5 [design]",
+     "unit_mass_g": 43.19,
+     "unit_price": {
+      "currency": "USD",
+      "value": 162.0
+     }
+    },
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 58.81,
+     "name": "telescoping shaft with slider",
+     "note": "",
+     "process": "bought",
+     "src": "[design] telescoping shaft with slider, steel",
+     "unit_mass_g": 58.81,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {
+     "USD": 324.0
+    },
+    "bought_rows": 2,
+    "bought_rows_without_price": 1,
+    "custom_parts": 0,
+    "custom_parts_by_process": {},
+    "kinds": 2,
+    "mass_g": 145.2,
+    "parts": 3
+   }
+  },
+  "flexible_shaft": {
+   "rows": [
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 40.0,
+     "name": "flexible shaft",
+     "note": "",
+     "process": "bought",
+     "src": "[design] flexible shaft, unsourced",
+     "unit_mass_g": 40.0,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {},
+    "bought_rows": 1,
+    "bought_rows_without_price": 1,
+    "custom_parts": 0,
+    "custom_parts_by_process": {},
+    "kinds": 1,
+    "mass_g": 40.0,
+    "parts": 1
+   }
+  },
+  "single_twist_joint_set": {
+   "rows": [
+    {
+     "count": 2,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 13.96,
+     "name": "needle thrust cage INA AXK2542",
+     "note": "",
+     "process": "bought",
+     "src": "hardware.md 3 S43 (25 x 42, race width 2 mm, GBP 4.31); fill 0.5 [design]",
+     "unit_mass_g": 6.978,
+     "unit_price": {
+      "currency": "GBP",
+      "value": 4.31
+     }
+    },
+    {
+     "count": 4,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 27.91,
+     "name": "thrust washer INA AS2542",
+     "note": "",
+     "process": "bought",
+     "src": "hardware.md 3 (washer thickness recalled, unsourced: 1 mm); price unsourced",
+     "unit_mass_g": 6.978,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 31.81,
+     "name": "bearing retainer (milled aluminium)",
+     "note": "",
+     "process": "milled aluminium",
+     "src": "[design] milled aluminium retainer",
+     "unit_mass_g": 15.9,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {
+     "GBP": 8.62
+    },
+    "bought_rows": 2,
+    "bought_rows_without_price": 1,
+    "custom_parts": 2,
+    "custom_parts_by_process": {
+     "milled aluminium": 2
+    },
+    "kinds": 3,
+    "mass_g": 73.67,
+    "parts": 8
+   }
+  }
+ },
+ "constants": {
+  "adjuster_g": {
+   "src": "[design] M6 threaded swage stud for 4 mm cable, unsourced",
+   "value": 8.0
+  },
+  "as2542": {
+   "src": "hardware.md 3 (washer thickness recalled, unsourced: 1 mm); price unsourced",
+   "value": {
+    "t_mm": 1.0
+   }
+  },
+  "axk2542": {
+   "src": "hardware.md 3 S43 (25 x 42, race width 2 mm, GBP 4.31); fill 0.5 [design]",
+   "value": {
+    "fill": 0.5,
+    "id_mm": 25.0,
+    "od_mm": 42.0,
+    "price": {
+     "currency": "GBP",
+     "value": 4.31
+    },
+    "t_mm": 2.0
+   }
+  },
+  "cable_kg_per_m_4mm": {
+   "src": "materials.md W1 (4 mm 7x19 galvanized, 0.061 kg/m); stainless assumed the same; other diameters scale with d^2",
+   "value": 0.061
+  },
+  "centre_liner": {
+   "src": "[design] PTFE tube around the sheaf through each disc cartridge, disc thickness + 4 mm",
+   "value": {
+    "extra_mm": 4.0,
+    "id_mm": 14.0,
+    "od_mm": 16.0
+   }
+  },
+  "conduit": {
+   "src": "[design] dispatch (16 mm conduit, about 300 mm); 30 g/m unsourced",
+   "value": {
+    "d_mm": 16.0,
+    "kg_per_m": 0.03,
+    "length_mm": 300.0
+   }
+  },
+  "crown": {
+   "src": "round 1 INSERT 18 mm, 6 mm thick [design]; FLANGE 24 mm (dispatch), flange 2 mm thick [design]; same for crown and plate",
+   "value": {
+    "flange_mm": 24.0,
+    "flange_t_mm": 2.0,
+    "insert_mm": 18.0,
+    "insert_t_mm": 6.0
+   }
+  },
+  "facet_pad_g": {
+   "src": "[design] cast urethane pad",
+   "value": 0.3
+  },
+  "facet_pads": {
+   "src": "[design] dispatch: only at twist-limited faces, 36 as round 1",
+   "value": 36
+  },
+  "flex_shaft_g": {
+   "src": "[design] flexible shaft, unsourced",
+   "value": 40.0
+  },
+  "grease_cover_g": {
+   "src": "[design] loose rubber boot per level, unsourced",
+   "value": 2.0
+  },
+  "infill": {
+   "src": "[design] 100 % infill as round 1",
+   "value": 1.0
+  },
+  "locknut_g": {
+   "src": "[design] M6 nyloc nut, unsourced",
+   "value": 2.0
+  },
+  "m3_insert_g": {
+   "src": "[design] M3 brass heat-set insert, unsourced",
+   "value": 0.4
+  },
+  "m3_screw_g": {
+   "src": "[design] M3 x 10 steel socket head, unsourced",
+   "value": 0.6
+  },
+  "pivot_default": {
+   "src": "hardware.md 1b S21 (d 12, D 35, T 13, 72 g; price not given)",
+   "value": {
+    "D_mm": 35.0,
+    "T_mm": 13.0,
+    "mass_g": 72.0,
+    "name": "INA GE12-AW",
+    "price": null
+   }
+  },
+  "pivot_stud": {
+   "src": "[design] hollow stud through the 12 mm bore: pivot T 13 + 2 washers + 6 mm",
+   "value": {
+    "id_mm": 10.0,
+    "length_mm": 23.0,
+    "od_mm": 12.0
+   }
+  },
+  "pivot_washer": {
+   "src": "[design] hardened washer each side, matching the pivot's D",
+   "value": {
+    "id_mm": 12.5,
+    "od_mm": 35.0,
+    "t_mm": 2.0
+   }
+  },
+  "pu_ring_area_fraction": {
+   "src": "[design] urethane ring around the pivot: half the level footprint, disc-space thick",
+   "value": 0.5
+  },
+  "retaining_ring_g": {
+   "src": "[design] DIN 471 12 mm ring, unsourced (hardware.md 4 lists 15 to 20 mm only)",
+   "value": 0.5
+  },
+  "rho_al_g_cm3": {
+   "src": "[design] dispatch",
+   "value": 2.7
+  },
+  "rho_petg_g_cm3": {
+   "src": "round 1 targets print.density_g_cm3 (levels.py mass_if_solid_g at 1.25)",
+   "value": 1.25
+  },
+  "rho_ptfe_g_cm3": {
+   "src": "[design] PTFE liner density, unsourced (recalled)",
+   "value": 2.2
+  },
+  "rho_pu_g_cm3": {
+   "src": "round 1 (dg-005 candidates/claims: urethane 1.2 g/cm3) [carried]",
+   "value": 1.2
+  },
+  "rho_steel_g_cm3": {
+   "src": "[design] dispatch (steel and 17-4 PH)",
+   "value": 7.8
+  },
+  "ring_screws_per_ring": {
+   "src": "[design] dispatch: 4 M3 screws into heat-set inserts per ring",
+   "value": 4
+  },
+  "ring_thickness_mm": {
+   "src": "[design] dispatch: end ring 2 mm (printed or milled aluminium)",
+   "value": 2.0
+  },
+  "round1_k2b": {
+   "src": "dg-005 claims.md C25; candidates.py parts/distinct/mass",
+   "value": {
+    "allowance_g": 150.0,
+    "kinds": 29,
+    "mass_kg": 0.85,
+    "parts": 175,
+    "twist_shaft_kinds": 2,
+    "twist_shaft_parts": 3
+   }
+  },
+  "ruland_us10": {
+   "src": "hardware.md 2 S32/S33 (OD 15.7, L 57.2; USD 161.99 Zoro); fill 0.5 [design]",
+   "value": {
+    "fill": 0.5,
+    "l_mm": 57.2,
+    "od_mm": 15.7,
+    "price": {
+     "currency": "USD",
+     "value": 162.0
+    }
+   }
+  },
+  "sheaf_hole_mm": {
+   "src": "fallback: targets.json r2.sheaf_hole_mm [design] (12 mm sheaf plus liner)",
+   "value": 14.0
+  },
+  "skf61806": {
+   "src": "hardware.md 3 S42 (30 x 42 x 7, GBP 28.16); fill 0.6 [design]",
+   "value": {
+    "b_mm": 7.0,
+    "fill": 0.6,
+    "id_mm": 30.0,
+    "od_mm": 42.0,
+    "price": {
+     "currency": "GBP",
+     "value": 28.16
+    }
+   }
+  },
+  "stop_pad_g": {
+   "src": "[design] cast urethane pad",
+   "value": 0.5
+  },
+  "stop_screw_g": {
+   "src": "[design] M4 x 16 screw, unsourced",
+   "value": 2.0
+  },
+  "strap_g": {
+   "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+   "value": 1.5
+  },
+  "take_up": {
+   "src": "[design] one sprung take-up idler set (column.json K mismatch.sprung_take_up), masses unsourced",
+   "value": [
+    [
+     "idler pulley",
+     12.0
+    ],
+    [
+     "spring",
+     6.0
+    ],
+    [
+     "axle screw",
+     3.0
+    ],
+    [
+     "bracket (printed)",
+     8.0
+    ]
+   ]
+  },
+  "tube_liner": {
+   "src": "[design] PTFE liner for a 4 mm cable; length = the vertebra's bone height (pitch less disc space)",
+   "value": {
+    "id_mm": 4.5,
+    "od_mm": 6.0
+   }
+  },
+  "twist_retainer": {
+   "src": "[design] milled aluminium retainer",
+   "value": {
+    "id_mm": 25.0,
+    "od_mm": 50.0,
+    "t_mm": 4.0
+   }
+  },
+  "twist_shaft": {
+   "src": "[design] telescoping shaft with slider, steel",
+   "value": {
+    "d_mm": 8.0,
+    "l_mm": 150.0
+   }
+  }
+ },
+ "families": {
+  "B": {
+   "cables": {
+    "back": {
+     "count": 2,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    },
+    "front": {
+     "count": 2,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    },
+    "side": {
+     "count": 1,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    }
+   },
+   "pivot": "INA GE12-AW",
+   "pivot_source": "default (column.json names no catalogue pivot)",
+   "rows": [
+    {
+     "count": 8,
+     "kinds": 8,
+     "made_or_bought": "made",
+     "mass_g": 255.8,
+     "name": "printed vertebrae T10..L5",
+     "note": "mean of 8; less a 14 mm bore over the body height; less the pivot pockets (35 mm wide, pivot height 13 mm less the disc space, half to each vertebra) [design]",
+     "process": "printed",
+     "src": "levels.json bone_volume_mm3, body_height_mm",
+     "unit_mass_g": 31.98,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon back, 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon front, 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon side (left + right), 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 48.0,
+     "name": "threaded tension adjuster (swage stud)",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 threaded swage stud for 4 mm cable, unsourced",
+     "unit_mass_g": 8.0,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 12.0,
+     "name": "adjuster locknut",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 nyloc nut, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 48,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 34.06,
+     "name": "cable tube liner (PTFE)",
+     "note": "6 per vertebra",
+     "process": "bought (cut to length)",
+     "src": "[design] PTFE liner for a 4 mm cable; length = the vertebra's bone height (pitch less disc space)",
+     "unit_mass_g": 0.7096,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 13.5,
+     "name": "flexion strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 27.0,
+     "name": "side strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 18.0,
+     "name": "spinous stop screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M4 x 16 screw, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 4.5,
+     "name": "spinous stop pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] cast urethane pad",
+     "unit_mass_g": 0.5,
+     "unit_price": null
+    },
+    {
+     "count": 36,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 10.8,
+     "name": "facet pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] dispatch: only at twist-limited faces, 36 as round 1",
+     "unit_mass_g": 0.3,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 648.0,
+     "name": "bored spherical pivot INA GE12-AW",
+     "note": "",
+     "process": "bought",
+     "src": "hardware.md 1b S21 (d 12, D 35, T 13, 72 g; price not given)",
+     "unit_mass_g": 72.0,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 235.7,
+     "name": "hardened washer (each side of the pivot)",
+     "note": "",
+     "process": "bought",
+     "src": "[design] hardened washer each side, matching the pivot's D",
+     "unit_mass_g": 13.09,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 55.8,
+     "name": "hollow stud / tube",
+     "note": "bore 10 mm: the sheaf passage through the pivot shrinks below the 12 mm reference",
+     "process": "bought (cut tube)",
+     "src": "[design] hollow stud through the 12 mm bore: pivot T 13 + 2 washers + 6 mm",
+     "unit_mass_g": 6.2,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 4.5,
+     "name": "retaining ring DIN 471",
+     "note": "",
+     "process": "bought",
+     "src": "[design] DIN 471 12 mm ring, unsourced (hardware.md 4 lists 15 to 20 mm only)",
+     "unit_mass_g": 0.5,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 9,
+     "made_or_bought": "made",
+     "mass_g": 46.29,
+     "name": "cast urethane ring",
+     "note": "",
+     "process": "cast",
+     "src": "[design] urethane ring around the pivot: half the level footprint, disc-space thick",
+     "unit_mass_g": 5.144,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {},
+    "bought_rows": 11,
+    "bought_rows_without_price": 11,
+    "custom_parts": 89,
+    "custom_parts_by_process": {
+     "assembled": 27,
+     "cast": 54,
+     "printed": 8
+    },
+    "kinds": 30,
+    "mass_g": 1540.0,
+    "parts": 209
+   },
+   "variant": "B matched",
+   "vs_round1_k2b": {
+    "kinds": 1,
+    "mass_kg": 0.6897,
+    "parts": 34,
+    "with_cardan_shaft": {
+     "kinds": 3,
+     "mass_kg": 0.8349,
+     "parts": 37
+    }
+   }
+  },
+  "D_keyed": {
+   "cables": {
+    "back": {
+     "count": 2,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    },
+    "front": {
+     "count": 2,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    },
+    "side": {
+     "count": 1,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    }
+   },
+   "rows": [
+    {
+     "count": 8,
+     "kinds": 8,
+     "made_or_bought": "made",
+     "mass_g": 311.8,
+     "name": "printed vertebrae T10..L5",
+     "note": "mean of 8; less a 14 mm bore over the body height",
+     "process": "printed",
+     "src": "levels.json bone_volume_mm3, body_height_mm",
+     "unit_mass_g": 38.98,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon back, 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon front, 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon side (left + right), 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 48.0,
+     "name": "threaded tension adjuster (swage stud)",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 threaded swage stud for 4 mm cable, unsourced",
+     "unit_mass_g": 8.0,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 12.0,
+     "name": "adjuster locknut",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 nyloc nut, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 48,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 34.06,
+     "name": "cable tube liner (PTFE)",
+     "note": "6 per vertebra",
+     "process": "bought (cut to length)",
+     "src": "[design] PTFE liner for a 4 mm cable; length = the vertebra's bone height (pitch less disc space)",
+     "unit_mass_g": 0.7096,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 13.5,
+     "name": "flexion strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 27.0,
+     "name": "side strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 18.0,
+     "name": "spinous stop screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M4 x 16 screw, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 4.5,
+     "name": "spinous stop pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] cast urethane pad",
+     "unit_mass_g": 0.5,
+     "unit_price": null
+    },
+    {
+     "count": 36,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 10.8,
+     "name": "facet pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] dispatch: only at twist-limited faces, 36 as round 1",
+     "unit_mass_g": 0.3,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 9,
+     "made_or_bought": "made",
+     "mass_g": 53.58,
+     "name": "cast urethane disc",
+     "note": "per level: T9/10 95A 5.9 mm, T10/11 95A 12.5 mm, T11/12 95A 12.9 mm, T12/L1 95A 13.5 mm, L1/2 95A 12.7 mm, L2/3 90A 12.3 mm, L3/4 80A 16.5 mm, L4/5 90A 14.5 mm, L5/S1 80A 11.2 mm",
+     "process": "cast",
+     "src": "column.json disc_checks area_mm2 x t_mm",
+     "unit_mass_g": 5.953,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 9,
+     "made_or_bought": "made",
+     "mass_g": 17.41,
+     "name": "disc end ring (printed PETG) with cast-in keys",
+     "note": "one design per level, used top and bottom [design]",
+     "process": "printed",
+     "src": "disc outline x ring thickness",
+     "unit_mass_g": 0.9672,
+     "unit_price": null
+    },
+    {
+     "count": 72,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 43.2,
+     "name": "M3 ring screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M3 x 10 steel socket head, unsourced",
+     "unit_mass_g": 0.6,
+     "unit_price": null
+    },
+    {
+     "count": 72,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 28.8,
+     "name": "M3 heat-set insert",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M3 brass heat-set insert, unsourced",
+     "unit_mass_g": 0.4,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 15.34,
+     "name": "centre liner tube for the sheaf (PTFE)",
+     "note": "",
+     "process": "bought (cut to length)",
+     "src": "[design] PTFE tube around the sheaf through each disc cartridge, disc thickness + 4 mm",
+     "unit_mass_g": 1.705,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {},
+    "bought_rows": 10,
+    "bought_rows_without_price": 10,
+    "custom_parts": 107,
+    "custom_parts_by_process": {
+     "assembled": 27,
+     "cast": 54,
+     "printed": 26
+    },
+    "kinds": 38,
+    "mass_g": 763.7,
+    "parts": 335
+   },
+   "variant": "D matched, free-slip faces, least squash",
+   "vs_round1_k2b": {
+    "kinds": 9,
+    "mass_kg": -0.0863,
+    "parts": 160,
+    "with_cardan_shaft": {
+     "kinds": 11,
+     "mass_kg": 0.05889,
+     "parts": 163
+    }
+   }
+  },
+  "D_keyed_aluminium_rings": {
+   "cables": {
+    "back": {
+     "count": 2,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    },
+    "front": {
+     "count": 2,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    },
+    "side": {
+     "count": 1,
+     "d_mm": 4.0,
+     "src": "targets.json r2.cables"
+    }
+   },
+   "rows": [
+    {
+     "count": 8,
+     "kinds": 8,
+     "made_or_bought": "made",
+     "mass_g": 311.8,
+     "name": "printed vertebrae T10..L5",
+     "note": "mean of 8; less a 14 mm bore over the body height",
+     "process": "printed",
+     "src": "levels.json bone_volume_mm3, body_height_mm",
+     "unit_mass_g": 38.98,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon back, 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon front, 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 2,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 41.89,
+     "name": "tendon side (left + right), 4 mm 7x19",
+     "note": "343.4 mm each; targets.json r2.cables",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 48.0,
+     "name": "threaded tension adjuster (swage stud)",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 threaded swage stud for 4 mm cable, unsourced",
+     "unit_mass_g": 8.0,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 12.0,
+     "name": "adjuster locknut",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 nyloc nut, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 48,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 34.06,
+     "name": "cable tube liner (PTFE)",
+     "note": "6 per vertebra",
+     "process": "bought (cut to length)",
+     "src": "[design] PTFE liner for a 4 mm cable; length = the vertebra's bone height (pitch less disc space)",
+     "unit_mass_g": 0.7096,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 13.5,
+     "name": "flexion strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 27.0,
+     "name": "side strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 18.0,
+     "name": "spinous stop screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M4 x 16 screw, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 4.5,
+     "name": "spinous stop pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] cast urethane pad",
+     "unit_mass_g": 0.5,
+     "unit_price": null
+    },
+    {
+     "count": 36,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 10.8,
+     "name": "facet pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] dispatch: only at twist-limited faces, 36 as round 1",
+     "unit_mass_g": 0.3,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 9,
+     "made_or_bought": "made",
+     "mass_g": 53.58,
+     "name": "cast urethane disc",
+     "note": "per level: T9/10 95A 5.9 mm, T10/11 95A 12.5 mm, T11/12 95A 12.9 mm, T12/L1 95A 13.5 mm, L1/2 95A 12.7 mm, L2/3 90A 12.3 mm, L3/4 80A 16.5 mm, L4/5 90A 14.5 mm, L5/S1 80A 11.2 mm",
+     "process": "cast",
+     "src": "column.json disc_checks area_mm2 x t_mm",
+     "unit_mass_g": 5.953,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 9,
+     "made_or_bought": "made",
+     "mass_g": 37.6,
+     "name": "disc end ring (milled 2 mm aluminium) with cast-in keys",
+     "note": "one design per level, used top and bottom [design]",
+     "process": "milled aluminium",
+     "src": "disc outline x ring thickness",
+     "unit_mass_g": 2.089,
+     "unit_price": null
+    },
+    {
+     "count": 72,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 43.2,
+     "name": "M3 ring screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M3 x 10 steel socket head, unsourced",
+     "unit_mass_g": 0.6,
+     "unit_price": null
+    },
+    {
+     "count": 72,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 28.8,
+     "name": "M3 heat-set insert",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M3 brass heat-set insert, unsourced",
+     "unit_mass_g": 0.4,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 15.34,
+     "name": "centre liner tube for the sheaf (PTFE)",
+     "note": "",
+     "process": "bought (cut to length)",
+     "src": "[design] PTFE tube around the sheaf through each disc cartridge, disc thickness + 4 mm",
+     "unit_mass_g": 1.705,
+     "unit_price": null
+    }
+   ],
+   "totals": {
+    "bought_cost_by_currency": {},
+    "bought_rows": 10,
+    "bought_rows_without_price": 10,
+    "custom_parts": 107,
+    "custom_parts_by_process": {
+     "assembled": 27,
+     "cast": 54,
+     "milled aluminium": 18,
+     "printed": 8
+    },
+    "kinds": 38,
+    "mass_g": 783.9,
+    "parts": 335
+   },
+   "variant": "D matched, free-slip faces, least squash",
+   "vs_round1_k2b": {
+    "kinds": 9,
+    "mass_kg": -0.0661,
+    "parts": 160,
+    "with_cardan_shaft": {
+     "kinds": 11,
+     "mass_kg": 0.07908,
+     "parts": 163
+    }
+   }
+  },
+  "K": {
+   "cables": {
+    "back": {
+     "count": 3,
+     "d_mm": 4.0,
+     "src": "column.json sizing passing_option (back)"
+    },
+    "front": {
+     "count": 3,
+     "d_mm": 4.0,
+     "src": "column.json sizing passing_option (front)"
+    },
+    "side": {
+     "count": 3,
+     "d_mm": 4.0,
+     "src": "column.json sizing passing_option (left)"
+    }
+   },
+   "rows": [
+    {
+     "count": 8,
+     "kinds": 8,
+     "made_or_bought": "made",
+     "mass_g": 351.5,
+     "name": "printed vertebrae T10..L5",
+     "note": "mean of 8; solid",
+     "process": "printed",
+     "src": "levels.json bone_volume_mm3, body_height_mm",
+     "unit_mass_g": 43.94,
+     "unit_price": null
+    },
+    {
+     "count": 3,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 62.84,
+     "name": "tendon back, 4 mm 7x19",
+     "note": "343.4 mm each; column.json sizing passing_option (back)",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 3,
+     "kinds": 0,
+     "made_or_bought": "bought",
+     "mass_g": 62.84,
+     "name": "tendon front, 4 mm 7x19",
+     "note": "343.4 mm each; column.json sizing passing_option (front)",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 6,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 125.7,
+     "name": "tendon side (left + right), 4 mm 7x19",
+     "note": "343.4 mm each; column.json sizing passing_option (left)",
+     "process": "bought (cut to length)",
+     "src": "materials.md W1 mass per metre",
+     "unit_mass_g": 20.95,
+     "unit_price": null
+    },
+    {
+     "count": 12,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 96.0,
+     "name": "threaded tension adjuster (swage stud)",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 threaded swage stud for 4 mm cable, unsourced",
+     "unit_mass_g": 8.0,
+     "unit_price": null
+    },
+    {
+     "count": 12,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 24.0,
+     "name": "adjuster locknut",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M6 nyloc nut, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 96,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 68.12,
+     "name": "cable tube liner (PTFE)",
+     "note": "12 per vertebra",
+     "process": "bought (cut to length)",
+     "src": "[design] PTFE liner for a 4 mm cable; length = the vertebra's bone height (pitch less disc space)",
+     "unit_mass_g": 0.7096,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 13.5,
+     "name": "flexion strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 18,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 27.0,
+     "name": "side strap",
+     "note": "",
+     "process": "assembled",
+     "src": "[design] strap with crimp, unsourced (round 1 allowance)",
+     "unit_mass_g": 1.5,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 18.0,
+     "name": "spinous stop screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] M4 x 16 screw, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 4.5,
+     "name": "spinous stop pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] cast urethane pad",
+     "unit_mass_g": 0.5,
+     "unit_price": null
+    },
+    {
+     "count": 36,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 10.8,
+     "name": "facet pad (cast urethane)",
+     "note": "",
+     "process": "cast",
+     "src": "[design] dispatch: only at twist-limited faces, 36 as round 1",
+     "unit_mass_g": 0.3,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 9,
+     "made_or_bought": "made",
+     "mass_g": 170.7,
+     "name": "crown insert (17-4 PH, H900)",
+     "note": "one crown shape per level (round 1)",
+     "process": "milled 17-4 + heat treat",
+     "src": "round 1 INSERT 18 mm, 6 mm thick [design]; FLANGE 24 mm (dispatch), flange 2 mm thick [design]; same for crown and plate",
+     "unit_mass_g": 18.97,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 170.7,
+     "name": "plate insert with 24 mm flange (17-4 PH, H900)",
+     "note": "",
+     "process": "milled 17-4 + heat treat",
+     "src": "round 1 INSERT 18 mm, 6 mm thick [design]; FLANGE 24 mm (dispatch), flange 2 mm thick [design]; same for crown and plate",
+     "unit_mass_g": 18.97,
+     "unit_price": null
+    },
+    {
+     "count": 9,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 18.0,
+     "name": "loose grease cover",
+     "note": "one boot stock [design]",
+     "process": "bought",
+     "src": "[design] loose rubber boot per level, unsourced",
+     "unit_mass_g": 2.0,
+     "unit_price": null
+    },
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 12.0,
+     "name": "take-up idler pulley",
+     "note": "",
+     "process": "bought",
+     "src": "[design] one sprung take-up idler set (column.json K mismatch.sprung_take_up), masses unsourced",
+     "unit_mass_g": 12.0,
+     "unit_price": null
+    },
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 6.0,
+     "name": "take-up spring",
+     "note": "",
+     "process": "bought",
+     "src": "[design] one sprung take-up idler set (column.json K mismatch.sprung_take_up), masses unsourced",
+     "unit_mass_g": 6.0,
+     "unit_price": null
+    },
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "bought",
+     "mass_g": 3.0,
+     "name": "take-up axle screw",
+     "note": "",
+     "process": "bought",
+     "src": "[design] one sprung take-up idler set (column.json K mismatch.sprung_take_up), masses unsourced",
+     "unit_mass_g": 3.0,
+     "unit_price": null
+    },
+    {
+     "count": 1,
+     "kinds": 1,
+     "made_or_bought": "made",
+     "mass_g": 8.0,
+     "name": "take-up bracket (printed)",
+     "note": "",
+     "process": "printed",
+     "src": "[design] one sprung take-up idler set (column.json K mismatch.sprung_take_up), masses unsourced",
+     "unit_mass_g": 8.0,
+     "unit_price": null
+    }
+   ],
+   "spring_loop": false,
+   "totals": {
+    "bought_cost_by_currency": {},
+    "bought_rows": 11,
+    "bought_rows_without_price": 11,
+    "custom_parts": 99,
+    "custom_parts_by_process": {
+     "assembled": 27,
+     "cast": 45,
+     "milled 17-4 + heat treat": 18,
+     "printed": 9
+    },
+    "kinds": 32,
+    "mass_g": 1253.0,
+    "parts": 252
+   },
+   "variant": "K crown (round 1 K2b, insert 2 mm forward)",
+   "vs_round1_k2b": {
+    "kinds": 3,
+    "mass_kg": 0.4032,
+    "parts": 77,
+    "with_cardan_shaft": {
+     "kinds": 5,
+     "mass_kg": 0.5484,
+     "parts": 80
+    }
+   }
+  }
+ },
+ "first_moving_level": "T9/10",
+ "levels": [
+  "T9/10",
+  "T10/11",
+  "T11/12",
+  "T12/L1",
+  "L1/2",
+  "L2/3",
+  "L3/4",
+  "L4/5",
+  "L5/S1"
+ ],
+ "notes": [
+  "prices are per currency, never converted (no sourced rate); a row with no sourced price is counted in bought_rows_without_price",
+  "cable rows carry kinds 0 except the last, which carries one kind per cable diameter (one stock cut to length)",
+  "mass of printed parts at 100 % infill [design]; levels.json meshes are not closed (boundary edges), so bone volumes are approximate"
+ ],
+ "primary_variants": {
+  "B": "B matched",
+  "D": "D matched, free-slip faces, least squash",
+  "K": "K crown (round 1 K2b, insert 2 mm forward)"
+ },
+ "round1_k2b": {
+  "allowance_g": 150.0,
+  "kinds": 29,
+  "mass_kg": 0.85,
+  "parts": 175,
+  "twist_shaft_kinds": 2,
+  "twist_shaft_parts": 3
+ },
+ "schema": "dg-006-parts/1",
+ "sheaf_bore_mm": 14.0,
+ "sheaf_bore_source": "targets.json r2.sheaf_hole_mm"
+}

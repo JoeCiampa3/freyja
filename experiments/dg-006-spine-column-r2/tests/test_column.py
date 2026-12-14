@@ -215,3 +215,123 @@ def test_column_outputs_are_reproducible(tmp_path):
         outs.append(d)
     for name in ("column.json", "column_tables.md"):
         assert (outs[0] / name).read_bytes() == (outs[1] / name).read_bytes()
+
+
+# ------------------------------------------------------------------------------------------------------------------- second pass
+
+COLUMN_JSON = sl.DATA / "column.json"
+
+
+def committed():
+    return sl.load_json(COLUMN_JSON)
+
+
+def test_sourced_constants_are_used():
+    assert sl.cable_mbl("steel_7x19", 4.0) == pytest.approx(8340.0)
+    assert sl.cast_pu("90A")["dyn_016hz"] == pytest.approx(0.25)
+    # 1 % total strain at 10^4 h from Romeijn's 23 C law: materials.md derives about 2.6 MPa (45 C: about 2.0)
+    assert sl.petg_allowable_mpa() == pytest.approx(0.01 / (6.68e-4 + 1.49e-7 * (3.6e7) ** 0.574), rel=1e-12)
+    assert sl.petg_allowable_mpa() == pytest.approx(2.6, abs=0.06)
+    assert sl.petg_allowable_mpa("creep_45c") == pytest.approx(2.0, abs=0.06)
+
+
+def test_keyed_disc_never_requires_closure():
+    lvls = sl.levels(C.R2["first_moving_level"])
+    mat, _, _ = C.variants(lvls)
+    sel = C.choose_keyed(lvls, mat["back"], 3700.0, 3720.0)
+    assert sel is not None and sel["closure_squeeze_n"] is None
+    fd = C.family("D", lvls, mat, {"faces": "keyed", "sel": sel})
+    assert fd["discs"].get("closure_squeeze_n") is None
+    # the keyed variant's sizing never adds a closure requirement on top of G2
+    v = committed()["variants"]["D_keyed matched, keyed faces, largest area"]
+    for rec in v["sizing"].values():
+        assert rec["g2_and_closure"] == rec["g2"]
+    # keyed options use the bonded-face formulas (faces carry tension and shear): Ec > E0 whenever S > 0
+    q = C.disc_option(lvls[0], "90A", 1.0, 2.0, "keyed", C.R2["sheaf_hole_mm"])
+    assert q["ec_mpa"] > q["e0_mpa"] and q["torsion_nmm_per_rad"] > 0
+
+
+def test_keyed_torsion_is_g_j_over_t():
+    lvls = sl.levels(C.R2["first_moving_level"])
+    q = C.disc_option(lvls[4], "85A", 0.8, 3.0, "keyed", 14.0)
+    a, b, r = q["a_mm"], q["b_mm"], 7.0
+    j = math.pi * a ** 3 * b ** 3 / (a * a + b * b) - math.pi * r ** 4 / 2
+    assert q["torsion_nmm_per_rad"] == pytest.approx(sl.cast_pu("85A")["e0_mpa"] / 3 * j / q["t_mm"], rel=1e-12)
+    dp = committed()["design_points"]["D_keyed"]["detail"]
+    assert len(dp["torsion_nm_per_rad"]) == len(lvls) and all(t > 0 for t in dp["torsion_nm_per_rad"])
+
+
+def test_sweep_uniform_layout_has_the_same_lever_at_every_level():
+    lvls = sl.levels(C.R2["first_moving_level"])
+    mat, _, _ = C.variants(lvls)
+    lays = C.taper_layouts(mat, [0.0, 0.5, 1.0])
+    u = lays[0]["back"]
+    assert max(u) - min(u) < 1e-12
+    assert lays[0]["front"] == pytest.approx([mat["rho"] * x for x in u])
+    assert lays[-1]["back"] == pytest.approx(mat["back"], abs=1e-12)
+    assert lays[-1]["window_violation_mm"] == pytest.approx(0.0, abs=1e-9)
+    # the windows share no value, so the uniform layout reports its violation and is not a candidate
+    assert lays[0]["window_violation_mm"] > 0 and not lays[0]["fits_windows"]
+    for p in committed()["sweep"]["points"].values():
+        assert set(p) >= {"nod_gov_upright_deg", "nod_walk_p95_deg", "worst_level_error_deg", "cable_factor_combined", "standing_squeeze_n"}
+
+
+def test_catalogue_fit_rejects_a_pivot_larger_than_the_body(monkeypatch):
+    lvls = sl.levels(C.R2["first_moving_level"])
+    pv = dict(C.SRC["pivots"])
+    big = {"kind": "axial", "d": 20.0, "od": 200.0, "height": 5.0, "r_slide": 10.0, "axial_static_n": 1e6, "axial_dynamic_n": 1e6, "tilt_deg": 30.0,
+           "mu": "steel_steel", "src": "test"}
+    small = dict(big, od=5.0)
+    pv["zz big"], pv["zz small"] = big, small
+    monkeypatch.setitem(C.SRC, "pivots", pv)
+    ring = {"k_forward": [1e6] * len(lvls), "k_back": [1e6] * len(lvls), "k_side": [1e6] * len(lvls)}
+    cat = C.pivot_catalogue(lvls, 4000.0, 4200.0, ring)
+    assert all(not r["fits"] and "fit" in r["fails"] for r in cat["candidates"]["zz big"]["levels"])
+    assert all(r["fits"] for r in cat["candidates"]["zz small"]["levels"])
+    assert cat["candidates"]["zz small"]["levels_passing"] == [lv["level"] for lv in lvls]
+    # friction moment = mu N r
+    r0 = cat["candidates"]["zz small"]["levels"][0]["friction"]["high"]
+    assert r0["friction_nm"] == pytest.approx(C.SRC["friction"]["steel_steel"][1] * 4000.0 * 10.0 / 1000)
+
+
+def test_gates_dict_present_for_every_family_design_point():
+    o = committed()
+    assert set(o["gates"]) == {"B", "D_keyed", "D_unbonded", "K", "K_3x4"}
+    for nm, g in o["gates"].items():
+        assert isinstance(g["G2"]["pass"], bool) and isinstance(g["G5"]["pass"], bool)
+        if g["G2"]["pass"]:
+            assert g["G2"]["standing_squeeze_n"] > 0
+            assert {"cables", "print_long_term_petg", "print_short_term_petg"} <= set(g["G5"]["components"])
+    for nm in ("B", "D_keyed"):
+        det = o["design_points"][nm]["detail"]
+        assert det["held_stiffness_nm_per_deg"]["fe_couple"]["forward"] > 0
+        assert det["held_axial_stiffness_n_per_mm"] > det["axial_stiffness_joints_alone_n_per_mm"]
+
+
+def test_held_axial_stiffness_is_joints_plus_tendons_for_a_one_level_column():
+    """One level, no tilt coupling (tendons on the axis): the block's axial stiffness = joint + every taut group."""
+    col = C.Column(["back", "front", "left", "right"], [[0.0], [0.0], [0.0], [0.0]], [-1.0, 1.0, 0.0, 0.0], [3000.0, 3000.0, 1500.0, 1500.0],
+                   [500.0, 500.0, 300.0, 300.0], [0.0], [0.0], [2e5], [2e5], [-1.0], [1.0], [1.0 / 800.0], [0.0])
+    base = col.solve(np.zeros(1), 0.0)
+    g, H, T, N = col.grad_hess(base["z"], np.zeros(1), 0.0)
+    e = np.array([0.0, 1.0])
+    assert 1.0 / (e @ np.linalg.solve(H, e)) == pytest.approx(800.0 + 9000.0, rel=1e-9)
+
+
+def test_unbonded_search_is_rigorous_over_its_option_space():
+    """The per-level best option has the least miss over every option tried (share match not imposed)."""
+    o = committed()["D_unbonded"]
+    lvls = sl.levels(C.R2["first_moving_level"])
+    lv, rec = lvls[5], o["levels"][5]
+    best = math.inf
+    for faces in ("free-slip", "bonded-formula"):
+        for h in C.KEY["hardness"]:
+            for s in C.KEY["footprint_scale"]:
+                for p in C.KEY["pocket_each_side_mm"]:
+                    q = C.disc_option(lv, h, s, p, faces, C.R2["sheaf_hole_mm"])
+                    if q is None:
+                        continue
+                    ea = q["ec_mpa"] * q["area_mm2"]
+                    best = min(best, max(q["squeeze_to_stay_closed_n"] / o["n_lowest"], o["n_standing"] / ea / q["static_limit"],
+                                         (o["n_peak"] / ea + q["tilt_edge_strain_full"]) / q["dynamic_limit"]))
+    assert rec["best"]["miss"] == pytest.approx(best, rel=1e-3)

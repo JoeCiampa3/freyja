@@ -193,6 +193,9 @@ def cable_mbl(kind, d_mm):
     if key in table:
         return table[key] * 1000
     if kind == "steel_7x19" and abs(d_mm - 4.0) < 1e-9:
+        src = targets()["r2"].get("sourced", {}).get("cable_mbl_4mm_7x19_kn")
+        if src:                                           # second pass: the sourced 4 mm stainless row (the same 8.34 kN)
+            return src[src["use"]] * 1000
         return c["mbl_4mm_7x19_kn"] * 1000
     ref = max(float(k) for k in table)
     return table[f"{ref:.1f}"] * 1000 * (d_mm / ref) ** 2
@@ -234,3 +237,64 @@ def hertz_cylinder_flat(force, radius, length):
 
 def rad(deg):
     return math.radians(deg)
+
+
+# ------------------------------------------------------------------------------------------------------- second pass: sourced materials
+
+def sourced():
+    return targets()["r2"]["sourced"]
+
+
+def cast_pu(hard):
+    """Gallagher row for one hardness (r2.sourced.cast_pu: e0_mpa, static, dyn_032hz, dyn_016hz, compression_set)."""
+    return sourced()["cast_pu"][hard]
+
+
+def petg_creep_compliance(t_s, law="creep_23c"):
+    """Romeijn 2022 creep compliance D(t) = D0 + D1 t^m (1/MPa, t in s) of printed PETG (r2.sourced.petg.<law>)."""
+    c = sourced()["petg"][law]
+    return c["d0_per_mpa"] + c["d1_per_mpa"] * max(t_s, 0.0) ** c["m"]
+
+
+def petg_creep_part(t_s, law="creep_23c"):
+    """The time-dependent part D1 t^m alone (1/MPa): creep strain per MPa added after loading."""
+    c = sourced()["petg"][law]
+    return c["d1_per_mpa"] * max(t_s, 0.0) ** c["m"]
+
+
+def petg_allowable_mpa(law="creep_23c"):
+    """[design] long-term allowable: the constant stress whose total strain reaches the criterion strain at the criterion time."""
+    cr = sourced()["petg"]["allowable_criterion"]
+    return cr["strain"] / petg_creep_compliance(cr["hours"] * 3600.0, law)
+
+
+def petg_short_term_mpa():
+    """Short-term compressive strength across the layers used by the G5 gate: the lower of the two sourced values."""
+    p = sourced()["petg"]
+    return min(p["compressive_yield_z_mpa"], p["compressive_yield_z_second_mpa"])
+
+
+def body_sections():
+    """Per level: the smaller of the two endplate body sections facing the disc (the upper vertebra's lower endplate and the lower
+    vertebra's upper endplate; S1 from column.sacrum). Returns {level: {inscribed_mm, centre_offset_mm, area_mm2, from}}."""
+    raw = load_json(LEVELS)
+    vert = {v["vertebra"]: v for v in raw.get("vertebrae", [])}
+    sac = raw.get("column", {}).get("sacrum", {})
+    out = {}
+    for lv in raw["levels"]:
+        up, lo = lv["level"].split("/")
+        lo = lo if lo != "S1" else "S1"
+        secs = []
+        a = (vert.get(up, {}).get("body_section") or {}).get("lower_endplate")
+        if a:
+            secs.append((f"{up} lower endplate", a))
+        b = (sac.get("body_section") or {}).get("upper_endplate") if lo == "S1" else (vert.get(lo, {}).get("body_section") or {}).get("upper_endplate")
+        if b:
+            secs.append((f"{lo} upper endplate", b))
+        if not secs:
+            continue
+        name, s = min(secs, key=lambda x: x[1]["inscribed_diameter_mm"])
+        out[lv["level"]] = {"inscribed_mm": s["inscribed_diameter_mm"],
+                            "centre_offset_mm": math.hypot(s["inscribed_centre_ap_mm"], s["inscribed_centre_ml_mm"]),
+                            "area_mm2": min(x[1]["area_mm2"] for x in secs), "from": name}
+    return out
