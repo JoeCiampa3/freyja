@@ -4,7 +4,7 @@ id: rm.v1-hip-actuators-selected
 title: "Hip actuators selected and recorded against the hip map: torque, speed and backlash for every hip degree of freedom"
 short: Hip actuators
 parent: rm.v1-hip-actuation
-blocked_by: [rm.v1-actuator-sizing-method, rm.v1-hip-architecture-adr, rm.v1-stage2-closed, rm.v1-hip-actuator-map]
+blocked_by: [rm.v1-actuator-sizing-method, rm.v1-hip-architecture-adr, rm.v1-walk-load-basis, rm.v1-hip-actuator-map]
 estimate_days: 2.0
 tags: ["region:pelvis", "phase:spec"]
 done_when:
