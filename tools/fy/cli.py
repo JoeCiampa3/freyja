@@ -23,6 +23,8 @@ CONVENTIONS.md, so it works from any directory.
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
                                          app below at its roadmap page
     fy ui [--port N] [--open QUERY] [--no-browser]   the local app over the repo, 127.0.0.1 only, read-only (tools/ui)
+    fy workbench [--build] [--port N]    the same app in a desktop window (tools/workbench, workbench brief 1): builds the shell when its
+                                         inputs changed, then starts it; the shell runs `fy ui` and stops it when the window closes
     fy thread validate|build|show|refs|impact|why|stamp|fixture   the system model: records, work status, impact (tools/thread)
     fy cad validate|push|pull|drift|stamp|status|workbench   the CAD bridge to Fusion: bindings, sidecars, drift, the work item's stamp, the workbench parameters (tools/cad)
     fy characterize <segment> --dry-run   a segment's characterization (tools/characterization): the geometry summary; writes nothing yet
@@ -218,6 +220,12 @@ def run_ui(root: Path, args: list):
     return ui_server.main(args, default_root=root)
 
 
+def run_workbench(root: Path, args: list):
+    _use(root, "tools")
+    from ui import workbench
+    return workbench.main(args, default_root=root)
+
+
 def run_envelope(root: Path, args: list):
     _use(root, "tools")
     from envelope import cli as envelope_cli
@@ -296,6 +304,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("characterize", help="a segment's characterization: --dry-run prints the geometry summary", add_help=False)
     sub.add_parser("drive", help="the actuator map: validate a drive file, write its map (adr-0035)", add_help=False)
     sub.add_parser("ui", help="the local app over the repo: home, files, search, every id a link", add_help=False)
+    sub.add_parser("workbench", help="the app in a desktop window, with fy ui started and stopped by it", add_help=False)
     sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
     sub.add_parser("bodyplan", help="Harmonia, the body plans: validate, build, show", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
@@ -307,7 +316,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "agents", "bodyplan"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -348,6 +357,8 @@ def main(argv=None) -> int:
         return run_drive(root, rest)
     if command == "ui":
         return run_ui(root, rest)
+    if command == "workbench":
+        return run_workbench(root, rest)
     if command == "agents":
         return run_agents(root, rest)
     if command == "bodyplan":

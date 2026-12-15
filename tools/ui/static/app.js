@@ -16,6 +16,13 @@
   const S = { index: null, known: { ids: {}, paths: new Set(), dirs: new Set() }, route: null, peeks: new Map(), live: "connecting", problems: [], serverGone: false,
     gAt: 0, renderSeq: 0, lastSeen: null, firstPaintMs: null };
 
+  /* ---------------------------------------------------------------- the desktop shell (workbench brief 1, T1) */
+  // The one place the page asks whether it runs inside the workbench's shell (tools/workbench): Tauri's webview defines its two globals on
+  // every page it loads, whatever the origin, and a browser defines neither. Panes that need the shell ask FreyjaDesktop.isDesktop().
+  const DESKTOP = window.isTauri === true && !!window.__TAURI_INTERNALS__;
+  window.FreyjaDesktop = Object.freeze({ isDesktop: () => DESKTOP });
+  if (DESKTOP) document.documentElement.dataset.desktop = "1";
+
   /* ---------------------------------------------------------------- small helpers */
   function pref(key, value) { // per-viewer conveniences only; the page works without storage
     try {
@@ -150,7 +157,9 @@
   function setBanners() {
     const b = $("banners");
     b.replaceChildren();
-    add(b, S.problems.map((p) => banner(p)), S.serverGone ? banner("The server stopped answering. Start it again with python tools/fy ui; this page reconnects on its own.") : null);
+    add(b, S.problems.map((p) => banner(p)), S.serverGone ? banner(DESKTOP
+      ? "The server stopped answering. Close this window and start the workbench again with python tools/fy workbench."
+      : "The server stopped answering. Start it again with python tools/fy ui; this page reconnects on its own.") : null);
   }
   function serverGone() { if (!S.serverGone) { S.serverGone = true; setLive("off"); setBanners(); } }
 
