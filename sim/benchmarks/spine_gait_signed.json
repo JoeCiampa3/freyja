@@ -1,0 +1,4698 @@
+{
+ "attribution": "Camargo, Ramanathan, Flanagan & Young (2021), J. Biomech. 119:110320, CC BY 4.0; processed here, not endorsed by the authors",
+ "frames_per_stride": 100,
+ "generated_by": "sim/scripts/spine_loads.py gait-signed",
+ "harmonics": 4,
+ "inputs": "sha256:1fd9fd1bd2f5",
+ "schema": "spine-gait-signed/1",
+ "spec": "walk_treadmill",
+ "statistic": "per subject-stride over its unique samples (one period): the signed minimum and maximum, the mean and the swings above and below it (max - mean, mean - min), the stride frequency, the largest |torque| (abs_peak, spine_gait.json's peak), the sign changes counted around the cycle, the minority-side magnitude (the smaller of |min| and max when the torque changes sign, else 0), the largest |torque| where the joint velocity changes sign, the harmonic amplitudes, and the thoracolumbar torque at the frame of the signed lumbosacral peak on the same axis; across subject-strides min, p5, median, p95 and max of the signed quantities and median, p95 and max of the magnitudes and counts (no exclusion)",
+ "table": {
+  "0.5": {
+   "counter_rotate": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 1.4,
+      "median": 0.33,
+      "p95": 0.5
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.35,
+       "median": 0.23,
+       "p95": 0.31
+      },
+      "2": {
+       "max": 0.09,
+       "median": 0.03,
+       "p95": 0.06
+      },
+      "3": {
+       "max": 0.2,
+       "median": 0.08,
+       "p95": 0.15
+      },
+      "4": {
+       "max": 0.13,
+       "median": 0.03,
+       "p95": 0.06
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.97,
+      "median": 0.29,
+      "p95": 0.4
+     },
+     "positive_dominant_strides": 201,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 6.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 0.97,
+      "median": 0.32,
+      "min": 0.17,
+      "p5": 0.21,
+      "p95": 0.48
+     },
+     "signed_min_nm": {
+      "max": -0.16,
+      "median": -0.3,
+      "min": -1.4,
+      "p5": -0.45,
+      "p95": -0.19
+     },
+     "swing_down_nm": {
+      "max": 1.42,
+      "median": 0.31,
+      "p95": 0.45
+     },
+     "swing_up_nm": {
+      "max": 0.96,
+      "median": 0.31,
+      "p95": 0.47
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 0.78,
+      "median": 0.25,
+      "p95": 0.39
+     },
+     "velocity_reversal_strides": 297
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 124.09,
+      "median": 27.81,
+      "p95": 44.93
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 8.16,
+       "median": 2.38,
+       "p95": 5.05
+      },
+      "2": {
+       "max": 17.21,
+       "median": 9.3,
+       "p95": 14.55
+      },
+      "3": {
+       "max": 12.35,
+       "median": 2.43,
+       "p95": 5.58
+      },
+      "4": {
+       "max": 21.14,
+       "median": 3.59,
+       "p95": 13.04
+      }
+     },
+     "mean_nm": {
+      "max": 22.48,
+      "median": 5.51,
+      "min": -7.1,
+      "p5": -5.3,
+      "p95": 20.69
+     },
+     "minority_side_nm": {
+      "max": 74.24,
+      "median": 13.64,
+      "p95": 26.98
+     },
+     "positive_dominant_strides": 191,
+     "reversing_fraction": 0.9832,
+     "reversing_strides": 292,
+     "sign_changes": {
+      "max": 16.0,
+      "median": 6.0,
+      "p95": 12.0
+     },
+     "signed_max_nm": {
+      "max": 74.24,
+      "median": 24.84,
+      "min": 4.36,
+      "p5": 10.87,
+      "p95": 43.25
+     },
+     "signed_min_nm": {
+      "max": 1.69,
+      "median": -16.97,
+      "min": -124.09,
+      "p5": -33.47,
+      "p95": -3.88
+     },
+     "swing_down_nm": {
+      "max": 137.03,
+      "median": 22.08,
+      "p95": 35.54
+     },
+     "swing_up_nm": {
+      "max": 61.3,
+      "median": 19.46,
+      "p95": 30.59
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 49.45,
+      "median": 10.47,
+      "p95": 14.59
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 9.36,
+       "median": 6.54,
+       "p95": 8.58
+      },
+      "2": {
+       "max": 2.65,
+       "median": 0.88,
+       "p95": 1.86
+      },
+      "3": {
+       "max": 6.77,
+       "median": 2.79,
+       "p95": 5.3
+      },
+      "4": {
+       "max": 3.74,
+       "median": 0.83,
+       "p95": 1.91
+      }
+     },
+     "mean_nm": {
+      "max": 2.68,
+      "median": -0.09,
+      "min": -2.45,
+      "p5": -1.21,
+      "p95": 1.16
+     },
+     "minority_side_nm": {
+      "max": 30.15,
+      "median": 8.97,
+      "p95": 12.29
+     },
+     "positive_dominant_strides": 114,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 49.45,
+      "median": 9.45,
+      "min": 4.95,
+      "p5": 5.54,
+      "p95": 14.35
+     },
+     "signed_min_nm": {
+      "max": -3.99,
+      "median": -9.8,
+      "min": -30.15,
+      "p5": -14.05,
+      "p95": -6.22
+     },
+     "swing_down_nm": {
+      "max": 30.66,
+      "median": 9.81,
+      "p95": 14.44
+     },
+     "swing_up_nm": {
+      "max": 48.94,
+      "median": 9.39,
+      "p95": 14.07
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 48.74,
+      "median": 8.58,
+      "p95": 13.44
+     },
+     "velocity_reversal_strides": 297
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 0.36,
+       "median": 0.16,
+       "min": -0.79,
+       "p5": -0.25,
+       "p95": 0.28
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.601,
+       "median": 0.575,
+       "min": 0.539,
+       "p5": 0.558,
+       "p95": 0.589
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 31.57,
+       "median": 13.78,
+       "min": -89.8,
+       "p5": -21.93,
+       "p95": 26.12
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.76,
+       "median": 0.623,
+       "min": 0.517,
+       "p5": 0.583,
+       "p95": 0.69
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 24.93,
+       "median": -4.29,
+       "min": -10.56,
+       "p5": -7.68,
+       "p95": 7.53
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.712,
+       "median": 0.561,
+       "min": 0.264,
+       "p5": 0.39,
+       "p95": 0.647
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 0.778,
+     "median": 0.644,
+     "min": 0.507,
+     "p5": 0.568,
+     "p95": 0.739
+    },
+    "strides": 297,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 0.79,
+      "median": 0.19,
+      "p95": 0.28
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.2,
+       "median": 0.13,
+       "p95": 0.18
+      },
+      "2": {
+       "max": 0.05,
+       "median": 0.02,
+       "p95": 0.04
+      },
+      "3": {
+       "max": 0.12,
+       "median": 0.05,
+       "p95": 0.09
+      },
+      "4": {
+       "max": 0.08,
+       "median": 0.02,
+       "p95": 0.03
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.58,
+      "median": 0.16,
+      "p95": 0.23
+     },
+     "positive_dominant_strides": 208,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 6.0,
+      "median": 2.0,
+      "p95": 4.4
+     },
+     "signed_max_nm": {
+      "max": 0.58,
+      "median": 0.18,
+      "min": 0.1,
+      "p5": 0.12,
+      "p95": 0.28
+     },
+     "signed_min_nm": {
+      "max": -0.09,
+      "median": -0.17,
+      "min": -0.79,
+      "p5": -0.25,
+      "p95": -0.11
+     },
+     "swing_down_nm": {
+      "max": 0.8,
+      "median": 0.18,
+      "p95": 0.26
+     },
+     "swing_up_nm": {
+      "max": 0.57,
+      "median": 0.18,
+      "p95": 0.27
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 89.8,
+      "median": 17.6,
+      "p95": 27.86
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 4.85,
+       "median": 1.54,
+       "p95": 3.12
+      },
+      "2": {
+       "max": 10.77,
+       "median": 5.56,
+       "p95": 8.89
+      },
+      "3": {
+       "max": 8.44,
+       "median": 1.56,
+       "p95": 3.68
+      },
+      "4": {
+       "max": 14.12,
+       "median": 2.36,
+       "p95": 8.93
+      }
+     },
+     "mean_nm": {
+      "max": 12.26,
+      "median": 2.75,
+      "min": -4.52,
+      "p5": -3.4,
+      "p95": 11.21
+     },
+     "minority_side_nm": {
+      "max": 51.38,
+      "median": 9.32,
+      "p95": 17.99
+     },
+     "positive_dominant_strides": 180,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 16.0,
+      "median": 8.0,
+      "p95": 12.0
+     },
+     "signed_max_nm": {
+      "max": 51.38,
+      "median": 15.62,
+      "min": 2.74,
+      "p5": 6.95,
+      "p95": 26.25
+     },
+     "signed_min_nm": {
+      "max": -0.42,
+      "median": -11.47,
+      "min": -89.8,
+      "p5": -22.12,
+      "p95": -3.7
+     },
+     "swing_down_nm": {
+      "max": 96.78,
+      "median": 14.0,
+      "p95": 23.61
+     },
+     "swing_up_nm": {
+      "max": 44.39,
+      "median": 12.69,
+      "p95": 20.33
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 24.93,
+      "median": 5.78,
+      "p95": 8.54
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 6.24,
+       "median": 4.02,
+       "p95": 5.48
+      },
+      "2": {
+       "max": 1.36,
+       "median": 0.45,
+       "p95": 0.99
+      },
+      "3": {
+       "max": 3.57,
+       "median": 1.44,
+       "p95": 2.72
+      },
+      "4": {
+       "max": 2.05,
+       "median": 0.45,
+       "p95": 1.01
+      }
+     },
+     "mean_nm": {
+      "max": -0.06,
+      "median": -0.07,
+      "min": -0.07,
+      "p5": -0.07,
+      "p95": -0.06
+     },
+     "minority_side_nm": {
+      "max": 15.56,
+      "median": 4.98,
+      "p95": 7.15
+     },
+     "positive_dominant_strides": 113,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 6.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 24.93,
+      "median": 5.21,
+      "min": 2.78,
+      "p5": 3.43,
+      "p95": 7.74
+     },
+     "signed_min_nm": {
+      "max": -3.11,
+      "median": -5.56,
+      "min": -15.56,
+      "p5": -8.37,
+      "p95": -3.64
+     },
+     "swing_down_nm": {
+      "max": 15.5,
+      "median": 5.5,
+      "p95": 8.31
+     },
+     "swing_up_nm": {
+      "max": 25.0,
+      "median": 5.28,
+      "p95": 7.81
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   },
+   "first_harmonic median": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 1.69,
+      "median": 0.66,
+      "p95": 1.28
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 1.6,
+       "median": 0.53,
+       "p95": 1.03
+      },
+      "2": {
+       "max": 0.1,
+       "median": 0.03,
+       "p95": 0.07
+      },
+      "3": {
+       "max": 0.25,
+       "median": 0.09,
+       "p95": 0.17
+      },
+      "4": {
+       "max": 0.14,
+       "median": 0.03,
+       "p95": 0.07
+      }
+     },
+     "mean_nm": {
+      "max": 0.04,
+      "median": 0.01,
+      "min": -0.01,
+      "p5": -0.0,
+      "p95": 0.03
+     },
+     "minority_side_nm": {
+      "max": 1.63,
+      "median": 0.59,
+      "p95": 1.09
+     },
+     "positive_dominant_strides": 191,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.4
+     },
+     "signed_max_nm": {
+      "max": 1.69,
+      "median": 0.66,
+      "min": 0.2,
+      "p5": 0.32,
+      "p95": 1.24
+     },
+     "signed_min_nm": {
+      "max": -0.17,
+      "median": -0.6,
+      "min": -1.63,
+      "p5": -1.13,
+      "p95": -0.29
+     },
+     "swing_down_nm": {
+      "max": 1.63,
+      "median": 0.61,
+      "p95": 1.16
+     },
+     "swing_up_nm": {
+      "max": 1.69,
+      "median": 0.64,
+      "p95": 1.21
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 1.51,
+      "median": 0.48,
+      "p95": 0.96
+     },
+     "velocity_reversal_strides": 297
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 124.24,
+      "median": 27.71,
+      "p95": 45.05
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 8.13,
+       "median": 2.4,
+       "p95": 5.08
+      },
+      "2": {
+       "max": 17.18,
+       "median": 9.31,
+       "p95": 14.36
+      },
+      "3": {
+       "max": 12.39,
+       "median": 2.42,
+       "p95": 5.57
+      },
+      "4": {
+       "max": 21.34,
+       "median": 3.69,
+       "p95": 12.86
+      }
+     },
+     "mean_nm": {
+      "max": 22.59,
+      "median": 5.48,
+      "min": -7.29,
+      "p5": -5.4,
+      "p95": 20.67
+     },
+     "minority_side_nm": {
+      "max": 74.27,
+      "median": 13.76,
+      "p95": 27.23
+     },
+     "positive_dominant_strides": 192,
+     "reversing_fraction": 0.9798,
+     "reversing_strides": 291,
+     "sign_changes": {
+      "max": 16.0,
+      "median": 6.0,
+      "p95": 12.0
+     },
+     "signed_max_nm": {
+      "max": 74.27,
+      "median": 24.76,
+      "min": 4.43,
+      "p5": 10.91,
+      "p95": 42.5
+     },
+     "signed_min_nm": {
+      "max": 1.58,
+      "median": -16.94,
+      "min": -124.24,
+      "p5": -33.31,
+      "p95": -4.09
+     },
+     "swing_down_nm": {
+      "max": 137.18,
+      "median": 22.17,
+      "p95": 35.43
+     },
+     "swing_up_nm": {
+      "max": 61.33,
+      "median": 19.45,
+      "p95": 31.15
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 50.65,
+      "median": 12.84,
+      "p95": 24.91
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 20.28,
+       "median": 7.51,
+       "p95": 17.19
+      },
+      "2": {
+       "max": 2.67,
+       "median": 0.88,
+       "p95": 1.85
+      },
+      "3": {
+       "max": 7.09,
+       "median": 2.86,
+       "p95": 5.48
+      },
+      "4": {
+       "max": 3.76,
+       "median": 0.83,
+       "p95": 1.97
+      }
+     },
+     "mean_nm": {
+      "max": 2.68,
+      "median": -0.1,
+      "min": -2.48,
+      "p5": -1.24,
+      "p95": 1.16
+     },
+     "minority_side_nm": {
+      "max": 29.94,
+      "median": 10.58,
+      "p95": 19.69
+     },
+     "positive_dominant_strides": 127,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 12.0,
+      "median": 4.0,
+      "p95": 8.4
+     },
+     "signed_max_nm": {
+      "max": 50.65,
+      "median": 11.67,
+      "min": 1.81,
+      "p5": 6.14,
+      "p95": 20.27
+     },
+     "signed_min_nm": {
+      "max": -4.21,
+      "median": -11.61,
+      "min": -32.31,
+      "p5": -24.21,
+      "p95": -6.12
+     },
+     "swing_down_nm": {
+      "max": 30.44,
+      "median": 11.48,
+      "p95": 24.2
+     },
+     "swing_up_nm": {
+      "max": 50.15,
+      "median": 11.76,
+      "p95": 22.4
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 49.98,
+      "median": 10.63,
+      "p95": 23.11
+     },
+     "velocity_reversal_strides": 297
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 1.55,
+       "median": 0.44,
+       "min": -1.25,
+       "p5": -0.89,
+       "p95": 1.17
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 1.247,
+       "median": 0.931,
+       "min": 0.359,
+       "p5": 0.706,
+       "p95": 1.068
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 36.1,
+       "median": 13.86,
+       "min": -88.35,
+       "p5": -21.66,
+       "p95": 25.86
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.897,
+       "median": 0.626,
+       "min": 0.524,
+       "p5": 0.591,
+       "p95": 0.693
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 30.95,
+       "median": -4.45,
+       "min": -18.43,
+       "p5": -13.76,
+       "p95": 10.09
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.676,
+       "median": 0.585,
+       "min": 0.28,
+       "p5": 0.436,
+       "p95": 0.656
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 0.778,
+     "median": 0.644,
+     "min": 0.507,
+     "p5": 0.568,
+     "p95": 0.739
+    },
+    "strides": 297,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 1.55,
+      "median": 0.62,
+      "p95": 1.18
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 1.49,
+       "median": 0.55,
+       "p95": 1.01
+      },
+      "2": {
+       "max": 0.07,
+       "median": 0.02,
+       "p95": 0.05
+      },
+      "3": {
+       "max": 0.16,
+       "median": 0.05,
+       "p95": 0.1
+      },
+      "4": {
+       "max": 0.09,
+       "median": 0.02,
+       "p95": 0.05
+      }
+     },
+     "mean_nm": {
+      "max": 0.03,
+      "median": 0.01,
+      "min": -0.01,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 1.5,
+      "median": 0.58,
+      "p95": 1.04
+     },
+     "positive_dominant_strides": 201,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 1.55,
+      "median": 0.61,
+      "min": 0.11,
+      "p5": 0.29,
+      "p95": 1.17
+     },
+     "signed_min_nm": {
+      "max": -0.12,
+      "median": -0.59,
+      "min": -1.5,
+      "p5": -1.08,
+      "p95": -0.25
+     },
+     "swing_down_nm": {
+      "max": 1.5,
+      "median": 0.59,
+      "p95": 1.09
+     },
+     "swing_up_nm": {
+      "max": 1.55,
+      "median": 0.6,
+      "p95": 1.14
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 88.35,
+      "median": 17.6,
+      "p95": 27.82
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 4.91,
+       "median": 1.52,
+       "p95": 3.01
+      },
+      "2": {
+       "max": 10.56,
+       "median": 5.56,
+       "p95": 8.85
+      },
+      "3": {
+       "max": 8.46,
+       "median": 1.57,
+       "p95": 3.75
+      },
+      "4": {
+       "max": 14.29,
+       "median": 2.38,
+       "p95": 8.7
+      }
+     },
+     "mean_nm": {
+      "max": 13.01,
+      "median": 2.85,
+      "min": -4.55,
+      "p5": -3.39,
+      "p95": 11.79
+     },
+     "minority_side_nm": {
+      "max": 50.91,
+      "median": 9.32,
+      "p95": 18.29
+     },
+     "positive_dominant_strides": 184,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 16.0,
+      "median": 8.0,
+      "p95": 12.0
+     },
+     "signed_max_nm": {
+      "max": 50.91,
+      "median": 15.6,
+      "min": 2.95,
+      "p5": 6.97,
+      "p95": 26.83
+     },
+     "signed_min_nm": {
+      "max": -0.25,
+      "median": -11.47,
+      "min": -88.35,
+      "p5": -22.36,
+      "p95": -3.55
+     },
+     "swing_down_nm": {
+      "max": 95.49,
+      "median": 13.96,
+      "p95": 23.44
+     },
+     "swing_up_nm": {
+      "max": 43.77,
+      "median": 12.54,
+      "p95": 20.78
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 30.95,
+      "median": 7.51,
+      "p95": 14.54
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 12.02,
+       "median": 4.39,
+       "p95": 10.17
+      },
+      "2": {
+       "max": 1.33,
+       "median": 0.43,
+       "p95": 0.97
+      },
+      "3": {
+       "max": 4.1,
+       "median": 1.63,
+       "p95": 3.09
+      },
+      "4": {
+       "max": 2.33,
+       "median": 0.49,
+       "p95": 1.09
+      }
+     },
+     "mean_nm": {
+      "max": 0.2,
+      "median": -0.08,
+      "min": -0.34,
+      "p5": -0.22,
+      "p95": -0.0
+     },
+     "minority_side_nm": {
+      "max": 17.05,
+      "median": 6.3,
+      "p95": 12.43
+     },
+     "positive_dominant_strides": 132,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 12.0,
+      "median": 4.0,
+      "p95": 10.0
+     },
+     "signed_max_nm": {
+      "max": 30.95,
+      "median": 6.92,
+      "min": 1.3,
+      "p5": 3.53,
+      "p95": 12.81
+     },
+     "signed_min_nm": {
+      "max": -2.14,
+      "median": -6.75,
+      "min": -18.43,
+      "p5": -14.02,
+      "p95": -3.4
+     },
+     "swing_down_nm": {
+      "max": 18.23,
+      "median": 6.72,
+      "p95": 13.93
+     },
+     "swing_up_nm": {
+      "max": 30.93,
+      "median": 6.98,
+      "p95": 13.03
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   },
+   "hold_pitch": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 1.4,
+      "median": 0.33,
+      "p95": 0.49
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.35,
+       "median": 0.23,
+       "p95": 0.31
+      },
+      "2": {
+       "max": 0.08,
+       "median": 0.03,
+       "p95": 0.06
+      },
+      "3": {
+       "max": 0.2,
+       "median": 0.08,
+       "p95": 0.16
+      },
+      "4": {
+       "max": 0.12,
+       "median": 0.03,
+       "p95": 0.06
+      }
+     },
+     "mean_nm": {
+      "max": 0.03,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.89,
+      "median": 0.28,
+      "p95": 0.4
+     },
+     "positive_dominant_strides": 198,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 0.89,
+      "median": 0.32,
+      "min": 0.17,
+      "p5": 0.21,
+      "p95": 0.48
+     },
+     "signed_min_nm": {
+      "max": -0.16,
+      "median": -0.3,
+      "min": -1.4,
+      "p5": -0.43,
+      "p95": -0.19
+     },
+     "swing_down_nm": {
+      "max": 1.41,
+      "median": 0.31,
+      "p95": 0.44
+     },
+     "swing_up_nm": {
+      "max": 0.88,
+      "median": 0.31,
+      "p95": 0.46
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 1.08,
+      "median": 0.25,
+      "p95": 0.39
+     },
+     "velocity_reversal_strides": 297
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 75.13,
+      "median": 16.59,
+      "p95": 30.74
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 3.64,
+       "median": 0.99,
+       "p95": 2.14
+      },
+      "2": {
+       "max": 11.46,
+       "median": 7.32,
+       "p95": 8.99
+      },
+      "3": {
+       "max": 4.03,
+       "median": 1.23,
+       "p95": 2.87
+      },
+      "4": {
+       "max": 7.07,
+       "median": 2.27,
+       "p95": 4.48
+      }
+     },
+     "mean_nm": {
+      "max": 22.53,
+      "median": 5.51,
+      "min": -7.12,
+      "p5": -5.29,
+      "p95": 20.7
+     },
+     "minority_side_nm": {
+      "max": 31.0,
+      "median": 4.36,
+      "p95": 12.03
+     },
+     "positive_dominant_strides": 201,
+     "reversing_fraction": 0.798,
+     "reversing_strides": 237,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 4.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 75.13,
+      "median": 15.13,
+      "min": 0.25,
+      "p5": 3.45,
+      "p95": 30.71
+     },
+     "signed_min_nm": {
+      "max": 11.09,
+      "median": -5.7,
+      "min": -61.2,
+      "p5": -18.36,
+      "p95": 7.44
+     },
+     "swing_down_nm": {
+      "max": 55.93,
+      "median": 12.04,
+      "p95": 16.52
+     },
+     "swing_up_nm": {
+      "max": 53.32,
+      "median": 9.48,
+      "p95": 17.09
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 73.8,
+      "median": 14.46,
+      "p95": 27.91
+     },
+     "velocity_reversal_strides": 297
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 43.04,
+      "median": 10.22,
+      "p95": 14.6
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 9.46,
+       "median": 6.68,
+       "p95": 8.66
+      },
+      "2": {
+       "max": 2.99,
+       "median": 0.87,
+       "p95": 1.83
+      },
+      "3": {
+       "max": 6.27,
+       "median": 2.68,
+       "p95": 4.85
+      },
+      "4": {
+       "max": 3.41,
+       "median": 0.8,
+       "p95": 1.79
+      }
+     },
+     "mean_nm": {
+      "max": 2.62,
+      "median": -0.07,
+      "min": -2.19,
+      "p5": -1.05,
+      "p95": 1.1
+     },
+     "minority_side_nm": {
+      "max": 27.71,
+      "median": 8.72,
+      "p95": 12.52
+     },
+     "positive_dominant_strides": 129,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 43.04,
+      "median": 9.19,
+      "min": 4.88,
+      "p5": 5.74,
+      "p95": 14.3
+     },
+     "signed_min_nm": {
+      "max": -4.16,
+      "median": -9.68,
+      "min": -27.71,
+      "p5": -14.11,
+      "p95": -6.0
+     },
+     "swing_down_nm": {
+      "max": 28.09,
+      "median": 9.61,
+      "p95": 14.37
+     },
+     "swing_up_nm": {
+      "max": 42.67,
+      "median": 9.27,
+      "p95": 14.04
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 42.82,
+      "median": 8.51,
+      "p95": 12.92
+     },
+     "velocity_reversal_strides": 297
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 0.34,
+       "median": 0.16,
+       "min": -0.79,
+       "p5": -0.24,
+       "p95": 0.28
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.587,
+       "median": 0.572,
+       "min": 0.544,
+       "p5": 0.56,
+       "p95": 0.584
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 43.38,
+       "median": 8.16,
+       "min": -34.75,
+       "p5": -10.81,
+       "p95": 16.93
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.669,
+       "median": 0.558,
+       "min": 0.487,
+       "p5": 0.528,
+       "p95": 0.612
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 24.9,
+       "median": -4.27,
+       "min": -10.58,
+       "p5": -7.9,
+       "p95": 7.41
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.731,
+       "median": 0.568,
+       "min": 0.421,
+       "p5": 0.485,
+       "p95": 0.625
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 0.778,
+     "median": 0.644,
+     "min": 0.507,
+     "p5": 0.568,
+     "p95": 0.739
+    },
+    "strides": 297,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 0.79,
+      "median": 0.19,
+      "p95": 0.28
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.2,
+       "median": 0.13,
+       "p95": 0.18
+      },
+      "2": {
+       "max": 0.05,
+       "median": 0.02,
+       "p95": 0.03
+      },
+      "3": {
+       "max": 0.12,
+       "median": 0.05,
+       "p95": 0.09
+      },
+      "4": {
+       "max": 0.07,
+       "median": 0.02,
+       "p95": 0.03
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.51,
+      "median": 0.16,
+      "p95": 0.22
+     },
+     "positive_dominant_strides": 204,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 0.51,
+      "median": 0.18,
+      "min": 0.1,
+      "p5": 0.12,
+      "p95": 0.28
+     },
+     "signed_min_nm": {
+      "max": -0.09,
+      "median": -0.17,
+      "min": -0.79,
+      "p5": -0.25,
+      "p95": -0.11
+     },
+     "swing_down_nm": {
+      "max": 0.81,
+      "median": 0.17,
+      "p95": 0.25
+     },
+     "swing_up_nm": {
+      "max": 0.5,
+      "median": 0.17,
+      "p95": 0.26
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 43.38,
+      "median": 9.39,
+      "p95": 17.09
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 2.12,
+       "median": 0.57,
+       "p95": 1.21
+      },
+      "2": {
+       "max": 6.69,
+       "median": 4.18,
+       "p95": 5.23
+      },
+      "3": {
+       "max": 2.3,
+       "median": 0.7,
+       "p95": 1.67
+      },
+      "4": {
+       "max": 4.08,
+       "median": 1.3,
+       "p95": 2.59
+      }
+     },
+     "mean_nm": {
+      "max": 12.27,
+      "median": 2.76,
+      "min": -4.53,
+      "p5": -3.4,
+      "p95": 11.22
+     },
+     "minority_side_nm": {
+      "max": 17.43,
+      "median": 2.67,
+      "p95": 7.09
+     },
+     "positive_dominant_strides": 190,
+     "reversing_fraction": 0.8283,
+     "reversing_strides": 246,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 4.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 43.38,
+      "median": 8.2,
+      "min": -0.28,
+      "p5": 1.55,
+      "p95": 17.09
+     },
+     "signed_min_nm": {
+      "max": 6.49,
+      "median": -3.7,
+      "min": -34.75,
+      "p5": -10.81,
+      "p95": 3.56
+     },
+     "swing_down_nm": {
+      "max": 31.29,
+      "median": 6.87,
+      "p95": 9.61
+     },
+     "swing_up_nm": {
+      "max": 31.45,
+      "median": 5.49,
+      "p95": 10.28
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 24.9,
+      "median": 5.79,
+      "p95": 8.54
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 6.24,
+       "median": 4.02,
+       "p95": 5.48
+      },
+      "2": {
+       "max": 1.37,
+       "median": 0.45,
+       "p95": 1.0
+      },
+      "3": {
+       "max": 3.57,
+       "median": 1.44,
+       "p95": 2.72
+      },
+      "4": {
+       "max": 2.06,
+       "median": 0.45,
+       "p95": 1.01
+      }
+     },
+     "mean_nm": {
+      "max": -0.06,
+      "median": -0.07,
+      "min": -0.07,
+      "p5": -0.07,
+      "p95": -0.06
+     },
+     "minority_side_nm": {
+      "max": 15.61,
+      "median": 4.99,
+      "p95": 7.15
+     },
+     "positive_dominant_strides": 113,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 297,
+     "sign_changes": {
+      "max": 6.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 24.9,
+      "median": 5.21,
+      "min": 2.79,
+      "p5": 3.43,
+      "p95": 7.75
+     },
+     "signed_min_nm": {
+      "max": -3.12,
+      "median": -5.57,
+      "min": -15.61,
+      "p5": -8.38,
+      "p95": -3.64
+     },
+     "swing_down_nm": {
+      "max": 15.54,
+      "median": 5.5,
+      "p95": 8.31
+     },
+     "swing_up_nm": {
+      "max": 24.96,
+      "median": 5.28,
+      "p95": 7.81
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   }
+  },
+  "1.4": {
+   "counter_rotate": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 0.86,
+      "median": 0.42,
+      "p95": 0.59
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.42,
+       "median": 0.28,
+       "p95": 0.37
+      },
+      "2": {
+       "max": 0.19,
+       "median": 0.05,
+       "p95": 0.11
+      },
+      "3": {
+       "max": 0.29,
+       "median": 0.1,
+       "p95": 0.2
+      },
+      "4": {
+       "max": 0.16,
+       "median": 0.05,
+       "p95": 0.1
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.63,
+      "median": 0.34,
+      "p95": 0.48
+     },
+     "positive_dominant_strides": 296,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 0.86,
+      "median": 0.38,
+      "min": 0.22,
+      "p5": 0.26,
+      "p95": 0.58
+     },
+     "signed_min_nm": {
+      "max": -0.2,
+      "median": -0.36,
+      "min": -0.7,
+      "p5": -0.52,
+      "p95": -0.24
+     },
+     "swing_down_nm": {
+      "max": 0.7,
+      "median": 0.37,
+      "p95": 0.52
+     },
+     "swing_up_nm": {
+      "max": 0.85,
+      "median": 0.37,
+      "p95": 0.57
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 0.75,
+      "median": 0.29,
+      "p95": 0.5
+     },
+     "velocity_reversal_strides": 469
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 106.86,
+      "median": 49.74,
+      "p95": 84.54
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 11.25,
+       "median": 3.64,
+       "p95": 7.55
+      },
+      "2": {
+       "max": 34.72,
+       "median": 21.15,
+       "p95": 30.96
+      },
+      "3": {
+       "max": 22.56,
+       "median": 4.63,
+       "p95": 12.11
+      },
+      "4": {
+       "max": 30.03,
+       "median": 12.35,
+       "p95": 24.34
+      }
+     },
+     "mean_nm": {
+      "max": 21.55,
+      "median": 8.63,
+      "min": -5.21,
+      "p5": -3.16,
+      "p95": 18.51
+     },
+     "minority_side_nm": {
+      "max": 54.84,
+      "median": 21.43,
+      "p95": 40.5
+     },
+     "positive_dominant_strides": 417,
+     "reversing_fraction": 0.9957,
+     "reversing_strides": 467,
+     "sign_changes": {
+      "max": 12.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 106.86,
+      "median": 49.42,
+      "min": 16.27,
+      "p5": 27.94,
+      "p95": 84.54
+     },
+     "signed_min_nm": {
+      "max": 0.61,
+      "median": -21.56,
+      "min": -73.37,
+      "p5": -42.56,
+      "p95": -5.43
+     },
+     "swing_down_nm": {
+      "max": 78.7,
+      "median": 30.68,
+      "p95": 48.4
+     },
+     "swing_up_nm": {
+      "max": 96.34,
+      "median": 41.37,
+      "p95": 70.72
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 27.93,
+      "median": 13.8,
+      "p95": 21.03
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 14.23,
+       "median": 8.88,
+       "p95": 11.97
+      },
+      "2": {
+       "max": 7.17,
+       "median": 1.71,
+       "p95": 4.62
+      },
+      "3": {
+       "max": 8.79,
+       "median": 3.64,
+       "p95": 6.92
+      },
+      "4": {
+       "max": 6.43,
+       "median": 1.58,
+       "p95": 3.6
+      }
+     },
+     "mean_nm": {
+      "max": 3.26,
+      "median": 0.03,
+      "min": -1.44,
+      "p5": -0.65,
+      "p95": 1.66
+     },
+     "minority_side_nm": {
+      "max": 18.36,
+      "median": 10.97,
+      "p95": 15.94
+     },
+     "positive_dominant_strides": 262,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 27.93,
+      "median": 12.97,
+      "min": 6.34,
+      "p5": 7.93,
+      "p95": 19.28
+     },
+     "signed_min_nm": {
+      "max": -6.09,
+      "median": -11.55,
+      "min": -24.08,
+      "p5": -18.83,
+      "p95": -8.27
+     },
+     "swing_down_nm": {
+      "max": 24.62,
+      "median": 11.81,
+      "p95": 18.99
+     },
+     "swing_up_nm": {
+      "max": 26.0,
+      "median": 12.81,
+      "p95": 18.5
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 23.18,
+      "median": 11.66,
+      "p95": 18.32
+     },
+     "velocity_reversal_strides": 469
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 0.49,
+       "median": 0.19,
+       "min": -0.41,
+       "p5": -0.29,
+       "p95": 0.33
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.619,
+       "median": 0.573,
+       "min": 0.504,
+       "p5": 0.553,
+       "p95": 0.601
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 70.11,
+       "median": 31.03,
+       "min": -54.46,
+       "p5": -26.49,
+       "p95": 54.36
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.742,
+       "median": 0.635,
+       "min": 0.573,
+       "p5": 0.595,
+       "p95": 0.677
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 12.14,
+       "median": 4.27,
+       "min": -15.02,
+       "p5": -9.65,
+       "p95": 9.04
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.711,
+       "median": 0.522,
+       "min": 0.044,
+       "p5": 0.248,
+       "p95": 0.608
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 1.142,
+     "median": 1.033,
+     "min": 0.92,
+     "p5": 0.96,
+     "p95": 1.115
+    },
+    "strides": 469,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 0.49,
+      "median": 0.24,
+      "p95": 0.34
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.24,
+       "median": 0.16,
+       "p95": 0.21
+      },
+      "2": {
+       "max": 0.11,
+       "median": 0.03,
+       "p95": 0.06
+      },
+      "3": {
+       "max": 0.16,
+       "median": 0.06,
+       "p95": 0.11
+      },
+      "4": {
+       "max": 0.09,
+       "median": 0.03,
+       "p95": 0.06
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.37,
+      "median": 0.19,
+      "p95": 0.27
+     },
+     "positive_dominant_strides": 299,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 0.49,
+      "median": 0.22,
+      "min": 0.13,
+      "p5": 0.15,
+      "p95": 0.33
+     },
+     "signed_min_nm": {
+      "max": -0.11,
+      "median": -0.21,
+      "min": -0.41,
+      "p5": -0.3,
+      "p95": -0.13
+     },
+     "swing_down_nm": {
+      "max": 0.41,
+      "median": 0.21,
+      "p95": 0.3
+     },
+     "swing_up_nm": {
+      "max": 0.49,
+      "median": 0.21,
+      "p95": 0.33
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 70.11,
+      "median": 31.45,
+      "p95": 54.46
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 7.9,
+       "median": 2.33,
+       "p95": 4.85
+      },
+      "2": {
+       "max": 22.98,
+       "median": 13.55,
+       "p95": 19.97
+      },
+      "3": {
+       "max": 15.32,
+       "median": 3.19,
+       "p95": 8.43
+      },
+      "4": {
+       "max": 19.91,
+       "median": 7.98,
+       "p95": 16.17
+      }
+     },
+     "mean_nm": {
+      "max": 11.93,
+      "median": 4.58,
+      "min": -3.49,
+      "p5": -2.29,
+      "p95": 10.12
+     },
+     "minority_side_nm": {
+      "max": 37.06,
+      "median": 15.23,
+      "p95": 26.96
+     },
+     "positive_dominant_strides": 412,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 12.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 70.11,
+      "median": 31.22,
+      "min": 10.5,
+      "p5": 17.15,
+      "p95": 54.36
+     },
+     "signed_min_nm": {
+      "max": -1.08,
+      "median": -15.41,
+      "min": -54.46,
+      "p5": -28.86,
+      "p95": -5.72
+     },
+     "swing_down_nm": {
+      "max": 57.09,
+      "median": 20.14,
+      "p95": 31.62
+     },
+     "swing_up_nm": {
+      "max": 65.2,
+      "median": 27.26,
+      "p95": 46.82
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 15.02,
+      "median": 7.25,
+      "p95": 10.32
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 7.46,
+       "median": 4.91,
+       "p95": 6.47
+      },
+      "2": {
+       "max": 3.05,
+       "median": 0.81,
+       "p95": 1.94
+      },
+      "3": {
+       "max": 5.15,
+       "median": 1.76,
+       "p95": 3.51
+      },
+      "4": {
+       "max": 2.72,
+       "median": 0.79,
+       "p95": 1.82
+      }
+     },
+     "mean_nm": {
+      "max": -0.06,
+      "median": -0.07,
+      "min": -0.07,
+      "p5": -0.07,
+      "p95": -0.06
+     },
+     "minority_side_nm": {
+      "max": 10.82,
+      "median": 6.09,
+      "p95": 8.45
+     },
+     "positive_dominant_strides": 213,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 12.14,
+      "median": 6.63,
+      "min": 3.21,
+      "p5": 4.33,
+      "p95": 9.2
+     },
+     "signed_min_nm": {
+      "max": -3.74,
+      "median": -6.56,
+      "min": -15.02,
+      "p5": -10.03,
+      "p95": -4.64
+     },
+     "swing_down_nm": {
+      "max": 14.95,
+      "median": 6.5,
+      "p95": 9.97
+     },
+     "swing_up_nm": {
+      "max": 12.2,
+      "median": 6.7,
+      "p95": 9.27
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   },
+   "first_harmonic median": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 3.15,
+      "median": 1.41,
+      "p95": 2.39
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 3.03,
+       "median": 1.3,
+       "p95": 2.26
+      },
+      "2": {
+       "max": 0.17,
+       "median": 0.05,
+       "p95": 0.11
+      },
+      "3": {
+       "max": 0.31,
+       "median": 0.11,
+       "p95": 0.23
+      },
+      "4": {
+       "max": 0.22,
+       "median": 0.05,
+       "p95": 0.11
+      }
+     },
+     "mean_nm": {
+      "max": 0.03,
+      "median": 0.01,
+      "min": -0.01,
+      "p5": -0.0,
+      "p95": 0.03
+     },
+     "minority_side_nm": {
+      "max": 2.91,
+      "median": 1.3,
+      "p95": 2.28
+     },
+     "positive_dominant_strides": 288,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 6.0,
+      "median": 2.0,
+      "p95": 2.0
+     },
+     "signed_max_nm": {
+      "max": 3.15,
+      "median": 1.36,
+      "min": 0.31,
+      "p5": 0.75,
+      "p95": 2.38
+     },
+     "signed_min_nm": {
+      "max": -0.23,
+      "median": -1.34,
+      "min": -2.91,
+      "p5": -2.32,
+      "p95": -0.75
+     },
+     "swing_down_nm": {
+      "max": 2.93,
+      "median": 1.36,
+      "p95": 2.34
+     },
+     "swing_up_nm": {
+      "max": 3.13,
+      "median": 1.37,
+      "p95": 2.37
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 2.56,
+      "median": 1.03,
+      "p95": 1.97
+     },
+     "velocity_reversal_strides": 469
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 108.32,
+      "median": 50.24,
+      "p95": 85.79
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 11.36,
+       "median": 3.68,
+       "p95": 7.55
+      },
+      "2": {
+       "max": 35.38,
+       "median": 21.66,
+       "p95": 31.54
+      },
+      "3": {
+       "max": 22.56,
+       "median": 4.67,
+       "p95": 12.2
+      },
+      "4": {
+       "max": 29.97,
+       "median": 12.19,
+       "p95": 23.76
+      }
+     },
+     "mean_nm": {
+      "max": 21.73,
+      "median": 8.9,
+      "min": -4.83,
+      "p5": -2.7,
+      "p95": 18.74
+     },
+     "minority_side_nm": {
+      "max": 55.36,
+      "median": 21.59,
+      "p95": 40.38
+     },
+     "positive_dominant_strides": 421,
+     "reversing_fraction": 0.9957,
+     "reversing_strides": 467,
+     "sign_changes": {
+      "max": 12.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 108.32,
+      "median": 50.14,
+      "min": 16.89,
+      "p5": 28.15,
+      "p95": 85.79
+     },
+     "signed_min_nm": {
+      "max": 0.54,
+      "median": -21.64,
+      "min": -72.15,
+      "p5": -42.65,
+      "p95": -6.11
+     },
+     "swing_down_nm": {
+      "max": 77.5,
+      "median": 30.99,
+      "p95": 48.65
+     },
+     "swing_up_nm": {
+      "max": 96.2,
+      "median": 41.97,
+      "p95": 71.49
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 35.95,
+      "median": 18.87,
+      "p95": 30.55
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 24.65,
+       "median": 14.44,
+       "p95": 21.39
+      },
+      "2": {
+       "max": 6.98,
+       "median": 1.74,
+       "p95": 4.56
+      },
+      "3": {
+       "max": 8.73,
+       "median": 3.71,
+       "p95": 6.9
+      },
+      "4": {
+       "max": 6.46,
+       "median": 1.57,
+       "p95": 3.56
+      }
+     },
+     "mean_nm": {
+      "max": 3.26,
+      "median": 0.03,
+      "min": -1.42,
+      "p5": -0.63,
+      "p95": 1.66
+     },
+     "minority_side_nm": {
+      "max": 30.25,
+      "median": 16.22,
+      "p95": 25.61
+     },
+     "positive_dominant_strides": 164,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 31.38,
+      "median": 16.8,
+      "min": 8.84,
+      "p5": 12.17,
+      "p95": 26.29
+     },
+     "signed_min_nm": {
+      "max": -9.77,
+      "median": -18.06,
+      "min": -35.95,
+      "p5": -30.48,
+      "p95": -12.47
+     },
+     "swing_down_nm": {
+      "max": 35.63,
+      "median": 18.23,
+      "p95": 30.29
+     },
+     "swing_up_nm": {
+      "max": 31.69,
+      "median": 16.71,
+      "p95": 26.42
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 34.48,
+      "median": 16.61,
+      "p95": 26.67
+     },
+     "velocity_reversal_strides": 469
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 2.86,
+       "median": 0.93,
+       "min": -2.49,
+       "p5": -1.98,
+       "p95": 2.14
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 1.144,
+       "median": 0.95,
+       "min": 0.465,
+       "p5": 0.767,
+       "p95": 1.018
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 69.91,
+       "median": 31.28,
+       "min": -53.8,
+       "p5": -26.97,
+       "p95": 54.4
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.746,
+       "median": 0.631,
+       "min": 0.562,
+       "p5": 0.591,
+       "p95": 0.678
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 19.18,
+       "median": -9.55,
+       "min": -21.35,
+       "p5": -17.67,
+       "p95": 13.26
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.712,
+       "median": 0.591,
+       "min": -0.095,
+       "p5": 0.444,
+       "p95": 0.641
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 1.142,
+     "median": 1.033,
+     "min": 0.92,
+     "p5": 0.96,
+     "p95": 1.115
+    },
+    "strides": 469,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 2.88,
+      "median": 1.33,
+      "p95": 2.26
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 2.89,
+       "median": 1.26,
+       "p95": 2.21
+      },
+      "2": {
+       "max": 0.1,
+       "median": 0.03,
+       "p95": 0.07
+      },
+      "3": {
+       "max": 0.19,
+       "median": 0.07,
+       "p95": 0.14
+      },
+      "4": {
+       "max": 0.15,
+       "median": 0.03,
+       "p95": 0.07
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.01,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 2.79,
+      "median": 1.28,
+      "p95": 2.18
+     },
+     "positive_dominant_strides": 279,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 4.0,
+      "median": 2.0,
+      "p95": 2.0
+     },
+     "signed_max_nm": {
+      "max": 2.88,
+      "median": 1.32,
+      "min": 0.29,
+      "p5": 0.67,
+      "p95": 2.22
+     },
+     "signed_min_nm": {
+      "max": -0.29,
+      "median": -1.29,
+      "min": -2.79,
+      "p5": -2.22,
+      "p95": -0.69
+     },
+     "swing_down_nm": {
+      "max": 2.81,
+      "median": 1.3,
+      "p95": 2.23
+     },
+     "swing_up_nm": {
+      "max": 2.87,
+      "median": 1.31,
+      "p95": 2.21
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 69.91,
+      "median": 31.67,
+      "p95": 54.4
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 7.18,
+       "median": 2.48,
+       "p95": 4.97
+      },
+      "2": {
+       "max": 23.1,
+       "median": 13.67,
+       "p95": 20.28
+      },
+      "3": {
+       "max": 15.31,
+       "median": 3.19,
+       "p95": 8.48
+      },
+      "4": {
+       "max": 19.82,
+       "median": 7.93,
+       "p95": 15.61
+      }
+     },
+     "mean_nm": {
+      "max": 12.01,
+      "median": 4.71,
+      "min": -3.38,
+      "p5": -2.07,
+      "p95": 10.33
+     },
+     "minority_side_nm": {
+      "max": 36.16,
+      "median": 15.28,
+      "p95": 27.59
+     },
+     "positive_dominant_strides": 406,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 12.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 69.91,
+      "median": 31.32,
+      "min": 10.79,
+      "p5": 17.3,
+      "p95": 54.4
+     },
+     "signed_min_nm": {
+      "max": -0.59,
+      "median": -15.52,
+      "min": -53.8,
+      "p5": -29.31,
+      "p95": -6.06
+     },
+     "swing_down_nm": {
+      "max": 56.38,
+      "median": 20.22,
+      "p95": 32.7
+     },
+     "swing_up_nm": {
+      "max": 65.14,
+      "median": 27.23,
+      "p95": 47.18
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 21.35,
+      "median": 11.26,
+      "p95": 18.09
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 15.18,
+       "median": 8.93,
+       "p95": 12.96
+      },
+      "2": {
+       "max": 2.74,
+       "median": 0.8,
+       "p95": 1.86
+      },
+      "3": {
+       "max": 5.04,
+       "median": 1.78,
+       "p95": 3.74
+      },
+      "4": {
+       "max": 3.31,
+       "median": 0.81,
+       "p95": 1.83
+      }
+     },
+     "mean_nm": {
+      "max": 0.1,
+      "median": -0.09,
+      "min": -0.42,
+      "p5": -0.19,
+      "p95": 0.01
+     },
+     "minority_side_nm": {
+      "max": 18.34,
+      "median": 9.87,
+      "p95": 15.28
+     },
+     "positive_dominant_strides": 191,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 19.18,
+      "median": 10.3,
+      "min": 3.82,
+      "p5": 6.61,
+      "p95": 15.64
+     },
+     "signed_min_nm": {
+      "max": -5.92,
+      "median": -10.74,
+      "min": -21.35,
+      "p5": -17.93,
+      "p95": -7.83
+     },
+     "swing_down_nm": {
+      "max": 21.27,
+      "median": 10.66,
+      "p95": 17.85
+     },
+     "swing_up_nm": {
+      "max": 19.26,
+      "median": 10.38,
+      "p95": 15.72
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   },
+   "hold_pitch": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 0.84,
+      "median": 0.41,
+      "p95": 0.59
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.42,
+       "median": 0.28,
+       "p95": 0.37
+      },
+      "2": {
+       "max": 0.18,
+       "median": 0.05,
+       "p95": 0.11
+      },
+      "3": {
+       "max": 0.29,
+       "median": 0.1,
+       "p95": 0.2
+      },
+      "4": {
+       "max": 0.15,
+       "median": 0.05,
+       "p95": 0.1
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.58,
+      "median": 0.34,
+      "p95": 0.48
+     },
+     "positive_dominant_strides": 296,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 0.84,
+      "median": 0.38,
+      "min": 0.22,
+      "p5": 0.26,
+      "p95": 0.58
+     },
+     "signed_min_nm": {
+      "max": -0.2,
+      "median": -0.37,
+      "min": -0.68,
+      "p5": -0.52,
+      "p95": -0.24
+     },
+     "swing_down_nm": {
+      "max": 0.68,
+      "median": 0.38,
+      "p95": 0.53
+     },
+     "swing_up_nm": {
+      "max": 0.83,
+      "median": 0.37,
+      "p95": 0.56
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 0.74,
+      "median": 0.29,
+      "p95": 0.5
+     },
+     "velocity_reversal_strides": 469
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 49.84,
+      "median": 28.71,
+      "p95": 41.42
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 5.79,
+       "median": 1.34,
+       "p95": 3.51
+      },
+      "2": {
+       "max": 19.11,
+       "median": 13.71,
+       "p95": 17.1
+      },
+      "3": {
+       "max": 7.37,
+       "median": 1.73,
+       "p95": 4.3
+      },
+      "4": {
+       "max": 12.17,
+       "median": 6.04,
+       "p95": 8.61
+      }
+     },
+     "mean_nm": {
+      "max": 21.53,
+      "median": 8.52,
+      "min": -5.36,
+      "p5": -3.28,
+      "p95": 18.48
+     },
+     "minority_side_nm": {
+      "max": 28.69,
+      "median": 9.74,
+      "p95": 20.56
+     },
+     "positive_dominant_strides": 346,
+     "reversing_fraction": 0.9232,
+     "reversing_strides": 433,
+     "sign_changes": {
+      "max": 6.0,
+      "median": 4.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 49.84,
+      "median": 25.21,
+      "min": 7.86,
+      "p5": 11.67,
+      "p95": 41.36
+     },
+     "signed_min_nm": {
+      "max": 5.01,
+      "median": -10.42,
+      "min": -44.77,
+      "p5": -29.06,
+      "p95": 0.83
+     },
+     "swing_down_nm": {
+      "max": 48.94,
+      "median": 20.09,
+      "p95": 28.18
+     },
+     "swing_up_nm": {
+      "max": 34.44,
+      "median": 18.22,
+      "p95": 24.81
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 48.1,
+      "median": 24.41,
+      "p95": 37.84
+     },
+     "velocity_reversal_strides": 469
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 27.97,
+      "median": 13.14,
+      "p95": 18.94
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 13.25,
+       "median": 8.6,
+       "p95": 11.54
+      },
+      "2": {
+       "max": 6.59,
+       "median": 1.55,
+       "p95": 4.43
+      },
+      "3": {
+       "max": 8.67,
+       "median": 3.41,
+       "p95": 6.53
+      },
+      "4": {
+       "max": 5.24,
+       "median": 1.43,
+       "p95": 3.32
+      }
+     },
+     "mean_nm": {
+      "max": 3.2,
+      "median": 0.05,
+      "min": -1.42,
+      "p5": -0.57,
+      "p95": 1.61
+     },
+     "minority_side_nm": {
+      "max": 22.15,
+      "median": 10.47,
+      "p95": 15.95
+     },
+     "positive_dominant_strides": 261,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 22.15,
+      "median": 12.27,
+      "min": 5.89,
+      "p5": 7.64,
+      "p95": 17.59
+     },
+     "signed_min_nm": {
+      "max": -5.26,
+      "median": -11.25,
+      "min": -27.97,
+      "p5": -18.16,
+      "p95": -7.69
+     },
+     "swing_down_nm": {
+      "max": 28.32,
+      "median": 11.38,
+      "p95": 18.8
+     },
+     "swing_up_nm": {
+      "max": 21.8,
+      "median": 11.96,
+      "p95": 16.88
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 21.49,
+      "median": 11.01,
+      "p95": 16.34
+     },
+     "velocity_reversal_strides": 469
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 0.47,
+       "median": 0.19,
+       "min": -0.38,
+       "p5": -0.29,
+       "p95": 0.33
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.6,
+       "median": 0.574,
+       "min": 0.536,
+       "p5": 0.554,
+       "p95": 0.587
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 28.92,
+       "median": 14.2,
+       "min": -25.58,
+       "p5": -17.39,
+       "p95": 23.46
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.65,
+       "median": 0.566,
+       "min": 0.494,
+       "p5": 0.55,
+       "p95": 0.613
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 12.13,
+       "median": 5.13,
+       "min": -15.07,
+       "p5": -9.99,
+       "p95": 9.04
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.698,
+       "median": 0.548,
+       "min": 0.265,
+       "p5": 0.416,
+       "p95": 0.62
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 1.142,
+     "median": 1.033,
+     "min": 0.92,
+     "p5": 0.96,
+     "p95": 1.115
+    },
+    "strides": 469,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 0.47,
+      "median": 0.24,
+      "p95": 0.34
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.24,
+       "median": 0.16,
+       "p95": 0.21
+      },
+      "2": {
+       "max": 0.1,
+       "median": 0.03,
+       "p95": 0.06
+      },
+      "3": {
+       "max": 0.16,
+       "median": 0.06,
+       "p95": 0.11
+      },
+      "4": {
+       "max": 0.09,
+       "median": 0.03,
+       "p95": 0.06
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.32,
+      "median": 0.19,
+      "p95": 0.28
+     },
+     "positive_dominant_strides": 310,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 0.47,
+      "median": 0.22,
+      "min": 0.13,
+      "p5": 0.15,
+      "p95": 0.33
+     },
+     "signed_min_nm": {
+      "max": -0.11,
+      "median": -0.21,
+      "min": -0.38,
+      "p5": -0.3,
+      "p95": -0.13
+     },
+     "swing_down_nm": {
+      "max": 0.38,
+      "median": 0.22,
+      "p95": 0.3
+     },
+     "swing_up_nm": {
+      "max": 0.47,
+      "median": 0.21,
+      "p95": 0.32
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 28.92,
+      "median": 16.55,
+      "p95": 23.55
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 3.31,
+       "median": 0.83,
+       "p95": 2.04
+      },
+      "2": {
+       "max": 11.11,
+       "median": 8.1,
+       "p95": 9.98
+      },
+      "3": {
+       "max": 4.11,
+       "median": 1.01,
+       "p95": 2.48
+      },
+      "4": {
+       "max": 6.91,
+       "median": 3.47,
+       "p95": 5.03
+      }
+     },
+     "mean_nm": {
+      "max": 11.92,
+      "median": 4.5,
+      "min": -3.57,
+      "p5": -2.43,
+      "p95": 10.09
+     },
+     "minority_side_nm": {
+      "max": 16.77,
+      "median": 5.89,
+      "p95": 11.6
+     },
+     "positive_dominant_strides": 331,
+     "reversing_fraction": 0.9638,
+     "reversing_strides": 452,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 4.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 28.92,
+      "median": 14.45,
+      "min": 4.24,
+      "p5": 6.35,
+      "p95": 23.46
+     },
+     "signed_min_nm": {
+      "max": 1.72,
+      "median": -6.5,
+      "min": -25.58,
+      "p5": -17.44,
+      "p95": -0.27
+     },
+     "swing_down_nm": {
+      "max": 27.44,
+      "median": 11.8,
+      "p95": 16.09
+     },
+     "swing_up_nm": {
+      "max": 20.0,
+      "median": 10.62,
+      "p95": 14.38
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 15.07,
+      "median": 7.24,
+      "p95": 10.32
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 7.46,
+       "median": 4.9,
+       "p95": 6.47
+      },
+      "2": {
+       "max": 3.05,
+       "median": 0.81,
+       "p95": 1.94
+      },
+      "3": {
+       "max": 5.16,
+       "median": 1.76,
+       "p95": 3.51
+      },
+      "4": {
+       "max": 2.73,
+       "median": 0.79,
+       "p95": 1.82
+      }
+     },
+     "mean_nm": {
+      "max": -0.06,
+      "median": -0.07,
+      "min": -0.07,
+      "p5": -0.07,
+      "p95": -0.06
+     },
+     "minority_side_nm": {
+      "max": 10.81,
+      "median": 6.08,
+      "p95": 8.45
+     },
+     "positive_dominant_strides": 213,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 469,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 12.13,
+      "median": 6.64,
+      "min": 3.21,
+      "p5": 4.33,
+      "p95": 9.21
+     },
+     "signed_min_nm": {
+      "max": -3.73,
+      "median": -6.57,
+      "min": -15.07,
+      "p5": -10.04,
+      "p95": -4.64
+     },
+     "swing_down_nm": {
+      "max": 15.01,
+      "median": 6.51,
+      "p95": 9.97
+     },
+     "swing_up_nm": {
+      "max": 12.2,
+      "median": 6.7,
+      "p95": 9.28
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   }
+  },
+  "1.6": {
+   "counter_rotate": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 1.72,
+      "median": 0.43,
+      "p95": 0.66
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.41,
+       "median": 0.27,
+       "p95": 0.35
+      },
+      "2": {
+       "max": 0.24,
+       "median": 0.05,
+       "p95": 0.13
+      },
+      "3": {
+       "max": 0.32,
+       "median": 0.11,
+       "p95": 0.22
+      },
+      "4": {
+       "max": 0.34,
+       "median": 0.06,
+       "p95": 0.13
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.84,
+      "median": 0.35,
+      "p95": 0.52
+     },
+     "positive_dominant_strides": 312,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 1.72,
+      "median": 0.4,
+      "min": 0.21,
+      "p5": 0.27,
+      "p95": 0.61
+     },
+     "signed_min_nm": {
+      "max": -0.2,
+      "median": -0.37,
+      "min": -0.84,
+      "p5": -0.57,
+      "p95": -0.25
+     },
+     "swing_down_nm": {
+      "max": 0.86,
+      "median": 0.39,
+      "p95": 0.57
+     },
+     "swing_up_nm": {
+      "max": 1.71,
+      "median": 0.39,
+      "p95": 0.61
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 1.51,
+      "median": 0.28,
+      "p95": 0.57
+     },
+     "velocity_reversal_strides": 519
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 149.42,
+      "median": 60.09,
+      "p95": 108.01
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 12.71,
+       "median": 4.17,
+       "p95": 8.43
+      },
+      "2": {
+       "max": 48.37,
+       "median": 23.73,
+       "p95": 38.62
+      },
+      "3": {
+       "max": 36.82,
+       "median": 6.09,
+       "p95": 17.37
+      },
+      "4": {
+       "max": 44.75,
+       "median": 18.62,
+       "p95": 35.97
+      }
+     },
+     "mean_nm": {
+      "max": 20.11,
+      "median": 7.42,
+      "min": -6.97,
+      "p5": -3.69,
+      "p95": 16.61
+     },
+     "minority_side_nm": {
+      "max": 131.85,
+      "median": 31.99,
+      "p95": 66.07
+     },
+     "positive_dominant_strides": 455,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 132.75,
+      "median": 59.55,
+      "min": 27.11,
+      "p5": 36.16,
+      "p95": 105.49
+     },
+     "signed_min_nm": {
+      "max": -3.27,
+      "median": -32.97,
+      "min": -149.42,
+      "p5": -81.01,
+      "p95": -11.73
+     },
+     "swing_down_nm": {
+      "max": 160.77,
+      "median": 38.81,
+      "p95": 91.58
+     },
+     "swing_up_nm": {
+      "max": 120.51,
+      "median": 52.59,
+      "p95": 92.96
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 74.93,
+      "median": 14.58,
+      "p95": 23.65
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 14.83,
+       "median": 8.99,
+       "p95": 12.23
+      },
+      "2": {
+       "max": 11.15,
+       "median": 2.12,
+       "p95": 5.12
+      },
+      "3": {
+       "max": 12.92,
+       "median": 3.96,
+       "p95": 7.32
+      },
+      "4": {
+       "max": 13.54,
+       "median": 2.01,
+       "p95": 5.47
+      }
+     },
+     "mean_nm": {
+      "max": 3.43,
+      "median": -0.02,
+      "min": -1.25,
+      "p5": -0.66,
+      "p95": 1.06
+     },
+     "minority_side_nm": {
+      "max": 34.06,
+      "median": 11.85,
+      "p95": 18.87
+     },
+     "positive_dominant_strides": 263,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 45.87,
+      "median": 13.46,
+      "min": 6.76,
+      "p5": 8.8,
+      "p95": 20.75
+     },
+     "signed_min_nm": {
+      "max": -7.59,
+      "median": -13.07,
+      "min": -74.93,
+      "p5": -21.93,
+      "p95": -8.85
+     },
+     "swing_down_nm": {
+      "max": 74.6,
+      "median": 13.13,
+      "p95": 21.94
+     },
+     "swing_up_nm": {
+      "max": 42.44,
+      "median": 13.57,
+      "p95": 20.93
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 73.8,
+      "median": 12.35,
+      "p95": 18.96
+     },
+     "velocity_reversal_strides": 519
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 0.94,
+       "median": 0.19,
+       "min": -0.43,
+       "p5": -0.31,
+       "p95": 0.36
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.644,
+       "median": 0.574,
+       "min": 0.509,
+       "p5": 0.549,
+       "p95": 0.603
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 84.34,
+       "median": 36.77,
+       "min": -105.08,
+       "p5": -47.07,
+       "p95": 68.91
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.786,
+       "median": 0.644,
+       "min": 0.582,
+       "p5": 0.602,
+       "p95": 0.702
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 13.56,
+       "median": 2.02,
+       "min": -32.5,
+       "p5": -10.16,
+       "p95": 9.38
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.809,
+       "median": 0.503,
+       "min": -0.094,
+       "p5": 0.194,
+       "p95": 0.598
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 1.218,
+     "median": 1.096,
+     "min": 0.996,
+     "p5": 1.029,
+     "p95": 1.178
+    },
+    "strides": 519,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 0.94,
+      "median": 0.25,
+      "p95": 0.39
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.23,
+       "median": 0.15,
+       "p95": 0.2
+      },
+      "2": {
+       "max": 0.14,
+       "median": 0.03,
+       "p95": 0.08
+      },
+      "3": {
+       "max": 0.18,
+       "median": 0.06,
+       "p95": 0.12
+      },
+      "4": {
+       "max": 0.19,
+       "median": 0.03,
+       "p95": 0.08
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.01
+     },
+     "minority_side_nm": {
+      "max": 0.47,
+      "median": 0.2,
+      "p95": 0.3
+     },
+     "positive_dominant_strides": 320,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 4.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 0.94,
+      "median": 0.23,
+      "min": 0.13,
+      "p5": 0.15,
+      "p95": 0.36
+     },
+     "signed_min_nm": {
+      "max": -0.12,
+      "median": -0.21,
+      "min": -0.47,
+      "p5": -0.33,
+      "p95": -0.15
+     },
+     "swing_down_nm": {
+      "max": 0.48,
+      "median": 0.22,
+      "p95": 0.33
+     },
+     "swing_up_nm": {
+      "max": 0.94,
+      "median": 0.23,
+      "p95": 0.35
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 105.08,
+      "median": 38.33,
+      "p95": 73.62
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 8.52,
+       "median": 2.71,
+       "p95": 5.58
+      },
+      "2": {
+       "max": 31.86,
+       "median": 14.91,
+       "p95": 25.51
+      },
+      "3": {
+       "max": 25.03,
+       "median": 4.15,
+       "p95": 12.22
+      },
+      "4": {
+       "max": 30.79,
+       "median": 12.36,
+       "p95": 24.17
+      }
+     },
+     "mean_nm": {
+      "max": 10.91,
+      "median": 3.88,
+      "min": -4.48,
+      "p5": -2.63,
+      "p95": 9.09
+     },
+     "minority_side_nm": {
+      "max": 87.62,
+      "median": 22.05,
+      "p95": 45.33
+     },
+     "positive_dominant_strides": 448,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 87.62,
+      "median": 38.1,
+      "min": 17.91,
+      "p5": 23.48,
+      "p95": 69.66
+     },
+     "signed_min_nm": {
+      "max": -4.05,
+      "median": -22.57,
+      "min": -105.08,
+      "p5": -60.83,
+      "p95": -9.48
+     },
+     "swing_down_nm": {
+      "max": 111.07,
+      "median": 25.56,
+      "p95": 64.46
+     },
+     "swing_up_nm": {
+      "max": 81.63,
+      "median": 34.9,
+      "p95": 63.47
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 32.5,
+      "median": 7.55,
+      "p95": 11.25
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 7.29,
+       "median": 4.74,
+       "p95": 6.3
+      },
+      "2": {
+       "max": 4.35,
+       "median": 0.96,
+       "p95": 2.26
+      },
+      "3": {
+       "max": 5.95,
+       "median": 1.97,
+       "p95": 3.9
+      },
+      "4": {
+       "max": 6.21,
+       "median": 0.94,
+       "p95": 2.26
+      }
+     },
+     "mean_nm": {
+      "max": -0.06,
+      "median": -0.07,
+      "min": -0.07,
+      "p5": -0.07,
+      "p95": -0.06
+     },
+     "minority_side_nm": {
+      "max": 15.56,
+      "median": 6.25,
+      "p95": 9.07
+     },
+     "positive_dominant_strides": 236,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 15.56,
+      "median": 6.89,
+      "min": 3.45,
+      "p5": 4.45,
+      "p95": 10.04
+     },
+     "signed_min_nm": {
+      "max": -3.45,
+      "median": -6.9,
+      "min": -32.5,
+      "p5": -10.66,
+      "p95": -4.82
+     },
+     "swing_down_nm": {
+      "max": 32.43,
+      "median": 6.84,
+      "p95": 10.59
+     },
+     "swing_up_nm": {
+      "max": 15.63,
+      "median": 6.95,
+      "p95": 10.11
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   },
+   "first_harmonic median": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 2.93,
+      "median": 1.39,
+      "p95": 2.42
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 2.81,
+       "median": 1.25,
+       "p95": 2.33
+      },
+      "2": {
+       "max": 0.23,
+       "median": 0.05,
+       "p95": 0.14
+      },
+      "3": {
+       "max": 0.36,
+       "median": 0.12,
+       "p95": 0.26
+      },
+      "4": {
+       "max": 0.42,
+       "median": 0.06,
+       "p95": 0.15
+      }
+     },
+     "mean_nm": {
+      "max": 0.03,
+      "median": 0.01,
+      "min": -0.01,
+      "p5": -0.01,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 2.8,
+      "median": 1.26,
+      "p95": 2.24
+     },
+     "positive_dominant_strides": 270,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 2.93,
+      "median": 1.34,
+      "min": 0.27,
+      "p5": 0.64,
+      "p95": 2.37
+     },
+     "signed_min_nm": {
+      "max": -0.22,
+      "median": -1.33,
+      "min": -2.91,
+      "p5": -2.3,
+      "p95": -0.62
+     },
+     "swing_down_nm": {
+      "max": 2.91,
+      "median": 1.34,
+      "p95": 2.31
+     },
+     "swing_up_nm": {
+      "max": 2.93,
+      "median": 1.32,
+      "p95": 2.36
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 2.61,
+      "median": 0.92,
+      "p95": 1.77
+     },
+     "velocity_reversal_strides": 519
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 148.11,
+      "median": 61.12,
+      "p95": 109.02
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 12.62,
+       "median": 4.17,
+       "p95": 8.4
+      },
+      "2": {
+       "max": 49.39,
+       "median": 24.35,
+       "p95": 39.99
+      },
+      "3": {
+       "max": 36.9,
+       "median": 6.06,
+       "p95": 17.78
+      },
+      "4": {
+       "max": 44.98,
+       "median": 18.64,
+       "p95": 35.86
+      }
+     },
+     "mean_nm": {
+      "max": 20.73,
+      "median": 7.75,
+      "min": -6.29,
+      "p5": -3.05,
+      "p95": 16.89
+     },
+     "minority_side_nm": {
+      "max": 133.67,
+      "median": 32.1,
+      "p95": 66.03
+     },
+     "positive_dominant_strides": 462,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 133.8,
+      "median": 60.5,
+      "min": 28.44,
+      "p5": 37.2,
+      "p95": 106.62
+     },
+     "signed_min_nm": {
+      "max": -4.77,
+      "median": -32.76,
+      "min": -148.11,
+      "p5": -81.07,
+      "p95": -11.96
+     },
+     "swing_down_nm": {
+      "max": 159.58,
+      "median": 39.43,
+      "p95": 89.91
+     },
+     "swing_up_nm": {
+      "max": 122.2,
+      "median": 53.24,
+      "p95": 93.87
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 82.6,
+      "median": 22.62,
+      "p95": 38.16
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 29.58,
+       "median": 16.74,
+       "p95": 26.65
+      },
+      "2": {
+       "max": 11.14,
+       "median": 2.08,
+       "p95": 5.11
+      },
+      "3": {
+       "max": 12.94,
+       "median": 4.31,
+       "p95": 7.7
+      },
+      "4": {
+       "max": 13.57,
+       "median": 1.96,
+       "p95": 5.43
+      }
+     },
+     "mean_nm": {
+      "max": 3.43,
+      "median": -0.02,
+      "min": -1.25,
+      "p5": -0.66,
+      "p95": 1.06
+     },
+     "minority_side_nm": {
+      "max": 38.44,
+      "median": 18.61,
+      "p95": 32.61
+     },
+     "positive_dominant_strides": 186,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 48.14,
+      "median": 19.48,
+      "min": 9.82,
+      "p5": 13.36,
+      "p95": 33.56
+     },
+     "signed_min_nm": {
+      "max": -8.39,
+      "median": -21.52,
+      "min": -82.6,
+      "p5": -37.12,
+      "p95": -14.61
+     },
+     "swing_down_nm": {
+      "max": 82.28,
+      "median": 21.66,
+      "p95": 36.79
+     },
+     "swing_up_nm": {
+      "max": 45.02,
+      "median": 19.64,
+      "p95": 33.62
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 82.02,
+      "median": 19.05,
+      "p95": 31.09
+     },
+     "velocity_reversal_strides": 519
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 2.79,
+       "median": 0.5,
+       "min": -2.79,
+       "p5": -1.99,
+       "p95": 2.08
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 1.151,
+       "median": 0.961,
+       "min": 0.502,
+       "p5": 0.699,
+       "p95": 1.025
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 85.02,
+       "median": 37.75,
+       "min": -104.44,
+       "p5": -47.19,
+       "p95": 69.52
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.785,
+       "median": 0.641,
+       "min": 0.579,
+       "p5": 0.6,
+       "p95": 0.702
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 25.02,
+       "median": -10.19,
+       "min": -37.89,
+       "p5": -20.56,
+       "p95": 17.05
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.71,
+       "median": 0.59,
+       "min": 0.124,
+       "p5": 0.402,
+       "p95": 0.64
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 1.218,
+     "median": 1.096,
+     "min": 0.996,
+     "p5": 1.029,
+     "p95": 1.178
+    },
+    "strides": 519,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 2.79,
+      "median": 1.29,
+      "p95": 2.28
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 2.73,
+       "median": 1.22,
+       "p95": 2.27
+      },
+      "2": {
+       "max": 0.14,
+       "median": 0.03,
+       "p95": 0.08
+      },
+      "3": {
+       "max": 0.24,
+       "median": 0.08,
+       "p95": 0.17
+      },
+      "4": {
+       "max": 0.27,
+       "median": 0.04,
+       "p95": 0.1
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.01,
+      "p5": -0.01,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 2.71,
+      "median": 1.22,
+      "p95": 2.16
+     },
+     "positive_dominant_strides": 241,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 2.0
+     },
+     "signed_max_nm": {
+      "max": 2.79,
+      "median": 1.25,
+      "min": 0.23,
+      "p5": 0.58,
+      "p95": 2.21
+     },
+     "signed_min_nm": {
+      "max": -0.18,
+      "median": -1.26,
+      "min": -2.79,
+      "p5": -2.22,
+      "p95": -0.58
+     },
+     "swing_down_nm": {
+      "max": 2.79,
+      "median": 1.26,
+      "p95": 2.22
+     },
+     "swing_up_nm": {
+      "max": 2.79,
+      "median": 1.25,
+      "p95": 2.21
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 104.44,
+      "median": 38.92,
+      "p95": 73.29
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 8.52,
+       "median": 2.84,
+       "p95": 5.71
+      },
+      "2": {
+       "max": 32.28,
+       "median": 15.45,
+       "p95": 26.1
+      },
+      "3": {
+       "max": 25.08,
+       "median": 4.13,
+       "p95": 12.23
+      },
+      "4": {
+       "max": 30.65,
+       "median": 12.48,
+       "p95": 23.99
+      }
+     },
+     "mean_nm": {
+      "max": 11.27,
+      "median": 4.09,
+      "min": -4.19,
+      "p5": -2.34,
+      "p95": 9.21
+     },
+     "minority_side_nm": {
+      "max": 89.07,
+      "median": 22.27,
+      "p95": 45.78
+     },
+     "positive_dominant_strides": 446,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 6.0,
+      "p95": 8.0
+     },
+     "signed_max_nm": {
+      "max": 89.07,
+      "median": 38.56,
+      "min": 17.76,
+      "p5": 23.16,
+      "p95": 70.38
+     },
+     "signed_min_nm": {
+      "max": -5.07,
+      "median": -23.03,
+      "min": -104.44,
+      "p5": -59.3,
+      "p95": -9.72
+     },
+     "swing_down_nm": {
+      "max": 110.4,
+      "median": 26.02,
+      "p95": 63.85
+     },
+     "swing_up_nm": {
+      "max": 83.11,
+      "median": 35.37,
+      "p95": 63.52
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 37.89,
+      "median": 12.96,
+      "p95": 22.23
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 18.17,
+       "median": 10.59,
+       "p95": 16.38
+      },
+      "2": {
+       "max": 4.4,
+       "median": 0.96,
+       "p95": 2.37
+      },
+      "3": {
+       "max": 7.04,
+       "median": 2.08,
+       "p95": 4.24
+      },
+      "4": {
+       "max": 6.4,
+       "median": 1.0,
+       "p95": 2.36
+      }
+     },
+     "mean_nm": {
+      "max": 0.21,
+      "median": -0.08,
+      "min": -0.32,
+      "p5": -0.2,
+      "p95": 0.04
+     },
+     "minority_side_nm": {
+      "max": 23.2,
+      "median": 11.41,
+      "p95": 19.25
+     },
+     "positive_dominant_strides": 216,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 4.0
+     },
+     "signed_max_nm": {
+      "max": 25.04,
+      "median": 11.74,
+      "min": 5.25,
+      "p5": 7.77,
+      "p95": 19.87
+     },
+     "signed_min_nm": {
+      "max": -5.37,
+      "median": -12.33,
+      "min": -37.89,
+      "p5": -21.91,
+      "p95": -8.56
+     },
+     "swing_down_nm": {
+      "max": 37.85,
+      "median": 12.22,
+      "p95": 21.8
+     },
+     "swing_up_nm": {
+      "max": 25.15,
+      "median": 11.87,
+      "p95": 19.99
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   },
+   "hold_pitch": {
+    "lsj_ax": {
+     "abs_peak_nm": {
+      "max": 1.84,
+      "median": 0.43,
+      "p95": 0.65
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.41,
+       "median": 0.27,
+       "p95": 0.36
+      },
+      "2": {
+       "max": 0.24,
+       "median": 0.05,
+       "p95": 0.13
+      },
+      "3": {
+       "max": 0.35,
+       "median": 0.11,
+       "p95": 0.22
+      },
+      "4": {
+       "max": 0.36,
+       "median": 0.05,
+       "p95": 0.13
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.02
+     },
+     "minority_side_nm": {
+      "max": 0.89,
+      "median": 0.35,
+      "p95": 0.52
+     },
+     "positive_dominant_strides": 319,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 1.84,
+      "median": 0.4,
+      "min": 0.21,
+      "p5": 0.27,
+      "p95": 0.61
+     },
+     "signed_min_nm": {
+      "max": -0.21,
+      "median": -0.38,
+      "min": -0.89,
+      "p5": -0.58,
+      "p95": -0.25
+     },
+     "swing_down_nm": {
+      "max": 0.9,
+      "median": 0.39,
+      "p95": 0.58
+     },
+     "swing_up_nm": {
+      "max": 1.84,
+      "median": 0.39,
+      "p95": 0.6
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 1.61,
+      "median": 0.27,
+      "p95": 0.55
+     },
+     "velocity_reversal_strides": 519
+    },
+    "lsj_fe": {
+     "abs_peak_nm": {
+      "max": 84.47,
+      "median": 32.67,
+      "p95": 44.18
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 8.08,
+       "median": 1.74,
+       "p95": 4.14
+      },
+      "2": {
+       "max": 28.64,
+       "median": 15.15,
+       "p95": 20.33
+      },
+      "3": {
+       "max": 16.51,
+       "median": 2.22,
+       "p95": 6.6
+      },
+      "4": {
+       "max": 17.52,
+       "median": 7.02,
+       "p95": 11.26
+      }
+     },
+     "mean_nm": {
+      "max": 19.78,
+      "median": 7.31,
+      "min": -7.11,
+      "p5": -3.77,
+      "p95": 16.48
+     },
+     "minority_side_nm": {
+      "max": 49.46,
+      "median": 13.87,
+      "p95": 27.13
+     },
+     "positive_dominant_strides": 356,
+     "reversing_fraction": 0.9711,
+     "reversing_strides": 504,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 4.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 80.09,
+      "median": 27.77,
+      "min": 9.93,
+      "p5": 14.4,
+      "p95": 42.62
+     },
+     "signed_min_nm": {
+      "max": 4.02,
+      "median": -14.85,
+      "min": -84.47,
+      "p5": -39.62,
+      "p95": -1.96
+     },
+     "swing_down_nm": {
+      "max": 78.32,
+      "median": 22.88,
+      "p95": 39.28
+     },
+     "swing_up_nm": {
+      "max": 64.76,
+      "median": 21.01,
+      "p95": 28.92
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 70.42,
+      "median": 26.92,
+      "p95": 40.02
+     },
+     "velocity_reversal_strides": 519
+    },
+    "lsj_lat": {
+     "abs_peak_nm": {
+      "max": 56.03,
+      "median": 13.6,
+      "p95": 21.37
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 13.42,
+       "median": 8.48,
+       "p95": 11.6
+      },
+      "2": {
+       "max": 10.59,
+       "median": 1.8,
+       "p95": 4.59
+      },
+      "3": {
+       "max": 10.43,
+       "median": 3.65,
+       "p95": 6.68
+      },
+      "4": {
+       "max": 10.88,
+       "median": 1.74,
+       "p95": 4.14
+      }
+     },
+     "mean_nm": {
+      "max": 3.21,
+      "median": 0.03,
+      "min": -0.99,
+      "p5": -0.5,
+      "p95": 1.02
+     },
+     "minority_side_nm": {
+      "max": 29.16,
+      "median": 10.85,
+      "p95": 17.09
+     },
+     "positive_dominant_strides": 270,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 29.39,
+      "median": 12.41,
+      "min": 6.0,
+      "p5": 7.92,
+      "p95": 19.13
+     },
+     "signed_min_nm": {
+      "max": -6.65,
+      "median": -12.12,
+      "min": -56.03,
+      "p5": -20.1,
+      "p95": -8.49
+     },
+     "swing_down_nm": {
+      "max": 55.67,
+      "median": 12.41,
+      "p95": 20.19
+     },
+     "swing_up_nm": {
+      "max": 26.82,
+      "median": 12.15,
+      "p95": 18.94
+     },
+     "torque_at_velocity_reversal_nm": {
+      "max": 55.43,
+      "median": 11.42,
+      "p95": 17.2
+     },
+     "velocity_reversal_strides": 519
+    },
+    "simultaneous": {
+     "ax": {
+      "tj_at_lsj_peak_nm": {
+       "max": 1.05,
+       "median": 0.2,
+       "min": -0.47,
+       "p5": -0.32,
+       "p95": 0.35
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.593,
+       "median": 0.575,
+       "min": 0.545,
+       "p5": 0.554,
+       "p95": 0.587
+      }
+     },
+     "fe": {
+      "tj_at_lsj_peak_nm": {
+       "max": 45.25,
+       "median": 14.08,
+       "min": -48.62,
+       "p5": -22.31,
+       "p95": 24.15
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.668,
+       "median": 0.566,
+       "min": 0.519,
+       "p5": 0.543,
+       "p95": 0.626
+      }
+     },
+     "lat": {
+      "tj_at_lsj_peak_nm": {
+       "max": 13.3,
+       "median": 5.19,
+       "min": -32.39,
+       "p5": -10.22,
+       "p95": 9.58
+      },
+      "tj_over_lsj_at_lsj_peak": {
+       "max": 0.749,
+       "median": 0.549,
+       "min": 0.027,
+       "p5": 0.363,
+       "p95": 0.618
+      }
+     }
+    },
+    "stride_hz": {
+     "max": 1.218,
+     "median": 1.096,
+     "min": 0.996,
+     "p5": 1.029,
+     "p95": 1.178
+    },
+    "strides": 519,
+    "tj_ax": {
+     "abs_peak_nm": {
+      "max": 1.05,
+      "median": 0.25,
+      "p95": 0.38
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 0.23,
+       "median": 0.15,
+       "p95": 0.2
+      },
+      "2": {
+       "max": 0.14,
+       "median": 0.03,
+       "p95": 0.08
+      },
+      "3": {
+       "max": 0.2,
+       "median": 0.06,
+       "p95": 0.13
+      },
+      "4": {
+       "max": 0.2,
+       "median": 0.03,
+       "p95": 0.08
+      }
+     },
+     "mean_nm": {
+      "max": 0.02,
+      "median": 0.01,
+      "min": -0.0,
+      "p5": -0.0,
+      "p95": 0.01
+     },
+     "minority_side_nm": {
+      "max": 0.51,
+      "median": 0.2,
+      "p95": 0.3
+     },
+     "positive_dominant_strides": 336,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 1.05,
+      "median": 0.23,
+      "min": 0.12,
+      "p5": 0.16,
+      "p95": 0.35
+     },
+     "signed_min_nm": {
+      "max": -0.12,
+      "median": -0.21,
+      "min": -0.51,
+      "p5": -0.33,
+      "p95": -0.14
+     },
+     "swing_down_nm": {
+      "max": 0.52,
+      "median": 0.22,
+      "p95": 0.33
+     },
+     "swing_up_nm": {
+      "max": 1.05,
+      "median": 0.22,
+      "p95": 0.34
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_fe": {
+     "abs_peak_nm": {
+      "max": 48.62,
+      "median": 18.67,
+      "p95": 25.37
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 4.41,
+       "median": 1.0,
+       "p95": 2.34
+      },
+      "2": {
+       "max": 16.59,
+       "median": 8.83,
+       "p95": 11.86
+      },
+      "3": {
+       "max": 8.93,
+       "median": 1.27,
+       "p95": 3.77
+      },
+      "4": {
+       "max": 9.87,
+       "median": 4.07,
+       "p95": 6.53
+      }
+     },
+     "mean_nm": {
+      "max": 10.72,
+      "median": 3.82,
+      "min": -4.57,
+      "p5": -2.66,
+      "p95": 9.0
+     },
+     "minority_side_nm": {
+      "max": 28.19,
+      "median": 8.12,
+      "p95": 15.51
+     },
+     "positive_dominant_strides": 338,
+     "reversing_fraction": 0.9827,
+     "reversing_strides": 510,
+     "sign_changes": {
+      "max": 8.0,
+      "median": 4.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 45.25,
+      "median": 15.72,
+      "min": 5.47,
+      "p5": 7.99,
+      "p95": 24.29
+     },
+     "signed_min_nm": {
+      "max": 1.5,
+      "median": -9.07,
+      "min": -48.62,
+      "p5": -23.0,
+      "p95": -1.74
+     },
+     "swing_down_nm": {
+      "max": 44.56,
+      "median": 13.28,
+      "p95": 22.2
+     },
+     "swing_up_nm": {
+      "max": 36.88,
+      "median": 12.3,
+      "p95": 16.81
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    },
+    "tj_lat": {
+     "abs_peak_nm": {
+      "max": 32.39,
+      "median": 7.54,
+      "p95": 11.25
+     },
+     "harmonic_nm": {
+      "1": {
+       "max": 7.29,
+       "median": 4.74,
+       "p95": 6.3
+      },
+      "2": {
+       "max": 4.35,
+       "median": 0.97,
+       "p95": 2.27
+      },
+      "3": {
+       "max": 5.92,
+       "median": 1.98,
+       "p95": 3.9
+      },
+      "4": {
+       "max": 6.2,
+       "median": 0.94,
+       "p95": 2.25
+      }
+     },
+     "mean_nm": {
+      "max": -0.06,
+      "median": -0.07,
+      "min": -0.07,
+      "p5": -0.07,
+      "p95": -0.06
+     },
+     "minority_side_nm": {
+      "max": 15.53,
+      "median": 6.24,
+      "p95": 9.05
+     },
+     "positive_dominant_strides": 235,
+     "reversing_fraction": 1.0,
+     "reversing_strides": 519,
+     "sign_changes": {
+      "max": 10.0,
+      "median": 2.0,
+      "p95": 6.0
+     },
+     "signed_max_nm": {
+      "max": 15.53,
+      "median": 6.89,
+      "min": 3.45,
+      "p5": 4.45,
+      "p95": 10.05
+     },
+     "signed_min_nm": {
+      "max": -3.46,
+      "median": -6.93,
+      "min": -32.39,
+      "p5": -10.64,
+      "p95": -4.82
+     },
+     "swing_down_nm": {
+      "max": 32.32,
+      "median": 6.87,
+      "p95": 10.57
+     },
+     "swing_up_nm": {
+      "max": 15.58,
+      "median": 6.96,
+      "p95": 10.12
+     },
+     "torque_at_velocity_reversal_nm": null,
+     "velocity_reversal_strides": 0
+    }
+   }
+  }
+ },
+ "units": "torque N m about the model's hinge axes (inverse dynamics, contacts and limits off); harmonic k is the amplitude at k times the stride frequency, 2 |X_k| / N over the stride's N unique samples; ratios dimensionless",
+ "variants": [
+  "counter_rotate",
+  "first_harmonic median",
+  "hold_pitch"
+ ]
+}
