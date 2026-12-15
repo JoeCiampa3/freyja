@@ -1,6 +1,7 @@
 //! The Freyja workbench's desktop shell (docs/briefs/architecture/workbench-brief1.md). Decision 2: the shell is thin. It opens one
 //! window, starts `fy ui` and ends the server's whole process tree when the window closes (server.rs, job.rs), keeps one window per repo
-//! (instance.rs) and the window's size and place outside the repo (winstate.rs). All the app's logic stays in tools/ui.
+//! (instance.rs) and the window's size and place outside the repo (winstate.rs), and hosts the Claude tab's terminal (claude.rs). All the
+//! app's logic stays in tools/ui.
 //!
 //!     freyja-workbench [--root DIR] [--port N]
 //!
@@ -8,6 +9,7 @@
 //! (default 0: a free one).
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod claude;
 mod instance;
 mod job;
 mod server;
@@ -96,8 +98,11 @@ fn main() {
     let splash_ready = Arc::new(AtomicBool::new(false));
     let shell = Shell { server: Mutex::new(None), window: Mutex::new(saved), state_file, port: port.clone(), log_file: log_file.clone() };
 
+    let tab = claude::Tab::new(root.clone());
     let app = tauri::Builder::default()
         .manage(shell)
+        .manage(tab)
+        .invoke_handler(tauri::generate_handler![claude::claude_start, claude::claude_write, claude::claude_resize, claude::claude_stop])
         .setup(move |app| {
             let nav_port = port.clone();
             let ready = splash_ready.clone();
@@ -138,6 +143,7 @@ fn main() {
         .expect("the workbench shell could not build its window");
     app.run(move |app, event| {
         if let RunEvent::Exit = event {
+            app.state::<claude::Tab>().stop(); // the session and what it started end with the window
             stop_server(app);
             drop(lock.take()); // the repo's lock goes with the window
         }
@@ -169,6 +175,11 @@ fn run_server(app: AppHandle, win: WebviewWindow, root: Option<PathBuf>, port: u
     if let Ok(server::Started::Port(p)) = outcome {
         shell.port.store(p, Ordering::SeqCst);
         log(&shell.log_file, &format!("server line: port {p}"));
+        // the Claude tab's four commands, for this origin only, before the page loads from it
+        match claude::capability(p).and_then(|c| app.add_capability(c).map_err(|e| e.to_string())) {
+            Ok(()) => log(&shell.log_file, &format!("capability claude-tab: http://127.0.0.1:{p}")),
+            Err(e) => log(&shell.log_file, &format!("capability claude-tab not added: {e}")),
+        }
         match Url::parse(&format!("http://127.0.0.1:{p}/")) {
             Ok(url) => {
                 let _ = win.navigate(url);

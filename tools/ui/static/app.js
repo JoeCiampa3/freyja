@@ -2,7 +2,8 @@
  * The app's interface (docs/briefs/architecture/thread-viewer-brief1.md). No build step, no framework: marked for Markdown (served from
  * tools/roadmap/viewer/), FreyjaLogic (logic.js) for everything pure. It reads the /api/ui/ routes; its write-shaped calls are
  * POST /api/ui/open (asks the editor to open a tracked file) and, since workbench brief 1 (T3), POST /api/ui/action and its stop (starts or
- * ends one fy command of the server's fixed list). HTML is built from data only through FreyjaLogic.renderMarkdown, assigned at
+ * ends one fy command of the server's fixed list). In the workbench's window the Claude tab (static/claude.js) also calls the shell's four
+ * terminal commands, which take the terminal's size and what is typed (T5). HTML is built from data only through FreyjaLogic.renderMarkdown, assigned at
  * one site (mdEl), and DOM construction (textContent, createElement).
  *
  * Each section renders into the element it is given and owns nothing of the window beyond it; state lives in the hash. Setting
@@ -19,9 +20,21 @@
 
   /* ---------------------------------------------------------------- the desktop shell (workbench brief 1, T1) */
   // The one place the page asks whether it runs inside the workbench's shell (tools/workbench): Tauri's webview defines its two globals on
-  // every page it loads, whatever the origin, and a browser defines neither. Panes that need the shell ask FreyjaDesktop.isDesktop().
-  const DESKTOP = window.isTauri === true && !!window.__TAURI_INTERNALS__;
-  window.FreyjaDesktop = Object.freeze({ isDesktop: () => DESKTOP });
+  // every page it loads, whatever the origin, and a browser defines neither. Panes that need the shell ask FreyjaDesktop.isDesktop(), and
+  // reach it through invoke and channel. The shell allows only the Claude tab's four commands, and only from this server's origin (T5:
+  // tools/workbench/claude-tab-capability.json). channel(fn) is an output channel for a command: `arg` is what Tauri's Channel serializes
+  // as, fn gets each message in order (Tauri hands each by eval, in order), and close() stops it.
+  const TAURI = window.isTauri === true ? window.__TAURI_INTERNALS__ || null : null;
+  const DESKTOP = !!TAURI;
+  window.FreyjaDesktop = Object.freeze({
+    isDesktop: () => DESKTOP,
+    invoke: (cmd, args) => DESKTOP ? TAURI.invoke(cmd, args) : Promise.reject(new Error("this runs in the workbench's window only")),
+    channel: (fn) => {
+      let open = true;
+      const id = TAURI.transformCallback((m) => { if (open && m && !m.end) fn(m.message); });
+      return { arg: "__CHANNEL__:" + id, close: () => { open = false; if (TAURI.unregisterCallback) TAURI.unregisterCallback(id); } };
+    },
+  });
   if (DESKTOP) document.documentElement.dataset.desktop = "1";
 
   /* ---------------------------------------------------------------- small helpers */
@@ -276,6 +289,7 @@
   }
   function onKey(ev) {
     if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return; // a focused control that took the key keeps it (the body's 3 is a view)
+    if (ev.target && ev.target.closest && ev.target.closest(".xterm")) return; // a terminal keeps every key, Escape included (the Claude tab, T5)
     if (ev.key === "Escape") {
       hidePeek();
       $("keys").hidden = true;
@@ -318,6 +332,10 @@
       p.shell && !DESKTOP ? h("p", { class: "needshell" }, "This tab runs in the workbench's window: start it with python tools/fy workbench.")
         : h("p", { class: "empty" }, "Not built yet: workbench brief 1, " + p.task + ".")));
   }
+  /* ---------------------------------------------------------------- the Claude tab (workbench brief 1, T5): static/claude.js, handed this page's kit */
+  const CLAUDE_KIT = { h, add, section, pageHead };
+  const needShell = VIEWS.claude;
+  VIEWS.claude = (main, r, live) => DESKTOP && window.FreyjaClaude ? window.FreyjaClaude.render(main, r, live, CLAUDE_KIT) : needShell(main);
 
   /* ---------------------------------------------------------------- the actions and their log (workbench brief 1, T3) */
   // The page starts only the fy commands of tools/ui/actions.py's list, and only through POST /api/ui/action. The log pane (#dock) docks at
@@ -2369,6 +2387,7 @@
     document.addEventListener("keydown", onKey);
     $("dockopen").addEventListener("click", () => { $("toolsmenu").open = false; openDock(true); });
     if (pref("dock") === "1") openDock(true);
+    if (DESKTOP && window.FreyjaClaude) window.FreyjaClaude.start(); // the session starts with the window, so the tab is ready on first visit
     tabTitles();
     wirePeeks();
     window.addEventListener("hashchange", render);

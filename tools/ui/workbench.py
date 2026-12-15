@@ -17,8 +17,9 @@ from pathlib import Path
 
 CRATE = Path("tools") / "workbench"
 EXE = "freyja-workbench.exe" if os.name == "nt" else "freyja-workbench"
-# What the build compiles into the shell. vendor/ is served by `fy ui` and README.md is read by people: neither needs a rebuild.
-BUILD_INPUTS = ("Cargo.toml", "Cargo.lock", "build.rs", "tauri.conf.json")
+# What the build compiles into the shell. vendor/ is served by `fy ui`, README.md is read by people and claude-tab-prompt.md by the Claude
+# tab's session when it starts: none needs a rebuild. The Claude tab's command and capability are compiled in (src/claude.rs).
+BUILD_INPUTS = ("Cargo.toml", "Cargo.lock", "build.rs", "tauri.conf.json", "claude-tab.json", "claude-tab-capability.json")
 BUILD_DIRS = ("src", "capabilities", "icons")
 DETACHED = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0
 BREAKAWAY = 0x01000000 if os.name == "nt" else 0  # CREATE_BREAKAWAY_FROM_JOB: leave the starting terminal's job, where it allows that

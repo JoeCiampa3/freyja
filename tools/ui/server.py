@@ -7,7 +7,8 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /                  the app's page (tools/ui/static/index.html) with this launch's token in a <meta> tag
     GET  /static/<file>     a whitelisted file directly inside tools/ui/static/
     GET  /static/fonts/<f>  a vendored font (woff2) or its licence directly inside tools/ui/static/fonts/ (T9b; static/VENDORED.md)
-    GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/ (their one home each)
+    GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/, xterm.js,
+                            addon-fit.js and xterm.css from tools/workbench/vendor/ (their one home each)
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     GET  /api/ui/agents...  the Agents tab (agent team brief 2, T8; agentsview.py): the goal and audit branches (/api/ui/agents), one goal
@@ -50,10 +51,14 @@ HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 REPO_TOOLS = Path(__file__).resolve().parents[1]
-VENDOR = {  # name -> its one home; tools/ui/static/VENDORED.md records versions, licences and hashes
+VENDOR = {  # name -> its one home; tools/ui/static/VENDORED.md records versions, licences and hashes (xterm's: tools/workbench/vendor/VENDORED.md)
     "d3.min.js": REPO_TOOLS / "roadmap" / "viewer" / "d3.min.js",
     "marked.min.js": REPO_TOOLS / "roadmap" / "viewer" / "marked.min.js",
     "three.min.js": REPO_TOOLS / "landmark-picker" / "vendor" / "three.min.js",
+    # the Claude tab's terminal (workbench brief 1, T5), loaded by static/claude.js in the workbench's window only
+    "xterm.js": REPO_TOOLS / "workbench" / "vendor" / "xterm.js",
+    "addon-fit.js": REPO_TOOLS / "workbench" / "vendor" / "addon-fit.js",
+    "xterm.css": REPO_TOOLS / "workbench" / "vendor" / "xterm.css",
 }
 TOKEN_PLACEHOLDER = b"__FREYJA_TOKEN__"
 TOKEN_HEADER = rmserver.TOKEN_HEADER
@@ -320,7 +325,7 @@ class App:
             return self._static(path[len("/static/"):])
         if path.startswith("/vendor/"):
             p = VENDOR.get(path[len("/vendor/"):])
-            return self._file(p, ".js") if p else _error(404, "not found")
+            return self._file(p, p.suffix) if p else _error(404, "not found")
         return _error(404, "not found")
 
     def _own_api(self, method, path, query, h) -> Response:

@@ -119,6 +119,12 @@ impl Job {
         unsafe { check(ffi::AssignProcessToJobObject(self.handle, child.as_raw_handle() as ffi::Handle)) }
     }
 
+    /// The same for a process started some other way (the Claude tab's, started in a pseudo-terminal), by its process handle.
+    pub fn assign_handle(&self, process: std::os::windows::io::RawHandle) -> io::Result<()> {
+        // SAFETY: the caller holds the process handle open for the call.
+        unsafe { check(ffi::AssignProcessToJobObject(self.handle, process as ffi::Handle)) }
+    }
+
     /// End every process in the job.
     pub fn terminate(&self) -> io::Result<()> {
         // SAFETY: the job handle is open until drop.
