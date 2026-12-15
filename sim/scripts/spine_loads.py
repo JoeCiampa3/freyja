@@ -3,6 +3,7 @@ Spine loads (memo 117): the torques the trunk's joints carry, for the spine's lo
 
     python sim/scripts/spine_loads.py articulation [--write]     cloud: bending holds and bending moves, no dataset
     python sim/scripts/spine_loads.py gait [--workers N] [--write]   PC: every Camargo subject-stride, with the processed arrays
+    python sim/scripts/spine_loads.py gait-signed [--workers N] [--write]   PC: the same strides, signed (memo 123), a third file
 
 The model lumps the spine's motion into three joints: the lumbosacral joint (lsj_*, three hinges at the base of the lumbar spine, the only
 limited ones), the thoracolumbar joint (tj_*, the abdomen-to-thorax joint) and the cervicothoracic joint (cj_*). Torque is about the model's
@@ -23,6 +24,14 @@ mass at the hand's centre of mass, record 0008's convention. Holds are static (n
 Gait. The joint rows of the gait pipeline's retargeted strides (sim/scripts/retarget.py) for the trunk modes counter_rotate, first_harmonic at
 the T3c.2 median gain and lag, and hold_pitch (the trunk held at its stride-mean world orientation), on every subject-stride of the gait spec,
 reduced like the gait extract's lumbosacral rows: the median, 95th percentile and maximum across subject-strides of each stride's peak.
+
+Gait, signed (memo 123, for dg-006's reversal bound). The same torque histories, kept signed: per stride the signed minimum and maximum, the
+stride mean and the swings above and below it (max - mean, mean - min), the stride frequency, the sign changes counted around the cycle (the
+stride's N_FRAMES unique samples are one period, so the count is even), the minority-side magnitude (the smaller of |min| and max when the
+torque changes sign, else 0), the largest |torque| at the instants the joint velocity changes sign (linear interpolation between the
+bracketing samples; a fixed hinge has none), the amplitudes of the first HARMONICS harmonics at the stride frequency, and the thoracolumbar
+torque at the frame of the signed lumbosacral peak on the same axis. Across subject-strides: min, p5, median, p95 and max of the signed
+quantities, median, p95 and max of the magnitudes and counts.
 """
 from __future__ import annotations
 
@@ -43,6 +52,8 @@ REPO = gait.REPO
 MODEL_FILE = REPO / "sim" / "models" / "freyja.xml"
 ARTICULATION_FILE = REPO / "sim" / "benchmarks" / "spine_articulation.json"
 GAIT_FILE = REPO / "sim" / "benchmarks" / "spine_gait.json"
+GAIT_SIGNED_FILE = REPO / "sim" / "benchmarks" / "spine_gait_signed.json"
+SIGNED_SCHEMA = "spine-gait-signed/1"
 GENERATED_BY = "sim/scripts/spine_loads.py"
 
 JOINTS = ("lsj_fe", "lsj_lat", "lsj_ax", "tj_fe", "tj_lat", "tj_ax", "cj_fe", "cj_lat", "cj_ax")
@@ -76,6 +87,8 @@ MOVE_FRAMES = 201
 GAIT_SPEC = "walk_treadmill"
 GAIT_VARIANTS = ("counter_rotate", "first_harmonic median", "hold_pitch")
 GAIT_JOINTS = ("lsj_fe", "lsj_lat", "lsj_ax", "tj_fe", "tj_lat", "tj_ax")
+AXES = ("fe", "lat", "ax")
+HARMONICS = 4  # harmonics of the stride frequency; the second is the step frequency (dg-006 claim C30)
 
 
 # ------------------------------------------------------------------------------ helpers
@@ -353,9 +366,9 @@ def gait_variant_kwargs(variant, speed) -> dict:
     return gait_extract._variant_kwargs(variant, speed)
 
 
-def gait_task(task: dict) -> dict:
-    """One subject-stride, one trunk variant: the peak torque and speed of each trunk joint (gait_extract._lsj_task with more joints)."""
-    import gait_extract
+def gait_history(task: dict):
+    """One subject-stride, one trunk variant: (context, qpos, qvel, inverse-dynamics rows). qpos and qvel hold the grid's N_FRAMES + 1 phase
+    points (the last repeats the first); the inverse-dynamics rows hold the N_FRAMES unique ones."""
     import retarget
     c = gait._ctx(task["model_path"])
     z = gait._subject_arrays(task["processed"], task["subject"])
@@ -366,8 +379,15 @@ def gait_task(task: dict) -> dict:
                          pitch_mean="measured", pelvis_frame_offset_deg=gait.frame_offset_deg(task["pelvis_frame_offset"], sub),
                          **gait_variant_kwargs(task["variant"], sp))
     q, qd, qdd = cyc.grid()
-    nf = gait.N_FRAMES
-    qfrc = np.array([dynamics.inverse_frame(c.model, q[k], qd[k], qdd[k]) for k in range(nf)])
+    qfrc = np.array([dynamics.inverse_frame(c.model, q[k], qd[k], qdd[k]) for k in range(gait.N_FRAMES)])
+    return c, q, qd, qfrc
+
+
+def gait_task(task: dict) -> dict:
+    """One subject-stride, one trunk variant: the peak torque and speed of each trunk joint (gait_extract._lsj_task with more joints)."""
+    import gait_extract
+    c, q, qd, qfrc = gait_history(task)
+    sp, nf = task["speed"], gait.N_FRAMES
     out = {}
     for j in GAIT_JOINTS:
         adr, dof = c.hinge[j]
@@ -422,6 +442,149 @@ def gait_loads(workers=1) -> dict:
     }
 
 
+# ------------------------------------------------------------------------------ gait, signed (memo 123)
+
+def _nonzero_crossings(x):
+    """[(a, b)]: the cyclically consecutive nonzero samples of the periodic history x whose signs differ (zero samples skipped)."""
+    x = np.asarray(x, float)
+    idx = np.flatnonzero(x)
+    if idx.size < 2:
+        return []
+    nxt = np.roll(idx, -1)
+    return [(int(a), int(b)) for a, b in zip(idx, nxt) if np.sign(x[a]) != np.sign(x[b])]
+
+
+def sign_changes(x) -> int:
+    """The sign changes of a periodic history counted around the cycle (the last sample's successor is the first), zeros skipped."""
+    return len(_nonzero_crossings(x))
+
+
+def at_reversals(x, y) -> np.ndarray:
+    """y at each instant the periodic history x changes sign: the instant is where the straight line between the two bracketing nonzero
+    samples of x crosses zero, and y is linearly interpolated there (cyclically, in sample index)."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    n, out = len(x), []
+    for a, b in _nonzero_crossings(x):
+        s = (a + x[a] / (x[a] - x[b]) * ((b - a) % n)) % n
+        k = int(np.floor(s))
+        w = s - k
+        out.append((1 - w) * y[k] + w * y[(k + 1) % n])
+    return np.array(out)
+
+
+def signed_metrics(tau, qvel, harmonics=HARMONICS) -> dict:
+    """One joint over one stride, from its unique samples (one period): the signed extremes, the stride mean and the swings about it, the
+    sign changes, the minority-side magnitude, the largest |torque| where the velocity changes sign (None for a hinge that never reverses)
+    and the amplitudes of the first `harmonics` harmonics (2 |X_k| / N of the discrete Fourier transform)."""
+    tau, qvel = np.asarray(tau, float), np.asarray(qvel, float)
+    lo, hi = float(tau.min()), float(tau.max())
+    rev = at_reversals(qvel, tau)
+    spec = np.fft.rfft(tau) / len(tau)
+    mean = float(spec[0].real)
+    return {"signed_min_nm": lo, "signed_max_nm": hi, "abs_peak_nm": float(np.abs(tau).max()), "mean_nm": mean,
+            "swing_up_nm": hi - mean, "swing_down_nm": mean - lo, "sign_changes": sign_changes(tau),
+            "minority_side_nm": max(0.0, min(-lo, hi)), "positive_dominant": bool(hi >= -lo),
+            "velocity_reversals": int(len(rev)), "torque_at_velocity_reversal_nm": float(np.abs(rev).max()) if len(rev) else None,
+            "harmonic_nm": [float(2 * abs(spec[k])) for k in range(1, harmonics + 1)]}
+
+
+def simultaneous(lsj, tj) -> dict:
+    """The thoracolumbar torque at the frame of the signed lumbosacral peak (the largest |torque|), and its ratio to that peak."""
+    lsj, tj = np.asarray(lsj, float), np.asarray(tj, float)
+    k = int(np.argmax(np.abs(lsj)))
+    return {"tj_at_lsj_peak_nm": float(tj[k]), "tj_over_lsj_at_lsj_peak": float(tj[k] / lsj[k])}
+
+
+def gait_signed_task(task: dict) -> dict:
+    """One subject-stride, one trunk variant: the signed metrics of each trunk joint and the simultaneous pair of each axis."""
+    c, q, qd, qfrc = gait_history(task)
+    nf = gait.N_FRAMES
+    tau = {j: qfrc[:, c.hinge[j][1]] for j in GAIT_JOINTS}
+    sig = {j: signed_metrics(tau[j], qd[:nf, c.hinge[j][1]]) for j in GAIT_JOINTS}
+    pair = {ax: simultaneous(tau[f"lsj_{ax}"], tau[f"tj_{ax}"]) for ax in AXES}
+    duration = float(gait._subject_arrays(task["processed"], task["subject"])[f"{task['speed']}_duration_s"][task["index"]])
+    return {"subject": task["subject"], "speed": task["speed"], "variant": task["variant"], "stride_hz": 1.0 / duration, "signed": sig,
+            "simultaneous": pair}
+
+
+def _spread(values, nd=2) -> dict:
+    v = np.asarray(values, float)
+    return {"min": _r(v.min(), nd), "p5": _r(np.percentile(v, 5), nd), "median": _r(np.median(v), nd), "p95": _r(np.percentile(v, 95), nd),
+            "max": _r(v.max(), nd)}
+
+
+def _dist(values, nd=2) -> dict:
+    v = np.asarray(values, float)
+    return {"median": _r(np.median(v), nd), "p95": _r(np.percentile(v, 95), nd), "max": _r(v.max(), nd)}
+
+
+def signed_table(rows, speeds) -> dict:
+    """{speed: {variant: {strides, joint: {...}, simultaneous: {axis: {...}}}}} across subject-strides, rounded."""
+    out = {}
+    for sp in speeds:
+        out[sp] = {}
+        for v in GAIT_VARIANTS:
+            R = [r for r in rows if r["speed"] == sp and r["variant"] == v]
+            if not R:
+                continue
+            n = len(R)
+            cell = {"strides": n, "stride_hz": _spread([r["stride_hz"] for r in R], 3)}
+            for j in GAIT_JOINTS:
+                M = [r["signed"][j] for r in R]
+                rev = [m["torque_at_velocity_reversal_nm"] for m in M if m["velocity_reversals"]]
+                reversing = sum(1 for m in M if m["sign_changes"] > 0)
+                cell[j] = {
+                    "signed_min_nm": _spread([m["signed_min_nm"] for m in M]),
+                    "signed_max_nm": _spread([m["signed_max_nm"] for m in M]),
+                    "mean_nm": _spread([m["mean_nm"] for m in M]),
+                    "swing_up_nm": _dist([m["swing_up_nm"] for m in M]),
+                    "swing_down_nm": _dist([m["swing_down_nm"] for m in M]),
+                    "abs_peak_nm": _dist([m["abs_peak_nm"] for m in M]),
+                    "reversing_strides": reversing,
+                    "reversing_fraction": _r(reversing / n, 4),
+                    "sign_changes": _dist([m["sign_changes"] for m in M]),
+                    "minority_side_nm": _dist([m["minority_side_nm"] for m in M]),
+                    "positive_dominant_strides": sum(1 for m in M if m["positive_dominant"]),
+                    "velocity_reversal_strides": len(rev),
+                    "torque_at_velocity_reversal_nm": _dist(rev) if rev else None,
+                    "harmonic_nm": {str(k + 1): _dist([m["harmonic_nm"][k] for m in M]) for k in range(HARMONICS)},
+                }
+            cell["simultaneous"] = {ax: {"tj_at_lsj_peak_nm": _spread([r["simultaneous"][ax]["tj_at_lsj_peak_nm"] for r in R]),
+                                         "tj_over_lsj_at_lsj_peak": _spread([r["simultaneous"][ax]["tj_over_lsj_at_lsj_peak"] for r in R], 3)}
+                                    for ax in AXES}
+            out[sp][v] = cell
+    return out
+
+
+def gait_signed(workers=1) -> dict:
+    import gait_extract
+    spec = gait.load_spec(GAIT_SPEC)
+    manifest_path = REPO / spec["dataset"]["manifest"]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    rows = gait_extract._pool(gait_signed_task, gait_tasks(spec, manifest), workers)
+    speeds = [str(s) for s in spec["speeds_mps"]]
+    return {
+        "generated_by": GENERATED_BY + " gait-signed",
+        "inputs": inputs_hash([MODEL_FILE, Path(__file__), REPO / "sim/scripts/retarget.py", REPO / "sim/scripts/dynamics.py", manifest_path,
+                               REPO / "sim/scenarios/gait" / f"{GAIT_SPEC}.yaml", REPO / "params/snapshot.csv"]),
+        "schema": SIGNED_SCHEMA,
+        "spec": GAIT_SPEC,
+        "attribution": "Camargo, Ramanathan, Flanagan & Young (2021), J. Biomech. 119:110320, CC BY 4.0; processed here, not endorsed by the authors",
+        "statistic": ("per subject-stride over its unique samples (one period): the signed minimum and maximum, the mean and the swings above "
+                      "and below it (max - mean, mean - min), the stride frequency, the largest |torque| (abs_peak, spine_gait.json's peak), "
+                      "the sign changes counted around the cycle, the minority-side magnitude (the smaller of |min| and max when the torque "
+                      "changes sign, else 0), the largest |torque| where the joint velocity changes sign, the harmonic amplitudes, and the "
+                      "thoracolumbar torque at the frame of the signed lumbosacral peak on the same axis; across subject-strides min, p5, "
+                      "median, p95 and max of the signed quantities and median, p95 and max of the magnitudes and counts (no exclusion)"),
+        "units": ("torque N m about the model's hinge axes (inverse dynamics, contacts and limits off); harmonic k is the amplitude at k times the "
+                  "stride frequency, 2 |X_k| / N over the stride's N unique samples; ratios dimensionless"),
+        "frames_per_stride": gait.N_FRAMES,
+        "harmonics": HARMONICS,
+        "variants": list(GAIT_VARIANTS),
+        "table": signed_table(rows, speeds),
+    }
+
+
 def dumps(obj) -> str:
     return json.dumps(obj, indent=1, sort_keys=True) + "\n"
 
@@ -434,12 +597,21 @@ def main(argv=None):
     g = sub.add_parser("gait")
     g.add_argument("--workers", type=int, default=1)
     g.add_argument("--write", action="store_true")
+    gs = sub.add_parser("gait-signed")
+    gs.add_argument("--workers", type=int, default=1)
+    gs.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
     if args.cmd == "articulation":
         out, path = articulation(), ARTICULATION_FILE
         for j in SPINE:
             s, mv = out["static"]["summary"][j], out["moves"]["summary"][j]
             print(f"{j}: hold {s['single_axis']['torque_nm']:.1f} single-axis / {s['all']['torque_nm']:.1f} any corner; move {mv['torque_nm']:.1f} ({mv['move']}, {mv['speed']})")
+    elif args.cmd == "gait-signed":
+        out, path = gait_signed(args.workers), GAIT_SIGNED_FILE
+        for sp, t in out["table"].items():
+            for v, row in t.items():
+                print(sp, v, row["strides"], " ".join(f"{j} minority p95 {row[j]['minority_side_nm']['p95']:.1f}"
+                                                      f" reversing {row[j]['reversing_fraction']:.2f}" for j in ("lsj_fe", "lsj_lat")))
     else:
         out, path = gait_loads(args.workers), GAIT_FILE
         for sp, t in out["table"].items():
@@ -447,7 +619,7 @@ def main(argv=None):
                 print(sp, v, " ".join(f"{j} {row[j]['peak_torque_nm']['p95']:.1f}" for j in SPINE))
     if args.write:
         path.write_text(dumps(out), encoding="utf-8", newline="\n")
-        print("wrote", path.relative_to(REPO))
+        print("wrote", path.relative_to(REPO) if path.is_relative_to(REPO) else path)
 
 
 if __name__ == "__main__":
