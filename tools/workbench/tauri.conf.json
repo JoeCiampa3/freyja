@@ -1,0 +1,19 @@
+{
+  "productName": "Freyja Workbench",
+  "version": "0.1.0",
+  "identifier": "local.freyja.workbench",
+  "build": {
+    "frontendDist": "src/splash"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}
