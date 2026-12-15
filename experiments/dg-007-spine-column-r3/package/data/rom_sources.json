@@ -1,0 +1,147 @@
+{
+  "schema": "dg-007-rom-sources/1",
+  "note": "Hand-entered from the extracts in experiments/dg-007-spine-column-r3/inputs/literature/ (each read in full) and, where tagged fetch-summary, from round 2's pinned files. Angles in degrees. Each entry: value, sd_or_range ({sd}, {range:[lo,hi]} or null), unit, source_file, page_or_table, conditions, tag. 'one side' = each way; 'total' = right plus left or flexion plus extension. Level names use '/' (T9/10, L5/S1); the extracts print T9-T10, L1-2, L1/2.",
+  "conditions": {
+    "F12": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
+    "F14": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
+    "PT": "in vivo, two groups of 10 normal males (AR aged 21-30, LB aged 22-37), standing, biplanar radiography, maximal voluntary movement; means and ranges in whole degrees, no SD; RMS error under 1.5 deg",
+    "WP23": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "WP24": "compilation, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro",
+    "WP25_PPS": "Pearcy, Portek and Shepherd 1984 (Spine 9:294-297, not in the folder) as tabulated by White and Panjabi Table 2-5: in vivo, active, flexion plus extension, mean (lower, upper)",
+    "WP25_HAYES": "Hayes 1989 (Spine 14:327) as tabulated by White and Panjabi Table 2-5: in vivo, active, flexion plus extension, mean (lower, upper)",
+    "WP25_DVORAK": "Dvorak 1989 as tabulated by White and Panjabi Table 2-5: in vivo, passive, flexion plus extension, mean (lower, upper)",
+    "W19": "systematic review, weighted mean (by subjects) of in vivo studies, end-to-end range (full flexion to full extension, left to right); FE pools 7 studies, LB 4, AR 5",
+    "CR": "in vivo, 108 adults (50 male, 58 female) aged 20-82, overground barefoot walking at self-selected speed 1.3 m/s (SD 0.19), skin markers, 60 Hz video; peak-to-peak range over the gait cycle, mean (SD); 'lower thoracic' = lumbar segment relative to the upper trunk (T1-T6 markers), 'lumbar' = lower trunk (caudal end T12) relative to the pelvis, pelvis relative to the lab"
+  },
+  "entries": {
+    "fujimori2012.ar_one_side": {
+      "unit": "deg", "source_file": "fujimori-2012.md", "page_or_table": "Table 1, p E1321", "conditions": "F12", "tag": "primary",
+      "values": {
+        "T1/2": [1.2, 0.8], "T2/3": [1.6, 0.7], "T3/4": [1.4, 0.9], "T4/5": [1.6, 0.8], "T5/6": [1.8, 0.7], "T6/7": [1.9, 0.6],
+        "T7/8": [2.3, 0.7], "T8/9": [2.5, 0.8], "T9/10": [2.7, 0.6], "T10/11": [2.6, 0.8], "T11/12": [1.3, 0.7], "T12/L1": [0.5, 0.4]
+      },
+      "values_format": "[mean, sd]"
+    },
+    "fujimori2012.ar_one_side_T1_L1": {"value": 24.9, "sd_or_range": {"sd": 4.9}, "unit": "deg", "source_file": "fujimori-2012.md", "page_or_table": "Results, p E1320", "conditions": "F12", "tag": "primary"},
+    "fujimori2012.ar_one_side_T1_T12": {"value": 24.1, "sd_or_range": {"sd": 4.9}, "unit": "deg", "source_file": "fujimori-2012.md", "page_or_table": "Table 2, p E1323, present study", "conditions": "F12", "tag": "primary"},
+    "fujimori2014.lb_one_side": {
+      "unit": "deg", "source_file": "fujimori-2014.md", "page_or_table": "Table 1, p 3", "conditions": "F14", "tag": "primary",
+      "values": {
+        "T1/2": [1.4, 1.3], "T2/3": [1.3, 1.2], "T3/4": [1.4, 1.3], "T4/5": [0.9, 0.9], "T5/6": [0.8, 1.0], "T6/7": [1.1, 1.1],
+        "T7/8": [1.7, 1.2], "T8/9": [1.3, 1.2], "T9/10": [1.6, 0.7], "T10/11": [1.8, 0.8], "T11/12": [2.3, 1.0], "T12/L1": [2.2, 0.8]
+      },
+      "values_format": "[mean, sd]"
+    },
+    "fujimori2014.lb_one_side_T1_L1": {"value": 15.6, "sd_or_range": {"sd": 6.3}, "unit": "deg", "source_file": "fujimori-2014.md", "page_or_table": "Results, p 4", "conditions": "F14", "tag": "primary"},
+    "fujimori2014.lb_one_side_T1_T12": {"value": 13.7, "sd_or_range": {"sd": 6.0}, "unit": "deg", "source_file": "fujimori-2014.md", "page_or_table": "Table 3, p 6, present study", "conditions": "F14", "tag": "primary"},
+    "pearcy1984.ar_total_per_level": {
+      "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 2, p 584 (total = right plus left)", "conditions": "PT", "tag": "primary",
+      "values": {"L1/2": [2, 0, 3], "L2/3": [2, 1, 3], "L3/4": [3, 1, 5], "L4/5": [3, 1, 5], "L5/S1": [2, 0, 3]},
+      "values_format": "[mean, range lo, range hi]"
+    },
+    "pearcy1984.lb_total_per_level": {
+      "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 2, p 584 (total = right plus left)", "conditions": "PT", "tag": "primary",
+      "values": {"L1/2": [10, 7, 15], "L2/3": [11, 7, 18], "L3/4": [10, 5, 12], "L4/5": [6, 1, 9], "L5/S1": [3, 1, 6]},
+      "values_format": "[mean, range lo, range hi]"
+    },
+    "pearcy1984.ar_right_primary": {
+      "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 3, p 584, twist to the right, primary axial rotation (+ to left)", "conditions": "PT", "tag": "primary",
+      "values": {"L1/2": -1, "L2/3": -1, "L3/4": -1, "L4/5": -1, "L5/S1": -1}
+    },
+    "pearcy1984.ar_left_primary": {
+      "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 3, p 584, twist to the left, primary axial rotation (+ to left)", "conditions": "PT", "tag": "primary",
+      "values": {"L1/2": 1, "L2/3": 1, "L3/4": 2, "L4/5": 2, "L5/S1": 0}
+    },
+    "pearcy1984.lb_right_primary": {
+      "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 4, p 585, bend to the right, primary lateral bend (+ to left)", "conditions": "PT", "tag": "primary",
+      "values": {"L1/2": -5, "L2/3": -5, "L3/4": -5, "L4/5": -3, "L5/S1": 0}
+    },
+    "pearcy1984.lb_left_primary": {
+      "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 4, p 585, bend to the left, primary lateral bend (+ to left)", "conditions": "PT", "tag": "primary",
+      "values": {"L1/2": 6, "L2/3": 6, "L3/4": 5, "L4/5": 2, "L5/S1": -2}
+    },
+    "pearcy1984.ar_total_lumbar": {"value": 8, "sd_or_range": {"range": [4, 15]}, "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 1, p 584, lumbar spine as a whole, total", "conditions": "PT", "tag": "primary"},
+    "pearcy1984.ar_right_lumbar": {"value": 4, "sd_or_range": {"range": [1, 6]}, "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 1, p 584, to the right", "conditions": "PT", "tag": "primary"},
+    "pearcy1984.ar_left_lumbar": {"value": 5, "sd_or_range": {"range": [1, 11]}, "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 1, p 584, to the left", "conditions": "PT", "tag": "primary"},
+    "pearcy1984.lb_total_lumbar": {"value": 35, "sd_or_range": {"range": [15, 48]}, "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 1, p 584, lumbar spine as a whole, total", "conditions": "PT", "tag": "primary"},
+    "wp1990.t23_fe_total": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative", "conditions": "WP23", "tag": "primary",
+      "values": {"T1/2": [4, 3, 5], "T2/3": [4, 3, 5], "T3/4": [4, 2, 5], "T4/5": [4, 2, 5], "T5/6": [4, 3, 5], "T6/7": [5, 2, 7],
+                 "T7/8": [6, 3, 8], "T8/9": [6, 3, 8], "T9/10": [6, 3, 8], "T10/11": [9, 4, 14], "T11/12": [12, 6, 20], "T12/L1": [12, 6, 20]},
+      "values_format": "[representative, limit lo, limit hi]"
+    },
+    "wp1990.t23_lb_one_side": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), one side lateral bending, representative", "conditions": "WP23", "tag": "primary",
+      "values": {"T1/2": [5, 5, 5], "T2/3": [6, 5, 7], "T3/4": [5, 3, 7], "T4/5": [6, 5, 6], "T5/6": [6, 5, 6], "T6/7": [6, 6, 6],
+                 "T7/8": [6, 3, 8], "T8/9": [6, 4, 7], "T9/10": [6, 4, 7], "T10/11": [7, 3, 10], "T11/12": [9, 4, 13], "T12/L1": [8, 5, 10]},
+      "values_format": "[representative, limit lo, limit hi]; T1/2 and T6/7 print a single limit, entered as lo = hi"
+    },
+    "wp1990.t23_ar_one_side": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), one side axial rotation, representative", "conditions": "WP23", "tag": "primary",
+      "values": {"T1/2": [9, 14, 14], "T2/3": [8, 4, 12], "T3/4": [8, 5, 11], "T4/5": [8, 5, 11], "T5/6": [8, 5, 11], "T6/7": [7, 4, 11],
+                 "T7/8": [7, 4, 11], "T8/9": [6, 6, 7], "T9/10": [4, 3, 5], "T10/11": [2, 2, 3], "T11/12": [2, 2, 3], "T12/L1": [2, 2, 3]},
+      "values_format": "[representative, limit lo, limit hi]; T1/2 prints a single limit 14, entered as lo = hi"
+    },
+    "wp1990.t24_fe_total": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), combined flexion/extension, representative", "conditions": "WP24", "tag": "primary",
+      "values": {"L1/2": [12, 5, 16], "L2/3": [14, 8, 18], "L3/4": [15, 6, 17], "L4/5": [16, 9, 21], "L5/S1": [17, 10, 24]},
+      "values_format": "[representative, limit lo, limit hi]"
+    },
+    "wp1990.t24_lb_one_side": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), one side lateral bending, representative", "conditions": "WP24", "tag": "primary",
+      "values": {"L1/2": [6, 3, 8], "L2/3": [6, 3, 10], "L3/4": [8, 4, 12], "L4/5": [6, 3, 9], "L5/S1": [3, 2, 6]},
+      "values_format": "[representative, limit lo, limit hi]"
+    },
+    "wp1990.t24_ar_one_side": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), one side axial rotation, representative", "conditions": "WP24", "tag": "primary",
+      "values": {"L1/2": [2, 1, 3], "L2/3": [2, 1, 3], "L3/4": [2, 1, 3], "L4/5": [2, 1, 3], "L5/S1": [1, 0, 2]},
+      "values_format": "[representative, limit lo, limit hi]"
+    },
+    "wp1990.t25_fe_total_pearcy84": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-5, p 110-111 (PDF p 132-133), flexion plus extension, 'Pearcey 84, Spine 9/3:294-297' column", "conditions": "WP25_PPS", "tag": "primary",
+      "values": {"L1/2": [13.0, 3.0, 23.0], "L2/3": [14.0, 10.0, 18.0], "L3/4": [13.0, 9.0, 17.0], "L4/5": [16.0, 8.0, 24.0], "L5/S1": [14.0, 4.0, 24.0]},
+      "values_format": "[mean, lower, upper]"
+    },
+    "wp1990.t25_fe_total_hayes89": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-5, p 110-111, flexion plus extension, Hayes 89 column", "conditions": "WP25_HAYES", "tag": "primary",
+      "values": {"L1/2": [7.0, 1.0, 14.0], "L2/3": [9.0, 2.0, 16.0], "L3/4": [10.0, 2.0, 18.0], "L4/5": [13.0, 2.0, 20.0], "L5/S1": [14.0, 2.0, 27.0]},
+      "values_format": "[mean, lower, upper]"
+    },
+    "wp1990.t25_fe_total_dvorak89": {
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-5, p 110-111, flexion plus extension, Dvorak 89 column", "conditions": "WP25_DVORAK", "tag": "primary",
+      "values": {"L1/2": [11.9, 8.6, 17.9], "L2/3": [14.5, 9.5, 19.1], "L3/4": [15.3, 11.9, 21.0], "L4/5": [18.2, 11.6, 25.6], "L5/S1": [17.0, 6.3, 23.7]},
+      "values_format": "[mean, lower, upper]"
+    },
+    "widmer2019.fe_total": {
+      "unit": "deg", "source_file": "widmer-2019.md", "page_or_table": "Fig. 3 printed means, PDF p 6", "conditions": "W19", "tag": "primary",
+      "values": {"L1/2": 9.9, "L2/3": 11.5, "L3/4": 12.2, "L4/5": 14.7, "L5/S1": 14.3}
+    },
+    "widmer2019.lb_total": {
+      "unit": "deg", "source_file": "widmer-2019.md", "page_or_table": "Fig. 3 printed means, PDF p 6", "conditions": "W19", "tag": "primary",
+      "values": {"L1/2": 10.4, "L2/3": 11.4, "L3/4": 11.3, "L4/5": 8.6, "L5/S1": 5.2}
+    },
+    "widmer2019.ar_total": {
+      "unit": "deg", "source_file": "widmer-2019.md", "page_or_table": "Fig. 3 printed means, PDF p 6", "conditions": "W19", "tag": "primary",
+      "values": {"L1/2": 4.5, "L2/3": 4.4, "L3/4": 4.3, "L4/5": 5.1, "L5/S1": 5.6}
+    },
+    "crosbie1997.peak_to_peak": {
+      "unit": "deg", "source_file": "crosbie-1997.md", "page_or_table": "Table 2, p 10", "conditions": "CR", "tag": "primary",
+      "values": {
+        "lower_thoracic": {"lb": [7.0, 3.0], "fe": [2.5, 1.5], "ar": [4.0, 2.5]},
+        "lumbar": {"lb": [9.0, 3.5], "fe": [3.5, 2.0], "ar": [4.5, 2.0]},
+        "pelvis": {"lb": [6.0, 2.5], "fe": [3.5, 1.5], "ar": [4.0, 2.5]}
+      },
+      "values_format": "[mean, sd]"
+    },
+    "round2.s12_thorax_pelvis_walk_pp": {
+      "values": {"1.4 m/s": 15.3, "1.41 m/s self-selected": 14.4}, "sd_or_range": null, "unit": "deg peak-to-peak",
+      "source_file": "experiments/dg-006-spine-column-r2/package/scripts/twist.py", "page_or_table": "constant human_thorax_pelvis_each_way_deg (S12, round 2 anatomy-dynamics.md), stored there as each way 7.65 and 7.2",
+      "conditions": "thorax relative to pelvis, walking; study not named in the round 2 constant", "tag": "fetch-summary"
+    },
+    "round2.fujii2007_ar_one_side": {
+      "values": {"T12/L1": 1.2, "L1/2": 1.3, "L2/3": 1.4, "L3/4": 1.7, "L4/5": 1.7, "L5/S1": 1.6}, "sd_or_range": null, "unit": "deg",
+      "source_file": "experiments/dg-006-spine-column-r2/package/scripts/twist.py", "page_or_table": "constants vivo_twist_deg and vivo_t12l1_alt_deg (round 2 anatomy-dynamics.md S9)",
+      "conditions": "Fujii 2007, in vivo (not in the folder); round 2 used these in twist.py and in spec section 2", "tag": "fetch-summary"
+    }
+  }
+}

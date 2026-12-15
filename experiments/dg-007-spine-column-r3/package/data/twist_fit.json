@@ -1,0 +1,6079 @@
+{
+ "design_file": "package/data/twist_design.json",
+ "design_status": "final",
+ "frame": "mm; global x anterior, y up, z right; s along axis_dir from O; twist positive about +axis_dir (front turns left)",
+ "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py",
+ "harmonia": {
+  "fitouts_list_positions": false,
+  "note": "bodyplan/fitouts and bodyplan/splits list volumes and stand-in envelopes (e.g. spine actuator cylinder 90 x 81.5 mm, zone inside-cage) but no positions: nearest-point distances to Harmonia's tenants cannot be computed"
+ },
+ "images": [
+  "comparison_levels.png",
+  "t7-8_B1-6905x2-s30_a-side.png",
+  "t7-8_B1-6905x2-s30_b-back.png",
+  "t7-8_B1-6905x2-s30_c-top.png",
+  "t7-8_B1-6905x2-s30_d-3q.png",
+  "t7-8_B2-CSXA020_a-side.png",
+  "t7-8_B2-CSXA020_b-back.png",
+  "t7-8_B2-CSXA020_c-top.png",
+  "t7-8_B2-CSXA020_d-3q.png",
+  "t7-8_e-twist-back.png",
+  "t7-8_overview.png",
+  "t8-9_B1-6805x2-s45_a-side.png",
+  "t8-9_B1-6805x2-s45_b-back.png",
+  "t8-9_B1-6805x2-s45_c-top.png",
+  "t8-9_B1-6805x2-s45_d-3q.png",
+  "t8-9_B2-CSXA020_a-side.png",
+  "t8-9_B2-CSXA020_b-back.png",
+  "t8-9_B2-CSXA020_c-top.png",
+  "t8-9_B2-CSXA020_d-3q.png",
+  "t8-9_e-twist-back.png",
+  "t8-9_overview.png",
+  "t9-10_B1-6805x2-s50_a-side.png",
+  "t9-10_B1-6805x2-s50_b-back.png",
+  "t9-10_B1-6805x2-s50_c-top.png",
+  "t9-10_B1-6805x2-s50_d-3q.png",
+  "t9-10_B2-CSXA020_a-side.png",
+  "t9-10_B2-CSXA020_b-back.png",
+  "t9-10_B2-CSXA020_c-top.png",
+  "t9-10_B2-CSXA020_d-3q.png",
+  "t9-10_e-twist-back.png",
+  "t9-10_overview.png"
+ ],
+ "inputs_sha12": {
+  "freyja-body-v3-workbench.obj": "339df3feb69c",
+  "freyja-ribcage-cartilage.obj": "78afb2e0dade",
+  "freyja-ribcage-ribs.obj": "f248bf376569",
+  "freyja-ribcage-spine.obj": "f9aa755e34b4",
+  "freyja-skeleton-discs.obj": "5c7ab4dc7df0",
+  "freyja-skeleton-lumbar.obj": "4bdb437b0b77",
+  "levels.json (dg-006)": "1d8bec0d03f2"
+ },
+ "levels": {
+  "T7/8": {
+   "axis": {
+    "O_mm": [
+     -5.3659,
+     1286.0862,
+     -0.3709
+    ],
+    "axis_dir": [
+     -0.145,
+     0.989,
+     0.03
+    ],
+    "axis_miss_of_body_centres_mm": {
+     "T7": 1.6102,
+     "T8": 1.2176
+    },
+    "body_centres_mm": {
+     "T7": [
+      -8.8289,
+      1298.6343,
+      0.132
+     ],
+     "T8": [
+      -4.5531,
+      1273.281,
+      -0.1437
+     ]
+    },
+    "e_ap": [
+     0.9894,
+     0.1451,
+     0.0
+    ],
+    "e_ml": [
+     0.0044,
+     -0.0297,
+     0.9995
+    ],
+    "range_each_way_deg": 30.9,
+    "uncertainty_deg": 4.133,
+    "uncertainty_mm": 17.2208
+   },
+   "jog": {
+    "jog_mm_at_10deg": 7.7402,
+    "jog_mm_at_20deg": 15.2509,
+    "jog_mm_at_30.9deg": 22.909,
+    "jog_mm_at_30deg": 22.3041,
+    "lateral_offset_at_0deg_mm": -0.22,
+    "lower_tip_mm": [
+     -48.07,
+     1244.76,
+     -0.54
+    ],
+    "upper_tip_mm": [
+     -48.51,
+     1273.06,
+     -0.76
+    ]
+   },
+   "lower_piece": "T8 and below",
+   "options": {
+    "B1-6805x2-s40": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 4.3119,
+      "outside_bone_in_front_of_canal_ml": 19.0916,
+      "outside_bone_ml": 23.4035,
+      "share_of_inside_cage_zone_pct": 0.1961
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 15.5,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.0687
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 33.0911
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 82.0,
+      "departure_volume_ml": 18.7241,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 15.5,
+      "max_outside_body_mm": 15.75,
+      "min_rib_clearance_mm": -6.0687,
+      "min_to_skin_mm": 33.0911,
+      "outside_silhouette_max_mm": 4.717,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R6"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6805)": {
+       "canal_intrusion_mm": 6.0,
+       "departure_mm": 6.75,
+       "departure_sector": "left",
+       "departure_volume_ml": 2.0005,
+       "lamina_clearance_mm": 6.5,
+       "min_wall_mm": -6.75,
+       "outside_body_back_mm": 6.0,
+       "outside_body_front_mm": 6.0,
+       "outside_body_left_mm": 6.75,
+       "outside_body_right_mm": 5.25,
+       "stations": 7,
+       "stations_valid": 7
+      },
+      "bearing 2 (6805)": {
+       "canal_intrusion_mm": 12.25,
+       "departure_mm": 12.25,
+       "departure_sector": "back",
+       "departure_volume_ml": 1.8886,
+       "lamina_clearance_mm": -5.25,
+       "min_wall_mm": -12.25,
+       "outside_body_back_mm": 12.25,
+       "outside_body_front_mm": 5.75,
+       "outside_body_left_mm": 7.0,
+       "outside_body_right_mm": 8.25,
+       "stations": 7,
+       "stations_valid": 7
+      },
+      "shaft": {
+       "canal_intrusion_mm": 7.25,
+       "departure_mm": 6.5,
+       "departure_sector": "back",
+       "departure_volume_ml": 0.137,
+       "lamina_clearance_mm": 0.25,
+       "min_wall_mm": -8.75,
+       "outside_body_back_mm": 7.25,
+       "outside_body_front_mm": 5.25,
+       "outside_body_left_mm": 7.25,
+       "outside_body_right_mm": 8.75,
+       "stations": 72,
+       "stations_valid": 72
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 15.75,
+       "departure_mm": 15.5,
+       "departure_sector": "back",
+       "departure_volume_ml": 14.6979,
+       "lamina_clearance_mm": -8.75,
+       "min_wall_mm": -15.75,
+       "outside_body_back_mm": 15.75,
+       "outside_body_front_mm": 13.25,
+       "outside_body_left_mm": 10.5,
+       "outside_body_right_mm": 14.75,
+       "stations": 53,
+       "stations_valid": 53
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 60.0
+      },
+      {
+       "name": "bearing 1 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 10.0
+      },
+      {
+       "name": "bearing 2 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 43.0,
+       "s1": 50.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 18.5,
+       "r_out": 21.5,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 53.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 35.5803,
+      "L11": 70.715,
+      "L12": 105.3253,
+      "L5": 9.177,
+      "L6": -3.5317,
+      "L7": -1.5076,
+      "L8": -1.8626,
+      "L9": 10.6863,
+      "R10": 34.9689,
+      "R11": 69.9905,
+      "R12": 104.5637,
+      "R5": 8.0363,
+      "R6": -6.0687,
+      "R7": -3.2703,
+      "R8": -2.3393,
+      "R9": 10.3203
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6805)": {
+       "min_mm": 0.7044,
+       "worst_rib": "R8"
+      },
+      "bearing 2 (6805)": {
+       "min_mm": -3.0687,
+       "worst_rib": "R6"
+      },
+      "shaft": {
+       "min_mm": 2.3157,
+       "worst_rib": "R6"
+      },
+      "sleeve": {
+       "min_mm": -6.0687,
+       "worst_rib": "R6"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       2.75,
+       277.875
+      ],
+      "max_departure_mm": [
+       13.0,
+       21.5
+      ],
+      "min_rib_clearance_mm": [
+       -7.2117,
+       2.5336
+      ],
+      "min_to_skin_mm": [
+       16.172,
+       50.0503
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 1,
+      "variants_passing_names": [
+       "ap+17.2208mm"
+      ],
+      "visible_max_mm": [
+       0.0,
+       1.0229
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 33.0911,
+      "min_to_skin_mm": 33.0911
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -16.0158,
+      "min_depth_under_envelope_mm": 16.0158,
+      "outside_silhouette_area_mm2": 233.0,
+      "outside_silhouette_max_mm": 4.717,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B1-6905x2-s30": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 6.3792,
+      "outside_bone_in_front_of_canal_ml": 23.7353,
+      "outside_bone_ml": 30.1145,
+      "share_of_inside_cage_zone_pct": 0.2438
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 12.75,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -5.7703
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 32.5152
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 82.0,
+      "departure_volume_ml": 23.9924,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 12.75,
+      "max_outside_body_mm": 17.25,
+      "min_rib_clearance_mm": -5.7703,
+      "min_to_skin_mm": 32.5152,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R7"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6905)": {
+       "canal_intrusion_mm": 8.75,
+       "departure_mm": 9.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 4.6137,
+       "lamina_clearance_mm": 4.0,
+       "min_wall_mm": -9.25,
+       "outside_body_back_mm": 8.75,
+       "outside_body_front_mm": 8.5,
+       "outside_body_left_mm": 9.25,
+       "outside_body_right_mm": 8.0,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "bearing 2 (6905)": {
+       "canal_intrusion_mm": 13.25,
+       "departure_mm": 9.25,
+       "departure_sector": "right",
+       "departure_volume_ml": 4.7417,
+       "lamina_clearance_mm": -1.5,
+       "min_wall_mm": -13.25,
+       "outside_body_back_mm": 13.25,
+       "outside_body_front_mm": 8.5,
+       "outside_body_left_mm": 7.25,
+       "outside_body_right_mm": 9.25,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "shaft": {
+       "canal_intrusion_mm": 6.75,
+       "departure_mm": 6.5,
+       "departure_sector": "back",
+       "departure_volume_ml": 0.0568,
+       "lamina_clearance_mm": 0.25,
+       "min_wall_mm": -8.75,
+       "outside_body_back_mm": 6.75,
+       "outside_body_front_mm": 5.25,
+       "outside_body_left_mm": 7.25,
+       "outside_body_right_mm": 8.75,
+       "stations": 64,
+       "stations_valid": 64
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 15.75,
+       "departure_mm": 12.75,
+       "departure_sector": "back",
+       "departure_volume_ml": 14.5802,
+       "lamina_clearance_mm": -11.25,
+       "min_wall_mm": -17.25,
+       "outside_body_back_mm": 17.0,
+       "outside_body_front_mm": 15.75,
+       "outside_body_left_mm": 13.0,
+       "outside_body_right_mm": 17.25,
+       "stations": 45,
+       "stations_valid": 45
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 52.0
+      },
+      {
+       "name": "bearing 1 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 12.0
+      },
+      {
+       "name": "bearing 2 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 33.0,
+       "s1": 42.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 21.0,
+       "r_out": 24.0,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 45.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 35.5803,
+      "L11": 70.715,
+      "L12": 105.3253,
+      "L5": 16.071,
+      "L6": -1.8625,
+      "L7": -4.0076,
+      "L8": -3.7742,
+      "L9": 10.6863,
+      "R10": 34.9689,
+      "R11": 69.9905,
+      "R12": 104.5637,
+      "R5": 15.8172,
+      "R6": -0.8512,
+      "R7": -5.7703,
+      "R8": -4.507,
+      "R9": 10.3203
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6905)": {
+       "min_mm": -1.507,
+       "worst_rib": "R8"
+      },
+      "bearing 2 (6905)": {
+       "min_mm": -0.2022,
+       "worst_rib": "R7"
+      },
+      "shaft": {
+       "min_mm": 2.3157,
+       "worst_rib": "R6"
+      },
+      "sleeve": {
+       "min_mm": -5.7703,
+       "worst_rib": "R7"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       2.75,
+       277.875
+      ],
+      "max_departure_mm": [
+       14.75,
+       24.0
+      ],
+      "min_rib_clearance_mm": [
+       -8.6566,
+       1.4019
+      ],
+      "min_to_skin_mm": [
+       15.9747,
+       49.0889
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 1,
+      "variants_passing_names": [
+       "ap+17.2208mm"
+      ],
+      "visible_max_mm": [
+       0.0,
+       2.3389
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 32.5152,
+      "min_to_skin_mm": 32.5152
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -14.6997,
+      "min_depth_under_envelope_mm": 14.6997,
+      "outside_silhouette_area_mm2": 315.5,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B2-CSXA020": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 5.9704,
+      "outside_bone_in_front_of_canal_ml": 14.5388,
+      "outside_bone_ml": 20.5091,
+      "share_of_inside_cage_zone_pct": 0.1493
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 24.0,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.1746
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 26.4578
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 82.0,
+      "departure_volume_ml": 18.4471,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": 32.0,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 26.4578,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "kind": "thin_ring",
+     "outline": {
+      "housing": {
+       "canal_intrusion_mm": 23.25,
+       "departure_mm": 24.0,
+       "departure_sector": "left",
+       "departure_volume_ml": 9.4275,
+       "lamina_clearance_mm": -15.75,
+       "min_wall_mm": -32.0,
+       "outside_body_back_mm": 23.25,
+       "outside_body_front_mm": 28.5,
+       "outside_body_left_mm": 30.5,
+       "outside_body_right_mm": 32.0,
+       "stations": 12,
+       "stations_valid": 12
+      },
+      "hub": {
+       "canal_intrusion_mm": 12.9,
+       "departure_mm": 12.9,
+       "departure_sector": "back",
+       "departure_volume_ml": 3.2369,
+       "lamina_clearance_mm": -5.4,
+       "min_wall_mm": -21.65,
+       "outside_body_back_mm": 12.9,
+       "outside_body_front_mm": 18.15,
+       "outside_body_left_mm": 20.15,
+       "outside_body_right_mm": 21.65,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "ring (B2-CSXA020)": {
+       "canal_intrusion_mm": 18.25,
+       "departure_mm": 18.75,
+       "departure_sector": "front",
+       "departure_volume_ml": 5.7827,
+       "lamina_clearance_mm": -11.75,
+       "min_wall_mm": -18.75,
+       "outside_body_back_mm": 18.5,
+       "outside_body_front_mm": 18.75,
+       "outside_body_left_mm": 18.0,
+       "outside_body_right_mm": 17.5,
+       "stations": 6,
+       "stations_valid": 6
+      }
+     },
+     "parts": [
+      {
+       "name": "hub",
+       "piece": "lower",
+       "r_in": 22.4,
+       "r_out": 25.4,
+       "role": "hub",
+       "s0": -6.175,
+       "s1": 3.175
+      },
+      {
+       "name": "ring (B2-CSXA020)",
+       "piece": "upper",
+       "r_in": 25.4,
+       "r_out": 31.75,
+       "role": "bearing",
+       "s0": -3.175,
+       "s1": 3.175
+      },
+      {
+       "name": "housing",
+       "piece": "upper",
+       "r_in": 31.75,
+       "r_out": 35.75,
+       "role": "housing",
+       "s0": -6.175,
+       "s1": 6.175
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 40.9301,
+      "L11": 76.4175,
+      "L12": 111.1006,
+      "L5": 59.6111,
+      "L6": 36.8588,
+      "L7": 12.4603,
+      "L8": -6.1746,
+      "L9": 12.8979,
+      "R10": 39.9585,
+      "R11": 75.2961,
+      "R12": 109.9989,
+      "R5": 61.0673,
+      "R6": 37.9738,
+      "R7": 13.57,
+      "R8": -6.1681,
+      "R9": 11.7165
+     },
+     "rib_clearance_per_part": {
+      "housing": {
+       "min_mm": -6.1746,
+       "worst_rib": "L8"
+      },
+      "hub": {
+       "min_mm": -4.6725,
+       "worst_rib": "R8"
+      },
+      "ring (B2-CSXA020)": {
+       "min_mm": -3.1746,
+       "worst_rib": "L8"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       2.75,
+       277.875
+      ],
+      "max_departure_mm": [
+       23.0,
+       35.75
+      ],
+      "min_rib_clearance_mm": [
+       -6.1748,
+       -4.9816
+      ],
+      "min_to_skin_mm": [
+       9.2828,
+       43.6312
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       10.4039
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 26.4578,
+      "min_to_skin_mm": 26.4578
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -7.4445,
+      "min_depth_under_envelope_mm": 7.4445,
+      "outside_silhouette_area_mm2": 576.75,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B2-CSXA025": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 9.0215,
+      "outside_bone_in_front_of_canal_ml": 16.8203,
+      "outside_bone_ml": 25.8418,
+      "share_of_inside_cage_zone_pct": 0.1727
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 30.35,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.1746
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 20.1238
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 82.0,
+      "departure_volume_ml": 24.3995,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 30.35,
+      "max_outside_body_mm": 38.35,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 20.1238,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "kind": "thin_ring",
+     "outline": {
+      "housing": {
+       "canal_intrusion_mm": 29.6,
+       "departure_mm": 30.35,
+       "departure_sector": "left",
+       "departure_volume_ml": 11.947,
+       "lamina_clearance_mm": -22.1,
+       "min_wall_mm": -38.35,
+       "outside_body_back_mm": 29.6,
+       "outside_body_front_mm": 34.85,
+       "outside_body_left_mm": 36.85,
+       "outside_body_right_mm": 38.35,
+       "stations": 12,
+       "stations_valid": 12
+      },
+      "hub": {
+       "canal_intrusion_mm": 19.25,
+       "departure_mm": 19.25,
+       "departure_sector": "back",
+       "departure_volume_ml": 4.4885,
+       "lamina_clearance_mm": -11.75,
+       "min_wall_mm": -28.0,
+       "outside_body_back_mm": 19.25,
+       "outside_body_front_mm": 24.5,
+       "outside_body_left_mm": 26.5,
+       "outside_body_right_mm": 28.0,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "ring (B2-CSXA025)": {
+       "canal_intrusion_mm": 24.1,
+       "departure_mm": 25.1,
+       "departure_sector": "front",
+       "departure_volume_ml": 7.9639,
+       "lamina_clearance_mm": -18.1,
+       "min_wall_mm": -25.1,
+       "outside_body_back_mm": 24.85,
+       "outside_body_front_mm": 25.1,
+       "outside_body_left_mm": 24.35,
+       "outside_body_right_mm": 23.85,
+       "stations": 6,
+       "stations_valid": 6
+      }
+     },
+     "parts": [
+      {
+       "name": "hub",
+       "piece": "lower",
+       "r_in": 28.75,
+       "r_out": 31.75,
+       "role": "hub",
+       "s0": -6.175,
+       "s1": 3.175
+      },
+      {
+       "name": "ring (B2-CSXA025)",
+       "piece": "upper",
+       "r_in": 31.75,
+       "r_out": 38.1,
+       "role": "bearing",
+       "s0": -3.175,
+       "s1": 3.175
+      },
+      {
+       "name": "housing",
+       "piece": "upper",
+       "r_in": 38.1,
+       "r_out": 42.1,
+       "role": "housing",
+       "s0": -6.175,
+       "s1": 6.175
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 40.9301,
+      "L11": 76.4175,
+      "L12": 111.1006,
+      "L5": 58.937,
+      "L6": 36.8588,
+      "L7": 11.5577,
+      "L8": -6.1746,
+      "L9": 12.8979,
+      "R10": 39.9585,
+      "R11": 75.2961,
+      "R12": 109.9989,
+      "R5": 61.0673,
+      "R6": 37.9738,
+      "R7": 13.2538,
+      "R8": -6.1733,
+      "R9": 11.7165
+     },
+     "rib_clearance_per_part": {
+      "housing": {
+       "min_mm": -6.1746,
+       "worst_rib": "L8"
+      },
+      "hub": {
+       "min_mm": -4.6725,
+       "worst_rib": "R8"
+      },
+      "ring (B2-CSXA025)": {
+       "min_mm": -3.1746,
+       "worst_rib": "L8"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       2.75,
+       277.875
+      ],
+      "max_departure_mm": [
+       29.35,
+       42.1
+      ],
+      "min_rib_clearance_mm": [
+       -6.1748,
+       -6.1736
+      ],
+      "min_to_skin_mm": [
+       2.9773,
+       37.2967
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       17.1393
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 20.1238,
+      "min_to_skin_mm": 20.1238
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -0.4673,
+      "min_depth_under_envelope_mm": 0.4673,
+      "outside_silhouette_area_mm2": 835.75,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    }
+   },
+   "ribs_crossing": {
+    "L10": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 15.9269,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 31.7326,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 48.6817,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 47.2968,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 3.7006,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 7.3731,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 11.3113,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 10.9895,
+     "head_pieces": [
+      "lower"
+     ],
+     "head_touches": [
+      "T9",
+      "T10"
+     ],
+     "why": "head on the lower piece, front on the cage (upper)"
+    },
+    "L8": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 19.5635,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 38.9781,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 59.7971,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 58.096,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 6.0747,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 12.1032,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 18.5677,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 18.0395,
+     "head_pieces": [
+      "lower",
+      "upper"
+     ],
+     "head_touches": [
+      "T7",
+      "T8"
+     ],
+     "why": "head spans the joint"
+    },
+    "L9": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 18.1927,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 36.247,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 55.6073,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 54.0254,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 5.0359,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 10.0335,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 15.3927,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 14.9548,
+     "head_pieces": [
+      "lower"
+     ],
+     "head_touches": [
+      "T8",
+      "T9"
+     ],
+     "why": "head on the lower piece, front on the cage (upper)"
+    },
+    "R10": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 17.5939,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 35.0539,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 53.777,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 52.2472,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 4.517,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 8.9995,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 13.8064,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 13.4136,
+     "head_pieces": [
+      "lower"
+     ],
+     "head_touches": [
+      "T9",
+      "T10"
+     ],
+     "why": "head on the lower piece, front on the cage (upper)"
+    },
+    "R8": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 21.203,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 42.2447,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 64.8085,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 62.9649,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 5.6731,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 11.303,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 17.3402,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 16.8469,
+     "head_pieces": [
+      "lower",
+      "upper"
+     ],
+     "head_touches": [
+      "T7",
+      "T8"
+     ],
+     "why": "head spans the joint"
+    },
+    "R9": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 18.9869,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 37.8292,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 58.0346,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 56.3837,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 4.814,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 9.5913,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 14.7142,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 14.2957,
+     "head_pieces": [
+      "lower"
+     ],
+     "head_touches": [
+      "T8",
+      "T9"
+     ],
+     "why": "head on the lower piece, front on the cage (upper)"
+    }
+   },
+   "sensitivity": {
+    "B1-6805x2-s40": {
+     "ap+17.2208mm": {
+      "all_gates_pass": true,
+      "cut_from_upper_after_facets_mm3": 277.875,
+      "departure_volume_ml": 35.4558,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -18.0,
+       "positive": 15.0
+      },
+      "max_departure_mm": 21.5,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": 2.5336,
+      "min_to_skin_mm": 50.0503,
+      "outside_silhouette_max_mm": 5.3852,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R6"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 2.75,
+      "departure_volume_ml": 17.674,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 7.0
+      },
+      "max_departure_mm": 21.5,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.1566,
+      "min_to_skin_mm": 16.172,
+      "outside_silhouette_max_mm": 4.717,
+      "visible_max_mm": 1.0229,
+      "worst_rib": "R7"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 109.5,
+      "departure_volume_ml": 19.441,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -26.0,
+       "positive": 19.0
+      },
+      "max_departure_mm": 14.5,
+      "max_outside_body_mm": 17.5,
+      "min_rib_clearance_mm": -7.2117,
+      "min_to_skin_mm": 33.3096,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R6"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 76.0,
+      "departure_volume_ml": 18.9238,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -23.0,
+       "positive": 22.0
+      },
+      "max_departure_mm": 15.5,
+      "max_outside_body_mm": 19.75,
+      "min_rib_clearance_mm": -6.0887,
+      "min_to_skin_mm": 33.1382,
+      "outside_silhouette_max_mm": 6.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L6"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 77.625,
+      "departure_volume_ml": 17.9055,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 19.5,
+      "max_outside_body_mm": 19.5,
+      "min_rib_clearance_mm": -6.341,
+      "min_to_skin_mm": 29.6768,
+      "outside_silhouette_max_mm": 4.717,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R6"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 85.875,
+      "departure_volume_ml": 20.0723,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 13.0,
+      "max_outside_body_mm": 21.25,
+      "min_rib_clearance_mm": -5.2706,
+      "min_to_skin_mm": 36.6645,
+      "outside_silhouette_max_mm": 4.717,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R6"
+     }
+    },
+    "B1-6905x2-s30": {
+     "ap+17.2208mm": {
+      "all_gates_pass": true,
+      "cut_from_upper_after_facets_mm3": 277.875,
+      "departure_volume_ml": 39.5528,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -18.0,
+       "positive": 15.0
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": 1.4019,
+      "min_to_skin_mm": 49.0889,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R6"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 2.75,
+      "departure_volume_ml": 22.6366,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 7.0
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -8.6566,
+      "min_to_skin_mm": 15.9747,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_max_mm": 2.3389,
+      "worst_rib": "R7"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 109.5,
+      "departure_volume_ml": 24.3754,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -26.0,
+       "positive": 19.0
+      },
+      "max_departure_mm": 15.0,
+      "max_outside_body_mm": 20.0,
+      "min_rib_clearance_mm": -7.4616,
+      "min_to_skin_mm": 32.6681,
+      "outside_silhouette_max_mm": 8.5147,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R7"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 76.0,
+      "departure_volume_ml": 24.108,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -23.0,
+       "positive": 22.0
+      },
+      "max_departure_mm": 14.75,
+      "max_outside_body_mm": 22.25,
+      "min_rib_clearance_mm": -5.7294,
+      "min_to_skin_mm": 32.5485,
+      "outside_silhouette_max_mm": 8.2462,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L7"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 77.625,
+      "departure_volume_ml": 23.119,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 15.5,
+      "max_outside_body_mm": 20.25,
+      "min_rib_clearance_mm": -6.681,
+      "min_to_skin_mm": 29.9718,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R7"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 85.875,
+      "departure_volume_ml": 25.0852,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 15.5,
+      "max_outside_body_mm": 23.75,
+      "min_rib_clearance_mm": -4.7377,
+      "min_to_skin_mm": 35.2431,
+      "outside_silhouette_max_mm": 6.9642,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R7"
+     }
+    },
+    "B2-CSXA020": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 277.875,
+      "departure_volume_ml": 17.4295,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -18.0,
+       "positive": 15.0
+      },
+      "max_departure_mm": 35.75,
+      "max_outside_body_mm": 35.75,
+      "min_rib_clearance_mm": -4.9816,
+      "min_to_skin_mm": 43.6312,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 2.75,
+      "departure_volume_ml": 19.2363,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 7.0
+      },
+      "max_departure_mm": 35.75,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 9.2828,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 10.4039,
+      "worst_rib": "L8"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 109.5,
+      "departure_volume_ml": 18.3593,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -26.0,
+       "positive": 19.0
+      },
+      "max_departure_mm": 23.75,
+      "max_outside_body_mm": 34.0,
+      "min_rib_clearance_mm": -6.1739,
+      "min_to_skin_mm": 26.4584,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 76.0,
+      "departure_volume_ml": 18.4104,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -23.0,
+       "positive": 22.0
+      },
+      "max_departure_mm": 23.25,
+      "max_outside_body_mm": 27.25,
+      "min_rib_clearance_mm": -6.1736,
+      "min_to_skin_mm": 26.4597,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 77.625,
+      "departure_volume_ml": 18.4456,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 23.0,
+      "max_outside_body_mm": 34.5,
+      "min_rib_clearance_mm": -6.1748,
+      "min_to_skin_mm": 26.2983,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 85.875,
+      "departure_volume_ml": 18.2417,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 23.0,
+      "max_outside_body_mm": 33.75,
+      "min_rib_clearance_mm": -6.1743,
+      "min_to_skin_mm": 26.4413,
+      "outside_silhouette_max_mm": 11.1803,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     }
+    },
+    "B2-CSXA025": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 277.875,
+      "departure_volume_ml": 21.9536,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -18.0,
+       "positive": 15.0
+      },
+      "max_departure_mm": 42.1,
+      "max_outside_body_mm": 42.1,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 37.2967,
+      "outside_silhouette_max_mm": 14.8492,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 2.75,
+      "departure_volume_ml": 25.0979,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 7.0
+      },
+      "max_departure_mm": 42.1,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 2.9773,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 17.1393,
+      "worst_rib": "L8"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 109.5,
+      "departure_volume_ml": 24.2786,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -26.0,
+       "positive": 19.0
+      },
+      "max_departure_mm": 30.1,
+      "max_outside_body_mm": 40.35,
+      "min_rib_clearance_mm": -6.174,
+      "min_to_skin_mm": 20.1243,
+      "outside_silhouette_max_mm": 14.8492,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 76.0,
+      "departure_volume_ml": 24.3684,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -23.0,
+       "positive": 22.0
+      },
+      "max_departure_mm": 29.6,
+      "max_outside_body_mm": 33.6,
+      "min_rib_clearance_mm": -6.1736,
+      "min_to_skin_mm": 20.1251,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 77.625,
+      "departure_volume_ml": 24.1791,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 29.35,
+      "max_outside_body_mm": 40.85,
+      "min_rib_clearance_mm": -6.1748,
+      "min_to_skin_mm": 20.0157,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 85.875,
+      "departure_volume_ml": 24.379,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -24.0,
+       "positive": 21.0
+      },
+      "max_departure_mm": 29.35,
+      "max_outside_body_mm": 40.1,
+      "min_rib_clearance_mm": -6.1743,
+      "min_to_skin_mm": 20.1199,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     }
+    }
+   },
+   "sweep": {
+    "cut_from_upper_after_facets_mm3": 82.0,
+    "cut_from_upper_by_region_mm3": {
+     "lamina": 3.125,
+     "spinous": 78.875,
+     "transverse": 0.0
+    },
+    "facet_interference_upper_mm3": 1.625,
+    "facet_region_bone_upper_mm3": 796.625,
+    "first_contact_after_facet_removal_deg": {
+     "negative": -24.0,
+     "positive": 21.0
+    },
+    "first_contact_deg": {
+     "negative": -11.0,
+     "positive": 1.0
+    },
+    "gap_at_0deg_after_facet_removal_mm": 1.6929,
+    "gap_at_0deg_mm": 0.5003,
+    "lower_vertebrae": [
+     "T8",
+     "T9"
+    ],
+    "or_cut_from_lower_after_facets_mm3": 93.625,
+    "overlap_at_0deg_mm3": 0.0,
+    "per_angle": [
+     {
+      "angle_deg": -30.0,
+      "min_gap_after_facet_removal_mm": 0.0366,
+      "min_gap_all_mm": 0.0366,
+      "overlap_after_facet_removal_mm3": 26.875,
+      "overlap_all_mm3": 27.0
+     },
+     {
+      "angle_deg": -29.0,
+      "min_gap_after_facet_removal_mm": 0.0428,
+      "min_gap_all_mm": 0.0428,
+      "overlap_after_facet_removal_mm3": 16.375,
+      "overlap_all_mm3": 16.5
+     },
+     {
+      "angle_deg": -28.0,
+      "min_gap_after_facet_removal_mm": 0.0637,
+      "min_gap_all_mm": 0.0637,
+      "overlap_after_facet_removal_mm3": 9.75,
+      "overlap_all_mm3": 9.875
+     },
+     {
+      "angle_deg": -27.0,
+      "min_gap_after_facet_removal_mm": 0.0726,
+      "min_gap_all_mm": 0.0726,
+      "overlap_after_facet_removal_mm3": 5.125,
+      "overlap_all_mm3": 5.25
+     },
+     {
+      "angle_deg": -26.0,
+      "min_gap_after_facet_removal_mm": 0.0735,
+      "min_gap_all_mm": 0.0735,
+      "overlap_after_facet_removal_mm3": 1.625,
+      "overlap_all_mm3": 1.75
+     },
+     {
+      "angle_deg": -25.0,
+      "min_gap_after_facet_removal_mm": 0.0941,
+      "min_gap_all_mm": 0.0941,
+      "overlap_after_facet_removal_mm3": 0.125,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -24.0,
+      "min_gap_after_facet_removal_mm": 0.4046,
+      "min_gap_all_mm": 0.4046,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -23.0,
+      "min_gap_after_facet_removal_mm": 0.8211,
+      "min_gap_all_mm": 0.8211,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -22.0,
+      "min_gap_after_facet_removal_mm": 1.2093,
+      "min_gap_all_mm": 0.8418,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -21.0,
+      "min_gap_after_facet_removal_mm": 1.6235,
+      "min_gap_all_mm": 0.8074,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -20.0,
+      "min_gap_after_facet_removal_mm": 2.0154,
+      "min_gap_all_mm": 0.7814,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -19.0,
+      "min_gap_after_facet_removal_mm": 2.4408,
+      "min_gap_all_mm": 0.7915,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -18.0,
+      "min_gap_after_facet_removal_mm": 2.8211,
+      "min_gap_all_mm": 0.6414,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.375
+     },
+     {
+      "angle_deg": -17.0,
+      "min_gap_after_facet_removal_mm": 3.1688,
+      "min_gap_all_mm": 0.5806,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -16.0,
+      "min_gap_after_facet_removal_mm": 3.1509,
+      "min_gap_all_mm": 0.5878,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -15.0,
+      "min_gap_after_facet_removal_mm": 3.0569,
+      "min_gap_all_mm": 0.6178,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -14.0,
+      "min_gap_after_facet_removal_mm": 2.9208,
+      "min_gap_all_mm": 0.6896,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -13.0,
+      "min_gap_after_facet_removal_mm": 2.8444,
+      "min_gap_all_mm": 0.8218,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -12.0,
+      "min_gap_after_facet_removal_mm": 2.8055,
+      "min_gap_all_mm": 0.8927,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -11.0,
+      "min_gap_after_facet_removal_mm": 2.6773,
+      "min_gap_all_mm": 0.8997,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -10.0,
+      "min_gap_after_facet_removal_mm": 2.5055,
+      "min_gap_all_mm": 0.9123,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -9.0,
+      "min_gap_after_facet_removal_mm": 2.4223,
+      "min_gap_all_mm": 0.9404,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -8.0,
+      "min_gap_after_facet_removal_mm": 2.3699,
+      "min_gap_all_mm": 0.9717,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -7.0,
+      "min_gap_after_facet_removal_mm": 2.2891,
+      "min_gap_all_mm": 1.0017,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -6.0,
+      "min_gap_after_facet_removal_mm": 2.2304,
+      "min_gap_all_mm": 1.0625,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -5.0,
+      "min_gap_after_facet_removal_mm": 2.1983,
+      "min_gap_all_mm": 1.0975,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -4.0,
+      "min_gap_after_facet_removal_mm": 2.1141,
+      "min_gap_all_mm": 1.0555,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -3.0,
+      "min_gap_after_facet_removal_mm": 2.0742,
+      "min_gap_all_mm": 0.8673,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -2.0,
+      "min_gap_after_facet_removal_mm": 1.9709,
+      "min_gap_all_mm": 0.8132,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -1.0,
+      "min_gap_after_facet_removal_mm": 1.8539,
+      "min_gap_all_mm": 0.6261,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 0.0,
+      "min_gap_after_facet_removal_mm": 1.6929,
+      "min_gap_all_mm": 0.5003,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 1.0,
+      "min_gap_after_facet_removal_mm": 1.646,
+      "min_gap_all_mm": 0.3131,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 2.0,
+      "min_gap_after_facet_removal_mm": 1.5635,
+      "min_gap_all_mm": 0.267,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 3.0,
+      "min_gap_after_facet_removal_mm": 1.5152,
+      "min_gap_all_mm": 0.2454,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 4.0,
+      "min_gap_after_facet_removal_mm": 1.4794,
+      "min_gap_all_mm": 0.137,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 5.0,
+      "min_gap_after_facet_removal_mm": 1.4176,
+      "min_gap_all_mm": 0.103,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 6.0,
+      "min_gap_after_facet_removal_mm": 1.3546,
+      "min_gap_all_mm": 0.1371,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 7.0,
+      "min_gap_after_facet_removal_mm": 1.3201,
+      "min_gap_all_mm": 0.1126,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.625
+     },
+     {
+      "angle_deg": 8.0,
+      "min_gap_after_facet_removal_mm": 1.2072,
+      "min_gap_all_mm": 0.0757,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": 9.0,
+      "min_gap_after_facet_removal_mm": 1.1237,
+      "min_gap_all_mm": 0.0935,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": 10.0,
+      "min_gap_after_facet_removal_mm": 1.023,
+      "min_gap_all_mm": 0.1011,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 11.0,
+      "min_gap_after_facet_removal_mm": 0.9164,
+      "min_gap_all_mm": 0.0893,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.5
+     },
+     {
+      "angle_deg": 12.0,
+      "min_gap_after_facet_removal_mm": 0.9641,
+      "min_gap_all_mm": 0.0538,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": 13.0,
+      "min_gap_after_facet_removal_mm": 0.991,
+      "min_gap_all_mm": 0.1267,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": 14.0,
+      "min_gap_after_facet_removal_mm": 1.1857,
+      "min_gap_all_mm": 0.0799,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 15.0,
+      "min_gap_after_facet_removal_mm": 1.5258,
+      "min_gap_all_mm": 0.085,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 16.0,
+      "min_gap_after_facet_removal_mm": 1.6402,
+      "min_gap_all_mm": 0.0917,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 17.0,
+      "min_gap_after_facet_removal_mm": 1.548,
+      "min_gap_all_mm": 0.1327,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 18.0,
+      "min_gap_after_facet_removal_mm": 1.3168,
+      "min_gap_all_mm": 0.1934,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 19.0,
+      "min_gap_after_facet_removal_mm": 0.9133,
+      "min_gap_all_mm": 0.2185,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": 20.0,
+      "min_gap_after_facet_removal_mm": 0.5601,
+      "min_gap_all_mm": 0.3613,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": 21.0,
+      "min_gap_after_facet_removal_mm": 0.1946,
+      "min_gap_all_mm": 0.1946,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": 22.0,
+      "min_gap_after_facet_removal_mm": 0.0472,
+      "min_gap_all_mm": 0.0472,
+      "overlap_after_facet_removal_mm3": 0.375,
+      "overlap_all_mm3": 0.5
+     },
+     {
+      "angle_deg": 23.0,
+      "min_gap_after_facet_removal_mm": 0.0289,
+      "min_gap_all_mm": 0.0289,
+      "overlap_after_facet_removal_mm3": 2.125,
+      "overlap_all_mm3": 2.25
+     },
+     {
+      "angle_deg": 24.0,
+      "min_gap_after_facet_removal_mm": 0.1129,
+      "min_gap_all_mm": 0.1129,
+      "overlap_after_facet_removal_mm3": 5.0,
+      "overlap_all_mm3": 5.125
+     },
+     {
+      "angle_deg": 25.0,
+      "min_gap_after_facet_removal_mm": 0.0515,
+      "min_gap_all_mm": 0.0515,
+      "overlap_after_facet_removal_mm3": 9.375,
+      "overlap_all_mm3": 9.5
+     },
+     {
+      "angle_deg": 26.0,
+      "min_gap_after_facet_removal_mm": 0.0779,
+      "min_gap_all_mm": 0.0779,
+      "overlap_after_facet_removal_mm3": 14.625,
+      "overlap_all_mm3": 14.75
+     },
+     {
+      "angle_deg": 27.0,
+      "min_gap_after_facet_removal_mm": 0.0344,
+      "min_gap_all_mm": 0.0344,
+      "overlap_after_facet_removal_mm3": 23.0,
+      "overlap_all_mm3": 23.125
+     },
+     {
+      "angle_deg": 28.0,
+      "min_gap_after_facet_removal_mm": 0.0536,
+      "min_gap_all_mm": 0.0536,
+      "overlap_after_facet_removal_mm3": 32.875,
+      "overlap_all_mm3": 33.125
+     },
+     {
+      "angle_deg": 29.0,
+      "min_gap_after_facet_removal_mm": 0.0611,
+      "min_gap_all_mm": 0.0611,
+      "overlap_after_facet_removal_mm3": 46.75,
+      "overlap_all_mm3": 47.125
+     },
+     {
+      "angle_deg": 30.0,
+      "min_gap_after_facet_removal_mm": 0.0417,
+      "min_gap_all_mm": 0.0417,
+      "overlap_after_facet_removal_mm3": 64.0,
+      "overlap_all_mm3": 64.375
+     }
+    ],
+    "range_each_way_deg": 30.9,
+    "upper_vertebrae": [
+     "T6",
+     "T7"
+    ]
+   },
+   "upper_piece": "T7 and above"
+  },
+  "T8/9": {
+   "axis": {
+    "O_mm": [
+     1.4091,
+     1261.8481,
+     -1.3522
+    ],
+    "axis_dir": [
+     -0.204,
+     0.9788,
+     0.02
+    ],
+    "axis_miss_of_body_centres_mm": {
+     "T8": 3.2918,
+     "T9": 3.0557
+    },
+    "body_centres_mm": {
+     "T8": [
+      -4.2151,
+      1273.4037,
+      -0.1411
+     ],
+     "T9": [
+      1.6251,
+      1247.9775,
+      -0.0496
+     ]
+    },
+    "e_ap": [
+     0.979,
+     0.204,
+     0.0
+    ],
+    "e_ml": [
+     0.0041,
+     -0.0196,
+     0.9998
+    ],
+    "range_each_way_deg": 30.9,
+    "uncertainty_deg": 4.133,
+    "uncertainty_mm": 17.2208
+   },
+   "jog": {
+    "jog_mm_at_10deg": 9.0005,
+    "jog_mm_at_20deg": 17.6988,
+    "jog_mm_at_30.9deg": 26.5261,
+    "jog_mm_at_30deg": 25.8307,
+    "lateral_offset_at_0deg_mm": 0.65,
+    "lower_tip_mm": [
+     -42.39,
+     1223.04,
+     -1.19
+    ],
+    "upper_tip_mm": [
+     -48.07,
+     1244.76,
+     -0.54
+    ]
+   },
+   "lower_piece": "T9 and below",
+   "options": {
+    "B1-6805x2-s45": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 3.6604,
+      "outside_bone_in_front_of_canal_ml": 20.7591,
+      "outside_bone_ml": 24.4195,
+      "share_of_inside_cage_zone_pct": 0.2132
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 11.0,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -2.7052
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 36.9769
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 64.5,
+      "departure_volume_ml": 20.5019,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 11.0,
+      "max_outside_body_mm": 16.5,
+      "min_rib_clearance_mm": -2.7052,
+      "min_to_skin_mm": 36.9769,
+      "outside_silhouette_max_mm": 5.099,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6805)": {
+       "canal_intrusion_mm": 3.5,
+       "departure_mm": 7.25,
+       "departure_sector": "front",
+       "departure_volume_ml": 2.1769,
+       "lamina_clearance_mm": 8.0,
+       "min_wall_mm": -12.0,
+       "outside_body_back_mm": 3.5,
+       "outside_body_front_mm": 12.0,
+       "outside_body_left_mm": 9.75,
+       "outside_body_right_mm": 8.0,
+       "stations": 7,
+       "stations_valid": 7
+      },
+      "bearing 2 (6805)": {
+       "canal_intrusion_mm": 9.0,
+       "departure_mm": 8.0,
+       "departure_sector": "back",
+       "departure_volume_ml": 1.871,
+       "lamina_clearance_mm": -1.0,
+       "min_wall_mm": -11.25,
+       "outside_body_back_mm": 9.0,
+       "outside_body_front_mm": 6.75,
+       "outside_body_left_mm": 8.25,
+       "outside_body_right_mm": 11.25,
+       "stations": 7,
+       "stations_valid": 7
+      },
+      "shaft": {
+       "canal_intrusion_mm": 5.0,
+       "departure_mm": 2.0,
+       "departure_sector": "back",
+       "departure_volume_ml": 0.4159,
+       "lamina_clearance_mm": 5.0,
+       "min_wall_mm": -11.5,
+       "outside_body_back_mm": 5.0,
+       "outside_body_front_mm": 8.75,
+       "outside_body_left_mm": 11.5,
+       "outside_body_right_mm": 7.5,
+       "stations": 77,
+       "stations_valid": 77
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 12.5,
+       "departure_mm": 11.0,
+       "departure_sector": "back",
+       "departure_volume_ml": 16.0381,
+       "lamina_clearance_mm": -4.0,
+       "min_wall_mm": -16.5,
+       "outside_body_back_mm": 12.5,
+       "outside_body_front_mm": 15.0,
+       "outside_body_left_mm": 16.0,
+       "outside_body_right_mm": 16.5,
+       "stations": 58,
+       "stations_valid": 58
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 65.0
+      },
+      {
+       "name": "bearing 1 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 10.0
+      },
+      {
+       "name": "bearing 2 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 48.0,
+       "s1": 55.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 18.5,
+       "r_out": 21.5,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 58.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 11.843,
+      "L11": 45.4566,
+      "L12": 80.1104,
+      "L5": 27.6025,
+      "L6": 7.689,
+      "L7": -2.1298,
+      "L8": -1.7581,
+      "L9": -2.7052,
+      "R10": 12.6039,
+      "R11": 45.323,
+      "R12": 79.7288,
+      "R5": 27.7967,
+      "R6": 7.1889,
+      "R7": -2.5897,
+      "R8": -1.1385,
+      "R9": -1.5874
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6805)": {
+       "min_mm": 0.326,
+       "worst_rib": "L9"
+      },
+      "bearing 2 (6805)": {
+       "min_mm": 0.4103,
+       "worst_rib": "R7"
+      },
+      "shaft": {
+       "min_mm": 5.2562,
+       "worst_rib": "L9"
+      },
+      "sleeve": {
+       "min_mm": -2.7052,
+       "worst_rib": "L9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       113.75
+      ],
+      "max_departure_mm": [
+       12.0,
+       21.5
+      ],
+      "min_rib_clearance_mm": [
+       -5.487,
+       7.4233
+      ],
+      "min_to_skin_mm": [
+       20.0234,
+       54.0245
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 1,
+      "variants_passing_names": [
+       "ap+17.2208mm"
+      ],
+      "visible_max_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 36.9769,
+      "min_to_skin_mm": 36.9769
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -19.164,
+      "min_depth_under_envelope_mm": 19.164,
+      "outside_silhouette_area_mm2": 274.5,
+      "outside_silhouette_max_mm": 5.099,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B1-6905x2-s30": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 4.8887,
+      "outside_bone_in_front_of_canal_ml": 24.4906,
+      "outside_bone_ml": 29.3794,
+      "share_of_inside_cage_zone_pct": 0.2515
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 13.0,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -4.6295
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 37.3717
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 64.5,
+      "departure_volume_ml": 24.9291,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 13.0,
+      "max_outside_body_mm": 19.0,
+      "min_rib_clearance_mm": -4.6295,
+      "min_to_skin_mm": 37.3717,
+      "outside_silhouette_max_mm": 7.0,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6905)": {
+       "canal_intrusion_mm": 6.0,
+       "departure_mm": 10.0,
+       "departure_sector": "front",
+       "departure_volume_ml": 4.8589,
+       "lamina_clearance_mm": 5.5,
+       "min_wall_mm": -14.5,
+       "outside_body_back_mm": 6.0,
+       "outside_body_front_mm": 14.5,
+       "outside_body_left_mm": 12.25,
+       "outside_body_right_mm": 10.5,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "bearing 2 (6905)": {
+       "canal_intrusion_mm": 8.5,
+       "departure_mm": 9.5,
+       "departure_sector": "front",
+       "departure_volume_ml": 4.9607,
+       "lamina_clearance_mm": 0.0,
+       "min_wall_mm": -9.5,
+       "outside_body_back_mm": 8.5,
+       "outside_body_front_mm": 9.5,
+       "outside_body_left_mm": 8.75,
+       "outside_body_right_mm": 8.5,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "shaft": {
+       "canal_intrusion_mm": 2.5,
+       "departure_mm": 2.0,
+       "departure_sector": "back",
+       "departure_volume_ml": 0.4151,
+       "lamina_clearance_mm": 5.0,
+       "min_wall_mm": -11.5,
+       "outside_body_back_mm": 2.5,
+       "outside_body_front_mm": 8.75,
+       "outside_body_left_mm": 11.5,
+       "outside_body_right_mm": 7.5,
+       "stations": 64,
+       "stations_valid": 64
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 11.75,
+       "departure_mm": 13.0,
+       "departure_sector": "front",
+       "departure_volume_ml": 14.6944,
+       "lamina_clearance_mm": -3.0,
+       "min_wall_mm": -19.0,
+       "outside_body_back_mm": 11.75,
+       "outside_body_front_mm": 17.5,
+       "outside_body_left_mm": 18.5,
+       "outside_body_right_mm": 19.0,
+       "stations": 45,
+       "stations_valid": 45
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 52.0
+      },
+      {
+       "name": "bearing 1 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 12.0
+      },
+      {
+       "name": "bearing 2 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 33.0,
+       "s1": 42.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 21.0,
+       "r_out": 24.0,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 45.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 11.843,
+      "L11": 45.4566,
+      "L12": 80.1104,
+      "L5": 40.4014,
+      "L6": 18.3278,
+      "L7": -0.4672,
+      "L8": -4.2581,
+      "L9": -4.6295,
+      "R10": 12.6039,
+      "R11": 45.323,
+      "R12": 79.7288,
+      "R5": 40.7158,
+      "R6": 18.6472,
+      "R7": 0.3008,
+      "R8": -3.6385,
+      "R9": -3.6929
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6905)": {
+       "min_mm": -1.6295,
+       "worst_rib": "L9"
+      },
+      "bearing 2 (6905)": {
+       "min_mm": 0.963,
+       "worst_rib": "R8"
+      },
+      "shaft": {
+       "min_mm": 5.2562,
+       "worst_rib": "L9"
+      },
+      "sleeve": {
+       "min_mm": -4.6295,
+       "worst_rib": "L9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       113.75
+      ],
+      "max_departure_mm": [
+       12.75,
+       24.0
+      ],
+      "min_rib_clearance_mm": [
+       -7.8705,
+       4.9537
+      ],
+      "min_to_skin_mm": [
+       20.6278,
+       54.1165
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 1,
+      "variants_passing_names": [
+       "ap+17.2208mm"
+      ],
+      "visible_max_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 37.3717,
+      "min_to_skin_mm": 37.3717
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -18.5551,
+      "min_depth_under_envelope_mm": 18.5551,
+      "outside_silhouette_area_mm2": 310.75,
+      "outside_silhouette_max_mm": 7.0,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B2-CSXA020": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 5.611,
+      "outside_bone_in_front_of_canal_ml": 14.9968,
+      "outside_bone_ml": 20.6077,
+      "share_of_inside_cage_zone_pct": 0.154
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 25.0,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.1748
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 27.8834
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 64.5,
+      "departure_volume_ml": 18.4698,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 25.0,
+      "max_outside_body_mm": 34.75,
+      "min_rib_clearance_mm": -6.1748,
+      "min_to_skin_mm": 27.8834,
+      "outside_silhouette_max_mm": 11.7154,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "kind": "thin_ring",
+     "outline": {
+      "housing": {
+       "canal_intrusion_mm": 21.5,
+       "departure_mm": 25.0,
+       "departure_sector": "left",
+       "departure_volume_ml": 9.3545,
+       "lamina_clearance_mm": -16.5,
+       "min_wall_mm": -34.75,
+       "outside_body_back_mm": 21.5,
+       "outside_body_front_mm": 32.0,
+       "outside_body_left_mm": 34.75,
+       "outside_body_right_mm": 30.75,
+       "stations": 12,
+       "stations_valid": 12
+      },
+      "hub": {
+       "canal_intrusion_mm": 11.15,
+       "departure_mm": 14.65,
+       "departure_sector": "left",
+       "departure_volume_ml": 3.3437,
+       "lamina_clearance_mm": -6.15,
+       "min_wall_mm": -24.4,
+       "outside_body_back_mm": 11.15,
+       "outside_body_front_mm": 21.65,
+       "outside_body_left_mm": 24.4,
+       "outside_body_right_mm": 20.4,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "ring (B2-CSXA020)": {
+       "canal_intrusion_mm": 17.5,
+       "departure_mm": 21.0,
+       "departure_sector": "left",
+       "departure_volume_ml": 5.7716,
+       "lamina_clearance_mm": -12.5,
+       "min_wall_mm": -26.75,
+       "outside_body_back_mm": 17.5,
+       "outside_body_front_mm": 21.0,
+       "outside_body_left_mm": 21.0,
+       "outside_body_right_mm": 26.75,
+       "stations": 6,
+       "stations_valid": 6
+      }
+     },
+     "parts": [
+      {
+       "name": "hub",
+       "piece": "lower",
+       "r_in": 22.4,
+       "r_out": 25.4,
+       "role": "hub",
+       "s0": -6.175,
+       "s1": 3.175
+      },
+      {
+       "name": "ring (B2-CSXA020)",
+       "piece": "upper",
+       "r_in": 25.4,
+       "r_out": 31.75,
+       "role": "bearing",
+       "s0": -3.175,
+       "s1": 3.175
+      },
+      {
+       "name": "housing",
+       "piece": "upper",
+       "r_in": 31.75,
+       "r_out": 35.75,
+       "role": "housing",
+       "s0": -6.175,
+       "s1": 6.175
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 15.1608,
+      "L11": 50.6741,
+      "L12": 85.8177,
+      "L5": 85.0782,
+      "L6": 62.4908,
+      "L7": 38.3578,
+      "L8": 12.1379,
+      "L9": -6.1748,
+      "R10": 14.5514,
+      "R11": 49.9491,
+      "R12": 85.0725,
+      "R5": 86.0003,
+      "R6": 63.157,
+      "R7": 39.1258,
+      "R8": 13.4329,
+      "R9": -6.1742
+     },
+     "rib_clearance_per_part": {
+      "housing": {
+       "min_mm": -6.1748,
+       "worst_rib": "L9"
+      },
+      "hub": {
+       "min_mm": -4.674,
+       "worst_rib": "L9"
+      },
+      "ring (B2-CSXA020)": {
+       "min_mm": -3.1748,
+       "worst_rib": "L9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       113.75
+      ],
+      "max_departure_mm": [
+       27.0,
+       35.75
+      ],
+      "min_rib_clearance_mm": [
+       -6.1749,
+       -6.0452
+      ],
+      "min_to_skin_mm": [
+       10.7269,
+       45.0494
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       7.2731
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 27.8834,
+      "min_to_skin_mm": 27.8834
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -10.3173,
+      "min_depth_under_envelope_mm": 10.3173,
+      "outside_silhouette_area_mm2": 601.5,
+      "outside_silhouette_max_mm": 11.7154,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B2-CSXA025": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 8.2885,
+      "outside_bone_in_front_of_canal_ml": 17.2445,
+      "outside_bone_ml": 25.533,
+      "share_of_inside_cage_zone_pct": 0.1771
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 31.35,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.1749
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 21.5491
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 64.5,
+      "departure_volume_ml": 24.0456,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 31.35,
+      "max_outside_body_mm": 41.1,
+      "min_rib_clearance_mm": -6.1749,
+      "min_to_skin_mm": 21.5491,
+      "outside_silhouette_max_mm": 16.3248,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R9"
+     },
+     "kind": "thin_ring",
+     "outline": {
+      "housing": {
+       "canal_intrusion_mm": 27.85,
+       "departure_mm": 31.35,
+       "departure_sector": "left",
+       "departure_volume_ml": 11.8095,
+       "lamina_clearance_mm": -22.85,
+       "min_wall_mm": -41.1,
+       "outside_body_back_mm": 27.85,
+       "outside_body_front_mm": 38.35,
+       "outside_body_left_mm": 41.1,
+       "outside_body_right_mm": 37.1,
+       "stations": 12,
+       "stations_valid": 12
+      },
+      "hub": {
+       "canal_intrusion_mm": 17.5,
+       "departure_mm": 21.0,
+       "departure_sector": "left",
+       "departure_volume_ml": 4.4187,
+       "lamina_clearance_mm": -12.5,
+       "min_wall_mm": -30.75,
+       "outside_body_back_mm": 17.5,
+       "outside_body_front_mm": 28.0,
+       "outside_body_left_mm": 30.75,
+       "outside_body_right_mm": 26.75,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "ring (B2-CSXA025)": {
+       "canal_intrusion_mm": 23.85,
+       "departure_mm": 27.35,
+       "departure_sector": "left",
+       "departure_volume_ml": 7.8175,
+       "lamina_clearance_mm": -18.85,
+       "min_wall_mm": -33.1,
+       "outside_body_back_mm": 23.85,
+       "outside_body_front_mm": 27.35,
+       "outside_body_left_mm": 27.35,
+       "outside_body_right_mm": 33.1,
+       "stations": 6,
+       "stations_valid": 6
+      }
+     },
+     "parts": [
+      {
+       "name": "hub",
+       "piece": "lower",
+       "r_in": 28.75,
+       "r_out": 31.75,
+       "role": "hub",
+       "s0": -6.175,
+       "s1": 3.175
+      },
+      {
+       "name": "ring (B2-CSXA025)",
+       "piece": "upper",
+       "r_in": 31.75,
+       "r_out": 38.1,
+       "role": "bearing",
+       "s0": -3.175,
+       "s1": 3.175
+      },
+      {
+       "name": "housing",
+       "piece": "upper",
+       "r_in": 38.1,
+       "r_out": 42.1,
+       "role": "housing",
+       "s0": -6.175,
+       "s1": 6.175
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": 15.1608,
+      "L11": 50.6741,
+      "L12": 85.8177,
+      "L5": 84.4827,
+      "L6": 62.4908,
+      "L7": 36.1945,
+      "L8": 10.2307,
+      "L9": -6.1748,
+      "R10": 14.5514,
+      "R11": 49.9491,
+      "R12": 85.0725,
+      "R5": 86.0003,
+      "R6": 63.157,
+      "R7": 38.0011,
+      "R8": 11.7502,
+      "R9": -6.1749
+     },
+     "rib_clearance_per_part": {
+      "housing": {
+       "min_mm": -6.1749,
+       "worst_rib": "R9"
+      },
+      "hub": {
+       "min_mm": -4.674,
+       "worst_rib": "L9"
+      },
+      "ring (B2-CSXA025)": {
+       "min_mm": -3.1749,
+       "worst_rib": "R9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       113.75
+      ],
+      "max_departure_mm": [
+       33.35,
+       42.1
+      ],
+      "min_rib_clearance_mm": [
+       -6.1749,
+       -6.1726
+      ],
+      "min_to_skin_mm": [
+       4.3878,
+       38.7169
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       14.4539
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 21.5491,
+      "min_to_skin_mm": 21.5491
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -3.0251,
+      "min_depth_under_envelope_mm": 3.0251,
+      "outside_silhouette_area_mm2": 903.0,
+      "outside_silhouette_max_mm": 16.3248,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    }
+   },
+   "ribs_crossing": {
+    "L10": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 15.3252,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 30.5338,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 46.8426,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 45.51,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 4.2062,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 8.3803,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 12.8564,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 12.4907,
+     "head_pieces": [
+      "lower"
+     ],
+     "head_touches": [
+      "T9",
+      "T10"
+     ],
+     "why": "head on the lower piece, front on the cage (upper)"
+    },
+    "L9": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 17.4168,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 34.7011,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 53.2357,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 51.7213,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 5.4167,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 10.7921,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 16.5564,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 16.0854,
+     "head_pieces": [
+      "lower",
+      "upper"
+     ],
+     "head_touches": [
+      "T8",
+      "T9"
+     ],
+     "why": "head spans the joint"
+    },
+    "R10": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 16.6202,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 33.114,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 50.8009,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 49.3557,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 4.9681,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 9.8984,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 15.1853,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 14.7533,
+     "head_pieces": [
+      "lower"
+     ],
+     "head_touches": [
+      "T9",
+      "T10"
+     ],
+     "why": "head on the lower piece, front on the cage (upper)"
+    },
+    "R9": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 17.9374,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 35.7382,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 54.8268,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 53.2671,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 5.1939,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 10.3483,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 15.8755,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 15.4239,
+     "head_pieces": [
+      "lower",
+      "upper"
+     ],
+     "head_touches": [
+      "T8",
+      "T9"
+     ],
+     "why": "head spans the joint"
+    }
+   },
+   "sensitivity": {
+    "B1-6805x2-s45": {
+     "ap+17.2208mm": {
+      "all_gates_pass": true,
+      "cut_from_upper_after_facets_mm3": 87.375,
+      "departure_volume_ml": 38.384,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -22.0,
+       "positive": 7.0
+      },
+      "max_departure_mm": 21.5,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": 7.4233,
+      "min_to_skin_mm": 54.0245,
+      "outside_silhouette_max_mm": 5.099,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 17.4128,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -7.0,
+       "positive": null
+      },
+      "max_departure_mm": 21.5,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": -5.3705,
+      "min_to_skin_mm": 20.0234,
+      "outside_silhouette_max_mm": 5.3852,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 113.75,
+      "departure_volume_ml": 20.8668,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 21.0
+      },
+      "max_departure_mm": 12.0,
+      "max_outside_body_mm": 19.0,
+      "min_rib_clearance_mm": -5.487,
+      "min_to_skin_mm": 37.1253,
+      "outside_silhouette_max_mm": 7.2801,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R7"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 31.0,
+      "departure_volume_ml": 21.245,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -27.0,
+       "positive": 26.0
+      },
+      "max_departure_mm": 14.0,
+      "max_outside_body_mm": 18.75,
+      "min_rib_clearance_mm": -5.3381,
+      "min_to_skin_mm": 37.1365,
+      "outside_silhouette_max_mm": 8.2462,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L7"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.625,
+      "departure_volume_ml": 19.6104,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -30.0,
+       "positive": 24.0
+      },
+      "max_departure_mm": 14.5,
+      "max_outside_body_mm": 20.0,
+      "min_rib_clearance_mm": -4.2051,
+      "min_to_skin_mm": 33.1815,
+      "outside_silhouette_max_mm": 5.099,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R7"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.875,
+      "departure_volume_ml": 23.0164,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 12.5,
+      "max_outside_body_mm": 20.75,
+      "min_rib_clearance_mm": -2.463,
+      "min_to_skin_mm": 40.9738,
+      "outside_silhouette_max_mm": 5.099,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     }
+    },
+    "B1-6905x2-s30": {
+     "ap+17.2208mm": {
+      "all_gates_pass": true,
+      "cut_from_upper_after_facets_mm3": 87.375,
+      "departure_volume_ml": 40.1258,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -22.0,
+       "positive": 7.0
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": 12.5,
+      "min_rib_clearance_mm": 4.9537,
+      "min_to_skin_mm": 54.1165,
+      "outside_silhouette_max_mm": 7.0,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 20.5861,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -7.0,
+       "positive": null
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": -7.8705,
+      "min_to_skin_mm": 20.6278,
+      "outside_silhouette_max_mm": 7.6158,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 113.75,
+      "departure_volume_ml": 24.9617,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 21.0
+      },
+      "max_departure_mm": 13.25,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": -5.3815,
+      "min_to_skin_mm": 37.4477,
+      "outside_silhouette_max_mm": 6.5765,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 31.0,
+      "departure_volume_ml": 25.3181,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -27.0,
+       "positive": 26.0
+      },
+      "max_departure_mm": 14.5,
+      "max_outside_body_mm": 21.25,
+      "min_rib_clearance_mm": -5.9678,
+      "min_to_skin_mm": 37.4725,
+      "outside_silhouette_max_mm": 8.5586,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.625,
+      "departure_volume_ml": 24.0646,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -30.0,
+       "positive": 24.0
+      },
+      "max_departure_mm": 12.75,
+      "max_outside_body_mm": 22.5,
+      "min_rib_clearance_mm": -5.1757,
+      "min_to_skin_mm": 34.709,
+      "outside_silhouette_max_mm": 7.0,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.875,
+      "departure_volume_ml": 26.6958,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 15.0,
+      "max_outside_body_mm": 23.25,
+      "min_rib_clearance_mm": -4.1085,
+      "min_to_skin_mm": 40.2101,
+      "outside_silhouette_max_mm": 7.0,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     }
+    },
+    "B2-CSXA020": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 87.375,
+      "departure_volume_ml": 17.5086,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -22.0,
+       "positive": 7.0
+      },
+      "max_departure_mm": 35.75,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.0452,
+      "min_to_skin_mm": 45.0494,
+      "outside_silhouette_max_mm": 10.7355,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 19.4661,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -7.0,
+       "positive": null
+      },
+      "max_departure_mm": 35.75,
+      "max_outside_body_mm": 35.75,
+      "min_rib_clearance_mm": -6.1749,
+      "min_to_skin_mm": 10.7269,
+      "outside_silhouette_max_mm": 11.7154,
+      "visible_max_mm": 7.2731,
+      "worst_rib": "R9"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 113.75,
+      "departure_volume_ml": 18.3864,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 21.0
+      },
+      "max_departure_mm": 27.5,
+      "max_outside_body_mm": 35.25,
+      "min_rib_clearance_mm": -6.1738,
+      "min_to_skin_mm": 27.8896,
+      "outside_silhouette_max_mm": 11.5109,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 31.0,
+      "departure_volume_ml": 18.4685,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -27.0,
+       "positive": 26.0
+      },
+      "max_departure_mm": 27.0,
+      "max_outside_body_mm": 34.5,
+      "min_rib_clearance_mm": -6.1733,
+      "min_to_skin_mm": 27.8796,
+      "outside_silhouette_max_mm": 11.4018,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.625,
+      "departure_volume_ml": 18.5651,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -30.0,
+       "positive": 24.0
+      },
+      "max_departure_mm": 28.0,
+      "max_outside_body_mm": 35.5,
+      "min_rib_clearance_mm": -6.1732,
+      "min_to_skin_mm": 28.2215,
+      "outside_silhouette_max_mm": 11.7154,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R9"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.875,
+      "departure_volume_ml": 18.1748,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 27.0,
+      "max_outside_body_mm": 33.75,
+      "min_rib_clearance_mm": -6.1737,
+      "min_to_skin_mm": 27.7297,
+      "outside_silhouette_max_mm": 11.7154,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R9"
+     }
+    },
+    "B2-CSXA025": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 87.375,
+      "departure_volume_ml": 22.3134,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -22.0,
+       "positive": 7.0
+      },
+      "max_departure_mm": 42.1,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.1726,
+      "min_to_skin_mm": 38.7169,
+      "outside_silhouette_max_mm": 15.0,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 25.3962,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -7.0,
+       "positive": null
+      },
+      "max_departure_mm": 42.1,
+      "max_outside_body_mm": 42.1,
+      "min_rib_clearance_mm": -6.1749,
+      "min_to_skin_mm": 4.3878,
+      "outside_silhouette_max_mm": 15.9452,
+      "visible_max_mm": 14.4539,
+      "worst_rib": "R9"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 113.75,
+      "departure_volume_ml": 23.9353,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": 21.0
+      },
+      "max_departure_mm": 33.85,
+      "max_outside_body_mm": 41.6,
+      "min_rib_clearance_mm": -6.1738,
+      "min_to_skin_mm": 21.5565,
+      "outside_silhouette_max_mm": 15.6205,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 31.0,
+      "departure_volume_ml": 24.0485,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -27.0,
+       "positive": 26.0
+      },
+      "max_departure_mm": 33.35,
+      "max_outside_body_mm": 40.85,
+      "min_rib_clearance_mm": -6.1733,
+      "min_to_skin_mm": 21.5443,
+      "outside_silhouette_max_mm": 15.9452,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.625,
+      "departure_volume_ml": 23.9695,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -30.0,
+       "positive": 24.0
+      },
+      "max_departure_mm": 34.35,
+      "max_outside_body_mm": 41.85,
+      "min_rib_clearance_mm": -6.1732,
+      "min_to_skin_mm": 21.8758,
+      "outside_silhouette_max_mm": 16.3248,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R9"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 60.875,
+      "departure_volume_ml": 23.8956,
+      "first_contact_after_facet_removal_deg": {
+       "negative": -29.0,
+       "positive": 23.0
+      },
+      "max_departure_mm": 33.35,
+      "max_outside_body_mm": 40.1,
+      "min_rib_clearance_mm": -6.1737,
+      "min_to_skin_mm": 21.444,
+      "outside_silhouette_max_mm": 16.3248,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R9"
+     }
+    }
+   },
+   "sweep": {
+    "cut_from_upper_after_facets_mm3": 64.5,
+    "cut_from_upper_by_region_mm3": {
+     "lamina": 2.125,
+     "spinous": 62.375,
+     "transverse": 0.0
+    },
+    "facet_interference_upper_mm3": 21.75,
+    "facet_region_bone_upper_mm3": 408.25,
+    "first_contact_after_facet_removal_deg": {
+     "negative": -29.0,
+     "positive": 23.0
+    },
+    "first_contact_deg": {
+     "negative": -1.0,
+     "positive": 1.0
+    },
+    "gap_at_0deg_after_facet_removal_mm": 1.17,
+    "gap_at_0deg_mm": 0.0459,
+    "lower_vertebrae": [
+     "T9",
+     "T10"
+    ],
+    "or_cut_from_lower_after_facets_mm3": 63.875,
+    "overlap_at_0deg_mm3": 0.0,
+    "per_angle": [
+     {
+      "angle_deg": -30.0,
+      "min_gap_after_facet_removal_mm": 0.143,
+      "min_gap_all_mm": 0.143,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -29.0,
+      "min_gap_after_facet_removal_mm": 0.4861,
+      "min_gap_all_mm": 0.4861,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -28.0,
+      "min_gap_after_facet_removal_mm": 0.8884,
+      "min_gap_all_mm": 0.7272,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -27.0,
+      "min_gap_after_facet_removal_mm": 1.2583,
+      "min_gap_all_mm": 1.1314,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -26.0,
+      "min_gap_after_facet_removal_mm": 1.4937,
+      "min_gap_all_mm": 1.4937,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -25.0,
+      "min_gap_after_facet_removal_mm": 1.7602,
+      "min_gap_all_mm": 1.7602,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -24.0,
+      "min_gap_after_facet_removal_mm": 2.0634,
+      "min_gap_all_mm": 2.0448,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -23.0,
+      "min_gap_after_facet_removal_mm": 2.1287,
+      "min_gap_all_mm": 2.1287,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -22.0,
+      "min_gap_after_facet_removal_mm": 2.2063,
+      "min_gap_all_mm": 2.1803,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -21.0,
+      "min_gap_after_facet_removal_mm": 2.1463,
+      "min_gap_all_mm": 2.1462,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -20.0,
+      "min_gap_after_facet_removal_mm": 2.0354,
+      "min_gap_all_mm": 2.0354,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -19.0,
+      "min_gap_after_facet_removal_mm": 2.0172,
+      "min_gap_all_mm": 2.0089,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -18.0,
+      "min_gap_after_facet_removal_mm": 2.0019,
+      "min_gap_all_mm": 1.7076,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -17.0,
+      "min_gap_after_facet_removal_mm": 1.9308,
+      "min_gap_all_mm": 1.2951,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -16.0,
+      "min_gap_after_facet_removal_mm": 1.9121,
+      "min_gap_all_mm": 0.9098,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -15.0,
+      "min_gap_after_facet_removal_mm": 1.8896,
+      "min_gap_all_mm": 0.6104,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -14.0,
+      "min_gap_after_facet_removal_mm": 1.8853,
+      "min_gap_all_mm": 0.3813,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -13.0,
+      "min_gap_after_facet_removal_mm": 1.8546,
+      "min_gap_all_mm": 0.1558,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -12.0,
+      "min_gap_after_facet_removal_mm": 1.8423,
+      "min_gap_all_mm": 0.3243,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -11.0,
+      "min_gap_after_facet_removal_mm": 1.7132,
+      "min_gap_all_mm": 0.0864,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -10.0,
+      "min_gap_after_facet_removal_mm": 1.5613,
+      "min_gap_all_mm": 0.2172,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -9.0,
+      "min_gap_after_facet_removal_mm": 1.3572,
+      "min_gap_all_mm": 0.2163,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -8.0,
+      "min_gap_after_facet_removal_mm": 1.1604,
+      "min_gap_all_mm": 0.1828,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -7.0,
+      "min_gap_after_facet_removal_mm": 1.1103,
+      "min_gap_all_mm": 0.2127,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -6.0,
+      "min_gap_after_facet_removal_mm": 1.1433,
+      "min_gap_all_mm": 0.1934,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -5.0,
+      "min_gap_after_facet_removal_mm": 1.1529,
+      "min_gap_all_mm": 0.1516,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -4.0,
+      "min_gap_after_facet_removal_mm": 1.1616,
+      "min_gap_all_mm": 0.1914,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -3.0,
+      "min_gap_after_facet_removal_mm": 1.1716,
+      "min_gap_all_mm": 0.1283,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -2.0,
+      "min_gap_after_facet_removal_mm": 1.1869,
+      "min_gap_all_mm": 0.123,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -1.0,
+      "min_gap_after_facet_removal_mm": 1.157,
+      "min_gap_all_mm": 0.0684,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 1.0
+     },
+     {
+      "angle_deg": 0.0,
+      "min_gap_after_facet_removal_mm": 1.17,
+      "min_gap_all_mm": 0.0459,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 1.0,
+      "min_gap_after_facet_removal_mm": 1.1821,
+      "min_gap_all_mm": 0.0162,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": 2.0,
+      "min_gap_after_facet_removal_mm": 1.1934,
+      "min_gap_all_mm": 0.0427,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 1.0
+     },
+     {
+      "angle_deg": 3.0,
+      "min_gap_after_facet_removal_mm": 1.2041,
+      "min_gap_all_mm": 0.0394,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.375
+     },
+     {
+      "angle_deg": 4.0,
+      "min_gap_after_facet_removal_mm": 1.2547,
+      "min_gap_all_mm": 0.0477,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 3.25
+     },
+     {
+      "angle_deg": 5.0,
+      "min_gap_after_facet_removal_mm": 1.2843,
+      "min_gap_all_mm": 0.0376,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 1.875
+     },
+     {
+      "angle_deg": 6.0,
+      "min_gap_after_facet_removal_mm": 1.2963,
+      "min_gap_all_mm": 0.04,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 2.625
+     },
+     {
+      "angle_deg": 7.0,
+      "min_gap_after_facet_removal_mm": 1.3,
+      "min_gap_all_mm": 0.0508,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 5.25
+     },
+     {
+      "angle_deg": 8.0,
+      "min_gap_after_facet_removal_mm": 1.2932,
+      "min_gap_all_mm": 0.0364,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 5.625
+     },
+     {
+      "angle_deg": 9.0,
+      "min_gap_after_facet_removal_mm": 1.333,
+      "min_gap_all_mm": 0.0109,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 7.375
+     },
+     {
+      "angle_deg": 10.0,
+      "min_gap_after_facet_removal_mm": 1.3304,
+      "min_gap_all_mm": 0.0336,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 8.375
+     },
+     {
+      "angle_deg": 11.0,
+      "min_gap_after_facet_removal_mm": 1.3386,
+      "min_gap_all_mm": 0.0282,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 7.0
+     },
+     {
+      "angle_deg": 12.0,
+      "min_gap_after_facet_removal_mm": 1.362,
+      "min_gap_all_mm": 0.061,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 8.125
+     },
+     {
+      "angle_deg": 13.0,
+      "min_gap_after_facet_removal_mm": 1.4135,
+      "min_gap_all_mm": 0.0552,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 7.25
+     },
+     {
+      "angle_deg": 14.0,
+      "min_gap_after_facet_removal_mm": 1.4417,
+      "min_gap_all_mm": 0.0627,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 6.25
+     },
+     {
+      "angle_deg": 15.0,
+      "min_gap_after_facet_removal_mm": 1.4603,
+      "min_gap_all_mm": 0.0468,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 5.5
+     },
+     {
+      "angle_deg": 16.0,
+      "min_gap_after_facet_removal_mm": 1.4785,
+      "min_gap_all_mm": 0.0558,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 4.375
+     },
+     {
+      "angle_deg": 17.0,
+      "min_gap_after_facet_removal_mm": 1.6467,
+      "min_gap_all_mm": 0.0686,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 3.0
+     },
+     {
+      "angle_deg": 18.0,
+      "min_gap_after_facet_removal_mm": 1.9462,
+      "min_gap_all_mm": 0.0557,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 2.25
+     },
+     {
+      "angle_deg": 19.0,
+      "min_gap_after_facet_removal_mm": 1.723,
+      "min_gap_all_mm": 0.0763,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 1.375
+     },
+     {
+      "angle_deg": 20.0,
+      "min_gap_after_facet_removal_mm": 1.4077,
+      "min_gap_all_mm": 0.1295,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": 21.0,
+      "min_gap_after_facet_removal_mm": 1.0931,
+      "min_gap_all_mm": 0.26,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 22.0,
+      "min_gap_after_facet_removal_mm": 0.7867,
+      "min_gap_all_mm": 0.6047,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 23.0,
+      "min_gap_after_facet_removal_mm": 0.4194,
+      "min_gap_all_mm": 0.4194,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 24.0,
+      "min_gap_after_facet_removal_mm": 0.155,
+      "min_gap_all_mm": 0.155,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 25.0,
+      "min_gap_after_facet_removal_mm": 0.03,
+      "min_gap_all_mm": 0.03,
+      "overlap_after_facet_removal_mm3": 0.625,
+      "overlap_all_mm3": 0.625
+     },
+     {
+      "angle_deg": 26.0,
+      "min_gap_after_facet_removal_mm": 0.0552,
+      "min_gap_all_mm": 0.0552,
+      "overlap_after_facet_removal_mm3": 3.875,
+      "overlap_all_mm3": 3.875
+     },
+     {
+      "angle_deg": 27.0,
+      "min_gap_after_facet_removal_mm": 0.0328,
+      "min_gap_all_mm": 0.0328,
+      "overlap_after_facet_removal_mm3": 10.0,
+      "overlap_all_mm3": 10.0
+     },
+     {
+      "angle_deg": 28.0,
+      "min_gap_after_facet_removal_mm": 0.0547,
+      "min_gap_all_mm": 0.0547,
+      "overlap_after_facet_removal_mm3": 20.5,
+      "overlap_all_mm3": 20.5
+     },
+     {
+      "angle_deg": 29.0,
+      "min_gap_after_facet_removal_mm": 0.019,
+      "min_gap_all_mm": 0.019,
+      "overlap_after_facet_removal_mm3": 38.875,
+      "overlap_all_mm3": 38.875
+     },
+     {
+      "angle_deg": 30.0,
+      "min_gap_after_facet_removal_mm": 0.0464,
+      "min_gap_all_mm": 0.0464,
+      "overlap_after_facet_removal_mm3": 62.25,
+      "overlap_all_mm3": 62.25
+     }
+    ],
+    "range_each_way_deg": 30.9,
+    "upper_vertebrae": [
+     "T7",
+     "T8"
+    ]
+   },
+   "upper_piece": "T8 and above"
+  },
+  "T9/10": {
+   "axis": {
+    "O_mm": [
+     5.027,
+     1235.076,
+     -2.3819
+    ],
+    "axis_dir": [
+     -0.2629,
+     0.9648,
+     -0.008
+    ],
+    "axis_miss_of_body_centres_mm": {
+     "T10": 1.9446,
+     "T9": 2.4402
+    },
+    "body_centres_mm": {
+     "T10": [
+      8.0331,
+      1221.9036,
+      -0.4125
+     ],
+     "T9": [
+      1.1745,
+      1247.9923,
+      -0.0707
+     ]
+    },
+    "e_ap": [
+     0.9648,
+     0.2629,
+     0.0
+    ],
+    "e_ml": [
+     -0.0021,
+     0.0077,
+     1.0
+    ],
+    "range_each_way_deg": 30.9,
+    "uncertainty_deg": 4.133,
+    "uncertainty_mm": 17.2208
+   },
+   "jog": {
+    "jog_mm_at_10deg": 8.4752,
+    "jog_mm_at_20deg": 16.6565,
+    "jog_mm_at_30.9deg": 24.9481,
+    "jog_mm_at_30deg": 24.2953,
+    "lateral_offset_at_0deg_mm": -1.4,
+    "lower_tip_mm": [
+     -36.37,
+     1190.79,
+     0.21
+    ],
+    "upper_tip_mm": [
+     -42.39,
+     1223.04,
+     -1.19
+    ]
+   },
+   "lower_piece": "T10 and below",
+   "options": {
+    "B1-6805x2-s50": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 5.7674,
+      "outside_bone_in_front_of_canal_ml": 20.2467,
+      "outside_bone_ml": 26.0141,
+      "share_of_inside_cage_zone_pct": 0.2079
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 17.25,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -5.9086
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 36.0841
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 20.5564,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 17.25,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": -5.9086,
+      "min_to_skin_mm": 36.0841,
+      "outside_silhouette_max_mm": 6.9462,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6805)": {
+       "canal_intrusion_mm": 6.75,
+       "departure_mm": 14.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 1.4861,
+       "lamina_clearance_mm": -13.75,
+       "min_wall_mm": -16.25,
+       "outside_body_back_mm": 16.25,
+       "outside_body_front_mm": 9.75,
+       "outside_body_left_mm": 16.0,
+       "outside_body_right_mm": 2.0,
+       "stations": 7,
+       "stations_valid": 7
+      },
+      "bearing 2 (6805)": {
+       "canal_intrusion_mm": 10.5,
+       "departure_mm": 8.25,
+       "departure_sector": "back",
+       "departure_volume_ml": 1.3212,
+       "lamina_clearance_mm": -2.5,
+       "min_wall_mm": -10.5,
+       "outside_body_back_mm": 10.5,
+       "outside_body_front_mm": 4.75,
+       "outside_body_left_mm": 6.25,
+       "outside_body_right_mm": 1.75,
+       "stations": 7,
+       "stations_valid": 7
+      },
+      "shaft": {
+       "canal_intrusion_mm": 6.0,
+       "departure_mm": 8.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 0.263,
+       "lamina_clearance_mm": -10.5,
+       "min_wall_mm": -12.5,
+       "outside_body_back_mm": 12.5,
+       "outside_body_front_mm": 11.0,
+       "outside_body_left_mm": 12.5,
+       "outside_body_right_mm": 12.5,
+       "stations": 82,
+       "stations_valid": 82
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 13.5,
+       "departure_mm": 17.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 17.486,
+       "lamina_clearance_mm": -19.5,
+       "min_wall_mm": -21.5,
+       "outside_body_back_mm": 21.5,
+       "outside_body_front_mm": 20.0,
+       "outside_body_left_mm": 21.5,
+       "outside_body_right_mm": 21.5,
+       "stations": 63,
+       "stations_valid": 63
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 70.0
+      },
+      {
+       "name": "bearing 1 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 10.0
+      },
+      {
+       "name": "bearing 2 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 53.0,
+       "s1": 60.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 18.5,
+       "r_out": 21.5,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 63.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": -4.9904,
+      "L11": 18.3123,
+      "L12": 52.6298,
+      "L5": 49.2347,
+      "L6": 26.5665,
+      "L7": 5.0091,
+      "L8": -5.743,
+      "L9": -5.9086,
+      "R10": -2.5296,
+      "R11": 19.7205,
+      "R12": 53.1457,
+      "R5": 49.5962,
+      "R6": 27.5234,
+      "R7": 8.8709,
+      "R8": -1.3994,
+      "R9": -1.9355
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6805)": {
+       "min_mm": -1.9904,
+       "worst_rib": "L10"
+      },
+      "bearing 2 (6805)": {
+       "min_mm": -2.7055,
+       "worst_rib": "L8"
+      },
+      "shaft": {
+       "min_mm": 2.0711,
+       "worst_rib": "L10"
+      },
+      "sleeve": {
+       "min_mm": -5.9086,
+       "worst_rib": "L9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       0.0
+      ],
+      "max_departure_mm": [
+       11.75,
+       21.5
+      ],
+      "min_rib_clearance_mm": [
+       -9.1912,
+       3.8516
+      ],
+      "min_to_skin_mm": [
+       19.2223,
+       52.9632
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 1,
+      "variants_passing_names": [
+       "ap+17.2208mm"
+      ],
+      "visible_max_mm": [
+       0.0,
+       0.0
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 36.0841,
+      "min_to_skin_mm": 36.0841
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -17.4732,
+      "min_depth_under_envelope_mm": 17.4732,
+      "outside_silhouette_area_mm2": 307.5,
+      "outside_silhouette_max_mm": 6.9462,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B1-6905x2-s35": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 7.2009,
+      "outside_bone_in_front_of_canal_ml": 23.4671,
+      "outside_bone_ml": 30.668,
+      "share_of_inside_cage_zone_pct": 0.241
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 19.75,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -8.4086
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 35.2554
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.6156,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 19.75,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": -8.4086,
+      "min_to_skin_mm": 35.2554,
+      "outside_silhouette_max_mm": 8.0777,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6905)": {
+       "canal_intrusion_mm": 9.25,
+       "departure_mm": 16.75,
+       "departure_sector": "left",
+       "departure_volume_ml": 4.0965,
+       "lamina_clearance_mm": -16.25,
+       "min_wall_mm": -18.75,
+       "outside_body_back_mm": 18.75,
+       "outside_body_front_mm": 12.25,
+       "outside_body_left_mm": 18.5,
+       "outside_body_right_mm": 5.0,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "bearing 2 (6905)": {
+       "canal_intrusion_mm": 10.5,
+       "departure_mm": 10.0,
+       "departure_sector": "left",
+       "departure_volume_ml": 3.7613,
+       "lamina_clearance_mm": -3.0,
+       "min_wall_mm": -10.5,
+       "outside_body_back_mm": 10.5,
+       "outside_body_front_mm": 8.25,
+       "outside_body_left_mm": 10.0,
+       "outside_body_right_mm": 4.5,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "shaft": {
+       "canal_intrusion_mm": 4.5,
+       "departure_mm": 8.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 0.2063,
+       "lamina_clearance_mm": -10.5,
+       "min_wall_mm": -12.5,
+       "outside_body_back_mm": 12.5,
+       "outside_body_front_mm": 11.0,
+       "outside_body_left_mm": 12.5,
+       "outside_body_right_mm": 12.5,
+       "stations": 69,
+       "stations_valid": 69
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 14.5,
+       "departure_mm": 19.75,
+       "departure_sector": "left",
+       "departure_volume_ml": 16.5514,
+       "lamina_clearance_mm": -22.0,
+       "min_wall_mm": -24.0,
+       "outside_body_back_mm": 24.0,
+       "outside_body_front_mm": 22.5,
+       "outside_body_left_mm": 24.0,
+       "outside_body_right_mm": 24.0,
+       "stations": 50,
+       "stations_valid": 50
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 57.0
+      },
+      {
+       "name": "bearing 1 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 12.0
+      },
+      {
+       "name": "bearing 2 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 38.0,
+       "s1": 47.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 21.0,
+       "r_out": 24.0,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 50.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": -6.1562,
+      "L11": 18.3123,
+      "L12": 52.6298,
+      "L5": 62.1341,
+      "L6": 39.47,
+      "L7": 16.0392,
+      "L8": -1.618,
+      "L9": -8.4086,
+      "R10": -4.1211,
+      "R11": 19.7205,
+      "R12": 53.1457,
+      "R5": 62.393,
+      "R6": 39.9296,
+      "R7": 17.8276,
+      "R8": -1.4895,
+      "R9": -4.4355
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6905)": {
+       "min_mm": -3.1562,
+       "worst_rib": "L10"
+      },
+      "bearing 2 (6905)": {
+       "min_mm": 1.5697,
+       "worst_rib": "L8"
+      },
+      "shaft": {
+       "min_mm": 2.0711,
+       "worst_rib": "L10"
+      },
+      "sleeve": {
+       "min_mm": -8.4086,
+       "worst_rib": "L9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       0.0
+      ],
+      "max_departure_mm": [
+       14.25,
+       24.0
+      ],
+      "min_rib_clearance_mm": [
+       -10.2492,
+       1.3516
+      ],
+      "min_to_skin_mm": [
+       18.0908,
+       52.4384
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 1,
+      "variants_passing_names": [
+       "ap+17.2208mm"
+      ],
+      "visible_max_mm": [
+       0.0,
+       1.3071
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 35.2554,
+      "min_to_skin_mm": 35.2554
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -16.3595,
+      "min_depth_under_envelope_mm": 16.3595,
+      "outside_silhouette_area_mm2": 424.25,
+      "outside_silhouette_max_mm": 8.0777,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B1-6906x2-s30": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 9.1862,
+      "outside_bone_in_front_of_canal_ml": 26.5981,
+      "outside_bone_ml": 35.7844,
+      "share_of_inside_cage_zone_pct": 0.2732
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 22.25,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -10.9086
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 32.7585
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 32.0156,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 22.25,
+      "max_outside_body_mm": 26.5,
+      "min_rib_clearance_mm": -10.9086,
+      "min_to_skin_mm": 32.7585,
+      "outside_silhouette_max_mm": 8.7321,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "kind": "two_bearing_shaft",
+     "outline": {
+      "bearing 1 (6906)": {
+       "canal_intrusion_mm": 11.75,
+       "departure_mm": 19.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 6.2927,
+       "lamina_clearance_mm": -18.75,
+       "min_wall_mm": -21.25,
+       "outside_body_back_mm": 21.25,
+       "outside_body_front_mm": 14.75,
+       "outside_body_left_mm": 21.0,
+       "outside_body_right_mm": 7.5,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "bearing 2 (6906)": {
+       "canal_intrusion_mm": 13.0,
+       "departure_mm": 12.5,
+       "departure_sector": "left",
+       "departure_volume_ml": 6.0633,
+       "lamina_clearance_mm": -0.5,
+       "min_wall_mm": -13.0,
+       "outside_body_back_mm": 13.0,
+       "outside_body_front_mm": 10.75,
+       "outside_body_left_mm": 12.5,
+       "outside_body_right_mm": 7.0,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "shaft": {
+       "canal_intrusion_mm": 5.75,
+       "departure_mm": 10.75,
+       "departure_sector": "left",
+       "departure_volume_ml": 2.885,
+       "lamina_clearance_mm": -13.0,
+       "min_wall_mm": -15.0,
+       "outside_body_back_mm": 15.0,
+       "outside_body_front_mm": 13.5,
+       "outside_body_left_mm": 15.0,
+       "outside_body_right_mm": 15.0,
+       "stations": 64,
+       "stations_valid": 64
+      },
+      "sleeve": {
+       "canal_intrusion_mm": 15.75,
+       "departure_mm": 22.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 16.7747,
+       "lamina_clearance_mm": -24.5,
+       "min_wall_mm": -26.5,
+       "outside_body_back_mm": 26.5,
+       "outside_body_front_mm": 25.0,
+       "outside_body_left_mm": 26.5,
+       "outside_body_right_mm": 26.5,
+       "stations": 45,
+       "stations_valid": 45
+      }
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 15.0,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 52.0
+      },
+      {
+       "name": "bearing 1 (6906)",
+       "piece": "upper",
+       "r_in": 15.0,
+       "r_out": 23.5,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 12.0
+      },
+      {
+       "name": "bearing 2 (6906)",
+       "piece": "upper",
+       "r_in": 15.0,
+       "r_out": 23.5,
+       "role": "bearing",
+       "s0": 33.0,
+       "s1": 42.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 23.5,
+       "r_out": 26.5,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 45.0
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": -6.6241,
+      "L11": 17.5575,
+      "L12": 52.3909,
+      "L5": 66.8401,
+      "L6": 44.2587,
+      "L7": 20.4757,
+      "L8": 1.0335,
+      "L9": -10.9086,
+      "R10": -5.6244,
+      "R11": 18.6544,
+      "R12": 52.8227,
+      "R5": 67.0177,
+      "R6": 44.3063,
+      "R7": 21.2533,
+      "R8": 3.0637,
+      "R9": -6.9355
+     },
+     "rib_clearance_per_part": {
+      "bearing 1 (6906)": {
+       "min_mm": -3.6241,
+       "worst_rib": "L10"
+      },
+      "bearing 2 (6906)": {
+       "min_mm": -2.1777,
+       "worst_rib": "L9"
+      },
+      "shaft": {
+       "min_mm": -0.4289,
+       "worst_rib": "L10"
+      },
+      "sleeve": {
+       "min_mm": -10.9086,
+       "worst_rib": "L9"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       0.0
+      ],
+      "max_departure_mm": [
+       16.0,
+       26.5
+      ],
+      "min_rib_clearance_mm": [
+       -12.7492,
+       -1.1484
+      ],
+      "min_to_skin_mm": [
+       15.5913,
+       49.9426
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       2.5512
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 32.7585,
+      "min_to_skin_mm": 32.7585
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -14.0638,
+      "min_depth_under_envelope_mm": 14.0638,
+      "outside_silhouette_area_mm2": 539.25,
+      "outside_silhouette_max_mm": 8.7321,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B2-CSXA020": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 6.469,
+      "outside_bone_in_front_of_canal_ml": 14.4734,
+      "outside_bone_ml": 20.9424,
+      "share_of_inside_cage_zone_pct": 0.1486
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 31.5,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 0.0,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": true,
+       "value_mm": 0.0
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.175
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 23.1994
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 19.4579,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 31.5,
+      "max_outside_body_mm": 35.5,
+      "min_rib_clearance_mm": -6.175,
+      "min_to_skin_mm": 23.1994,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L10"
+     },
+     "kind": "thin_ring",
+     "outline": {
+      "housing": {
+       "canal_intrusion_mm": 23.5,
+       "departure_mm": 31.5,
+       "departure_sector": "left",
+       "departure_volume_ml": 9.8094,
+       "lamina_clearance_mm": -31.0,
+       "min_wall_mm": -35.5,
+       "outside_body_back_mm": 33.5,
+       "outside_body_front_mm": 27.0,
+       "outside_body_left_mm": 35.5,
+       "outside_body_right_mm": 19.5,
+       "stations": 12,
+       "stations_valid": 12
+      },
+      "hub": {
+       "canal_intrusion_mm": 13.15,
+       "departure_mm": 13.9,
+       "departure_sector": "left",
+       "departure_volume_ml": 3.4651,
+       "lamina_clearance_mm": -6.65,
+       "min_wall_mm": -25.15,
+       "outside_body_back_mm": 13.15,
+       "outside_body_front_mm": 11.65,
+       "outside_body_left_mm": 25.15,
+       "outside_body_right_mm": 9.15,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "ring (B2-CSXA020)": {
+       "canal_intrusion_mm": 19.5,
+       "departure_mm": 19.5,
+       "departure_sector": "back",
+       "departure_volume_ml": 6.1834,
+       "lamina_clearance_mm": -13.0,
+       "min_wall_mm": -31.5,
+       "outside_body_back_mm": 19.5,
+       "outside_body_front_mm": 18.0,
+       "outside_body_left_mm": 31.5,
+       "outside_body_right_mm": 15.5,
+       "stations": 6,
+       "stations_valid": 6
+      }
+     },
+     "parts": [
+      {
+       "name": "hub",
+       "piece": "lower",
+       "r_in": 22.4,
+       "r_out": 25.4,
+       "role": "hub",
+       "s0": -6.175,
+       "s1": 3.175
+      },
+      {
+       "name": "ring (B2-CSXA020)",
+       "piece": "upper",
+       "r_in": 25.4,
+       "r_out": 31.75,
+       "role": "bearing",
+       "s0": -3.175,
+       "s1": 3.175
+      },
+      {
+       "name": "housing",
+       "piece": "upper",
+       "r_in": 31.75,
+       "r_out": 35.75,
+       "role": "housing",
+       "s0": -6.175,
+       "s1": 6.175
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": -6.175,
+      "L11": 22.5971,
+      "L12": 58.0803,
+      "L5": 96.8249,
+      "L6": 89.9754,
+      "L7": 63.8809,
+      "L8": 39.3238,
+      "L9": 11.315,
+      "R10": -6.1712,
+      "R11": 22.9412,
+      "R12": 58.3504,
+      "R5": 98.802,
+      "R6": 89.5111,
+      "R7": 64.8107,
+      "R8": 39.5833,
+      "R9": 11.5248
+     },
+     "rib_clearance_per_part": {
+      "housing": {
+       "min_mm": -6.175,
+       "worst_rib": "L10"
+      },
+      "hub": {
+       "min_mm": -4.6749,
+       "worst_rib": "L10"
+      },
+      "ring (B2-CSXA020)": {
+       "min_mm": -3.175,
+       "worst_rib": "L10"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       0.0
+      ],
+      "max_departure_mm": [
+       25.25,
+       35.75
+      ],
+      "min_rib_clearance_mm": [
+       -6.175,
+       -6.1666
+      ],
+      "min_to_skin_mm": [
+       6.026,
+       40.4045
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       12.2033
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 23.1994,
+      "min_to_skin_mm": 23.1994
+     },
+     "visibility": {
+      "max_behind_envelope_mm": -5.7262,
+      "min_depth_under_envelope_mm": 5.7262,
+      "outside_silhouette_area_mm2": 649.0,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_area_mm2": 0.0,
+      "visible_max_mm": 0.0
+     }
+    },
+    "B2-CSXA025": {
+     "cage_room": {
+      "inside_cage_zone_l": 9.7369,
+      "outside_bone_behind_canal_front_ml": 9.4292,
+      "outside_bone_in_front_of_canal_ml": 16.7614,
+      "outside_bone_ml": 26.1906,
+      "share_of_inside_cage_zone_pct": 0.1721
+     },
+     "gates": {
+      "all_pass": false,
+      "departure_from_outline_mm_reported_not_gated": 37.85,
+      "not_visible_behind_spinous_transverse_envelope": {
+       "area_mm2": 67.75,
+       "criterion": "visible_max_mm <= 0.5 (one raster pixel)",
+       "pass": false,
+       "value_mm": 3.2808
+      },
+      "rib_clearance_1mm": {
+       "criterion": ">= 1.0 mm [design], every part to every rib 5..12",
+       "pass": false,
+       "value_mm": -6.175
+      },
+      "skin_offset_5mm": {
+       "criterion": ">= 5.0 mm from the skin mesh and inside it",
+       "pass": true,
+       "value_mm": 16.8542
+      }
+     },
+     "headline": {
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.9077,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 37.85,
+      "max_outside_body_mm": 41.85,
+      "min_rib_clearance_mm": -6.175,
+      "min_to_skin_mm": 16.8542,
+      "outside_silhouette_max_mm": 19.0066,
+      "visible_max_mm": 3.2808,
+      "worst_rib": "L10"
+     },
+     "kind": "thin_ring",
+     "outline": {
+      "housing": {
+       "canal_intrusion_mm": 29.85,
+       "departure_mm": 37.85,
+       "departure_sector": "left",
+       "departure_volume_ml": 11.9399,
+       "lamina_clearance_mm": -37.35,
+       "min_wall_mm": -41.85,
+       "outside_body_back_mm": 39.85,
+       "outside_body_front_mm": 33.35,
+       "outside_body_left_mm": 41.85,
+       "outside_body_right_mm": 25.85,
+       "stations": 12,
+       "stations_valid": 12
+      },
+      "hub": {
+       "canal_intrusion_mm": 19.5,
+       "departure_mm": 20.25,
+       "departure_sector": "left",
+       "departure_volume_ml": 4.8216,
+       "lamina_clearance_mm": -13.0,
+       "min_wall_mm": -31.5,
+       "outside_body_back_mm": 19.5,
+       "outside_body_front_mm": 18.0,
+       "outside_body_left_mm": 31.5,
+       "outside_body_right_mm": 15.5,
+       "stations": 9,
+       "stations_valid": 9
+      },
+      "ring (B2-CSXA025)": {
+       "canal_intrusion_mm": 25.85,
+       "departure_mm": 25.85,
+       "departure_sector": "back",
+       "departure_volume_ml": 8.1462,
+       "lamina_clearance_mm": -19.35,
+       "min_wall_mm": -37.85,
+       "outside_body_back_mm": 25.85,
+       "outside_body_front_mm": 24.35,
+       "outside_body_left_mm": 37.85,
+       "outside_body_right_mm": 21.85,
+       "stations": 6,
+       "stations_valid": 6
+      }
+     },
+     "parts": [
+      {
+       "name": "hub",
+       "piece": "lower",
+       "r_in": 28.75,
+       "r_out": 31.75,
+       "role": "hub",
+       "s0": -6.175,
+       "s1": 3.175
+      },
+      {
+       "name": "ring (B2-CSXA025)",
+       "piece": "upper",
+       "r_in": 31.75,
+       "r_out": 38.1,
+       "role": "bearing",
+       "s0": -3.175,
+       "s1": 3.175
+      },
+      {
+       "name": "housing",
+       "piece": "upper",
+       "r_in": 38.1,
+       "r_out": 42.1,
+       "role": "housing",
+       "s0": -6.175,
+       "s1": 6.175
+      }
+     ],
+     "rib_clearance_mm": {
+      "L10": -6.175,
+      "L11": 22.5971,
+      "L12": 58.0803,
+      "L5": 90.4778,
+      "L6": 87.3802,
+      "L7": 61.6333,
+      "L8": 36.7566,
+      "L9": 8.9729,
+      "R10": -6.1749,
+      "R11": 22.9412,
+      "R12": 58.3504,
+      "R5": 92.4546,
+      "R6": 88.944,
+      "R7": 62.219,
+      "R8": 37.9918,
+      "R9": 9.6692
+     },
+     "rib_clearance_per_part": {
+      "housing": {
+       "min_mm": -6.175,
+       "worst_rib": "L10"
+      },
+      "hub": {
+       "min_mm": -4.6749,
+       "worst_rib": "L10"
+      },
+      "ring (B2-CSXA025)": {
+       "min_mm": -3.175,
+       "worst_rib": "L10"
+      }
+     },
+     "sensitivity_range": {
+      "cut_from_upper_after_facets_mm3": [
+       0.0,
+       0.0
+      ],
+      "max_departure_mm": [
+       31.6,
+       42.1
+      ],
+      "min_rib_clearance_mm": [
+       -6.175,
+       -6.1738
+      ],
+      "min_to_skin_mm": [
+       -0.3039,
+       34.0603
+      ],
+      "variants": 6,
+      "variants_passing_all_gates": 0,
+      "variants_passing_names": [],
+      "visible_max_mm": [
+       0.0,
+       21.0788
+      ]
+     },
+     "skin": {
+      "axis_point_inside_skin": true,
+      "min_to_back_skin_mm": 16.8542,
+      "min_to_skin_mm": 16.8542
+     },
+     "visibility": {
+      "max_behind_envelope_mm": 3.2808,
+      "min_depth_under_envelope_mm": -3.2808,
+      "outside_silhouette_area_mm2": 1008.0,
+      "outside_silhouette_max_mm": 19.0066,
+      "visible_area_mm2": 67.75,
+      "visible_max_mm": 3.2808
+     }
+    }
+   },
+   "ribs_crossing": {
+    "L10": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 15.6167,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 31.1145,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 47.7334,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 46.3755,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 3.9832,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 7.936,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 12.1749,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 11.8285,
+     "head_pieces": [
+      "lower",
+      "upper"
+     ],
+     "head_touches": [
+      "T9",
+      "T10"
+     ],
+     "why": "head spans the joint"
+    },
+    "R10": {
+     "front_joins_cartilage": true,
+     "front_moves_if_rib_with_lower_mm_at_10deg": 15.7242,
+     "front_moves_if_rib_with_lower_mm_at_20deg": 31.3288,
+     "front_moves_if_rib_with_lower_mm_at_30.9deg": 48.0621,
+     "front_moves_if_rib_with_lower_mm_at_30deg": 46.6949,
+     "head_moves_if_rib_with_upper_mm_at_10deg": 4.8579,
+     "head_moves_if_rib_with_upper_mm_at_20deg": 9.6788,
+     "head_moves_if_rib_with_upper_mm_at_30.9deg": 14.8485,
+     "head_moves_if_rib_with_upper_mm_at_30deg": 14.4261,
+     "head_pieces": [
+      "lower",
+      "upper"
+     ],
+     "head_touches": [
+      "T9",
+      "T10"
+     ],
+     "why": "head spans the joint"
+    }
+   },
+   "sensitivity": {
+    "B1-6805x2-s50": {
+     "ap+17.2208mm": {
+      "all_gates_pass": true,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 38.2266,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 21.5,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": 3.8516,
+      "min_to_skin_mm": 52.9632,
+      "outside_silhouette_max_mm": 6.6708,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 21.9229,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 21.5,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.4404,
+      "min_to_skin_mm": 19.2223,
+      "outside_silhouette_max_mm": 6.9462,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 20.6696,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 11.75,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": -5.2349,
+      "min_to_skin_mm": 36.0541,
+      "outside_silhouette_max_mm": 5.5902,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R8"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 20.6776,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 14.5,
+      "max_outside_body_mm": 21.0,
+      "min_rib_clearance_mm": -9.1912,
+      "min_to_skin_mm": 36.3869,
+      "outside_silhouette_max_mm": 9.3408,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 18.9592,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 17.25,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": -6.6939,
+      "min_to_skin_mm": 32.0207,
+      "outside_silhouette_max_mm": 6.9462,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L8"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 21.4402,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 17.25,
+      "max_outside_body_mm": 21.5,
+      "min_rib_clearance_mm": -5.412,
+      "min_to_skin_mm": 37.8922,
+      "outside_silhouette_max_mm": 6.9462,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     }
+    },
+    "B1-6905x2-s35": {
+     "ap+17.2208mm": {
+      "all_gates_pass": true,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 40.5699,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": 1.3516,
+      "min_to_skin_mm": 52.4384,
+      "outside_silhouette_max_mm": 8.5586,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 25.1123,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 24.0,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -8.3493,
+      "min_to_skin_mm": 18.0908,
+      "outside_silhouette_max_mm": 8.0777,
+      "visible_max_mm": 1.3071,
+      "worst_rib": "L9"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.5917,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 14.25,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": -6.79,
+      "min_to_skin_mm": 35.2522,
+      "outside_silhouette_max_mm": 7.3824,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 25.2843,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 17.0,
+      "max_outside_body_mm": 23.5,
+      "min_rib_clearance_mm": -10.2492,
+      "min_to_skin_mm": 35.2588,
+      "outside_silhouette_max_mm": 8.5586,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 23.8131,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 19.75,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": -8.8751,
+      "min_to_skin_mm": 32.3162,
+      "outside_silhouette_max_mm": 8.0777,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 25.6281,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 19.75,
+      "max_outside_body_mm": 24.0,
+      "min_rib_clearance_mm": -7.912,
+      "min_to_skin_mm": 35.4122,
+      "outside_silhouette_max_mm": 8.0777,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     }
+    },
+    "B1-6906x2-s30": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 51.7629,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 26.5,
+      "max_outside_body_mm": 26.5,
+      "min_rib_clearance_mm": -1.1484,
+      "min_to_skin_mm": 49.9426,
+      "outside_silhouette_max_mm": 8.6313,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 33.5173,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 26.5,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -10.8493,
+      "min_to_skin_mm": 15.5913,
+      "outside_silhouette_max_mm": 10.0125,
+      "visible_max_mm": 2.5512,
+      "worst_rib": "L9"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 31.0711,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 16.0,
+      "max_outside_body_mm": 26.5,
+      "min_rib_clearance_mm": -9.29,
+      "min_to_skin_mm": 32.7547,
+      "outside_silhouette_max_mm": 8.2765,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 33.628,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 19.5,
+      "max_outside_body_mm": 26.0,
+      "min_rib_clearance_mm": -12.7492,
+      "min_to_skin_mm": 32.7624,
+      "outside_silhouette_max_mm": 9.0554,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 31.3965,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 22.25,
+      "max_outside_body_mm": 26.5,
+      "min_rib_clearance_mm": -11.3751,
+      "min_to_skin_mm": 30.7437,
+      "outside_silhouette_max_mm": 8.7321,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 33.5066,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 22.25,
+      "max_outside_body_mm": 26.5,
+      "min_rib_clearance_mm": -10.412,
+      "min_to_skin_mm": 32.9353,
+      "outside_silhouette_max_mm": 8.7321,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L9"
+     }
+    },
+    "B2-CSXA020": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 17.9781,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 35.75,
+      "max_outside_body_mm": 35.75,
+      "min_rib_clearance_mm": -6.1666,
+      "min_to_skin_mm": 40.4045,
+      "outside_silhouette_max_mm": 12.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L10"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 18.9215,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 35.75,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.175,
+      "min_to_skin_mm": 6.026,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 12.2033,
+      "worst_rib": "L10"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 19.3903,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 25.25,
+      "max_outside_body_mm": 35.5,
+      "min_rib_clearance_mm": -6.1733,
+      "min_to_skin_mm": 23.2118,
+      "outside_silhouette_max_mm": 14.1598,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L10"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 19.3888,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 28.75,
+      "max_outside_body_mm": 34.0,
+      "min_rib_clearance_mm": -6.1742,
+      "min_to_skin_mm": 23.1905,
+      "outside_silhouette_max_mm": 14.1598,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R10"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 19.6334,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 31.5,
+      "max_outside_body_mm": 35.25,
+      "min_rib_clearance_mm": -6.1738,
+      "min_to_skin_mm": 23.3689,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "R10"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 18.9227,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 31.5,
+      "max_outside_body_mm": 35.5,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 22.9798,
+      "outside_silhouette_max_mm": 14.5,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L10"
+     }
+    },
+    "B2-CSXA025": {
+     "ap+17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 22.8465,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 42.1,
+      "max_outside_body_mm": 42.1,
+      "min_rib_clearance_mm": -6.1748,
+      "min_to_skin_mm": 34.0603,
+      "outside_silhouette_max_mm": 17.6139,
+      "visible_max_mm": 0.0,
+      "worst_rib": "L10"
+     },
+     "ap-17.2208mm": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.9257,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 42.1,
+      "max_outside_body_mm": -99,
+      "min_rib_clearance_mm": -6.175,
+      "min_to_skin_mm": -0.3039,
+      "outside_silhouette_max_mm": 19.0066,
+      "visible_max_mm": 21.0788,
+      "worst_rib": "L10"
+     },
+     "tilt-coronal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.8672,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 31.6,
+      "max_outside_body_mm": 41.85,
+      "min_rib_clearance_mm": -6.1738,
+      "min_to_skin_mm": 16.865,
+      "outside_silhouette_max_mm": 18.8215,
+      "visible_max_mm": 3.5674,
+      "worst_rib": "R10"
+     },
+     "tilt-coronal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.864,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 35.1,
+      "max_outside_body_mm": 40.35,
+      "min_rib_clearance_mm": -6.1743,
+      "min_to_skin_mm": 16.8468,
+      "outside_silhouette_max_mm": 19.0066,
+      "visible_max_mm": 3.2949,
+      "worst_rib": "L10"
+     },
+     "tilt-sagittal+4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.9969,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 37.85,
+      "max_outside_body_mm": 41.6,
+      "min_rib_clearance_mm": -6.1749,
+      "min_to_skin_mm": 17.02,
+      "outside_silhouette_max_mm": 19.0066,
+      "visible_max_mm": 3.3698,
+      "worst_rib": "R10"
+     },
+     "tilt-sagittal-4.133deg": {
+      "all_gates_pass": false,
+      "cut_from_upper_after_facets_mm3": 0.0,
+      "departure_volume_ml": 24.6114,
+      "first_contact_after_facet_removal_deg": {
+       "negative": null,
+       "positive": null
+      },
+      "max_departure_mm": 37.85,
+      "max_outside_body_mm": 41.85,
+      "min_rib_clearance_mm": -6.1746,
+      "min_to_skin_mm": 16.6763,
+      "outside_silhouette_max_mm": 19.0066,
+      "visible_max_mm": 3.3781,
+      "worst_rib": "L10"
+     }
+    }
+   },
+   "sweep": {
+    "cut_from_upper_after_facets_mm3": 0.0,
+    "cut_from_upper_by_region_mm3": {
+     "lamina": 0.0,
+     "spinous": 0.0,
+     "transverse": 0.0
+    },
+    "facet_interference_upper_mm3": 0.75,
+    "facet_region_bone_upper_mm3": 587.5,
+    "first_contact_after_facet_removal_deg": {
+     "negative": null,
+     "positive": null
+    },
+    "first_contact_deg": {
+     "negative": -5.0,
+     "positive": null
+    },
+    "gap_at_0deg_after_facet_removal_mm": 1.5971,
+    "gap_at_0deg_mm": 0.718,
+    "lower_vertebrae": [
+     "T10",
+     "T11"
+    ],
+    "or_cut_from_lower_after_facets_mm3": 0.0,
+    "overlap_at_0deg_mm3": 0.0,
+    "per_angle": [
+     {
+      "angle_deg": -30.0,
+      "min_gap_after_facet_removal_mm": 1.314,
+      "min_gap_all_mm": 1.3106,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -29.0,
+      "min_gap_after_facet_removal_mm": 1.2881,
+      "min_gap_all_mm": 1.2715,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -28.0,
+      "min_gap_after_facet_removal_mm": 1.3791,
+      "min_gap_all_mm": 1.2185,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -27.0,
+      "min_gap_after_facet_removal_mm": 1.4909,
+      "min_gap_all_mm": 1.1558,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -26.0,
+      "min_gap_after_facet_removal_mm": 1.7133,
+      "min_gap_all_mm": 1.1075,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -25.0,
+      "min_gap_after_facet_removal_mm": 2.0394,
+      "min_gap_all_mm": 1.0688,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -24.0,
+      "min_gap_after_facet_removal_mm": 2.3863,
+      "min_gap_all_mm": 0.9888,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -23.0,
+      "min_gap_after_facet_removal_mm": 2.7132,
+      "min_gap_all_mm": 0.713,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -22.0,
+      "min_gap_after_facet_removal_mm": 3.0876,
+      "min_gap_all_mm": 0.5043,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -21.0,
+      "min_gap_after_facet_removal_mm": 3.4775,
+      "min_gap_all_mm": 0.3065,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -20.0,
+      "min_gap_after_facet_removal_mm": 3.8213,
+      "min_gap_all_mm": 0.0601,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -19.0,
+      "min_gap_after_facet_removal_mm": 4.0688,
+      "min_gap_all_mm": 0.1022,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -18.0,
+      "min_gap_after_facet_removal_mm": 4.3307,
+      "min_gap_all_mm": 0.1006,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -17.0,
+      "min_gap_after_facet_removal_mm": 4.477,
+      "min_gap_all_mm": 0.0558,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -16.0,
+      "min_gap_after_facet_removal_mm": 4.6245,
+      "min_gap_all_mm": 0.0896,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -15.0,
+      "min_gap_after_facet_removal_mm": 4.773,
+      "min_gap_all_mm": 0.0851,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -14.0,
+      "min_gap_after_facet_removal_mm": 4.6585,
+      "min_gap_all_mm": 0.0621,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -13.0,
+      "min_gap_after_facet_removal_mm": 4.5068,
+      "min_gap_all_mm": 0.0828,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.125
+     },
+     {
+      "angle_deg": -12.0,
+      "min_gap_after_facet_removal_mm": 4.3687,
+      "min_gap_all_mm": 0.0566,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.25
+     },
+     {
+      "angle_deg": -11.0,
+      "min_gap_after_facet_removal_mm": 4.2841,
+      "min_gap_all_mm": 0.16,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -10.0,
+      "min_gap_after_facet_removal_mm": 4.0328,
+      "min_gap_all_mm": 0.1949,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -9.0,
+      "min_gap_after_facet_removal_mm": 3.718,
+      "min_gap_all_mm": 0.2751,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -8.0,
+      "min_gap_after_facet_removal_mm": 3.3372,
+      "min_gap_all_mm": 0.2366,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -7.0,
+      "min_gap_after_facet_removal_mm": 2.9811,
+      "min_gap_all_mm": 0.2272,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -6.0,
+      "min_gap_after_facet_removal_mm": 2.6503,
+      "min_gap_all_mm": 0.2882,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -5.0,
+      "min_gap_after_facet_removal_mm": 2.3302,
+      "min_gap_all_mm": 0.4822,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -4.0,
+      "min_gap_after_facet_removal_mm": 2.0191,
+      "min_gap_all_mm": 0.6608,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -3.0,
+      "min_gap_after_facet_removal_mm": 1.7836,
+      "min_gap_all_mm": 0.7073,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -2.0,
+      "min_gap_after_facet_removal_mm": 1.6506,
+      "min_gap_all_mm": 0.774,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": -1.0,
+      "min_gap_after_facet_removal_mm": 1.5519,
+      "min_gap_all_mm": 0.766,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 0.0,
+      "min_gap_after_facet_removal_mm": 1.5971,
+      "min_gap_all_mm": 0.718,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 1.0,
+      "min_gap_after_facet_removal_mm": 1.7654,
+      "min_gap_all_mm": 0.7929,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 2.0,
+      "min_gap_after_facet_removal_mm": 2.0481,
+      "min_gap_all_mm": 0.9271,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 3.0,
+      "min_gap_after_facet_removal_mm": 2.4071,
+      "min_gap_all_mm": 1.0304,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 4.0,
+      "min_gap_after_facet_removal_mm": 2.8134,
+      "min_gap_all_mm": 1.1675,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 5.0,
+      "min_gap_after_facet_removal_mm": 3.2491,
+      "min_gap_all_mm": 1.2729,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 6.0,
+      "min_gap_after_facet_removal_mm": 3.7037,
+      "min_gap_all_mm": 1.2896,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 7.0,
+      "min_gap_after_facet_removal_mm": 4.171,
+      "min_gap_all_mm": 1.2493,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 8.0,
+      "min_gap_after_facet_removal_mm": 4.647,
+      "min_gap_all_mm": 1.2365,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 9.0,
+      "min_gap_after_facet_removal_mm": 4.6154,
+      "min_gap_all_mm": 1.1631,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 10.0,
+      "min_gap_after_facet_removal_mm": 4.5335,
+      "min_gap_all_mm": 1.0887,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 11.0,
+      "min_gap_after_facet_removal_mm": 4.4626,
+      "min_gap_all_mm": 1.0353,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 12.0,
+      "min_gap_after_facet_removal_mm": 4.3916,
+      "min_gap_all_mm": 0.996,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 13.0,
+      "min_gap_after_facet_removal_mm": 4.3462,
+      "min_gap_all_mm": 0.92,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 14.0,
+      "min_gap_after_facet_removal_mm": 4.3016,
+      "min_gap_all_mm": 0.9366,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 15.0,
+      "min_gap_after_facet_removal_mm": 4.2698,
+      "min_gap_all_mm": 0.883,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 16.0,
+      "min_gap_after_facet_removal_mm": 4.2577,
+      "min_gap_all_mm": 0.8487,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 17.0,
+      "min_gap_after_facet_removal_mm": 4.2165,
+      "min_gap_all_mm": 0.7942,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 18.0,
+      "min_gap_after_facet_removal_mm": 4.2075,
+      "min_gap_all_mm": 0.7913,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 19.0,
+      "min_gap_after_facet_removal_mm": 4.2207,
+      "min_gap_all_mm": 0.7329,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 20.0,
+      "min_gap_after_facet_removal_mm": 4.2677,
+      "min_gap_all_mm": 0.9662,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 21.0,
+      "min_gap_after_facet_removal_mm": 4.3161,
+      "min_gap_all_mm": 1.3121,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 22.0,
+      "min_gap_after_facet_removal_mm": 4.3828,
+      "min_gap_all_mm": 1.2597,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 23.0,
+      "min_gap_after_facet_removal_mm": 4.4766,
+      "min_gap_all_mm": 1.4018,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 24.0,
+      "min_gap_after_facet_removal_mm": 4.4484,
+      "min_gap_all_mm": 1.69,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 25.0,
+      "min_gap_after_facet_removal_mm": 4.2667,
+      "min_gap_all_mm": 1.9884,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 26.0,
+      "min_gap_after_facet_removal_mm": 4.0807,
+      "min_gap_all_mm": 2.0007,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 27.0,
+      "min_gap_after_facet_removal_mm": 3.969,
+      "min_gap_all_mm": 1.9175,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 28.0,
+      "min_gap_after_facet_removal_mm": 3.902,
+      "min_gap_all_mm": 1.8748,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 29.0,
+      "min_gap_after_facet_removal_mm": 3.8594,
+      "min_gap_all_mm": 1.8563,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     },
+     {
+      "angle_deg": 30.0,
+      "min_gap_after_facet_removal_mm": 3.7756,
+      "min_gap_all_mm": 1.8446,
+      "overlap_after_facet_removal_mm3": 0.0,
+      "overlap_all_mm3": 0.0
+     }
+    ],
+    "range_each_way_deg": 30.9,
+    "upper_vertebrae": [
+     "T8",
+     "T9"
+    ]
+   },
+   "upper_piece": "T9 and above"
+  }
+ },
+ "method": {
+  "contact_mm": 0.5,
+  "error_note": "meshes decimated to 2.0 mm: surfaces are good to about +/-1 mm; voxel and raster add +/-0.25 mm; all [design], chosen before results",
+  "facet_region_radius_mm": 8.0,
+  "hub_wall_mm": 3.0,
+  "mesh_decimation_mm": 2.0,
+  "outline_gap_bridged_mm": 2.0,
+  "outline_ray_deg": 3.0,
+  "outline_ray_step_mm": 0.25,
+  "rib_head_contact_mm": 3.0,
+  "silhouette_pixel_mm": 0.5,
+  "sleeve_margin_mm": 3.0,
+  "surface_sample_mm": 0.7,
+  "visible_tolerance_mm": 0.5,
+  "voxel_mm": 0.5
+ },
+ "ranking": [
+  {
+   "cut_from_upper_after_facets_mm3": 64.5,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T8/9",
+   "max_departure_mm": 11.0,
+   "min_rib_clearance_mm": -2.7052,
+   "option": "B1-6805x2-s45",
+   "rank": 1,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 82.0,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T7/8",
+   "max_departure_mm": 12.75,
+   "min_rib_clearance_mm": -5.7703,
+   "option": "B1-6905x2-s30",
+   "rank": 2,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 64.5,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T8/9",
+   "max_departure_mm": 13.0,
+   "min_rib_clearance_mm": -4.6295,
+   "option": "B1-6905x2-s30",
+   "rank": 3,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 82.0,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T7/8",
+   "max_departure_mm": 15.5,
+   "min_rib_clearance_mm": -6.0687,
+   "option": "B1-6805x2-s40",
+   "rank": 4,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 0.0,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T9/10",
+   "max_departure_mm": 17.25,
+   "min_rib_clearance_mm": -5.9086,
+   "option": "B1-6805x2-s50",
+   "rank": 5,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 0.0,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T9/10",
+   "max_departure_mm": 19.75,
+   "min_rib_clearance_mm": -8.4086,
+   "option": "B1-6905x2-s35",
+   "rank": 6,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 0.0,
+   "gates_passed": 2,
+   "kind": "two_bearing_shaft",
+   "level": "T9/10",
+   "max_departure_mm": 22.25,
+   "min_rib_clearance_mm": -10.9086,
+   "option": "B1-6906x2-s30",
+   "rank": 7,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 82.0,
+   "gates_passed": 2,
+   "kind": "thin_ring",
+   "level": "T7/8",
+   "max_departure_mm": 24.0,
+   "min_rib_clearance_mm": -6.1746,
+   "option": "B2-CSXA020",
+   "rank": 8,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 64.5,
+   "gates_passed": 2,
+   "kind": "thin_ring",
+   "level": "T8/9",
+   "max_departure_mm": 25.0,
+   "min_rib_clearance_mm": -6.1748,
+   "option": "B2-CSXA020",
+   "rank": 9,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 82.0,
+   "gates_passed": 2,
+   "kind": "thin_ring",
+   "level": "T7/8",
+   "max_departure_mm": 30.35,
+   "min_rib_clearance_mm": -6.1746,
+   "option": "B2-CSXA025",
+   "rank": 10,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 64.5,
+   "gates_passed": 2,
+   "kind": "thin_ring",
+   "level": "T8/9",
+   "max_departure_mm": 31.35,
+   "min_rib_clearance_mm": -6.1749,
+   "option": "B2-CSXA025",
+   "rank": 11,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 0.0,
+   "gates_passed": 2,
+   "kind": "thin_ring",
+   "level": "T9/10",
+   "max_departure_mm": 31.5,
+   "min_rib_clearance_mm": -6.175,
+   "option": "B2-CSXA020",
+   "rank": 12,
+   "visible_max_mm": 0.0
+  },
+  {
+   "cut_from_upper_after_facets_mm3": 0.0,
+   "gates_passed": 1,
+   "kind": "thin_ring",
+   "level": "T9/10",
+   "max_departure_mm": 37.85,
+   "min_rib_clearance_mm": -6.175,
+   "option": "B2-CSXA025",
+   "rank": 13,
+   "visible_max_mm": 3.2808
+  }
+ ],
+ "ranking_rule": "[design] most gates passed, then smallest max departure from the outline (0.1 mm bins), then largest rib clearance, then smallest cut for the full sweep",
+ "rib_topology": {
+  "L10": {
+   "front_gap_to_cartilage_mm": 0.0806,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T10": 0.4739,
+    "T9": 1.1175
+   }
+  },
+  "L11": {
+   "front_gap_to_cartilage_mm": 13.3022,
+   "front_joins_cartilage": false,
+   "head_touches_mm": {
+    "T11": 0.0738
+   }
+  },
+  "L12": {
+   "front_gap_to_cartilage_mm": 50.0918,
+   "front_joins_cartilage": false,
+   "head_touches_mm": {
+    "T12": 0.0889
+   }
+  },
+  "L5": {
+   "front_gap_to_cartilage_mm": 0.2362,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T5": 2.2185
+   }
+  },
+  "L6": {
+   "front_gap_to_cartilage_mm": 0.1658,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T5": 1.6658,
+    "T6": 0.9592
+   }
+  },
+  "L7": {
+   "front_gap_to_cartilage_mm": 0.1619,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T6": 1.5657,
+    "T7": 0.4842
+   }
+  },
+  "L8": {
+   "front_gap_to_cartilage_mm": 0.348,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T7": 1.6234,
+    "T8": 0.2137
+   }
+  },
+  "L9": {
+   "front_gap_to_cartilage_mm": 0.2508,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T8": 0.8764,
+    "T9": 0.1712
+   }
+  },
+  "R10": {
+   "front_gap_to_cartilage_mm": 0.4756,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T10": 0.2255,
+    "T9": 0.815
+   }
+  },
+  "R11": {
+   "front_gap_to_cartilage_mm": 14.2077,
+   "front_joins_cartilage": false,
+   "head_touches_mm": {
+    "T11": 0.0822
+   }
+  },
+  "R12": {
+   "front_gap_to_cartilage_mm": 51.1416,
+   "front_joins_cartilage": false,
+   "head_touches_mm": {
+    "T12": 0.1863
+   }
+  },
+  "R5": {
+   "front_gap_to_cartilage_mm": 0.17,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T4": 1.314,
+    "T5": 0.1247
+   }
+  },
+  "R6": {
+   "front_gap_to_cartilage_mm": 0.1269,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T5": 0.46,
+    "T6": 0.0839
+   }
+  },
+  "R7": {
+   "front_gap_to_cartilage_mm": 0.1044,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T6": 1.5981,
+    "T7": 0.0338
+   }
+  },
+  "R8": {
+   "front_gap_to_cartilage_mm": 0.1539,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T7": 0.3857,
+    "T8": 0.1326
+   }
+  },
+  "R9": {
+   "front_gap_to_cartilage_mm": 0.0671,
+   "front_joins_cartilage": true,
+   "head_touches_mm": {
+    "T8": 0.5339,
+    "T9": 0.1638
+   }
+  }
+ },
+ "schema": "dg-007-twist-fit/1"
+}
