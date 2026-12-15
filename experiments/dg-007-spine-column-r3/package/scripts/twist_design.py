@@ -96,6 +96,28 @@ C = {
     },
     "stress_rule": "factored von Mises <= yield / 1.5 [design, the ticket's peak rule for the print applied to metal]",
     "thorax_slices": 400,             # [design]
+    "grid_step_mm": 2.0,              # brief: axis grid in 2 mm steps
+    "grid_front_fraction": 5.0 / 6.0,  # [design] grid ends at the middle of the body's front third (posterior rim + 5/6 depth)
+    "moving_below": {"T7/8": "T9/10", "T8/9": "T9/10", "T9/10": "T10/11"},   # first moving level below the block for each joint level
+    "facet_pad_area_rule": "[design] pi/4 x the two largest facet patch extents (levels.json local.facets.<side>.patch_extent_mm)",
+    "facet_running_fit_play_mm": 0.1,  # round 2 [design] closed facet clearance (same as facet_running_fit_mm)
+    "mu_pad": 0.3,                    # upper end of UHMW-PE on steel 0.15 to 0.3 (materials.json uhmw_pe mu_dynamic_steel, fetch-summary); PETG
+                                      # on PETG unsourced, taken the same [design]
+    "mu_pom": 0.35,                   # upper end of POM-H on steel 0.2 to 0.35 (materials.json pom_h, fetch-summary)
+    "dome_bore_mm": 13.0,             # lead column centre passage (conventions: 16 x 13 tube)
+    "cup_wall_mm": 3.0,               # round 3 detail: POM cup 3 mm (detail_tables.md, '3 mm cup')
+    "key_slot_clearance_mm": 0.05,    # [design] milled slot running clearance for the dome key
+    "spring_rod_free_mm": 10.0,       # [design] guide-rod overhang carrying the side load of a spring unit used as a torque link
+    "steel_rod_allow_mpa": 655.0 / 1.5,  # 4140 Q&T yield 655 MPa (materials.json shaft_steels, unsourced) / 1.5 [design]
+    "rod_clearance_mm": 0.05,         # [design] guide-rod running clearance in its bush
+    "facet_face_max_mm": 12.0,        # [design] largest square stop face at a facet position: the bone's facet patches are 6 to 17 mm
+                                      # (levels.json patch_extent_mm); a face up to 12 x 12 mm is a local change of the printed facet
+    "sheaf_d_mm": [10.0, 12.0],       # round 3 detail_tables.md section 5: 10 mm passes round 2's centre route; 12 mm needs a 15 mm bore
+    "sheaf_bore_needed_mm": {"10.0": 13.0, "12.0": 15.0},
+    "cable_twist_rating_deg_per_m": 180.0,  # typical torsion rating of a robot cable, +/-180 deg per m (unsourced recall); to be read from
+                                            # the chosen cable's data sheet
+    "preload_n": [50.0, 100.0],       # [design] light axial preload of the pair by a wave spring on the floating outer ring (unsourced practice)
+    "stop_overtravel_note": "stop 2 deg beyond the design range [design]",
     "rib_attach_note": ("rib k's head articulates with the bodies of T(k-1) and Tk for k = 2..9, rib 10 mostly with T10, ribs 11 and 12 with "
                         "their own vertebra; ribs 1 to 7 reach the sternum, 8 to 10 the costal margin through cartilage, 11 and 12 float "
                         "(textbook anatomy, unsourced recall)"),
@@ -285,9 +307,29 @@ def facet_fit(geo, name):
             "facets": sides, "points_ap_ml": P}
 
 
+def body_band(geo, name, arc_ap):
+    """The band the literature supports (White and Panjabi Fig. 2-20: inside the vertebral body near its centre): the body's ap extent at
+    this level, the mean of the two endplates' posterior and anterior rims (levels.json endplates). The design grid runs from the facet-arc
+    centre forward in C['grid_step_mm'] steps to the middle of the body's front third (posterior + 5/6 depth) [design], at ml 0."""
+    ep = geo.raw[name]["endplates"]
+    post = float(np.mean([e["posterior_ap_mm"] for e in (ep["upper"], ep["lower"]) if e]))
+    ant = float(np.mean([e["anterior_ap_mm"] for e in (ep["upper"], ep["lower"]) if e]))
+    depth = ant - post
+    end = post + C["grid_front_fraction"] * depth
+    aps = []
+    a = arc_ap
+    while a <= end + 1e-9:
+        aps.append(round(a, 4))
+        a += C["grid_step_mm"]
+    return {"posterior_ap_mm": post, "anterior_ap_mm": ant, "depth_mm": depth, "half_depth_mm": depth / 2, "mid_ap_mm": (ant + post) / 2,
+            "grid_end_ap_mm": end, "grid_ap_mm": aps,
+            "arc_centre_in_band": bool(post < arc_ap < ant),
+            "arc_centre_ahead_of_mid_mm": arc_ap - (ant + post) / 2}
+
+
 def axis_block(geo):
     fits = {n: facet_fit(geo, n) for n in FIT_LEVELS}
-    unc_mm = max(max(f["methods_distance_mm"], f["circle_residual_mm"]) for f in fits.values())
+    unc_mm = max(max(f["methods_distance_mm"], f["circle_residual_mm"]) for f in fits.values())   # method spread (reported, not an uncertainty)
     out = {}
     for i, n in enumerate(FIT_LEVELS):
         f = fits[n]
@@ -300,6 +342,13 @@ def axis_block(geo):
                   "angle_to_neighbours_deg": [angle_deg(geo.N[n], v) for v in nb],
                   "sagittal_tilt_deg": math.degrees(math.atan2(-geo.N[n][0], geo.N[n][1])),
                   "axis_point": geo.glob(n, [f["circle_centre_ap_ml_mm"][0], 0.0, f["circle_centre_ap_ml_mm"][1]])}
+        band = body_band(geo, n, float(f["circle_centre_ap_ml_mm"][0]))
+        grid = [{"id": "arc", "ap_mm": float(f["circle_centre_ap_ml_mm"][0]), "ml_mm": float(f["circle_centre_ap_ml_mm"][1]),
+                 "axis_point_mm": out[n]["axis_point"], "note": "facet-arc centre (nominal, its own ml)"}]
+        for a in band["grid_ap_mm"]:
+            grid.append({"id": f"ap{a:+.1f}", "ap_mm": a, "ml_mm": 0.0, "axis_point_mm": geo.glob(n, [a, 0.0, 0.0])})
+        out[n]["band"] = band
+        out[n]["grid"] = grid
     unc_deg = max(max([o["angle_to_body_line_deg"]] + o["angle_to_neighbours_deg"]) for o in out.values())
     return out, unc_mm, unc_deg
 
@@ -437,6 +486,20 @@ class LoadModel:
                                  "ap": vec_to_thorax_local(self.tm, geo.AP[name]), "ml": vec_to_thorax_local(self.tm, geo.ML[name])}
         self.levels["tj"] = {"P": np.array([0.0, 0.0, -L]), "n": np.array([0.0, 0.0, 1.0]), "ap": np.array([1.0, 0.0, 0.0]),
                              "ml": np.array([0.0, -1.0, 0.0])}
+        # the axis grid (same direction, point moved in the disc plane) and the moving levels below the block (whole thorax above them;
+        # their points and normals are carried rigidly with the thorax frame [design]: the column below is taken in its rest shape)
+        self.grid_keys, self.lower_keys = [], []
+        for name in LEVELS:
+            for g in axis[name].get("grid", []):
+                k = f"{name}@{g['id']}"
+                self.levels[k] = {"P": to_thorax_local(self.tm, g["axis_point_mm"]), "n": self.levels[name]["n"],
+                                  "ap": self.levels[name]["ap"], "ml": self.levels[name]["ml"]}
+                self.grid_keys.append(k)
+        for name in ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"]:
+            k = "low:" + name
+            self.levels[k] = {"P": to_thorax_local(self.tm, geo.c[name]), "n": vec_to_thorax_local(self.tm, geo.N[name]),
+                              "ap": vec_to_thorax_local(self.tm, geo.AP[name]), "ml": vec_to_thorax_local(self.tm, geo.ML[name])}
+            self.lower_keys.append(k)
 
     def mass_above(self, zcut):
         return float(self.slice_m[self.slice_z > zcut].sum())
@@ -530,9 +593,10 @@ class LoadModel:
 def compute_loads(lm):
     """Per level: envelopes of every component over all static holds and move frames, the per-case wrenches (for bearing sizing),
     and the cross-check at tj."""
-    keys = LEVELS + ["T12/L1"]
+    keys = LEVELS + ["T12/L1"] + lm.grid_keys + lm.lower_keys
     store = {k: [] for k in keys}
     store_whole = {k: [] for k in keys}
+    whole_only = set(lm.lower_keys)
     check_static = []
     check_move = {}
     for meta, art, q, qd, qdd in lm.cases():
@@ -552,6 +616,8 @@ def compute_loads(lm):
             lv = lm.levels[name]
             zc = lv["P"][2]
             for whole, sink in ((False, store), (True, store_whole)):
+                if name in whole_only and not whole:
+                    continue
                 F, M, R = lm.wrench(st, lv["P"], zc, whole_thorax=whole)
                 comp = lm.level_components(F, M, R, lv)
                 sink[name].append((meta, comp))
@@ -793,6 +859,290 @@ def logistics(geo, axis, rng):
     return out
 
 
+MOVING = ["T9/10", "T10/11", "T11/12", "T12/L1", "L1/2", "L2/3", "L3/4", "L4/5", "L5/S1"]
+
+
+def lower_twist_torques(store_whole, walk):
+    """Factored twist about each moving level's own disc normal: max over every hold and move frame of |M . n_k| x 1.5, the wrench of
+    everything above level k (whole thorax and its bodies; abdominal mass between tj and the level not counted) about that level's disc
+    centre, with the column below carried rigidly in its rest shape in the thorax frame [design]."""
+    out = {}
+    for name in MOVING:
+        rows = store_whole["low:" + name]
+        i = max(range(len(rows)), key=lambda j: abs(rows[j][1]["twist_nm"]))
+        meta, comp = rows[i]
+        out[name] = {"twist_unfactored_nm": abs(comp["twist_nm"]), "twist_factored_nm": abs(comp["twist_nm"]) * C["load_factor"],
+                     "governing_case": {k: v for k, v in meta.items() if k not in ("file_tj", "file_peak_tj")},
+                     "walking_twist_nm": walk["tj_ax"]["abs_peak_p95_nm"]}
+    return out
+
+
+def anti_twist(geo, torques, first_moving, drive_nm, n_joint):
+    """Three ways to keep the column below from twisting, per moving level, with real facet positions (levels.json, round 2):
+    (a) facets as torque stops at a running fit, printed, with a UHMW pad, with a metal pad; (b) a key pin between dome and cup; (c) the
+    posterior spring units as torque links (springs.json recommended set positions). Play each leaves and the friction torque it adds to
+    forward/back and side bend when the twist torque is on."""
+    import spinelib as SL
+    petg_peak = SL.petg_short_term_mpa() / 1.5
+    petg_long = SL.petg_allowable_mpa()
+    mats = load(DATA / "materials.json")["materials"]
+    uhmw = mats["uhmw_pe"]["props"]["compressive_stress_2pct_mpa"]["value"]
+    al_brg = mats["al_6061_t6"]["props"]["bearing_yield_mpa"]["value"] / 1.5
+    pom_c = mats["pom_c"]["props"]["compressive_strength_mpa"]["value"] / 1.5
+    det = load(DATA / "detail.json")["pivot_fit"]["levels"]
+    piv = {d["level"]: d["chosen"]["ap_mm"] for d in det}
+    sp = load(DATA / "springs.json")["recommended"]["set"]
+    levels = MOVING[MOVING.index(first_moving):]
+    rows = {}
+    for name in levels:
+        proj = drive_nm * abs(float(np.dot(unit(n_joint), geo.N[name])))
+        Tnm = max(torques[name]["twist_factored_nm"], proj)
+        T = Tnm * 1000
+        Tw = torques[name]["walking_twist_nm"] * 1000
+        f = geo.raw[name]["local"]["facets"]
+        pap = piv.get(name, 0.0)
+        fac = {}
+        for side in ("left", "right"):
+            m = f[side]["mid_local"]
+            r = math.hypot(m[0] - pap, m[2])
+            r3 = math.sqrt((m[0] - pap) ** 2 + m[1] ** 2 + m[2] ** 2)
+            ext = sorted(f[side]["patch_extent_mm"])[-2:]
+            fac[side] = {"lever_mm": r, "dist_to_pivot_mm": r3, "area_mm2": math.pi / 4 * ext[0] * ext[1]}
+        r_eff = min(v["lever_mm"] for v in fac.values())
+        area = min(v["area_mm2"] for v in fac.values())
+        Ff = T / (2 * r_eff)
+        p = Ff / area
+        play = math.degrees(C["facet_running_fit_play_mm"] / r_eff)
+        d_b = max(v["dist_to_pivot_mm"] for v in fac.values())
+        need = {"printed": Ff / petg_peak, "uhmw": Ff / uhmw, "metal_backing": Ff / petg_peak}
+        side = {k: math.sqrt(v) for k, v in need.items()}
+        a = {"lever_mm": r_eff, "contact_area_mm2": area, "force_per_facet_n": Ff, "pressure_mpa": p,
+             "print_peak_allow_mpa": petg_peak, "uhmw_pad_allow_mpa": uhmw, "metal_pad_allow_mpa": al_brg,
+             "area_needed_mm2": need, "square_side_needed_mm": side, "face_max_mm": C["facet_face_max_mm"],
+             "printed_passes": side["printed"] <= C["facet_face_max_mm"], "uhmw_passes": side["uhmw"] <= C["facet_face_max_mm"],
+             "metal_pad_passes": side["metal_backing"] <= C["facet_face_max_mm"] and Ff / area <= al_brg,
+             "natural_patch_passes": {"printed": p <= petg_peak, "uhmw": p <= uhmw},
+             "walking_pressure_on_needed_uhmw_face_mpa": Tw / (2 * r_eff) / need["uhmw"], "walking_print_long_term_allow_mpa": petg_long,
+             "play_each_way_deg": play,
+             "bend_friction_nm_at_factored_twist": 2 * C["mu_pad"] * Ff * d_b / 1000,
+             "bend_friction_nm_walking": 2 * C["mu_pad"] * Tw / (2 * r_eff) * d_b / 1000,
+             "pivot_ap_mm": pap, "facets": fac}
+        # (b) key pin on the dome's lateral equator in a meridional slot of the cup
+        Fk = T / C["dome_r_mm"]
+        dpin = math.sqrt(4 * Fk / (math.pi * C["key_pin_shear_allow_mpa"]))
+        wall = C["dome_r_mm"] - C["dome_bore_mm"] / 2
+        b = {"pin_force_n": Fk, "pin_d_needed_mm": dpin, "dome_wall_at_equator_mm": wall, "engagement_needed_mm": 1.5 * dpin,
+             "pin_fits_dome_wall": 1.5 * dpin <= wall,
+             "pom_slot_pressure_mpa": Fk / (dpin * C["cup_wall_mm"]), "pom_allow_mpa": pom_c,
+             "pom_slot_passes": Fk / (dpin * C["cup_wall_mm"]) <= pom_c,
+             "play_each_way_deg": math.degrees(C["key_slot_clearance_mm"] / C["dome_r_mm"]),
+             "side_bend_friction_nm_at_factored_twist": C["mu_pom"] * Fk * C["dome_r_mm"] / 1000}
+        b["passes"] = b["pin_fits_dome_wall"] and b["pom_slot_passes"]
+        # (c) spring units as torque links: the two transverse units carry the twist as a couple through their guide rods
+        s = sp.get(name, {})
+        tr = s.get("transverse", {})
+        rt = math.hypot(tr.get("ap_mm", 0.0), tr.get("r_mm", 0.0)) if tr else None
+        if rt:
+            Fr = T / (2 * rt)
+            drod = (32 * Fr * C["spring_rod_free_mm"] / (math.pi * C["steel_rod_allow_mpa"])) ** (1 / 3)
+            c = {"lever_mm": rt, "rod_side_force_n": Fr, "rod_d_needed_mm": drod,
+                 "play_each_way_deg": math.degrees(C["rod_clearance_mm"] / rt),
+                 "bend_friction_nm_at_factored_twist": 2 * C["mu_pad"] * Fr * rt / 1000,
+                 "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple"}
+        else:
+            c = {"lever_mm": None, "note": "no spring unit at this level in springs.json recommended set"}
+        rows[name] = {"twist_factored_nm": torques[name]["twist_factored_nm"], "drive_torque_projected_nm": proj, "design_torque_nm": Tnm,
+                      "a_facets": a, "b_dome_key": b, "c_spring_links": c}
+    tot = {"a_play_each_way_deg": sum(r["a_facets"]["play_each_way_deg"] for r in rows.values()),
+           "b_play_each_way_deg": sum(r["b_dome_key"]["play_each_way_deg"] for r in rows.values()),
+           "c_play_each_way_deg": sum(r["c_spring_links"].get("play_each_way_deg", 0.0) for r in rows.values()),
+           "a_printed_all_pass": all(r["a_facets"]["printed_passes"] for r in rows.values()),
+           "a_uhmw_all_pass": all(r["a_facets"]["uhmw_passes"] for r in rows.values()),
+           "a_metal_all_pass": all(r["a_facets"]["metal_pad_passes"] for r in rows.values()),
+           "b_all_pass": all(r["b_dome_key"]["passes"] for r in rows.values()),
+           "a_worst_uhmw_side_mm": max(r["a_facets"]["square_side_needed_mm"]["uhmw"] for r in rows.values()),
+           "a_worst_pressure_mpa": max(r["a_facets"]["pressure_mpa"] for r in rows.values()),
+           "a_worst_bend_friction_nm": max(r["a_facets"]["bend_friction_nm_at_factored_twist"] for r in rows.values()),
+           "a_worst_walking_bend_friction_nm": max(r["a_facets"]["bend_friction_nm_walking"] for r in rows.values()),
+           "b_worst_pom_slot_mpa": max(r["b_dome_key"]["pom_slot_pressure_mpa"] for r in rows.values()),
+           "c_worst_rod_d_mm": max((r["c_spring_links"].get("rod_d_needed_mm") or 0.0) for r in rows.values())}
+    # recommendation [design, rule fixed first]: the first that passes its strength checks at every level, in the order of least play
+    # added: metal-padded facets (also the bend stops' faces), UHMW-padded facets, printed facets; the dome key only if it passes; the
+    # spring links never alone (die springs have no shear stiffness, the guide rods add a sliding bush per unit)
+    if tot["b_all_pass"] and tot["b_play_each_way_deg"] < tot["a_play_each_way_deg"]:
+        pick = "b_dome_key"
+    elif tot["a_uhmw_all_pass"]:
+        pick = "a_facets_uhmw_pad"
+    elif tot["a_metal_all_pass"]:
+        pick = "a_facets_metal_pad"
+    elif tot["a_printed_all_pass"]:
+        pick = "a_facets_printed"
+    else:
+        pick = None
+    return {"levels": rows, "totals": tot, "recommended": pick, "first_moving_level": first_moving,
+            "rule": "[design, fixed before the numbers] the dome key if it passes and leaves less play; else facet stop faces with a "
+                    "replaceable UHMW pad (part C's stop-pad family, no metal-on-print fretting), then a metal pad, then bare print, the first "
+                    "whose needed face (force / allowable) is a square no larger than facet_face_max_mm at every level; spring links not alone "
+                    "(die springs have no shear stiffness; a loaded guide rod adds sliding friction to the bend springs, a G2 risk)",
+            "allowables": {"petg_peak_mpa": petg_peak, "petg_long_term_mpa": petg_long, "uhmw_2pct_mpa": uhmw, "al_bearing_yield_over_1_5_mpa": al_brg,
+                           "pom_c_compressive_over_1_5_mpa": pom_c,
+                           "tags": "PETG: round 2 targets via spinelib (fetch-summary there); UHMW, 6061, POM-C: materials.json (fetch-summary)"},
+            "round2_reference": "round 2: open junction facets allow up to 6.6 deg under 16.9 N m (ticket)"}
+
+
+def s0_at(rows, b, s):
+    """Worst-case s0 of a pair of bearing b at spacing s (mm) on the case rows (factored)."""
+    h1 = (b["B"] / 2 + C["gap_plane_mm"]) / 1000.0
+    h2 = h1 + s / 1000.0
+    worst = None
+    for meta, comp in rows:
+        r1, r2, fa, _, _ = reactions(comp, h1, h2, C["load_factor"])
+        s0 = b["C0_r_kn"] * 1000 / max(p0_ball(r1, fa), r2)
+        if worst is None or s0 < worst[0]:
+            worst = (s0, r1, r2)
+    return {"s0": worst[0], "r_lower_n": worst[1], "r_upper_n": worst[2]}
+
+
+def grid_eval(name, ax, store, store_whole, options, cat, iv, total, geo, nominal_env):
+    """Loads, bearing s0 and the chest's path for each axis point on the grid (same direction)."""
+    out = []
+    for g in ax[name]["grid"]:
+        k = f"{name}@{g['id']}"
+        rows = store[k] + store_whole[k]
+        env = envelope(store[k])
+        fac = factored(env)
+        bs = {}
+        for o in options:
+            if o["kind"] != "two_bearing_shaft":
+                continue
+            b = cat[o["bearings"][0]["designation"]]
+            s = o["bearings"][1]["centre_above_joint_mm"] - o["bearings"][0]["centre_above_joint_mm"]
+            bs[o["id"]] = s0_at(rows, b, s)
+        pts = {n: ax[n]["axis_point"] for n in FIT_LEVELS}
+        pts[name] = np.asarray(g["axis_point_mm"], float)
+        mv = motion_compare(geo, iv, name, total, pts)
+        out.append({"id": g["id"], "ap_mm": g["ap_mm"], "ml_mm": g["ml_mm"], "axis_point_mm": g["axis_point_mm"],
+                    "bend_resultant_factored_nm": fac["bend_resultant_nm"], "twist_factored_nm": fac["twist_nm"],
+                    "bend_change_vs_arc_nm": fac["bend_resultant_nm"] - nominal_env["bend_resultant_nm"],
+                    "twist_change_vs_arc_nm": fac["twist_nm"] - nominal_env["twist_nm"],
+                    "s0_by_option": bs, "shoulder_off_human_mm": max(mv["shoulder_diff_mm"].values()),
+                    "spinous_off_human_max_mm": mv["spinous_diff_max_mm"], "shoulder_travel_human_mm": mv["shoulder_travel_human_mm"]})
+    return out
+
+
+def t9_10_cost():
+    """What a joint at T9/10 costs the bend: the level's in-vivo range and V1 share, and per record 0049 hold the degrees the other
+    eight levels must take instead (share x the hold's bend) and the factor on their angles."""
+    rom = load(DATA / "rom.json")
+    iv = rom["in_vivo"]
+    sh = rom["shares"]["moving_column"]
+    tg = rom["v1_target"]
+    fe_col = sum(iv["fe_total_deg"][k]["value"] for k in MOVING)
+    lb_col = sum(iv["lb_each_way_deg"][k]["value"] for k in MOVING)
+    art = load(REPO / "sim" / "benchmarks" / "spine_articulation.json")["static"]["cases"]
+    holds = {}
+    for c in art:
+        key = (c["theta_deg"], c["lat_deg"])
+        if key in holds or (c["theta_deg"] == 0 and c["lat_deg"] == 0):
+            continue
+        flex = max(c["theta_deg"], 0.0)
+        ext = max(-c["theta_deg"], 0.0)
+        side = abs(c["lat_deg"])
+        moved = flex * sh["flex"]["T9/10"] + ext * sh["ext"]["T9/10"] + side * sh["lb"]["T9/10"]
+        holds[f"theta {c['theta_deg']:g} lat {c['lat_deg']:g}"] = {"t9_10_share_deg": moved}
+    worst = max(holds.items(), key=lambda kv: kv[1]["t9_10_share_deg"])
+    return {"fe_total_lost_deg": iv["fe_total_deg"]["T9/10"]["value"], "lb_each_way_lost_deg": iv["lb_each_way_deg"]["T9/10"]["value"],
+            "ar_each_way_in_vivo_deg": iv["ar_each_way_deg"]["T9/10"]["value"],
+            "fe_share_of_moving_column": iv["fe_total_deg"]["T9/10"]["value"] / fe_col,
+            "lb_share_of_moving_column": iv["lb_each_way_deg"]["T9/10"]["value"] / lb_col,
+            "shares_v1": {k: sh[k]["T9/10"] for k in ("flex", "ext", "lb")},
+            "v1_target_flex_ext_deg": [tg["flex_deg"]["T9/10"]["value"] if "flex_deg" in tg else None,
+                                       tg["ext_deg"]["T9/10"]["value"] if "ext_deg" in tg else None],
+            "remaining_levels_angle_factor": {k: 1 / (1 - sh[k]["T9/10"]) for k in ("flex", "ext", "lb")},
+            "holds": holds, "worst_hold": worst[0], "worst_hold_deg_moved_to_other_levels": worst[1]["t9_10_share_deg"],
+            "n_holds": len(holds),
+            "what_changes": "a joint at T9/10 is at the block's lower boundary, not inside it: the lower piece is T10, the bend tendons anchor "
+                            "on T10, and the T9/10 pivot no longer bends: the moving column drops from 9 to 8 bending levels"}
+
+
+def drive_block(twist_f_nm, walk, rng, bore, shaft_len_above_mm):
+    """What the drive must connect to. The room around the shaft top and the lower flange comes from twist_fit (drive_room)."""
+    out = {"factored_torque_nm": twist_f_nm, "walking_torque_p95_nm": walk["tj_ax"]["abs_peak_p95_nm"],
+           "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
+           "angle_each_way_deg": rng["design_range_each_way_deg"], "stop_deg": rng["stop_deg"],
+           "stop_radius_mm": C["stop_radius_mm"], "stop_force_n": twist_f_nm * 1000 / C["stop_radius_mm"],
+           "radius_force_table": [{"radius_mm": r, "tangential_force_n": twist_f_nm * 1000 / r} for r in (15, 20, 25, 30, 40, 50)],
+           "reaction_path": "actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft "
+                            "clamp in the lower piece -> the column below (anti-twist) -> pelvis",
+           "stop": "a lug on a collar clamped to the shaft top (lower piece) against two faces milled in the housing sleeve (upper piece), at "
+                   f"{C['stop_radius_mm']:g} mm, with UHMW or urethane pads"}
+    tw = 2 * rng["stop_deg"]
+    out["sheaf"] = {"bore_mm": bore, "passes_10mm": bore >= C["sheaf_bore_needed_mm"]["10.0"], "passes_12mm": bore >= C["sheaf_bore_needed_mm"]["12.0"],
+                    "shaft_length_above_clamp_mm": shaft_len_above_mm,
+                    "twist_deg_per_mm_each_way": rng["stop_deg"] / shaft_len_above_mm,
+                    "twist_deg_per_m_each_way": 1000 * rng["stop_deg"] / shaft_len_above_mm,
+                    "rating_deg_per_m_unsourced": C["cable_twist_rating_deg_per_m"],
+                    "free_length_needed_mm": 1000 * rng["stop_deg"] / C["cable_twist_rating_deg_per_m"],
+                    "total_swing_deg": tw,
+                    "rule": "the sheaf is clamped at the shaft foot (lower piece) and where it leaves the shaft top into the block (upper); all "
+                            "the twist sits on the length between; to meet a +/-180 deg per m rating (unsourced) the clamps must be that far apart"}
+    out["sheaf"]["passes_rating_over_shaft"] = out["sheaf"]["twist_deg_per_m_each_way"] <= C["cable_twist_rating_deg_per_m"]
+    return out
+
+
+def buildable(b, spacing, bore, rows, walk):
+    """The shaft and bearings as buildable parts (no lathe). Fits: maker-style tables (tags beside)."""
+    shop = load(DATA / "materials.json")["shop"]["capability_assumed_now"]
+    mill_bore = shop["interpolated_bore_dia_mm"]["value"]
+    mill_round = shop["bore_roundness_mm"]["value"]
+    # ISO 286 deviations at 37 mm (30-50 mm band) and 25 mm (18-30 mm band), micrometres: recalled (unsourced)
+    fits = {"housing_N7_um": [-33, -8], "housing_M7_um": [-25, 0], "housing_K7_um": [-18, 7], "housing_J7_um": [-11, 14],
+            "shaft_g6_um": [-20, -7], "shaft_h6_um": [-13, 0], "shaft_k5_um": [2, 11]}
+    band_n7 = (fits["housing_N7_um"][1] - fits["housing_N7_um"][0]) / 1000
+    st = C["materials"]["steel C45 (normalised)"]
+    sc = shaft_check(rows, b, spacing, bore, st, walk=walk)
+    sc["stress_passes"] = sc["vm_mpa"] <= sc["allow_mpa"]
+    sc["misalignment_passes"] = sc["misalignment_arcmin"] <= C["dgbb_misalignment_arcmin"]
+    return {
+        "load_regime": "the shaft is fixed to the lower piece and the upper body's moment (lean and side bend) keeps its direction in the lower "
+                       "piece's frame, so the inner rings see a stationary load and the outer rings (housing, upper piece) a load that turns "
+                       "over them through +/-32.9 deg: rotating outer ring load, oscillating",
+        "maker_fits": {"housing": "N7 for a rotating outer ring under ordinary load, M7 under small or variable load; K7 or J7 when the load "
+                                  "direction is indeterminate (fetch-summary: ISO-type housing table on help.autodesk.com Inventor 'Radial "
+                                  "Bearing Housing Bore Tolerances')",
+                       "shaft": "g6 or h6 for a stationary inner ring load (unsourced recall of the maker tables)",
+                       "deviations_um": fits, "deviations_tag": "unsourced (ISO 286 values recalled)"},
+        "mill": {"interpolated_bore_pm_mm": mill_bore, "roundness_mm": mill_round, "source": "adr-0024 D2 (materials.json shop, primary)",
+                 "n7_band_mm": band_n7, "mill_band_mm": 2 * mill_bore, "mill_holds_n7": 2 * mill_bore <= band_n7,
+                 "roundness_vs_band": mill_round / band_n7},
+        "housing_remedy": {"chosen": "clearance bore 37.00 to 37.06 mm (nominal +0.03, +/-0.03) with an anaerobic bearing retainer, outer rings "
+                                     "clamped axially between a milled shoulder and a screwed cover; this is adr-0024 D3's own seat rule "
+                                     "('clearance fit plus anaerobic retainer')",
+                           "bore_mm": [37.0, 37.06], "bearing_od_tolerance_um_unsourced": [-11, 0],
+                           "clearance_range_mm": [37.0 - 37.0, 37.06 - (37.0 - 0.011)],
+                           "alternative": "a bought tolerance ring in a milled groove (no compound, removable); needs a groove and about "
+                                          "0.2 to 0.5 mm radial gap (unsourced)",
+                           "g3_reading": "G3 forbids a bonded or sealed per-level assembly; the twist joint is one joint, not a per-level assembly, so "
+                                         "the retainer is outside G3's words but is a bond: for Joe"},
+        "shaft": {"route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length "
+                           "with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
+                  "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm",
+                  "od_mm": b["d"], "bore_mm": bore, "bore_note": "16 mm [design]; catalogue hollow-shaft bores at 25 mm OD not read (unsourced); 15 mm "
+                                                                 "is the least that passes a 12 mm sheaf (detail_tables.md section 5)",
+                  "check_steel": sc},
+        "axial": {"lower_bearing": "located: inner ring on a shaft retaining ring (DIN 471, 25 mm), outer ring between the sleeve shoulder and "
+                                   "the screwed cover; takes all the axial load",
+                  "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring",
+                  "preload_n": C["preload_n"], "preload_note": "a light preload through the wave spring removes the pair's radial play so "
+                                                              "the block does not nod on the shaft (unsourced practice)"},
+        "sealing": "6805-2RS (rubber seals both sides; same boundary dimensions; ratings row not read for the 2RS variant: unsourced)",
+        "custom_parts_routes": {"sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup "
+                                                "position +/-0.05 mm)",
+                                "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
+                                "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"},
+    }
+
+
 def lower_lock(rng, f_twist_nm):
     """How the column below is kept from twisting: three ways, numbers."""
     T = f_twist_nm * 1000  # N mm, factored
@@ -833,9 +1183,29 @@ def provisional_options(name, ax, b_rows):
     return opts
 
 
+def axis_statement(ax):
+    out = {"nominal": "the facet-arc centre: consistent with White and Panjabi Fig. 2-20 (thoracic axial-rotation axis inside the vertebral "
+                      "body near its centre; schematic, no dimensions)",
+           "supported_band": "anywhere inside the vertebral body in ap (the literature gives no coordinate); half-depth per level below",
+           "position_is_a_design_choice": "one joint cannot copy the distributed human twist; its position within the band is chosen in "
+                                          "twist_fit.py by a rule stated before the grid results (twist_choice.json axis_rule)",
+           "method_spread_note": "the 11.7 to 17.2 mm gap between the facet-arc and facet-normal centres is the spread of two geometric "
+                                 "methods on noisy mesh normals, not a measured uncertainty; it is kept only as a number",
+           "levels": {}}
+    for n in LEVELS:
+        b = ax[n]["band"]
+        f = ax[n]["fit"]
+        out["levels"][n] = {"arc_centre_ap_mm": float(f["circle_centre_ap_ml_mm"][0]), "arc_centre_ml_mm": float(f["circle_centre_ap_ml_mm"][1]),
+                            "body_posterior_ap_mm": b["posterior_ap_mm"], "body_anterior_ap_mm": b["anterior_ap_mm"],
+                            "body_half_depth_mm": b["half_depth_mm"], "arc_centre_ahead_of_body_mid_mm": b["arc_centre_ahead_of_mid_mm"],
+                            "arc_centre_in_band": b["arc_centre_in_band"], "grid_ap_mm": b["grid_ap_mm"]}
+    return out
+
+
 def level_entry(name, geo, ax, unc_mm, unc_deg, rng):
     return {"joint_plane_point_mm": geo.c[name], "axis_point_mm": ax[name]["axis_point"], "axis_dir": geo.N[name],
-            "axis_uncertainty_mm": unc_mm, "axis_uncertainty_deg": unc_deg,
+            "axis_method_spread_mm": unc_mm, "axis_direction_spread_deg": unc_deg,
+            "axis_band": ax[name].get("band"), "axis_grid": [{k: g[k] for k in ("id", "ap_mm", "ml_mm", "axis_point_mm")} for g in ax[name].get("grid", [])],
             "range_each_way_deg": rng["design_range_each_way_deg"], "stop_deg": rng["stop_deg"]}
 
 
@@ -948,14 +1318,10 @@ def build(provisional=False):
         lk_passive = likeness(rng["in_vivo_per_level_deg"], name, rng["per_level_sum_t1_s1_deg"] - sum(passive.values()), passive)
         motion = motion_compare(geo, rng["in_vivo_per_level_deg"], name, rng["per_level_sum_t1_s1_deg"],
                                 {n: ax[n]["axis_point"] for n in FIT_LEVELS})
-        # axis error sensitivity: loads and fit if the axis point is off by unc_mm (moment change = force x offset)
-        fmax = max(abs(c["shear_n"]) + abs(c["axial_compression_n"]) for _, c in rows) * C["load_factor"]
-        sens = {"axis_offset_mm": unc_mm, "moment_change_bound_nm": fmax * unc_mm / 1000,
-                "moment_change_pct_of_factored_resultant": 100 * fmax * unc_mm / 1000 / factored(env)["bend_resultant_nm"],
-                "angle_deg": unc_deg,
-                "fit_note": f"the shaft and bearings move {unc_mm:.1f} mm in the disc plane; along the axis a {unc_deg:.1f} deg tilt moves the upper bearing centre by height x tan(angle)"}
+        grid = grid_eval(name, ax, store, store_whole, options, cat, rng["in_vivo_per_level_deg"], rng["per_level_sum_t1_s1_deg"], geo,
+                         factored(env))
         detail[name] = {"loads": loads, "sizing": sizing, "options": opt_detail, "likeness_locked": lk_locked,
-                        "likeness_passive_column": lk_passive, "motion_vs_human": motion, "axis_sensitivity": sens}
+                        "likeness_passive_column": lk_passive, "motion_vs_human": motion, "axis_grid": grid}
         levels_out[name] = {**level_entry(name, geo, ax, unc_mm, unc_deg, rng), "loads": loads["factored_x1_5"],
                             "loads_unfactored": loads["unfactored"], "options": options}
     logi = logistics(geo, ax, rng)
@@ -965,57 +1331,41 @@ def build(provisional=False):
         levels_out[name]["logistics"] = {"jog_mm": jl["jog_mm"], "spinous_tip_radius_upper_mm": jl["tip_radius_upper_mm"],
                                           "spinous_tip_radius_lower_mm": jl["tip_radius_lower_mm"],
                                           "ribs_crossing": [k for k, v in jl["ribs"].items() if v["crosses"]]}
-    # sizes, drive, stop
-    twist_f = max(detail[n]["loads"]["factored_x1_5"]["twist_nm"] for n in LEVELS)
+    # per level: drive, anti-twist below, buildable shaft and bearings (the level and the axis point are chosen in twist_fit.py)
     ticket_twist_f = load(REPO / "sim" / "benchmarks" / "spine_articulation.json")["static"]["summary"]["tj_ax"]["all"]["torque_nm"] * C["load_factor"]
-    drive = {"design_twist_torque_nm": max(twist_f, ticket_twist_f),
-             "basis": "max of the factored twist at the block levels and record 0049's tj_ax all-case static peak x 1.5 (the model's twist demand at the trunk)",
-             "angle_each_way_deg": rng["design_range_each_way_deg"], "stop_deg": rng["stop_deg"],
-             "stop_force_n": max(twist_f, ticket_twist_f) * 1000 / C["stop_radius_mm"], "stop_radius_mm": C["stop_radius_mm"],
-             "interface": "the shaft is fixed to the lower piece; the drive turns the block against it. Input on the shaft top above the upper "
-                          "bearing (a keyed or splined hub for a gear or pulley; the actuator then sits in the block) or a lever/sector on the lower "
-                          "piece's flange below the joint plane (actuator in the block or the cage). Harmonia places it."}
-    lock = lower_lock(rng, max(twist_f, ticket_twist_f))
-    # recommendation: computed
-    score = []
+    torques = lower_twist_torques(store_whole, walk)
+    per_level = {}
     for n in LEVELS:
-        best = [o for o in levels_out[n]["options"] if o["kind"] == "two_bearing_shaft" and o["passes"]]
-        if not best:
-            continue
-        b0 = min(best, key=lambda o: (o["bearings"][0]["od_mm"], o["bearings"][1]["centre_above_joint_mm"]))
-        ribs = len(levels_out[n]["logistics"]["ribs_crossing"])
-        score.append((ribs, detail[n]["likeness_locked"]["rms_error_deg"], n, b0))
-    if score:
-        ribs, rms, n, b0 = min(score, key=lambda t: (t[0], t[1]))
-        rec = {"level": n, "option": b0["id"],
-               "why": (f"fewest ribs crossing the joint ({ribs}); likeness RMS {rms:.2f} deg over 17 joints; smallest passing stock pair by "
-                       f"outer diameter ({b0['bearings'][0]['designation']}, OD {b0['bearings'][0]['od_mm']} mm) at "
-                       f"{b0['bearings'][1]['centre_above_joint_mm'] - b0['bearings'][0]['centre_above_joint_mm']:.0f} mm spacing. "
-                       "Rule [design]: ribs crossing first (each needs a joint that takes the full twist), then likeness, then bearing OD. "
-                       + ("Cost of this level: the tendon anchors move to T10 and T9/10 loses its bend (t9_10_consequence); "
-                          "the next level up adds one crossing rib. " if n == "T9/10" else "")
-                       + "The fit agent's clearances can overturn it."),
-               "rule": "[design] min (ribs crossing, likeness RMS); then smallest OD, then shortest spacing among passing stock pairs"}
-    else:
-        rec = {"level": None, "option": None, "why": "no two-bearing option passes at any level"}
-    t9_10 = {"tendon_anchor_moves_to": "T10",
-             "what_changes": "with the joint at T9/10 the lower piece is T10, so the bend tendons must anchor on T10 and the T9/10 pivot loses its "
-                             "bend: the moving column drops from 9 to 8 bending levels",
-             "bend_lost_deg": {"fe_total": load(DATA / "rom.json")["in_vivo"]["fe_total_deg"]["T9/10"]["value"],
-                               "lb_each_way": load(DATA / "rom.json")["in_vivo"]["lb_each_way_deg"]["T9/10"]["value"]}}
+        tf_ = detail[n]["loads"]["factored_x1_5"]["twist_nm"]
+        two = [o for o in levels_out[n]["options"] if o["kind"] == "two_bearing_shaft"]
+        prim = min(two, key=lambda o: (o["bearings"][0]["od_mm"], o["bearings"][1]["centre_above_joint_mm"]))
+        b = cat[prim["bearings"][0]["designation"]]
+        s = prim["bearings"][1]["centre_above_joint_mm"] - prim["bearings"][0]["centre_above_joint_mm"]
+        rows = store[n] + store_whole[n]
+        per_level[n] = {"primary_option": prim["id"],
+                        "drive": drive_block(tf_, walk, rng, prim["shaft_bore_mm"], prim["shaft_to_mm"] - prim["shaft_from_mm"]),
+                        "anti_twist_below": anti_twist(geo, torques, C["moving_below"][n], tf_, geo.N[n]),
+                        "buildable": buildable(b, s, prim["shaft_bore_mm"], rows, walk)}
+        per_level[n]["drive"]["ticket_tj_ax_factored_nm"] = ticket_twist_f
+        levels_out[n]["primary_option"] = prim["id"]
+    lock = lower_lock(rng, max(detail[n]["loads"]["factored_x1_5"]["twist_nm"] for n in LEVELS))
+    rec = {"level": None, "option": None, "why": "the level, axis point and option of record are chosen in twist_fit.py (package/data/twist_choice.json)"}
+    t9_10 = t9_10_cost()
     out = {**head, "status": "final", "levels": levels_out, "recommended": rec,
            "range": rng, "axis": {n: {"axis_point_mm": ax[n]["axis_point"], "dir": ax[n]["dir"],
                                       "angle_to_vertical_deg": ax[n]["angle_to_vertical_deg"], "sagittal_tilt_deg": ax[n]["sagittal_tilt_deg"],
                                       "angle_to_body_line_deg": ax[n]["angle_to_body_line_deg"],
                                       "angle_to_neighbours_deg": ax[n]["angle_to_neighbours_deg"],
                                       "fit": {k: v for k, v in ax[n]["fit"].items() if k != "points_ap_ml"}} for n in FIT_LEVELS},
-           "axis_uncertainty_mm": unc_mm, "axis_uncertainty_deg": unc_deg,
+           "axis_method_spread_mm": unc_mm, "axis_direction_spread_deg": unc_deg,
+           "axis_statement": axis_statement(ax),
            "literature_axis": {"white_panjabi_1990": "Fig. 2-20 (p 104-105): thoracic axial-rotation IAR drawn inside the vertebral body near its centre; schematic, no dimensions (white-panjabi-1990.md)",
                                "helical_axis": "White and Panjabi p 105: no study had determined the thoracic helical axis site and orientation",
                                "xia_2010_via_widmer_2019": "lumbar in vivo: centre of rotation for maximal twisting ventral of the vertebral body, near the trunk centre (widmer-2019.md); in vitro studies put it posterior",
                                "crosbie_1997": "gait twist axis 'assumed' about T7, a citation, not a measurement (crosbie-1997.md)",
                                "coordinates": "index.md: no coordinates for any thoracic or thoracolumbar level in the folder"},
-           "loads_detail": detail, "cross_check_tj": cross, "walking_bound": walk, "drive": drive, "lower_column_lock": lock,
+           "loads_detail": detail, "cross_check_tj": cross, "walking_bound": walk, "per_level": per_level, "lower_twist_torques": torques,
+           "lower_column_lock_first_pass": lock,
            "t9_10_consequence": t9_10, "logistics": logi, "thorax_density_ab": lm.density_ab, "constants": C}
     write_json(DATA / "twist_design.json", out)
     return out, ax, geo
@@ -1052,7 +1402,12 @@ def figures(out, ax, geo):
         bc = f["body_centre_ap_ml_mm"]
         a.plot(bc[1], bc[0], "gs", label="body centre")
         a.plot(f["canal_centre_ap_ml_mm"][1], f["canal_centre_ap_ml_mm"][0], "kx", label="canal centre")
-        a.add_patch(plt.Circle((cc[1], cc[0]), out["axis_uncertainty_mm"], fill=False, ls="--", color="b", lw=0.6))
+        if n in out["axis_statement"]["levels"]:
+            st_ = out["axis_statement"]["levels"][n]
+            a.axhline(st_["body_posterior_ap_mm"], color="g", ls="--", lw=0.6)
+            a.axhline(st_["body_anterior_ap_mm"], color="g", ls="--", lw=0.6)
+            ga = st_["grid_ap_mm"]
+            a.plot([0] * len(ga), ga, "k.", ms=4, label="axis grid (ml 0)")
         a.axhline(0, color="0.85", lw=0.5); a.axvline(0, color="0.85", lw=0.5)
         a.set_title(f"{n}: top view (anterior up)", fontsize=9)
         a.set_xlabel("ml mm (right +)"); a.set_ylabel("ap mm (anterior +)")
@@ -1112,8 +1467,9 @@ def write_all(out, ax, geo):
                      f1(a["angle_to_body_line_deg"]), ", ".join(f1(x) for x in a["angle_to_neighbours_deg"])])
     L.append(table(["Level", "Arc centre ap, mm", "ml, mm", "Arc radius, mm", "Fit residual, mm", "Normals centre ap, ml", "Centres apart, mm",
                     "Body centre ap, ml", "Axis to vertical, deg", "Axis to body-centre line, deg", "Axis to neighbours, deg"], rows))
-    L.append(f"\nAxis uncertainty: {f1(out['axis_uncertainty_mm'])} mm in the disc plane and {f1(out['axis_uncertainty_deg'])} deg in direction "
-             "(`axis_uncertainty_mm`, `axis_uncertainty_deg`). Coordinates are level-local, mm from the disc centre.\n")
+    L.append(f"\nThe two centres differ by up to {f1(out['axis_method_spread_mm'])} mm (`axis_method_spread_mm`): a spread of two methods on noisy mesh "
+             "normals, not an uncertainty. The literature puts the axis inside the vertebral body (`axis_statement`); the position inside it is "
+             "a design choice made on a grid in twist_fit.py. Coordinates are level-local, mm from the disc centre.\n")
     L.append("## Range\n")
     L.append(f"- T1-S1 in vivo each way: {f1(rng['t1_s1_each_way_deg'][0])} to {f1(rng['t1_s1_each_way_deg'][1])} deg (`range.t1_s1_each_way_deg`); "
              f"per-level sum {f1(rng['per_level_sum_t1_s1_deg'])} deg.")
@@ -1189,15 +1545,57 @@ def write_all(out, ax, geo):
                         "Radial lower / upper, N (x1.5)", "Life / need", "Shaft 6061-T6 von Mises / allow, MPa", "Walking bending / fatigue strength, MPa", "Misalignment, arcmin (limit 10)",
                         "Print under sleeve peak / allow, MPa", "Friction, N m", "Passes", "Bearing tag"], rows))
         L.append("")
-    dr, lk = out["drive"], out["lower_column_lock"]
-    L.append("## Drive, stop, lock below\n")
-    L.append(f"- Drive torque {f1(dr['design_twist_torque_nm'])} N m factored, {f1(dr['angle_each_way_deg'])} deg each way, stop at {f1(dr['stop_deg'])} deg; "
-             f"stop force {f1(dr['stop_force_n'])} N at {f1(dr['stop_radius_mm'])} mm (`drive`).")
-    L.append(f"- Interface: {dr['interface']}")
-    L.append(f"- Lock below: dome key pin force {f1(lk['dome_key']['pin_force_n'])} N, pin diameter {f1(lk['dome_key']['pin_d_needed_mm'], 2)} mm "
-             f"({lk['dome_key']['rule']}); facets at the 0.1 mm running fit leave {f1(lk['facets_running_fit']['column_slop_each_way_deg'], 2)} deg of "
-             f"column slop each way and carry {f1(min(lk['facets_running_fit']['facet_force_n'].values()))} to "
-             f"{f1(max(lk['facets_running_fit']['facet_force_n'].values()))} N per facet (`lower_column_lock`).\n")
+    L.append("## Axis grid: loads, bearing s0 and the chest's path per axis point (`loads_detail.<level>.axis_grid`)\n")
+    rows = []
+    for n in LEVELS:
+        for g in det[n]["axis_grid"]:
+            s0s = ", ".join(f"{k} {f1(v['s0'], 2)}" for k, v in g["s0_by_option"].items())
+            rows.append([n, g["id"], f1(g["ap_mm"]), f1(g["bend_resultant_factored_nm"]), f1(g["bend_change_vs_arc_nm"]), f1(g["twist_factored_nm"]),
+                         s0s, f1(g["shoulder_off_human_mm"]), f1(g["spinous_off_human_max_mm"])])
+    L.append(table(["Level", "Point", "ap from disc centre, mm", "Bend x1.5, N m", "Change vs arc centre, N m", "Twist about axis x1.5, N m",
+                    "s0 per option", "Shoulder off the human path, mm", "Worst spinous tip off, mm"], rows))
+    L.append("\n## Per level: drive, anti-twist below, buildable parts (`per_level.<level>`)\n")
+    for n in LEVELS:
+        pl = out["per_level"][n]
+        dr, at, bd = pl["drive"], pl["anti_twist_below"], pl["buildable"]
+        L.append(f"### {n} ({pl['primary_option']})\n")
+        L.append(f"- Drive: {f1(dr['factored_torque_nm'])} N m factored about the joint axis (record 0049 tj_ax all-case x1.5 is "
+                 f"{f1(dr['ticket_tj_ax_factored_nm'])} N m, about the trunk axis), walking {f1(dr['walking_torque_p95_nm'])} N m; "
+                 f"+/-{f1(dr['angle_each_way_deg'])} deg, stop at {f1(dr['stop_deg'])} deg, {f1(dr['stop_force_n'])} N at {f1(dr['stop_radius_mm'])} mm.")
+        sh = dr["sheaf"]
+        L.append(f"- Sheaf through the {f1(sh['bore_mm'])} mm bore: 10 mm {'passes' if sh['passes_10mm'] else 'FAILS'}, 12 mm "
+                 f"{'passes' if sh['passes_12mm'] else 'FAILS'}; +/-{f1(dr['stop_deg'])} deg over the {f1(sh['shaft_length_above_clamp_mm'])} mm shaft is "
+                 f"{f1(sh['twist_deg_per_m_each_way'], 0)} deg per m each way against a {f1(sh['rating_deg_per_m_unsourced'], 0)} deg per m rating "
+                 f"(unsourced): clamps {f1(sh['free_length_needed_mm'], 0)} mm apart are needed.")
+        t = at["totals"]
+        L.append(f"- Anti-twist below (first moving level {at['first_moving_level']}): recommended `{at['recommended']}`. Facets: worst pressure on the bone's own patch "
+                 f"{f1(t['a_worst_pressure_mpa'])} MPa (printed allow {f1(at['allowables']['petg_peak_mpa'])}, UHMW {f1(at['allowables']['uhmw_2pct_mpa'])}); a UHMW face "
+                 f"needs up to {f1(t['a_worst_uhmw_side_mm'])} mm square; play "
+                 f"{f1(t['a_play_each_way_deg'], 2)} deg each way over the column, bend friction up to {f1(t['a_worst_bend_friction_nm'], 2)} N m at "
+                 f"factored twist ({f1(t['a_worst_walking_bend_friction_nm'], 3)} N m walking). Dome key: POM slot {f1(t['b_worst_pom_slot_mpa'])} MPa "
+                 f"(allow {f1(at['allowables']['pom_c_compressive_over_1_5_mpa'])}), passes {t['b_all_pass']}. Spring links: guide rods "
+                 f"{f1(t['c_worst_rod_d_mm'], 1)} mm needed, play {f1(t['c_play_each_way_deg'], 2)} deg.\n")
+        rows = []
+        for k, r in at["levels"].items():
+            a_, b_, c_ = r["a_facets"], r["b_dome_key"], r["c_spring_links"]
+            rows.append([k, f1(r["design_torque_nm"]), f1(a_["lever_mm"]), f1(a_["force_per_facet_n"], 0), f1(a_["pressure_mpa"]),
+                         f1(a_["square_side_needed_mm"]["printed"]), f1(a_["square_side_needed_mm"]["uhmw"]),
+                         f1(a_["play_each_way_deg"], 2), f1(a_["bend_friction_nm_at_factored_twist"], 2),
+                         f1(b_["pin_force_n"], 0), f1(b_["pin_d_needed_mm"], 2), f1(b_["pom_slot_pressure_mpa"], 0), "pass" if b_["passes"] else "FAIL",
+                         f1(c_.get("rod_side_force_n"), 0), f1(c_.get("rod_d_needed_mm"), 1)])
+        L.append(table(["Level", "Torque x1.5, N m", "Facet lever, mm", "Facet force, N", "Pressure on bone patch, MPa", "Printed face needed, mm square", "UHMW face needed, mm square",
+                        "Facet play, deg", "Bend friction, N m", "Key pin force, N", "Pin d, mm", "POM slot, MPa", "Key", "Spring rod side force, N",
+                        "Rod d needed, mm"], rows))
+        L.append(f"\n- Shaft: {bd['shaft']['route']}. Steel check: von Mises {f1(bd['shaft']['check_steel']['vm_mpa'])} / {f1(bd['shaft']['check_steel']['allow_mpa'])} MPa, "
+                 f"misalignment {f1(bd['shaft']['check_steel']['misalignment_arcmin'], 2)} arcmin.")
+        L.append(f"- Fits: housing {bd['maker_fits']['housing']}; shaft {bd['maker_fits']['shaft']}. The mill holds +/-{bd['mill']['interpolated_bore_pm_mm']} mm "
+                 f"(band {f1(bd['mill']['mill_band_mm'], 3)} mm) against an N7 band of {f1(bd['mill']['n7_band_mm'], 3)} mm: holds N7 {bd['mill']['mill_holds_n7']}. "
+                 f"Remedy: {bd['housing_remedy']['chosen']}. {bd['housing_remedy']['g3_reading']}.\n")
+    t9 = out["t9_10_consequence"]
+    L.append(f"T9/10: {t9['what_changes']}. Bend lost: {f1(t9['fe_total_lost_deg'])} deg flexion plus extension "
+             f"({f1(100 * t9['fe_share_of_moving_column'])} % of the moving column) and {f1(t9['lb_each_way_lost_deg'])} deg side bend each way "
+             f"({f1(100 * t9['lb_share_of_moving_column'])} %); worst of {t9['n_holds']} record 0049 holds: {t9['worst_hold']} moves "
+             f"{f1(t9['worst_hold_deg_moved_to_other_levels'], 2)} deg onto the other levels (`t9_10_consequence`).\n")
     L.append("## Visible jog, ribs\n")
     rows = []
     for n in LEVELS:
@@ -1213,11 +1611,7 @@ def write_all(out, ax, geo):
                          f1(rb["right"]["head_move_full_mm"])])
     L.append("\n" + table(["Joint level", "Rib", "State", "Front end to axis, mm (right)", "Front move at full range, mm (right)", "(left)",
                            "Head move at full range, mm (right)"], rows))
-    t9 = out["t9_10_consequence"]
-    L.append(f"\nT9/10: {t9['what_changes']}; bend lost {f1(t9['bend_lost_deg']['fe_total'])} deg flexion plus extension and "
-             f"{f1(t9['bend_lost_deg']['lb_each_way'])} deg side bend each way (rom.json in vivo).\n")
-    rec = out["recommended"]
-    L.append(f"## Recommended\n\n{rec['level']}, {rec['option']}: {rec['why']}\n")
+    L.append("\nThe level, axis point and option of record are chosen in `package/data/twist_choice.json` (twist_fit.py).\n")
     (DATA / "twist_design_tables.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     axis_md(out)
 
@@ -1239,8 +1633,19 @@ def axis_md(out):
                  f"{f1(f['circle_centre_minus_body_centre_mm'][0])} mm ap and {f1(f['circle_centre_minus_body_centre_mm'][1])} mm ml from the body centre; "
                  f"direction {', '.join(f1(x, 3) for x in lv['axis_dir'])}, {f1(ax[n]['angle_to_vertical_deg'])} deg from vertical "
                  f"(top tilted back {f1(ax[n]['sagittal_tilt_deg'])} deg).")
-    A.append(f"- How sure: {f1(out['axis_uncertainty_mm'])} mm in the disc plane, {f1(out['axis_uncertainty_deg'])} deg in direction "
-             "(`axis_uncertainty_mm`, `axis_uncertainty_deg`). Both are the spread between two methods on the same bones, not a measured human axis.\n")
+    A.append("- How sure: the literature gives no coordinate, only 'inside the vertebral body near its centre' (White and Panjabi Fig. 2-20). "
+             "So the supported band is the vertebral body itself; its half-depth in ap per level is in the table below. The facet-arc centre is the "
+             "nominal because it lies in that band. Where in the band the robot's one joint goes is a design choice (one joint cannot copy 17 "
+             "small human axes), made on a 2 mm grid in `twist_fit.py` by a rule stated before the results; the chosen point is in "
+             "`package/data/twist_choice.json` (`recommended.axis_point_mm`, `axis_rule`).\n")
+    rows = []
+    for n in LEVELS:
+        st = out["axis_statement"]["levels"][n]
+        rows.append([n, f1(st["arc_centre_ap_mm"]), f1(st["body_posterior_ap_mm"]), f1(st["body_anterior_ap_mm"]), f1(st["body_half_depth_mm"]),
+                     f1(st["arc_centre_ahead_of_body_mid_mm"]), ", ".join(f1(x) for x in st["grid_ap_mm"])])
+    A.append(table(["Level", "Arc centre ap, mm", "Body back wall ap, mm", "Body front rim ap, mm", "Body half-depth, mm", "Arc centre ahead of the body middle, mm",
+                    "Grid ap, mm (ml 0)"], rows))
+    A.append("\nKeys: `axis_statement.levels.<level>`. The grid runs from the arc centre to the middle of the body's front third [design].\n")
     A.append("## What the literature gives\n")
     for k in ("coordinates", "white_panjabi_1990", "helical_axis", "xia_2010_via_widmer_2019", "crosbie_1997"):
         A.append(f"- {lit[k]}")
@@ -1265,8 +1670,8 @@ def axis_md(out):
     db = [-ax[n]["fit"]["circle_centre_minus_body_centre_mm"][0] for n in FIT_LEVELS]
     A.append(f"\nThe arc centres sit {f1(min(dd))} to {f1(max(dd))} mm from the disc centre and {f1(min(db))} to {f1(max(db))} mm behind the "
              "body centre: inside the vertebral body, where White and Panjabi draw the axis. The normals centre sits further back, between the "
-             "body's back wall and the canal; mesh normals on small curved patches are noisy, so the arc centre is used and the gap between the "
-             "two is the uncertainty.\n")
+             "body's back wall and the canal; mesh normals on small curved patches are noisy, so the arc centre is used. The gap between the "
+             "two is a spread of methods, not an uncertainty of the human axis.\n")
     A.append("## Direction\n")
     rows = [[n, f1(ax[n]["angle_to_vertical_deg"]), f1(ax[n]["sagittal_tilt_deg"]), f1(ax[n]["angle_to_body_line_deg"]),
              ", ".join(f1(x) for x in ax[n]["angle_to_neighbours_deg"])] for n in FIT_LEVELS]
@@ -1283,14 +1688,15 @@ def axis_md(out):
     A.append(table(["Joint level", "Total twist, deg", "Human shoulder travel, mm", "Shoulder off the human path, mm", "Worst spinous tip off, mm"], rows))
     A.append("\nThe human twist is spread over 17 levels, each about its own axis (taken here through each disc centre along its normal; "
              "T1/2..T6/7 from the body-centre line). The single joint reaches the same total about one axis.\n")
-    A.append("## If the axis is wrong by that much\n")
+    A.append("## Moving the point inside the body (`loads_detail.<level>.axis_grid`)\n")
     rows = []
     for n in LEVELS:
-        s = out["loads_detail"][n]["axis_sensitivity"]
-        rows.append([n, f1(s["axis_offset_mm"]), f1(s["moment_change_bound_nm"]), f1(s["moment_change_pct_of_factored_resultant"]), f1(s["angle_deg"])])
-    A.append(table(["Level", "Axis offset, mm", "Bending moment change bound, N m (x1.5)", "% of the factored resultant", "Direction error, deg"], rows))
-    A.append("\nThe bearing loads hardly care where the axis is (a few N m). The fit does: the shaft, bearings and sleeve move by the offset, "
-             "and the twist path of the chest and spinous row changes by up to the offset times the twist angle.\n")
+        for g in out["loads_detail"][n]["axis_grid"]:
+            rows.append([n, g["id"], f1(g["ap_mm"]), f1(g["bend_change_vs_arc_nm"]), f1(g["twist_change_vs_arc_nm"]), f1(g["shoulder_off_human_mm"]),
+                         f1(g["spinous_off_human_max_mm"])])
+    A.append(table(["Level", "Point", "ap, mm", "Bend x1.5 change vs arc centre, N m", "Twist x1.5 change, N m", "Shoulder off the human path, mm",
+                    "Worst spinous tip off, mm"], rows))
+    A.append("\nThe bearing loads change little across the body; the fit, the spinous sweep and the jog decide (twist_fit.py).\n")
     (PKG / "twist-fit").mkdir(parents=True, exist_ok=True)
     (PKG / "twist-fit" / "axis-derivation.md").write_text("\n".join(A) + "\n", encoding="utf-8")
 

@@ -568,6 +568,11 @@ def units_from_set(spring_set, n):
             for s, nm in ((1.0, "left"), (-1.0, "right")):
                 rows["fe"][i].append(_unit(tr, tr.get("ap_mm", 0.0), f"transverse {nm}"))
                 rows["lat"][i].append(_unit(tr, s * tr["r_mm"], f"transverse {nm}"))
+        for gu in ent.get("units") or []:                # generic units (spring_fit2): signed fe and side levers, + = stretches in
+            if gu.get("fe_lever_mm"):                    # flexion / in bend to the right; k_n_mm = stretch rate, k_neg_n_mm = squeeze rate
+                rows["fe"][i].append(_unit(gu, gu["fe_lever_mm"], gu.get("tag", "unit")))
+            if gu.get("lat_lever_mm"):
+                rows["lat"][i].append(_unit(gu, gu["lat_lever_mm"], gu.get("tag", "unit")))
     return {ax: Units(n, rows[ax]) for ax in rows}
 
 

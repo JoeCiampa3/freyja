@@ -299,8 +299,64 @@
    "sagittal_tilt_deg": 15.2451
   }
  },
- "axis_uncertainty_deg": 4.133,
- "axis_uncertainty_mm": 17.2208,
+ "axis_direction_spread_deg": 4.133,
+ "axis_method_spread_mm": 17.2208,
+ "axis_statement": {
+  "levels": {
+   "T7/8": {
+    "arc_centre_ahead_of_body_mid_mm": 0.4312,
+    "arc_centre_ap_mm": 1.8562,
+    "arc_centre_in_band": true,
+    "arc_centre_ml_mm": -0.5712,
+    "body_anterior_ap_mm": 15.4,
+    "body_half_depth_mm": 13.975,
+    "body_posterior_ap_mm": -12.55,
+    "grid_ap_mm": [
+     1.8562,
+     3.8562,
+     5.8562,
+     7.8562,
+     9.8562
+    ]
+   },
+   "T8/9": {
+    "arc_centre_ahead_of_body_mid_mm": 1.7802,
+    "arc_centre_ap_mm": 2.9802,
+    "arc_centre_in_band": true,
+    "arc_centre_ml_mm": -2.0526,
+    "body_anterior_ap_mm": 15.55,
+    "body_half_depth_mm": 14.35,
+    "body_posterior_ap_mm": -13.15,
+    "grid_ap_mm": [
+     2.9802,
+     4.9802,
+     6.9802,
+     8.9802
+    ]
+   },
+   "T9/10": {
+    "arc_centre_ahead_of_body_mid_mm": -0.4645,
+    "arc_centre_ap_mm": 0.3355,
+    "arc_centre_in_band": true,
+    "arc_centre_ml_mm": -1.582,
+    "body_anterior_ap_mm": 15.5,
+    "body_half_depth_mm": 14.7,
+    "body_posterior_ap_mm": -13.9,
+    "grid_ap_mm": [
+     0.3355,
+     2.3355,
+     4.3355,
+     6.3355,
+     8.3355,
+     10.3355
+    ]
+   }
+  },
+  "method_spread_note": "the 11.7 to 17.2 mm gap between the facet-arc and facet-normal centres is the spread of two geometric methods on noisy mesh normals, not a measured uncertainty; it is kept only as a number",
+  "nominal": "the facet-arc centre: consistent with White and Panjabi Fig. 2-20 (thoracic axial-rotation axis inside the vertebral body near its centre; schematic, no dimensions)",
+  "position_is_a_design_choice": "one joint cannot copy the distributed human twist; its position within the band is chosen in twist_fit.py by a rule stated before the grid results (twist_choice.json axis_rule)",
+  "supported_band": "anywhere inside the vertebral body in ap (the literature gives no coordinate); half-depth per level below"
+ },
  "centre_above_joint_convention": "measured along axis_dir from the joint plane (the disc mid-plane of that level), positive up into the block",
  "constants": {
   "bores_sheaf_mm": [
@@ -308,14 +364,23 @@
    15.0,
    16.0
   ],
+  "cable_twist_rating_deg_per_m": 180.0,
   "clamp_mm": 12.0,
+  "cup_wall_mm": 3.0,
   "dgbb_axial_static_frac": 0.5,
   "dgbb_misalignment_arcmin": 10.0,
   "dgbb_mu": 0.0015,
+  "dome_bore_mm": 13.0,
   "dome_r_mm": 12.0,
+  "facet_face_max_mm": 12.0,
+  "facet_pad_area_rule": "[design] pi/4 x the two largest facet patch extents (levels.json local.facets.<side>.patch_extent_mm)",
   "facet_running_fit_mm": 0.1,
+  "facet_running_fit_play_mm": 0.1,
   "gap_plane_mm": 3.0,
+  "grid_front_fraction": 0.8333,
+  "grid_step_mm": 2.0,
   "key_pin_shear_allow_mpa": 300.0,
+  "key_slot_clearance_mm": 0.05,
   "life_cycles": 10000000.0,
   "load_factor": 1.5,
   "materials": {
@@ -342,10 +407,30 @@
    }
   },
   "min_wall_mm": 1.5,
+  "moving_below": {
+   "T7/8": "T9/10",
+   "T8/9": "T9/10",
+   "T9/10": "T10/11"
+  },
+  "mu_pad": 0.3,
+  "mu_pom": 0.35,
+  "preload_n": [
+   50.0,
+   100.0
+  ],
   "rib_attach_note": "rib k's head articulates with the bodies of T(k-1) and Tk for k = 2..9, rib 10 mostly with T10, ribs 11 and 12 with their own vertebra; ribs 1 to 7 reach the sternum, 8 to 10 the costal margin through cartilage, 11 and 12 float (textbook anatomy, unsourced recall)",
   "ring_housing_wall_mm": 4.0,
+  "rod_clearance_mm": 0.05,
   "s0_required": 1.5,
   "s0_strict": 2.0,
+  "sheaf_bore_needed_mm": {
+   "10.0": 13.0,
+   "12.0": 15.0
+  },
+  "sheaf_d_mm": [
+   10.0,
+   12.0
+  ],
   "sleeve_wall_mm": 3.0,
   "spacings_mm": [
    30,
@@ -362,7 +447,10 @@
    85,
    90
   ],
+  "spring_rod_free_mm": 10.0,
+  "steel_rod_allow_mpa": 436.6667,
   "stop_overtravel_deg": 2.0,
+  "stop_overtravel_note": "stop 2 deg beyond the design range [design]",
   "stop_radius_mm": 25.0,
   "stress_rule": "factored von Mises <= yield / 1.5 [design, the ticket's peak rule for the print applied to metal]",
   "thorax_slices": 400,
@@ -379,31 +467,101 @@
   "static_pass": true,
   "tolerance": "[design] 0.05 N m on statics (the file rounds to 0.001 N m; the two methods are the same physics); moves 5 % of the peak (every second frame used here)"
  },
- "drive": {
-  "angle_each_way_deg": 30.9,
-  "basis": "max of the factored twist at the block levels and record 0049's tj_ax all-case static peak x 1.5 (the model's twist demand at the trunk)",
-  "design_twist_torque_nm": 47.3675,
-  "interface": "the shaft is fixed to the lower piece; the drive turns the block against it. Input on the shaft top above the upper bearing (a keyed or splined hub for a gear or pulley; the actuator then sits in the block) or a lever/sector on the lower piece's flange below the joint plane (actuator in the block or the cage). Harmonia places it.",
-  "stop_deg": 32.9,
-  "stop_force_n": 1894.7007,
-  "stop_radius_mm": 25.0
- },
  "frame": "mm; global x anterior, y up, z right",
  "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/twist_design.py",
  "levels": {
   "T7/8": {
+   "axis_band": {
+    "anterior_ap_mm": 15.4,
+    "arc_centre_ahead_of_mid_mm": 0.4312,
+    "arc_centre_in_band": true,
+    "depth_mm": 27.95,
+    "grid_ap_mm": [
+     1.8562,
+     3.8562,
+     5.8562,
+     7.8562,
+     9.8562
+    ],
+    "grid_end_ap_mm": 10.7417,
+    "half_depth_mm": 13.975,
+    "mid_ap_mm": 1.425,
+    "posterior_ap_mm": -12.55
+   },
    "axis_dir": [
     -0.145,
     0.989,
     0.03
    ],
+   "axis_direction_spread_deg": 4.133,
+   "axis_grid": [
+    {
+     "ap_mm": 1.8562,
+     "axis_point_mm": [
+      -5.3659,
+      1286.0862,
+      -0.3709
+     ],
+     "id": "arc",
+     "ml_mm": -0.5712
+    },
+    {
+     "ap_mm": 1.8562,
+     "axis_point_mm": [
+      -5.3634,
+      1286.0693,
+      0.2
+     ],
+     "id": "ap+1.9",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 3.8562,
+     "axis_point_mm": [
+      -3.3846,
+      1286.3594,
+      0.2
+     ],
+     "id": "ap+3.9",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 5.8562,
+     "axis_point_mm": [
+      -1.4057,
+      1286.6495,
+      0.2
+     ],
+     "id": "ap+5.9",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 7.8562,
+     "axis_point_mm": [
+      0.5731,
+      1286.9396,
+      0.2
+     ],
+     "id": "ap+7.9",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 9.8562,
+     "axis_point_mm": [
+      2.5519,
+      1287.2298,
+      0.2
+     ],
+     "id": "ap+9.9",
+     "ml_mm": 0.0
+    }
+   ],
+   "axis_method_spread_mm": 17.2208,
    "axis_point_mm": [
     -5.3659,
     1286.0862,
     -0.3709
    ],
-   "axis_uncertainty_deg": 4.133,
-   "axis_uncertainty_mm": 17.2208,
    "joint_plane_point_mm": [
     -7.2,
     1285.8,
@@ -530,22 +688,91 @@
      "width_mm": 6.35
     }
    ],
+   "primary_option": "B1-6805x2-s40",
    "range_each_way_deg": 30.9,
    "stop_deg": 32.9
   },
   "T8/9": {
+   "axis_band": {
+    "anterior_ap_mm": 15.55,
+    "arc_centre_ahead_of_mid_mm": 1.7802,
+    "arc_centre_in_band": true,
+    "depth_mm": 28.7,
+    "grid_ap_mm": [
+     2.9802,
+     4.9802,
+     6.9802,
+     8.9802
+    ],
+    "grid_end_ap_mm": 10.7667,
+    "half_depth_mm": 14.35,
+    "mid_ap_mm": 1.2,
+    "posterior_ap_mm": -13.15
+   },
    "axis_dir": [
     -0.204,
     0.9788,
     0.02
    ],
+   "axis_direction_spread_deg": 4.133,
+   "axis_grid": [
+    {
+     "ap_mm": 2.9802,
+     "axis_point_mm": [
+      1.4091,
+      1261.8481,
+      -1.3522
+     ],
+     "id": "arc",
+     "ml_mm": -2.0526
+    },
+    {
+     "ap_mm": 2.9802,
+     "axis_point_mm": [
+      1.4175,
+      1261.8079,
+      0.7
+     ],
+     "id": "ap+3.0",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 4.9802,
+     "axis_point_mm": [
+      3.3755,
+      1262.2159,
+      0.7
+     ],
+     "id": "ap+5.0",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 6.9802,
+     "axis_point_mm": [
+      5.3334,
+      1262.6239,
+      0.7
+     ],
+     "id": "ap+7.0",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 8.9802,
+     "axis_point_mm": [
+      7.2914,
+      1263.0319,
+      0.7
+     ],
+     "id": "ap+9.0",
+     "ml_mm": 0.0
+    }
+   ],
+   "axis_method_spread_mm": 17.2208,
    "axis_point_mm": [
     1.4091,
     1261.8481,
     -1.3522
    ],
-   "axis_uncertainty_deg": 4.133,
-   "axis_uncertainty_mm": 17.2208,
    "joint_plane_point_mm": [
     -1.5,
     1261.2,
@@ -671,22 +898,113 @@
      "width_mm": 6.35
     }
    ],
+   "primary_option": "B1-6805x2-s45",
    "range_each_way_deg": 30.9,
    "stop_deg": 32.9
   },
   "T9/10": {
+   "axis_band": {
+    "anterior_ap_mm": 15.5,
+    "arc_centre_ahead_of_mid_mm": -0.4645,
+    "arc_centre_in_band": true,
+    "depth_mm": 29.4,
+    "grid_ap_mm": [
+     0.3355,
+     2.3355,
+     4.3355,
+     6.3355,
+     8.3355,
+     10.3355
+    ],
+    "grid_end_ap_mm": 10.6,
+    "half_depth_mm": 14.7,
+    "mid_ap_mm": 0.8,
+    "posterior_ap_mm": -13.9
+   },
    "axis_dir": [
     -0.2629,
     0.9648,
     -0.008
    ],
+   "axis_direction_spread_deg": 4.133,
+   "axis_grid": [
+    {
+     "ap_mm": 0.3355,
+     "axis_point_mm": [
+      5.027,
+      1235.076,
+      -2.3819
+     ],
+     "id": "arc",
+     "ml_mm": -1.582
+    },
+    {
+     "ap_mm": 0.3355,
+     "axis_point_mm": [
+      5.0237,
+      1235.0882,
+      -0.8
+     ],
+     "id": "ap+0.3",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 2.3355,
+     "axis_point_mm": [
+      6.9533,
+      1235.6141,
+      -0.8
+     ],
+     "id": "ap+2.3",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 4.3355,
+     "axis_point_mm": [
+      8.8829,
+      1236.14,
+      -0.8
+     ],
+     "id": "ap+4.3",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 6.3355,
+     "axis_point_mm": [
+      10.8126,
+      1236.6659,
+      -0.8
+     ],
+     "id": "ap+6.3",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 8.3355,
+     "axis_point_mm": [
+      12.7422,
+      1237.1918,
+      -0.8
+     ],
+     "id": "ap+8.3",
+     "ml_mm": 0.0
+    },
+    {
+     "ap_mm": 10.3355,
+     "axis_point_mm": [
+      14.6718,
+      1237.7177,
+      -0.8
+     ],
+     "id": "ap+10.3",
+     "ml_mm": 0.0
+    }
+   ],
+   "axis_method_spread_mm": 17.2208,
    "axis_point_mm": [
     5.027,
     1235.076,
     -2.3819
    ],
-   "axis_uncertainty_deg": 4.133,
-   "axis_uncertainty_mm": 17.2208,
    "joint_plane_point_mm": [
     4.7,
     1235.0,
@@ -839,6 +1157,7 @@
      "width_mm": 6.35
     }
    ],
+   "primary_option": "B1-6805x2-s50",
    "range_each_way_deg": 30.9,
    "stop_deg": 32.9
   }
@@ -966,13 +1285,182 @@
    }
   },
   "T7/8": {
-   "axis_sensitivity": {
-    "angle_deg": 4.133,
-    "axis_offset_mm": 17.2208,
-    "fit_note": "the shaft and bearings move 17.2 mm in the disc plane; along the axis a 4.1 deg tilt moves the upper bearing centre by height x tan(angle)",
-    "moment_change_bound_nm": 10.4436,
-    "moment_change_pct_of_factored_resultant": 12.5508
-   },
+   "axis_grid": [
+    {
+     "ap_mm": 1.8562,
+     "axis_point_mm": [
+      -5.3659,
+      1286.0862,
+      -0.3709
+     ],
+     "bend_change_vs_arc_nm": 0.0,
+     "bend_resultant_factored_nm": 83.2102,
+     "id": "arc",
+     "ml_mm": -0.5712,
+     "s0_by_option": {
+      "B1-6805x2-s40": {
+       "r_lower_n": 1728.1775,
+       "r_upper_n": 2031.0404,
+       "s0": 1.5509
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2395.0952,
+       "r_upper_n": 2697.9583,
+       "s0": 1.6865
+      }
+     },
+     "shoulder_off_human_mm": 12.2155,
+     "shoulder_travel_human_mm": 91.2536,
+     "spinous_off_human_max_mm": 18.6559,
+     "twist_change_vs_arc_nm": 0.0,
+     "twist_factored_nm": 42.3008
+    },
+    {
+     "ap_mm": 1.8562,
+     "axis_point_mm": [
+      -5.3634,
+      1286.0693,
+      0.2
+     ],
+     "bend_change_vs_arc_nm": 0.0,
+     "bend_resultant_factored_nm": 83.2102,
+     "id": "ap+1.9",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s40": {
+       "r_lower_n": 1728.1787,
+       "r_upper_n": 2031.0403,
+       "s0": 1.5509
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2395.0963,
+       "r_upper_n": 2697.9583,
+       "s0": 1.6865
+      }
+     },
+     "shoulder_off_human_mm": 12.1475,
+     "shoulder_travel_human_mm": 91.2315,
+     "spinous_off_human_max_mm": 18.6559,
+     "twist_change_vs_arc_nm": -0.0006,
+     "twist_factored_nm": 42.3002
+    },
+    {
+     "ap_mm": 3.8562,
+     "axis_point_mm": [
+      -3.3846,
+      1286.3594,
+      0.2
+     ],
+     "bend_change_vs_arc_nm": -0.1436,
+     "bend_resultant_factored_nm": 83.0667,
+     "id": "ap+3.9",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s40": {
+       "r_lower_n": 1725.3387,
+       "r_upper_n": 2027.5557,
+       "s0": 1.5536
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2391.1164,
+       "r_upper_n": 2693.3337,
+       "s0": 1.6894
+      }
+     },
+     "shoulder_off_human_mm": 11.5897,
+     "shoulder_travel_human_mm": 91.212,
+     "spinous_off_human_max_mm": 18.6559,
+     "twist_change_vs_arc_nm": -0.4378,
+     "twist_factored_nm": 41.863
+    },
+    {
+     "ap_mm": 5.8562,
+     "axis_point_mm": [
+      -1.4057,
+      1286.6495,
+      0.2
+     ],
+     "bend_change_vs_arc_nm": -0.2853,
+     "bend_resultant_factored_nm": 82.9249,
+     "id": "ap+5.9",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s40": {
+       "r_lower_n": 1721.7948,
+       "r_upper_n": 2024.0118,
+       "s0": 1.5563
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2386.3912,
+       "r_upper_n": 2688.6085,
+       "s0": 1.6923
+      }
+     },
+     "shoulder_off_human_mm": 11.0717,
+     "shoulder_travel_human_mm": 91.1926,
+     "spinous_off_human_max_mm": 18.6559,
+     "twist_change_vs_arc_nm": -0.8515,
+     "twist_factored_nm": 41.4493
+    },
+    {
+     "ap_mm": 7.8562,
+     "axis_point_mm": [
+      0.5731,
+      1286.9396,
+      0.2
+     ],
+     "bend_change_vs_arc_nm": -0.4285,
+     "bend_resultant_factored_nm": 82.7817,
+     "id": "ap+7.9",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s40": {
+       "r_lower_n": 1718.9645,
+       "r_upper_n": 2020.5373,
+       "s0": 1.559
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2382.4242,
+       "r_upper_n": 2683.9973,
+       "s0": 1.6952
+      }
+     },
+     "shoulder_off_human_mm": 10.5995,
+     "shoulder_travel_human_mm": 91.1733,
+     "spinous_off_human_max_mm": 18.6559,
+     "twist_change_vs_arc_nm": -1.286,
+     "twist_factored_nm": 41.0148
+    },
+    {
+     "ap_mm": 9.8562,
+     "axis_point_mm": [
+      2.5519,
+      1287.2298,
+      0.2
+     ],
+     "bend_change_vs_arc_nm": -0.5699,
+     "bend_resultant_factored_nm": 82.6403,
+     "id": "ap+9.9",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s40": {
+       "r_lower_n": 1715.4285,
+       "r_upper_n": 2017.0013,
+       "s0": 1.5617
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2377.7095,
+       "r_upper_n": 2679.2826,
+       "s0": 1.6982
+      }
+     },
+     "shoulder_off_human_mm": 10.1794,
+     "shoulder_travel_human_mm": 91.154,
+     "spinous_off_human_max_mm": 18.6559,
+     "twist_change_vs_arc_nm": -1.6987,
+     "twist_factored_nm": 40.6021
+    }
+   ],
    "likeness_locked": {
     "error_deg": {
      "L1/2": -1.0,
@@ -5457,13 +5945,153 @@
    }
   },
   "T8/9": {
-   "axis_sensitivity": {
-    "angle_deg": 4.133,
-    "axis_offset_mm": 17.2208,
-    "fit_note": "the shaft and bearings move 17.2 mm in the disc plane; along the axis a 4.1 deg tilt moves the upper bearing centre by height x tan(angle)",
-    "moment_change_bound_nm": 10.8486,
-    "moment_change_pct_of_factored_resultant": 11.9427
-   },
+   "axis_grid": [
+    {
+     "ap_mm": 2.9802,
+     "axis_point_mm": [
+      1.4091,
+      1261.8481,
+      -1.3522
+     ],
+     "bend_change_vs_arc_nm": 0.0,
+     "bend_resultant_factored_nm": 90.8384,
+     "id": "arc",
+     "ml_mm": -2.0526,
+     "s0_by_option": {
+      "B1-6805x2-s45": {
+       "r_lower_n": 1656.2539,
+       "r_upper_n": 1972.8942,
+       "s0": 1.5966
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2632.1462,
+       "r_upper_n": 2948.7867,
+       "s0": 1.543
+      }
+     },
+     "shoulder_off_human_mm": 16.1027,
+     "shoulder_travel_human_mm": 91.2536,
+     "spinous_off_human_max_mm": 15.7887,
+     "twist_change_vs_arc_nm": 0.0,
+     "twist_factored_nm": 43.9672
+    },
+    {
+     "ap_mm": 2.9802,
+     "axis_point_mm": [
+      1.4175,
+      1261.8079,
+      0.7
+     ],
+     "bend_change_vs_arc_nm": -0.0001,
+     "bend_resultant_factored_nm": 90.8383,
+     "id": "ap+3.0",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s45": {
+       "r_lower_n": 1656.2565,
+       "r_upper_n": 1972.8922,
+       "s0": 1.5966
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2632.1476,
+       "r_upper_n": 2948.7837,
+       "s0": 1.543
+      }
+     },
+     "shoulder_off_human_mm": 16.1817,
+     "shoulder_travel_human_mm": 91.1687,
+     "spinous_off_human_max_mm": 15.7887,
+     "twist_change_vs_arc_nm": -0.0268,
+     "twist_factored_nm": 43.9404
+    },
+    {
+     "ap_mm": 4.9802,
+     "axis_point_mm": [
+      3.3755,
+      1262.2159,
+      0.7
+     ],
+     "bend_change_vs_arc_nm": -0.191,
+     "bend_resultant_factored_nm": 90.6474,
+     "id": "ap+5.0",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s45": {
+       "r_lower_n": 1652.7544,
+       "r_upper_n": 1968.744,
+       "s0": 1.6
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2626.5929,
+       "r_upper_n": 2942.5829,
+       "s0": 1.5463
+      }
+     },
+     "shoulder_off_human_mm": 15.7941,
+     "shoulder_travel_human_mm": 91.1441,
+     "spinous_off_human_max_mm": 15.7887,
+     "twist_change_vs_arc_nm": -0.4837,
+     "twist_factored_nm": 43.4835
+    },
+    {
+     "ap_mm": 6.9802,
+     "axis_point_mm": [
+      5.3334,
+      1262.6239,
+      0.7
+     ],
+     "bend_change_vs_arc_nm": -0.3802,
+     "bend_resultant_factored_nm": 90.4582,
+     "id": "ap+7.0",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s45": {
+       "r_lower_n": 1648.5498,
+       "r_upper_n": 1964.5394,
+       "s0": 1.6034
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2620.2861,
+       "r_upper_n": 2936.2761,
+       "s0": 1.5496
+      }
+     },
+     "shoulder_off_human_mm": 15.4447,
+     "shoulder_travel_human_mm": 91.1195,
+     "spinous_off_human_max_mm": 15.7887,
+     "twist_change_vs_arc_nm": -0.9209,
+     "twist_factored_nm": 43.0463
+    },
+    {
+     "ap_mm": 8.9802,
+     "axis_point_mm": [
+      7.2914,
+      1263.0319,
+      0.7
+     ],
+     "bend_change_vs_arc_nm": -0.5704,
+     "bend_resultant_factored_nm": 90.268,
+     "id": "ap+9.0",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s45": {
+       "r_lower_n": 1645.0617,
+       "r_upper_n": 1960.4056,
+       "s0": 1.6068
+      },
+      "B1-6905x2-s30": {
+       "r_lower_n": 2614.7526,
+       "r_upper_n": 2930.0969,
+       "s0": 1.5528
+      }
+     },
+     "shoulder_off_human_mm": 15.1362,
+     "shoulder_travel_human_mm": 91.095,
+     "spinous_off_human_max_mm": 15.7887,
+     "twist_change_vs_arc_nm": -1.3751,
+     "twist_factored_nm": 42.5922
+    }
+   ],
    "likeness_locked": {
     "error_deg": {
      "L1/2": -1.0,
@@ -9949,13 +10577,246 @@
    }
   },
   "T9/10": {
-   "axis_sensitivity": {
-    "angle_deg": 4.133,
-    "axis_offset_mm": 17.2208,
-    "fit_note": "the shaft and bearings move 17.2 mm in the disc plane; along the axis a 4.1 deg tilt moves the upper bearing centre by height x tan(angle)",
-    "moment_change_bound_nm": 11.2286,
-    "moment_change_pct_of_factored_resultant": 11.2417
-   },
+   "axis_grid": [
+    {
+     "ap_mm": 0.3355,
+     "axis_point_mm": [
+      5.027,
+      1235.076,
+      -2.3819
+     ],
+     "bend_change_vs_arc_nm": 0.0,
+     "bend_resultant_factored_nm": 99.8834,
+     "id": "arc",
+     "ml_mm": -1.582,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1623.9042,
+       "r_upper_n": 1954.6676,
+       "s0": 1.6115
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2452.168,
+       "r_upper_n": 2782.9319,
+       "s0": 1.635
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2915.9899,
+       "r_upper_n": 3246.7539,
+       "s0": 1.54
+      }
+     },
+     "shoulder_off_human_mm": 23.2645,
+     "shoulder_travel_human_mm": 91.2536,
+     "spinous_off_human_max_mm": 18.993,
+     "twist_change_vs_arc_nm": 0.0,
+     "twist_factored_nm": 47.3675
+    },
+    {
+     "ap_mm": 0.3355,
+     "axis_point_mm": [
+      5.0237,
+      1235.0882,
+      -0.8
+     ],
+     "bend_change_vs_arc_nm": -0.0004,
+     "bend_resultant_factored_nm": 99.8829,
+     "id": "ap+0.3",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1623.891,
+       "r_upper_n": 1954.6586,
+       "s0": 1.6115
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2452.1511,
+       "r_upper_n": 2782.9189,
+       "s0": 1.635
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2915.9709,
+       "r_upper_n": 3246.7387,
+       "s0": 1.54
+      }
+     },
+     "shoulder_off_human_mm": 23.3089,
+     "shoulder_travel_human_mm": 91.1847,
+     "spinous_off_human_max_mm": 18.8674,
+     "twist_change_vs_arc_nm": -0.0817,
+     "twist_factored_nm": 47.2858
+    },
+    {
+     "ap_mm": 2.3355,
+     "axis_point_mm": [
+      6.9533,
+      1235.6141,
+      -0.8
+     ],
+     "bend_change_vs_arc_nm": -0.2449,
+     "bend_resultant_factored_nm": 99.6385,
+     "id": "ap+2.3",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1619.732,
+       "r_upper_n": 1949.854,
+       "s0": 1.6155
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2445.9515,
+       "r_upper_n": 2776.0737,
+       "s0": 1.639
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2908.6303,
+       "r_upper_n": 3238.7526,
+       "s0": 1.5438
+      }
+     },
+     "shoulder_off_human_mm": 22.8711,
+     "shoulder_travel_human_mm": 91.1537,
+     "spinous_off_human_max_mm": 18.0275,
+     "twist_change_vs_arc_nm": -0.5882,
+     "twist_factored_nm": 46.7793
+    },
+    {
+     "ap_mm": 4.3355,
+     "axis_point_mm": [
+      8.8829,
+      1236.14,
+      -0.8
+     ],
+     "bend_change_vs_arc_nm": -0.4889,
+     "bend_resultant_factored_nm": 99.3945,
+     "id": "ap+4.3",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1615.5809,
+       "r_upper_n": 1945.0578,
+       "s0": 1.6195
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2439.7632,
+       "r_upper_n": 2769.2403,
+       "s0": 1.643
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2901.3032,
+       "r_upper_n": 3230.7803,
+       "s0": 1.5476
+      }
+     },
+     "shoulder_off_human_mm": 22.4571,
+     "shoulder_travel_human_mm": 91.1228,
+     "spinous_off_human_max_mm": 17.1889,
+     "twist_change_vs_arc_nm": -1.0928,
+     "twist_factored_nm": 46.2747
+    },
+    {
+     "ap_mm": 6.3355,
+     "axis_point_mm": [
+      10.8126,
+      1236.6659,
+      -0.8
+     ],
+     "bend_change_vs_arc_nm": -0.7311,
+     "bend_resultant_factored_nm": 99.1523,
+     "id": "ap+6.3",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1610.7363,
+       "r_upper_n": 1940.2132,
+       "s0": 1.6235
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2432.8424,
+       "r_upper_n": 2762.3195,
+       "s0": 1.6472
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2893.2289,
+       "r_upper_n": 3222.7061,
+       "s0": 1.5515
+      }
+     },
+     "shoulder_off_human_mm": 22.0683,
+     "shoulder_travel_human_mm": 91.0919,
+     "spinous_off_human_max_mm": 16.3518,
+     "twist_change_vs_arc_nm": -1.58,
+     "twist_factored_nm": 45.7875
+    },
+    {
+     "ap_mm": 8.3355,
+     "axis_point_mm": [
+      12.7422,
+      1237.1918,
+      -0.8
+     ],
+     "bend_change_vs_arc_nm": -0.9742,
+     "bend_resultant_factored_nm": 98.9092,
+     "id": "ap+8.3",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1606.6029,
+       "r_upper_n": 1935.435,
+       "s0": 1.6275
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2426.6797,
+       "r_upper_n": 2755.512,
+       "s0": 1.6512
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2885.9316,
+       "r_upper_n": 3214.764,
+       "s0": 1.5553
+      }
+     },
+     "shoulder_off_human_mm": 21.7062,
+     "shoulder_travel_human_mm": 91.0612,
+     "spinous_off_human_max_mm": 15.5165,
+     "twist_change_vs_arc_nm": -2.0817,
+     "twist_factored_nm": 45.2858
+    },
+    {
+     "ap_mm": 10.3355,
+     "axis_point_mm": [
+      14.6718,
+      1237.7177,
+      -0.8
+     ],
+     "bend_change_vs_arc_nm": -1.2169,
+     "bend_resultant_factored_nm": 98.6665,
+     "id": "ap+10.3",
+     "ml_mm": 0.0,
+     "s0_by_option": {
+      "B1-6805x2-s50": {
+       "r_lower_n": 1602.4774,
+       "r_upper_n": 1930.6651,
+       "s0": 1.6316
+      },
+      "B1-6905x2-s35": {
+       "r_lower_n": 2420.5283,
+       "r_upper_n": 2748.7162,
+       "s0": 1.6553
+      },
+      "B1-6906x2-s30": {
+       "r_lower_n": 2878.6476,
+       "r_upper_n": 3206.8356,
+       "s0": 1.5592
+      }
+     },
+     "shoulder_off_human_mm": 21.372,
+     "shoulder_travel_human_mm": 91.0305,
+     "spinous_off_human_max_mm": 14.6832,
+     "twist_change_vs_arc_nm": -2.5815,
+     "twist_factored_nm": 44.786
+    }
+   ],
    "likeness_locked": {
     "error_deg": {
      "L1/2": -1.0,
@@ -15114,7 +15975,7 @@
    "tip_skin_depth_upper_mm": 10.3
   }
  },
- "lower_column_lock": {
+ "lower_column_lock_first_pass": {
   "dome_key": {
    "note": "pin at the dome radius 12 mm: the cup slot must run the full flex arc; one per level",
    "pin_d_needed_mm": 4.093,
@@ -15151,6 +16012,2558 @@
   "recommendation": "dome key (pin in slot) per level, facets at the 0.1 mm running fit as the backstop [design]",
   "springs": {
    "note": "spinous and transverse springs act on bend axes; their twist stiffness is small (a spring at 30 to 45 mm offset gives T = k r^2 theta about the axis only through its lateral stiffness): not counted as a lock"
+  }
+ },
+ "lower_twist_torques": {
+  "L1/2": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 45.0
+   },
+   "twist_factored_nm": 47.8865,
+   "twist_unfactored_nm": 31.9243,
+   "walking_twist_nm": 2.28
+  },
+  "L2/3": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 30.0
+   },
+   "twist_factored_nm": 35.0083,
+   "twist_unfactored_nm": 23.3389,
+   "walking_twist_nm": 2.28
+  },
+  "L3/4": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 30.0
+   },
+   "twist_factored_nm": 25.1703,
+   "twist_unfactored_nm": 16.7802,
+   "walking_twist_nm": 2.28
+  },
+  "L4/5": {
+   "governing_case": {
+    "arms": "side",
+    "ax_deg": 0.0,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 75.0
+   },
+   "twist_factored_nm": 22.6314,
+   "twist_unfactored_nm": 15.0876,
+   "walking_twist_nm": 2.28
+  },
+  "L5/S1": {
+   "governing_case": {
+    "arms": "side",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 60.0
+   },
+   "twist_factored_nm": 38.6466,
+   "twist_unfactored_nm": 25.7644,
+   "walking_twist_nm": 2.28
+  },
+  "T10/11": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 45.0
+   },
+   "twist_factored_nm": 48.055,
+   "twist_unfactored_nm": 32.0367,
+   "walking_twist_nm": 2.28
+  },
+  "T11/12": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 45.0
+   },
+   "twist_factored_nm": 49.8921,
+   "twist_unfactored_nm": 33.2614,
+   "walking_twist_nm": 2.28
+  },
+  "T12/L1": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": 38.5,
+    "kind": "static",
+    "lat_deg": 36.3,
+    "theta_deg": 45.0
+   },
+   "twist_factored_nm": 51.4893,
+   "twist_unfactored_nm": 34.3262,
+   "walking_twist_nm": 2.28
+  },
+  "T9/10": {
+   "governing_case": {
+    "arms": "reach",
+    "ax_deg": -38.5,
+    "kind": "static",
+    "lat_deg": -36.3,
+    "theta_deg": 45.0
+   },
+   "twist_factored_nm": 48.6163,
+   "twist_unfactored_nm": 32.4108,
+   "walking_twist_nm": 2.28
+  }
+ },
+ "per_level": {
+  "T7/8": {
+   "anti_twist_below": {
+    "allowables": {
+     "al_bearing_yield_over_1_5_mpa": 257.3333,
+     "petg_long_term_mpa": 2.5591,
+     "petg_peak_mpa": 13.3333,
+     "pom_c_compressive_over_1_5_mpa": 62.0533,
+     "tags": "PETG: round 2 targets via spinelib (fetch-summary there); UHMW, 6061, POM-C: materials.json (fetch-summary)",
+     "uhmw_2pct_mpa": 10.5
+    },
+    "first_moving_level": "T9/10",
+    "levels": {
+     "L1/2": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 62.8496,
+        "printed": 62.8496,
+        "uhmw": 79.8091
+       },
+       "bend_friction_nm_at_factored_twist": 15.0724,
+       "bend_friction_nm_walking": 0.7176,
+       "contact_area_mm2": 61.6302,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 61.6302,
+         "dist_to_pivot_mm": 29.977,
+         "lever_mm": 29.54
+        },
+        "right": {
+         "area_mm2": 123.8573,
+         "dist_to_pivot_mm": 29.441,
+         "lever_mm": 28.5721
+        }
+       },
+       "force_per_facet_n": 837.9952,
+       "lever_mm": 28.5721,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.75,
+       "play_each_way_deg": 0.2005,
+       "pressure_mpa": 13.5972,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 7.9278,
+        "printed": 7.9278,
+        "uhmw": 8.9336
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4999,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.1731,
+       "passes": false,
+       "pin_d_needed_mm": 4.1154,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3990.5413,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 323.2215,
+       "side_bend_friction_nm_at_factored_twist": 16.7603
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.3659,
+       "lever_mm": 40.8901,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0701,
+       "rod_d_needed_mm": 5.15,
+       "rod_side_force_n": 585.5507
+      },
+      "design_torque_nm": 47.8865,
+      "drive_torque_projected_nm": 42.0473,
+      "twist_factored_nm": 47.8865
+     },
+     "L2/3": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 47.3937,
+        "printed": 47.3937,
+        "uhmw": 60.1825
+       },
+       "bend_friction_nm_at_factored_twist": 15.8974,
+       "bend_friction_nm_walking": 0.8587,
+       "contact_area_mm2": 90.5721,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 128.6482,
+         "dist_to_pivot_mm": 41.9291,
+         "lever_mm": 40.9518
+        },
+        "right": {
+         "area_mm2": 90.5721,
+         "dist_to_pivot_mm": 35.3886,
+         "lever_mm": 33.3985
+        }
+       },
+       "force_per_facet_n": 631.9163,
+       "lever_mm": 33.3985,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 1.5,
+       "play_each_way_deg": 0.1716,
+       "pressure_mpa": 6.9769,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.8843,
+        "printed": 6.8843,
+        "uhmw": 7.7577
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5672,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.7957,
+       "passes": false,
+       "pin_d_needed_mm": 3.8638,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3517.51,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 303.4604,
+       "side_bend_friction_nm_at_factored_twist": 14.7735
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 12.663,
+       "lever_mm": 44.8612,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0639,
+       "rod_d_needed_mm": 4.7876,
+       "rod_side_force_n": 470.4523
+      },
+      "design_torque_nm": 42.2101,
+      "drive_torque_projected_nm": 42.2101,
+      "twist_factored_nm": 35.0083
+     },
+     "L3/4": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 41.0901,
+        "printed": 41.0901,
+        "uhmw": 52.1779
+       },
+       "bend_friction_nm_at_factored_twist": 13.2475,
+       "bend_friction_nm_walking": 0.726,
+       "contact_area_mm2": 66.8531,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 66.8531,
+         "dist_to_pivot_mm": 37.9839,
+         "lever_mm": 37.968
+        },
+        "right": {
+         "area_mm2": 124.4071,
+         "dist_to_pivot_mm": 40.3001,
+         "lever_mm": 40.2981
+        }
+       },
+       "force_per_facet_n": 547.8682,
+       "lever_mm": 37.968,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 0.0,
+       "play_each_way_deg": 0.1509,
+       "pressure_mpa": 8.1951,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.4102,
+        "printed": 6.4102,
+        "uhmw": 7.2234
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5754,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.7538,
+       "passes": false,
+       "pin_d_needed_mm": 3.8359,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3466.911,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 301.2698,
+       "side_bend_friction_nm_at_factored_twist": 14.561
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 12.4809,
+       "lever_mm": 47.9037,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0598,
+       "rod_d_needed_mm": 4.6615,
+       "rod_side_force_n": 434.2352
+      },
+      "design_torque_nm": 41.6029,
+      "drive_torque_projected_nm": 41.6029,
+      "twist_factored_nm": 25.1703
+     },
+     "L4/5": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 34.8056,
+        "printed": 34.8056,
+        "uhmw": 44.1976
+       },
+       "bend_friction_nm_at_factored_twist": 12.1047,
+       "bend_friction_nm_walking": 0.6893,
+       "contact_area_mm2": 126.3863,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 126.3863,
+         "dist_to_pivot_mm": 43.145,
+         "lever_mm": 43.1408
+        },
+        "right": {
+         "area_mm2": 141.1832,
+         "dist_to_pivot_mm": 43.4724,
+         "lever_mm": 43.4609
+        }
+       },
+       "force_per_facet_n": 464.0751,
+       "lever_mm": 43.1408,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 0.0,
+       "play_each_way_deg": 0.1328,
+       "pressure_mpa": 3.6719,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 5.8996,
+        "printed": 5.8996,
+        "uhmw": 6.6481
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5979,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.6448,
+       "passes": false,
+       "pin_d_needed_mm": 3.7632,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3336.7634,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 295.5609,
+       "side_bend_friction_nm_at_factored_twist": 14.0144
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 12.0123,
+       "lever_mm": 54.6576,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0524,
+       "rod_d_needed_mm": 4.4045,
+       "rod_side_force_n": 366.2911
+      },
+      "design_torque_nm": 40.0412,
+      "drive_torque_projected_nm": 40.0412,
+      "twist_factored_nm": 22.6314
+     },
+     "L5/S1": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 39.8236,
+        "printed": 39.8236,
+        "uhmw": 50.5696
+       },
+       "bend_friction_nm_at_factored_twist": 13.3385,
+       "bend_friction_nm_walking": 0.7869,
+       "contact_area_mm2": 22.3838,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 82.7888,
+         "dist_to_pivot_mm": 41.8675,
+         "lever_mm": 41.2611
+        },
+        "right": {
+         "area_mm2": 22.3838,
+         "dist_to_pivot_mm": 38.1656,
+         "lever_mm": 36.3918
+        }
+       },
+       "force_per_facet_n": 530.9807,
+       "lever_mm": 36.3918,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": -1.0,
+       "play_each_way_deg": 0.1574,
+       "pressure_mpa": 23.7216,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.3106,
+        "printed": 6.3106,
+        "uhmw": 7.1112
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.6195,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.5456,
+       "passes": false,
+       "pin_d_needed_mm": 3.6971,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3220.5534,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 290.3685,
+       "side_bend_friction_nm_at_factored_twist": 13.5263
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 11.594,
+       "lever_mm": 61.5028,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0466,
+       "rod_d_needed_mm": 4.1848,
+       "rod_side_force_n": 314.1858
+      },
+      "design_torque_nm": 38.6466,
+      "drive_torque_projected_nm": 36.4038,
+      "twist_factored_nm": 38.6466
+     },
+     "T10/11": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.2035,
+        "printed": 64.2035,
+        "uhmw": 81.5283
+       },
+       "bend_friction_nm_at_factored_twist": 14.8167,
+       "bend_friction_nm_walking": 0.703,
+       "contact_area_mm2": 38.9872,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 38.9872,
+         "dist_to_pivot_mm": 28.1081,
+         "lever_mm": 28.068
+        },
+        "right": {
+         "area_mm2": 80.5819,
+         "dist_to_pivot_mm": 28.8471,
+         "lever_mm": 28.8455
+        }
+       },
+       "force_per_facet_n": 856.0469,
+       "lever_mm": 28.068,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.25,
+       "play_each_way_deg": 0.2041,
+       "pressure_mpa": 21.9571,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0127,
+        "printed": 8.0127,
+        "uhmw": 9.0293
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4982,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.1839,
+       "passes": false,
+       "pin_d_needed_mm": 4.1226,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4004.5872,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 323.7898,
+       "side_bend_friction_nm_at_factored_twist": 16.8193
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.4165,
+       "lever_mm": 39.1331,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0732,
+       "rod_d_needed_mm": 5.232,
+       "rod_side_force_n": 613.9945
+      },
+      "design_torque_nm": 48.055,
+      "drive_torque_projected_nm": 41.9988,
+      "twist_factored_nm": 48.055
+     },
+     "T11/12": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.2147,
+        "printed": 64.2147,
+        "uhmw": 81.5425
+       },
+       "bend_friction_nm_at_factored_twist": 15.5836,
+       "bend_friction_nm_walking": 0.7121,
+       "contact_area_mm2": 24.6301,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 58.5514,
+         "dist_to_pivot_mm": 29.2045,
+         "lever_mm": 29.1359
+        },
+        "right": {
+         "area_mm2": 24.6301,
+         "dist_to_pivot_mm": 30.335,
+         "lever_mm": 30.3244
+        }
+       },
+       "force_per_facet_n": 856.1959,
+       "lever_mm": 29.1359,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.5,
+       "play_each_way_deg": 0.1967,
+       "pressure_mpa": 34.7622,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0134,
+        "printed": 8.0134,
+        "uhmw": 9.0301
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4798,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.301,
+       "passes": false,
+       "pin_d_needed_mm": 4.2007,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4157.6713,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 329.9206,
+       "side_bend_friction_nm_at_factored_twist": 17.4622
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.9676,
+       "lever_mm": 33.9205,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0845,
+       "rod_d_needed_mm": 5.5564,
+       "rod_side_force_n": 735.4256
+      },
+      "design_torque_nm": 49.8921,
+      "drive_torque_projected_nm": 41.9821,
+      "twist_factored_nm": 49.8921
+     },
+     "T12/L1": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.7145,
+        "printed": 64.7145,
+        "uhmw": 82.1772
+       },
+       "bend_friction_nm_at_factored_twist": 16.2302,
+       "bend_friction_nm_walking": 0.7187,
+       "contact_area_mm2": 60.0358,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 66.5625,
+         "dist_to_pivot_mm": 31.3497,
+         "lever_mm": 31.2652
+        },
+        "right": {
+         "area_mm2": 60.0358,
+         "dist_to_pivot_mm": 30.9427,
+         "lever_mm": 29.8364
+        }
+       },
+       "force_per_facet_n": 862.8604,
+       "lever_mm": 29.8364,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.75,
+       "play_each_way_deg": 0.192,
+       "pressure_mpa": 14.3724,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0445,
+        "printed": 8.0445,
+        "uhmw": 9.0652
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.465,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.4011,
+       "passes": false,
+       "pin_d_needed_mm": 4.2674,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4290.7791,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 335.1602,
+       "side_bend_friction_nm_at_factored_twist": 18.0213
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 15.4468,
+       "lever_mm": 34.6022,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0828,
+       "rod_d_needed_mm": 5.578,
+       "rod_side_force_n": 744.0183
+      },
+      "design_torque_nm": 51.4893,
+      "drive_torque_projected_nm": 41.7725,
+      "twist_factored_nm": 51.4893
+     },
+     "T9/10": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 63.6381,
+        "printed": 63.6381,
+        "uhmw": 80.8103
+       },
+       "bend_friction_nm_at_factored_twist": 15.2026,
+       "bend_friction_nm_walking": 0.713,
+       "contact_area_mm2": 74.7935,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 74.7935,
+         "dist_to_pivot_mm": 29.8614,
+         "lever_mm": 29.813
+        },
+        "right": {
+         "area_mm2": 80.9117,
+         "dist_to_pivot_mm": 29.0641,
+         "lever_mm": 28.6481
+        }
+       },
+       "force_per_facet_n": 848.5082,
+       "lever_mm": 28.6481,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.25,
+       "play_each_way_deg": 0.2,
+       "pressure_mpa": 11.3447,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 7.9773,
+        "printed": 7.9773,
+        "uhmw": 8.9895
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4924,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.2199,
+       "passes": false,
+       "pin_d_needed_mm": 4.1466,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4051.355,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 325.675,
+       "side_bend_friction_nm_at_factored_twist": 17.0157
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.5849,
+       "lever_mm": 42.9571,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0667,
+       "rod_d_needed_mm": 5.0916,
+       "rod_side_force_n": 565.8699
+      },
+      "design_torque_nm": 48.6163,
+      "drive_torque_projected_nm": 41.9636,
+      "twist_factored_nm": 48.6163
+     }
+    },
+    "recommended": "a_facets_uhmw_pad",
+    "round2_reference": "round 2: open junction facets allow up to 6.6 deg under 16.9 N m (ticket)",
+    "rule": "[design, fixed before the numbers] the dome key if it passes and leaves less play; else facet stop faces with a replaceable UHMW pad (part C's stop-pad family, no metal-on-print fretting), then a metal pad, then bare print, the first whose needed face (force / allowable) is a square no larger than facet_face_max_mm at every level; spring links not alone (die springs have no shear stiffness; a loaded guide rod adds sliding friction to the bend springs, a G2 risk)",
+    "totals": {
+     "a_metal_all_pass": true,
+     "a_play_each_way_deg": 1.6061,
+     "a_printed_all_pass": true,
+     "a_uhmw_all_pass": true,
+     "a_worst_bend_friction_nm": 16.2302,
+     "a_worst_pressure_mpa": 34.7622,
+     "a_worst_uhmw_side_mm": 9.0652,
+     "a_worst_walking_bend_friction_nm": 0.8587,
+     "b_all_pass": false,
+     "b_play_each_way_deg": 2.1486,
+     "b_worst_pom_slot_mpa": 335.1602,
+     "c_play_each_way_deg": 0.5999,
+     "c_worst_rod_d_mm": 5.578
+    }
+   },
+   "buildable": {
+    "axial": {
+     "lower_bearing": "located: inner ring on a shaft retaining ring (DIN 471, 25 mm), outer ring between the sleeve shoulder and the screwed cover; takes all the axial load",
+     "preload_n": [
+      50.0,
+      100.0
+     ],
+     "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
+     "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
+    },
+    "custom_parts_routes": {
+     "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
+     "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+     "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
+    },
+    "housing_remedy": {
+     "alternative": "a bought tolerance ring in a milled groove (no compound, removable); needs a groove and about 0.2 to 0.5 mm radial gap (unsourced)",
+     "bearing_od_tolerance_um_unsourced": [
+      -11,
+      0
+     ],
+     "bore_mm": [
+      37.0,
+      37.06
+     ],
+     "chosen": "clearance bore 37.00 to 37.06 mm (nominal +0.03, +/-0.03) with an anaerobic bearing retainer, outer rings clamped axially between a milled shoulder and a screwed cover; this is adr-0024 D3's own seat rule ('clearance fit plus anaerobic retainer')",
+     "clearance_range_mm": [
+      0.0,
+      0.071
+     ],
+     "g3_reading": "G3 forbids a bonded or sealed per-level assembly; the twist joint is one joint, not a per-level assembly, so the retainer is outside G3's words but is a bond: for Joe"
+    },
+    "load_regime": "the shaft is fixed to the lower piece and the upper body's moment (lean and side bend) keeps its direction in the lower piece's frame, so the inner rings see a stationary load and the outer rings (housing, upper piece) a load that turns over them through +/-32.9 deg: rotating outer ring load, oscillating",
+    "maker_fits": {
+     "deviations_tag": "unsourced (ISO 286 values recalled)",
+     "deviations_um": {
+      "housing_J7_um": [
+       -11,
+       14
+      ],
+      "housing_K7_um": [
+       -18,
+       7
+      ],
+      "housing_M7_um": [
+       -25,
+       0
+      ],
+      "housing_N7_um": [
+       -33,
+       -8
+      ],
+      "shaft_g6_um": [
+       -20,
+       -7
+      ],
+      "shaft_h6_um": [
+       -13,
+       0
+      ],
+      "shaft_k5_um": [
+       2,
+       11
+      ]
+     },
+     "housing": "N7 for a rotating outer ring under ordinary load, M7 under small or variable load; K7 or J7 when the load direction is indeterminate (fetch-summary: ISO-type housing table on help.autodesk.com Inventor 'Radial Bearing Housing Bore Tolerances')",
+     "shaft": "g6 or h6 for a stationary inner ring load (unsourced recall of the maker tables)"
+    },
+    "mill": {
+     "interpolated_bore_pm_mm": 0.03,
+     "mill_band_mm": 0.06,
+     "mill_holds_n7": false,
+     "n7_band_mm": 0.025,
+     "roundness_mm": 0.02,
+     "roundness_vs_band": 0.8,
+     "source": "adr-0024 D2 (materials.json shop, primary)"
+    },
+    "sealing": "6805-2RS (rubber seals both sides; same boundary dimensions; ratings row not read for the 2RS variant: unsourced)",
+    "shaft": {
+     "bore_mm": 16.0,
+     "bore_note": "16 mm [design]; catalogue hollow-shaft bores at 25 mm OD not read (unsourced); 15 mm is the least that passes a 12 mm sheaf (detail_tables.md section 5)",
+     "check_steel": {
+      "allow_mpa": 226.6667,
+      "bore_mm": 16.0,
+      "case": {
+       "frame": 46,
+       "kind": "move",
+       "move": "forward bend (return)",
+       "speed": "calm with payload"
+      },
+      "deflection_upper_bearing_mm": 0.0198,
+      "fatigue_passes": true,
+      "fatigue_strength_mpa": 275.0,
+      "feasible": true,
+      "mass_g": 163.8017,
+      "misalignment_arcmin": 1.1112,
+      "misalignment_limit_arcmin": 10.0,
+      "misalignment_passes": true,
+      "moment_at_plane_nm": 83.2102,
+      "od_mm": 25,
+      "sigma_bend_axial_mpa": 65.4251,
+      "stress_passes": true,
+      "tau_mpa": 0.9124,
+      "torque_nm": 2.3296,
+      "vm_mpa": 65.4442,
+      "walking_bending_mpa": 60.2395,
+      "wall_mm": 4.5
+     },
+     "od_mm": 25,
+     "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
+     "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm"
+    }
+   },
+   "drive": {
+    "angle_each_way_deg": 30.9,
+    "factored_torque_nm": 42.3008,
+    "radius_force_table": [
+     {
+      "radius_mm": 15,
+      "tangential_force_n": 2820.0524
+     },
+     {
+      "radius_mm": 20,
+      "tangential_force_n": 2115.0393
+     },
+     {
+      "radius_mm": 25,
+      "tangential_force_n": 1692.0314
+     },
+     {
+      "radius_mm": 30,
+      "tangential_force_n": 1410.0262
+     },
+     {
+      "radius_mm": 40,
+      "tangential_force_n": 1057.5196
+     },
+     {
+      "radius_mm": 50,
+      "tangential_force_n": 846.0157
+     }
+    ],
+    "reaction_path": "actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft clamp in the lower piece -> the column below (anti-twist) -> pelvis",
+    "sheaf": {
+     "bore_mm": 16.0,
+     "free_length_needed_mm": 182.7778,
+     "passes_10mm": true,
+     "passes_12mm": true,
+     "passes_rating_over_shaft": false,
+     "rating_deg_per_m_unsourced": 180.0,
+     "rule": "the sheaf is clamped at the shaft foot (lower piece) and where it leaves the shaft top into the block (upper); all the twist sits on the length between; to meet a +/-180 deg per m rating (unsourced) the clamps must be that far apart",
+     "shaft_length_above_clamp_mm": 72.0,
+     "total_swing_deg": 65.8,
+     "twist_deg_per_m_each_way": 456.9444,
+     "twist_deg_per_mm_each_way": 0.4569
+    },
+    "stop": "a lug on a collar clamped to the shaft top (lower piece) against two faces milled in the housing sleeve (upper piece), at 25 mm, with UHMW or urethane pads",
+    "stop_deg": 32.9,
+    "stop_force_n": 1692.0314,
+    "stop_radius_mm": 25.0,
+    "ticket_tj_ax_factored_nm": 25.539,
+    "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
+    "walking_torque_p95_nm": 2.28
+   },
+   "primary_option": "B1-6805x2-s40"
+  },
+  "T8/9": {
+   "anti_twist_below": {
+    "allowables": {
+     "al_bearing_yield_over_1_5_mpa": 257.3333,
+     "petg_long_term_mpa": 2.5591,
+     "petg_peak_mpa": 13.3333,
+     "pom_c_compressive_over_1_5_mpa": 62.0533,
+     "tags": "PETG: round 2 targets via spinelib (fetch-summary there); UHMW, 6061, POM-C: materials.json (fetch-summary)",
+     "uhmw_2pct_mpa": 10.5
+    },
+    "first_moving_level": "T9/10",
+    "levels": {
+     "L1/2": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 62.8496,
+        "printed": 62.8496,
+        "uhmw": 79.8091
+       },
+       "bend_friction_nm_at_factored_twist": 15.0724,
+       "bend_friction_nm_walking": 0.7176,
+       "contact_area_mm2": 61.6302,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 61.6302,
+         "dist_to_pivot_mm": 29.977,
+         "lever_mm": 29.54
+        },
+        "right": {
+         "area_mm2": 123.8573,
+         "dist_to_pivot_mm": 29.441,
+         "lever_mm": 28.5721
+        }
+       },
+       "force_per_facet_n": 837.9952,
+       "lever_mm": 28.5721,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.75,
+       "play_each_way_deg": 0.2005,
+       "pressure_mpa": 13.5972,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 7.9278,
+        "printed": 7.9278,
+        "uhmw": 8.9336
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4999,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.1731,
+       "passes": false,
+       "pin_d_needed_mm": 4.1154,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3990.5413,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 323.2215,
+       "side_bend_friction_nm_at_factored_twist": 16.7603
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.3659,
+       "lever_mm": 40.8901,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0701,
+       "rod_d_needed_mm": 5.15,
+       "rod_side_force_n": 585.5507
+      },
+      "design_torque_nm": 47.8865,
+      "drive_torque_projected_nm": 43.9132,
+      "twist_factored_nm": 47.8865
+     },
+     "L2/3": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 48.9906,
+        "printed": 48.9906,
+        "uhmw": 62.2103
+       },
+       "bend_friction_nm_at_factored_twist": 16.4331,
+       "bend_friction_nm_walking": 0.8587,
+       "contact_area_mm2": 90.5721,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 128.6482,
+         "dist_to_pivot_mm": 41.9291,
+         "lever_mm": 40.9518
+        },
+        "right": {
+         "area_mm2": 90.5721,
+         "dist_to_pivot_mm": 35.3886,
+         "lever_mm": 33.3985
+        }
+       },
+       "force_per_facet_n": 653.2083,
+       "lever_mm": 33.3985,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 1.5,
+       "play_each_way_deg": 0.1716,
+       "pressure_mpa": 7.212,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.9993,
+        "printed": 6.9993,
+        "uhmw": 7.8874
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5487,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.8925,
+       "passes": false,
+       "pin_d_needed_mm": 3.9283,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3636.0299,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 308.5305,
+       "side_bend_friction_nm_at_factored_twist": 15.2713
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 13.0897,
+       "lever_mm": 44.8612,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0639,
+       "rod_d_needed_mm": 4.8408,
+       "rod_side_force_n": 486.3039
+      },
+      "design_torque_nm": 43.6324,
+      "drive_torque_projected_nm": 43.6324,
+      "twist_factored_nm": 35.0083
+     },
+     "L3/4": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 42.1731,
+        "printed": 42.1731,
+        "uhmw": 53.5531
+       },
+       "bend_friction_nm_at_factored_twist": 13.5966,
+       "bend_friction_nm_walking": 0.726,
+       "contact_area_mm2": 66.8531,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 66.8531,
+         "dist_to_pivot_mm": 37.9839,
+         "lever_mm": 37.968
+        },
+        "right": {
+         "area_mm2": 124.4071,
+         "dist_to_pivot_mm": 40.3001,
+         "lever_mm": 40.2981
+        }
+       },
+       "force_per_facet_n": 562.3076,
+       "lever_mm": 37.968,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 0.0,
+       "play_each_way_deg": 0.1509,
+       "pressure_mpa": 8.4111,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.4941,
+        "printed": 6.4941,
+        "uhmw": 7.318
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5607,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.8292,
+       "passes": false,
+       "pin_d_needed_mm": 3.8861,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3558.2838,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 305.2141,
+       "side_bend_friction_nm_at_factored_twist": 14.9448
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 12.8098,
+       "lever_mm": 47.9037,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0598,
+       "rod_d_needed_mm": 4.7021,
+       "rod_side_force_n": 445.6798
+      },
+      "design_torque_nm": 42.6994,
+      "drive_torque_projected_nm": 42.6994,
+      "twist_factored_nm": 25.1703
+     },
+     "L4/5": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 35.3898,
+        "printed": 35.3898,
+        "uhmw": 44.9394
+       },
+       "bend_friction_nm_at_factored_twist": 12.3078,
+       "bend_friction_nm_walking": 0.6893,
+       "contact_area_mm2": 126.3863,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 126.3863,
+         "dist_to_pivot_mm": 43.145,
+         "lever_mm": 43.1408
+        },
+        "right": {
+         "area_mm2": 141.1832,
+         "dist_to_pivot_mm": 43.4724,
+         "lever_mm": 43.4609
+        }
+       },
+       "force_per_facet_n": 471.8639,
+       "lever_mm": 43.1408,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 0.0,
+       "play_each_way_deg": 0.1328,
+       "pressure_mpa": 3.7335,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 5.9489,
+        "printed": 5.9489,
+        "uhmw": 6.7037
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.588,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.692,
+       "passes": false,
+       "pin_d_needed_mm": 3.7946,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3392.7658,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 298.0309,
+       "side_bend_friction_nm_at_factored_twist": 14.2496
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 12.214,
+       "lever_mm": 54.6576,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0524,
+       "rod_d_needed_mm": 4.429,
+       "rod_side_force_n": 372.4387
+      },
+      "design_torque_nm": 40.7132,
+      "drive_torque_projected_nm": 40.7132,
+      "twist_factored_nm": 22.6314
+     },
+     "L5/S1": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 39.8236,
+        "printed": 39.8236,
+        "uhmw": 50.5696
+       },
+       "bend_friction_nm_at_factored_twist": 13.3385,
+       "bend_friction_nm_walking": 0.7869,
+       "contact_area_mm2": 22.3838,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 82.7888,
+         "dist_to_pivot_mm": 41.8675,
+         "lever_mm": 41.2611
+        },
+        "right": {
+         "area_mm2": 22.3838,
+         "dist_to_pivot_mm": 38.1656,
+         "lever_mm": 36.3918
+        }
+       },
+       "force_per_facet_n": 530.9807,
+       "lever_mm": 36.3918,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": -1.0,
+       "play_each_way_deg": 0.1574,
+       "pressure_mpa": 23.7216,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.3106,
+        "printed": 6.3106,
+        "uhmw": 7.1112
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.6195,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.5456,
+       "passes": false,
+       "pin_d_needed_mm": 3.6971,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3220.5534,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 290.3685,
+       "side_bend_friction_nm_at_factored_twist": 13.5263
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 11.594,
+       "lever_mm": 61.5028,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0466,
+       "rod_d_needed_mm": 4.1848,
+       "rod_side_force_n": 314.1858
+      },
+      "design_torque_nm": 38.6466,
+      "drive_torque_projected_nm": 36.4371,
+      "twist_factored_nm": 38.6466
+     },
+     "T10/11": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.2035,
+        "printed": 64.2035,
+        "uhmw": 81.5283
+       },
+       "bend_friction_nm_at_factored_twist": 14.8167,
+       "bend_friction_nm_walking": 0.703,
+       "contact_area_mm2": 38.9872,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 38.9872,
+         "dist_to_pivot_mm": 28.1081,
+         "lever_mm": 28.068
+        },
+        "right": {
+         "area_mm2": 80.5819,
+         "dist_to_pivot_mm": 28.8471,
+         "lever_mm": 28.8455
+        }
+       },
+       "force_per_facet_n": 856.0469,
+       "lever_mm": 28.068,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.25,
+       "play_each_way_deg": 0.2041,
+       "pressure_mpa": 21.9571,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0127,
+        "printed": 8.0127,
+        "uhmw": 9.0293
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4982,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.1839,
+       "passes": false,
+       "pin_d_needed_mm": 4.1226,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4004.5872,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 323.7898,
+       "side_bend_friction_nm_at_factored_twist": 16.8193
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.4165,
+       "lever_mm": 39.1331,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0732,
+       "rod_d_needed_mm": 5.232,
+       "rod_side_force_n": 613.9945
+      },
+      "design_torque_nm": 48.055,
+      "drive_torque_projected_nm": 43.8909,
+      "twist_factored_nm": 48.055
+     },
+     "T11/12": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.2147,
+        "printed": 64.2147,
+        "uhmw": 81.5425
+       },
+       "bend_friction_nm_at_factored_twist": 15.5836,
+       "bend_friction_nm_walking": 0.7121,
+       "contact_area_mm2": 24.6301,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 58.5514,
+         "dist_to_pivot_mm": 29.2045,
+         "lever_mm": 29.1359
+        },
+        "right": {
+         "area_mm2": 24.6301,
+         "dist_to_pivot_mm": 30.335,
+         "lever_mm": 30.3244
+        }
+       },
+       "force_per_facet_n": 856.1959,
+       "lever_mm": 29.1359,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.5,
+       "play_each_way_deg": 0.1967,
+       "pressure_mpa": 34.7622,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0134,
+        "printed": 8.0134,
+        "uhmw": 9.0301
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4798,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.301,
+       "passes": false,
+       "pin_d_needed_mm": 4.2007,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4157.6713,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 329.9206,
+       "side_bend_friction_nm_at_factored_twist": 17.4622
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.9676,
+       "lever_mm": 33.9205,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0845,
+       "rod_d_needed_mm": 5.5564,
+       "rod_side_force_n": 735.4256
+      },
+      "design_torque_nm": 49.8921,
+      "drive_torque_projected_nm": 43.8742,
+      "twist_factored_nm": 49.8921
+     },
+     "T12/L1": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.7145,
+        "printed": 64.7145,
+        "uhmw": 82.1772
+       },
+       "bend_friction_nm_at_factored_twist": 16.2302,
+       "bend_friction_nm_walking": 0.7187,
+       "contact_area_mm2": 60.0358,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 66.5625,
+         "dist_to_pivot_mm": 31.3497,
+         "lever_mm": 31.2652
+        },
+        "right": {
+         "area_mm2": 60.0358,
+         "dist_to_pivot_mm": 30.9427,
+         "lever_mm": 29.8364
+        }
+       },
+       "force_per_facet_n": 862.8604,
+       "lever_mm": 29.8364,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.75,
+       "play_each_way_deg": 0.192,
+       "pressure_mpa": 14.3724,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0445,
+        "printed": 8.0445,
+        "uhmw": 9.0652
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.465,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.4011,
+       "passes": false,
+       "pin_d_needed_mm": 4.2674,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4290.7791,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 335.1602,
+       "side_bend_friction_nm_at_factored_twist": 18.0213
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 15.4468,
+       "lever_mm": 34.6022,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0828,
+       "rod_d_needed_mm": 5.578,
+       "rod_side_force_n": 744.0183
+      },
+      "design_torque_nm": 51.4893,
+      "drive_torque_projected_nm": 43.7548,
+      "twist_factored_nm": 51.4893
+     },
+     "T9/10": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 63.6381,
+        "printed": 63.6381,
+        "uhmw": 80.8103
+       },
+       "bend_friction_nm_at_factored_twist": 15.2026,
+       "bend_friction_nm_walking": 0.713,
+       "contact_area_mm2": 74.7935,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 74.7935,
+         "dist_to_pivot_mm": 29.8614,
+         "lever_mm": 29.813
+        },
+        "right": {
+         "area_mm2": 80.9117,
+         "dist_to_pivot_mm": 29.0641,
+         "lever_mm": 28.6481
+        }
+       },
+       "force_per_facet_n": 848.5082,
+       "lever_mm": 28.6481,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.25,
+       "play_each_way_deg": 0.2,
+       "pressure_mpa": 11.3447,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 7.9773,
+        "printed": 7.9773,
+        "uhmw": 8.9895
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4924,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.2199,
+       "passes": false,
+       "pin_d_needed_mm": 4.1466,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4051.355,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 325.675,
+       "side_bend_friction_nm_at_factored_twist": 17.0157
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.5849,
+       "lever_mm": 42.9571,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0667,
+       "rod_d_needed_mm": 5.0916,
+       "rod_side_force_n": 565.8699
+      },
+      "design_torque_nm": 48.6163,
+      "drive_torque_projected_nm": 43.8692,
+      "twist_factored_nm": 48.6163
+     }
+    },
+    "recommended": "a_facets_uhmw_pad",
+    "round2_reference": "round 2: open junction facets allow up to 6.6 deg under 16.9 N m (ticket)",
+    "rule": "[design, fixed before the numbers] the dome key if it passes and leaves less play; else facet stop faces with a replaceable UHMW pad (part C's stop-pad family, no metal-on-print fretting), then a metal pad, then bare print, the first whose needed face (force / allowable) is a square no larger than facet_face_max_mm at every level; spring links not alone (die springs have no shear stiffness; a loaded guide rod adds sliding friction to the bend springs, a G2 risk)",
+    "totals": {
+     "a_metal_all_pass": true,
+     "a_play_each_way_deg": 1.6061,
+     "a_printed_all_pass": true,
+     "a_uhmw_all_pass": true,
+     "a_worst_bend_friction_nm": 16.4331,
+     "a_worst_pressure_mpa": 34.7622,
+     "a_worst_uhmw_side_mm": 9.0652,
+     "a_worst_walking_bend_friction_nm": 0.8587,
+     "b_all_pass": false,
+     "b_play_each_way_deg": 2.1486,
+     "b_worst_pom_slot_mpa": 335.1602,
+     "c_play_each_way_deg": 0.5999,
+     "c_worst_rod_d_mm": 5.578
+    }
+   },
+   "buildable": {
+    "axial": {
+     "lower_bearing": "located: inner ring on a shaft retaining ring (DIN 471, 25 mm), outer ring between the sleeve shoulder and the screwed cover; takes all the axial load",
+     "preload_n": [
+      50.0,
+      100.0
+     ],
+     "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
+     "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
+    },
+    "custom_parts_routes": {
+     "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
+     "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+     "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
+    },
+    "housing_remedy": {
+     "alternative": "a bought tolerance ring in a milled groove (no compound, removable); needs a groove and about 0.2 to 0.5 mm radial gap (unsourced)",
+     "bearing_od_tolerance_um_unsourced": [
+      -11,
+      0
+     ],
+     "bore_mm": [
+      37.0,
+      37.06
+     ],
+     "chosen": "clearance bore 37.00 to 37.06 mm (nominal +0.03, +/-0.03) with an anaerobic bearing retainer, outer rings clamped axially between a milled shoulder and a screwed cover; this is adr-0024 D3's own seat rule ('clearance fit plus anaerobic retainer')",
+     "clearance_range_mm": [
+      0.0,
+      0.071
+     ],
+     "g3_reading": "G3 forbids a bonded or sealed per-level assembly; the twist joint is one joint, not a per-level assembly, so the retainer is outside G3's words but is a bond: for Joe"
+    },
+    "load_regime": "the shaft is fixed to the lower piece and the upper body's moment (lean and side bend) keeps its direction in the lower piece's frame, so the inner rings see a stationary load and the outer rings (housing, upper piece) a load that turns over them through +/-32.9 deg: rotating outer ring load, oscillating",
+    "maker_fits": {
+     "deviations_tag": "unsourced (ISO 286 values recalled)",
+     "deviations_um": {
+      "housing_J7_um": [
+       -11,
+       14
+      ],
+      "housing_K7_um": [
+       -18,
+       7
+      ],
+      "housing_M7_um": [
+       -25,
+       0
+      ],
+      "housing_N7_um": [
+       -33,
+       -8
+      ],
+      "shaft_g6_um": [
+       -20,
+       -7
+      ],
+      "shaft_h6_um": [
+       -13,
+       0
+      ],
+      "shaft_k5_um": [
+       2,
+       11
+      ]
+     },
+     "housing": "N7 for a rotating outer ring under ordinary load, M7 under small or variable load; K7 or J7 when the load direction is indeterminate (fetch-summary: ISO-type housing table on help.autodesk.com Inventor 'Radial Bearing Housing Bore Tolerances')",
+     "shaft": "g6 or h6 for a stationary inner ring load (unsourced recall of the maker tables)"
+    },
+    "mill": {
+     "interpolated_bore_pm_mm": 0.03,
+     "mill_band_mm": 0.06,
+     "mill_holds_n7": false,
+     "n7_band_mm": 0.025,
+     "roundness_mm": 0.02,
+     "roundness_vs_band": 0.8,
+     "source": "adr-0024 D2 (materials.json shop, primary)"
+    },
+    "sealing": "6805-2RS (rubber seals both sides; same boundary dimensions; ratings row not read for the 2RS variant: unsourced)",
+    "shaft": {
+     "bore_mm": 16.0,
+     "bore_note": "16 mm [design]; catalogue hollow-shaft bores at 25 mm OD not read (unsourced); 15 mm is the least that passes a 12 mm sheaf (detail_tables.md section 5)",
+     "check_steel": {
+      "allow_mpa": 226.6667,
+      "bore_mm": 16.0,
+      "case": {
+       "frame": 154,
+       "kind": "move",
+       "move": "forward bend",
+       "speed": "calm with payload"
+      },
+      "deflection_upper_bearing_mm": 0.0263,
+      "fatigue_passes": true,
+      "fatigue_strength_mpa": 275.0,
+      "feasible": true,
+      "mass_g": 175.1768,
+      "misalignment_arcmin": 1.3661,
+      "misalignment_limit_arcmin": 10.0,
+      "misalignment_passes": true,
+      "moment_at_plane_nm": 90.8384,
+      "od_mm": 25,
+      "sigma_bend_axial_mpa": 71.4824,
+      "stress_passes": true,
+      "tau_mpa": 0.5202,
+      "torque_nm": 1.3281,
+      "vm_mpa": 71.4881,
+      "walking_bending_mpa": 60.2395,
+      "wall_mm": 4.5
+     },
+     "od_mm": 25,
+     "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
+     "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm"
+    }
+   },
+   "drive": {
+    "angle_each_way_deg": 30.9,
+    "factored_torque_nm": 43.9672,
+    "radius_force_table": [
+     {
+      "radius_mm": 15,
+      "tangential_force_n": 2931.1496
+     },
+     {
+      "radius_mm": 20,
+      "tangential_force_n": 2198.3622
+     },
+     {
+      "radius_mm": 25,
+      "tangential_force_n": 1758.6898
+     },
+     {
+      "radius_mm": 30,
+      "tangential_force_n": 1465.5748
+     },
+     {
+      "radius_mm": 40,
+      "tangential_force_n": 1099.1811
+     },
+     {
+      "radius_mm": 50,
+      "tangential_force_n": 879.3449
+     }
+    ],
+    "reaction_path": "actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft clamp in the lower piece -> the column below (anti-twist) -> pelvis",
+    "sheaf": {
+     "bore_mm": 16.0,
+     "free_length_needed_mm": 182.7778,
+     "passes_10mm": true,
+     "passes_12mm": true,
+     "passes_rating_over_shaft": false,
+     "rating_deg_per_m_unsourced": 180.0,
+     "rule": "the sheaf is clamped at the shaft foot (lower piece) and where it leaves the shaft top into the block (upper); all the twist sits on the length between; to meet a +/-180 deg per m rating (unsourced) the clamps must be that far apart",
+     "shaft_length_above_clamp_mm": 77.0,
+     "total_swing_deg": 65.8,
+     "twist_deg_per_m_each_way": 427.2727,
+     "twist_deg_per_mm_each_way": 0.4273
+    },
+    "stop": "a lug on a collar clamped to the shaft top (lower piece) against two faces milled in the housing sleeve (upper piece), at 25 mm, with UHMW or urethane pads",
+    "stop_deg": 32.9,
+    "stop_force_n": 1758.6898,
+    "stop_radius_mm": 25.0,
+    "ticket_tj_ax_factored_nm": 25.539,
+    "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
+    "walking_torque_p95_nm": 2.28
+   },
+   "primary_option": "B1-6805x2-s45"
+  },
+  "T9/10": {
+   "anti_twist_below": {
+    "allowables": {
+     "al_bearing_yield_over_1_5_mpa": 257.3333,
+     "petg_long_term_mpa": 2.5591,
+     "petg_peak_mpa": 13.3333,
+     "pom_c_compressive_over_1_5_mpa": 62.0533,
+     "tags": "PETG: round 2 targets via spinelib (fetch-summary there); UHMW, 6061, POM-C: materials.json (fetch-summary)",
+     "uhmw_2pct_mpa": 10.5
+    },
+    "first_moving_level": "T10/11",
+    "levels": {
+     "L1/2": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 62.8496,
+        "printed": 62.8496,
+        "uhmw": 79.8091
+       },
+       "bend_friction_nm_at_factored_twist": 15.0724,
+       "bend_friction_nm_walking": 0.7176,
+       "contact_area_mm2": 61.6302,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 61.6302,
+         "dist_to_pivot_mm": 29.977,
+         "lever_mm": 29.54
+        },
+        "right": {
+         "area_mm2": 123.8573,
+         "dist_to_pivot_mm": 29.441,
+         "lever_mm": 28.5721
+        }
+       },
+       "force_per_facet_n": 837.9952,
+       "lever_mm": 28.5721,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.75,
+       "play_each_way_deg": 0.2005,
+       "pressure_mpa": 13.5972,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 7.9278,
+        "printed": 7.9278,
+        "uhmw": 8.9336
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4999,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.1731,
+       "passes": false,
+       "pin_d_needed_mm": 4.1154,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3990.5413,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 323.2215,
+       "side_bend_friction_nm_at_factored_twist": 16.7603
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.3659,
+       "lever_mm": 40.8901,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0701,
+       "rod_d_needed_mm": 5.15,
+       "rod_side_force_n": 585.5507
+      },
+      "design_torque_nm": 47.8865,
+      "drive_torque_projected_nm": 47.3418,
+      "twist_factored_nm": 47.8865
+     },
+     "L2/3": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 52.2738,
+        "printed": 52.2738,
+        "uhmw": 66.3795
+       },
+       "bend_friction_nm_at_factored_twist": 17.5344,
+       "bend_friction_nm_walking": 0.8587,
+       "contact_area_mm2": 90.5721,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 128.6482,
+         "dist_to_pivot_mm": 41.9291,
+         "lever_mm": 40.9518
+        },
+        "right": {
+         "area_mm2": 90.5721,
+         "dist_to_pivot_mm": 35.3886,
+         "lever_mm": 33.3985
+        }
+       },
+       "force_per_facet_n": 696.9843,
+       "lever_mm": 33.3985,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 1.5,
+       "play_each_way_deg": 0.1716,
+       "pressure_mpa": 7.6954,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 7.2301,
+        "printed": 7.2301,
+        "uhmw": 8.1474
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5142,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.0867,
+       "passes": false,
+       "pin_d_needed_mm": 4.0578,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3879.7052,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 318.7012,
+       "side_bend_friction_nm_at_factored_twist": 16.2948
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 13.9669,
+       "lever_mm": 44.8612,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0639,
+       "rod_d_needed_mm": 4.9466,
+       "rod_side_force_n": 518.8944
+      },
+      "design_torque_nm": 46.5565,
+      "drive_torque_projected_nm": 46.5565,
+      "twist_factored_nm": 35.0083
+     },
+     "L3/4": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 44.6731,
+        "printed": 44.6731,
+        "uhmw": 56.7277
+       },
+       "bend_friction_nm_at_factored_twist": 14.4026,
+       "bend_friction_nm_walking": 0.726,
+       "contact_area_mm2": 66.8531,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 66.8531,
+         "dist_to_pivot_mm": 37.9839,
+         "lever_mm": 37.968
+        },
+        "right": {
+         "area_mm2": 124.4071,
+         "dist_to_pivot_mm": 40.3001,
+         "lever_mm": 40.2981
+        }
+       },
+       "force_per_facet_n": 595.6409,
+       "lever_mm": 37.968,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 0.0,
+       "play_each_way_deg": 0.1509,
+       "pressure_mpa": 8.9097,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.6838,
+        "printed": 6.6838,
+        "uhmw": 7.5318
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5293,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.9994,
+       "passes": false,
+       "pin_d_needed_mm": 3.9996,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3769.2168,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 314.1303,
+       "side_bend_friction_nm_at_factored_twist": 15.8307
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 13.5692,
+       "lever_mm": 47.9037,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0598,
+       "rod_d_needed_mm": 4.7932,
+       "rod_side_force_n": 472.0994
+      },
+      "design_torque_nm": 45.2306,
+      "drive_torque_projected_nm": 45.2306,
+      "twist_factored_nm": 25.1703
+     },
+     "L4/5": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 37.1285,
+        "printed": 37.1285,
+        "uhmw": 47.1474
+       },
+       "bend_friction_nm_at_factored_twist": 12.9125,
+       "bend_friction_nm_walking": 0.6893,
+       "contact_area_mm2": 126.3863,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 126.3863,
+         "dist_to_pivot_mm": 43.145,
+         "lever_mm": 43.1408
+        },
+        "right": {
+         "area_mm2": 141.1832,
+         "dist_to_pivot_mm": 43.4724,
+         "lever_mm": 43.4609
+        }
+       },
+       "force_per_facet_n": 495.0473,
+       "lever_mm": 43.1408,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": true,
+        "uhmw": true
+       },
+       "pivot_ap_mm": 0.0,
+       "play_each_way_deg": 0.1328,
+       "pressure_mpa": 3.9169,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.0933,
+        "printed": 6.0933,
+        "uhmw": 6.8664
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.5605,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.8301,
+       "passes": false,
+       "pin_d_needed_mm": 3.8867,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3559.4576,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 305.2644,
+       "side_bend_friction_nm_at_factored_twist": 14.9497
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 12.814,
+       "lever_mm": 54.6576,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0524,
+       "rod_d_needed_mm": 4.5003,
+       "rod_side_force_n": 390.7372
+      },
+      "design_torque_nm": 42.7135,
+      "drive_torque_projected_nm": 42.7135,
+      "twist_factored_nm": 22.6314
+     },
+     "L5/S1": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 39.8236,
+        "printed": 39.8236,
+        "uhmw": 50.5696
+       },
+       "bend_friction_nm_at_factored_twist": 13.3385,
+       "bend_friction_nm_walking": 0.7869,
+       "contact_area_mm2": 22.3838,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 82.7888,
+         "dist_to_pivot_mm": 41.8675,
+         "lever_mm": 41.2611
+        },
+        "right": {
+         "area_mm2": 22.3838,
+         "dist_to_pivot_mm": 38.1656,
+         "lever_mm": 36.3918
+        }
+       },
+       "force_per_facet_n": 530.9807,
+       "lever_mm": 36.3918,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": -1.0,
+       "play_each_way_deg": 0.1574,
+       "pressure_mpa": 23.7216,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 6.3106,
+        "printed": 6.3106,
+        "uhmw": 7.1112
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.6195,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 5.5456,
+       "passes": false,
+       "pin_d_needed_mm": 3.6971,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 3220.5534,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 290.3685,
+       "side_bend_friction_nm_at_factored_twist": 13.5263
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 11.594,
+       "lever_mm": 61.5028,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0466,
+       "rod_d_needed_mm": 4.1848,
+       "rod_side_force_n": 314.1858
+      },
+      "design_torque_nm": 38.6466,
+      "drive_torque_projected_nm": 37.5712,
+      "twist_factored_nm": 38.6466
+     },
+     "T10/11": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.2035,
+        "printed": 64.2035,
+        "uhmw": 81.5283
+       },
+       "bend_friction_nm_at_factored_twist": 14.8167,
+       "bend_friction_nm_walking": 0.703,
+       "contact_area_mm2": 38.9872,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 38.9872,
+         "dist_to_pivot_mm": 28.1081,
+         "lever_mm": 28.068
+        },
+        "right": {
+         "area_mm2": 80.5819,
+         "dist_to_pivot_mm": 28.8471,
+         "lever_mm": 28.8455
+        }
+       },
+       "force_per_facet_n": 856.0469,
+       "lever_mm": 28.068,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.25,
+       "play_each_way_deg": 0.2041,
+       "pressure_mpa": 21.9571,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0127,
+        "printed": 8.0127,
+        "uhmw": 9.0293
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4982,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.1839,
+       "passes": false,
+       "pin_d_needed_mm": 4.1226,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4004.5872,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 323.7898,
+       "side_bend_friction_nm_at_factored_twist": 16.8193
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.4165,
+       "lever_mm": 39.1331,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0732,
+       "rod_d_needed_mm": 5.232,
+       "rod_side_force_n": 613.9945
+      },
+      "design_torque_nm": 48.055,
+      "drive_torque_projected_nm": 47.362,
+      "twist_factored_nm": 48.055
+     },
+     "T11/12": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.2147,
+        "printed": 64.2147,
+        "uhmw": 81.5425
+       },
+       "bend_friction_nm_at_factored_twist": 15.5836,
+       "bend_friction_nm_walking": 0.7121,
+       "contact_area_mm2": 24.6301,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 58.5514,
+         "dist_to_pivot_mm": 29.2045,
+         "lever_mm": 29.1359
+        },
+        "right": {
+         "area_mm2": 24.6301,
+         "dist_to_pivot_mm": 30.335,
+         "lever_mm": 30.3244
+        }
+       },
+       "force_per_facet_n": 856.1959,
+       "lever_mm": 29.1359,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.5,
+       "play_each_way_deg": 0.1967,
+       "pressure_mpa": 34.7622,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0134,
+        "printed": 8.0134,
+        "uhmw": 9.0301
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.4798,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.301,
+       "passes": false,
+       "pin_d_needed_mm": 4.2007,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4157.6713,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 329.9206,
+       "side_bend_friction_nm_at_factored_twist": 17.4622
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 14.9676,
+       "lever_mm": 33.9205,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0845,
+       "rod_d_needed_mm": 5.5564,
+       "rod_side_force_n": 735.4256
+      },
+      "design_torque_nm": 49.8921,
+      "drive_torque_projected_nm": 47.3195,
+      "twist_factored_nm": 49.8921
+     },
+     "T12/L1": {
+      "a_facets": {
+       "area_needed_mm2": {
+        "metal_backing": 64.7145,
+        "printed": 64.7145,
+        "uhmw": 82.1772
+       },
+       "bend_friction_nm_at_factored_twist": 16.2302,
+       "bend_friction_nm_walking": 0.7187,
+       "contact_area_mm2": 60.0358,
+       "face_max_mm": 12.0,
+       "facets": {
+        "left": {
+         "area_mm2": 66.5625,
+         "dist_to_pivot_mm": 31.3497,
+         "lever_mm": 31.2652
+        },
+        "right": {
+         "area_mm2": 60.0358,
+         "dist_to_pivot_mm": 30.9427,
+         "lever_mm": 29.8364
+        }
+       },
+       "force_per_facet_n": 862.8604,
+       "lever_mm": 29.8364,
+       "metal_pad_allow_mpa": 257.3333,
+       "metal_pad_passes": true,
+       "natural_patch_passes": {
+        "printed": false,
+        "uhmw": false
+       },
+       "pivot_ap_mm": 1.75,
+       "play_each_way_deg": 0.192,
+       "pressure_mpa": 14.3724,
+       "print_peak_allow_mpa": 13.3333,
+       "printed_passes": true,
+       "square_side_needed_mm": {
+        "metal_backing": 8.0445,
+        "printed": 8.0445,
+        "uhmw": 9.0652
+       },
+       "uhmw_pad_allow_mpa": 10.5,
+       "uhmw_passes": true,
+       "walking_pressure_on_needed_uhmw_face_mpa": 0.465,
+       "walking_print_long_term_allow_mpa": 2.5591
+      },
+      "b_dome_key": {
+       "dome_wall_at_equator_mm": 5.5,
+       "engagement_needed_mm": 6.4011,
+       "passes": false,
+       "pin_d_needed_mm": 4.2674,
+       "pin_fits_dome_wall": false,
+       "pin_force_n": 4290.7791,
+       "play_each_way_deg": 0.2387,
+       "pom_allow_mpa": 62.0533,
+       "pom_slot_passes": false,
+       "pom_slot_pressure_mpa": 335.1602,
+       "side_bend_friction_nm_at_factored_twist": 18.0213
+      },
+      "c_spring_links": {
+       "bend_friction_nm_at_factored_twist": 15.4468,
+       "lever_mm": 34.6022,
+       "note": "die springs and disc springs have no shear stiffness: the guide rod and its bush carry the twist couple",
+       "play_each_way_deg": 0.0828,
+       "rod_d_needed_mm": 5.578,
+       "rod_side_force_n": 744.0183
+      },
+      "design_torque_nm": 51.4893,
+      "drive_torque_projected_nm": 47.3097,
+      "twist_factored_nm": 51.4893
+     }
+    },
+    "recommended": "a_facets_uhmw_pad",
+    "round2_reference": "round 2: open junction facets allow up to 6.6 deg under 16.9 N m (ticket)",
+    "rule": "[design, fixed before the numbers] the dome key if it passes and leaves less play; else facet stop faces with a replaceable UHMW pad (part C's stop-pad family, no metal-on-print fretting), then a metal pad, then bare print, the first whose needed face (force / allowable) is a square no larger than facet_face_max_mm at every level; spring links not alone (die springs have no shear stiffness; a loaded guide rod adds sliding friction to the bend springs, a G2 risk)",
+    "totals": {
+     "a_metal_all_pass": true,
+     "a_play_each_way_deg": 1.4061,
+     "a_printed_all_pass": true,
+     "a_uhmw_all_pass": true,
+     "a_worst_bend_friction_nm": 17.5344,
+     "a_worst_pressure_mpa": 34.7622,
+     "a_worst_uhmw_side_mm": 9.0652,
+     "a_worst_walking_bend_friction_nm": 0.8587,
+     "b_all_pass": false,
+     "b_play_each_way_deg": 1.9099,
+     "b_worst_pom_slot_mpa": 335.1602,
+     "c_play_each_way_deg": 0.5332,
+     "c_worst_rod_d_mm": 5.578
+    }
+   },
+   "buildable": {
+    "axial": {
+     "lower_bearing": "located: inner ring on a shaft retaining ring (DIN 471, 25 mm), outer ring between the sleeve shoulder and the screwed cover; takes all the axial load",
+     "preload_n": [
+      50.0,
+      100.0
+     ],
+     "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
+     "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
+    },
+    "custom_parts_routes": {
+     "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
+     "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+     "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
+    },
+    "housing_remedy": {
+     "alternative": "a bought tolerance ring in a milled groove (no compound, removable); needs a groove and about 0.2 to 0.5 mm radial gap (unsourced)",
+     "bearing_od_tolerance_um_unsourced": [
+      -11,
+      0
+     ],
+     "bore_mm": [
+      37.0,
+      37.06
+     ],
+     "chosen": "clearance bore 37.00 to 37.06 mm (nominal +0.03, +/-0.03) with an anaerobic bearing retainer, outer rings clamped axially between a milled shoulder and a screwed cover; this is adr-0024 D3's own seat rule ('clearance fit plus anaerobic retainer')",
+     "clearance_range_mm": [
+      0.0,
+      0.071
+     ],
+     "g3_reading": "G3 forbids a bonded or sealed per-level assembly; the twist joint is one joint, not a per-level assembly, so the retainer is outside G3's words but is a bond: for Joe"
+    },
+    "load_regime": "the shaft is fixed to the lower piece and the upper body's moment (lean and side bend) keeps its direction in the lower piece's frame, so the inner rings see a stationary load and the outer rings (housing, upper piece) a load that turns over them through +/-32.9 deg: rotating outer ring load, oscillating",
+    "maker_fits": {
+     "deviations_tag": "unsourced (ISO 286 values recalled)",
+     "deviations_um": {
+      "housing_J7_um": [
+       -11,
+       14
+      ],
+      "housing_K7_um": [
+       -18,
+       7
+      ],
+      "housing_M7_um": [
+       -25,
+       0
+      ],
+      "housing_N7_um": [
+       -33,
+       -8
+      ],
+      "shaft_g6_um": [
+       -20,
+       -7
+      ],
+      "shaft_h6_um": [
+       -13,
+       0
+      ],
+      "shaft_k5_um": [
+       2,
+       11
+      ]
+     },
+     "housing": "N7 for a rotating outer ring under ordinary load, M7 under small or variable load; K7 or J7 when the load direction is indeterminate (fetch-summary: ISO-type housing table on help.autodesk.com Inventor 'Radial Bearing Housing Bore Tolerances')",
+     "shaft": "g6 or h6 for a stationary inner ring load (unsourced recall of the maker tables)"
+    },
+    "mill": {
+     "interpolated_bore_pm_mm": 0.03,
+     "mill_band_mm": 0.06,
+     "mill_holds_n7": false,
+     "n7_band_mm": 0.025,
+     "roundness_mm": 0.02,
+     "roundness_vs_band": 0.8,
+     "source": "adr-0024 D2 (materials.json shop, primary)"
+    },
+    "sealing": "6805-2RS (rubber seals both sides; same boundary dimensions; ratings row not read for the 2RS variant: unsourced)",
+    "shaft": {
+     "bore_mm": 16.0,
+     "bore_note": "16 mm [design]; catalogue hollow-shaft bores at 25 mm OD not read (unsourced); 15 mm is the least that passes a 12 mm sheaf (detail_tables.md section 5)",
+     "check_steel": {
+      "allow_mpa": 226.6667,
+      "bore_mm": 16.0,
+      "case": {
+       "frame": 154,
+       "kind": "move",
+       "move": "forward bend",
+       "speed": "calm with payload"
+      },
+      "deflection_upper_bearing_mm": 0.0345,
+      "fatigue_passes": true,
+      "fatigue_strength_mpa": 275.0,
+      "feasible": true,
+      "mass_g": 186.5519,
+      "misalignment_arcmin": 1.671,
+      "misalignment_limit_arcmin": 10.0,
+      "misalignment_passes": true,
+      "moment_at_plane_nm": 99.8834,
+      "od_mm": 25,
+      "sigma_bend_axial_mpa": 78.66,
+      "stress_passes": true,
+      "tau_mpa": 0.6472,
+      "torque_nm": 1.6524,
+      "vm_mpa": 78.668,
+      "walking_bending_mpa": 60.2395,
+      "wall_mm": 4.5
+     },
+     "od_mm": 25,
+     "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
+     "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm"
+    }
+   },
+   "drive": {
+    "angle_each_way_deg": 30.9,
+    "factored_torque_nm": 47.3675,
+    "radius_force_table": [
+     {
+      "radius_mm": 15,
+      "tangential_force_n": 3157.8345
+     },
+     {
+      "radius_mm": 20,
+      "tangential_force_n": 2368.3759
+     },
+     {
+      "radius_mm": 25,
+      "tangential_force_n": 1894.7007
+     },
+     {
+      "radius_mm": 30,
+      "tangential_force_n": 1578.9172
+     },
+     {
+      "radius_mm": 40,
+      "tangential_force_n": 1184.1879
+     },
+     {
+      "radius_mm": 50,
+      "tangential_force_n": 947.3503
+     }
+    ],
+    "reaction_path": "actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft clamp in the lower piece -> the column below (anti-twist) -> pelvis",
+    "sheaf": {
+     "bore_mm": 16.0,
+     "free_length_needed_mm": 182.7778,
+     "passes_10mm": true,
+     "passes_12mm": true,
+     "passes_rating_over_shaft": false,
+     "rating_deg_per_m_unsourced": 180.0,
+     "rule": "the sheaf is clamped at the shaft foot (lower piece) and where it leaves the shaft top into the block (upper); all the twist sits on the length between; to meet a +/-180 deg per m rating (unsourced) the clamps must be that far apart",
+     "shaft_length_above_clamp_mm": 82.0,
+     "total_swing_deg": 65.8,
+     "twist_deg_per_m_each_way": 401.2195,
+     "twist_deg_per_mm_each_way": 0.4012
+    },
+    "stop": "a lug on a collar clamped to the shaft top (lower piece) against two faces milled in the housing sleeve (upper piece), at 25 mm, with UHMW or urethane pads",
+    "stop_deg": 32.9,
+    "stop_force_n": 1894.7007,
+    "stop_radius_mm": 25.0,
+    "ticket_tj_ax_factored_nm": 25.539,
+    "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
+    "walking_torque_p95_nm": 2.28
+   },
+   "primary_option": "B1-6805x2-s50"
   }
  },
  "range": {
@@ -15196,20 +18609,107 @@
   "walking_human_tag": "fetch-summary"
  },
  "recommended": {
-  "level": "T9/10",
-  "option": "B1-6805x2-s50",
-  "rule": "[design] min (ribs crossing, likeness RMS); then smallest OD, then shortest spacing among passing stock pairs",
-  "why": "fewest ribs crossing the joint (1); likeness RMS 6.20 deg over 17 joints; smallest passing stock pair by outer diameter (6805, OD 37 mm) at 50 mm spacing. Rule [design]: ribs crossing first (each needs a joint that takes the full twist), then likeness, then bearing OD. Cost of this level: the tendon anchors move to T10 and T9/10 loses its bend (t9_10_consequence); the next level up adds one crossing rib. The fit agent's clearances can overturn it."
+  "level": null,
+  "option": null,
+  "why": "the level, axis point and option of record are chosen in twist_fit.py (package/data/twist_choice.json)"
  },
  "schema": "dg-007-twist-design/1",
  "status": "final",
  "t9_10_consequence": {
-  "bend_lost_deg": {
-   "fe_total": 6,
-   "lb_each_way": 1.6
+  "ar_each_way_in_vivo_deg": 2.7,
+  "fe_share_of_moving_column": 0.0591,
+  "fe_total_lost_deg": 6,
+  "holds": {
+   "theta -40 lat -36.3": {
+    "t9_10_share_deg": 5.272
+   },
+   "theta -40 lat 0": {
+    "t9_10_share_deg": 3.192
+   },
+   "theta -40 lat 36.3": {
+    "t9_10_share_deg": 5.272
+   },
+   "theta 0 lat -36.3": {
+    "t9_10_share_deg": 2.08
+   },
+   "theta 0 lat 36.3": {
+    "t9_10_share_deg": 2.08
+   },
+   "theta 15 lat -36.3": {
+    "t9_10_share_deg": 2.8345
+   },
+   "theta 15 lat 0": {
+    "t9_10_share_deg": 0.7545
+   },
+   "theta 15 lat 36.3": {
+    "t9_10_share_deg": 2.8345
+   },
+   "theta 30 lat -36.3": {
+    "t9_10_share_deg": 3.589
+   },
+   "theta 30 lat 0": {
+    "t9_10_share_deg": 1.509
+   },
+   "theta 30 lat 36.3": {
+    "t9_10_share_deg": 3.589
+   },
+   "theta 45 lat -36.3": {
+    "t9_10_share_deg": 4.3435
+   },
+   "theta 45 lat 0": {
+    "t9_10_share_deg": 2.2635
+   },
+   "theta 45 lat 36.3": {
+    "t9_10_share_deg": 4.3435
+   },
+   "theta 60 lat -36.3": {
+    "t9_10_share_deg": 5.098
+   },
+   "theta 60 lat 0": {
+    "t9_10_share_deg": 3.018
+   },
+   "theta 60 lat 36.3": {
+    "t9_10_share_deg": 5.098
+   },
+   "theta 75 lat -36.3": {
+    "t9_10_share_deg": 5.8525
+   },
+   "theta 75 lat 0": {
+    "t9_10_share_deg": 3.7725
+   },
+   "theta 75 lat 36.3": {
+    "t9_10_share_deg": 5.8525
+   },
+   "theta 90 lat -36.3": {
+    "t9_10_share_deg": 6.607
+   },
+   "theta 90 lat 0": {
+    "t9_10_share_deg": 4.527
+   },
+   "theta 90 lat 36.3": {
+    "t9_10_share_deg": 6.607
+   }
   },
-  "tendon_anchor_moves_to": "T10",
-  "what_changes": "with the joint at T9/10 the lower piece is T10, so the bend tendons must anchor on T10 and the T9/10 pivot loses its bend: the moving column drops from 9 to 8 bending levels"
+  "lb_each_way_lost_deg": 1.6,
+  "lb_share_of_moving_column": 0.0573,
+  "n_holds": 23,
+  "remaining_levels_angle_factor": {
+   "ext": 1.0867,
+   "flex": 1.053,
+   "lb": 1.0608
+  },
+  "shares_v1": {
+   "ext": 0.0798,
+   "flex": 0.0503,
+   "lb": 0.0573
+  },
+  "v1_target_flex_ext_deg": [
+   1.98,
+   1.32
+  ],
+  "what_changes": "a joint at T9/10 is at the block's lower boundary, not inside it: the lower piece is T10, the bend tendons anchor on T10, and the T9/10 pivot no longer bends: the moving column drops from 9 to 8 bending levels",
+  "worst_hold": "theta 90 lat -36.3",
+  "worst_hold_deg_moved_to_other_levels": 6.607
  },
  "thorax_density_ab": [
   60.6899,

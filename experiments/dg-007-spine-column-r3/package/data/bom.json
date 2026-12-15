@@ -1,0 +1,2288 @@
+{
+ "bom": [
+  {
+   "count": 9,
+   "group": "1 pivots (per level)",
+   "item": "dome with its end plate (4 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
+   "kinds": 9,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 88.01,
+   "mass_source": "spherical cap r_p x dome_height_mm less the bore, plus a seat-OD plate (detail.json pivot_fit.levels[].chosen, plate_choice)",
+   "material": "6061-T6",
+   "note": "one design per level (r_p and seat OD differ)",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2 (3D contour, 4 mm ball; plate faced both sides)",
+   "route": "DMC2",
+   "source": "detail.json parts.rows[dome with its plate]",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 9.779,
+   "waits_on": []
+  },
+  {
+   "count": 9,
+   "group": "1 pivots (per level)",
+   "item": "cup, 3 mm wall, with the dome-key slot",
+   "kinds": 9,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 37.82,
+   "mass_source": "hemispherical shell r_p to r_p + 3 mm less the bore (upper bound on the shell)",
+   "material": "PET-P (Ertalyte TX)",
+   "note": "material chosen in code: PET-P (Ertalyte TX) (largest standing pressure 11.5309 MPa)",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2 (4 mm ball mill)",
+   "route": "DMC2",
+   "source": "detail.json parts.rows[cup]; material by bom.json cup_material",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 4.202,
+   "waits_on": []
+  },
+  {
+   "count": 9,
+   "group": "1 pivots (per level)",
+   "item": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)",
+   "kinds": 9,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 45.15,
+   "mass_source": "seat-OD plate less the bore plus the rim ring",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2 (pocket interpolated)",
+   "route": "DMC2",
+   "source": "detail.json parts.rows[cup plate with rim]",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 5.017,
+   "waits_on": []
+  },
+  {
+   "count": 18,
+   "group": "1 pivots (per level)",
+   "item": "facet pad, 6061 (anti-twist of the column below), pair per level",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 7.776,
+   "mass_source": "plate 10 x 8 x 2 mm [design]",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "source": "twist_design.json per_level.<level>.anti_twist_below",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 0.432,
+   "waits_on": []
+  },
+  {
+   "count": 8,
+   "group": "2 vertebrae and core",
+   "item": "printed vertebra T10..L5 (100 % infill)",
+   "kinds": 8,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 228.5,
+   "mass_source": "dg-006 levels.json bone_volume_mm3 less the 16 mm bore, the cup recess and the plate seat, at 1.25 g/cm3; spring and tendon bosses not in the mesh volume (understates)",
+   "material": "PETG",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "printed (FDM, Neptune 4 Plus)",
+   "route": "printer",
+   "source": "detail.json parts.rows[printed vertebra]",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 28.57,
+   "waits_on": [
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ]
+  },
+  {
+   "count": 8,
+   "group": "2 vertebrae and core",
+   "item": "centre tube 16 x 13 mm, cut to length and faced",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "bought",
+   "mass_basis": "computed",
+   "mass_g": 12.74,
+   "mass_source": "annulus x detail.json height_stack.rows[].tube_left_at_4mm_plates",
+   "material": "6061-T6 drawn tube",
+   "note": "lengths 3.9 to 11.7 mm",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought stock cut to length (faced on the DMC2)",
+   "route": "DMC2 (facing)",
+   "source": "detail.json parts.rows[centre tube]",
+   "spec": "6061-T6 round tube 16 OD x 1.5 wall, any stock supplier",
+   "supplier": "specification only",
+   "unit_mass_g": 1.593,
+   "waits_on": []
+  },
+  {
+   "count": 48,
+   "group": "2 vertebrae and core",
+   "item": "tendon tube liner, PTFE 6 x 4.5 mm",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "computed",
+   "mass_g": 33.65,
+   "mass_source": "annulus x vertebra body height",
+   "material": "PTFE tube",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought stock cut to length",
+   "route": null,
+   "source": "detail.json parts.rows[PTFE liner]",
+   "spec": "PTFE tube 6 OD x 4.5 ID (bore 4.5 for a 4 mm cable), any supplier",
+   "supplier": "specification only",
+   "unit_mass_g": 0.7011,
+   "waits_on": []
+  },
+  {
+   "count": 96,
+   "group": "2 vertebrae and core",
+   "item": "tendon mouth bush, flanged 6 x 8 x 5, flange 12 x 1",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "computed",
+   "mass_g": 127.2,
+   "mass_source": "bush geometry detail.json bushes.design.od8 at sintered-bronze density (unsourced)",
+   "material": "sintered bronze (or iglidur)",
+   "note": "in iglidur (about 1.46 g/cm3, unsourced) the 96 bushes weigh 27 g instead of 127 g",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "detail.json bushes.design.od8; parts.rows[mouth bush] 'bought (no lathe, adr-0021 D3(b))'",
+   "spec": "flanged plain bush d 6 x D 8 x L 5, flange 12 x 1 (ISO 2795 / iglidur GFM-0608-05 class); bore 6.00 to 6.05 mm on the liner (detail.json tolerances)",
+   "supplier": "specification only",
+   "unit_mass_g": 1.324,
+   "waits_on": []
+  },
+  {
+   "count": 36,
+   "group": "3 stops",
+   "item": "stop pad backing (strap anchor, spinous stop, two side anchors)",
+   "kinds": 3,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 19.85,
+   "mass_source": "disc of the UHMW pad diameter x 2 mm (detail.json pads.rows[].pads[UHMW].d_mm)",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "source": "detail.json parts.rows[stop pad backing]",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 0.5515,
+   "waits_on": []
+  },
+  {
+   "count": 36,
+   "group": "3 stops",
+   "item": "stop pad, UHMW-PE, replaceable",
+   "kinds": 3,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 6.175,
+   "mass_source": "disc d x thickness from detail.json pads.rows[].pads[UHMW]",
+   "material": "UHMW-PE sheet",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "cut from bought sheet, faced to thickness on the DMC2",
+   "route": "DMC2 (facing)",
+   "source": "detail.json parts.rows[stop pad]",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 0.1715,
+   "waits_on": []
+  },
+  {
+   "count": 9,
+   "group": "3 stops",
+   "item": "flexion strap (cable or webbing with crimps)",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "estimated",
+   "mass_g": 13.5,
+   "mass_source": "dg-006 parts.json B_custom_core strap rows [design, unsourced]",
+   "material": "bought strap or cable",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "bought stock cut to length, crimped by hand",
+   "route": "hand assembly (crimp, proof-load)",
+   "source": "dg-006 parts.json B_custom_core flexion strap; detail.json pads 'flexion strap anchor'",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 1.5,
+   "waits_on": []
+  },
+  {
+   "count": 18,
+   "group": "3 stops",
+   "item": "side strap (cable or webbing with crimps)",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "estimated",
+   "mass_g": 27.0,
+   "mass_source": "dg-006 parts.json B_custom_core strap rows [design, unsourced]",
+   "material": "bought strap or cable",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "bought stock cut to length, crimped by hand",
+   "route": "hand assembly (crimp, proof-load)",
+   "source": "dg-006 parts.json B_custom_core side strap; detail.json pads 'side strap anchor'",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 1.5,
+   "waits_on": []
+  },
+  {
+   "count": 6,
+   "group": "4 tendons",
+   "item": "tendon, 4 mm 7x19 AISI 316 wire rope (back 2, front 2, side 2)",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "computed",
+   "mass_g": 125.7,
+   "mass_source": "0.061 kg/m x 343.4 mm (round 2 tendon length, carried)",
+   "material": "AISI 316 7x19",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought stock cut to length",
+   "route": null,
+   "source": "detail.json gates.G5.cables",
+   "spec": "4 mm 7x19 AISI 316, MBL 8.336 kN (materials.json cable.steel_7x19.mbl_kn['4.0'], fetch-summary)",
+   "supplier": "specification only",
+   "unit_mass_g": 20.95,
+   "waits_on": []
+  },
+  {
+   "count": 6,
+   "group": "4 tendons",
+   "item": "tension adjuster, M6 threaded swage stud for 4 mm cable",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 48.0,
+   "mass_source": "dg-006 parts.json constants.adjuster_g [design, unsourced]",
+   "material": "stainless",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "dg-006 parts_tables.md B_custom_core",
+   "spec": "M6 swage stud for 4 mm wire rope, stainless",
+   "supplier": "specification only",
+   "unit_mass_g": 8.0,
+   "waits_on": []
+  },
+  {
+   "count": 6,
+   "group": "4 tendons",
+   "item": "adjuster locknut M6",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 12.0,
+   "mass_source": "dg-006 parts.json constants.locknut_g [design, unsourced]",
+   "material": "stainless",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "dg-006 parts_tables.md B_custom_core",
+   "spec": "M6 nyloc, A2",
+   "supplier": "specification only",
+   "unit_mass_g": 2.0,
+   "waits_on": []
+  },
+  {
+   "count": 6,
+   "group": "4 tendons",
+   "item": "lower termination, swaged stop or eye for 4 mm cable",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 18.0,
+   "mass_source": "[design] swaged stop at the lower anchor, unsourced",
+   "material": "stainless",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "[design] one per tendon end at the S1 anchor",
+   "spec": "swaged ball or eye terminal for 4 mm 7x19 (swaging costs about 10 % of MBL: materials.json cable.swage_reduction)",
+   "supplier": "specification only",
+   "unit_mass_g": 3.0,
+   "waits_on": []
+  },
+  {
+   "count": 2,
+   "group": "6 twist joint",
+   "item": "deep-groove ball bearing 6805 (25 x 37 x 7)",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "computed",
+   "mass_g": 42,
+   "mass_source": "bearing_catalogue.json mass_g (NSK page, fetch-summary)",
+   "material": "bearing steel",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "twist_choice.json (dg-007-twist-choice/1)",
+   "spec": "deep-groove ball bearing 6805, 25 x 37 x 7, 2RS or ZZ, normal clearance, any maker (NSK row C0 3.15 kN, fetch-summary); Misumi stocks the size (unsourced)",
+   "supplier": "specification only",
+   "unit_mass_g": 21,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "hollow shaft 25 h6 x 16 bore x 77 mm, two flats or a keyway at each end",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "computed",
+   "mass_g": 175.2,
+   "mass_source": "twist_design.json per_level.<level>.buildable.shaft.check_steel.mass_g (or loads_detail steel row)",
+   "material": "steel, ground (C45 class)",
+   "note": "no lathe: the bearing seats need a ground OD; 6061 alternative 60 g if a ground aluminium tube is found",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished (configurable, ends to drawing by the supplier)",
+   "route": null,
+   "source": "twist_choice.json (dg-007-twist-choice/1)",
+   "spec": "precision ground hollow shaft 25 h6, bore >= 16, length 77, flats or keyways for the two hubs; configurable hollow shafts are sold this way (unsourced: no maker page read)",
+   "supplier": "specification only",
+   "unit_mass_g": 175.2,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "bearing sleeve (housing insert in the block), OD 43, two 37 mm seats, stop faces",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 59.04,
+   "mass_source": "annulus 43 / 37 x 58.0 mm (bearings plus 3 mm lips) [design]",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2 (seats interpolated)",
+   "route": "DMC2",
+   "source": "twist_design.json per_level.T8/9.buildable",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 59.04,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "lower clamp and flange (shaft foot to the lower piece), split clamp on the shaft flats",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 20.76,
+   "mass_source": "disc 43 x 8 mm less the shaft [design]",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "source": "twist_design.json per_level.T8/9.buildable",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 20.76,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "stop collar with lug, clamped on the shaft top",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 15.7,
+   "mass_source": "collar 36 x 8 mm less the shaft plus a 20 x 10 x 8 lug [design]",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "source": "twist_design.json per_level.T8/9.drive.stop",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 15.7,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "drive hub (interface to Harmonia's gear, pulley or lever), on the shaft-top flats, bolt circle",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 24.81,
+   "mass_source": "disc 40 x 12 mm less the shaft [design]",
+   "material": "6061-T6",
+   "note": "design torque 44.0 N m (twist_design.json drive)",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "source": "twist_design.json drive (interface)",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 24.81,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "screwed bearing cover (clamps the lower outer ring)",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 4.835,
+   "mass_source": "annulus sleeve OD / (D - 4) x 3 mm [design]",
+   "material": "6061-T6",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "source": "twist_design.json per_level.T8/9.buildable.axial",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 4.835,
+   "waits_on": []
+  },
+  {
+   "count": 2,
+   "group": "6 twist joint",
+   "item": "shaft retaining ring DIN 471, 25 mm",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 2.0,
+   "mass_source": "[design] unit mass, unsourced",
+   "material": "spring steel",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "twist_design.json per_level.T8/9.buildable.axial",
+   "spec": "DIN 471 25 x 1.2; grooves in the shaft cut by the shaft supplier",
+   "supplier": "specification only",
+   "unit_mass_g": 1.0,
+   "waits_on": []
+  },
+  {
+   "count": 1,
+   "group": "6 twist joint",
+   "item": "wave spring for the floating upper outer ring, 37 mm",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 1.0,
+   "mass_source": "[design] unit mass, unsourced",
+   "material": "spring steel",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "twist_design.json per_level.T8/9.buildable.axial",
+   "spec": "wave spring for a 37 mm bearing outer ring, [50.0, 100.0] N preload",
+   "supplier": "specification only",
+   "unit_mass_g": 1.0,
+   "waits_on": []
+  },
+  {
+   "count": 2,
+   "group": "6 twist joint",
+   "item": "twist stop pad, UHMW-PE d 14.6 x 2 mm, on the sleeve's stop faces (each way)",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 0.6298,
+   "mass_source": "pad area = stop force 1759 N / UHMW allowable 10.5 MPa",
+   "material": "UHMW-PE sheet",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "source": "twist_design.json drive.stop_force_n",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 0.3149,
+   "waits_on": []
+  },
+  {
+   "count": 36,
+   "group": "7 fasteners (class)",
+   "item": "3 mm hardened dowel",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 14.4,
+   "mass_source": "[design] unit masses, unsourced (M3 values carried from dg-006)",
+   "material": "steel or brass",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "[design] counts: plates 3 screws + 2 dowels each, pads 1 screw, spring units 2 pins + 2 inserts + 2 rings, twist 16 M4 / 8 M3",
+   "spec": "ISO 8734 3 m6 x 8 (adr-0024 D5)",
+   "supplier": "specification only",
+   "unit_mass_g": 0.4,
+   "waits_on": []
+  },
+  {
+   "count": 90,
+   "group": "7 fasteners (class)",
+   "item": "M3 heat-set insert",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 36.0,
+   "mass_source": "[design] unit masses, unsourced (M3 values carried from dg-006)",
+   "material": "steel or brass",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "[design] counts: plates 3 screws + 2 dowels each, pads 1 screw, spring units 2 pins + 2 inserts + 2 rings, twist 16 M4 / 8 M3",
+   "spec": "brass heat-set insert M3 for thermoplastics",
+   "supplier": "specification only",
+   "unit_mass_g": 0.4,
+   "waits_on": []
+  },
+  {
+   "count": 98,
+   "group": "7 fasteners (class)",
+   "item": "M3 socket screw",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 58.8,
+   "mass_source": "[design] unit masses, unsourced (M3 values carried from dg-006)",
+   "material": "steel or brass",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "[design] counts: plates 3 screws + 2 dowels each, pads 1 screw, spring units 2 pins + 2 inserts + 2 rings, twist 16 M4 / 8 M3",
+   "spec": "ISO 4762 M3 x 8 to 10, A2 or 12.9 (adr-0024 D6)",
+   "supplier": "specification only",
+   "unit_mass_g": 0.6,
+   "waits_on": []
+  },
+  {
+   "count": 8,
+   "group": "7 fasteners (class)",
+   "item": "M4 heat-set insert",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 5.6,
+   "mass_source": "[design] unit masses, unsourced (M3 values carried from dg-006)",
+   "material": "steel or brass",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "[design] counts: plates 3 screws + 2 dowels each, pads 1 screw, spring units 2 pins + 2 inserts + 2 rings, twist 16 M4 / 8 M3",
+   "spec": "brass heat-set or pressed insert M4 (spring bosses, sleeve and flange)",
+   "supplier": "specification only",
+   "unit_mass_g": 0.7,
+   "waits_on": []
+  },
+  {
+   "count": 12,
+   "group": "7 fasteners (class)",
+   "item": "M4 socket screw",
+   "kinds": 1,
+   "machined_by_joe": false,
+   "make_or_buy": "bought",
+   "mass_basis": "estimated",
+   "mass_g": 14.4,
+   "mass_source": "[design] unit masses, unsourced (M3 values carried from dg-006)",
+   "material": "steel or brass",
+   "note": "",
+   "part_no": "specification only",
+   "price": "not priced",
+   "process": "bought finished",
+   "route": null,
+   "source": "[design] counts: plates 3 screws + 2 dowels each, pads 1 screw, spring units 2 pins + 2 inserts + 2 rings, twist 16 M4 / 8 M3",
+   "spec": "ISO 4762 M4 (sleeve to block, flange to lower piece, hub clamps)",
+   "supplier": "specification only",
+   "unit_mass_g": 1.2,
+   "waits_on": []
+  }
+ ],
+ "bom_twist_bearing": "6805",
+ "capability": {
+  "classes": {
+   "bore_dia": {
+    "after_mm": 0.015,
+    "now_mm": 0.03,
+    "step": "adr-0022 T3 bores (D7)"
+   },
+   "bore_roundness": {
+    "after_mm": 0.01,
+    "now_mm": 0.02,
+    "step": "adr-0022 T3 bores (D7)"
+   },
+   "bought_sheet_thickness": {
+    "after_mm": null,
+    "now_mm": null,
+    "step": "sheet thickness tolerance as bought: unsourced"
+   },
+   "coaxial_across_flip": {
+    "after_mm": 0.05,
+    "now_mm": null,
+    "step": "adr-0022 T3 coaxiality across a flip (D7)"
+   },
+   "coaxial_one_setup": {
+    "after_mm": 0.02,
+    "now_mm": 0.04,
+    "step": "adr-0022 T3 bores (D7)"
+   },
+   "flatness_per_100": {
+    "after_mm": 0.025,
+    "now_mm": 0.05,
+    "step": "adr-0022 T2 flatness (D6)"
+   },
+   "position_between_setups": {
+    "after_mm": 0.05,
+    "now_mm": 0.1,
+    "step": "adr-0022 T3 coaxiality across a flip (D7)"
+   },
+   "position_one_setup": {
+    "after_mm": 0.025,
+    "now_mm": 0.05,
+    "step": "adr-0022 T1 axes (D5)"
+   },
+   "print_dimension": {
+    "after_mm": 0.2,
+    "now_mm": null,
+    "step": "rm.v1-printing-qualified (adr-0021 D5b)"
+   },
+   "reamed_h7_3_5": {
+    "after_mm": 0.0,
+    "now_mm": 0.0,
+    "step": "adr-0022 T3 reamed 3 and 5 H7 (D7)"
+   },
+   "sphere_form": {
+    "after_mm": 0.025,
+    "now_mm": 0.05,
+    "step": "adr-0022 T1 axes (D5)"
+   },
+   "turned_od": {
+    "after_mm": null,
+    "now_mm": null,
+    "step": "no lathe (adr-0021 D3b); no grinding (shop.not_available)"
+   },
+   "undercut_needs_tool": {
+    "after_mm": null,
+    "now_mm": null,
+    "step": "tool not on the list (materials.json shop.machines.tooling)"
+   },
+   "wall_thickness": {
+    "after_mm": 0.05,
+    "now_mm": 0.1,
+    "step": "adr-0022 T4 cut test (D8)"
+   }
+  },
+  "sources": {
+   "after": "materials.json shop.qualification_thresholds_adr0022",
+   "derived": "wall_thickness now = 2 x the T4 wall threshold and coaxial_one_setup now = 2 x the T3 threshold (adr-0022 D1: thresholds are half the bands) [derived]; sphere_form = position in one setup (shop-capability.md: form error comes from the machine's position)",
+   "now": "materials.json shop.capability_assumed_now (adr-0024 D2)"
+  }
+ },
+ "constants": {
+  "adjuster_g": {
+   "source": "dg-006 parts.json constants.adjuster_g [design, unsourced]",
+   "value": 8.0
+  },
+  "anaerobic_clearance_mm": {
+   "source": "[design] placeholder diametral clearance for a retained bearing seat until the compound is chosen (adr-0024 D3a: source needed)",
+   "value": [
+    0.01,
+    0.04
+   ]
+  },
+  "backing_t_mm": {
+   "source": "[design] stop pad backing thickness, for mass only",
+   "value": 2.0
+  },
+  "bushes_per_vertebra": {
+   "source": "detail.json parts.rows['mouth bush'].per_level",
+   "value": 12
+  },
+  "cable_d_mm": {
+   "source": "dg-006 parts.json B_custom_core cables (targets.json r2.cables)",
+   "value": 4.0
+  },
+  "cable_kg_per_m": {
+   "source": "dg-006 parts.json constants.cable_kg_per_m_4mm (materials.md W1, carried)",
+   "value": 0.061
+  },
+  "cart_cap_mm": {
+   "source": "spring_room.json design_constants.cap_mm [design]",
+   "value": 2.0
+  },
+  "cart_wall_mm": {
+   "source": "spring_room.json design_constants.tube_wall_mm [design]",
+   "value": 1.5
+  },
+  "cart_washer_mm": {
+   "source": "spring_room.json design_constants.washer_mm [design]",
+   "value": 3.0
+  },
+  "cup_wall_mm": {
+   "source": "detail.json tolerances[0].mechanism: the 3 mm cup",
+   "value": 3.0
+  },
+  "densities": {
+   "6061-T6": {
+    "g_cm3": 2.7,
+    "source": "twist_design.constants.materials['6061-T6'].density (unsourced there)"
+   },
+   "PEEK (Ketron HPV)": {
+    "g_cm3": 1.45,
+    "source": "unsourced (recalled)"
+   },
+   "PET-P (Ertalyte TX)": {
+    "g_cm3": 1.44,
+    "source": "unsourced (recalled)"
+   },
+   "PETG": {
+    "g_cm3": 1.25,
+    "source": "dg-006 parts.json constants.rho_petg_g_cm3 (carried, round 1 print density)"
+   },
+   "POM-C": {
+    "g_cm3": 1.41,
+    "source": "dg-006 parts.json constants.rho_pom_g_cm3 (unsourced)"
+   },
+   "PTFE": {
+    "g_cm3": 2.2,
+    "source": "dg-006 parts.json constants.rho_ptfe_g_cm3 (unsourced)"
+   },
+   "UHMW-PE": {
+    "g_cm3": 0.94,
+    "source": "unsourced (recalled)"
+   },
+   "sintered bronze": {
+    "g_cm3": 6.8,
+    "source": "unsourced (recalled)"
+   },
+   "spring steel": {
+    "g_cm3": 7.85,
+    "source": "as steel"
+   },
+   "steel": {
+    "g_cm3": 7.85,
+    "source": "twist_design.constants.materials['steel C45 (normalised)'].density (unsourced there)"
+   }
+  },
+  "die_fill": {
+   "source": "[design] fraction of the die spring annulus that is wire, unsourced",
+   "value": 0.45
+  },
+  "die_preload_mm": {
+   "source": "spring_room.json design_constants.die_preload_mm [design]",
+   "value": 1.0
+  },
+  "disc_preload_frac": {
+   "source": "spring_room.json design_constants.disc_preload_frac [design]",
+   "value": 0.2
+  },
+  "eye_cm3": {
+   "source": "[design] milled flat eye 12 x 10 x 4 mm less a 5 mm hole, unsourced",
+   "value": 0.4
+  },
+  "fastener_g": {
+   "source": "[design] unit masses, unsourced (M3 values carried from dg-006)",
+   "value": {
+    "3 mm hardened dowel": 0.4,
+    "5 mm hardened dowel (dome key pin)": 1.5,
+    "5 mm shoulder bolt (ISO 7379)": 4.0,
+    "M3 heat-set insert": 0.4,
+    "M3 socket screw": 0.6,
+    "M4 heat-set insert": 0.7,
+    "M4 socket screw": 1.2,
+    "internal retaining ring (DIN 472)": 0.3
+   }
+  },
+  "lift_wear_res_mm": {
+   "source": "materials.json shop.metrology_on_hand: 0.0001 in dial indicator",
+   "value": 0.00254
+  },
+  "liner_od_id_mm": {
+   "source": "dg-006 parts.json constants.tube_liner [design]",
+   "value": [
+    6.0,
+    4.5
+   ]
+  },
+  "liners_per_vertebra": {
+   "source": "detail.json parts.rows['PTFE liner 6 mm OD'].per_level",
+   "value": 6
+  },
+  "locknut_g": {
+   "source": "dg-006 parts.json constants.locknut_g [design, unsourced]",
+   "value": 2.0
+  },
+  "pads_per_level": {
+   "source": "detail.json parts.rows['stop pad backing'].per_level",
+   "value": 4
+  },
+  "plate_bore_mm": {
+   "source": "detail.json sheaf.chosen.10: 14 mm joint bore (8 and 10 mm sheaves pass)",
+   "value": 14.0
+  },
+  "plate_dowels": {
+   "source": "adr-0024 D5(a): two dowels per interface, 3 mm H7 reamed (D5b)",
+   "value": 2
+  },
+  "plate_screws": {
+   "source": "[design] M3 screws per end plate into heat-set inserts",
+   "value": 3
+  },
+  "preload_tol_frac": {
+   "source": "[design] spring preload held within +/-25 % of its nominal, chosen before computing",
+   "value": 0.25
+  },
+  "retension_loss_frac": {
+   "source": "dg-006 rig-plan.md preload-loss bar 10 % [design], carried",
+   "value": 0.1
+  },
+  "rig_lever_mm": {
+   "source": "dg-006 rig-plan.md lever arm [design], carried",
+   "value": 250.0
+  },
+  "rig_reach_tool_mm": {
+   "source": "materials.json shop.machines.tooling: 10 mm insert mill, the largest tool on hand",
+   "value": 10.0
+  },
+  "rim_height_mm": {
+   "source": "[design] rim height on the cup plate, for mass only",
+   "value": 3.0
+  },
+  "rod_d_mm": {
+   "source": "[design] 5 mm shoulder bolt as the through rod: the 5 mm H7 reamer is on hand (adr-0024 D5b)",
+   "value": 5.0
+  },
+  "strap_g": {
+   "source": "dg-006 parts.json B_custom_core strap rows [design, unsourced]",
+   "value": 1.5
+  },
+  "swage_stop_g": {
+   "source": "[design] swaged stop at the lower anchor, unsourced",
+   "value": 3.0
+  },
+  "tendon_length_mm": {
+   "source": "dg-006 parts.json B_custom_core tendon rows (carried)",
+   "value": 343.4
+  },
+  "uhmw_allow_mpa": {
+   "source": "materials.json pads.rows[UHMW-PE].allow_stress_dyn_mpa (fetch-summary + derived)",
+   "value": 10.5
+  },
+  "walk_hz": {
+   "source": "materials.json pivot_cup_sliding.f_hz [design]",
+   "value": 1.0
+  }
+ },
+ "findings": [
+  "detail.json contradicts itself on the tendon tube positions: its status says they need about +/-0.05 mm, but its own numbers allow +/-0.256 mm all one way and give 0.313 mm worst mismatch at a +/-0.2 mm print against the 0.4 mm budget. This BOM uses the numbers (+/-0.256).",
+  "Cup material chosen in code is PET-P (Ertalyte TX): the largest standing pivot pressure 11.53 MPa (detail.json pivot_pressure_new) is over POM-C's worst long-term allowable 11.18 MPa.",
+  "18 spring level-axes have no stock unit at T_full 1200 N and are left out of the totals.",
+  "twist_design.json says the sleeve's two bearing bores are cut in one setup; with the largest tool on hand (10 mm, pocket depth <= 4 x D = 40 mm, adr-0024 D7c) the far seat at 55.0 mm is out of reach, so the seats are cut from both ends and their coaxiality waits on adr-0022 T3's flip test (it holds there: need 0.113 mm against 0.05).",
+  "The cup pocket depth band (+/-0.02 mm, a guess in detail.json) cannot be held in one setup even after T1 (+/-0.025 mm); it fails G1 as drawn. Widening it to +/-0.05 mm is a design change for Daedalus to rule on, not done here."
+ ],
+ "g1": [
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "bearing sleeve (housing insert in the block), OD 43, two 37 mm seats, stop faces",
+   "process": "milled on the DMC2 (seats interpolated)",
+   "route": "DMC2",
+   "tolerance_rows": 3,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)",
+    "adr-0022 T3 coaxiality across a flip (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "centre tube 16 x 13 mm, cut to length and faced",
+   "process": "bought stock cut to length (faced on the DMC2)",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [
+    "cup pocket depth (pivot height)"
+   ],
+   "g1": "FAIL",
+   "group": "1 pivots (per level)",
+   "part": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)",
+   "process": "milled on the DMC2 (pocket interpolated)",
+   "route": "DMC2",
+   "tolerance_rows": 5,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)",
+    "adr-0022 T4 cut test (D8)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "cup, 3 mm wall, with the dome-key slot",
+   "process": "milled on the DMC2 (4 mm ball mill)",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "dome with its end plate (4 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
+   "process": "milled on the DMC2 (3D contour, 4 mm ball; plate faced both sides)",
+   "route": "DMC2",
+   "tolerance_rows": 5,
+   "waits_on": [
+    "adr-0022 T1 axes (D5)",
+    "adr-0022 T4 cut test (D8)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "drive hub (interface to Harmonia's gear, pulley or lever), on the shaft-top flats, bolt circle",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "facet pad, 6061 (anti-twist of the column below), pair per level",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "flexion strap (cable or webbing with crimps)",
+   "process": "bought stock cut to length, crimped by hand",
+   "route": "hand assembly (crimp, proof-load)",
+   "tolerance_rows": 0,
+   "waits_on": []
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "lower clamp and flange (shaft foot to the lower piece), split clamp on the shaft flats",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "printed vertebra T10..L5 (100 % infill)",
+   "process": "printed (FDM, Neptune 4 Plus)",
+   "route": "printer",
+   "tolerance_rows": 3,
+   "waits_on": [
+    "rm.v1-press-fits (adr-0024 D3b, D8: press fits wait)",
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "screwed bearing cover (clamps the lower outer ring)",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "side strap (cable or webbing with crimps)",
+   "process": "bought stock cut to length, crimped by hand",
+   "route": "hand assembly (crimp, proof-load)",
+   "tolerance_rows": 0,
+   "waits_on": []
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "stop collar with lug, clamped on the shaft top",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "stop pad backing (strap anchor, spinous stop, two side anchors)",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "stop pad, UHMW-PE, replaceable",
+   "process": "cut from bought sheet, faced to thickness on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "twist stop pad, UHMW-PE d 14.6 x 2 mm, on the sleeve's stop faces (each way)",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  }
+ ],
+ "gates": {
+  "G1": {
+   "criterion": "every custom part, and every bought part Joe machines, has a route on Joe's equipment (adr-0021) and each critical feature holds now, after a named adr-0022 step, or with an in-house remedy (bom.py R3, R4)",
+   "design_change_remedies": [
+    "cup plate with rim: cup pocket depth (pivot height): design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part"
+   ],
+   "failing": [
+    {
+     "features": [
+      "cup pocket depth (pivot height)"
+     ],
+     "part": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)"
+    }
+   ],
+   "parts_checked": 16,
+   "parts_pass": 15,
+   "qualifications_needed": [
+    "adr-0022 T1 axes (D5)",
+    "adr-0022 T3 bores (D7)",
+    "adr-0022 T3 coaxiality across a flip (D7)",
+    "adr-0022 T4 cut test (D8)",
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "rm.v1-press-fits (adr-0024 D3b, D8: press fits wait)",
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "result": "FAIL",
+   "result_if_design_change_remedies_accepted": "pass",
+   "rows": 27,
+   "rows_waiting_on_qualification": 13
+  }
+ },
+ "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/bom.py",
+ "inputs": {
+  "detail": "package/data/detail.json",
+  "materials": "package/data/materials.json",
+  "round2": "experiments/dg-006-spine-column-r2/package/data/parts.json, levels.json",
+  "springs": "spring_set.json (dg-007-spring-set/1)",
+  "twist": "twist_choice.json (dg-007-twist-choice/1)"
+ },
+ "meta": {
+  "anti_twist_below": {
+   "chosen": "a_facets_uhmw_pad",
+   "key": "twist_design.json per_level.<level>.anti_twist_below",
+   "open": false,
+   "rule": "[design, fixed before the numbers] the dome key if it passes and leaves less play; else facet stop faces with a replaceable UHMW pad (part C's stop-pad family, no metal-on-print fretting), then a metal pad, then bare print, the first whose needed face (force / allowable) is a square no larger than facet_face_max_mm at every level; spring links not alone (die springs have no shear stiffness; a loaded guide rod adds sliding friction to the bend springs, a G2 risk)",
+   "totals": {
+    "a_metal_all_pass": true,
+    "a_play_each_way_deg": 1.606,
+    "a_printed_all_pass": true,
+    "a_uhmw_all_pass": true,
+    "a_worst_bend_friction_nm": 16.43,
+    "a_worst_pressure_mpa": 34.76,
+    "a_worst_uhmw_side_mm": 9.065,
+    "a_worst_walking_bend_friction_nm": 0.8587,
+    "b_all_pass": false,
+    "b_play_each_way_deg": 2.149,
+    "b_worst_pom_slot_mpa": 335.2,
+    "c_play_each_way_deg": 0.5999,
+    "c_worst_rod_d_mm": 5.578
+   }
+  },
+  "cup_material": {
+   "candidates": [
+    {
+     "covers": false,
+     "long_term_allow_mpa_worst": 11.18,
+     "material": "POM-C"
+    },
+    {
+     "covers": true,
+     "long_term_allow_mpa_worst": 15.07,
+     "material": "PET-P (Ertalyte TX)"
+    },
+    {
+     "covers": true,
+     "long_term_allow_mpa_worst": 22.36,
+     "material": "PEEK (Ketron HPV)"
+    }
+   ],
+   "chosen": "PET-P (Ertalyte TX)",
+   "key": "detail.json pivot_pressure_new.largest_standing_mpa",
+   "largest_standing_mpa": 11.53,
+   "rule": "[design] first of POM-C, Ertalyte TX, bearing PEEK whose worst long-term allowable (materials.json pivot_cup_verdict) is at least the largest standing pivot pressure"
+  },
+  "levels_without_pivot": [],
+  "n_pivot_levels": 9,
+  "open_spring_level_axes": [
+   {
+    "axis": "fe",
+    "level": "L1/2",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "L1/2",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "L2/3",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "L2/3",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "L3/4",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "L3/4",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "L4/5",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "L4/5",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "L5/S1",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "L5/S1",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "T10/11",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "T10/11",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "T11/12",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "T11/12",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "T12/L1",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "T12/L1",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "fe",
+    "level": "T9/10",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   },
+   {
+    "axis": "lb",
+    "level": "T9/10",
+    "shortfall_mm": null,
+    "source": "spring_set.json",
+    "units_needed": 1
+   }
+  ],
+  "pivot_levels": [
+   "T9/10",
+   "T10/11",
+   "T11/12",
+   "T12/L1",
+   "L1/2",
+   "L2/3",
+   "L3/4",
+   "L4/5",
+   "L5/S1"
+  ],
+  "tube_len_mm": {
+   "L1": 10.91,
+   "L2": 10.33,
+   "L3": 11.7,
+   "L4": 10.0,
+   "L5": 10.7,
+   "T10": 3.913,
+   "T11": 4.903,
+   "T12": 6.613
+  },
+  "vertebra_mass_g": {
+   "L1": 20.04,
+   "L2": 25.03,
+   "L3": 31.48,
+   "L4": 43.36,
+   "L5": 64.49,
+   "T10": 14.62,
+   "T11": 13.28,
+   "T12": 16.25
+  }
+ },
+ "rules": "R1 A part is \"custom\" when Joe makes its geometry (printed, milled, cut and faced from sheet). Bought stock that Joe only cuts\n     to length is \"bought\" (as round 2 counted the centre tube), but if Joe machines a toleranced feature on it the part is in the\n     tolerance table and in G1 all the same.\n  R2 Mass = volume x density for every part with a geometry in the inputs (tag `computed`); otherwise a [design] or carried unit mass\n     (tag `estimated`). Densities: aluminium and steel from twist_design constants (unsourced there), PETG 1.25 and PTFE 2.2 from\n     round 2's parts.json (carried), others recalled (unsourced).\n  R3 Tolerance verdict, per critical feature, computed: need (half band, mm) against the shop band a design may assume today\n     (materials.json shop.capability_assumed_now, adr-0024 D2) -> \"holds\"; else against adr-0022's threshold for the same class\n     (shop.qualification_thresholds_adr0022) -> \"holds after <test>\"; else \"cannot hold\" and the remedy. A remedy is in house\n     (select-fit, ream, interpolate a printed bore, face a pad) or not (buy). Flatness bands are scaled with the feature length\n     over 100 mm, floor 0.01 mm (the T0 vise-floor check) [design]. Coaxial one-setup band today 0.04 mm = twice adr-0022 T3's\n     0.02 (adr-0022 D1: thresholds are half the bands) [derived].\n  R4 G1 passes when every custom part, and every bought part Joe machines, has a route on Joe's equipment: each of its rows holds\n     now, holds after a named qualification, or has an in-house remedy that holds. A row whose only remedy is a design change or an\n     outside supplier fails G1 for that part unless the part is moved to the bought list.",
+ "schema": "dg-007-bom/1",
+ "test_plan": {
+  "capstan_worst_at": "back_R back_side",
+  "capstan_worst_pct": 34.63,
+  "creep_criterion": "[design] long-term allowable = the constant stress that gives 1 % total compressive strain at 10^4 h, 23 C",
+  "creep_key": "materials.json pivot_cup_verdict[pet_p_tx (Ertalyte TX)]",
+  "creep_long_term_allow_mpa": 15.07,
+  "creep_ratio_at_9_6": 0.6372,
+  "cup_material": "PET-P (Ertalyte TX)",
+  "dead_band_pass_deg": 0.05,
+  "dead_band_pass_key": "springs.json constants.g2_jump_floor_deg",
+  "dmc2_steps_needed": [
+   "adr-0022 T1 axes (D5)",
+   "adr-0022 T3 bores (D7)",
+   "adr-0022 T3 coaxiality across a flip (D7)",
+   "adr-0022 T4 cut test (D8)",
+   "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+  ],
+  "first_slack_fe_nm": {
+   "minus": 59.18,
+   "plus": null
+  },
+  "friction_rule": "[design] T = mu x standing squeeze x r_p 12 mm (no spherical-seat factor: unsourced)",
+  "friction_torque_expected_nm": [
+   5.294,
+   7.764
+  ],
+  "g2_dead_band_model_deg": 0.0,
+  "g2_key": "springs.json recommended.summary.g2_dead_band_deg",
+  "indicator_angle_res_deg": 0.0005821,
+  "mu_key": "materials.json materials.pet_p_tx.props.mu_dynamic_steel (fetch-summary, on steel)",
+  "mu_range": [
+   0.15,
+   0.22
+  ],
+  "peak_key": "springs.json recommended.detail.squeeze.peak_N_pivot_n",
+  "peak_squeeze_by_level_n": {
+   "L1/2": 3239.0,
+   "L2/3": 3653.0,
+   "L3/4": 3669.0,
+   "L4/5": 4073.0,
+   "L5/S1": 4423.0,
+   "T10/11": 3177.0,
+   "T11/12": 3344.0,
+   "T12/L1": 3436.0,
+   "T9/10": 3094.0
+  },
+  "preload_per_0_1mm_n": 614.0,
+  "pressure_peak_by_level_mpa": {
+   "L1/2": 13.73,
+   "L2/3": 16.1,
+   "L3/4": 16.36,
+   "L4/5": 18.3,
+   "L5/S1": 19.08,
+   "T10/11": 11.42,
+   "T11/12": 12.18,
+   "T12/L1": 12.54,
+   "T9/10": 11.04
+  },
+  "pressure_peak_key": "springs.json recommended.detail.squeeze.pressure_peak_mpa",
+  "pressure_standing_key": "detail.json pivot_pressure_new.largest_standing_mpa",
+  "pressure_standing_largest_mpa": 11.53,
+  "rate_band_effect": {
+   "key": "springs.json sensitivity.by_level.<level>['0.9','1.1']",
+   "max_abs_d_redistribution_deg": 0.3081,
+   "max_abs_d_share": 0.0478
+  },
+  "rate_band_frac": 0.1,
+  "ref_hold_case": "hang lean 60 (springs.json recommended.summary.ref_hold)",
+  "ref_hold_error_deg": {
+   "L1/2": -0.0533,
+   "L2/3": 0.3878,
+   "L3/4": 1.82,
+   "L4/5": 3.186,
+   "L5/S1": 2.654,
+   "T10/11": -1.937,
+   "T11/12": -2.67,
+   "T12/L1": -2.076,
+   "T9/10": -1.312
+  },
+  "retension_allow_per_cup_um": 5.322,
+  "retension_cycles_at_predicted_wear": 331000.0,
+  "retension_rule": "10 % of the standing squeeze over the column's 614 N per 0.1 mm, shared by the cups",
+  "slack_stiffness_nm_per_deg": 32.16,
+  "squeeze_standing_key": "detail.json headline.new_rule_j6.standing_squeeze_n",
+  "squeeze_standing_n": 2941.0,
+  "stage1_unit": null,
+  "taut_stiffness_nm_per_deg": 65.42,
+  "triple_by_error": [
+   "L3/4",
+   "L4/5",
+   "L5/S1"
+  ],
+  "triple_by_stock_fit": [
+   "T10/11",
+   "T11/12",
+   "T12/L1"
+  ],
+  "triple_rule": "[design] the rig goes where the model's sharing error is largest (sum |error| in the reference hold, springs.json recommended.summary.ref_hold.error_deg), provided its spring units exist; else the triple with the most stock units",
+  "triples": [
+   {
+    "largest_peak_pressure_mpa": 12.18,
+    "levels": [
+     "T9/10",
+     "T10/11",
+     "T11/12"
+    ],
+    "stock_units_fit_of_6": 4,
+    "sum_abs_error_ref_hold_deg": 5.919,
+    "sum_walking_swing_unsealed_deg": 2.911,
+    "walking_free": false
+   },
+   {
+    "largest_peak_pressure_mpa": 12.54,
+    "levels": [
+     "T10/11",
+     "T11/12",
+     "T12/L1"
+    ],
+    "stock_units_fit_of_6": 4,
+    "sum_abs_error_ref_hold_deg": 6.683,
+    "sum_walking_swing_unsealed_deg": 2.203,
+    "walking_free": false
+   },
+   {
+    "largest_peak_pressure_mpa": 13.73,
+    "levels": [
+     "T11/12",
+     "T12/L1",
+     "L1/2"
+    ],
+    "stock_units_fit_of_6": 3,
+    "sum_abs_error_ref_hold_deg": 4.799,
+    "sum_walking_swing_unsealed_deg": 1.98,
+    "walking_free": false
+   },
+   {
+    "largest_peak_pressure_mpa": 16.1,
+    "levels": [
+     "T12/L1",
+     "L1/2",
+     "L2/3"
+    ],
+    "stock_units_fit_of_6": 3,
+    "sum_abs_error_ref_hold_deg": 2.517,
+    "sum_walking_swing_unsealed_deg": 1.96,
+    "walking_free": false
+   },
+   {
+    "largest_peak_pressure_mpa": 16.36,
+    "levels": [
+     "L1/2",
+     "L2/3",
+     "L3/4"
+    ],
+    "stock_units_fit_of_6": 3,
+    "sum_abs_error_ref_hold_deg": 2.261,
+    "sum_walking_swing_unsealed_deg": 2.059,
+    "walking_free": false
+   },
+   {
+    "largest_peak_pressure_mpa": 18.3,
+    "levels": [
+     "L2/3",
+     "L3/4",
+     "L4/5"
+    ],
+    "stock_units_fit_of_6": 3,
+    "sum_abs_error_ref_hold_deg": 5.394,
+    "sum_walking_swing_unsealed_deg": 2.644,
+    "walking_free": false
+   },
+   {
+    "largest_peak_pressure_mpa": 19.08,
+    "levels": [
+     "L3/4",
+     "L4/5",
+     "L5/S1"
+    ],
+    "stock_units_fit_of_6": 2,
+    "sum_abs_error_ref_hold_deg": 7.66,
+    "sum_walking_swing_unsealed_deg": 4.815,
+    "walking_free": true
+   }
+  ],
+  "twist": {
+   "drive_torque_nm": 43.97,
+   "friction_nm": 0.068,
+   "level": "T8/9",
+   "lock_key": "twist_design.json per_level.<level>.anti_twist_below",
+   "lock_slop_each_way_deg": 1.606,
+   "misalign_limit_arcmin": 10.0,
+   "misalign_shaft_arcmin": 1.366,
+   "option": "B1-6805x2-s45",
+   "range_each_way_deg": 30.9,
+   "s0": 1.597,
+   "source": "twist_choice.json (dg-007-twist-choice/1)",
+   "stop_deg": 32.9,
+   "stop_force_n": 1759.0,
+   "stop_radius_mm": 25.0
+  },
+  "walking_swing_unsealed_deg": {
+   "L1/2": 0.7691,
+   "L2/3": 0.5645,
+   "L3/4": 0.7257,
+   "L4/5": 1.354,
+   "L5/S1": 2.736,
+   "T10/11": 0.9923,
+   "T11/12": 0.5845,
+   "T12/L1": 0.6266,
+   "T9/10": 1.335
+  },
+  "wear_cycles": 1000000,
+  "wear_cycles_rule": "[design] the power of ten that makes the expected wear at least 4 x the indicator's 0.0001 in",
+  "wear_hours_at_1hz": 277.8,
+  "wear_key": "materials.json pivot_cup_sliding.rows[pet_p_tx].wear_um_per_1e6_cycles_at_9_6mpa",
+  "wear_um_per_1e6": 16.08
+ },
+ "tolerances": [
+  {
+   "after_qualification_mm": 0.025,
+   "class": "sphere_form",
+   "feature": "sphere radius as drawn",
+   "g1_ok": true,
+   "need": "r_p -0.00/-0.03 mm, form 0.02 mm",
+   "need_half_band_mm": 0.015,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": "cut the cup to the measured dome (select-fit pair, row below); the per-part band is then not needed",
+   "remedy_class": "sphere_form",
+   "remedy_in_house": true,
+   "remedy_need_half_band_mm": 0.02747,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[0]",
+   "verdict": "holds with the remedy after adr-0022 T1 axes (D5)",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ],
+   "why": "detail.json tolerances[dome]: band 0.03 mm"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "sphere_form",
+   "feature": "radial mismatch dr = cup radius - dome radius",
+   "g1_ok": true,
+   "need": "0 <= dr <= 0.110 mm",
+   "need_half_band_mm": 0.05495,
+   "part": "dome and cup, as a pair",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[0], [1]",
+   "verdict": "holds after adr-0022 T1 axes (D5) (cup cut to the measured dome)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ],
+   "why": "detail.json tolerances[0].numbers.dr_max_mm = 0.1099; target dr at mid-band 0.055. Capability = the sum of two parts' sphere errors (twice the one-part band). Measuring: the dome across its equator with the micrometer (0.00005 in = 0.0013 mm, under a tenth of the band, 0.011 mm, adr-0024 D8); the shop cannot gauge the cup's radius, so check its contact by bluing against the measured dome"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "sphere_form",
+   "feature": "sphere radius as drawn",
+   "g1_ok": true,
+   "need": "r_p +0.00/+0.05 mm (with the dome's band: 0 <= dr <= 0.08 mm)",
+   "need_half_band_mm": 0.025,
+   "part": "cup",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[1]",
+   "verdict": "holds after adr-0022 T1 axes (D5)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ],
+   "why": "detail.json tolerances[cup]: band 0.05 mm"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "cup pocket diameter",
+   "g1_ok": true,
+   "need": "pocket +0.02/+0.05 mm over the cup OD",
+   "need_half_band_mm": 0.015,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "detail.json tolerances[2]",
+   "verdict": "holds after adr-0022 T3 bores (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ],
+   "why": "detail.json tolerances[cup seat]: +0.02/+0.05 is a 0.03 band; no radial preload on the plastic"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "position_one_setup",
+   "feature": "cup pocket depth (pivot height)",
+   "g1_ok": false,
+   "need": "+/-0.02 mm",
+   "need_half_band_mm": 0.02,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": "design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part",
+   "remedy_in_house": false,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[2]",
+   "verdict": "cannot hold in house: design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [],
+   "why": "detail.json tolerances[cup seat] (status: guess); depth moves the pivot height, a second-order path term (same row)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "wall_thickness",
+   "feature": "plate thickness",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T4 cut test (D8)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds after adr-0022 T4 cut test (D8)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T4 cut test (D8)"
+   ],
+   "why": "detail.json tolerances[end plates]: stress goes as 1/t^2"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "flatness_per_100",
+   "feature": "plate flatness",
+   "g1_ok": true,
+   "need": "0.02 mm over about 26 mm",
+   "need_half_band_mm": 0.02,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T2 flatness (D6)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.01314,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[end plates]; band scaled with length over 100 mm, floor 0.01 mm [design]"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "dowel holes 3 mm (plate to vertebra)",
+   "g1_ok": true,
+   "need": "3 H7 reamed",
+   "need_half_band_mm": 0.0,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "adr-0024 D5: two dowels per interface"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "wall_thickness",
+   "feature": "plate thickness",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T4 cut test (D8)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds after adr-0022 T4 cut test (D8)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T4 cut test (D8)"
+   ],
+   "why": "detail.json tolerances[end plates]: stress goes as 1/t^2"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "flatness_per_100",
+   "feature": "plate flatness",
+   "g1_ok": true,
+   "need": "0.02 mm over about 26 mm",
+   "need_half_band_mm": 0.02,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T2 flatness (D6)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.01314,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[end plates]; band scaled with length over 100 mm, floor 0.01 mm [design]"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "dowel holes 3 mm (plate to vertebra)",
+   "g1_ok": true,
+   "need": "3 H7 reamed",
+   "need_half_band_mm": 0.0,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "adr-0024 D5: two dowels per interface"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "length",
+   "g1_ok": true,
+   "need": "+/-0.1 mm",
+   "need_half_band_mm": 0.1,
+   "part": "centre tube 16 x 13 (bought stock, faced)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[4]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[centre tube]: 614 N of preload per 0.1 mm, taken out by the adjusters"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "flatness_per_100",
+   "feature": "end faces parallel",
+   "g1_ok": true,
+   "need": "0.02 mm over 16 mm",
+   "need_half_band_mm": 0.02,
+   "part": "centre tube 16 x 13 (bought stock, faced)",
+   "qualification": "adr-0022 T2 flatness (D6)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.01,
+   "source": "detail.json tolerances[4]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[centre tube]"
+  },
+  {
+   "after_qualification_mm": 0.2,
+   "class": "print_dimension",
+   "feature": "tendon tube position (lever from the pivot)",
+   "g1_ok": true,
+   "need": "+/-0.256 mm all one way (detail.json e_worst_mm)",
+   "need_half_band_mm": 0.2558,
+   "part": "printed vertebra",
+   "qualification": "rm.v1-printing-qualified (adr-0021 D5b)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": null,
+   "source": "detail.json tolerances[3]",
+   "verdict": "holds after rm.v1-printing-qualified (adr-0021 D5b)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "why": "detail.json tolerances[tendon tube positions].numbers; a lever error adds a pair mismatch e (1 + 0.57) x angle against a 0.4 mm budget"
+  },
+  {
+   "after_qualification_mm": 0.2,
+   "class": "print_dimension",
+   "feature": "bush bore in the print (press, no glue)",
+   "g1_ok": true,
+   "need": "0.1 to 0.2 mm under the bush OD: +/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "printed vertebra",
+   "qualification": "rm.v1-printing-qualified (adr-0021 D5b)",
+   "remedy": "print the bore undersize and interpolate it to size on the DMC2 (bore +/-0.03 mm)",
+   "remedy_class": "bore_dia",
+   "remedy_in_house": true,
+   "remedy_need_half_band_mm": 0.05,
+   "shop_now_mm": null,
+   "source": "detail.json tolerances[6]",
+   "verdict": "holds with the remedy",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [
+    "rm.v1-press-fits (adr-0024 D3b, D8: press fits wait)",
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "why": "detail.json tolerances[mouth bushes] (status: guess)"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "dowel holes 3 mm for the end plates",
+   "g1_ok": true,
+   "need": "3 H7",
+   "need_half_band_mm": 0.0,
+   "part": "printed vertebra",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "why": "print undersize, ream with the 3 mm reamer on hand (adr-0024 D5)"
+  },
+  {
+   "after_qualification_mm": null,
+   "class": "bought_sheet_thickness",
+   "feature": "pad thickness",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "stop pad, UHMW-PE",
+   "qualification": "sheet thickness tolerance as bought: unsourced",
+   "remedy": "face each pad to thickness on the DMC2 (Z in one setup)",
+   "remedy_class": "position_one_setup",
+   "remedy_in_house": true,
+   "remedy_need_half_band_mm": 0.05,
+   "shop_now_mm": null,
+   "source": "detail.json tolerances[7]",
+   "verdict": "holds with the remedy",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [],
+   "why": "detail.json tolerances[stop pads]; sheet thickness tolerance as bought is unsourced, so the sheet alone is taken as not holding it"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "position_one_setup",
+   "feature": "pocket depth",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "stop pad backing",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[7]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[stop pads]"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "washer OD in the tube bore (guide fit)",
+   "g1_ok": true,
+   "need": "clearance 0.1 to 0.2 mm on the measured tube bore: +/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "spring cartridge washers",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "spring_room.json units",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] sliding guide, no binding over the stroke; tube bore of drawn stock is unsourced, so washers are cut to the measured bore"
+  },
+  {
+   "after_qualification_mm": null,
+   "class": "undercut_needs_tool",
+   "feature": "internal retaining-ring grooves (an undercut)",
+   "g1_ok": true,
+   "need": "DIN 472 groove width and depth",
+   "need_half_band_mm": 0.05,
+   "part": "spring cartridge tube",
+   "qualification": "tool not on the list (materials.json shop.machines.tooling)",
+   "remedy": "buy a slot (keyseat) cutter sized for the groove and interpolate it inside the tube (adr-0024 D7d); or replace the rings by a screwed end flange",
+   "remedy_in_house": true,
+   "shop_now_mm": null,
+   "source": "spring_room.json units.centring_cartridge.parts",
+   "verdict": "holds with the remedy",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [
+    "tooling to buy: a slot (keyseat) cutter"
+   ],
+   "why": "adr-0024 D7(d): no undercuts except what a slot, keyseat or chamfer cutter reaches; no slot cutter is on the tooling list"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "rod and pin holes 5 mm",
+   "g1_ok": true,
+   "need": "5 H7 reamed",
+   "need_half_band_mm": 0.0,
+   "part": "spring cartridge washers and eyes",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "spring_room.json units.centring_cartridge.process",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "5 mm shoulder bolt as rod and pins (adr-0024 D5b reamer on hand)"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "bearing seats 37 mm (clearance + low-strength anaerobic retainer, adr-0024 D3a, f)",
+   "g1_ok": true,
+   "need": "37 +0.000/+0.060 mm: +/-0.030 mm",
+   "need_half_band_mm": 0.03,
+   "part": "bearing sleeve",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "twist_design.json per_level.T8/9.buildable.housing_remedy.bore_mm",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "adr-0024 D3(a): clearance fit plus retainer; interference (the maker's N7 or M7 for a rotating outer ring) waits for rm.v1-press-fits and is under the mill's band; the retainer's own clearance range is unsourced until the compound is chosen"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "bore_roundness",
+   "feature": "seat roundness",
+   "g1_ok": true,
+   "need": "<= 0.016 mm (IT6 at 30 to 50 mm, unsourced recall)",
+   "need_half_band_mm": 0.016,
+   "part": "bearing sleeve",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.02,
+   "source": "unsourced",
+   "verdict": "holds after adr-0022 T3 bores (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ],
+   "why": "[design] roundness within IT6 for a ball bearing housing (recalled, unsourced)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "coaxial_across_flip",
+   "depth_needed_mm": 55.0,
+   "feature": "two seats coaxial",
+   "g1_ok": true,
+   "need": "offset <= 0.1130 mm over 45 mm (misalignment left 8.63 arcmin)",
+   "need_half_band_mm": 0.113,
+   "one_setup_reachable": false,
+   "part": "bearing sleeve",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": null,
+   "source": "twist_design.json loads_detail options shaft",
+   "verdict": "holds after adr-0022 T3 coaxiality across a flip (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 coaxiality across a flip (D7)"
+   ],
+   "why": "misalignment limit 10.0 arcmin less the shaft's own 1.3661 arcmin (twist_design.json, steel shaft); the seats are 55.0 mm apart end to end, against a 40 mm pocket reach for the 10 mm tool (adr-0024 D7c): cut from both ends (flip)"
+  },
+  {
+   "after_qualification_mm": null,
+   "bought_instead": true,
+   "class": "turned_od",
+   "feature": "bearing seats on the shaft OD",
+   "g1_ok": true,
+   "need": "25 h6 (ground)",
+   "need_half_band_mm": 0.0065,
+   "part": "hollow shaft (bought)",
+   "qualification": "no lathe (adr-0021 D3b); no grinding (shop.not_available)",
+   "remedy": "buy a precision ground hollow shaft, flats/keyways by the supplier; retained with low-strength anaerobic compound (adr-0024 D3a)",
+   "remedy_in_house": false,
+   "shop_now_mm": null,
+   "source": "adr-0021 D2a, D3b",
+   "verdict": "not made in house: bought (adr-0021 D2a); see the purchase spec",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [],
+   "why": "needs a turned and ground OD"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "D-bore or clamp bore on the shaft flats",
+   "g1_ok": true,
+   "need": "25 +0.01/+0.06 mm, flat +/-0.03 mm",
+   "need_half_band_mm": 0.025,
+   "part": "lower clamp, stop collar and drive hub",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "twist_design.json drive.interface",
+   "verdict": "holds after adr-0022 T3 bores (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ],
+   "why": "[design] slip fit on h6 with the flats taking the torque"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "position_one_setup",
+   "feature": "bolt circle for the drive or the lower piece",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "lower clamp, stop collar and drive hub",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.05,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] two dowels and screws, adr-0024 D5"
+  }
+ ],
+ "totals": {
+  "bought_by_process": {
+   "bought finished": 364,
+   "bought stock cut to length": 62
+  },
+  "bought_parts": 426,
+  "bought_rows": 16,
+  "bought_rows_not_priced": 16,
+  "bought_rows_priced": 0,
+  "by_group": {
+   "1 pivots (per level)": {
+    "kinds": 28,
+    "mass_g": 178.8,
+    "parts": 45
+   },
+   "2 vertebrae and core": {
+    "kinds": 11,
+    "mass_g": 402.1,
+    "parts": 160
+   },
+   "3 stops": {
+    "kinds": 8,
+    "mass_g": 66.53,
+    "parts": 99
+   },
+   "4 tendons": {
+    "kinds": 4,
+    "mass_g": 203.7,
+    "parts": 24
+   },
+   "6 twist joint": {
+    "kinds": 10,
+    "mass_g": 346.0,
+    "parts": 13
+   },
+   "7 fasteners (class)": {
+    "kinds": 5,
+    "mass_g": 129.2,
+    "parts": 244
+   }
+  },
+  "core_like_round2": {
+   "groups": [
+    "1 pivots (per level)",
+    "2 vertebrae and core",
+    "3 stops",
+    "4 tendons"
+   ],
+   "kinds": 51,
+   "mass_g": 851.1,
+   "mass_kg": 0.8511,
+   "note": "pivots, vertebrae and core, stops, tendons: round 2's B_custom_core scope (no springs, twist joint or fasteners; round 2 had a cast ring and counted M3 screws only in other families)",
+   "parts": 328
+  },
+  "core_vs_round2": {
+   "kinds": -3,
+   "mass_kg": -0.00674,
+   "parts": 120
+  },
+  "custom_by_process": {
+   "bought stock cut to length": 27,
+   "milled on the DMC2": 124,
+   "printed": 8
+  },
+  "custom_parts": 159,
+  "kinds": 66,
+  "mass_estimated_share": 0.189,
+  "mass_kg": 1.326,
+  "parts": 585,
+  "price_note": "only the HPC Europe die springs carry a listed price (currency not stated in the fetched catalogue, fetch-summary); everything else is not priced",
+  "priced_sum_currency_not_stated": 0,
+  "round1_k2b": {
+   "kinds": 29,
+   "mass_kg": 0.85,
+   "parts": 175,
+   "source": "dg-006 parts.json round1_k2b (includes the twist shaft and a 150 g allowance)"
+  },
+  "round2_b_custom_core": {
+   "kinds": 54,
+   "mass_kg": 0.8578,
+   "parts": 208,
+   "source": "dg-006 parts.json families.B_custom_core.totals"
+  },
+  "vs_round1": {
+   "kinds": 37,
+   "mass_kg": 0.4762,
+   "parts": 410
+  },
+  "vs_round2": {
+   "kinds": 12,
+   "mass_kg": 0.4684,
+   "parts": 377
+  }
+ },
+ "twist": {
+  "bearings": [
+   {
+    "centre_above_joint_mm": 6.5,
+    "designation": "6805",
+    "id_mm": 25,
+    "od_mm": 37,
+    "width_mm": 7
+   },
+   {
+    "centre_above_joint_mm": 51.5,
+    "designation": "6805",
+    "id_mm": 25,
+    "od_mm": 37,
+    "width_mm": 7
+   }
+  ],
+  "drive_text": "actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft clamp in the lower piece -> the column below (anti-twist) -> pelvis",
+  "friction_nm": 0.068,
+  "level": "T8/9",
+  "misalign_limit_arcmin": 10.0,
+  "misalign_steel_arcmin": 1.366,
+  "n_bearings": 2,
+  "option": "B1-6805x2-s45",
+  "s0": 1.597,
+  "shaft": {
+   "bore_mm": 16.0,
+   "from_mm": -12.0,
+   "od_mm": 25,
+   "to_mm": 65.0
+  },
+  "sleeve_od_mm": 43.0,
+  "source": "twist_choice.json (dg-007-twist-choice/1)",
+  "spacing_mm": 45,
+  "stop_deg": 32.9,
+  "stop_force_n": 1759.0,
+  "stop_radius_mm": 25.0,
+  "torque_nm": 43.97
+ }
+}

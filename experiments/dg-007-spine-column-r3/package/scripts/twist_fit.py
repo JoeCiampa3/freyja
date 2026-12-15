@@ -82,11 +82,18 @@ HUB_WALL = 3.0
 RIB_MIN = 1.0
 SKIN_OFFSET = 5.0
 REPORT_ANGLES = [10.0, 20.0, 30.0]
+RIB_FULL_SAMPLE = 1.0                  # whole-rib surface samples for the rib sweep, thinned to one per 1 mm cell [design]
+RIB_VOX = 1.0                          # rib voxel for the head cut volume, mm [design]
+RIB_HEAD_R = 60.0                      # rib voxels within this distance of the joint point count as the head region, mm [design]
+JOG_ALLOW_MM = 2.0                     # axis rule: jog may exceed the arc-centre jog by at most this, mm [design: one human level's step]
+TILT_DEGS = [-4.0, -2.0, 2.0, 4.0]     # sagittal tilts tried at the chosen point (brief: within 4 deg)
+TILT_GAIN_MM = 2.0                     # a tilt is adopted only if it cuts the shaft and bearing breakout by at least this [design]
 DEFAULT_UNC_MM, DEFAULT_UNC_DEG = 3.0, 3.0
 PROV_RANGE_DEG = 33.0                  # ticket: "about 33 deg each way T1 to S1" (round 2's figure); provisional, the joint takes it all
 
 COL = {"shaft": "#1f5fbf", "bearing": "#e08a00", "sleeve": "#2a9d3a", "housing": "#2a9d3a", "hub": "#8e44ad",
-       "upper": (0.78, 0.81, 0.90), "lower": (0.95, 0.89, 0.66), "rib": (0.84, 0.72, 0.68), "visible": "#d62728",
+       "upper": (0.78, 0.81, 0.90), "lower": (0.95, 0.89, 0.66), "rib": (0.84, 0.72, 0.68), "rib_cross": (0.80, 0.42, 0.36),
+       "rib_lower": (0.86, 0.80, 0.52), "visible": "#d62728",
        "hidden": "#4a90d9", "skin": "#555555", "axis": "#000000"}
 
 
@@ -110,6 +117,12 @@ def r4(x):
 def unit(v):
     v = np.asarray(v, float)
     return v / np.linalg.norm(v)
+
+
+def thin(P, h):
+    """One point per h-mm grid cell (the first in sorted order): an even surface sampling at about h."""
+    _, i = np.unique(np.floor(P / h).astype(np.int64), axis=0, return_index=True)
+    return P[np.sort(i)]
 
 
 def vname(v):
@@ -184,6 +197,7 @@ class Geo:
         self.vs_sweep = {v: ml.sample_tris(*self.v[v], SWEEP_SAMPLE) for v in VERTS}
         # rib surface near the spine only (|z| < 75 mm): no part reaches further than 40 mm from the axis
         self.rs = {k: ml.sample_tris(*ml.crop(*m, lambda c: np.abs(c[:, 2]) < 75), SAMPLE) for k, m in self.ribs.items()}
+        self.rib_full = {k: thin(ml.sample_tris(*m, RIB_FULL_SAMPLE), RIB_FULL_SAMPLE) for k, m in self.ribs.items()}
         self.ss = ml.sample_tris(*self.skin, 1.5)
         self.cs = ml.sample_tris(*self.cart, 1.0)
         self.tips = {}
@@ -374,6 +388,14 @@ def departure(prof, part):
         return out
     rb, rn = prof["r_body"][m], prof["r_next"][m]
     ex_body = R - rb
+    sv = prof["s"][m]
+    outk = np.max(ex_body, axis=1) > 0
+    out["inside_body_length_mm"] = float((~outk).sum() * 1.0)
+    out["outside_body_length_mm"] = float(outk.sum() * 1.0)
+    out["breaks_out_of_body_s_mm"] = [float(sv[outk].min()), float(sv[outk].max())] if outk.any() else None
+    if outk.any():
+        jj = np.argmax(np.where(outk[:, None], ex_body, -np.inf).max(axis=0))
+        out["breaks_out_sector"] = str(sec[jj])
     for name in ("front", "right", "back", "left"):
         out[f"outside_body_{name}_mm"] = float(np.max(ex_body[:, sec == name]))
     out["min_wall_mm"] = float(-np.max(ex_body))
@@ -698,48 +720,304 @@ def harmonia_note():
                      "zone inside-cage) but no positions: nearest-point distances to Harmonia's tenants cannot be computed")}
 
 
+# ----------------------------------------------------------------------------------------------------------------- rule 1: ribs by piece
+
+def rib_classes(geo, topo, lev):
+    """T1 to T9 is a rigid printed block whose ribs are printed parts fixed to it. Each rib rides with one piece:
+    upper    head only on upper-piece vertebrae (front on the cage or free): rides with the upper piece;
+    lower    head only on lower-piece vertebrae and front free (floating ribs): rides with the lower piece;
+    crossing head on the lower piece (or across the joint) and front joined to the cage through cartilage: the cage rides with the upper
+             piece (ribs 1 to 7 reach the sternum), so a crossing rib also rides with the upper piece and its head is released from the
+             lower vertebrae (moving the front instead would tear the costal margin: rib_crossing front moves 45 to 65 mm)."""
+    out = {}
+    for k, t in topo.items():
+        hp = sorted({geo.piece(v, lev) for v in t["head_touches"]})
+        pieces = set(hp) | ({"upper"} if t["front_joins_cartilage"] else set())
+        cls = "lower" if pieces == {"lower"} else ("upper" if pieces <= {"upper"} else "crossing")
+        out[k] = {"class": cls, "rides_with": "lower" if cls == "lower" else "upper", "head_pieces": hp,
+                  "head_touches": sorted(t["head_touches"], key=SEQ.index), "front_on_cage": t["front_joins_cartilage"],
+                  "released_from": [v for v in sorted(t["head_touches"], key=SEQ.index) if geo.piece(v, lev) == "lower"] if cls == "crossing" else []}
+    return out
+
+
+def rib_vs_parts(geo, ax, parts, cls):
+    """Every part is coaxial with the twist axis, so a rib's distance to a part of the other piece is the same at every twist angle.
+    Same piece: an overlap is a printed rib head re-rooted on the housing (a departure in mm, not a gate). Other piece: clearance (gate)."""
+    res = {}
+    for k, P in geo.rs.items():
+        s, r = ax.sr(P)
+        rides = cls[k]["rides_with"]
+        same, other = [], []
+        for p in parts:
+            d = float(ml.cyl_sdist(s, r, p["s0"], p["s1"], 0.0, p["r_out"]).min())
+            (same if p["piece"] == rides else other).append((d, p["name"]))
+        res[k] = {"rides_with": rides,
+                  "reroot_mm": max([0.0] + [-d for d, _ in same]),
+                  "reroot_part": min(same)[1] if same and min(same)[0] < 0 else None,
+                  "clearance_to_other_piece_mm": min(other)[0] if other else None,
+                  "other_piece_part": min(other)[1] if other else None}
+    return res
+
+
+def _rib_occ(geo, k):
+    if not hasattr(geo, "_rib_occ"):
+        geo._rib_occ = {}
+    if k not in geo._rib_occ:
+        V, F = geo.ribs[k]
+        i0 = np.floor(V.min(axis=0) / RIB_VOX).astype(int) - 2
+        i1 = np.ceil(V.max(axis=0) / RIB_VOX).astype(int) + 2
+        occ = ml.voxelize(V, F, i0 * RIB_VOX, tuple(i1 - i0), RIB_VOX)
+        geo._rib_occ[k] = (np.argwhere(occ) + i0 + 0.5) * RIB_VOX
+    return geo._rib_occ[k]
+
+
+def rib_sweep(geo, lev, ax, rng, cls):
+    """Over the full twist range (1 deg steps), with the upper piece turned: (a) upper-riding ribs against the lower vertebrae (contact to
+    cut; the cut volume is the rib's head material that comes within RIB_MIN of the lower bone at any angle); (b) the gate pairs: lower
+    ribs against the upper vertebrae and the upper-riding ribs (>= RIB_MIN)."""
+    L = geo.lv[lev]
+    iu = SEQ.index(L["upper"])
+    up_v = [v for v in VERTS if SEQ.index(v) <= iu]
+    lo_v = [v for v in VERTS if SEQ.index(v) > iu]
+    up_r = sorted(k for k, c in cls.items() if c["rides_with"] == "upper")
+    lo_r = sorted(k for k, c in cls.items() if c["rides_with"] == "lower")
+    t_lb = cKDTree(np.vstack([geo.vs_sweep[v] for v in lo_v]))
+    lr_pts = np.vstack([geo.rib_full[k] for k in lo_r]) if lo_r else np.zeros((0, 3))
+    lr_lab = np.concatenate([[k] * len(geo.rib_full[k]) for k in lo_r]) if lo_r else np.array([])
+    t_lr = cKDTree(lr_pts) if len(lr_pts) else None
+    ub = np.vstack([geo.vs_sweep[v] for v in up_v])
+    ub = ub[ub[:, 1] < ax.O[1] + 40]
+    # lower bones dilated by RIB_MIN for the cut volume
+    low = Occ.union([geo.occ[v] for v in lo_v[:3]])          # rib heads reach only the first lower vertebrae
+    nd = int(math.ceil(RIB_MIN / H))
+    low_d = Occ(low.i0, ndimage.binary_dilation(low.occ, iterations=nd))
+    angles = np.arange(-math.ceil(rng), math.ceil(rng) + 1e-9, 1.0)
+    angles = angles[np.abs(angles) <= rng + 1e-9]
+    up_rows = {}
+    lowall = np.vstack([t_lb.data] + ([lr_pts] if len(lr_pts) else []))
+    box_lo, box_hi = lowall.min(axis=0), lowall.max(axis=0)
+    half = math.sin(math.radians(rng) / 2) * 2
+
+    def reach(Q, extra):
+        """Keep only the points that can come within GAP_CAP (+extra) of the lower piece's bounding box at some angle: a point at radius r
+        moves at most 2 r sin(range / 2) [exact pruning, no approximation]."""
+        if not len(Q):
+            return Q
+        r = ax.sr(Q)[1]
+        dbox = np.linalg.norm(np.maximum(0, np.maximum(box_lo - Q, Q - box_hi)), axis=1)
+        return Q[dbox <= GAP_CAP + extra + half * r]
+
+    for k in up_r:
+        P = reach(geo.rib_full[k], 0.0)
+        Cv = _rib_occ(geo, k)
+        Cv = Cv[ax.sr(Cv)[1] ** 2 + ax.sr(Cv)[0] ** 2 < RIB_HEAD_R ** 2]
+        if len(Cv):
+            Cv = reach(Cv, 0.0)
+        if not len(P) and not len(Cv):
+            up_rows[k] = {"class": cls[k]["class"], "min_gap_to_lower_bones_mm": GAP_CAP, "gap_at_0deg_mm": GAP_CAP, "cut_to_clear_mm3": 0.0,
+                          "min_gap_to_lower_ribs_mm": GAP_CAP, "nearest_lower_rib": None}
+            continue
+        hit = np.zeros(len(Cv), bool)
+        dmin_lb, dmin_lb0, dmin_lr, who = GAP_CAP, GAP_CAP, GAP_CAP, None
+        for a in angles:
+            Q = ax.rot(P, a) if len(P) else np.zeros((1, 3)) + 1e6
+            d = t_lb.query(Q, distance_upper_bound=GAP_CAP)[0].min()
+            dmin_lb = min(dmin_lb, d)
+            if a == 0:
+                dmin_lb0 = min(d, GAP_CAP)
+            if t_lr is not None:
+                dd, ii = t_lr.query(Q, distance_upper_bound=GAP_CAP)
+                j = int(np.argmin(dd))
+                if dd[j] < dmin_lr:
+                    dmin_lr, who = float(dd[j]), str(lr_lab[ii[j]])
+            if len(Cv):
+                hit |= low_d.has(ax.rot(Cv, a))
+        up_rows[k] = {"class": cls[k]["class"], "min_gap_to_lower_bones_mm": float(min(dmin_lb, GAP_CAP)), "gap_at_0deg_mm": float(dmin_lb0),
+                      "cut_to_clear_mm3": float(hit.sum() * RIB_VOX ** 3), "min_gap_to_lower_ribs_mm": float(min(dmin_lr, GAP_CAP)),
+                      "nearest_lower_rib": who}
+    lo_rows = {}
+    if t_lr is not None:
+        for k in lo_r:
+            tk = cKDTree(geo.rib_full[k])
+            dmin = GAP_CAP
+            rr = ax.sr(ub)[1]
+            klo, khi = geo.rib_full[k].min(axis=0), geo.rib_full[k].max(axis=0)
+            ubk = ub[np.linalg.norm(np.maximum(0, np.maximum(klo - ub, ub - khi)), axis=1) <= GAP_CAP + half * rr]
+            for a in angles if len(ubk) else []:
+                dmin = min(dmin, tk.query(ax.rot(ubk, a), distance_upper_bound=GAP_CAP)[0].min())
+            lo_rows[k] = {"min_gap_to_upper_bones_mm": float(min(dmin, GAP_CAP))}
+    pairs = [(v["min_gap_to_lower_ribs_mm"], f"{k} (upper) to {v['nearest_lower_rib']} (lower)") for k, v in up_rows.items()]
+    pairs += [(v["min_gap_to_upper_bones_mm"], f"{k} (lower) to the upper vertebrae") for k, v in lo_rows.items()]
+    g = min(pairs) if pairs else (GAP_CAP, None)
+    return {"upper_riding": up_rows, "lower_riding": lo_rows, "gate_min_mm": float(g[0]), "gate_pair": g[1],
+            "cut_total_mm3": float(sum(v["cut_to_clear_mm3"] for v in up_rows.values() if v["class"] == "crossing")),
+            "angles": [float(angles.min()), float(angles.max())]}
+
+
+def costal_margin(geo, topo, ax, rng, cls):
+    """Visible consequence at the costal margin: ribs 8 to 10 ride with the cage (upper piece); 11 and 12 with the lower piece. Distance
+    between the rib 10 front (cartilage end) and the rib 11 tip at 0 and +/- full twist, and how far each front end travels."""
+    out = {}
+    for side in ("L", "R"):
+        f10 = np.asarray(topo[f"{side}10"]["front_point_mm"], float)
+        t11 = np.asarray(topo[f"{side}11"]["front_point_mm"], float)
+        row = {"rib10_front_moves_full_mm": float(np.linalg.norm(ax.rot(f10[None], rng)[0] - f10)),
+               "gap_10_to_11_at_0_mm": float(np.linalg.norm(f10 - t11))}
+        for sg, nm in ((1, "plus"), (-1, "minus")):
+            row[f"gap_10_to_11_at_{nm}_full_mm"] = float(np.linalg.norm(ax.rot(f10[None], sg * rng)[0] - t11))
+        for k in (8, 9, 10, 11, 12):
+            kk = f"{side}{k}"
+            fp = np.asarray(topo[kk]["front_point_mm"], float)
+            row[f"rib{k}_rides_with"] = cls[kk]["rides_with"]
+            row[f"rib{k}_front_moves_full_mm"] = float(np.linalg.norm(ax.rot(fp[None], rng)[0] - fp)) if cls[kk]["rides_with"] == "upper" else 0.0
+        out[side] = row
+    return out
+
+
 # ----------------------------------------------------------------------------------------------------------------- evaluation
 
-def gates(dep_parts, vis, skin, ribs):
+def gates(dep_parts, vis, skin, rp, rsw):
+    clear = [(v["clearance_to_other_piece_mm"], f"{k} to {v['other_piece_part']}") for k, v in rp.items() if v["clearance_to_other_piece_mm"] is not None]
+    cands = clear + [(rsw["gate_min_mm"], rsw["gate_pair"])]
+    worst = min(cands)
     g = {
         "skin_offset_5mm": {"value_mm": skin["min_to_skin_mm"], "criterion": f">= {SKIN_OFFSET} mm from the skin mesh and inside it",
                             "pass": bool(skin["min_to_skin_mm"] >= SKIN_OFFSET and skin["axis_point_inside_skin"])},
         "not_visible_behind_spinous_transverse_envelope": {"value_mm": vis["visible_max_mm"], "area_mm2": vis["visible_area_mm2"],
                                                             "criterion": f"visible_max_mm <= {VIS_TOL} (one raster pixel)",
                                                             "pass": bool(vis["visible_max_mm"] <= VIS_TOL)},
-        "rib_clearance_1mm": {"value_mm": min(ribs.values()), "criterion": f">= {RIB_MIN} mm [design], every part to every rib 5..12",
-                              "pass": bool(min(ribs.values()) >= RIB_MIN)},
+        "rib_clearance_other_piece_1mm": {"value_mm": worst[0], "where": worst[1],
+                                          "criterion": f">= {RIB_MIN} mm [design] over the full twist range, between each rib and every part and "
+                                                       "bone of the other piece (rule 1 (ii)); crossing ribs ride with the upper piece after "
+                                                       "their head cut (reported, rule 1 (iii))",
+                                          "pass": bool(worst[0] >= RIB_MIN)},
     }
     g["all_pass"] = all(v["pass"] for v in g.values() if isinstance(v, dict))
-    g["departure_from_outline_mm_reported_not_gated"] = max((d.get("departure_mm", 0.0) for d in dep_parts.values()), default=0.0)
     return g
 
 
-def eval_option(geo, bv, lev, ax, opt, prof):
+def eval_option(geo, bv, lev, ax, opt, prof, cls, rsw):
     parts = parts_of(opt)
     dep = {p["name"]: departure(prof, p) for p in parts}
     P = np.vstack([part_samples(ax, p) for p in parts])
     vis, _, _ = bv.assess(P)
     skin = skin_check(geo, ax, parts)
-    ribs = rib_clearance(geo, ax, parts)
-    return parts, dep, vis, skin, ribs
-
-
-def headline(dep, vis, skin, ribs, sw=None):
+    rp = rib_vs_parts(geo, ax, parts, cls)
+    g = gates(dep, vis, skin, rp, rsw)
+    rr = {k: v for k, v in rp.items() if v["reroot_mm"] > 0}
     h = {"max_departure_mm": max((d.get("departure_mm", 0.0) for d in dep.values()), default=0.0),
-         "max_outside_body_mm": max((max(d.get(f"outside_body_{k}_mm", -99) for k in ("front", "right", "back", "left")) for d in dep.values()),
-                                    default=None),
+         "shaft_bearings_departure_mm": max((d.get("departure_mm", 0.0) for n_, d in dep.items() if not n_.startswith(("sleeve", "housing"))), default=0.0),
          "departure_volume_ml": sum(d.get("departure_volume_ml", 0.0) for d in dep.values()),
-         "visible_max_mm": vis["visible_max_mm"], "outside_silhouette_max_mm": vis["outside_silhouette_max_mm"],
-         "min_to_skin_mm": skin["min_to_skin_mm"], "min_rib_clearance_mm": min(ribs.values()),
-         "worst_rib": min(ribs, key=ribs.get)}
-    if sw is not None:
-        h["first_contact_after_facet_removal_deg"] = sw["first_contact_after_facet_removal_deg"]
-        h["cut_from_upper_after_facets_mm3"] = sw["cut_from_upper_after_facets_mm3"]
-    return h
+         "visible_max_mm": vis["visible_max_mm"], "min_depth_under_envelope_mm": vis["min_depth_under_envelope_mm"],
+         "outside_silhouette_max_mm": vis["outside_silhouette_max_mm"], "min_to_skin_mm": skin["min_to_skin_mm"],
+         "rib_gate_mm": g["rib_clearance_other_piece_1mm"]["value_mm"], "rib_gate_where": g["rib_clearance_other_piece_1mm"]["where"],
+         "reroot_max_mm": max([0.0] + [v["reroot_mm"] for v in rp.values()]),
+         "reroot_ribs": {k: v["reroot_mm"] for k, v in sorted(rr.items())}}
+    return {"kind": opt["kind"], "parts": parts, "outline": dep, "visibility": vis, "skin": skin, "ribs_vs_parts": rp, "gates": g, "headline": h}
 
 
-def run(design_path, levels=None, sensitivity=True, figures=True, write=True, quiet=False):
+def drive_room(prof, top_lo, top_hi, s_low):
+    """Room for a gear, pulley or lever: per sector, the least distance from the axis to the body wall (r_body, a pocket inside the
+    printed body) and to the outside of the bone outline (r_out), over the shaft-top stations and at one station in the lower piece."""
+    sec = sector_of(prof["theta"])
+    out = {}
+    for nm, sel in (("shaft_top", (prof["s"] >= top_lo) & (prof["s"] <= top_hi)), ("lower_flange", np.abs(prof["s"] - s_low) <= 1.0)):
+        if not sel.any():
+            out[nm] = None
+            continue
+        rb = np.where(np.isfinite(prof["r_body"][sel]), prof["r_body"][sel], 0.0)
+        ro = prof["r_out"][sel]
+        out[nm] = {"s_mm": [float(prof["s"][sel].min()), float(prof["s"][sel].max())],
+                   "body_wall_radius_mm": {k: float(rb[:, sec == k].min()) for k in ("front", "right", "back", "left")},
+                   "outline_radius_mm": {k: float(ro[:, sec == k].min()) for k in ("front", "right", "back", "left")}}
+    return out
+
+
+def axis_from_point(geo, lev, point, u):
+    J = geo.frame(lev)[0]
+    n = geo.frame(lev)[2]
+    u = unit(u)
+    A = np.asarray(point, float)
+    O = A + u * ((J - A) @ n) / (u @ n)
+    return Axis(O, u, geo.frame(lev)[1])
+
+
+def eval_point(geo, bv, lev, L, ax, rng, cls, topo, full=False, option_ids=None):
+    opts = [o for o in L["options"] if option_ids is None or o["id"] in option_ids]
+    allparts = [parts_of(o) for o in L["options"]]
+    s_lo = min(p["s0"] for ps in allparts for p in ps) - 1
+    s_hi = max(p["s1"] for ps in allparts for p in ps) + 1
+    prof = outline_profiles(geo, ax, s_lo, s_hi)
+    sw = sweep(geo, lev, ax, rng)
+    rsw = rib_sweep(geo, lev, ax, rng, cls)
+    res = {"O_mm": ax.O, "axis_dir": ax.u, "sweep": sw if full else {k: sw[k] for k in sw if k != "per_angle"},
+           "jog": jog(geo, lev, ax, rng), "rib_sweep": rsw, "options": {}}
+    for o in opts:
+        r = eval_option(geo, bv, lev, ax, o, prof, cls, rsw)
+        if full:
+            r["cage_room"] = cage_room(geo, lev, ax, r["parts"])
+            if o["kind"] == "two_bearing_shaft":
+                top_b = max(b["centre_above_joint_mm"] + b["width_mm"] / 2 for b in o["bearings"])
+                r["drive_room"] = drive_room(prof, top_b + 1.0, o["shaft_to_mm"], -6.0)
+        else:
+            r = {k: r[k] for k in ("kind", "gates", "headline")}
+        res["options"][o["id"]] = r
+    if full:
+        res["costal_margin"] = costal_margin(geo, topo, ax, rng, cls)
+        res["ribs_crossing"] = rib_crossing(geo, topo, lev, ax, rng)
+        res["_prof"] = prof
+    return res
+
+
+AXIS_RULE = ("[design, fixed before the grid was run] among the grid points (facet-arc centre and ml-0 points from the arc centre forward in "
+             "2 mm steps to the middle of the body's front third) where the level's primary option passes every fit gate (skin >= 5 mm, not "
+             "visible, rib clearance to the other piece >= 1 mm over the full sweep) and the spinous jog at full twist is no more than "
+             f"{JOG_ALLOW_MM:g} mm above the arc-centre point's jog: the smallest departure of the parts from the bone outline (1 mm bins), then "
+             "the smallest spinous cut for the full sweep, then the point nearest the arc centre. If no point passes the gates, the same order "
+             "on all points, flagged.")
+
+LEVEL_RULE = ("[design, fixed before the level table was computed] 1. the fit gates and bearing s0 >= 1.5 pass at the chosen point; 2. the "
+              "ticket's Frozen wording ('one joint inside the rigid block, above the bend-tendon anchors') is respected (a joint at T9/10 is at "
+              "the block's boundary and moves the anchors to T10: kept in the table, marked for Joe); 3. fewest crossing ribs to release; 4. "
+              "smallest spinous cut; 5. smallest departure from the bone outline.")
+
+
+def choose_point(points, primary, arc_id="arc"):
+    jog_arc = points[arc_id]["jog_full_mm"]
+    cand = []
+    for pid, p in points.items():
+        o = p["options"][primary]
+        ok = o["gates"]["all_pass"] and p["jog_full_mm"] <= jog_arc + JOG_ALLOW_MM + 1e-9
+        cand.append((not ok, round(o["headline"]["max_departure_mm"]), p["cut_mm3"], abs(p["ap_mm"] - points[arc_id]["ap_mm"]), pid))
+    cand.sort()
+    return cand[0][-1], not cand[0][0], [c[-1] for c in cand]
+
+
+def tilt_check(geo, bv, lev, L, ax, rng, cls, primary):
+    opt = next(o for o in L["options"] if o["id"] == primary)
+    allparts = [parts_of(o) for o in L["options"]]
+    s_lo = min(p["s0"] for ps in allparts for p in ps) - 1
+    s_hi = max(p["s1"] for ps in allparts for p in ps) + 1
+    rows = {}
+    rsw0 = rib_sweep(geo, lev, ax, rng, cls)
+    base = eval_option(geo, bv, lev, ax, opt, outline_profiles(geo, ax, s_lo, s_hi), cls, rsw0)
+    rows["0"] = {"shaft_bearings_departure_mm": base["headline"]["shaft_bearings_departure_mm"],
+                 "max_departure_mm": base["headline"]["max_departure_mm"], "all_gates": base["gates"]["all_pass"]}
+    for t in TILT_DEGS:
+        u2 = ml.rot_matrix(ax.e_ml, math.radians(t)) @ ax.u
+        a2 = Axis(ax.O, u2, ax.e_ap)
+        r = eval_option(geo, bv, lev, a2, opt, outline_profiles(geo, a2, s_lo, s_hi), cls, rsw0)
+        rows[f"{t:+g}"] = {"shaft_bearings_departure_mm": r["headline"]["shaft_bearings_departure_mm"],
+                           "max_departure_mm": r["headline"]["max_departure_mm"], "all_gates": r["gates"]["all_pass"]}
+    best = min(rows.items(), key=lambda kv: kv[1]["shaft_bearings_departure_mm"])
+    gain = rows["0"]["shaft_bearings_departure_mm"] - best[1]["shaft_bearings_departure_mm"]
+    adopt = best[0] != "0" and gain >= TILT_GAIN_MM and best[1]["all_gates"]
+    return {"by_tilt_deg": rows, "best": best[0], "gain_mm": gain, "adopted": bool(adopt),
+            "rule": f"[design] sagittal tilts {TILT_DEGS} deg about the joint point (positive: top forward); adopt only if the shaft and bearing "
+                    f"departure drops by >= {TILT_GAIN_MM:g} mm and every gate still passes (rib sweep held at the untilted axis)"}
+
+
+def run(design_path, levels=None, figures=True, write=True, quiet=False, quick=False):
     geo = Geo()
     design = json.loads(Path(design_path).read_text(encoding="utf-8"))
     bv = BackView(geo)
@@ -749,92 +1027,76 @@ def run(design_path, levels=None, sensitivity=True, figures=True, write=True, qu
         rel = rel.relative_to(G)
     except ValueError:
         rel = Path(design_path).name
-    out = {"schema": "dg-007-twist-fit/1", "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py",
-           "design_file": str(rel).replace("\\", "/"), "design_status": design.get("status"),
+    out = {"schema": "dg-007-twist-fit/2", "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py",
+           "design_file": str(rel).replace("\\", "/"), "design_status": design.get("status"), "quick": bool(quick),
            "frame": "mm; global x anterior, y up, z right; s along axis_dir from O; twist positive about +axis_dir (front turns left)",
            "inputs_sha12": geo.hashes,
            "method": {"voxel_mm": H, "surface_sample_mm": SAMPLE, "outline_ray_deg": RAY_DEG, "outline_ray_step_mm": RAY_DR,
                       "outline_gap_bridged_mm": BRIDGE, "silhouette_pixel_mm": PIX, "visible_tolerance_mm": VIS_TOL, "contact_mm": CONTACT,
                       "rib_head_contact_mm": HEAD_CONTACT, "facet_region_radius_mm": FACET_R, "sleeve_margin_mm": SLEEVE_MARGIN,
-                      "hub_wall_mm": HUB_WALL, "mesh_decimation_mm": 2.0,
-                      "error_note": "meshes decimated to 2.0 mm: surfaces are good to about +/-1 mm; voxel and raster add +/-0.25 mm; "
-                                    "all [design], chosen before results"},
+                      "hub_wall_mm": HUB_WALL, "mesh_decimation_mm": 2.0, "rib_full_sample_mm": RIB_FULL_SAMPLE, "rib_voxel_mm": RIB_VOX,
+                      "rib_head_region_mm": RIB_HEAD_R,
+                      "error_note": "meshes decimated to 2.0 mm: surfaces are good to about +/-1 mm; voxel and raster add +/-0.25 mm (rib cut "
+                                    "volume +/-0.5 mm voxels); all [design], chosen before results"},
            "rib_topology": {k: {"head_touches_mm": t["head_touches"], "front_joins_cartilage": t["front_joins_cartilage"],
                                 "front_gap_to_cartilage_mm": t["front_gap_to_cartilage_mm"]} for k, t in sorted(topo.items())},
-           "harmonia": harmonia_note(), "levels": {}}
+           "axis_rule": AXIS_RULE, "level_rule": LEVEL_RULE, "harmonia": harmonia_note(), "levels": {}}
     levels = levels or LEVELS
-    ranking = []
     for lev in levels:
         L = design["levels"][lev]
-        ax = axis_of(geo, lev, L)
         rng = float(L["range_each_way_deg"])
-        e_mm = float(L.get("axis_uncertainty_mm") or DEFAULT_UNC_MM)
-        a_deg = float(L.get("axis_uncertainty_deg") or DEFAULT_UNC_DEG)
-        allparts = [parts_of(o) for o in L["options"]]
-        s_lo = min(p["s0"] for ps in allparts for p in ps) - 1
-        s_hi = max(p["s1"] for ps in allparts for p in ps) + 1
-        body_c = {v: geo.body_centre(v, lev) for v in (geo.lv[lev]["upper"], geo.lv[lev]["lower"])}
-        lo_ = {"axis": {"O_mm": ax.O, "axis_dir": ax.u, "e_ap": ax.e_ap, "e_ml": ax.e_ml, "range_each_way_deg": rng,
-                        "uncertainty_mm": e_mm, "uncertainty_deg": a_deg,
-                        "body_centres_mm": body_c,
-                        "axis_miss_of_body_centres_mm": {v: float(ax.sr(c[None])[1][0]) for v, c in body_c.items()}},
-               "upper_piece": f"{geo.lv[lev]['upper']} and above", "lower_piece": f"{geo.lv[lev]['lower']} and below",
-               "ribs_crossing": rib_crossing(geo, topo, lev, ax, rng), "options": {}, "sensitivity": {}}
-        vars_ = variants(ax, e_mm, a_deg) if sensitivity else {"nominal": ax}
-        for vn, vax in vars_.items():
+        cls = rib_classes(geo, topo, lev)
+        primary = L["primary_option"]
+        grid = L["axis_grid"]
+        if quick:
+            grid = grid[:1] + grid[-1:]
+        dgrid = {g["id"]: g for g in design["loads_detail"][lev]["axis_grid"]}
+        pts = {}
+        for g in grid:
             if not quiet:
-                print(f"[{lev}] axis {vn}", flush=True)
-            prof = outline_profiles(geo, vax, s_lo, s_hi)
-            sw = sweep(geo, lev, vax, rng)
-            if vn == "nominal":
-                lo_["sweep"] = sw
-                lo_["jog"] = jog(geo, lev, vax, rng)
-                lo_["_prof"] = prof
-            for opt in L["options"]:
-                parts, dep, vis, skin, ribs = eval_option(geo, bv, lev, vax, opt, prof)
-                if vn == "nominal":
-                    g = gates(dep, vis, skin, ribs)
-                    lo_["options"][opt["id"]] = {"kind": opt["kind"], "parts": parts, "outline": dep, "visibility": vis, "skin": skin,
-                                                 "rib_clearance_per_part": rib_clearance(geo, vax, parts, per_part=True)[1],
-                                                 "rib_clearance_mm": ribs, "cage_room": cage_room(geo, lev, vax, parts), "gates": g,
-                                                 "headline": headline(dep, vis, skin, ribs, sw)}
-                else:
-                    g = gates(dep, vis, skin, ribs)
-                    lo_["sensitivity"].setdefault(opt["id"], {})[vn] = dict(headline(dep, vis, skin, ribs, sw), all_gates_pass=g["all_pass"])
-        for oid, o in lo_["options"].items():
-            sens = lo_["sensitivity"].get(oid, {})
-            if sens:
-                keys = ["max_departure_mm", "visible_max_mm", "min_rib_clearance_mm", "min_to_skin_mm", "cut_from_upper_after_facets_mm3"]
-                o["sensitivity_range"] = {k: [min(v[k] for v in sens.values()), max(v[k] for v in sens.values())] for k in keys}
-                o["sensitivity_range"]["variants_passing_all_gates"] = sum(v["all_gates_pass"] for v in sens.values())
-                o["sensitivity_range"]["variants_passing_names"] = sorted(k for k, v in sens.items() if v["all_gates_pass"])
-                o["sensitivity_range"]["variants"] = len(sens)
-            gs = o["gates"]
-            ranking.append({"level": lev, "option": oid, "kind": o["kind"],
-                            "gates_passed": sum(1 for v in gs.values() if isinstance(v, dict) and v["pass"]),
-                            "max_departure_mm": o["headline"]["max_departure_mm"],
-                            "min_rib_clearance_mm": o["headline"]["min_rib_clearance_mm"],
-                            "visible_max_mm": o["headline"]["visible_max_mm"],
-                            "cut_from_upper_after_facets_mm3": lo_["sweep"]["cut_from_upper_after_facets_mm3"]})
-        out["levels"][lev] = lo_
-    # ranking [design, fixed before results]: most gates passed, then smallest departure, then largest rib clearance, then smallest cut
-    ranking.sort(key=lambda r: (-r["gates_passed"], round(r["max_departure_mm"], 1), -r["min_rib_clearance_mm"], r["cut_from_upper_after_facets_mm3"]))
-    for i, r in enumerate(ranking):
-        r["rank"] = i + 1
-    out["ranking"] = ranking
-    out["ranking_rule"] = ("[design] most gates passed, then smallest max departure from the outline (0.1 mm bins), then largest rib "
-                           "clearance, then smallest cut for the full sweep")
+                print(f"[{lev}] axis point {g['id']}", flush=True)
+            ax = axis_from_point(geo, lev, g["axis_point_mm"], L["axis_dir"])
+            r = eval_point(geo, bv, lev, L, ax, rng, cls, topo, full=False)
+            dg = dgrid.get(g["id"], {})
+            pts[g["id"]] = {"ap_mm": g["ap_mm"], "ml_mm": g["ml_mm"], "axis_point_mm": g["axis_point_mm"], "O_mm": r["O_mm"],
+                            "jog_full_mm": r["jog"][f"jog_mm_at_{rng:g}deg"], "jog": r["jog"],
+                            "cut_mm3": r["sweep"]["cut_from_upper_after_facets_mm3"],
+                            "first_contact_after_facet_removal_deg": r["sweep"]["first_contact_after_facet_removal_deg"],
+                            "rib_gate_min_mm": r["rib_sweep"]["gate_min_mm"], "rib_gate_pair": r["rib_sweep"]["gate_pair"],
+                            "rib_cut_mm3": r["rib_sweep"]["cut_total_mm3"],
+                            "shoulder_off_human_mm": dg.get("shoulder_off_human_mm"), "s0_by_option": dg.get("s0_by_option"),
+                            "bend_change_vs_arc_nm": dg.get("bend_change_vs_arc_nm"),
+                            "options": r["options"]}
+        pid, ok, order = choose_point(pts, primary)
+        g = next(x for x in grid if x["id"] == pid)
+        ax = axis_from_point(geo, lev, g["axis_point_mm"], L["axis_dir"])
+        if not quiet:
+            print(f"[{lev}] chosen {pid}; full evaluation", flush=True)
+        full = eval_point(geo, bv, lev, L, ax, rng, cls, topo, full=True)
+        tilt = tilt_check(geo, bv, lev, L, ax, rng, cls, primary) if not quick else None
+        out["levels"][lev] = {"range_each_way_deg": rng, "primary_option": primary, "rib_classes": cls,
+                              "upper_piece": f"{geo.lv[lev]['upper']} and above", "lower_piece": f"{geo.lv[lev]['lower']} and below",
+                              "grid": pts, "chosen_point": pid, "chosen_point_passes_rule_gates": ok, "point_order": order,
+                              "chosen": full, "tilt": tilt,
+                              "axis": {"O_mm": ax.O, "axis_dir": ax.u, "e_ap": ax.e_ap, "e_ml": ax.e_ml, "axis_point_mm": g["axis_point_mm"],
+                                       "ap_mm": g["ap_mm"], "ml_mm": g["ml_mm"], "range_each_way_deg": rng}}
+    choice = make_choice(design, out)
+    out["choice_summary"] = {k: choice[k] for k in ("recommended", "runner_up")}
     images = []
     if figures:
-        images = draw_all(geo, bv, design, out, FIGDIR, quiet=quiet)
+        images = draw_all(geo, bv, design, out, choice, FIGDIR, quiet=quiet)
     out["images"] = sorted(images)
-    profs = {lev: out["levels"][lev].pop("_prof") for lev in out["levels"]}
+    profs = {lev: out["levels"][lev]["chosen"].pop("_prof") for lev in out["levels"]}
     res = r4(out)
+    choice = r4(choice)
     if write:
         (DATA / "twist_fit.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        (DATA / "twist_choice.json").write_text(json.dumps(choice, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         FIGDIR.mkdir(parents=True, exist_ok=True)
-        write_tables(res, FIGDIR / "fit-tables.md")
+        write_tables(res, choice, FIGDIR / "fit-tables.md")
+        write_readme(res, choice, design, FIGDIR / "README.md")
     res["_profs"] = profs
+    res["_choice"] = choice
     return res
 
 
@@ -986,7 +1248,7 @@ def draw_side(ax, geo, lev, a, parts, title=True, compact=False):
     return proj
 
 
-def draw_back(ax, geo, bv, lev, a, parts, rot=0.0, ribs=True, housing=True, title=None, tips=False, compact=False):
+def draw_back(ax, geo, bv, lev, a, parts, rot=0.0, ribs=True, housing=True, title=None, tips=False, compact=False, cls=None):
     items = []
     for v in RENDER_VERTS:
         V, F = geo.v[v]
@@ -998,7 +1260,12 @@ def draw_back(ax, geo, bv, lev, a, parts, rot=0.0, ribs=True, housing=True, titl
         for k, (V, F) in geo.ribs.items():
             V2, F2 = ml.crop(V, F, lambda c: (np.abs(c[:, 2] - a.O[2]) < 105) & (c[:, 0] < a.O[0] + 10) & (np.abs(c[:, 1] - a.O[1]) < 140))
             if len(F2):
-                items.append((V2, F2, COL["rib"], 1.0))
+                colr = COL["rib"]
+                if cls is not None:
+                    colr = COL["rib_cross"] if cls[k]["class"] == "crossing" else (COL["rib_lower"] if cls[k]["rides_with"] == "lower" else COL["rib"])
+                    if rot and cls[k]["rides_with"] == "upper":
+                        V2 = a.rot(V2, rot)
+                items.append((V2, F2, colr, 1.0))
     proj = render(ax, items, (1, 0, 0), lw=0.2)
     if housing:
         P = np.vstack([part_samples(a, p) for p in parts])
@@ -1038,8 +1305,11 @@ def draw_back(ax, geo, bv, lev, a, parts, rot=0.0, ribs=True, housing=True, titl
     if housing and not compact:
         _legend(ax, [("housing, hidden under the bony envelope", COL["hidden"], "patch"),
                      ("housing standing behind the envelope (would show)", COL["visible"], "patch"),
-                     ("upper piece", COL["upper"], "patch"), ("lower piece", COL["lower"], "patch"), ("ribs", COL["rib"], "patch"),
-                     ("twist axis", COL["axis"], "-.")], loc="upper center", anchor=(0.5, -0.01), ncol=2)
+                     ("upper piece", COL["upper"], "patch"), ("lower piece", COL["lower"], "patch"),
+                     ("ribs on the upper piece", COL["rib"], "patch")]
+                    + ([("crossing ribs (ride with the chest)", COL["rib_cross"], "patch"),
+                        ("floating ribs on the lower piece", COL["rib_lower"], "patch")] if cls else [])
+                    + [("twist axis", COL["axis"], "-.")], loc="upper center", anchor=(0.5, -0.01), ncol=2)
     return proj
 
 
@@ -1138,146 +1408,455 @@ def draw_three_quarter(ax, geo, lev, a, parts, title=True):
             loc="lower right")
 
 
-def _dg(v):
-    return "none" if v is None else f"{v:g}"
+def _dg(v, rng=None):
+    if v is None:
+        return f"no contact within +/-{rng:g} deg" if rng is not None else "no contact"
+    return f"{v:g} deg"
+
+
+def _contact(fc, rng):
+    if fc["positive"] is None and fc["negative"] is None:
+        return f"spinous contact: none within +/-{rng:g} deg"
+    return f"spinous contact at {_dg(fc['positive'], rng)} / {_dg(fc['negative'], rng)}"
+
+
+def _ribnums(ribs):
+    """'9 and 10' from rib records or names of the crossing class."""
+    names = [r["rib"] if isinstance(r, dict) else r for r in ribs
+             if not isinstance(r, dict) or r.get("class") == "crossing"]
+    nums = sorted({int(n[1:]) for n in names})
+    return " and ".join([", ".join(map(str, nums[:-1])), str(nums[-1])]) if len(nums) > 1 else (str(nums[0]) if nums else "none")
 
 
 def _lv_tag(lev):
     return lev.lower().replace("/", "-")
 
 
-def _choose_options(design, out, lev):
-    L = design["levels"][lev]
-    ids = [o["id"] for o in L["options"]]
-    rec = design.get("recommended") or {}
-    two = None
-    if rec.get("level") == lev and rec.get("option") in ids:
-        two = rec["option"]
-    if two is None:
-        r2 = [r for r in out["ranking"] if r["level"] == lev and r["kind"] == "two_bearing_shaft"]
-        two = r2[0]["option"] if r2 else None
-    ring = next((o["id"] for o in L["options"] if o["kind"] == "thin_ring"), None)
-    return [x for x in (two, ring) if x]
+def _axis_for(geo, out, lev):
+    a = out["levels"][lev]["axis"]
+    return Axis(np.asarray(a["O_mm"], float), np.asarray(a["axis_dir"], float), geo.frame(lev)[1])
 
 
-def draw_all(geo, bv, design, out, figdir, quiet=False):
+def _parts(design, lev, oid):
+    return parts_of(next(o for o in design["levels"][lev]["options"] if o["id"] == oid))
+
+
+def draw_twist_pair(fig, axs, geo, bv, lev, a, parts, rng, lo, jog_full):
+    cls = lo["rib_classes"]
+    draw_back(axs[0], geo, bv, lev, a, parts, rot=0.0, ribs=True, housing=False, tips=True, title="neutral", cls=cls)
+    draw_back(axs[1], geo, bv, lev, a, parts, rot=rng, ribs=True, housing=False, tips=True, cls=cls,
+              title=f"upper piece turned {rng:g} deg (chest to the person's left)")
+    _legend(axs[1], [("ribs riding with the chest (upper piece)", COL["rib"], "patch"),
+                     ("crossing ribs: ride with the chest, head released below", COL["rib_cross"], "patch"),
+                     ("floating ribs on the lower piece", COL["rib_lower"], "patch"),
+                     ("upper piece", COL["upper"], "patch"), ("lower piece", COL["lower"], "patch")], loc="upper center", anchor=(0.5, -0.01), ncol=2)
+    L = geo.lv[lev]
+    tu = a.rot(geo.tips[L["upper"]][None], rng)[0]
+    tl = geo.tips[L["lower"]]
+    q = np.array([[tu[2], tu[1]], [tl[2], tl[1]]])
+    axs[1].annotate("", xy=(q[0, 0], q[1, 1] + 4), xytext=(q[1, 0], q[1, 1] + 4), arrowprops=dict(arrowstyle="<->", lw=2.5, color="#c0392b"), zorder=9)
+    axs[1].text((q[0, 0] + q[1, 0]) / 2, q[1, 1] + 8, f"step {jog_full:.0f} mm", color="#c0392b", fontsize=15, weight="bold", ha="center", zorder=9,
+                bbox=dict(fc="white", ec="none", alpha=0.8))
+
+
+def draw_all(geo, bv, design, out, choice, figdir, quiet=False):
     plt = _mpl()
     figdir.mkdir(parents=True, exist_ok=True)
     for old in figdir.glob("*.png"):
         old.unlink()
     names = []
 
-    def save(fig, name):
-        fig.savefig(figdir / name, dpi=150, bbox_inches="tight")
+    def save(fig, name, dpi=150):
+        fig.savefig(figdir / name, dpi=dpi, bbox_inches="tight")
         plt.close(fig)
         names.append(name)
         if not quiet:
             print("  wrote", name, flush=True)
 
+    rec = choice["recommended"]
+    rl = rec["level"]
     comp = []
-    for lev in out["levels"]:
-        L = design["levels"][lev]
-        lo = out["levels"][lev]
-        a = axis_of(geo, lev, L)
-        rng = float(L["range_each_way_deg"])
-        chosen = _choose_options(design, out, lev)
+    for lev, lo in out["levels"].items():
+        a = _axis_for(geo, out, lev)
+        rng = lo["range_each_way_deg"]
+        ch = lo["chosen"]
+        prim = lo["primary_option"]
+        ring = next((o["id"] for o in design["levels"][lev]["options"] if o["kind"] == "thin_ring" and "020" in o["id"]), None)
         rows = []
-        for oid in chosen:
-            opt = next(o for o in L["options"] if o["id"] == oid)
-            parts = parts_of(opt)
-            res = lo["options"][oid]
-            tag = f"{_lv_tag(lev)}_{oid}"
-            fig, ax = plt.subplots(figsize=(12, 10.5))
-            draw_side(ax, geo, lev, a, parts)
-            ax.set_title(f"Twist joint at {lev}, {oid}: side view, cut through the middle of the spine")
-            save(fig, f"{tag}_a-side.png")
-            fig, ax = plt.subplots(figsize=(12, 13))
-            vis = res["visibility"]
-            draw_back(ax, geo, bv, lev, a, parts, title=(f"Twist joint at {lev}, {oid}: back view (what shows under the skin)\n"
-                                                         f"housing stays {vis['min_depth_under_envelope_mm']:.1f} mm under the spinous/transverse "
-                                                         f"envelope; sticks out {vis['outside_silhouette_max_mm']:.1f} mm sideways past the bone outline"))
-            save(fig, f"{tag}_b-back.png")
-            ss = [0.5 * (p["s0"] + p["s1"]) for p in parts if p["role"] == "bearing"]
-            fig, axs = plt.subplots(1, len(ss), figsize=(18, 8.6) if len(ss) > 1 else (12, 10.5))
-            axs = np.atleast_1d(axs)
-            for i, (axx, s_) in enumerate(zip(axs, ss)):
-                draw_top(axx, geo, lev, a, parts, s_, title=f"Cut at bearing {i + 1}" if len(ss) > 1 else "Cut at the ring", compact=len(ss) > 1)
-            _legend(axs[-1], [(p["name"], COL[p["role"]], "patch") for p in parts] + [("vertebra and disc cut", "k", "-"),
-                                                                                      ("rib cut", "#a0522d", "-"), ("skin", COL["skin"], "-")],
-                    loc="lower right")
-            fig.suptitle(f"Twist joint at {lev}, {oid}: top views, cut across the spine at each bearing", fontsize=18, y=0.99)
-            fig.subplots_adjust(top=0.88, wspace=0.05)
-            save(fig, f"{tag}_c-top.png")
-            fig, ax = plt.subplots(figsize=(12, 10))
-            draw_three_quarter(ax, geo, lev, a, parts)
-            ax.set_title(f"Twist joint at {lev}, {oid}: view from behind, right and above\n(right half of the spine cut away; ribs: left side; grey line: skin outline)")
-            save(fig, f"{tag}_d-3q.png")
-            rows.append((oid, parts, res, ss))
-        # e: neutral and full twist (bones only; option-independent apart from the outline, drawn for the first chosen option)
-        parts0 = rows[0][1]
-        fig, axs = plt.subplots(1, 2, figsize=(20, 12.5))
-        jg = lo["jog"]
-        draw_back(axs[0], geo, bv, lev, a, parts0, rot=0.0, ribs=False, housing=False, tips=True, title="neutral")
-        draw_back(axs[1], geo, bv, lev, a, parts0, rot=rng, ribs=False, housing=False, tips=True,
-                  title=f"upper piece turned {rng:g} deg (chest to the person's left)")
-        fig.suptitle(f"Twist joint at {lev}: the row of spinous tips from behind, neutral and at full twist\n"
-                     f"step between {geo.lv[lev]['upper']} and {geo.lv[lev]['lower']} tips: {jg['jog_mm_at_10deg']:.1f} mm at 10 deg, "
-                     f"{jg['jog_mm_at_30deg']:.1f} mm at 30 deg, {jg[f'jog_mm_at_{rng:g}deg']:.1f} mm at {rng:g} deg", fontsize=18)
-        save(fig, f"{_lv_tag(lev)}_e-twist-back.png")
-        # f: overview
+        for oid in [x for x in (prim, ring) if x]:
+            rows.append((oid, _parts(design, lev, oid), ch["options"][oid]))
+        # overview per level
         fig, axs = plt.subplots(len(rows), 3, figsize=(30, 11 * len(rows)), gridspec_kw={"width_ratios": [1.15, 1.0, 1.0]})
         axs = np.atleast_2d(axs)
-        for r, (oid, parts, res, ss) in enumerate(rows):
+        for r, (oid, parts, res) in enumerate(rows):
             draw_side(axs[r, 0], geo, lev, a, parts, title=False, compact=True)
             axs[r, 0].set_title(f"{oid}: side view, cut through the middle")
-            draw_back(axs[r, 1], geo, bv, lev, a, parts, title=f"{oid}: back view (blue hidden, red shows)", compact=True)
-            dep = res["outline"]
-            worst = max(ss, key=lambda s_: max((d.get("departure_mm", 0) for n_, d in dep.items()
-                                                 if any(p["name"] == n_ and p["s0"] <= s_ <= p["s1"] and p["role"] == "bearing" for p in parts)), default=0))
-            draw_top(axs[r, 2], geo, lev, a, parts, worst, title=f"{oid}: top view, worst bearing", compact=True)
-            h = res["headline"]
-            g = res["gates"]
-            txt = (f"{oid}:  sticks out of the bone outline {h['max_departure_mm']:.1f} mm  |  rib clearance {h['min_rib_clearance_mm']:.1f} mm "
-                   f"({h['worst_rib']})  |  under the back envelope {res['visibility']['min_depth_under_envelope_mm']:.1f} mm  |  "
-                   f"to skin {h['min_to_skin_mm']:.1f} mm  |  gates: skin {'pass' if g['skin_offset_5mm']['pass'] else 'FAIL'}, "
-                   f"not visible {'pass' if g['not_visible_behind_spinous_transverse_envelope']['pass'] else 'FAIL'}, "
-                   f"ribs {'pass' if g['rib_clearance_1mm']['pass'] else 'FAIL'}")
-            axs[r, 0].text(0.0, -0.04, txt, transform=axs[r, 0].transAxes, fontsize=17, ha="left", va="top")
+            draw_back(axs[r, 1], geo, bv, lev, a, parts, title=f"{oid}: back view (blue hidden, red would show)", compact=True, cls=lo["rib_classes"])
+            ss = [0.5 * (p["s0"] + p["s1"]) for p in parts if p["role"] == "bearing"]
+            draw_top(axs[r, 2], geo, lev, a, parts, ss[-1], title=f"{oid}: top view, {'upper bearing' if len(ss) > 1 else 'ring'}", compact=True)
+            h, g = res["headline"], res["gates"]
+            txt = (f"{oid}:  out of the bone outline {h['max_departure_mm']:.1f} mm  |  rib clearance to the other piece {h['rib_gate_mm']:.1f} mm "
+                   f"({h['rib_gate_where']})  |  rib heads re-rooted on the housing up to {h['reroot_max_mm']:.1f} mm  |  under the back envelope "
+                   f"{h['min_depth_under_envelope_mm']:.1f} mm  |  to skin {h['min_to_skin_mm']:.1f} mm  |  gates: "
+                   f"skin {'pass' if g['skin_offset_5mm']['pass'] else 'FAIL'}, hidden {'pass' if g['not_visible_behind_spinous_transverse_envelope']['pass'] else 'FAIL'}, "
+                   f"ribs {'pass' if g['rib_clearance_other_piece_1mm']['pass'] else 'FAIL'}")
+            axs[r, 0].text(0.0, -0.04, txt, transform=axs[r, 0].transAxes, fontsize=16, ha="left", va="top")
         _legend(axs[0, 0], [("shaft", COL["shaft"], "patch"), ("bearing", COL["bearing"], "patch"), ("sleeve / housing", COL["sleeve"], "patch"),
                             ("hub", COL["hub"], "patch"), ("skin", COL["skin"], "-"), ("twist axis", COL["axis"], "-.")], loc="upper right")
-        sw = lo["sweep"]
+        sw = ch["sweep"]
         fc = sw["first_contact_after_facet_removal_deg"]
-        fig.suptitle(f"Twist joint at {lev}: overview (upper piece {lo['upper_piece']}, lower piece {lo['lower_piece']}; range {rng:g} deg each way)\n"
-                     f"spinous processes touch at {_dg(fc['positive'])} / {_dg(fc['negative'])} deg (facets removed); cut for full range "
-                     f"{sw['cut_from_upper_after_facets_mm3']:.0f} mm3; spinous row step at full twist {lo['jog'][f'jog_mm_at_{rng:g}deg']:.1f} mm",
+        fig.suptitle(f"Twist joint at {lev} (axis point {lo['chosen_point']}, ap {lo['axis']['ap_mm']:.1f} mm from the disc centre): upper piece "
+                     f"{lo['upper_piece']}, lower piece {lo['lower_piece']}, range {rng:g} deg each way\n"
+                     f"{_contact(fc, rng).replace('spinous contact', 'spinous processes touch')} (facets removed); cut for full range "
+                     f"{sw['cut_from_upper_after_facets_mm3']:.0f} mm3; spinous row step at full twist {ch['jog'][f'jog_mm_at_{rng:g}deg']:.1f} mm",
                      fontsize=21)
         fig.subplots_adjust(hspace=0.22, wspace=0.05, top=0.92 if len(rows) > 1 else 0.85)
-        fig.savefig(figdir / f"{_lv_tag(lev)}_overview.png", dpi=75, bbox_inches="tight")
-        plt.close(fig)
-        names.append(f"{_lv_tag(lev)}_overview.png")
-        comp.append((lev, a, rows[0]))
-    # comparison sheet
-    fig, axs = plt.subplots(2, len(comp), figsize=(10 * len(comp), 22))
+        save(fig, f"{_lv_tag(lev)}_overview.png", dpi=75)
+        comp.append((lev, a, rows[0], lo))
+        if lev != rl:
+            continue
+        # recommended level: full set
+        oid, parts, res = rows[0]
+        tag = f"{_lv_tag(lev)}_{oid}"
+        fig, ax = plt.subplots(figsize=(12, 10.5))
+        draw_side(ax, geo, lev, a, parts)
+        ax.set_title(f"Twist joint at {lev}, {oid}: side view, cut through the middle of the spine")
+        save(fig, f"{tag}_a-side.png")
+        fig, ax = plt.subplots(figsize=(12, 13))
+        vis = res["visibility"]
+        draw_back(ax, geo, bv, lev, a, parts, cls=lo["rib_classes"],
+                  title=(f"Twist joint at {lev}, {oid}: back view (what shows under the skin)\nhousing stays {vis['min_depth_under_envelope_mm']:.1f} mm "
+                         f"under the spinous/transverse envelope; reaches {vis['outside_silhouette_max_mm']:.1f} mm sideways past the bone outline"))
+        save(fig, f"{tag}_b-back.png")
+        ss = [0.5 * (p["s0"] + p["s1"]) for p in parts if p["role"] == "bearing"]
+        fig, axs = plt.subplots(1, len(ss), figsize=(18, 8.6))
+        axs = np.atleast_1d(axs)
+        for i, (axx, s_) in enumerate(zip(axs, ss)):
+            draw_top(axx, geo, lev, a, parts, s_, title=f"Cut at bearing {i + 1}", compact=True)
+        _legend(axs[-1], [(p["name"], COL[p["role"]], "patch") for p in parts] + [("vertebra and disc cut", "k", "-"),
+                                                                                  ("rib cut", "#a0522d", "-"), ("skin", COL["skin"], "-")],
+                loc="lower right")
+        fig.suptitle(f"Twist joint at {lev}, {oid}: top views, cut across the spine at each bearing", fontsize=18, y=0.99)
+        fig.subplots_adjust(top=0.88, wspace=0.05)
+        save(fig, f"{tag}_c-top.png")
+        fig, ax = plt.subplots(figsize=(12, 10))
+        draw_three_quarter(ax, geo, lev, a, parts)
+        ax.set_title(f"Twist joint at {lev}, {oid}: view from behind, right and above\n(right half of the spine cut away; ribs: left side; grey line: skin outline)")
+        save(fig, f"{tag}_d-3q.png")
+        fig, axs = plt.subplots(1, 2, figsize=(20, 13.5))
+        jg = ch["jog"]
+        draw_twist_pair(fig, axs, geo, bv, lev, a, parts, rng, lo, jg[f"jog_mm_at_{rng:g}deg"])
+        cm = ch["costal_margin"]
+        fig.suptitle(f"Twist joint at {lev}: from behind, neutral and at full twist. Spinous step between {geo.lv[lev]['upper']} and "
+                     f"{geo.lv[lev]['lower']}: {jg['jog_mm_at_10deg']:.1f} mm at 10 deg, {jg[f'jog_mm_at_{rng:g}deg']:.1f} mm at {rng:g} deg\n"
+                     f"ribs 1 to 10 and the costal margin turn with the chest (ribs {_ribnums(ch['ribs_crossing'])} cross the joint; rib 10 front end moves "
+                     f"up to {max(cm[s]['rib10_front_moves_full_mm'] for s in 'LR'):.0f} mm); ribs 11 and 12 stay with the pelvis side", fontsize=17)
+        save(fig, f"{_lv_tag(lev)}_e-twist-back.png")
+        # the summary picture
+        fig = plt.figure(figsize=(33, 13.5))
+        gs = fig.add_gridspec(1, 3, width_ratios=[1.1, 1.0, 1.0], wspace=0.04)
+        a0, a1, a2 = fig.add_subplot(gs[0]), fig.add_subplot(gs[1]), fig.add_subplot(gs[2])
+        draw_side(a0, geo, lev, a, parts, title=False, compact=True)
+        a0.set_title("Side cut through the middle of the spine", fontsize=19)
+        draw_back(a1, geo, bv, lev, a, parts, rot=rng, ribs=True, housing=False, tips=True, cls=lo["rib_classes"],
+                  title=f"From behind, chest turned {rng:g} deg", compact=True)
+        draw_top(a2, geo, lev, a, parts, ss[-1], title="Top cut at the upper bearing", compact=True)
+        b0 = rec["bearings"][0]
+        cr = [r for r in rec["ribs"] if r["class"] == "crossing"]
+        call = [
+            f"1  Bearings: two {b0['designation']} ({b0['id_mm']:g} x {b0['od_mm']:g} x {b0['width_mm']:g} mm), {rec['spacing_mm']:.0f} mm apart, on a bought "
+            f"{rec['shaft']['od_mm']:g} mm hollow steel shaft ({rec['shaft']['bore_mm']:g} mm bore for the wiring)",
+            f"2  Sticks out of the bone: up to {rec['departure_from_bone_mm']:.0f} mm (the sleeve, {res['outline']['sleeve'].get('departure_sector') or '-'}), "
+            f"all inside the rib cage; the shaft itself leaves the vertebral bodies for {rec['shaft']['outside_body_mm']:.0f} of "
+            f"{rec['shaft']['inside_body_mm'] + rec['shaft']['outside_body_mm']:.0f} mm",
+            f"3  Ribs: {_ribnums(cr)} turn with the chest; their heads are freed from the vertebra below "
+            f"({sum(r['number'] for r in cr):.0f} mm3 cut in all); 11 and 12 stay below",
+            f"4  Spinous row steps {rec['jog_mm_at_full']:.0f} mm at full twist ({jg['jog_mm_at_10deg']:.0f} mm at 10 deg)",
+            f"5  Closest to the skin: {rec['skin_clearance_mm']:.0f} mm; {rec['under_back_envelope_mm']:.0f} mm under the spinous/transverse envelope, "
+            f"so nothing shows",
+        ]
+        fig.text(0.02, 0.02, "\n".join(call), fontsize=19, ha="left", va="bottom", family="sans-serif",
+                 bbox=dict(fc="#fffbe6", ec="#999", pad=10))
+        fig.suptitle(f"Recommended twist joint: {lev}, {rec['option']} (axis {rec['axis_point_id']}, +/-{rec['range_each_way_deg']:g} deg, stop "
+                     f"{rec['stop_deg']:g} deg)", fontsize=24, y=0.99)
+        fig.subplots_adjust(bottom=0.23, top=0.9)
+        save(fig, "recommended.png", dpi=90)
+    # comparison across levels
+    fig, axs = plt.subplots(2, len(comp), figsize=(10 * len(comp), 23))
     axs = np.atleast_2d(axs).reshape(2, len(comp))
-    for i, (lev, a, (oid, parts, res, ss)) in enumerate(comp):
+    rows_by = {r["level"]: r for r in choice["level_table"]}
+    for i, (lev, a, (oid, parts, res), lo) in enumerate(comp):
         draw_side(axs[0, i], geo, lev, a, parts, title=False, compact=True)
-        axs[0, i].set_title(f"{lev}: {oid}", fontsize=20)
-        draw_back(axs[1, i], geo, bv, lev, a, parts, title=None, compact=True)
-        h = res["headline"]
-        lo = out["levels"][lev]
-        rng = lo["axis"]["range_each_way_deg"]
-        fc = lo["sweep"]["first_contact_after_facet_removal_deg"]
-        axs[1, i].text(0.0, -0.03, f"out of bone outline {h['max_departure_mm']:.1f} mm\nrib clearance {h['min_rib_clearance_mm']:.1f} mm ({h['worst_rib']})\n"
-                                   f"under back envelope {res['visibility']['min_depth_under_envelope_mm']:.1f} mm\n"
-                                   f"spinous contact at {_dg(fc['positive'])} / {_dg(fc['negative'])} deg\nspinous step at {rng:g} deg: "
-                                   f"{lo['jog'][f'jog_mm_at_{rng:g}deg']:.1f} mm\nribs crossing: {', '.join(sorted(lo['ribs_crossing']))}",
-                       transform=axs[1, i].transAxes, fontsize=17, ha="left", va="top")
+        r = rows_by[lev]
+        axs[0, i].set_title(f"{lev}: {oid}  (rank {r['rank']}{', recommended' if lev == rl else ''})", fontsize=20)
+        draw_back(axs[1, i], geo, bv, lev, a, parts, title=None, compact=True, cls=lo["rib_classes"])
+        rng = lo["range_each_way_deg"]
+        fc = r["spinous_first_contact_deg"]
+        axs[1, i].text(0.0, -0.03, f"out of bone outline {r['departure_from_bone_mm']:.1f} mm\nrib clearance to the other piece {r['rib_gate_mm']:.1f} mm\n"
+                                   f"ribs crossing (ride with the chest): {', '.join(r['ribs_crossing']) or 'none'}\n"
+                                   f"rib head cut {r['rib_cut_mm3']:.0f} mm3; spinous cut {r['spinous_cut_mm3']:.0f} mm3\n"
+                                   f"{_contact(fc, rng)}\n"
+                                   f"spinous step at {rng:g} deg: {r['jog_full_mm']:.1f} mm\nFrozen wording: {r['frozen_wording']}",
+                       transform=axs[1, i].transAxes, fontsize=16, ha="left", va="top")
     fig.suptitle("Twist joint: the three candidate levels side by side (top: side cut; bottom: back view, blue hidden, red would show)", fontsize=22)
     fig.subplots_adjust(hspace=0.08, wspace=0.04, top=0.95)
-    fig.savefig(figdir / "comparison_levels.png", dpi=75, bbox_inches="tight")
-    plt.close(fig)
-    names.append("comparison_levels.png")
+    save(fig, "comparison_levels.png", dpi=75)
     return names
+
+
+# ----------------------------------------------------------------------------------------------------------------- choice of record
+
+def _opt(design, lev, oid):
+    return next(o for o in design["levels"][lev]["options"] if o["id"] == oid)
+
+
+def rib_handling(lev_out, design, lev, oid):
+    """Rule 1 per rib: piece, handling and its number."""
+    ch = lev_out["chosen"]
+    o = ch["options"][oid]
+    rsw = ch["rib_sweep"]
+    rng = lev_out["range_each_way_deg"]
+    rows = []
+    for k, c in sorted(lev_out["rib_classes"].items(), key=lambda kv: (kv[0][0], int(kv[0][1:]))):
+        rp = o["ribs_vs_parts"][k]
+        if c["class"] == "crossing":
+            u = rsw["upper_riding"][k]
+            rc = ch["ribs_crossing"].get(k, {})
+            rows.append({"rib": k, "piece": "upper (rides with the cage)", "class": "crossing",
+                         "handling": (f"rides with the upper piece (its front is joined to the costal margin, which moving {rc.get(f'front_moves_if_rib_with_lower_mm_at_{rng:g}deg', float('nan')):.0f} mm "
+                                      f"would tear); head released from {', '.join(c['released_from'])}: the head's contact with the lower piece is cut "
+                                      "away, and the rib is held by a printed strut to the rib above inside the cage"),
+                         "number": u["cut_to_clear_mm3"], "unit": "mm3 cut from the rib head and neck for >= 1 mm clearance over the full sweep",
+                         "head_moves_mm": rc.get(f"head_moves_if_rib_with_upper_mm_at_{rng:g}deg"),
+                         "front_would_move_if_with_lower_mm": rc.get(f"front_moves_if_rib_with_lower_mm_at_{rng:g}deg"),
+                         "flex_alternative": (f"rejected: to flex instead, the rib front would travel "
+                                              f"{rc.get(f'front_moves_if_rib_with_lower_mm_at_{rng:g}deg', float('nan')):.0f} mm against the cage, or the "
+                                              f"head {rc.get(f'head_moves_if_rib_with_upper_mm_at_{rng:g}deg', float('nan')):.0f} mm against its vertebra; "
+                                              "human rib-sternum angles stay under 2 deg under 5 N m twist (Liebsch 2019, in vitro) and the "
+                                              "costovertebral joints of ribs 10 to 12 take 1.0 to 2.5 N/mm (White and Panjabi Table 1-11): the human "
+                                              "cage shares the twist over many joints, a single joint cannot hand it to one rib"),
+                         "gap_to_lower_bones_before_cut_mm": u["min_gap_to_lower_bones_mm"],
+                         "clearance_to_lower_ribs_mm": u["min_gap_to_lower_ribs_mm"],
+                         "clearance_to_lower_parts_mm": rp["clearance_to_other_piece_mm"], "reroot_on_housing_mm": rp["reroot_mm"]})
+        elif c["class"] == "lower":
+            lr = rsw["lower_riding"].get(k, {})
+            rows.append({"rib": k, "piece": "lower", "class": "lower", "handling": "floating rib on the lower piece: clears the housing and the upper piece",
+                         "number": min(x for x in (rp["clearance_to_other_piece_mm"], lr.get("min_gap_to_upper_bones_mm", GAP_CAP)) if x is not None),
+                         "unit": "mm least clearance to the upper piece over the full sweep (capped at 15)"})
+        elif rp["reroot_mm"] > 0:
+            rows.append({"rib": k, "piece": "upper", "class": "upper", "handling": "rib head re-rooted on the housing (local change of the printed head)",
+                         "number": rp["reroot_mm"], "unit": "mm the housing runs into the fitted rib head"})
+    return rows
+
+
+def level_row(design, out, lev):
+    lo = out["levels"][lev]
+    oid = lo["primary_option"]
+    ch = lo["chosen"]
+    o = ch["options"][oid]
+    opt = _opt(design, lev, oid)
+    pt = lo["grid"][lo["chosen_point"]]
+    s0 = (pt.get("s0_by_option") or {}).get(oid, {}).get("s0", opt.get("s0_static"))
+    pl = design["per_level"][lev]
+    od = design["loads_detail"][lev]["options"][oid]
+    shaft = o["outline"]["shaft"]
+    crossing = sorted(k for k, c in lo["rib_classes"].items() if c["class"] == "crossing")
+    frozen_ok = lev != "T9/10"
+    at = pl["anti_twist_below"]
+    bd = pl["buildable"]
+    g = o["gates"]
+    sw = ch["sweep"]
+    fc = sw["first_contact_after_facet_removal_deg"]
+    row = {"level": lev, "option": oid, "axis_point_id": lo["chosen_point"], "axis_ap_mm": lo["axis"]["ap_mm"],
+           "frozen_wording": "respected" if frozen_ok else "crosses the ticket's Frozen wording: for Joe",
+           "frozen_ok": frozen_ok,
+           "bend_cost": (None if frozen_ok else {"fe_lost_deg": design["t9_10_consequence"]["fe_total_lost_deg"],
+                                                  "lb_each_way_lost_deg": design["t9_10_consequence"]["lb_each_way_lost_deg"],
+                                                  "worst_hold": design["t9_10_consequence"]["worst_hold"],
+                                                  "worst_hold_deg_moved": design["t9_10_consequence"]["worst_hold_deg_moved_to_other_levels"],
+                                                  "tendon_anchors_on": "T10"}),
+           "ribs_crossing": crossing, "n_ribs_crossing": len(crossing), "rib_cut_mm3": ch["rib_sweep"]["cut_total_mm3"],
+           "reroot_max_mm": o["headline"]["reroot_max_mm"],
+           "spinous_cut_mm3": sw["cut_from_upper_after_facets_mm3"], "spinous_first_contact_deg": fc,
+           "facet_cut_mm3": sw["facet_interference_upper_mm3"],
+           "jog_full_mm": ch["jog"][f"jog_mm_at_{lo['range_each_way_deg']:g}deg"], "jog_10deg_mm": ch["jog"]["jog_mm_at_10deg"],
+           "bearings": f"{opt['bearings'][0]['designation']} x2", "spacing_mm": opt["bearings"][1]["centre_above_joint_mm"] - opt["bearings"][0]["centre_above_joint_mm"],
+           "s0": s0, "shaft_length_above_plane_mm": opt["shaft_to_mm"], "shaft_length_total_mm": opt["shaft_to_mm"] - opt["shaft_from_mm"],
+           "shaft_inside_body_mm": shaft.get("inside_body_length_mm"), "shaft_outside_body_mm": shaft.get("outside_body_length_mm"),
+           "shaft_breaks_out_s_mm": shaft.get("breaks_out_of_body_s_mm"), "shaft_breaks_out_sector": shaft.get("breaks_out_sector"),
+           "departure_from_bone_mm": o["headline"]["max_departure_mm"], "shaft_bearings_departure_mm": o["headline"]["shaft_bearings_departure_mm"],
+           "skin_clearance_mm": o["headline"]["min_to_skin_mm"], "under_back_envelope_mm": o["headline"]["min_depth_under_envelope_mm"],
+           "visible": not g["not_visible_behind_spinous_transverse_envelope"]["pass"],
+           "rib_gate_mm": g["rib_clearance_other_piece_1mm"]["value_mm"], "rib_gate_where": g["rib_clearance_other_piece_1mm"]["where"],
+           "likeness_rms_17_deg": design["loads_detail"][lev]["likeness_locked"]["rms_error_deg"],
+           "likeness_sum_abs_17_deg": design["loads_detail"][lev]["likeness_locked"]["sum_abs_error_deg"],
+           "shoulder_off_human_mm": pt.get("shoulder_off_human_mm"),
+           "cage_volume_ml": o["cage_room"]["outside_bone_in_front_of_canal_ml"],
+           "drive_torque_nm": pl["drive"]["factored_torque_nm"], "anti_twist": at["recommended"], "anti_twist_play_deg": at["totals"]["a_play_each_way_deg"],
+           "fit_gates_pass": g["all_pass"], "s0_pass": s0 is not None and s0 >= 1.5,
+           "print_under_sleeve_pass": od["housing"]["print_passes"], "life_pass": od["life"]["passes"],
+           "shaft_steel_pass": bd["shaft"]["check_steel"]["stress_passes"] and bd["shaft"]["check_steel"]["misalignment_passes"],
+           "anti_twist_pass": at["recommended"] is not None}
+    row["rank_key"] = [int(not (row["fit_gates_pass"] and row["s0_pass"])), int(not frozen_ok), row["n_ribs_crossing"], round(row["spinous_cut_mm3"]),
+                       round(row["departure_from_bone_mm"])]
+    return row
+
+
+def option_record(design, out, lev, oid, with_ribs=True):
+    lo = out["levels"][lev]
+    ch = lo["chosen"]
+    o = ch["options"][oid]
+    opt = _opt(design, lev, oid)
+    pl = design["per_level"][lev]
+    rng = design["range"]
+    rec = {"level": lev, "option": oid, "kind": opt["kind"], "axis_point_mm": lo["axis"]["axis_point_mm"], "axis_dir": lo["axis"]["axis_dir"],
+           "axis_point_id": lo["chosen_point"], "axis_point_level_local_ap_ml_mm": [lo["axis"]["ap_mm"], lo["axis"]["ml_mm"]],
+           "axis_rule": AXIS_RULE, "range_each_way_deg": rng["design_range_each_way_deg"], "stop_deg": rng["stop_deg"],
+           "departure_from_bone_mm": o["headline"]["max_departure_mm"], "skin_clearance_mm": o["headline"]["min_to_skin_mm"],
+           "visible": not o["gates"]["not_visible_behind_spinous_transverse_envelope"]["pass"],
+           "under_back_envelope_mm": o["headline"]["min_depth_under_envelope_mm"],
+           "spinous_cut_mm3": ch["sweep"]["cut_from_upper_after_facets_mm3"],
+           "jog_mm_at_full": ch["jog"][f"jog_mm_at_{lo['range_each_way_deg']:g}deg"],
+           "cage_volume_ml": o["cage_room"]["outside_bone_in_front_of_canal_ml"], "fit_gates": o["gates"], "s0": opt.get("s0_static")}
+    if opt["kind"] == "two_bearing_shaft":
+        pt = lo["grid"][lo["chosen_point"]]
+        rec["s0"] = (pt.get("s0_by_option") or {}).get(oid, {}).get("s0", opt.get("s0_static"))
+        rec["bearings"] = [{**b, "tag": opt["bearing_tag"], "seal": "2RS"} for b in opt["bearings"]]
+        rec["spacing_mm"] = opt["bearings"][1]["centre_above_joint_mm"] - opt["bearings"][0]["centre_above_joint_mm"]
+        bd = pl["buildable"]
+        sh = o["outline"]["shaft"]
+        rec["shaft"] = {"od_mm": opt["shaft_od_mm"], "bore_mm": opt["shaft_bore_mm"], "from_mm": opt["shaft_from_mm"], "to_mm": opt["shaft_to_mm"],
+                        "route": bd["shaft"]["route"], "fit": "g6 or h6 (stationary inner ring load)", "material": "induction-hardened steel (bought)",
+                        "von_mises_mpa": bd["shaft"]["check_steel"]["vm_mpa"], "allow_mpa": bd["shaft"]["check_steel"]["allow_mpa"],
+                        "misalignment_arcmin": bd["shaft"]["check_steel"]["misalignment_arcmin"],
+                        "inside_body_mm": sh.get("inside_body_length_mm"), "outside_body_mm": sh.get("outside_body_length_mm"),
+                        "breaks_out_of_body_s_mm": sh.get("breaks_out_of_body_s_mm"), "breaks_out_sector": sh.get("breaks_out_sector"),
+                        "axial": bd["axial"]}
+        rec["housing"] = {"sleeve_od_mm": opt["sleeve_od_mm"], "material": "6061 milled", "bore_mm": bd["housing_remedy"]["bore_mm"],
+                          "maker_fit": "N7 (rotating outer ring load), fetch-summary", "mill_holds_maker_fit": bd["mill"]["mill_holds_n7"],
+                          "remedy": bd["housing_remedy"]["chosen"], "alternative": bd["housing_remedy"]["alternative"],
+                          "print_under_sleeve_peak_mpa": design["loads_detail"][lev]["options"][oid]["housing"]["print_pressure_peak_mpa"],
+                          "print_allow_mpa": design["loads_detail"][lev]["options"][oid]["housing"]["print_short_term_allow_mpa"],
+                          "outline_per_part": {k: {kk: v.get(kk) for kk in ("departure_mm", "departure_sector", "outside_body_front_mm",
+                                                                             "outside_body_right_mm", "outside_body_back_mm", "outside_body_left_mm",
+                                                                             "canal_intrusion_mm", "breaks_out_of_body_s_mm")}
+                                               for k, v in o["outline"].items()}}
+        rec["drive"] = {**{k: pl["drive"][k] for k in ("factored_torque_nm", "walking_torque_p95_nm", "angle_each_way_deg", "stop_deg", "stop_radius_mm",
+                                                         "stop_force_n", "reaction_path", "stop", "radius_force_table", "sheaf")},
+                        "room": o.get("drive_room")}
+        rec["anti_twist_below"] = {"recommended": pl["anti_twist_below"]["recommended"], "rule": pl["anti_twist_below"]["rule"],
+                                   "totals": pl["anti_twist_below"]["totals"], "first_moving_level": pl["anti_twist_below"]["first_moving_level"],
+                                   "per_level": {k: {"design_torque_nm": v["design_torque_nm"], "facet_lever_mm": v["a_facets"]["lever_mm"],
+                                                     "facet_force_n": v["a_facets"]["force_per_facet_n"],
+                                                     "uhmw_face_side_mm": v["a_facets"]["square_side_needed_mm"]["uhmw"],
+                                                     "play_deg": v["a_facets"]["play_each_way_deg"],
+                                                     "bend_friction_factored_nm": v["a_facets"]["bend_friction_nm_at_factored_twist"],
+                                                     "bend_friction_walking_nm": v["a_facets"]["bend_friction_nm_walking"],
+                                                     "dome_key_pom_slot_mpa": v["b_dome_key"]["pom_slot_pressure_mpa"],
+                                                     "spring_rod_d_needed_mm": v["c_spring_links"].get("rod_d_needed_mm")}
+                                                 for k, v in pl["anti_twist_below"]["levels"].items()}}
+    else:
+        rec["bearings"] = [{"designation": opt.get("designation", oid), "id_mm": opt["id_mm"], "od_mm": opt["od_mm"], "width_mm": opt["width_mm"],
+                            "tag": opt["bearing_tag"]}]
+        rec["housing"] = {"housing_od_mm": opt["housing_od_mm"]}
+        rec["shaft"] = None
+        rec["spacing_mm"] = None
+        rec["drive"] = {"factored_torque_nm": pl["drive"]["factored_torque_nm"]}
+        rec["anti_twist_below"] = {"recommended": pl["anti_twist_below"]["recommended"]}
+    if with_ribs:
+        rec["ribs"] = rib_handling(lo, design, lev, oid)
+        rec["costal_margin"] = ch["costal_margin"]
+    return rec
+
+
+def make_choice(design, out):
+    rows = [level_row(design, out, lev) for lev in out["levels"]]
+    rows.sort(key=lambda r: r["rank_key"])
+    for i, r in enumerate(rows):
+        r["rank"] = i + 1
+    best = rows[0]
+    rec = option_record(design, out, best["level"], best["option"])
+    ru = rows[1] if len(rows) > 1 else None
+    runner = option_record(design, out, ru["level"], ru["option"]) if ru else None
+    ring_id = next((o["id"] for o in design["levels"][best["level"]]["options"] if o["kind"] == "thin_ring" and "020" in o["id"]), None)
+    ring = option_record(design, out, best["level"], ring_id) if ring_id else None
+    lo = out["levels"][best["level"]]
+    tilt = lo.get("tilt")
+    # gates, computed
+    bd = design["per_level"][best["level"]]["buildable"]
+    g1_routes = {**bd["custom_parts_routes"], "shaft": bd["shaft"]["route"]}
+    g1 = {"pass": all(bool(v) for v in g1_routes.values()) and "bought" in bd["shaft"]["route"],
+          "criterion": "every custom part has a route on Joe's equipment (adr-0021); bought catalogue parts allowed",
+          "routes": g1_routes, "waits_on": ["rm.v1-printing-qualified (printed pieces and facet faces)",
+                                            "none for the sleeve at the clearance-plus-retainer seat (inside adr-0024 D2's assumed band)"]}
+    retainer_per_level = False
+    g3 = {"pass": not retainer_per_level,
+          "criterion": "no bonded or sealed per-level assembly; glue only on the grease side of a loose cover",
+          "note": "the anti-twist pads are screwed (no glue); the only compound is the bearing retainer in the single twist joint's sleeve, "
+                  "which is not a per-level assembly: passes on the words, flagged for Joe"}
+    fg = rec["fit_gates"]
+    g4 = {"pass": bool(fg["all_pass"]), "criterion": "skin >= 5 mm, not visible behind the spinous/transverse envelope, rib clearance to the "
+                                                    "other piece >= 1 mm over the full sweep (rule 1); departure from the bone outline reported",
+          "values": {k: v.get("value_mm") for k, v in fg.items() if isinstance(v, dict)}}
+    od = design["loads_detail"][best["level"]]["options"][best["option"]]
+    g5_items = {"bearing_s0_ge_1_5": rec["s0"] >= 1.5, "bearing_life": od["life"]["passes"], "print_under_sleeve": od["housing"]["print_passes"],
+                "shaft_steel": rec["shaft"]["von_mises_mpa"] <= rec["shaft"]["allow_mpa"] and rec["shaft"]["misalignment_arcmin"] <= 10.0,
+                "anti_twist_faces": rec["anti_twist_below"]["recommended"] is not None}
+    g5 = {"pass": all(g5_items.values()), "items": g5_items,
+          "criterion": "every contact, bearing and print within its rating (s0 >= 1.5 on x1.5 loads; print short-term / 1.5)"}
+    stock = all(b["tag"] != "unsourced" for b in rec["bearings"])
+    rib9 = [r for r in rec["ribs"] if r["rib"][1:] == "9"]
+    promising = {"pass": bool(g1["pass"] and g3["pass"] and g4["pass"] and g5["pass"] and stock and best["frozen_ok"]),
+                 "criterion": "G1 to G5 pass at full range, rib 9 and the spinous row handled, only stock bearings (ticket Promising), and the "
+                              "Frozen wording respected",
+                 "stock_bearings": stock, "rib9_handled": [f"{r['rib']}: {r['handling'][:60]}..." for r in rib9],
+                 "spinous_cut_mm3": rec["spinous_cut_mm3"]}
+    t9 = design["t9_10_consequence"]
+    open_ = [
+        "bearing ratings are fetch-summary (NSK product pages); no maker PDF was read (bearings.md)",
+        "the housing fit table is fetch-summary (an ISO-type table on a CAD help page); ISO 286 deviations and the shaft fit are recalled (unsourced)",
+        "the Misumi-type hollow shaft's catalogue bore at 25 mm OD was not read: 16 mm is a design value; 15 mm is the least that passes a 12 mm sheaf",
+        "the lower column's twist torque carries the column below rigidly in the thorax frame and ignores the abdominal mass between tj and each level",
+        "the cable twist rating (180 deg per m) is recalled; the chosen sheaf cable's data sheet decides the clamp spacing",
+        "Harmonia lists no positions in bodyplan, so the drive's actuator room is reported as radii, not checked against tenants",
+        "rib head cuts are measured on 1 mm voxels of the decimated rib meshes: about +/-30 % on the volume",
+    ]
+    if tilt and not tilt["adopted"]:
+        open_.append(f"axis direction kept as the disc normal: the best sagittal tilt ({tilt['best']} deg) changes the shaft and bearing breakout by "
+                     f"{tilt['gain_mm']:.1f} mm, under the {TILT_GAIN_MM:g} mm needed")
+    for_joe = []
+    t9row = next((r for r in rows if r["level"] == "T9/10"), None)
+    if t9row:
+        for_joe.append({"question": f"T9/10 is in the table but crosses the Frozen wording (joint at, not inside, the block; tendon anchors on T10; "
+                                    f"{t9['fe_total_lost_deg']:g} deg flexion-extension and {t9['lb_each_way_lost_deg']:g} deg side bend each way lost; "
+                                    f"the worst hold moves {t9['worst_hold_deg_moved_to_other_levels']:.1f} deg onto the other levels). Allow it?",
+                        "recommendation": (f"No: keep {best['level']}" if best["level"] != "T9/10" else "Yes, it ranks first by the rule; confirm the bend cost")
+                                          + f" (T9/10 ranks {t9row['rank']} of {len(rows)} by the level rule)."})
+    for_joe.append({"question": f"The spinous row steps {rec['jog_mm_at_full']:.0f} mm at full twist at the joint (about 2 mm per level in a person). "
+                                "Accept a visible step, or cap the range?",
+                    "recommendation": "Accept for V1 (the step is under the skin and only at full range: about "
+                                      f"{out['levels'][best['level']]['chosen']['jog']['jog_mm_at_10deg']:.0f} mm at 10 deg); a softer back cover over the step "
+                                      "is a skin question, not a spine one."})
+    for_joe.append({"question": "Retaining compound on the bearing seats of the single twist joint (adr-0024 D3's own seat rule) though it is a bond: "
+                                "allowed under G3?",
+                    "recommendation": "Yes for this one joint (not a per-level assembly; it is the shop rule for clearance seats); the bought tolerance "
+                                      "ring is the no-bond alternative if Joe reads G3 more widely."})
+    for_joe.append({"question": "Crossing ribs (9 and 10 at T8/9) ride with the chest and are released from the vertebra below: the lower ribs 11 "
+                                "and 12 stay with the pelvis side. Accept that the costal margin turns with the chest?",
+                    "recommendation": "Yes: the alternative (a joint or flexure that lets a rib front travel 45 to 55 mm) has no counterpart in a "
+                                      "human rib cage (rib-sternum angles under 2 deg, Liebsch 2019)."})
+    return {"schema": "dg-007-twist-choice/1", "level_rule": LEVEL_RULE, "axis_rule": AXIS_RULE,
+            "recommended": rec, "runner_up": runner, "thin_ring": ring,
+            "level_table": [{k: v for k, v in r.items()} for r in rows],
+            "tilt_check": tilt,
+            "gates": {"G1": g1, "G3": g3, "G4": g4, "G5": g5, "promising": promising,
+                      "G2": {"pass": None, "note": "G2 (no lost motion) is the column's gate, not this joint's: the joint's play is the bearing pair's, "
+                                                   "taken out by the preload; the anti-twist facets leave "
+                                                   f"{rec['anti_twist_below']['totals']['a_play_each_way_deg']:.2f} deg of twist play each way over the column"}},
+            "open": open_, "for_joe": for_joe,
+            "sources": {"bearings": "package/sources/bearings.md", "shop": "package/sources/shop-capability.md",
+                        "housing_fit_table": "fetch-summary: help.autodesk.com Inventor help 'Radial Bearing Housing Bore Tolerances'",
+                        "rib_joints": "inputs/literature/liebsch-2019.md, white-panjabi-1990.md Tables 1-10 and 1-11"}}
 
 
 # ----------------------------------------------------------------------------------------------------------------- tables
@@ -1287,144 +1866,168 @@ def _f(x, nd=1):
         return "n/a"
     if isinstance(x, bool):
         return "pass" if x else "FAIL"
+    if isinstance(x, (list, tuple)):
+        return " to ".join(_f(v, nd) for v in x)
     return f"{x:.{nd}f}"
 
 
-def write_tables(res, path):
+def _tab(head, rows):
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+
+
+def write_tables(res, choice, path):
     L = res["levels"]
-    lines = [f"# Twist joint fit: tables (generated by package/scripts/twist_fit.py; do not edit)", "",
-             f"Design file: `{res['design_file']}` (status: {res['design_status']}). Every number below is read from "
-             f"`package/data/twist_fit.json`; the key is named under each table. Meshes are the 2.0 mm decimated fits: about +/-1 mm on "
-             f"every distance (`method.error_note`).", ""]
-    rank = res["ranking"]
-    best = rank[0]
-    lines += ["## Plain summary", ""]
-    s = []
-    allpass = [r for r in rank if r["gates_passed"] == 3]
-    deg = lambda v: "no contact within the range" if v is None else f"{v:g} deg"
-    s.append(f"1. Best by the ranking rule: {best['option']} at {best['level']} ({best['gates_passed']} of 3 gates). "
-             + ("No option passes all three gates at any level: every one fails the rib gate." if not allpass
-                else f"{len(allpass)} option(s) pass all three gates."))
-    worst_vis = max(o["headline"]["visible_max_mm"] for l in L.values() for o in l["options"].values())
-    min_depth = min(o["visibility"]["min_depth_under_envelope_mm"] for l in L.values() for o in l["options"].values())
-    min_skin = min(o["headline"]["min_to_skin_mm"] for l in L.values() for o in l["options"].values())
-    nv = [(lev, k) for lev, l in L.items() for k, o in l["options"].items() if not o["gates"]["not_visible_behind_spinous_transverse_envelope"]["pass"]]
-    ntot = sum(len(l["options"]) for l in L.values())
-    s.append(f"2. Joe's visibility test: {ntot - len(nv)} of {ntot} options stay under the spinous/transverse envelope"
-             + (f"; fails: {', '.join(f'{k} at {lev}' for lev, k in nv)} (stands {worst_vis:.1f} mm behind it)" if nv else "")
-             + f". Closest to the skin: {min_skin:.1f} mm.")
-    t = []
+    rec = choice["recommended"]
+    lines = ["# Twist joint fit: tables (generated by package/scripts/twist_fit.py; do not edit)", "",
+             f"Design file: `{res['design_file']}` (status {res['design_status']}). Numbers from `package/data/twist_fit.json` and "
+             "`package/data/twist_choice.json`; keys under each table. Meshes are the 2.0 mm decimated fits: about +/-1 mm on every distance.", "",
+             "## Rules (fixed before the results)", "", f"- Axis point: {res['axis_rule']}", f"- Level: {res['level_rule']}",
+             "- Ribs (rule 1): a rib rides with the piece it is fixed to. Ribs on the upper piece that the housing runs into are re-rooted on the "
+             "housing (a number, not a gate). Ribs on the lower piece, and crossing ribs (head below, front joined to the cage) after their head cut, "
+             "need >= 1 mm from every part and bone of the other piece over the full twist range (gate). Crossing ribs ride with the chest.", ""]
+    lines += ["## Level table (`twist_choice.json level_table`)", ""]
+    rows = []
+    for r in choice["level_table"]:
+        fc = r["spinous_first_contact_deg"]
+        rows.append([r["rank"], r["level"], r["frozen_wording"], f"{r['axis_point_id']} ({_f(r['axis_ap_mm'])})", ", ".join(r["ribs_crossing"]) or "none",
+                     _f(r["rib_cut_mm3"], 0), _f(r["reroot_max_mm"]), _f(r["spinous_cut_mm3"], 0),
+                     f"{fc['positive'] if fc['positive'] is not None else 'none'} / {fc['negative'] if fc['negative'] is not None else 'none'}",
+                     _f(r["jog_full_mm"]), f"{r['bearings']} at {_f(r['spacing_mm'], 0)}", _f(r["s0"], 2),
+                     f"{_f(r['shaft_inside_body_mm'], 0)} / {_f(r['shaft_outside_body_mm'], 0)}", _f(r["departure_from_bone_mm"]),
+                     _f(r["rib_gate_mm"]), _f(r["likeness_rms_17_deg"], 2), _f(r["cage_volume_ml"]), _f(r["drive_torque_nm"]),
+                     f"{r['anti_twist']} ({_f(r['anti_twist_play_deg'], 2)} deg)", _f(r["fit_gates_pass"])])
+    lines += _tab(["rank", "level", "Frozen wording", "axis point (ap mm)", "ribs crossing", "rib head cut mm3", "rib re-rooted on housing mm",
+                   "spinous cut mm3", "spinous contact +/- deg", "jog at full mm", "bearings, spacing mm", "s0", "shaft in / out of body mm",
+                   "out of bone outline mm", "rib clearance to other piece mm", "likeness RMS 17 joints deg", "cage volume mL", "drive N m x1.5",
+                   "anti-twist (play)", "fit gates"], rows)
+    t9 = next((r for r in choice["level_table"] if r["level"] == "T9/10"), None)
+    if t9 and t9["bend_cost"]:
+        bc = t9["bend_cost"]
+        lines += ["", f"T9/10 cost: tendon anchors on {bc['tendon_anchors_on']}, {_f(bc['fe_lost_deg'])} deg flexion-extension and "
+                      f"{_f(bc['lb_each_way_lost_deg'])} deg side bend each way lost; worst hold ({bc['worst_hold']}) moves {_f(bc['worst_hold_deg_moved'], 2)} deg "
+                      "onto the other eight levels (`twist_design.json t9_10_consequence`)."]
+    lines += ["", "## Axis grid per level (`twist_fit.json levels.<level>.grid`)", ""]
+    rows = []
     for lev, l in L.items():
-        two = [(k, o) for k, o in l["options"].items() if o["kind"] == "two_bearing_shaft"]
-        if two:
-            k, o = min(two, key=lambda t_: t_[1]["headline"]["max_departure_mm"])
-            t.append(f"{lev} {k} {o['headline']['max_departure_mm']:.1f} mm")
-    s.append("3. What sticks out: the smallest two-bearing set per level stands out of the vertebra outline by " + "; ".join(t)
-             + " (mostly sideways past the vertebral body and back into the canal; table 2).")
-    t = []
+        prim = l["primary_option"]
+        for pid, p in l["grid"].items():
+            o = p["options"][prim]
+            fc = p["first_contact_after_facet_removal_deg"]
+            rows.append([lev, pid + (" (chosen)" if pid == l["chosen_point"] else ""), _f(p["ap_mm"]), _f(p["ml_mm"]), _f(o["gates"]["all_pass"]),
+                         _f(o["headline"]["max_departure_mm"]), _f(o["headline"]["shaft_bearings_departure_mm"]), _f(o["headline"]["rib_gate_mm"]),
+                         _f(o["headline"]["reroot_max_mm"]), _f(p["rib_cut_mm3"], 0), _f(p["cut_mm3"], 0),
+                         f"{fc['positive'] if fc['positive'] is not None else 'none'} / {fc['negative'] if fc['negative'] is not None else 'none'}",
+                         _f(p["jog_full_mm"]), _f(p["shoulder_off_human_mm"]),
+                         _f((p.get("s0_by_option") or {}).get(prim, {}).get("s0"), 2)])
+    lines += _tab(["level", "point", "ap mm", "ml mm", "primary option gates", "out of outline mm", "shaft+bearings out mm", "rib clearance mm",
+                   "re-rooted mm", "rib head cut mm3", "spinous cut mm3", "spinous contact +/-", "jog full mm", "shoulder off human path mm", "s0"], rows)
+    tc = choice.get("tilt_check")
+    if tc:
+        lines += ["", f"Tilt check at the chosen point ({choice['recommended']['level']}): " +
+                  "; ".join(f"{k} deg: shaft+bearings out {_f(v['shaft_bearings_departure_mm'])} mm, gates {_f(v['all_gates'])}" for k, v in tc["by_tilt_deg"].items())
+                  + f". Adopted: {tc['adopted']} ({tc['rule']})."]
+    lines += ["", "## All options at each level's chosen point (`levels.<level>.chosen.options`)", ""]
+    rows = []
     for lev, l in L.items():
-        k, o = min(l["options"].items(), key=lambda t_: -t_[1]["headline"]["min_rib_clearance_mm"])
-        t.append(f"{lev} best {o['headline']['min_rib_clearance_mm']:.1f} mm ({k}, worst rib {o['headline']['worst_rib']})")
-    s.append("4. Ribs: every housing runs into rib heads or necks: " + "; ".join(t) + ".")
-    t = []
-    for lev, l in L.items():
-        sw = l["sweep"]
-        fc = sw["first_contact_after_facet_removal_deg"]
-        t.append(f"{lev} touch at {deg(fc['positive'])} / {deg(fc['negative'])}, cut {sw['cut_from_upper_after_facets_mm3']:.0f} mm3")
-    s.append("5. Spinous processes over the full sweep, with the joint facets removed: " + "; ".join(t) + ".")
-    s.append("6. Facet overlap to remove over the sweep (upper piece): " + "; ".join(
-        f"{lev} {l['sweep']['facet_interference_upper_mm3']:.0f} mm3" for lev, l in L.items()) + ".")
-    for lev, l in L.items():
-        if lev != "T8/9" or not l["ribs_crossing"]:
-            continue
-        rng = l["axis"]["range_each_way_deg"]
-        k9 = sorted(k for k in l["ribs_crossing"] if k[1:] == "9")
-        if k9:
-            r = l["ribs_crossing"][k9[0]]
-            s.append(f"7. Rib 9 at a T8/9 joint: its head touches {', '.join(r['head_touches'])}; at {rng:g} deg the head would move "
-                     f"{r[f'head_moves_if_rib_with_upper_mm_at_{rng:g}deg']:.1f} mm if the rib went with the upper piece, its front end "
-                     f"{r[f'front_moves_if_rib_with_lower_mm_at_{rng:g}deg']:.1f} mm if it went with the lower (so it must flex or be jointed).")
-    s.append("8. Ribs crossing the joint: " + "; ".join(f"{lev} {', '.join(sorted(l['ribs_crossing'])) or 'none'}" for lev, l in L.items()) + ".")
-    jogs = []
-    for lev, l in L.items():
-        rng = l["axis"]["range_each_way_deg"]
-        jogs.append(f"{lev} {l['jog'][f'jog_mm_at_{rng:g}deg']:.1f} mm at {rng:g} deg ({l['jog']['jog_mm_at_10deg']:.1f} mm at 10 deg)")
-    s.append("9. The visible jog of the spinous row: " + "; ".join(jogs) + ".")
-    s.append(f"10. Cage room: the housings take {min(o['cage_room']['outside_bone_in_front_of_canal_ml'] for l in L.values() for o in l['options'].values()):.1f} "
-             f"to {max(o['cage_room']['outside_bone_in_front_of_canal_ml'] for l in L.values() for o in l['options'].values()):.1f} mL outside the bone in "
-             f"front of the canal, against {next(iter(next(iter(L.values()))['options'].values()))['cage_room']['inside_cage_zone_l']:.2f} L in the inside-cage zone.")
-    lines += s + [""]
-    lines += ["## Fit per level and option (nominal axis)", "",
-              "| level | option | gate: skin >= 5 mm | gate: not visible | gate: ribs >= 1 mm | out of bone outline mm (side) | under back envelope mm | "
-              "to skin mm | worst rib clearance mm | cage room used mL | rank |", "|---|---|---|---|---|---|---|---|---|---|---|"]
-    rk = {(r["level"], r["option"]): r["rank"] for r in rank}
-    for lev, l in L.items():
-        for k, o in l["options"].items():
-            g, h = o["gates"], o["headline"]
-            sec = max(o["outline"].values(), key=lambda d: d.get("departure_mm", 0)).get("departure_sector")
-            lines.append(f"| {lev} | {k} | {_f(g['skin_offset_5mm']['pass'])} | {_f(g['not_visible_behind_spinous_transverse_envelope']['pass'])} | "
-                         f"{_f(g['rib_clearance_1mm']['pass'])} | {_f(h['max_departure_mm'])} ({sec}) | "
-                         f"{_f(o['visibility']['min_depth_under_envelope_mm'])} | {_f(h['min_to_skin_mm'])} | {_f(h['min_rib_clearance_mm'])} "
-                         f"({h['worst_rib']}) | {_f(o['cage_room']['outside_bone_in_front_of_canal_ml'])} | {rk[(lev, k)]} |")
-    lines += ["", "Keys: `levels.<level>.options.<id>.gates`, `.headline`, `.visibility.min_depth_under_envelope_mm`, "
-              "`.cage_room.outside_bone_in_front_of_canal_ml`, `ranking`.", ""]
-    lines += ["## Each part against the vertebral body it sits in (mm; positive = stands outside, negative = bone wall left)", "",
-              "| level | option | part | front | right | back | left | into canal | to lamina | out of whole outline | volume out mL | rib clearance (rib) |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for lev, l in L.items():
-        for k, o in l["options"].items():
-            for pn, d in o["outline"].items():
-                lines.append(f"| {lev} | {k} | {pn} | {_f(d.get('outside_body_front_mm'))} | {_f(d.get('outside_body_right_mm'))} | "
-                             f"{_f(d.get('outside_body_back_mm'))} | {_f(d.get('outside_body_left_mm'))} | {_f(d.get('canal_intrusion_mm'))} | "
-                             f"{_f(d.get('lamina_clearance_mm'))} | {_f(d.get('departure_mm'))} | {_f(d.get('departure_volume_ml'))} | "
-                             f"{_f(o['rib_clearance_per_part'][pn]['min_mm'])} ({o['rib_clearance_per_part'][pn]['worst_rib']}) |")
-    lines += ["", "Keys: `levels.<level>.options.<id>.outline.<part>.*`, `.rib_clearance_per_part.<part>`. 'to lamina' negative = the part "
-              "cuts into the lamina; rib clearance negative = the part's solid envelope runs that deep into the rib.", ""]
-    lines += ["## Spinous processes and facets over the twist sweep", "",
-              "| level | upper / lower bones | gap at 0 deg (facets removed) mm | first contact +/- deg (all) | first contact +/- deg (facets removed) | "
-              "facet overlap to remove mm3 | cut from upper for full range mm3 (spinous / lamina / transverse) |", "|---|---|---|---|---|---|---|"]
-    for lev, l in L.items():
-        sw = l["sweep"]
-        a, b = sw["first_contact_deg"], sw["first_contact_after_facet_removal_deg"]
-        c = sw["cut_from_upper_by_region_mm3"]
-        lines.append(f"| {lev} | {'+'.join(sw['upper_vertebrae'])} / {'+'.join(sw['lower_vertebrae'])} | {_f(sw['gap_at_0deg_after_facet_removal_mm'])} | "
-                     f"{a['positive'] if a['positive'] is not None else 'none'} / {a['negative'] if a['negative'] is not None else 'none'} | "
-                     f"{b['positive'] if b['positive'] is not None else 'none'} / {b['negative'] if b['negative'] is not None else 'none'} | {_f(sw['facet_interference_upper_mm3'], 0)} | "
-                     f"{_f(sw['cut_from_upper_after_facets_mm3'], 0)} ({_f(c['spinous'], 0)} / {_f(c['lamina'], 0)} / {_f(c['transverse'], 0)}) |")
-    lines += ["", "Keys: `levels.<level>.sweep.*`; per-degree gaps in `levels.<level>.sweep.per_angle`.", ""]
-    lines += ["## Spinous row step (jog) and crossing ribs", "", "| level | jog at 10 / 20 / 30 deg mm | jog at full range mm | ribs crossing |",
-              "|---|---|---|---|"]
-    for lev, l in L.items():
-        jg, rng = l["jog"], l["axis"]["range_each_way_deg"]
-        lines.append(f"| {lev} | {_f(jg['jog_mm_at_10deg'])} / {_f(jg['jog_mm_at_20deg'])} / {_f(jg['jog_mm_at_30deg'])} | "
-                     f"{_f(jg[f'jog_mm_at_{rng:g}deg'])} ({rng:g} deg) | {', '.join(sorted(l['ribs_crossing'])) or 'none'} |")
-    lines += ["", "| level | rib | head touches | why it crosses | head moves if with upper, 10 / 20 / 30 / full deg, mm | front moves if with lower, mm |",
-              "|---|---|---|---|---|---|"]
-    for lev, l in L.items():
-        rng = l["axis"]["range_each_way_deg"]
-        for k, r in sorted(l["ribs_crossing"].items()):
-            hs = " / ".join(_f(r[f"head_moves_if_rib_with_upper_mm_at_{a:g}deg"]) for a in REPORT_ANGLES + [rng])
-            fs = " / ".join(_f(r[f"front_moves_if_rib_with_lower_mm_at_{a:g}deg"]) for a in REPORT_ANGLES + [rng])
-            lines.append(f"| {lev} | {k} | {', '.join(r['head_touches'])} | {r['why']} | {hs} | {fs} |")
-    lines += ["", "Keys: `levels.<level>.jog.*`, `levels.<level>.ribs_crossing.<rib>.*` (rib names: L/R and number).", ""]
-    lines += ["## Sensitivity: axis moved and tilted (min to max over the variants)", "",
-              "| level | option | variants | all gates pass in | out of outline mm | rib clearance mm | visible mm | to skin mm | cut mm3 |",
-              "|---|---|---|---|---|---|---|---|---|"]
-    for lev, l in L.items():
-        for k, o in l["options"].items():
-            sr = o.get("sensitivity_range")
-            if not sr:
-                continue
-            fm = lambda key, nd=1: f"{_f(sr[key][0], nd)} to {_f(sr[key][1], nd)}"
-            lines.append(f"| {lev} | {k} | {sr['variants']} | {sr['variants_passing_all_gates']} {', '.join(sr['variants_passing_names'])} | {fm('max_departure_mm')} | "
-                         f"{fm('min_rib_clearance_mm')} | {fm('visible_max_mm')} | {fm('min_to_skin_mm')} | {fm('cut_from_upper_after_facets_mm3', 0)} |")
-    lines += ["", f"Keys: `levels.<level>.options.<id>.sensitivity_range`, per variant `levels.<level>.sensitivity.<id>.<variant>` "
-              f"(ap shift +/- axis_uncertainty_mm, sagittal and coronal tilt +/- axis_uncertainty_deg).", ""]
-    lines += ["## Harmonia's cage zone", "", f"{res['harmonia']['note']} (`harmonia.note`). Inside-cage zone: "
-              f"{_f(next(iter(next(iter(L.values()))['options'].values()))['cage_room']['inside_cage_zone_l'], 3)} L "
-              f"(`levels.*.options.*.cage_room.inside_cage_zone_l`, from data/skeleton/cage_cover.json cover 7, t0).", ""]
-    lines += ["## Images", ""] + [f"- `twist-fit/{n}`" for n in res.get("images", [])] + [""]
-    path.write_text("\n".join(lines), encoding="utf-8")
+        for oid, o in l["chosen"]["options"].items():
+            h, g = o["headline"], o["gates"]
+            rows.append([lev, oid, _f(g["skin_offset_5mm"]["pass"]), _f(g["not_visible_behind_spinous_transverse_envelope"]["pass"]),
+                         _f(g["rib_clearance_other_piece_1mm"]["pass"]), _f(h["max_departure_mm"]), _f(h["min_depth_under_envelope_mm"]),
+                         _f(h["min_to_skin_mm"]), f"{_f(h['rib_gate_mm'])} ({h['rib_gate_where']})", _f(h["reroot_max_mm"]),
+                         _f(o["cage_room"]["outside_bone_in_front_of_canal_ml"])])
+    lines += _tab(["level", "option", "skin", "hidden", "ribs", "out of outline mm", "under back envelope mm", "to skin mm",
+                   "rib clearance to other piece mm", "rib re-rooted mm", "cage mL"], rows)
+    lines += ["", "## Recommended: each part against the vertebral body (mm; + stands outside)", ""]
+    rows = []
+    for pn, d in rec["housing"]["outline_per_part"].items():
+        rows.append([pn, _f(d.get("outside_body_front_mm")), _f(d.get("outside_body_right_mm")), _f(d.get("outside_body_back_mm")),
+                     _f(d.get("outside_body_left_mm")), _f(d.get("canal_intrusion_mm")), _f(d.get("departure_mm")), d.get("departure_sector") or "-",
+                     _f(d.get("breaks_out_of_body_s_mm"))])
+    lines += _tab(["part", "front", "right", "back", "left", "into canal", "out of whole outline", "where", "out of the body between s mm"], rows)
+    lines += ["", "## Recommended: ribs (rule 1) (`twist_choice.json recommended.ribs`)", ""]
+    rows = [[r["rib"], r["piece"], r["handling"], f"{_f(r['number'])} {r['unit']}"] for r in rec["ribs"]]
+    lines += _tab(["rib", "piece", "handling", "number"], rows)
+    cm = rec["costal_margin"]
+    lines += ["", "Costal margin at full twist: " + "; ".join(
+        f"{s}: rib 10 front moves {_f(v['rib10_front_moves_full_mm'])} mm, rib 10 front to rib 11 tip {_f(v['gap_10_to_11_at_0_mm'])} mm at 0, "
+        f"{_f(v['gap_10_to_11_at_plus_full_mm'])} / {_f(v['gap_10_to_11_at_minus_full_mm'])} mm at +/- full" for s, v in cm.items()) + "."]
+    dr = rec["drive"]
+    lines += ["", "## Recommended: drive interface (`recommended.drive`)", "",
+              f"- Torque {_f(dr['factored_torque_nm'])} N m factored about the joint axis; walking {_f(dr['walking_torque_p95_nm'])} N m; angle +/-{_f(dr['angle_each_way_deg'])} deg, "
+              f"stop {_f(dr['stop_deg'])} deg at {_f(dr['stop_radius_mm'], 0)} mm radius, {_f(dr['stop_force_n'], 0)} N.",
+              f"- Reaction path: {dr['reaction_path']}.", f"- Stop: {dr['stop']}."]
+    room = dr.get("room") or {}
+    for nm, rr in room.items():
+        if rr:
+            lines.append(f"- Room at the {nm.replace('_', ' ')} (s {_f(rr['s_mm'])} mm): inside the body wall " +
+                         ", ".join(f"{k} {_f(v)}" for k, v in rr["body_wall_radius_mm"].items()) + " mm; to the outside of the bone " +
+                         ", ".join(f"{k} {_f(v)}" for k, v in rr["outline_radius_mm"].items()) + " mm.")
+    lines.append("- Force at radius: " + ", ".join(f"{_f(x['radius_mm'], 0)} mm {_f(x['tangential_force_n'], 0)} N" for x in dr["radius_force_table"]) + ".")
+    sh = dr["sheaf"]
+    lines.append(f"- Wiring: {_f(sh['bore_mm'])} mm bore (10 mm sheaf {_f(sh['passes_10mm'])}, 12 mm {_f(sh['passes_12mm'])}); twist over the shaft "
+                 f"{_f(sh['twist_deg_per_mm_each_way'], 2)} deg per mm each way ({_f(sh['twist_deg_per_m_each_way'], 0)} deg per m); clamps "
+                 f"{_f(sh['free_length_needed_mm'], 0)} mm apart for a 180 deg per m cable (unsourced).")
+    lines += ["", "## Gates (`twist_choice.json gates`)", ""]
+    for k in ("G1", "G3", "G4", "G5", "promising"):
+        lines.append(f"- {k}: {_f(choice['gates'][k]['pass'])}. {choice['gates'][k]['criterion']}")
+    lines += ["", "## Images", ""] + [f"- `twist-fit/{n}`" for n in res.get("images", [])] + [""]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_readme(res, choice, design, path):
+    rec = choice["recommended"]
+    ru = choice["runner_up"]
+    lev = rec["level"]
+    lt = {r["level"]: r for r in choice["level_table"]}
+    r0 = lt[lev]
+    st = design["axis_statement"]["levels"][lev]
+    b0 = rec["bearings"][0]
+    tag = f"{_lv_tag(lev)}_{rec['option']}"
+    cr = [r for r in rec["ribs"] if r["class"] == "crossing"]
+    at = rec["anti_twist_below"]
+    g = choice["gates"]
+    L = [
+        "# Twist joint: the result of record (read this first)", "",
+        "Generated by `package/scripts/twist_fit.py` from `package/data/twist_choice.json` (keys in brackets). Do not edit by hand.", "",
+        "## The answer", "",
+        f"- **Level: {lev}**, inside the rigid block (upper piece {res['levels'][lev]['upper_piece']}, lower piece {res['levels'][lev]['lower_piece']}). "
+        f"Runner-up: {ru['level']} [level_table].",
+        f"- **Axis**: through a point {rec['axis_point_level_local_ap_ml_mm'][0]:.1f} mm in front of the disc centre, along the disc's normal "
+        f"(top leaning back). The literature only says 'inside the vertebral body near its centre' (White and Panjabi); the body here is "
+        f"{2 * st['body_half_depth_mm']:.0f} mm deep (half-depth {st['body_half_depth_mm']:.1f} mm). The facet-arc centre ({st['arc_centre_ap_mm']:.1f} mm) "
+        f"is the nominal. Where the robot's single joint sits inside the body is a design choice; it was picked on a 2 mm grid by a rule written down "
+        f"first [recommended.axis_rule].",
+        f"- **Bearings**: two {b0['designation']}-2RS ({b0['id_mm']:g} x {b0['od_mm']:g} x {b0['width_mm']:g} mm), {rec['spacing_mm']:.0f} mm apart, "
+        f"static safety {rec['s0']:.2f} on loads x1.5 (need 1.5). Shaft: bought hollow hardened steel {rec['shaft']['od_mm']:g} mm, "
+        f"{rec['shaft']['bore_mm']:g} mm bore for the wiring; no lathe needed [recommended.shaft].",
+        f"- **Range**: {rec['range_each_way_deg']:g} deg each way, hard stop at {rec['stop_deg']:g} deg. Drive torque {rec['drive']['factored_torque_nm']:.0f} N m "
+        f"(x1.5), walking {rec['drive']['walking_torque_p95_nm']:.1f} N m [recommended.drive].",
+        f"- **Ribs**: {_ribnums(cr)} (both sides) cross the joint. They turn with the chest, and their heads are "
+        f"freed from the vertebra below ({sum(r['number'] for r in cr):.0f} mm3 of rib head cut in all). Ribs 11 and 12 stay with the lower piece and "
+        f"clear the chest side by {r0['rib_gate_mm']:.1f} mm at worst. Where the housing runs into a rib head on the same piece, the printed head is "
+        f"re-rooted on it (up to {r0['reroot_max_mm']:.1f} mm) [recommended.ribs].",
+        f"- **What shows**: nothing. The housing stays {rec['under_back_envelope_mm']:.0f} mm under the spinous/transverse envelope and "
+        f"{rec['skin_clearance_mm']:.0f} mm from the skin. It sticks out of the bone outline by up to {rec['departure_from_bone_mm']:.0f} mm, inside the cage "
+        f"({rec['cage_volume_ml']:.0f} mL of cage room).",
+        f"- **Column below**: kept from twisting by stop faces at the facets with replaceable UHMW pads ({at['recommended']}); up to "
+        f"{at['totals']['a_worst_uhmw_side_mm']:.0f} mm square; {at['totals']['a_play_each_way_deg']:.1f} deg of twist play each way over the whole column "
+        f"(round 2's open facets: 6.6 deg) [recommended.anti_twist_below].",
+        f"- **Gates**: G1 {_f(g['G1']['pass'])}, G3 {_f(g['G3']['pass'])} (flagged), G4 {_f(g['G4']['pass'])}, G5 {_f(g['G5']['pass'])}; "
+        f"promising {_f(g['promising']['pass'])} [gates].", "",
+        "## The pictures", "",
+        "- `recommended.png`: one page. Left the side cut, middle the back at full twist, right the top cut at the upper bearing, with five call-outs.",
+        f"- `{tag}_a-side.png`: side cut through the middle of the spine: shaft (blue), bearings (orange), sleeve (green), skin (grey line).",
+        f"- `{tag}_b-back.png`: from behind, as under the skin: blue = housing hidden under the bones; red would show (there is none).",
+        f"- `{tag}_c-top.png`: cuts across the spine at each bearing, with the ribs and the skin.",
+        f"- `{tag}_d-3q.png`: from behind, right and above, half the spine cut away.",
+        f"- `{_lv_tag(lev)}_e-twist-back.png`: from behind, neutral and at full twist, with the ribs: the step in the spinous row and which ribs turn.",
+        "- `<level>_overview.png` (one per level) and `comparison_levels.png`: the three candidate levels on the same footing.", "",
+        "## For Joe to decide", "",
+    ]
+    for i, q in enumerate(choice["for_joe"], 1):
+        L.append(f"{i}. {q['question']} Recommendation: {q['recommendation']}")
+    L += ["", "Details: `fit-tables.md` (this folder), `axis-derivation.md`, `../data/twist_design_tables.md`.", ""]
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def default_design():
@@ -1436,21 +2039,20 @@ def main(argv=None):
     ap.add_argument("--design")
     ap.add_argument("--make-provisional", action="store_true")
     ap.add_argument("--no-figures", action="store_true")
-    ap.add_argument("--no-sensitivity", action="store_true")
+    ap.add_argument("--quick", action="store_true", help="two axis points per level, no tilt check (iteration only)")
     ap.add_argument("--levels")
     a = ap.parse_args(argv)
     if not MESH.exists():
         sys.exit(f"meshes absent: {MESH}")
-    if a.make_provisional or not DESIGN_PROV.exists():
+    if a.make_provisional:
         DESIGN_PROV.write_text(json.dumps(make_provisional(Geo()), indent=1, sort_keys=True) + "\n", encoding="utf-8")
         print("wrote", DESIGN_PROV.relative_to(G))
-        if a.make_provisional:
-            return
+        return
     design = Path(a.design) if a.design else default_design()
-    res = run(design, levels=a.levels.split(",") if a.levels else None, sensitivity=not a.no_sensitivity, figures=not a.no_figures)
+    res = run(design, levels=a.levels.split(",") if a.levels else None, figures=not a.no_figures, quick=a.quick)
     print("design:", res["design_file"])
-    for r in res["ranking"]:
-        print(r)
+    for r in res["_choice"]["level_table"]:
+        print(r["rank"], r["level"], r["option"], r["axis_point_id"], "gates", r["fit_gates_pass"], "dep", r["departure_from_bone_mm"])
 
 
 if __name__ == "__main__":
