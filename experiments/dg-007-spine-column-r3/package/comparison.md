@@ -166,5 +166,5 @@ needs only stock bearings."
 | Ticket line | Result | Claim |
 |---|---|---|
 | "If no spring set fits and works, the fallback is memo 121's shape (5.4 deg worst redistribution) with stops" | Memo 121's shape assumed the ring, which does not fit. The buildable fallback is the column on its stops: 14.01 deg / 37.22 mm at hang lean 60, 2.6 times memo 121 | C6 |
-| "...and name the lever that would rescue the springs" | seven named, none pulled, none yet in `docs/levers.md` | C11 |
+| "...and name the lever that would rescue the springs" | seven named, none pulled, all in `docs/levers.md` | C11 |
 | "If no two-bearing shaft fits at any level, report the thin-section alternative" | a shaft fits at T8/9 and T7/8; the thin ring is the runner-up | C35, C36 |

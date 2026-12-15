@@ -39,7 +39,7 @@ Run from the repo root with the repo `.venv` (`python experiments/dg-007-spine-c
 
 Helper modules, not entry points: `r2path.py` (the one place that points at `r2/`: puts `r2/package/scripts` on `sys.path` and names the data, inputs and claims paths), `springlib.py` (spring column on round 2's solver), `meshlib.py`, `detail_geom.py`, `detail_parts.py`, `detail_route.py`, `detail_fit.py`, `detail_figs.py`, `detail_tables_md.py`.
 
-Determinism: steps 1 to 9 and 10a to 14 were run twice in this order at the join pass; the second run changed no file (sha256 over every file under the goal, `inputs/` excluded). Step 10 in full was not rerun at the join pass; its saved `twist_fit.json` is the input to 10a.
+Determinism: steps 1 to 9 and 10a to 14 were run twice in this order at the join pass; the second run changed no file (sha256 over every file under the goal, `inputs/` excluded). Step 10 in full was not rerun at the join pass; its saved `twist_fit.json` is the input to 10a. Athena's round 2 rerun on a different numpy reproduced every number but named a different hold where several stop-bound holds tie for the worst value; those labels are not part of any claim.
 
 ## Round 2, vendored
 

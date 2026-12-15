@@ -82,14 +82,13 @@ check: data/spring_set.json :: gates.G1.pass == true
 check: data/spring_set.json :: gates.G3.pass == true
 check: data/spring_set.json :: added_mass_g == 888.6
 
-C6: Without springs (stops only, buildable today) the column is bang-bang: 8 of 9 levels sit on a stop in every hold. `spring_fit3.py` -> `data/spring_set.json` `buildable_today.springs_off`: on round 2's basis `hang lean 60` gives 14.01 deg / 37.22 mm and the worst hold 20.39 deg / 45.45 mm (`hang lean 30`); in vivo `hang lean 60` gives 19.68 deg / 53.33 mm. The cable factor is 4.628, the lowest pivot load 2420 N (no lift-off), nod 1.767 deg at the governing load and 5.333 deg in walking unsealed, which fails the 1.0 deg walking bar. That is 2.6 times memo 121's 5.43 deg, which assumed the ring.
+C6: Without springs (stops only, buildable today) the column is bang-bang: 8 of 9 levels sit on a stop in every hold. `spring_fit3.py` -> `data/spring_set.json` `buildable_today.springs_off`: on round 2's basis `hang lean 60` gives 14.01 deg / 37.22 mm and the worst hold 20.39 deg / 45.45 mm (several stop-bound holds tie at this value, so the hold named in the json depends on the machine and is not part of this claim); in vivo `hang lean 60` gives 19.68 deg / 53.33 mm. The cable factor is 4.628, the lowest pivot load 2420 N (no lift-off), nod 1.767 deg at the governing load and 5.333 deg in walking unsealed, which fails the 1.0 deg walking bar. That is 2.6 times memo 121's 5.43 deg, which assumed the ring.
 check: data/spring_set.json :: buildable_today.springs_off.levels_on_stops.holds_max == 8
 check: len(data/spring_set.json :: levers_back_mm) == 9
 check: data/spring_set.json :: buildable_today.springs_off.round2_basis.hang_lean_60.redistribution_deg == 14.01
 check: data/spring_set.json :: buildable_today.springs_off.round2_basis.hang_lean_60.chest_shift_mm == 37.22
 check: data/spring_set.json :: buildable_today.springs_off.round2_basis.worst_redistribution_deg == 20.39
 check: data/spring_set.json :: buildable_today.springs_off.round2_basis.worst_chest_shift_mm == 45.45
-check: data/spring_set.json :: buildable_today.springs_off.round2_basis.worst_hold == "hang lean 30"
 check: data/spring_set.json :: buildable_today.springs_off.invivo_basis.hang_lean_60.redistribution_deg == 19.68
 check: data/spring_set.json :: buildable_today.springs_off.invivo_basis.hang_lean_60.chest_shift_mm == 53.33
 check: data/spring_set.json :: buildable_today.springs_off.round2_basis.cable_factor_min == 4.628
@@ -122,11 +121,10 @@ check: data/lead_column.json :: cases.ring_reference.round2_basis.g2.dead_band_d
 check: data/spring_set.json :: buildable_today.springs_off.round2_basis.g2_dead_band_deg == 3.815
 nocheck: 3.639 deg is the springs-off dead band of the run before the noise snap (not stored in any current json)
 
-C8: The stock springs that fit improve the shape, but not to the reference. `spring_fit3.py` -> `data/spring_set.json` `fallback.best_buildable`: on round 2's basis `hang lean 60` gives 11.07 deg / 27.94 mm and the worst hold 14.63 deg (`hang lean 30`) / 28.62 mm (`side lean 45`); in vivo `hang lean 60` gives 16.04 deg / 44.07 mm. At most 4 levels sit on a stop in any hold. The cable factor is 5.099; the lowest pivot load 610.1 N (no lift-off). Nod is 0.3876 deg governing and 0.1881 deg walking unsealed, but 1.736 deg walking sealed (fails 1.0). The G2 dead band is 0.07734 deg (fails the `1e-6` deg bar). The worst unloaded share error is 300 % on round 2's basis and 515.6 % in vivo, against 25 %.
+C8: The stock springs that fit improve the shape, but not to the reference. `spring_fit3.py` -> `data/spring_set.json` `fallback.best_buildable`: on round 2's basis `hang lean 60` gives 11.07 deg / 27.94 mm and the worst hold 14.63 deg (several stop-bound holds tie, so the hold named in the json depends on the machine and is not part of this claim) / 28.62 mm (`side lean 45`); in vivo `hang lean 60` gives 16.04 deg / 44.07 mm. At most 4 levels sit on a stop in any hold. The cable factor is 5.099; the lowest pivot load 610.1 N (no lift-off). Nod is 0.3876 deg governing and 0.1881 deg walking unsealed, but 1.736 deg walking sealed (fails 1.0). The G2 dead band is 0.07734 deg (fails the `1e-6` deg bar). The worst unloaded share error is 300 % on round 2's basis and 515.6 % in vivo, against 25 %.
 check: data/spring_set.json :: fallback.best_buildable.hang_lean_60.redistribution_deg == 11.07
 check: data/spring_set.json :: fallback.best_buildable.hang_lean_60.chest_shift_mm == 27.94
 check: data/spring_set.json :: fallback.best_buildable.worst_redistribution_deg == 14.63
-check: data/spring_set.json :: fallback.best_buildable.worst_hold == "hang lean 30"
 check: data/spring_set.json :: fallback.best_buildable.worst_chest_shift_mm == 28.62
 check: data/spring_set.json :: fallback.best_buildable.worst_chest_hold == "side lean 45"
 check: data/spring_set.json :: results.best_buildable.invivo_basis.hang_lean_60.redistribution_deg == 16.04
@@ -173,7 +171,7 @@ check: data/spring_set.json :: pivot_by_arrangement.canal.largest_spring_axial_n
 check: data/spring_set.json :: pivot_by_arrangement.canal.highest_N_pivot_n == 4352
 check: data/spring_set.json :: hypothetical.couple_required_rates_1200.buildable == false
 
-C11: Seven levers could relax the fit; none is pulled. `spring_fit3.py` -> `data/spring_set.json` `levers_named`, each with what it buys and what it costs: a third column of outriggers for the lumbar forward-back units; custom-wound springs; zero-breakaway opposed pairs (share error 126 % with the stock preloads, 26 % with none, on round 2's basis); a smaller lumbar flexion range (spring energy scales with rate times range squared); a bell crank per unit that turns the stack across the column (front stacks now over by 19 to 40 mm opposed, 3 to 17 mm push-pull, C9; costs a crank, two pins and a bearing per unit and play at reversal); non-stock canal discs under 12.5 mm across; and accepting a breakaway with one stack in a push-pull cage (side pairs then fit at five levels and front units alone at two, at the cost of a breakaway step at zero). All seven are new from this round and none is yet in `docs/levers.md`.
+C11: Seven levers could relax the fit; none is pulled. `spring_fit3.py` -> `data/spring_set.json` `levers_named`, each with what it buys and what it costs: a third column of outriggers for the lumbar forward-back units; custom-wound springs; zero-breakaway opposed pairs (share error 126 % with the stock preloads, 26 % with none, on round 2's basis); a smaller lumbar flexion range (spring energy scales with rate times range squared); a bell crank per unit that turns the stack across the column (front stacks now over by 19 to 40 mm opposed, 3 to 17 mm push-pull, C9; costs a crank, two pins and a bearing per unit and play at reversal); non-stock canal discs under 12.5 mm across; and accepting a breakaway with one stack in a push-pull cage (side pairs then fit at five levels and front units alone at two, at the cost of a breakaway step at zero). All seven are new from this round; they were added to `docs/levers.md` at the report step, with the junction range and twist housing levers.
 check: len(data/spring_set.json :: levers_named) == 7
 check: data/spring_set.json :: levers_named[4].numbers.lumbar_front_len_over_opposed_mm[0] == 19
 check: data/spring_set.json :: levers_named[4].numbers.lumbar_front_len_over_opposed_mm[1] == 40

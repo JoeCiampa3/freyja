@@ -473,7 +473,7 @@ is chosen.
 7. Accepting a breakaway with one stack in a push-pull cage (C11).
 
 Ideas outside this goal, not computed: a second driven cable segment, or a kinematic coupling between neighbouring levels in place
-of springs (`ideas.md`, no claim). None of the seven is yet in `docs/levers.md` (C11).
+of springs (`ideas.md`, no claim). The seven are in `docs/levers.md` (C11).
 
 ## 9. How the column behaves under load
 
