@@ -10,3 +10,5 @@ done_when:
   type: manual
 ---
 adr-0019 D2 says CFRP needs a method of its own before it is used, and adr-0006 D2(f) holds composite checks until it exists. Recorded as an amendment to adr-0019, so a decision criterion cannot read it; manual, Joe signs off. It comes before the recipe because it decides which properties the coupons must measure.
+
+Roadmap pass 2 (memo 125, approved by Joe 2026-12-15): the method also covers forged carbon (rm.v1-forged-carbon-qualified): nearly isotropic, with more scatter than a laminate, so its allowables need their own basis.

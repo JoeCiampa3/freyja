@@ -4,7 +4,7 @@ id: rm.v1-power-budget
 title: "Power and energy budget for the acceptance trial recorded: per-joint peak and continuous electrical power, compute and sensing load, trial duration and margin"
 short: Power budget
 parent: rm.v1-metabolic
-blocked_by: [rm.v1-stage2-closed, rm.v1-actuator-sizing-method, rm.v1-power-architecture]
+blocked_by: [rm.v1-walk-load-basis, rm.v1-actuator-sizing-method, rm.v1-power-architecture]
 estimate_days: 1.5
 tags: ["region:whole-body", "phase:spec"]
 done_when:

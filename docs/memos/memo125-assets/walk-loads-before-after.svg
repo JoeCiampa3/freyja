@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="sans-serif" font-size="12" fill="#222">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"/></marker></defs>
+<rect width="760" height="330" fill="#fff"/>
+<text x="20" y="22" font-size="15" font-weight="600">What the actuator maps wait on, before and after roadmap pass 2</text>
+<text x="20" y="50" font-weight="600">Before: Stage 2 (dataset)</text>
+<rect x="20" y="62" width="160" height="34" rx="6" fill="#eee" stroke="#999"/><text x="30" y="83">5 records (done)</text>
+<rect x="20" y="104" width="160" height="34" rx="6" fill="#f8ead0" stroke="#999"/><text x="30" y="125">toe-in-model (unsigned)</text>
+<rect x="20" y="146" width="160" height="34" rx="6" fill="#f8ead0" stroke="#999"/><text x="30" y="167">ROM gaps (1 of 9 left)</text>
+<rect x="20" y="188" width="160" height="34" rx="6" fill="#f8ead0" stroke="#999"/><text x="30" y="209">knee basis (method A?)</text>
+<rect x="20" y="230" width="160" height="34" rx="6" fill="#eee" stroke="#999"/><text x="30" y="251">dataset gait 0.5 (done)</text>
+<rect x="220" y="140" width="165" height="46" rx="6" fill="#f6d6d6" stroke="#999"/><text x="232" y="160" font-weight="600">stage2-closed</text><text x="232" y="176">tag the repo (never made)</text>
+<g stroke="#777" stroke-width="1.5" marker-end="url(#ah)"><line x1="180" y1="79" x2="220" y2="150"/><line x1="180" y1="121" x2="220" y2="157"/><line x1="180" y1="163" x2="220" y2="163"/><line x1="180" y1="205" x2="220" y2="170"/><line x1="180" y1="247" x2="220" y2="178"/></g>
+<text x="400" y="50" font-weight="600">After: prototype controller</text>
+<rect x="400" y="62" width="150" height="34" rx="6" fill="#d9e8f6" stroke="#999"/><text x="410" y="83">1 harness, 2 stand</text>
+<rect x="400" y="104" width="150" height="34" rx="6" fill="#d9e8f6" stroke="#999"/><text x="410" y="125">3 step, 4 walk 0.5</text>
+<rect x="400" y="146" width="150" height="34" rx="6" fill="#d9e8f6" stroke="#999"/><text x="410" y="167">5 walk 1.4 m/s</text>
+<rect x="400" y="206" width="150" height="46" rx="6" fill="#d8eedd" stroke="#999"/><text x="410" y="226">controller-walk-loads</text><text x="410" y="242">lc files, 0.5 and 1.4</text>
+<rect x="590" y="206" width="150" height="46" rx="6" fill="#d8eedd" stroke="#999"/><text x="600" y="226" font-weight="600">walk-load-basis</text><text x="600" y="242">record 0054</text>
+<g stroke="#777" stroke-width="1.5" marker-end="url(#ah)"><line x1="475" y1="96" x2="475" y2="104"/><line x1="475" y1="138" x2="475" y2="146"/><line x1="475" y1="180" x2="475" y2="206"/><line x1="550" y1="229" x2="590" y2="229"/><line x1="285" y1="186" x2="285" y2="278"/><line x1="665" y1="252" x2="665" y2="278"/></g>
+<rect x="220" y="278" width="520" height="40" rx="6" fill="#f2f2f2" stroke="#999"/><text x="232" y="302">8 waiting nodes: 4 actuator maps, 2 selections, power budget, task loads</text>
+</svg>
