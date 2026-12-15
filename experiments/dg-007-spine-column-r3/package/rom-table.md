@@ -190,7 +190,7 @@ Human: Crosbie 1997 Table 2, 108 adults at 1.3 m/s, peak-to-peak over the gait c
 | fe | 2.5 (1.5) | 3.5 (2.0) | 3.5 (1.5) | counter_rotate 16.77 (14.39); first_harmonic median 16.77 (14.39); hold_pitch 18.12 (15.72) | forward 33.2 / back 8.0 |
 | ar | 4.0 (2.5) | 4.5 (2.0) | 4.0 (2.5) | counter_rotate 12.68 (7.49); first_harmonic median 13.87 (8.01); hold_pitch 12.69 (7.51) | 4.0 (high 7.6) + block joint |
 
-- Thorax-to-pelvis twist in walking, round 2's figure (fetch-summary): 7.7 deg each way at 1.4 m/s, 7.2 deg each way at 1.41 m/s self-selected.
+- Thorax-to-pelvis twist in walking, round 2's figure (fetch-summary): 7.65 deg each way at 1.4 m/s, 7.2 deg each way at 1.41 m/s self-selected.
 - V1 covers the model's side-bend p95 (8.92 deg): yes. V1's free levels alone cover the model's twist p95 (13.87 deg): no (criterion: `walking.v1.criterion`).
 - The model's lumbosacral forward peak may include a standing lean, so the forward comparison is indicative only.
 

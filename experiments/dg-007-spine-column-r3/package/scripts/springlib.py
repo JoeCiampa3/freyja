@@ -355,6 +355,10 @@ class SpringColumn(C.Column):
     def reference(self):
         """Standing state, every tension at its preload, D = 0: levels decouple; per level a 1-D monotone solve with the breakaway."""
         net = self.m_st - self.T0 @ self.lev
+        # a net standing moment that is float noise (the side axis: equal side preloads on mirrored levers cancel to ~1e-13 N mm) is
+        # zero: otherwise its sign alone would put a level with no stiffness on one stop or the other (found by the page check, join pass)
+        net_scale = np.abs(self.m_st) + np.abs(self.T0) @ np.abs(self.lev) + 1.0
+        net = np.where(np.abs(net) <= 1e-9 * net_scale, 0.0, net)
         th = np.zeros(self.n)
         side = np.ones(self.n)
         N = float(self.T0.sum())

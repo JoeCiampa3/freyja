@@ -1641,6 +1641,23 @@
     "pass": true,
     "worst_margin_mm": 0.0
    },
+   "stop_pads_vs_back_bosses": {
+    "criterion": "spinous stop pad backing square clear of the back tendon bosses (bush + print wall) in plan on the disc mid-plane (pads.plan_clearance_spinous_to_back_bosses); an overlap fails until the CAD shows the two at different heights",
+    "largest_overlap_mm": 2.0903,
+    "levels_overlapping": [
+     "T9/10",
+     "T10/11",
+     "T11/12",
+     "T12/L1",
+     "L2/3",
+     "L3/4",
+     "L4/5",
+     "L5/S1"
+    ],
+    "n_levels": 9,
+    "n_overlapping": 8,
+    "pass": false
+   },
    "tendon_bosses": {
     "criterion": "bush + 1.5 mm wall within the 10 mm route allowance round the bone, 3D distance from T8..sacrum (memo 115 grown bone)",
     "largest_protrusion_endplates_mm": 17.1803,
@@ -1800,17 +1817,19 @@
    },
    "centre_tube": {
     "criterion": "16 x 13: stress <= yield / 1.5 and Euler >= 3 at peak + 1.6 kN",
-    "euler_margin": 1913.3126,
+    "euler_margin": 2783.3327,
     "limit_mpa": 184.0,
     "pass": true,
     "stress_mpa": 68.9275
    },
    "end_plates": {
-    "criterion": "Kirchhoff stress at peak + 1.6 kN <= yield / 1.5 (6061-T6 typical yield, materials.json)",
-    "limit_mpa": 184.0,
+    "criterion": "Kirchhoff stress at peak + 1.6 kN <= yield / 1.5 (6061-T6 minimum-spec yield, materials.json)",
+    "limit_mpa": 160.0,
+    "limit_typical_yield_mpa": 184.0,
     "pass": true,
-    "stress_mpa": 169.6516,
-    "thickness_mm": 4.0
+    "stress_mpa": 108.577,
+    "thickness_mm": 5.0,
+    "yield_basis": "min_spec"
    },
    "mouth_print_bearing": {
     "bush": "8 OD x 5 mm",
@@ -2897,8 +2916,8 @@
  },
  "parts": {
   "all_total": 259,
-  "bought_total": 152,
-  "made_in_house_total": 107,
+  "bought_total": 150,
+  "made_in_house_total": 109,
   "rows": [
    {
     "count": 8,
@@ -2929,19 +2948,22 @@
     "process": "milled on the DMC2"
    },
    {
-    "count": 8,
+    "count": 6,
     "material": "6061-T6 tube",
     "part": "centre tube 16 x 13",
     "per_level": null,
     "process": "bought stock, cut to length and faced on the DMC2"
    },
    {
-    "count": 0,
+    "count": 2,
     "material": "6061-T6",
     "part": "one-piece core spool (where the tube is under 3 mm)",
     "per_level": null,
     "process": "milled on the DMC2",
-    "where": []
+    "where": [
+     "T10",
+     "T11"
+    ]
    },
    {
     "count": 48,
@@ -3900,8 +3922,17 @@
  },
  "plate_choice": {
   "material": "al_6061_t6",
-  "rule": "[design] the thinnest of 4/5/6 mm in 6061-T6 passing yield / 1.5 at peak + 1.6 kN at every level",
-  "thickness_mm": 4.0
+  "one_piece_spool_vertebrae": [
+   "T10",
+   "T11"
+  ],
+  "recommendation": "5 mm 6061-T6 end plates; T10 and T11 leave under 3 mm of centre tube between their plates, so their plates and tube are one milled spool. 4 mm passes only on the typical yield (not a design value); the minimum-spec yield is tagged unsourced in materials.json, so the choice rests on that value",
+  "rule": "[design] the thinnest of 4/5/6 mm in 6061-T6 passing yield / 1.5 at peak + 1.6 kN at every level, on the minimum-spec yield (materials.json yield_mpa_min_spec) when it is given; the typical yield is not a design value",
+  "thickness_mm": 5.0,
+  "thickness_on_min_spec_yield_mm": 5.0,
+  "thickness_on_typical_yield_mm": 4.0,
+  "yield_basis": "min_spec",
+  "yield_min_spec_tag": "unsourced"
  },
  "plates": {
   "materials": {
@@ -8378,7 +8409,7 @@
      "peak_mpa": 20.9265,
      "standing_mpa": 14.1443
     },
-    "radius_there_mm": 50.8237,
+    "radius_there_mm": 31.2348,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      16.0,
@@ -8422,7 +8453,7 @@
      "peak_mpa": 18.1259,
      "standing_mpa": 12.6616
     },
-    "radius_there_mm": 23.8797,
+    "radius_there_mm": 0.0,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      16.0,
@@ -8466,7 +8497,7 @@
      "peak_mpa": 20.9265,
      "standing_mpa": 14.1443
     },
-    "radius_there_mm": 53.1996,
+    "radius_there_mm": 55.0236,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      16.0,
@@ -8488,7 +8519,7 @@
      "peak_mpa": 20.9265,
      "standing_mpa": 14.1443
     },
-    "radius_there_mm": 94.4417,
+    "radius_there_mm": 93.4551,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      16.0,
@@ -8510,7 +8541,7 @@
      "peak_mpa": 24.8969,
      "standing_mpa": 16.1585
     },
-    "radius_there_mm": 89.0114,
+    "radius_there_mm": 89.2255,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      16.0,
@@ -8532,7 +8563,7 @@
      "peak_mpa": 24.8969,
      "standing_mpa": 16.1585
     },
-    "radius_there_mm": 94.4417,
+    "radius_there_mm": 93.4551,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      16.0,
@@ -8554,7 +8585,7 @@
      "peak_mpa": 18.1259,
      "standing_mpa": 12.6616
     },
-    "radius_there_mm": 37.4757,
+    "radius_there_mm": 0.0,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      18.0,
@@ -8598,7 +8629,7 @@
      "peak_mpa": 20.9265,
      "standing_mpa": 14.1443
     },
-    "radius_there_mm": 89.0805,
+    "radius_there_mm": 89.2255,
     "sheaf_d_mm": 12.0,
     "tube_mm": [
      18.0,
@@ -8690,28 +8721,28 @@
      "levels_failing": [],
      "per_level_pose_mm": {
       "L1/2": {
-       "back": 96.0035,
-       "back_side": 96.1652,
-       "forward": 203.7116,
-       "forward_side": 180.2908,
-       "rest": 121.0701,
-       "side": 117.7631
+       "back": 94.8938,
+       "back_side": 98.1828,
+       "forward": 207.9843,
+       "forward_side": 184.0723,
+       "rest": 123.6362,
+       "side": 120.2591
       },
       "L2/3": {
-       "back": 164.6843,
-       "back_side": 142.1983,
-       "forward": 1991.8213,
-       "forward_side": 291.5148,
-       "rest": 215.0159,
-       "side": 172.8466
+       "back": 165.7084,
+       "back_side": 143.0827,
+       "forward": 2004.6177,
+       "forward_side": 293.3876,
+       "rest": 216.3973,
+       "side": 173.9215
       },
       "L3/4": {
-       "back": 384.9354,
-       "back_side": 310.1206,
-       "forward": 263.1357,
-       "forward_side": 232.2062,
-       "rest": 459.5457,
-       "side": 355.0045
+       "back": 393.5437,
+       "back_side": 317.0558,
+       "forward": 269.0202,
+       "forward_side": 237.399,
+       "rest": 469.8225,
+       "side": 362.9435
       },
       "L4/5": {
        "back": 340.4946,
@@ -8722,56 +8753,56 @@
        "side": 299.7264
       },
       "L5/S1": {
-       "back": 166.6056,
-       "back_side": 166.2848,
-       "forward": 778.9624,
-       "forward_side": 623.9915,
-       "rest": 296.1225,
-       "side": 293.328
+       "back": 171.269,
+       "back_side": 170.9392,
+       "forward": 800.7658,
+       "forward_side": 641.4573,
+       "rest": 304.4111,
+       "side": 301.5383
       },
       "T10/11": {
-       "back": 619.1397,
-       "back_side": 474.7284,
-       "forward": 1597.9324,
-       "forward_side": 671.52,
-       "rest": 1199.688,
-       "side": 621.849
+       "back": 639.4528,
+       "back_side": 490.3035,
+       "forward": 1650.3583,
+       "forward_side": 693.5515,
+       "rest": 1239.048,
+       "side": 642.251
       },
       "T11/12": {
-       "back": 1778.0522,
-       "back_side": 1283.3715,
-       "forward": 464.7435,
-       "forward_side": 444.2921,
-       "rest": 1007.9278,
-       "side": 907.1558
+       "back": 1835.4515,
+       "back_side": 1324.8015,
+       "forward": 479.7464,
+       "forward_side": 458.6347,
+       "rest": 1040.4659,
+       "side": 936.4407
       },
       "T12/L1": {
-       "back": 782.1619,
-       "back_side": 529.1858,
-       "forward": 932.5159,
-       "forward_side": 561.5941,
-       "rest": 2518.7906,
-       "side": 693.3416
+       "back": 795.5291,
+       "back_side": 538.2296,
+       "forward": 948.4527,
+       "forward_side": 571.1918,
+       "rest": 2561.8369,
+       "side": 705.1909
       },
       "T9/10": {
-       "back": 517.7664,
-       "back_side": 344.6472,
-       "forward": 401.5658,
-       "forward_side": 299.902,
-       "rest": 519.5809,
-       "side": 345.7813
+       "back": 535.0736,
+       "back_side": 356.1677,
+       "forward": 414.9888,
+       "forward_side": 309.9267,
+       "rest": 536.9488,
+       "side": 357.3396
       }
      },
      "r_min_by_level_mm": {
-      "L1/2": 96.0035,
-      "L2/3": 142.1983,
-      "L3/4": 232.2062,
+      "L1/2": 94.8938,
+      "L2/3": 143.0827,
+      "L3/4": 237.399,
       "L4/5": 190.5394,
-      "L5/S1": 166.2848,
-      "T10/11": 474.7284,
-      "T11/12": 444.2921,
-      "T12/L1": 529.1858,
-      "T9/10": 299.902
+      "L5/S1": 170.9392,
+      "T10/11": 490.3035,
+      "T11/12": 458.6347,
+      "T12/L1": 538.2296,
+      "T9/10": 309.9267
      }
     },
     "r2_geometry": {
@@ -8790,28 +8821,28 @@
      "levels_failing": [],
      "per_level_pose_mm": {
       "L1/2": {
-       "back": 96.0035,
-       "back_side": 96.1652,
-       "forward": 203.7116,
-       "forward_side": 180.2908,
-       "rest": 121.0701,
-       "side": 117.7631
+       "back": 94.8938,
+       "back_side": 98.1828,
+       "forward": 207.9843,
+       "forward_side": 184.0723,
+       "rest": 123.6362,
+       "side": 120.2591
       },
       "L2/3": {
-       "back": 164.6843,
-       "back_side": 142.1983,
-       "forward": 1991.8213,
-       "forward_side": 291.5148,
-       "rest": 215.0159,
-       "side": 172.8466
+       "back": 165.7084,
+       "back_side": 143.0827,
+       "forward": 2004.6177,
+       "forward_side": 293.3876,
+       "rest": 216.3973,
+       "side": 173.9215
       },
       "L3/4": {
-       "back": 384.9354,
-       "back_side": 310.1206,
-       "forward": 263.1357,
-       "forward_side": 232.2062,
-       "rest": 459.5457,
-       "side": 355.0045
+       "back": 393.5437,
+       "back_side": 317.0558,
+       "forward": 269.0202,
+       "forward_side": 237.399,
+       "rest": 469.8225,
+       "side": 362.9435
       },
       "L4/5": {
        "back": 340.4946,
@@ -8822,56 +8853,56 @@
        "side": 299.7264
       },
       "L5/S1": {
-       "back": 166.6056,
-       "back_side": 166.2848,
-       "forward": 778.9624,
-       "forward_side": 623.9915,
-       "rest": 296.1225,
-       "side": 293.328
+       "back": 171.269,
+       "back_side": 170.9392,
+       "forward": 800.7658,
+       "forward_side": 641.4573,
+       "rest": 304.4111,
+       "side": 301.5383
       },
       "T10/11": {
-       "back": 619.1397,
-       "back_side": 474.7284,
-       "forward": 1597.9324,
-       "forward_side": 671.52,
-       "rest": 1199.688,
-       "side": 621.849
+       "back": 639.4528,
+       "back_side": 490.3035,
+       "forward": 1650.3583,
+       "forward_side": 693.5515,
+       "rest": 1239.048,
+       "side": 642.251
       },
       "T11/12": {
-       "back": 1778.0522,
-       "back_side": 1283.3715,
-       "forward": 464.7435,
-       "forward_side": 444.2921,
-       "rest": 1007.9278,
-       "side": 907.1558
+       "back": 1835.4515,
+       "back_side": 1324.8015,
+       "forward": 479.7464,
+       "forward_side": 458.6347,
+       "rest": 1040.4659,
+       "side": 936.4407
       },
       "T12/L1": {
-       "back": 782.1619,
-       "back_side": 529.1858,
-       "forward": 932.5159,
-       "forward_side": 561.5941,
-       "rest": 2518.7906,
-       "side": 693.3416
+       "back": 795.5291,
+       "back_side": 538.2296,
+       "forward": 948.4527,
+       "forward_side": 571.1918,
+       "rest": 2561.8369,
+       "side": 705.1909
       },
       "T9/10": {
-       "back": 517.7664,
-       "back_side": 344.6472,
-       "forward": 401.5658,
-       "forward_side": 299.902,
-       "rest": 519.5809,
-       "side": 345.7813
+       "back": 535.0736,
+       "back_side": 356.1677,
+       "forward": 414.9888,
+       "forward_side": 309.9267,
+       "rest": 536.9488,
+       "side": 357.3396
       }
      },
      "r_min_by_level_mm": {
-      "L1/2": 96.0035,
-      "L2/3": 142.1983,
-      "L3/4": 232.2062,
+      "L1/2": 94.8938,
+      "L2/3": 143.0827,
+      "L3/4": 237.399,
       "L4/5": 190.5394,
-      "L5/S1": 166.2848,
-      "T10/11": 474.7284,
-      "T11/12": 444.2921,
-      "T12/L1": 529.1858,
-      "T9/10": 299.902
+      "L5/S1": 170.9392,
+      "T10/11": 490.3035,
+      "T11/12": 458.6347,
+      "T12/L1": 538.2296,
+      "T9/10": 309.9267
      }
     }
    },
@@ -8892,12 +8923,12 @@
      "levels_failing": [],
      "per_level_pose_mm": {
       "L1/2": {
-       "back": 96.0235,
-       "back_side": 96.1652,
-       "forward": 203.7116,
-       "forward_side": 180.2908,
-       "rest": 121.0701,
-       "side": 117.7631
+       "back": 96.9002,
+       "back_side": 97.0432,
+       "forward": 205.527,
+       "forward_side": 181.8976,
+       "rest": 122.1755,
+       "side": 118.8383
       },
       "L2/3": {
        "back": 164.6843,
@@ -8908,12 +8939,12 @@
        "side": 172.8466
       },
       "L3/4": {
-       "back": 384.9354,
-       "back_side": 310.1206,
-       "forward": 263.1357,
-       "forward_side": 232.2062,
-       "rest": 459.5457,
-       "side": 355.0045
+       "back": 389.3537,
+       "back_side": 313.6802,
+       "forward": 266.156,
+       "forward_side": 234.8715,
+       "rest": 464.8204,
+       "side": 359.0793
       },
       "L4/5": {
        "back": 340.4946,
@@ -8924,56 +8955,56 @@
        "side": 299.7264
       },
       "L5/S1": {
-       "back": 164.8291,
-       "back_side": 164.5117,
-       "forward": 770.6562,
-       "forward_side": 617.3378,
-       "rest": 292.9649,
-       "side": 290.2002
+       "back": 169.4926,
+       "back_side": 169.1663,
+       "forward": 792.4605,
+       "forward_side": 634.8043,
+       "rest": 301.2538,
+       "side": 298.4109
       },
       "T10/11": {
-       "back": 611.5592,
-       "back_side": 468.916,
-       "forward": 1578.368,
-       "forward_side": 663.2981,
-       "rest": 1184.9995,
-       "side": 614.2354
+       "back": 631.8684,
+       "back_side": 484.4882,
+       "forward": 1630.7838,
+       "forward_side": 685.3255,
+       "rest": 1224.352,
+       "side": 634.6334
       },
       "T11/12": {
-       "back": 1755.8935,
-       "back_side": 1267.3777,
-       "forward": 458.9517,
-       "forward_side": 438.7551,
-       "rest": 995.3667,
-       "side": 895.8505
+       "back": 1813.2818,
+       "back_side": 1308.7997,
+       "forward": 473.9517,
+       "forward_side": 453.0951,
+       "rest": 1027.8985,
+       "side": 925.1298
       },
       "T12/L1": {
-       "back": 782.1619,
-       "back_side": 529.1858,
-       "forward": 932.5159,
-       "forward_side": 561.5941,
-       "rest": 2518.7906,
-       "side": 693.3416
+       "back": 785.9874,
+       "back_side": 531.774,
+       "forward": 937.0768,
+       "forward_side": 564.3408,
+       "rest": 2531.1098,
+       "side": 696.7327
       },
       "T9/10": {
-       "back": 511.0883,
-       "back_side": 340.1075,
-       "forward": 396.3864,
-       "forward_side": 295.9517,
-       "rest": 512.8794,
-       "side": 341.2267
+       "back": 528.392,
+       "back_side": 351.6286,
+       "forward": 409.8067,
+       "forward_side": 305.977,
+       "rest": 530.2438,
+       "side": 352.7857
       }
      },
      "r_min_by_level_mm": {
-      "L1/2": 96.0235,
+      "L1/2": 96.9002,
       "L2/3": 142.1983,
-      "L3/4": 232.2062,
+      "L3/4": 234.8715,
       "L4/5": 190.5394,
-      "L5/S1": 164.5117,
-      "T10/11": 468.916,
-      "T11/12": 438.7551,
-      "T12/L1": 529.1858,
-      "T9/10": 295.9517
+      "L5/S1": 169.1663,
+      "T10/11": 484.4882,
+      "T11/12": 453.0951,
+      "T12/L1": 531.774,
+      "T9/10": 305.977
      }
     },
     "r2_geometry": {
@@ -8999,86 +9030,86 @@
       "L1/2": {
        "back": 0.0,
        "back_side": 0.0,
-       "forward": 154.0221,
-       "forward_side": 88.3185,
+       "forward": 148.6465,
+       "forward_side": 87.7084,
        "rest": 0.0,
        "side": 0.0
       },
       "L2/3": {
-       "back": 0.0,
+       "back": 51.6745,
        "back_side": 0.0,
-       "forward": 1991.8213,
-       "forward_side": 291.5148,
-       "rest": 126.278,
-       "side": 50.5229
+       "forward": 2004.6177,
+       "forward_side": 293.3876,
+       "rest": 139.614,
+       "side": 60.099
       },
       "L3/4": {
-       "back": 384.9354,
-       "back_side": 310.1206,
-       "forward": 263.1357,
-       "forward_side": 175.6036,
-       "rest": 459.5457,
-       "side": 355.0045
+       "back": 393.5437,
+       "back_side": 317.0558,
+       "forward": 269.0202,
+       "forward_side": 188.9583,
+       "rest": 469.8225,
+       "side": 362.9435
       },
       "L4/5": {
        "back": 340.4946,
-       "back_side": 241.6173,
-       "forward": 130.8061,
-       "forward_side": 69.4409,
+       "back_side": 242.3703,
+       "forward": 133.2107,
+       "forward_side": 72.0804,
        "rest": 507.8795,
        "side": 299.7264
       },
       "L5/S1": {
        "back": 0.0,
        "back_side": 0.0,
-       "forward": 778.9624,
-       "forward_side": 623.9915,
-       "rest": 296.1225,
-       "side": 293.328
+       "forward": 800.7658,
+       "forward_side": 641.4573,
+       "rest": 304.4111,
+       "side": 301.5383
       },
       "T10/11": {
-       "back": 619.1397,
-       "back_side": 474.7284,
-       "forward": 1597.9324,
-       "forward_side": 671.52,
-       "rest": 1199.688,
-       "side": 621.849
+       "back": 639.4528,
+       "back_side": 490.3035,
+       "forward": 1650.3583,
+       "forward_side": 693.5515,
+       "rest": 1239.048,
+       "side": 642.251
       },
       "T11/12": {
-       "back": 1778.0522,
-       "back_side": 1283.3715,
-       "forward": 464.7435,
-       "forward_side": 444.2921,
-       "rest": 1007.9278,
-       "side": 907.1558
+       "back": 1835.4515,
+       "back_side": 1324.8015,
+       "forward": 479.7464,
+       "forward_side": 458.6347,
+       "rest": 1040.4659,
+       "side": 936.4407
       },
       "T12/L1": {
-       "back": 782.1619,
-       "back_side": 529.1858,
-       "forward": 932.5159,
-       "forward_side": 561.5941,
-       "rest": 2518.7906,
-       "side": 693.3416
+       "back": 795.5291,
+       "back_side": 538.2296,
+       "forward": 948.4527,
+       "forward_side": 571.1918,
+       "rest": 2561.8369,
+       "side": 705.1909
       },
       "T9/10": {
-       "back": 517.7664,
-       "back_side": 344.6472,
-       "forward": 401.5658,
-       "forward_side": 299.902,
-       "rest": 519.5809,
-       "side": 345.7813
+       "back": 535.0736,
+       "back_side": 356.1677,
+       "forward": 414.9888,
+       "forward_side": 309.9267,
+       "rest": 536.9488,
+       "side": 357.3396
       }
      },
      "r_min_by_level_mm": {
       "L1/2": 0.0,
       "L2/3": 0.0,
-      "L3/4": 175.6036,
-      "L4/5": 69.4409,
+      "L3/4": 188.9583,
+      "L4/5": 72.0804,
       "L5/S1": 0.0,
-      "T10/11": 474.7284,
-      "T11/12": 444.2921,
-      "T12/L1": 529.1858,
-      "T9/10": 299.902
+      "T10/11": 490.3035,
+      "T11/12": 458.6347,
+      "T12/L1": 538.2296,
+      "T9/10": 309.9267
      }
     }
    },
@@ -9099,28 +9130,28 @@
      "levels_failing": [],
      "per_level_pose_mm": {
       "L1/2": {
-       "back": 96.0235,
-       "back_side": 96.1652,
-       "forward": 203.7116,
-       "forward_side": 180.2908,
-       "rest": 121.0701,
-       "side": 117.7631
+       "back": 98.0587,
+       "back_side": 98.1828,
+       "forward": 207.9843,
+       "forward_side": 184.0723,
+       "rest": 123.6362,
+       "side": 120.2591
       },
       "L2/3": {
-       "back": 164.6843,
-       "back_side": 142.1983,
-       "forward": 1991.8213,
-       "forward_side": 291.5148,
-       "rest": 215.0159,
-       "side": 172.8466
+       "back": 165.7084,
+       "back_side": 143.0827,
+       "forward": 2004.6177,
+       "forward_side": 293.3876,
+       "rest": 216.3973,
+       "side": 173.9215
       },
       "L3/4": {
-       "back": 384.9354,
-       "back_side": 310.1206,
-       "forward": 263.1357,
-       "forward_side": 232.2062,
-       "rest": 459.5457,
-       "side": 355.0045
+       "back": 393.5437,
+       "back_side": 317.0558,
+       "forward": 269.0202,
+       "forward_side": 237.399,
+       "rest": 469.8225,
+       "side": 362.9435
       },
       "L4/5": {
        "back": 340.4946,
@@ -9131,56 +9162,56 @@
        "side": 299.7264
       },
       "L5/S1": {
-       "back": 166.6056,
-       "back_side": 166.2848,
-       "forward": 778.9624,
-       "forward_side": 623.9915,
-       "rest": 296.1225,
-       "side": 293.328
+       "back": 171.269,
+       "back_side": 170.9392,
+       "forward": 800.7658,
+       "forward_side": 641.4573,
+       "rest": 304.4111,
+       "side": 301.5383
       },
       "T10/11": {
-       "back": 619.1397,
-       "back_side": 474.7284,
-       "forward": 1597.9324,
-       "forward_side": 671.52,
-       "rest": 1199.688,
-       "side": 621.849
+       "back": 639.4528,
+       "back_side": 490.3035,
+       "forward": 1650.3583,
+       "forward_side": 693.5515,
+       "rest": 1239.048,
+       "side": 642.251
       },
       "T11/12": {
-       "back": 1778.0522,
-       "back_side": 1283.3715,
-       "forward": 464.7435,
-       "forward_side": 444.2921,
-       "rest": 1007.9278,
-       "side": 907.1558
+       "back": 1835.4515,
+       "back_side": 1324.8015,
+       "forward": 479.7464,
+       "forward_side": 458.6347,
+       "rest": 1040.4659,
+       "side": 936.4407
       },
       "T12/L1": {
-       "back": 782.1619,
-       "back_side": 529.1858,
-       "forward": 932.5159,
-       "forward_side": 561.5941,
-       "rest": 2518.7906,
-       "side": 693.3416
+       "back": 795.5291,
+       "back_side": 538.2296,
+       "forward": 948.4527,
+       "forward_side": 571.1918,
+       "rest": 2561.8369,
+       "side": 705.1909
       },
       "T9/10": {
-       "back": 517.7664,
-       "back_side": 344.6472,
-       "forward": 401.5658,
-       "forward_side": 299.902,
-       "rest": 519.5809,
-       "side": 345.7813
+       "back": 535.0736,
+       "back_side": 356.1677,
+       "forward": 414.9888,
+       "forward_side": 309.9267,
+       "rest": 536.9488,
+       "side": 357.3396
       }
      },
      "r_min_by_level_mm": {
-      "L1/2": 96.0235,
-      "L2/3": 142.1983,
-      "L3/4": 232.2062,
+      "L1/2": 98.0587,
+      "L2/3": 143.0827,
+      "L3/4": 237.399,
       "L4/5": 190.5394,
-      "L5/S1": 166.2848,
-      "T10/11": 474.7284,
-      "T11/12": 444.2921,
-      "T12/L1": 529.1858,
-      "T9/10": 299.902
+      "L5/S1": 170.9392,
+      "T10/11": 490.3035,
+      "T11/12": 458.6347,
+      "T12/L1": 538.2296,
+      "T9/10": 309.9267
      }
     },
     "r2_geometry": {
@@ -9199,28 +9230,28 @@
      "levels_failing": [],
      "per_level_pose_mm": {
       "L1/2": {
-       "back": 96.0235,
-       "back_side": 96.1652,
-       "forward": 203.7116,
-       "forward_side": 180.2908,
-       "rest": 121.0701,
-       "side": 117.7631
+       "back": 98.0587,
+       "back_side": 98.1828,
+       "forward": 207.9843,
+       "forward_side": 184.0723,
+       "rest": 123.6362,
+       "side": 120.2591
       },
       "L2/3": {
-       "back": 164.6843,
-       "back_side": 142.1983,
-       "forward": 1991.8213,
-       "forward_side": 291.5148,
-       "rest": 215.0159,
-       "side": 172.8466
+       "back": 165.7084,
+       "back_side": 143.0827,
+       "forward": 2004.6177,
+       "forward_side": 293.3876,
+       "rest": 216.3973,
+       "side": 173.9215
       },
       "L3/4": {
-       "back": 384.9354,
-       "back_side": 310.1206,
-       "forward": 263.1357,
-       "forward_side": 232.2062,
-       "rest": 459.5457,
-       "side": 355.0045
+       "back": 393.5437,
+       "back_side": 317.0558,
+       "forward": 269.0202,
+       "forward_side": 237.399,
+       "rest": 469.8225,
+       "side": 362.9435
       },
       "L4/5": {
        "back": 340.4946,
@@ -9231,56 +9262,56 @@
        "side": 299.7264
       },
       "L5/S1": {
-       "back": 166.6056,
-       "back_side": 166.2848,
-       "forward": 778.9624,
-       "forward_side": 623.9915,
-       "rest": 296.1225,
-       "side": 293.328
+       "back": 171.269,
+       "back_side": 170.9392,
+       "forward": 800.7658,
+       "forward_side": 641.4573,
+       "rest": 304.4111,
+       "side": 301.5383
       },
       "T10/11": {
-       "back": 619.1397,
-       "back_side": 474.7284,
-       "forward": 1597.9324,
-       "forward_side": 671.52,
-       "rest": 1199.688,
-       "side": 621.849
+       "back": 639.4528,
+       "back_side": 490.3035,
+       "forward": 1650.3583,
+       "forward_side": 693.5515,
+       "rest": 1239.048,
+       "side": 642.251
       },
       "T11/12": {
-       "back": 1778.0522,
-       "back_side": 1283.3715,
-       "forward": 464.7435,
-       "forward_side": 444.2921,
-       "rest": 1007.9278,
-       "side": 907.1558
+       "back": 1835.4515,
+       "back_side": 1324.8015,
+       "forward": 479.7464,
+       "forward_side": 458.6347,
+       "rest": 1040.4659,
+       "side": 936.4407
       },
       "T12/L1": {
-       "back": 782.1619,
-       "back_side": 529.1858,
-       "forward": 932.5159,
-       "forward_side": 561.5941,
-       "rest": 2518.7906,
-       "side": 693.3416
+       "back": 795.5291,
+       "back_side": 538.2296,
+       "forward": 948.4527,
+       "forward_side": 571.1918,
+       "rest": 2561.8369,
+       "side": 705.1909
       },
       "T9/10": {
-       "back": 517.7664,
-       "back_side": 344.6472,
-       "forward": 401.5658,
-       "forward_side": 299.902,
-       "rest": 519.5809,
-       "side": 345.7813
+       "back": 535.0736,
+       "back_side": 356.1677,
+       "forward": 414.9888,
+       "forward_side": 309.9267,
+       "rest": 536.9488,
+       "side": 357.3396
       }
      },
      "r_min_by_level_mm": {
-      "L1/2": 96.0235,
-      "L2/3": 142.1983,
-      "L3/4": 232.2062,
+      "L1/2": 98.0587,
+      "L2/3": 143.0827,
+      "L3/4": 237.399,
       "L4/5": 190.5394,
-      "L5/S1": 166.2848,
-      "T10/11": 474.7284,
-      "T11/12": 444.2921,
-      "T12/L1": 529.1858,
-      "T9/10": 299.902
+      "L5/S1": 170.9392,
+      "T10/11": 490.3035,
+      "T11/12": 458.6347,
+      "T12/L1": 538.2296,
+      "T9/10": 309.9267
      }
     }
    }
@@ -9525,7 +9556,8 @@
     "mismatch_at_print_0_2_worst_mm": 0.3128
    },
    "part": "tendon tube positions (print bores and bushes)",
-   "status": "finding: the 0.57 match needs the tube positions to about +/-0.05 mm, tighter than a print; locate the bushes from the metal plate (milled holes, adr-0024 one-setup position +/-0.05 mm) or trim the pulley ratio on the rig",
+   "pass_print_guess": true,
+   "status": "computed: the 0.57 match holds spec check 8's 0.4 mm with tube positions to +/-0.256 mm if every error runs one way, +/-0.647 mm if random; a print at +/-0.2 mm [guess, unsourced] gives 0.31 mm worst, inside the 0.4 mm, so printed bores are enough on that guess; the margin rests on the unsourced print accuracy (a print worse than +/-0.256 mm one way would fail). Milled bush holes in the metal plate (adr-0024 one-setup +/-0.05 mm) are the fallback",
    "tolerance": "+/-0.647 mm (random) to +/-0.256 mm (all one way)"
   },
   {
@@ -9568,9 +9600,9 @@
  "tubes": [
   {
    "area_mm2": 68.3296,
-   "euler_margin_longest": 1913.3126,
+   "euler_margin_longest": 2783.3327,
    "limit_mpa": 184.0,
-   "longest_mm": 11.7032,
+   "longest_mm": 9.7032,
    "passes": true,
    "stress_peak_plus_1_6kn_mpa": 68.9275,
    "tube_mm": [
@@ -9580,9 +9612,9 @@
   },
   {
    "area_mm2": 100.531,
-   "euler_margin_longest": 3444.2214,
+   "euler_margin_longest": 5010.3753,
    "limit_mpa": 184.0,
-   "longest_mm": 11.7032,
+   "longest_mm": 9.7032,
    "passes": true,
    "stress_peak_plus_1_6kn_mpa": 46.8491,
    "tube_mm": [

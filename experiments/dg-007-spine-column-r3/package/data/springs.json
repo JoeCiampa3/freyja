@@ -13563,6 +13563,32 @@
     }
    }
   },
+  "not_evaluated_empty_leaf": {
+   "labels": [
+    "leaf|invivo|1200|gfrp|1|junction",
+    "leaf|invivo|1200|gfrp|2|junction",
+    "leaf|invivo|1200|gfrp|3|junction",
+    "leaf|invivo|1200|gfrp|4|junction",
+    "leaf|invivo|1200|steel|1|junction",
+    "leaf|invivo|1200|steel|2|junction",
+    "leaf|invivo|1200|steel|3|junction",
+    "leaf|invivo|1200|steel|4|junction"
+   ],
+   "why": "0 mm leaf: at T9/10..T12/L1 the side pair behind the pivot already gives the whole forward/back target, so the 'leaf' variant is the A1 set itself"
+  },
+  "strain_passing_leaves": {
+   "cable_factor_gate": 4.0,
+   "cable_factor_min_largest": 0.3991,
+   "cables_pass": false,
+   "labels": [
+    "leaf|invivo|1200|gfrp|2|alone",
+    "leaf|invivo|1200|gfrp|3|alone",
+    "leaf|invivo|1200|gfrp|3|junction-sideap0",
+    "leaf|invivo|1200|gfrp|4|alone",
+    "leaf|invivo|1200|gfrp|4|junction-sideap0",
+    "leaf|invivo|1200|steel|4|junction-sideap0"
+   ]
+  },
   "strain_rule": "full-range strain t / 2 x th / L against the static limit; walking: the largest unsealed walking p95 level swing at any level applied at every leaf level (upper bound) against the fatigue amplitude; limits `unsourced` (CONST)",
   "variants": {
    "leaf|invivo|1200|gfrp|1|alone": {
@@ -13738,6 +13764,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 93.2316,
     "leaf_stack_t_mm_max": 6.7306,
     "leaf_static_limit": 0.015,
@@ -14013,6 +14040,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.015,
@@ -14288,6 +14316,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 115.6535,
     "leaf_stack_t_mm_max": 6.8335,
     "leaf_static_limit": 0.015,
@@ -14563,6 +14592,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 147.996,
     "leaf_stack_t_mm_max": 10.6842,
     "leaf_static_limit": 0.015,
@@ -14838,6 +14868,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.015,
@@ -15113,6 +15144,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 183.5885,
     "leaf_stack_t_mm_max": 10.8476,
     "leaf_static_limit": 0.015,
@@ -15388,6 +15420,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 193.9296,
     "leaf_stack_t_mm_max": 14.0003,
     "leaf_static_limit": 0.015,
@@ -15663,6 +15696,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.015,
@@ -15938,6 +15972,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 240.569,
     "leaf_stack_t_mm_max": 14.2143,
     "leaf_static_limit": 0.015,
@@ -16213,6 +16248,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 234.929,
     "leaf_stack_t_mm_max": 16.9602,
     "leaf_static_limit": 0.015,
@@ -16488,6 +16524,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.015,
@@ -16763,6 +16800,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.005,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 291.4286,
     "leaf_stack_t_mm_max": 17.2194,
     "leaf_static_limit": 0.015,
@@ -17038,6 +17076,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 278.0363,
     "leaf_stack_t_mm_max": 3.8975,
     "leaf_static_limit": 0.006,
@@ -17313,6 +17352,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.006,
@@ -17588,6 +17628,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 344.903,
     "leaf_stack_t_mm_max": 3.9571,
     "leaf_static_limit": 0.006,
@@ -17863,6 +17904,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 441.355,
     "leaf_stack_t_mm_max": 6.1869,
     "leaf_static_limit": 0.006,
@@ -18138,6 +18180,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.006,
@@ -18413,6 +18456,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 547.4994,
     "leaf_stack_t_mm_max": 6.2815,
     "leaf_static_limit": 0.006,
@@ -18688,6 +18732,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 578.3387,
     "leaf_stack_t_mm_max": 8.1071,
     "leaf_static_limit": 0.006,
@@ -18963,6 +19008,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.006,
@@ -19238,6 +19284,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 717.4271,
     "leaf_stack_t_mm_max": 8.2311,
     "leaf_static_limit": 0.006,
@@ -19513,6 +19560,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 700.6074,
     "leaf_stack_t_mm_max": 9.8211,
     "leaf_static_limit": 0.006,
@@ -19788,6 +19836,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": true,
     "leaf_side_stiffness_added_nm_per_deg_max": 0.0,
     "leaf_stack_t_mm_max": 0.0,
     "leaf_static_limit": 0.006,
@@ -20063,6 +20112,7 @@
      ]
     },
     "leaf_fatigue_limit": 0.0025,
+    "leaf_is_empty": false,
     "leaf_side_stiffness_added_nm_per_deg_max": 869.1011,
     "leaf_stack_t_mm_max": 9.9713,
     "leaf_static_limit": 0.006,

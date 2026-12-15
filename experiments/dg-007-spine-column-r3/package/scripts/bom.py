@@ -407,7 +407,9 @@ def build_bom(I, springs, tw):
         "milled on the DMC2 (3D contour, 4 mm ball; plate faced both sides)", mean(m_dome), "computed",
         "spherical cap r_p x dome_height_mm less the bore, plus a seat-OD plate (detail.json pivot_fit.levels[].chosen, plate_choice)",
         kinds=npiv, src="detail.json parts.rows[dome with its plate]", route="DMC2", note="one design per level (r_p and seat OD differ)")
-    add(gP, f"cup, {CV['cup_wall_mm']:g} mm wall, with the dome-key slot", npiv, "custom", cup_mat, "milled on the DMC2 (4 mm ball mill)",
+    atext_ = json.dumps(tw["anti"]["recommended"]).lower() if tw["anti"]["recommended"] is not None else ""
+    slot = ", with the dome-key slot" if ("dome" in atext_ or "key" in atext_) else ""
+    add(gP, f"cup, {CV['cup_wall_mm']:g} mm wall{slot}", npiv, "custom", cup_mat, "milled on the DMC2 (4 mm ball mill)",
         mean(m_cup), "computed", "hemispherical shell r_p to r_p + 3 mm less the bore (upper bound on the shell)", kinds=npiv,
         src="detail.json parts.rows[cup]; material by bom.json cup_material", route="DMC2",
         note=f"material chosen in code: {cup_mat} (largest standing pressure {pmax:g} MPa)")
@@ -423,8 +425,16 @@ def build_bom(I, springs, tw):
             spec=f"ISO 8734 dowel 5 m6 x 10, any maker; needs >= {dk.get('pin_d_needed_mm', 0):.2f} mm; 5 mm matches the reamer on hand",
             src=anti["key"])
     elif "facet" in atext:
-        add(gP, "facet pad, 6061 (anti-twist of the column below), pair per level", 2 * npiv, "custom", "6061-T6", "milled on the DMC2",
-            g_of(10 * 8 * 2, "6061-T6"), "computed", "plate 10 x 8 x 2 mm [design]", kinds=1, src=anti["key"], route="DMC2")
+        tot = anti.get("totals") or {}
+        side = math.ceil(float(tot.get("a_worst_uhmw_side_mm") or 10.0))
+        add(gP, f"facet stop face backing, 6061, {side} x {side} x 2 mm (anti-twist of the column below), pair per level", 2 * npiv, "custom", "6061-T6",
+            "milled on the DMC2", g_of(side * side * 2, "6061-T6"), "computed",
+            f"plate side = the worst UHMW face needed ({tot.get('a_worst_uhmw_side_mm', 0):.1f} mm, twist_design.json anti_twist_below.totals) rounded up, x 2 mm [design]",
+            kinds=1, src=anti["key"], route="DMC2")
+        add(gP, f"facet stop pad, UHMW-PE {side} x {side} x 2 mm, replaceable (anti-twist of the column below), pair per level", 2 * npiv, "custom",
+            "UHMW-PE sheet", "cut from bought sheet, faced on the DMC2", g_of(side * side * 2, "UHMW-PE"), "computed",
+            f"square of the worst needed face (facet force / UHMW 2 % strain allowable) x 2 mm [design]; play {anti.get('slop_each_way_deg') or 0:.2f} deg each way over the column",
+            kinds=1, src=anti["key"], route="DMC2 (facing)")
     anti_open = not atext or atext in ("null", "none", '""')
     # --- vertebrae and core
     gV = "2 vertebrae and core"
@@ -447,9 +457,21 @@ def build_bom(I, springs, tw):
         "computed", "dg-006 levels.json bone_volume_mm3 less the 16 mm bore, the cup recess and the plate seat, at 1.25 g/cm3; "
         "spring and tendon bosses not in the mesh volume (understates)", kinds=len(vnames), src="detail.json parts.rows[printed vertebra]",
         route="printer", waits=["rm.v1-printing-qualified (adr-0021 D5b)"])
-    add(gV, "centre tube 16 x 13 mm, cut to length and faced", len(vnames), "bought", "6061-T6 drawn tube", "bought stock cut to length (faced on the DMC2)",
-        mean(m_tube), "computed", "annulus x detail.json height_stack.rows[].tube_left_at_4mm_plates", kinds=1, spec="6061-T6 round tube 16 OD x 1.5 wall, any stock supplier",
-        src="detail.json parts.rows[centre tube]", machined=True, route="DMC2 (facing)", note=f"lengths {min(tube_len):.1f} to {max(tube_len):.1f} mm")
+    spools = det["plate_choice"].get("one_piece_spool_vertebrae") or []
+    keep = [i for i, vn in enumerate(vnames) if vn not in spools]
+    add(gV, "centre tube 16 x 13 mm, cut to length and faced", len(keep), "bought", "6061-T6 drawn tube", "bought stock cut to length (faced on the DMC2)",
+        mean([m_tube[i] for i in keep]), "computed", f"annulus x detail.json height_stack.rows[].tube_left_at_{int(t_pl)}mm_plates", kinds=1,
+        spec="6061-T6 round tube 16 OD x 1.5 wall, any stock supplier",
+        src="detail.json parts.rows[centre tube]", machined=True, route="DMC2 (facing)",
+        note=f"lengths {min(tube_len[i] for i in keep):.1f} to {max(tube_len[i] for i in keep):.1f} mm")
+    if spools:
+        sp_i = [i for i, vn in enumerate(vnames) if vn in spools]
+        add(gV, f"spool tube section at {' and '.join(spools)} (milled in one piece with that vertebra's dome and cup plates)", len(sp_i), "custom",
+            "6061-T6", "milled on the DMC2 from bar, with the plates", mean([m_tube[i] for i in sp_i]), "computed",
+            f"16 x 13 annulus over the {', '.join(f'{tube_len[i]:.1f}' for i in sp_i)} mm left between {t_pl:g} mm plates (under the "
+            f"{det['height_stack']['spool_flag_mm']:g} mm spool flag); the plates are counted in the dome and cup plate rows",
+            kinds=len(sp_i), src="detail.json plate_choice.one_piece_spool_vertebrae", route="DMC2",
+            note=det["plate_choice"]["recommendation"])
     lo, li = CV["liner_od_id_mm"]
     m_lin = mean([g_of(ann(lo, li, verts[v]["body_height_mm"]), "PTFE") for v in vnames])
     add(gV, "tendon tube liner, PTFE 6 x 4.5 mm", CV["liners_per_vertebra"] * len(vnames), "bought", "PTFE tube", "bought stock cut to length",
@@ -905,7 +927,7 @@ def g1_by_part(bom, tol):
         if t.startswith("stop pad backing"):
             return i.startswith("stop pad backing")
         if t.startswith("stop pad, uhmw"):
-            return i.startswith("stop pad, uhmw") or i.startswith("twist stop pad")
+            return i.startswith("stop pad, uhmw") or i.startswith("twist stop pad") or i.startswith("facet stop pad")
         if t.startswith("bearing sleeve"):
             return i.startswith("bearing sleeve")
         if t.startswith("lower clamp, stop collar and drive hub"):
@@ -1067,6 +1089,7 @@ def test_plan(I, meta, springs, tw, tol, g1parts):
         "capstan_worst_at": f"{det['routing']['worst_capstan']['tendon']} {det['routing']['worst_capstan']['pose']}",
         "twist": {"level": tw["level"], "option": tw["option"], "s0": tw["s0"], "friction_nm": tw["friction_nm"], "range_each_way_deg": tw["range"]["design_range_each_way_deg"],
                   "stop_deg": tw["stop_deg"], "stop_force_n": tw["stop_force_n"], "stop_radius_mm": tw["stop_radius_mm"], "drive_torque_nm": tw["torque_nm"],
+                  "drive_torque_unfactored_nm": tw["drive"].get("unfactored_torque_nm"), "drive_factor": tw["drive"].get("factor_applied"),
                   "misalign_limit_arcmin": tw["misalign_limit_arcmin"], "misalign_shaft_arcmin": tw["misalign_steel_arcmin"],
                   "lock_slop_each_way_deg": tw["anti"]["slop_each_way_deg"], "lock_key": tw["anti"]["key"], "source": tw["source"]},
         "dmc2_steps_needed": dmc2_steps,
@@ -1291,7 +1314,9 @@ def test_plan_md(out):
     A(f"- Friction torque: model {t['friction_nm']:.3f} N m [test_plan.twist.friction_nm]; pass at or under 3 times that [design] (seals and grease add drag the model does not count).")
     A(f"- The stop: drive to {t['stop_deg']} deg each way and load the stop to {t['stop_force_n']:.0f} N at {t['stop_radius_mm']:g} mm [twist_design.json drive]; pass: no pad set over 0.1 deg after 100 hits [design]. "
       f"Range each way {t['range_each_way_deg']} deg.")
-    A(f"- Drive interface: hold {t['drive_torque_nm']:.1f} N m on the drive hub flats for 1 min [test_plan.twist.drive_torque_nm, from twist_design.json drive]; pass: no slip or fretting mark.")
+    A(f"- Drive interface: hold {t['drive_torque_nm']:.1f} N m on the drive hub flats for 1 min (factored: {t['drive_torque_unfactored_nm']:.1f} N m unfactored "
+      f"about the joint axis x{t['drive_factor']:g}; the ticket's 1.5 is on bends only, the package applies it to twist [design]) "
+      f"[test_plan.twist.drive_torque_nm, from twist_design.json drive]; pass: no slip or fretting mark.")
     if out["meta"]["anti_twist_below"]["open"]:
         A(f"- Lower-column lock: not chosen yet ({t['lock_key']}.recommended is null); once chosen, twist the column below at the drive torque and read the slop"
           + (f" against the facets' model play {t['lock_slop_each_way_deg']:.2f} deg each way" if t['lock_slop_each_way_deg'] is not None else "") + ".")
@@ -1336,9 +1361,14 @@ def build():
                                                if not r["g1_ok"] and (r["remedy"] or "").startswith("design change")]}}
     findings = []
     lv = [t for t in I["detail"]["tolerances"] if t["part"].startswith("tendon tube")][0]
-    findings.append(f"detail.json contradicts itself on the tendon tube positions: its status says they need about +/-0.05 mm, but its own numbers allow "
-                    f"+/-{lv['numbers']['e_worst_mm']:.3f} mm all one way and give {lv['numbers']['mismatch_at_print_0_2_worst_mm']:.3f} mm worst mismatch at a +/-0.2 mm print "
-                    f"against the {lv['numbers']['budget_mm']} mm budget. This BOM uses the numbers (+/-{lv['numbers']['e_worst_mm']:.3f}).")
+    if "0.05 mm, tighter" in lv["status"]:
+        findings.append(f"detail.json contradicts itself on the tendon tube positions: its status says they need about +/-0.05 mm, but its own numbers allow "
+                        f"+/-{lv['numbers']['e_worst_mm']:.3f} mm all one way and give {lv['numbers']['mismatch_at_print_0_2_worst_mm']:.3f} mm worst mismatch at a +/-0.2 mm print "
+                        f"against the {lv['numbers']['budget_mm']} mm budget. This BOM uses the numbers (+/-{lv['numbers']['e_worst_mm']:.3f}).")
+    pcz = I["detail"]["plate_choice"]
+    if pcz.get("one_piece_spool_vertebrae"):
+        findings.append(f"End plates: {pcz['recommendation']}. The BOM carries {pcz['thickness_mm']:g} mm plates and a spool row for "
+                        f"{' and '.join(pcz['one_piece_spool_vertebrae'])} (detail.json plate_choice).")
     if meta["levels_without_pivot"]:
         findings.append(f"The twist joint at {tw['level']} takes the T9/10 plane, so the column has {meta['n_pivot_levels']} bend pivots, not 9 "
                         f"(twist_design.json t9_10_consequence); the BOM counts {meta['n_pivot_levels']}.")

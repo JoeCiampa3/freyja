@@ -84,6 +84,13 @@ CONST = {
     "walk_cycles": {"value": 1e7, "tag": "[design] brief: walking life target"},
 }
 T_SWEEP = [600.0, 900.0, 1200.0, 1600.0]
+ROOM_NOTE = (
+    "Which room study rules for side-bend units: spring_fit2.json (side0 sites, and this file's disc units) supersedes spring_room.json. "
+    "They disagree at L4/5 and T9/10 because they searched different sites against different checks: spring_room.py put a cylinder at the "
+    "posterior sites (midline, gutters, transverse processes 25 to 35 mm behind the pivot) about round 2's pivot (or 2.5 mm forward), "
+    "checked against bone and skin only, with no unit length; spring_fit2.py searched the sites the units use (side0 on the pivot's frontal "
+    "plane, ap within 14 mm; front outriggers) about detail.json's moved pivots, with tendon tubes + 4 mm, bone over the full-range poses "
+    "and the real stack length. A spring_room 'fits' at a transverse site (L4/5) is not a unit that fits; spring_room was not rerun.")
 FOCUS = {"L4/5": "spring_fit3_L4-5.png", "T10/11": "spring_fit3_T10-11.png"}
 
 
@@ -1139,15 +1146,23 @@ def make_levers3(res, inh):
     cs_fit = [n for n, v in cs.items() if v.get("fits")]
     cs_over = [v.get("len_over_mm") for v in cs.values() if v.get("len_over_mm") is not None]
     cr = [res["surveys"][n]["canal_section"]["largest_room_d_mm"] for n in res["inp"]["names"]]
+    need = float(np.min(res["arr"]["disc_od"])) + cv("canal_extra_mm")
+
+    def span(key, site, levels):
+        vals = [x for n, x in zip(res["inp"]["names"], over(key, site)) if x is not None and n in levels]
+        return [min(vals), max(vals)] if vals else None
     out = list(inh["levers_named"])
     out += [
         {"lever": "turn the stack's axis across the column (a bell crank or rocker per unit, stack lying in ml or ap)",
          "buys": f"the plate-to-plate span (21 to 37 mm) stops limiting the stack: lumbar front units are over it by {rng('opposed|couple|1200', 'front_face', lum)} "
                  f"(opposed stacks) and {rng('push_pull|couple|1200', 'front_face', lum)} (one stack, push-pull) at 1200 N",
          "costs": "a crank, two pins and a bearing per unit (about 9 x 3 parts), pin friction and play at reversal (G2 risk), unmodelled here",
+         "numbers": {"lumbar_front_len_over_opposed_mm": span("opposed|couple|1200", "front_face", lum),
+                     "lumbar_front_len_over_push_pull_mm": span("push_pull|couple|1200", "front_face", lum)},
          "source": "dg-007 spring_fit3 (this run); new, not yet in docs/levers.md"},
         {"lever": "non-stock discs under 12.5 mm OD in the canal (8 or 10 mm, made to order)",
-         "buys": f"a canal unit at all: canal room over the range is {min(cr):.1f} to {max(cr):.1f} mm against 13.5 mm for the smallest stock disc + gap; "
+         "numbers": {"canal_room_d_mm": [min(cr), max(cr)], "canal_need_d_mm": need},
+         "buys": f"a canal unit at all: canal room over the range is {min(cr):.1f} to {max(cr):.1f} mm against {need:.1f} mm for the smallest stock disc + gap; "
                  f"with discs scaled to 8 / 10 mm the canal unit fits at {cs_fit or 'no level'}" + (f", length over by {min(cs_over):.0f} to {max(cs_over):.0f} mm elsewhere" if cs_over else ""),
          "costs": "not stock (Joe prefers stock); discs made to drawing; scaled ratings are not a maker's",
          "source": "dg-007 spring_fit3; new"},
@@ -1205,7 +1220,8 @@ def write_outputs(res, figures=True):
     bt["partial_stock_zero_breakaway"]["what"] = "the same units with zero breakaway (opposed pairs; not buildable in the room: spring_fit2)"
     reference = {"round2_basis": key_metrics(ref["round2_basis"]), "invivo_basis": key_metrics(ref["invivo_basis"]),
                  "memo_121": {"hang_lean_60_redistribution_deg": 5.43, "hang_lean_60_chest_shift_mm": 16.21},
-                 "what": "round 2's lead WITH its ring (does not fit: C39), detail.json levers and J6 preload"}
+                 "what": ("round 2's lead WITH its ring (does not fit: round 2's claim C39, quoted by the ticket), round 2's tendon levers and preload (springlib.reference_set: "
+                          "memo 121's column, for comparison only)")}
     best_m = {"round2_basis": key_metrics(ev["round2_basis"]), "invivo_basis": key_metrics(ev["invivo_basis"]), "label": ev["label"],
               "added_disc_units": ev["added_disc_units"]}
     hyp = res["evals"]["hypothetical_couple_1200"]
@@ -1216,6 +1232,7 @@ def write_outputs(res, figures=True):
                        "(front = 0.57 x back) and J6 preload; scored on the in-vivo shares (rom.json) beside it. No complete set fits: 'levels' holds "
                        "the units that fit (spring_fit2 stock units + spring_fit3 disc units) and status does_not_fit on the rest."),
         "t_full_n": 1200.0, "cable_preload_n": dict(inp["preload_j6"]), "levers_back_mm": list(inp["levers_back"]),
+        "room_sources_note": ROOM_NOTE,
         "buildable_today": bt,
         "levels": levels_c,
         "results": {"best_buildable": best_m, "reference_ring": reference},
@@ -1249,7 +1266,7 @@ def write_outputs(res, figures=True):
     }
     out = {"schema": "dg-007 spring fit 3: buildable today, short-lever disc stacks (front face, canal, couple, side), spring_set rewrite",
            "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit3.py", "constants": CONST,
-           "inherited_from_spring_fit2": inh, "verdict": verdict, "levels_order": names,
+           "inherited_from_spring_fit2": inh, "verdict": verdict, "levels_order": names, "room_sources_note": ROOM_NOTE,
            "part1": {"buildable_today": bt, "reference_ring": reference, "per_set": {k: res["p1"][k] for k in ("springs_off", "partial_stock", "partial_stock_zero_breakaway")},
                      "friction": res["fric"]},
            "part2": {"requirements": req, "canal": {nm: res["surveys"][nm]["canal_section"] for nm in names}, "canal_scaled_discs": res["canal_scaled"],

@@ -5,8 +5,8 @@
  "buildable_today": {
   "partial_stock": {
    "invivo_basis": {
-    "cable_factor_min": 5.101,
-    "g2_dead_band_deg": 0.3525,
+    "cable_factor_min": 5.099,
+    "g2_dead_band_deg": 0.3522,
     "hang_lean_60": {
      "chest_shift_mm": 44.07,
      "error_deg": [
@@ -61,8 +61,8 @@
     "worst_redistribution_deg": 16.11
    },
    "round2_basis": {
-    "cable_factor_min": 5.101,
-    "g2_dead_band_deg": 0.3525,
+    "cable_factor_min": 5.099,
+    "g2_dead_band_deg": 0.3522,
     "hang_lean_60": {
      "chest_shift_mm": 27.94,
      "error_deg": [
@@ -120,8 +120,8 @@
   },
   "partial_stock_zero_breakaway": {
    "invivo_basis": {
-    "cable_factor_min": 5.12,
-    "g2_dead_band_deg": 0.3264,
+    "cable_factor_min": 5.121,
+    "g2_dead_band_deg": 0.3262,
     "hang_lean_60": {
      "chest_shift_mm": 50.25,
      "error_deg": [
@@ -176,8 +176,8 @@
     "worst_redistribution_deg": 19.96
    },
    "round2_basis": {
-    "cable_factor_min": 5.12,
-    "g2_dead_band_deg": 0.3264,
+    "cable_factor_min": 5.121,
+    "g2_dead_band_deg": 0.3262,
     "hang_lean_60": {
      "chest_shift_mm": 34.13,
      "error_deg": [
@@ -290,8 +290,8 @@
     }
    },
    "invivo_basis": {
-    "cable_factor_min": 4.632,
-    "g2_dead_band_deg": 3.639,
+    "cable_factor_min": 4.628,
+    "g2_dead_band_deg": 3.815,
     "hang_lean_60": {
      "chest_shift_mm": 53.33,
      "error_deg": [
@@ -361,8 +361,8 @@
    },
    "note": "no joint stiffness: the frictionless solve is bang-bang (8 of 9 levels on a stop in every hold and unloaded pose; the free level is set by the tendon path terms only); with pivot friction each level stays where it was left until its net moment exceeds the friction band, so the unloaded shape is indeterminate between the stops",
    "round2_basis": {
-    "cable_factor_min": 4.632,
-    "g2_dead_band_deg": 3.639,
+    "cable_factor_min": 4.628,
+    "g2_dead_band_deg": 3.815,
     "hang_lean_60": {
      "chest_shift_mm": 37.22,
      "error_deg": [
@@ -471,8 +471,8 @@
    "unloaded_share_error_pct_worst": 300.0,
    "unloaded_share_worst_at": [
     "L5/S1",
-    "lb",
-    0.25
+    "ext",
+    -0.25
    ],
    "worst_chest_hold": "side lean 45",
    "worst_chest_shift_mm": 28.62,
@@ -484,8 +484,8 @@
   "rescue_lever": "turn the stack's axis across the column (bell crank), or non-stock discs; see levers_named",
   "shape": "the buildable column: partial_stock + disc units that fit (1200 N). Round 2 basis: hang lean 60 11.07 deg / 27.9 mm, worst hold 14.63 deg (hang lean 30) / 28.6 mm. Springs off (stops only): hang lean 60 14.01 deg / 37.2 mm, worst 20.39 / 45.5 mm, 8 of 9 levels on stops. NOT memo 121's 5.43 / 16.21, which assumed the ring that does not fit.",
   "springs_off": {
-   "cable_factor_min": 4.632,
-   "g2_dead_band_deg": 3.639,
+   "cable_factor_min": 4.628,
+   "g2_dead_band_deg": 3.815,
    "hang_lean_60": {
     "chest_shift_mm": 37.22,
     "error_deg": [
@@ -560,13 +560,13 @@
    },
    "first_slack_lat_nm": {
     "minus": 21.34,
-    "plus": null
+    "plus": 21.03
    },
    "hysteresis_with_friction_deg": [
     0.173,
     0.01883
    ],
-   "least_stiffness_while_slack_nm_per_deg": 31.16,
+   "least_stiffness_while_slack_nm_per_deg": 30.99,
    "pass": false,
    "value": 0.07734
   },
@@ -633,7 +633,7 @@
      "life_chart_valid": true,
      "series": 9,
      "unit": "lb",
-     "walking_stroke_max_mm": 0.3338
+     "walking_stroke_max_mm": 0.0
     }
    ],
    "value": "not shown: SPIROL's >= 2e6-cycle band applies to series stacks of 10 or fewer with 15-20 % preload; its chart values were not read (fetch-summary); nothing read reaches 1e7 cycles"
@@ -1971,12 +1971,29 @@
    "buys": "the plate-to-plate span (21 to 37 mm) stops limiting the stack: lumbar front units are over it by 19 to 40 mm (opposed stacks) and 3 to 17 mm (one stack, push-pull) at 1200 N",
    "costs": "a crank, two pins and a bearing per unit (about 9 x 3 parts), pin friction and play at reversal (G2 risk), unmodelled here",
    "lever": "turn the stack's axis across the column (a bell crank or rocker per unit, stack lying in ml or ap)",
+   "numbers": {
+    "lumbar_front_len_over_opposed_mm": [
+     19.17,
+     40.22
+    ],
+    "lumbar_front_len_over_push_pull_mm": [
+     2.94,
+     17.43
+    ]
+   },
    "source": "dg-007 spring_fit3 (this run); new, not yet in docs/levers.md"
   },
   {
    "buys": "a canal unit at all: canal room over the range is 8.2 to 12.8 mm against 13.5 mm for the smallest stock disc + gap; with discs scaled to 8 / 10 mm the canal unit fits at no level, length over by 70 to 70 mm elsewhere",
    "costs": "not stock (Joe prefers stock); discs made to drawing; scaled ratings are not a maker's",
    "lever": "non-stock discs under 12.5 mm OD in the canal (8 or 10 mm, made to order)",
+   "numbers": {
+    "canal_need_d_mm": 13.5,
+    "canal_room_d_mm": [
+     8.18,
+     12.82
+    ]
+   },
    "source": "dg-007 spring_fit3; new"
   },
   {
@@ -2134,8 +2151,8 @@
     "unloaded_share_error_pct_worst": 300.0,
     "unloaded_share_worst_at": [
      "L5/S1",
-     "lb",
-     0.25
+     "ext",
+     -0.25
     ],
     "worst_chest_hold": "side lean 45",
     "worst_chest_shift_mm": 28.62,
@@ -2241,9 +2258,10 @@
     "worst_kink_deg": 1.898,
     "worst_redistribution_deg": 5.531
    },
-   "what": "round 2's lead WITH its ring (does not fit: C39), detail.json levers and J6 preload"
+   "what": "round 2's lead WITH its ring (does not fit: round 2's claim C39, quoted by the ticket), round 2's tendon levers and preload (springlib.reference_set: memo 121's column, for comparison only)"
   }
  },
+ "room_sources_note": "Which room study rules for side-bend units: spring_fit2.json (side0 sites, and this file's disc units) supersedes spring_room.json. They disagree at L4/5 and T9/10 because they searched different sites against different checks: spring_room.py put a cylinder at the posterior sites (midline, gutters, transverse processes 25 to 35 mm behind the pivot) about round 2's pivot (or 2.5 mm forward), checked against bone and skin only, with no unit length; spring_fit2.py searched the sites the units use (side0 on the pivot's frontal plane, ap within 14 mm; front outriggers) about detail.json's moved pivots, with tendon tubes + 4 mm, bone over the full-range poses and the real stack length. A spring_room 'fits' at a transverse site (L4/5) is not a unit that fits; spring_room was not rerun.",
  "schema": "dg-007-spring-set/1",
  "status": "final",
  "t_full_n": 1200.0,

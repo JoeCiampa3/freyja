@@ -164,7 +164,9 @@ def test_claims_file_has_numbered_claims_in_order():
     ids = [b["id"] for b in parse_blocks(CLAIMS.read_text(encoding="utf-8"))]
     assert ids, "no claims found"
     assert ids == list(range(1, len(ids) + 1)), ids
-    assert 40 <= len(ids) <= 75
+    # Cap raised from 75 to 90 at the join pass: the spring-set block (8 claims) and the lead-column block (5) were
+    # added and part A / twist Promising got a claim each; 76 claims at that pass.
+    assert 40 <= len(ids) <= 90
 
 
 def test_every_claim_has_a_check_or_says_why():
@@ -225,6 +227,10 @@ def test_every_number_in_a_claim_has_a_check():
     assert not missing, "numbers with no check line: " + ", ".join(missing)
 
 
-def test_spring_set_left_to_the_lead():
+def test_spring_set_block_filled():
+    # Was test_spring_set_left_to_the_lead (asserted spring_fit3 absent while the lead owned the block). The join pass
+    # filled the block, so the test now asserts the placeholder is gone and the spring set and lead column are cited.
     text = CLAIMS.read_text(encoding="utf-8")
-    assert "spring_fit3" not in text
+    assert "lead fills C-numbers here" not in text
+    assert "data/spring_set.json ::" in text
+    assert "data/lead_column.json ::" in text

@@ -1067,7 +1067,10 @@ def t9_10_cost():
 
 def drive_block(twist_f_nm, walk, rng, bore, shaft_len_above_mm):
     """What the drive must connect to. The room around the shaft top and the lower flange comes from twist_fit (drive_room)."""
-    out = {"factored_torque_nm": twist_f_nm, "walking_torque_p95_nm": walk["tj_ax"]["abs_peak_p95_nm"],
+    out = {"factored_torque_nm": twist_f_nm, "unfactored_torque_nm": twist_f_nm / C["load_factor"], "factor_applied": C["load_factor"],
+           "factor_note": ("about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the "
+                           "drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5."),
+           "walking_torque_p95_nm": walk["tj_ax"]["abs_peak_p95_nm"],
            "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
            "angle_each_way_deg": rng["design_range_each_way_deg"], "stop_deg": rng["stop_deg"],
            "stop_radius_mm": C["stop_radius_mm"], "stop_force_n": twist_f_nm * 1000 / C["stop_radius_mm"],
@@ -1088,6 +1091,24 @@ def drive_block(twist_f_nm, walk, rng, bore, shaft_len_above_mm):
                             "the twist sits on the length between; to meet a +/-180 deg per m rating (unsourced) the clamps must be that far apart"}
     out["sheaf"]["passes_rating_over_shaft"] = out["sheaf"]["twist_deg_per_m_each_way"] <= C["cable_twist_rating_deg_per_m"]
     return out
+
+
+TOOL_D_MM = 10.0        # materials.json shop tooling: the 10 mm insert mill is the largest tool on hand (as bom.py rig_reach_tool_mm)
+POCKET_REACH_D = 4.0    # adr-0024 D7(c): pocket depth <= 4 x tool diameter
+
+
+def sleeve_bores(b, spacing):
+    """Can the sleeve's two bearing seats be cut in one setup? Seats end to end (spacing + one bearing width + 3 mm shoulder [design], the
+    same rule as bom.py) against the largest tool's pocket reach. Same computation as bom.py's 'two seats coaxial' row (join pass)."""
+    depth = spacing + b["B"] + 3.0
+    reach = POCKET_REACH_D * TOOL_D_MM
+    one = depth <= reach
+    route = ("milled; both bearing seats in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)" if one else
+             f"milled from both ends: the seats span {depth:.1f} mm end to end, past the {reach:.0f} mm pocket reach of the 10 mm tool "
+             "(adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a "
+             "flip, D7)")
+    return {"seats_end_to_end_mm": depth, "pocket_reach_mm": reach, "one_setup": one, "route": route,
+            "waits_on": None if one else "adr-0022 T3 coaxiality across a flip (D7)"}
 
 
 def buildable(b, spacing, bore, rows, walk):
@@ -1136,8 +1157,8 @@ def buildable(b, spacing, bore, rows, walk):
                   "preload_n": C["preload_n"], "preload_note": "a light preload through the wave spring removes the pair's radial play so "
                                                               "the block does not nod on the shaft (unsourced practice)"},
         "sealing": "6805-2RS (rubber seals both sides; same boundary dimensions; ratings row not read for the 2RS variant: unsourced)",
-        "custom_parts_routes": {"sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup "
-                                                "position +/-0.05 mm)",
+        "sleeve_bores": sleeve_bores(b, spacing),
+        "custom_parts_routes": {"sleeve (6061)": sleeve_bores(b, spacing)["route"],
                                 "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
                                 "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"},
     }
@@ -1347,6 +1368,7 @@ def build(provisional=False):
                         "anti_twist_below": anti_twist(geo, torques, C["moving_below"][n], tf_, geo.N[n]),
                         "buildable": buildable(b, s, prim["shaft_bore_mm"], rows, walk)}
         per_level[n]["drive"]["ticket_tj_ax_factored_nm"] = ticket_twist_f
+        per_level[n]["drive"]["ticket_tj_ax_unfactored_nm"] = ticket_twist_f / C["load_factor"]
         levels_out[n]["primary_option"] = prim["id"]
     lock = lower_lock(rng, max(detail[n]["loads"]["factored_x1_5"]["twist_nm"] for n in LEVELS))
     rec = {"level": None, "option": None, "why": "the level, axis point and option of record are chosen in twist_fit.py (package/data/twist_choice.json)"}
@@ -1559,8 +1581,10 @@ def write_all(out, ax, geo):
         pl = out["per_level"][n]
         dr, at, bd = pl["drive"], pl["anti_twist_below"], pl["buildable"]
         L.append(f"### {n} ({pl['primary_option']})\n")
-        L.append(f"- Drive: {f1(dr['factored_torque_nm'])} N m factored about the joint axis (record 0049 tj_ax all-case x1.5 is "
-                 f"{f1(dr['ticket_tj_ax_factored_nm'])} N m, about the trunk axis), walking {f1(dr['walking_torque_p95_nm'])} N m; "
+        L.append(f"- Drive: {f1(dr['unfactored_torque_nm'])} N m unfactored about the joint axis, {f1(dr['factored_torque_nm'])} N m with the "
+                 f"package's x{dr['factor_applied']:g} (the ticket puts 1.5 on bends only; applied to twist here [design]); the ticket's 17 N m is "
+                 f"record 0049 tj_ax about the trunk axis at T12/L1 ({f1(dr['ticket_tj_ax_unfactored_nm'])} N m unfactored, "
+                 f"{f1(dr['ticket_tj_ax_factored_nm'])} x1.5); walking {f1(dr['walking_torque_p95_nm'])} N m; "
                  f"+/-{f1(dr['angle_each_way_deg'])} deg, stop at {f1(dr['stop_deg'])} deg, {f1(dr['stop_force_n'])} N at {f1(dr['stop_radius_mm'])} mm.")
         sh = dr["sheaf"]
         L.append(f"- Sheaf through the {f1(sh['bore_mm'])} mm bore: 10 mm {'passes' if sh['passes_10mm'] else 'FAILS'}, 12 mm "
@@ -1604,6 +1628,14 @@ def write_all(out, ax, geo):
                      f1(lg["jog_human_at_level_full_mm"], 2), f1(lg["tip_skin_depth_upper_mm"])])
     L.append(table(["Joint level", "Upper spinous tip to axis, mm", "Jog at 10 deg, mm", "20 deg", "30 deg", "Full range", "In vivo at that level, mm",
                     "Tip skin depth, mm"], rows))
+    tcp = DATA / "twist_choice.json"
+    if tcp.exists():
+        tc = load(tcp)["recommended"]
+        L.append(f"\nThese jogs are measured about this file's axis point (`levels.<level>.axis_point_mm`, the facet-arc centre on the disc). The "
+                 f"jog of record is twist_choice.json's, about the axis point twist_fit.py chose ({tc['level']}, point `{tc['axis_point_id']}`): "
+                 f"{f1(tc['jog_mm_at_full'], 2)} mm at full range (`twist_choice.json recommended.jog_mm_at_full`); cite that one. The two "
+                 f"differ because the points differ (twist_fit's point is on the midline, 3 mm ahead of the disc centre) and because twist_fit "
+                 f"measures the tip's sideways move against the tip below, while this table uses tip radius x sin(angle).\n")
     rows = []
     for n in LEVELS:
         for k, rb in out["logistics"][n]["ribs"].items():

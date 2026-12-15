@@ -90,7 +90,7 @@ Costal margin at full twist: L: rib 10 front moves 47.9 mm, rib 10 front to rib 
 
 ## Recommended: drive interface (`recommended.drive`)
 
-- Torque 44.0 N m factored about the joint axis; walking 2.3 N m; angle +/-30.9 deg, stop 32.9 deg at 25 mm radius, 1759 N.
+- Torque about the joint axis 29.3 N m unfactored, 44.0 N m with x1.5 (about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.); the ticket's 17 N m is about the trunk axis at T12/L1 (17.0 N m unfactored there); walking 2.3 N m; angle +/-30.9 deg, stop 32.9 deg at 25 mm radius, 1759 N.
 - Reaction path: actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft clamp in the lower piece -> the column below (anti-twist) -> pelvis.
 - Stop: a lug on a collar clamped to the shaft top (lower piece) against two faces milled in the housing sleeve (upper piece), at 25 mm, with UHMW or urethane pads.
 - Room at the lower flange (s -6.5 to -5.5 mm): inside the body wall back 15.5, front 12.8, left 14.2, right 13.5 mm; to the outside of the bone back 15.5, front 12.8, left 14.2, right 13.5 mm.
@@ -104,7 +104,17 @@ Costal margin at full twist: L: rib 10 front moves 47.9 mm, rib 10 front to rib 
 - G3: pass. no bonded or sealed per-level assembly; glue only on the grease side of a loose cover
 - G4: pass. skin >= 5 mm, not visible behind the spinous/transverse envelope, rib clearance to the other piece >= 1 mm over the full sweep (rule 1); departure from the bone outline reported
 - G5: pass. every contact, bearing and print within its rating (s0 >= 1.5 on x1.5 loads; print short-term / 1.5)
-- promising: pass. G1 to G5 pass at full range, rib 9 and the spinous row handled, only stock bearings (ticket Promising), and the Frozen wording respected
+- promising: pass. ticket Promising, twist joint: passes G1 to G5 at full range, fits with rib 9 and the spinous row handled, needs only stock bearings; plus the Frozen wording respected. Computed: G1, G3, G4, G5 pass at the full range (30.9 deg each way); G2 is the column's bend gate (not applicable to this joint, gates.G2); rib 9 rides with the upper piece and clears the lower piece by >= 1 mm over the sweep; the spinous row: the housing is not visible and the upper spinous process is cut to clear (spinous_cut_mm3), the step it leaves is visible (open_items.jog); bearings tagged fetch-summary or better
+- G1 sleeve bores: cut from both ends: the seats span 55.0 mm end to end, past the 10 mm tool's 40 mm pocket reach, so the far seat is cut after a flip; coaxiality waits on adr-0022 T3 coaxiality across a flip (D7).
+- Promising rests on: the bearings' static and dynamic ratings are fetch-summary (NSK product pages, package/sources/bearings.md); no maker PDF was read. s0 = 1.60 against 1.5 on x1.5 loads: a static rating 6 % lower would fail it.
+
+## Open items with numbers, not gates (`twist_choice.json gates.open_items`)
+
+- canal_intrusion: how far the part reaches into the spinal canal's outline (the canal is empty in this robot; the wiring runs through the shaft bore) (value_mm 12.25).
+- departure_from_bone_outline: inside the cage, under the envelope (G4 reports it, does not gate it) (value_mm 10.50).
+- jog: the spinous row steps sideways at the joint: visible under the skin at full twist (for Joe, for_joe item 2) (at_10deg_mm 9.03, full_range_mm 26.82).
+- shaft_leaves_vertebral_bodies: the shaft is inside the vertebral bodies for 7 of its 77 mm; the rest runs outside the body outline (back first), inside the cage (inside_body_mm 7.00, outside_body_mm 70.00, shaft_length_mm 77.00).
+- wiring_twist_rate: not a gate: the 180 deg per m rating is recalled. Over the shaft the sheaf twists 427 deg per m each way, 2.4 times that rating; the chosen cable's data sheet decides the clamp spacing (clamp_spacing_needed_mm 182.78, rating_deg_per_m 180.00, shaft_length_mm 77.00, value_deg_per_m_each_way 427.27).
 
 ## Images
 

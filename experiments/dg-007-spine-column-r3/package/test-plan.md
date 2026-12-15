@@ -62,7 +62,7 @@ Shaft, two 6805 bearings, sleeve, hubs and stop at T8/9 (B1-6805x2-s45) [test_pl
 - Play: radial and axial at the upper hub under +/-50 N [design]; pass: no measurable tilt beyond the misalignment budget 10.0 arcmin less the shaft's 1.366 arcmin.
 - Friction torque: model 0.068 N m [test_plan.twist.friction_nm]; pass at or under 3 times that [design] (seals and grease add drag the model does not count).
 - The stop: drive to 32.9 deg each way and load the stop to 1759 N at 25 mm [twist_design.json drive]; pass: no pad set over 0.1 deg after 100 hits [design]. Range each way 30.9 deg.
-- Drive interface: hold 44.0 N m on the drive hub flats for 1 min [test_plan.twist.drive_torque_nm, from twist_design.json drive]; pass: no slip or fretting mark.
+- Drive interface: hold 44.0 N m on the drive hub flats for 1 min (factored: 29.3 N m unfactored about the joint axis x1.5; the ticket's 1.5 is on bends only, the package applies it to twist [design]) [test_plan.twist.drive_torque_nm, from twist_design.json drive]; pass: no slip or fretting mark.
 - Lower-column lock: twist the column below at the drive torque; model slop 1.606 deg each way [twist_design.json per_level.<level>.anti_twist_below]; pass at or under it.
 
 Must exist first: the block split designed (Hephaestus), the shaft bought, the sleeve's qualification steps (adr-0022 T3 bores (D7); adr-0022 T3 coaxiality across a flip (D7)) [g1]. A pass lets Joe release the block design; a fail on fits goes back to the seat bands, on friction to the bearing seals, on the stop to the pad size.

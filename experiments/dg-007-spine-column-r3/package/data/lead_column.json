@@ -1,0 +1,3591 @@
+{
+ "as_detailed": {
+  "cable_preload_n": {
+   "back": 940.9,
+   "front": 1400.0,
+   "side": 300.0
+  },
+  "levers_back_mm": [
+   33.55,
+   33.65,
+   33.92,
+   38.51,
+   40.96,
+   43.86,
+   46.84,
+   48.8,
+   45.4
+  ],
+  "levers_front_mm": [
+   19.12,
+   19.18,
+   19.33,
+   21.95,
+   23.35,
+   25.0,
+   26.7,
+   27.82,
+   25.88
+  ],
+  "pivot_shift_mm": {
+   "L1/2": 1.75,
+   "L2/3": 1.5,
+   "L3/4": 0.0,
+   "L4/5": 0.0,
+   "L5/S1": -1.0,
+   "T10/11": 1.25,
+   "T11/12": 1.5,
+   "T12/L1": 1.75,
+   "T9/10": 1.25
+  },
+  "preload_note": "detail.json headline.new_rule_j6.preload: round 2's J6 rule, searched by detail_fit.py on family B, which carries the ring's joint stiffness; the same preload is used for every case here",
+  "r_p_mm": {
+   "L1/2": 11.5,
+   "L2/3": 12.0,
+   "L3/4": 12.0,
+   "L4/5": 12.0,
+   "L5/S1": 12.0,
+   "T10/11": 12.0,
+   "T11/12": 11.75,
+   "T12/L1": 11.75,
+   "T9/10": 11.75
+  }
+ },
+ "cases": {
+  "no_springs": {
+   "friction_fe": {
+    "fe_mu0": {
+     "M_nm": 142.7,
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 3.788,
+     "mu_pivot": 0.1,
+     "mu_tube": 0.05
+    },
+    "fe_mu1": {
+     "M_nm": 142.7,
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 1.85,
+     "mu_pivot": 0.2,
+     "mu_tube": 0.2
+    },
+    "source": "spring_fit3.json part1.friction.springs_off (round 2's friction solver, J2 path to 142.7 N m and back, fe axis)"
+   },
+   "gates": {
+    "G2": {
+     "criterion": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported; computed here, round 2 basis",
+     "pass": false,
+     "value_deg": 3.815
+    },
+    "G4": {
+     "column_failing": [
+      "canal",
+      "stop_pads_vs_back_bosses",
+      "tendon_bosses"
+     ],
+     "column_items": {
+      "canal": false,
+      "centre_tube_wall": true,
+      "seat": true,
+      "stop_pads_vs_back_bosses": false,
+      "tendon_bosses": false,
+      "tube_spacing": true
+     },
+     "criterion": "detail.json gates.G4 (seat, tube walls, tendon bosses, spacing, canal, stop pads against back bosses) and, with springs, spring_set.json gates.G4 (unit room)",
+     "pass": false,
+     "springs": null
+    },
+    "G5": {
+     "cable_factor_min": 4.628,
+     "criterion": "detail.json gates.G5 items other than cables and pivot pressure (plates, tube, mouth bearing, stop pads, cable bend radius), recomputed here: cables >= 4 x1.12 over holds, walking p95 and unloaded full range; pivot pressure per level against each cup's allowables (materials.json); with springs, spring life (spring_set.json)",
+     "cups_passing": [
+      "PET-P Ertalyte TX",
+      "POM-C, own creep modulus",
+      "bearing PEEK Ketron HPV"
+     ],
+     "failing": [
+      "cable_bend_radius"
+     ],
+     "items": {
+      "cable_bend_radius": false,
+      "cables (this case)": true,
+      "centre_tube": true,
+      "end_plates": true,
+      "mouth_print_bearing": true,
+      "pivot pressure (any cup material listed)": true,
+      "stop_pads": true
+     },
+     "pass": false
+    },
+    "beats_reference": {
+     "criterion": "< 5.4 deg and < 16.0 mm in every hold, round 2 basis (memo 121's reference)",
+     "pass": false,
+     "value": [
+      20.39,
+      45.45
+     ]
+    },
+    "nod": {
+     "criterion": "governing <= 3.0 deg, walking p95 <= 1.0 deg (round 2)",
+     "pass": false,
+     "value_deg": [
+      1.767,
+      5.333,
+      1.778
+     ]
+    },
+    "promising_part_a": {
+     "criterion": "ticket, Promising (part A): with the lead column, passes G1 to G5, every level's unloaded share within +/-25 % of its in-vivo share, loaded redistribution in record 0049's holds below 5.4 deg and 16 mm, nod <= 3.0 deg governing and <= 1.0 deg at walking p95, all as magnitudes",
+     "failing": [
+      "G1 (bom.json)",
+      "G2",
+      "G4",
+      "G5",
+      "below 5.4 deg and 16 mm in every hold",
+      "nod",
+      "share within 25 % in vivo"
+     ],
+     "items": {
+      "G1 (bom.json)": false,
+      "G2": false,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "below 5.4 deg and 16 mm in every hold": false,
+      "nod": false,
+      "share within 25 % in vivo": false
+     },
+     "pass": false
+    },
+    "share_25pct_invivo": {
+     "criterion": "every level's unloaded share within +/-25 % of its in-vivo share (rom.json), every mid-range pose",
+     "pass": false,
+     "value_pct": 3939.0
+    }
+   },
+   "invivo_basis": {
+    "cables": {
+     "factor_by_group": {
+      "back": 6.953,
+      "front": 6.367,
+      "left": 4.628,
+      "right": 9.073
+     },
+     "factor_min": 4.628,
+     "factor_min_holds_only": 4.628,
+     "pass": true,
+     "peak_tension_n": {
+      "back": 2142.0,
+      "front": 2339.0,
+      "left": 1609.0,
+      "right": 820.7
+     },
+     "rule": ">= 4 on breaking load at x1.12 over the holds, walking p95 and the unloaded full-range poses"
+    },
+    "drive": {
+     "shaft_stroke_deg": [
+      22.85,
+      -15.55
+     ],
+     "shaft_torque_largest_nm": 172.6,
+     "shaft_torque_standing_nm": 12.54,
+     "side_shaft_stroke_each_way_deg": 15.92
+    },
+    "g2": {
+     "dead_band_deg": 3.815,
+     "dead_band_is": "a confirmed jump: a load step over which the block rotation snaps (one level crossing from stop to stop)",
+     "first_slack_fe_nm": {
+      "minus": 50.72,
+      "plus": null
+     },
+     "first_slack_lat_nm": {
+      "minus": 18.29,
+      "plus": 19.72
+     },
+     "governing_case": {
+      "axis": "lat",
+      "both_slack_rotation_deg": 0.0,
+      "bound_lsj_nm": [
+       -18.83,
+       19.28
+      ],
+      "config": "unsealed",
+      "dead_band_deg": 3.815,
+      "jumps_confirmed": 8,
+      "largest_jump_deg": 3.815,
+      "mode": "counter_rotate",
+      "rotation_span_deg": 7.288
+     },
+     "hysteresis_case": "counter_rotate lat unsealed",
+     "hysteresis_frictionless_largest_deg": 6.312,
+     "least_stiffness_while_slack_nm_per_deg": 24.56,
+     "least_taut_stiffness_at_zero_nm_per_deg": 2.476,
+     "lowest_N_pivot_n": 2558.0,
+     "pass": false,
+     "rule": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported"
+    },
+    "held_stiffness": {
+     "sealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 9 of 9 levels sit on a stop and 0 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     },
+     "unsealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 9 of 9 levels sit on a stop and 0 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     }
+    },
+    "max_residual": 5.612e-09,
+    "n_levels": 9,
+    "nod": {
+     "gov_largest_deg": 1.767,
+     "gov_mid_deg": -1.767,
+     "gov_upright_deg": 0.676,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.778,
+     "walk_p95_unsealed_deg": 5.333
+    },
+    "pivot_pressure": {
+     "area_basis": "detail.json pivot_pressure_new: area = squeeze / pressure per level (moved pivots, r_p per level); standing on the upright area, peak on the full-tilt area",
+     "by_cup": {
+      "PET-P Ertalyte TX": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 15.07,
+       "pass": true,
+       "ratio_peak": 0.259,
+       "ratio_standing": 0.7652,
+       "short_term_allow_mpa": 70.07,
+       "tag": "borrowed"
+      },
+      "POM-C, ISO 604 x K_POM": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "L1/2"
+       ],
+       "long_term_allow_mpa": 11.18,
+       "pass": false,
+       "ratio_peak": 0.2925,
+       "ratio_standing": 1.031,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "POM-C, own creep modulus": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 11.66,
+       "pass": true,
+       "ratio_peak": 0.2925,
+       "ratio_standing": 0.9889,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "bearing PEEK Ketron HPV": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 22.36,
+       "pass": true,
+       "ratio_peak": 0.1974,
+       "ratio_standing": 0.5157,
+       "short_term_allow_mpa": 91.93,
+       "tag": "borrowed"
+      },
+      "old POM 10 MPa [design]": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "T9/10",
+        "T11/12",
+        "T12/L1",
+        "L1/2",
+        "L2/3",
+        "L3/4",
+        "L4/5",
+        "L5/S1"
+       ],
+       "long_term_allow_mpa": 10.0,
+       "pass": false,
+       "ratio_peak": 0.2722,
+       "ratio_standing": 1.153,
+       "short_term_allow_mpa": 66.67,
+       "tag": "[design, unsourced] (round 2's POM 10 MPa and 100 / 1.5)"
+      }
+     },
+     "largest_peak_level": "L1/2",
+     "largest_peak_mpa": 18.15,
+     "largest_standing_level": "L1/2",
+     "largest_standing_mpa": 11.53,
+     "per_level": {
+      "L1/2": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 18.15,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 11.53
+      },
+      "L2/3": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 16.29,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.16
+      },
+      "L3/4": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 16.48,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.18
+      },
+      "L4/5": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 16.6,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.19
+      },
+      "L5/S1": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 15.95,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.12
+      },
+      "T10/11": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 13.28,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 9.884
+      },
+      "T11/12": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 14.4,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T12/L1": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 14.42,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T9/10": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 14.09,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.54
+      }
+     },
+     "rule": "standing N_pivot / area <= long-term allowable at every level, peak N_pivot / full-tilt area <= short-term / 1.5, no lift-off"
+    },
+    "preload_n": {
+     "back": 940.9,
+     "front": 1400.0,
+     "side": 300.0
+    },
+    "shape": {
+     "hang_lean_60": {
+      "case": "hang lean 60",
+      "chest_shift_mm": 53.33,
+      "kink_deg": 5.414,
+      "levels_on_stops": 8,
+      "redistribution_deg": 19.68
+     },
+     "holds": [
+      {
+       "case": "hang lean 0",
+       "chest_shift_mm": 34.63,
+       "kink_deg": 5.112,
+       "levels_on_stops": 8,
+       "redistribution_deg": 13.37
+      },
+      {
+       "case": "hang lean 15",
+       "chest_shift_mm": 46.49,
+       "kink_deg": 12.55,
+       "levels_on_stops": 8,
+       "redistribution_deg": 19.02
+      },
+      {
+       "case": "hang lean 30",
+       "chest_shift_mm": 53.38,
+       "kink_deg": 11.53,
+       "levels_on_stops": 8,
+       "redistribution_deg": 22.62
+      },
+      {
+       "case": "hang lean 45",
+       "chest_shift_mm": 55.57,
+       "kink_deg": 7.82,
+       "levels_on_stops": 8,
+       "redistribution_deg": 21.54
+      },
+      {
+       "case": "hang lean 60",
+       "chest_shift_mm": 53.33,
+       "kink_deg": 5.414,
+       "levels_on_stops": 8,
+       "redistribution_deg": 19.68
+      },
+      {
+       "case": "hang lean 75",
+       "chest_shift_mm": 44.92,
+       "kink_deg": 4.31,
+       "levels_on_stops": 8,
+       "redistribution_deg": 16.13
+      },
+      {
+       "case": "reach lean 0",
+       "chest_shift_mm": 16.88,
+       "kink_deg": 6.332,
+       "levels_on_stops": 8,
+       "redistribution_deg": 9.362
+      },
+      {
+       "case": "reach lean 15",
+       "chest_shift_mm": 44.34,
+       "kink_deg": 13.49,
+       "levels_on_stops": 8,
+       "redistribution_deg": 19.02
+      },
+      {
+       "case": "reach lean 30",
+       "chest_shift_mm": 53.38,
+       "kink_deg": 11.53,
+       "levels_on_stops": 8,
+       "redistribution_deg": 22.62
+      },
+      {
+       "case": "reach lean 45",
+       "chest_shift_mm": 55.57,
+       "kink_deg": 7.82,
+       "levels_on_stops": 8,
+       "redistribution_deg": 21.54
+      },
+      {
+       "case": "reach lean 60",
+       "chest_shift_mm": 53.33,
+       "kink_deg": 5.414,
+       "levels_on_stops": 8,
+       "redistribution_deg": 19.68
+      },
+      {
+       "case": "reach lean 75",
+       "chest_shift_mm": 43.51,
+       "kink_deg": 6.923,
+       "levels_on_stops": 8,
+       "redistribution_deg": 16.13
+      },
+      {
+       "case": "side lean 0",
+       "chest_shift_mm": 34.63,
+       "kink_deg": 5.112,
+       "levels_on_stops": 8,
+       "redistribution_deg": 13.37
+      },
+      {
+       "case": "side lean 15",
+       "chest_shift_mm": 46.49,
+       "kink_deg": 12.55,
+       "levels_on_stops": 8,
+       "redistribution_deg": 19.02
+      },
+      {
+       "case": "side lean 30",
+       "chest_shift_mm": 53.38,
+       "kink_deg": 11.53,
+       "levels_on_stops": 8,
+       "redistribution_deg": 22.62
+      },
+      {
+       "case": "side lean 45",
+       "chest_shift_mm": 55.57,
+       "kink_deg": 7.82,
+       "levels_on_stops": 8,
+       "redistribution_deg": 21.54
+      },
+      {
+       "case": "side lean 60",
+       "chest_shift_mm": 53.33,
+       "kink_deg": 5.414,
+       "levels_on_stops": 8,
+       "redistribution_deg": 19.68
+      },
+      {
+       "case": "side lean 75",
+       "chest_shift_mm": 44.92,
+       "kink_deg": 4.31,
+       "levels_on_stops": 8,
+       "redistribution_deg": 16.13
+      },
+      {
+       "case": "hang side -36.3 at 0.5 of range",
+       "chest_shift_mm": 29.33,
+       "kink_deg": 5.725,
+       "levels_on_stops": 8,
+       "redistribution_deg": 12.25
+      },
+      {
+       "case": "hang side 36.3 at 0.5 of range",
+       "chest_shift_mm": 29.33,
+       "kink_deg": 5.725,
+       "levels_on_stops": 8,
+       "redistribution_deg": 12.25
+      },
+      {
+       "case": "reach side -36.3 at 0.5 of range",
+       "chest_shift_mm": 29.33,
+       "kink_deg": 5.725,
+       "levels_on_stops": 8,
+       "redistribution_deg": 12.25
+      },
+      {
+       "case": "reach side 36.3 at 0.5 of range",
+       "chest_shift_mm": 29.33,
+       "kink_deg": 5.725,
+       "levels_on_stops": 8,
+       "redistribution_deg": 12.25
+      },
+      {
+       "case": "side side -36.3 at 0.5 of range",
+       "chest_shift_mm": 29.33,
+       "kink_deg": 5.725,
+       "levels_on_stops": 8,
+       "redistribution_deg": 12.25
+      },
+      {
+       "case": "side side 36.3 at 0.5 of range",
+       "chest_shift_mm": 29.33,
+       "kink_deg": 5.725,
+       "levels_on_stops": 8,
+       "redistribution_deg": 12.25
+      }
+     ],
+     "levels_on_stops_at_hang_lean_60": 8,
+     "levels_on_stops_max": 8,
+     "unloaded_share_error_pct_worst": 3939.0,
+     "worst_chest_shift": {
+      "case": "hang lean 45",
+      "value": 55.57
+     },
+     "worst_kink": {
+      "case": "reach lean 15",
+      "value": 13.49
+     },
+     "worst_redistribution": {
+      "case": "reach lean 30",
+      "value": 22.62
+     }
+    },
+    "shares_source": "package/data/rom.json shares.moving_column",
+    "squeeze": {
+     "everywhere": {
+      "full_range": {
+       "full_ext": {
+        "largest_N_pivot_n": 3504.0
+       },
+       "full_flex": {
+        "largest_N_pivot_n": 2285.0
+       },
+       "full_side": {
+        "largest_N_pivot_n": 2567.0
+       }
+      },
+      "largest_at": "reach lean 0",
+      "largest_level": "T9/10",
+      "largest_n": 3695.0,
+      "largest_spring_axial_at": "standing",
+      "largest_spring_axial_n": 0.0,
+      "lowest_at": "full_flex",
+      "lowest_n": 2285.0,
+      "standing_largest_n": 2941.0,
+      "standing_spring_axial_n": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "lift_off": false,
+     "lowest_N_pivot_n": 2420.0,
+     "peak_largest_N_pivot_n": 3695.0,
+     "standing_added_by_springs_n": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "standing_largest_N_pivot_n": 2941.0,
+     "standing_n": 2941.0
+    },
+    "standing_levels_held_by_preload": 0,
+    "standing_levels_on_stops": 9,
+    "travel_limited": {
+     "fe": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "lat": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    },
+    "walking_sealed_largest_level_swing_deg": 13.98
+   },
+   "round2_basis": {
+    "cables": {
+     "factor_by_group": {
+      "back": 6.953,
+      "front": 6.367,
+      "left": 4.628,
+      "right": 9.073
+     },
+     "factor_min": 4.628,
+     "factor_min_holds_only": 4.628,
+     "pass": true,
+     "peak_tension_n": {
+      "back": 2142.0,
+      "front": 2339.0,
+      "left": 1609.0,
+      "right": 820.7
+     },
+     "rule": ">= 4 on breaking load at x1.12 over the holds, walking p95 and the unloaded full-range poses"
+    },
+    "drive": {
+     "shaft_stroke_deg": [
+      22.85,
+      -15.55
+     ],
+     "shaft_torque_largest_nm": 172.6,
+     "shaft_torque_standing_nm": 12.54,
+     "side_shaft_stroke_each_way_deg": 15.92
+    },
+    "g2": {
+     "dead_band_deg": 3.815,
+     "dead_band_is": "a confirmed jump: a load step over which the block rotation snaps (one level crossing from stop to stop)",
+     "first_slack_fe_nm": {
+      "minus": 50.72,
+      "plus": null
+     },
+     "first_slack_lat_nm": {
+      "minus": 18.29,
+      "plus": 19.72
+     },
+     "governing_case": {
+      "axis": "lat",
+      "both_slack_rotation_deg": 0.0,
+      "bound_lsj_nm": [
+       -18.83,
+       19.28
+      ],
+      "config": "unsealed",
+      "dead_band_deg": 3.815,
+      "jumps_confirmed": 8,
+      "largest_jump_deg": 3.815,
+      "mode": "counter_rotate",
+      "rotation_span_deg": 7.288
+     },
+     "hysteresis_case": "counter_rotate lat unsealed",
+     "hysteresis_frictionless_largest_deg": 6.312,
+     "least_stiffness_while_slack_nm_per_deg": 24.56,
+     "least_taut_stiffness_at_zero_nm_per_deg": 2.476,
+     "lowest_N_pivot_n": 2558.0,
+     "pass": false,
+     "rule": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported"
+    },
+    "held_stiffness": {
+     "sealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 9 of 9 levels sit on a stop and 0 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     },
+     "unsealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 9 of 9 levels sit on a stop and 0 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     }
+    },
+    "max_residual": 6.022e-09,
+    "n_levels": 9,
+    "nod": {
+     "gov_largest_deg": 1.767,
+     "gov_mid_deg": -1.767,
+     "gov_upright_deg": 0.676,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.778,
+     "walk_p95_unsealed_deg": 5.333
+    },
+    "pivot_pressure": {
+     "area_basis": "detail.json pivot_pressure_new: area = squeeze / pressure per level (moved pivots, r_p per level); standing on the upright area, peak on the full-tilt area",
+     "by_cup": {
+      "PET-P Ertalyte TX": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 15.07,
+       "pass": true,
+       "ratio_peak": 0.259,
+       "ratio_standing": 0.7652,
+       "short_term_allow_mpa": 70.07,
+       "tag": "borrowed"
+      },
+      "POM-C, ISO 604 x K_POM": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "L1/2"
+       ],
+       "long_term_allow_mpa": 11.18,
+       "pass": false,
+       "ratio_peak": 0.2925,
+       "ratio_standing": 1.031,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "POM-C, own creep modulus": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 11.66,
+       "pass": true,
+       "ratio_peak": 0.2925,
+       "ratio_standing": 0.9889,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "bearing PEEK Ketron HPV": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 22.36,
+       "pass": true,
+       "ratio_peak": 0.1974,
+       "ratio_standing": 0.5157,
+       "short_term_allow_mpa": 91.93,
+       "tag": "borrowed"
+      },
+      "old POM 10 MPa [design]": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "T9/10",
+        "T11/12",
+        "T12/L1",
+        "L1/2",
+        "L2/3",
+        "L3/4",
+        "L4/5",
+        "L5/S1"
+       ],
+       "long_term_allow_mpa": 10.0,
+       "pass": false,
+       "ratio_peak": 0.2722,
+       "ratio_standing": 1.153,
+       "short_term_allow_mpa": 66.67,
+       "tag": "[design, unsourced] (round 2's POM 10 MPa and 100 / 1.5)"
+      }
+     },
+     "largest_peak_level": "L1/2",
+     "largest_peak_mpa": 18.15,
+     "largest_standing_level": "L1/2",
+     "largest_standing_mpa": 11.53,
+     "per_level": {
+      "L1/2": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 18.15,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 11.53
+      },
+      "L2/3": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 16.29,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.16
+      },
+      "L3/4": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 16.48,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.18
+      },
+      "L4/5": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 16.6,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.19
+      },
+      "L5/S1": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 15.95,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.12
+      },
+      "T10/11": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 13.28,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 9.884
+      },
+      "T11/12": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 14.4,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T12/L1": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 14.42,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T9/10": {
+       "peak_N_pivot_n": 3695.0,
+       "peak_mpa": 14.09,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.54
+      }
+     },
+     "rule": "standing N_pivot / area <= long-term allowable at every level, peak N_pivot / full-tilt area <= short-term / 1.5, no lift-off"
+    },
+    "preload_n": {
+     "back": 940.9,
+     "front": 1400.0,
+     "side": 300.0
+    },
+    "shape": {
+     "hang_lean_60": {
+      "case": "hang lean 60",
+      "chest_shift_mm": 37.22,
+      "kink_deg": 5.042,
+      "levels_on_stops": 8,
+      "redistribution_deg": 14.01
+     },
+     "holds": [
+      {
+       "case": "hang lean 0",
+       "chest_shift_mm": 34.63,
+       "kink_deg": 5.112,
+       "levels_on_stops": 8,
+       "redistribution_deg": 13.37
+      },
+      {
+       "case": "hang lean 15",
+       "chest_shift_mm": 42.56,
+       "kink_deg": 12.5,
+       "levels_on_stops": 8,
+       "redistribution_deg": 18.28
+      },
+      {
+       "case": "hang lean 30",
+       "chest_shift_mm": 45.45,
+       "kink_deg": 11.36,
+       "levels_on_stops": 8,
+       "redistribution_deg": 20.39
+      },
+      {
+       "case": "hang lean 45",
+       "chest_shift_mm": 43.57,
+       "kink_deg": 7.541,
+       "levels_on_stops": 8,
+       "redistribution_deg": 17.29
+      },
+      {
+       "case": "hang lean 60",
+       "chest_shift_mm": 37.22,
+       "kink_deg": 5.042,
+       "levels_on_stops": 8,
+       "redistribution_deg": 14.01
+      },
+      {
+       "case": "hang lean 75",
+       "chest_shift_mm": 24.68,
+       "kink_deg": 2.652,
+       "levels_on_stops": 8,
+       "redistribution_deg": 8.442
+      },
+      {
+       "case": "reach lean 0",
+       "chest_shift_mm": 16.88,
+       "kink_deg": 6.331,
+       "levels_on_stops": 8,
+       "redistribution_deg": 9.362
+      },
+      {
+       "case": "reach lean 15",
+       "chest_shift_mm": 40.41,
+       "kink_deg": 13.44,
+       "levels_on_stops": 8,
+       "redistribution_deg": 18.28
+      },
+      {
+       "case": "reach lean 30",
+       "chest_shift_mm": 45.45,
+       "kink_deg": 11.36,
+       "levels_on_stops": 8,
+       "redistribution_deg": 20.39
+      },
+      {
+       "case": "reach lean 45",
+       "chest_shift_mm": 43.57,
+       "kink_deg": 7.541,
+       "levels_on_stops": 8,
+       "redistribution_deg": 17.29
+      },
+      {
+       "case": "reach lean 60",
+       "chest_shift_mm": 37.22,
+       "kink_deg": 5.042,
+       "levels_on_stops": 8,
+       "redistribution_deg": 14.01
+      },
+      {
+       "case": "reach lean 75",
+       "chest_shift_mm": 23.28,
+       "kink_deg": 3.62,
+       "levels_on_stops": 8,
+       "redistribution_deg": 8.402
+      },
+      {
+       "case": "side lean 0",
+       "chest_shift_mm": 34.63,
+       "kink_deg": 5.112,
+       "levels_on_stops": 8,
+       "redistribution_deg": 13.37
+      },
+      {
+       "case": "side lean 15",
+       "chest_shift_mm": 42.56,
+       "kink_deg": 12.5,
+       "levels_on_stops": 8,
+       "redistribution_deg": 18.28
+      },
+      {
+       "case": "side lean 30",
+       "chest_shift_mm": 45.45,
+       "kink_deg": 11.36,
+       "levels_on_stops": 8,
+       "redistribution_deg": 20.39
+      },
+      {
+       "case": "side lean 45",
+       "chest_shift_mm": 43.57,
+       "kink_deg": 7.541,
+       "levels_on_stops": 8,
+       "redistribution_deg": 17.29
+      },
+      {
+       "case": "side lean 60",
+       "chest_shift_mm": 37.22,
+       "kink_deg": 5.042,
+       "levels_on_stops": 8,
+       "redistribution_deg": 14.01
+      },
+      {
+       "case": "side lean 75",
+       "chest_shift_mm": 24.68,
+       "kink_deg": 2.652,
+       "levels_on_stops": 8,
+       "redistribution_deg": 8.442
+      },
+      {
+       "case": "hang side -36.3 at 0.5 of range",
+       "chest_shift_mm": 26.89,
+       "kink_deg": 5.8,
+       "levels_on_stops": 8,
+       "redistribution_deg": 11.75
+      },
+      {
+       "case": "hang side 36.3 at 0.5 of range",
+       "chest_shift_mm": 26.89,
+       "kink_deg": 5.8,
+       "levels_on_stops": 8,
+       "redistribution_deg": 11.75
+      },
+      {
+       "case": "reach side -36.3 at 0.5 of range",
+       "chest_shift_mm": 26.89,
+       "kink_deg": 5.8,
+       "levels_on_stops": 8,
+       "redistribution_deg": 11.75
+      },
+      {
+       "case": "reach side 36.3 at 0.5 of range",
+       "chest_shift_mm": 26.89,
+       "kink_deg": 5.8,
+       "levels_on_stops": 8,
+       "redistribution_deg": 11.75
+      },
+      {
+       "case": "side side -36.3 at 0.5 of range",
+       "chest_shift_mm": 26.89,
+       "kink_deg": 5.8,
+       "levels_on_stops": 8,
+       "redistribution_deg": 11.75
+      },
+      {
+       "case": "side side 36.3 at 0.5 of range",
+       "chest_shift_mm": 26.89,
+       "kink_deg": 5.8,
+       "levels_on_stops": 8,
+       "redistribution_deg": 11.75
+      }
+     ],
+     "levels_on_stops_at_hang_lean_60": 8,
+     "levels_on_stops_max": 8,
+     "unloaded_share_error_pct_worst": 2708.0,
+     "worst_chest_shift": {
+      "case": "hang lean 30",
+      "value": 45.45
+     },
+     "worst_kink": {
+      "case": "reach lean 15",
+      "value": 13.44
+     },
+     "worst_redistribution": {
+      "case": "hang lean 30",
+      "value": 20.39
+     }
+    },
+    "shares_source": "round 2 targets.json via spinelib.levels (range shares)",
+    "squeeze": {
+     "everywhere": {
+      "full_range": {
+       "full_ext": {
+        "largest_N_pivot_n": 3504.0
+       },
+       "full_flex": {
+        "largest_N_pivot_n": 2285.0
+       },
+       "full_side": {
+        "largest_N_pivot_n": 2567.0
+       }
+      },
+      "largest_at": "reach lean 0",
+      "largest_level": "T9/10",
+      "largest_n": 3695.0,
+      "largest_spring_axial_at": "standing",
+      "largest_spring_axial_n": 0.0,
+      "lowest_at": "full_flex",
+      "lowest_n": 2285.0,
+      "standing_largest_n": 2941.0,
+      "standing_spring_axial_n": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "lift_off": false,
+     "lowest_N_pivot_n": 2420.0,
+     "peak_largest_N_pivot_n": 3695.0,
+     "standing_added_by_springs_n": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "standing_largest_N_pivot_n": 2941.0,
+     "standing_n": 2941.0
+    },
+    "standing_levels_held_by_preload": 0,
+    "standing_levels_on_stops": 9,
+    "travel_limited": {
+     "fe": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "lat": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    },
+    "walking_sealed_largest_level_swing_deg": 13.98
+   }
+  },
+  "ring_reference": {
+   "friction_fe": {
+    "fe_mu0": {
+     "M_nm": 142.7,
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 0.9725,
+     "mu_pivot": 0.1,
+     "mu_tube": 0.05
+    },
+    "fe_mu1": {
+     "M_nm": 142.7,
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 0.7878,
+     "mu_pivot": 0.2,
+     "mu_tube": 0.2
+    },
+    "source": "spring_fit3.json part1.friction.reference_ring (round 2's friction solver, J2 path to 142.7 N m and back, fe axis)"
+   },
+   "gates": {
+    "G2": {
+     "criterion": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported; computed here, round 2 basis",
+     "pass": true,
+     "value_deg": 0.0
+    },
+    "G4": {
+     "column_failing": [
+      "canal",
+      "stop_pads_vs_back_bosses",
+      "tendon_bosses"
+     ],
+     "column_items": {
+      "canal": false,
+      "centre_tube_wall": true,
+      "seat": true,
+      "stop_pads_vs_back_bosses": false,
+      "tendon_bosses": false,
+      "tube_spacing": true
+     },
+     "criterion": "detail.json gates.G4 (seat, tube walls, tendon bosses, spacing, canal, stop pads against back bosses) and, with springs, spring_set.json gates.G4 (unit room)",
+     "pass": false,
+     "springs": {
+      "pass": false,
+      "source": "the ring does not fit (claims: the ring row; spring_fit3.json part1.reference_ring)"
+     }
+    },
+    "G5": {
+     "cable_factor_min": 6.043,
+     "criterion": "detail.json gates.G5 items other than cables and pivot pressure (plates, tube, mouth bearing, stop pads, cable bend radius), recomputed here: cables >= 4 x1.12 over holds, walking p95 and unloaded full range; pivot pressure per level against each cup's allowables (materials.json); with springs, spring life (spring_set.json)",
+     "cups_passing": [
+      "PET-P Ertalyte TX",
+      "POM-C, own creep modulus",
+      "bearing PEEK Ketron HPV"
+     ],
+     "failing": [
+      "cable_bend_radius"
+     ],
+     "items": {
+      "cable_bend_radius": false,
+      "cables (this case)": true,
+      "centre_tube": true,
+      "end_plates": true,
+      "mouth_print_bearing": true,
+      "pivot pressure (any cup material listed)": true,
+      "stop_pads": true
+     },
+     "pass": false
+    },
+    "beats_reference": {
+     "criterion": "< 5.4 deg and < 16.0 mm in every hold, round 2 basis (memo 121's reference)",
+     "pass": false,
+     "value": [
+      5.39,
+      16.67
+     ]
+    },
+    "nod": {
+     "criterion": "governing <= 3.0 deg, walking p95 <= 1.0 deg (round 2)",
+     "pass": true,
+     "value_deg": [
+      0.5135,
+      0.8007,
+      0.9584
+     ]
+    },
+    "promising_part_a": {
+     "criterion": "ticket, Promising (part A): with the lead column, passes G1 to G5, every level's unloaded share within +/-25 % of its in-vivo share, loaded redistribution in record 0049's holds below 5.4 deg and 16 mm, nod <= 3.0 deg governing and <= 1.0 deg at walking p95, all as magnitudes",
+     "failing": [
+      "G1 (bom.json)",
+      "G4",
+      "G5",
+      "below 5.4 deg and 16 mm in every hold",
+      "share within 25 % in vivo"
+     ],
+     "items": {
+      "G1 (bom.json)": false,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "below 5.4 deg and 16 mm in every hold": false,
+      "nod": true,
+      "share within 25 % in vivo": false
+     },
+     "pass": false
+    },
+    "share_25pct_invivo": {
+     "criterion": "every level's unloaded share within +/-25 % of its in-vivo share (rom.json), every mid-range pose",
+     "pass": false,
+     "value_pct": 59.87
+    }
+   },
+   "invivo_basis": {
+    "cables": {
+     "factor_by_group": {
+      "back": 7.933,
+      "front": 6.044,
+      "left": 6.043,
+      "right": 6.268
+     },
+     "factor_min": 6.043,
+     "factor_min_holds_only": 6.043,
+     "pass": true,
+     "peak_tension_n": {
+      "back": 1877.0,
+      "front": 2464.0,
+      "left": 1232.0,
+      "right": 1188.0
+     },
+     "rule": ">= 4 on breaking load at x1.12 over the holds, walking p95 and the unloaded full-range poses"
+    },
+    "drive": {
+     "shaft_stroke_deg": [
+      29.18,
+      -9.795
+     ],
+     "shaft_torque_largest_nm": 114.8,
+     "shaft_torque_standing_nm": 12.54,
+     "side_shaft_stroke_each_way_deg": 16.59
+    },
+    "g2": {
+     "dead_band_deg": 0.0,
+     "dead_band_is": "block rotation with BOTH bend tendon groups slack (no tendon holds the block: it swings between the stops)",
+     "first_slack_fe_nm": {
+      "minus": 63.41,
+      "plus": null
+     },
+     "first_slack_lat_nm": {
+      "minus": 22.86,
+      "plus": 22.35
+     },
+     "governing_case": {
+      "axis": "fe",
+      "both_slack_rotation_deg": 0.0,
+      "bound_lsj_nm": [
+       -84.54,
+       42.56
+      ],
+      "config": "unsealed",
+      "dead_band_deg": 0.0,
+      "jumps_confirmed": 0,
+      "largest_jump_deg": 0.0,
+      "mode": "counter_rotate",
+      "rotation_span_deg": 0.6626
+     },
+     "hysteresis_case": "first_harmonic median fe sealed",
+     "hysteresis_frictionless_largest_deg": 2.264e-13,
+     "least_stiffness_while_slack_nm_per_deg": 32.06,
+     "least_taut_stiffness_at_zero_nm_per_deg": 66.07,
+     "lowest_N_pivot_n": 2664.0,
+     "pass": true,
+     "rule": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported"
+    },
+    "held_stiffness": {
+     "sealed": {
+      "pitch_couple_nm_per_deg": 164.4,
+      "pitch_hz": 8.201,
+      "roll_couple_nm_per_deg": 46.89,
+      "roll_hz": 4.188
+     },
+     "unsealed": {
+      "pitch_couple_nm_per_deg": 45.11,
+      "pitch_hz": 4.246,
+      "roll_couple_nm_per_deg": 20.5,
+      "roll_hz": 2.713
+     }
+    },
+    "max_residual": 5.451e-09,
+    "n_levels": 9,
+    "nod": {
+     "gov_largest_deg": 0.5135,
+     "gov_mid_deg": -0.4518,
+     "gov_upright_deg": -0.5135,
+     "pass": true,
+     "walk_p95_sealed_deg": 0.9584,
+     "walk_p95_unsealed_deg": 0.8007
+    },
+    "pivot_pressure": {
+     "area_basis": "detail.json pivot_pressure_new: area = squeeze / pressure per level (moved pivots, r_p per level); standing on the upright area, peak on the full-tilt area",
+     "by_cup": {
+      "PET-P Ertalyte TX": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 15.07,
+       "pass": true,
+       "ratio_peak": 0.2292,
+       "ratio_standing": 0.7652,
+       "short_term_allow_mpa": 70.07,
+       "tag": "borrowed"
+      },
+      "POM-C, ISO 604 x K_POM": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "L1/2"
+       ],
+       "long_term_allow_mpa": 11.18,
+       "pass": false,
+       "ratio_peak": 0.2588,
+       "ratio_standing": 1.031,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "POM-C, own creep modulus": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 11.66,
+       "pass": true,
+       "ratio_peak": 0.2588,
+       "ratio_standing": 0.9889,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "bearing PEEK Ketron HPV": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 22.36,
+       "pass": true,
+       "ratio_peak": 0.1747,
+       "ratio_standing": 0.5157,
+       "short_term_allow_mpa": 91.93,
+       "tag": "borrowed"
+      },
+      "old POM 10 MPa [design]": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "T9/10",
+        "T11/12",
+        "T12/L1",
+        "L1/2",
+        "L2/3",
+        "L3/4",
+        "L4/5",
+        "L5/S1"
+       ],
+       "long_term_allow_mpa": 10.0,
+       "pass": false,
+       "ratio_peak": 0.2408,
+       "ratio_standing": 1.153,
+       "short_term_allow_mpa": 66.67,
+       "tag": "[design, unsourced] (round 2's POM 10 MPa and 100 / 1.5)"
+      }
+     },
+     "largest_peak_level": "L1/2",
+     "largest_peak_mpa": 16.06,
+     "largest_standing_level": "L1/2",
+     "largest_standing_mpa": 11.53,
+     "per_level": {
+      "L1/2": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 16.06,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 11.53
+      },
+      "L2/3": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.41,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.16
+      },
+      "L3/4": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.58,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.18
+      },
+      "L4/5": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.69,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.19
+      },
+      "L5/S1": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.11,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.12
+      },
+      "T10/11": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 11.75,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 9.884
+      },
+      "T11/12": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 12.74,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T12/L1": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 12.76,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T9/10": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 12.47,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.54
+      }
+     },
+     "rule": "standing N_pivot / area <= long-term allowable at every level, peak N_pivot / full-tilt area <= short-term / 1.5, no lift-off"
+    },
+    "preload_n": {
+     "back": 940.9,
+     "front": 1400.0,
+     "side": 300.0
+    },
+    "shape": {
+     "hang_lean_60": {
+      "case": "hang lean 60",
+      "chest_shift_mm": 32.59,
+      "kink_deg": 2.617,
+      "levels_on_stops": 1,
+      "redistribution_deg": 10.22
+     },
+     "holds": [
+      {
+       "case": "hang lean 0",
+       "chest_shift_mm": 2.024,
+       "kink_deg": 0.2013,
+       "levels_on_stops": 0,
+       "redistribution_deg": 0.6105
+      },
+      {
+       "case": "hang lean 15",
+       "chest_shift_mm": 10.75,
+       "kink_deg": 0.6168,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.274
+      },
+      {
+       "case": "hang lean 30",
+       "chest_shift_mm": 19.14,
+       "kink_deg": 1.262,
+       "levels_on_stops": 0,
+       "redistribution_deg": 5.872
+      },
+      {
+       "case": "hang lean 45",
+       "chest_shift_mm": 26.8,
+       "kink_deg": 1.917,
+       "levels_on_stops": 0,
+       "redistribution_deg": 8.258
+      },
+      {
+       "case": "hang lean 60",
+       "chest_shift_mm": 32.59,
+       "kink_deg": 2.617,
+       "levels_on_stops": 1,
+       "redistribution_deg": 10.22
+      },
+      {
+       "case": "hang lean 75",
+       "chest_shift_mm": 34.1,
+       "kink_deg": 3.464,
+       "levels_on_stops": 2,
+       "redistribution_deg": 11.51
+      },
+      {
+       "case": "reach lean 0",
+       "chest_shift_mm": 1.241,
+       "kink_deg": 0.2252,
+       "levels_on_stops": 0,
+       "redistribution_deg": 0.4978
+      },
+      {
+       "case": "reach lean 15",
+       "chest_shift_mm": 7.233,
+       "kink_deg": 1.162,
+       "levels_on_stops": 0,
+       "redistribution_deg": 2.084
+      },
+      {
+       "case": "reach lean 30",
+       "chest_shift_mm": 15.95,
+       "kink_deg": 1.534,
+       "levels_on_stops": 0,
+       "redistribution_deg": 4.742
+      },
+      {
+       "case": "reach lean 45",
+       "chest_shift_mm": 23.9,
+       "kink_deg": 1.922,
+       "levels_on_stops": 0,
+       "redistribution_deg": 7.211
+      },
+      {
+       "case": "reach lean 60",
+       "chest_shift_mm": 29.82,
+       "kink_deg": 2.625,
+       "levels_on_stops": 1,
+       "redistribution_deg": 9.219
+      },
+      {
+       "case": "reach lean 75",
+       "chest_shift_mm": 32.04,
+       "kink_deg": 3.435,
+       "levels_on_stops": 1,
+       "redistribution_deg": 10.77
+      },
+      {
+       "case": "side lean 0",
+       "chest_shift_mm": 1.954,
+       "kink_deg": 0.2219,
+       "levels_on_stops": 0,
+       "redistribution_deg": 0.5854
+      },
+      {
+       "case": "side lean 15",
+       "chest_shift_mm": 10.86,
+       "kink_deg": 0.6331,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.296
+      },
+      {
+       "case": "side lean 30",
+       "chest_shift_mm": 19.41,
+       "kink_deg": 1.258,
+       "levels_on_stops": 0,
+       "redistribution_deg": 5.936
+      },
+      {
+       "case": "side lean 45",
+       "chest_shift_mm": 27.19,
+       "kink_deg": 1.912,
+       "levels_on_stops": 0,
+       "redistribution_deg": 8.359
+      },
+      {
+       "case": "side lean 60",
+       "chest_shift_mm": 32.85,
+       "kink_deg": 2.618,
+       "levels_on_stops": 1,
+       "redistribution_deg": 10.3
+      },
+      {
+       "case": "side lean 75",
+       "chest_shift_mm": 34.29,
+       "kink_deg": 3.472,
+       "levels_on_stops": 2,
+       "redistribution_deg": 11.58
+      },
+      {
+       "case": "hang side -36.3 at 0.5 of range",
+       "chest_shift_mm": 12.05,
+       "kink_deg": 0.6864,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.887
+      },
+      {
+       "case": "hang side 36.3 at 0.5 of range",
+       "chest_shift_mm": 12.05,
+       "kink_deg": 0.6856,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.887
+      },
+      {
+       "case": "reach side -36.3 at 0.5 of range",
+       "chest_shift_mm": 11.28,
+       "kink_deg": 0.79,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.818
+      },
+      {
+       "case": "reach side 36.3 at 0.5 of range",
+       "chest_shift_mm": 11.28,
+       "kink_deg": 0.7922,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.82
+      },
+      {
+       "case": "side side -36.3 at 0.5 of range",
+       "chest_shift_mm": 13.58,
+       "kink_deg": 0.8353,
+       "levels_on_stops": 0,
+       "redistribution_deg": 4.423
+      },
+      {
+       "case": "side side 36.3 at 0.5 of range",
+       "chest_shift_mm": 9.807,
+       "kink_deg": 0.9071,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.477
+      }
+     ],
+     "levels_on_stops_at_hang_lean_60": 1,
+     "levels_on_stops_max": 2,
+     "unloaded_share_error_pct_worst": 59.87,
+     "worst_chest_shift": {
+      "case": "side lean 75",
+      "value": 34.29
+     },
+     "worst_kink": {
+      "case": "side lean 75",
+      "value": 3.472
+     },
+     "worst_redistribution": {
+      "case": "side lean 75",
+      "value": 11.58
+     }
+    },
+    "shares_source": "package/data/rom.json shares.moving_column",
+    "squeeze": {
+     "everywhere": {
+      "full_range": {
+       "full_ext": {
+        "largest_N_pivot_n": 2886.0
+       },
+       "full_flex": {
+        "largest_N_pivot_n": 2191.0
+       },
+       "full_side": {
+        "largest_N_pivot_n": 3053.0
+       }
+      },
+      "largest_at": "side side 36.3 at 0.5 of range",
+      "largest_level": "T9/10",
+      "largest_n": 3269.0,
+      "largest_spring_axial_at": "standing",
+      "largest_spring_axial_n": 0.0,
+      "lowest_at": "hang lean 90",
+      "lowest_n": 1436.0,
+      "standing_largest_n": 2941.0,
+      "standing_spring_axial_n": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "lift_off": false,
+     "lowest_N_pivot_n": 1436.0,
+     "peak_largest_N_pivot_n": 3269.0,
+     "standing_added_by_springs_n": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "standing_largest_N_pivot_n": 2941.0,
+     "standing_n": 2941.0
+    },
+    "standing_levels_held_by_preload": 0,
+    "standing_levels_on_stops": 0,
+    "travel_limited": {
+     "fe": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "lat": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    },
+    "walking_sealed_largest_level_swing_deg": 2.345
+   },
+   "round2_basis": {
+    "cables": {
+     "factor_by_group": {
+      "back": 7.933,
+      "front": 6.044,
+      "left": 6.043,
+      "right": 6.268
+     },
+     "factor_min": 6.043,
+     "factor_min_holds_only": 6.043,
+     "pass": true,
+     "peak_tension_n": {
+      "back": 1877.0,
+      "front": 2464.0,
+      "left": 1232.0,
+      "right": 1188.0
+     },
+     "rule": ">= 4 on breaking load at x1.12 over the holds, walking p95 and the unloaded full-range poses"
+    },
+    "drive": {
+     "shaft_stroke_deg": [
+      29.18,
+      -9.795
+     ],
+     "shaft_torque_largest_nm": 114.8,
+     "shaft_torque_standing_nm": 12.54,
+     "side_shaft_stroke_each_way_deg": 16.59
+    },
+    "g2": {
+     "dead_band_deg": 0.0,
+     "dead_band_is": "block rotation with BOTH bend tendon groups slack (no tendon holds the block: it swings between the stops)",
+     "first_slack_fe_nm": {
+      "minus": 63.41,
+      "plus": null
+     },
+     "first_slack_lat_nm": {
+      "minus": 22.86,
+      "plus": 22.35
+     },
+     "governing_case": {
+      "axis": "fe",
+      "both_slack_rotation_deg": 0.0,
+      "bound_lsj_nm": [
+       -84.54,
+       42.56
+      ],
+      "config": "unsealed",
+      "dead_band_deg": 0.0,
+      "jumps_confirmed": 0,
+      "largest_jump_deg": 0.0,
+      "mode": "counter_rotate",
+      "rotation_span_deg": 0.6626
+     },
+     "hysteresis_case": "first_harmonic median fe sealed",
+     "hysteresis_frictionless_largest_deg": 2.264e-13,
+     "least_stiffness_while_slack_nm_per_deg": 32.06,
+     "least_taut_stiffness_at_zero_nm_per_deg": 66.07,
+     "lowest_N_pivot_n": 2664.0,
+     "pass": true,
+     "rule": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported"
+    },
+    "held_stiffness": {
+     "sealed": {
+      "pitch_couple_nm_per_deg": 164.4,
+      "pitch_hz": 8.201,
+      "roll_couple_nm_per_deg": 46.89,
+      "roll_hz": 4.188
+     },
+     "unsealed": {
+      "pitch_couple_nm_per_deg": 45.11,
+      "pitch_hz": 4.246,
+      "roll_couple_nm_per_deg": 20.5,
+      "roll_hz": 2.713
+     }
+    },
+    "max_residual": 8.727e-10,
+    "n_levels": 9,
+    "nod": {
+     "gov_largest_deg": 0.5135,
+     "gov_mid_deg": -0.4518,
+     "gov_upright_deg": -0.5135,
+     "pass": true,
+     "walk_p95_sealed_deg": 0.9584,
+     "walk_p95_unsealed_deg": 0.8007
+    },
+    "pivot_pressure": {
+     "area_basis": "detail.json pivot_pressure_new: area = squeeze / pressure per level (moved pivots, r_p per level); standing on the upright area, peak on the full-tilt area",
+     "by_cup": {
+      "PET-P Ertalyte TX": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 15.07,
+       "pass": true,
+       "ratio_peak": 0.2292,
+       "ratio_standing": 0.7652,
+       "short_term_allow_mpa": 70.07,
+       "tag": "borrowed"
+      },
+      "POM-C, ISO 604 x K_POM": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "L1/2"
+       ],
+       "long_term_allow_mpa": 11.18,
+       "pass": false,
+       "ratio_peak": 0.2588,
+       "ratio_standing": 1.031,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "POM-C, own creep modulus": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 11.66,
+       "pass": true,
+       "ratio_peak": 0.2588,
+       "ratio_standing": 0.9889,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "bearing PEEK Ketron HPV": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 22.36,
+       "pass": true,
+       "ratio_peak": 0.1747,
+       "ratio_standing": 0.5157,
+       "short_term_allow_mpa": 91.93,
+       "tag": "borrowed"
+      },
+      "old POM 10 MPa [design]": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "T9/10",
+        "T11/12",
+        "T12/L1",
+        "L1/2",
+        "L2/3",
+        "L3/4",
+        "L4/5",
+        "L5/S1"
+       ],
+       "long_term_allow_mpa": 10.0,
+       "pass": false,
+       "ratio_peak": 0.2408,
+       "ratio_standing": 1.153,
+       "short_term_allow_mpa": 66.67,
+       "tag": "[design, unsourced] (round 2's POM 10 MPa and 100 / 1.5)"
+      }
+     },
+     "largest_peak_level": "L1/2",
+     "largest_peak_mpa": 16.06,
+     "largest_standing_level": "L1/2",
+     "largest_standing_mpa": 11.53,
+     "per_level": {
+      "L1/2": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 16.06,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 11.53
+      },
+      "L2/3": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.41,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.16
+      },
+      "L3/4": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.58,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.18
+      },
+      "L4/5": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.69,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.19
+      },
+      "L5/S1": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 14.11,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.12
+      },
+      "T10/11": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 11.75,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 9.884
+      },
+      "T11/12": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 12.74,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T12/L1": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 12.76,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.56
+      },
+      "T9/10": {
+       "peak_N_pivot_n": 3269.0,
+       "peak_mpa": 12.47,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.54
+      }
+     },
+     "rule": "standing N_pivot / area <= long-term allowable at every level, peak N_pivot / full-tilt area <= short-term / 1.5, no lift-off"
+    },
+    "preload_n": {
+     "back": 940.9,
+     "front": 1400.0,
+     "side": 300.0
+    },
+    "shape": {
+     "hang_lean_60": {
+      "case": "hang lean 60",
+      "chest_shift_mm": 16.4,
+      "kink_deg": 1.471,
+      "levels_on_stops": 1,
+      "redistribution_deg": 5.304
+     },
+     "holds": [
+      {
+       "case": "hang lean 0",
+       "chest_shift_mm": 2.024,
+       "kink_deg": 0.2013,
+       "levels_on_stops": 0,
+       "redistribution_deg": 0.6105
+      },
+      {
+       "case": "hang lean 15",
+       "chest_shift_mm": 6.744,
+       "kink_deg": 0.711,
+       "levels_on_stops": 0,
+       "redistribution_deg": 2.14
+      },
+      {
+       "case": "hang lean 30",
+       "chest_shift_mm": 11.09,
+       "kink_deg": 1.166,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.533
+      },
+      {
+       "case": "hang lean 45",
+       "chest_shift_mm": 14.69,
+       "kink_deg": 1.533,
+       "levels_on_stops": 0,
+       "redistribution_deg": 4.689
+      },
+      {
+       "case": "hang lean 60",
+       "chest_shift_mm": 16.4,
+       "kink_deg": 1.471,
+       "levels_on_stops": 1,
+       "redistribution_deg": 5.304
+      },
+      {
+       "case": "hang lean 75",
+       "chest_shift_mm": 13.84,
+       "kink_deg": 1.434,
+       "levels_on_stops": 2,
+       "redistribution_deg": 4.638
+      },
+      {
+       "case": "reach lean 0",
+       "chest_shift_mm": 1.241,
+       "kink_deg": 0.2252,
+       "levels_on_stops": 0,
+       "redistribution_deg": 0.4978
+      },
+      {
+       "case": "reach lean 15",
+       "chest_shift_mm": 3.233,
+       "kink_deg": 1.281,
+       "levels_on_stops": 0,
+       "redistribution_deg": 1.3
+      },
+      {
+       "case": "reach lean 30",
+       "chest_shift_mm": 7.902,
+       "kink_deg": 1.772,
+       "levels_on_stops": 0,
+       "redistribution_deg": 2.696
+      },
+      {
+       "case": "reach lean 45",
+       "chest_shift_mm": 11.79,
+       "kink_deg": 2.167,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.877
+      },
+      {
+       "case": "reach lean 60",
+       "chest_shift_mm": 13.63,
+       "kink_deg": 1.777,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.364
+      },
+      {
+       "case": "reach lean 75",
+       "chest_shift_mm": 11.77,
+       "kink_deg": 1.464,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.982
+      },
+      {
+       "case": "side lean 0",
+       "chest_shift_mm": 1.954,
+       "kink_deg": 0.2219,
+       "levels_on_stops": 0,
+       "redistribution_deg": 0.5854
+      },
+      {
+       "case": "side lean 15",
+       "chest_shift_mm": 6.851,
+       "kink_deg": 0.752,
+       "levels_on_stops": 0,
+       "redistribution_deg": 2.169
+      },
+      {
+       "case": "side lean 30",
+       "chest_shift_mm": 11.36,
+       "kink_deg": 1.226,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.61
+      },
+      {
+       "case": "side lean 45",
+       "chest_shift_mm": 15.08,
+       "kink_deg": 1.608,
+       "levels_on_stops": 0,
+       "redistribution_deg": 4.806
+      },
+      {
+       "case": "side lean 60",
+       "chest_shift_mm": 16.67,
+       "kink_deg": 1.513,
+       "levels_on_stops": 1,
+       "redistribution_deg": 5.39
+      },
+      {
+       "case": "side lean 75",
+       "chest_shift_mm": 14.03,
+       "kink_deg": 1.465,
+       "levels_on_stops": 2,
+       "redistribution_deg": 4.687
+      },
+      {
+       "case": "hang side -36.3 at 0.5 of range",
+       "chest_shift_mm": 9.602,
+       "kink_deg": 0.6575,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.379
+      },
+      {
+       "case": "hang side 36.3 at 0.5 of range",
+       "chest_shift_mm": 9.601,
+       "kink_deg": 0.6597,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.381
+      },
+      {
+       "case": "reach side -36.3 at 0.5 of range",
+       "chest_shift_mm": 8.833,
+       "kink_deg": 0.8648,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.323
+      },
+      {
+       "case": "reach side 36.3 at 0.5 of range",
+       "chest_shift_mm": 8.833,
+       "kink_deg": 0.867,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.325
+      },
+      {
+       "case": "side side -36.3 at 0.5 of range",
+       "chest_shift_mm": 11.13,
+       "kink_deg": 0.6521,
+       "levels_on_stops": 0,
+       "redistribution_deg": 3.742
+      },
+      {
+       "case": "side side 36.3 at 0.5 of range",
+       "chest_shift_mm": 7.356,
+       "kink_deg": 0.982,
+       "levels_on_stops": 0,
+       "redistribution_deg": 2.982
+      }
+     ],
+     "levels_on_stops_at_hang_lean_60": 1,
+     "levels_on_stops_max": 2,
+     "unloaded_share_error_pct_worst": 4.669,
+     "worst_chest_shift": {
+      "case": "side lean 60",
+      "value": 16.67
+     },
+     "worst_kink": {
+      "case": "reach lean 45",
+      "value": 2.167
+     },
+     "worst_redistribution": {
+      "case": "side lean 60",
+      "value": 5.39
+     }
+    },
+    "shares_source": "round 2 targets.json via spinelib.levels (range shares)",
+    "squeeze": {
+     "everywhere": {
+      "full_range": {
+       "full_ext": {
+        "largest_N_pivot_n": 2886.0
+       },
+       "full_flex": {
+        "largest_N_pivot_n": 2191.0
+       },
+       "full_side": {
+        "largest_N_pivot_n": 3053.0
+       }
+      },
+      "largest_at": "side side 36.3 at 0.5 of range",
+      "largest_level": "T9/10",
+      "largest_n": 3269.0,
+      "largest_spring_axial_at": "standing",
+      "largest_spring_axial_n": 0.0,
+      "lowest_at": "hang lean 90",
+      "lowest_n": 1436.0,
+      "standing_largest_n": 2941.0,
+      "standing_spring_axial_n": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "lift_off": false,
+     "lowest_N_pivot_n": 1436.0,
+     "peak_largest_N_pivot_n": 3269.0,
+     "standing_added_by_springs_n": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "standing_largest_N_pivot_n": 2941.0,
+     "standing_n": 2941.0
+    },
+    "standing_levels_held_by_preload": 0,
+    "standing_levels_on_stops": 0,
+    "travel_limited": {
+     "fe": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "lat": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    },
+    "walking_sealed_largest_level_swing_deg": 2.345
+   }
+  },
+  "stock_that_fits": {
+   "friction_fe": {
+    "fe_mu0": {
+     "M_nm": 142.7,
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 0.173,
+     "mu_pivot": 0.1,
+     "mu_tube": 0.05
+    },
+    "fe_mu1": {
+     "M_nm": 142.7,
+     "dead_band_deg": 0.0,
+     "hysteresis_deg": 0.01883,
+     "mu_pivot": 0.2,
+     "mu_tube": 0.2
+    },
+    "source": "spring_fit3.json part1.friction.best_buildable (round 2's friction solver, J2 path to 142.7 N m and back, fe axis)"
+   },
+   "gates": {
+    "G2": {
+     "criterion": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported; computed here, round 2 basis",
+     "pass": false,
+     "value_deg": 0.07777
+    },
+    "G4": {
+     "column_failing": [
+      "canal",
+      "stop_pads_vs_back_bosses",
+      "tendon_bosses"
+     ],
+     "column_items": {
+      "canal": false,
+      "centre_tube_wall": true,
+      "seat": true,
+      "stop_pads_vs_back_bosses": false,
+      "tendon_bosses": false,
+      "tube_spacing": true
+     },
+     "criterion": "detail.json gates.G4 (seat, tube walls, tendon bosses, spacing, canal, stop pads against back bosses) and, with springs, spring_set.json gates.G4 (unit room)",
+     "pass": false,
+     "springs": {
+      "levels_not_fitting": [
+       "L2/3",
+       "L3/4",
+       "L4/5",
+       "L5/S1"
+      ],
+      "pass": false,
+      "source": "spring_set.json gates.G4 (the stock units and the disc pair: every unit inside skin - 5 mm, 1 mm off bone, off tendons)"
+     }
+    },
+    "G5": {
+     "cable_factor_min": 5.099,
+     "criterion": "detail.json gates.G5 items other than cables and pivot pressure (plates, tube, mouth bearing, stop pads, cable bend radius), recomputed here: cables >= 4 x1.12 over holds, walking p95 and unloaded full range; pivot pressure per level against each cup's allowables (materials.json); with springs, spring life (spring_set.json)",
+     "cups_passing": [
+      "PET-P Ertalyte TX",
+      "POM-C, own creep modulus",
+      "bearing PEEK Ketron HPV"
+     ],
+     "failing": [
+      "cable_bend_radius",
+      "spring life"
+     ],
+     "items": {
+      "cable_bend_radius": false,
+      "cables (this case)": true,
+      "centre_tube": true,
+      "end_plates": true,
+      "mouth_print_bearing": true,
+      "pivot pressure (any cup material listed)": true,
+      "spring life": false,
+      "stop_pads": true
+     },
+     "pass": false
+    },
+    "beats_reference": {
+     "criterion": "< 5.4 deg and < 16.0 mm in every hold, round 2 basis (memo 121's reference)",
+     "pass": false,
+     "value": [
+      14.63,
+      28.62
+     ]
+    },
+    "nod": {
+     "criterion": "governing <= 3.0 deg, walking p95 <= 1.0 deg (round 2)",
+     "pass": false,
+     "value_deg": [
+      0.3876,
+      0.1883,
+      1.736
+     ]
+    },
+    "promising_part_a": {
+     "criterion": "ticket, Promising (part A): with the lead column, passes G1 to G5, every level's unloaded share within +/-25 % of its in-vivo share, loaded redistribution in record 0049's holds below 5.4 deg and 16 mm, nod <= 3.0 deg governing and <= 1.0 deg at walking p95, all as magnitudes",
+     "failing": [
+      "G1 (bom.json)",
+      "G2",
+      "G4",
+      "G5",
+      "below 5.4 deg and 16 mm in every hold",
+      "nod",
+      "share within 25 % in vivo"
+     ],
+     "items": {
+      "G1 (bom.json)": false,
+      "G2": false,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "below 5.4 deg and 16 mm in every hold": false,
+      "nod": false,
+      "share within 25 % in vivo": false
+     },
+     "pass": false
+    },
+    "share_25pct_invivo": {
+     "criterion": "every level's unloaded share within +/-25 % of its in-vivo share (rom.json), every mid-range pose",
+     "pass": false,
+     "value_pct": 515.6
+    }
+   },
+   "invivo_basis": {
+    "cables": {
+     "factor_by_group": {
+      "back": 7.066,
+      "front": 5.504,
+      "left": 7.609,
+      "right": 5.099
+     },
+     "factor_min": 5.099,
+     "factor_min_holds_only": 5.19,
+     "pass": true,
+     "peak_tension_n": {
+      "back": 2108.0,
+      "front": 2706.0,
+      "left": 978.6,
+      "right": 1461.0
+     },
+     "rule": ">= 4 on breaking load at x1.12 over the holds, walking p95 and the unloaded full-range poses"
+    },
+    "drive": {
+     "shaft_stroke_deg": [
+      17.27,
+      -21.69
+     ],
+     "shaft_torque_largest_nm": 165.6,
+     "shaft_torque_standing_nm": 12.54,
+     "side_shaft_stroke_each_way_deg": 16.78
+    },
+    "g2": {
+     "dead_band_deg": 0.07777,
+     "dead_band_is": "a confirmed jump: a load step over which the block rotation snaps (one level crossing from stop to stop)",
+     "first_slack_fe_nm": {
+      "minus": 50.72,
+      "plus": null
+     },
+     "first_slack_lat_nm": {
+      "minus": 21.34,
+      "plus": 21.03
+     },
+     "governing_case": {
+      "axis": "fe",
+      "both_slack_rotation_deg": 0.0,
+      "bound_lsj_nm": [
+       -84.54,
+       42.56
+      ],
+      "config": "unsealed",
+      "dead_band_deg": 0.07777,
+      "jumps_confirmed": 2,
+      "largest_jump_deg": 0.07777,
+      "mode": "counter_rotate",
+      "rotation_span_deg": 0.4296
+     },
+     "hysteresis_case": "counter_rotate lat sealed",
+     "hysteresis_frictionless_largest_deg": 3.998e-17,
+     "least_stiffness_while_slack_nm_per_deg": 30.99,
+     "least_taut_stiffness_at_zero_nm_per_deg": 67.16,
+     "lowest_N_pivot_n": 1812.0,
+     "pass": false,
+     "rule": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported"
+    },
+    "held_stiffness": {
+     "sealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 2 of 9 levels sit on a stop and 7 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     },
+     "unsealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 2 of 9 levels sit on a stop and 7 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     }
+    },
+    "max_residual": 7.315e-09,
+    "n_levels": 9,
+    "nod": {
+     "gov_largest_deg": 0.3876,
+     "gov_mid_deg": 0.3634,
+     "gov_upright_deg": 0.3876,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.736,
+     "walk_p95_unsealed_deg": 0.1883
+    },
+    "pivot_pressure": {
+     "area_basis": "detail.json pivot_pressure_new: area = squeeze / pressure per level (moved pivots, r_p per level); standing on the upright area, peak on the full-tilt area",
+     "by_cup": {
+      "PET-P Ertalyte TX": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 15.07,
+       "pass": true,
+       "ratio_peak": 0.3323,
+       "ratio_standing": 0.7726,
+       "short_term_allow_mpa": 70.07,
+       "tag": "borrowed"
+      },
+      "POM-C, ISO 604 x K_POM": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "L1/2"
+       ],
+       "long_term_allow_mpa": 11.18,
+       "pass": false,
+       "ratio_peak": 0.3752,
+       "ratio_standing": 1.041,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "POM-C, own creep modulus": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 11.66,
+       "pass": true,
+       "ratio_peak": 0.3752,
+       "ratio_standing": 0.9985,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "bearing PEEK Ketron HPV": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 22.36,
+       "pass": true,
+       "ratio_peak": 0.2533,
+       "ratio_standing": 0.5207,
+       "short_term_allow_mpa": 91.93,
+       "tag": "borrowed"
+      },
+      "old POM 10 MPa [design]": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "T9/10",
+        "T10/11",
+        "T11/12",
+        "T12/L1",
+        "L1/2",
+        "L2/3",
+        "L3/4",
+        "L4/5",
+        "L5/S1"
+       ],
+       "long_term_allow_mpa": 10.0,
+       "pass": false,
+       "ratio_peak": 0.3492,
+       "ratio_standing": 1.164,
+       "short_term_allow_mpa": 66.67,
+       "tag": "[design, unsourced] (round 2's POM 10 MPa and 100 / 1.5)"
+      }
+     },
+     "largest_peak_level": "L1/2",
+     "largest_peak_mpa": 23.28,
+     "largest_standing_level": "L1/2",
+     "largest_standing_mpa": 11.64,
+     "per_level": {
+      "L1/2": {
+       "peak_N_pivot_n": 4741.0,
+       "peak_mpa": 23.28,
+       "standing_N_pivot_n": 2970.0,
+       "standing_mpa": 11.64
+      },
+      "L2/3": {
+       "peak_N_pivot_n": 3515.0,
+       "peak_mpa": 15.5,
+       "standing_N_pivot_n": 2902.0,
+       "standing_mpa": 10.02
+      },
+      "L3/4": {
+       "peak_N_pivot_n": 4059.0,
+       "peak_mpa": 18.1,
+       "standing_N_pivot_n": 2943.0,
+       "standing_mpa": 10.19
+      },
+      "L4/5": {
+       "peak_N_pivot_n": 3703.0,
+       "peak_mpa": 16.64,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.19
+      },
+      "L5/S1": {
+       "peak_N_pivot_n": 3703.0,
+       "peak_mpa": 15.98,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.12
+      },
+      "T10/11": {
+       "peak_N_pivot_n": 4394.0,
+       "peak_mpa": 15.79,
+       "standing_N_pivot_n": 2976.0,
+       "standing_mpa": 10.0
+      },
+      "T11/12": {
+       "peak_N_pivot_n": 4684.0,
+       "peak_mpa": 18.24,
+       "standing_N_pivot_n": 2996.0,
+       "standing_mpa": 10.75
+      },
+      "T12/L1": {
+       "peak_N_pivot_n": 3993.0,
+       "peak_mpa": 15.58,
+       "standing_N_pivot_n": 2946.0,
+       "standing_mpa": 10.57
+      },
+      "T9/10": {
+       "peak_N_pivot_n": 4818.0,
+       "peak_mpa": 18.37,
+       "standing_N_pivot_n": 3056.0,
+       "standing_mpa": 10.95
+      }
+     },
+     "rule": "standing N_pivot / area <= long-term allowable at every level, peak N_pivot / full-tilt area <= short-term / 1.5, no lift-off"
+    },
+    "preload_n": {
+     "back": 940.9,
+     "front": 1400.0,
+     "side": 300.0
+    },
+    "shape": {
+     "hang_lean_60": {
+      "case": "hang lean 60",
+      "chest_shift_mm": 44.07,
+      "kink_deg": 4.775,
+      "levels_on_stops": 3,
+      "redistribution_deg": 16.04
+     },
+     "holds": [
+      {
+       "case": "hang lean 0",
+       "chest_shift_mm": 1.265,
+       "kink_deg": 3.91,
+       "levels_on_stops": 1,
+       "redistribution_deg": 1.955
+      },
+      {
+       "case": "hang lean 15",
+       "chest_shift_mm": 18.23,
+       "kink_deg": 9.35,
+       "levels_on_stops": 1,
+       "redistribution_deg": 7.973
+      },
+      {
+       "case": "hang lean 30",
+       "chest_shift_mm": 35.41,
+       "kink_deg": 12.35,
+       "levels_on_stops": 2,
+       "redistribution_deg": 16.11
+      },
+      {
+       "case": "hang lean 45",
+       "chest_shift_mm": 40.47,
+       "kink_deg": 5.996,
+       "levels_on_stops": 2,
+       "redistribution_deg": 15.66
+      },
+      {
+       "case": "hang lean 60",
+       "chest_shift_mm": 44.07,
+       "kink_deg": 4.775,
+       "levels_on_stops": 3,
+       "redistribution_deg": 16.04
+      },
+      {
+       "case": "hang lean 75",
+       "chest_shift_mm": 39.02,
+       "kink_deg": 3.571,
+       "levels_on_stops": 4,
+       "redistribution_deg": 14.09
+      },
+      {
+       "case": "reach lean 0",
+       "chest_shift_mm": 2.445,
+       "kink_deg": 4.85,
+       "levels_on_stops": 2,
+       "redistribution_deg": 2.894
+      },
+      {
+       "case": "reach lean 15",
+       "chest_shift_mm": 18.23,
+       "kink_deg": 9.35,
+       "levels_on_stops": 1,
+       "redistribution_deg": 7.973
+      },
+      {
+       "case": "reach lean 30",
+       "chest_shift_mm": 33.69,
+       "kink_deg": 13.29,
+       "levels_on_stops": 3,
+       "redistribution_deg": 16.11
+      },
+      {
+       "case": "reach lean 45",
+       "chest_shift_mm": 39.27,
+       "kink_deg": 5.632,
+       "levels_on_stops": 2,
+       "redistribution_deg": 15.29
+      },
+      {
+       "case": "reach lean 60",
+       "chest_shift_mm": 43.32,
+       "kink_deg": 5.054,
+       "levels_on_stops": 3,
+       "redistribution_deg": 15.76
+      },
+      {
+       "case": "reach lean 75",
+       "chest_shift_mm": 38.6,
+       "kink_deg": 3.853,
+       "levels_on_stops": 4,
+       "redistribution_deg": 14.09
+      },
+      {
+       "case": "side lean 0",
+       "chest_shift_mm": 1.265,
+       "kink_deg": 3.91,
+       "levels_on_stops": 1,
+       "redistribution_deg": 1.955
+      },
+      {
+       "case": "side lean 15",
+       "chest_shift_mm": 18.23,
+       "kink_deg": 9.35,
+       "levels_on_stops": 1,
+       "redistribution_deg": 7.973
+      },
+      {
+       "case": "side lean 30",
+       "chest_shift_mm": 35.49,
+       "kink_deg": 12.35,
+       "levels_on_stops": 2,
+       "redistribution_deg": 16.11
+      },
+      {
+       "case": "side lean 45",
+       "chest_shift_mm": 40.65,
+       "kink_deg": 6.054,
+       "levels_on_stops": 2,
+       "redistribution_deg": 15.71
+      },
+      {
+       "case": "side lean 60",
+       "chest_shift_mm": 44.17,
+       "kink_deg": 4.736,
+       "levels_on_stops": 3,
+       "redistribution_deg": 16.08
+      },
+      {
+       "case": "side lean 75",
+       "chest_shift_mm": 39.05,
+       "kink_deg": 3.551,
+       "levels_on_stops": 4,
+       "redistribution_deg": 14.09
+      },
+      {
+       "case": "hang side -36.3 at 0.5 of range",
+       "chest_shift_mm": 13.79,
+       "kink_deg": 1.396,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.589
+      },
+      {
+       "case": "hang side 36.3 at 0.5 of range",
+       "chest_shift_mm": 13.78,
+       "kink_deg": 1.395,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.587
+      },
+      {
+       "case": "reach side -36.3 at 0.5 of range",
+       "chest_shift_mm": 13.22,
+       "kink_deg": 1.234,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.23
+      },
+      {
+       "case": "reach side 36.3 at 0.5 of range",
+       "chest_shift_mm": 13.22,
+       "kink_deg": 1.233,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.227
+      },
+      {
+       "case": "side side -36.3 at 0.5 of range",
+       "chest_shift_mm": 14.45,
+       "kink_deg": 1.583,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.988
+      },
+      {
+       "case": "side side 36.3 at 0.5 of range",
+       "chest_shift_mm": 12.52,
+       "kink_deg": 1.049,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.821
+      }
+     ],
+     "levels_on_stops_at_hang_lean_60": 3,
+     "levels_on_stops_max": 4,
+     "unloaded_share_error_pct_worst": 515.6,
+     "worst_chest_shift": {
+      "case": "side lean 60",
+      "value": 44.17
+     },
+     "worst_kink": {
+      "case": "reach lean 30",
+      "value": 13.29
+     },
+     "worst_redistribution": {
+      "case": "side lean 30",
+      "value": 16.11
+     }
+    },
+    "shares_source": "package/data/rom.json shares.moving_column",
+    "squeeze": {
+     "everywhere": {
+      "full_range": {
+       "full_ext": {
+        "largest_N_pivot_n": 4766.0
+       },
+       "full_flex": {
+        "largest_N_pivot_n": 3314.0
+       },
+       "full_side": {
+        "largest_N_pivot_n": 3631.0
+       }
+      },
+      "largest_at": "reach lean -40",
+      "largest_level": "T9/10",
+      "largest_n": 4818.0,
+      "largest_spring_axial_at": "full_flex",
+      "largest_spring_axial_n": 1469.0,
+      "lowest_at": "hang lean 90",
+      "lowest_n": 610.1,
+      "standing_largest_n": 3056.0,
+      "standing_spring_axial_n": [
+       115.0,
+       34.96,
+       55.2,
+       4.577,
+       28.59,
+       -39.27,
+       2.431,
+       0.0,
+       0.0
+      ]
+     },
+     "lift_off": false,
+     "lowest_N_pivot_n": 610.1,
+     "peak_largest_N_pivot_n": 4818.0,
+     "standing_added_by_springs_n": [
+      115.0,
+      34.96,
+      55.2,
+      4.577,
+      28.59,
+      -39.27,
+      2.431,
+      0.0,
+      0.0
+     ],
+     "standing_largest_N_pivot_n": 3056.0,
+     "standing_n": 2941.0
+    },
+    "standing_levels_held_by_preload": 7,
+    "standing_levels_on_stops": 2,
+    "travel_limited": {
+     "fe": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "lat": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    },
+    "walking_sealed_largest_level_swing_deg": 13.0
+   },
+   "round2_basis": {
+    "cables": {
+     "factor_by_group": {
+      "back": 7.066,
+      "front": 5.504,
+      "left": 7.609,
+      "right": 5.099
+     },
+     "factor_min": 5.099,
+     "factor_min_holds_only": 5.19,
+     "pass": true,
+     "peak_tension_n": {
+      "back": 2108.0,
+      "front": 2706.0,
+      "left": 978.6,
+      "right": 1461.0
+     },
+     "rule": ">= 4 on breaking load at x1.12 over the holds, walking p95 and the unloaded full-range poses"
+    },
+    "drive": {
+     "shaft_stroke_deg": [
+      17.27,
+      -21.69
+     ],
+     "shaft_torque_largest_nm": 165.6,
+     "shaft_torque_standing_nm": 12.54,
+     "side_shaft_stroke_each_way_deg": 16.78
+    },
+    "g2": {
+     "dead_band_deg": 0.07777,
+     "dead_band_is": "a confirmed jump: a load step over which the block rotation snaps (one level crossing from stop to stop)",
+     "first_slack_fe_nm": {
+      "minus": 50.72,
+      "plus": null
+     },
+     "first_slack_lat_nm": {
+      "minus": 21.34,
+      "plus": 21.03
+     },
+     "governing_case": {
+      "axis": "fe",
+      "both_slack_rotation_deg": 0.0,
+      "bound_lsj_nm": [
+       -84.54,
+       42.56
+      ],
+      "config": "unsealed",
+      "dead_band_deg": 0.07777,
+      "jumps_confirmed": 2,
+      "largest_jump_deg": 0.07777,
+      "mode": "counter_rotate",
+      "rotation_span_deg": 0.4296
+     },
+     "hysteresis_case": "counter_rotate lat sealed",
+     "hysteresis_frictionless_largest_deg": 3.998e-17,
+     "least_stiffness_while_slack_nm_per_deg": 30.99,
+     "least_taut_stiffness_at_zero_nm_per_deg": 67.16,
+     "lowest_N_pivot_n": 1812.0,
+     "pass": false,
+     "rule": "G2 (Joe 2026-12-14): no dead band at a load reversal within memo 123's signed bound (spine_gait_signed.json, 1.4 m/s, p5 signed min to p95 signed max, every trunk mode, both axes, sealed and unsealed); slack is allowed and reported"
+    },
+    "held_stiffness": {
+     "sealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 2 of 9 levels sit on a stop and 7 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     },
+     "unsealed": {
+      "note": "the +/-1 N m probe does not move the block at upright standing: 2 of 9 levels sit on a stop and 7 are held by a spring preload; the model's stops are rigid, so the held stiffness there is unbounded in the model and set in the robot by the stop pads' compliance (not modelled)",
+      "pitch_couple_nm_per_deg": null,
+      "pitch_hz": null,
+      "roll_couple_nm_per_deg": null,
+      "roll_hz": null
+     }
+    },
+    "max_residual": 1.199e-10,
+    "n_levels": 9,
+    "nod": {
+     "gov_largest_deg": 0.3876,
+     "gov_mid_deg": 0.3634,
+     "gov_upright_deg": 0.3876,
+     "pass": false,
+     "walk_p95_sealed_deg": 1.736,
+     "walk_p95_unsealed_deg": 0.1883
+    },
+    "pivot_pressure": {
+     "area_basis": "detail.json pivot_pressure_new: area = squeeze / pressure per level (moved pivots, r_p per level); standing on the upright area, peak on the full-tilt area",
+     "by_cup": {
+      "PET-P Ertalyte TX": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 15.07,
+       "pass": true,
+       "ratio_peak": 0.3323,
+       "ratio_standing": 0.7726,
+       "short_term_allow_mpa": 70.07,
+       "tag": "borrowed"
+      },
+      "POM-C, ISO 604 x K_POM": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "L1/2"
+       ],
+       "long_term_allow_mpa": 11.18,
+       "pass": false,
+       "ratio_peak": 0.3752,
+       "ratio_standing": 1.041,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "POM-C, own creep modulus": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 11.66,
+       "pass": true,
+       "ratio_peak": 0.3752,
+       "ratio_standing": 0.9985,
+       "short_term_allow_mpa": 62.05,
+       "tag": "fetch-summary"
+      },
+      "bearing PEEK Ketron HPV": {
+       "levels_over_peak": [],
+       "levels_over_standing": [],
+       "long_term_allow_mpa": 22.36,
+       "pass": true,
+       "ratio_peak": 0.2533,
+       "ratio_standing": 0.5207,
+       "short_term_allow_mpa": 91.93,
+       "tag": "borrowed"
+      },
+      "old POM 10 MPa [design]": {
+       "levels_over_peak": [],
+       "levels_over_standing": [
+        "T9/10",
+        "T10/11",
+        "T11/12",
+        "T12/L1",
+        "L1/2",
+        "L2/3",
+        "L3/4",
+        "L4/5",
+        "L5/S1"
+       ],
+       "long_term_allow_mpa": 10.0,
+       "pass": false,
+       "ratio_peak": 0.3492,
+       "ratio_standing": 1.164,
+       "short_term_allow_mpa": 66.67,
+       "tag": "[design, unsourced] (round 2's POM 10 MPa and 100 / 1.5)"
+      }
+     },
+     "largest_peak_level": "L1/2",
+     "largest_peak_mpa": 23.28,
+     "largest_standing_level": "L1/2",
+     "largest_standing_mpa": 11.64,
+     "per_level": {
+      "L1/2": {
+       "peak_N_pivot_n": 4741.0,
+       "peak_mpa": 23.28,
+       "standing_N_pivot_n": 2970.0,
+       "standing_mpa": 11.64
+      },
+      "L2/3": {
+       "peak_N_pivot_n": 3515.0,
+       "peak_mpa": 15.5,
+       "standing_N_pivot_n": 2902.0,
+       "standing_mpa": 10.02
+      },
+      "L3/4": {
+       "peak_N_pivot_n": 4059.0,
+       "peak_mpa": 18.1,
+       "standing_N_pivot_n": 2943.0,
+       "standing_mpa": 10.19
+      },
+      "L4/5": {
+       "peak_N_pivot_n": 3703.0,
+       "peak_mpa": 16.64,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.19
+      },
+      "L5/S1": {
+       "peak_N_pivot_n": 3703.0,
+       "peak_mpa": 15.98,
+       "standing_N_pivot_n": 2941.0,
+       "standing_mpa": 10.12
+      },
+      "T10/11": {
+       "peak_N_pivot_n": 4394.0,
+       "peak_mpa": 15.79,
+       "standing_N_pivot_n": 2976.0,
+       "standing_mpa": 10.0
+      },
+      "T11/12": {
+       "peak_N_pivot_n": 4684.0,
+       "peak_mpa": 18.24,
+       "standing_N_pivot_n": 2996.0,
+       "standing_mpa": 10.75
+      },
+      "T12/L1": {
+       "peak_N_pivot_n": 3993.0,
+       "peak_mpa": 15.58,
+       "standing_N_pivot_n": 2946.0,
+       "standing_mpa": 10.57
+      },
+      "T9/10": {
+       "peak_N_pivot_n": 4818.0,
+       "peak_mpa": 18.37,
+       "standing_N_pivot_n": 3056.0,
+       "standing_mpa": 10.95
+      }
+     },
+     "rule": "standing N_pivot / area <= long-term allowable at every level, peak N_pivot / full-tilt area <= short-term / 1.5, no lift-off"
+    },
+    "preload_n": {
+     "back": 940.9,
+     "front": 1400.0,
+     "side": 300.0
+    },
+    "shape": {
+     "hang_lean_60": {
+      "case": "hang lean 60",
+      "chest_shift_mm": 27.94,
+      "kink_deg": 4.45,
+      "levels_on_stops": 3,
+      "redistribution_deg": 11.07
+     },
+     "holds": [
+      {
+       "case": "hang lean 0",
+       "chest_shift_mm": 1.265,
+       "kink_deg": 3.91,
+       "levels_on_stops": 1,
+       "redistribution_deg": 1.955
+      },
+      {
+       "case": "hang lean 15",
+       "chest_shift_mm": 14.28,
+       "kink_deg": 9.469,
+       "levels_on_stops": 1,
+       "redistribution_deg": 7.662
+      },
+      {
+       "case": "hang lean 30",
+       "chest_shift_mm": 27.46,
+       "kink_deg": 12.25,
+       "levels_on_stops": 2,
+       "redistribution_deg": 14.63
+      },
+      {
+       "case": "hang lean 45",
+       "chest_shift_mm": 28.44,
+       "kink_deg": 5.752,
+       "levels_on_stops": 2,
+       "redistribution_deg": 12.3
+      },
+      {
+       "case": "hang lean 60",
+       "chest_shift_mm": 27.94,
+       "kink_deg": 4.45,
+       "levels_on_stops": 3,
+       "redistribution_deg": 11.07
+      },
+      {
+       "case": "hang lean 75",
+       "chest_shift_mm": 18.77,
+       "kink_deg": 3.106,
+       "levels_on_stops": 4,
+       "redistribution_deg": 7.007
+      },
+      {
+       "case": "reach lean 0",
+       "chest_shift_mm": 2.445,
+       "kink_deg": 4.85,
+       "levels_on_stops": 2,
+       "redistribution_deg": 2.894
+      },
+      {
+       "case": "reach lean 15",
+       "chest_shift_mm": 14.28,
+       "kink_deg": 9.469,
+       "levels_on_stops": 1,
+       "redistribution_deg": 7.662
+      },
+      {
+       "case": "reach lean 30",
+       "chest_shift_mm": 25.76,
+       "kink_deg": 13.19,
+       "levels_on_stops": 3,
+       "redistribution_deg": 14.63
+      },
+      {
+       "case": "reach lean 45",
+       "chest_shift_mm": 27.24,
+       "kink_deg": 5.406,
+       "levels_on_stops": 2,
+       "redistribution_deg": 11.94
+      },
+      {
+       "case": "reach lean 60",
+       "chest_shift_mm": 27.19,
+       "kink_deg": 4.728,
+       "levels_on_stops": 3,
+       "redistribution_deg": 11.07
+      },
+      {
+       "case": "reach lean 75",
+       "chest_shift_mm": 18.36,
+       "kink_deg": 3.388,
+       "levels_on_stops": 4,
+       "redistribution_deg": 7.007
+      },
+      {
+       "case": "side lean 0",
+       "chest_shift_mm": 1.265,
+       "kink_deg": 3.91,
+       "levels_on_stops": 1,
+       "redistribution_deg": 1.955
+      },
+      {
+       "case": "side lean 15",
+       "chest_shift_mm": 14.28,
+       "kink_deg": 9.469,
+       "levels_on_stops": 1,
+       "redistribution_deg": 7.662
+      },
+      {
+       "case": "side lean 30",
+       "chest_shift_mm": 27.54,
+       "kink_deg": 12.25,
+       "levels_on_stops": 2,
+       "redistribution_deg": 14.63
+      },
+      {
+       "case": "side lean 45",
+       "chest_shift_mm": 28.62,
+       "kink_deg": 5.81,
+       "levels_on_stops": 2,
+       "redistribution_deg": 12.36
+      },
+      {
+       "case": "side lean 60",
+       "chest_shift_mm": 28.05,
+       "kink_deg": 4.41,
+       "levels_on_stops": 3,
+       "redistribution_deg": 11.07
+      },
+      {
+       "case": "side lean 75",
+       "chest_shift_mm": 18.8,
+       "kink_deg": 3.086,
+       "levels_on_stops": 4,
+       "redistribution_deg": 7.007
+      },
+      {
+       "case": "hang side -36.3 at 0.5 of range",
+       "chest_shift_mm": 11.33,
+       "kink_deg": 1.115,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.731
+      },
+      {
+       "case": "hang side 36.3 at 0.5 of range",
+       "chest_shift_mm": 11.33,
+       "kink_deg": 1.114,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.729
+      },
+      {
+       "case": "reach side -36.3 at 0.5 of range",
+       "chest_shift_mm": 10.77,
+       "kink_deg": 0.9529,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.449
+      },
+      {
+       "case": "reach side 36.3 at 0.5 of range",
+       "chest_shift_mm": 10.77,
+       "kink_deg": 0.9519,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.448
+      },
+      {
+       "case": "side side -36.3 at 0.5 of range",
+       "chest_shift_mm": 12.0,
+       "kink_deg": 1.302,
+       "levels_on_stops": 1,
+       "redistribution_deg": 4.081
+      },
+      {
+       "case": "side side 36.3 at 0.5 of range",
+       "chest_shift_mm": 10.06,
+       "kink_deg": 0.7677,
+       "levels_on_stops": 1,
+       "redistribution_deg": 3.281
+      }
+     ],
+     "levels_on_stops_at_hang_lean_60": 3,
+     "levels_on_stops_max": 4,
+     "unloaded_share_error_pct_worst": 300.0,
+     "worst_chest_shift": {
+      "case": "side lean 45",
+      "value": 28.62
+     },
+     "worst_kink": {
+      "case": "reach lean 30",
+      "value": 13.19
+     },
+     "worst_redistribution": {
+      "case": "side lean 30",
+      "value": 14.63
+     }
+    },
+    "shares_source": "round 2 targets.json via spinelib.levels (range shares)",
+    "squeeze": {
+     "everywhere": {
+      "full_range": {
+       "full_ext": {
+        "largest_N_pivot_n": 4766.0
+       },
+       "full_flex": {
+        "largest_N_pivot_n": 3314.0
+       },
+       "full_side": {
+        "largest_N_pivot_n": 3631.0
+       }
+      },
+      "largest_at": "reach lean -40",
+      "largest_level": "T9/10",
+      "largest_n": 4818.0,
+      "largest_spring_axial_at": "full_flex",
+      "largest_spring_axial_n": 1469.0,
+      "lowest_at": "hang lean 90",
+      "lowest_n": 610.1,
+      "standing_largest_n": 3056.0,
+      "standing_spring_axial_n": [
+       115.0,
+       34.96,
+       55.2,
+       4.577,
+       28.59,
+       -39.27,
+       2.431,
+       0.0,
+       0.0
+      ]
+     },
+     "lift_off": false,
+     "lowest_N_pivot_n": 610.1,
+     "peak_largest_N_pivot_n": 4818.0,
+     "standing_added_by_springs_n": [
+      115.0,
+      34.96,
+      55.2,
+      4.577,
+      28.59,
+      -39.27,
+      2.431,
+      0.0,
+      0.0
+     ],
+     "standing_largest_N_pivot_n": 3056.0,
+     "standing_n": 2941.0
+    },
+    "standing_levels_held_by_preload": 7,
+    "standing_levels_on_stops": 2,
+    "travel_limited": {
+     "fe": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "lat": {
+      "hi": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "lo": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    },
+    "walking_sealed_largest_level_swing_deg": 13.0
+   }
+  }
+ },
+ "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/lead_column.py",
+ "reproduces_detail_headline": {
+  "cable_factor_min_holds_only": [
+   6.043,
+   6.027
+  ],
+  "nod_walk_p95_sealed_deg": [
+   0.9584,
+   0.9629
+  ],
+  "note": "detail.json's headline (2941 N standing, nod 0.96 deg, dead band 0) is the ring column: detail_fit.py evaluates family B, whose joint stiffness is the ring's; the ring does not fit, so the headline is not the buildable column's",
+  "standing_close": true,
+  "standing_squeeze_n": [
+   2941.0,
+   2941.0
+  ]
+ },
+ "schema": "dg-007-lead-column/1",
+ "spring_squeeze": {
+  "allowance_that_is_real": "standing (long-term pressure): the springs add at most 3.9 % to the standing pivot load, so neither allowance is real there and materials.json's +36 / +58 % long-term ratios overstate it; use the solved standing pressures (cases.*.round2_basis.pivot_pressure). Peak (short-term): the largest load in any hold or full-range pose rises 30.4 % with the stock set (+36 % covers it) and 41.8 % with the couple_hypothetical (+58 % covers it); the largest short-term ratio over the three cases and the cups listed is 0.38",
+  "largest_rise_case": "couple_hypothetical",
+  "largest_rise_pct": 41.79,
+  "largest_short_term_ratio": 0.3752,
+  "largest_standing_rise_pct": 3.909,
+  "materials_allowances_pct": [
+   36.0,
+   58.0
+  ],
+  "no_springs": {
+   "at": "reach lean 0",
+   "largest_N_pivot_n": 3695.0,
+   "standing_largest_N_pivot_n": 2941.0
+  },
+  "ring_note": "the ring row is round 2's joint stiffness, not springs: listed for comparison",
+  "rule": "largest N_pivot at any level over standing, every hold of record 0049 and the unloaded full-range poses, round 2 basis, against the same for no springs; materials.json load_case.spring_allowance",
+  "smallest_allowance_covering": {
+   "peak_any": "+58 %",
+   "peak_stock": "+36 %",
+   "standing_any": "+36 %"
+  },
+  "stock_peak_rise_pct": 30.38,
+  "with_springs": {
+   "a1_formula_1200": {
+    "at": "full_flex",
+    "largest_N_pivot_n": 4575.0,
+    "largest_spring_axial_n": 1856.0,
+    "level": "L4/5",
+    "rise_over_no_springs_largest_pct": 23.81,
+    "rise_over_no_springs_standing_pct": 2.323,
+    "spring_axial_at": "hang lean 75",
+    "standing_largest_N_pivot_n": 3009.0
+   },
+   "couple_hypothetical": {
+    "at": "full_side",
+    "largest_N_pivot_n": 5240.0,
+    "largest_spring_axial_n": 1208.0,
+    "level": "L3/4",
+    "rise_over_no_springs_largest_pct": 41.79,
+    "rise_over_no_springs_standing_pct": 0.1871,
+    "spring_axial_at": "hang side -36.3 at 1 of range",
+    "standing_largest_N_pivot_n": 2946.0
+   },
+   "ring_reference": {
+    "at": "side side 36.3 at 0.5 of range",
+    "largest_N_pivot_n": 3269.0,
+    "largest_spring_axial_n": 0.0,
+    "level": "T9/10",
+    "rise_over_no_springs_largest_pct": -11.53,
+    "rise_over_no_springs_standing_pct": 0.0,
+    "spring_axial_at": "standing",
+    "standing_largest_N_pivot_n": 2941.0
+   },
+   "stock_that_fits": {
+    "at": "reach lean -40",
+    "largest_N_pivot_n": 4818.0,
+    "largest_spring_axial_n": 1469.0,
+    "level": "T9/10",
+    "rise_over_no_springs_largest_pct": 30.38,
+    "rise_over_no_springs_standing_pct": 3.909,
+    "spring_axial_at": "full_flex",
+    "standing_largest_N_pivot_n": 3056.0
+   }
+  }
+ }
+}

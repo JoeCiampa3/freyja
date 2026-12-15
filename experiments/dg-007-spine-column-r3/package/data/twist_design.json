@@ -16808,7 +16808,7 @@
     },
     "custom_parts_routes": {
      "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
-     "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+     "sleeve (6061)": "milled from both ends: the seats span 50.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
      "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
     },
     "housing_remedy": {
@@ -16907,10 +16907,19 @@
      "od_mm": 25,
      "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
      "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm"
+    },
+    "sleeve_bores": {
+     "one_setup": false,
+     "pocket_reach_mm": 40.0,
+     "route": "milled from both ends: the seats span 50.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
+     "seats_end_to_end_mm": 50.0,
+     "waits_on": "adr-0022 T3 coaxiality across a flip (D7)"
     }
    },
    "drive": {
     "angle_each_way_deg": 30.9,
+    "factor_applied": 1.5,
+    "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
     "factored_torque_nm": 42.3008,
     "radius_force_table": [
      {
@@ -16957,6 +16966,8 @@
     "stop_force_n": 1692.0314,
     "stop_radius_mm": 25.0,
     "ticket_tj_ax_factored_nm": 25.539,
+    "ticket_tj_ax_unfactored_nm": 17.026,
+    "unfactored_torque_nm": 28.2005,
     "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
     "walking_torque_p95_nm": 2.28
    },
@@ -17645,7 +17656,7 @@
     },
     "custom_parts_routes": {
      "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
-     "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+     "sleeve (6061)": "milled from both ends: the seats span 55.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
      "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
     },
     "housing_remedy": {
@@ -17744,10 +17755,19 @@
      "od_mm": 25,
      "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
      "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm"
+    },
+    "sleeve_bores": {
+     "one_setup": false,
+     "pocket_reach_mm": 40.0,
+     "route": "milled from both ends: the seats span 55.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
+     "seats_end_to_end_mm": 55.0,
+     "waits_on": "adr-0022 T3 coaxiality across a flip (D7)"
     }
    },
    "drive": {
     "angle_each_way_deg": 30.9,
+    "factor_applied": 1.5,
+    "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
     "factored_torque_nm": 43.9672,
     "radius_force_table": [
      {
@@ -17794,6 +17814,8 @@
     "stop_force_n": 1758.6898,
     "stop_radius_mm": 25.0,
     "ticket_tj_ax_factored_nm": 25.539,
+    "ticket_tj_ax_unfactored_nm": 17.026,
+    "unfactored_torque_nm": 29.3115,
     "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
     "walking_torque_p95_nm": 2.28
    },
@@ -18411,7 +18433,7 @@
     },
     "custom_parts_routes": {
      "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
-     "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+     "sleeve (6061)": "milled from both ends: the seats span 60.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
      "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
     },
     "housing_remedy": {
@@ -18510,10 +18532,19 @@
      "od_mm": 25,
      "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
      "why_not_milled": "a milled round OD holds about +/-0.03 mm and 0.02 mm roundness (adr-0024 D2) against a g6 band of 0.013 mm"
+    },
+    "sleeve_bores": {
+     "one_setup": false,
+     "pocket_reach_mm": 40.0,
+     "route": "milled from both ends: the seats span 60.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
+     "seats_end_to_end_mm": 60.0,
+     "waits_on": "adr-0022 T3 coaxiality across a flip (D7)"
     }
    },
    "drive": {
     "angle_each_way_deg": 30.9,
+    "factor_applied": 1.5,
+    "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
     "factored_torque_nm": 47.3675,
     "radius_force_table": [
      {
@@ -18560,6 +18591,8 @@
     "stop_force_n": 1894.7007,
     "stop_radius_mm": 25.0,
     "ticket_tj_ax_factored_nm": 25.539,
+    "ticket_tj_ax_unfactored_nm": 17.026,
+    "unfactored_torque_nm": 31.5783,
     "walking_note": "record 0050 gait bound at tj (spine_gait_signed.json): an upper bound for the block levels",
     "walking_torque_p95_nm": 2.28
    },

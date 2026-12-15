@@ -222,8 +222,14 @@ def tolerances(fit_rows, carried_new, mat_json, lay):
                       f"{mm_worst:.2f} mm worst / {mm_rss:.2f} mm random, about {db_worst:.2f} deg of lost motion at the mean back lever {b_mean:.1f} mm in the worst case",
          "numbers": {"e_worst_mm": e_worst, "e_rss_mm": e_rss, "mismatch_at_print_0_2_worst_mm": mm_worst, "mismatch_at_print_0_2_rss_mm": mm_rss,
                      "lost_motion_worst_deg": db_worst, "budget_mm": budget},
-         "status": "finding: the 0.57 match needs the tube positions to about +/-0.05 mm, tighter than a print; locate the bushes from the metal plate (milled "
-                   "holes, adr-0024 one-setup position +/-0.05 mm) or trim the pulley ratio on the rig"},
+         "status": (f"computed: the 0.57 match holds spec check 8's {budget:g} mm with tube positions to +/-{e_worst:.3f} mm if every error runs one way, "
+                    f"+/-{e_rss:.3f} mm if random; a print at +/-{print_pos:g} mm [guess, unsourced] gives {mm_worst:.2f} mm worst, "
+                    + ("inside" if mm_worst <= budget else "over") + f" the {budget:g} mm, so printed bores "
+                    + ("are enough on that guess; the margin rests on the unsourced print accuracy (a print worse than "
+                       f"+/-{e_worst:.3f} mm one way would fail). Milled bush holes in the metal plate (adr-0024 one-setup +/-0.05 mm) are the fallback"
+                       if mm_worst <= budget else "are not enough: locate the bushes from the metal plate (milled holes, adr-0024 one-setup +/-0.05 mm) "
+                                                   "or trim the pulley ratio on the rig")),
+         "pass_print_guess": mm_worst <= budget},
         {"part": "centre tube (6061 16 x 13, bought, cut, faced)", "feature": "length and end squareness",
          "tolerance": "length +/-0.1 mm (ISO 2768-m class); ends parallel within 0.02 mm",
          "mechanism": f"length errors add up along the column and change the tendon loop: {k_loop:g} N of preload per 0.1 mm (round 2 C18), taken out by the "

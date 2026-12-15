@@ -123,34 +123,30 @@ What the two-way preload does (`A1.preload_effect`, T_full 1200, in-vivo basis):
 
 
 ## 5. A2 leaf strip (T_full 1200, in-vivo basis)
-| Material | Leaves | Where | Stack thickness max | Strain full range % | Static limit % | Walking strain % (bound) | Fatigue limit % | Strain | Edgewise side stiffness N m/deg | Redistr. | Chest | Kink | Share error |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| gfrp | 1 | every level | 6.73 | 1.70 | 1.50 | 0.430 | 0.50 | FAIL | 93.2 | 9.47 | 29.0 | 2.90 | 490 % |
-| gfrp | 1 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 1.50 | 0.000 | 0.50 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| gfrp | 1 | T9/10..T12/L1, coils below, side units at ap 0 | 6.83 | 0.43 | 1.50 | 0.640 | 0.50 | FAIL | 115.7 | 8.03 | 25.2 | 2.11 | 85 % |
-| gfrp | 2 | every level | 10.68 | 1.35 | 1.50 | 0.340 | 0.50 | pass | 148.0 | 9.47 | 29.0 | 2.88 | 490 % |
-| gfrp | 2 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 1.50 | 0.000 | 0.50 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| gfrp | 2 | T9/10..T12/L1, coils below, side units at ap 0 | 10.85 | 0.34 | 1.50 | 0.510 | 0.50 | FAIL | 183.6 | 8.03 | 25.2 | 2.18 | 90 % |
-| gfrp | 3 | every level | 14.00 | 1.18 | 1.50 | 0.300 | 0.50 | pass | 193.9 | 9.47 | 29.0 | 2.88 | 490 % |
-| gfrp | 3 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 1.50 | 0.000 | 0.50 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| gfrp | 3 | T9/10..T12/L1, coils below, side units at ap 0 | 14.21 | 0.30 | 1.50 | 0.450 | 0.50 | pass | 240.6 | 8.03 | 25.2 | 2.21 | 92 % |
-| gfrp | 4 | every level | 16.96 | 1.07 | 1.50 | 0.270 | 0.50 | pass | 234.9 | 9.47 | 29.0 | 2.87 | 490 % |
-| gfrp | 4 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 1.50 | 0.000 | 0.50 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| gfrp | 4 | T9/10..T12/L1, coils below, side units at ap 0 | 17.22 | 0.27 | 1.50 | 0.410 | 0.50 | pass | 291.4 | 8.03 | 25.2 | 2.22 | 94 % |
-| steel | 1 | every level | 3.90 | 0.99 | 0.60 | 0.250 | 0.25 | FAIL | 278.0 | 9.47 | 29.0 | 2.87 | 490 % |
-| steel | 1 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 0.60 | 0.000 | 0.25 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| steel | 1 | T9/10..T12/L1, coils below, side units at ap 0 | 3.96 | 0.25 | 0.60 | 0.370 | 0.25 | FAIL | 344.9 | 8.03 | 25.2 | 2.23 | 95 % |
-| steel | 2 | every level | 6.19 | 0.78 | 0.60 | 0.200 | 0.25 | FAIL | 441.4 | 9.47 | 29.0 | 2.86 | 490 % |
-| steel | 2 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 0.60 | 0.000 | 0.25 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| steel | 2 | T9/10..T12/L1, coils below, side units at ap 0 | 6.28 | 0.20 | 0.60 | 0.300 | 0.25 | FAIL | 547.5 | 8.03 | 25.2 | 2.25 | 97 % |
-| steel | 3 | every level | 8.11 | 0.68 | 0.60 | 0.170 | 0.25 | FAIL | 578.3 | 9.47 | 29.0 | 2.86 | 490 % |
-| steel | 3 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 0.60 | 0.000 | 0.25 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| steel | 3 | T9/10..T12/L1, coils below, side units at ap 0 | 8.23 | 0.17 | 0.60 | 0.260 | 0.25 | FAIL | 717.4 | 8.03 | 25.2 | 2.26 | 97 % |
-| steel | 4 | every level | 9.82 | 0.62 | 0.60 | 0.160 | 0.25 | FAIL | 700.6 | 9.47 | 29.0 | 2.86 | 490 % |
-| steel | 4 | T9/10..T12/L1, coils below | 0.00 | 0.00 | 0.60 | 0.000 | 0.25 | pass | 0.0 | 9.47 | 29.0 | 2.55 | 55 % |
-| steel | 4 | T9/10..T12/L1, coils below, side units at ap 0 | 9.97 | 0.16 | 0.60 | 0.230 | 0.25 | pass | 869.1 | 8.03 | 25.2 | 2.27 | 98 % |
+| Material | Leaves | Where | Stack thickness max | Strain full range % | Static limit % | Walking strain % (bound) | Fatigue limit % | Strain | Edgewise side stiffness N m/deg | Redistr. | Chest | Kink | Share error | Cable factor (gate 4) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gfrp | 1 | every level | 6.73 | 1.70 | 1.50 | 0.430 | 0.50 | FAIL | 93.2 | 9.47 | 29.0 | 2.90 | 490 % | 0.34 |
+| gfrp | 1 | T9/10..T12/L1, coils below, side units at ap 0 | 6.83 | 0.43 | 1.50 | 0.640 | 0.50 | FAIL | 115.7 | 8.03 | 25.2 | 2.11 | 85 % | 0.83 |
+| gfrp | 2 | every level | 10.68 | 1.35 | 1.50 | 0.340 | 0.50 | pass | 148.0 | 9.47 | 29.0 | 2.88 | 490 % | 0.21 |
+| gfrp | 2 | T9/10..T12/L1, coils below, side units at ap 0 | 10.85 | 0.34 | 1.50 | 0.510 | 0.50 | FAIL | 183.6 | 8.03 | 25.2 | 2.18 | 90 % | 0.52 |
+| gfrp | 3 | every level | 14.00 | 1.18 | 1.50 | 0.300 | 0.50 | pass | 193.9 | 9.47 | 29.0 | 2.88 | 490 % | 0.16 |
+| gfrp | 3 | T9/10..T12/L1, coils below, side units at ap 0 | 14.21 | 0.30 | 1.50 | 0.450 | 0.50 | pass | 240.6 | 8.03 | 25.2 | 2.21 | 92 % | 0.40 |
+| gfrp | 4 | every level | 16.96 | 1.07 | 1.50 | 0.270 | 0.50 | pass | 234.9 | 9.47 | 29.0 | 2.87 | 490 % | 0.13 |
+| gfrp | 4 | T9/10..T12/L1, coils below, side units at ap 0 | 17.22 | 0.27 | 1.50 | 0.410 | 0.50 | pass | 291.4 | 8.03 | 25.2 | 2.22 | 94 % | 0.33 |
+| steel | 1 | every level | 3.90 | 0.99 | 0.60 | 0.250 | 0.25 | FAIL | 278.0 | 9.47 | 29.0 | 2.87 | 490 % | 0.11 |
+| steel | 1 | T9/10..T12/L1, coils below, side units at ap 0 | 3.96 | 0.25 | 0.60 | 0.370 | 0.25 | FAIL | 344.9 | 8.03 | 25.2 | 2.23 | 95 % | 0.28 |
+| steel | 2 | every level | 6.19 | 0.78 | 0.60 | 0.200 | 0.25 | FAIL | 441.4 | 9.47 | 29.0 | 2.86 | 490 % | 0.07 |
+| steel | 2 | T9/10..T12/L1, coils below, side units at ap 0 | 6.28 | 0.20 | 0.60 | 0.300 | 0.25 | FAIL | 547.5 | 8.03 | 25.2 | 2.25 | 97 % | 0.18 |
+| steel | 3 | every level | 8.11 | 0.68 | 0.60 | 0.170 | 0.25 | FAIL | 578.3 | 9.47 | 29.0 | 2.86 | 490 % | 0.05 |
+| steel | 3 | T9/10..T12/L1, coils below, side units at ap 0 | 8.23 | 0.17 | 0.60 | 0.260 | 0.25 | FAIL | 717.4 | 8.03 | 25.2 | 2.26 | 97 % | 0.13 |
+| steel | 4 | every level | 9.82 | 0.62 | 0.60 | 0.160 | 0.25 | FAIL | 700.6 | 9.47 | 29.0 | 2.86 | 490 % | 0.04 |
+| steel | 4 | T9/10..T12/L1, coils below, side units at ap 0 | 9.97 | 0.16 | 0.60 | 0.230 | 0.25 | pass | 869.1 | 8.03 | 25.2 | 2.27 | 98 % | 0.11 |
 
 full-range strain t / 2 x th / L against the static limit; walking: the largest unsealed walking p95 level swing at any level applied at every leaf level (upper bound) against the fatigue amplitude; limits `unsourced` (CONST)
+
+Not evaluated as leaves (`A2.not_evaluated_empty_leaf`): 8 junction variants (T9/10..T12/L1, coils below) have 0 mm of leaf: 0 mm leaf: at T9/10..T12/L1 the side pair behind the pivot already gives the whole forward/back target, so the 'leaf' variant is the A1 set itself. They are left out of the table.
+
+The leaves that pass strain (6 variants, `A2.strain_passing_leaves`) all fail the cables: the best cable factor among them is 0.40 against the gate 4 (a leaf stiff enough to share the bend needs a drive tension far above the cables' rating). A2 is out.
 
 ## 6. A3 modifiers
 Progressive rates (knee fraction | multiplier), T_full 1200, in-vivo basis:

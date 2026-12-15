@@ -279,7 +279,7 @@
    ],
    "g1": "FAIL",
    "group": "1 pivots (per level)",
-   "part": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)",
+   "part": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)",
    "process": "milled on the DMC2 (pocket interpolated)",
    "route": "DMC2",
    "tolerance_rows": 5,
@@ -292,7 +292,7 @@
    "failing_features": [],
    "g1": "pass",
    "group": "1 pivots (per level)",
-   "part": "cup, 3 mm wall, with the dome-key slot",
+   "part": "cup, 3 mm wall",
    "process": "milled on the DMC2 (4 mm ball mill)",
    "route": "DMC2",
    "tolerance_rows": 2,
@@ -304,7 +304,7 @@
    "failing_features": [],
    "g1": "pass",
    "group": "1 pivots (per level)",
-   "part": "dome with its end plate (4 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
+   "part": "dome with its end plate (5 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
    "process": "milled on the DMC2 (3D contour, 4 mm ball; plate faced both sides)",
    "route": "DMC2",
    "tolerance_rows": 5,
@@ -329,10 +329,22 @@
    "failing_features": [],
    "g1": "pass",
    "group": "1 pivots (per level)",
-   "part": "facet pad, 6061 (anti-twist of the column below), pair per level",
+   "part": "facet stop face backing, 6061, 10 x 10 x 2 mm (anti-twist of the column below), pair per level",
    "process": "milled on the DMC2",
    "route": "DMC2",
    "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "facet stop pad, UHMW-PE 10 x 10 x 2 mm, replaceable (anti-twist of the column below), pair per level",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
    "waits_on": [
     "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
    ]
@@ -397,6 +409,18 @@
   {
    "failing_features": [],
    "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "spool tube section at T10 and T11 (milled in one piece with that vertebra's dome and cup plates)",
+   "process": "milled on the DMC2 from bar, with the plates",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
    "group": "6 twist joint",
    "part": "stop collar with lug, clamped on the shaft top",
    "process": "milled on the DMC2",
@@ -453,11 +477,11 @@
     "features": [
      "cup pocket depth (pivot height)"
     ],
-    "part": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)"
+    "part": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)"
    }
   ],
-  "parts_checked": 29,
-  "parts_pass": 28,
+  "parts_checked": 31,
+  "parts_pass": 30,
   "qualifications_needed": [
    "adr-0022 T1 axes (D5)",
    "adr-0022 T3 bores (D7)",

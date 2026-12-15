@@ -37,6 +37,30 @@ def test_reference_reproduced(built):
     assert abs(ref["ring_hang_lean_60_chest_shift_v1_basis_mm"] - 16.0) <= 2.0
 
 
+def test_presets_reproduce_spring_set(built):
+    """Each preset the study evaluated reproduces spring_set.json's hang lean 60 (round 2 basis) on the page's own solver."""
+    _, data, chk = built
+    assert data["preset_info"]["default"] == "stock"
+    assert set(data["preset_info"]["order"]) == {"ring", "off", "stock", "couple", "formula"}
+    rep = chk["presets_reproduced"]
+    assert rep["pass"] is True and rep["max_abs_redistribution_diff_deg"] <= 0.05
+    rows = rep["rows"]
+    assert abs(rows["off"]["page_js"]["redistribution_deg"] - 14.01) <= 0.05 and abs(rows["off"]["page_js"]["chest_shift_mm"] - 37.2) <= 0.5
+    assert abs(rows["stock"]["page_js"]["redistribution_deg"] - 11.07) <= 0.05 and abs(rows["stock"]["page_js"]["chest_shift_mm"] - 27.9) <= 0.5
+    assert abs(rows["ring"]["page_js"]["redistribution_deg"] - 5.43) <= 0.05 and abs(rows["ring"]["page_js"]["chest_shift_mm"] - 16.21) <= 0.5
+    # front-sited units are drawn and solved with negative forward/back levers
+    assert any(u["fe"] < 0 for e in data["presets"]["stock"]["levels"].values() for u in e["units"])
+
+
+def test_unreachable_pose_reported(built):
+    """A pose the set cannot reach is reported as such by both solvers, not skipped."""
+    _, _, chk = built
+    un = chk["unreachable_cases"]
+    assert len(un) >= 1 and all(u["pose"].startswith("pose not reachable") for u in un)
+    for c in chk["cases"]:
+        assert c["reachable"]["python"] == c["reachable"]["js"]
+
+
 def test_committed_check_matches(built):
     _, _, chk = built
     saved = json.loads((PKG / "data" / "spring_model_check.json").read_text(encoding="utf-8"))

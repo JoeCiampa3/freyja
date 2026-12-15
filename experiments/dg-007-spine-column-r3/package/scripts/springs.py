@@ -388,6 +388,18 @@ def run(quick=False, stock=None, room=None, workers=4):
         rows[lab]["leaf_strain_pass"] = max(strains) <= m["static_strain"] and max(walk) <= m["fatigue_strain_amplitude"]
         rows[lab]["leaf_side_stiffness_added_nm_per_deg_max"] = max(v["k_edge_nm_per_deg"] for v in d.values())
         rows[lab]["leaf_stack_t_mm_max"] = max(v["stack_t_mm"] for v in d.values())
+        rows[lab]["leaf_is_empty"] = bool(rows[lab]["leaf_stack_t_mm_max"] <= 0.0)
+    # a junction leaf whose fe target is all taken by the side units (side pair behind the pivot) has 0 mm of leaf: it is the A1 set, not a
+    # leaf variant; it is listed as not evaluated, not as a leaf that passes (join pass)
+    empty = sorted(lab for lab in out["A2"]["variants"] if rows[lab]["leaf_is_empty"])
+    real = [lab for lab in out["A2"]["variants"] if not rows[lab]["leaf_is_empty"]]
+    passing = [lab for lab in real if rows[lab]["leaf_strain_pass"]]
+    out["A2"]["not_evaluated_empty_leaf"] = {"labels": empty, "why": ("0 mm leaf: at T9/10..T12/L1 the side pair behind the pivot already gives "
+                                                                      "the whole forward/back target, so the 'leaf' variant is the A1 set itself")}
+    out["A2"]["strain_passing_leaves"] = {"labels": sorted(passing),
+                                          "cable_factor_min_largest": max((rows[lab]["cable_factor_min"] for lab in passing), default=None),
+                                          "cable_factor_gate": S.cval("cable_factor_min"),
+                                          "cables_pass": bool(passing) and all(rows[lab]["cable_factor_min"] >= S.cval("cable_factor_min") for lab in passing)}
     out["A2"]["strain_rule"] = ("full-range strain t / 2 x th / L against the static limit; walking: the largest unsealed walking p95 level swing "
                                 "at any level applied at every leaf level (upper bound) against the fatigue amplitude; limits `unsourced` (CONST)")
     out["A3"] = {"progressive": {lab: rows[lab] for lab in rows if lab.startswith("knee|")},
@@ -671,15 +683,23 @@ def tables(o):
     L.append("\n## 5. A2 leaf strip (T_full 1200, in-vivo basis)\n")
     rows = []
     for lab, s in sorted(o["A2"]["variants"].items()):
+        if s.get("leaf_is_empty"):
+            continue
         _, _, _, mat, nl, cfg = lab.split("|")
         cfg = {"alone": "every level", "junction": "T9/10..T12/L1, coils below", "junction-sideap0": "T9/10..T12/L1, coils below, side units at ap 0"}[cfg]
         rows.append([mat, nl, cfg, f(s["leaf_stack_t_mm_max"], 2), f(100 * s["leaf_strain_full_range_max"], 2), f(100 * s["leaf_static_limit"], 2),
                      f(100 * s["leaf_strain_walk_upper_bound"], 3), f(100 * s["leaf_fatigue_limit"], 2), f(s["leaf_strain_pass"]),
                      f(s["leaf_side_stiffness_added_nm_per_deg_max"], 1), f(s["worst_redistribution_deg"], 2), f(s["worst_chest_shift_mm"]),
-                     f(s["worst_kink_deg"], 2), f"{100 * s['unloaded_share_worst']:.0f} %"])
+                     f(s["worst_kink_deg"], 2), f"{100 * s['unloaded_share_worst']:.0f} %", f(s["cable_factor_min"], 2)])
     L.append(T(["Material", "Leaves", "Where", "Stack thickness max", "Strain full range %", "Static limit %", "Walking strain % (bound)", "Fatigue limit %",
-                "Strain", "Edgewise side stiffness N m/deg", "Redistr.", "Chest", "Kink", "Share error"], rows))
+                "Strain", "Edgewise side stiffness N m/deg", "Redistr.", "Chest", "Kink", "Share error", "Cable factor (gate 4)"], rows))
     L.append(o["A2"]["strain_rule"] + "\n")
+    ne, sp = o["A2"]["not_evaluated_empty_leaf"], o["A2"]["strain_passing_leaves"]
+    L.append(f"\nNot evaluated as leaves (`A2.not_evaluated_empty_leaf`): {len(ne['labels'])} junction variants (T9/10..T12/L1, coils below) "
+             f"have 0 mm of leaf: {ne['why']}. They are left out of the table.\n")
+    L.append(f"\nThe leaves that pass strain ({len(sp['labels'])} variants, `A2.strain_passing_leaves`) all fail the cables: the best cable factor "
+             f"among them is {f(sp['cable_factor_min_largest'], 2)} against the gate {f(sp['cable_factor_gate'], 0)} (a leaf stiff enough to share "
+             f"the bend needs a drive tension far above the cables' rating). A2 is out.\n")
     L.append("\n## 6. A3 modifiers\n")
     rows = [[lab.split("|", 3)[3], f(s["worst_redistribution_deg"], 2), f(s["worst_chest_shift_mm"]), f(max(s["peak_tension_n"].values()), 0), f(s["cable_factor_min"], 2),
              f(s["peak_N_pivot_n"], 0), f"{100 * s['unloaded_share_worst']:.0f} %"] for lab, s in sorted(o["A3"]["progressive"].items())]

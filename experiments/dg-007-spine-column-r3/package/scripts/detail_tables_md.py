@@ -39,9 +39,11 @@ def render(o, f, T):
              f"up to {f(-g4['canal']['least_gap_mm'])} mm [gates.G4.canal.least_gap_mm]. Pivot pressure at the new carried point is "
              f"{f(pp['largest_standing_mpa'], 2)} MPa standing against 10 [pivot_pressure_new.largest_standing_mpa]. "
              f"{g5['cable_bend_radius']['mouths_failing']} mouths have no room for a 50 mm cable-radius flare [gates.G5.cable_bend_radius].")
-    L.append(f"4. **Plate thickness.** {f(pc['thickness_mm'], 0)} mm 6061-T6 passes yield / 1.5 at peak + 1.6 kN on the typical yield "
-             f"({f(g5['end_plates']['stress_mpa'])} vs {f(g5['end_plates']['limit_mpa'])} MPa) [gates.G5.end_plates]; on the minimum-spec yield "
-             f"(unsourced) it takes {f(pl['thinnest_passing_at_peak_plus_1_6kn'].get('al_6061_t6_at_min_spec_yield'), 0)} mm "
+    L.append(f"4. **Plate thickness: {f(pc['thickness_mm'], 0)} mm.** Recommendation [plate_choice.recommendation]: {pc['recommendation']}. "
+             f"At {f(pc['thickness_mm'], 0)} mm the worst stress at peak + 1.6 kN is {f(g5['end_plates']['stress_mpa'])} MPa against "
+             f"{f(g5['end_plates']['limit_mpa'])} MPa ({g5['end_plates']['yield_basis'].replace('_', '-')} yield / 1.5) [gates.G5.end_plates]; "
+             f"on the typical yield {f(pc['thickness_on_typical_yield_mm'], 0)} mm would pass, on the minimum-spec yield "
+             f"({pc['yield_min_spec_tag']}) it takes {f(pc['thickness_on_min_spec_yield_mm'], 0)} mm "
              f"[plates.thinnest_passing_at_peak_plus_1_6kn]. Round 2's 584 MPa at 3 mm included the ring's moment, now gone "
              f"[plates.r2_reproduction_3mm_with_ring_mpa = {f(pl['r2_reproduction_3mm_with_ring_mpa'])}].")
     L.append(f"5. **Bushes.** A flanged bush {f(bd['od_mm'], 0)} OD x {f(bd['length_mm'], 1)} long, 6 bore, flange {f(bd['flange_od_mm'], 0)} "

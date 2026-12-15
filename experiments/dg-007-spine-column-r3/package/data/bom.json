@@ -3,12 +3,12 @@
   {
    "count": 9,
    "group": "1 pivots (per level)",
-   "item": "dome with its end plate (4 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
+   "item": "dome with its end plate (5 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
    "kinds": 9,
    "machined_by_joe": true,
    "make_or_buy": "custom",
    "mass_basis": "computed",
-   "mass_g": 88.01,
+   "mass_g": 97.46,
    "mass_source": "spherical cap r_p x dome_height_mm less the bore, plus a seat-OD plate (detail.json pivot_fit.levels[].chosen, plate_choice)",
    "material": "6061-T6",
    "note": "one design per level (r_p and seat OD differ)",
@@ -19,13 +19,13 @@
    "source": "detail.json parts.rows[dome with its plate]",
    "spec": "",
    "supplier": "-",
-   "unit_mass_g": 9.779,
+   "unit_mass_g": 10.83,
    "waits_on": []
   },
   {
    "count": 9,
    "group": "1 pivots (per level)",
-   "item": "cup, 3 mm wall, with the dome-key slot",
+   "item": "cup, 3 mm wall",
    "kinds": 9,
    "machined_by_joe": true,
    "make_or_buy": "custom",
@@ -47,12 +47,12 @@
   {
    "count": 9,
    "group": "1 pivots (per level)",
-   "item": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)",
+   "item": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)",
    "kinds": 9,
    "machined_by_joe": true,
    "make_or_buy": "custom",
    "mass_basis": "computed",
-   "mass_g": 45.15,
+   "mass_g": 54.6,
    "mass_source": "seat-OD plate less the bore plus the rim ring",
    "material": "6061-T6",
    "note": "",
@@ -63,19 +63,19 @@
    "source": "detail.json parts.rows[cup plate with rim]",
    "spec": "",
    "supplier": "-",
-   "unit_mass_g": 5.017,
+   "unit_mass_g": 6.067,
    "waits_on": []
   },
   {
    "count": 18,
    "group": "1 pivots (per level)",
-   "item": "facet pad, 6061 (anti-twist of the column below), pair per level",
+   "item": "facet stop face backing, 6061, 10 x 10 x 2 mm (anti-twist of the column below), pair per level",
    "kinds": 1,
    "machined_by_joe": true,
    "make_or_buy": "custom",
    "mass_basis": "computed",
-   "mass_g": 7.776,
-   "mass_source": "plate 10 x 8 x 2 mm [design]",
+   "mass_g": 9.72,
+   "mass_source": "plate side = the worst UHMW face needed (9.1 mm, twist_design.json anti_twist_below.totals) rounded up, x 2 mm [design]",
    "material": "6061-T6",
    "note": "",
    "part_no": "-",
@@ -85,7 +85,29 @@
    "source": "twist_design.json per_level.<level>.anti_twist_below",
    "spec": "",
    "supplier": "-",
-   "unit_mass_g": 0.432,
+   "unit_mass_g": 0.54,
+   "waits_on": []
+  },
+  {
+   "count": 18,
+   "group": "1 pivots (per level)",
+   "item": "facet stop pad, UHMW-PE 10 x 10 x 2 mm, replaceable (anti-twist of the column below), pair per level",
+   "kinds": 1,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 3.384,
+   "mass_source": "square of the worst needed face (facet force / UHMW 2 % strain allowable) x 2 mm [design]; play 1.61 deg each way over the column",
+   "material": "UHMW-PE sheet",
+   "note": "",
+   "part_no": "-",
+   "price": "-",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "source": "twist_design.json per_level.<level>.anti_twist_below",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 0.188,
    "waits_on": []
   },
   {
@@ -96,7 +118,7 @@
    "machined_by_joe": true,
    "make_or_buy": "custom",
    "mass_basis": "computed",
-   "mass_g": 228.5,
+   "mass_g": 223.1,
    "mass_source": "dg-006 levels.json bone_volume_mm3 less the 16 mm bore, the cup recess and the plate seat, at 1.25 g/cm3; spring and tendon bosses not in the mesh volume (understates)",
    "material": "PETG",
    "note": "",
@@ -107,23 +129,23 @@
    "source": "detail.json parts.rows[printed vertebra]",
    "spec": "",
    "supplier": "-",
-   "unit_mass_g": 28.57,
+   "unit_mass_g": 27.88,
    "waits_on": [
     "rm.v1-printing-qualified (adr-0021 D5b)"
    ]
   },
   {
-   "count": 8,
+   "count": 6,
    "group": "2 vertebrae and core",
    "item": "centre tube 16 x 13 mm, cut to length and faced",
    "kinds": 1,
    "machined_by_joe": true,
    "make_or_buy": "bought",
    "mass_basis": "computed",
-   "mass_g": 12.74,
-   "mass_source": "annulus x detail.json height_stack.rows[].tube_left_at_4mm_plates",
+   "mass_g": 8.904,
+   "mass_source": "annulus x detail.json height_stack.rows[].tube_left_at_5mm_plates",
    "material": "6061-T6 drawn tube",
-   "note": "lengths 3.9 to 11.7 mm",
+   "note": "lengths 4.6 to 9.7 mm",
    "part_no": "specification only",
    "price": "not priced",
    "process": "bought stock cut to length (faced on the DMC2)",
@@ -131,7 +153,29 @@
    "source": "detail.json parts.rows[centre tube]",
    "spec": "6061-T6 round tube 16 OD x 1.5 wall, any stock supplier",
    "supplier": "specification only",
-   "unit_mass_g": 1.593,
+   "unit_mass_g": 1.484,
+   "waits_on": []
+  },
+  {
+   "count": 2,
+   "group": "2 vertebrae and core",
+   "item": "spool tube section at T10 and T11 (milled in one piece with that vertebra's dome and cup plates)",
+   "kinds": 2,
+   "machined_by_joe": true,
+   "make_or_buy": "custom",
+   "mass_basis": "computed",
+   "mass_g": 0.8885,
+   "mass_source": "16 x 13 annulus over the 1.9, 2.9 mm left between 5 mm plates (under the 3 mm spool flag); the plates are counted in the dome and cup plate rows",
+   "material": "6061-T6",
+   "note": "5 mm 6061-T6 end plates; T10 and T11 leave under 3 mm of centre tube between their plates, so their plates and tube are one milled spool. 4 mm passes only on the typical yield (not a design value); the minimum-spec yield is tagged unsourced in materials.json, so the choice rests on that value",
+   "part_no": "-",
+   "price": "-",
+   "process": "milled on the DMC2 from bar, with the plates",
+   "route": "DMC2",
+   "source": "detail.json plate_choice.one_piece_spool_vertebrae",
+   "spec": "",
+   "supplier": "-",
+   "unit_mass_g": 0.4442,
    "waits_on": []
   },
   {
@@ -1577,10 +1621,9 @@
   }
  },
  "findings": [
-  "detail.json contradicts itself on the tendon tube positions: its status says they need about +/-0.05 mm, but its own numbers allow +/-0.256 mm all one way and give 0.313 mm worst mismatch at a +/-0.2 mm print against the 0.4 mm budget. This BOM uses the numbers (+/-0.256).",
+  "End plates: 5 mm 6061-T6 end plates; T10 and T11 leave under 3 mm of centre tube between their plates, so their plates and tube are one milled spool. 4 mm passes only on the typical yield (not a design value); the minimum-spec yield is tagged unsourced in materials.json, so the choice rests on that value. The BOM carries 5 mm plates and a spool row for T10 and T11 (detail.json plate_choice).",
   "Cup material chosen in code is PET-P (Ertalyte TX): the largest standing pivot pressure 11.53 MPa (detail.json pivot_pressure_new) is over POM-C's worst long-term allowable 11.18 MPa.",
   "9 spring level-axes have no stock unit at T_full 1200 N and are left out of the totals.",
-  "twist_design.json says the sleeve's two bearing bores are cut in one setup; with the largest tool on hand (10 mm, pocket depth <= 4 x D = 40 mm, adr-0024 D7c) the far seat at 55.0 mm is out of reach, so the seats are cut from both ends and their coaxiality waits on adr-0022 T3's flip test (it holds there: need 0.113 mm against 0.05).",
   "The cup pocket depth band (+/-0.02 mm, a guess in detail.json) cannot be held in one setup even after T1 (+/-0.025 mm); it fails G1 as drawn. Widening it to +/-0.05 mm is a design change for Daedalus to rule on, not done here."
  ],
  "g1": [
@@ -1784,7 +1827,7 @@
    ],
    "g1": "FAIL",
    "group": "1 pivots (per level)",
-   "part": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)",
+   "part": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)",
    "process": "milled on the DMC2 (pocket interpolated)",
    "route": "DMC2",
    "tolerance_rows": 5,
@@ -1797,7 +1840,7 @@
    "failing_features": [],
    "g1": "pass",
    "group": "1 pivots (per level)",
-   "part": "cup, 3 mm wall, with the dome-key slot",
+   "part": "cup, 3 mm wall",
    "process": "milled on the DMC2 (4 mm ball mill)",
    "route": "DMC2",
    "tolerance_rows": 2,
@@ -1809,7 +1852,7 @@
    "failing_features": [],
    "g1": "pass",
    "group": "1 pivots (per level)",
-   "part": "dome with its end plate (4 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
+   "part": "dome with its end plate (5 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
    "process": "milled on the DMC2 (3D contour, 4 mm ball; plate faced both sides)",
    "route": "DMC2",
    "tolerance_rows": 5,
@@ -1834,10 +1877,22 @@
    "failing_features": [],
    "g1": "pass",
    "group": "1 pivots (per level)",
-   "part": "facet pad, 6061 (anti-twist of the column below), pair per level",
+   "part": "facet stop face backing, 6061, 10 x 10 x 2 mm (anti-twist of the column below), pair per level",
    "process": "milled on the DMC2",
    "route": "DMC2",
    "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "facet stop pad, UHMW-PE 10 x 10 x 2 mm, replaceable (anti-twist of the column below), pair per level",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
    "waits_on": [
     "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
    ]
@@ -1902,6 +1957,18 @@
   {
    "failing_features": [],
    "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "spool tube section at T10 and T11 (milled in one piece with that vertebra's dome and cup plates)",
+   "process": "milled on the DMC2 from bar, with the plates",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
    "group": "6 twist joint",
    "part": "stop collar with lug, clamped on the shaft top",
    "process": "milled on the DMC2",
@@ -1959,11 +2026,11 @@
      "features": [
       "cup pocket depth (pivot height)"
      ],
-     "part": "cup plate with rim (4 mm 6061-T6; S1 anchor plate at L5/S1)"
+     "part": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)"
     }
    ],
-   "parts_checked": 29,
-   "parts_pass": 28,
+   "parts_checked": 31,
+   "parts_pass": 30,
    "qualifications_needed": [
     "adr-0022 T1 axes (D5)",
     "adr-0022 T3 bores (D7)",
@@ -2112,24 +2179,24 @@
    "L5/S1"
   ],
   "tube_len_mm": {
-   "L1": 10.91,
-   "L2": 10.33,
-   "L3": 11.7,
-   "L4": 10.0,
-   "L5": 10.7,
-   "T10": 3.913,
-   "T11": 4.903,
-   "T12": 6.613
+   "L1": 8.913,
+   "L2": 8.326,
+   "L3": 9.703,
+   "L4": 8.003,
+   "L5": 8.703,
+   "T10": 1.913,
+   "T11": 2.903,
+   "T12": 4.613
   },
   "vertebra_mass_g": {
-   "L1": 20.04,
-   "L2": 25.03,
-   "L3": 31.48,
-   "L4": 43.36,
-   "L5": 64.49,
-   "T10": 14.62,
-   "T11": 13.28,
-   "T12": 16.25
+   "L1": 19.42,
+   "L2": 24.32,
+   "L3": 30.76,
+   "L4": 42.64,
+   "L5": 63.78,
+   "T10": 13.9,
+   "T11": 12.64,
+   "T12": 15.61
   }
  },
  "rules": "R1 A part is \"custom\" when Joe makes its geometry (printed, milled, cut and faced from sheet). Bought stock that Joe only cuts\n     to length is \"bought\" (as round 2 counted the centre tube), but if Joe machines a toleranced feature on it the part is in the\n     tolerance table and in G1 all the same.\n  R2 Mass = volume x density for every part with a geometry in the inputs (tag `computed`); otherwise a [design] or carried unit mass\n     (tag `estimated`). Densities: aluminium and steel from twist_design constants (unsourced there), PETG 1.25 and PTFE 2.2 from\n     round 2's parts.json (carried), others recalled (unsourced).\n  R3 Tolerance verdict, per critical feature, computed: need (half band, mm) against the shop band a design may assume today\n     (materials.json shop.capability_assumed_now, adr-0024 D2) -> \"holds\"; else against adr-0022's threshold for the same class\n     (shop.qualification_thresholds_adr0022) -> \"holds after <test>\"; else \"cannot hold\" and the remedy. A remedy is in house\n     (select-fit, ream, interpolate a printed bore, face a pad) or not (buy). Flatness bands are scaled with the feature length\n     over 100 mm, floor 0.01 mm (the T0 vise-floor check) [design]. Coaxial one-setup band today 0.04 mm = twice adr-0022 T3's\n     0.02 (adr-0022 D1: thresholds are half the bands) [derived].\n  R4 G1 passes when every custom part, and every bought part Joe machines, has a route on Joe's equipment: each of its rows holds\n     now, holds after a named qualification, or has an in-house remedy that holds. A row whose only remedy is a design change or an\n     outside supplier fails G1 for that part unless the part is moved to the bought list.",
@@ -2328,7 +2395,9 @@
    }
   ],
   "twist": {
+   "drive_factor": 1.5,
    "drive_torque_nm": 43.97,
+   "drive_torque_unfactored_nm": 29.31,
    "friction_nm": 0.068,
    "level": "T8/9",
    "lock_key": "twist_design.json per_level.<level>.anti_twist_below",
@@ -3136,21 +3205,21 @@
  "totals": {
   "bought_by_process": {
    "bought finished": 783,
-   "bought stock cut to length": 62
+   "bought stock cut to length": 60
   },
-  "bought_parts": 845,
+  "bought_parts": 843,
   "bought_rows": 31,
   "bought_rows_not_priced": 31,
   "bought_rows_priced": 0,
   "by_group": {
    "1 pivots (per level)": {
-    "kinds": 28,
-    "mass_g": 178.8,
-    "parts": 45
+    "kinds": 29,
+    "mass_g": 203.0,
+    "parts": 63
    },
    "2 vertebrae and core": {
-    "kinds": 11,
-    "mass_g": 402.1,
+    "kinds": 13,
+    "mass_g": 393.7,
     "parts": 160
    },
    "3 stops": {
@@ -3186,27 +3255,27 @@
     "3 stops",
     "4 tendons"
    ],
-   "kinds": 51,
-   "mass_g": 851.1,
-   "mass_kg": 0.8511,
+   "kinds": 54,
+   "mass_g": 866.9,
+   "mass_kg": 0.8669,
    "note": "pivots, vertebrae and core, stops, tendons: round 2's B_custom_core scope (no springs, twist joint or fasteners; round 2 had a cast ring and counted M3 screws only in other families)",
-   "parts": 328
+   "parts": 346
   },
   "core_vs_round2": {
-   "kinds": -3,
-   "mass_kg": -0.00674,
-   "parts": 120
+   "kinds": 0,
+   "mass_kg": 0.009069,
+   "parts": 138
   },
   "custom_by_process": {
    "bought stock cut to length": 27,
-   "milled on the DMC2": 271,
+   "milled on the DMC2": 291,
    "printed": 8
   },
-  "custom_parts": 306,
-  "kinds": 159,
-  "mass_estimated_share": 0.2236,
-  "mass_kg": 2.06,
-  "parts": 1151,
+  "custom_parts": 326,
+  "kinds": 162,
+  "mass_estimated_share": 0.2219,
+  "mass_kg": 2.076,
+  "parts": 1169,
   "price_note": "only the HPC Europe die springs carry a listed price (currency not stated in the fetched catalogue, fetch-summary); everything else is not priced",
   "priced_sum_currency_not_stated": 0,
   "round1_k2b": {
@@ -3222,14 +3291,14 @@
    "source": "dg-006 parts.json families.B_custom_core.totals"
   },
   "vs_round1": {
-   "kinds": 130,
-   "mass_kg": 1.21,
-   "parts": 976
+   "kinds": 133,
+   "mass_kg": 1.226,
+   "parts": 994
   },
   "vs_round2": {
-   "kinds": 105,
-   "mass_kg": 1.202,
-   "parts": 943
+   "kinds": 108,
+   "mass_kg": 1.218,
+   "parts": 961
   }
  },
  "twist": {

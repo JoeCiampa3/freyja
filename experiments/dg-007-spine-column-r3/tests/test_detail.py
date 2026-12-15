@@ -82,7 +82,13 @@ def test_gates(o):
     assert not g4["tendon_bosses"]["pass"] and g4["tendon_bosses"]["largest_protrusion_mm"] == pytest.approx(17.9, abs=0.1)
     assert not g4["canal"]["pass"] and g4["canal"]["least_gap_mm"] == pytest.approx(-1.17, abs=0.01)
     assert not g4["pass"]
-    assert g5["end_plates"]["pass"] and g5["end_plates"]["thickness_mm"] == 4.0
+    # join pass: plates are now sized on the minimum-spec yield (5 mm); 4 mm passed only on the typical yield (was asserted == 4.0)
+    assert g5["end_plates"]["pass"] and g5["end_plates"]["thickness_mm"] == 5.0 and g5["end_plates"]["yield_basis"] == "min_spec"
+    assert o["plate_choice"]["thickness_on_typical_yield_mm"] == 4.0 and o["plate_choice"]["one_piece_spool_vertebrae"] == ["T10", "T11"]
+    sp = g4["stop_pads_vs_back_bosses"]
+    assert not sp["pass"] and sp["n_overlapping"] == 8 and sp["largest_overlap_mm"] == pytest.approx(2.09, abs=0.01)
+    tt = [t for t in o["tolerances"] if t["part"].startswith("tendon tube")][0]
+    assert "+/-0.05 mm, tighter" not in tt["status"] and tt["pass_print_guess"]
     assert g5["centre_tube"]["pass"] and g5["mouth_print_bearing"]["pass"] and g5["stop_pads"]["pass"]
     assert g5["cables"]["pass"] and g5["cables"]["min_factor_x1_12"] >= 4.0
     assert not g5["pivot_pressure"]["pass"] and g5["pivot_pressure"]["standing_mpa"] == pytest.approx(11.53, abs=0.01)

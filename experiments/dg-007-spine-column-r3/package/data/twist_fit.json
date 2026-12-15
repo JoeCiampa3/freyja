@@ -195,6 +195,8 @@
    "departure_from_bone_mm": 10.5,
    "drive": {
     "angle_each_way_deg": 30.9,
+    "factor_applied": 1.5,
+    "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
     "factored_torque_nm": 43.9672,
     "radius_force_table": [
      {
@@ -278,6 +280,9 @@
     "stop_deg": 32.9,
     "stop_force_n": 1758.6898,
     "stop_radius_mm": 25.0,
+    "ticket_tj_ax_factored_nm": 25.539,
+    "ticket_tj_ax_unfactored_nm": 17.026,
+    "unfactored_torque_nm": 29.3115,
     "walking_torque_p95_nm": 2.28
    },
    "fit_gates": {
@@ -721,6 +726,8 @@
    "departure_from_bone_mm": 13.5,
    "drive": {
     "angle_each_way_deg": 30.9,
+    "factor_applied": 1.5,
+    "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
     "factored_torque_nm": 42.3008,
     "radius_force_table": [
      {
@@ -804,6 +811,9 @@
     "stop_deg": 32.9,
     "stop_force_n": 1692.0314,
     "stop_radius_mm": 25.0,
+    "ticket_tj_ax_factored_nm": 25.539,
+    "ticket_tj_ax_unfactored_nm": 17.026,
+    "unfactored_torque_nm": 28.2005,
     "walking_torque_p95_nm": 2.28
    },
    "fit_gates": {

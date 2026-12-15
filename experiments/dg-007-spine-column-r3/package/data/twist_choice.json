@@ -25,12 +25,19 @@
    "routes": {
     "lower clamp and flange (6061)": "milled; clamps the shaft foot (split clamp, no press fit)",
     "shaft": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
-    "sleeve (6061)": "milled, two setups; the two bearing bores in one setup for coaxiality (adr-0024 D2: one-setup position +/-0.05 mm)",
+    "sleeve (6061)": "milled from both ends: the seats span 55.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
     "upper and lower printed pieces": "printed PETG, waits on rm.v1-printing-qualified (adr-0021 D5b)"
+   },
+   "sleeve_bores": {
+    "one_setup": false,
+    "pocket_reach_mm": 40.0,
+    "route": "milled from both ends: the seats span 55.0 mm end to end, past the 40 mm pocket reach of the 10 mm tool (adr-0024 D7c), so the far seat is cut after a flip and the two seats' coaxiality waits on adr-0022 T3 (coaxiality across a flip, D7)",
+    "seats_end_to_end_mm": 55.0,
+    "waits_on": "adr-0022 T3 coaxiality across a flip (D7)"
    },
    "waits_on": [
     "rm.v1-printing-qualified (printed pieces and facet faces)",
-    "none for the sleeve at the clearance-plus-retainer seat (inside adr-0024 D2's assumed band)"
+    "the sleeve's two seats are cut from both ends (55.0 mm end to end against the 10 mm tool's 40 mm pocket reach): their coaxiality waits on adr-0022 T3 coaxiality across a flip (D7)"
    ]
   },
   "G2": {
@@ -62,14 +69,61 @@
    },
    "pass": true
   },
+  "open_items": {
+   "canal_intrusion": {
+    "note": "how far the part reaches into the spinal canal's outline (the canal is empty in this robot; the wiring runs through the shaft bore)",
+    "part": "sleeve",
+    "value_mm": 12.25
+   },
+   "departure_from_bone_outline": {
+    "note": "inside the cage, under the envelope (G4 reports it, does not gate it)",
+    "value_mm": 10.5,
+    "where": "sleeve"
+   },
+   "jog": {
+    "at_10deg_mm": 9.0317,
+    "full_range_mm": 26.8174,
+    "note": "the spinous row steps sideways at the joint: visible under the skin at full twist (for Joe, for_joe item 2)"
+   },
+   "shaft_leaves_vertebral_bodies": {
+    "inside_body_mm": 7.0,
+    "note": "the shaft is inside the vertebral bodies for 7 of its 77 mm; the rest runs outside the body outline (back first), inside the cage",
+    "outside_body_mm": 70.0,
+    "sector": "back",
+    "shaft_length_mm": 77.0
+   },
+   "wiring_twist_rate": {
+    "clamp_spacing_needed_mm": 182.7778,
+    "gate": false,
+    "note": "not a gate: the 180 deg per m rating is recalled. Over the shaft the sheaf twists 427 deg per m each way, 2.4 times that rating; the chosen cable's data sheet decides the clamp spacing",
+    "rating_deg_per_m": 180.0,
+    "rating_tag": "unsourced (recalled)",
+    "shaft_length_mm": 77.0,
+    "value_deg_per_m_each_way": 427.2727
+   }
+  },
   "promising": {
-   "criterion": "G1 to G5 pass at full range, rib 9 and the spinous row handled, only stock bearings (ticket Promising), and the Frozen wording respected",
+   "G1_to_G5": {
+    "G1": true,
+    "G2": null,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "bearing_tag": [
+    "fetch-summary"
+   ],
+   "criterion": "ticket Promising, twist joint: passes G1 to G5 at full range, fits with rib 9 and the spinous row handled, needs only stock bearings; plus the Frozen wording respected. Computed: G1, G3, G4, G5 pass at the full range (30.9 deg each way); G2 is the column's bend gate (not applicable to this joint, gates.G2); rib 9 rides with the upper piece and clears the lower piece by >= 1 mm over the sweep; the spinous row: the housing is not visible and the upper spinous process is cut to clear (spinous_cut_mm3), the step it leaves is visible (open_items.jog); bearings tagged fetch-summary or better",
+   "full_range_each_way_deg": 30.9,
    "pass": true,
-   "rib9_handled": [
+   "rests_on": "the bearings' static and dynamic ratings are fetch-summary (NSK product pages, package/sources/bearings.md); no maker PDF was read. s0 = 1.60 against 1.5 on x1.5 loads: a static rating 6 % lower would fail it.",
+   "rib9": [
     "L9: rides with the upper piece (its front is joined to the costa...",
     "R9: rides with the upper piece (its front is joined to the costa..."
    ],
+   "rib9_handled": true,
    "spinous_cut_mm3": 41.625,
+   "spinous_row_handled": true,
    "stock_bearings": true
   }
  },
@@ -484,6 +538,8 @@
   "departure_from_bone_mm": 10.5,
   "drive": {
    "angle_each_way_deg": 30.9,
+   "factor_applied": 1.5,
+   "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
    "factored_torque_nm": 43.9672,
    "radius_force_table": [
     {
@@ -567,6 +623,9 @@
    "stop_deg": 32.9,
    "stop_force_n": 1758.6898,
    "stop_radius_mm": 25.0,
+   "ticket_tj_ax_factored_nm": 25.539,
+   "ticket_tj_ax_unfactored_nm": 17.026,
+   "unfactored_torque_nm": 29.3115,
    "walking_torque_p95_nm": 2.28
   },
   "fit_gates": {
@@ -1010,6 +1069,8 @@
   "departure_from_bone_mm": 13.5,
   "drive": {
    "angle_each_way_deg": 30.9,
+   "factor_applied": 1.5,
+   "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
    "factored_torque_nm": 42.3008,
    "radius_force_table": [
     {
@@ -1093,6 +1154,9 @@
    "stop_deg": 32.9,
    "stop_force_n": 1692.0314,
    "stop_radius_mm": 25.0,
+   "ticket_tj_ax_factored_nm": 25.539,
+   "ticket_tj_ax_unfactored_nm": 17.026,
+   "unfactored_torque_nm": 28.2005,
    "walking_torque_p95_nm": 2.28
   },
   "fit_gates": {

@@ -412,7 +412,7 @@ def render(d):
         lines.append(f"| {ax} | {hv} | {hm} | {vtxt} |")
     tp = wi["thorax_pelvis_round2"]
     lines += ["",
-              f"- Thorax-to-pelvis twist in walking, round 2's figure (fetch-summary): {', '.join(f(v) + ' deg each way at ' + k for k, v in tp['each_way_deg'].items())}.",
+              f"- Thorax-to-pelvis twist in walking, round 2's figure (fetch-summary): {', '.join(f'{v:g}' + ' deg each way at ' + k for k, v in tp['each_way_deg'].items())}.",
               f"- V1 covers the model's side-bend p95 ({f(wv['model_side_p95_max_deg'], 2)} deg): {'yes' if wv['covers_model_side_p95'] else 'no'}. "
               f"V1's free levels alone cover the model's twist p95 ({f(wv['model_twist_p95_range_deg'][1], 2)} deg): {'yes' if wv['covers_model_twist_p95_with_free_levels_only'] else 'no'} "
               f"(criterion: `walking.v1.criterion`).",

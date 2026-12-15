@@ -14,9 +14,13 @@ is linear (asserted below). Data the page needs is computed here with springlib 
     the standing moment profile (column.build on the lead family, springlib.fd_with); the ring's joint stiffness (springlib.ring_kj);
   - record 0049's holds (springlib.hold_cases: spinelib.fe_profile / lat_profile) and memo 123's signed walking bounds
     (springlib.signed_bounds, spinelib.moment_at profile), as moment profiles per level (N mm);
-  - spring sets as presets: round 2's ring (reference), the recommended set (package/data/spring_set.json when present, schema
-    dg-007-spring-set/1, else springs.json `recommended`), springs off (stops only), stock parts (springs.json `stock.selection` rates
-    on the recommended geometry);
+  - spring sets as presets (study verdict in spring_set.json: fallback, no complete stock set fits): the stock springs that fit
+    (spring_fit3.json part2.best_buildable.set, the default), no springs (stops only), the not-buildable balanced couple
+    (spring_fit3.json part2.hypothetical_couple_1200.set), springs sized by formula (springlib.size_set, T_full slider), and round 2's
+    ring (reference). All but the ring run on the lead column as detailed (detail.json levers and J6 preload); the ring keeps round 2's.
+    Units are springlib generic units at their real sites (front-sited units have negative forward/back levers);
+  - a commanded pose a set cannot reach (stops or spring travel end the column first: column.x_for_total finds no bracket) is shown
+    at the furthest total the set reaches, and the page and the check say so (reach_solve / xForTotalSafe);
   - the sizing rule for the T_full master slider (springlib.target_stiffness / size_set, per unit of T_full);
   - human shares: rom.json shares.moving_column (in-vivo) and the V1 target ranges' own shares (round 2 design), with source tags;
   - drawing: round 2 levels.json disc centres and level frames, and per-bone outlines projected from the hash-checked meshes in
@@ -88,11 +92,12 @@ def rnd(o, n=4):
 
 # ================================================================================================================ column data
 
-def axis_data(ring):
-    """Per axis the column.build arrays of the lead (preload-independent parts); kj = ring or zero."""
+def axis_data(ring, levers_back=None):
+    """Per axis the column.build arrays of the lead (preload-independent parts); kj = ring or zero; levers_back None = round 2's levers,
+    else the given back levers (front = 0.57 x back, springlib.fd_with)."""
     sh = S.load_shares()
     lvls = S.levels_with_ranges(sh)
-    fd, rho = S.fd_with(None, S.ring_kj() if ring else None, lvls)
+    fd, rho = S.fd_with(levers_back, S.ring_kj() if ring else None, lvls)
     _, _, _, pre0, _ = S.lead()
     out = {}
     for ax in ("fe", "lat"):
@@ -109,119 +114,191 @@ PRE_ORDER = {"fe": ["back", "front", "side", "side"], "lat": ["side", "side", "b
 
 # ================================================================================================================ spring sets and page state
 
-def geo_defaults():
-    return {g["level"]: g for g in S.posterior_geometry()}
+# The page's state per level is a list of spring units in springlib's generic form (springlib.units_from_set `units`): signed fe lever
+# (mm; + = behind the pivot, stretches in forward bend; - = in front of it), signed side lever (+ = stretches in bend to the right), rates
+# (k when the unit stretches, kn when it shortens), preload, optional knee (progressive second rate) and travel. A unit with mirror True
+# stands for a left/right pair: the same unit at +lat and -lat. Expansion order is the same in Python (state_to_set) and in the page
+# (setFromState), so both solvers see the same units in the same order.
+
+def _ukey(u):
+    return (round(float(u.get("fe_lever_mm", 0.0)), 6), round(float(u.get("k_n_mm", 0.0)), 6), round(float(u.get("k_neg_n_mm", 0.0)), 6),
+            round(float(u.get("preload_n", 0.0)), 6), u.get("travel_pos_mm"), u.get("travel_neg_mm"), u.get("knee_pos_mm"), u.get("knee_neg_mm"))
 
 
-def set_to_state(spring_set, ring, pre, t_full=None, label=""):
-    """springlib spring set -> the page's per-level state (fe unit = spinous, lb unit = transverse pair)."""
-    geo = geo_defaults()
-    lv = {}
-    for name, g in geo.items():
-        ent = (spring_set.get("levels") or {}).get(name) or {}
-        sp, tr = ent.get("spinous") or {}, ent.get("transverse") or {}
-        k = float(sp.get("k_n_mm", 0.0))
-        lv[name] = {"fe": {"r": float(sp.get("r_mm", g["spinous_lever_mm"])), "k": k, "kn": float(sp.get("k_neg_n_mm", k)),
-                           "F0": float(sp.get("preload_n", 0.0)), "trp": sp.get("travel_pos_mm"), "trn": sp.get("travel_neg_mm")},
-                    "lb": {"r": float(tr.get("r_mm", g["transverse_ml_mm"])), "ap": float(tr.get("ap_mm", g["transverse_ap_mm"])),
-                           "k": float(tr.get("k_n_mm", 0.0)), "F0": float(tr.get("preload_n", 0.0)),
-                           "trp": tr.get("travel_pos_mm"), "trn": tr.get("travel_neg_mm")}}
-    return r6({"label": label, "ring": bool(ring), "pre": dict(pre), "levels": lv, "scale": 1.0, "t_full": t_full})
+def _pstate(u, mirror):
+    k = float(u.get("k_n_mm", 0.0))
+    tag = str(u.get("tag", "unit"))
+    if mirror:
+        for w in (" right", " left"):
+            tag = tag.replace(w, "")
+        tag += " (pair)"
+    return {"tag": tag, "fe": float(u.get("fe_lever_mm", 0.0)), "lat": abs(float(u.get("lat_lever_mm", 0.0))) if mirror else float(u.get("lat_lever_mm", 0.0)),
+            "mirror": bool(mirror), "k": k, "kn": float(u.get("k_neg_n_mm", k)), "F0": float(u.get("preload_n", 0.0)),
+            "dkp": u.get("knee_pos_mm"), "k2p": u.get("k2_pos_n_mm"), "dkn": u.get("knee_neg_mm"), "k2n": u.get("k2_neg_n_mm"),
+            "trp": u.get("travel_pos_mm"), "trn": u.get("travel_neg_mm")}
 
 
-def state_to_set(st):
+def generic_units(level_entry):
+    """springlib level entry (spinous / transverse / units) -> generic unit list, in springlib.units_from_set's order."""
+    out = []
+    sp = level_entry.get("spinous")
+    if sp and (sp.get("k_n_mm", 0) > 0 or sp.get("preload_n", 0) > 0 or sp.get("k_neg_n_mm", 0) > 0):
+        out.append(dict({k: v for k, v in sp.items() if k not in ("r_mm", "ml_mm")}, tag="spinous", fe_lever_mm=sp["r_mm"],
+                        lat_lever_mm=float(sp.get("ml_mm") or 0.0)))
+    tr = level_entry.get("transverse")
+    if tr and (tr.get("k_n_mm", 0) > 0 or tr.get("preload_n", 0) > 0):
+        for s, nm in ((1.0, "left"), (-1.0, "right")):
+            out.append(dict({k: v for k, v in tr.items() if k not in ("r_mm", "ap_mm")}, tag=f"transverse {nm}",
+                            fe_lever_mm=float(tr.get("ap_mm", 0.0)), lat_lever_mm=s * tr["r_mm"]))
+    out += [dict(u) for u in level_entry.get("units") or []]
+    return out
+
+
+def level_state(level_entry):
+    """Generic units -> page units, a mirrored left/right pair (same unit at +lat then -lat) collapsed into one entry."""
+    us = generic_units(level_entry)
+    out, i = [], 0
+    while i < len(us):
+        u = us[i]
+        v = us[i + 1] if i + 1 < len(us) else None
+        if (v is not None and abs(float(u.get("lat_lever_mm", 0.0))) > 0 and _ukey(u) == _ukey(v)
+                and abs(float(u["lat_lever_mm"]) + float(v.get("lat_lever_mm", 0.0))) < 1e-9 and float(u["lat_lever_mm"]) > 0):
+            out.append(_pstate(u, True))
+            i += 2
+        else:
+            out.append(_pstate(u, False))
+            i += 1
+    return out
+
+
+def set_to_state(spring_set, ring, pre, levers, t_full=None, label="", note=""):
+    """springlib spring set -> the page's per-level state (generic units). levers = key of DATA.lever_sets."""
+    names = [x["level"] for x in LC.lvls_()]
+    lv = {nm: {"units": level_state((spring_set.get("levels") or {}).get(nm) or {})} for nm in names}
+    return r6({"label": label, "note": note, "ring": bool(ring), "pre": dict(pre), "levers": levers, "levels": lv, "scale": 1.0,
+               "t_full": t_full})
+
+
+def state_to_set(st, lever_sets):
     """The page's state -> springlib spring set. Parallel to the page's setFromState()."""
     out = {"ring": bool(st["ring"]), "levels": {}, "cable_preload_n": dict(st["pre"])}
+    lb = lever_sets[st["levers"]]["levers_back_mm"]
+    if lb is not None:
+        out["levers_back_mm"] = list(lb)
     sc = float(st.get("scale", 1.0))
     for name, e in st["levels"].items():
-        f, b = e["fe"], e["lb"]
-        out["levels"][name] = {
-            "spinous": {"r_mm": f["r"], "k_n_mm": f["k"] * sc, "k_neg_n_mm": f["kn"] * sc, "preload_n": f["F0"],
-                        "travel_pos_mm": f["trp"], "travel_neg_mm": f["trn"]},
-            "transverse": {"r_mm": b["r"], "ap_mm": b["ap"], "k_n_mm": b["k"] * sc, "preload_n": b["F0"],
-                           "travel_pos_mm": b["trp"], "travel_neg_mm": b["trn"]}}
+        us = []
+        for u in e["units"]:
+            for s in ((1.0, -1.0) if u["mirror"] else (1.0,)):
+                g = {"tag": u["tag"], "fe_lever_mm": u["fe"], "lat_lever_mm": s * u["lat"], "k_n_mm": u["k"] * sc, "k_neg_n_mm": u["kn"] * sc,
+                     "preload_n": u["F0"], "travel_pos_mm": u["trp"], "travel_neg_mm": u["trn"]}
+                if u.get("dkp") is not None:
+                    g.update({"knee_pos_mm": u["dkp"], "k2_pos_n_mm": u["k2p"] * sc})
+                if u.get("dkn") is not None:
+                    g.update({"knee_neg_mm": u["dkn"], "k2_neg_n_mm": u["k2n"] * sc})
+                us.append(g)
+        out["levels"][name] = {"units": us}
     return out
 
 
-def first(d, *keys):
-    for k in keys:
-        if d.get(k) is not None:
-            return d[k]
-    return None
+PRESET_ORDER = ["stock", "off", "couple", "formula", "ring"]
+PRESET_LABELS = {
+    "ring": "Round 2 ring (reference, was never buildable: the ring does not fit)",
+    "off": "Buildable today: no springs (stops only)",
+    "stock": "Buildable today: the stock springs that fit",
+    "couple": "Not buildable: balanced front and back units at every level (what a custom unit could give)",
+    "formula": "Springs sized by formula (pick T_full)",
+}
+DEFAULT_PRESET = "stock"
+T_FULL_DEFAULT = 1200.0       # [design] spring_set.json t_full_n (the sizing tension of the stock set and of the hypothetical couple)
 
 
-def from_spring_set_json(d):
-    """Schema dg-007-spring-set/1 -> springlib spring set. fe unit -> spinous (lever_mm; a front site gets a negative lever),
-    lb unit -> transverse pair (ml lever = ml_mm or lever_mm, fe lever = ap_mm)."""
-    out = {"levels": {}}
-    for name, ent in (d.get("levels") or {}).items():
-        row = {}
-        fe = ent.get("fe")
-        if fe:
-            lev = float(first(fe, "lever_mm", "ap_mm") or 0.0)
-            site = str(fe.get("site", "")).lower()
-            if any(w in site for w in ("front", "anterior")):
-                lev = -abs(lev)
-            k = float(first(fe, "rate_flex_n_mm", "rate_n_mm") or 0.0)
-            row["spinous"] = {"r_mm": lev, "k_n_mm": k,
-                              "k_neg_n_mm": float(first(fe, "rate_ext_n_mm", "rate_neg_n_mm", "rate_n_mm") or 0.0),
-                              "preload_n": float(fe.get("preload_n") or 0.0),
-                              "travel_pos_mm": first(fe, "travel_pos_mm", "travel_flex_mm", "travel_mm"),
-                              "travel_neg_mm": first(fe, "travel_neg_mm", "travel_ext_mm", "travel_mm")}
-        lb = ent.get("lb")
-        if lb:
-            row["transverse"] = {"r_mm": float(first(lb, "ml_mm", "lever_mm") or 0.0), "ap_mm": float(lb.get("ap_mm") or 0.0),
-                                 "k_n_mm": float(lb.get("rate_n_mm") or 0.0), "preload_n": float(lb.get("preload_n") or 0.0),
-                                 "travel_pos_mm": first(lb, "travel_pos_mm", "travel_flex_mm", "travel_lb_mm", "travel_mm"),
-                                 "travel_neg_mm": first(lb, "travel_neg_mm", "travel_ext_mm", "travel_lb_mm", "travel_mm")}
-        out["levels"][name] = row
-    if d.get("cable_preload_n"):
-        out["cable_preload_n"] = dict(d["cable_preload_n"])
-    if d.get("levers_back_mm"):
-        out["levers_back_mm"] = list(d["levers_back_mm"])
-    return out
+def lead_as_detailed():
+    """The lead column as detailed (package/data/detail.json): moved pivots (pivot_fit chosen ap shift and r_p), the new back levers
+    (front = 0.57 x back) and the J6 preload."""
+    det = json.loads((PKG / "data" / "detail.json").read_text(encoding="utf-8"))
+    names = [x["level"] for x in LC.lvls_()]
+    pf = {r["level"]: r["chosen"] for r in det["pivot_fit"]["levels"]}
+    return {"levers_back_mm": [float(x) for x in det["levers"]["layout"]["back"]],
+            "preload": {k: float(v) for k, v in det["headline"]["new_rule_j6"]["preload"].items()},
+            "pivot_shift_mm": [float(pf[nm]["ap_mm"]) for nm in names], "r_p_mm": [float(pf[nm]["r_p_mm"]) for nm in names]}
+
+
+def lever_sets():
+    _, _, _, pre0, _ = S.lead()
+    lad = lead_as_detailed()
+    return {"round2": {"levers_back_mm": None, "what": "round 2's tendon levers and preload (memo 121's column)", "preload": dict(pre0)},
+            "detail": {"levers_back_mm": lad["levers_back_mm"], "preload": lad["preload"], "pivot_shift_mm": lad["pivot_shift_mm"],
+                       "what": "the lead column as detailed: detail.json's moved pivots, new back levers (front = 0.57 x back), J6 preload"}}
+
+
+def formula_set(t_full, lad):
+    """A1 sizing (springlib.size_set, dual-rate spinous unit + single-rate side pair, no preload) on the lead as detailed: its levers and
+    its pivot shift (every posterior lever grows by the shift), in-vivo shares (rom.json), V1 ranges as stops."""
+    return S.size_set(t_full, None, mode="dual", preload_n=0.0, levers_back=lad["levers_back_mm"], pivot_shift_mm=lad["pivot_shift_mm"],
+                      cable_preload=lad["preload"])
 
 
 def presets():
-    sp = json.loads((PKG / "data" / "springs.json").read_text(encoding="utf-8"))
+    ss = json.loads((PKG / "data" / "spring_set.json").read_text(encoding="utf-8"))
+    f3 = json.loads((PKG / "data" / "spring_fit3.json").read_text(encoding="utf-8"))
     _, _, _, pre0, _ = S.lead()
-    rec = {"levels": sp["recommended"]["set"]}
-    rec_t = float(sp["recommended"]["label"].split("|")[-1])
-    notes = {}
-    ssj = PKG / "data" / "spring_set.json"
-    rec_src = "package/data/springs.json recommended (" + sp["recommended"]["label"] + ")"
-    rec_pre = dict(pre0)
-    if ssj.exists():
-        d = json.loads(ssj.read_text(encoding="utf-8"))
-        rec = from_spring_set_json(d)
-        if rec.get("levers_back_mm"):
-            notes["levers"] = "spring_set.json changes the tendon levers; the page keeps round 2's levers (not modelled here)"
-        rec_t = float(d.get("t_full_n") or rec_t)
-        rec_pre = dict(rec.get("cable_preload_n") or pre0)
-        rec_src = "package/data/spring_set.json (" + str(d.get("schema", "?")) + ")"
-    out = {"recommended": set_to_state(rec, False, rec_pre, rec_t, "recommended spring set")}
-    base = out["recommended"]
-    ring = set_to_state({"levels": {}}, True, pre0, None, "round 2 ring (reference)")
-    off = set_to_state({"levels": {}}, False, pre0, None, "springs off (stops only)")
-    for st in (ring, off):                   # keep the recommended geometry visible on the drawing, rates 0
-        for name, e in st["levels"].items():
-            e["fe"]["r"], e["lb"]["r"], e["lb"]["ap"] = base["levels"][name]["fe"]["r"], base["levels"][name]["lb"]["r"], base["levels"][name]["lb"]["ap"]
-    stock = json.loads(json.dumps(base))
-    stock["label"] = "stock parts"
-    for row in sp["stock"]["selection"]:
-        u = stock["levels"][row["level"]]["fe" if row["unit"] == "spinous" else "lb"]
-        key = {"k_n_mm": "k", "k_neg_n_mm": "kn"}[row["rate_key"]]
-        u[key] = r6(row["chosen"]["rate_n_mm"])
-    out.update({"ring": ring, "off": off, "stock": stock})
-    return out, {"recommended_source": rec_src, "notes": notes, "stock_source": "package/data/springs.json stock.selection (" +
-                 str(len(sp["stock"]["selection"])) + " units; " + sp["stock"]["note"] + ")"}
+    lad = lead_as_detailed()
+    pre = lad["preload"]
+    best = f3["part2"]["best_buildable"]["set"]
+    hyp = f3["part2"]["hypothetical_couple_1200"]["set"]
+    for s in (best, hyp):
+        assert max(abs(a - b) for a, b in zip(s["levers_back_mm"], lad["levers_back_mm"])) < 0.01, "spring_fit3 sets use detail.json's levers"
+    out = {
+        "ring": set_to_state(S.reference_set(), True, pre0, "round2", None, PRESET_LABELS["ring"],
+                             "Round 2's lead with its ring (round 2 levers and preload), memo 121's 5.4 deg / 16 mm. The ring does not fit "
+                             "(round 2 C39): shown for comparison only."),
+        "off": set_to_state({"levels": {}}, False, pre, "detail", None, PRESET_LABELS["off"],
+                            "The lead column as detailed with nothing between the levels but the stops: with no stiffness the drive's bend "
+                            "goes to whichever levels the cable path favours, so 8 of 9 levels sit on a stop."),
+        "stock": set_to_state(best, False, pre, "detail", T_FULL_DEFAULT, PRESET_LABELS["stock"],
+                              "spring_set.json levels with status 'fits': stock disc-spring cartridges at T9/10 to L1/2 in front of the "
+                              "pivot (front outriggers) and side pairs at T9/10 to L4/5; nothing at L2/3 to L5/S1 forward/back and "
+                              "nothing at L5/S1 side (no stock part fits there)."),
+        "couple": set_to_state(hyp, False, pre, "detail", T_FULL_DEFAULT, PRESET_LABELS["couple"],
+                               "NOT BUILDABLE: the required (not stock) rates on a front pair and a canal unit at every level, sized so "
+                               "their axial forces cancel, plus side pairs. No stock part fits the canal at any level. What a custom "
+                               "unit could give."),
+        "formula": set_to_state(formula_set(T_FULL_DEFAULT, lad), False, pre, "detail", T_FULL_DEFAULT, PRESET_LABELS["formula"],
+                                "A spring behind each pivot and a side pair per level, rates sized by formula so each level reaches its "
+                                "in-vivo share at the common tendon tension T_full. Positions are the bone's, not checked for room."),
+    }
+    info = {"order": PRESET_ORDER, "labels": PRESET_LABELS, "default": DEFAULT_PRESET,
+            "sources": {"ring": "springlib.reference_set (round 2 lead + ring)",
+                        "off": "spring_set.json buildable_today.springs_off (no units; detail.json levers, J6 preload)",
+                        "stock": "spring_fit3.json part2.best_buildable.set (= spring_set.json levels with status 'fits')",
+                        "couple": "spring_fit3.json part2.hypothetical_couple_1200.set (= spring_set.json hypothetical.couple_required_rates_1200)",
+                        "formula": "springlib.size_set(T_full, dual, no preload) on detail.json's levers and pivot shift"},
+            "verdict": ss.get("verdict"), "expected": expected_presets(ss)}
+    return out, info
 
 
-def sizing():
+def expected_presets(ss):
+    """What spring_set.json reports for each preset in hang lean 60, round 2 basis (the page must reproduce it)."""
+    def h(d):
+        return {"redistribution_deg": d["hang_lean_60"]["redistribution_deg"], "chest_shift_mm": d["hang_lean_60"]["chest_shift_mm"]}
+    return {"ring": dict(h(ss["results"]["reference_ring"]["round2_basis"]), key="spring_set.json results.reference_ring.round2_basis.hang_lean_60"),
+            "off": dict(h(ss["buildable_today"]["springs_off"]["round2_basis"]), key="spring_set.json buildable_today.springs_off.round2_basis.hang_lean_60"),
+            "stock": dict(h(ss["fallback"]["best_buildable"]), key="spring_set.json fallback.best_buildable.hang_lean_60"),
+            "couple": dict(h(ss["hypothetical"]["couple_required_rates_1200"]["round2_basis"]),
+                           key="spring_set.json hypothetical.couple_required_rates_1200.round2_basis.hang_lean_60")}
+
+
+def sizing(lsets):
+    """Per lever set: the A1 targets per unit of T_full (springlib.target_stiffness, in-vivo shares)."""
     sh = S.load_shares()
-    Kf, Kb, Ks = S.target_stiffness(1.0, sh)
-    return r6({"Kf": Kf.tolist(), "Kb": Kb.tolist(), "Ks": Ks.tolist(), "margin": S.cval("travel_margin"),
-               "ranges_rad": {a: (np.array(sh["ranges_deg"][a]) * RAD).tolist() for a in ("flex", "ext", "lb")}})
+    fd, _, rho, _, _ = S.lead()
+    out = {}
+    for key, ls in lsets.items():
+        lev = None if ls["levers_back_mm"] is None else (list(ls["levers_back_mm"]), [rho * x for x in ls["levers_back_mm"]], list(fd["side"]))
+        Kf, Kb, Ks = S.target_stiffness(1.0, sh, lev)
+        out[key] = {"Kf": Kf.tolist(), "Kb": Kb.tolist(), "Ks": Ks.tolist()}
+    return r6(out)
 
 
 # ================================================================================================================ loads
@@ -391,9 +468,11 @@ def drawing():
         frames.append({"level": nm, "c": c["disc_centre_mm"], "ap": c["ap"], "n": c["n"], "ml": c["ml"],
                        "gap_mid_local": sp, "half_ant": r["disc"]["half_depth_ant_mm"], "half_post": r["disc"]["half_depth_post_mm"]})
     shapes = mesh_shapes() or schematic_shapes(frames)
-    fd, _, _, _, _ = S.lead()
-    return {"frames": r6(frames), "geometry": shapes, "tendon_levers": r6({"back": list(fd["back"]), "front": list(fd["front"]),
-                                                                           "side": list(fd["side"])}),
+    fd, _, rho, _, _ = S.lead()
+    lb = lead_as_detailed()["levers_back_mm"]
+    tl = {"round2": {"back": list(fd["back"]), "front": list(fd["front"]), "side": list(fd["side"])},
+          "detail": {"back": list(lb), "front": [rho * x for x in lb], "side": list(fd["side"])}}
+    return {"frames": r6(frames), "geometry": shapes, "tendon_levers": r6(tl),
             "pitch_mm": lj["column"]["pitch_mm"]}
 
 
@@ -551,6 +630,10 @@ function unitsFromSet(set, names) {
         rows.lat[i].push(unitOf(tr, s * tr.r_mm, "transverse " + nm));
       }
     }
+    for (const gu of (ent.units || [])) {          // generic units: signed fe and side levers
+      if (gu.fe_lever_mm) rows.fe[i].push(unitOf(gu, gu.fe_lever_mm, gu.tag || "unit"));
+      if (gu.lat_lever_mm) rows.lat[i].push(unitOf(gu, gu.lat_lever_mm, gu.tag || "unit"));
+    }
   });
   return { fe: new Units(n, rows.fe), lat: new Units(n, rows.lat) };
 }
@@ -627,7 +710,12 @@ class SpringColumn {
 
   reference() {
     const n = this.n, net = zeros(n);
-    for (let i = 0; i < n; i++) { let s = 0; for (let g = 0; g < this.G; g++) s += this.T0[g] * this.lev[g][i]; net[i] = this.m_st[i] - s; }
+    for (let i = 0; i < n; i++) {
+      let s = 0, sc = Math.abs(this.m_st[i]) + 1.0;
+      for (let g = 0; g < this.G; g++) { s += this.T0[g] * this.lev[g][i]; sc += Math.abs(this.T0[g]) * Math.abs(this.lev[g][i]); }
+      net[i] = this.m_st[i] - s;
+      if (Math.abs(net[i]) <= 1e-9 * sc) net[i] = 0;   // springlib.SpringColumn.reference: float noise is zero
+    }
     const th = zeros(n), side = new Array(n).fill(1), N = sum(this.T0);
     for (let i = 0; i < n; i++) {
       if (-this.P_minus[i] <= net[i] && net[i] <= this.P_plus[i]) { side[i] = net[i] >= 0 ? 1 : -1; continue; }
@@ -851,7 +939,21 @@ class SpringColumn {
     const x = brentq(f, a, b, 1e-10, 1e-12, 200);
     return this.solve(M, x, cache.z);
   }
+  // build_spring_model.reach_solve: when the commanded total is past what the column can reach (stops or spring travel end it first),
+  // solve at the bracket limit, then hold the column REACH_BACKOFF inside the furthest total it reaches
+  xForTotalSafe(M, target) {
+    try { return { r: this.xForTotal(M, target), reachable: true, reach: null }; }
+    catch (e) {
+      const msg = String(e && e.message);
+      if (msg.indexOf("bracket") < 0) throw e;
+      const up = msg.indexOf("upper") >= 0;
+      const lim = this.solve(M, up ? X_LIMIT : -X_LIMIT, null);
+      const reach = lim.sum;
+      return { r: this.xForTotal(M, up ? reach - REACH_BACKOFF : reach + REACH_BACKOFF), reachable: false, reach: reach };
+    }
+  }
 }
+const X_LIMIT = 20.0 * Math.pow(2, 13), REACH_BACKOFF = 1e-4;
 
 // springlib.top_position / shape_metrics (pts: standing disc centres in the view plane, top level first)
 function topPosition(th, pts) {
@@ -879,10 +981,17 @@ if (typeof module !== "undefined") module.exports = { SpringColumn, Units, units
 function setFromState(st) {
   const out = { ring: !!st.ring, levels: {} }, sc = +(st.scale === undefined ? 1 : st.scale);
   for (const name of Object.keys(st.levels)) {
-    const f = st.levels[name].fe, b = st.levels[name].lb;
-    out.levels[name] = {
-      spinous: { r_mm: f.r, k_n_mm: f.k * sc, k_neg_n_mm: f.kn * sc, preload_n: f.F0, travel_pos_mm: f.trp, travel_neg_mm: f.trn },
-      transverse: { r_mm: b.r, ap_mm: b.ap, k_n_mm: b.k * sc, preload_n: b.F0, travel_pos_mm: b.trp, travel_neg_mm: b.trn } };
+    const us = [];
+    for (const u of st.levels[name].units) {
+      for (const s of (u.mirror ? [1, -1] : [1])) {
+        const g = { tag: u.tag, fe_lever_mm: u.fe, lat_lever_mm: s * u.lat, k_n_mm: u.k * sc, k_neg_n_mm: u.kn * sc, preload_n: u.F0,
+          travel_pos_mm: u.trp, travel_neg_mm: u.trn };
+        if (u.dkp !== undefined && u.dkp !== null) { g.knee_pos_mm = u.dkp; g.k2_pos_n_mm = u.k2p * sc; }
+        if (u.dkn !== undefined && u.dkn !== null) { g.knee_neg_mm = u.dkn; g.k2_neg_n_mm = u.k2n * sc; }
+        us.push(g);
+      }
+    }
+    out.levels[name] = { units: us };
   }
   return out;
 }
@@ -890,7 +999,7 @@ const PRE_ORDER = { fe: ["back", "front", "side", "side"], lat: ["side", "side",
 function buildColumns(DATA, st, locked) {
   const set = setFromState(st), names = DATA.names, units = unitsFromSet(set, names), out = {};
   for (const ax of ["fe", "lat"]) {
-    const b = DATA.axes[ax], ring = DATA.ring_kj[ax];
+    const b = DATA.axes[st.levers][ax], ring = DATA.ring_kj[ax];
     const d = { names: b.names, lev: b.lev, xc: b.xc, k: b.k, T0: PRE_ORDER[ax].map(g => +st.pre[g]), c_pos: b.c_pos, c_neg: b.c_neg,
       kj_pos: st.ring ? ring.kj_pos : b.kj_pos, kj_neg: st.ring ? ring.kj_neg : b.kj_neg, lo: b.lo, hi: b.hi, C: b.C, m_st: b.m_st,
       locked: locked || null };
@@ -936,6 +1045,7 @@ button { font: inherit; font-size: .92rem; padding: 5px 10px; border: 1px solid 
 button:hover { background: #e9e9e6; }
 button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btns.presets button { text-align: left; width: 100%; }
 select { font: inherit; font-size: .92rem; padding: 3px; max-width: 100%; }
 details { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; padding: 4px 8px; }
 details summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
@@ -1001,8 +1111,8 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
 function fromPreset(key, keepView) {
   const p = clone(DATA.presets[key]);
   const old = st;
-  st = { preset: key, ring: p.ring, pre: p.pre, levels: p.levels, scale: 1.0, tfull: p.t_full || DATA.presets.recommended.t_full || 1200,
-    view: keepView && old ? old.view : "side", overlay: keepView && old ? old.overlay : false, basis: keepView && old ? old.basis : "invivo",
+  st = { preset: key, ring: p.ring, pre: p.pre, levels: p.levels, levers: p.levers, scale: 1.0, tfull: p.t_full || 1200,
+    view: keepView && old ? old.view : "side", overlay: keepView && old ? old.overlay : true, basis: keepView && old ? old.basis : "invivo",
     poseFe: keepView && old ? old.poseFe : 25, poseLat: keepView && old ? old.poseLat : 0, x0: keepView && old ? old.x0 : false,
     load: keepView && old ? old.load : 0, extraFe: keepView && old ? old.extraFe : 0, extraLat: keepView && old ? old.extraLat : 0,
     free: keepView && old ? old.free : DATA.walk_free_default.slice() };
@@ -1034,16 +1144,21 @@ function buildControls() {
   const c = $("controls"); c.innerHTML = ""; sliders.length = 0;
   // presets
   let g = group(c, "Start from");
-  const b = document.createElement("div"); b.className = "btns";
-  for (const [k, lab] of [["ring", "round 2 ring (reference)"], ["recommended", "recommended spring set"], ["off", "springs off (stops only)"], ["stock", "stock parts"]]) {
-    const bt = document.createElement("button"); bt.type = "button"; bt.textContent = lab; bt.dataset.preset = k;
+  const b = document.createElement("div"); b.className = "btns presets";
+  for (const k of DATA.preset_info.order) {
+    const bt = document.createElement("button"); bt.type = "button"; bt.textContent = DATA.preset_info.labels[k]; bt.dataset.preset = k;
     bt.addEventListener("click", () => { fromPreset(k, true); buildControls(); schedule(); });
     if (st.preset === k) bt.classList.add("on");
     b.appendChild(bt);
   }
   const rs = document.createElement("button"); rs.type = "button"; rs.textContent = "reset everything";
-  rs.addEventListener("click", () => { fromPreset("recommended", false); buildControls(); schedule(); });
+  rs.addEventListener("click", () => { fromPreset(DATA.preset_info.default, false); buildControls(); schedule(); });
   b.appendChild(rs); g.appendChild(b);
+  const pn = document.createElement("p"); pn.className = "sub2 small"; pn.style.margin = "6px 0 0";
+  pn.textContent = (DATA.presets[st.preset] || {}).note || ""; g.appendChild(pn);
+  const vd = document.createElement("p"); vd.className = "sub2 small"; vd.style.margin = "4px 0 0";
+  vd.textContent = "Study verdict (spring_set.json): " + DATA.preset_info.verdict + ". No complete set of stock springs fits; the buildable column is the stock set or no springs.";
+  g.appendChild(vd);
   // pose
   g = group(c, "Pose (what the drive holds)");
   slider(g, { label: "Total forward (+) / back (−) bend, T9/10 to S1", unit: "deg", min: -SUM.ext, max: SUM.flex, step: 0.1,
@@ -1084,9 +1199,9 @@ function buildControls() {
   ring.querySelector("input").addEventListener("change", (e) => { st.ring = e.target.checked; schedule(); });
   g.appendChild(ring);
   slider(g, { label: "Scale every spring rate", unit: "x", min: 0, max: 3, step: 0.01, dp: 2, get: () => st.scale, set: (v) => { st.scale = v; } });
-  slider(g, { label: "Common full-range tension T_full (re-sizes every rate from the share targets)", unit: "N", min: 0, max: 3000, step: 10, dp: 0,
+  slider(g, { label: "Common full-range tension T_full (re-sizes every rate from the share targets; formula preset only)", unit: "N", min: 0, max: 3000, step: 10, dp: 0,
     title: "Rates are sized so each level reaches its share of the bend at this tendon tension (springlib.size_set, A1 rule, current levers).",
-    get: () => st.tfull, set: (v) => { st.tfull = v; resize(v); } });
+    get: () => st.tfull, set: (v) => { st.tfull = v; resize(v); }, disabled: () => st.preset !== "formula" });
   // cables
   g = group(c, "Cable preloads");
   for (const [k, lab] of [["back", "Back pair"], ["front", "Front pair"], ["side", "Each side cable"]])
@@ -1094,24 +1209,23 @@ function buildControls() {
   // per level
   g = group(c, "Springs, one level at a time");
   const p = document.createElement("p"); p.className = "sub2 small"; p.style.margin = "0 0 4px";
-  p.textContent = "Back-of-spine unit (between spinous processes) works forward and back; the side pair (between transverse processes) works side bend and, because it sits behind the pivot, forward and back too.";
+  p.textContent = "Each unit sits where the study put it: lever forward/back is + behind the pivot (stretches when bending forward), − in front of it; side lever is the distance from the centre line (a pair: one each side). Travel is fixed by the part.";
   g.appendChild(p);
   NAMES.forEach((nm) => {
-    const d = document.createElement("details"); d.innerHTML = "<summary>" + nm + "</summary>"; g.appendChild(d);
     const L = st.levels[nm];
-    const h1 = document.createElement("div"); h1.className = "sub2"; h1.textContent = "Back-of-spine unit (forward / back)"; d.appendChild(h1);
-    slider(d, { label: "rate when bending forward", unit: "N/mm", min: 0, max: 2000, step: 1, dp: 1, get: () => L.fe.k, set: (v) => { L.fe.k = v; } });
-    slider(d, { label: "rate when bending back", unit: "N/mm", min: 0, max: 2000, step: 1, dp: 1, get: () => L.fe.kn, set: (v) => { L.fe.kn = v; } });
-    slider(d, { label: "preload", unit: "N", min: 0, max: 300, step: 1, dp: 0, get: () => L.fe.F0, set: (v) => { L.fe.F0 = v; } });
-    slider(d, { label: "lever behind the pivot", unit: "mm", min: 15, max: 70, step: 0.5, get: () => L.fe.r, set: (v) => { L.fe.r = v; } });
-    const h2 = document.createElement("div"); h2.className = "sub2"; h2.textContent = "Side pair (one each side)"; d.appendChild(h2);
-    slider(d, { label: "rate (each)", unit: "N/mm", min: 0, max: 2000, step: 1, dp: 1, get: () => L.lb.k, set: (v) => { L.lb.k = v; } });
-    slider(d, { label: "preload (each)", unit: "N", min: 0, max: 300, step: 1, dp: 0, get: () => L.lb.F0, set: (v) => { L.lb.F0 = v; } });
-    slider(d, { label: "sideways lever from the centre line", unit: "mm", min: 10, max: 70, step: 0.5, get: () => L.lb.r, set: (v) => { L.lb.r = v; } });
-    slider(d, { label: "distance behind the pivot", unit: "mm", min: -10, max: 50, step: 0.5, get: () => L.lb.ap, set: (v) => { L.lb.ap = v; } });
-    const t = document.createElement("div"); t.className = "sub2";
-    t.textContent = "Travel (fixed by the part): back unit " + trTxt(L.fe.trp) + " / " + trTxt(L.fe.trn) + " mm, side unit " + trTxt(L.lb.trp) + " / " + trTxt(L.lb.trn) + " mm (stretch / squash).";
-    d.appendChild(t);
+    const d = document.createElement("details"); d.innerHTML = "<summary>" + nm + (L.units.length ? " (" + L.units.length + (L.units.length > 1 ? " units)" : " unit)") : " (no spring)") + "</summary>"; g.appendChild(d);
+    if (!L.units.length) { const t = document.createElement("div"); t.className = "sub2"; t.textContent = "No spring unit at this level in this preset."; d.appendChild(t); }
+    L.units.forEach((u) => {
+      const h = document.createElement("div"); h.className = "sub2"; h.textContent = unitName(u); d.appendChild(h);
+      slider(d, { label: "rate when stretched" + (u.mirror ? " (each)" : ""), unit: "N/mm", min: 0, max: 2000, step: 1, dp: 1, get: () => u.k, set: (v) => { u.k = v; } });
+      slider(d, { label: "rate when squashed" + (u.mirror ? " (each)" : ""), unit: "N/mm", min: 0, max: 2000, step: 1, dp: 1, get: () => u.kn, set: (v) => { u.kn = v; } });
+      slider(d, { label: "preload" + (u.mirror ? " (each)" : ""), unit: "N", min: 0, max: 400, step: 1, dp: 0, get: () => u.F0, set: (v) => { u.F0 = v; } });
+      slider(d, { label: "lever forward/back (+ behind the pivot, − in front)", unit: "mm", min: -80, max: 80, step: 0.25, dp: 2, get: () => u.fe, set: (v) => { u.fe = v; } });
+      slider(d, { label: u.mirror ? "side lever (each side)" : "side lever (+ = stretches in bend to the right)", unit: "mm", min: u.mirror ? 0 : -70, max: 70, step: 0.25, dp: 2, get: () => u.lat, set: (v) => { u.lat = v; } });
+      const t = document.createElement("div"); t.className = "sub2";
+      t.textContent = "Travel: " + trTxt(u.trp) + " mm stretch / " + trTxt(u.trn) + " mm squash" + (u.dkp !== null && u.dkp !== undefined ? "; progressive (knee) rate" : "") + ".";
+      d.appendChild(t);
+    });
   });
   // walking lock
   g = group(c, "Free in walking (the rest are locked when a walking case is chosen)");
@@ -1135,13 +1249,20 @@ function pickLoad(i) {
   else st.poseLat = L.frac * SUM.lb;
   st.view = L.axis === "fe" ? "side" : "back";
 }
-// springlib.size_set (A1, dual-rate spinous, single-rate side pair) at T_full with the current levers
+function unitName(u) {
+  const where = u.fe > 0 ? f1(u.fe) + " mm behind the pivot" : (u.fe < 0 ? f1(-u.fe) + " mm in front of the pivot" : "on the pivot's side line");
+  const side = u.mirror ? ", one each side at " + f1(u.lat) + " mm" : (u.lat ? ", " + f1(Math.abs(u.lat)) + " mm off the centre line" : "");
+  return u.tag + ": " + where + side;
+}
+// springlib.size_set (A1, dual-rate spinous unit, single-rate side pair) at T_full with the current levers (formula preset)
 function resize(t) {
-  const z = DATA.sizing;
+  if (st.preset !== "formula") return;
+  const z = DATA.sizing[st.levers];
   NAMES.forEach((nm, i) => {
-    const L = st.levels[nm], ml = L.lb.r, a = L.lb.ap, r = L.fe.r;
-    const kt = Math.max(t * z.Ks[i], 0) / (2 * ml * ml), ct = 2 * kt * a * a;
-    L.lb.k = kt; L.fe.k = Math.max(t * z.Kf[i] - ct, 0) / (r * r); L.fe.kn = Math.max(t * z.Kb[i] - ct, 0) / (r * r);
+    const us = st.levels[nm].units, sp = us.find(u => u.tag === "spinous"), tr = us.find(u => u.tag.indexOf("transverse") === 0);
+    let ct = 0;
+    if (tr) { const kt = Math.max(t * z.Ks[i], 0) / (2 * tr.lat * tr.lat); tr.k = kt; tr.kn = kt; ct = 2 * kt * tr.fe * tr.fe; }
+    if (sp) { sp.k = Math.max(t * z.Kf[i] - ct, 0) / (sp.fe * sp.fe); sp.kn = Math.max(t * z.Kb[i] - ct, 0) / (sp.fe * sp.fe); }
   });
   st.scale = 1.0;
   sliders.forEach(s => s.sync());
@@ -1170,19 +1291,21 @@ function solveAll() {
   const cols = buildColumns(DATA, st, locked), res = {};
   for (const ax of ["fe", "lat"]) {
     const col = cols[ax], M = loadVec(ax);
-    let r, frac = 0;
+    let r, frac = 0, reach = null, asked = null;
     if (st.x0) r = col.solve(M, 0.0, null);
     else {
       const deg = ax === "fe" ? st.poseFe : st.poseLat;
       frac = ax === "lat" ? deg / SUM.lb : (deg >= 0 ? deg / SUM.flex : deg / SUM.ext);
-      r = col.xForTotal(M, totalFor(DATA, ax, frac), null);
+      asked = totalFor(DATA, ax, frac);
+      const q = col.xForTotalSafe(M, asked);
+      r = q.r; if (!q.reachable) reach = q.reach;
     }
     const sign = st.x0 ? r.sum : frac;
     const share = shareVec(ax, sign);
     const pts = ax === "fe" ? DATA.chord.sag : DATA.chord.cor;
     const m = shapeMetrics(r.th, share, pts, NAMES);
     const human = share.map(s => s * r.sum);
-    res[ax] = { col, r, M, m, human, share, locked, sign };
+    res[ax] = { col, r, M, m, human, share, locked, sign, reach, asked };
   }
   return res;
 }
@@ -1191,8 +1314,15 @@ function update() {
   $("v-side").classList.toggle("on", st.view === "side"); $("v-back").classList.toggle("on", st.view === "back");
   $("overlay").checked = st.overlay; $("basis").value = st.basis;
   try { out = solveAll(); }
-  catch (e) { $("summary").innerHTML = '<p class="err">The solver did not converge for these settings (' + esc(e.message) + '). Move a slider back.</p>'; return; }
+  catch (e) { $("summary").innerHTML = '<p class="err">The solver found no answer for these settings (' + esc(e.message) + '). Move a slider back.</p>'; return; }
   drawColumn(); drawBars(); drawSummary(); drawReadouts();
+  const warn = [];
+  for (const ax of ["fe", "lat"]) {
+    const o = out[ax];
+    if (o.reach !== null) warn.push("This set cannot reach the " + (ax === "fe" ? "forward/back" : "side") + " bend you asked for (" + SV(o.asked * R2D) +
+      " deg): the stops and the springs' travel end it at " + SV(o.reach * R2D) + " deg. The column is shown at that limit.");
+  }
+  $("reach").innerHTML = warn.map(w => '<p class="err">' + esc(w) + "</p>").join("");
 }
 
 // ---------------------------------------------------------------- drawing
@@ -1260,7 +1390,7 @@ function drawColumn() {
     s += '<path d="' + pathOf(A[sh.k], poly) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"><title>' + esc(sh.name) + (sh.k === 0 ? " (rigid block T1 to T9)" : sh.k === N ? " (fixed)" : "") + "</title></path>";
   }
   // tendons
-  const TL = DATA.draw.tendon_levers;
+  const TL = DATA.draw.tendon_levers[st.levers];
   const tendon = (lev, color, T, label, sideSign) => {
     let d = "";
     for (let i = 0; i < N; i++) {
@@ -1285,7 +1415,7 @@ function drawColumn() {
   // springs
   const U = col.u, uf = o.r.unit_force;
   for (let i = 0; i < N; i++) {
-    const f = F[i], L = st.levels[NAMES[i]], gn = f.gap_mid_local[1], half = 7;
+    const f = F[i], L = st.levels[NAMES[i]], half = 7;
     const travelStop = (col.travel_limited.hi[i] && th[i] >= col.hi[i] - 1e-9) || (col.travel_limited.lo[i] && th[i] <= col.lo[i] + 1e-9);
     const color = travelStop ? "var(--bad)" : "var(--spring)";
     const draw = (c2, nrm, tip) => {
@@ -1293,27 +1423,24 @@ function drawColumn() {
       s += '<path d="' + zig(ap(A[i], up), ap(A[i + 1], dn), 2.4, 4) + '" fill="none" stroke="' + color + '" stroke-width="' + (2.2 / ppm) + '" stroke-linejoin="round"><title>' + esc(tip) + "</title></path>";
     };
     const marker = (c2, tip) => { const q = ap(A[i + 1], c2); s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + (-q[1]).toFixed(1) + '" r="' + (4 / ppm) + '" fill="#fff" stroke="' + color + '" stroke-width="' + (2 / ppm) + '"><title>' + esc(tip) + "</title></circle>"; };
-    const fes = U.tag[i] ? U.tag[i] : [];
-    const fFor = (tag) => { const j = fes.indexOf(tag); return j >= 0 ? uf[i][j] : null; };
-    if (view === "side") {
-      const nrm = [f.n[0], f.n[1]];
-      if (unitActive(L.fe, L.fe.F0)) {
-        const c2 = [f.c[0] - L.fe.r * f.ap[0] + gn * f.n[0], f.c[1] - L.fe.r * f.ap[1] + gn * f.n[1]];
-        const Fv = fFor("spinous");
-        draw(c2, nrm, NAMES[i] + " back-of-spine unit, lever " + L.fe.r.toFixed(1) + " mm" + (Fv !== null ? ", force " + f0(Fv) + " N" : ""));
+    const tags = U.tag[i] ? U.tag[i] : [];
+    const fFor = (tag) => { const j = tags.indexOf(tag); return j >= 0 ? uf[i][j] : null; };
+    // units at their real sites: forward/back lever + = behind the pivot, - = in front; side lever + = on the left (stretches in a bend to the right)
+    for (const u of L.units) {
+      if (!unitActive(u, u.F0)) continue;
+      const gn = u.fe > 0 ? f.gap_mid_local[1] : 0;        // behind the pivot: at the spinous gap's height; elsewhere at the disc
+      const Fv = fFor(u.tag), ft = Fv !== null && Fv !== undefined ? ", force " + f0(Fv) + " N" : "";
+      if (view === "side") {
+        const c2 = [f.c[0] - u.fe * f.ap[0] + gn * f.n[0], f.c[1] - u.fe * f.ap[1] + gn * f.n[1]];
+        if (Math.abs(u.fe) > 0.5) draw(c2, [f.n[0], f.n[1]], NAMES[i] + " " + unitName(u) + ft);
+        else marker(c2, NAMES[i] + " " + unitName(u) + " (seen end-on)");
+      } else {
+        for (const sg of (u.mirror ? [1, -1] : [1])) {
+          const lat = sg * u.lat, c2 = [f.c[2] - lat, f.c[1] + gn * f.n[1]];
+          if (Math.abs(lat) > 0.5) draw(c2, [0, 1], NAMES[i] + " " + unitName(u) + (u.mirror ? (lat > 0 ? ", left one" : ", right one") : "") + ft);
+          else marker(c2, NAMES[i] + " " + unitName(u) + " (seen from behind)");
+        }
       }
-      if (unitActive(L.lb, L.lb.F0)) {
-        const c2 = [f.c[0] - L.lb.ap * f.ap[0] + gn * f.n[0], f.c[1] - L.lb.ap * f.ap[1] + gn * f.n[1]];
-        marker(c2, NAMES[i] + " side pair (seen end-on), " + L.lb.ap.toFixed(1) + " mm behind the pivot");
-      }
-    } else {
-      const nrm = [0, 1];
-      if (unitActive(L.lb, L.lb.F0)) for (const sg of [1, -1]) {
-        const c2 = [f.c[2] + sg * L.lb.r, f.c[1] + gn * f.n[1]];
-        const Fv = fFor(sg > 0 ? "transverse left" : "transverse right");
-        draw(c2, nrm, NAMES[i] + " side unit " + (sg > 0 ? "right" : "left") + ", lever " + L.lb.r.toFixed(1) + " mm" + (Fv !== null ? ", force " + f0(Fv) + " N" : ""));
-      }
-      if (unitActive(L.fe, L.fe.F0)) marker([f.c[2], f.c[1] + gn * f.n[1]], NAMES[i] + " back-of-spine unit (seen from behind)");
     }
   }
   // pivots and labels
@@ -1378,7 +1505,7 @@ function drawBars() {
 }
 function barChart(ax) {
   const o = out[ax], col = o.col, W = Math.max(380, ($("bars").clientWidth || 480) - 2);
-  const rowH = 40, top = 54, left = 74, right = 74, H = top + N * rowH + 40;
+  const rowH = 40, top = 54, left = 74, right = 132, H = top + N * rowH + 40;
   const dom = ax === "fe" ? [-6, 14] : [-6, 6];
   const X = (v) => left + (Math.min(Math.max(v, dom[0]), dom[1]) - dom[0]) / (dom[1] - dom[0]) * (W - left - right);
   let s = '<svg viewBox="0 0 ' + W + " " + H + '" style="height:' + H + 'px" role="img" aria-label="' + (ax === "fe" ? "forward and back" : "side") + ' bend per level">';
@@ -1423,8 +1550,9 @@ function drawSummary() {
   const ref = DATA.reference, ax = st.view === "side" ? "fe" : "lat", m = out[ax].m;
   const tile = (big, lab, bad) => '<div><div class="big' + (bad ? " bad" : "") + '">' + big + '</div><div class="lab">' + lab + "</div></div>";
   let h = "<h2>" + (ax === "fe" ? "Forward / back" : "Side bend") + ": robot against the human (" + (st.basis === "invivo" ? "in-vivo shares" : "round 2 design shares") + "), same total</h2>";
-  h += '<div class="tile">' + tile(f1(m.redistribution_deg) + " deg", "bend in the wrong place (redistribution)<br>memo 121: 5.4 deg", m.redistribution_deg >= ref.redistribution_deg) +
-    tile(f0(m.chest_shift_mm) + " mm", "chest shift<br>memo 121: 16 mm", m.chest_shift_mm >= ref.chest_shift_mm) +
+  const rb = st.basis === "invivo" ? " (on round 2 design shares; pick that basis to compare like for like)" : "";
+  h += '<div class="tile">' + tile(f1(m.redistribution_deg) + " deg", "bend in the wrong place (redistribution)<br>memo 121: 5.4 deg" + rb, m.redistribution_deg >= ref.redistribution_deg) +
+    tile(f0(m.chest_shift_mm) + " mm", "chest shift<br>memo 121: 16 mm" + rb, m.chest_shift_mm >= ref.chest_shift_mm) +
     tile(SV(m.worst_level_error_deg) + " deg", "largest level error, at " + m.worst_level, false) + "</div>";
   const o2 = out[ax === "fe" ? "lat" : "fe"].m;
   h += '<p class="foot small">Memo 121 reference: round 2 ring, hang lean 60, round 2 design shares (5.4 deg / 16 mm). ' +
@@ -1450,17 +1578,18 @@ function drawReadouts() {
     if (Math.abs(r.stop[i]) > 1e-9) notes.push('<span class="warn">on its stop (shape, not a gate)</span>');
     if (r.held && r.held[i]) notes.push("held still by spring preload");
     if (o.locked && o.locked[i]) notes.push("locked for walking");
-    const fmap = {}; let left = Infinity;
+    let left = Infinity;
+    const forces = [];
     for (let j = 0; j < U.U; j++) {
       const L = U.lev[i][j]; if (L === 0) continue;
       const d = L * th, tr = d >= 0 ? U.tr_pos[i][j] : U.tr_neg[i][j];
       left = Math.min(left, tr - Math.abs(d));
-      fmap[U.tag[i][j] || "?"] = r.unit_force[i][j];
+      const tg = esc(U.tag[i][j] || "unit"), fv = f0(r.unit_force[i][j]), last = forces[forces.length - 1];
+      if (last && last.tag === tg && last.fv === fv && tg.indexOf("(pair)") >= 0) last.each = true;
+      else if (last && last.tag === tg && tg.indexOf("(pair)") >= 0) last.fv += " / " + fv;
+      else forces.push({ tag: tg, fv: fv, each: false });
     }
-    const forces = [];
-    if ("spinous" in fmap) forces.push("back " + f0(fmap.spinous));
-    const fl = fmap["transverse left"], fr = fmap["transverse right"];
-    if (fl !== undefined) forces.push(Math.abs(fl - fr) < 0.5 ? "sides " + f0(fl) + " each" : "L " + f0(fl) + " / R " + f0(fr));
+    for (let q = 0; q < forces.length; q++) forces[q] = forces[q].tag + " " + forces[q].fv + (forces[q].each ? " each" : "");
     if (left !== Infinity && left <= 1e-6) notes.push('<span class="bad">spring at end of travel (G5 spring)</span>');
     const Np = r.N_pivot[i], pu = Np / P.area_upright_mm2[i], pt = Np / P.area_full_tilt_mm2[i];
     if (Np <= 0) notes.push('<span class="bad">pivot lifts off (G5 pivot)</span>');
@@ -1469,8 +1598,8 @@ function drawReadouts() {
     h += "<tr><td>" + NAMES[i] + "</td><td>" + SV(th * R2D) + "</td><td class=\"note\">" + (forces.length ? forces.join(", ") : "none") +
       "</td><td>" + (left === Infinity ? "–" : f1(left)) + "</td><td>" + f0(Np) + "</td><td>" + f1(pu) + "</td><td class=\"note\">" + notes.join("; ") + "</td></tr>";
   }
-  h += '</table><p class="foot small">Pressure = squeeze / upright contact area of the 12 mm dome; the short-term check uses the full-tilt area. Limits: ' + esc(P.source) +
-    '. Spring force: + pulls the two processes together (unit stretched). Squeeze = the sum of cable tensions plus the spring forces at that level (upper body weight left out, as in the study).</p>';
+  h += '</table><p class="foot small">Pressure = squeeze / contact area of the dome on ' + esc(P.area_source) + '. Limits: ' + esc(P.source) +
+    '. Spring force: + = the unit is stretched and pulls the two vertebrae together (adds to the pivot squeeze); − = squashed (takes from it). Squeeze = the sum of cable tensions plus the spring forces at that level (upper body weight left out, as in the study).</p>';
   $("readouts").innerHTML = h;
 }
 
@@ -1482,8 +1611,8 @@ function footer() {
     "Not modelled, here or in the study's solver: friction in the cable tubes and the pivot, the springs' own squash in line with the pivot, dynamics, combined axes (each axis is solved on its own). " +
     "Check against the Python solver (" + esc(c.runner || "") + ", " + (c.n || 0) + " cases): largest angle difference " + (c.max_angle === undefined || c.max_angle === null ? "not run" : c.max_angle.toExponential(1) + " deg") +
     ", largest redistribution difference " + (c.max_redis === undefined || c.max_redis === null ? "not run" : c.max_redis.toExponential(1) + " deg") + "; gate 0.05 deg: " + (c.pass === true ? "pass" : c.pass === false ? "FAIL" : "not run") +
-    " (package/data/spring_model_check.json).</p><p><b>Presets.</b> Recommended set from " + esc(DATA.preset_info.recommended_source) + ". Stock parts: " + esc(DATA.preset_info.stock_source) +
-    ". Human shares: " + esc(DATA.human.shares_source) + "; stops: " + esc(DATA.human.ranges_source || "") + ".</p><p><b>Built from</b> " + src +
+    " (package/data/spring_model_check.json).</p><p><b>Presets.</b> " + DATA.preset_info.order.map(k => esc(DATA.preset_info.labels[k]) + ": " + esc(DATA.preset_info.sources[k])).join("; ") +
+    ". Levers: " + Object.values(DATA.lever_sets).map(v => esc(v.what)).join("; ") + ". Human shares: " + esc(DATA.human.shares_source) + "; stops: " + esc(DATA.human.ranges_source || "") + ".</p><p><b>Built from</b> " + src +
     "; page written by package/scripts/build_spring_model.py.</p>";
 }
 function wire() {
@@ -1494,7 +1623,7 @@ function wire() {
   $("basis-why").textContent = DATA.human.why;
   let rt = 0; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(schedule, 120); });
 }
-fromPreset("recommended", false);
+fromPreset(DATA.preset_info.default, false);
 buildControls(); wire(); footer(); update();
 window.__springModel = { get state() { return st; }, get out() { return out; }, schedule, pickLoad, buildControls, fromPreset };
 })();
@@ -1514,8 +1643,9 @@ PAGE_HTML = r'''<!DOCTYPE html>
 <body>
 <header>
   <h1>Spine column: what the springs do</h1>
-  <p class="sub">The 9 moving levels T9/10 to L5/S1 of the lead column (round 2 pivot, cable drive), with a spring unit per level.
-    Move the sliders on the left; the drawing, the angle bars and the read-outs update. Everything is computed in this page.</p>
+  <p class="sub">The 9 moving levels T9/10 to L5/S1 of the lead column (fixed pivots, cable drive) and the spring units that could share the bend
+    between them. The study found no complete set of stock springs that fits: the page opens on the stock springs that do fit.
+    Pick a starting set, move the sliders; the drawing, the angle bars and the read-outs update. Everything is computed in this page.</p>
 </header>
 <div class="layout">
   <aside id="controls" aria-label="Controls"></aside>
@@ -1534,9 +1664,11 @@ PAGE_HTML = r'''<!DOCTYPE html>
       </label>
     </div>
     <p class="why" id="basis-why"></p>
+    <div id="reach"></div>
     <div class="viewwrap"><svg id="col" role="img" aria-label="Column drawing"></svg></div>
     <div class="legend" id="legend"></div>
     <div id="summary"></div>
+    <div id="readouts"></div>
   </main>
   <section id="right">
     <div class="howto">
@@ -1552,7 +1684,6 @@ PAGE_HTML = r'''<!DOCTYPE html>
     </div>
     <div id="bars"></div>
     <div id="tags" class="foot small"></div>
-    <div id="readouts"></div>
   </section>
 </div>
 <footer id="footer"></footer>
@@ -1583,25 +1714,31 @@ def check_cases(DATA):
         return {"axis": H[lab]["axis"], "frac": H[lab]["frac"], "M": H[lab]["M"], "load": lab}
     worst_fe = max((w for w in W if w["axis"] == "fe"), key=lambda w: abs(w["M"][-1]))
     worst_lat = max((w for w in W if w["axis"] == "lat"), key=lambda w: abs(w["M"][-1]))
+    def unl(ax, f, word):
+        return {"axis": ax, "frac": f, "M": z, "load": f"unloaded {word}"}
     cs = [
         ("ring", hold("hang lean 60"), {}), ("ring", hold("side lean 60"), {}), ("ring", hold("hang side 36.3 at 0.5 of range"), {}),
-        ("recommended", hold("hang lean 60"), {}), ("recommended", hold("side lean 75"), {}), ("recommended", hold("reach lean 30"), {}),
-        ("recommended", hold("governing move 142.7"), {}), ("recommended", hold("hang side 36.3 at 1 of range"), {}),
-        ("recommended", {"axis": "fe", "frac": 1.0, "M": z, "load": "unloaded full forward"}, {}),
-        ("recommended", {"axis": "fe", "frac": -1.0, "M": z, "load": "unloaded full back"}, {}),
-        ("recommended", {"axis": "lat", "frac": 1.0, "M": z, "load": "unloaded full side"}, {}),
-        ("recommended", {"axis": "fe", "frac": 0.0, "M": worst_fe["M"], "load": worst_fe["label"]}, {"x0": True, "lock": True}),
-        ("recommended", {"axis": "lat", "frac": 0.0, "M": worst_lat["M"], "load": worst_lat["label"]}, {"x0": True, "lock": True}),
-        ("off", hold("hang lean 60"), {}), ("off", {"axis": "fe", "frac": 0.5, "M": z, "load": "unloaded half forward"}, {}),
-        ("recommended", hold("hang lean 30"), {"preload": 25.0}),
-        ("recommended", {"axis": "fe", "frac": 0.0, "M": wk("first_harmonic median", "fe", "minus")["M"],
-                         "load": wk("first_harmonic median", "fe", "minus")["label"]}, {"x0": True, "lock": True, "preload": 25.0}),
-        ("stock", hold("hang lean 60"), {}),
+        ("off", hold("hang lean 60"), {}), ("off", unl("fe", 0.5, "half forward"), {}), ("off", hold("side lean 60"), {}),
+        ("off", {"axis": "fe", "frac": 0.0, "M": worst_fe["M"], "load": worst_fe["label"]}, {"x0": True, "lock": True}),
+        ("stock", hold("hang lean 60"), {}), ("stock", hold("side lean 75"), {}), ("stock", hold("reach lean 30"), {}),
+        ("stock", hold("governing move 142.7"), {}), ("stock", hold("hang side 36.3 at 1 of range"), {}),
+        ("stock", unl("fe", 1.0, "full forward"), {}), ("stock", unl("fe", -1.0, "full back"), {}), ("stock", unl("lat", 1.0, "full side"), {}),
+        ("stock", {"axis": "fe", "frac": 0.0, "M": worst_fe["M"], "load": worst_fe["label"]}, {"x0": True, "lock": True}),
+        ("stock", {"axis": "lat", "frac": 0.0, "M": worst_lat["M"], "load": worst_lat["label"]}, {"x0": True, "lock": True}),
+        ("couple", hold("hang lean 60"), {}), ("couple", hold("side lean 60"), {}), ("couple", unl("fe", -1.0, "full back"), {}),
+        ("formula", hold("hang lean 60"), {}), ("formula", hold("hang lean 30"), {"preload": 25.0}),
+        ("formula", unl("lat", 1.0, "full side"), {}),
+        # the stock set with every unit's travel halved: its units now end the forward bend before the V1 stops (pose not reachable)
+        ("stock", unl("fe", 1.0, "full forward, unit travel halved"), {"travel_scale": 0.5}),
+        ("stock", hold("hang lean 60"), {"travel_scale": 0.5}),
+        ("formula", {"axis": "fe", "frac": 0.0, "M": wk("first_harmonic median", "fe", "minus")["M"],
+                     "load": wk("first_harmonic median", "fe", "minus")["label"]}, {"x0": True, "lock": True, "preload": 25.0}),
     ]
     out = []
     for i, (p, c, mod) in enumerate(cs):
         out.append({"id": i, "preset": p, "axis": c["axis"], "frac": c["frac"], "M": c["M"], "load": c["load"],
-                    "x0": bool(mod.get("x0")), "lock": bool(mod.get("lock")), "preload": mod.get("preload")})
+                    "x0": bool(mod.get("x0")), "lock": bool(mod.get("lock")), "preload": mod.get("preload"),
+                    "travel_scale": mod.get("travel_scale")})
     return out
 
 
@@ -1609,8 +1746,14 @@ def case_state(DATA, case):
     st = json.loads(json.dumps(DATA["presets"][case["preset"]]))
     if case["preload"] is not None:
         for e in st["levels"].values():
-            e["fe"]["F0"] = case["preload"]
-            e["lb"]["F0"] = case["preload"]
+            for u in e["units"]:
+                u["F0"] = case["preload"]
+    if case.get("travel_scale") is not None:
+        for e in st["levels"].values():
+            for u in e["units"]:
+                for k in ("trp", "trn"):
+                    if u[k] is not None:
+                        u[k] = u[k] * case["travel_scale"]
     return st
 
 
@@ -1618,20 +1761,61 @@ def lock_mask(DATA):
     return [nm not in DATA["walk_free_default"] for nm in DATA["names"]]
 
 
+X_LIMIT = 20.0 * 2 ** 13      # the last shaft position column.x_for_total tries before "no bracket" (20 mm doubled until past 1e5)
+REACH_BACKOFF_RAD = 1e-4      # [design] a pose past the reach is shown 1e-4 rad (0.006 deg) inside the furthest total the set reaches
+
+
+def reach_solve(col, M, target):
+    """column.x_for_total, and when the commanded total cannot be reached (no bracket: stops or spring travel end the column first) the
+    furthest the column gets: solve at the bracket limit (X_LIMIT, fresh start), then x_for_total at that total less REACH_BACKOFF_RAD.
+    The page does the same steps (xForTotalSafe). Returns (result, reachable, reached total rad or None)."""
+    try:
+        return col.x_for_total(M, target), True, None
+    except RuntimeError as e:
+        up = "upper" in str(e)
+        lim = col.solve(M, X_LIMIT if up else -X_LIMIT)
+        reach = float(lim["sum"])
+        r = col.x_for_total(M, reach - REACH_BACKOFF_RAD if up else reach + REACH_BACKOFF_RAD)
+        return r, False, reach
+
+
 def py_case(DATA, case):
     st = case_state(DATA, case)
-    sset = state_to_set(st)
+    sset = state_to_set(st, DATA["lever_sets"])
     sh = S.load_shares()
     an, pre = S.build_analysis(sset, sh)
     if case["lock"]:
         an.locked = np.array(lock_mask(DATA), bool)
     col = an.models(pre)[case["axis"]]
     M = np.array(case["M"], float)
+    reach, ok, target = None, True, None
     if case["x0"]:
         r = col.solve(M, 0.0)
     else:
-        r = col.x_for_total(M, S.total_for(an, case["axis"], case["frac"]))
-    return result_row(DATA, case, r["th"], r["T"], r["N_pivot"], r["x"], r["residual"])
+        target = S.total_for(an, case["axis"], case["frac"])
+        r, ok, reach = reach_solve(col, M, target)
+    row = result_row(DATA, case, r["th"], r["T"], r["N_pivot"], r["x"], r["residual"])
+    row["reachable"] = ok
+    row["requested_total_deg"] = None if target is None else math.degrees(target)
+    row["reached_total_deg"] = math.degrees(float(np.sum(r["th"])))
+    row["reach_limit_deg"] = None if reach is None else math.degrees(reach)
+    row["_eq"] = (col, M, float(r["x"]), np.array(r["z"], float), col.side.copy())
+    return row
+
+
+def cross_check(p, j):
+    """Where the two solvers land on different angles: is the page's answer also an equilibrium of the Python equations (springlib's own
+    residual rule at the page's state), and which of the two has the lower energy?"""
+    col, M, x, zp, side_p = p["_eq"]
+    lk = col.lock_vector()
+    Ep = col.energy(zp, M, x)
+    col.side = np.array(j["side"], float)
+    zj = np.array(j["z"], float)
+    rj = col.result(zj, M, x, lk)
+    Ej = col.energy(zj, M, x)
+    col.side = side_p
+    return {"js_state_python_residual": float(rj["residual"]), "energy_python_state_nmm": float(Ep), "energy_js_state_nmm": float(Ej),
+            "js_state_is_python_equilibrium": bool(rj["residual"] <= 1e-8)}
 
 
 def result_row(DATA, case, th, T, Np, x, res):
@@ -1656,15 +1840,20 @@ const cases = JSON.parse(fs.readFileSync(process.argv[4], 'utf8'));
 const out = [];
 for (const c of cases) {
   const st = JSON.parse(JSON.stringify(DATA.presets[c.preset]));
-  if (c.preload !== null) for (const k of Object.keys(st.levels)) { st.levels[k].fe.F0 = c.preload; st.levels[k].lb.F0 = c.preload; }
+  if (c.preload !== null) for (const k of Object.keys(st.levels)) for (const u of st.levels[k].units) u.F0 = c.preload;
+  if (c.travel_scale !== null) for (const k of Object.keys(st.levels)) for (const u of st.levels[k].units)
+    for (const t of ["trp", "trn"]) if (u[t] !== null && u[t] !== undefined) u[t] = u[t] * c.travel_scale;
   const locked = c.lock ? DATA.names.map(nm => DATA.walk_free_default.indexOf(nm) < 0) : null;
   const cols = S.buildColumns(DATA, st, locked);
   const col = cols[c.axis];
-  const r = c.x0 ? col.solve(c.M, 0.0, null) : col.xForTotal(c.M, S.totalFor(DATA, c.axis, c.frac), null);
+  let r, ok = true, reach = null;
+  if (c.x0) r = col.solve(c.M, 0.0, null);
+  else { const q = col.xForTotalSafe(c.M, S.totalFor(DATA, c.axis, c.frac)); r = q.r; ok = q.reachable; reach = q.reach; }
   const sgn = c.x0 ? r.sum : c.frac, h = DATA.human.invivo;
   const share = c.axis === 'lat' ? h.lb : (sgn >= 0 ? h.flex : h.ext);
   const m = S.shapeMetrics(r.th, share, c.axis === 'fe' ? DATA.chord.sag : DATA.chord.cor, DATA.names);
   out.push({ th: r.th, T: r.T, N_pivot: r.N_pivot, x: r.x, residual: r.residual, held: r.held ? r.held.filter(v => v).length : 0,
+             reachable: ok, reach: reach, z: r.z, side: col.side,
              js_metrics: { redistribution_deg: m.redistribution_deg, chest_shift_mm: m.chest_shift_mm } });
 }
 process.stdout.write(JSON.stringify(out));
@@ -1691,6 +1880,10 @@ def js_cases(DATA, cases):
         row = result_row(DATA, c, r["th"], r["T"], r["N_pivot"], r["x"], r["residual"])
         row["js_metrics"] = r["js_metrics"]
         row["held"] = r["held"]
+        row["reachable"] = r["reachable"]
+        row["reach_limit_deg"] = None if r["reach"] is None else math.degrees(r["reach"])
+        row["z"] = r["z"]
+        row["side"] = r["side"]
         rows.append(row)
     return rows, "node " + subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip()
 
@@ -1714,7 +1907,7 @@ def validate(DATA):
     for c, p, j in zip(cases, py, js):
         da = (np.array(j["th_deg"]) - np.array(p["th_deg"])).tolist()
         row = {"id": c["id"], "preset": c["preset"], "load": c["load"], "axis": c["axis"], "pose_fraction": c["frac"],
-               "shaft_held_x0": c["x0"], "walking_lock": c["lock"], "preload_override_n": c["preload"],
+               "shaft_held_x0": c["x0"], "walking_lock": c["lock"], "preload_override_n": c["preload"], "travel_scale": c["travel_scale"],
                "python_angles_deg": p["th_deg"], "js_angles_deg": j["th_deg"], "angle_diff_deg": da,
                "max_abs_angle_diff_deg": float(np.max(np.abs(da))),
                "python_residual": p["residual"], "js_residual": j["residual"],
@@ -1727,6 +1920,18 @@ def validate(DATA):
             row[f"chest_shift_mm_{b}"] = {"python": p[b]["chest_shift_mm"], "js": j[b]["chest_shift_mm"],
                                           "diff": j[b]["chest_shift_mm"] - p[b]["chest_shift_mm"]}
             worst_r = max(worst_r, abs(row[f"redistribution_deg_{b}"]["diff"]))
+        row["pose"] = ("shaft held at standing (walking)" if c["x0"] else
+                       ("reached" if p["reachable"] else "pose not reachable: the set reaches at most "
+                        f"{p['reach_limit_deg']:.2f} deg of the {p['requested_total_deg']:.2f} deg asked (stops or spring travel); solved "
+                        f"{REACH_BACKOFF_RAD:g} rad inside that"))
+        row["reachable"] = {"python": p["reachable"], "js": j["reachable"]}
+        row["requested_total_deg"] = p["requested_total_deg"]
+        row["reach_limit_deg"] = {"python": p["reach_limit_deg"], "js": j["reach_limit_deg"]}
+        row["reached_total_deg"] = p["reached_total_deg"]
+        if p["reachable"] != j["reachable"]:
+            worst_a = max(worst_a, 999.0)            # a disagreement on reachability fails the gate
+        if row["max_abs_angle_diff_deg"] > GATE_ANGLE_DEG:
+            row["cross_check"] = cross_check(p, j)
         row["levels_held_by_preload_js"] = j["held"]
         row["metric_port_diff"] = {"redistribution_deg": j["js_metrics"]["redistribution_deg"] - j["invivo"]["redistribution_deg"],
                                    "chest_shift_mm": j["js_metrics"]["chest_shift_mm"] - j["invivo"]["chest_shift_mm"]}
@@ -1744,6 +1949,22 @@ def validate(DATA):
     out["reference_reproduced"] = {"ring_hang_lean_60_redistribution_v1_basis_deg": ref["redistribution_deg_v1"]["js"],
                                    "ring_hang_lean_60_chest_shift_v1_basis_mm": ref["chest_shift_mm_v1"]["js"],
                                    "memo_121": "5.4 deg / 16 mm (springs.json reference: 5.4298 / 16.2144 on round 2's range shares)"}
+    # every preset against what spring_set.json reports for it (hang lean 60, round 2 basis = the page's 'round 2 design shares')
+    rep, worst_rep = {}, 0.0
+    for key, exp in DATA["preset_info"]["expected"].items():
+        row = next(r for r in out["cases"] if r["preset"] == key and r["load"] == "hang lean 60")
+        d_r = row["redistribution_deg_v1"]["js"] - exp["redistribution_deg"]
+        d_c = row["chest_shift_mm_v1"]["js"] - exp["chest_shift_mm"]
+        worst_rep = max(worst_rep, abs(d_r))
+        rep[key] = {"label": DATA["preset_info"]["labels"][key], "page_js": {"redistribution_deg": row["redistribution_deg_v1"]["js"],
+                                                                             "chest_shift_mm": row["chest_shift_mm_v1"]["js"]},
+                    "spring_set_json": {"redistribution_deg": exp["redistribution_deg"], "chest_shift_mm": exp["chest_shift_mm"], "key": exp["key"]},
+                    "diff": {"redistribution_deg": d_r, "chest_shift_mm": d_c}}
+    out["presets_reproduced"] = {"criterion": "|page redistribution - spring_set.json| <= 0.05 deg in hang lean 60, round 2 basis, every "
+                                              "preset spring_set.json reports (spring_set.json rounds to 4 significant digits) [design]",
+                                 "rows": rep, "max_abs_redistribution_diff_deg": worst_rep, "pass": bool(worst_rep <= GATE_REDIS_DEG)}
+    out["unreachable_cases"] = [{"id": r["id"], "preset": r["preset"], "load": r["load"], "pose": r["pose"]}
+                                for r in out["cases"] if not r["reachable"]["python"]]
     return out
 
 
@@ -1753,20 +1974,23 @@ def page_data():
     names = [x["level"] for x in LC.lvls_()]
     pr, prinfo = presets()
     ringd = axis_data(True)
+    lsets = lever_sets()
     mats = PKG / "data" / "materials.json"
-    lt, stl = S.pom_limits()
-    lim_src = "springlib.pom_limits (round 2: 10 MPa long-term [design, unsourced], 100 / 1.5 short-term [unsourced])"
-    if mats.exists():
-        rows = [r for r in json.loads(mats.read_text(encoding="utf-8")).get("pivot_cup_verdict", []) if str(r.get("material", "")).startswith("pom")]
-        if rows:
-            lt = min(r["long_term_allow_mpa"] for r in rows if r.get("long_term_allow_mpa") is not None)
-            stl = min(r["short_term_allow_mpa"] for r in rows if r.get("short_term_allow_mpa") is not None)
-            lim_src = ("package/data/materials.json pivot_cup_verdict: the lowest POM row (" + ", ".join(sorted({r['material'] for r in rows})) +
-                       "); tags " + ", ".join(sorted({r.get('tag', '?') for r in rows})))
-    areas = S.pivot_areas()
+    rows = [r for r in json.loads(mats.read_text(encoding="utf-8")).get("pivot_cup_verdict", []) if r["material"].startswith("pom_c")]
+    lt = min(r["long_term_allow_mpa"] for r in rows)
+    stl = min(r["short_term_allow_mpa"] for r in rows)
+    lim_src = ("package/data/materials.json pivot_cup_verdict, the lower POM-C row (" + ", ".join(sorted(r['material'] for r in rows)) +
+               "; tags " + ", ".join(sorted({r.get('tag', '?') for r in rows})) + ")")
+    det = json.loads((PKG / "data" / "detail.json").read_text(encoding="utf-8"))
+    pp = det["pivot_pressure_new"]
+    nst, npk = pp["squeeze_n"]
+    areas = [(nst / pp["levels"][nm]["standing_mpa"], npk / pp["levels"][nm]["peak_mpa"]) for nm in names]
+    area_src = ("the moved pivots of detail.json (pivot_fit chosen r_p and seat): areas = pivot_pressure_new squeeze_n / its standing and "
+                "peak MPa per level")
     cab = C.R2["cables"]
     dr = drawing()
-    files = ["package/data/springs.json", "package/data/rom.json", "package/data/materials.json", "package/data/spring_set.json"]
+    files = ["package/data/spring_fit3.json", "package/data/rom.json", "package/data/materials.json", "package/data/spring_set.json",
+             "package/data/detail.json"]
     src = {f: sha12(PKG.parent / f) for f in files if (PKG.parent / f).exists()}
     for p in (sl.LEVELS, sl.DATA / "leadcheck.json", sl.DATA / "targets.json", sl.DATA / "reversal.json",
               REPO / "sim" / "benchmarks" / "spine_articulation.json", REPO / "sim" / "benchmarks" / "spine_gait_signed.json"):
@@ -1775,12 +1999,13 @@ def page_data():
     src.update(dr["geometry"]["mesh_files"])
     hum = human()
     return {
-        "names": names, "axes": axis_data(False),
+        "names": names, "axes": {k: axis_data(False, v["levers_back_mm"]) for k, v in lsets.items()},
+        "lever_sets": r6(lsets),
         "ring_kj": {ax: {"kj_pos": ringd[ax]["kj_pos"], "kj_neg": ringd[ax]["kj_neg"]} for ax in ("fe", "lat")},
-        "presets": pr, "preset_info": prinfo, "sizing": sizing(), "loads": loads(), "human": hum,
+        "presets": pr, "preset_info": prinfo, "sizing": sizing(lsets), "loads": loads(), "human": hum,
         "walk_free_default": list(LC.LC["walking_lock"]["free"]),
         "pivot": r6({"area_upright_mm2": [a for a, _ in areas], "area_full_tilt_mm2": [b for _, b in areas], "long_term_mpa": lt,
-                     "short_term_mpa": stl, "source": lim_src}),
+                     "short_term_mpa": stl, "source": lim_src, "area_source": area_src}),
         "cable": r6({"mbl_n": {g: C.group_mbl(cab[g]) for g in ("back", "front", "side")}, "factor": S.cval("combined_axis_factor"),
                      "min": S.cval("cable_factor_min"), "source": "round 2 targets.json r2.cables (4 mm 7x19: two back, two front, one each side; breaking load computed, unsourced 4 mm row)"}),
         "chord": r6({"sag": [f["c"][:2] for f in dr["frames"]], "cor": [[f["c"][2], f["c"][1]] for f in dr["frames"]]}),
@@ -1814,7 +2039,9 @@ def main():
     print(json.dumps({"page_kb": round(len(html.encode("utf-8")) / 1024, 1), "check_pass": check["gate"].get("pass"),
                       "max_abs_angle_diff_deg": check.get("max_abs_angle_diff_deg"),
                       "max_abs_redistribution_diff_deg": check.get("max_abs_redistribution_diff_deg"),
-                      "recommended_source": DATA["preset_info"]["recommended_source"], "drawing": DATA["draw"]["geometry"]["kind"]}, indent=1))
+                      "presets_reproduced_pass": check.get("presets_reproduced", {}).get("pass"),
+                      "unreachable_cases": len(check.get("unreachable_cases", [])),
+                      "default_preset": DATA["preset_info"]["default"], "drawing": DATA["draw"]["geometry"]["kind"]}, indent=1))
 
 
 if __name__ == "__main__":

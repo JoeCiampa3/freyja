@@ -128,7 +128,10 @@ def run(quick=False, figures=True):
     mats = PT.materials(mat)
     pl = PT.plates(fo["levels"], mats)
     stack = PT.height_stack(fo["levels"])
-    plate_t = pl["thinnest_passing_at_peak_plus_1_6kn"].get(PLATE_CHOICE_MAT) or 6.0
+    thin = pl["thinnest_passing_at_peak_plus_1_6kn"]
+    # design on the minimum-spec yield when materials.json has one (a typical yield is not a design value); else on the typical
+    plate_basis = "min_spec" if thin.get(PLATE_CHOICE_MAT + "_at_min_spec_yield") else "typical"
+    plate_t = (thin.get(PLATE_CHOICE_MAT + "_at_min_spec_yield") if plate_basis == "min_spec" else thin.get(PLATE_CHOICE_MAT)) or 6.0
     tb = PT.tubes(mats, stack, plate_t)
     lever_min = {"strap": min(e_new["stops"]["strap_and_spinous_lever_mm"]), "spinous": min(e_new["stops"]["strap_and_spinous_lever_mm"]),
                  "side": min(e_new["stops"]["side_strap_lever_mm"])}
@@ -136,8 +139,21 @@ def run(quick=False, figures=True):
     stops_new = cr["new_rule_j6"]["stops"]
     pa = PT.pads(stops_old, stops_new, mat, lever_min)
     out["plates"] = pl
-    out["plate_choice"] = {"material": PLATE_CHOICE_MAT, "thickness_mm": plate_t,
-                           "rule": "[design] the thinnest of 4/5/6 mm in 6061-T6 passing yield / 1.5 at peak + 1.6 kN at every level"}
+    spools = stack["vertebrae_under_flag"].get(f"{plate_t:g}", [])
+    out["plate_choice"] = {"material": PLATE_CHOICE_MAT, "thickness_mm": plate_t, "yield_basis": plate_basis,
+                           "thickness_on_typical_yield_mm": thin.get(PLATE_CHOICE_MAT),
+                           "thickness_on_min_spec_yield_mm": thin.get(PLATE_CHOICE_MAT + "_at_min_spec_yield"),
+                           "one_piece_spool_vertebrae": spools,
+                           "rule": "[design] the thinnest of 4/5/6 mm in 6061-T6 passing yield / 1.5 at peak + 1.6 kN at every level, on the "
+                                   "minimum-spec yield (materials.json yield_mpa_min_spec) when it is given; the typical yield is not a design value",
+                           "recommendation": (f"{plate_t:g} mm 6061-T6 end plates; " +
+                                              (f"{' and '.join(spools)} leave under {stack['spool_flag_mm']:g} mm of centre tube between their plates, "
+                                               "so their plates and tube are one milled spool" if spools else "every vertebra keeps a separate tube") +
+                                              (f". 4 mm passes only on the typical yield (not a design value)"
+                                               if thin.get(PLATE_CHOICE_MAT) and thin.get(PLATE_CHOICE_MAT) < plate_t else "") +
+                                              f"; the minimum-spec yield is tagged {pl['materials'][PLATE_CHOICE_MAT].get('yield_min_spec_tag')} in "
+                                              "materials.json, so the choice rests on that value"),
+                           "yield_min_spec_tag": pl["materials"][PLATE_CHOICE_MAT].get("yield_min_spec_tag")}
     out["height_stack"] = stack
     out["tubes"] = tb
     out["pads"] = pa
@@ -228,11 +244,22 @@ def gates(out, e_new, rt, bush, cl, pl, tb, pa, plate_t):
                 k = (m["vertebra"], tn.split("_")[0])
                 over[k] = max(over.get(k, 0.0), v)
     g4["tendon_bosses"]["over_allowance"] = [{"vertebra": a, "group": b, "largest_protrusion_mm": v} for (a, b), v in sorted(over.items())]
+    pc = out["pads"]["plan_clearance_spinous_to_back_bosses"]
+    ov = [r for r in pc if r["clearance_to_back_boss_mm"] < 0.0]
+    g4["stop_pads_vs_back_bosses"] = {"pass": not ov, "levels_overlapping": [r["level"] for r in ov], "n_overlapping": len(ov), "n_levels": len(pc),
+                                      "largest_overlap_mm": max((-r["clearance_to_back_boss_mm"] for r in ov), default=0.0),
+                                      "criterion": "spinous stop pad backing square clear of the back tendon bosses (bush + print wall) in plan on the disc "
+                                                   "mid-plane (pads.plan_clearance_spinous_to_back_bosses); an overlap fails until the CAD shows the two "
+                                                   "at different heights"}
     g4["pass"] = all(v["pass"] for v in g4.values() if isinstance(v, dict))
     g5 = {}
     ch = [r for r in pl["rows"] if r["material"] == PLATE_CHOICE_MAT and r["plate_t_mm"] == plate_t and r["spring_add_n"] == 1600.0][0]
-    g5["end_plates"] = {"pass": ch["passes"], "stress_mpa": ch["stress_peak_mpa"], "limit_mpa": ch["limit_mpa"], "thickness_mm": plate_t,
-                        "criterion": "Kirchhoff stress at peak + 1.6 kN <= yield / 1.5 (6061-T6 typical yield, materials.json)"}
+    basis = out["plate_choice"]["yield_basis"]
+    lim = (pl["materials"][PLATE_CHOICE_MAT]["yield_min_spec_mpa"] / 1.5) if basis == "min_spec" else ch["limit_mpa"]
+    g5["end_plates"] = {"pass": ch["stress_peak_mpa"] <= lim, "stress_mpa": ch["stress_peak_mpa"], "limit_mpa": lim, "thickness_mm": plate_t,
+                        "limit_typical_yield_mpa": ch["limit_mpa"], "yield_basis": basis,
+                        "criterion": f"Kirchhoff stress at peak + 1.6 kN <= yield / 1.5 (6061-T6 "
+                                     f"{'minimum-spec' if basis == 'min_spec' else 'typical'} yield, materials.json)"}
     t0 = tb[0]
     g5["centre_tube"] = {"pass": t0["passes"], "stress_mpa": t0["stress_peak_plus_1_6kn_mpa"], "limit_mpa": t0["limit_mpa"], "euler_margin": t0["euler_margin_longest"],
                          "criterion": "16 x 13: stress <= yield / 1.5 and Euler >= 3 at peak + 1.6 kN"}

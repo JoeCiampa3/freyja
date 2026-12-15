@@ -126,7 +126,7 @@ Walking bound (tj, p95): flexion 73.6, side 22.2, twist 2.3 N m (`walking_bound`
 
 ### T7/8 (B1-6805x2-s40)
 
-- Drive: 42.3 N m factored about the joint axis (record 0049 tj_ax all-case x1.5 is 25.5 N m, about the trunk axis), walking 2.3 N m; +/-30.9 deg, stop at 32.9 deg, 1692.0 N at 25.0 mm.
+- Drive: 28.2 N m unfactored about the joint axis, 42.3 N m with the package's x1.5 (the ticket puts 1.5 on bends only; applied to twist here [design]); the ticket's 17 N m is record 0049 tj_ax about the trunk axis at T12/L1 (17.0 N m unfactored, 25.5 x1.5); walking 2.3 N m; +/-30.9 deg, stop at 32.9 deg, 1692.0 N at 25.0 mm.
 - Sheaf through the 16.0 mm bore: 10 mm passes, 12 mm passes; +/-32.9 deg over the 72.0 mm shaft is 457 deg per m each way against a 180 deg per m rating (unsourced): clamps 183 mm apart are needed.
 - Anti-twist below (first moving level T9/10): recommended `a_facets_uhmw_pad`. Facets: worst pressure on the bone's own patch 34.8 MPa (printed allow 13.3, UHMW 10.5); a UHMW face needs up to 9.1 mm square; play 1.61 deg each way over the column, bend friction up to 16.23 N m at factored twist (0.859 N m walking). Dome key: POM slot 335.2 MPa (allow 62.1), passes False. Spring links: guide rods 5.6 mm needed, play 0.60 deg.
 
@@ -147,7 +147,7 @@ Walking bound (tj, p95): flexion 73.6, side 22.2, twist 2.3 N m (`walking_bound`
 
 ### T8/9 (B1-6805x2-s45)
 
-- Drive: 44.0 N m factored about the joint axis (record 0049 tj_ax all-case x1.5 is 25.5 N m, about the trunk axis), walking 2.3 N m; +/-30.9 deg, stop at 32.9 deg, 1758.7 N at 25.0 mm.
+- Drive: 29.3 N m unfactored about the joint axis, 44.0 N m with the package's x1.5 (the ticket puts 1.5 on bends only; applied to twist here [design]); the ticket's 17 N m is record 0049 tj_ax about the trunk axis at T12/L1 (17.0 N m unfactored, 25.5 x1.5); walking 2.3 N m; +/-30.9 deg, stop at 32.9 deg, 1758.7 N at 25.0 mm.
 - Sheaf through the 16.0 mm bore: 10 mm passes, 12 mm passes; +/-32.9 deg over the 77.0 mm shaft is 427 deg per m each way against a 180 deg per m rating (unsourced): clamps 183 mm apart are needed.
 - Anti-twist below (first moving level T9/10): recommended `a_facets_uhmw_pad`. Facets: worst pressure on the bone's own patch 34.8 MPa (printed allow 13.3, UHMW 10.5); a UHMW face needs up to 9.1 mm square; play 1.61 deg each way over the column, bend friction up to 16.43 N m at factored twist (0.859 N m walking). Dome key: POM slot 335.2 MPa (allow 62.1), passes False. Spring links: guide rods 5.6 mm needed, play 0.60 deg.
 
@@ -168,7 +168,7 @@ Walking bound (tj, p95): flexion 73.6, side 22.2, twist 2.3 N m (`walking_bound`
 
 ### T9/10 (B1-6805x2-s50)
 
-- Drive: 47.4 N m factored about the joint axis (record 0049 tj_ax all-case x1.5 is 25.5 N m, about the trunk axis), walking 2.3 N m; +/-30.9 deg, stop at 32.9 deg, 1894.7 N at 25.0 mm.
+- Drive: 31.6 N m unfactored about the joint axis, 47.4 N m with the package's x1.5 (the ticket puts 1.5 on bends only; applied to twist here [design]); the ticket's 17 N m is record 0049 tj_ax about the trunk axis at T12/L1 (17.0 N m unfactored, 25.5 x1.5); walking 2.3 N m; +/-30.9 deg, stop at 32.9 deg, 1894.7 N at 25.0 mm.
 - Sheaf through the 16.0 mm bore: 10 mm passes, 12 mm passes; +/-32.9 deg over the 82.0 mm shaft is 401 deg per m each way against a 180 deg per m rating (unsourced): clamps 183 mm apart are needed.
 - Anti-twist below (first moving level T10/11): recommended `a_facets_uhmw_pad`. Facets: worst pressure on the bone's own patch 34.8 MPa (printed allow 13.3, UHMW 10.5); a UHMW face needs up to 9.1 mm square; play 1.41 deg each way over the column, bend friction up to 17.53 N m at factored twist (0.859 N m walking). Dome key: POM slot 335.2 MPa (allow 62.1), passes False. Spring links: guide rods 5.6 mm needed, play 0.53 deg.
 
@@ -195,6 +195,9 @@ T9/10: a joint at T9/10 is at the block's lower boundary, not inside it: the low
 | T7/8 | 45.0 | 7.8 | 15.4 | 22.5 | 23.1 | 1.80 | 17.6 |
 | T8/9 | 52.0 | 9.0 | 17.8 | 26.0 | 26.7 | 2.27 | 11.7 |
 | T9/10 | 49.1 | 8.5 | 16.8 | 24.5 | 25.2 | 2.31 | 10.3 |
+
+These jogs are measured about this file's axis point (`levels.<level>.axis_point_mm`, the facet-arc centre on the disc). The jog of record is twist_choice.json's, about the axis point twist_fit.py chose (T8/9, point `ap+3.0`): 26.82 mm at full range (`twist_choice.json recommended.jog_mm_at_full`); cite that one. The two differ because the points differ (twist_fit's point is on the midline, 3 mm ahead of the disc centre) and because twist_fit measures the tip's sideways move against the tip below, while this table uses tip radius x sin(angle).
+
 
 | Joint level | Rib | State | Front end to axis, mm (right) | Front move at full range, mm (right) | (left) | Head move at full range, mm (right) |
 |---|---|---|---|---|---|---|
