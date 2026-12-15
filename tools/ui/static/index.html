@@ -56,10 +56,12 @@ h2.sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; co
 .brand { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none !important; }
 .brand svg { width: 22px; height: 22px; }
 .brand b { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: .02em; }
-#nav { display: flex; gap: 2px; }
-#nav a { color: var(--ink); padding: 12px 9px 10px; border-bottom: 2px solid transparent; text-decoration: none; }
-#nav a:hover { color: var(--accent); }
-#nav a[aria-current=page] { border-bottom-color: var(--thread); font-weight: 600; }
+#nav, #panes { flex: none; display: flex; gap: 2px; }
+#nav a, #panes a { color: var(--ink); padding: 12px 9px 10px; border-bottom: 2px solid transparent; text-decoration: none; white-space: nowrap; }
+#nav a:hover, #panes a:hover { color: var(--accent); }
+#nav a[aria-current=page], #panes a[aria-current=page] { border-bottom-color: var(--thread); font-weight: 600; }
+/* workbench brief 1, T2: the workbench's panes, a second group after the sections, set apart by a short rule */
+#panes::before { content: ""; align-self: center; width: 1px; height: 20px; background: var(--line); margin-right: 6px; }
 #toolsmenu { position: relative; }
 #toolsmenu summary { list-style: none; cursor: pointer; padding: 12px 9px 10px; border-bottom: 2px solid transparent; }
 #toolsmenu summary::-webkit-details-marker { display: none; }
@@ -68,7 +70,9 @@ h2.sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; co
 #toolsmenu .menu { position: absolute; top: 44px; left: 0; z-index: 20; min-width: 230px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; box-shadow: var(--shadow); padding: 4px 0; }
 #toolsmenu .menu a { display: block; padding: 6px 12px; border: 0; }
 #nav a .k { color: var(--muted); font-size: 10.5px; margin-left: 3px; font-family: var(--mono); }
-#searchbox { margin-left: auto; position: relative; width: min(380px, 34vw); }
+#searchbox { margin-left: auto; position: relative; flex: 0 1 380px; min-width: 150px; }
+@media (max-width: 1400px) { #topbar { gap: 10px; } #nav a, #panes a, #toolsmenu summary { padding-left: 6px; padding-right: 6px; } }
+@media (max-width: 1180px) { .brand b, #live span { display: none; } #searchbox { min-width: 120px; } } /* the mark and the dot stay, with their titles */
 #q { width: 100%; padding-left: 26px; }
 #searchbox::before { content: "⌕"; position: absolute; left: 9px; top: 4px; color: var(--muted); font-size: 15px; }
 #live { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -603,6 +607,12 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <a href="#/harmonia" data-sec="harmonia">Harmonia</a>
     <details id="toolsmenu"><summary>Tools</summary><div class="menu"><a href="#/tools/trunk-joints" data-sec="tools">Trunk joints in the sculpt</a></div></details>
   </nav>
+  <div id="panes" role="navigation" aria-label="Workbench">
+    <a href="#/cad" data-pane="cad">CAD</a>
+    <a href="#/sim" data-pane="sim">Sim</a>
+    <a href="#/claude" data-pane="claude">Claude</a>
+    <a href="#/pickers" data-pane="pickers">Pickers</a>
+  </div>
   <a id="rework" href="#/thread" hidden></a>
   <div id="searchbox"><input id="q" type="search" placeholder="Search ids, titles, paths, text   ( / )" autocomplete="off" aria-label="Search the repo"></div>
   <span id="live" title="Live: the page follows the repo"><i></i><span>connecting</span></span>
@@ -627,6 +637,10 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <tr><td><kbd>7</kbd> or <kbd>g</kbd> <kbd>a</kbd></td><td>agents</td></tr>
     <tr><td><kbd>8</kbd> or <kbd>g</kbd> <kbd>m</kbd></td><td>harmonia</td></tr>
     <tr><td><kbd>9</kbd> or <kbd>g</kbd> <kbd>o</kbd></td><td>tools menu</td></tr>
+    <tr><td><kbd>g</kbd> <kbd>c</kbd></td><td>CAD</td></tr>
+    <tr><td><kbd>g</kbd> <kbd>s</kbd></td><td>Sim</td></tr>
+    <tr><td><kbd>g</kbd> <kbd>k</kbd></td><td>Claude</td></tr>
+    <tr><td><kbd>g</kbd> <kbd>p</kbd></td><td>Pickers</td></tr>
     <tr><td><kbd>p</kbd></td><td>Harmonia: the chosen plan in full, and back</td></tr>
     <tr><td><kbd>w</kbd> · <kbd>+</kbd> <kbd>−</kbd></td><td>Harmonia: best or worst first · more or fewer rows</td></tr>
     <tr><td><kbd>v</kbd></td><td>thread graph: orrery or thread</td></tr>

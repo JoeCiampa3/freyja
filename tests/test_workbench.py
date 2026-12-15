@@ -11,6 +11,10 @@ parses with); the page learns it is in the shell from Tauri's injected globals, 
 shell's own behaviour (the process tree ended on close, one window per repo, the window's size and place kept outside the repo) is tested
 by `cargo test` in tools/workbench/ and checked by Joe in the window (G-A1, G-A2).
 
+T2, room for new tabs: the panes (CAD, Sim, Claude, Pickers) are a second tab group in the app's top bar and the roadmap page's, each
+opened by g plus a free letter, and the bar holds them without overflowing at 1280, 1440 and 1920 CSS px. In a plain browser the Claude tab
+says in one line that it needs `fy workbench` (G-A4).
+
 Run from the repo root:
     python -m pytest tests/test_workbench.py
 """
@@ -230,3 +234,120 @@ extra.banners = $$(".banner").map((b) => b.textContent);
     gone = [b for b in r["banners"] if "server stopped" in b]
     assert gone, r["banners"]
     assert ("fy workbench" in gone[0]) is desktop and ("fy ui" in gone[0]) is (not desktop), gone
+
+
+# ---- T2: room for new tabs --------------------------------------------------------------------------------------------------------------
+# The workbench's panes are a second tab group after the eight sections and the Tools menu, each opened by g plus a letter that no tab takes
+# (the digits stay as they are: 1 to 8, and 9 for Tools). The group sits outside <nav>: the app's #nav holds the eight sections, which
+# tests/test_ui_static.py and tests/test_ui_linked.py pin (G-A3 keeps them unchanged), and the roadmap page's `#appbar nav` mirrors them.
+PANES = [("CAD", "#/cad", "c"), ("Sim", "#/sim", "s"), ("Claude", "#/claude", "k"), ("Pickers", "#/pickers", "p")]
+TAKEN = set("hrtblfamo")  # memo 122's letters: home, roadmap, thread, body, library, files, agents, harmonia, tools
+
+
+def _panes_group(html):
+    group = html.split('<div id="panes" role="navigation" aria-label="Workbench">', 1)[1].split("</div>", 1)[0]
+    return re.findall(r'<a href="([^"]+)"[^>]*>([A-Za-z]+)</a>', group)
+
+
+def _fixture_app(tmp_path):
+    root = make(tmp_path / "r", {"rm.root": {"title": "Freyja walks"}, "rm.a": leaf("rm.root")})
+    return ui_server.App(root, port=8765, token="t", opener=lambda p: None)
+
+
+APP_TARGETS = ["/api/ui/index", "/api/ui/home", "/api/pins", "/api/ui/commits?n=15"]
+
+
+def test_t2_the_panes_are_a_second_group_with_letters_no_tab_takes():
+    letters = [k for _, _, k in PANES]
+    assert len(set(letters)) == len(letters) and not set(letters) & TAKEN, letters
+    app = (REPO / "tools" / "ui" / "static" / "index.html").read_text(encoding="utf-8")
+    assert _panes_group(app) == [(href, label) for label, href, _ in PANES]
+    assert app.index('<div id="panes"') > app.index("</nav>")  # after the sections and the Tools menu
+    roadmap = (REPO / "tools" / "roadmap" / "viewer" / "index.html").read_text(encoding="utf-8")
+    assert _panes_group(roadmap) == [("/" + href, label) for label, href, _ in PANES]  # the same group, leading into the app
+    for label, _, k in PANES:
+        assert f"<tr><td><kbd>g</kbd> <kbd>{k}</kbd></td><td>{label}" in app, label  # the ? list names each pane's keys
+
+
+def test_t2_g_and_a_letter_open_each_pane_and_the_bar_marks_it(tmp_path):
+    from test_ui_harness import app_page
+    want = json.dumps([[k, href] for _, href, k in PANES])
+    r = app_page(tmp_path, _fixture_app(tmp_path), APP_TARGETS, r"""
+await sleep(200);
+extra.went = [];
+for (const [k, href] of __WANT__) {
+  location.hash = "#/home"; await sleep(80);
+  key("g"); key(k); await sleep(150);
+  extra.went.push([location.hash, $$("#panes a[aria-current=page]").map((a) => a.getAttribute("href")), $$("#nav a[aria-current=page]").length]);
+}
+extra.titles = $$("#panes a").map((a) => a.title);
+key("1"); await sleep(100);
+extra.home = [location.hash, $$("#panes a[aria-current=page]").length];
+""".replace("__WANT__", want))
+    assert r["fails"] == [], r["fails"]
+    assert r["went"] == [[href, [href], 0] for _, href, _ in PANES], r["went"]
+    assert r["titles"] == [f"{label}: g {k}" for label, _, k in PANES], r["titles"]
+    assert r["home"] == ["#/home", 0], r["home"]
+
+
+@pytest.mark.parametrize("desktop", [False, True])
+def test_t2_g_a4_the_claude_tab_needs_the_workbench_and_says_so_in_one_line(tmp_path, desktop):
+    """G-A4: in a plain browser each shell-only pane (the Claude tab: its terminal lives in the shell) shows one line saying it needs
+    `fy workbench`; the other panes do not, and in the shell the Claude tab does not say it."""
+    from test_ui_harness import app_page
+    pre = "window.isTauri = true; window.__TAURI_INTERNALS__ = { plugins: {} };" if desktop else ""
+    r = app_page(tmp_path, _fixture_app(tmp_path), APP_TARGETS, r"""
+extra.needs = {};
+for (const p of ["cad", "sim", "claude", "pickers"]) {
+  location.hash = "#/" + p; await sleep(150);
+  extra.needs[p] = $$("#main .needshell").map((e) => e.textContent);
+}
+""", pre=pre)
+    assert r["fails"] == [], r["fails"]
+    claude = r["needs"].pop("claude")
+    assert all(v == [] for v in r["needs"].values()), r["needs"]
+    if desktop:
+        assert claude == [], claude
+    else:
+        assert len(claude) == 1 and "python tools/fy workbench" in claude[0] and "\n" not in claude[0].strip(), claude
+
+
+def test_t2_the_roadmap_page_carries_the_panes_and_their_keys_with_the_map_open(tmp_path):
+    from test_ui_harness import app_page
+    r = app_page(tmp_path, _fixture_app(tmp_path), ["/api/state", "/api/pins", "/api/ui/index"], r"""
+await sleep(300);
+const went = []; window.FreyjaLeave = (u) => went.push(u);
+for (const k of ["c", "s", "k", "p"]) { key("g"); key(k); }
+extra.went = went;
+extra.titles = $$("#appbar #panes a").map((a) => a.title);
+key("m"); await sleep(200);
+const bar = $("#appbar"), a = $$("#appbar #panes a").pop(), b = a.getBoundingClientRect();
+extra.open = !$("#map").hidden;
+extra.reach = bar.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2));
+extra.over = bar.scrollWidth - bar.clientWidth;
+""", page_path="/roadmap/", start="#/", size=(1280, 900))
+    assert r["fails"] == [], r["fails"]
+    assert r["went"] == ["/" + href for _, href, _ in PANES], r["went"]
+    assert r["titles"] == [f"{label}: g {k}" for label, _, k in PANES], r["titles"]
+    assert r["open"] and r["reach"] and r["over"] <= 0, r
+
+
+@pytest.mark.parametrize("width", [1100, 1280, 1440, 1920])
+def test_t2_the_top_bar_has_room_for_the_panes(tmp_path, width):
+    """Without crowding: at half a 4K screen at 150 % (1280 CSS px), the shell's first window (1440) and a full HD screen, with the rework
+    pill showing, nothing in the top bar overflows or overlaps, and the search box keeps a usable width (150 px; 120 px below 1180, where
+    the brand's word and the live label give way to the mark and the dot)."""
+    from test_ui_harness import app_page
+    r = app_page(tmp_path, _fixture_app(tmp_path), APP_TARGETS, r"""
+await sleep(200);
+const rw = $("#rework"); rw.hidden = false; rw.className = "some"; rw.textContent = "rework 12";
+await sleep(50);
+const bar = $("#topbar");
+extra.over = bar.scrollWidth - bar.clientWidth;
+const boxes = Array.from(bar.children).filter((k) => !k.hidden && getComputedStyle(k).display !== "none").map((k) => [k.id || k.className, k.getBoundingClientRect()]);
+extra.overlap = boxes.filter(([, b], i) => i && b.left < boxes[i - 1][1].right - 0.5).map(([n]) => n);
+extra.out = [...$$("#nav > a"), ...$$("#panes a"), $("#q")].filter((el) => { const b = el.getBoundingClientRect(); return b.right > innerWidth + 0.5 || b.width < 1; }).map((el) => el.textContent || el.id);
+extra.q = Math.round($("#q").getBoundingClientRect().width);
+""", size=(width, 900))
+    assert r["fails"] == [], r["fails"]
+    assert r["over"] <= 0 and r["overlap"] == [] and r["out"] == [] and r["q"] >= (150 if width > 1180 else 120), r

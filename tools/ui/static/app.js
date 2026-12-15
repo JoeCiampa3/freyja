@@ -248,18 +248,27 @@
     el.querySelector("span").textContent = state === "on" ? "live" : state === "off" ? "offline" : "connecting";
   }
   function typing(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
+  // The workbench's panes (workbench brief 1, T2), the bar's second group (#panes), in its order. Each is opened by g plus a letter no other
+  // tab takes; they have no digit. shell: the pane needs the desktop shell, and in a plain browser says so in one line (G-A4). task: the
+  // brief's task that builds the pane, which the pane names until it lands.
+  const PANES = [
+    { name: "cad", label: "CAD", key: "c", task: "T9" },
+    { name: "sim", label: "Sim", key: "s", task: "T8" },
+    { name: "claude", label: "Claude", key: "k", task: "T5", shell: true },
+    { name: "pickers", label: "Pickers", key: "p", task: "T10" },
+  ];
   // Every tab has a key (memo 122): a digit in the bar's order, and g plus a letter. Tools (9, g o) opens its menu.
   const TABKEYS = [["1", "h", "#/home"], ["2", "r", "/roadmap/"], ["3", "t", "#/thread"], ["4", "b", "#/body"], ["5", "l", "#/library/decisions"],
-    ["6", "f", "#/files"], ["7", "a", "#/agents"], ["8", "m", "#/harmonia"], ["9", "o", null]];
+    ["6", "f", "#/files"], ["7", "a", "#/agents"], ["8", "m", "#/harmonia"], ["9", "o", null], ...PANES.map((p) => [null, p.key, "#/" + p.name])];
   function goTab(to) {
     if (to === null) { const m = $("toolsmenu"); m.open = true; const a = m.querySelector("a"); if (a) a.focus(); }
     else if (to.startsWith("/")) location.href = to;
     else location.hash = to;
   }
   function tabTitles() {
-    for (const a of document.querySelectorAll("#nav > a")) {
+    for (const a of document.querySelectorAll("#nav > a, #panes > a")) {
       const k = TABKEYS.find((t) => t[2] === a.getAttribute("href"));
-      if (k) a.title = a.textContent + ": " + k[0] + " or g " + k[1];
+      if (k) a.title = a.textContent + ": " + (k[0] ? k[0] + " or " : "") + "g " + k[1];
     }
     const t = $("toolsmenu") && $("toolsmenu").querySelector("summary");
     if (t) t.title = "Tools: 9 or g o";
@@ -302,6 +311,11 @@
   /* ---------------------------------------------------------------- views */
   const VIEWS = {};
   VIEWS.notfound = (main, r) => add(main, section("sec-notfound", pageHead("No such page", h("span", { class: "mono" }, r.hash || "")), h("p", null, h("a", { href: "#/home" }, "Home"))));
+  for (const p of PANES) {
+    VIEWS[p.name] = (main) => add(main, section("sec-pane sec-" + p.name, pageHead(p.label),
+      p.shell && !DESKTOP ? h("p", { class: "needshell" }, "This tab runs in the workbench's window: start it with python tools/fy workbench.")
+        : h("p", { class: "empty" }, "Not built yet: workbench brief 1, " + p.task + ".")));
+  }
 
   VIEWS.address = async (main, r) => {
     const page = section("sec-address", pageHead("Address", null, h("div", { class: "mono" }, r.address, copyButton(r.address))));
@@ -2144,6 +2158,7 @@
     hidePeek();
     const sec = L.sectionOf(r);
     for (const a of document.querySelectorAll("#nav a")) { if (a.dataset.sec === sec) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    for (const a of document.querySelectorAll("#panes a")) { if (a.dataset.pane === sec) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
     const tm = $("toolsmenu"); if (tm) { tm.open = false; tm.classList.toggle("cur", sec === "tools"); }
     if (r.name === "search") $("q").value = r.q || "";
     const main = $("main");
