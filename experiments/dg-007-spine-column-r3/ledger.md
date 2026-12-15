@@ -13,4 +13,4 @@ Models: Daedalus on Fable 5.2; Opus subagents for scripts, sources and geometry;
 | 4 | P2 third pass: canal discs, front-face stacks, push-pull cages, balanced units; claims draft | canal 8.2 to 12.8 mm against 13.5; front stacks over by 3 to 40 mm; balanced custom units 5.1 to 5.2 deg | 05:54 to 06:35 |
 | 5 | Join pass: one evaluation of the lead column as detailed (`lead_column.py`), slider page, cross-file fixes | no springs 14.01 deg / 37.2 mm; stock that fits 11.07 / 27.9; 954 goal tests pass | 06:35 to 08:13 |
 | 6 | P3 round 1 (Athena, Sonnet): could not rerun, her export drops round 2 files; vendored them under `package/r2/` | 15 upheld, 17 weakened, 0 refuted, 44 untested | 08:13 to 10:31, about 55 min of it stopped at a usage limit |
-| 7 | P3 round 2: reruns work; tie labels fixed, levers added | 29 upheld, 12 weakened, 0 refuted, 36 untested; stopped on budget | 10:31 to 11:10 |
+| 7 | P3 round 2: reruns work; tie labels fixed, levers added | 29 upheld, 12 weakened, 0 refuted, 36 untested; stopped on budget | 10:31 to 10:55 |

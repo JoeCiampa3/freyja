@@ -127,9 +127,9 @@ Daedalus: Fable 5.2. Workers: Opus. Athena: Sonnet, 2 rounds. Times from commits
 |---|---|---|---|
 | P1 explore | 03:23 | 03:58 | 35 |
 | P2 execute | 03:58 | 08:13 | 255 |
-| P3 referee, 2 rounds | 08:13 | 11:10 | 177 |
+| P3 referee, 2 rounds | 08:13 | 10:55 | 162 |
 
-P2 plus P3 took 432 minutes against the ticket's 360, including about 55 minutes stopped at a usage limit and one environment
+P2 plus P3 took 417 minutes against the ticket's 360, including about 55 minutes stopped at a usage limit and one environment
 restart. The loop stopped on budget after round 2 with `fy agents verdicts` still saying "run another round".
 
 ## Athena's final verdicts (round 2, unedited)
