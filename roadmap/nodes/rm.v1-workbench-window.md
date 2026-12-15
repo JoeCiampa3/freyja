@@ -7,5 +7,6 @@ parent: rm.v1-workbench
 estimate_days: 2.0
 done_when:
   type: manual
+signed_off: true
 ---
 The shell (Tauri or Electron; Node and Rust are both installed on the PC) is chosen in chat before this starts. The window owns the server's life: it starts `fy ui` on a free port, passes the launch token, and stops it on close. Manual: Joe signs off after opening it on the PC.
