@@ -2,7 +2,8 @@
 
 Parses package/spine-design-spec.md and package/comparison.md, collects every `C<n>` cited, and checks it against the
 `C<n>:` paragraphs of this round's package/claims.md. A citation written `C<n> of dg-006` is a round 2 claim and is
-checked against experiments/dg-006-spine-column-r2/package/claims.md instead. Offline, no meshes, well under a second.
+checked against round 2's claims.md instead, read from this package's vendored copy package/r2/package/claims.md
+(source experiments/dg-006-spine-column-r2/package/claims.md, sha256 in package/r2/MANIFEST.json). Offline, no meshes, well under a second.
 """
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ from pathlib import Path
 import pytest
 
 PKG = Path(__file__).resolve().parents[1] / "package"
-R2_CLAIMS = Path(__file__).resolve().parents[2] / "dg-006-spine-column-r2" / "package" / "claims.md"
+R2_CLAIMS = PKG / "r2" / "package" / "claims.md"
 DOCS = ("spine-design-spec.md", "comparison.md")
 
 # a claim id: C followed by digits, not part of a longer token (CSXA020, DSC 15.0, 60D, C<n> in prose are fine)

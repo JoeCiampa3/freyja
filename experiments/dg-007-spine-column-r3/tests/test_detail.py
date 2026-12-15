@@ -15,7 +15,7 @@ import pytest
 G = Path(__file__).resolve().parents[1]
 REPO = G.parents[1]
 SCRIPTS = G / "package" / "scripts"
-R2_SCRIPTS = REPO / "experiments" / "dg-006-spine-column-r2" / "package" / "scripts"
+R2_SCRIPTS = G / "package" / "r2" / "package" / "scripts"   # round 2's pinned modules, vendored (package/r2/MANIFEST.json)
 MESHES = G / "inputs" / "meshes"
 DETAIL = G / "package" / "data" / "detail.json"
 

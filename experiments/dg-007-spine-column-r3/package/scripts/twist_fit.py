@@ -25,8 +25,12 @@ Method and tolerances (all [design], chosen before seeing results):
   - rib head contact: rib surface within 3 mm of a vertebra; rib joined to cartilage: within 3 mm of the cartilage mesh;
   - facet region at the joint: within 8 mm of round 2's facet mid point;
   - sleeve: from 3 mm below the lowest bearing to 3 mm above the highest; thin-ring housing: ring width + 3 mm each side; hub 3 mm wall.
-Gates (G4, from the ticket and the brief): inside the skin offset 5 mm (frozen inner envelope); nothing visible behind the spinous and
-transverse envelope; rib clearance >= 1 mm [design]. Departure from the vertebral outline is reported, not gated.
+Fit checks (the reshaped-block reading of G4): inside the skin offset 5 mm (frozen inner envelope); nothing visible behind the spinous
+and transverse envelope; rib clearance >= 1 mm [design]. The ticket's G4 as written ("inside the fitted vertebra outlines on the real
+outline (not diameters), the body, and under the skin over the spinous row") is computed separately in make_choice (gates.G4_as_written):
+departure from the vertebral outline, the shaft outside the vertebral bodies and the reach into the canal are gated there at
+G4_OUTLINE_TOL_MM. Passing the fit checks while failing G4 as written crosses the ticket's Negotiable item "departures from the fitted
+vertebra shapes (cost: visible difference under the skin)"; gates.G4_with_block_reshaped costs it.
 """
 from __future__ import annotations
 
@@ -50,7 +54,8 @@ REPO = G.parents[1]
 MESH = G / "inputs" / "meshes"
 DATA = PKG / "data"
 FIGDIR = PKG / "twist-fit"
-R2_LEVELS = REPO / "experiments" / "dg-006-spine-column-r2" / "package" / "data" / "levels.json"
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2_LEVELS = r2path.R2_DATA / "levels.json"
 CAGE = REPO / "data" / "skeleton" / "cage_cover.json"
 FITOUTS = REPO / "bodyplan" / "fitouts"
 SPLITS = REPO / "bodyplan" / "splits"
@@ -74,6 +79,9 @@ VIS_TOL = 0.5
 CONTACT = 0.5
 SWEEP_SAMPLE = 1.0                     # surface samples for the sweep's gap, mm [design]; voxel overlap catches contact below it
 GAP_CAP = 15.0
+G4_OUTLINE_TOL_MM = 1.0                # [design] G4 as written: a part counts as inside the bone outline / the body within 1 mm, the
+                                       # stated accuracy of the 2.0 mm decimated meshes (fit-tables.md); set after review 1, when the
+                                       # numbers were known; gates.G4_as_written.least_failing_margin_mm shows the verdict does not hinge on it
 ENV_WINDOW = 15.0                      # half-height of the band over which the posterior membrane is spanned, mm [design], ~ half a pitch                         # sweep gaps above 15 mm are reported as 15 (cap; only contact matters)
 HEAD_CONTACT = 3.0
 FACET_R = 8.0
@@ -1732,6 +1740,21 @@ def option_record(design, out, lev, oid, with_ribs=True):
                         "inside_body_mm": sh.get("inside_body_length_mm"), "outside_body_mm": sh.get("outside_body_length_mm"),
                         "breaks_out_of_body_s_mm": sh.get("breaks_out_of_body_s_mm"), "breaks_out_sector": sh.get("breaks_out_sector"),
                         "axial": bd["axial"]}
+        cs = bd["shaft"]["check_steel"]
+        d_, b_ = float(opt["shaft_od_mm"]), float(opt["shaft_bore_mm"])
+        j_ = math.pi / 32 * (d_ ** 4 - b_ ** 4)
+        tf_ = pl["drive"]["factored_torque_nm"]
+        tau_f = tf_ * 1000 * (d_ / 2) / j_
+        comb = math.sqrt(cs["sigma_bend_axial_mpa"] ** 2 + 3 * tau_f ** 2)
+        rec["shaft"].update({
+            "von_mises_label": ("von_mises_mpa is the von Mises stress of the governing load case (largest bend at the joint plane), with that "
+                                "case's own twist only; it is bending plus axial nearly alone"),
+            "bending_axial_mpa": cs["sigma_bend_axial_mpa"], "case_moment_nm": cs["moment_at_plane_nm"], "case_torque_nm": cs["torque_nm"],
+            "case_shear_mpa": cs["tau_mpa"],
+            "factored_twist_nm": tf_, "factored_twist_shear_mpa": tau_f,
+            "von_mises_with_factored_twist_mpa": comb,
+            "von_mises_with_factored_twist_note": ("an upper bound: the governing bend and the factored drive twist taken at once, "
+                                                   "sqrt(sigma^2 + 3 tau^2), tau = T r / J of the hollow shaft")})
         rec["housing"] = {"sleeve_od_mm": opt["sleeve_od_mm"], "material": "6061 milled", "bore_mm": bd["housing_remedy"]["bore_mm"],
                           "maker_fit": "N7 (rotating outer ring load), fetch-summary", "mill_holds_maker_fit": bd["mill"]["mill_holds_n7"],
                           "remedy": bd["housing_remedy"]["chosen"], "alternative": bd["housing_remedy"]["alternative"],
@@ -1757,6 +1780,7 @@ def option_record(design, out, lev, oid, with_ribs=True):
                                                      "dome_key_pom_slot_mpa": v["b_dome_key"]["pom_slot_pressure_mpa"],
                                                      "spring_rod_d_needed_mm": v["c_spring_links"].get("rod_d_needed_mm")}
                                                  for k, v in pl["anti_twist_below"]["levels"].items()}}
+        rec["anti_twist_below"]["pad_check"] = uhmw_pad_check(pl["anti_twist_below"])
     else:
         rec["bearings"] = [{"designation": opt.get("designation", oid), "id_mm": opt["id_mm"], "od_mm": opt["od_mm"], "width_mm": opt["width_mm"],
                             "tag": opt["bearing_tag"]}]
@@ -1769,6 +1793,37 @@ def option_record(design, out, lev, oid, with_ribs=True):
         rec["ribs"] = rib_handling(lo, design, lev, oid)
         rec["costal_margin"] = ch["costal_margin"]
     return rec
+
+
+def uhmw_pad_check(atb):
+    """The facet stop's UHMW pad against the allowables materials.json gives it (review 1, C40). The pad is sized in twist_design.py so
+    that the factored twist force over its square face equals UHMW's ISO 604 2 % strain stress; the 34.8 MPa there (totals
+    a_worst_pressure_mpa) is the bare facet patch at that force, not the pad."""
+    rows = json.loads((DATA / "materials.json").read_text(encoding="utf-8"))["pivot_cup_verdict"]
+    u = next(r for r in rows if r["material"].startswith("uhmw_pe"))
+    lv = atb["levels"]
+    peak = max(v["a_facets"]["force_per_facet_n"] / v["a_facets"]["square_side_needed_mm"]["uhmw"] ** 2 for v in lv.values())
+    walk = max(v["a_facets"]["walking_pressure_on_needed_uhmw_face_mpa"] for v in lv.values())
+    alw = atb["allowables"]
+    out = {"pad_pressure_factored_peak_mpa": peak,
+           "sizing_allowable_mpa": alw["uhmw_2pct_mpa"], "sizing_allowable_tag": "fetch-summary (MC-UHMW, ISO 604 stress at 2 % strain)",
+           "short_term_allow_mpa": u["short_term_allow_mpa"], "short_term_basis": u["short_term_basis"], "short_term_tag": "fetch-summary",
+           "passes_short_term_at_peak": bool(peak <= u["short_term_allow_mpa"]),
+           "long_term_allow_mpa": u["long_term_allow_mpa"], "long_term_basis": u["basis"], "long_term_tag": u["tag"],
+           "pad_pressure_walking_p95_mpa": walk, "passes_long_term_in_walking": bool(walk <= u["long_term_allow_mpa"]),
+           "long_term_margin_in_walking": u["long_term_allow_mpa"] / walk,
+           "ratio_peak_to_long_term": peak / u["long_term_allow_mpa"],
+           "passes_long_term_at_peak": bool(peak <= u["long_term_allow_mpa"]),
+           "bare_facet_patch_pressure_mpa": atb["totals"]["a_worst_pressure_mpa"],
+           "metal_pad_allow_mpa": alw["al_bearing_yield_over_1_5_mpa"], "metal_pad_tag": "fetch-summary (6061 bearing yield / 1.5)",
+           "metal_pad_all_pass": atb["totals"]["a_metal_all_pass"]}
+    out["verdict"] = ("UHMW passes as a stop pad: the factored peak is a short-term load ({:.1f} MPa against {:.2f}), and walking loads it to "
+                      "{:.2f} MPa against its long-term {:.3f} ({}; POM's creep factor, unconservative for UHMW, so that pass rests on a "
+                      "{:.1f} times margin, not on a UHMW creep figure). It fails its long-term limit if the peak twist were held ({:.2f} times): "
+                      "for a held twist the 6061 metal pad of twist_design.json passes ({:.1f} MPa allowed).").format(
+        peak, u["short_term_allow_mpa"], walk, u["long_term_allow_mpa"], u["tag"], u["long_term_allow_mpa"] / walk, peak / u["long_term_allow_mpa"],
+        alw["al_bearing_yield_over_1_5_mpa"])
+    return out
 
 
 def make_choice(design, out):
@@ -1802,15 +1857,63 @@ def make_choice(design, out):
           "note": "the anti-twist pads are screwed (no glue); the only compound is the bearing retainer in the single twist joint's sleeve, "
                   "which is not a per-level assembly: passes on the words, flagged for Joe"}
     fg = rec["fit_gates"]
-    g4 = {"pass": bool(fg["all_pass"]), "criterion": "skin >= 5 mm, not visible behind the spinous/transverse envelope, rib clearance to the "
-                                                    "other piece >= 1 mm over the full sweep (rule 1); departure from the bone outline reported",
-          "values": {k: v.get("value_mm") for k, v in fg.items() if isinstance(v, dict)}}
+    op_ = rec["housing"]["outline_per_part"]
+    canal_ = max(op_.items(), key=lambda kv: kv[1].get("canal_intrusion_mm") or 0.0)
+    tol = G4_OUTLINE_TOL_MM
+    aw_items = {
+        "inside_fitted_vertebra_outline": {"value_mm": rec["departure_from_bone_mm"], "limit_mm": tol,
+                                           "pass": bool(rec["departure_from_bone_mm"] <= tol),
+                                           "what": "largest distance any part stands outside the real bone outline (housing_outline_per_part departure_mm)"},
+        "inside_the_body": {"value_mm": rec["shaft"]["outside_body_mm"], "limit_mm": tol, "pass": bool(rec["shaft"]["outside_body_mm"] <= tol),
+                            "inside_body_mm": rec["shaft"]["inside_body_mm"],
+                            "shaft_length_mm": rec["shaft"]["to_mm"] - rec["shaft"]["from_mm"],
+                            "what": "length of the shaft outside the vertebral bodies"},
+        "clear_of_the_canal": {"value_mm": canal_[1]["canal_intrusion_mm"], "part": canal_[0], "limit_mm": tol,
+                               "pass": bool(canal_[1]["canal_intrusion_mm"] <= tol),
+                               "what": "how far a part reaches into the spinal canal's outline (inside the ring, outside the bone)"},
+        "under_the_skin_over_the_spinous_row": {"value_mm": fg["skin_offset_5mm"]["value_mm"],
+                                                "pass": bool(fg["skin_offset_5mm"]["pass"]
+                                                             and fg["not_visible_behind_spinous_transverse_envelope"]["pass"]),
+                                                "what": "skin clearance >= 5 mm and nothing visible behind the spinous/transverse envelope"}}
+    fails_ = [v["value_mm"] - v["limit_mm"] for v in aw_items.values() if not v["pass"] and "limit_mm" in v]
+    g4_aw = {"pass": all(v["pass"] for v in aw_items.values()), "items": aw_items,
+             "criterion": ("the ticket's G4 as written: 'Inside the fitted vertebra outlines on the real outline (not diameters), the body, "
+                           f"and under the skin over the spinous row'; inside = within {tol:g} mm [design, the meshes' stated accuracy]"),
+             "least_failing_margin_mm": min(fails_) if fails_ else None}
+    g4_rs = {"pass": bool(fg["all_pass"]),
+             "criterion": "skin >= 5 mm, not visible behind the spinous/transverse envelope, rib clearance to the "
+                          "other piece >= 1 mm over the full sweep (rule 1)",
+             "values": {k: v.get("value_mm") for k, v in fg.items() if isinstance(v, dict)},
+             "crosses_negotiable": "departures from the fitted vertebra shapes (cost: visible difference under the skin)",
+             "cost": {"visible_difference_under_skin_from_housing_mm": fg["not_visible_behind_spinous_transverse_envelope"]["value_mm"],
+                      "visible_difference_note": "by the visibility check (posterior raster, 0.5 mm): the housing stands nowhere behind the "
+                                                 "spinous/transverse envelope; the spinous row's sideways step at the joint is the twist's "
+                                                 "own cost, not the block's (open_items.jog)",
+                      "canal_used_mm": canal_[1]["canal_intrusion_mm"],
+                      "canal_note": "the canal is unused in this robot (the wiring runs through the shaft bore)",
+                      "departure_from_bone_mm": rec["departure_from_bone_mm"],
+                      "cage_volume_ml": rec["cage_volume_ml"],
+                      "departure_note": "the departure is inside the cage, under the envelope; the block's reshaped part takes this cage room"},
+             "needs": "Joe's acceptance of the reshaped block (a Negotiable crossing)"}
+    g4 = {"pass": g4_aw["pass"], "reading": "as written (gates.G4_as_written); the reshaped-block reading is gates.G4_with_block_reshaped",
+          "criterion": g4_aw["criterion"]}
     od = design["loads_detail"][best["level"]]["options"][best["option"]]
     g5_items = {"bearing_s0_ge_1_5": rec["s0"] >= 1.5, "bearing_life": od["life"]["passes"], "print_under_sleeve": od["housing"]["print_passes"],
-                "shaft_steel": rec["shaft"]["von_mises_mpa"] <= rec["shaft"]["allow_mpa"] and rec["shaft"]["misalignment_arcmin"] <= 10.0,
+                "shaft_steel": max(rec["shaft"]["von_mises_mpa"], rec["shaft"]["von_mises_with_factored_twist_mpa"]) <= rec["shaft"]["allow_mpa"]
+                and rec["shaft"]["misalignment_arcmin"] <= 10.0,
                 "anti_twist_faces": rec["anti_twist_below"]["recommended"] is not None}
+    btags = sorted({b["tag"] for b in rec["bearings"]})
+    sourced = all(t == "primary" for t in btags)
     g5 = {"pass": all(g5_items.values()), "items": g5_items,
-          "criterion": "every contact, bearing and print within its rating (s0 >= 1.5 on x1.5 loads; print short-term / 1.5)"}
+          "reading": "computed on the ratings available (bearing ratings tagged %s)" % ", ".join(btags),
+          "criterion": "every contact, bearing and print within its rating (s0 >= 1.5 on x1.5 loads; print short-term / 1.5)",
+          "rating_sourced": sourced,
+          "s0_margin_pct": 100 * (1 - 1.5 / rec["s0"])}
+    g5_aw = {"pass": (all(g5_items.values()) if sourced else None),
+             "criterion": "the ticket's G5 as written: every contact, spring and bearing within its sourced rating",
+             "note": ("not shown: the bearing ratings are %s, not read from the maker's table; on them s0 = %.2f against 1.5, so a static "
+                      "rating %.0f %% lower fails" % (", ".join(btags), rec["s0"], 100 * (1 - 1.5 / rec["s0"])))
+                     if not sourced else "ratings read from the maker"}
     stock = all(b["tag"] != "unsourced" for b in rec["bearings"])
     rib9 = [r for r in rec["ribs"] if r["rib"][1:] == "9"]
     rng_full = out["levels"][best["level"]]["range_each_way_deg"]
@@ -1818,22 +1921,34 @@ def make_choice(design, out):
                                                                                      or r["clearance_to_lower_parts_mm"] >= 1.0) for r in rib9)
     spinous_ok = bool(fg["not_visible_behind_spinous_transverse_envelope"]["pass"]) and rec["spinous_cut_mm3"] is not None
     g2_joint = {"pass": None, "note": "G2 is the column's bend gate; for this joint see gates.G2"}
-    promising = {"pass": bool(g1["pass"] and g3["pass"] and g4["pass"] and g5["pass"] and rib9_ok and spinous_ok and stock
-                              and best["frozen_ok"]),
+    rest_ok = bool(g1["pass"] and g3["pass"] and rib9_ok and spinous_ok and stock and best["frozen_ok"])
+    promising = {"pass": bool(rest_ok and g4_aw["pass"] and g5_aw["pass"] is True),
+                 "reading": "as written: G4 as written (gates.G4_as_written) and G5 on sourced ratings (gates.G5_as_written)",
+                 "pass_if_reshaped_block_accepted_and_rating_confirmed": bool(rest_ok and g4_rs["pass"] and g5["pass"]),
+                 "fails_as_written_on": ([k for k, v in (("G4 as written", g4_aw["pass"]), ("G5 on sourced ratings (not shown)", g5_aw["pass"]))
+                                          if v is not True]),
                  "criterion": ("ticket Promising, twist joint: passes G1 to G5 at full range, fits with rib 9 and the spinous row handled, needs "
-                               "only stock bearings; plus the Frozen wording respected. Computed: G1, G3, G4, G5 pass at the full range "
+                               "only stock bearings; plus the Frozen wording respected. As written it needs G4 as written and G5 on sourced "
+                               "ratings; the conditional reading uses G4 with the block reshaped and G5 on the fetch-summary ratings. "
+                               "Computed: G1, G3 at the full range "
                                f"({rng_full:g} deg each way); G2 is the column's bend gate (not applicable to this joint, gates.G2); rib 9 rides "
                                "with the upper piece and clears the lower piece by >= 1 mm over the sweep; the spinous row: the housing is not "
                                "visible and the upper spinous process is cut to clear (spinous_cut_mm3), the step it leaves is visible "
                                "(open_items.jog); bearings tagged fetch-summary or better"),
                  "full_range_each_way_deg": rng_full, "G1_to_G5": {"G1": g1["pass"], "G2": g2_joint["pass"], "G3": g3["pass"], "G4": g4["pass"],
-                                                                   "G5": g5["pass"]},
+                                                                   "G4_with_block_reshaped": g4_rs["pass"], "G5": g5_aw["pass"],
+                                                                   "G5_on_fetch_summary_ratings": g5["pass"]},
                  "rib9_handled": rib9_ok, "rib9": [f"{r['rib']}: {r['handling'][:60]}..." for r in rib9],
                  "spinous_row_handled": spinous_ok, "spinous_cut_mm3": rec["spinous_cut_mm3"],
                  "stock_bearings": stock, "bearing_tag": sorted({b["tag"] for b in rec["bearings"]}),
-                 "rests_on": ("the bearings' static and dynamic ratings are fetch-summary (NSK product pages, package/sources/bearings.md); no "
-                              "maker PDF was read. s0 = %.2f against 1.5 on x1.5 loads: a static rating %.0f %% lower would fail it."
-                              % (rec["s0"], 100 * (1 - 1.5 / rec["s0"])))}
+                 "rests_on": ("not met as written: G4 as written fails (the parts stand %.1f mm outside the bone outline, the shaft is inside "
+                              "the vertebral bodies for %g of its %g mm, the sleeve reaches %.2f mm into the canal); G5 rests on the bearings' "
+                              "static and dynamic ratings, which are fetch-summary (NSK product pages, package/sources/bearings.md; no maker PDF "
+                              "was read): s0 = %.2f against 1.5 on x1.5 loads, so a static rating %.0f %% lower would fail it, and the ticket "
+                              "asks for sourced ratings. Met only if Joe accepts the reshaped block (gates.G4_with_block_reshaped) and the "
+                              "rating is confirmed from the maker's table."
+                              % (rec["departure_from_bone_mm"], rec["shaft"]["inside_body_mm"], rec["shaft"]["to_mm"] - rec["shaft"]["from_mm"],
+                                 canal_[1]["canal_intrusion_mm"], rec["s0"], 100 * (1 - 1.5 / rec["s0"])))}
     sh_dr = design["per_level"][best["level"]]["drive"]["sheaf"]
     op = rec["housing"]["outline_per_part"]
     canal = max(op.items(), key=lambda kv: kv[1].get("canal_intrusion_mm") or 0.0)
@@ -1848,7 +1963,8 @@ def make_choice(design, out):
                                                       "times that rating; the chosen cable's data sheet decides the clamp spacing")},
         "departure_from_bone_outline": {"value_mm": rec["departure_from_bone_mm"],
                                         "where": max(op.items(), key=lambda kv: kv[1].get("departure_mm") or 0.0)[0],
-                                        "note": "inside the cage, under the envelope (G4 reports it, does not gate it)"},
+                                        "note": "inside the cage, under the envelope; fails G4 as written (gates.G4_as_written), costed in "
+                                                "gates.G4_with_block_reshaped"},
         "canal_intrusion": {"value_mm": canal[1]["canal_intrusion_mm"], "part": canal[0],
                             "note": "how far the part reaches into the spinal canal's outline (the canal is empty in this robot; the wiring "
                                     "runs through the shaft bore)"},
@@ -1894,11 +2010,19 @@ def make_choice(design, out):
                                 "and 12 stay with the pelvis side. Accept that the costal margin turns with the chest?",
                     "recommendation": "Yes: the alternative (a joint or flexure that lets a rib front travel 45 to 55 mm) has no counterpart in a "
                                       "human rib cage (rib-sternum angles under 2 deg, Liebsch 2019)."})
+    for_joe.append({"question": (f"G4 as written fails: the housing stands {rec['departure_from_bone_mm']:.1f} mm outside the bone outline, the shaft is "
+                                 f"inside the vertebral bodies for {rec['shaft']['inside_body_mm']:g} of its {shaft_len:g} mm and the sleeve reaches "
+                                 f"{canal[1]['canal_intrusion_mm']:.2f} mm into the canal. Accept a reshaped block at the joint (the Negotiable item "
+                                 "'departures from the fitted vertebra shapes')?"),
+                    "recommendation": (f"Yes: its cost is {fg['not_visible_behind_spinous_transverse_envelope']['value_mm']:g} mm of visible difference "
+                                       f"under the skin from the housing, {rec['cage_volume_ml']:.1f} mL of cage room and the canal, which this robot "
+                                       "does not use. Promising also needs the bearing rating confirmed from the maker's table.")})
     return {"schema": "dg-007-twist-choice/1", "level_rule": LEVEL_RULE, "axis_rule": AXIS_RULE,
             "recommended": rec, "runner_up": runner, "thin_ring": ring,
             "level_table": [{k: v for k, v in r.items()} for r in rows],
             "tilt_check": tilt,
-            "gates": {"G1": g1, "G3": g3, "G4": g4, "G5": g5, "promising": promising, "open_items": open_items,
+            "gates": {"G1": g1, "G3": g3, "G4": g4, "G4_as_written": g4_aw, "G4_with_block_reshaped": g4_rs, "G5": g5, "G5_as_written": g5_aw,
+                      "promising": promising, "open_items": open_items,
                       "G2": {"pass": None, "note": "G2 (no lost motion) is the column's gate, not this joint's: the joint's play is the bearing pair's, "
                                                    "taken out by the preload; the anti-twist facets leave "
                                                    f"{rec['anti_twist_below']['totals']['a_play_each_way_deg']:.2f} deg of twist play each way over the column"}},
@@ -2019,10 +2143,23 @@ def write_tables(res, choice, path):
                  f"{_f(sh['twist_deg_per_mm_each_way'], 2)} deg per mm each way ({_f(sh['twist_deg_per_m_each_way'], 0)} deg per m); clamps "
                  f"{_f(sh['free_length_needed_mm'], 0)} mm apart for a 180 deg per m cable (unsourced).")
     lines += ["", "## Gates (`twist_choice.json gates`)", ""]
-    for k in ("G1", "G3", "G4", "G5", "promising"):
-        lines.append(f"- {k}: {_f(choice['gates'][k]['pass'])}. {choice['gates'][k]['criterion']}")
+    gt = choice["gates"]
+    for k in ("G1", "G3", "G4_as_written", "G4_with_block_reshaped", "G5_as_written", "G5", "promising"):
+        pv = gt[k]["pass"]
+        lines.append(f"- {k}: {'not shown' if pv is None else _f(pv)}. {gt[k]['criterion']}"
+                     + (f" ({gt[k]['reading']})" if gt[k].get("reading") else ""))
+    lines.append("- G4 as written, item by item: " + "; ".join(
+        f"{k.replace('_', ' ')} {_f(v['value_mm'], 2)} mm" + (f" (limit {_f(v['limit_mm'])})" if "limit_mm" in v else "") + f" {_f(v['pass'])}"
+        for k, v in gt["G4_as_written"]["items"].items()) + ".")
+    c = gt["G4_with_block_reshaped"]["cost"]
+    lines.append(f"- G4 with the block reshaped crosses the Negotiable item '{gt['G4_with_block_reshaped']['crosses_negotiable']}'. Cost: visible "
+                 f"difference under the skin from the housing {_f(c['visible_difference_under_skin_from_housing_mm'])} mm; canal used "
+                 f"{_f(c['canal_used_mm'], 2)} mm ({c['canal_note']}); {_f(c['departure_from_bone_mm'])} mm out of the bone outline, inside the cage, "
+                 f"taking {_f(c['cage_volume_ml'])} mL. Needs {gt['G4_with_block_reshaped']['needs']}.")
+    lines.append(f"- G5 as written: {gt['G5_as_written']['note']}.")
     lines.append(f"- G1 sleeve bores: {rec_g1_sleeve(choice['gates'])}.")
-    lines.append(f"- Promising rests on: {choice['gates']['promising']['rests_on']}")
+    lines.append(f"- Promising (as written): {_f(gt['promising']['pass'])}; if the reshaped block is accepted and the rating confirmed: "
+                 f"{_f(gt['promising']['pass_if_reshaped_block_accepted_and_rating_confirmed'])}. {gt['promising']['rests_on']}")
     lines += ["", "## Open items with numbers, not gates (`twist_choice.json gates.open_items`)", ""]
     for k, v in choice["gates"]["open_items"].items():
         lines.append(f"- {k}: {v['note']} (" + ", ".join(f"{kk} {_f(vv, 2)}" for kk, vv in v.items()
@@ -2089,12 +2226,24 @@ def write_readme(res, choice, design, path):
         f"- **Sleeve bores**: {rec_g1_sleeve(g)} [gates.G1.sleeve_bores].",
         f"- **Column below**: kept from twisting by stop faces at the facets with replaceable UHMW pads ({at['recommended']}); up to "
         f"{at['totals']['a_worst_uhmw_side_mm']:.0f} mm square; {at['totals']['a_play_each_way_deg']:.1f} deg of twist play each way over the whole column "
-        f"(round 2's open facets: 6.6 deg) [recommended.anti_twist_below].",
+        f"(round 2's open facets: 6.6 deg) [recommended.anti_twist_below]. Pad: {at['pad_check']['verdict']} The "
+        f"{at['pad_check']['bare_facet_patch_pressure_mpa']:.1f} MPa in the totals is the bare facet patch, not the pad [recommended.anti_twist_below.pad_check].",
+        f"- **Shaft stress**: {rec['shaft']['von_mises_mpa']:.1f} MPa von Mises in the governing bend case (bending and axial "
+        f"{rec['shaft']['bending_axial_mpa']:.1f} MPa, that case's own twist {rec['shaft']['case_torque_nm']:.2f} N m); with the factored drive twist "
+        f"{rec['shaft']['factored_twist_nm']:.1f} N m taken at the same time {rec['shaft']['von_mises_with_factored_twist_mpa']:.1f} MPa; allowed "
+        f"{rec['shaft']['allow_mpa']:.1f} MPa [recommended.shaft].",
         f"- **Gates**: G1 {_f(g['G1']['pass'])}, G2 not this joint's gate (the column's), G3 {_f(g['G3']['pass'])} (flagged), "
-        f"G4 {_f(g['G4']['pass'])}, G5 {_f(g['G5']['pass'])}; the ticket's 'promising' test for a twist joint: {_f(g['promising']['pass'])} "
+        f"G4 as written {_f(g['G4_as_written']['pass'])} (out of the bone outline {g['G4_as_written']['items']['inside_fitted_vertebra_outline']['value_mm']:.1f} mm, "
+        f"shaft outside the bodies {g['G4_as_written']['items']['inside_the_body']['value_mm']:g} mm, into the canal "
+        f"{g['G4_as_written']['items']['clear_of_the_canal']['value_mm']:.2f} mm, each against {G4_OUTLINE_TOL_MM:g} mm), G4 with the block reshaped "
+        f"{_f(g['G4_with_block_reshaped']['pass'])} (crosses the Negotiable item on departures from the vertebra shapes: "
+        f"{g['G4_with_block_reshaped']['cost']['visible_difference_under_skin_from_housing_mm']:g} mm visible difference under the skin from the housing, {g['G4_with_block_reshaped']['cost']['cage_volume_ml']:.1f} mL of cage, the unused canal), "
+        f"G5 as written {'not shown' if g['G5_as_written']['pass'] is None else _f(g['G5_as_written']['pass'])} (G5 on the fetch-summary ratings "
+        f"{_f(g['G5']['pass'])}); the ticket's 'promising' test for a twist joint, as written: {_f(g['promising']['pass'])}; if Joe accepts the "
+        f"reshaped block and the rating is confirmed from the maker's table: {_f(g['promising']['pass_if_reshaped_block_accepted_and_rating_confirmed'])} "
         f"(full range {g['promising']['full_range_each_way_deg']:g} deg, rib 9 {'handled' if g['promising']['rib9_handled'] else 'NOT handled'}, "
         f"spinous row {'handled' if g['promising']['spinous_row_handled'] else 'NOT handled'}, stock bearings "
-        f"{'yes' if g['promising']['stock_bearings'] else 'no'}). It rests on: {g['promising']['rests_on']} [gates].", "",
+        f"{'yes' if g['promising']['stock_bearings'] else 'no'}). {g['promising']['rests_on']} [gates].", "",
         "## The pictures", "",
         "- `recommended.png`: one page. Left the side cut, middle the back at full twist, right the top cut at the upper bearing, with five call-outs.",
         f"- `{tag}_a-side.png`: side cut through the middle of the spine: shaft (blue), bearings (orange), sleeve (green), skin (grey line).",

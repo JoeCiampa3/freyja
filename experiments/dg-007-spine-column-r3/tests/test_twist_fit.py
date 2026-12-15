@@ -62,8 +62,22 @@ def test_choice_contract(choice):
 
 def test_gates_follow_numbers(choice, fit):
     rec = choice["recommended"]
-    g4 = choice["gates"]["G4"]
-    assert g4["pass"] == rec["fit_gates"]["all_pass"]
+    gates = choice["gates"]
+    # the reshaped-block reading is the package's fit gates; G4 itself is the ticket's wording
+    assert gates["G4_with_block_reshaped"]["pass"] == rec["fit_gates"]["all_pass"]
+    aw = gates["G4_as_written"]
+    assert aw["pass"] == all(it["pass"] for it in aw["items"].values())
+    for k in ("inside_fitted_vertebra_outline", "inside_the_body", "clear_of_the_canal"):
+        it = aw["items"][k]
+        assert it["pass"] == (it["value_mm"] <= it["limit_mm"]), k
+    assert aw["items"]["inside_fitted_vertebra_outline"]["value_mm"] == rec["departure_from_bone_mm"]
+    assert gates["G4"]["pass"] == aw["pass"]
+    pr = gates["promising"]
+    if not aw["pass"] or gates["G5_as_written"]["pass"] is not True:
+        assert pr["pass"] is False
+    assert gates["G5_as_written"]["pass"] is (None if not gates["G5"]["rating_sourced"] else gates["G5"]["pass"])
+    sh = rec["shaft"]
+    assert sh["von_mises_with_factored_twist_mpa"] >= sh["von_mises_mpa"] - 1e-9
     fg = rec["fit_gates"]
     assert fg["rib_clearance_other_piece_1mm"]["pass"] == (fg["rib_clearance_other_piece_1mm"]["value_mm"] >= 1.0)
     assert fg["skin_offset_5mm"]["pass"] == (rec["skin_clearance_mm"] >= 5.0)

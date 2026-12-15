@@ -3,8 +3,9 @@ Standard library only. Entry point: python p1_explore.py"""
 import json, math, sys
 from pathlib import Path
 HERE = Path(__file__).resolve()
-R2 = HERE.parents[3] / "dg-006-spine-column-r2" / "package"
-sys.path.insert(0, str(R2 / "scripts"))
+sys.path.insert(0, str(HERE.parent))
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2 = r2path.R2_PKG
 import spinelib as sl  # noqa: E402
 
 lead = sl.load_json(R2 / "data" / "leadcheck.json")["carried"]["B_custom_core"]

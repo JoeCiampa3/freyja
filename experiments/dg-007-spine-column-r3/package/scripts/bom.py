@@ -43,7 +43,9 @@ PKG = HERE.parents[1]
 G = HERE.parents[2]
 REPO = HERE.parents[4]
 DATA = PKG / "data"
-R2 = REPO / "experiments" / "dg-006-spine-column-r2" / "package" / "data"
+sys.path.insert(0, str(HERE.parent))
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2 = r2path.R2_DATA
 
 
 def load(p):
@@ -1147,7 +1149,8 @@ def bom_md(out):
     L.append(f"6. **G1 is {out['gates']['G1']['result'].upper()}** [gates.G1]: {out['gates']['G1']['parts_pass']} of {out['gates']['G1']['parts_checked']} made parts have a route; "
              + ("failing: " + "; ".join(f"{p['part']} ({', '.join(p['failing_features'])})" for p in fails) if fails else "none fails") +
              f". With the design-change remedies accepted it would be {out['gates']['G1']['result_if_design_change_remedies_accepted']} "
-             f"[gates.G1.result_if_design_change_remedies_accepted]; that is Daedalus's ruling, not taken here.")
+             f"[gates.G1.result_if_design_change_remedies_accepted]; that is Daedalus's ruling, not taken here. "
+             f"{out['gates']['G1']['cup_pocket_depth']['note']} [gates.G1.cup_pocket_depth].")
     steps = out["gates"]["G1"]["qualifications_needed"]
     L.append("7. **Qualify first.** " + "; ".join(steps) + " [gates.G1.qualifications_needed].")
     L.append(f"8. **Nothing is turned.** The only round feature that needs a lathe, the shaft's bearing seats, is bought ground; the cartridge rod is a bought shoulder bolt; "
@@ -1359,6 +1362,22 @@ def build():
                         r["g1_ok"] or (r["remedy"] or "").startswith("design change") for r in tol) else "FAIL",
                     "design_change_remedies": [f"{r['part']}: {r['feature']}: {r['remedy']}" for r in tol
                                                if not r["g1_ok"] and (r["remedy"] or "").startswith("design change")]}}
+    # review 1 (C55): the only failing feature rests on a band detail.json calls a guess; both readings computed
+    cl_, _ = capability(I)
+    pd_feat = "cup pocket depth (pivot height)"
+    seat_t = next(t for t in I["detail"]["tolerances"] if t["part"].startswith("cup seat in the lower plate"))
+    pd = {"feature": pd_feat, "class": "position_one_setup", "band_status_in_detail_json": seat_t["status"],
+          "shop_now_mm": cl_["position_one_setup"][0], "after_qualification_mm": cl_["position_one_setup"][1],
+          "qualification": cl_["position_one_setup"][2]}
+    for lab, half in (("0.02", 0.02), ("0.05", 0.05)):
+        v_ = verdict("position_one_setup", half, cl_)[0]
+        others = all(p["g1"] == "pass" or p["failing_features"] == [pd_feat] for p in g1)
+        pd[f"verdict_at_pm_{lab}"] = v_
+        pd[f"g1_result_at_pm_{lab}"] = "pass" if (v_ != "cannot hold" and others) else "FAIL"
+    pd["note"] = (f"G1 fails on a guessed tolerance: the +/-0.02 mm pocket depth band is '{seat_t['status']}' in detail.json "
+                  f"(tolerances[cup seat]); at +/-0.02 G1 is {pd['g1_result_at_pm_0.02']}, at +/-0.05 it is {pd['g1_result_at_pm_0.05']} "
+                  f"(one setup holds +/-{pd['after_qualification_mm']:g} mm after {pd['qualification']}, +/-{pd['shop_now_mm']:g} now)")
+    gates["G1"]["cup_pocket_depth"] = pd
     findings = []
     lv = [t for t in I["detail"]["tolerances"] if t["part"].startswith("tendon tube")][0]
     if "0.05 mm, tighter" in lv["status"]:

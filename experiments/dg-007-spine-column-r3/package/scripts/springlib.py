@@ -64,8 +64,9 @@ from scipy.optimize import brentq
 HERE = Path(__file__).resolve()
 PKG = HERE.parents[1]
 GOAL = PKG.parent
-R2PKG = HERE.parents[3] / "dg-006-spine-column-r2" / "package"
-sys.path.insert(0, str(R2PKG / "scripts"))
+sys.path.insert(0, str(HERE.parent))
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2PKG = r2path.R2_PKG
 
 import spinelib as sl  # noqa: E402
 import column as C  # noqa: E402

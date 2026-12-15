@@ -352,8 +352,8 @@ def human():
     jv = [rng["flex"][i] + rng["ext"][i] for i in range(4)]
     ji = [float(iv["fe_total_deg"][nm]["value"]) for nm in names[:4]]
     why = (f"Why the two differ: V1's junction ranges ({names[0]} to {names[3]}: {min(jv):.1f} to {max(jv):.1f} deg forward plus back) are well "
-           f"below White and Panjabi's representative values ({min(ji):.0f} to {max(ji):.0f} deg), so the in-vivo shares put more of the bend "
-           f"at the junction and less low down.")
+           f"below White and Panjabi's representative values ({min(ji):.0f} to {max(ji):.0f} deg; a compilation, mostly in vitro, split "
+           f"forward/back by an unsourced rule), so the literature shares put more of the bend at the junction and less low down.")
     return {"why": why, "names": names, "invivo": r6(inv["shares"]), "v1": r6(v1), "round2_basis_equals_v1": bool(np.allclose(
         [r2["shares"][a] for a in ("flex", "ext", "lb")], [v1[a] for a in ("flex", "ext", "lb")])),
         "ranges_deg": r6(rng), "tags": tags, "shares_source": inv["source"], "ranges_source": inv.get("ranges_source")}
@@ -1486,7 +1486,7 @@ function drawColumn() {
       : '<span><span class="k" style="border-color:var(--back)"></span>side cables</span>') +
     '<span><span class="k" style="border-color:var(--ink);border-top-style:dashed"></span>dashed cable = slack</span>' +
     '<span><span class="box" style="border-color:var(--bad);background:var(--bad);border-radius:50%"></span>level on its stop</span>';
-  if (st.overlay) lg += '<span><span class="k" style="border-color:var(--human);border-top-style:dashed"></span>human, same total bend (' + (st.basis === "invivo" ? "in-vivo shares" : "round 2 design shares") + ")</span>";
+  if (st.overlay) lg += '<span><span class="k" style="border-color:var(--human);border-top-style:dashed"></span>human, same total bend (' + (st.basis === "invivo" ? "literature shares" : "round 2 design shares") + ")</span>";
   $("legend").innerHTML = lg + '<span class="foot small">Drawing: ' + esc(GEO.kind) + ", to scale.</span>";
 }
 
@@ -1530,7 +1530,7 @@ function barChart(ax) {
       (on ? ' stroke="var(--bad)" stroke-width="3"' : "") + "><title>" + NAMES[i] + " robot " + SV(th) + " deg" + (on ? " (on its stop)" : "") + "</title></rect>";
     if (hl) {
       const hv = o.human[i] * R2D, h1 = X(hv), tg = ax === "fe" ? DATA.human.tags[o.sign >= 0 ? "flex" : "ext"][i] : DATA.human.tags.lb[i];
-      const tip = st.basis === "invivo" ? ("human (in-vivo share " + (o.share[i] * 100).toFixed(1) + " % of the total), tag " + tg.tag + (tg.total ? "; total: " + tg.total.tag : "") + "; " + tg.source + (tg.total ? "; total from " + tg.total.source : ""))
+      const tip = st.basis === "invivo" ? ("human (literature share " + (o.share[i] * 100).toFixed(1) + " % of the total), tag " + tg.tag + (tg.total ? "; total: " + tg.total.tag : "") + "; " + tg.source + (tg.total ? "; total from " + tg.total.source : ""))
         : ("human (round 2 design share " + (o.share[i] * 100).toFixed(1) + " %, from the V1 target ranges)");
       s += '<rect x="' + Math.min(x0, h1) + '" y="' + (y + 23) + '" width="' + Math.max(Math.abs(h1 - x0), 1.5) + '" height="8" rx="2" fill="var(--human)"><title>' + esc(NAMES[i] + " " + SV(hv) + " deg; " + tip) + "</title></rect>";
     }
@@ -1549,7 +1549,7 @@ function barChart(ax) {
 function drawSummary() {
   const ref = DATA.reference, ax = st.view === "side" ? "fe" : "lat", m = out[ax].m;
   const tile = (big, lab, bad) => '<div><div class="big' + (bad ? " bad" : "") + '">' + big + '</div><div class="lab">' + lab + "</div></div>";
-  let h = "<h2>" + (ax === "fe" ? "Forward / back" : "Side bend") + ": robot against the human (" + (st.basis === "invivo" ? "in-vivo shares" : "round 2 design shares") + "), same total</h2>";
+  let h = "<h2>" + (ax === "fe" ? "Forward / back" : "Side bend") + ": robot against the human (" + (st.basis === "invivo" ? "literature shares" : "round 2 design shares") + "), same total</h2>";
   const rb = st.basis === "invivo" ? " (on round 2 design shares; pick that basis to compare like for like)" : "";
   h += '<div class="tile">' + tile(f1(m.redistribution_deg) + " deg", "bend in the wrong place (redistribution)<br>memo 121: 5.4 deg" + rb, m.redistribution_deg >= ref.redistribution_deg) +
     tile(f0(m.chest_shift_mm) + " mm", "chest shift<br>memo 121: 16 mm" + rb, m.chest_shift_mm >= ref.chest_shift_mm) +
@@ -1658,7 +1658,7 @@ PAGE_HTML = r'''<!DOCTYPE html>
       <label class="chk big"><input type="checkbox" id="overlay"> Show the human spine on top</label>
       <label class="sel">Human basis
         <select id="basis">
-          <option value="invivo">in-vivo shares (rom.json)</option>
+          <option value="invivo">literature shares (rom.json: in vivo where it exists; junction forward/back from a mostly in-vitro compilation)</option>
           <option value="v1">round 2 design shares (the V1 target ranges)</option>
         </select>
       </label>

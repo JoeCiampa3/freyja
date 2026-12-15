@@ -52,10 +52,11 @@ HERE = Path(__file__).resolve()
 PKG = HERE.parents[1]
 G = PKG.parent
 REPO = HERE.parents[4]
-R2 = REPO / "experiments" / "dg-006-spine-column-r2" / "package"
+sys.path.insert(0, str(HERE.parent))
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2 = r2path.R2_PKG
 MESH = G / "inputs" / "meshes"
 DATA = PKG / "data"
-sys.path.insert(0, str(R2 / "scripts"))
 import spinelib  # noqa: E402
 
 LEVELS = ["T7/8", "T8/9", "T9/10"]

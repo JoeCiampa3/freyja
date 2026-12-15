@@ -16,6 +16,10 @@
   {
    "question": "Crossing ribs (9 and 10 at T8/9) ride with the chest and are released from the vertebra below: the lower ribs 11 and 12 stay with the pelvis side. Accept that the costal margin turns with the chest?",
    "recommendation": "Yes: the alternative (a joint or flexure that lets a rib front travel 45 to 55 mm) has no counterpart in a human rib cage (rib-sternum angles under 2 deg, Liebsch 2019)."
+  },
+  {
+   "question": "G4 as written fails: the housing stands 10.5 mm outside the bone outline, the shaft is inside the vertebral bodies for 7 of its 77 mm and the sleeve reaches 12.25 mm into the canal. Accept a reshaped block at the joint (the Negotiable item 'departures from the fitted vertebra shapes')?",
+   "recommendation": "Yes: its cost is 0 mm of visible difference under the skin from the housing, 20.8 mL of cage room and the canal, which this robot does not use. Promising also needs the bearing rating confirmed from the maker's table."
   }
  ],
  "gates": {
@@ -50,7 +54,56 @@
    "pass": true
   },
   "G4": {
-   "criterion": "skin >= 5 mm, not visible behind the spinous/transverse envelope, rib clearance to the other piece >= 1 mm over the full sweep (rule 1); departure from the bone outline reported",
+   "criterion": "the ticket's G4 as written: 'Inside the fitted vertebra outlines on the real outline (not diameters), the body, and under the skin over the spinous row'; inside = within 1 mm [design, the meshes' stated accuracy]",
+   "pass": false,
+   "reading": "as written (gates.G4_as_written); the reshaped-block reading is gates.G4_with_block_reshaped"
+  },
+  "G4_as_written": {
+   "criterion": "the ticket's G4 as written: 'Inside the fitted vertebra outlines on the real outline (not diameters), the body, and under the skin over the spinous row'; inside = within 1 mm [design, the meshes' stated accuracy]",
+   "items": {
+    "clear_of_the_canal": {
+     "limit_mm": 1.0,
+     "part": "sleeve",
+     "pass": false,
+     "value_mm": 12.25,
+     "what": "how far a part reaches into the spinal canal's outline (inside the ring, outside the bone)"
+    },
+    "inside_fitted_vertebra_outline": {
+     "limit_mm": 1.0,
+     "pass": false,
+     "value_mm": 10.5,
+     "what": "largest distance any part stands outside the real bone outline (housing_outline_per_part departure_mm)"
+    },
+    "inside_the_body": {
+     "inside_body_mm": 7.0,
+     "limit_mm": 1.0,
+     "pass": false,
+     "shaft_length_mm": 77.0,
+     "value_mm": 70.0,
+     "what": "length of the shaft outside the vertebral bodies"
+    },
+    "under_the_skin_over_the_spinous_row": {
+     "pass": true,
+     "value_mm": 37.0099,
+     "what": "skin clearance >= 5 mm and nothing visible behind the spinous/transverse envelope"
+    }
+   },
+   "least_failing_margin_mm": 9.5,
+   "pass": false
+  },
+  "G4_with_block_reshaped": {
+   "cost": {
+    "cage_volume_ml": 20.7569,
+    "canal_note": "the canal is unused in this robot (the wiring runs through the shaft bore)",
+    "canal_used_mm": 12.25,
+    "departure_from_bone_mm": 10.5,
+    "departure_note": "the departure is inside the cage, under the envelope; the block's reshaped part takes this cage room",
+    "visible_difference_note": "by the visibility check (posterior raster, 0.5 mm): the housing stands nowhere behind the spinous/transverse envelope; the spinous row's sideways step at the joint is the twist's own cost, not the block's (open_items.jog)",
+    "visible_difference_under_skin_from_housing_mm": 0.0
+   },
+   "criterion": "skin >= 5 mm, not visible behind the spinous/transverse envelope, rib clearance to the other piece >= 1 mm over the full sweep (rule 1)",
+   "crosses_negotiable": "departures from the fitted vertebra shapes (cost: visible difference under the skin)",
+   "needs": "Joe's acceptance of the reshaped block (a Negotiable crossing)",
    "pass": true,
    "values": {
     "not_visible_behind_spinous_transverse_envelope": 0.0,
@@ -67,7 +120,15 @@
     "print_under_sleeve": true,
     "shaft_steel": true
    },
-   "pass": true
+   "pass": true,
+   "rating_sourced": false,
+   "reading": "computed on the ratings available (bearing ratings tagged fetch-summary)",
+   "s0_margin_pct": 6.0504
+  },
+  "G5_as_written": {
+   "criterion": "the ticket's G5 as written: every contact, spring and bearing within its sourced rating",
+   "note": "not shown: the bearing ratings are fetch-summary, not read from the maker's table; on them s0 = 1.60 against 1.5, so a static rating 6 % lower fails",
+   "pass": null
   },
   "open_items": {
    "canal_intrusion": {
@@ -76,7 +137,7 @@
     "value_mm": 12.25
    },
    "departure_from_bone_outline": {
-    "note": "inside the cage, under the envelope (G4 reports it, does not gate it)",
+    "note": "inside the cage, under the envelope; fails G4 as written (gates.G4_as_written), costed in gates.G4_with_block_reshaped",
     "value_mm": 10.5,
     "where": "sleeve"
    },
@@ -107,16 +168,24 @@
     "G1": true,
     "G2": null,
     "G3": true,
-    "G4": true,
-    "G5": true
+    "G4": false,
+    "G4_with_block_reshaped": true,
+    "G5": null,
+    "G5_on_fetch_summary_ratings": true
    },
    "bearing_tag": [
     "fetch-summary"
    ],
-   "criterion": "ticket Promising, twist joint: passes G1 to G5 at full range, fits with rib 9 and the spinous row handled, needs only stock bearings; plus the Frozen wording respected. Computed: G1, G3, G4, G5 pass at the full range (30.9 deg each way); G2 is the column's bend gate (not applicable to this joint, gates.G2); rib 9 rides with the upper piece and clears the lower piece by >= 1 mm over the sweep; the spinous row: the housing is not visible and the upper spinous process is cut to clear (spinous_cut_mm3), the step it leaves is visible (open_items.jog); bearings tagged fetch-summary or better",
+   "criterion": "ticket Promising, twist joint: passes G1 to G5 at full range, fits with rib 9 and the spinous row handled, needs only stock bearings; plus the Frozen wording respected. As written it needs G4 as written and G5 on sourced ratings; the conditional reading uses G4 with the block reshaped and G5 on the fetch-summary ratings. Computed: G1, G3 at the full range (30.9 deg each way); G2 is the column's bend gate (not applicable to this joint, gates.G2); rib 9 rides with the upper piece and clears the lower piece by >= 1 mm over the sweep; the spinous row: the housing is not visible and the upper spinous process is cut to clear (spinous_cut_mm3), the step it leaves is visible (open_items.jog); bearings tagged fetch-summary or better",
+   "fails_as_written_on": [
+    "G4 as written",
+    "G5 on sourced ratings (not shown)"
+   ],
    "full_range_each_way_deg": 30.9,
-   "pass": true,
-   "rests_on": "the bearings' static and dynamic ratings are fetch-summary (NSK product pages, package/sources/bearings.md); no maker PDF was read. s0 = 1.60 against 1.5 on x1.5 loads: a static rating 6 % lower would fail it.",
+   "pass": false,
+   "pass_if_reshaped_block_accepted_and_rating_confirmed": true,
+   "reading": "as written: G4 as written (gates.G4_as_written) and G5 on sourced ratings (gates.G5_as_written)",
+   "rests_on": "not met as written: G4 as written fails (the parts stand 10.5 mm outside the bone outline, the shaft is inside the vertebral bodies for 7 of its 77 mm, the sleeve reaches 12.25 mm into the canal); G5 rests on the bearings' static and dynamic ratings, which are fetch-summary (NSK product pages, package/sources/bearings.md; no maker PDF was read): s0 = 1.60 against 1.5 on x1.5 loads, so a static rating 6 % lower would fail it, and the ticket asks for sourced ratings. Met only if Joe accepts the reshaped block (gates.G4_with_block_reshaped) and the rating is confirmed from the maker's table.",
    "rib9": [
     "L9: rides with the upper piece (its front is joined to the costa...",
     "R9: rides with the upper piece (its front is joined to the costa..."
@@ -347,6 +416,28 @@
  "recommended": {
   "anti_twist_below": {
    "first_moving_level": "T9/10",
+   "pad_check": {
+    "bare_facet_patch_pressure_mpa": 34.7622,
+    "long_term_allow_mpa": 3.159,
+    "long_term_basis": "(c) ISO 604 1 % x K_POM (UHMW creeps more than POM: unconservative, so a fail here is robust)",
+    "long_term_margin_in_walking": 5.0993,
+    "long_term_tag": "borrowed",
+    "metal_pad_all_pass": true,
+    "metal_pad_allow_mpa": 257.3333,
+    "metal_pad_tag": "fetch-summary (6061 bearing yield / 1.5)",
+    "pad_pressure_factored_peak_mpa": 10.5001,
+    "pad_pressure_walking_p95_mpa": 0.6195,
+    "passes_long_term_at_peak": false,
+    "passes_long_term_in_walking": true,
+    "passes_short_term_at_peak": true,
+    "ratio_peak_to_long_term": 3.3239,
+    "short_term_allow_mpa": 13.79,
+    "short_term_basis": "MC-UHMW D695 / 1.5",
+    "short_term_tag": "fetch-summary",
+    "sizing_allowable_mpa": 10.5,
+    "sizing_allowable_tag": "fetch-summary (MC-UHMW, ISO 604 stress at 2 % strain)",
+    "verdict": "UHMW passes as a stop pad: the factored peak is a short-term load (10.5 MPa against 13.79), and walking loads it to 0.62 MPa against its long-term 3.159 (borrowed; POM's creep factor, unconservative for UHMW, so that pass rests on a 5.1 times margin, not on a UHMW creep figure). It fails its long-term limit if the peak twist were held (3.32 times): for a held twist the 6061 metal pad of twist_design.json passes (257.3 MPa allowed)."
+   },
    "per_level": {
     "L1/2": {
      "bend_friction_factored_nm": 15.0724,
@@ -851,12 +942,18 @@
     "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
     "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
    },
+   "bending_axial_mpa": 71.4824,
    "bore_mm": 16.0,
    "breaks_out_of_body_s_mm": [
     -11.5,
     64.5
    ],
    "breaks_out_sector": "back",
+   "case_moment_nm": 90.8384,
+   "case_shear_mpa": 0.5202,
+   "case_torque_nm": 1.3281,
+   "factored_twist_nm": 43.9672,
+   "factored_twist_shear_mpa": 17.2201,
    "fit": "g6 or h6 (stationary inner ring load)",
    "from_mm": -12.0,
    "inside_body_mm": 7.0,
@@ -866,7 +963,10 @@
    "outside_body_mm": 70.0,
    "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
    "to_mm": 65.0,
-   "von_mises_mpa": 71.4881
+   "von_mises_label": "von_mises_mpa is the von Mises stress of the governing load case (largest bend at the joint plane), with that case's own twist only; it is bending plus axial nearly alone",
+   "von_mises_mpa": 71.4881,
+   "von_mises_with_factored_twist_mpa": 77.4554,
+   "von_mises_with_factored_twist_note": "an upper bound: the governing bend and the factored drive twist taken at once, sqrt(sigma^2 + 3 tau^2), tau = T r / J of the hollow shaft"
   },
   "skin_clearance_mm": 37.0099,
   "spacing_mm": 45.0,
@@ -878,6 +978,28 @@
  "runner_up": {
   "anti_twist_below": {
    "first_moving_level": "T9/10",
+   "pad_check": {
+    "bare_facet_patch_pressure_mpa": 34.7622,
+    "long_term_allow_mpa": 3.159,
+    "long_term_basis": "(c) ISO 604 1 % x K_POM (UHMW creeps more than POM: unconservative, so a fail here is robust)",
+    "long_term_margin_in_walking": 5.0993,
+    "long_term_tag": "borrowed",
+    "metal_pad_all_pass": true,
+    "metal_pad_allow_mpa": 257.3333,
+    "metal_pad_tag": "fetch-summary (6061 bearing yield / 1.5)",
+    "pad_pressure_factored_peak_mpa": 10.5001,
+    "pad_pressure_walking_p95_mpa": 0.6195,
+    "passes_long_term_at_peak": false,
+    "passes_long_term_in_walking": true,
+    "passes_short_term_at_peak": true,
+    "ratio_peak_to_long_term": 3.3239,
+    "short_term_allow_mpa": 13.79,
+    "short_term_basis": "MC-UHMW D695 / 1.5",
+    "short_term_tag": "fetch-summary",
+    "sizing_allowable_mpa": 10.5,
+    "sizing_allowable_tag": "fetch-summary (MC-UHMW, ISO 604 stress at 2 % strain)",
+    "verdict": "UHMW passes as a stop pad: the factored peak is a short-term load (10.5 MPa against 13.79), and walking loads it to 0.62 MPa against its long-term 3.159 (borrowed; POM's creep factor, unconservative for UHMW, so that pass rests on a 5.1 times margin, not on a UHMW creep figure). It fails its long-term limit if the peak twist were held (3.32 times): for a held twist the 6061 metal pad of twist_design.json passes (257.3 MPa allowed)."
+   },
    "per_level": {
     "L1/2": {
      "bend_friction_factored_nm": 15.0724,
@@ -1420,12 +1542,18 @@
     "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
     "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
    },
+   "bending_axial_mpa": 65.4251,
    "bore_mm": 16.0,
    "breaks_out_of_body_s_mm": [
     -11.5,
     59.5
    ],
    "breaks_out_sector": "right",
+   "case_moment_nm": 83.2102,
+   "case_shear_mpa": 0.9124,
+   "case_torque_nm": 2.3296,
+   "factored_twist_nm": 42.3008,
+   "factored_twist_shear_mpa": 16.5675,
    "fit": "g6 or h6 (stationary inner ring load)",
    "from_mm": -12.0,
    "inside_body_mm": 0.0,
@@ -1435,7 +1563,10 @@
    "outside_body_mm": 72.0,
    "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
    "to_mm": 60.0,
-   "von_mises_mpa": 65.4442
+   "von_mises_label": "von_mises_mpa is the von Mises stress of the governing load case (largest bend at the joint plane), with that case's own twist only; it is bending plus axial nearly alone",
+   "von_mises_mpa": 65.4442,
+   "von_mises_with_factored_twist_mpa": 71.4415,
+   "von_mises_with_factored_twist_note": "an upper bound: the governing bend and the factored drive twist taken at once, sqrt(sigma^2 + 3 tau^2), tau = T r / J of the hollow shaft"
   },
   "skin_clearance_mm": 35.077,
   "spacing_mm": 40.0,

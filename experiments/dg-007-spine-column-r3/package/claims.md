@@ -4,7 +4,7 @@ Numbered claims, one per paragraph, `C<n>:` first. Each names the script in `pac
 
 How to rerun, from the repo root, in this order (runtimes and inputs in `package/README.md`): `p1_explore.py`, `rom.py`, `materials.py`, `springs.py`, `spring_room.py`, `detail.py`, `spring_fit2.py`, `spring_fit3.py`, `twist_design.py`, `twist_fit.py` (or `twist_fit.py --choice-only` from the saved `twist_fit.json`), `bom.py`, `lead_column.py`, `build_spring_model.py`. Tests: `python -m pytest experiments/dg-007-spine-column-r3/tests -q -p no:cacheprovider`.
 
-Names. The lead column is round 2's L2 (B_custom_core): an aluminium dome in a cup at each level, a `16 x 13` mm aluminium tube through each vertebra between aluminium end plates, front levers at 0.57 of the back. Round 2 ran it with a sphere radius of 12 mm, its own levers and preload back 882 / front 1300 / side 300 N, and a ring that does not fit. "As detailed" means this round's version: pivots moved, sphere radius per level, new levers and the J6 preload back 941 / front 1400 / side 300 N (C59). Redistribution is the lower-versus-upper shift of bend in degrees and chest shift the chest's displacement in mm, measured as memo 121's thread did; the reference to beat is 5.4 deg / 16 mm. Two share bases are used: `invivo` (per-level shares from this round's primary range table, `rom.json`) and `round2` (round 2's range shares, which memo 121 used). `T_full` is the spring force at the end of a level's range. Source tags: `primary` (read in the original), `fetch-summary` (read through a summarising fetch tool), `[design]` (a choice), `unsourced` (recalled).
+Names. The lead column is round 2's L2 (B_custom_core): an aluminium dome in a cup at each level, a `16 x 13` mm aluminium tube through each vertebra between aluminium end plates, front levers at 0.57 of the back. Round 2 ran it with a sphere radius of 12 mm, its own levers and preload back 882 / front 1300 / side 300 N, and a ring that does not fit. "As detailed" means this round's version: pivots moved, sphere radius per level, new levers and the J6 preload back 941 / front 1400 / side 300 N (C59). Redistribution is the lower-versus-upper shift of bend in degrees and chest shift the chest's displacement in mm, measured as memo 121's thread did; the reference to beat is 5.4 deg / 16 mm. Two share bases are used. `invivo` is the json key for the literature shares of this round's range table (`rom.json`): in vivo where it exists; the junction forward/back totals (T9/10 to T12/L1) come from a mostly in-vitro compilation (White and Panjabi Table 2-3, representative values, sources not given per value), and every flexion/extension split is unsourced or [design]. The key keeps its name so the scripts that read it do not change (`rom.json` `basis_labels`); in the prose below it is "the literature basis", and a conclusion that compares with the human says which part of the basis it rests on. `round2` is round 2's range shares, which memo 121 used. `T_full` is the spring force at the end of a level's range. Source tags: `primary` (read in the original, and for ranges an in vivo paper's own table), `compilation` (read in full, but a compilation of mostly in vitro values), `fetch-summary` (read through a summarising fetch tool), `[design]` (a choice), `unsourced` (recalled).
 
 Method limits that apply to every claim. First-order statics, one bend axis at a time, small angles, rigid parts except tendons, ring and springs. Friction and spring axial stiffness are absent from the column solver except in the friction sweep (C7). No maker PDF was read: every catalogue row (springs, bearings, plastics, aluminium) is `fetch-summary` or `unsourced`.
 
@@ -22,7 +22,7 @@ check: data/springs.json :: reference.hold_detail.worst_level_error_deg == 3.065
 check: data/springs.json :: constants.reference_redistribution_deg.value == 5.4
 check: data/springs.json :: constants.reference_chest_shift_mm.value == 16
 
-C2: The reference column scores much worse on the in-vivo basis than on round 2's. `springs.py` -> `data/springs.json` `reference.round2_basis`, `reference.invivo_basis`: over all holds the no-spring column's worst case is 5.53 deg / 16.46 mm on round 2's shares (`side lean 60`) and 11.41 deg / 34.03 mm on the in-vivo shares (`side lean 75`). Its worst unloaded share error is 0.0151 on round 2's shares and 0.609 on the in-vivo shares. So the 5.4 deg / 16 mm target was set on a basis that this round's range table replaces, and the same hardware is about twice as far from the human on the new basis. `spring_fit2.py` recomputes the same four numbers (`data/spring_fit2.json` `reference_recomputed`: 5.531 / 16.46 and 11.41 / 34.03).
+C2: The reference column scores much worse on the literature basis than on round 2's. `springs.py` -> `data/springs.json` `reference.round2_basis`, `reference.invivo_basis`: over all holds the no-spring column's worst case is 5.53 deg / 16.46 mm on round 2's shares (`side lean 60`) and 11.41 deg / 34.03 mm on the literature shares (`side lean 75`). Its worst unloaded share error is 0.0151 on round 2's shares and 0.609 on the literature shares. So the 5.4 deg / 16 mm target was set on a basis that this round's range table replaces, and the same hardware is about twice as far from the literature basis. What that rests on: the worst case is a side lean, and side-bend shares are in vivo (Fujimori's and Pearcy and Tibrewal's tables); the forward-back shares at the junction rest on White and Panjabi's mostly in vitro compilation with an unsourced split, so "twice as far from the human" is shown only where the basis is in vivo. `spring_fit2.py` recomputes the same four numbers (`data/spring_fit2.json` `reference_recomputed`: 5.531 / 16.46 and 11.41 / 34.03).
 check: data/springs.json :: reference.round2_basis.worst_redistribution_deg == 5.53
 check: data/springs.json :: reference.round2_basis.worst_chest_shift_mm == 16.46
 check: data/springs.json :: reference.invivo_basis.worst_redistribution_deg == 11.41
@@ -34,7 +34,14 @@ check: data/spring_fit2.json :: reference_recomputed.invivo.worst_chest_shift_mm
 check: data/springs.json :: constants.reference_redistribution_deg.value == 5.4
 check: data/springs.json :: constants.reference_chest_shift_mm.value == 16
 
-C3: The in-vivo basis cannot be met with V1's junction ranges, whatever the springs. `springs.py` -> `data/springs.json` `shares.stop_floor.invivo`: on the in-vivo shares a level reaches its V1 stop early (T11/12 at 0.3967 of the flexion pose), so even a perfect spring set leaves a redistribution floor of 0.95 deg at `forward 45 deg lean`, 3.58 deg at `forward 60 deg lean` and 6.62 deg at `forward 75 deg lean`, and 1.91 deg at full side bend. On round 2's shares every floor is 0.0. The floor at `forward 75 deg lean` alone is above the 5.4 deg target. Clearing it needs wider junction stops, which V1 fixes.
+C3: On the literature basis V1's junction stops set a floor no spring set can clear, but the floor's size is only as good as White and Panjabi's compilation values. `springs.py` -> `data/springs.json` `shares.stop_floor.invivo`: on the literature shares a level reaches its V1 stop early (T11/12 at 0.3967 of the flexion pose), so even a perfect spring set leaves a redistribution floor of 0.95 deg at `forward 45 deg lean`, 3.58 deg at `forward 60 deg lean` and 6.62 deg at `forward 75 deg lean`, and 1.91 deg at full side bend. On round 2's shares every floor is 0.0. The forward floors rest on the junction forward-back totals, which are White and Panjabi Table 2-3's representative values (tag `compilation`: representative values, mostly in vitro, sources not given per value) split 60/40 by an unsourced rule; no in vivo per-level junction forward-back figure is in the folder (`rom.json` `junction_fe_basis.in_vivo_per_level_data_in_folder` false). On the same table's printed limits of range the floor at `forward 75 deg lean` runs from 0.95 deg (low limits) to 11.79 deg (high limits) (`rom.py` -> `junction_fe_basis.bases`). So the floor at 75 deg is above the 5.4 deg target on the representative values (6.62) and on the high limits, and below it on the low limits; the direction (junction stops are tight) holds on every basis tried, its size does not. The side-bend floor (1.91 deg) rests on in vivo shares. Clearing the forward floor needs wider junction stops, which V1 fixes.
+check: data/rom.json :: junction_fe_basis.in_vivo_per_level_data_in_folder == false
+check: data/rom.json :: junction_fe_basis.tag == "compilation"
+check: data/rom.json :: junction_fe_basis.bases.limit_low.stop_floor_forward_deg["forward 75 deg lean"] == 0.95
+check: data/rom.json :: junction_fe_basis.bases.limit_high.stop_floor_forward_deg["forward 75 deg lean"] == 11.79
+check: data/rom.json :: junction_fe_basis.bases.representative.stop_floor_forward_deg["forward 75 deg lean"] == 6.62
+check: data/rom.json :: junction_fe_basis.flex_ext_split.junction == 0.6
+nocheck: 60/40 is the junction flexion share 0.6 and its complement 40; 75 deg is the pose named in the checked key "forward 75 deg lean"
 check: data/springs.json :: shares.stop_floor.invivo.first_stop.flex.least_pose_fraction_where_a_level_meets_its_stop == 0.3967
 check: data/springs.json :: shares.stop_floor.invivo.first_stop.flex.level == "T11/12"
 check: data/springs.json :: shares.stop_floor.invivo.redistribution_floor_deg["forward 45 deg lean"] == 0.95
@@ -189,7 +196,9 @@ check: data/spring_fit3.json :: part2.requirements.1200["L4/5"].energy_flex_j / 
 
 ### Trade (round 2's levers and preload)
 
-C13: No spring setting beats 5.4 deg / 16 mm on the in-vivo basis while passing cables, pivot and nod; on round 2's basis some do. `springs.py` -> `data/springs.json` `verdict`, `trade_curve`: on the in-vivo basis the stiffest A1 setting that passes cables, pivot and nod is `T_full` 1200 N, at 9.47 deg / 29.02 mm; 1600 N gives 8.44 deg / 24.58 mm but fails the cable gate. On round 2's basis A1 at 1600 N gives 4.42 deg / 13.36 mm and A1 with per-level levers at 1600 N 3.28 deg / 11.57 mm, both under the reference. Every setting on the in-vivo basis fails the 25 % unloaded share gate. These are continuous rates that ignore fit (C21 to C25 show they do not fit).
+C13: No spring setting beats 5.4 deg / 16 mm on the literature basis while passing cables, pivot and nod; on round 2's basis some do. `springs.py` -> `data/springs.json` `verdict`, `trade_curve`: on the literature basis the stiffest A1 setting that passes cables, pivot and nod is `T_full` 1200 N, at 9.47 deg / 29.02 mm; 1600 N gives 8.44 deg / 24.58 mm but fails the cable gate. On round 2's basis A1 at 1600 N gives 4.42 deg / 13.36 mm and A1 with per-level levers at 1600 N 3.28 deg / 11.57 mm, both under the reference. Every setting on the literature basis fails the 25 % unloaded share gate. These are continuous rates that ignore fit (C21 to C25 show they do not fit). What the literature-basis verdict rests on: the forward holds' targets at the junction come from White and Panjabi's mostly in vitro compilation with an unsourced split, and the forward stop floor on that basis is itself 0.95 to 11.79 deg over the table's printed limits (C3), so "no setting beats 5.4 / 16 on the literature basis" is not shown for an in vivo junction basis, which the folder does not hold.
+check: data/rom.json :: junction_fe_basis.bases.limit_low.stop_floor_forward_deg["forward 75 deg lean"] == 0.95
+check: data/rom.json :: junction_fe_basis.bases.limit_high.stop_floor_forward_deg["forward 75 deg lean"] == 11.79
 check: data/springs.json :: verdict.any_setting_beats_5_4_deg_16_mm_passing_cable_pivot_nod.invivo == false
 check: data/springs.json :: verdict.any_setting_beats_5_4_deg_16_mm_passing_cable_pivot_nod.round2 == true
 check: data/springs.json :: verdict.limits.invivo.A1.largest_t_full_passing_cable_pivot_nod == 1200
@@ -208,10 +217,12 @@ check: data/springs.json :: constants.reference_redistribution_deg.value == 5.4
 check: data/springs.json :: constants.reference_chest_shift_mm.value == 16
 check: data/springs.json :: trade_curve[3].t_full_n == 1200
 
-C14: The best in-vivo A1 setting passes the hard gates but misses the share gate by a wide margin. `springs.py` -> `data/springs.json` `recommended` (`A1|invivo|1200`): it passes the hard gates (cables, pivot, nod, zero dead band) but its unloaded share error is 0.5511 at T11/12 (gate 0.25), and its worst case is 9.47 deg / 29.02 mm against the in-vivo reference column's 11.41 / 34.03. Its cable factor is 4.06 against the 4.0 bar, a margin of 1.6 %. Nod at the governing load 0.44 deg (bar 3.0), walking 0.72 unsealed and 0.93 sealed (bar 1.0). `promising_here` is false.
+C14: The best A1 setting on the literature basis passes the hard gates but misses the share gate by a wide margin. `springs.py` -> `data/springs.json` `recommended` (`A1|invivo|1200`): it passes the hard gates (cables, pivot, nod, zero dead band) but its unloaded share error is 0.5511 at T11/12 (gate 0.25), and its worst case is 9.47 deg / 29.02 mm against the reference column's 11.41 / 34.03 on the same basis. The share error is worst in forward bend at T11/12 (the side-bend errors, on in vivo shares, are at most 0.0159), a junction level whose share target is White and Panjabi's compilation value split by an unsourced rule (C3), so the size of the miss rests on that part of the basis. Its cable factor is 4.06 against the 4.0 bar, a margin of 1.6 %. Nod at the governing load 0.44 deg (bar 3.0), walking 0.72 unsealed and 0.93 sealed (bar 1.0). `promising_here` is false.
 check: data/springs.json :: recommended.label == "A1|invivo|1200"
 check: data/springs.json :: recommended.passes_hard_gates == true
 check: data/springs.json :: recommended.summary.unloaded_share_worst == 0.5511
+check: data/springs.json :: recommended.summary.unloaded_share_worst_at[1] == "flex"
+check: data/springs.json :: recommended.summary.unloaded_share_by_pose["lb 0.75"] == 0.0159
 check: data/springs.json :: recommended.summary.worst_redistribution_deg == 9.47
 check: data/springs.json :: recommended.summary.worst_chest_shift_mm == 29.02
 check: data/springs.json :: reference.invivo_basis.worst_redistribution_deg == 11.41
@@ -379,7 +390,7 @@ nocheck: which study supersedes is the text of spring_set.json room_sources_note
 
 ### Alternatives (A2 leaf, A3 lever profile and progressive)
 
-C29: A2, a bending leaf, is not a candidate. `springs.py` -> `data/springs.json` `A2`: one glass leaf at 1200 N strains to 1.7 % over the full range against an unsourced 1.5 % static limit (fails); four steel leaves strain 0.62 % against 0.60 % (fails). The 6 leaf variants that pass strain all fail the cables: the best cable factor among them is 0.3991 against 4.0 (two glass leaves: 1.35 % strain, cable factor 0.21, full-side tension on the right tendon 35025 N). The 8 "junction" variants have a 0 mm leaf (at T9/10 to T12/L1 the side pair already gives the whole forward-back target), so they are A1 itself and are listed as not evaluated (`A2.not_evaluated_empty_leaf`).
+C29: A2, a bending leaf, is not shown to work, and its rejection on strain rests on recalled limits. `springs.py` -> `data/springs.json` `A2`: one glass leaf at 1200 N strains to 1.7 % over the full range against an unsourced (recalled) 1.5 % static limit (fails); four steel leaves strain 0.62 % against 0.60 %, also unsourced (fails by a margin smaller than any source would settle). Both strain rejections are on recalled limits, not on a maker's figure. The 6 leaf variants that pass strain all fail the cables: the best cable factor among them is 0.3991 against 4.0 (two glass leaves: 1.35 % strain, cable factor 0.21, full-side tension on the right tendon 35025 N). The 8 "junction" variants have a 0 mm leaf (at T9/10 to T12/L1 the side pair already gives the whole forward-back target), so they are A1 itself and are listed as not evaluated (`A2.not_evaluated_empty_leaf`). Every leaf was sized to carry its level's full share; no leaf sized between the full share and none (a leaf beside A1 springs) was tried, so the cable failures say nothing about a smaller leaf.
 check: data/springs.json :: A2.variants["leaf|invivo|1200|gfrp|1|alone"].leaf_strain_full_range_max == 0.017
 check: data/springs.json :: A2.variants["leaf|invivo|1200|gfrp|1|alone"].leaf_static_limit == 0.015
 check: data/springs.json :: A2.variants["leaf|invivo|1200|gfrp|1|alone"].leaf_strain_pass == false
@@ -475,7 +486,7 @@ check: data/twist_choice.json :: thin_ring.departure_from_bone_mm == 24.25
 check: data/twist_choice.json :: level_table[0].departure_from_bone_mm == 10.5
 nocheck: 6805 is a bearing designation
 
-C36: T8/9 is the chosen level; T9/10 fails the rib gate and crosses the ticket's Frozen wording. `twist_fit.py` -> `data/twist_choice.json` `level_table`: T8/9 ranks first (4 ribs crossing, 41.6 cubic mm of spinous cut, rib gate 1.94 mm); T7/8 second (6 ribs, 107 cubic mm of spinous cut); T9/10 third with a rib gap of 0.23 mm against the 1 mm rule. A joint at T9/10 would also take 6 deg of forward-back bend and 1.6 deg of side bend out of the moving column (`twist_design.json` `t9_10_consequence`).
+C36: T8/9 is the chosen level; T9/10 fails this package's rib rule and its reading of the Frozen wording. `twist_fit.py` -> `data/twist_choice.json` `level_table`: T8/9 ranks first (4 ribs crossing, 41.6 cubic mm of spinous cut, rib gate 1.94 mm); T7/8 second (6 ribs, 107 cubic mm of spinous cut); T9/10 third with a rib gap of 0.23 mm against the 1 mm rule. The 1 mm rib rule is [design], and reading "one joint inside the rigid block, above the bend-tendon anchors" as excluding T9/10 (the first moving level) is this package's reading; the ticket named T9/10 as a candidate, and it was scored on the same metrics. A joint at T9/10 would also take 6 deg of forward-back bend and 1.6 deg of side bend out of the moving column (`twist_design.json` `t9_10_consequence`).
 check: data/twist_choice.json :: level_table[0].level == "T8/9"
 check: data/twist_choice.json :: level_table[0].n_ribs_crossing == 4
 check: data/twist_choice.json :: level_table[0].spinous_cut_mm3 == 41.6
@@ -487,16 +498,18 @@ check: data/twist_choice.json :: level_table[2].fit_gates_pass == false
 check: data/twist_choice.json :: level_table[2].frozen_ok == false
 check: data/twist_design.json :: t9_10_consequence.fe_total_lost_deg == 6
 check: data/twist_design.json :: t9_10_consequence.lb_each_way_lost_deg == 1.6
-nocheck: the 1 mm rib clearance rule is twist_choice.json gates.G4.criterion text
+nocheck: the 1 mm rib clearance rule is twist_choice.json gates.G4_with_block_reshaped.criterion text
 
-C37: The T8/9 shaft leaves the vertebral bodies after 7 of its 77 mm, and the housing enters the canal. `twist_fit.py` -> `data/twist_choice.json` `level_table[0]`, `recommended.housing`: 7.0 mm of the shaft is inside bone and 70.0 mm outside, breaking out at the back. The parts depart 10.5 mm from the bone outline, and the sleeve outline reaches 12.25 mm into the spinal canal's space. G4 passes as worded (not visible, skin clearance 37.0 mm, 18.7 mm under the back envelope) but the ticket's "inside the block" is met only in the sense of not showing. All three are now listed as open items beside the gates (C73).
+C37: The T8/9 shaft leaves the vertebral bodies after 7 of its 77 mm, and the housing enters the canal. `twist_fit.py` -> `data/twist_choice.json` `level_table[0]`, `recommended.housing`: 7.0 mm of the shaft is inside bone and 70.0 mm outside, breaking out at the back. The parts depart 10.5 mm from the bone outline, and the sleeve outline reaches 12.25 mm into the spinal canal's space. So G4 as the ticket writes it ("inside the fitted vertebra outlines on the real outline (not diameters), the body, and under the skin over the spinous row") fails on all three. What passes is the reading with the block reshaped: not visible, skin clearance 37.0 mm, 18.7 mm under the back envelope (C73).
 check: data/twist_choice.json :: level_table[0].shaft_inside_body_mm == 7.0
 check: data/twist_choice.json :: level_table[0].shaft_length_total_mm == 77
 check: data/twist_choice.json :: level_table[0].shaft_outside_body_mm == 70.0
 check: data/twist_choice.json :: level_table[0].shaft_breaks_out_sector == "back"
 check: data/twist_choice.json :: level_table[0].departure_from_bone_mm == 10.5
 check: data/twist_choice.json :: recommended.housing.outline_per_part.sleeve.canal_intrusion_mm == 12.25
-check: data/twist_choice.json :: gates.G4.pass == true
+check: data/twist_choice.json :: gates.G4_as_written.pass == false
+check: data/twist_choice.json :: gates.G4.pass == false
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.pass == true
 check: data/twist_choice.json :: level_table[0].skin_clearance_mm == 37.0
 check: data/twist_choice.json :: level_table[0].under_back_envelope_mm == 18.7
 
@@ -522,7 +535,7 @@ check: data/twist_design.json :: levels["T8/9"].logistics.jog_mm.full == 26.68
 nocheck: the in vivo jog of 2.27 mm at T8/9 is in twist_design_tables.md "Visible jog, ribs"; the 3 mm offset of twist_fit's axis point is in the same table's note (point `ap+3.0`)
 nocheck: 10 deg is the twist angle named in the key jog_10deg_mm
 
-C40: The column below is kept from twisting by facets with UHMW pads; the dome key fails. `twist_fit.py` -> `data/twist_choice.json` `recommended.anti_twist_below.totals`: the facets leave 1.61 deg of twist play each way, with a worst pad pressure of 34.8 MPa on a 9.07 mm UHMW pad side and up to 16.4 N m of friction against bend (0.86 N m in walking). The dome key's POM slot sees 335 MPa (fails), and a third option (rods) leaves 0.60 deg of play on 5.58 mm rods. This round's first pass had recommended the dome key (`twist_design.json` `lower_column_lock_first_pass`), which the full check overturned.
+C40: The column below is kept from twisting by facets with UHMW pads; the dome key fails. `twist_fit.py` -> `data/twist_choice.json` `recommended.anti_twist_below.totals`: the facets leave 1.61 deg of twist play each way and up to 16.4 N m of friction against bend (0.86 N m in walking). The 34.8 MPa in the totals is the bare facet patch at the factored twist, not the pad: each facet is built up to a UHMW pad of up to 9.07 mm square, sized so the factored peak puts 10.5 MPa on it, UHMW's ISO 604 stress at 2 % strain (`fetch-summary`). Checked against `materials.json`'s UHMW allowables (`recommended.anti_twist_below.pad_check`): short-term 13.79 MPa (compressive strength over 1.5, `fetch-summary`) passes at the peak; long-term 3.159 MPa (tag `borrowed`: POM's creep factor, unconservative for UHMW) passes in walking at 0.62 MPa, a margin of 5.1 times that rests on no UHMW creep figure; held at the peak twist the pad would fail it 3.32 times, and for a held twist the 6061 metal pad passes (257.3 MPa allowed, `fetch-summary`). So UHMW is the pad for stops hit in motion; whether the twist is ever held at its peak is open. The dome key's POM slot sees 335 MPa (fails), and a third option (rods) leaves 0.60 deg of play on 5.58 mm rods. This round's first pass had recommended the dome key (`twist_design.json` `lower_column_lock_first_pass`), which the full check overturned.
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.a_play_each_way_deg == 1.61
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.a_worst_pressure_mpa == 34.8
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.a_worst_uhmw_side_mm == 9.07
@@ -532,8 +545,23 @@ check: data/twist_choice.json :: recommended.anti_twist_below.totals.b_worst_pom
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.b_all_pass == false
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.c_play_each_way_deg == 0.60
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.c_worst_rod_d_mm == 5.58
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.bare_facet_patch_pressure_mpa == 34.8
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.pad_pressure_factored_peak_mpa == 10.5
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.sizing_allowable_mpa == 10.5
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.short_term_allow_mpa == 13.79
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.passes_short_term_at_peak == true
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.long_term_allow_mpa == 3.159
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.long_term_tag == "borrowed"
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.pad_pressure_walking_p95_mpa == 0.62
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.long_term_margin_in_walking == 5.1
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.passes_long_term_in_walking == true
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.ratio_peak_to_long_term == 3.32
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.passes_long_term_at_peak == false
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.metal_pad_allow_mpa == 257.3
+check: data/twist_choice.json :: recommended.anti_twist_below.pad_check.metal_pad_all_pass == true
+nocheck: ISO 604 is a standard's name; 2 % strain and 1.5 are the definitions of the two allowables (materials.json uhmw_pe compressive_stress_2pct_mpa, pivot_cup_verdict short_term_basis "D695 / 1.5"); 6061 is the aluminium alloy's name (pad_check.metal_pad_tag)
 
-C41: The drive needs 44.0 N m factored (29.3 N m unfactored) with a stop force of 1759 N at 25 mm. `twist_fit.py` -> `data/twist_choice.json` `recommended.drive`: factored torque 44.0 N m, the unfactored 29.3 times the package's 1.5 [design] (C33); walking p95 only 2.28 N m; the stop at 32.9 deg takes 1759 N at a 25 mm radius. The shaft is a bought hardened steel tube 25 mm across with a 16 mm bore, at 71.5 MPa against 226.7 MPa allowed; misalignment 1.37 arcmin.
+C41: The drive needs 44.0 N m factored (29.3 N m unfactored) with a stop force of 1759 N at 25 mm. `twist_fit.py` -> `data/twist_choice.json` `recommended.drive`: factored torque 44.0 N m, the unfactored 29.3 times the package's 1.5 [design] (C33); walking p95 only 2.28 N m; the stop at 32.9 deg takes 1759 N at a 25 mm radius. The shaft is a bought hardened steel tube 25 mm across with a 16 mm bore; misalignment 1.37 arcmin. Its stress: 71.5 MPa von Mises in the governing load case (the largest bend at the joint plane, 90.8 N m), which is bending and axial (71.5 MPa) with only that case's own 1.33 N m of twist; with the factored drive twist of 44.0 N m taken at the same time (17.2 MPa of shear) the von Mises stress is 77.5 MPa. Both are against 226.7 MPa allowed, and G5's shaft item uses the larger.
 check: data/twist_choice.json :: recommended.drive.factored_torque_nm == 44.0
 check: data/twist_choice.json :: recommended.drive.unfactored_torque_nm == 29.3
 check: data/twist_choice.json :: recommended.drive.factor_applied == 1.5
@@ -544,6 +572,13 @@ check: data/twist_choice.json :: recommended.drive.stop_radius_mm == 25
 check: data/twist_choice.json :: recommended.shaft.od_mm == 25
 check: data/twist_choice.json :: recommended.shaft.bore_mm == 16
 check: data/twist_choice.json :: recommended.shaft.von_mises_mpa == 71.5
+check: data/twist_choice.json :: recommended.shaft.bending_axial_mpa == 71.5
+check: data/twist_choice.json :: recommended.shaft.case_moment_nm == 90.8
+check: data/twist_choice.json :: recommended.shaft.case_torque_nm == 1.33
+check: data/twist_choice.json :: recommended.shaft.factored_twist_nm == 44.0
+check: data/twist_choice.json :: recommended.shaft.factored_twist_shear_mpa == 17.2
+check: data/twist_choice.json :: recommended.shaft.von_mises_with_factored_twist_mpa == 77.5
+check: data/twist_choice.json :: gates.G5.items.shaft_steel == true
 check: data/twist_choice.json :: recommended.shaft.allow_mpa == 226.7
 check: data/twist_choice.json :: recommended.shaft.misalignment_arcmin == 1.37
 
@@ -639,7 +674,7 @@ check: data/spring_fit2.json :: evaluations["plus_32_40|best_fit|1200|no_breakaw
 check: data/materials.json :: pivot_cup_verdict[1].long_term_allow_mpa / 9.6 - 1 == 0.16
 nocheck: load_case.source reads "lead's brief (round 2 leadcheck)"; ISO 604 is a standard's name
 
-C49: The cup material moves to Ertalyte TX (PET-P), on borrowed and recalled numbers. `bom.py` -> `data/bom.json` `meta.cup_material`, `materials.py` -> `data/materials.json`: the rule [design] takes the first of POM-C, Ertalyte TX and bearing PEEK whose worst long-term allowable covers 11.53 MPa; POM-C's worst is 11.18 (fails), Ertalyte TX 15.07 (passes, ratio 0.64 at 9.6 MPa) and is chosen. Its allowable is POM's ISO 604 route scaled to PET-P (tag `borrowed`), and the claim that PET-P creeps less than POM is unsourced. Against the springs' +58 % allowance it is at 1.007 (fails by a hair), but that allowance overstates the standing load (C48). Wear on a steel counterface is 16.1 um per million cycles for PET-P against 361.9 for POM-C (`pivot_cup_sliding`, derived from fetch-summary).
+C49: The cup material moves to Ertalyte TX (PET-P), on borrowed and recalled numbers. `bom.py` -> `data/bom.json` `meta.cup_material`, `materials.py` -> `data/materials.json`: the rule [design] takes the first of POM-C, Ertalyte TX and bearing PEEK whose worst long-term allowable covers 11.53 MPa; POM-C's worst is 11.18 (fails), Ertalyte TX 15.07 (passes, ratio 0.64 at 9.6 MPa) and is chosen. Its allowable is POM's ISO 604 route scaled to PET-P (tag `borrowed`), and the claim that PET-P creeps less than POM is unsourced. So the move is not made on a sourced limit: the ticket's G5 asks for the print's and every contact's sourced long-term strength, and no cup candidate has one here (POM-C's two routes are `fetch-summary` with a derived creep factor, C47), so G5's pivot item as written is not shown for any cup; "passes on the chosen cup" (C62, C72) is a pass on borrowed numbers. Against the springs' +58 % allowance it is at 1.007 (fails by a hair), but that allowance overstates the standing load (C48). Wear on a steel counterface is 16.1 um per million cycles for PET-P against 361.9 for POM-C (`pivot_cup_sliding`, derived from fetch-summary).
 check: data/bom.json :: meta.cup_material.chosen == "PET-P (Ertalyte TX)"
 check: data/bom.json :: meta.cup_material.largest_standing_mpa == 11.53
 check: data/bom.json :: meta.cup_material.candidates[0].long_term_allow_mpa_worst == 11.18
@@ -708,7 +743,7 @@ check: data/detail.json :: sheaf.chosen["10"].pivot_pressure.standing_mpa == 11.
 check: data/detail.json :: sheaf.rule_per_d == 8
 nocheck: 10 and 12 mm are the sheaf diameters the keys are named for
 
-C55: G1 fails on one feature: the cup pocket depth. `bom.py` -> `data/bom.json` `gates.G1`: of 31 parts checked 30 have a route on Joe's equipment (the facet pads are faced on the DMC2); the cup plate's pocket depth at plus or minus 0.02 mm (a guess in `detail.json`) cannot be held in one setup. Widening it to 0.05 mm would pass, but that is a design change not made here. 14 of 40 feature rows wait on a qualification, across 8 named qualifications, one of them the sleeve's coaxiality across a flip (C43).
+C55: G1 fails on one feature, the cup pocket depth, and that failure rests on a guessed tolerance. `bom.py` -> `data/bom.json` `gates.G1`, `gates.G1.cup_pocket_depth`: of 31 parts checked 30 have a route on Joe's equipment (the facet pads are faced on the DMC2); the cup plate's pocket depth at plus or minus 0.02 mm cannot be held in one setup (the shop holds plus or minus 0.05 mm now and 0.025 mm after adr-0022 T1). That band's status in `detail.json` is "guess". Both readings computed: at plus or minus 0.02 mm G1 is FAIL; at plus or minus 0.05 mm the feature holds today and G1 passes. Choosing the band is a design change not made here. 14 of 40 feature rows wait on a qualification, across 8 named qualifications, one of them the sleeve's coaxiality across a flip (C43).
 check: data/bom.json :: gates.G1.result == "FAIL"
 check: data/bom.json :: gates.G1.parts_checked == 31
 check: data/bom.json :: gates.G1.parts_pass == 30
@@ -717,7 +752,14 @@ check: data/bom.json :: gates.G1.result_if_design_change_remedies_accepted == "p
 check: data/bom.json :: gates.G1.rows_waiting_on_qualification == 14
 check: data/bom.json :: gates.G1.rows == 40
 check: len(data/bom.json :: gates.G1.qualifications_needed) == 8
-nocheck: 0.02 and 0.05 mm are in gates.G1.design_change_remedies text
+check: data/bom.json :: gates.G1.cup_pocket_depth.band_status_in_detail_json == "guess"
+check: data/bom.json :: gates.G1.cup_pocket_depth.shop_now_mm == 0.05
+check: data/bom.json :: gates.G1.cup_pocket_depth.after_qualification_mm == 0.025
+check: data/bom.json :: gates.G1.cup_pocket_depth["verdict_at_pm_0.02"] == "cannot hold"
+check: data/bom.json :: gates.G1.cup_pocket_depth["g1_result_at_pm_0.02"] == "FAIL"
+check: data/bom.json :: gates.G1.cup_pocket_depth["verdict_at_pm_0.05"] == "holds"
+check: data/bom.json :: gates.G1.cup_pocket_depth["g1_result_at_pm_0.05"] == "pass"
+nocheck: 0.02 and 0.05 mm are the two bands named in the keys g1_result_at_pm_0.02 and g1_result_at_pm_0.05
 
 C56: The tendon tube positions need about plus or minus 0.256 mm, not 0.05 mm. `detail.py` -> `data/detail.json` `tolerances[3]`: the 0.57 lever match holds the 0.4 mm budget with tube positions within 0.256 mm if every error runs one way, or 0.647 mm if the errors are random (root-sum-square). A print at plus or minus 0.2 mm [guess, unsourced] gives 0.313 mm worst mismatch and 0.124 mm root-sum-square, inside 0.4 (`pass_print_guess` true). The status line had said 0.05 mm; it is now computed from these numbers.
 check: data/detail.json :: tolerances[3].numbers.e_worst_mm == 0.256
@@ -968,15 +1010,19 @@ check: data/rom.json :: ar_t1_s1.twist_joint_needs_each_way_deg[0] == 15.8
 check: data/rom.json :: ar_t1_s1.twist_joint_needs_each_way_deg[1] == 17.8
 nocheck: Fujimori 2012 is a citation
 
-C65: The rigid block T1-T9 gives up a large share of human motion. `rom.py` -> `data/rom.json` `zones["T1-T9 (rigid block)"]`: 37 deg of forward-back bend (26.7 % of T1-S1), 9.9 deg of side bend each way (26.2 %) and 14.3 deg of twist each way (52.2 %). The twist joint returns the twist; the bend is not returned.
+C65: The rigid block T1-T9 gives up a large share of human motion; the bend figure rests on a compilation, the side bend and twist on in vivo data. `rom.py` -> `data/rom.json` `zones["T1-T9 (rigid block)"]`: 37 deg of forward-back bend (26.7 % of T1-S1), 9.9 deg of side bend each way (26.2 %) and 14.3 deg of twist each way (52.2 %). The forward-back figure sums White and Panjabi Table 2-3's representative values (tag `compilation`: representative values, mostly in vitro, sources not given per value); no in vivo per-level thoracic forward-back figure is in the folder. Side bend (Fujimori's side-bend table) and twist (Fujimori's twist table) are in vivo, supine. The twist joint returns the twist; the bend is not returned.
 check: data/rom.json :: zones["T1-T9 (rigid block)"].fe_total_deg.given_up == 37
 check: data/rom.json :: zones["T1-T9 (rigid block)"].fe_total_deg.given_up_pct_of_t1_s1 == 26.7
 check: data/rom.json :: zones["T1-T9 (rigid block)"].lb_each_way_deg.given_up == 9.9
 check: data/rom.json :: zones["T1-T9 (rigid block)"].lb_each_way_deg.given_up_pct_of_t1_s1 == 26.2
 check: data/rom.json :: zones["T1-T9 (rigid block)"].ar_each_way_deg.given_up == 14.3
 check: data/rom.json :: zones["T1-T9 (rigid block)"].ar_each_way_deg.given_up_pct_of_t1_s1 == 52.2
+check: data/rom.json :: zones["T1-T9 (rigid block)"].fe_total_deg.tags[0] == "compilation"
+check: data/rom.json :: zones["T1-T9 (rigid block)"].lb_each_way_deg.tags[0] == "primary"
+check: data/rom.json :: zones["T1-T9 (rigid block)"].ar_each_way_deg.tags[0] == "primary"
+check: data/rom.json :: junction_fe_basis.in_vivo_per_level_data_in_folder == false
 
-C66: Round 2's range targets differ from the primary sources by more than 25 % in 14 of 37 rows. `rom.py` -> `data/rom.json` `differences_from_round2`: round 2's junction forward-back totals are 45 % (T9/10), 60 % (T10/11), 68.3 % (T11/12) and 65 % (T12/L1) under the primary figure; its lumbar side bend is 43.3 % over at L4/5 and 73.3 % over at L5/S1. The T9/10 primary forward-back total is 6 deg (`primary`). These are the junction ranges whose stops set the floor in C3.
+C66: Round 2's range targets differ from this round's literature values by more than 25 % in 14 of 37 rows. `rom.py` -> `data/rom.json` `differences_from_round2`: round 2's junction forward-back totals are 45 % (T9/10), 60 % (T10/11), 68.3 % (T11/12) and 65 % (T12/L1) under White and Panjabi Table 2-3's representative values, a compilation (tag `compilation`: representative values, mostly in vitro, sources not given per value), not an in vivo measurement; round 2's own junction figures (Morita) are `fetch-summary`, so at the junction neither side is in vivo data read in the original. Its lumbar side bend is 43.3 % over at L4/5 and 73.3 % over at L5/S1, against in vivo values (`primary`, Pearcy and Tibrewal). The T9/10 forward-back total is 6 deg (`compilation`). These are the junction ranges whose stops set the floor in C3.
 check: len(data/rom.json :: differences_from_round2) == 37
 check: data/rom.json :: differences_from_round2[0].pct == -45.0
 check: data/rom.json :: differences_from_round2[3].pct == -60.0
@@ -985,7 +1031,10 @@ check: data/rom.json :: differences_from_round2[9].pct == -65.0
 check: data/rom.json :: differences_from_round2[28].pct == 43.3
 check: data/rom.json :: differences_from_round2[33].pct == 73.3
 check: data/rom.json :: in_vivo.fe_total_deg["T9/10"].value == 6
-check: data/rom.json :: in_vivo.fe_total_deg["T9/10"].tag == "primary"
+check: data/rom.json :: in_vivo.fe_total_deg["T9/10"].tag == "compilation"
+check: data/rom.json :: differences_from_round2[0].literature_tag == "compilation"
+check: data/rom.json :: differences_from_round2[28].literature_tag == "primary"
+check: data/rom.json :: v1_target.fe_total_deg["T9/10"].tag == "fetch-summary"
 nocheck: 14 is the count of over_25pct true in differences_from_round2 (counted by test reading, not a stored key); 25 % is the differences_rule threshold
 
 C67: V1 covers walking side bend but not walking twist on its free levels. `rom.py` -> `data/rom.json` `walking.v1`: the three free levels give 12.6 deg of side bend each way against the gait model's 8.92 deg p95 (covers); they give 4.0 deg of twist each way (7.6 high) against 12.68 to 13.87 deg in the model (does not cover). So the walking twist the model asks for needs the twist joint, not only the free levels. Human thorax-pelvis twist in walking is 7.65 deg each way at 1.4 m/s (`fetch-summary`); `rom-table.md` prints the same 7.65.
@@ -1036,7 +1085,8 @@ check: data/spring_catalogue.json :: n_rows == 164
 check: data/bearing_catalogue.json :: deep_groove[2].tag == "fetch-summary"
 nocheck: HTTP 403 and the host list are from sources/bearings.md, springs.md and materials.md
 
-C70: Every verdict above that depends on an input tagged other than primary, by topic. Springs: every rate, free length, solid height and price (`fetch-summary`); spring life at `10^7` cycles (not read: G5 spring life not shown); glass and steel leaf strain limits (`unsourced`, recalled). Pivot: POM long-term 10 MPa (round 2, [design, unsourced]); POM-C 11.18 / 11.66 MPa (`fetch-summary` plus derived creep factor 0.486); Ertalyte TX and PEEK allowables (`borrowed` from POM's route); wear rates (derived from fetch-summary, steel counterface, not anodised aluminium); peak limit 100 / 1.5 MPa (`unsourced`). Aluminium: 6061 typical yield 276 MPa (`fetch-summary`, not for design) and minimum 240 MPa (`unsourced`), which now sets the end plate thickness (C51). Cable: 4 mm 7x19 break load 8.34 kN (`fetch-summary`). Twist: `6805` ratings (`fetch-summary`), on which the joint's Promising result rests (C75), the housing fit table (`fetch-summary`), ISO 286 deviations and the shaft fit (`unsourced`), the hollow shaft's bore (16 mm [design]), the thin-section moment rule (`unsourced`), the cable twist rating 180 deg per m (`unsourced`), walking thorax-pelvis twist 7.2 to 7.65 deg (`fetch-summary`). Range: lumbar forward-back split (`fetch-summary` V1 target) and T1-T9 extension (`unsourced`).
+C70: Every verdict above that depends on an input tagged other than primary, by topic. Springs: every rate, free length, solid height and price (`fetch-summary`); spring life at `10^7` cycles (not read: G5 spring life not shown); glass and steel leaf strain limits (`unsourced`, recalled). Pivot: POM long-term 10 MPa (round 2, [design, unsourced]); POM-C 11.18 / 11.66 MPa (`fetch-summary` plus derived creep factor 0.486); Ertalyte TX and PEEK allowables (`borrowed` from POM's route); wear rates (derived from fetch-summary, steel counterface, not anodised aluminium); peak limit 100 / 1.5 MPa (`unsourced`). Aluminium: 6061 typical yield 276 MPa (`fetch-summary`, not for design) and minimum 240 MPa (`unsourced`), which now sets the end plate thickness (C51). Cable: 4 mm 7x19 break load 8.34 kN (`fetch-summary`). Twist: `6805` ratings (`fetch-summary`), on which the joint's Promising result rests (C75), the housing fit table (`fetch-summary`), ISO 286 deviations and the shaft fit (`unsourced`), the hollow shaft's bore (16 mm [design]), the thin-section moment rule (`unsourced`), the cable twist rating 180 deg per m (`unsourced`), walking thorax-pelvis twist 7.2 to 7.65 deg (`fetch-summary`). Range: thoracic forward-back totals T1/2 to T12/L1, the junction included (`compilation`, White and Panjabi Table 2-3, mostly in vitro), on which the literature basis's junction shares, the stop floor (C3) and the rigid block's forward-back loss (C65) rest; every flexion/extension split (lumbar: round 2's shares, `unsourced`; thoracic: 60/40 [design]); lumbar forward-back split (`fetch-summary` V1 target) and T1-T9 extension (`unsourced`).
+nocheck: 60/40 is the thoracic flexion share 0.6 and its complement (rom.json junction_fe_basis.flex_ext_split.junction)
 check: data/materials.json :: k_pom.value == 0.486
 check: data/materials.json :: cable.steel_7x19.mbl_kn["4.0"] == 8.34
 check: data/materials.json :: materials.al_6061_t6.yield_mpa.value == 276
@@ -1058,7 +1108,7 @@ nocheck: citation years Morita 2013, Fujii 2007, Huthwelker 2023, Luu 2021, Pear
 
 ## Gates and the Promising tests
 
-C72: The lead column as detailed fails the ticket's gates in both buildable cases; the gates are computed in `lead_column.py` -> `data/lead_column.json` `cases.<case>.gates`. G1: FAIL on the cup pocket depth (C55). G2: dead band 3.815 deg without springs and 0.07777 deg with the stock set, against the `1e-6` deg bar inside memo 123's signed bound; only the ring (0.0) passes. G3: pass (no glue per level). G4: FAIL in every case on the canal (gap -1.17 mm), the spinous stop pads over the back bosses (8 of 9 levels, up to 2.09 mm) and the tendon bosses (17.9 mm out against 10); with the stock set, 4 levels have no spring unit that fits. G5: FAIL on the cable bend radius (5 mouths); with the stock set also on spring life (not shown). Pivot pressure passes on the chosen PET-P cup (C62). Nod fails without springs and with the stock set (C61).
+C72: The lead column as detailed fails the ticket's gates in both buildable cases; the gates are computed in `lead_column.py` -> `data/lead_column.json` `cases.<case>.gates`. G1: FAIL on the cup pocket depth (C55). G2: dead band 3.815 deg without springs and 0.07777 deg with the stock set, against the `1e-6` deg bar inside memo 123's signed bound; only the ring (0.0) passes. G3: pass (no glue per level). G4: FAIL in every case on the canal (gap -1.17 mm), the spinous stop pads over the back bosses (8 of 9 levels, up to 2.09 mm) and the tendon bosses (17.9 mm out against 10); with the stock set, 4 levels have no spring unit that fits. G5: FAIL on the cable bend radius (5 mouths); with the stock set also on spring life (not shown). Pivot pressure passes on the chosen PET-P cup (C62), on a `borrowed` allowable. Nod fails without springs and with the stock set (C61). Where the computed gates are narrower than the ticket's text (none of these turns a fail into a pass, since G4 and G5 fail anyway): G4's tendon-boss item allows a boss up to 10 mm outside the bone (a [design] route allowance) where the ticket says inside the fitted outline, and no skin check is computed for the column's own parts; G5's items are checked against ratings that are not sourced as the ticket asks (cable break load `fetch-summary`, cup allowables `fetch-summary` or `borrowed`, end-plate minimum yield `unsourced`, print limits round 2's `fetch-summary`, UHMW stop pads `fetch-summary`), so a G5 item that passes here passes on those ratings, not on sourced ones.
 check: data/bom.json :: gates.G1.result == "FAIL"
 check: data/lead_column.json :: cases.no_springs.gates.G2.value_deg == 3.815
 check: data/lead_column.json :: cases.no_springs.gates.G2.pass == false
@@ -1084,30 +1134,45 @@ check: data/lead_column.json :: cases.stock_that_fits.gates.G5.failing[1] == "sp
 check: data/lead_column.json :: cases.stock_that_fits.gates.G5.cups_passing[0] == "PET-P Ertalyte TX"
 check: data/lead_column.json :: cases.no_springs.gates.nod.pass == false
 check: data/lead_column.json :: cases.stock_that_fits.gates.nod.pass == false
+check: data/materials.json :: pivot_cup_verdict[4].tag == "borrowed"
 
-C73: The twist joint's own gates, computed with the items the earlier "all pass" left out. `twist_fit.py` -> `data/twist_choice.json` `gates`: G1 pass, with the sleeve's two seats cut from both ends (55.0 mm against a 40 mm reach) and their coaxiality waiting on adr-0022 T3 (C43); G2 null (the column's gate; the facets leave 1.61 deg of play); G3 pass on the words (one retainer compound in one sleeve); G4 pass (skin 37.0 mm, not visible behind the spinous envelope, rib clearance 1.94 mm); G5 pass (bearing static factor 1.60 on fetch-summary ratings). Open items listed beside the gates, with numbers and not gated: the wiring twist rate, 427 deg per m against a recalled 180 deg per m (clamps 182.8 mm apart would meet it); 10.5 mm of departure from the bone outline; 12.25 mm into the canal outline; the shaft inside the vertebral bodies for 7.0 of its 77 mm; the spinous row's jog, 26.82 mm at full twist and 9.03 mm at 10 deg. The `open` list has 8 items.
+C73: The twist joint's own gates, computed with the items the earlier "all pass" left out. `twist_fit.py` -> `data/twist_choice.json` `gates`: G1 pass, with the sleeve's two seats cut from both ends (55.0 mm against a 40 mm reach) and their coaxiality waiting on adr-0022 T3 (C43); G2 null (the column's gate; the facets leave 1.61 deg of play); G3 pass on the words (one retainer compound in one sleeve). G4 as the ticket writes it ("Inside the fitted vertebra outlines on the real outline (not diameters), the body, and under the skin over the spinous row"; `gates.G4_as_written`, inside = within 1 mm [design], the meshes' stated accuracy): FAIL, because the housing stands 10.5 mm outside the bone outline, the shaft is outside the vertebral bodies for 70.0 of its 77 mm (inside for 7.0) and the sleeve reaches 12.25 mm into the canal; the least failing margin is 9.5 mm, so the 1 mm choice does not decide it; only "under the skin" passes (skin 37.0 mm). G4 with the block reshaped (`gates.G4_with_block_reshaped`): pass on skin (37.0 mm), visibility behind the spinous/transverse envelope and rib clearance (1.94 mm). That reading crosses the ticket's Negotiable item "departures from the fitted vertebra shapes (cost: visible difference under the skin)"; its cost: 0.0 mm of visible difference under the skin from the housing by the visibility check, the canal (unused in this robot; the wiring runs through the shaft bore), and 20.8 mL of cage room inside the cage. It needs Joe's acceptance. G5 as written ("within its sourced rating"): not shown (null), because the bearing ratings are `fetch-summary`; on them G5 passes (static factor 1.60 against 1.5, so a rating 6 % lower fails; shaft 77.5 MPa against 226.7 with the factored twist, C41). Open items listed beside the gates, with numbers and not gated: the wiring twist rate, 427 deg per m against a recalled 180 deg per m (clamps 182.8 mm apart would meet it); the spinous row's jog, 26.82 mm at full twist and 9.03 mm at 10 deg. The `open` list has 8 items.
 check: data/twist_choice.json :: gates.G1.pass == true
 check: data/twist_choice.json :: gates.G1.sleeve_bores.seats_end_to_end_mm == 55.0
 check: data/twist_choice.json :: gates.G1.sleeve_bores.pocket_reach_mm == 40
 check: data/twist_choice.json :: gates.G2.pass == null
 check: data/twist_choice.json :: recommended.anti_twist_below.totals.a_play_each_way_deg == 1.61
 check: data/twist_choice.json :: gates.G3.pass == true
-check: data/twist_choice.json :: gates.G4.pass == true
-check: data/twist_choice.json :: gates.G4.values.skin_offset_5mm == 37.0
-check: data/twist_choice.json :: gates.G4.values.rib_clearance_other_piece_1mm == 1.94
+check: data/twist_choice.json :: gates.G4.pass == false
+check: data/twist_choice.json :: gates.G4_as_written.pass == false
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_fitted_vertebra_outline.value_mm == 10.5
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_fitted_vertebra_outline.limit_mm == 1
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_the_body.value_mm == 70.0
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_the_body.inside_body_mm == 7.0
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_the_body.shaft_length_mm == 77
+check: data/twist_choice.json :: gates.G4_as_written.items.clear_of_the_canal.value_mm == 12.25
+check: data/twist_choice.json :: gates.G4_as_written.items.under_the_skin_over_the_spinous_row.pass == true
+check: data/twist_choice.json :: gates.G4_as_written.least_failing_margin_mm == 9.5
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.pass == true
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.values.skin_offset_5mm == 37.0
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.values.rib_clearance_other_piece_1mm == 1.94
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.cost.visible_difference_under_skin_from_housing_mm == 0.0
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.cost.cage_volume_ml == 20.8
+check: data/twist_choice.json :: gates.G4_with_block_reshaped.cost.canal_used_mm == 12.25
+check: data/twist_choice.json :: gates.G5_as_written.pass == null
 check: data/twist_choice.json :: gates.G5.pass == true
+check: data/twist_choice.json :: gates.G5.rating_sourced == false
+check: data/twist_choice.json :: gates.G5.s0_margin_pct == 6
+check: data/twist_choice.json :: recommended.shaft.von_mises_with_factored_twist_mpa == 77.5
+check: data/twist_choice.json :: recommended.shaft.allow_mpa == 226.7
 check: data/twist_choice.json :: level_table[0].s0 == 1.60
 check: data/twist_choice.json :: gates.open_items.wiring_twist_rate.value_deg_per_m_each_way == 427
 check: data/twist_choice.json :: gates.open_items.wiring_twist_rate.rating_deg_per_m == 180
 check: data/twist_choice.json :: gates.open_items.wiring_twist_rate.clamp_spacing_needed_mm == 182.8
-check: data/twist_choice.json :: gates.open_items.departure_from_bone_outline.value_mm == 10.5
-check: data/twist_choice.json :: gates.open_items.canal_intrusion.value_mm == 12.25
-check: data/twist_choice.json :: gates.open_items.shaft_leaves_vertebral_bodies.inside_body_mm == 7.0
-check: data/twist_choice.json :: gates.open_items.shaft_leaves_vertebral_bodies.shaft_length_mm == 77
 check: data/twist_choice.json :: gates.open_items.jog.full_range_mm == 26.82
 check: data/twist_choice.json :: gates.open_items.jog.at_10deg_mm == 9.03
 check: len(data/twist_choice.json :: open) == 8
-nocheck: 10 deg is the twist angle named in the key at_10deg_mm
+nocheck: 10 deg is the twist angle named in the key at_10deg_mm; 1.5 is the s0 bar in gates.G5.criterion text
 
 C74: The ticket's part A Promising test is not met, by any case. `lead_column.py` -> `data/lead_column.json` `cases.<case>.gates.promising_part_a` (the ticket's criterion: with the lead column, G1 to G5 pass, every level's unloaded share within 25 % of its in-vivo share, every hold of record 0049 below 5.4 deg and 16 mm, nod within 3.0 deg governing and 1.0 deg in walking): `pass` is false without springs and with the stock set, which each fail 7 of the items (G1, G2, G4, G5, the reference, nod, share), and false for the ring reference, which fails 5 (G1, G4, G5, the reference, share). The not-buildable couple (C10) would still miss the reference (16.54 mm against 16) and the cables (2.84 against 4.0).
 check: data/lead_column.json :: cases.no_springs.gates.promising_part_a.pass == false
@@ -1125,8 +1190,15 @@ check: data/spring_set.json :: hypothetical.couple_required_rates_1200.round2_ba
 check: data/spring_set.json :: hypothetical.couple_required_rates_1200.round2_basis.cable_factor_min == 2.84
 check: data/springs.json :: constants.cable_factor_min.value == 4.0
 
-C75: The ticket's twist-joint Promising test is met, as computed, and it rests on fetch-summary bearing ratings. `twist_fit.py` -> `data/twist_choice.json` `gates.promising`: the joint works over the full 30.9 deg each way; G1, G3, G4 and G5 pass and G2 is the column's gate (null); the ribs at 9 ride with the upper piece (`rib9_handled` true); the spinous row is handled by a 41.625 cubic mm cut; only stock bearings (`6805-2RS`) are needed; T8/9 keeps the ticket's Frozen wording (C36). What it rests on: the bearings' static and dynamic ratings are `fetch-summary` (NSK product pages); the static factor is 1.60 against 1.5, so a static rating 6 % lower would fail it.
-check: data/twist_choice.json :: gates.promising.pass == true
+C75: The ticket's twist-joint Promising test is not met as written; it is met only if Joe accepts the reshaped block and the bearing rating is confirmed from the maker's table. `twist_fit.py` -> `data/twist_choice.json` `gates.promising`: as written it fails on G4 as written (the housing 10.5 mm outside the bone outline, the shaft inside the vertebral bodies for 7.0 of its 77 mm, the sleeve 12.25 mm into the canal; C73) and on G5, which rests on `fetch-summary` bearing ratings (NSK product pages; the ticket asks for sourced ratings): the static factor is 1.60 against 1.5, so a static rating 6 % lower would fail it. With G4 read with the block reshaped (a Negotiable crossing, costed in C73) and G5 on the fetch-summary ratings, every item passes (`pass_if_reshaped_block_accepted_and_rating_confirmed` true): the joint works over the full 30.9 deg each way; G1 and G3 pass and G2 is the column's gate (null); the ribs at 9 ride with the upper piece (`rib9_handled` true); the spinous row is handled by a 41.625 cubic mm cut; only stock bearings (`6805-2RS`) are needed; T8/9 keeps the Frozen wording as this package reads it (C36).
+check: data/twist_choice.json :: gates.promising.pass == false
+check: data/twist_choice.json :: gates.promising.pass_if_reshaped_block_accepted_and_rating_confirmed == true
+check: data/twist_choice.json :: gates.promising.fails_as_written_on[0] == "G4 as written"
+check: data/twist_choice.json :: gates.promising.fails_as_written_on[1] == "G5 on sourced ratings (not shown)"
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_fitted_vertebra_outline.value_mm == 10.5
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_the_body.inside_body_mm == 7.0
+check: data/twist_choice.json :: gates.G4_as_written.items.inside_the_body.shaft_length_mm == 77
+check: data/twist_choice.json :: gates.G4_as_written.items.clear_of_the_canal.value_mm == 12.25
 check: data/twist_choice.json :: gates.promising.full_range_each_way_deg == 30.9
 check: data/twist_choice.json :: gates.promising.G1_to_G5.G2 == null
 check: data/twist_choice.json :: gates.promising.rib9_handled == true
@@ -1144,3 +1216,11 @@ C76: What this claims file does not cover. The squeeze and pivot pressure of the
 check: data/springs.json :: reference.round2_basis.standing_tendon_squeeze_n == 2782
 check: data/springs.json :: recommended.summary.standing_N_pivot_largest_n == 2848
 nocheck: plus or minus 30 % is twist_choice.json open[6] text
+
+## Added in review round 1
+
+C77: The package runs without round 2's tree. `r2_manifest.py` -> `r2/MANIFEST.json`: the 15 round 2 files the scripts and tests import or read at run time (5 modules, 8 data files, one input and round 2's claims) are vendored under `package/r2/` in round 2's own layout, byte for byte (no copy edited, every copy's sha256 equal to its source's); every script and test reaches them through `scripts/r2path.py` only. An open-file trace over every entry point, the full `twist_fit.py` and the tests opened no file under another goal's folder. With round 2's tree removed from a copy of the repo, the tests and three entry points run (reported in this round's hand-off, not in a json key). Rerunning every entry point after the repoint changed no number in any data file.
+check: r2/MANIFEST.json :: n_files == 15
+check: r2/MANIFEST.json :: files[0].identical == true
+check: r2/MANIFEST.json :: schema == "dg-007-r2-manifest/1"
+nocheck: 5, 8 and one are counts of the manifest's rows by folder (tests/test_r2_vendor.py checks the rows); "round 1" names the review

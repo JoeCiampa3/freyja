@@ -4,6 +4,28 @@
   "recommended": {
    "anti_twist_below": {
     "first_moving_level": "T9/10",
+    "pad_check": {
+     "bare_facet_patch_pressure_mpa": 34.7622,
+     "long_term_allow_mpa": 3.159,
+     "long_term_basis": "(c) ISO 604 1 % x K_POM (UHMW creeps more than POM: unconservative, so a fail here is robust)",
+     "long_term_margin_in_walking": 5.0993,
+     "long_term_tag": "borrowed",
+     "metal_pad_all_pass": true,
+     "metal_pad_allow_mpa": 257.3333,
+     "metal_pad_tag": "fetch-summary (6061 bearing yield / 1.5)",
+     "pad_pressure_factored_peak_mpa": 10.5001,
+     "pad_pressure_walking_p95_mpa": 0.6195,
+     "passes_long_term_at_peak": false,
+     "passes_long_term_in_walking": true,
+     "passes_short_term_at_peak": true,
+     "ratio_peak_to_long_term": 3.3239,
+     "short_term_allow_mpa": 13.79,
+     "short_term_basis": "MC-UHMW D695 / 1.5",
+     "short_term_tag": "fetch-summary",
+     "sizing_allowable_mpa": 10.5,
+     "sizing_allowable_tag": "fetch-summary (MC-UHMW, ISO 604 stress at 2 % strain)",
+     "verdict": "UHMW passes as a stop pad: the factored peak is a short-term load (10.5 MPa against 13.79), and walking loads it to 0.62 MPa against its long-term 3.159 (borrowed; POM's creep factor, unconservative for UHMW, so that pass rests on a 5.1 times margin, not on a UHMW creep figure). It fails its long-term limit if the peak twist were held (3.32 times): for a held twist the 6061 metal pad of twist_design.json passes (257.3 MPa allowed)."
+    },
     "per_level": {
      "L1/2": {
       "bend_friction_factored_nm": 15.0724,
@@ -508,12 +530,18 @@
      "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
      "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
     },
+    "bending_axial_mpa": 71.4824,
     "bore_mm": 16.0,
     "breaks_out_of_body_s_mm": [
      -11.5,
      64.5
     ],
     "breaks_out_sector": "back",
+    "case_moment_nm": 90.8384,
+    "case_shear_mpa": 0.5202,
+    "case_torque_nm": 1.3281,
+    "factored_twist_nm": 43.9672,
+    "factored_twist_shear_mpa": 17.2201,
     "fit": "g6 or h6 (stationary inner ring load)",
     "from_mm": -12.0,
     "inside_body_mm": 7.0,
@@ -523,7 +551,10 @@
     "outside_body_mm": 70.0,
     "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
     "to_mm": 65.0,
-    "von_mises_mpa": 71.4881
+    "von_mises_label": "von_mises_mpa is the von Mises stress of the governing load case (largest bend at the joint plane), with that case's own twist only; it is bending plus axial nearly alone",
+    "von_mises_mpa": 71.4881,
+    "von_mises_with_factored_twist_mpa": 77.4554,
+    "von_mises_with_factored_twist_note": "an upper bound: the governing bend and the factored drive twist taken at once, sqrt(sigma^2 + 3 tau^2), tau = T r / J of the hollow shaft"
    },
    "skin_clearance_mm": 37.0099,
    "spacing_mm": 45.0,
@@ -535,6 +566,28 @@
   "runner_up": {
    "anti_twist_below": {
     "first_moving_level": "T9/10",
+    "pad_check": {
+     "bare_facet_patch_pressure_mpa": 34.7622,
+     "long_term_allow_mpa": 3.159,
+     "long_term_basis": "(c) ISO 604 1 % x K_POM (UHMW creeps more than POM: unconservative, so a fail here is robust)",
+     "long_term_margin_in_walking": 5.0993,
+     "long_term_tag": "borrowed",
+     "metal_pad_all_pass": true,
+     "metal_pad_allow_mpa": 257.3333,
+     "metal_pad_tag": "fetch-summary (6061 bearing yield / 1.5)",
+     "pad_pressure_factored_peak_mpa": 10.5001,
+     "pad_pressure_walking_p95_mpa": 0.6195,
+     "passes_long_term_at_peak": false,
+     "passes_long_term_in_walking": true,
+     "passes_short_term_at_peak": true,
+     "ratio_peak_to_long_term": 3.3239,
+     "short_term_allow_mpa": 13.79,
+     "short_term_basis": "MC-UHMW D695 / 1.5",
+     "short_term_tag": "fetch-summary",
+     "sizing_allowable_mpa": 10.5,
+     "sizing_allowable_tag": "fetch-summary (MC-UHMW, ISO 604 stress at 2 % strain)",
+     "verdict": "UHMW passes as a stop pad: the factored peak is a short-term load (10.5 MPa against 13.79), and walking loads it to 0.62 MPa against its long-term 3.159 (borrowed; POM's creep factor, unconservative for UHMW, so that pass rests on a 5.1 times margin, not on a UHMW creep figure). It fails its long-term limit if the peak twist were held (3.32 times): for a held twist the 6061 metal pad of twist_design.json passes (257.3 MPa allowed)."
+    },
     "per_level": {
      "L1/2": {
       "bend_friction_factored_nm": 15.0724,
@@ -1077,12 +1130,18 @@
      "preload_note": "a light preload through the wave spring removes the pair's radial play so the block does not nod on the shaft (unsourced practice)",
      "upper_bearing": "inner ring on a second shaft retaining ring; outer ring floating in the sleeve with a wave spring"
     },
+    "bending_axial_mpa": 65.4251,
     "bore_mm": 16.0,
     "breaks_out_of_body_s_mm": [
      -11.5,
      59.5
     ],
     "breaks_out_sector": "right",
+    "case_moment_nm": 83.2102,
+    "case_shear_mpa": 0.9124,
+    "case_torque_nm": 2.3296,
+    "factored_twist_nm": 42.3008,
+    "factored_twist_shear_mpa": 16.5675,
     "fit": "g6 or h6 (stationary inner ring load)",
     "from_mm": -12.0,
     "inside_body_mm": 0.0,
@@ -1092,7 +1151,10 @@
     "outside_body_mm": 72.0,
     "route": "bought: a configurable hollow shaft (Misumi-type), induction-hardened steel, ground to g6 or h6, cut to length with two retaining-ring grooves and a tapped or flatted top end configured at order; no lathe needed (adr-0021 D3b)",
     "to_mm": 60.0,
-    "von_mises_mpa": 65.4442
+    "von_mises_label": "von_mises_mpa is the von Mises stress of the governing load case (largest bend at the joint plane), with that case's own twist only; it is bending plus axial nearly alone",
+    "von_mises_mpa": 65.4442,
+    "von_mises_with_factored_twist_mpa": 71.4415,
+    "von_mises_with_factored_twist_note": "an upper bound: the governing bend and the factored drive twist taken at once, sqrt(sigma^2 + 3 tau^2), tau = T r / J of the hollow shaft"
    },
    "skin_clearance_mm": 35.077,
    "spacing_mm": 40.0,

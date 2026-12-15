@@ -262,7 +262,9 @@ def gates(case, r2, iv, det, sset, bom):
                               "criterion": f"< {ref_r} deg and < {ref_c} mm in every hold, round 2 basis (memo 121's reference)"}
     out["share_25pct_invivo"] = {"pass": bool(iv["shape"]["unloaded_share_error_pct_worst"] <= 25.0),
                                  "value_pct": iv["shape"]["unloaded_share_error_pct_worst"],
-                                 "criterion": "every level's unloaded share within +/-25 % of its in-vivo share (rom.json), every mid-range pose"}
+                                 "criterion": "every level's unloaded share within +/-25 % of its in-vivo share as the ticket words it, taken "
+                                              "from rom.json's literature shares (in vivo where it exists; junction forward/back from a mostly "
+                                              "in-vitro compilation, split by an unsourced rule), every mid-range pose"}
     g1 = bom["gates"]["G1"]["result"] == "pass"
     g3 = bool(sset["gates"]["G3"]["pass"]) if case == "stock_that_fits" else True
     items = {"G1 (bom.json)": g1, "G2": out["G2"]["pass"], "G3": g3, "G4": out["G4"]["pass"], "G5": out["G5"]["pass"],

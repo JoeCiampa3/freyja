@@ -19,8 +19,12 @@ stops: 8 of 9 levels on a stop in every hold, 14.01 deg / 37.22 mm at hang lean 
 stock springs that fit, against memo 121's 5.43 deg / 16.21 mm, which assumed the ring (C1, C6, C8). The ticket's Promising test
 for the springs is not met by any case (C74).
 
-**What did succeed.** The twist joint at T8/9 passes its gates at the full 30.9 deg each way on fetch-summary bearing ratings
-(C73, C75). The pivot seats now fit the real bone outline at 9 of 9 levels with front/back 0.57 held (C44, C45). Plates, bushes,
+**What did succeed, with conditions.** The twist joint at T8/9 works over the full 30.9 deg each way, but the ticket's Promising
+test for it is **not met as written**: G4 as written fails (the housing stands 10.5 mm outside the bone outline, the shaft is inside
+the vertebral bodies for 7 of its 77 mm, the sleeve reaches 12.25 mm into the canal), and G5 rests on fetch-summary bearing ratings
+(static factor 1.60 against 1.5; a rating 6 % lower fails). It is met only if Joe accepts the reshaped block (a Negotiable crossing:
+0 mm of visible difference under the skin from the housing, 20.8 mL of cage room, the unused canal) and the rating is confirmed from
+the maker's table (C73, C75). The pivot seats now fit the real bone outline at 9 of 9 levels with front/back 0.57 held (C44, C45). Plates, bushes,
 pads, cup material, the range table, the solver and slider page, the BOM, the tolerance table and the test plan exist (C4, C49,
 C51, C52, C57, C64, C68).
 
@@ -28,7 +32,7 @@ C51, C52, C57, C64, C68).
 
 | Sub-assembly | Status | The number that decides it | Claim |
 |---|---|---|---|
-| Twist joint at T8/9 (shaft, two 6805, sleeve, stop, drive hub) | settled (as computed) | static factor 1.60 against 1.5, ratings fetch-summary | C34, C75 |
+| Twist joint at T8/9 (shaft, two 6805, sleeve, stop, drive hub) | first cut: G4 as written fails, passes only with the block reshaped (Joe to accept) | static factor 1.60 against 1.5, ratings fetch-summary; housing 10.5 mm out of the bone outline | C34, C73, C75 |
 | Block split at T8/9, ribs 9 and 10 riding with the chest | settled | rib clearance 1.94 mm against 1 mm | C36, C38 |
 | Pivot seat position and sphere radius per level | settled | worst margin 0.00 mm, 9 of 9 fit | C44 |
 | Cup material | first cut | Ertalyte TX standing ratio 0.7652 (borrowed allowable) | C49, C62 |
@@ -43,7 +47,7 @@ C51, C52, C57, C64, C68).
 | Sharing element (springs or ring) | **open** | no stock unit at L2/3..L5/S1 forward-back, L5/S1 side | C5 |
 | Column anti-twist below the joint | first cut | 1.61 deg play each way | C40 |
 | Wiring sheaf | 10 mm settled; 12 mm and twist rate **open** | 427 deg/m against a recalled 180 | C42, C54 |
-| G1 in house | **fails on one feature** | cup pocket depth +/-0.02 mm | C55 |
+| G1 in house | **fails on one feature, on a guessed tolerance** | cup pocket depth +/-0.02 mm (a guess); at +/-0.05 G1 passes | C55 |
 | Walking lock, sensing | frozen, carried | IMU on L1, bottom three levels free | C32 of dg-006 |
 | Damping and wobble | not redone, carried | damping ratio 0.005 to 0.007 | C30 of dg-006 |
 
@@ -75,16 +79,22 @@ C51, C52, C57, C64, C68).
 
 1. The sharing element. Recommended: keep modelling without it and reserve the tabs; choose a rescue lever (section 8.4).
    None is pulled here (C11).
-2. The basis. V1's junction forward-back ranges are 45 to 68.3 % below White and Panjabi's representative values (6 to 12 deg,
-   mostly in vitro), so on in-vivo shares no spring set can meet the share bar while those stops stand (C3, C66). Recommended:
-   rule which basis scores m1.
-3. Twist joint: accept T8/9, the 26.8 mm spinous step at full twist, retaining compound on two seats, ribs 9 and 10 riding with
-   the chest (C39, C43, C38). Recommended: yes to each (`twist-fit/README.md`).
-4. G1: widen the cup pocket depth to +/-0.05 mm (C55). Recommended: yes.
+2. The basis. This round's share basis is literature shares: in vivo where it exists; the junction forward-back totals come from
+   White and Panjabi's compilation (6 to 12 deg, representative values, mostly in vitro), split by an unsourced rule, and no in
+   vivo per-level junction figure is in the folder. V1's junction ranges are 45 to 68.3 % below those values, so on that basis no
+   spring set can meet the share bar while those stops stand; the stop floor at a forward 75 deg lean is 6.62 deg on the
+   representative values and 0.95 to 11.79 deg over the table's printed limits, so its size is only as good as the compilation
+   (C3, C66). Recommended: rule which basis scores m1, and get an in vivo junction source before the floor decides anything.
+3. Twist joint: accept T8/9, a reshaped block at the joint (G4 as written fails; the Negotiable crossing costs 0 mm of visible
+   difference under the skin from the housing and 20.8 mL of cage), the 26.8 mm spinous step at full twist, retaining compound on
+   two seats, ribs 9 and 10 riding with the chest (C73, C39, C43, C38). Recommended: yes to each (`twist-fit/README.md`), and
+   confirm the 6805 rating from NSK's own table before calling the joint promising (C75).
+4. G1: widen the cup pocket depth to +/-0.05 mm; the +/-0.02 band is a guess and G1 passes at +/-0.05 (C55). Recommended: yes.
 
 **What would change the conclusion.** A stock or custom unit that stores 4 to 6.5 J inside a 21 to 37 mm span (C12); a ruling
-that accepts custom balanced units (C10); a lumbar range reduction (C11); the bearing maker's PDF giving a static rating 6 % lower
-than the fetch-summary value, which would fail the twist joint (C75).
+that accepts custom balanced units (C10); a lumbar range reduction (C11); an in vivo junction forward-back source, which could
+move the stop floor anywhere from about 1 to 12 deg (C3); the bearing maker's PDF giving a static rating 6 % lower than the
+fetch-summary value, which would fail the twist joint (C75).
 
 ## Words used
 
@@ -96,7 +106,7 @@ than the fetch-summary value, which would fail the twist joint (C75).
 | Lead column | Round 2's L2 as detailed this round: pivots moved, sphere radius per level, new levers, preload 941 / 1400 / 300 N (C59) |
 | Sharing element | Whatever sets each level's stiffness so the bend spreads like a curve: round 2's ring, or springs. None fits (C5) |
 | Redistribution, chest shift | Lower-versus-upper shift of bend in deg, and the chest's displacement in mm, measured as memo 121 did (C1) |
-| Round 2 basis, in-vivo basis | Round 2's per-level shares (memo 121's) and this round's primary range table (`rom.json`) (C2) |
+| Round 2 basis, literature basis | Round 2's per-level shares (memo 121's), and this round's range table's literature shares (`rom.json`, key `invivo`): in vivo where it exists; junction forward/back from a mostly in-vitro compilation, split by an unsourced rule (C2, C3) |
 | T_full | The spring force at the end of a level's range (C12) |
 | Dead band | Block rotation at a load reversal with nothing resisting it, here a level snapping stop to stop (C7) |
 | Nod | Block rotation under load with the drive shafts held |
@@ -121,7 +131,7 @@ Round 2 section to this section: 1 to 1, 2 to 2, 3 to 3, 4.1 to 4.1, 4.2 (ring) 
 | Junction facets open for twist (6.6 deg undriven) | Facet stop faces with UHMW pads at every level: 1.61 deg play over the column | C40 |
 | Twist range 33 deg T1-S1 (unsourced) | 28.9 to 30.9 deg from primary sources | C64 |
 | 12 mm sheaf through 13 mm bores | 10 mm sheaf passes the 16 x 13 tube; 12 mm needs 18 x 14 and raises pivot pressure to 12.66 MPa | C54 |
-| Every source fetch-summary | Range table from primary extracts; makers still fetch-summary | C64, C69 |
+| Every source fetch-summary | Range table from extracts read in full: in vivo where it exists, thoracic forward-back from a mostly in-vitro compilation; makers still fetch-summary | C64, C65, C69 |
 
 What did not change (frozen): the pivot family; printed vertebrae in V1; T1 to T9 rigid apart from the twist split; the bottom
 three levels free in walking; an IMU on L1; no crossed rollers; actuators are Harmonia's.
@@ -135,10 +145,12 @@ three levels free in walking; an IMU on L1; no crossed rollers; actuators are Ha
 | Twist joint | T8/9, inside the block, 30.9 deg each way, stop at 32.9 deg | C32 |
 | Forward / back / side range (V1 stops) | 57.1 / 20.4 / 31.4 deg, carried from round 2 | C2 of dg-006 |
 
-Per-level range, deg. V1 is the stop each level is built to (carried from round 2, C3 of dg-006). In vivo is this round's primary
-table (`data/rom.json` `in_vivo`). The forward/back split inside each total is `unsourced` (C70, C71).
+Per-level range, deg. V1 is the stop each level is built to (carried from round 2, C3 of dg-006). "Literature" is this round's
+range table (`data/rom.json`, key `in_vivo`): the junction forward-back totals are White and Panjabi Table 2-3's representative
+values, a compilation, mostly in vitro (tag `compilation`); lumbar totals, side bend and twist are in vivo. The forward/back split
+inside each total is `unsourced` (C70, C71).
 
-| Level | V1 forward | V1 back | V1 total | In-vivo total (`fe_total_deg`) | V1 under in vivo | V1 side each way | In-vivo side (`lb_each_way_deg`) | In-vivo twist each way (`twist_design.json` `range.in_vivo_per_level_deg`) | Twist play built, deg (`anti_twist_below.per_level.play_deg`) |
+| Level | V1 forward | V1 back | V1 total | Literature total (`fe_total_deg`; junction a compilation) | V1 under literature | V1 side each way | In-vivo side (`lb_each_way_deg`) | In-vivo twist each way (`twist_design.json` `range.in_vivo_per_level_deg`) | Twist play built, deg (`anti_twist_below.per_level.play_deg`) |
 |---|---|---|---|---|---|---|---|---|---|
 | T9/10 | 1.98 | 1.32 | 3.30 | 6.0 | -45 % | 1.6 | 1.6 | 2.7 | 0.20 |
 | T10/11 | 2.16 | 1.44 | 3.60 | 9.0 | -60 % | 1.8 | 1.8 | 2.6 | 0.20 |
@@ -150,12 +162,12 @@ table (`data/rom.json` `in_vivo`). The forward/back split inside each total is `
 | L4/5 | 12.74 | 1.96 | 14.70 | 14.7 | 0 | 4.3 (+43.3 %) | 3.0 | 1.5 | 0.13 |
 | L5/S1 | 9.19 | 5.11 | 14.30 | 14.3 | 0 | 2.6 (+73.3 %) | 1.5 | 1.0 | 0.16 |
 
-Sources: C66 (differences, T9/10 total 6 deg `primary`), C64 (twist), C40 (play). The junction in-vivo totals are White and
-Panjabi Table 2-3, representative and mostly in vitro (`rom-table.md`). Per-level in-vivo values other than those C66 names have
-no claim of their own.
+Sources: C66 (differences, T9/10 total 6 deg `compilation`), C64 (twist), C40 (play). The junction totals are White and Panjabi
+Table 2-3, representative values, mostly in vitro, sources not given per value (`rom-table.md`); no in vivo per-level junction
+forward-back figure is in the folder (C3). Per-level values other than those C66 names have no claim of their own.
 
-What T1 to T9 rigid gives up: 37 deg of forward-back bend (26.7 % of T1-S1), 9.9 deg of side bend each way (26.2 %), 14.3 deg of
-twist each way (52.2 %); the twist joint returns the twist (C65).
+What T1 to T9 rigid gives up: 37 deg of forward-back bend (26.7 % of T1-S1, on the compilation), 9.9 deg of side bend each way
+(26.2 %, in vivo), 14.3 deg of twist each way (52.2 %, in vivo); the twist joint returns the twist (C65).
 
 Gates for the lead column as detailed (computed in `data/lead_column.json` `cases.<case>.gates`, C72):
 
@@ -279,7 +291,9 @@ replaceable UHMW-PE pad on each side of each level, 18 of each (C40, C58). Per l
 | L5/S1 | 531 | 36.4 | 7.11 | 0.16 | 0.79 |
 
 Total play 1.61 deg each way; worst bend friction 16.4 N m at factored twist, 0.86 N m walking (C40). The bone's own facet patch
-would bear 34.8 MPa, so each facet face must be built up to the pad size (C40). The BOM carries 10 x 10 x 2 mm pads (C58). The dome
+would bear 34.8 MPa, so each facet face must be built up to the pad size (C40). The pad itself sees 10.5 MPa at the factored peak
+(UHMW short-term 13.79 MPa: passes) and 0.62 MPa in walking (UHMW long-term 3.159 MPa, `borrowed`: passes); if a twist were held at
+its peak UHMW would fail its long-term limit 3.32 times, and a 6061 pad would be needed (C40). The BOM carries 10 x 10 x 2 mm pads (C58). The dome
 key alternative fails at 335 MPa in its POM slot (C40).
 
 ## 5. Tendons
@@ -520,7 +534,12 @@ takes 1759 N (C41). Force at radius 15 / 20 / 30 / 40 / 50 mm: 2931 / 2198 / 146
 
 ## 11. Twist joint
 
-**It passes its gates at full range, on fetch-summary bearing ratings** (C73, C75). Figure: `twist-fit/recommended.png`.
+**It works at full range, but G4 as the ticket writes it fails and G5 rests on fetch-summary bearing ratings, so the Promising
+test is not met as written** (C73, C75). G4 as written ("inside the fitted vertebra outlines on the real outline, the body, and
+under the skin over the spinous row") fails on the outline (10.5 mm out), the body (shaft inside for 7 of 77 mm) and the canal
+(12.25 mm); it passes with the block reshaped at the joint, a Negotiable crossing whose cost is 0 mm of visible difference under the
+skin from the housing, 20.8 mL of cage room and the canal, which this robot does not use. Model the reshaped block only once Joe
+accepts it. Figure: `twist-fit/recommended.png`.
 
 | Item | Spec | Claim |
 |---|---|---|
@@ -528,22 +547,23 @@ takes 1759 N (C41). Force at radius 15 / 20 / 30 / 40 / 50 mm: 2931 / 2198 / 146
 | Axis | through a point 3.0 mm ahead of the disc centre on the mid-line, along the disc normal, 11.8 deg from vertical, top back. Methods disagree by 17.2 mm against a 14.35 mm half-depth | C31 |
 | Range | 30.9 deg each way (high end of 28.9 to 30.9 primary T1-S1); hard stop 32.9 deg | C32, C64 |
 | Bearings | two 6805-2RS (25 x 37 x 7), 45 mm apart; static factor 1.60 against 1.5 on x1.5 loads; life ratio 15.8; friction 0.068 N m; factored peak radial 1973 N | C34 |
-| Shaft | bought induction-hardened steel tube 25 OD, 16 bore, 77 long; 71.5 MPa against 226.7; misalignment 1.37 arcmin | C41 |
+| Shaft | bought induction-hardened steel tube 25 OD, 16 bore, 77 long; 71.5 MPa von Mises in the governing bend case (its own twist only), 77.5 MPa with the factored 44.0 N m twist at once, against 226.7; misalignment 1.37 arcmin | C41 |
 | Sleeve | 6061, OD 43, seats 37.00 to 37.06 mm with retaining compound (maker's N7 fit is beyond the mill); seats span 55.0 mm, cut from both ends | C43 |
 | Axial | lower bearing located (DIN 471 ring, screwed cover); upper outer ring floats on a wave spring `[design]` | `twist_choice.json` `recommended.shaft.axial` |
 | Loads at T8/9 | twist 29.3 N m unfactored about the joint axis (1.72 x the ticket's 17); bend 60.6 unfactored, 90.8 factored | C33 |
 | Ribs | L9, L10, R9, R10 ride with the chest; heads released from the lower vertebrae by 4698 mm3 of cuts; housing runs 4.35 mm into R7's head (re-root) | C38 |
 | Spinous row | processes touch at +24 / -28 deg; 41.6 mm3 cut; step 26.82 mm at full twist, 9.0 at 10 deg (in vivo about 2.27) | C39 |
 | Visibility | housing hidden: 37.0 mm to skin, 18.7 mm under the back envelope | C37 |
-| Departure | parts up to 10.5 mm outside the bone outline; sleeve 12.25 mm into the canal outline; shaft inside the bodies for 7.0 of 77 mm | C37 |
+| Departure | parts up to 10.5 mm outside the bone outline; sleeve 12.25 mm into the canal outline; shaft inside the bodies for 7.0 of 77 mm: G4 as written fails; the reshaped block takes 20.8 mL of cage | C37, C73 |
 | Stop | lug on a collar clamped to the shaft top, against two faces in the sleeve, UHMW pads, 1759 N at 25 mm | C41 |
 | Anti-twist below | facet stop faces with UHMW pads (section 4.4); 1.61 deg play | C40 |
 
 Level comparison and the thin-ring runner-up are in `comparison.md` section (e). T9/10 fails the rib gate (0.23 mm against 1 mm)
 and crosses the Frozen wording; it would also cost 6 deg of forward-back and 1.6 deg of side bend (C36).
 
-Open items beside the gates (C73): wiring twist rate; 10.5 mm departure; 12.25 mm into the canal; shaft 7.0 of 77 mm in bone; the
-26.82 mm step. Retaining compound on the two seats is a bond; G3 passes only "on the words" (C73).
+Gates (C73): G1 pass; G3 pass only "on the words" (retaining compound on the two seats is a bond); G4 as written FAIL (10.5 mm
+departure, 12.25 mm into the canal, shaft 7.0 of 77 mm in bone); G4 with the block reshaped pass; G5 as written not shown (ratings
+fetch-summary), on those ratings pass. Open items beside the gates: wiring twist rate; the 26.82 mm step.
 
 ## 12. Wiring sheaf
 
@@ -665,8 +685,10 @@ Tick each. The number that says pass is beside it.
 12. [ ] **Mouths and flares.** Every flare at the 50 mm cable radius inside half the tube. Expected to fail at 5 mouths (C53).
 13. [ ] **Facet anti-twist faces.** Each facet built up to the UHMW pad (9.07 mm square worst) with play 0.13 to 0.20 deg per level
     (C40, section 4.4).
-14. [ ] **Twist joint.** Shaft, bearings, sleeve and stop on the T8/9 axis. Pass: skin at least 5 mm, not visible behind the
-    spinous envelope, rib clearance at least 1 mm over +/-30.9 deg (C73); measure the 26.82 mm step (C39).
+14. [ ] **Twist joint.** Shaft, bearings, sleeve and stop on the T8/9 axis. Pass (reshaped-block reading, once Joe accepts it):
+    skin at least 5 mm, not visible behind the spinous envelope, rib clearance at least 1 mm over +/-30.9 deg (C73); report the
+    departure from the bone outline, the canal intrusion and the shaft length in bone (G4 as written fails on them, C73); measure
+    the 26.82 mm step (C39).
 15. [ ] **Ribs 9 and 10.** Heads released from the lower piece; struts to the rib above; R7 head re-rooted (C38).
 16. [ ] **Sheaf.** A 10 mm rod passes block to S1 at every pose with no bend under 80 mm radius (C54); through the twist shaft
     bore 16 mm (C42).
@@ -679,23 +701,25 @@ Each with the check that would close it.
 
 1. **The sharing element.** No stock unit at L2/3..L5/S1 forward-back or L5/S1 side (C5). Closed by: Joe's choice of a rescue lever
    (section 8.4), then a unit design and a rerun of `lead_column.py` with it.
-2. **The basis for m1.** On in-vivo shares the V1 junction stops set a floor of 3.58 deg at forward 60 deg lean and 6.62 deg at 75
-   (C3); V1 junction totals are 45 to 68.3 % under White and Panjabi (C66). Closed by: Joe's ruling on the basis and the junction
-   ranges.
+2. **The basis for m1.** On the literature shares the V1 junction stops set a floor of 3.58 deg at forward 60 deg lean and 6.62 deg
+   at 75 (C3); V1 junction totals are 45 to 68.3 % under White and Panjabi's compilation, mostly in vitro (C66). Over that table's
+   printed limits the floor at 75 deg runs 0.95 to 11.79 deg (C3). Closed by: an in vivo junction forward-back source, then Joe's
+   ruling on the basis and the junction ranges.
 3. **Preload without the ring.** Closed by: a preload search on the column without the ring (C59, C76).
 4. **G2.** 3.815 deg dead band without springs (C7). Closed by: a sharing element, or a ruling that friction-held hysteresis (3.788
    deg) counts (C7).
 5. **G4 bosses and canal.** 17.9 mm and -1.17 mm (C45). Closed by: smaller bushes or a different boss rule, then check 7 and 8.
 6. **Pads over bosses.** 8 of 9 levels (C52). Closed by: check 10.
 7. **Five mouth flares.** (C53). Closed by: longer bushes, rerouting, or a smaller cable radius from a sourced bend rule; check 12.
-8. **G1 cup pocket depth.** (C55). Closed by: Joe accepting +/-0.05 mm.
+8. **G1 cup pocket depth.** The +/-0.02 mm band is a guess; G1 fails on it and passes at +/-0.05 (C55). Closed by: Joe accepting
+   +/-0.05 mm.
 9. **Plate yield.** 240 MPa minimum `unsourced` (C51). Closed by: a 6061-T6 stock certificate.
 10. **Cup material.** Ertalyte TX allowable `borrowed`; POM-C stands on its creep route (C49, C62). Closed by: test plan Stage 1
     creep and wear (C68).
-11. **Twist bearing ratings.** fetch-summary; 6 % lower fails (C75). Closed by: the maker's PDF.
+11. **Twist bearing ratings.** fetch-summary; 6 % lower fails; G5 as written not shown (C73, C75). Closed by: the maker's PDF.
 12. **Wiring twist rate.** 427 against a recalled 180 deg/m (C42). Closed by: the chosen cable's data sheet.
-13. **Twist joint words.** T9/10 alternative crosses the Frozen wording; retaining compound and G3; the visible step (C36, C39,
-    C73). Closed by: Joe.
+13. **Twist joint words.** G4 as written fails, passes with the block reshaped (a Negotiable crossing); T9/10 alternative crosses
+    the Frozen wording as this package reads it; retaining compound and G3; the visible step (C36, C39, C73). Closed by: Joe.
 14. **Spring life.** Not shown for any unit (C5). Closed by: a maker fatigue chart, if springs return.
 15. **Mesh hashes.** Not recorded (section 3). Closed by: check 1.
 16. **Pulley radii, tendon travel, bench tensions, stop gaps, cup tilt** for the new levers. Closed by: the model (sections 4.1, 7,

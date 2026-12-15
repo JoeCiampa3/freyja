@@ -14,8 +14,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 PKG = HERE.parents[1]
 REPO = HERE.parents[4]
-R2 = REPO / "experiments" / "dg-006-spine-column-r2" / "package"
-sys.path.insert(0, str(R2 / "scripts"))
+sys.path.insert(0, str(HERE.parent))
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2 = r2path.R2_PKG
 import spinelib as sl  # noqa: E402
 
 THOR = ["T1/2", "T2/3", "T3/4", "T4/5", "T5/6", "T6/7", "T7/8", "T8/9", "T9/10", "T10/11", "T11/12", "T12/L1"]
@@ -28,6 +29,20 @@ AXES = ["fe_total_deg", "flex_deg", "ext_deg", "lb_each_way_deg", "ar_each_way_d
 SHARE_AXES = {"flex": "flex_deg", "ext": "ext_deg", "lb": "lb_each_way_deg", "ar": "ar_each_way_deg"}
 ROUND2_TWIST_EACH_WAY_T1_S1 = 33.0  # the ticket's "about 33 deg each way T1 to S1" (part B), quoted as round 2's figure
 OVER = 25.0                          # % bar for flagging round 2 differences (the dispatch's 25 %)
+COMPILATION_CONDITIONS = "representative values, mostly in vitro, sources not given per value"
+# The json keys keep their round 1 names (`in_vivo`, shares basis `invivo` in the scripts that read them) so nothing downstream ripples;
+# what each key holds is named here and written into rom.json `basis_labels`.
+BASIS_LABEL = "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)"
+BASIS_LABELS = {
+    "in_vivo": ("literature ranges per level: in vivo where an in vivo paper prints the level (thoracic side bend and twist: Fujimori; "
+                "lumbar: Widmer, Pearcy & Tibrewal); thoracic forward-plus-back bend T1/2..T12/L1, including the junction T9/10..T12/L1, from "
+                "White & Panjabi 1990 Table 2-3, a compilation of representative values, mostly in vitro (tag `compilation`); every "
+                "flexion/extension split unsourced or [design] (tag `unsourced`)"),
+    "shares": BASIS_LABEL,
+    "invivo (share basis in springs.json, spring_fit2/3.json, lead_column.json, spring_set.json)": BASIS_LABEL,
+    "primary_value (differences_from_round2)": "the literature value in `in_vivo` at that level and axis; its tag there says whether it is "
+                                               "primary or a compilation",
+}
 
 
 def r4(x):
@@ -71,10 +86,10 @@ def main():
         if L in THOR:
             v, sr = ent("wp1990.t23_fe_total", L)
             vivo["fe_total_deg"][L] = {
-                "value": v, "sd_or_range": sr, "tag": "primary",
-                "source": "White & Panjabi 1990 " + ref("wp1990.t23_fe_total") + "; primary (compilation, representative, mostly in vitro); "
+                "value": v, "sd_or_range": sr, "tag": E["wp1990.t23_fe_total"]["tag"],
+                "source": "White & Panjabi 1990 " + ref("wp1990.t23_fe_total") + "; a compilation, not an in vivo measurement; "
                           "combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-                "conditions": COND["WP23"], "alternatives": []}
+                "conditions": COMPILATION_CONDITIONS, "conditions_detail": COND["WP23"], "alternatives": []}
             v, sr = ent("fujimori2014.lb_one_side", L)
             a, asr = ent("wp1990.t23_lb_one_side", L)
             vivo["lb_each_way_deg"][L] = {
@@ -163,6 +178,47 @@ def main():
         for scope, lv in (("moving_column", MOVING), ("whole_t1_s1", LEVELS)):
             tot = sum(val(vivo[ax], L) for L in lv)
             shares[scope][name] = {L: val(vivo[ax], L) / tot for L in lv}
+
+    # ---------------------------------------------------------------------------------------------------------- junction fe basis
+    # No in vivo per-level forward/back figure for T9/10..T12/L1 is in the folder (inputs/literature/index.md: thoracic flexion and
+    # extension per level only in White & Panjabi Table 2-3). For sensitivity the same table's printed limits of range are used as two
+    # more bases (only what the source prints; nothing scaled). The stop floor is springs.py's stop_floor rule (the share of a forward
+    # lean that exceeds a level's V1 stop must move to other levels), recomputed here on each basis.
+    v1flex = [val(v1["flex_deg"], L) for L in MOVING]
+    v1fe = sum(v1flex)
+
+    def floor_on(fe_jn):
+        flex = []
+        for L in MOVING:
+            fe = fe_jn[L] if L in JUNC else val(vivo["fe_total_deg"], L)
+            flex.append(fe * vivo["flex_deg"][L]["share"])
+        s = sum(flex)
+        # rounded to 4 places as rom.json publishes the shares, so the representative basis reproduces springs.py's floor exactly
+        sh = [round(x / s, 4) for x in flex]
+        fl = {f"forward {frac * 90:g} deg lean": sum(max(0.0, q * frac * v1fe - r) for q, r in zip(sh, v1flex))
+              for frac in (45 / 90, 60 / 90, 75 / 90)}
+        fr = [r / (q * v1fe) for q, r in zip(sh, v1flex)]
+        k = min(range(len(fr)), key=lambda i: fr[i])
+        return {"junction_fe_total_deg": {L: fe_jn[L] for L in JUNC}, "flex_shares_moving_column": dict(zip(MOVING, sh)),
+                "junction_flex_share_sum": sum(sh[:len(JUNC)]),
+                "stop_floor_forward_deg": fl, "first_stop": {"level": MOVING[k], "pose_fraction": fr[k]}}
+
+    wp = E["wp1990.t23_fe_total"]["values"]
+    jbasis = {"representative": floor_on({L: wp[L][0] for L in JUNC}),
+              "limit_low": floor_on({L: wp[L][1] for L in JUNC}),
+              "limit_high": floor_on({L: wp[L][2] for L in JUNC})}
+    junction_fe = {
+        "in_vivo_per_level_data_in_folder": False,
+        "statement": ("No in vivo per-level forward/back range for T9/10 to T12/L1 is in the folder. The basis uses White & Panjabi 1990 "
+                      "Table 2-3's representative values, a compilation (representative values, mostly in vitro, sources not given per "
+                      "value). The sensitivity bases use the same table's printed limits of range; they are not in vivo either."),
+        "tag": E["wp1990.t23_fe_total"]["tag"], "conditions": COMPILATION_CONDITIONS, "source": ref("wp1990.t23_fe_total"),
+        "flex_ext_split": {"junction": share_junction, "tag": "unsourced", "note": "round 2's 60/40 [design] split, applied to every thoracic level"},
+        "bases": jbasis,
+        "rule": ("flex share per moving level = fe_total x flexion share / sum over the moving column, rounded to 4 places as published; floor at a forward lean of x deg = "
+                 "sum over levels of max(0, share x (x / 90) x V1 total flexion - V1 flexion stop) (springs.py stop_floor); lumbar levels "
+                 "unchanged across bases"),
+    }
 
     # ---------------------------------------------------------------------------------------------------------- zones
     zone_def = {"T1-T9 (rigid block)": RIGID, "T9-L1 (junction)": JUNC, "L1-S1 (lumbar)": LUMB, "T1-S1": LEVELS}
@@ -260,16 +316,16 @@ def main():
             p = val(vivo[ax], L)
             r = val(v1[ax], L)
             diffs.append({"level": L, "axis": ax, "round2_value": r, "primary_value": p, "pct": 100 * (r - p) / p,
-                          "over_25pct": abs(100 * (r - p) / p) > OVER})
+                          "over_25pct": abs(100 * (r - p) / p) > OVER, "literature_tag": vivo[ax][L]["tag"]})
         p = val(vivo["ar_each_way_deg"], L)
         r = v1["ar_each_way_deg"][L]["high"]
         if r != val(v1["ar_each_way_deg"], L):
             diffs.append({"level": L, "axis": "ar_each_way_deg_high", "round2_value": r, "primary_value": p, "pct": 100 * (r - p) / p,
-                          "over_25pct": abs(100 * (r - p) / p) > OVER})
+                          "over_25pct": abs(100 * (r - p) / p) > OVER, "literature_tag": vivo["ar_each_way_deg"][L]["tag"]})
         fj = E["round2.fujii2007_ar_one_side"]["values"].get(L)
         if fj is not None and L != "T12/L1":
             diffs.append({"level": L, "axis": "ar_each_way_deg_twist_py_fujii", "round2_value": fj, "primary_value": p, "pct": 100 * (fj - p) / p,
-                          "over_25pct": abs(100 * (fj - p) / p) > OVER})
+                          "over_25pct": abs(100 * (fj - p) / p) > OVER, "literature_tag": vivo["ar_each_way_deg"][L]["tag"]})
 
     gaps = [
         "Thoracic flexion and extension per level: no in vivo source in the folder. The only per-level figures are White & Panjabi 1990 Table 2-3, combined flexion plus extension, 'representative' values, mostly in vitro, sources not given per value. Round 2's Morita 2013 values (fetch-summary) are not in the folder.",
@@ -285,10 +341,10 @@ def main():
     ]
 
     pps = {L: 100 * (E["wp1990.t25_fe_total_pearcy84"]["values"][L][0] - val(vivo["fe_total_deg"], L)) / val(vivo["fe_total_deg"], L) for L in LUMB}
-    out = {"lumbar_fe_pps_over_widmer_pct": pps,
+    out = {"lumbar_fe_pps_over_widmer_pct": pps, "basis_labels": BASIS_LABELS, "basis_label": BASIS_LABEL, "junction_fe_basis": junction_fe,
            "schema": "dg-007-rom/1", "levels": LEVELS, "in_vivo": vivo, "v1_target": v1, "v1_target_meta": v1_meta, "shares": shares,
            "zones": zones, "ar_t1_s1": ar_t1_s1, "walking": walking, "differences_from_round2": diffs,
-           "differences_rule": f"pct = (round 2 - primary) / primary x 100; over_25pct when |pct| > {OVER:g}. flex/ext rows are omitted: both sides use the same unsourced split, so their pct equals fe_total's.",
+           "differences_rule": f"pct = (round 2 - literature) / literature x 100 (the literature value is in the key primary_value; its tag, primary or compilation, in literature_tag); over_25pct when |pct| > {OVER:g}. flex/ext rows are omitted: both sides use the same unsourced split, so their pct equals fe_total's.",
            "gaps": gaps}
     out = r4(out)
     (PKG / "data" / "rom.json").write_text(json.dumps(out, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -322,10 +378,16 @@ def render(d):
     vivo, v1, z, ar, w = d["in_vivo"], d["v1_target"], d["zones"], d["ar_t1_s1"], d["walking"]
     rb = z["T1-T9 (rigid block)"]
     big = [x for x in d["differences_from_round2"] if x["over_25pct"]]
-    lines = ["# Spine range of motion: human in vivo against Freyja V1 (dg-007 part D)", "",
+    jb = d["junction_fe_basis"]
+    jr, jl, jh = (jb["bases"][k] for k in ("representative", "limit_low", "limit_high"))
+    k75 = "forward 75 deg lean"
+    lines = ["# Spine range of motion: human literature against Freyja V1 (dg-007 part D)", "",
              "Generated by `package/scripts/rom.py` from `package/data/rom_sources.json` (transcribed from `inputs/literature/`) and round 2's",
              "targets. Every number here is in `package/data/rom.json`; key names are given in brackets. Degrees. 'Each way' means to one side",
-             "from neutral. Neck out of scope.", "", "## What the table says", ""]
+             "from neutral. Neck out of scope.", "",
+             f"The basis is {d['basis_label']} (`basis_labels`). The json keeps its key names (`in_vivo`, share basis `invivo`) so the scripts "
+             "that read it do not change; the Tag column says which rows are in vivo (`primary`), a compilation (`compilation`) or unsourced.", "",
+             "## What the table says", ""]
     ax_lab = [("fe_total_deg", "forward plus back bend"), ("lb_each_way_deg", "side bend each way"), ("ar_each_way_deg", "twist each way")]
     gu = "; ".join(f"{lab} {f(rb[a]['given_up'])} deg ({f(rb[a]['given_up_pct_of_t1_s1'], 0)} % of T1-S1)" for a, lab in ax_lab)
     lines += [
@@ -335,8 +397,14 @@ def render(d):
         f"{f(ar['share_t9_s1'] * 100, 0)} % in T9-S1 (`ar_t1_s1`).",
         f"- The block's twist joint must add {f(ar['twist_joint_needs_each_way_deg'][0])} to {f(ar['twist_joint_needs_each_way_deg'][1])} deg each way on top of the moving column's own "
         f"{f(ar['column_v1_each_way_deg'])} deg (`ar_t1_s1.twist_joint_needs_each_way_deg`).",
-        f"- Round 2's targets differ from the primary numbers by more than 25 % at {len(big)} level-axis entries. The big ones: junction forward-plus-back bend "
-        f"(round 2 used Morita 2013, {', '.join(f(x['pct'], 0) + ' %' for x in big if x['axis'] == 'fe_total_deg')} against White & Panjabi's representative values), "
+        f"- Junction forward-plus-back bend (T9/10 to T12/L1): no in vivo per-level figure is in the folder. The table uses White & Panjabi's "
+        f"Table 2-3 ({jb['conditions']}; tag `{jb['tag']}`), split 60/40 into forward and back by an unsourced [design] rule. On the same "
+        f"table's printed limits the junction's share of forward bend in the moving column runs {f(jl['junction_flex_share_sum'] * 100, 0)} to "
+        f"{f(jh['junction_flex_share_sum'] * 100, 0)} % (representative {f(jr['junction_flex_share_sum'] * 100, 0)} %), and the stop floor at a "
+        f"forward 75 deg lean {f(jl['stop_floor_forward_deg'][k75], 2)} to {f(jh['stop_floor_forward_deg'][k75], 2)} deg (representative "
+        f"{f(jr['stop_floor_forward_deg'][k75], 2)}) (`junction_fe_basis`).",
+        f"- Round 2's targets differ from the literature numbers by more than 25 % at {len(big)} level-axis entries. The big ones: junction forward-plus-back bend "
+        f"(round 2 used Morita 2013, {', '.join(f(x['pct'], 0) + ' %' for x in big if x['axis'] == 'fe_total_deg')} against White & Panjabi's representative values, a mostly in vitro compilation), "
         f"lumbar side bend at L4/5 and L5/S1, and round 2's high twist targets and Fujii values against Pearcy (`differences_from_round2`).",
         "- Thoracic side bend and twist match round 2 exactly (round 2 used Fujimori too). Lumbar forward-plus-back bend matches Widmer 2019 exactly; "
         f"Pearcy, Portek & Shepherd's in vivo sums (via White & Panjabi Table 2-5) differ from it by {f(min(d['lumbar_fe_pps_over_widmer_pct'].values()), 0)} to "
@@ -349,7 +417,7 @@ def render(d):
 
     def axis_table(ax, title, note):
         out = [f"## {title}", "", note, "",
-               "| Level | In vivo | Range or SD | Source and conditions | Tag | V1 target | V1 - in vivo | % |", "|---|---|---|---|---|---|---|---|"]
+               "| Level | Literature | Range or SD | Source and conditions | Tag | V1 target | V1 - literature | % |", "|---|---|---|---|---|---|---|---|"]
         for lv in L:
             e = vivo[ax][lv]
             sr = e.get("sd_or_range")
@@ -365,7 +433,8 @@ def render(d):
         return out + [""]
 
     lines += axis_table("fe_total_deg", "Forward plus back bend, total per level (`in_vivo.fe_total_deg`)",
-                        "Thoracic: White & Panjabi Table 2-3, the only per-level thoracic figure in the folder (combined, representative, mostly in vitro). "
+                        "Thoracic: White & Panjabi Table 2-3, the only per-level thoracic figure in the folder (combined, representative, mostly in vitro; "
+                        "tag `compilation`, not in vivo). "
                         "Lumbar: Widmer 2019 pooled in vivo means; alternatives (Pearcy, Portek & Shepherd, Hayes, Dvorak, W&P Table 2-4) are in rom.json.")
     lines += axis_table("flex_deg", "Forward bend per level (`in_vivo.flex_deg`)",
                         "Total times a flexion share that has no source: round 2's lumbar shares (Pearcy, Portek & Shepherd as quoted, not in the folder) and a 60/40 [design] split elsewhere.")
@@ -375,14 +444,15 @@ def render(d):
     lines += axis_table("ar_each_way_deg", "Twist each way (`in_vivo.ar_each_way_deg`)",
                         "Thoracic: Fujimori 2012 (supine, pelvis belted). Lumbar: Pearcy & Tibrewal 1984 Table 2 total / 2 (standing). V1's lumbar target is round 2's low value; its high value is in brackets.")
 
-    lines += ["## Zones (`zones`)", "", "Sums of the per-level values. 'Given up' = in vivo less V1 on that axis; % is of the T1-S1 in vivo sum.", "",
-              "| Zone | Axis | In vivo | V1 | Given up | Given up, % of T1-S1 | In vivo, % of T1-S1 | Tags |", "|---|---|---|---|---|---|---|---|"]
+    lines += ["## Zones (`zones`)", "", "Sums of the per-level values (key `in_vivo`: the literature values, tags in the last column). "
+              "'Given up' = literature less V1 on that axis; % is of the T1-S1 literature sum.", "",
+              "| Zone | Axis | Literature | V1 | Given up | Given up, % of T1-S1 | Literature, % of T1-S1 | Tags |", "|---|---|---|---|---|---|---|---|"]
     for zn, zd in z.items():
         for ax in AXES:
             e = zd[ax]
             lines.append(f"| {zn} | {ax} | {f(e['in_vivo'])} | {f(e['v1'])} | {f(e['given_up'])} | {f(e['given_up_pct_of_t1_s1'], 0)} | {f(e['in_vivo_pct_of_t1_s1'], 0)} | {', '.join(e['tags'])} |")
     neg = [f"{zn} {ax}" for zn, zd in z.items() for ax in AXES if zd[ax]["given_up"] < 0]
-    lines += ["", "Negative 'given up' means the V1 target is above the in vivo sum: " + ("; ".join(neg) if neg else "none") + ".", ""]
+    lines += ["", "Negative 'given up' means the V1 target is above the literature sum: " + ("; ".join(neg) if neg else "none") + ".", ""]
 
     lines += ["## Twist, T1 to S1 (`ar_t1_s1`)", "", "| Quantity | Degrees each way | Key |", "|---|---|---|",
               f"| Fujimori 2012, T1-L1 measured whole | {f(ar['fujimori_t1_l1_direct_deg'])} | fujimori_t1_l1_direct_deg |",
@@ -418,10 +488,18 @@ def render(d):
               f"(criterion: `walking.v1.criterion`).",
               "- The model's lumbosacral forward peak may include a standing lean, so the forward comparison is indicative only.", ""]
 
-    lines += ["## Round 2 targets more than 25 % off the primary value (`differences_from_round2`, over_25pct)", "",
-              "| Level | Axis | Round 2 | Primary | % |", "|---|---|---|---|---|"]
+    lines += ["## Junction forward-plus-back bend: basis and sensitivity (`junction_fe_basis`)", "", jb["statement"], "",
+              "| Basis (White & Panjabi Table 2-3) | T9/10 | T10/11 | T11/12 | T12/L1 | Junction share of forward bend, % | First level on its stop (pose fraction) | "
+              "Stop floor, forward 45 / 60 / 75 deg lean, deg |", "|---|---|---|---|---|---|---|---|"]
+    for nm, b in jb["bases"].items():
+        lines.append(f"| {nm.replace('_', ' ')} | " + " | ".join(f(b["junction_fe_total_deg"][x], 0) for x in ("T9/10", "T10/11", "T11/12", "T12/L1"))
+                     + f" | {f(b['junction_flex_share_sum'] * 100, 1)} | {b['first_stop']['level']} ({f(b['first_stop']['pose_fraction'], 4)}) | "
+                     + " / ".join(f(v, 2) for v in b["stop_floor_forward_deg"].values()) + " |")
+    lines += ["", f"Rule: {jb['rule']}. Split: {jb['flex_ext_split']['note']} (tag {jb['flex_ext_split']['tag']}).", ""]
+    lines += ["## Round 2 targets more than 25 % off the literature value (`differences_from_round2`, over_25pct)", "",
+              "| Level | Axis | Round 2 | Literature | Tag | % |", "|---|---|---|---|---|---|"]
     for x in big:
-        lines.append(f"| {x['level']} | {x['axis']} | {f(x['round2_value'], 2)} | {f(x['primary_value'], 2)} | {f(x['pct'], 0)} |")
+        lines.append(f"| {x['level']} | {x['axis']} | {f(x['round2_value'], 2)} | {f(x['primary_value'], 2)} | {x['literature_tag']} | {f(x['pct'], 0)} |")
     lines += ["", d["differences_rule"], "", "## Not sourced (`gaps`)", ""] + [f"- {g}" for g in d["gaps"]] + [""]
     return "\n".join(lines)
 

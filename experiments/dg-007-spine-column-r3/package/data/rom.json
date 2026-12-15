@@ -35,10 +35,18 @@
   ],
   "twist_joint_needs_note": "T1-S1 each way (low, high) less the moving column's own V1 twist (spinelib ar_deg, the low targets); with T1 to T9 rigid the joint in the block carries the rest"
  },
+ "basis_label": "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)",
+ "basis_labels": {
+  "in_vivo": "literature ranges per level: in vivo where an in vivo paper prints the level (thoracic side bend and twist: Fujimori; lumbar: Widmer, Pearcy & Tibrewal); thoracic forward-plus-back bend T1/2..T12/L1, including the junction T9/10..T12/L1, from White & Panjabi 1990 Table 2-3, a compilation of representative values, mostly in vitro (tag `compilation`); every flexion/extension split unsourced or [design] (tag `unsourced`)",
+  "invivo (share basis in springs.json, spring_fit2/3.json, lead_column.json, spring_set.json)": "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)",
+  "primary_value (differences_from_round2)": "the literature value in `in_vivo` at that level and axis; its tag there says whether it is primary or a compilation",
+  "shares": "literature shares (in vivo where it exists; junction forward/back from a mostly in-vitro compilation)"
+ },
  "differences_from_round2": [
   {
    "axis": "fe_total_deg",
    "level": "T9/10",
+   "literature_tag": "compilation",
    "over_25pct": true,
    "pct": -45.0,
    "primary_value": 6,
@@ -47,6 +55,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "T9/10",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.6,
@@ -55,6 +64,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "T9/10",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 2.7,
@@ -63,6 +73,7 @@
   {
    "axis": "fe_total_deg",
    "level": "T10/11",
+   "literature_tag": "compilation",
    "over_25pct": true,
    "pct": -60.0,
    "primary_value": 9,
@@ -71,6 +82,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "T10/11",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.8,
@@ -79,6 +91,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "T10/11",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 2.6,
@@ -87,6 +100,7 @@
   {
    "axis": "fe_total_deg",
    "level": "T11/12",
+   "literature_tag": "compilation",
    "over_25pct": true,
    "pct": -68.3333,
    "primary_value": 12,
@@ -95,6 +109,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "T11/12",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 2.3,
@@ -103,6 +118,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "T11/12",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.3,
@@ -111,6 +127,7 @@
   {
    "axis": "fe_total_deg",
    "level": "T12/L1",
+   "literature_tag": "compilation",
    "over_25pct": true,
    "pct": -65.0,
    "primary_value": 12,
@@ -119,6 +136,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "T12/L1",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 2.2,
@@ -127,6 +145,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "T12/L1",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 0.5,
@@ -135,6 +154,7 @@
   {
    "axis": "fe_total_deg",
    "level": "L1/2",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 9.9,
@@ -143,6 +163,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "L1/2",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 4.0,
    "primary_value": 5.0,
@@ -151,6 +172,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "L1/2",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.0,
@@ -159,6 +181,7 @@
   {
    "axis": "ar_each_way_deg_high",
    "level": "L1/2",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 130.0,
    "primary_value": 1.0,
@@ -167,6 +190,7 @@
   {
    "axis": "ar_each_way_deg_twist_py_fujii",
    "level": "L1/2",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 30.0,
    "primary_value": 1.0,
@@ -175,6 +199,7 @@
   {
    "axis": "fe_total_deg",
    "level": "L2/3",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 11.5,
@@ -183,6 +208,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "L2/3",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 3.6364,
    "primary_value": 5.5,
@@ -191,6 +217,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "L2/3",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.0,
@@ -199,6 +226,7 @@
   {
    "axis": "ar_each_way_deg_high",
    "level": "L2/3",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 120.0,
    "primary_value": 1.0,
@@ -207,6 +235,7 @@
   {
    "axis": "ar_each_way_deg_twist_py_fujii",
    "level": "L2/3",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 40.0,
    "primary_value": 1.0,
@@ -215,6 +244,7 @@
   {
    "axis": "fe_total_deg",
    "level": "L3/4",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 12.2,
@@ -223,6 +253,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "L3/4",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 14.0,
    "primary_value": 5.0,
@@ -231,6 +262,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "L3/4",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.5,
@@ -239,6 +271,7 @@
   {
    "axis": "ar_each_way_deg_high",
    "level": "L3/4",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 46.6667,
    "primary_value": 1.5,
@@ -247,6 +280,7 @@
   {
    "axis": "ar_each_way_deg_twist_py_fujii",
    "level": "L3/4",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 13.3333,
    "primary_value": 1.5,
@@ -255,6 +289,7 @@
   {
    "axis": "fe_total_deg",
    "level": "L4/5",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 14.7,
@@ -263,6 +298,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "L4/5",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 43.3333,
    "primary_value": 3.0,
@@ -271,6 +307,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "L4/5",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.5,
@@ -279,6 +316,7 @@
   {
    "axis": "ar_each_way_deg_high",
    "level": "L4/5",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 73.3333,
    "primary_value": 1.5,
@@ -287,6 +325,7 @@
   {
    "axis": "ar_each_way_deg_twist_py_fujii",
    "level": "L4/5",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 13.3333,
    "primary_value": 1.5,
@@ -295,6 +334,7 @@
   {
    "axis": "fe_total_deg",
    "level": "L5/S1",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 14.3,
@@ -303,6 +343,7 @@
   {
    "axis": "lb_each_way_deg",
    "level": "L5/S1",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 73.3333,
    "primary_value": 1.5,
@@ -311,6 +352,7 @@
   {
    "axis": "ar_each_way_deg",
    "level": "L5/S1",
+   "literature_tag": "primary",
    "over_25pct": false,
    "pct": 0.0,
    "primary_value": 1.0,
@@ -319,6 +361,7 @@
   {
    "axis": "ar_each_way_deg_high",
    "level": "L5/S1",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 180.0,
    "primary_value": 1.0,
@@ -327,13 +370,14 @@
   {
    "axis": "ar_each_way_deg_twist_py_fujii",
    "level": "L5/S1",
+   "literature_tag": "primary",
    "over_25pct": true,
    "pct": 60.0,
    "primary_value": 1.0,
    "round2_value": 1.6
   }
  ],
- "differences_rule": "pct = (round 2 - primary) / primary x 100; over_25pct when |pct| > 25. flex/ext rows are omitted: both sides use the same unsourced split, so their pct equals fe_total's.",
+ "differences_rule": "pct = (round 2 - literature) / literature x 100 (the literature value is in the key primary_value; its tag, primary or compilation, in literature_tag); over_25pct when |pct| > 25. flex/ext rows are omitted: both sides use the same unsourced split, so their pct equals fe_total's.",
  "gaps": [
   "Thoracic flexion and extension per level: no in vivo source in the folder. The only per-level figures are White & Panjabi 1990 Table 2-3, combined flexion plus extension, 'representative' values, mostly in vitro, sources not given per value. Round 2's Morita 2013 values (fetch-summary) are not in the folder.",
   "Flexion versus extension split, every level: unsourced. Lumbar: Pearcy, Portek & Shepherd 1984 (Spine 9:294) is not in the folder; White & Panjabi Table 2-5 and Widmer Fig. 3 print flexion plus extension only, so round 2's lumbar shares are kept, tagged unsourced. Thoracic: round 2's 60/40 [design] split is applied, unsourced.",
@@ -841,7 +885,7 @@
     "value": 5.1051
    },
    "T1/2": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -849,7 +893,7 @@
     "value": 1.6
    },
    "T10/11": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -857,7 +901,7 @@
     "value": 3.6
    },
    "T11/12": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -865,7 +909,7 @@
     "value": 4.8
    },
    "T12/L1": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -873,7 +917,7 @@
     "value": 4.8
    },
    "T2/3": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -881,7 +925,7 @@
     "value": 1.6
    },
    "T3/4": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -889,7 +933,7 @@
     "value": 1.6
    },
    "T4/5": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -897,7 +941,7 @@
     "value": 1.6
    },
    "T5/6": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -905,7 +949,7 @@
     "value": 1.6
    },
    "T6/7": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -913,7 +957,7 @@
     "value": 2.0
    },
    "T7/8": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -921,7 +965,7 @@
     "value": 2.4
    },
    "T8/9": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -929,7 +973,7 @@
     "value": 2.4
    },
    "T9/10": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.4,
     "source": "in vivo fe_total x extension share 0.400; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1185,158 +1229,170 @@
    },
    "T1/2": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       3,
       5
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 4
    },
    "T10/11": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       4,
       14
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 9
    },
    "T11/12": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       6,
       20
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 12
    },
    "T12/L1": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       6,
       20
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 12
    },
    "T2/3": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       3,
       5
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 4
    },
    "T3/4": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       2,
       5
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 4
    },
    "T4/5": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       2,
       5
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 4
    },
    "T5/6": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       3,
       5
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 4
    },
    "T6/7": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       2,
       7
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 5
    },
    "T7/8": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       3,
       8
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 6
    },
    "T8/9": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       3,
       8
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 6
    },
    "T9/10": {
     "alternatives": [],
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
+    "conditions_detail": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
     "sd_or_range": {
      "range": [
       3,
       8
      ]
     },
-    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; primary (compilation, representative, mostly in vitro); combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
-    "tag": "primary",
+    "source": "White & Panjabi 1990 white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative; a compilation, not an in vivo measurement; combined flexion plus extension; the only per-level thoracic flexion/extension in the folder",
+    "tag": "compilation",
     "value": 6
    }
   },
@@ -1382,7 +1438,7 @@
     "value": 9.1949
    },
    "T1/2": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1390,7 +1446,7 @@
     "value": 2.4
    },
    "T10/11": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1398,7 +1454,7 @@
     "value": 5.4
    },
    "T11/12": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1406,7 +1462,7 @@
     "value": 7.2
    },
    "T12/L1": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1414,7 +1470,7 @@
     "value": 7.2
    },
    "T2/3": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1422,7 +1478,7 @@
     "value": 2.4
    },
    "T3/4": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1430,7 +1486,7 @@
     "value": 2.4
    },
    "T4/5": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1438,7 +1494,7 @@
     "value": 2.4
    },
    "T5/6": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1446,7 +1502,7 @@
     "value": 2.4
    },
    "T6/7": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1454,7 +1510,7 @@
     "value": 3.0
    },
    "T7/8": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1462,7 +1518,7 @@
     "value": 3.6
    },
    "T8/9": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1470,7 +1526,7 @@
     "value": 3.6
    },
    "T9/10": {
-    "conditions": "compilation of cited studies, 'representative values' with 'limits of ranges', sources not given per value, mostly in vitro (the text says the AR column 'coincides somewhat' with in vivo pins of Gregersen and Lucas)",
+    "conditions": "representative values, mostly in vitro, sources not given per value",
     "sd_or_range": null,
     "share": 0.6,
     "source": "in vivo fe_total x flexion share 0.600; the split is round 2 junction split 60/40, [design] (targets.json flexion_share_of_fe.junction), applied to every thoracic level",
@@ -1902,6 +1958,108 @@
     "value": 1.6
    }
   }
+ },
+ "junction_fe_basis": {
+  "bases": {
+   "limit_high": {
+    "first_stop": {
+     "level": "T11/12",
+     "pose_fraction": 0.2841
+    },
+    "flex_shares_moving_column": {
+     "L1/2": 0.0714,
+     "L2/3": 0.1036,
+     "L3/4": 0.132,
+     "L4/5": 0.1494,
+     "L5/S1": 0.1078,
+     "T10/11": 0.0984,
+     "T11/12": 0.1406,
+     "T12/L1": 0.1406,
+     "T9/10": 0.0563
+    },
+    "junction_fe_total_deg": {
+     "T10/11": 14,
+     "T11/12": 20,
+     "T12/L1": 20,
+     "T9/10": 8
+    },
+    "junction_flex_share_sum": 0.4359,
+    "stop_floor_forward_deg": {
+     "forward 45 deg lean": 3.8723,
+     "forward 60 deg lean": 7.6452,
+     "forward 75 deg lean": 11.7915
+    }
+   },
+   "limit_low": {
+    "first_stop": {
+     "level": "T11/12",
+     "pose_fraction": 0.6603
+    },
+    "flex_shares_moving_column": {
+     "L1/2": 0.1023,
+     "L2/3": 0.1485,
+     "L3/4": 0.1892,
+     "L4/5": 0.2141,
+     "L5/S1": 0.1545,
+     "T10/11": 0.0403,
+     "T11/12": 0.0605,
+     "T12/L1": 0.0605,
+     "T9/10": 0.0302
+    },
+    "junction_fe_total_deg": {
+     "T10/11": 4,
+     "T11/12": 6,
+     "T12/L1": 6,
+     "T9/10": 3
+    },
+    "junction_flex_share_sum": 0.1915,
+    "stop_floor_forward_deg": {
+     "forward 45 deg lean": 0.0,
+     "forward 60 deg lean": 0.0219,
+     "forward 75 deg lean": 0.9548
+    }
+   },
+   "representative": {
+    "first_stop": {
+     "level": "T11/12",
+     "pose_fraction": 0.3967
+    },
+    "flex_shares_moving_column": {
+     "L1/2": 0.0851,
+     "L2/3": 0.1236,
+     "L3/4": 0.1574,
+     "L4/5": 0.1782,
+     "L5/S1": 0.1285,
+     "T10/11": 0.0755,
+     "T11/12": 0.1007,
+     "T12/L1": 0.1007,
+     "T9/10": 0.0503
+    },
+    "junction_fe_total_deg": {
+     "T10/11": 9,
+     "T11/12": 12,
+     "T12/L1": 12,
+     "T9/10": 6
+    },
+    "junction_flex_share_sum": 0.3272,
+    "stop_floor_forward_deg": {
+     "forward 45 deg lean": 0.9472,
+     "forward 60 deg lean": 3.5756,
+     "forward 75 deg lean": 6.6217
+    }
+   }
+  },
+  "conditions": "representative values, mostly in vitro, sources not given per value",
+  "flex_ext_split": {
+   "junction": 0.6,
+   "note": "round 2's 60/40 [design] split, applied to every thoracic level",
+   "tag": "unsourced"
+  },
+  "in_vivo_per_level_data_in_folder": false,
+  "rule": "flex share per moving level = fe_total x flexion share / sum over the moving column, rounded to 4 places as published; floor at a forward lean of x deg = sum over levels of max(0, share x (x / 90) x V1 total flexion - V1 flexion stop) (springs.py stop_floor); lumbar levels unchanged across bases",
+  "source": "white-panjabi-1990.md Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative",
+  "statement": "No in vivo per-level forward/back range for T9/10 to T12/L1 is in the folder. The basis uses White & Panjabi 1990 Table 2-3's representative values, a compilation (representative values, mostly in vitro, sources not given per value). The sensitivity bases use the same table's printed limits of range; they are not in vivo either.",
+  "tag": "compilation"
  },
  "levels": [
   "T1/2",
@@ -2604,6 +2762,7 @@
     "in_vivo": 138.6,
     "in_vivo_pct_of_t1_s1": 100.0,
     "tags": [
+     "compilation",
      "primary"
     ],
     "v1": 77.5
@@ -2676,7 +2835,7 @@
     "in_vivo": 37,
     "in_vivo_pct_of_t1_s1": 26.6955,
     "tags": [
-     "primary"
+     "compilation"
     ],
     "v1": 0
    },
@@ -2739,7 +2898,7 @@
     "in_vivo": 39,
     "in_vivo_pct_of_t1_s1": 28.1385,
     "tags": [
-     "primary"
+     "compilation"
     ],
     "v1": 14.9
    },

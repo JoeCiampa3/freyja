@@ -15,16 +15,19 @@ from scipy import ndimage
 HERE = Path(__file__).resolve().parent
 G = HERE.parents[1]
 REPO = HERE.parents[3]
-R2_SCRIPTS = REPO / "experiments" / "dg-006-spine-column-r2" / "package" / "scripts"
-if str(R2_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(R2_SCRIPTS))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import r2path  # noqa: E402  (round 2's pinned package, vendored under package/r2)
+R2_SCRIPTS = r2path.R2_SCRIPTS
 
 import levels as LV  # noqa: E402
 import spinelib as sl  # noqa: E402
 
 MESH_DIR_REL = "experiments/dg-007-spine-column-r3/inputs/meshes"
-LV.DEFAULT_MESH_DIR = MESH_DIR_REL          # ringfit.mesh_sections and levels.mesh_path read this
 MESH_DIR = REPO / MESH_DIR_REL
+# ringfit.mesh_sections reads LV.REPO / LV.DEFAULT_MESH_DIR; the vendored levels.py's REPO (its parents[4]) is not the repo root, so
+# the directory is given absolute (an absolute right operand replaces the left one). Not written to any output.
+LV.DEFAULT_MESH_DIR = str(MESH_DIR)
 BODY_OBJ = "freyja-body-v3-workbench.obj"
 
 GRID = LV.SOLID_GRID_MM

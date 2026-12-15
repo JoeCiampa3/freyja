@@ -1,6 +1,6 @@
 {
   "schema": "dg-007-rom-sources/1",
-  "note": "Hand-entered from the extracts in experiments/dg-007-spine-column-r3/inputs/literature/ (each read in full) and, where tagged fetch-summary, from round 2's pinned files. Angles in degrees. Each entry: value, sd_or_range ({sd}, {range:[lo,hi]} or null), unit, source_file, page_or_table, conditions, tag. 'one side' = each way; 'total' = right plus left or flexion plus extension. Level names use '/' (T9/10, L5/S1); the extracts print T9-T10, L1-2, L1/2.",
+  "note": "Hand-entered from the extracts in experiments/dg-007-spine-column-r3/inputs/literature/ (each read in full) and, where tagged fetch-summary, from round 2's pinned files. Angles in degrees. Each entry: value, sd_or_range ({sd}, {range:[lo,hi]} or null), unit, source_file, page_or_table, conditions, tag. Tags: primary = read in full from an in vivo paper's own table or figure (or an in vivo study's column with its source named, White and Panjabi Table 2-5); compilation = White and Panjabi Tables 2-3 and 2-4, representative values, mostly in vitro, sources not given per value (read in full, but not in vivo); fetch-summary as elsewhere. 'one side' = each way; 'total' = right plus left or flexion plus extension. Level names use '/' (T9/10, L5/S1); the extracts print T9-T10, L1-2, L1/2.",
   "conditions": {
     "F12": "in vivo, 13 healthy males aged 30-36, supine on a CT table, pelvis belted to the table, arms behind the head, maximum active trunk rotation; mean (SD) to one side, right and left pooled; each vertebra relative to the one below",
     "F14": "in vivo, 15 healthy males aged about 33, supine on a CT table, no pelvis fixation stated, maximum active lateral bending; mean (SD) of right and left, one side",
@@ -65,35 +65,35 @@
     "pearcy1984.ar_left_lumbar": {"value": 5, "sd_or_range": {"range": [1, 11]}, "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 1, p 584, to the left", "conditions": "PT", "tag": "primary"},
     "pearcy1984.lb_total_lumbar": {"value": 35, "sd_or_range": {"range": [15, 48]}, "unit": "deg", "source_file": "pearcy-1984.md", "page_or_table": "Table 1, p 584, lumbar spine as a whole, total", "conditions": "PT", "tag": "primary"},
     "wp1990.t23_fe_total": {
-      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative", "conditions": "WP23", "tag": "primary",
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), combined flexion/extension, representative", "conditions": "WP23", "tag": "compilation",
       "values": {"T1/2": [4, 3, 5], "T2/3": [4, 3, 5], "T3/4": [4, 2, 5], "T4/5": [4, 2, 5], "T5/6": [4, 3, 5], "T6/7": [5, 2, 7],
                  "T7/8": [6, 3, 8], "T8/9": [6, 3, 8], "T9/10": [6, 3, 8], "T10/11": [9, 4, 14], "T11/12": [12, 6, 20], "T12/L1": [12, 6, 20]},
       "values_format": "[representative, limit lo, limit hi]"
     },
     "wp1990.t23_lb_one_side": {
-      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), one side lateral bending, representative", "conditions": "WP23", "tag": "primary",
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), one side lateral bending, representative", "conditions": "WP23", "tag": "compilation",
       "values": {"T1/2": [5, 5, 5], "T2/3": [6, 5, 7], "T3/4": [5, 3, 7], "T4/5": [6, 5, 6], "T5/6": [6, 5, 6], "T6/7": [6, 6, 6],
                  "T7/8": [6, 3, 8], "T8/9": [6, 4, 7], "T9/10": [6, 4, 7], "T10/11": [7, 3, 10], "T11/12": [9, 4, 13], "T12/L1": [8, 5, 10]},
       "values_format": "[representative, limit lo, limit hi]; T1/2 and T6/7 print a single limit, entered as lo = hi"
     },
     "wp1990.t23_ar_one_side": {
-      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), one side axial rotation, representative", "conditions": "WP23", "tag": "primary",
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-3, p 103 (PDF p 125), one side axial rotation, representative", "conditions": "WP23", "tag": "compilation",
       "values": {"T1/2": [9, 14, 14], "T2/3": [8, 4, 12], "T3/4": [8, 5, 11], "T4/5": [8, 5, 11], "T5/6": [8, 5, 11], "T6/7": [7, 4, 11],
                  "T7/8": [7, 4, 11], "T8/9": [6, 6, 7], "T9/10": [4, 3, 5], "T10/11": [2, 2, 3], "T11/12": [2, 2, 3], "T12/L1": [2, 2, 3]},
       "values_format": "[representative, limit lo, limit hi]; T1/2 prints a single limit 14, entered as lo = hi"
     },
     "wp1990.t24_fe_total": {
-      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), combined flexion/extension, representative", "conditions": "WP24", "tag": "primary",
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), combined flexion/extension, representative", "conditions": "WP24", "tag": "compilation",
       "values": {"L1/2": [12, 5, 16], "L2/3": [14, 8, 18], "L3/4": [15, 6, 17], "L4/5": [16, 9, 21], "L5/S1": [17, 10, 24]},
       "values_format": "[representative, limit lo, limit hi]"
     },
     "wp1990.t24_lb_one_side": {
-      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), one side lateral bending, representative", "conditions": "WP24", "tag": "primary",
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), one side lateral bending, representative", "conditions": "WP24", "tag": "compilation",
       "values": {"L1/2": [6, 3, 8], "L2/3": [6, 3, 10], "L3/4": [8, 4, 12], "L4/5": [6, 3, 9], "L5/S1": [3, 2, 6]},
       "values_format": "[representative, limit lo, limit hi]"
     },
     "wp1990.t24_ar_one_side": {
-      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), one side axial rotation, representative", "conditions": "WP24", "tag": "primary",
+      "unit": "deg", "source_file": "white-panjabi-1990.md", "page_or_table": "Table 2-4, p 107 (PDF p 129), one side axial rotation, representative", "conditions": "WP24", "tag": "compilation",
       "values": {"L1/2": [2, 1, 3], "L2/3": [2, 1, 3], "L3/4": [2, 1, 3], "L4/5": [2, 1, 3], "L5/S1": [1, 0, 2]},
       "values_format": "[representative, limit lo, limit hi]"
     },

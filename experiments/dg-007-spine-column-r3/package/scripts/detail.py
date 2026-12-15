@@ -78,9 +78,9 @@ def run(quick=False, figures=True):
     import leadcheck as L
 
     mat = load_materials()
-    out = {"schema": "dg-007-detail/1", "inputs": {"levels": "experiments/dg-006-spine-column-r2/package/data/levels.json",
+    out = {"schema": "dg-007-detail/1", "inputs": {"levels": "package/r2/package/data/levels.json (vendored copy of experiments/dg-006-spine-column-r2/package/data/levels.json)",
                                                    "meshes": DG.MESH_DIR_REL, "materials": "package/data/materials.json" if mat else "absent: round 2 values, unsourced",
-                                                   "round2_scripts": "experiments/dg-006-spine-column-r2/package/scripts (imported)"},
+                                                   "round2_scripts": "package/r2/package/scripts (vendored copy of experiments/dg-006-spine-column-r2/package/scripts, imported)"},
            "quick": quick}
     # ---- job 1
     secs_r2 = F.r2_basis_sections()

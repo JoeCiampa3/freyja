@@ -32,7 +32,7 @@ def test_schema(d):
         assert set(d["in_vivo"][ax]) == set(d["levels"])
         assert set(d["v1_target"][ax]) == set(MOVING)
         for e in list(d["in_vivo"][ax].values()) + list(d["v1_target"][ax].values()):
-            assert e["tag"] in ("primary", "fetch-summary", "unsourced") and e["source"]
+            assert e["tag"] in ("primary", "compilation", "fetch-summary", "unsourced") and e["source"]
     for scope in ("moving_column", "whole_t1_s1"):
         assert set(d["shares"][scope]) == {"flex", "ext", "lb", "ar"}
     assert set(d["zones"]) == {"T1-T9 (rigid block)", "T9-L1 (junction)", "L1-S1 (lumbar)", "T1-S1"}
@@ -71,6 +71,29 @@ def test_spot_values_against_extracts(d):
     assert d["walking"]["in_vivo"]["regions"]["lumbar"]["lb"]["peak_to_peak_deg"] == 9.0   # Crosbie 1997 Table 2
     a = d["ar_t1_s1"]
     assert a["fujimori_t1_l1_direct_deg"] == 24.9 and a["t1_s1_each_way_deg"] == [28.9, 30.9]
+
+
+def test_junction_basis_is_not_tagged_in_vivo(d):
+    """Review 1 finding 1: White & Panjabi Table 2-3 is a mostly in vitro compilation; no row from it carries `primary`."""
+    iv = d["in_vivo"]
+    for L in d["levels"][:12]:  # T1/2..T12/L1: forward-plus-back from Table 2-3
+        e = iv["fe_total_deg"][L]
+        assert e["tag"] == "compilation" and e["conditions"] == "representative values, mostly in vitro, sources not given per value"
+        assert iv["flex_deg"][L]["tag"] == "unsourced" and iv["ext_deg"][L]["tag"] == "unsourced"
+    assert "compilation" in d["basis_label"] and "in vivo where it exists" in d["basis_label"]
+    jb = d["junction_fe_basis"]
+    assert jb["in_vivo_per_level_data_in_folder"] is False
+    b = jb["bases"]
+    assert set(b) == {"representative", "limit_low", "limit_high"}
+    # the representative basis reproduces springs.json's stop floor (C3) with the same rule
+    springs = json.loads((G / "package" / "data" / "springs.json").read_text(encoding="utf-8"))
+    sf = springs["shares"]["stop_floor"]["invivo"]["redistribution_floor_deg"]
+    for k, v in b["representative"]["stop_floor_forward_deg"].items():
+        assert v == pytest.approx(sf[k], abs=2e-3), k
+    lo, hi = (b[k]["stop_floor_forward_deg"]["forward 75 deg lean"] for k in ("limit_low", "limit_high"))
+    assert lo < b["representative"]["stop_floor_forward_deg"]["forward 75 deg lean"] < hi
+    for x in d["differences_from_round2"]:
+        assert x["literature_tag"] in ("primary", "compilation")
 
 
 def test_flags(d):

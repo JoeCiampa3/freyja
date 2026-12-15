@@ -469,6 +469,19 @@
  ],
  "gate": {
   "criterion": "every custom part, and every bought part Joe machines, has a route on Joe's equipment (adr-0021) and each critical feature holds now, after a named adr-0022 step, or with an in-house remedy (bom.py R3, R4)",
+  "cup_pocket_depth": {
+   "after_qualification_mm": 0.025,
+   "band_status_in_detail_json": "guess",
+   "class": "position_one_setup",
+   "feature": "cup pocket depth (pivot height)",
+   "g1_result_at_pm_0.02": "FAIL",
+   "g1_result_at_pm_0.05": "pass",
+   "note": "G1 fails on a guessed tolerance: the +/-0.02 mm pocket depth band is 'guess' in detail.json (tolerances[cup seat]); at +/-0.02 G1 is FAIL, at +/-0.05 it is pass (one setup holds +/-0.025 mm after adr-0022 T1 axes (D5), +/-0.05 now)",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "shop_now_mm": 0.05,
+   "verdict_at_pm_0.02": "cannot hold",
+   "verdict_at_pm_0.05": "holds"
+  },
   "design_change_remedies": [
    "cup plate with rim: cup pocket depth (pivot height): design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part"
   ],
