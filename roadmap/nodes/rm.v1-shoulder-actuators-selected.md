@@ -4,7 +4,7 @@ id: rm.v1-shoulder-actuators-selected
 title: "Shoulder actuators selected and recorded against the shoulder map: pitch, roll and the custom yaw drive"
 short: Shoulder sel.
 parent: rm.v1-shoulder-actuation
-blocked_by: [rm.v1-actuator-sizing-method, rm.v1-shoulder-concept, rm.v1-shoulder-actuator-map, rm.v1-upper-arm-requirements, rm.v1-upper-arm-actuator-peak-req]
+blocked_by: [rm.v1-actuator-sizing-method, rm.v1-shoulder-concept, rm.v1-shoulder-actuator-map, rm.v1-upper-arm-requirements, rm.v1-upper-arm-actuator-peak-req, rm.v1-shoulder-design-review]
 estimate_days: 2.0
 tags: ["region:arm", "phase:spec"]
 done_when:

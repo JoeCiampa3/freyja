@@ -1,7 +1,7 @@
 ---
 schema: roadmap-node/2
 id: rm.v1-rom-gaps-filled
-title: "The seven Joint ROM values memo12 lists as missing, and the toe's range, are sourced and entered in the sheet"
+title: "Shoulder adduction, the last of the Joint ROM values memo12 lists as missing, sourced and entered in the sheet"
 short: ROM gaps
 parent: rm.v1-ariadne-walk-loads
 blocked_by: [rm.v1-shoulder-adduction-defined]
@@ -14,3 +14,4 @@ memo12, open items. Soucie 2011 holds none of the seven; candidate sources are i
 
 Shoulder adduction waits on rm.v1-shoulder-adduction-defined: the motion is defined before it is sourced.
 
+Roadmap pass 2 (memo 125, approved by Joe 2026-12-15): retitled. The toe, the four lumbosacral values and the two shoulder rotations were entered at memo 25 (stage2g-sheet-spec section 3); shoulder adduction is the one left, and it matters to the controller because a 0 puts the standing arm on its stop.
