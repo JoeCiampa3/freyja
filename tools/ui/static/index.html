@@ -525,7 +525,8 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-library .libtoc li.sub { padding-left: 12px; }
 @media (min-width: 1800px) {
   .page.sec-library { max-width: none; }
-  .sec-library .libsplit { grid-template-columns: 240px minmax(0, 125ch) minmax(360px, 1fr); gap: 28px; }
+  /* the middle track holds .md's 120ch at 16 px; a track's ch is the grid's own (body, 14 px), hence 120 x 16/14 of those */
+  .sec-library .libsplit { grid-template-columns: 240px minmax(0, calc(120ch * 16 / 14)) minmax(360px, 1fr); gap: 28px; }
   .sec-library .libsplit > .libtoc:not(:empty) { display: block; }
   .sec-library .libsplit > .libtoc:empty { display: block; visibility: hidden; }
   .sec-library aside .citedby { column-width: 440px; column-gap: 28px; }
