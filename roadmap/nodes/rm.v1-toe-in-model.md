@@ -9,6 +9,7 @@ estimate_days: 3.0
 tags: ["region:foot", "phase:sim", "stage2"]
 done_when:
   type: manual
+signed_off: true
 ---
 The model and sheet change every Stage 2 decision implies, done once so the three-speed gait run is repeated once, at rm.v1-stage2-closed. Brief: docs/briefs/ariadne/stage2g-brief.md; sheet contract: docs/briefs/ariadne/stage2g-sheet-spec.md. Part A (code, template, tests and the frame experiment) needs no sheet edit and can start once ADRs 0001, 0004 and 0038 are accepted; Part B needs the edited sheet and the ROM values. The estimate is the roadmap's cap; the run adds about 33 minutes of machine time. Manual: Joe signs off after Checkpoint B.
 
