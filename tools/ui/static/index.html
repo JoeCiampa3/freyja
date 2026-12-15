@@ -69,6 +69,8 @@ h2.sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; co
 #toolsmenu.cur summary { border-bottom-color: var(--thread); font-weight: 600; }
 #toolsmenu .menu { position: absolute; top: 44px; left: 0; z-index: 20; min-width: 230px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; box-shadow: var(--shadow); padding: 4px 0; }
 #toolsmenu .menu a { display: block; padding: 6px 12px; border: 0; }
+#toolsmenu .menu button { display: block; width: 100%; text-align: left; padding: 6px 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+#toolsmenu .menu button:hover { color: var(--accent); }
 #nav a .k { color: var(--muted); font-size: 10.5px; margin-left: 3px; font-family: var(--mono); }
 #searchbox { margin-left: auto; position: relative; flex: 0 1 380px; min-width: 150px; }
 @media (max-width: 1400px) { #topbar { gap: 10px; } #nav a, #panes a, #toolsmenu summary { padding-left: 6px; padding-right: 6px; } }
@@ -88,6 +90,38 @@ h2.sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; co
 .banner { margin: 10px 14px 0; padding: 8px 12px; border: 1px solid var(--c-blocked); border-left-width: 5px; border-radius: 5px; background: var(--panel); }
 .banner.info { border-color: var(--line); border-left-color: var(--thread); }
 #main { flex: 1; min-height: 0; overflow: auto; }
+/* ---- the actions and their log (workbench brief 1, T3): docked at the bottom (in the page's column) or the right (beside #main) */
+#dock { flex: none; height: var(--dock-h, 260px); display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--line); position: relative; min-height: 0; }
+#dock[hidden] { display: none; }
+#dock.right { position: fixed; top: 47px; right: 0; bottom: 0; width: var(--dock-w, 520px); height: auto; border-top: 0; border-left: 1px solid var(--line); z-index: 25; }
+body.dock-right #main, body.dock-right #banners { margin-right: var(--dock-w, 520px); }
+#dock .grip { position: absolute; left: 0; right: 0; top: -3px; height: 6px; cursor: ns-resize; z-index: 1; }
+#dock.right .grip { top: 0; bottom: 0; left: -3px; right: auto; width: 6px; height: auto; cursor: ew-resize; }
+#dock .dockbar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; font-size: 13px; }
+#dock .dockbar b { font-family: var(--serif); font-size: 15px; font-weight: 600; margin-right: 4px; }
+#dock .dockbar select { max-width: 280px; }
+#dock .dockbar .spring { flex: 1; }
+#dock #actconfirm { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--thread); border-radius: 4px; background: var(--thread-soft); }
+#dock #actconfirm[hidden], #dock #actarg[hidden] { display: none; }
+#dock #actnote { color: var(--bad); }
+#dock .dockbody { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+#dock.right .dockbody { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+#actruns { list-style: none; margin: 0; padding: 4px 0; overflow: auto; border-right: 1px solid var(--line); }
+#dock.right #actruns { border-right: 0; border-bottom: 1px solid var(--line); max-height: 140px; }
+#actruns button { display: flex; align-items: center; gap: 7px; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 4px 10px; color: var(--ink); font: 12.5px var(--mono); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#actruns button[aria-current] { background: var(--bg); font-weight: 600; }
+#actruns i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+#actruns .st-running i { background: var(--thread); box-shadow: 0 0 0 3px var(--thread-soft); }
+#actruns .st-ok i { background: var(--c-done); }
+#actruns .st-bad i { background: var(--bad); }
+#actview { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+#actview > .empty { padding: 10px; margin: 0; }
+#actview .runhead { flex: none; display: flex; align-items: baseline; gap: 10px; padding: 6px 10px; flex-wrap: wrap; font-size: 12.5px; border-bottom: 1px solid var(--line); }
+#actview .runhead .cmd { font-family: var(--mono); font-weight: 600; }
+#actview .runhead .exit { margin-left: auto; font-family: var(--mono); }
+#actview .runhead .exit.st-running { color: var(--thread); }
+#actview .runhead .exit.st-bad { color: var(--bad); font-weight: 600; }
+#actview pre.out { flex: 1; min-height: 0; margin: 0; padding: 6px 10px 10px; overflow: auto; font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); }
 
 /* ---- shared pieces */
 .ref { font-family: var(--mono); font-size: .92em; color: var(--accent); }
@@ -605,7 +639,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <a href="#/files" data-sec="files">Files</a>
     <a href="#/agents" data-sec="agents">Agents</a>
     <a href="#/harmonia" data-sec="harmonia">Harmonia</a>
-    <details id="toolsmenu"><summary>Tools</summary><div class="menu"><a href="#/tools/trunk-joints" data-sec="tools">Trunk joints in the sculpt</a></div></details>
+    <details id="toolsmenu"><summary>Tools</summary><div class="menu"><a href="#/tools/trunk-joints" data-sec="tools">Trunk joints in the sculpt</a><button type="button" id="dockopen">Actions and their log</button></div></details>
   </nav>
   <div id="panes" role="navigation" aria-label="Workbench">
     <a href="#/cad" data-pane="cad">CAD</a>
@@ -621,6 +655,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 </header>
 <div id="banners" role="status"></div>
 <main id="main" tabindex="-1"></main>
+<section id="dock" hidden aria-label="Actions and their log"></section>
 <div id="peek" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="keys" hidden role="dialog" aria-label="Keyboard keys"><div class="box">
@@ -641,6 +676,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <tr><td><kbd>g</kbd> <kbd>s</kbd></td><td>Sim</td></tr>
     <tr><td><kbd>g</kbd> <kbd>k</kbd></td><td>Claude</td></tr>
     <tr><td><kbd>g</kbd> <kbd>p</kbd></td><td>Pickers</td></tr>
+    <tr><td><kbd>`</kbd></td><td>actions and their log (also in the Tools menu)</td></tr>
     <tr><td><kbd>p</kbd></td><td>Harmonia: the chosen plan in full, and back</td></tr>
     <tr><td><kbd>w</kbd> · <kbd>+</kbd> <kbd>−</kbd></td><td>Harmonia: best or worst first · more or fewer rows</td></tr>
     <tr><td><kbd>v</kbd></td><td>thread graph: orrery or thread</td></tr>

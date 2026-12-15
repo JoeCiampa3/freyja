@@ -15,12 +15,18 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /api/ui/harmonia   the Harmonia tab (body plans brief 1; harmoniaview.py): the committed bodyplan/derived/level0.json and whether it
                             is stale against the inputs now; builds nothing
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
+    GET  /api/ui/actions    the actions (workbench brief 1, T3; actions.py): the fixed list, the sets their arguments come from, the runs
+    POST /api/ui/action     {name, arg?, confirmed?}: start one (token and Origin required); 403 outside the list, 400 for an argument
+                            outside its set, 409 while one of its group runs
+    GET  /api/ui/action/<id>/events   its output as it comes (SSE: start, line, dropped, exit)
+    POST /api/ui/action/<id>/stop     end it and every process under it (token and Origin required)
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
                             lights by beyond those), lineage?path= (T13); each says whether the generated thread is behind
     *    /api/...           every other API route passes through to the roadmap App unchanged (state, node, events, open, pins, pin, unpin)
 
-It writes nothing to the repo. The only write any route can cause is the roadmap's own pins file, through the roadmap's routes.
+It writes nothing to the repo itself. The writes a route can cause are the roadmap's own pins file, through the roadmap's routes, and what
+the `fy` commands of actions.py's list write, each as its row says.
 """
 from __future__ import annotations
 
@@ -38,7 +44,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import agentsview, body, harmoniaview, home, library, peek, repo, search, threadview, trunkview, views
+from . import actions, agentsview, body, harmoniaview, home, library, peek, repo, search, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -119,7 +125,10 @@ class App:
             "/api/ui/agents/show": ("GET", lambda q, h: _json(*agentsview.show_doc(self.root, _one_q(q, "ref"), _one_q(q, "path")))),
             # the Harmonia tab (body plans brief 1): the committed level0.json and whether it is stale; builds nothing
             "/api/ui/harmonia": ("GET", lambda q, h: _json(*harmoniaview.board_doc(self.root))),
+            # the actions (workbench brief 1, T3): the list, the sets of their arguments, this server's runs
+            "/api/ui/actions": ("GET", lambda q, h: _json(200, self.actions.list_doc())),
         })
+        self.actions = actions.Actions(self.root, lambda: self.repo().paths)
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
         self.prefix_routes = {  # "/api/thread/<name>/<one id>": the rest of the path is one percent-encoded id, matched exactly
@@ -290,6 +299,8 @@ class App:
             if not hmac.compare_digest(h.get(TOKEN_HEADER, "").encode("utf-8"), self.token.encode("utf-8")):
                 return _error(403, "forbidden: missing or wrong token")
             return self._thread(lambda: self._impact(body))()
+        if path == "/api/ui/action" or path.startswith("/api/ui/action/"):
+            return self._action(method, path[len("/api/ui/action"):], h, body)
         if path.startswith(OWN_API):
             return self._own_api(method, path, parse_qs(parts.query, keep_blank_values=True), h)
         if path.startswith("/api/"):
@@ -329,6 +340,40 @@ class App:
         if method == "POST" and not hmac.compare_digest(h.get(TOKEN_HEADER, "").encode("utf-8"), self.token.encode("utf-8")):
             return _error(403, "forbidden: missing or wrong token")
         return fn(query, h)
+
+    def _posted_here(self, h) -> bool:
+        """A POST that starts or stops a process carries this launch's token and an Origin naming this server (a missing Origin, which
+        handle() admits for reads, is refused here)."""
+        return (hmac.compare_digest(h.get(TOKEN_HEADER, "").encode("utf-8"), self.token.encode("utf-8"))
+                and h.get("origin") in {f"http://{HOST}:{self.port}", f"http://localhost:{self.port}"})
+
+    def _action(self, method, rest, h, body) -> Response:
+        """T3 (workbench brief 1): POST "" starts an action; GET /<id>/events follows one; POST /<id>/stop ends one (actions.py)."""
+        if rest == "":
+            if method != "POST":
+                return _error(405, "method not allowed")
+            if not self._posted_here(h):
+                return _error(403, "forbidden: missing or wrong token or Origin")
+            try:
+                req = json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError):
+                return _error(400, "the body is not JSON")
+            return _json(*self.actions.start(req))
+        parts = rest.split("/")
+        run = self.actions.get(parts[1]) if len(parts) == 3 and parts[0] == "" and parts[2] in ("events", "stop") else None
+        if run is None:
+            return _error(404, "no such action run")
+        if parts[2] == "events":
+            if method != "GET":
+                return _error(405, "method not allowed")
+            last = h.get("last-event-id", "")
+            after = int(last) if last.isdigit() else -1
+            return Response(200, {"Content-Type": "text/event-stream", "Cache-Control": "no-store"}, stream=self.actions.events(run, after))
+        if method != "POST":
+            return _error(405, "method not allowed")
+        if not self._posted_here(h):
+            return _error(403, "forbidden: missing or wrong token or Origin")
+        return _json(*self.actions.stop(run))
 
     def _static(self, raw) -> Response:
         name = unquote(raw)
@@ -498,6 +543,7 @@ def serve(root, port=DEFAULT_PORT, open_query=None, browser=True, page="home", f
     except KeyboardInterrupt:
         pass
     finally:
+        app.actions.stop_all()  # an action outlives no server (the workbench's job object also ends them with the window)
         srv.server_close()
     return 0
 

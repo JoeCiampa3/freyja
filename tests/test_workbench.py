@@ -15,6 +15,10 @@ T2, room for new tabs: the panes (CAD, Sim, Claude, Pickers) are a second tab gr
 opened by g plus a free letter, and the bar holds them without overflowing at 1280, 1440 and 1920 CSS px. In a plain browser the Claude tab
 says in one line that it needs `fy workbench` (G-A4).
 
+T3, actions: the log pane (Tools menu, or the ` key) starts an action of tools/ui/actions.py's list and shows its command line, its lines as
+they come, Stop and the exit (G-A6's page side; the server's side and G-A5 and G-A7 are tests/test_ui_actions.py). T4: the CONVENTIONS rows
+for tools/ui and tools/workbench.
+
 Run from the repo root:
     python -m pytest tests/test_workbench.py
 """
@@ -351,3 +355,88 @@ extra.q = Math.round($("#q").getBoundingClientRect().width);
 """, size=(width, 900))
     assert r["fails"] == [], r["fails"]
     assert r["over"] <= 0 and r["overlap"] == [] and r["out"] == [] and r["q"] >= (150 if width > 1180 else 120), r
+
+
+# ---- T4: CONVENTIONS (lands with T3) ---------------------------------------------------------------------------------------------------
+
+def test_t4_conventions_has_the_workbench_row_and_the_amended_tools_ui_row():
+    lines = (REPO / "CONVENTIONS.md").read_text(encoding="utf-8").splitlines()
+    rows = {l.split("|")[1].strip(): l for l in lines if l.startswith("| `tools/")}
+    ui, wb = rows["`tools/ui/`"], rows["`tools/workbench/`"]
+    assert "`actions.py`" in ui and "`sim/runs/*/raw.npz`" in ui and "`data/envelope/cache/inspect/**`" in ui and "read-only" in ui
+    assert "writes nothing to the repo" in ui and "shell=False" in ui
+    assert wb.rstrip().endswith("| authored |") and "Tauri 2" in wb and "`target/`" in wb and "gitignored" in wb and "`fy workbench`" in wb
+    assert lines.index(wb) == lines.index(ui) + 1  # beside the app it hosts
+
+
+# ---- T3: the actions' log pane (the server's side is tests/test_ui_actions.py) -----------------------------------------------------------
+
+def test_t3_g_a6_the_log_pane_starts_an_action_and_shows_its_lines_as_they_come_then_its_exit(tmp_path, monkeypatch):
+    """The pane opens from the Tools menu, offers exactly the list with each argument's set, starts an action through POST /api/ui/action,
+    and shows its command line, each line as its event arrives, Stop while it runs, then the exit; an action that asks for confirmation asks
+    in the pane before any request; the pane docks at the right and closes with the ` key."""
+    from test_ui_actions import FakeProc, _repo
+    from test_ui_harness import app_page
+    from ui import actions
+    ids = iter(["run1", "run2"])
+    monkeypatch.setattr(actions.secrets, "token_hex", lambda n: next(ids))
+    app = ui_server.App(_repo(tmp_path), port=8765, token="t", opener=lambda p: None)
+    procs = []
+    app.actions.popen = lambda argv, **kw: procs.append(FakeProc(9000 + len(procs))) or procs[-1]
+    app.actions.kill = lambda p: p.finish(1)
+    targets = APP_TARGETS + ["/api/ui/actions", ("POST /api/ui/action", json.dumps({"name": "cad.drift", "arg": "part.a"}).encode()),
+                             ("POST /api/ui/action/run1/stop", b"")]
+    r = app_page(tmp_path, app, targets, r"""
+await sleep(200);
+const ESs = [];
+window.EventSource = function (url) { this.url = url; this.listeners = {}; this.addEventListener = (n, f) => { this.listeners[n] = f; }; this.close = () => { this.closed = true; }; ESs.push(this); };
+const posts = [], f0 = window.fetch;
+window.fetch = (u, o) => { if (o && o.method === "POST") posts.push([String(u), (o && o.body) || null]); return f0(u, o); };
+click($("#dockopen")); await sleep(200);
+extra.open = !$("#dock").hidden;
+extra.options = $$("#actpick option").map((o) => o.value);
+const pick = $("#actpick");
+pick.value = "cad.drift"; pick.dispatchEvent(new Event("change")); await sleep(50);
+extra.parts = $$("#actarg option").map((o) => o.value);
+$("#actarg").value = "part.a";
+click($("#actrun")); await sleep(200);
+const es = ESs[0];
+extra.esUrl = es ? es.url : null;
+const fire = (n, d) => es.listeners[n]({ data: JSON.stringify(d) });
+fire("line", { text: "drift: 0 parameters differ" }); await sleep(30);
+extra.one = [$("#actview pre.out").textContent, $("#actview .runhead .cmd").textContent, $("#actview .exit").textContent, !!$("#actview .stop")];
+fire("line", { text: "second" }); await sleep(30);
+extra.two = $("#actview pre.out").textContent;
+click($("#actview .stop")); await sleep(120);
+fire("exit", { code: 1, stopped: true }); await sleep(50);
+extra.done = [$("#actview .exit").textContent, !!$("#actview .stop"), es.closed === true, $$("#actruns button").map((b) => [b.textContent, b.className])];
+extra.head = Array.from($("#actview .runhead").childNodes).map((n) => n.textContent);
+pick.value = "test"; pick.dispatchEvent(new Event("change")); await sleep(30);
+const before = posts.length;
+click($("#actrun")); await sleep(80);
+extra.asked = [posts.length - before, $("#actconfirm").hidden, $("#actconfirm").textContent];
+click($("#actconfirm .go")); await sleep(150);
+extra.posts = posts;
+extra.before = before;
+click($("#dockside")); await sleep(50);
+extra.right = [document.body.classList.contains("dock-right"), parseFloat(getComputedStyle($("#main")).marginRight), $("#dock").getBoundingClientRect().left > innerWidth / 2];
+click($("#dockside")); await sleep(50);
+key("`"); await sleep(50);
+extra.closedByKey = $("#dock").hidden;
+try { for (const k of ["dock", "dockside", "dockw", "dockh"]) localStorage.removeItem("freyja." + k); } catch (e) {}
+""")
+    assert r["fails"] == [], r["fails"]
+    assert r["open"] and r["options"] == [a.name for a in actions.ACTIONS] and r["parts"] == ["part.a", "part.b"], r
+    assert r["esUrl"] == "/api/ui/action/run1/events", r["esUrl"]
+    out, cmd, state, stop = r["one"]
+    assert out == "drift: 0 parameters differ\n" and cmd == "fy cad drift part.a" and state.startswith("running") and stop, r["one"]
+    assert r["two"] == "drift: 0 parameters differ\nsecond\n", r["two"]
+    state, stop, closed, runs = r["done"]
+    assert state.startswith("stopped · exit 1") and not stop and closed and runs == [["cad.drift part.a", "st-stopped"]], r["done"]
+    assert r["head"][:2] == ["fy cad drift part.a", "writes nothing"] and len(r["head"]) == 3, r["head"]  # command, writes, exit; no Stop
+    asked, hidden, text = r["asked"]
+    assert asked == 0 and not hidden and "fy test writes .fy-cache/." in text, r["asked"]
+    posts = [(u, json.loads(b) if b else None) for u, b in r["posts"]]
+    assert posts[:r["before"]] == [("/api/ui/action", {"name": "cad.drift", "arg": "part.a"}), ("/api/ui/action/run1/stop", None)], posts
+    assert posts[r["before"]:] == [("/api/ui/action", {"name": "test", "confirmed": True})], posts
+    assert r["right"] == [True, 520.0, True] and r["closedByKey"], r

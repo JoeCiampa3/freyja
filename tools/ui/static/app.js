@@ -1,7 +1,8 @@
 /*
  * The app's interface (docs/briefs/architecture/thread-viewer-brief1.md). No build step, no framework: marked for Markdown (served from
- * tools/roadmap/viewer/), FreyjaLogic (logic.js) for everything pure. It reads the /api/ui/ routes; its one write-shaped call is
- * POST /api/ui/open (asks the editor to open a tracked file). HTML is built from data only through FreyjaLogic.renderMarkdown, assigned at
+ * tools/roadmap/viewer/), FreyjaLogic (logic.js) for everything pure. It reads the /api/ui/ routes; its write-shaped calls are
+ * POST /api/ui/open (asks the editor to open a tracked file) and, since workbench brief 1 (T3), POST /api/ui/action and its stop (starts or
+ * ends one fy command of the server's fixed list). HTML is built from data only through FreyjaLogic.renderMarkdown, assigned at
  * one site (mdEl), and DOM construction (textContent, createElement).
  *
  * Each section renders into the element it is given and owns nothing of the window beyond it; state lives in the hash. Setting
@@ -285,6 +286,7 @@
     if (ev.key === "/") { ev.preventDefault(); $("q").focus(); $("q").select(); return; }
     if (ev.key === "?") { $("keys").hidden = !$("keys").hidden; return; }
     const taken = () => { ev.preventDefault(); ev.stopImmediatePropagation(); }; // a tab key is no page's key too (page listeners come later)
+    if (ev.key === "`") { taken(); openDock($("dock").hidden); return; } // the actions and their log (workbench brief 1, T3)
     if (Date.now() - S.gAt < 1500) {
       S.gAt = 0;
       const t = TABKEYS.find((x) => x[1] === ev.key);
@@ -315,6 +317,172 @@
     VIEWS[p.name] = (main) => add(main, section("sec-pane sec-" + p.name, pageHead(p.label),
       p.shell && !DESKTOP ? h("p", { class: "needshell" }, "This tab runs in the workbench's window: start it with python tools/fy workbench.")
         : h("p", { class: "empty" }, "Not built yet: workbench brief 1, " + p.task + ".")));
+  }
+
+  /* ---------------------------------------------------------------- the actions and their log (workbench brief 1, T3) */
+  // The page starts only the fy commands of tools/ui/actions.py's list, and only through POST /api/ui/action. The log pane (#dock) docks at
+  // the bottom or the right, starts an action (one that asks for confirmation asks in the pane first), and shows each run's command line,
+  // its output line by line as it comes (an EventSource per run), its exit code and, while it runs, Stop.
+  const ACT = { list: null, sets: {}, runs: new Map(), order: [], shown: null, timer: null };
+  const actionOf = (name) => (ACT.list || []).find((a) => a.name === name) || null;
+  const dockSide = () => (pref("dockside") === "right" ? "right" : "bottom");
+  function placeDock() {
+    const d = $("dock"), right = dockSide() === "right";
+    d.classList.toggle("right", right);
+    document.body.classList.toggle("dock-right", right && !d.hidden);
+    for (const [k, v] of [["dockw", "--dock-w"], ["dockh", "--dock-h"]]) { const n = Number(pref(k)); if (n > 0) document.body.style.setProperty(v, n + "px"); }
+  }
+  function openDock(open) {
+    const d = $("dock");
+    d.hidden = !open;
+    pref("dock", open ? "1" : null);
+    if (open && !d.firstChild) buildDock();
+    placeDock();
+    if (open && !ACT.list) loadActions();
+  }
+  function buildDock() {
+    const grip = h("div", { class: "grip", title: "Drag to resize" });
+    add($("dock"), grip,
+      h("div", { class: "dockbar" }, h("b", null, "Actions"),
+        h("select", { id: "actpick", "aria-label": "Action", onchange: () => { fillArg(); confirmBox(null); } }),
+        h("select", { id: "actarg", "aria-label": "Argument", hidden: true, onchange: () => confirmBox(null) }),
+        h("button", { type: "button", id: "actrun", onclick: askRun }, "Run"),
+        h("span", { id: "actconfirm", hidden: true }), h("span", { id: "actnote", role: "status" }), h("span", { class: "spring" }),
+        h("button", { type: "button", id: "dockside", title: "Dock at the right or at the bottom", "aria-label": "Dock at the other side",
+          onclick: () => { pref("dockside", dockSide() === "right" ? null : "right"); placeDock(); } }, "⇄"),
+        h("button", { type: "button", id: "dockclose", title: "Close (`)", "aria-label": "Close the log", onclick: () => openDock(false) }, "×")),
+      h("div", { class: "dockbody" }, h("ul", { id: "actruns", "aria-label": "Runs" }),
+        h("div", { id: "actview" }, h("p", { class: "empty" }, "No action has run from this page yet. Pick one above."))));
+    grip.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      const right = dockSide() === "right";
+      const move = (e) => {
+        const want = right ? innerWidth - e.clientX : innerHeight - e.clientY;
+        const v = Math.round(Math.max(right ? 300 : 120, Math.min(want, right ? innerWidth - 360 : innerHeight - 180)));
+        document.body.style.setProperty(right ? "--dock-w" : "--dock-h", v + "px");
+        pref(right ? "dockw" : "dockh", v);
+      };
+      const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
+      addEventListener("pointermove", move); addEventListener("pointerup", up);
+    });
+    ACT.timer = setInterval(() => { const run = ACT.runs.get(ACT.shown); if (run && runState(run) === "running" && !$("dock").hidden) renderHead(run); }, 1000);
+  }
+  async function loadActions() {
+    const r = await api("/api/ui/actions");
+    if (!r.ok || !r.body) { dockNote("The list of actions did not load (" + r.status + ")."); return; }
+    ACT.list = r.body.actions;
+    ACT.sets = r.body.sets || {};
+    for (const doc of (r.body.runs || []).slice().reverse()) if (!ACT.runs.has(doc.id)) addRun(doc); // this server's earlier runs, followed when shown
+    const pick = $("actpick");
+    pick.replaceChildren();
+    for (const g of [...new Set(ACT.list.map((a) => a.group))]) add(pick, h("optgroup", { label: g }, ACT.list.filter((a) => a.group === g).map((a) => h("option", { value: a.name }, a.command))));
+    fillArg();
+  }
+  function fillArg() {
+    const a = actionOf($("actpick").value), sel = $("actarg");
+    sel.replaceChildren();
+    sel.hidden = !(a && a.arg);
+    if (a && a.arg) {
+      const members = ACT.sets[a.arg] || [];
+      add(sel, members.length ? members.map((m) => h("option", { value: m }, m)) : h("option", { value: "" }, "no " + a.arg + " in this repo"));
+    }
+  }
+  function dockNote(text) { const n = $("actnote"); if (n) n.textContent = text || ""; }
+  function askRun() {
+    const a = actionOf($("actpick").value);
+    if (!a) return;
+    const arg = a.arg ? $("actarg").value : undefined;
+    if (a.arg && !arg) return;
+    if (a.confirm) confirmBox(a, arg); else runAction(a.name, arg, false);
+  }
+  function confirmBox(a, arg) {
+    const box = $("actconfirm");
+    if (!box) return;
+    box.replaceChildren();
+    box.hidden = !a;
+    if (!a) return;
+    add(box, h("span", null, a.command.replace("<" + a.arg + ">", arg || "") + " writes " + a.writes + "."),
+      h("button", { type: "button", class: "go", onclick: () => { confirmBox(null); runAction(a.name, arg, true); } }, "Run it"),
+      h("button", { type: "button", onclick: () => confirmBox(null) }, "Cancel"));
+  }
+  async function runAction(name, arg, confirmed) {
+    openDock(true);
+    dockNote("");
+    const req = { name };
+    if (arg !== undefined) req.arg = arg;
+    if (confirmed) req.confirmed = true;
+    const r = await api("/api/ui/action", { method: "POST", headers: { "Content-Type": "application/json", "X-Roadmap-Token": TOKEN }, body: JSON.stringify(req) });
+    if (!r.ok || !r.body || !r.body.id) { const msg = (r.body && r.body.error) || "refused (" + r.status + ")"; dockNote(msg); toast(msg, true); return null; }
+    const run = addRun(r.body);
+    showRun(run.doc.id);
+    return run;
+  }
+  function addRun(doc) {
+    if (ACT.runs.has(doc.id)) return ACT.runs.get(doc.id);
+    const run = { doc, lines: [], dropped: 0, code: doc.code, stopped: !!doc.stopped, es: null, t0: Date.now() - (doc.seconds || 0) * 1000, t1: null };
+    if (run.code !== null && run.code !== undefined) run.t1 = Date.now();
+    ACT.runs.set(doc.id, run);
+    ACT.order.unshift(doc.id);
+    renderRuns();
+    return run;
+  }
+  function runState(run) { return run.code === null || run.code === undefined ? "running" : run.stopped ? "stopped" : run.code === 0 ? "ok" : "bad"; }
+  function follow(run) {
+    if (run.es || typeof EventSource !== "function") return;
+    const es = new EventSource("/api/ui/action/" + encodeURIComponent(run.doc.id) + "/events");
+    run.es = es;
+    const data = (ev) => { try { return JSON.parse(ev.data); } catch (e) { return {}; } };
+    es.addEventListener("line", (ev) => { const t = String(data(ev).text); run.lines.push(t); if (ACT.shown === run.doc.id) appendLine(t); });
+    es.addEventListener("dropped", (ev) => { run.dropped += data(ev).lines || 0; if (ACT.shown === run.doc.id) showRun(run.doc.id); });
+    es.addEventListener("exit", (ev) => {
+      const d = data(ev);
+      run.code = d.code; run.stopped = !!d.stopped; run.t1 = run.t1 || Date.now();
+      if (typeof es.close === "function") es.close(); // the server ends the stream after exit; EventSource would otherwise reconnect
+      renderRuns();
+      if (ACT.shown === run.doc.id) renderHead(run);
+    });
+  }
+  function renderRuns() {
+    const ul = $("actruns");
+    if (!ul) return;
+    ul.replaceChildren(...ACT.order.map((id) => {
+      const run = ACT.runs.get(id);
+      return h("li", null, h("button", { type: "button", class: "st-" + runState(run), "aria-current": id === ACT.shown ? "true" : null, title: run.doc.argv.join(" "),
+        onclick: () => showRun(id) }, h("i"), run.doc.name + (run.doc.arg ? " " + run.doc.arg : "")));
+    }));
+  }
+  function showRun(id) {
+    const run = ACT.runs.get(id);
+    if (!run) return;
+    ACT.shown = id;
+    const pre = h("pre", { class: "out" });
+    if (run.dropped) add(pre, h("span", { class: "muted" }, "(" + run.dropped + " earlier lines are no longer kept by the server)\n"));
+    add(pre, run.lines.map((l) => l + "\n").join(""));
+    $("actview").replaceChildren(h("div", { class: "runhead" }), pre);
+    renderHead(run);
+    renderRuns();
+    follow(run);
+    pre.scrollTop = pre.scrollHeight;
+  }
+  function appendLine(t) {
+    const pre = $("actview") && $("actview").querySelector("pre.out");
+    if (!pre) return;
+    const atEnd = pre.scrollHeight - pre.scrollTop - pre.clientHeight < 24;
+    pre.append(t + "\n");
+    if (atEnd) pre.scrollTop = pre.scrollHeight;
+  }
+  function renderHead(run) {
+    const head = $("actview") && $("actview").querySelector(".runhead");
+    if (!head) return;
+    const st = runState(run), secs = (((run.t1 || Date.now()) - run.t0) / 1000).toFixed(1);
+    head.replaceChildren(); // add() skips the null where there is no Stop; replaceChildren would write the word
+    add(head, h("code", { class: "cmd" }, run.doc.argv.join(" ")), h("span", { class: "muted" }, "writes " + run.doc.writes),
+      h("span", { class: "exit st-" + st }, st === "running" ? "running · " + secs + " s" : (st === "stopped" ? "stopped · " : "") + "exit " + run.code + " · " + secs + " s"),
+      st === "running" ? h("button", { type: "button", class: "stop", onclick: () => stopRun(run) }, "Stop") : null);
+  }
+  async function stopRun(run) {
+    const r = await api("/api/ui/action/" + encodeURIComponent(run.doc.id) + "/stop", { method: "POST", headers: { "X-Roadmap-Token": TOKEN } });
+    if (!r.ok) toast((r.body && r.body.error) || "Stop failed (" + r.status + ")", true);
   }
 
   VIEWS.address = async (main, r) => {
@@ -2199,6 +2367,8 @@
     $("keys").addEventListener("click", (ev) => { if (ev.target === $("keys")) $("keys").hidden = true; });
     $("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") location.hash = L.routeFormat({ name: "search", q: $("q").value }); });
     document.addEventListener("keydown", onKey);
+    $("dockopen").addEventListener("click", () => { $("toolsmenu").open = false; openDock(true); });
+    if (pref("dock") === "1") openDock(true);
     tabTitles();
     wirePeeks();
     window.addEventListener("hashchange", render);
