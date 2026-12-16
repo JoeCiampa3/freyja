@@ -23,6 +23,9 @@
                     the free field of a segment (skin margin at least --required, every placed component dilated by its clearance and swept over its poses removed): free and occupied
                     volume, the largest free sphere, the free-space ledger at 10 mm stations in <out>/free/<segment>.yaml and the inspect-bundle layer
 
+    landmarks [--write]
+                    workbench brief 1, T10: read a landmarks/1 document from stdin and validate it; --write writes data/makehuman/landmarks.json.
+                    Anything that does not validate is refused and nothing is written
     column [--out DIR]
                     memo 115: the spine column (data/skeleton/spine_column.json, one cylinder per vertebra T1 to L5 from the fitted skeleton, analysis/spine_column.py) as reserved
                     components of each trunk body, cut at the body planes, in the model body frame; writes <out>/reserved/<body>.yaml and <out>/column_result.json. It replaced
@@ -480,10 +483,15 @@ def main(argv=None, default_root=None) -> int:
     fr.add_argument("--required", type=float, default=0.0, help="margin kept from the skin in mm (default 0)")
     fr.add_argument("--union", help="an adjacent built body whose space joins the segment's (brief 5's union query)")
     fr.add_argument("--cache-dir"), fr.add_argument("--components-dir"), fr.add_argument("--out"), fr.add_argument("--mesh")
+    lmk = sub.add_parser("landmarks", help="validate a landmarks/1 document from stdin and, with --write, write data/makehuman/landmarks.json")
+    lmk.add_argument("--write", action="store_true")
     ca = sub.add_parser("cache", help="move the envelope cache between machines through a GitHub release (tools/envelope/cachepub.py)")
     ca.add_argument("action", choices=("key", "push", "pull"))
     ca.add_argument("--cache-dir"), ca.add_argument("--repo", help="owner/name of the GitHub repo that holds the releases (default JoeCiampa3/freyja)")
     args = ap.parse_args(argv)
+    if args.cmd == "landmarks":  # workbench brief 1, T10: needs no sheet and no cache
+        from . import landmarks
+        return landmarks.run(root, sys.stdin.read(), args.write, print)
     from . import sheet
     try:
         return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "column": cmd_column, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)

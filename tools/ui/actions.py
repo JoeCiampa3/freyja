@@ -5,7 +5,9 @@ server has started.
 The list is fixed here; adding a command to it is a stop-and-ask (the brief). Every action runs `python tools/fy <argv>` with an argv list,
 shell=False, the repo root as its working directory and no stdin. An argument is never the request's own text: it must equal a member of a
 set the server reads from the repo's tracked files (a CAD binding's part id, a scenario's file stem), and the argv carries the set's own
-string. A refused request starts nothing.
+string. The one exception to "no stdin" is an action with a body (T10's envelope.landmarks): the request's body must validate as the
+action's schema here, and then goes to the command's stdin as JSON, which validates it again; it never reaches the argv. A refused request
+starts nothing.
 
 One action per group runs at a time. A run keeps its last KEEP_LINES lines of output (stdout and stderr merged) and says how many it
 dropped. Its event stream gives `start`, then each line as it comes (`line`, its number the event id, so that EventSource resumes after a
@@ -27,6 +29,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from envelope import landmarks
+
 ARG = "<arg>"  # where an action's one argument goes in its argv
 KEEP_LINES = 20000  # lines of output a run keeps (its last); the stream says how many it dropped
 KEEP_RUNS = 50  # finished runs kept for the log pane
@@ -43,12 +47,14 @@ class Action:
     writes: str  # what the command writes, as the brief's T3 table says
     arg: str | None = None  # the set the argument comes from (SETS), or None
     confirm: bool = False  # the page asks first, and the request says confirmed: true
+    body: str | None = None  # the schema of the one JSON body the action takes on stdin (BODIES validates it first), or None
 
     def command(self) -> str:
         return "fy " + " ".join(f"<{self.arg}>" if a == ARG else a for a in self.argv)
 
 
-# The brief's T3 list. envelope.landmarks joins with T10, which writes `fy envelope landmarks --write`.
+# The brief's T3 list. envelope.landmarks (T10) takes one JSON body, validated here as landmarks/1 before the command starts; the command
+# validates it again.
 ACTIONS = (
     Action("roadmap.validate", ("roadmap", "validate"), "check", "nothing"),
     Action("thread.validate", ("thread", "validate"), "check", "nothing"),
@@ -64,7 +70,9 @@ ACTIONS = (
     Action("view", ("view", ARG), "view", "nothing; opens MuJoCo's native viewer", arg="scenario"),
     Action("test", ("test",), "test", ".fy-cache/", confirm=True),
     Action("state", ("state",), "test", ".fy-cache/ and docs/STATE.md", confirm=True),
+    Action("envelope.landmarks", ("envelope", "landmarks", "--write"), "envelope", "data/makehuman/landmarks.json", body="landmarks/1"),
 )
+BODIES = {"landmarks/1": landmarks.validate}  # schema -> its validator: a list of problems, empty when valid
 BY_NAME = {a.name: a for a in ACTIONS}
 
 if os.name == "nt":  # no console window for the command; its own process group, so a Ctrl+C at the server's console is not its
@@ -146,21 +154,31 @@ class Actions:
         return self.runs.get(run_id)
 
     def list_doc(self) -> dict:
-        acts = [{"name": a.name, "command": a.command(), "group": a.group, "writes": a.writes, "arg": a.arg, "confirm": a.confirm} for a in ACTIONS]
+        acts = [{"name": a.name, "command": a.command(), "group": a.group, "writes": a.writes, "arg": a.arg, "confirm": a.confirm, "body": a.body} for a in ACTIONS]
         return {"actions": acts, "sets": sets(self.paths()), "runs": [r.doc() for r in reversed(list(self.runs.values()))]}
 
     def start(self, req):
-        """(status, doc) for a request {name, arg?, confirmed?}: 403 for a name outside the list, 400 for anything else wrong with it, 409
+        """(status, doc) for a request {name, arg?, confirmed?, body?}: 403 for a name outside the list, 400 for anything else wrong with it, 409
         while its group runs, else 200 with the run. Nothing starts unless it answers 200."""
         if not isinstance(req, dict):
-            return 400, {"error": "the body is a JSON object {name, arg?, confirmed?}"}
+            return 400, {"error": "the body is a JSON object {name, arg?, confirmed?, body?}"}
         name = req.get("name")
         a = BY_NAME.get(name) if isinstance(name, str) else None
         if a is None:
             return 403, {"error": f"forbidden: {name!r} is not an action of tools/ui/actions.py"}
-        extra = sorted(set(req) - {"name", "arg", "confirmed"})
+        extra = sorted(set(req) - {"name", "arg", "confirmed", "body"})
         if extra:
-            return 400, {"error": f"unexpected fields {extra}: a request is {{name, arg?, confirmed?}}"}
+            return 400, {"error": f"unexpected fields {extra}: a request is {{name, arg?, confirmed?, body?}}"}
+        data = None
+        if a.body is None:
+            if "body" in req:
+                return 400, {"error": f"{a.name} takes no body"}
+        else:
+            doc = req.get("body")
+            problems = BODIES[a.body](doc) if isinstance(doc, dict) else [f"the body is one {a.body} JSON object"]
+            if problems:
+                return 400, {"error": f"{a.name} refused: not {a.body}: " + "; ".join(problems)}
+            data = json.dumps(doc).encode("utf-8")
         arg = req.get("arg")
         if a.arg is None:
             if arg is not None:
@@ -183,7 +201,8 @@ class Actions:
             run = Run(a, arg, ["fy", *argv])
             env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
             try:
-                run.proc = self.popen([self.python, str(self.root / "tools" / "fy"), *argv], cwd=self.root, stdin=subprocess.DEVNULL,
+                run.proc = self.popen([self.python, str(self.root / "tools" / "fy"), *argv], cwd=self.root,
+                                      stdin=subprocess.DEVNULL if data is None else subprocess.PIPE,
                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=False, env=env, **SPAWN)
             except OSError as e:
                 return 500, {"error": f"could not start {' '.join(run.argv)}: {e}"}
@@ -192,10 +211,16 @@ class Actions:
             done = [k for k, r in self.runs.items() if r.code is not None]
             for k in done[:max(0, len(self.runs) - KEEP_RUNS)]:
                 del self.runs[k]
-        threading.Thread(target=self._follow, args=(run,), daemon=True, name=f"action {a.name}").start()
+        threading.Thread(target=self._follow, args=(run, data), daemon=True, name=f"action {a.name}").start()
         return 200, run.doc()
 
-    def _follow(self, run):
+    def _follow(self, run, data=None):
+        if data is not None:  # the validated body, then EOF
+            try:
+                run.proc.stdin.write(data)
+                run.proc.stdin.close()
+            except (OSError, ValueError):
+                pass
         try:
             for raw in run.proc.stdout:
                 run.add(raw.decode("utf-8", "replace").rstrip("\r\n"))

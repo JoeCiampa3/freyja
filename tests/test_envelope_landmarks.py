@@ -112,3 +112,45 @@ def test_topology_reference_with_too_few_vertices_is_reported(tmp_path):
     ref = tmp_path / "small.obj"
     ref.write_text("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n")
     assert "fewer than" in meshio.topology_difference(OBJ, ref)
+
+
+# ---- workbench brief 1, T10: `fy envelope landmarks [--write]` reads landmarks/1 from stdin, validates it, and writes it with --write ----
+
+def _landmarks(root, argv, stdin_text, monkeypatch, capsys):
+    import io
+    from envelope import cli
+    monkeypatch.setattr(sys, "stdin", io.StringIO(stdin_text))
+    code = cli.main(["landmarks", *argv], default_root=root)
+    out = capsys.readouterr()
+    return code, out.out + out.err
+
+
+def test_t10_write_puts_a_valid_document_at_the_one_home(tmp_path, monkeypatch, capsys):
+    doc = good()
+    code, text = _landmarks(tmp_path, ["--write"], json.dumps(doc), monkeypatch, capsys)
+    p = tmp_path / "data" / "makehuman" / "landmarks.json"
+    assert code == 0 and "data/makehuman/landmarks.json" in text, text
+    assert p.read_text(encoding="utf-8") == json.dumps(doc, indent=2) + "\n"  # the picker's own export format
+    assert landmarks.validate(json.loads(p.read_text(encoding="utf-8"))) == []
+
+
+def test_t10_without_write_it_validates_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    code, text = _landmarks(tmp_path, [], json.dumps(good()), monkeypatch, capsys)
+    assert code == 0 and "--write" in text
+    assert not (tmp_path / "data").exists()
+
+
+@pytest.mark.parametrize("why,text", [  # G-B8: three bad files, and two that are not landmarks documents at all
+    ("another schema", json.dumps({**good(), "schema": "landmarks/2"})),
+    ("another topology", json.dumps({**good(), "topology": 13381})),
+    ("a vertex off the body", json.dumps({**good(), "landmarks": {**good()["landmarks"], "ASIS_R": {"vertex": 13380}}})),
+    ("not JSON", "{schema: landmarks/1"),
+    ("a list", "[]"),
+])
+def test_t10_g_b8_write_refuses_anything_not_landmarks_1_on_the_13380_vertex_topology(tmp_path, monkeypatch, capsys, why, text):
+    p = tmp_path / "data" / "makehuman" / "landmarks.json"
+    p.parent.mkdir(parents=True)
+    p.write_text("the picks before\n", encoding="utf-8")
+    code, out = _landmarks(tmp_path, ["--write"], text, monkeypatch, capsys)
+    assert code == 1 and "refused" in out, (why, out)
+    assert p.read_text(encoding="utf-8") == "the picks before\n", why  # untouched

@@ -16,6 +16,7 @@ Run from the repo root:
     python -m pytest tests/test_ui_actions.py
 """
 import ctypes
+import io
 import json
 import os
 import shutil
@@ -40,7 +41,10 @@ BRIEF_LIST = {
     "cad.pull": ("cad", "part", False), "cad.push": ("cad", "part", True),
     "runs.digest": ("runs", None, False), "runs.envelope": ("runs", None, False), "run": ("runs", "scenario", True),
     "view": ("view", "scenario", False), "test": ("test", None, True), "state": ("test", None, True),
+    "envelope.landmarks": ("envelope", None, False),  # T10: no argument; one JSON body, validated as landmarks/1, on its stdin
 }
+LANDMARKS = {"schema": "landmarks/1", "topology": 13380,
+             "landmarks": {n: {"vertex": i} for i, n in enumerate(("ASIS_R", "ASIS_L", "SACRAL_MID", "EPI_MED_R", "EPI_LAT_R"))}}
 ARGV = {"roadmap.validate": ["roadmap", "validate"], "cad.drift": ["cad", "drift", "part.a"], "run": ["run", "walk"], "test": ["test"]}
 
 
@@ -71,11 +75,21 @@ def _repo(tmp_path):
     return root
 
 
+class _Sink(io.BytesIO):
+    """A fake process's stdin: keeps what was written when it is closed."""
+    data = None
+
+    def close(self):
+        self.data = self.getvalue()
+        super().close()
+
+
 class FakeProc:
     """A started action that prints what the test says and ends when the test (or Stop) ends it."""
 
     def __init__(self, pid):
         self.pid = pid
+        self.stdin = _Sink()
         r, self._w = os.pipe()
         self.stdout = os.fdopen(r, "rb")
         self.returncode = None
@@ -183,6 +197,14 @@ def test_the_list_route_gives_each_action_and_the_sets_its_argument_comes_from(g
     ("a confirm action confirmed with a string", {"name": "test", "confirmed": "yes"}, "t", ORIGIN, 400),
     ("a body that is not JSON", b"name=roadmap.validate", "t", ORIGIN, 400),
     ("a body that is a list", ["roadmap.validate"], "t", ORIGIN, 400),
+    # T10: envelope.landmarks takes one JSON body, landmarks/1, and nothing else; no other action takes a body
+    ("landmarks with no body", {"name": "envelope.landmarks"}, "t", ORIGIN, 400),
+    ("landmarks on another topology", {"name": "envelope.landmarks", "body": {**LANDMARKS, "topology": 13381}}, "t", ORIGIN, 400),
+    ("landmarks of another schema", {"name": "envelope.landmarks", "body": {**LANDMARKS, "schema": "landmarks/2"}}, "t", ORIGIN, 400),
+    ("landmarks with a vertex off the body", {"name": "envelope.landmarks", "body": {**LANDMARKS, "landmarks": {"ASIS_R": {"vertex": 13380}}}}, "t", ORIGIN, 400),
+    ("landmarks as text", {"name": "envelope.landmarks", "body": json.dumps(LANDMARKS)}, "t", ORIGIN, 400),
+    ("landmarks with an argument", {"name": "envelope.landmarks", "arg": "part.a", "body": LANDMARKS}, "t", ORIGIN, 400),
+    ("a body for an action that takes none", {"name": "roadmap.validate", "body": LANDMARKS}, "t", ORIGIN, 400),
 ])
 def test_g_a5_a_refused_request_starts_nothing(gated, why, body, token, origin, status):
     app, spawned, _ = gated
@@ -203,6 +225,20 @@ def test_g_a5_an_accepted_request_starts_fy_with_the_sets_own_string(gated):
     assert kw["stdout"] == subprocess.PIPE and kw["stderr"] == subprocess.STDOUT
     r = post(app, "/api/ui/action", {"name": "test", "confirmed": True})
     assert r.status == 200 and spawned[1][0][2:] == ["test"]
+
+
+def test_t10_landmarks_starts_its_command_with_the_validated_body_on_stdin(gated):
+    app, spawned, _ = gated
+    r = post(app, "/api/ui/action", {"name": "envelope.landmarks", "body": LANDMARKS})
+    assert r.status == 200, r.body
+    assert r.json()["argv"] == ["fy", "envelope", "landmarks", "--write"]
+    (argv, kw, p), = spawned
+    assert argv[2:] == ["envelope", "landmarks", "--write"] and kw["stdin"] == subprocess.PIPE and kw.get("shell", False) is False
+    assert _wait(lambda: p.stdin.data is not None)
+    assert json.loads(p.stdin.data.decode("utf-8")) == LANDMARKS  # the body, as JSON, then stdin closed
+    doc = app.handle("GET", "/api/ui/actions", HOST).json()
+    assert next(a for a in doc["actions"] if a["name"] == "envelope.landmarks")["body"] == "landmarks/1"
+    p.finish(0)
 
 
 def test_g_a5_stop_needs_the_token_and_an_id_this_server_started(gated):

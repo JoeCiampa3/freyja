@@ -17,8 +17,8 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
                             is stale against the inputs now; builds nothing
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
     GET  /api/ui/actions    the actions (workbench brief 1, T3; actions.py): the fixed list, the sets their arguments come from, the runs
-    POST /api/ui/action     {name, arg?, confirmed?}: start one (token and Origin required); 403 outside the list, 400 for an argument
-                            outside its set, 409 while one of its group runs
+    POST /api/ui/action     {name, arg?, confirmed?, body?}: start one (token and Origin required); 403 outside the list, 400 for an
+                            argument outside its set or a body its schema refuses (T10), 409 while one of its group runs
     GET  /api/ui/action/<id>/events   its output as it comes (SSE: start, line, dropped, exit)
     POST /api/ui/action/<id>/stop     end it and every process under it (token and Origin required)
     GET  /api/ui/cad/parts  the CAD pane (workbench brief 1, T9; cadview.py): every tracked binding in cad/bindings/ with its sidecar as is
