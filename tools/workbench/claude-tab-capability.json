@@ -1,0 +1,8 @@
+{
+  "identifier": "claude-tab",
+  "description": "Authored. Workbench brief 1, T5: the shell's only capability. The page the window loads from fy ui's own origin may call the Claude tab's four commands and nothing else. The shell compiles this in and, at launch, puts the port fy ui printed into the URL (src/claude.rs).",
+  "local": false,
+  "windows": ["main"],
+  "remote": { "urls": ["http://127.0.0.1:{port}"] },
+  "permissions": ["allow-claude-start", "allow-claude-write", "allow-claude-resize", "allow-claude-stop"]
+}

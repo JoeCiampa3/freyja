@@ -48,8 +48,10 @@ code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; f
 
 #appbar { height: 36px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 14px; }
 #appbar .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
-#appbar nav { display: flex; gap: 2px; }
-#appbar nav a { padding: 6px 10px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+#appbar nav, #appbar #panes { flex: none; display: flex; gap: 2px; }
+#appbar nav a, #appbar #panes a { padding: 6px 10px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+/* workbench brief 1, T2: the app's second group, its panes, set apart by a short rule as in the app's bar */
+#appbar #panes::before { content: ""; align-self: center; width: 1px; height: 18px; background: var(--line); margin-right: 6px; }
 #appbar nav a[aria-current=page] { border-bottom-color: var(--accent); font-weight: 600; }
 #appbar input { margin-left: auto; width: min(360px, 36vw); padding: 4px 8px; }
 #app { display: grid; grid-template-columns: var(--side-w, 320px) 5px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 26px; height: calc(100% - 36px); }
@@ -239,6 +241,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
   <nav aria-label="Sections">
     <a href="/#/home">Home</a><a href="/roadmap/" aria-current="page">Roadmap</a><a href="/#/thread">Thread</a><a href="/#/body">Body</a><a href="/#/library/decisions">Library</a><a href="/#/files">Files</a><a href="/#/agents">Agents</a><a href="/#/harmonia">Harmonia</a>
   </nav>
+  <div id="panes" role="navigation" aria-label="Workbench"><a href="/#/cad">CAD</a><a href="/#/sim">Sim</a><a href="/#/claude">Claude</a><a href="/#/pickers">Pickers</a></div>
   <input id="appsearch" type="search" placeholder="Search the repo in the app" aria-label="Search the repo in the app" autocomplete="off">
 </header>
 <div id="app">

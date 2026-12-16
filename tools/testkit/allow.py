@@ -15,6 +15,10 @@ tests/test_roadmap_viewer_ui.py) inline the repo scripts the traced process read
 entries cover all of these files (memo 89 finding 1 had kept 9 of them out). tests/test_testkit.py checks that no file of an entry turns a repo
 path into a file:// URI.
 
+tests/test_workbench.py (workbench brief 1, memo 126 decision 2) has an entry of its own, ui-browser-served: besides app_page's temporary
+pages, its browser loads pages a server in the traced process serves on 127.0.0.1, so the traced process reads every repo file the browser
+sees. tests/test_testkit.py checks that its pages come only from there.
+
 Not admitted: tests/test_roadmap_refs_query.py's cmd and fyedit, and tests/test_thread_validate.py's `python -I` (AB4 item 5).
 """
 from __future__ import annotations
@@ -43,21 +47,26 @@ UI_BROWSER_FILES = tuple(f"tests/test_ui_{n}.py" for n in (
     "render", "schemas", "why"))
 # tests/test_roadmap_viewer.py's dump_dom, used by these three.
 DUMP_DOM_FILES = ("tests/test_landmark_picker.py", "tests/test_roadmap_viewer.py", "tests/test_roadmap_viewer_ui.py")
+# The harness's browser pointed also at a server in the traced process (workbench brief 1; memo 126, decision 2).
+SERVED_BROWSER_FILES = ("tests/test_workbench.py",)
+BROWSER_ARGS = ("--headless", "--disable-gpu", "--no-sandbox", "--user-data-dir=.+", "--remote-debugging-port=0", "--allow-file-access-from-files",
+                r"--window-size=\d+,\d+", "--no-first-run", "--no-default-browser-check", "about:blank")
 
 PROFILE_PS = ("$n = 0; Get-CimInstance Win32_Process -Filter \"Name='$env:FY_UI_EXE'\" | "
               "Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:FY_UI_PROFILE) } | "
               "ForEach-Object { $n++; if ($env:FY_UI_KILL -eq '1') { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }; $n")
 
 ALLOWED = (
-    Child("ui-browser", UI_BROWSER_FILES, BROWSERS,
-          ("--headless", "--disable-gpu", "--no-sandbox", "--user-data-dir=.+", "--remote-debugging-port=0", "--allow-file-access-from-files",
-           r"--window-size=\d+,\d+", "--no-first-run", "--no-default-browser-check", "about:blank"),
+    Child("ui-browser", UI_BROWSER_FILES, BROWSERS, BROWSER_ARGS,
           "the UI harness's headless browser, started on about:blank; it loads only pages the traced process writes to a temporary "
           "directory (app_page from App.handle's responses, run_page with the repo scripts inline), so it reads no repo file"),
-    Child("ui-profile-processes", UI_BROWSER_FILES, "powershell", ("-NoProfile", "-NonInteractive", "-Command", re.escape(PROFILE_PS)),
+    Child("ui-browser-served", SERVED_BROWSER_FILES, BROWSERS, BROWSER_ARGS,
+          "the same browser, also pointed at http://127.0.0.1 where the traced process serves App.handle itself (tests/test_workbench.py's "
+          "_serve), so every repo file it sees was read by the traced process; it opens no repo file"),
+    Child("ui-profile-processes", UI_BROWSER_FILES + SERVED_BROWSER_FILES, "powershell", ("-NoProfile", "-NonInteractive", "-Command", re.escape(PROFILE_PS)),
           "tests/test_ui_harness.py's profile_processes: lists (and may stop) the browser processes of one profile through "
           "Get-CimInstance; it opens no file"),
-    Child("taskkill-by-pid", UI_BROWSER_FILES + DUMP_DOM_FILES, "taskkill", ("/F", "/T", "/PID", r"\d+"),
+    Child("taskkill-by-pid", UI_BROWSER_FILES + DUMP_DOM_FILES + SERVED_BROWSER_FILES, "taskkill", ("/F", "/T", "/PID", r"\d+"),
           "kills a process tree by its id when the headless browser hangs; it opens no file"),
     Child("dump-dom-inline-page", DUMP_DOM_FILES, "powershell",
           ("-NoProfile", "-NonInteractive", "-Command",

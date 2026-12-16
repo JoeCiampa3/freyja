@@ -20,12 +20,24 @@ TOOLS = (STATIC / "tools.js").read_text(encoding="utf-8")  # record 0040 (propos
 AGENTS = (STATIC / "agents.js").read_text(encoding="utf-8")  # agent team brief 2, T8: the Agents tab
 HARMONIA = (STATIC / "harmonia.js").read_text(encoding="utf-8")  # body plans brief 1: the Harmonia tab
 GRAPH_CSS = (STATIC / "graph.css").read_text(encoding="utf-8")  # T9b: its look and the vendored fonts' faces
+# workbench brief 1: the Claude tab (T5), MuJoCo's page side (T6), the sim pane (T8), the CAD pane (T9) and the Pickers pane (T10);
+# posing-worker.js is the one file that runs under the worker policy (tests/test_workbench.py) and it evaluates nothing itself
+PANES = {n: (STATIC / n).read_text(encoding="utf-8") for n in ("claude.js", "posing.js", "posing-worker.js", "sim.js", "cad.js", "pickers.js")}
+
+
+def test_t10_the_pickers_pane_talks_only_to_its_own_frame_on_this_origin():
+    text = PANES["pickers.js"]
+    assert text.count('addEventListener("message"') == 1
+    assert "e.origin !== location.origin" in text and "e.source !== current.frame.contentWindow" in text
+    posts = re.findall(r"postMessage\(([^;]*)\)", text)
+    assert posts == ["m, location.origin"]
+    assert '"*"' not in text
 
 
 def test_the_page_is_compatible_with_the_content_security_policy():
     assert not re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", INDEX)
     assert not re.search(r"\son[a-z]+\s*=", re.sub(r"<style.*?</style>", "", INDEX, flags=re.S))
-    for name, text in (("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS), ("agents.js", AGENTS), ("harmonia.js", HARMONIA)):
+    for name, text in (("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS), ("agents.js", AGENTS), ("harmonia.js", HARMONIA), *PANES.items()):
         assert "eval(" not in text and "new Function" not in text and "document.write" not in text, name
         assert "javascript:" not in text.replace('"javascript:"', ""), name
     assert "javascript:" not in INDEX
@@ -33,10 +45,10 @@ def test_the_page_is_compatible_with_the_content_security_policy():
 
 def test_nothing_loads_from_outside_the_server():
     scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', INDEX)
-    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/body.js", "/static/tools.js", "/static/agents.js", "/static/harmonia.js", "/static/app.js"]  # d3: T13's lineage fan; body.js: T18; tools.js: record 0040; agents.js: brief 2 T8; harmonia.js: body plans brief 1
+    assert scripts == ["/vendor/marked.min.js", "/vendor/d3.min.js", "/static/logic.js", "/static/graph-render.js", "/static/body.js", "/static/tools.js", "/static/agents.js", "/static/harmonia.js", "/static/claude.js", "/static/posing.js", "/static/sim.js", "/static/cad.js", "/static/pickers.js", "/static/app.js"]  # d3: T13's lineage fan; body.js: T18; tools.js: record 0040; agents.js: brief 2 T8; harmonia.js: body plans brief 1; claude.js: workbench brief 1 T5; posing.js and sim.js: T6 and T8
     assert re.findall(r"<link[^>]+href=\"([^\"]+)\"", INDEX) == ["/static/graph.css"] and not re.findall(r"@import|url\(", INDEX)
     assert not re.findall(r"@import", GRAPH_CSS) and all(u.startswith("/static/fonts/") for u in re.findall(r"url\(([^)]*)\)", GRAPH_CSS))
-    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS), ("agents.js", AGENTS), ("harmonia.js", HARMONIA), ("graph.css", GRAPH_CSS)):
+    for name, text in (("index.html", INDEX), ("app.js", APP), ("logic.js", LOGIC), ("graph-render.js", RENDER), ("body.js", BODY), ("tools.js", TOOLS), ("agents.js", AGENTS), ("harmonia.js", HARMONIA), ("graph.css", GRAPH_CSS), *PANES.items()):
         urls = [u for u in re.findall(r"https?://[^\s\"')]+", text) if u != "http://www.w3.org/2000/svg"]
         assert urls == [], (name, urls)
         assert "cdn" not in text.lower(), name
@@ -52,6 +64,8 @@ def test_html_from_data_enters_only_through_the_markdown_renderer():
     assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", TOOLS)  # record 0040: so does the Tools page
     assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", AGENTS)  # brief 2 T8: and the Agents tab (Markdown through mdEl)
     assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", HARMONIA)  # body plans brief 1: and the Harmonia tab
+    for name, text in PANES.items():  # workbench brief 1: and the panes
+        assert not re.search(r"innerHTML|insertAdjacentHTML|outerHTML|DOMParser|createContextualFragment", text), name
 
 
 def test_logic_touches_no_dom():
@@ -86,7 +100,7 @@ def test_a_name_that_names_nothing_is_dotted():
 
 
 def test_the_top_bar_has_every_section_search_live_and_theme():
-    nav = re.findall(r'<a href="([^"]+)" data-sec="([a-z]+)">([A-Za-z]+)</a>', INDEX)
+    nav = [n for n in re.findall(r'<a href="([^"]+)" data-sec="([a-z]+)">([A-Za-z]+)</a>', INDEX) if n[1] != "tools"]  # the Tools menu's pages are not sections
     assert [n[2] for n in nav] == ["Home", "Roadmap", "Thread", "Body", "Library", "Files", "Agents", "Harmonia"]
     assert 'id="q"' in INDEX and 'id="live"' in INDEX and 'id="theme"' in INDEX
     for k in ("<kbd>/</kbd>", "<kbd>?</kbd>", "<kbd>Esc</kbd>") + tuple(f"<kbd>g</kbd> <kbd>{c}</kbd>" for c in "htbrlf"):

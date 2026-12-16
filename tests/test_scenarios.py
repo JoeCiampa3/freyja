@@ -293,6 +293,19 @@ class StandStatic(unittest.TestCase):
         self.assertEqual(self.diag["feasible"], 1.0)
         self.assertNotIn("findings", self.rec)
 
+    def test_raw_npz_holds_the_whole_static_pose_root_included(self):
+        """Workbench brief 1, T7: the one frame of a static run, all nq entries, so the sim pane draws the solved pose with its root."""
+        with np.load(self.result.summary_path.parent / "raw.npz") as z:
+            qpos, names, q, joints = z["qpos"], list(z["qpos_names"]), z["q"], list(z["joint_names"])
+        m = mujoco.MjModel.from_xml_path(str(simrun.MODEL_FILE))
+        self.assertEqual(qpos.shape, (1, m.nq))
+        self.assertEqual(len(names), m.nq)
+        root = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_JOINT, 0) or "joint0"  # the model's <freejoint/> has no name
+        self.assertEqual(m.jnt_type[0], mujoco.mjtJoint.mjJNT_FREE)
+        self.assertEqual(names[:7], [f"{root}_{s}" for s in ("x", "y", "z", "qw", "qx", "qy", "qz")])
+        for i, name in enumerate(joints):  # each hinge's column of q is its qpos entry
+            self.assertEqual(qpos[0, names.index(name)], q[0, i], name)
+
     def test_peak_equals_rms_and_speed_and_power_are_zero(self):
         self.assertEqual(len(self.rec["joints"]), 33)
         for name, j in self.rec["joints"].items():

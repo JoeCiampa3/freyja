@@ -139,7 +139,8 @@ def test_the_repo_requirements_build_clean():
     assert [i for i in b.errors if i.code.startswith("requirement")] == []
     ua = {i: r for i, r in b.requirements.items() if r["segment"] == "seg.upper_arm"}
     assert {r["kind"] for r in ua.values()} == UPPER_ARM_KINDS
-    assert all(r["status"] == "proposed" for r in ua.values())  # Joe makes them active (CLAUDE.md rule 2)
+    assert len(ua) == 13
+    assert all(r["status"] == "active" for r in ua.values())  # Joe made them active on 2026-12-15 (CLAUDE.md rule 2)
 
 
 def test_no_upper_arm_requirement_types_a_value_the_characterization_holds():

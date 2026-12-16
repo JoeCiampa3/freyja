@@ -1581,13 +1581,15 @@
   /* ---- keyboard, resize, tabs */
   function typing(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
   // The app's tab keys (memo 122): a digit in the bar's order or g plus a letter; this page is 2 / g r. Tools (9, g o) is the app's menu.
+  // The workbench's panes (workbench brief 1, T2; #panes) have g plus a letter only.
   const TABKEYS = [["1", "h", "/#/home"], ["2", "r", "/roadmap/"], ["3", "t", "/#/thread"], ["4", "b", "/#/body"], ["5", "l", "/#/library/decisions"],
-    ["6", "f", "/#/files"], ["7", "a", "/#/agents"], ["8", "m", "/#/harmonia"], ["9", "o", null]];
+    ["6", "f", "/#/files"], ["7", "a", "/#/agents"], ["8", "m", "/#/harmonia"], ["9", "o", null],
+    [null, "c", "/#/cad"], [null, "s", "/#/sim"], [null, "k", "/#/claude"], [null, "p", "/#/pickers"]];
   const leave = (u) => (window.FreyjaLeave || ((x) => { location.href = x; }))(u); // a test sets FreyjaLeave to stay on the page
   let gAt = 0;
-  document.querySelectorAll("#appbar nav a").forEach((a) => {
+  document.querySelectorAll("#appbar nav a, #appbar #panes a").forEach((a) => {
     const t = TABKEYS.find((x) => x[2] === a.getAttribute("href"));
-    if (t) a.title = a.textContent + ": " + t[0] + " or g " + t[1];
+    if (t) a.title = a.textContent + ": " + (t[0] ? t[0] + " or " : "") + "g " + t[1];
   });
   document.addEventListener("keydown", (ev) => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey || typing(ev.target)) return;

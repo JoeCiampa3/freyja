@@ -19,4 +19,4 @@ verified_by: []
 open:
   - {quantity: "the loaded arc's bounds (Morrey's functional arc; payload is claimed only inside it)", waits_on: "a source for the arc (adr-0008 D2, source needed)"}
 notes: The actuator-peak case (adr-0019 D1(a)) is not here; it waits on the elbow and shoulder actuator selections (rm.v1-upper-arm-actuator-peak-req).
-status: proposed
+status: active

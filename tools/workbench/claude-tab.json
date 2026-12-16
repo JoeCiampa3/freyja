@@ -1,0 +1,6 @@
+{
+  "about": "Authored. The Claude tab's session (workbench brief 1, decision 3 and T5): the program and its arguments, compiled into the shell (src/claude.rs), which runs them in the repo root. The page sends the terminal's size and nothing else. The program is found on PATH, then at fallback (~ is the user's home). tests/test_workbench.py holds the command this must equal; changing it is a stop-and-ask.",
+  "program": "claude",
+  "args": ["--restricted", "--tools", "Read,Grep,Glob", "--strict-mcp-config", "--append-system-prompt-file", "tools/workbench/claude-tab-prompt.md"],
+  "fallback": "~/.local/bin/claude.exe"
+}

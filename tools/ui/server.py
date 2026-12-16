@@ -7,7 +7,8 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /                  the app's page (tools/ui/static/index.html) with this launch's token in a <meta> tag
     GET  /static/<file>     a whitelisted file directly inside tools/ui/static/
     GET  /static/fonts/<f>  a vendored font (woff2) or its licence directly inside tools/ui/static/fonts/ (T9b; static/VENDORED.md)
-    GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/ (their one home each)
+    GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/, xterm.js,
+                            addon-fit.js, xterm.css, mujoco.js and mujoco.wasm from tools/workbench/vendor/ (their one home each)
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     GET  /api/ui/agents...  the Agents tab (agent team brief 2, T8; agentsview.py): the goal and audit branches (/api/ui/agents), one goal
@@ -15,12 +16,26 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /api/ui/harmonia   the Harmonia tab (body plans brief 1; harmoniaview.py): the committed bodyplan/derived/level0.json and whether it
                             is stale against the inputs now; builds nothing
     POST /api/ui/open       ask the editor to open a tracked file (token required); the path comes from the index, never the request
+    GET  /api/ui/actions    the actions (workbench brief 1, T3; actions.py): the fixed list, the sets their arguments come from, the runs
+    POST /api/ui/action     {name, arg?, confirmed?, body?}: start one (token and Origin required); 403 outside the list, 400 for an
+                            argument outside its set or a body its schema refuses (T10), 409 while one of its group runs
+    GET  /api/ui/action/<id>/events   its output as it comes (SSE: start, line, dropped, exit)
+    POST /api/ui/action/<id>/stop     end it and every process under it (token and Origin required)
+    GET  /api/ui/cad/parts  the CAD pane (workbench brief 1, T9; cadview.py): every tracked binding in cad/bindings/ with its sidecar as is
+    GET  /pickers/landmark/ the landmark picker, tools/landmark-picker/index.html as it is, with its own policy (T10; pickers.picker_csp),
+                            and the vendored three.min.js it loads from vendor/
+    GET  /api/ui/pickers/...  the Pickers pane (T10; pickers.py): body (the tracked body OBJ and Joe's landmarks), inspect (the bundles in
+                            data/envelope/cache/inspect/, gitignored, and whether each is older than the committed ledgers), inspect/file?bundle=&name=
+    GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, frames?id=&hz= (float64 poses at
+                            display rate), trace?id=&ch=&bins= (each bin's minimum and maximum), value?id=&k=&ch= (the recorded value);
+                            reads sim/runs/*/raw.npz, gitignored, read-only; records (T11: the tracked DIGEST.md, ENVELOPE.md, GAIT*.md paths)
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
                             lights by beyond those), lineage?path= (T13); each says whether the generated thread is behind
     *    /api/...           every other API route passes through to the roadmap App unchanged (state, node, events, open, pins, pin, unpin)
 
-It writes nothing to the repo. The only write any route can cause is the roadmap's own pins file, through the roadmap's routes.
+It writes nothing to the repo itself. The writes a route can cause are the roadmap's own pins file, through the roadmap's routes, and what
+the `fy` commands of actions.py's list write, each as its row says.
 """
 from __future__ import annotations
 
@@ -38,20 +53,33 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import agentsview, body, harmoniaview, home, library, peek, repo, search, threadview, trunkview, views
+from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, pickers, repo, search, simview, testsview, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 REPO_TOOLS = Path(__file__).resolve().parents[1]
-VENDOR = {  # name -> its one home; tools/ui/static/VENDORED.md records versions, licences and hashes
+VENDOR = {  # name -> its one home; tools/ui/static/VENDORED.md records versions, licences and hashes (xterm's: tools/workbench/vendor/VENDORED.md)
     "d3.min.js": REPO_TOOLS / "roadmap" / "viewer" / "d3.min.js",
     "marked.min.js": REPO_TOOLS / "roadmap" / "viewer" / "marked.min.js",
     "three.min.js": REPO_TOOLS / "landmark-picker" / "vendor" / "three.min.js",
+    # the Claude tab's terminal (workbench brief 1, T5), loaded by static/claude.js in the workbench's window only
+    "xterm.js": REPO_TOOLS / "workbench" / "vendor" / "xterm.js",
+    "addon-fit.js": REPO_TOOLS / "workbench" / "vendor" / "addon-fit.js",
+    "xterm.css": REPO_TOOLS / "workbench" / "vendor" / "xterm.css",
+    # MuJoCo's WebAssembly build (T6), imported only by static/posing-worker.js
+    "mujoco.js": REPO_TOOLS / "workbench" / "vendor" / "mujoco.js",
+    "mujoco.wasm": REPO_TOOLS / "workbench" / "vendor" / "mujoco.wasm",
 }
 TOKEN_PLACEHOLDER = b"__FREYJA_TOKEN__"
 TOKEN_HEADER = rmserver.TOKEN_HEADER
-MIME = rmserver.MIME
+MIME = {**rmserver.MIME, ".wasm": "application/wasm"}  # .wasm: mujoco.wasm, from /vendor/ (workbench brief 1, T6)
+# Workbench brief 1, T6 (Joe's choice after the spike, memo 126b): MuJoCo's WebAssembly build makes its bindings with the Function
+# constructor, so it runs in a module worker, and that worker's script alone is served with a script-src that adds 'wasm-unsafe-eval' and
+# 'unsafe-eval'. A worker runs under the policy of its own script's response, so what it imports (mujoco.js) runs under it too; the page and
+# every other response keep the app's CSP. tests/test_workbench.py checks both.
+WORKERS = {"posing-worker.js"}
+WORKER_CSP = rmserver.CSP.replace("script-src 'self';", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval';")
 STATIC_NAME = rmserver.STATIC_NAME
 BODY_MAX = 64 * 1024  # bytes: the largest POST body read (the impact request's edits)
 IMPACT_TIMEOUT_S = 30.0  # T12: an impact request past this answers 504
@@ -119,7 +147,26 @@ class App:
             "/api/ui/agents/show": ("GET", lambda q, h: _json(*agentsview.show_doc(self.root, _one_q(q, "ref"), _one_q(q, "path")))),
             # the Harmonia tab (body plans brief 1): the committed level0.json and whether it is stale; builds nothing
             "/api/ui/harmonia": ("GET", lambda q, h: _json(*harmoniaview.board_doc(self.root))),
+            # the actions (workbench brief 1, T3): the list, the sets of their arguments, this server's runs
+            "/api/ui/actions": ("GET", lambda q, h: _json(200, self.actions.list_doc())),
+            # the CAD pane (T9; cadview.py): the tracked bindings and their sidecars
+            "/api/ui/cad/parts": ("GET", lambda q, h: _json(200, cadview.parts_doc(self.root, self.repo().paths))),
+            # the Pickers pane (T10; pickers.py): the body and Joe's landmarks, tracked; the inspect bundles in the cache, read-only
+            "/api/ui/pickers/body": ("GET", self._pickers(lambda q: _json(200, pickers.body_doc(self.root, self.repo().paths)))),
+            "/api/ui/pickers/inspect": ("GET", self._pickers(lambda q: _json(200, pickers.inspect_doc(self.root, self.repo().paths)))),
+            "/api/ui/pickers/inspect/file": ("GET", self._pickers(lambda q: self._file_bytes(pickers.inspect_file(self.root, _one_q(q, "bundle"), _one_q(q, "name"))))),
+            # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
+            "/api/ui/sim/runs": ("GET", self._sim(lambda q: self.sim.runs_doc())),
+            "/api/ui/tests": ("GET", lambda q, h: _json(200, testsview.tests_doc(self.root))),  # T11: the Tools menu's Tests page; .fy-cache/, read-only
+            "/api/ui/sim/records": ("GET", lambda q, h: _json(200, simview.records_doc(self.repo().paths))),  # T11: the tracked digest, envelope, gait records
+            "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
+            "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),
+            "/api/ui/sim/frames": ("GET", self._sim(lambda q: self.sim.frames(q))),
+            "/api/ui/sim/trace": ("GET", self._sim(lambda q: self.sim.trace(q))),
+            "/api/ui/sim/value": ("GET", self._sim(lambda q: self.sim.value(q))),
         })
+        self.sim = simview.Sim(self.root)
+        self.actions = actions.Actions(self.root, lambda: self.repo().paths)
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
         self.prefix_routes = {  # "/api/thread/<name>/<one id>": the rest of the path is one percent-encoded id, matched exactly
@@ -290,6 +337,8 @@ class App:
             if not hmac.compare_digest(h.get(TOKEN_HEADER, "").encode("utf-8"), self.token.encode("utf-8")):
                 return _error(403, "forbidden: missing or wrong token")
             return self._thread(lambda: self._impact(body))()
+        if path == "/api/ui/action" or path.startswith("/api/ui/action/"):
+            return self._action(method, path[len("/api/ui/action"):], h, body)
         if path.startswith(OWN_API):
             return self._own_api(method, path, parse_qs(parts.query, keep_blank_values=True), h)
         if path.startswith("/api/"):
@@ -309,7 +358,11 @@ class App:
             return self._static(path[len("/static/"):])
         if path.startswith("/vendor/"):
             p = VENDOR.get(path[len("/vendor/"):])
-            return self._file(p, ".js") if p else _error(404, "not found")
+            return self._file(p, p.suffix) if p else _error(404, "not found")
+        if path == "/pickers/landmark":
+            return Response(301, {"Location": "/pickers/landmark/", "Cache-Control": "no-store"}, b"")
+        if path.startswith("/pickers/landmark/"):
+            return self._picker(path[len("/pickers/landmark/"):])
         return _error(404, "not found")
 
     def _own_api(self, method, path, query, h) -> Response:
@@ -330,6 +383,76 @@ class App:
             return _error(403, "forbidden: missing or wrong token")
         return fn(query, h)
 
+    def _posted_here(self, h) -> bool:
+        """A POST that starts or stops a process carries this launch's token and an Origin naming this server (a missing Origin, which
+        handle() admits for reads, is refused here)."""
+        return (hmac.compare_digest(h.get(TOKEN_HEADER, "").encode("utf-8"), self.token.encode("utf-8"))
+                and h.get("origin") in {f"http://{HOST}:{self.port}", f"http://localhost:{self.port}"})
+
+    def _action(self, method, rest, h, body) -> Response:
+        """T3 (workbench brief 1): POST "" starts an action; GET /<id>/events follows one; POST /<id>/stop ends one (actions.py)."""
+        if rest == "":
+            if method != "POST":
+                return _error(405, "method not allowed")
+            if not self._posted_here(h):
+                return _error(403, "forbidden: missing or wrong token or Origin")
+            try:
+                req = json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError):
+                return _error(400, "the body is not JSON")
+            return _json(*self.actions.start(req))
+        parts = rest.split("/")
+        run = self.actions.get(parts[1]) if len(parts) == 3 and parts[0] == "" and parts[2] in ("events", "stop") else None
+        if run is None:
+            return _error(404, "no such action run")
+        if parts[2] == "events":
+            if method != "GET":
+                return _error(405, "method not allowed")
+            last = h.get("last-event-id", "")
+            after = int(last) if last.isdigit() else -1
+            return Response(200, {"Content-Type": "text/event-stream", "Cache-Control": "no-store"}, stream=self.actions.events(run, after))
+        if method != "POST":
+            return _error(405, "method not allowed")
+        if not self._posted_here(h):
+            return _error(403, "forbidden: missing or wrong token or Origin")
+        return _json(*self.actions.stop(run))
+
+    def _sim(self, fn):
+        """A sim route (T8): a document as JSON, or (bytes, headers) as float64 frames; a refused request answers its status."""
+        def handler(query, h) -> Response:
+            try:
+                out = fn(query)
+            except simview.SimError as e:
+                return _error(e.status, str(e))
+            if isinstance(out, tuple):
+                body, headers = out
+                return Response(200, {"Content-Type": "application/octet-stream", "Cache-Control": "no-store", **headers}, body)
+            return _json(200, out)
+        return handler
+
+    def _pickers(self, fn):
+        """A Pickers route (T10): fn's response; a refused request answers its status."""
+        def handler(query, h) -> Response:
+            try:
+                return fn(query)
+            except pickers.PickerError as e:
+                return _error(e.status, str(e))
+        return handler
+
+    def _file_bytes(self, p) -> Response:
+        return Response(200, {"Content-Type": "application/octet-stream", "Cache-Control": "no-store"}, Path(p).read_bytes())
+
+    def _picker(self, rest) -> Response:
+        """GET /pickers/landmark/ and the one file it loads, vendor/three.min.js (T10). The page is tools/landmark-picker/index.html as it is,
+        with its own policy (pickers.picker_csp); the vendored script keeps the app's."""
+        if rest == "":
+            html = pickers.PICKER.read_bytes()
+            return Response(200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+                                  "Content-Security-Policy": pickers.picker_csp(html.decode("utf-8"), rmserver.CSP)}, html)
+        if rest == "vendor/three.min.js":
+            return self._file(pickers.PICKER_THREE, ".js")
+        return _error(404, "not found")
+
     def _static(self, raw) -> Response:
         name = unquote(raw)
         suffix = os.path.splitext(name)[1].lower()
@@ -338,7 +461,10 @@ class App:
         p = self.static_dir / name
         if not p.is_file() or p.parent.resolve() != self.static_dir.resolve():
             return _error(404, "not found")
-        return self._file(p, suffix)
+        r = self._file(p, suffix)
+        if name in WORKERS:
+            r.headers["Content-Security-Policy"] = WORKER_CSP  # the one response with its own policy (WORKER_CSP above)
+        return r
 
     def _lineage(self, query, h) -> Response:
         """T13: GET /api/thread/lineage?path=<repo path>: upstream and downstream of a file (threadview.lineage_doc)."""
@@ -498,6 +624,7 @@ def serve(root, port=DEFAULT_PORT, open_query=None, browser=True, page="home", f
     except KeyboardInterrupt:
         pass
     finally:
+        app.actions.stop_all()  # an action outlives no server (the workbench's job object also ends them with the window)
         srv.server_close()
     return 0
 
