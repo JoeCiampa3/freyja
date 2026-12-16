@@ -8,7 +8,7 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /static/<file>     a whitelisted file directly inside tools/ui/static/
     GET  /static/fonts/<f>  a vendored font (woff2) or its licence directly inside tools/ui/static/fonts/ (T9b; static/VENDORED.md)
     GET  /vendor/<file>     d3.min.js and marked.min.js from tools/roadmap/viewer/, three.min.js from tools/landmark-picker/vendor/, xterm.js,
-                            addon-fit.js and xterm.css from tools/workbench/vendor/ (their one home each)
+                            addon-fit.js, xterm.css, mujoco.js and mujoco.wasm from tools/workbench/vendor/ (their one home each)
     GET  /roadmap/...       the roadmap viewer's page and files, served by the roadmap App with the prefix stripped
     GET  /api/ui/...        the repo routes (index, file, history, commits, status, address, search, home, peek, events)
     GET  /api/ui/agents...  the Agents tab (agent team brief 2, T8; agentsview.py): the goal and audit branches (/api/ui/agents), one goal
@@ -59,10 +59,19 @@ VENDOR = {  # name -> its one home; tools/ui/static/VENDORED.md records versions
     "xterm.js": REPO_TOOLS / "workbench" / "vendor" / "xterm.js",
     "addon-fit.js": REPO_TOOLS / "workbench" / "vendor" / "addon-fit.js",
     "xterm.css": REPO_TOOLS / "workbench" / "vendor" / "xterm.css",
+    # MuJoCo's WebAssembly build (T6), imported only by static/posing-worker.js
+    "mujoco.js": REPO_TOOLS / "workbench" / "vendor" / "mujoco.js",
+    "mujoco.wasm": REPO_TOOLS / "workbench" / "vendor" / "mujoco.wasm",
 }
 TOKEN_PLACEHOLDER = b"__FREYJA_TOKEN__"
 TOKEN_HEADER = rmserver.TOKEN_HEADER
-MIME = rmserver.MIME
+MIME = {**rmserver.MIME, ".wasm": "application/wasm"}  # .wasm: mujoco.wasm, from /vendor/ (workbench brief 1, T6)
+# Workbench brief 1, T6 (Joe's choice after the spike, memo 126b): MuJoCo's WebAssembly build makes its bindings with the Function
+# constructor, so it runs in a module worker, and that worker's script alone is served with a script-src that adds 'wasm-unsafe-eval' and
+# 'unsafe-eval'. A worker runs under the policy of its own script's response, so what it imports (mujoco.js) runs under it too; the page and
+# every other response keep the app's CSP. tests/test_workbench.py checks both.
+WORKERS = {"posing-worker.js"}
+WORKER_CSP = rmserver.CSP.replace("script-src 'self';", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval';")
 STATIC_NAME = rmserver.STATIC_NAME
 BODY_MAX = 64 * 1024  # bytes: the largest POST body read (the impact request's edits)
 IMPACT_TIMEOUT_S = 30.0  # T12: an impact request past this answers 504
@@ -388,7 +397,10 @@ class App:
         p = self.static_dir / name
         if not p.is_file() or p.parent.resolve() != self.static_dir.resolve():
             return _error(404, "not found")
-        return self._file(p, suffix)
+        r = self._file(p, suffix)
+        if name in WORKERS:
+            r.headers["Content-Security-Policy"] = WORKER_CSP  # the one response with its own policy (WORKER_CSP above)
+        return r
 
     def _lineage(self, query, h) -> Response:
         """T13: GET /api/thread/lineage?path=<repo path>: upstream and downstream of a file (threadview.lineage_doc)."""

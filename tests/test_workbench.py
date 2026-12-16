@@ -53,7 +53,10 @@ DEPENDENCIES = {"tauri": "2", "serde": "1", "serde_json": "1", "portable-pty": "
 BUILD_DEPENDENCIES = {"tauri-build": "2"}
 # T0: xterm.js 5 with its fit addon (T6 adds @mujoco/mujoco at the version it pins)
 VENDORED = {"xterm.js": ("@xterm/xterm", "5.5.0", "MIT", "LICENSE-xterm"), "xterm.css": ("@xterm/xterm", "5.5.0", "MIT", "LICENSE-xterm"),
-            "addon-fit.js": ("@xterm/addon-fit", "0.10.0", "MIT", "LICENSE-addon-fit")}
+            "addon-fit.js": ("@xterm/addon-fit", "0.10.0", "MIT", "LICENSE-addon-fit"),
+            # T6: MuJoCo's own WebAssembly build, single-threaded (Joe chose 4.1.0: every published README calls Windows "experimental")
+            "mujoco.js": ("@mujoco/mujoco", "4.1.0", "Apache-2.0", "LICENSE-mujoco"),
+            "mujoco.wasm": ("@mujoco/mujoco", "4.1.0", "Apache-2.0", "LICENSE-mujoco")}
 
 
 def _git(*args):
@@ -624,3 +627,129 @@ extra.retry = ipc.map((c) => c[0]);
     assert r["fails"] == [], r["fails"]
     assert install in r["text"] and not r["term"], r
     assert r["retry"] == ["claude_stop", "claude_start"], r["retry"]
+
+
+# ---- T6: MuJoCo in the page (Joe's choice after the spike: a worker) ---------------------------------------------------------------------
+# MuJoCo's WebAssembly build makes its bindings with the Function constructor (embind's craftInvokerFunction), which no 'wasm-unsafe-eval'
+# admits. Joe chose to run it in a module worker: the page's CSP is unchanged, and the worker script's response alone carries a policy whose
+# script-src adds 'wasm-unsafe-eval' and 'unsafe-eval'. A worker runs under the policy of its own script's response, so mujoco.js, which the
+# worker imports, runs under it too while its own response keeps the app's.
+WORKER = "posing-worker.js"
+
+
+def test_t6_mujoco_needs_eval_which_is_why_it_runs_in_a_worker():
+    text = (VENDOR / "mujoco.js").read_text(encoding="utf-8")
+    assert "new Function" in text  # if a later build drops it, the worker's exception can go
+    # no URL is fetched at runtime but the wasm beside it; the one URL in the file is a link in an error message
+    assert [u for u in re.findall(r"https?://[^\s\"'`)]+", text) if not u.startswith("https://emscripten.org/docs/")] == []
+    assert 'new URL("mujoco.wasm",import.meta.url)' in text
+
+
+def test_t6_only_the_workers_script_carries_the_relaxed_policy(tmp_path):
+    from roadmap import server as rmserver
+    app = _fixture_app(tmp_path)
+    host = {"Host": "127.0.0.1:8765"}
+    w = app.handle("GET", "/static/" + WORKER, host)
+    want = rmserver.CSP.replace("script-src 'self';", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval';")
+    assert want != rmserver.CSP
+    assert w.status == 200 and w.headers["Content-Security-Policy"] == want, w.headers
+    assert ui_server.WORKER_CSP == want and ui_server.WORKERS == {WORKER}
+    for path in ("/", "/static/app.js", "/static/posing.js", "/static/claude.js", "/vendor/mujoco.js", "/vendor/mujoco.wasm", "/vendor/xterm.js",
+                 "/api/ui/index", "/roadmap/", "/static/missing.js"):
+        r = app.handle("GET", path, host)
+        assert r.headers.get("Content-Security-Policy") == rmserver.CSP, (path, r.status, r.headers)
+    wasm = app.handle("GET", "/vendor/mujoco.wasm", host)
+    assert wasm.status == 200 and wasm.headers["Content-Type"] == "application/wasm" and wasm.body == (VENDOR / "mujoco.wasm").read_bytes()
+    assert app.handle("GET", "/vendor/mujoco.js", host).headers["Content-Type"].startswith("text/javascript")
+    src = (REPO / "tools" / "ui" / "static" / WORKER).read_text(encoding="utf-8")
+    assert 'from "/vendor/mujoco.js"' in src and "eval(" not in src and "new Function" not in src  # it evaluates nothing itself
+
+
+# A page and its script served by the real App on a port, under the app's own CSP, so the worker meets the headers it will meet in the window
+G_B4_PAGE = ('<!doctype html><html><head></head><body><pre id="out">pending</pre><script src="/static/posing.js"></script>'
+             '<script src="/t6.js"></script></body></html>')
+G_B4_JS = r"""
+(async () => {
+  const out = document.getElementById("out");
+  let pageEval = "blocked";
+  try { new Function("return 1")(); pageEval = "allowed"; } catch (e) { /* the page's CSP holds */ }
+  try {
+    const F = await (await fetch("/t6-frames.json")).json();
+    const xml = (await (await fetch("/api/ui/file?path=sim%2Fmodels%2Ffreyja.xml")).json()).content;
+    const t0 = performance.now();
+    const poser = await window.FreyjaPosing.open(xml);
+    const loadMs = performance.now() - t0;
+    const poses = await poser.pose(F.frames.map((f) => f.qpos));
+    let worst = 0;
+    poses.forEach((p, f) => { for (let i = 0; i < F.frames[f].xpos.length; i++) worst = Math.max(worst, Math.abs(p.xpos[i] - F.frames[f].xpos[i])); });
+    const i = poser.info;
+    poser.close();
+    out.textContent = JSON.stringify({ ok: true, pageEval, loadMs, worstM: worst, nq: i.nq, nbody: i.nbody, ngeom: i.ngeom, bodies: i.bodies,
+      geoms: i.geoms.length, lens: poses.map((p) => [p.xpos.length, p.xquat.length, p.geom_xpos.length, p.geom_xmat.length]) });
+  } catch (e) { out.textContent = JSON.stringify({ ok: false, error: String(e && e.stack || e), pageEval }); }
+})();
+"""
+
+
+def _frames(model_path):
+    """Three poses of the model: its initial one and two with every joint set (seeded): the free root moved and turned, each hinge within
+    its range. Python MuJoCo's mj_kinematics gives each body's world position."""
+    import mujoco
+    import numpy as np
+    m = mujoco.MjModel.from_xml_path(str(model_path))
+    d = mujoco.MjData(m)
+    rng = np.random.default_rng(7)
+    frames = []
+    for k in range(3):
+        q = m.qpos0.copy()
+        for j in range(m.njnt if k else 0):
+            a, t = m.jnt_qposadr[j], m.jnt_type[j]
+            if t == mujoco.mjtJoint.mjJNT_FREE:
+                q[a:a + 3] += rng.normal(0, 0.1, 3)
+                quat = rng.normal(0, 1, 4)
+                q[a + 3:a + 7] = quat / np.linalg.norm(quat)
+            elif t == mujoco.mjtJoint.mjJNT_BALL:
+                quat = rng.normal(0, 1, 4)
+                q[a:a + 4] = quat / np.linalg.norm(quat)
+            else:
+                lo, hi = m.jnt_range[j] if m.jnt_limited[j] else (-1.0, 1.0)
+                q[a] = rng.uniform(lo, hi)
+        d.qpos[:] = q
+        mujoco.mj_kinematics(m, d)
+        frames.append({"qpos": q.tolist(), "xpos": d.xpos.ravel().tolist()})
+    names = [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b) for b in range(m.nbody)]
+    return frames, m, names
+
+
+def test_t6_g_b4_the_page_poses_the_model_as_python_mujoco_does(tmp_path):
+    """G-B4: for three poses, every body's position as the page computes it (MuJoCo's WebAssembly build in its worker) equals Python
+    MuJoCo's mj_kinematics on the same qpos within 0.01 mm; and the model loads in under 3 s. The page itself still refuses eval."""
+    import threading
+    from roadmap import server as rmserver
+    from test_ui_harness import page_out
+    frames, m, names = _frames(REPO / "sim" / "models" / "freyja.xml")
+    app = ui_server.App(REPO, port=0, token="t", opener=lambda p: None)
+    extra = {"/t6.html": (G_B4_PAGE.encode(), "text/html; charset=utf-8"), "/t6.js": (G_B4_JS.encode(), "text/javascript; charset=utf-8"),
+             "/t6-frames.json": (json.dumps({"frames": frames}).encode(), "application/json")}
+    handle = app.handle
+
+    def handle_with_page(method, path, headers, body=None):
+        if path in extra:
+            b, mime = extra[path]
+            return rmserver.Response(200, {**rmserver.SECURITY_HEADERS, "Content-Type": mime, "Cache-Control": "no-store"}, b)
+        return handle(method, path, headers) if body is None else handle(method, path, headers, body)
+    app.handle = handle_with_page
+    srv = ui_server.make_server(app, 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        r = page_out(f"http://127.0.0.1:{app.port}/t6.html", virtual=False)
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    assert r["ok"], r
+    assert r["pageEval"] == "blocked"  # the page's own CSP is the app's: no eval there
+    assert r["worstM"] * 1000 < 0.01, r["worstM"]  # G-B4: 0.01 mm
+    assert r["loadMs"] < 3000, r["loadMs"]
+    assert (r["nq"], r["nbody"], r["ngeom"]) == (m.nq, m.nbody, m.ngeom) == (40, 19, 27)
+    assert r["bodies"] == names and r["geoms"] == m.ngeom
+    assert r["lens"] == [[3 * m.nbody, 4 * m.nbody, 3 * m.ngeom, 9 * m.ngeom]] * 3, r["lens"]
