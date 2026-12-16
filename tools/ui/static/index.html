@@ -247,6 +247,33 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-sim .sim-readout caption { text-align: left; color: var(--muted); padding-bottom: 4px; font-family: var(--mono); }
 .sec-sim .sim-readout th { text-align: left; font-weight: 500; padding: 1px 6px 1px 0; }
 .sec-sim .sim-readout td { padding: 1px 4px; } .sec-sim .sim-readout td.num { text-align: right; white-space: nowrap; }
+/* ---- the CAD pane (workbench brief 1, T9): static/cad.js */
+.sec-cad { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; max-width: none; padding-bottom: 10px; }
+.sec-cad > header { margin-bottom: 8px; }
+.sec-cad .cad-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; }
+.sec-cad .cad-parts { overflow: auto; border-right: 1px solid var(--line); padding-right: 10px; font-size: 13px; }
+.sec-cad .cad-parts ol { list-style: none; margin: 0; padding: 0; }
+.sec-cad .cad-parts a { display: block; padding: 5px 7px; border-radius: 4px; color: var(--ink); }
+.sec-cad .cad-parts a:hover { background: var(--panel2); }
+.sec-cad .cad-parts a[aria-current] { background: var(--panel2); box-shadow: inset 3px 0 0 var(--accent); }
+.sec-cad .cad-nosidecar { display: block; color: var(--muted); }
+.sec-cad .cad-right { min-width: 0; min-height: 0; overflow: auto; }
+.sec-cad .cad-banners .banner { margin: 0 0 6px; font-size: 13px; }
+.sec-cad .cad-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.sec-cad .cad-head h2 { margin: 0; font-size: 17px; }
+.sec-cad .cad-head .spring { flex: 1; }
+.sec-cad .cad-actions { display: inline-flex; gap: 6px; }
+.sec-cad .cad-result { margin-bottom: 8px; }
+.sec-cad .cad-result pre.out { margin: 4px 0 0; padding: 6px 10px; max-height: 180px; overflow: auto; font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.sec-cad .cad-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.sec-cad .cad-stage { position: relative; height: 460px; border-radius: 4px; overflow: hidden; background: #14161a; }
+.sec-cad .cad-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.sec-cad .cad-facts h3.sec { margin: 14px 0 4px; } .sec-cad .cad-facts h3.sec:first-child { margin-top: 0; }
+.sec-cad table.grid th { text-align: left; font-weight: 500; vertical-align: top; padding-right: 10px; white-space: nowrap; }
+.sec-cad .cad-moved { margin: 0; padding-left: 16px; }
+.sec-cad .cad-ok { color: var(--c-done, #2e8b57); } .sec-cad .cad-bad { color: var(--c-blocked, #b5651d); }
+.sec-cad td.num { text-align: right; white-space: nowrap; }
+@media (max-width: 1100px) { .sec-cad .cad-body, .sec-cad .cad-grid { grid-template-columns: minmax(0, 1fr); } .sec-cad .cad-parts { max-height: 120px; border-right: 0; } }
 @media (max-width: 1100px) { .sec-sim .sim-body { grid-template-columns: minmax(0, 1fr); } .sec-sim .sim-runs { max-height: 140px; border-right: 0; } .sec-sim .sim-tracebox { grid-template-columns: 150px minmax(0, 1fr); } .sec-sim .sim-readout { grid-column: 1 / -1; } }
 
 /* memo 122: the front door uses a wide screen; three columns from 1800 px, the agents column under the other two below that */
@@ -743,6 +770,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <script src="/static/claude.js"></script>
 <script src="/static/posing.js"></script>
 <script src="/static/sim.js"></script>
+<script src="/static/cad.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

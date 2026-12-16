@@ -339,6 +339,8 @@
   /* ---------------------------------------------------------------- the sim pane (workbench brief 1, T8): static/sim.js, handed this page's kit.
    * act(name, arg) starts one action of the T3 list through the log pane (asking first where the list says to). */
   VIEWS.sim = (main, r, live) => window.FreyjaSim.render(main, r, live, { h, add, api, section, pageHead, banner, pref, act: (name, arg) => startAction(name, arg) });
+  /* ---------------------------------------------------------------- the CAD pane (T9): static/cad.js; act() reports each run's exit and lines */
+  VIEWS.cad = (main, r, live) => window.FreyjaCad.render(main, r, live, { h, add, api, section, pageHead, banner, act: startAction });
 
   /* ---------------------------------------------------------------- the actions and their log (workbench brief 1, T3) */
   // The page starts only the fy commands of tools/ui/actions.py's list, and only through POST /api/ui/action. The log pane (#dock) docks at
@@ -416,32 +418,33 @@
     if (a.arg && !arg) return;
     if (a.confirm) confirmBox(a, arg); else runAction(a.name, arg, false);
   }
-  function confirmBox(a, arg) {
+  function confirmBox(a, arg, onExit) {
     const box = $("actconfirm");
     if (!box) return;
     box.replaceChildren();
     box.hidden = !a;
     if (!a) return;
     add(box, h("span", null, a.command.replace("<" + a.arg + ">", arg || "") + " writes " + a.writes + "."),
-      h("button", { type: "button", class: "go", onclick: () => { confirmBox(null); runAction(a.name, arg, true); } }, "Run it"),
+      h("button", { type: "button", class: "go", onclick: () => { confirmBox(null); runAction(a.name, arg, true, onExit); } }, "Run it"),
       h("button", { type: "button", onclick: () => confirmBox(null) }, "Cancel"));
   }
-  async function startAction(name, arg) { // a pane's button: the same path as the log pane's Run
+  async function startAction(name, arg, onExit) { // a pane's button: the same path as the log pane's Run; onExit({code, stopped, lines, command} or {error})
     openDock(true);
     if (!ACT.list) await loadActions();
     const a = actionOf(name);
-    if (!a) { dockNote("No action " + name + " in the list."); return; }
-    if (a.confirm) confirmBox(a, arg); else runAction(a.name, arg, false);
+    if (!a) { dockNote("No action " + name + " in the list."); if (onExit) onExit({ error: "no action " + name }); return; }
+    if (a.confirm) confirmBox(a, arg, onExit); else runAction(a.name, arg, false, onExit);
   }
-  async function runAction(name, arg, confirmed) {
+  async function runAction(name, arg, confirmed, onExit) {
     openDock(true);
     dockNote("");
     const req = { name };
     if (arg !== undefined) req.arg = arg;
     if (confirmed) req.confirmed = true;
     const r = await api("/api/ui/action", { method: "POST", headers: { "Content-Type": "application/json", "X-Roadmap-Token": TOKEN }, body: JSON.stringify(req) });
-    if (!r.ok || !r.body || !r.body.id) { const msg = (r.body && r.body.error) || "refused (" + r.status + ")"; dockNote(msg); toast(msg, true); return null; }
+    if (!r.ok || !r.body || !r.body.id) { const msg = (r.body && r.body.error) || "refused (" + r.status + ")"; dockNote(msg); toast(msg, true); if (onExit) onExit({ error: msg }); return null; }
     const run = addRun(r.body);
+    if (onExit) run.watchers = (run.watchers || []).concat(onExit);
     showRun(run.doc.id);
     return run;
   }
@@ -468,6 +471,8 @@
       if (typeof es.close === "function") es.close(); // the server ends the stream after exit; EventSource would otherwise reconnect
       renderRuns();
       if (ACT.shown === run.doc.id) renderHead(run);
+      for (const f of run.watchers || []) f({ code: run.code, stopped: run.stopped, lines: run.lines.slice(), command: run.doc.argv });
+      run.watchers = [];
     });
   }
   function renderRuns() {

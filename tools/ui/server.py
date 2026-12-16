@@ -21,6 +21,7 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
                             outside its set, 409 while one of its group runs
     GET  /api/ui/action/<id>/events   its output as it comes (SSE: start, line, dropped, exit)
     POST /api/ui/action/<id>/stop     end it and every process under it (token and Origin required)
+    GET  /api/ui/cad/parts  the CAD pane (workbench brief 1, T9; cadview.py): every tracked binding in cad/bindings/ with its sidecar as is
     GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, frames?id=&hz= (float64 poses at
                             display rate), trace?id=&ch=&bins= (each bin's minimum and maximum), value?id=&k=&ch= (the recorded value);
                             reads sim/runs/*/raw.npz, gitignored, read-only
@@ -48,7 +49,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import actions, agentsview, body, harmoniaview, home, library, peek, repo, search, simview, threadview, trunkview, views
+from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, repo, search, simview, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -145,6 +146,7 @@ class App:
             # the actions (workbench brief 1, T3): the list, the sets of their arguments, this server's runs
             "/api/ui/actions": ("GET", lambda q, h: _json(200, self.actions.list_doc())),
             # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
+            "/api/ui/cad/parts": ("GET", lambda q, h: _json(200, cadview.parts_doc(self.root, self.repo().paths))),
             "/api/ui/sim/runs": ("GET", self._sim(lambda q: self.sim.runs_doc())),
             "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
             "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),

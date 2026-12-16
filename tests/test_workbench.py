@@ -29,7 +29,10 @@ T6, MuJoCo in the page: its WebAssembly build needs eval, so it runs in a module
 G-B4 compares its forward kinematics with Python MuJoCo's. T8, the sim pane's page (static/sim.js) on a real server over a fixture repo:
 the run list, play, pause, scrub and speed (G-B3), a one-frame spike drawn on screen and the rates stated (G-B5), the readout as the
 recorded value, the root replayed from qpos or held under a banner (G-B6), and the pane mounted into the element it is given (G-B9).
-The server's side is tests/test_ui_sim.py.
+The server's side is tests/test_ui_sim.py. T9, the CAD pane's page (static/cad.js) on the repo itself (G-B7): every binding, the STL's
+triangles and the bridge's canonical mesh hash recomputed from the served bytes against the sidecar, drift and work status as the thread
+derived them, the parameters by class, the cad group's buttons and, with Fusion not reachable, the bridge's own error and nothing else. The
+server's side is tests/test_ui_cad.py.
 
 Run from the repo root:
     python -m pytest tests/test_workbench.py
@@ -972,3 +975,114 @@ def test_t8_g_b9_the_pane_mounts_into_the_element_it_is_given(t8):
     r, _ = t8
     assert r["run2"]["oneMain"] == 1
     assert r["run2"]["outside"] == 7  # the page's own: out, main and its five scripts; the pane added nothing to the body
+
+
+# T9: the CAD pane on the repo itself (read-only): its bindings, sidecars, exports and thread as committed. The kit's act() records what the
+# buttons start; for cad.pull it answers as the bridge does when Fusion is not reachable, and the pane must show that and nothing else.
+T9_BRIDGE = ["fy cad pull part.arm.upper_member: refused: cannot reach the Fusion MCP server at http://127.0.0.1:27182/mcp: "
+             "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"]
+T9_PAGE = T8_PAGE.replace('<script src="/static/posing.js"></script><script src="/static/sim.js"></script><script src="/t8.js"></script>',
+                          '<script src="/static/cad.js"></script><script src="/t9.js"></script>')
+T9_JS = r"""
+(async () => {
+  const out = document.getElementById("out"), main = document.getElementById("main");
+  const R = { acts: [] };
+  function add(p, ...kids) { for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) p.append(c.nodeType ? c : document.createTextNode(String(c))); return p; }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    }
+    return add(e, ...kids);
+  }
+  const kit = { h, add,
+    api: async (url, opts) => { const r = await fetch(url, opts); let body = null; try { body = await r.json(); } catch (e) { body = null; } return { ok: r.ok, status: r.status, body }; },
+    section: (cls, ...k) => h("div", { class: "page " + cls }, ...k),
+    pageHead: (t, sub, ...x) => h("header", null, h("h1", null, t), sub ? h("div", { class: "sub" }, sub) : null, ...x),
+    banner: (t, info) => h("div", { class: "banner" + (info ? " info" : "") }, t),
+    act: (name, arg, onExit) => { R.acts.push([name, arg]); if (name === "cad.pull") setTimeout(() => onExit({ code: 1, stopped: false, lines: BRIDGE, command: ["fy", "cad", "pull", arg] }), 50); } };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function until(f, what, ms) { const t0 = performance.now(); while (performance.now() - t0 < (ms || 20000)) { const v = f(); if (v) return v; await sleep(40); } throw new Error("timed out: " + what); }
+  try {
+    await window.FreyjaCad.render(main, { name: "cad" }, () => true, kit);
+    const V = await until(() => window.FreyjaCadView && window.FreyjaCadView.state().ready && window.FreyjaCadView, "ready");
+    R.state = V.state();
+    R.list = [...main.querySelectorAll("[data-part]")].map((e) => e.dataset.part);
+    R.params = [...main.querySelectorAll(".cad-params tbody tr")].map((tr) => [...tr.children].map((td) => td.textContent.trim()));
+    R.inLinks = [...main.querySelectorAll(".cad-params a[href^='#/address/']")].map((a) => a.getAttribute("href"));
+    R.work = main.querySelector(".cad-work") && main.querySelector(".cad-work").textContent;
+    R.columns = [...main.querySelector(".cad-grid").children].map((c) => [c.className, [...c.querySelectorAll("h3")].map((x) => x.textContent)]);
+    R.buttons = [...main.querySelectorAll("button[data-action]")].map((b) => b.dataset.action);
+    for (const b of main.querySelectorAll("button[data-action]")) b.click();
+    await until(() => main.querySelector(".cad-result pre"), "the bridge's answer");
+    R.result = main.querySelector(".cad-result pre").textContent;
+    R.resultAll = main.querySelector(".cad-result").textContent;
+    // the live refresh mounts the pane again after a pull rewrites tracked files: the answer stays
+    main.replaceChildren();
+    await window.FreyjaCad.render(main, { name: "cad" }, () => true, kit);
+    R.resultAfter = main.querySelector(".cad-result pre") && main.querySelector(".cad-result pre").textContent;
+    R.ok = true;
+  } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
+  out.textContent = JSON.stringify(R);
+})();
+"""
+
+
+@pytest.fixture(scope="module")
+def t9():
+    app = ui_server.App(REPO, port=0, token="t", opener=lambda p: None)
+    js = T9_JS.replace("BRIDGE", json.dumps(T9_BRIDGE))
+    r = _serve(app, {"/t9.html": (T9_PAGE.encode(), "text/html; charset=utf-8"), "/t9.js": (js.encode(), "text/javascript; charset=utf-8")}, "/t9.html")
+    assert r["ok"], r.get("error")
+    return r
+
+
+def test_t9_g_b7_the_pane_lists_every_binding(t9):
+    bindings = sorted(p.stem for p in (REPO / "cad" / "bindings").glob("*.yaml"))
+    assert t9["list"] == bindings and bindings
+
+
+def test_t9_g_b7_the_stl_drawn_has_the_sidecars_triangles_and_hash(t9):
+    part = t9["state"]["part"]
+    side = json.loads((REPO / "cad" / "sidecars" / f"{part}.json").read_text(encoding="utf-8"))["exports"]["stl"]
+    from cad import mesh
+    stl = t9["state"]["stl"]
+    # The sidecar's sha256 is the canonical mesh hash (docs/schemas/cad-sidecar-1.schema.json), not the file's byte hash: memo 126b's
+    # finding, and Joe's choice that the page recomputes the bridge's hash from the served bytes and shows the byte hash beside it.
+    assert stl["triangles"] == side["triangles"]
+    assert stl["meshSha256"] == side["sha256"] == mesh.hash_stl_file(REPO / side["path"])
+    assert stl["byteSha256"] == hashlib.sha256((REPO / side["path"]).read_bytes()).hexdigest() != side["sha256"]
+    assert stl["ok"] is True
+
+
+def test_t9_g_b7_drift_and_work_status_come_from_the_thread(t9):
+    part = t9["state"]["part"]
+    derived = json.loads((REPO / "thread" / "derived" / f"{part}.json").read_text(encoding="utf-8"))
+    (owner,) = [w for w in derived["work"] if "owns" in w["role"]]
+    work = json.loads((REPO / "thread" / "derived" / f"{owner['id']}.json").read_text(encoding="utf-8"))["work"]
+    s = t9["state"]["work"]
+    assert (s["id"], s["status"], s["stamp"]) == (owner["id"], work["status"], work["stamp"])
+    assert s["moved"] == [m["address"] for m in work["moved"]]
+    assert work["status"] in t9["work"] and all(m["address"] in t9["work"] for m in work["moved"])
+
+
+def test_t9_the_facts_sit_in_one_column_beside_the_part(t9):
+    # the window showed Mass and Parameters split from their tables by a misplaced bracket
+    assert t9["columns"] == [["cad-left", []], ["cad-facts", ["Thread", "Mass", "Parameters"]]]
+
+
+def test_t9_g_b7_parameters_by_class_with_each_in_address_a_link(t9):
+    classes = [row[1] for row in t9["params"]]
+    assert classes == sorted(classes, key=["in", "dv", "dr"].index), classes  # grouped by class: in, then dv, then dr
+    assert t9["inLinks"] == ["#/address/snapshot%23%2Fupper_arm_right_length"]
+
+
+def test_t9_g_b7_the_cad_groups_actions_run_from_the_pane_and_fusion_down_shows_the_bridges_error_only(t9):
+    part = t9["state"]["part"]
+    assert t9["buttons"] == ["cad.status", "cad.validate", "cad.drift", "cad.pull", "cad.push"]
+    # push goes through the same act(): the app's startAction asks Joe first, as the T3 list marks it (tests/test_ui_actions.py)
+    assert t9["acts"] == [["cad.status", None], ["cad.validate", part], ["cad.drift", part], ["cad.pull", part], ["cad.push", part]]
+    assert t9["result"] == "\n".join(T9_BRIDGE)  # the bridge's own words, and nothing else
+    assert t9["resultAfter"] == t9["result"]  # and they survive the pane being mounted again (the window lost them after a real pull)
+    assert "Fusion" not in t9["resultAll"].replace(t9["result"], "")
