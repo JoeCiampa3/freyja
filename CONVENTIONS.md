@@ -178,7 +178,7 @@ If the sheet has a `design` named range (key in column A, a number in B; the uni
 
 ## 6. Run records (`run-summary/1`)
 
-Every sim run writes `sim/runs/<id minus "run.">/summary.json`. It is small and text-only, and is the thing Claude reads. Raw timeseries go in `raw.npz` beside it and stay gitignored; `summary.json` files are tracked, as are the generated `sim/runs/DIGEST.md` and `sim/runs/ENVELOPE.md`. The schema is `docs/schemas/run-summary-1.schema.json`, which carries the definition of every field and is validated on every write. It was amended in place before any record existed; after the first committed run, any change bumps the version.
+Every sim run writes `sim/runs/<id minus "run.">/summary.json`. It is small and text-only, and is the thing Claude reads. Raw timeseries go in `raw.npz` beside it and stay gitignored. Besides each hinge's `q`, `qd` and `tau` (`joint_names`) and the contact and balance channels, `raw.npz` holds `qpos`, every saved frame's whole `qpos` (all `nq` entries, the root included), and `qpos_names`, one name per entry: a hinge's own name, a free or ball joint's name with `_x _y _z _qw _qx _qy _qz` or `_qw _qx _qy _qz`, an unnamed joint called `joint<j>` (workbench brief 1, T7: the sim pane replays the root from them; a run recorded before has neither, and the pane says the root was not recorded; the controller prototype's recordings use the same keys). `summary.json` files are tracked, as are the generated `sim/runs/DIGEST.md` and `sim/runs/ENVELOPE.md`. The schema is `docs/schemas/run-summary-1.schema.json`, which carries the definition of every field and is validated on every write. It was amended in place before any record existed; after the first committed run, any change bumps the version.
 
 ```json
 {
