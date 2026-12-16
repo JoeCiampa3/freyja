@@ -1,0 +1,2756 @@
+{
+ "cases": [
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 32.398155,
+    "python": 32.398155
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 16.214396,
+    "python": 16.214396
+   },
+   "id": 0,
+   "js_angles_deg": [
+    0.119408,
+    0.486129,
+    0.848549,
+    1.098963,
+    2.99633,
+    4.935452,
+    7.951759,
+    10.416776,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang lean 60",
+   "max_abs_N_pivot_diff_n": 1e-06,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "ring",
+   "python_angles_deg": [
+    0.119408,
+    0.486129,
+    0.848549,
+    1.098963,
+    2.99633,
+    4.935452,
+    7.951759,
+    10.416776,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 10.137921,
+    "python": 10.137921
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5.429835,
+    "python": 5.429835
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1025.064707,
+     749.513681,
+     150.666106,
+     150.666106
+    ],
+    "python": [
+     1025.064707,
+     749.513682,
+     150.666106,
+     150.666106
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 30.493089,
+    "python": 30.493089
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 32.643031,
+    "python": 32.643031
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 16.460054,
+    "python": 16.460054
+   },
+   "id": 1,
+   "js_angles_deg": [
+    0.093011,
+    0.470173,
+    0.842279,
+    1.091022,
+    2.975078,
+    4.912201,
+    7.980763,
+    10.48884,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "side lean 60",
+   "max_abs_N_pivot_diff_n": 1e-06,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "ring",
+   "python_angles_deg": [
+    0.093011,
+    0.470173,
+    0.842279,
+    1.091022,
+    2.975078,
+    4.912201,
+    7.980763,
+    10.48884,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 10.215737,
+    "python": 10.215737
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5.530903,
+    "python": 5.530903
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1073.857866,
+     714.46201,
+     148.360511,
+     148.360511
+    ],
+    "python": [
+     1073.857866,
+     714.462011,
+     148.36051,
+     148.36051
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 30.495272,
+    "python": 30.495272
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "lat",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 12.044056,
+    "python": 12.044056
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 9.592757,
+    "python": 9.592757
+   },
+   "id": 2,
+   "js_angles_deg": [
+    -0.306617,
+    -0.060302,
+    0.297243,
+    0.643955,
+    2.801334,
+    3.546752,
+    3.951216,
+    2.879671,
+    1.946748
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang side 36.3 at 0.5 of range",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.5,
+   "preload_override_n": null,
+   "preset": "ring",
+   "python_angles_deg": [
+    -0.306617,
+    -0.060302,
+    0.297243,
+    0.643955,
+    2.801334,
+    3.546752,
+    3.951216,
+    2.879671,
+    1.946748
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 15.7,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 3.883224,
+    "python": 3.883224
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 3.375722,
+    "python": 3.375722
+   },
+   "requested_total_deg": 15.7,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     561.887312,
+     0.0,
+     835.206881,
+     1253.261281
+    ],
+    "python": [
+     561.887312,
+     0.0,
+     835.206881,
+     1253.261281
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 7.154778,
+    "python": 7.154778
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 53.329929,
+    "python": 53.329929
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 37.215198,
+    "python": 37.215198
+   },
+   "id": 3,
+   "js_angles_deg": [
+    -1.32,
+    -1.44,
+    -1.52,
+    -1.68,
+    1.964367,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "off",
+   "python_angles_deg": [
+    -1.32,
+    -1.44,
+    -1.52,
+    -1.68,
+    1.964367,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 19.682934,
+    "python": 19.682934
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 14.014633,
+    "python": 14.014633
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1614.21836,
+     659.223277,
+     186.302985,
+     186.302985
+    ],
+    "python": [
+     1614.21836,
+     659.223277,
+     186.302985,
+     186.302985
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 22.647788,
+    "python": 22.647788
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 11.938355,
+    "python": 11.938355
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 0.57183,
+    "python": 0.57183
+   },
+   "id": 4,
+   "js_angles_deg": [
+    -1.32,
+    1.1238,
+    2.28,
+    2.52,
+    -3.8115,
+    8.8435,
+    11.2606,
+    12.7449,
+    -5.1051
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded half forward",
+   "max_abs_N_pivot_diff_n": 8e-06,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.5,
+   "preload_override_n": null,
+   "preset": "off",
+   "python_angles_deg": [
+    -1.32,
+    1.1238,
+    2.28,
+    2.52,
+    -3.8115,
+    8.8435,
+    11.2606,
+    12.7449,
+    -5.1051
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 28.5362,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 19.745177,
+    "python": 19.745177
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 18.8683,
+    "python": 18.8683
+   },
+   "requested_total_deg": 28.5362,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     747.784849,
+     1304.169954,
+     234.417499,
+     234.417499
+    ],
+    "python": [
+     747.784851,
+     1304.169956,
+     234.4175,
+     234.4175
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 14.042373,
+    "python": 14.042373
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 53.329929,
+    "python": 53.329929
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 37.215198,
+    "python": 37.215198
+   },
+   "id": 5,
+   "js_angles_deg": [
+    -1.32,
+    -1.44,
+    -1.52,
+    -1.68,
+    1.964367,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "side lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "off",
+   "python_angles_deg": [
+    -1.32,
+    -1.44,
+    -1.52,
+    -1.68,
+    1.964367,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 19.682934,
+    "python": 19.682934
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 14.014633,
+    "python": 14.014633
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1663.046575,
+     626.587806,
+     184.773243,
+     184.773243
+    ],
+    "python": [
+     1663.046575,
+     626.587806,
+     184.773243,
+     184.773243
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 22.632862,
+    "python": 22.632862
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 27.373177,
+    "python": 27.373177
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 24.54161,
+    "python": 24.54161
+   },
+   "id": 6,
+   "js_angles_deg": [
+    -1.32,
+    -1.44,
+    -1.52,
+    -1.68,
+    -3.8115,
+    -2.6565,
+    11.2606,
+    12.7449,
+    -4.814527
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "walking p95 signed, first_harmonic median, bends back (-85.8 N m at the base)",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "shaft held at standing (walking)",
+   "pose_fraction": 0.0,
+   "preload_override_n": null,
+   "preset": "off",
+   "python_angles_deg": [
+    -1.32,
+    -1.44,
+    -1.52,
+    -1.68,
+    -3.8115,
+    -2.6565,
+    11.2606,
+    12.7449,
+    -4.814527
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 6.762973,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 21.735846,
+    "python": 21.735846
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 21.160893,
+    "python": 21.160893
+   },
+   "requested_total_deg": null,
+   "shaft_held_x0": true,
+   "tension_n": {
+    "js": [
+     0.0,
+     3357.385881,
+     162.393024,
+     162.393024
+    ],
+    "python": [
+     0.0,
+     3357.385881,
+     162.393024,
+     162.393024
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": true,
+   "x_mm": {
+    "js": 0.0,
+    "python": 0.0
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 44.067667,
+    "python": 44.067667
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 27.941653,
+    "python": 27.941653
+   },
+   "id": 7,
+   "js_angles_deg": [
+    -0.351582,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.199449,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 4,
+   "load": "hang lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    -0.351582,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.199449,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 16.038883,
+    "python": 16.038883
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 11.0668,
+    "python": 11.0668
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1600.944584,
+     718.702168,
+     202.835736,
+     202.835736
+    ],
+    "python": [
+     1600.944584,
+     718.702168,
+     202.835736,
+     202.835736
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 12.734618,
+    "python": 12.734618
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 39.047186,
+    "python": 39.047186
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 18.802828,
+    "python": 18.802828
+   },
+   "id": 8,
+   "js_angles_deg": [
+    0.0,
+    0.200267,
+    0.712473,
+    1.141963,
+    3.46173,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 1,
+   "load": "side lean 75",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.833333,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    0.0,
+    0.200267,
+    0.712473,
+    1.141963,
+    3.46173,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 47.560333,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 14.092692,
+    "python": 14.092692
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 7.007317,
+    "python": 7.007317
+   },
+   "requested_total_deg": 47.560333,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1051.389013,
+     984.79271,
+     187.817859,
+     187.817859
+    ],
+    "python": [
+     1051.389013,
+     984.79271,
+     187.817859,
+     187.817859
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 19.661435,
+    "python": 19.661435
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 33.694702,
+    "python": 33.694702
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 25.75755,
+    "python": 25.75755
+   },
+   "id": 9,
+   "js_angles_deg": [
+    -0.026338,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.949929,
+    -0.9394,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 4,
+   "load": "reach lean 30",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.333333,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    -0.026338,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.949929,
+    -0.9394,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 19.024133,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 16.105098,
+    "python": 16.105098
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 14.626533,
+    "python": 14.626533
+   },
+   "requested_total_deg": 19.024133,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     2002.421993,
+     683.225546,
+     264.417106,
+     264.417106
+    ],
+    "python": [
+     2002.421993,
+     683.225546,
+     264.417106,
+     264.417106
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": -2.601895,
+    "python": -2.601895
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 24.351542,
+    "python": 24.351542
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.7e-05,
+    "python": 1.7e-05
+   },
+   "id": 10,
+   "js_angles_deg": [
+    1.979994,
+    2.16,
+    2.28,
+    2.52,
+    6.0885,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "governing move 142.7",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 1.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    1.979994,
+    2.16,
+    2.28,
+    2.52,
+    6.0885,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 57.072394,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 9.734093,
+    "python": 9.734093
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 6e-06,
+    "python": 6e-06
+   },
+   "requested_total_deg": 57.072394,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     968.418931,
+     972.593639,
+     168.871357,
+     168.871357
+    ],
+    "python": [
+     968.41893,
+     972.593639,
+     168.871357,
+     168.871357
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 25.717018,
+    "python": 25.717018
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "lat",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 4.87689,
+    "python": 4.87689
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.4e-05,
+    "python": 1.4e-05
+   },
+   "id": 11,
+   "js_angles_deg": [
+    1.599994,
+    1.8,
+    2.3,
+    2.2,
+    5.2,
+    5.7,
+    5.7,
+    4.3,
+    2.6
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang side 36.3 at 1 of range",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 1.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    1.599994,
+    1.8,
+    2.3,
+    2.2,
+    5.2,
+    5.7,
+    5.7,
+    4.3,
+    2.6
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 31.399994,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 1.907233,
+    "python": 1.907233
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5e-06,
+    "python": 5e-06
+   },
+   "requested_total_deg": 31.399994,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     0.0,
+     1116.28996,
+     714.558279,
+     1173.617279
+    ],
+    "python": [
+     0.0,
+     1116.289959,
+     714.558279,
+     1173.617279
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 14.429559,
+    "python": 14.429559
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 24.351539,
+    "python": 24.351539
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.5e-05,
+    "python": 1.5e-05
+   },
+   "id": 12,
+   "js_angles_deg": [
+    1.98,
+    2.159994,
+    2.28,
+    2.52,
+    6.0885,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded full forward",
+   "max_abs_N_pivot_diff_n": 1e-06,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 1.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    1.98,
+    2.159994,
+    2.28,
+    2.52,
+    6.0885,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 57.072394,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 9.734093,
+    "python": 9.734093
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 6e-06,
+    "python": 6e-06
+   },
+   "requested_total_deg": 57.072394,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     0.0,
+     2337.348815,
+     131.429156,
+     131.429156
+    ],
+    "python": [
+     0.0,
+     2337.348816,
+     131.429156,
+     131.429156
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 26.443535,
+    "python": 26.443535
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 10.888978,
+    "python": 10.888978
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.2e-05,
+    "python": 1.2e-05
+   },
+   "id": 13,
+   "js_angles_deg": [
+    -1.32,
+    -1.439994,
+    -1.52,
+    -1.68,
+    -3.8115,
+    -2.6565,
+    -0.9394,
+    -1.9551,
+    -5.1051
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded full back",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": -1.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    -1.32,
+    -1.439994,
+    -1.52,
+    -1.68,
+    -3.8115,
+    -2.6565,
+    -0.9394,
+    -1.9551,
+    -5.1051
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": -20.427594,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 4.636859,
+    "python": 4.636859
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5e-06,
+    "python": 5e-06
+   },
+   "requested_total_deg": -20.427594,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1690.588295,
+     1188.605835,
+     368.759488,
+     368.759488
+    ],
+    "python": [
+     1690.588295,
+     1188.605835,
+     368.759488,
+     368.759488
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": -33.201731,
+    "python": -33.201731
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "lat",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 4.876876,
+    "python": 4.876876
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1e-06,
+    "python": 1e-06
+   },
+   "id": 14,
+   "js_angles_deg": [
+    1.6,
+    1.8,
+    2.3,
+    2.2,
+    5.2,
+    5.699994,
+    5.7,
+    4.3,
+    2.6
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded full side",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 1.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    1.6,
+    1.8,
+    2.3,
+    2.2,
+    5.2,
+    5.699994,
+    5.7,
+    4.3,
+    2.6
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 31.399994,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 1.907233,
+    "python": 1.907233
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5e-06,
+    "python": 5e-06
+   },
+   "requested_total_deg": 31.399994,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     0.0,
+     1460.512334,
+     659.855958,
+     1118.914958
+    ],
+    "python": [
+     0.0,
+     1460.512334,
+     659.855958,
+     1118.914958
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 14.643327,
+    "python": 14.643327
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 17.104507,
+    "python": 17.104507
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 8.574085,
+    "python": 8.574085
+   },
+   "id": 15,
+   "js_angles_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    11.2606,
+    12.7449,
+    -3.833539
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "walking p95 signed, first_harmonic median, bends back (-85.8 N m at the base)",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "shaft held at standing (walking)",
+   "pose_fraction": 0.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    11.2606,
+    12.7449,
+    -3.833539
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 20.171961,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 17.23579,
+    "python": 17.23579
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 15.520873,
+    "python": 15.520873
+   },
+   "requested_total_deg": null,
+   "shaft_held_x0": true,
+   "tension_n": {
+    "js": [
+     0.0,
+     3350.10743,
+     167.977082,
+     167.977082
+    ],
+    "python": [
+     0.0,
+     3350.10743,
+     167.977082,
+     167.977082
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": true,
+   "x_mm": {
+    "js": 0.0,
+    "python": 0.0
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "lat",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 1.357959,
+    "python": 1.357959
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.258031,
+    "python": 1.258031
+   },
+   "id": 16,
+   "js_angles_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.637152
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 2,
+   "load": "walking p95 signed, first_harmonic median, bends left (-30.5 N m at the base)",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "shaft held at standing (walking)",
+   "pose_fraction": 0.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.637152
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": -0.637152,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 0.602869,
+    "python": 0.602869
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 0.584394,
+    "python": 0.584394
+   },
+   "requested_total_deg": null,
+   "shaft_held_x0": true,
+   "tension_n": {
+    "js": [
+     0.0,
+     919.070287,
+     889.79579,
+     1348.85479
+    ],
+    "python": [
+     0.0,
+     919.070287,
+     889.79579,
+     1348.85479
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": true,
+   "x_mm": {
+    "js": 0.0,
+    "python": 0.0
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 32.473465,
+    "python": 32.473465
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 16.286532,
+    "python": 16.286532
+   },
+   "id": 17,
+   "js_angles_deg": [
+    0.055106,
+    0.40108,
+    0.791425,
+    1.032685,
+    3.178169,
+    5.379462,
+    7.836346,
+    10.179094,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "couple",
+   "python_angles_deg": [
+    0.055106,
+    0.40108,
+    0.791425,
+    1.032685,
+    3.178169,
+    5.379462,
+    7.836346,
+    10.179094,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 10.228836,
+    "python": 10.228836
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5.07674,
+    "python": 5.07674
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1093.321242,
+     845.417022,
+     151.042599,
+     151.042599
+    ],
+    "python": [
+     1093.321242,
+     845.417022,
+     151.042599,
+     151.042599
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 30.063479,
+    "python": 30.063479
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 32.730163,
+    "python": 32.730163
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 16.543858,
+    "python": 16.543858
+   },
+   "id": 18,
+   "js_angles_deg": [
+    0.024284,
+    0.379732,
+    0.781897,
+    1.021165,
+    3.16716,
+    5.379723,
+    7.857618,
+    10.241787,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "side lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "couple",
+   "python_angles_deg": [
+    0.024284,
+    0.379732,
+    0.781897,
+    1.021165,
+    3.16716,
+    5.379723,
+    7.857618,
+    10.241787,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 10.313062,
+    "python": 10.313062
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5.160705,
+    "python": 5.160705
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1142.750554,
+     810.056583,
+     148.754149,
+     148.754149
+    ],
+    "python": [
+     1142.750554,
+     810.056583,
+     148.754149,
+     148.754149
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 30.067092,
+    "python": 30.067092
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 10.888981,
+    "python": 10.888981
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.5e-05,
+    "python": 1.5e-05
+   },
+   "id": 19,
+   "js_angles_deg": [
+    -1.319994,
+    -1.44,
+    -1.52,
+    -1.68,
+    -3.8115,
+    -2.6565,
+    -0.9394,
+    -1.9551,
+    -5.1051
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded full back",
+   "max_abs_N_pivot_diff_n": 4e-06,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": -1.0,
+   "preload_override_n": null,
+   "preset": "couple",
+   "python_angles_deg": [
+    -1.319994,
+    -1.44,
+    -1.52,
+    -1.68,
+    -3.8115,
+    -2.6565,
+    -0.9394,
+    -1.9551,
+    -5.1051
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": -20.427594,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 4.636859,
+    "python": 4.636859
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5e-06,
+    "python": 5e-06
+   },
+   "requested_total_deg": -20.427594,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1292.925797,
+     1069.492691,
+     258.638225,
+     258.638225
+    ],
+    "python": [
+     1292.925734,
+     1069.492726,
+     258.638224,
+     258.638224
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": -14.999639,
+    "python": -14.999639
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 26.675634,
+    "python": 26.675634
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 10.476225,
+    "python": 10.476225
+   },
+   "id": 20,
+   "js_angles_deg": [
+    0.484101,
+    0.79721,
+    1.004113,
+    1.492414,
+    3.323852,
+    5.442891,
+    7.681108,
+    9.824223,
+    7.998356
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "formula",
+   "python_angles_deg": [
+    0.484101,
+    0.79721,
+    1.004113,
+    1.492414,
+    3.323852,
+    5.442891,
+    7.681108,
+    9.824223,
+    7.998356
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 8.671555,
+    "python": 8.671555
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 3.370086,
+    "python": 3.370086
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     971.68857,
+     967.441052,
+     167.823939,
+     167.823939
+    ],
+    "python": [
+     971.68857,
+     967.441052,
+     167.823939,
+     167.823939
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 29.856564,
+    "python": 29.856564
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 15.362472,
+    "python": 15.362472
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 7.307443,
+    "python": 7.307443
+   },
+   "id": 21,
+   "js_angles_deg": [
+    0.034725,
+    0.267986,
+    0.439046,
+    0.698422,
+    1.514061,
+    2.660646,
+    3.891308,
+    5.161165,
+    4.356774
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "hang lean 30",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.333333,
+   "preload_override_n": 25.0,
+   "preset": "formula",
+   "python_angles_deg": [
+    0.034725,
+    0.267986,
+    0.439046,
+    0.698422,
+    1.514061,
+    2.660646,
+    3.891308,
+    5.161165,
+    4.356774
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 19.024133,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 4.88941,
+    "python": 4.88941
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 2.342447,
+    "python": 2.342447
+   },
+   "requested_total_deg": 19.024133,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1043.95499,
+     1220.582319,
+     261.560603,
+     261.560603
+    ],
+    "python": [
+     1043.954989,
+     1220.582319,
+     261.560603,
+     261.560603
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 15.080486,
+    "python": 15.080486
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "lat",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 4.876865,
+    "python": 4.876865
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 1.1e-05,
+    "python": 1.1e-05
+   },
+   "id": 22,
+   "js_angles_deg": [
+    1.6,
+    1.8,
+    2.3,
+    2.2,
+    5.2,
+    5.7,
+    5.7,
+    4.3,
+    2.599994
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded full side",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 1.0,
+   "preload_override_n": null,
+   "preset": "formula",
+   "python_angles_deg": [
+    1.6,
+    1.8,
+    2.3,
+    2.2,
+    5.2,
+    5.7,
+    5.7,
+    4.3,
+    2.599994
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 31.399994,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 1.907227,
+    "python": 1.907227
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 5e-06,
+    "python": 5e-06
+   },
+   "requested_total_deg": 31.399994,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     0.0,
+     1832.449691,
+     600.7492,
+     1059.8082
+    ],
+    "python": [
+     0.0,
+     1832.449691,
+     600.7492,
+     1059.8082
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 14.874305,
+    "python": 14.874305
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 30.830895,
+    "python": 30.830895
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 8.675875,
+    "python": 8.675875
+   },
+   "id": 23,
+   "js_angles_deg": [
+    1.320891,
+    1.487166,
+    1.487764,
+    1.57292,
+    4.060616,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 0,
+   "load": "unloaded full forward, unit travel halved",
+   "max_abs_N_pivot_diff_n": 1.1e-05,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "pose not reachable: the set reaches at most 51.98 deg of the 57.07 deg asked (stops or spring travel); solved 0.0001 rad inside that",
+   "pose_fraction": 1.0,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    1.320891,
+    1.487166,
+    1.487764,
+    1.57292,
+    4.060616,
+    8.8435,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": 51.978986,
+    "python": 51.978986
+   },
+   "reachable": {
+    "js": false,
+    "python": false
+   },
+   "reached_total_deg": 51.973257,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 11.499217,
+    "python": 11.499217
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 3.756419,
+    "python": 3.756419
+   },
+   "requested_total_deg": 57.072394,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     0.0,
+     1819.300462,
+     201.029503,
+     201.029503
+    ],
+    "python": [
+     0.0,
+     1819.300457,
+     201.029505,
+     201.029505
+    ]
+   },
+   "travel_scale": 0.5,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 22.775302,
+    "python": 22.775302
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 44.067667,
+    "python": 44.067667
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 27.941653,
+    "python": 27.941653
+   },
+   "id": 24,
+   "js_angles_deg": [
+    -0.351582,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.199449,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 4,
+   "load": "hang lean 60",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "reached",
+   "pose_fraction": 0.666667,
+   "preload_override_n": null,
+   "preset": "stock",
+   "python_angles_deg": [
+    -0.351582,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.199449,
+    11.2606,
+    12.7449,
+    9.1949
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": 38.048267,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 16.038883,
+    "python": 16.038883
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 11.0668,
+    "python": 11.0668
+   },
+   "requested_total_deg": 38.048267,
+   "shaft_held_x0": false,
+   "tension_n": {
+    "js": [
+     1600.944584,
+     718.702168,
+     202.835736,
+     202.835736
+    ],
+    "python": [
+     1600.944584,
+     718.702168,
+     202.835736,
+     202.835736
+    ]
+   },
+   "travel_scale": 0.5,
+   "walking_lock": false,
+   "x_mm": {
+    "js": 12.734618,
+    "python": 12.734618
+   }
+  },
+  {
+   "angle_diff_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": "fe",
+   "chest_shift_mm_invivo": {
+    "diff": 0.0,
+    "js": 2.589754,
+    "python": 2.589754
+   },
+   "chest_shift_mm_v1": {
+    "diff": 0.0,
+    "js": 2.02992,
+    "python": 2.02992
+   },
+   "id": 25,
+   "js_angles_deg": [
+    -0.084198,
+    -0.040558,
+    -0.005725,
+    0.0,
+    0.0,
+    0.0,
+    0.471057,
+    0.0,
+    -1.393189
+   ],
+   "js_residual": 0.0,
+   "levels_held_by_preload_js": 1,
+   "load": "walking p95 signed, first_harmonic median, bends back (-85.8 N m at the base)",
+   "max_abs_N_pivot_diff_n": 0.0,
+   "max_abs_angle_diff_deg": 0.0,
+   "metric_port_diff": {
+    "chest_shift_mm": 0.0,
+    "redistribution_deg": 0.0
+   },
+   "pose": "shaft held at standing (walking)",
+   "pose_fraction": 0.0,
+   "preload_override_n": 25.0,
+   "preset": "formula",
+   "python_angles_deg": [
+    -0.084198,
+    -0.040558,
+    -0.005725,
+    0.0,
+    0.0,
+    0.0,
+    0.471057,
+    0.0,
+    -1.393189
+   ],
+   "python_residual": 0.0,
+   "reach_limit_deg": {
+    "js": null,
+    "python": null
+   },
+   "reachable": {
+    "js": true,
+    "python": true
+   },
+   "reached_total_deg": -1.052612,
+   "redistribution_deg_invivo": {
+    "diff": 0.0,
+    "js": 1.214628,
+    "python": 1.214628
+   },
+   "redistribution_deg_v1": {
+    "diff": 0.0,
+    "js": 1.146308,
+    "python": 1.146308
+   },
+   "requested_total_deg": null,
+   "shaft_held_x0": true,
+   "tension_n": {
+    "js": [
+     0.0,
+     2745.220206,
+     260.414161,
+     260.414161
+    ],
+    "python": [
+     0.0,
+     2745.220206,
+     260.414161,
+     260.414161
+    ]
+   },
+   "travel_scale": null,
+   "walking_lock": true,
+   "x_mm": {
+    "js": 0.0,
+    "python": 0.0
+   }
+  }
+ ],
+ "gate": {
+  "criterion": "max |angle difference| <= 0.05 deg over every level and case; |redistribution difference| <= 0.05 deg in every case (both share bases) [design: the brief's gate]",
+  "metric_port": "the page's own shapeMetrics (JS) against springlib.shape_metrics on the same angles, in-vivo basis: same 0.05 deg bar",
+  "pass": true
+ },
+ "max_abs_N_pivot_diff_n": 1.1e-05,
+ "max_abs_angle_diff_deg": 0.0,
+ "max_abs_metric_port_redistribution_diff_deg": 0.0,
+ "max_abs_redistribution_diff_deg": 0.0,
+ "n_cases": 26,
+ "presets_reproduced": {
+  "criterion": "|page redistribution - spring_set.json| <= 0.05 deg in hang lean 60, round 2 basis, every preset spring_set.json reports (spring_set.json rounds to 4 significant digits) [design]",
+  "max_abs_redistribution_diff_deg": 0.004633,
+  "pass": true,
+  "rows": {
+   "couple": {
+    "diff": {
+     "chest_shift_mm": -0.003468,
+     "redistribution_deg": 0.00074
+    },
+    "label": "Not buildable: balanced front and back units at every level (what a custom unit could give)",
+    "page_js": {
+     "chest_shift_mm": 16.286532,
+     "redistribution_deg": 5.07674
+    },
+    "spring_set_json": {
+     "chest_shift_mm": 16.29,
+     "key": "spring_set.json hypothetical.couple_required_rates_1200.round2_basis.hang_lean_60",
+     "redistribution_deg": 5.076
+    }
+   },
+   "off": {
+    "diff": {
+     "chest_shift_mm": -0.004802,
+     "redistribution_deg": 0.004633
+    },
+    "label": "Buildable today: no springs (stops only)",
+    "page_js": {
+     "chest_shift_mm": 37.215198,
+     "redistribution_deg": 14.014633
+    },
+    "spring_set_json": {
+     "chest_shift_mm": 37.22,
+     "key": "spring_set.json buildable_today.springs_off.round2_basis.hang_lean_60",
+     "redistribution_deg": 14.01
+    }
+   },
+   "ring": {
+    "diff": {
+     "chest_shift_mm": 0.004396,
+     "redistribution_deg": -0.000165
+    },
+    "label": "Round 2 ring (reference, was never buildable: the ring does not fit)",
+    "page_js": {
+     "chest_shift_mm": 16.214396,
+     "redistribution_deg": 5.429835
+    },
+    "spring_set_json": {
+     "chest_shift_mm": 16.21,
+     "key": "spring_set.json results.reference_ring.round2_basis.hang_lean_60",
+     "redistribution_deg": 5.43
+    }
+   },
+   "stock": {
+    "diff": {
+     "chest_shift_mm": 0.001653,
+     "redistribution_deg": -0.0032
+    },
+    "label": "Buildable today: the stock springs that fit",
+    "page_js": {
+     "chest_shift_mm": 27.941653,
+     "redistribution_deg": 11.0668
+    },
+    "spring_set_json": {
+     "chest_shift_mm": 27.94,
+     "key": "spring_set.json fallback.best_buildable.hang_lean_60",
+     "redistribution_deg": 11.07
+    }
+   }
+  }
+ },
+ "reference_reproduced": {
+  "memo_121": "5.4 deg / 16 mm (springs.json reference: 5.4298 / 16.2144 on round 2's range shares)",
+  "ring_hang_lean_60_chest_shift_v1_basis_mm": 16.214396,
+  "ring_hang_lean_60_redistribution_v1_basis_deg": 5.429835
+ },
+ "runner": "node v22.23.5",
+ "schema": "dg-007-spring-model-check/1",
+ "simplifications": [
+  "none relative to springlib: the page ports SpringColumn on column.Column (linear axial law, asserted). Friction (tube mouths, pivot) and the spring units' axial stiffness are absent in springlib's statics too (springlib S1/S4, column.py 12): their effect is not modelled by either; the page says so.",
+  "page data are rounded to 10 significant digits; both solvers here use the same rounded data"
+ ],
+ "unreachable_cases": [
+  {
+   "id": 23,
+   "load": "unloaded full forward, unit travel halved",
+   "pose": "pose not reachable: the set reaches at most 51.98 deg of the 57.07 deg asked (stops or spring travel); solved 0.0001 rad inside that",
+   "preset": "stock"
+  }
+ ]
+}
