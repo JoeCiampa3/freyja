@@ -28,3 +28,8 @@ if [ -f cad/workbench/workbench.yaml ]; then
     "$PY" tools/fy cad workbench
     git add -- cad/workbench/params.json cad/workbench/PARAMS.md cad/workbench/mesh
 fi
+# The body skin reads the workbench's params.json and mesh just written, the rig weights, the bone map and the model (body mesh brief 1, T3).
+if [ -f data/makehuman/skin_map.yaml ]; then
+    "$PY" tools/fy envelope skin
+    git add -- sim/models/freyja_skin.json
+fi
