@@ -349,6 +349,24 @@ def test_an_allowed_child_leaves_its_file_traceable_and_the_record_names_the_ent
     assert rec["untraceable"] == []
 
 
+def test_the_workbench_tests_browser_and_its_helpers_leave_the_file_traceable(tmp_path):
+    """Workbench brief 1, memo 126 decision 2: tests/test_workbench.py starts the harness's browser on about:blank and points it at pages
+    a server in the traced process serves (App.handle on 127.0.0.1), so every repo file the browser sees was read by the traced process."""
+    tmp = tmp_path / "pytest-of-x" / "t0"
+    rec = _child_record(tmp_path, "tests/test_workbench.py", ("msedge", _harness_browser(tmp / "profile")),
+                        ("powershell", ["powershell", "-NoProfile", "-NonInteractive", "-Command", PROFILE_PS]),
+                        ("taskkill", ["taskkill", "/F", "/T", "/PID", "4242"]))
+    assert rec["untraceable"] == []
+    assert "ui-browser-served" in rec["children"]
+
+
+def test_the_workbench_tests_pages_reach_the_browser_only_from_its_own_server():
+    src = (REPO / "tests" / "test_workbench.py").read_text(encoding="utf-8")
+    assert "as_uri(" not in src and "file:///" not in src
+    calls = re.findall(r"page_out\(([^\n]*)", src)
+    assert calls and all(c.startswith('f"http://127.0.0.1:{') for c in calls), calls
+
+
 def test_a_child_that_matches_the_executable_but_not_the_arguments_keeps_its_file_untraceable(tmp_path):
     tmp = tmp_path / "pytest-of-x" / "t0"
     for own, name, argv in [
