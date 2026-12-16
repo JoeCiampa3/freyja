@@ -21,6 +21,9 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
                             outside its set, 409 while one of its group runs
     GET  /api/ui/action/<id>/events   its output as it comes (SSE: start, line, dropped, exit)
     POST /api/ui/action/<id>/stop     end it and every process under it (token and Origin required)
+    GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, frames?id=&hz= (float64 poses at
+                            display rate), trace?id=&ch=&bins= (each bin's minimum and maximum), value?id=&k=&ch= (the recorded value);
+                            reads sim/runs/*/raw.npz, gitignored, read-only
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
                             lights by beyond those), lineage?path= (T13); each says whether the generated thread is behind
@@ -45,7 +48,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import actions, agentsview, body, harmoniaview, home, library, peek, repo, search, threadview, trunkview, views
+from . import actions, agentsview, body, harmoniaview, home, library, peek, repo, search, simview, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -141,7 +144,15 @@ class App:
             "/api/ui/harmonia": ("GET", lambda q, h: _json(*harmoniaview.board_doc(self.root))),
             # the actions (workbench brief 1, T3): the list, the sets of their arguments, this server's runs
             "/api/ui/actions": ("GET", lambda q, h: _json(200, self.actions.list_doc())),
+            # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
+            "/api/ui/sim/runs": ("GET", self._sim(lambda q: self.sim.runs_doc())),
+            "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
+            "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),
+            "/api/ui/sim/frames": ("GET", self._sim(lambda q: self.sim.frames(q))),
+            "/api/ui/sim/trace": ("GET", self._sim(lambda q: self.sim.trace(q))),
+            "/api/ui/sim/value": ("GET", self._sim(lambda q: self.sim.value(q))),
         })
+        self.sim = simview.Sim(self.root)
         self.actions = actions.Actions(self.root, lambda: self.repo().paths)
         self._impact_lock = threading.Lock()  # T12: one impact request at a time
         self.impact_timeout_s = IMPACT_TIMEOUT_S
@@ -388,6 +399,19 @@ class App:
         if not self._posted_here(h):
             return _error(403, "forbidden: missing or wrong token or Origin")
         return _json(*self.actions.stop(run))
+
+    def _sim(self, fn):
+        """A sim route (T8): a document as JSON, or (bytes, headers) as float64 frames; a refused request answers its status."""
+        def handler(query, h) -> Response:
+            try:
+                out = fn(query)
+            except simview.SimError as e:
+                return _error(e.status, str(e))
+            if isinstance(out, tuple):
+                body, headers = out
+                return Response(200, {"Content-Type": "application/octet-stream", "Cache-Control": "no-store", **headers}, body)
+            return _json(200, out)
+        return handler
 
     def _static(self, raw) -> Response:
         name = unquote(raw)

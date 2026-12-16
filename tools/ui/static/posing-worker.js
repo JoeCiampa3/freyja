@@ -12,9 +12,18 @@ let mj = null;
 let model = null;
 let data = null;
 
-function names(type, n) {
+// From the model's own name table: mj_id2name answers an unnamed object (MuJoCo's NULL) with whatever string the bindings find there
+// (4.1.0 gave "emsc" for the model's unnamed free joint), so the names are read where MuJoCo keeps them, "" for an unnamed object.
+const utf8 = new TextDecoder();
+function names(adr, n) {
+  const table = new Uint8Array(model.names.buffer, model.names.byteOffset, model.names.length);
   const out = [];
-  for (let i = 0; i < n; i++) out.push(mj.mj_id2name(model, type, i) || "");
+  for (let i = 0; i < n; i++) {
+    const a = adr[i];
+    let z = a;
+    while (z < table.length && table[z] !== 0) z++;
+    out.push(utf8.decode(table.subarray(a, z)));
+  }
   return out;
 }
 
@@ -24,15 +33,14 @@ function open(xml) {
   model = mj.MjModel.from_xml_string(xml);
   data = new mj.MjData(model);
   mj.mj_kinematics(model, data);
-  const obj = mj.mjtObj;
   const geomType = Array.from(model.geom_type), geomBody = Array.from(model.geom_bodyid);
   const size = Array.from(model.geom_size), rgba = Array.from(model.geom_rgba);
-  const geomNames = names(obj.mjOBJ_GEOM.value, model.ngeom);
+  const geomNames = names(model.name_geomadr, model.ngeom);
   return {
     nq: model.nq, nbody: model.nbody, ngeom: model.ngeom, njnt: model.njnt,
-    bodies: names(obj.mjOBJ_BODY.value, model.nbody),
+    bodies: names(model.name_bodyadr, model.nbody),
     parents: Array.from(model.body_parentid),
-    joints: names(obj.mjOBJ_JOINT.value, model.njnt).map((name, j) => ({ name, type: model.jnt_type[j], qposadr: model.jnt_qposadr[j] })),
+    joints: names(model.name_jntadr, model.njnt).map((name, j) => ({ name, type: model.jnt_type[j], qposadr: model.jnt_qposadr[j] })),
     qpos0: Array.from(model.qpos0),
     geoms: geomType.map((type, g) => ({ name: geomNames[g], type, body: geomBody[g], size: size.slice(3 * g, 3 * g + 3), rgba: rgba.slice(4 * g, 4 * g + 4) })),
   };

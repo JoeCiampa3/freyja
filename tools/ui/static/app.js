@@ -336,6 +336,9 @@
   const CLAUDE_KIT = { h, add, section, pageHead };
   const needShell = VIEWS.claude;
   VIEWS.claude = (main, r, live) => DESKTOP && window.FreyjaClaude ? window.FreyjaClaude.render(main, r, live, CLAUDE_KIT) : needShell(main);
+  /* ---------------------------------------------------------------- the sim pane (workbench brief 1, T8): static/sim.js, handed this page's kit.
+   * act(name, arg) starts one action of the T3 list through the log pane (asking first where the list says to). */
+  VIEWS.sim = (main, r, live) => window.FreyjaSim.render(main, r, live, { h, add, api, section, pageHead, banner, pref, act: (name, arg) => startAction(name, arg) });
 
   /* ---------------------------------------------------------------- the actions and their log (workbench brief 1, T3) */
   // The page starts only the fy commands of tools/ui/actions.py's list, and only through POST /api/ui/action. The log pane (#dock) docks at
@@ -422,6 +425,13 @@
     add(box, h("span", null, a.command.replace("<" + a.arg + ">", arg || "") + " writes " + a.writes + "."),
       h("button", { type: "button", class: "go", onclick: () => { confirmBox(null); runAction(a.name, arg, true); } }, "Run it"),
       h("button", { type: "button", onclick: () => confirmBox(null) }, "Cancel"));
+  }
+  async function startAction(name, arg) { // a pane's button: the same path as the log pane's Run
+    openDock(true);
+    if (!ACT.list) await loadActions();
+    const a = actionOf(name);
+    if (!a) { dockNote("No action " + name + " in the list."); return; }
+    if (a.confirm) confirmBox(a, arg); else runAction(a.name, arg, false);
   }
   async function runAction(name, arg, confirmed) {
     openDock(true);

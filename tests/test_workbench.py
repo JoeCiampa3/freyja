@@ -25,6 +25,12 @@ session when the window opens, with the terminal's size and its output channel a
 refits it, sends what is typed, and says how to install Claude Code when the shell finds none. The Rust side's own tests are in
 tools/workbench/src/claude.rs (`cargo test`); Joe checks the session's refusals in the window (G-B2).
 
+T6, MuJoCo in the page: its WebAssembly build needs eval, so it runs in a module worker whose script alone carries the relaxed policy;
+G-B4 compares its forward kinematics with Python MuJoCo's. T8, the sim pane's page (static/sim.js) on a real server over a fixture repo:
+the run list, play, pause, scrub and speed (G-B3), a one-frame spike drawn on screen and the rates stated (G-B5), the readout as the
+recorded value, the root replayed from qpos or held under a banner (G-B6), and the pane mounted into the element it is given (G-B9).
+The server's side is tests/test_ui_sim.py.
+
 Run from the repo root:
     python -m pytest tests/test_workbench.py
 """
@@ -685,7 +691,7 @@ G_B4_JS = r"""
     const i = poser.info;
     poser.close();
     out.textContent = JSON.stringify({ ok: true, pageEval, loadMs, worstM: worst, nq: i.nq, nbody: i.nbody, ngeom: i.ngeom, bodies: i.bodies,
-      geoms: i.geoms.length, lens: poses.map((p) => [p.xpos.length, p.xquat.length, p.geom_xpos.length, p.geom_xmat.length]) });
+      geoms: i.geoms.length, joints: i.joints.map((j) => [j.name, j.type, j.qposadr]), lens: poses.map((p) => [p.xpos.length, p.xquat.length, p.geom_xpos.length, p.geom_xmat.length]) });
   } catch (e) { out.textContent = JSON.stringify({ ok: false, error: String(e && e.stack || e), pageEval }); }
 })();
 """
@@ -752,4 +758,217 @@ def test_t6_g_b4_the_page_poses_the_model_as_python_mujoco_does(tmp_path):
     assert r["loadMs"] < 3000, r["loadMs"]
     assert (r["nq"], r["nbody"], r["ngeom"]) == (m.nq, m.nbody, m.ngeom) == (40, 19, 27)
     assert r["bodies"] == names and r["geoms"] == m.ngeom
+    # an unnamed object's name is "" (T8 found mj_id2name answering the unnamed free joint with "emsc"; the worker reads the name table)
+    assert r["joints"] == [[m.joint(j).name, int(m.jnt_type[j]), int(m.jnt_qposadr[j])] for j in range(m.njnt)], r["joints"][:3]
+    assert r["joints"][0][0] == ""
     assert r["lens"] == [[3 * m.nbody, 4 * m.nbody, 3 * m.ngeom, 9 * m.ngeom]] * 3, r["lens"]
+
+
+def _serve(app, extra, path):
+    """Serve `app` on a real port (a worker and a module import need http, not file://) with the test's own pages added, and read `path`'s
+    <pre id="out"> in real time."""
+    import threading
+    from roadmap import server as rmserver
+    from test_ui_harness import page_out
+    handle = app.handle
+
+    def handle_with_pages(method, path_, headers, body=None):
+        if path_ in extra:
+            b, mime = extra[path_]
+            return rmserver.Response(200, {**rmserver.SECURITY_HEADERS, "Content-Type": mime, "Cache-Control": "no-store"}, b)
+        return handle(method, path_, headers) if body is None else handle(method, path_, headers, body)
+    app.handle = handle_with_pages
+    srv = ui_server.make_server(app, 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        return page_out(f"http://127.0.0.1:{app.port}{path}", virtual=False, size=(1400, 900))
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+# T8: the sim pane on a fixture repo with the real model. Run 1 records the root (T7's qpos); run 2 was recorded before T7 (q only); run 3
+# has no raw.npz. 5000 frames at 500 Hz; one frame of hip_fe_right's torque spikes far above the rest.
+T8_DT, T8_N = 0.002, 5000
+T8_SPIKE_K, T8_SPIKE = 3123, 987.0
+T8_RUNS = ("20261214-0900-walk_fwd", "20261210-0800-stand_static", "20261209-0700-hold_pose")
+T8_SEEK = 390  # a display frame: recorded frame 390 * 8 = 3120 at 62.5 Hz shown from 500 Hz
+T8_PAGE = ('<!doctype html><html><head></head><body><pre id="out">pending</pre><div id="main" style="height:820px"></div>'
+           '<script src="/vendor/marked.min.js"></script><script src="/static/logic.js"></script><script src="/static/posing.js"></script>'
+           '<script src="/static/sim.js"></script><script src="/t8.js"></script></body></html>')
+T8_JS = r"""
+(async () => {
+  const out = document.getElementById("out"), main = document.getElementById("main");
+  const R = { acts: [] };
+  function add(p, ...kids) { for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) p.append(c.nodeType ? c : document.createTextNode(String(c))); return p; }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    }
+    return add(e, ...kids);
+  }
+  const kit = { h, add,
+    api: async (url, opts) => {
+      if (url === "/api/ui/actions") return { ok: true, status: 200, body: { actions: [], sets: { scenario: ["walk_fwd"] }, runs: [] } };
+      const r = await fetch(url, opts); let body = null; try { body = await r.json(); } catch (e) { body = null; } return { ok: r.ok, status: r.status, body };
+    },
+    section: (cls, ...k) => h("div", { class: "page " + cls }, ...k),
+    pageHead: (t, sub, ...x) => h("header", null, h("h1", null, t), sub ? h("div", { class: "sub" }, sub) : null, ...x),
+    banner: (t, info) => h("div", { class: "banner" + (info ? " info" : "") }, t),
+    act: (name, arg) => R.acts.push([name, arg]) };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function until(f, what, ms) { const t0 = performance.now(); while (performance.now() - t0 < (ms || 20000)) { const v = f(); if (v) return v; await sleep(40); } throw new Error("timed out: " + what); }
+  const texts = (sel) => [...main.querySelectorAll(sel)].map((e) => e.textContent.trim());
+  try {
+    let live1 = true;
+    await window.FreyjaSim.render(main, { name: "sim", id: "RUN1" }, () => live1, kit);
+    const V = await until(() => window.FreyjaSimView && window.FreyjaSimView.state().ready && window.FreyjaSimView, "run 1 ready");
+    R.list = [...main.querySelectorAll("[data-run]")].map((e) => [e.dataset.run, e.textContent.trim()]);
+    R.current = texts("[data-run][aria-current]");
+    R.without = texts(".sim-without");
+    R.rate = texts(".sim-rate");
+    await until(() => V.traceStats(), "traces drawn");
+    R.trate = texts(".sim-trate");
+    R.speeds = [...main.querySelectorAll("select.sim-speed option")].map((o) => Number(o.value));
+    R.banners1 = texts(".banner");
+    R.start = V.state();
+    V.seek(SEEK);
+    const s1 = await until(() => { const s = V.state(); return s.posedI === SEEK && s.readoutK === s.k && s; }, "seek posed and read");
+    R.seek = { i: s1.i, k: s1.k, stride: s1.stride, pelvis: s1.pelvis, readout: s1.readout, readoutText: texts(".sim-readout td") };
+    R.traces = V.traceStats();
+    const cv = main.querySelector("canvas.sim-traces"), g = cv.getContext("2d");
+    R.spikePixel = R.traces.strips.filter((s) => s.kind === "tau").map((s) => s.channels.map((c) => [c.channel, c.max, Array.from(g.getImageData(c.maxAt[0], c.maxAt[1], 1, 1).data)]));
+    V.speed(4); V.play();
+    const i0 = V.state().i;
+    await sleep(800);
+    const i1 = V.state().i, playK = V.state().readoutK;
+    V.pause();
+    await sleep(300);
+    const i2 = V.state().i; await sleep(300); const i3 = V.state().i;
+    R.play = { i0, i1, i2, i3, playK, endK: V.state().readoutK, speed: V.state().speed, shownHz: V.state().shownHz };
+    main.querySelector("button.sim-view").click();
+    R.viewDisabled = main.querySelector("button.sim-view").disabled;
+    live1 = false;
+    main.replaceChildren();
+    let live2 = true;
+    await window.FreyjaSim.render(main, { name: "sim", id: "RUN2" }, () => live2, kit);
+    const V2 = await until(() => window.FreyjaSimView && window.FreyjaSimView !== V && window.FreyjaSimView.state().ready && window.FreyjaSimView, "run 2 ready");
+    V2.seek(10);
+    const s2 = await until(() => { const s = V2.state(); return s.posedI === 10 && s; }, "run 2 posed");
+    R.run2 = { pelvis: s2.pelvis, rootRecorded: s2.rootRecorded, banners: texts(".banner"), view: main.querySelector("button.sim-view").disabled,
+      viewTitle: main.querySelector("button.sim-view").title, oneMain: document.querySelectorAll(".sec-sim").length, outside: document.body.children.length };
+    R.ok = true;
+  } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
+  out.textContent = JSON.stringify(R);
+})();
+"""
+
+
+@pytest.fixture(scope="module")
+def t8(tmp_path_factory):
+    """The sim pane's page on the fixture repo, read once: the run list, a seek, the traces, play and pause, then run 2."""
+    import mujoco
+    import numpy as np
+    sys.path.insert(0, str(REPO / "sim" / "scripts"))
+    import simrun
+    tmp = tmp_path_factory.mktemp("t8")
+    root = make(tmp / "r", {"rm.root": {"title": "Freyja walks"}})
+    (root / "sim" / "models").mkdir(parents=True)
+    xml = (REPO / "sim" / "models" / "freyja.xml").read_bytes()
+    (root / "sim" / "models" / "freyja.xml").write_bytes(xml)
+    sha = hashlib.sha256(xml).hexdigest()
+    m = mujoco.MjModel.from_xml_path(str(REPO / "sim" / "models" / "freyja.xml"))
+    names = simrun.qpos_names(m)
+    t = np.arange(T8_N) * T8_DT
+    qpos = np.tile(m.qpos0, (T8_N, 1))
+    qpos[:, 0] = 0.3 * t  # the root walks forward and bobs
+    qpos[:, 2] = m.qpos0[2] + 0.01 * np.sin(2 * np.pi * t)
+    hip, knee = names.index("hip_fe_right"), names.index("knee_right")
+    qpos[:, hip], qpos[:, knee] = 0.3 * np.sin(t), -0.5 * (1 - np.cos(t))
+    joints = ["hip_fe_right", "knee_right"]
+    q = qpos[:, [hip, knee]]
+    tau = np.stack([np.sin(3 * t), np.cos(3 * t)], axis=1)
+    tau[T8_SPIKE_K, 0] = T8_SPIKE
+    normal = np.stack([300 + 100 * np.sin(t), 300 - 100 * np.sin(t)], axis=1)
+
+    def run(name, scenario, raw):
+        d = root / "sim" / "runs" / name
+        d.mkdir(parents=True)
+        (d / "summary.json").write_text(json.dumps({"schema": "run-summary/1", "run_id": "run." + name, "scenario": {"name": scenario, "params": {}},
+                                                    "outcome": "completed", "duration_s": T8_N * T8_DT, "timestep_s": T8_DT, "support": "ground",
+                                                    "model_sha256": sha}), encoding="utf-8")
+        if raw:
+            np.savez_compressed(d / "raw.npz", **raw)
+    common = dict(t=t, q=q, qd=np.gradient(q, T8_DT, axis=0), tau=tau, joint_names=np.array(joints), normal_n=normal, feet=np.array(["foot_left", "foot_right"]))
+    run(T8_RUNS[0], "walk_fwd", {**common, "qpos": qpos, "qpos_names": np.array(names)})
+    run(T8_RUNS[1], "stand_static", common)
+    run(T8_RUNS[2], "hold_pose", None)
+    app = ui_server.App(root, port=0, token="t", opener=lambda p: None)
+    js = T8_JS.replace("RUN1", T8_RUNS[0]).replace("RUN2", T8_RUNS[1]).replace("SEEK", str(T8_SEEK))
+    r = _serve(app, {"/t8.html": (T8_PAGE.encode(), "text/html; charset=utf-8"), "/t8.js": (js.encode(), "text/javascript; charset=utf-8")}, "/t8.html")
+    assert r["ok"], r.get("error")
+    return r, {"qpos": qpos, "tau": tau, "q": q, "qd": common["qd"], "normal": normal, "qpos0": m.qpos0.copy()}
+
+
+def test_t8_g_b3_the_pane_lists_the_runs_with_raw_newest_first_and_names_the_rest(t8):
+    r, _ = t8
+    assert [x[0] for x in r["list"]] == list(T8_RUNS[:2])
+    assert "walk_fwd" in r["list"][0][1] and "completed" in r["list"][0][1] and "10 s" in r["list"][0][1], r["list"][0]
+    assert r["current"] and "walk_fwd" in r["current"][0]
+    assert any(T8_RUNS[2] in w for w in r["without"]), r["without"]  # named, not hidden
+
+
+def test_t8_g_b3_play_pause_scrub_and_speed_from_a_tenth_to_four(t8):
+    r, _ = t8
+    assert r["speeds"][0] == 0.1 and r["speeds"][-1] == 4 and r["speeds"] == sorted(r["speeds"])
+    assert r["start"]["i"] == 0 and not r["start"]["playing"]
+    assert (r["seek"]["i"], r["seek"]["k"], r["seek"]["stride"]) == (T8_SEEK, T8_SEEK * 8, 8)
+    p = r["play"]
+    assert p["speed"] == 4 and p["shownHz"] == 62.5
+    # 0.8 s at 4x is 3.2 s of run, 200 display frames; a slow headless frame loop gets less, never none and never more
+    assert 20 <= p["i1"] - p["i0"] <= 210, p
+    assert p["i2"] == p["i3"], p  # paused holds
+    assert p["playK"] > T8_SEEK * 8, p  # the readout follows the cursor while it plays (the window showed it stuck at frame 0)
+    assert p["endK"] == p["i3"] * 8, p  # and, paused, reads the frame the cursor stopped on
+    assert r["acts"] == [["view", "walk_fwd"]] and not r["viewDisabled"]
+
+
+def test_t8_g_b5_the_traces_keep_a_one_frame_spike_and_state_their_rates(t8):
+    r, d = t8
+    assert r["rate"] and "shown at 62.5 Hz from 500 Hz" in r["rate"][0], r["rate"]
+    assert r["trate"] and re.search(r"shown at [0-9.]+ Hz from 500 Hz", r["trate"][0]) and "min and max" in r["trate"][0], r["trate"]
+    (tau,) = r["spikePixel"]
+    hip = [c for c in tau if c[0] == "tau:hip_fe_right"]
+    assert hip and hip[0][1] == T8_SPIKE, tau  # the bin holding the one-frame spike draws it at full height
+    assert hip[0][2][3] > 0, hip  # and that pixel is drawn
+    strips = {s["kind"]: s for s in r["traces"]["strips"]}
+    assert strips["tau"]["decimated"] and strips["tau"]["bins"] < T8_N
+
+
+def test_t8_g_b5_the_readout_is_the_recorded_value_at_the_cursors_frame(t8):
+    r, d = t8
+    k = r["seek"]["k"]
+    ro = r["seek"]["readout"]
+    assert ro["tau:hip_fe_right"] == d["tau"][k, 0] and ro["q:knee_right"] == d["q"][k, 1] and ro["qd:hip_fe_right"] == d["qd"][k, 0], ro
+    assert ro["normal_n:foot_left"] == d["normal"][k, 0]
+
+
+def test_t8_g_b6_a_run_with_qpos_replays_its_root_one_without_holds_it_with_a_banner(t8):
+    r, d = t8
+    k = r["seek"]["k"]
+    assert max(abs(a - b) for a, b in zip(r["seek"]["pelvis"], d["qpos"][k, :3])) < 1e-9, (r["seek"]["pelvis"], d["qpos"][k, :3])
+    assert not any("root was not recorded" in b for b in r["banners1"]), r["banners1"]
+    two = r["run2"]
+    assert two["rootRecorded"] is False
+    assert any("root was not recorded" in b for b in two["banners"]), two["banners"]
+    assert max(abs(a - b) for a, b in zip(two["pelvis"], d["qpos0"][:3])) < 1e-9, two["pelvis"]
+    # stand_static is not in the scenario set the page was given: the button says why instead of failing at the server
+    assert two["view"] and "stand_static" in two["viewTitle"]
+
+
+def test_t8_g_b9_the_pane_mounts_into_the_element_it_is_given(t8):
+    r, _ = t8
+    assert r["run2"]["oneMain"] == 1
+    assert r["run2"]["outside"] == 7  # the page's own: out, main and its five scripts; the pane added nothing to the body

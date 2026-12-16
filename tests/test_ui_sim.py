@@ -1,0 +1,173 @@
+"""
+The sim pane's server side (docs/briefs/architecture/workbench-brief1.md, T8; tools/ui/simview.py): the run list from the summary.json
+files, one run's channels, its poses at display rate and its traces decimated to each bin's minimum and maximum (G-B5), the recorded value
+at a frame for the cursor, and the model the pane poses. The server reads sim/runs/*/raw.npz, gitignored, read-only, with numpy only
+(tools/ui imports no mujoco), and nothing else outside the repo's tracked files. The page's side is in tests/test_workbench.py.
+
+Run from the repo root:
+    python -m pytest tests/test_ui_sim.py
+"""
+import hashlib
+import json
+
+import numpy as np
+import pytest
+from rmhelp import REPO, make
+
+from ui import server as ui_server
+from ui import simview
+
+HOST = {"Host": "127.0.0.1:8765"}
+MODEL = REPO / "sim" / "models" / "freyja.xml"
+DT = 0.002  # s: 500 Hz, the model's timestep
+N = 10_000  # frames in the forward fixture run: 20 s
+SPIKE_K, SPIKE = 6_123, 987.0  # one frame of tau on hip_r, far above the rest
+
+
+def _summary(run_id, scenario, outcome, duration_s, model_sha):
+    return {"schema": "run-summary/1", "run_id": run_id, "scenario": {"name": scenario, "params": {}}, "outcome": outcome,
+            "duration_s": duration_s, "timestep_s": DT, "support": "ground", "model_sha256": model_sha, "joints": {}, "contacts": {}}
+
+
+def _run(root, name, summary, **raw):
+    d = root / "sim" / "runs" / name
+    d.mkdir(parents=True)
+    (d / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+    if raw:
+        np.savez_compressed(d / "raw.npz", **raw)
+    return d
+
+
+@pytest.fixture
+def repo(tmp_path):
+    root = make(tmp_path / "r", {"rm.root": {"title": "Freyja walks"}})
+    (root / "sim" / "models").mkdir(parents=True)
+    xml = MODEL.read_bytes()
+    (root / "sim" / "models" / "freyja.xml").write_bytes(xml)
+    sha = hashlib.sha256(xml).hexdigest()
+    t = np.arange(N) * DT
+    q = np.stack([0.1 * np.sin(t), 0.2 * np.cos(t)], axis=1)
+    tau = np.stack([np.sin(3 * t), np.cos(3 * t)], axis=1)
+    tau[SPIKE_K, 0] = SPIKE
+    qpos = np.zeros((N, 9))
+    qpos[:, 2] = 1.0 + 0.01 * t
+    qpos[:, 3] = 1.0
+    qpos[:, 7:9] = q
+    normal = np.stack([100 + t, 200 - t], axis=1)
+    _run(root, "20261214-0900-walk_fwd", _summary("run.20261214-0900-walk_fwd", "walk_fwd", "completed", N * DT, sha),
+         t=t, q=q, qd=np.gradient(q, DT, axis=0), tau=tau, joint_names=np.array(["hip_r", "knee_r"]), qpos=qpos,
+         qpos_names=np.array(["joint0_x", "joint0_y", "joint0_z", "joint0_qw", "joint0_qx", "joint0_qy", "joint0_qz", "hip_r", "knee_r"]),
+         normal_n=normal, feet=np.array(["foot_left", "foot_right"]))
+    _run(root, "20261210-0800-hold_pose", _summary("run.20261210-0800-hold_pose", "hold_pose", "fell", 1.0, "0" * 64),
+         t=t[:500], q=q[:500], qd=q[:500], tau=tau[:500], joint_names=np.array(["hip_r", "knee_r"]))  # before T7: no qpos; another model
+    _run(root, "20261212-1000-stand_static", _summary("run.20261212-1000-stand_static", "stand_static", "completed", 0.0, sha))  # no raw.npz
+    return root
+
+
+def _app(root):
+    return ui_server.App(root, port=8765, token="t", opener=lambda p: None)
+
+
+def _get(app, url):
+    r = app.handle("GET", url, HOST)
+    return r.status, (json.loads(r.body) if r.headers.get("Content-Type", "").startswith("application/json") else r)
+
+
+def test_the_run_list_is_every_run_with_raw_arrays_newest_first(repo):
+    status, doc = _get(_app(repo), "/api/ui/sim/runs")
+    assert status == 200, doc
+    assert [r["id"] for r in doc["runs"]] == ["20261214-0900-walk_fwd", "20261210-0800-hold_pose"]
+    walk = doc["runs"][0]
+    assert (walk["scenario"], walk["outcome"], walk["duration_s"], walk["same_model"]) == ("walk_fwd", "completed", 20.0, True)
+    assert doc["runs"][1]["same_model"] is False
+    assert doc["without_raw"] == ["20261212-1000-stand_static"]  # named, not hidden
+
+
+def test_a_run_says_what_it_holds(repo):
+    status, doc = _get(_app(repo), "/api/ui/sim/run?id=20261214-0900-walk_fwd")
+    assert status == 200, doc
+    assert doc["frames"] == N and doc["recorded_hz"] == 500.0 and doc["timestep_s"] == DT
+    assert doc["joints"] == ["hip_r", "knee_r"] and doc["feet"] == ["foot_left", "foot_right"]
+    assert doc["root_recorded"] is True and doc["qpos_names"][:3] == ["joint0_x", "joint0_y", "joint0_z"]
+    assert doc["channels"] == ["q:hip_r", "q:knee_r", "qd:hip_r", "qd:knee_r", "tau:hip_r", "tau:knee_r", "normal_n:foot_left", "normal_n:foot_right"]
+    status, old = _get(_app(repo), "/api/ui/sim/run?id=20261210-0800-hold_pose")
+    assert old["root_recorded"] is False and old["qpos_names"] is None and old["feet"] == []  # G-B6: the pane says so
+    assert old["same_model"] is False and old["model_sha256"] == "0" * 64
+
+
+def test_the_model_is_served_with_its_hash(repo):
+    status, doc = _get(_app(repo), "/api/ui/sim/model")
+    assert status == 200 and doc["xml"] == MODEL.read_text(encoding="utf-8")
+    assert doc["sha256"] == hashlib.sha256(MODEL.read_bytes()).hexdigest() and doc["path"] == "sim/models/freyja.xml"
+
+
+def test_poses_at_display_rate_say_their_stride(repo):
+    status, r = _get(_app(repo), "/api/ui/sim/frames?id=20261214-0900-walk_fwd&hz=60")
+    assert status == 200 and r.headers["Content-Type"] == "application/octet-stream"
+    stride = int(r.headers["X-Sim-Stride"])
+    assert stride == 8 and float(r.headers["X-Sim-Shown-Hz"]) == 62.5  # 500 Hz / 8: the nearest whole stride to 60 Hz
+    rows, cols = map(int, r.headers["X-Sim-Shape"].split(","))
+    assert r.headers["X-Sim-Columns"] == "qpos:9,normal_n:2"
+    ks = list(range(0, N, stride))
+    assert rows == len(ks) and cols == 11 and len(r.body) == rows * cols * 8
+    m = np.frombuffer(r.body, dtype="<f8").reshape(rows, cols)
+    with np.load(repo / "sim" / "runs" / "20261214-0900-walk_fwd" / "raw.npz") as z:
+        np.testing.assert_array_equal(m[:, :9], z["qpos"][ks])  # the recorded frames themselves, every stride-th
+        np.testing.assert_array_equal(m[:, 9:], z["normal_n"][ks])
+    status, old = _get(_app(repo), "/api/ui/sim/frames?id=20261210-0800-hold_pose&hz=60")
+    assert old.headers["X-Sim-Columns"] == "q:2"  # no qpos: the hinges only, by name (the run doc's joints)
+
+
+def test_g_b5_a_trace_keeps_each_bins_minimum_and_maximum_so_a_one_frame_spike_shows(repo):
+    status, doc = _get(_app(repo), "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=tau:hip_r&bins=300")
+    assert status == 200, doc
+    assert doc["bins"] == 300 and len(doc["min"]) == len(doc["max"]) == len(doc["k0"]) == 300
+    assert doc["recorded_hz"] == 500.0 and doc["decimated"] is True
+    assert doc["shown_hz"] == pytest.approx(300 / 20.0)  # 300 bins over 20 s
+    b = max(i for i, k in enumerate(doc["k0"]) if k <= SPIKE_K)
+    assert doc["max"][b] == SPIKE and max(doc["max"]) == SPIKE  # the one frame, in its bin
+    with np.load(repo / "sim" / "runs" / "20261214-0900-walk_fwd" / "raw.npz") as z:
+        tau = z["tau"][:, 0]
+    edges = doc["k0"] + [N]
+    for i in range(300):  # every bin: exactly its frames' extremes
+        seg = tau[edges[i]:edges[i + 1]]
+        assert (doc["min"][i], doc["max"][i]) == (seg.min(), seg.max()), i
+    status, full = _get(_app(repo), "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=tau:hip_r&bins=300&k0=6000&k1=6200")
+    assert full["decimated"] is False and full["bins"] == 200 and full["min"] == full["max"]  # fewer frames than bins: each frame itself
+    assert full["max"][SPIKE_K - 6000] == SPIKE
+
+
+def test_the_cursor_reads_the_recorded_value_at_its_frame(repo):
+    status, doc = _get(_app(repo), f"/api/ui/sim/value?id=20261214-0900-walk_fwd&k={SPIKE_K}&ch=tau:hip_r&ch=normal_n:foot_right&ch=q:knee_r")
+    assert status == 200, doc
+    with np.load(repo / "sim" / "runs" / "20261214-0900-walk_fwd" / "raw.npz") as z:
+        assert doc["values"] == {"tau:hip_r": SPIKE, "normal_n:foot_right": float(z["normal_n"][SPIKE_K, 1]), "q:knee_r": float(z["q"][SPIKE_K, 1])}
+    assert doc["k"] == SPIKE_K and doc["t"] == pytest.approx(SPIKE_K * DT)
+
+
+@pytest.mark.parametrize("url", [
+    "/api/ui/sim/run?id=../../roadmap", "/api/ui/sim/run?id=20261212-1000-stand_static", "/api/ui/sim/run?id=nope",
+    "/api/ui/sim/run", "/api/ui/sim/frames?id=20261214-0900-walk_fwd&hz=0", "/api/ui/sim/frames?id=20261214-0900-walk_fwd&hz=x",
+    "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=tau:nope&bins=10", "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=com:x&bins=10",
+    "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=tau:hip_r&bins=0", "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=tau:hip_r&bins=100000",
+    "/api/ui/sim/trace?id=20261214-0900-walk_fwd&ch=tau:hip_r&bins=10&k0=9000&k1=100",
+    "/api/ui/sim/value?id=20261214-0900-walk_fwd&k=10000&ch=tau:hip_r", "/api/ui/sim/value?id=20261214-0900-walk_fwd&k=-1&ch=tau:hip_r",
+])
+def test_requests_outside_the_runs_and_their_channels_are_refused(repo, url):
+    status, doc = _get(_app(repo), url)
+    assert status in (400, 404), (url, status, doc)
+
+
+def test_the_server_reads_no_other_gitignored_file(repo):
+    """T4's exception names sim/runs/*/raw.npz: an npz anywhere else, or by another name in a run's directory, is never opened."""
+    d = repo / "sim" / "runs" / "20261214-0900-walk_fwd"
+    (d / "other.npz").write_bytes((d / "raw.npz").read_bytes())
+    opened = []
+    real = np.load
+    simview.np.load = lambda p, *a, **k: (opened.append(str(p)), real(p, *a, **k))[1]
+    try:
+        _get(_app(repo), "/api/ui/sim/runs")
+        _get(_app(repo), "/api/ui/sim/frames?id=20261214-0900-walk_fwd&hz=60")
+    finally:
+        simview.np.load = real
+    assert opened and all(p.replace("\\", "/").endswith("/raw.npz") and "/sim/runs/" in p.replace("\\", "/") for p in opened), opened
