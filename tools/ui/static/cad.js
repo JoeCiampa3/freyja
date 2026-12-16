@@ -147,7 +147,9 @@
     function paint(run) {
       if (run.started) { result.replaceChildren(h("p", { class: "small muted" }, run.started + ": started; its lines are in the log pane.")); return; }
       const word = run.error ? "refused: " + run.error : run.stopped ? "stopped" : "exit " + run.code;
-      result.replaceChildren(h("p", { class: "small" }, h("code", { class: "cmd" }, (run.command || []).join(" ")), " ", h("b", { class: run.code === 0 ? "cad-ok" : "cad-bad" }, word)),
+      // replaceChildren takes nodes and strings only (a null would show as "null"): add() drops the empty ones
+      result.replaceChildren();
+      add(result, h("p", { class: "small" }, run.command ? [h("code", { class: "cmd" }, run.command.join(" ")), " "] : null, h("b", { class: run.code === 0 ? "cad-ok" : "cad-bad" }, word)),
         (run.lines || []).length ? h("pre", { class: "out" }, run.lines.join("\n")) : null);
     }
     shown = { part: id, paint };

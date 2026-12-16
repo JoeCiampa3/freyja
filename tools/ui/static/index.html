@@ -274,6 +274,23 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-cad .cad-ok { color: var(--c-done, #2e8b57); } .sec-cad .cad-bad { color: var(--c-blocked, #b5651d); }
 .sec-cad td.num { text-align: right; white-space: nowrap; }
 @media (max-width: 1100px) { .sec-cad .cad-body, .sec-cad .cad-grid { grid-template-columns: minmax(0, 1fr); } .sec-cad .cad-parts { max-height: 120px; border-right: 0; } }
+/* ---- the Pickers pane (workbench brief 1, T10): static/pickers.js; the picker itself is its own page in the frame */
+.sec-pickers { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; max-width: none; padding-bottom: 10px; }
+.sec-pickers > header { margin-bottom: 8px; }
+.sec-pickers .pick-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; }
+.sec-pickers .pick-side { overflow: auto; border-right: 1px solid var(--line); padding-right: 10px; font-size: 13px; }
+.sec-pickers .pick-side h3:first-child { margin-top: 0; }
+.sec-pickers .pick-buttons { display: flex; gap: 6px; margin: 8px 0; }
+.sec-pickers .pick-result pre { max-height: 180px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+.sec-pickers .pick-bundles { list-style: none; margin: 0; padding: 0; }
+.sec-pickers .pick-bundles li { padding: 6px 0; border-top: 1px solid var(--line); }
+.sec-pickers .pick-bhead { display: flex; align-items: center; gap: 6px; } .sec-pickers .pick-bhead .spring { flex: 1; }
+.sec-pickers .pick-stale { margin: 4px 0 0; font-size: 12px; }
+.sec-pickers .pick-ok { color: var(--c-done, #2e8b57); } .sec-pickers .pick-bad { color: var(--c-blocked, #b5651d); }
+.sec-pickers .pick-right { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.sec-pickers .pick-status { margin: 0; min-height: 1.4em; font-family: var(--mono); }
+.sec-pickers .pick-frame { flex: 1; min-height: 420px; width: 100%; border: 1px solid var(--line); border-radius: 4px; background: #1b1d21; }
+@media (max-width: 1100px) { .sec-pickers .pick-body { grid-template-columns: minmax(0, 1fr); } .sec-pickers .pick-side { max-height: 220px; border-right: 0; } }
 @media (max-width: 1100px) { .sec-sim .sim-body { grid-template-columns: minmax(0, 1fr); } .sec-sim .sim-runs { max-height: 140px; border-right: 0; } .sec-sim .sim-tracebox { grid-template-columns: 150px minmax(0, 1fr); } .sec-sim .sim-readout { grid-column: 1 / -1; } }
 
 /* memo 122: the front door uses a wide screen; three columns from 1800 px, the agents column under the other two below that */
@@ -771,6 +788,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <script src="/static/posing.js"></script>
 <script src="/static/sim.js"></script>
 <script src="/static/cad.js"></script>
+<script src="/static/pickers.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

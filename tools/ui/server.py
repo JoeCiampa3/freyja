@@ -22,6 +22,10 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
     GET  /api/ui/action/<id>/events   its output as it comes (SSE: start, line, dropped, exit)
     POST /api/ui/action/<id>/stop     end it and every process under it (token and Origin required)
     GET  /api/ui/cad/parts  the CAD pane (workbench brief 1, T9; cadview.py): every tracked binding in cad/bindings/ with its sidecar as is
+    GET  /pickers/landmark/ the landmark picker, tools/landmark-picker/index.html as it is, with its own policy (T10; pickers.picker_csp),
+                            and the vendored three.min.js it loads from vendor/
+    GET  /api/ui/pickers/...  the Pickers pane (T10; pickers.py): body (the tracked body OBJ and Joe's landmarks), inspect (the bundles in
+                            data/envelope/cache/inspect/, gitignored, and whether each is older than the committed ledgers), inspect/file?bundle=&name=
     GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, frames?id=&hz= (float64 poses at
                             display rate), trace?id=&ch=&bins= (each bin's minimum and maximum), value?id=&k=&ch= (the recorded value);
                             reads sim/runs/*/raw.npz, gitignored, read-only
@@ -49,7 +53,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, repo, search, simview, threadview, trunkview, views
+from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, pickers, repo, search, simview, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -145,8 +149,13 @@ class App:
             "/api/ui/harmonia": ("GET", lambda q, h: _json(*harmoniaview.board_doc(self.root))),
             # the actions (workbench brief 1, T3): the list, the sets of their arguments, this server's runs
             "/api/ui/actions": ("GET", lambda q, h: _json(200, self.actions.list_doc())),
-            # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
+            # the CAD pane (T9; cadview.py): the tracked bindings and their sidecars
             "/api/ui/cad/parts": ("GET", lambda q, h: _json(200, cadview.parts_doc(self.root, self.repo().paths))),
+            # the Pickers pane (T10; pickers.py): the body and Joe's landmarks, tracked; the inspect bundles in the cache, read-only
+            "/api/ui/pickers/body": ("GET", self._pickers(lambda q: _json(200, pickers.body_doc(self.root, self.repo().paths)))),
+            "/api/ui/pickers/inspect": ("GET", self._pickers(lambda q: _json(200, pickers.inspect_doc(self.root, self.repo().paths)))),
+            "/api/ui/pickers/inspect/file": ("GET", self._pickers(lambda q: self._file_bytes(pickers.inspect_file(self.root, _one_q(q, "bundle"), _one_q(q, "name"))))),
+            # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
             "/api/ui/sim/runs": ("GET", self._sim(lambda q: self.sim.runs_doc())),
             "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
             "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),
@@ -348,6 +357,10 @@ class App:
         if path.startswith("/vendor/"):
             p = VENDOR.get(path[len("/vendor/"):])
             return self._file(p, p.suffix) if p else _error(404, "not found")
+        if path == "/pickers/landmark":
+            return Response(301, {"Location": "/pickers/landmark/", "Cache-Control": "no-store"}, b"")
+        if path.startswith("/pickers/landmark/"):
+            return self._picker(path[len("/pickers/landmark/"):])
         return _error(404, "not found")
 
     def _own_api(self, method, path, query, h) -> Response:
@@ -414,6 +427,29 @@ class App:
                 return Response(200, {"Content-Type": "application/octet-stream", "Cache-Control": "no-store", **headers}, body)
             return _json(200, out)
         return handler
+
+    def _pickers(self, fn):
+        """A Pickers route (T10): fn's response; a refused request answers its status."""
+        def handler(query, h) -> Response:
+            try:
+                return fn(query)
+            except pickers.PickerError as e:
+                return _error(e.status, str(e))
+        return handler
+
+    def _file_bytes(self, p) -> Response:
+        return Response(200, {"Content-Type": "application/octet-stream", "Cache-Control": "no-store"}, Path(p).read_bytes())
+
+    def _picker(self, rest) -> Response:
+        """GET /pickers/landmark/ and the one file it loads, vendor/three.min.js (T10). The page is tools/landmark-picker/index.html as it is,
+        with its own policy (pickers.picker_csp); the vendored script keeps the app's."""
+        if rest == "":
+            html = pickers.PICKER.read_bytes()
+            return Response(200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+                                  "Content-Security-Policy": pickers.picker_csp(html.decode("utf-8"), rmserver.CSP)}, html)
+        if rest == "vendor/three.min.js":
+            return self._file(pickers.PICKER_THREE, ".js")
+        return _error(404, "not found")
 
     def _static(self, raw) -> Response:
         name = unquote(raw)

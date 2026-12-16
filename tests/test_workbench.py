@@ -1001,7 +1001,8 @@ T9_JS = r"""
     section: (cls, ...k) => h("div", { class: "page " + cls }, ...k),
     pageHead: (t, sub, ...x) => h("header", null, h("h1", null, t), sub ? h("div", { class: "sub" }, sub) : null, ...x),
     banner: (t, info) => h("div", { class: "banner" + (info ? " info" : "") }, t),
-    act: (name, arg, onExit) => { R.acts.push([name, arg]); if (name === "cad.pull") setTimeout(() => onExit({ code: 1, stopped: false, lines: BRIDGE, command: ["fy", "cad", "pull", arg] }), 50); } };
+    act: (name, arg, onExit) => { R.acts.push([name, arg]); if (name === "cad.pull") setTimeout(() => onExit({ code: 1, stopped: false, lines: BRIDGE, command: ["fy", "cad", "pull", arg] }), 50);
+      if (name === "cad.validate" && R.refuse) setTimeout(() => onExit({ error: "cad.validate is running already" }), 30); } };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function until(f, what, ms) { const t0 = performance.now(); while (performance.now() - t0 < (ms || 20000)) { const v = f(); if (v) return v; await sleep(40); } throw new Error("timed out: " + what); }
   try {
@@ -1022,6 +1023,12 @@ T9_JS = r"""
     main.replaceChildren();
     await window.FreyjaCad.render(main, { name: "cad" }, () => true, kit);
     R.resultAfter = main.querySelector(".cad-result pre") && main.querySelector(".cad-result pre").textContent;
+    // a refused start (the server's 409 or 400): the refusal alone
+    R.refuse = true;
+    main.querySelector("button[data-action='cad.validate']").click();
+    await until(() => main.querySelector(".cad-result").textContent.includes("refused"), "the refusal");
+    R.refused = main.querySelector(".cad-result").textContent;
+    R.acts.pop();
     R.ok = true;
   } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
   out.textContent = JSON.stringify(R);
@@ -1085,4 +1092,156 @@ def test_t9_g_b7_the_cad_groups_actions_run_from_the_pane_and_fusion_down_shows_
     assert t9["acts"] == [["cad.status", None], ["cad.validate", part], ["cad.drift", part], ["cad.pull", part], ["cad.push", part]]
     assert t9["result"] == "\n".join(T9_BRIDGE)  # the bridge's own words, and nothing else
     assert t9["resultAfter"] == t9["result"]  # and they survive the pane being mounted again (the window lost them after a real pull)
+    assert t9["refused"] == "refused: cad.validate is running already"  # no stray "null" (the Pickers pane showed one in the window, T10)
     assert "Fusion" not in t9["resultAll"].replace(t9["result"], "")
+
+
+# T10: the Pickers pane on a fixture repo: the real body and Joe's five picks tracked, one committed ledger, and a small inspect bundle in
+# the cache whose meshes predate that ledger. act() is stubbed (the action and its refusals are tests/test_ui_actions.py's and
+# tests/test_envelope_landmarks.py's); the picker runs in its frame under its own policy, as in the window.
+T10_PICKS = {"ASIS_R": 4120, "ASIS_L": 10530, "SACRAL_MID": 1880, "EPI_MED_R": 11500, "EPI_LAT_R": 11620}
+T10_PAGE = T8_PAGE.replace('<script src="/static/posing.js"></script><script src="/static/sim.js"></script><script src="/t8.js"></script>',
+                           '<script src="/static/pickers.js"></script><script src="/t10.js"></script>')
+T10_JS = r"""
+(async () => {
+  const out = document.getElementById("out"), main = document.getElementById("main");
+  const R = { acts: [] };
+  function add(p, ...kids) { for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) p.append(c.nodeType ? c : document.createTextNode(String(c))); return p; }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    }
+    return add(e, ...kids);
+  }
+  const kit = { h, add,
+    api: async (url, opts) => { const r = await fetch(url, opts); let body = null; try { body = await r.json(); } catch (e) { body = null; } return { ok: r.ok, status: r.status, body }; },
+    section: (cls, ...k) => h("div", { class: "page " + cls }, ...k),
+    pageHead: (t, sub, ...x) => h("header", null, h("h1", null, t), sub ? h("div", { class: "sub" }, sub) : null, ...x),
+    banner: (t, info) => h("div", { class: "banner" + (info ? " info" : "") }, t),
+    act: (name, arg, onExit, body) => { R.acts.push([name, arg === undefined ? null : arg, body]);
+      setTimeout(() => onExit(R.acts.length > 1 ? { error: "envelope.landmarks refused: not landmarks/1: ASIS_R: missing" }
+        : { code: 0, stopped: false, lines: ["wrote data/makehuman/landmarks.json"], command: ["fy", "envelope", "landmarks", "--write"] }), 30); } };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function until(f, what, ms) { const t0 = performance.now(); while (performance.now() - t0 < (ms || 20000)) { const v = f(); if (v) return v; await sleep(40); } throw new Error("timed out: " + what); }
+  try {
+    await window.FreyjaPickers.render(main, { name: "pickers" }, () => true, kit);
+    const V = window.FreyjaPickersView;
+    await until(() => V.state().ready && V.state().bodySent, "the body handed over");
+    const frame = main.querySelector("iframe.pick-frame");
+    const F = () => frame.contentDocument;
+    R.src = frame.getAttribute("src");
+    await until(() => F().getElementById("info").textContent.startsWith("Loaded"), "the picker loaded the body");
+    R.info = F().getElementById("info").textContent;
+    R.warn = F().getElementById("warn").textContent;
+    R.drop = F().getElementById("drop").style.display;
+    R.done = [...F().querySelectorAll("#list li")].map((li) => li.classList.contains("done"));
+    R.bodyRow = main.querySelector(".pick-bodyrow").textContent;
+    R.fileInputs = main.querySelectorAll("input[type=file]").length;
+    main.querySelector("button.pick-save").click();
+    await until(() => main.querySelector(".pick-result pre"), "the save's answer");
+    R.result = main.querySelector(".pick-result").textContent;
+    main.querySelector("button.pick-save").click();  // the server refuses the second (the stub): the refusal alone, no stray text
+    await until(() => main.querySelector(".pick-result").textContent.includes("refused"), "the refusal");
+    R.refused = main.querySelector(".pick-result").textContent;
+    R.bundles = [...main.querySelectorAll("[data-bundle]")].map((li) => [li.dataset.bundle, li.textContent]);
+    main.querySelector("button[data-open='.']").click();
+    await until(() => F().getElementById("info").textContent.startsWith("Inspect bundle"), "the picker in Inspect mode", 30000);
+    R.inspectInfo = F().getElementById("info").textContent;
+    R.layers = [...F().querySelectorAll("#layers label")].map((l) => l.textContent.trim());
+    R.status = main.querySelector(".pick-status").textContent;
+    R.state = V.state();
+    // the frame ignores a message from anything but its parent on this origin: a script in the frame posts a body to the frame itself,
+    // which changes nothing (a message the parent's own script posts has the parent as its source, so it must come from another window)
+    const s = F().createElement("script");
+    s.src = "/t10-foreign.js";
+    F().body.append(s);
+    await until(() => F().body.dataset.foreignPosted, "the frame's own message");
+    await sleep(300);
+    R.afterForeign = F().getElementById("info").textContent;
+    // back to picking: the body again
+    main.querySelector("button.pick-load").click();
+    await until(() => F().getElementById("info").textContent.startsWith("Loaded"), "the body again");
+    R.layersAfter = F().querySelectorAll("#layers label").length;
+    R.ok = true;
+  } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
+  out.textContent = JSON.stringify(R);
+})();
+"""
+
+
+def _t10_bundle(d):
+    tri = "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
+    plane = {"name": "HJC plane", "y_dm": 0.5, "frame": "original"}
+    insp = {"schema": "inspect-bundle/1", "meshes": {"original": "original.obj", "conformed": "conformed.obj", "envelope": "envelope_t5.obj", "shell_mm": 5.0},
+            "joint_centres": {"original": {"hjc": [0, 0.9, 0]}, "conformed": {"hjc": [0, 0.9, 0]}},
+            "axes": {"original": {"thigh": [[0, 0.9, 0], [0, 0.5, 0]]}, "conformed": {"thigh": [[0, 0.9, 0], [0, 0.5, 0]]}},
+            "cut_planes": {"original": [plane], "conformed": [plane]}, "hip_zone": {f: {"y_top_dm": 0.9, "y_bottom_dm": 0.5} for f in ("original", "conformed")},
+            "feature_levels": {"original": [plane]}, "ansur_slabs": {f: [{"name": "crotch", "y_lo_dm": 0.7, "y_hi_dm": 0.8}] for f in ("original", "conformed")},
+            "oracle_shapes": [], "registration": {"stretch": {"thigh": 1.01, "shank": 1.02, "foot": 1.0}}, "free_space": {}}
+    d.mkdir(parents=True)
+    for name in ("original.obj", "conformed.obj", "envelope_t5.obj"):
+        (d / name).write_text(tri, encoding="utf-8", newline="\n")
+    (d / "inspect.json").write_text(json.dumps(insp), encoding="utf-8", newline="\n")
+    for f in d.iterdir():
+        os.utime(f, (1_000_000, 1_000_000))
+
+
+@pytest.fixture(scope="module")
+def t10(tmp_path_factory):
+    root = make(tmp_path_factory.mktemp("t10") / "r", {"rm.root": {"title": "Freyja walks"}})
+    (root / "data" / "makehuman").mkdir(parents=True)
+    shutil.copyfile(REPO / "data" / "makehuman" / "freyja-body-v3.obj", root / "data" / "makehuman" / "freyja-body-v3.obj")
+    lm = {"schema": "landmarks/1", "topology": 13380, "landmarks": {k: {"vertex": v} for k, v in T10_PICKS.items()}}
+    (root / "data" / "makehuman" / "landmarks.json").write_text(json.dumps(lm, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (root / "data" / "envelope").mkdir(parents=True)
+    (root / "data" / "envelope" / "thigh_R.yaml").write_text("inputs_sha256_12: 0123456789ab\n", encoding="utf-8", newline="\n")
+    for args in (("init", "-q"), ("config", "user.email", "t@example.com"), ("config", "user.name", "t"), ("config", "core.autocrlf", "false"),
+                 ("add", "data", "roadmap"), ("commit", "-q", "-m", "fixture")):
+        subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+    os.utime(root / "data" / "envelope" / "thigh_R.yaml", (2_000_000, 2_000_000))
+    _t10_bundle(root / "data" / "envelope" / "cache" / "inspect")
+    app = ui_server.App(root, port=0, token="t", opener=lambda p: None)
+    foreign = b'window.postMessage({ type: "body", obj: "v 0 0 0\\n" }, location.origin); document.body.dataset.foreignPosted = "1";'
+    r = _serve(app, {"/t10.html": (T10_PAGE.encode(), "text/html; charset=utf-8"), "/t10.js": (T10_JS.encode(), "text/javascript; charset=utf-8"),
+                     "/t10-foreign.js": (foreign, "text/javascript; charset=utf-8")}, "/t10.html")
+    assert r["ok"], r.get("error")
+    return r
+
+
+def test_t10_g_b8_the_picker_opens_in_the_pane_on_the_repos_body_with_no_file_dialog(t10):
+    assert t10["src"] == "/pickers/landmark/"
+    assert t10["info"].startswith("Loaded 13380 vertices") and t10["warn"] == "" and t10["drop"] == "none"
+    assert t10["fileInputs"] == 0
+    assert "data/makehuman/freyja-body-v3.obj, 13380 vertices" in t10["bodyRow"]
+    assert t10["done"] == [True] * 5  # Joe's tracked picks, handed over with the body
+
+
+def test_t10_g_b8_save_hands_the_pickers_own_document_to_the_landmarks_action(t10):
+    (name, arg, body), second = t10["acts"]
+    assert second == t10["acts"][0]
+    assert t10["refused"] == "refused: envelope.landmarks refused: not landmarks/1: ASIS_R: missing"  # the window showed "null" after it
+    assert (name, arg) == ("envelope.landmarks", None)
+    assert body == {"schema": "landmarks/1", "topology": 13380, "landmarks": {k: {"vertex": v} for k, v in T10_PICKS.items()}}
+    assert "fy envelope landmarks --write" in t10["result"] and "exit 0" in t10["result"] and "wrote data/makehuman/landmarks.json" in t10["result"]
+
+
+def test_t10_g_b8_the_inspect_pane_lists_the_bundle_and_says_it_is_older_than_the_ledgers(t10):
+    ((bid, text),) = t10["bundles"]
+    assert bid == "."
+    assert "data/envelope/cache/inspect/" in text and "4 files" in text
+    assert "Stale: older than the committed ledgers" in text and "data/envelope/thigh_R.yaml" in text and "fy envelope build" in text
+
+
+def test_t10_g_b8_a_bundle_loads_into_the_pickers_inspect_mode_from_the_cache(t10):
+    assert t10["inspectInfo"].startswith("Inspect bundle: stretch thigh 1.0100, shank 1.0200, foot 1.0000")
+    assert t10["layers"][:3] == ["original mesh", "conformed mesh", "envelope, shell 5 mm (thigh, shank, foot)"]
+    assert t10["state"]["loaded"] == {"kind": "bundle", "id": ".", "files": 4, "stale": True}
+    assert "stale" in t10["status"]
+    assert t10["afterForeign"] == t10["inspectInfo"]  # a message not from its parent is ignored
+    assert t10["layersAfter"] == 0  # the body again: Inspect mode cleared, picking back
+
+
+def test_t10_g_b9_the_pane_mounts_into_the_element_it_is_given(t10):
+    assert t10["state"]["errors"] == []
