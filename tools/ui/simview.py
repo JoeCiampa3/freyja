@@ -10,6 +10,8 @@ with MuJoCo's own WebAssembly build (static/posing.js).
                qpos, then the feet's normal force; float64, with the stride and the rate shown against the rate recorded
     trace      one channel over a frame range in at most `bins` bins, each bin's minimum and maximum, so decimation hides no peak (G-B5)
     value      the recorded values at one frame, for the cursor's readout
+    records_doc  T11: the tracked result records beside the runs, read as text by the app's file view: sim/runs/DIGEST.md and
+               ENVELOPE.md (`fy runs digest`, `fy runs envelope`) and each gait run's GAIT*.md in sim/gait/<id>/, newest first
 
 The only gitignored file read is sim/runs/<run>/raw.npz (T4's exception), opened read-only, its arrays cached for the last two runs.
 """
@@ -185,6 +187,21 @@ class Sim:
         values = {ch: _num(self._channel(ch, a, joints, feet)[1][k]) for ch in query.get("ch", [])}
         t = float(a["t"][k]) if "t" in a else (k / hz if hz else 0.0)
         return {"k": k, "t": t, "values": values}
+
+
+DIGEST, ENVELOPE, GAIT = "sim/runs/DIGEST.md", "sim/runs/ENVELOPE.md", "sim/gait/"
+
+
+def records_doc(paths) -> dict:
+    """T11: from the tracked paths only; reads no file."""
+    tracked = set(paths)
+    gait = {}
+    for p in tracked:
+        parts = p[len(GAIT):].split("/") if p.startswith(GAIT) else []
+        if len(parts) == 2 and parts[1].startswith("GAIT") and parts[1].endswith(".md"):
+            gait.setdefault(parts[0], []).append(p)
+    return {"digest": DIGEST if DIGEST in tracked else None, "envelope": ENVELOPE if ENVELOPE in tracked else None,
+            "gait": [{"id": g, "files": sorted(gait[g], key=lambda p: (not p.endswith("/GAIT.md"), p))} for g in sorted(gait, reverse=True)]}
 
 
 def _int(query, name, default=None):

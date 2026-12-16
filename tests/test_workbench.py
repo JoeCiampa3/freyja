@@ -831,6 +831,8 @@ T8_JS = r"""
     R.list = [...main.querySelectorAll("[data-run]")].map((e) => [e.dataset.run, e.textContent.trim()]);
     R.current = texts("[data-run][aria-current]");
     R.without = texts(".sim-without");
+    await until(() => main.querySelector(".sim-records"), "the records");
+    R.records = main.querySelector(".sim-records").textContent;
     R.rate = texts(".sim-rate");
     await until(() => V.traceStats(), "traces drawn");
     R.trate = texts(".sim-trate");
@@ -921,6 +923,12 @@ def test_t8_g_b3_the_pane_lists_the_runs_with_raw_newest_first_and_names_the_res
     assert "walk_fwd" in r["list"][0][1] and "completed" in r["list"][0][1] and "10 s" in r["list"][0][1], r["list"][0]
     assert r["current"] and "walk_fwd" in r["current"][0]
     assert any(T8_RUNS[2] in w for w in r["without"]), r["without"]  # named, not hidden
+    assert r["records"] == "RecordsNo digest, envelope or gait record is tracked."  # T11: the fixture is no git repo, so none is
+
+
+def test_t11_the_records_link_to_the_file_view():
+    sim = (REPO / "tools" / "ui" / "static" / "sim.js").read_text(encoding="utf-8")
+    assert 'api("/api/ui/sim/records")' in sim and 'L.routeFormat({ name: "files", path: p })' in sim
 
 
 def test_t8_g_b3_play_pause_scrub_and_speed_from_a_tenth_to_four(t8):

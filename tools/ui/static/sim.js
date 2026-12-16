@@ -73,7 +73,7 @@
     add(main, sec);
     const note = (text, info) => add(banners, U.banner(text, info));
 
-    const [runs, acts] = await Promise.all([api("/api/ui/sim/runs"), api("/api/ui/actions")]);
+    const [runs, acts, recs] = await Promise.all([api("/api/ui/sim/runs"), api("/api/ui/actions"), api("/api/ui/sim/records")]);
     if (!live()) return;
     if (!runs.ok || !runs.body) { note("The runs did not load: " + ((runs.body && runs.body.error) || runs.status)); return; }
     const R = runs.body;
@@ -85,6 +85,15 @@
       : h("p", { class: "empty" }, "No run in sim/runs/ has a raw.npz."),
     R.without_raw.length ? h("details", { class: "sim-without small" }, h("summary", null, R.without_raw.length + " run" + (R.without_raw.length === 1 ? "" : "s") + " without a raw.npz"),
       h("ul", null, R.without_raw.map((n) => h("li", { class: "mono" }, n)))) : null);
+    // T11: the tracked result records beside the runs (fy runs digest, fy runs envelope, fy gait), opened in the app's file view
+    const RC = (recs.ok && recs.body) || { digest: null, envelope: null, gait: [] };
+    const fileLink = (p, text) => h("a", { href: L.routeFormat({ name: "files", path: p }), title: p }, text);
+    list.prepend(h("details", { class: "sim-records small" }, h("summary", null, "Records"),  // first, folded: the run list below can be long
+      !recs.ok ? h("p", { class: "sim-bad" }, "The records did not load: " + ((recs.body && recs.body.error) || recs.status))
+        : !RC.digest && !RC.envelope && !RC.gait.length ? h("p", { class: "muted" }, "No digest, envelope or gait record is tracked.")
+          : h("ul", null, RC.digest ? h("li", null, fileLink(RC.digest, "Run digest"), h("span", { class: "muted" }, " · latest run per scenario")) : null,
+            RC.envelope ? h("li", null, fileLink(RC.envelope, "Load envelope"), h("span", { class: "muted" }, " · worst case per joint")) : null,
+            RC.gait.map((g) => h("li", null, h("span", { class: "mono" }, g.id), " ", g.files.map((p, i) => [i ? " · " : "", fileLink(p, p.split("/").pop().replace(/\.md$/, ""))]))))));
     if (!id) return;
     if (!R.runs.some((x) => x.id === id)) { note("No run " + id + " with a raw.npz in sim/runs/."); return; }
 

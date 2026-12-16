@@ -28,7 +28,7 @@ Content-Security-Policy and security headers) are the roadmap server's, reused.
                             data/envelope/cache/inspect/, gitignored, and whether each is older than the committed ledgers), inspect/file?bundle=&name=
     GET  /api/ui/sim/...    the sim pane (workbench brief 1, T8; simview.py): runs, run?id=, model, frames?id=&hz= (float64 poses at
                             display rate), trace?id=&ch=&bins= (each bin's minimum and maximum), value?id=&k=&ch= (the recorded value);
-                            reads sim/runs/*/raw.npz, gitignored, read-only
+                            reads sim/runs/*/raw.npz, gitignored, read-only; records (T11: the tracked DIGEST.md, ENVELOPE.md, GAIT*.md paths)
     POST /api/thread/impact T12: {address?, edits?} as `fy thread impact --json`, one at a time (429), within 30 s (504); writes nothing
     GET  /api/thread/...    the thread (T8): graph, status, record/<id>, why/<work id>, scene (T9a: what the graph page lays out and
                             lights by beyond those), lineage?path= (T13); each says whether the generated thread is behind
@@ -157,6 +157,7 @@ class App:
             "/api/ui/pickers/inspect/file": ("GET", self._pickers(lambda q: self._file_bytes(pickers.inspect_file(self.root, _one_q(q, "bundle"), _one_q(q, "name"))))),
             # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
             "/api/ui/sim/runs": ("GET", self._sim(lambda q: self.sim.runs_doc())),
+            "/api/ui/sim/records": ("GET", lambda q, h: _json(200, simview.records_doc(self.repo().paths))),  # T11: the tracked digest, envelope, gait records
             "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
             "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),
             "/api/ui/sim/frames": ("GET", self._sim(lambda q: self.sim.frames(q))),

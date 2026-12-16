@@ -158,6 +158,23 @@ def test_requests_outside_the_runs_and_their_channels_are_refused(repo, url):
     assert status in (400, 404), (url, status, doc)
 
 
+def test_t11_records_lists_the_tracked_digest_envelope_and_gait_records_newest_first():
+    paths = ["sim/runs/DIGEST.md", "sim/runs/20261010-1712-hold_pose/summary.json",
+             "sim/gait/20261011-1413-walk_treadmill/GAIT.md", "sim/gait/20261011-1413-walk_treadmill/gait.json",
+             "sim/gait/20261207-1127-walk_treadmill_sculpt/GAIT.md", "sim/gait/20261207-1127-walk_treadmill_sculpt/GAIT-0p5.md",
+             "sim/gait/README.md", "sim/gait/x/y/GAIT.md"]
+    d = simview.records_doc(paths)
+    assert d["digest"] == "sim/runs/DIGEST.md" and d["envelope"] is None  # ENVELOPE.md not tracked here
+    assert d["gait"] == [{"id": "20261207-1127-walk_treadmill_sculpt", "files": ["sim/gait/20261207-1127-walk_treadmill_sculpt/GAIT.md",
+                                                                                 "sim/gait/20261207-1127-walk_treadmill_sculpt/GAIT-0p5.md"]},
+                         {"id": "20261011-1413-walk_treadmill", "files": ["sim/gait/20261011-1413-walk_treadmill/GAIT.md"]}]
+
+
+def test_t11_records_route_reads_the_repo_index(repo):
+    status, doc = _get(_app(repo), "/api/ui/sim/records")
+    assert status == 200 and doc == {"digest": None, "envelope": None, "gait": []}  # the fixture is not a git repo: nothing is tracked
+
+
 def test_the_server_reads_no_other_gitignored_file(repo):
     """T4's exception names sim/runs/*/raw.npz: an npz anywhere else, or by another name in a run's directory, is never opened."""
     d = repo / "sim" / "runs" / "20261214-0900-walk_fwd"
