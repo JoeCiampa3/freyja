@@ -9,7 +9,7 @@ Agents. Sessions run as one of four roles with charters in `docs/agents/`: Hepha
 Levers. `docs/levers.md` lists the constraints that could be relaxed when a fit fails, what each would buy and cost, and Joe's ranking. When you find a new lever, add it there with its number and source. Never pull one: Joe decides.
 
 Current Ariadne brief: `docs/briefs/ariadne/actuator-map-brief.md`.
-Current architecture brief: `docs/briefs/architecture/workbench-brief1.md`.
+Current architecture brief: `docs/briefs/architecture/body-mesh-brief1.md`.
 
 The prompt names which brief to execute; if it does not, ask. If the prompt gives a hash prefix, check `sha256sum` of the brief against it before starting; on a mismatch look for CRLF line endings, report the actual hash, and stop if it still differs. Never edit a brief; Joe overwrites them. Code updates the two `Current ... brief` lines above when the prompt or a brief names the current brief, and the timing figures in this file when a memo measures new ones; it changes nothing else here unless Joe asks.
 
