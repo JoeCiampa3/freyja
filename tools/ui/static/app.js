@@ -1480,7 +1480,7 @@
     h, add, api, section, banner, pathRef, idRef, linkText, pref, human, cmd, KIND_WORD,
     peekSoon: (el) => { clearTimeout(peekTimer); peekTimer = setTimeout(() => showPeek(el), PEEK_MS); }, peekHide: hidePeek });
   /* ---------------------------------------------------------------- the Tools menu's pages (record 0040, proposed): static/tools.js, handed this page's kit */
-  VIEWS.tools = (main, r, live) => window.FreyjaTools.render(main, r, live, { h, add, api, section, banner, pathRef, idRef });
+  VIEWS.tools = (main, r, live) => window.FreyjaTools.render(main, r, live, { h, add, api, section, banner, pathRef, idRef, act: startAction });  // act: the Tests page's Run (T11)
   /* ---------------------------------------------------------------- the Agents tab (agent team brief 2, T8): static/agents.js, handed this page's kit */
   VIEWS.agents = (main, r, live) => window.FreyjaAgents.render(main, r, live, { h, add, api, section, banner, pageHead, mdEl, L });
   /* ---------------------------------------------------------------- the Harmonia tab (body plans brief 1): static/harmonia.js, handed this page's kit */

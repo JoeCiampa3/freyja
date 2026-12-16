@@ -1253,3 +1253,52 @@ def test_t10_g_b8_a_bundle_loads_into_the_pickers_inspect_mode_from_the_cache(t1
 
 def test_t10_g_b9_the_pane_mounts_into_the_element_it_is_given(t10):
     assert t10["state"]["errors"] == []
+
+
+# T11: the Tools menu's Tests page over a fixture .fy-cache/ (tests/test_ui_testsview.py's), act() stubbed.
+T11_PAGE = T8_PAGE.replace('<script src="/static/posing.js"></script><script src="/static/sim.js"></script><script src="/t8.js"></script>',
+                           '<script src="/static/tools.js"></script><script src="/t11.js"></script>')
+T11_JS = T10_JS.split("  try {", 1)[0].replace("R.acts.push([name, arg === undefined ? null : arg, body]);", "R.acts.push([name, arg === undefined ? null : arg]); return;") + r"""
+  try {
+    await window.FreyjaTools.render(main, { name: "tools", tool: "tests" }, () => true, kit);
+    await until(() => main.querySelector(".tests-table"), "the table");
+    R.head = main.querySelector(".sec-tools h1").textContent;
+    R.summary = main.querySelector(".tests-summary").textContent;
+    R.rows = [...main.querySelectorAll(".tests-table tbody tr")].map((tr) => [tr.className, [...tr.children].map((td) => td.textContent.trim())]);
+    R.lastAll = main.querySelector(".tests-last").textContent;
+    R.holes = main.querySelector(".tests-holes") && main.querySelector(".tests-holes").textContent;
+    main.querySelector("button.tests-run").click();
+    await window.FreyjaTools.render(main.appendChild(document.createElement("div")), { name: "tools" }, () => true, kit);
+    R.list = [...main.querySelectorAll(".tlist a")].map((a) => a.getAttribute("href"));
+    R.ok = true;
+  } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
+  out.textContent = JSON.stringify(R);
+})();
+"""
+
+
+@pytest.fixture(scope="module")
+def t11(tmp_path_factory):
+    from test_ui_testsview import _root
+    root = _root(tmp_path_factory.mktemp("t11"), holes="TRACE HOLE tests/test_x.py::a: its file's record held\n")
+    app = ui_server.App(root, port=0, token="t", opener=lambda p: None)
+    r = _serve(app, {"/t11.html": (T11_PAGE.encode(), "text/html; charset=utf-8"), "/t11.js": (T11_JS.encode(), "text/javascript; charset=utf-8")}, "/t11.html")
+    assert r["ok"], r.get("error")
+    return r
+
+
+def test_t11_the_tests_page_lists_each_files_last_outcome_failing_first(t11):
+    assert t11["head"] == "Tests"
+    files = [cells[0] for _, cells in t11["rows"]]
+    assert files == ["tests/test_broken.py", "tests/test_shell.py", "tests/test_slow.py", "tests/test_browser.py", "tests/test_fast.py"]
+    cls, broken = t11["rows"][0]
+    assert "tests-bad" in cls and broken[1:5] == ["1", "2", "0", "3.0"]  # passed, failed and error, skipped, wall
+    assert "child process: cmd" in t11["rows"][1][1][5] and "ui-browser" in t11["rows"][3][1][5]
+    assert "5 files, 9 tests: 5 passed, 2 failed, 1 skipped, 1 xfailed" in t11["summary"] and "1 file the tracer cannot follow" in t11["summary"]
+
+
+def test_t11_the_tests_page_names_the_last_full_run_and_its_holes_and_starts_only_the_test_action(t11):
+    assert "fy test --all at e591e856d780: 3 tests, 1 failed" in t11["lastAll"]
+    assert "TRACE HOLE tests/test_x.py::a" in t11["holes"]
+    assert t11["acts"] == [["test", None]]  # the T3 action; the app asks first, as the list marks it
+    assert "#/tools/tests" in t11["list"]

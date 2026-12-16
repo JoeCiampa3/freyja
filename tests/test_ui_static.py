@@ -100,7 +100,7 @@ def test_a_name_that_names_nothing_is_dotted():
 
 
 def test_the_top_bar_has_every_section_search_live_and_theme():
-    nav = re.findall(r'<a href="([^"]+)" data-sec="([a-z]+)">([A-Za-z]+)</a>', INDEX)
+    nav = [n for n in re.findall(r'<a href="([^"]+)" data-sec="([a-z]+)">([A-Za-z]+)</a>', INDEX) if n[1] != "tools"]  # the Tools menu's pages are not sections
     assert [n[2] for n in nav] == ["Home", "Roadmap", "Thread", "Body", "Library", "Files", "Agents", "Harmonia"]
     assert 'id="q"' in INDEX and 'id="live"' in INDEX and 'id="theme"' in INDEX
     for k in ("<kbd>/</kbd>", "<kbd>?</kbd>", "<kbd>Esc</kbd>") + tuple(f"<kbd>g</kbd> <kbd>{c}</kbd>" for c in "htbrlf"):

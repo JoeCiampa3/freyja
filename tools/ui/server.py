@@ -53,7 +53,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from roadmap import editor
 from roadmap import server as rmserver
 
-from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, pickers, repo, search, simview, threadview, trunkview, views
+from . import actions, agentsview, body, cadview, harmoniaview, home, library, peek, pickers, repo, search, simview, testsview, threadview, trunkview, views
 
 HOST = rmserver.HOST
 DEFAULT_PORT = rmserver.DEFAULT_PORT
@@ -157,6 +157,7 @@ class App:
             "/api/ui/pickers/inspect/file": ("GET", self._pickers(lambda q: self._file_bytes(pickers.inspect_file(self.root, _one_q(q, "bundle"), _one_q(q, "name"))))),
             # the sim pane (workbench brief 1, T8; simview.py): runs, one run, the model, poses at display rate, traces, the cursor's values
             "/api/ui/sim/runs": ("GET", self._sim(lambda q: self.sim.runs_doc())),
+            "/api/ui/tests": ("GET", lambda q, h: _json(200, testsview.tests_doc(self.root))),  # T11: the Tools menu's Tests page; .fy-cache/, read-only
             "/api/ui/sim/records": ("GET", lambda q, h: _json(200, simview.records_doc(self.repo().paths))),  # T11: the tracked digest, envelope, gait records
             "/api/ui/sim/run": ("GET", self._sim(lambda q: self.sim.run_doc(q))),
             "/api/ui/sim/model": ("GET", self._sim(lambda q: self.sim.model_doc())),
