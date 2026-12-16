@@ -31,6 +31,9 @@
   const DEFAULT_JOINTS = ["hip_fe_right", "knee_right"];
   const FREE = 0, BALL = 1; // mjtJoint
   const MJ = { SPHERE: 2, CAPSULE: 3, ELLIPSOID: 4, CYLINDER: 5, BOX: 6, PLANE: 0 };
+  const BODY_VIEWS = [["primitives", "Primitives"], ["mesh", "Mesh"], ["both", "Both"]]; // body mesh brief 1, T4
+  const BOTH_OPACITY = 0.35; // the geoms over the mesh in Both
+  const SKIN_COLOUR = 0xc8b9aa; // one neutral material for the mesh
 
   let threeLoading = null;
   function loadThree() { // relative: the page is served at /, so this is /vendor/three.min.js
@@ -98,8 +101,9 @@
     if (!R.runs.some((x) => x.id === id)) { note("No run " + id + " with a raw.npz in sim/runs/."); return; }
 
     /* -- the run, its frames, the model and MuJoCo */
-    const [doc, model, fr] = await Promise.all([api("/api/ui/sim/run?id=" + encodeURIComponent(id)), api("/api/ui/sim/model"),
-      fetch("/api/ui/sim/frames?id=" + encodeURIComponent(id) + "&hz=" + SHOW_HZ).then(async (x) => ({ ok: x.ok, status: x.status, headers: x.headers, buf: x.ok ? await x.arrayBuffer() : null }))]);
+    const [doc, model, fr, skinR] = await Promise.all([api("/api/ui/sim/run?id=" + encodeURIComponent(id)), api("/api/ui/sim/model"),
+      fetch("/api/ui/sim/frames?id=" + encodeURIComponent(id) + "&hz=" + SHOW_HZ).then(async (x) => ({ ok: x.ok, status: x.status, headers: x.headers, buf: x.ok ? await x.arrayBuffer() : null })),
+      api("/api/ui/sim/skin")]);
     if (!live()) return;
     if (!doc.ok || !doc.body) { note("The run did not load: " + ((doc.body && doc.body.error) || doc.status)); return; }
     if (!model.ok || !model.body) { note("The model did not load: " + ((model.body && model.body.error) || model.status)); return; }
@@ -137,10 +141,22 @@
     };
     const forceAt = (i, f) => (colsOf.normal_n ? F[i * cols + colsOf.normal_n.off + f] : 0);
 
+    /* -- the body skin (body mesh brief 1, T4): sim/models/freyja_skin.json, one bone per model body, posed by the worker's xpos and xquat */
+    const SK = skinR.ok && skinR.body && skinR.body.skin ? skinR.body : null;
+    const NO_SKIN = "No body skin (sim/models/freyja_skin.json): run `fy envelope skin`";
+    const skinBodies = SK ? SK.skin.bodies.map((b) => info.bodies.indexOf(b.name)) : [];
+    const skinMissing = SK ? SK.skin.bodies.filter((b, k) => skinBodies[k] < 0).map((b) => b.name) : [];
+    const skinUsable = !!SK && !skinMissing.length;
+    if (SK && skinMissing.length) note("The body skin names " + skinMissing.length + " bod" + (skinMissing.length === 1 ? "y" : "ies") + " the model does not have (" + skinMissing.slice(0, 4).join(", ") + "): run `fy envelope skin`. Only the primitives are drawn.");
+    else if (SK && !SK.same_model) note("The body skin was built on another sim/models/freyja.xml (skin " + String(SK.skin_model_sha256 || "?").slice(0, 12) + ", model " + String(SK.model_sha256 || "?").slice(0, 12) + "): run `fy envelope skin` to rebuild it. The mesh is drawn as it was built.", true);
+
     /* -- the controls */
     const S = { i: 0, playing: false, speed: Number(pref("simSpeed")) || 1, t0: 0, i0: 0, posedI: -1, pose: null, readout: {}, readoutK: -1, camera: pref("simCamera") || "follow",
-      forces: pref("simForces") !== "0", frames: pref("simFrames") === "1" };
+      forces: pref("simForces") !== "0", frames: pref("simFrames") === "1", body: pref("simBody") || "primitives" };
     if (!SPEEDS.includes(S.speed)) S.speed = 1;
+    if (!BODY_VIEWS.some(([v]) => v === S.body) || !skinUsable) S.body = "primitives";
+    const bodySel = h("select", { class: "sim-bodysel", "aria-label": "Body", title: "Primitives: the model's geoms. Mesh: the MakeHuman body skinned to the model (display only). Both: the mesh with the geoms see-through over it." },
+      BODY_VIEWS.map(([v, t]) => h("option", { value: v, selected: v === S.body ? "" : null, disabled: v !== "primitives" && !skinUsable ? "" : null, title: v !== "primitives" && !skinUsable ? NO_SKIN : null }, t)));
     const playBtn = h("button", { type: "button", class: "sim-play", title: "Play or pause (space)" }, "Play");
     const scrub = h("input", { type: "range", class: "sim-scrub", min: "0", max: String(Math.max(0, nShow - 1)), step: "1", value: "0", "aria-label": "Frame" });
     const clock = h("span", { class: "sim-clock mono small" });
@@ -167,7 +183,7 @@
     const tcv = h("canvas", { class: "sim-traces", tabindex: "0", "aria-label": "Traces on one cursor: click or drag to move it" });
     const readout = h("table", { class: "sim-readout small" });
     add(viewer,
-      h("div", { class: "sim-bar" }, playBtn, scrub, clock, speedSel, camSel,
+      h("div", { class: "sim-bar" }, playBtn, scrub, clock, speedSel, camSel, bodySel,
         h("label", { class: "small" }, forcesBox, " contact forces"), h("label", { class: "small" }, framesBox, " joint frames"), h("span", { class: "spring" }), viewBtn),
       stage, h("div", { class: "sim-rates" }, rate, trate),
       h("div", { class: "sim-tracebox" },
@@ -175,7 +191,7 @@
         tcv, readout));
 
     /* -- the scene: three.js, z up */
-    let THREE = null, renderer = null, scn, camera, meshes = [], axes = [], arrows = [], orbit, place, dirty = true;
+    let THREE = null, renderer = null, scn, camera, meshes = [], axes = [], arrows = [], orbit, place, dirty = true, skinned = null, bones = [];
     try { THREE = await loadThree(); } catch (e) { note(e.message + ": the model is not drawn; the traces and the readout still work."); }
     if (!live()) return;
     if (THREE) {
@@ -206,6 +222,22 @@
         meshes.push(mesh); scn.add(mesh);
       });
       if (skipped) note(skipped + " of the model's geoms (height field or mesh) " + (skipped === 1 ? "is" : "are") + " not drawn.", true);
+      if (skinUsable) { // T4: the rest mesh at q = 0, one bone per body bound at its world pose there, posed each frame from the worker's body poses
+        const s = SK.skin, geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(s.rest_m, 3));
+        geo.setIndex(s.triangles);
+        geo.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(s.skin_index, 4));
+        geo.setAttribute("skinWeight", new THREE.Float32BufferAttribute(s.skin_weight, 4));
+        geo.computeVertexNormals();
+        const skel = new THREE.Group();
+        const inverses = s.bodies.map((b) => { const bone = new THREE.Bone(); bone.name = b.name; bone.position.set(b.bind_m[0], b.bind_m[1], b.bind_m[2]); bones.push(bone); skel.add(bone);
+          return new THREE.Matrix4().makeTranslation(-b.bind_m[0], -b.bind_m[1], -b.bind_m[2]); });
+        skinned = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial({ color: SKIN_COLOUR, roughness: 0.7, metalness: 0.0 }));
+        skinned.frustumCulled = false; // the rest pose's bounds say nothing about where a run takes the body
+        scn.add(skel); scn.add(skinned);
+        skinned.bind(new THREE.Skeleton(bones, inverses), new THREE.Matrix4());
+      }
+      for (const m of meshes) m.userData.base = { opacity: m.material.opacity, transparent: m.material.transparent };
       for (let b = 1; b < info.nbody; b++) { const a = new THREE.AxesHelper(0.08); a.visible = S.frames; a.userData.b = b; axes.push(a); scn.add(a); }
       D.feet.forEach((f, fi) => { const a = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), 0.1, COLOURS[(fi + 3) % COLOURS.length], 0.09, 0.055); a.visible = false; a.userData.f = fi;
         // drawn over the body: the arrow rises from the floor through the foot it pushes on
@@ -236,6 +268,7 @@
       if (renderer) {
         for (const m of meshes) { const g = m.userData.g, x = p.geom_xmat, o = 9 * g, q = p.geom_xpos; m.matrix.set(x[o], x[o + 1], x[o + 2], q[3 * g], x[o + 3], x[o + 4], x[o + 5], q[3 * g + 1], x[o + 6], x[o + 7], x[o + 8], q[3 * g + 2], 0, 0, 0, 1); m.matrixWorldNeedsUpdate = true; }
         for (const a of axes) { const b = a.userData.b; a.position.set(p.xpos[3 * b], p.xpos[3 * b + 1], p.xpos[3 * b + 2]); a.quaternion.set(p.xquat[4 * b + 1], p.xquat[4 * b + 2], p.xquat[4 * b + 3], p.xquat[4 * b]); a.visible = S.frames; }
+        bones.forEach((bone, k) => { const b = skinBodies[k]; bone.position.set(p.xpos[3 * b], p.xpos[3 * b + 1], p.xpos[3 * b + 2]); bone.quaternion.set(p.xquat[4 * b + 1], p.xquat[4 * b + 2], p.xquat[4 * b + 3], p.xquat[4 * b]); });
         for (const a of arrows) {
           const f = a.userData.f, b = footBody[f], n = forceAt(i, f);
           a.visible = S.forces && b >= 0 && n > 1;
@@ -416,6 +449,19 @@
       else if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); if (S.playing) play(false); seek(S.i + (ev.key === "ArrowRight" ? 1 : -1) * (ev.shiftKey ? 10 : 1)); }
     });
     function repose() { const p = poses.get(S.posedI); if (p) applyPose(S.posedI, p); kick(); }
+    function setBody(v) { // T4: Primitives, Mesh or Both
+      if (!BODY_VIEWS.some(([x]) => x === v) || (v !== "primitives" && !skinUsable)) return;
+      S.body = v; bodySel.value = v; pref("simBody", v === "primitives" ? null : v);
+      for (const m of meshes) {
+        m.visible = v !== "mesh";
+        const both = v === "both", base = m.userData.base || { opacity: 1, transparent: false };
+        m.material.transparent = both || base.transparent; m.material.opacity = both ? base.opacity * BOTH_OPACITY : base.opacity; m.material.depthWrite = !both;
+        m.material.needsUpdate = true;
+      }
+      if (skinned) skinned.visible = v !== "primitives";
+      dirty = true; kick();
+    }
+    bodySel.addEventListener("change", () => setBody(bodySel.value));
 
     /* -- the frame loop: advances the cursor while playing, poses what it shows, draws when something moved */
     let raf = 0;
@@ -449,11 +495,22 @@
 
     const view = {
       state: () => ({ ready: S.posedI >= 0, id, i: S.i, k: S.i * stride, n: nShow, stride, playing: S.playing, speed: S.speed, shownHz, recordedHz: recHz, posedI: S.posedI,
-        pelvis: S.pelvisAt ? S.pelvisAt.slice() : null, readout: { ...S.readout }, readoutK: S.readoutK, rootRecorded, drawn: !!renderer }),
+        pelvis: S.pelvisAt ? S.pelvisAt.slice() : null, readout: { ...S.readout }, readoutK: S.readoutK, rootRecorded, drawn: !!renderer,
+        body: S.body, skinned: !!skinned }),
       seek: (i) => { if (S.playing) play(false); seek(i); }, play: () => play(true), pause: () => play(false), speed: setSpeed,
       traceStats: () => stats,
+      body: setBody,
+      /** T4, G-A6: the world positions of the skin's vertices `idx` as three.js skins them at the posed frame (its CPU path, the shader's arithmetic). */
+      skinVertices: (idx) => {
+        if (!skinned) return null;
+        skinned.parent.updateMatrixWorld(true);
+        for (const b of bones) b.updateMatrixWorld(true);
+        const v = new THREE.Vector3();
+        return idx.map((i) => { skinned.getVertexPosition(i, v); return [v.x, v.y, v.z]; });
+      },
     };
     window.FreyjaSimView = view;
+    if (renderer) setBody(S.body);
     seek(0);
     loadTraces();
     return view;
