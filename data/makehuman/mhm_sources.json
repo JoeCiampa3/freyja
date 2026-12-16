@@ -673,6 +673,13 @@
  },
  "note": "Pins what analysis/makehuman_attribution.py and analysis/makehuman_v2.py read, and also lists the four arm-length targets (measure-upperarm-length-incr and -decr, measure-lowerarm-length-incr and -decr; pinned for adr-0042). 'files' are paths in the upstream repo's makehuman/data/targets folder, fetched at 'commit' by analysis/makehuman_fetch.py into data/makehuman/cache/targets (gitignored). The list is the target files those scripts actually read for the v1, default-human, slider-search and v2 meshes, not the whole folder. The pre-pin attribution run of memo 30 read a 414-file folder fetched from master on 2026-10-24; its results reproduce from this pin to the digits stored, only 'inputs.target_files' differs.",
  "retrieved": "2026-10-25 for the 161 files, 2026-10-29 for the four arm targets",
+ "rig_weights": {
+  "bytes": 897521,
+  "committed_as": "data/makehuman/default_weights.mhw",
+  "license": "CC0 (explicit license field in the file header)",
+  "repo_path": "makehuman/data/rigs/default_weights.mhw",
+  "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+ },
  "source": "github.com/makehumancommunity/makehuman",
  "targets_license": {
   "license_file": "LICENSE.ASSETS.md",

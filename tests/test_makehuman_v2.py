@@ -94,6 +94,41 @@ def test_tracked_base_obj_matches_its_pin():
     assert man["targets_license"]["spdx"] == "CC0-1.0" and man["commit"]
 
 
+def test_committed_entries_fetch_from_the_pinned_commit_and_refuse_a_wrong_hash(tmp_path):
+    """A committed file (base.obj, the rig weights; body mesh brief 1, T1) downloads from the pinned commit to its committed_as path only on a hash match."""
+    good = b"weights bytes"
+    man = {"commit": "c0ffee", "base_url": "https://example.invalid/raw",
+           "rig_weights": {"repo_path": "makehuman/data/rigs/w.mhw", "committed_as": "data/makehuman/w.mhw",
+                           "sha256": hashlib.sha256(good).hexdigest(), "bytes": len(good)}}
+    calls = []
+
+    def ok(url):
+        calls.append(url)
+        return good
+
+    assert F.committed_entries(man) == ["rig_weights"]
+    assert F.fetch_committed(man, tmp_path, opener=ok) == 1
+    assert (tmp_path / "data/makehuman/w.mhw").read_bytes() == good
+    assert calls == ["https://example.invalid/raw/c0ffee/makehuman/data/rigs/w.mhw"]
+    assert F.fetch_committed(man, tmp_path, opener=ok) == 0                  # verified: nothing downloaded
+    (tmp_path / "data/makehuman/w.mhw").write_bytes(b"corrupt")
+    with pytest.raises(F.FetchError):
+        F.fetch_committed(man, tmp_path, opener=lambda url: b"still wrong")
+    assert (tmp_path / "data/makehuman/w.mhw").read_bytes() == b"corrupt"
+
+
+def test_pin_committed_records_the_hash_of_two_identical_downloads_and_refuses_two_that_differ(tmp_path):
+    man = {"commit": "c0ffee", "base_url": "https://example.invalid/raw"}
+    new = F.pin_committed(man, "rig_weights", "makehuman/data/rigs/w.mhw", "data/makehuman/w.mhw", "CC0", tmp_path, opener=lambda url: b"abc")
+    assert new["rig_weights"] == {"repo_path": "makehuman/data/rigs/w.mhw", "committed_as": "data/makehuman/w.mhw", "license": "CC0",
+                                  "sha256": hashlib.sha256(b"abc").hexdigest(), "bytes": 3}
+    assert (tmp_path / "data/makehuman/w.mhw").read_bytes() == b"abc" and "rig_weights" not in man
+    answers = iter([b"one", b"two"])
+    with pytest.raises(F.FetchError):
+        F.pin_committed(man, "rig_weights", "makehuman/data/rigs/w.mhw", "data/makehuman/x.mhw", "CC0", tmp_path, opener=lambda url: next(answers))
+    assert not (tmp_path / "data/makehuman/x.mhw").exists()
+
+
 def test_manifest_lists_each_target_once_with_a_64_hex_hash():
     man = json.loads((REPO / "data/makehuman/mhm_sources.json").read_text())
     assert len(man["files"]) > 100
