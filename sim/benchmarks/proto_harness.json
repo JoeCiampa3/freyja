@@ -7384,7 +7384,17 @@
  },
  "dev": 0,
  "generated_by": "fy proto gate harness",
- "half_step": null,
+ "half_step": {
+  "cases": [
+   {
+    "id": "stand-10s",
+    "verdict": 1
+   }
+  ],
+  "changed": [],
+  "passed": 1,
+  "timestep_s": 0.000125
+ },
  "held_out_seed": "bd84379f",
  "inputs": {
   "controllers": {
