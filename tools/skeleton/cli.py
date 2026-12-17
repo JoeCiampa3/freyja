@@ -1,0 +1,32 @@
+"""
+`fy skeleton` commands (tools/fy only dispatches here). Every command takes --root DIR (default: the repo root).
+
+    spine-model [--check]    write data/skeleton/spine_model.json (spine-model brief 1, T1: the levels, the vertebrae, the human's and the
+                             machine's joints and ranges, the solver's inputs); it reads the gitignored fitted disc meshes. --check
+                             writes nothing and exits 1 naming the inputs that moved or are absent
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(prog="fy skeleton", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--root", help="a repo-shaped directory (default: the repo root)")
+    common.add_argument("--check", action="store_true", help="write nothing; exit 1 when the file is stale, missing or cannot be checked")
+    sub = ap.add_subparsers(dest="command", required=True)
+    sub.add_parser("spine-model", parents=[common], help="the spine model")
+    return ap
+
+
+def main(argv=None, default_root=None, out=print) -> int:
+    args = _parser().parse_args(argv)
+    root = Path(args.root) if args.root else Path(default_root or REPO)
+    if args.command == "spine-model":
+        from . import spine_model
+        return spine_model.run(root, check=args.check, out=out)
+    return 2
