@@ -1,0 +1,33 @@
+# The bone map of the body skin (body mesh brief 1, T2): which model body takes the weights of each MakeHuman bone in default_weights.mhw.
+# A midline body lists full bone names. A bilateral body lists bone stems: `upperleg01` sends upperleg01.L to thigh_left and upperleg01.R
+# to thigh_right (MakeHuman's .R bones lie on the body's right, +z in the workbench frame). Every bone with a weight on a body vertex
+# (index below 13,380) is listed exactly once; the 15 bones that weight only helper geometry (root, special04, special05.L/R, tongue*)
+# are not listed. tools/envelope/skin.py reads this file; tests/test_skin.py checks it (gate G-A1).
+#
+# The rules (the brief's T2):
+# - legs and arms by the bone's own name; the hand takes the wrist, metacarpal and finger bones, the toe body the toe bones;
+# - clavicle, shoulder01 and breast go to the thorax: the model has no shoulder girdle body (decision 3);
+# - the neck, head, jaw, eye and facial bones go to head_and_neck;
+# - pelvis.L and pelvis.R go to the pelvis;
+# - each spine bone goes to the trunk body that holds its weighted centroid in the mesh's posture (below LJC: pelvis; LJC to TJC: abdomen;
+#   above TJC: thorax). Measured on the workbench mesh, LJC at 978.8 mm and TJC at 1105.8 mm above the floor: spine05 912.7 (pelvis),
+#   spine04 1025.2 (abdomen), spine03 1107.2 (thorax, 1.4 mm above TJC), spine02 1221.5 and spine01 1344.7 (thorax). Memo 127.
+schema: skin-map/1
+weights: data/makehuman/default_weights.mhw
+midline:
+  pelvis: [pelvis.L, pelvis.R, spine05]
+  abdomen: [spine04]
+  thorax: [spine03, spine02, spine01, clavicle.L, clavicle.R, shoulder01.L, shoulder01.R, breast.L, breast.R]
+  head_and_neck: [neck01, neck02, neck03, head, jaw, eye.L, eye.R, levator05.L, levator05.R, levator06.L, levator06.R,
+                  oculi01.L, oculi01.R, orbicularis03.L, orbicularis03.R, orbicularis04.L, orbicularis04.R,
+                  oris01, oris03.L, oris03.R, oris05, oris07.L, oris07.R, risorius03.L, risorius03.R]
+bilateral:
+  thigh: [upperleg01, upperleg02]
+  shank: [lowerleg01, lowerleg02]
+  foot: [foot]
+  toe: [toe1-1, toe1-2, toe2-1, toe2-2, toe2-3, toe3-1, toe3-2, toe3-3, toe4-1, toe4-2, toe4-3, toe5-1, toe5-2, toe5-3]
+  upper_arm: [upperarm01, upperarm02]
+  forearm: [lowerarm01, lowerarm02]
+  hand: [wrist, metacarpal1, metacarpal2, metacarpal3, metacarpal4,
+         finger1-1, finger1-2, finger1-3, finger2-1, finger2-2, finger2-3, finger3-1, finger3-2, finger3-3,
+         finger4-1, finger4-2, finger4-3, finger5-1, finger5-2, finger5-3]

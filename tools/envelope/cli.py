@@ -26,6 +26,9 @@
     landmarks [--write]
                     workbench brief 1, T10: read a landmarks/1 document from stdin and validate it; --write writes data/makehuman/landmarks.json.
                     Anything that does not validate is refused and nothing is written
+    skin [--check]
+                    body mesh brief 1, T3: MakeHuman's rig weights summed per model body (data/makehuman/skin_map.yaml) and the v3 mesh baked into the
+                    model's zero pose; writes sim/models/freyja_skin.json (body-skin/1), which the sim pane skins. --check exits 1 naming the inputs that moved
     column [--out DIR]
                     memo 115: the spine column (data/skeleton/spine_column.json, one cylinder per vertebra T1 to L5 from the fitted skeleton, analysis/spine_column.py) as reserved
                     components of each trunk body, cut at the body planes, in the model body frame; writes <out>/reserved/<body>.yaml and <out>/column_result.json. It replaced
@@ -488,10 +491,19 @@ def main(argv=None, default_root=None) -> int:
     ca = sub.add_parser("cache", help="move the envelope cache between machines through a GitHub release (tools/envelope/cachepub.py)")
     ca.add_argument("action", choices=("key", "push", "pull"))
     ca.add_argument("--cache-dir"), ca.add_argument("--repo", help="owner/name of the GitHub repo that holds the releases (default JoeCiampa3/freyja)")
+    sk = sub.add_parser("skin", help="write sim/models/freyja_skin.json, the body skin the sim pane draws (body mesh brief 1, T3); --check: exit 1 when it is stale")
+    sk.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     if args.cmd == "landmarks":  # workbench brief 1, T10: needs no sheet and no cache
         from . import landmarks
         return landmarks.run(root, sys.stdin.read(), args.write, print)
+    if args.cmd == "skin":  # body mesh brief 1, T3: reads tracked files only, no sheet, no cache
+        from . import skin
+        try:
+            return skin.run(root, args.check, print)
+        except skin.SkinError as e:
+            print(f"fy envelope skin: {e}", file=sys.stderr)
+            return 1
     from . import sheet
     try:
         return {"build": cmd_build, "gates": cmd_gates, "check": cmd_check, "free": cmd_free, "foreign": cmd_foreign, "ratios": cmd_ratios, "trunk": cmd_trunk, "trunk-joints": cmd_trunk_joints, "offsets": cmd_offsets, "column": cmd_column, "hip": cmd_hip, "cache": cmd_cache}[args.cmd](args, root)
