@@ -1,6 +1,8 @@
 """Spine-model brief 1, T4: the pose table (`data/skeleton/spine_diff.json`, `fy skeleton spine-diff`). G6 (the difference numbers, checked
 on a hand-built two-level case with a closed-form answer), G7 and G7b (reported, not pass/fail: present and well formed), G8 (determinism
-and staleness). The fitted meshes are gitignored: the tests that rebuild from them skip where they are absent."""
+and staleness). Every machine number comes once per spring set (memo 130, Joe's decision 2): the pose's own keys are the 'off' set, the
+brief's machine; `springs` holds round 3's other presets, each checked against its solver and against round 3's spring_set.json. The fitted
+meshes are gitignored: the tests that rebuild from them skip where they are absent."""
 from __future__ import annotations
 
 import json
@@ -113,7 +115,7 @@ def test_g6_the_spinous_step_at_t8_9_is_the_tip_swing_across_t9s_side_axis():
 # -- the table
 
 def test_the_file_has_its_banner_and_the_briefs_pose_table(doc):
-    assert doc["schema"] == sd.SCHEMA == "spine-diff/1"
+    assert doc["schema"] == sd.SCHEMA == "spine-diff/2"
     assert doc["generated_by"].startswith("tools/skeleton/spine_diff.py")
     assert doc["inputs"].startswith("sha256:")
     assert [p["name"] for p in doc["poses"]] == POSES
@@ -144,6 +146,54 @@ def test_the_machine_angles_in_the_file_are_the_round_3_solvers(doc, model):
         for L in sm.LEVELS:
             for a in sm.AXES:
                 assert p["machine"]["angles_deg"][L][a] == pytest.approx(ang[L][a], abs=1e-3), (p["name"], L, a)
+
+
+MACHINE_KEYS = {"machine", "round3_2d", "sharing_only", "difference", "back_over_display_mm", "overlap_mm3", "housing_to_skin_mm"}
+
+
+def test_every_pose_carries_each_spring_set_with_the_same_numbers(doc):
+    ss = doc["spring_sets"]
+    assert ss["order"] == list(smc.SETS) and ss["default"] == "off" == smc.DEFAULT_SET
+    assert set(ss["labels"]) == set(smc.SETS)
+    for p in doc["poses"]:
+        assert MACHINE_KEYS <= set(p), p["name"]
+        assert set(p["springs"]) == set(smc.SETS) - {"off"}, p["name"]
+        for k, b in p["springs"].items():
+            assert set(b) == MACHINE_KEYS, (p["name"], k)
+            assert set(b["machine"]["angles_deg"]) == set(sm.LEVELS)
+            assert b["difference"]["against"] == p["difference"]["against"]
+            for r in ("back", "waist", "front"):
+                s = b["difference"]["skin"][r]
+                assert 0.0 <= s["p95_mm"] <= s["max_mm"], (p["name"], k, r)
+            assert b["back_over_display_mm"] == (b["difference"]["skin"]["back"]["max_mm"] > 3.0)
+            assert set(b["overlap_mm3"]) == {"machine", "housing_marker_machine"}
+
+
+def test_each_spring_sets_angles_in_the_file_are_the_round_3_solvers(doc, model):
+    for p in doc["poses"]:
+        if p["name"] not in ("upright", "forward 40", "side 15 right", "hang lean 60", "walking peak"):
+            continue
+        for k in smc.SETS[1:]:
+            ang, _ = smc.machine_angles(model, p["total_deg"], p["loads"], ROOT, k)
+            for L in sm.LEVELS:
+                for a in sm.AXES:
+                    assert p["springs"][k]["machine"]["angles_deg"][L][a] == pytest.approx(ang[L][a], abs=1e-3), (p["name"], k, L, a)
+
+
+def test_hang_lean_60_gives_round_3s_spring_set_numbers_for_every_set(doc):
+    """Round 3's spring_set.json, hang lean 60 on the round 2 basis (the V1 ranges' own shares, memo 124's headline), as the 2D page's
+    expected_presets reads it. Tolerances: round 3's own bar for its page's presets against this file, 0.05 deg (claims.md C4, [design]
+    there; it measured up to 0.004633 deg), and half a unit of the printed last digit for the shift (0.005 mm). Measured here (memo 130b):
+    off 0.0046 deg / 0.0048 mm, stock 0.0032 / 0.0017, couple 0.0007 / 0.0035, ring 0.0002 / 0.0044."""
+    ss = json.loads((ROOT / sm.R3 / "data/spring_set.json").read_text(encoding="utf-8"))
+    want = {"off": ss["buildable_today"]["springs_off"]["round2_basis"], "stock": ss["fallback"]["best_buildable"],
+            "couple": ss["hypothetical"]["couple_required_rates_1200"]["round2_basis"], "ring": ss["results"]["reference_ring"]["round2_basis"]}
+    p = next(x for x in doc["poses"] if x["name"] == "hang lean 60")
+    for k in smc.SETS:
+        got = (p if k == "off" else p["springs"][k])["round3_2d"]["fe"]["v1"]
+        w = want[k]["hang_lean_60"]
+        assert abs(got["redistribution_deg"] - w["redistribution_deg"]) <= 0.05, (k, got, w)
+        assert abs(got["column_top_shift_mm"] - w["chest_shift_mm"]) <= 0.005, (k, got, w)
 
 
 def test_the_human_angles_in_the_file_are_total_times_share_and_twist_30_9_is_refused(doc, model):
@@ -261,7 +311,8 @@ sys.path.insert(0, str(root / "tools"))
 from skeleton import spine_model as sm, spine_machine as smc, spine_diff as sd
 model = sm.load(root)
 smc.hold_cases(root)
-smc.machine_angles(model, {"fe": 20.0, "lb": 10.0, "ar": 5.0}, None, root)
+for k in smc.SETS:
+    smc.machine_angles(model, {"fe": 20.0, "lb": 10.0, "ar": 5.0}, None, root, k)
 sd.poses(model, root)
 if (root / sm.DISCS).exists():
     sm.build(root)

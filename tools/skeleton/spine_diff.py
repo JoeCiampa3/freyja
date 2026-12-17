@@ -1,12 +1,15 @@
 """The pose table (spine-model brief 1, T4): the human and the machine posed alike, and how far the skin differs.
 
-`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/1`). Per pose: both variants' per-level angles (or the human's
+`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/2`). Per pose: both variants' per-level angles (or the human's
 refusal), the machine's reach, and the gates' numbers:
   G6  skin displacement machine against human, max and p95 per region (back, waist sides, front); the chest-top difference (T1's body
       centre); the sideways step in the spinous row at T8/9 (change of the T8 tip's offset from the T9 tip along T9's ml axis). Beside it,
       the machine against the machine with ideal sharing (round 3's moving_column shares over the same nine pivots at the machine's own
       totals: the 2D page's overlay), which isolates the no-springs redistribution from the rigid block.
   G7  overlap of neighbouring vertebrae and of the 6905 housing marker with the bones, mm3 by 0.5 mm voxels (report only).
+Every machine number comes once per spring set (spine_machine.SETS, round 3's presets; memo 130, Joe's decision 2): the pose's own keys are
+the default set, 'off' (stops only, the brief's machine); `springs` holds 'stock', 'couple' and 'ring', each with the same keys
+(`spine-diff/2`; the human is computed once per pose).
 Regions [design, fixed before results]: the measured set is the vertices whose largest memo-127 body weight is the abdomen's or the thorax's;
 back = behind the coronal surface through the level centres (machine pivot centres at T9/10 .. L5/S1, disc centres above; x interpolated
 in height), front = the rest; waist sides = the measured vertices between the L5/S1 and T12/L1 centres' heights within 45 deg of the
@@ -27,7 +30,7 @@ from . import spine_machine as smc
 from . import spine_model as sm
 
 OUT = "data/skeleton/spine_diff.json"
-SCHEMA = "spine-diff/1"
+SCHEMA = "spine-diff/2"
 SKIN = "data/skeleton/spine_skin.json"
 BODY = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
 SKIN_MAP = "data/makehuman/skin_map.yaml"
@@ -358,25 +361,40 @@ class Scene:
         return self.sk.spine_lbs(self.rest, self.index, self.weight, transforms(self.bones, X))
 
 
-def evaluate(scene: Scene, pose: dict) -> dict:
+def machine_block(scene: Scene, pose: dict, springs: str, Xc: dict, Vh: np.ndarray, against: str) -> dict:
+    """Every number that depends on the machine, for one spring set, against the human pose Xc (skin Vh)."""
     m = scene.model
     lvn = sm.LEVELS
-    row = {"name": pose["name"], "total_deg": {a: float(pose["total"].get(a, 0.0)) for a in sm.AXES}, "source": pose["source"],
-           "loads": pose.get("loads")}
-    mach, info = smc.machine_angles(m, pose["total"], pose.get("loads"), scene.root)
+    mach, info = smc.machine_angles(m, pose["total"], pose.get("loads"), scene.root, springs)
     Xm = sm.pose_machine(m, mach)
     Vm = scene.skin_of(Xm)
-    row["machine"] = {"angles_deg": {L: mach[L] for L in lvn}, "reached_total_deg": {a: sum(mach[L][a] for L in lvn) for a in sm.AXES},
-                      "reachable": {a: info[a]["reachable"] for a in ("fe", "lb")},
-                      "reach_limit_deg": {a: info[a]["reach_deg"] for a in ("fe", "lb")},
-                      "on_stop": {a: [L for L in sm.PIVOTS if _on_stop(m, L, a, mach[L][a])] for a in ("fe", "lb")},
-                      "chest_top_mm": chest_top(m, Xm), "spinous_step_t8_t9_mm": spinous_step(m, Xm)}
-    row["round3_2d"] = round3_metrics(m, mach, scene.root)
+    out = {"machine": {"angles_deg": {L: mach[L] for L in lvn}, "reached_total_deg": {a: sum(mach[L][a] for L in lvn) for a in sm.AXES},
+                       "reachable": {a: info[a]["reachable"] for a in ("fe", "lb")},
+                       "reach_limit_deg": {a: info[a]["reach_deg"] for a in ("fe", "lb")},
+                       "on_stop": {a: [L for L in sm.PIVOTS if _on_stop(m, L, a, mach[L][a])] for a in ("fe", "lb")},
+                       "chest_top_mm": chest_top(m, Xm), "spinous_step_t8_t9_mm": spinous_step(m, Xm)}}
+    out["round3_2d"] = round3_metrics(m, mach, scene.root)
     idl = ideal_angles(m, mach)
     Xi = sm.pose_machine(m, idl)
-    row["sharing_only"] = {"what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)",
+    out["sharing_only"] = {"what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)",
                            "skin": displacement(Vm, scene.skin_of(Xi), scene.masks),
                            "chest_top_mm": float(np.linalg.norm(chest_top(m, Xm) - chest_top(m, Xi)))}
+    out["difference"] = dict(g6(m, Xm, Xc, Vm, Vh, scene.masks), against=against)
+    out["back_over_display_mm"] = bool(out["difference"]["skin"]["back"]["max_mm"] > DISPLAY_MM)
+    out["overlap_mm3"] = {}
+    if scene.solids is not None:
+        out["overlap_mm3"]["machine"] = scene.solids.neighbour_overlap(Xm)
+        if scene.marker:
+            out["overlap_mm3"]["housing_marker_machine"] = scene.solids.marker_overlap(Xm, scene.marker)
+    out["housing_to_skin_mm"] = skin_to_marker(scene.marker, Xm, Vm) if scene.marker else None
+    return out
+
+
+def evaluate(scene: Scene, pose: dict) -> dict:
+    """One pose: the human once; the machine once per spring set (the pose's own keys are the default set, 'off'; `springs` the rest)."""
+    m = scene.model
+    row = {"name": pose["name"], "total_deg": {a: float(pose["total"].get(a, 0.0)) for a in sm.AXES}, "source": pose["source"],
+           "loads": pose.get("loads")}
     try:
         hum, Xh = sm.pose_human(m, pose["total"])
         row["human"] = {"angles_deg": hum, "chest_top_mm": chest_top(m, Xh), "spinous_step_t8_t9_mm": spinous_step(m, Xh), "refused": None}
@@ -388,14 +406,10 @@ def evaluate(scene: Scene, pose: dict) -> dict:
                         "spinous_step_t8_t9_mm": spinous_step(m, Xc)}
         compare = "human at its largest total"
     Vh = scene.skin_of(Xc)
-    row["difference"] = dict(g6(m, Xm, Xc, Vm, Vh, scene.masks), against=compare)
-    row["back_over_display_mm"] = bool(row["difference"]["skin"]["back"]["max_mm"] > DISPLAY_MM)
+    row.update(machine_block(scene, pose, smc.DEFAULT_SET, Xc, Vh, compare))
     if scene.solids is not None:
-        row["overlap_mm3"] = {"machine": scene.solids.neighbour_overlap(Xm), "human": scene.solids.neighbour_overlap(Xc)}
-        if scene.marker:
-            row["overlap_mm3"]["housing_marker_machine"] = scene.solids.marker_overlap(Xm, scene.marker)
-    if scene.marker:
-        row["housing_to_skin_mm"] = skin_to_marker(scene.marker, Xm, Vm)
+        row["overlap_mm3"]["human"] = scene.solids.neighbour_overlap(Xc)
+    row["springs"] = {k: machine_block(scene, pose, k, Xc, Vh, compare) for k in smc.SETS if k != smc.DEFAULT_SET}
     return row
 
 
@@ -451,7 +465,16 @@ def build(root=sm.REPO, fit=None, solids=True) -> dict:
                "input_files": input_files, "display_threshold_back_mm": DISPLAY_MM,
                "regions": {k: int(v.sum()) for k, v in scene.masks.items()},
                "regions_vertices": {k: np.flatnonzero(v).tolist() for k, v in scene.masks.items()}, "rest": rest,
-               "housing": {"fit": {k: v for k, v in fit.items()}, "marker": scene.marker}, "poses": rows})
+               "housing": {"fit": {k: v for k, v in fit.items()}, "marker": scene.marker}, "spring_sets": spring_sets(root), "poses": rows})
+
+
+def spring_sets(root) -> dict:
+    """The sets the table carries, in round 3's words (build_spring_model.presets: labels, notes, sources)."""
+    pr, info, _ = smc.presets(root)
+    return {"order": list(smc.SETS), "default": smc.DEFAULT_SET,
+            "where": "the pose's own machine keys are the default set; pose.springs holds the others, each with the same keys",
+            "labels": {k: info["labels"][k] for k in smc.SETS}, "notes": {k: pr[k]["note"] for k in smc.SETS},
+            "sources": {k: info["sources"][k] for k in smc.SETS}}
 
 
 def dumps(doc: dict) -> str:

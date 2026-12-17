@@ -42,7 +42,7 @@ def test_the_model_route_serves_the_three_generated_files_and_the_body_mesh():
     r = _get(_app(REPO), "/api/ui/spine/model")
     assert r.status == 200
     d = json.loads(r.body)
-    assert d["model"]["schema"] == "spine-model/1" and d["skin"]["schema"] == "spine-skin/1" and d["diff"]["schema"] == "spine-diff/1"
+    assert d["model"]["schema"] == "spine-model/1" and d["skin"]["schema"] == "spine-skin/1" and d["diff"]["schema"] == "spine-diff/2"
     assert len(d["body"]["vertices"]) == 3 * d["skin"]["vertices"] == 3 * 13380
     assert len(d["body"]["triangles"]) % 3 == 0 and max(d["body"]["triangles"]) == 13380 - 1
     assert set(d["stale"]) == {"model", "skin", "diff"}
