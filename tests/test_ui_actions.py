@@ -42,6 +42,8 @@ BRIEF_LIST = {
     "runs.digest": ("runs", None, False), "runs.envelope": ("runs", None, False), "run": ("runs", "scenario", True),
     "view": ("view", "scenario", False), "test": ("test", None, True), "state": ("test", None, True),
     "envelope.landmarks": ("envelope", None, False),  # T10: no argument; one JSON body, validated as landmarks/1, on its stdin
+    "envelope.skin": ("envelope", None, False),  # body mesh brief 1, T6 (decision 6): writes sim/models/freyja_skin.json only
+    "gait.replay": ("runs", "replay", True),  # body mesh brief 1, T6: a gait spec and one of its speeds, as <spec>@<speed>
 }
 LANDMARKS = {"schema": "landmarks/1", "topology": 13380,
              "landmarks": {n: {"vertex": i} for i, n in enumerate(("ASIS_R", "ASIS_L", "SACRAL_MID", "EPI_MED_R", "EPI_LAT_R"))}}
@@ -70,7 +72,11 @@ def _repo(tmp_path):
                 "sim/scenarios/gait/stride.yaml", "sim/scenarios/README.md"):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (root / rel).write_text("x: 1\n", encoding="utf-8")
+    # body mesh brief 1, T6: gait specs, whose speeds make the replay set; stride.yaml above has none
+    (root / "sim" / "scenarios" / "gait" / "walk_treadmill.yaml").write_text("name: walk_treadmill\nspeeds_mps: [0.5, 1.4, 1.6]\n", encoding="utf-8")
+    (root / "sim" / "scenarios" / "gait" / "walk_sculpt.yaml").write_text("name: walk_sculpt\nspeeds_mps: [1.4]\n", encoding="utf-8")
     _commit_all(root)
+    (root / "sim" / "scenarios" / "gait" / "loose_gait.yaml").write_text("name: loose_gait\nspeeds_mps: [2.0]\n", encoding="utf-8")  # untracked
     (root / "sim" / "scenarios" / "loose.yaml").write_text("x: 1\n", encoding="utf-8")  # untracked: not the repo's
     return root
 
@@ -166,7 +172,8 @@ def test_the_list_route_gives_each_action_and_the_sets_its_argument_comes_from(g
     drift = next(a for a in doc["actions"] if a["name"] == "cad.drift")
     assert drift["command"] == "fy cad drift <part>" and drift["group"] == "cad" and drift["arg"] == "part"
     # the sets come from tracked files directly in their directory: no subdirectory, no README, nothing untracked
-    assert doc["sets"] == {"part": ["part.a", "part.b"], "scenario": ["walk"]}
+    assert doc["sets"] == {"part": ["part.a", "part.b"], "scenario": ["walk"],
+                           "replay": ["walk_sculpt@1.4", "walk_treadmill@0.5", "walk_treadmill@1.4", "walk_treadmill@1.6"]}
     assert doc["runs"] == [] and spawned == []
 
 
@@ -205,6 +212,14 @@ def test_the_list_route_gives_each_action_and_the_sets_its_argument_comes_from(g
     ("landmarks as text", {"name": "envelope.landmarks", "body": json.dumps(LANDMARKS)}, "t", ORIGIN, 400),
     ("landmarks with an argument", {"name": "envelope.landmarks", "arg": "part.a", "body": LANDMARKS}, "t", ORIGIN, 400),
     ("a body for an action that takes none", {"name": "roadmap.validate", "body": LANDMARKS}, "t", ORIGIN, 400),
+    # body mesh brief 1, T6: gait.replay takes one member of the replay set, a tracked spec's stem and one of its speeds
+    ("a replay not confirmed", {"name": "gait.replay", "arg": "walk_treadmill@1.4"}, "t", ORIGIN, 400),
+    ("a replay at a speed the spec lacks", {"name": "gait.replay", "arg": "walk_treadmill@2.0", "confirmed": True}, "t", ORIGIN, 400),
+    ("a replay of an untracked spec", {"name": "gait.replay", "arg": "loose_gait@2.0", "confirmed": True}, "t", ORIGIN, 400),
+    ("a replay of a spec with no speeds", {"name": "gait.replay", "arg": "stride@1.4", "confirmed": True}, "t", ORIGIN, 400),
+    ("a replay with a flag smuggled in", {"name": "gait.replay", "arg": "walk_treadmill@1.4 --subject AB06", "confirmed": True}, "t", ORIGIN, 400),
+    ("a replay as a spec alone", {"name": "gait.replay", "arg": "walk_treadmill", "confirmed": True}, "t", ORIGIN, 400),
+    ("the skin with an argument", {"name": "envelope.skin", "arg": "part.a"}, "t", ORIGIN, 400),
 ])
 def test_g_a5_a_refused_request_starts_nothing(gated, why, body, token, origin, status):
     app, spawned, _ = gated
@@ -225,6 +240,23 @@ def test_g_a5_an_accepted_request_starts_fy_with_the_sets_own_string(gated):
     assert kw["stdout"] == subprocess.PIPE and kw["stderr"] == subprocess.STDOUT
     r = post(app, "/api/ui/action", {"name": "test", "confirmed": True})
     assert r.status == 200 and spawned[1][0][2:] == ["test"]
+
+
+def test_body_mesh_t6_gait_replay_starts_fy_gait_replay_with_the_spec_and_its_speed_and_envelope_skin_takes_nothing(gated):
+    """T6: the replay set's member <spec>@<speed> becomes the argv's spec and --speed, both the set's own strings; envelope.skin runs with no
+    argument."""
+    app, spawned, _ = gated
+    r = post(app, "/api/ui/action", {"name": "gait.replay", "arg": "walk_treadmill@1.4", "confirmed": True})
+    assert r.status == 200, r.body
+    assert r.json()["argv"] == ["fy", "gait", "replay", "walk_treadmill", "--speed", "1.4"]
+    assert spawned[0][0][2:] == ["gait", "replay", "walk_treadmill", "--speed", "1.4"]
+    r = post(app, "/api/ui/action", {"name": "envelope.skin"})
+    assert r.status == 200, r.body
+    assert spawned[1][0][2:] == ["envelope", "skin"]
+    doc = app.handle("GET", "/api/ui/actions", HOST).json()
+    rows = {a["name"]: a for a in doc["actions"]}
+    assert rows["gait.replay"]["command"] == "fy gait replay <replay>" and "sim/gait/" in rows["gait.replay"]["writes"]
+    assert rows["envelope.skin"]["writes"] == "sim/models/freyja_skin.json"
 
 
 def test_t10_landmarks_starts_its_command_with_the_validated_body_on_stdin(gated):

@@ -3,6 +3,8 @@
  *
  * - The runs: every run in sim/runs/ with a raw.npz, newest first, from its summary.json (scenario, outcome, duration); the ones without a
  *   raw.npz are named, not hidden. /api/ui/sim/* (tools/ui/simview.py) serves them; the server reads raw.npz with numpy only.
+ * - The gait replays (body mesh brief 1, T6): each sim/gait/<record>/replay/<stem>.npz that `fy gait replay` wrote, listed below the runs and
+ *   marked "gait replay: kinematics only, no contact forces"; opened, the pane says so in a banner and plays it round and round.
  * - The poses: the server sends every stride-th recorded frame (never an interpolated one) at about 60 Hz, and the pane says so ("shown at
  *   62.5 Hz from 500 Hz"). MuJoCo's own WebAssembly build (static/posing.js, in its worker) runs forward kinematics on each frame's qpos,
  *   built on the model's qpos0 with each recorded column placed by its name (sim/scripts/simrun.py's qpos_names rule). A run recorded
@@ -81,13 +83,20 @@
     if (!runs.ok || !runs.body) { note("The runs did not load: " + ((runs.body && runs.body.error) || runs.status)); return; }
     const R = runs.body;
     const scenarios = new Set(((acts.body && acts.body.sets) || {}).scenario || []);
-    const id = r.id || (R.runs[0] && R.runs[0].id);
+    const replays = R.replays || []; // body mesh brief 1, T6: the gait replays (fy gait replay), kinematics only
+    const id = r.id || (R.runs[0] && R.runs[0].id) || (replays[0] && replays[0].id);
     add(list, R.runs.length ? h("ol", null, R.runs.map((x) => h("li", null, h("a", { href: L.routeFormat({ name: "sim", id: x.id }), "data-run": x.id, "aria-current": x.id === id ? "page" : null },
       h("b", null, x.scenario || "?"), " ", h("span", { class: x.outcome === "completed" ? "sim-ok" : "sim-bad" }, x.outcome || "?"), " ", h("span", { class: "muted" }, fmtS(x.duration_s)),
       h("span", { class: "sim-when muted small" }, whenOf(x.id)), x.same_model ? null : h("span", { class: "sim-other small", title: "recorded on a different sim/models/freyja.xml" }, "other model")))))
       : h("p", { class: "empty" }, "No run in sim/runs/ has a raw.npz."),
     R.without_raw.length ? h("details", { class: "sim-without small" }, h("summary", null, R.without_raw.length + " run" + (R.without_raw.length === 1 ? "" : "s") + " without a raw.npz"),
-      h("ul", null, R.without_raw.map((n) => h("li", { class: "mono" }, n)))) : null);
+      h("ul", null, R.without_raw.map((n) => h("li", { class: "mono" }, n)))) : null,
+    replays.length ? h("div", { class: "sim-replays" }, h("h3", { class: "small" }, "Gait replays"),
+      h("ol", null, replays.map((x) => h("li", null, h("a", { href: L.routeFormat({ name: "sim", id: x.id }), "data-run": x.id, "aria-current": x.id === id ? "page" : null, title: x.gait_id || "" },
+        h("b", null, x.spec || "?"), " ", h("span", null, (x.speed_mps === null || x.speed_mps === undefined ? "?" : x.speed_mps) + " m/s"), " ", h("span", { class: "muted" }, fmtS(x.duration_s)),
+        h("span", { class: "sim-when muted small" }, (x.subject || "?") + " stride " + x.stride_index + ", " + x.strides + " strides"),
+        h("span", { class: "sim-when small" }, x.label || "gait replay: kinematics only, no contact forces"),
+        x.same_model ? null : h("span", { class: "sim-other small", title: "retargeted on a different sim/models/freyja.xml" }, "other model")))))) : null);
     // T11: the tracked result records beside the runs (fy runs digest, fy runs envelope, fy gait), opened in the app's file view
     const RC = (recs.ok && recs.body) || { digest: null, envelope: null, gait: [] };
     const fileLink = (p, text) => h("a", { href: L.routeFormat({ name: "files", path: p }), title: p }, text);
@@ -98,7 +107,7 @@
             RC.envelope ? h("li", null, fileLink(RC.envelope, "Load envelope"), h("span", { class: "muted" }, " · worst case per joint")) : null,
             RC.gait.map((g) => h("li", null, h("span", { class: "mono" }, g.id), " ", g.files.map((p, i) => [i ? " · " : "", fileLink(p, p.split("/").pop().replace(/\.md$/, ""))]))))));
     if (!id) return;
-    if (!R.runs.some((x) => x.id === id)) { note("No run " + id + " with a raw.npz in sim/runs/."); return; }
+    if (!R.runs.some((x) => x.id === id) && !replays.some((x) => x.id === id)) { note("No run " + id + " with a raw.npz in sim/runs/, and no gait replay of that name."); return; }
 
     /* -- the run, its frames, the model and MuJoCo */
     const [doc, model, fr, skinR] = await Promise.all([api("/api/ui/sim/run?id=" + encodeURIComponent(id)), api("/api/ui/sim/model"),
@@ -128,6 +137,13 @@
     const rootAdr = root >= 0 ? info.joints[root].qposadr : -1;
     const rootRecorded = rootAdr >= 0 && [0, 1, 2, 3, 4, 5, 6].every((i) => placed.has(rootAdr + i));
     const held = info.joints.filter((j, idx) => idx !== root && !placed.has(j.qposadr)).length;
+    const loop = !!D.replay; // T6: a replay plays round and round (G-B3)
+    if (D.replay) {
+      const X = D.replay;
+      note((X.note && X.note[0]) || (X.label || "gait replay: kinematics only, no contact forces"), true);
+      note(X.spec + " at " + X.speed_mps + " m/s: " + X.subject + " stride " + X.stride_index + ", " + X.strides + " strides of " + Number(X.stride_s).toFixed(3) + " s, looped" +
+        ((X.note || []).slice(1, 2).map((s) => "; " + s).join("")) + ". " + (X.attribution || ""), true);
+    }
     if (!rootRecorded && rootAdr >= 0) note("The root was not recorded in this run (its raw.npz has no qpos: it was recorded before T7): the pelvis stays at the model's initial pose and only the joints move.");
     if (!D.same_model) note("This run was recorded on a different sim/models/freyja.xml (" + String(D.model_sha256 || "?").slice(0, 12) + "): it is posed on today's model, joint by joint by name.", true);
     if (unknown.length) note(unknown.length + " recorded joint" + (unknown.length === 1 ? " is" : "s are") + " not in today's model and move nothing: " + unknown.slice(0, 8).join(", ") + (unknown.length > 8 ? " …" : "") + ".", true);
@@ -470,9 +486,10 @@
       raf = 0;
       if (!live() || !document.body.contains(sec)) { gone(); return; }
       if (S.playing) {
-        const i = Math.min(nShow - 1, S.i0 + Math.floor(((now - S.t0) / 1000) * S.speed * shownHz));
+        const ahead = S.i0 + Math.floor(((now - S.t0) / 1000) * S.speed * shownHz);
+        const i = loop ? ahead % nShow : Math.min(nShow - 1, ahead);
         if (i !== S.i) { S.i = i; cursorMoved(); }
-        if (S.i >= nShow - 1) play(false);
+        if (!loop && S.i >= nShow - 1) play(false);
       }
       want(S.i);
       const p = poses.get(S.i);
@@ -496,7 +513,7 @@
     const view = {
       state: () => ({ ready: S.posedI >= 0, id, i: S.i, k: S.i * stride, n: nShow, stride, playing: S.playing, speed: S.speed, shownHz, recordedHz: recHz, posedI: S.posedI,
         pelvis: S.pelvisAt ? S.pelvisAt.slice() : null, readout: { ...S.readout }, readoutK: S.readoutK, rootRecorded, drawn: !!renderer,
-        body: S.body, skinned: !!skinned }),
+        body: S.body, skinned: !!skinned, loop }),
       seek: (i) => { if (S.playing) play(false); seek(i); }, play: () => play(true), pause: () => play(false), speed: setSpeed,
       traceStats: () => stats,
       body: setBody,
