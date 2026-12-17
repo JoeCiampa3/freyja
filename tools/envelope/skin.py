@@ -4,6 +4,9 @@ MakeHuman's rig weights (data/makehuman/default_weights.mhw) are summed per mode
 The mesh is baked from its posture into the model's zero pose by one rest map per body, built from the joint centres that
 cad/workbench/params.json holds in both postures. The result, sim/models/freyja_skin.json (`body-skin/1`), is what the sim pane skins on
 MuJoCo's body poses. Display only: nothing here enters the model or a result. Imports no mujoco.
+
+The spine split (spine-model brief 1, T2; the section at the end) binds the same weights, in the mesh's own posture, to the fitted vertebrae
+T1 .. L5 and the pelvis for the spine model: data/skeleton/spine_skin.json (`spine-skin/1`), written by `fy skeleton spine-model`.
 """
 from __future__ import annotations
 
@@ -377,4 +380,181 @@ def run(root=REPO, check=False, out=print) -> int:
     r = doc["report"]
     out(f"skin: {doc['vertices']} vertices, {len(doc['triangles']) // 3} triangles, {len(doc['bodies'])} bodies; {r['vertices_capped']} vertices capped at "
         f"{INFLUENCES} influences (largest weight dropped {r['largest_weight_dropped']}); {_rel(OUT)} {'unchanged' if old == text else 'written'}")
+    return 0
+
+
+# ---- the spine split (spine-model brief 1, T2) ---------------------------------------------------------------------------------------------
+#
+# One weight set for the spine model's two variants (human and machine): the body mesh bound to the fitted vertebrae T1 .. L5 and the fixed
+# pelvis, in the workbench frame and the sculpt posture (the fit's own), so there is no rest bake. Rules [design, fixed before any result]:
+#   1. MakeHuman bones by the model body skin_map.yaml gives them: pelvis.L/R and the leg bodies ride the pelvis; head_and_neck and the arm
+#      bodies ride T1; the spine bones (spine01 .. spine05) and breast are split along the spine; clavicle and shoulder01 ride T1.
+#   2. The split along the spine: knots at the fitted vertebral body centres' heights (y) T1 .. L5 and the pelvis knot at the L5/S1 disc
+#      centre's height; a vertex's spine weight goes to the two knots either side of its height, linearly; above T1 all T1, below the pelvis
+#      knot all pelvis.
+#   3. The ribcage: a vertex whose nearest fitted bone vertex is a rib, a costal cartilage or the sternum is on the ribcage. Its thorax-body
+#      weights (spine01 .. 03, breast, clavicle, shoulder01) go to that rib's thoracic vertebra (rib k -> Tk; cartilage k -> rib k; sternum
+#      -> the rib of the cartilage nearest the vertex); its other weights follow rules 1 and 2.
+#   4. Then MakeHuman's raw sums are renormalised and capped at four influences (cap_influences, the body skin's own rule).
+
+SPINE_SCHEMA = "spine-skin/1"
+SPINE_OUT = REPO / "data/skeleton/spine_skin.json"
+SPINE_MODEL = REPO / "data/skeleton/spine_model.json"
+BONE_MESHES = [REPO / "cad/workbench/mesh/ribcage" / f"freyja-ribcage-{n}.obj" for n in ("spine", "ribs", "cartilage", "sternum", "girdle")] + \
+              [REPO / "cad/workbench/mesh/skeleton" / f"freyja-skeleton-{n}.obj" for n in ("lumbar", "pelvis", "femurs")]
+ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+T1_BODIES = ("head_and_neck", "upper_arm", "forearm", "hand")
+PELVIS_BODIES = ("pelvis", "thigh", "shank", "foot", "toe")
+SPLIT_BONES = ("spine01", "spine02", "spine03", "spine04", "spine05", "breast")
+CAGE_BONES = ("spine01", "spine02", "spine03", "breast", "clavicle", "shoulder01")
+
+
+def _stem(bone: str) -> str:
+    return bone[:-2] if bone.endswith((".L", ".R")) else bone
+
+
+def read_objects(path) -> dict:
+    """{object name: vertices (n, 3)} of a named-object OBJ (the fitted bone meshes)."""
+    V, cur, groups = [], None, {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.startswith("v "):
+            V.append([float(t) for t in line.split()[1:4]])
+            groups.setdefault(cur, []).append(len(V) - 1)
+        elif line.startswith("o "):
+            cur = line[2:].strip()
+    V = np.asarray(V, float)
+    return {k: V[i] for k, i in groups.items() if k is not None}
+
+
+def bone_class(name: str):
+    """('rib', k) for a rib, ('cartilage', k) for a costal cartilage, ('sternum', None), else ('other', None)."""
+    words = name.split("_")
+    if name.endswith("_rib") and words[1] in ORDINALS:
+        return "rib", ORDINALS.index(words[1]) + 1
+    if name.endswith("_costal_cartilage") and words[1] in ORDINALS:
+        return "cartilage", ORDINALS.index(words[1]) + 1
+    if name in ("manubrium", "body_of_sternum", "xiphoid_process"):
+        return "sternum", None
+    return "other", None
+
+
+def cage_levels(V: np.ndarray, paths=None) -> np.ndarray:
+    """Per vertex the thoracic level k (1 .. 12) whose rib it lies over (rule 3), or 0 when its nearest fitted bone vertex is not on the
+    ribcage."""
+    from scipy.spatial import cKDTree
+    pts, cls, num = [], [], []
+    for p in (paths or BONE_MESHES):
+        for name, P in read_objects(p).items():
+            c, k = bone_class(name)
+            pts.append(P)
+            cls += [c] * len(P)
+            num += [k or 0] * len(P)
+    P = np.vstack(pts)
+    cls, num = np.array(cls), np.array(num)
+    _, j = cKDTree(P).query(V)
+    out = np.where(np.isin(cls[j], ("rib", "cartilage")), num[j], 0)
+    st = cls[j] == "sternum"
+    if st.any():
+        cart = cls == "cartilage"
+        _, jc = cKDTree(P[cart]).query(V[st])
+        out[st] = num[cart][jc]
+    return out
+
+
+def curve_split(y: np.ndarray, knots_y: np.ndarray):
+    """(i0, i1, w1) for heights y against knots ordered top (index 0) to bottom with heights falling: the weight 1 - w1 goes to knot i0 and
+    w1 to knot i1 = i0 + 1; above the top knot all on 0, below the last all on the last."""
+    ky = np.asarray(knots_y, float)
+    assert np.all(np.diff(ky) < 0), "knots must fall from top to bottom"
+    y = np.asarray(y, float)
+    i0 = np.clip(np.searchsorted(-ky, -y, side="right") - 1, 0, len(ky) - 2)
+    w1 = np.clip((ky[i0] - y) / (ky[i0] - ky[i0 + 1]), 0.0, 1.0)
+    return i0, i0 + 1, w1
+
+
+def spine_bone_weights(weights: dict, b2b: dict, V: np.ndarray, model: dict, cage: np.ndarray):
+    """(W (n, bones), bone names): rules 1 to 3 on the raw MakeHuman weights (body vertices only)."""
+    names = [v["name"] for v in model["vertebrae"]] + [model["base"]]
+    col = {b: i for i, b in enumerate(names)}
+    lv = {L["name"]: L for L in model["levels"]}
+    knots = np.array([v["body_centre_mm"][1] for v in model["vertebrae"]] + [lv["L5/S1"]["centre_mm"][1]])
+    i0, i1, w1 = curve_split(V[:, 1], knots)
+    W = np.zeros((len(V), len(names)))
+    for bone, pairs in weights.items():
+        if bone not in b2b:
+            continue
+        a = np.array(pairs, float)
+        a = a[a[:, 0] < len(V)]
+        if not len(a):
+            continue
+        v, w = a[:, 0].astype(int), a[:, 1]
+        stem, body = _stem(bone), b2b[bone]
+        on_cage = (cage[v] > 0) & (stem in CAGE_BONES)
+        if on_cage.any():
+            np.add.at(W, (v[on_cage], cage[v[on_cage]] - 1), w[on_cage])
+        v, w = v[~on_cage], w[~on_cage]
+        if stem in SPLIT_BONES:
+            np.add.at(W, (v, i0[v]), w * (1.0 - w1[v]))
+            np.add.at(W, (v, i1[v]), w * w1[v])
+        elif stem in ("clavicle", "shoulder01") or body.startswith(T1_BODIES):
+            np.add.at(W, (v, col["T1"]), w)
+        elif body.startswith(PELVIS_BODIES):
+            np.add.at(W, (v, col[model["base"]]), w)
+        else:
+            raise SkinError(f"spine split: no rule for {bone} ({body})")
+    return W, names
+
+
+def build_spine(root=REPO) -> dict:
+    """The spine skin document (`spine-skin/1`): per body vertex up to four (bone, weight) pairs over T1 .. L5 and the pelvis. No vertices."""
+    import hashlib
+    root = Path(root)
+    p = {"mesh": root / _rel(MESH), "weights": root / _rel(WEIGHTS), "map": root / _rel(MAP), "model": root / _rel(SPINE_MODEL)}
+    bones = [root / _rel(b) for b in BONE_MESHES]
+    weights = json.loads(p["weights"].read_text(encoding="utf-8"))["weights"]
+    model = json.loads(p["model"].read_text(encoding="utf-8"))
+    V = workbench_mesh(p["mesh"])
+    cage = cage_levels(V, bones)
+    W, names = spine_bone_weights(weights, bone_bodies(load_map(p["map"])), V, model, cage)
+    idx, w, rep = cap_influences(W)
+    rep["vertices_on_ribcage"] = int((cage > 0).sum())
+    rep["vertices_per_bone_dominant"] = {n: int((np.argmax(W, 1) == i).sum()) for i, n in enumerate(names)}
+    files = {_rel(f): f for f in [p["mesh"], p["weights"], p["map"], p["model"]] + bones}
+    input_files = {k: _sha12(f) for k, f in sorted(files.items())}
+    inputs = hashlib.sha256("".join(f"{k} {v}\n" for k, v in input_files.items()).encode()).hexdigest()[:12]
+    return {"schema": SPINE_SCHEMA, "generated_by": "tools/envelope/skin.py (fy skeleton spine-model)", "inputs": f"sha256:{inputs}",
+            "input_files": input_files, "frame": "CAD workbench, mm, the sculpt posture (bind pose = rest, no bake)",
+            "bones": names, "vertices": len(V), "influences": INFLUENCES,
+            "skin_index": [int(i) for i in idx.ravel()], "skin_weight": [_num(x, ROUND_W) for x in w.ravel()], "report": rep}
+
+
+def spine_lbs(rest: np.ndarray, index: np.ndarray, weight: np.ndarray, X: list) -> np.ndarray:
+    """Linear blend skinning in the bind pose's frame: rest (n, 3) mm, index/weight (n, k), X the 4x4 of each bone in the file's order."""
+    A = np.stack([np.asarray(x, float)[:3, :3] for x in X])
+    t = np.stack([np.asarray(x, float)[:3, 3] for x in X])
+    out = np.zeros_like(np.asarray(rest, float))
+    for j in range(index.shape[1]):
+        b = index[:, j]
+        out += weight[:, j, None] * (np.einsum("nij,nj->ni", A[b], rest) + t[b])
+    return out
+
+
+def run_spine(root=REPO, check=False, out=print) -> int:
+    """`fy skeleton spine-model` calls this after the spine model: write data/skeleton/spine_skin.json, or with --check name the inputs that
+    moved or are absent."""
+    root = Path(root)
+    rel = _rel(SPINE_OUT)
+    target = root / rel
+    if check:
+        import sys
+        sys.path.insert(0, str(root / "tools"))
+        from skeleton import spine_model
+        return spine_model.check_file(rel, "spine-model", root, out)
+    text = dumps(build_spine(root))
+    old = target.read_text(encoding="utf-8") if target.exists() else None
+    if old != text:
+        target.write_text(text, encoding="utf-8", newline="\n")
+    r = json.loads(text)["report"]
+    out(f"spine skin: {BODY_VERTICES} vertices over {len(json.loads(text)['bones'])} bones, {r['vertices_on_ribcage']} on the ribcage, "
+        f"{r['vertices_capped']} capped at {INFLUENCES} influences; {rel} {'unchanged' if old == text else 'written'}")
     return 0

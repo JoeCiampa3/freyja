@@ -2,8 +2,9 @@
 `fy skeleton` commands (tools/fy only dispatches here). Every command takes --root DIR (default: the repo root).
 
     spine-model [--check]    write data/skeleton/spine_model.json (spine-model brief 1, T1: the levels, the vertebrae, the human's and the
-                             machine's joints and ranges, the solver's inputs); it reads the gitignored fitted disc meshes. --check
-                             writes nothing and exits 1 naming the inputs that moved or are absent
+                             machine's joints and ranges, the solver's inputs), then data/skeleton/spine_skin.json (T2: the body
+                             skin's spine split, tools/envelope/skin.py); both read gitignored fitted meshes. --check writes nothing
+                             and exits 1 naming the inputs that moved or are absent
 """
 from __future__ import annotations
 
@@ -28,5 +29,12 @@ def main(argv=None, default_root=None, out=print) -> int:
     root = Path(args.root) if args.root else Path(default_root or REPO)
     if args.command == "spine-model":
         from . import spine_model
-        return spine_model.run(root, check=args.check, out=out)
+        code = spine_model.run(root, check=args.check, out=out)
+        if code and not args.check:
+            return code
+        import sys
+        if str(root / "tools") not in sys.path:
+            sys.path.insert(0, str(root / "tools"))
+        from envelope import skin
+        return max(code, skin.run_spine(root, check=args.check, out=out))
     return 2
