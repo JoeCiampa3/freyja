@@ -270,6 +270,7 @@
     { name: "sim", label: "Sim", key: "s", task: "T8" },
     { name: "claude", label: "Claude", key: "k", task: "T5", shell: true },
     { name: "pickers", label: "Pickers", key: "p", task: "T10" },
+    { name: "spine", label: "Spine", key: "v", task: "spine-model brief 1, T5" },
   ];
   // Every tab has a key (memo 122): a digit in the bar's order, and g plus a letter. Tools (9, g o) opens its menu.
   const TABKEYS = [["1", "h", "#/home"], ["2", "r", "/roadmap/"], ["3", "t", "#/thread"], ["4", "b", "#/body"], ["5", "l", "#/library/decisions"],
@@ -343,6 +344,8 @@
   VIEWS.cad = (main, r, live) => window.FreyjaCad.render(main, r, live, { h, add, api, section, pageHead, banner, act: startAction });
   /* ---------------------------------------------------------------- the Pickers pane (T10): static/pickers.js; act(name, arg, onExit, body) */
   VIEWS.pickers = (main, r, live) => window.FreyjaPickers.render(main, r, live, { h, add, api, section, pageHead, banner, act: startAction });
+  /* ---------------------------------------------------------------- the Spine pane (spine-model brief 1, T5): static/spine.js; display only */
+  VIEWS.spine = (main, r, live) => window.FreyjaSpine.render(main, r, live, { h, add, api, section, pageHead, banner });
 
   /* ---------------------------------------------------------------- the actions and their log (workbench brief 1, T3) */
   // The page starts only the fy commands of tools/ui/actions.py's list, and only through POST /api/ui/action. The log pane (#dock) docks at

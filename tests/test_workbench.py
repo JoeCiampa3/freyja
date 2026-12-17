@@ -264,7 +264,8 @@ extra.banners = $$(".banner").map((b) => b.textContent);
 # The workbench's panes are a second tab group after the eight sections and the Tools menu, each opened by g plus a letter that no tab takes
 # (the digits stay as they are: 1 to 8, and 9 for Tools). The group sits outside <nav>: the app's #nav holds the eight sections, which
 # tests/test_ui_static.py and tests/test_ui_linked.py pin (G-A3 keeps them unchanged), and the roadmap page's `#appbar nav` mirrors them.
-PANES = [("CAD", "#/cad", "c"), ("Sim", "#/sim", "s"), ("Claude", "#/claude", "k"), ("Pickers", "#/pickers", "p")]
+PANES = [("CAD", "#/cad", "c"), ("Sim", "#/sim", "s"), ("Claude", "#/claude", "k"), ("Pickers", "#/pickers", "p"),
+         ("Spine", "#/spine", "v")]  # spine-model brief 1, T5 (memo 130)
 TAKEN = set("hrtblfamo")  # memo 122's letters: home, roadmap, thread, body, library, files, agents, harmonia, tools
 
 
@@ -322,7 +323,7 @@ def test_t2_g_a4_the_claude_tab_needs_the_workbench_and_says_so_in_one_line(tmp_
     pre = "window.isTauri = true; window.__TAURI_INTERNALS__ = { plugins: {} };" if desktop else ""
     r = app_page(tmp_path, _fixture_app(tmp_path), APP_TARGETS, r"""
 extra.needs = {};
-for (const p of ["cad", "sim", "claude", "pickers"]) {
+for (const p of ["cad", "sim", "claude", "pickers", "spine"]) {
   location.hash = "#/" + p; await sleep(150);
   extra.needs[p] = $$("#main .needshell").map((e) => e.textContent);
 }
@@ -341,7 +342,7 @@ def test_t2_the_roadmap_page_carries_the_panes_and_their_keys_with_the_map_open(
     r = app_page(tmp_path, _fixture_app(tmp_path), ["/api/state", "/api/pins", "/api/ui/index"], r"""
 await sleep(300);
 const went = []; window.FreyjaLeave = (u) => went.push(u);
-for (const k of ["c", "s", "k", "p"]) { key("g"); key(k); }
+for (const k of ["c", "s", "k", "p", "v"]) { key("g"); key(k); }
 extra.went = went;
 extra.titles = $$("#appbar #panes a").map((a) => a.title);
 key("m"); await sleep(200);

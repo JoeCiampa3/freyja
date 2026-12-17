@@ -75,6 +75,7 @@ h2.sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; co
 #searchbox { margin-left: auto; position: relative; flex: 0 1 380px; min-width: 150px; }
 @media (max-width: 1400px) { #topbar { gap: 10px; } #nav a, #panes a, #toolsmenu summary { padding-left: 6px; padding-right: 6px; } }
 @media (max-width: 1180px) { .brand b, #live span { display: none; } #searchbox { min-width: 120px; } } /* the mark and the dot stay, with their titles */
+@media (max-width: 1180px) { #nav a, #panes a, #toolsmenu summary { padding-left: 4px; padding-right: 4px; } } /* spine-model brief 1, T5: room for a fifth pane */
 #q { width: 100%; padding-left: 26px; }
 #searchbox::before { content: "⌕"; position: absolute; left: 9px; top: 4px; color: var(--muted); font-size: 15px; }
 #live { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -212,6 +213,31 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 .sec-claude .claude-body { flex: 1; min-height: 0; display: flex; }
 .sec-claude .claude-host { flex: 1; min-width: 0; min-height: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
 .sec-claude .claude-missing, .sec-claude .claude-problem { margin: 0; max-width: 80ch; }
+/* ---- the Spine pane (spine-model brief 1, T5): static/spine.js */
+.sec-spine { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; max-width: none; padding-bottom: 10px; }
+.sec-spine > header { margin-bottom: 8px; }
+.sec-spine .spine-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; }
+.sec-spine .spine-side { overflow: auto; border-right: 1px solid var(--line); padding-right: 10px; font-size: 13px; }
+.sec-spine .spine-side h3 { margin: 10px 0 4px; font-size: 13px; }
+.sec-spine .spine-slider { display: grid; grid-template-columns: 1fr 46px; align-items: center; column-gap: 6px; margin: 4px 0; }
+.sec-spine .spine-slider > span:first-child { grid-column: 1 / -1; color: var(--muted); }
+.sec-spine .spine-slider select { grid-column: 1 / -1; }
+.sec-spine .spine-val { text-align: right; }
+.sec-spine .spine-seg { display: flex; gap: 0; margin: 4px 0; }
+.sec-spine .spine-seg button { flex: 1; font: inherit; padding: 3px 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.sec-spine .spine-seg button[aria-pressed=true] { background: var(--panel2); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 600; }
+.sec-spine .spine-toggle { display: block; margin: 3px 0; }
+.sec-spine .spine-legend { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 8px; }
+.sec-spine .spine-chip { padding: 1px 5px; border-radius: 3px; color: #222; }
+.sec-spine select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; }
+.sec-spine .spine-right { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.sec-spine .spine-banners .banner { margin: 0 0 6px; font-size: 13px; }
+.sec-spine .spine-viewer { flex: 1; min-height: 420px; border-radius: 4px; overflow: hidden; }
+.sec-spine .spine-viewer canvas { display: block; cursor: grab; }
+.sec-spine .spine-readout { max-height: 34%; overflow: auto; }
+.sec-spine .spine-readout p { margin: 4px 0; }
+.sec-spine .spine-warn { color: var(--c-blocked, #b5651d); } .sec-spine .spine-bad { color: var(--c-blocked, #b5651d); font-weight: 600; }
+.sec-spine .spine-angles { border-collapse: collapse; font-size: 12px; } .sec-spine .spine-angles td, .sec-spine .spine-angles th { padding: 1px 6px; text-align: right; }
 /* ---- the sim pane (workbench brief 1, T8): static/sim.js */
 .sec-sim { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; max-width: none; padding-bottom: 10px; }
 .sec-sim > header { margin-bottom: 8px; }
@@ -740,6 +766,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <a href="#/sim" data-pane="sim">Sim</a>
     <a href="#/claude" data-pane="claude">Claude</a>
     <a href="#/pickers" data-pane="pickers">Pickers</a>
+    <a href="#/spine" data-pane="spine">Spine</a>
   </div>
   <a id="rework" href="#/thread" hidden></a>
   <div id="searchbox"><input id="q" type="search" placeholder="Search ids, titles, paths, text   ( / )" autocomplete="off" aria-label="Search the repo"></div>
@@ -770,6 +797,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
     <tr><td><kbd>g</kbd> <kbd>s</kbd></td><td>Sim</td></tr>
     <tr><td><kbd>g</kbd> <kbd>k</kbd></td><td>Claude</td></tr>
     <tr><td><kbd>g</kbd> <kbd>p</kbd></td><td>Pickers</td></tr>
+    <tr><td><kbd>g</kbd> <kbd>v</kbd></td><td>Spine</td></tr>
     <tr><td><kbd>`</kbd></td><td>actions and their log (also in the Tools menu)</td></tr>
     <tr><td><kbd>p</kbd></td><td>Harmonia: the chosen plan in full, and back</td></tr>
     <tr><td><kbd>w</kbd> · <kbd>+</kbd> <kbd>−</kbd></td><td>Harmonia: best or worst first · more or fewer rows</td></tr>
@@ -794,6 +822,7 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 <script src="/static/sim.js"></script>
 <script src="/static/cad.js"></script>
 <script src="/static/pickers.js"></script>
+<script src="/static/spine.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>
