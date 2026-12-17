@@ -1,11 +1,17 @@
 {
  "attempts": {
-  "count": 1,
+  "count": 2,
   "log": [
    {
     "attempt": 1,
     "commit": "bd84379ff455c2dc049b755f61be7058a35cdc2f",
     "held_out_seed": "bd84379f",
+    "passed": 1
+   },
+   {
+    "attempt": 2,
+    "commit": "c80d0c6f52334e25f808e2b49c3cf7aa8aba29d8",
+    "held_out_seed": "c80d0c6f",
     "passed": 1
    }
   ],
@@ -7374,7 +7380,7 @@
    "frames": 250,
    "seed": 0,
    "view": "side",
-   "webp_bytes": 1502540
+   "webp_bytes": 1502204
   }
  },
  "controller": {
@@ -7384,18 +7390,8 @@
  },
  "dev": 0,
  "generated_by": "fy proto gate harness",
- "half_step": {
-  "cases": [
-   {
-    "id": "stand-10s",
-    "verdict": 1
-   }
-  ],
-  "changed": [],
-  "passed": 1,
-  "timestep_s": 0.000125
- },
- "held_out_seed": "bd84379f",
+ "half_step": null,
+ "held_out_seed": "c80d0c6f",
  "inputs": {
   "controllers": {
    "sim/controllers/pd_hold.py": "19f11364205a3486",
@@ -7406,14 +7402,14 @@
   },
   "harness": {
    "sim/scripts/leanpose.py": "e7c02ba733449509",
-   "sim/scripts/proto.py": "e409a6e1746a1d9d",
-   "sim/scripts/protogate.py": "5817a121a0d74290",
+   "sim/scripts/proto.py": "609ab909bc449b05",
+   "sim/scripts/protogate.py": "ed00b60ce441977b",
    "sim/scripts/protoresult.py": "f38a32cba80d8a18",
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "28b37d74a6699556",
-   "sim/scripts/protoplants.py": "c09ab748e803f3eb"
+   "sim/scripts/protometrics.py": "90115ab91649f51a",
+   "sim/scripts/protoplants.py": "26704b547534558c"
   },
   "model": {
    "params/snapshot.csv": "08f442c49af1f9c0",
@@ -7604,5 +7600,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 0.6517983
+ "wall_s_per_simulated_s": 0.6539435
 }
