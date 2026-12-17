@@ -139,4 +139,25 @@ Closest approaches in the passing runs (builder's figures): loaded-foot roll 2.9
 
 ## 8. Not done
 
-The official M2 gate, the shove map (E1), M3, E2, E3, and the reruns of M0 and M1 (decision 4).
+The official M2 gate, the shove map (E1), M3, E2 and E3. (When this memo was first written the reruns of M0 and M1 were also open; section 9 closes them.)
+
+## 9. Added 2026-12-17, after Joe's answer to decision 1
+
+**Joe chose the 5 % line.** A foot now counts as touching the floor above 5 % of body weight (31.9 N), not above 1 N. Everything above this section is as written before the answer; decisions 2, 3 and 4 are still open.
+
+**The metric change** (commit c80d0c6). `protometrics.CONTACT_BW = 0.05`; every contact episode, and so the scuff rule, the step count, the touchdowns and the stance used for slip, reads it. The metric code was locked after M0, so this is the stated change the brief allows. The test was written first and failed first: a 12 ms touch at 4 % of body weight is no contact; at 6 % it is a scuff and a touchdown. All 35 planted violations are still caught.
+
+**Both passed gates rerun officially, as the card said.**
+
+| gate | commit | result | note |
+|---|---|---|---|
+| M0 harness | c80d0c6 | passed, attempt 2 of 5 | all five parts 1 |
+| M1 stand | dac84af | passed, attempt 2 of 5, 75 of 75 runs | this is also the first official run of controller version 2 (bent knees, stepping enabled) |
+
+M1 on version 2, worst of 75 runs beside memo 129's version 1: pressure margin 18.1 mm (9.3; limit 5); quiet drift 0.0002 mm (0.0006; 10); back to the start 0.24 mm (0.22; 20); sole lift 1.4 mm and move 0.4 mm, so no step in any run; torque share 0.19 (0.17); knee torque 13.4 N m RMS (4.8). Both gates repeated at half the time step: no verdict changed.
+
+These two reruns used an attempt each, which Joe approved with the card. Decision 4 (whether a rerun of a gate that has already passed should count) still stands for the next time the code changes.
+
+**What it does for M2.** Nothing new beyond the table in the summary: with this line the practice step gate measured 48 of 48 published runs and 64 of 72 on unseen shoves (section 3). An official attempt would still meet the falls, so I have not spent one. M2 waits on decision 3.
+
+**The full test pass** for the metric commit: 4301 passed, 1 failed (the container-only workbench test), 75 skipped, 7 expected failures, 236 files, 3926 s. It was a full run because the container had restarted (memo 129, finding 2).
