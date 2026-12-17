@@ -665,6 +665,12 @@ def solver_warnings(data) -> dict:
     return {n: int(data.warning[int(getattr(mj.mjtWarning, n))].number) for n in names if data.warning[int(getattr(mj.mjtWarning, n))].number}
 
 
+def step_count(duration_s: float, dt: float) -> int:
+    """The steps that cover duration_s: the last ends at or past it (round() fell up to half a step short of a held-out
+    onset's rest window, which is off the timestep grid)."""
+    return int(math.ceil(float(duration_s) / float(dt) - 1e-6))
+
+
 def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | None = None, command: Command | None = None,
              fall: dict | None = None, disturb=None, on_row=None, keep_qpos_every: int | None = None) -> Sim:
     """Step the setup's model through simrun.step_loop. driver: a ContractDriver or LegacyDriver (None: no torque at all).
@@ -673,7 +679,7 @@ def simulate(setup_: Setup, driver=None, *, duration_s: float, shove: Shove | No
     import mujoco as mj
     model, data = setup_.derived.model, setup_.data
     dt = float(model.opt.timestep)
-    n = int(round((command.max_duration_s() if command is not None else duration_s) / dt))
+    n = step_count(command.max_duration_s() if command is not None else duration_s, dt)
     joints = hinge_names(model)
     rec = Recorder(model, data, n, joints)
     rec.fall_cfg = fall

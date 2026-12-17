@@ -616,3 +616,15 @@ def test_a_replay_file_loads_against_the_model_and_frames_step_with_time():
     d = mj.MjData(model)
     viewscenario.show_frame(model, d, qq[50])
     assert d.qpos[2] == pytest.approx(1.5, abs=1e-6) and d.xpos[1][2] == pytest.approx(1.5, abs=1e-6)
+
+
+@pytest.mark.parametrize("onset", [5.0, 5.036823, 5.37883, 5.923874, 7.99999])
+def test_a_run_covers_its_whole_duration_even_when_the_onset_is_off_the_timestep_grid(onset):
+    """Found at M2: a held-out onset off the 0.25 ms grid made round(duration / dt) steps end up to half a step short of the
+    rest window's end, and the step gate failed every held-out case with "the run ends before the rest window does"."""
+    dt = 0.00025
+    gates = proto.load_gates()
+    duration = proto.run_length_s(gates, "step", onset)
+    n = proto.step_count(duration, dt)
+    assert n * dt >= duration - 1e-9 and (n - 1) * dt < duration - 1e-9
+    assert proto.step_count(12.0, dt) == 48000                  # a duration on the grid: exactly its steps

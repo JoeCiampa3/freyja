@@ -278,7 +278,7 @@ def test_fy_proto_status_runs_through_the_fy_command():
 
 # ------------------------------------------------------------------------------ the tracked result files
 
-TRACKED = sorted((REPO / "sim" / "benchmarks").glob("proto_*.json"))
+TRACKED = protogate.result_files(REPO)     # proto_<milestone>.json only (not the shove map)
 
 
 @pytest.mark.parametrize("path", TRACKED, ids=[p.name for p in TRACKED])

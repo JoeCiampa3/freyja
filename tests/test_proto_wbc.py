@@ -55,15 +55,27 @@ def test_wbc_is_a_proto1_controller_whose_rate_divides_the_step_and_whose_output
     u = np.asarray(mod.act(obs_of(su)))
     assert u.shape == (len(su.actuated),) and np.all(np.isfinite(u))
     assert not any(n.startswith("toe") for n in su.actuated)          # the passive toes are not the controller's
-    # with no load sensed on the floor it applies no torque; with half its weight sensed, half of what it applies at full load
-    o = obs_of(su)
-    full = np.asarray(mod.act(o))
-    o0 = {**o, "foot_force": {s: np.zeros(3) for s in ("right", "left")}}
-    assert np.all(np.asarray(mod.act(o0)) == 0.0)
+    # until the floor has carried torque_load_full_share of her weight (the first milliseconds of a run) the torque is scaled by
+    # the share it carries: no load sensed, no torque; half that share sensed, half of what it applies at full load (each ankle by
+    # its own foot's load against the load the QP planned for it: version 2, tests/test_proto_step.py). Fresh controllers each
+    # time: once a foot has been held, it is not scaled again until it lifts and lands
     share = float(SCN["params"]["torque_load_full_share"])
+    o = obs_of(su)
+    full = np.asarray(setup_and_reset()[1].act(o))
+    o0 = {**o, "foot_force": {s: np.zeros(3) for s in ("right", "left")}}
+    assert np.all(np.asarray(setup_and_reset()[1].act(o0)) == 0.0)
     oh = {**o, "foot_force": {s: o["foot_force"][s] * share / 2 for s in ("right", "left")}}
-    # 0.02 N m: two warm-started osqp solves of the same problem differ by the solver tolerance (1e-5 of rows of order 100 N m)
-    assert np.allclose(np.asarray(mod.act(oh)), 0.5 * full, rtol=0.0, atol=0.02)
+    _, mod, _ = setup_and_reset()
+    half = np.asarray(mod.act(oh))
+    ctrl, r = mod.controller(), mod.controller().robot
+    ankle = np.array([n.startswith("ankle") for n in r.actuated])
+    # 0.02 N m: two osqp solves of the same problem differ by the solver tolerance (1e-5 of rows of order 100 N m)
+    assert np.allclose(half[~ankle], 0.5 * full[~ankle], rtol=0.0, atol=0.02)
+    f = ctrl.last["res"]["f"]
+    for i, s in enumerate(("right", "left")):
+        mine = ankle & np.array([n.endswith("_" + s) for n in r.actuated])
+        k = min(1.0, oh["foot_force"][s][2] / (share * f[4 * i:4 * i + 4, 2].sum()))
+        assert 0.3 < k < 0.7 and np.allclose(half[mine], k * full[mine], rtol=0.0, atol=0.02)
     # through the harness's driver, every dof it does not own gets exactly zero
     drv = proto.make_driver(fresh(), su, SCN["params"])
     su.data.qfrc_applied[:] = 1.0

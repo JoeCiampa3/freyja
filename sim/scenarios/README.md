@@ -23,7 +23,8 @@ into the run record.
   M0, evidence `fy proto numerics`). One `<milestone>.yaml` per gate (`harness.yaml` for M0, `stand.yaml` for M1, ...) with `name`,
   `controller` (`name`, `version`: a proto/1 module or a legacy one), `params` (handed to the controller), `pose` (as below) and an
   optional `delay_s` (sensing to torque, proto/1 controllers only, a whole number of steps). The harness removes gates.yaml's locked
-  joints in a model derived in memory; nothing is written to the model file.
+  joints in a model derived in memory; nothing is written to the model file. `step.yaml` (M2) runs the same controller and
+  parameters as `stand.yaml`; `fy proto shovemap` runs both (`sim/benchmarks/proto_shove_map.json`).
 
 `pose` block (hold_pose, stand_static, proto): `com_x_rel_ankle_m` (required) and sagittal offsets `lsj_fe_deg`, `tj_fe_deg`,
 `cj_fe_deg`, `pelvic_tilt_deg` (default 0, positive in the model's flexion direction), solved by `sim/scripts/leanpose.py`.

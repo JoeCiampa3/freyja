@@ -30,6 +30,9 @@ class Robot:
             raise ValueError(f"wbc: the model has no hinges {missing}")
         self.act_dofs = np.array([model.jnt_dofadr[hinge[n]] for n in self.actuated], dtype=int)
         self.act_qadr = np.array([model.jnt_qposadr[hinge[n]] for n in self.actuated], dtype=int)
+        # each actuated joint's range (lower, upper), rad; (-inf, inf) for an unlimited one
+        self.act_range = np.array([model.jnt_range[hinge[n]] if model.jnt_limited[hinge[n]] else (-np.inf, np.inf) for n in self.actuated],
+                                  dtype=float)
         self.hinge_dofs = np.array([model.jnt_dofadr[j] for j in hinge.values()], dtype=int)
         self.hinge_qadr = np.array([model.jnt_qposadr[j] for j in hinge.values()], dtype=int)
         self.hinge_names = list(hinge)

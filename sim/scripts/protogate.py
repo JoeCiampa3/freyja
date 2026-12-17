@@ -1,13 +1,14 @@
 """
 `fy proto`: the controller prototype's gate runner and command line (controller prototype brief 1, M0). The harness is
 sim/scripts/proto.py, the metrics sim/scripts/protometrics.py, the result files sim/scripts/protoresult.py, the recordings
-sim/scripts/protorecord.py, the numerics evidence sim/scripts/protonumerics.py.
+sim/scripts/protorecord.py, the numerics evidence sim/scripts/protonumerics.py, the shove map sim/scripts/protoshovemap.py.
 
     fy proto gate <milestone> [--dev [--held-out-seed HEX]] [--jobs N] [--half-step]
     fy proto case <milestone> <case-id> [--seed K] [--held-out-seed HEX]
     fy proto status
     fy proto record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR] [--replay-dir DIR]
     fy proto numerics [--jobs N] [--only 0.5,0.25]
+    fy proto shovemap [--jobs N] [--out DIR] [--dev]
 
 An official gate run (no --dev) needs a clean git tree, takes held_out_seed = the first 8 hex digits of HEAD, refuses a
 milestone that has used gates.yaml's max_gate_attempts, logs the attempt and writes the tracked
@@ -256,7 +257,8 @@ def main(argv=None) -> int:
     sub.add_parser("status", help="every result file: passed, stale, attempts, consistency")
     r = sub.add_parser("record", help="re-simulate a case and write its recording and replay file", add_help=False)
     n = sub.add_parser("numerics", help="the evidence for the numerical settings", add_help=False)
-    del r, n
+    m = sub.add_parser("shovemap", help="the largest shove survived per direction, on the spot and with stepping", add_help=False)
+    del r, n, m
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["record"]:
         import protorecord
@@ -264,6 +266,9 @@ def main(argv=None) -> int:
     if argv[:1] == ["numerics"]:
         import protonumerics
         return protonumerics.main(argv[1:])
+    if argv[:1] == ["shovemap"]:
+        import protoshovemap
+        return protoshovemap.main(argv[1:])
     args = ap.parse_args(argv)
     try:
         if args.cmd == "gate":
@@ -308,8 +313,14 @@ def summarize(result, say=_say):
             say(f"  pd_hold {c['id']:<14} {'pass' if c['verdict'] else 'FAIL'} balance: {', '.join(c['balance_failures']) or '-'}; all failed: {', '.join(c['failed_metrics'])}")
 
 
+def result_files(root=REPO) -> list:
+    """The gate result files: sim/benchmarks/proto_<milestone>.json for a milestone of gates.yaml (not, say, the shove map)."""
+    milestones = set(proto.load_gates()["gates"])
+    return [p for p in sorted((Path(root) / "sim" / "benchmarks").glob("proto_*.json")) if p.stem[len("proto_"):] in milestones]
+
+
 def status(root=REPO, say=_say) -> int:
-    files = sorted((Path(root) / "sim" / "benchmarks").glob("proto_*.json"))
+    files = result_files(root)
     if not files:
         say("proto: no result files yet")
     for p in files:

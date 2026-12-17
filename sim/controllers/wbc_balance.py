@@ -63,12 +63,82 @@ def clip_to_polygon(p, hull) -> np.ndarray:
     return best
 
 
+def clip_along_ray(origin, p, hull) -> np.ndarray:
+    """p itself when inside the counter-clockwise convex polygon; else, for an origin inside it, the point where the segment from
+    origin to p leaves it (the correction keeps its direction, only its size is cut); for an origin outside, the nearest point."""
+    p = np.asarray(p, dtype=float)
+    o = np.asarray(origin, dtype=float)[:2]
+    if np.allclose(clip_to_polygon(p, hull), p):
+        return p.copy()
+    if not np.allclose(clip_to_polygon(o, hull), o):
+        return clip_to_polygon(p, hull)
+    d = p - o
+    s_max = 1.0
+    n = len(hull)
+    for i in range(n):
+        a, b = hull[i], hull[(i + 1) % n]
+        e = b - a
+        # inside: cross(e, x - a) >= 0; along the ray x = o + s d
+        c0 = e[0] * (o[1] - a[1]) - e[1] * (o[0] - a[0])
+        c1 = e[0] * d[1] - e[1] * d[0]
+        if c1 < 0.0:
+            s_max = min(s_max, max(0.0, c0 / -c1))
+    return o + s_max * d
+
+
+def smoothstep5(u) -> tuple:
+    """The quintic ramp s(u) = 10 u^3 - 15 u^4 + 6 u^5 on [0, 1] (0 before, 1 after) with its first and second derivatives in
+    u: rest to rest, continuous in position, speed and acceleration."""
+    u = float(u)
+    if u <= 0.0:
+        return 0.0, 0.0, 0.0
+    if u >= 1.0:
+        return 1.0, 0.0, 0.0
+    return (u ** 3 * (10.0 - 15.0 * u + 6.0 * u * u), 30.0 * u * u * (1.0 - u) ** 2, 60.0 * u * (1.0 - u) * (1.0 - 2.0 * u))
+
+
+def leg_length(thigh_m, shank_m, knee_rad) -> float:
+    """Hip to ankle with the knee flexed by knee_rad (0: straight, the two segments in line), by the law of cosines."""
+    a, b = float(thigh_m), float(shank_m)
+    return math.sqrt(a * a + b * b + 2.0 * a * b * math.cos(float(knee_rad)))
+
+
+def hip_height_cap(hips_xy, ankles, reach_m) -> float:
+    """The highest the hips can be (world z) with every leg at most reach_m from hip to ankle: per leg ankle z plus
+    sqrt(reach^2 - d^2), d the hip-ankle horizontal distance, the lowest over the legs; an ankle out of horizontal reach gives its
+    own height. hips_xy (n, 2) and ankles (n, 3), paired row by row."""
+    out = math.inf
+    for h, a in zip(np.asarray(hips_xy, dtype=float), np.asarray(ankles, dtype=float)):
+        d2 = float(np.sum((h[:2] - a[:2]) ** 2))
+        out = min(out, float(a[2]) + math.sqrt(max(0.0, float(reach_m) ** 2 - d2)))
+    return out
+
+
+class HeightOffset:
+    """A smooth offset of the centre-of-mass height target toward a goal (m, at most 0): a critically damped second-order
+    follower (natural frequency omega_per_s) whose acceleration is bounded by acc_mps2 both ways, so the reference is continuous
+    in position and speed whatever the goal does."""
+
+    def __init__(self, omega_per_s, acc_mps2):
+        self.w, self.a_max = float(omega_per_s), float(acc_mps2)
+        self.z, self.v, self.a = 0.0, 0.0, 0.0
+
+    def update(self, goal, dt) -> tuple:
+        a = self.w * self.w * (float(goal) - self.z) - 2.0 * self.w * self.v
+        a = min(self.a_max, max(-self.a_max, a))
+        self.z += self.v * dt + 0.5 * a * dt * dt
+        self.v += a * dt
+        self.a = a
+        return self.z, self.v, self.a
+
+
 class DCMBalance:
     """params: dcm_gain_per_s (k), cop_margin_m (the shrink of the support polygon the desired centre of pressure is clipped to)."""
 
     def __init__(self, params, g):
         self.k = float(params["dcm_gain_per_s"])
         self.margin = float(params["dcm_cop_margin_m"])
+        self.ray = bool(params.get("dcm_clip_along_ray", False))
         self.g = float(g)
         self.last = {}
 
@@ -81,7 +151,7 @@ class DCMBalance:
         w = self.omega(com[2] - floor_z)
         xi = com[:2] + com_vel[:2] / w
         p = xi + (self.k / w) * (xi - np.asarray(xi_ref[:2]))
-        p_clip = clip_to_polygon(p, support_hull)
+        p_clip = clip_along_ray(xi, p, support_hull) if self.ray else clip_to_polygon(p, support_hull)
         self.last = {"xi": xi, "cop_wanted": p, "cop": p_clip, "omega": w}
         return w * w * (com[:2] - p_clip)
 
