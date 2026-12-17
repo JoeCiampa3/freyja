@@ -248,6 +248,42 @@ def test_g8_a_changed_input_marks_the_file_stale_by_its_inputs_hash(doc, tmp_pat
     assert sd.SKIN in said[0] and "stale" in said[0]
 
 
+TRACE = r"""
+import builtins, io, json, sys, pathlib
+root = pathlib.Path(sys.argv[1]).resolve()
+seen = set()
+_open = builtins.open
+def traced(f, *a, **k):
+    seen.add(str(f))
+    return _open(f, *a, **k)
+builtins.open = io.open = traced
+sys.path.insert(0, str(root / "tools"))
+from skeleton import spine_model as sm, spine_machine as smc, spine_diff as sd
+model = sm.load(root)
+smc.hold_cases(root)
+smc.machine_angles(model, {"fe": 20.0, "lb": 10.0, "ar": 5.0}, None, root)
+sd.poses(model, root)
+if (root / sm.DISCS).exists():
+    sm.build(root)
+    sd.housing_fit(root)
+files = {pathlib.Path(p).resolve() for p in seen} | {pathlib.Path(m.__file__).resolve() for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
+print(json.dumps(sorted(p.relative_to(root).as_posix() for p in files if p.is_relative_to(root / "experiments"))))
+"""
+
+
+def test_g8_every_round_2_and_3_file_the_builds_read_or_import_is_hashed(doc, tmp_path):
+    """A fresh process runs the builds' round 3 calls with open() traced and lists every file under experiments/ it read or imported: each
+    must be in spine_model.json's or spine_diff.json's input_files, or a change to it would not mark the files stale."""
+    import subprocess
+    (tmp_path / "trace.py").write_text(TRACE, encoding="utf-8")
+    p = subprocess.run([sys.executable, str(tmp_path / "trace.py"), str(ROOT)], capture_output=True, text=True, timeout=600)
+    assert p.returncode == 0, p.stderr[-2000:]
+    read = json.loads(p.stdout.strip().splitlines()[-1])
+    assert len(read) >= 15, read
+    hashed = set(sm.load(ROOT)["input_files"]) | set(doc["input_files"])
+    assert [f for f in read if f not in hashed] == []
+
+
 def test_fy_skeleton_spine_diff_check_is_wired():
     from skeleton import cli
     said = []

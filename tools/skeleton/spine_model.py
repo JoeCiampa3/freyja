@@ -43,8 +43,11 @@ TWIST = f"{R3}/data/twist_choice.json"
 DETAIL = f"{R3}/data/detail.json"
 DISCS = "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj"
 COLUMN = "data/skeleton/spine_column.json"
-CODE_INPUTS = [f"{R3_SCRIPTS}/springlib.py", f"{R3_SCRIPTS}/build_spring_model.py", f"{R3_SCRIPTS}/lead_column.py",
-               f"{R2_SCRIPTS}/column.py", f"{R2_SCRIPTS}/spinelib.py", f"{R2_SCRIPTS}/levels.py"]
+CODE_INPUTS = [f"{R3_SCRIPTS}/springlib.py", f"{R3_SCRIPTS}/build_spring_model.py", f"{R3_SCRIPTS}/lead_column.py", f"{R3_SCRIPTS}/meshlib.py",
+               f"{R3_SCRIPTS}/r2path.py", f"{R2_SCRIPTS}/column.py", f"{R2_SCRIPTS}/spinelib.py", f"{R2_SCRIPTS}/levels.py",
+               f"{R2_SCRIPTS}/leadcheck.py"]
+# the round 2 files round 3's solver reads when it builds the column (tests/test_spine_diff.py traces the reads)
+SOLVER_DATA = [f"{R3}/r2/package/data/{n}.json" for n in ("leadcheck", "levels", "reversal", "targets")] + [f"{R3}/r2/inputs/spine_articulation.json"]
 
 VERTEBRAE = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5"]
 BASE = "pelvis"
@@ -276,7 +279,7 @@ def build(root=REPO) -> dict:
     cl = {x["level"]: x for x in col["levels"]}
     verts = [{"name": v, "body_centre_mm": _vec(cl[v]["body_centre_mm"]), "spinous_tip_mm": _vec(cl[v]["spinous_tip"]["mm"]),
               "rest": "the fitted position (identity at zero bend)"} for v in VERTEBRAE]
-    files = [ROM, TWIST, DETAIL, DISCS, COLUMN] + CODE_INPUTS
+    files = [ROM, TWIST, DETAIL, DISCS, COLUMN] + CODE_INPUTS + SOLVER_DATA
     input_files = {k: _sha12(root / k) for k in sorted(files)}
     inputs = hashlib.sha256("".join(f"{k} {v}\n" for k, v in input_files.items()).encode()).hexdigest()[:12]
     return {
