@@ -160,6 +160,30 @@ T5_JS = r"""
     R.heat = [V.state.heat, V.last.drawn.skinM];
     for (const b of main.querySelectorAll("[aria-label=Variant] button")) { b.click(); R["show_" + b.dataset.v] = [V.state.show, V.last.drawn.skinH, V.last.drawn.skinM]; }
     main.querySelector("input[data-toggle=bones]").click(); R.bonesOff = V.state.bones;
+    // the spring sets (memo 130, decision 2): the page's solver per set over the table, and the picker
+    R.sets = {};
+    for (const k of M.machine.solver.order) R.sets[k] = DF.poses.map((p) => { const m = MATH.machineAngles(M, S, p.total_deg, p.loads, k); return { machine: m.angles || null, info: m.info || null }; });
+    R.springs = [...main.querySelectorAll("[aria-label=Springs] button")].map((b) => [b.dataset.v, b.textContent, b.title]);
+    R.springsAtStart = V.state.springs;
+    main.querySelector("[aria-label=Springs] button[data-v=couple]").click();
+    const hl = DF.poses.find((x) => x.name === "hang lean 60"); V.set(hl.total_deg, hl.loads, hl.name);
+    R.couple = { springs: V.state.springs, stats: V.last.stats, text: main.querySelector(".spine-readout").textContent,
+      pressed: [...main.querySelectorAll("[aria-label=Springs] button")].map((b) => b.getAttribute("aria-pressed")) };
+    // reset (memo 130, Joe's ii): the pose and the camera back to the start; the display choices kept
+    const sel2 = main.querySelector("select.spine-pose");
+    V.set({ fe: 20, lb: 5, ar: 10 }, null, null); main.querySelector("[aria-label=Camera] button[data-v=side]").click();
+    V.canvas.dispatchEvent(new WheelEvent("wheel", { deltaY: 100, bubbles: true, cancelable: true }));
+    R.zoomed = V.camera().dist;
+    main.querySelector("button[data-action=reset]").click();
+    R.reset = [V.state.fe, V.state.lb, V.state.ar, V.state.loads, V.state.poseName, sel2.value, V.state.cam, V.state.springs, V.state.heat, V.state.show];
+    R.resetCam = V.camera();
+    R.resetLabel = main.querySelector("button[data-action=reset]").textContent;
+    V.set({ fe: 20, lb: 5, ar: 10 }, null, null); main.querySelector("[aria-label=Camera] button[data-v=front]").click();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "0", bubbles: true, cancelable: true }));
+    R.resetKey = [V.state.fe, V.state.lb, V.state.ar, V.state.cam];
+    V.set({ fe: 20, lb: 0, ar: 0 }, null, null); sel2.focus();
+    sel2.dispatchEvent(new KeyboardEvent("keydown", { key: "0", bubbles: true, cancelable: true }));
+    R.typing = V.state.fe; sel2.blur();
     R.banners = [...main.querySelectorAll(".banner")].map((b) => b.textContent);
     R.canvas = !!(V.canvas && V.canvas.width > 0);
     R.ok = true;
@@ -256,6 +280,51 @@ def test_g9_the_controls_are_there_and_drive_the_view(t5):
     assert t5["show_both"][0] == "both"
     assert t5["bonesOff"] is False
     assert t5["canvas"]
+
+
+def _set_row(p, k):
+    return p if k == "off" else p["springs"][k]
+
+
+def test_g3_in_the_page_for_every_spring_set_within_0_05_deg(t5):
+    order = DIFF["spring_sets"]["order"]
+    assert list(t5["sets"]) == order == list(smc.SETS)
+    for k in order:
+        worst = 0.0
+        for got, want in zip(t5["sets"][k], DIFF["poses"]):
+            w = _set_row(want, k)["machine"]
+            for L in sm.LEVELS:
+                for a in sm.AXES:
+                    worst = max(worst, abs(got["machine"][L][a] - w["angles_deg"][L][a]))
+            for a in ("fe", "lb"):
+                assert got["info"][a]["reachable"] == w["reachable"][a], (k, want["name"], a)
+        assert worst <= G3_DEG, (k, worst)
+
+
+def test_the_spring_picker_switches_the_machine_and_the_numbers_follow(t5):
+    assert [s[:2] for s in t5["springs"]] == [["off", "None"], ["stock", "Stock"], ["couple", "Balanced"], ["ring", "Ring"]]
+    assert [s[2] for s in t5["springs"]] == [DIFF["spring_sets"]["labels"][k] for k in smc.SETS]
+    assert t5["springsAtStart"] == "off"
+    c = t5["couple"]
+    assert c["springs"] == "couple" and c["pressed"] == ["false", "false", "true", "false"]
+    want = next(p for p in DIFF["poses"] if p["name"] == "hang lean 60")["springs"]["couple"]["difference"]["skin"]
+    for r in ("back", "waist", "front"):
+        assert c["stats"][r]["max_mm"] == pytest.approx(want[r]["max_mm"], abs=0.01), r
+    assert DIFF["spring_sets"]["labels"]["couple"] in c["text"]
+
+
+def test_reset_puts_the_pose_and_the_camera_back_and_keeps_the_display_choices(t5):
+    assert t5["zoomed"] > 2800
+    assert t5["reset"] == [0, 0, 0, None, "upright", "", "back", "couple", True, "both"]
+    assert t5["resetCam"] == {"az": pytest.approx(3.141592653589793), "el": 0.05, "dist": 2800}
+    assert "0" in t5["resetLabel"]
+    assert t5["resetKey"] == [0, 0, 0, "back"]
+    assert t5["typing"] == 20, "the 0 key in a form field is not the reset"
+
+
+def test_the_keys_list_names_the_spines_reset_key():
+    text = (REPO / "tools/ui/static/index.html").read_text(encoding="utf-8")
+    assert "<tr><td><kbd>0</kbd></td><td>Spine: upright again, camera behind</td></tr>" in text
 
 
 def test_g10_the_pane_does_not_load_the_sim_pane_or_the_body_page():

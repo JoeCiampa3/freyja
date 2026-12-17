@@ -3,9 +3,11 @@
  *
  * - Human: every level T1/2 .. L5/S1 turns total x its rom.json whole-spine share about its disc centre; a total past what the ranges
  *   allow is refused with the model's message, never clipped (the human is then not drawn).
- * - Machine (memo 124's V1 column, no springs): T1 .. T8 one rigid block, T8/9 twists about the twist axis, T9/10 .. L5/S1 bend as round
- *   3's own JS port of the solver gives (/api/ui/spine/solver.js, build_spring_model.SOLVER_JS verbatim) on spine_model.json's solver
- *   inputs; a total past the stops is shown at the furthest total the column reaches, and the pane says so.
+ * - Machine (memo 124's V1 column): T1 .. T8 one rigid block, T8/9 twists about the twist axis, T9/10 .. L5/S1 bend as round 3's own JS
+ *   port of the solver gives (/api/ui/spine/solver.js, build_spring_model.SOLVER_JS verbatim) on spine_model.json's solver inputs for the
+ *   chosen spring set (round 3's presets: none, the default and the brief's machine; stock; balanced; round 2's ring; memo 130b); a total
+ *   past the stops is shown at the furthest total the column reaches, and the pane says so.
+ * - Reset (the button, or the key 0 outside a form field): the pose upright and the camera behind; what is shown stays.
  * - The skin: the workbench body mesh, linear blend skinning with spine_skin.json's one weight set for both; the heat map colours the
  *   machine's skin by its distance from the human's (0, 3, 10, 30, 100 mm); the back, waist and front numbers use spine_diff.json's regions.
  * - The bones: the fitted meshes from the gitignored folders (/api/ui/spine/bones), each riding its spine bone; the 6905 housing marker on
@@ -143,7 +145,7 @@
     const side = h("div", { class: "spine-side" });
     const viewer = h("div", { class: "spine-viewer" });
     const readout = h("div", { class: "spine-readout small" });
-    add(main, U.section("sec-pane sec-spine", U.pageHead("Spine", "the human spine and the V1 column with no springs, under the skin"),
+    add(main, U.section("sec-pane sec-spine", U.pageHead("Spine", "the human spine and the V1 column with round 3's spring sets, under the skin"),
       h("div", { class: "spine-body" }, side, h("div", { class: "spine-right" }, banners, viewer, readout))));
     const note = (text, info) => add(banners, U.banner(text, info));
     const view = { ready: false, state: null, last: null, errors: [] };
@@ -167,7 +169,9 @@
 
     /* -- state and controls */
     const lim = M.human.limits_deg, tw = M.machine.twist.range_each_way_deg;
-    const st = { fe: 0, lb: 0, ar: 0, loads: null, poseName: "upright", show: "both", skin: true, bones: true, heat: false, cam: "back" };
+    const sol = M.machine.solver;
+    const st = { fe: 0, lb: 0, ar: 0, loads: null, poseName: "upright", show: "both", skin: true, bones: true, heat: false, cam: "back", springs: sol.default };
+    const START = { fe: 0, lb: 0, ar: 0, loads: null, poseName: "upright", cam: "back" }; // what reset puts back; the display choices stay
     view.state = st;
     const poses = DF ? DF.poses : [];
     const sel = h("select", { class: "spine-pose", "aria-label": "Load case" }, h("option", { value: "" }, "none: the drive alone"),
@@ -186,13 +190,17 @@
       if (!p) { st.loads = null; st.poseName = null; } else { st.fe = p.total_deg.fe; st.lb = p.total_deg.lb; st.ar = p.total_deg.ar; st.loads = p.loads; st.poseName = p.name; }
       update();
     });
-    const radio = (name, opts, key) => h("div", { class: "spine-seg", role: "radiogroup", "aria-label": name }, opts.map(([v, t]) => {
-      const b = h("button", { type: "button", "data-v": v, "aria-pressed": String(st[key] === v) }, t);
+    const radio = (name, opts, key) => h("div", { class: "spine-seg", role: "radiogroup", "aria-label": name, "data-key": key }, opts.map(([v, t, title]) => {
+      const b = h("button", { type: "button", "data-v": v, "aria-pressed": String(st[key] === v), title: title || null }, t);
       b.addEventListener("click", () => { st[key] = v; update(); });
       return b;
     }));
     const toggle = (key, label) => { const c = h("input", { type: "checkbox", "data-toggle": key }); c.checked = st[key]; c.addEventListener("change", () => { st[key] = c.checked; update(); }); return h("label", { class: "spine-toggle" }, c, " " + label); };
-    add(side, h("h3", null, "Pose"), sliders.map((s) => s.row), h("label", { class: "spine-slider" }, h("span", null, "Load case"), sel),
+    const SHORT = { off: "None", stock: "Stock", couple: "Balanced", ring: "Ring" };
+    const resetBtn = h("button", { type: "button", class: "spine-reset", "data-action": "reset", title: "The pose upright and the camera behind (key 0); what is shown stays" }, "Reset pose (0)");
+    resetBtn.addEventListener("click", () => reset());
+    add(side, h("h3", null, "Pose"), sliders.map((s) => s.row), h("label", { class: "spine-slider" }, h("span", null, "Load case"), sel), resetBtn,
+      h("h3", null, "Machine springs"), radio("Springs", sol.order.map((k) => [k, SHORT[k] || k, sol.sets[k].label]), "springs"),
       h("h3", null, "Show"), radio("Variant", [["human", "Human"], ["machine", "Machine"], ["both", "Both"]], "show"),
       toggle("skin", "Skin"), toggle("bones", "Bones"), toggle("heat", "Skin difference (heat map)"),
       h("h3", null, "View"), radio("Camera", [["back", "Back"], ["side", "Side"], ["front", "Front"], ["three", "¾"]], "cam"),
@@ -262,10 +270,10 @@
     function draw() { placeCamera(); renderer.render(scene, camera); }
     function update() {
       for (const s of sliders) { s.inp.value = st[s.key]; s.num.textContent = (+st[s.key]).toFixed(1); }
-      for (const b of side.querySelectorAll(".spine-seg button")) { const g = b.parentNode.getAttribute("aria-label"); b.setAttribute("aria-pressed", String((g === "Variant" ? st.show : st.cam) === b.dataset.v)); }
+      for (const b of side.querySelectorAll(".spine-seg button")) b.setAttribute("aria-pressed", String(st[b.parentNode.dataset.key] === b.dataset.v));
       if (st.cam !== lastCam) { orbit = { az: CAMS[st.cam], el: st.cam === "three" ? 0.25 : 0.05, dist: 2800 }; lastCam = st.cam; }
       const total = { fe: st.fe, lb: st.lb, ar: st.ar };
-      const hum = humanAngles(M, total), mach = machineAngles(M, S, total, st.loads);
+      const hum = humanAngles(M, total), mach = machineAngles(M, S, total, st.loads, st.springs);
       const Xh = hum.angles ? humanPose(M, hum.angles) : null, Xm = mach.angles ? machinePose(M, mach.angles) : null;
       const showH = st.show !== "machine" && Xh, showM = st.show !== "human" && Xm;
       let Vh = null, Vm = null;
@@ -289,12 +297,13 @@
       for (const m of marker) { m.visible = !!(st.bones && showM); if (Xm) m.matrix.copy(m4(Xm[m.userData.rides]).multiply(m.userData.base)); }
       draw();
       const stats = DF && Vh && Vm ? regionStats(Vm, Vh, DF.regions_vertices) : null;
-      view.last = { total, human: hum, machine: mach, stats, Xh, Xm, Vh: Vh ? Array.from(Vh) : null, Vm: Vm ? Array.from(Vm) : null, drawn: { skinH: !!(skinH && skinH.visible), skinM: !!(skinM && skinM.visible), bones: boneMeshes.human.length } };
+      view.last = { total, springs: st.springs, human: hum, machine: mach, stats, Xh, Xm, Vh: Vh ? Array.from(Vh) : null, Vm: Vm ? Array.from(Vm) : null, drawn: { skinH: !!(skinH && skinH.visible), skinM: !!(skinM && skinM.visible), bones: boneMeshes.human.length } };
       readout.replaceChildren(...summary(hum, mach, stats));
     }
     function summary(hum, mach, stats) {
       const out = [];
       const pr = (x) => (x === null || x === undefined ? "–" : x.toFixed(1));
+      out.push(h("p", null, "Machine springs: " + sol.sets[st.springs].label + "."));
       if (hum.refused) out.push(h("p", { class: "spine-bad" }, hum.refused + ". The human is not drawn."));
       if (mach.refused) out.push(h("p", { class: "spine-bad" }, mach.refused + ". The machine is not drawn."));
       if (mach.info) for (const [ax, word] of [["fe", "forward/back"], ["lb", "side"]]) {
@@ -306,7 +315,8 @@
         out.push(h("p", { class: over ? "spine-warn" : "" }, "Skin, machine against human: back max " + pr(b.max_mm) + " mm (p95 " + pr(b.p95_mm) + "), waist max " + pr(stats.waist.max_mm) + ", front max " + pr(stats.front.max_mm) + " mm" + (over ? ": over the 3 mm display threshold on the back." : ".")));
       }
       const row = DF && st.poseName ? DF.poses.find((p) => p.name === st.poseName) : null;
-      if (row) out.push(h("p", { class: "muted" }, "Pose table (" + DF.poses.length + " poses, spine_diff.json): " + row.name + ", back max " + pr(row.difference.skin.back.max_mm) + " mm, chest top " + pr(row.difference.chest_top_mm) + " mm, spinous step at T8/9 " + pr(row.machine.spinous_step_t8_t9_mm) + " mm."));
+      const blk = row && (st.springs === sol.default ? row : (row.springs || {})[st.springs]);
+      if (blk) out.push(h("p", { class: "muted" }, "Pose table (" + DF.poses.length + " poses, spine_diff.json): " + row.name + ", back max " + pr(blk.difference.skin.back.max_mm) + " mm, chest top " + pr(blk.difference.chest_top_mm) + " mm, spinous step at T8/9 " + pr(blk.machine.spinous_step_t8_t9_mm) + " mm."));
       const lv = M.levels.map((L) => L.name);
       const angle = (a, L, ax) => (a && a.angles ? a.angles[L][ax].toFixed(2) : "–");
       out.push(h("table", { class: "spine-angles" }, h("thead", null, h("tr", null, h("th", null, "level"), ["fe", "lb", "ar"].map((ax) => [h("th", null, "human " + ax), h("th", null, "machine " + ax)]))),
@@ -315,6 +325,16 @@
     }
     view.set = (total, loads, name) => { st.fe = +(total.fe || 0); st.lb = +(total.lb || 0); st.ar = +(total.ar || 0); st.loads = loads || null; st.poseName = name || null; sel.value = name ? String(poses.findIndex((p) => p.name === name)) : ""; update(); };
     view.show = (o) => { Object.assign(st, o); update(); };
+    function reset() { Object.assign(st, START); sel.value = ""; lastCam = null; update(); }
+    view.reset = reset;
+    view.camera = () => ({ az: orbit.az, el: orbit.el, dist: orbit.dist });
+    const typing = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+    const onKey = (ev) => { // a page key that removes itself once the pane is gone
+      if (!live()) { document.removeEventListener("keydown", onKey); return; }
+      if (ev.key !== "0" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented || typing(ev.target)) return;
+      ev.preventDefault(); reset();
+    };
+    document.addEventListener("keydown", onKey);
     view.canvas = renderer.domElement;
     update();
     view.ready = true;
