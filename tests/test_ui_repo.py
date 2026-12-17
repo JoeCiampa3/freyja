@@ -224,6 +224,18 @@ def test_g_af4_every_kinds_row_matches_a_tracked_file_or_is_reported():
     print("G-AF4 unmarked:", json.dumps([f["path"] for f in idx["files"] if f["kind"] == "unmarked"]))
 
 
+def test_maker_and_literature_extracts_are_imported_by_one_kinds_row():
+    """The text extracts under data/maker-extracts/ and data/literature-extracts/ (sources in each round's index.md, no manifest) are
+    imported, by one kinds-table row naming both folders; the literature folder may not be on this branch yet."""
+    rows = repo.kind_table((REPO / "CONVENTIONS.md").read_text(encoding="utf-8"))
+    want = {"data/maker-extracts/**", "data/literature-extracts/**"}
+    row = next((r for r in rows if want <= set(r["patterns"])), None)
+    assert row is not None and row["kind"] == "imported", [r["patterns"] for r in rows if any("extracts" in p for p in r["patterns"])]
+    files = {f["path"]: f for f in get(server.App(REPO, port=PORT, token="t", opener=lambda p: None), "/api/ui/index").json()["files"]}
+    extracts = [p for p in files if p.startswith(("data/maker-extracts/", "data/literature-extracts/"))]
+    assert extracts and all(files[p]["kind"] == "imported" for p in extracts), {p: files[p]["kind"] for p in extracts}
+
+
 def test_the_declared_schema_is_found_through_the_schemas_dollar_id(fx):
     files = {f["path"]: f for f in get(app_for(fx), "/api/ui/index").json()["files"]}
     assert files["notes/b.yaml"]["schema"] == "cad-binding/1" and files["notes/b.yaml"]["schema_file"] == "docs/schemas/cad-binding-1.schema.json"

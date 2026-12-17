@@ -1,0 +1,142 @@
+{
+ "schema": "agent-status/1",
+ "goal": "dg-007-spine-column-r3",
+ "title": "Third round on the spine column - posterior springs to share the bend, a two-bearing twist shaft inside the block, and the vertebra design inputs the 3D model needs",
+ "phase": "j2-awaiting-joe",
+ "placement": "cloud",
+ "models": {
+  "daedalus": "fable",
+  "athena": "sonnet"
+ },
+ "approaches": [
+  {
+   "id": "A1",
+   "title": "Spinous and transverse spring cartridges from stock springs",
+   "idea": "One two-way preloaded cartridge between spinous processes and one each side between transverse processes per level; rates from the share target.",
+   "state": "disproven",
+   "why": "Stock cartridges do not fit L2/3 to L5/S1 at any site (C9, C21 to C24); the five levels that fit give 11.07 deg / 27.9 mm against the 5.43 / 16.21 reference (C8). Custom balanced units would reach 5.1 to 5.2 deg (C10), not with stock parts.",
+   "athena": "weakened",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/claims.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Sliding leaf strip behind the column",
+   "idea": "A spring strip down the spinous row sharing the bend as a smooth curve; alone or at the junction only.",
+   "state": "abandoned",
+   "why": "Rejected on leaf strain (C29); Athena did not test it.",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/claims.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Progressive springs and load-matched levers",
+   "idea": "Modifiers on A1/A2 that attack the loaded redistribution directly.",
+   "state": "promising",
+   "why": "Load-matched levers give 4.1 deg at 1200 N on round 2's basis with continuous springs; useful only once a unit fits (C30).",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/claims.md"
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "Twist: hollow shaft with two stock deep-groove bearings in the block",
+   "idea": "Axis derived from in-vivo data and the fitted skeleton; bearings sized from loads and fitted at T7/8, T8/9, T9/10.",
+   "state": "promising",
+   "why": "Two 6805-2RS on a 25 x 16 shaft at T8/9, plus or minus 30.9 deg, hidden; static factor 1.60 on a fetch-summary rating; needs the block reshaped, so G4 as written fails (C34, C37, C39).",
+   "athena": "weakened",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/claims.md"
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "Twist: thin-section four-point ring",
+   "idea": "The scored alternative on the same axis and loads.",
+   "state": "abandoned",
+   "why": "Thin-section rings stick out 24 to 31.5 mm (C35).",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/claims.md"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "text": "Run branch: claude/project-thread-yfpwpx (the session's assigned branch; the dispatch prompt overrides the charter's exp/daedalus-<id>). Base commit: main at 9848887 with PRs 130 and 132 merged; geometry and data pinned to it. Ticket sha256 2d818dae398b matches. Literature extracts copied from origin/claude/spine-r3-literature at c08bce3.",
+   "verdict": null,
+   "links": [
+    "docs/briefs/daedalus/dg-007-spine-column-r3.md"
+   ]
+  },
+  {
+   "text": "Literature gaps stated by the PC extraction: Fujii 2007, Morita 2013, Huthwelker 2023, Luu 2021 and Pearcy, Portek and Shepherd 1984 are not in Joe's folder; the axis of axial rotation has no coordinates at any thoracic level in the folder. Inputs that needed them stay fetch-summary or unsourced.",
+   "verdict": null,
+   "links": [
+    "experiments/dg-007-spine-column-r3/inputs/literature/index.md"
+   ]
+  },
+  {
+   "text": "P1: posterior springs at round 2's stiffness need 144 to 1031 N/mm and carry 0.9 to 1.6 kN each at full forward bend; lumbar spinous gaps are 3.4 to 5.4 mm against 5 to 10 mm of travel. Round 2's two-joint moment line must not be extrapolated above the thoracolumbar joint (it grows with height).",
+   "verdict": null,
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/data/p1_explore.json"
+   ]
+  },
+  {
+   "text": "Part A not met: no stock spring set fits L2/3 to L5/S1. Buildable today at hang lean 60: no springs 14.01 deg / 37.2 mm; stock springs that fit 11.07 deg / 27.9 mm; memo 121 reference 5.43 deg / 16.21 mm assumed a ring that does not fit.",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-007-spine-column-r3/report.md"
+   ]
+  },
+  {
+   "text": "Twist joint at T8/9: two 6805-2RS 45 mm apart, plus or minus 30.9 deg, static factor 1.60 against 1.5 on a fetch-summary rating; hidden 37 mm under the skin; needs the block reshaped (G4 as written fails); 26.8 mm spinous step at full twist.",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/twist-fit/README.md"
+   ]
+  },
+  {
+   "text": "Pivot seats moved 0 to 1.75 mm fit 9 of 9 levels with the 0.57 lever ratio held; standing squeeze 2941 N. Open: tendon bosses up to 17.9 mm outside bone, stop pads overlap back bosses at 8 of 9 levels, 5 tube mouths lack flare room.",
+   "verdict": "untested",
+   "links": [
+    "experiments/dg-007-spine-column-r3/package/spine-design-spec.md"
+   ]
+  },
+  {
+   "text": "Referee: round 2 gave 29 upheld, 12 weakened, 0 refuted, 36 untested; loop stopped on budget (P2 plus P3 417 of 360 min).",
+   "verdict": null,
+   "links": [
+    "experiments/dg-007-spine-column-r3/reviews/review-2.md"
+   ]
+  }
+ ],
+ "questions": [
+  "Model the settled parts now (block with T8/9 twist joint, vertebra with pivot), with plate tabs reserved for a sharing element?",
+  "Rescue the sharing with a short round 4 on custom balanced units and links between levels, accept 11 deg / 28 mm for V1, or reduce the lumbar range?",
+  "Accept the reshaped block at T8/9 and the 26.8 mm spinous step at full twist?",
+  "Keep V1 junction forward-back ranges, or raise them to White and Panjabi's?",
+  "Run a PC job to fetch maker sheets (6805 rating, PET-P and UHMW limits, spring catalogues, prices)?"
+ ],
+ "rounds": 2,
+ "clock": {
+  "p1-explore": {
+   "minutes": 35,
+   "turns": 0
+  },
+  "p2-execute": {
+   "minutes": 255,
+   "turns": 0
+  },
+  "p3-review": {
+   "minutes": 162,
+   "turns": 0
+  }
+ },
+ "updated_commit": "ab0ba5f0dc4e"
+}

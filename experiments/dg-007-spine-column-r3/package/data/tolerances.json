@@ -1,0 +1,1288 @@
+{
+ "capability": {
+  "classes": {
+   "bore_dia": {
+    "after_mm": 0.015,
+    "now_mm": 0.03,
+    "step": "adr-0022 T3 bores (D7)"
+   },
+   "bore_roundness": {
+    "after_mm": 0.01,
+    "now_mm": 0.02,
+    "step": "adr-0022 T3 bores (D7)"
+   },
+   "bought_sheet_thickness": {
+    "after_mm": null,
+    "now_mm": null,
+    "step": "sheet thickness tolerance as bought: unsourced"
+   },
+   "coaxial_across_flip": {
+    "after_mm": 0.05,
+    "now_mm": null,
+    "step": "adr-0022 T3 coaxiality across a flip (D7)"
+   },
+   "coaxial_one_setup": {
+    "after_mm": 0.02,
+    "now_mm": 0.04,
+    "step": "adr-0022 T3 bores (D7)"
+   },
+   "flatness_per_100": {
+    "after_mm": 0.025,
+    "now_mm": 0.05,
+    "step": "adr-0022 T2 flatness (D6)"
+   },
+   "position_between_setups": {
+    "after_mm": 0.05,
+    "now_mm": 0.1,
+    "step": "adr-0022 T3 coaxiality across a flip (D7)"
+   },
+   "position_one_setup": {
+    "after_mm": 0.025,
+    "now_mm": 0.05,
+    "step": "adr-0022 T1 axes (D5)"
+   },
+   "print_dimension": {
+    "after_mm": 0.2,
+    "now_mm": null,
+    "step": "rm.v1-printing-qualified (adr-0021 D5b)"
+   },
+   "reamed_h7_3_5": {
+    "after_mm": 0.0,
+    "now_mm": 0.0,
+    "step": "adr-0022 T3 reamed 3 and 5 H7 (D7)"
+   },
+   "sphere_form": {
+    "after_mm": 0.025,
+    "now_mm": 0.05,
+    "step": "adr-0022 T1 axes (D5)"
+   },
+   "turned_od": {
+    "after_mm": null,
+    "now_mm": null,
+    "step": "no lathe (adr-0021 D3b); no grinding (shop.not_available)"
+   },
+   "undercut_needs_tool": {
+    "after_mm": null,
+    "now_mm": null,
+    "step": "tool not on the list (materials.json shop.machines.tooling)"
+   },
+   "wall_thickness": {
+    "after_mm": 0.05,
+    "now_mm": 0.1,
+    "step": "adr-0022 T4 cut test (D8)"
+   }
+  },
+  "sources": {
+   "after": "materials.json shop.qualification_thresholds_adr0022",
+   "derived": "wall_thickness now = 2 x the T4 wall threshold and coaxial_one_setup now = 2 x the T3 threshold (adr-0022 D1: thresholds are half the bands) [derived]; sphere_form = position in one setup (shop-capability.md: form error comes from the machine's position)",
+   "now": "materials.json shop.capability_assumed_now (adr-0024 D2)"
+  }
+ },
+ "g1": [
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "L1/2 fe: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "L1/2 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "L2/3 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "L3/4 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "L4/5 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T10/11 fe: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T10/11 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T11/12 fe: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T11/12 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T12/L1 fe: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T12/L1 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T9/10 fe: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "5 spring units",
+   "part": "T9/10 lb: cartridge body parts (tube, 2 washers, 2 caps, 2 eyes)",
+   "process": "milled on the DMC2 (tube from bought 6061 tube stock, ring grooves by slot cutter)",
+   "route": "DMC2",
+   "tolerance_rows": 4,
+   "waits_on": [
+    "adr-0022 T3 coaxiality across a flip (D7)",
+    "tooling to buy: a slot (keyseat) cutter"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "bearing sleeve (housing insert in the block), OD 43, two 37 mm seats, stop faces",
+   "process": "milled on the DMC2 (seats interpolated)",
+   "route": "DMC2",
+   "tolerance_rows": 3,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)",
+    "adr-0022 T3 coaxiality across a flip (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "centre tube 16 x 13 mm, cut to length and faced",
+   "process": "bought stock cut to length (faced on the DMC2)",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [
+    "cup pocket depth (pivot height)"
+   ],
+   "g1": "FAIL",
+   "group": "1 pivots (per level)",
+   "part": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)",
+   "process": "milled on the DMC2 (pocket interpolated)",
+   "route": "DMC2",
+   "tolerance_rows": 5,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)",
+    "adr-0022 T4 cut test (D8)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "cup, 3 mm wall",
+   "process": "milled on the DMC2 (4 mm ball mill)",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "dome with its end plate (5 mm 6061-T6 plate, sphere r_p 11.5 to 12 mm, 14 mm bore)",
+   "process": "milled on the DMC2 (3D contour, 4 mm ball; plate faced both sides)",
+   "route": "DMC2",
+   "tolerance_rows": 5,
+   "waits_on": [
+    "adr-0022 T1 axes (D5)",
+    "adr-0022 T4 cut test (D8)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "drive hub (interface to Harmonia's gear, pulley or lever), on the shaft-top flats, bolt circle",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "facet stop face backing, 6061, 10 x 10 x 2 mm (anti-twist of the column below), pair per level",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "1 pivots (per level)",
+   "part": "facet stop pad, UHMW-PE 10 x 10 x 2 mm, replaceable (anti-twist of the column below), pair per level",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "flexion strap (cable or webbing with crimps)",
+   "process": "bought stock cut to length, crimped by hand",
+   "route": "hand assembly (crimp, proof-load)",
+   "tolerance_rows": 0,
+   "waits_on": []
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "lower clamp and flange (shaft foot to the lower piece), split clamp on the shaft flats",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "printed vertebra T10..L5 (100 % infill)",
+   "process": "printed (FDM, Neptune 4 Plus)",
+   "route": "printer",
+   "tolerance_rows": 3,
+   "waits_on": [
+    "rm.v1-press-fits (adr-0024 D3b, D8: press fits wait)",
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "screwed bearing cover (clamps the lower outer ring)",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "side strap (cable or webbing with crimps)",
+   "process": "bought stock cut to length, crimped by hand",
+   "route": "hand assembly (crimp, proof-load)",
+   "tolerance_rows": 0,
+   "waits_on": []
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "2 vertebrae and core",
+   "part": "spool tube section at T10 and T11 (milled in one piece with that vertebra's dome and cup plates)",
+   "process": "milled on the DMC2 from bar, with the plates",
+   "route": "DMC2",
+   "tolerance_rows": 0,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "stop collar with lug, clamped on the shaft top",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 2,
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "stop pad backing (strap anchor, spinous stop, two side anchors)",
+   "process": "milled on the DMC2",
+   "route": "DMC2",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "3 stops",
+   "part": "stop pad, UHMW-PE, replaceable",
+   "process": "cut from bought sheet, faced to thickness on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  },
+  {
+   "failing_features": [],
+   "g1": "pass",
+   "group": "6 twist joint",
+   "part": "twist stop pad, UHMW-PE d 14.6 x 2 mm, on the sleeve's stop faces (each way)",
+   "process": "cut from bought sheet, faced on the DMC2",
+   "route": "DMC2 (facing)",
+   "tolerance_rows": 1,
+   "waits_on": [
+    "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part"
+   ]
+  }
+ ],
+ "gate": {
+  "criterion": "every custom part, and every bought part Joe machines, has a route on Joe's equipment (adr-0021) and each critical feature holds now, after a named adr-0022 step, or with an in-house remedy (bom.py R3, R4)",
+  "cup_pocket_depth": {
+   "after_qualification_mm": 0.025,
+   "band_status_in_detail_json": "guess",
+   "class": "position_one_setup",
+   "feature": "cup pocket depth (pivot height)",
+   "g1_result_at_pm_0.02": "FAIL",
+   "g1_result_at_pm_0.05": "pass",
+   "note": "G1 fails on a guessed tolerance: the +/-0.02 mm pocket depth band is 'guess' in detail.json (tolerances[cup seat]); at +/-0.02 G1 is FAIL, at +/-0.05 it is pass (one setup holds +/-0.025 mm after adr-0022 T1 axes (D5), +/-0.05 now)",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "shop_now_mm": 0.05,
+   "verdict_at_pm_0.02": "cannot hold",
+   "verdict_at_pm_0.05": "holds"
+  },
+  "design_change_remedies": [
+   "cup plate with rim: cup pocket depth (pivot height): design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part"
+  ],
+  "failing": [
+   {
+    "features": [
+     "cup pocket depth (pivot height)"
+    ],
+    "part": "cup plate with rim (5 mm 6061-T6; S1 anchor plate at L5/S1)"
+   }
+  ],
+  "parts_checked": 31,
+  "parts_pass": 30,
+  "qualifications_needed": [
+   "adr-0022 T1 axes (D5)",
+   "adr-0022 T3 bores (D7)",
+   "adr-0022 T3 coaxiality across a flip (D7)",
+   "adr-0022 T4 cut test (D8)",
+   "rm.v1-dmc2-qualified (adr-0022 T0-T4) before a functional part",
+   "rm.v1-press-fits (adr-0024 D3b, D8: press fits wait)",
+   "rm.v1-printing-qualified (adr-0021 D5b)",
+   "tooling to buy: a slot (keyseat) cutter"
+  ],
+  "result": "FAIL",
+  "result_if_design_change_remedies_accepted": "pass",
+  "rows": 40,
+  "rows_waiting_on_qualification": 14
+ },
+ "generated_by": "experiments/dg-007-spine-column-r3/package/scripts/bom.py",
+ "rows": [
+  {
+   "after_qualification_mm": 0.025,
+   "class": "sphere_form",
+   "feature": "sphere radius as drawn",
+   "g1_ok": true,
+   "need": "r_p -0.00/-0.03 mm, form 0.02 mm",
+   "need_half_band_mm": 0.015,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": "cut the cup to the measured dome (select-fit pair, row below); the per-part band is then not needed",
+   "remedy_class": "sphere_form",
+   "remedy_in_house": true,
+   "remedy_need_half_band_mm": 0.02747,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[0]",
+   "verdict": "holds with the remedy after adr-0022 T1 axes (D5)",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ],
+   "why": "detail.json tolerances[dome]: band 0.03 mm"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "sphere_form",
+   "feature": "radial mismatch dr = cup radius - dome radius",
+   "g1_ok": true,
+   "need": "0 <= dr <= 0.110 mm",
+   "need_half_band_mm": 0.05495,
+   "part": "dome and cup, as a pair",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[0], [1]",
+   "verdict": "holds after adr-0022 T1 axes (D5) (cup cut to the measured dome)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ],
+   "why": "detail.json tolerances[0].numbers.dr_max_mm = 0.1099; target dr at mid-band 0.055. Capability = the sum of two parts' sphere errors (twice the one-part band). Measuring: the dome across its equator with the micrometer (0.00005 in = 0.0013 mm, under a tenth of the band, 0.011 mm, adr-0024 D8); the shop cannot gauge the cup's radius, so check its contact by bluing against the measured dome"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "sphere_form",
+   "feature": "sphere radius as drawn",
+   "g1_ok": true,
+   "need": "r_p +0.00/+0.05 mm (with the dome's band: 0 <= dr <= 0.08 mm)",
+   "need_half_band_mm": 0.025,
+   "part": "cup",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[1]",
+   "verdict": "holds after adr-0022 T1 axes (D5)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T1 axes (D5)"
+   ],
+   "why": "detail.json tolerances[cup]: band 0.05 mm"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "cup pocket diameter",
+   "g1_ok": true,
+   "need": "pocket +0.02/+0.05 mm over the cup OD",
+   "need_half_band_mm": 0.015,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "detail.json tolerances[2]",
+   "verdict": "holds after adr-0022 T3 bores (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ],
+   "why": "detail.json tolerances[cup seat]: +0.02/+0.05 is a 0.03 band; no radial preload on the plastic"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "position_one_setup",
+   "feature": "cup pocket depth (pivot height)",
+   "g1_ok": false,
+   "need": "+/-0.02 mm",
+   "need_half_band_mm": 0.02,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": "design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part",
+   "remedy_in_house": false,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[2]",
+   "verdict": "cannot hold in house: design change: widen to +/-0.05 mm (detail.json calls +/-0.02 a guess and says depth moves only the second-order path term); or measure the pocket and face the cup's back to suit, which still needs +/-0.02 on one part",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [],
+   "why": "detail.json tolerances[cup seat] (status: guess); depth moves the pivot height, a second-order path term (same row)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "wall_thickness",
+   "feature": "plate thickness",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T4 cut test (D8)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds after adr-0022 T4 cut test (D8)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T4 cut test (D8)"
+   ],
+   "why": "detail.json tolerances[end plates]: stress goes as 1/t^2"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "flatness_per_100",
+   "feature": "plate flatness",
+   "g1_ok": true,
+   "need": "0.02 mm over about 26 mm",
+   "need_half_band_mm": 0.02,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T2 flatness (D6)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.01314,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[end plates]; band scaled with length over 100 mm, floor 0.01 mm [design]"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "dowel holes 3 mm (plate to vertebra)",
+   "g1_ok": true,
+   "need": "3 H7 reamed",
+   "need_half_band_mm": 0.0,
+   "part": "dome with its end plate",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "adr-0024 D5: two dowels per interface"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "wall_thickness",
+   "feature": "plate thickness",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T4 cut test (D8)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds after adr-0022 T4 cut test (D8)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T4 cut test (D8)"
+   ],
+   "why": "detail.json tolerances[end plates]: stress goes as 1/t^2"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "flatness_per_100",
+   "feature": "plate flatness",
+   "g1_ok": true,
+   "need": "0.02 mm over about 26 mm",
+   "need_half_band_mm": 0.02,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T2 flatness (D6)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.01314,
+   "source": "detail.json tolerances[5]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[end plates]; band scaled with length over 100 mm, floor 0.01 mm [design]"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "dowel holes 3 mm (plate to vertebra)",
+   "g1_ok": true,
+   "need": "3 H7 reamed",
+   "need_half_band_mm": 0.0,
+   "part": "cup plate with rim",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "adr-0024 D5: two dowels per interface"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "length",
+   "g1_ok": true,
+   "need": "+/-0.1 mm",
+   "need_half_band_mm": 0.1,
+   "part": "centre tube 16 x 13 (bought stock, faced)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "detail.json tolerances[4]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[centre tube]: 614 N of preload per 0.1 mm, taken out by the adjusters"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "flatness_per_100",
+   "feature": "end faces parallel",
+   "g1_ok": true,
+   "need": "0.02 mm over 16 mm",
+   "need_half_band_mm": 0.02,
+   "part": "centre tube 16 x 13 (bought stock, faced)",
+   "qualification": "adr-0022 T2 flatness (D6)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.01,
+   "source": "detail.json tolerances[4]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[centre tube]"
+  },
+  {
+   "after_qualification_mm": 0.2,
+   "class": "print_dimension",
+   "feature": "tendon tube position (lever from the pivot)",
+   "g1_ok": true,
+   "need": "+/-0.256 mm all one way (detail.json e_worst_mm)",
+   "need_half_band_mm": 0.2558,
+   "part": "printed vertebra",
+   "qualification": "rm.v1-printing-qualified (adr-0021 D5b)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": null,
+   "source": "detail.json tolerances[3]",
+   "verdict": "holds after rm.v1-printing-qualified (adr-0021 D5b)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "why": "detail.json tolerances[tendon tube positions].numbers; a lever error adds a pair mismatch e (1 + 0.57) x angle against a 0.4 mm budget"
+  },
+  {
+   "after_qualification_mm": 0.2,
+   "class": "print_dimension",
+   "feature": "bush bore in the print (press, no glue)",
+   "g1_ok": true,
+   "need": "0.1 to 0.2 mm under the bush OD: +/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "printed vertebra",
+   "qualification": "rm.v1-printing-qualified (adr-0021 D5b)",
+   "remedy": "print the bore undersize and interpolate it to size on the DMC2 (bore +/-0.03 mm)",
+   "remedy_class": "bore_dia",
+   "remedy_in_house": true,
+   "remedy_need_half_band_mm": 0.05,
+   "shop_now_mm": null,
+   "source": "detail.json tolerances[6]",
+   "verdict": "holds with the remedy",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [
+    "rm.v1-press-fits (adr-0024 D3b, D8: press fits wait)",
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "why": "detail.json tolerances[mouth bushes] (status: guess)"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "dowel holes 3 mm for the end plates",
+   "g1_ok": true,
+   "need": "3 H7",
+   "need_half_band_mm": 0.0,
+   "part": "printed vertebra",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [
+    "rm.v1-printing-qualified (adr-0021 D5b)"
+   ],
+   "why": "print undersize, ream with the 3 mm reamer on hand (adr-0024 D5)"
+  },
+  {
+   "after_qualification_mm": null,
+   "class": "bought_sheet_thickness",
+   "feature": "pad thickness",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "stop pad, UHMW-PE",
+   "qualification": "sheet thickness tolerance as bought: unsourced",
+   "remedy": "face each pad to thickness on the DMC2 (Z in one setup)",
+   "remedy_class": "position_one_setup",
+   "remedy_in_house": true,
+   "remedy_need_half_band_mm": 0.05,
+   "shop_now_mm": null,
+   "source": "detail.json tolerances[7]",
+   "verdict": "holds with the remedy",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [],
+   "why": "detail.json tolerances[stop pads]; sheet thickness tolerance as bought is unsourced, so the sheet alone is taken as not holding it"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "position_one_setup",
+   "feature": "pocket depth",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "stop pad backing",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.05,
+   "source": "detail.json tolerances[7]",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "detail.json tolerances[stop pads]"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 2.014 mm +/-25 %: +/-0.504 mm",
+   "need_half_band_mm": 0.5035,
+   "part": "cartridge for L1/2 fe, DSC 18.0x6.2x0.80 BR (19s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "L1/2 fe",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 1.104 mm +/-25 %: +/-0.276 mm",
+   "need_half_band_mm": 0.276,
+   "part": "cartridge for L1/2 lb, DSC 12.5x6.2x0.70 BR (24s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "L1/2 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 1.558 mm +/-25 %: +/-0.390 mm",
+   "need_half_band_mm": 0.3895,
+   "part": "cartridge for L2/3 lb, DSC 15.0x5.2x0.70 BR (19s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "L2/3 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 1.558 mm +/-25 %: +/-0.390 mm",
+   "need_half_band_mm": 0.3895,
+   "part": "cartridge for L3/4 lb, DSC 15.0x5.2x0.70 BR (19s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "L3/4 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 1.080 mm +/-25 %: +/-0.270 mm",
+   "need_half_band_mm": 0.27,
+   "part": "cartridge for L4/5 lb, DSC 22.5x11.2x0.60 BR (9s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "L4/5 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.492 mm +/-25 %: +/-0.123 mm",
+   "need_half_band_mm": 0.123,
+   "part": "cartridge for T10/11 fe, DSC 15.0x5.2x0.70 BR (6s x 2p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T10/11 fe",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.624 mm +/-25 %: +/-0.156 mm",
+   "need_half_band_mm": 0.156,
+   "part": "cartridge for T10/11 lb, DSC 12.5x6.2x0.50 BR (12s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T10/11 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.820 mm +/-25 %: +/-0.205 mm",
+   "need_half_band_mm": 0.205,
+   "part": "cartridge for T11/12 fe, DSC 15.0x5.2x0.70 BR (10s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T11/12 fe",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.460 mm +/-25 %: +/-0.115 mm",
+   "need_half_band_mm": 0.115,
+   "part": "cartridge for T11/12 lb, DSC 14.0x7.2x0.80 BR (10s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T11/12 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.984 mm +/-25 %: +/-0.246 mm",
+   "need_half_band_mm": 0.246,
+   "part": "cartridge for T12/L1 fe, DSC 15.0x5.2x0.70 BR (12s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T12/L1 fe",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.780 mm +/-25 %: +/-0.195 mm",
+   "need_half_band_mm": 0.195,
+   "part": "cartridge for T12/L1 lb, DSC 12.5x6.2x0.50 BR (15s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T12/L1 lb",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.520 mm +/-25 %: +/-0.130 mm",
+   "need_half_band_mm": 0.13,
+   "part": "cartridge for T9/10 fe, DSC 14.0x6.2x0.90 BR (10s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T9/10 fe",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "position_between_setups",
+   "feature": "internal length (sets the spring preload)",
+   "g1_ok": true,
+   "need": "preload 0.322 mm +/-25 %: +/-0.081 mm",
+   "need_half_band_mm": 0.0805,
+   "part": "cartridge for T9/10 lb, DSC 12.5x6.2x0.70 BR (7s x 1p)",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.1,
+   "source": "spring_set.json",
+   "unit_key": "T9/10 lb",
+   "verdict": "holds after adr-0022 T3 coaxiality across a flip (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 coaxiality across a flip (D7)"
+   ],
+   "why": "[design] preload within +/-25 %; disc preload 20 % of the life deflection (spring_room.json design_constants.disc_preload_frac), die 1.0 mm (die_preload_mm)"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "washer OD in the tube bore (guide fit)",
+   "g1_ok": true,
+   "need": "clearance 0.1 to 0.2 mm on the measured tube bore: +/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "spring cartridge washers",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "spring_room.json units",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] sliding guide, no binding over the stroke; tube bore of drawn stock is unsourced, so washers are cut to the measured bore"
+  },
+  {
+   "after_qualification_mm": null,
+   "class": "undercut_needs_tool",
+   "feature": "internal retaining-ring grooves (an undercut)",
+   "g1_ok": true,
+   "need": "DIN 472 groove width and depth",
+   "need_half_band_mm": 0.05,
+   "part": "spring cartridge tube",
+   "qualification": "tool not on the list (materials.json shop.machines.tooling)",
+   "remedy": "buy a slot (keyseat) cutter sized for the groove and interpolate it inside the tube (adr-0024 D7d); or replace the rings by a screwed end flange",
+   "remedy_in_house": true,
+   "shop_now_mm": null,
+   "source": "spring_room.json units.centring_cartridge.parts",
+   "verdict": "holds with the remedy",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [
+    "tooling to buy: a slot (keyseat) cutter"
+   ],
+   "why": "adr-0024 D7(d): no undercuts except what a slot, keyseat or chamfer cutter reaches; no slot cutter is on the tooling list"
+  },
+  {
+   "after_qualification_mm": 0.0,
+   "class": "reamed_h7_3_5",
+   "feature": "rod and pin holes 5 mm",
+   "g1_ok": true,
+   "need": "5 H7 reamed",
+   "need_half_band_mm": 0.0,
+   "part": "spring cartridge washers and eyes",
+   "qualification": "adr-0022 T3 reamed 3 and 5 H7 (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.0,
+   "source": "spring_room.json units.centring_cartridge.process",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "5 mm shoulder bolt as rod and pins (adr-0024 D5b reamer on hand)"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "bearing seats 37 mm (clearance + low-strength anaerobic retainer, adr-0024 D3a, f)",
+   "g1_ok": true,
+   "need": "37 +0.000/+0.060 mm: +/-0.030 mm",
+   "need_half_band_mm": 0.03,
+   "part": "bearing sleeve",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "twist_design.json per_level.T8/9.buildable.housing_remedy.bore_mm",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "adr-0024 D3(a): clearance fit plus retainer; interference (the maker's N7 or M7 for a rotating outer ring) waits for rm.v1-press-fits and is under the mill's band; the retainer's own clearance range is unsourced until the compound is chosen"
+  },
+  {
+   "after_qualification_mm": 0.01,
+   "class": "bore_roundness",
+   "feature": "seat roundness",
+   "g1_ok": true,
+   "need": "<= 0.016 mm (IT6 at 30 to 50 mm, unsourced recall)",
+   "need_half_band_mm": 0.016,
+   "part": "bearing sleeve",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.02,
+   "source": "unsourced",
+   "verdict": "holds after adr-0022 T3 bores (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ],
+   "why": "[design] roundness within IT6 for a ball bearing housing (recalled, unsourced)"
+  },
+  {
+   "after_qualification_mm": 0.05,
+   "class": "coaxial_across_flip",
+   "depth_needed_mm": 55.0,
+   "feature": "two seats coaxial",
+   "g1_ok": true,
+   "need": "offset <= 0.1130 mm over 45 mm (misalignment left 8.63 arcmin)",
+   "need_half_band_mm": 0.113,
+   "one_setup_reachable": false,
+   "part": "bearing sleeve",
+   "qualification": "adr-0022 T3 coaxiality across a flip (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": null,
+   "source": "twist_design.json loads_detail options shaft",
+   "verdict": "holds after adr-0022 T3 coaxiality across a flip (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 coaxiality across a flip (D7)"
+   ],
+   "why": "misalignment limit 10.0 arcmin less the shaft's own 1.3661 arcmin (twist_design.json, steel shaft); the seats are 55.0 mm apart end to end, against a 40 mm pocket reach for the 10 mm tool (adr-0024 D7c): cut from both ends (flip)"
+  },
+  {
+   "after_qualification_mm": null,
+   "bought_instead": true,
+   "class": "turned_od",
+   "feature": "bearing seats on the shaft OD",
+   "g1_ok": true,
+   "need": "25 h6 (ground)",
+   "need_half_band_mm": 0.0065,
+   "part": "hollow shaft (bought)",
+   "qualification": "no lathe (adr-0021 D3b); no grinding (shop.not_available)",
+   "remedy": "buy a precision ground hollow shaft, flats/keyways by the supplier; retained with low-strength anaerobic compound (adr-0024 D3a)",
+   "remedy_in_house": false,
+   "shop_now_mm": null,
+   "source": "adr-0021 D2a, D3b",
+   "verdict": "not made in house: bought (adr-0021 D2a); see the purchase spec",
+   "verdict_as_drawn": "cannot hold",
+   "waits_on": [],
+   "why": "needs a turned and ground OD"
+  },
+  {
+   "after_qualification_mm": 0.015,
+   "class": "bore_dia",
+   "feature": "D-bore or clamp bore on the shaft flats",
+   "g1_ok": true,
+   "need": "25 +0.01/+0.06 mm, flat +/-0.03 mm",
+   "need_half_band_mm": 0.025,
+   "part": "lower clamp, stop collar and drive hub",
+   "qualification": "adr-0022 T3 bores (D7)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.03,
+   "source": "twist_design.json drive.interface",
+   "verdict": "holds after adr-0022 T3 bores (D7)",
+   "verdict_as_drawn": "holds after",
+   "waits_on": [
+    "adr-0022 T3 bores (D7)"
+   ],
+   "why": "[design] slip fit on h6 with the flats taking the torque"
+  },
+  {
+   "after_qualification_mm": 0.025,
+   "class": "position_one_setup",
+   "feature": "bolt circle for the drive or the lower piece",
+   "g1_ok": true,
+   "need": "+/-0.05 mm",
+   "need_half_band_mm": 0.05,
+   "part": "lower clamp, stop collar and drive hub",
+   "qualification": "adr-0022 T1 axes (D5)",
+   "remedy": null,
+   "remedy_in_house": null,
+   "shop_now_mm": 0.05,
+   "source": "adr-0024 D5",
+   "verdict": "holds",
+   "verdict_as_drawn": "holds",
+   "waits_on": [],
+   "why": "[design] two dowels and screws, adr-0024 D5"
+  }
+ ],
+ "schema": "dg-007-tolerances/1"
+}

@@ -1,0 +1,6468 @@
+{
+ "column_json_used": {
+  "schema": "dg-006-column/2",
+  "variants": [
+   "B matched",
+   "B round 1 layout",
+   "D matched, bonded-formula faces, least squash",
+   "D matched, free-slip faces, least squash",
+   "D round 1 layout, free-slip faces, least closure squeeze",
+   "D_keyed matched, keyed faces, largest area",
+   "K crown (round 1 K2b, insert 2 mm forward)"
+  ]
+ },
+ "constants": {
+  "band_grid_hz": {
+   "src": "[design]",
+   "value": 0.1
+  },
+  "eta_geometric": {
+   "src": "[design] squeeze x path-curvature terms store no material strain energy",
+   "value": 0.0
+  },
+  "eta_petg": {
+   "src": "[design] printed PETG, unsourced (dispatch)",
+   "value": 0.03
+  },
+  "eta_steel_cable": {
+   "src": "[design] (ticket dispatch: steel cables about 0.01)",
+   "value": 0.01
+  },
+  "eta_steel_solid": {
+   "src": "[design] hardened steel parts and Hertz contact, same as cable (unsourced)",
+   "value": 0.01
+  },
+  "free_cable_mm": {
+   "src": "[design] targets.json r2.free_cable_mm fallback (round 1 GAP_TENDON)",
+   "value": 12.0
+  },
+  "g": {
+   "src": "standard gravity [design]",
+   "value": 9.81
+  },
+  "half_preload_factor": {
+   "src": "[design] dispatch",
+   "value": 0.5
+  },
+  "harmonics": {
+   "src": "[design] dispatch: up to the 4th",
+   "value": 4
+  },
+  "human_disc_loss_angle_deg_1hz": {
+   "src": "anatomy-dynamics.md topic 5 (S28 Table 2)",
+   "value": [
+    3.4,
+    7.7
+   ]
+  },
+  "human_l3_over_shank": {
+   "src": "anatomy-dynamics.md topic 4 (S18, derived: 0.21 barefoot, 0.30 shod)",
+   "value": [
+    0.21,
+    0.3
+   ]
+  },
+  "human_trunk_damping_nms_per_rad": {
+   "src": "anatomy-dynamics.md topic 4 (S25 extension, axial rotation)",
+   "value": [
+    33.4,
+    47.8
+   ]
+  },
+  "human_trunk_stiffness_nm_per_rad": {
+   "src": "anatomy-dynamics.md topic 4 (S25, derived)",
+   "value": 590.0
+  },
+  "impact_band_hz": {
+   "src": "anatomy-dynamics.md topic 4 (S18 12-25 Hz; S19 9-20 Hz): 9 to 25 Hz",
+   "value": [
+    9.0,
+    25.0
+   ]
+  },
+  "mass_check_kg": {
+   "src": "decisions/0049-spine-load-basis.md Context (29.3 kg above the LSJ)",
+   "value": 29.3
+  },
+  "model_xml": {
+   "src": "sim model (record 0049: mass above the LSJ 29.3 kg)",
+   "value": "sim/models/freyja.xml"
+  },
+  "petg_ez_mpa": {
+   "src": "fallback only: targets.json print.petg.e_z_mpa (round 1 sources topic 8)",
+   "value": 1087.0
+  },
+  "pivot_bone_fraction": {
+   "src": "fallback only: targets.json r2.pivot.bone_height_fraction_of_pitch [design]",
+   "value": 0.5
+  },
+  "pivot_mu": {
+   "src": "fallback only: targets.json r2.pivot.mu [placeholder until sourced]",
+   "value": 0.08
+  },
+  "pivot_r_ball_mm": {
+   "src": "fallback only: targets.json r2.pivot.r_ball_mm [placeholder]",
+   "value": 9.0
+  },
+  "pivot_washer_mm": {
+   "src": "fallback only: targets.json r2.pivot.washer_mm [design]",
+   "value": 30.0
+  },
+  "pulse_dt_s": {
+   "src": "[design] integration step",
+   "value": 5e-05
+  },
+  "pulse_ms": {
+   "src": "[design] dispatch",
+   "value": [
+    20.0,
+    50.0
+   ]
+  },
+  "pulse_window_s": {
+   "src": "[design] simulated time after the pulse starts",
+   "value": 0.5
+  },
+  "rebound_high": {
+   "src": "materials.md U1 (Gallagher rebound, 85A up to 50 %)",
+   "value": 0.5
+  },
+  "rebound_low": {
+   "src": "materials.md U1 (Gallagher rebound, 80A 30 %)",
+   "value": 0.3
+  },
+  "rebound_to_eta": {
+   "src": "materials.md topic 3 note: R ~ exp(-pi tan delta), recalled, unsourced (derived)",
+   "value": "eta = -ln(R) / pi"
+  },
+  "sensitivity_factors": {
+   "src": "[design] dispatch",
+   "value": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "steel_e_mpa": {
+   "src": "spinelib.E_STEEL",
+   "value": 210000.0
+  },
+  "steel_nu": {
+   "src": "spinelib.NU_STEEL",
+   "value": 0.3
+  },
+  "step_hz": {
+   "src": "anatomy-dynamics.md topic 4 (derived from S26)",
+   "value": 2.0
+  },
+  "strap_stop_speed_rad_s": {
+   "src": "[design] dispatch: a walking-range block angular velocity for the stop-landing energy",
+   "value": 1.4
+  },
+  "stride_hz": {
+   "src": "anatomy-dynamics.md topic 4 (derived from S26: 119 steps/min at 1.4 m/s)",
+   "value": 1.0
+  },
+  "sweep_hz": {
+   "src": "[design] dispatch",
+   "value": [
+    1.0,
+    50.0
+   ]
+  },
+  "walk_bound": {
+   "src": "[design] dispatch (reversal.json p95 as the oscillating amplitude, an upper bound)",
+   "value": "p95"
+  },
+  "wobble_amplitude_deg": {
+   "src": "[design] dispatch: Coulomb equivalent at 1 deg",
+   "value": 1.0
+  }
+ },
+ "eta_pu": {
+  "from_rebound": [
+   0.5,
+   0.3
+  ],
+  "high": 0.38324,
+  "low": 0.22064,
+  "tag": "derived/recalled: tan delta unsourced"
+ },
+ "families": {
+  "B": {
+   "family": "B",
+   "half_preload": {
+    "eta_pu_high": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 5113.8,
+       "T_band_avg": 1.0772,
+       "T_band_max": 1.1646,
+       "T_sweep_1hz": [
+        1.0002,
+        1.0009,
+        1.002,
+        1.0036,
+        1.0057,
+        1.0082,
+        1.0112,
+        1.0147,
+        1.0187,
+        1.0231,
+        1.0281,
+        1.0337,
+        1.0397,
+        1.0464,
+        1.0536,
+        1.0614,
+        1.0699,
+        1.079,
+        1.0889,
+        1.0994,
+        1.1108,
+        1.1229,
+        1.1359,
+        1.1497,
+        1.1646,
+        1.1804,
+        1.1973,
+        1.2154,
+        1.2348,
+        1.2554,
+        1.2776,
+        1.3012,
+        1.3266,
+        1.3538,
+        1.383,
+        1.4144,
+        1.4482,
+        1.4846,
+        1.524,
+        1.5666,
+        1.6128,
+        1.6632,
+        1.718,
+        1.7781,
+        1.844,
+        1.9166,
+        1.997,
+        2.0863,
+        2.1862,
+        2.2985
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 1.0,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.03,
+       "f_n_hz": 66.474,
+       "pulse_ratio": {
+        "20ms": 1.557,
+        "50ms": 1.1508
+       },
+       "zeta_equiv": 0.015
+      },
+      "taut": {
+       "K_n_per_mm": 15543.0,
+       "T_band_avg": 1.0238,
+       "T_band_max": 1.0488,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0003,
+        1.0007,
+        1.0012,
+        1.0019,
+        1.0027,
+        1.0037,
+        1.0048,
+        1.0061,
+        1.0075,
+        1.0091,
+        1.0108,
+        1.0127,
+        1.0148,
+        1.017,
+        1.0194,
+        1.022,
+        1.0247,
+        1.0276,
+        1.0307,
+        1.0339,
+        1.0374,
+        1.041,
+        1.0448,
+        1.0488,
+        1.053,
+        1.0574,
+        1.062,
+        1.0668,
+        1.0718,
+        1.077,
+        1.0825,
+        1.0882,
+        1.0942,
+        1.1003,
+        1.1068,
+        1.1135,
+        1.1204,
+        1.1277,
+        1.1352,
+        1.143,
+        1.1512,
+        1.1596,
+        1.1684,
+        1.1775,
+        1.187,
+        1.1968,
+        1.207,
+        1.2176,
+        1.2286
+       ],
+       "energy_share": {
+        "cable": 0.67099,
+        "disc_pu": 0.0,
+        "print_petg": 0.32901,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.01658,
+       "f_n_hz": 115.89,
+       "pulse_ratio": {
+        "20ms": 1.1363,
+        "50ms": 1.0799
+       },
+       "zeta_equiv": 0.0082901
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8861.7,
+      "K_nm_per_deg": 156.09,
+      "K_nm_per_rad": 8943.4,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.011419,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 1.3871,
+       "stick_amplitude_deg": 0.0089681,
+       "zeta_equiv": 0.0057093,
+       "zeta_total": 0.011146
+      },
+      "dmf_at_hz": {
+       "1": 1.0159,
+       "2": 1.0669,
+       "3": 1.1642,
+       "4": 1.3345,
+       "6": 2.2935,
+       "8": 88.981
+      },
+      "energy_share": {
+       "cable": 0.98801,
+       "disc_pu": 0.0,
+       "geometric": -0.00010102,
+       "print_petg": 0.010586,
+       "ring_pu": 0.0015066,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010774,
+      "eta_on_K": 0.010775,
+      "f_n_hz": 7.9889,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.094595,
+        0.13538
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1621.9,
+        "group": "back",
+        "moment_nm": 33.496
+       },
+       "positive": {
+        "K_after_nm_per_rad": 4965.9,
+        "group": "front",
+        "moment_nm": 69.055
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.44485,
+       "amplitude_deg_lsj_value": 0.59177,
+       "dmf": 1.0669,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 0.51938,
+       "slack_margin_with_dmf": 0.48683,
+       "slack_moment_nm": 33.496,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0054372,
+      "zeta_brief_eta_mix_over_2": 0.005387
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.55279,
+      "T_sweep_1hz": [
+       1.0253,
+       1.0767,
+       1.1749,
+       1.3468,
+       1.6589,
+       2.3145,
+       4.341,
+       89.924,
+       3.747,
+       1.7802,
+       1.1265,
+       0.80338,
+       0.61243,
+       0.48733,
+       0.39965,
+       0.33518,
+       0.28606,
+       0.24758,
+       0.21676,
+       0.19161,
+       0.17078,
+       0.1533,
+       0.13847,
+       0.12577,
+       0.11479,
+       0.10522,
+       0.096839,
+       0.089443,
+       0.082883,
+       0.077035,
+       0.071798,
+       0.067087,
+       0.062833,
+       0.058979,
+       0.055474,
+       0.052277,
+       0.049354,
+       0.046672,
+       0.044205,
+       0.041932,
+       0.039832,
+       0.037887,
+       0.036083,
+       0.034407,
+       0.032845,
+       0.031389,
+       0.030028,
+       0.028754,
+       0.027561,
+       0.026441
+      ],
+      "f_n_hz": 7.9889,
+      "pulse_ratio": {
+       "20ms": 0.62442,
+       "50ms": 1.373
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2166.1,
+      "K_nm_per_deg": 39.232,
+      "K_nm_per_rad": 2247.8,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.046715,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 1.3871,
+       "stick_amplitude_deg": 0.03669,
+       "zeta_equiv": 0.023357,
+       "zeta_total": 0.029744
+      },
+      "dmf_at_hz": {
+       "1": 1.0736,
+       "2": 1.3778,
+       "3": 2.6104,
+       "4": 10.215,
+       "6": 0.68104,
+       "8": 0.29516
+      },
+      "energy_share": {
+       "cable": 0.99417,
+       "disc_pu": 0.0,
+       "geometric": -0.00034735,
+       "print_petg": 0.0,
+       "ring_pu": 0.0061744,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.012304,
+      "eta_on_K": 0.012308,
+      "f_n_hz": 3.8191,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.185,
+        0.26477
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 989.77,
+        "group": "left",
+        "moment_nm": 15.302
+       },
+       "positive": {
+        "K_after_nm_per_rad": 989.77,
+        "group": "right",
+        "moment_nm": 15.302
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55453,
+       "amplitude_deg_lsj_value": 0.86756,
+       "dmf": 1.0736,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 0.78362,
+       "slack_margin_with_dmf": 0.72989,
+       "slack_moment_nm": 15.302,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0063862,
+      "zeta_brief_eta_mix_over_2": 0.0061519
+     },
+     "roll_transient": {
+      "T_band_avg": 0.074398,
+      "T_sweep_1hz": [
+       1.1141,
+       1.4298,
+       2.7086,
+       10.61,
+       1.4532,
+       0.70683,
+       0.43984,
+       0.30633,
+       0.22792,
+       0.17722,
+       0.14225,
+       0.11697,
+       0.098029,
+       0.083439,
+       0.071939,
+       0.062701,
+       0.055161,
+       0.048922,
+       0.043696,
+       0.039275,
+       0.035498,
+       0.032247,
+       0.029426,
+       0.026962,
+       0.024798,
+       0.022886,
+       0.021188,
+       0.019673,
+       0.018317,
+       0.017096,
+       0.015994,
+       0.014996,
+       0.014089,
+       0.013262,
+       0.012506,
+       0.011813,
+       0.011176,
+       0.01059,
+       0.010048,
+       0.0095477,
+       0.0090836,
+       0.0086526,
+       0.0082517,
+       0.0078781,
+       0.0075293,
+       0.0072033,
+       0.006898,
+       0.0066118,
+       0.006343,
+       0.0060904
+      ],
+      "f_n_hz": 3.8191,
+      "pulse_ratio": {
+       "20ms": 0.31216,
+       "50ms": 0.75826
+      }
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 5113.8,
+       "T_band_avg": 1.0772,
+       "T_band_max": 1.1646,
+       "T_sweep_1hz": [
+        1.0002,
+        1.0009,
+        1.002,
+        1.0036,
+        1.0057,
+        1.0082,
+        1.0112,
+        1.0147,
+        1.0187,
+        1.0231,
+        1.0281,
+        1.0337,
+        1.0397,
+        1.0464,
+        1.0536,
+        1.0614,
+        1.0699,
+        1.079,
+        1.0889,
+        1.0994,
+        1.1108,
+        1.1229,
+        1.1359,
+        1.1497,
+        1.1646,
+        1.1804,
+        1.1973,
+        1.2154,
+        1.2348,
+        1.2554,
+        1.2776,
+        1.3012,
+        1.3266,
+        1.3538,
+        1.383,
+        1.4144,
+        1.4482,
+        1.4846,
+        1.524,
+        1.5666,
+        1.6128,
+        1.6632,
+        1.718,
+        1.7781,
+        1.844,
+        1.9166,
+        1.997,
+        2.0863,
+        2.1862,
+        2.2985
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 1.0,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.03,
+       "f_n_hz": 66.474,
+       "pulse_ratio": {
+        "20ms": 1.557,
+        "50ms": 1.1508
+       },
+       "zeta_equiv": 0.015
+      },
+      "taut": {
+       "K_n_per_mm": 15543.0,
+       "T_band_avg": 1.0238,
+       "T_band_max": 1.0488,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0003,
+        1.0007,
+        1.0012,
+        1.0019,
+        1.0027,
+        1.0037,
+        1.0048,
+        1.0061,
+        1.0075,
+        1.0091,
+        1.0108,
+        1.0127,
+        1.0148,
+        1.017,
+        1.0194,
+        1.022,
+        1.0247,
+        1.0276,
+        1.0307,
+        1.0339,
+        1.0374,
+        1.041,
+        1.0448,
+        1.0488,
+        1.053,
+        1.0574,
+        1.062,
+        1.0668,
+        1.0718,
+        1.077,
+        1.0825,
+        1.0882,
+        1.0942,
+        1.1003,
+        1.1068,
+        1.1135,
+        1.1204,
+        1.1277,
+        1.1352,
+        1.143,
+        1.1512,
+        1.1596,
+        1.1684,
+        1.1775,
+        1.187,
+        1.1968,
+        1.207,
+        1.2176,
+        1.2286
+       ],
+       "energy_share": {
+        "cable": 0.67099,
+        "disc_pu": 0.0,
+        "print_petg": 0.32901,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.01658,
+       "f_n_hz": 115.89,
+       "pulse_ratio": {
+        "20ms": 1.1363,
+        "50ms": 1.0799
+       },
+       "zeta_equiv": 0.0082901
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8861.7,
+      "K_nm_per_deg": 156.09,
+      "K_nm_per_rad": 8943.4,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.011419,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 1.3871,
+       "stick_amplitude_deg": 0.0089681,
+       "zeta_equiv": 0.0057093,
+       "zeta_total": 0.011023
+      },
+      "dmf_at_hz": {
+       "1": 1.0159,
+       "2": 1.0669,
+       "3": 1.1642,
+       "4": 1.3345,
+       "6": 2.2935,
+       "8": 90.92
+      },
+      "energy_share": {
+       "cable": 0.98801,
+       "disc_pu": 0.0,
+       "geometric": -0.00010102,
+       "print_petg": 0.010586,
+       "ring_pu": 0.0015066,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010529,
+      "eta_on_K": 0.01053,
+      "f_n_hz": 7.9889,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.094595,
+        0.13538
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1621.9,
+        "group": "back",
+        "moment_nm": 33.496
+       },
+       "positive": {
+        "K_after_nm_per_rad": 4965.9,
+        "group": "front",
+        "moment_nm": 69.055
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.44485,
+       "amplitude_deg_lsj_value": 0.59177,
+       "dmf": 1.0669,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 0.51938,
+       "slack_margin_with_dmf": 0.48683,
+       "slack_moment_nm": 33.496,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0053136,
+      "zeta_brief_eta_mix_over_2": 0.0052645
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.5528,
+      "T_sweep_1hz": [
+       1.0253,
+       1.0767,
+       1.1749,
+       1.3468,
+       1.659,
+       2.3145,
+       4.3412,
+       91.883,
+       3.7471,
+       1.7802,
+       1.1265,
+       0.80338,
+       0.61243,
+       0.48733,
+       0.39965,
+       0.33518,
+       0.28606,
+       0.24758,
+       0.21676,
+       0.19161,
+       0.17078,
+       0.1533,
+       0.13847,
+       0.12577,
+       0.11479,
+       0.10522,
+       0.096839,
+       0.089443,
+       0.082883,
+       0.077035,
+       0.071797,
+       0.067087,
+       0.062833,
+       0.058978,
+       0.055474,
+       0.052277,
+       0.049353,
+       0.046672,
+       0.044205,
+       0.041932,
+       0.039832,
+       0.037887,
+       0.036083,
+       0.034406,
+       0.032845,
+       0.031389,
+       0.030028,
+       0.028754,
+       0.027561,
+       0.026441
+      ],
+      "f_n_hz": 7.9889,
+      "pulse_ratio": {
+       "20ms": 0.62454,
+       "50ms": 1.3733
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2166.1,
+      "K_nm_per_deg": 39.232,
+      "K_nm_per_rad": 2247.8,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.046715,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 1.3871,
+       "stick_amplitude_deg": 0.03669,
+       "zeta_equiv": 0.023357,
+       "zeta_total": 0.029223
+      },
+      "dmf_at_hz": {
+       "1": 1.0736,
+       "2": 1.3778,
+       "3": 2.6106,
+       "4": 10.229,
+       "6": 0.68105,
+       "8": 0.29516
+      },
+      "energy_share": {
+       "cable": 0.99417,
+       "disc_pu": 0.0,
+       "geometric": -0.00034735,
+       "print_petg": 0.0,
+       "ring_pu": 0.0061744,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.0113,
+      "eta_on_K": 0.011304,
+      "f_n_hz": 3.8191,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.185,
+        0.26477
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 989.77,
+        "group": "left",
+        "moment_nm": 15.302
+       },
+       "positive": {
+        "K_after_nm_per_rad": 989.77,
+        "group": "right",
+        "moment_nm": 15.302
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55453,
+       "amplitude_deg_lsj_value": 0.86756,
+       "dmf": 1.0736,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 0.78362,
+       "slack_margin_with_dmf": 0.72989,
+       "slack_moment_nm": 15.302,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0058653,
+      "zeta_brief_eta_mix_over_2": 0.0056501
+     },
+     "roll_transient": {
+      "T_band_avg": 0.074397,
+      "T_sweep_1hz": [
+       1.1141,
+       1.4298,
+       2.7088,
+       10.624,
+       1.4532,
+       0.70683,
+       0.43983,
+       0.30632,
+       0.22791,
+       0.17722,
+       0.14224,
+       0.11696,
+       0.098027,
+       0.083438,
+       0.071938,
+       0.062701,
+       0.055161,
+       0.048921,
+       0.043696,
+       0.039274,
+       0.035498,
+       0.032246,
+       0.029425,
+       0.026962,
+       0.024798,
+       0.022886,
+       0.021188,
+       0.019673,
+       0.018316,
+       0.017096,
+       0.015994,
+       0.014996,
+       0.014088,
+       0.013261,
+       0.012506,
+       0.011813,
+       0.011176,
+       0.01059,
+       0.010048,
+       0.0095476,
+       0.0090835,
+       0.0086525,
+       0.0082516,
+       0.007878,
+       0.0075292,
+       0.0072032,
+       0.0068979,
+       0.0066117,
+       0.0063429,
+       0.0060903
+      ],
+      "f_n_hz": 3.8191,
+      "pulse_ratio": {
+       "20ms": 0.31242,
+       "50ms": 0.75888
+      }
+     }
+    },
+    "notes": [
+     "pivot friction: mu N r_ball (mu 0.08, r_ball 9.0 mm, N 1926 N)",
+     "gap targets.json r2.free_cable_mm",
+     "print E_z targets.json print.petg.e_z_mpa"
+    ],
+    "preload_n": {
+     "back": 526.47,
+     "front": 800.0,
+     "side": 300.0
+    },
+    "share_weighted_levers_mm": {
+     "back": 44.738,
+     "front": 25.501,
+     "side": 25.354
+    },
+    "standing_squeeze_n": 1926.5,
+    "stiffness_source": {
+     "axial": "derived (joints in series + taut tendons, this script)",
+     "rotational": "derived (frozen-share model, this script)"
+    }
+   },
+   "selected_because": "first variant whose name contains 'B matched'",
+   "sensitivity": [
+    {
+     "axial_T_band_avg": 1.0364,
+     "axial_f_n_hz": 94.47,
+     "factor": 0.5,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 5.6491,
+     "pitch_zeta": 0.0055355,
+     "roll_f_n_hz": 2.6564
+    },
+    {
+     "axial_T_band_avg": 1.0238,
+     "axial_f_n_hz": 115.89,
+     "factor": 1.0,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 7.9885,
+     "pitch_zeta": 0.0053141,
+     "roll_f_n_hz": 3.8184
+    },
+    {
+     "axial_T_band_avg": 1.0141,
+     "axial_f_n_hz": 149.81,
+     "factor": 2.0,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 11.284,
+     "pitch_zeta": 0.0051806,
+     "roll_f_n_hz": 5.4432
+    },
+    {
+     "axial_T_band_avg": 1.0287,
+     "axial_f_n_hz": 105.93,
+     "factor": 0.5,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 7.9629,
+     "pitch_zeta": 0.0052857,
+     "roll_f_n_hz": 3.8184
+    },
+    {
+     "axial_T_band_avg": 1.0238,
+     "axial_f_n_hz": 115.89,
+     "factor": 1.0,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 7.9885,
+     "pitch_zeta": 0.0053141,
+     "roll_f_n_hz": 3.8184
+    },
+    {
+     "axial_T_band_avg": 1.0178,
+     "axial_f_n_hz": 133.6,
+     "factor": 2.0,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 8.0205,
+     "pitch_zeta": 0.0053257,
+     "roll_f_n_hz": 3.8184
+    }
+   ],
+   "sized": {
+    "eta_pu_high": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 5113.8,
+       "T_band_avg": 1.0772,
+       "T_band_max": 1.1646,
+       "T_sweep_1hz": [
+        1.0002,
+        1.0009,
+        1.002,
+        1.0036,
+        1.0057,
+        1.0082,
+        1.0112,
+        1.0147,
+        1.0187,
+        1.0231,
+        1.0281,
+        1.0337,
+        1.0397,
+        1.0464,
+        1.0536,
+        1.0614,
+        1.0699,
+        1.079,
+        1.0889,
+        1.0994,
+        1.1108,
+        1.1229,
+        1.1359,
+        1.1497,
+        1.1646,
+        1.1804,
+        1.1973,
+        1.2154,
+        1.2348,
+        1.2554,
+        1.2776,
+        1.3012,
+        1.3266,
+        1.3538,
+        1.383,
+        1.4144,
+        1.4482,
+        1.4846,
+        1.524,
+        1.5666,
+        1.6128,
+        1.6632,
+        1.718,
+        1.7781,
+        1.844,
+        1.9166,
+        1.997,
+        2.0863,
+        2.1862,
+        2.2985
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 1.0,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.03,
+       "f_n_hz": 66.474,
+       "pulse_ratio": {
+        "20ms": 1.557,
+        "50ms": 1.1508
+       },
+       "zeta_equiv": 0.015
+      },
+      "taut": {
+       "K_n_per_mm": 15543.0,
+       "T_band_avg": 1.0238,
+       "T_band_max": 1.0488,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0003,
+        1.0007,
+        1.0012,
+        1.0019,
+        1.0027,
+        1.0037,
+        1.0048,
+        1.0061,
+        1.0075,
+        1.0091,
+        1.0108,
+        1.0127,
+        1.0148,
+        1.017,
+        1.0194,
+        1.022,
+        1.0247,
+        1.0276,
+        1.0307,
+        1.0339,
+        1.0374,
+        1.041,
+        1.0448,
+        1.0488,
+        1.053,
+        1.0574,
+        1.062,
+        1.0668,
+        1.0718,
+        1.077,
+        1.0825,
+        1.0882,
+        1.0942,
+        1.1003,
+        1.1068,
+        1.1135,
+        1.1204,
+        1.1277,
+        1.1352,
+        1.143,
+        1.1512,
+        1.1596,
+        1.1684,
+        1.1775,
+        1.187,
+        1.1968,
+        1.207,
+        1.2176,
+        1.2286
+       ],
+       "energy_share": {
+        "cable": 0.67099,
+        "disc_pu": 0.0,
+        "print_petg": 0.32901,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.01658,
+       "f_n_hz": 115.89,
+       "pulse_ratio": {
+        "20ms": 1.1363,
+        "50ms": 1.0799
+       },
+       "zeta_equiv": 0.0082901
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8860.8,
+      "K_nm_per_deg": 156.08,
+      "K_nm_per_rad": 8942.5,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.022838,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 2.774,
+       "stick_amplitude_deg": 0.017937,
+       "zeta_equiv": 0.011419,
+       "zeta_total": 0.016857
+      },
+      "dmf_at_hz": {
+       "1": 1.0159,
+       "2": 1.0669,
+       "3": 1.1642,
+       "4": 1.3346,
+       "6": 2.2938,
+       "8": 88.765
+      },
+      "energy_share": {
+       "cable": 0.98811,
+       "disc_pu": 0.0,
+       "geometric": -0.00020206,
+       "print_petg": 0.010587,
+       "ring_pu": 0.0015067,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010774,
+      "eta_on_K": 0.010776,
+      "f_n_hz": 7.9885,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.0946,
+        0.13539
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1621.0,
+        "group": "back",
+        "moment_nm": 66.984
+       },
+       "positive": {
+        "K_after_nm_per_rad": 4965.0,
+        "group": "front",
+        "moment_nm": 138.1
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.4449,
+       "amplitude_deg_lsj_value": 0.59183,
+       "dmf": 1.0669,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 1.0387,
+       "slack_margin_with_dmf": 0.97356,
+       "slack_moment_nm": 66.984,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0054378,
+      "zeta_brief_eta_mix_over_2": 0.005387
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.55266,
+      "T_sweep_1hz": [
+       1.0253,
+       1.0767,
+       1.1749,
+       1.3469,
+       1.6591,
+       2.3148,
+       4.3424,
+       89.71,
+       3.7452,
+       1.7797,
+       1.1263,
+       0.80323,
+       0.61233,
+       0.48726,
+       0.39959,
+       0.33514,
+       0.28603,
+       0.24755,
+       0.21673,
+       0.19159,
+       0.17076,
+       0.15329,
+       0.13846,
+       0.12575,
+       0.11477,
+       0.10521,
+       0.096828,
+       0.089434,
+       0.082874,
+       0.077027,
+       0.07179,
+       0.067079,
+       0.062826,
+       0.058972,
+       0.055468,
+       0.052272,
+       0.049348,
+       0.046667,
+       0.044201,
+       0.041928,
+       0.039828,
+       0.037883,
+       0.03608,
+       0.034403,
+       0.032842,
+       0.031385,
+       0.030025,
+       0.028751,
+       0.027558,
+       0.026438
+      ],
+      "f_n_hz": 7.9885,
+      "pulse_ratio": {
+       "20ms": 0.62439,
+       "50ms": 1.373
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2165.3,
+      "K_nm_per_deg": 39.218,
+      "K_nm_per_rad": 2247.1,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.093459,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 2.774,
+       "stick_amplitude_deg": 0.073402,
+       "zeta_equiv": 0.046729,
+       "zeta_total": 0.053118
+      },
+      "dmf_at_hz": {
+       "1": 1.0736,
+       "2": 1.378,
+       "3": 2.6119,
+       "4": 10.174,
+       "6": 0.68063,
+       "8": 0.29502
+      },
+      "energy_share": {
+       "cable": 0.99452,
+       "disc_pu": 0.0,
+       "geometric": -0.00069494,
+       "print_petg": 0.0,
+       "ring_pu": 0.0061766,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.012304,
+      "eta_on_K": 0.012312,
+      "f_n_hz": 3.8184,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.18504,
+        0.26481
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 988.99,
+        "group": "left",
+        "moment_nm": 30.592
+       },
+       "positive": {
+        "K_after_nm_per_rad": 988.99,
+        "group": "right",
+        "moment_nm": 30.592
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55474,
+       "amplitude_deg_lsj_value": 0.8679,
+       "dmf": 1.0736,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 1.5667,
+       "slack_margin_with_dmf": 1.4592,
+       "slack_moment_nm": 30.592,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.0063885,
+      "zeta_brief_eta_mix_over_2": 0.0061519
+     },
+     "roll_transient": {
+      "T_band_avg": 0.07437,
+      "T_sweep_1hz": [
+       1.1141,
+       1.43,
+       2.7102,
+       10.567,
+       1.452,
+       0.70641,
+       0.43962,
+       0.30619,
+       0.22782,
+       0.17715,
+       0.14219,
+       0.11692,
+       0.097991,
+       0.083408,
+       0.071912,
+       0.062678,
+       0.055141,
+       0.048904,
+       0.04368,
+       0.039261,
+       0.035486,
+       0.032235,
+       0.029415,
+       0.026953,
+       0.024789,
+       0.022878,
+       0.021181,
+       0.019666,
+       0.01831,
+       0.01709,
+       0.015988,
+       0.014991,
+       0.014084,
+       0.013257,
+       0.012501,
+       0.011809,
+       0.011172,
+       0.010586,
+       0.010045,
+       0.0095443,
+       0.0090804,
+       0.0086496,
+       0.0082488,
+       0.0078753,
+       0.0075267,
+       0.0072007,
+       0.0068956,
+       0.0066094,
+       0.0063408,
+       0.0060882
+      ],
+      "f_n_hz": 3.8184,
+      "pulse_ratio": {
+       "20ms": 0.31211,
+       "50ms": 0.75814
+      }
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 5113.8,
+       "T_band_avg": 1.0772,
+       "T_band_max": 1.1646,
+       "T_sweep_1hz": [
+        1.0002,
+        1.0009,
+        1.002,
+        1.0036,
+        1.0057,
+        1.0082,
+        1.0112,
+        1.0147,
+        1.0187,
+        1.0231,
+        1.0281,
+        1.0337,
+        1.0397,
+        1.0464,
+        1.0536,
+        1.0614,
+        1.0699,
+        1.079,
+        1.0889,
+        1.0994,
+        1.1108,
+        1.1229,
+        1.1359,
+        1.1497,
+        1.1646,
+        1.1804,
+        1.1973,
+        1.2154,
+        1.2348,
+        1.2554,
+        1.2776,
+        1.3012,
+        1.3266,
+        1.3538,
+        1.383,
+        1.4144,
+        1.4482,
+        1.4846,
+        1.524,
+        1.5666,
+        1.6128,
+        1.6632,
+        1.718,
+        1.7781,
+        1.844,
+        1.9166,
+        1.997,
+        2.0863,
+        2.1862,
+        2.2985
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 1.0,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.03,
+       "f_n_hz": 66.474,
+       "pulse_ratio": {
+        "20ms": 1.557,
+        "50ms": 1.1508
+       },
+       "zeta_equiv": 0.015
+      },
+      "taut": {
+       "K_n_per_mm": 15543.0,
+       "T_band_avg": 1.0238,
+       "T_band_max": 1.0488,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0003,
+        1.0007,
+        1.0012,
+        1.0019,
+        1.0027,
+        1.0037,
+        1.0048,
+        1.0061,
+        1.0075,
+        1.0091,
+        1.0108,
+        1.0127,
+        1.0148,
+        1.017,
+        1.0194,
+        1.022,
+        1.0247,
+        1.0276,
+        1.0307,
+        1.0339,
+        1.0374,
+        1.041,
+        1.0448,
+        1.0488,
+        1.053,
+        1.0574,
+        1.062,
+        1.0668,
+        1.0718,
+        1.077,
+        1.0825,
+        1.0882,
+        1.0942,
+        1.1003,
+        1.1068,
+        1.1135,
+        1.1204,
+        1.1277,
+        1.1352,
+        1.143,
+        1.1512,
+        1.1596,
+        1.1684,
+        1.1775,
+        1.187,
+        1.1968,
+        1.207,
+        1.2176,
+        1.2286
+       ],
+       "energy_share": {
+        "cable": 0.67099,
+        "disc_pu": 0.0,
+        "print_petg": 0.32901,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.01658,
+       "f_n_hz": 115.89,
+       "pulse_ratio": {
+        "20ms": 1.1363,
+        "50ms": 1.0799
+       },
+       "zeta_equiv": 0.0082901
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8860.8,
+      "K_nm_per_deg": 156.08,
+      "K_nm_per_rad": 8942.5,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.022838,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 2.774,
+       "stick_amplitude_deg": 0.017937,
+       "zeta_equiv": 0.011419,
+       "zeta_total": 0.016733
+      },
+      "dmf_at_hz": {
+       "1": 1.0159,
+       "2": 1.0669,
+       "3": 1.1642,
+       "4": 1.3346,
+       "6": 2.2938,
+       "8": 90.691
+      },
+      "energy_share": {
+       "cable": 0.98811,
+       "disc_pu": 0.0,
+       "geometric": -0.00020206,
+       "print_petg": 0.010587,
+       "ring_pu": 0.0015067,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010529,
+      "eta_on_K": 0.010531,
+      "f_n_hz": 7.9885,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.0946,
+        0.13539
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1621.0,
+        "group": "back",
+        "moment_nm": 66.984
+       },
+       "positive": {
+        "K_after_nm_per_rad": 4965.0,
+        "group": "front",
+        "moment_nm": 138.1
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.4449,
+       "amplitude_deg_lsj_value": 0.59183,
+       "dmf": 1.0669,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 1.0387,
+       "slack_margin_with_dmf": 0.97356,
+       "slack_moment_nm": 66.984,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0053141,
+      "zeta_brief_eta_mix_over_2": 0.0052645
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.55267,
+      "T_sweep_1hz": [
+       1.0253,
+       1.0767,
+       1.1749,
+       1.3469,
+       1.6591,
+       2.3148,
+       4.3426,
+       91.655,
+       3.7453,
+       1.7797,
+       1.1263,
+       0.80323,
+       0.61233,
+       0.48726,
+       0.39959,
+       0.33514,
+       0.28602,
+       0.24755,
+       0.21673,
+       0.19159,
+       0.17076,
+       0.15329,
+       0.13846,
+       0.12575,
+       0.11477,
+       0.10521,
+       0.096828,
+       0.089433,
+       0.082874,
+       0.077027,
+       0.07179,
+       0.067079,
+       0.062826,
+       0.058972,
+       0.055468,
+       0.052272,
+       0.049348,
+       0.046667,
+       0.044201,
+       0.041928,
+       0.039828,
+       0.037883,
+       0.036079,
+       0.034403,
+       0.032842,
+       0.031385,
+       0.030025,
+       0.028751,
+       0.027558,
+       0.026438
+      ],
+      "f_n_hz": 7.9885,
+      "pulse_ratio": {
+       "20ms": 0.62451,
+       "50ms": 1.3733
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2165.3,
+      "K_nm_per_deg": 39.218,
+      "K_nm_per_rad": 2247.1,
+      "coulomb": {
+       "amplitude_deg": 1.0,
+       "eta_equiv": 0.093459,
+       "rule": "energy per cycle 4 sum(s_i M_f,i) th0; eta = 4 sum(s_i M_f,i) / (pi K_net th0); zeta = eta / 2",
+       "share_weighted_friction_nm": 2.774,
+       "stick_amplitude_deg": 0.073402,
+       "zeta_equiv": 0.046729,
+       "zeta_total": 0.052597
+      },
+      "dmf_at_hz": {
+       "1": 1.0736,
+       "2": 1.378,
+       "3": 2.6121,
+       "4": 10.188,
+       "6": 0.68064,
+       "8": 0.29502
+      },
+      "energy_share": {
+       "cable": 0.99452,
+       "disc_pu": 0.0,
+       "geometric": -0.00069494,
+       "print_petg": 0.0,
+       "ring_pu": 0.0061766,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.0113,
+      "eta_on_K": 0.011308,
+      "f_n_hz": 3.8184,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.18504,
+        0.26481
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 988.99,
+        "group": "left",
+        "moment_nm": 30.592
+       },
+       "positive": {
+        "K_after_nm_per_rad": 988.99,
+        "group": "right",
+        "moment_nm": 30.592
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55474,
+       "amplitude_deg_lsj_value": 0.8679,
+       "dmf": 1.0736,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 1.5667,
+       "slack_margin_with_dmf": 1.4592,
+       "slack_moment_nm": 30.592,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.0058674,
+      "zeta_brief_eta_mix_over_2": 0.0056501
+     },
+     "roll_transient": {
+      "T_band_avg": 0.074369,
+      "T_sweep_1hz": [
+       1.1142,
+       1.43,
+       2.7104,
+       10.581,
+       1.452,
+       0.70641,
+       0.43961,
+       0.30618,
+       0.22782,
+       0.17714,
+       0.14219,
+       0.11692,
+       0.09799,
+       0.083407,
+       0.071912,
+       0.062678,
+       0.05514,
+       0.048903,
+       0.04368,
+       0.03926,
+       0.035485,
+       0.032235,
+       0.029415,
+       0.026952,
+       0.024789,
+       0.022877,
+       0.02118,
+       0.019666,
+       0.01831,
+       0.01709,
+       0.015988,
+       0.01499,
+       0.014084,
+       0.013257,
+       0.012501,
+       0.011808,
+       0.011172,
+       0.010586,
+       0.010045,
+       0.0095442,
+       0.0090803,
+       0.0086495,
+       0.0082487,
+       0.0078752,
+       0.0075266,
+       0.0072007,
+       0.0068955,
+       0.0066094,
+       0.0063407,
+       0.0060881
+      ],
+      "f_n_hz": 3.8184,
+      "pulse_ratio": {
+       "20ms": 0.31236,
+       "50ms": 0.75876
+      }
+     }
+    },
+    "notes": [
+     "pivot friction: column.json friction rows (standing)",
+     "gap targets.json r2.free_cable_mm",
+     "print E_z targets.json print.petg.e_z_mpa"
+    ],
+    "preload_n": {
+     "back": 1052.9,
+     "front": 1600.0,
+     "side": 600.0
+    },
+    "share_weighted_levers_mm": {
+     "back": 44.738,
+     "front": 25.501,
+     "side": 25.354
+    },
+    "standing_squeeze_n": 3852.9,
+    "stiffness_source": {
+     "axial": "derived (joints in series + taut tendons, this script)",
+     "rotational": "derived (frozen-share model, this script)"
+    },
+    "table_check": {
+     "K_from_table_nm_per_rad": 8943.8,
+     "available": true,
+     "frozen_share_nod_deg": 0.728,
+     "governing_share_weighted_nm": 113.64
+    }
+   },
+   "variant": "B matched",
+   "yaw": {
+    "skipped": "no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated"
+   },
+   "yaw_full_solve": {
+    "K_nm_per_deg": 0.1961,
+    "K_nm_per_rad": 11.236,
+    "design_point": "B",
+    "disc_torsion_included": false,
+    "f_n_hz": 0.79962,
+    "lower_bound": true,
+    "per_level_nm_per_rad": [
+     82.954,
+     79.294,
+     79.139,
+     87.154,
+     107.17,
+     120.08,
+     128.38,
+     138.39,
+     132.44
+    ],
+    "rule": "docstring 12"
+   }
+  },
+  "D": {
+   "family": "D",
+   "half_preload": {
+    "eta_pu_high": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 166.08,
+       "T_band_avg": 1.3309,
+       "T_band_max": 2.9482,
+       "T_sweep_1hz": [
+        1.0062,
+        1.0252,
+        1.0585,
+        1.1086,
+        1.1797,
+        1.2786,
+        1.4159,
+        1.6082,
+        1.88,
+        2.2566,
+        2.7036,
+        2.9482,
+        2.6447,
+        2.0697,
+        1.5803,
+        1.232,
+        0.98788,
+        0.81245,
+        0.68235,
+        0.583,
+        0.5052,
+        0.44294,
+        0.39221,
+        0.35022,
+        0.31501,
+        0.28514,
+        0.25954,
+        0.2374,
+        0.21811,
+        0.20118,
+        0.18623,
+        0.17296,
+        0.1611,
+        0.15047,
+        0.14089,
+        0.13223,
+        0.12437,
+        0.11721,
+        0.11067,
+        0.10467,
+        0.099163,
+        0.094089,
+        0.089405,
+        0.085069,
+        0.081048,
+        0.077312,
+        0.073833,
+        0.070588,
+        0.067557,
+        0.06472
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.93578,
+        "print_petg": 0.064219,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.36055,
+       "f_n_hz": 11.979,
+       "pulse_ratio": {
+        "20ms": 0.75219,
+        "50ms": 1.3733
+       },
+       "zeta_equiv": 0.18028
+      },
+      "taut": {
+       "K_n_per_mm": 10595.0,
+       "T_band_avg": 1.0354,
+       "T_band_max": 1.0732,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0004,
+        1.001,
+        1.0018,
+        1.0027,
+        1.0039,
+        1.0054,
+        1.007,
+        1.0089,
+        1.011,
+        1.0134,
+        1.016,
+        1.0188,
+        1.0219,
+        1.0252,
+        1.0288,
+        1.0326,
+        1.0367,
+        1.041,
+        1.0457,
+        1.0506,
+        1.0558,
+        1.0613,
+        1.0671,
+        1.0732,
+        1.0797,
+        1.0865,
+        1.0936,
+        1.1011,
+        1.109,
+        1.1172,
+        1.1259,
+        1.135,
+        1.1445,
+        1.1544,
+        1.1649,
+        1.1758,
+        1.1872,
+        1.1992,
+        1.2117,
+        1.2248,
+        1.2386,
+        1.253,
+        1.2681,
+        1.2839,
+        1.3005,
+        1.3179,
+        1.3362,
+        1.3553,
+        1.3755
+       ],
+       "energy_share": {
+        "cable": 0.98433,
+        "disc_pu": 0.014668,
+        "print_petg": 0.0010066,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.015495,
+       "f_n_hz": 95.683,
+       "pulse_ratio": {
+        "20ms": 1.2947,
+        "50ms": 1.0788
+       },
+       "zeta_equiv": 0.0077474
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8724.7,
+      "K_nm_per_deg": 153.7,
+      "K_nm_per_rad": 8806.4,
+      "dmf_at_hz": {
+       "1": 1.0162,
+       "2": 1.068,
+       "3": 1.1672,
+       "4": 1.3416,
+       "6": 2.341,
+       "8": 46.503
+      },
+      "energy_share": {
+       "cable": 0.99812,
+       "disc_pu": 0.0019321,
+       "geometric": -9.8411e-05,
+       "print_petg": 4.8251e-05,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010722,
+      "eta_on_K": 0.010723,
+      "f_n_hz": 7.9269,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.095335,
+        0.13644
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1166.6,
+        "group": "back",
+        "moment_nm": 32.828
+       },
+       "positive": {
+        "K_after_nm_per_rad": 3570.1,
+        "group": "front",
+        "moment_nm": 59.722
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.45231,
+       "amplitude_deg_lsj_value": 0.60169,
+       "dmf": 1.068,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 0.50904,
+       "slack_margin_with_dmf": 0.47663,
+       "slack_moment_nm": 32.828,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0054118,
+      "zeta_brief_eta_mix_over_2": 0.005361
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.53354,
+      "T_sweep_1hz": [
+       1.0257,
+       1.078,
+       1.1781,
+       1.3541,
+       1.6761,
+       2.3628,
+       4.5787,
+       47.052,
+       3.4896,
+       1.7064,
+       1.0904,
+       0.78146,
+       0.59745,
+       0.47631,
+       0.39113,
+       0.32836,
+       0.28045,
+       0.24287,
+       0.21273,
+       0.18812,
+       0.16773,
+       0.1506,
+       0.13606,
+       0.1236,
+       0.11283,
+       0.10344,
+       0.095214,
+       0.087953,
+       0.08151,
+       0.075766,
+       0.07062,
+       0.065991,
+       0.061811,
+       0.058023,
+       0.054578,
+       0.051436,
+       0.048561,
+       0.045924,
+       0.043499,
+       0.041263,
+       0.039198,
+       0.037285,
+       0.035511,
+       0.033862,
+       0.032326,
+       0.030893,
+       0.029554,
+       0.028302,
+       0.027127,
+       0.026026
+      ],
+      "f_n_hz": 7.9269,
+      "pulse_ratio": {
+       "20ms": 0.61992,
+       "50ms": 1.3659
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2168.3,
+      "K_nm_per_deg": 39.27,
+      "K_nm_per_rad": 2250.0,
+      "dmf_at_hz": {
+       "1": 1.0735,
+       "2": 1.3773,
+       "3": 2.6061,
+       "4": 10.325,
+       "6": 0.68219,
+       "8": 0.29554
+      },
+      "energy_share": {
+       "cable": 0.99321,
+       "disc_pu": 0.0071266,
+       "geometric": -0.00033287,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.012659,
+      "eta_on_K": 0.012663,
+      "f_n_hz": 3.821,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.18491,
+        0.26463
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 913.37,
+        "group": "left",
+        "moment_nm": 15.316
+       },
+       "positive": {
+        "K_after_nm_per_rad": 913.37,
+        "group": "right",
+        "moment_nm": 15.316
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55393,
+       "amplitude_deg_lsj_value": 0.86662,
+       "dmf": 1.0735,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 0.78438,
+       "slack_margin_with_dmf": 0.73066,
+       "slack_moment_nm": 15.316,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0065703,
+      "zeta_brief_eta_mix_over_2": 0.0063295
+     },
+     "roll_transient": {
+      "T_band_avg": 0.074479,
+      "T_sweep_1hz": [
+       1.114,
+       1.4292,
+       2.704,
+       10.724,
+       1.4567,
+       0.70801,
+       0.44046,
+       0.30672,
+       0.22819,
+       0.17742,
+       0.1424,
+       0.11709,
+       0.098134,
+       0.083527,
+       0.072015,
+       0.062767,
+       0.055218,
+       0.048972,
+       0.043741,
+       0.039315,
+       0.035534,
+       0.032279,
+       0.029455,
+       0.026989,
+       0.024823,
+       0.022909,
+       0.021209,
+       0.019693,
+       0.018335,
+       0.017113,
+       0.01601,
+       0.015011,
+       0.014103,
+       0.013275,
+       0.012518,
+       0.011824,
+       0.011187,
+       0.0106,
+       0.010058,
+       0.0095571,
+       0.0090926,
+       0.0086612,
+       0.0082598,
+       0.0078858,
+       0.0075367,
+       0.0072104,
+       0.0069048,
+       0.0066183,
+       0.0063492,
+       0.0060963
+      ],
+      "f_n_hz": 3.821,
+      "pulse_ratio": {
+       "20ms": 0.31222,
+       "50ms": 0.75837
+      }
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 166.08,
+       "T_band_avg": 1.6601,
+       "T_band_max": 4.901,
+       "T_sweep_1hz": [
+        1.0067,
+        1.0274,
+        1.0639,
+        1.1193,
+        1.1994,
+        1.3137,
+        1.4788,
+        1.7257,
+        2.1155,
+        2.7767,
+        3.9165,
+        4.901,
+        3.7302,
+        2.4264,
+        1.6887,
+        1.2593,
+        0.9869,
+        0.80123,
+        0.66771,
+        0.56767,
+        0.49028,
+        0.42887,
+        0.37912,
+        0.33813,
+        0.30386,
+        0.27485,
+        0.25004,
+        0.22862,
+        0.20997,
+        0.19362,
+        0.1792,
+        0.16639,
+        0.15496,
+        0.14472,
+        0.13549,
+        0.12715,
+        0.11958,
+        0.11269,
+        0.10639,
+        0.10062,
+        0.095325,
+        0.090444,
+        0.085938,
+        0.081768,
+        0.077901,
+        0.074308,
+        0.070963,
+        0.067843,
+        0.064929,
+        0.062201
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.93578,
+        "print_petg": 0.064219,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.20839,
+       "f_n_hz": 11.979,
+       "pulse_ratio": {
+        "20ms": 0.79585,
+        "50ms": 1.4752
+       },
+       "zeta_equiv": 0.1042
+      },
+      "taut": {
+       "K_n_per_mm": 10595.0,
+       "T_band_avg": 1.0354,
+       "T_band_max": 1.0733,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0004,
+        1.001,
+        1.0018,
+        1.0027,
+        1.0039,
+        1.0054,
+        1.007,
+        1.0089,
+        1.011,
+        1.0134,
+        1.016,
+        1.0188,
+        1.0219,
+        1.0252,
+        1.0288,
+        1.0326,
+        1.0367,
+        1.041,
+        1.0457,
+        1.0506,
+        1.0558,
+        1.0613,
+        1.0671,
+        1.0733,
+        1.0797,
+        1.0865,
+        1.0936,
+        1.1011,
+        1.109,
+        1.1173,
+        1.1259,
+        1.135,
+        1.1445,
+        1.1544,
+        1.1649,
+        1.1758,
+        1.1872,
+        1.1992,
+        1.2117,
+        1.2249,
+        1.2386,
+        1.253,
+        1.2681,
+        1.2839,
+        1.3005,
+        1.3179,
+        1.3362,
+        1.3554,
+        1.3755
+       ],
+       "energy_share": {
+        "cable": 0.98433,
+        "disc_pu": 0.014668,
+        "print_petg": 0.0010066,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.01311,
+       "f_n_hz": 95.683,
+       "pulse_ratio": {
+        "20ms": 1.2963,
+        "50ms": 1.0806
+       },
+       "zeta_equiv": 0.0065549
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8724.7,
+      "K_nm_per_deg": 153.7,
+      "K_nm_per_rad": 8806.4,
+      "dmf_at_hz": {
+       "1": 1.0162,
+       "2": 1.068,
+       "3": 1.1672,
+       "4": 1.3416,
+       "6": 2.3411,
+       "8": 46.854
+      },
+      "energy_share": {
+       "cable": 0.99812,
+       "disc_pu": 0.0019321,
+       "geometric": -9.8411e-05,
+       "print_petg": 4.8251e-05,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010408,
+      "eta_on_K": 0.010409,
+      "f_n_hz": 7.9269,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.095335,
+        0.13644
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1166.6,
+        "group": "back",
+        "moment_nm": 32.828
+       },
+       "positive": {
+        "K_after_nm_per_rad": 3570.1,
+        "group": "front",
+        "moment_nm": 59.722
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.45231,
+       "amplitude_deg_lsj_value": 0.60169,
+       "dmf": 1.068,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 0.50904,
+       "slack_margin_with_dmf": 0.47663,
+       "slack_moment_nm": 32.828,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0052532,
+      "zeta_brief_eta_mix_over_2": 0.0052039
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.53354,
+      "T_sweep_1hz": [
+       1.0257,
+       1.078,
+       1.1781,
+       1.3541,
+       1.6761,
+       2.3628,
+       4.5791,
+       47.402,
+       3.4897,
+       1.7064,
+       1.0904,
+       0.78146,
+       0.59744,
+       0.47631,
+       0.39113,
+       0.32836,
+       0.28045,
+       0.24287,
+       0.21273,
+       0.18812,
+       0.16773,
+       0.1506,
+       0.13606,
+       0.1236,
+       0.11283,
+       0.10344,
+       0.095214,
+       0.087953,
+       0.08151,
+       0.075766,
+       0.07062,
+       0.065991,
+       0.061811,
+       0.058023,
+       0.054578,
+       0.051435,
+       0.048561,
+       0.045924,
+       0.043499,
+       0.041263,
+       0.039198,
+       0.037285,
+       0.035511,
+       0.033862,
+       0.032326,
+       0.030893,
+       0.029554,
+       0.028301,
+       0.027127,
+       0.026025
+      ],
+      "f_n_hz": 7.9269,
+      "pulse_ratio": {
+       "20ms": 0.62007,
+       "50ms": 1.3663
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2168.3,
+      "K_nm_per_deg": 39.27,
+      "K_nm_per_rad": 2250.0,
+      "dmf_at_hz": {
+       "1": 1.0735,
+       "2": 1.3773,
+       "3": 2.6063,
+       "4": 10.343,
+       "6": 0.6822,
+       "8": 0.29554
+      },
+      "energy_share": {
+       "cable": 0.99321,
+       "disc_pu": 0.0071266,
+       "geometric": -0.00033287,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.011501,
+      "eta_on_K": 0.011504,
+      "f_n_hz": 3.821,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.18491,
+        0.26463
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 913.37,
+        "group": "left",
+        "moment_nm": 15.316
+       },
+       "positive": {
+        "K_after_nm_per_rad": 913.37,
+        "group": "right",
+        "moment_nm": 15.316
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55393,
+       "amplitude_deg_lsj_value": 0.86662,
+       "dmf": 1.0735,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 0.78438,
+       "slack_margin_with_dmf": 0.73066,
+       "slack_moment_nm": 15.316,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0059691,
+      "zeta_brief_eta_mix_over_2": 0.0057503
+     },
+     "roll_transient": {
+      "T_band_avg": 0.074478,
+      "T_sweep_1hz": [
+       1.114,
+       1.4292,
+       2.7042,
+       10.741,
+       1.4567,
+       0.708,
+       0.44045,
+       0.30671,
+       0.22819,
+       0.17742,
+       0.1424,
+       0.11709,
+       0.098132,
+       0.083526,
+       0.072014,
+       0.062766,
+       0.055217,
+       0.048971,
+       0.04374,
+       0.039314,
+       0.035534,
+       0.032279,
+       0.029455,
+       0.026989,
+       0.024822,
+       0.022908,
+       0.021209,
+       0.019693,
+       0.018335,
+       0.017113,
+       0.01601,
+       0.015011,
+       0.014102,
+       0.013275,
+       0.012518,
+       0.011824,
+       0.011187,
+       0.0106,
+       0.010058,
+       0.009557,
+       0.0090924,
+       0.008661,
+       0.0082597,
+       0.0078857,
+       0.0075366,
+       0.0072103,
+       0.0069047,
+       0.0066182,
+       0.0063492,
+       0.0060963
+      ],
+      "f_n_hz": 3.821,
+      "pulse_ratio": {
+       "20ms": 0.31251,
+       "50ms": 0.75909
+      }
+     }
+    },
+    "notes": [
+     "gap targets.json r2.free_cable_mm",
+     "print E_z targets.json print.petg.e_z_mpa"
+    ],
+    "preload_n": {
+     "back": 497.97,
+     "front": 750.0,
+     "side": 300.0
+    },
+    "share_weighted_levers_mm": {
+     "back": 44.738,
+     "front": 25.501,
+     "side": 25.354
+    },
+    "standing_squeeze_n": 1848.0,
+    "stiffness_source": {
+     "axial": "derived (joints in series + taut tendons, this script)",
+     "rotational": "derived (frozen-share model, this script)"
+    }
+   },
+   "selected_because": "first variant whose name contains 'keyed'",
+   "sensitivity": [
+    {
+     "axial_T_band_avg": 1.073,
+     "axial_f_n_hz": 68.186,
+     "factor": 0.5,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 5.5836,
+     "pitch_zeta": 0.0055067,
+     "roll_f_n_hz": 2.6592
+    },
+    {
+     "axial_T_band_avg": 1.0354,
+     "axial_f_n_hz": 95.683,
+     "factor": 1.0,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 7.9265,
+     "pitch_zeta": 0.0052537,
+     "roll_f_n_hz": 3.8204
+    },
+    {
+     "axial_T_band_avg": 1.0175,
+     "axial_f_n_hz": 134.78,
+     "factor": 2.0,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 11.231,
+     "pitch_zeta": 0.005127,
+     "roll_f_n_hz": 5.4445
+    },
+    {
+     "axial_T_band_avg": 1.0357,
+     "axial_f_n_hz": 95.307,
+     "factor": 0.5,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 7.925,
+     "pitch_zeta": 0.0052168,
+     "roll_f_n_hz": 3.8204
+    },
+    {
+     "axial_T_band_avg": 1.0354,
+     "axial_f_n_hz": 95.683,
+     "factor": 1.0,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 7.9265,
+     "pitch_zeta": 0.0052537,
+     "roll_f_n_hz": 3.8204
+    },
+    {
+     "axial_T_band_avg": 1.0349,
+     "axial_f_n_hz": 96.43,
+     "factor": 2.0,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 7.9295,
+     "pitch_zeta": 0.0053241,
+     "roll_f_n_hz": 3.8204
+    }
+   ],
+   "sized": {
+    "eta_pu_high": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 166.08,
+       "T_band_avg": 1.3309,
+       "T_band_max": 2.9482,
+       "T_sweep_1hz": [
+        1.0062,
+        1.0252,
+        1.0585,
+        1.1086,
+        1.1797,
+        1.2786,
+        1.4159,
+        1.6082,
+        1.88,
+        2.2566,
+        2.7036,
+        2.9482,
+        2.6447,
+        2.0697,
+        1.5803,
+        1.232,
+        0.98788,
+        0.81245,
+        0.68235,
+        0.583,
+        0.5052,
+        0.44294,
+        0.39221,
+        0.35022,
+        0.31501,
+        0.28514,
+        0.25954,
+        0.2374,
+        0.21811,
+        0.20118,
+        0.18623,
+        0.17296,
+        0.1611,
+        0.15047,
+        0.14089,
+        0.13223,
+        0.12437,
+        0.11721,
+        0.11067,
+        0.10467,
+        0.099163,
+        0.094089,
+        0.089405,
+        0.085069,
+        0.081048,
+        0.077312,
+        0.073833,
+        0.070588,
+        0.067557,
+        0.06472
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.93578,
+        "print_petg": 0.064219,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.36055,
+       "f_n_hz": 11.979,
+       "pulse_ratio": {
+        "20ms": 0.75219,
+        "50ms": 1.3733
+       },
+       "zeta_equiv": 0.18028
+      },
+      "taut": {
+       "K_n_per_mm": 10595.0,
+       "T_band_avg": 1.0354,
+       "T_band_max": 1.0732,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0004,
+        1.001,
+        1.0018,
+        1.0027,
+        1.0039,
+        1.0054,
+        1.007,
+        1.0089,
+        1.011,
+        1.0134,
+        1.016,
+        1.0188,
+        1.0219,
+        1.0252,
+        1.0288,
+        1.0326,
+        1.0367,
+        1.041,
+        1.0457,
+        1.0506,
+        1.0558,
+        1.0613,
+        1.0671,
+        1.0732,
+        1.0797,
+        1.0865,
+        1.0936,
+        1.1011,
+        1.109,
+        1.1172,
+        1.1259,
+        1.135,
+        1.1445,
+        1.1544,
+        1.1649,
+        1.1758,
+        1.1872,
+        1.1992,
+        1.2117,
+        1.2248,
+        1.2386,
+        1.253,
+        1.2681,
+        1.2839,
+        1.3005,
+        1.3179,
+        1.3362,
+        1.3553,
+        1.3755
+       ],
+       "energy_share": {
+        "cable": 0.98433,
+        "disc_pu": 0.014668,
+        "print_petg": 0.0010066,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.015495,
+       "f_n_hz": 95.683,
+       "pulse_ratio": {
+        "20ms": 1.2947,
+        "50ms": 1.0788
+       },
+       "zeta_equiv": 0.0077474
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8723.8,
+      "K_nm_per_deg": 153.69,
+      "K_nm_per_rad": 8805.6,
+      "dmf_at_hz": {
+       "1": 1.0162,
+       "2": 1.068,
+       "3": 1.1672,
+       "4": 1.3416,
+       "6": 2.3414,
+       "8": 46.314
+      },
+      "energy_share": {
+       "cable": 0.99822,
+       "disc_pu": 0.0019323,
+       "geometric": -0.00019684,
+       "print_petg": 4.8256e-05,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010722,
+      "eta_on_K": 0.010724,
+      "f_n_hz": 7.9265,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.095339,
+        0.13644
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1165.8,
+        "group": "back",
+        "moment_nm": 65.65
+       },
+       "positive": {
+        "K_after_nm_per_rad": 3569.2,
+        "group": "front",
+        "moment_nm": 119.43
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.45236,
+       "amplitude_deg_lsj_value": 0.60175,
+       "dmf": 1.068,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 1.018,
+       "slack_margin_with_dmf": 0.95317,
+       "slack_moment_nm": 65.65,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0054123,
+      "zeta_brief_eta_mix_over_2": 0.005361
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.53342,
+      "T_sweep_1hz": [
+       1.0257,
+       1.078,
+       1.1781,
+       1.3542,
+       1.6762,
+       2.3631,
+       4.5804,
+       46.86,
+       3.488,
+       1.706,
+       1.0902,
+       0.78132,
+       0.59735,
+       0.47624,
+       0.39108,
+       0.32832,
+       0.28042,
+       0.24284,
+       0.2127,
+       0.1881,
+       0.16771,
+       0.15059,
+       0.13605,
+       0.12359,
+       0.11282,
+       0.10343,
+       0.095204,
+       0.087943,
+       0.081502,
+       0.075758,
+       0.070613,
+       0.065984,
+       0.061805,
+       0.058017,
+       0.054572,
+       0.05143,
+       0.048556,
+       0.045919,
+       0.043494,
+       0.041259,
+       0.039194,
+       0.037282,
+       0.035507,
+       0.033858,
+       0.032322,
+       0.03089,
+       0.029551,
+       0.028299,
+       0.027125,
+       0.026023
+      ],
+      "f_n_hz": 7.9265,
+      "pulse_ratio": {
+       "20ms": 0.61989,
+       "50ms": 1.3659
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2167.5,
+      "K_nm_per_deg": 39.257,
+      "K_nm_per_rad": 2249.3,
+      "dmf_at_hz": {
+       "1": 1.0735,
+       "2": 1.3775,
+       "3": 2.6076,
+       "4": 10.285,
+       "6": 0.6818,
+       "8": 0.29541
+      },
+      "energy_share": {
+       "cable": 0.99354,
+       "disc_pu": 0.007129,
+       "geometric": -0.00066596,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.012659,
+      "eta_on_K": 0.012667,
+      "f_n_hz": 3.8204,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.18494,
+        0.26468
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 912.62,
+        "group": "left",
+        "moment_nm": 30.623
+       },
+       "positive": {
+        "K_after_nm_per_rad": 912.62,
+        "group": "right",
+        "moment_nm": 30.623
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55413,
+       "amplitude_deg_lsj_value": 0.86694,
+       "dmf": 1.0735,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 1.5682,
+       "slack_margin_with_dmf": 1.4608,
+       "slack_moment_nm": 30.623,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.0065726,
+      "zeta_brief_eta_mix_over_2": 0.0063295
+     },
+     "roll_transient": {
+      "T_band_avg": 0.074451,
+      "T_sweep_1hz": [
+       1.114,
+       1.4294,
+       2.7055,
+       10.683,
+       1.4555,
+       0.70761,
+       0.44025,
+       0.30658,
+       0.2281,
+       0.17735,
+       0.14235,
+       0.11705,
+       0.098098,
+       0.083497,
+       0.071989,
+       0.062744,
+       0.055199,
+       0.048955,
+       0.043726,
+       0.039301,
+       0.035522,
+       0.032268,
+       0.029445,
+       0.02698,
+       0.024814,
+       0.022901,
+       0.021202,
+       0.019686,
+       0.018329,
+       0.017107,
+       0.016005,
+       0.015006,
+       0.014098,
+       0.01327,
+       0.012514,
+       0.01182,
+       0.011183,
+       0.010597,
+       0.010055,
+       0.0095539,
+       0.0090895,
+       0.0086583,
+       0.0082571,
+       0.0078832,
+       0.0075342,
+       0.0072079,
+       0.0069025,
+       0.006616,
+       0.0063471,
+       0.0060943
+      ],
+      "f_n_hz": 3.8204,
+      "pulse_ratio": {
+       "20ms": 0.31217,
+       "50ms": 0.75826
+      }
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 166.08,
+       "T_band_avg": 1.6601,
+       "T_band_max": 4.901,
+       "T_sweep_1hz": [
+        1.0067,
+        1.0274,
+        1.0639,
+        1.1193,
+        1.1994,
+        1.3137,
+        1.4788,
+        1.7257,
+        2.1155,
+        2.7767,
+        3.9165,
+        4.901,
+        3.7302,
+        2.4264,
+        1.6887,
+        1.2593,
+        0.9869,
+        0.80123,
+        0.66771,
+        0.56767,
+        0.49028,
+        0.42887,
+        0.37912,
+        0.33813,
+        0.30386,
+        0.27485,
+        0.25004,
+        0.22862,
+        0.20997,
+        0.19362,
+        0.1792,
+        0.16639,
+        0.15496,
+        0.14472,
+        0.13549,
+        0.12715,
+        0.11958,
+        0.11269,
+        0.10639,
+        0.10062,
+        0.095325,
+        0.090444,
+        0.085938,
+        0.081768,
+        0.077901,
+        0.074308,
+        0.070963,
+        0.067843,
+        0.064929,
+        0.062201
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.93578,
+        "print_petg": 0.064219,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.20839,
+       "f_n_hz": 11.979,
+       "pulse_ratio": {
+        "20ms": 0.79585,
+        "50ms": 1.4752
+       },
+       "zeta_equiv": 0.1042
+      },
+      "taut": {
+       "K_n_per_mm": 10595.0,
+       "T_band_avg": 1.0354,
+       "T_band_max": 1.0733,
+       "T_sweep_1hz": [
+        1.0001,
+        1.0004,
+        1.001,
+        1.0018,
+        1.0027,
+        1.0039,
+        1.0054,
+        1.007,
+        1.0089,
+        1.011,
+        1.0134,
+        1.016,
+        1.0188,
+        1.0219,
+        1.0252,
+        1.0288,
+        1.0326,
+        1.0367,
+        1.041,
+        1.0457,
+        1.0506,
+        1.0558,
+        1.0613,
+        1.0671,
+        1.0733,
+        1.0797,
+        1.0865,
+        1.0936,
+        1.1011,
+        1.109,
+        1.1173,
+        1.1259,
+        1.135,
+        1.1445,
+        1.1544,
+        1.1649,
+        1.1758,
+        1.1872,
+        1.1992,
+        1.2117,
+        1.2249,
+        1.2386,
+        1.253,
+        1.2681,
+        1.2839,
+        1.3005,
+        1.3179,
+        1.3362,
+        1.3554,
+        1.3755
+       ],
+       "energy_share": {
+        "cable": 0.98433,
+        "disc_pu": 0.014668,
+        "print_petg": 0.0010066,
+        "steel_hertz": 0.0
+       },
+       "eta_eff": 0.01311,
+       "f_n_hz": 95.683,
+       "pulse_ratio": {
+        "20ms": 1.2963,
+        "50ms": 1.0806
+       },
+       "zeta_equiv": 0.0065549
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 8723.8,
+      "K_nm_per_deg": 153.69,
+      "K_nm_per_rad": 8805.6,
+      "dmf_at_hz": {
+       "1": 1.0162,
+       "2": 1.068,
+       "3": 1.1672,
+       "4": 1.3416,
+       "6": 2.3414,
+       "8": 46.66
+      },
+      "energy_share": {
+       "cable": 0.99822,
+       "disc_pu": 0.0019323,
+       "geometric": -0.00019684,
+       "print_petg": 4.8256e-05,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.010408,
+      "eta_on_K": 0.01041,
+      "f_n_hz": 7.9265,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.095339,
+        0.13644
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1165.8,
+        "group": "back",
+        "moment_nm": 65.65
+       },
+       "positive": {
+        "K_after_nm_per_rad": 3569.2,
+        "group": "front",
+        "moment_nm": 119.43
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.45236,
+       "amplitude_deg_lsj_value": 0.60175,
+       "dmf": 1.068,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 1.018,
+       "slack_margin_with_dmf": 0.95317,
+       "slack_moment_nm": 65.65,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0052537,
+      "zeta_brief_eta_mix_over_2": 0.0052039
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.53342,
+      "T_sweep_1hz": [
+       1.0257,
+       1.078,
+       1.1781,
+       1.3542,
+       1.6763,
+       2.3631,
+       4.5807,
+       47.205,
+       3.4881,
+       1.706,
+       1.0902,
+       0.78132,
+       0.59735,
+       0.47624,
+       0.39108,
+       0.32832,
+       0.28042,
+       0.24284,
+       0.2127,
+       0.1881,
+       0.16771,
+       0.15059,
+       0.13605,
+       0.12359,
+       0.11282,
+       0.10343,
+       0.095204,
+       0.087943,
+       0.081501,
+       0.075758,
+       0.070612,
+       0.065984,
+       0.061805,
+       0.058017,
+       0.054572,
+       0.05143,
+       0.048556,
+       0.045919,
+       0.043494,
+       0.041259,
+       0.039194,
+       0.037281,
+       0.035507,
+       0.033858,
+       0.032322,
+       0.03089,
+       0.029551,
+       0.028299,
+       0.027125,
+       0.026023
+      ],
+      "f_n_hz": 7.9265,
+      "pulse_ratio": {
+       "20ms": 0.62004,
+       "50ms": 1.3662
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 2167.5,
+      "K_nm_per_deg": 39.257,
+      "K_nm_per_rad": 2249.3,
+      "dmf_at_hz": {
+       "1": 1.0735,
+       "2": 1.3775,
+       "3": 2.6078,
+       "4": 10.303,
+       "6": 0.68181,
+       "8": 0.29541
+      },
+      "energy_share": {
+       "cable": 0.99354,
+       "disc_pu": 0.007129,
+       "geometric": -0.00066596,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.011501,
+      "eta_on_K": 0.011508,
+      "f_n_hz": 3.8204,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.18494,
+        0.26468
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 912.62,
+        "group": "left",
+        "moment_nm": 30.623
+       },
+       "positive": {
+        "K_after_nm_per_rad": 912.62,
+        "group": "right",
+        "moment_nm": 30.623
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.55413,
+       "amplitude_deg_lsj_value": 0.86694,
+       "dmf": 1.0735,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 1.5682,
+       "slack_margin_with_dmf": 1.4608,
+       "slack_moment_nm": 30.623,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.0059711,
+      "zeta_brief_eta_mix_over_2": 0.0057503
+     },
+     "roll_transient": {
+      "T_band_avg": 0.07445,
+      "T_sweep_1hz": [
+       1.114,
+       1.4294,
+       2.7058,
+       10.7,
+       1.4555,
+       0.7076,
+       0.44024,
+       0.30658,
+       0.22809,
+       0.17735,
+       0.14235,
+       0.11705,
+       0.098097,
+       0.083496,
+       0.071988,
+       0.062744,
+       0.055198,
+       0.048954,
+       0.043725,
+       0.0393,
+       0.035522,
+       0.032268,
+       0.029445,
+       0.02698,
+       0.024814,
+       0.022901,
+       0.021202,
+       0.019686,
+       0.018328,
+       0.017107,
+       0.016004,
+       0.015005,
+       0.014098,
+       0.01327,
+       0.012514,
+       0.01182,
+       0.011183,
+       0.010596,
+       0.010055,
+       0.0095538,
+       0.0090894,
+       0.0086581,
+       0.008257,
+       0.0078831,
+       0.0075341,
+       0.0072078,
+       0.0069024,
+       0.006616,
+       0.006347,
+       0.0060942
+      ],
+      "f_n_hz": 3.8204,
+      "pulse_ratio": {
+       "20ms": 0.31246,
+       "50ms": 0.75897
+      }
+     }
+    },
+    "notes": [
+     "gap targets.json r2.free_cable_mm",
+     "print E_z targets.json print.petg.e_z_mpa"
+    ],
+    "preload_n": {
+     "back": 995.95,
+     "front": 1500.0,
+     "side": 600.0
+    },
+    "share_weighted_levers_mm": {
+     "back": 44.738,
+     "front": 25.501,
+     "side": 25.354
+    },
+    "standing_squeeze_n": 3695.9,
+    "stiffness_source": {
+     "axial": "derived (joints in series + taut tendons, this script)",
+     "rotational": "derived (frozen-share model, this script)"
+    },
+    "table_check": {
+     "K_from_table_nm_per_rad": 8810.7,
+     "available": true,
+     "frozen_share_nod_deg": 0.739,
+     "governing_share_weighted_nm": 113.64
+    }
+   },
+   "variant": "D_keyed matched, keyed faces, largest area",
+   "yaw": {
+    "skipped": "no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated"
+   },
+   "yaw_full_solve": {
+    "K_nm_per_deg": 0.35851,
+    "K_nm_per_rad": 20.541,
+    "design_point": "D_keyed",
+    "disc_torsion_included": true,
+    "f_n_hz": 1.0812,
+    "lower_bound": false,
+    "per_level_nm_per_rad": [
+     191.13,
+     181.57,
+     187.67,
+     199.59,
+     177.18,
+     176.81,
+     174.98,
+     186.88,
+     190.88
+    ],
+    "rule": "docstring 12"
+   }
+  },
+  "K": {
+   "family": "K",
+   "half_preload": {
+    "eta_pu_high": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 4052.6,
+       "T_band_avg": 1.1,
+       "T_band_max": 1.217,
+       "T_sweep_1hz": [
+        1.0003,
+        1.0011,
+        1.0026,
+        1.0046,
+        1.0072,
+        1.0104,
+        1.0142,
+        1.0186,
+        1.0237,
+        1.0294,
+        1.0358,
+        1.0429,
+        1.0507,
+        1.0592,
+        1.0686,
+        1.0788,
+        1.0899,
+        1.1019,
+        1.1148,
+        1.1288,
+        1.144,
+        1.1602,
+        1.1778,
+        1.1967,
+        1.217,
+        1.239,
+        1.2626,
+        1.2882,
+        1.3157,
+        1.3455,
+        1.3778,
+        1.4128,
+        1.4508,
+        1.4921,
+        1.5373,
+        1.5867,
+        1.6409,
+        1.7006,
+        1.7665,
+        1.8397,
+        1.9214,
+        2.0129,
+        2.1161,
+        2.2332,
+        2.3673,
+        2.522,
+        2.7025,
+        2.9156,
+        3.1707,
+        3.4814
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 0.8532,
+        "steel_hertz": 0.1468
+       },
+       "eta_eff": 0.027064,
+       "f_n_hz": 59.175,
+       "pulse_ratio": {
+        "20ms": 1.628,
+        "50ms": 1.1445
+       },
+       "zeta_equiv": 0.013532
+      },
+      "taut": {
+       "K_n_per_mm": 24911.0,
+       "T_band_avg": 1.0147,
+       "T_band_max": 1.0299,
+       "T_sweep_1hz": [
+        1.0,
+        1.0002,
+        1.0004,
+        1.0007,
+        1.0012,
+        1.0017,
+        1.0023,
+        1.003,
+        1.0038,
+        1.0047,
+        1.0057,
+        1.0067,
+        1.0079,
+        1.0092,
+        1.0106,
+        1.012,
+        1.0136,
+        1.0153,
+        1.0171,
+        1.0189,
+        1.0209,
+        1.023,
+        1.0252,
+        1.0275,
+        1.0299,
+        1.0324,
+        1.035,
+        1.0378,
+        1.0407,
+        1.0436,
+        1.0467,
+        1.0499,
+        1.0533,
+        1.0567,
+        1.0603,
+        1.0641,
+        1.0679,
+        1.0719,
+        1.076,
+        1.0803,
+        1.0847,
+        1.0892,
+        1.094,
+        1.0988,
+        1.1038,
+        1.109,
+        1.1143,
+        1.1198,
+        1.1255,
+        1.1314
+       ],
+       "energy_share": {
+        "cable": 0.83732,
+        "disc_pu": 0.0,
+        "print_petg": 0.1388,
+        "steel_hertz": 0.023882
+       },
+       "eta_eff": 0.012776,
+       "f_n_hz": 146.71,
+       "pulse_ratio": {
+        "20ms": 1.154,
+        "50ms": 1.063
+       },
+       "zeta_equiv": 0.006388
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 10212.0,
+      "K_nm_per_deg": 179.65,
+      "K_nm_per_rad": 10293.0,
+      "dmf_at_hz": {
+       "1": 1.0138,
+       "2": 1.0575,
+       "3": 1.1394,
+       "4": 1.278,
+       "6": 1.9587,
+       "8": 7.6846
+      },
+      "energy_share": {
+       "cable": 0.99163,
+       "disc_pu": 0.0,
+       "geometric": 0.0017087,
+       "print_petg": 0.0056836,
+       "steel_hertz": 0.00097793
+      },
+      "eta_mix": 0.010114,
+      "eta_on_K": 0.010097,
+      "f_n_hz": 8.5758,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.088121,
+        0.12611
+       ]
+      },
+      "identity_residual_nm_per_rad": 1.8626e-12,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1653.6,
+        "group": "back",
+        "moment_nm": 35.011
+       },
+       "positive": {
+        "K_after_nm_per_rad": 6246.7,
+        "group": "front",
+        "moment_nm": 87.658
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.38266,
+       "amplitude_deg_lsj_value": 0.50904,
+       "dmf": 1.0575,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 0.54288,
+       "slack_margin_with_dmf": 0.51335,
+       "slack_moment_nm": 35.011,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0050887,
+      "zeta_brief_eta_mix_over_2": 0.0050569
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.83962,
+      "T_sweep_1hz": [
+       1.0219,
+       1.066,
+       1.1485,
+       1.2882,
+       1.527,
+       1.9742,
+       3.0191,
+       7.7434,
+       9.8948,
+       2.8013,
+       1.5621,
+       1.0522,
+       0.77665,
+       0.60541,
+       0.4895,
+       0.40633,
+       0.34409,
+       0.29601,
+       0.25791,
+       0.2271,
+       0.20176,
+       0.18062,
+       0.16278,
+       0.14755,
+       0.13444,
+       0.12306,
+       0.11311,
+       0.10435,
+       0.096602,
+       0.089705,
+       0.083539,
+       0.078002,
+       0.073009,
+       0.06849,
+       0.064386,
+       0.060646,
+       0.057229,
+       0.054097,
+       0.051219,
+       0.048568,
+       0.046121,
+       0.043856,
+       0.041757,
+       0.039806,
+       0.037991,
+       0.036298,
+       0.034717,
+       0.033239,
+       0.031853,
+       0.030554
+      ],
+      "f_n_hz": 8.5758,
+      "pulse_ratio": {
+       "20ms": 0.6674,
+       "50ms": 1.4383
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 6644.2,
+      "K_nm_per_deg": 117.39,
+      "K_nm_per_rad": 6726.0,
+      "dmf_at_hz": {
+       "1": 1.0229,
+       "2": 1.0982,
+       "3": 1.2518,
+       "4": 1.5567,
+       "6": 5.1138,
+       "8": 2.3219
+      },
+      "energy_share": {
+       "cable": 0.99676,
+       "disc_pu": 0.0,
+       "geometric": 0.00324,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.01,
+      "eta_on_K": 0.0099676,
+      "f_n_hz": 6.6888,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.10563,
+        0.15117
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 2486.4,
+        "group": "left",
+        "moment_nm": 15.262
+       },
+       "positive": {
+        "K_after_nm_per_rad": 2486.4,
+        "group": "right",
+        "moment_nm": 15.262
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.17224,
+       "amplitude_deg_lsj_value": 0.26947,
+       "dmf": 1.0229,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 0.78158,
+       "slack_margin_with_dmf": 0.76411,
+       "slack_moment_nm": 15.262,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0050451,
+      "zeta_brief_eta_mix_over_2": 0.005
+     },
+     "roll_transient": {
+      "T_band_avg": 0.29155,
+      "T_sweep_1hz": [
+       1.0354,
+       1.1117,
+       1.2672,
+       1.5758,
+       2.2939,
+       5.1756,
+       10.571,
+       2.3509,
+       1.249,
+       0.81958,
+       0.5939,
+       0.45629,
+       0.36449,
+       0.29943,
+       0.25126,
+       0.21439,
+       0.18542,
+       0.16219,
+       0.14321,
+       0.12749,
+       0.1143,
+       0.10311,
+       0.093528,
+       0.085254,
+       0.078055,
+       0.071749,
+       0.066191,
+       0.061267,
+       0.056881,
+       0.052957,
+       0.049431,
+       0.046251,
+       0.043372,
+       0.040757,
+       0.038375,
+       0.036197,
+       0.034202,
+       0.032369,
+       0.03068,
+       0.029122,
+       0.02768,
+       0.026344,
+       0.025103,
+       0.023948,
+       0.022872,
+       0.021867,
+       0.020927,
+       0.020047,
+       0.019222,
+       0.018447
+      ],
+      "f_n_hz": 6.6888,
+      "pulse_ratio": {
+       "20ms": 0.52848,
+       "50ms": 1.2083
+      }
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 4052.6,
+       "T_band_avg": 1.1,
+       "T_band_max": 1.217,
+       "T_sweep_1hz": [
+        1.0003,
+        1.0011,
+        1.0026,
+        1.0046,
+        1.0072,
+        1.0104,
+        1.0142,
+        1.0186,
+        1.0237,
+        1.0294,
+        1.0358,
+        1.0429,
+        1.0507,
+        1.0592,
+        1.0686,
+        1.0788,
+        1.0899,
+        1.1019,
+        1.1148,
+        1.1288,
+        1.144,
+        1.1602,
+        1.1778,
+        1.1967,
+        1.217,
+        1.239,
+        1.2626,
+        1.2882,
+        1.3157,
+        1.3455,
+        1.3778,
+        1.4128,
+        1.4508,
+        1.4921,
+        1.5373,
+        1.5867,
+        1.6409,
+        1.7006,
+        1.7665,
+        1.8397,
+        1.9214,
+        2.0129,
+        2.1161,
+        2.2332,
+        2.3673,
+        2.522,
+        2.7025,
+        2.9156,
+        3.1707,
+        3.4814
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 0.8532,
+        "steel_hertz": 0.1468
+       },
+       "eta_eff": 0.027064,
+       "f_n_hz": 59.175,
+       "pulse_ratio": {
+        "20ms": 1.628,
+        "50ms": 1.1445
+       },
+       "zeta_equiv": 0.013532
+      },
+      "taut": {
+       "K_n_per_mm": 24911.0,
+       "T_band_avg": 1.0147,
+       "T_band_max": 1.0299,
+       "T_sweep_1hz": [
+        1.0,
+        1.0002,
+        1.0004,
+        1.0007,
+        1.0012,
+        1.0017,
+        1.0023,
+        1.003,
+        1.0038,
+        1.0047,
+        1.0057,
+        1.0067,
+        1.0079,
+        1.0092,
+        1.0106,
+        1.012,
+        1.0136,
+        1.0153,
+        1.0171,
+        1.0189,
+        1.0209,
+        1.023,
+        1.0252,
+        1.0275,
+        1.0299,
+        1.0324,
+        1.035,
+        1.0378,
+        1.0407,
+        1.0436,
+        1.0467,
+        1.0499,
+        1.0533,
+        1.0567,
+        1.0603,
+        1.0641,
+        1.0679,
+        1.0719,
+        1.076,
+        1.0803,
+        1.0847,
+        1.0892,
+        1.094,
+        1.0988,
+        1.1038,
+        1.109,
+        1.1143,
+        1.1198,
+        1.1255,
+        1.1314
+       ],
+       "energy_share": {
+        "cable": 0.83732,
+        "disc_pu": 0.0,
+        "print_petg": 0.1388,
+        "steel_hertz": 0.023882
+       },
+       "eta_eff": 0.012776,
+       "f_n_hz": 146.71,
+       "pulse_ratio": {
+        "20ms": 1.154,
+        "50ms": 1.063
+       },
+       "zeta_equiv": 0.006388
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 10212.0,
+      "K_nm_per_deg": 179.65,
+      "K_nm_per_rad": 10293.0,
+      "dmf_at_hz": {
+       "1": 1.0138,
+       "2": 1.0575,
+       "3": 1.1394,
+       "4": 1.278,
+       "6": 1.9587,
+       "8": 7.6846
+      },
+      "energy_share": {
+       "cable": 0.99163,
+       "disc_pu": 0.0,
+       "geometric": 0.0017087,
+       "print_petg": 0.0056836,
+       "steel_hertz": 0.00097793
+      },
+      "eta_mix": 0.010114,
+      "eta_on_K": 0.010097,
+      "f_n_hz": 8.5758,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.088121,
+        0.12611
+       ]
+      },
+      "identity_residual_nm_per_rad": 1.8626e-12,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1653.6,
+        "group": "back",
+        "moment_nm": 35.011
+       },
+       "positive": {
+        "K_after_nm_per_rad": 6246.7,
+        "group": "front",
+        "moment_nm": 87.658
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.38266,
+       "amplitude_deg_lsj_value": 0.50904,
+       "dmf": 1.0575,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 0.54288,
+       "slack_margin_with_dmf": 0.51335,
+       "slack_moment_nm": 35.011,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0050887,
+      "zeta_brief_eta_mix_over_2": 0.0050569
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.83962,
+      "T_sweep_1hz": [
+       1.0219,
+       1.066,
+       1.1485,
+       1.2882,
+       1.527,
+       1.9742,
+       3.0191,
+       7.7434,
+       9.8948,
+       2.8013,
+       1.5621,
+       1.0522,
+       0.77665,
+       0.60541,
+       0.4895,
+       0.40633,
+       0.34409,
+       0.29601,
+       0.25791,
+       0.2271,
+       0.20176,
+       0.18062,
+       0.16278,
+       0.14755,
+       0.13444,
+       0.12306,
+       0.11311,
+       0.10435,
+       0.096602,
+       0.089705,
+       0.083539,
+       0.078002,
+       0.073009,
+       0.06849,
+       0.064386,
+       0.060646,
+       0.057229,
+       0.054097,
+       0.051219,
+       0.048568,
+       0.046121,
+       0.043856,
+       0.041757,
+       0.039806,
+       0.037991,
+       0.036298,
+       0.034717,
+       0.033239,
+       0.031853,
+       0.030554
+      ],
+      "f_n_hz": 8.5758,
+      "pulse_ratio": {
+       "20ms": 0.6674,
+       "50ms": 1.4383
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 6644.2,
+      "K_nm_per_deg": 117.39,
+      "K_nm_per_rad": 6726.0,
+      "dmf_at_hz": {
+       "1": 1.0229,
+       "2": 1.0982,
+       "3": 1.2518,
+       "4": 1.5567,
+       "6": 5.1138,
+       "8": 2.3219
+      },
+      "energy_share": {
+       "cable": 0.99676,
+       "disc_pu": 0.0,
+       "geometric": 0.00324,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.01,
+      "eta_on_K": 0.0099676,
+      "f_n_hz": 6.6888,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.10563,
+        0.15117
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 2486.4,
+        "group": "left",
+        "moment_nm": 15.262
+       },
+       "positive": {
+        "K_after_nm_per_rad": 2486.4,
+        "group": "right",
+        "moment_nm": 15.262
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.17224,
+       "amplitude_deg_lsj_value": 0.26947,
+       "dmf": 1.0229,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "note": "a tendon goes slack inside the walking amplitude: the linear estimate is invalid (a lower bound on motion)",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 0.78158,
+       "slack_margin_with_dmf": 0.76411,
+       "slack_moment_nm": 15.262,
+       "tendon_slack_within_amplitude": true
+      },
+      "zeta": 0.0050451,
+      "zeta_brief_eta_mix_over_2": 0.005
+     },
+     "roll_transient": {
+      "T_band_avg": 0.29155,
+      "T_sweep_1hz": [
+       1.0354,
+       1.1117,
+       1.2672,
+       1.5758,
+       2.2939,
+       5.1756,
+       10.571,
+       2.3509,
+       1.249,
+       0.81958,
+       0.5939,
+       0.45629,
+       0.36449,
+       0.29943,
+       0.25126,
+       0.21439,
+       0.18542,
+       0.16219,
+       0.14321,
+       0.12749,
+       0.1143,
+       0.10311,
+       0.093528,
+       0.085254,
+       0.078055,
+       0.071749,
+       0.066191,
+       0.061267,
+       0.056881,
+       0.052957,
+       0.049431,
+       0.046251,
+       0.043372,
+       0.040757,
+       0.038375,
+       0.036197,
+       0.034202,
+       0.032369,
+       0.03068,
+       0.029122,
+       0.02768,
+       0.026344,
+       0.025103,
+       0.023948,
+       0.022872,
+       0.021867,
+       0.020927,
+       0.020047,
+       0.019222,
+       0.018447
+      ],
+      "f_n_hz": 6.6888,
+      "pulse_ratio": {
+       "20ms": 0.52848,
+       "50ms": 1.2083
+      }
+     }
+    },
+    "notes": [
+     "K group stiffness from design_points.K_3x4 (the cable count that passes G5; third pass)",
+     "gap targets.json r2.free_cable_mm",
+     "print E_z targets.json print.petg.e_z_mpa"
+    ],
+    "preload_n": {
+     "back": 641.96,
+     "front": 1100.0,
+     "side": 300.0
+    },
+    "share_weighted_levers_mm": {
+     "back": 40.307,
+     "front": 20.657,
+     "side": 25.354
+    },
+    "standing_squeeze_n": 2342.0,
+    "stiffness_source": {
+     "axial": "derived (joints in series + taut tendons, this script)",
+     "rotational": "derived (frozen-share model, this script)"
+    }
+   },
+   "selected_because": "first variant whose name contains 'K'",
+   "sensitivity": [
+    {
+     "axial_T_band_avg": 1.0254,
+     "axial_f_n_hz": 112.35,
+     "factor": 0.5,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 6.0739,
+     "pitch_zeta": 0.0051337,
+     "roll_f_n_hz": 4.7238
+    },
+    {
+     "axial_T_band_avg": 1.0146,
+     "axial_f_n_hz": 147.09,
+     "factor": 1.0,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 8.5841,
+     "pitch_zeta": 0.005083,
+     "roll_f_n_hz": 6.6997
+    },
+    {
+     "axial_T_band_avg": 1.0079,
+     "axial_f_n_hz": 199.14,
+     "factor": 2.0,
+     "parameter": "tendon",
+     "pitch_f_n_hz": 12.131,
+     "pitch_zeta": 0.0050473,
+     "roll_f_n_hz": 9.4884
+    },
+    {
+     "axial_T_band_avg": 1.016,
+     "axial_f_n_hz": 140.81,
+     "factor": 0.5,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 8.5681,
+     "pitch_zeta": 0.0050588,
+     "roll_f_n_hz": 6.6997
+    },
+    {
+     "axial_T_band_avg": 1.0146,
+     "axial_f_n_hz": 147.09,
+     "factor": 1.0,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 8.5841,
+     "pitch_zeta": 0.005083,
+     "roll_f_n_hz": 6.6997
+    },
+    {
+     "axial_T_band_avg": 1.0125,
+     "axial_f_n_hz": 158.89,
+     "factor": 2.0,
+     "parameter": "joint_axial",
+     "pitch_f_n_hz": 8.6092,
+     "pitch_zeta": 0.0051105,
+     "roll_f_n_hz": 6.6997
+    }
+   ],
+   "sized": {
+    "eta_pu_high": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 4179.1,
+       "T_band_avg": 1.0966,
+       "T_band_max": 1.2091,
+       "T_sweep_1hz": [
+        1.0003,
+        1.0011,
+        1.0025,
+        1.0044,
+        1.007,
+        1.0101,
+        1.0137,
+        1.018,
+        1.0229,
+        1.0285,
+        1.0346,
+        1.0415,
+        1.0491,
+        1.0573,
+        1.0664,
+        1.0762,
+        1.0869,
+        1.0985,
+        1.111,
+        1.1245,
+        1.139,
+        1.1546,
+        1.1715,
+        1.1896,
+        1.2091,
+        1.2301,
+        1.2527,
+        1.277,
+        1.3033,
+        1.3316,
+        1.3622,
+        1.3953,
+        1.4312,
+        1.4702,
+        1.5127,
+        1.559,
+        1.6096,
+        1.6652,
+        1.7264,
+        1.7941,
+        1.8692,
+        1.9529,
+        2.0468,
+        2.1528,
+        2.2731,
+        2.4109,
+        2.57,
+        2.7558,
+        2.9752,
+        3.2383
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 0.87984,
+        "steel_hertz": 0.12016
+       },
+       "eta_eff": 0.027597,
+       "f_n_hz": 60.092,
+       "pulse_ratio": {
+        "20ms": 1.6192,
+        "50ms": 1.1472
+       },
+       "zeta_equiv": 0.013798
+      },
+      "taut": {
+       "K_n_per_mm": 25038.0,
+       "T_band_avg": 1.0146,
+       "T_band_max": 1.0297,
+       "T_sweep_1hz": [
+        1.0,
+        1.0002,
+        1.0004,
+        1.0007,
+        1.0012,
+        1.0017,
+        1.0023,
+        1.003,
+        1.0038,
+        1.0046,
+        1.0056,
+        1.0067,
+        1.0079,
+        1.0091,
+        1.0105,
+        1.012,
+        1.0135,
+        1.0152,
+        1.017,
+        1.0188,
+        1.0208,
+        1.0229,
+        1.0251,
+        1.0273,
+        1.0297,
+        1.0322,
+        1.0349,
+        1.0376,
+        1.0404,
+        1.0434,
+        1.0465,
+        1.0497,
+        1.053,
+        1.0564,
+        1.06,
+        1.0637,
+        1.0675,
+        1.0715,
+        1.0756,
+        1.0798,
+        1.0842,
+        1.0888,
+        1.0934,
+        1.0983,
+        1.1032,
+        1.1084,
+        1.1137,
+        1.1192,
+        1.1248,
+        1.1306
+       ],
+       "energy_share": {
+        "cable": 0.83309,
+        "disc_pu": 0.0,
+        "print_petg": 0.14686,
+        "steel_hertz": 0.020056
+       },
+       "eta_eff": 0.012937,
+       "f_n_hz": 147.09,
+       "pulse_ratio": {
+        "20ms": 1.1545,
+        "50ms": 1.0629
+       },
+       "zeta_equiv": 0.0064686
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 10231.0,
+      "K_nm_per_deg": 180.0,
+      "K_nm_per_rad": 10313.0,
+      "dmf_at_hz": {
+       "1": 1.0138,
+       "2": 1.0574,
+       "3": 1.1391,
+       "4": 1.2773,
+       "6": 1.955,
+       "8": 7.5872
+      },
+      "energy_share": {
+       "cable": 0.9898,
+       "disc_pu": 0.0,
+       "geometric": 0.0034109,
+       "print_petg": 0.0059717,
+       "steel_hertz": 0.00081554
+      },
+      "eta_mix": 0.01012,
+      "eta_on_K": 0.010085,
+      "f_n_hz": 8.5841,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.088036,
+        0.12599
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1675.0,
+        "group": "back",
+        "moment_nm": 70.116
+       },
+       "positive": {
+        "K_after_nm_per_rad": 6278.6,
+        "group": "front",
+        "moment_nm": 175.8
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.38188,
+       "amplitude_deg_lsj_value": 0.508,
+       "dmf": 1.0574,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 1.0872,
+       "slack_margin_with_dmf": 1.0282,
+       "slack_moment_nm": 70.116,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.005083,
+      "zeta_brief_eta_mix_over_2": 0.0050599
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.84628,
+      "T_sweep_1hz": [
+       1.0219,
+       1.0658,
+       1.1482,
+       1.2875,
+       1.5255,
+       1.9706,
+       3.0075,
+       7.6452,
+       10.104,
+       2.8218,
+       1.5698,
+       1.0564,
+       0.7793,
+       0.60728,
+       0.49089,
+       0.40742,
+       0.34498,
+       0.29674,
+       0.25853,
+       0.22763,
+       0.20222,
+       0.18103,
+       0.16314,
+       0.14787,
+       0.13473,
+       0.12332,
+       0.11335,
+       0.10457,
+       0.096805,
+       0.089893,
+       0.083713,
+       0.078163,
+       0.073159,
+       0.06863,
+       0.064517,
+       0.06077,
+       0.057345,
+       0.054206,
+       0.051322,
+       0.048666,
+       0.046213,
+       0.043944,
+       0.04184,
+       0.039886,
+       0.038066,
+       0.03637,
+       0.034786,
+       0.033304,
+       0.031916,
+       0.030614
+      ],
+      "f_n_hz": 8.5841,
+      "pulse_ratio": {
+       "20ms": 0.66801,
+       "50ms": 1.4392
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 6666.0,
+      "K_nm_per_deg": 117.77,
+      "K_nm_per_rad": 6747.8,
+      "dmf_at_hz": {
+       "1": 1.0228,
+       "2": 1.0978,
+       "3": 1.2508,
+       "4": 1.5538,
+       "6": 5.046,
+       "8": 2.3474
+      },
+      "energy_share": {
+       "cable": 0.99354,
+       "disc_pu": 0.0,
+       "geometric": 0.0064591,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.01,
+      "eta_on_K": 0.0099354,
+      "f_n_hz": 6.6997,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.10546,
+        0.15093
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 2513.9,
+        "group": "left",
+        "moment_nm": 30.623
+       },
+       "positive": {
+        "K_after_nm_per_rad": 2513.9,
+        "group": "right",
+        "moment_nm": 30.623
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.17166,
+       "amplitude_deg_lsj_value": 0.26857,
+       "dmf": 1.0228,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 1.5682,
+       "slack_margin_with_dmf": 1.5333,
+       "slack_moment_nm": 30.623,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.0050286,
+      "zeta_brief_eta_mix_over_2": 0.005
+     },
+     "roll_transient": {
+      "T_band_avg": 0.29299,
+      "T_sweep_1hz": [
+       1.0353,
+       1.1113,
+       1.2661,
+       1.5728,
+       2.2844,
+       5.1069,
+       10.979,
+       2.3766,
+       1.2581,
+       0.82443,
+       0.59697,
+       0.45845,
+       0.3661,
+       0.30069,
+       0.25228,
+       0.21523,
+       0.18614,
+       0.1628,
+       0.14374,
+       0.12796,
+       0.11471,
+       0.10348,
+       0.09386,
+       0.085554,
+       0.078327,
+       0.071998,
+       0.06642,
+       0.061477,
+       0.057076,
+       0.053138,
+       0.0496,
+       0.046408,
+       0.043519,
+       0.040895,
+       0.038504,
+       0.036319,
+       0.034316,
+       0.032477,
+       0.030783,
+       0.029219,
+       0.027772,
+       0.026432,
+       0.025186,
+       0.024028,
+       0.022948,
+       0.021939,
+       0.020996,
+       0.020114,
+       0.019285,
+       0.018508
+      ],
+      "f_n_hz": 6.6997,
+      "pulse_ratio": {
+       "20ms": 0.52931,
+       "50ms": 1.2099
+      }
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "joints_alone": {
+       "K_n_per_mm": 4179.1,
+       "T_band_avg": 1.0966,
+       "T_band_max": 1.2091,
+       "T_sweep_1hz": [
+        1.0003,
+        1.0011,
+        1.0025,
+        1.0044,
+        1.007,
+        1.0101,
+        1.0137,
+        1.018,
+        1.0229,
+        1.0285,
+        1.0346,
+        1.0415,
+        1.0491,
+        1.0573,
+        1.0664,
+        1.0762,
+        1.0869,
+        1.0985,
+        1.111,
+        1.1245,
+        1.139,
+        1.1546,
+        1.1715,
+        1.1896,
+        1.2091,
+        1.2301,
+        1.2527,
+        1.277,
+        1.3033,
+        1.3316,
+        1.3622,
+        1.3953,
+        1.4312,
+        1.4702,
+        1.5127,
+        1.559,
+        1.6096,
+        1.6652,
+        1.7264,
+        1.7941,
+        1.8692,
+        1.9529,
+        2.0468,
+        2.1528,
+        2.2731,
+        2.4109,
+        2.57,
+        2.7558,
+        2.9752,
+        3.2383
+       ],
+       "energy_share": {
+        "cable": 0.0,
+        "disc_pu": 0.0,
+        "print_petg": 0.87984,
+        "steel_hertz": 0.12016
+       },
+       "eta_eff": 0.027597,
+       "f_n_hz": 60.092,
+       "pulse_ratio": {
+        "20ms": 1.6192,
+        "50ms": 1.1472
+       },
+       "zeta_equiv": 0.013798
+      },
+      "taut": {
+       "K_n_per_mm": 25038.0,
+       "T_band_avg": 1.0146,
+       "T_band_max": 1.0297,
+       "T_sweep_1hz": [
+        1.0,
+        1.0002,
+        1.0004,
+        1.0007,
+        1.0012,
+        1.0017,
+        1.0023,
+        1.003,
+        1.0038,
+        1.0046,
+        1.0056,
+        1.0067,
+        1.0079,
+        1.0091,
+        1.0105,
+        1.012,
+        1.0135,
+        1.0152,
+        1.017,
+        1.0188,
+        1.0208,
+        1.0229,
+        1.0251,
+        1.0273,
+        1.0297,
+        1.0322,
+        1.0349,
+        1.0376,
+        1.0404,
+        1.0434,
+        1.0465,
+        1.0497,
+        1.053,
+        1.0564,
+        1.06,
+        1.0637,
+        1.0675,
+        1.0715,
+        1.0756,
+        1.0798,
+        1.0842,
+        1.0888,
+        1.0934,
+        1.0983,
+        1.1032,
+        1.1084,
+        1.1137,
+        1.1192,
+        1.1248,
+        1.1306
+       ],
+       "energy_share": {
+        "cable": 0.83309,
+        "disc_pu": 0.0,
+        "print_petg": 0.14686,
+        "steel_hertz": 0.020056
+       },
+       "eta_eff": 0.012937,
+       "f_n_hz": 147.09,
+       "pulse_ratio": {
+        "20ms": 1.1545,
+        "50ms": 1.0629
+       },
+       "zeta_equiv": 0.0064686
+      }
+     },
+     "pitch": {
+      "I_kgm2": 3.5171,
+      "K_net_nm_per_rad": 10231.0,
+      "K_nm_per_deg": 180.0,
+      "K_nm_per_rad": 10313.0,
+      "dmf_at_hz": {
+       "1": 1.0138,
+       "2": 1.0574,
+       "3": 1.1391,
+       "4": 1.2773,
+       "6": 1.955,
+       "8": 7.5872
+      },
+      "energy_share": {
+       "cable": 0.9898,
+       "disc_pu": 0.0,
+       "geometric": 0.0034109,
+       "print_petg": 0.0059717,
+       "steel_hertz": 0.00081554
+      },
+      "eta_mix": 0.01012,
+      "eta_on_K": 0.010085,
+      "f_n_hz": 8.5841,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.9132,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.36661,
+        0.52466
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.088036,
+        0.12599
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 1675.0,
+        "group": "back",
+        "moment_nm": 70.116
+       },
+       "positive": {
+        "K_after_nm_per_rad": 6278.6,
+        "group": "front",
+        "moment_nm": 175.8
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.38188,
+       "amplitude_deg_lsj_value": 0.508,
+       "dmf": 1.0574,
+       "excitation_hz": 2.0,
+       "lsj_nm": 85.79,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 64.491,
+       "slack_margin_static": 1.0872,
+       "slack_margin_with_dmf": 1.0282,
+       "slack_moment_nm": 70.116,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.005083,
+      "zeta_brief_eta_mix_over_2": 0.0050599
+     },
+     "pitch_transient": {
+      "T_band_avg": 0.84628,
+      "T_sweep_1hz": [
+       1.0219,
+       1.0658,
+       1.1482,
+       1.2875,
+       1.5255,
+       1.9706,
+       3.0075,
+       7.6452,
+       10.104,
+       2.8218,
+       1.5698,
+       1.0564,
+       0.7793,
+       0.60728,
+       0.49089,
+       0.40742,
+       0.34498,
+       0.29674,
+       0.25853,
+       0.22763,
+       0.20222,
+       0.18103,
+       0.16314,
+       0.14787,
+       0.13473,
+       0.12332,
+       0.11335,
+       0.10457,
+       0.096805,
+       0.089893,
+       0.083713,
+       0.078163,
+       0.073159,
+       0.06863,
+       0.064517,
+       0.06077,
+       0.057345,
+       0.054206,
+       0.051322,
+       0.048666,
+       0.046213,
+       0.043944,
+       0.04184,
+       0.039886,
+       0.038066,
+       0.03637,
+       0.034786,
+       0.033304,
+       0.031916,
+       0.030614
+      ],
+      "f_n_hz": 8.5841,
+      "pulse_ratio": {
+       "20ms": 0.66801,
+       "50ms": 1.4392
+      }
+     },
+     "roll": {
+      "I_kgm2": 3.7618,
+      "K_net_nm_per_rad": 6666.0,
+      "K_nm_per_deg": 117.77,
+      "K_nm_per_rad": 6747.8,
+      "dmf_at_hz": {
+       "1": 1.0228,
+       "2": 1.0978,
+       "3": 1.2508,
+       "4": 1.5538,
+       "6": 5.046,
+       "8": 2.3474
+      },
+      "energy_share": {
+       "cable": 0.99354,
+       "disc_pu": 0.0,
+       "geometric": 0.0064591,
+       "print_petg": 0.0,
+       "steel_hertz": 0.0
+      },
+      "eta_mix": 0.01,
+      "eta_on_K": 0.0099354,
+      "f_n_hz": 6.6997,
+      "harmonic_labels": {
+       "1": "stride x1",
+       "2": "stride x2, step x1",
+       "3": "stride x3",
+       "4": "stride x4, step x2",
+       "6": "step x3",
+       "8": "step x4"
+      },
+      "human_reference": {
+       "f_n_human_stiffness_hz": 1.85,
+       "note": "S25 damping 33.4 to 47.8 N m s/rad and stiffness 590 N m/rad (muscle, semi-seated quick release) with this trunk's inertia; reference only",
+       "zeta_human_trunk_on_its_own_stiffness": [
+        0.35448,
+        0.50731
+       ],
+       "zeta_if_human_trunk_damping_on_this_column": [
+        0.10546,
+        0.15093
+       ]
+      },
+      "identity_residual_nm_per_rad": 0.0,
+      "mgh_nm_per_rad": 81.743,
+      "slack": {
+       "negative": {
+        "K_after_nm_per_rad": 2513.9,
+        "group": "left",
+        "moment_nm": 30.623
+       },
+       "positive": {
+        "K_after_nm_per_rad": 2513.9,
+        "group": "right",
+        "moment_nm": 30.623
+       }
+      },
+      "walk": {
+       "amplitude_deg": 0.17166,
+       "amplitude_deg_lsj_value": 0.26857,
+       "dmf": 1.0228,
+       "excitation_hz": 1.0,
+       "lsj_nm": 30.55,
+       "mode": "first_harmonic median",
+       "profile_source": "reversal.json profile_nm",
+       "share_weighted_nm": 19.527,
+       "slack_margin_static": 1.5682,
+       "slack_margin_with_dmf": 1.5333,
+       "slack_moment_nm": 30.623,
+       "tendon_slack_within_amplitude": false
+      },
+      "zeta": 0.0050286,
+      "zeta_brief_eta_mix_over_2": 0.005
+     },
+     "roll_transient": {
+      "T_band_avg": 0.29299,
+      "T_sweep_1hz": [
+       1.0353,
+       1.1113,
+       1.2661,
+       1.5728,
+       2.2844,
+       5.1069,
+       10.979,
+       2.3766,
+       1.2581,
+       0.82443,
+       0.59697,
+       0.45845,
+       0.3661,
+       0.30069,
+       0.25228,
+       0.21523,
+       0.18614,
+       0.1628,
+       0.14374,
+       0.12796,
+       0.11471,
+       0.10348,
+       0.09386,
+       0.085554,
+       0.078327,
+       0.071998,
+       0.06642,
+       0.061477,
+       0.057076,
+       0.053138,
+       0.0496,
+       0.046408,
+       0.043519,
+       0.040895,
+       0.038504,
+       0.036319,
+       0.034316,
+       0.032477,
+       0.030783,
+       0.029219,
+       0.027772,
+       0.026432,
+       0.025186,
+       0.024028,
+       0.022948,
+       0.021939,
+       0.020996,
+       0.020114,
+       0.019285,
+       0.018508
+      ],
+      "f_n_hz": 6.6997,
+      "pulse_ratio": {
+       "20ms": 0.52931,
+       "50ms": 1.2099
+      }
+     }
+    },
+    "notes": [
+     "K group stiffness from design_points.K_3x4 (the cable count that passes G5; third pass)",
+     "gap targets.json r2.free_cable_mm",
+     "print E_z targets.json print.petg.e_z_mpa"
+    ],
+    "preload_n": {
+     "back": 1283.9,
+     "front": 2200.0,
+     "side": 600.0
+    },
+    "share_weighted_levers_mm": {
+     "back": 40.307,
+     "front": 20.657,
+     "side": 25.354
+    },
+    "standing_squeeze_n": 4683.9,
+    "stiffness_source": {
+     "axial": "derived (joints in series + taut tendons, this script)",
+     "rotational": "derived (frozen-share model, this script)"
+    },
+    "table_check": {
+     "K_from_table_nm_per_rad": 6861.0,
+     "K_this_script_same_cables_nm_per_rad": 6847.2,
+     "available": false,
+     "available_at_same_cables": true,
+     "frozen_share_nod_deg": 0.949,
+     "governing_share_weighted_nm": 113.64,
+     "like_for_like_within_2pct": true,
+     "why": "column.json's frozen-share nod table is at 2/2/1 cables; the K blocks use K_3x4's cable count (compared like for like here)"
+    }
+   },
+   "variant": "K crown (round 1 K2b, insert 2 mm forward)",
+   "yaw": {
+    "skipped": "no torsion stiffness in column.json (no key containing 'torsion' or 'twist_stiffness'); yaw not estimated"
+   },
+   "yaw_full_solve": {
+    "K_nm_per_deg": 0.22028,
+    "K_nm_per_rad": 12.621,
+    "design_point": "K_3x4",
+    "disc_torsion_included": false,
+    "f_n_hz": 0.84749,
+    "lower_bound": true,
+    "per_level_nm_per_rad": [
+     118.44,
+     111.12,
+     105.12,
+     84.076,
+     100.89,
+     106.31,
+     125.44,
+     146.38,
+     159.73
+    ],
+    "rule": "docstring 12"
+   }
+  }
+ },
+ "first_moving_level": "T9/10",
+ "full_solve": {
+  "leadcheck_json_used": true,
+  "rows": {
+   "B": {
+    "axial_n_per_mm": 15061.0,
+    "eta_pu_high": {
+     "axial": {
+      "K_n_per_mm": 15061.0,
+      "f_n_hz": 114.08,
+      "zeta": 0.0082901
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2222.8,
+      "K_nm_per_rad": 2304.6,
+      "f_n_hz": 4.0011,
+      "zeta": 0.0055862
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1089.2,
+      "K_nm_per_rad": 1170.9,
+      "f_n_hz": 2.7081,
+      "zeta": 0.0066182
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.50198,
+      "couple_nm_per_deg": 168.16,
+      "dmf": 1.0617,
+      "f_n_hz": 8.2946,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 182.88,
+      "zeta": 0.0054342
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.1804,
+      "couple_nm_per_deg": 40.222,
+      "dmf": 1.3331,
+      "f_n_hz": 4.0011,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 98.313,
+      "zeta": 0.0055862
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "K_n_per_mm": 15061.0,
+      "f_n_hz": 114.08,
+      "zeta": 0.0082901
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2222.8,
+      "K_nm_per_rad": 2304.6,
+      "f_n_hz": 4.0011,
+      "zeta": 0.0054592
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1089.2,
+      "K_nm_per_rad": 1170.9,
+      "f_n_hz": 2.7081,
+      "zeta": 0.0060783
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.50198,
+      "couple_nm_per_deg": 168.16,
+      "dmf": 1.0617,
+      "f_n_hz": 8.2946,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 182.88,
+      "zeta": 0.0053106
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.1804,
+      "couple_nm_per_deg": 40.222,
+      "dmf": 1.3331,
+      "f_n_hz": 4.0011,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 98.313,
+      "zeta": 0.0054592
+     }
+    },
+    "label": "B",
+    "note": "second-pass design point",
+    "pitch_couple_nm_per_deg": 40.222,
+    "pitch_walking_profile_nm_per_deg": 98.313,
+    "preload_n": {
+     "back": 1109.9,
+     "front": 1700.0,
+     "side": 600.0
+    },
+    "roll_couple_nm_per_deg": 20.436,
+    "sealed_pitch_couple_nm_per_deg": 168.16,
+    "sealed_pitch_walking_profile_nm_per_deg": 182.88,
+    "sealed_roll_couple_nm_per_deg": 46.799,
+    "yaw": {
+     "K_nm_per_deg": 0.1961,
+     "K_nm_per_rad": 11.236,
+     "disc_torsion_included": false,
+     "f_n_hz": 0.79962,
+     "lower_bound": true,
+     "per_level_nm_per_rad": [
+      82.954,
+      79.294,
+      79.139,
+      87.154,
+      107.17,
+      120.08,
+      128.38,
+      138.39,
+      132.44
+     ],
+     "rule": "docstring 12"
+    }
+   },
+   "B_custom_core": {
+    "axial_n_per_mm": 24870.0,
+    "eta_pu_high": {
+     "axial": {
+      "K_n_per_mm": 24870.0,
+      "f_n_hz": 146.59,
+      "zeta": 0.0082901
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2240.3,
+      "K_nm_per_rad": 2322.0,
+      "f_n_hz": 4.0168,
+      "zeta": 0.0055847
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1093.6,
+      "K_nm_per_rad": 1175.4,
+      "f_n_hz": 2.7137,
+      "zeta": 0.0066163
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.49559,
+      "couple_nm_per_deg": 170.25,
+      "dmf": 1.0609,
+      "f_n_hz": 8.3464,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 185.08,
+      "zeta": 0.0054336
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.1733,
+      "couple_nm_per_deg": 40.527,
+      "dmf": 1.3296,
+      "f_n_hz": 4.0168,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 98.648,
+      "zeta": 0.0055847
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "K_n_per_mm": 24870.0,
+      "f_n_hz": 146.59,
+      "zeta": 0.0082901
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2240.3,
+      "K_nm_per_rad": 2322.0,
+      "f_n_hz": 4.0168,
+      "zeta": 0.0054577
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1093.6,
+      "K_nm_per_rad": 1175.4,
+      "f_n_hz": 2.7137,
+      "zeta": 0.0060766
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.49559,
+      "couple_nm_per_deg": 170.25,
+      "dmf": 1.0609,
+      "f_n_hz": 8.3464,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 185.08,
+      "zeta": 0.0053101
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.1733,
+      "couple_nm_per_deg": 40.527,
+      "dmf": 1.3296,
+      "f_n_hz": 4.0168,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 98.648,
+      "zeta": 0.0054577
+     }
+    },
+    "label": "B_custom_core",
+    "note": "leadcheck.json carried column",
+    "pitch_couple_nm_per_deg": 40.527,
+    "pitch_walking_profile_nm_per_deg": 98.648,
+    "preload_n": {
+     "back": 881.95,
+     "front": 1300.0,
+     "side": 300.0
+    },
+    "roll_couple_nm_per_deg": 20.514,
+    "sealed_pitch_couple_nm_per_deg": 170.25,
+    "sealed_pitch_walking_profile_nm_per_deg": 185.08,
+    "sealed_roll_couple_nm_per_deg": 46.904,
+    "yaw": {
+     "K_nm_per_deg": 0.14174,
+     "K_nm_per_rad": 8.1212,
+     "disc_torsion_included": false,
+     "f_n_hz": 0.67981,
+     "lower_bound": true,
+     "per_level_nm_per_rad": [
+      59.428,
+      56.717,
+      56.754,
+      63.299,
+      79.305,
+      88.69,
+      93.853,
+      99.568,
+      93.679
+     ],
+     "rule": "docstring 12"
+    }
+   },
+   "D_keyed": {
+    "axial_n_per_mm": 10112.0,
+    "eta_pu_high": {
+     "axial": {
+      "K_n_per_mm": 10112.0,
+      "f_n_hz": 93.476,
+      "zeta": 0.0077474
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 1666.0,
+      "K_nm_per_rad": 1747.8,
+      "f_n_hz": 3.4639,
+      "zeta": 0.0056252
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1075.8,
+      "K_nm_per_rad": 1157.5,
+      "f_n_hz": 2.6915,
+      "zeta": 0.006815
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.51726,
+      "couple_nm_per_deg": 163.61,
+      "dmf": 1.0636,
+      "f_n_hz": 8.1807,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 177.82,
+      "zeta": 0.0054092
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 2.0864,
+      "couple_nm_per_deg": 30.504,
+      "dmf": 1.5,
+      "f_n_hz": 3.4639,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 63.105,
+      "zeta": 0.0056252
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "K_n_per_mm": 10112.0,
+      "f_n_hz": 93.476,
+      "zeta": 0.0065549
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 1666.0,
+      "K_nm_per_rad": 1747.8,
+      "f_n_hz": 3.4639,
+      "zeta": 0.0054604
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1075.8,
+      "K_nm_per_rad": 1157.5,
+      "f_n_hz": 2.6915,
+      "zeta": 0.0061914
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.51726,
+      "couple_nm_per_deg": 163.61,
+      "dmf": 1.0636,
+      "f_n_hz": 8.1807,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 177.82,
+      "zeta": 0.0052508
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 2.0864,
+      "couple_nm_per_deg": 30.504,
+      "dmf": 1.5,
+      "f_n_hz": 3.4639,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 63.105,
+      "zeta": 0.0054604
+     }
+    },
+    "label": "D_keyed",
+    "note": "second-pass design point",
+    "pitch_couple_nm_per_deg": 30.504,
+    "pitch_walking_profile_nm_per_deg": 63.105,
+    "preload_n": {
+     "back": 1109.9,
+     "front": 1700.0,
+     "side": 600.0
+    },
+    "roll_couple_nm_per_deg": 20.203,
+    "sealed_pitch_couple_nm_per_deg": 163.61,
+    "sealed_pitch_walking_profile_nm_per_deg": 177.82,
+    "sealed_roll_couple_nm_per_deg": 47.694,
+    "yaw": {
+     "K_nm_per_deg": 0.35851,
+     "K_nm_per_rad": 20.541,
+     "disc_torsion_included": true,
+     "f_n_hz": 1.0812,
+     "lower_bound": false,
+     "per_level_nm_per_rad": [
+      191.13,
+      181.57,
+      187.67,
+      199.59,
+      177.18,
+      176.81,
+      174.98,
+      186.88,
+      190.88
+     ],
+     "rule": "docstring 12"
+    }
+   },
+   "D_keyed_core": {
+    "axial_n_per_mm": 9885.5,
+    "eta_pu_high": {
+     "axial": {
+      "K_n_per_mm": 9885.5,
+      "f_n_hz": 92.422,
+      "zeta": 0.0077474
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 343.65,
+      "K_nm_per_rad": 425.39,
+      "f_n_hz": 1.5732,
+      "zeta": 0.0066375
+     },
+     "roll": {
+      "K_net_nm_per_rad": 177.15,
+      "K_nm_per_rad": 258.9,
+      "f_n_hz": 1.0922,
+      "zeta": 0.0092563
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.88418,
+      "couple_nm_per_deg": 115.45,
+      "dmf": 1.0929,
+      "f_n_hz": 6.8594,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 107.47,
+      "zeta": 0.0054292
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 14.633,
+      "couple_nm_per_deg": 7.4245,
+      "dmf": 1.6223,
+      "f_n_hz": 1.5732,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 10.938,
+      "zeta": 0.0066375
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "K_n_per_mm": 9885.5,
+      "f_n_hz": 92.422,
+      "zeta": 0.0065549
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 343.65,
+      "K_nm_per_rad": 425.39,
+      "f_n_hz": 1.5732,
+      "zeta": 0.0064431
+     },
+     "roll": {
+      "K_net_nm_per_rad": 177.15,
+      "K_nm_per_rad": 258.9,
+      "f_n_hz": 1.0922,
+      "zeta": 0.0084092
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.88418,
+      "couple_nm_per_deg": 115.45,
+      "dmf": 1.0929,
+      "f_n_hz": 6.8594,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 107.47,
+      "zeta": 0.0052701
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 14.633,
+      "couple_nm_per_deg": 7.4245,
+      "dmf": 1.6224,
+      "f_n_hz": 1.5732,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 10.938,
+      "zeta": 0.0064431
+     }
+    },
+    "label": "D_keyed_core",
+    "note": "leadcheck.json carried column",
+    "pitch_couple_nm_per_deg": 7.4245,
+    "pitch_walking_profile_nm_per_deg": 10.938,
+    "preload_n": {
+     "back": 482.95,
+     "front": 600.0,
+     "side": 300.0
+    },
+    "roll_couple_nm_per_deg": 4.5186,
+    "sealed_pitch_couple_nm_per_deg": 115.45,
+    "sealed_pitch_walking_profile_nm_per_deg": 107.47,
+    "sealed_roll_couple_nm_per_deg": 22.529,
+    "yaw": {
+     "K_nm_per_deg": 0.17858,
+     "K_nm_per_rad": 10.232,
+     "disc_torsion_included": true,
+     "f_n_hz": 0.76306,
+     "lower_bound": false,
+     "per_level_nm_per_rad": [
+      107.58,
+      103.22,
+      108.08,
+      115.03,
+      73.257,
+      79.197,
+      82.973,
+      87.08,
+      90.966
+     ],
+     "rule": "docstring 12"
+    }
+   },
+   "K": {
+    "axial_n_per_mm": 13833.0,
+    "eta_pu_high": {
+     "axial": {
+      "K_n_per_mm": 13833.0,
+      "f_n_hz": 109.33,
+      "zeta": 0.0064686
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2061.3,
+      "K_nm_per_rad": 2143.1,
+      "f_n_hz": 3.8531,
+      "zeta": 0.0052426
+     },
+     "roll": {
+      "K_net_nm_per_rad": 967.23,
+      "K_nm_per_rad": 1049.0,
+      "f_n_hz": 2.552,
+      "zeta": 0.0053875
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.44935,
+      "couple_nm_per_deg": 102.16,
+      "dmf": 1.1065,
+      "f_n_hz": 6.4474,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 212.67,
+      "zeta": 0.0051141
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.4933,
+      "couple_nm_per_deg": 37.404,
+      "dmf": 1.3688,
+      "f_n_hz": 3.8531,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 80.061,
+      "zeta": 0.0052426
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "K_n_per_mm": 13833.0,
+      "f_n_hz": 109.33,
+      "zeta": 0.0064686
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2061.3,
+      "K_nm_per_rad": 2143.1,
+      "f_n_hz": 3.8531,
+      "zeta": 0.0052426
+     },
+     "roll": {
+      "K_net_nm_per_rad": 967.23,
+      "K_nm_per_rad": 1049.0,
+      "f_n_hz": 2.552,
+      "zeta": 0.0053875
+     },
+     "walk_sealed": {
+      "amplitude_deg": 0.44935,
+      "couple_nm_per_deg": 102.16,
+      "dmf": 1.1065,
+      "f_n_hz": 6.4474,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 212.67,
+      "zeta": 0.0051141
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.4933,
+      "couple_nm_per_deg": 37.404,
+      "dmf": 1.3688,
+      "f_n_hz": 3.8531,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 80.061,
+      "zeta": 0.0052426
+     }
+    },
+    "label": "K",
+    "note": "solver design point, 2/2/1 cables (cables fail G5)",
+    "pitch_couple_nm_per_deg": 37.404,
+    "pitch_walking_profile_nm_per_deg": 80.061,
+    "preload_n": {
+     "back": 1283.9,
+     "front": 2200.0,
+     "side": 600.0
+    },
+    "roll_couple_nm_per_deg": 18.308,
+    "sealed_pitch_couple_nm_per_deg": 102.16,
+    "sealed_pitch_walking_profile_nm_per_deg": 212.67,
+    "sealed_roll_couple_nm_per_deg": 44.725,
+    "yaw": {
+     "K_nm_per_deg": 0.1947,
+     "K_nm_per_rad": 11.156,
+     "disc_torsion_included": false,
+     "f_n_hz": 0.79676,
+     "lower_bound": true,
+     "per_level_nm_per_rad": [
+      104.31,
+      97.977,
+      92.726,
+      74.509,
+      88.86,
+      93.859,
+      110.98,
+      130.01,
+      142.21
+     ],
+     "rule": "docstring 12"
+    }
+   },
+   "K_3x4": {
+    "axial_n_per_mm": 23232.0,
+    "eta_pu_high": {
+     "axial": {
+      "K_n_per_mm": 23232.0,
+      "f_n_hz": 141.68,
+      "zeta": 0.0064686
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2650.7,
+      "K_nm_per_rad": 2732.4,
+      "f_n_hz": 4.3693,
+      "zeta": 0.0051982
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1575.9,
+      "K_nm_per_rad": 1657.6,
+      "f_n_hz": 3.2575,
+      "zeta": 0.0052254
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.2162,
+      "couple_nm_per_deg": 47.69,
+      "dmf": 1.265,
+      "f_n_hz": 4.3693,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 90.663,
+      "zeta": 0.0051982
+     }
+    },
+    "eta_pu_low": {
+     "axial": {
+      "K_n_per_mm": 23232.0,
+      "f_n_hz": 141.68,
+      "zeta": 0.0064686
+     },
+     "pitch": {
+      "K_net_nm_per_rad": 2650.7,
+      "K_nm_per_rad": 2732.4,
+      "f_n_hz": 4.3693,
+      "zeta": 0.0051982
+     },
+     "roll": {
+      "K_net_nm_per_rad": 1575.9,
+      "K_nm_per_rad": 1657.6,
+      "f_n_hz": 3.2575,
+      "zeta": 0.0052254
+     },
+     "walk_unsealed": {
+      "amplitude_deg": 1.2162,
+      "couple_nm_per_deg": 47.69,
+      "dmf": 1.265,
+      "f_n_hz": 4.3693,
+      "lsj_nm": 85.79,
+      "mode": "first_harmonic median",
+      "walking_profile_nm_per_deg": 90.663,
+      "zeta": 0.0051982
+     }
+    },
+    "label": "K_3x4",
+    "note": "K with the cable count that passes (3 per group)",
+    "pitch_couple_nm_per_deg": 47.69,
+    "pitch_walking_profile_nm_per_deg": 90.663,
+    "preload_n": {
+     "back": 1488.9,
+     "front": 2600.0,
+     "side": 600.0
+    },
+    "roll_couple_nm_per_deg": 28.931,
+    "yaw": {
+     "K_nm_per_deg": 0.22028,
+     "K_nm_per_rad": 12.621,
+     "disc_torsion_included": false,
+     "f_n_hz": 0.84749,
+     "lower_bound": true,
+     "per_level_nm_per_rad": [
+      118.44,
+      111.12,
+      105.12,
+      84.076,
+      100.89,
+      106.31,
+      125.44,
+      146.38,
+      159.73
+     ],
+     "rule": "docstring 12"
+    }
+   }
+  },
+  "rule": "docstring 11 and 12"
+ },
+ "inertia": {
+  "I_about_com_pitch_kgm2": 1.1464,
+  "I_about_com_roll_kgm2": 1.3933,
+  "I_pitch_kgm2": 3.5171,
+  "I_roll_kgm2": 3.7618,
+  "I_yaw_kgm2": 0.44512,
+  "bodies": [
+   "abdomen",
+   "forearm_left",
+   "forearm_right",
+   "hand_left",
+   "hand_right",
+   "head_and_neck",
+   "thorax",
+   "upper_arm_left",
+   "upper_arm_right"
+  ],
+  "com_above_lsj_m": 0.28424,
+  "com_forward_of_lsj_m": 0.008557,
+  "com_lateral_m": -0.00028917,
+  "lsj_anchor_world_m": [
+   0.0,
+   0.0,
+   0.96942
+  ],
+  "mass_check": {
+   "expected_kg": 29.3,
+   "ok_within_0p1": true
+  },
+  "mass_kg": 29.315,
+  "pose": "qpos0 (all joints zero: upright, arms hanging; the model has no keyframe)"
+ },
+ "levels": [
+  "T9/10",
+  "T10/11",
+  "T11/12",
+  "T12/L1",
+  "L1/2",
+  "L2/3",
+  "L3/4",
+  "L4/5",
+  "L5/S1"
+ ],
+ "noise": {
+  "rows": [
+   {
+    "families": "D, B, K",
+    "mechanism": "the strap snaps taut; the level's angular velocity is arrested over the strap's stretch; a stiff strap gives a short, high force pulse that rings the printed vertebra",
+    "quiet_it": "a strap with some elastic lead-in (urethane-backed or a sprung anchor); the drive slows before the column's range (soft limit in the controller); rest the strap on a pad",
+    "source": "flexion strap reaching its length",
+    "tag": "qualitative"
+   },
+   {
+    "families": "D, B, K",
+    "mechanism": "printed or screw head meets the pad; with a hard pad the impact is a click; energy is the level's share of the block's kinetic energy at the landing speed",
+    "quiet_it": "cast urethane pad (80A) on the stop screw instead of a hard pad; controller slow-down near the end of range",
+    "source": "spinous (extension) stop landing",
+    "tag": "qualitative"
+   },
+   {
+    "families": "D, B, K",
+    "mechanism": "as the flexion strap, in side bend",
+    "quiet_it": "as the flexion strap",
+    "source": "side strap reaching its length",
+    "tag": "qualitative"
+   },
+   {
+    "families": "D, B, K",
+    "mechanism": "stick-slip of the 7x19 strand at the tube mouths when the tension changes slowly under a kink (squeak, tick); strand wires rubbing the liner at each step",
+    "quiet_it": "PTFE liners with radiused (flared) mouths; dry-film or PTFE-coated cable; keep tension changes away from zero (preload does this)",
+    "source": "cables in tube liners",
+    "tag": "qualitative"
+   },
+   {
+    "families": "any family whose preload does not cover the reversal (K at sized cable count; any family at half preload if a tendon slackens)",
+    "mechanism": "a slack cable slaps its tube and snaps taut on reversal (lost motion is also a knock)",
+    "quiet_it": "preload above the reversal bound (G2)",
+    "source": "tendon going slack and taut",
+    "tag": "qualitative"
+   },
+   {
+    "families": "K",
+    "mechanism": "steel-on-steel rolling contact under kN squeeze: low noise if clean and greased, grit or fretting gives a grinding tick; a sprung take-up can chatter",
+    "quiet_it": "grease under a loose cover; keep grit out; damp the take-up spring",
+    "source": "crown rolling on plate",
+    "tag": "qualitative"
+   },
+   {
+    "families": "B",
+    "mechanism": "stick-slip of the liner at low sliding speed under the constant squeeze (creak), most at slow bends and reversals",
+    "quiet_it": "PTFE-lined maintenance-free pivot (ELGOGLIDE-type) with lower static-kinetic difference; the urethane ring in parallel damps the slip",
+    "source": "bored spherical pivot",
+    "tag": "qualitative"
+   },
+   {
+    "families": "D",
+    "mechanism": "an unbonded disc creeping on its rings under shear (squeak of urethane on a smooth face) if the keys have play",
+    "quiet_it": "keys cast in with no clearance; textured ring faces",
+    "source": "disc on its end rings",
+    "tag": "qualitative"
+   },
+   {
+    "families": "D, B, K",
+    "mechanism": "printed surfaces knocking at the twist limit",
+    "quiet_it": "urethane facet pads (already in the list)",
+    "source": "facet pads touching in twist",
+    "tag": "qualitative"
+   },
+   {
+    "families": "all",
+    "mechanism": "gear mesh and cable on pulley; outside the column",
+    "quiet_it": "outside this estimate",
+    "source": "drive and pulleys",
+    "tag": "qualitative"
+   }
+  ],
+  "stop_energy": {
+   "I_pitch_kgm2": 3.5171,
+   "block_angular_velocity_rad_s": 1.4,
+   "note": "upper bound if a stop had to arrest the whole trunk; with the drive slowing the shaft first, the stop sees the level's share of the relative motion only",
+   "tag": "qualitative",
+   "trunk_kinetic_energy_j": 3.4467
+  }
+ },
+ "other_variants": {
+  "B round 1 layout": {
+   "axial_joints_alone_f_n_hz": 66.474,
+   "axial_taut_f_n_hz": 115.89,
+   "family": "B",
+   "pitch_f_n_hz": 6.9066,
+   "pitch_zeta_high": 0.005483,
+   "pitch_zeta_low": 0.0053414,
+   "roll_f_n_hz": 3.8182
+  },
+  "D matched, bonded-formula faces, least squash": {
+   "axial_joints_alone_f_n_hz": 11.04,
+   "axial_taut_f_n_hz": 95.57,
+   "family": "D",
+   "pitch_f_n_hz": 7.9241,
+   "pitch_zeta_high": 0.0052937,
+   "pitch_zeta_low": 0.0051869,
+   "roll_f_n_hz": 3.8149
+  },
+  "D matched, free-slip faces, least squash": {
+   "axial_joints_alone_f_n_hz": 10.784,
+   "axial_taut_f_n_hz": 95.54,
+   "family": "D",
+   "pitch_f_n_hz": 7.9239,
+   "pitch_zeta_high": 0.0052911,
+   "pitch_zeta_low": 0.0051853,
+   "roll_f_n_hz": 3.8152
+  },
+  "D round 1 layout, free-slip faces, least closure squeeze": {
+   "axial_joints_alone_f_n_hz": 10.741,
+   "axial_taut_f_n_hz": 95.535,
+   "family": "D",
+   "pitch_f_n_hz": 6.857,
+   "pitch_zeta_high": 0.0053368,
+   "pitch_zeta_low": 0.0052182,
+   "roll_f_n_hz": 3.8148
+  }
+ },
+ "outside_estimate": [
+  "the drives' own impedance: the shafts are 'held' by actuators; gearbox, belt and controller compliance in series lower every frequency here",
+  "tube-mouth friction (round 1 C2/C22: 6.5 to 17 % of tension) as a damper",
+  "soft tissue, skin and the shell",
+  "yaw unless a torsion stiffness is in column.json"
+ ],
+ "schema": "dg-006-dynamics/1"
+}
