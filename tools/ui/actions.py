@@ -5,7 +5,8 @@ server has started.
 The list is fixed here; adding a command to it is a stop-and-ask (the brief). Every action runs `python tools/fy <argv>` with an argv list,
 shell=False, the repo root as its working directory and no stdin. An argument is never the request's own text: it must equal a member of a
 set the server reads from the repo's tracked files (a CAD binding's part id, a scenario's file stem), and the argv carries the set's own
-string. The one exception to "no stdin" is an action with a body (T10's envelope.landmarks): the request's body must validate as the
+string. One set is read from those files' content: gait.replay's (body mesh brief 1, T6), each tracked gait spec's stem and one of its
+speeds_mps as <spec>@<speed>, which becomes the argv's `<spec> --speed <speed>`. The one exception to "no stdin" is an action with a body (T10's envelope.landmarks): the request's body must validate as the
 action's schema here, and then goes to the command's stdin as JSON, which validates it again; it never reaches the argv. A refused request
 starts nothing.
 
@@ -37,6 +38,11 @@ KEEP_RUNS = 50  # finished runs kept for the log pane
 HEARTBEAT_S = 15.0
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")  # a set member: a file stem that cannot read as a flag or a path
 SETS = {"part": "cad/bindings/", "scenario": "sim/scenarios/"}  # the directory whose tracked <stem>.yaml files make the set
+GAIT_SPECS = "sim/scenarios/gait/"  # body mesh brief 1, T6: the replay set, <spec>@<speed>, from each tracked gait spec's speeds_mps
+SPEED = re.compile(r"[0-9]+(\.[0-9]+)?")
+SET_TEXT = {"part": "the stem of a tracked cad/bindings/<part>.yaml", "scenario": "the stem of a tracked sim/scenarios/<scenario>.yaml",
+            "replay": "<spec>@<speed>: the stem of a tracked sim/scenarios/gait/<spec>.yaml and one of its speeds_mps"}
+EXPAND = {"replay": lambda m: [m.split("@")[0], "--speed", m.split("@")[1]]}  # a member that is more than one argv string
 
 
 @dataclass(frozen=True)
@@ -67,10 +73,12 @@ ACTIONS = (
     Action("runs.digest", ("runs", "digest"), "runs", "sim/runs/DIGEST.md"),
     Action("runs.envelope", ("runs", "envelope"), "runs", "sim/runs/ENVELOPE.md"),
     Action("run", ("run", ARG), "runs", "one new run directory", arg="scenario", confirm=True),
+    Action("gait.replay", ("gait", "replay", ARG), "runs", "one replay file pair in sim/gait/<record>/replay/ (gitignored)", arg="replay", confirm=True),
     Action("view", ("view", ARG), "view", "nothing; opens MuJoCo's native viewer", arg="scenario"),
     Action("test", ("test",), "test", ".fy-cache/", confirm=True),
     Action("state", ("state",), "test", ".fy-cache/ and docs/STATE.md", confirm=True),
     Action("envelope.landmarks", ("envelope", "landmarks", "--write"), "envelope", "data/makehuman/landmarks.json", body="landmarks/1"),
+    Action("envelope.skin", ("envelope", "skin"), "envelope", "sim/models/freyja_skin.json"),  # body mesh brief 1, T6 (decision 6), as gait.replay
 )
 BODIES = {"landmarks/1": landmarks.validate}  # schema -> its validator: a list of problems, empty when valid
 BY_NAME = {a.name: a for a in ACTIONS}
@@ -88,6 +96,25 @@ def sets(paths) -> dict:
         out[kind] = sorted(p[len(d):-len(".yaml")] for p in paths
                            if p.startswith(d) and p.endswith(".yaml") and NAME.fullmatch(p[len(d):-len(".yaml")]))
     return out
+
+
+def replay_set(root, paths) -> list:
+    """T6: sorted <spec>@<speed> for each tracked sim/scenarios/gait/<spec>.yaml (directly there, its stem a NAME) and each speed its
+    speeds_mps lists, as the spec writes it. A spec that does not parse, or has no speeds, adds nothing."""
+    import yaml
+    out = []
+    for p in paths:
+        stem = p[len(GAIT_SPECS):-len(".yaml")] if p.startswith(GAIT_SPECS) and p.endswith(".yaml") else ""
+        if not NAME.fullmatch(stem):
+            continue
+        try:
+            speeds = (yaml.safe_load((Path(root) / p).read_text(encoding="utf-8")) or {}).get("speeds_mps")
+        except (OSError, ValueError, AttributeError, yaml.YAMLError):
+            continue
+        for s in speeds if isinstance(speeds, list) else []:
+            if isinstance(s, (int, float)) and not isinstance(s, bool) and SPEED.fullmatch(str(s)):
+                out.append(f"{stem}@{s}")
+    return sorted(out)
 
 
 def _event(name, data, id=None) -> bytes:
@@ -155,7 +182,11 @@ class Actions:
 
     def list_doc(self) -> dict:
         acts = [{"name": a.name, "command": a.command(), "group": a.group, "writes": a.writes, "arg": a.arg, "confirm": a.confirm, "body": a.body} for a in ACTIONS]
-        return {"actions": acts, "sets": sets(self.paths()), "runs": [r.doc() for r in reversed(list(self.runs.values()))]}
+        return {"actions": acts, "sets": self.sets_now(), "runs": [r.doc() for r in reversed(list(self.runs.values()))]}
+
+    def sets_now(self) -> dict:
+        paths = self.paths()
+        return {**sets(paths), "replay": replay_set(self.root, paths)}
 
     def start(self, req):
         """(status, doc) for a request {name, arg?, confirmed?, body?}: 403 for a name outside the list, 400 for anything else wrong with it, 409
@@ -184,16 +215,16 @@ class Actions:
             if arg is not None:
                 return 400, {"error": f"{a.name} takes no argument"}
         else:
-            members = sets(self.paths())[a.arg]
+            members = self.sets_now()[a.arg]
             if not isinstance(arg, str) or arg not in members:
-                return 400, {"error": f"{a.name} takes one {a.arg}: the stem of a tracked {SETS[a.arg]}<{a.arg}>.yaml; {arg!r} is not one"}
+                return 400, {"error": f"{a.name} takes one {a.arg}: {SET_TEXT[a.arg]}; {arg!r} is not one"}
             arg = members[members.index(arg)]  # the set's own string
         confirmed = req.get("confirmed", False)
         if not isinstance(confirmed, bool):
             return 400, {"error": "confirmed is true or false"}
         if a.confirm and not confirmed:
             return 400, {"error": f"{a.name} asks for confirmation: {a.command()} writes {a.writes}"}
-        argv = [arg if x == ARG else x for x in a.argv]
+        argv = [y for x in a.argv for y in ((EXPAND.get(a.arg, lambda m: [m])(arg)) if x == ARG else [x])]
         with self.lock:
             other = self.busy.get(a.group)
             if other is not None:

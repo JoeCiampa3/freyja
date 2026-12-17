@@ -1470,3 +1470,120 @@ def test_body_mesh_t4_with_no_skin_mesh_and_both_are_disabled_and_say_why(skin_p
     assert [o[:2] for o in n["options"]] == [["primitives", False], ["mesh", True], ["both", True]]
     assert all("fy envelope skin" in o[2] for o in n["options"][1:]), n["options"]
     assert n["state"]["body"] == "primitives" and not n["state"]["skinned"]
+
+
+# ---- Body mesh brief 1, T6: gait replays in the pane (G-B2's pane half, G-B3's pane half)
+# A fixture repo with the real model and skin, one run and one replay pair as `fy gait replay` writes it: 3 strides of 0.4 s at 500 Hz, the
+# root walking +x at 1.4 m/s, the right hip and knee swinging. The page opens the replay, reads the run list and the banners, plays at 4x
+# and watches the cursor pass the last frame and come round to the first while still playing.
+
+REPLAY_JS = r"""
+(async () => {
+  const out = document.getElementById("out"), main = document.getElementById("main");
+  const R = {};
+  function add(p, ...kids) { for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) p.append(c.nodeType ? c : document.createTextNode(String(c))); return p; }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    }
+    return add(e, ...kids);
+  }
+  const kit = { h, add,
+    api: async (url, opts) => {
+      if (url === "/api/ui/actions") return { ok: true, status: 200, body: { actions: [], sets: { scenario: [] }, runs: [] } };
+      const r = await fetch(url, opts); let body = null; try { body = await r.json(); } catch (e) { body = null; }
+      return { ok: r.ok, status: r.status, body };
+    },
+    section: (cls, ...k) => h("div", { class: "page " + cls }, ...k),
+    pageHead: (t, sub, ...x) => h("header", null, h("h1", null, t), sub ? h("div", { class: "sub" }, sub) : null, ...x),
+    banner: (t, info) => h("div", { class: "banner" + (info ? " info" : "") }, t),
+    act: () => {} };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function until(f, what, ms) { const t0 = performance.now(); while (performance.now() - t0 < (ms || 20000)) { const v = f(); if (v) return v; await sleep(20); } throw new Error("timed out: " + what); }
+  const texts = (sel) => [...main.querySelectorAll(sel)].map((e) => e.textContent.trim());
+  try {
+    await window.FreyjaSim.render(main, { name: "sim", id: "REPLAY" }, () => true, kit);
+    const V = await until(() => window.FreyjaSimView && window.FreyjaSimView.state().ready && window.FreyjaSimView, "ready");
+    R.start = V.state();
+    R.runs = [...main.querySelectorAll(".sim-runs > ol a[data-run]")].map((a) => a.dataset.run);
+    R.replays = [...main.querySelectorAll(".sim-replays a[data-run]")].map((a) => [a.dataset.run, a.textContent.trim(), a.getAttribute("aria-current")]);
+    R.banners = texts(".banner");
+    V.body("mesh");
+    V.speed(4);
+    V.play();
+    await until(() => V.state().i >= V.state().n - 4, "near the end", 20000);
+    await until(() => V.state().i < 8, "round to the start", 20000);
+    R.looped = V.state();
+    V.pause();
+    R.ok = true;
+  } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
+  out.textContent = JSON.stringify(R);
+})();
+"""
+REPLAY_PAGE = T8_PAGE.replace("/t8.js", "/replay.js")
+
+
+@pytest.fixture(scope="module")
+def replay_page(tmp_path_factory):
+    import numpy as np
+    sys.path.insert(0, str(REPO / "sim" / "scripts"))
+    import mujoco
+    import simrun
+    tmp = tmp_path_factory.mktemp("replay")
+    root = make(tmp / "r", {"rm.root": {"title": "Freyja walks"}})
+    (root / "sim" / "models").mkdir(parents=True)
+    xml = (REPO / "sim" / "models" / "freyja.xml").read_bytes()
+    (root / "sim" / "models" / "freyja.xml").write_bytes(xml)
+    (root / "sim" / "models" / "freyja_skin.json").write_bytes((REPO / "sim" / "models" / "freyja_skin.json").read_bytes())
+    m = mujoco.MjModel.from_xml_path(str(REPO / "sim" / "models" / "freyja.xml"))
+    names = simrun.qpos_names(m)
+    sha = hashlib.sha256(xml).hexdigest()
+    n, dt = 600, 0.002
+    t = np.arange(n) * dt
+    qpos = np.tile(m.qpos0, (n, 1))
+    qpos[:, 0] += 1.4 * t
+    qpos[:, names.index("hip_fe_right")] = 0.4 * np.sin(2 * np.pi * t / 0.4)
+    qpos[:, names.index("knee_right")] = 0.5 + 0.5 * np.sin(2 * np.pi * t / 0.4)
+    hinges = [x for x in names if not x.startswith("joint0")]
+    q = qpos[:, [names.index(x) for x in hinges]]
+    d = root / "sim" / "gait" / "20261212-1436-walk_treadmill" / "replay"
+    d.mkdir(parents=True)
+    np.savez_compressed(d / "1p4-AB16-s18.npz", t=t, qpos=qpos, qpos_names=np.array(names), joint_names=np.array(hinges), q=q, qd=np.gradient(q, dt, axis=0))
+    label = "gait replay: kinematics only, no contact forces"
+    (d / "1p4-AB16-s18.json").write_text(json.dumps({
+        "schema": "gait-replay/1", "spec": "walk_treadmill", "gait_id": "gait.20261212-1436-walk_treadmill", "speed_mps": 1.4, "subject": "AB16",
+        "stride_index": 18, "strides": 3, "stride_s": 0.4, "timestep_s": dt, "frames": n, "duration_s": n * dt, "model_sha256": sha,
+        "kinematics_only": True, "label": label, "note": [label + ": no contact solver ran and no contact forces were recorded",
+                                                          "treadmill: the cycle has no forward progression, so the replay adds speed times t (1.4 m/s) to the root's x"],
+        "attribution": "Data: Camargo, Ramanathan, Flanagan & Young (2021), CC BY 4.0."}), encoding="utf-8")
+    run_id = "20261216-0900-stand_fixture"
+    rd = root / "sim" / "runs" / run_id
+    rd.mkdir(parents=True)
+    (rd / "summary.json").write_text(json.dumps({"schema": "run-summary/1", "run_id": "run." + run_id, "scenario": {"name": "stand_fixture", "params": {}},
+                                                 "outcome": "completed", "duration_s": 3 * dt, "timestep_s": dt, "support": "ground", "model_sha256": sha}), encoding="utf-8")
+    np.savez_compressed(rd / "raw.npz", t=t[:3], q=q[:3], qd=np.zeros_like(q[:3]), tau=np.zeros_like(q[:3]), joint_names=np.array(hinges), qpos=qpos[:3], qpos_names=np.array(names))
+    app = ui_server.App(root, port=0, token="t", opener=lambda p: None)
+    js = REPLAY_JS.replace("REPLAY", "20261212-1436-walk_treadmill.replay.1p4-AB16-s18")
+    r = _serve(app, {"/replay.html": (REPLAY_PAGE.encode(), "text/html; charset=utf-8"), "/replay.js": (js.encode(), "text/javascript; charset=utf-8")}, "/replay.html")
+    assert r["ok"], r.get("error")
+    return r
+
+
+def test_body_mesh_t6_g_b2_the_pane_lists_replays_beside_the_runs_and_says_kinematics_only(replay_page):
+    r = replay_page
+    rid = "20261212-1436-walk_treadmill.replay.1p4-AB16-s18"
+    assert r["runs"] == ["20261216-0900-stand_fixture"]
+    (got, text, current), = r["replays"]
+    assert got == rid and current == "page" and "walk_treadmill" in text and "1.4 m/s" in text and "AB16" in text
+    assert "kinematics only, no contact forces" in text
+    assert any("gait replay: kinematics only, no contact forces" in b and "no contact solver ran" in b for b in r["banners"]), r["banners"]
+    assert not any("root was not recorded" in b for b in r["banners"])
+    assert r["start"]["id"] == rid and r["start"]["n"] == 75 and r["start"]["stride"] == 8 and r["start"]["rootRecorded"] is True
+
+
+def test_body_mesh_t6_g_b3_the_pane_loops_a_replay(replay_page):
+    """G-B3's pane half: played, a replay comes round from its last frame to its first and keeps playing; the mesh is drawn over it."""
+    s = replay_page["looped"]
+    assert s["playing"] is True and s["i"] < 8 and s["loop"] is True and s["body"] == "mesh" and s["skinned"] is True

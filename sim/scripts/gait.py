@@ -345,6 +345,34 @@ def _subject_arrays(processed_dir, subject):
 
 # ------------------------------------------------------------------------------ one stride
 
+def stride_cycles(task: dict):
+    """(cycle, welded cycle, free toe): one subject-stride retargeted onto the model as `task` asks (run_stride's own cycles; body mesh brief 1,
+    T5's `fy gait replay` plays the first)."""
+    c = _ctx(task["model_path"], task.get("stand_pose", "design"))
+    model, mapping = c.model, c.mapping
+    if task.get("ignore_mapping_offset"):  # a diagnostic switch (gait_diag.py offset-effect): the mapping as it was before its offsets
+        mapping = retarget.mapping_without_offsets(mapping)
+    z = _subject_arrays(task["processed"], task["subject"])
+    sp, i = task["speed"], task["index"]
+    ik, fp = z[f"{sp}_ik"][i], z[f"{sp}_fp"][i]
+    T = float(z[f"{sp}_duration_s"][i])
+    sub = task["subject_info"]
+    hip = sub.get("hip_in_pelvis_os_m")
+    ref = task["root_reference"] if hip is not None else "pelvis_origin"
+
+    def cycle(toe):
+        return retarget.Cycle(model, mapping, c.stand, ik, T, retarget.leg_length_ratio(model, sub["height_m"]), cutoff_hz=task["cutoff_hz"],
+                              pitch_offset_deg=task["pitch_offset_deg"], root_rule=task["root_rule"], hip_in_pelvis_os=hip, root_ref=ref,
+                              pitch_mean=task["pitch_mean"], trunk=task["trunk"],
+                              pelvis_frame_offset_deg=frame_offset_deg(task.get("pelvis_frame_offset", "none"), sub), toe=toe,
+                              stance=fp[:, :, 6] >= gaitloads.STANCE_FLAG)
+    # The dataset's foot is rigid and has no toe angle: method A holds the toe flat (welded), so the ankle carries the rigid whole-foot moment; B and H let it
+    # roll (retarget.Cycle toe="rolling"), their contact polygon and ground force acting on the toe at its current angle. A model without a toe has one cycle.
+    cyc_w = cycle("welded")
+    free_toe = bool(cyc_w._toe_adr) and any(m in task["methods"] for m in ("B", "H"))
+    return (cycle("rolling") if free_toe else cyc_w), cyc_w, free_toe
+
+
 def run_stride(task: dict) -> dict:
     """Everything the record needs from one subject-stride. `task` is plain data so it can cross a process boundary."""
     c = _ctx(task["model_path"], task.get("stand_pose", "design"))
@@ -366,17 +394,7 @@ def run_stride(task: dict) -> dict:
     if lift not in ("floor", "sole"):
         raise GaitError(f"cop_lift must be 'floor' or 'sole', got {lift!r}")
 
-    def cycle(toe):
-        return retarget.Cycle(model, mapping, c.stand, ik, T, ratio, cutoff_hz=cut, pitch_offset_deg=task["pitch_offset_deg"],
-                              root_rule=task["root_rule"], hip_in_pelvis_os=hip, root_ref=ref,
-                              pitch_mean=task["pitch_mean"], trunk=task["trunk"],
-                              pelvis_frame_offset_deg=frame_offset_deg(task.get("pelvis_frame_offset", "none"), sub), toe=toe,
-                              stance=fp[:, :, 6] >= gaitloads.STANCE_FLAG)
-    # The dataset's foot is rigid and has no toe angle: method A holds the toe flat (welded), so the ankle carries the rigid whole-foot moment; B and H let it
-    # roll (retarget.Cycle toe="rolling"), their contact polygon and ground force acting on the toe at its current angle. A model without a toe has one cycle.
-    cyc_w = cycle("welded")
-    free_toe = bool(cyc_w._toe_adr) and any(m in methods for m in ("B", "H"))
-    cyc = cycle("rolling") if free_toe else cyc_w
+    cyc, cyc_w, free_toe = stride_cycles(task)
     q, qd, qdd = cyc.grid()
     qw, qdw, qddw = cyc_w.grid() if free_toe else (q, qd, qdd)
     joints = c.joints

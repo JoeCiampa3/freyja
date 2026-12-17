@@ -18,6 +18,8 @@ CONVENTIONS.md, so it works from any directory.
     fy state [--no-run | --rerun] [--no-build]   write docs/STATE.md: the exact state of this copy of the repo; the roadmap and thread
                                          builds first, then the suite, which is not run again when the tree is unchanged since the last full run
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
+    fy gait replay <spec> --speed S [--subject ID] [--strides N]
+                                         a stride for the sim pane (body mesh brief 1, T5): sim/gait/<id>/replay/, gitignored
     fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md
     fy roadmap validate|build|show|frontier|refs|open|fixture|notify|serve|install-hooks   the roadmap graph (tools/roadmap); serve starts the
@@ -185,6 +187,9 @@ def run_sweep(root: Path, args: list):
 
 def run_gait(root: Path, args: list):
     _use(root, "sim/scripts")
+    if args[:1] == ["replay"]:  # body mesh brief 1, T5: a stride for the sim pane
+        import gait_replay
+        return gait_replay.main(args[1:])
     import gait
     return gait.main(args)
 

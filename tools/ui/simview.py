@@ -2,7 +2,9 @@
 The sim pane's data (docs/briefs/architecture/workbench-brief1.md, T8). numpy only: tools/ui imports no mujoco; the page poses the model
 with MuJoCo's own WebAssembly build (static/posing.js).
 
-    runs_doc   the runs in sim/runs/ that have a raw.npz, newest first, from their summary.json; the ones without, by name
+    runs_doc   the runs in sim/runs/ that have a raw.npz, newest first, from their summary.json; the ones without, by name; and the gait
+               replays (body mesh brief 1, T6), each sim/gait/<record>/replay/<stem>.npz with its .json, newest record first, as
+               <record>.replay.<stem>, each saying it is kinematics only
     run_doc    one run: frames, recorded rate, joints, feet, channels, whether its root was recorded (raw.npz's qpos, T7) and whether it was
                recorded on the model the pane poses
     model_doc  sim/models/freyja.xml and its sha256
@@ -14,7 +16,8 @@ with MuJoCo's own WebAssembly build (static/posing.js).
     records_doc  T11: the tracked result records beside the runs, read as text by the app's file view: sim/runs/DIGEST.md and
                ENVELOPE.md (`fy runs digest`, `fy runs envelope`) and each gait run's GAIT*.md in sim/gait/<id>/, newest first
 
-The only gitignored file read is sim/runs/<run>/raw.npz (T4's exception), opened read-only, its arrays cached for the last two runs.
+The gitignored files read are sim/runs/<run>/raw.npz (T4's exception) and the gait replays, sim/gait/<record>/replay/<stem>.npz and .json
+(body mesh brief 1, decision 6), all read-only, the arrays cached for the last two runs. A replay is served by the same routes as a run.
 """
 import hashlib
 import json
@@ -30,6 +33,8 @@ MODEL = Path("sim") / "models" / "freyja.xml"
 SKIN = Path("sim") / "models" / "freyja_skin.json"
 RAW = "raw.npz"
 RUN_ID = re.compile(r"^[0-9]{8}-[0-9]{4}-[A-Za-z0-9_.-]+$")
+GAIT = Path("sim") / "gait"
+REPLAY_ID = re.compile(r"^([0-9]{8}-[0-9]{4}-[A-Za-z0-9_-]+)\.replay\.([A-Za-z0-9][A-Za-z0-9_-]*)$")  # <record>.replay.<stem>
 JOINT_KINDS = ("q", "qd", "tau")
 UNITS = {"q": "rad", "qd": "rad/s", "tau": "N m", "normal_n": "N"}
 MAX_BINS = 4000
@@ -52,6 +57,30 @@ def _summary(d: Path) -> dict:
         return json.loads((d / "summary.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+
+
+class Source:
+    """A run or a gait replay as the routes read it: its id, its arrays' file and its summary (a replay's built from its json)."""
+
+    def __init__(self, id_, raw: Path, summary: dict):
+        self.id, self.raw, self.summary = id_, raw, summary
+
+
+REPLAY_KEYS = ("spec", "gait_id", "speed_mps", "subject", "stride_index", "strides", "stride_s", "kinematics_only", "label", "note", "attribution")
+
+
+def _replay_json(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _replay_summary(j: dict) -> dict:
+    """A replay's json as a run summary: no scenario (nothing for `fy view` to open), no outcome, its replay keys under `replay`."""
+    return {"run_id": None, "scenario": None, "outcome": None, "support": "none: kinematics only, no contact solver ran",
+            "duration_s": j.get("duration_s"), "timestep_s": j.get("timestep_s"), "model_sha256": j.get("model_sha256"),
+            "replay": {k: j.get(k) for k in REPLAY_KEYS}}
 
 
 def _num(x):
@@ -79,19 +108,43 @@ class Sim:
             s = _summary(d)
             runs.append({"id": d.name, "run_id": s.get("run_id"), "scenario": (s.get("scenario") or {}).get("name"), "outcome": s.get("outcome"),
                          "duration_s": s.get("duration_s"), "support": s.get("support"), "same_model": s.get("model_sha256") == model_sha})
-        return {"runs": runs, "without_raw": without, "model_sha256": model_sha}
+        return {"runs": runs, "without_raw": without, "replays": self._replays(model_sha), "model_sha256": model_sha}
 
-    def _dir(self, query) -> Path:
+    def _replays(self, model_sha) -> list:
+        """T6: every sim/gait/<record>/replay/<stem>.npz with its .json, newest record first, then by stem."""
+        base, out = self.root / GAIT, []
+        for g in sorted((p for p in base.iterdir() if p.is_dir()), key=lambda p: p.name, reverse=True) if base.is_dir() else []:
+            d = g / "replay"
+            for npz in sorted(d.glob("*.npz")) if d.is_dir() else []:
+                rid = f"{g.name}.replay.{npz.stem}"
+                if not REPLAY_ID.match(rid) or not npz.with_suffix(".json").is_file():
+                    continue
+                j = _replay_json(npz.with_suffix(".json"))
+                out.append({"id": rid, "spec": j.get("spec"), "speed_mps": j.get("speed_mps"), "subject": j.get("subject"),
+                            "stride_index": j.get("stride_index"), "strides": j.get("strides"), "duration_s": j.get("duration_s"),
+                            "label": j.get("label"), "gait_id": j.get("gait_id"), "same_model": j.get("model_sha256") == model_sha})
+        return out
+
+    def _dir(self, query) -> "Source":
+        """The run or replay the query's id names: (id, its arrays' file, its summary)."""
         ids = query.get("id") or []
-        if len(ids) != 1 or not RUN_ID.match(ids[0]) or ".." in ids[0]:
+        if len(ids) != 1 or ".." in ids[0]:
+            raise SimError(404, "not found: no such run")
+        m = REPLAY_ID.match(ids[0])
+        if m:
+            npz = self.root / GAIT / m.group(1) / "replay" / f"{m.group(2)}.npz"
+            if not npz.is_file() or not npz.with_suffix(".json").is_file():
+                raise SimError(404, f"not found: no gait replay {ids[0]}")
+            return Source(ids[0], npz, _replay_summary(_replay_json(npz.with_suffix(".json"))))
+        if not RUN_ID.match(ids[0]):
             raise SimError(404, "not found: no such run")
         d = self.root / RUNS / ids[0]
         if not (d / RAW).is_file() or not (d / "summary.json").is_file():
             raise SimError(404, f"not found: run {ids[0]} has no raw.npz")
-        return d
+        return Source(d.name, d / RAW, _summary(d))
 
-    def _arrays(self, d: Path) -> dict:
-        p = d / RAW
+    def _arrays(self, d: "Source") -> dict:
+        p = d.raw
         st = p.stat()
         key = (str(p), st.st_mtime_ns, st.st_size)
         with self._lock:
@@ -106,8 +159,8 @@ class Sim:
                 self._cache.popitem(last=False)
         return arrays
 
-    def _meta(self, d: Path):
-        s, a = _summary(d), self._arrays(d)
+    def _meta(self, d: "Source"):
+        s, a = d.summary, self._arrays(d)
         dt = float(s.get("timestep_s") or 0.0)
         hz = round(1.0 / dt, 9) if dt > 0 else None
         joints = [str(x) for x in a.get("joint_names", [])]
@@ -120,11 +173,12 @@ class Sim:
         s, a, dt, hz, joints, feet, n = self._meta(d)
         channels = [f"{k}:{j}" for k in JOINT_KINDS if k in a for j in joints] + [f"normal_n:{f}" for f in feet]
         model_sha = _sha(self.root / MODEL)
-        return {"id": d.name, "run_id": s.get("run_id"), "scenario": (s.get("scenario") or {}).get("name"), "outcome": s.get("outcome"),
+        return {"id": d.id, "run_id": s.get("run_id"), "scenario": (s.get("scenario") or {}).get("name"), "outcome": s.get("outcome"),
                 "support": s.get("support"), "duration_s": s.get("duration_s"), "timestep_s": dt, "recorded_hz": hz, "frames": n,
                 "joints": joints, "feet": feet, "channels": channels, "root_recorded": "qpos" in a,
                 "qpos_names": [str(x) for x in a["qpos_names"]] if "qpos_names" in a else None,
-                "model_sha256": s.get("model_sha256"), "same_model": s.get("model_sha256") == model_sha, "findings": s.get("findings", [])}
+                "model_sha256": s.get("model_sha256"), "same_model": s.get("model_sha256") == model_sha, "findings": s.get("findings", []),
+                "replay": s.get("replay")}
 
     def model_doc(self) -> dict:
         p = self.root / MODEL
