@@ -20,7 +20,8 @@ import protometrics as pm  # noqa: E402
 import protoplants as pp  # noqa: E402
 
 GATES_FILE = REPO / "sim" / "scenarios" / "proto" / "gates.yaml"
-GATES_SHA256 = "10f795fef094fc99c5c6462be7ba1ab9810a2cc2d30cbda413e909813b4a06b0"   # brief section 4.1: only Joe changes the file
+GATES_SHA256 = "489cd157612a604930af2ffb70590c5a3d9721848e54a3f3cad475699e270544"   # brief section 4.1: only Joe changes the file
+# (10f795fef094... as dispatched; 489cd157612a... after Joe asked for stand.quiet.knee_flexion_max_deg, 2026-12-17)
 GATES = yaml.safe_load(GATES_FILE.read_text(encoding="utf-8"))
 
 
@@ -88,7 +89,7 @@ def test_run_all_reports_every_plant_and_one_miss_spoils_it(monkeypatch):
 
 METRIC_FUNCTIONS = ["fall", "torque_sanity", "passive_untouched", "locked_joints", "joint_range", "leg_self_contact", "cop_margin", "no_step",
                     "foot_slip", "foot_yaw_slip", "loaded_foot_roll", "scuff", "flight", "quiet_excursion", "push_recovery", "at_rest",
-                    "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing"]
+                    "step_count", "mean_speed", "lateral_deviation", "final_heading", "cadence", "trunk_pitch_swing", "knee_bend"]
 
 
 @pytest.mark.parametrize("name", METRIC_FUNCTIONS)
@@ -123,6 +124,21 @@ def test_the_metric_list_above_is_every_metric_in_the_module():
 
 
 # ------------------------------------------------------------------------------ definitions, against hand-computed numbers
+
+def test_knee_bend_is_the_largest_knee_flexion_after_the_settle():
+    """Joe, 2026-12-17: no crouch at quiet stand (gates.yaml stand.quiet.knee_flexion_max_deg). value: the largest flexion of
+    either knee, in degrees, from 5 s to the end of the run (the stance may ramp in before that)."""
+    tr = pp.clean_stand()
+    r, l = tr["joints"].index("knee_right"), tr["joints"].index("knee_left")
+    tr["q"][:, r] = math.radians(3.0)
+    tr["q"][tr["t"] < 5.0, l] = math.radians(30.0)       # bent before 5 s: not judged
+    tr["q"][tr["t"] >= 5.0, l] = math.radians(4.0)
+    f = pm.knee_bend(tr, 5.0)
+    assert f["ok"] and f["value"] == pytest.approx(4.0) and f["detail"] == "knee_left" and f["unit"] == "deg"
+    tr["q"][-1, r] = math.radians(6.0)
+    f = pm.knee_bend(tr, 5.0)
+    assert not f["ok"] and f["value"] == pytest.approx(6.0) and f["detail"] == "knee_right"
+
 
 def test_contact_episodes_and_their_cut_flags():
     fz = np.array([5, 5, 0, 0, 5, 5, 5, 0, 0.5, 0, 5], dtype=float)

@@ -13,7 +13,6 @@ params:
   # where over her feet she stands: the CoM over the midpoint of the two sole centres, plus these
   stand_com_forward_m: 0.0
   stand_com_left_m: 0.0
-  stand_com_height_change_m: 0.0     # M2 pass 3 tried -0.01 with knee_min_deg 15: see knee_min_deg
   posture_offset_deg: {}             # added to the first observed joint angle to give each hinge's posture target
   # capture-point (DCM) law
   dcm_gain_per_s: 1.5                # xi' = -k (xi - xi_ref)
@@ -35,19 +34,25 @@ params:
   joint_limit_margin_deg: 1.5        # each actuated joint kept this far inside its range (velocity damper in the QP) ... (M2 pass 5: 0.25 -> 1.5, ankle_pdflex overshot the plan by 1.5 deg on a loaded stance foot)
   joint_limit_horizon_s: 0.08        # ... looking this far ahead
   joint_limit_acc_max: 200.0         # rad/s^2: the most the damper asks back toward the range (a joint outside it stays feasible)
-  # the stance (M2 pass 4): she stands on bent knees, not on the straight knee's limit, where the leg cannot shorten to first
-  # order and two straight legs leave the QP no authority over the hips' height
-  stand_knee_deg: 20.0               # each knee's angle at stand; hip and ankle flexion share the bend (pelvis attitude, feet flat)
-  stand_ramp_s: 1.0                  # the stance (posture and centre-of-mass height) ramped in over this from the first observation
-  step_knee_reserve_deg: 10.0        # while stepping the hips are kept low enough that each knee keeps this flexion at touchdown
-  com_height_omega_per_s: 15.0       # the height target's offset follows that bound smoothly (critically damped, this frequency) ...
-  com_height_acc_mps2: 3.0           # ... accelerating at most this either way
-  knee_min_deg: 10.0                 # a guard: the knees kept at least this bent by the joint-limit damper ...
-  knee_min_ramp_s: 1.0               # ... that floor ramped in over this from the first observation (the stance's quintic)
+  # the stance (M2 session 2, after Griffin, Bertrand and Pratt, ICRA 2018): near-straight knees held by a joint-space task (the
+  # privileged knee angle), no centre-of-mass height task; a support leg that must shorten gets a bent knee target instead
+  stand_knee_deg: 3.0                # the privileged knee angle (flexion); hip and ankle flexion share the bend (pelvis attitude, feet flat)
+  stand_ramp_s: 1.0                  # the stance (posture and knee targets) ramped in over this from the first observation
+  hip_height_omega_per_s: 15.0       # the hips' height goal (the reach of the most stretched support leg) is followed smoothly ...
+  hip_height_acc_mps2: 3.0           # ... (critically damped, this frequency), accelerating at most this either way
+  knee_kp: 100.0                     # the knee task, 1/s^2 and 1/s
+  knee_kd: 20.0
+  toe_off_behind_m: 0.12             # a support foot whose ankle is this far behind its hip rolls on its ball (heel lifted) ...
+  toe_off_release_m: 0.07            # ... until it is less than this behind
+  toe_off_xi_ahead_m: 0.20           # ... and only while the capture point is this far ahead of its front edge (then while ahead at all): push-off, not a held stagger
+  toe_off_pitch_deg: 20.0            # the hip-to-ball reach of a rolling foot is taken at this heel-up pitch
+  toe_contact_inset_m: 0.008         # a rolling foot stands on its toe box: contact points this far in from each of its edges
+  step_toe_unload_s: 0.12            # a foot on its ball unloads over this (a flat foot in step_unload_s) ...
+  step_heel_down_kp_per_s2: 150.0    # ... while its heel is brought down about its front edge at this rate per radian of pitch
+  foot_anchor_kp_per_s2: 100.0       # a rolling foot's front edge is pulled back to where it began to roll at this rate per metre
+  step_square_max_fore_aft_m: 0.30   # no squaring step after a capture step that lands further than this ahead or behind (split stance)
   contact_single_side_inset_m: 0.035 # a foot carrying her alone: its contact points at least this far in from its sides (roll)
   # task gains (accelerations, 1/s^2 and 1/s) and weights
-  com_z_kp: 100.0
-  com_z_kd: 20.0
   pelvis_kp: 200.0
   pelvis_kd: 28.0
   thorax_kp: 200.0
@@ -55,7 +60,7 @@ params:
   posture_kp: 60.0
   posture_kd: 15.0
   w_com_xy: 10.0
-  w_com_z: 5.0
+  w_knee: 1.0
   w_pelvis: 1.0
   w_thorax: 1.0
   w_posture: 0.05
@@ -109,7 +114,6 @@ params:
   step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
   step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
   step_load_floor: 0.2
-  step_com_drop_m: 0.0               # the centre of mass is lowered by this from the first step on (through the smooth height offset)
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

@@ -95,15 +95,18 @@ class WholeBodyQP:
         return rows, cols
 
     def solve(self, M, h, Jc, tasks, foot_eq, support, fz_max_scale=None, qdd_bounds=None, foot_min_load=None,
-              foot_max_load=None) -> dict:
+              foot_max_load=None, fz_min_scale=None) -> dict:
         """M (nv, nv), h (nv): the dynamics. Jc (3 n_points, nv): the contact points' translation Jacobians, point i in rows 3i:3i+3.
         tasks: [(J (k, nv), b (k,), w)]. foot_eq: [(J (6, nv), b (6,))] per foot, None for a foot not held. support: (n_points,)
         bool. fz_max_scale: (n_points,) shares of fz_max (default 1); below 1 the per-point minimum fz_min falls with it too (an
         unloading foot ends with no force at all). qdd_bounds: (lower, upper), each (n_actuated,), on the actuated joints'
         accelerations (default none). foot_min_load: (n_feet,) N, the least total normal force each foot carries (default 0;
         consecutive n_points / n_feet points are one foot). foot_max_load: (n_feet,) N, the most (default inf; never below that
-        foot's minimum). -> {"qdd", "f" (n_points, 3), "tau" (nv,), "status"}."""
+        foot's minimum). fz_min_scale: (n_points,) a further cap on each point's share of fz_min (default none; M2 session 2:
+        0 on a rolling foot's toe points, which carry only what the toe's spring puts on them). -> {"qdd", "f" (n_points, 3),
+        "tau" (nv,), "status"}."""
         scale = np.ones(self.np_) if fz_max_scale is None else np.asarray(fz_max_scale, dtype=float)
+        mins = None if fz_min_scale is None else np.asarray(fz_min_scale, dtype=float)
         nv, fs = self.nv, self.fs
         A, l, u = self.A, self.l, self.u
         JcT = Jc.T * fs                                     # (nv, nf): generalized force of the scaled contact forces
@@ -139,6 +142,8 @@ class WholeBodyQP:
             u[rr:rr + 4] = 0.0
             if support[i]:
                 k = min(1.0, max(0.0, float(scale[i])))
+                if mins is not None:
+                    k = min(k, max(0.0, float(mins[i])))
                 lo = self.fz_min * k
                 hi = max(lo, self.fz_max * float(scale[i]))
                 l[rr + 4], u[rr + 4] = lo / fs, hi / fs

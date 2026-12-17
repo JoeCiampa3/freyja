@@ -832,6 +832,8 @@ def measures(trace, case, gates, sim_section_from=None) -> tuple:
     kind = case["kind"]
     if kind == "quiet":
         gating.append(pm.quiet_excursion(trace, g["quiet"]["com_excursion_mm"]))
+        if "knee_flexion_max_deg" in g["quiet"]:
+            gating.append(pm.knee_bend(trace, g["quiet"]["knee_flexion_max_deg"]))
     elif kind == "push" and case["milestone"] == "stand":
         r = g["push"]["recover"]
         gating += pm.push_recovery(trace, case["push"]["onset_s"], r["within_s"], r["com_within_mm"], r["com_speed_mps"])

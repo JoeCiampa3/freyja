@@ -21,7 +21,7 @@ import protometrics as pm
 DT = 0.002
 WEIGHT_N = 640.0
 SOLE = (-0.062, 0.128, -0.05, 0.05)   # a sole rectangle in its own frame, the size of the model's foot box
-JOINTS = ["hip_fe_right", "knee_right", "ankle_ie_left", "lsj_ax", "shoulder_fe_left", "elbow_right", "tj_fe", "wrist_left", "toe_right"]
+JOINTS = ["hip_fe_right", "knee_right", "knee_left", "ankle_ie_left", "lsj_ax", "shoulder_fe_left", "elbow_right", "tj_fe", "wrist_left", "toe_right"]
 RANGES = {"knee_right": (math.radians(-1.6), math.radians(141.9)), "hip_fe_right": (math.radians(-31.0), math.radians(133.8))}
 OVER, UNDER = 1.2, 0.8
 
@@ -239,7 +239,12 @@ def _p_quiet(tr, g, k):
 
 
 def _ev_quiet(tr, g):
-    return [pm.quiet_excursion(tr, g["gates"]["stand"]["quiet"]["com_excursion_mm"])]
+    q = g["gates"]["stand"]["quiet"]
+    return [pm.quiet_excursion(tr, q["com_excursion_mm"]), pm.knee_bend(tr, q["knee_flexion_max_deg"])]
+
+
+def _p_knee_bend(tr, g, k):
+    tr["q"][_span(tr, 8.0, 99), _col(tr, "knee_left")] = math.radians(g["gates"]["stand"]["quiet"]["knee_flexion_max_deg"] * k)
 
 
 def _ev_recover(tr, g):
@@ -407,6 +412,7 @@ PLANTS = [
     ("scuff: a stance chatters before lift-off", "scuff", _walk, _ev_rules("walking_rules"), _p_chatter),
     ("flight: neither foot loaded", "flight", _walk, _ev_rules("walking_rules"), _p_flight),
     ("quiet standing: the centre of mass wanders", "com_excursion", _stand, _ev_quiet, _p_quiet),
+    ("quiet standing: she crouches", "knee_bend", _stand, _ev_quiet, _p_knee_bend),
     ("recovery: not back in place", "recover_position", _stand, _ev_recover, _p_recover_pos),
     ("recovery: still moving", "recover_speed", _stand, _ev_recover, _p_recover_speed),
     ("recovery: the run ends early", "recover_position", _stand, _ev_recover, _p_recover_short),

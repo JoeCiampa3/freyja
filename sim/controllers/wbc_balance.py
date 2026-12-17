@@ -103,6 +103,25 @@ def leg_length(thigh_m, shank_m, knee_rad) -> float:
     return math.sqrt(a * a + b * b + 2.0 * a * b * math.cos(float(knee_rad)))
 
 
+def knee_for_length(thigh_m, shank_m, length_m) -> float:
+    """The knee flexion (rad, 0 straight) that puts hip and ankle length_m apart: leg_length's inverse; 0 for a length at or
+    beyond the straight leg's, pi for one at or below |thigh - shank|."""
+    a, b = float(thigh_m), float(shank_m)
+    c = (float(length_m) ** 2 - a * a - b * b) / (2.0 * a * b)
+    return math.acos(min(1.0, max(-1.0, c)))
+
+
+def knee_targets(hips_xy, ankles, hip_z, thigh_m, shank_m, k_pref) -> np.ndarray:
+    """Per leg, the knee angle that reaches its ankle from its hip put at height hip_z (hips_xy (n, 2), ankles (n, 3), paired row
+    by row), never straighter than the privileged angle k_pref (rad): a leg whose ankle is closer than the privileged leg's
+    length gets the bend that shortens it to that distance; one that cannot reach is not asked past k_pref."""
+    out = []
+    for h, a in zip(np.asarray(hips_xy, dtype=float), np.asarray(ankles, dtype=float)):
+        d = math.sqrt(float(np.sum((h[:2] - a[:2]) ** 2)) + (float(hip_z) - float(a[2])) ** 2)
+        out.append(max(float(k_pref), knee_for_length(thigh_m, shank_m, d)))
+    return np.array(out)
+
+
 def hip_height_cap(hips_xy, ankles, reach_m) -> float:
     """The highest the hips can be (world z) with every leg at most reach_m from hip to ankle: per leg ankle z plus
     sqrt(reach^2 - d^2), d the hip-ankle horizontal distance, the lowest over the legs; an ankle out of horizontal reach gives its

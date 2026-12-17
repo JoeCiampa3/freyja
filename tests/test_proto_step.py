@@ -478,6 +478,12 @@ def test_the_step_gates_largest_forward_shove_is_recovered_by_stepping():
     assert 1 <= f["steps"]["value"] <= GATES["gates"]["step"]["max_steps"]
     assert f["rest_speed"]["ok"] and f["rest_both_feet"]["ok"]
     assert r["passed"], [x for x in r["findings"] if not x["ok"]]
+    # M2 session 2: back on near-straight knees after the recovery (target: at most 10 degrees over the run's last second)
+    tr = r["trace"]
+    last = tr["t"] >= tr["t"][-1] - 1.0
+    for s in ("right", "left"):
+        j = tr["joints"].index(f"knee_{s}")
+        assert np.degrees(tr["q"][last, j]).max() <= 10.0, (s, np.degrees(tr["q"][last, j]).max())
 
 
 # ------------------------------------------------------------------------------ a support foot is loaded or in the air (M2, pass 2)
@@ -694,25 +700,28 @@ def test_a_stance_foot_alone_keeps_its_centre_of_pressure_the_single_support_ins
 # flexion does not shorten the leg to first order: a QP that plans accelerations cannot lower the hips there, and after a long
 # step both legs locked straight and left it no authority over the centre of mass.
 
-def test_the_knees_are_kept_bent_by_the_range_bounds_ramped_in_from_the_start():
+def test_the_knee_range_guard_is_a_guard_only_and_the_knees_are_held_near_straight_by_a_joint_space_task():
+    """INTENT CHANGED in M2 session 2 (Joe rejected the bent-knee stance): the pass-3 floor that kept the knees 10 degrees bent
+    through the range bounds is gone; the range bounds keep the knee joint_limit_margin_deg inside its range and nothing more.
+    The knees are held near straight by the privileged knee task (stand_knee_deg), which acts on the joint, not on leg length,
+    so it has authority at the straight knee too."""
+    assert "knee_min_deg" not in P and "knee_min_ramp_s" not in P
     su, mod = _setup()
     ctrl = mod.controller()
     r = ctrl.robot
-    kmin, ramp = math.radians(float(P["knee_min_deg"])), float(P["knee_min_ramp_s"])
-    assert kmin >= math.radians(10.0) and ramp > 0.0
-    assert STAND["params"]["knee_min_deg"] == P["knee_min_deg"]
     mod.act(_obs(su, 0.0))
+    mod.act(_obs(su, 2.0 * RAMP_S))
     knee = [i for i, n in enumerate(r.actuated) if n.startswith("knee_")]
-    H = float(P["joint_limit_horizon_s"])
+    H, m = float(P["joint_limit_horizon_s"]), math.radians(float(P["joint_limit_margin_deg"]))
     q, qd = r.qpos[r.act_qadr], r.qvel[r.act_dofs]
-    dn0, _ = ctrl._range_bounds()
-    mod.act(_obs(su, 2.0 * ramp))                                  # the ramp is over: the full floor, the straight knees pushed into flexion
-    dn1, _ = ctrl._range_bounds()
+    dn, _ = ctrl._range_bounds()
     for i in knee:
-        assert q[i] < kmin
-        assert dn1[i] >= min(2.0 * (kmin - q[i] - qd[i] * H) / H ** 2, float(P["joint_limit_acc_max"])) - 1e-9
-        assert dn1[i] > 0.0 and dn0[i] < dn1[i]
-    assert ctrl.last["res"]["qdd"][r.act_dofs[knee[0]]] > 0.0
+        lo = r.act_range[i, 0] + m
+        assert math.isclose(dn[i], min(2.0 * (lo - q[i] - qd[i] * H) / H ** 2, float(P["joint_limit_acc_max"])), abs_tol=1e-9)
+    # the start pose is straight (knee about 0); the knee task asks both knees toward stand_knee_deg (flexion, positive)
+    assert "knee" in ctrl.last["resid"] and "com_z" not in ctrl.last["resid"]
+    for i in knee:
+        assert q[i] < math.radians(KNEE_DEG) and ctrl.last["res"]["qdd"][r.act_dofs[i]] > 0.0
 
 
 def test_in_single_support_the_stance_foot_plans_at_least_its_share_of_her_weight_even_when_the_hips_are_asked_down_fast():
@@ -723,7 +732,9 @@ def test_in_single_support_the_stance_foot_plans_at_least_its_share_of_her_weigh
     r = ctrl.robot
     floor = float(P["step_stance_min_bw"])
     assert floor >= 0.5
-    ctrl.ref["com"][2] -= 0.2                                     # asks the centre of mass down at 20 m/s^2, twice gravity
+    # CHANGED in M2 session 2: there is no height task to ask the hips down; the privileged knee angle is raised to 60 degrees
+    # instead, which asks the knees to fold (and the hips to drop) far faster than gravity allows
+    ctrl.knee_pref = math.radians(60.0)
     ctrl.stepper.begin_swing(0.002, "right", r.sole_frame("right")[0], r.sole_frame("right")[0][:2] + np.array([0.2, 0.0]), ctrl.ref["floor_z"])
     mod.act(_obs(su, 0.002, right=0.0, left=1.0))
     res = ctrl.last["res"]
@@ -828,8 +839,10 @@ def _hinge(ctrl, name):
     return ctrl.robot.hinge_names.index(name)
 
 
-def test_the_bent_knee_stance_keeps_the_pelvis_attitude_the_feet_flat_and_the_hip_over_the_same_point_of_the_foot():
-    assert 15.0 <= KNEE_DEG <= 20.0 and 1.0 <= RAMP_S <= 2.0
+def test_the_near_straight_stance_keeps_the_pelvis_attitude_the_feet_flat_and_the_hip_over_the_same_point_of_the_foot():
+    # INTENT CHANGED in M2 session 2: the stance knee is near straight (2 to 5 degrees, never at the limit), not 15 to 20; the
+    # geometry of the stance offsets is the same, and the centre of mass drops by under 5 mm instead of 5 to 30
+    assert 2.0 <= KNEE_DEG <= 5.0 and 1.0 <= RAMP_S <= 2.0
     assert STAND["params"]["stand_knee_deg"] == KNEE_DEG and STAND["params"]["stand_ramp_s"] == RAMP_S
     su, mod = _setup()
     ctrl = mod.controller()
@@ -858,7 +871,7 @@ def test_the_bent_knee_stance_keeps_the_pelvis_attitude_the_feet_flat_and_the_hi
         assert abs((hip0 - ank0)[0] - (r.body_pos(r.body[f"thigh_{s}"]) - r.body_pos(r.foot[s]))[0]) < 2e-3, s
         rise.append(c1[2] - c0[2])
     dz = (r.com()[2] - com0[2]) - float(np.mean(rise))
-    assert math.isclose(st["dz"], dz, abs_tol=1e-6) and -0.030 < st["dz"] < -0.005, (st["dz"], dz)
+    assert math.isclose(st["dz"], dz, abs_tol=1e-6) and -0.005 < st["dz"] < 0.0, (st["dz"], dz)
 
 
 def test_the_stance_is_ramped_in_smoothly_from_the_first_observation():
@@ -878,28 +891,47 @@ def test_the_stance_is_ramped_in_smoothly_from_the_first_observation():
     assert np.any(dq != 0.0) and dz < 0.0
 
 
-def test_she_stands_quietly_on_the_bent_knee_stance():
+def test_she_stands_quietly_on_the_near_straight_stance():
+    # INTENT CHANGED in M2 session 2: the knee settles at the near-straight stance angle (within 2 degrees, and at most 5 degrees
+    # of flexion), and the knee torque is what a straight knee costs: target at most 8 N m RMS (memo 129 measured 4.8 on straight
+    # knees, memo 129b 13.4 on the rejected 20-degree crouch; the old target here was 40)
     r, ctrl = _run("stand", "quiet", STAND, duration=RAMP_S + 2.0)
-    # every standing rule holds (the quiet-stand excursion is measured from 5 s on, past this short run)
-    assert {f["metric"] for f in r["findings"] if not f["ok"]} <= {"com_excursion"}, [f for f in r["findings"] if not f["ok"]]
+    # every standing rule holds (the quiet-stand excursion and knee bend are judged from 5 s on, past this short run, so they
+    # report "the run ends before"; the knee angle is checked directly below)
+    assert {f["metric"] for f in r["findings"] if not f["ok"]} <= {"com_excursion", "knee_bend"}, [f for f in r["findings"] if not f["ok"]]
+    assert all(f["value"] is None for f in r["findings"] if not f["ok"])
     assert ctrl.stepper.events == []
     tr = r["trace"]
     late = tr["t"] >= RAMP_S + 0.5
     for s in ("right", "left"):
         j = tr["joints"].index(f"knee_{s}")
         knee = np.degrees(tr["q"][late, j])
-        # the height target and the posture agree: the knee settles at the stance angle (target: within 2 degrees)
-        assert np.abs(knee - KNEE_DEG).max() <= 2.0, (s, knee.min(), knee.max())
-        # the cost of a bent knee at quiet stand: hip over ankle, about 300 N x 70 mm; target at most 40 N m RMS
-        assert np.sqrt(np.mean(tr["tau"][late, j] ** 2)) <= 40.0
+        assert np.abs(knee - KNEE_DEG).max() <= 2.0 and knee.max() <= 5.0, (s, knee.min(), knee.max())
+        assert np.sqrt(np.mean(tr["tau"][late, j] ** 2)) <= 8.0, (s, np.sqrt(np.mean(tr["tau"][late, j] ** 2)))
 
 
-def test_the_hip_height_cap_keeps_each_knee_its_reserve():
+def test_the_hip_height_cap_keeps_each_knee_its_preferred_bend_and_the_knee_targets_follow_from_it():
+    # INTENT CHANGED in M2 session 2: the cap is no longer a centre-of-mass height command; it is the hip height at which the
+    # most stretched leg sits at the privileged knee angle (stand_knee_deg, not the 10-degree reserve), and each other support
+    # leg's knee target is the bend that reaches its ankle from there (the leg that must shorten gets a bent target; none is
+    # asked to be longer than straight)
     wbcb = sys.modules["freyja_controller_wbc_balance"] if "freyja_controller_wbc_balance" in sys.modules else (wbc(), sys.modules["freyja_controller_wbc_balance"])[1]
     L1, L2 = 0.398, 0.408
-    res = math.radians(float(P["step_knee_reserve_deg"]))
-    assert 8.0 <= float(P["step_knee_reserve_deg"]) <= 12.0
+    assert "step_knee_reserve_deg" not in P
+    res = math.radians(KNEE_DEG)
     D = wbcb.leg_length(L1, L2, res)
+    for k in (0.0, 0.05, 0.3, 1.2):
+        assert math.isclose(wbcb.knee_for_length(L1, L2, wbcb.leg_length(L1, L2, k)), k, abs_tol=1e-9)
+    assert wbcb.knee_for_length(L1, L2, L1 + L2 + 0.05) == 0.0
+    hips2 = np.array([[0.0, -0.09], [0.0, 0.09]])
+    ank2 = np.array([[0.30, -0.09, 0.065], [-0.10, 0.09, 0.065]])
+    z = wbcb.hip_height_cap(hips2, ank2, D)
+    kt = wbcb.knee_targets(hips2, ank2, z, L1, L2, res)
+    assert math.isclose(kt[0], res, abs_tol=1e-9) and kt[1] > res + math.radians(1.0)
+    for hp, an, k in zip(hips2, ank2, kt):
+        assert math.isclose(math.hypot(math.hypot(*(hp - an[:2])), z - an[2]), wbcb.leg_length(L1, L2, k), abs_tol=1e-9)
+    # a hip goal above what the legs reach never asks a knee past the privileged angle toward straight
+    assert np.allclose(wbcb.knee_targets(hips2, ank2, 5.0, L1, L2, res), res)
     assert math.isclose(D, math.sqrt(L1 ** 2 + L2 ** 2 + 2 * L1 * L2 * math.cos(res)), rel_tol=1e-12)
     hips = np.array([[0.0, -0.09], [0.0, 0.09]])
     ankles = np.array([[0.0, -0.09, 0.065], [0.0, 0.09, 0.065]])
@@ -916,14 +948,17 @@ def test_the_hip_height_cap_keeps_each_knee_its_reserve():
     assert wbcb.hip_height_cap(hips, np.array([[2.0, 0.0, 0.065], [0.0, 0.09, 0.065]]), D) == 0.065
 
 
-def test_while_a_long_step_swings_the_height_target_is_led_down_to_keep_the_knee_reserve_and_the_stance_foot_loaded():
+def test_while_a_long_step_swings_the_stance_knee_target_bends_so_the_swing_leg_reaches_and_the_stance_foot_stays_loaded():
+    # INTENT CHANGED in M2 session 2: the hips are led down through the stance knee's target (a joint-space task), not through a
+    # centre-of-mass height command; the hip reference stays continuous and the stance foot keeps its planned floor
     su, mod = _setup()
     ctrl = mod.controller()
+    mod.act(_obs(su, 0.0))                                       # the first observation: the stance ramp counts from it
     for k in range(3):
         mod.act(_obs(su, RAMP_S + 0.5 + 0.002 * k))
     r = ctrl.robot
     W = r.mass * r.g
-    z0 = ctrl.last["z_ref"]
+    z0 = ctrl.last["hip_ref"]
     c = r.sole_frame("right")[0]
     ctrl.stepper.enabled = False
     ctrl.stepper.p = {**ctrl.stepper.p, "step_retarget_until": 0.0}      # keep this landing spot (no prediction on a frozen state)
@@ -931,13 +966,12 @@ def test_while_a_long_step_swings_the_height_target_is_led_down_to_keep_the_knee
     zs, prev = [], z0
     for k in range(40):
         mod.act(_obs(su, RAMP_S + 0.506 + 0.002 * k, right=0.0, left=1.0))
-        zs.append(ctrl.last["z_ref"])
-        # continuous: no jump of the reference, and its acceleration bounded
-        assert abs(ctrl.last["z_ref"] - prev) <= 0.002 * 0.5 + 1e-9
-        prev = ctrl.last["z_ref"]
-        assert ctrl.last["az_cmd"] >= -(1.0 - float(P["step_stance_min_bw"])) * r.g - 1e-9
+        zs.append(ctrl.last["hip_ref"])
+        assert abs(ctrl.last["hip_ref"] - prev) <= 0.002 * 0.5 + 1e-9
+        prev = ctrl.last["hip_ref"]
         assert ctrl.last["res"]["f"][4:8, 2].sum() >= float(P["step_stance_min_bw"]) * W - 0.5
-    assert ctrl.last["z_goal"] < z0 - 0.005 and zs[-1] < zs[0]
+    assert ctrl.last["hip_goal"] < z0 - 0.005 and zs[-1] < zs[0]
+    assert ctrl.last["knee_target"]["left"] > math.radians(KNEE_DEG) + math.radians(1.0)
 
 
 def _planned(ctrl):
@@ -996,7 +1030,10 @@ def test_the_planned_loads_and_torques_are_continuous_at_unload_start_and_at_tou
         t += 0.002
 
 
-def test_after_the_full_backward_shove_both_knees_keep_their_reserve_and_the_stance_foot_its_load():
+@pytest.mark.xfail(strict=True, reason="M2 session 2 target not met yet: knee over the last second 12.5 deg against 10 (straight-leg pass 1)")
+def test_after_the_full_backward_shove_she_returns_to_near_straight_knees_and_the_stance_foot_keeps_its_load():
+    # INTENT CHANGED in M2 session 2: the knees may bend as the step needs (no reserve is kept); over the last second of the run
+    # both knees are back near straight: target at most 10 degrees of flexion
     on = RAMP_S + 1.0
     r, ctrl = _run("step", "push-180-1p00", STEP, onset=on)
     f = {x["metric"]: x for x in r["findings"]}
@@ -1005,10 +1042,10 @@ def test_after_the_full_backward_shove_both_knees_keep_their_reserve_and_the_sta
     tr = r["trace"]
     after = tr["t"] >= on
     W = tr["weight_n"]
+    last = tr["t"] >= tr["t"][-1] - 1.0
     for s, o in (("right", "left"), ("left", "right")):
         j = tr["joints"].index(f"knee_{s}")
-        # target: the planned reserve less 3 degrees of tracking, at every sample after the shove
-        assert np.degrees(tr["q"][after, j]).min() >= float(P["step_knee_reserve_deg"]) - 3.0, (s, np.degrees(tr["q"][after, j]).min())
+        assert np.degrees(tr["q"][last, j]).max() <= 10.0, (s, np.degrees(tr["q"][last, j]).max())
         alone = after & (tr["feet"][o]["fz"] <= 1.0)
         if alone.any():
             # the stance foot alone: target at least 0.4 of her weight (its plan keeps step_stance_min_bw = 0.5)
@@ -1158,22 +1195,23 @@ def test_after_a_capture_step_a_capture_point_leaving_the_landed_sole_gets_a_sec
 
 def test_the_height_cap_lowers_the_hips_by_at_most_its_limit():
     """Item 1: a long stagger is resolved by the squaring step, not a deep crouch (pass 4: 135 mm). Target: the height goal never
-    more than step_height_drop_max_m below the stance height, however long the step."""
+    more than step_height_drop_max_m below the stance height, however long the step. CHANGED in M2 session 2: the goal is the
+    hips' height (the knee targets follow from it), measured from the hips' height at the near-straight stance."""
     lim = float(P["step_height_drop_max_m"])
     assert 0.03 <= lim <= 0.08
     su, mod = _setup()
     ctrl = mod.controller()
     for k in range(3):
         mod.act(_obs(su, RAMP_S + 0.5 + 0.002 * k))
-    z0 = ctrl.ref["com"][2] + ctrl.ref["stance"]["dz"]          # the stance height (the ramp is complete)
+    z0 = ctrl.ref["hip_z"]                                       # the hips' height at the stance
     c = ctrl.robot.sole_frame("right")[0]
     ctrl.stepper.enabled = False
     ctrl.stepper.p = {**ctrl.stepper.p, "step_retarget_until": 0.0}
     ctrl.stepper.begin_swing(RAMP_S + 0.506, "right", c, c[:2] + np.array([-0.60, -0.25]), ctrl.ref["floor_z"])
     for k in range(40):
         mod.act(_obs(su, RAMP_S + 0.506 + 0.002 * k, right=0.0, left=1.0))
-        assert ctrl.last["z_goal"] >= z0 - lim - 1e-9, (z0 - ctrl.last["z_goal"])
-        assert ctrl.last["z_ref"] >= z0 - lim - 1e-9
+        assert ctrl.last["hip_goal"] >= z0 - lim - 1e-9, (z0 - ctrl.last["hip_goal"])
+        assert ctrl.last["hip_ref"] >= z0 - lim - 1e-9
 
 
 def test_at_lift_off_of_a_stretched_trailing_leg_the_stance_foot_plans_at_most_its_ceiling():
@@ -1198,7 +1236,6 @@ def test_at_lift_off_of_a_stretched_trailing_leg_the_stance_foot_plans_at_most_i
         assert ctrl.last["res"]["f"][4:8, 2].sum() <= cap * W + 0.5, ctrl.last["res"]["f"][4:8, 2].sum() / W
 
 
-@pytest.mark.xfail(strict=True, reason="M2 target not met at memo 129b: stance-foot load peaks at 1.417 body weight in the first samples of single support against the 1.3 target")
 def test_after_the_full_backward_shove_the_stance_foot_load_in_single_support_stays_between_half_and_1p3_body_weight():
     """Item 4 (push-180-1p00, pass 4: 1100 to 1400 N at the second lift). Target: in single support after the shove, the stance
     foot's sensed load between 0.5 and 1.3 of her weight (0.45 allowed at the very first sample of single support: the swing
@@ -1217,3 +1254,237 @@ def test_after_the_full_backward_shove_the_stance_foot_load_in_single_support_st
             assert f.max() <= 1.3, (s, f.max())
             assert f.min() >= 0.45, (s, f.min())
     assert n > 0
+
+
+# ------------------------------------------------------------------------------ M2 session 2: the near-straight stance, after
+# Griffin, Bertrand and Pratt, "Straight-Leg Walking Through Underconstrained Whole-Body Control" (ICRA 2018): no centre-of-mass
+# height task in support; the knees held at a privileged angle near straight by a joint-space task (which keeps its authority
+# at the straight knee, where leg length does not change to first order); a support leg that must shorten gets a bent target;
+# a trailing foot rolls on the ball of its sole (heel lift). Targets written before the runs.
+
+def test_there_is_no_centre_of_mass_height_task_and_the_knee_task_outranks_the_posture_but_not_balance():
+    for k in ("w_com_z", "com_z_kp", "com_z_kd", "step_com_drop_m", "knee_min_deg", "step_knee_reserve_deg"):
+        assert k not in P, k
+    assert float(P["w_posture"]) < float(P["w_knee"]) < float(P["w_com_xy"])
+    assert float(P["w_knee"]) < float(P["w_pelvis"]) * 10.0
+    su, mod = _setup()
+    ctrl = mod.controller()
+    mod.act(_obs(su, 0.0))
+    assert "com_z" not in ctrl.last["resid"] and "knee" in ctrl.last["resid"]
+    c = ctrl.robot.sole_frame("right")[0]
+    ctrl.stepper.enabled = False
+    ctrl.stepper.begin_swing(0.002, "right", c, c[:2] + np.array([0.2, 0.0]), ctrl.ref["floor_z"])
+    mod.act(_obs(su, 0.002, right=0.0, left=1.0))
+    assert "com_z" not in ctrl.last["resid"] and "knee" in ctrl.last["resid"]
+
+
+def test_the_toe_off_rule_rolls_a_trailing_foot_onto_its_ball_with_hysteresis():
+    m = ws()
+    on, off = float(P["toe_off_behind_m"]), float(P["toe_off_release_m"])
+    assert 0.05 <= off < on <= 0.25
+    fwd = np.array([1.0, 0.0])
+    hip = np.array([0.0, -0.09])
+    for behind, active, want in ((on + 0.01, False, True), (on - 0.01, False, False), (off + 0.01, True, True), (off - 0.01, True, False),
+                                 (-0.3, True, False)):
+        ankle = hip - behind * fwd
+        assert m.toe_off(hip, ankle, fwd, active, on, off) is want, (behind, active)
+    # ADDED in M2 session 2 (push-135-1p00 and push-225-1p00, every seed): the foot landed by a backward step is behind its hip
+    # too; rolled onto its ball while it carried 400 to 580 N with the capture point over its heel, she fell 1.1 s after the
+    # shove. A foot rolls only while the capture point is at least toe_off_xi_ahead_m ahead of its front edge (and keeps rolling
+    # while it is ahead at all).
+    # CHANGED later in the session (push-000-0p70 and push-000-1p00, every seed): with 0.03 the rear foot of a held split stance
+    # stayed on its ball; the narrow strip it gives left the capture point a band about 70 mm wide, it drifted 50 mm out of it in
+    # 1 s and she took two more steps. The heel now rises only at push-off, while the capture point is well ahead of the ball
+    # (0.2 m, chosen against gate results: published 41 of 48 against 40, two held-out seeds 45 of 48 against 38); a held
+    # stagger stands on both soles flat
+    xmin = float(P["toe_off_xi_ahead_m"])
+    assert 0.1 <= xmin <= 0.3
+    ankle = hip - (on + 0.05) * fwd
+    for ahead, active, want in ((xmin + 0.01, False, True), (xmin - 0.01, False, False), (0.005, True, True), (-0.005, True, False)):
+        assert m.toe_off(hip, ankle, fwd, active, on, off, xi_ahead=ahead, xi_min=xmin) is want, (ahead, active)
+
+
+def test_a_foot_on_its_ball_pivots_on_its_front_edge_and_its_toe_carries_what_its_spring_puts_on_it():
+    """CHANGED after the first measurement (push-045-1p00 seed 0): the first version pivoted the sole's front edge and modelled no
+    toe contact; the passive toe (spring 14.3 N m/rad) then pressed its box into the floor with 100 to 170 N the plan did not know
+    about. A second version stood the foot on its toe box alone and was infeasible (a toe with its spring unbent cannot carry
+    load ahead of its hinge). Now: two contact points at the sole's front corners (the foot's), two on the toe box (the toe's,
+    no minimum force); the foot's front edge held still with its roll and yaw (5 rows), its pitch free; the sixth row keeps the
+    toe flat. The toe carries no actuator torque."""
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))                                       # the first observation: the stance ramp counts from it
+    for k in range(3):
+        mod.act(_obs(su, RAMP_S + 0.5 + 0.002 * k))
+    ctrl.toe_force = {"right": True, "left": False}
+    mod.act(_obs(su, RAMP_S + 0.506))
+    res = ctrl.last["res"]
+    assert res["ok"] and ctrl.last["toe_off"] == {"right": True, "left": False}
+    c, R = r.sole_frame("right")
+    hx = float(r.sole_half("right")[0])
+    loc = (ctrl.last["points"][0:2] - c) @ R                     # the foot's two: on its front edge, where it touches the floor
+    # (CHANGED, push-000-0p70 seed 0: at the inset front corners, 5 to 9 mm above the floor once the heel was up, the plan put the
+    # rear foot's centre of pressure 14 mm behind where the floor put it and the capture point drifted back 50 mm in 1 s)
+    assert np.allclose(loc[:, 0], hx, atol=1e-9) and np.allclose(loc[:, 2], 0.0, atol=1e-9), loc
+    assert np.all(np.abs(loc[:, 1]) <= float(r.sole_half("right")[1]) - float(P["contact_inset_m"]) + 1e-9), loc
+    tc, TR = r.toe_frame("right")
+    thx, thy = r.toe_half("right")
+    tl = (ctrl.last["points"][2:4] - tc) @ TR                    # the toe's two: on the toe box
+    assert np.all(np.abs(tl[:, 0]) <= thx + 1e-9) and np.all(np.abs(tl[:, 1]) <= thy + 1e-9) and np.allclose(tl[:, 2], 0.0, atol=1e-9), tl
+    assert res["f"][0:4, 2].sum() > 0.0 and res["f"][2:4, 2].min() >= -1e-6
+    pivot = c + R[:, 0] * hx
+    jp, _ = r.jac_point(r.foot["right"], pivot)
+    jdp, _ = r.jacdot_point(r.foot["right"], pivot)
+    qd, qdd = r.qvel, res["qdd"]
+    assert np.linalg.norm(jp @ qdd + jdp @ qd) < 0.5
+    J6, _ = ctrl.last["foot_eq"][0]
+    assert np.linalg.matrix_rank(J6, tol=1e-9) == 6
+    assert np.allclose(res["tau"][r.passive_dofs], 0.0, atol=1e-6)
+    ctrl.stepper.begin_unload(RAMP_S + 0.508, "right")
+    mod.act(_obs(su, RAMP_S + 0.508))
+    J5, _ = ctrl.last["foot_eq"][0]
+    # while it unloads the sixth row is the heel coming down (next test), not the toe
+    assert ctrl.last["res"]["ok"] and np.linalg.matrix_rank(J5, tol=1e-9) == 6
+
+
+def test_a_toe_off_legs_knee_target_is_the_privileged_angle_and_its_hip_cap_uses_the_ball():
+    su, mod = _setup()
+    ctrl = mod.controller()
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))                                       # the first observation: the stance ramp counts from it
+    for k in range(3):
+        mod.act(_obs(su, RAMP_S + 0.5 + 0.002 * k))
+    ctrl.toe_force = {"right": True, "left": False}
+    mod.act(_obs(su, RAMP_S + 0.506))
+    assert math.isclose(ctrl.last["knee_target"]["right"], math.radians(KNEE_DEG), abs_tol=1e-9)
+    # the ball's reach is longer than the leg's with the foot flat
+    assert ctrl.toe_reach["right"] > ctrl.reach["right"] + 0.05
+
+
+def test_an_unloading_foot_on_its_ball_brings_its_heel_down_about_its_front_edge_before_it_lifts():
+    """Found in M2 session 2 (push-045-1p00 and push-000-1p00, seed 0, the squaring lift of a trailing foot on its ball): lifting
+    straight off the ball failed every way tried. With the knee held near straight the foot rolled further onto its toe after
+    lift-off (pitch 4 to 11 degrees, 20 to 130 N sensed); with a push-off knee bend (15 or 30 degrees over 0.08 or 0.12 s) the
+    heel rose 20 to 26 degrees and the passive toe (spring 14.3 N m/rad) pressed its box down with 100 to 170 N, so the foot never
+    left the floor; switching the foot to flat at the unload start asked for a 15 degree turn in one sample (task residuals 300
+    and up). Now: while a foot on its ball unloads, over step_toe_unload_s, its front edge is held and the sixth row turns its
+    pitch back toward flat at step_heel_down_kp_per_s2 (its heel comes down about the edge), and its knee target is the flat leg's
+    (the hips come down as that leg needs); it lifts nearly flat."""
+    T_u = float(P["step_toe_unload_s"])
+    assert 0.08 <= T_u <= 0.2 and T_u > float(P["step_unload_s"])
+    kp = float(P["step_heel_down_kp_per_s2"])
+    assert kp > 0.0
+    su, mod = _setup()
+    ctrl = mod.controller()
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    t = RAMP_S + 0.5
+    ctrl.toe_force = {"right": True, "left": False}
+    mod.act(_obs(su, t))
+    ctrl.stepper.begin_unload(t + 0.002, "right")
+    assert ctrl.stepper.T_unload == T_u
+    mod.act(_obs(su, t + 0.002))
+    r = ctrl.robot
+    J6, b6 = ctrl.last["foot_eq"][0]
+    _, R = r.sole_frame("right")
+    _, jr = r.jac_point(r.foot["right"], r.sole_frame("right")[0])
+    assert np.allclose(J6[5], R[:, 1] @ jr, atol=1e-12) and np.linalg.matrix_rank(J6, tol=1e-9) == 6
+    hip = r.body_pos(r.body["thigh_right"])
+    wbcb = sys.modules["freyja_controller_wbc_balance"]
+    legs = ctrl.ref["legs"]["right"]
+    want = float(wbcb.knee_targets([hip[:2]], [r.body_pos(r.foot["right"])], ctrl.last["hip_ref"], legs["thigh"], legs["shank"],
+                                   math.radians(KNEE_DEG))[0])
+    k0 = float(ctrl.ref["q"][r.hinge_names.index("knee_right")])
+    assert math.isclose(ctrl.last["knee_target"]["right"], want, abs_tol=1e-9) or math.isclose(ctrl.last["knee_target"]["right"], k0 + (want - k0), abs_tol=1e-9)
+
+
+def test_after_a_long_fore_aft_capture_step_she_stays_in_a_split_stance_and_does_not_square_up():
+    """Found in M2 session 2 (push-000-1p00 seed 0): after a 0.37 m forward step the squaring step moved her weight onto the front
+    foot, the trailing foot rolled onto its ball to keep both legs near straight (heel pitch 37 degrees, its toe spring pressing
+    265 N), and that foot could not be lifted from there (every variant tried fell). Without the squaring she stood in a split
+    stance, both knees at 3 to 4 degrees, the rear heel up. Target: a capture step that lands more than
+    step_square_max_fore_aft_m ahead of or behind the other foot (in the landed foot's frame) leaves no squaring step pending;
+    the diagonal one of pass 5 (0.25 m ahead, 0.21 m out) still squares up."""
+    m = ws()
+    lim = float(P["step_square_max_fore_aft_m"])
+    assert 0.25 <= lim <= 0.35
+    margin = float(P["dcm_cop_margin_m"])
+    after = float(P["step_other_foot_after_s"])
+    fz = {"right": 200.0, "left": 400.0}
+    st, feet = _capture_touchdown(m, at=(0.40, 0.12))
+    xi = np.array([0.39, 0.12])
+    for k in range(3):
+        st.update(1.0 + after + 0.002 * k, xi, OMEGA, feet, fz, 0.0, margin, com_speed=0.6)
+    assert st.square_pending is None and st.state == "stand"
+    st, feet = _capture_touchdown(m, at=(0.25, 0.30))
+    st.update(1.0 + after - 0.004, np.array([0.24, 0.30]), OMEGA, feet, fz, 0.0, margin, com_speed=0.6)
+    assert st.square_pending == "left"
+
+
+def test_after_a_step_the_stand_point_lies_between_the_feet_as_the_balance_law_sees_them_a_rolling_foot_by_its_ball():
+    """Found in M2 session 2 (push-000-0p70 seed 0): after a 0.36 m forward capture step she stood split, the trailing foot on its
+    ball, and the standing aim walked home to the midpoint of the two sole centres at stand_return_speed_mps. That point lies
+    about 40 mm off the line from the ball to the front sole, at the edge of what the ball and the front foot give: the capture
+    point followed the aim out of the hull (5 mm past it at 7.66 s) and she took two more steps and fell. Target: once she has
+    stepped, the stand point is the midpoint of the balance law's feet (a rolling foot by its toe strip), recomputed each sample."""
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    ctrl.toe_force = {"right": True, "left": False}
+    ctrl.stepper.steps = 1                                       # as if she had stepped
+    mod.act(_obs(su, 0.002))
+    tc, _ = r.toe_frame("right")
+    lc, _ = r.sole_frame("left")
+    assert np.allclose(ctrl.ref["com"][:2], 0.5 * (tc[:2] + lc[:2]), atol=1e-9), (ctrl.ref["com"][:2], tc[:2], lc[:2])
+    # both feet flat (ADDED later in the session, the backward full shove test and push-000-0p70: after a fore-aft step she stood
+    # split with the centre of mass at the midpoint of the sole centres and the front knee at 22 to 23 degrees; near straight, a
+    # hip 60 mm nearer one ankle than the other bends that knee that much): the stand point is where her hips' midpoint lies over
+    # the ankles' midpoint, both legs equally long: the ankles' midpoint plus the centre of mass's current offset from the hips'
+    ctrl.toe_force = {"right": False, "left": False}
+    mod.act(_obs(su, 0.004))
+    ank = np.mean([r.body_pos(r.foot[s])[:2] for s in ("right", "left")], axis=0)
+    hip = np.mean([r.body_pos(r.body[f"thigh_{s}"])[:2] for s in ("right", "left")], axis=0)
+    assert np.allclose(ctrl.ref["com"][:2], ank + (r.com()[:2] - hip), atol=1e-9)
+
+
+def test_a_capture_step_that_uses_up_the_step_cap_leaves_no_squaring_step_pending():
+    """Found in M2 session 2 (the backward full shove test, onset 2.0 s): the third step was a capture step, so a squaring step
+    stayed pending although step_max allowed no more; the aim stayed on the landed foot's centre, the capture point stopped 42 mm
+    short of it with the centre of pressure at the hull's edge, and she stood with that knee at 23 degrees to the end. Target: a
+    touchdown that brings the steps to step_max leaves nothing pending (the aim goes back to the stand point)."""
+    m = ws()
+    st = _stepper(m)
+    st.set_nominal(_feet())
+    st.steps = int(P["step_max"]) - 1
+    st.state, st.swing, st.held = "swing", "left", False
+    st.touchdown(1.0)
+    assert st.steps == int(P["step_max"]) and st.square_pending is None
+    st, _ = _capture_touchdown(m)
+    assert st.square_pending == "left"
+
+
+def test_a_rolling_foots_front_edge_is_held_where_it_began_to_roll():
+    """Found in M2 session 2 (push-000-1p00 seed 0, the split stance): the rolling foot crept 25 mm in 5 s (slip 32.7 mm against
+    the 10 mm rule) with its front edge only damped. Target: its front edge's commanded acceleration pulls it back to where it
+    began to roll at foot_anchor_kp_per_s2 per metre."""
+    kp = float(P["foot_anchor_kp_per_s2"])
+    assert kp > 0.0
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    ctrl.toe_force = {"right": True, "left": False}
+    mod.act(_obs(su, 0.002))
+    a0 = ctrl.anchor["right"].copy()
+    ctrl.anchor["right"] = a0 + np.array([0.01, 0.0, 0.0])          # as if it had crept 10 mm backward
+    mod.act(_obs(su, 0.004))
+    J6, b6 = ctrl.last["foot_eq"][0]
+    jdp, _ = r.jacdot_point(r.foot["right"], ctrl._pivot("right"))
+    jp, _ = r.jac_point(r.foot["right"], ctrl._pivot("right"))
+    want = -(jdp @ r.qvel) - float(P["foot_kd_per_s"]) * (jp @ r.qvel) + kp * (ctrl.anchor["right"] - ctrl._pivot("right"))
+    assert np.allclose(b6[:3], want, atol=1e-9) and b6[0] > 0.5 * kp * 0.01

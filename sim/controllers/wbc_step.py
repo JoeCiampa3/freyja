@@ -115,6 +115,19 @@ def choose_swing(feet_xy: dict, R2, xi) -> str:
     return "right" if d["right"] > d["left"] else "left"
 
 
+def toe_off(hip_xy, ankle_xy, fwd_xy, active, on_m, off_m, xi_ahead=math.inf, xi_min=0.0) -> bool:
+    """Whether a support foot rolls on the ball of its sole (heel lifted, M2 session 2): its ankle at least on_m behind its own
+    hip along the foot's forward direction fwd_xy (a trailing leg in a stagger or before push-off), and the capture point at
+    least xi_min ahead of its front edge (xi_ahead: how far it is, along fwd_xy; its heel is not needed for support); once
+    rolling, until it is less than off_m behind or the capture point is no longer ahead of the edge (hysteresis)."""
+    f = np.asarray(fwd_xy, dtype=float)[:2]
+    f = f / max(float(np.linalg.norm(f)), 1e-12)
+    behind = float(np.dot(np.asarray(hip_xy, dtype=float)[:2] - np.asarray(ankle_xy, dtype=float)[:2], f))
+    if active:
+        return behind >= float(off_m) and float(xi_ahead) > 0.0
+    return behind >= float(on_m) and float(xi_ahead) >= float(xi_min)
+
+
 # ------------------------------------------------------------------------------ the swing trajectory
 
 def _quintic(x0, v0, a0, x1, D):
@@ -244,6 +257,9 @@ class Stepper:
         self.nominal = None            # {swing side: its sole centre in the other foot's frame (2,)} at the start: "under the hip"
         self.held = False              # the current step only puts the foot back (the stance foot holds the capture point)
         self.square_pending = None     # after a capture step: the landed foot, until the trailing foot steps (M2 pass 5)
+        self.sole_centre = None        # {side: the true sole centre (3,)}, set by the controller each update (_start)
+        self.rolling = {}              # {side: whether the foot rolls on its ball}, set by the controller each update
+        self.T_unload = float(p.get("step_unload_s", 0.0))   # the current unload's duration (begin_unload)
 
     # -------------------------------------------------------------- what the QP does with each foot
     def support(self) -> dict:
@@ -257,7 +273,7 @@ class Stepper:
         foot's rises from step_load_floor to 1 over step_load_s."""
         out = {s: 1.0 for s in SIDES}
         if self.state == "unload":
-            T = float(self.p["step_unload_s"])
+            T = self.T_unload
             out[self.swing] = max(0.0, 1.0 - (t - self.t_phase) / T) if T > 0 else 0.0
         elif self.landed is not None:
             T, lo = float(self.p["step_load_s"]), float(self.p["step_load_floor"])
@@ -314,7 +330,7 @@ class Stepper:
 
     # -------------------------------------------------------------- the phases
     def _remaining_s(self, t) -> float:
-        T_u, T_s = float(self.p["step_unload_s"]), float(self.p["step_swing_s"])
+        T_u, T_s = self.T_unload, float(self.p["step_swing_s"])
         if self.state == "unload":
             return max(0.0, T_u - (t - self.t_phase)) + T_s
         return max(0.0, self.T_swing - (t - self.t_phase))
@@ -390,9 +406,24 @@ class Stepper:
                 err[s] = e
         return err
 
+    def _centre(self, side, feet) -> np.ndarray:
+        """A foot's true sole centre (sole_centre when the controller gave it; feet may stand a rolling foot's ball for its sole)."""
+        if self.sole_centre is not None and side in self.sole_centre:
+            return np.asarray(self.sole_centre[side], dtype=float)
+        return np.asarray(feet[side][0], dtype=float)
+
+    def _start(self, feet) -> np.ndarray:
+        """The swing foot's sole centre at lift-off: the controller's true one (sole_centre) when it gave it, since the feet it
+        passes may stand a rolling foot's ball for its sole (M2 session 2)."""
+        if self.sole_centre is not None and self.swing in self.sole_centre:
+            return np.asarray(self.sole_centre[self.swing], dtype=float)
+        return np.asarray(feet[self.swing][0], dtype=float)
+
     def begin_unload(self, t, side):
         self.square_pending = None
         self.state, self.swing, self.t_phase, self.traj = "unload", side, float(t), None
+        # M2 session 2: a foot rolling on its ball unloads over step_toe_unload_s (its heel is brought down meanwhile, wbc.py)
+        self.T_unload = float(self.p["step_toe_unload_s"]) if self.rolling.get(side, False) else float(self.p["step_unload_s"])
         self.events.append((float(t), "unload", side))
 
     def begin_swing(self, t, side, start, target_xy, floor_z):
@@ -414,6 +445,9 @@ class Stepper:
         self.square_pending = self.swing if (not self.held and bool(self.p.get("step_square_after_capture", False))) else None
         self.state, self.swing, self.traj = "stand", None, None
         self.steps += 1
+        if self.steps >= int(self.p["step_max"]):
+            # M2 session 2: no step may follow, so no squaring step is pending (the aim goes back to the stand point)
+            self.square_pending = None
 
     def needs_step(self, xi, feet, margin_m) -> float:
         """How far xi lies outside the feet's hull shrunk by margin_m (0 inside)."""
@@ -448,6 +482,14 @@ class Stepper:
             banned = self.landed if since < float(p["step_min_double_support_s"]) else None
             side = None
             if self.square_pending is not None:
+                # M2 session 2: after a long fore-aft step no squaring: she stays in a split stance (the trailing foot would have
+                # to be lifted off its ball with the weight over the front foot, which failed every way tried)
+                landed = self.square_pending
+                other = "left" if landed == "right" else "right"
+                off = _heading2(feet[landed][1]).T @ (np.asarray(self._centre(other, feet))[:2] - np.asarray(feet[landed][0])[:2])
+                if abs(float(off[0])) > float(p["step_square_max_fore_aft_m"]):
+                    self.square_pending = None
+            if self.square_pending is not None:
                 # M2 pass 5: after a capture step, as soon as the landed foot holds the capture point alone, the weight goes onto
                 # it and the trailing foot is brought beside it (predict_target: the stance width), whatever the CoM's speed
                 landed = self.square_pending
@@ -477,15 +519,15 @@ class Stepper:
             if side is not None:                                       # outside, moving further out, and a step can help
                 self.begin_unload(t, side)
                 if float(p["step_unload_s"]) <= 0.0:
-                    self.begin_swing(t, self.swing, feet[self.swing][0], self.predict_target(t, xi, omega, feet, margin_m), floor_z)
+                    self.begin_swing(t, self.swing, self._start(feet), self.predict_target(t, xi, omega, feet, margin_m), floor_z)
             return
         if self.state == "unload":
             # lift as soon as the floor has let go of the foot (left resting there unloaded it touches again for a millisecond, a
             # contact episode under 0.1 s), and not before: a foot lifted at the unload time while the floor still carried it
             # touched again for 2 to 3 ms (M2 pass 4, push-000-1p00); at the latest at step_unload_max_s
-            cap = float(p.get("step_unload_max_s", p["step_unload_s"]))
+            cap = float(p.get("step_unload_max_s", p["step_unload_s"])) + (self.T_unload - float(p["step_unload_s"]))
             if t - self.t_phase >= cap - 1e-12 or fz[self.swing] < float(p["step_liftoff_n"]):
-                self.begin_swing(t, self.swing, feet[self.swing][0], self.predict_target(t, xi, omega, feet, margin_m), floor_z)
+                self.begin_swing(t, self.swing, self._start(feet), self.predict_target(t, xi, omega, feet, margin_m), floor_z)
             return
         tau = t - self.t_phase
         T = self.T_swing

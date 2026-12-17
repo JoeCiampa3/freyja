@@ -62,7 +62,8 @@ gates:
     recording_written: true
 
   stand:                                 # M1 -> sim/benchmarks/proto_stand.json
-    quiet: {duration_s: 60, com_excursion_mm: 10}   # horizontal, from the mean position over 5 to 10 s
+    quiet: {duration_s: 60, com_excursion_mm: 10, knee_flexion_max_deg: 5}   # excursion horizontal, from the mean position over 5 to 10 s;
+                                         # knee: either knee's flexion from 5 s on, no crouch (Joe, 2026-12-17, memo 129c)
     push:
       point: pelvis body origin, horizontal force, unknown to the controller
       duration_s: 0.1

@@ -42,6 +42,9 @@ class Robot:
         self.root = self.body["pelvis"]
         self.sole = {s: self._sole_geom(f"foot_{s}") for s in SIDES}
         self.foot = {s: self.body[f"foot_{s}"] for s in SIDES}
+        # the passive toes (M2 session 2: a foot rolling on its ball stands on its toe box)
+        self.toe = {s: self.body[f"toe_{s}"] for s in SIDES}
+        self.toe_sole = {s: self._sole_geom(f"toe_{s}") for s in SIDES}
         self.M = np.zeros((self.nv, self.nv))
         self.h = np.zeros(self.nv)
         self._jp, self._jr = np.zeros((3, self.nv)), np.zeros((3, self.nv))
@@ -113,6 +116,15 @@ class Robot:
 
     def sole_half(self, side) -> np.ndarray:
         return self.m.geom_size[self.sole[side]][:2].copy()
+
+    def toe_frame(self, side) -> tuple:
+        """(centre of the toe box's bottom face, rotation of the toe box)."""
+        g = self.toe_sole[side]
+        R = self.d.geom_xmat[g].reshape(3, 3).copy()
+        return self.d.geom_xpos[g] - R[:, 2] * self.m.geom_size[g][2], R
+
+    def toe_half(self, side) -> np.ndarray:
+        return self.m.geom_size[self.toe_sole[side]][:2].copy()
 
     def sole_points(self, side, inset_m=0.0, front_inset_m=None) -> np.ndarray:
         """(4, 3) world points of the sole rectangle's corners, moved inward by inset_m along each sole axis (the two front

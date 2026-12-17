@@ -325,6 +325,21 @@ def quiet_excursion(trace, limit_mm, reference_s=(5.0, 10.0)) -> dict:
     return finding("com_excursion", d[i] <= limit_mm, d[i], limit_mm, "mm", trace["t"][use][i])
 
 
+def knee_bend(trace, limit_deg, from_s=5.0) -> dict:
+    """No crouch at quiet stand (gates.yaml stand.quiet.knee_flexion_max_deg, Joe 2026-12-17): the largest flexion of either
+    knee, in degrees, from from_s (the stance may ramp in before it) to the end of the run."""
+    use = _mask(trace, from_s)
+    if not use.any():
+        return finding("knee_bend", False, None, limit_deg, "deg", detail="the run ends before the knees are judged")
+    worst, at, where = -math.inf, None, ""
+    for side in SIDES:
+        q = np.degrees(trace["q"][use, trace["joints"].index(f"knee_{side}")])
+        i = int(np.argmax(q))
+        if q[i] > worst:
+            worst, at, where = float(q[i]), trace["t"][use][i], f"knee_{side}"
+    return finding("knee_bend", worst <= limit_deg, worst, limit_deg, "deg", at, where)
+
+
 def push_recovery(trace, onset_s, within_s, com_within_mm, com_speed_mps) -> list:
     """From within_s after the push begins to the end of the run: the centre of mass within com_within_mm of where it was before
     the push (its mean over the PRE_PUSH_S before), and slower than com_speed_mps. The run must last beyond that instant."""
