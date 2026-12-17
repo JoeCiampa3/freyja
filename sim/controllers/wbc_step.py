@@ -1,0 +1,518 @@
+"""
+wbc_step: the stepping machinery of the whole-body controller (sim/controllers/wbc.py, version 2): when to step, with which
+foot, where to put it, the path it swings along, and the contact phases of a step. Pure numpy; no MuJoCo, no files. Written to
+be reused by walking (M3): a walk will feed Stepper its own step requests and landing spots; the phases, the swing trajectory
+and the placement limits stay.
+
+The linear inverted pendulum (wbc_balance.py): the capture point xi = c + c' / w obeys xi' = w (xi - p), p the centre of
+pressure. With p held, xi(T) = p + (xi(0) - p) e^(w T) (capture_point_after). A step is needed when the balance law cannot keep
+xi inside the support area with the centre of pressure it is allowed: xi outside the feet's hull shrunk by the balance margin by
+more than step_trigger_m. The landing spot is the capture point predicted at touchdown, with the stance foot's centre of pressure
+held at the point of its (shrunk) sole nearest to xi, moved step_capture_offset_m further along and step_capture_lateral_m further
+out (so xi lands inside the new sole, not on its edge), then clipped to the reach box in the stance foot's frame: step_reach_forward_m ahead,
+step_reach_back_m behind, and between step_width_min_m and step_width_max_m to the swing foot's own side (the feet never land on
+or across each other), and to at most step_reach_m from the stance sole's centre (the legs' reach, shortened along the stance
+foot first).
+
+Phases (Stepper.state):
+  stand   both feet in support; the balance law aims at the stand point between them. A step begins when xi is outside the
+          hull by more than step_trigger_m and further out than at the last update, and a step is feasible (choose: a stance
+          foot within step_stance_reach_m of xi and a landing spot clipped by at most step_capture_tolerance_m; of those, the swing foot whose landing spot needs the least clipping; within
+          step_choice_tie_m, choose_swing's rule).
+  unload  both feet in support, the swing foot's force ceiling ramped to zero over step_unload_s; the balance law works on the
+          stance foot alone. The foot lifts at step_unload_s, or at once when the floor carries less than step_liftoff_n of it
+          (left resting there unloaded it touches again for a millisecond: a contact episode under 0.1 s).
+  swing   the swing foot out of support (its floor forces are zero in the QP), tracking SwingTrajectory to the landing spot, which
+          is predicted again every update until step_retarget_until of the swing. Touchdown is sensed: the swing foot's floor force
+          above step_touchdown_n after step_touchdown_after of the swing. Then stand again, the landed foot's force ceiling ramped up
+          over step_load_s, and no new step for step_min_double_support_s.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+SIDES = ("right", "left")
+LEFT_SIGN = {"right": -1.0, "left": 1.0}
+
+
+# ------------------------------------------------------------------------------ the capture point and the step placement
+
+def capture_point_after(xi, cop, omega, T) -> np.ndarray:
+    """The capture point after T seconds with the centre of pressure held at cop (linear inverted pendulum)."""
+    xi, cop = np.asarray(xi, dtype=float), np.asarray(cop, dtype=float)
+    return cop + (xi - cop) * math.exp(float(omega) * max(0.0, float(T)))
+
+
+def capture_offset(v_local, params) -> np.ndarray:
+    """The landing sole's centre relative to the predicted capture point (stance foot's frame), M2 pass 5: along the capture
+    point's velocity at touchdown v_local, sized step_capture_lead_s x its speed (how far it runs on while the landed foot takes
+    the load), at least step_capture_offset_m, cut back along that direction to the box step_capture_max_along_m (fore-aft) by
+    step_capture_max_side_m (sideways), so that xi lands inside the new sole on the side it comes from, with the sole ahead of it
+    on the side it is still moving toward."""
+    v = np.asarray(v_local, dtype=float)[:2]
+    sp = float(np.linalg.norm(v))
+    if sp < 1e-9:
+        return np.zeros(2)
+    d = v / sp
+    L = max(float(params["step_capture_offset_m"]), float(params["step_capture_lead_s"]) * sp)
+    L = min(L, float(params["step_capture_max_along_m"]) / max(abs(d[0]), 1e-12),
+            float(params["step_capture_max_side_m"]) / max(abs(d[1]), 1e-12))
+    return L * d
+
+
+def place_step(stance_xy, R2, swing, xi_target, params, xi_vel=None) -> np.ndarray:
+    """The landing spot (the swing sole's centre, world xy) for a predicted capture point xi_target. R2: the stance foot's heading
+    (2 x 2, columns forward and left). In the stance foot's frame the spot is xi_target moved further along, step_capture_offset_m
+    ahead of it for a step ahead, step_capture_offset_back_m behind it for a step back (the capture point runs on further during a
+    backward swing and the heel is short), and step_capture_lateral_m further out to the swing foot's own side,
+    so that xi lands inside the new sole both ways; then clipped to the reach box (module docstring)."""
+    c = np.asarray(stance_xy, dtype=float)[:2]
+    R2 = np.asarray(R2, dtype=float)
+    s = LEFT_SIGN[swing]
+    local = R2.T @ (np.asarray(xi_target, dtype=float)[:2] - c)
+    if xi_vel is not None and float(params.get("step_capture_lead_s", 0.0)) > 0.0:
+        # M2 pass 5: along the capture point's motion (capture_offset)
+        off = capture_offset(R2.T @ np.asarray(xi_vel, dtype=float)[:2], params)
+        # ... but at least step_capture_lateral_min_m out to the swing foot's side: the capture point drifts out further than the
+        # prediction late in the swing and while the landed foot takes the load (M2 pass 5, b04e5d18 held-5: a forward step with
+        # 24 mm planned, xi 33 to 60 mm out of the landed sole's centre line 0.15 to 0.45 s after touchdown, fall)
+        off[1] = s * max(s * off[1], float(params.get("step_capture_lateral_min_m", 0.0)))
+        local = local + off
+    else:
+        if local[0] >= 0.0:
+            local[0] += float(params["step_capture_offset_m"])
+        else:
+            local[0] -= float(params.get("step_capture_offset_back_m", params["step_capture_offset_m"]))
+        local[1] += s * float(params["step_capture_lateral_m"])
+    local[1] = s * min(max(s * local[1], float(params["step_width_min_m"])), float(params["step_width_max_m"]))
+    local[0] = min(max(local[0], -float(params["step_reach_back_m"])), float(params["step_reach_forward_m"]))
+    # the leg's reach: at most step_reach_m from the stance sole's centre, shortened along the stance foot first (the width is
+    # kept). M2 pass 3: a 451 mm diagonal step left both legs straight and the QP without authority over the centre of mass
+    reach = float(params.get("step_reach_m", math.inf))
+    n = float(np.linalg.norm(local))
+    if n > reach:
+        if abs(local[1]) < reach:
+            local[0] = math.copysign(math.sqrt(reach * reach - local[1] * local[1]), local[0])
+        else:
+            local = local * (reach / n)
+    return c + R2 @ local
+
+
+def choose_swing(feet_xy: dict, R2, xi) -> str:
+    """The foot to step with: the one on the capture point's side when xi is outside the feet sideways (step out, never across),
+    otherwise the one further from xi (the other keeps the centre of pressure nearest to where it is needed)."""
+    R2 = np.asarray(R2, dtype=float)
+    xi = np.asarray(xi, dtype=float)[:2]
+    y = {s: float((R2.T @ np.asarray(feet_xy[s], dtype=float)[:2])[1]) for s in SIDES}
+    yx = float((R2.T @ xi)[1])
+    if yx > y["left"]:
+        return "left"
+    if yx < y["right"]:
+        return "right"
+    d = {s: float(np.linalg.norm(xi - np.asarray(feet_xy[s], dtype=float)[:2])) for s in SIDES}
+    return "right" if d["right"] > d["left"] else "left"
+
+
+# ------------------------------------------------------------------------------ the swing trajectory
+
+def _quintic(x0, v0, a0, x1, D):
+    """Coefficients (6, k) of the quintic from (x0, v0, a0) to (x1, 0, 0) over D seconds."""
+    x0, v0, a0, x1 = (np.asarray(a, dtype=float) for a in (x0, v0, a0, x1))
+    D = max(float(D), 1e-9)
+    h = x1 - x0 - v0 * D - 0.5 * a0 * D * D
+    # c3, c4, c5 from the three end conditions (position, velocity and acceleration at D)
+    A = np.array([[D ** 3, D ** 4, D ** 5], [3 * D ** 2, 4 * D ** 3, 5 * D ** 4], [6 * D, 12 * D ** 2, 20 * D ** 3]])
+    rhs = np.vstack([h, -v0 - a0 * D, -a0])
+    c345 = np.linalg.solve(A, rhs.reshape(3, -1))
+    return np.vstack([x0.reshape(1, -1), v0.reshape(1, -1), 0.5 * a0.reshape(1, -1), c345])
+
+
+def _eval(coef, t0, t1, t):
+    """(x, v, a) of a quintic segment that starts at t0 and holds its end value after t1."""
+    s = min(max(t, t0), t1) - t0
+    c = coef
+    x = c[0] + c[1] * s + c[2] * s ** 2 + c[3] * s ** 3 + c[4] * s ** 4 + c[5] * s ** 5
+    if t >= t1:
+        return x, np.zeros_like(x), np.zeros_like(x)
+    v = c[1] + 2 * c[2] * s + 3 * c[3] * s ** 2 + 4 * c[4] * s ** 3 + 5 * c[5] * s ** 4
+    a = 2 * c[2] + 6 * c[3] * s + 12 * c[4] * s ** 2 + 20 * c[5] * s ** 3
+    return x, v, a
+
+
+QUINTIC_PEAK_ACC = 10.0 / math.sqrt(3.0)   # a rest-to-rest quintic over distance d in time T peaks at this x d / T^2
+
+
+def swing_duration(distance_m, params) -> float:
+    """The swing's duration: step_swing_s, or longer when the horizontal path (rest to rest, over the share of the swing between
+    step_horizontal_start_share and step_horizontal_share) would otherwise accelerate the foot faster than step_swing_acc_mps2
+    (0: no such bound). The swing leg is about a sixth of her mass, so its acceleration reacts on the body at about a sixth."""
+    T = float(params["step_swing_s"])
+    a = float(params.get("step_swing_acc_mps2", 0.0))
+    share = float(params["step_horizontal_share"]) - float(params["step_horizontal_start_share"])
+    if a > 0.0 and share > 0.0:
+        T = max(T, math.sqrt(QUINTIC_PEAK_ACC * max(float(distance_m), 0.0) / a) / share)
+    return T
+
+
+class SwingTrajectory:
+    """The swing sole centre's path, time from lift-off. Vertical: up to clearance_m above the higher of the two ends by half the
+    swing, starting upward at lift_acc_mps2 (the foot leaves the floor at once), then down to the end height at the swing's end,
+    at rest (quintics). Horizontal: held until horizontal_start_share of the swing (a leg that pushes forward while its foot is
+    still on the floor pushes the floor instead), then rest to rest (quintic) until horizontal_share. After the swing it keeps
+    descending at touchdown_speed_mps until the floor is felt. retarget(t, xy) moves the horizontal end and keeps position,
+    velocity and acceleration continuous at t."""
+
+    def __init__(self, p0, p1, *, duration_s, clearance_m, horizontal_share, horizontal_start_share=0.0, lift_acc_mps2=0.0,
+                 touchdown_speed_mps=0.1):
+        self.p0, self.p1 = np.asarray(p0, dtype=float).copy(), np.asarray(p1, dtype=float).copy()
+        self.T = float(duration_s)
+        self.Th = float(horizontal_share) * self.T
+        self.Ts = float(horizontal_start_share) * self.T
+        self.v_td = float(touchdown_speed_mps)
+        self.h = (self.Ts, self.Th, _quintic(self.p0[:2], np.zeros(2), np.zeros(2), self.p1[:2], self.Th - self.Ts))
+        apex = max(self.p0[2], self.p1[2]) + float(clearance_m)
+        self.up = _quintic([self.p0[2]], [0.0], [float(lift_acc_mps2)], [apex], self.T / 2)
+        self.down = _quintic([apex], [0.0], [0.0], [self.p1[2]], self.T / 2)
+
+    def sample(self, t) -> tuple:
+        """(position (3,), velocity (3,), acceleration (3,)) at t seconds after lift-off."""
+        t = float(t)
+        t0, t1, c = self.h
+        xy, vxy, axy = _eval(c, t0, t1, t)
+        if t < t0:
+            vxy, axy = np.zeros(2), np.zeros(2)
+        if t < self.T / 2:
+            z, vz, az = _eval(self.up, 0.0, self.T / 2, t)
+        elif t <= self.T:
+            z, vz, az = _eval(self.down, self.T / 2, self.T, t)
+        else:
+            z, vz, az = np.array([self.p1[2] - self.v_td * (t - self.T)]), np.array([-self.v_td]), np.zeros(1)
+        return np.concatenate([xy, z]), np.concatenate([vxy, vz]), np.concatenate([axy, az])
+
+    def retarget(self, t, xy):
+        """A new horizontal end; no effect once the horizontal motion has ended."""
+        t = float(t)
+        if t >= self.Th:
+            return
+        xy = np.asarray(xy, dtype=float)[:2]
+        if t < self.Ts:
+            self.h = (self.Ts, self.Th, _quintic(self.p0[:2], np.zeros(2), np.zeros(2), xy, self.Th - self.Ts))
+        else:
+            x, v, a = _eval(self.h[2], self.h[0], self.h[1], t)
+            self.h = (t, self.Th, _quintic(x, v, a, xy, self.Th - t))
+        self.p1[:2] = xy
+
+    @property
+    def target(self) -> np.ndarray:
+        return self.p1.copy()
+
+
+# ------------------------------------------------------------------------------ the contact phases
+
+def _heading2(R3) -> np.ndarray:
+    """The 2 x 2 heading (forward, left) of a foot's rotation matrix, from its forward axis on the floor."""
+    f = np.asarray(R3, dtype=float)[:2, 0].copy()
+    f /= max(np.linalg.norm(f), 1e-12)
+    return np.array([[f[0], -f[1]], [f[1], f[0]]])
+
+
+class Stepper:
+    """The contact-phase machine (module docstring). update() is called once per control step with what the controller senses
+    and knows; support(), force_ceiling() and the swing fields say what the QP does with each foot."""
+
+    def __init__(self, params, hull_of, clip_to):
+        """hull_of(points (n, 2)) -> convex hull; clip_to(p, hull) -> nearest point of the hull (wbc_balance's)."""
+        p = params
+        self.p = p
+        self.enabled = bool(p.get("step_enabled", False))
+        self.hull_of, self.clip_to = hull_of, clip_to
+        self.state = "stand"
+        self.swing = None              # the side stepping, in unload and swing
+        self.traj = None
+        self.T_swing = float(p.get("step_swing_s", 0.0))   # the current swing's planned duration (swing_duration)
+        self.t_phase = 0.0             # when the current phase began
+        self.t_touchdown = -math.inf
+        self.landed = None
+        self.steps = 0
+        self.events = []               # [(t, what, side)]: unload, lift, touchdown
+        self.xi_td = None              # the last predicted capture point at touchdown
+        self.out_prev = math.inf       # how far outside the hull the capture point was at the last update (none yet: not moving out)
+        self.cop_prev = math.inf       # how far outside the min-share hull the capture point was at the last update
+        self.share = float(p.get("support_min_share", 0.0))
+        self.nominal = None            # {swing side: its sole centre in the other foot's frame (2,)} at the start: "under the hip"
+        self.held = False              # the current step only puts the foot back (the stance foot holds the capture point)
+        self.square_pending = None     # after a capture step: the landed foot, until the trailing foot steps (M2 pass 5)
+
+    # -------------------------------------------------------------- what the QP does with each foot
+    def support(self) -> dict:
+        return {s: not (self.state == "swing" and s == self.swing) for s in SIDES}
+
+    def stance(self):
+        return None if self.swing is None else ("left" if self.swing == "right" else "right")
+
+    def force_ceiling(self, t) -> dict:
+        """The share of the QP's normal-force ceiling each foot may use: the swing foot's falls to zero while it unloads, a landed
+        foot's rises from step_load_floor to 1 over step_load_s."""
+        out = {s: 1.0 for s in SIDES}
+        if self.state == "unload":
+            T = float(self.p["step_unload_s"])
+            out[self.swing] = max(0.0, 1.0 - (t - self.t_phase) / T) if T > 0 else 0.0
+        elif self.landed is not None:
+            T, lo = float(self.p["step_load_s"]), float(self.p["step_load_floor"])
+            if T > 0 and t - self.t_touchdown < T:
+                out[self.landed] = lo + (1.0 - lo) * (t - self.t_touchdown) / T
+        return out
+
+    def balance_feet(self) -> tuple:
+        """The feet the balance law may put the centre of pressure on."""
+        return SIDES if self.state == "stand" else (self.stance(),)
+
+    def min_load_share(self) -> dict:
+        """The share of her weight each foot must carry in the QP's plan: support_min_share for both feet in double support (a
+        support foot is loaded or in the air, never in between), none while one foot unloads or swings."""
+        return {s: (self.share if self.state == "stand" else 0.0) for s in SIDES}
+
+    def contact_shrink(self, t) -> dict:
+        """Per foot, the factor its contact points are drawn toward its ankle's projection by: an unloading foot's equals its force
+        ceiling, so that its centre of pressure (and the floor's moment about its ankle) goes to zero with its load."""
+        out = {s: 1.0 for s in SIDES}
+        if self.state == "unload":
+            out[self.swing] = self.force_ceiling(t)[self.swing]
+        return out
+
+    def balance_hull(self, feet, margin_m) -> np.ndarray:
+        """The polygon the balance law clips the centre of pressure to: in double support the min-share hull (both feet keep
+        support_min_share), else the stance foot's sole; each sole shrunk by margin_m."""
+        if self.state == "stand" and self.share > 0.0:
+            return min_share_hull(feet, margin_m, self.share, self.hull_of)
+        return self.hull_of(feet_points(feet, self.balance_feet(), margin_m))
+
+    def aim_goal(self, feet, stand_xy) -> np.ndarray:
+        """Where the standing aim goes (M2 pass 5): the landed foot's sole centre while a squaring step is pending after a capture
+        step (the weight shifts onto it until it holds the capture point alone), else the stand point stand_xy."""
+        if self.square_pending is not None:
+            return np.asarray(feet[self.square_pending][0], dtype=float)[:2].copy()
+        return np.asarray(stand_xy, dtype=float)[:2].copy()
+
+    def set_nominal(self, feet):
+        """Remember the stance at the start: each foot's sole centre in the other foot's frame (where a foot that only has to get
+        out of the way and back is put down again)."""
+        self.nominal = {}
+        for s in SIDES:
+            st = "left" if s == "right" else "right"
+            self.nominal[s] = _heading2(feet[st][1]).T @ (np.asarray(feet[s][0], dtype=float)[:2] - np.asarray(feet[st][0], dtype=float)[:2])
+
+    def light_foot(self, cop, feet):
+        """The foot a centre of pressure leaves light: the share of the load on each foot when cop lies between the two sole
+        centres, split by its projection on the line between them. -> (side, its share)."""
+        cr, cl = (np.asarray(feet[s][0], dtype=float)[:2] for s in SIDES)
+        d = cl - cr
+        x = min(1.0, max(0.0, float(np.dot(np.asarray(cop, dtype=float)[:2] - cr, d) / max(float(np.dot(d, d)), 1e-12))))
+        return ("right", 1.0 - x) if x >= 0.5 else ("left", x)
+
+    # -------------------------------------------------------------- the phases
+    def _remaining_s(self, t) -> float:
+        T_u, T_s = float(self.p["step_unload_s"]), float(self.p["step_swing_s"])
+        if self.state == "unload":
+            return max(0.0, T_u - (t - self.t_phase)) + T_s
+        return max(0.0, self.T_swing - (t - self.t_phase))
+
+    def predict_target(self, t, xi, omega, feet, margin_m, swing=None) -> np.ndarray:
+        """The landing spot for a swing of `swing` (default: the current one): the capture point predicted at touchdown with the
+        other foot's centre of pressure held at the point of its shrunk sole nearest to xi, placed and clipped (place_step)."""
+        swing = swing or self.swing
+        st = "left" if swing == "right" else "right"
+        c, R = feet[st][0], feet[st][1]
+        hull = self.hull_of(feet_points(feet, (st,), margin_m))
+        cop = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
+        T = self._remaining_s(t) if self.state in ("unload", "swing") else float(self.p["step_unload_s"]) + float(self.p["step_swing_s"])
+        xi_td = capture_point_after(xi[:2], cop, omega, T)
+        if swing == self.swing:
+            self.xi_td = xi_td
+        # the stance foot holds the capture point by itself: put the foot back where it stood
+        if self.holds(st, xi, omega, feet, margin_m):
+            if swing == self.swing:
+                self.held = True
+            return np.asarray(c, dtype=float)[:2] + _heading2(R) @ self.nominal[swing]
+        if swing == self.swing:
+            self.held = False
+        return place_step(c[:2], _heading2(R), swing, xi_td, self.p, xi_vel=float(omega) * (xi_td - cop))
+
+    def holds(self, stance, xi, omega, feet, margin_m) -> bool:
+        """Whether `stance` alone holds the capture point: the balance law aimed at its sole centre asks for a centre of pressure
+        inside its shrunk sole (xi + (k / w)(xi - centre), k = dcm_gain_per_s), so xi returns to it at the law's own rate. Needs
+        the stance remembered at the start (set_nominal), where the other foot is put back."""
+        if self.nominal is None:
+            return False
+        x2 = np.asarray(xi, dtype=float)[:2]
+        c = np.asarray(feet[stance][0], dtype=float)[:2]
+        want = x2 + (float(self.p["dcm_gain_per_s"]) / float(omega)) * (x2 - c)
+        hull = self.hull_of(feet_points(feet, (stance,), margin_m))
+        return float(np.linalg.norm(want - self.clip_to(want, hull))) <= 1e-12
+
+    def choose(self, t, xi, omega, feet, margin_m, exclude=None):
+        """The foot to step with, or None. A candidate is feasible when its stance foot can take her weight (xi within
+        step_stance_reach_m of that foot's shrunk sole) and its landing spot needs at most step_capture_tolerance_m of clipping
+        (a step that cannot reach the capture point, such as one that would have to cross the other foot, does not help). Of the
+        feasible ones, the one whose landing spot needs the least clipping to
+        reach where place_step would put it unclipped; within step_choice_tie_m of each other, choose_swing's rule. exclude: a
+        foot that may not step (one that has just landed)."""
+        err = self.landing_errors(xi, omega, feet, margin_m, tuple(s for s in SIDES if s != exclude))
+        if not err:
+            return None
+        if len(err) == 1:
+            return next(iter(err))
+        if abs(err["right"] - err["left"]) > float(self.p["step_choice_tie_m"]):
+            return min(err, key=err.get)
+        fwd = _heading2(feet["right"][1] + feet["left"][1])
+        return choose_swing({s: feet[s][0][:2] for s in SIDES}, fwd, xi)
+
+    def landing_errors(self, xi, omega, feet, margin_m, sides=SIDES) -> dict:
+        """{swing side: how far the reach box clips its landing spot} for each feasible capture step (choose's rule)."""
+        p = self.p
+        T = float(p["step_unload_s"]) + float(p["step_swing_s"])
+        xi2 = np.asarray(xi, dtype=float)[:2]
+        err = {}
+        for s in sides:
+            st = "left" if s == "right" else "right"
+            hull = self.hull_of(feet_points(feet, (st,), margin_m))
+            cop = self.clip_to(xi2, hull)
+            if float(np.linalg.norm(xi2 - cop)) > float(p["step_stance_reach_m"]):
+                continue
+            xi_td = capture_point_after(xi2, cop, omega, T)
+            c, R2 = feet[st][0][:2], _heading2(feet[st][1])
+            free = dict(p, step_width_min_m=-np.inf, step_width_max_m=np.inf, step_reach_back_m=np.inf, step_reach_forward_m=np.inf)
+            vel = float(omega) * (xi_td - cop)
+            e = float(np.linalg.norm(place_step(c, R2, s, xi_td, p, xi_vel=vel) - place_step(c, R2, s, xi_td, free, xi_vel=vel)))
+            if e <= float(p["step_capture_tolerance_m"]):
+                err[s] = e
+        return err
+
+    def begin_unload(self, t, side):
+        self.square_pending = None
+        self.state, self.swing, self.t_phase, self.traj = "unload", side, float(t), None
+        self.events.append((float(t), "unload", side))
+
+    def begin_swing(self, t, side, start, target_xy, floor_z):
+        """Lift the foot: a swing from its sole centre `start` (3,) to target_xy at floor_z minus step_touchdown_depth_m."""
+        p = self.p
+        end = np.array([target_xy[0], target_xy[1], float(floor_z) - float(p["step_touchdown_depth_m"])])
+        self.T_swing = swing_duration(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]), p)
+        self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
+                                    clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
+                                    horizontal_start_share=float(p["step_horizontal_start_share"]),
+                                    lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
+        self.state, self.swing, self.t_phase = "swing", side, float(t)
+        self.events.append((float(t), "lift", side))
+
+    def touchdown(self, t):
+        self.events.append((float(t), "touchdown", self.swing))
+        self.landed, self.t_touchdown = self.swing, float(t)
+        # a capture step (not a put-back): the recovery finishes on the landed foot and the trailing foot is brought beside it
+        self.square_pending = self.swing if (not self.held and bool(self.p.get("step_square_after_capture", False))) else None
+        self.state, self.swing, self.traj = "stand", None, None
+        self.steps += 1
+
+    def needs_step(self, xi, feet, margin_m) -> float:
+        """How far xi lies outside the feet's hull shrunk by margin_m (0 inside)."""
+        hull = self.hull_of(feet_points(feet, SIDES, margin_m))
+        q = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
+        return float(np.linalg.norm(np.asarray(xi, dtype=float)[:2] - q))
+
+    def update(self, t, xi, omega, feet, fz, floor_z, margin_m, com_speed=0.0):
+        """One control step. feet: {side: (sole centre (3,), rotation (3, 3), half sizes (2,))}; fz: {side: sensed normal force, N};
+        com_speed: the centre of mass's horizontal speed, m/s."""
+        p = self.p
+        t = float(t)
+        if self.state == "stand":
+            if not self.enabled:
+                return
+            out, prev = self.needs_step(xi, feet, margin_m), self.out_prev
+            self.out_prev = out
+            # the capture point past the min-share hull: no centre of pressure that leaves both feet loaded brings it back
+            share_out, share_prev = 0.0, self.cop_prev
+            if self.share > 0.0:
+                hull = min_share_hull(feet, margin_m, self.share, self.hull_of)
+                x2 = np.asarray(xi, dtype=float)[:2]
+                share_out = float(np.linalg.norm(x2 - self.clip_to(x2, hull)))
+            self.cop_prev = share_out
+            if self.steps >= int(p["step_max"]):
+                return
+            # a foot that has just landed is not lifted again for step_min_double_support_s (its contact episode lasts at least
+            # that); the other foot not for step_other_foot_after_s (the landed foot first takes the load)
+            since = t - self.t_touchdown
+            if since < float(p.get("step_other_foot_after_s", p["step_min_double_support_s"])):
+                return
+            banned = self.landed if since < float(p["step_min_double_support_s"]) else None
+            side = None
+            if self.square_pending is not None:
+                # M2 pass 5: after a capture step, as soon as the landed foot holds the capture point alone, the weight goes onto
+                # it and the trailing foot is brought beside it (predict_target: the stance width), whatever the CoM's speed
+                landed = self.square_pending
+                if self.holds(landed, xi, omega, feet, margin_m):
+                    side = "left" if landed == "right" else "right"
+            if side is None and out > float(p["step_trigger_m"]) and out > prev:
+                side = self.choose(t, xi, omega, feet, margin_m, banned)
+            if side is None and share_out > float(p["step_share_trigger_m"]) and share_out > share_prev:
+                # both feet loaded cannot bring the capture point back: if the loaded foot holds it alone, lift the light one and
+                # put it back; otherwise a capture step (choose's rule)
+                light, _ = self.light_foot(xi, feet)
+                heavy = "left" if light == "right" else "right"
+                # after a step, neither while the centre of mass still moves fast: the stance foot alone cannot stop that motion,
+                # and the min-share hull's capture candidate is then the light foot clipped to the inside of the loaded one (M2
+                # pass 4, push-045-1p00: lifted 56 ms after the touchdown at 0.5 m/s, the capture point ran out over the edge)
+                settled = self.steps == 0 or float(com_speed) <= float(p.get("step_square_speed_mps", math.inf))
+                if self.square_pending is not None:
+                    # M2 pass 5, item 3: the landed foot does not hold it alone: a second capture step by the trailing foot, if
+                    # one reaches without crossing (choose), else none
+                    side = self.choose(t, xi, omega, feet, margin_m, self.square_pending)
+                elif not settled:
+                    side = None
+                elif light != banned and self.holds(heavy, xi, omega, feet, margin_m):
+                    side = light
+                else:
+                    side = self.choose(t, xi, omega, feet, margin_m, banned)
+            if side is not None:                                       # outside, moving further out, and a step can help
+                self.begin_unload(t, side)
+                if float(p["step_unload_s"]) <= 0.0:
+                    self.begin_swing(t, self.swing, feet[self.swing][0], self.predict_target(t, xi, omega, feet, margin_m), floor_z)
+            return
+        if self.state == "unload":
+            # lift as soon as the floor has let go of the foot (left resting there unloaded it touches again for a millisecond, a
+            # contact episode under 0.1 s), and not before: a foot lifted at the unload time while the floor still carried it
+            # touched again for 2 to 3 ms (M2 pass 4, push-000-1p00); at the latest at step_unload_max_s
+            cap = float(p.get("step_unload_max_s", p["step_unload_s"]))
+            if t - self.t_phase >= cap - 1e-12 or fz[self.swing] < float(p["step_liftoff_n"]):
+                self.begin_swing(t, self.swing, feet[self.swing][0], self.predict_target(t, xi, omega, feet, margin_m), floor_z)
+            return
+        tau = t - self.t_phase
+        T = self.T_swing
+        if tau >= float(p["step_touchdown_after"]) * T and fz[self.swing] > float(p["step_touchdown_n"]):
+            self.touchdown(t)
+            return
+        if tau < float(p["step_retarget_until"]) * T:
+            self.traj.retarget(tau, self.predict_target(t, xi, omega, feet, margin_m))
+
+
+def min_share_hull(feet: dict, margin_m, share, hull_of) -> np.ndarray:
+    """The centres of pressure two support feet can give with each carrying at least `share` of the total, each foot's own centre
+    of pressure inside its sole shrunk by margin_m: {x p_R + (1 - x) p_L : x in [share, 1 - share]}, the convex hull of the
+    corner combinations (1 - s) a_i + s b_j and s a_i + (1 - s) b_j (a Minkowski combination of convex sets)."""
+    a, b = (feet_points(feet, (s,), margin_m) for s in SIDES)
+    s = float(share)
+    pts = [(1.0 - x) * ai + x * bj for x in (s, 1.0 - s) for ai in a for bj in b]
+    return hull_of(np.array(pts))
+
+
+def feet_points(feet: dict, sides, margin_m) -> np.ndarray:
+    """(4 k, 2) corners of the named feet's soles, each shrunk by margin_m. feet: {side: (sole centre (3,), rotation (3, 3),
+    half sizes (2,))}."""
+    out = []
+    for s in sides:
+        c, R, half = feet[s][0], feet[s][1], feet[s][2]
+        hx, hy = float(half[0]) - margin_m, float(half[1]) - margin_m
+        local = np.array([[-hx, -hy, 0.0], [hx, -hy, 0.0], [hx, hy, 0.0], [-hx, hy, 0.0]])
+        out.append((np.asarray(c) + local @ np.asarray(R).T)[:, :2])
+    return np.vstack(out)
