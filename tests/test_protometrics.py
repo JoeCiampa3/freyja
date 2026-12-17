@@ -117,7 +117,7 @@ def test_a_metric_that_always_fails_is_noticed(monkeypatch):
 
 def test_the_metric_list_above_is_every_metric_in_the_module():
     import inspect
-    helpers = {"finding", "base_name", "contact_episodes", "touchdowns", "apply_rules", "joint_loads", "arm_body_contact"}
+    helpers = {"finding", "base_name", "contact_episodes", "contact_n", "touchdowns", "apply_rules", "joint_loads", "arm_body_contact"}
     public = {n for n, f in inspect.getmembers(pm, inspect.isfunction) if not n.startswith("_") and f.__module__ == pm.__name__}
     assert public - helpers == set(METRIC_FUNCTIONS)
 
@@ -126,9 +126,26 @@ def test_the_metric_list_above_is_every_metric_in_the_module():
 
 def test_contact_episodes_and_their_cut_flags():
     fz = np.array([5, 5, 0, 0, 5, 5, 5, 0, 0.5, 0, 5], dtype=float)
-    assert pm.contact_episodes(fz) == [(0, 2, True, False), (4, 7, False, False), (10, 11, False, True)]
-    assert pm.contact_episodes(np.zeros(4)) == []
-    assert pm.contact_episodes(np.full(3, 9.0)) == [(0, 3, True, True)]
+    assert pm.contact_episodes(fz, 1.0) == [(0, 2, True, False), (4, 7, False, False), (10, 11, False, True)]
+    assert pm.contact_episodes(np.zeros(4), 1.0) == []
+    assert pm.contact_episodes(np.full(3, 9.0), 1.0) == [(0, 3, True, True)]
+
+
+def test_a_foot_is_in_contact_above_five_percent_of_body_weight():
+    """Joe's decision of 2026-12-17 (memo 129b, decision 1): the contact line is 5 % of body weight, not 1 N. The soft floor's
+    leftover force after a clean lift (about 1.3 N for 1.5 ms) is then not a contact, and so neither a scuff nor a step."""
+    tr = pp.clean_walk()
+    w = tr["weight_n"]
+    assert pm.CONTACT_BW == 0.05 and pm.contact_n(tr) == pytest.approx(0.05 * w)
+    f = tr["feet"]["left"]
+    eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
+    a = eps[1][1] + 20                                # 40 ms into a swing
+    assert not (f["fz"][a - 5:a + 15] > 0).any()
+    before = (pm.scuff(tr, 0.1)["ok"], len(pm.touchdowns(tr)))
+    f["fz"][a:a + 6] = 0.04 * w                       # a 12 ms touch below the line: not a contact
+    assert (pm.scuff(tr, 0.1)["ok"], len(pm.touchdowns(tr))) == before
+    f["fz"][a:a + 6] = 0.06 * w                       # the same touch above the line: a scuff and one more touchdown
+    assert not pm.scuff(tr, 0.1)["ok"] and len(pm.touchdowns(tr)) == before[1] + 1
 
 
 def test_base_name_strips_the_side_only():
@@ -183,7 +200,7 @@ def test_slip_does_not_carry_from_one_stance_to_the_next():
     for side in pm.SIDES:
         f = tr["feet"][side]
         loaded = f["fz"] > 0.2 * tr["weight_n"]
-        for a, b, _, _ in pm.contact_episodes(f["fz"]):
+        for a, b, _, _ in pm.contact_episodes(f["fz"], pm.contact_n(tr)):
             n = loaded[a:b].sum()
             f["slip_vel_xy"][a:b][loaded[a:b], 0] = 0.007 / (n * pp.DT)   # every stance slides 7 mm the same way
     f = pm.foot_slip(tr, 10, 0.2)

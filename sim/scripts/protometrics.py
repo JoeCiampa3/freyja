@@ -38,7 +38,8 @@ Every metric returns a finding: {"metric", "ok", "value", "limit", "unit", "at_s
 measured worst case in the unit of the gates file; `ok` is the comparison of `value` with `limit` and nothing else.
 
 Definitions chosen here where the gates file leaves room (each is in memo 129):
-  - A foot is in contact while its normal force is above CONTACT_N. A contact episode is a maximal run of such steps;
+  - A foot is in contact while its normal force is above CONTACT_BW of body weight (5 %, Joe's decision of 2026-12-17,
+    memo 129b; it was 1 N until then). A contact episode is a maximal run of such steps;
     one cut by the start or the end of the run has no measurable length and is not judged as a scuff.
   - Slip and yaw slip are accumulated over the steps of a contact episode on which the foot carries more than
     walking_rules.loaded_min_bw ("while planted", brief section 3): the slip is the largest distance the integrated
@@ -52,7 +53,8 @@ import math
 
 import numpy as np
 
-CONTACT_N = 1.0          # N. In contact above this (metrics.LOADED_N's value: below it the contact solver's force is noise).
+CONTACT_BW = 0.05        # of body weight. In contact above this: gates.yaml standing_rules.loaded_foot_min_bw's value (memo 129b,
+                         # decision 1; 1 N until then, which counted the soft floor's leftover force after a lift as a touch).
 STANDING_SETTLE_S = 0.5  # s. gates.yaml standing_rules.cop_margin_mm: "after the first 0.5 s".
 PRE_PUSH_S = 1.0         # s. "The position before the push" is the mean over this long before the push begins.
 SIDES = ("right", "left")
@@ -86,7 +88,12 @@ def _mask(trace, start_s=None, end_s=None):
     return m
 
 
-def contact_episodes(fz, threshold_n=CONTACT_N) -> list:
+def contact_n(trace) -> float:
+    """The contact line of a trace in newtons: CONTACT_BW of its body weight."""
+    return CONTACT_BW * float(trace["weight_n"])
+
+
+def contact_episodes(fz, threshold_n) -> list:
     """[(first step, one past the last step, cut by the start, cut by the end)] of the runs with fz above the threshold."""
     on = np.asarray(fz) > threshold_n
     n = len(on)
@@ -230,7 +237,7 @@ def _stances(trace, side, loaded_min_bw):
     """(episode, mask of its loaded steps) for each contact episode of a foot that has a loaded step."""
     f = trace["feet"][side]
     loaded = f["fz"] > loaded_min_bw * trace["weight_n"]
-    for a, b, cut_start, cut_end in contact_episodes(f["fz"]):
+    for a, b, cut_start, cut_end in contact_episodes(f["fz"], contact_n(trace)):
         m = np.zeros(len(loaded), dtype=bool)
         m[a:b] = loaded[a:b]
         if m.any():
@@ -287,7 +294,7 @@ def scuff(trace, min_episode_s) -> dict:
     dt = _dt(trace)
     worst, at, where = math.inf, None, ""
     for side in SIDES:
-        for a, b, cut_start, cut_end in contact_episodes(trace["feet"][side]["fz"]):
+        for a, b, cut_start, cut_end in contact_episodes(trace["feet"][side]["fz"], contact_n(trace)):
             if not (cut_start or cut_end) and (b - a) * dt < worst:
                 worst, at, where = (b - a) * dt, trace["t"][a], side
     if at is None:
@@ -356,7 +363,7 @@ def touchdowns(trace, after_s=None) -> list:
     """[(time, side)] of the start of every contact episode that begins inside the run (after after_s if given), in time order."""
     out = []
     for side in SIDES:
-        for a, b, cut_start, cut_end in contact_episodes(trace["feet"][side]["fz"]):
+        for a, b, cut_start, cut_end in contact_episodes(trace["feet"][side]["fz"], contact_n(trace)):
             if not cut_start and (after_s is None or trace["t"][a] > after_s + 1e-12):
                 out.append((float(trace["t"][a]), side))
     return sorted(out)

@@ -144,7 +144,7 @@ def _stance_masks(tr, side):
     """The loaded steps of each contact episode of a foot (protometrics' definition of "planted")."""
     f = tr["feet"][side]
     loaded = f["fz"] > GATES["walking_rules"]["loaded_min_bw"] * tr["weight_n"]
-    for a, b, _, _ in pm.contact_episodes(f["fz"]):
+    for a, b, _, _ in pm.contact_episodes(f["fz"], pm.contact_n(tr)):
         m = np.zeros(len(loaded), dtype=bool)
         m[a:b] = loaded[a:b]
         if m.any():

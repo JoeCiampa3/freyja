@@ -122,7 +122,7 @@ class Overlay:
             sole = proto.sole_corners_world(model, data, s)
             out["soles"][s] = sole[:, :2]
             f = rec.feet[s]
-            if f["fz"][k] > proto.pm.CONTACT_N:
+            if f["fz"][k] > proto.pm.CONTACT_BW * rec.weight:
                 g = rec.sole[s]
                 R = data.geom_xmat[g].reshape(3, 3)
                 hz = model.geom_size[g][2]

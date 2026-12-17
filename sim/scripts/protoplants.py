@@ -90,7 +90,7 @@ def _span(tr, a_s, b_s):
 
 def _first_stance(tr, side, loaded_bw):
     """Mask of the loaded steps of the second complete contact episode of a foot."""
-    eps = [e for e in pm.contact_episodes(tr["feet"][side]["fz"]) if not (e[2] or e[3])]
+    eps = [e for e in pm.contact_episodes(tr["feet"][side]["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
     a, b = eps[1][0], eps[1][1]
     m = np.zeros(len(tr["t"]), dtype=bool)
     m[a:b] = tr["feet"][side]["fz"][a:b] > loaded_bw * tr["weight_n"]
@@ -186,7 +186,7 @@ def _p_slip(tr, g, k):
 def _p_slip_unloaded(tr, g, k):
     """Not a fault at any scale: the foot moves fast while it is in contact but below the loaded share (toe-off)."""
     f = tr["feet"]["left"]
-    m = (f["fz"] > pm.CONTACT_N) & (f["fz"] <= g["walking_rules"]["loaded_min_bw"] * tr["weight_n"])
+    m = (f["fz"] > pm.contact_n(tr)) & (f["fz"] <= g["walking_rules"]["loaded_min_bw"] * tr["weight_n"])
     f["slip_vel_xy"][m, 0] = 1.0
 
 
@@ -198,7 +198,7 @@ def _p_twist(tr, g, k):
 def _p_twist_between(tr, g, k):
     """Not a fault at any scale: the foot turns in the air and lands on a new heading (a turn)."""
     f = tr["feet"]["right"]
-    eps = [e for e in pm.contact_episodes(f["fz"]) if not (e[2] or e[3])]
+    eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
     f["yaw"][eps[1][1]:] += math.radians(30.0)
 
 
@@ -209,18 +209,18 @@ def _p_tip(tr, g, k):
 
 def _p_scuff(tr, g, k):
     f = tr["feet"]["left"]
-    eps = [e for e in pm.contact_episodes(f["fz"]) if not (e[2] or e[3])]
+    eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
     a = eps[1][1] + 20                                                                 # 40 ms into the swing that follows a stance
     steps = int(round(g["walking_rules"]["min_contact_episode_s"] * (2.0 - k) / DT))   # shorter than the limit for k > 1
     assert not (f["fz"][a - 5:a + steps + 5] > 0).any(), "the planted scuff must sit inside one swing"
-    f["fz"][a:a + steps] = 5.0
+    f["fz"][a:a + steps] = 2.0 * pm.contact_n(tr)
     f["cop_sole"][a:a + steps] = [0.1, 0.0]
 
 
 def _p_chatter(tr, g, k):
     """A stance that loses contact for one step mid-way is two episodes; the fault is the short second one."""
     f = tr["feet"]["right"]
-    eps = [e for e in pm.contact_episodes(f["fz"]) if not (e[2] or e[3])]
+    eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
     b = eps[1][1]
     steps = int(round(g["walking_rules"]["min_contact_episode_s"] * (2.0 - k) / DT))
     f["fz"][b - steps - 1] = 0.0
