@@ -1302,3 +1302,170 @@ def test_t11_the_tests_page_names_the_last_full_run_and_its_holes_and_starts_onl
     assert "TRACE HOLE tests/test_x.py::a" in t11["holes"]
     assert t11["acts"] == [["test", None]]  # the T3 action; the app asks first, as the list marks it
     assert "#/tools/tests" in t11["list"]
+
+
+# ---- Body mesh brief 1, T4: the MakeHuman body skinned in the sim pane (G-A6, G-A9)
+# A fixture repo with the real model and the real skin file, one run of three poses recorded at 62.5 Hz (stride 1): the model's initial pose and
+# two with every joint set (seeded, as G-B4's). The page renders the pane three times: with the skin served as it is, with the skin said to be
+# built on another model, and with no skin.
+
+SKIN_IDX_N = 20
+SKIN_PAGE = T8_PAGE.replace("/t8.js", "/skin.js")
+SKIN_JS = r"""
+(async () => {
+  const out = document.getElementById("out"), main = document.getElementById("main");
+  const R = {};
+  function add(p, ...kids) { for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) p.append(c.nodeType ? c : document.createTextNode(String(c))); return p; }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    }
+    return add(e, ...kids);
+  }
+  let skinMode = "served";
+  const kit = { h, add,
+    api: async (url, opts) => {
+      if (url === "/api/ui/actions") return { ok: true, status: 200, body: { actions: [], sets: { scenario: [] }, runs: [] } };
+      const r = await fetch(url, opts); let body = null; try { body = await r.json(); } catch (e) { body = null; }
+      if (url === "/api/ui/sim/skin" && skinMode === "other" && body) body = { ...body, same_model: false, model_sha256: "f".repeat(64) };
+      if (url === "/api/ui/sim/skin" && skinMode === "none") return { ok: false, status: 404, body: { error: "not found: sim/models/freyja_skin.json; run `fy envelope skin`" } };
+      return { ok: r.ok, status: r.status, body };
+    },
+    section: (cls, ...k) => h("div", { class: "page " + cls }, ...k),
+    pageHead: (t, sub, ...x) => h("header", null, h("h1", null, t), sub ? h("div", { class: "sub" }, sub) : null, ...x),
+    banner: (t, info) => h("div", { class: "banner" + (info ? " info" : "") }, t),
+    act: () => {} };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function until(f, what, ms) { const t0 = performance.now(); while (performance.now() - t0 < (ms || 20000)) { const v = f(); if (v) return v; await sleep(40); } throw new Error("timed out: " + what); }
+  const texts = (sel) => [...main.querySelectorAll(sel)].map((e) => e.textContent.trim());
+  const IDX = INDICES;
+  try {
+    let live = true;
+    await window.FreyjaSim.render(main, { name: "sim", id: "RUN" }, () => live, kit);
+    const V = await until(() => window.FreyjaSimView && window.FreyjaSimView.state().ready && window.FreyjaSimView, "ready");
+    R.start = V.state();
+    R.options = [...main.querySelectorAll("select.sim-bodysel option")].map((o) => [o.value, o.disabled]);
+    V.body("mesh");
+    R.frames = [];
+    for (let i = 0; i < 3; i++) {
+      V.seek(i);
+      await until(() => V.state().posedI === i, "posed " + i);
+      R.frames.push(V.skinVertices(IDX));
+    }
+    R.mesh = V.state();
+    V.body("both");
+    R.both = V.state();
+    R.banners = texts(".banner");
+    live = false; main.replaceChildren();
+    skinMode = "other";
+    let live2 = true;
+    await window.FreyjaSim.render(main, { name: "sim", id: "RUN" }, () => live2, kit);
+    const V2 = await until(() => window.FreyjaSimView && window.FreyjaSimView !== V && window.FreyjaSimView.state().ready && window.FreyjaSimView, "ready 2");
+    R.other = { banners: texts(".banner"), state: V2.state() };
+    live2 = false; main.replaceChildren();
+    skinMode = "none";
+    let live3 = true;
+    await window.FreyjaSim.render(main, { name: "sim", id: "RUN" }, () => live3, kit);
+    const V3 = await until(() => window.FreyjaSimView && window.FreyjaSimView !== V2 && window.FreyjaSimView.state().ready && window.FreyjaSimView, "ready 3");
+    R.none = { options: [...main.querySelectorAll("select.sim-bodysel option")].map((o) => [o.value, o.disabled, o.title || ""]), state: V3.state() };
+    R.ok = true;
+  } catch (e) { R.ok = false; R.error = String(e && e.stack || e); }
+  out.textContent = JSON.stringify(R);
+})();
+"""
+
+
+@pytest.fixture(scope="module")
+def skin_page(tmp_path_factory):
+    import mujoco
+    import numpy as np
+    sys.path.insert(0, str(REPO / "sim" / "scripts"))
+    import simrun
+    tmp = tmp_path_factory.mktemp("skin")
+    root = make(tmp / "r", {"rm.root": {"title": "Freyja walks"}})
+    (root / "sim" / "models").mkdir(parents=True)
+    xml = (REPO / "sim" / "models" / "freyja.xml").read_bytes()
+    (root / "sim" / "models" / "freyja.xml").write_bytes(xml)
+    (root / "sim" / "models" / "freyja_skin.json").write_bytes((REPO / "sim" / "models" / "freyja_skin.json").read_bytes())
+    frames, m, _ = _frames(REPO / "sim" / "models" / "freyja.xml")
+    qpos = np.array([f["qpos"] for f in frames])
+    names = simrun.qpos_names(m)
+    dt = 0.016  # 62.5 Hz recorded, so the pane's 60 Hz is every frame (stride 1)
+    t = np.arange(3) * dt
+    hinges = [n for n in names if not n.startswith("joint0")]
+    q = qpos[:, [names.index(n) for n in hinges]]
+    run_id = "20261216-0900-skin_fixture"
+    d = root / "sim" / "runs" / run_id
+    d.mkdir(parents=True)
+    (d / "summary.json").write_text(json.dumps({"schema": "run-summary/1", "run_id": "run." + run_id, "scenario": {"name": "skin_fixture", "params": {}},
+                                                "outcome": "completed", "duration_s": 3 * dt, "timestep_s": dt, "support": "ground",
+                                                "model_sha256": hashlib.sha256(xml).hexdigest()}), encoding="utf-8")
+    np.savez_compressed(d / "raw.npz", t=t, q=q, qd=np.zeros_like(q), tau=np.zeros_like(q), joint_names=np.array(hinges), qpos=qpos, qpos_names=np.array(names))
+    skin = json.loads((REPO / "sim" / "models" / "freyja_skin.json").read_text(encoding="utf-8"))
+    idx = np.random.default_rng(11).choice(skin["vertices"], SKIN_IDX_N, replace=False).tolist()
+    app = ui_server.App(root, port=0, token="t", opener=lambda p: None)
+    js = SKIN_JS.replace("RUN", run_id).replace("INDICES", json.dumps(idx))
+    r = _serve(app, {"/skin.html": (SKIN_PAGE.encode(), "text/html; charset=utf-8"), "/skin.js": (js.encode(), "text/javascript; charset=utf-8")}, "/skin.html")
+    assert r["ok"], r.get("error")
+    return r, qpos, idx, skin, m
+
+
+def _reference_skin(skin, m, qpos, idx):
+    """Linear blend skinning in Python from the skin file and Python MuJoCo's body poses: v = sum_j w_j (xpos_b + R_b (rest - bind_b))."""
+    import mujoco
+    import numpy as np
+    d = mujoco.MjData(m)
+    d.qpos[:] = qpos
+    mujoco.mj_kinematics(m, d)
+    rest = np.array(skin["rest_m"]).reshape(-1, 3)
+    si, sw = np.array(skin["skin_index"]).reshape(-1, 4), np.array(skin["skin_weight"]).reshape(-1, 4)
+    out = []
+    for v in idx:
+        p = np.zeros(3)
+        for j in range(4):
+            if sw[v, j] > 0:
+                b = si[v, j] + 1  # the file's bodies are MuJoCo's after the world body (G-A5)
+                R = np.zeros(9)
+                mujoco.mju_quat2Mat(R, d.xquat[b])
+                p += sw[v, j] * (d.xpos[b] + R.reshape(3, 3) @ (rest[v] - np.array(skin["bodies"][si[v, j]]["bind_m"])))
+        out.append(p)
+    return np.array(out)
+
+
+def test_body_mesh_g_a6_the_pane_skins_the_mesh_as_the_python_reference_does(skin_page):
+    """G-A6: for three frames, 20 seeded vertices as the pane skins them (three.js's SkinnedMesh on the worker's body poses) equal linear blend
+    skinning in Python from the skin file and Python MuJoCo's xpos and xquat on the same qpos, within 0.01 mm (G-B4's tolerance: chosen for
+    display, three orders below what is visible; both sides float64 except the mesh's float32 attributes, about 1e-7 m)."""
+    import numpy as np
+    r, qpos, idx, skin, m = skin_page
+    worst = 0.0
+    for f in range(3):
+        want = _reference_skin(skin, m, qpos[f], idx)
+        got = np.array(r["frames"][f])
+        worst = max(worst, float(np.abs(got - want).max()))
+    print(f"G-A6: worst component difference {worst * 1000:.6f} mm over 3 frames x {len(idx)} vertices")
+    assert worst < 1e-5, worst
+    assert r["mesh"]["skinned"] and r["mesh"]["body"] == "mesh" and r["mesh"]["drawn"]
+
+
+def test_body_mesh_g_a9_the_pane_opens_in_primitives_and_offers_mesh_and_both(skin_page):
+    r = skin_page[0]
+    assert r["start"]["body"] == "primitives"
+    assert r["options"] == [["primitives", False], ["mesh", False], ["both", False]]
+    assert r["both"]["body"] == "both"
+    assert not any("skin" in b for b in r["banners"]), r["banners"]  # the skin was built on this model: no banner
+
+
+def test_body_mesh_t4_a_skin_built_on_another_model_is_named_and_still_drawn(skin_page):
+    o = skin_page[0]["other"]
+    assert any("fy envelope skin" in b and "ffffffffffff" in b for b in o["banners"]), o["banners"]
+    assert o["state"]["skinned"]
+
+
+def test_body_mesh_t4_with_no_skin_mesh_and_both_are_disabled_and_say_why(skin_page):
+    n = skin_page[0]["none"]
+    assert [o[:2] for o in n["options"]] == [["primitives", False], ["mesh", True], ["both", True]]
+    assert all("fy envelope skin" in o[2] for o in n["options"][1:]), n["options"]
+    assert n["state"]["body"] == "primitives" and not n["state"]["skinned"]

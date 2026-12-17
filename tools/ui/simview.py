@@ -6,6 +6,7 @@ with MuJoCo's own WebAssembly build (static/posing.js).
     run_doc    one run: frames, recorded rate, joints, feet, channels, whether its root was recorded (raw.npz's qpos, T7) and whether it was
                recorded on the model the pane poses
     model_doc  sim/models/freyja.xml and its sha256
+    skin_doc   the body skin, sim/models/freyja_skin.json (body mesh brief 1, T4), and whether it was built on that model
     frames     poses at display rate: every stride-th recorded frame (never an interpolated one) of qpos, or of q when the run has no
                qpos, then the feet's normal force; float64, with the stride and the rate shown against the rate recorded
     trace      one channel over a frame range in at most `bins` bins, each bin's minimum and maximum, so decimation hides no peak (G-B5)
@@ -26,6 +27,7 @@ import numpy as np
 
 RUNS = Path("sim") / "runs"
 MODEL = Path("sim") / "models" / "freyja.xml"
+SKIN = Path("sim") / "models" / "freyja_skin.json"
 RAW = "raw.npz"
 RUN_ID = re.compile(r"^[0-9]{8}-[0-9]{4}-[A-Za-z0-9_.-]+$")
 JOINT_KINDS = ("q", "qd", "tau")
@@ -129,6 +131,17 @@ class Sim:
         if not p.is_file():
             raise SimError(404, f"not found: {MODEL.as_posix()}")
         return {"path": MODEL.as_posix(), "xml": p.read_text(encoding="utf-8"), "sha256": _sha(p)}
+
+    def skin_doc(self) -> dict:
+        """Body mesh brief 1, T4: the body skin (sim/models/freyja_skin.json, tracked, `fy envelope skin`) and whether it was built on the
+        model the pane poses."""
+        p = self.root / SKIN
+        if not p.is_file():
+            raise SimError(404, f"not found: {SKIN.as_posix()}; run `fy envelope skin`")
+        skin = json.loads(p.read_text(encoding="utf-8"))
+        model_sha = _sha(self.root / MODEL)
+        return {"path": SKIN.as_posix(), "skin": skin, "model_sha256": model_sha, "skin_model_sha256": skin.get("model_sha256"),
+                "same_model": skin.get("model_sha256") == model_sha}
 
     # ---- poses and traces
     def frames(self, query):

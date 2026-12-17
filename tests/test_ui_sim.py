@@ -101,6 +101,25 @@ def test_the_model_is_served_with_its_hash(repo):
     assert doc["sha256"] == hashlib.sha256(MODEL.read_bytes()).hexdigest() and doc["path"] == "sim/models/freyja.xml"
 
 
+SKIN = REPO / "sim" / "models" / "freyja_skin.json"
+
+
+def test_body_mesh_t4_the_skin_is_served_with_whether_it_was_built_on_this_model(repo):
+    """Body mesh brief 1, T4: /api/ui/sim/skin serves sim/models/freyja_skin.json (tracked, generated) with the sha256 of the model the pane
+    poses, so the pane can name a skin built on another model; no skin is a 404 that names the command."""
+    status, doc = _get(_app(repo), "/api/ui/sim/skin")
+    assert status == 404 and "fy envelope skin" in doc["error"], doc
+    (repo / "sim" / "models" / "freyja_skin.json").write_bytes(SKIN.read_bytes())
+    status, doc = _get(_app(repo), "/api/ui/sim/skin")
+    assert status == 200, doc
+    built_on = json.loads(SKIN.read_text(encoding="utf-8"))["model_sha256"]
+    assert doc["path"] == "sim/models/freyja_skin.json" and doc["skin"]["schema"] == "body-skin/1"
+    assert doc["model_sha256"] == hashlib.sha256(MODEL.read_bytes()).hexdigest() == doc["skin_model_sha256"] == built_on and doc["same_model"] is True
+    (repo / "sim" / "models" / "freyja.xml").write_bytes(MODEL.read_bytes() + b"\n<!-- another model -->\n")
+    status, doc = _get(_app(repo), "/api/ui/sim/skin")
+    assert status == 200 and doc["same_model"] is False and doc["skin_model_sha256"] == built_on != doc["model_sha256"]
+
+
 def test_poses_at_display_rate_say_their_stride(repo):
     status, r = _get(_app(repo), "/api/ui/sim/frames?id=20261214-0900-walk_fwd&hz=60")
     assert status == 200 and r.headers["Content-Type"] == "application/octet-stream"
