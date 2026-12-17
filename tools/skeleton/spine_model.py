@@ -47,7 +47,8 @@ CODE_INPUTS = [f"{R3_SCRIPTS}/springlib.py", f"{R3_SCRIPTS}/build_spring_model.p
                f"{R3_SCRIPTS}/r2path.py", f"{R2_SCRIPTS}/column.py", f"{R2_SCRIPTS}/spinelib.py", f"{R2_SCRIPTS}/levels.py",
                f"{R2_SCRIPTS}/leadcheck.py"]
 # the round 2 files round 3's solver reads when it builds the column (tests/test_spine_diff.py traces the reads)
-SOLVER_DATA = [f"{R3}/r2/package/data/{n}.json" for n in ("leadcheck", "levels", "reversal", "targets")] + [f"{R3}/r2/inputs/spine_articulation.json"]
+SOLVER_DATA = ([f"{R3}/r2/package/data/{n}.json" for n in ("leadcheck", "levels", "reversal", "targets")] + [f"{R3}/r2/inputs/spine_articulation.json"]
+               + [f"{R3}/data/{n}.json" for n in ("spring_fit3", "spring_set")])      # the spring presets (memo 130, decision 2)
 
 VERTEBRAE = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5"]
 BASE = "pelvis"
@@ -252,14 +253,27 @@ def machine_part(root, frames) -> tuple:
     twist = {"level": tw["level"], "option": tw["option"], "axis_point_mm": _vec(tw["axis_point_mm"]), "axis_dir": _vec(tw["axis_dir"]),
              "range_each_way_deg": _num(tw["range_each_way_deg"]), "stop_deg": _num(tw["stop_deg"])}
     assert twist["level"] == TWIST_LEVEL, twist["level"]
-    axes = B.axis_data(False, lad["levers_back_mm"])
-    T0 = {ax: [float(lad["preload"][g]) for g in B.PRE_ORDER[ax]] for ax in ("fe", "lat")}
     sums = {k: _num(sum(sh["ranges_deg"][k])) for k in ("flex", "ext", "lb")}
     sums["ar"] = twist["range_each_way_deg"]
-    solver = {"preset": "off", "what": "round 3's lead column as detailed with no springs: detail.json levers (front 0.57 x back), J6 preload, "
-                                     "V1 stops (rom.json v1_target), stops only between the levels",
-              "names": PIVOTS, "axes": {ax: dict(axes[ax], T0=T0[ax]) for ax in ("fe", "lat")}, "x_limit": B.X_LIMIT,
-              "reach_backoff_rad": B.REACH_BACKOFF_RAD, "source": f"{R3_SCRIPTS}/build_spring_model.py axis_data(False, levers_back), PRE_ORDER"}
+    from . import spine_machine as smc
+    pr, info, ls = smc.presets(root)
+    axes = {k: B.axis_data(False, v["levers_back_mm"]) for k, v in ls.items()}
+    ring = B.axis_data(True)
+    sets = {}
+    for k in smc.SETS:
+        st = pr[k]
+        ax = {}
+        for a in ("fe", "lat"):
+            d = dict(axes[st["levers"]][a], T0=[float(st["pre"][g]) for g in B.PRE_ORDER[a]])
+            if st["ring"]:                       # the page's buildColumns: the ring's joint stiffness on the lever set's arrays
+                d.update(kj_pos=ring[a]["kj_pos"], kj_neg=ring[a]["kj_neg"])
+            ax[a] = d
+        sets[k] = {"label": info["labels"][k], "note": st["note"], "source": info["sources"][k], "levers": st["levers"], "ring": bool(st["ring"]),
+                   "axes": ax, "spring_set": json.loads(json.dumps(smc.spring_set(k, root)))}
+    solver = {"default": smc.DEFAULT_SET, "order": list(smc.SETS), "names": PIVOTS, "sets": sets, "x_limit": B.X_LIMIT,
+              "reach_backoff_rad": B.REACH_BACKOFF_RAD,
+              "what": "round 3's spring presets on its lead column (the page's presets less 'formula'); 'off', stops only, is the brief's machine",
+              "source": f"{R3_SCRIPTS}/build_spring_model.py presets, lever_sets, axis_data, PRE_ORDER, state_to_set"}
     return per, twist, solver, sums
 
 

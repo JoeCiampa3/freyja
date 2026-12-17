@@ -86,14 +86,15 @@
     }
     return chain(M, j);
   }
-  const UNITS = new WeakMap(); // the solver's no-spring units per model (the 'off' preset: no levels), as the 2D page builds them
-  function machineAngles(M, S, total, loads) { // the solver per axis; the twist at T8/9; {angles, info} or {refused}
-    const sol = M.machine.solver, out = {}, info = {};
-    if (!UNITS.has(sol)) UNITS.set(sol, S.unitsFromSet({ ring: false, levels: {} }, sol.names));
-    const units = UNITS.get(sol);
+  const UNITS = new WeakMap(); // the solver's units per spring set (round 3's preset, its spring set as the 2D page builds it)
+  function machineAngles(M, S, total, loads, springs) { // the solver per axis with a spring set; the twist at T8/9; {angles, info} or {refused}
+    const sol = M.machine.solver, set = sol.sets[springs || sol.default], out = {}, info = {};
+    if (!set) return { refused: "machine: no spring set " + springs };
+    if (!UNITS.has(set)) UNITS.set(set, S.unitsFromSet(set.spring_set, sol.names));
+    const units = UNITS.get(set);
     for (const L of M.levels) out[L.name] = { fe: 0, lb: 0, ar: 0 };
     for (const [ax, sax] of [["fe", "fe"], ["lb", "lat"]]) {
-      const d = Object.assign({}, sol.axes[sax], { names: sol.names, locked: null });
+      const d = Object.assign({}, set.axes[sax], { names: sol.names, locked: null });
       const col = new S.SpringColumn(d, units[sax]);
       const Mv = (loads && loads[ax]) || new Array(sol.names.length).fill(0);
       const q = col.xForTotalSafe(Mv, (+(total[ax] || 0)) * D2R);
