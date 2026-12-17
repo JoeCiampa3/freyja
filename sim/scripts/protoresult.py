@@ -185,12 +185,19 @@ def combine_loads(parts: list) -> dict:
 
 def next_attempts(existing: dict | None, max_attempts: int, commit: str, held_out_seed: str) -> dict:
     """The attempts block of an official run: the existing log plus this attempt (its `passed` is filled in later).
-    AttemptCapError when the milestone already used max_attempts."""
-    log = list(((existing or {}).get("attempts") or {}).get("log", []))
-    if len(log) >= max_attempts:
-        raise AttemptCapError(f"{len(log)} of {max_attempts} gate attempts used: no more (brief section 3)")
-    log.append({"attempt": len(log) + 1, "commit": commit, "held_out_seed": held_out_seed, "passed": None})
-    return {"count": len(log), "max": int(max_attempts), "log": log}
+    AttemptCapError when the milestone already used max_attempts.
+    An entry counts only while the milestone has not yet passed: a rerun after a pass (a metric fix, a controller change) is
+    logged with counted 0 and uses no attempt (Joe, memo 129b decision 4). Entries written before this rule are re-derived."""
+    log, passed_before = [], False
+    for e in ((existing or {}).get("attempts") or {}).get("log", []):
+        log.append(dict(e, counted=0 if passed_before else 1))
+        passed_before = passed_before or e.get("passed") == 1
+    used = sum(e["counted"] for e in log)
+    if not passed_before and used >= max_attempts:
+        raise AttemptCapError(f"{used} of {max_attempts} gate attempts used: no more (brief section 3)")
+    log.append({"attempt": len(log) + 1, "commit": commit, "held_out_seed": held_out_seed, "passed": None,
+                "counted": 0 if passed_before else 1})
+    return {"count": sum(e["counted"] for e in log), "max": int(max_attempts), "log": log}
 
 
 # ------------------------------------------------------------------------------ writing and reading

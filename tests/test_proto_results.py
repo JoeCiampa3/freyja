@@ -224,6 +224,27 @@ def test_five_attempts_are_allowed_and_the_sixth_is_refused():
         pr.next_attempts(existing, 5, "f" * 40, "ffffffff")
 
 
+def test_a_rerun_of_a_gate_that_has_passed_is_logged_but_not_counted():
+    """Joe, 2026-12-17 (memo 129b, decision 4): once a milestone has passed, an official rerun (after a metric fix or a
+    controller change) is logged with counted 0 and does not use one of the five attempts. Attempts before the first pass count."""
+    existing = None
+    for passed in (0, 1, 1, 0, 1):
+        a = pr.next_attempts(existing, 5, "a" * 40, "aaaaaaaa")
+        a["log"][-1]["passed"] = passed
+        existing = {"attempts": a}
+    log = existing["attempts"]["log"]
+    assert [x["counted"] for x in log] == [1, 1, 0, 0, 0] and existing["attempts"]["count"] == 2
+    for _ in range(10):                                   # reruns after a pass never reach the cap
+        a = pr.next_attempts(existing, 5, "b" * 40, "bbbbbbbb")
+        a["log"][-1]["passed"] = 1
+        existing = {"attempts": a}
+    assert existing["attempts"]["count"] == 2 and len(existing["attempts"]["log"]) == 15
+    old = {"attempts": {"count": 2, "max": 5, "log": [{"attempt": 1, "commit": "0" * 40, "held_out_seed": "00000000", "passed": 1},
+                                                       {"attempt": 2, "commit": "1" * 40, "held_out_seed": "11111111", "passed": 1}]}}
+    a = pr.next_attempts(old, 5, "c" * 40, "cccccccc")    # a log written before this rule: its second entry was a rerun too
+    assert [x["counted"] for x in a["log"]] == [1, 0, 0] and a["count"] == 1
+
+
 def test_joint_loads_combine_peaks_and_rms_over_every_step_of_every_run():
     a = {"knee_right": {"torque_peak_nm": 4.0, "torque_rms_nm": 2.0, "speed_peak_rad_s": 1.0, "power_positive_peak_w": 3.0}}
     b = {"knee_right": {"torque_peak_nm": 6.0, "torque_rms_nm": 1.0, "speed_peak_rad_s": 0.5, "power_positive_peak_w": 1.0}}
