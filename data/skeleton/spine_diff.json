@@ -1,0 +1,8569 @@
+{
+ "display_threshold_back_mm": 3.0,
+ "generated_by": "tools/skeleton/spine_diff.py (fy skeleton spine-diff)",
+ "housing": {
+  "fit": {
+   "axis_dir": [
+    -0.204,
+    0.9788,
+    0.02
+   ],
+   "axis_point_mm": [
+    1.4175,
+    1261.8079,
+    0.7
+   ],
+   "options": {
+    "B1-6805x2-s45": {
+     "canal_intrusion_mm": {
+      "bearing 1 (6805)": 3.75,
+      "bearing 2 (6805)": 8.75,
+      "shaft": 4.75,
+      "sleeve": 12.25
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 65.0
+      },
+      {
+       "name": "bearing 1 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 3.0,
+       "s1": 10.0
+      },
+      {
+       "name": "bearing 2 (6805)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 18.5,
+       "role": "bearing",
+       "s0": 48.0,
+       "s1": 55.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 18.5,
+       "r_out": 21.5,
+       "role": "sleeve",
+       "s0": 0.0,
+       "s1": 58.0
+      }
+     ],
+     "ribs_9_12_mm": {
+      "L10": 12.8331,
+      "L11": 45.7475,
+      "L12": 80.2409,
+      "L9": -1.2709,
+      "R10": 11.4271,
+      "R11": 44.9646,
+      "R12": 79.5359,
+      "R9": -3.121
+     },
+     "skin_rest_mm": {
+      "min_to_back_skin_mm": 37.0099,
+      "min_to_skin_mm": 37.0099
+     },
+     "spinous_mm": {
+      "T8": 13.0075,
+      "T9": 20.236
+     }
+    },
+    "B1-6905x2-s45": {
+     "canal_intrusion_mm": {
+      "bearing 1 (6905)": 6.25,
+      "bearing 2 (6905)": 11.5,
+      "shaft": 4.75,
+      "sleeve": 15.0
+     },
+     "parts": [
+      {
+       "name": "shaft",
+       "piece": "lower",
+       "r_in": 8.0,
+       "r_out": 12.5,
+       "role": "shaft",
+       "s0": -12.0,
+       "s1": 65.0
+      },
+      {
+       "name": "bearing 1 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 2.0,
+       "s1": 11.0
+      },
+      {
+       "name": "bearing 2 (6905)",
+       "piece": "upper",
+       "r_in": 12.5,
+       "r_out": 21.0,
+       "role": "bearing",
+       "s0": 47.0,
+       "s1": 56.0
+      },
+      {
+       "name": "sleeve",
+       "piece": "upper",
+       "r_in": 21.0,
+       "r_out": 24.0,
+       "role": "sleeve",
+       "s0": -1.0,
+       "s1": 59.0
+      }
+     ],
+     "ribs_9_12_mm": {
+      "L10": 12.8331,
+      "L11": 45.7475,
+      "L12": 80.2409,
+      "L9": -3.439,
+      "R10": 11.4271,
+      "R11": 44.9646,
+      "R12": 79.5359,
+      "R9": -5.3123
+     },
+     "skin_rest_mm": {
+      "min_to_back_skin_mm": 34.3948,
+      "min_to_skin_mm": 34.3948
+     },
+     "spinous_mm": {
+      "T8": 10.5075,
+      "T9": 17.6958
+     }
+    }
+   }
+  },
+  "marker": {
+   "O": [
+    1.4175,
+    1261.8079,
+    0.7
+   ],
+   "lower": "T9",
+   "option": "B1-6905x2-s45",
+   "parts": [
+    {
+     "name": "shaft",
+     "piece": "lower",
+     "r_in": 8.0,
+     "r_out": 12.5,
+     "role": "shaft",
+     "s0": -12.0,
+     "s1": 65.0
+    },
+    {
+     "name": "bearing 1 (6905)",
+     "piece": "upper",
+     "r_in": 12.5,
+     "r_out": 21.0,
+     "role": "bearing",
+     "s0": 2.0,
+     "s1": 11.0
+    },
+    {
+     "name": "bearing 2 (6905)",
+     "piece": "upper",
+     "r_in": 12.5,
+     "r_out": 21.0,
+     "role": "bearing",
+     "s0": 47.0,
+     "s1": 56.0
+    },
+    {
+     "name": "sleeve",
+     "piece": "upper",
+     "r_in": 21.0,
+     "r_out": 24.0,
+     "role": "sleeve",
+     "s0": -1.0,
+     "s1": 59.0
+    }
+   ],
+   "u": [
+    -0.204,
+    0.9788,
+    0.02
+   ],
+   "upper": "T8"
+  }
+ },
+ "input_files": {
+  "cad/workbench/mesh/freyja-body-v3-workbench.obj": "339df3feb69c",
+  "cad/workbench/mesh/ribcage/freyja-ribcage-cartilage.obj": "78afb2e0dade",
+  "cad/workbench/mesh/ribcage/freyja-ribcage-ribs.obj": "f248bf376569",
+  "cad/workbench/mesh/ribcage/freyja-ribcage-spine.obj": "f9aa755e34b4",
+  "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj": "5c7ab4dc7df0",
+  "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj": "4bdb437b0b77",
+  "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj": "b5572660f204",
+  "data/makehuman/default_weights.mhw": "0f3641d651ae",
+  "data/makehuman/skin_map.yaml": "3e3d9ed26d3a",
+  "data/skeleton/spine_column.json": "af4b18eb69be",
+  "data/skeleton/spine_model.json": "beb3d33d36d1",
+  "data/skeleton/spine_skin.json": "83fafd53fdcb",
+  "experiments/dg-007-spine-column-r3/package/data/detail.json": "15ba22df375e",
+  "experiments/dg-007-spine-column-r3/package/data/rom.json": "dbdf494c10d3",
+  "experiments/dg-007-spine-column-r3/package/data/twist_choice.json": "fec6317be432",
+  "experiments/dg-007-spine-column-r3/package/data/twist_design.json": "0498c0736c93",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/column.py": "3a94af21ac8e",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/levels.py": "8a6988f8b696",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py": "91eca8b0c39b",
+  "experiments/dg-007-spine-column-r3/package/scripts/build_spring_model.py": "24176c1ef638",
+  "experiments/dg-007-spine-column-r3/package/scripts/lead_column.py": "150c8efe4b0a",
+  "experiments/dg-007-spine-column-r3/package/scripts/springlib.py": "b5ed5f0cde54",
+  "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py": "96235fb7bc2a",
+  "sim/models/freyja.xml": "a13a1de34867"
+ },
+ "inputs": "sha256:9538b39c1b9c",
+ "poses": [
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 23.5661,
+    "chest_top_vector_mm": [
+     22.7895,
+     -1.7327,
+     5.7443
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 25.5182,
+      "p95_mm": 24.8445,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 25.0957,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     11.85,
+     1427.54,
+     1.1
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     34.6395,
+     1425.8073,
+     6.8443
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "upright",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 64.0,
+     "L2-L3": 0.5,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 98.5,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.5661,
+    "skin": {
+     "back": {
+      "max_mm": 25.5182,
+      "p95_mm": 24.8445,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 25.0957,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "zero total",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 43.4694,
+    "chest_top_vector_mm": [
+     42.4373,
+     -8.0943,
+     4.8107
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 49.7646,
+      "p95_mm": 47.3405,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 49.7218,
+      "p95_mm": 46.448,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 36.3703,
+      "p95_mm": 28.8549,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 1.3,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 1.886,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 2.402,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 2.72,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 1.962,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.512,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 1.152,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.512,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.512,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.512,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.512,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.64,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.768,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.768,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.768,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     108.6563,
+     1417.8684,
+     0.8844
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 8.8435,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 11.2606,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.7076,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     151.0936,
+     1409.7741,
+     5.6952
+    ],
+    "on_stop": {
+     "fe": [
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 20.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "forward 20",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 51.25,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 79.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.375,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 7.75,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.7758,
+      "redistribution_deg": 23.665
+     },
+     "v1": {
+      "column_top_shift_mm": 14.3229,
+      "redistribution_deg": 21.3514
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.2614,
+    "skin": {
+     "back": {
+      "max_mm": 29.6663,
+      "p95_mm": 27.833,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 30.8995,
+      "p95_mm": 28.4962,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.5026,
+      "p95_mm": 24.868,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 20.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 93.5176,
+    "chest_top_vector_mm": [
+     84.7816,
+     -39.1091,
+     5.3017
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 98.4438,
+      "p95_mm": 96.3632,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 98.4754,
+      "p95_mm": 94.989,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 64.0215,
+      "p95_mm": 56.4699,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 2.6,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 3.772,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.804,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 5.44,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 3.924,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 1.024,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 2.304,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 3.072,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 3.072,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 1.024,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 1.024,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 1.024,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 1.024,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 1.28,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     198.7966,
+     1384.1935,
+     0.4777
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 3.9161,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 8.8435,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 11.2606,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 9.1949,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     283.5782,
+     1345.0844,
+     5.7794
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 40.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "forward 40",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 41.5,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 63.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.375,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 37.75,
+     "L2-L3": 7.75,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 27.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 52.418,
+      "redistribution_deg": 19.048
+     },
+     "v1": {
+      "column_top_shift_mm": 35.4565,
+      "redistribution_deg": 12.5768
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 52.8402,
+    "skin": {
+     "back": {
+      "max_mm": 58.138,
+      "p95_mm": 56.667,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 57.8801,
+      "p95_mm": 56.8995,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 54.7634,
+      "p95_mm": 47.1059,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 40.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 68.6372,
+    "chest_top_vector_mm": [
+     57.7789,
+     -36.7476,
+     4.7201
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 71.3913,
+      "p95_mm": 70.0859,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 72.717,
+      "p95_mm": 71.2295,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 42.9622,
+      "p95_mm": 36.4102,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 3.9,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 5.658,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 7.206,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 8.16,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 5.886,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 3.456,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 4.608,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 4.608,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 1.536,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 1.92,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 2.304,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 2.304,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 2.304,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     276.086,
+     1329.5686,
+     -0.1031
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 6.0885,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 8.8435,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 11.2606,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 9.1949,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 2.16,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 2.28,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 2.52,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 1.9743,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     333.8649,
+     1292.821,
+     4.617
+    ],
+    "on_stop": {
+     "fe": [
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": 57.0724,
+     "lb": null
+    },
+    "reachable": {
+     "fe": false,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 57.0667,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "forward 60",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 31.75,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 46.125,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 1.125,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 22.375,
+     "L2-L3": 7.75,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 27.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 24.3665,
+      "redistribution_deg": 9.7379
+     },
+     "v1": {
+      "column_top_shift_mm": 0.0175,
+      "redistribution_deg": 0.0055
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 24.6754,
+    "skin": {
+     "back": {
+      "max_mm": 25.3962,
+      "p95_mm": 25.2206,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.3171,
+      "p95_mm": 25.3291,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 29.302,
+      "p95_mm": 23.6117,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 60.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 20.9515,
+    "chest_top_vector_mm": [
+     -17.7209,
+     -7.2394,
+     8.5162
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 22.2104,
+      "p95_mm": 21.6632,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 21.9933,
+      "p95_mm": 21.0068,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 21.851,
+      "p95_mm": 12.8208,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -1.2735,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -0.888,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": -0.3135,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": -0.654,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -1.707,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": -0.5355,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.203,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.605,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.605,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": -0.5355,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": -0.5355,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": -0.5355,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": -0.5355,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": -0.669,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": -0.8025,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": -0.8025,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -0.8025,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     -50.2399,
+     1421.0271,
+     1.1442
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": -0.9394,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 3.4725,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     -67.9607,
+     1413.7877,
+     9.6603
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": -15.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "extension 15",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 77.375,
+     "L2-L3": 0.625,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 122.375,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 1.3283,
+      "redistribution_deg": 6.3918
+     },
+     "v1": {
+      "column_top_shift_mm": 6.7865,
+      "redistribution_deg": 4.9081
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 8.6554,
+    "skin": {
+     "back": {
+      "max_mm": 9.3624,
+      "p95_mm": 9.2035,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 15.4305,
+      "p95_mm": 10.4038,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 17.9172,
+      "p95_mm": 13.3347,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": -15.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 35.0643,
+    "chest_top_vector_mm": [
+     18.964,
+     -7.094,
+     28.6277
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 42.0067,
+      "p95_mm": 38.9845,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 47.0628,
+      "p95_mm": 46.5313,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 35.5043,
+      "p95_mm": 30.6402,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0596
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.9845
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 2.1825
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.9845
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.191
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.5955
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.555
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.714
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.912
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.873
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.516
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.555
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.357
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.318
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.4365
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.675
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.516
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.6345
+     }
+    },
+    "chest_top_mm": [
+     11.8335,
+     1420.7478,
+     68.4947
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": -0.0596
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 5.7
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": 4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -1.2
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": 1.6
+     }
+    },
+    "chest_top_mm": [
+     30.7975,
+     1413.6538,
+     97.1224
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 0.0,
+     "lb": 15.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "side 15 right",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 69.625,
+     "L2-L3": 0.625,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 98.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.875,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 13.9289,
+      "redistribution_deg": 11.6944
+     },
+     "v1": {
+      "column_top_shift_mm": 11.6031,
+      "redistribution_deg": 11.7516
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.3319,
+    "skin": {
+     "back": {
+      "max_mm": 36.8074,
+      "p95_mm": 33.47,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 38.7933,
+      "p95_mm": 38.4477,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 33.7293,
+      "p95_mm": 28.94,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 0.0,
+    "lb": 15.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 24.7951,
+    "chest_top_vector_mm": [
+     20.451,
+     -3.7988,
+     -13.4953
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 29.8427,
+      "p95_mm": 28.7034,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 31.1563,
+      "p95_mm": 30.7471,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 27.5234,
+      "p95_mm": 24.2243,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": -0.0596
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.9845
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -2.1825
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.9845
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.191
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.5955
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.555
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.714
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.912
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.873
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.516
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.555
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.357
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.318
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.4365
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.675
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.516
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.6345
+     }
+    },
+    "chest_top_mm": [
+     11.7955,
+     1421.5587,
+     -66.3851
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0596
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": -5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": -5.7
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": 2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -0.8
+     }
+    },
+    "chest_top_mm": [
+     32.2464,
+     1417.7599,
+     -79.8804
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 0.0,
+     "lb": -15.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "side 15 left",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 60.625,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 98.75,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 14.875,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 147.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 1.1859,
+      "redistribution_deg": 11.3549
+     },
+     "v1": {
+      "column_top_shift_mm": 3.5036,
+      "redistribution_deg": 11.5261
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 20.8673,
+    "skin": {
+     "back": {
+      "max_mm": 30.2629,
+      "p95_mm": 28.2236,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.1287,
+      "p95_mm": 28.2019,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 27.537,
+      "p95_mm": 24.026,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 0.0,
+    "lb": -15.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 41.8806,
+    "chest_top_vector_mm": [
+     14.1652,
+     -14.9171,
+     36.4803
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 44.9882,
+      "p95_mm": 42.9929,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 51.2829,
+      "p95_mm": 50.8498,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 37.0229,
+      "p95_mm": 30.2918,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.1191
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 3.969
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 4.365
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 3.969
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 2.382
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.191
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.11
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.428
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.824
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.746
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.032
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.11
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.714
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.636
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.873
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.35
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.032
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 1.269
+     }
+    },
+    "chest_top_mm": [
+     11.7732,
+     1401.4796,
+     133.2207
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": -0.1191
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 5.7
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": 4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": 2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": 1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": 2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": 2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": 0.2
+     }
+    },
+    "chest_top_mm": [
+     25.9384,
+     1386.5625,
+     169.701
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 0.0,
+     "lb": 30.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "side 30 right",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 71.5,
+     "L2-L3": 2.25,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 85.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 147.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 8.12,
+      "redistribution_deg": 2.384
+     },
+     "v1": {
+      "column_top_shift_mm": 3.4811,
+      "redistribution_deg": 1.3287
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 16.5959,
+    "skin": {
+     "back": {
+      "max_mm": 32.0059,
+      "p95_mm": 29.6266,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 34.1902,
+      "p95_mm": 33.5401,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 31.824,
+      "p95_mm": 26.0077,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 0.0,
+    "lb": 30.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 42.4067,
+    "chest_top_vector_mm": [
+     15.1495,
+     -14.6948,
+     -36.7816
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 44.8653,
+      "p95_mm": 43.1443,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 49.941,
+      "p95_mm": 49.5941,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 36.4105,
+      "p95_mm": 29.9761,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": -0.1194
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -3.969
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -4.365
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -3.969
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -2.382
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.191
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.11
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.428
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.824
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.746
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.032
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.11
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.714
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.636
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -0.873
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.35
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.032
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": -1.269
+     }
+    },
+    "chest_top_mm": [
+     11.6956,
+     1403.0599,
+     -131.3773
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.1194
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": -5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": -5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": -5.7
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -0.2
+     }
+    },
+    "chest_top_mm": [
+     26.8452,
+     1388.3651,
+     -168.1589
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 0.0,
+     "lb": -30.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "side 30 left",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 60.625,
+     "L2-L3": 1.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 112.75,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 91.75,
+     "L2-L3": 14.875,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 8.1145,
+      "redistribution_deg": 2.384
+     },
+     "v1": {
+      "column_top_shift_mm": 3.4797,
+      "redistribution_deg": 1.3287
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 17.6504,
+    "skin": {
+     "back": {
+      "max_mm": 30.9943,
+      "p95_mm": 28.9336,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 33.0406,
+      "p95_mm": 32.4371,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.8968,
+      "p95_mm": 25.4298,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 0.0,
+    "lb": -30.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 22.2411,
+    "chest_top_vector_mm": [
+     22.1699,
+     -1.7515,
+     0.3072
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 33.8213,
+      "p95_mm": 28.2945,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 33.4636,
+      "p95_mm": 26.4102,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 32.2175,
+      "p95_mm": 25.6761,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 8.2536
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.365,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.365,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.547,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.547,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.365,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.438,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.949,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.474,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.182,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.584,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.511,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.584,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.657,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.693,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.839,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.912,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.985,
+      "fe": 0.0,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     11.4053,
+     1427.5201,
+     -1.0789
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.7798
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 10.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     33.5752,
+     1425.7686,
+     -0.7717
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 10.0,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 9.0334
+   },
+   "name": "twist 10 left",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 64.0,
+     "L2-L3": 0.5,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 98.5,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.75,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.6538,
+    "skin": {
+     "back": {
+      "max_mm": 25.3568,
+      "p95_mm": 24.7055,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 25.1229,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 10.0,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 25.4017,
+    "chest_top_vector_mm": [
+     22.7027,
+     -1.9142,
+     11.2326
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 34.3121,
+      "p95_mm": 31.0743,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 34.1854,
+      "p95_mm": 31.7728,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 33.5778,
+      "p95_mm": 26.5372,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": -8.2271
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": -0.365,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": -0.365,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": -0.547,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": -0.547,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": -0.365,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": -0.438,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": -0.949,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": -0.474,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": -0.182,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": -0.584,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": -0.511,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": -0.584,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": -0.657,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": -0.693,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": -0.839,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": -0.912,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": -0.985,
+      "fe": 0.0,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     11.6903,
+     1427.4879,
+     3.2944
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": -0.7796
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": -10.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     34.393,
+     1425.5737,
+     14.527
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": -10.0,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": -9.0067
+   },
+   "name": "twist 10 right",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 64.0,
+     "L2-L3": 0.5,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 98.5,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 1.125,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.4725,
+    "skin": {
+     "back": {
+      "max_mm": 25.616,
+      "p95_mm": 24.929,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 25.0301,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": -10.0,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 21.5333,
+    "chest_top_vector_mm": [
+     20.8704,
+     -1.9686,
+     -4.9229
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 43.5676,
+      "p95_mm": 35.5928,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 42.9793,
+      "p95_mm": 31.7166,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 41.0228,
+      "p95_mm": 30.3318,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 16.2594
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.73,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.73,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 1.094,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 1.094,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.73,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.876,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 1.898,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.948,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.364,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 1.168,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 1.022,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 1.168,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 1.314,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 1.386,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 1.678,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 1.824,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 1.97,
+      "fe": 0.0,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     10.362,
+     1427.4271,
+     -3.1668
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 1.5596
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 20.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     31.2324,
+     1425.4585,
+     -8.0897
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 20.0,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 17.819
+   },
+   "name": "twist 20 left",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 67.875,
+     "L2-L3": 0.625,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 67.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 1.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.7328,
+    "skin": {
+     "back": {
+      "max_mm": 25.1354,
+      "p95_mm": 24.5581,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 25.1673,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 20.0,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 27.5951,
+    "chest_top_vector_mm": [
+     21.9141,
+     -2.2897,
+     16.6139
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 44.4968,
+      "p95_mm": 39.7141,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 44.0065,
+      "p95_mm": 38.912,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 39.2814,
+      "p95_mm": 32.6587,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": -16.1543
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": -0.73,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": -0.73,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": -1.094,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": -1.094,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": -0.73,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": -0.876,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": -1.898,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": -0.948,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": -0.364,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": -1.168,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": -1.022,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": -1.168,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": -1.314,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": -1.386,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": -1.678,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": -1.824,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": -1.97,
+      "fe": 0.0,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     10.9292,
+     1427.3644,
+     5.4288
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": -1.5587
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": -20.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     32.8432,
+     1425.0747,
+     22.0428
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": -20.0,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": -17.7131
+   },
+   "name": "twist 20 right",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 66.5,
+     "L2-L3": 0.5,
+     "L3-L4": 0.125,
+     "L4-L5": 0.0,
+     "L5-pelvis": 128.875,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.3757,
+    "skin": {
+     "back": {
+      "max_mm": 25.6482,
+      "p95_mm": 24.9791,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 24.9239,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": -20.0,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human at its largest total",
+    "chest_top_mm": 21.2474,
+    "chest_top_vector_mm": [
+     18.0937,
+     -2.4877,
+     -10.8573
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 54.0798,
+      "p95_mm": 47.2797,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 52.1516,
+      "p95_mm": 44.1044,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 47.5356,
+      "p95_mm": 34.7417,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 24.6638
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": null,
+    "chest_top_mm": [
+     9.2133,
+     1427.3106,
+     -4.609
+    ],
+    "compared_at_total_deg": {
+     "ar": 27.3973
+    },
+    "refused": "human: twist 30.90 deg is past what the in-vivo ranges allow: their sum is 27.40 deg, and with rom.json's rounded shares the largest total that keeps every level inside its range is 27.3973 deg (T1/2); refused, not clipped",
+    "spinous_step_t8_t9_mm": 2.1364
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 30.9,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     27.307,
+     1424.8229,
+     -15.4664
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 30.9,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 26.8002
+   },
+   "name": "twist 30.9 left",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 67.875,
+     "L2-L3": 0.625,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 62.375,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 1.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 58.25,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.8065,
+    "skin": {
+     "back": {
+      "max_mm": 24.9308,
+      "p95_mm": 24.3559,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 25.2138,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": 30.9,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human at its largest total",
+    "chest_top_mm": 30.3442,
+    "chest_top_vector_mm": [
+     19.7401,
+     -2.9806,
+     22.8521
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 59.9341,
+      "p95_mm": 51.5581,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 58.9372,
+      "p95_mm": 53.1585,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 46.0333,
+      "p95_mm": 36.1308,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": -24.4162
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": null,
+    "chest_top_mm": [
+     9.9856,
+     1427.2271,
+     6.9253
+    ],
+    "compared_at_total_deg": {
+     "ar": -27.3973
+    },
+    "refused": "human: twist 30.90 deg is past what the in-vivo ranges allow: their sum is 27.40 deg, and with rom.json's rounded shares the largest total that keeps every level inside its range is 27.3973 deg (T1/2); refused, not clipped",
+    "spinous_step_t8_t9_mm": -2.1347
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.7882,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": -30.9,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     29.7257,
+     1424.2466,
+     29.7773
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": -30.9,
+     "fe": 0.0,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": -26.551
+   },
+   "name": "twist 30.9 right",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 66.5,
+     "L2-L3": 0.5,
+     "L3-L4": 0.125,
+     "L4-L5": 1.875,
+     "L5-pelvis": 136.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.25,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 6.875,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     },
+     "v1": {
+      "column_top_shift_mm": 22.2458,
+      "redistribution_deg": 17.5331
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 23.2699,
+    "skin": {
+     "back": {
+      "max_mm": 25.6077,
+      "p95_mm": 24.9481,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 29.7619,
+      "p95_mm": 24.7618,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 30.4901,
+      "p95_mm": 21.6954,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "the brief's pose table",
+   "total_deg": {
+    "ar": -30.9,
+    "fe": 0.0,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 73.2295,
+    "chest_top_vector_mm": [
+     70.3724,
+     -19.5805,
+     5.1851
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 77.1528,
+      "p95_mm": 75.4609,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 77.2407,
+      "p95_mm": 74.9043,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 60.3848,
+      "p95_mm": 55.1208,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 1.2366,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 1.794,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 2.2848,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 2.5873,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 1.8663,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 1.0958,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.6088,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     104.0335,
+     1418.9146,
+     0.8995
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": {
+    "fe": [
+     13809.9783,
+     17915.6304,
+     22237.3696,
+     27099.3261,
+     32208.2391,
+     37270.8478,
+     42657.587,
+     48447.637,
+     54440.963
+    ]
+   },
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 9.5123,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 9.1949,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     174.4059,
+     1399.3341,
+     6.0846
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 19.0241,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "hang lean 30",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 52.125,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 79.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.375,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 27.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 53.382,
+      "redistribution_deg": 22.623
+     },
+     "v1": {
+      "column_top_shift_mm": 45.4547,
+      "redistribution_deg": 20.3853
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 54.1187,
+    "skin": {
+     "back": {
+      "max_mm": 58.2691,
+      "p95_mm": 57.075,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 58.1046,
+      "p95_mm": 57.2326,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 55.3668,
+      "p95_mm": 50.6219,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "round 3 hold (springlib.hold_cases): 0.3333 of the V1 forward range, its own moment profile",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 19.0241,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 92.4392,
+    "chest_top_vector_mm": [
+     84.4379,
+     -37.2559,
+     5.2192
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 97.7003,
+      "p95_mm": 95.4487,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 97.7403,
+      "p95_mm": 94.0994,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 64.6903,
+      "p95_mm": 57.0353,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 2.4731,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 3.588,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 4.5696,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 5.1746,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 3.7325,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.974,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 2.1916,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 2.9221,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 2.9221,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.974,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.974,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.974,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.974,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 1.2175,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     190.4741,
+     1388.4647,
+     0.5254
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": {
+    "fe": [
+     21634.8169,
+     28067.5675,
+     34838.8839,
+     42456.6149,
+     50461.2782,
+     58393.3918,
+     66833.354,
+     75905.2252,
+     85295.5901
+    ]
+   },
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 1.9644,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 8.8435,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 11.2606,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 9.1949,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     274.9121,
+     1351.2088,
+     5.7446
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L2/3",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 38.0483,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "hang lean 60",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 43.125,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 65.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.375,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 57.75,
+     "L2-L3": 7.75,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 27.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 53.3299,
+      "redistribution_deg": 19.6829
+     },
+     "v1": {
+      "column_top_shift_mm": 37.2152,
+      "redistribution_deg": 14.0146
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 53.7485,
+    "skin": {
+     "back": {
+      "max_mm": 59.4154,
+      "p95_mm": 57.8488,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 59.1282,
+      "p95_mm": 58.091,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 55.9083,
+      "p95_mm": 48.3585,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "round 3 hold (springlib.hold_cases): 0.6667 of the V1 forward range, its own moment profile",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 38.0483,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 84.9561,
+    "chest_top_vector_mm": [
+     79.9719,
+     -28.2666,
+     4.7981
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 90.7368,
+      "p95_mm": 88.3295,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 90.7326,
+      "p95_mm": 87.3025,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 65.0656,
+      "p95_mm": 58.4419,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 1.8549,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 2.691,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 3.4272,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 3.8809,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 2.7994,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 1.6437,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 2.1916,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 2.1916,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.9132,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 1.0958,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 1.0958,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 1.0958,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     148.3263,
+     1406.2948,
+     0.7335
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": {
+    "fe": [
+     19967.5728,
+     25620.3902,
+     31570.7244,
+     38264.8503,
+     45298.9953,
+     52269.3867,
+     59686.0532,
+     67644.079,
+     75868.7866
+    ]
+   },
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 5.1073,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 11.2606,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 9.1949,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     228.2983,
+     1378.0282,
+     5.5316
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L3/4",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 28.5362,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "side lean 45",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 47.5,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 74.125,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.375,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 9.0,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 27.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 55.5731,
+      "redistribution_deg": 21.537
+     },
+     "v1": {
+      "column_top_shift_mm": 43.5747,
+      "redistribution_deg": 17.2858
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 56.0282,
+    "skin": {
+     "back": {
+      "max_mm": 62.185,
+      "p95_mm": 60.4913,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 61.846,
+      "p95_mm": 60.7306,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 58.5382,
+      "p95_mm": 51.1727,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "round 3 hold (springlib.hold_cases): 0.5000 of the V1 forward range, its own moment profile",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 28.5362,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 73.2295,
+    "chest_top_vector_mm": [
+     70.3724,
+     -19.5805,
+     5.1851
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 77.1528,
+      "p95_mm": 75.4609,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 77.2407,
+      "p95_mm": 74.9043,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 60.3848,
+      "p95_mm": 55.1208,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": 1.2366,
+      "lb": 0.0
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": 1.794,
+      "lb": 0.0
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 2.2848,
+      "lb": 0.0
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 2.5873,
+      "lb": 0.0
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 1.8663,
+      "lb": 0.0
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": 1.0958,
+      "lb": 0.0
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": 1.4611,
+      "lb": 0.0
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.487,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.6088,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": 0.7305,
+      "lb": 0.0
+     }
+    },
+    "chest_top_mm": [
+     104.0335,
+     1418.9146,
+     0.8995
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "loads": {
+    "fe": [
+     40860.6308,
+     45260.0236,
+     49890.9634,
+     55100.7706,
+     60575.203,
+     66000.0182,
+     71772.1538,
+     77955.5232,
+     84336.8884
+    ]
+   },
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 9.5123,
+      "lb": 3.9
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": -4.3
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": 9.1949,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     174.4059,
+     1399.3341,
+     6.0846
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 0.0,
+     "fe": 19.0241,
+     "lb": 0.0
+    },
+    "spinous_step_t8_t9_mm": 0.0
+   },
+   "name": "reach lean 30",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 52.125,
+     "L2-L3": 0.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 79.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.375,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 27.0,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 53.382,
+      "redistribution_deg": 22.623
+     },
+     "v1": {
+      "column_top_shift_mm": 45.4547,
+      "redistribution_deg": 20.3853
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     },
+     "v1": {
+      "column_top_shift_mm": 3.9799,
+      "redistribution_deg": 14.8
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 54.1187,
+    "skin": {
+     "back": {
+      "max_mm": 58.2691,
+      "p95_mm": 57.075,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 58.1046,
+      "p95_mm": 57.2326,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 55.3668,
+      "p95_mm": 50.6219,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "round 3 hold (springlib.hold_cases): 0.3333 of the V1 forward range, its own moment profile",
+   "total_deg": {
+    "ar": 0.0,
+    "fe": 19.0241,
+    "lb": 0.0
+   }
+  },
+  {
+   "back_over_display_mm": true,
+   "difference": {
+    "against": "human",
+    "chest_top_mm": 33.5971,
+    "chest_top_vector_mm": [
+     25.5569,
+     -4.7723,
+     21.2799
+    ],
+    "skin": {
+     "back": {
+      "max_mm": 41.5305,
+      "p95_mm": 38.4563,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 43.4023,
+      "p95_mm": 42.0309,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 39.1405,
+      "p95_mm": 31.5046,
+      "vertices": 177
+     }
+    },
+    "spinous_step_t8_t9_mm": 3.5523
+   },
+   "housing_to_skin_mm": 34.4109,
+   "human": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.1551,
+      "fe": 0.195,
+      "lb": 1.0584
+     },
+     "L2/3": {
+      "ar": 0.1551,
+      "fe": 0.2829,
+      "lb": 1.164
+     },
+     "L3/4": {
+      "ar": 0.2325,
+      "fe": 0.3603,
+      "lb": 1.0584
+     },
+     "L4/5": {
+      "ar": 0.2325,
+      "fe": 0.408,
+      "lb": 0.6352
+     },
+     "L5/S1": {
+      "ar": 0.1551,
+      "fe": 0.2943,
+      "lb": 0.3176
+     },
+     "T1/2": {
+      "ar": 0.1861,
+      "fe": 0.0768,
+      "lb": 0.296
+     },
+     "T10/11": {
+      "ar": 0.4033,
+      "fe": 0.1728,
+      "lb": 0.3808
+     },
+     "T11/12": {
+      "ar": 0.2014,
+      "fe": 0.2304,
+      "lb": 0.4864
+     },
+     "T12/L1": {
+      "ar": 0.0774,
+      "fe": 0.2304,
+      "lb": 0.4656
+     },
+     "T2/3": {
+      "ar": 0.2482,
+      "fe": 0.0768,
+      "lb": 0.2752
+     },
+     "T3/4": {
+      "ar": 0.2172,
+      "fe": 0.0768,
+      "lb": 0.296
+     },
+     "T4/5": {
+      "ar": 0.2482,
+      "fe": 0.0768,
+      "lb": 0.1904
+     },
+     "T5/6": {
+      "ar": 0.2792,
+      "fe": 0.0768,
+      "lb": 0.1696
+     },
+     "T6/7": {
+      "ar": 0.2945,
+      "fe": 0.096,
+      "lb": 0.2328
+     },
+     "T7/8": {
+      "ar": 0.3566,
+      "fe": 0.1152,
+      "lb": 0.36
+     },
+     "T8/9": {
+      "ar": 0.3876,
+      "fe": 0.1152,
+      "lb": 0.2752
+     },
+     "T9/10": {
+      "ar": 0.4186,
+      "fe": 0.1152,
+      "lb": 0.3384
+     }
+    },
+    "chest_top_mm": [
+     26.8339,
+     1425.8078,
+     36.1024
+    ],
+    "refused": null,
+    "spinous_step_t8_t9_mm": 0.2996
+   },
+   "loads": null,
+   "machine": {
+    "angles_deg": {
+     "L1/2": {
+      "ar": 0.0,
+      "fe": -3.8115,
+      "lb": 5.2
+     },
+     "L2/3": {
+      "ar": 0.0,
+      "fe": -2.6565,
+      "lb": 5.7
+     },
+     "L3/4": {
+      "ar": 0.0,
+      "fe": 7.7882,
+      "lb": 5.7
+     },
+     "L4/5": {
+      "ar": 0.0,
+      "fe": 12.7449,
+      "lb": 1.9
+     },
+     "L5/S1": {
+      "ar": 0.0,
+      "fe": -5.1051,
+      "lb": -2.6
+     },
+     "T1/2": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T10/11": {
+      "ar": 0.0,
+      "fe": -1.44,
+      "lb": -1.8
+     },
+     "T11/12": {
+      "ar": 0.0,
+      "fe": -1.52,
+      "lb": -2.3
+     },
+     "T12/L1": {
+      "ar": 0.0,
+      "fe": -1.68,
+      "lb": -2.2
+     },
+     "T2/3": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T3/4": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T4/5": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T5/6": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T6/7": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T7/8": {
+      "ar": 0.0,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T8/9": {
+      "ar": 4.25,
+      "fe": 0.0,
+      "lb": 0.0
+     },
+     "T9/10": {
+      "ar": 0.0,
+      "fe": -1.32,
+      "lb": -1.6
+     }
+    },
+    "chest_top_mm": [
+     52.3908,
+     1421.0355,
+     57.3823
+    ],
+    "on_stop": {
+     "fe": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L4/5",
+      "L5/S1"
+     ],
+     "lb": [
+      "T9/10",
+      "T10/11",
+      "T11/12",
+      "T12/L1",
+      "L1/2",
+      "L2/3",
+      "L3/4",
+      "L5/S1"
+     ]
+    },
+    "reach_limit_deg": {
+     "fe": null,
+     "lb": null
+    },
+    "reachable": {
+     "fe": true,
+     "lb": true
+    },
+    "reached_total_deg": {
+     "ar": 4.25,
+     "fe": 3.0,
+     "lb": 8.0
+    },
+    "spinous_step_t8_t9_mm": 3.8519
+   },
+   "name": "walking peak",
+   "overlap_mm3": {
+    "housing_marker_machine": {
+     "T6": 3388.125,
+     "T7": 6544.25,
+     "T8": 8097.625,
+     "T9": 2448.5
+    },
+    "human": {
+     "L1-L2": 64.0,
+     "L2-L3": 0.5,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 85.25,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.0,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 0.0,
+     "T9-T10": 0.0
+    },
+    "machine": {
+     "L1-L2": 117.375,
+     "L2-L3": 17.375,
+     "L3-L4": 0.0,
+     "L4-L5": 0.0,
+     "L5-pelvis": 159.625,
+     "T1-T2": 0.0,
+     "T10-T11": 0.0,
+     "T11-T12": 0.0,
+     "T12-L1": 0.875,
+     "T2-T3": 0.125,
+     "T3-T4": 0.375,
+     "T4-T5": 0.125,
+     "T5-T6": 0.0,
+     "T6-T7": 0.0,
+     "T7-T8": 0.0,
+     "T8-T9": 1.25,
+     "T9-T10": 0.0
+    }
+   },
+   "round3_2d": {
+    "fe": {
+     "invivo": {
+      "column_top_shift_mm": 24.3653,
+      "redistribution_deg": 19.5263
+     },
+     "v1": {
+      "column_top_shift_mm": 23.1112,
+      "redistribution_deg": 19.2713
+     }
+    },
+    "lb": {
+     "invivo": {
+      "column_top_shift_mm": 14.8761,
+      "redistribution_deg": 13.1955
+     },
+     "v1": {
+      "column_top_shift_mm": 13.6338,
+      "redistribution_deg": 13.1752
+     }
+    }
+   },
+   "sharing_only": {
+    "chest_top_mm": 27.9071,
+    "skin": {
+     "back": {
+      "max_mm": 38.1881,
+      "p95_mm": 35.3232,
+      "vertices": 467
+     },
+     "front": {
+      "max_mm": 39.9074,
+      "p95_mm": 39.6001,
+      "vertices": 692
+     },
+     "waist": {
+      "max_mm": 34.5734,
+      "p95_mm": 28.7788,
+      "vertices": 177
+     }
+    },
+    "what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)"
+   },
+   "source": "rom.json walking.in_vivo (Crosbie 1997): lower thoracic + lumbar each way if symmetric, all three at once [design]",
+   "total_deg": {
+    "ar": 4.25,
+    "fe": 3.0,
+    "lb": 8.0
+   }
+  }
+ ],
+ "regions": {
+  "back": 467,
+  "front": 692,
+  "waist": 177
+ },
+ "regions_vertices": {
+  "back": [
+   852,
+   858,
+   1017,
+   1045,
+   1465,
+   1466,
+   1467,
+   1468,
+   1469,
+   1470,
+   1478,
+   1479,
+   1480,
+   1481,
+   1484,
+   1485,
+   1486,
+   1487,
+   1488,
+   1489,
+   1490,
+   1491,
+   1492,
+   1493,
+   1494,
+   1495,
+   1496,
+   1497,
+   1498,
+   1499,
+   1500,
+   1501,
+   1537,
+   1538,
+   1539,
+   1540,
+   1541,
+   1542,
+   1543,
+   1544,
+   1545,
+   1548,
+   1549,
+   1550,
+   1551,
+   1552,
+   1553,
+   1554,
+   1555,
+   1559,
+   1560,
+   1561,
+   1562,
+   1563,
+   1564,
+   1565,
+   1566,
+   1567,
+   1568,
+   1569,
+   1570,
+   1571,
+   1572,
+   1573,
+   1574,
+   1575,
+   1576,
+   1577,
+   1578,
+   1579,
+   1580,
+   1581,
+   1582,
+   1583,
+   1584,
+   1585,
+   1586,
+   1587,
+   1588,
+   1589,
+   1590,
+   1591,
+   1592,
+   1593,
+   1594,
+   1595,
+   1596,
+   1597,
+   1598,
+   1599,
+   1600,
+   1601,
+   1609,
+   1610,
+   1611,
+   1612,
+   1613,
+   1614,
+   1619,
+   1620,
+   1621,
+   1622,
+   1623,
+   1624,
+   1691,
+   1692,
+   1693,
+   3774,
+   3775,
+   3776,
+   3777,
+   3778,
+   3779,
+   3780,
+   3781,
+   3786,
+   3787,
+   3837,
+   3838,
+   3839,
+   3840,
+   3841,
+   3842,
+   3843,
+   3844,
+   3849,
+   3871,
+   3926,
+   3927,
+   3928,
+   3929,
+   3930,
+   3931,
+   3932,
+   3933,
+   3934,
+   3935,
+   3936,
+   3940,
+   3941,
+   3942,
+   3943,
+   3944,
+   3945,
+   3946,
+   3947,
+   3948,
+   3949,
+   3950,
+   3954,
+   3955,
+   3956,
+   3957,
+   3958,
+   3959,
+   3960,
+   3961,
+   3962,
+   3963,
+   3964,
+   3968,
+   3969,
+   3970,
+   3971,
+   3972,
+   3973,
+   3974,
+   3975,
+   3976,
+   3977,
+   3978,
+   3982,
+   3983,
+   3984,
+   3985,
+   3986,
+   3987,
+   3988,
+   3989,
+   3990,
+   3991,
+   3992,
+   3996,
+   3997,
+   3998,
+   3999,
+   4000,
+   4001,
+   4002,
+   4010,
+   4011,
+   4012,
+   4013,
+   4014,
+   4015,
+   4016,
+   4024,
+   4025,
+   4026,
+   4027,
+   4028,
+   4029,
+   4030,
+   4039,
+   4040,
+   4041,
+   4042,
+   4043,
+   4044,
+   4045,
+   4054,
+   4055,
+   4056,
+   4057,
+   4058,
+   4059,
+   4060,
+   4145,
+   4146,
+   4147,
+   4148,
+   4149,
+   4150,
+   4152,
+   4176,
+   4177,
+   4178,
+   4179,
+   4180,
+   4181,
+   4183,
+   4184,
+   4185,
+   4186,
+   4187,
+   4188,
+   4190,
+   4191,
+   4192,
+   4193,
+   4194,
+   4195,
+   4206,
+   4388,
+   4389,
+   4390,
+   4392,
+   7563,
+   7709,
+   7737,
+   8153,
+   8154,
+   8155,
+   8156,
+   8157,
+   8164,
+   8165,
+   8166,
+   8167,
+   8170,
+   8171,
+   8172,
+   8173,
+   8174,
+   8175,
+   8176,
+   8177,
+   8178,
+   8179,
+   8180,
+   8181,
+   8182,
+   8183,
+   8184,
+   8185,
+   8217,
+   8218,
+   8219,
+   8220,
+   8221,
+   8222,
+   8223,
+   8224,
+   8227,
+   8228,
+   8229,
+   8230,
+   8231,
+   8232,
+   8233,
+   8237,
+   8238,
+   8239,
+   8240,
+   8241,
+   8242,
+   8243,
+   8244,
+   8245,
+   8246,
+   8247,
+   8248,
+   8249,
+   8250,
+   8251,
+   8252,
+   8253,
+   8254,
+   8255,
+   8256,
+   8257,
+   8258,
+   8259,
+   8260,
+   8261,
+   8262,
+   8263,
+   8264,
+   8265,
+   8266,
+   8267,
+   8268,
+   8269,
+   8270,
+   8271,
+   8272,
+   8273,
+   8281,
+   8282,
+   8283,
+   8284,
+   8285,
+   8286,
+   8291,
+   8292,
+   8293,
+   8294,
+   8295,
+   8296,
+   8363,
+   8364,
+   8365,
+   10441,
+   10442,
+   10443,
+   10444,
+   10445,
+   10446,
+   10447,
+   10452,
+   10453,
+   10503,
+   10504,
+   10505,
+   10506,
+   10507,
+   10508,
+   10509,
+   10514,
+   10536,
+   10591,
+   10592,
+   10593,
+   10594,
+   10595,
+   10596,
+   10597,
+   10598,
+   10599,
+   10600,
+   10604,
+   10605,
+   10606,
+   10607,
+   10608,
+   10609,
+   10610,
+   10611,
+   10612,
+   10613,
+   10617,
+   10618,
+   10619,
+   10620,
+   10621,
+   10622,
+   10623,
+   10624,
+   10625,
+   10626,
+   10630,
+   10631,
+   10632,
+   10633,
+   10634,
+   10635,
+   10636,
+   10637,
+   10638,
+   10639,
+   10643,
+   10644,
+   10645,
+   10646,
+   10647,
+   10648,
+   10649,
+   10650,
+   10651,
+   10652,
+   10656,
+   10657,
+   10658,
+   10659,
+   10660,
+   10661,
+   10669,
+   10670,
+   10671,
+   10672,
+   10673,
+   10674,
+   10682,
+   10683,
+   10684,
+   10685,
+   10686,
+   10687,
+   10696,
+   10697,
+   10698,
+   10699,
+   10700,
+   10701,
+   10710,
+   10711,
+   10712,
+   10713,
+   10714,
+   10715,
+   10788,
+   10789,
+   10790,
+   10791,
+   10792,
+   10794,
+   10816,
+   10817,
+   10818,
+   10819,
+   10820,
+   10821,
+   10823,
+   10824,
+   10825,
+   10826,
+   10827,
+   10829,
+   10830,
+   10831,
+   10832,
+   10833,
+   10843,
+   11006,
+   11007,
+   11008,
+   11010
+  ],
+  "front": [
+   796,
+   802,
+   805,
+   807,
+   809,
+   811,
+   812,
+   813,
+   815,
+   816,
+   931,
+   1360,
+   1361,
+   1362,
+   1363,
+   1364,
+   1368,
+   1369,
+   1370,
+   1371,
+   1372,
+   1373,
+   1374,
+   1375,
+   1376,
+   1378,
+   1379,
+   1380,
+   1381,
+   1382,
+   1383,
+   1384,
+   1385,
+   1386,
+   1388,
+   1389,
+   1390,
+   1391,
+   1392,
+   1393,
+   1394,
+   1395,
+   1396,
+   1397,
+   1398,
+   1399,
+   1400,
+   1401,
+   1402,
+   1403,
+   1410,
+   1411,
+   1412,
+   1413,
+   1420,
+   1421,
+   1422,
+   1423,
+   1436,
+   1437,
+   1438,
+   1439,
+   1446,
+   1447,
+   1448,
+   1449,
+   1453,
+   1454,
+   1460,
+   1461,
+   1462,
+   1463,
+   1464,
+   1471,
+   1472,
+   1473,
+   1474,
+   1475,
+   1476,
+   1477,
+   1482,
+   1483,
+   1502,
+   1505,
+   1506,
+   1507,
+   1508,
+   1509,
+   1510,
+   1511,
+   1512,
+   1513,
+   1514,
+   1515,
+   1516,
+   1517,
+   1518,
+   1519,
+   1520,
+   1521,
+   1522,
+   1523,
+   1524,
+   1525,
+   1526,
+   1527,
+   1528,
+   1529,
+   1530,
+   1531,
+   1532,
+   1533,
+   1534,
+   1535,
+   1536,
+   1633,
+   1634,
+   1665,
+   1668,
+   1677,
+   1682,
+   1683,
+   1684,
+   1690,
+   1762,
+   1763,
+   1764,
+   1765,
+   1766,
+   1767,
+   1768,
+   1769,
+   1770,
+   1771,
+   1772,
+   1773,
+   1774,
+   1775,
+   1776,
+   1777,
+   1778,
+   1779,
+   1780,
+   1781,
+   1782,
+   1783,
+   1784,
+   1785,
+   1786,
+   1787,
+   1788,
+   1789,
+   1790,
+   1791,
+   1792,
+   1793,
+   1794,
+   1795,
+   1796,
+   1797,
+   1798,
+   1799,
+   1800,
+   1801,
+   1802,
+   1803,
+   1804,
+   1805,
+   1806,
+   1807,
+   1808,
+   1809,
+   1810,
+   1811,
+   1812,
+   1813,
+   1814,
+   1815,
+   1816,
+   1817,
+   1818,
+   1819,
+   1820,
+   1821,
+   1822,
+   1823,
+   1824,
+   1825,
+   1826,
+   1827,
+   1828,
+   1829,
+   1830,
+   1831,
+   1832,
+   1833,
+   1834,
+   1835,
+   1836,
+   1837,
+   1838,
+   1839,
+   1840,
+   1841,
+   1842,
+   1843,
+   1844,
+   1845,
+   1846,
+   1847,
+   1848,
+   1849,
+   1850,
+   1851,
+   1852,
+   1853,
+   1854,
+   1855,
+   1856,
+   1857,
+   1858,
+   1859,
+   1860,
+   1861,
+   1862,
+   1863,
+   1864,
+   1865,
+   1866,
+   1867,
+   1868,
+   1869,
+   1870,
+   1871,
+   1872,
+   1873,
+   1874,
+   1875,
+   1876,
+   1877,
+   1878,
+   1879,
+   1880,
+   1881,
+   1882,
+   1883,
+   1884,
+   1885,
+   1886,
+   1887,
+   1888,
+   1889,
+   1890,
+   1891,
+   1892,
+   1893,
+   1894,
+   1895,
+   1896,
+   1897,
+   3687,
+   3688,
+   3751,
+   3752,
+   3753,
+   3754,
+   3923,
+   3924,
+   3925,
+   3937,
+   3938,
+   3939,
+   3951,
+   3952,
+   3953,
+   3965,
+   3966,
+   3967,
+   3979,
+   3980,
+   3981,
+   3993,
+   3995,
+   4038,
+   4046,
+   4053,
+   4064,
+   4065,
+   4066,
+   4067,
+   4068,
+   4069,
+   4070,
+   4071,
+   4072,
+   4073,
+   4075,
+   4076,
+   4077,
+   4078,
+   4079,
+   4081,
+   4082,
+   4083,
+   4084,
+   4085,
+   4087,
+   4088,
+   4089,
+   4090,
+   4092,
+   4093,
+   4094,
+   4095,
+   4096,
+   4098,
+   4099,
+   4100,
+   4101,
+   4106,
+   4107,
+   4108,
+   4109,
+   4110,
+   4111,
+   4112,
+   4113,
+   4114,
+   4115,
+   4116,
+   4117,
+   4118,
+   4119,
+   4120,
+   4121,
+   4122,
+   4123,
+   4125,
+   4133,
+   4134,
+   4136,
+   4151,
+   4154,
+   4155,
+   4156,
+   4157,
+   4162,
+   4163,
+   4171,
+   4317,
+   4319,
+   4320,
+   4321,
+   4322,
+   4357,
+   4363,
+   4364,
+   4365,
+   4366,
+   4367,
+   4369,
+   7511,
+   7516,
+   7518,
+   7520,
+   7523,
+   7524,
+   7525,
+   7527,
+   7633,
+   8052,
+   8053,
+   8054,
+   8055,
+   8056,
+   8060,
+   8061,
+   8062,
+   8063,
+   8064,
+   8065,
+   8066,
+   8067,
+   8068,
+   8070,
+   8071,
+   8072,
+   8073,
+   8074,
+   8075,
+   8076,
+   8077,
+   8078,
+   8080,
+   8081,
+   8082,
+   8083,
+   8084,
+   8085,
+   8086,
+   8087,
+   8088,
+   8089,
+   8090,
+   8091,
+   8098,
+   8099,
+   8100,
+   8101,
+   8108,
+   8109,
+   8110,
+   8111,
+   8124,
+   8125,
+   8126,
+   8127,
+   8134,
+   8135,
+   8136,
+   8137,
+   8141,
+   8142,
+   8148,
+   8149,
+   8150,
+   8151,
+   8152,
+   8158,
+   8159,
+   8160,
+   8161,
+   8162,
+   8163,
+   8168,
+   8169,
+   8186,
+   8189,
+   8190,
+   8191,
+   8192,
+   8193,
+   8194,
+   8195,
+   8196,
+   8197,
+   8198,
+   8199,
+   8200,
+   8201,
+   8202,
+   8203,
+   8204,
+   8205,
+   8206,
+   8207,
+   8208,
+   8209,
+   8210,
+   8211,
+   8212,
+   8213,
+   8214,
+   8215,
+   8216,
+   8305,
+   8306,
+   8337,
+   8340,
+   8349,
+   8354,
+   8355,
+   8356,
+   8362,
+   8434,
+   8435,
+   8436,
+   8437,
+   8438,
+   8439,
+   8440,
+   8441,
+   8442,
+   8443,
+   8444,
+   8445,
+   8446,
+   8447,
+   8448,
+   8449,
+   8450,
+   8451,
+   8452,
+   8453,
+   8454,
+   8455,
+   8456,
+   8457,
+   8458,
+   8459,
+   8460,
+   8461,
+   8462,
+   8463,
+   8464,
+   8465,
+   8466,
+   8467,
+   8468,
+   8469,
+   8470,
+   8471,
+   8472,
+   8473,
+   8474,
+   8475,
+   8476,
+   8477,
+   8478,
+   8479,
+   8480,
+   8481,
+   8482,
+   8483,
+   8484,
+   8485,
+   8486,
+   8487,
+   8488,
+   8489,
+   8490,
+   8491,
+   8492,
+   8493,
+   8494,
+   8495,
+   8496,
+   8497,
+   8498,
+   8499,
+   8500,
+   8501,
+   8502,
+   8503,
+   8504,
+   8505,
+   8506,
+   8507,
+   8508,
+   8509,
+   8510,
+   8511,
+   8512,
+   8513,
+   8514,
+   8515,
+   8516,
+   8517,
+   8518,
+   8519,
+   8520,
+   8521,
+   8522,
+   8523,
+   8524,
+   8525,
+   8526,
+   8527,
+   8528,
+   8529,
+   8530,
+   8531,
+   8532,
+   8533,
+   8534,
+   8535,
+   8536,
+   8537,
+   8538,
+   8539,
+   8540,
+   8541,
+   8542,
+   8543,
+   8544,
+   8545,
+   8546,
+   8547,
+   8548,
+   8549,
+   8550,
+   8551,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8557,
+   8558,
+   8559,
+   8560,
+   8561,
+   8562,
+   8563,
+   8564,
+   8565,
+   10355,
+   10356,
+   10418,
+   10419,
+   10420,
+   10421,
+   10588,
+   10589,
+   10590,
+   10601,
+   10602,
+   10603,
+   10614,
+   10615,
+   10616,
+   10627,
+   10628,
+   10629,
+   10640,
+   10641,
+   10642,
+   10653,
+   10655,
+   10695,
+   10702,
+   10709,
+   10719,
+   10720,
+   10721,
+   10722,
+   10723,
+   10724,
+   10725,
+   10727,
+   10728,
+   10729,
+   10730,
+   10731,
+   10733,
+   10734,
+   10735,
+   10736,
+   10737,
+   10739,
+   10740,
+   10741,
+   10743,
+   10744,
+   10745,
+   10746,
+   10748,
+   10749,
+   10750,
+   10751,
+   10756,
+   10757,
+   10758,
+   10759,
+   10760,
+   10761,
+   10762,
+   10763,
+   10764,
+   10765,
+   10766,
+   10768,
+   10776,
+   10777,
+   10779,
+   10793,
+   10796,
+   10797,
+   10798,
+   10803,
+   10804,
+   10812,
+   10948,
+   10949,
+   10950,
+   10951,
+   10981,
+   10987,
+   10988,
+   10989,
+   10990,
+   10992
+  ],
+  "waist": [
+   3994,
+   4003,
+   4004,
+   4005,
+   4006,
+   4007,
+   4008,
+   4009,
+   4017,
+   4018,
+   4019,
+   4020,
+   4021,
+   4022,
+   4023,
+   4031,
+   4032,
+   4033,
+   4034,
+   4035,
+   4036,
+   4037,
+   4047,
+   4048,
+   4049,
+   4050,
+   4051,
+   4052,
+   4061,
+   4062,
+   4063,
+   4074,
+   4080,
+   4086,
+   4091,
+   4097,
+   4102,
+   4103,
+   4104,
+   4105,
+   4124,
+   4126,
+   4127,
+   4128,
+   4129,
+   4130,
+   4131,
+   4132,
+   4135,
+   4137,
+   4138,
+   4139,
+   4140,
+   4141,
+   4142,
+   4143,
+   4144,
+   4153,
+   4158,
+   4159,
+   4160,
+   4161,
+   4164,
+   4165,
+   4166,
+   4167,
+   4168,
+   4169,
+   4170,
+   4172,
+   4173,
+   4174,
+   4175,
+   4182,
+   4189,
+   4196,
+   4197,
+   4198,
+   4270,
+   4274,
+   4368,
+   4391,
+   4394,
+   4395,
+   4396,
+   4397,
+   4398,
+   4399,
+   4400,
+   10654,
+   10662,
+   10663,
+   10664,
+   10665,
+   10666,
+   10667,
+   10668,
+   10675,
+   10676,
+   10677,
+   10678,
+   10679,
+   10680,
+   10681,
+   10688,
+   10689,
+   10690,
+   10691,
+   10692,
+   10693,
+   10694,
+   10703,
+   10704,
+   10705,
+   10706,
+   10707,
+   10708,
+   10716,
+   10717,
+   10718,
+   10726,
+   10732,
+   10738,
+   10742,
+   10747,
+   10752,
+   10753,
+   10754,
+   10755,
+   10767,
+   10769,
+   10770,
+   10771,
+   10772,
+   10773,
+   10774,
+   10775,
+   10778,
+   10780,
+   10781,
+   10782,
+   10783,
+   10784,
+   10785,
+   10786,
+   10787,
+   10795,
+   10799,
+   10800,
+   10801,
+   10802,
+   10805,
+   10806,
+   10807,
+   10808,
+   10809,
+   10810,
+   10811,
+   10813,
+   10814,
+   10815,
+   10822,
+   10828,
+   10834,
+   10835,
+   10836,
+   10900,
+   10904,
+   10991,
+   11009,
+   11012,
+   11013,
+   11014,
+   11015,
+   11016,
+   11017,
+   11018
+  ]
+ },
+ "rest": {
+  "housing_marker_mm3": {
+   "T6": 3388.125,
+   "T7": 6544.25,
+   "T8": 8097.625,
+   "T9": 2448.5
+  },
+  "overlap_mm3": {
+   "L1-L2": 64.0,
+   "L2-L3": 0.5,
+   "L3-L4": 0.0,
+   "L4-L5": 0.0,
+   "L5-pelvis": 98.5,
+   "T1-T2": 0.0,
+   "T10-T11": 0.0,
+   "T11-T12": 0.0,
+   "T12-L1": 0.0,
+   "T2-T3": 0.125,
+   "T3-T4": 0.375,
+   "T4-T5": 0.125,
+   "T5-T6": 0.0,
+   "T6-T7": 0.0,
+   "T7-T8": 0.0,
+   "T8-T9": 0.0,
+   "T9-T10": 0.0
+  }
+ },
+ "schema": "spine-diff/1"
+}

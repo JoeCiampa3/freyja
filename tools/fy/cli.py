@@ -36,6 +36,7 @@ CONVENTIONS.md, so it works from any directory.
     fy bodyplan validate|build|show      Harmonia, the body plans (tools/bodyplan, body plans brief 1): fit-outs and splits joined into
                                          body plans and screened by volume and mass; build writes bodyplan/derived/level0.json and STATUS.md
     fy skeleton spine-model [--check]    the spine model (tools/skeleton, spine-model brief 1): writes data/skeleton/spine_model.json
+    fy skeleton spine-diff [--check]     the pose table, human against machine: writes data/skeleton/spine_diff.json
 """
 from __future__ import annotations
 
@@ -314,7 +315,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("workbench", help="the app in a desktop window, with fy ui started and stopped by it", add_help=False)
     sub.add_parser("agents", help="the agent team: new, package, collect, verdicts, status-check, fetch", add_help=False)
     sub.add_parser("bodyplan", help="Harmonia, the body plans: validate, build, show", add_help=False)
-    sub.add_parser("skeleton", help="the spine model: spine-model", add_help=False)
+    sub.add_parser("skeleton", help="the spine model: spine-model, spine-diff", add_help=False)
     chk = sub.add_parser("check", help="run the model checks")
     chk.add_argument("--tier", choices=("gate", "advisory"), help="only results of this tier")
     return ap

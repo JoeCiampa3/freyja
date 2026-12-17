@@ -1,0 +1,474 @@
+"""The pose table (spine-model brief 1, T4): the human and the machine posed alike, and how far the skin differs.
+
+`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/1`). Per pose: both variants' per-level angles (or the human's
+refusal), the machine's reach, and the gates' numbers:
+  G6  skin displacement machine against human, max and p95 per region (back, waist sides, front); the chest-top difference (T1's body
+      centre); the sideways step in the spinous row at T8/9 (change of the T8 tip's offset from the T9 tip along T9's ml axis). Beside it,
+      the machine against the machine with ideal sharing (round 3's moving_column shares over the same nine pivots at the machine's own
+      totals: the 2D page's overlay), which isolates the no-springs redistribution from the rigid block.
+  G7  overlap of neighbouring vertebrae and of the 6905 housing marker with the bones, mm3 by 0.5 mm voxels (report only).
+Regions [design, fixed before results]: the measured set is the vertices whose largest memo-127 body weight is the abdomen's or the thorax's;
+back = behind the coronal surface through the level centres (machine pivot centres at T9/10 .. L5/S1, disc centres above; x interpolated
+in height), front = the rest; waist sides = the measured vertices between the L5/S1 and T12/L1 centres' heights within 45 deg of the
+side line (45 to 135 deg from straight ahead), taken out of back and front. The skin is linear blend skinning of the workbench body mesh
+with `spine_skin.json`'s weights: display and measurement only.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from . import spine_machine as smc
+from . import spine_model as sm
+
+OUT = "data/skeleton/spine_diff.json"
+SCHEMA = "spine-diff/1"
+SKIN = "data/skeleton/spine_skin.json"
+BODY = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
+SKIN_MAP = "data/makehuman/skin_map.yaml"
+WEIGHTS = "data/makehuman/default_weights.mhw"
+MODEL_XML = "sim/models/freyja.xml"
+VOXEL_MM = 0.5
+DISPLAY_MM = 3.0           # the brief's display threshold on the back, not a gate
+WAIST_SECTOR = (45.0, 135.0)
+
+
+# ------------------------------------------------------------------------------------------------------------------------- poses
+
+def poses(model: dict, root=sm.REPO) -> list:
+    """The brief's pose table: [{name, total {fe, lb, ar}, loads {axis: M} or None, source}]."""
+    out = [{"name": "upright", "total": {}, "source": "zero total"}]
+    out += [{"name": f"forward {a:g}", "total": {"fe": a}} for a in (20.0, 40.0, 60.0)]
+    out += [{"name": "extension 15", "total": {"fe": -15.0}}]
+    for a in (15.0, 30.0):
+        out += [{"name": f"side {a:g} right", "total": {"lb": a}}, {"name": f"side {a:g} left", "total": {"lb": -a}}]
+    for a in (10.0, 20.0, model["machine"]["twist"]["range_each_way_deg"]):
+        out += [{"name": f"twist {a:g} left", "total": {"ar": a}}, {"name": f"twist {a:g} right", "total": {"ar": -a}}]
+    holds = {h["label"]: h for h in smc.hold_cases(root)}
+    flex = model["machine"]["stop_sums_deg"]["flex"]
+    for lab in ("hang lean 30", "hang lean 60", "side lean 45", "reach lean 30"):
+        h = holds[lab]
+        out.append({"name": lab, "total": {"fe": h["frac"] * flex}, "loads": {"fe": h["M"]},
+                    "source": f"round 3 hold (springlib.hold_cases): {h['frac']:.4f} of the V1 forward range, its own moment profile"})
+    rom = json.loads((Path(root) / sm.ROM).read_text(encoding="utf-8"))
+    reg = rom["walking"]["in_vivo"]["regions"]
+    w = {ax: reg["lower_thoracic"][ax]["each_way_if_symmetric_deg"] + reg["lumbar"][ax]["each_way_if_symmetric_deg"] for ax in ("fe", "lb", "ar")}
+    out.append({"name": "walking peak", "total": {"fe": w["fe"], "lb": w["lb"], "ar": w["ar"]},
+                "source": "rom.json walking.in_vivo (Crosbie 1997): lower thoracic + lumbar each way if symmetric, all three at once [design]"})
+    for p in out:
+        p.setdefault("loads", None)
+        p.setdefault("source", "the brief's pose table")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------- skin
+
+def _skin_module(root):
+    """tools/envelope/skin.py (the skin build and its linear blend skinning, spine_lbs)."""
+    p = str(Path(root) / "tools")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    from envelope import skin as sk
+    return sk
+
+
+def transforms(bones: list, X: dict) -> list:
+    """The bone transforms in the skin file's bone order."""
+    return [X[n] for n in bones]
+
+
+def regions(model: dict, rest: np.ndarray, measured: np.ndarray) -> dict:
+    """{back, waist, front}: boolean masks over the rest vertices (the rule in the module docstring)."""
+    lv = model["levels"]
+    cen = np.array([L["machine"]["pivot_mm"] if L["machine"]["kind"] == "pivot" else L["centre_mm"] for L in lv])
+    order = np.argsort(cen[:, 1])
+    y, x, z = cen[order, 1], cen[order, 0], cen[order, 2]
+    xp = np.interp(rest[:, 1], y, x)
+    zp = np.interp(rest[:, 1], y, z)
+    by = {L["name"]: L["centre_mm"][1] for L in lv}
+    band = (rest[:, 1] >= by["L5/S1"]) & (rest[:, 1] <= by["T12/L1"])
+    ang = np.degrees(np.abs(np.arctan2(rest[:, 2] - zp, rest[:, 0] - xp)))
+    waist = measured & band & (ang >= WAIST_SECTOR[0]) & (ang <= WAIST_SECTOR[1])
+    back = measured & (rest[:, 0] < xp) & ~waist
+    front = measured & (rest[:, 0] >= xp) & ~waist
+    return {"back": back, "waist": waist, "front": front}
+
+
+def displacement(A: np.ndarray, B: np.ndarray, masks: dict) -> dict:
+    """{region: {max_mm, p95_mm, vertices}} of |A - B| per vertex."""
+    d = np.linalg.norm(A - B, axis=1)
+    out = {}
+    for k, m in masks.items():
+        out[k] = {"max_mm": float(d[m].max()) if m.any() else 0.0, "p95_mm": float(np.percentile(d[m], 95)) if m.any() else 0.0,
+                  "vertices": int(m.sum())}
+    return out
+
+
+def spinous_step(model: dict, X: dict, level: str = sm.TWIST_LEVEL) -> float:
+    """Change from rest of the upper vertebra's spinous tip offset from the lower's, along the lower's posed ml axis (mm; + = right)."""
+    up, lo = sm.upper_lower(level)
+    tips = {v["name"]: np.array(v["spinous_tip_mm"]) for v in model["vertebrae"]}
+    ml = np.array(next(L for L in model["levels"] if L["name"] == level)["frame"]["ml"])
+    rest = (tips[up] - tips[lo]) @ ml
+    now = (sm.apply(X[up], tips[up][None])[0] - sm.apply(X[lo], tips[lo][None])[0]) @ (X[lo][:3, :3] @ ml)
+    return float(now - rest)
+
+
+def chest_top(model: dict, X: dict) -> np.ndarray:
+    c = np.array(model["vertebrae"][0]["body_centre_mm"])
+    return sm.apply(X["T1"], c[None])[0]
+
+
+def g6(model: dict, Xa: dict, Xb: dict, Va: np.ndarray, Vb: np.ndarray, masks: dict) -> dict:
+    """The G6 numbers of pose a against pose b: skin displacement per region, the chest-top difference (T1's body centre) and the change in
+    the T8/9 spinous step (a's minus b's)."""
+    ca, cb = chest_top(model, Xa), chest_top(model, Xb)
+    return {"skin": displacement(Va, Vb, masks), "chest_top_mm": float(np.linalg.norm(ca - cb)), "chest_top_vector_mm": ca - cb,
+            "spinous_step_t8_t9_mm": spinous_step(model, Xa) - spinous_step(model, Xb)}
+
+
+# ------------------------------------------------------------------------------------------------------------------------- voxels (G7)
+
+class Solids:
+    """Each vertebra T1 .. L5 and the pelvis voxelised once at rest (0.5 mm, meshlib.voxelize's majority ray parity, read-only import)."""
+
+    def __init__(self, root=sm.REPO):
+        _, _, _, ml = sm.r3_import(root)
+        root = Path(root)
+        spine = ml.read_obj(root / "cad/workbench/mesh/ribcage/freyja-ribcage-spine.obj")
+        spine.update(ml.read_obj(root / "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj"))
+        pel = ml.read_obj(root / "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj")
+        meshes = {}
+        for v in sm.VERTEBRAE:
+            n = int(v[1:])
+            key = f"{ORD[n - 1]}_{'thoracic' if v[0] == 'T' else 'lumbar'}_vertebra"
+            meshes[v] = spine[key]
+        meshes[sm.BASE] = pel[SACRUM]                    # the L5-pelvis overlap is at the sacrum; the hip bones are not voxelised
+        self.grid, self.centres = {}, {}
+        for k, (V, F) in meshes.items():
+            i0 = np.floor(V.min(0) / VOXEL_MM).astype(int) - 2
+            i1 = np.ceil(V.max(0) / VOXEL_MM).astype(int) + 2
+            occ = ml.voxelize(V, F, i0 * VOXEL_MM, tuple(i1 - i0), VOXEL_MM)
+            self.grid[k] = (i0, occ)
+            self.centres[k] = (np.argwhere(occ) + i0 + 0.5) * VOXEL_MM
+
+    def inside(self, bone: str, P: np.ndarray) -> np.ndarray:
+        i0, occ = self.grid[bone]
+        idx = np.floor(P / VOXEL_MM).astype(int) - i0
+        ok = np.all((idx >= 0) & (idx < np.array(occ.shape)), axis=1)
+        out = np.zeros(len(P), bool)
+        j = idx[ok]
+        out[ok] = occ[j[:, 0], j[:, 1], j[:, 2]]
+        return out
+
+    def neighbour_overlap(self, X: dict) -> dict:
+        """{'U-L': mm3}: the upper bone's voxel centres taken into the lower's rest frame and counted inside the lower."""
+        out = {}
+        for level in sm.LEVELS:
+            up, lo = sm.upper_lower(level)
+            rel = np.linalg.inv(X[lo]) @ X[up]
+            out[f"{up}-{lo}"] = float(self.inside(lo, sm.apply(rel, self.centres[up])).sum() * VOXEL_MM ** 3)
+        return out
+
+    def marker_overlap(self, X: dict, marker: dict) -> dict:
+        """{bone: mm3} of each bone's posed voxels inside the posed housing marker (upper parts ride T8, the shaft T9), nonzero only."""
+        out = {}
+        for bone, C in self.centres.items():
+            P = sm.apply(X[bone], C)
+            hit = np.zeros(len(P), bool)
+            for p in marker["parts"]:
+                Xp = X[marker["upper"]] if p["piece"] == "upper" else X[marker["lower"]]
+                O = sm.apply(Xp, np.array(marker["O"])[None])[0]
+                u = Xp[:3, :3] @ np.array(marker["u"])
+                d = P - O
+                s = d @ u
+                r = np.linalg.norm(d - np.outer(s, u), axis=1)
+                hit |= (s >= p["s0"]) & (s <= p["s1"]) & (r >= p["r_in"]) & (r <= p["r_out"])
+            v = float(hit.sum() * VOXEL_MM ** 3)
+            if v:
+                out[bone] = v
+        return out
+
+
+SACRUM = "sacrum_(NIH_3D_female)"
+ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+
+
+# ------------------------------------------------------------------------------------------------------------------------- the housing (G7b)
+
+MESH_DIRS = ["cad/workbench/mesh/ribcage", "cad/workbench/mesh/skeleton", "cad/workbench/mesh"]
+OPTION_6805 = "B1-6805x2-s45"
+OPTION_6905 = "B1-6905x2-s45"
+G7B_RIBS = [f"{s}{k}" for k in (9, 10, 11, 12) for s in ("L", "R")]
+
+
+class _MeshDir:
+    """Stands in for twist_fit.MESH (round 3's gitignored inputs/meshes, absent here): `/ name` and `glob` resolve into the workbench's mesh
+    folders, which hold the same files (twist_fit.json's inputs_sha12 match them)."""
+
+    def __init__(self, root):
+        self.dirs = [Path(root) / d for d in MESH_DIRS]
+
+    def __truediv__(self, name):
+        for d in self.dirs:
+            if (d / name).exists():
+                return d / name
+        return self.dirs[0] / name
+
+    def exists(self):
+        return True
+
+    def glob(self, pattern):
+        return sorted(p for d in self.dirs for p in d.glob(pattern))
+
+
+def option_6905(o6805: dict) -> dict:
+    """The recommended 6805 pair with each bearing a 6905 (25 x 42 x 9) at the same centres (45 mm apart): sleeve OD + 5 mm (the bearing's OD
+    grows 5 mm, the wall stays), shaft unchanged."""
+    o = json.loads(json.dumps(o6805))
+    o["id"] = OPTION_6905
+    for b in o["bearings"]:
+        b.update({"designation": "6905", "od_mm": 42, "width_mm": 9})
+    o["sleeve_od_mm"] = o6805["sleeve_od_mm"] + 5.0
+    return o
+
+
+def housing_fit(root=sm.REPO) -> dict:
+    """G7b: the 6805 and 6905 housings at T8/9 on twist_fit's own measures (read-only import): canal intrusion per part, the least clearance
+    of each part to ribs 9 to 12, to the T8 and T9 spinous processes (their bone behind the lamina's back face) and to the skin. The parts
+    are coaxial with the twist axis, so every bone clearance is the same at any twist angle; the skin is measured on the rest mesh here and
+    on the skinned mesh per pose."""
+    import sys
+    S, B, L2, ml = sm.r3_import(root)
+    sys.path.insert(0, str(Path(root) / sm.R3_SCRIPTS))
+    import twist_fit as TF
+    TF.MESH = _MeshDir(root)
+    geo = TF.Geo()
+    lev = sm.TWIST_LEVEL
+    des = json.loads((Path(root) / sm.R3 / "data/twist_design.json").read_text(encoding="utf-8"))["levels"][lev]
+    rec = json.loads((Path(root) / sm.TWIST).read_text(encoding="utf-8"))["recommended"]
+    L = dict(des, axis_point_mm=rec["axis_point_mm"], axis_dir=rec["axis_dir"])
+    ax = TF.axis_of(geo, lev, L)
+    o5 = next(o for o in des["options"] if o["id"] == OPTION_6805)
+    opts = {OPTION_6805: o5, OPTION_6905: option_6905(o5)}
+    allp = [p for o in opts.values() for p in TF.parts_of(o)]
+    prof = TF.outline_profiles(geo, ax, min(p["s0"] for p in allp) - 1, max(p["s1"] for p in allp) + 1)
+    lam = {k: geo.lv[lev]["local"]["canal"][k]["lamina_back_ap_mm"] for k in ("upper", "lower")}
+    out = {"axis_point_mm": [float(c) for c in ax.O], "axis_dir": [float(c) for c in ax.u], "options": {}}
+    for oid, o in opts.items():
+        parts = TF.parts_of(o)
+        rib, per_part = TF.rib_clearance(geo, ax, parts, per_part=True)
+        row = {"parts": parts, "canal_intrusion_mm": {}, "ribs_9_12_mm": {}, "spinous_mm": {}, "skin_rest_mm": None}
+        for p in parts:
+            row["canal_intrusion_mm"][p["name"]] = TF.departure(prof, p).get("canal_intrusion_mm")
+        for k in G7B_RIBS:
+            s, r = ax.sr(geo.rs[k])
+            row["ribs_9_12_mm"][k] = float(min(ml.cyl_sdist(s, r, p["s0"], p["s1"], 0.0, p["r_out"]).min() for p in parts))
+        for v, piece in ((sm.upper_lower(lev)[0], "upper"), (sm.upper_lower(lev)[1], "lower")):
+            P = geo.vs[v]
+            spin = P[geo.local(lev, P)[:, 0] < lam[piece]]
+            s, r = ax.sr(spin)
+            row["spinous_mm"][v] = float(min(ml.cyl_sdist(s, r, p["s0"], p["s1"], 0.0, p["r_out"]).min() for p in parts))
+        sk = TF.skin_check(geo, ax, parts)
+        row["skin_rest_mm"] = {"min_to_skin_mm": sk["min_to_skin_mm"], "min_to_back_skin_mm": sk["min_to_back_skin_mm"]}
+        out["options"][oid] = row
+    return out
+
+
+def marker_of(fit: dict, option: str = OPTION_6905) -> dict:
+    """The housing marker for G7's overlap and the page: the option's parts on the twist axis, upper parts on T8, the shaft on T9."""
+    up, lo = sm.upper_lower(sm.TWIST_LEVEL)
+    return {"option": option, "O": fit["axis_point_mm"], "u": fit["axis_dir"], "upper": up, "lower": lo,
+            "parts": [{k: p[k] for k in ("name", "role", "piece", "s0", "s1", "r_in", "r_out")} for p in fit["options"][option]["parts"]]}
+
+
+def skin_to_marker(marker: dict, X: dict, V: np.ndarray) -> float:
+    """Least signed distance (mm) from the posed housing marker's outer cylinders to the posed skin vertices (negative = through the skin)."""
+    best = math.inf
+    for p in marker["parts"]:
+        Xp = X[marker["upper"]] if p["piece"] == "upper" else X[marker["lower"]]
+        O = sm.apply(Xp, np.array(marker["O"])[None])[0]
+        u = Xp[:3, :3] @ np.array(marker["u"])
+        d = V - O
+        s = d @ u
+        r = np.linalg.norm(d - np.outer(s, u), axis=1)
+        # distance to a solid cylinder r <= r_out, s0 <= s <= s1
+        dr, ds = r - p["r_out"], np.maximum(p["s0"] - s, s - p["s1"])
+        out = np.where((dr <= 0) & (ds <= 0), np.maximum(dr, ds), np.hypot(np.maximum(dr, 0), np.maximum(ds, 0)))
+        best = min(best, float(out.min()))
+    return best
+
+
+# ------------------------------------------------------------------------------------------------------------------------- the table
+
+def ideal_angles(model: dict, mach: dict) -> dict:
+    """The machine with round 3's ideal sharing: each pivot axis's reached total spread by moving_column shares; twist as the machine's."""
+    out = {L: {"fe": 0.0, "lb": 0.0, "ar": mach[L]["ar"]} for L in mach}
+    lv = {L["name"]: L for L in model["levels"]}
+    for ax in ("fe", "lb"):
+        tot = sum(mach[L][ax] for L in sm.PIVOTS)
+        for L in sm.PIVOTS:
+            sh = lv[L]["machine"]["moving_column_shares"]
+            out[L][ax] = tot * (sh["lb"] if ax == "lb" else (sh["flex"] if tot >= 0 else sh["ext"]))
+    return out
+
+
+def _r(x, nd=4):
+    if isinstance(x, dict):
+        return {k: _r(v, nd) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_r(v, nd) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return round(float(x), nd) + 0.0
+    if isinstance(x, np.ndarray):
+        return _r(x.tolist(), nd)
+    return x
+
+
+class Scene:
+    """Everything a pose needs once: the model, the skin's rest vertices and weights, the regions, the solids, the housing marker."""
+
+    def __init__(self, root=sm.REPO, solids=True, fit=None):
+        root = Path(root)
+        sk = self.sk = _skin_module(root)
+        self.root = root
+        self.model = sm.load(root)
+        sd = json.loads((root / SKIN).read_text(encoding="utf-8"))
+        self.bones = sd["bones"]
+        k = sd["influences"]
+        self.index = np.array(sd["skin_index"], int).reshape(-1, k)
+        self.weight = np.array(sd["skin_weight"], float).reshape(-1, k)
+        self.rest = sk.workbench_mesh(root / BODY)
+        weights = json.loads((root / WEIGHTS).read_text(encoding="utf-8"))["weights"]
+        bodies = sk.model_bodies(root / MODEL_XML)
+        W, _ = sk.body_weights(weights, sk.bone_bodies(sk.load_map(root / SKIN_MAP)), bodies)
+        dom = np.array(bodies)[np.argmax(W, 1)]
+        self.measured = np.isin(dom, ("abdomen", "thorax"))
+        self.masks = regions(self.model, self.rest, self.measured)
+        self.solids = Solids(root) if solids else None
+        self.fit = fit
+        self.marker = marker_of(fit) if fit else None
+
+    def skin_of(self, X: dict) -> np.ndarray:
+        return self.sk.spine_lbs(self.rest, self.index, self.weight, transforms(self.bones, X))
+
+
+def evaluate(scene: Scene, pose: dict) -> dict:
+    m = scene.model
+    lvn = sm.LEVELS
+    row = {"name": pose["name"], "total_deg": {a: float(pose["total"].get(a, 0.0)) for a in sm.AXES}, "source": pose["source"],
+           "loads": pose.get("loads")}
+    mach, info = smc.machine_angles(m, pose["total"], pose.get("loads"), scene.root)
+    Xm = sm.pose_machine(m, mach)
+    Vm = scene.skin_of(Xm)
+    row["machine"] = {"angles_deg": {L: mach[L] for L in lvn}, "reached_total_deg": {a: sum(mach[L][a] for L in lvn) for a in sm.AXES},
+                      "reachable": {a: info[a]["reachable"] for a in ("fe", "lb")},
+                      "reach_limit_deg": {a: info[a]["reach_deg"] for a in ("fe", "lb")},
+                      "on_stop": {a: [L for L in sm.PIVOTS if _on_stop(m, L, a, mach[L][a])] for a in ("fe", "lb")},
+                      "chest_top_mm": chest_top(m, Xm), "spinous_step_t8_t9_mm": spinous_step(m, Xm)}
+    row["round3_2d"] = round3_metrics(m, mach, scene.root)
+    idl = ideal_angles(m, mach)
+    Xi = sm.pose_machine(m, idl)
+    row["sharing_only"] = {"what": "machine against the machine with moving_column shares at its own totals (the 2D page's overlay)",
+                           "skin": displacement(Vm, scene.skin_of(Xi), scene.masks),
+                           "chest_top_mm": float(np.linalg.norm(chest_top(m, Xm) - chest_top(m, Xi)))}
+    try:
+        hum, Xh = sm.pose_human(m, pose["total"])
+        row["human"] = {"angles_deg": hum, "chest_top_mm": chest_top(m, Xh), "spinous_step_t8_t9_mm": spinous_step(m, Xh), "refused": None}
+        compare, Xc = "human", Xh
+    except sm.RangeRefused as e:
+        lim = {a: (math.copysign(min(abs(v), _limit(m, a, v)), v) if v else 0.0) for a, v in pose["total"].items()}
+        hum, Xc = sm.pose_human(m, lim)
+        row["human"] = {"refused": str(e), "angles_deg": None, "compared_at_total_deg": lim, "chest_top_mm": chest_top(m, Xc),
+                        "spinous_step_t8_t9_mm": spinous_step(m, Xc)}
+        compare = "human at its largest total"
+    Vh = scene.skin_of(Xc)
+    row["difference"] = dict(g6(m, Xm, Xc, Vm, Vh, scene.masks), against=compare)
+    row["back_over_display_mm"] = bool(row["difference"]["skin"]["back"]["max_mm"] > DISPLAY_MM)
+    if scene.solids is not None:
+        row["overlap_mm3"] = {"machine": scene.solids.neighbour_overlap(Xm), "human": scene.solids.neighbour_overlap(Xc)}
+        if scene.marker:
+            row["overlap_mm3"]["housing_marker_machine"] = scene.solids.marker_overlap(Xm, scene.marker)
+    if scene.marker:
+        row["housing_to_skin_mm"] = skin_to_marker(scene.marker, Xm, Vm)
+    return row
+
+
+def round3_metrics(m: dict, mach: dict, root) -> dict:
+    """Round 3's own 2D shape numbers for the machine's angles (springlib.shape_metrics on round 2's chord points): the redistribution
+    against the ideal sharing and the column top's shift, on both of round 3's bases (in vivo, rom.json moving_column; v1, the V1 ranges'
+    own shares, memo 124's headline basis). The bridge from this 3D model to memo 124's 14.0 deg / 37.2 mm."""
+    S, _, _, _ = sm.r3_import(root)
+    sh = S.load_shares()
+    rng = sh["ranges_deg"]
+    out = {}
+    for ax, sax in (("fe", "fe"), ("lb", "lat")):
+        th = np.radians([mach[L][ax] for L in sm.PIVOTS])
+        tot = float(np.degrees(th.sum()))
+        if abs(tot) < 1e-9:
+            key = "lb" if ax == "lb" else "flex"
+        else:
+            key = "lb" if ax == "lb" else ("flex" if tot >= 0 else "ext")
+        row = {}
+        for basis, share in (("invivo", sh["shares"][key]), ("v1", [x / sum(rng[key]) for x in rng[key]])):
+            mm = S.shape_metrics(th, share, sax, sm.PIVOTS)
+            row[basis] = {"redistribution_deg": mm["redistribution_deg"], "column_top_shift_mm": mm["chest_shift_mm"]}
+        out[ax] = row
+    return out
+
+
+def _limit(m, axis, v):
+    key = ("flex" if v > 0 else "ext") if axis == "fe" else axis
+    return m["human"]["limits_deg"][key]["largest_total"]
+
+
+def _on_stop(m, L, axis, a, tol=1e-3):
+    st = next(x for x in m["levels"] if x["name"] == L)["machine"]["stops_deg"]
+    lim = st["lb"] if axis == "lb" else (st["flex"] if a > 0 else st["ext"])
+    return abs(abs(a) - lim) <= tol
+
+
+def build(root=sm.REPO, fit=None, solids=True) -> dict:
+    root = Path(root)
+    fit = fit if fit is not None else housing_fit(root)
+    scene = Scene(root, solids=solids, fit=fit)
+    rows = [evaluate(scene, p) for p in poses(scene.model, root)]
+    rest_X = sm.chain(scene.model, {})
+    rest = {"overlap_mm3": scene.solids.neighbour_overlap(rest_X) if scene.solids else None,
+            "housing_marker_mm3": scene.solids.marker_overlap(rest_X, scene.marker) if scene.solids else None}
+    files = list(scene.model["input_files"]) + [sm.OUT, SKIN, BODY, SKIN_MAP, WEIGHTS, MODEL_XML, sm.TWIST, f"{sm.R3}/data/twist_design.json", f"{sm.R3_SCRIPTS}/twist_fit.py",
+             "cad/workbench/mesh/ribcage/freyja-ribcage-spine.obj", "cad/workbench/mesh/ribcage/freyja-ribcage-ribs.obj",
+             "cad/workbench/mesh/ribcage/freyja-ribcage-cartilage.obj", "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj",
+             "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj", "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj"]
+    input_files = {k: sm._sha12(root / k) for k in sorted(set(files))}
+    inputs = hashlib.sha256("".join(f"{k} {v}\n" for k, v in input_files.items()).encode()).hexdigest()[:12]
+    return _r({"schema": SCHEMA, "generated_by": "tools/skeleton/spine_diff.py (fy skeleton spine-diff)", "inputs": f"sha256:{inputs}",
+               "input_files": input_files, "display_threshold_back_mm": DISPLAY_MM,
+               "regions": {k: int(v.sum()) for k, v in scene.masks.items()},
+               "regions_vertices": {k: np.flatnonzero(v).tolist() for k, v in scene.masks.items()}, "rest": rest,
+               "housing": {"fit": {k: v for k, v in fit.items()}, "marker": scene.marker}, "poses": rows})
+
+
+def dumps(doc: dict) -> str:
+    return json.dumps(doc, sort_keys=True, indent=1) + "\n"
+
+
+def run(root=sm.REPO, check=False, out=print) -> int:
+    root = Path(root)
+    target = root / OUT
+    if check:
+        return sm.check_file(OUT, "spine-diff", root, out)
+    text = dumps(build(root))
+    old = target.read_text(encoding="utf-8") if target.exists() else None
+    if old != text:
+        target.write_text(text, encoding="utf-8", newline="\n")
+    doc = json.loads(text)
+    over = [r["name"] for r in doc["poses"] if r["back_over_display_mm"]]
+    out(f"spine diff: {len(doc['poses'])} poses; back over {DISPLAY_MM:g} mm at {len(over)}: {', '.join(over) or 'none'}; "
+        f"{OUT} {'unchanged' if old == text else 'written'}")
+    return 0
