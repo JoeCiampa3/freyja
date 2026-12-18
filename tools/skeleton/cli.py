@@ -7,7 +7,11 @@
                              and exits 1 naming the inputs that moved or are absent
     spine-diff [--check]     write data/skeleton/spine_diff.json (T4: the pose table, human against machine: per-level angles, the skin
                              difference per region, chest top, T8/9 spinous step, bone overlaps and the 6905 twist housing's
-                             clearances); reads the gitignored fitted meshes and round 3's twist_fit read-only
+                             clearances; spine-diff/3, memo 130c: the surface distance, the matched-chest fit and the silhouette gaps,
+                             per spring set and for the ideal-sharing machine); reads the gitignored fitted meshes and round 3's
+                             twist_fit read-only
+    spine-outlines --out DIR write outline-side.png and outline-behind.png into DIR (memo 130c): the trunk outlines of human and machine
+                             drawn over each other at six poses, per spring set (none, stock, balanced) and with ideal sharing
 """
 from __future__ import annotations
 
@@ -25,6 +29,9 @@ def _parser() -> argparse.ArgumentParser:
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("spine-model", parents=[common], help="the spine model")
     sub.add_parser("spine-diff", parents=[common], help="the pose table: human against machine")
+    so = sub.add_parser("spine-outlines", help="the outline overlays (memo 130c)")
+    so.add_argument("--root", help="a repo-shaped directory (default: the repo root)")
+    so.add_argument("--out", required=True, help="the directory to write the two PNGs into")
     return ap
 
 
@@ -44,4 +51,7 @@ def main(argv=None, default_root=None, out=print) -> int:
     if args.command == "spine-diff":
         from . import spine_diff
         return spine_diff.run(root, check=args.check, out=out)
+    if args.command == "spine-outlines":
+        from . import spine_diff
+        return spine_diff.outline_sheets(root, Path(args.out), out=out)
     return 2

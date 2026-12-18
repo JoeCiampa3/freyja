@@ -1,8 +1,10 @@
 """Spine-model brief 1, T4: the pose table (`data/skeleton/spine_diff.json`, `fy skeleton spine-diff`). G6 (the difference numbers, checked
 on a hand-built two-level case with a closed-form answer), G7 and G7b (reported, not pass/fail: present and well formed), G8 (determinism
 and staleness). Every machine number comes once per spring set (memo 130, Joe's decision 2): the pose's own keys are the 'off' set, the
-brief's machine; `springs` holds round 3's other presets, each checked against its solver and against round 3's spring_set.json. The fitted
-meshes are gitignored: the tests that rebuild from them skip where they are absent."""
+brief's machine; `springs` holds round 3's other presets, each checked against its solver and against round 3's spring_set.json. spine-diff/3
+(memo 130c): the shape measures (surface, matched chest, silhouette) in every set and for the ideal-sharing machine, with memo 130's and
+130b's numbers pinned unchanged; the measures themselves are checked on closed forms in test_spine_shape.py. The fitted meshes are
+gitignored: the tests that rebuild from them skip where they are absent."""
 from __future__ import annotations
 
 import json
@@ -115,7 +117,7 @@ def test_g6_the_spinous_step_at_t8_9_is_the_tip_swing_across_t9s_side_axis():
 # -- the table
 
 def test_the_file_has_its_banner_and_the_briefs_pose_table(doc):
-    assert doc["schema"] == sd.SCHEMA == "spine-diff/2"
+    assert doc["schema"] == sd.SCHEMA == "spine-diff/3"
     assert doc["generated_by"].startswith("tools/skeleton/spine_diff.py")
     assert doc["inputs"].startswith("sha256:")
     assert [p["name"] for p in doc["poses"]] == POSES
@@ -148,7 +150,10 @@ def test_the_machine_angles_in_the_file_are_the_round_3_solvers(doc, model):
                 assert p["machine"]["angles_deg"][L][a] == pytest.approx(ang[L][a], abs=1e-3), (p["name"], L, a)
 
 
-MACHINE_KEYS = {"machine", "round3_2d", "sharing_only", "difference", "back_over_display_mm", "overlap_mm3", "housing_to_skin_mm"}
+MACHINE_KEYS = {"machine", "round3_2d", "sharing_only", "difference", "back_over_display_mm", "overlap_mm3", "housing_to_skin_mm",
+                "surface", "matched_chest", "silhouette"}
+SHAPE_KEYS = {"surface", "matched_chest", "silhouette"}
+REGIONS = ("back", "waist", "front")
 
 
 def test_every_pose_carries_each_spring_set_with_the_same_numbers(doc):
@@ -167,6 +172,111 @@ def test_every_pose_carries_each_spring_set_with_the_same_numbers(doc):
                 assert 0.0 <= s["p95_mm"] <= s["max_mm"], (p["name"], k, r)
             assert b["back_over_display_mm"] == (b["difference"]["skin"]["back"]["max_mm"] > 3.0)
             assert set(b["overlap_mm3"]) == {"machine", "housing_marker_machine"}
+
+
+# memo 130b's table: back max, machine against human, and in brackets the sharing-only part, per set (off, stock, couple, ring); memo 130's
+# last column: the ideal-sharing machine against the human. Printed to 0.1 mm, so held to half of that.
+MEMO_130B = {
+    "upright": [(25.5, 25.5), (5.9, 5.9), (0.0, 0.0), (0.0, 0.0)],
+    "forward 20": [(49.8, 29.7), (51.9, 31.6), (29.5, 8.8), (29.4, 8.8)],
+    "forward 40": [(98.4, 58.1), (85.1, 44.3), (58.8, 17.7), (58.8, 17.7)],
+    "forward 60": [(71.4, 25.4), (71.2, 24.9), (71.2, 25.0), (71.2, 24.9)],
+    "extension 15": [(22.2, 9.4), (34.3, 15.5), (27.2, 8.3), (27.1, 8.3)],
+    "side 15 right": [(42.0, 36.8), (22.5, 9.3), (20.3, 5.4), (18.9, 2.5)],
+    "side 15 left": [(29.8, 30.3), (22.8, 9.0), (20.3, 5.4), (18.9, 2.5)],
+    "side 30 right": [(45.0, 32.0), (39.2, 8.6), (36.9, 4.6), (37.8, 5.5)],
+    "side 30 left": [(44.9, 31.0), (39.6, 8.2), (36.9, 4.6), (37.9, 5.5)],
+    "twist 10 left": [(33.8, 25.4), (13.6, 5.9), (10.4, 0.0), (10.4, 0.0)],
+    "twist 10 right": [(34.3, 25.6), (13.2, 5.9), (10.4, 0.0), (10.4, 0.0)],
+    "twist 20 left": [(43.6, 25.1), (23.8, 5.9), (20.9, 0.0), (20.9, 0.0)],
+    "twist 20 right": [(44.5, 25.6), (23.4, 5.9), (21.0, 0.0), (21.0, 0.0)],
+    "twist 30.9 left": [(54.1, 24.9), (36.3, 5.9), (36.9, 0.0), (36.9, 0.0)],
+    "twist 30.9 right": [(59.9, 25.6), (36.9, 5.9), (36.6, 0.0), (36.6, 0.0)],
+    "hang lean 30": [(77.2, 58.3), (55.6, 36.3), (39.0, 19.5), (38.7, 19.2)],
+    "hang lean 60": [(97.7, 59.4), (83.9, 45.1), (72.1, 33.1), (72.0, 33.0)],
+    "side lean 45": [(90.7, 62.2), (70.7, 41.6), (57.0, 27.7), (56.6, 27.4)],
+    "reach lean 30": [(77.2, 58.3), (53.9, 34.6), (35.9, 16.3), (35.3, 15.8)],
+    "walking peak": [(41.5, 38.2), (13.5, 6.9), (12.3, 5.8), (10.5, 2.3)],
+}
+MEMO_130_IDEAL = {"upright": 0.0, "forward 20": 20.7, "forward 40": 41.3, "forward 60": 46.3, "extension 15": 19.0, "side 15 right": 17.3,
+                  "side 15 left": 17.3, "side 30 right": 34.6, "side 30 left": 34.6, "twist 10 left": 10.4, "twist 10 right": 10.4,
+                  "twist 20 left": 20.9, "twist 20 right": 21.0, "twist 30.9 left": 36.9, "twist 30.9 right": 36.6, "hang lean 30": 19.7,
+                  "hang lean 60": 39.3, "side lean 45": 29.6, "reach lean 30": 19.7, "walking peak": 9.5}
+
+
+def _blocks(p):
+    """(set, block) for every spring set of a pose, the default first."""
+    return [("off", p)] + [(k, p["springs"][k]) for k in smc.SETS[1:]]
+
+
+def test_memo_130_and_130b_numbers_are_reproduced_unchanged(doc):
+    assert set(MEMO_130B) == set(POSES) == set(MEMO_130_IDEAL)
+    for p in doc["poses"]:
+        for (k, b), (tot, share) in zip(_blocks(p), MEMO_130B[p["name"]]):
+            assert b["difference"]["skin"]["back"]["max_mm"] == pytest.approx(tot, abs=0.05), (p["name"], k)
+            assert b["sharing_only"]["skin"]["back"]["max_mm"] == pytest.approx(share, abs=0.05), (p["name"], k)
+        assert p["ideal"]["difference"]["skin"]["back"]["max_mm"] == pytest.approx(MEMO_130_IDEAL[p["name"]], abs=0.05), p["name"]
+
+
+def test_every_set_reaches_the_same_totals_so_one_ideal_machine_serves_them_all(doc, model):
+    lv = {L["name"]: L for L in model["levels"]}
+    for p in doc["poses"]:
+        tot = p["machine"]["reached_total_deg"]
+        for k, b in _blocks(p):
+            assert b["machine"]["reached_total_deg"] == tot, (p["name"], k)
+        idl = p["ideal"]["angles_deg"]
+        for a in ("fe", "lb"):
+            assert sum(idl[L][a] for L in sm.PIVOTS) == pytest.approx(tot[a], abs=1e-3), (p["name"], a)
+            assert all(idl[L][a] == 0.0 for L in sm.LEVELS if L not in sm.PIVOTS)
+        assert idl["T8/9"]["ar"] == p["machine"]["angles_deg"]["T8/9"]["ar"]
+        sh = lv["T9/10"]["machine"]["moving_column_shares"]
+        if tot["lb"]:
+            assert idl["T9/10"]["lb"] == pytest.approx(tot["lb"] * sh["lb"], abs=1e-3)
+
+
+def _shape_blocks(p):
+    return _blocks(p) + [("ideal", p["ideal"])]
+
+
+def test_every_set_and_the_ideal_machine_carry_the_three_shape_measures(doc):
+    assert doc["measures"]["silhouette"]["pixel_mm"] == 0.25 and doc["measures"]["silhouette"]["curve_step_mm"] == 1.0
+    assert doc["trunk"]["thorax_vertices"] > 1000 and doc["trunk"]["cut_vertices"] > 0
+    for p in doc["poses"]:
+        assert set(p["ideal"]) >= SHAPE_KEYS | {"angles_deg", "difference", "back_over_display_mm"}, p["name"]
+        for k, b in _shape_blocks(p):
+            assert SHAPE_KEYS <= set(b), (p["name"], k)
+            for way in ("machine_to_human", "human_to_machine"):
+                for r in REGIONS:
+                    s = b["surface"][way][r]
+                    assert 0.0 <= s["p95_mm"] <= s["max_mm"], (p["name"], k, way, r)
+                    assert s["vertices"] == doc["regions"][r]
+            mc = b["matched_chest"]
+            assert set(mc["transform"]) == {"shift_mm", "shift_norm_mm", "rotation_deg", "rotation_vector_deg"}
+            assert set(mc["skin"]) == set(REGIONS) and set(mc["surface"]) == {"machine_to_human", "human_to_machine"}
+            for v in ("side", "behind"):
+                s = b["silhouette"][v]
+                assert s["gap_mm"] == max(s["machine_to_human_mm"], s["human_to_machine_mm"]) >= 0.0, (p["name"], k, v)
+                assert min(s["points"]) > 100, (p["name"], k, v)
+
+
+def test_surface_distance_never_exceeds_the_vertex_metric(doc):
+    """The human vertex a machine vertex is compared with lies on the human's surface, so the nearest point is at most as far (file
+    rounding, 1e-4 mm, allowed)."""
+    for p in doc["poses"]:
+        for k, b in _shape_blocks(p):
+            for r in REGIONS:
+                assert b["surface"]["machine_to_human"][r]["max_mm"] <= b["difference"]["skin"][r]["max_mm"] + 2e-4, (p["name"], k, r)
+                assert b["matched_chest"]["surface"]["machine_to_human"][r]["max_mm"] <= b["matched_chest"]["skin"][r]["max_mm"] + 2e-4
+
+
+def test_the_matched_chest_fit_lowers_the_thorax_rms_and_upright_with_balanced_springs_needs_none(doc):
+    for p in doc["poses"]:
+        for k, b in _shape_blocks(p):
+            rms = b["matched_chest"]["thorax_rms_mm"]
+            assert rms["after"] <= rms["before"] + 1e-4, (p["name"], k)
+    up = next(p for p in doc["poses"] if p["name"] == "upright")
+    for b in (up["springs"]["couple"], up["ideal"]):
+        assert b["matched_chest"]["transform"]["shift_norm_mm"] <= 1e-3 and b["matched_chest"]["transform"]["rotation_deg"] <= 1e-3
 
 
 def test_each_spring_sets_angles_in_the_file_are_the_round_3_solvers(doc, model):
@@ -333,6 +443,19 @@ def test_g8_every_round_2_and_3_file_the_builds_read_or_import_is_hashed(doc, tm
     assert len(read) >= 15, read
     hashed = set(sm.load(ROOT)["input_files"]) | set(doc["input_files"])
     assert [f for f in read if f not in hashed] == []
+
+
+def test_fy_skeleton_spine_outlines_draws_the_side_and_behind_overlays(tmp_path):
+    from skeleton import cli
+    from skeleton import spine_shape as ss
+    said = []
+    assert cli.main(["spine-outlines", "--out", str(tmp_path)], default_root=ROOT, out=said.append) == 0
+    assert ss.FIGURE_POSES == ["forward 20", "forward 40", "side 30 right", "twist 20 left", "hang lean 60", "walking peak"]
+    assert ss.FIGURE_SETS == ["off", "stock", "couple", "ideal"]
+    for v in ("side", "behind"):
+        p = tmp_path / f"outline-{v}.png"
+        assert p.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and p.stat().st_size > 20_000
+    assert "outline-side.png" in said[-1]
 
 
 def test_fy_skeleton_spine_diff_check_is_wired():

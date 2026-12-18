@@ -1,6 +1,6 @@
 """The pose table (spine-model brief 1, T4): the human and the machine posed alike, and how far the skin differs.
 
-`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/2`). Per pose: both variants' per-level angles (or the human's
+`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/3`). Per pose: both variants' per-level angles (or the human's
 refusal), the machine's reach, and the gates' numbers:
   G6  skin displacement machine against human, max and p95 per region (back, waist sides, front); the chest-top difference (T1's body
       centre); the sideways step in the spinous row at T8/9 (change of the T8 tip's offset from the T9 tip along T9's ml axis). Beside it,
@@ -10,6 +10,12 @@ refusal), the machine's reach, and the gates' numbers:
 Every machine number comes once per spring set (spine_machine.SETS, round 3's presets; memo 130, Joe's decision 2): the pose's own keys are
 the default set, 'off' (stops only, the brief's machine); `springs` holds 'stock', 'couple' and 'ring', each with the same keys
 (`spine-diff/2`; the human is computed once per pose).
+Shape (`spine-diff/3`, memo 130c, Joe's question of 2026-12-18; spine_shape.py holds the measures and their rules): every set, and `ideal`
+(the machine with ideal sharing at the default set's totals, which every set reaches alike: the rigid T1-T8 block's cost alone), carries
+`surface` (nearest point on the other's trunk surface, both ways), `matched_chest` (the whole machine moved by the least-squares rigid fit
+of its thorax skin onto the human's, then the vertex metric and the surface distance again, and the transform by name) and `silhouette`
+(the trunk's outline from the side and from behind, the largest gap along the back and along the flanks). memo 130's and 130b's keys
+and numbers are unchanged.
 Regions [design, fixed before results]: the measured set is the vertices whose largest memo-127 body weight is the abdomen's or the thorax's;
 back = behind the coronal surface through the level centres (machine pivot centres at T9/10 .. L5/S1, disc centres above; x interpolated
 in height), front = the rest; waist sides = the measured vertices between the L5/S1 and T12/L1 centres' heights within 45 deg of the
@@ -28,9 +34,10 @@ import numpy as np
 
 from . import spine_machine as smc
 from . import spine_model as sm
+from . import spine_shape as shp
 
 OUT = "data/skeleton/spine_diff.json"
-SCHEMA = "spine-diff/2"
+SCHEMA = "spine-diff/3"
 SKIN = "data/skeleton/spine_skin.json"
 BODY = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
 SKIN_MAP = "data/makehuman/skin_map.yaml"
@@ -85,21 +92,35 @@ def transforms(bones: list, X: dict) -> list:
     return [X[n] for n in bones]
 
 
-def regions(model: dict, rest: np.ndarray, measured: np.ndarray) -> dict:
-    """{back, waist, front}: boolean masks over the rest vertices (the rule in the module docstring)."""
+def _around(model: dict, rest: np.ndarray) -> tuple:
+    """(x of the coronal surface through the level centres at each vertex's height, the vertex's angle from straight ahead about the level
+    centre line at its height, deg)."""
     lv = model["levels"]
     cen = np.array([L["machine"]["pivot_mm"] if L["machine"]["kind"] == "pivot" else L["centre_mm"] for L in lv])
     order = np.argsort(cen[:, 1])
     y, x, z = cen[order, 1], cen[order, 0], cen[order, 2]
     xp = np.interp(rest[:, 1], y, x)
     zp = np.interp(rest[:, 1], y, z)
+    return xp, np.degrees(np.abs(np.arctan2(rest[:, 2] - zp, rest[:, 0] - xp)))
+
+
+def regions(model: dict, rest: np.ndarray, measured: np.ndarray) -> dict:
+    """{back, waist, front}: boolean masks over the rest vertices (the rule in the module docstring)."""
+    lv = model["levels"]
+    xp, ang = _around(model, rest)
     by = {L["name"]: L["centre_mm"][1] for L in lv}
     band = (rest[:, 1] >= by["L5/S1"]) & (rest[:, 1] <= by["T12/L1"])
-    ang = np.degrees(np.abs(np.arctan2(rest[:, 2] - zp, rest[:, 0] - xp)))
     waist = measured & band & (ang >= WAIST_SECTOR[0]) & (ang <= WAIST_SECTOR[1])
     back = measured & (rest[:, 0] < xp) & ~waist
     front = measured & (rest[:, 0] >= xp) & ~waist
     return {"back": back, "waist": waist, "front": front}
+
+
+def flank(model: dict, rest: np.ndarray, measured: np.ndarray) -> np.ndarray:
+    """The flank sector (memo 130c): measured vertices in the waist's sector, 45 to 135 deg from straight ahead, at any height (the
+    silhouette from behind measures it below the armpit, spine_shape.Trunk)."""
+    _, ang = _around(model, rest)
+    return measured & (ang >= WAIST_SECTOR[0]) & (ang <= WAIST_SECTOR[1])
 
 
 def displacement(A: np.ndarray, B: np.ndarray, masks: dict) -> dict:
@@ -353,6 +374,9 @@ class Scene:
         dom = np.array(bodies)[np.argmax(W, 1)]
         self.measured = np.isin(dom, ("abdomen", "thorax"))
         self.masks = regions(self.model, self.rest, self.measured)
+        _, quads = sk.meshio.read_obj(root / BODY)
+        self.trunk = shp.Trunk(quads, self.measured, dom == "thorax", self.masks, flank(self.model, self.rest, self.measured),
+                               dom == "head_and_neck", np.char.startswith(dom.astype(str), "upper_arm"), self.rest)
         self.solids = Solids(root) if solids else None
         self.fit = fit
         self.marker = marker_of(fit) if fit else None
@@ -361,8 +385,8 @@ class Scene:
         return self.sk.spine_lbs(self.rest, self.index, self.weight, transforms(self.bones, X))
 
 
-def machine_block(scene: Scene, pose: dict, springs: str, Xc: dict, Vh: np.ndarray, against: str) -> dict:
-    """Every number that depends on the machine, for one spring set, against the human pose Xc (skin Vh)."""
+def machine_block(scene: Scene, pose: dict, springs: str, Xc: dict, Vh: np.ndarray, against: str, human_outlines: dict) -> dict:
+    """Every number that depends on the machine, for one spring set, against the human pose Xc (skin Vh, outlines human_outlines)."""
     m = scene.model
     lvn = sm.LEVELS
     mach, info = smc.machine_angles(m, pose["total"], pose.get("loads"), scene.root, springs)
@@ -387,6 +411,21 @@ def machine_block(scene: Scene, pose: dict, springs: str, Xc: dict, Vh: np.ndarr
         if scene.marker:
             out["overlap_mm3"]["housing_marker_machine"] = scene.solids.marker_overlap(Xm, scene.marker)
     out["housing_to_skin_mm"] = skin_to_marker(scene.marker, Xm, Vm) if scene.marker else None
+    out.update(scene.trunk.block(Vm, Vh, human_outlines))
+    return out
+
+
+def ideal_block(scene: Scene, mach: dict, Xc: dict, Vh: np.ndarray, against: str, human_outlines: dict) -> dict:
+    """The machine with ideal sharing at the given machine's totals against the human: the rigid block's cost alone, on every measure."""
+    m = scene.model
+    idl = ideal_angles(m, mach)
+    Xi = sm.pose_machine(m, idl)
+    Vi = scene.skin_of(Xi)
+    out = {"what": "the machine with moving_column shares over the nine pivots at the default set's totals (every set reaches the same), "
+                   "against the human: the rigid T1-T8 block's cost alone",
+           "angles_deg": {L: idl[L] for L in sm.LEVELS}, "difference": dict(g6(m, Xi, Xc, Vi, Vh, scene.masks), against=against)}
+    out["back_over_display_mm"] = bool(out["difference"]["skin"]["back"]["max_mm"] > DISPLAY_MM)
+    out.update(scene.trunk.block(Vi, Vh, human_outlines))
     return out
 
 
@@ -406,10 +445,12 @@ def evaluate(scene: Scene, pose: dict) -> dict:
                         "spinous_step_t8_t9_mm": spinous_step(m, Xc)}
         compare = "human at its largest total"
     Vh = scene.skin_of(Xc)
-    row.update(machine_block(scene, pose, smc.DEFAULT_SET, Xc, Vh, compare))
+    hout = scene.trunk.outlines(Vh)
+    row.update(machine_block(scene, pose, smc.DEFAULT_SET, Xc, Vh, compare, hout))
     if scene.solids is not None:
         row["overlap_mm3"]["human"] = scene.solids.neighbour_overlap(Xc)
-    row["springs"] = {k: machine_block(scene, pose, k, Xc, Vh, compare) for k in smc.SETS if k != smc.DEFAULT_SET}
+    row["springs"] = {k: machine_block(scene, pose, k, Xc, Vh, compare, hout) for k in smc.SETS if k != smc.DEFAULT_SET}
+    row["ideal"] = ideal_block(scene, row["machine"]["angles_deg"], Xc, Vh, compare, hout)
     return row
 
 
@@ -465,6 +506,7 @@ def build(root=sm.REPO, fit=None, solids=True) -> dict:
                "input_files": input_files, "display_threshold_back_mm": DISPLAY_MM,
                "regions": {k: int(v.sum()) for k, v in scene.masks.items()},
                "regions_vertices": {k: np.flatnonzero(v).tolist() for k, v in scene.masks.items()}, "rest": rest,
+               "measures": shp.MEASURES, "trunk": scene.trunk.counts,
                "housing": {"fit": {k: v for k, v in fit.items()}, "marker": scene.marker}, "spring_sets": spring_sets(root), "poses": rows})
 
 
@@ -475,6 +517,88 @@ def spring_sets(root) -> dict:
             "where": "the pose's own machine keys are the default set; pose.springs holds the others, each with the same keys",
             "labels": {k: info["labels"][k] for k in smc.SETS}, "notes": {k: pr[k]["note"] for k in smc.SETS},
             "sources": {k: info["sources"][k] for k in smc.SETS}}
+
+
+def compared_human(m: dict, total: dict) -> dict:
+    """The human pose the machine is compared with: the pose itself, or the human at its largest total where the pose is refused."""
+    try:
+        return sm.pose_human(m, total)[1]
+    except sm.RangeRefused:
+        lim = {a: (math.copysign(min(abs(v), _limit(m, a, v)), v) if v else 0.0) for a, v in total.items()}
+        return sm.pose_human(m, lim)[1]
+
+
+def outline_sheets(root=sm.REPO, out_dir: Path = None, out=print) -> int:
+    """`fy skeleton spine-outlines --out DIR` (memo 130c): outline-side.png and outline-behind.png, the trunk outlines of the human and of the
+    machine drawn over each other, one row per pose in spine_shape.FIGURE_POSES, one column per set in FIGURE_SETS. The measured portion
+    of each outline is drawn heavy, the rest (the other side of the body, the cuts) light; the largest gap is marked and given in mm. The
+    gaps are computed as in the table, so each panel's number equals the file's."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    root, out_dir = Path(root), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    scene = Scene(root, solids=False)
+    m = scene.model
+    by = {p["name"]: p for p in poses(m, root)}
+    panels = {}
+    for name in shp.FIGURE_POSES:
+        pose = by[name]
+        Vh = scene.skin_of(compared_human(m, pose["total"]))
+        hout = scene.trunk.outlines(Vh)
+        mach = {}
+        for k in shp.FIGURE_SETS:
+            if k == "ideal":
+                ang = ideal_angles(m, mach["off"])
+            else:
+                ang = mach[k] = smc.machine_angles(m, pose["total"], pose.get("loads"), root, k)[0]
+            mout = scene.trunk.outlines(scene.skin_of(sm.pose_machine(m, ang)))
+            panels[name, k] = (hout, mout, {v: shp.silhouette_gap(mout[v], hout[v]) for v in shp.VIEWS})
+    written = []
+    for view, word in (("side", "back"), ("behind", "side")):
+        nr, nc = len(shp.FIGURE_POSES), len(shp.FIGURE_SETS)
+        fig, axs = plt.subplots(nr, nc, figsize=(3.1 * nc, 3.6 * nr), squeeze=False)
+        for i, name in enumerate(shp.FIGURE_POSES):
+            curves = [o[view].at() for k in shp.FIGURE_SETS for o in panels[name, k][:2]]
+            lo = np.min([c.min(0) for c in curves], 0) - 15
+            hi = np.max([c.max(0) for c in curves], 0) + 15
+            for j, k in enumerate(shp.FIGURE_SETS):
+                hout, mout, gap = panels[name, k]
+                ax = axs[i, j]
+                for o, ink, z in ((hout[view], shp.HUMAN_INK, 2), (mout[view], shp.MACHINE_INK, 3)):
+                    c = o.at()
+                    ax.plot(*np.vstack([c, c[:1]]).T, color=ink, lw=0.7, alpha=0.45, zorder=z)
+                    q = np.where(o.measured[:, None], o.query, np.nan)
+                    ax.plot(q[:, 0], q[:, 1], color=ink, lw=1.8, zorder=z)
+                g = gap[view]
+                if g["at_mm"] is not None:
+                    a = np.array(g["at_mm"])
+                    other = (hout if g["on"] == "machine" else mout)[view]
+                    b = other.dense[int(other.tree.query(a)[1])]
+                    ax.plot([a[0], b[0]], [a[1], b[1]], color=shp.TEXT_INK, lw=1.2, zorder=4)
+                    ax.plot(*a, "o", ms=4, mfc="white", mec=shp.TEXT_INK, zorder=5)
+                ax.set_title(f"{word} gap {g['gap_mm']:.1f} mm", fontsize=9, color=shp.TEXT_INK)
+                ax.set_xlim(lo[0], hi[0])
+                ax.set_ylim(lo[1], hi[1])
+                ax.set_aspect("equal")
+                ax.tick_params(labelsize=6, colors=shp.MUTED_INK)
+                for s in ax.spines.values():
+                    s.set_color("#d0d0d0")
+                if i == 0:
+                    ax.annotate(shp.FIGURE_LABELS[k], (0.5, 1.18), xycoords="axes fraction", ha="center", fontsize=10,
+                                color=shp.TEXT_INK, weight="bold")
+                if j == 0:
+                    ax.set_ylabel(name, fontsize=10, color=shp.TEXT_INK)
+        what = shp.VIEWS[view]["what"]
+        fig.suptitle(f"Trunk outlines seen {'from the side' if view == 'side' else 'from behind'} ({what}, mm)\nHuman orange, machine "
+                     f"blue; heavy: the measured {word} outline; black bar: the largest gap", fontsize=10, color=shp.TEXT_INK)
+        fig.tight_layout(rect=(0, 0, 1, 0.97))
+        p = out_dir / f"outline-{view}.png"
+        fig.savefig(p, dpi=80, metadata={"Software": None})
+        plt.close(fig)
+        written.append(p.name)
+    out(f"spine outlines: {len(shp.FIGURE_POSES)} poses x {len(shp.FIGURE_SETS)} sets; wrote {', '.join(written)} in {out_dir}")
+    return 0
 
 
 def dumps(doc: dict) -> str:
