@@ -151,6 +151,7 @@ class Controller:
         self._swing_R0 = None                                     # ((lift time, side), the sole's attitude at lift-off)
         self.anchor = {}                                          # {side: a rolling foot's front edge when it began to roll}
         self._stance_foot = None                                  # the last stance foot (the balance blend after a touchdown)
+        self.centre_i = np.zeros(2)                               # the centring term added to the standing aim after a step (m)
 
     # ---------------------------------------------------------------- references, from the first observation
     def _stand_xy(self, centres) -> np.ndarray:
@@ -443,6 +444,7 @@ class Controller:
             ref["aim"] = ref["aim"] + (d if n <= v_aim / self.rate_hz else d * (v_aim / self.rate_hz / n))
         else:
             ref["aim"] = ref["com"][:2].copy()
+        self._centre_update(xi)
         support = st.support()
         ceiling = st.force_ceiling(t)
         shrink = st.contact_shrink(t)
@@ -499,6 +501,13 @@ class Controller:
                 max_load = np.full(len(SIDES), np.inf)
             i = SIDES.index(st.stance())
             max_load[i] = min(max_load[i], cap_bw * r.mass * r.g)
+            if T_load > 0.0 and "res" in self.last:
+                # M2 session 2 pass 2: and it rises no faster than her weight over step_load_s per control step (the landed foot's
+                # rule). At lift-off the QP took it from 570 N to the 764 N cap in one sample to lift a straight leg by lifting her
+                # whole body, its centre of pressure jumped from the front corner to the heel corners, and the foot's slap flexed
+                # the passive toe 1.03 deg past its limit (push-045-1p00 seeds 0 and 2)
+                prev = float(self.last["res"]["f"][4 * i:4 * i + 4, 2].sum())
+                max_load[i] = max(min(max_load[i], prev + r.mass * r.g / (self.rate_hz * T_load)), float(min_load[i]))
         foot_eq, tasks = [], []
         all_pts = np.zeros((self.n_points, 3))
         for i, s in enumerate(SIDES):
@@ -636,6 +645,21 @@ class Controller:
         self.act_s.append(time.perf_counter() - t0)
         return tau
 
+    def _centre_update(self, xi):
+        """M2 session 2 pass 2: after a step, standing with no squaring step pending, the integral of (aim - capture point) at
+        stand_centre_ki_per_s, held to stand_centre_max_m, is added to the law's aim (both feet): the QP trades the law's small
+        centre-of-mass acceleration near the stand point against its other tasks, and a split stance stopped 15 mm short of it
+        with the front knee at 11.6 degrees (push-180-1p00 seed 0). Zero before any step and whenever she is stepping."""
+        st, p = self.stepper, self.p
+        ki, cap = float(p.get("stand_centre_ki_per_s", 0.0)), float(p.get("stand_centre_max_m", 0.0))
+        if ki <= 0.0 or st.steps == 0 or st.state != "stand" or st.square_pending is not None:
+            self.centre_i = np.zeros(2)
+            return
+        self.centre_i = self.centre_i + ki * (np.asarray(self.ref["aim"], dtype=float)[:2] - np.asarray(xi, dtype=float)[:2]) / self.rate_hz
+        n = float(np.linalg.norm(self.centre_i))
+        if n > cap:
+            self.centre_i = self.centre_i * (cap / n)
+
     def _balance_acc(self, t, com, vcom, feet, frames, margin, ceiling) -> np.ndarray:
         """The capture-point law's horizontal centre-of-mass acceleration: aimed at the stand point over both feet (the min-share
         hull) in double support and at the stance foot's centre over its sole alone while stepping, blended between the two by
@@ -647,7 +671,7 @@ class Controller:
         def both():
             hull = (wbc_step.min_share_hull(feet, margin, st.share, st.hull_of) if st.share > 0.0
                     else st.hull_of(wbc_step.feet_points(feet, SIDES, margin)))
-            a = bal(com, vcom, np.array([*ref["aim"], 0.0]), hull, floor)
+            a = bal(com, vcom, np.array([*(ref["aim"] + self.centre_i), 0.0]), hull, floor)
             return a, dict(bal.last)
 
         def on(side):

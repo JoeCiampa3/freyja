@@ -236,7 +236,16 @@ def test_the_swing_foot_lifts_as_soon_as_the_floor_has_let_go_of_it_and_no_later
         assert st.state == "swing"                                    # the cap
 
 
-# ------------------------------------------------------------------------------ the swing trajectory
+def test_the_lift_begins_before_the_unloading_force_reaches_the_contact_line_so_the_line_is_crossed_once_and_fast():
+    """Fault 3 of M2 session 2 pass 2 (push-000-1p00 seed 2, measured): the unloading foot's sensed force crept down through the
+    gate's contact line (5 % of body weight, 31.9 N) at about 2 N/ms with about 1 N of ripple and crossed it back for 1 ms: a
+    scuff. Target: the lift begins while the sensed force is still above the line (step_liftoff_n at least 1.25 x the line),
+    so the line is crossed while the foot accelerates upward; the touchdown threshold stays above the lift-off one."""
+    line = 31.9                                                   # memo 129b section 9: 0.05 x 637.9 N
+    assert math.isclose(pm.CONTACT_BW, 0.05)
+    f_off, f_on = float(P["step_liftoff_n"]), float(P["step_touchdown_n"])
+    assert f_off >= 1.25 * line and f_off < f_on, (f_off, f_on)
+
 
 def _traj(m, start=(0.0, -0.09, 0.0), end=(0.35, -0.12, -0.002)):
     return m.SwingTrajectory(np.array(start), np.array(end), duration_s=0.3, clearance_m=0.05, horizontal_share=0.85,
@@ -621,9 +630,13 @@ def test_an_unloading_foots_centre_of_pressure_is_drawn_under_its_ankle_as_its_f
     a = ankle - np.dot(ankle - c, R[:, 2]) * R[:, 2]               # the ankle's projection on the sole plane
     dmax = float(np.max(np.linalg.norm(r.sole_points("right", float(P["contact_inset_m"]), float(P["contact_front_inset_m"]))[:, :2] - a[:2], axis=1)))
     seen = []
+    # the sensed load is held at 10 % of her weight or more (64 N, above step_liftoff_n) so that the foot is still unloading at
+    # lam 0.1: this test is about the plan's falling ceiling, not about when the foot lifts (M2 session 2 pass 2 raised the lift
+    # threshold above the contact line)
     for lam in (1.0, 0.5, 0.1):
         t = 0.002 + (1.0 - lam) * T
-        mod.act(_obs(su, t, right=lam * 0.5, left=1.0 - lam * 0.5))
+        mod.act(_obs(su, t, right=max(lam * 0.5, 0.1), left=1.0 - max(lam * 0.5, 0.1)))
+        assert ctrl.stepper.state == "unload"
         res = ctrl.last["res"]
         f = res["f"][0:4]
         pts = ctrl.last["points"][0:4]
@@ -798,7 +811,7 @@ def test_a_diagonal_full_shove_is_recovered_by_deliberate_steps_each_one_clean_c
     assert r["passed"], [x for x in r["findings"] if not x["ok"]]
 
 
-@pytest.mark.xfail(strict=True, reason="M2 target not met at memo 129b: loaded-foot roll 2.42 deg against the 2.0 deg target set before the run (the gate limit is 3)")
+# met by behaviour at M2 session 2 pass 2 (strict xfail of memo 129b, 2.42 deg, removed)
 def test_in_that_shove_the_stance_foot_stays_flat_with_its_centre_of_pressure_inside_the_sole(diagonal_full_shove):
     r, ctrl = diagonal_full_shove
     tr = r["trace"]
@@ -1030,7 +1043,8 @@ def test_the_planned_loads_and_torques_are_continuous_at_unload_start_and_at_tou
         t += 0.002
 
 
-@pytest.mark.xfail(strict=True, reason="M2 session 2 target not met yet: knee over the last second 12.5 deg against 10 (straight-leg pass 1)")
+# M2 session 2 pass 2: met by behaviour (the xfail marker of pass 1, 12.5 deg, is removed): the backward shove now ends in a
+# squared or contained stance and the bounded centring term closes the capture point's gap to the stand point
 def test_after_the_full_backward_shove_she_returns_to_near_straight_knees_and_the_stance_foot_keeps_its_load():
     # INTENT CHANGED in M2 session 2: the knees may bend as the step needs (no reserve is kept); over the last second of the run
     # both knees are back near straight: target at most 10 degrees of flexion
@@ -1136,7 +1150,10 @@ def _capture_touchdown(m, landed="left", at=(0.25, 0.30), t=1.0):
 def test_after_a_capture_step_that_the_landed_foot_holds_the_trailing_foot_is_brought_beside_it_at_once():
     """Direction of M2 pass 5, item 1: once the landed foot holds the capture point, the weight goes onto it and the trailing
     foot is put down beside it at the stance width, as a deliberate step, whatever the centre of mass's speed (pass 4 waited for
-    0.15 m/s; push-045-1p00 then staggered on two feet with the centre of pressure clipped to the min-share hull and fell)."""
+    0.15 m/s; push-045-1p00 then staggered on two feet with the centre of pressure clipped to the min-share hull and fell).
+    M2 session 2 pass 2 tried waiting for 0.15 m/s again, as the planner directed: measured worse (4 of 12 full-shove runs
+    against 6), so this stays; "holds" now needs the margin of the next test, and a squaring step's touchdown leaves nothing
+    pending (the test after it)."""
     m = ws()
     margin = float(P["dcm_cop_margin_m"])
     after = float(P["step_other_foot_after_s"])
@@ -1156,6 +1173,173 @@ def test_after_a_capture_step_that_the_landed_foot_holds_the_trailing_foot_is_br
     for k in range(5):
         st.update(1.6 + 0.002 * k, np.array([0.25, 0.30 - 0.088]), OMEGA, sq, {"right": 300.0, "left": 300.0}, 0.0, margin, com_speed=0.6)
     assert st.state == "stand" and st.steps == 2
+
+
+# ------------------------------------------------------------------------------ M2 session 2 pass 2: squaring only with margin, steps
+# that leave a stance containing the capture point. Targets written before the runs.
+
+def _depth(p, hull):
+    """How far p lies inside a counter-clockwise convex polygon (negative: outside), the least distance to an edge's line."""
+    p = np.asarray(p, dtype=float)[:2]
+    out = math.inf
+    for i in range(len(hull)):
+        a, b = np.asarray(hull[i]), np.asarray(hull[(i + 1) % len(hull)])
+        e = b - a
+        out = min(out, float(e[0] * (p[1] - a[1]) - e[1] * (p[0] - a[0])) / float(np.linalg.norm(e)))
+    return out
+
+
+def test_a_squaring_step_needs_the_landed_foot_to_hold_the_capture_point_with_margin_not_just_at_its_edge():
+    """Fault 1 (push-045-1p00 seed 0): the squaring step began with the law's centre of pressure 8 mm inside the landed sole's
+    25 mm balance margin, but a foot carrying her alone has its contact points contact_single_side_inset_m (35 mm) in from its
+    sides; the centre of pressure was clipped there and the capture point ran out. Target: the law's centre of pressure for the
+    landed foot alone must lie inside its sole shrunk by step_square_hold_margin_m, which is at least the single-support side
+    inset; slow or not, a capture point near the sole's side edge starts no squaring step."""
+    m = ws()
+    hm = float(P["step_square_hold_margin_m"])
+    assert hm >= float(P["contact_single_side_inset_m"])
+    margin = float(P["dcm_cop_margin_m"])
+    after = float(P["step_other_foot_after_s"])
+    fz = {"right": 200.0, "left": 400.0}
+    slow = 0.5 * float(P["step_square_speed_mps"])
+    k = float(P["dcm_gain_per_s"]) / OMEGA
+    # the law's centre of pressure 5 mm outside the held strip sideways, still inside the balance margin's
+    dy = (0.05 - hm + 0.005) / (1.0 + k)
+    assert 0.30 + dy * (1.0 + k) < 0.30 + 0.05 - margin
+    st, feet = _capture_touchdown(m)
+    for i in range(3):
+        st.update(1.0 + after + 0.002 * i, np.array([0.25, 0.30 + dy]), OMEGA, feet, fz, 0.0, margin, com_speed=slow)
+    assert st.state == "stand" and st.square_pending == "left"
+    dy = (0.05 - hm - 0.005) / (1.0 + k)                     # 5 mm inside it: square up
+    st.update(1.0 + after + 0.01, np.array([0.25, 0.30 + dy]), OMEGA, feet, fz, 0.0, margin, com_speed=slow)
+    assert st.state == "unload" and st.swing == "right"
+
+
+def test_a_squaring_step_lands_where_the_new_stance_contains_the_capture_point_and_leaves_nothing_pending():
+    """Fault 1 (push-045-1p00 seed 0): during the squaring swing the capture point left the landed sole, the landing spot was
+    re-planned as a capture step, and its touchdown set a squaring step pending for the wrong foot (the aim jumped to the new
+    foot's centre and a third, 0.40 m wide step followed). Targets: a squaring step lands at the stance width beside the landed
+    foot, moved only as far as needed for the two-foot hull (shrunk by the balance margin) to contain the predicted capture
+    point step_contain_margin_m inside; its touchdown leaves no squaring step pending."""
+    m = ws()
+    wb = sys.modules["freyja_controller_wbc_balance"]
+    cm = float(P["step_contain_margin_m"])
+    margin = float(P["dcm_cop_margin_m"])
+    after = float(P["step_other_foot_after_s"])
+    fz = {"right": 200.0, "left": 400.0}
+    st, feet = _capture_touchdown(m)
+    st.update(1.0 + after, np.array([0.24, 0.30]), OMEGA, feet, fz, 0.0, margin, com_speed=0.05)
+    assert st.state == "unload" and st.swing == "right"
+    # mid-swing the capture point has run toward the trailing side, out of the landed sole
+    st.begin_swing(1.1, "right", np.array([0.0, -0.088, 0.0]), st.predict_target(1.1, np.array([0.24, 0.30]), OMEGA, feet, margin), 0.0)
+    xi = np.array([0.22, 0.18])
+    target = st.predict_target(1.15, xi, OMEGA, feet, margin)
+    assert abs(target[0] - 0.25) < 0.03 and target[1] <= 0.30 - float(P["step_width_min_m"]) + 1e-9
+    xi_td = st.xi_td
+    new = {"left": feet["left"], "right": (np.array([*target, 0.0]), np.eye(3), np.array([0.095, 0.05]))}
+    hull = wb.convex_hull(m.feet_points(new, ("right", "left"), margin))
+    assert _depth(xi_td, hull) >= cm - 1e-6, (target, xi_td, _depth(xi_td, hull))
+    st.touchdown(1.4)
+    assert st.square_pending is None and st.steps == 2
+
+
+def test_after_a_long_backward_capture_step_a_squaring_step_stays_pending():
+    """Fault 2 (push-180-1p00): after a 0.34 m step back the trailing foot is the front one, flat on the floor; the
+    step_square_max_fore_aft_m rule (written for a forward step, whose trailing foot is on its ball) left no squaring step, and
+    the capture point, between the feet, was caught by a 0.46 m capture step further back. Target: the split-stance rule applies
+    to a landed foot ahead of the other only."""
+    m = ws()
+    margin = float(P["dcm_cop_margin_m"])
+    after = float(P["step_other_foot_after_s"])
+    fz = {"right": 400.0, "left": 200.0}
+    st, feet = _capture_touchdown(m, landed="right", at=(-0.40, -0.12))
+    for i in range(3):
+        st.update(1.0 + after + 0.002 * i, np.array([-0.39, -0.10]), OMEGA, feet, fz, 0.0, margin, com_speed=0.6)
+        if st.state != "stand":
+            break
+    assert st.square_pending == "right" or (st.state == "unload" and st.squaring and st.swing == "left")
+
+
+def test_after_a_step_a_capture_point_leaving_the_min_share_hull_never_lifts_the_foot_that_carries_her():
+    """Found in M2 session 2 pass 2 (af99bfd7 held-3 seed 0, 347 degrees, 0.86, measured): after a 0.37 m forward step (no
+    squaring, split stance) the capture point crept 4 mm past the min-share hull's side; the front foot, carrying 470 N of
+    665, was lifted (choose's least-clipping rule), she stood on the rear foot with the capture point 0.16 m ahead of its sole,
+    and fell after 38 contact episodes. Target: after a step, that trigger lifts only the light foot, or none."""
+    m = ws()
+    wb = sys.modules["freyja_controller_wbc_balance"]
+    margin = float(P["dcm_cop_margin_m"])
+    feet = _feet(right=(0.011, -0.089), left=(0.378, 0.060))
+    hull = m.min_share_hull(feet, margin, float(P["support_min_share"]), wb.convex_hull)
+    lo, hi = 0.0, 0.3
+    for _ in range(60):                                          # the hull's left edge at x = 0.20
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if np.allclose(wb.clip_to_polygon(np.array([0.20, mid]), hull), [0.20, mid]) else (lo, mid)
+    xi0, xi1 = np.array([0.20, lo]), np.array([0.20, lo + float(P["step_share_trigger_m"]) + 0.002])
+    st = _stepper(m)
+    st.set_nominal(_feet())
+    st.steps, st.t_touchdown, st.landed = 1, 0.0, "left"
+    fz = {"right": 195.0, "left": 470.0}
+    st.update(1.0, xi0, OMEGA, feet, fz, 0.0, margin, com_speed=0.05)
+    st.update(1.002, xi1, OMEGA, feet, fz, 0.0, margin, com_speed=0.05)
+    assert st.state == "stand" or st.swing == "right", (st.state, st.swing)
+
+
+def test_after_a_step_a_lasting_gap_between_the_capture_point_and_the_stand_point_is_closed_by_a_bounded_centring_term():
+    """Fault 4 (push-180-1p00 seed 0, measured over the last 1.2 s): standing split after two steps, the capture point stopped
+    15 mm behind the stand point and crept toward it at 1 to 2 mm/s; the law asked for its centre of pressure 7 mm ahead of it
+    (a centre-of-mass acceleration of 0.07 m/s^2) and the QP, trading that against its other tasks, planned it 1 mm from the
+    centre of mass; the front knee stayed at 11.6 degrees. Target: after a step, while standing with no squaring step pending,
+    the law's aim gets a centring term, the integral of (aim - capture point) at stand_centre_ki_per_s, at most
+    stand_centre_max_m long; before any step it is zero (M1 is unchanged)."""
+    ki, cap = float(P["stand_centre_ki_per_s"]), float(P["stand_centre_max_m"])
+    assert 0.0 < ki <= 2.0 and 0.0 < cap <= 0.05
+    su, mod = _setup()
+    ctrl = mod.controller()
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    for k in range(1, 6):
+        mod.act(_obs(su, 0.002 * k))
+    assert np.allclose(ctrl.centre_i, 0.0)                       # no step yet
+    ctrl.stepper.steps = 1                                       # as if she had stepped
+    ctrl.ref["steps"] = 1
+    gaps = []
+    for k in range(6, 6 + 500):
+        mod.act(_obs(su, 0.002 * k))
+        gaps.append(ctrl.ref["aim"] - ctrl.last["xi"])
+    want = np.zeros(2)
+    for g in gaps:                                               # the integral, held to the cap at every sample
+        want = want + ki * 0.002 * np.asarray(g)
+        if np.linalg.norm(want) > cap:
+            want = want * (cap / np.linalg.norm(want))
+    assert float(np.linalg.norm(ctrl.centre_i)) <= cap + 1e-12
+    assert np.allclose(ctrl.centre_i, want, atol=1e-9), (ctrl.centre_i, want)
+    assert float(np.linalg.norm(want)) > 1e-4                    # the setup has a gap to close
+    ctrl.stepper.state = "unload"                                # stepping again: it starts over
+    ctrl.stepper.swing = "left"
+    ctrl._centre_update(ctrl.last["xi"])
+    assert np.allclose(ctrl.centre_i, 0.0)
+
+
+def test_a_step_after_a_capture_step_goes_beside_the_stance_foot_when_that_stance_contains_the_capture_point():
+    """Fault 2 (push-180-1p00 seed 0, measured): right foot landed at (-0.335, -0.168), left at (0.007, 0.085), capture point at
+    (-0.325, -0.071) just outside the diagonal hull; the left foot's capture step went to (-0.455, 0.115), 0.12 m behind the
+    capture point, and the stance that left did not contain it after the third step. Target: a step after the first one lands
+    nearest the squared spot (beside the stance foot at the stance width) whose two-foot hull contains the predicted capture
+    point step_contain_margin_m inside; here within 0.05 m fore-aft of the stance foot."""
+    m = ws()
+    wb = sys.modules["freyja_controller_wbc_balance"]
+    cm = float(P["step_contain_margin_m"])
+    margin = float(P["dcm_cop_margin_m"])
+    st, feet = _capture_touchdown(m, landed="right", at=(-0.335, -0.168))
+    feet = _feet(right=(-0.335, -0.168), left=(0.007, 0.085))
+    xi = np.array([-0.325, -0.071])
+    st.square_pending = None
+    st.begin_unload(1.2, "left")
+    target = st.predict_target(1.2, xi, OMEGA, feet, margin)
+    assert abs(target[0] - (-0.335)) <= 0.05, target
+    new = {"right": feet["right"], "left": (np.array([*target, 0.0]), np.eye(3), np.array([0.095, 0.05]))}
+    hull = wb.convex_hull(m.feet_points(new, ("right", "left"), margin))
+    assert _depth(st.xi_td, hull) >= cm - 1e-6, (target, st.xi_td, _depth(st.xi_td, hull))
 
 
 def test_after_a_capture_step_that_leaves_the_capture_point_between_the_feet_the_weight_is_shifted_onto_the_landed_foot():
@@ -1488,3 +1672,54 @@ def test_a_rolling_foots_front_edge_is_held_where_it_began_to_roll():
     jp, _ = r.jac_point(r.foot["right"], ctrl._pivot("right"))
     want = -(jdp @ r.qvel) - float(P["foot_kd_per_s"]) * (jp @ r.qvel) + kp * (ctrl.anchor["right"] - ctrl._pivot("right"))
     assert np.allclose(b6[:3], want, atol=1e-9) and b6[0] > 0.5 * kp * 0.01
+
+
+def test_at_lift_off_the_stance_foots_planned_load_rises_no_faster_than_her_weight_over_step_load_s():
+    """M2 session 2 pass 2, measured on push-045-1p00 seeds 0 and 2 (published onset): in the 2 ms sample of lift-off the QP took
+    the stance foot's planned load from 570 N to the 764 N cap (1.2 of her weight: it lifted her whole body to lift a straight
+    leg) and moved its centre of pressure from the front corner to the heel corners; the foot slapped flat and its passive toe
+    overshot its limit by 1.03 deg (joint_range). Target, set before the run: per control step the stance foot's planned load
+    rises by at most her weight x (1 / rate_hz) / step_load_s (the landed foot's rule, M2 pass 4), plus 0.5 N."""
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    W = r.mass * r.g
+    rise = W / (float(P["rate_hz"]) * float(P["step_load_s"]))
+    T = float(P["step_unload_s"])
+    ctrl.stepper.begin_unload(0.002, "right")
+    t = 0.002
+    while t < 0.002 + T:
+        mod.act(_obs(su, t, right=0.5, left=0.5))
+        t += 0.002
+    prev = _foot_fz(ctrl.last["res"], 1)
+    ctrl.stepper.begin_swing(t, "right", r.sole_frame("right")[0], r.sole_frame("right")[0][:2] + np.array([0.0, -0.2]), ctrl.ref["floor_z"])
+    seen = []
+    for k in range(10):
+        mod.act(_obs(su, t + 0.002 * k, right=0.0, left=1.0))
+        now = _foot_fz(ctrl.last["res"], 1)
+        seen.append(round(now - prev, 1))
+        assert now <= prev + rise + 0.5, (k, seen, rise)
+        prev = now
+
+
+def test_a_squaring_step_that_neither_trigger_allows_is_given_up_once_she_is_slow_and_the_capture_point_is_inside_her_stance():
+    """M2 session 2 pass 2, measured on push-180-0p70 (every seed): after a 0.31 m step back the capture point stayed 0.10 m
+    ahead of the landed rear foot, so that foot never held it and the squared stance never contained it; the squaring step
+    stayed pending for 5 s, the law aimed her at the rear foot, which she never reached, and its knee bent to 26 degrees (8 at
+    the previous pass, which had no squaring after a long step either way). Target, set before the run: with neither trigger
+    met, the capture point inside the min-share hull and the centre of mass slower than step_square_speed_mps, nothing stays
+    pending and no foot lifts; faster than that, the squaring stays pending."""
+    m = ws()
+    margin = float(P["dcm_cop_margin_m"])
+    after = float(P["step_min_double_support_s"])
+    v_sq = float(P["step_square_speed_mps"])
+    fz = {"right": 300.0, "left": 300.0}
+    for speed, pending in ((0.5 * v_sq, None), (4.0 * v_sq, "right")):
+        st, feet = _capture_touchdown(m, landed="right", at=(-0.31, -0.166))
+        st.contain_spot = lambda *a, **k: (np.zeros(2), False)       # the squared stance never contains it (as measured)
+        xi = np.array([-0.20, -0.08])                                    # between the feet, 0.11 m ahead of the landed sole's centre
+        assert not st.holds("right", xi, OMEGA, feet, margin, float(P["step_square_hold_margin_m"]))
+        st.update(1.0 + after, xi, OMEGA, feet, fz, 0.0, margin, com_speed=speed)
+        assert st.state == "stand" and st.square_pending == pending, (speed, st.state, st.square_pending)

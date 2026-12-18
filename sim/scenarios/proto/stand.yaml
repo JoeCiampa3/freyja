@@ -19,6 +19,8 @@ params:
   dcm_cop_margin_m: 0.025            # the desired centre of pressure is clipped into the soles' hull shrunk by this
   dcm_clip_along_ray: true           # ... cut back along the line from the capture point, not to the nearest point (keeps its direction)
   stand_return_speed_mps: 0.1        # after a touchdown the standing aim starts at the clipped capture point and moves home at this speed
+  stand_centre_ki_per_s: 1.0         # after a step: the aim gains the integral of (aim - capture point) at this rate (slower than dcm_gain_per_s) ...
+  stand_centre_max_m: 0.03           # ... held to this length (twice the 15 mm gap measured in a split stance)
   # contact model of the QP
   contact_inset_m: 0.015             # contact points at the sole corners moved this far inward: the centre of pressure stays inside
   contact_front_inset_m: 0.024       # more at the front: the passive toe, which the QP does not model, carries load there too
@@ -50,7 +52,9 @@ params:
   step_toe_unload_s: 0.12            # a foot on its ball unloads over this (a flat foot in step_unload_s) ...
   step_heel_down_kp_per_s2: 150.0    # ... while its heel is brought down about its front edge at this rate per radian of pitch
   foot_anchor_kp_per_s2: 100.0       # a rolling foot's front edge is pulled back to where it began to roll at this rate per metre
-  step_square_max_fore_aft_m: 0.30   # no squaring step after a capture step that lands further than this ahead or behind (split stance)
+  step_square_max_fore_aft_m: 0.30   # no squaring step after a capture step that lands further than this ahead of the other foot (split stance)
+  step_square_hold_margin_m: 0.045   # a squaring step needs the landed foot to hold the capture point with its sole shrunk by this (single-support side inset 0.035 + 0.01)
+  step_contain_margin_m: 0.04        # a squaring or later step leaves the capture point predicted at touchdown this far inside the two feet's hull (prediction error measured 0.05 m)
   contact_single_side_inset_m: 0.035 # a foot carrying her alone: its contact points at least this far in from its sides (roll)
   # task gains (accelerations, 1/s^2 and 1/s) and weights
   pelvis_kp: 200.0
@@ -88,8 +92,8 @@ params:
   step_lift_acc_mps2: 30.0           # the swing foot's upward acceleration at lift-off
   step_touchdown_depth_m: 0.003      # the swing ends this far below the floor, at rest, so contact comes slowly and surely
   step_touchdown_speed_mps: 0.1      # past the planned end, the foot keeps descending at this speed until the floor is felt
-  step_liftoff_n: 10.0               # an unloading foot the floor carries less than this lifts at once
-  step_touchdown_n: 15.0             # touchdown: the swing foot's sensed floor force above this ...
+  step_liftoff_n: 45.0               # an unloading foot the floor carries less than this lifts at once (above the 31.9 N contact line: the line is crossed during the lift)
+  step_touchdown_n: 50.0             # touchdown: the swing foot's sensed floor force above this (above the lift-off threshold) ...
   step_touchdown_after: 0.5          # ... after this share of the swing
   step_retarget_until: 0.6           # the landing spot is predicted again every update until this share of the swing
   step_capture_offset_m: 0.02        # the landing sole's centre this far beyond the predicted capture point for a step ahead ...

@@ -20,8 +20,14 @@ Phases (Stepper.state):
           foot within step_stance_reach_m of xi and a landing spot clipped by at most step_capture_tolerance_m; of those, the swing foot whose landing spot needs the least clipping; within
           step_choice_tie_m, choose_swing's rule).
   unload  both feet in support, the swing foot's force ceiling ramped to zero over step_unload_s; the balance law works on the
-          stance foot alone. The foot lifts at step_unload_s, or at once when the floor carries less than step_liftoff_n of it
-          (left resting there unloaded it touches again for a millisecond: a contact episode under 0.1 s).
+          stance foot alone. The foot lifts at once when the floor carries less than step_liftoff_n of it (M2 session 2 pass 2:
+          above the gate's 31.9 N contact line, so the line is crossed while the foot accelerates up, not while it creeps
+          through it), at the latest at step_unload_max_s.
+  squaring after a capture step the trailing foot is brought beside the landed one once the landed foot holds the capture
+          point with its sole shrunk by step_square_hold_margin_m, or once the squared stance contains the predicted capture
+          point (contain_spot); its landing spot is the squared one moved only as far as that needs, and its touchdown leaves
+          nothing pending. A later step that is not a squaring step goes to the nearest spot whose stance contains the predicted
+          capture point step_contain_margin_m inside, when the reach box allows one, else to the capture spot.
   swing   the swing foot out of support (its floor forces are zero in the QP), tracking SwingTrajectory to the landing spot, which
           is predicted again every update until step_retarget_until of the swing. Touchdown is sensed: the swing foot's floor force
           above step_touchdown_n after step_touchdown_after of the swing. Then stand again, the landed foot's force ceiling ramped up
@@ -86,6 +92,13 @@ def place_step(stance_xy, R2, swing, xi_target, params, xi_vel=None) -> np.ndarr
         else:
             local[0] -= float(params.get("step_capture_offset_back_m", params["step_capture_offset_m"]))
         local[1] += s * float(params["step_capture_lateral_m"])
+    return c + R2 @ clip_reach(local, swing, params)
+
+
+def clip_reach(local, swing, params) -> np.ndarray:
+    """A landing spot in the stance foot's frame (2,) clipped to the reach box (module docstring)."""
+    s = LEFT_SIGN[swing]
+    local = np.array(local, dtype=float)
     local[1] = s * min(max(s * local[1], float(params["step_width_min_m"])), float(params["step_width_max_m"]))
     local[0] = min(max(local[0], -float(params["step_reach_back_m"])), float(params["step_reach_forward_m"]))
     # the leg's reach: at most step_reach_m from the stance sole's centre, shortened along the stance foot first (the width is
@@ -97,7 +110,24 @@ def place_step(stance_xy, R2, swing, xi_target, params, xi_vel=None) -> np.ndarr
             local[0] = math.copysign(math.sqrt(reach * reach - local[1] * local[1]), local[0])
         else:
             local = local * (reach / n)
-    return c + R2 @ local
+    return local
+
+
+def hull_depth(p, hull) -> tuple:
+    """How far p lies inside a counter-clockwise convex polygon (negative outside): its least distance to an edge's line, and
+    that edge's outward unit normal. -> (depth, normal (2,))."""
+    p = np.asarray(p, dtype=float)[:2]
+    best, nrm = math.inf, np.zeros(2)
+    for i in range(len(hull)):
+        a, b = np.asarray(hull[i], dtype=float), np.asarray(hull[(i + 1) % len(hull)], dtype=float)
+        e = b - a
+        L = float(np.linalg.norm(e))
+        if L < 1e-12:
+            continue
+        d = float(e[0] * (p[1] - a[1]) - e[1] * (p[0] - a[0])) / L
+        if d < best:
+            best, nrm = d, np.array([e[1], -e[0]]) / L
+    return best, nrm
 
 
 def choose_swing(feet_xy: dict, R2, xi) -> str:
@@ -257,6 +287,8 @@ class Stepper:
         self.nominal = None            # {swing side: its sole centre in the other foot's frame (2,)} at the start: "under the hip"
         self.held = False              # the current step only puts the foot back (the stance foot holds the capture point)
         self.square_pending = None     # after a capture step: the landed foot, until the trailing foot steps (M2 pass 5)
+        self.squaring = False          # the current step brings the trailing foot beside the landed one (M2 session 2 pass 2)
+        self.half = None               # {side: the sole's half sizes (2,)} (set_nominal)
         self.sole_centre = None        # {side: the true sole centre (3,)}, set by the controller each update (_start)
         self.rolling = {}              # {side: whether the foot rolls on its ball}, set by the controller each update
         self.T_unload = float(p.get("step_unload_s", 0.0))   # the current unload's duration (begin_unload)
@@ -316,6 +348,7 @@ class Stepper:
         """Remember the stance at the start: each foot's sole centre in the other foot's frame (where a foot that only has to get
         out of the way and back is put down again)."""
         self.nominal = {}
+        self.half = {s: np.asarray(feet[s][2], dtype=float).copy() for s in SIDES}
         for s in SIDES:
             st = "left" if s == "right" else "right"
             self.nominal[s] = _heading2(feet[st][1]).T @ (np.asarray(feet[s][0], dtype=float)[:2] - np.asarray(feet[st][0], dtype=float)[:2])
@@ -345,27 +378,72 @@ class Stepper:
         cop = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
         T = self._remaining_s(t) if self.state in ("unload", "swing") else float(self.p["step_unload_s"]) + float(self.p["step_swing_s"])
         xi_td = capture_point_after(xi[:2], cop, omega, T)
-        if swing == self.swing:
+        mine = swing == self.swing
+        if mine:
             self.xi_td = xi_td
+        # M2 session 2 pass 2: a squaring step lands beside the landed foot, moved only as far as the new stance needs to contain
+        # the predicted capture point (contain_spot); it stays a squaring step whatever the capture point does meanwhile
+        if mine and self.squaring:
+            self.held = True
+            return self.contain_spot(st, swing, xi_td, feet, margin_m)[0]
         # the stance foot holds the capture point by itself: put the foot back where it stood
         if self.holds(st, xi, omega, feet, margin_m):
-            if swing == self.swing:
+            if mine:
                 self.held = True
             return np.asarray(c, dtype=float)[:2] + _heading2(R) @ self.nominal[swing]
-        if swing == self.swing:
+        if self.steps > 0 and self.nominal is not None:
+            # M2 session 2 pass 2: a step after the first goes to the spot nearest the squared one whose stance contains the
+            # predicted capture point, when the reach box allows one (push-180-1p00: a second capture step 0.12 m behind the
+            # capture point left a diagonal stance that a third step could not mend); it finishes the recovery (no squaring after)
+            spot, ok = self.contain_spot(st, swing, xi_td, feet, margin_m)
+            if ok:
+                if mine:
+                    self.held = True
+                return spot
+        if mine:
             self.held = False
         return place_step(c[:2], _heading2(R), swing, xi_td, self.p, xi_vel=float(omega) * (xi_td - cop))
 
-    def holds(self, stance, xi, omega, feet, margin_m) -> bool:
+    def contain_spot(self, stance, swing, xi_target, feet, margin_m, start=None) -> tuple:
+        """The landing spot of `swing` nearest `start` (stance foot's frame; default the squared one, beside `stance` at the
+        stance remembered at the start) whose two-foot stance contains xi_target at least step_contain_margin_m inside the
+        two soles' hull, each sole shrunk by margin_m: from `start` the foot is moved out across
+        the hull edge nearest xi_target by what is missing, a few times, then clipped to the reach box. -> (spot (2,), whether
+        it contains xi_target so)."""
+        p = self.p
+        need = float(p.get("step_contain_margin_m", 0.0))
+        c, R = np.asarray(feet[stance][0], dtype=float)[:2], np.asarray(feet[stance][1], dtype=float)
+        R2 = _heading2(R)
+        half = self.half[swing] if self.half is not None else np.asarray(feet[swing][2], dtype=float)
+        local = np.array(self.nominal[swing] if start is None else start, dtype=float)
+
+        def depth(loc):
+            two = {stance: feet[stance], swing: (np.array([*(c + R2 @ loc), 0.0]), R, half)}
+            return hull_depth(xi_target, self.hull_of(feet_points(two, SIDES, margin_m)))
+
+        d, n = depth(local)
+        for _ in range(8):
+            if d >= need - 1e-9:
+                break
+            trial = local + (need - d) * (R2.T @ n)
+            d2, n2 = depth(trial)
+            if d2 - d < 0.25 * (need - d):           # the nearest edge is (mostly) the stance foot's own: moving this foot does not help
+                break
+            local, d, n = trial, d2, n2
+        local = clip_reach(local, swing, p)
+        return c + R2 @ local, depth(local)[0] >= need - 1e-6
+
+    def holds(self, stance, xi, omega, feet, margin_m, shrink_m=None) -> bool:
         """Whether `stance` alone holds the capture point: the balance law aimed at its sole centre asks for a centre of pressure
-        inside its shrunk sole (xi + (k / w)(xi - centre), k = dcm_gain_per_s), so xi returns to it at the law's own rate. Needs
-        the stance remembered at the start (set_nominal), where the other foot is put back."""
+        inside its sole shrunk by margin_m (or shrink_m when given) (xi + (k / w)(xi - centre), k = dcm_gain_per_s), so xi
+        returns to it at the law's own rate. Needs the stance remembered at the start (set_nominal), where the other foot is put
+        back."""
         if self.nominal is None:
             return False
         x2 = np.asarray(xi, dtype=float)[:2]
         c = np.asarray(feet[stance][0], dtype=float)[:2]
         want = x2 + (float(self.p["dcm_gain_per_s"]) / float(omega)) * (x2 - c)
-        hull = self.hull_of(feet_points(feet, (stance,), margin_m))
+        hull = self.hull_of(feet_points(feet, (stance,), margin_m if shrink_m is None else shrink_m))
         return float(np.linalg.norm(want - self.clip_to(want, hull))) <= 1e-12
 
     def choose(self, t, xi, omega, feet, margin_m, exclude=None):
@@ -419,8 +497,9 @@ class Stepper:
             return np.asarray(self.sole_centre[self.swing], dtype=float)
         return np.asarray(feet[self.swing][0], dtype=float)
 
-    def begin_unload(self, t, side):
+    def begin_unload(self, t, side, squaring=False):
         self.square_pending = None
+        self.squaring = bool(squaring)
         self.state, self.swing, self.t_phase, self.traj = "unload", side, float(t), None
         # M2 session 2: a foot rolling on its ball unloads over step_toe_unload_s (its heel is brought down meanwhile, wbc.py)
         self.T_unload = float(self.p["step_toe_unload_s"]) if self.rolling.get(side, False) else float(self.p["step_unload_s"])
@@ -442,7 +521,10 @@ class Stepper:
         self.events.append((float(t), "touchdown", self.swing))
         self.landed, self.t_touchdown = self.swing, float(t)
         # a capture step (not a put-back): the recovery finishes on the landed foot and the trailing foot is brought beside it
-        self.square_pending = self.swing if (not self.held and bool(self.p.get("step_square_after_capture", False))) else None
+        # (a squaring step never is one, whatever the capture point did during its swing: M2 session 2 pass 2)
+        capture = not self.held and not self.squaring
+        self.square_pending = self.swing if (capture and bool(self.p.get("step_square_after_capture", False))) else None
+        self.squaring = False
         self.state, self.swing, self.traj = "stand", None, None
         self.steps += 1
         if self.steps >= int(self.p["step_max"]):
@@ -480,21 +562,38 @@ class Stepper:
             if since < float(p.get("step_other_foot_after_s", p["step_min_double_support_s"])):
                 return
             banned = self.landed if since < float(p["step_min_double_support_s"]) else None
-            side = None
+            side, squaring = None, False
             if self.square_pending is not None:
-                # M2 session 2: after a long fore-aft step no squaring: she stays in a split stance (the trailing foot would have
-                # to be lifted off its ball with the weight over the front foot, which failed every way tried)
+                # M2 session 2: after a long forward step no squaring: she stays in a split stance (the trailing foot would have
+                # to be lifted off its ball with the weight over the front foot, which failed every way tried). Pass 2: after a
+                # long backward step the trailing foot is the front one, flat: it squares up (push-180-1p00)
                 landed = self.square_pending
                 other = "left" if landed == "right" else "right"
                 off = _heading2(feet[landed][1]).T @ (np.asarray(self._centre(other, feet))[:2] - np.asarray(feet[landed][0])[:2])
-                if abs(float(off[0])) > float(p["step_square_max_fore_aft_m"]):
+                if -float(off[0]) > float(p["step_square_max_fore_aft_m"]):
                     self.square_pending = None
             if self.square_pending is not None:
-                # M2 pass 5: after a capture step, as soon as the landed foot holds the capture point alone, the weight goes onto
-                # it and the trailing foot is brought beside it (predict_target: the stance width), whatever the CoM's speed
+                # M2 pass 5: after a capture step the weight goes onto the landed foot and the trailing foot is brought beside it.
+                # M2 session 2 pass 2: only when the landed foot holds the capture point with its sole shrunk by
+                # step_square_hold_margin_m (at least the single-support contact inset; push-045-1p00 seed 0 squared with the law's
+                # centre of pressure 8 mm inside the 25 mm margin and the capture point ran out of the landed sole), or when the
+                # squared stance (contain_spot) contains the capture point predicted at the squaring step's touchdown. Not
+                # waiting for the centre of mass to slow (DEVIATION from the direction, measured: waiting for 0.15 m/s on the
+                # landed foot of a wide diagonal stance lowered the hips, the landed knee bent from 13 to 33 degrees and the
+                # capture point crept out of the min-share hull; 4 of the 12 full-shove runs passed against 6 without the wait)
                 landed = self.square_pending
-                if self.holds(landed, xi, omega, feet, margin_m):
-                    side = "left" if landed == "right" else "right"
+                other = "left" if landed == "right" else "right"
+                xi_sq = capture_point_after(np.asarray(xi, dtype=float)[:2], self.clip_to(
+                    np.asarray(xi, dtype=float)[:2], self.hull_of(feet_points(feet, (landed,), margin_m))), omega,
+                    float(p["step_unload_s"]) + float(p["step_swing_s"]))
+                if (self.holds(landed, xi, omega, feet, margin_m, float(p["step_square_hold_margin_m"]))
+                        or self.contain_spot(landed, other, xi_sq, feet, margin_m)[1]):
+                    side, squaring = other, True
+                elif share_out <= 0.0 and float(com_speed) <= float(p.get("step_square_speed_mps", math.inf)):
+                    # M2 session 2 pass 2: neither, with her slow and the capture point inside the min-share hull: the squaring is
+                    # given up and she stands in the stance she has (push-180-0p70: the capture point stayed 0.10 m ahead of the
+                    # landed rear foot, the law's aim on that foot was never reached and its knee bent to 26 degrees)
+                    self.square_pending = None
             if side is None and out > float(p["step_trigger_m"]) and out > prev:
                 side = self.choose(t, xi, omega, feet, margin_m, banned)
             if side is None and share_out > float(p["step_share_trigger_m"]) and share_out > share_prev:
@@ -514,10 +613,15 @@ class Stepper:
                     side = None
                 elif light != banned and self.holds(heavy, xi, omega, feet, margin_m):
                     side = light
+                elif self.steps > 0:
+                    # M2 session 2 pass 2: after a step only the light foot may answer this trigger (af99bfd7 held-3: the front
+                    # foot of a split stance, carrying 0.7 of her weight, was lifted and she stood on the rear one, 0.16 m behind
+                    # the capture point)
+                    side = None if light == banned else self.choose(t, xi, omega, feet, margin_m, heavy)
                 else:
                     side = self.choose(t, xi, omega, feet, margin_m, banned)
             if side is not None:                                       # outside, moving further out, and a step can help
-                self.begin_unload(t, side)
+                self.begin_unload(t, side, squaring)
                 if float(p["step_unload_s"]) <= 0.0:
                     self.begin_swing(t, self.swing, self._start(feet), self.predict_target(t, xi, omega, feet, margin_m), floor_z)
             return
