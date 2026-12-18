@@ -2070,7 +2070,9 @@ def test_a_foot_whose_toe_is_still_bent_on_the_floor_at_lift_off_keeps_its_toe_t
     f = res["f"][2:4]
     mu = float(P["friction_mu"]) * share
     assert np.all(np.abs(f[:, :2]) <= mu * f[:, 2:3] + 0.1), f          # 0.1 N: osqp's tolerance (0.02 to 0.03 N seen)
-    assert ctrl.last["swing_rows"] == 1
+    # INTENT CHANGED in M2 session 2 pass 7: the hinge's height row and a row holding the foot's pitch (2 rows, was 1): with the
+    # height row alone the knee turned the whole foot about the toe's tip (test_while_the_toe_tip_holds_the_foot_keeps_its_pitch...)
+    assert ctrl.last["swing_rows"] == 2
     q[r.hinge_qadr[jt]] = math.radians(0.5)
     mod.act({**_obs(su, t + 0.004, right=0.0, left=1.0), "qpos": q})
     res = ctrl.last["res"]
@@ -2141,3 +2143,105 @@ def test_a_toe_tip_still_pressed_by_its_spring_is_not_a_touchdown():
     assert st.state == "swing", st.events[-2:]
     mod.act({**_obs(su, tt + 0.002, right=(spring + 2.0 * td_n) / w, left=0.8), "qpos": q})
     assert st.state == "stand" and st.events[-1][1] == "touchdown"
+
+
+# ------------------------------------------------------------------------------ M2 session 2 pass 7: every step, not only the first
+# Measured on push-000-1p00 seed 0 with the pre-swing on (pass 6 code, every 10 ms): the first step's swing foot (left) stayed in its
+# toe-tip state from lift-off (5.180 s) to 5.318 s, 138 ms of a 200 ms swing; the tip held still, its sole centre moved 5 mm along
+# the floor meanwhile while the swing trajectory's clock ran on (its horizontal motion runs from 15 % to 85 % of the swing). It had
+# 60 ms left to travel 0.36 m, landed at x = 0.165 m against a target of 0.369 m (204 mm short), and the capture point was 127 mm
+# outside both feet at touchdown: the second (trailing) step from a heel-up foot was then a capture step, and she fell.
+
+
+def test_the_swing_trajectorys_clock_starts_when_the_toe_leaves_the_floor_not_while_its_tip_still_holds():
+    """While a lifted foot's bent toe still presses its tip on the floor (the tip state, its tip held still in the plan), the swing
+    trajectory is held at its start, at the sole's present place: the swing proper (its 0.25 s, its horizontal motion) begins when
+    the toe leaves. The touchdown rule still counts from the lift-off (a foot that falls back onto the floor is a touchdown)."""
+    su, mod, ctrl, _ = _preswing(0.0)
+    r = ctrl.robot
+    st = ctrl.stepper
+    t = st.t_phase + st.T_unload
+    jt = r.hinge_names.index("toe_right")
+    ja = r.hinge_names.index("ankle_pdflex_right")
+    q = su.data.qpos.copy()
+    q[r.hinge_qadr[ja]] -= math.radians(20.0)
+    q[r.hinge_qadr[jt]] += math.radians(20.0)
+    mod.act({**_obs(su, t, right=0.2, left=0.8), "qpos": q})
+    assert st.state == "swing" and ctrl.last["toe_state"]["right"] == "tip"
+    t_lift = [e for e in st.events if e[1] == "lift"][-1][0]
+    T = st.T_swing
+    for dt in (0.04, 0.08):
+        mod.act({**_obs(su, t + dt, right=0.1, left=0.9), "qpos": q})
+        assert ctrl.last["toe_state"]["right"] == "tip"
+        assert abs(st._remaining_s(t + dt) - st.T_swing) < 1e-9, (dt, st._remaining_s(t + dt), st.T_swing)
+        pr, vr, _ = st.traj.sample(t + dt - st.t_phase)
+        c = r.sole_frame("right")[0]
+        assert np.allclose(pr[:2], c[:2], atol=1e-9) and np.allclose(vr, 0.0, atol=1e-9), (pr, c)
+    assert [e for e in st.events if e[1] == "lift"][-1][0] == t_lift          # the lift-off stays where it was
+    # the toe back on its limit: the swing's clock runs from here
+    q[r.hinge_qadr[jt]] = math.radians(0.5)
+    t1 = t + 0.084
+    mod.act({**_obs(su, t1, right=0.0, left=1.0), "qpos": q})
+    assert ctrl.last["toe_state"]["right"] == "locked"
+    mod.act({**_obs(su, t1 + 0.02, right=0.0, left=1.0), "qpos": q})
+    assert st.T_swing - st._remaining_s(t1 + 0.02) > 0.015, (st.T_swing, st._remaining_s(t1 + 0.02))
+    assert abs(T - st.T_swing) < 0.05
+
+
+def test_while_the_toe_tip_holds_the_foot_keeps_its_pitch_so_the_rising_hinge_straightens_the_toe():
+    """Measured (pass 7, push-000-1p00 seed 0, pre-swing on, with the swing clock held during the tip): over the 118 ms tip phase the
+    swing knee went from 29 to 56 deg against its held target of 35, the foot's pitch from 14 to 25 deg and the heel from 37 to
+    108 mm: the hinge-height row was met by turning the whole foot about its toe tip, which keeps the toe bent (the hinge's height
+    goal rises with the pitch). In the tip state the swing task also holds the foot's pitch (its rate damped, toward its pitch at
+    lift-off), so the hinge can rise only by straightening the toe."""
+    su, mod, ctrl, _ = _preswing(0.0)
+    r = ctrl.robot
+    st = ctrl.stepper
+    t = st.t_phase + st.T_unload
+    jt = r.hinge_names.index("toe_right")
+    ja = r.hinge_names.index("ankle_pdflex_right")
+    q = su.data.qpos.copy()
+    q[r.hinge_qadr[ja]] -= math.radians(20.0)
+    q[r.hinge_qadr[jt]] += math.radians(20.0)
+    mod.act({**_obs(su, t, right=0.2, left=0.8), "qpos": q})
+    assert st.state == "swing" and ctrl.last["toe_state"]["right"] == "tip"
+    assert ctrl.last["swing_rows"] == 2
+    res = ctrl.last["res"]
+    qdd = res["qdd"]
+    _, R = r.sole_frame("right")
+    _, jr = r.jac_point(r.foot["right"], r.sole_frame("right")[0])
+    _, jdr = r.jacdot_point(r.foot["right"], r.sole_frame("right")[0])
+    pitch_acc = float(R[:, 1] @ (jr @ qdd + jdr @ r.qvel))
+    assert abs(pitch_acc) < 5.0, pitch_acc                                # rad/s^2: the foot's pitch held
+    # (the toe's straightening itself is measured in the run, not here: this hand-set state does not put the toe box on the floor.
+    # push-000-1p00 seed 0, pre-swing on: tip phase 60 ms with the pitch row, 118 ms without)
+
+
+def test_the_swing_knees_base_angle_is_kept_from_the_pre_swing_into_the_swing_whatever_the_pre_swings_length():
+    """Found in pass 7 (a pre-swing of 65 ms, not a whole number of 2 ms control periods): the swing knee's profile is added to the
+    knee's angle when the unload began; the swing took that record for stale (it compared the unload's start with the lift-off
+    less the planned pre-swing, 1 ms apart) and re-based the profile on the knee at lift-off, 42 deg: a 70 deg target at lift-off
+    (push-000-1p00 seed 0, second step). The record is the unload's own."""
+    scn = {**STEP_PRE, "params": {**P_PRE, "step_preswing_share": 0.26}}
+    su, mod = _setup(scn)
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    t = RAMP_S + 0.5
+    mod.act(_obs(su, t))
+    ctrl.stepper.begin_unload(t + 0.002, "right")
+    st = ctrl.stepper
+    assert abs(st.T_unload / 0.002 - round(st.T_unload / 0.002)) > 0.1      # not a whole number of control periods
+    q = su.data.qpos.copy()
+    jk = r.hinge_names.index("knee_right")
+    k = t + 0.002
+    mod.act(_obs(su, k))
+    base = ctrl._swing_k0[1]
+    while st.state == "unload":
+        k += 0.002
+        q[r.hinge_qadr[jk]] += math.radians(0.5)                           # the knee bends through the pre-swing
+        mod.act({**_obs(su, k, right=0.2, left=0.8), "qpos": q})
+    assert st.state == "swing"
+    mod.act({**_obs(su, k + 0.002, right=0.0, left=1.0), "qpos": q})
+    assert abs(ctrl._swing_k0[1] - base) < 1e-12, (math.degrees(ctrl._swing_k0[1]), math.degrees(base))

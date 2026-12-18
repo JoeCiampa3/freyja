@@ -337,7 +337,9 @@ class Stepper:
         self.swing = None              # the side stepping, in unload and swing
         self.traj = None
         self.T_swing = float(p.get("step_swing_s", 0.0))   # the current swing's planned duration (swing_duration)
-        self.t_phase = 0.0             # when the current phase began
+        self.t_phase = 0.0             # when the current phase began (a swing: its clock, held while the toe's tip holds)
+        self.t_lift = 0.0              # the current swing's lift-off
+        self.t_unload = -math.inf      # the current (or last) unload's start
         self.t_touchdown = -math.inf
         self.landed = None
         self.steps = 0
@@ -568,6 +570,7 @@ class Stepper:
         self.square_pending = None
         self.squaring = bool(squaring)
         self.state, self.swing, self.t_phase, self.traj = "unload", side, float(t), None
+        self.t_unload = float(t)
         # M2 session 2: a foot rolling on its ball unloads over step_toe_unload_s (its heel is brought down meanwhile, wbc.py).
         # M2 session 3 pass 5: with step_preswing every foot unloads in a pre-swing of its own duration (unload_s)
         self.T_unload = self.unload_s(self.rolling.get(side, False))
@@ -597,7 +600,23 @@ class Stepper:
                                     horizontal_start_share=float(p["step_horizontal_start_share"]),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
         self.state, self.swing, self.t_phase = "swing", side, float(t)
+        self.t_lift = float(t)
         self.events.append((float(t), "lift", side))
+
+    def hold_swing(self, t, start):
+        """M2 session 2 pass 7: the lifted foot's bent toe still presses its tip on the floor (wbc.py's tip state): the swing proper
+        has not begun. Its clock (t_phase) is held at t and its trajectory starts again from the sole's present centre `start` to
+        the same landing spot; the lift-off time (t_lift, the touchdown rule's) is kept."""
+        if self.state != "swing" or self.traj is None:
+            return
+        end = self.traj.target
+        p = self.p
+        self.T_swing = swing_duration(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]), p)
+        self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
+                                    clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
+                                    horizontal_start_share=float(p["step_horizontal_start_share"]),
+                                    lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
+        self.t_phase = float(t)
 
     def touchdown(self, t):
         self.events.append((float(t), "touchdown", self.swing))
@@ -723,7 +742,8 @@ class Stepper:
             return
         tau = t - self.t_phase
         T = self.T_swing
-        if tau >= float(p["step_touchdown_after"]) * T and fz[self.swing] > float(p["step_touchdown_n"]):
+        # the touchdown rule counts from the lift-off (pass 7: the swing's clock t_phase is held while the toe's tip still holds)
+        if t - self.t_lift >= float(p["step_touchdown_after"]) * T and fz[self.swing] > float(p["step_touchdown_n"]):
             self.touchdown(t)
             return
         if tau < float(p["step_retarget_until"]) * T:

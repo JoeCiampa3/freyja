@@ -153,6 +153,7 @@ class Controller:
         self._swing_k0 = None
         self.toe_state = {s: "locked" for s in SIDES}            # each toe in the plan: locked, roll, tip or free (_toe_states)
         self._tip = {s: False for s in SIDES}                     # a swing foot whose bent toe still presses its tip on the floor
+        self._tip_pitch = None                                    # pass 7: ((lift time, side), the sole's pitch at lift-off, rad)
         self.anchor = {}                                          # {side: a rolling foot's front edge when it began to roll}
         self._stance_foot = None                                  # the last stance foot (the balance blend after a touchdown)
         self.centre_i = np.zeros(2)                               # the centring term added to the standing aim after a step (m)
@@ -397,10 +398,12 @@ class Controller:
             tau = t - (st.t_phase + st.T_unload)
         else:
             dist = float(np.linalg.norm(st.traj.target[:2] - st.traj.p0[:2]))
+            # pass 7: the pre-swing's record is this step's when it was made at this step's unload start (t_phase, the swing's
+            # clock, is held while the toe's tip holds; lift-off less the pre-swing's length missed by 1 ms at a 65 ms pre-swing)
             fresh = rec is not None and rec[0][2] == side and (
-                (rec[0][0] == "pre" and rec[0][1] >= st.t_phase - st.T_unload - 1e-6) or rec[0] == ("lift", st.t_phase, side))
+                (rec[0][0] == "pre" and abs(rec[0][1] - st.t_unload) < 1e-9) or rec[0] == ("lift", st.t_lift, side))
             if not fresh:
-                rec = (("lift", st.t_phase, side), qk, 0.0)
+                rec = (("lift", st.t_lift, side), qk, 0.0)
             tau = t - st.t_phase
         self._swing_k0 = rec = (rec[0], rec[1], max(rec[2], wbc_step.swing_knee_scale(dist, p)))
         Tsw = max(float(st.T_swing if st.state == "swing" else p["step_swing_s"]), 1e-6)
@@ -562,6 +565,11 @@ class Controller:
             if self.anchor.get(st.swing) is None:
                 self.anchor[st.swing] = self._pivot(st.swing)
         self.toe_state = self._toe_states()
+        if st.state == "swing" and self.toe_state.get(st.swing) == "tip":
+            # M2 session 2 pass 7: the swing proper begins when the toe leaves the floor: its trajectory's clock is held at the
+            # sole's present place until then (push-000-1p00 seed 0, pre-swing on: the tip held 138 ms of a 200 ms swing while the
+            # clock ran, and the foot landed 204 mm short of its target)
+            st.hold_swing(t, frames[st.swing][0])
         feet = {s: self._balance_foot(s, frames, margin) for s in SIDES}
         if st.steps > 0 and any(self.toe.values()):
             # M2 session 2: once she has stepped, the stand point is between the feet as the balance law sees them (a rolling
@@ -662,7 +670,7 @@ class Controller:
                 prev = float(self.last["res"]["f"][4 * i:4 * i + 4, 2].sum())
                 max_load[i] = max(min(max_load[i], prev + r.mass * r.g / (self.rate_hz * T_load)), float(min_load[i]))
         foot_eq, tasks = [], []
-        mu_scale = np.ones(self.n_points)                       # each point's share of friction_mu (pass 6: a swing toe's tip)
+        mu_scale = np.ones(self.n_points)                     # each point's share of friction_mu (pass 6: a swing toe's tip)
         swing_rows = 0
         knee_sw = self._swing_knee(t, xi, w, feet, margin, frames)
         all_pts = np.zeros((self.n_points, 3))
@@ -781,8 +789,17 @@ class Controller:
                     th_z = float(r.m.geom_size[r.toe_sole[s]][2])               # the hinge's height over the toe's bottom face
                     hz = float(ref["floor_z"]) + lt * math.sin(max(pitch, 0.0)) + th_z * math.cos(pitch) + float(p["toe_tip_clear_m"])
                     az = float(p["swing_kp"]) * (hz - float(hp[2])) - float(p["swing_kd"]) * float(jph[2] @ qd) - float(jdph[2] @ qd)
-                    tasks.append(("swing", jph[2:3], np.array([az]), float(p["w_swing_foot"])))
-                    swing_rows = 1
+                    # Pass 7: and the foot's pitch held at its pitch at lift-off (swing_rot_kp, swing_rot_kd), so that the hinge rises
+                    # by straightening the toe; with the height row alone the knee turned the whole foot about the toe's tip (pitch 14
+                    # to 25 deg, knee 29 to 56 deg against 35, the toe kept bent for 118 ms: push-000-1p00 seed 0, pre-swing on)
+                    key = (st.t_lift, s)
+                    if self._tip_pitch is None or self._tip_pitch[0] != key:
+                        self._tip_pitch = (key, pitch)
+                    ay = R[:, 1]
+                    apit = (float(p["swing_rot_kp"]) * (self._tip_pitch[1] - pitch) - float(p["swing_rot_kd"]) * float(ay @ v6[3:])
+                            - float(ay @ drift[3:]))
+                    tasks.append(("swing", np.vstack([jph[2:3], ay @ jr]), np.array([az, apit]), float(p["w_swing_foot"])))
+                    swing_rows = 2
                 else:
                     tasks.append(("swing", J6, b6, float(p["w_swing_foot"])))
                     swing_rows = 6
