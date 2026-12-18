@@ -8,7 +8,8 @@ Display and measurement only.
     bones_doc   the fitted bones, read-only from the gitignored folders cad/workbench/mesh/ribcage/ and cad/workbench/mesh/skeleton/ (the
                 BodyParts3D fit, CC BY-SA 2.1 JP, and the NIH pelvis; never in git, never published), each with the spine bone it rides:
                 a vertebra its own, a rib and its costal cartilage their thoracic vertebra, C7, the girdle and the sternum T1 and T4
-                [display], the pelvis and the femurs the pelvis; the discs are not drawn. Absent folders are named, not an error
+                [display], the pelvis the pelvis and the femurs the fixed legs (memo 130d: the pelvis turns about the hips, the thighs
+                stay); the discs are not drawn. Absent folders are named, not an error
     solver_js   round 3's JS port of the solver (build_spring_model.SOLVER_JS, verbatim) inside a wrapper that hands its exports to
                 window.FreyjaSpringSolver, so its top-level names stay out of the page's scope
 
@@ -100,8 +101,10 @@ def rides(kind, name):
         return STERNUM_RIDES
     if kind == "girdle":
         return "T1"
-    if kind in ("pelvis", "femurs"):
+    if kind == "pelvis":
         return "pelvis"
+    if kind == "femurs":
+        return "legs"
     return None
 
 

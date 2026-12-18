@@ -117,7 +117,7 @@ def test_g6_the_spinous_step_at_t8_9_is_the_tip_swing_across_t9s_side_axis():
 # -- the table
 
 def test_the_file_has_its_banner_and_the_briefs_pose_table(doc):
-    assert doc["schema"] == sd.SCHEMA == "spine-diff/3"
+    assert doc["schema"] == sd.SCHEMA == "spine-diff/4"
     assert doc["generated_by"].startswith("tools/skeleton/spine_diff.py")
     assert doc["inputs"].startswith("sha256:")
     assert [p["name"] for p in doc["poses"]] == POSES

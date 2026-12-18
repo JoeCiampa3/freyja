@@ -7,7 +7,13 @@
  *   port of the solver gives (/api/ui/spine/solver.js, build_spring_model.SOLVER_JS verbatim) on spine_model.json's solver inputs for the
  *   chosen spring set (round 3's presets: none, the default and the brief's machine; stock; balanced; round 2's ring; memo 130b); a total
  *   past the stops is shown at the furthest total the column reaches, and the pane says so.
- * - Reset (the button, or the key 0 outside a form field): the pose upright and the camera behind; what is shown stays.
+ * - Hips (memo 130d): off (the pelvis fixed, memo 130 to 130c, the default); the human rhythm (the forward slider is then the total trunk
+ *   flexion against the thighs, split by spine_diff.json's sourced lumbopelvic rhythm into a hip angle, the same for both bodies, and a spine
+ *   total each body takes); the machine matching the chest (the rhythm, plus the machine's extra hip that turns its thorax onto the human's).
+ *   The pelvis turns about the hip axis and the legs stay: spine_skin.json's pelvis weight splits by the hips section's pelvis fraction, the
+ *   femurs ride the legs. Forward and back bends only.
+ * - Reset (the button, or the key 0 outside a form field): the pose upright and the camera behind; the key 9 (and its button) the same with
+ *   the camera at her right side; what is shown stays.
  * - The skin: the workbench body mesh, linear blend skinning with spine_skin.json's one weight set for both; the heat map colours the
  *   machine's skin by its distance from the human's (0, 3, 10, 30, 100 mm); the back, waist and front numbers use spine_diff.json's regions.
  * - The bones: the fitted meshes from the gitignored folders (/api/ui/spine/bones), each riding its spine bone; the 6905 housing marker on
@@ -109,14 +115,50 @@
     return { angles: out, info };
   }
   function boneList(M) { return M.vertebrae.map((v) => v.name).concat([M.base]); }
-  function skinInto(out, rest, skin, X, bones) { // linear blend skinning, float64 sums into a Float32Array
+  /* the hips (memo 130d; spine_hips.py's rules, line for line): the pelvis turns about the hip axis, the legs stay */
+  const LEGS = "legs";
+  function hipFromDoc(d, T) { // the hip flexion (deg) for a total trunk flexion T, from the rhythm as spine_diff.json carries it
+    if (T >= 0) {
+      const kT = d.forward.knots_trunk_deg, kH = d.forward.knots_hip_deg, n = kT.length;
+      if (T > kT[n - 1]) return kH[n - 1] + (T - kT[n - 1]) * d.forward.beyond_slope;
+      for (let i = 1; i < n; i++) if (T <= kT[i]) return kH[i - 1] + (kH[i] - kH[i - 1]) * (T - kT[i - 1]) / (kT[i] - kT[i - 1]);
+    }
+    const [a, b, c] = d.backward.quadratic_lumbar_on_hip, x0 = d.backward.fit_from_hip_deg, e = -T, e0 = x0 + a * x0 * x0 + b * x0 + c;
+    if (e <= e0) return -e * x0 / e0;
+    const p = 1 + b;
+    return -(-p + Math.sqrt(p * p - 4 * a * (c - e))) / (2 * a);
+  }
+  function hipTurn(axis, H) { return about(axis.point_mm, rot(axis.direction.map((v) => -v), H)); }
+  function withHips(X, Xh) { const out = {}; for (const [k, v] of Object.entries(X)) out[k] = mul(Xh, v); out[LEGS] = I4(); return out; }
+  function chestTurn(Vm, Vh, thorax) { // the extra hip flexion that turns the machine's thorax onto the human's (sagittal least squares)
+    let mx = 0, my = 0, hx = 0, hy = 0; const n = thorax.length;
+    for (const v of thorax) { mx += Vm[3 * v]; my += Vm[3 * v + 1]; hx += Vh[3 * v]; hy += Vh[3 * v + 1]; }
+    mx /= n; my /= n; hx /= n; hy /= n;
+    let s = 0, c = 0;
+    for (const v of thorax) { const a = Vm[3 * v] - mx, b = Vm[3 * v + 1] - my, p = Vh[3 * v] - hx, q = Vh[3 * v + 1] - hy; s += a * q - b * p; c += a * p + b * q; }
+    return -Math.atan2(s, c) / D2R;
+  }
+  function chestOffset(Vm, Vh, thorax) {
+    const d = [0, 0, 0];
+    for (const v of thorax) for (let j = 0; j < 3; j++) d[j] += Vh[3 * v + j] - Vm[3 * v + j];
+    return Math.hypot(...d) / thorax.length;
+  }
+  function skinInto(out, rest, skin, X, bones, split) { // linear blend skinning, float64 sums into a Float32Array; split: the hip's
+    // {pel: the pelvis bone's index, f: per vertex the pelvis share of its pelvis weight}, the rest of that weight on the fixed legs
     const k = skin.influences, idx = skin.skin_index, w = skin.skin_weight, Xs = bones.map((b) => X[b]), n = rest.length / 3;
+    const G = split ? X[LEGS] : null;
     for (let v = 0; v < n; v++) {
       const x = rest[3 * v], y = rest[3 * v + 1], z = rest[3 * v + 2];
       let px = 0, py = 0, pz = 0;
       for (let j = 0; j < k; j++) {
-        const ww = w[k * v + j]; if (!ww) continue;
-        const A = Xs[idx[k * v + j]];
+        let ww = w[k * v + j]; if (!ww) continue;
+        const b = idx[k * v + j], A = Xs[b];
+        if (split && b === split.pel) {
+          const f = split.f[v], wl = ww * (1 - f);
+          ww *= f;
+          if (wl) { px += wl * (G[0] * x + G[1] * y + G[2] * z + G[3]); py += wl * (G[4] * x + G[5] * y + G[6] * z + G[7]); pz += wl * (G[8] * x + G[9] * y + G[10] * z + G[11]); }
+          if (!ww) continue;
+        }
         px += ww * (A[0] * x + A[1] * y + A[2] * z + A[3]); py += ww * (A[4] * x + A[5] * y + A[6] * z + A[7]); pz += ww * (A[8] * x + A[9] * y + A[10] * z + A[11]);
       }
       out[3 * v] = px; out[3 * v + 1] = py; out[3 * v + 2] = pz;
@@ -136,7 +178,8 @@
     for (let i = 1; i < HEAT.length; i++) if (mm <= HEAT[i][0]) { const [a, ca] = HEAT[i - 1], [b, cb] = HEAT[i], t = (mm - a) / (b - a); return ca.map((c, j) => c + (cb[j] - c) * t); }
     return HEAT[HEAT.length - 1][1];
   }
-  const MATH = { mul, rot, about, levelTurn, apply, chain, humanAngles, humanPose, machinePose, machineAngles, skinInto, regionStats, boneList };
+  const MATH = { mul, rot, about, levelTurn, apply, chain, humanAngles, humanPose, machinePose, machineAngles, skinInto, regionStats, boneList,
+    hipFromDoc, hipTurn, withHips, chestTurn, chestOffset };
 
   /* ---------------------------------------------------------------- the pane */
   async function render(main, r, live, U) {
@@ -170,7 +213,10 @@
     /* -- state and controls */
     const lim = M.human.limits_deg, tw = M.machine.twist.range_each_way_deg;
     const sol = M.machine.solver;
-    const st = { fe: 0, lb: 0, ar: 0, loads: null, poseName: "upright", show: "both", skin: true, bones: true, heat: false, cam: "back", springs: sol.default };
+    const HP = DF && DF.hips ? DF.hips : null;
+    const st = { fe: 0, lb: 0, ar: 0, loads: null, poseName: "upright", show: "both", skin: true, bones: true, heat: false, cam: "back", springs: sol.default, hips: HP ? HP.settings.default : "off" };
+    const split = HP ? { pel: boneList(M).indexOf(M.base), f: new Float64Array(Dm.body.vertices.length / 3) } : null;
+    if (HP) HP.skin.pelvis_fraction.vertices.forEach((v, i) => { split.f[v] = HP.skin.pelvis_fraction.fraction[i]; });
     const START = { fe: 0, lb: 0, ar: 0, loads: null, poseName: "upright", cam: "back" }; // what reset puts back; the display choices stay
     view.state = st;
     const poses = DF ? DF.poses : [];
@@ -185,26 +231,33 @@
     const sliders = [slider("fe", "Forward (+) / back (−), deg", -Math.ceil(lim.ext.sum_of_ranges), Math.ceil(lim.flex.sum_of_ranges)),
       slider("lb", "Side: right (+) / left (−), deg", -Math.ceil(lim.lb.sum_of_ranges), Math.ceil(lim.lb.sum_of_ranges)),
       slider("ar", "Twist: left (+) / right (−), deg", -tw, tw)];
+    // a hold with the hips on: its total trunk flexion is its own lean (the hips section's holds_lean_deg), not memo 130's spine total
+    const poseFe = (p) => (st.hips !== "off" && HP && p.loads && HP.holds_lean_deg[p.name] !== undefined ? HP.holds_lean_deg[p.name] : p.total_deg.fe);
     sel.addEventListener("change", () => {
       const p = poses[+sel.value];
-      if (!p) { st.loads = null; st.poseName = null; } else { st.fe = p.total_deg.fe; st.lb = p.total_deg.lb; st.ar = p.total_deg.ar; st.loads = p.loads; st.poseName = p.name; }
+      if (!p) { st.loads = null; st.poseName = null; } else { st.fe = poseFe(p); st.lb = p.total_deg.lb; st.ar = p.total_deg.ar; st.loads = p.loads; st.poseName = p.name; }
       update();
     });
     const radio = (name, opts, key) => h("div", { class: "spine-seg", role: "radiogroup", "aria-label": name, "data-key": key }, opts.map(([v, t, title]) => {
       const b = h("button", { type: "button", "data-v": v, "aria-pressed": String(st[key] === v), title: title || null }, t);
-      b.addEventListener("click", () => { st[key] = v; update(); });
+      b.addEventListener("click", () => { st[key] = v; if (key === "hips") rePose(); update(); });
       return b;
     }));
     const toggle = (key, label) => { const c = h("input", { type: "checkbox", "data-toggle": key }); c.checked = st[key]; c.addEventListener("change", () => { st[key] = c.checked; update(); }); return h("label", { class: "spine-toggle" }, c, " " + label); };
     const SHORT = { off: "None", stock: "Stock", couple: "Balanced", ring: "Ring" };
     const resetBtn = h("button", { type: "button", class: "spine-reset", "data-action": "reset", title: "The pose upright and the camera behind (key 0); what is shown stays" }, "Reset pose (0)");
     resetBtn.addEventListener("click", () => reset());
-    add(side, h("h3", null, "Pose"), sliders.map((s) => s.row), h("label", { class: "spine-slider" }, h("span", null, "Load case"), sel), resetBtn,
+    const sideBtn = h("button", { type: "button", class: "spine-reset", "data-action": "reset-side", title: "The pose upright and the camera at her right side (key 9); what is shown stays" }, "Upright, side view (9)");
+    sideBtn.addEventListener("click", () => reset("side"));
+    const HSHORT = { off: "Off", rhythm: "Human rhythm", chest: "Matches chest" };
+    add(side, h("h3", null, "Pose"), sliders.map((s) => s.row), h("label", { class: "spine-slider" }, h("span", null, "Load case"), sel), h("div", { class: "spine-resets" }, resetBtn, sideBtn),
+      HP ? [h("h3", null, "Hips"), radio("Hips", HP.settings.order.map((k) => [k, HSHORT[k] || k, HP.settings.labels[k]]), "hips")] : null,
       h("h3", null, "Machine springs"), radio("Springs", sol.order.map((k) => [k, SHORT[k] || k, sol.sets[k].label]), "springs"),
       h("h3", null, "Show"), radio("Variant", [["human", "Human"], ["machine", "Machine"], ["both", "Both"]], "show"),
       toggle("skin", "Skin"), toggle("bones", "Bones"), toggle("heat", "Skin difference (heat map)"),
       h("h3", null, "View"), radio("Camera", [["back", "Back"], ["side", "Side"], ["front", "Front"], ["three", "¾"]], "cam"),
       h("div", { class: "spine-legend small" }, h("span", null, "machine − human: "), HEAT.map(([mm, c]) => h("span", { class: "spine-chip", style: "background:rgb(" + c.map((x) => Math.round(255 * x)).join(",") + ");color:" + (c[0] + c[1] + c[2] < 1.5 ? "#fff" : "#222") }, mm + " mm"))),
+      h("p", { class: "muted small spine-keys" }, "Keys: 0 upright, camera behind; 9 upright, camera at her right side (not in a form field)."),
       h("p", { class: "muted small" }, "Display and measurement only: nothing here is in freyja.xml or a load."));
 
     /* -- the scene */
@@ -273,13 +326,28 @@
       for (const b of side.querySelectorAll(".spine-seg button")) b.setAttribute("aria-pressed", String(st[b.parentNode.dataset.key] === b.dataset.v));
       if (st.cam !== lastCam) { orbit = { az: CAMS[st.cam], el: st.cam === "three" ? 0.25 : 0.05, dist: 2800 }; lastCam = st.cam; }
       const total = { fe: st.fe, lb: st.lb, ar: st.ar };
-      const hum = humanAngles(M, total), mach = machineAngles(M, S, total, st.loads, st.springs);
-      const Xh = hum.angles ? humanPose(M, hum.angles) : null, Xm = mach.angles ? machinePose(M, mach.angles) : null;
+      // the hips: the forward slider is the total trunk flexion; the hip takes the rhythm's share and each spine the rest
+      const hipsOn = !!(HP && st.hips !== "off"), sagittal = !st.lb && !st.ar;
+      const hip = hipsOn && sagittal ? hipFromDoc(HP.rhythm, st.fe) : 0;
+      const spineTotal = { fe: st.fe - hip, lb: st.lb, ar: st.ar };
+      const hum = humanAngles(M, spineTotal), mach = machineAngles(M, S, spineTotal, st.loads, st.springs);
+      const sp = hipsOn ? split : null, Xh0 = HP ? hipTurn(HP.axis, hip) : I4();
+      const Xh = hum.angles ? withHips(humanPose(M, hum.angles), Xh0) : null, Xm0 = mach.angles ? machinePose(M, mach.angles) : null;
+      let extra = 0, Xm = Xm0 ? withHips(Xm0, Xh0) : null;
       const showH = st.show !== "machine" && Xh, showM = st.show !== "human" && Xm;
-      let Vh = null, Vm = null;
+      let Vh = null, Vm = null, chest = null;
       if (SK) {
-        if (Xh) Vh = skinInto(skinH.geometry.attributes.position.array, rest, SK, Xh, bones);
-        if (Xm) Vm = skinInto(skinM.geometry.attributes.position.array, rest, SK, Xm, bones);
+        if (Xh) Vh = skinInto(skinH.geometry.attributes.position.array, rest, SK, Xh, bones, sp);
+        if (Xm && Vh && hipsOn && st.hips === "chest" && sagittal) {
+          const tmp = new Float64Array(rest.length); // stepped as spine_hips.py does: until a step is below 1e-6 deg, at most 8 steps
+          for (let i = 0; i < 8; i++) {
+            const step = chestTurn(skinInto(tmp, rest, SK, Xm, bones, sp), Vh, HP.skin.thorax_vertices);
+            extra += step; Xm = withHips(Xm0, hipTurn(HP.axis, hip + extra));
+            if (Math.abs(step) < 1e-6) break;
+          }
+        }
+        if (Xm) Vm = skinInto(skinM.geometry.attributes.position.array, rest, SK, Xm, bones, sp);
+        if (Vh && Vm && HP) chest = { turn_deg: chestTurn(Vm, Vh, HP.skin.thorax_vertices), offset_mm: chestOffset(Vm, Vh, HP.skin.thorax_vertices) };
         for (const m of [skinH, skinM]) { m.geometry.attributes.position.needsUpdate = true; m.geometry.computeVertexNormals(); }
         const col = skinM.geometry.attributes.color.array;
         if (st.heat && Vh && Vm) for (let v = 0; v < nV; v++) { const c = heat(Math.hypot(Vm[3 * v] - Vh[3 * v], Vm[3 * v + 1] - Vh[3 * v + 1], Vm[3 * v + 2] - Vh[3 * v + 2])); col[3 * v] = c[0]; col[3 * v + 1] = c[1]; col[3 * v + 2] = c[2]; }
@@ -297,24 +365,40 @@
       for (const m of marker) { m.visible = !!(st.bones && showM); if (Xm) m.matrix.copy(m4(Xm[m.userData.rides]).multiply(m.userData.base)); }
       draw();
       const stats = DF && Vh && Vm ? regionStats(Vm, Vh, DF.regions_vertices) : null;
-      view.last = { total, springs: st.springs, human: hum, machine: mach, stats, Xh, Xm, Vh: Vh ? Array.from(Vh) : null, Vm: Vm ? Array.from(Vm) : null, drawn: { skinH: !!(skinH && skinH.visible), skinM: !!(skinM && skinM.visible), bones: boneMeshes.human.length } };
-      readout.replaceChildren(...summary(hum, mach, stats));
+      const hips = { setting: st.hips, on: hipsOn, sagittal, trunk_deg: st.fe, hip_deg: hip, extra_hip_deg: extra, machine_hip_deg: hip + extra,
+        spine_total_deg: spineTotal.fe, machine_spine_deg: mach.angles ? M.levels.reduce((a, L) => a + mach.angles[L.name].fe, 0) : null, chest,
+        extrapolated: hipsOn && sagittal && (st.fe > HP.rhythm.measured_to_deg.forward + 1e-9 || st.fe < HP.rhythm.measured_to_deg.backward - 1e-9) };
+      view.last = { total, hips, springs: st.springs, human: hum, machine: mach, stats, Xh, Xm, Vh: Vh ? Array.from(Vh) : null, Vm: Vm ? Array.from(Vm) : null, drawn: { skinH: !!(skinH && skinH.visible), skinM: !!(skinM && skinM.visible), bones: boneMeshes.human.length } };
+      readout.replaceChildren(...summary(hum, mach, stats, hips));
+      for (const s of sliders) if (s.key === "fe") s.row.firstChild.textContent = hipsOn ? "Trunk flexion against the thighs (+) / back (−), deg" : "Forward (+) / back (−), deg";
     }
-    function summary(hum, mach, stats) {
+    function summary(hum, mach, stats, hips) {
       const out = [];
       const pr = (x) => (x === null || x === undefined ? "–" : x.toFixed(1));
       out.push(h("p", null, "Machine springs: " + sol.sets[st.springs].label + "."));
+      if (hips.on && !hips.sagittal) out.push(h("p", { class: "spine-warn" }, "Hips: forward and back bends only; with a side bend or a twist the hip stays at 0 and the spine takes it all."));
+      if (hips.on && hips.sagittal) {
+        out.push(h("p", { "data-hips": hips.setting }, "Hips (" + HP.settings.labels[hips.setting] + "): trunk " + pr(hips.trunk_deg) + " deg = hip " + pr(hips.hip_deg) + " + spine " + pr(hips.spine_total_deg) + " deg (human" + (hips.machine_spine_deg !== null && Math.abs(hips.machine_spine_deg - hips.spine_total_deg) > 0.05 ? "; the machine's spine " + pr(hips.machine_spine_deg) : "; the machine's spine the same") + ")."
+          + (hips.setting === "chest" ? " The machine's pelvis takes " + (hips.extra_hip_deg >= 0 ? "an extra " : "") + pr(hips.extra_hip_deg) + " deg (hip " + pr(hips.machine_hip_deg) + " deg) to turn its chest as the human's" + (hips.chest ? "; the chests' centres are then " + pr(hips.chest.offset_mm) + " mm apart." : ".") : "")
+          + (hips.setting === "rhythm" && hips.chest ? " The machine's chest is turned " + pr(-hips.chest.turn_deg) + " deg further forward than the human's, its centre " + pr(hips.chest.offset_mm) + " mm away." : "")));
+        if (hips.extrapolated) out.push(h("p", { class: "spine-warn" }, "Past what the rhythm's source measured (" + pr(HP.rhythm.measured_to_deg.backward) + " to " + pr(HP.rhythm.measured_to_deg.forward) + " deg): the rhythm is extrapolated."));
+      }
       if (hum.refused) out.push(h("p", { class: "spine-bad" }, hum.refused + ". The human is not drawn."));
       if (mach.refused) out.push(h("p", { class: "spine-bad" }, mach.refused + ". The machine is not drawn."));
       if (mach.info) for (const [ax, word] of [["fe", "forward/back"], ["lb", "side"]]) {
         const i = mach.info[ax];
-        if (!i.reachable) out.push(h("p", { class: "spine-warn" }, "The machine cannot reach the " + word + " bend asked for (" + pr(ax === "fe" ? st.fe : st.lb) + " deg): its stops end it at " + pr(i.reach_deg) + " deg. It is shown at that limit."));
+        if (!i.reachable) out.push(h("p", { class: "spine-warn" }, "The machine cannot reach the " + word + " bend asked for (" + pr(ax === "fe" ? hips.spine_total_deg : st.lb) + " deg" + (ax === "fe" && hips.on && hips.sagittal ? " of spine" : "") + "): its stops end it at " + pr(i.reach_deg) + " deg. It is shown at that limit."));
       }
       if (stats) {
         const b = stats.back, over = b.max_mm > DISPLAY_MM;
         out.push(h("p", { class: over ? "spine-warn" : "" }, "Skin, machine against human: back max " + pr(b.max_mm) + " mm (p95 " + pr(b.p95_mm) + "), waist max " + pr(stats.waist.max_mm) + ", front max " + pr(stats.front.max_mm) + " mm" + (over ? ": over the 3 mm display threshold on the back." : ".")));
       }
-      const row = DF && st.poseName ? DF.poses.find((p) => p.name === st.poseName) : null;
+      const hrow = hips.on && HP && st.poseName ? HP.poses.find((p) => p.name === st.poseName) : null;
+      if (hrow) {
+        const r = hrow.settings[hips.setting], b = r.bodies[st.springs], surf = Math.max(b.surface.machine_to_human.back.max_mm, b.surface.human_to_machine.back.max_mm);
+        out.push(h("p", { class: "muted" }, "Pose table, hips (spine_diff.json): " + hrow.name + ", hip " + pr(b.hip_deg) + " deg, back max " + pr(b.skin.back.max_mm) + " mm (surface " + pr(surf) + "), side silhouette gap " + pr(b.silhouette.side.gap_mm) + " mm, chests " + pr(b.chest.offset_mm) + " mm apart."));
+      }
+      const row = !hips.on && DF && st.poseName ? DF.poses.find((p) => p.name === st.poseName) : null;
       const blk = row && (st.springs === sol.default ? row : (row.springs || {})[st.springs]);
       if (blk) out.push(h("p", { class: "muted" }, "Pose table (" + DF.poses.length + " poses, spine_diff.json): " + row.name + ", back max " + pr(blk.difference.skin.back.max_mm) + " mm, chest top " + pr(blk.difference.chest_top_mm) + " mm, spinous step at T8/9 " + pr(blk.machine.spinous_step_t8_t9_mm) + " mm."));
       const lv = M.levels.map((L) => L.name);
@@ -325,14 +409,15 @@
     }
     view.set = (total, loads, name) => { st.fe = +(total.fe || 0); st.lb = +(total.lb || 0); st.ar = +(total.ar || 0); st.loads = loads || null; st.poseName = name || null; sel.value = name ? String(poses.findIndex((p) => p.name === name)) : ""; update(); };
     view.show = (o) => { Object.assign(st, o); update(); };
-    function reset() { Object.assign(st, START); sel.value = ""; lastCam = null; update(); }
+    function reset(cam) { Object.assign(st, START, cam ? { cam } : {}); sel.value = ""; lastCam = null; update(); }
+    function rePose() { const p = st.poseName ? poses.find((x) => x.name === st.poseName) : null; if (p && p.loads) st.fe = poseFe(p); }
     view.reset = reset;
     view.camera = () => ({ az: orbit.az, el: orbit.el, dist: orbit.dist });
     const typing = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
     const onKey = (ev) => { // a page key that removes itself once the pane is gone
       if (!live()) { document.removeEventListener("keydown", onKey); return; }
-      if (ev.key !== "0" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented || typing(ev.target)) return;
-      ev.preventDefault(); reset();
+      if ((ev.key !== "0" && ev.key !== "9") || ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented || typing(ev.target)) return;
+      ev.preventDefault(); reset(ev.key === "9" ? "side" : null);
     };
     document.addEventListener("keydown", onKey);
     view.canvas = renderer.domElement;

@@ -8,7 +8,8 @@
     spine-diff [--check]     write data/skeleton/spine_diff.json (T4: the pose table, human against machine: per-level angles, the skin
                              difference per region, chest top, T8/9 spinous step, bone overlaps and the 6905 twist housing's
                              clearances; spine-diff/3, memo 130c: the surface distance, the matched-chest fit and the silhouette gaps,
-                             per spring set and for the ideal-sharing machine); reads the gitignored fitted meshes and round 3's
+                             per spring set and for the ideal-sharing machine; spine-diff/4, memo 130d: the hips section, the pelvis
+                             turned about the hip axis under three settings); reads the gitignored fitted meshes and round 3's
                              twist_fit read-only
     spine-outlines --out DIR write outline-side.png and outline-behind.png into DIR (memo 130c): the trunk outlines of human and machine
                              drawn over each other at six poses, per spring set (none, stock, balanced) and with ideal sharing

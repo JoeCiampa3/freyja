@@ -1,6 +1,6 @@
 """The pose table (spine-model brief 1, T4): the human and the machine posed alike, and how far the skin differs.
 
-`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/3`). Per pose: both variants' per-level angles (or the human's
+`fy skeleton spine-diff` writes `data/skeleton/spine_diff.json` (`spine-diff/4`). Per pose: both variants' per-level angles (or the human's
 refusal), the machine's reach, and the gates' numbers:
   G6  skin displacement machine against human, max and p95 per region (back, waist sides, front); the chest-top difference (T1's body
       centre); the sideways step in the spinous row at T8/9 (change of the T8 tip's offset from the T9 tip along T9's ml axis). Beside it,
@@ -16,6 +16,9 @@ Shape (`spine-diff/3`, memo 130c, Joe's question of 2026-12-18; spine_shape.py h
 of its thorax skin onto the human's, then the vertex metric and the surface distance again, and the transform by name) and `silhouette`
 (the trunk's outline from the side and from behind, the largest gap along the back and along the flanks). memo 130's and 130b's keys
 and numbers are unchanged.
+Hips (`spine-diff/4`, memo 130d, Joe's ask of 2026-12-18; spine_hips.py holds the rules): `hips`, the pelvis turned about the hip axis with
+the thighs fixed, for six forward and back poses under three settings (off, the human rhythm, the machine matching the chest); every key
+above is unchanged.
 Regions [design, fixed before results]: the measured set is the vertices whose largest memo-127 body weight is the abdomen's or the thorax's;
 back = behind the coronal surface through the level centres (machine pivot centres at T9/10 .. L5/S1, disc centres above; x interpolated
 in height), front = the rest; waist sides = the measured vertices between the L5/S1 and T12/L1 centres' heights within 45 deg of the
@@ -34,10 +37,11 @@ import numpy as np
 
 from . import spine_machine as smc
 from . import spine_model as sm
+from . import spine_hips as hps
 from . import spine_shape as shp
 
 OUT = "data/skeleton/spine_diff.json"
-SCHEMA = "spine-diff/3"
+SCHEMA = "spine-diff/4"
 SKIN = "data/skeleton/spine_skin.json"
 BODY = "cad/workbench/mesh/freyja-body-v3-workbench.obj"
 SKIN_MAP = "data/makehuman/skin_map.yaml"
@@ -371,6 +375,7 @@ class Scene:
         weights = json.loads((root / WEIGHTS).read_text(encoding="utf-8"))["weights"]
         bodies = sk.model_bodies(root / MODEL_XML)
         W, _ = sk.body_weights(weights, sk.bone_bodies(sk.load_map(root / SKIN_MAP)), bodies)
+        self.W, self.bodies = W, bodies                 # the raw body weights, for the hip's skin split (spine_hips)
         dom = np.array(bodies)[np.argmax(W, 1)]
         self.measured = np.isin(dom, ("abdomen", "thorax"))
         self.masks = regions(self.model, self.rest, self.measured)
@@ -492,14 +497,17 @@ def build(root=sm.REPO, fit=None, solids=True) -> dict:
     root = Path(root)
     fit = fit if fit is not None else housing_fit(root)
     scene = Scene(root, solids=solids, fit=fit)
-    rows = [evaluate(scene, p) for p in poses(scene.model, root)]
+    table = poses(scene.model, root)
+    rows = [evaluate(scene, p) for p in table]
+    hips = hps.section(scene, table, root)
     rest_X = sm.chain(scene.model, {})
     rest = {"overlap_mm3": scene.solids.neighbour_overlap(rest_X) if scene.solids else None,
             "housing_marker_mm3": scene.solids.marker_overlap(rest_X, scene.marker) if scene.solids else None}
     files = list(scene.model["input_files"]) + [sm.OUT, SKIN, BODY, SKIN_MAP, WEIGHTS, MODEL_XML, sm.TWIST, f"{sm.R3}/data/twist_design.json", f"{sm.R3_SCRIPTS}/twist_fit.py",
              "cad/workbench/mesh/ribcage/freyja-ribcage-spine.obj", "cad/workbench/mesh/ribcage/freyja-ribcage-ribs.obj",
              "cad/workbench/mesh/ribcage/freyja-ribcage-cartilage.obj", "cad/workbench/mesh/skeleton/freyja-skeleton-lumbar.obj",
-             "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj", "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj"]
+             "cad/workbench/mesh/skeleton/freyja-skeleton-pelvis.obj", "cad/workbench/mesh/skeleton/freyja-skeleton-discs.obj",
+             hps.INPUTS, hps.PARAMS]
     input_files = {k: sm._sha12(root / k) for k in sorted(set(files))}
     inputs = hashlib.sha256("".join(f"{k} {v}\n" for k, v in input_files.items()).encode()).hexdigest()[:12]
     return _r({"schema": SCHEMA, "generated_by": "tools/skeleton/spine_diff.py (fy skeleton spine-diff)", "inputs": f"sha256:{inputs}",
@@ -507,7 +515,7 @@ def build(root=sm.REPO, fit=None, solids=True) -> dict:
                "regions": {k: int(v.sum()) for k, v in scene.masks.items()},
                "regions_vertices": {k: np.flatnonzero(v).tolist() for k, v in scene.masks.items()}, "rest": rest,
                "measures": shp.MEASURES, "trunk": scene.trunk.counts,
-               "housing": {"fit": {k: v for k, v in fit.items()}, "marker": scene.marker}, "spring_sets": spring_sets(root), "poses": rows})
+               "housing": {"fit": {k: v for k, v in fit.items()}, "marker": scene.marker}, "spring_sets": spring_sets(root), "poses": rows, "hips": hips})
 
 
 def spring_sets(root) -> dict:

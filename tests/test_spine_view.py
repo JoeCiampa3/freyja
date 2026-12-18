@@ -6,6 +6,7 @@ skip where they are absent."""
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -42,7 +43,7 @@ def test_the_model_route_serves_the_three_generated_files_and_the_body_mesh():
     r = _get(_app(REPO), "/api/ui/spine/model")
     assert r.status == 200
     d = json.loads(r.body)
-    assert d["model"]["schema"] == "spine-model/1" and d["skin"]["schema"] == "spine-skin/1" and d["diff"]["schema"] == "spine-diff/3"
+    assert d["model"]["schema"] == "spine-model/1" and d["skin"]["schema"] == "spine-skin/1" and d["diff"]["schema"] == "spine-diff/4"
     assert len(d["body"]["vertices"]) == 3 * d["skin"]["vertices"] == 3 * 13380
     assert len(d["body"]["triangles"]) % 3 == 0 and max(d["body"]["triangles"]) == 13380 - 1
     assert set(d["stale"]) == {"model", "skin", "diff"}
@@ -66,7 +67,7 @@ def test_the_bones_route_names_the_absent_gitignored_folders_and_is_not_an_error
 def test_the_bones_route_puts_each_bone_on_its_spine_bone_and_draws_no_disc():
     d = json.loads(_get(_app(REPO), "/api/ui/spine/bones").body)
     rides = {b["rides"] for b in d["bones"]}
-    assert rides == set(sm.VERTEBRAE) | {sm.BASE}
+    assert rides == set(sm.VERTEBRAE) | {sm.BASE, "legs"}, "memo 130d: the femurs ride the fixed legs"
     assert not [b for b in d["bones"] if "disc" in b["name"]]
     by = {b["name"]: b["rides"] for b in d["bones"]}
     assert by["eighth_thoracic_vertebra"] == "T8" and by["third_lumbar_vertebra"] == "L3"
@@ -81,6 +82,7 @@ def test_the_ribs_ride_their_thoracic_vertebra_and_the_girdle_t1():
     assert spineview.rides("spine", "first_lumbar_vertebra") == "L1"
     assert spineview.rides("girdle", "left_clavicle") == "T1"
     assert spineview.rides("pelvis", "sacrum_(NIH_3D_female)") == "pelvis"
+    assert spineview.rides("femurs", "right_femur") == "legs", "memo 130d: the pelvis turns about the hips, the thighs stay"
     assert spineview.rides("spine", "fifth_cervical_vertebra") is None
 
 
@@ -184,6 +186,31 @@ T5_JS = r"""
     V.set({ fe: 20, lb: 0, ar: 0 }, null, null); sel2.focus();
     sel2.dispatchEvent(new KeyboardEvent("keydown", { key: "0", bubbles: true, cancelable: true }));
     R.typing = V.state.fe; sel2.blur();
+    // key 9 and its button (memo 130d): as 0, the camera at her right side
+    V.set({ fe: 20, lb: 5, ar: 10 }, null, null); main.querySelector("[aria-label=Camera] button[data-v=front]").click();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "9", bubbles: true, cancelable: true }));
+    R.sideKey = [V.state.fe, V.state.lb, V.state.ar, V.state.cam, V.camera().az, V.state.springs, V.state.heat];
+    V.set({ fe: 20, lb: 0, ar: 0 }, null, null);
+    main.querySelector("button[data-action=reset-side]").click();
+    R.sideBtn = [V.state.fe, V.state.cam, main.querySelector("button[data-action=reset-side]").textContent];
+    R.keysHelp = main.querySelector(".spine-keys") ? main.querySelector(".spine-keys").textContent : null;
+    // the hips (memo 130d): the page against the file's hips section, through the pane's own controls
+    R.hipsButtons = [...main.querySelectorAll("[aria-label=Hips] button")].map((b) => [b.dataset.v, b.textContent]);
+    R.hipsAtStart = V.state.hips;
+    R.hips = [];
+    for (const hs of ["rhythm", "chest"]) {
+      main.querySelector("[aria-label=Hips] button[data-v=" + hs + "]").click();
+      for (const k of ["stock", "couple"]) {
+        main.querySelector("[aria-label=Springs] button[data-v=" + k + "]").click();
+        for (const name of ["forward 40", "hang lean 60", "extension 15"]) {
+          sel2.value = String(DF.poses.findIndex((p) => p.name === name)); sel2.dispatchEvent(new Event("change"));
+          R.hips.push({ setting: hs, springs: k, name, fe: V.state.fe, hips: V.last.hips, stats: V.last.stats, text: main.querySelector(".spine-readout").textContent });
+        }
+      }
+    }
+    V.set({ fe: 12, lb: 8, ar: 0 }, null, null);
+    R.hipsSide = [V.last.hips.hip_deg, main.querySelector(".spine-readout").textContent];
+    main.querySelector("[aria-label=Hips] button[data-v=off]").click();
     R.banners = [...main.querySelectorAll(".banner")].map((b) => b.textContent);
     R.canvas = !!(V.canvas && V.canvas.width > 0);
     R.ok = true;
@@ -325,6 +352,46 @@ def test_reset_puts_the_pose_and_the_camera_back_and_keeps_the_display_choices(t
 def test_the_keys_list_names_the_spines_reset_key():
     text = (REPO / "tools/ui/static/index.html").read_text(encoding="utf-8")
     assert "<tr><td><kbd>0</kbd></td><td>Spine: upright again, camera behind</td></tr>" in text
+    assert "<tr><td><kbd>9</kbd></td><td>Spine: upright again, camera at her right side</td></tr>" in text
+
+
+def test_key_9_and_its_button_put_the_pose_upright_with_the_camera_at_her_right(t5):
+    fe, lb, ar, cam, az, springs, heat = t5["sideKey"]
+    assert [fe, lb, ar, cam] == [0, 0, 0, "side"]
+    assert az == pytest.approx(math.pi / 2)
+    assert t5["sideBtn"][:2] == [0, "side"] and "9" in t5["sideBtn"][2]
+    assert "0" in t5["keysHelp"] and "9" in t5["keysHelp"]
+
+
+# -- the hips (memo 130d)
+
+HIP_DEG = 1e-3              # the file writes 4 places; the page solves the same closed forms in float64
+
+
+def test_the_hips_picker_starts_off_and_offers_the_three_settings(t5):
+    assert t5["hipsAtStart"] == "off"
+    assert [v for v, _ in t5["hipsButtons"]] == ["off", "rhythm", "chest"]
+
+
+def test_the_pages_hips_are_the_files_within_0_01_mm(t5):
+    rows = {p["name"]: p for p in DIFF["hips"]["poses"]}
+    assert len(t5["hips"]) == 12
+    for g in t5["hips"]:
+        r = rows[g["name"]]["settings"][g["setting"]]
+        b = r["bodies"][g["springs"]]
+        assert g["fe"] == pytest.approx(r["trunk_deg"], abs=HIP_DEG), g["name"]
+        assert g["hips"]["hip_deg"] == pytest.approx(r["hip_deg"], abs=HIP_DEG)
+        assert g["hips"]["machine_hip_deg"] == pytest.approx(b["hip_deg"], abs=HIP_DEG), (g["name"], g["setting"], g["springs"])
+        assert g["hips"]["extra_hip_deg"] == pytest.approx(b["extra_hip_deg"], abs=HIP_DEG)
+        for reg in ("back", "waist", "front"):
+            assert g["stats"][reg]["max_mm"] == pytest.approx(b["skin"][reg]["max_mm"], abs=0.01), (g["name"], g["setting"], g["springs"], reg)
+        assert g["hips"]["chest"]["offset_mm"] == pytest.approx(b["chest"]["offset_mm"], abs=0.01)
+        assert "Hips (" in g["text"]
+
+
+def test_the_hips_take_no_part_in_a_side_bend(t5):
+    assert t5["hipsSide"][0] == 0
+    assert "forward and back bends only" in t5["hipsSide"][1]
 
 
 def test_g10_the_pane_does_not_load_the_sim_pane_or_the_body_page():
