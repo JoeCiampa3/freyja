@@ -73,6 +73,24 @@ params:
   swing_kd: 40.0
   swing_rot_kp: 1600.0               # stiff: a lifting foot leaves level (the passive toe drags it heel-up otherwise)
   swing_rot_kd: 80.0
+  # M2 session 3: the swing knee bends first (wbc_step.swing_knee_target): a straight leg cannot raise its foot by flexing and the
+  # QP lifted her whole body instead (push-000-1p00: stance foot's planned centre of pressure front corner to heel, 134 mm)
+  # Pass 5: from the unload's start the knee follows the human curve (wbc_step.swing_knee_profile): memo 131, 0.5 m/s (the speed
+  # nearest a capture step), all 17 subjects, scaled mean curve, flexion over its straightest stance point (11.6 deg) at these
+  # stride phases from heel lift to heel strike; the heel-lift-to-toe-off part mapped onto the pre-swing, toe-off-to-heel-strike
+  # onto the swing
+  swing_knee_curve_phase: [0.49, 0.52, 0.55, 0.58, 0.61, 0.64, 0.67, 0.70, 0.73, 0.76, 0.79, 0.82, 0.85, 0.88, 0.91, 0.94, 0.97, 1.0]
+  swing_knee_curve_deg: [1.2, 2.9, 5.8, 10.5, 17.5, 26.3, 35.3, 42.4, 46.0, 45.4, 41.2, 34.2, 25.4, 16.2, 8.0, 2.5, 0.8, 1.6]
+  swing_knee_heel_lift_phase: 0.49   # memo 131, 0.5 m/s: heel lift (10 mm) ...
+  swing_knee_toe_off_phase: 0.664    # ... and toe-off
+  swing_knee_ref_step_m: 0.376       # the curve's amplitude scales with the step's length over the human step at 0.5 m/s (0.5 / (79.74 / 60), memo 128) ...
+  swing_knee_scale_min: 0.5          # ... at least half of it (a short squaring step still lifts its foot on a bent knee), at most all of it
+  swing_knee_land_deg: 10.0          # after its peak the target never goes below this: the middle of the 5 to 15 deg landing knee Joe asked for
+  swing_knee_release_from: 0.8       # the knee task at full weight until this share of the swing (the curve is back near straight by 0.79) ...
+  swing_knee_release_share: 0.95     # ... and released by this share (the foot task lands the foot)
+  swing_knee_kp: 200.0               # 1/s^2 and 1/s, critically damped (kd = 2 sqrt(kp)), the pelvis task's bandwidth
+  swing_knee_kd: 28.0
+  w_swing_knee: 2.0                  # below w_swing_foot x (shank 0.42 m)^2 = 5.3: the knee leads, the foot's placement wins
   # stepping (wbc_step.py): on here too; at M1's shoves the capture point stays >= 31 mm inside the trigger hull (measured at M2)
   step_enabled: true
   step_trigger_m: 0.01               # step when the capture point is this far outside the feet's hull shrunk by dcm_cop_margin_m, moving out
@@ -85,11 +103,21 @@ params:
   step_unload_s: 0.03                # the swing foot's force ceiling ramps to zero over this before lift-off
   step_unload_linear: true           # ... and its total planned load falls linearly from its load at the start to zero at lift-off
   step_unload_max_s: 0.05            # it lifts once the floor carries less than step_liftoff_n of it, at the latest after this
+  # M2 session 3 pass 5: the pre-swing. The unloading foot rolls on its ball (front edge held, its pitch free, the toe box a
+  # contact) while its knee follows the profile above, so the heel rises as the knee bends; at its end the foot lifts, its bent
+  # toe still pressing its tip on the floor until the toe is back on its limit (wbc.py, _toe_states)
+  step_preswing: false               # built but off (pass 5): on, the published step cases fell in all 18 stepping runs (30/48); off, 48/48
+  step_preswing_share: 0.52          # the pre-swing's duration over the swing's (step_swing_s): memo 131, 0.5 m/s, (0.664 - 0.490) / (1 - 0.664)
+  step_preswing_min_bw: 0.1          # the pre-swing foot keeps this share of her weight until it lifts: twice the gate's 0.05 contact line (the floor's ripple in the roll was about 20 N)
+  toe_lock_deg: 1.5                 # a toe within this of its flexion limit is held there in the plan (the flat loaded toe sits 0.7 to 0.8 deg off it, measured)
+  toe_tip_clear_m: 0.015             # the swing foot's toe tip (toe on its limit) and heel kept this far above the floor while the knee leads (people: about 13 mm, Winter)
+  toe_tip_contact_inset_m: 0.0       # M2 session 3 pass 6: a swing toe's tip planned on the toe box's corners (step.yaml says why)
+  toe_tip_mu_share: 0.1              # ... with this share of friction_mu (not a support)
   step_swing_s: 0.25                 # planned lift-off to touchdown
   step_clearance_m: 0.04             # the swing sole's height above the higher of its two ends at mid-swing
   step_horizontal_start_share: 0.15  # the horizontal motion starts at this share of the swing (lift first, then move) ...
   step_horizontal_share: 0.85        # ... and ends at this share; the last part only descends
-  step_lift_acc_mps2: 30.0           # the swing foot's upward acceleration at lift-off
+  step_lift_acc_mps2: 0.0            # the swing foot's upward acceleration at lift-off; was 30: a near-straight leg can only meet it by lifting the body, which threw the stance CoP 135 mm to the heel (M2 session 3)
   step_touchdown_depth_m: 0.003      # the swing ends this far below the floor, at rest, so contact comes slowly and surely
   step_touchdown_speed_mps: 0.1      # past the planned end, the foot keeps descending at this speed until the floor is felt
   step_liftoff_n: 45.0               # an unloading foot the floor carries less than this lifts at once (above the 31.9 N contact line: the line is crossed during the lift)

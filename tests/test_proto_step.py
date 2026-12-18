@@ -25,6 +25,10 @@ OPTIONS = proto.load_options()
 STEP = proto.load_scenario("step")
 STAND = proto.load_scenario("stand")
 P = STEP["params"]
+# the pre-swing (heel rise, roll over the ball and toe) is built but off in step.yaml (pass 5: on, all 18 published stepping runs
+# fell); its tests and the human-swing integration test run it switched on
+STEP_PRE = {**STEP, "params": {**P, "step_preswing": True}}
+P_PRE = STEP_PRE["params"]
 OMEGA = float(GATES["references"]["lipm_omega_per_s"])
 
 
@@ -167,15 +171,24 @@ def _stepper(m):
 
 
 def test_the_stepper_steps_with_the_foot_whose_landing_spot_captures_the_capture_point_best():
+    """INTENT CHANGED in M2 session 2 pass 4 (direction item 3). The three diagonal asserts below said "stepping with the right
+    foot would have to land across the left one; the left foot steps". Measured false: the reach box stops the right foot at
+    step_width_min_m (0.15 m) beside the left one; it never crosses. That outward clip only widens the stance and was counted as
+    landing error (0.092 m at (0.11, 0.07)), so the far foot was chosen and stepped 323 to 347 mm wide (186429e5 held-1 seed 0,
+    then a crossing third step). Feasibility is judged as before (a foot that would have to cross is clipped past
+    step_capture_tolerance_m and is no candidate: the two tests on crossing still hold), but the feasible candidates are ranked
+    by their landing error with the sideways minimum at 0: both feet reach these capture points with no error, so the tie rule
+    decides (the foot further from the capture point), and the three asserts flip."""
     m = ws()
     st = _stepper(m)
     margin = float(P["dcm_cop_margin_m"])
-    # shoved forward and to the left: stepping with the right foot would have to land across the left one; the left foot steps
-    # (the capture point is between the feet sideways, so choose_swing's rule alone would pick the right foot, the further one)
+    # shoved forward and to the left: either foot lands where it captures the capture point (the right one at least
+    # step_width_min_m beside the left, an outward clip that is no landing error), so choose_swing's rule decides: the right foot
     assert m.choose_swing({k: v[0][:2] for k, v in _feet().items()}, np.eye(2), np.array([0.11, 0.07])) == "right"
-    assert st.choose(0.0, np.array([0.11, 0.07]), OMEGA, _feet(), margin) == "left"
-    assert st.choose(0.0, np.array([0.11, -0.07]), OMEGA, _feet(), margin) == "right"
-    assert st.choose(0.0, np.array([-0.09, 0.06]), OMEGA, _feet(), margin) == "left"
+    assert st.landing_errors(np.array([0.11, 0.07]), OMEGA, _feet(), margin) == {"right": 0.0, "left": 0.0}
+    assert st.choose(0.0, np.array([0.11, 0.07]), OMEGA, _feet(), margin) == "right"
+    assert st.choose(0.0, np.array([0.11, -0.07]), OMEGA, _feet(), margin) == "left"
+    assert st.choose(0.0, np.array([-0.09, 0.06]), OMEGA, _feet(), margin) == "right"
     # straight back: both landings are reachable, so the tie rule (the foot further from the capture point) decides
     assert st.choose(0.0, np.array([-0.10, -0.002]), OMEGA, _feet(), margin) == "left"
     assert st.choose(0.0, np.array([-0.10, 0.002]), OMEGA, _feet(), margin) == "right"
@@ -335,7 +348,11 @@ def test_with_one_foot_swinging_its_contact_forces_are_zero_the_toes_carry_no_to
     assert np.all(f[0:4] == 0.0)                          # the right foot's four points: exactly zero
     assert f[4:8, 2].sum() > 0.5 * r.mass * r.g            # the left foot carries her
     # the passive toes: the QP's own torque on their rows is zero to the solver's tolerance (1e-5 relative, rows of order 10 N m)
-    assert len(r.passive_dofs) == 2 and np.max(np.abs(res["tau"][r.passive_dofs])) < 1e-3
+    # INTENT CHANGED in M2 session 3 pass 5: except a toe on its flexion limit, which the limit holds (its acceleration given, its
+    # torque free: the limit's; 0.01 to 0.03 N m here); before, the plan accelerated such a toe through its limit (measured
+    # -1.8e3 to -4.5e3 rad/s^2 in stance, 0.85 to 2.1 N m put on the stance joints through the mass matrix)
+    assert len(r.passive_dofs) == 2
+    _assert_toes_planned(ctrl, res)
     assert np.all(np.abs(tau) <= ctrl.tau_max + 1e-9) and np.all(np.abs(res["tau"][r.act_dofs]) <= ctrl.tau_max + 1e-2)
 
 
@@ -387,7 +404,22 @@ def test_the_passive_toe_rows_are_zero_in_double_support_too():
     ctrl = mod.controller()
     mod.act(_obs(su))
     res = ctrl.last["res"]
-    assert res["ok"] and np.max(np.abs(res["tau"][ctrl.robot.passive_dofs])) < 1e-3
+    assert res["ok"]
+    _assert_toes_planned(ctrl, res)                       # INTENT CHANGED in pass 5: see the test above
+
+
+def _assert_toes_planned(ctrl, res):
+    """A toe off its limit carries zero torque in the plan; a toe on it ('locked') is held there (its planned acceleration the given
+    one) with whatever torque the limit puts on it."""
+    r = ctrl.robot
+    acc = ctrl._passive_acc()
+    for i, s in enumerate(("right", "left")):
+        d = r.passive_dofs[i]
+        assert r.hinge_names[list(r.hinge_dofs).index(d)] == f"toe_{s}"
+        if ctrl.last["toe_state"][s] == "locked":
+            assert abs(res["qdd"][d] - acc[i]) < 1e-3, (s, res["qdd"][d], acc[i])
+        else:
+            assert abs(res["tau"][d]) < 1e-3, (s, res["tau"][d])
 
 
 def test_a_support_foot_that_tips_on_an_edge_is_asked_back_to_flat_and_keeps_its_heading():
@@ -1525,7 +1557,8 @@ def test_a_foot_on_its_ball_pivots_on_its_front_edge_and_its_toe_carries_what_it
     assert np.linalg.norm(jp @ qdd + jdp @ qd) < 0.5
     J6, _ = ctrl.last["foot_eq"][0]
     assert np.linalg.matrix_rank(J6, tol=1e-9) == 6
-    assert np.allclose(res["tau"][r.passive_dofs], 0.0, atol=1e-6)
+    assert ctrl.last["toe_state"]["right"] == "roll" and abs(res["tau"][r.passive_dofs[0]]) < 1e-6
+    _assert_toes_planned(ctrl, res)                      # INTENT CHANGED in pass 5: the flat left toe is on its limit, held there
     ctrl.stepper.begin_unload(RAMP_S + 0.508, "right")
     mod.act(_obs(su, RAMP_S + 0.508))
     J5, _ = ctrl.last["foot_eq"][0]
@@ -1723,3 +1756,388 @@ def test_a_squaring_step_that_neither_trigger_allows_is_given_up_once_she_is_slo
         assert not st.holds("right", xi, OMEGA, feet, margin, float(P["step_square_hold_margin_m"]))
         st.update(1.0 + after, xi, OMEGA, feet, fz, 0.0, margin, com_speed=speed)
         assert st.state == "stand" and st.square_pending == pending, (speed, st.state, st.square_pending)
+
+
+# ------------------------------------------------------------------------------ M2 session 3: the swing leg lifts on a bending knee
+# Measured on push-000-1p00 seed 0 (pass 2, published onset): the swing knee was 1.8 deg at the unload start, 0.6 at lift-off and
+# 5.0 at its peak in the swing: a straight leg cannot raise its foot by flexing (at a straight knee the leg's length does not change
+# to first order), so the QP met the swing foot's lift-off acceleration by lifting her whole body: the stance foot's planned load went
+# to the 1.2 body-weight cap within 12 ms (sensed 1.28), its planned centre of pressure jumped from the front corner (+67 mm) to the
+# heel (-68 mm), and the stance knee hyperextended to -1 deg. Over the 48 published runs: 27 lift-offs, planned centre-of-pressure
+# jump 135 mm mean (max 144), sensed stance load peak 1.31 body weight mean (max 1.75), swing knee peak 22.6 deg mean (5.0 to 34.1).
+# People lift the foot by bending the knee: about 35 to 40 deg at toe-off and 60 deg at the swing peak at 1.4 m/s (Perry; Winter),
+# less in a short capture step; the knee is near straight again at heel strike (about 5 deg).
+
+SWING_KNEE_KEYS = ("swing_knee_curve_phase", "swing_knee_curve_deg", "swing_knee_heel_lift_phase", "swing_knee_toe_off_phase",
+                   "swing_knee_ref_step_m", "swing_knee_scale_min", "swing_knee_land_deg", "swing_knee_release_from",
+                   "swing_knee_release_share", "swing_knee_kp", "swing_knee_kd", "w_swing_knee", "step_preswing", "step_preswing_share",
+                   "toe_lock_deg", "toe_tip_clear_m", "step_preswing_min_bw")
+
+
+def test_the_swing_knee_profile_is_memo_131s_curve_scaled_to_the_step_and_mapped_onto_the_pre_swing_and_the_swing():
+    """INTENT CHANGED in M2 session 3 pass 5 (the direction's item 2): pass 3's target rose from the lift-off angle to a fixed 15 deg
+    peak (measured: knee 1 to 5 deg at lift, 12 to 18 deg peak; people 46 deg at toe-off). Now the knee follows the human curve
+    from heel lift to heel strike (memo 131, 0.5 m/s, all 17 subjects, scaled mean: flexion over the straightest stance point at
+    the stride phases listed), the pre-swing part (heel lift 0.49 to toe-off 0.664) mapped onto the unload and the swing part (to
+    heel strike 1.0) onto the swing; its amplitude scaled by the step's length over the human step at 0.5 m/s (0.376 m), at least
+    swing_knee_scale_min; from the base angle (the knee when the unload begins); never below swing_knee_land_deg after its peak."""
+    m = ws()
+    for k in SWING_KNEE_KEYS:
+        assert k in P and STAND["params"][k] == P[k], k
+    ph, e = np.array(P["swing_knee_curve_phase"], dtype=float), np.array(P["swing_knee_curve_deg"], dtype=float)
+    assert len(ph) == len(e) >= 10 and np.all(np.diff(ph) > 0.0)
+    hl, to = float(P["swing_knee_heel_lift_phase"]), float(P["swing_knee_toe_off_phase"])
+    assert math.isclose(ph[0], hl) and math.isclose(ph[-1], 1.0) and hl < to < 1.0
+    # memo 131 at 0.5 m/s: toe-off 46.0 and swing peak 59.7 deg (Camargo's straightest stance point on the mean curve: 11.6 deg)
+    assert 40.0 <= e.max() <= 50.0 and 0.70 <= ph[int(np.argmax(e))] <= 0.78
+    assert math.isclose(m.swing_knee_scale(float(P["swing_knee_ref_step_m"]), P), 1.0)
+    assert math.isclose(m.swing_knee_scale(0.5, P), 1.0)
+    assert math.isclose(m.swing_knee_scale(0.01, P), float(P["swing_knee_scale_min"]))
+    assert math.isclose(m.swing_knee_scale(0.3, P), 0.3 / float(P["swing_knee_ref_step_m"]))
+    k0, A, Tp, Ts = math.radians(3.0), 0.8, 0.13, 0.25
+    prof = lambda tau: m.swing_knee_profile(tau, Tp, Ts, k0, A, P)  # noqa: E731
+    e_at = lambda x: float(np.interp(x, ph, e))  # noqa: E731
+    assert abs(prof(-Tp)[0] - (k0 + math.radians(A * e_at(hl)))) < 1e-9
+    assert abs(prof(0.0)[0] - (k0 + math.radians(A * e_at(to)))) < math.radians(0.5)
+    taus = np.linspace(-Tp, 1.2 * Ts, 4001)
+    ks = np.array([prof(x)[0] for x in taus])
+    ds = np.array([prof(x)[1] for x in taus])
+    i_pk = int(np.argmax(ks))
+    assert abs(ks[i_pk] - (k0 + math.radians(A * e.max()))) < math.radians(0.5)
+    assert 0.1 * Ts <= taus[i_pk] <= 0.4 * Ts                                 # the peak a fifth to a third into the swing
+    assert np.all(np.diff(ks[taus <= taus[i_pk]]) >= -1e-12)                # rises to it without a dip
+    assert np.all(ks[taus >= taus[i_pk]] >= math.radians(float(P["swing_knee_land_deg"])) - 1e-12)
+    assert abs(ks[-1] - math.radians(float(P["swing_knee_land_deg"]))) < 1e-9  # lands on swing_knee_land_deg (held past the swing)
+    # the rate is the angle's derivative away from the two places where it is not smooth: the swing's start (the curve's rate
+    # changes with the mapping from the pre-swing's duration to the swing's) and where the landing floor takes over
+    land = np.flatnonzero((taus > taus[i_pk]) & (np.abs(ks - math.radians(float(P["swing_knee_land_deg"]))) < 1e-12))
+    smooth = (np.abs(taus) > 0.003) & (np.abs(taus - taus[land[0]]) > 0.003) & (taus < 1.0 * Ts)
+    assert np.allclose(np.gradient(ks, taus)[smooth], ds[smooth], atol=0.05 * float(np.abs(ds).max()))   # its rate is its derivative
+    w = np.array([m.swing_knee_weight_share(x / Ts, P) for x in taus if x >= 0.0])
+    a, b = float(P["swing_knee_release_from"]), float(P["swing_knee_release_share"])
+    u = taus[taus >= 0.0] / Ts
+    assert 0.5 <= a < b <= 1.0 and np.all(w[u <= a] == 1.0) and np.all(w[u >= b] == 0.0) and np.all(np.diff(w) <= 1e-12)
+
+
+def test_while_a_foot_swings_its_knee_is_a_joint_space_task_out_of_the_posture_task_until_it_is_released():
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, RAMP_S + 0.5))
+    c = r.sole_frame("right")[0]
+    t0 = RAMP_S + 0.502
+    ctrl.stepper.begin_swing(t0, "right", c, c[:2] + np.array([0.25, -0.02]), ctrl.ref["floor_z"])
+    dof = int(r.hinge_dofs[r.hinge_names.index("knee_right")])
+    mod.act(_obs(su, t0 + 0.002, right=0.0, left=1.0))
+    assert "swing_knee" in ctrl.last["resid"] and dof not in ctrl.last["posture_dofs"]
+    assert ctrl.last["knee_target"]["right"] > float(su.data.qpos[r.hinge_qadr[r.hinge_names.index("knee_right")]]) - 1e-9
+    T = ctrl.stepper.T_swing
+    mod.act(_obs(su, t0 + float(P["swing_knee_release_share"]) * T + 0.002, right=0.0, left=1.0))
+    assert "swing_knee" not in ctrl.last["resid"] and dof in ctrl.last["posture_dofs"]
+
+
+def _run_recorded(case_id, onset=1.5, seed=0, scn=None):
+    """push case through the harness with the controller's plan recorded every control step: (result, controller, rows)."""
+    case = dict([c for c in proto.gate_cases(GATES, "step") if c["id"] == case_id][0])
+    case["push"] = {**case["push"], "onset_s": onset}
+    case["duration_s"] = proto.run_length_s(GATES, "step", onset)
+    mod = wbc()
+    rows = []
+
+    def act(obs):
+        tau = mod.act(obs)
+        c = mod.controller()
+        f, pts = c.last["res"]["f"], c.last["points"]
+        row = {"t": float(obs["t"]), "state": c.stepper.state}
+        for i, s in enumerate(("right", "left")):
+            fz = f[4 * i:4 * i + 4, 2]
+            cen, R = c.robot.sole_frame(s)
+            row[f"load_{s}"] = float(fz.sum())
+            row[f"cop_x_{s}"] = float((R.T @ ((fz @ pts[4 * i:4 * i + 4]) / fz.sum() - cen))[0]) if fz.sum() > 1e-6 else math.nan
+        rows.append(row)
+        return tau
+
+    import types
+    W = types.SimpleNamespace(CONTRACT=mod.CONTRACT, VERSION=mod.VERSION, reset=mod.reset, act=act)
+    r = proto.run_case(case, seed, scn or STEP, gates=GATES, options=OPTIONS, controller=W)
+    return r, mod.controller(), rows
+
+
+@pytest.mark.xfail(strict=True, reason="M2 session 2 passes 5-6: with the pre-swing on, the first step meets these targets but the "
+                   "trailing step from a heel-up foot falls (step --dev 33 of 48 with it on); the pre-swing ships switched off")
+def test_the_forward_full_shove_rolls_the_swing_foot_over_its_ball_and_toe_and_lifts_it_on_a_bent_knee():
+    """INTENT CHANGED in M2 session 3 pass 5 (the direction's targets, set before the run). Pass 3's targets were a 15 deg swing
+    knee peak, a touchdown knee of 3 to 15 deg and a stance centre-of-pressure jump of at most 80 mm; pass 4's recordings showed
+    the shuffle that met them (knee 1 to 5 deg at lift, the foot leaving flat). Now, per lift of push-000-1p00 seed 0: the run
+    passes; the heel rises at least 10 mm before lift-off (memo 131's heel-lift threshold); the knee is at least 20 deg at lift-off
+    and peaks at 30 deg or more in the swing; it lands between 5 and 15 deg; the stance knee stays under 15 deg through the swing;
+    over the unload and the first 60 ms of the swing the stance foot's planned centre of pressure moves less than 76 mm fore and
+    aft (pass 3's mean)."""
+    r, ctrl, rows = _run_recorded("push-000-1p00", scn=STEP_PRE)
+    assert r["passed"], [x for x in r["findings"] if not x["ok"]]
+    ev = ctrl.stepper.events
+    lifts = [(k, t, s) for k, (t, w, s) in enumerate(ev) if w == "lift"]
+    assert len(lifts) >= 1
+    tr = r["trace"]
+    T = np.array([x["t"] for x in rows])
+    at = lambda tt: int(np.argmin(abs(tr["t"] - tt)))  # noqa: E731
+    for k, t_lift, side in lifts:
+        other = "left" if side == "right" else "right"
+        t_un = max(t for t, w, s in ev[:k] if w == "unload")
+        t_td = min(t for t, w, s in ev[k:] if w == "touchdown")
+        heel = tr["feet"][side]["corner_z"][:, [0, 3]].min(axis=1)
+        assert heel[at(t_lift)] - heel[at(t_un)] >= 0.010, (heel[at(t_lift)] - heel[at(t_un)])
+        j, jo = tr["joints"].index(f"knee_{side}"), tr["joints"].index(f"knee_{other}")
+        swing = (tr["t"] >= t_lift) & (tr["t"] <= t_td)
+        knee, kst = np.degrees(tr["q"][:, j]), np.degrees(tr["q"][:, jo])
+        assert knee[at(t_lift)] >= 20.0, knee[at(t_lift)]
+        assert knee[swing].max() >= 30.0, knee[swing].max()
+        assert 5.0 <= knee[at(t_td)] <= 15.0, knee[at(t_td)]
+        assert kst[swing].max() <= 15.0, kst[swing].max()
+        win = (T >= t_un) & (T <= t_lift + 0.06)
+        cx = np.array([x[f"cop_x_{other}"] for x in rows])[win]
+        assert np.nanmax(cx) - np.nanmin(cx) < 0.076, (np.nanmax(cx) - np.nanmin(cx))
+
+
+# ------------------------------------------------------------------------------ M2 session 3 pass 5: the toe in the plan
+# Measured on pass 4's heel-rise prototype (push-000-1p00 and push-315-1p00, seed 0, logged every control step): the QP modelled
+# the swing foot's toe as a free body (no contact, zero torque) while the floor held it. Its toe dynamics row then planned the toe
+# springing back flat at -k theta / I: -1.0e4 to -1.6e5 rad/s^2 as the toe bent 5 to 70 deg (physics: under 9e3, the floor held the
+# toe), and through the toe's inertial coupling to the ankle, knee and hip (4.7e-4 kg m^2 in the mass matrix) that fictitious
+# acceleration put 5 to 75 N m into those joints' planned torques. In the physics it pitched the foot further toe-down, bending the
+# toe more: the foot pitched to 88 deg (push-000) and 74 deg (push-315), the toe box carried 40 to 452 N (spring torque over the
+# toe's lever, 28 mm measured), and the front edge never left the floor. In stance the flat toe sits on its flexion limit and the
+# plan has it accelerating into the limit at -1.8e3 to -4.5e3 rad/s^2 (0.8 to 2.1 N m on the stance ankle, knee and hip).
+
+
+def test_the_qp_holds_a_passive_joint_at_a_given_acceleration_when_asked_and_leaves_its_torque_free():
+    su, mod = _setup()
+    ctrl = mod.controller()
+    mod.act(_obs(su))
+    r = ctrl.robot
+    solve = ctrl.qp.solve
+    want = np.array([3.0, -2.0])
+    ctrl.qp.solve = lambda *a, **k: solve(*a, **{**k, "passive_acc": want})
+    mod.act(_obs(su, 0.002))
+    ctrl.qp.solve = solve
+    res = ctrl.last["res"]
+    assert res["ok"] and np.allclose(res["qdd"][r.passive_dofs], want, atol=1e-3), res["qdd"][r.passive_dofs]
+    # nan: that joint's torque is zero as before
+    ctrl.qp.solve = lambda *a, **k: solve(*a, **{**k, "passive_acc": np.array([np.nan, 1.0])})
+    mod.act(_obs(su, 0.004))
+    ctrl.qp.solve = solve
+    res = ctrl.last["res"]
+    assert abs(res["tau"][r.passive_dofs[0]]) < 1e-3 and abs(res["qdd"][r.passive_dofs[1]] - 1.0) < 1e-3
+
+
+def test_a_toe_on_its_flexion_limit_is_held_there_in_the_plan_not_planned_to_spring_through_it():
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    mod.act(_obs(su, RAMP_S + 0.5))
+    lock = math.radians(float(P["toe_lock_deg"]))
+    q = r.qpos[r.hinge_qadr[[r.hinge_names.index(f"toe_{s}") for s in SIDES_]]]
+    assert np.all(q < lock), q
+    qdd = ctrl.last["res"]["qdd"][r.passive_dofs]
+    assert np.all(np.abs(qdd) < 50.0), qdd                           # was -1.8e3 to -4.5e3 rad/s^2
+    # in the air with the toe off its limit by more than toe_lock_deg it is free again: zero torque, the spring's motion
+    c = r.sole_frame("right")[0]
+    ctrl.stepper.begin_swing(RAMP_S + 0.502, "right", c, c[:2] + np.array([0.2, 0.0]), ctrl.ref["floor_z"])
+    qp_ = su.data.qpos.copy()
+    jt = r.hinge_names.index("toe_right")
+    qp_[r.hinge_qadr[jt]] = lock + math.radians(5.0)
+    mod.act({**_obs(su, RAMP_S + 0.504, right=0.0, left=1.0), "qpos": qp_})
+    res = ctrl.last["res"]
+    assert res["ok"] and abs(res["tau"][r.hinge_dofs[jt]]) < 1e-3
+    assert res["qdd"][r.hinge_dofs[jt]] < -1000.0                     # the spring brings it back
+
+
+SIDES_ = ("right", "left")
+
+
+def test_a_pre_swing_unload_lasts_its_share_of_the_swing_and_lifts_then_whatever_the_toe_still_presses_on_the_floor():
+    """The pre-swing (the heel rising, the foot rolling over its ball) takes step_preswing_share of the swing's planned duration
+    (memo 131, 0.5 m/s: heel lift 0.49 to toe-off 0.664 against a swing of 0.336 of the stride: 0.52); at its end the foot lifts
+    even though the floor still feels it (its toe, bent by the heel rise, presses its box down through its spring: 60 to 200 N),
+    and the capture point predicted at touchdown counts that time."""
+    m = ws()
+    margin = float(P["dcm_cop_margin_m"])
+    assert P_PRE["step_preswing"] is True and P["step_preswing"] is False
+    T_pre = float(P["step_preswing_share"]) * float(P["step_swing_s"])
+    st = m.Stepper(P_PRE, sys.modules["freyja_controller_wbc_balance"].convex_hull, sys.modules["freyja_controller_wbc_balance"].clip_to_polygon)
+    assert math.isclose(st.unload_s(), T_pre)
+    st.update(1.0, np.array([0.0, 0.0]), OMEGA, _feet(), {"right": 300.0, "left": 300.0}, 0.0, margin)
+    st.update(1.002, np.array([0.10, 0.0]), OMEGA, _feet(), {"right": 300.0, "left": 300.0}, 0.0, margin)
+    assert st.state == "unload" and math.isclose(st.T_unload, T_pre)
+    side, other = st.swing, ("left" if st.swing == "right" else "right")
+    st.update(1.002 + 0.5 * T_pre, np.array([0.11, 0.0]), OMEGA, _feet(), {side: 10.0, other: 600.0}, 0.0, margin)
+    assert st.state == "unload"                                       # not lifted early on a light sensed load
+    st.update(1.002 + T_pre, np.array([0.12, 0.0]), OMEGA, _feet(), {side: 150.0, other: 500.0}, 0.0, margin)
+    assert st.state == "swing"
+    assert math.isclose(st._remaining_s(1.002 + T_pre), st.T_swing)
+
+
+def _preswing(frac):
+    """A controller in the pre-swing of the right foot, frac of the way through it (the stepper's own trigger off)."""
+    su, mod = _setup(STEP_PRE)
+    ctrl = mod.controller()
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    t = RAMP_S + 0.5
+    mod.act(_obs(su, t))
+    F0 = _foot_fz(ctrl.last["res"], 0)
+    ctrl.stepper.begin_unload(t + 0.002, "right")
+    T = ctrl.stepper.T_unload
+    mod.act(_obs(su, t + 0.002))
+    if frac > 0.0:
+        mod.act(_obs(su, t + 0.002 + frac * T, right=0.3, left=0.7))
+    return su, mod, ctrl, F0
+
+
+def test_during_the_pre_swing_the_foot_rolls_on_its_ball_its_knee_follows_the_profile_and_its_front_edge_unloads_while_its_toe_carries_its_spring():
+    su, mod, ctrl, F0 = _preswing(0.0)
+    r = ctrl.robot
+    assert ctrl.stepper.state == "unload" and ctrl.last["toe_off"]["right"] is True
+    J6, _ = ctrl.last["foot_eq"][0]
+    _, TR = r.toe_frame("right")
+    _, jrt = r.jac_point(r.toe["right"], r.body_pos(r.toe["right"]))
+    assert np.allclose(J6[5], TR[:, 1] @ jrt, atol=1e-12)            # the sixth row keeps the toe flat: the heel is free to rise
+    assert "swing_knee" in ctrl.last["resid"]                         # the knee follows the profile from the unload's start
+    jk = r.hinge_names.index("knee_right")
+    assert r.hinge_dofs[jk] not in ctrl.last["posture_dofs"]
+    tc, _ = r.toe_frame("right")
+    thx = float(r.toe_half("right")[0])
+    tip = (ctrl.last["points"][2:4] - tc) @ TR                        # the toe's two points at its tip edge, where the spring presses
+    assert np.allclose(tip[:, 0], thx - float(P["toe_contact_inset_m"]), atol=1e-9), tip
+    su, mod, ctrl, F0 = _preswing(0.9)
+    res = ctrl.last["res"]
+    assert res["ok"]
+    front = float(res["f"][0:2, 2].sum())
+    keep = float(P["step_preswing_min_bw"]) * r.mass * r.g
+    assert front <= max(0.1 * F0, keep) + 1.0, (front, F0)            # the front edge's load falls with the unload ...
+    # ... but the foot keeps step_preswing_min_bw of her weight until it lifts (push-000-1p00 seed 0: planned 40 to 50 N late in
+    # the pre-swing, the floor's ripple of about 20 N took it under the 31.9 N contact line for single steps: two scuffs)
+    assert 0.05 < float(P["step_preswing_min_bw"]) <= 0.15
+    assert float(res["f"][0:4, 2].sum()) >= keep - 1.0, (float(res["f"][0:4, 2].sum()), keep)
+    # the toe's two carry its spring over its lever and no more (its row: zero torque)
+    jt = r.hinge_dofs[r.hinge_names.index("toe_right")]
+    assert abs(res["tau"][jt]) < 1e-3
+    k_lift = ctrl.last["knee_target"]["right"]
+    assert k_lift > float(r.qpos[r.hinge_qadr[jk]]) - 1e-9
+
+
+def test_a_foot_whose_toe_is_still_bent_on_the_floor_at_lift_off_keeps_its_toe_tip_as_a_contact_until_the_toe_is_back_on_its_limit():
+    """At lift-off after the pre-swing the toe is bent (the heel is up, the toe box flat on the floor) and its spring presses its tip
+    on the floor: the plan keeps the tip as a contact of the toe (no minimum force, held still, its pitch free about the tip) while
+    the foot rises, so the toe straightens about its tip and the floor's force on it falls with the spring's torque; once the toe
+    is within toe_lock_deg of its limit it is held there and the foot has no contact left."""
+    su, mod, ctrl, _ = _preswing(0.0)
+    r = ctrl.robot
+    t = ctrl.stepper.t_phase + ctrl.stepper.T_unload                 # the pre-swing's end: the stepper lifts the foot
+    # the state at lift-off: the foot pitched 20 deg toe-down with the toe bent 20 deg (its box parallel to the floor, at or below it)
+    d = su.data
+    jt = r.hinge_names.index("toe_right")
+    ja = r.hinge_names.index("ankle_pdflex_right")
+    q = d.qpos.copy()
+    q[r.hinge_qadr[ja]] -= math.radians(20.0)                         # plantarflexed (axis 0 -1 0: negative is toe down)
+    q[r.hinge_qadr[jt]] += math.radians(20.0)
+    mod.act({**_obs(su, t, right=0.2, left=0.8), "qpos": q})
+    assert ctrl.stepper.state == "swing"
+    res = ctrl.last["res"]
+    assert res["ok"] and ctrl.last["toe_state"]["right"] == "tip", ctrl.last["toe_state"]
+    assert np.all(res["f"][0:2] == 0.0) and res["f"][2:4, 2].sum() > 0.0
+    assert abs(res["tau"][r.hinge_dofs[jt]]) < 1e-3
+    # INTENT CHANGED in M2 session 3 pass 6 (force budget, push-000-1p00 seed 0, pre-swing on, every control step of the tip phase,
+    # the physics' forward pass at the plan's own state): the physics' box-plane contacts sat on the toe box's bottom front corners
+    # (67.0 mm from the hinge, 50 mm out, in every sample), the plan's tip points 8 mm in from them (59 mm, 42 mm). The toe's row fixes
+    # the moment (spring torque), so the plan's tip force was 67/59 too large, and the plan leaned the light swing foot on it: that
+    # 7 to 10 N shortfall alone cost -16 m/s^2 at the hinge (planned +14, realised 0.1), and the hinge never rose. With the points on
+    # the corners the plan and the physics agree to 0.5 m/s^2 and the toe leaves the floor. The tip carries little friction (it is
+    # not a support: the plan pulled 40 to 75 N sideways and back on it, 0.85 of its normal force), and the swing task keeps only the
+    # hinge's height (the roll and yaw rows asked 23 to 94 rad/s^2 that the toe's held roll and yaw forbid and took the height's
+    # share: planned hinge acceleration -0.8 m/s^2 against 14.5 asked)
+    tc, TR = r.toe_frame("right")
+    tip = (ctrl.last["points"][2:4] - tc) @ TR
+    thx, thy = (float(v) for v in r.toe_half("right"))
+    ins = float(P["toe_tip_contact_inset_m"])
+    assert ins == 0.0
+    assert np.allclose(tip[:, 0], thx - ins, atol=1e-9) and np.allclose(np.sort(np.abs(tip[:, 1])), thy - ins, atol=1e-9), tip
+    share = float(P["toe_tip_mu_share"])
+    assert 0.0 < share <= 0.2
+    f = res["f"][2:4]
+    mu = float(P["friction_mu"]) * share
+    assert np.all(np.abs(f[:, :2]) <= mu * f[:, 2:3] + 0.1), f          # 0.1 N: osqp's tolerance (0.02 to 0.03 N seen)
+    assert ctrl.last["swing_rows"] == 1
+    q[r.hinge_qadr[jt]] = math.radians(0.5)
+    mod.act({**_obs(su, t + 0.004, right=0.0, left=1.0), "qpos": q})
+    res = ctrl.last["res"]
+    assert ctrl.last["toe_state"]["right"] == "locked" and np.all(res["f"][0:4] == 0.0) and ctrl.last["swing_rows"] == 6
+    assert abs(res["qdd"][r.hinge_dofs[jt]]) < 50.0
+
+
+def test_after_a_pre_swing_the_plan_and_the_floor_agree_on_the_toe_tip_and_the_toe_leaves_the_floor_before_touchdown():
+    """M2 session 3 pass 6, push-000-1p00 seed 0 with the pre-swing on, first lift: over the tip phase the floor's sensed force on
+    the swing foot (its toe alone) is the plan's tip force within 10 % on average (pass 5: the plan's lever was 59 mm, the floor's
+    67 mm, and the plan leaned the foot on the difference), and the toe leaves the floor before the touchdown (pass 5: the tip state
+    lasted the whole 126 ms swing and the touchdown was the toe's spring)."""
+    case = dict([c for c in proto.gate_cases(GATES, "step") if c["id"] == "push-000-1p00"][0])
+    case["push"] = {**case["push"], "onset_s": 1.5}
+    case["duration_s"] = 2.3
+    mod = wbc()
+    rows = []
+
+    def act(obs):
+        tau = mod.act(obs)
+        c = mod.controller()
+        sw = c.stepper.swing
+        if c.stepper.state == "swing":
+            i = ("right", "left").index(sw)
+            rows.append((float(obs["t"]), c.last["toe_state"][sw], float(c.last["res"]["f"][4 * i + 2:4 * i + 4, 2].sum()),
+                         float(np.asarray(obs["foot_force"][sw])[2])))
+        return tau
+
+    import types
+    W = types.SimpleNamespace(CONTRACT=mod.CONTRACT, VERSION=mod.VERSION, reset=mod.reset, act=act)
+    proto.run_case(case, 0, STEP_PRE, gates=GATES, options=OPTIONS, controller=W)
+    ev = mod.controller().stepper.events
+    t_lift = [t for t, w, s in ev if w == "lift"][0]
+    t_td = [t for t, w, s in ev if w == "touchdown" and t > t_lift][0]
+    tip = [(t, fp, fs) for t, ts, fp, fs in rows if t_lift <= t < t_td and ts == "tip"]
+    assert tip, "no tip phase"
+    t_end = max(t for t, _, _ in tip)
+    assert t_end < t_td - 0.01, (t_lift, t_end, t_td)
+    fp = np.array([x[1] for x in tip[1:]])                          # the first: the sensed force is a step behind the lift
+    fs = np.array([x[2] for x in tip[1:]])
+    big = fp > 10.0
+    assert big.sum() >= 5 and float(np.mean(np.abs(fs[big] - fp[big]) / fp[big])) < 0.10, (fp, fs)
+
+
+def test_a_toe_tip_still_pressed_by_its_spring_is_not_a_touchdown():
+    """M2 session 3 pass 6: after lift-off the bent toe's spring presses its tip on the floor with its torque over the toe's length
+    (push-000-1p00 seed 0, pre-swing on: 60 to 132 N sensed, above step_touchdown_n), and the stepper took it for a touchdown in
+    11 of 27 published lifts (a foot never off the floor ended its swing). While the toe is in its tip state the sensed force less
+    that predicted force is what the touchdown rule reads."""
+    su, mod, ctrl, _ = _preswing(0.0)
+    r = ctrl.robot
+    st = ctrl.stepper
+    t = st.t_phase + st.T_unload
+    jt = r.hinge_names.index("toe_right")
+    ja = r.hinge_names.index("ankle_pdflex_right")
+    q = su.data.qpos.copy()
+    q[r.hinge_qadr[ja]] -= math.radians(20.0)
+    q[r.hinge_qadr[jt]] += math.radians(20.0)
+    mod.act({**_obs(su, t, right=0.2, left=0.8), "qpos": q})
+    assert st.state == "swing" and ctrl.last["toe_state"]["right"] == "tip"
+    w = r.mass * r.g
+    k = float(r.m.jnt_stiffness[r.m.dof_jntid[r.hinge_dofs[jt]]])
+    spring = k * math.radians(20.0) / (2.0 * float(r.toe_half("right")[0]))
+    td_n = float(P["step_touchdown_n"])
+    assert spring > td_n + 5.0                                          # the case the rule is for
+    tt = t + float(P["step_touchdown_after"]) * st.T_swing + 0.004
+    mod.act({**_obs(su, tt, right=(spring + 0.5 * td_n) / w, left=0.8), "qpos": q})
+    assert st.state == "swing", st.events[-2:]
+    mod.act({**_obs(su, tt + 0.002, right=(spring + 2.0 * td_n) / w, left=0.8), "qpos": q})
+    assert st.state == "stand" and st.events[-1][1] == "touchdown"

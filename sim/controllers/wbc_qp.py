@@ -10,7 +10,8 @@ floor on each contact point (the inset corners of each foot's sole). Cost: weigh
   - per contact point: a linearised friction cone |f_x|, |f_y| <= mu f_z, and f_min <= f_z <= f_max for a point in support
     (f_z = 0, and so f = 0, for a point that is not);
   - the torque ceilings: |tau_j| <= tau_max_j with tau = (M qdd + h - J_c^T f) on the actuated rows;
-  - the passive joints (the toes, which keep the model's own spring) carry no torque: tau_j = 0 on their rows (equality);
+  - the passive joints (the toes, which keep the model's own spring) carry no torque: tau_j = 0 on their rows (equality); or,
+    where the controller says so (a toe on its flexion limit, which the limit holds), a given acceleration with the torque free;
   - bounds on each actuated joint's acceleration (qdd_bounds), which the controller sets to keep the joints inside their ranges;
   - per foot, its total normal force between foot_min_load (M2: a support foot keeps a minimum share of her weight) and
     foot_max_load (M2: an unloading foot's load falls linearly to zero); the minimum wins where they cross.
@@ -95,7 +96,7 @@ class WholeBodyQP:
         return rows, cols
 
     def solve(self, M, h, Jc, tasks, foot_eq, support, fz_max_scale=None, qdd_bounds=None, foot_min_load=None,
-              foot_max_load=None, fz_min_scale=None) -> dict:
+              foot_max_load=None, fz_min_scale=None, passive_acc=None, mu_scale=None) -> dict:
         """M (nv, nv), h (nv): the dynamics. Jc (3 n_points, nv): the contact points' translation Jacobians, point i in rows 3i:3i+3.
         tasks: [(J (k, nv), b (k,), w)]. foot_eq: [(J (6, nv), b (6,))] per foot, None for a foot not held. support: (n_points,)
         bool. fz_max_scale: (n_points,) shares of fz_max (default 1); below 1 the per-point minimum fz_min falls with it too (an
@@ -103,8 +104,11 @@ class WholeBodyQP:
         accelerations (default none). foot_min_load: (n_feet,) N, the least total normal force each foot carries (default 0;
         consecutive n_points / n_feet points are one foot). foot_max_load: (n_feet,) N, the most (default inf; never below that
         foot's minimum). fz_min_scale: (n_points,) a further cap on each point's share of fz_min (default none; M2 session 2:
-        0 on a rolling foot's toe points, which carry only what the toe's spring puts on them). -> {"qdd", "f" (n_points, 3),
-        "tau" (nv,), "status"}."""
+        0 on a rolling foot's toe points, which carry only what the toe's spring puts on them). passive_acc: (n_passive,) per passive
+        joint nan (its torque is zero, the default) or the acceleration it is given instead, its torque then free (M2 session 3
+        pass 5: a toe on its flexion limit, which the limit holds). mu_scale: (n_points,) each point's share of the friction
+        coefficient (default 1; M2 session 3 pass 6: a swing toe's tip is not a support). -> {"qdd", "f" (n_points, 3), "tau" (nv,),
+        "status"}."""
         scale = np.ones(self.np_) if fz_max_scale is None else np.asarray(fz_max_scale, dtype=float)
         mins = None if fz_min_scale is None else np.asarray(fz_min_scale, dtype=float)
         nv, fs = self.nv, self.fs
@@ -138,6 +142,9 @@ class WholeBodyQP:
         r0, _ = self.rows["friction"]
         for i in range(self.np_):
             rr = r0 + 5 * i
+            c = self.nv + 3 * i
+            mu_i = self.mu * (1.0 if mu_scale is None else float(mu_scale[i]))
+            A[rr:rr + 4, c + 2] = -mu_i
             l[rr:rr + 4] = -np.inf
             u[rr:rr + 4] = 0.0
             if support[i]:
@@ -161,6 +168,12 @@ class WholeBodyQP:
             A[r0:r1, :nv] = M[self.passive]
             A[r0:r1, nv:] = -JcT[self.passive]
             l[r0:r1] = u[r0:r1] = -h[self.passive]
+            if passive_acc is not None:
+                for i, a in enumerate(np.asarray(passive_acc, dtype=float)):
+                    if np.isfinite(a):
+                        A[r0 + i, :] = 0.0
+                        A[r0 + i, self.passive[i]] = 1.0
+                        l[r0 + i] = u[r0 + i] = a
         # joint accelerations
         r0, r1 = self.rows["qdd"]
         if qdd_bounds is None:

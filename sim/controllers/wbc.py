@@ -149,6 +149,10 @@ class Controller:
         self.toe = {s: False for s in SIDES}                      # which support foot rolls on its ball (heel lifted)
         self.toe_force = None                                     # tests: {side: bool} in place of the rule
         self._swing_R0 = None                                     # ((lift time, side), the sole's attitude at lift-off)
+        # M2 session 3 pass 5: ((unload or lift time, side), the swing knee's base angle, the profile's amplitude scale)
+        self._swing_k0 = None
+        self.toe_state = {s: "locked" for s in SIDES}            # each toe in the plan: locked, roll, tip or free (_toe_states)
+        self._tip = {s: False for s in SIDES}                     # a swing foot whose bent toe still presses its tip on the floor
         self.anchor = {}                                          # {side: a rolling foot's front edge when it began to roll}
         self._stance_foot = None                                  # the last stance foot (the balance blend after a touchdown)
         self.centre_i = np.zeros(2)                               # the centring term added to the standing aim after a step (m)
@@ -188,9 +192,12 @@ class Controller:
         # each leg's hip-ankle length at the privileged knee angle, and its hip-to-ball reach when the foot rolls on its ball:
         # the ankle-to-ball vector (to the sole's front edge) turned toward the leg's line by toe_off_pitch_deg from where it is
         # with the foot flat under a vertical leg
-        self.reach, self.toe_reach = {}, {}
+        self.reach, self.toe_reach, self.land_reach = {}, {}, {}
         for s in SIDES:
             L = wbc_balance.leg_length(legs[s]["thigh"], legs[s]["shank"], self.knee_pref)
+            # M2 session 3 pass 5: a swing leg lands on swing_knee_land_deg (the hips' cap at the planned touchdown uses this reach)
+            self.land_reach[s] = wbc_balance.leg_length(legs[s]["thigh"], legs[s]["shank"],
+                                                        math.radians(float(p.get("swing_knee_land_deg", math.degrees(self.knee_pref)))))
             v = np.array([float(r.sole_half(s)[0]), 0.0, 0.0]) - legs[s]["ankle_local"]   # ankle to the ball, sole frame
             ang = math.acos(max(-1.0, min(1.0, -float(v[2]) / float(np.linalg.norm(v)))))   # from straight down
             ang = max(0.0, ang - math.radians(float(p["toe_off_pitch_deg"])))
@@ -261,7 +268,12 @@ class Controller:
     def _heel_down(self, side) -> bool:
         """A foot on its ball that is unloading: its heel is being brought down (it counts as flat for its leg's reach)."""
         st = self.stepper
-        return bool(self.toe[side]) and st.state == "unload" and side == st.swing
+        return bool(self.toe[side]) and st.state == "unload" and side == st.swing and not st.preswing
+
+    def _preswing_side(self):
+        """The foot in its pre-swing (an unload with step_preswing: the heel rises, the foot rolls over its ball), or None."""
+        st = self.stepper
+        return st.swing if (st.state == "unload" and st.preswing) else None
 
     def _leg_cap(self, side, hip_xy) -> float:
         """The highest the hip can be over hip_xy with this support leg at the privileged knee angle: to its ankle, or to its
@@ -303,7 +315,7 @@ class Controller:
                 cap = self._leg_cap(swing, hips[swing][:2])
             cap = min(cap, wbc_balance.hip_height_cap([hips[stance][:2], hips[stance][:2] + shift], [ankles[stance], ankles[stance]],
                                                       self.reach[stance]),
-                      wbc_balance.hip_height_cap([hips[swing][:2] + shift], [ank_land], self.reach[swing]))
+                      wbc_balance.hip_height_cap([hips[swing][:2] + shift], [ank_land], self.land_reach[swing]))
         return cap
 
     def _balance_foot(self, side, frames, margin) -> tuple:
@@ -328,8 +340,9 @@ class Controller:
         if st.state == "swing":
             return out
         if st.state == "unload":
-            # an unloading foot keeps what it had at the unload start (on its ball: its heel is brought down meanwhile)
-            return {s: bool(self.toe[s]) and s == st.swing for s in SIDES}
+            # an unloading foot keeps what it had at the unload start (on its ball: its heel is brought down meanwhile); in a
+            # pre-swing it rolls on its ball (M2 session 3 pass 5)
+            return {s: (bool(self.toe[s]) or st.preswing) and s == st.swing for s in SIDES}
         cand = {}
         for s in SIDES:
             hip, ank = r.body_pos(r.body[f"thigh_{s}"]), r.body_pos(r.foot[s])
@@ -340,6 +353,119 @@ class Controller:
                 cand[s] = float(np.dot((hip - ank)[:2], fwd[:2]))
         if cand:
             out[max(cand, key=cand.get)] = True
+        return out
+
+    def _toe_tip_points(self, side, inset=None) -> np.ndarray:
+        """(2, 3) two points on the toe box's tip edge (its bottom front edge), `inset` (default toe_contact_inset_m) in from the tip
+        and from its sides: where a bent toe's spring presses it on the floor (the moment of the spring about the hinge over the
+        longest lever). M2 session 3 pass 6: a swing toe's tip (the tip state) is planned on the box's corners, toe_tip_contact_inset_m,
+        where the floor's contacts are."""
+        r = self.robot
+        tc, TR = r.toe_frame(side)
+        ins = float(self.p["toe_contact_inset_m"]) if inset is None else float(inset)
+        hx, hy = float(r.toe_half(side)[0]) - ins, float(r.toe_half(side)[1]) - ins
+        return np.vstack([tc + TR[:, 0] * hx - TR[:, 1] * hy, tc + TR[:, 0] * hx + TR[:, 1] * hy])
+
+    def _tip_spring_n(self, side) -> float:
+        """The floor's force on a bent toe's tip that its spring alone asks for (N): the spring's torque (the model's stiffness at
+        the toe's angle) over the toe box's length."""
+        r = self.robot
+        j = r.hinge_names.index(f"toe_{side}")
+        dof = int(r.hinge_dofs[j])
+        tq = float(r.m.jnt_stiffness[r.m.dof_jntid[dof]]) * max(0.0, float(r.qpos[r.hinge_qadr[j]]))
+        return tq / (2.0 * float(r.toe_half(side)[0]))
+
+    def _swing_knee(self, t, xi, w, feet, margin, frames):
+        """The stepping knee's target (M2 session 3 pass 5): from the pre-swing's start (or lift-off, when there was none) along
+        wbc_step.swing_knee_profile, from the knee's angle then, its amplitude scaled by the step's length (the landing spot
+        predicted when the pre-swing began, or the swing's own). -> {side, j (hinge index), k, dk, ddk (rad, rad/s, rad/s^2), w (the
+        share of w_swing_knee)} or None when no foot is stepping."""
+        st, r, p = self.stepper, self.robot, self.p
+        side = st.swing
+        if side is None or st.state not in ("unload", "swing") or (st.state == "unload" and not st.preswing):
+            return None
+        j = r.hinge_names.index(f"knee_{side}")
+        qk = float(r.qpos[r.hinge_qadr[j]])
+        rec = self._swing_k0
+        # the amplitude follows the step's length as the landing spot is predicted again (never down: a shove still acting when the
+        # unload begins makes the first prediction short, push-000-1p00 seed 0: 0.5 of the curve for a 0.3 m step)
+        if st.state == "unload":
+            land = st.predict_target(t, xi, w, feet, margin)
+            dist = float(np.linalg.norm(np.asarray(land)[:2] - frames[side][0][:2]))
+            if rec is None or rec[0] != ("pre", st.t_phase, side):
+                rec = (("pre", st.t_phase, side), qk, 0.0)
+            tau = t - (st.t_phase + st.T_unload)
+        else:
+            dist = float(np.linalg.norm(st.traj.target[:2] - st.traj.p0[:2]))
+            fresh = rec is not None and rec[0][2] == side and (
+                (rec[0][0] == "pre" and rec[0][1] >= st.t_phase - st.T_unload - 1e-6) or rec[0] == ("lift", st.t_phase, side))
+            if not fresh:
+                rec = (("lift", st.t_phase, side), qk, 0.0)
+            tau = t - st.t_phase
+        self._swing_k0 = rec = (rec[0], rec[1], max(rec[2], wbc_step.swing_knee_scale(dist, p)))
+        Tsw = max(float(st.T_swing if st.state == "swing" else p["step_swing_s"]), 1e-6)
+        k, dk, ddk = wbc_step.swing_knee_profile(tau, st.T_unload, Tsw, rec[1], rec[2], p)
+        share = 1.0 if tau < 0.0 else wbc_step.swing_knee_weight_share(tau / Tsw, p)
+        return {"side": side, "j": j, "k": k, "dk": dk, "ddk": ddk, "w": share}
+
+    def _swing_height(self, side, pr, vr, ar, Rd, knee_sw) -> tuple:
+        """The swing sole centre's height target (M2 session 3 pass 5) while the knee task leads: the highest of the trajectory's,
+        the one at which the leg at the knee's target reaches the ankle from the hip (the foot's horizontal target and attitude Rd
+        given), and the one that keeps the toe tip (toe on its limit) and the heel toe_tip_clear_m above the floor; blended back to
+        the trajectory's as the knee task is released. -> (z, vz, az)."""
+        r, p, ref = self.robot, self.p, self.ref
+        legs = ref["legs"][side]
+        off = Rd @ legs["ankle_local"]
+        hip = r.body_pos(r.body[f"thigh_{side}"])
+        d = float(np.linalg.norm(hip[:2] - (pr[:2] + off[:2])))
+        a_, b_ = legs["thigh"], legs["shank"]
+        k, dk = knee_sw["k"], knee_sw["dk"]
+        L = wbc_balance.leg_length(a_, b_, k)
+        cands = [(float(pr[2]), float(vr[2]), float(ar[2]))]
+        if L > d + 1e-6:
+            sq = math.sqrt(L * L - d * d)
+            Ld = -a_ * b_ * math.sin(k) / L * dk
+            cands.append((float(hip[2] - sq - off[2]), -L * Ld / sq, 0.0))
+        hx, thx = float(r.sole_half(side)[0]), float(r.toe_half(side)[0])
+        zmin = float(ref["floor_z"]) + float(p["toe_tip_clear_m"]) + max(-Rd[2, 0] * (hx + 2.0 * thx), Rd[2, 0] * hx, 0.0)
+        cands.append((zmin, 0.0, 0.0))
+        z, v, a = max(cands, key=lambda x: x[0])
+        b = float(knee_sw["w"])
+        return b * z + (1.0 - b) * float(pr[2]), b * v + (1.0 - b) * float(vr[2]), b * a + (1.0 - b) * float(ar[2])
+
+    def _passive_acc(self):
+        """Per passive dof (the toes, robot.passive_dofs order): nan (zero torque) or, for a locked toe, the acceleration that holds
+        it where it is on its limit (its speed damped at foot_kd_per_s). None when toe_lock_deg is not set."""
+        r = self.robot
+        if "toe_lock_deg" not in self.p:
+            return None
+        out = np.full(len(r.passive_dofs), np.nan)
+        for s in SIDES:
+            if self.toe_state.get(s) == "locked":
+                dof = int(r.hinge_dofs[r.hinge_names.index(f"toe_{s}")])
+                out[list(r.passive_dofs).index(dof)] = -float(self.p["foot_kd_per_s"]) * float(r.qvel[dof])
+        return out
+
+    def _toe_states(self) -> dict:
+        """Each toe in the plan (M2 session 3 pass 5): 'roll' on a foot rolling on its ball (its box a contact, zero torque); 'tip' on
+        a swing foot whose toe, bent at lift-off, still presses its tip on the floor (the tip a contact, zero torque) until the toe
+        is within toe_lock_deg of its flexion limit or the tip is 5 mm off the floor; 'locked' within toe_lock_deg of the limit
+        (the limit holds it: a given acceleration, torque free); else 'free' (zero torque, no contact)."""
+        r, st = self.robot, self.stepper
+        lock = math.radians(float(self.p.get("toe_lock_deg", -1.0)))
+        out = {}
+        for s in SIDES:
+            j = r.hinge_names.index(f"toe_{s}")
+            q = float(r.qpos[r.hinge_qadr[j]])
+            if self.toe[s]:
+                out[s] = "roll"
+                continue
+            if st.state == "swing" and s == st.swing and self._tip[s]:
+                tip_z = float(self._toe_tip_points(s, self.p["toe_tip_contact_inset_m"])[:, 2].min()) - float(self.ref["floor_z"])
+                self._tip[s] = q > lock and tip_z <= 0.005
+            elif not (st.state == "swing" and s == st.swing):
+                self._tip[s] = False
+            out[s] = "tip" if self._tip[s] else ("locked" if q <= lock else "free")
         return out
 
     def _contact_points(self, side, single, shrink) -> np.ndarray:
@@ -363,9 +489,14 @@ class Controller:
             if shrink < 1.0:
                 a = self._pivot(side)
                 front_pts = a + max(0.0, float(shrink)) * (front_pts - a)
+            if side == self._preswing_side():
+                return np.vstack([front_pts, self._toe_tip_points(side)])
             tc, TR = r.toe_frame(side)
             hy = float(r.toe_half(side)[1]) - float(self.p["toe_contact_inset_m"])
             return np.vstack([front_pts, tc - TR[:, 1] * hy, tc + TR[:, 1] * hy])
+        if self._tip[side]:
+            # a swing foot whose bent toe still presses its tip on the floor: points 2 and 3 there (the toe's), 0 and 1 unused
+            return np.vstack([pts[:2], self._toe_tip_points(side, self.p["toe_tip_contact_inset_m"])])
         side_in = float(self.p.get("contact_single_side_inset_m", 0.0))
         if single and side_in > inset:
             # a foot carrying her alone keeps its centre of pressure within this of its centre line sideways: on this soft floor
@@ -413,10 +544,24 @@ class Controller:
         feet = {s: self._balance_foot(s, frames, margin) for s in SIDES}
         st.sole_centre = {s: frames[s][0] for s in SIDES}
         st.rolling = dict(self.toe)
-        # the contact phases: when to step, with which foot, where to
-        st.update(t, xi, w, feet, fz, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])))
+        # the contact phases: when to step, with which foot, where to. M2 session 3 pass 6: a swing foot whose bent toe still presses
+        # its tip on the floor (the tip state) is sensed less the force its spring puts there (torque over the toe's length): that
+        # force is no touchdown (push-000-1p00 seed 0, pre-swing on: 60 to 132 N sensed, 11 of 27 published lifts ended so)
+        fz_st = dict(fz)
+        if st.state == "swing" and self._tip.get(st.swing):
+            fz_st[st.swing] = max(0.0, float(fz[st.swing]) - self._tip_spring_n(st.swing))
+        st.update(t, xi, w, feet, fz_st, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])))
         if st.state == "swing":
+            if self.toe[st.swing]:
+                # M2 session 3 pass 5: it lifts off its ball; its bent toe may still press its tip on the floor (_toe_states)
+                self._tip[st.swing] = True
             self.toe[st.swing] = False
+        elif self._preswing_side() is not None:
+            # the pre-swing: the unloading foot rolls on its ball from the unload's start (its heel rises as its knee bends)
+            self.toe = {s: s == st.swing for s in SIDES}
+            if self.anchor.get(st.swing) is None:
+                self.anchor[st.swing] = self._pivot(st.swing)
+        self.toe_state = self._toe_states()
         feet = {s: self._balance_foot(s, frames, margin) for s in SIDES}
         if st.steps > 0 and any(self.toe.values()):
             # M2 session 2: once she has stepped, the stand point is between the feet as the balance law sees them (a rolling
@@ -464,6 +609,10 @@ class Controller:
             lam = ceiling[st.swing] if st.state == "unload" else 0.0
             lo = st.share * r.mass * r.g
             min_load[SIDES.index(st.stance())] = max(lo, lam * lo + (1.0 - lam) * float(p.get("step_stance_min_bw", 0.0)) * r.mass * r.g)
+            if self._preswing_side() is not None:
+                # M2 session 3 pass 5: a pre-swing foot keeps step_preswing_min_bw of her weight until it lifts (planned 40 to 50 N
+                # late in the pre-swing, the floor's ripple took it under the gate's 31.9 N contact line for single steps: scuffs)
+                min_load[SIDES.index(st.swing)] = float(p["step_preswing_min_bw"]) * r.mass * r.g
         tau_u = float(p.get("support_unload_tau_s", 0.0))
         if tau_u > 0.0 and st.state == "stand" and "res" in self.last:
             # a support foot's planned load falls no faster than exponentially with time constant support_unload_tau_s (found at
@@ -483,6 +632,10 @@ class Controller:
                 self._unload_from = (key, f0)
             max_load = np.full(len(SIDES), np.inf)
             max_load[SIDES.index(st.swing)] = self._unload_from[1] * ceiling[st.swing]
+            if st.preswing:
+                # M2 session 3 pass 5: in the pre-swing the falling share is the front edge's (its two points' ceilings, below);
+                # the toe carries what its spring presses on the floor on top, which its row (zero torque) decides
+                max_load[SIDES.index(st.swing)] = np.inf
         else:
             self._unload_from = None
         T_load = float(p.get("step_load_s", 0.0))
@@ -509,16 +662,32 @@ class Controller:
                 prev = float(self.last["res"]["f"][4 * i:4 * i + 4, 2].sum())
                 max_load[i] = max(min(max_load[i], prev + r.mass * r.g / (self.rate_hz * T_load)), float(min_load[i]))
         foot_eq, tasks = [], []
+        mu_scale = np.ones(self.n_points)                       # each point's share of friction_mu (pass 6: a swing toe's tip)
+        swing_rows = 0
+        knee_sw = self._swing_knee(t, xi, w, feet, margin, frames)
         all_pts = np.zeros((self.n_points, 3))
         for i, s in enumerate(SIDES):
             pts = self._contact_points(s, single[s], shrink[s])
             all_pts[4 * i:4 * i + 4] = pts
+            tip = self.toe_state[s] == "tip"
             for k in range(4):
-                on_toe = bool(self.toe[s]) and k >= 2
+                on_toe = (bool(self.toe[s]) or tip) and k >= 2
                 Jc[3 * (4 * i + k):3 * (4 * i + k) + 3] = r.jac_point(r.toe[s] if on_toe else r.foot[s], pts[k])[0]
                 fz_min_scale[4 * i + k] = 0.0 if on_toe else 1.0
-                sup_pts[4 * i + k] = support[s]
-                fz_scale[4 * i + k] = ceiling[s]
+                if tip and on_toe:
+                    # M2 session 3 pass 6: the swing toe's tip is not a support: the plan pulled 40 to 75 N sideways and back on
+                    # it (0.85 of its normal force, the cone's edge) to help the balance (push-000-1p00 seed 0, pre-swing on)
+                    mu_scale[4 * i + k] = float(p["toe_tip_mu_share"])
+                sup_pts[4 * i + k] = support[s] or (tip and on_toe)
+                # a pre-swing toe (and a toe tip after lift-off) carries what its spring presses: not cut by the unload's ceiling;
+                # the pre-swing foot's two front-edge points share the linear unload (its load at the start times the ceiling)
+                if on_toe and (tip or s == self._preswing_side()):
+                    fz_scale[4 * i + k] = 1.0
+                elif s == self._preswing_side() and self._unload_from is not None:
+                    keep = float(p["step_preswing_min_bw"]) * r.mass * r.g
+                    fz_scale[4 * i + k] = 0.5 * max(self._unload_from[1] * ceiling[s], keep) / float(p["fz_max_n"])
+                else:
+                    fz_scale[4 * i + k] = ceiling[s]
             c, R = frames[s]
             jp, jr = r.jac_point(r.foot[s], c)
             jdp, jdr = r.jacdot_point(r.foot[s], c)
@@ -538,7 +707,7 @@ class Controller:
                 ax, az = R[:, 0], np.array([0.0, 0.0, 1.0])
                 lev = foot_level_acc(R, kp_)
                 om, dr = jr @ qd, jdr @ qd
-                if st.state == "unload" and s == st.swing:
+                if st.state == "unload" and s == st.swing and not st.preswing:
                     ay = R[:, 1]
                     kh = float(p["step_heel_down_kp_per_s2"])
                     row6 = ay @ jr
@@ -558,9 +727,25 @@ class Controller:
                 level = np.concatenate([np.zeros(3), foot_level_acc(R, float(p["foot_level_kp_per_s2"]))])
                 foot_eq.append((J6, -drift - float(p["foot_kd_per_s"]) * v6 + level))
             else:
-                foot_eq.append(None)
+                if self.toe_state[s] == "tip":
+                    # M2 session 3 pass 5: the bent toe still presses its tip on the floor: the tip held still (its middle, 3 rows)
+                    # with the toe's roll and yaw, its pitch free about the tip (the toe straightens as the foot rises)
+                    tpm = self._toe_tip_points(s, p["toe_tip_contact_inset_m"]).mean(axis=0)
+                    jpt, _ = r.jac_point(r.toe[s], tpm)
+                    jdpt, _ = r.jacdot_point(r.toe[s], tpm)
+                    _, TR = r.toe_frame(s)
+                    _, jrt = r.jac_point(r.toe[s], r.body_pos(r.toe[s]))
+                    _, jdrt = r.jacdot_point(r.toe[s], r.body_pos(r.toe[s]))
+                    kd = float(p["foot_kd_per_s"])
+                    omt, drt = jrt @ qd, jdrt @ qd
+                    az = np.array([0.0, 0.0, 1.0])
+                    Jt = np.vstack([jpt, TR[:, 0] @ jrt, az @ jrt, np.zeros(r.nv)])
+                    bt = np.concatenate([-(jdpt @ qd) - kd * (jpt @ qd), [TR[:, 0] @ (-drt - kd * omt), az @ (-drt - kd * omt)], [0.0]])
+                    foot_eq.append((Jt, bt))
+                else:
+                    foot_eq.append(None)
                 pr, vr, ar = st.traj.sample(t - st.t_phase)
-                a_lin = ar + float(p["swing_kp"]) * (pr - c) + float(p["swing_kd"]) * (vr - v6[:3])
+                pr, vr, ar = pr.copy(), vr.copy(), ar.copy()
                 # the sole's attitude: from the one at lift-off (heel up after rolling on the ball, M2 session 2) to flat at the
                 # foot's heading, along the shortest rotation, from a fifth of the swing to its 70 % (quintic; the toe first clears
                 # the floor); a foot that lifted flat stays flat
@@ -572,8 +757,35 @@ class Controller:
                 hs = 0.5 * st.T_swing
                 sg, dsg, ddsg = wbc_balance.smoothstep5((t - st.t_phase - 0.2 * st.T_swing) / max(hs, 1e-6))
                 Rd = rotmat(sg * e) @ R0
+                if knee_sw is not None:
+                    pr[2], vr[2], ar[2] = self._swing_height(s, pr, vr, ar, Rd, knee_sw)
+                a_lin = ar + float(p["swing_kp"]) * (pr - c) + float(p["swing_kd"]) * (vr - v6[:3])
                 a_ang = (ddsg / (hs * hs)) * e + float(p["swing_rot_kp"]) * rotvec(Rd @ R.T) + float(p["swing_rot_kd"]) * ((dsg / hs) * e - v6[3:])
-                tasks.append(("swing", J6, np.concatenate([a_lin, a_ang]) - drift, float(p["w_swing_foot"])))
+                b6 = np.concatenate([a_lin, a_ang]) - drift
+                if self.toe_state[s] == "tip":
+                    # M2 session 3 pass 5: while the bent toe's tip holds, only the foot's height, roll and yaw are tracked; its
+                    # place along the floor and its pitch are the toe's and the knee's (the full task held the foot where it lifted
+                    # as the hips ran forward and straightened the knee against the knee task: push-000-1p00 seed 0)
+                    # The height row is the toe hinge's (the sole's front edge): it rises to where the toe, its tip on the floor,
+                    # is straight at the foot's present pitch (0.067 sin(pitch) + 0.0125 cos(pitch) over the tip's bottom edge) and
+                    # toe_tip_clear_m above that; tracking the sole centre instead let the knee roll the foot further over its toe
+                    # (pitch 12 to 29 deg, toe force 68 to 146 N, the tip never left: push-000-1p00 seed 0)
+                    # Pass 6: the height row alone. The roll and yaw rows asked 23 to 94 rad/s^2 that the toe's held roll and yaw
+                    # forbid, and took the height's share: planned hinge acceleration -0.8 m/s^2 against 14.5 asked (push-000-1p00
+                    # seed 0, pre-swing on, re-solved without them: the plan met the height row)
+                    hp = self._pivot(s)
+                    jph, _ = r.jac_point(r.foot[s], hp)
+                    jdph, _ = r.jacdot_point(r.foot[s], hp)
+                    lt = 2.0 * float(r.toe_half(s)[0])
+                    pitch = math.asin(max(-1.0, min(1.0, -float(R[2, 0]))))
+                    th_z = float(r.m.geom_size[r.toe_sole[s]][2])               # the hinge's height over the toe's bottom face
+                    hz = float(ref["floor_z"]) + lt * math.sin(max(pitch, 0.0)) + th_z * math.cos(pitch) + float(p["toe_tip_clear_m"])
+                    az = float(p["swing_kp"]) * (hz - float(hp[2])) - float(p["swing_kd"]) * float(jph[2] @ qd) - float(jdph[2] @ qd)
+                    tasks.append(("swing", jph[2:3], np.array([az]), float(p["w_swing_foot"])))
+                    swing_rows = 1
+                else:
+                    tasks.append(("swing", J6, b6, float(p["w_swing_foot"])))
+                    swing_rows = 6
         hull = st.balance_hull(feet, margin)
         # centre of mass: the capture-point law horizontally (at the stand point, or the stance foot while stepping). No height
         # task (M2 session 2): the hips go where the legs at their knee targets put them
@@ -596,7 +808,7 @@ class Controller:
         legs = ref["legs"]
         knee_t, kdofs, kq = {}, [], []
         for side in SIDES:
-            if not support[side]:
+            if not support[side] or side == self._preswing_side():          # a pre-swing knee follows the swing profile
                 continue
             j = r.hinge_names.index(f"knee_{side}")
             if self.toe[side] and not self._heel_down(side):
@@ -614,6 +826,21 @@ class Controller:
             Sk = np.zeros((len(kdofs), r.nv))
             Sk[np.arange(len(kdofs)), kdofs] = 1.0
             tasks.append(("knee", Sk, np.array(kq), float(p["w_knee"])))
+        # M2 session 3: the swing knee bends first, a joint-space task of its own. A straight swing leg cannot raise its foot by
+        # flexing, and the QP lifted her whole body instead (push-000-1p00: stance load to the 1.2 body-weight cap, its planned
+        # centre of pressure from the front corner to the heel, swing knee peak 5 deg). Pass 5: from the pre-swing's start along
+        # the human profile (_swing_knee), released late in the swing (swing_knee_weight_share) so that the foot task lands it
+        sw_dofs = []
+        if knee_sw is not None and knee_sw["w"] > 0.0:
+            side, j = knee_sw["side"], knee_sw["j"]
+            qk, vk = float(r.qpos[r.hinge_qadr[j]]), float(qd[r.hinge_dofs[j]])
+            k, dk, ddk = knee_sw["k"], knee_sw["dk"], knee_sw["ddk"]
+            acc = ddk + float(p["swing_knee_kp"]) * (k - qk) + float(p["swing_knee_kd"]) * (dk - vk)
+            row = np.zeros((1, r.nv))
+            row[0, r.hinge_dofs[j]] = 1.0
+            tasks.append(("swing_knee", row, np.array([acc]), float(p["w_swing_knee"]) * knee_sw["w"]))
+            knee_t[side] = k
+            sw_dofs.append(r.hinge_dofs[j])
         # pelvis and thorax orientation
         for b in ("pelvis", "thorax"):
             bid = r.body[b]
@@ -624,7 +851,7 @@ class Controller:
         # posture of every hinge but the passive toes (their acceleration is the dynamics', zero torque, a hard row: a posture
         # target on it is met cheapest by letting the whole body fall) and the support knees (the knee task's). M2 session 2 tried
         # leaving the support legs out of it (it held the centre of mass back in a stagger): the backward diagonal shoves then fell
-        own = ~np.isin(r.hinge_dofs, r.passive_dofs) & ~np.isin(r.hinge_dofs, kdofs)
+        own = ~np.isin(r.hinge_dofs, r.passive_dofs) & ~np.isin(r.hinge_dofs, kdofs + sw_dofs)
         S = np.zeros((int(own.sum()), r.nv))
         S[np.arange(int(own.sum())), r.hinge_dofs[own]] = 1.0
         dq = ref["stance"]["dq"]
@@ -633,14 +860,16 @@ class Controller:
         tasks.append(("posture", S, a_q[own], float(p["w_posture"])))
         ts = time.perf_counter()
         res = self.qp.solve(r.M, r.h, Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(),
-                            min_load, max_load, fz_min_scale=fz_min_scale)
+                            min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
+                            mu_scale=mu_scale)
         self.solve_s.append(time.perf_counter() - ts)
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
         tau = tau * self._load_scale(fz, support, res["f"])
         resid = {n: float(np.linalg.norm(J @ res["qdd"] - b)) for n, J, b, _ in tasks}   # the QP's task residuals
         self.last = {"res": res, "balance": dict(self.balance.last), "com": com, "vcom": vcom, "xi": xi, "state": st.state, "resid": resid,
                      "support": support, "points": all_pts, "balance_hull": hull, "hip_ref": hip_ref, "hip_goal": z_goal,
-                     "knee_target": knee_t, "toe_off": dict(self.toe), "foot_eq": list(foot_eq), "posture_dofs": r.hinge_dofs[own].tolist()}
+                     "knee_target": knee_t, "toe_off": dict(self.toe), "foot_eq": list(foot_eq), "posture_dofs": r.hinge_dofs[own].tolist(),
+                     "toe_state": dict(self.toe_state), "swing_rows": swing_rows}
         self.calls += 1
         self.act_s.append(time.perf_counter() - t0)
         return tau

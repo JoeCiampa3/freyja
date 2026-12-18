@@ -187,6 +187,68 @@ def _eval(coef, t0, t1, t):
 QUINTIC_PEAK_ACC = 10.0 / math.sqrt(3.0)   # a rest-to-rest quintic over distance d in time T peaks at this x d / T^2
 
 
+def _smooth5(u) -> tuple:
+    """The quintic ramp s(u) = 10 u^3 - 15 u^4 + 6 u^5 on [0, 1] (0 before, 1 after) and its first two derivatives in u."""
+    u = float(u)
+    if u <= 0.0:
+        return 0.0, 0.0, 0.0
+    if u >= 1.0:
+        return 1.0, 0.0, 0.0
+    return u ** 3 * (10.0 - 15.0 * u + 6.0 * u * u), 30.0 * u * u * (1.0 - u) ** 2, 60.0 * u * (1.0 - u) * (1.0 - 2.0 * u)
+
+
+_CURVES = {}
+
+
+def _knee_curve(params):
+    """The human knee curve of the params (swing_knee_curve_phase, swing_knee_curve_deg), a monotone cubic (PCHIP) in the stride
+    phase, cached."""
+    key = (tuple(params["swing_knee_curve_phase"]), tuple(params["swing_knee_curve_deg"]))
+    if key not in _CURVES:
+        from scipy.interpolate import PchipInterpolator
+        f = PchipInterpolator(np.asarray(key[0], dtype=float), np.radians(np.asarray(key[1], dtype=float)))
+        _CURVES[key] = (f, f.derivative(), f.derivative(2), float(key[0][int(np.argmax(key[1]))]))
+    return _CURVES[key]
+
+
+def swing_knee_scale(step_m, params) -> float:
+    """The swing knee profile's amplitude for a step of step_m (horizontal, lift-off to landing): its length over the human step
+    the curve comes from (swing_knee_ref_step_m), at least swing_knee_scale_min and at most 1."""
+    return min(1.0, max(float(params["swing_knee_scale_min"]), float(step_m) / float(params["swing_knee_ref_step_m"])))
+
+
+def swing_knee_profile(tau, T_pre, T_swing, k_base, scale, params) -> tuple:
+    """The swing knee's flexion target (M2 session 3 pass 5) tau seconds after lift-off (negative during the pre-swing): the human
+    curve's flexion over the straightest stance knee (memo 131, swing_knee_curve_*) times `scale`, added to k_base (rad, the knee
+    when the unload began). The curve's pre-swing (swing_knee_heel_lift_phase to swing_knee_toe_off_phase) is mapped onto the
+    T_pre seconds before lift-off, its swing (toe-off to heel strike, phase 1) onto the T_swing seconds after; held outside. After
+    the curve's peak the target never goes below swing_knee_land_deg (the landing knee). -> (angle, rate, acceleration) in rad,
+    rad/s and rad/s^2."""
+    f, df, ddf, ph_pk = _knee_curve(params)
+    hl, to = float(params["swing_knee_heel_lift_phase"]), float(params["swing_knee_toe_off_phase"])
+    tau = float(tau)
+    if tau < 0.0:
+        rate = (to - hl) / max(float(T_pre), 1e-6)
+    else:
+        rate = (1.0 - to) / max(float(T_swing), 1e-6)
+    ph = to + tau * rate
+    if ph < hl or ph > 1.0:
+        ph, rate = min(max(ph, hl), 1.0), 0.0
+    a = float(scale)
+    k, dk, ddk = float(k_base) + a * float(f(ph)), a * float(df(ph)) * rate, a * float(ddf(ph)) * rate * rate
+    land = math.radians(float(params["swing_knee_land_deg"]))
+    if ph >= ph_pk and k < land:
+        return land, 0.0, 0.0
+    return k, dk, ddk
+
+
+def swing_knee_weight_share(phase, params) -> float:
+    """The share of w_swing_knee the swing knee's task has at `phase` of the swing: 1 until swing_knee_release_from, falling
+    smoothly to 0 at swing_knee_release_share. Released, the knee is the swing foot task's for the landing."""
+    a, b = float(params["swing_knee_release_from"]), float(params["swing_knee_release_share"])
+    return 1.0 - _smooth5((float(phase) - a) / max(b - a, 1e-9))[0]
+
+
 def swing_duration(distance_m, params) -> float:
     """The swing's duration: step_swing_s, or longer when the horizontal path (rest to rest, over the share of the swing between
     step_horizontal_start_share and step_horizontal_share) would otherwise accelerate the foot faster than step_swing_acc_mps2
@@ -376,7 +438,7 @@ class Stepper:
         c, R = feet[st][0], feet[st][1]
         hull = self.hull_of(feet_points(feet, (st,), margin_m))
         cop = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
-        T = self._remaining_s(t) if self.state in ("unload", "swing") else float(self.p["step_unload_s"]) + float(self.p["step_swing_s"])
+        T = self._remaining_s(t) if self.state in ("unload", "swing") else self.unload_s() + float(self.p["step_swing_s"])
         xi_td = capture_point_after(xi[:2], cop, omega, T)
         mine = swing == self.swing
         if mine:
@@ -466,7 +528,7 @@ class Stepper:
     def landing_errors(self, xi, omega, feet, margin_m, sides=SIDES) -> dict:
         """{swing side: how far the reach box clips its landing spot} for each feasible capture step (choose's rule)."""
         p = self.p
-        T = float(p["step_unload_s"]) + float(p["step_swing_s"])
+        T = self.unload_s() + float(p["step_swing_s"])
         xi2 = np.asarray(xi, dtype=float)[:2]
         err = {}
         for s in sides:
@@ -479,9 +541,14 @@ class Stepper:
             c, R2 = feet[st][0][:2], _heading2(feet[st][1])
             free = dict(p, step_width_min_m=-np.inf, step_width_max_m=np.inf, step_reach_back_m=np.inf, step_reach_forward_m=np.inf)
             vel = float(omega) * (xi_td - cop)
-            e = float(np.linalg.norm(place_step(c, R2, s, xi_td, p, xi_vel=vel) - place_step(c, R2, s, xi_td, free, xi_vel=vel)))
+            want = place_step(c, R2, s, xi_td, free, xi_vel=vel)
+            e = float(np.linalg.norm(place_step(c, R2, s, xi_td, p, xi_vel=vel) - want))
             if e <= float(p["step_capture_tolerance_m"]):
-                err[s] = e
+                # M2 session 2 pass 4: feasible as before (a foot that would have to cross the other is clipped past the tolerance),
+                # but ranked with the sideways minimum at 0: the clip out to step_width_min_m only widens the stance, and counted as
+                # landing error it chose the far foot for a 323 to 347 mm wide step (186429e5 held-1 seed 0)
+                near = dict(p, step_width_min_m=0.0)
+                err[s] = float(np.linalg.norm(place_step(c, R2, s, xi_td, near, xi_vel=vel) - want))
         return err
 
     def _centre(self, side, feet) -> np.ndarray:
@@ -501,9 +568,24 @@ class Stepper:
         self.square_pending = None
         self.squaring = bool(squaring)
         self.state, self.swing, self.t_phase, self.traj = "unload", side, float(t), None
-        # M2 session 2: a foot rolling on its ball unloads over step_toe_unload_s (its heel is brought down meanwhile, wbc.py)
-        self.T_unload = float(self.p["step_toe_unload_s"]) if self.rolling.get(side, False) else float(self.p["step_unload_s"])
+        # M2 session 2: a foot rolling on its ball unloads over step_toe_unload_s (its heel is brought down meanwhile, wbc.py).
+        # M2 session 3 pass 5: with step_preswing every foot unloads in a pre-swing of its own duration (unload_s)
+        self.T_unload = self.unload_s(self.rolling.get(side, False))
         self.events.append((float(t), "unload", side))
+
+    @property
+    def preswing(self) -> bool:
+        """Whether an unload is a pre-swing (M2 session 3 pass 5): the heel rises and the foot rolls over its ball and toe."""
+        return bool(self.p.get("step_preswing", False))
+
+    def unload_s(self, rolling=False) -> float:
+        """An unload's duration: with step_preswing, step_preswing_share of the swing's planned step_swing_s (memo 131, 0.5 m/s: heel
+        lift to toe-off over toe-off to heel strike); else step_toe_unload_s for a foot rolling on its ball, step_unload_s for a flat
+        one."""
+        p = self.p
+        if self.preswing:
+            return float(p["step_preswing_share"]) * float(p["step_swing_s"])
+        return float(p["step_toe_unload_s"]) if rolling else float(p["step_unload_s"])
 
     def begin_swing(self, t, side, start, target_xy, floor_z):
         """Lift the foot: a swing from its sole centre `start` (3,) to target_xy at floor_z minus step_touchdown_depth_m."""
@@ -585,7 +667,7 @@ class Stepper:
                 other = "left" if landed == "right" else "right"
                 xi_sq = capture_point_after(np.asarray(xi, dtype=float)[:2], self.clip_to(
                     np.asarray(xi, dtype=float)[:2], self.hull_of(feet_points(feet, (landed,), margin_m))), omega,
-                    float(p["step_unload_s"]) + float(p["step_swing_s"]))
+                    self.unload_s() + float(p["step_swing_s"]))
                 if (self.holds(landed, xi, omega, feet, margin_m, float(p["step_square_hold_margin_m"]))
                         or self.contain_spot(landed, other, xi_sq, feet, margin_m)[1]):
                     side, squaring = other, True
@@ -630,7 +712,13 @@ class Stepper:
             # contact episode under 0.1 s), and not before: a foot lifted at the unload time while the floor still carried it
             # touched again for 2 to 3 ms (M2 pass 4, push-000-1p00); at the latest at step_unload_max_s
             cap = float(p.get("step_unload_max_s", p["step_unload_s"])) + (self.T_unload - float(p["step_unload_s"]))
-            if t - self.t_phase >= cap - 1e-12 or fz[self.swing] < float(p["step_liftoff_n"]):
+            if self.preswing:
+                # M2 session 3 pass 5: a pre-swing ends at its time: the toe, bent by the heel's rise, presses its box on the floor
+                # through its spring (60 to 200 N sensed) until the foot rises and the toe straightens about its tip (wbc.py)
+                lift = t - self.t_phase >= self.T_unload - 1e-9
+            else:
+                lift = t - self.t_phase >= cap - 1e-12 or fz[self.swing] < float(p["step_liftoff_n"])
+            if lift:
                 self.begin_swing(t, self.swing, self._start(feet), self.predict_target(t, xi, omega, feet, margin_m), floor_z)
             return
         tau = t - self.t_phase
