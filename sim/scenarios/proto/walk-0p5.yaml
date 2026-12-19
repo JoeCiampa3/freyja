@@ -175,8 +175,9 @@ params:
   walk_start_shift_s: 0.5
   walk_shift_min_s: 0.05
   walk_first_swing: left
-  walk_w_com_xy: 100.0
-  walk_swing_fold_s: 0.2
+  walk_w_com_xy: 300.0
+  walk_swing_fold_s: 0.4
+  walk_landing: consistent
   walk_preswing: false
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8

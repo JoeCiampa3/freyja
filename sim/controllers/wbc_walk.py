@@ -20,6 +20,11 @@ Every control step while walking:
      measured one with the stance foot's centre of pressure at its centre, plus the plan's own offset there (the planned
      footstep less the planned capture point at the touchdown; for a plan of steady steps without double support that is
      b = L / (e^{wT} - 1) along the heading and W / (1 + e^{wT}) out, test_proto_walk.py). Khadiv et al. 2016.
+     M3 pass 2 (walk_landing): that is the "consistent" law (published); "mixed" is pass 1's; "touchdown" puts the foot where the
+     plan rebuilt at the touchdown starts at the predicted capture point. The plan's own offset holds only for a step of the
+     planned length: after a step 0.18 m long the rebuilt plan wanted the capture point 4 mm behind the new foot where the old
+     one had put it 45 mm behind, and the reference jumped 40 mm ahead of it at every touchdown (seed 0). The touchdown law walked
+     0.417 to 0.422 m/s (consistent: 0.412 to 0.414) but fell at half the timestep on seed 1; it is kept selectable, not used.
   6. Start: the first plan begins with a weight shift (walk_start_shift_s) from the stand point to the first stance foot.
      Stop: when the command is zero at a step's decision, one more step lands beside the stance foot on the line, the plan
      ends between the feet, and at its touchdown the walk hands back to the standing controller.
@@ -213,6 +218,28 @@ class Walker:
         self.last = {"xi_ref": xi, "xi_ref_vel": vel, "p_ref": p_now, "next": nxt}
         return xi, vel
 
+    def _ref_after_touchdown(self, stepper, r0, spot, w) -> np.ndarray:
+        """The capture point's reference that _plan gives at the touchdown of the swing foot on `spot` (2,), the stance foot's
+        centre of pressure point r0 (2,) then the trailing one: the weight shift from r0 to the spot over T_r, the spot held through
+        its single support, and walk_preview_steps more footsteps along the line (as _plan builds it in the stand phase)."""
+        T, T_ds, T_ss = step_timing(self.v, self.p)
+        L = self.v * T
+        T_u = self._unload_s(stepper)
+        T_r = max(T_ds - T_u, float(self.p["walk_shift_min_s"]))
+        SS = T_u + T_ss
+        spot = np.asarray(spot, dtype=float)[:2]
+        segs = [(r0, spot, T_r), (spot, spot, SS)]
+        feet = [spot]
+        side = stepper.swing
+        for _ in range(int(self.p["walk_preview_steps"])):
+            side = _other(side)
+            feet.append(self._footstep(feet[-1], side, L))
+        for k in range(1, len(feet)):
+            segs.append((feet[k - 1], feet[k], T_r))
+            if k < len(feet) - 1:
+                segs.append((feet[k], feet[k], SS))
+        return dcm_start(segs, feet[-1], w)
+
     def landing(self, t, stepper, xi, w, centres, stance_R2) -> np.ndarray:
         """The swing foot's landing spot (sole centre, world xy): module docstring, item 5, clipped to the Stepper's reach box."""
         segs, end, nxt, i_td = self._plan(t, stepper, centres)
@@ -221,9 +248,19 @@ class Walker:
         r0 = np.asarray(centres[stance], dtype=float)[:2]
         T_rem = sum(float(s[2]) for s in segs[:i_td + 1])
         xi_td = r0 + (np.asarray(xi, dtype=float)[:2] - r0) * math.exp(w * T_rem)
-        if self.closing or self.v <= 0.0:
+        law = str(self.p.get("walk_landing", "mixed"))
+        if self.closing or self.v <= 0.0 or law == "consistent":
             # the last step: the plan's own offset (its capture point ends between the feet side by side)
             spot = xi_td + (nxt - xi_td_plan)
+        elif law == "touchdown":
+            # the spot at which the plan rebuilt at the touchdown (from the landed foot, wbc_walk._plan) starts at the predicted
+            # capture point: the reference does not jump at the touchdown. That plan's capture point is affine in the spot (the
+            # footsteps after it follow it along the line, and keep their own side of the line), so two probes per axis solve it
+            _, f, n = self._frame()
+            f0 = self._ref_after_touchdown(stepper, r0, nxt, w)
+            J = np.column_stack([(self._ref_after_touchdown(stepper, r0, nxt + 0.1 * e, w) - f0) / 0.1 for e in (f, n)])
+            d = np.linalg.solve(J, xi_td - f0)
+            spot = nxt + d[0] * f + d[1] * n
         else:
             # along the line, the offset of steady walking (the brief's): the foot b = L / (e^{wT} - 1) behind the capture point, T
             # the step time (a plan without the double-support ramp has exactly this offset, test_proto_walk.py). Sideways, the

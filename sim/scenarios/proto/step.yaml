@@ -175,11 +175,22 @@ params:
   walk_start_shift_s: 0.5            # from standing: the weight shift onto the first stance foot before its unload
   walk_shift_min_s: 0.05             # the double support's weight shift lasts at least this
   walk_first_swing: left             # the first step's foot
-  walk_w_com_xy: 100.0               # while walking, the balance law's weight in the QP (w_com_xy otherwise): at 10 the QP left the law's
-                                     # centre of pressure 60 mm behind in double support and she fell; BY TRIAL: 100 walked 0.35 m/s on all
-                                     # 3 seeds; 300 walked 0.39 on seeds 0 and 2 and fell on seed 1 (15.4 s); 1000 fell on seed 0
-  walk_swing_fold_s: 0.2             # a walking step's knee fold (swing_fold_s for a catch step): scaled by the swing's length (0.50 s
-                                     # against 0.25 s); measured 0.1 / 0.2 / 0.3: 0.352 / 0.349 / 0.345 m/s, peak torque 0.94 / 0.40 / 0.41 of the ceiling
+  walk_w_com_xy: 300.0               # while walking, the balance law's weight in the QP (w_com_xy otherwise): at 10 the QP left the law's
+                                     # centre of pressure 60 mm behind in double support and she fell. BY TRIAL (pass 1, fold 0.2, mixed law):
+                                     # 100 walked 0.35 m/s on all 3 seeds; 300 walked 0.39 on seeds 0 and 2 and fell on seed 1; 1000 fell.
+                                     # M3 pass 2, BY TRIAL with the 0.4 s fold: 300 walked 0.412 to 0.414 m/s on all 3 seeds with the
+                                     # consistent law (100 with the fold alone, mixed law: 0.374 at seed 0); 1000 fell on seed 0; 100 with the
+                                     # touchdown law fell at half the timestep (seed 1)
+  walk_swing_fold_s: 0.4             # a walking step's knee fold (swing_fold_s for a catch step). M3 pass 2: the fold drives the loss of
+                                     # capture point after lift-off (a shadow QP without the swing-knee task: com_xy residual 0.20 against
+                                     # 0.78 m/s^2 in the first 100 ms; without the toe limit: 1.7, worse). BY TRIAL at seed 0 (mixed law):
+                                     # 0.2 / 0.3 / 0.4 s: capture point lost by 150 ms after lift-off 18.5 / 8.7 / -4.6 mm (median), mean
+                                     # speed 0.349 / 0.355 / 0.374 m/s; 0.3 with the touchdown law and walk_w_com_xy 300 fell on seed 0
+  walk_landing: consistent           # M3 pass 2, wbc_walk.Walker.landing: mixed (pass 1), consistent (the plan's own offset both ways) or
+                                     # touchdown (the spot whose rebuilt plan starts at the predicted capture point). With the two values
+                                     # above, mean speed on seeds 0 / 1 / 2: consistent 0.413 / 0.414 / 0.412, touchdown 0.421 / 0.417 /
+                                     # 0.422 but at half the timestep it fell on seed 1 (consistent there: completed, 0.413), mixed 0.405
+                                     # (seed 0)
   walk_preswing: false               # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8

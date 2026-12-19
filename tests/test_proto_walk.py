@@ -98,6 +98,83 @@ def test_a_steady_plan_without_double_support_has_the_closed_form_offsets():
     assert d[1] == pytest.approx(-(W / 2) * 2.0 / (1.0 + math.exp(w * T)), abs=1e-4)
 
 
+# ------------------------------------------------------------------------------ M3 pass 2: the landing law and the walk's law gain
+
+class _FakeStepper:
+    """The few Stepper attributes Walker._plan and Walker.landing read, mid-swing."""
+
+    def __init__(self, swing, rem):
+        self.state, self.swing, self.rem, self.t_phase = "swing", swing, rem, 0.0
+
+    def stance(self):
+        return "left" if self.swing == "right" else "right"
+
+    def _remaining_s(self, t):
+        return self.rem
+
+    def unload_s(self, rolling=False):
+        return float(P["step_toe_unload_s"]) if rolling else float(P["step_unload_s"])
+
+
+def _walker(**over):
+    m = ww()
+    wk = m.Walker({**P, **over}, float(P["rate_hz"]), lambda local, swing, p: local)
+    wk.active, wk.path, wk.width, wk.v, wk.steps_taken = True, (0.0, 0.0, 0.0), 0.17, 0.5, 3
+    return wk
+
+
+def test_the_touchdown_landing_puts_the_rebuilt_plans_capture_point_on_the_predicted_one():
+    w = 3.3
+    wk = _walker(walk_landing="touchdown")
+    st = _FakeStepper("left", 0.3)
+    centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
+    for xi in (np.array([0.46, -0.06]), np.array([0.43, -0.07]), np.array([0.50, -0.05])):
+        spot = wk.landing(0.0, st, xi, w, centres, np.eye(2))
+        xi_td = wk.last["xi_td"]
+        # the reference the plan gives at the touchdown on that spot is the capture point predicted for it: no jump
+        assert np.allclose(wk._ref_after_touchdown(st, centres["right"], spot, w), xi_td, atol=1e-9)
+    # and the spot moves forward with the predicted capture point
+    a = wk.landing(0.0, st, np.array([0.43, -0.07]), w, centres, np.eye(2))
+    b = wk.landing(0.0, st, np.array([0.46, -0.07]), w, centres, np.eye(2))
+    assert b[0] > a[0]
+
+
+def test_the_touchdown_landing_of_a_capture_point_on_plan_is_the_planned_footstep():
+    w = 3.3
+    wk = _walker(walk_landing="touchdown")
+    st = _FakeStepper("left", 0.3)
+    centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
+    segs, end, nxt, i_td = wk._plan(0.0, st, centres)
+    xi_plan = ww().dcm_start(segs, end, w)
+    spot = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
+    # the plan's own capture point now gives the plan's footstep (the plan is consistent with itself), to within what the rebuilt
+    # plan's one footstep more of preview changes (0.2 mm here)
+    assert np.allclose(spot, nxt, atol=1e-3)
+
+
+def test_the_walk_lands_by_the_consistent_law_and_the_three_scenarios_agree():
+    # M3 pass 2: the touchdown law walked 0.417 to 0.422 m/s at the frozen timestep but fell at half of it (seed 1)
+    assert P["walk_landing"] == "consistent"
+    for scn in ("stand", "step"):
+        q = proto.load_scenario(scn)["params"]
+        for k in ("walk_landing", "walk_w_com_xy", "walk_swing_fold_s"):
+            assert q[k] == P[k], (scn, k)
+
+
+def test_the_other_landing_laws_stay_selectable():
+    w = 3.3
+    st = _FakeStepper("left", 0.3)
+    centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
+    xi = np.array([0.45, -0.06])
+    spots = {law: _walker(walk_landing=law).landing(0.0, st, xi, w, centres, np.eye(2)) for law in ("mixed", "consistent", "touchdown")}
+    wk = _walker(walk_landing="consistent")
+    wk.landing(0.0, st, xi, w, centres, np.eye(2))
+    # consistent: the predicted capture point plus the plan's own offset at the touchdown, both ways
+    _, _, nxt, _ = wk._plan(0.0, st, centres)
+    assert np.allclose(spots["consistent"], wk.last["xi_td"] + (nxt - wk.last["xi_td_plan"]), atol=1e-12)
+    assert not np.allclose(spots["mixed"], spots["consistent"]) and not np.allclose(spots["touchdown"], spots["consistent"])
+
+
 # ------------------------------------------------------------------------------ the controller: zero command, and a walk
 
 def _controller(scn=WALK, seed=0):
