@@ -46,3 +46,23 @@ Two PDFs that did not decode were not checked page by page. The TX FG sheet that
 1. Will you send the creep request to MCAM, or accept B5 as a measurement?
 2. The open "Untitled" copy in Fusion: close it without saving, unless it is yours.
 3. Accept 0056 under D5 (c) now (B2 and B5 gated as above), or after the creep answer? Part B of the brief waits on this memo and on your go.
+
+Joe's answers (2026-12-19): (1) B5 runs as a measurement; Joe has emailed the maker, and the reply may take days. (3) 0056 is accepted (07ea3be), and Part B may start. (2) was not answered: the "Untitled" copy is Joe's to close.
+
+## Part B so far (added 2026-12-19, before Checkpoint B)
+
+Done:
+- 006e029: an Amendments entry in 0056 on B5, holding it as a measurement until a sourced creep curve arrives.
+- 21c5ddb: T6, the build pack, `data/spine_bench/l45_build.md` from `analysis/spine_pivot_build.py`, with 13 tests.
+
+Blocked:
+- **T4 and T5 wait on Joe's solids.** The saved "Freyja L45 Bench" holds 0 B-rep bodies and 0 components, only the 7 layout sketches and 2 bone meshes (a read-only inventory through the bridge). T4 binds "each part Joe modelled", and T5 reads their STL exports. Neither can run until the parts exist.
+- **Finding: the brief's part records do not fit the thread schema.** `docs/schemas/thread-record-2.schema.json` allows a part id of exactly two dotted segments, `^part[.][a-z0-9_-]+[.][a-z0-9_-]+$`. The brief's `part.spine.l45_bench.l4` has three. The schema also requires `housed_in` (a body segment) and `mass` on every part. Since "only active and proposed parts claim mass" (`tools/thread/edges.py`), a proposed bench part would claim mass in a body segment's budget, although it is a test article. No records were created. Options: (a) ids `part.spine_bench.<name>` with `housed_in` a segment and `mass` addressed at the sidecar, accepting that the claim counts against the body; (b) a schema change: a `rig` or `test_article` kind, or an optional `housed_in` for parts marked as not on the body (Joe's call: rule 7, a CONVENTIONS edit in the same commit); (c) no part records for the bench, only the work item `work.spine-l45-cad` with `of` a segment. Code recommends (b).
+
+Choices made in T6, for Joe to confirm:
+- The bench has **4 end plates**: the dome plate on L4's lower face, the cup plate on L5's upper face, and two plain ones, L4's upper (it carries the lever) and L5's lower (the adapter bolts to it), as the layout draws them. The fastener counts rest on this: 8 dowels, 16 M3 inserts, 16 M3 screws, by bom.json's own rule (3 screws and 2 dowels per plate, 1 screw per pad), which reproduces the column's 36 / 90 / 98.
+- The fixture rows (plates, base plate, adapter, lever, centre tie, disc-spring stack) carry no material or process. They are Joe's fixture design, not in the round 3 package.
+
+Roadmap: since 07ea3be, the build warns `done-out-of-order: rm.v1-spine-pivot-plan is done while blocker rm.v1-spine-design-review is not`. This is for Joe; Code changed no node.
+
+Next session: when Joe has modelled the parts, ask how they are structured (one component per part id in the bench document, or one document each), settle the records question above, then do T4, T5 and Checkpoint B (memo 133c).
