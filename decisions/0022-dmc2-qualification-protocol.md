@@ -128,3 +128,6 @@ Each instrument is checked against a reference before its first use: the microme
 - *Bore gauging by calipers.* They cannot resolve a tenth of ±0.015 mm (adr-0024 D8).
 - *Tuning thresholds after a failure.* It defeats the point of writing them first. D2 lets the design rules follow what the machine actually does instead.
 - *One coupon, one session.* One run cannot show that the result repeats.
+
+## Amendments
+- 2026-12-19. adr-0058 adds two rows to D4 (T0): X-Y squareness and Z squareness, each ≤ 0.02 mm over 75 mm, measured on a 1-2-3 block by reversal. Joe chose it before any qualification cut.
