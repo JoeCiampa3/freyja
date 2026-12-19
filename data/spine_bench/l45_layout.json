@@ -1,0 +1,2499 @@
+{
+ "bosses": {
+  "allowance": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/clearances/boss_max_mm",
+   "unit": "mm",
+   "value": 10.0
+  },
+  "note": {
+   "source": "[source: adr-0056 D2]",
+   "unit": "-",
+   "value": "reported, not a bench criterion (adr-0056 D2): L4's bosses stand 17.7 front, 14.2 side, 11.7 back against 10"
+  },
+  "radius": {
+   "source": "[derived: detail.json bushes.design.od8.od_mm / 2 + clearances.tube_wall_mm, detail.py's boss]",
+   "unit": "mm",
+   "value": 5.5
+  },
+  "standing_outside_bone": {
+   "L4": {
+    "back": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/gates/G4/tendon_bosses/over_allowance/9/largest_protrusion_mm",
+     "unit": "mm",
+     "value": 11.7205
+    },
+    "front": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/gates/G4/tendon_bosses/over_allowance/10/largest_protrusion_mm",
+     "unit": "mm",
+     "value": 17.7243
+    },
+    "side": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/gates/G4/tendon_bosses/over_allowance/11/largest_protrusion_mm",
+     "unit": "mm",
+     "value": 14.1993
+    }
+   },
+   "L5": {
+    "back": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/gates/G4/tendon_bosses/over_allowance/12/largest_protrusion_mm",
+     "unit": "mm",
+     "value": 11.6198
+    },
+    "front": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/gates/G4/tendon_bosses/over_allowance/13/largest_protrusion_mm",
+     "unit": "mm",
+     "value": 13.957
+    },
+    "side": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/gates/G4/tendon_bosses/over_allowance/14/largest_protrusion_mm",
+     "unit": "mm",
+     "value": 13.7843
+    }
+   }
+  },
+  "surface": {
+   "source": "[derived: detail.py pad_plan_clearance's boss]",
+   "unit": "-",
+   "value": "a cylinder of the radius round each tube from mouth to mouth, in L4 and in L5"
+  }
+ },
+ "centre_tie": {
+  "bores": {
+   "cup_and_plate": {
+    "d": {
+     "source": "[derived: the bore, round 2 pivot_custom / the 16 x 13 tube]",
+     "unit": "mm",
+     "value": 14.0
+    },
+    "from": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      -9.7468,
+      0.0
+     ]
+    },
+    "moves_with_l4": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": false
+    },
+    "to": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      -17.7468,
+      0.0
+     ]
+    }
+   },
+   "dome_and_plate": {
+    "d": {
+     "source": "[derived: the bore, round 2 pivot_custom / the 16 x 13 tube]",
+     "unit": "mm",
+     "value": 14.0
+    },
+    "from": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      9.25,
+      0.0
+     ]
+    },
+    "moves_with_l4": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": true
+    },
+    "to": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      -9.7468,
+      0.0
+     ]
+    }
+   },
+   "l4_tube": {
+    "d": {
+     "source": "[derived: the bore, round 2 pivot_custom / the 16 x 13 tube]",
+     "unit": "mm",
+     "value": 13.0
+    },
+    "from": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      3.4102,
+      17.3592,
+      0.5447
+     ]
+    },
+    "moves_with_l4": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": true
+    },
+    "to": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      9.25,
+      0.0
+     ]
+    }
+   },
+   "l4_upper_plate": {
+    "d": {
+     "source": "[derived: the bore, round 2 pivot_custom / the 16 x 13 tube]",
+     "unit": "mm",
+     "value": 14.0
+    },
+    "from": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      2.6833,
+      22.3056,
+      0.6095
+     ]
+    },
+    "moves_with_l4": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": true
+    },
+    "to": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      3.4102,
+      17.3592,
+      0.5447
+     ]
+    }
+   },
+   "l5_lower_plate": {
+    "d": {
+     "source": "[derived: the bore, round 2 pivot_custom / the 16 x 13 tube]",
+     "unit": "mm",
+     "value": 14.0
+    },
+    "from": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      -1.0711,
+      -26.4364,
+      0.0632
+     ]
+    },
+    "moves_with_l4": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": false
+    },
+    "to": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      -2.1014,
+      -31.3286,
+      -0.0062
+     ]
+    }
+   },
+   "l5_tube": {
+    "d": {
+     "source": "[derived: the bore, round 2 pivot_custom / the 16 x 13 tube]",
+     "unit": "mm",
+     "value": 13.0
+    },
+    "from": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      -17.7468,
+      0.0
+     ]
+    },
+    "moves_with_l4": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": false
+    },
+    "to": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": [
+      -1.0711,
+      -26.4364,
+      0.0632
+     ]
+    }
+   }
+  },
+  "bottom_anchor": {
+   "source": "[design, this brief: on L5's lower plate outer face, on its bore axis; a spherical seat]",
+   "unit": "mm",
+   "value": [
+    -2.1014,
+    -31.3286,
+    -0.0062
+   ]
+  },
+  "least_at": {
+   "source": "[derived]",
+   "unit": "-",
+   "value": "forward +12.7449 deg, side +4.3 deg, dome_and_plate"
+  },
+  "least_clearance_single_axis": {
+   "source": "[derived: as above, poses bending about one axis only (phase A's A1 and A3 loops)]",
+   "unit": "mm",
+   "value": 0.5033
+  },
+  "least_clearance_to_bores": {
+   "source": "[derived: bore radius - rope radius - offset, over the range at 0.5 deg steps (fb, side and both)]",
+   "unit": "mm",
+   "value": 0.1928
+  },
+  "least_single_axis_at": {
+   "source": "[derived]",
+   "unit": "-",
+   "value": "forward +12.7449 deg, side +0 deg, dome_and_plate"
+  },
+  "passes_pivot_at_neutral": {
+   "source": "[derived: the rope line's distance from the pivot centre]",
+   "unit": "mm",
+   "value": 0.7755
+  },
+  "rope_d": {
+   "source": "[design, this brief: 5 mm 7x19 AISI 316, 13.0 kN MBL (round 2 sources/materials.md W2, fetch-summary)]",
+   "unit": "mm",
+   "value": 5.0
+  },
+  "top_anchor": {
+   "source": "[design, this brief: on L4's upper plate outer face, on its bore axis; a spherical seat under the disc-spring stack]",
+   "unit": "mm",
+   "value": [
+    2.6833,
+    22.3056,
+    0.6095
+   ]
+  }
+ },
+ "facets": {
+  "backing_bom": {
+   "source": "[source: bom.json bom[3].item 'facet stop face backing, 6061, 10 x 10 x 2 mm']",
+   "unit": "mm",
+   "value": [
+    10.0,
+    10.0,
+    2.0
+   ]
+  },
+  "face_needed": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json#/recommended/anti_twist_below/per_level/L4~15/uhmw_face_side_mm",
+   "unit": "mm",
+   "value": 6.7037
+  },
+  "facet_force": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json#/recommended/anti_twist_below/per_level/L4~15/facet_force_n",
+   "unit": "N",
+   "value": 471.8639
+  },
+  "facet_lever": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json#/recommended/anti_twist_below/per_level/L4~15/facet_lever_mm",
+   "unit": "mm",
+   "value": 43.1408
+  },
+  "pad_bom": {
+   "source": "[source: bom.json bom[4].item 'facet stop pad, UHMW-PE 10 x 10 x 2 mm']",
+   "unit": "mm",
+   "value": [
+    10.0,
+    10.0,
+    2.0
+   ]
+  },
+  "pads": {
+   "left": {
+    "centre": {
+     "source": "[derived: levels.json levels[L4/5].local.facets.left.mid_local about the pivot]",
+     "unit": "mm",
+     "value": [
+      -35.3,
+      0.6,
+      -24.8
+     ]
+    },
+    "gap": {
+     "source": "[derived: play x lever, the design play as a gap at the pad]",
+     "unit": "mm",
+     "value": 0.1
+    },
+    "lever": {
+     "source": "[derived: distance of the centre from the bore axis]",
+     "unit": "mm",
+     "value": 43.1408
+    },
+    "normal": {
+     "source": "[design, this brief: along the motion of a twist about the bore axis, so twist closes the gap]",
+     "unit": "-",
+     "value": [
+      -0.5749,
+      0.0,
+      0.8183
+     ]
+    }
+   },
+   "right": {
+    "centre": {
+     "source": "[derived: levels.json levels[L4/5].local.facets.right.mid_local about the pivot]",
+     "unit": "mm",
+     "value": [
+      -34.6,
+      -1.0,
+      26.3
+     ]
+    },
+    "gap": {
+     "source": "[derived: play x lever, the design play as a gap at the pad]",
+     "unit": "mm",
+     "value": 0.1007
+    },
+    "lever": {
+     "source": "[derived: distance of the centre from the bore axis]",
+     "unit": "mm",
+     "value": 43.4609
+    },
+    "normal": {
+     "source": "[design, this brief: along the motion of a twist about the bore axis, so twist closes the gap]",
+     "unit": "-",
+     "value": [
+      0.6051,
+      0.0,
+      0.7961
+     ]
+    }
+   }
+  },
+  "play_deg": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json#/recommended/anti_twist_below/per_level/L4~15/play_deg",
+   "unit": "deg",
+   "value": 0.1328
+  }
+ },
+ "fixture": {
+  "adjuster_thread": {
+   "source": "[source: bom.json bom[15].item, bom[16].item]",
+   "unit": "-",
+   "value": "M6 swage stud and locknut"
+  },
+  "indicator_count_deg": {
+   "source": "[derived: atan(0.00254 / 250), adr-0056 D3]",
+   "unit": "deg",
+   "value": 0.0006
+  },
+  "indicator_target": {
+   "source": "[source: adr-0056 D3: the dial indicator reads the lever at 250 mm]",
+   "unit": "mm",
+   "value": [
+    250.0,
+    0.0,
+    0.0
+   ]
+  },
+  "l5_adapter_face": {
+   "source": "[derived: L5's lower plate outer face centre; the adapter bolts here]",
+   "unit": "mm",
+   "value": [
+    -2.1014,
+    -31.3286,
+    -0.0062
+   ]
+  },
+  "l5_adapter_normal": {
+   "source": "[derived]",
+   "unit": "-",
+   "value": [
+    0.2061,
+    0.9784,
+    0.0139
+   ]
+  },
+  "lever_arm": {
+   "source": "[source: adr-0056 D3: a 250 mm lever with a weight hanger on L4's upper end plate]",
+   "unit": "mm",
+   "value": 250.0
+  },
+  "lever_mount": {
+   "source": "[derived: L4's upper plate outer face centre]",
+   "unit": "mm",
+   "value": [
+    2.6833,
+    22.3056,
+    0.6095
+   ]
+  },
+  "lever_mount_normal": {
+   "source": "[derived]",
+   "unit": "-",
+   "value": [
+    -0.1454,
+    0.9893,
+    0.0129
+   ]
+  },
+  "load_cell": {
+   "source": "[source: adr-0056 D3, D9; axis: design, this brief]",
+   "unit": "-",
+   "value": "5 kN compression cell under the base plate, its axis along the bench y (the adapter takes up L5/S1's tilt)"
+  },
+  "load_cell_tilt_deg": {
+   "source": "[derived: angle between L5's lower plate normal and the bench y, which the adapter takes up]",
+   "unit": "deg",
+   "value": 11.9302
+  },
+  "load_points": {
+   "forward_back": {
+    "source": "[design, this brief: the hanger 250 mm ahead of (forward) or behind (back) the pivot, load along -y]",
+    "unit": "mm",
+    "value": [
+     250.0,
+     0.0,
+     0.0
+    ]
+   },
+   "side": {
+    "source": "[design, this brief: 250 mm to the side, load along -y]",
+    "unit": "mm",
+    "value": [
+     0.0,
+     0.0,
+     250.0
+    ]
+   },
+   "twist": {
+    "source": "[design, this brief: 250 mm along x, load along z, a moment about the bore axis]",
+    "unit": "mm",
+    "value": [
+     250.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "tendon_adjusters": {
+   "back_L": {
+    "source": "[derived: the M6 adjuster seats on L4's top at the L3/4 mouths]",
+    "unit": "mm",
+    "value": [
+     -45.8379,
+     24.8911,
+     -8.2846
+    ]
+   },
+   "back_R": {
+    "source": "[derived: the M6 adjuster seats on L4's top at the L3/4 mouths]",
+    "unit": "mm",
+    "value": [
+     -45.8223,
+     24.6578,
+     9.7138
+    ]
+   },
+   "front_L": {
+    "source": "[derived: the M6 adjuster seats on L4's top at the L3/4 mouths]",
+    "unit": "mm",
+    "value": [
+     27.4509,
+     34.6546,
+     -8.2332
+    ]
+   },
+   "front_R": {
+    "source": "[derived: the M6 adjuster seats on L4's top at the L3/4 mouths]",
+    "unit": "mm",
+    "value": [
+     27.4901,
+     33.9219,
+     9.7627
+    ]
+   },
+   "side_L": {
+    "source": "[derived: the M6 adjuster seats on L4's top at the L3/4 mouths]",
+    "unit": "mm",
+    "value": [
+     0.8217,
+     31.9815,
+     -26.121
+    ]
+   },
+   "side_R": {
+    "source": "[derived: the M6 adjuster seats on L4's top at the L3/4 mouths]",
+    "unit": "mm",
+    "value": [
+     0.8749,
+     31.2858,
+     27.6304
+    ]
+   }
+  },
+  "tendon_terminals": {
+   "back_L": {
+    "source": "[derived: the swaged terminal seats on L5's underside at the L5/S1 mouths]",
+    "unit": "mm",
+    "value": [
+     -47.3451,
+     -21.6723,
+     -9.0064
+    ]
+   },
+   "back_R": {
+    "source": "[derived: the swaged terminal seats on L5's underside at the L5/S1 mouths]",
+    "unit": "mm",
+    "value": [
+     -47.3716,
+     -21.9221,
+     8.9921
+    ]
+   },
+   "front_L": {
+    "source": "[derived: the swaged terminal seats on L5's underside at the L5/S1 mouths]",
+    "unit": "mm",
+    "value": [
+     23.0519,
+     -36.4974,
+     -9.0701
+    ]
+   },
+   "front_R": {
+    "source": "[derived: the swaged terminal seats on L5's underside at the L5/S1 mouths]",
+    "unit": "mm",
+    "value": [
+     23.0214,
+     -36.7464,
+     8.9277
+    ]
+   },
+   "side_L": {
+    "source": "[derived: the swaged terminal seats on L5's underside at the L5/S1 mouths]",
+    "unit": "mm",
+    "value": [
+     -2.3889,
+     -30.7964,
+     -33.2365
+    ]
+   },
+   "side_R": {
+    "source": "[derived: the swaged terminal seats on L5's underside at the L5/S1 mouths]",
+    "unit": "mm",
+    "value": [
+     -2.5081,
+     -31.7134,
+     33.1494
+    ]
+   }
+  }
+ },
+ "frame": {
+  "description": {
+   "source": "[design, this brief]",
+   "unit": "-",
+   "value": "mm; x ap forward, y the L4/5 disc normal up, z ml right; origin the pivot centre (the dome's sphere centre). bench = rotation . (workbench - pivot_workbench); the workbench is the CAD workbench's mesh posture"
+  },
+  "disc_centre": {
+   "source": "[derived: the disc centre in the bench frame]",
+   "unit": "mm",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "disc_centre_workbench": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json#/levels/9/disc/centre_mm",
+   "unit": "mm",
+   "value": [
+    28.8,
+    1014.4,
+    -1.1
+   ]
+  },
+  "disc_normal_workbench": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json#/levels/9/disc/normal",
+   "unit": "-",
+   "value": [
+    0.18,
+    0.984,
+    -0.005
+   ]
+  },
+  "disc_thickness": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json#/levels/9/disc/thickness_mm/mean",
+   "unit": "mm",
+   "value": 8.5
+  },
+  "pivot_ap_shift": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/ap_mm",
+   "unit": "mm",
+   "value": 0.0
+  },
+  "pivot_workbench": {
+   "source": "[derived: levels.json levels[L4/5].disc.centre_mm + detail.json pivot_fit.levels[7].chosen.ap_mm along ap]",
+   "unit": "mm",
+   "value": [
+    28.8,
+    1014.4,
+    -1.1
+   ]
+  },
+  "rotation": {
+   "source": "[derived: round 2 levels.frame_from_normal(levels.json levels[L4/5].disc.normal); rows ap, n, ml]",
+   "unit": "-",
+   "value": [
+    [
+     0.9836774067,
+     -0.179940989,
+     0.0
+    ],
+    [
+     0.1799387413,
+     0.983665119,
+     -0.0049982984
+    ],
+    [
+     0.0008993988,
+     0.0049167132,
+     0.9999875084
+    ]
+   ]
+  }
+ },
+ "generated_by": "analysis/spine_pivot_layout.py",
+ "input_files": [
+  "analysis/spine_pivot_layout.py",
+  "experiments/dg-007-spine-column-r3/package/data/bom.json",
+  "experiments/dg-007-spine-column-r3/package/data/detail.json",
+  "experiments/dg-007-spine-column-r3/package/data/lead_column.json",
+  "experiments/dg-007-spine-column-r3/package/data/materials.json",
+  "experiments/dg-007-spine-column-r3/package/data/rom.json",
+  "experiments/dg-007-spine-column-r3/package/data/twist_choice.json",
+  "experiments/dg-007-spine-column-r3/package/r2/inputs/spine_articulation.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/column.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/dynamics.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/leadcheck.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/parts.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/reversal.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/data/twist.json",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/column.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/leadcheck.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/levels.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/ringfit.py",
+  "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py",
+  "experiments/dg-007-spine-column-r3/package/scripts/detail_geom.py",
+  "experiments/dg-007-spine-column-r3/package/scripts/detail_route.py",
+  "experiments/dg-007-spine-column-r3/package/scripts/r2path.py"
+ ],
+ "inputs": "sha256:0145a86c8507",
+ "level": {
+  "source": "[source: adr-0056 D1]",
+  "unit": "-",
+  "value": "L4/5"
+ },
+ "parts": {
+  "ids": {
+   "source": "[design, this brief]",
+   "unit": "-",
+   "value": [
+    "part.spine.l45_bench.l4",
+    "part.spine.l45_bench.l5",
+    "part.spine.l45_bench.dome",
+    "part.spine.l45_bench.cup",
+    "part.spine.l45_bench.cup_plate",
+    "part.spine.l45_bench.tube_l4",
+    "part.spine.l45_bench.tube_l5",
+    "part.spine.l45_bench.stop_pads",
+    "part.spine.l45_bench.facet_pads",
+    "part.spine.l45_bench.fixture"
+   ]
+  },
+  "work_item": {
+   "source": "[design, this brief: mode manual, never stamped by Code]",
+   "unit": "-",
+   "value": "work.spine-l45-cad"
+  }
+ },
+ "pivot": {
+  "bore_axis": {
+   "source": "[derived: dome and cup bored along the L4/5 normal through the sphere centre, round 2 pivot_custom]",
+   "unit": "-",
+   "value": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "bore_d": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json#/r2/leadcheck/pivot_custom/bore_mm",
+   "unit": "mm",
+   "value": 14.0
+  },
+  "bore_edge_below_centre": {
+   "source": "[derived: sqrt(r_p^2 - (bore/2)^2), round 2 leadcheck.pivot_level z_bore]",
+   "unit": "mm",
+   "value": 9.7468
+  },
+  "centre": {
+   "source": "[design, this brief: the bench origin]",
+   "unit": "mm",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cup_bottom_below_centre": {
+   "source": "[derived: z_bore + cup wall; equals cup_recess + t/2 (round 2 pivot_level)]",
+   "unit": "mm",
+   "value": 12.7468
+  },
+  "cup_recess_below_mean_face": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/cup_recess_below_mean_face_mm",
+   "unit": "mm",
+   "value": 8.4968
+  },
+  "cup_wall": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json#/r2/leadcheck/pivot_custom/cup_t_mm",
+   "unit": "mm",
+   "value": 3.0
+  },
+  "dome_height": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/dome_height_mm",
+   "unit": "mm",
+   "value": 13.9968
+  },
+  "margin": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/margin_mm",
+   "unit": "mm",
+   "value": 4.2778
+  },
+  "pocket_depth_band": {
+   "source": "[design, adr-0056 D2: placeholder until the DMC2 qualification]",
+   "unit": "mm",
+   "value": [
+    -0.05,
+    0.05
+   ]
+  },
+  "r_p": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/r_p_mm",
+   "unit": "mm",
+   "value": 12.0
+  },
+  "r_rim": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/r_rim_mm",
+   "unit": "mm",
+   "value": 11.8677
+  },
+  "rim": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/rim_mm",
+   "unit": "mm",
+   "value": 1.5
+  },
+  "seat_od": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/seat_od_mm",
+   "unit": "mm",
+   "value": 27.0
+  },
+  "tilt_before_rim_deg": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/tilt_before_rim_deg",
+   "unit": "deg",
+   "value": 8.5154
+  }
+ },
+ "plates": {
+  "centre_tube": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json#/r2/leadcheck/core/tubes_mm/0",
+   "unit": "mm",
+   "value": [
+    16.0,
+    13.0
+   ]
+  },
+  "l4_lower": {
+   "level_frame": "L4/5",
+   "normal": {
+    "source": "[derived: the L4/5 disc normal in the bench frame]",
+    "unit": "-",
+    "value": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "outer_face_centre": {
+    "source": "[derived: on the L4/5 bore axis, +4.2500 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     0.0,
+     4.25,
+     0.0
+    ]
+   },
+   "role": "the dome's end plate on L4's lower mean face",
+   "tube_face_centre": {
+    "source": "[derived: on the L4/5 bore axis, +9.2500 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     0.0,
+     9.25,
+     0.0
+    ]
+   },
+   "vertebra": "L4"
+  },
+  "l4_upper": {
+   "level_frame": "L3/4",
+   "normal": {
+    "source": "[derived: the L3/4 disc normal in the bench frame]",
+    "unit": "-",
+    "value": [
+     -0.1454,
+     0.9893,
+     0.0129
+    ]
+   },
+   "outer_face_centre": {
+    "source": "[derived: on the L3/4 bore axis, -12.7468 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     2.6833,
+     22.3056,
+     0.6095
+    ]
+   },
+   "role": "L4's upper end plate: L3/4's cup plate as the column draws it; the L4 lever bolts to it",
+   "tube_face_centre": {
+    "source": "[derived: on the L3/4 bore axis, -17.7468 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     3.4102,
+     17.3592,
+     0.5447
+    ]
+   },
+   "vertebra": "L4"
+  },
+  "l5_lower": {
+   "level_frame": "L5/S1",
+   "normal": {
+    "source": "[derived: the L5/S1 disc normal in the bench frame]",
+    "unit": "-",
+    "value": [
+     0.2061,
+     0.9784,
+     0.0139
+    ]
+   },
+   "outer_face_centre": {
+    "source": "[derived: on the L5/S1 bore axis, +5.6000 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     -2.1014,
+     -31.3286,
+     -0.0062
+    ]
+   },
+   "role": "L5's lower end plate: L5/S1's dome plate; the L5 adapter bolts to it",
+   "tube_face_centre": {
+    "source": "[derived: on the L5/S1 bore axis, +10.6000 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     -1.0711,
+     -26.4364,
+     0.0632
+    ]
+   },
+   "vertebra": "L5"
+  },
+  "l5_upper": {
+   "level_frame": "L4/5",
+   "normal": {
+    "source": "[derived: the L4/5 disc normal in the bench frame]",
+    "unit": "-",
+    "value": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "outer_face_centre": {
+    "source": "[derived: on the L4/5 bore axis, -12.7468 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     0.0,
+     -12.7468,
+     0.0
+    ]
+   },
+   "role": "the cup plate in L5's upper end, under the cup",
+   "tube_face_centre": {
+    "source": "[derived: on the L4/5 bore axis, -17.7468 mm along its normal]",
+    "unit": "mm",
+    "value": [
+     0.0,
+     -17.7468,
+     0.0
+    ]
+   },
+   "vertebra": "L5"
+  },
+  "thickness": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/plate_choice/thickness_mm",
+   "unit": "mm",
+   "value": 5.0
+  },
+  "tube_chord_check": {
+   "L4": {
+    "source": "[derived: plate face to plate face along the bore chord; spec 4.3's body-height figure is the design value]",
+    "unit": "mm",
+    "value": 8.8139
+   },
+   "L5": {
+    "source": "[derived: as L4]",
+    "unit": "mm",
+    "value": 8.7556
+   }
+  },
+  "tube_left": {
+   "L4": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/height_stack/rows/6/tube_left_at_5mm_plates",
+    "unit": "mm",
+    "value": 8.0032
+   },
+   "L5": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/height_stack/rows/7/tube_left_at_5mm_plates",
+    "unit": "mm",
+    "value": 8.7032
+   }
+  }
+ },
+ "schema": "spine-bench-layout/1",
+ "stops": {
+  "flexion_strap": {
+   "backing_d": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/0/backing_d_mm",
+    "unit": "mm",
+    "value": 11.6777
+   },
+   "backing_side": {
+    "source": "[derived: the larger of the backing and the pad, detail.py stop_positions]",
+    "unit": "mm",
+    "value": 13.1593
+   },
+   "backing_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/bom.json#/constants/backing_t_mm/value",
+    "unit": "mm",
+    "value": 2.0
+   },
+   "force": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/0/force_used_n",
+    "unit": "N",
+    "value": 1428.0567
+   },
+   "length_taut": {
+    "source": "[derived: anchor to anchor with L4 at the forward stop]",
+    "unit": "mm",
+    "value": 36.1942
+   },
+   "lower_anchor": {
+    "source": "[design, this brief: on L5's spinous tip, levels.json local.spinous.tip_local.lower]",
+    "unit": "mm",
+    "value": [
+     -60.9,
+     -31.5,
+     0.1
+    ]
+   },
+   "pad_d": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/0/pads/5/d_mm",
+    "unit": "mm",
+    "value": 13.1593
+   },
+   "pad_material": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/0/pads/5/material",
+    "unit": "-",
+    "value": "UHMW-PE (TIVAR 1000)"
+   },
+   "pad_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/0/pads/5/thickness_mm",
+    "unit": "mm",
+    "value": 2.0
+   },
+   "slack_at_neutral": {
+    "source": "[derived: taut length - neutral length; the rule's lever is 42.8, the tips' is longer]",
+    "unit": "mm",
+    "value": 13.2309
+   },
+   "upper_anchor": {
+    "source": "[design, this brief: on L4's spinous tip, levels.json local.spinous.tip_local.upper]",
+    "unit": "mm",
+    "value": [
+     -59.2,
+     -8.6,
+     0.2
+    ]
+   }
+  },
+  "gaps": {
+   "back": {
+    "lever": {
+     "source": "[derived: as levers.spinous_and_strap]",
+     "unit": "mm",
+     "value": 42.8
+    },
+    "rule": {
+     "source": "[derived: lever x back range: the gap between the spinous pad faces]",
+     "unit": "mm",
+     "value": 1.4605
+    }
+   },
+   "forward": {
+    "lever": {
+     "source": "[derived: as levers.spinous_and_strap]",
+     "unit": "mm",
+     "value": 42.8
+    },
+    "rule": {
+     "source": "[derived: lever x forward range (spec check 11): the flexion strap's slack]",
+     "unit": "mm",
+     "value": 9.5205
+    }
+   },
+   "side_left": {
+    "lever": {
+     "source": "[derived: as levers.side_strap]",
+     "unit": "mm",
+     "value": 40.0
+    },
+    "rule": {
+     "source": "[derived: lever x side range: the side strap's slack]",
+     "unit": "mm",
+     "value": 3.002
+    }
+   },
+   "side_right": {
+    "lever": {
+     "source": "[derived: as levers.side_strap]",
+     "unit": "mm",
+     "value": 40.0
+    },
+    "rule": {
+     "source": "[derived: lever x side range]",
+     "unit": "mm",
+     "value": 3.002
+    }
+   }
+  },
+  "levers": {
+   "side_strap": {
+    "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json#/levels/9/windows/transverse_ml_mm",
+    "unit": "mm",
+    "value": 40.0
+   },
+   "spinous_and_strap": {
+    "source": "[derived: |levels.json levels[L4/5].local.spinous.gap_mid_local[0]|, round 2 leadcheck spinous_ap]",
+    "unit": "mm",
+    "value": 42.8
+   }
+  },
+  "ranges_deg": {
+   "back": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/rom.json#/v1_target/ext_deg/L4~15/value",
+    "unit": "deg",
+    "value": 1.9551
+   },
+   "forward": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/rom.json#/v1_target/flex_deg/L4~15/value",
+    "unit": "deg",
+    "value": 12.7449
+   },
+   "side": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/rom.json#/v1_target/lb_each_way_deg/L4~15/value",
+    "unit": "deg",
+    "value": 4.3
+   }
+  },
+  "side_straps": {
+   "backing_d": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/2/backing_d_mm",
+    "unit": "mm",
+    "value": 9.349
+   },
+   "backing_side": {
+    "source": "[derived: the larger of the backing and the pad, detail.py stop_positions]",
+    "unit": "mm",
+    "value": 10.5351
+   },
+   "backing_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/bom.json#/constants/backing_t_mm/value",
+    "unit": "mm",
+    "value": 2.0
+   },
+   "force": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/2/force_used_n",
+    "unit": "N",
+    "value": 915.2812
+   },
+   "left": {
+    "length_taut": {
+     "source": "[derived: anchor to anchor at the side stop away from this strap]",
+     "unit": "mm",
+     "value": 41.2048
+    },
+    "lower_anchor": {
+     "source": "[design, this brief: L5's left transverse process (local.transverse.lower) at L5's mid-body height]",
+     "unit": "mm",
+     "value": [
+      -32.5,
+      -17.85,
+      -51.0
+     ]
+    },
+    "slack_at_neutral": {
+     "source": "[derived: taut length - neutral length]",
+     "unit": "mm",
+     "value": 3.2123
+    },
+    "upper_anchor": {
+     "source": "[design, this brief: L4's left transverse process (levels.json local.transverse.upper) at L4's mid-body height]",
+     "unit": "mm",
+     "value": [
+      -26.4,
+      18.0,
+      -40.0
+     ]
+    }
+   },
+   "pad_d": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/2/pads/5/d_mm",
+    "unit": "mm",
+    "value": 10.5351
+   },
+   "pad_material": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/2/pads/5/material",
+    "unit": "-",
+    "value": "UHMW-PE (TIVAR 1000)"
+   },
+   "pad_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/2/pads/5/thickness_mm",
+    "unit": "mm",
+    "value": 1.5
+   },
+   "right": {
+    "length_taut": {
+     "source": "[derived: anchor to anchor at the side stop away from this strap]",
+     "unit": "mm",
+     "value": 41.2313
+    },
+    "lower_anchor": {
+     "source": "[design, this brief: L5's right transverse process (local.transverse.lower) at L5's mid-body height]",
+     "unit": "mm",
+     "value": [
+      -26.6,
+      -17.85,
+      53.9
+     ]
+    },
+    "slack_at_neutral": {
+     "source": "[derived: taut length - neutral length]",
+     "unit": "mm",
+     "value": 3.3965
+    },
+    "upper_anchor": {
+     "source": "[design, this brief: L4's right transverse process (levels.json local.transverse.upper) at L4's mid-body height]",
+     "unit": "mm",
+     "value": [
+      -28.1,
+      18.0,
+      41.9
+     ]
+    }
+   }
+  },
+  "spinous": {
+   "backing_d": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/1/backing_d_mm",
+    "unit": "mm",
+    "value": 9.9218
+   },
+   "backing_side": {
+    "source": "[derived: the larger of the backing and the pad, detail.py stop_positions]",
+    "unit": "mm",
+    "value": 11.1807
+   },
+   "backing_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/bom.json#/constants/backing_t_mm/value",
+    "unit": "mm",
+    "value": 2.0
+   },
+   "bone_gap": {
+    "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json#/levels/9/local/spinous/gap_mm",
+    "unit": "mm",
+    "value": 4.8
+   },
+   "centre": {
+    "source": "[derived: the gap's ap and height on the mid-line, detail.py stop_positions (ap, 0)]",
+    "unit": "mm",
+    "value": [
+     -42.8,
+     -12.8,
+     0.0
+    ]
+   },
+   "clearance_3d_l4_stack_to_l5_back_bosses": {
+    "source": "[derived: round 3's boss (bush + wall) along L5's back tubes, 0.25 mm sampling]",
+    "unit": "mm",
+    "value": -2.0488
+   },
+   "clearance_3d_l4_stack_to_l5_back_tube_wall": {
+    "source": "[derived: the 1.5 mm wall round the 6 mm liner only, along L5's back tubes]",
+    "unit": "mm",
+    "value": -1.0488
+   },
+   "force": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/1/force_used_n",
+    "unit": "N",
+    "value": 1030.8924
+   },
+   "gap_mid_bone": {
+    "source": "[derived: levels.json levels[L4/5].local.spinous.gap_mid_local about the pivot]",
+    "unit": "mm",
+    "value": [
+     -42.8,
+     -12.8,
+     -1.7
+    ]
+   },
+   "height_move_down": {
+    "source": "[derived: no height clears: L5's back tubes run L5's whole height beside the process, so a pad square centred on the mid-line overlaps their bosses at every height in L5 (adr-0056 D2's premise; a finding for Joe)]",
+    "unit": "mm",
+    "value": null
+   },
+   "l4_face": {
+    "source": "[derived: L4's pad face, round 3's position]",
+    "unit": "mm",
+    "value": [
+     -42.8,
+     -12.0698,
+     0.0
+    ]
+   },
+   "l5_back_tube_span_y": {
+    "source": "[derived: L5's back_L tube runs over this height in the bench frame; the pads sit inside it]",
+    "unit": "mm",
+    "value": [
+     -21.6723,
+     -4.25
+    ]
+   },
+   "l5_face": {
+    "source": "[derived: L5's pad face, round 3's position]",
+    "unit": "mm",
+    "value": [
+     -42.8,
+     -13.5302,
+     0.0
+    ]
+   },
+   "normal": {
+    "source": "[design, this brief: the pads face along the disc normal]",
+    "unit": "-",
+    "value": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "pad_d": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/1/pads/5/d_mm",
+    "unit": "mm",
+    "value": 11.1807
+   },
+   "pad_material": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/1/pads/5/material",
+    "unit": "-",
+    "value": "UHMW-PE (TIVAR 1000)"
+   },
+   "pad_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pads/rows/1/pads/5/thickness_mm",
+    "unit": "mm",
+    "value": 2.0
+   },
+   "plan_clearance_to_back_bosses": {
+    "source": "[derived: detail.py pad_plan_clearance's rule; equals detail.json pads.plan_clearance_spinous_to_back_bosses[7]]",
+    "unit": "mm",
+    "value": -2.0658
+   },
+   "proposal_narrow_pad": {
+    "clearance_l4_stack_to_l5_bushes": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": 1.0265
+    },
+    "clearance_l4_stack_to_l5_tube_wall": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": 0.9624
+    },
+    "clearance_l5_stack_to_l4_tubes": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": 17.6762
+    },
+    "clearance_l5_stack_to_l5_tube_wall": {
+     "source": "[derived: L5's pocket to its own tube wall]",
+     "unit": "mm",
+     "value": 0.9808
+    },
+    "height_move_down": {
+     "source": "[design, proposed: both stacks moved down along -n until L4's stack clears L5's back bush region by 1 mm]",
+     "unit": "mm",
+     "value": 4.75
+    },
+    "size_ml_ap": {
+     "source": "[design, this brief, proposed not adopted: the UHMW round pad's area at a half-width that clears the tube wall by 1 mm in plan]",
+     "unit": "mm",
+     "value": [
+      7.0,
+      14.0259
+     ]
+    }
+   },
+   "stand_proud_each": {
+    "source": "[derived: each stack stands (bone gap - back gap) / 2 out of its bone face]",
+    "unit": "mm",
+    "value": 1.6698
+   }
+  }
+ },
+ "tabs": {
+  "clearance": {
+   "l4_lower_back": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 21.4905
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 19.2939
+    }
+   },
+   "l4_lower_front": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 2.3581
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 1.6917
+    }
+   },
+   "l4_upper_back": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 29.9557
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 22.8082
+    }
+   },
+   "l4_upper_front": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 14.586
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 1.1625
+    }
+   },
+   "l5_lower_back": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 29.69
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 18.7211
+    }
+   },
+   "l5_lower_front": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 24.9027
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 1.1256
+    }
+   },
+   "l5_upper_back": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 24.2323
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 19.2819
+    }
+   },
+   "l5_upper_front": {
+    "to_other_bosses_over_range": {
+     "source": "[derived: least over the range poses, tab to the other vertebra's bosses]",
+     "unit": "mm",
+     "value": 7.3487
+    },
+    "to_own_bosses": {
+     "source": "[derived: least distance, tab to its own vertebra's bosses, 0.5 mm sampling]",
+     "unit": "mm",
+     "value": 1.0235
+    }
+   }
+  },
+  "clearance_required": {
+   "source": "[design, spec 8.3, check 9]",
+   "unit": "mm",
+   "value": 1.0
+  },
+  "faces": {
+   "l4_lower_back": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L4/5 back wall (levels.json local.posterior_wall_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      -20.7,
+      6.75,
+      0.0
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "l4_lower_front": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L4/5 front rim (levels.json local.anterior_rim_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      21.6,
+      6.75,
+      0.0
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "l4_upper_back": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.9894,
+      0.1454,
+      0.0007
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L3/4 back wall (levels.json local.posterior_wall_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      -15.4545,
+      17.1137,
+      0.5635
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.0012,
+      -0.0129,
+      0.9999
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      -0.1454,
+      0.9893,
+      0.0129
+     ]
+    }
+   },
+   "l4_upper_front": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.9894,
+      0.1454,
+      0.0007
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L3/4 front rim (levels.json local.anterior_rim_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      22.5374,
+      22.6965,
+      0.5914
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.0012,
+      -0.0129,
+      0.9999
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      -0.1454,
+      0.9893,
+      0.0129
+     ]
+    }
+   },
+   "l5_lower_back": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.9785,
+      -0.2061,
+      -0.001
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L5/S1 back wall (levels.json local.posterior_wall_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      -21.0591,
+      -24.7817,
+      0.049
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      -0.0019,
+      -0.0138,
+      0.9999
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      0.2061,
+      0.9784,
+      0.0139
+     ]
+    }
+   },
+   "l5_lower_front": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.9785,
+      -0.2061,
+      -0.001
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L5/S1 front rim (levels.json local.anterior_rim_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      18.5716,
+      -33.1276,
+      0.0073
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      -0.0019,
+      -0.0138,
+      0.9999
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      0.2061,
+      0.9784,
+      0.0139
+     ]
+    }
+   },
+   "l5_upper_back": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L4/5 back wall (levels.json local.posterior_wall_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      -20.7,
+      -15.2468,
+      0.0
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "l5_upper_front": {
+    "ap_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "centre": {
+     "source": "[design, this brief: at the L4/5 front rim (levels.json local.anterior_rim_ap_mm) + half the reach]",
+     "unit": "mm",
+     "value": [
+      21.6,
+      -15.2468,
+      0.0
+     ]
+    },
+    "ml_dir": {
+     "source": "[derived]",
+     "unit": "-",
+     "value": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "normal": {
+     "source": "[derived: the plate's normal]",
+     "unit": "-",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "reach": {
+   "source": "[design, this brief]",
+   "unit": "mm",
+   "value": 6.0
+  },
+  "span_l45": {
+   "back": {
+    "least": {
+     "source": "[derived: over the range poses]",
+     "unit": "mm",
+     "value": 16.2809
+    },
+    "most": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": 21.5075
+    },
+    "neutral": {
+     "source": "[derived: L4 dome plate tab's lower face to L5 cup plate tab's upper face, centre to centre]",
+     "unit": "mm",
+     "value": 16.9968
+    }
+   },
+   "front": {
+    "least": {
+     "source": "[derived: over the range poses]",
+     "unit": "mm",
+     "value": 12.1337
+    },
+    "most": {
+     "source": "[derived]",
+     "unit": "mm",
+     "value": 17.7319
+    },
+    "neutral": {
+     "source": "[derived: L4 dome plate tab's lower face to L5 cup plate tab's upper face, centre to centre]",
+     "unit": "mm",
+     "value": 16.9968
+    }
+   }
+  },
+  "width": {
+   "source": "[design, this brief]",
+   "unit": "mm",
+   "value": 5.0
+  }
+ },
+ "tendons": {
+  "bush": {
+   "bore": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/bushes/design/od8/bore_mm",
+    "unit": "mm",
+    "value": 6.0
+   },
+   "flange_od": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/bushes/design/od8/flange_od_mm",
+    "unit": "mm",
+    "value": 12.0
+   },
+   "flange_t": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/bushes/design/od8/flange_t_mm",
+    "unit": "mm",
+    "value": 1.0
+   },
+   "length": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/bushes/design/od8/length_mm",
+    "unit": "mm",
+    "value": 5.0
+   },
+   "od": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/bushes/design/od8/od_mm",
+    "unit": "mm",
+    "value": 8.0
+   },
+   "placement": {
+    "source": "[source: spec 5.4, detail_route R4]",
+    "unit": "-",
+    "value": "at every tube mouth, its axis on the tube, pressed into the print from the mouth; flange on the mouth face"
+   }
+  },
+  "levers": {
+   "back": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/levers/layout/rows/7/back_new_mm",
+    "unit": "mm",
+    "value": 48.8
+   },
+   "front": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/levers/layout/rows/7/front_new_mm",
+    "unit": "mm",
+    "value": 27.816
+   },
+   "ratio": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/levers/layout/rows/7/ratio_new",
+    "unit": "-",
+    "value": 0.57
+   },
+   "ratio_tolerance": {
+    "source": "[derived: (1 + 0.57) x detail.json tolerances[3].numbers.e_worst_mm (C56, 0.256 mm all one way) / the back lever]",
+    "unit": "-",
+    "value": 0.00822963
+   },
+   "side": {
+    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/levers/layout/rows/7/side_mm",
+    "unit": "mm",
+    "value": 31.3
+   }
+  },
+  "liner": {
+   "source": "[source: bom.json bom[8].item 'tendon tube liner, PTFE 6 x 4.5 mm']",
+   "unit": "mm",
+   "value": [
+    6.0,
+    4.5
+   ]
+  },
+  "paths": {
+   "back_L": {
+    "flare_fits": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/back_L/flare_fits",
+     "unit": "-",
+     "value": false
+    },
+    "free_length": {
+     "source": "[derived: the free cable between the L4/5 mouths at neutral]",
+     "unit": "mm",
+     "value": 8.511
+    },
+    "kink_check_deg": {
+     "source": "[derived: detail_route.routing rerun here; equals largest_kink_deg]",
+     "unit": "deg",
+     "value": 13.3588
+    },
+    "l4_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's upper mouth]",
+     "unit": "mm",
+     "value": [
+      -48.5937,
+      4.25,
+      -8.9335
+     ]
+    },
+    "l4_top_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L3/4's lower mouth (the adjuster seat on L4's top)]",
+     "unit": "mm",
+     "value": [
+      -45.8379,
+      24.8911,
+      -8.2846
+     ]
+    },
+    "l4_tube_dir": {
+     "source": "[derived: the L4 tube, top mouth to L4/5 mouth]",
+     "unit": "-",
+     "value": [
+      -0.1323,
+      -0.9907,
+      -0.0311
+     ]
+    },
+    "l5_bottom_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L5/S1's upper mouth (the terminal seat under L5)]",
+     "unit": "mm",
+     "value": [
+      -47.3451,
+      -21.6723,
+      -9.0064
+     ]
+    },
+    "l5_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's lower mouth]",
+     "unit": "mm",
+     "value": [
+      -49.0063,
+      -4.25,
+      -9.0665
+     ]
+    },
+    "l5_tube_dir": {
+     "source": "[derived: the L5 tube, L4/5 mouth to bottom mouth]",
+     "unit": "-",
+     "value": [
+      0.0949,
+      -0.9955,
+      0.0034
+     ]
+    },
+    "largest_kink_deg": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/back_L/largest_kink_deg",
+     "unit": "deg",
+     "value": 13.3588
+    },
+    "least_gap": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/back_L/least_gap_mm",
+     "unit": "mm",
+     "value": 6.8474
+    },
+    "lever_point": {
+     "source": "[derived: detail.json routing.rows[7].tendons.<t>.ap_ml_mm on the mid-plane, about the pivot]",
+     "unit": "mm",
+     "value": [
+      -48.8,
+      0.0,
+      -9.0
+     ]
+    },
+    "setback_each_mouth": {
+     "source": "[derived: detail.json routing.setback_mm (R1c), 0 where none]",
+     "unit": "mm",
+     "value": 0.0
+    }
+   },
+   "back_R": {
+    "flare_fits": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/back_R/flare_fits",
+     "unit": "-",
+     "value": false
+    },
+    "free_length": {
+     "source": "[derived: the free cable between the L4/5 mouths at neutral]",
+     "unit": "mm",
+     "value": 8.5118
+    },
+    "kink_check_deg": {
+     "source": "[derived: detail_route.routing rerun here; equals largest_kink_deg]",
+     "unit": "deg",
+     "value": 13.8074
+    },
+    "l4_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's upper mouth]",
+     "unit": "mm",
+     "value": [
+      -48.5866,
+      4.25,
+      9.0671
+     ]
+    },
+    "l4_top_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L3/4's lower mouth (the adjuster seat on L4's top)]",
+     "unit": "mm",
+     "value": [
+      -45.8223,
+      24.6578,
+      9.7138
+     ]
+    },
+    "l4_tube_dir": {
+     "source": "[derived: the L4 tube, top mouth to L4/5 mouth]",
+     "unit": "-",
+     "value": [
+      -0.1342,
+      -0.9905,
+      -0.0314
+     ]
+    },
+    "l5_bottom_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L5/S1's upper mouth (the terminal seat under L5)]",
+     "unit": "mm",
+     "value": [
+      -47.3716,
+      -21.9221,
+      8.9921
+     ]
+    },
+    "l5_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's lower mouth]",
+     "unit": "mm",
+     "value": [
+      -49.0134,
+      -4.25,
+      8.9329
+     ]
+    },
+    "l5_tube_dir": {
+     "source": "[derived: the L5 tube, L4/5 mouth to bottom mouth]",
+     "unit": "-",
+     "value": [
+      0.0925,
+      -0.9957,
+      0.0033
+     ]
+    },
+    "largest_kink_deg": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/back_R/largest_kink_deg",
+     "unit": "deg",
+     "value": 13.8074
+    },
+    "least_gap": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/back_R/least_gap_mm",
+     "unit": "mm",
+     "value": 6.1681
+    },
+    "lever_point": {
+     "source": "[derived: detail.json routing.rows[7].tendons.<t>.ap_ml_mm on the mid-plane, about the pivot]",
+     "unit": "mm",
+     "value": [
+      -48.8,
+      0.0,
+      9.0
+     ]
+    },
+    "setback_each_mouth": {
+     "source": "[derived: detail.json routing.setback_mm (R1c), 0 where none]",
+     "unit": "mm",
+     "value": 0.0
+    }
+   },
+   "front_L": {
+    "flare_fits": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/front_L/flare_fits",
+     "unit": "-",
+     "value": true
+    },
+    "free_length": {
+     "source": "[derived: the free cable between the L4/5 mouths at neutral]",
+     "unit": "mm",
+     "value": 9.5177
+    },
+    "kink_check_deg": {
+     "source": "[derived: detail_route.routing rerun here; equals largest_kink_deg]",
+     "unit": "deg",
+     "value": 8.9725
+    },
+    "l4_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's upper mouth]",
+     "unit": "mm",
+     "value": [
+      28.1162,
+      4.749,
+      -8.9388
+     ]
+    },
+    "l4_top_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L3/4's lower mouth (the adjuster seat on L4's top)]",
+     "unit": "mm",
+     "value": [
+      27.4509,
+      34.6546,
+      -8.2332
+     ]
+    },
+    "l4_tube_dir": {
+     "source": "[derived: the L4 tube, top mouth to L4/5 mouth]",
+     "unit": "-",
+     "value": [
+      0.0222,
+      -0.9995,
+      -0.0236
+     ]
+    },
+    "l5_bottom_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L5/S1's upper mouth (the terminal seat under L5)]",
+     "unit": "mm",
+     "value": [
+      23.0519,
+      -36.4974,
+      -9.0701
+     ]
+    },
+    "l5_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's lower mouth]",
+     "unit": "mm",
+     "value": [
+      27.5158,
+      -4.749,
+      -9.0612
+     ]
+    },
+    "l5_tube_dir": {
+     "source": "[derived: the L5 tube, L4/5 mouth to bottom mouth]",
+     "unit": "-",
+     "value": [
+      -0.1392,
+      -0.9903,
+      -0.0003
+     ]
+    },
+    "largest_kink_deg": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/front_L/largest_kink_deg",
+     "unit": "deg",
+     "value": 8.9725
+    },
+    "least_gap": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/front_L/least_gap_mm",
+     "unit": "mm",
+     "value": 3.3209
+    },
+    "lever_point": {
+     "source": "[derived: detail.json routing.rows[7].tendons.<t>.ap_ml_mm on the mid-plane, about the pivot]",
+     "unit": "mm",
+     "value": [
+      27.816,
+      0.0,
+      -9.0
+     ]
+    },
+    "setback_each_mouth": {
+     "source": "[derived: detail.json routing.setback_mm (R1c), 0 where none]",
+     "unit": "mm",
+     "value": 0.5
+    }
+   },
+   "front_R": {
+    "flare_fits": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/front_R/flare_fits",
+     "unit": "-",
+     "value": true
+    },
+    "free_length": {
+     "source": "[derived: the free cable between the L4/5 mouths at neutral]",
+     "unit": "mm",
+     "value": 10.5178
+    },
+    "kink_check_deg": {
+     "source": "[derived: detail_route.routing rerun here; equals largest_kink_deg]",
+     "unit": "deg",
+     "value": 9.9227
+    },
+    "l4_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's upper mouth]",
+     "unit": "mm",
+     "value": [
+      28.1484,
+      5.2479,
+      9.0688
+     ]
+    },
+    "l4_top_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L3/4's lower mouth (the adjuster seat on L4's top)]",
+     "unit": "mm",
+     "value": [
+      27.4901,
+      33.9219,
+      9.7627
+     ]
+    },
+    "l4_tube_dir": {
+     "source": "[derived: the L4 tube, top mouth to L4/5 mouth]",
+     "unit": "-",
+     "value": [
+      0.0229,
+      -0.9994,
+      -0.0242
+     ]
+    },
+    "l5_bottom_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L5/S1's upper mouth (the terminal seat under L5)]",
+     "unit": "mm",
+     "value": [
+      23.0214,
+      -36.7464,
+      8.9277
+     ]
+    },
+    "l5_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's lower mouth]",
+     "unit": "mm",
+     "value": [
+      27.4836,
+      -5.2479,
+      8.9312
+     ]
+    },
+    "l5_tube_dir": {
+     "source": "[derived: the L5 tube, L4/5 mouth to bottom mouth]",
+     "unit": "-",
+     "value": [
+      -0.1403,
+      -0.9901,
+      -0.0001
+     ]
+    },
+    "largest_kink_deg": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/front_R/largest_kink_deg",
+     "unit": "deg",
+     "value": 9.9227
+    },
+    "least_gap": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/front_R/least_gap_mm",
+     "unit": "mm",
+     "value": 3.6585
+    },
+    "lever_point": {
+     "source": "[derived: detail.json routing.rows[7].tendons.<t>.ap_ml_mm on the mid-plane, about the pivot]",
+     "unit": "mm",
+     "value": [
+      27.816,
+      0.0,
+      9.0
+     ]
+    },
+    "setback_each_mouth": {
+     "source": "[derived: detail.json routing.setback_mm (R1c), 0 where none]",
+     "unit": "mm",
+     "value": 1.0
+    }
+   },
+   "side_L": {
+    "flare_fits": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/side_L/flare_fits",
+     "unit": "-",
+     "value": true
+    },
+    "free_length": {
+     "source": "[derived: the free cable between the L4/5 mouths at neutral]",
+     "unit": "mm",
+     "value": 8.566
+    },
+    "kink_check_deg": {
+     "source": "[derived: detail_route.routing rerun here; equals largest_kink_deg]",
+     "unit": "deg",
+     "value": 9.2644
+    },
+    "l4_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's upper mouth]",
+     "unit": "mm",
+     "value": [
+      0.2553,
+      4.25,
+      -30.8349
+     ]
+    },
+    "l4_top_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L3/4's lower mouth (the adjuster seat on L4's top)]",
+     "unit": "mm",
+     "value": [
+      0.8217,
+      31.9815,
+      -26.121
+     ]
+    },
+    "l4_tube_dir": {
+     "source": "[derived: the L4 tube, top mouth to L4/5 mouth]",
+     "unit": "-",
+     "value": [
+      -0.0201,
+      -0.9857,
+      -0.1675
+     ]
+    },
+    "l5_bottom_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L5/S1's upper mouth (the terminal seat under L5)]",
+     "unit": "mm",
+     "value": [
+      -2.3889,
+      -30.7964,
+      -33.2365
+     ]
+    },
+    "l5_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's lower mouth]",
+     "unit": "mm",
+     "value": [
+      -0.2553,
+      -4.25,
+      -31.7651
+     ]
+    },
+    "l5_tube_dir": {
+     "source": "[derived: the L5 tube, L4/5 mouth to bottom mouth]",
+     "unit": "-",
+     "value": [
+      -0.08,
+      -0.9953,
+      -0.0552
+     ]
+    },
+    "largest_kink_deg": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/side_L/largest_kink_deg",
+     "unit": "deg",
+     "value": 9.2644
+    },
+    "least_gap": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/side_L/least_gap_mm",
+     "unit": "mm",
+     "value": 8.5137
+    },
+    "lever_point": {
+     "source": "[derived: detail.json routing.rows[7].tendons.<t>.ap_ml_mm on the mid-plane, about the pivot]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      0.0,
+      -31.3
+     ]
+    },
+    "setback_each_mouth": {
+     "source": "[derived: detail.json routing.setback_mm (R1c), 0 where none]",
+     "unit": "mm",
+     "value": 0.0
+    }
+   },
+   "side_R": {
+    "flare_fits": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/side_R/flare_fits",
+     "unit": "-",
+     "value": true
+    },
+    "free_length": {
+     "source": "[derived: the free cable between the L4/5 mouths at neutral]",
+     "unit": "mm",
+     "value": 8.5456
+    },
+    "kink_check_deg": {
+     "source": "[derived: detail_route.routing rerun here; equals largest_kink_deg]",
+     "unit": "deg",
+     "value": 9.0249
+    },
+    "l4_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's upper mouth]",
+     "unit": "mm",
+     "value": [
+      0.2613,
+      4.25,
+      30.9448
+     ]
+    },
+    "l4_top_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L3/4's lower mouth (the adjuster seat on L4's top)]",
+     "unit": "mm",
+     "value": [
+      0.8749,
+      31.2858,
+      27.6304
+     ]
+    },
+    "l4_tube_dir": {
+     "source": "[derived: the L4 tube, top mouth to L4/5 mouth]",
+     "unit": "-",
+     "value": [
+      -0.0225,
+      -0.9923,
+      0.1217
+     ]
+    },
+    "l5_bottom_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L5/S1's upper mouth (the terminal seat under L5)]",
+     "unit": "mm",
+     "value": [
+      -2.5081,
+      -31.7134,
+      33.1494
+     ]
+    },
+    "l5_mouth": {
+     "source": "[derived: detail_route.mouths_bisected, L4/5's lower mouth]",
+     "unit": "mm",
+     "value": [
+      -0.2613,
+      -4.25,
+      31.6552
+     ]
+    },
+    "l5_tube_dir": {
+     "source": "[derived: the L5 tube, L4/5 mouth to bottom mouth]",
+     "unit": "-",
+     "value": [
+      -0.0814,
+      -0.9952,
+      0.0541
+     ]
+    },
+    "largest_kink_deg": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/side_R/largest_kink_deg",
+     "unit": "deg",
+     "value": 9.0249
+    },
+    "least_gap": {
+     "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/routing/rows/7/tendons/side_R/least_gap_mm",
+     "unit": "mm",
+     "value": 6.1988
+    },
+    "lever_point": {
+     "source": "[derived: detail.json routing.rows[7].tendons.<t>.ap_ml_mm on the mid-plane, about the pivot]",
+     "unit": "mm",
+     "value": [
+      0.0,
+      0.0,
+      31.3
+     ]
+    },
+    "setback_each_mouth": {
+     "source": "[derived: detail.json routing.setback_mm (R1c), 0 where none]",
+     "unit": "mm",
+     "value": 0.0
+    }
+   }
+  },
+  "rope_d": {
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json#/r2/cables/back/d_mm",
+   "unit": "mm",
+   "value": 4.0
+  },
+  "rope_mbl_kn": {
+   "source": "experiments/dg-007-spine-column-r3/package/data/materials.json#/cable/steel_7x19/mbl_kn/4.0",
+   "unit": "kN",
+   "value": 8.336
+  }
+ }
+}
