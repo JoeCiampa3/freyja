@@ -118,7 +118,7 @@ def test_a_metric_that_always_fails_is_noticed(monkeypatch):
 
 def test_the_metric_list_above_is_every_metric_in_the_module():
     import inspect
-    helpers = {"finding", "base_name", "contact_episodes", "contact_n", "touchdowns", "apply_rules", "joint_loads", "arm_body_contact"}
+    helpers = {"finding", "base_name", "contact_episodes", "contact_n", "foot_contacts", "touchdowns", "apply_rules", "joint_loads", "arm_body_contact"}
     public = {n for n, f in inspect.getmembers(pm, inspect.isfunction) if not n.startswith("_") and f.__module__ == pm.__name__}
     assert public - helpers == set(METRIC_FUNCTIONS)
 
@@ -162,6 +162,52 @@ def test_a_foot_is_in_contact_above_five_percent_of_body_weight():
     assert (pm.scuff(tr, 0.1)["ok"], len(pm.touchdowns(tr))) == before
     f["fz"][a:a + 6] = 0.06 * w                       # the same touch above the line: a scuff and one more touchdown
     assert not pm.scuff(tr, 0.1)["ok"] and len(pm.touchdowns(tr)) == before[1] + 1
+
+
+def test_a_brief_dip_under_the_line_that_never_lets_go_of_the_floor_is_one_contact():
+    """Memo 129d (2026-12-19; Joe delegated the millisecond-scale contact numbers on 2026-12-17). Measured on the 18 failing runs
+    of M2 pass 8: 25 of 34 gaps between a foot's contacts lasted 0.25 to 2.5 ms with the floor force at 14 to 31 N, just under
+    the 31.9 N line: the soft floor's force ripples across the line while the sole is still in the floor. Each one counted as a
+    scuff and as a step. A foot that leaves the floor (force to zero, 9 gaps) or stays off for a swing is a different thing and
+    is still judged. Rule: two contacts of a foot separated by less than CONTACT_MERGE_S (the floor contact's time constant,
+    MuJoCo's default 0.02 s, which the model uses) during which the force never fell below CONTACT_RELEASE_N (1 N, the contact
+    line of memo 129) are one contact."""
+    assert pm.CONTACT_RELEASE_N == 1.0 and pm.CONTACT_MERGE_S == 0.02
+    tr = pp.clean_walk()
+    w = tr["weight_n"]
+    f = tr["feet"]["left"]
+    eps = [e for e in pm.contact_episodes(f["fz"], pm.contact_n(tr)) if not (e[2] or e[3])]
+    b = eps[1][1]                                     # the end of a stance: dips are planted 16 ms before it (DT is 2 ms)
+    clean = (pm.scuff(tr, 0.1)["ok"], len(pm.touchdowns(tr)), len(list(pm._stances(tr, "left", 0.2))))
+    assert clean[0]
+    keep = f["fz"].copy()
+
+    f["fz"][b - 8:b - 5] = 0.04 * w                   # 6 ms at 25.6 N, then a 10 ms tail above the line: the ripple
+    assert (pm.scuff(tr, 0.1)["ok"], len(pm.touchdowns(tr)), len(list(pm._stances(tr, "left", 0.2)))) == clean
+
+    f["fz"][:] = keep
+    f["fz"][b - 8:b - 5] = 0.0                        # the same gap with the foot off the floor: chatter, a scuff and a touchdown
+    assert not pm.scuff(tr, 0.1)["ok"] and len(pm.touchdowns(tr)) == clean[1] + 1
+
+    f["fz"][:] = keep
+    f["fz"][b - 8:b - 5] = [0.04 * w, 0.5, 0.04 * w]  # one sample under 1 N inside the gap: it let go
+    assert not pm.scuff(tr, 0.1)["ok"] and len(pm.touchdowns(tr)) == clean[1] + 1
+
+    f["fz"][:] = keep
+    f["fz"][b - 15:b - 5] = 0.04 * w                  # 20 ms under the line, not shorter than the time constant: two contacts
+    assert not pm.scuff(tr, 0.1)["ok"] and len(pm.touchdowns(tr)) == clean[1] + 1
+
+    f["fz"][:] = keep
+    f["fz"][b - 14:b - 5] = 0.04 * w                  # 18 ms: one contact
+    assert (pm.scuff(tr, 0.1)["ok"], len(pm.touchdowns(tr))) == clean[:2]
+
+
+def test_merged_contact_episodes_keep_their_cut_flags_and_the_raw_ones_are_unchanged():
+    fz = np.array([5, 5, 2, 5, 5, 0, 5, 2, 2, 2, 5], dtype=float)
+    assert pm.contact_episodes(fz, 4.0) == [(0, 2, True, False), (3, 5, False, False), (6, 7, False, False), (10, 11, False, True)]
+    # gaps of 1 step (force 2), 1 step (force 0) and 3 steps (force 2); merge gaps shorter than 3 steps that stay at or above 1
+    assert pm.contact_episodes(fz, 4.0, release_n=1.0, merge_steps=3) == [(0, 5, True, False), (6, 7, False, False), (10, 11, False, True)]
+    assert pm.contact_episodes(fz, 4.0, release_n=1.0, merge_steps=4) == [(0, 5, True, False), (6, 11, False, True)]
 
 
 def test_base_name_strips_the_side_only():
