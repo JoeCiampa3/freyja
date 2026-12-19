@@ -22,6 +22,13 @@
     "counted": 0,
     "held_out_seed": "f2243db5",
     "passed": 1
+   },
+   {
+    "attempt": 4,
+    "commit": "72fffac93c46ca295c59a8b6cd7eb7c9bcf04ce5",
+    "counted": 0,
+    "held_out_seed": "72fffac9",
+    "passed": 1
    }
   ],
   "max": 5
@@ -7418,7 +7425,7 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "f2243db5",
+ "held_out_seed": "72fffac9",
  "inputs": {
   "controllers": {
    "sim/controllers/pd_hold.py": "19f11364205a3486",
@@ -7435,7 +7442,7 @@
    "sim/scripts/simrun.py": "c0e4129d8d379c06"
   },
   "metrics": {
-   "sim/scripts/protometrics.py": "0ae58972ceba4fc0",
+   "sim/scripts/protometrics.py": "c786fded35c08517",
    "sim/scripts/protoplants.py": "a815206549be21a2"
   },
   "model": {
@@ -7627,5 +7634,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 0.9153321
+ "wall_s_per_simulated_s": 0.6697166
 }
