@@ -2,14 +2,15 @@
 
 Read in this order at the start of a session: `CONVENTIONS.md` (the contract for this repo), `docs/STATE.md` (where the repo is now), `docs/OVERVIEW.md` (what the project is, once per fresh account or session), the newest file in `docs/memos/`, then the current brief. You have no memory of earlier sessions; the repo is all there is. If something is not in a file, ask Joe; do not guess.
 
-Tracks. **Ariadne** is the digital thread: the pipeline from the sheet to the model, sims, load envelopes and later CAD and FEA (Stages 2, 3 and on), with the system model in `thread/` as its data layer. **Architecture** is repo tooling, such as the roadmap.
+Tracks. **Ariadne** is the digital thread: the pipeline from the sheet to the model, sims, load envelopes and later CAD and FEA (Stages 2, 3 and on), with the system model in `thread/` as its data layer. **Architecture** is repo tooling, such as the roadmap. **Hephaestus** is for builds
 
 Agents. Sessions run as one of four roles with charters in `docs/agents/`: Hephaestus (builder, the default for a brief), Daedalus (researcher, one thread per goal, goals in `docs/briefs/daedalus/`, branches `exp/daedalus-*`, status in `experiments/<id>/status.json`), Athena (referee, a subagent Daedalus starts only through `fy agents package`) and Heimdall (read-only auditor, `docs/audits/`). Read your charter after this file. A Remote Control session on Joe's PC works in its own worktree and starts heavy work only after `tools/agents/wait-idle.ps1`. Nothing on an `exp/daedalus-*` branch merges to main except through a Hephaestus integration brief.
 
 Levers. `docs/levers.md` lists the constraints that could be relaxed when a fit fails, what each would buy and cost, and Joe's ranking. When you find a new lever, add it there with its number and source. Never pull one: Joe decides.
 
 Current Ariadne brief: `docs/briefs/ariadne/actuator-map-brief.md`.
-Current architecture brief: `docs/briefs/architecture/roadmap-brief6.md`.
+Current Architecture brief: `docs/briefs/architecture/roadmap-brief6.md`.
+Current Hephaestus brief: `docs/briefs/hephaestus/spine-pivot-cad-brief1.md`.
 
 The prompt names which brief to execute; if it does not, ask. If the prompt gives a hash prefix, check `sha256sum` of the brief against it before starting; on a mismatch look for CRLF line endings, report the actual hash, and stop if it still differs. Never edit a brief; Joe overwrites them. Code updates the two `Current ... brief` lines above when the prompt or a brief names the current brief, and the timing figures in this file when a memo measures new ones; it changes nothing else here unless Joe asks.
 
