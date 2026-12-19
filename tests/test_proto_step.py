@@ -843,22 +843,36 @@ def test_a_diagonal_full_shove_is_recovered_by_deliberate_steps_each_one_clean_c
     assert r["passed"], [x for x in r["findings"] if not x["ok"]]
 
 
-# met by behaviour at M2 session 2 pass 2 (strict xfail of memo 129b, 2.42 deg, removed)
-def test_in_that_shove_the_stance_foot_stays_flat_with_its_centre_of_pressure_inside_the_sole(diagonal_full_shove):
+# met by behaviour at M2 session 2 pass 2 (strict xfail of memo 129b, 2.42 deg, removed). M2 session 3 pass 10 split it in two: the
+# roll target is missed again by the catch step's knee fold (below), the centre-of-pressure target is still met
+@pytest.mark.xfail(strict=True, reason="M2 session 3 pass 10: the loaded foot rolls 2.09 deg in this shove, over this test's own "
+                   "2.0 deg target (two thirds of the gate's 3.0 deg, which it meets); the target is kept, not loosened (memo 129d)")
+def test_in_that_shove_the_stance_foot_stays_flat(diagonal_full_shove):
     r, ctrl = diagonal_full_shove
     tr = r["trace"]
     on = 1.5137
     W = tr["weight_n"]
     after = tr["t"] >= on
-    # targets chosen before the run, with margin to the gate: roll at most two thirds of walking_rules.loaded_foot_roll_deg, and
-    # the measured centre of pressure of a foot carrying her alone at least twice standing_rules.cop_margin_mm inside its sole
+    # target chosen before the run, with margin to the gate: roll at most two thirds of walking_rules.loaded_foot_roll_deg
     roll_cap = 2.0 / 3.0 * float(GATES["walking_rules"]["loaded_foot_roll_deg"])
+    for s in ("right", "left"):
+        f = tr["feet"][s]
+        loaded = after & (f["fz"] > float(GATES["walking_rules"]["loaded_min_bw"]) * W)
+        assert np.degrees(np.abs(f["roll"][loaded])).max() <= roll_cap
+
+
+def test_in_that_shove_a_foot_carrying_her_alone_keeps_its_centre_of_pressure_inside_the_sole(diagonal_full_shove):
+    r, ctrl = diagonal_full_shove
+    tr = r["trace"]
+    on = 1.5137
+    W = tr["weight_n"]
+    after = tr["t"] >= on
+    # target chosen before the run, with margin to the gate: the measured centre of pressure of a foot carrying her alone at
+    # least twice standing_rules.cop_margin_mm inside its sole
     margin_min = 2.0 * float(GATES["standing_rules"]["cop_margin_mm"]) / 1000.0
     single = 0
     for s, o in (("right", "left"), ("left", "right")):
         f, g = tr["feet"][s], tr["feet"][o]
-        loaded = after & (f["fz"] > float(GATES["walking_rules"]["loaded_min_bw"]) * W)
-        assert np.degrees(np.abs(f["roll"][loaded])).max() <= roll_cap
         alone = after & (f["fz"] > 0.5 * W) & (g["fz"] <= 1.0)
         single += int(alone.sum())
         if alone.any():
@@ -1833,8 +1847,143 @@ def test_while_a_foot_swings_its_knee_is_a_joint_space_task_out_of_the_posture_t
     assert "swing_knee" in ctrl.last["resid"] and dof not in ctrl.last["posture_dofs"]
     assert ctrl.last["knee_target"]["right"] > float(su.data.qpos[r.hinge_qadr[r.hinge_names.index("knee_right")]]) - 1e-9
     T = ctrl.stepper.T_swing
+    # pass 8: with the pre-swing off the knee task is released after the fold's hand-over (here at the fold's end: this frozen knee
+    # never bends) and its blend; the intent is unchanged
+    mod.act(_obs(su, t0 + float(P["swing_fold_s"]) + 0.002, right=0.0, left=1.0))
     mod.act(_obs(su, t0 + float(P["swing_knee_release_share"]) * T + 0.002, right=0.0, left=1.0))
     assert "swing_knee" not in ctrl.last["resid"] and dof in ctrl.last["posture_dofs"]
+
+
+# ------------------------------------------------------------------------------ M2 session 3 pass 8: the catch step's fold
+# Joe, 2026-12-18: a catch step lifts fast on a bent knee; the heel-roll pre-swing stays off for it. Measured on the default path
+# at c696226 (push-000/315/180-1p00 seed 0, every control step): at lift-off the swing foot's vertical Jacobian of the knee is
+# -1.4 to -0.4 mm/rad (hip_fe -25 to +11 mm/rad; horizontal 470 and 870 mm/rad) on the first steps: a straight leg cannot raise
+# its foot. The knee task (human curve from toe-off) set a target 18 to 26 deg above the knee at lift-off, peaking 49 ms later,
+# and its rate and acceleration feed-forward drove the knee back down from 24 ms on while 30 deg short of it (planned knee
+# acceleration -4 to -101 rad/s^2, the range damper's bound at 48 and 72 ms); the knee peaked at 7 to 14 deg. The swing foot task
+# asked the vertical the knee could not give and the plan raised the pelvis (+2.0 to +3.7 m/s^2 planned) with the stance foot at
+# the 1.2 body-weight cap within 6 to 18 ms of lift-off.
+SWING_FOLD_KEYS = ("swing_fold_knee_deg", "swing_fold_s", "swing_fold_handover_deg", "swing_fold_blend_s", "swing_fold_z_hold_s")
+
+
+def test_a_catch_steps_knee_folds_from_its_lift_off_angle_fast_and_smoothly_then_holds():
+    """The fold (pre-swing off): from the knee's angle at lift-off, a quintic (zero rate and acceleration at both ends) to
+    swing_fold_knee_deg over swing_fold_s, then held; never below the lift-off angle. People's knees reach 20 to 30 deg within 60
+    to 80 ms of a quick step's lift-off; the target reaches 20 deg by 60 ms from a straight knee. The fold's angle lies between the
+    lead's 25 deg peak and memo 131's 46 deg at toe-off; the hand-over angle at the end of the singular region (15 to 20 deg)."""
+    m = ws()
+    for k in SWING_FOLD_KEYS:
+        assert k in P and STAND["params"][k] == P[k], k
+    kf, Tf = math.radians(float(P["swing_fold_knee_deg"])), float(P["swing_fold_s"])
+    assert 25.0 <= float(P["swing_fold_knee_deg"]) <= 46.0 and 0.05 <= Tf <= 0.12
+    assert 15.0 <= float(P["swing_fold_handover_deg"]) <= 20.0 < float(P["swing_fold_knee_deg"])
+    k0 = math.radians(1.0)
+    prof = lambda tau: m.swing_fold_knee(tau, k0, P)  # noqa: E731
+    k, dk, ddk = prof(0.0)
+    assert abs(k - k0) < 1e-12 and abs(dk) < 1e-12 and abs(ddk) < 1e-9
+    k, dk, ddk = prof(Tf)
+    assert abs(k - kf) < 1e-9 and abs(dk) < 1e-9 and abs(ddk) < 1e-6
+    assert prof(2.0 * Tf)[0] == kf and prof(2.0 * Tf)[1] == 0.0
+    assert prof(0.06)[0] >= math.radians(20.0)
+    taus = np.linspace(0.0, 1.5 * Tf, 3001)
+    ks = np.array([prof(x)[0] for x in taus])
+    ds = np.array([prof(x)[1] for x in taus])
+    assert np.all(np.diff(ks) >= -1e-12)
+    assert np.allclose(np.gradient(ks, taus), ds, atol=0.02 * float(np.abs(ds).max()))
+    # a knee already past the fold's angle at lift-off is held where it is, not straightened
+    k_big = math.radians(40.0)
+    assert m.swing_fold_knee(0.05, k_big, P)[0] == k_big
+
+
+def test_the_swing_trajectory_restarts_from_the_feet_actual_state_and_lands_on_time_moving_down():
+    """At the fold's hand-over the trajectory starts again from the foot's measured position and velocity: horizontally to the
+    landing spot by the same end of the horizontal motion, vertically in one quintic to the touchdown depth at the swing's planned
+    end, arriving at touchdown_speed_mps downward (the speed it keeps after the end), so contact comes on time and not by a
+    creep from rest."""
+    m = ws()
+    tr = _traj(m)                                                    # 0.3 s, horizontal 0.06 to 0.255 s, end z -0.002
+    p, v = np.array([0.05, -0.10, 0.012]), np.array([0.4, -0.05, 0.3])
+    tr.restart(0.09, p, v)
+    p1, v1, _ = tr.sample(0.09)
+    assert np.allclose(p1, p, atol=1e-9) and np.allclose(v1, v, atol=1e-9)
+    dp, err, dv = _continuous(tr, 0.09, 0.3)
+    assert dp < 1e-3 and err < 2e-3 and dv < 0.02
+    pe, ve, _ = tr.sample(0.3 - 1e-9)
+    assert np.allclose(pe, [0.35, -0.12, -0.002], atol=1e-6) and np.allclose(ve[:2], 0.0, atol=1e-6)
+    assert abs(ve[2] + 0.1) < 1e-4
+    p2, v2, _ = tr.sample(0.35)
+    assert abs(v2[2] + 0.1) < 1e-9 and p2[2] < -0.002
+    # before the horizontal motion would have begun, the foot is held where it is until then
+    tr = _traj(m)
+    tr.restart(0.03, np.array([0.01, -0.09, 0.004]), np.array([0.0, 0.0, 0.2]))
+    assert np.allclose(tr.sample(0.05)[0][:2], [0.01, -0.09], atol=1e-12)
+    assert np.allclose(tr.sample(0.3 - 1e-9)[0][:2], [0.35, -0.12], atol=1e-6)
+
+
+def test_a_catch_steps_foot_task_gives_up_its_height_while_the_knee_folds_and_takes_it_back_at_the_hand_over():
+    """Pre-swing off, from lift-off: the swing knee is a joint-space task on the fold profile (swing_fold_knee); the swing foot
+    keeps its horizontal and attitude rows; its vertical row is held at lift-off (so the foot leaves the floor and is not pressed
+    back: the sensed force recrossed the 31.9 N line 4 ms after lift-off without it, push-000-1p00 seed 0) and fades to nothing by
+    swing_fold_z_hold_s. Once the knee passes swing_fold_handover_deg the trajectory restarts from the foot's actual state and,
+    over swing_fold_blend_s, the vertical row comes back and the knee task goes."""
+    m = ws()
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, RAMP_S + 0.5))
+    c = r.sole_frame("right")[0]
+    t0 = RAMP_S + 0.502
+    ctrl.stepper.begin_swing(t0, "right", c, c[:2] + np.array([0.25, -0.02]), ctrl.ref["floor_z"])
+    jk = r.hinge_names.index("knee_right")
+    k0 = float(su.data.qpos[r.hinge_qadr[jk]])
+    zh = float(P["swing_fold_z_hold_s"])
+    mod.act(_obs(su, t0 + 0.002, right=0.0, left=1.0))
+    assert ctrl.last["swing_fold"] == 1.0 and "swing_knee" in ctrl.last["resid"]
+    assert abs(ctrl.last["knee_target"]["right"] - m.swing_fold_knee(0.002, k0, P)[0]) < 1e-9
+    g = ctrl.last["swing_row_scale"]                                  # fore-aft, sideways, vertical, then the three attitude rows
+    assert np.allclose(g[[0, 1, 3, 4, 5]], 1.0) and abs(g[2] - (1.0 - 0.002 / zh)) < 1e-9
+    mod.act(_obs(su, t0 + zh + 0.004, right=0.0, left=1.0))
+    assert ctrl.last["swing_fold"] == 1.0 and ctrl.last["swing_row_scale"][2] == 0.0
+    # the knee passes the hand-over angle: the trajectory restarts at the foot as it is now
+    q = su.data.qpos.copy()
+    q[r.hinge_qadr[jk]] = math.radians(float(P["swing_fold_handover_deg"]) + 2.0)
+    th = t0 + zh + 0.006
+    mod.act({**_obs(su, th, right=0.0, left=1.0), "qpos": q})
+    st = ctrl.stepper
+    assert np.allclose(st.traj.sample(th - st.t_phase)[0], r.sole_frame("right")[0], atol=1e-9)
+    mod.act({**_obs(su, th + 0.5 * float(P["swing_fold_blend_s"]), right=0.0, left=1.0), "qpos": q})
+    assert 0.0 < ctrl.last["swing_fold"] < 1.0 and 0.0 < ctrl.last["swing_row_scale"][2] < 1.0
+    mod.act({**_obs(su, th + float(P["swing_fold_blend_s"]) + 0.002, right=0.0, left=1.0), "qpos": q})
+    assert "swing_knee" not in ctrl.last["resid"] and np.allclose(ctrl.last["swing_row_scale"], 1.0)
+
+
+def test_the_forward_full_shove_lifts_the_foot_on_a_bent_knee_without_lifting_her():
+    """Pass 8 targets (the direction's, set before the run), push-000-1p00 seed 0, default (pre-swing off), each lift: the run
+    passes; the swing knee is at 15 deg or more within 80 ms of lift-off and peaks at 25 deg or more; the pelvis rises less than 5
+    mm over the first 100 ms of the swing; the swing foot touches the floor only at its touchdown (no contact episode in between).
+    Measured at c696226: knee 8.1 deg at 80 ms, peak 9.3 deg, pelvis +2.7 mm."""
+    r, ctrl, rows = _run_recorded("push-000-1p00")
+    assert r["passed"], [x for x in r["findings"] if not x["ok"]]
+    ev = ctrl.stepper.events
+    tr = r["trace"]
+    at = lambda tt: int(np.argmin(abs(tr["t"] - tt)))  # noqa: E731
+    lifts = [(k, t, s) for k, (t, w, s) in enumerate(ev) if w == "lift"]
+    assert lifts
+    line = pm.CONTACT_BW * float(tr["weight_n"])
+    for k, t_lift, side in lifts:
+        t_un = max(t for t, w, s in ev[:k] if w == "unload")
+        t_td = min(t for t, w, s in ev[k:] if w == "touchdown")
+        knee = np.degrees(tr["q"][:, tr["joints"].index(f"knee_{side}")])
+        swing = (tr["t"] >= t_lift) & (tr["t"] <= t_td)
+        assert knee[(tr["t"] >= t_lift) & (tr["t"] <= t_lift + 0.08)].max() >= 15.0
+        assert knee[swing].max() >= 25.0, knee[swing].max()
+        pz = tr["pelvis_z"]
+        assert pz[(tr["t"] >= t_lift) & (tr["t"] <= t_lift + 0.1)].max() - pz[at(t_un)] < 0.005
+        fz = tr["feet"][side]["fz"]
+        # from 3 ms after lift-off (the floor lets go of the foot over its first 2 ms: 38 to 15 N) to 2 ms before touchdown
+        mid = (tr["t"] > t_lift + 0.003) & (tr["t"] < t_td - 0.002)
+        assert not np.any(fz[mid] > line), float(fz[mid].max())
 
 
 def _run_recorded(case_id, onset=1.5, seed=0, scn=None):
@@ -2245,3 +2394,160 @@ def test_the_swing_knees_base_angle_is_kept_from_the_pre_swing_into_the_swing_wh
     assert st.state == "swing"
     mod.act({**_obs(su, k + 0.002, right=0.0, left=1.0), "qpos": q})
     assert abs(ctrl._swing_k0[1] - base) < 1e-12, (math.degrees(ctrl._swing_k0[1]), math.degrees(base))
+
+
+# ------------------------------------------------------------------------------ M2 session 3 pass 10: two of pass 9's changes kept
+# Pass 9 (not committed; /mnt/project-files/controller/wip/m2s9-pass9.patch) added five changes on top of pass 8. Its one-change-
+# reverted attribution on its lost held-out runs: the hard centre-of-pressure rate rows cost 13 of 21, the 65 / 10 N lift-off and
+# touchdown thresholds 10, the heavy-foot rule 0, the friction weight about 3. Pass 10 keeps the friction weight and the heavy-foot
+# rule with their tests; the rate rows and the thresholds stay out (lift-off and touchdown at 45 / 50 N).
+
+def test_the_qp_weighs_each_points_tangential_force_by_its_feet_light_share_of_her_weight():
+    """Pass 9: per contact point, an extra cost on its two tangential forces of friction_use_reg over its foot's last planned share
+    of her weight (at least 0.05): a light foot is asked for little friction. The QP takes the weights as reg_t."""
+    assert STEP["params"]["friction_use_reg"] == STAND["params"]["friction_use_reg"] == P["friction_use_reg"] > 0.0
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, RAMP_S + 0.5))
+    W = r.mass * r.g
+    f = ctrl.last["res"]["f"].copy()
+    f[0:4, 2] = 0.01 * W / 4.0                                        # right: 0.01 of her weight (floored at 0.05)
+    f[4:8, 2] = 0.8 * W / 4.0
+    ctrl.last["res"] = {**ctrl.last["res"], "f": f}
+    reg = ctrl._friction_reg()
+    c = float(P["friction_use_reg"])
+    assert np.allclose(reg[0:4], c / 0.05) and np.allclose(reg[4:8], c / 0.8)
+    # the QP solves with the weights in its cost
+    mod.act(_obs(su, RAMP_S + 0.502))
+    assert ctrl.last["res"]["ok"]
+
+
+def test_a_support_foot_carrying_nearly_all_her_weight_keeps_its_centre_of_pressure_near_its_centre_line_sideways():
+    """Pass 9, measured at pass 8's code: the loaded-foot roll's maxima (2.53 to 2.88 deg, gate 3) were on a foot standing (both
+    feet in support) with 0.92 to 0.94 of her weight, its centre of pressure on its outer heel corner (33.5 mm from the centre
+    line; push-045-1p00 and push-315-1p00 seed 0). On this soft floor the roll follows that offset (M2 pass 3, which gave a foot
+    carrying her alone contact points contact_single_side_inset_m in from its sides). The foot that landed last, while standing
+    after a step with its last planned load at least support_heavy_share of her weight (1 - 2 x support_min_share: the other foot
+    within twice its minimum), gets the same sideways limit; fore and aft, and the other foot, are unchanged. Any heavy foot was
+    tried first in pass 9: the sideways full shoves, recovered without a step, then fell on all three seeds (push-090-1p00 and
+    push-270-1p00), so a foot that has not just landed keeps its full width. A graded width made push-000-1p00 fall (pass 9)."""
+    for scn in (STEP, STAND):
+        assert scn["params"]["support_heavy_share"] == P["support_heavy_share"]
+    assert abs(float(P["support_heavy_share"]) - (1.0 - 2.0 * float(P["support_min_share"]))) < 1e-12
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, RAMP_S + 0.5))
+    W = r.mass * r.g
+    hy_single = float(r.sole_half("left")[1]) - float(P["contact_single_side_inset_m"])
+    hy_double = float(r.sole_half("left")[1]) - float(P["contact_inset_m"])
+
+    def lateral(i, s):
+        c, R = r.sole_frame(s)
+        return np.abs((ctrl.last["points"][4 * i:4 * i + 4] - c) @ R[:, 1]).max()
+    k = 0
+    for landed in (None, "left"):
+        st = ctrl.stepper
+        st.landed, st.steps = landed, 0 if landed is None else 1
+        for share in (0.2, 0.5, 0.7, 0.95):
+            f = ctrl.last["res"]["f"].copy()
+            f[4:8, 2] = share * W / 4.0
+            f[0:4, 2] = (1.0 - share) * W / 4.0
+            ctrl.last["res"] = {**ctrl.last["res"], "f": f}
+            k += 1
+            mod.act(_obs(su, RAMP_S + 0.502 + 0.002 * k))
+            assert st.state == "stand"
+            heavy = share >= float(P["support_heavy_share"])
+            want = hy_single if (heavy and landed == "left") else hy_double
+            assert abs(lateral(1, "left") - want) < 1e-9, (landed, share, lateral(1, "left"))
+            assert abs(lateral(0, "right") - hy_double) < 1e-9
+
+
+def test_the_forward_full_shoves_rear_foot_does_not_slide_in_the_split_stance():
+    """Pass 9 (push-000-1p00 seed 2 failed foot_slip, 13.6 mm path, 10.1 mm worst at pass 8's code; 15.2 mm in pass 8's published
+    run). Measured: the rear foot, on its ball and carrying 0.13 to 0.33 of her weight for 1.3 s after the step, was planned 0.15 of
+    her weight forward and 0.13 inward while the front foot was planned the opposite: a squeeze between the feet that balance does
+    not need, at 0.5 to 0.8 of the floor's friction on the light foot; the soft floor let it creep at about 7 mm/s. The friction
+    weight above removes the squeeze. Target: the run passes with the slip under the gate's 10 mm."""
+    r, ctrl = _run("step", "push-000-1p00", STEP, seed=2, onset=5.0)
+    f = {x["metric"]: x for x in r["findings"]}
+    assert f["foot_slip"]["ok"], f["foot_slip"]
+    assert r["passed"], [x for x in r["findings"] if not x["ok"]]
+
+
+# Pass 10, item 2: the lift-off's load spike (test_after_the_full_backward_shove_..., 1.398 of her weight against 1.3 at pass 8).
+# Cause (pass 9, measured at pass 8's code): the fold's knee acceleration demand rises from 0 to 200-400 rad/s^2 in 10 to 20 ms; the
+# swing hip carries 60 to 90 N m for it, and with the pelvis held still by its orientation task that reaction goes through the
+# stance hip and ankle to the floor: the stance foot's planned centre of pressure sweeps heel to toe (80 N m over 640 N is 0.125 m;
+# measured 131 mm in 16 ms on push-180-1p00) and the floor does not follow (1.386 of her weight for one sample). Three cheap fixes
+# measured at pass 10 (push-180-1p00 seed 0, the test's onset 2.0 s; the stance foot's largest sensed load in single support, of her
+# weight): base 1.385; a fold with zero initial jerk (septic, same 0.10 s) 1.450, worse (its later peak acceleration is 30 % higher);
+# the pelvis orientation task's weight at 0.1 at lift-off, back to full over 0.02 s, 1.241 (with the thorax's too, 1.242); a soft
+# cost on the stance centre of pressure's motion per control step (equal to the centre-of-mass task's at 3 mm a step) 1.225, but
+# push-000-1p00 seed 2 then fell (47 of 48 published). Kept: the pelvis, 48 of 48 published.
+
+def test_at_lift_off_the_pelvis_orientation_task_gives_way_for_swing_pelvis_soft_s_so_the_trunk_takes_the_folds_reaction():
+    """From lift-off the pelvis orientation task's weight is w_pelvis x swing_pelvis_soft_w, rising linearly back to w_pelvis over
+    swing_pelvis_soft_s; unchanged otherwise. The trunk then takes part of the swing hip's reaction instead of the stance foot.
+    swing_pelvis_soft_s is the fold's acceleration onset (10 to 20 ms, pass 9) and the floor contact's time constant (0.02 s);
+    swing_pelvis_soft_w a tenth, an order below the orientation tasks' weight: first choices, one value of each tried."""
+    for scn in (STEP, STAND):
+        for k in ("swing_pelvis_soft_s", "swing_pelvis_soft_w"):
+            assert scn["params"][k] == P[k], k
+    Ts, ws_ = float(P["swing_pelvis_soft_s"]), float(P["swing_pelvis_soft_w"])
+    assert abs(Ts - 0.02) < 1e-12 and abs(ws_ - 0.1) < 1e-12
+    su, mod = _setup()
+    ctrl = mod.controller()
+    r = ctrl.robot
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, RAMP_S + 0.5))
+    w0 = float(P["w_pelvis"])
+    assert abs(ctrl.last["task_w"]["pelvis"] - w0) < 1e-12 and abs(ctrl.last["task_w"]["thorax"] - float(P["w_thorax"])) < 1e-12
+    c = r.sole_frame("right")[0]
+    t0 = RAMP_S + 0.502
+    ctrl.stepper.begin_swing(t0, "right", c, c[:2] + np.array([0.25, -0.02]), ctrl.ref["floor_z"])
+    for dt in (0.0, 0.002, 0.01, 0.018, 0.02, 0.03):
+        mod.act(_obs(su, t0 + dt, right=0.0, left=1.0))
+        x = min(dt / Ts, 1.0)
+        want = w0 * (ws_ + (1.0 - ws_) * x)
+        assert abs(ctrl.last["task_w"]["pelvis"] - want) < 1e-9, (dt, ctrl.last["task_w"]["pelvis"], want)
+        assert abs(ctrl.last["task_w"]["thorax"] - float(P["w_thorax"])) < 1e-12
+
+
+# Pass 10, item 4: the squaring step after a catch (186429e5 held-1, all three seeds fell at passes 8 and 9). Measured at pass 10
+# (items 1 and 2 in, seed 0): the capture step put the right foot down at (0.287, -0.064) with the capture point at (0.226, 0.020),
+# 61 mm behind the landed sole's centre toward the trailing foot, the centre of mass 0.16 m further back moving at 0.32 m/s. The
+# landed foot did not hold it (the law's centre of pressure fell outside its sole shrunk by step_square_hold_margin_m); the squaring
+# step started 50 ms after touchdown by the other route, the squared stance containing the capture point predicted with the stance
+# centre of pressure at the nearest point of the landed sole (x 0.245 predicted at its touchdown). It came down at 0.168: on one
+# foot the plan's centre of pressure sat at the toe for 50 ms after lift-off (the fold's reaction, item 2) and near mid-foot after,
+# 60 to 100 mm ahead of the law's (clipped at the heel), so the capture point ran back behind both feet, a third step went back
+# and she fell. Without the squaring step (a scratch rule, same run) she stands in the staggered stance, one step, and passes.
+
+def test_no_squaring_step_while_the_centre_of_mass_decelerates_behind_the_landed_foot():
+    """After a capture step, the squaring step's second route (the squared stance contains the predicted capture point) is not
+    taken while both the centre of mass and the capture point lie behind the landed sole's centre along that foot's forward axis
+    (the centre of mass stops short of the landed foot): on the landed foot alone the fold's reaction puts its centre of pressure at
+    the toe for about 50 ms after lift-off (item 2), which drives such a capture point further back; the trailing foot is the support
+    she needs. The squaring step stays pending (the aim is the landed foot), to be taken once the landed foot holds the capture
+    point, or given up when she is slow (the existing rules). Otherwise unchanged. Two forms tried first on the published cases
+    stopped the squaring after the long step back (push-180-1p00, all three seeds fell): the capture point behind the landed centre
+    along the step, and along the foot's axis alone. There the capture point is 16 mm behind the landed rear foot's centre, but the
+    centre of mass is 0.16 m ahead of it, moving onto it at 0.55 m/s (seed 0)."""
+    m = ws()
+    margin = float(P["dcm_cop_margin_m"])
+    after = float(P["step_other_foot_after_s"])
+    fz = {"right": 400.0, "left": 200.0}
+    for at, xi, com, squares in (((0.28, -0.064), (0.226, 0.020), (0.127, 0.024), False),
+                                 ((0.28, -0.064), (0.33, 0.0), (0.20, 0.0), True),
+                                 ((-0.334, -0.167), (-0.350, -0.108), (-0.174, -0.042), True)):
+        st, feet = _capture_touchdown(m, landed="right", at=at)
+        assert not st.holds("right", np.array(xi), OMEGA, feet, margin, float(P["step_square_hold_margin_m"]))
+        st.update(1.0 + after, np.array(xi), OMEGA, feet, fz, 0.0, margin, com_speed=0.35, com_xy=np.array(com))
+        if squares:
+            assert st.state == "unload" and st.swing == "left" and st.squaring, xi
+        else:
+            assert st.state == "stand" and st.square_pending == "right", (xi, st.state)

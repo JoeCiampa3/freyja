@@ -160,14 +160,14 @@ def toe_off(hip_xy, ankle_xy, fwd_xy, active, on_m, off_m, xi_ahead=math.inf, xi
 
 # ------------------------------------------------------------------------------ the swing trajectory
 
-def _quintic(x0, v0, a0, x1, D):
-    """Coefficients (6, k) of the quintic from (x0, v0, a0) to (x1, 0, 0) over D seconds."""
-    x0, v0, a0, x1 = (np.asarray(a, dtype=float) for a in (x0, v0, a0, x1))
+def _quintic(x0, v0, a0, x1, D, v1=0.0):
+    """Coefficients (6, k) of the quintic from (x0, v0, a0) to (x1, v1, 0) over D seconds."""
+    x0, v0, a0, x1, v1 = (np.asarray(a, dtype=float) for a in (x0, v0, a0, x1, v1))
     D = max(float(D), 1e-9)
     h = x1 - x0 - v0 * D - 0.5 * a0 * D * D
     # c3, c4, c5 from the three end conditions (position, velocity and acceleration at D)
     A = np.array([[D ** 3, D ** 4, D ** 5], [3 * D ** 2, 4 * D ** 3, 5 * D ** 4], [6 * D, 12 * D ** 2, 20 * D ** 3]])
-    rhs = np.vstack([h, -v0 - a0 * D, -a0])
+    rhs = np.vstack([h, v1 - v0 - a0 * D, -a0])
     c345 = np.linalg.solve(A, rhs.reshape(3, -1))
     return np.vstack([x0.reshape(1, -1), v0.reshape(1, -1), 0.5 * a0.reshape(1, -1), c345])
 
@@ -242,6 +242,18 @@ def swing_knee_profile(tau, T_pre, T_swing, k_base, scale, params) -> tuple:
     return k, dk, ddk
 
 
+def swing_fold_knee(tau, k0, params) -> tuple:
+    """The catch step's knee fold (M2 session 3 pass 8, pre-swing off): tau seconds after lift-off, a quintic from the knee's angle
+    at lift-off k0 (rad) to swing_fold_knee_deg over swing_fold_s, then held; a knee already further bent is held where it is. A
+    straight leg cannot raise its foot (the knee's vertical Jacobian at the sole is about zero), so the knee leads and the foot
+    rises with it. -> (angle, rate, acceleration) in rad, rad/s and rad/s^2."""
+    k0 = float(k0)
+    kf = max(math.radians(float(params["swing_fold_knee_deg"])), k0)
+    Tf = float(params["swing_fold_s"])
+    s, ds, dds = _smooth5(float(tau) / Tf)
+    return k0 + (kf - k0) * s, (kf - k0) * ds / Tf, (kf - k0) * dds / (Tf * Tf)
+
+
 def swing_knee_weight_share(phase, params) -> float:
     """The share of w_swing_knee the swing knee's task has at `phase` of the swing: 1 until swing_knee_release_from, falling
     smoothly to 0 at swing_knee_release_share. Released, the knee is the swing foot task's for the landing."""
@@ -280,6 +292,7 @@ class SwingTrajectory:
         apex = max(self.p0[2], self.p1[2]) + float(clearance_m)
         self.up = _quintic([self.p0[2]], [0.0], [float(lift_acc_mps2)], [apex], self.T / 2)
         self.down = _quintic([apex], [0.0], [0.0], [self.p1[2]], self.T / 2)
+        self.land = None               # (start, quintic): the vertical after restart(), to the end height at the swing's end
 
     def sample(self, t) -> tuple:
         """(position (3,), velocity (3,), acceleration (3,)) at t seconds after lift-off."""
@@ -288,7 +301,9 @@ class SwingTrajectory:
         xy, vxy, axy = _eval(c, t0, t1, t)
         if t < t0:
             vxy, axy = np.zeros(2), np.zeros(2)
-        if t < self.T / 2:
+        if self.land is not None and self.land[0] <= t <= self.T:
+            z, vz, az = _eval(self.land[1], self.land[0], self.T + 1e-9, t)
+        elif t < self.T / 2:
             z, vz, az = _eval(self.up, 0.0, self.T / 2, t)
         elif t <= self.T:
             z, vz, az = _eval(self.down, self.T / 2, self.T, t)
@@ -308,6 +323,22 @@ class SwingTrajectory:
             x, v, a = _eval(self.h[2], self.h[0], self.h[1], t)
             self.h = (t, self.Th, _quintic(x, v, a, xy, self.Th - t))
         self.p1[:2] = xy
+
+    def restart(self, t, pos, vel):
+        """M2 session 3 pass 8 (the catch step's hand-over from the knee's fold to this trajectory): start again from the foot's
+        measured position pos (3,) and velocity vel (3,) at t. Horizontally to the same landing spot by the same end of the
+        horizontal motion (held where it is until horizontal_start_share when t is before it); vertically one quintic to the end
+        height at the swing's end, arriving at touchdown_speed_mps downward (the speed kept after the end), so the foot meets the
+        floor on time instead of creeping to it from rest."""
+        t = float(t)
+        pos, vel = np.asarray(pos, dtype=float), np.asarray(vel, dtype=float)
+        if t < self.Ts:
+            self.p0[:2] = pos[:2]
+            self.h = (self.Ts, self.Th, _quintic(pos[:2], np.zeros(2), np.zeros(2), self.p1[:2], self.Th - self.Ts))
+        elif t < self.Th:
+            self.h = (t, self.Th, _quintic(pos[:2], vel[:2], np.zeros(2), self.p1[:2], self.Th - t))
+        if t < self.T:
+            self.land = (t, _quintic([pos[2]], [vel[2]], [0.0], [self.p1[2]], self.T - t, [-self.v_td]))
 
     @property
     def target(self) -> np.ndarray:
@@ -638,9 +669,9 @@ class Stepper:
         q = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
         return float(np.linalg.norm(np.asarray(xi, dtype=float)[:2] - q))
 
-    def update(self, t, xi, omega, feet, fz, floor_z, margin_m, com_speed=0.0):
+    def update(self, t, xi, omega, feet, fz, floor_z, margin_m, com_speed=0.0, com_xy=None):
         """One control step. feet: {side: (sole centre (3,), rotation (3, 3), half sizes (2,))}; fz: {side: sensed normal force, N};
-        com_speed: the centre of mass's horizontal speed, m/s."""
+        com_speed: the centre of mass's horizontal speed, m/s; com_xy: its horizontal position (2,), m (None: unknown)."""
         p = self.p
         t = float(t)
         if self.state == "stand":
@@ -687,8 +718,19 @@ class Stepper:
                 xi_sq = capture_point_after(np.asarray(xi, dtype=float)[:2], self.clip_to(
                     np.asarray(xi, dtype=float)[:2], self.hull_of(feet_points(feet, (landed,), margin_m))), omega,
                     self.unload_s() + float(p["step_swing_s"]))
+                # M2 session 3 pass 10: not by the second route while the centre of mass decelerates behind the landed foot (it and
+                # the capture point both behind the landed sole's centre along that foot's forward axis): the swing knee's fold puts
+                # the stance foot's centre of pressure at its toe for about 50 ms after lift-off, which drives such a capture point
+                # further back (186429e5 held-1: the plan's centre of pressure 60 to 100 mm ahead of the predicted one, the capture
+                # point ran back behind both feet). The capture point alone, along the step or the foot's axis, also stopped the
+                # squaring after a long step back, where the centre of mass is still ahead of the landed foot and moving onto it
+                # (push-180-1p00, all three seeds fell)
+                cl = np.asarray(feet[landed][0], dtype=float)[:2]
+                fl = _heading2(feet[landed][1])[:, 0]
+                behind = (com_xy is not None and float(np.dot(np.asarray(xi, dtype=float)[:2] - cl, fl)) < 0.0
+                          and float(np.dot(np.asarray(com_xy, dtype=float)[:2] - cl, fl)) < 0.0)
                 if (self.holds(landed, xi, omega, feet, margin_m, float(p["step_square_hold_margin_m"]))
-                        or self.contain_spot(landed, other, xi_sq, feet, margin_m)[1]):
+                        or (not behind and self.contain_spot(landed, other, xi_sq, feet, margin_m)[1])):
                     side, squaring = other, True
                 elif share_out <= 0.0 and float(com_speed) <= float(p.get("step_square_speed_mps", math.inf)):
                     # M2 session 2 pass 2: neither, with her slow and the capture point inside the min-share hull: the squaring is

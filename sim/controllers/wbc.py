@@ -151,6 +151,9 @@ class Controller:
         self._swing_R0 = None                                     # ((lift time, side), the sole's attitude at lift-off)
         # M2 session 3 pass 5: ((unload or lift time, side), the swing knee's base angle, the profile's amplitude scale)
         self._swing_k0 = None
+        # M2 session 3 pass 8: the catch step's fold, per swing: {key (lift time, side), k0 (knee at lift-off), t_hand}
+        self._fold = None
+        self._row_scale = np.ones(6)                              # the swing foot task's row scales (last["swing_row_scale"])
         self.toe_state = {s: "locked" for s in SIDES}            # each toe in the plan: locked, roll, tip or free (_toe_states)
         self._tip = {s: False for s in SIDES}                     # a swing foot whose bent toe still presses its tip on the floor
         self._tip_pitch = None                                    # pass 7: ((lift time, side), the sole's pitch at lift-off, rad)
@@ -387,6 +390,8 @@ class Controller:
             return None
         j = r.hinge_names.index(f"knee_{side}")
         qk = float(r.qpos[r.hinge_qadr[j]])
+        if not st.preswing:
+            return self._swing_fold(t, side, j, qk, frames)
         rec = self._swing_k0
         # the amplitude follows the step's length as the landing spot is predicted again (never down: a shove still acting when the
         # unload begins makes the first prediction short, push-000-1p00 seed 0: 0.5 of the curve for a 0.3 m step)
@@ -410,6 +415,41 @@ class Controller:
         k, dk, ddk = wbc_step.swing_knee_profile(tau, st.T_unload, Tsw, rec[1], rec[2], p)
         share = 1.0 if tau < 0.0 else wbc_step.swing_knee_weight_share(tau / Tsw, p)
         return {"side": side, "j": j, "k": k, "dk": dk, "ddk": ddk, "w": share}
+
+    def _swing_fold(self, t, side, j, qk, frames) -> dict:
+        """The catch step's swing knee (M2 session 3 pass 8, pre-swing off). From lift-off the knee follows the fold
+        (wbc_step.swing_fold_knee) from its angle then; the foot task meanwhile gives up its vertical row (_swing_rows), which a
+        straight leg cannot serve except by lifting the whole body. Once the knee passes swing_fold_handover_deg (or the fold's
+        time is over) the trajectory restarts from the foot's measured state (SwingTrajectory.restart) and over
+        swing_fold_blend_s the knee task fades out and the foot task takes the whole swing back. -> the _swing_knee dict, its w
+        the fold's share (1 during the fold, 0 after the blend), plus fold (the same share) and tau (time from lift-off)."""
+        st, r, p = self.stepper, self.robot, self.p
+        key = (st.t_lift, side)
+        if self._fold is None or self._fold["key"] != key:
+            self._fold = {"key": key, "k0": qk, "t_hand": None}
+        F = self._fold
+        tau = t - st.t_lift
+        k, dk, ddk = wbc_step.swing_fold_knee(tau, F["k0"], p)
+        if F["t_hand"] is None and (qk >= math.radians(float(p["swing_fold_handover_deg"])) or tau >= float(p["swing_fold_s"])):
+            F["t_hand"] = t
+            c = frames[side][0]
+            jp, _ = r.jac_point(r.foot[side], c)
+            st.traj.restart(t - st.t_phase, c, jp @ r.qvel)
+        fold = 1.0 if F["t_hand"] is None else 1.0 - wbc_step._smooth5((t - F["t_hand"]) / float(p["swing_fold_blend_s"]))[0]
+        return {"side": side, "j": j, "k": k, "dk": dk, "ddk": ddk, "w": fold, "fold": fold, "tau": tau}
+
+    def _swing_rows(self, knee_sw) -> np.ndarray:
+        """The scales of the swing foot task's rows (fore-aft along the foot, sideways, vertical, then the three attitude rows)
+        during the catch step's fold (pass 8): the vertical row at 1 at lift-off, falling linearly to 0 by swing_fold_z_hold_s (the
+        foot is held off the floor while the knee gathers speed: without it the floor's force recrossed the gate's 31.9 N contact
+        line 4 ms after lift-off, push-000-1p00 seed 0), then 0 until the hand-over, coming back as the fold's share falls."""
+        g = np.ones(6)
+        if knee_sw is None or "fold" not in knee_sw:
+            return g
+        zh = float(self.p["swing_fold_z_hold_s"])
+        hold = max(0.0, 1.0 - knee_sw["tau"] / zh) if zh > 0.0 else 0.0
+        g[2] = 1.0 - knee_sw["fold"] * (1.0 - hold)
+        return g
 
     def _swing_height(self, side, pr, vr, ar, Rd, knee_sw) -> tuple:
         """The swing sole centre's height target (M2 session 3 pass 5) while the knee task leads: the highest of the trajectory's,
@@ -501,7 +541,18 @@ class Controller:
             # a swing foot whose bent toe still presses its tip on the floor: points 2 and 3 there (the toe's), 0 and 1 unused
             return np.vstack([pts[:2], self._toe_tip_points(side, self.p["toe_tip_contact_inset_m"])])
         side_in = float(self.p.get("contact_single_side_inset_m", 0.0))
-        if single and side_in > inset:
+        heavy = False
+        hs = float(self.p.get("support_heavy_share", 0.0))
+        st = self.stepper
+        if hs > 0.0 and not single and "res" in self.last and st.state == "stand" and st.steps > 0 and st.landed == side:
+            # M2 session 3 pass 9 (kept in pass 10): so does the foot that landed last, standing after a step, while its last
+            # planned load is at least support_heavy_share of her weight (on 0.92 to 0.94 of it at its outer heel corner it rolled
+            # 2.5 to 2.9 deg: push-045-1p00). Not any heavy foot: the sideways full shoves recovered without a step then fell
+            # (push-090-1p00). Not graded by load either: push-000-1p00's front foot, at about 0.68 of her weight in the split
+            # stance, then lost the sideways reach it balances with and fell on all three seeds
+            i = SIDES.index(side)
+            heavy = float(self.last["res"]["f"][4 * i:4 * i + 4, 2].sum()) >= hs * r.mass * r.g
+        if (single or heavy) and side_in > inset:
             # a foot carrying her alone keeps its centre of pressure within this of its centre line sideways: on this soft floor
             # its roll follows that offset (M2 pass 3)
             c, R = r.sole_frame(side)
@@ -553,7 +604,7 @@ class Controller:
         fz_st = dict(fz)
         if st.state == "swing" and self._tip.get(st.swing):
             fz_st[st.swing] = max(0.0, float(fz[st.swing]) - self._tip_spring_n(st.swing))
-        st.update(t, xi, w, feet, fz_st, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])))
+        st.update(t, xi, w, feet, fz_st, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])), com_xy=com[:2])
         if st.state == "swing":
             if self.toe[st.swing]:
                 # M2 session 3 pass 5: it lifts off its ball; its bent toe may still press its tip on the floor (_toe_states)
@@ -673,6 +724,7 @@ class Controller:
         mu_scale = np.ones(self.n_points)                     # each point's share of friction_mu (pass 6: a swing toe's tip)
         swing_rows = 0
         knee_sw = self._swing_knee(t, xi, w, feet, margin, frames)
+        self._row_scale = np.ones(6)
         all_pts = np.zeros((self.n_points, 3))
         for i, s in enumerate(SIDES):
             pts = self._contact_points(s, single[s], shrink[s])
@@ -765,7 +817,7 @@ class Controller:
                 hs = 0.5 * st.T_swing
                 sg, dsg, ddsg = wbc_balance.smoothstep5((t - st.t_phase - 0.2 * st.T_swing) / max(hs, 1e-6))
                 Rd = rotmat(sg * e) @ R0
-                if knee_sw is not None:
+                if knee_sw is not None and "fold" not in knee_sw:
                     pr[2], vr[2], ar[2] = self._swing_height(s, pr, vr, ar, Rd, knee_sw)
                 a_lin = ar + float(p["swing_kp"]) * (pr - c) + float(p["swing_kd"]) * (vr - v6[:3])
                 a_ang = (ddsg / (hs * hs)) * e + float(p["swing_rot_kp"]) * rotvec(Rd @ R.T) + float(p["swing_rot_kd"]) * ((dsg / hs) * e - v6[3:])
@@ -801,6 +853,15 @@ class Controller:
                     tasks.append(("swing", np.vstack([jph[2:3], ay @ jr]), np.array([az, apit]), float(p["w_swing_foot"])))
                     swing_rows = 2
                 else:
+                    g = self._swing_rows(knee_sw)
+                    self._row_scale = g
+                    if np.any(g < 1.0):
+                        # pass 8, the fold: the position rows in the foot's heading (fore-aft, sideways, vertical), scaled
+                        fw = np.array([R[0, 0], R[1, 0], 0.0])
+                        fw /= max(float(np.linalg.norm(fw)), 1e-12)
+                        T3 = np.vstack([fw, [-fw[1], fw[0], 0.0], [0.0, 0.0, 1.0]])
+                        J6 = np.vstack([T3 @ J6[:3], J6[3:]]) * g[:, None]
+                        b6 = np.concatenate([T3 @ b6[:3], b6[3:]]) * g
                     tasks.append(("swing", J6, b6, float(p["w_swing_foot"])))
                     swing_rows = 6
         hull = st.balance_hull(feet, margin)
@@ -864,7 +925,16 @@ class Controller:
             _, jr = r.jac_point(bid, r.body_pos(bid))
             err = rotvec(ref["R"][b] @ r.body_rot(bid).T)
             a = float(p[f"{b}_kp"]) * err - float(p[f"{b}_kd"]) * (jr @ qd)
-            tasks.append((b, jr, a, float(p[f"w_{b}"])))
+            wt = float(p[f"w_{b}"])
+            Ts = float(p.get("swing_pelvis_soft_s", 0.0))
+            if b == "pelvis" and Ts > 0.0 and st.state == "swing" and 0.0 <= t - st.t_lift < Ts:
+                # M2 session 3 pass 10: from lift-off the pelvis gives way (weight down to swing_pelvis_soft_w of its own, back over
+                # swing_pelvis_soft_s): the trunk takes part of the swing hip's reaction to the fold, which held still went through
+                # the stance hip and ankle and swept the stance centre of pressure heel to toe in 16 ms (1.39 of her weight sensed
+                # for a sample, push-180-1p00 seed 0; 1.24 with this)
+                lo = float(p["swing_pelvis_soft_w"])
+                wt *= lo + (1.0 - lo) * (t - st.t_lift) / Ts
+            tasks.append((b, jr, a, wt))
         # posture of every hinge but the passive toes (their acceleration is the dynamics', zero torque, a hard row: a posture
         # target on it is met cheapest by letting the whole body fall) and the support knees (the knee task's). M2 session 2 tried
         # leaving the support legs out of it (it held the centre of mass back in a stagger): the backward diagonal shoves then fell
@@ -878,7 +948,7 @@ class Controller:
         ts = time.perf_counter()
         res = self.qp.solve(r.M, r.h, Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(),
                             min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
-                            mu_scale=mu_scale)
+                            mu_scale=mu_scale, reg_t=self._friction_reg())
         self.solve_s.append(time.perf_counter() - ts)
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
         tau = tau * self._load_scale(fz, support, res["f"])
@@ -886,10 +956,28 @@ class Controller:
         self.last = {"res": res, "balance": dict(self.balance.last), "com": com, "vcom": vcom, "xi": xi, "state": st.state, "resid": resid,
                      "support": support, "points": all_pts, "balance_hull": hull, "hip_ref": hip_ref, "hip_goal": z_goal,
                      "knee_target": knee_t, "toe_off": dict(self.toe), "foot_eq": list(foot_eq), "posture_dofs": r.hinge_dofs[own].tolist(),
-                     "toe_state": dict(self.toe_state), "swing_rows": swing_rows}
+                     "toe_state": dict(self.toe_state), "swing_rows": swing_rows,
+                     "swing_fold": None if knee_sw is None else knee_sw.get("fold"), "swing_row_scale": self._row_scale.copy(),
+                     "task_w": {n: wt for n, _, _, wt in tasks}}
         self.calls += 1
         self.act_s.append(time.perf_counter() - t0)
         return tau
+
+    def _friction_reg(self):
+        """M2 session 3 pass 9 (kept in pass 10): per contact point, the QP's extra weight on its tangential force: friction_use_reg
+        over its foot's last planned share of her weight (at least 0.05), so that a light foot is asked for little friction. The plan
+        squeezed the feet against each other in a split stance (0.15 of her weight forward on the light rear foot rolling on its
+        ball, the opposite on the front one) at 0.5 to 0.8 of the floor's friction there, and the foot crept 10 to 15 mm over 6 s
+        (push-000-1p00 seeds 1 and 2). -> (n_points,) or None."""
+        c = float(self.p.get("friction_use_reg", 0.0))
+        if c <= 0.0 or "res" not in self.last:
+            return None
+        r = self.robot
+        out = np.zeros(self.n_points)
+        for i, _ in enumerate(SIDES):
+            share = float(self.last["res"]["f"][4 * i:4 * i + 4, 2].sum()) / (r.mass * r.g)
+            out[4 * i:4 * i + 4] = c / max(share, 0.05)
+        return out
 
     def _centre_update(self, xi):
         """M2 session 2 pass 2: after a step, standing with no squaring step pending, the integral of (aim - capture point) at

@@ -28,6 +28,8 @@ params:
   support_unload_tau_s: 0.05         # a support foot's planned load falls no faster than exponentially with this time constant
   torque_load_full_share: 0.8        # torque scaled by the floor's sensed load up to this share of body weight (0: off)
   friction_mu: 0.6                   # the floor's is 1.0; the QP uses less
+  friction_use_reg: 0.01             # M2 session 3 pass 9: each point's tangential force weighed by this over its foot's planned share (a light
+                                     # foot is asked for little friction); of two values tried on push-000-1p00 seed 2, 0.1 fell, 0.01 kept it
   fz_min_n: 6.0
   fz_max_n: 800.0
   foot_kd_per_s: 20.0                # a support foot's commanded acceleration damps its velocity at this rate
@@ -55,6 +57,7 @@ params:
   step_square_hold_margin_m: 0.045   # a squaring step needs the landed foot to hold the capture point with its sole shrunk by this (single-support side inset 0.035 + 0.01)
   step_contain_margin_m: 0.04        # a squaring or later step leaves the capture point predicted at touchdown this far inside the two feet's hull (prediction error measured 0.05 m)
   contact_single_side_inset_m: 0.035 # a foot carrying her alone: its contact points at least this far in from its sides (roll)
+  support_heavy_share: 0.88          # ... and the foot that landed last, standing, planned at least this share of her weight (1 - 2 x support_min_share; pass 9)
   # task gains (accelerations, 1/s^2 and 1/s) and weights
   pelvis_kp: 200.0
   pelvis_kd: 28.0
@@ -65,6 +68,8 @@ params:
   w_com_xy: 10.0
   w_knee: 1.0
   w_pelvis: 1.0
+  swing_pelvis_soft_w: 0.1           # M2 session 3 pass 10: from a lift-off, w_pelvis times this, back to full over swing_pelvis_soft_s: the trunk
+  swing_pelvis_soft_s: 0.02          # takes part of the fold's hip reaction (the fold's onset 10-20 ms; the floor's 0.02 s); first choices, one value each
   w_thorax: 1.0
   w_posture: 0.05
   w_swing_foot: 30.0                 # the swing foot's position and orientation task (a foot not in support)
@@ -90,6 +95,15 @@ params:
   swing_knee_kp: 200.0               # 1/s^2 and 1/s, critically damped (kd = 2 sqrt(kp)), the pelvis task's bandwidth
   swing_knee_kd: 28.0
   w_swing_knee: 2.0                  # below w_swing_foot x (shank 0.42 m)^2 = 5.3: the knee leads, the foot's placement wins
+  # M2 session 3 pass 8: a catch step (pre-swing off, Joe 2026-12-18) lifts fast on a bent knee. The curve above is the pre-swing's;
+  # off, the knee folds from lift-off (wbc_step.swing_fold_knee) while the swing foot task gives up its vertical row (a straight
+  # leg raises its foot only by lifting the body), then hands the swing back to the foot task (wbc.py, _swing_fold)
+  swing_fold_knee_deg: 35.0          # the fold's angle: above the 25 deg swing peak asked, below memo 131's 46 deg at toe-off; at 35 deg
+                                     # the foot under the hip rises 2 x 0.42 x (1 - cos 17.5 deg) = 39 mm, step_clearance_m
+  swing_fold_s: 0.10                 # quintic from the lift-off angle: 24 deg by 60 ms, 33 by 80 (people 20 to 30 deg in 60 to 80 ms)
+  swing_fold_handover_deg: 20.0      # past this the knee's vertical lever at the sole is 0.42 sin 20 = 0.14 m/rad (0.03 at 4 deg)
+  swing_fold_blend_s: 0.04           # the knee task out and the foot's vertical row back over this (a sixth of the swing)
+  swing_fold_z_hold_s: 0.04          # the vertical row from full at lift-off to nothing over this (the floor lets go of the foot)
   # stepping (wbc_step.py): on here too; at M1's shoves the capture point stays >= 31 mm inside the trigger hull (measured at M2)
   step_enabled: true
   step_trigger_m: 0.01               # step when the capture point is this far outside the feet's hull shrunk by dcm_cop_margin_m, moving out

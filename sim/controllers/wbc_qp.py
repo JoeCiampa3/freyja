@@ -96,7 +96,7 @@ class WholeBodyQP:
         return rows, cols
 
     def solve(self, M, h, Jc, tasks, foot_eq, support, fz_max_scale=None, qdd_bounds=None, foot_min_load=None,
-              foot_max_load=None, fz_min_scale=None, passive_acc=None, mu_scale=None) -> dict:
+              foot_max_load=None, fz_min_scale=None, passive_acc=None, mu_scale=None, reg_t=None) -> dict:
         """M (nv, nv), h (nv): the dynamics. Jc (3 n_points, nv): the contact points' translation Jacobians, point i in rows 3i:3i+3.
         tasks: [(J (k, nv), b (k,), w)]. foot_eq: [(J (6, nv), b (6,))] per foot, None for a foot not held. support: (n_points,)
         bool. fz_max_scale: (n_points,) shares of fz_max (default 1); below 1 the per-point minimum fz_min falls with it too (an
@@ -107,8 +107,9 @@ class WholeBodyQP:
         0 on a rolling foot's toe points, which carry only what the toe's spring puts on them). passive_acc: (n_passive,) per passive
         joint nan (its torque is zero, the default) or the acceleration it is given instead, its torque then free (M2 session 3
         pass 5: a toe on its flexion limit, which the limit holds). mu_scale: (n_points,) each point's share of the friction
-        coefficient (default 1; M2 session 3 pass 6: a swing toe's tip is not a support). -> {"qdd", "f" (n_points, 3), "tau" (nv,),
-        "status"}."""
+        coefficient (default 1; M2 session 3 pass 6: a swing toe's tip is not a support). reg_t: (n_points,) extra cost weights on
+        each point's two tangential (scaled) forces (default none; M2 session 3 pass 9, kept in pass 10: a light foot is asked for
+        little friction). -> {"qdd", "f" (n_points, 3), "tau" (nv,), "status"}."""
         scale = np.ones(self.np_) if fz_max_scale is None else np.asarray(fz_max_scale, dtype=float)
         mins = None if fz_min_scale is None else np.asarray(fz_min_scale, dtype=float)
         nv, fs = self.nv, self.fs
@@ -120,6 +121,10 @@ class WholeBodyQP:
         for J, b, w in tasks:
             H[:nv, :nv] += w * (J.T @ J)
             g[:nv] -= w * (J.T @ b)
+        if reg_t is not None:
+            ii = nv + 3 * np.arange(self.np_)
+            H[ii, ii] += np.asarray(reg_t, dtype=float)
+            H[ii + 1, ii + 1] += np.asarray(reg_t, dtype=float)
         H *= 2.0
         g *= 2.0
         # dynamics
