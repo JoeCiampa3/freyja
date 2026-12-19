@@ -29,6 +29,13 @@
     "counted": 0,
     "held_out_seed": "72fffac9",
     "passed": 1
+   },
+   {
+    "attempt": 5,
+    "commit": "4a4f5e8543cbcb0f87a684402e09a15dd4b3b7ae",
+    "counted": 0,
+    "held_out_seed": "4a4f5e85",
+    "passed": 1
    }
   ],
   "max": 5
@@ -7425,7 +7432,7 @@
   "passed": 1,
   "timestep_s": 0.000125
  },
- "held_out_seed": "72fffac9",
+ "held_out_seed": "4a4f5e85",
  "inputs": {
   "controllers": {
    "sim/controllers/pd_hold.py": "19f11364205a3486",
@@ -7634,5 +7641,5 @@
  },
  "passed": 1,
  "schema": "proto-result/1",
- "wall_s_per_simulated_s": 0.6697166
+ "wall_s_per_simulated_s": 0.7119298
 }
