@@ -165,6 +165,22 @@ params:
   step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
   step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
   step_load_floor: 0.2
+  # M3 pass 1: walking (wbc_walk.py), started by a forward speed command; with a zero command none of this is used. The timing is
+  # the human line of sim/benchmarks/walk_spatiotemporal.json (the mean of the 17 subjects' per-subject straight lines, Hof-scaled)
+  walk_leg_m: 0.8062                 # Freyja's hip-to-ankle leg, the scaling length of that file (freyja.leg_hip_ankle_m)
+  walk_step_line: [0.2805, 1.0726]   # step length / leg = a + b v / sqrt(g leg): 0.38 m and 79.0 steps/min at 0.5 m/s
+  walk_double_support_line: [0.4133, -0.4203]   # double support share of the stride = c + d v / sqrt(g leg): 0.339 at 0.5 m/s
+  walk_line_min_speed_mps: 0.48      # below this the step time is held at the line's value here (0.78 s): the bottom of the subjects' pooled speed range (v^ 0.170, the file's extrapolation.pooled_v_hat_range); the line is not data below it
+  walk_preview_steps: 3              # footsteps planned ahead of the stance foot (the reference's backward recursion starts at the last)
+  walk_start_shift_s: 0.5            # from standing: the weight shift onto the first stance foot before its unload
+  walk_shift_min_s: 0.05             # the double support's weight shift lasts at least this
+  walk_first_swing: left             # the first step's foot
+  walk_w_com_xy: 100.0               # while walking, the balance law's weight in the QP (w_com_xy otherwise): at 10 the QP left the law's
+                                     # centre of pressure 60 mm behind in double support and she fell; BY TRIAL: 100 walked 0.35 m/s on all
+                                     # 3 seeds; 300 walked 0.39 on seeds 0 and 2 and fell on seed 1 (15.4 s); 1000 fell on seed 0
+  walk_swing_fold_s: 0.2             # a walking step's knee fold (swing_fold_s for a catch step): scaled by the swing's length (0.50 s
+                                     # against 0.25 s); measured 0.1 / 0.2 / 0.3: 0.352 / 0.349 / 0.345 m/s, peak torque 0.94 / 0.40 / 0.41 of the ceiling
+  walk_preswing: false               # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

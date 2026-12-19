@@ -158,6 +158,18 @@ params:
   step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
   step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
   step_load_floor: 0.2
+  # M3 pass 1: walking (wbc_walk.py), started by a forward speed command; never at this gate (step.yaml says why each value)
+  walk_leg_m: 0.8062
+  walk_step_line: [0.2805, 1.0726]
+  walk_double_support_line: [0.4133, -0.4203]
+  walk_line_min_speed_mps: 0.48
+  walk_preview_steps: 3
+  walk_start_shift_s: 0.5
+  walk_shift_min_s: 0.05
+  walk_first_swing: left
+  walk_w_com_xy: 100.0
+  walk_swing_fold_s: 0.2
+  walk_preswing: false
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

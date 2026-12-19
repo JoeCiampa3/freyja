@@ -1,0 +1,187 @@
+# Gate M3 (walk at 0.5 m/s): the same controller, version and parameters as stand.yaml (M1) and step.yaml (M2); a test
+# (tests/test_proto_step.py) holds the three parameter sets equal except the differences it lists, and today it lists none. The
+# walk is sim/controllers/wbc_walk.py (its parameters are the walk_* keys below; step.yaml explains each), driving the stepping
+# machinery of sim/controllers/wbc_step.py. The command (stand, ramp, distance, stop) is gates.yaml's (gates.walk-0p5); the
+# controller sees only the command's present value.
+name: walk-0p5
+controller: {name: wbc, version: "2"}
+# Where she stands: the CoM over the middle of the soles (the solved lean puts it 33 mm in front of the ankle, which is the sole
+# centre at the design stance), so the capture point has about 95 mm of sole to move into front and back.
+pose: {com_x_rel_ankle_m: 0.033}
+params:
+  rate_hz: 500.0                     # control rate; 8 simulation steps of 0.25 ms per update, torque held between
+  # where over her feet she stands: the CoM over the midpoint of the two sole centres, plus these
+  stand_com_forward_m: 0.0
+  stand_com_left_m: 0.0
+  posture_offset_deg: {}             # added to the first observed joint angle to give each hinge's posture target
+  # capture-point (DCM) law
+  dcm_gain_per_s: 1.5                # xi' = -k (xi - xi_ref)
+  dcm_cop_margin_m: 0.025            # the desired centre of pressure is clipped into the soles' hull shrunk by this
+  dcm_clip_along_ray: true           # ... cut back along the line from the capture point, not to the nearest point (keeps its direction)
+  stand_return_speed_mps: 0.1        # after a touchdown the standing aim starts at the clipped capture point and moves home at this speed
+  stand_aim_feedforward: true        # M2 session 3 pass 11: ... and the law is fed that walk's rate (no lag of speed / dcm_gain_per_s = 67 mm)
+  stand_split_deepest: true          # pass 11: home in a stance on a ball is the point between the feet deepest in the step-trigger hull
+  stand_centre_ki_per_s: 1.0         # after a step: the aim gains the integral of (aim - capture point) at this rate (slower than dcm_gain_per_s) ...
+  stand_centre_max_m: 0.03           # ... held to this length (twice the 15 mm gap measured in a split stance)
+  # contact model of the QP
+  contact_inset_m: 0.015             # contact points at the sole corners moved this far inward: the centre of pressure stays inside
+  contact_front_inset_m: 0.024       # more at the front: the passive toe, which the QP does not model, carries load there too
+  contact_single_inset_m: 0.025      # a foot carrying her alone: at least this on every side (the loaded foot does not roll onto an edge)
+  support_min_share: 0.06            # in double support each foot carries at least this share of her weight (balance law and QP)
+  support_unload_tau_s: 0.05         # a support foot's planned load falls no faster than exponentially with this time constant
+  torque_load_full_share: 0.8        # torque scaled by the floor's sensed load up to this share of body weight (0: off)
+  friction_mu: 0.6                   # the floor's is 1.0; the QP uses less
+  friction_use_reg: 0.01             # M2 session 3 pass 9: each point's tangential force weighed by this over its foot's planned share (a light
+                                     # foot is asked for little friction); of two values tried on push-000-1p00 seed 2, 0.1 fell, 0.01 kept it
+  fz_min_n: 6.0
+  fz_max_n: 800.0
+  foot_kd_per_s: 20.0                # a support foot's commanded acceleration damps its velocity at this rate
+  foot_level_kp_per_s2: 400.0        # and turns it back toward flat at this rate per radian of tilt (a light foot rocks on its corners)
+  joint_limit_margin_deg: 1.5        # each actuated joint kept this far inside its range (velocity damper in the QP) ... (M2 pass 5: 0.25 -> 1.5, ankle_pdflex overshot the plan by 1.5 deg on a loaded stance foot)
+  joint_limit_horizon_s: 0.08        # ... looking this far ahead
+  joint_limit_acc_max: 200.0         # rad/s^2: the most the damper asks back toward the range (a joint outside it stays feasible)
+  # the stance (M2 session 2, after Griffin, Bertrand and Pratt, ICRA 2018): near-straight knees held by a joint-space task (the
+  # privileged knee angle), no centre-of-mass height task; a support leg that must shorten gets a bent knee target instead
+  stand_knee_deg: 3.0                # the privileged knee angle (flexion); hip and ankle flexion share the bend (pelvis attitude, feet flat)
+  stand_ramp_s: 1.0                  # the stance (posture and knee targets) ramped in over this from the first observation
+  hip_height_omega_per_s: 15.0       # the hips' height goal (the reach of the most stretched support leg) is followed smoothly ...
+  hip_height_acc_mps2: 3.0           # ... (critically damped, this frequency), accelerating at most this either way
+  knee_kp: 100.0                     # the knee task, 1/s^2 and 1/s
+  knee_kd: 20.0
+  toe_off_behind_m: 0.12             # a support foot whose ankle is this far behind its hip rolls on its ball (heel lifted) ...
+  toe_off_release_m: 0.07            # ... until it is less than this behind
+  toe_off_xi_ahead_m: 0.20           # ... and only while the capture point is this far ahead of its front edge (then while ahead at all): push-off, not a held stagger
+  toe_off_trailing_after_step: true  # pass 14: after a step the foot that did not land rolls while the capture point is ahead of it at all (no 0.20 gate)
+  toe_off_pitch_deg: 20.0            # the hip-to-ball reach of a rolling foot is taken at this heel-up pitch
+  toe_contact_inset_m: 0.008         # a rolling foot stands on its toe box: contact points this far in from each of its edges
+  step_toe_unload_s: 0.12            # a foot on its ball unloads over this (a flat foot in step_unload_s) ...
+  step_heel_down_kp_per_s2: 150.0    # ... while its heel is brought down about its front edge at this rate per radian of pitch
+  foot_anchor_kp_per_s2: 100.0       # a rolling foot's front edge is pulled back to where it began to roll at this rate per metre
+  step_square_max_fore_aft_m: 0.30   # no squaring step after a capture step that lands further than this ahead of the other foot (split stance)
+  step_square_hold_margin_m: 0.045   # a squaring step needs the landed foot to hold the capture point with its sole shrunk by this (single-support side inset 0.035 + 0.01)
+  step_contain_margin_m: 0.04        # a squaring or later step leaves the capture point predicted at touchdown this far inside the two feet's hull (prediction error measured 0.05 m)
+  contact_single_side_inset_m: 0.035 # a foot carrying her alone: its contact points at least this far in from its sides (roll)
+  support_heavy_share: 0.88          # ... and the foot that landed last, standing, planned at least this share of her weight (1 - 2 x support_min_share; pass 9)
+  # task gains (accelerations, 1/s^2 and 1/s) and weights
+  pelvis_kp: 200.0
+  pelvis_kd: 28.0
+  thorax_kp: 200.0
+  thorax_kd: 28.0
+  posture_kp: 60.0
+  posture_kd: 15.0
+  w_com_xy: 10.0
+  w_knee: 1.0
+  w_pelvis: 1.0
+  swing_pelvis_soft_w: 0.1           # M2 session 3 pass 10: from a lift-off, w_pelvis times this, back to full over swing_pelvis_soft_s: the trunk
+  swing_pelvis_soft_s: 0.02          # takes part of the fold's hip reaction (the fold's onset 10-20 ms; the floor's 0.02 s); first choices, one value each
+  w_thorax: 1.0
+  w_posture: 0.05
+  w_swing_foot: 30.0                 # the swing foot's position and orientation task (a foot not in support)
+  swing_kp: 400.0                    # swing foot tracking, 1/s^2 and 1/s (position and flat orientation)
+  swing_kd: 40.0
+  swing_rot_kp: 1600.0               # stiff: a lifting foot leaves level (the passive toe drags it heel-up otherwise)
+  swing_rot_kd: 80.0
+  # M2 session 3: the swing knee bends first (wbc_step.swing_knee_target): a straight leg cannot raise its foot by flexing and the
+  # QP lifted her whole body instead (push-000-1p00: stance foot's planned centre of pressure front corner to heel, 134 mm)
+  # Pass 5: from the unload's start the knee follows the human curve (wbc_step.swing_knee_profile): memo 131, 0.5 m/s (the speed
+  # nearest a capture step), all 17 subjects, scaled mean curve, flexion over its straightest stance point (11.6 deg) at these
+  # stride phases from heel lift to heel strike; the heel-lift-to-toe-off part mapped onto the pre-swing, toe-off-to-heel-strike
+  # onto the swing
+  swing_knee_curve_phase: [0.49, 0.52, 0.55, 0.58, 0.61, 0.64, 0.67, 0.70, 0.73, 0.76, 0.79, 0.82, 0.85, 0.88, 0.91, 0.94, 0.97, 1.0]
+  swing_knee_curve_deg: [1.2, 2.9, 5.8, 10.5, 17.5, 26.3, 35.3, 42.4, 46.0, 45.4, 41.2, 34.2, 25.4, 16.2, 8.0, 2.5, 0.8, 1.6]
+  swing_knee_heel_lift_phase: 0.49   # memo 131, 0.5 m/s: heel lift (10 mm) ...
+  swing_knee_toe_off_phase: 0.664    # ... and toe-off
+  swing_knee_ref_step_m: 0.376       # the curve's amplitude scales with the step's length over the human step at 0.5 m/s (0.5 / (79.74 / 60), memo 128) ...
+  swing_knee_scale_min: 0.5          # ... at least half of it (a short squaring step still lifts its foot on a bent knee), at most all of it
+  swing_knee_land_deg: 10.0          # after its peak the target never goes below this: the middle of the 5 to 15 deg landing knee Joe asked for
+  swing_knee_release_from: 0.8       # the knee task at full weight until this share of the swing (the curve is back near straight by 0.79) ...
+  swing_knee_release_share: 0.95     # ... and released by this share (the foot task lands the foot)
+  swing_knee_kp: 200.0               # 1/s^2 and 1/s, critically damped (kd = 2 sqrt(kp)), the pelvis task's bandwidth
+  swing_knee_kd: 28.0
+  w_swing_knee: 2.0                  # below w_swing_foot x (shank 0.42 m)^2 = 5.3: the knee leads, the foot's placement wins
+  # M2 session 3 pass 8: a catch step (pre-swing off, Joe 2026-12-18) lifts fast on a bent knee. The curve above is the pre-swing's;
+  # off, the knee folds from lift-off (wbc_step.swing_fold_knee) while the swing foot task gives up its vertical row (a straight
+  # leg raises its foot only by lifting the body), then hands the swing back to the foot task (wbc.py, _swing_fold)
+  swing_fold_knee_deg: 35.0          # the fold's angle: above the 25 deg swing peak asked, below memo 131's 46 deg at toe-off; at 35 deg
+                                     # the foot under the hip rises 2 x 0.42 x (1 - cos 17.5 deg) = 39 mm, step_clearance_m
+  swing_fold_s: 0.10                 # quintic from the lift-off angle: 24 deg by 60 ms, 33 by 80 (people 20 to 30 deg in 60 to 80 ms)
+  swing_fold_handover_deg: 20.0      # past this the knee's vertical lever at the sole is 0.42 sin 20 = 0.14 m/rad (0.03 at 4 deg)
+  swing_fold_blend_s: 0.04           # the knee task out and the foot's vertical row back over this (a sixth of the swing)
+  swing_fold_z_hold_s: 0.04          # the vertical row from full at lift-off to nothing over this (the floor lets go of the foot)
+  # stepping (wbc_step.py): on here too; at M1's shoves the capture point stays >= 31 mm inside the trigger hull (measured at M2)
+  step_enabled: true
+  step_trigger_m: 0.01               # step when the capture point is this far outside the feet's hull shrunk by dcm_cop_margin_m, moving out
+  step_share_trigger_m: 0.005        # or when it is this far outside the min-share hull (support_min_share), moving out
+  step_square_speed_mps: 0.15        # after a step, the light foot is put back under the hip only once the CoM is slower than this
+  step_choice_tie_m: 0.01           # landing spots this close in clipping are a tie: the foot further from the capture point steps
+  step_max: 3                        # the controller's own cap on steps after a disturbance
+  step_min_double_support_s: 0.15    # after a touchdown, the landed foot does not step again for this long (a contact episode) ...
+  step_other_foot_after_s: 0.05      # ... and the other foot not for this long (a second capture step may be needed at once)
+  step_unload_s: 0.03                # the swing foot's force ceiling ramps to zero over this before lift-off
+  step_unload_linear: true           # ... and its total planned load falls linearly from its load at the start to zero at lift-off
+  step_unload_max_s: 0.05            # it lifts once the floor carries less than step_liftoff_n of it, at the latest after this
+  # M2 session 3 pass 5: the pre-swing. The unloading foot rolls on its ball (front edge held, its pitch free, the toe box a
+  # contact) while its knee follows the profile above, so the heel rises as the knee bends; at its end the foot lifts, its bent
+  # toe still pressing its tip on the floor until the toe is back on its limit (wbc.py, _toe_states)
+  step_preswing: false               # built but off (pass 5): on, the published cases fell in all 18 stepping runs (30/48); off, 48/48
+  step_preswing_share: 0.52          # the pre-swing's duration over the swing's (step_swing_s): memo 131, 0.5 m/s, (0.664 - 0.490) / (1 - 0.664)
+  step_preswing_min_bw: 0.1          # the pre-swing foot keeps this share of her weight until it lifts: twice the gate's 0.05 contact line (the floor's ripple in the roll was about 20 N)
+  toe_lock_deg: 1.5                 # a toe within this of its flexion limit is held there in the plan (the flat loaded toe sits 0.7 to 0.8 deg off it, measured)
+  toe_tip_clear_m: 0.015             # the swing foot's toe tip (toe on its limit) and heel kept this far above the floor while the knee leads (people: about 13 mm, Winter)
+  # M2 session 3 pass 6: a swing toe still pressing its tip on the floor after lift-off (the tip state) is planned on the toe box's
+  # bottom front corners, where the floor's contacts were in every sample (67.0 mm from the hinge, 50 mm out; 8 mm in, the plan's
+  # tip force was 67/59 too large and the hinge never rose: push-000-1p00 seed 0, pre-swing on), with little friction (not a support)
+  toe_tip_contact_inset_m: 0.0
+  toe_tip_mu_share: 0.1              # of friction_mu: a first choice, not tuned (one value tried); the plan used the cone's edge, 0.85
+  step_swing_s: 0.25                 # planned lift-off to touchdown
+  step_clearance_m: 0.04             # the swing sole's height above the higher of its two ends at mid-swing
+  step_horizontal_start_share: 0.15  # the horizontal motion starts at this share of the swing (lift first, then move) ...
+  step_horizontal_share: 0.85        # ... and ends at this share; the last part only descends
+  step_lift_acc_mps2: 0.0            # the swing foot's upward acceleration at lift-off; was 30: a near-straight leg can only meet it by lifting the body, which threw the stance CoP 135 mm to the heel (M2 session 3)
+  step_touchdown_depth_m: 0.003      # the swing ends this far below the floor, at rest, so contact comes slowly and surely
+  step_touchdown_speed_mps: 0.1      # past the planned end, the foot keeps descending at this speed until the floor is felt
+  step_liftoff_n: 45.0               # an unloading foot the floor carries less than this lifts at once (above the 31.9 N contact line: the line is crossed during the lift)
+  step_touchdown_n: 50.0             # touchdown: the swing foot's sensed floor force above this (above the lift-off threshold) ...
+  step_touchdown_after: 0.5          # ... after this share of the swing
+  step_retarget_until: 0.6           # the landing spot is predicted again every update until this share of the swing
+  step_capture_offset_m: 0.02        # the landing sole's centre this far beyond the predicted capture point for a step ahead ...
+  step_capture_offset_back_m: 0.07   # ... this far for a step back (xi runs on during a backward swing; at most hx - dcm_cop_margin_m) ...
+  step_capture_lateral_m: 0.04       # ... and this far further out to the swing foot's side (stance foot's frame)
+  # M2 pass 5: the three above are only the fallback; the controller places the sole along the capture point's velocity at
+  # touchdown (wbc_step.capture_offset), step_capture_offset_m the least offset
+  step_capture_lead_s: 0.06          # offset = this x the capture point's speed (it runs on while the landed foot takes the load) ...
+  step_capture_max_along_m: 0.07     # ... cut back along its direction to this fore-aft (hx - dcm_cop_margin_m) ...
+  step_capture_max_side_m: 0.04      # ... and this sideways (inside the 0.05 half width)
+  step_capture_lateral_min_m: 0.04   # ... but at least this out to the swing foot's side (the sideways drift the prediction misses)
+  step_square_after_capture: true    # after a capture step the landed foot takes her once it holds xi; the trailing foot comes beside it
+  step_height_drop_max_m: 0.06       # the height cap lowers the hips by at most this below the stance height
+  step_stance_max_bw: 1.2            # while the swing foot unloads and swings the stance foot plans at most this share of her weight
+  step_stance_reach_m: 0.22          # a step only onto a stance foot whose shrunk sole is within this of the capture point ...
+  step_capture_tolerance_m: 0.12     # ... and only if the reach box clips its landing spot by at most this
+  step_reach_forward_m: 0.45         # landing spot limits in the stance foot's frame (sole centre to sole centre)
+  step_reach_back_m: 0.35
+  step_width_min_m: 0.15             # sideways, to the swing foot's own side: soles 0.10 m wide never overlap or cross
+  step_width_max_m: 0.40
+  step_reach_m: 0.45                 # and at most this from the stance sole's centre (the legs' reach), shortened along the foot first
+  step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
+  step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
+  step_load_floor: 0.2
+  # M3 pass 1: walking (wbc_walk.py), started by a forward speed command (step.yaml says why each value)
+  walk_leg_m: 0.8062
+  walk_step_line: [0.2805, 1.0726]
+  walk_double_support_line: [0.4133, -0.4203]
+  walk_line_min_speed_mps: 0.48
+  walk_preview_steps: 3
+  walk_start_shift_s: 0.5
+  walk_shift_min_s: 0.05
+  walk_first_swing: left
+  walk_w_com_xy: 100.0
+  walk_swing_fold_s: 0.2
+  walk_preswing: false
+  reg_qdd: 1.0e-6
+  reg_force: 1.0e-4                  # on forces scaled by body weight / 8
+  osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}
+  # torque ceilings: gates.yaml common.torque_sanity_nm (the brief lets the controller know them), used to this share
+  torque_limit_use: 0.98
+  torque_limit_nm: {hip_fe: 277, hip_aa: 245, hip_ier: 114, knee: 317, ankle_pdflex: 363, ankle_ie: 225, lsj_fe: 285, lsj_lat: 131,
+                    lsj_ax: 34, shoulder_fe: 37, shoulder_aa: 37, shoulder_ier: 37, elbow: 13}

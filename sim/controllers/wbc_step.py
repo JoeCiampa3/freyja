@@ -387,6 +387,12 @@ class Stepper:
         self.sole_centre = None        # {side: the true sole centre (3,)}, set by the controller each update (_start)
         self.rolling = {}              # {side: whether the foot rolls on its ball}, set by the controller each update
         self.T_unload = float(p.get("step_unload_s", 0.0))   # the current unload's duration (begin_unload)
+        # M3 pass 1: the walk's planner (wbc_walk.Walker), set by the controller. While it is active it decides when to step and
+        # with which foot (step_due), where to land (landing) and how long the swing takes (swing_s); inactive, nothing changes
+        self.planner = None
+
+    def walking(self) -> bool:
+        return self.planner is not None and bool(self.planner.active)
 
     # -------------------------------------------------------------- what the QP does with each foot
     def support(self) -> dict:
@@ -459,6 +465,8 @@ class Stepper:
     # -------------------------------------------------------------- the phases
     def _remaining_s(self, t) -> float:
         T_u, T_s = self.T_unload, float(self.p["step_swing_s"])
+        if self.walking():
+            T_s = max(T_s, float(self.planner.swing_s()))
         if self.state == "unload":
             return max(0.0, T_u - (t - self.t_phase)) + T_s
         return max(0.0, self.T_swing - (t - self.t_phase))
@@ -469,6 +477,11 @@ class Stepper:
         swing = swing or self.swing
         st = "left" if swing == "right" else "right"
         c, R = feet[st][0], feet[st][1]
+        if self.walking() and swing == self.swing:
+            # M3 pass 1: a walking step lands where the walk's plan puts it, adjusted from the measured capture point
+            centres = {s: np.asarray(feet[s][0], dtype=float)[:2] for s in SIDES}
+            self.held = False
+            return self.planner.landing(t, self, xi, omega, centres, _heading2(R))
         hull = self.hull_of(feet_points(feet, (st,), margin_m))
         cop = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
         T = self._remaining_s(t) if self.state in ("unload", "swing") else self.unload_s() + float(self.p["step_swing_s"])
@@ -610,7 +623,8 @@ class Stepper:
     @property
     def preswing(self) -> bool:
         """Whether an unload is a pre-swing (M2 session 3 pass 5): the heel rises and the foot rolls over its ball and toe."""
-        return bool(self.p.get("step_preswing", False))
+        # M3 pass 1: and every walking step with walk_preswing (Joe: the heel-roll pre-swing is for walking)
+        return bool(self.p.get("step_preswing", False)) or (self.walking() and bool(self.p.get("walk_preswing", False)))
 
     def unload_s(self, rolling=False) -> float:
         """An unload's duration: with step_preswing, step_preswing_share of the swing's planned step_swing_s (memo 131, 0.5 m/s: heel
@@ -618,14 +632,16 @@ class Stepper:
         one."""
         p = self.p
         if self.preswing:
-            return float(p["step_preswing_share"]) * float(p["step_swing_s"])
+            # M3 pass 1: a walking step's pre-swing is the share of its own swing (the walk's single support)
+            T_s = max(float(p["step_swing_s"]), float(self.planner.swing_s())) if self.walking() else float(p["step_swing_s"])
+            return float(p["step_preswing_share"]) * T_s
         return float(p["step_toe_unload_s"]) if rolling else float(p["step_unload_s"])
 
     def begin_swing(self, t, side, start, target_xy, floor_z):
         """Lift the foot: a swing from its sole centre `start` (3,) to target_xy at floor_z minus step_touchdown_depth_m."""
         p = self.p
         end = np.array([target_xy[0], target_xy[1], float(floor_z) - float(p["step_touchdown_depth_m"])])
-        self.T_swing = swing_duration(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]), p)
+        self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
                                     horizontal_start_share=float(p["step_horizontal_start_share"]),
@@ -642,16 +658,32 @@ class Stepper:
             return
         end = self.traj.target
         p = self.p
-        self.T_swing = swing_duration(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]), p)
+        self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
                                     horizontal_start_share=float(p["step_horizontal_start_share"]),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
         self.t_phase = float(t)
 
+    def _swing_time(self, distance_m) -> float:
+        """swing_duration, and while walking at least the walk's single support (M3 pass 1)."""
+        T = swing_duration(distance_m, self.p)
+        return max(T, float(self.planner.swing_s())) if self.walking() else T
+
     def touchdown(self, t):
         self.events.append((float(t), "touchdown", self.swing))
         self.landed, self.t_touchdown = self.swing, float(t)
+        if self.walking():
+            # M3 pass 1: a walking step is no capture step (nothing to square); the walk's last step hands back to standing as
+            # after one step (the reactive stepping keeps step_max - 1 steps for what follows)
+            self.square_pending, self.squaring = None, False
+            self.state, self.swing, self.traj = "stand", None, None
+            self.steps += 1
+            self.planner.touched(t, self)
+            if not self.planner.active:
+                self.steps = 1
+                self.out_prev = self.cop_prev = math.inf
+            return
         # a capture step (not a put-back): the recovery finishes on the landed foot and the trailing foot is brought beside it
         # (a squaring step never is one, whatever the capture point did during its swing: M2 session 2 pass 2)
         capture = not self.held and not self.squaring
@@ -676,6 +708,12 @@ class Stepper:
         t = float(t)
         if self.state == "stand":
             if not self.enabled:
+                return
+            if self.walking():
+                # M3 pass 1: the walk's plan says when to step and with which foot
+                side = self.planner.step_due(t, self)
+                if side is not None:
+                    self.begin_unload(t, side)
                 return
             out, prev = self.needs_step(xi, feet, margin_m), self.out_prev
             self.out_prev = out

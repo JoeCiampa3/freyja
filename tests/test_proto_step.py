@@ -485,6 +485,15 @@ def test_stand_and_step_run_the_same_controller_version_with_the_same_parameters
     assert STAND["params"]["step_enabled"] is True
 
 
+def test_the_walk_runs_the_same_controller_version_with_the_same_parameters_as_stand_and_step():
+    # M3 pass 1: one controller and one parameter set for standing, stepping and walking (the walk_* keys in all three files)
+    walk = proto.load_scenario("walk-0p5")
+    assert walk["controller"] == STEP["controller"] and walk["pose"] == STEP["pose"]
+    diff = {k for k in set(walk["params"]) | set(STEP["params"]) if walk["params"].get(k) != STEP["params"].get(k)}
+    assert diff <= ALLOWED_DIFFERENCES, diff
+    assert any(k.startswith("walk_") for k in STEP["params"])
+
+
 # ------------------------------------------------------------------------------ short runs through the harness
 
 def _run(milestone, case_id, scn, seed=0, onset=1.5, duration=None):

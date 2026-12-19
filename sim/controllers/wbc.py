@@ -68,6 +68,7 @@ wbc_model = _helper("wbc_model")
 wbc_balance = _helper("wbc_balance")
 wbc_qp = _helper("wbc_qp")
 wbc_step = _helper("wbc_step")
+wbc_walk = _helper("wbc_walk")
 SIDES = wbc_model.SIDES
 LEG = ("hip_fe", "hip_aa", "hip_ier", "knee", "ankle_pdflex", "ankle_ie")
 ANKLE = ("ankle_pdflex", "ankle_ie")
@@ -130,6 +131,10 @@ class Controller:
                                      osqp_settings=dict(p.get("osqp", {})), passive_dofs=r.passive_dofs)
         self.balance = wbc_balance.DCMBalance(p, r.g)
         self.stepper = wbc_step.Stepper(p, wbc_balance.convex_hull, wbc_balance.clip_to_polygon)
+        # M3 pass 1: the walk's planner (wbc_walk.py); it starts only on a forward speed command
+        self.walker = wbc_walk.Walker(p, self.rate_hz, wbc_step.clip_reach)
+        self.stepper.planner = self.walker
+        self._sagittal_leg = np.array([_base(n) in ("hip_fe", "knee", "ankle_pdflex") for n in r.hinge_names])
         self.leg = {s: np.array([_base(n) in LEG and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
         self.ankle = {s: np.array([_base(n) in ANKLE and n.endswith("_" + s) for n in r.actuated]) for s in SIDES}
         self.held = {"body": False, "right": False, "left": False, "touchdown": -math.inf}   # _load_scale's latches
@@ -440,6 +445,9 @@ class Controller:
             self._fold = {"key": key, "k0": qk, "t_hand": None}
         F = self._fold
         tau = t - st.t_lift
+        if st.walking():
+            # M3 pass 1: a walking step folds over walk_swing_fold_s (its swing is about twice a catch step's)
+            p = {**p, "swing_fold_s": float(p["walk_swing_fold_s"])}
         k, dk, ddk = wbc_step.swing_fold_knee(tau, F["k0"], p)
         if F["t_hand"] is None and (qk >= math.radians(float(p["swing_fold_handover_deg"])) or tau >= float(p["swing_fold_s"])):
             F["t_hand"] = t
@@ -615,6 +623,9 @@ class Controller:
         fz_st = dict(fz)
         if st.state == "swing" and self._tip.get(st.swing):
             fz_st[st.swing] = max(0.0, float(fz[st.swing]) - self._tip_spring_n(st.swing))
+        if st.planner is not None:
+            # M3 pass 1: the walk's reference path and start/stop (nothing happens while the command is zero)
+            st.planner.update(t, obs.get("command"), st, frames, ref["com"][:2])
         st.update(t, xi, w, feet, fz_st, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])), com_xy=com[:2])
         if st.state == "swing":
             if self.toe[st.swing]:
@@ -895,7 +906,11 @@ class Controller:
         # centre of mass: the capture-point law horizontally (at the stand point, or the stance foot while stepping). No height
         # task (M2 session 2): the hips go where the legs at their knee targets put them
         a_xy = self._balance_acc(t, com, vcom, feet, frames, margin, ceiling)
-        tasks.append(("com_xy", Jcom[:2], a_xy, float(p["w_com_xy"])))
+        # M3 pass 1: while walking the law's weight is walk_w_com_xy: at w_com_xy the QP left the law's centre of pressure 60 mm
+        # behind in double support (com_xy residual 0.67 m/s^2 against the knee, pelvis and posture tasks) and the capture point
+        # fell behind the plan's until she stepped backwards
+        w_cxy = float(p["walk_w_com_xy"]) if st.walking() else float(p["w_com_xy"])
+        tasks.append(("com_xy", Jcom[:2], a_xy, w_cxy))
         # the hips' height goal: the most the support legs reach at the privileged knee angle (and, while stepping, at the planned
         # touchdown), at most step_height_drop_max_m below the stance's, followed smoothly; while stepping only ever led down
         z_hip = ref["hip_z"]
@@ -971,6 +986,12 @@ class Controller:
         dq = ref["stance"]["dq"]
         a_q = (dds * dq + float(p["posture_kp"]) * (ref["q"] + s * dq - r.qpos[r.hinge_qadr])
                + float(p["posture_kd"]) * (ds * dq - qd[r.hinge_dofs]))
+        if st.walking():
+            # M3 pass 1: while walking the legs' sagittal joints (hip and ankle flexion, knee) are only damped by the posture task:
+            # pulled to the standing angles (posture_kp) they asked 17 rad/s^2 in double support and 50 to 100 after lift-off, and
+            # the QP gave up the balance law for them (its centre of pressure 70 mm ahead of the law's, com_xy residual 0.65 m/s^2)
+            sag = self._sagittal_leg
+            a_q[sag] = -float(p["posture_kd"]) * qd[r.hinge_dofs[sag]]
         tasks.append(("posture", S, a_q[own], float(p["w_posture"])))
         ts = time.perf_counter()
         res = self.qp.solve(r.M, r.h, Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(),
@@ -1042,7 +1063,7 @@ class Controller:
         with the front knee at 11.6 degrees (push-180-1p00 seed 0). Zero before any step and whenever she is stepping."""
         st, p = self.stepper, self.p
         ki, cap = float(p.get("stand_centre_ki_per_s", 0.0)), float(p.get("stand_centre_max_m", 0.0))
-        if ki <= 0.0 or st.steps == 0 or st.state != "stand" or st.square_pending is not None:
+        if ki <= 0.0 or st.steps == 0 or st.state != "stand" or st.square_pending is not None or st.walking():
             self.centre_i = np.zeros(2)
             return
         self.centre_i = self.centre_i + ki * (np.asarray(self.ref["aim"], dtype=float)[:2] - np.asarray(xi, dtype=float)[:2]) / self.rate_hz
@@ -1069,6 +1090,14 @@ class Controller:
             a = bal(com, vcom, np.array([*frames[side][0][:2], 0.0]), hull, floor)
             return a, dict(bal.last)
 
+        if st.walking():
+            # M3 pass 1: the walk's capture-point reference and its rate (wbc_walk.Walker.reference) over the feet in support
+            if st.state != "stand":
+                self._stance_foot = st.stance()
+            centres = {s: np.asarray(feet[s][0], dtype=float)[:2] for s in SIDES}
+            w_ = bal.omega(com[2] - floor)
+            xr, xv = self.walker.reference(t, st, centres, w_, com[:2] + vcom[:2] / w_)
+            return bal(com, vcom, np.array([*xr, 0.0]), st.balance_hull(feet, margin), floor, xi_ref_vel=xv)
         if st.state == "swing":
             self._stance_foot = st.stance()
             return on(st.stance())[0]
