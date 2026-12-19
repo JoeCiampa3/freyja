@@ -9,11 +9,12 @@ links: [adr-0021, adr-0022, adr-0024]
 This record closes rm.v1-spine-pivot-plan. It fixes the article for the first physical spine test: one level, L4/5, of the round 3 column (dg-007, memo 124, `experiments/dg-007-spine-column-r3/package/spine-design-spec.md`, cited below as "spec"). It also fixes the tests run on that article, with each test's method, instrument and pass threshold. As with adr-0022, the thresholds are written before any part exists, so they cannot be tuned to what the part happens to do.
 
 State of play, 2026-12-18:
-- Joe accepted the round 3 column for V1 (2026-12-16 to 2026-12-18): a rigid T1 to T8 block with one twist joint at T8/9 (a pulled lever in `docs/levers.md`), and below it nine pivot levels, each an aluminium dome in a PET-P cup. The first prototype has no sharing springs, and plate tabs are kept for adding them later.
+- Joe accepted the round 3 column for V1 (2026-12-16 to 2026-12-18): a rigid T1 to T8 block with one twist joint at T8/9 (a pulled lever in `docs/levers.md`), and below it nine pivot levels, each an aluminium dome in a PET-P cup. The first prototype and this test have no sharing springs, and plate tabs are kept for adding them later. The final spine gets springs or something analogous, tested in the full-spine mockup (Joe, 2026-12-18).
+- This test is a proof of concept for the joint, not for the column. It settles what every level shares and what is most likely to fail: the cup on bare aluminium (friction, creep, wear), one level held by its tendons (lost motion, stiffness, preload hold), the stops and the twist pads. How the column shares a bend between levels, its curve, the routing over nine levels and the column preload are for the complete spine bench (rm.v1-spine-bench), with its own plan, once this passes.
 - Joe wants parts made and tested now. The spine is the first candidate because its volume is fixed whatever the body plan.
 - The pivot is untested. Its friction, creep and wear figures come from maker summaries against a steel counterface, not anodised or bare aluminium (spec 4.2, C49, C70).
 - The column preload of 940.9 / 1400 / 300 N was searched for a column with the stiffness ring, which does not fit. No preload has been searched for the column without it (spec 6, open item 3).
-- Round 3's own test plan (`package/test-plan.md`, Stage 1) tested one pivot with a spring unit at L3/4. Joe has since chosen no springs, so that stage is replaced here.
+- Round 3's own test plan (`package/test-plan.md`, Stage 1) tested one pivot with a spring unit at L3/4. Joe has since left springs out of the first prototype and this test, so that stage is replaced here.
 - A rig is not a functional part (adr-0021 D1), so the article may be cut before the DMC2 is qualified. Every number from a part cut before adr-0022 T0 to T4 pass is provisional, and the confirming runs are repeated on qualified parts.
 
 Tags as in adr-0022: [design] is a value chosen here; [source: ...] is carried from a named file; [derived: ...] is computed from named inputs, with the computation shown.
@@ -44,7 +45,7 @@ The four L4/5 items the spec leaves open are settled in CAD before cutting. Each
 - the spinous pads overlap the back bosses by 2.1 mm in plan, so they are separated in height (spec 7, check 10);
 - the back left and right mouths have no room for the flare (kinks 13.4 and 13.8 deg, spec 5.4), so they are built as drawn and inspected under D6 B6;
 - the L4 bosses stand 17.7 mm (front), 14.2 (side) and 11.7 (back) outside the bone, against a 10 mm allowance. Skin clearance is not a bench criterion, so they are built as drawn (spec 5.2);
-- the cup pocket depth tolerance is +/-0.05 mm (spec 14.3, open item 8). Joe's ruling is needed; see Consequences.
+- the cup pocket depth tolerance is +/-0.05 mm (spec 14.3, open item 8), a placeholder until the DMC2 qualification gives the machine's own numbers (Joe, 2026-12-18). Parts may be cut before then, as Context says.
 
 **D3 The fixture** [design]:
 - L5 is bolted through an adapter on its lower end plate to a base plate on a 5 kN load cell, which reads the squeeze.
@@ -65,7 +66,7 @@ The four L4/5 items the spec leaves open are settled in CAD before cutting. Each
 
 **D5 Before any test counts.**
 - (a) Dome and cup are measured (adr-0022 D9 instruments) at 20 °C as in adr-0022 D3 (b). The measured dr is between 0 and 0.110 mm.
-- (b) The CAD brief has written into this record, under Amendments, the predictions D6 tests against: the bench level's forward-back and side stiffness and the moment at which a tendon first goes slack, each at 0.75, 1.0 and 1.25 x the D4 preload; the cup wall thickness under the dome; and r_p f_zone, the friction radius.
+- (b) The CAD brief has written into this record, under Amendments, the predictions D6 tests against: the bench level's forward-back and side stiffness and the moment at which a tendon first goes slack, each at 0.75, 1.0 and 1.25 x the D4 preload; the 7-day preload loss; the cup wall thickness under the dome; r_p f_zone, the friction radius, and the A1 moment it gives at mu 0.15 and 0.22; and the article's CAD mass. rm.v1-spine-pivot-benchmark compares these predictions with the measurements.
 - (c) Joe has accepted this record with those predictions in it. Accepting it before then would leave D6 B2 without a threshold.
 
 **D6 Tests.** Phase A is the pivot alone on the centre tie; phase B is the level as designed, on its tendons; phase C is wear. They run in that order, and phase C starts only once A and B pass.
@@ -111,15 +112,17 @@ The four L4/5 items the spec leaves open are settled in CAD before cutting. Each
 - A Hephaestus CAD brief comes next: L4, L5 and the fixture, the D2 deviations, and the D5 (b) predictions written into this record.
 - The measured mu, creep, stiffness and wear replace the fetch-summary figures in the column model, and B2's stiffness at three preloads feeds the preload search the column still needs (spec open item 3).
 - Finding: round 3's `test-plan.md` gives the expected friction as 5.3 to 7.8 N m at mu 0.15 to 0.22. That is mu x N x r_p without the contact-zone factor, which the same package applies elsewhere (2.575 at r_p 12, `spring_fit3.friction_band`). The expected moment is 13.6 to 20.0 N m. A1 therefore passes on mu, not on a moment.
-- Open for Joe:
-  - the level (D1; recommended L4/5);
-  - the dome finish: the cup data is against steel. Recommended: cut two domes, one bare 6061 and one hard-anodised (a bought finish on an in-house part), run A1 on both, and keep the lower-friction one for A2 onward;
-  - the cup pocket depth band of +/-0.05 mm (spec open item 8; recommended: accept);
-  - whether phase C's motor fixture is designed now or after A and B pass (recommended: after).
+- Joe's calls, 2026-12-18:
+  - the level is L4/5, as a proof of concept for the joint (Context);
+  - one bare 6061 dome. Anodising is out of scope until the design is locked: too expensive to source now. A1 is therefore the first friction figure for PET-P on bare aluminium;
+  - the cup pocket depth band of +/-0.05 mm stands as a placeholder (D2);
+  - phase C's motor fixture is designed after A and B pass.
+- This record is accepted once the D5 (b) predictions are in it.
 
 ## Rejected options, and why each one died
 
-- *Round 3's Stage 1: one pivot and a spring unit at L3/4.* Joe chose a first prototype without springs (2026-12-16).
+- *Round 3's Stage 1: one pivot and a spring unit at L3/4.* Joe left springs out of the first prototype (2026-12-16); they belong in the full-spine mockup (2026-12-18).
+- *Two domes, bare and hard-anodised.* Anodising is too expensive to source before the design is locked (Joe, 2026-12-18).
 - *Printed stubs instead of the real vertebrae.* They test the cup but not the stops, facets, bosses or tendon routing, which are what the CAD must get right.
 - *Three levels first.* Joe set one level first (2026-12-15), and a three-level rig needs the sharing element, which is still open.
 - *L1/2, the worst pressure.* Its seat is moved 1.75 mm with a 0.23 mm margin at r_p 11.5, a geometry no other level shares. Raising the squeeze at L4/5 (D4) reaches its pressures.
