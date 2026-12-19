@@ -1,0 +1,1884 @@
+{
+ "attribution": "Camargo, Ramanathan, Flanagan & Young (2021), J. Biomech. 119:110320, CC BY 4.0; processed here, not endorsed by the authors",
+ "correlation_across_subjects": {
+  "knee_flexion_r_deg~ankle_dorsiflexion_r_deg": 0.4431,
+  "knee_flexion_r_deg~hip_flexion_r_deg": 0.582,
+  "knee_flexion_r_deg~knee_flexion_l_deg": -0.1943,
+  "knee_flexion_r_deg~pelvis_pitch_anterior_deg": 0.047
+ },
+ "dataset_manifest_sha256": "ca427c3733c86d9f301742e4dc5b3b0389dcad0d6310469ef9916a5b9ea8ea0e",
+ "definitions": {
+  "correlation_across_subjects": "Pearson r across subjects of the standing right knee with each named standing angle",
+  "drift": "a static trial whose knee (either side) moves more than 2.0 deg peak to peak; reported, not dropped",
+  "ik_offset": "the dataset's ik_offset product ('angles relative to the angles found during the static pose', dataset readme): static_mean_abs_max_deg, the largest |mean| of the seven channels in the static ik_offset trial; treadmill_residual_max_deg, max |(ik - ik_offset) - static mean| over the first treadmill trial",
+  "out_of_range": "a standing knee below -2.0 or above 15.0 deg: the prompt's stop rule",
+  "signs": "the mapping's sign times the dataset channel (sign_rule): knee and hip flexion positive, ankle dorsiflexion positive (the dataset's zero; the mapping's -3.4 deg Freyja foot offset not applied), pelvis anterior pitch positive (minus pelvis_list)",
+  "standing": "the subject's mean over its static/ik trials",
+  "summary": "across subjects: median, numpy linear quartiles, IQR, min, max, mean, sample SD (ddof 1)",
+  "trial": "every frame of a static/ik trial: mean, SD (ddof 0), ptp, min, max; duration is the last minus the first time stamp",
+  "walking_1p4": "memo 131's per-subject numbers from sim/benchmarks/walk_kinematics.json: unscaled, the subject's own mean at 1.4 m/s; scaled, Hof-scaled to Freyja's leg; *_minus_standing_deg subtract the subject's standing right knee"
+ },
+ "drift": [
+  {
+   "channel": "knee_flexion_r_deg",
+   "ptp_deg": 2.1843,
+   "subject": "AB21",
+   "trial": "static_01"
+  },
+  {
+   "channel": "knee_flexion_l_deg",
+   "ptp_deg": 2.1736,
+   "subject": "AB21",
+   "trial": "static_01"
+  }
+ ],
+ "generated_by": "sim/scripts/gait_static.py extract",
+ "input_files": [
+  "sim/scripts/gait_static.py",
+  "analysis/ingest_camargo.py",
+  "sim/scripts/gait_spatiotemporal.py",
+  "data/camargo2021/ingest_spec.yaml",
+  "data/camargo2021/manifest.json",
+  "sim/benchmarks/walk_kinematics.json",
+  "sim/scenarios/gait/camargo_mapping.yaml"
+ ],
+ "inputs": "sha256:e654f0d98849",
+ "no_static_trial": [],
+ "out_of_range": [
+  {
+   "channel": "knee_flexion_r_deg",
+   "deg": -2.1227,
+   "subject": "AB15"
+  },
+  {
+   "channel": "knee_flexion_l_deg",
+   "deg": 23.6474,
+   "subject": "AB15"
+  },
+  {
+   "channel": "knee_flexion_r_deg",
+   "deg": 16.076,
+   "subject": "AB21"
+  }
+ ],
+ "schema": "walk-static-knee/1",
+ "sign_rule": {
+  "ankle_dorsiflexion_l_deg": {
+   "dataset": "ankle_angle_l",
+   "sign": 1
+  },
+  "ankle_dorsiflexion_r_deg": {
+   "dataset": "ankle_angle_r",
+   "sign": 1
+  },
+  "hip_flexion_l_deg": {
+   "dataset": "hip_flexion_l",
+   "sign": 1
+  },
+  "hip_flexion_r_deg": {
+   "dataset": "hip_flexion_r",
+   "sign": 1
+  },
+  "knee_flexion_l_deg": {
+   "dataset": "knee_angle_l",
+   "sign": -1
+  },
+  "knee_flexion_r_deg": {
+   "dataset": "knee_angle_r",
+   "sign": -1
+  },
+  "pelvis_pitch_anterior_deg": {
+   "dataset": "pelvis_list",
+   "sign": -1
+  }
+ },
+ "speed_mps": "1.4",
+ "subjects": {
+  "AB06": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 11.2881,
+    "ankle_dorsiflexion_r_deg": 13.6453,
+    "hip_flexion_l_deg": -0.6289,
+    "hip_flexion_r_deg": 4.9475,
+    "knee_flexion_l_deg": 4.9236,
+    "knee_flexion_r_deg": 13.7768,
+    "pelvis_pitch_anterior_deg": -0.2318
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 11.3918,
+      "mean": 11.2881,
+      "min": 10.9159,
+      "ptp": 0.4759,
+      "sd": 0.0965
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 13.8858,
+      "mean": 13.6453,
+      "min": 12.7887,
+      "ptp": 1.0971,
+      "sd": 0.29
+     },
+     "duration_s": 1.995,
+     "hip_flexion_l_deg": {
+      "max": -0.3359,
+      "mean": -0.6289,
+      "min": -1.0541,
+      "ptp": 0.7183,
+      "sd": 0.2038
+     },
+     "hip_flexion_r_deg": {
+      "max": 6.0312,
+      "mean": 4.9475,
+      "min": 4.6866,
+      "ptp": 1.3445,
+      "sd": 0.212
+     },
+     "knee_flexion_l_deg": {
+      "max": 5.1861,
+      "mean": 4.9236,
+      "min": 4.4816,
+      "ptp": 0.7046,
+      "sd": 0.1627
+     },
+     "knee_flexion_r_deg": {
+      "max": 15.2438,
+      "mean": 13.7768,
+      "min": 13.5537,
+      "ptp": 1.69,
+      "sd": 0.206
+     },
+     "n_samples": 400,
+     "pelvis_pitch_anterior_deg": {
+      "max": 0.0958,
+      "mean": -0.2318,
+      "min": -1.9221,
+      "ptp": 2.0179,
+      "sd": 0.3939
+     },
+     "rate_hz": 200.0,
+     "sha256": "41ee8776fc5afd712f9a28f2d8792c3e58a76bd53e60d91f5c77146787dec2da"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 0.6943,
+     "knee_hs_deg": 14.4711,
+     "knee_stance_min_deg": 8.1924,
+     "knee_swing_peak_deg": 68.638,
+     "stance_min_minus_standing_deg": -5.5844
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": -0.1807,
+     "knee_hs_deg": 13.5961,
+     "knee_stance_min_deg": 9.0967,
+     "knee_swing_peak_deg": 69.0126,
+     "stance_min_minus_standing_deg": -4.6801
+    }
+   }
+  },
+  "AB07": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 2.2384,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 7.0991,
+    "ankle_dorsiflexion_r_deg": 9.5801,
+    "hip_flexion_l_deg": -0.6495,
+    "hip_flexion_r_deg": 0.6004,
+    "knee_flexion_l_deg": 7.1002,
+    "knee_flexion_r_deg": 9.5579,
+    "pelvis_pitch_anterior_deg": 0.7555
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 7.2127,
+      "mean": 7.0991,
+      "min": 7.0146,
+      "ptp": 0.1981,
+      "sd": 0.0467
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 9.7848,
+      "mean": 9.5801,
+      "min": 9.5309,
+      "ptp": 0.254,
+      "sd": 0.0631
+     },
+     "duration_s": 2.175,
+     "hip_flexion_l_deg": {
+      "max": -0.5547,
+      "mean": -0.6495,
+      "min": -0.7738,
+      "ptp": 0.2191,
+      "sd": 0.0559
+     },
+     "hip_flexion_r_deg": {
+      "max": 0.6956,
+      "mean": 0.6004,
+      "min": 0.4856,
+      "ptp": 0.21,
+      "sd": 0.0579
+     },
+     "knee_flexion_l_deg": {
+      "max": 7.3198,
+      "mean": 7.1002,
+      "min": 6.9849,
+      "ptp": 0.3349,
+      "sd": 0.1097
+     },
+     "knee_flexion_r_deg": {
+      "max": 9.9169,
+      "mean": 9.5579,
+      "min": 9.4261,
+      "ptp": 0.4908,
+      "sd": 0.1262
+     },
+     "n_samples": 436,
+     "pelvis_pitch_anterior_deg": {
+      "max": 0.8413,
+      "mean": 0.7555,
+      "min": 0.5906,
+      "ptp": 0.2507,
+      "sd": 0.072
+     },
+     "rate_hz": 200.0,
+     "sha256": "a734cccfc2e227948a8b0f13c7744838dfb98386f7e7abdcb84e8f102de84579"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 6.6372,
+     "knee_hs_deg": 16.1951,
+     "knee_stance_min_deg": 13.0517,
+     "knee_swing_peak_deg": 71.6861,
+     "stance_min_minus_standing_deg": 3.4938
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 7.0717,
+     "knee_hs_deg": 16.6296,
+     "knee_stance_min_deg": 13.0105,
+     "knee_swing_peak_deg": 73.5393,
+     "stance_min_minus_standing_deg": 3.4526
+    }
+   }
+  },
+  "AB08": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 3.4723,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 9.8637,
+    "ankle_dorsiflexion_r_deg": 8.3499,
+    "hip_flexion_l_deg": 3.9283,
+    "hip_flexion_r_deg": 2.1491,
+    "knee_flexion_l_deg": 10.346,
+    "knee_flexion_r_deg": 8.8803,
+    "pelvis_pitch_anterior_deg": -0.059
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 9.9284,
+      "mean": 9.8637,
+      "min": 9.7989,
+      "ptp": 0.1295,
+      "sd": 0.035
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 8.4477,
+      "mean": 8.3499,
+      "min": 8.2886,
+      "ptp": 0.1591,
+      "sd": 0.0554
+     },
+     "duration_s": 1.605,
+     "hip_flexion_l_deg": {
+      "max": 4.0394,
+      "mean": 3.9283,
+      "min": 3.7146,
+      "ptp": 0.3248,
+      "sd": 0.0873
+     },
+     "hip_flexion_r_deg": {
+      "max": 2.2154,
+      "mean": 2.1491,
+      "min": 1.9947,
+      "ptp": 0.2207,
+      "sd": 0.0379
+     },
+     "knee_flexion_l_deg": {
+      "max": 10.4756,
+      "mean": 10.346,
+      "min": 10.2456,
+      "ptp": 0.23,
+      "sd": 0.071
+     },
+     "knee_flexion_r_deg": {
+      "max": 9.0566,
+      "mean": 8.8803,
+      "min": 8.746,
+      "ptp": 0.3106,
+      "sd": 0.0911
+     },
+     "n_samples": 322,
+     "pelvis_pitch_anterior_deg": {
+      "max": 0.0377,
+      "mean": -0.059,
+      "min": -0.1496,
+      "ptp": 0.1873,
+      "sd": 0.0535
+     },
+     "rate_hz": 200.0,
+     "sha256": "53a7a0f3307ea2e42210287c341318be53363ed7868dffdfef18f866048c8c4d"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 7.2396,
+     "knee_hs_deg": 16.1199,
+     "knee_stance_min_deg": 11.3578,
+     "knee_swing_peak_deg": 66.7594,
+     "stance_min_minus_standing_deg": 2.4775
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 6.9202,
+     "knee_hs_deg": 15.8005,
+     "knee_stance_min_deg": 11.6585,
+     "knee_swing_peak_deg": 66.7137,
+     "stance_min_minus_standing_deg": 2.7782
+    }
+   }
+  },
+  "AB09": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 9.3007,
+    "ankle_dorsiflexion_r_deg": 9.3567,
+    "hip_flexion_l_deg": 0.836,
+    "hip_flexion_r_deg": 1.8974,
+    "knee_flexion_l_deg": 8.8657,
+    "knee_flexion_r_deg": 10.3277,
+    "pelvis_pitch_anterior_deg": -0.103
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 9.425,
+      "mean": 9.3007,
+      "min": 9.1772,
+      "ptp": 0.2478,
+      "sd": 0.0708
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 9.4798,
+      "mean": 9.3567,
+      "min": 9.1709,
+      "ptp": 0.309,
+      "sd": 0.0784
+     },
+     "duration_s": 3.065,
+     "hip_flexion_l_deg": {
+      "max": 1.0192,
+      "mean": 0.836,
+      "min": 0.707,
+      "ptp": 0.3123,
+      "sd": 0.0964
+     },
+     "hip_flexion_r_deg": {
+      "max": 2.0461,
+      "mean": 1.8974,
+      "min": 1.7799,
+      "ptp": 0.2662,
+      "sd": 0.0836
+     },
+     "knee_flexion_l_deg": {
+      "max": 8.9313,
+      "mean": 8.8657,
+      "min": 8.7283,
+      "ptp": 0.203,
+      "sd": 0.0428
+     },
+     "knee_flexion_r_deg": {
+      "max": 10.417,
+      "mean": 10.3277,
+      "min": 10.2318,
+      "ptp": 0.1853,
+      "sd": 0.0457
+     },
+     "n_samples": 614,
+     "pelvis_pitch_anterior_deg": {
+      "max": -0.038,
+      "mean": -0.103,
+      "min": -0.1747,
+      "ptp": 0.1367,
+      "sd": 0.0398
+     },
+     "rate_hz": 200.0,
+     "sha256": "90740ac0d19dd4ea7818212985094d640ee3167a4b6ba97e8c7ff6d83a8243c2"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 5.0939,
+     "knee_hs_deg": 15.4216,
+     "knee_stance_min_deg": 13.5985,
+     "knee_swing_peak_deg": 67.6819,
+     "stance_min_minus_standing_deg": 3.2708
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 4.6987,
+     "knee_hs_deg": 15.0264,
+     "knee_stance_min_deg": 13.5545,
+     "knee_swing_peak_deg": 68.6024,
+     "stance_min_minus_standing_deg": 3.2268
+    }
+   }
+  },
+  "AB10": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 5.5906,
+    "ankle_dorsiflexion_r_deg": 7.544,
+    "hip_flexion_l_deg": -0.1766,
+    "hip_flexion_r_deg": 1.678,
+    "knee_flexion_l_deg": 1.6219,
+    "knee_flexion_r_deg": 6.0394,
+    "pelvis_pitch_anterior_deg": 0.5374
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 5.5947,
+      "mean": 5.5906,
+      "min": 5.5833,
+      "ptp": 0.0114,
+      "sd": 0.0035
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 7.5492,
+      "mean": 7.544,
+      "min": 7.5365,
+      "ptp": 0.0127,
+      "sd": 0.0043
+     },
+     "duration_s": 1.49,
+     "hip_flexion_l_deg": {
+      "max": -0.1525,
+      "mean": -0.1766,
+      "min": -0.2027,
+      "ptp": 0.0502,
+      "sd": 0.0094
+     },
+     "hip_flexion_r_deg": {
+      "max": 1.7044,
+      "mean": 1.678,
+      "min": 1.6605,
+      "ptp": 0.0439,
+      "sd": 0.0155
+     },
+     "knee_flexion_l_deg": {
+      "max": 1.6621,
+      "mean": 1.6219,
+      "min": 1.5937,
+      "ptp": 0.0684,
+      "sd": 0.0202
+     },
+     "knee_flexion_r_deg": {
+      "max": 6.1244,
+      "mean": 6.0394,
+      "min": 6.0109,
+      "ptp": 0.1135,
+      "sd": 0.0274
+     },
+     "n_samples": 299,
+     "pelvis_pitch_anterior_deg": {
+      "max": 0.5532,
+      "mean": 0.5374,
+      "min": 0.5203,
+      "ptp": 0.0329,
+      "sd": 0.009
+     },
+     "rate_hz": 200.0,
+     "sha256": "2411f826ca4bc271f9cd15f48d0abdd66fb6c6c26db613f50f03dd35fff93d7d"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 16.4827,
+     "knee_hs_deg": 22.5221,
+     "knee_stance_min_deg": 8.5757,
+     "knee_swing_peak_deg": 68.5143,
+     "stance_min_minus_standing_deg": 2.5363
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 14.9847,
+     "knee_hs_deg": 21.0241,
+     "knee_stance_min_deg": 10.4433,
+     "knee_swing_peak_deg": 69.0827,
+     "stance_min_minus_standing_deg": 4.4039
+    }
+   }
+  },
+  "AB11": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 12.3642,
+    "ankle_dorsiflexion_r_deg": 14.5245,
+    "hip_flexion_l_deg": -3.8476,
+    "hip_flexion_r_deg": -4.228,
+    "knee_flexion_l_deg": 8.7936,
+    "knee_flexion_r_deg": 11.8894,
+    "pelvis_pitch_anterior_deg": -6.3577
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 12.7006,
+      "mean": 12.3642,
+      "min": 11.8072,
+      "ptp": 0.8934,
+      "sd": 0.1884
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 15.0033,
+      "mean": 14.5245,
+      "min": 14.0247,
+      "ptp": 0.9785,
+      "sd": 0.2216
+     },
+     "duration_s": 2.235,
+     "hip_flexion_l_deg": {
+      "max": -3.3723,
+      "mean": -3.8476,
+      "min": -4.5501,
+      "ptp": 1.1778,
+      "sd": 0.2424
+     },
+     "hip_flexion_r_deg": {
+      "max": -3.8305,
+      "mean": -4.228,
+      "min": -4.6988,
+      "ptp": 0.8683,
+      "sd": 0.187
+     },
+     "knee_flexion_l_deg": {
+      "max": 9.11,
+      "mean": 8.7936,
+      "min": 8.4526,
+      "ptp": 0.6575,
+      "sd": 0.1864
+     },
+     "knee_flexion_r_deg": {
+      "max": 12.3792,
+      "mean": 11.8894,
+      "min": 11.7383,
+      "ptp": 0.641,
+      "sd": 0.1157
+     },
+     "n_samples": 448,
+     "pelvis_pitch_anterior_deg": {
+      "max": -6.1528,
+      "mean": -6.3577,
+      "min": -6.5124,
+      "ptp": 0.3595,
+      "sd": 0.0856
+     },
+     "rate_hz": 200.0,
+     "sha256": "955f72db5131bd8d6a9299b6547359c339f2ed28e9f4a46be46dc21b56c8e823"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 10.4693,
+     "knee_hs_deg": 22.3587,
+     "knee_stance_min_deg": 9.0723,
+     "knee_swing_peak_deg": 68.6446,
+     "stance_min_minus_standing_deg": -2.8171
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 12.1259,
+     "knee_hs_deg": 24.0153,
+     "knee_stance_min_deg": 9.7571,
+     "knee_swing_peak_deg": 69.3705,
+     "stance_min_minus_standing_deg": -2.1323
+    }
+   }
+  },
+  "AB12": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 8.0938,
+    "ankle_dorsiflexion_r_deg": 9.8349,
+    "hip_flexion_l_deg": -6.684,
+    "hip_flexion_r_deg": -5.9445,
+    "knee_flexion_l_deg": 5.282,
+    "knee_flexion_r_deg": 8.5851,
+    "pelvis_pitch_anterior_deg": 0.3349
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 8.3569,
+      "mean": 8.0938,
+      "min": 7.9734,
+      "ptp": 0.3836,
+      "sd": 0.0951
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 10.2224,
+      "mean": 9.8349,
+      "min": 9.6578,
+      "ptp": 0.5646,
+      "sd": 0.1591
+     },
+     "duration_s": 2.455,
+     "hip_flexion_l_deg": {
+      "max": -6.5822,
+      "mean": -6.684,
+      "min": -6.9077,
+      "ptp": 0.3255,
+      "sd": 0.0739
+     },
+     "hip_flexion_r_deg": {
+      "max": -5.87,
+      "mean": -5.9445,
+      "min": -6.1244,
+      "ptp": 0.2544,
+      "sd": 0.0683
+     },
+     "knee_flexion_l_deg": {
+      "max": 5.4119,
+      "mean": 5.282,
+      "min": 5.1387,
+      "ptp": 0.2733,
+      "sd": 0.0756
+     },
+     "knee_flexion_r_deg": {
+      "max": 8.6831,
+      "mean": 8.5851,
+      "min": 8.5448,
+      "ptp": 0.1383,
+      "sd": 0.023
+     },
+     "n_samples": 492,
+     "pelvis_pitch_anterior_deg": {
+      "max": 0.3956,
+      "mean": 0.3349,
+      "min": 0.2971,
+      "ptp": 0.0985,
+      "sd": 0.0251
+     },
+     "rate_hz": 200.0,
+     "sha256": "decbd7726c21decac2fb56840f6bbd86dadaa079594d37139700cc4f0db668e9"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 7.0016,
+     "knee_hs_deg": 15.5867,
+     "knee_stance_min_deg": 6.9819,
+     "knee_swing_peak_deg": 70.1665,
+     "stance_min_minus_standing_deg": -1.6032
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 7.0836,
+     "knee_hs_deg": 15.6687,
+     "knee_stance_min_deg": 7.935,
+     "knee_swing_peak_deg": 70.7166,
+     "stance_min_minus_standing_deg": -0.6501
+    }
+   }
+  },
+  "AB13": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.1066,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 12.0206,
+    "ankle_dorsiflexion_r_deg": 6.606,
+    "hip_flexion_l_deg": 4.6694,
+    "hip_flexion_r_deg": 4.4976,
+    "knee_flexion_l_deg": 8.4355,
+    "knee_flexion_r_deg": 3.2043,
+    "pelvis_pitch_anterior_deg": 4.9679
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 12.096,
+      "mean": 12.0206,
+      "min": 11.959,
+      "ptp": 0.137,
+      "sd": 0.0424
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 6.6937,
+      "mean": 6.606,
+      "min": 6.4777,
+      "ptp": 0.216,
+      "sd": 0.0645
+     },
+     "duration_s": 2.115,
+     "hip_flexion_l_deg": {
+      "max": 4.861,
+      "mean": 4.6694,
+      "min": 4.3867,
+      "ptp": 0.4743,
+      "sd": 0.1315
+     },
+     "hip_flexion_r_deg": {
+      "max": 4.762,
+      "mean": 4.4976,
+      "min": 4.2887,
+      "ptp": 0.4733,
+      "sd": 0.0976
+     },
+     "knee_flexion_l_deg": {
+      "max": 8.5413,
+      "mean": 8.4355,
+      "min": 8.3444,
+      "ptp": 0.1968,
+      "sd": 0.0511
+     },
+     "knee_flexion_r_deg": {
+      "max": 3.3301,
+      "mean": 3.2043,
+      "min": 3.0991,
+      "ptp": 0.231,
+      "sd": 0.065
+     },
+     "n_samples": 424,
+     "pelvis_pitch_anterior_deg": {
+      "max": 5.1425,
+      "mean": 4.9679,
+      "min": 4.7242,
+      "ptp": 0.4183,
+      "sd": 0.1207
+     },
+     "rate_hz": 200.0,
+     "sha256": "74bab1c69c69536b7a2b7f348112e966e3c58a8c40a3c8edb182c8ce80dc4251"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 11.2062,
+     "knee_hs_deg": 14.4105,
+     "knee_stance_min_deg": 9.0042,
+     "knee_swing_peak_deg": 66.2876,
+     "stance_min_minus_standing_deg": 5.7999
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 11.3322,
+     "knee_hs_deg": 14.5365,
+     "knee_stance_min_deg": 7.8302,
+     "knee_swing_peak_deg": 66.7352,
+     "stance_min_minus_standing_deg": 4.6259
+    }
+   }
+  },
+  "AB14": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 12.0107,
+    "ankle_dorsiflexion_r_deg": 13.3748,
+    "hip_flexion_l_deg": 1.5229,
+    "hip_flexion_r_deg": 1.1571,
+    "knee_flexion_l_deg": 9.1837,
+    "knee_flexion_r_deg": 9.2796,
+    "pelvis_pitch_anterior_deg": 2.0159
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 12.3023,
+      "mean": 12.0107,
+      "min": 11.4545,
+      "ptp": 0.8478,
+      "sd": 0.1896
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 13.7119,
+      "mean": 13.3748,
+      "min": 12.7654,
+      "ptp": 0.9465,
+      "sd": 0.2481
+     },
+     "duration_s": 15.485,
+     "hip_flexion_l_deg": {
+      "max": 1.7856,
+      "mean": 1.5229,
+      "min": 1.1562,
+      "ptp": 0.6295,
+      "sd": 0.1139
+     },
+     "hip_flexion_r_deg": {
+      "max": 1.4156,
+      "mean": 1.1571,
+      "min": 0.8814,
+      "ptp": 0.5342,
+      "sd": 0.0983
+     },
+     "knee_flexion_l_deg": {
+      "max": 9.517,
+      "mean": 9.1837,
+      "min": 8.8912,
+      "ptp": 0.6259,
+      "sd": 0.1702
+     },
+     "knee_flexion_r_deg": {
+      "max": 9.8965,
+      "mean": 9.2796,
+      "min": 8.7293,
+      "ptp": 1.1672,
+      "sd": 0.3328
+     },
+     "n_samples": 3098,
+     "pelvis_pitch_anterior_deg": {
+      "max": 2.2348,
+      "mean": 2.0159,
+      "min": 1.7854,
+      "ptp": 0.4495,
+      "sd": 0.1058
+     },
+     "rate_hz": 200.0,
+     "sha256": "2a57ac2f4c59a59ee6141699708581740f714bc0e8a4f98dab1c4772cf0e2b2e"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 5.4689,
+     "knee_hs_deg": 14.7485,
+     "knee_stance_min_deg": 8.5342,
+     "knee_swing_peak_deg": 68.7294,
+     "stance_min_minus_standing_deg": -0.7454
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 5.859,
+     "knee_hs_deg": 15.1386,
+     "knee_stance_min_deg": 9.0731,
+     "knee_swing_peak_deg": 69.8882,
+     "stance_min_minus_standing_deg": -0.2065
+    }
+   }
+  },
+  "AB15": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": -3.7922,
+    "ankle_dorsiflexion_r_deg": 15.0379,
+    "hip_flexion_l_deg": 18.0487,
+    "hip_flexion_r_deg": -21.0583,
+    "knee_flexion_l_deg": 23.6474,
+    "knee_flexion_r_deg": -2.1227,
+    "pelvis_pitch_anterior_deg": -6.3514
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": -3.713,
+      "mean": -3.7922,
+      "min": -3.9019,
+      "ptp": 0.1889,
+      "sd": 0.0551
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 15.1699,
+      "mean": 15.0379,
+      "min": 14.8751,
+      "ptp": 0.2948,
+      "sd": 0.0871
+     },
+     "duration_s": 1.915,
+     "hip_flexion_l_deg": {
+      "max": 18.1817,
+      "mean": 18.0487,
+      "min": 17.8739,
+      "ptp": 0.3078,
+      "sd": 0.0852
+     },
+     "hip_flexion_r_deg": {
+      "max": -20.7853,
+      "mean": -21.0583,
+      "min": -21.5122,
+      "ptp": 0.7268,
+      "sd": 0.1966
+     },
+     "knee_flexion_l_deg": {
+      "max": 23.9696,
+      "mean": 23.6474,
+      "min": 23.3556,
+      "ptp": 0.614,
+      "sd": 0.146
+     },
+     "knee_flexion_r_deg": {
+      "max": -1.912,
+      "mean": -2.1227,
+      "min": -2.2714,
+      "ptp": 0.3595,
+      "sd": 0.1109
+     },
+     "n_samples": 384,
+     "pelvis_pitch_anterior_deg": {
+      "max": -6.0507,
+      "mean": -6.3514,
+      "min": -6.9097,
+      "ptp": 0.859,
+      "sd": 0.2509
+     },
+     "rate_hz": 200.0,
+     "sha256": "0d533302c5c2adf56a8aa8d02b74ac08e6e0b9f5615891597cd42df870b76f86"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 16.8145,
+     "knee_hs_deg": 14.6918,
+     "knee_stance_min_deg": 6.5622,
+     "knee_swing_peak_deg": 61.3945,
+     "stance_min_minus_standing_deg": 8.6849
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 14.692,
+     "knee_hs_deg": 12.5693,
+     "knee_stance_min_deg": 6.5721,
+     "knee_swing_peak_deg": 61.7268,
+     "stance_min_minus_standing_deg": 8.6948
+    }
+   }
+  },
+  "AB16": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 1.3062,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 7.7381,
+    "ankle_dorsiflexion_r_deg": 9.7291,
+    "hip_flexion_l_deg": -2.576,
+    "hip_flexion_r_deg": -1.4265,
+    "knee_flexion_l_deg": 5.1819,
+    "knee_flexion_r_deg": 7.818,
+    "pelvis_pitch_anterior_deg": -1.9906
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 7.9453,
+      "mean": 7.7381,
+      "min": 7.4812,
+      "ptp": 0.4641,
+      "sd": 0.1248
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 9.8408,
+      "mean": 9.7291,
+      "min": 9.6092,
+      "ptp": 0.2316,
+      "sd": 0.0602
+     },
+     "duration_s": 1.835,
+     "hip_flexion_l_deg": {
+      "max": -2.3268,
+      "mean": -2.576,
+      "min": -2.7944,
+      "ptp": 0.4676,
+      "sd": 0.1199
+     },
+     "hip_flexion_r_deg": {
+      "max": -0.9259,
+      "mean": -1.4265,
+      "min": -1.6521,
+      "ptp": 0.7262,
+      "sd": 0.1487
+     },
+     "knee_flexion_l_deg": {
+      "max": 5.4806,
+      "mean": 5.1819,
+      "min": 4.8949,
+      "ptp": 0.5858,
+      "sd": 0.1483
+     },
+     "knee_flexion_r_deg": {
+      "max": 8.2123,
+      "mean": 7.818,
+      "min": 7.5896,
+      "ptp": 0.6227,
+      "sd": 0.152
+     },
+     "n_samples": 368,
+     "pelvis_pitch_anterior_deg": {
+      "max": -1.8564,
+      "mean": -1.9906,
+      "min": -2.2228,
+      "ptp": 0.3664,
+      "sd": 0.0967
+     },
+     "rate_hz": 200.0,
+     "sha256": "530e553bfee92b444438885da3227c0f69cc52c277087c1641cfea31f2eac8dc"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 7.9897,
+     "knee_hs_deg": 15.8077,
+     "knee_stance_min_deg": 13.1477,
+     "knee_swing_peak_deg": 67.4189,
+     "stance_min_minus_standing_deg": 5.3297
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 7.2922,
+     "knee_hs_deg": 15.1102,
+     "knee_stance_min_deg": 13.3505,
+     "knee_swing_peak_deg": 68.6669,
+     "stance_min_minus_standing_deg": 5.5325
+    }
+   }
+  },
+  "AB17": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 14.7794,
+    "ankle_dorsiflexion_r_deg": 18.3969,
+    "hip_flexion_l_deg": -5.4806,
+    "hip_flexion_r_deg": -2.3888,
+    "knee_flexion_l_deg": 6.3959,
+    "knee_flexion_r_deg": 12.9001,
+    "pelvis_pitch_anterior_deg": -5.6661
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 15.0044,
+      "mean": 14.7794,
+      "min": 14.5911,
+      "ptp": 0.4133,
+      "sd": 0.1109
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 18.606,
+      "mean": 18.3969,
+      "min": 18.2627,
+      "ptp": 0.3433,
+      "sd": 0.1048
+     },
+     "duration_s": 2.835,
+     "hip_flexion_l_deg": {
+      "max": -5.2696,
+      "mean": -5.4806,
+      "min": -5.8269,
+      "ptp": 0.5573,
+      "sd": 0.1431
+     },
+     "hip_flexion_r_deg": {
+      "max": -2.2301,
+      "mean": -2.3888,
+      "min": -2.6763,
+      "ptp": 0.4462,
+      "sd": 0.1075
+     },
+     "knee_flexion_l_deg": {
+      "max": 6.7867,
+      "mean": 6.3959,
+      "min": 6.0901,
+      "ptp": 0.6967,
+      "sd": 0.181
+     },
+     "knee_flexion_r_deg": {
+      "max": 13.2274,
+      "mean": 12.9001,
+      "min": 12.6597,
+      "ptp": 0.5678,
+      "sd": 0.1898
+     },
+     "n_samples": 568,
+     "pelvis_pitch_anterior_deg": {
+      "max": -5.2757,
+      "mean": -5.6661,
+      "min": -5.9859,
+      "ptp": 0.7102,
+      "sd": 0.189
+     },
+     "rate_hz": 200.0,
+     "sha256": "022aa828ff9d770efa018379967a7e47ec6d5a841761e7dd740e28dac61a73e8"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 3.8168,
+     "knee_hs_deg": 16.7169,
+     "knee_stance_min_deg": 12.8662,
+     "knee_swing_peak_deg": 70.6404,
+     "stance_min_minus_standing_deg": -0.0339
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 4.5192,
+     "knee_hs_deg": 17.4193,
+     "knee_stance_min_deg": 13.5316,
+     "knee_swing_peak_deg": 70.9374,
+     "stance_min_minus_standing_deg": 0.6315
+    }
+   }
+  },
+  "AB18": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 6.2316,
+    "ankle_dorsiflexion_r_deg": 6.6134,
+    "hip_flexion_l_deg": -4.3451,
+    "hip_flexion_r_deg": -2.4422,
+    "knee_flexion_l_deg": 1.0322,
+    "knee_flexion_r_deg": 2.8305,
+    "pelvis_pitch_anterior_deg": -0.6137
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 6.3584,
+      "mean": 6.2316,
+      "min": 6.1105,
+      "ptp": 0.2479,
+      "sd": 0.062
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 6.6897,
+      "mean": 6.6134,
+      "min": 6.5652,
+      "ptp": 0.1245,
+      "sd": 0.0334
+     },
+     "duration_s": 2.34,
+     "hip_flexion_l_deg": {
+      "max": -4.2293,
+      "mean": -4.3451,
+      "min": -4.5051,
+      "ptp": 0.2758,
+      "sd": 0.0689
+     },
+     "hip_flexion_r_deg": {
+      "max": -2.2925,
+      "mean": -2.4422,
+      "min": -2.6181,
+      "ptp": 0.3256,
+      "sd": 0.0791
+     },
+     "knee_flexion_l_deg": {
+      "max": 1.1482,
+      "mean": 1.0322,
+      "min": 0.9728,
+      "ptp": 0.1754,
+      "sd": 0.0402
+     },
+     "knee_flexion_r_deg": {
+      "max": 2.9025,
+      "mean": 2.8305,
+      "min": 2.6828,
+      "ptp": 0.2197,
+      "sd": 0.0468
+     },
+     "n_samples": 469,
+     "pelvis_pitch_anterior_deg": {
+      "max": -0.568,
+      "mean": -0.6137,
+      "min": -0.6502,
+      "ptp": 0.0823,
+      "sd": 0.0237
+     },
+     "rate_hz": 200.0,
+     "sha256": "ab6afc8ac46b13a5eda9c27d1d882c2bb47bcb9ca87b3aebeb31b7589f35be81"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 7.0216,
+     "knee_hs_deg": 9.8521,
+     "knee_stance_min_deg": 3.2065,
+     "knee_swing_peak_deg": 64.4732,
+     "stance_min_minus_standing_deg": 0.376
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 6.2657,
+     "knee_hs_deg": 9.0962,
+     "knee_stance_min_deg": 4.6815,
+     "knee_swing_peak_deg": 64.8341,
+     "stance_min_minus_standing_deg": 1.851
+    }
+   }
+  },
+  "AB19": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 11.7763,
+    "ankle_dorsiflexion_r_deg": 16.4136,
+    "hip_flexion_l_deg": -5.222,
+    "hip_flexion_r_deg": -6.2613,
+    "knee_flexion_l_deg": 10.9526,
+    "knee_flexion_r_deg": 12.4226,
+    "pelvis_pitch_anterior_deg": -1.015
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 11.97,
+      "mean": 11.7763,
+      "min": 11.6551,
+      "ptp": 0.3149,
+      "sd": 0.0822
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 16.5749,
+      "mean": 16.4136,
+      "min": 16.2826,
+      "ptp": 0.2922,
+      "sd": 0.077
+     },
+     "duration_s": 3.38,
+     "hip_flexion_l_deg": {
+      "max": -5.0843,
+      "mean": -5.222,
+      "min": -5.3082,
+      "ptp": 0.2239,
+      "sd": 0.0574
+     },
+     "hip_flexion_r_deg": {
+      "max": -6.0752,
+      "mean": -6.2613,
+      "min": -6.3838,
+      "ptp": 0.3086,
+      "sd": 0.0687
+     },
+     "knee_flexion_l_deg": {
+      "max": 11.0753,
+      "mean": 10.9526,
+      "min": 10.8542,
+      "ptp": 0.2211,
+      "sd": 0.0467
+     },
+     "knee_flexion_r_deg": {
+      "max": 12.5753,
+      "mean": 12.4226,
+      "min": 12.3372,
+      "ptp": 0.2381,
+      "sd": 0.0526
+     },
+     "n_samples": 677,
+     "pelvis_pitch_anterior_deg": {
+      "max": -0.8454,
+      "mean": -1.015,
+      "min": -1.1189,
+      "ptp": 0.2735,
+      "sd": 0.0784
+     },
+     "rate_hz": 200.0,
+     "sha256": "3db05303d8124c267ef4d28546a4f1eb6d1bb14657d963ed420335a6c3cbfed9"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 0.3935,
+     "knee_hs_deg": 12.8161,
+     "knee_stance_min_deg": 8.3673,
+     "knee_swing_peak_deg": 69.2614,
+     "stance_min_minus_standing_deg": -4.0553
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": -0.2928,
+     "knee_hs_deg": 12.1298,
+     "knee_stance_min_deg": 8.5015,
+     "knee_swing_peak_deg": 70.7829,
+     "stance_min_minus_standing_deg": -3.9211
+    }
+   }
+  },
+  "AB20": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 8.4709,
+    "ankle_dorsiflexion_r_deg": 11.5742,
+    "hip_flexion_l_deg": -0.3031,
+    "hip_flexion_r_deg": 0.9733,
+    "knee_flexion_l_deg": 7.3082,
+    "knee_flexion_r_deg": 12.0225,
+    "pelvis_pitch_anterior_deg": -3.2183
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 8.6103,
+      "mean": 8.4709,
+      "min": 8.2952,
+      "ptp": 0.3151,
+      "sd": 0.0634
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 11.6794,
+      "mean": 11.5742,
+      "min": 11.4701,
+      "ptp": 0.2094,
+      "sd": 0.0389
+     },
+     "duration_s": 2.655,
+     "hip_flexion_l_deg": {
+      "max": -0.1702,
+      "mean": -0.3031,
+      "min": -0.5498,
+      "ptp": 0.3796,
+      "sd": 0.0781
+     },
+     "hip_flexion_r_deg": {
+      "max": 1.1261,
+      "mean": 0.9733,
+      "min": 0.7098,
+      "ptp": 0.4164,
+      "sd": 0.0728
+     },
+     "knee_flexion_l_deg": {
+      "max": 7.3962,
+      "mean": 7.3082,
+      "min": 7.21,
+      "ptp": 0.1862,
+      "sd": 0.039
+     },
+     "knee_flexion_r_deg": {
+      "max": 12.1172,
+      "mean": 12.0225,
+      "min": 11.8698,
+      "ptp": 0.2473,
+      "sd": 0.05
+     },
+     "n_samples": 532,
+     "pelvis_pitch_anterior_deg": {
+      "max": -3.0389,
+      "mean": -3.2183,
+      "min": -3.4255,
+      "ptp": 0.3867,
+      "sd": 0.0757
+     },
+     "rate_hz": 200.0,
+     "sha256": "a69d1aec34d4a610c7824a1aad90d2526a299efc5bb0abe7165f23049893d6e0"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 5.138,
+     "knee_hs_deg": 17.1605,
+     "knee_stance_min_deg": 12.5063,
+     "knee_swing_peak_deg": 64.0611,
+     "stance_min_minus_standing_deg": 0.4838
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 4.9485,
+     "knee_hs_deg": 16.971,
+     "knee_stance_min_deg": 12.6622,
+     "knee_swing_peak_deg": 63.3742,
+     "stance_min_minus_standing_deg": 0.6397
+    }
+   }
+  },
+  "AB21": {
+   "drift": [
+    {
+     "channel": "knee_flexion_r_deg",
+     "ptp_deg": 2.1843,
+     "trial": "static_01"
+    },
+    {
+     "channel": "knee_flexion_l_deg",
+     "ptp_deg": 2.1736,
+     "trial": "static_01"
+    }
+   ],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 12.9931,
+    "ankle_dorsiflexion_r_deg": 13.4215,
+    "hip_flexion_l_deg": 9.3307,
+    "hip_flexion_r_deg": 9.1335,
+    "knee_flexion_l_deg": 13.3672,
+    "knee_flexion_r_deg": 16.076,
+    "pelvis_pitch_anterior_deg": 1.6474
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 13.5823,
+      "mean": 12.9931,
+      "min": 11.2931,
+      "ptp": 2.2891,
+      "sd": 0.4348
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 13.9637,
+      "mean": 13.4215,
+      "min": 12.4796,
+      "ptp": 1.4841,
+      "sd": 0.3536
+     },
+     "duration_s": 25.25,
+     "hip_flexion_l_deg": {
+      "max": 13.1982,
+      "mean": 9.3307,
+      "min": 8.5571,
+      "ptp": 4.6411,
+      "sd": 0.6759
+     },
+     "hip_flexion_r_deg": {
+      "max": 12.19,
+      "mean": 9.1335,
+      "min": 8.1892,
+      "ptp": 4.0009,
+      "sd": 0.616
+     },
+     "knee_flexion_l_deg": {
+      "max": 13.9825,
+      "mean": 13.3672,
+      "min": 11.8089,
+      "ptp": 2.1736,
+      "sd": 0.3558
+     },
+     "knee_flexion_r_deg": {
+      "max": 16.9748,
+      "mean": 16.076,
+      "min": 14.7905,
+      "ptp": 2.1843,
+      "sd": 0.4776
+     },
+     "n_samples": 5051,
+     "pelvis_pitch_anterior_deg": {
+      "max": 2.0589,
+      "mean": 1.6474,
+      "min": 1.2368,
+      "ptp": 0.8222,
+      "sd": 0.1399
+     },
+     "rate_hz": 200.0,
+     "sha256": "f791b2201218b79944fbe40da875ab8337b3a68368d7b4b3b12ce9b16f71bd6f"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": -0.1523,
+     "knee_hs_deg": 15.9237,
+     "knee_stance_min_deg": 13.4545,
+     "knee_swing_peak_deg": 64.1375,
+     "stance_min_minus_standing_deg": -2.6215
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": -0.6473,
+     "knee_hs_deg": 15.4287,
+     "knee_stance_min_deg": 14.2672,
+     "knee_swing_peak_deg": 63.5197,
+     "stance_min_minus_standing_deg": -1.8088
+    }
+   }
+  },
+  "AB23": {
+   "drift": [],
+   "ik_offset": {
+    "static_mean_abs_max_deg": 0.0,
+    "treadmill_residual_max_deg": 0.0,
+    "treadmill_trial": "treadmill_01_01"
+   },
+   "n_static_trials": 1,
+   "standing": {
+    "ankle_dorsiflexion_l_deg": 7.8564,
+    "ankle_dorsiflexion_r_deg": 8.342,
+    "hip_flexion_l_deg": -3.6811,
+    "hip_flexion_r_deg": -1.8974,
+    "knee_flexion_l_deg": 4.2995,
+    "knee_flexion_r_deg": 6.4557,
+    "pelvis_pitch_anterior_deg": -3.9838
+   },
+   "static_ik_in_manifest": true,
+   "trials": {
+    "static_01": {
+     "ankle_dorsiflexion_l_deg": {
+      "max": 8.2013,
+      "mean": 7.8564,
+      "min": 7.5521,
+      "ptp": 0.6492,
+      "sd": 0.1427
+     },
+     "ankle_dorsiflexion_r_deg": {
+      "max": 8.7285,
+      "mean": 8.342,
+      "min": 7.9018,
+      "ptp": 0.8267,
+      "sd": 0.1633
+     },
+     "duration_s": 20.82,
+     "hip_flexion_l_deg": {
+      "max": -3.2537,
+      "mean": -3.6811,
+      "min": -4.0358,
+      "ptp": 0.7821,
+      "sd": 0.1727
+     },
+     "hip_flexion_r_deg": {
+      "max": -1.4724,
+      "mean": -1.8974,
+      "min": -2.3014,
+      "ptp": 0.8289,
+      "sd": 0.1786
+     },
+     "knee_flexion_l_deg": {
+      "max": 4.5589,
+      "mean": 4.2995,
+      "min": 3.9508,
+      "ptp": 0.6081,
+      "sd": 0.1299
+     },
+     "knee_flexion_r_deg": {
+      "max": 6.8641,
+      "mean": 6.4557,
+      "min": 6.1264,
+      "ptp": 0.7378,
+      "sd": 0.1607
+     },
+     "n_samples": 4165,
+     "pelvis_pitch_anterior_deg": {
+      "max": -3.4955,
+      "mean": -3.9838,
+      "min": -4.567,
+      "ptp": 1.0715,
+      "sd": 0.2379
+     },
+     "rate_hz": 200.0,
+     "sha256": "b2215e58d24ba41a6a7011024558480bf1ce1d3582d22b1f25c25e1dcdeaab7d"
+    }
+   },
+   "walking_1p4": {
+    "scaled": {
+     "hs_minus_standing_deg": 8.0709,
+     "knee_hs_deg": 14.5266,
+     "knee_stance_min_deg": 8.5071,
+     "knee_swing_peak_deg": 64.8614,
+     "stance_min_minus_standing_deg": 2.0514
+    },
+    "unscaled": {
+     "hs_minus_standing_deg": 6.9791,
+     "knee_hs_deg": 13.4348,
+     "knee_stance_min_deg": 9.1159,
+     "knee_swing_peak_deg": 65.5752,
+     "stance_min_minus_standing_deg": 2.6602
+    }
+   }
+  }
+ },
+ "summary": {
+  "scaled": {
+   "hs_minus_standing_deg": {
+    "iqr": 2.977,
+    "max": 16.8145,
+    "mean": 7.0227,
+    "median": 7.0016,
+    "min": -0.1523,
+    "n": 17,
+    "q25": 5.0939,
+    "q75": 8.0709,
+    "sd": 4.8246
+   },
+   "knee_hs_deg": {
+    "iqr": 1.6685,
+    "max": 22.5221,
+    "mean": 15.8429,
+    "median": 15.5867,
+    "min": 9.8521,
+    "n": 17,
+    "q25": 14.5266,
+    "q75": 16.1951,
+    "sd": 2.9923
+   },
+   "knee_stance_min_deg": {
+    "iqr": 4.4989,
+    "max": 13.5985,
+    "mean": 9.8227,
+    "median": 9.0042,
+    "min": 3.2065,
+    "n": 17,
+    "q25": 8.3673,
+    "q75": 12.8662,
+    "sd": 2.9705
+   },
+   "knee_swing_peak_deg": {
+    "iqr": 3.868,
+    "max": 71.6861,
+    "mean": 67.2562,
+    "median": 67.6819,
+    "min": 61.3945,
+    "n": 17,
+    "q25": 64.8614,
+    "q75": 68.7294,
+    "sd": 2.7423
+   },
+   "stance_min_minus_standing_deg": {
+    "iqr": 4.874,
+    "max": 8.6849,
+    "mean": 1.0025,
+    "median": 0.4838,
+    "min": -5.5844,
+    "n": 17,
+    "q25": -1.6032,
+    "q75": 3.2708,
+    "sd": 3.7584
+   }
+  },
+  "standing": {
+   "ankle_dorsiflexion_l_deg": {
+    "iqr": 4.2726,
+    "max": 14.7794,
+    "mean": 9.0403,
+    "median": 9.3007,
+    "min": -3.7922,
+    "n": 17,
+    "q25": 7.7381,
+    "q75": 12.0107,
+    "sd": 4.2068
+   },
+   "ankle_dorsiflexion_r_deg": {
+    "iqr": 5.2955,
+    "max": 18.3969,
+    "mean": 11.3144,
+    "median": 9.8349,
+    "min": 6.606,
+    "n": 17,
+    "q25": 8.3499,
+    "q75": 13.6453,
+    "sd": 3.5547
+   },
+   "hip_flexion_l_deg": {
+    "iqr": 5.3705,
+    "max": 18.0487,
+    "mean": 0.2789,
+    "median": -0.6289,
+    "min": -6.684,
+    "n": 17,
+    "q25": -3.8476,
+    "q75": 1.5229,
+    "sd": 6.1672
+   },
+   "hip_flexion_r_deg": {
+    "iqr": 4.3396,
+    "max": 9.1335,
+    "mean": -1.0949,
+    "median": 0.6004,
+    "min": -21.0583,
+    "n": 17,
+    "q25": -2.4422,
+    "q75": 1.8974,
+    "sd": 6.4933
+   },
+   "knee_flexion_l_deg": {
+    "iqr": 4.0018,
+    "max": 23.6474,
+    "mean": 8.0434,
+    "median": 7.3082,
+    "min": 1.0322,
+    "n": 17,
+    "q25": 5.1819,
+    "q75": 9.1837,
+    "sd": 5.138
+   },
+   "knee_flexion_r_deg": {
+    "iqr": 5.5668,
+    "max": 16.076,
+    "mean": 8.8202,
+    "median": 9.2796,
+    "min": -2.1227,
+    "n": 17,
+    "q25": 6.4557,
+    "q75": 12.0225,
+    "sd": 4.549
+   },
+   "pelvis_pitch_anterior_deg": {
+    "iqr": 3.7557,
+    "max": 4.9679,
+    "mean": -1.1371,
+    "median": -0.2318,
+    "min": -6.3577,
+    "n": 17,
+    "q25": -3.2183,
+    "q75": 0.5374,
+    "sd": 3.1122
+   }
+  },
+  "standing_knee_right_minus_left_deg": {
+   "iqr": 1.8411,
+   "max": 8.8532,
+   "mean": 0.7768,
+   "median": 2.4577,
+   "min": -25.7701,
+   "n": 17,
+   "q25": 1.462,
+   "q75": 3.3031,
+   "sd": 7.495
+  },
+  "unscaled": {
+   "hs_minus_standing_deg": {
+    "iqr": 2.5935,
+    "max": 14.9847,
+    "mean": 6.6854,
+    "median": 6.9202,
+    "min": -0.6473,
+    "n": 17,
+    "q25": 4.6987,
+    "q75": 7.2922,
+    "sd": 4.6578
+   },
+   "knee_hs_deg": {
+    "iqr": 3.0335,
+    "max": 24.0153,
+    "mean": 15.5056,
+    "median": 15.1386,
+    "min": 9.0962,
+    "n": 17,
+    "q25": 13.5961,
+    "q75": 16.6296,
+    "sd": 3.3593
+   },
+   "knee_stance_min_deg": {
+    "iqr": 4.509,
+    "max": 14.2672,
+    "mean": 10.2966,
+    "median": 9.7571,
+    "min": 4.6815,
+    "n": 17,
+    "q25": 8.5015,
+    "q75": 13.0105,
+    "sd": 2.8053
+   },
+   "knee_swing_peak_deg": {
+    "iqr": 4.313,
+    "max": 73.5393,
+    "mean": 67.8281,
+    "median": 68.6669,
+    "min": 61.7268,
+    "n": 17,
+    "q25": 65.5752,
+    "q75": 69.8882,
+    "sd": 3.1856
+   },
+   "stance_min_minus_standing_deg": {
+    "iqr": 4.1027,
+    "max": 8.6948,
+    "mean": 1.4764,
+    "median": 1.851,
+    "min": -4.6801,
+    "n": 17,
+    "q25": -0.6501,
+    "q75": 3.4526,
+    "sd": 3.5078
+   }
+  }
+ },
+ "thresholds": {
+  "knee_drift_ptp_deg": 2.0,
+  "stop_high_deg": 15.0,
+  "stop_low_deg": -2.0
+ }
+}
