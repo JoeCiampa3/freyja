@@ -129,3 +129,26 @@ The four L4/5 items the spec leaves open are settled in CAD before cutting. Each
 - *Passing friction on a moment.* The expected moment depends on a contact-zone factor that two round 3 files disagree on. mu is the material property.
 - *Wear over 10^5 cycles.* The predicted 1.6 um is under one indicator count (2.5 um).
 - *Thresholds equal to the model's numbers.* A prediction is not a tolerance. The +/-20 % band is set here, before the part exists.
+
+## Amendments
+
+- 2026-12-18. Predictions for D5 (b), from `data/spine_bench/l45_predictions.json` (spine pivot CAD brief 1, T3; memo 133). Written by Code; the record stays proposed and no D6 threshold is changed. Every value carries its tag; the models are stated in that file. The rope modulus is 47.5 GPa (round 2 `targets.json` `cable.steel_7x19.e_rope_gpa`, a reseller page at fetch-summary, not EN 12385 or a maker sheet): `unsourced`, so each stiffness is also given at 0.7 and 1.3 times it.
+
+  | Prediction | 0.75 x D4 | 1.0 x D4 | 1.25 x D4 | Tag |
+  |---|---|---|---|---|
+  | Forward-back stiffness about the pivot, stops not touching (N m/deg) | 1281.4 | 1281.3 (897 to 1666 at 0.7 to 1.3 x modulus) | 1281.3 | [derived: rope only, rigid seats, frictionless tubes; unsourced modulus] |
+  | Side stiffness (N m/deg) | 377.3 | 377.3 (264 to 491) | 377.3 | same |
+  | First slack, forward: tendon, angle, moment | front_R, 0.129 deg, 170.4 N m | front_R, 0.172 deg, 227.2 N m | front_R, 0.215 deg, 284.0 N m | [derived] |
+  | First slack, back | back_L, 0.033 deg, 36.5 N m | back_L, 0.043 deg, 48.6 N m | back_L, 0.054 deg, 60.8 N m | [derived] |
+  | First slack, side right / left | side_R / side_L, 0.044 deg, 16.6 N m | 0.059 deg, 22.1 / 22.2 N m | 0.073 deg, 27.6 / 27.7 N m | [derived] |
+  | Holding moment at the layout's neutral, forward-back (N m) | 5.25 | 7.00 | 8.74 | [derived: the back and front preloads' levers do not balance; the level rests 0.005 deg into extension] |
+
+  | Prediction | Value | Tag |
+  |---|---|---|
+  | 7-day preload loss | at most 30.3 % of the squeeze (892 N; 23.0 to 36.6 % at 0.7 to 1.3 x modulus); 20.6 % with POM-C's creep exponent, borrowed | [design]: no sourced PET-P creep curve exists; the bound is materials.json's long-term criterion (1 % total strain at 15.07 MPa, 10^4 h) scaled linearly to 10.19 MPa, minus the elastic 0.31 %, over the cup's 5.37 mm harmonic-mean thickness, given back through the tendon (60 700 N/mm) and cup (177 400 N/mm) loop |
+  | Cup wall under the dome | 3.00 mm along the bore axis at the bore edge (3.69 mm along the sphere's normal), 10.97 mm at the rim | [derived: layout pivot] |
+  | r_p f_zone, the friction radius | 24.99 mm (f_zone 2.0827 at r_p 12, bore 14, tilt need 8.52 deg) | [derived: round 2 `leadcheck.pivot_level` at the laid-out geometry] |
+  | A1 moment at the standing squeeze 2941 N | 11.03 N m at mu 0.15, 16.17 N m at mu 0.22 | [derived: mu x squeeze x r_p f_zone] |
+  | The article's CAD mass | not yet: it waits for the solids (Part B) | - |
+
+  Findings against this record: the expected 30.9 mm and 13.6 to 20.0 N m (Consequences) are 14 mm x 2.2072, round 2's chosen r_p 14 at T9/10, which `spring_fit3.friction_band` carries through `leadcheck.pivot_friction_params`; at the laid-out r_p 12 the level's radius is 24.99 mm, and a moment read with 30.9 mm gives a mu 19 % low. The loss bound exceeds B5's 10 %. Both are for Joe (memo 133).
