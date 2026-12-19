@@ -230,7 +230,8 @@ def build(root=ROOT) -> dict:
     z_bore = math.sqrt(rp ** 2 - rb ** 2)
     pivot = {
         "centre": E([0.0, 0.0, 0.0], "mm", "[design, this brief: the bench origin]"),
-        "bore_axis": E([0.0, 1.0, 0.0], "-", "[derived: dome and cup bored along the L4/5 normal through the sphere centre, round 2 pivot_custom]"),
+        "bore_axis": E([0.0, 1.0, 0.0], "-", "[derived: dome and cup bored along the L4/5 normal through the sphere centre, round 2 pivot_custom; "
+                                                          "the cup's pre-tilt (cup_axis) is not applied to its bore here, memo 133]"),
         "r_p": E(rp, "mm", src(DETAIL, "pivot_fit", "levels", i, "chosen", "r_p_mm")),
         "rim": E(ch["rim_mm"], "mm", src(DETAIL, "pivot_fit", "levels", i, "chosen", "rim_mm")),
         "seat_od": E(ch["seat_od_mm"], "mm", src(DETAIL, "pivot_fit", "levels", i, "chosen", "seat_od_mm")),
@@ -244,6 +245,21 @@ def build(root=ROOT) -> dict:
         "bore_edge_below_centre": E(z_bore, "mm", "[derived: sqrt(r_p^2 - (bore/2)^2), round 2 leadcheck.pivot_level z_bore]"),
         "cup_bottom_below_centre": E(z_bore + PIV["cup_t_mm"], "mm", "[derived: z_bore + cup wall; equals cup_recess + t/2 (round 2 pivot_level)]"),
         "pocket_depth_band": E([-0.05, 0.05], "mm", "[design, adr-0056 D2: placeholder until the DMC2 qualification]"),
+    }
+    # spec 17 check 3: round 2 pre-tilts each cup toward forward bend so its range is centred on the level's (r2 spec 4.1 Tilt, leadcheck.tilt_need);
+    # L4/5's seat is not moved (ap 0), so round 2's tilt holds. The cup's recess, wall and rim are along its own axis.
+    fl, ex, lb = (rom["v1_target"][k][LEVEL]["value"] for k in ("flex_deg", "ext_deg", "lb_each_way_deg"))
+    pre = (fl - ex) / 2
+    tbr = ch["tilt_before_rim_deg"]
+    cup_axis = pose_R(fwd_deg=pre) @ Y
+    pivot["cup_pre_tilt_deg"] = E(pre, "deg", "[derived: (forward - back range) / 2, round 2 leadcheck.tilt_need pre_tilt, rom.json v1_target]")
+    pivot["cup_axis"] = E(cup_axis, "-", "[derived: the disc normal turned forward by the pre-tilt, as the routing poses forward bend]", nd=8)
+    pivot["rim_margin_deg"] = {
+        "forward": E(tbr - (fl - pre), "deg", "[derived: tilt before rim - the dome's tilt from the cup axis at the forward stop]"),
+        "back": E(tbr - (ex + pre), "deg", "[derived: the same at the back stop]"),
+        "side": E(tbr - math.hypot(pre, lb), "deg", "[derived: the same at the side stop, forward-back neutral]"),
+        "corner": E(tbr - math.hypot((fl + ex) / 2, lb), "deg", "[derived: the same at a forward-or-back stop with the side stop: round 2's tilt need]"),
+        "untilted_forward": E(tbr - fl, "deg", "[derived: the forward-stop margin if the cup were not pre-tilted]"),
     }
 
     # ---- plates: dome plates on the mean faces, cup plates under the cup (round 2's pivot_level, detail.json height_stack)

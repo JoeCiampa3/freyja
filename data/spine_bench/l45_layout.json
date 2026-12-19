@@ -705,7 +705,7 @@
   "experiments/dg-007-spine-column-r3/package/scripts/detail_route.py",
   "experiments/dg-007-spine-column-r3/package/scripts/r2path.py"
  ],
- "inputs": "sha256:0145a86c8507",
+ "inputs": "sha256:33d8ef20b2fa",
  "level": {
   "source": "[source: adr-0056 D1]",
   "unit": "-",
@@ -736,7 +736,7 @@
  },
  "pivot": {
   "bore_axis": {
-   "source": "[derived: dome and cup bored along the L4/5 normal through the sphere centre, round 2 pivot_custom]",
+   "source": "[derived: dome and cup bored along the L4/5 normal through the sphere centre, round 2 pivot_custom; the cup's pre-tilt (cup_axis) is not applied to its bore here, memo 133]",
    "unit": "-",
    "value": [
     0.0,
@@ -763,10 +763,24 @@
     0.0
    ]
   },
+  "cup_axis": {
+   "source": "[derived: the disc normal turned forward by the pre-tilt, as the routing poses forward bend]",
+   "unit": "-",
+   "value": [
+    0.0940197,
+    0.99557034,
+    0.0
+   ]
+  },
   "cup_bottom_below_centre": {
    "source": "[derived: z_bore + cup wall; equals cup_recess + t/2 (round 2 pivot_level)]",
    "unit": "mm",
    "value": 12.7468
+  },
+  "cup_pre_tilt_deg": {
+   "source": "[derived: (forward - back range) / 2, round 2 leadcheck.tilt_need pre_tilt, rom.json v1_target]",
+   "unit": "deg",
+   "value": 5.3949
   },
   "cup_recess_below_mean_face": {
    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/cup_recess_below_mean_face_mm",
@@ -810,6 +824,33 @@
    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/rim_mm",
    "unit": "mm",
    "value": 1.5
+  },
+  "rim_margin_deg": {
+   "back": {
+    "source": "[derived: the same at the back stop]",
+    "unit": "deg",
+    "value": 1.1654
+   },
+   "corner": {
+    "source": "[derived: the same at a forward-or-back stop with the side stop: round 2's tilt need]",
+    "unit": "deg",
+    "value": 0.0
+   },
+   "forward": {
+    "source": "[derived: tilt before rim - the dome's tilt from the cup axis at the forward stop]",
+    "unit": "deg",
+    "value": 1.1654
+   },
+   "side": {
+    "source": "[derived: the same at the side stop, forward-back neutral]",
+    "unit": "deg",
+    "value": 1.6165
+   },
+   "untilted_forward": {
+    "source": "[derived: the forward-stop margin if the cup were not pre-tilted]",
+    "unit": "deg",
+    "value": -4.2295
+   }
   },
   "seat_od": {
    "source": "experiments/dg-007-spine-column-r3/package/data/detail.json#/pivot_fit/levels/7/chosen/seat_od_mm",

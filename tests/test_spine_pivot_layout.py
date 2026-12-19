@@ -57,6 +57,23 @@ def test_the_pivot_is_spec_4_1s_l45_seat(doc):
     assert p["pocket_depth_band"]["source"].startswith("[design")
 
 
+def test_the_cup_is_pre_tilted_as_round_2s_and_every_stop_acts_at_or_before_the_rim(doc):
+    """Spec 17 check 3 at L4/5 (seat not moved, so round 2's tilt holds): pre-tilt = half the forward-back range's asymmetry, and the dome's
+    tilt from the cup axis at each stop and each forward-or-back-with-side corner is at most the tilt before the rim."""
+    p, r = doc["pivot"], doc["stops"]["ranges_deg"]
+    fwd, back, side = v(r["forward"]), v(r["back"]), v(r["side"])
+    pre = (fwd - back) / 2
+    assert v(p["cup_pre_tilt_deg"]) == pytest.approx(pre, abs=1e-4)
+    ax = np.array(v(p["cup_axis"]))
+    assert ax == pytest.approx([math.sin(math.radians(pre)), math.cos(math.radians(pre)), 0.0], abs=1e-6)  # toward the front: forward bend
+    m = p["rim_margin_deg"]
+    assert v(m["forward"]) == pytest.approx(v(p["tilt_before_rim_deg"]) - (fwd - pre), abs=1e-3)
+    assert v(m["side"]) == pytest.approx(v(p["tilt_before_rim_deg"]) - math.hypot(pre, side), abs=1e-3)
+    assert v(m["corner"]) == pytest.approx(v(p["tilt_before_rim_deg"]) - math.hypot((fwd + back) / 2, side), abs=1e-3)
+    assert min(v(m[k]) for k in ("forward", "back", "side", "corner")) >= -1e-3
+    assert v(m["untilted_forward"]) < 0          # drawn without the pre-tilt, the dome meets the rim before the forward stop
+
+
 def test_the_levers_are_spec_5_2s_and_hold_0_57_within_c56(doc):
     t = doc["tendons"]
     assert round(v(t["levers"]["back"]), 2) == 48.80
