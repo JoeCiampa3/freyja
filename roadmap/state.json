@@ -34,9 +34,7 @@
     "rm.v1-thread-budgets",
     "rm.v1-toe-actuation",
     "rm.v1-upper-arm-actuator-peak-req",
-    "rm.v1-workbench-actions",
-    "rm.v1-workbench-claude",
-    "rm.v1-workbench-sim"
+    "rm.v1-workbench-actions"
   ],
   "generated_by": "tools/roadmap",
   "inputs": [
@@ -66,7 +64,7 @@
       "kind": "interior",
       "parent": null,
       "path": "roadmap/nodes/rm.freyja-v1.md",
-      "reason": "70 leaves done, 0 active below",
+      "reason": "72 leaves done, 0 active below",
       "short": "Freyja v1",
       "signed_off": false,
       "status": "in_progress",
@@ -568,7 +566,7 @@
       "kind": "interior",
       "parent": "rm.freyja-v1",
       "path": "roadmap/nodes/rm.v1-ariadne.md",
-      "reason": "60 leaves done, 0 active below",
+      "reason": "62 leaves done, 0 active below",
       "short": "Ariadne",
       "signed_off": false,
       "status": "in_progress",
@@ -10360,7 +10358,7 @@
       "kind": "interior",
       "parent": "rm.v1-ariadne",
       "path": "roadmap/nodes/rm.v1-workbench.md",
-      "reason": "1 leaves done, 0 active below",
+      "reason": "3 leaves done, 0 active below",
       "short": "Workbench",
       "signed_off": false,
       "status": "in_progress",
@@ -10460,16 +10458,16 @@
       "estimate_days": 1.5,
       "evaluation": {
         "measured": null,
-        "reason": "not signed off",
-        "result": "fail"
+        "reason": "signed off",
+        "result": "pass"
       },
       "kind": "leaf",
       "parent": "rm.v1-workbench",
       "path": "roadmap/nodes/rm.v1-workbench-claude.md",
-      "reason": "not signed off",
+      "reason": "signed off",
       "short": "Claude tab",
-      "signed_off": false,
-      "status": "ready",
+      "signed_off": true,
+      "status": "done",
       "superseded_by": null,
       "tags": [],
       "title": "Claude Code tab: a terminal in the workbench running a read-only Claude Code session in the repo, for questions and short read-only tasks",
@@ -10572,7 +10570,7 @@
       "kind": "leaf",
       "parent": "rm.v1-workbench",
       "path": "roadmap/nodes/rm.v1-workbench-proved.md",
-      "reason": "blocked by rm.v1-workbench-actions, rm.v1-workbench-cad, rm.v1-workbench-claude, rm.v1-workbench-pickers, rm.v1-workbench-sim",
+      "reason": "blocked by rm.v1-workbench-actions, rm.v1-workbench-cad, rm.v1-workbench-pickers",
       "short": "Workbench proved",
       "signed_off": false,
       "status": "blocked",
@@ -10582,9 +10580,7 @@
       "uncleared_blockers": [
         "rm.v1-workbench-actions",
         "rm.v1-workbench-cad",
-        "rm.v1-workbench-claude",
-        "rm.v1-workbench-pickers",
-        "rm.v1-workbench-sim"
+        "rm.v1-workbench-pickers"
       ]
     },
     "rm.v1-workbench-sim": {
@@ -10606,16 +10602,16 @@
       "estimate_days": 3.0,
       "evaluation": {
         "measured": null,
-        "reason": "not signed off",
-        "result": "fail"
+        "reason": "signed off",
+        "result": "pass"
       },
       "kind": "leaf",
       "parent": "rm.v1-workbench",
       "path": "roadmap/nodes/rm.v1-workbench-sim.md",
-      "reason": "not signed off",
+      "reason": "signed off",
       "short": "Sim pane",
-      "signed_off": false,
-      "status": "ready",
+      "signed_off": true,
+      "status": "done",
       "superseded_by": null,
       "tags": [],
       "title": "Sim pane: Code's runs viewed in the app as in MuJoCo's viewer, the model drawn from its own XML and any recorded run played and scrubbed, with joint torques, speeds and contact forces on one time cursor",

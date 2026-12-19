@@ -4,7 +4,7 @@
 
 ## Counts
 
-- done: 73
+- done: 75
 - in_progress: 21
 - ready: 18
 - expandable: 9
@@ -50,8 +50,6 @@ none
 - `rm.v1-toe-actuation` Toe joint actuation or compliance as the toe-joint record specifies, built and bench-qualified (stub, not yet decomposed)
 - `rm.v1-upper-arm-actuator-peak-req` Upper-arm actuator-peak requirement written as a torque ceiling (4 times each actuator's peak demand) that actuator selection is checked against (manual, 0.5 d)
 - `rm.v1-workbench-actions` Workbench acts only through `fy`: a whitelist of commands it may start, each with its arguments checked, output streamed to a log pane, and nothing else in the app able to write to the repo (manual, 1.5 d)
-- `rm.v1-workbench-claude` Claude Code tab: a terminal in the workbench running a read-only Claude Code session in the repo, for questions and short read-only tasks (manual, 1.5 d)
-- `rm.v1-workbench-sim` Sim pane: Code's runs viewed in the app as in MuJoCo's viewer, the model drawn from its own XML and any recorded run played and scrubbed, with joint torques, speeds and contact forces on one time cursor (manual, 3 d)
 
 ## Active
 
