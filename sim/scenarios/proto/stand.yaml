@@ -50,6 +50,7 @@ params:
   toe_off_behind_m: 0.12             # a support foot whose ankle is this far behind its hip rolls on its ball (heel lifted) ...
   toe_off_release_m: 0.07            # ... until it is less than this behind
   toe_off_xi_ahead_m: 0.20           # ... and only while the capture point is this far ahead of its front edge (then while ahead at all): push-off, not a held stagger
+  toe_off_trailing_after_step: true  # pass 14: after a step the foot that did not land rolls while the capture point is ahead of it at all (no 0.20 gate)
   toe_off_pitch_deg: 20.0            # the hip-to-ball reach of a rolling foot is taken at this heel-up pitch
   toe_contact_inset_m: 0.008         # a rolling foot stands on its toe box: contact points this far in from each of its edges
   step_toe_unload_s: 0.12            # a foot on its ball unloads over this (a flat foot in step_unload_s) ...

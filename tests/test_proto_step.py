@@ -2617,3 +2617,74 @@ def test_after_the_long_forward_catch_step_the_split_stance_is_a_rest_well_insid
     assert later[i, 1] >= SPLIT_MARGIN_M, ("least depth (mm, t)", round(1000 * later[i, 1], 1), later[i, 0])
     j = int(np.argmax(later[:, 2]))
     assert later[j, 2] <= SPLIT_SPEED_MPS, ("largest speed (m/s, t)", round(later[j, 2], 3), later[j, 0])
+
+
+# Pass 14: a forward catch step that lands 0.34 to 0.37 m ahead of the other foot (a band between the 0.27 m landing that squares
+# up and the 0.39 m one that rests split). Measured on 01e7f20: the grid shove straight ahead at 0.85 of the gate's limit (noise
+# seed 0) lands 0.365 m ahead, its squaring step is cancelled (step_square_max_fore_aft_m), the capture point leaves the step-
+# trigger hull 0.30 s later and she takes 4 steps with a 44 ms contact; the unseen 6a0b0a10 held-1 (7.6 deg, 0.417 m/s) seed 0
+# lands 0.358 m ahead and ends the same way (4 steps, a 3 ms contact). Targets fixed by the reviewer before the pass: each passes
+# the gate's findings with at most 2 steps, at the frozen timestep.
+SPLIT_BAND_MAX_STEPS = 2
+
+
+def test_after_a_step_the_foot_that_did_not_land_rolls_on_its_ball_while_the_capture_point_is_ahead_of_it_at_all():
+    """Pass 14, the cause measured on 01e7f20: in those landings the capture point is 165 to 185 mm ahead of the rear foot's front
+    edge, under toe_off_xi_ahead_m (0.20 m), so the rear foot stays flat (from 0.39 m on it is 230 mm or more ahead and the foot
+    rolls, push-000-1p00). On the flat, stretched rear leg the knee and pelvis tasks fight the balance law for about 200 ms (pelvis
+    residual 13 to 18 rad/s^2 against under 1 with the foot rolling; the plan's centre of pressure 130 to 180 mm ahead of the law's,
+    at the front toe, the rear foot at its 38 N floor), the capture point runs about 100 mm straight back and out of the narrow
+    diagonal stance, and she steps again. The toe_off_xi_ahead_m gate keeps a held stagger before any step flat (push-off, not a
+    held stagger); after a step the foot that did not land is the trailing foot of the stance she recovers in, and rolls on its
+    ball whenever its ankle is toe_off_behind_m behind its hip and the capture point ahead of its front edge at all (the gate's
+    own hold condition). The landed foot, and every foot before a step, keep the gate."""
+    assert P.get("toe_off_trailing_after_step") is True
+    assert STAND["params"].get("toe_off_trailing_after_step") is True
+    su, mod = _setup()
+    ctrl = mod.controller()
+    ctrl.stepper.enabled = False
+    mod.act(_obs(su, 0.0))
+    wsm = ws()
+    calls = []
+    orig = wsm.toe_off
+
+    def spy(*a, **k):
+        calls.append(k["xi_min"])
+        return orig(*a, **k)
+
+    wsm.toe_off = spy
+    try:
+        st = ctrl.stepper
+        xi = np.zeros(2)
+        gate = float(P["toe_off_xi_ahead_m"])
+        for steps, landed, want in ((0, None, {"right": gate, "left": gate}), (1, "right", {"right": gate, "left": 0.0}),
+                                    (2, "left", {"right": 0.0, "left": gate})):
+            st.steps, st.landed = steps, landed
+            calls.clear()
+            ctrl._toe_rule({"right": True, "left": True}, xi)
+            assert dict(zip(("right", "left"), calls)) == want, (steps, landed, calls)
+    finally:
+        wsm.toe_off = orig
+
+
+def _grid_case(direction_deg, fraction):
+    """A step-gate shove off the published grid (published onset, the gate's limit and run length), as the reviewer's grid sweep
+    builds it."""
+    p = GATES["gates"]["step"]["push"]
+    c = proto._push_case("step", p, float(direction_deg), float(fraction), proto.PUBLISHED_ONSET_S,
+                         "g-%03d-%03d" % (round(direction_deg), round(100 * fraction)), True)
+    c["duration_s"] = proto.run_length_s(GATES, "step", c["push"]["onset_s"])
+    return c
+
+
+@pytest.mark.parametrize("which", ["grid-000-0p85-seed0", "6a0b0a10-held-1-seed0"])
+def test_a_forward_catch_step_into_a_split_stance_of_0p34_to_0p37_m_ends_standing_with_at_most_two_steps(which):
+    if which.startswith("grid"):
+        case, seed = _grid_case(0.0, 0.85), 0
+    else:
+        case, seed = [c for c in proto.gate_cases(GATES, "step", "6a0b0a10") if c["id"] == "held-1"][0], 0
+    r = proto.run_case(case, seed, STEP, gates=GATES, options=OPTIONS)
+    bad = [(f["metric"], f["value"]) for f in r["findings"] if not f["ok"]]
+    steps = [f["value"] for f in r["findings"] if f["metric"] == "steps"][0]
+    assert r["passed"] and not bad, (r["outcome"], bad)
+    assert steps is not None and steps <= SPLIT_BAND_MAX_STEPS, steps

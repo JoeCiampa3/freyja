@@ -353,8 +353,18 @@ class Controller:
             hip, ank = r.body_pos(r.body[f"thigh_{s}"]), r.body_pos(r.foot[s])
             fwd = r.sole_frame(s)[1][:, 0]
             ahead = float(np.dot(np.asarray(xi)[:2] - self._pivot(s)[:2], fwd[:2] / max(float(np.linalg.norm(fwd[:2])), 1e-12)))
+            xi_min = float(p["toe_off_xi_ahead_m"])
+            if bool(p.get("toe_off_trailing_after_step", False)) and st.steps > 0 and st.landed is not None and s != st.landed:
+                # M2 session 3 pass 14: after a step the foot that did not land (the trailing foot of the stance she recovers in)
+                # rolls while the capture point is ahead of its front edge at all. After a forward catch step landing 0.33 to 0.37 m
+                # ahead the capture point is 165 to 185 mm ahead of that edge, under toe_off_xi_ahead_m: the rear foot stayed flat,
+                # the knee and pelvis tasks on the stretched rear leg fought the balance law for about 200 ms (the plan's centre of
+                # pressure 130 to 180 mm ahead of the law's), the capture point ran about 100 mm back and out of the narrow diagonal
+                # stance and she stepped again (6a0b0a10 held-1 seed 0, the grid shove at 0 deg and 0.85 of the limit). The gate
+                # still keeps a held stagger before any step flat
+                xi_min = 0.0
             if wbc_step.toe_off(hip[:2], ank[:2], fwd[:2], self.toe[s], float(p["toe_off_behind_m"]), float(p["toe_off_release_m"]),
-                                xi_ahead=ahead, xi_min=float(p["toe_off_xi_ahead_m"])):
+                                xi_ahead=ahead, xi_min=xi_min):
                 cand[s] = float(np.dot((hip - ank)[:2], fwd[:2]))
         if cand:
             out[max(cand, key=cand.get)] = True
