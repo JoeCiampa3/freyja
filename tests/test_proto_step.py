@@ -1659,7 +1659,12 @@ def test_after_a_step_the_stand_point_lies_between_the_feet_as_the_balance_law_s
     ball, and the standing aim walked home to the midpoint of the two sole centres at stand_return_speed_mps. That point lies
     about 40 mm off the line from the ball to the front sole, at the edge of what the ball and the front foot give: the capture
     point followed the aim out of the hull (5 mm past it at 7.66 s) and she took two more steps and fell. Target: once she has
-    stepped, the stand point is the midpoint of the balance law's feet (a rolling foot by its toe strip), recomputed each sample."""
+    stepped, the stand point is the midpoint of the balance law's feet (a rolling foot by its toe strip), recomputed each sample.
+
+    INTENT CHANGED in M2 session 3 pass 11 (memo 129d finding 1, the reviewer's decision): the stand point still lies on the
+    segment between the balance law's feet, but it is that segment's point deepest inside the step-trigger hull, not its
+    midpoint. After the 0.39 m catch step of push-000-1p00 the midpoint lay 44.6 mm inside a band about 90 mm wide and the
+    aim's 172 mm walk to it was a two-second drift that, at half the timestep, ended in a second step and a fall."""
     su, mod = _setup()
     ctrl = mod.controller()
     r = ctrl.robot
@@ -1670,7 +1675,18 @@ def test_after_a_step_the_stand_point_lies_between_the_feet_as_the_balance_law_s
     mod.act(_obs(su, 0.002))
     tc, _ = r.toe_frame("right")
     lc, _ = r.sole_frame("left")
-    assert np.allclose(ctrl.ref["com"][:2], 0.5 * (tc[:2] + lc[:2]), atol=1e-9), (ctrl.ref["com"][:2], tc[:2], lc[:2])
+    m = ws()
+    margin = float(ctrl.p["dcm_cop_margin_m"])
+    frames = {s: r.sole_frame(s) for s in ("right", "left")}
+    feet = {s: ctrl._balance_foot(s, frames, margin) for s in ("right", "left")}
+    hull = ctrl.stepper.hull_of(m.feet_points(feet, ("right", "left"), margin))
+    a, b, q = tc[:2], lc[:2], ctrl.ref["com"][:2]
+    u = float(np.dot(q - a, b - a) / np.dot(b - a, b - a))
+    assert 0.0 <= u <= 1.0 and np.allclose(q, a + u * (b - a), atol=1e-9), (q, a, b)       # on the segment between them
+    depth = lambda x: m.hull_depth(x, hull)[0]
+    best = max(depth(a + v * (b - a)) for v in np.linspace(0.0, 1.0, 2001))
+    assert depth(q) >= best - 1e-6, (depth(q), best)                                        # and none of its points lies deeper
+    assert depth(q) >= depth(0.5 * (a + b)) and depth(q) > 0.0
     # both feet flat (ADDED later in the session, the backward full shove test and push-000-0p70: after a fore-aft step she stood
     # split with the centre of mass at the midpoint of the sole centres and the front knee at 22 to 23 degrees; near straight, a
     # hip 60 mm nearer one ankle than the other bends that knee that much): the stand point is where her hips' midpoint lies over
@@ -2551,3 +2567,53 @@ def test_no_squaring_step_while_the_centre_of_mass_decelerates_behind_the_landed
             assert st.state == "unload" and st.swing == "left" and st.squaring, xi
         else:
             assert st.state == "stand" and st.square_pending == "right", (xi, st.state)
+
+
+# Pass 11: the split stance after the long forward catch step (memo 129d finding 1). push-000-1p00 seed 1 at 6a0b0a1: one catch step
+# lands at 5.344 s 0.394 m ahead of the other foot, the squaring step is cancelled (step_square_max_fore_aft_m), and in the split
+# stance the capture point runs toward the diagonal edge behind and outside the front foot: 24.4 mm inside the step-trigger hull
+# at 6.75 s at the frozen timestep, out of it at half the timestep (a second step at 6.77 s, a fall at 8.0 s), the centre of mass
+# speeding up to 0.098 m/s. The split stance must be a rest. Targets fixed before the fix (the brief's T1): from 1.0 s after the
+# first touchdown to the end of the run no further step, the centre of mass's horizontal speed at most the gate's rest line
+# (0.05 m/s) and the capture point at least 35 mm inside the step-trigger hull, at the frozen timestep and at half of it.
+
+SPLIT_MARGIN_M = 0.035
+SPLIT_SPEED_MPS = 0.05
+
+
+def _split_stance_run(seed, scale):
+    """push-000-1p00 as the step gate runs it (onset 5.0 s), at timestep_scale `scale`: (stepper events, rows of (t, the capture
+    point's depth inside the step-trigger hull (m), the centre of mass's horizontal speed (m/s)) at every control step)."""
+    case = [c for c in proto.gate_cases(GATES, "step") if c["id"] == "push-000-1p00"][0]
+    mod = wbc()
+    m = ws()
+    rows = []
+
+    def act(obs):
+        tau = mod.act(obs)
+        c = mod.controller()
+        margin = float(c.p["dcm_cop_margin_m"])
+        frames = {s: c.robot.sole_frame(s) for s in SIDES_}
+        feet = {s: c._balance_foot(s, frames, margin) for s in SIDES_}
+        hull = c.stepper.hull_of(m.feet_points(feet, SIDES_, margin))
+        rows.append((float(obs["t"]), m.hull_depth(c.last["xi"], hull)[0], float(np.linalg.norm(c.last["vcom"][:2]))))
+        return tau
+
+    import types
+    W = types.SimpleNamespace(CONTRACT=mod.CONTRACT, VERSION=mod.VERSION, reset=mod.reset, act=act)
+    r = proto.run_case(case, seed, STEP, gates=GATES, options=OPTIONS, controller=W, timestep_scale=scale)
+    return r, list(mod.controller().stepper.events), np.array(rows)
+
+
+@pytest.mark.parametrize("scale", [1.0, 0.5])
+def test_after_the_long_forward_catch_step_the_split_stance_is_a_rest_well_inside_the_feet(scale):
+    r, events, rows = _split_stance_run(1, scale)
+    tds = [t for t, what, _ in events if what == "touchdown"]
+    assert r["outcome"] == "completed" and tds, (r["outcome"], events)
+    t_rest = tds[0] + 1.0
+    assert all(t < t_rest for t, _, _ in events), events
+    later = rows[rows[:, 0] >= t_rest]
+    i = int(np.argmin(later[:, 1]))
+    assert later[i, 1] >= SPLIT_MARGIN_M, ("least depth (mm, t)", round(1000 * later[i, 1], 1), later[i, 0])
+    j = int(np.argmax(later[:, 2]))
+    assert later[j, 2] <= SPLIT_SPEED_MPS, ("largest speed (m/s, t)", round(later[j, 2], 3), later[j, 0])

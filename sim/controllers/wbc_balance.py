@@ -164,12 +164,16 @@ class DCMBalance:
     def omega(self, com_height_m) -> float:
         return math.sqrt(self.g / max(com_height_m, 0.1))
 
-    def __call__(self, com, com_vel, xi_ref, support_hull, floor_z=0.0) -> np.ndarray:
+    def __call__(self, com, com_vel, xi_ref, support_hull, floor_z=0.0, xi_ref_vel=None) -> np.ndarray:
         """-> the desired horizontal centre-of-mass acceleration (2,). support_hull: counter-clockwise (n, 2) polygon already
-        shrunk by the margin."""
+        shrunk by the margin. xi_ref_vel: the reference's own rate (2,), m/s (M2 session 3 pass 11): with it the law asks
+        xi' = xi_ref' - k (xi - xi_ref), p = xi + (k / w)(xi - xi_ref) - xi_ref' / w, so a moving reference is tracked without
+        the lag xi_ref' / k."""
         w = self.omega(com[2] - floor_z)
         xi = com[:2] + com_vel[:2] / w
         p = xi + (self.k / w) * (xi - np.asarray(xi_ref[:2]))
+        if xi_ref_vel is not None:
+            p = p - np.asarray(xi_ref_vel, dtype=float)[:2] / w
         p_clip = clip_along_ray(xi, p, support_hull) if self.ray else clip_to_polygon(p, support_hull)
         self.last = {"xi": xi, "cop_wanted": p, "cop": p_clip, "omega": w}
         return w * w * (com[:2] - p_clip)

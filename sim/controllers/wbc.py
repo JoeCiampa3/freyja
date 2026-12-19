@@ -160,6 +160,7 @@ class Controller:
         self.anchor = {}                                          # {side: a rolling foot's front edge when it began to roll}
         self._stance_foot = None                                  # the last stance foot (the balance blend after a touchdown)
         self.centre_i = np.zeros(2)                               # the centring term added to the standing aim after a step (m)
+        self.aim_vel = np.zeros(2)                                # the standing aim's rate fed forward to the balance law (pass 11)
 
     # ---------------------------------------------------------------- references, from the first observation
     def _stand_xy(self, centres) -> np.ndarray:
@@ -626,6 +627,12 @@ class Controller:
             # M2 session 2: once she has stepped, the stand point is between the feet as the balance law sees them (a rolling
             # foot by its toe strip), so it stays inside what a split stance on a ball gives (push-000-0p70 seed 0)
             ref["com"][:2] = self._stand_xy({s: (feet[s][0], feet[s][1]) for s in SIDES})
+            if bool(p.get("stand_split_deepest", False)):
+                # M2 session 3 pass 11: not their midpoint but the point between them deepest inside the step-trigger hull. After
+                # the long forward catch step (push-000-1p00 seed 1) the midpoint lay 44.6 mm inside that hull, 110 mm behind and
+                # left of where the shove's motion ended (the deepest point, 55 mm, is 20 mm from the capture point at touchdown):
+                # the aim's walk there at stand_return_speed_mps was the drift back of memo 129d finding 1 (0.1 m/s, until 7.2 s)
+                ref["com"][:2] = self._deepest_between(feet, margin)
         elif st.steps > 0:
             # both feet flat: where the hips' midpoint is over the ankles' midpoint, so both legs are equally long and both knees
             # can be near straight (at the sole centres' midpoint a split stance kept its front knee at 22 degrees)
@@ -638,6 +645,7 @@ class Controller:
             # straight-line return the law asks for leaves the narrow min-share hull of a wide or staggered stance
             ref["aim"] = st.clip_to(xi, st.balance_hull(feet, margin)) if st.state == "stand" else ref["aim"]
         v_aim = float(p.get("stand_return_speed_mps", 0.0))
+        aim_before = np.array(ref["aim"], dtype=float)[:2].copy()
         if st.state == "stand" and st.square_pending is not None:
             # M2 pass 5: while a squaring step is pending the aim is the landed foot's centre at once (aim_goal): the law's centre
             # of pressure xi + (k / w)(xi - centre) then lies on the trailing side of xi, inside what both feet give
@@ -648,6 +656,15 @@ class Controller:
             ref["aim"] = ref["aim"] + (d if n <= v_aim / self.rate_hz else d * (v_aim / self.rate_hz / n))
         else:
             ref["aim"] = ref["com"][:2].copy()
+        # M2 session 3 pass 11: the aim's walk home at stand_return_speed_mps is fed forward to the balance law (only that walk: a
+        # jump of the aim is no rate). Without it the capture point trailed the walking aim by stand_return_speed_mps / dcm_gain_per_s
+        # (67 mm), and in the split stance after the long forward catch step that lag lay across the narrow band between the
+        # feet: the law asked for a centre of pressure outside the front foot's sole sideways (push-000-1p00 seed 1)
+        self.aim_vel = np.zeros(2)
+        if bool(p.get("stand_aim_feedforward", False)) and v_aim > 0.0 and st.state == "stand" and st.square_pending is None:
+            d = (np.asarray(ref["aim"], dtype=float)[:2] - aim_before) * self.rate_hz
+            if float(np.linalg.norm(d)) <= v_aim * (1.0 + 1e-6):
+                self.aim_vel = d
         self._centre_update(xi)
         support = st.support()
         ceiling = st.force_ceiling(t)
@@ -963,6 +980,35 @@ class Controller:
         self.act_s.append(time.perf_counter() - t0)
         return tau
 
+    def _deepest_between(self, feet, margin) -> np.ndarray:
+        """The point of the segment between the two feet's centres as the balance law sees them (a rolling foot by its toe strip)
+        that lies deepest inside the step-trigger hull (both feet, each shrunk by margin). Exact: along the segment each edge's
+        depth is linear, so the least of them peaks at an end or where two edges' depths cross; of equally deep points the one
+        nearest the segment's middle (the same for a left and a right step). The reviewer's change to pass 11's 101 samples, which
+        stood 0.26 mm short of the deepest and moved in 4 mm steps."""
+        hull = np.asarray(self.stepper.hull_of(wbc_step.feet_points(feet, SIDES, margin)), dtype=float)
+        a, b = (np.asarray(feet[s][0], dtype=float)[:2] for s in SIDES)
+        c, m = [], []
+        for i in range(len(hull)):
+            p0, e = hull[i], hull[(i + 1) % len(hull)] - hull[i]
+            L = float(np.linalg.norm(e))
+            if L < 1e-12:
+                continue
+            c.append(float(e[0] * (a[1] - p0[1]) - e[1] * (a[0] - p0[0])) / L)
+            m.append(float(e[0] * (b[1] - a[1]) - e[1] * (b[0] - a[0])) / L)
+        c, m = np.array(c), np.array(m)
+        us = [0.0, 1.0]
+        for i in range(len(c)):
+            for j in range(i + 1, len(c)):
+                if abs(m[i] - m[j]) > 1e-12:
+                    u = (c[j] - c[i]) / (m[i] - m[j])
+                    if 0.0 < u < 1.0:
+                        us.append(float(u))
+        depth = [float((c + m * u).min()) for u in us]
+        best = max(depth)
+        u = min((u for u, d in zip(us, depth) if d >= best - 1e-9), key=lambda u: abs(u - 0.5))
+        return a + u * (b - a)
+
     def _friction_reg(self):
         """M2 session 3 pass 9 (kept in pass 10): per contact point, the QP's extra weight on its tangential force: friction_use_reg
         over its foot's last planned share of her weight (at least 0.05), so that a light foot is asked for little friction. The plan
@@ -1005,7 +1051,7 @@ class Controller:
         def both():
             hull = (wbc_step.min_share_hull(feet, margin, st.share, st.hull_of) if st.share > 0.0
                     else st.hull_of(wbc_step.feet_points(feet, SIDES, margin)))
-            a = bal(com, vcom, np.array([*(ref["aim"] + self.centre_i), 0.0]), hull, floor)
+            a = bal(com, vcom, np.array([*(ref["aim"] + self.centre_i), 0.0]), hull, floor, xi_ref_vel=self.aim_vel)
             return a, dict(bal.last)
 
         def on(side):

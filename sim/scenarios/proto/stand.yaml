@@ -19,6 +19,8 @@ params:
   dcm_cop_margin_m: 0.025            # the desired centre of pressure is clipped into the soles' hull shrunk by this
   dcm_clip_along_ray: true           # ... cut back along the line from the capture point, not to the nearest point (keeps its direction)
   stand_return_speed_mps: 0.1        # after a touchdown the standing aim starts at the clipped capture point and moves home at this speed
+  stand_aim_feedforward: true        # M2 session 3 pass 11: ... and the law is fed that walk's rate (no lag of speed / dcm_gain_per_s = 67 mm)
+  stand_split_deepest: true          # pass 11: home in a stance on a ball is the point between the feet deepest in the step-trigger hull
   stand_centre_ki_per_s: 1.0         # after a step: the aim gains the integral of (aim - capture point) at this rate (slower than dcm_gain_per_s) ...
   stand_centre_max_m: 0.03           # ... held to this length (twice the 15 mm gap measured in a split stance)
   # contact model of the QP
