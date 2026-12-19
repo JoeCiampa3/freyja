@@ -4,7 +4,7 @@ id: rm.v1-head-structure
 title: "Head structure designed, fabricated and verified against its load envelope: the head mount, the head mass and the routing for the head harness"
 short: Head
 parent: rm.v1-skeletal
-blocked_by: [rm.v1-upper-arm-validated, rm.v1-spine-concept, rm.v1-ariadne-task-loads, rm.v1-envelope-built, rm.v1-ariadne-body-plans]
+blocked_by: [rm.v1-provisional-design-rules, rm.v1-spine-concept, rm.v1-ariadne-task-loads, rm.v1-envelope-built, rm.v1-ariadne-body-plans]
 stub: true
 tags: ["region:head"]
 ---
