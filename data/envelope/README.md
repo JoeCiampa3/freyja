@@ -8,7 +8,7 @@ This list was one cell of the layout table in `CONVENTIONS.md` section 2 until 2
 
 - `examples/`: the worked clearance example. Also the worked examples `pelvis_box_*`, `thorax_box_*` and `trunk_union_*` (poses in the model body frames since brief 7); brief 6: `thigh_components_*`, a candidate against the thigh's registry, with the committed `.out` of `fy envelope check`; `thigh_foreign/`, the same with a pelvis-fixed part swept over hip flexion; the arm examples `upper_arm_cylinder_*`, `forearm_box_*` and `arm_union_*`.
 - `body_density.json` (authored by Joe): body fat fraction and lung volume with sources, the Blender volumes of v1, v2 and v3.
-- `reference_densities.json`: Winter Table 4.1 length fractions and densities as Joe transcribed them, edition and page blank until he fills them.
+- `reference_densities.json`: Winter Table 4.1 length fractions and densities as Joe transcribed them, with the edition and page he read them from.
 - `dumas2015_table1_female.json`: the Dumas 2015 Table 1 abdomen and thorax landmarks, reference lengths and the uniform-density statement; the mass cuts read it.
 - `components/<segment>.yaml`: the component registry, `components/1`; only `thigh_R.yaml`, a worked example of hand-typed primitives, exists.
 - `reservations.yaml` (authored by Joe): notes on the hands and face; schema `reservations/1`. The spine left it in memo 115 (Joe's choice of 2026-12-12).
