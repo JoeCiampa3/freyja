@@ -467,6 +467,17 @@ def test_failing_ids_are_read_from_pytests_short_summary(stdout, ids):
     assert state.failing_ids(stdout) == ids
 
 
+def test_an_xfail_applied_through_a_named_marker_is_listed(repo):
+    """Heimdall audits 1 to 5: tests/test_bias.py applies its strict xfail as `@GAIN_ORDER_XFAIL`, a module-level name, and STATE missed it."""
+    (repo / "tests").mkdir(exist_ok=True)
+    (repo / "tests" / "test_named.py").write_text(
+        "import pytest\n\nKNOWN = pytest.mark.xfail(strict=True, raises=AssertionError, reason=(\n    'one half '\n    'and the other'))\n"
+        "SLOW = pytest.mark.slow\n\n\nclass TestX:\n    @KNOWN\n    def test_m(self):\n        assert False\n\n    @SLOW\n    def test_s(self):\n        pass\n")
+    text = state.generate(repo, run=False)
+    sec = text.split("## Known failing (xfail)")[1].split("\n## ")[0]
+    assert "tests/test_named.py::test_m | strict | one half and the other" in sec and "test_s" not in sec
+
+
 def test_the_xfail_section_says_none_when_there_are_none(repo):
     assert "## Known failing (xfail)\n\nnone\n" in state.generate(repo, run=False)
 
