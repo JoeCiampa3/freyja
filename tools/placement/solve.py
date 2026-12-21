@@ -1,0 +1,378 @@
+"""The placement search (body plans brief 2, section 4). numpy and scipy only; every random draw comes from the run's seed, so a run repeats.
+
+1. Starts. Every free body gets a random pose in the room its region leaves (a Sobol position, a uniform direction) and one of its proposed
+   shapes and regions. All violations are pushed out together: a damped Gauss-Newton step per body on the sampled points that break a rule.
+   A start that jams gets its worst body thrown somewhere else a few times, and keeps a throw only if it helped.
+2. Refinement. The best starts are raised by a sequence of linear programs: the largest slack s such that every nearby sampled margin, taken
+   as linear in the bodies' small moves, stays at or above s. A step is kept only if the true slack rose; otherwise the move limit shrinks.
+
+`Problem.slack` is the sampled slack. verify.py gives the number that is reported.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.optimize import linprog
+from scipy.stats import qmc
+
+from . import bodies as bd
+
+VERSION = "1"                 # part of every run's key: raised by hand when the search or a rule changes what a run would find
+COARSE_MM, FINE_MM = 12.0, 4.0    # sample spacing of the starts and of the refinement
+SEE_MM = 30.0                 # margins above this are only bounded from below: a slack is never that large in a segment this full
+PLANE_TOL_MM = 0.05           # a plane met to this is met (rounding of a part that rests on it)
+KEEP = 60                     # near points one body or pair may bring to a step before they are thinned to what binds
+_g = np.random.default_rng(0).normal(size=(60, 6))
+PROBES = np.vstack([np.zeros((1, 6)), 6 * np.eye(6), -6 * np.eye(6), 6 * _g / np.abs(_g).max(axis=1, keepdims=True)])    # small moves, mm at a 40 mm rim
+MIRROR6 = np.array([1.0, -1.0, 1.0, -1.0, 1.0, -1.0])    # a master's (move, turn) as its mirror image makes it
+
+
+@dataclass
+class Settings:
+    starts: int = 256
+    refine: int = 12
+    push: int = 60            # push-out iterations of one start
+    throws: int = 6           # times a jammed start throws its worst body elsewhere
+    rethrow: int = 25         # push-out iterations after a throw
+    lps: int = 60             # linear programs of one refinement
+
+    def as_dict(self):
+        return {"starts": self.starts, "refine": self.refine, "push": self.push, "throws": self.throws, "rethrow": self.rethrow, "lps": self.lps,
+                "coarse_mm": COARSE_MM, "fine_mm": FINE_MM}
+
+
+@dataclass
+class Choice:
+    """One way a body may be tried: a shape (as Body.shapes) and a region."""
+    shapes: list
+    region: str
+    names: dict | None = None         # tenant -> the proposed shape's name, for the parts known only by volume
+    solo_mm: float | None = None      # its slack with nothing but the static obstacles in the segment
+
+
+class Problem:
+    """The bodies of one content in one segment. `movers` are Body masters with their choices; an entry of `mirrored` adds the image."""
+
+    def __init__(self, space, movers: list, choices: list, statics: list):
+        self.space, self.statics = space, statics
+        self.movers, self.choices = movers, choices
+        self._local = {}
+
+    # ---- poses
+
+    def bodies(self, X) -> list:
+        """[(body, R, t, master index or -1, mirrored?)] of a state X, a list of (R, t, choice index) per mover."""
+        out = []
+        for i, (R, t, c) in enumerate(X):
+            out.append((self.movers[i], R, t, i, False))
+            if self.movers[i].side:
+                out.append((self.movers[i], bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t, i, True))
+        return out + [(b, b.R, b.t, -1, False) for b in self.statics]
+
+    def shapes(self, X, k, i):
+        return self.choices[i][X[i][2]].shapes if i >= 0 else self.statics[k].shapes
+
+    def local(self, shapes, step):
+        key = (id(shapes), step)
+        if key not in self._local:
+            self._local[key] = (shapes, np.vstack([bd.samples(s, step) + o for s, o in shapes]))      # held, so its id is not reused
+        return self._local[key][1]
+
+    # ---- margins
+
+    def contacts(self, X, step, limit) -> tuple:
+        """Every sampled margin below `limit`: (values, hard?, Jacobian rows (n, 6 * movers), pair labels). Also the least soft and hard margin."""
+        B = self.bodies(X)
+        n = 6 * len(self.movers)
+        vals, hard, who_a, Ja, who_b, Jb, tag = [], [], [], [], [], [], []
+        low = [np.inf, np.inf]
+        worst = np.full(len(self.movers), np.inf)
+
+        def add(m, G, P, a, b, is_hard, label):
+            k = m < limit
+            lo = float(m.min())
+            low[is_hard] = min(low[is_hard], lo)
+            for q in (a, b):
+                if q is not None and B[q][3] >= 0:
+                    worst[B[q][3]] = min(worst[B[q][3]], lo)
+            if not k.any():
+                return
+            m, G, P = m[k], G[k], P[k]
+            if len(m) > KEEP:                            # a flat face has hundreds of near points: keep those that some small move would break first
+                J = np.hstack([G, _cross(P - B[a][2], G) / 40.0])
+                j = np.unique(np.argmin(m[:, None] + J @ PROBES.T, axis=0))
+                m, G, P = m[j], G[j], P[j]
+            for q, sign, WW, JJ in ((a, 1.0, who_a, Ja), (b, -1.0, who_b, Jb)):
+                if q is None or B[q][3] < 0:
+                    WW.append(np.full(len(m), -1)), JJ.append(np.zeros((len(m), 6)))
+                    continue
+                J = sign * np.hstack([G, _cross(P - B[q][2], G)])
+                WW.append(np.full(len(m), B[q][3])), JJ.append(J * MIRROR6 if B[q][4] else J)
+            vals.append(m), hard.append(np.full(len(m), bool(is_hard))), tag.append((label, len(m)))
+
+        pts, geo = [], []
+        for k, (b, R, t, i, mir) in enumerate(B):
+            sh = self.choices[i][X[i][2]].shapes if i >= 0 else b.shapes
+            geo.append((sh, max(float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in sh)))
+            pts.append(self.local(sh, step) @ R.T + t)
+        groups = {}
+        for k, (b, R, t, i, mir) in enumerate(B):
+            if i >= 0:                                   # an image reads its own side's room: the body is not quite symmetric
+                groups.setdefault((self.choices[i][X[i][2]].region, b.clearance), []).append(k)
+        for (region, c), ks in groups.items():
+            P = np.vstack([pts[k] for k in ks])
+            (ms, gs), (mh, gh) = self.space.margin(region, c, P)
+            at = 0
+            for k in ks:
+                s_ = slice(at, at + len(pts[k]))
+                at = s_.stop
+                add(ms[s_], gs[s_], P[s_], k, None, 0, (k, "room"))
+                add(mh[s_], gh[s_], P[s_], k, None, 1, (k, "plane"))
+        for a in range(len(B)):
+            for b in range(a + 1, len(B)):
+                ba, bb = B[a][0], B[b][0]
+                if B[a][4] and B[b][0].side and B[a][3] != B[b][3]:
+                    continue                                 # the image of a pair already taken
+                if B[a][3] < 0 and B[b][3] < 0 or bb.tenant in ba.ignores or ba.tenant in bb.ignores:
+                    continue
+                c = max(ba.clearance, bb.clearance)
+                gap = float(np.linalg.norm(B[a][2] - B[b][2])) - geo[a][1] - geo[b][1] - c
+                if gap > max(limit, 0.0):
+                    low[0] = min(low[0], gap)
+                    continue
+                for p, q in ((a, b), (b, a)):                # samples of p against the solid q
+                    P = pts[p]
+                    Q = P - B[q][2]
+                    d2 = np.einsum("ij,ij->i", Q, Q)
+                    near = d2 < (geo[q][1] + c + max(limit, 0.0)) ** 2
+                    if not near.any():
+                        low[0] = min(low[0], float(np.sqrt(d2.min())) - geo[q][1] - c)       # above `limit`: a floor, not the margin itself
+                        continue
+                    P, Q = P[near], Q[near] @ B[q][1]
+                    d, g = _union(geo[q][0], Q)
+                    add(d - c, g @ B[q][1].T, P, p, q, 0, (p, q))
+        if not vals:
+            return np.zeros(0), np.zeros(0, bool), np.zeros((0, n)), low, worst, []
+        v, h = np.concatenate(vals), np.concatenate(hard)
+        J = np.zeros((len(v), len(self.movers), 6))
+        for W, JJ in ((np.concatenate(who_a), np.vstack(Ja)), (np.concatenate(who_b), np.vstack(Jb))):
+            k = np.flatnonzero(W >= 0)
+            np.add.at(J, (k, W[k]), JJ[k])
+        return v, h, J, low, worst, tag
+
+    @staticmethod
+    def total(low) -> float:
+        """The slack of a state: its least soft margin, and a broken plane counts as it is; an unbroken one asks for no slack."""
+        return float(low[0] if low[1] >= -PLANE_TOL_MM else min(low))
+
+    def slack(self, X, step=FINE_MM) -> float:
+        return self.total(self.contacts(X, step, SEE_MM)[3])
+
+    def move(self, X, D) -> list:
+        """The state after small moves D (movers, 6), each pose put back on what its rule allows."""
+        out = []
+        for i, (R, t, c) in enumerate(X):
+            b = self.movers[i]
+            b.R, b.t = bd.rotation(D[i, 3:]) @ R if b.free == "six" else R, t + D[i, :3]
+            b.allow()
+            U, _, Vt = np.linalg.svd(b.R)
+            out.append((U @ Vt, b.t.copy(), c))
+        return out
+
+    # ---- the starts
+
+    def draw(self, i, rng, u) -> tuple:
+        """A random pose of mover i: u in [0, 1)^4 gives the position, the choice comes from rng."""
+        b = self.movers[i]
+        c = int(rng.integers(len(self.choices[i])))
+        q = rng.normal(size=4)
+        w, x, y, z = q / np.linalg.norm(q)
+        R = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+        if b.free == "slide":
+            R, t = b.R0, b.point + (b.slide[0] + u[0] * (b.slide[1] - b.slide[0])) * b.line
+        else:
+            C = self.room(i, c)
+            t = C[int(u[0] * len(C))].copy()
+        b.R, b.t = R, t
+        b.allow()
+        return b.R, b.t.copy(), c
+
+    def room(self, i, c) -> np.ndarray:
+        """Cell centres where the body's centre could be: its largest inner ball clears the static rules by half (sorted, so a draw repeats)."""
+        ch, b = self.choices[i][c], self.movers[i]
+        key = (i, c)
+        if not hasattr(self, "_room"):
+            self._room = {}
+        if key not in self._room:
+            sp = self.space
+            F = np.minimum(sp.soft(ch.region, b.clearance), sp.hard(ch.region)).ravel()[sp.idx]
+            ok = np.ones(len(F), bool)
+            if b.side:
+                ok &= sp.P[:, 1] * b.side > 0
+            if b.within is not None:
+                ok &= ((sp.P - b.point) ** 2).sum(1) <= b.within ** 2
+            if b.z_range is not None:
+                ok &= (sp.P[:, 2] >= b.z_range[0]) & (sp.P[:, 2] <= b.z_range[1])
+            top = min(max(bd.ball_mm(s) for s, _ in ch.shapes) * 0.5, float(F[ok].max()) * 0.8 if ok.any() else 0.0)
+            C = sp.P[ok & (F >= top)]
+            self._room[key] = C if len(C) else (sp.P[ok] if ok.any() else np.asarray(b.point if b.point is not None else np.zeros(3), float)[None])
+        return self._room[key]
+
+    def push(self, X, iters, target=1.0, damp=0.7) -> tuple:
+        """Push every broken rule out: per body, a damped Gauss-Newton step on the points short of `target`. Returns the best state met."""
+        best, best_s = X, -np.inf
+        stale = 0
+        for _ in range(iters):
+            v, h, J, low, worst, _t = self.contacts(X, COARSE_MM, target)
+            s = self.total(low)
+            if s > best_s + 0.05:
+                best, best_s, stale = X, s, 0
+            else:
+                stale += 1
+            if not len(v) or stale > 15:
+                break
+            r = np.where(h, np.minimum(v - 0.3, 0.0), v - target)
+            D = np.zeros((len(X), 6))
+            for i in range(len(X)):
+                Ji = J[:, i]
+                k = np.abs(Ji).sum(1) > 0
+                if not k.any():
+                    continue
+                A, w = Ji[k], -r[k]
+                lam = 0.02 * len(A)
+                H = A.T @ (A * w[:, None]) / w.max() if w.max() > 0 else A.T @ A
+                H[np.arange(6), np.arange(6)] += np.array([lam] * 3 + [lam * 900.0] * 3)
+                g = (A * (w * w / w.max())[:, None]).sum(0) if w.max() > 0 else 0 * A[0]
+                d = np.linalg.solve(H, g) * damp
+                n = float(np.linalg.norm(d[:3]))
+                a = float(np.linalg.norm(d[3:]))
+                D[i] = d * min(1.0, 15.0 / max(n, 1e-9), 0.35 / max(a, 1e-9))
+            X = self.move(X, D)
+        return best, best_s
+
+    def start(self, rng, U, st: Settings) -> tuple:
+        X = [self.draw(i, rng, U[i]) for i in range(len(self.movers))]
+        X, s = self.push(X, st.push)
+        for _ in range(st.throws):
+            if s >= 0.9:
+                break
+            worst = self.contacts(X, COARSE_MM, -np.inf)[4]
+            p = np.exp(-(worst - worst.min()) / 3.0)
+            i = int(rng.choice(len(X), p=p / p.sum()))
+            Y = list(X)
+            Y[i] = self.draw(i, rng, rng.random(4))
+            Y, sy = self.push(Y, st.rethrow)
+            if sy > s:
+                X, s = Y, sy
+        return X, s
+
+    # ---- the refinement
+
+    def raise_slack(self, X, lps) -> tuple:
+        """Raise the slack by linear programs. Returns (state, sampled slack)."""
+        m = len(X)
+        rho = np.array([max(20.0, 0.5 * max(bd.reach_mm(s) for s, _ in self.choices[i][X[i][2]].shapes)) for i in range(m)])
+        delta = 5.0
+        s = self.slack(X)
+        for _ in range(lps):
+            v, h, J, low, worst, _t = self.contacts(X, FINE_MM, s + 3.0 * delta + 1.0)
+            scale = np.concatenate([np.ones((m, 3)), np.repeat(1 / rho[:, None], 3, axis=1)], axis=1)     # variables in mm at the body's rim
+            A = -(J * scale[None]).reshape(len(v), 6 * m)
+            ask = np.where(h & (s >= -PLANE_TOL_MM), 0.0, 1.0)                                       # a plane asks for min(s, 0)
+            rows, b = [np.hstack([A, ask[:, None]])], [v]
+            lo, hi = np.full((m, 6), -delta), np.full((m, 6), delta)
+            for i, (R, t, c) in enumerate(X):
+                extra = self._limits(i, R, t, rho[i])
+                for a_, b_ in extra:
+                    row = np.zeros(6 * m + 1)
+                    row[6 * i:6 * i + 6] = a_
+                    rows.append(row[None]), b.append([b_])
+                mv = self.movers[i]
+                if mv.z_range is not None:
+                    lo[i, 2], hi[i, 2] = max(-delta, mv.z_range[0] - t[2]), min(delta, mv.z_range[1] - t[2])
+                    lo[i, 2], hi[i, 2] = min(lo[i, 2], 0), max(hi[i, 2], 0)
+                if mv.free == "slide":
+                    lo[i, 3:], hi[i, 3:] = 0, 0
+            cost = np.zeros(6 * m + 1)
+            cost[-1] = -1.0
+            bounds = [*zip(lo.ravel(), hi.ravel()), (None, s + 50.0)]
+            res = linprog(cost, A_ub=np.vstack(rows), b_ub=np.concatenate(b), bounds=bounds, method="highs")
+            if res.status != 0:
+                delta *= 0.5
+            else:
+                Y = self.move(X, res.x[:-1].reshape(m, 6) * scale)
+                sy = self.slack(Y)
+                gain = float(res.x[-1]) - s
+                if sy > s + 1e-4:
+                    delta = min(delta * (1.5 if sy - s > 0.6 * gain else 1.0), 12.0)
+                    X, s = Y, sy
+                else:
+                    delta *= 0.4
+                if gain < 0.01:
+                    break
+            if delta < 0.02:
+                break
+        return X, s
+
+    def _limits(self, i, R, t, rho) -> list:
+        b = self.movers[i]
+        out = []
+        if b.free == "slide":
+            for e in np.linalg.svd(b.line[None])[2][1:]:                       # stay on the line
+                out += [(np.r_[e, 0, 0, 0], 0.0), (np.r_[-e, 0, 0, 0], 0.0)]
+            a = float((t - b.point) @ b.line)
+            out += [(np.r_[b.line, 0, 0, 0], b.slide[1] - a), (np.r_[-b.line, 0, 0, 0], a - b.slide[0])]
+            return out
+        if b.within is not None:
+            d = t - b.point
+            n = float(np.linalg.norm(d))
+            if n > 1e-6:
+                out.append((np.r_[d / n, 0, 0, 0], max(b.within - n, 0.0)))
+        for rule, normal in ((b.cone, False), (b.slab_cone, True)):
+            if rule is not None:
+                u, top = rule
+                z = R[:, 2]
+                c = float(z @ u)
+                tilt = np.arccos(np.clip(c if b.signed and not normal else abs(c), -1, 1))
+                ang = np.pi / 2 - tilt if normal else tilt
+                tgt = z - c * u if normal else u * (1.0 if c >= 0 or b.signed else -1.0)
+                ax = np.cross(z, tgt)
+                n = float(np.linalg.norm(ax))
+                if n > 1e-6:
+                    out.append((np.r_[0, 0, 0, -ax / n / rho], max(top - ang, 0.0)))
+        return out
+
+    # ---- all of it
+
+    def search(self, seed: int, st: Settings) -> list:
+        """[(state, sampled slack)] of the refined starts, best first."""
+        m = len(self.movers)
+        if not m:
+            return [([], np.inf)]
+        rng = np.random.default_rng([136, seed])
+        k = int(np.ceil(np.log2(max(st.starts, 1))))
+        U = qmc.Sobol(m, scramble=True, seed=seed).random_base2(k)[:st.starts]
+        found = [self.start(rng, u[:, None], st) for u in U]
+        order = sorted(range(len(found)), key=lambda j: (-found[j][1], j))[:st.refine]
+        out = [self.raise_slack(found[j][0], st.lps) for j in order]
+        out.sort(key=lambda e: -e[1])
+        return out
+
+
+def _cross(a, b):
+    ax, ay, az, bx, by, bz = a[:, 0], a[:, 1], a[:, 2], b[:, 0], b[:, 1], b[:, 2]
+    return np.stack([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx], axis=1)
+
+
+def _union(shapes, Q):
+    best = grad = None
+    for s, o in shapes:
+        d, g = bd.sdf(s, Q - o)
+        if best is None:
+            best, grad = d, g
+        else:
+            k = d < best
+            best, grad = np.where(k, d, best), np.where(k[:, None], g, grad)
+    return best, grad
