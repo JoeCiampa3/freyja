@@ -157,13 +157,14 @@ def cmd_trunk_joints(args, root):
 
 def cmd_offsets(args, root):
     import json
-    from . import offsets
+    from . import field, offsets, provenance
     cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
     rep = offsets.report(root, cache, args.tilt)
     print(offsets.format_report(rep))
     out = (Path(args.out) if args.out else root / "data/envelope") / "trunk_offsets.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    doc = {"generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun", **rep}
+    doc = {"generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun",
+           **provenance.keys(root, offsets.READS, {n: field.Segment.load(cache / f"{n}.npz") for n in offsets.BODY_ORDER}), **rep}
     out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("wrote", _label(out, root))
     return 0
@@ -172,9 +173,10 @@ def cmd_offsets(args, root):
 def cmd_column(args, root):
     import json
     import yaml
-    from . import column
+    from . import column, provenance
     out = Path(args.out) if args.out else root / "data/envelope"
     regs, summary = column.build(root)
+    summary.update(provenance.keys(root, (*provenance.REGISTRATION, provenance.MESH, column.SPINE)))
     (out / "reserved").mkdir(parents=True, exist_ok=True)
     for b in column.BODIES:
         path = out / "reserved" / f"{b}.yaml"
@@ -193,7 +195,7 @@ def cmd_column(args, root):
 
 def cmd_hip(args, root):
     import json
-    from . import field, hipcheck, trial
+    from . import field, hipcheck, provenance, trial
     cache = Path(args.cache_dir) if args.cache_dir else root / "data/envelope/cache"
     out = Path(args.out) if args.out else root / "data/envelope"
     for n in ("thigh_R", "pelvis"):
@@ -203,11 +205,13 @@ def cmd_hip(args, root):
     sh = trial.register.sheet_nodes(root / "params/snapshot.csv")
     mesh = Path(args.mesh) if args.mesh else root / "data/makehuman/freyja-body-v3.obj"
     live = hipcheck.registration_numbers(root, mesh, rebuild_status_quo=not args.no_alternative)
-    res = hipcheck.frame_numbers(field.Segment.load(cache / "thigh_R.npz"), field.Segment.load(cache / "pelvis.npz"), sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
+    built = {n: field.Segment.load(cache / f"{n}.npz") for n in ("thigh_R", "pelvis")}
+    res = hipcheck.frame_numbers(built["thigh_R"], built["pelvis"], sh.lateral_y, sh.hjc_x_mm, live["hip_section_centroid_y_mm"])
     res["registration"] = {k: v for k, v in live.items() if k not in ("status_quo_shear_target", "hip_section_centroid_y_mm")}
     if "status_quo_shear_target" in live:
         res["status_quo_shear_target"] = live["status_quo_shear_target"]
-    res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun", **res}
+    res = {"generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun",
+           **provenance.keys(root, (*provenance.REGISTRATION, mesh), built), **res}
     s, lat, st, f = res["signed_skin_distance_at_hjc_mm"], res["lateral_skin_distance_at_hjc_plane_mm"], res["lateral_extent_right_half_pelvis_frame_mm"], res["flag"]
     print(f"model HJC: signed skin distance {s['thigh_frame']:.1f} mm in the thigh frame, {s['pelvis_frame']:.1f} mm in the pelvis frame (difference {s['difference']:+.1f})")
     print(f"lateral skin distance at the HJC plane: {lat['thigh_frame']:.1f} mm thigh frame, {lat['pelvis_frame']:.1f} mm pelvis frame (difference {lat['difference']:+.1f})")

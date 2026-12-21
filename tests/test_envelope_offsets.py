@@ -116,4 +116,4 @@ def test_the_report_is_sim_less_mesh_and_matches_the_committed_file():
     assert rep["poses"]["stance"]["rise_mm"] == pytest.approx(6.843, abs=0.02)    # 6.896 since adr-0047 D1 (-13.465 sin 12 = -2.800); 9.67 at k 1.0504; 9.695 at k 1.05439 (adr-0040 D6); 6.869 at k 1.052736 (memo 104b); 6.843 at k 1.051120 (memo 113b)
     assert rep["poses"]["stance"]["tilt_deg"] == 12.0 and rep["mesh_hip_line_x_mm"] == pytest.approx(field.Segment.load(CACHE / "pelvis.npz").meta["mesh_hip_line_x_mm"], abs=5.1e-4)      # the report rounds to 3 decimals
     committed = json.loads((ENV / "trunk_offsets.json").read_text())
-    assert json.loads(json.dumps(rep, sort_keys=True)) == {k: v for k, v in committed.items() if k != "generated_by"}
+    assert json.loads(json.dumps(rep, sort_keys=True)) == {k: v for k, v in committed.items() if k not in ("generated_by", "inputs", "input_files")}

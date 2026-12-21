@@ -1,6 +1,16 @@
 {
  "definition": "offset = sim - mesh, mm, relative to the hip line (x anterior) and the midline (y left); sim = MuJoCo forward kinematics of the lumbosacral joint, TJC, CJC and the SJC (the thorax stack axis at the SJC's height; sjc.point_x is the joint itself); mesh = area centroid of the built body's section at that height",
  "generated_by": "fy envelope offsets from the built trunk bodies, the model and the snapshot; do not edit, rerun",
+ "input_files": {
+  "checks/joint_polarity.yaml": "73719d00e2de",
+  "data/envelope/cache/abdomen.npz": "built from inputs 1fc6d23c4c8f",
+  "data/envelope/cache/head_neck.npz": "built from inputs 1fc6d23c4c8f",
+  "data/envelope/cache/pelvis.npz": "built from inputs 1fc6d23c4c8f",
+  "data/envelope/cache/thorax.npz": "built from inputs 1fc6d23c4c8f",
+  "params/snapshot.csv": "08f442c49af1",
+  "sim/models/freyja.xml": "a13a1de34867"
+ },
+ "inputs": "sha256:4cbc47fa8e28",
  "mesh_hip_line_x_mm": 50.026,
  "model_hjc_x_mm": 43.187,
  "poses": {
