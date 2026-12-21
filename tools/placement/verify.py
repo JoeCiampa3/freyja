@@ -21,10 +21,11 @@ def margins(problem, X) -> list:
     """Every rule's verified margin at a state, least first: {rule, a, b, margin_mm, asks_slack}. A pair further than 30 mm apart is left out."""
     sp = problem.space
     B = problem.bodies(X)
-    out, P, F = [], [], []
+    out, P, F, reach = [], [], [], []
     for k, (b, R, t, i, mir) in enumerate(B):
         sh = problem.choices[i][X[i][2]].shapes if i >= 0 else b.shapes
         P.append(np.vstack([oracle.sample_shape(s) + o for s, o in sh]) @ R.T + t)
+        reach.append(b_reach(sh))
         e = bd.euler_deg(R)
         F.append([occupancy.shape_sdf(s, [*(t + R @ o), *e]) for s, o in sh])
     dist = lambda k, Q: np.min([f(Q) for f in F[k]], axis=0)
@@ -42,8 +43,10 @@ def margins(problem, X) -> list:
             gap = min(float(occupancy.shape_sdf(comp.primitive, pose)(Q).min()), float(dist(k, S).min()))
             add("spine", gap - comp.clearance_mm, cname)
         if wall is not None:
-            inside, letter = sp.cage.at(Q)
-            d = wall.query(Q, workers=1)[0]
+            est = sp.wall_field(Q) * (1 if region == "inside-cage" else -1)          # the grid says which samples can be the nearest; only they are measured
+            W = Q[est <= est.min() + 4.0]
+            inside, _ = sp.cage.at(W)
+            d = wall.query(W, workers=1)[0]
             if region == "inside-cage":
                 add("ribcage", np.where(inside, d, -d).min() - sp.rib_depth - b.clearance)
             else:
@@ -59,7 +62,11 @@ def margins(problem, X) -> list:
             ba, bc = B[a][0], B[c][0]
             if B[a][3] < 0 and B[c][3] < 0 or bc.tenant in ba.ignores or ba.tenant in bc.ignores:
                 continue
-            gap = min(float(dist(c, P[a]).min()), float(dist(a, P[c]).min()))
+            near = lambda Q, k: Q[((Q - B[k][2]) ** 2).sum(1) < (reach[k] + 30.0) ** 2]
+            Qa, Qc = near(P[a], c), near(P[c], a)
+            if not len(Qa) or not len(Qc):
+                continue
+            gap = min(float(dist(c, Qa).min()), float(dist(a, Qc).min()))
             if gap < 30:
                 out.append({"rule": "part to part", "a": _names(B[a], a), "b": _names(B[c], c), "margin_mm": gap - max(ba.clearance, bc.clearance), "asks_slack": True})
     out.sort(key=lambda e: (e["margin_mm"], e["rule"], e["a"], e["b"] or ""))

@@ -102,7 +102,8 @@ def _pieces(tenant: str, name: str, pieces, clearance: float) -> list:
 
 def build(content: Content, rules: dict, space, variant: dict | None = None) -> tuple:
     """(Problem, notes) of a content in its segment's space. `variant`: {"without": tenant id}, {"shape": [tenant id, shape name]} or
-    {"scale": [tenant id, volume factor]}. notes: {"spread": zone -> litres, "not_placed": [...], "estimates": [...]}."""
+    {"scale": [tenant id, volume factor]}; for the levers, which may be combined, {"swap": [tenant id, primitive]} and {"halves": tenant id} (two packs of half the
+    volume, each proposed shape cut across its longest side; {"spine_less_mm": x} is the space's, runs.load_space). notes: {"spread": zone -> litres, "not_placed": [...], "estimates": [...]}."""
     variant = variant or {}
     seg = content.segment
     caged = seg == rules["cage"]["segment"]
@@ -142,6 +143,12 @@ def build(content: Content, rules: dict, space, variant: dict | None = None) -> 
                 if not options:
                     raise RulesError(f"{RULES}: {t['id']} has a volume and no proposed shape")
                 estimates.append(t["id"])
+            if variant.get("swap", [None])[0] == t["id"]:
+                options = [(0, _geom(variant["swap"][1]), None)]
+            if variant.get("halves") == t["id"]:
+                n *= 2
+                cut = lambda h: [x / 2 if i == int(np.argmax(h)) else x for i, x in enumerate(h)]
+                options = [(k, {**s, "half": cut(s["half"])}, nm) for k, s, nm in options]
             if variant.get("shape", [None])[0] == t["id"]:
                 options = [o for o in options if o[2] == variant["shape"][1]]
             if variant.get("scale", [None])[0] == t["id"]:

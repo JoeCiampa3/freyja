@@ -37,7 +37,7 @@ def build_doc(root) -> dict:
             row["binding"] = [[b["rule"], b["a"], b["b"]] for b in d["binding"][:4]]
             probes = []
             if d["parts"]:
-                for v in runs.variants_of(c, d):
+                for v in runs.variants_of(c, d) + runs.levers_of(c, d):
                     g = runs._have(root, c, rules, inputs, runs.PROBE, v)
                     if g.is_file():
                         e = json.loads(g.read_text(encoding="utf-8"))
@@ -60,9 +60,11 @@ def build_doc(root) -> dict:
     plans.sort(key=lambda e: (e["outcome"] is None, runs.OUTCOMES.index(e["outcome"]) if e["outcome"] else 9, len(e["short"]), -(e["slack_mm"] or 0.0), e["level0_rank"]))
     for i, e in enumerate(plans, 1):
         e["rank"] = i
+    trunk = ("seg.thorax", "seg.abdomen", "seg.pelvis")
+    placed = {"segments": len({r["segment"] for r in contents if r["outcome"]}), "trunk_missing": sum(r["outcome"] is None and r["segment"] in trunk for r in contents), "missing": len(missing)}
     counts = {o: sum(e["outcome"] == o for e in plans) for o in runs.OUTCOMES}
     return {"schema": SCHEMA, "generated_by": "fy bodyplan place --board (tools/placement/board.py)", "level0_inputs": l0["inputs"], "counts": {"plans": len(plans), **counts},
-            "contents": contents, "plans": plans, "missing": missing}
+            "placed": placed, "contents": contents, "plans": plans, "missing": missing}
 
 
 def short(ids) -> str:
@@ -79,6 +81,11 @@ def _bind(b) -> str:
 
 
 def say(v: dict) -> str:
+    lever = [f"{v['swap'][0]} {v['swap'][1]['diameter']} x {v['swap'][1]['length']} mm"] if "swap" in v else []
+    lever += [f"{v['halves']} as two half packs"] if "halves" in v else []
+    lever += [f"spine column {v['spine_less_mm']:g} mm slimmer all round"] if "spine_less_mm" in v else []
+    if lever:
+        return "lever: " + ", ".join(lever)
     if "without" in v:
         return f"without {v['without']}"
     if "shape" in v:

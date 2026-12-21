@@ -1,0 +1,524 @@
+{
+ "binding": [
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": 4.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": 4.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": 4.32,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": 4.32,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "cable-stages (right)",
+   "margin_mm": 4.48,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "cable-stages (left)",
+   "margin_mm": 4.48,
+   "rule": "part to part"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "cable-stages"
+ ],
+ "fixed": [
+  {
+   "centre_mm": [
+    -114.41,
+    -46.74,
+    -70.71
+   ],
+   "part": "fall-zones 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -114.41,
+    46.74,
+    -70.71
+   ],
+   "part": "fall-zones 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     29.36,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    -143.76,
+    -88.49
+   ],
+   "part": "fall-zones 3",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -4.96,
+    143.76,
+    -88.49
+   ],
+   "part": "fall-zones 4",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     29.36,
+     14.5,
+     29.36
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    -87.8,
+    -97.75
+   ],
+   "part": "joint-spheres 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 45.0,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    0.0,
+    87.8,
+    -97.75
+   ],
+   "part": "joint-spheres 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 0.0,
+    "radius": 45.0,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.481d9ed30dee",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "pelvis",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.03,
+   "rule": "end planes"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.4,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.4,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.4,
+   "rule": "end planes"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 2.4,
+   "rule": "end planes"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": 4.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": 4.27,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "fall-zones 1",
+   "margin_mm": 4.32,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "fall-zones 2",
+   "margin_mm": 4.32,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "cable-stages (right)",
+   "margin_mm": 4.48,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": "cable-stages (left)",
+   "margin_mm": 4.48,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.56,
+   "rule": "skin"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 5.56,
+   "rule": "skin"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "cable-stages (left)",
+   "margin_mm": 5.82,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (right)",
+   "asks_slack": true,
+   "b": "joint-spheres 1",
+   "margin_mm": 6.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "cable-stages (left)",
+   "asks_slack": true,
+   "b": "joint-spheres 2",
+   "margin_mm": 6.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": "hip-unit-1 (left)",
+   "margin_mm": 6.85,
+   "rule": "part to part"
+  },
+  {
+   "a": "hip-unit-1 (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 7.13,
+   "rule": "skin"
+  },
+  {
+   "a": "hip-unit-1 (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 7.14,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "hip-unit-1",
+   "what": "its cables to the hip"
+  },
+  {
+   "tenant": "cable-stages",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    0.0,
+    0.0005,
+    1.0
+   ],
+   "centre_mm": [
+    14.94,
+    -59.68,
+    -21.75
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "hip-unit-1",
+   "region": "any",
+   "rpy_deg": [
+    0.014,
+    -0.025,
+    -120.05
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "hip-unit-1"
+  },
+  {
+   "axis": [
+    -0.9999,
+    0.0052,
+    -0.0087
+   ],
+   "centre_mm": [
+    -71.79,
+    -48.03,
+    -47.6
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": true,
+   "part": "cable-stages",
+   "region": "any",
+   "rpy_deg": [
+    -98.335,
+    86.577,
+    81.383
+   ],
+   "shape_names": {
+    "cable-stages": "drum"
+   },
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 47.2,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "cable-stages"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 4.25,
+   "part": "hip-unit-1"
+  },
+  {
+   "best_mm": 19.73,
+   "part": "cable-stages"
+  }
+ ],
+ "sampled_slack_mm": 4.27,
+ "schema": "placement-run/1",
+ "seeds": [
+  4.27,
+  4.26
+ ],
+ "segment": "seg.pelvis",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 4.27,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 2.821,
+   "need_l": 0.9,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "torque-box",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "fall-zones",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 2,
+   "id": "hip-unit-1",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "cable-stages",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "joint-spheres",
+   "role": "fixed"
+  }
+ ],
+ "variant": null
+}

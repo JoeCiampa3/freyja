@@ -20,8 +20,9 @@ RUN_DIR = "bodyplan/placements"
 SCHEMA = "placement-run/1"
 SEEDS = (0, 1)
 CONVERGED_MM = 1.0
-STARTS_PER_BODY = 32
-PROVED_STARTS = 32
+STARTS_PER_BODY = 16
+VERIFIED = 3                  # refined starts of each seed the oracle is asked about
+PROVED_STARTS = 8
 
 
 def stem(root, segment: str) -> str:
@@ -66,7 +67,8 @@ def key(content, rules: dict, inputs: dict, settings, variant: dict | None) -> s
     return "pl." + _sha(json.dumps(doc, sort_keys=True, separators=(",", ":")))[:12]
 
 
-def load_space(root, segment: str, rules: dict) -> space.Space:
+def load_space(root, segment: str, rules: dict, spine_less_mm: float = 0.0) -> space.Space:
+    """A segment's fields; `spine_less_mm` takes that much off every radius of the spine column (a lever's question, never the board's answer)."""
     root = Path(root)
     name = stem(root, segment)
     ledger = _ledger(root, name)
@@ -78,6 +80,8 @@ def load_space(root, segment: str, rules: dict) -> space.Space:
     if reserved.is_file():
         spine = registry.load(reserved)
         spine.frame_offset_mm = frames.segment_offset_mm(name, seg.meta)
+        for comp in spine.components if spine_less_mm else ():
+            comp.primitive = {**comp.primitive, "diameter": comp.primitive["diameter"] - 2 * spine_less_mm}
     c = rules["cage"]
     if segment == c["segment"]:
         cage, plane = space.Cage.load(root / c["file"]), ledger["shoulder_plane_lateral_mm"]
@@ -87,11 +91,12 @@ def load_space(root, segment: str, rules: dict) -> space.Space:
 def solo(problem, st) -> None:
     """Each choice of each body alone among the fixed things: its slack is a ceiling (as good as a short search) on what a content can reach with it.
     A choice that cannot clear the rules even alone is dropped from the draw when the body has a better one."""
-    seen = {}
-    few = solve.Settings(starts=24, refine=3, push=st.push, throws=0, rethrow=0, lps=st.lps)
+    seen = problem.space.__dict__.setdefault("solo", {})       # the same part, room and fixed things in another content: the same answer
+    around = repr([(b.name, b.t.tolist()) for b in problem.statics])
+    few = solve.Settings(starts=16, refine=2, push=st.push, throws=0, more=0, lps=st.lps)
     for i, b in enumerate(problem.movers):
         for ch in problem.choices[i]:
-            k = json.dumps([b.tenant, repr(ch.shapes), ch.region])
+            k = json.dumps([b.tenant, repr(ch.shapes), ch.region, b.clearance, repr((b.free, b.point, b.within, b.z_range, b.cone, b.slab_cone, b.line, b.slide, b.side)), around])
             if k not in seen:
                 p = solve.Problem(problem.space, [b], [[ch]], problem.statics)
                 seen[k] = p.search(0, few)[0][1]
@@ -136,7 +141,7 @@ def run(root, content, rules: dict, sp=None, settings=None, variant=None, seeds=
         found = []
         for sd in seeds:
             top = []
-            for X, s in problem.search(sd, st)[:4]:
+            for X, s in problem.search(sd, st)[:VERIFIED]:
                 rows = verify.margins(problem, X)
                 left = verify.spread(problem, X, notes["spread"])
                 top.append((all(z["ok"] for z in left.values()), verify.slack(rows), X, rows, left, s))
@@ -175,7 +180,7 @@ def all_contents(root, rules):
 
 # ---- the command -------------------------------------------------------------------------------------------------------------------------
 
-PROBE = solve.Settings(starts=64, refine=6)       # the variants: one part left out, one proposed shape alone, a guessed volume a fifth smaller
+PROBE = solve.Settings(starts=16, refine=4, elite=4)       # the variants: one part left out, one proposed shape alone, a guessed volume a fifth smaller
 SCALE = 0.8
 _W = {}
 
@@ -195,6 +200,22 @@ def variants_of(content, doc: dict) -> list:
     return out
 
 
+SMALL_SPINE_MOTOR = {"type": "cylinder", "diameter": 90, "length": 60.5}      # catalog/actuators/cubemars-akh70-16-v1-kv41.md, Joe's idea of 2026-12-13
+ROUTE_LESS_MM = 5.0                                                          # docs/levers.md: a 5 mm route allowance round the vertebrae in place of 10
+
+
+def levers_of(content, doc: dict) -> list:
+    """The levers a content that does not fit is asked, one at a time and all together. Asking pulls none."""
+    if doc["outcome"] == "fits":
+        return []
+    ids = {t["id"] for t in content.tenants}
+    one = [{"swap": ["spine-actuator", SMALL_SPINE_MOTOR]}] if "spine-actuator" in ids else []
+    one += [{"halves": "battery-pack"}] if "battery-pack" in ids else []
+    one += [{"spine_less_mm": ROUTE_LESS_MM}] if "spine" in doc["inputs"] else []
+    both = {k: v for e in one for k, v in e.items()}
+    return one + ([both] if len(one) > 1 else [])
+
+
 def _init(root, segment):
     rules = rl.load(root)
     _W.update(root=root, rules=rules, contents=all_contents(root, rules), space=load_space(root, segment, rules))
@@ -202,7 +223,10 @@ def _init(root, segment):
 
 def _one(job):
     k, st, variant = job
-    doc = run(_W["root"], _W["contents"][k], _W["rules"], _W["space"], solve.Settings(**st), variant)
+    less = (variant or {}).get("spine_less_mm", 0.0)
+    if less and "thin" not in _W:
+        _W["thin"] = load_space(_W["root"], _W["contents"][k].segment, _W["rules"], less)
+    doc = run(_W["root"], _W["contents"][k], _W["rules"], _W["thin" if less else "space"], solve.Settings(**st), variant)
     path = Path(_W["root"]) / RUN_DIR / f"{doc['id']}.json"
     path.write_text(dump(doc), encoding="utf-8", newline="\n")
     return f"{doc['id']} {doc['segment']} {json.dumps(variant) if variant else ''} {doc['outcome']} {doc['slack_mm']}"
@@ -212,7 +236,7 @@ def _have(root, content, rules, inputs, st, variant) -> Path:
     return Path(root) / RUN_DIR / f"{key(content, rules, inputs, st, variant)}.json"
 
 
-def place_cli(root, segment=None, board=False, probe=0) -> int:
+def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
     """`fy bodyplan place`: run every content (or, with probe N, the variants of the N best contents of each segment) that has no run file."""
     import parallel
     root = Path(root)
@@ -226,10 +250,10 @@ def place_cli(root, segment=None, board=False, probe=0) -> int:
             inputs = segment_inputs(root, seg, rules)
             idx = [i for i, c in enumerate(cs) if c.segment == seg]
             full = solve.Settings()
-            if probe:
+            if probe or levers:
                 done = [(i, json.loads(f.read_text(encoding="utf-8"))) for i in idx if (f := _have(root, cs[i], rules, inputs, full, None)).is_file()]
                 done.sort(key=lambda e: order_key(e[1]))
-                jobs = [(i, PROBE, v) for i, d in done[:probe] for v in variants_of(cs[i], d) if d["parts"]]
+                jobs = [(i, PROBE, v) for i, d in done[:probe or levers] if d["parts"] for v in (variants_of if probe else levers_of)(cs[i], d)]
             else:
                 jobs = [(i, full, None) for i in idx]
             jobs = [(i, dict(st.__dict__), v) for i, st, v in jobs if not _have(root, cs[i], rules, inputs, st, v).is_file()]

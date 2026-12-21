@@ -1,8 +1,8 @@
 """The placement search (body plans brief 2, section 4). numpy and scipy only; every random draw comes from the run's seed, so a run repeats.
 
-1. Starts. Every free body gets a random pose in the room its region leaves (a Sobol position, a uniform direction) and one of its proposed
-   shapes and regions. All violations are pushed out together: a damped Gauss-Newton step per body on the sampled points that break a rule.
-   A start that jams gets its worst body thrown somewhere else a few times, and keeps a throw only if it helped.
+1. Starts. The bodies go in one by one, the large ones first: each is offered a few dozen random poses in the room its region leaves (the first a
+   Sobol position, uniform directions, one of its proposed shapes and regions each) and takes the one in least trouble. All violations are pushed out together: a damped Gauss-Newton step per body on the sampled points that break a rule.
+   A start that jams gets one of its worst bodies thrown somewhere else a few times, and keeps a throw only if the whole state is less in trouble.
 2. Refinement. The best starts are raised by a sequence of linear programs: the largest slack s such that every nearby sampled margin, taken
    as linear in the bodies' small moves, stays at or above s. A step is kept only if the true slack rose; otherwise the move limit shrinks.
 
@@ -20,6 +20,7 @@ from . import bodies as bd
 
 VERSION = "1"                 # part of every run's key: raised by hand when the search or a rule changes what a run would find
 COARSE_MM, FINE_MM = 12.0, 4.0    # sample spacing of the starts and of the refinement
+FAR = 1e3
 SEE_MM = 30.0                 # margins above this are only bounded from below: a slack is never that large in a segment this full
 PLANE_TOL_MM = 0.05           # a plane met to this is met (rounding of a part that rests on it)
 KEEP = 60                     # near points one body or pair may bring to a step before they are thinned to what binds
@@ -30,15 +31,18 @@ MIRROR6 = np.array([1.0, -1.0, 1.0, -1.0, 1.0, -1.0])    # a master's (move, tur
 
 @dataclass
 class Settings:
-    starts: int = 256
-    refine: int = 12
+    starts: int = 32
+    refine: int = 6           # states raised by linear programs
     push: int = 60            # push-out iterations of one start
-    throws: int = 6           # times a jammed start throws its worst body elsewhere
-    rethrow: int = 25         # push-out iterations after a throw
+    throws: int = 24          # times a jammed start throws one of its worst bodies elsewhere
+    elite: int = 8            # the best starts, which go on for
+    more: int = 60            # this many throws
+    rethrow: int = 12         # push-out iterations after a throw
+    tries: int = 48           # random poses a body is offered when it is put in or thrown; it takes the one in least trouble
     lps: int = 60             # linear programs of one refinement
 
     def as_dict(self):
-        return {"starts": self.starts, "refine": self.refine, "push": self.push, "throws": self.throws, "rethrow": self.rethrow, "lps": self.lps,
+        return {"starts": self.starts, "refine": self.refine, "push": self.push, "throws": self.throws, "elite": self.elite, "more": self.more, "rethrow": self.rethrow, "tries": self.tries, "lps": self.lps,
                 "coarse_mm": COARSE_MM, "fine_mm": FINE_MM}
 
 
@@ -57,7 +61,8 @@ class Problem:
     def __init__(self, space, movers: list, choices: list, statics: list):
         self.space, self.statics = space, statics
         self.movers, self.choices = movers, choices
-        self._local = {}
+        self._local, self._reach, self._ask = {}, {}, None
+        self._spine = {}
 
     # ---- poses
 
@@ -81,85 +86,127 @@ class Problem:
 
     # ---- margins
 
+    def _pairs(self, X) -> tuple:
+        """(which body answers to which, the gap each pair asks for): fixed for a problem, whatever the poses."""
+        if self._ask is None:
+            B = self.bodies(X)
+            n = len(B)
+            ok, c = np.zeros((n, n), bool), np.zeros((n, n))
+            for a in range(n):
+                for b in range(a + 1, n):
+                    ba, bb = B[a][0], B[b][0]
+                    c[a, b] = c[b, a] = max(ba.clearance, bb.clearance)
+                    still = B[a][3] < 0 and B[b][3] < 0 or bb.tenant in ba.ignores or ba.tenant in bb.ignores
+                    image = B[a][4] and bb.side and B[a][3] != B[b][3]              # the image of a pair already taken
+                    ok[a, b] = ok[b, a] = not (still or image)
+            self._ask = ok, c
+        return self._ask
+
     def contacts(self, X, step, limit) -> tuple:
-        """Every sampled margin below `limit`: (values, hard?, Jacobian rows (n, 6 * movers), pair labels). Also the least soft and hard margin."""
+        """Every sampled margin below `limit`: (values, plane?, Jacobian (n, movers, 6)), then the least soft and hard margin and each mover's
+        least. A margin above `limit` may be reported as a floor of itself."""
         B = self.bodies(X)
-        n = 6 * len(self.movers)
-        vals, hard, who_a, Ja, who_b, Jb, tag = [], [], [], [], [], [], []
+        ok, ask = self._pairs(X)
+        shapes = [self.choices[i][X[i][2]].shapes if i >= 0 else b.shapes for b, _, _, i, _ in B]
+        reach = [self.reach(sh) for sh in shapes]
+        master = np.array([e[3] for e in B])
+        T = np.array([e[2] for e in B])
+        flip = np.array([e[4] for e in B])
+        pts = [self.local(sh, step) @ e[1].T + e[2] for sh, e in zip(shapes, B)]
+        n_b = len(B)
+        pts.append(self.spine_points(step))                         # owner n_b: the column, which a part can straddle with none of its own samples inside
+        P = np.vstack(pts)
+        own = np.repeat(np.arange(n_b + 1), [len(p) for p in pts])
+        ok = np.vstack([ok, master >= 0])
+        ask = np.vstack([ask, [self.spine_ask] * n_b])
+        master, flip, T = np.r_[master, -1], np.r_[flip, False], np.vstack([T, np.zeros(3)])
         low = [np.inf, np.inf]
-        worst = np.full(len(self.movers), np.inf)
+        worst = np.full(n_b + 1, np.inf)
+        got = []                                                    # (values, plane?, owner, other or -1, points, gradients)
 
-        def add(m, G, P, a, b, is_hard, label):
-            k = m < limit
-            lo = float(m.min())
-            low[is_hard] = min(low[is_hard], lo)
-            for q in (a, b):
-                if q is not None and B[q][3] >= 0:
-                    worst[B[q][3]] = min(worst[B[q][3]], lo)
-            if not k.any():
+        def take(m, G, Pm, o, other, hard):
+            if not len(m):
                 return
-            m, G, P = m[k], G[k], P[k]
-            if len(m) > KEEP:                            # a flat face has hundreds of near points: keep those that some small move would break first
-                J = np.hstack([G, _cross(P - B[a][2], G) / 40.0])
-                j = np.unique(np.argmin(m[:, None] + J @ PROBES.T, axis=0))
-                m, G, P = m[j], G[j], P[j]
-            for q, sign, WW, JJ in ((a, 1.0, who_a, Ja), (b, -1.0, who_b, Jb)):
-                if q is None or B[q][3] < 0:
-                    WW.append(np.full(len(m), -1)), JJ.append(np.zeros((len(m), 6)))
-                    continue
-                J = sign * np.hstack([G, _cross(P - B[q][2], G)])
-                WW.append(np.full(len(m), B[q][3])), JJ.append(J * MIRROR6 if B[q][4] else J)
-            vals.append(m), hard.append(np.full(len(m), bool(is_hard))), tag.append((label, len(m)))
+            low[hard] = min(low[hard], float(m.min()))
+            np.minimum.at(worst, o, m)
+            if other >= 0:
+                worst[other] = min(worst[other], float(m.min()))
+            k = np.flatnonzero(m < limit)
+            if not len(k):
+                return
+            m, G, Pm, o = m[k], G[k], Pm[k], o[k]
+            count = np.bincount(o)
+            if count.max() > KEEP:                      # a flat face has hundreds of near points: keep those that some small move would break first
+                keep = [np.flatnonzero(count[o] <= KEEP)]
+                for w in np.flatnonzero(count > KEEP):
+                    j = np.flatnonzero(o == w)
+                    J = np.hstack([G[j], _cross(Pm[j] - T[w if master[w] >= 0 else other], G[j]) / 40.0])
+                    keep.append(j[np.unique(np.argmin(m[j][:, None] + J @ PROBES.T, axis=0))])
+                j = np.concatenate(keep)
+                m, G, Pm, o = m[j], G[j], Pm[j], o[j]
+            got.append((m, np.full(len(m), bool(hard)), o, np.full(len(m), other), Pm, G))
 
-        pts, geo = [], []
-        for k, (b, R, t, i, mir) in enumerate(B):
-            sh = self.choices[i][X[i][2]].shapes if i >= 0 else b.shapes
-            geo.append((sh, max(float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in sh)))
-            pts.append(self.local(sh, step) @ R.T + t)
         groups = {}
-        for k, (b, R, t, i, mir) in enumerate(B):
-            if i >= 0:                                   # an image reads its own side's room: the body is not quite symmetric
+        for k, (b, _, _, i, _) in enumerate(B):
+            if i >= 0:                                              # an image reads its own side's room: the body is not quite symmetric
                 groups.setdefault((self.choices[i][X[i][2]].region, b.clearance), []).append(k)
         for (region, c), ks in groups.items():
-            P = np.vstack([pts[k] for k in ks])
-            (ms, gs), (mh, gh) = self.space.margin(region, c, P)
-            at = 0
-            for k in ks:
-                s_ = slice(at, at + len(pts[k]))
-                at = s_.stop
-                add(ms[s_], gs[s_], P[s_], k, None, 0, (k, "room"))
-                add(mh[s_], gh[s_], P[s_], k, None, 1, (k, "plane"))
-        for a in range(len(B)):
-            for b in range(a + 1, len(B)):
-                ba, bb = B[a][0], B[b][0]
-                if B[a][4] and B[b][0].side and B[a][3] != B[b][3]:
-                    continue                                 # the image of a pair already taken
-                if B[a][3] < 0 and B[b][3] < 0 or bb.tenant in ba.ignores or ba.tenant in bb.ignores:
-                    continue
-                c = max(ba.clearance, bb.clearance)
-                gap = float(np.linalg.norm(B[a][2] - B[b][2])) - geo[a][1] - geo[b][1] - c
-                if gap > max(limit, 0.0):
-                    low[0] = min(low[0], gap)
-                    continue
-                for p, q in ((a, b), (b, a)):                # samples of p against the solid q
-                    P = pts[p]
-                    Q = P - B[q][2]
-                    d2 = np.einsum("ij,ij->i", Q, Q)
-                    near = d2 < (geo[q][1] + c + max(limit, 0.0)) ** 2
-                    if not near.any():
-                        low[0] = min(low[0], float(np.sqrt(d2.min())) - geo[q][1] - c)       # above `limit`: a floor, not the margin itself
-                        continue
-                    P, Q = P[near], Q[near] @ B[q][1]
-                    d, g = _union(geo[q][0], Q)
-                    add(d - c, g @ B[q][1].T, P, p, q, 0, (p, q))
-        if not vals:
-            return np.zeros(0), np.zeros(0, bool), np.zeros((0, n)), low, worst, []
-        v, h = np.concatenate(vals), np.concatenate(hard)
-        J = np.zeros((len(v), len(self.movers), 6))
-        for W, JJ in ((np.concatenate(who_a), np.vstack(Ja)), (np.concatenate(who_b), np.vstack(Jb))):
-            k = np.flatnonzero(W >= 0)
-            np.add.at(J, (k, W[k]), JJ[k])
-        return v, h, J, low, worst, tag
+            j = np.flatnonzero(np.isin(own, ks))
+            (ms, gs), (mh, gh) = self.space.margin(region, c, P[j])
+            take(ms, gs, P[j], own[j], -1, 0)
+            take(mh, gh, P[j], own[j], -1, 1)
+        for q in range(len(B)):                                     # every other body's samples against the solid q
+            if not ok[:, q].any():
+                continue
+            j = np.flatnonzero(ok[own, q])
+            Q = P[j] - T[q]
+            d2 = np.einsum("ij,ij->i", Q, Q)
+            c = ask[own[j], q]
+            near = d2 < (reach[q] + c + max(limit, 0.0)) ** 2
+            if not near.all():
+                far = ~near
+                low[0] = min(low[0], float((np.sqrt(d2[far]) - c[far]).min()) - reach[q])
+            j = j[near]
+            if len(j):
+                d, g = _union(shapes[q], Q[near] @ B[q][1])
+                take(d - c[near], g @ B[q][1].T, P[j], own[j], q, 0)
+        n = len(self.movers)
+        by_mover = np.full(n, np.inf)
+        np.minimum.at(by_mover, master[master >= 0], worst[master >= 0])
+        if not got:
+            return np.zeros(0), np.zeros(0, bool), np.zeros((0, n, 6)), low, by_mover
+        v, hard, oa, ob, Pm, G = (np.concatenate([g[k] for g in got]) for k in range(6))
+        J = np.zeros((len(v), n, 6))
+        for w, sign in ((oa, 1.0), (ob, -1.0)):
+            k = np.flatnonzero((w >= 0) & (master[w] >= 0))
+            Jk = sign * np.hstack([G[k], _cross(Pm[k] - T[w[k]], G[k])])
+            f = flip[w[k]]
+            Jk[f] *= MIRROR6
+            J[k, master[w[k]]] += Jk
+        return v, hard, J, low, by_mover
+
+    @property
+    def spine_ask(self) -> float:
+        return max((c.clearance_mm for _, c, _ in self.space.spine_items), default=0.0)
+
+    def spine_points(self, step) -> np.ndarray:
+        """Samples of the spine column's outside, in the segment frame (its cylinders overlap: buried samples are left out)."""
+        if step not in self._spine:
+            from envelope import occupancy, oracle
+            items = self.space.spine_items
+            f = [occupancy.shape_sdf(c.primitive, pose) for _, c, pose in items]
+            out = [np.zeros((0, 3))]
+            for i, (_, c, pose) in enumerate(items):
+                Q = oracle.pose_points(bd.samples(c.primitive, step), pose)
+                out.append(Q[np.min([g(Q) for j, g in enumerate(f) if j != i] or [np.ones(len(Q))], axis=0) > -0.5])
+            self._spine[step] = np.vstack(out)
+        return self._spine[step]
+
+    def reach(self, shapes) -> float:
+        k = id(shapes)
+        if k not in self._reach:
+            self._reach[k] = (shapes, max(float(np.linalg.norm(o)) + bd.reach_mm(s) for s, o in shapes))
+        return self._reach[k][1]
 
     @staticmethod
     def total(low) -> float:
@@ -225,13 +272,13 @@ class Problem:
         best, best_s = X, -np.inf
         stale = 0
         for _ in range(iters):
-            v, h, J, low, worst, _t = self.contacts(X, COARSE_MM, target)
+            v, h, J, low, worst = self.contacts(X, COARSE_MM, target)
             s = self.total(low)
             if s > best_s + 0.05:
                 best, best_s, stale = X, s, 0
             else:
                 stale += 1
-            if not len(v) or stale > 15:
+            if not len(v) or stale > 10:
                 break
             r = np.where(h, np.minimum(v - 0.3, 0.0), v - target)
             D = np.zeros((len(X), 6))
@@ -252,20 +299,71 @@ class Problem:
             X = self.move(X, D)
         return best, best_s
 
+    def insert(self, X, i, rng, tries, u0=None):
+        """The best of `tries` random poses of mover i among the bodies already placed (None in X: not yet), by its least coarse margin."""
+        others = [(b, R, t, sh) for (b, R, t, m, _), sh in self._placed(X, i)]
+        me = self.movers[i]
+        poses = [self.draw(i, rng, rng.random(1) if u0 is None or k else u0) for k in range(tries)]
+        shapes = [self.choices[i][c].shapes for _, _, c in poses]
+        loc = [self.local(sh, COARSE_MM) for sh in shapes]
+        P = np.vstack([q @ R.T + t for q, (R, t, _) in zip(loc, poses)])
+        own = np.repeat(np.arange(tries), [len(q) for q in loc])
+        reg = np.array([self.choices[i][c].region for _, _, c in poses])[own]
+        m = np.empty(len(P))
+        for r in np.unique(reg):
+            k = reg == r
+            (ms, _), (mh, _) = self.space.margin(str(r), me.clearance, P[k])
+            m[k] = np.minimum(ms, np.where(mh < 0, mh, FAR))
+        for b, R, t, sh in others:
+            if b.tenant in me.ignores or me.tenant in b.ignores:
+                continue
+            d, _ = _union(sh, (P - t) @ R)
+            np.minimum(m, d - max(b.clearance, me.clearance), out=m)
+        if me.side:                                                 # its own image: the plane between them
+            np.minimum(m, P[:, 1] * me.side - me.clearance / 2, out=m)
+        best = np.full(tries, np.inf)
+        np.minimum.at(best, own, m)
+        return poses[int(best.argmax())]
+
+    def _placed(self, X, skip):
+        out = []
+        for j, x in enumerate(X):
+            if x is None or j == skip:
+                continue
+            (R, t, c), b = x, self.movers[j]
+            sh = self.choices[j][c].shapes
+            out.append(((b, R, t, j, False), sh))
+            if b.side:
+                out.append(((b, bd.MIRROR[:, None] * R * bd.MIRROR, bd.MIRROR * t, j, True), sh))
+        return out + [((b, b.R, b.t, -1, False), b.shapes) for b in self.statics]
+
+    @staticmethod
+    def trouble(worst) -> float:
+        """How badly a state breaks the rules, over all its bodies: what a throw must lower."""
+        return float((np.minimum(worst, 0.0) ** 2).sum())
+
     def start(self, rng, U, st: Settings) -> tuple:
-        X = [self.draw(i, rng, U[i]) for i in range(len(self.movers))]
+        X = [None] * len(self.movers)
+        size = np.array([max(sum(bd.volume_mm3(s) for s, _ in c.shapes) for c in ch) for ch in self.choices])
+        for i in np.argsort(-size * rng.uniform(0.6, 1.0, len(X)), kind="stable"):       # the large parts first, about
+            X[i] = self.insert(X, int(i), rng, st.tries, U[i])
         X, s = self.push(X, st.push)
-        for _ in range(st.throws):
+        return self.throw(X, s, rng, st, st.throws)
+
+    def throw(self, X, s, rng, st: Settings, times) -> tuple:
+        """Throw one of the worst bodies elsewhere, `times` times or until everything clears."""
+        worst = self.contacts(X, COARSE_MM, -np.inf)[4]
+        for _ in range(times):
             if s >= 0.9:
                 break
-            worst = self.contacts(X, COARSE_MM, -np.inf)[4]
-            p = np.exp(-(worst - worst.min()) / 3.0)
+            p = np.exp(-(worst - worst.min()) / 5.0)
             i = int(rng.choice(len(X), p=p / p.sum()))
             Y = list(X)
-            Y[i] = self.draw(i, rng, rng.random(4))
+            Y[i] = self.insert(Y, i, rng, st.tries)
             Y, sy = self.push(Y, st.rethrow)
-            if sy > s:
-                X, s = Y, sy
+            w = self.contacts(Y, COARSE_MM, -np.inf)[4]
+            if self.trouble(w) < self.trouble(worst):
+                X, s, worst = Y, sy, w
         return X, s
 
     # ---- the refinement
@@ -277,7 +375,7 @@ class Problem:
         delta = 5.0
         s = self.slack(X)
         for _ in range(lps):
-            v, h, J, low, worst, _t = self.contacts(X, FINE_MM, s + 3.0 * delta + 1.0)
+            v, h, J, low, worst = self.contacts(X, FINE_MM, s + 3.0 * delta + 1.0)
             scale = np.concatenate([np.ones((m, 3)), np.repeat(1 / rho[:, None], 3, axis=1)], axis=1)     # variables in mm at the body's rim
             A = -(J * scale[None]).reshape(len(v), 6 * m)
             ask = np.where(h & (s >= -PLANE_TOL_MM), 0.0, 1.0)                                       # a plane asks for min(s, 0)
@@ -355,7 +453,12 @@ class Problem:
         k = int(np.ceil(np.log2(max(st.starts, 1))))
         U = qmc.Sobol(m, scramble=True, seed=seed).random_base2(k)[:st.starts]
         found = [self.start(rng, u[:, None], st) for u in U]
-        order = sorted(range(len(found)), key=lambda j: (-found[j][1], j))[:st.refine]
+        order = sorted(range(len(found)), key=lambda j: (-found[j][1], j))
+        if st.more and found[order[0]][1] < 0.9:
+            for j in order[:st.elite]:
+                found[j] = self.throw(*found[j], rng, st, st.more)
+            order.sort(key=lambda j: (-found[j][1], j))
+        order = order[:st.refine]
         out = [self.raise_slack(found[j][0], st.lps) for j in order]
         out.sort(key=lambda e: -e[1])
         return out

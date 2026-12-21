@@ -8,6 +8,10 @@ blocked_by: [rm.v1-placement-one-segment, rm.v1-spine-column, rm.v1-cage-zones]
 estimate_days: 2.0
 tags: ["region:torso", "phase:sim"]
 done_when:
-  type: manual
+  type: metric
+  record: bodyplan/derived/level1.json
+  pointer: /placed/trunk_missing
+  op: "=="
+  value: 0
 ---
-Manual until brief 2 names the result file. The walking spine mode (rm.v1-trunk-modes-decided) is chosen from this fit.
+Body plans brief 2, memo 136: every distinct content of the thorax, abdomen and pelvis has a run and `bodyplan/PLACEMENT.md` ranks the body plans by placed fit. It says placed and ranked, not that anything fits. The walking spine mode (rm.v1-trunk-modes-decided) is chosen from this fit.

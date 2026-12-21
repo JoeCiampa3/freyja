@@ -190,5 +190,9 @@ class Space:
         """((soft value, gradient), (hard value, gradient)) at points P."""
         return (_trilinear(self.soft(region, clearance), self.o, self.h, P), _trilinear(self.hard(region), self.o, self.h, P))
 
+    def wall_field(self, P) -> np.ndarray:
+        """The signed distance to the ribcage wall read from the grid, positive inside the cage."""
+        return _trilinear(self.wall, self.o, self.h, P)[0]
+
     def litres(self, mask) -> float:
         return float((mask * self.seg.zweight[None, None, :]).sum()) * self.h ** 3 / 1e6

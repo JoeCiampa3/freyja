@@ -6,7 +6,7 @@ from placement_fixture import cylinder, problem, tube
 
 from placement import bodies as bd, solve, verify
 
-QUICK = solve.Settings(starts=8, refine=2, push=40, throws=3, rethrow=20, lps=40)
+QUICK = solve.Settings(starts=8, refine=2, push=40, throws=3, rethrow=20, lps=40, more=0)
 
 
 def best(p):
