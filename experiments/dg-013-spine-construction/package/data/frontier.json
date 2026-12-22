@@ -1,0 +1,446 @@
+{
+ "ears_bushed": {
+  "by_group": {
+   "back": {
+    "largest_bending_mpa": 2653.4554,
+    "least_arm_width_mm": 0.998,
+    "longest_arm_mm": 29.8409,
+    "n": 36,
+    "n_not_fitting": 8,
+    "n_not_strong": 7
+   },
+   "front": {
+    "largest_bending_mpa": 42.3455,
+    "least_arm_width_mm": 7.2769,
+    "longest_arm_mm": 6.7392,
+    "n": 36,
+    "n_not_fitting": 0,
+    "n_not_strong": 0
+   },
+   "side": {
+    "largest_bending_mpa": 130.3329,
+    "least_arm_width_mm": 6.1831,
+    "longest_arm_mm": 17.1,
+    "n": 36,
+    "n_not_fitting": 0,
+    "n_not_strong": 0
+   }
+  },
+  "by_group_at_full_allowance": {
+   "back": {
+    "largest_bending_mpa": 328.5334,
+    "least_arm_width_mm": 6.3232,
+    "longest_arm_mm": 29.8409,
+    "n": 36,
+    "n_not_fitting": 0,
+    "n_not_strong": 2
+   },
+   "front": {
+    "largest_bending_mpa": 17.7648,
+    "least_arm_width_mm": 11.2349,
+    "longest_arm_mm": 6.7392,
+    "n": 36,
+    "n_not_fitting": 0,
+    "n_not_strong": 0
+   },
+   "side": {
+    "largest_bending_mpa": 47.9319,
+    "least_arm_width_mm": 10.1958,
+    "longest_arm_mm": 17.1,
+    "n": 36,
+    "n_not_fitting": 0,
+    "n_not_strong": 0
+   }
+  },
+  "hole_keep_mm": 5.5,
+  "least_m3_positions": 1,
+  "m3_note": "greedy count, a lower bound (review 1 found 4 where this finds 3 on one face)",
+  "n_plates": 18,
+  "plates_under_4_m3": [
+   "T9/10 upper",
+   "T9/10 lower",
+   "T10/11 upper",
+   "T10/11 lower",
+   "T11/12 upper",
+   "T11/12 lower",
+   "T12/L1 upper",
+   "T12/L1 lower",
+   "L1/2 upper",
+   "L1/2 lower",
+   "L2/3 upper",
+   "L2/3 lower"
+  ]
+ },
+ "generated_by": "package/scripts/frontier.py",
+ "picks": {
+  "bushed_ear": {
+   "allowance_mm": 11.0,
+   "boss_volume_beyond_10mm_l": 0.0001,
+   "cable_factor_min": 4.0856,
+   "flares_short_half_rule": 3,
+   "forward_back_kept": [
+    1.0546,
+    1.0112,
+    0.9685,
+    0.8744,
+    0.8047,
+    0.7348,
+    0.7103,
+    0.68,
+    0.7419
+   ],
+   "kind": "bush55",
+   "largest_bell_mm": 3.4409,
+   "largest_kink_deg": 21.3801,
+   "least_canal_gap_mm": 1.0621,
+   "least_forward_back_kept": 0.68,
+   "least_side_kept": 0.7621,
+   "levers_mm": {
+    "back": [
+     36.3,
+     35.65,
+     35.1674,
+     37.9412,
+     38.7149,
+     39.6096,
+     41.5921,
+     42.3961,
+     41.2
+    ],
+    "back_pair_half_spacing": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "front": [
+     15.972,
+     15.686,
+     15.4737,
+     16.6941,
+     17.0346,
+     17.4282,
+     18.3005,
+     18.6543,
+     18.128
+    ],
+    "front_pair_half_spacing": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     9.0
+    ],
+    "side": [
+     19.35,
+     18.9,
+     19.2,
+     20.45,
+     19.95,
+     22.3,
+     23.55,
+     28.3,
+     30.6
+    ]
+   },
+   "pad_largest_overlap_mm": 2.0903,
+   "pads_overlapping": 8,
+   "reach_by_vertebra_mm": {
+    "L1": 10.9797,
+    "L2": 10.7724,
+    "L3": 10.8947,
+    "L4": 10.0186,
+    "L5": 10.4311,
+    "S": 10.7846,
+    "T10": 10.7899,
+    "T11": 10.0431,
+    "T12": 10.8397,
+    "T9": 10.5354
+   },
+   "rho": 0.44,
+   "side_kept": [
+    0.8214,
+    0.7621,
+    0.7651,
+    0.8116,
+    0.8452,
+    0.8598,
+    0.7868,
+    0.8175,
+    0.8419
+   ],
+   "skin_least_at": {
+    "pose": "forward_side_R",
+    "tendon": "back_R",
+    "vertebra": "L3"
+   },
+   "skin_least_gap_mm": 13.1048,
+   "skin_pass": true,
+   "worst_reach_mm": 10.9797,
+   "worst_reach_with_bell_mm": 12.9603
+  },
+  "bushless_ear": {
+   "allowance_mm": 10.0,
+   "boss_volume_beyond_10mm_l": 0.0,
+   "cable_factor_min": 4.0252,
+   "flares_short_half_rule": 3,
+   "forward_back_kept": [
+    0.9833,
+    0.9415,
+    0.9009,
+    0.7877,
+    0.7336,
+    0.7072,
+    0.6849,
+    0.6712,
+    0.7491
+   ],
+   "kind": "liner40",
+   "largest_bell_mm": 3.7852,
+   "largest_kink_deg": 22.4376,
+   "least_canal_gap_mm": 1.0311,
+   "least_forward_back_kept": 0.6712,
+   "least_side_kept": 0.748,
+   "levers_mm": {
+    "back": [
+     35.05,
+     34.4,
+     33.9174,
+     36.0119,
+     36.9649,
+     38.8596,
+     40.8421,
+     42.121,
+     41.4
+    ],
+    "back_pair_half_spacing": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "front": [
+     15.422,
+     15.136,
+     14.9237,
+     15.8452,
+     16.2646,
+     17.0982,
+     17.9705,
+     18.5333,
+     18.216
+    ],
+    "front_pair_half_spacing": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     9.0
+    ],
+    "side": [
+     19.35,
+     19.4,
+     19.7,
+     20.7,
+     19.95,
+     20.8,
+     23.3,
+     28.55,
+     31.1
+    ]
+   },
+   "pad_largest_overlap_mm": 0.5903,
+   "pads_overlapping": 7,
+   "reach_by_vertebra_mm": {
+    "L1": 9.7956,
+    "L2": 8.9867,
+    "L3": 9.9148,
+    "L4": 9.1105,
+    "L5": 9.4392,
+    "S": 9.877,
+    "T10": 9.428,
+    "T11": 9.0533,
+    "T12": 9.1873,
+    "T9": 9.0626
+   },
+   "rho": 0.44,
+   "side_kept": [
+    0.8214,
+    0.8029,
+    0.8055,
+    0.8316,
+    0.8452,
+    0.748,
+    0.7702,
+    0.832,
+    0.8696
+   ],
+   "skin_least_at": {
+    "pose": "forward_side_R",
+    "tendon": "back_R",
+    "vertebra": "L3"
+   },
+   "skin_least_gap_mm": 14.9745,
+   "skin_pass": true,
+   "worst_reach_mm": 9.9148,
+   "worst_reach_with_bell_mm": 12.0919
+  },
+  "printed": {
+   "allowance_mm": 12.0,
+   "boss_volume_beyond_10mm_l": 0.0009,
+   "cable_factor_min": 4.1654,
+   "flares_short_half_rule": 3,
+   "forward_back_kept": [
+    1.0625,
+    1.0187,
+    0.9757,
+    0.8158,
+    0.736,
+    0.7593,
+    0.707,
+    0.6964,
+    0.7823
+   ],
+   "kind": "print55",
+   "largest_bell_mm": 4.6448,
+   "largest_kink_deg": 24.8919,
+   "least_canal_gap_mm": 1.0312,
+   "least_forward_back_kept": 0.6964,
+   "least_side_kept": 0.7301,
+   "levers_mm": {
+    "back": [
+     36.3,
+     35.65,
+     35.1674,
+     36.5119,
+     36.8889,
+     40.1155,
+     41.3421,
+     42.746,
+     42.15
+    ],
+    "back_pair_half_spacing": [
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0
+    ],
+    "front": [
+     16.335,
+     16.0425,
+     15.8253,
+     16.4304,
+     16.6,
+     18.052,
+     18.6039,
+     19.2357,
+     18.9675
+    ],
+    "front_pair_half_spacing": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     9.0
+    ],
+    "side": [
+     19.35,
+     18.65,
+     19.7,
+     20.45,
+     19.45,
+     20.55,
+     22.8,
+     28.05,
+     30.35
+    ]
+   },
+   "pad_largest_overlap_mm": 2.0903,
+   "pads_overlapping": 8,
+   "reach_by_vertebra_mm": {
+    "L1": 11.7381,
+    "L2": 11.1766,
+    "L3": 11.8803,
+    "L4": 11.1102,
+    "L5": 11.3176,
+    "S": 11.9968,
+    "T10": 11.3126,
+    "T11": 11.0549,
+    "T12": 11.523,
+    "T9": 11.4032
+   },
+   "rho": 0.45,
+   "side_kept": [
+    0.8214,
+    0.7421,
+    0.8055,
+    0.8116,
+    0.8034,
+    0.7301,
+    0.7375,
+    0.8031,
+    0.8282
+   ],
+   "skin_least_at": {
+    "pose": "forward_side_R",
+    "tendon": "back_R",
+    "vertebra": "L3"
+   },
+   "skin_least_gap_mm": 12.1233,
+   "skin_pass": true,
+   "worst_reach_mm": 11.9968,
+   "worst_reach_with_bell_mm": 13.2605
+  }
+ },
+ "round3_with_bell": {
+  "by_vertebra_mm": {
+   "L1": 17.3925,
+   "L2": 18.5115,
+   "L3": 16.9895,
+   "L4": 17.745,
+   "L5": 14.5934,
+   "S": 16.9332,
+   "T10": 14.1357,
+   "T11": 14.1863,
+   "T12": 15.3704,
+   "T9": 13.371
+  },
+  "largest_bell_mm": 5.0791,
+  "worst_reach_mm": 18.5115
+ },
+ "schema": "dg-013-frontier/1",
+ "shell_volume_l": {
+  "11": 0.1361,
+  "12": 0.2727,
+  "13": 0.4138,
+  "14": 0.5554,
+  "within_10mm_l": 1.3637
+ }
+}

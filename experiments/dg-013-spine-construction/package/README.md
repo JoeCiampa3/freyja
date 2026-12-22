@@ -13,11 +13,13 @@ What this is: a scorer for the spine column's cable bosses (reach from bone, ski
 | `scripts/loadpath.py` | `data/loadpath.json` | seconds | free body of each vertebra |
 | `scripts/ears.py` | `data/ears.json` | 25 s | plate arm width, bending and M3 screw room |
 | `scripts/extras.py` | `data/extras.json` | 5 s | lever shares, boss volume beyond 10 mm, skin references, drive scaling |
+| `scripts/round2.py` | `data/round2.json` | about 6 min, 4 processes | after review 1: real walls, per-level back spacing, allowances 10 to 14 mm |
+| `scripts/frontier.py` | `data/frontier.json` | 30 s | litres, skin, ears and round 3's bell for the round 2 picks |
 | `scripts/figures.py` | `figures/*.png` | 10 s | side and back views, stiffness chart |
 
 `scripts/conlib.py` (geometry, bone distance, skin) and `scripts/colsolve.py` (round 3's column solver with custom levers) are imported by all of them.
 
-Tests: `python -m pytest experiments/dg-013-spine-construction/tests -q -p no:cacheprovider` (offline, no meshes; 105 tests, under 1 s).
+Tests: `python -m pytest experiments/dg-013-spine-construction/tests -q -p no:cacheprovider` (offline, no meshes; 120 tests, under 1 s).
 
 ## Inputs
 

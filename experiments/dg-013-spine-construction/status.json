@@ -36,7 +36,7 @@
    "title": "Thinner cable, more of them",
    "idea": "3.18 mm 7x19 in place of 4 mm.",
    "state": "disproven",
-   "why": "3.18 mm cable keeps 0.44 of the stiffness and its factor is 3.96; 2 x 2.38 mm keeps 0.52 (C11)",
+   "why": "Indication only, scored with the wall-less ear (C11)",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -68,8 +68,8 @@
    "id": "A5",
    "title": "Back bosses into the lamina",
    "idea": "Back tubes moved sideways into bone.",
-   "state": "disproven",
-   "why": "Back pair at 12 or 15 mm half-spacing still has a level in conflict (C10)",
+   "state": "promising",
+   "why": "Per-level back spacing lowers the geometric floor to 8.8 mm (C9) but the cable factor then fails",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -101,8 +101,8 @@
    "id": "A8",
    "title": "Plate ears",
    "idea": "Bushes in ears of the aluminium end plates, bare lined cable between.",
-   "state": "promising",
-   "why": "Plate ears give a layout inside 10 mm at every level (C9, C12); back arms not shown makeable flat (C23)",
+   "state": "disproven",
+   "why": "With a real wall a bushed plate ear needs 11 mm, not 10 (C8, C12); only a bushless ear passes at 10 (C13)",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -123,8 +123,8 @@
    "id": "A10",
    "title": "Mouths and pads",
    "idea": "Flares and pad overlaps on the chosen layout.",
-   "state": "promising",
-   "why": "Flares fit on the sum rule, 3 short on round 3 rule; pads overlap 0.59 mm (C16, C17)",
+   "state": "disproven",
+   "why": "Flares still fail on the approved rule (3) and pads overlap 2.09 mm with a real ear (C16, C18)",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -144,7 +144,7 @@
  ],
  "findings": [],
  "questions": [],
- "rounds": 0,
+ "rounds": 1,
  "clock": {
   "p1-explore": {
    "minutes": 25,
