@@ -1,0 +1,211 @@
+{
+ "binding": [
+  {
+   "a": "yaw-unit",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.85,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.47,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.53,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": "yaw-unit",
+   "margin_mm": 4.57,
+   "rule": "part to part"
+  }
+ ],
+ "converged": true,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.2370de52936e",
+ "inputs": {
+  "envelope": "8aff8ba087e4",
+  "ledger": "upper_arm_R",
+  "shell_mm": 5.0
+ },
+ "margins": [
+  {
+   "a": "yaw-unit",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -0.85,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.47,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-unit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.53,
+   "rule": "skin"
+  },
+  {
+   "a": "elbow-drive",
+   "asks_slack": true,
+   "b": "yaw-unit",
+   "margin_mm": 4.57,
+   "rule": "part to part"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "elbow-drive",
+   "what": "its drive to the elbow"
+  },
+  {
+   "tenant": "yaw-unit",
+   "what": "its output to the arm"
+  }
+ ],
+ "outcome": "fits",
+ "parts": [
+  {
+   "axis": [
+    -0.0087,
+    0.0021,
+    -1.0
+   ],
+   "centre_mm": [
+    -0.62,
+    2.73,
+    -160.0
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "elbow-drive",
+   "region": "any",
+   "rpy_deg": [
+    -179.514,
+    -0.163,
+    94.79
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 44,
+     "length": 71,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "elbow-drive"
+  },
+  {
+   "axis": [
+    0.0241,
+    0.0862,
+    -0.996
+   ],
+   "centre_mm": [
+    -0.12,
+    -0.7,
+    -66.42
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "yaw-unit",
+   "region": "any",
+   "rpy_deg": [
+    -179.453,
+    5.105,
+    -99.511
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 38,
+     "length": 94,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "yaw-unit"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 5.55,
+   "part": "elbow-drive"
+  },
+  {
+   "best_mm": 8.92,
+   "part": "yaw-unit"
+  }
+ ],
+ "sampled_slack_mm": 4.57,
+ "schema": "placement-run/1",
+ "seeds": [
+  4.47,
+  4.28
+ ],
+ "segment": "seg.upper_arm",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": 4.47,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 0.467,
+   "need_l": 0.02,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "elbow-drive",
+   "role": "near"
+  },
+  {
+   "count": 1,
+   "id": "yaw-unit",
+   "role": "near"
+  }
+ ],
+ "variant": null
+}
