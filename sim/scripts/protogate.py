@@ -9,6 +9,7 @@ sim/scripts/protorecord.py, the numerics evidence sim/scripts/protonumerics.py, 
     fy proto record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR] [--replay-dir DIR]
     fy proto numerics [--jobs N] [--only 0.5,0.25]
     fy proto shovemap [--jobs N] [--out DIR] [--dev]
+    fy proto scorecard <milestone> [--seed N] [--dev] [--out DIR] [--reference-dir DIR]
 
 An official gate run (no --dev) needs a clean git tree, takes held_out_seed = the first 8 hex digits of HEAD, refuses a
 milestone that has used gates.yaml's max_gate_attempts, logs the attempt and writes the tracked
@@ -258,7 +259,8 @@ def main(argv=None) -> int:
     r = sub.add_parser("record", help="re-simulate a case and write its recording and replay file", add_help=False)
     n = sub.add_parser("numerics", help="the evidence for the numerical settings", add_help=False)
     m = sub.add_parser("shovemap", help="the largest shove survived per direction, on the spot and with stepping", add_help=False)
-    del r, n, m
+    s = sub.add_parser("scorecard", help="a walking gate's walk beside the human band, one figure (report only)", add_help=False)
+    del r, n, m, s
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["record"]:
         import protorecord
@@ -269,6 +271,9 @@ def main(argv=None) -> int:
     if argv[:1] == ["shovemap"]:
         import protoshovemap
         return protoshovemap.main(argv[1:])
+    if argv[:1] == ["scorecard"]:
+        import protoscore
+        return protoscore.main(argv[1:])
     args = ap.parse_args(argv)
     try:
         if args.cmd == "gate":
