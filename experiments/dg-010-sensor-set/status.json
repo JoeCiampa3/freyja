@@ -1,0 +1,67 @@
+{
+  "schema": "agent-status/1",
+  "goal": "dg-010-sensor-set",
+  "title": "Which sensors Freyja v1 needs, where, and how big they are",
+  "phase": "p2-execute",
+  "placement": "cloud",
+  "models": {
+    "daedalus": "fable",
+    "athena": "sonnet"
+  },
+  "approaches": [
+    {
+      "id": "A1",
+      "title": "Lean: motor encoders, one hobby IMU, no foot sensor",
+      "idea": "Motor-side encoders, a hobby-grade fused IMU on the pelvis and one on L1, contact inferred from motor current.",
+      "state": "approved",
+      "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block)",
+      "athena": null,
+      "links": [
+        "experiments/dg-010-sensor-set/proposal.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Core: absolute joint encoders, attitude-grade pelvis IMU, load cells in the feet",
+      "idea": "Output-side absolute encoders on the driven joints, motor encoders for speed, pelvis and L1 IMUs, three or four load cells per foot, CAN FD per limb.",
+      "state": "approved",
+      "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block)",
+      "athena": null,
+      "links": [
+        "experiments/dg-010-sensor-set/proposal.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Instrumented: six-axis force-torque at the ankles, joint torque sensing",
+      "idea": "A2 with six-axis force-torque sensors at the ankles in place of load cells, and joint torque sensors on the legs.",
+      "state": "approved",
+      "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block)",
+      "athena": null,
+      "links": [
+        "experiments/dg-010-sensor-set/proposal.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "A2 with spare IMUs on the legs",
+      "idea": "A2 plus a small IMU on each shank or foot for failure tolerance and foot attitude.",
+      "state": "approved",
+      "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block)",
+      "athena": null,
+      "links": [
+        "experiments/dg-010-sensor-set/proposal.md"
+      ]
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "rounds": 0,
+  "clock": {
+    "p1-explore": {
+      "minutes": 40,
+      "turns": 25
+    }
+  },
+  "updated_commit": "a9135f5eb07c"
+}
