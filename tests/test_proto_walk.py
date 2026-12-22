@@ -114,8 +114,9 @@ class _FakeStepper:
 
 
 def _walker(**over):
+    """A walker after its third step, without a push-off (walk_pushoff, M3 session 2, has its own tests) unless asked."""
     m = ww()
-    wk = m.Walker({**P, **over}, float(P["rate_hz"]), lambda local, swing, p: local)
+    wk = m.Walker({**P, "walk_pushoff": False, **over}, float(P["rate_hz"]), lambda local, swing, p: local)
     wk.active, wk.path, wk.width, wk.v, wk.steps_taken = True, (0.0, 0.0, 0.0), 0.17, 0.5, 3
     wk.ball_m = BALL
     return wk
@@ -194,10 +195,10 @@ FZ_HEAVY = {"right": 300.0, "left": 300.0}      # both feet well above step_lift
 
 def _machine(v=0.5, **over):
     """A real Stepper driven by a real Walker, as the controller wires them, walking at v after its third step: the right foot
-    landed at t = 1.0 one planned step ahead of the left. -> (walker, stepper, feet)."""
+    landed at t = 1.0 one planned step ahead of the left; without a push-off unless asked. -> (walker, stepper, feet)."""
     wbc()
     ms, wb = sys.modules["freyja_controller_wbc_step"], sys.modules["freyja_controller_wbc_balance"]
-    p = {**P, **over}
+    p = {**P, "walk_pushoff": False, **over}
     wk = ww().Walker(p, float(P["rate_hz"]), ms.clip_reach)
     st = ms.Stepper(p, wb.convex_hull, wb.clip_to_polygon)
     st.planner = wk
@@ -686,7 +687,8 @@ def test_a_walking_swings_horizontal_motion_ends_later_than_a_catch_steps():
     _walk_on(wk, st, feet, 1.0 + shift + unload + 0.004)
     assert st.state == "swing" and st.walking()
     assert st.traj.Th == pytest.approx(float(P["walk_swing_horizontal_share"]) * st.traj.T, abs=1e-12)
-    assert st.traj.Ts == pytest.approx(float(P["step_horizontal_start_share"]) * st.traj.T, abs=1e-12)
+    # M3 session 2: a walking swing's horizontal motion starts at the lift (the catch step's waits for 0.15 of the swing)
+    assert st.traj.Ts == pytest.approx(float(P["walk_swing_horizontal_start_share"]) * st.traj.T, abs=1e-12)
     st.hold_swing(st.t_lift + 0.06, feet["left"][0])
     assert st.traj.Th == pytest.approx(float(P["walk_swing_horizontal_share"]) * st.traj.T, abs=1e-12)
     assert float(P["walk_swing_horizontal_share"]) > float(P["step_horizontal_share"])
@@ -694,6 +696,7 @@ def test_a_walking_swings_horizontal_motion_ends_later_than_a_catch_steps():
     wk.active = False
     st.begin_swing(3.0, "left", feet["left"][0], np.array([0.3, 0.085]), 0.0)
     assert st.traj.Th == pytest.approx(float(P["step_horizontal_share"]) * st.traj.T, abs=1e-12)
+    assert st.traj.Ts == pytest.approx(float(P["step_horizontal_start_share"]) * st.traj.T, abs=1e-12)
     st.hold_swing(3.02, feet["left"][0])
     assert st.traj.Th == pytest.approx(float(P["step_horizontal_share"]) * st.traj.T, abs=1e-12)
 
@@ -796,6 +799,123 @@ def test_the_vaults_parameters_are_the_same_in_the_three_scenarios():
         q = proto.load_scenario(scn)["params"]
         for k in ("walk_vault_start_drop_m", "walk_vault_ramp_s", "walk_swing_horizontal_share"):
             assert q[k] == P[k], (scn, k)
+
+
+# ------------------------------------------------------------------------------ M3 session 2: the push-off
+
+def test_a_push_off_lifts_the_ball_earlier_and_lands_when_the_plan_says():
+    wk, st, feet = _machine(walk_pushoff=True)
+    shift, unload, swing = wk.phases()
+    tip = wk.tip_s()
+    assert tip == pytest.approx(float(P["walk_tip_s"]), abs=1e-12) and wk.swing_s() == pytest.approx(swing + tip, abs=1e-12)
+    # the plan's own timing is the human line's, with or without a push-off
+    assert wk.phases() == _machine()[0].phases()
+    _walk_on(wk, st, feet, 1.0 + shift + unload + 0.05)
+    ev = {what: t for t, what, side in st.events if side == "left"}
+    dt = 1.0 / float(P["rate_hz"])
+    assert ev["unload"] == pytest.approx(1.0 + shift - tip, abs=dt + 1e-9)
+    assert ev["lift"] == pytest.approx(1.0 + shift + unload - tip, abs=dt + 1e-9)
+    # while the tip holds the swing's clock waits; the foot still lands when the plan's single support ends
+    t_off = st.t_lift + tip
+    st.hold_swing(t_off, feet["left"][0])
+    assert st.t_phase + st.T_swing == pytest.approx(1.0 + shift + unload + swing, abs=dt + 1e-9)
+
+
+def test_the_first_steps_have_no_push_off_and_a_standing_walker_none():
+    wk, st, _ = _machine(walk_pushoff=True)
+    first = int(P["walk_pushoff_from"])
+    assert first >= 1
+    for n in range(first + 2):
+        wk.steps_taken = n
+        assert wk.pushoff() == (n >= first) and (wk.tip_s() > 0.0) == (n >= first), n
+    wk, _, _ = _machine(walk_pushoff=True, walk_pushoff_from=0)
+    wk.steps_taken = 0
+    assert not wk.pushoff()                                        # the first step lifts a flat foot
+    # the weight shift before the tip roll keeps walk_shift_min_s
+    wk, _, _ = _machine(walk_pushoff=True, walk_tip_s=1.0)
+    assert wk.phases()[0] - wk.tip_s() == pytest.approx(float(P["walk_shift_min_s"]), abs=1e-12)
+
+
+def test_with_a_push_off_the_weight_shift_leaves_the_tips_share_for_after_the_balls_lift():
+    wk, st, feet = _machine(walk_pushoff=True)
+    shift, unload, swing = wk.phases()
+    c, tip, lam = _centres(feet), wk.tip_s(), float(P["walk_tip_share"])
+    a, b = c["left"] + np.array([BALL, 0.0]), c["right"]
+    segs, end, nxt, i_td = wk._plan(1.0, st, c)
+    mid = b + lam * (a - b)
+    assert np.allclose(segs[0][0], a, atol=1e-12) and np.allclose(segs[0][1], mid, atol=1e-12)
+    assert np.allclose(segs[1][0], mid, atol=1e-12) and np.allclose(segs[1][1], b, atol=1e-12)
+    assert segs[0][2] == pytest.approx(shift - tip + unload, abs=1e-12) and segs[0][2] + segs[1][2] == pytest.approx(shift, abs=1e-12)
+    assert sum(s[2] for s in segs[:i_td + 1]) == pytest.approx(shift + unload + swing, abs=1e-12)
+    # inside the second piece the first is over, and the centre of pressure is where the plan had it
+    rem = 0.4 * segs[1][2]
+    late = wk._shift(a, b, rem)
+    assert len(late) == 1 and late[0][2] == rem and np.allclose(late[0][0], b + 0.4 * (mid - b), atol=1e-12)
+
+
+def test_the_reference_does_not_jump_through_a_push_off():
+    wk, st, feet = _machine(walk_pushoff=True)
+    shift, unload, swing = wk.phases()
+    # (the foot in the air carries nothing: past half its swing, which began a tip roll earlier, a loaded one is a touchdown)
+    rows = _walk_on(wk, st, feet, 1.0 + shift + unload + 0.5 * swing, fz={"right": 600.0, "left": 0.0})
+    assert {s for _, s, _, _ in rows} == {"stand", "unload", "swing"}
+    dt = 1.0 / float(P["rate_hz"])
+    for (t0, s0, r0, v0), (t1, s1, r1, v1) in zip(rows[:-1], rows[1:]):
+        assert np.linalg.norm(r1 - r0 - 0.5 * (v0 + v1) * dt) < 2e-4, (t1, s0, s1)
+
+
+def test_the_push_offs_knee_starts_from_where_it_is_and_reaches_the_human_curve_at_the_toe_off():
+    su, c = _controller()
+    ms = sys.modules["freyja_controller_wbc_step"]
+    c.act(_obs(su, 0.0))
+    st, wk = c.stepper, c.walker
+    assert c._pushoff(0.0) is None                                  # standing: no walk, no push-off
+    wk.active, wk.path, wk.width, wk.v, wk.steps_taken = True, (0.0, 0.0, 0.0), 0.17, 0.5, 3
+    st.landed, st.t_touchdown, st.state = "right", 1.0, "stand"
+    push = c._pushoff(1.0)
+    T_r, T_u, T_ss = wk.phases()
+    assert push["side"] == "left" and push["t_off"] == pytest.approx(1.0 + T_r + T_u, abs=1e-12)
+    r = c.robot
+    q0 = float(r.qpos[r.hinge_qadr[r.hinge_names.index("knee_left")]])
+    a = c._push_knee(1.0, push)
+    assert a["side"] == "left" and a["k"] == pytest.approx(q0, abs=1e-9) and a["w"] == 1.0
+    base, scale = math.radians(float(P["walk_swing_knee_base_deg"])), ms.swing_knee_scale(0.5 * sum(wk.phases()), P)
+    want = ms.swing_knee_profile(0.0, push["T_ds"], T_ss, base, scale, P)
+    at = c._push_knee(push["t_off"], push)
+    assert (at["k"], at["dk"], at["ddk"]) == pytest.approx(want, abs=1e-9)
+    # the rate is the angle's own
+    k = [c._push_knee(1.1 + d, push)["k"] for d in (-1e-4, 1e-4)]
+    assert c._push_knee(1.1, push)["dk"] == pytest.approx((k[1] - k[0]) / 2e-4, abs=1e-4)
+    # released by the share of the single support at which the foot's own trajectory lands the leg
+    assert c._push_knee(push["t_off"] + float(P["walk_swing_knee_release_from"]) * T_ss, push)["w"] == 1.0
+    assert c._push_knee(push["t_off"] + float(P["walk_swing_knee_release_share"]) * T_ss, push)["w"] == pytest.approx(0.0, abs=1e-12)
+    # the steps before walk_pushoff_from have none
+    wk.steps_taken = int(P["walk_pushoff_from"]) - 1
+    assert c._pushoff(1.0) is None
+
+
+def test_the_hand_over_starts_from_the_foots_own_motion_and_is_gone_after_its_time():
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    push, H = {"key": (4, "left")}, float(P["walk_handover_s"])
+    dpos, dvel, om = np.array([0.01, -0.02, 0.03]), np.array([0.5, 0.1, -0.2]), np.array([0.3, -2.0, 0.1])
+    c._hand = {"key": push["key"], "t": 2.0, "pos": None, "rot": None}
+    (x, v, _), (th, w, _) = c._handover(2.0, push, dpos, dvel, om)
+    assert np.allclose(x, dpos, atol=1e-15) and np.allclose(v, dvel, atol=1e-15)
+    assert np.allclose(th, 0.0, atol=1e-15) and np.allclose(w, om, atol=1e-15)
+    # later differences change nothing: the quintics are the first control step's
+    (x, v, a), (th, w, al) = c._handover(2.0 + H - 1e-6, push, 9 * dpos, 9 * dvel, 9 * om)
+    assert all(np.allclose(q, 0.0, atol=2e-2) for q in (x, v, th, w))
+    for other in ((2.0 + H, push), (2.01, {"key": (5, "right")}), (2.01, None)):
+        assert all(np.all(q == 0.0) for part in c._handover(*other, dpos, dvel, om) for q in part)
+
+
+def test_the_push_offs_parameters_are_the_same_in_the_three_scenarios():
+    keys = [k for k in P if k.startswith(("walk_pushoff", "walk_tip", "walk_handover", "walk_swing_knee", "walk_swing_horizontal"))]
+    assert len(keys) == 10 and "walk_preswing" not in P
+    for scn in ("stand", "step"):
+        q = proto.load_scenario(scn)["params"]
+        assert {k: q[k] for k in keys} == {k: P[k] for k in keys}, scn
 
 
 @pytest.mark.slow

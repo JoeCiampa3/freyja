@@ -629,8 +629,8 @@ class Stepper:
     @property
     def preswing(self) -> bool:
         """Whether an unload is a pre-swing (M2 session 3 pass 5): the heel rises and the foot rolls over its ball and toe."""
-        # M3 pass 1: and every walking step with walk_preswing (Joe: the heel-roll pre-swing is for walking)
-        return bool(self.p.get("step_preswing", False)) or (self.walking() and bool(self.p.get("walk_preswing", False)))
+        # a walking step has its own, in the plan's timing (M3 session 2, wbc_walk.Walker.pushoff)
+        return bool(self.p.get("step_preswing", False)) and not self.walking()
 
     def unload_s(self, rolling=False) -> float:
         """An unload's duration: with step_preswing, step_preswing_share of the swing's planned step_swing_s (memo 131, 0.5 m/s: heel
@@ -638,9 +638,7 @@ class Stepper:
         one."""
         p = self.p
         if self.preswing:
-            # M3 pass 1: a walking step's pre-swing is the share of its own swing (the walk's single support)
-            T_s = max(float(p["step_swing_s"]), float(self.planner.swing_s())) if self.walking() else float(p["step_swing_s"])
-            return float(p["step_preswing_share"]) * T_s
+            return float(p["step_preswing_share"]) * float(p["step_swing_s"])
         if self.walking():
             # M3 pass 3: a walking step's unload is the walk's plan's (wbc_walk.Walker.phases), on its ball or flat
             return float(self.planner.unload_s())
@@ -653,7 +651,7 @@ class Stepper:
         self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=self._horizontal_share(),
-                                    horizontal_start_share=float(p["step_horizontal_start_share"]),
+                                    horizontal_start_share=self._horizontal_start_share(),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
         self.state, self.swing, self.t_phase = "swing", side, float(t)
         self.t_lift = float(t)
@@ -675,9 +673,14 @@ class Stepper:
             self.T_swing = max(self.T_swing - (float(t) - self.t_lift), float(p["step_swing_s"]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=self._horizontal_share(),
-                                    horizontal_start_share=float(p["step_horizontal_start_share"]),
+                                    horizontal_start_share=self._horizontal_start_share(),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
         self.t_phase = float(t)
+
+    def _horizontal_start_share(self) -> float:
+        """The share of the swing before the foot's horizontal motion begins: step_horizontal_start_share, a walking step's
+        walk_swing_horizontal_start_share."""
+        return float(self.p["walk_swing_horizontal_start_share" if self.walking() else "step_horizontal_start_share"])
 
     def _horizontal_share(self) -> float:
         """The share of the swing at which the foot's horizontal motion ends: step_horizontal_share, a walking step's

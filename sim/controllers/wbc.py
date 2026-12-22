@@ -163,6 +163,9 @@ class Controller:
         self._swing_R0 = None                                     # ((lift time, side), the sole's attitude at lift-off)
         # M2 session 3 pass 5: ((unload or lift time, side), the swing knee's base angle, the profile's amplitude scale)
         self._swing_k0 = None
+        # M3 session 2, the push-off, per step (key: _pushoff's): the knee curve's start, the hand-over onto the swing, the steps
+        # whose swing proper and whose landing have begun, and (lift time, side, the toe's bend then)
+        self._push_k0 = self._hand = self._push_began = self._push_landing = self._tip_bend = None
         # M2 session 3 pass 8: the catch step's fold, per swing: {key (lift time, side), k0 (knee at lift-off), t_hand}
         self._fold = None
         self._row_scale = np.ones(6)                              # the swing foot task's row scales (last["swing_row_scale"])
@@ -423,6 +426,9 @@ class Controller:
         predicted when the pre-swing began, or the swing's own). -> {side, j (hinge index), k, dk, ddk (rad, rad/s, rad/s^2), w (the
         share of w_swing_knee)} or None when no foot is stepping."""
         st, r, p = self.stepper, self.robot, self.p
+        push = self._pushoff(t)
+        if push is not None:
+            return self._push_knee(t, push)
         side = st.swing
         if side is None or st.state not in ("unload", "swing") or (st.state == "unload" and not st.preswing):
             return None
@@ -453,6 +459,106 @@ class Controller:
         k, dk, ddk = wbc_step.swing_knee_profile(tau, st.T_unload, Tsw, rec[1], rec[2], p)
         share = 1.0 if tau < 0.0 else wbc_step.swing_knee_weight_share(tau / Tsw, p)
         return {"side": side, "j": j, "k": k, "dk": dk, "ddk": ddk, "w": share}
+
+    def _pushoff(self, t):
+        """The walk's push-off under way (M3 session 2, wbc_walk item 5d): from a touchdown to the trailing foot's own next
+        touchdown. -> {side: the pushing-off foot, t_off: when the plan's double support ends and its toe's tip leaves the floor (the
+        human toe-off), T_ds, T_ss: the plan's double and single support (s), key: this step's} or None."""
+        st, wk = self.stepper, self.walker
+        if not st.walking() or not wk.pushoff():
+            return None
+        T_r, T_u, T_ss = wk.phases()
+        if st.state == "stand":
+            if st.landed is None:
+                return None
+            side, t_off = "left" if st.landed == "right" else "right", st.t_touchdown + T_r + T_u
+        elif st.state == "unload":
+            side, t_off = st.swing, st.t_phase + st.T_unload + wk.tip_s()
+        else:
+            side, t_off = st.swing, st.t_lift + wk.tip_s()
+        return {"side": side, "t_off": t_off, "T_ds": T_r + T_u, "T_ss": T_ss, "key": (wk.steps_taken, side)}
+
+    def _push_knee(self, t, push) -> dict:
+        """The pushing-off leg's knee target, through the double support and the swing (M3 session 2): the human curve
+        (wbc_step.swing_knee_profile, memo 131) over walk_swing_knee_base_deg, its heel lift at the touchdown and its toe-off at the
+        plan's (_pushoff), its amplitude scaled by the plan's step length. The knee's offset from the curve at the touchdown fades
+        out by the toe-off. In the swing the task fades out between the shares walk_swing_knee_release_from and _share: the foot's
+        task lands the leg. -> the _swing_knee dict."""
+        r, p, wk = self.robot, self.p, self.walker
+        side = push["side"]
+        j = r.hinge_names.index(f"knee_{side}")
+        tau = t - push["t_off"]
+        base = math.radians(float(p["walk_swing_knee_base_deg"]))
+        rec = self._push_k0
+        if rec is None or rec["key"] != push["key"]:
+            scale = wbc_step.swing_knee_scale(wk.v * sum(wk.phases()), p)
+            k0 = wbc_step.swing_knee_profile(tau, push["T_ds"], push["T_ss"], base, scale, p)[0]
+            rec = self._push_k0 = {"key": push["key"], "off": float(r.qpos[r.hinge_qadr[j]]) - k0, "scale": scale, "tau": tau}
+        k, dk, ddk = wbc_step.swing_knee_profile(tau, push["T_ds"], push["T_ss"], base, rec["scale"], p)
+        if tau < 0.0 and rec["tau"] < 0.0:
+            T = -rec["tau"]
+            s, ds, dds = wbc_step._smooth5((tau + T) / T)
+            k, dk, ddk = k + rec["off"] * (1.0 - s), dk - rec["off"] * ds / T, ddk - rec["off"] * dds / (T * T)
+        release = {"swing_knee_release_from": p["walk_swing_knee_release_from"], "swing_knee_release_share": p["walk_swing_knee_release_share"]}
+        share = 1.0 if tau < 0.0 else wbc_step.swing_knee_weight_share(tau / push["T_ss"], release)
+        return {"side": side, "j": j, "k": k, "dk": dk, "ddk": ddk, "w": share}
+
+    def _push_swing(self, t, push, frames, floor_z):
+        """The pushing-off foot's trajectory at the control step its toe's tip has left the floor (M3 session 2): it starts from the
+        sole's present place and speed along the floor and lands where and when the held one did (Stepper.hold_swing); its height is
+        the knee's curve's (_swing_height) until the foot's task takes over. _handover is told to take the foot from its present
+        motion onto it."""
+        st = self.stepper
+        c, R = frames[st.swing]
+        st.hold_swing(t, np.array([c[0], c[1], floor_z]))
+        jp, _ = self.robot.jac_point(self.robot.foot[st.swing], c)
+        tj, qd = st.traj, self.robot.qvel
+        tj.h = (0.0, tj.Th, wbc_step._quintic(c[:2], (jp @ qd)[:2], np.zeros(2), tj.p1[:2], tj.Th))
+        self._hand = {"key": push["key"], "t": float(t), "pos": None, "rot": None}
+
+    def _handover(self, t, push, dpos, dvel, omega):
+        """What is added to the pushing-off foot's target over the first walk_handover_s of its swing, so that the task starts from
+        the foot's motion when the tip left the floor instead of jumping to the trajectory: quintics from the differences then
+        (dpos (3,), dvel (3,) of place and speed, omega (3,) of turning) to none. -> (place, speed, acceleration), (turn, rate,
+        acceleration)."""
+        H, zero = float(self.p["walk_handover_s"]), np.zeros(3)
+        none = (zero, zero, zero)
+        hd = self._hand
+        if hd is None or push is None or hd["key"] != push["key"] or t - hd["t"] >= H:
+            return none, none
+        if hd["pos"] is None:
+            hd["pos"] = wbc_step._quintic(dpos, dvel, zero, zero, H)
+            hd["rot"] = wbc_step._quintic(zero, omega, zero, zero, H)
+        return wbc_step._eval(hd["pos"], 0.0, H, t - hd["t"]), wbc_step._eval(hd["rot"], 0.0, H, t - hd["t"])
+
+    def _tip_roll(self, t, side, pitch, toe_m, hinge_m) -> tuple:
+        """(height, vertical speed) of the pushing-off foot's toe hinge t - t_lift into the tip roll: the toe, its tip on the floor,
+        unbends from its bend at the ball's lift to straight over walk_tip_s (quintic), the foot at its present pitch; and the hinge
+        gains toe_tip_clear_m over the same time. toe_m, hinge_m: the toe box's length and the hinge's height over its bottom."""
+        r, p, T = self.robot, self.p, max(self.walker.tip_s(), 1e-6)
+        key = (self.stepper.t_lift, side)
+        if self._tip_bend is None or self._tip_bend[0] != key:
+            self._tip_bend = (key, float(r.qpos[r.hinge_qadr[r.hinge_names.index(f"toe_{side}")]]))
+        bend, clear = self._tip_bend[1], float(p["toe_tip_clear_m"])
+        s, ds, _ = wbc_step._smooth5((t - self.stepper.t_lift) / T)
+        up = max(pitch - bend * (1.0 - s), 0.0)            # the toe box's pitch on its tip
+        return (float(self.ref["floor_z"]) + toe_m * math.sin(up) + hinge_m * math.cos(up) + clear * s,
+                toe_m * math.cos(up) * bend * ds / T + clear * ds / T)
+
+    def _push_hull(self, st, frames, feet, margin, ceiling) -> np.ndarray:
+        """The balance hull while the pushing-off foot unloads or presses with its toe's tip (M3 session 2): the stance foot's sole
+        and what the pair gives with at most the share of her weight on the leaving foot that it may still carry (its unload's
+        ceiling and its toe spring), at its ball, or at its toe's tip once the ball is up. The stance foot's sole alone put the
+        centre of pressure where it already was (hip_aa 167 N m at the stop, seed 0)."""
+        r, s = self.robot, st.swing
+        unloading = st.state == "unload"
+        n = self._tip_spring_n(s)
+        if unloading and self._unload_from is not None:
+            n += self._unload_from[1] * float(ceiling[s])
+        lam = min(max(n / (r.mass * r.g), 0.0), 0.94)
+        at = self._pivot(s)[:2] if unloading else self._toe_tip_points(s, self.p["toe_tip_contact_inset_m"]).mean(axis=0)[:2]
+        sole = wbc_step.feet_points(feet, (st.stance(),), margin)
+        return st.hull_of(np.vstack([sole, (1.0 - lam) * sole + lam * at]))
 
     def _swing_fold(self, t, side, j, qk, frames) -> dict:
         """The catch step's swing knee (M2 session 3 pass 8, pre-swing off). From lift-off the knee follows the fold
@@ -522,7 +628,16 @@ class Controller:
         if L > d + 1e-6:
             sq = math.sqrt(L * L - d * d)
             Ld = -a_ * b_ * math.sin(k) / L * dk
-            cands.append((float(hip[2] - sq - off[2]), -L * Ld / sq, 0.0))
+            zdd, hip_z = 0.0, float(hip[2])
+            if self.stepper.walking():
+                # M3 session 2: a walking step's curve is followed with its acceleration, and hangs from the stance hip's height, so
+                # that a pelvis that drops on the swing side is not answered by a longer leg
+                Lk = -a_ * b_ * math.sin(k) / L
+                Lkk = -a_ * b_ * math.cos(k) / L - (a_ * b_ * math.sin(k)) ** 2 / L ** 3
+                Ldd = Lkk * dk * dk + Lk * float(knee_sw["ddk"])
+                zdd = -(Ld * Ld + L * Ldd) / sq - (L * Ld) ** 2 / sq ** 3
+                hip_z = float(r.body_pos(r.body[f"thigh_{self.stepper.stance()}"])[2])
+            cands.append((float(hip_z - sq - off[2]), -L * Ld / sq, zdd))
         hx, thx = float(r.sole_half(side)[0]), float(r.toe_half(side)[0])
         zmin = float(ref["floor_z"]) + float(p["toe_tip_clear_m"]) + max(-Rd[2, 0] * (hx + 2.0 * thx), Rd[2, 0] * hx, 0.0)
         cands.append((zmin, 0.0, 0.0))
@@ -688,13 +803,23 @@ class Controller:
             self.toe = {s: s == st.swing for s in SIDES}
             if self.anchor.get(st.swing) is None:
                 self.anchor[st.swing] = self._pivot(st.swing)
+        push = self._pushoff(t)
+        if push is not None and st.state != "swing":
+            # M3 session 2: the pushing-off foot rolls on its ball from the other foot's touchdown on, whatever its knee's limits say
+            self.toe = {s: s == push["side"] for s in SIDES}
+            self.anchor = {s: None if not self.toe[s] else self.anchor.get(s) if self.anchor.get(s) is not None else self._pivot(s)
+                           for s in SIDES}
         self.toe_state = self._toe_states()
         if st.state == "swing" and self.toe_state.get(st.swing) == "tip":
             # M2 session 2 pass 7: the swing proper begins when the toe leaves the floor: its trajectory's clock is held at the
             # sole's present place until then (push-000-1p00 seed 0, pre-swing on: the tip held 138 ms of a 200 ms swing while the
             # clock ran, and the foot landed 204 mm short of its target)
-            st.hold_swing(t, frames[st.swing][0])
-        feet = {s: self._balance_foot(s, frames, margin) for s in SIDES}
+            c0 = frames[st.swing][0]
+            st.hold_swing(t, c0 if push is None else np.array([c0[0], c0[1], ref["floor_z"]]))
+        elif st.state == "swing" and push is not None and self._push_began != push["key"]:
+            self._push_began = push["key"]
+            self._push_swing(t, push, frames, ref["floor_z"])
+        feet ={s: self._balance_foot(s, frames, margin) for s in SIDES}
         if st.steps > 0 and any(self.toe.values()):
             # M2 session 2: once she has stepped, the stand point is between the feet as the balance law sees them (a rolling
             # foot by its toe strip), so it stays inside what a split stance on a ball gives (push-000-0p70 seed 0)
@@ -899,6 +1024,11 @@ class Controller:
                     foot_eq.append((Jt, bt))
                 else:
                     foot_eq.append(None)
+                if (push is not None and self.toe_state[s] != "tip" and self._push_landing != push["key"]
+                        and t - push["t_off"] >= float(p["walk_swing_knee_release_from"]) * push["T_ss"]):
+                    # M3 session 2: as the knee's curve hands over, the foot's own trajectory starts from where the foot is
+                    self._push_landing = push["key"]
+                    st.traj.restart(t - st.t_phase, c, v6[:3])
                 pr, vr, ar = st.traj.sample(t - st.t_phase)
                 pr, vr, ar = pr.copy(), vr.copy(), ar.copy()
                 # the sole's attitude: from the one at lift-off (heel up after rolling on the ball, M2 session 2) to flat at the
@@ -914,8 +1044,13 @@ class Controller:
                 Rd = rotmat(sg * e) @ R0
                 if knee_sw is not None and "fold" not in knee_sw:
                     pr[2], vr[2], ar[2] = self._swing_height(s, pr, vr, ar, Rd, knee_sw)
+                al, om = (ddsg / (hs * hs)) * e, (dsg / hs) * e
+                if push is not None and self.toe_state[s] != "tip":
+                    (x1, v1, a1), (th1, om1, al1) = self._handover(t, push, c - pr, v6[:3] - vr, v6[3:] - om)
+                    pr, vr, ar = pr + x1, vr + v1, ar + a1
+                    Rd, om, al = rotmat(th1) @ Rd, om + om1, al + al1
                 a_lin = ar + float(p["swing_kp"]) * (pr - c) + float(p["swing_kd"]) * (vr - v6[:3])
-                a_ang = (ddsg / (hs * hs)) * e + float(p["swing_rot_kp"]) * rotvec(Rd @ R.T) + float(p["swing_rot_kd"]) * ((dsg / hs) * e - v6[3:])
+                a_ang = al + float(p["swing_rot_kp"]) * rotvec(Rd @ R.T) + float(p["swing_rot_kd"]) * (om - v6[3:])
                 b6 = np.concatenate([a_lin, a_ang]) - drift
                 if self.toe_state[s] == "tip":
                     # M2 session 3 pass 5: while the bent toe's tip holds, only the foot's height, roll and yaw are tracked; its
@@ -934,6 +1069,14 @@ class Controller:
                     lt = 2.0 * float(r.toe_half(s)[0])
                     pitch = math.asin(max(-1.0, min(1.0, -float(R[2, 0]))))
                     th_z = float(r.m.geom_size[r.toe_sole[s]][2])               # the hinge's height over the toe's bottom face
+                    if push is not None:
+                        # M3 session 2: a push-off unbends the toe over the tip roll (walk_tip_s) on a quintic from its bend at the
+                        # ball's lift, so the hinge rises on a clock; the foot's pitch is left to the knee's curve
+                        hz, vz = self._tip_roll(t, s, pitch, lt, th_z)
+                        az = float(p["swing_kp"]) * (hz - float(hp[2])) + float(p["swing_kd"]) * (vz - float(jph[2] @ qd)) - float(jdph[2] @ qd)
+                        tasks.append(("swing", jph[2:3], np.array([az]), float(p["w_swing_foot"])))
+                        swing_rows = 1
+                        continue
                     hz = float(ref["floor_z"]) + lt * math.sin(max(pitch, 0.0)) + th_z * math.cos(pitch) + float(p["toe_tip_clear_m"])
                     az = float(p["swing_kp"]) * (hz - float(hp[2])) - float(p["swing_kd"]) * float(jph[2] @ qd) - float(jdph[2] @ qd)
                     # Pass 7: and the foot's pitch held at its pitch at lift-off (swing_rot_kp, swing_rot_kd), so that the hinge rises
@@ -995,7 +1138,8 @@ class Controller:
         legs = ref["legs"]
         knee_t, kdofs, kq = {}, [], []
         for side in SIDES:
-            if not support[side] or side == self._preswing_side():          # a pre-swing knee follows the swing profile
+            # a pre-swing knee, and a pushing-off one, follows the swing profile
+            if not support[side] or side == self._preswing_side() or (push is not None and side == push["side"]):
                 continue
             j = r.hinge_names.index(f"knee_{side}")
             if self.toe[side] and not self._heel_down(side):
@@ -1208,7 +1352,9 @@ class Controller:
             centres = {s: np.asarray(frames[s][0], dtype=float)[:2] for s in SIDES}
             w_ = bal.omega(com[2] - floor)
             xr, xv = self.walker.reference(t, st, centres, w_, com[:2] + vcom[:2] / w_)
-            return bal(com, vcom, np.array([*xr, 0.0]), st.balance_hull(feet, margin), floor, xi_ref_vel=xv)
+            leaving = self._pushoff(t) is not None and (st.state == "unload" or self.toe_state.get(st.swing) == "tip")
+            hull = self._push_hull(st, frames, feet, margin, ceiling) if leaving else st.balance_hull(feet, margin)
+            return bal(com, vcom, np.array([*xr, 0.0]), hull, floor, xi_ref_vel=xv)
         if st.state == "swing":
             self._stance_foot = st.stance()
             return on(st.stance())[0]

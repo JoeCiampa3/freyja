@@ -50,6 +50,11 @@ Every control step while walking:
      the law's closed loop (law_carried_error: decaying at dcm_gain_per_s while the law's centre of pressure is inside the sole
      less dcm_cop_margin_m, a pendulum's about the sole's limit beyond). A catch step's prediction is untouched
      (wbc_step.Stepper.predict_target).
+  5d. M3 session 2, the push-off (walk_pushoff; pushoff, tip_s, _shift). The plan's timing stays the human line's; what changes is
+     what the trailing foot does in the double support: it rolls on its ball from the touchdown on while its knee follows the
+     human curve (wbc.py _push_knee), its ball unloads and lifts walk_tip_s before the double support ends, and until then its
+     toe's tip still presses the floor. The Stepper therefore begins the unload walk_tip_s earlier and swings walk_tip_s longer.
+     The weight shift runs through both, and when the ball lifts walk_tip_share of it is still to come: what the tip can give.
   6. Start: the first plan begins with a weight shift (walk_start_shift_s) from the stand point to the first stance foot.
      Stop: when the command is zero at a step's decision, one more step lands beside the stance foot on the line, the plan
      ends between the feet, and at its touchdown the walk hands back to the standing controller.
@@ -131,6 +136,7 @@ class Walker:
         self.closing = False            # the step under way (or due) is the last one, beside the stance foot
         self.v = 0.0
         self.delta0 = None              # the opening shift's offset of the measured capture point from the plan's (reference)
+        self.trail_c = None             # the trailing foot's sole centre (2,) in the last double support (the plan's weight shift)
         self.ball_m = 0.0               # the sole's front edge ahead of its centre (the controller sets it from the model)
         self.last = {}
 
@@ -191,11 +197,40 @@ class Walker:
         T_u = min(max(0.0, float(self.p["walk_unload_s"])), max(0.0, T_ds - float(self.p["walk_shift_min_s"])))
         return T_ds - T_u, T_u, T_ss
 
+    def pushoff(self) -> bool:
+        """Whether the step due or under way ends its double support with a push-off (item 5d): walk_pushoff, from the walk's step
+        walk_pushoff_from on (counted from 0; never the first, which lifts a flat foot)."""
+        return bool(self.p["walk_pushoff"]) and self.steps_taken >= max(1, int(self.p["walk_pushoff_from"]))
+
+    def tip_s(self) -> float:
+        """The part of the double support, at its end, in which a pushing-off foot is on its toe's tip only (s): walk_tip_s, never
+        so long that the weight shift before it is shorter than walk_shift_min_s; 0 without a push-off."""
+        if not self.pushoff():
+            return 0.0
+        return min(max(0.0, float(self.p["walk_tip_s"])), max(0.0, self.phases()[0] - float(self.p["walk_shift_min_s"])))
+
     def unload_s(self):
         return self.phases()[1]
 
     def swing_s(self):
-        return self.phases()[2]
+        """The Stepper's swing, s: the plan's single support, and the tip roll before it (the Stepper lifts the ball then)."""
+        return self.phases()[2] + self.tip_s()
+
+    def _shift(self, a, b, rem) -> list:
+        """The plan's pieces of a weight shift from a (the trailing foot's ball) to b (the landed foot's centre) with rem seconds
+        of it left. One piece, linear; with a tip roll two: the first ends when the ball lifts with walk_tip_share of the way still
+        to go, the second takes the rest while the toe's tip still presses."""
+        T_r, T_u, _ = self.phases()
+        a, b = np.asarray(a, dtype=float)[:2], np.asarray(b, dtype=float)[:2]
+        tip = self.tip_s()
+        if tip <= 0.0:
+            return [(self._along(a, b, T_r, rem), b, rem)]
+        T1 = T_r - tip + T_u                               # the touchdown to the ball's lift
+        mid = b + float(self.p["walk_tip_share"]) * (a - b)
+        gone = T_r - rem
+        if gone >= T1:
+            return [(self._along(mid, b, T_r - T1, rem), b, rem)]
+        return [(self._along(a, mid, T1, T1 - gone), mid, T1 - gone), (mid, b, T_r - T1)]
 
     def _trail(self, trail_xy, lead_xy) -> np.ndarray:
         """Where a double support's weight shift starts on the trailing foot (sole centre trail_xy): walk_trail_cop_share of the way
@@ -219,7 +254,7 @@ class Walker:
             side = _other(side)
             feet.append(self._footstep(feet[-1], side, 0.0 if (self.v <= 0.0) else L))
         for k in range(1, len(feet)):
-            segs.append((self._trail(feet[k - 1], feet[k]), feet[k], T_r))
+            segs.extend(self._shift(self._trail(feet[k - 1], feet[k]), feet[k], T_r))
             if k < len(feet) - 1:
                 segs.append((feet[k], feet[k], T_u + T_ss))
         if stopping:
@@ -238,7 +273,7 @@ class Walker:
         L = self.v * (T_r + T_u + T_ss)
         lead = np.asarray(lead, dtype=float)[:2]
         stop = self.v <= 0.0
-        segs = [(self._along(self._trail(trail, lead), lead, T_r, rem), lead, rem), (lead, lead, T_u + T_ss)]
+        segs = self._shift(self._trail(trail, lead), lead, rem) + [(lead, lead, T_u + T_ss)]
         nxt = self._footstep(lead, _other(side), 0.0 if stop else L)
         return self._ahead(segs, lead, nxt, _other(side), 0 if stop else int(self.p["walk_preview_steps"]) - 1, stop)
 
@@ -259,6 +294,10 @@ class Walker:
         n_prev = int(self.p["walk_preview_steps"])
         if stepper.state in ("unload", "swing"):
             stance, swing = stepper.stance(), stepper.swing
+            if self.pushoff() and stepper.landed == stance and t - stepper.t_touchdown < T_r:
+                # item 5d: the pushing-off foot unloads and rolls over its toe's tip inside the weight shift, from where it stood
+                trail = self.trail_c if self.trail_c is not None else centres[swing]
+                return self._after_touchdown(centres[stance], stance, trail, T_r - (t - stepper.t_touchdown))
             r0 = centres[stance]
             nxt = self._footstep(r0, swing, 0.0 if self.closing else L)
             more = 0 if self.closing else (1 if self.v <= 0.0 else n_prev - 1)
@@ -272,6 +311,7 @@ class Walker:
             side = _other(stance)
             return self._ahead(segs, r0, self._footstep(r0, side, L), side, n_prev - 1, self.closing or self.v <= 0.0)
         stance = stepper.landed
+        self.trail_c = np.asarray(centres[_other(stance)], dtype=float)[:2].copy()
         return self._after_touchdown(centres[stance], stance, centres[_other(stance)], max(0.0, T_r - (t - stepper.t_touchdown)))
 
     def reference(self, t, stepper, centres, w, xi_meas=None) -> tuple:
@@ -366,7 +406,7 @@ class Walker:
             if self.v > 0.0 and t - self.t_start >= float(self.p["walk_start_shift_s"]) - 1e-9:
                 return str(self.p["walk_first_swing"])
             return None
-        if t - stepper.t_touchdown >= self.phases()[0] - 1e-9:
+        if t - stepper.t_touchdown >= self.phases()[0] - self.tip_s() - 1e-9:
             if self.v <= 0.0:
                 self.closing = True
             return _other(stepper.landed)

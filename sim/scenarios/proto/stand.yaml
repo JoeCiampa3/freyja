@@ -173,7 +173,15 @@ params:
   walk_landing: along
   walk_unload_s: 0.03
   walk_trail_cop_share: 1.0
-  walk_preswing: false
+  walk_pushoff: true
+  walk_pushoff_from: 3
+  walk_tip_s: 0.10
+  walk_tip_share: 0.12
+  walk_handover_s: 0.10
+  walk_swing_horizontal_start_share: 0.0
+  walk_swing_knee_base_deg: 11.6
+  walk_swing_knee_release_from: 0.35
+  walk_swing_knee_release_share: 0.45
   walk_vault_start_drop_m: 0.02
   walk_vault_ramp_s: 8.0
   walk_swing_horizontal_share: 0.95

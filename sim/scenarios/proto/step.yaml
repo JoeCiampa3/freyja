@@ -205,7 +205,24 @@ params:
                                      # centre: the trailing foot rolls on its toe and carried its load 86 to 101 mm ahead of its centre
                                      # (cf844e9, seed 0), so 1.0 is the geometry. BY TRIAL at seed 0, frozen timestep, published build:
                                      # 0.0 (the centre, as until pass 2) fell at 9.4 s and 0.5 fell at 33 s (mean speed 0.339 m/s)
-  walk_preswing: false              # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
+  walk_pushoff: true                 # M3 session 2: a walking step's double support ends in a push-off (wbc_walk item 5d): the trailing
+                                     # foot rolls on its ball and then its toe's tip while its knee follows the human curve. Replaces
+                                     # walk_preswing (the catch step's pre-swing in a walk: she fell within 3 steps, seed 0)
+  walk_pushoff_from: 3               # the first step with a push-off, counted from 0. BY TRIAL: from the second step on (1) seeds 0 and 1
+                                     # walked and seed 2 fell at 9.65 s; from the fourth all three walked
+  walk_tip_s: 0.10                   # the end of the double support in which only the toe's tip of the leaving foot presses: about what the
+                                     # toe spring took to unbend by itself (106 ms, measured on the walk without a push-off, seed 0)
+  walk_tip_share: 0.12               # the share of the weight shift still to come when the ball lifts. The toe's spring holds about 100 N of
+                                     # her 640 N on the tip then (0.16) and less as it unbends; BY TRIAL at 3 seeds, one value tried
+  walk_handover_s: 0.10              # how long the swing foot's target takes to leave the foot's own motion at the tip's lift for its
+                                     # trajectory. BY TRIAL, one value tried (without it: a torque spike at every tip lift)
+  walk_swing_horizontal_start_share: 0.0  # step_horizontal_start_share for a walking step: the foot already moves forward at its lift
+  walk_swing_knee_base_deg: 11.6     # the knee angle the human curve is added to in a push-off: people's straightest stance knee as the
+                                     # dataset reads it (memo 131). From her own standing 3.4 she walks as well (seed 0: 0.501 m/s, hip_fe
+                                     # 92 N m against 89) but leaves the floor at 30 deg, 27 over her standing knee; with 11.6 at 39, 36
+                                     # over, and people 37 over theirs (46 less memo 134's 9.3)
+  walk_swing_knee_release_from: 0.35 # swing_knee_release_from and _share for a push-off, as shares of the plan's single support: the
+  walk_swing_knee_release_share: 0.45 # knee's curve hands the leg to the foot's trajectory just after its peak. BY TRIAL (seed 0)
   walk_vault_start_drop_m: 0.02      # M3 pass 4: a walking step vaults: from its unload to its touchdown the hips' height goal is the
   walk_vault_ramp_s: 8.0             # stance leg's arc (the height that leg gives at stand_knee_deg, the hips where they are) and the
                                      # stance knee's target is that height's knee. A walk starts start_drop_m under the arc and the drop
