@@ -12,9 +12,8 @@ from pathlib import Path
 import build_common as b
 
 FONT = "'DejaVu Sans', Arial, sans-serif"
-BLUE, GREY, ORANGE, INK = "#8cc4ea", "#d4d4d4", "#f2a65a", "#1a1a1a"
+GREY, INK = "#d4d4d4", "#1a1a1a"
 STRONG_BLUE, STRONG_ORANGE = "#0072b2", "#d55e00"
-FILL = {"known": BLUE, "estimated": GREY, "blocked": ORANGE}
 # plain names for the margin picture; an option not named here falls back to its motor name
 PLAIN = {
     "elbow.ri30-screw": "RI30 motor, ball screw", "elbow.k044050-screw": "Parker K044050, ball screw", "elbow.eci30-gp32s": "maxon EC-i 30, geared ball screw",
@@ -77,63 +76,72 @@ def set_aside(r):
     return r["status"] == "unknown" and (r["obtain"] == "n/a" or r["id"] == "thorax.shoulder-ball-socket")
 
 
-def state(s):
-    if s["unknown"] or s["share"] < 0.6: return "blocked"
-    return "known" if s["share"] >= 0.9 else "estimated"
-
-
 def body():
+    """Each segment is a gauge filled from the bottom up: parts with a sourced size, with an estimated size, with no size."""
     rows = b.load_rows()
     aside = {seg: sum(set_aside(r) for r in rows if r["segment"] == seg) for seg, _ in b.ORDER}
-    st = {seg: b.stats([r for r in rows if r["segment"] == seg and not set_aside(r)]) for seg, _ in b.ORDER if seg != b.SHOULDER}
-    v = Svg(1600, 1530)
-    cx = 690  # the body's middle
+    st, parts = {}, {}
+    for seg, _ in b.ORDER:
+        if seg == b.SHOULDER: continue
+        mine = [r for r in rows if r["segment"] == seg and not set_aside(r)]
+        st[seg] = b.stats(mine)
+        none = sum(not b.has_size(r) for r in mine)
+        parts[seg] = (st[seg]["sourced"], len(mine) - st[seg]["sourced"] - none, none)
+    v = Svg(1600, 1580)
+    cx = 805  # the body's middle
+    clips = 0
 
-    def shape(seg, x, y, w, h, r):
-        v.rect(x, y, w, h, FILL[state(st[seg])], r, INK, 2.5)
+    def shape(seg, *boxes):
+        """boxes: (x, y, w, h, r), drawn as one outline and filled as one gauge. The outline lies outside the fill, so a thin layer stays visible."""
+        nonlocal clips
+        clips += 1
+        for x, y, w, h, r in boxes: v.rect(x, y, w, h, INK, r, INK, 5)
+        v.x.append(f'<clipPath id="seg{clips}">' + "".join(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r:g}"/>' for x, y, w, h, r in boxes) + "</clipPath>")
+        x0, x1 = min(q[0] for q in boxes), max(q[0] + q[2] for q in boxes)
+        top, bottom = min(q[1] for q in boxes), max(q[1] + q[3] for q in boxes)
+        v.x.append(f'<g clip-path="url(#seg{clips})">')
+        full, foot = bottom - top, bottom
+        for n, color in zip(parts[seg], (STRONG_BLUE, GREY, STRONG_ORANGE)):
+            h = full * n / sum(parts[seg])
+            foot -= h
+            if n: v.x.append(f'<rect x="{x0:g}" y="{foot:.2f}" width="{x1 - x0:g}" height="{h:.2f}" fill="{color}"/>')
+        v.x.append("</g>")
 
-    def lines(seg):
-        s = st[seg]
-        out = [f"{s['rows']} parts, {100 * s['share']:.0f} % sized with a source", f"{s['common_l']:.2f} l, {s['common_kg']:.2f} kg listed"]
-        if s["unknown"]: out.append(f"{s['unknown']} with no size yet")
+    def label(seg, x, y):
+        s, (src, est, none) = st[seg], parts[seg]
+        v.text(x, y + 9, b.NAME[seg] + (" (one side)" if seg in b.BILATERAL else ""), 27, "bold")
+        out = [f"{s['rows']} parts: {src} with a source,", f"{est} estimated, {none} with no size", f"{s['common_l']:.2f} l, {s['common_kg']:.2f} kg needed whatever is chosen"]
         if aside[seg]: out.append(f"{aside[seg]} set aside")
-        return out
+        for i, t in enumerate(out, 1): v.text(x, y + 9 + 30 * i, t, 21)
 
-    shape("seg.head_neck", cx - 40, 150, 80, 65, 8)
-    shape("seg.head_neck", cx - 70, 25, 140, 150, 65)
-    v.rect(cx - 37, 160, 74, 20, FILL[state(st["seg.head_neck"])])
+    shape("seg.head_neck", (cx - 70, 25, 140, 150, 65), (cx - 40, 150, 80, 57, 0))
     for sgn in (-1, 1):
-        def limb(seg, off, y, w, h, r):
-            shape(seg, cx + sgn * off - w / 2, y, w, h, r)
-        limb("seg.upper_arm", 262, 225, 74, 230, 34)
-        limb("seg.forearm", 262, 462, 62, 205, 28)
-        limb("seg.hand", 262, 674, 58, 95, 26)
-        limb("seg.thigh", 98, 712, 150, 290, 45)
-        limb("seg.shank", 98, 1009, 108, 290, 40)
-        limb("seg.foot", 108, 1306, 140, 62, 24)
-    trunk = [("seg.thorax", 210, 205, 410, 45), ("seg.abdomen", 422, 125, 396, 25), ("seg.pelvis", 554, 150, 410, 40)]
-    for seg, y, h, w, r in trunk:
-        shape(seg, cx - w / 2, y, w, h, r)
-        L = lines(seg)
-        n = len(L) + 1
-        y0 = y + h / 2 - (n - 1) * 14 + 8
-        v.text(cx, y0, b.NAME[seg], 27, "bold", "middle")
-        for i, t in enumerate(L, 1): v.text(cx, y0 + 29 * i, t, 21, anchor="middle")
-    lx = 1080
-    for seg, y, edge in (("seg.head_neck", 95, cx + 70), ("seg.upper_arm", 320, cx + 299), ("seg.forearm", 545, cx + 293), ("seg.hand", 712, cx + 291),
-                         ("seg.thigh", 880, cx + 173), ("seg.shank", 1110, cx + 152), ("seg.foot", 1322, cx + 178)):
-        v.line(edge + 4, y, lx - 14, y, "#777777", 2)
-        v.text(lx, y + 4, b.NAME[seg] + (" (one side)" if seg in b.BILATERAL else ""), 27, "bold")
-        for i, t in enumerate(lines(seg), 1): v.text(lx, y + 4 + 31 * i, t, 24)
-    y = 830
-    for key, name, rule in (("known", "Known", ["at least 90 % of the parts have", "a size with a source"]), ("estimated", "Estimated", ["60 to 90 % have one"]),
-                            ("blocked", "Blocked", ["under 60 %, or at least one part", "that something keeps from", "being sized"]), (None, "Set aside", ["room kept for a later version", "and the parked ball-and-socket", "shoulder: not counted in the", "parts, share or colour"])):
-        if key: v.rect(30, y, 44, 34, FILL[key], 6, INK, 2)
+        for seg, off, y, w, h, r in (("seg.upper_arm", 262, 250, 74, 210, 34), ("seg.forearm", 262, 484, 62, 170, 28), ("seg.hand", 262, 678, 58, 95, 26),
+                                     ("seg.thigh", 98, 716, 150, 286, 45), ("seg.shank", 98, 1012, 108, 286, 40), ("seg.foot", 108, 1308, 140, 62, 24)):
+            shape(seg, (cx + sgn * off - w / 2, y, w, h, r))
+    # the trunk's leader lines pass above the arm and through the gaps at the elbow and the wrist
+    for seg, y, h, w, r, ly in (("seg.thorax", 212, 203, 410, 45, 234), ("seg.abdomen", 425, 122, 396, 25, 472), ("seg.pelvis", 557, 149, 410, 40, 666)):
+        shape(seg, (cx - w / 2, y, w, h, r))
+        v.line(30 + 27 * 0.8 * len(b.NAME[seg]), ly, cx - w / 2 - (0 if ly - y > r else -8) - 5, ly, "#777777", 2)
+        label(seg, 30, ly)
+    lx = 1138
+    for seg, y, edge in (("seg.head_neck", 95, 70), ("seg.upper_arm", 330, 299), ("seg.forearm", 545, 293), ("seg.hand", 722, 291),
+                         ("seg.thigh", 890, 173), ("seg.shank", 1110, 152), ("seg.foot", 1330, 178)):
+        v.line(cx + edge + 6, y, lx - 10, y, "#777777", 2)
+        label(seg, lx, y)
+    y = 890
+    v.text(30, y, "What the colours mean", 25, "bold")
+    y += 24
+    for color, name, rule in ((STRONG_BLUE, "Blue", ["parts with a size from a real source"]), (GREY, "Grey", ["parts with an estimated size"]),
+                              (STRONG_ORANGE, "Orange", ["parts with no size yet"]), (None, "Set aside", ["room kept for a later version and", "the parked ball-and-socket shoulder:", "not counted in the parts or colours"])):
+        if color: v.rect(30, y, 44, 34, color, 6, INK, 2)
         v.text(88, y + 26, name, 25, "bold")
-        for i, t in enumerate(rule): v.text(88, y + 56 + 27 * i, t, 20)
-        y += 70 + 27 * len(rule) + 12
-    v.text(30, 1468, "Parts: every row of the list but those set aside, all drive options included. Litres and kilograms: only the parts needed whatever is chosen;", 21)
-    v.text(30, 1499, "motors, gears and boards, the battery and the computer come on top. The chest includes the shoulder parts and the room they sweep in a fall.", 21)
+        for i, t in enumerate(rule): v.text(88, y + 56 + 28 * i, t, 21)
+        y += 62 + 28 * len(rule)
+    sc = json.loads((b.PKG / "data/derived/score.json").read_text())
+    v.text(30, 1474, f"Drives: {sc['options_pass_load']} of {len(sc['options'])} options carry their load at 48 V; {sc['options_pass_load_and_fit_checked']} of those have been checked for room and fit.", 24, "bold")
+    v.text(30, 1520, "Parts: every row of the list but those set aside, all drive options included. Litres and kilograms: only the parts needed whatever is chosen;", 21)
+    v.text(30, 1551, "motors, gears and boards, the battery and the computer come on top. The chest includes the shoulder parts and the room they sweep in a fall.", 21)
     v.write("build_body_state")
 
 
