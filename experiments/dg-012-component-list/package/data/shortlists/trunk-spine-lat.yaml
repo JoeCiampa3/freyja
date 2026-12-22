@@ -52,6 +52,8 @@ options:
     - pelvis.lat-a-housing
     bearings: 'none needed: the unit''s cross roller bearing (15.1 kN static) carries that end; the far bearing is pelvis.spine-lat-bearings'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: unknown
   note: a RO80 lite kit (0.265 kg) also passes under adr-0046, at ratios 92 to 160
 - id: spine-lat.ak80-64-cable4
@@ -95,6 +97,8 @@ options:
     - pelvis.lat-b-mount
     bearings: 'none needed: beyond pelvis.spine-lat-bearings and the drum''s own'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: buy-single
   note: lightest geared unit but one (AK60-39 V3 needs 8 to 9.75:1). Play 2.6 arcmin against 1.9
 - id: spine-lat.ake90-cable5
@@ -135,9 +139,12 @@ options:
     - pelvis.lat-c-stage-drum
     driver:
     - pelvis.lat-c-driver
+    - pelvis.lat-c-rotor-encoder
     mount:
     - pelvis.lat-c-mount
     bearings: 'none needed: as option b'
   passes: true
+  fit_state: not-placed
+  fit: '204 mm wheel, room not checked: the trunk helper expects no fit; no number in the package measures the pelvis against it'
   obtain: buy-single
   note: passes from 3.45:1; 5:1 is what brings the motor's play to 1.8 of the 1.9 arcmin budget, and makes the wheel 204 mm

@@ -60,6 +60,9 @@ options:
     mount:
     - thigh.knee.housing
   passes: true
+  fit_state: fits-checked
+  fit_source: 'vendor/dg-002-knee/out/a4_lever.json#motors/cubemars-ri85-ph-kv85-welded/reference_D/motor_fit (30 mm crank, 4 mm lead: the housed motor, 91 x 55.5
+    mm, has 14.4 mm to spare). The driver board is not placed'
   obtain: unknown
   note: 'Record 0014''s reference: 4 mm lead, 30 mm crank. The binding row is stairs, a literature stand-in. On the model''s torque the walk is 1.52 (1.0 % of strides
     over). No single-piece source found for the 16 x 4 nut'
@@ -114,6 +117,7 @@ options:
     mount:
     - thigh.kneel5.housing
   passes: true
+  fit_state: not-placed
   obtain: buy-single
   note: 'The same drive re-geared for a nut that is in stock: 5 mm lead, 36 mm crank. The earlier goal placed the 30 mm crank only: the fit at 36 mm was not re-run.
     Model''s torque 1.62. The RI85''s own price is not in the catalog'
@@ -163,6 +167,7 @@ options:
     mount:
     - thigh.kneerod.mount
   passes: false
+  fit_state: not-placed
   miss: Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)
   lever: A repeated-peak rating (CubeMars says none exists), or accept fewer stairs
   obtain: buy-single

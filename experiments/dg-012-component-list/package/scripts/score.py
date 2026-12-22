@@ -12,6 +12,7 @@ OBTAIN = {"buy-single", "in-house", "moq", "custom-outsourced", "unknown", "n/a"
 OBTAIN_OK = {"buy-single", "in-house", "n/a"}
 EXACT = ["seg.thorax", "seg.abdomen", "seg.pelvis", "seg.thigh", "seg.upper_arm"]
 GATE = ["seg.thorax", "seg.abdomen", "seg.pelvis", "seg.thigh"]
+FIT = {"fits-checked", "not-placed", "does-not-fit"}   # `passes` is LOAD only; room is this field
 FIVE = ["motor", "drivetrain", "driver", "mount", "bearings"]
 ROWS5 = ["envelope", "recurring_peak", "tail", "thermal", "life"]
 
@@ -104,9 +105,10 @@ def main():
             m = o.get("margins") or {}
             script_ok, worst = True, None
             for k in ROWS5:
-                e = m.get(k)
-                if e is None:
-                    problems.append(f"{w}: margin row {k} missing"); script_ok = False; continue
+                if m.get(k) is None:
+                    problems.append(f"{w}: margin row {k} missing"); script_ok = False
+            for k, e in m.items():   # the five adr-0009 rows and any extra check an option carries (e.g. a required-speed row)
+                if e is None: continue
                 if e.get("u") is None:
                     if not e.get("why"): problems.append(f"{w}: {k} has no u and no why"); script_ok = False
                     continue
@@ -129,12 +131,13 @@ def main():
                     if v is None or r.get("mass_kg") is None: whole = False; continue
                     c = r.get("count", 1) or 1
                     vol += v * c; mass += r["mass_kg"] * c
+            if o.get("fit_state") not in FIT: problems.append(f"{w}: fit_state {o.get('fit_state')!r} not in {sorted(FIT)}")
             passes = bool(o.get("passes"))
             if passes and worst is not None and worst > 1.0 + 1e-9: problems.append(f"{w}: passes true with u {worst}")
             if not passes and not (o.get("miss") and o.get("lever")): problems.append(f"{w}: fails without miss and lever")
             j["n"] += 1; j["passing"] += passes; j["stated_miss"] += (not passes and bool(o.get("miss")))
             opts.append(dict(id=o.get("id"), joint=d.get("joint"), file=f.name, script_ok=script_ok, whole=whole, set_volume_l=round(vol, 4),
-                             set_mass_kg=round(mass, 4), worst_u=worst, passes=passes, obtain=o.get("obtain"), miss=o.get("miss", "")))
+                             set_mass_kg=round(mass, 4), worst_u=worst, passes=passes, fit_state=o.get("fit_state"), obtain=o.get("obtain"), miss=o.get("miss", "")))
             if o.get("obtain") not in OBTAIN: problems.append(f"{w}: obtain {o.get('obtain')!r}")
         joints.append(j)
 
@@ -148,6 +151,9 @@ def main():
         S4_rows=share(sum(v["obtain"] for v in segs.values()), len(rows)),
         S4_options=share(sum(o["obtain"] in OBTAIN_OK for o in opts), len(opts)),
         coverage=share(sum(1 for j in joints if j["passing"] or j["stated_miss"]), len(joints)),
+        options_pass_load=sum(o["passes"] for o in opts),
+        options_pass_load_and_fit_checked=sum(o["passes"] and o["fit_state"] == "fits-checked" for o in opts),
+        options_do_not_fit=sum(o["fit_state"] == "does-not-fit" for o in opts),
         joints_with_pass=sum(1 for j in joints if j["passing"]), joint_files=len(joints),
         promising=all((segs.get(s, {}).get("n", 0) > 0 and segs[s]["sourced"] == segs[s]["n"]) for s in GATE)
                   and all((j["passing"] or j["stated_miss"]) for j in joints if set(j["hosts"]) & set(GATE)),
@@ -159,13 +165,14 @@ def main():
          f"- S1 sourced size, all rows: {out['S1_all']}", f"- S2 margins by script: {out['S2']}", f"- S3 whole set: {out['S3']}",
          f"- S4 obtainable: rows {out['S4_rows']}, options {out['S4_options']}",
          f"- Coverage: {out['coverage']} ({out['joints_with_pass']} of {out['joint_files']} files have a passing option)",
+         f"- Options passing on load: {out['options_pass_load']} of {len(opts)}; of those with a checked fit: {out['options_pass_load_and_fit_checked']}; options that do not fit: {out['options_do_not_fit']}",
          f"- Promising gate (chest, belly, pelvis, thigh all sourced; their joints covered): {out['promising']}", "",
          "| Segment | rows | sized | sourced (S1) | settled | estimated | unknown | obtainable (S4) |", "|---|---|---|---|---|---|---|---|"]
     for k, v in out["segments"].items():
         L.append(f"| {k} | {v['n']} | {v['sized']} | {v['sourced']} ({v['S1']}) | {v.get('settled',0)} | {v.get('estimated',0)} | {v.get('unknown',0)} | {v['obtain']} ({v['S4']}) |")
-    L += ["", "| Option | joint | worst u | passes | by script | whole set | set l | set kg | obtain |", "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "| Option | joint | worst u | passes load | room | by script | whole set | set l | set kg | obtain |", "|---|---|---|---|---|---|---|---|---|---|"]
     for o in opts:
-        L.append(f"| {o['id']} | {o['joint']} | {o['worst_u']} | {o['passes']} | {o['script_ok']} | {o['whole']} | {o['set_volume_l']} | {o['set_mass_kg']} | {o['obtain']} |")
+        L.append(f"| {o['id']} | {o['joint']} | {o['worst_u']} | {o['passes']} | {o['fit_state']} | {o['script_ok']} | {o['whole']} | {o['set_volume_l']} | {o['set_mass_kg']} | {o['obtain']} |")
     L += ["", f"## Problems ({len(problems)})", ""] + [f"- {p}" for p in problems]
     (PKG / "score.md").write_text("\n".join(L) + "\n")
     print(f"rows {len(rows)} options {len(opts)} S1 {out['S1_all']} S2 {out['S2']} S3 {out['S3']} coverage {out['coverage']} promising {out['promising']} problems {len(problems)}")

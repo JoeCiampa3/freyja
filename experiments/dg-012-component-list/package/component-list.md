@@ -6,15 +6,15 @@ Every part each body segment must hold. Limb segments (thigh, shank, foot, upper
 
 | Segment | Rows | Settled | Estimated | Unknown | Sized with a source | Common rows | Common, l | Common, kg |
 |---|---|---|---|---|---|---|---|---|
-| Chest | 79 | 5 | 74 | 0 | 60 (76 %) | 15 | 3.843 | 6.346 |
-| Belly | 16 | 2 | 14 | 0 | 10 (62 %) | 13 | 2.300 | 2.415 |
-| Pelvis | 62 | 0 | 62 | 0 | 50 (81 %) | 17 | 1.702 | 3.808 |
-| Thigh (one side) | 66 | 0 | 66 | 0 | 59 (89 %) | 4 | 0.133 | 1.401 |
-| Shoulder parts | 36 | 0 | 33 | 3 | 24 (67 %) | 9 | 3.212 | 0.839 |
-| Upper arm (one side) | 40 | 0 | 39 | 1 | 27 (68 %) | 5 | 0.025 | 0.355 |
-| Shank (one side) | 25 | 0 | 25 | 0 | 23 (92 %) | 3 | 0.026 | 0.645 |
-| Foot (one side) | 10 | 0 | 7 | 3 | 5 (50 %) | 10 | 0.049 | 0.341 |
-| Forearm (one side) | 6 | 0 | 5 | 1 | 4 (67 %) | 6 | 0.030 | 0.283 |
+| Chest | 82 | 5 | 77 | 0 | 63 (77 %) | 15 | 3.834 | 6.328 |
+| Belly | 17 | 2 | 15 | 0 | 11 (65 %) | 14 | 2.509 | 2.679 |
+| Pelvis | 67 | 0 | 67 | 0 | 55 (82 %) | 19 | 2.407 | 4.272 |
+| Thigh (one side) | 71 | 0 | 71 | 0 | 64 (90 %) | 8 | 0.605 | 2.549 |
+| Shoulder parts | 40 | 0 | 37 | 3 | 28 (70 %) | 12 | 3.490 | 1.229 |
+| Upper arm (one side) | 43 | 0 | 42 | 1 | 30 (70 %) | 8 | 0.160 | 0.709 |
+| Shank (one side) | 27 | 0 | 27 | 0 | 25 (93 %) | 5 | 0.380 | 1.355 |
+| Foot (one side) | 10 | 0 | 8 | 2 | 6 (60 %) | 10 | 0.202 | 0.590 |
+| Forearm (one side) | 7 | 0 | 6 | 1 | 5 (71 %) | 7 | 0.129 | 0.463 |
 | Hand (one side) | 4 | 0 | 3 | 1 | 3 (75 %) | 4 | 0.069 | 0.325 |
 | Head and neck | 7 | 0 | 6 | 1 | 4 (57 %) | 6 | 0.485 | 4.355 |
 
@@ -22,9 +22,6 @@ The scorer counts the shoulder parts as chest. Its chest row is the first and th
 
 The common totals are plain sums. Known overlaps inside them:
 
-- `thorax.shoulder-encoders` (0.009 l, 0.018 kg) is counted twice: the trunk row's 9 already hold the 6 shoulder chips, `thorax.joint-encoders`.
-- `pelvis.hip-encoders` (0.018 l, 0.072 kg) is counted twice: the trunk row's 9 already hold the 6 hip rings, `pelvis.joint-encoders`.
-- `abdomen.spine-tendons` (0.041 l) runs inside the spine column's own room.
 - `thorax.clavicle-fall-sweep` (2.908 l, both sides) is empty room, an upper value: it includes the shoulder parts at rest (0.19 l a side) and space outside the chest skin.
 
 ## Chest
@@ -40,17 +37,17 @@ The common totals are plain sums. Known overlaps inside them:
 | Spine column T10 to L1, vertebrae grown by the 10 mm route allowance (`thorax.spine-column-junction`) | 1 | 0.3219 l | 0.3219 | 0 | the skeleton | settled | repo | yes |
 | Spine column, top of L2 above the TJC plane (`thorax.spine-column-lumbar`) | 1 | 0.0609 l | 0.0609 | 0.02 | the skeleton | settled | repo | yes |
 | Breast padding, silicone; also the chest's fall stroke (`thorax.breast-padding`) | 1 | 0.8 l | 0.8 | 0.8 | the skeleton | settled | repo | yes |
-| Chest fall absorber, housed in the breast padding (`thorax.chest-fall-zone`) | 1 | none inside the shell | 0 | 0.4 | beside thorax.breast-padding | estimated | repo | yes |
+| Chest fall absorber, housed in the breast padding (`thorax.chest-fall-zone`) | 1 | no room of its own | 0 | 0.4 | beside thorax.breast-padding | estimated | repo | yes |
 | Back fall stroke: two pads over the shoulder blades, 103 x 100 x 29 mm each (`thorax.back-fall-zone`) | 2 | 29 x 103.4 x 100 mm | 0.2999 | 0.2 | the skeleton | estimated | repo | yes |
 | &nbsp;&nbsp;could be, if: kept, both pads (0.60 l together) | | | 0.3 each | 0.2 each | | | | |
 | &nbsp;&nbsp;could be, if: the buttock zone takes backward falls (open lever) | | | 0 each | 0 each | | | | |
 | Catch-rig mount in the back (`thorax.catch-rig-hardpoint`) | 1 | 0.05 l | 0.05 | 0.1 | free | estimated | estimate | yes |
 | &nbsp;&nbsp;could be, if: mount kept | | | 0.05 each | 0.1 each | | | | |
 | &nbsp;&nbsp;could be, if: external harness (memo 136: Joe, 12 December) | | | 0 each | 0 each | | | | |
-| Shell and skin outside the inner volume (`thorax.shell-skin`) | 1 | none inside the shell | 0 | 1.5 | the skeleton | estimated | estimate | yes |
+| Shell and skin outside the inner volume (`thorax.shell-skin`) | 1 | no room of its own | 0 | 1.5 | the skeleton | estimated | estimate | yes |
 | Cable harness (`thorax.harness`) | 1 | 0.309 l | 0.309 | 0.414 | free | estimated | derived | yes |
 | Two bus hubs (CAN FD, computer to buses) (`thorax.comms-hub`) | 2 | 60 x 40 x 15 mm | 0.036 | 0.03 | free | estimated | estimate | volume-only |
-| Joint encoder, magnet and chip (MT6835): shoulders 3 a side, locked thoracic joint 3 (`thorax.joint-encoders`) | 9 | 0.0015 l | 0.0015 | 0.003 | beside each joint | estimated | repo | no |
+| Joint encoder, magnet and chip (MT6835): locked thoracic joint, 3 (`thorax.joint-encoders`) | 3 | 0.0015 l | 0.0015 | 0.003 | beside each joint | estimated | repo | no |
 | Reader board for the locked joints' chips, to be made (`thorax.sensor-reader`) | 1 | 0.003 l | 0.003 | 0.004 | free | estimated | repo | no |
 | Chest motion sensor (Xsens MTi-3 on a small carrier) (`thorax.imu`) | 1 | 25 x 25 x 8 mm | 0.005 | 0.006 | free | estimated | estimate | volume-only |
 | Twist sector, 50 mm radius, on the lower piece's front at T8/9 (`thorax.spine-twist-sector`) | 1 | 104 mm across x 10 mm | 0.0849 | 0.115 | axis: spine twist, T8/9 | estimated | derived | volume-only |
@@ -85,7 +82,7 @@ These parts together: 1.088 l, 2.251 kg.
 
 ### Drive option `pitch.ake90-bowden`: AKE90-8 KV35
 
-These parts together: 1.123 l, 3.598 kg.
+These parts together: 1.126 l, 3.604 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
@@ -95,6 +92,7 @@ These parts together: 1.123 l, 3.598 kg.
 | Motor mount plate (`thorax.pitch.ake90-bowden.mount`) | 2 | 107.5 mm across x 6 mm | 0.0545 | 0.0882 | free | estimated | estimate | no |
 | Ball bearing NSK 6901ZZ, 12 x 24 x 6 mm (Cr 3200 N, C0r 1460 N) (`thorax.pitch.ake90-bowden.bearings`) | 2 | ring 24 mm outside, 12 mm inside, 6 mm wide | 0.0027 | 0.01 | free | estimated | fetch-summary | no |
 | ODrive Pro (`thorax.pitch.ake90-bowden.driver`) | 2 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`thorax.pitch.ake90-bowden.rotor-encoder`) | 2 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 
 ### Drive option `pitch.ak80-8-bowden`: AK80-8 KV60
 
@@ -110,7 +108,7 @@ These parts together: 0.817 l, 1.512 kg.
 
 ### Drive option `roll.ake90-bowden`: AKE90-8 KV35
 
-These parts together: 1.112 l, 3.570 kg.
+These parts together: 1.115 l, 3.576 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
@@ -120,6 +118,7 @@ These parts together: 1.112 l, 3.570 kg.
 | Motor mount plate (`thorax.roll.ake90-bowden.mount`) | 2 | 107.5 mm across x 6 mm | 0.0545 | 0.0882 | free | estimated | estimate | no |
 | Ball bearing NSK 6901ZZ, 12 x 24 x 6 mm (Cr 3200 N, C0r 1460 N) (`thorax.roll.ake90-bowden.bearings`) | 2 | ring 24 mm outside, 12 mm inside, 6 mm wide | 0.0027 | 0.01 | free | estimated | fetch-summary | no |
 | ODrive Pro (`thorax.roll.ake90-bowden.driver`) | 2 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`thorax.roll.ake90-bowden.rotor-encoder`) | 2 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 
 ### Drive option `roll.ak60-39-bowden`: AK60-39 V3.0 KV80
 
@@ -242,13 +241,14 @@ These parts together: 0.613 l, 1.108 kg.
 
 ### Drive option `spine-twist.ake90-cable1.25`: CubeMars AKE90-8 KV35
 
-These parts together: 0.649 l, 1.916 kg.
+These parts together: 0.650 l, 1.919 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
 | CubeMars AKE90-8 KV35 (`thorax.twist-c-motor`) | 1 | 107.5 mm across x 43.5 mm | 0.3948 | 1.4 | free | estimated | repo | stand-in |
 | Drum, 84 mm across, and conduits (`thorax.twist-c-drum`) | 1 | 84 mm across x 12 mm | 0.0665 | 0.2 | free | estimated | estimate | no |
 | ODrive Pro driver board with heat spreader (`thorax.twist-c-driver`) | 1 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`thorax.twist-c-rotor-encoder`) | 1 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 | Mount: two 6 mm aluminium plates (`thorax.twist-c-mount`) | 1 | 117.5 mm across x 12 mm | 0.1301 | 0.176 | free | estimated | derived | no |
 
 ## Belly
@@ -257,12 +257,20 @@ These parts together: 0.649 l, 1.916 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
+| Waist link, one rigid tube from the waist joint to the thorax (`abdomen.struct-waist-link`) | 1 | tube 50 mm outside, 39 mm inside, 127.2 mm long | 0.2498 | 0.2641 | axis: waist joint | estimated | derived | yes |
+| &nbsp;&nbsp;could be, if: 6061-T6, 50 mm across, 5.5 mm wall | | | 0.2497 each | 0.2641 each | | | | |
+| &nbsp;&nbsp;could be, if: 6061-T6, 60 mm across, 3.5 mm wall | | | 0.3596 each | 0.2133 each | | | | |
+| &nbsp;&nbsp;could be, if: 7075-T6, 40 mm across, 4.5 mm wall | | | 0.1598 each | 0.1794 each | | | | |
+| &nbsp;&nbsp;could be, if: 7075-T6, 50 mm across, 2.5 mm wall | | | 0.2497 each | 0.1333 each | | | | |
+| &nbsp;&nbsp;could be, if: 7075-T6, 60 mm across, 1.5 mm wall | | | 0.3596 each | 0.0985 each | | | | |
+| &nbsp;&nbsp;could be, if: CFRP 0/90, 50 mm across, 4.5 mm wall | | | 0.2497 each | 0.1309 each | | | | |
+| &nbsp;&nbsp;could be, if: CFRP 0/90, 60 mm across, 3 mm wall | | | 0.3596 each | 0.1093 each | | | | |
 | Spine column L2 to L5, vertebrae grown by the 10 mm route allowance (`abdomen.spine-column-lumbar`) | 1 | 0.6201 l | 0.6201 | 0.22 | the skeleton | settled | repo | yes |
 | &nbsp;&nbsp;could be, if: 10 mm route allowance | | | 0.6201 each | 0.22 each | | | | |
 | &nbsp;&nbsp;could be, if: 5 mm (lever) | | | 0.4 each | 0.22 each | | | | |
-| Six 4 mm 7x19 steel tendons with swaged ends, T9 to S1 (`abdomen.spine-tendons`) | 1 | 0.041 l | 0.041 | 0.205 | beside abdomen.spine-column-lumbar | estimated | derived | volume-only |
+| Six 4 mm 7x19 steel tendons with swaged ends, T9 to S1 (`abdomen.spine-tendons`) | 1 | no room of its own | 0 | 0.205 | beside abdomen.spine-column-lumbar | estimated | derived | volume-only |
 | Lower ribs and costal margin below the TJC plane (`abdomen.lower-ribs`) | 1 | 0.01 l | 0.01 | 0.02 | the skeleton | settled | repo | yes |
-| Shell and skin outside the inner volume (`abdomen.shell-skin`) | 1 | none inside the shell | 0 | 0.4 | the skeleton | estimated | estimate | yes |
+| Shell and skin outside the inner volume (`abdomen.shell-skin`) | 1 | no room of its own | 0 | 0.4 | the skeleton | estimated | estimate | yes |
 | Cable harness (`abdomen.harness`) | 1 | 0.158 l | 0.158 | 0.219 | free | estimated | derived | yes |
 | Motion sensor at L1 (Xsens MTi-3) (`abdomen.imu`) | 1 | 0.0004 l | 0.0004 | 0.0006 | free | estimated | repo | no |
 | Battery management board, 13S, 100 A class (`abdomen.bms`) | 1 | 130 x 65 x 15 mm | 0.1268 | 0.2 | beside abdomen battery | estimated | estimate | no |
@@ -310,12 +318,23 @@ These parts together: 0.649 l, 1.916 kg.
 |---|---|---|---|---|---|---|---|---|
 | Room kept round the two hip joint centres (`pelvis.hip-joint-room`) | 1 | 0.3 l | 0.3 | 0 | axis: jnt.hip | estimated | repo | yes |
 | Hip joint angle rings, 3 a side (RLS AksIM-2, 29 mm) (`pelvis.hip-encoders`) | 6 | 0.003 l | 0.003 | 0.012 | axis: jnt.hip | estimated | repo | no |
+| Pelvis frame, hip to hip (Harmonia's two-ring torque box) (`pelvis.struct-frame`) | 1 | 60 x 175.6 x 60 mm | 0.6322 | 0.2726 | axis: jnt.hip | estimated | derived | yes |
+| &nbsp;&nbsp;could be, if: 6061-T6 closed box 50 x 50 mm, 3.5 mm wall | | | 0.439 each | 0.3087 each | | | | |
+| &nbsp;&nbsp;could be, if: 6061-T6 closed box 60 x 60 mm, 2.5 mm wall | | | 0.6322 each | 0.2726 each | | | | |
+| &nbsp;&nbsp;could be, if: 6061-T6 closed box 60 x 80 mm, 2 mm wall | | | 0.8429 each | 0.2579 each | | | | |
+| &nbsp;&nbsp;could be, if: 7075-T6 closed box 50 x 50 mm, 2 mm wall | | | 0.439 each | 0.1895 each | | | | |
+| &nbsp;&nbsp;could be, if: 7075-T6 closed box 60 x 60 mm, 2 mm wall | | | 0.6322 each | 0.229 each | | | | |
+| &nbsp;&nbsp;could be, if: 7075-T6 closed box 60 x 80 mm, 2 mm wall | | | 0.8429 each | 0.2684 each | | | | |
+| Hip axis 1 (cable, pelvis side) bearing, NKI 25/20, one of a pair (`pelvis.main-bearing-hip-axis1`) | 4 | ring 38 mm outside, 25 mm inside, 20 mm wide | 0.0227 | 0.066 | axis: jnt.hip | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 2.85 | | | 0.0227 each | 0.066 each | | | | |
+| &nbsp;&nbsp;could be, if: 32006 X, 30 x 55 x 17 mm, static safety 2.95 | | | 0.0404 each | 0.145 each | | | | |
+| &nbsp;&nbsp;could be, if: 32008 X, 40 x 68 x 19 mm, static safety 4.76 | | | 0.069 each | 0.23 each | | | | |
 | Buttock fall pads (`pelvis.fall-zones-buttock`) | 2 | 29 x 58.7 x 58.7 mm | 0.0999 | 0.1 | the skeleton | estimated | repo | yes |
 | Hip side fall pads (`pelvis.fall-zones-hip`) | 2 | 58.7 x 29 x 58.7 mm | 0.0999 | 0.1 | the skeleton | estimated | repo | yes |
-| Shell and skin outside the inner volume (`pelvis.shell-skin`) | 1 | none inside the shell | 0 | 0.6 | the skeleton | estimated | estimate | yes |
+| Shell and skin outside the inner volume (`pelvis.shell-skin`) | 1 | no room of its own | 0 | 0.6 | the skeleton | estimated | estimate | yes |
 | Cable harness (`pelvis.harness`) | 1 | 0.174 l | 0.174 | 0.224 | free | estimated | derived | yes |
 | Bus hub (CAN FD) (`pelvis.comms-hub`) | 1 | 60 x 40 x 15 mm | 0.036 | 0.03 | free | estimated | estimate | volume-only |
-| Joint ring encoder (RLS AksIM-2, 29 mm ring): hips 3 a side, lumbosacral joint 3 (`pelvis.joint-encoders`) | 9 | 0.003 l | 0.003 | 0.012 | beside each joint | estimated | repo | no |
+| Joint ring encoder (RLS AksIM-2, 29 mm ring): lumbosacral joint, 3 (`pelvis.joint-encoders`) | 3 | 0.003 l | 0.003 | 0.012 | beside each joint | estimated | repo | no |
 | Pelvis motion sensor (Xsens MTi-3) (`pelvis.imu`) | 1 | 0.0004 l | 0.0004 | 0.0006 | free | estimated | repo | volume-only |
 | Forward-back drive shaft, 25 x 16 mm hardened (`pelvis.spine-fe-shaft`) | 1 | tube 25 mm outside, 16 mm inside, 110 mm long | 0.054 | 0.25 | axis: spine forward-back, 65 mm below L5/S1 | estimated | derived | volume-only |
 | Forward-back tendon sectors, 45.4 mm back and 25.9 mm front, 30 mm wide (`pelvis.spine-fe-sector`) | 1 | 94.8 mm across x 30 mm | 0.2118 | 0.257 | beside pelvis.spine-fe-shaft | estimated | derived | volume-only |
@@ -337,13 +356,13 @@ These parts together: 1.400 l, 3.938 kg.
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
 | Hip unit 1, CubeMars AKE90-8 KV35 (`pelvis.hip1.motor`) | 2 | 107.5 mm across x 43.5 mm | 0.3948 | 1.4 | free | estimated | repo | yes |
-| Motor drum 30 mm, aluminium (`pelvis.hip1.drum`) | 2 | 30 mm across x 19.6 mm | 0.0139 | 0.037 | beside pelvis.hip1.motor | estimated | derived | no |
-| Joint wheel 100 mm, 3.35:1 (`pelvis.hip1.wheel`) | 2 | 100.5 mm across x 19.6 mm | 0.1557 | 0.189 | axis: jnt.hip | estimated | derived | no |
+| Motor drum 30 mm, aluminium (`pelvis.hip1.drum`) | 2 | 30 mm across x 19.6 mm | 0.0139 | 0.037 | beside pelvis.hip1.motor | estimated | derived | volume-only |
+| Joint wheel 100 mm, 3.35:1 (`pelvis.hip1.wheel`) | 2 | 100.5 mm across x 19.6 mm | 0.1557 | 0.189 | axis: jnt.hip | estimated | derived | volume-only |
 | &nbsp;&nbsp;could be, if: 2.5 mm rope, drum 25 mm, breaks at 3.0 x demand and 0.60 x motor peak | | | 0.108 each | 0.131 each | | | | |
 | &nbsp;&nbsp;could be, if: 3 mm rope, drum 30 mm, breaks at 5.4 x demand and 1.09 x motor peak | | | 0.156 each | 0.189 each | | | | |
 | &nbsp;&nbsp;could be, if: 4 mm rope, drum 40 mm, breaks at 11.9 x demand and 2.39 x motor peak | | | 0.277 each | 0.336 each | | | | |
-| Rope pair, Marlow D12 DM20 3 mm (`pelvis.hip1.rope`) | 2 | 0.008 l | 0.008 | 0.008 | beside pelvis.hip1.drum | estimated | derived | no |
-| Outboard drum bearing 6905 (25 x 42 x 9) (`pelvis.hip1.drum-bearing`) | 2 | ring 42 mm outside, 25 mm inside, 9 mm wide | 0.0125 | 0.042 | beside pelvis.hip1.drum | estimated | repo | no |
+| Rope pair, Marlow D12 DM20 3 mm (`pelvis.hip1.rope`) | 2 | 0.008 l | 0.008 | 0.008 | beside pelvis.hip1.drum | estimated | derived | volume-only |
+| Outboard drum bearing 6905 (25 x 42 x 9) (`pelvis.hip1.drum-bearing`) | 2 | ring 42 mm outside, 25 mm inside, 9 mm wide | 0.0125 | 0.042 | beside pelvis.hip1.drum | estimated | repo | volume-only |
 | Motor plate and outboard bearing arm, aluminium (`pelvis.hip1.mount`) | 2 | 0.056 l | 0.056 | 0.15 | beside pelvis.hip1.motor | estimated | estimate | no |
 | Driver board, ODrive Pro with case and spreader (`pelvis.hip1.driver`) | 2 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
 | Rotor angle chip, magnet and board (`pelvis.hip1.rotor-encoder`) | 2 | 0.002 l | 0.002 | 0.003 | free | estimated | repo | no |
@@ -355,13 +374,13 @@ These parts together: 2.399 l, 7.388 kg.
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
 | Hip unit 1a and 1b, CubeMars AKE90-8 KV35 (`pelvis.hip1x2.motor`) | 4 | 107.5 mm across x 43.5 mm | 0.3948 | 1.4 | free | estimated | repo | yes |
-| Motor drum 30 mm, aluminium (`pelvis.hip1x2.drum`) | 4 | 30 mm across x 18.9 mm | 0.0133 | 0.036 | beside pelvis.hip1x2.motor | estimated | derived | no |
-| Joint wheel 87 mm, 2.9:1 (`pelvis.hip1x2.wheel`) | 2 | 87 mm across x 18.9 mm | 0.1121 | 0.136 | axis: jnt.hip | estimated | derived | no |
+| Motor drum 30 mm, aluminium (`pelvis.hip1x2.drum`) | 4 | 30 mm across x 18.9 mm | 0.0133 | 0.036 | beside pelvis.hip1x2.motor | estimated | derived | volume-only |
+| Joint wheel 87 mm, 2.9:1 (`pelvis.hip1x2.wheel`) | 2 | 87 mm across x 18.9 mm | 0.1121 | 0.136 | axis: jnt.hip | estimated | derived | volume-only |
 | &nbsp;&nbsp;could be, if: 2.5 mm rope, drum 25 mm, breaks at 4.0 x demand and 0.60 x motor peak | | | 0.078 each | 0.095 each | | | | |
 | &nbsp;&nbsp;could be, if: 3 mm rope, drum 30 mm, breaks at 7.3 x demand and 1.09 x motor peak | | | 0.112 each | 0.136 each | | | | |
 | &nbsp;&nbsp;could be, if: 4 mm rope, drum 40 mm, breaks at 16.0 x demand and 2.39 x motor peak | | | 0.199 each | 0.242 each | | | | |
-| Rope pair, Marlow D12 DM20 3 mm (`pelvis.hip1x2.rope`) | 4 | 0.008 l | 0.008 | 0.008 | beside pelvis.hip1x2.drum | estimated | derived | no |
-| Outboard drum bearing 6905 (25 x 42 x 9) (`pelvis.hip1x2.drum-bearing`) | 4 | ring 42 mm outside, 25 mm inside, 9 mm wide | 0.0125 | 0.042 | beside pelvis.hip1x2.drum | estimated | repo | no |
+| Rope pair, Marlow D12 DM20 3 mm (`pelvis.hip1x2.rope`) | 4 | 0.008 l | 0.008 | 0.008 | beside pelvis.hip1x2.drum | estimated | derived | volume-only |
+| Outboard drum bearing 6905 (25 x 42 x 9) (`pelvis.hip1x2.drum-bearing`) | 4 | ring 42 mm outside, 25 mm inside, 9 mm wide | 0.0125 | 0.042 | beside pelvis.hip1x2.drum | estimated | repo | volume-only |
 | Motor plate and outboard bearing arm, aluminium (`pelvis.hip1x2.mount`) | 4 | 0.056 l | 0.056 | 0.15 | beside pelvis.hip1x2.motor | estimated | estimate | no |
 | Driver board, ODrive Pro with case and spreader (`pelvis.hip1x2.driver`) | 4 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
 | Rotor angle chip, magnet and board (`pelvis.hip1x2.rotor-encoder`) | 4 | 0.002 l | 0.002 | 0.003 | free | estimated | repo | no |
@@ -380,7 +399,7 @@ These parts together: 1.821 l, 4.494 kg.
 
 ### Drive option `spine-fe.ake90-cable5`: CubeMars AKE90-8 KV35
 
-These parts together: 1.466 l, 3.187 kg.
+These parts together: 1.467 l, 3.190 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
@@ -388,11 +407,12 @@ These parts together: 1.466 l, 3.187 kg.
 | Cable stage output wheel, 212 mm (`pelvis.fe-b-stage-wheel`) | 1 | 212 mm across x 24 mm | 0.8472 | 1.372 | free | estimated | derived | no |
 | Cable stage drum, 44 mm, its two support bearings inside (`pelvis.fe-b-stage-drum`) | 1 | 44 mm across x 24 mm | 0.0365 | 0.099 | free | estimated | derived | no |
 | ODrive Pro driver board with heat spreader (`pelvis.fe-b-driver`) | 1 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`pelvis.fe-b-rotor-encoder`) | 1 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 | Mount: two 6 mm aluminium plates (`pelvis.fe-b-mount`) | 1 | 117.5 mm across x 12 mm | 0.1301 | 0.176 | free | estimated | derived | no |
 
 ### Drive option `spine-fe.2xake90-cable2.6`: CubeMars AKE90-8 KV35
 
-These parts together: 1.515 l, 4.094 kg.
+These parts together: 1.518 l, 4.100 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
@@ -400,6 +420,7 @@ These parts together: 1.515 l, 4.094 kg.
 | Cable stage output wheel, 118.4 mm (`pelvis.fe-c-stage-wheel`) | 1 | 118.4 mm across x 24 mm | 0.2642 | 0.428 | free | estimated | derived | no |
 | Cable stage drum, 48 mm, its two support bearings inside (`pelvis.fe-c-stage-drum`) | 2 | 48 mm across x 24 mm | 0.0434 | 0.117 | free | estimated | derived | no |
 | ODrive Pro driver board with heat spreader (`pelvis.fe-c-driver`) | 2 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`pelvis.fe-c-rotor-encoder`) | 2 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 | Mount: two 6 mm aluminium plates (`pelvis.fe-c-mount`) | 2 | 117.5 mm across x 12 mm | 0.1301 | 0.176 | free | estimated | derived | no |
 
 ### Drive option `spine-lat.ro100-csg25`: CubeMars RO100 KV55 lite
@@ -427,7 +448,7 @@ These parts together: 0.973 l, 1.666 kg.
 
 ### Drive option `spine-lat.ake90-cable5`: CubeMars AKE90-8 KV35
 
-These parts together: 1.129 l, 2.629 kg.
+These parts together: 1.131 l, 2.632 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
@@ -435,6 +456,7 @@ These parts together: 1.129 l, 2.629 kg.
 | Cable stage output wheel, 204 mm (`pelvis.lat-c-stage-wheel`) | 1 | 204 mm across x 16 mm | 0.523 | 0.847 | free | estimated | derived | no |
 | Cable stage drum, 44 mm, its two support bearings inside (`pelvis.lat-c-stage-drum`) | 1 | 44 mm across x 16 mm | 0.0243 | 0.066 | free | estimated | derived | no |
 | ODrive Pro driver board with heat spreader (`pelvis.lat-c-driver`) | 1 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`pelvis.lat-c-rotor-encoder`) | 1 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 | Mount: two 6 mm aluminium plates (`pelvis.lat-c-mount`) | 1 | 117.5 mm across x 12 mm | 0.1301 | 0.176 | free | estimated | derived | no |
 
 ## Thigh (one side)
@@ -447,8 +469,29 @@ These parts together: 1.129 l, 2.629 kg.
 | &nbsp;&nbsp;could be, if: 40 kN cap, 14 mm stroke, 80 x 80 mm pad, no element depth | | | 0.09 each | 0.4 each | | | | |
 | &nbsp;&nbsp;could be, if: 20 kN cap, 28 mm stroke, 80 x 80 mm | | | 0.179 each | 0.4 each | | | | |
 | Harness (`thigh.harness`) | 1 | 0.03 l | 0.03 | 0.08 | free | estimated | repo | yes |
-| Shell and skin (outside the inner volume) (`thigh.shell-skin`) | 1 | none inside the shell | 0 | 0.909 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`thigh.shell-skin`) | 1 | no room of its own | 0 | 0.909 | the skeleton | estimated | repo | yes |
 | Knee joint angle ring (RLS AksIM-2, 29 mm) (`thigh.knee-encoder`) | 1 | 0.003 l | 0.003 | 0.012 | axis: jnt.knee | estimated | repo | no |
+| Femur, joint centre to joint centre (`thigh.bone`) | 1 | tube 32 mm outside, 17 mm inside, 398.4 mm long | 0.3204 | 0.6462 | the skeleton | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 tube, smallest: 41 mm across, 9 mm wall; nothing inside | | | 0.526 each | 0.9732 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 tube, lightest: 83 mm across, 1.5 mm wall; nothing inside | | | 2.1554 each | 0.4131 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 tube, smallest: 32 mm across, 7.5 mm wall; nothing inside | | | 0.3204 each | 0.6462 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 tube, lightest: 56 mm across, 1.5 mm wall; nothing inside | | | 0.9812 each | 0.2875 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 tube, smallest: 44 mm across, 9.5 mm wall; nothing inside; bonded ends not designed | | | 0.6057 each | 0.6563 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 tube, lightest: 75 mm across, 2 mm wall; nothing inside; bonded ends not designed | | | 1.76 each | 0.2924 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) 7075-T6 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.1553 each | 0.4183 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) CFRP 0/90 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.1553 each | 0.258 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) 7075-T6 tube round the AKE90-8 hip rotation motor: bore 107.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.2275 each | 0.5384 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) CFRP 0/90 tube round the AKE90-8 hip rotation motor: bore 107.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.2275 each | 0.4172 each | | | | |
+| Hip axis 2 (cable) bearing, NKI 25/20, one of a pair (`thigh.main-bearing-hip-axis2`) | 2 | ring 38 mm outside, 25 mm inside, 20 mm wide | 0.0227 | 0.066 | axis: jnt.hip | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 3.18 | | | 0.0227 each | 0.066 each | | | | |
+| &nbsp;&nbsp;could be, if: 32006 X, 30 x 55 x 17 mm, static safety 3.3 | | | 0.0404 each | 0.145 each | | | | |
+| &nbsp;&nbsp;could be, if: 32008 X, 40 x 68 x 19 mm, static safety 5.32 | | | 0.069 each | 0.23 each | | | | |
+| Hip rotation bearing, 32006 X, one of a pair (`thigh.main-bearing-hip-rotation`) | 2 | ring 55 mm outside, 30 mm inside, 17 mm wide | 0.0404 | 0.145 | axis: jnt.hip | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: 32006 X, 30 x 55 x 17 mm, static safety 3.33 | | | 0.0404 each | 0.145 each | | | | |
+| &nbsp;&nbsp;could be, if: 32008 X, 40 x 68 x 19 mm, static safety 5.37 | | | 0.069 each | 0.23 each | | | | |
+| Knee hinge bearing, NKI 20/16, one of a pair (`thigh.main-bearing-knee`) | 2 | ring 32 mm outside, 20 mm inside, 16 mm wide | 0.0129 | 0.04 | axis: jnt.knee | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 20/16, 20 x 32 x 16 mm, static safety 2.68 | | | 0.0129 each | 0.04 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 4.65 | | | 0.0227 each | 0.066 each | | | | |
 
 ### Drive option `hip2.ake90-cable`: CubeMars AKE90-8 KV35
 
@@ -508,13 +551,14 @@ These parts together: 0.687 l, 2.018 kg.
 
 ### Drive option `hiprot.ake90-ple080`: CubeMars AKE90-8 KV35
 
-These parts together: 1.191 l, 3.890 kg.
+These parts together: 1.193 l, 3.893 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
 | Hip rotation unit, CubeMars AKE90-8 KV35 (`thigh.hiprotple.motor`) | 1 | 107.5 mm across x 43.5 mm | 0.3948 | 1.4 | axis: jnt.hip | estimated | repo | yes |
 | Neugart PLE080 planetary, 4:1 (`thigh.hiprotple.gearbox`) | 1 | 80 mm across x 133.5 mm | 0.671 | 2.15 | axis: jnt.hip | estimated | fetch-summary | no |
 | Driver board, ODrive Pro with case and spreader (`thigh.hiprotple.driver`) | 1 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
+| Rotor angle chip, magnet and board (`thigh.hiprotple.rotor-encoder`) | 1 | 0.002 l | 0.002 | 0.003 | free | estimated | repo | no |
 | Adapter ring, unit to gearbox, and gearbox flange (`thigh.hiprotple.mount`) | 1 | 0.068 l | 0.068 | 0.2 | beside thigh.hiprotple.motor | estimated | estimate | no |
 
 ### Drive option `hiprot.ak10v3-cable6`: CubeMars AK10-9 V3.0 KV60
@@ -592,6 +636,18 @@ These parts together: 0.601 l, 2.093 kg.
 | Contact that carries a fall past the shoulder bearings (`thorax.shoulder-overload-bypass`) | 2 | no size yet |  |  | free | unknown | none | no |
 | Joint angle chip and magnet, 3 per shoulder (MT6835) (`thorax.shoulder-encoders`) | 6 | 0.0015 l | 0.0015 | 0.003 | axis: jnt.shoulder | estimated | repo | no |
 | Ball and socket shoulder with cable drive (parked idea) (`thorax.shoulder-ball-socket`) | 2 | no size yet |  |  | free | unknown | none | no |
+| Clavicle member, sternal pivot to shoulder centre (`thorax.clavicle`) | 2 | tube 26.7 mm outside, 23.7 mm inside, 176.4 mm long | 0.0989 | 0.0589 | the skeleton | estimated | derived | volume-only |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 strut at the full 26.72 mm: wall 3 mm, bore 20.72 mm for cables | | | 0.0989 each | 0.1065 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 strut at the full 26.72 mm: wall 1.5 mm, bore 23.72 mm for cables | | | 0.0989 each | 0.0589 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 strut at the full 26.72 mm: wall 2.5 mm, bore 21.72 mm for cables | | | 0.0989 each | 0.0537 each | | | | |
+| Shoulder pitch bearing, NKI 20/16, one of a pair (`thorax.main-bearing-shoulder-pitch`) | 4 | ring 32 mm outside, 20 mm inside, 16 mm wide | 0.0129 | 0.04 | axis: jnt.shoulder | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 20/16, 20 x 32 x 16 mm, static safety 6.2 | | | 0.0129 each | 0.04 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 10.75 | | | 0.0227 each | 0.066 each | | | | |
+| &nbsp;&nbsp;could be, if: 32006 X, 30 x 55 x 17 mm, static safety 11.13 | | | 0.0404 each | 0.145 each | | | | |
+| Shoulder roll bearing, NKI 12/16, one of a pair (`thorax.main-bearing-shoulder-roll`) | 4 | ring 24 mm outside, 12 mm inside, 16 mm wide | 0.0072 | 0.028 | axis: jnt.shoulder | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 12/16, 12 x 24 x 16 mm, static safety 3.97 | | | 0.0073 each | 0.028 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 20/16, 20 x 32 x 16 mm, static safety 6.36 | | | 0.0129 each | 0.04 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 11.03 | | | 0.0227 each | 0.066 each | | | | |
 
 No size yet, and what blocks it:
 
@@ -667,11 +723,12 @@ These parts together: 1.021 l, 2.027 kg.
 
 ### Drive option `pitch.ake90-direct`: AKE90-8 KV35
 
-These parts together: 0.899 l, 2.976 kg.
+These parts together: 0.902 l, 2.982 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
 | AKE90-8 KV35 (`thorax.pitch.ake90-direct.motor`) | 2 | 107.5 mm across x 43.5 mm | 0.3948 | 1.4 | free | estimated | repo | no |
+| Rotor angle chip, magnet and board (`thorax.pitch.ake90-direct.rotor-encoder`) | 2 | 0.0015 l | 0.0015 | 0.003 | free | estimated | repo | no |
 | Motor mount plate (`thorax.pitch.ake90-direct.mount`) | 2 | 107.5 mm across x 6 mm | 0.0545 | 0.0882 | free | estimated | estimate | no |
 
 ### Drive option `roll.k044100-screw`: K044100-7Y on 48 V (speed derived)
@@ -716,11 +773,32 @@ These parts together: 0.369 l, 1.137 kg.
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
-| Shell and skin (outside the inner volume) (`upper_arm.shell-skin`) | 1 | none inside the shell | 0 | 0.296 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`upper_arm.shell-skin`) | 1 | no room of its own | 0 | 0.296 | the skeleton | estimated | repo | yes |
 | Harness (`upper_arm.harness`) | 1 | 0.02 l | 0.02 | 0.05 | free | estimated | repo | yes |
 | Elbow angle chip and magnet (MT6835) (`upper_arm.elbow-encoder`) | 1 | 0.0015 l | 0.0015 | 0.003 | axis: jnt.elbow | estimated | repo | no |
 | Motor-side angle chip and magnet for each bare motor (yaw, elbow) (`upper_arm.motor-encoders`) | 2 | 0.0015 l | 0.0015 | 0.003 | beside motors | estimated | repo | no |
 | Elbow straight-arm stop faces (30 kN) (`upper_arm.elbow-extension-stop`) | 1 | no size yet |  |  | axis: jnt.elbow | unknown | none | no |
+| Humerus, joint centre to joint centre (`upper_arm.bone`) | 1 | tube 22 mm outside, 13 mm inside, 255.4 mm long | 0.0971 | 0.1776 | the skeleton | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 tube, smallest: 28 mm across, 6 mm wall; nothing inside | | | 0.1573 each | 0.286 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 tube, lightest: 44 mm across, 2 mm wall; nothing inside | | | 0.3884 each | 0.182 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 tube, smallest: 22 mm across, 4.5 mm wall; nothing inside | | | 0.0971 each | 0.1776 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 tube, lightest: 34 mm across, 1.5 mm wall; nothing inside | | | 0.2319 each | 0.1099 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 tube, smallest: 26 mm across, 5.5 mm wall; nothing inside; bonded ends not designed | | | 0.1356 each | 0.1448 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 tube, lightest: 45 mm across, 1.5 mm wall; nothing inside; bonded ends not designed | | | 0.4062 each | 0.0838 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) 7075-T6 tube round the RI30 elbow screw unit: bore 38 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.0475 each | 0.1336 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) CFRP 0/90 tube round the RI30 elbow screw unit: bore 38 mm, wall 2 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.0642 each | 0.1027 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) 7075-T6 tube round the Parker elbow screw unit: bore 44.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.0554 each | 0.1556 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) CFRP 0/90 tube round the Parker elbow screw unit: bore 44.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.0554 each | 0.0886 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) 7075-T6 tube round the maxon elbow screw unit: bore 32 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.0403 each | 0.1133 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) CFRP 0/90 tube round the maxon elbow screw unit: bore 32 mm, wall 2.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.0692 each | 0.1107 each | | | | |
+| Shoulder yaw bearing, RB3010, crossed roller (`upper_arm.main-bearing-shoulder-yaw`) | 1 | ring 55 mm outside, 30 mm inside, 10 mm wide | 0.0238 | 0.12 | axis: jnt.shoulder | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: RB3010, 30 x 55 x 10 mm, static safety 1.78 | | | 0.0238 each | 0.12 each | | | | |
+| &nbsp;&nbsp;could be, if: 6906, 30 x 47 x 9 mm, static safety 1.54 | | | 0.0156 each | 0.052 each | | | | |
+| &nbsp;&nbsp;could be, if: 32006 X, 30 x 55 x 17 mm, static safety 13.51 | | | 0.0404 each | 0.145 each | | | | |
+| Elbow hinge bearing, NKI 12/16, one of a pair (`upper_arm.main-bearing-elbow`) | 2 | ring 24 mm outside, 12 mm inside, 16 mm wide | 0.0072 | 0.028 | axis: jnt.elbow | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 12/16, 12 x 24 x 16 mm, static safety 6.2 | | | 0.0073 each | 0.028 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 20/16, 20 x 32 x 16 mm, static safety 9.93 | | | 0.0129 each | 0.04 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 17.22 | | | 0.0227 each | 0.066 each | | | | |
 
 No size yet, and what blocks it:
 
@@ -811,7 +889,19 @@ These parts together: 0.149 l, 0.527 kg.
 |---|---|---|---|---|---|---|---|---|
 | Ankle joint angle rings, two (RLS AksIM-2, 29 mm) (`shank.ankle-encoders`) | 2 | 0.003 l | 0.003 | 0.012 | axis: jnt.ankle | estimated | repo | no |
 | Harness (`shank.harness`) | 1 | 0.02 l | 0.02 | 0.05 | free | estimated | repo | yes |
-| Shell and skin (outside the inner volume) (`shank.shell-skin`) | 1 | none inside the shell | 0 | 0.571 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`shank.shell-skin`) | 1 | no room of its own | 0 | 0.571 | the skeleton | estimated | repo | yes |
+| Tibia, joint centre to joint centre (`shank.bone`) | 1 | tube 32 mm outside, 18 mm inside, 407.8 mm long | 0.328 | 0.6301 | the skeleton | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 tube, smallest: 39 mm across, 13 mm wall; nothing inside | | | 0.4872 each | 1.1693 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6 tube, lightest: 39.5 mm across, 11 mm wall; nothing inside | | | 0.4998 each | 1.0845 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 tube, smallest: 32 mm across, 7 mm wall; nothing inside | | | 0.328 each | 0.6301 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 tube, lightest: 39 mm across, 3.5 mm wall; nothing inside | | | 0.4872 each | 0.4473 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 tube, smallest: 38 mm across, 8 mm wall; nothing inside; bonded ends not designed | | | 0.4625 each | 0.492 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90 tube, lightest: 39.5 mm across, 6.5 mm wall; nothing inside; bonded ends not designed | | | 0.4998 each | 0.4397 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) 7075-T6 tube round three RO60 ankle kits: bore 70.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.2189 each | 0.4809 each | | | | |
+| &nbsp;&nbsp;could be, if: (c) CFRP 0/90 tube round three RO60 ankle kits: bore 70.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below | | | 0.2189 each | 0.3988 each | | | | |
+| Ankle pitch hinge bearing, NKI 20/16, one of a pair (`shank.main-bearing-ankle`) | 2 | ring 32 mm outside, 20 mm inside, 16 mm wide | 0.0129 | 0.04 | axis: jnt.ankle | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: NKI 20/16, 20 x 32 x 16 mm, static safety 1.91 | | | 0.0129 each | 0.04 each | | | | |
+| &nbsp;&nbsp;could be, if: NKI 25/20, 25 x 38 x 20 mm, static safety 3.3 | | | 0.0227 each | 0.066 each | | | | |
 
 ### Drive option `knee.ri85-screw4`: CubeMars RI85-PH KV85
 
@@ -842,8 +932,8 @@ These parts together: 0.716 l, 2.370 kg.
 | Linear guide for the nut (`shank.ankle3.guide`) | 1 | 0.03 l | 0.03 | 0.15 | beside shank.ankle3.nut | estimated | estimate | volume-only |
 | Two rod ends, female M10, 10 mm bore (LDK, RS 185-2469) (`shank.ankle3.rod-ends`) | 2 | 26 x 14 x 56 mm | 0.0204 | 0.075 | beside shank.ankle3.rod | estimated | fetch-summary | volume-only |
 | Driver board, ODrive Pro with case and spreader, one per kit (`shank.ankle3.driver`) | 3 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
-| &nbsp;&nbsp;could be, if: one board per kit | | | 0.171 for the whole count | 0.42 for the whole count | | | | |
-| &nbsp;&nbsp;could be, if: one board for all kits, unproven | | | 0.057 for the whole count | 0.14 for the whole count | | | | |
+| &nbsp;&nbsp;could be, if: one board per kit | | | 0.0571 each | 0.14 each | | | | |
+| &nbsp;&nbsp;could be, if: one board for all 3 kits, unproven: each kit's share | | | 0.019 each | 0.0467 each | | | | |
 | Rotor angle chip, magnet and board (`shank.ankle3.rotor-encoder`) | 1 | 0.002 l | 0.002 | 0.003 | free | estimated | repo | no |
 | Screw support, two NSK 7201B (12 x 32 x 10) (`shank.ankle3.screw-bearings`) | 2 | ring 32 mm outside, 12 mm inside, 10 mm wide | 0.008 | 0.038 | beside shank.ankle3.screw | estimated | fetch-summary | volume-only |
 | Motor housing, 80.5 x 77 mm outside (`shank.ankle3.housing`) | 1 | 0.216 l | 0.216 | 0.41 | beside shank.ankle3.motor | estimated | derived | yes |
@@ -861,8 +951,8 @@ These parts together: 0.870 l, 2.832 kg.
 | Linear guide for the nut (`shank.ankle4.guide`) | 1 | 0.03 l | 0.03 | 0.15 | beside shank.ankle4.nut | estimated | estimate | volume-only |
 | Two rod ends, female M10, 10 mm bore (LDK, RS 185-2469) (`shank.ankle4.rod-ends`) | 2 | 26 x 14 x 56 mm | 0.0204 | 0.075 | beside shank.ankle4.rod | estimated | fetch-summary | volume-only |
 | Driver board, ODrive Pro with case and spreader, one per kit (`shank.ankle4.driver`) | 4 | 64 x 51 x 17.5 mm | 0.0571 | 0.14 | free | estimated | fetch-summary | no |
-| &nbsp;&nbsp;could be, if: one board per kit | | | 0.228 for the whole count | 0.56 for the whole count | | | | |
-| &nbsp;&nbsp;could be, if: one board for all kits, unproven | | | 0.057 for the whole count | 0.14 for the whole count | | | | |
+| &nbsp;&nbsp;could be, if: one board per kit | | | 0.0571 each | 0.14 each | | | | |
+| &nbsp;&nbsp;could be, if: one board for all 4 kits, unproven: each kit's share | | | 0.0143 each | 0.035 each | | | | |
 | Rotor angle chip, magnet and board (`shank.ankle4.rotor-encoder`) | 1 | 0.002 l | 0.002 | 0.003 | free | estimated | repo | no |
 | Screw support, two NSK 7201B (12 x 32 x 10) (`shank.ankle4.screw-bearings`) | 2 | ring 32 mm outside, 12 mm inside, 10 mm wide | 0.008 | 0.038 | beside shank.ankle4.screw | estimated | fetch-summary | volume-only |
 | Motor housing, 80.5 x 96 mm outside (`shank.ankle4.housing`) | 1 | 0.254 l | 0.254 | 0.529 | beside shank.ankle4.motor | estimated | derived | yes |
@@ -875,20 +965,21 @@ These parts together: 0.870 l, 2.832 kg.
 |---|---|---|---|---|---|---|---|---|
 | Heel pin and its lug, 36 mm behind the ankle axis (`foot.heel-pin`) | 1 | 0.006 l | 0.006 | 0.03 | axis: jnt.ankle | estimated | estimate | no |
 | Side-tilt hinge: spring, stops and pivot parts (`foot.inversion-hinge`) | 1 | no size yet |  |  | axis: jnt.ankle | unknown | none | no |
-| Passive toe hinge: spring, damper, stops, bearing (`foot.toe-hinge`) | 1 | no size yet |  |  | beside foot.frame | unknown | none | no |
-| Foot frame (`foot.frame`) | 1 | no size yet |  |  | the skeleton | unknown | none | no |
-| Button load cell, TE FX29, 100 lbf (`foot.load-cells`) | 4 | 0.002 l | 0.002 | 0.006 | beside foot.frame | estimated | repo | no |
+| Passive toe hinge: spring, damper, stops, bearing (`foot.toe-hinge`) | 1 | no size yet |  |  | beside foot.struct-frame | unknown | none | no |
+| Button load cell, TE FX29, 100 lbf (`foot.load-cells`) | 4 | 0.002 l | 0.002 | 0.006 | beside foot.struct-frame | estimated | repo | no |
 | Load-cell converter board (TI ADS131M04) (`foot.load-cell-boards`) | 2 | 0.003 l | 0.003 | 0.004 | free | estimated | repo | no |
 | Plates the cells sit between (`foot.load-cell-plates`) | 1 | 0.015 l | 0.015 | 0.04 | beside foot.load-cells | estimated | estimate | no |
 | Toe angle chips, two (`foot.toe-encoders`) | 2 | 0.002 l | 0.002 | 0.003 | free | estimated | repo | no |
 | Harness (`foot.harness`) | 1 | 0.01 l | 0.01 | 0.02 | free | estimated | repo | yes |
-| Shell and skin (outside the inner volume) (`foot.shell-skin`) | 1 | none inside the shell | 0 | 0.213 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`foot.shell-skin`) | 1 | no room of its own | 0 | 0.213 | the skeleton | estimated | repo | yes |
+| Foot frame: two ribs from heel pin to toe hinge, with a 3 mm sole plate (`foot.struct-frame`) | 1 | 0.1526 l | 0.1526 | 0.2493 | the skeleton | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: 7075-T6 ribs, 31 mm high at the ankle | | | 0.1526 each | 0.2493 each | | | | |
+| &nbsp;&nbsp;could be, if: 6061-T6 ribs, 44 mm high | | | 0.2166 each | 0.3077 each | | | | |
 
 No size yet, and what blocks it:
 
 - `foot.inversion-hinge`: No spring rate, range or stop load is set (record 0016 D1 leaves them open), and the only moment (47 N m p95, 113 N m peak) is unverified
 - `foot.toe-hinge`: Stiffness is an open sweep (0.1 to 0.7 N m/deg) and damping has no source (decisions/0001)
-- `foot.frame`: Waits on the structure script's foot section and on the side-tilt and toe hinges
 
 ## Forearm (one side)
 
@@ -896,12 +987,16 @@ No size yet, and what blocks it:
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
-| Shell and skin (outside the inner volume) (`forearm.shell-skin`) | 1 | none inside the shell | 0 | 0.216 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`forearm.shell-skin`) | 1 | no room of its own | 0 | 0.216 | the skeleton | estimated | repo | yes |
 | Harness (`forearm.harness`) | 1 | 0.02 l | 0.02 | 0.05 | free | estimated | repo | yes |
 | Wrist angle chip and magnet (locked wrist) (`forearm.wrist-encoder`) | 1 | 0.0015 l | 0.0015 | 0.003 | axis: jnt.wrist | estimated | repo | no |
 | Reader board for the locked joints' chips (`forearm.sensor-reader`) | 1 | 0.003 l | 0.003 | 0.004 | free | estimated | repo | no |
 | Rigid wrist interface to the hand dummy (`forearm.wrist-lock`) | 1 | 22.5 mm across x 15 mm | 0.006 | 0.0097 | axis: jnt.wrist | estimated | estimate | no |
 | Room kept for v2 wrist and finger motors (`forearm.v2-wrist-finger-motors`) | 1 | no size yet |  |  | free | unknown | none | no |
+| Forearm member, elbow to wrist (`forearm.bone`) | 1 | tube 22 mm outside, 13 mm inside, 259.6 mm long | 0.0987 | 0.1805 | the skeleton | estimated | derived | no |
+| &nbsp;&nbsp;could be, if: (a) 7075-T6 straight tube: 22 mm across, 4.5 mm wall; nothing inside | | | 0.0987 each | 0.1805 each | | | | |
+| &nbsp;&nbsp;could be, if: (a) 6061-T6, two diameters: 28 mm x 6 mm to 230 mm down, then 22.5 x 3 | | | 0.1534 each | 0.2722 each | | | | |
+| &nbsp;&nbsp;could be, if: (b) CFRP 0/90, two diameters: 26 mm x 5.5 mm to 240 mm down, then 22.5 x 2 | | | 0.1352 each | 0.1401 each | | | | |
 
 No size yet, and what blocks it:
 
@@ -913,7 +1008,7 @@ No size yet, and what blocks it:
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
-| Shell and skin (outside the inner volume) (`hand.shell-skin`) | 1 | none inside the shell | 0 | 0.146 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`hand.shell-skin`) | 1 | no room of its own | 0 | 0.146 | the skeleton | estimated | repo | yes |
 | Harness (`hand.harness`) | 1 | 0.01 l | 0.01 | 0.02 | free | estimated | repo | yes |
 | Hand mass dummy on the wrist interface (`hand.mass-dummy`) | 1 | 0.0589 l | 0.0589 | 0.159 | axis: jnt.wrist | estimated | repo | no |
 | Room kept for v2 finger joints, tendons and touch sensors (`hand.v2-finger-parts`) | 1 | no size yet |  |  | free | unknown | none | no |
@@ -928,7 +1023,7 @@ No size yet, and what blocks it:
 
 | Part (row id) | Count | Size and shape, each | Volume, each, l | Mass, each, kg | What fixes its place | Status | Source kind | In Harmonia |
 |---|---|---|---|---|---|---|---|---|
-| Shell and skin (outside the inner volume) (`head_neck.shell-skin`) | 1 | none inside the shell | 0 | 0.879 | the skeleton | estimated | repo | yes |
+| Shell and skin (outside the inner volume) (`head_neck.shell-skin`) | 1 | no room of its own | 0 | 0.879 | the skeleton | estimated | repo | yes |
 | Harness (`head_neck.harness`) | 1 | 0.05 l | 0.05 | 0.1 | free | estimated | repo | yes |
 | Head ballast to the sheet's mass (`head_neck.mass-dummy`) | 1 | 0.428 l | 0.428 | 3.363 | the skeleton | estimated | estimate | no |
 | Neck angle chips and magnets (3) (`head_neck.neck-encoders`) | 3 | 0.0015 l | 0.0015 | 0.003 | axis: jnt.cervicothoracic | estimated | repo | no |
@@ -947,151 +1042,151 @@ No size yet, and what blocks it:
 
 ## Drive shortlists
 
-Worst margin is demand over capability; 1.0 or less holds. It is the worst of every pass or fail row the option carries, the arm's extra speed row included, so it can be higher than the scorer's column. Litres and kilograms are the scorer's whole set (motor, drive train, driver board, mount, bearings) for the count listed in the rows: both sides for hip axis 1, shoulder pitch and roll; one side for the other limb joints; all three axes for the neck. The spine twist sets include the common twist sector.
+Worst margin is demand over capability; 1.0 or less holds. It is the worst of every pass or fail row the option carries, the arm's extra speed row included, so it can be higher than the scorer's column. Litres and kilograms are the scorer's whole set (motor, drive train, driver board, mount, bearings) for the count listed in the rows: both sides for hip axis 1, shoulder pitch and roll; one side for the other limb joints; all three axes for the neck. The spine twist sets leave out the twist sector, a common part. **Load** and **room** are separate: load says whether the drive is strong and fast enough; room says whether somebody checked that it fits, nobody has, or it is known not to.
 
 ### jnt.elbow: Joe's leaning (not decided): ball screw in the upper arm pulling a cable pair on an elbow pulley
 
 File `data/shortlists/arm-elbow-screw.yaml`; hosts upper arm.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `elbow.ri30-screw` | 1 x RI30 KV260 (24 V rating) | screw, 113.1:1; KSS SG0801 screw (8 mm, lead 1 mm) driven directly; cable pair on an 18 mm pulley; screw 0.85, cable 0.95 efficiency, both assumed | 1 x EPOS4 Module 50/5 (534130) | 0.901, heat | 0.089 | 0.195 | **fails:** Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3 mm over even on a straight line to the elbow. **Lever:** Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever) | buy-single |
-| `elbow.k044050-screw` | 1 x Parker K044050 on 48 V (speed derived) | screw, 56.55:1; KSS SG0802 or PBC BSR0802 screw (8 mm, lead 2 mm) driven directly; cable pair on an 18 mm pulley | 1 x SOLO PICO | 0.719, heat | 0.200 | 0.295 | **fails:** Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over; 44.7 mm over even on a straight line to the elbow. **Lever:** Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever) | unknown |
-| `elbow.eci30-gp32s` | 1 x maxon EC-i 30, 45 W, 48 V (539484) | screw, 210.04:1; maxon GP 32 S 3.7:1 with a 10 mm, lead 2 mm ball screw (0.75 efficiency, maker); cable pair on an 18 mm pulley | 1 x EPOS4 Module 50/5 (534130) | 0.838, torque at speed | 0.149 | 0.527 | **fails:** Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over; 77.6 mm over even on a straight line to the elbow. **Lever:** Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever) | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `elbow.ri30-screw` | 1 x RI30 KV260 (24 V rating) | screw, 113.1:1; KSS SG0801 screw (8 mm, lead 1 mm) driven directly; cable pair on an 18 mm pulley; screw 0.85, cable 0.95 efficiency, both assumed | 1 x EPOS4 Module 50/5 (534130) | 0.901, heat | 0.089 | 0.195 | passes | **does not fit:** Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3 mm over even on a straight line to the elbow. | **Lever:** Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever). | buy-single |
+| `elbow.k044050-screw` | 1 x Parker K044050 on 48 V (speed derived) | screw, 56.55:1; KSS SG0802 or PBC BSR0802 screw (8 mm, lead 2 mm) driven directly; cable pair on an 18 mm pulley | 1 x SOLO PICO | 0.719, heat | 0.200 | 0.295 | passes | **does not fit:** Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over; 44.7 mm over even on a straight line to the elbow. | **Lever:** Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever). | unknown |
+| `elbow.eci30-gp32s` | 1 x maxon EC-i 30, 45 W, 48 V (539484) | screw, 210.04:1; maxon GP 32 S 3.7:1 with a 10 mm, lead 2 mm ball screw (0.75 efficiency, maker); cable pair on an 18 mm pulley | 1 x EPOS4 Module 50/5 (534130) | 0.838, torque at speed | 0.149 | 0.527 | passes | **does not fit:** Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over; 77.6 mm over even on a straight line to the elbow. | **Lever:** Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever). | buy-single |
 
 ### jnt.cervicothoracic (each of 3 axes): case neck-moves; with the neck rigid (what the roadmap says) none of these exist
 
 File `data/shortlists/arm-neck.yaml`; hosts chest, head and neck.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `neck.ak45-36` | 1 x AK45-36 V3.0 KV80 | cable, 2:1; 2:1 cable pair per axis (assumed: no neck concept exists) | none needed: CubeMars board inside the unit | 0.567, heat | 0.547 | 1.356 | passes | buy-single |
-| `neck.ake60` | 1 x AKE60-8 KV80 | cable, 2:1; 2:1 cable pair per axis (assumed: no neck concept exists) | 3 x SOLO PICO | 0.908, heat | 0.681 | 1.213 | passes | buy-single |
-| `neck.ak60-6` | 1 x AK60-6 V3.0 KV80 | cable, 2:1; 2:1 cable pair per axis (assumed: no neck concept exists) | none needed: CubeMars board inside the unit | 1.513, heat | 0.822 | 1.523 | **fails:** envelope 1.5128 (51 % over); recurring_peak 1.5128 (51 % over); thermal 1.5128 (51 % over) **Lever:** A stronger unit, more reduction (about 2.8:1), or a tilt limit well short of horizontal | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `neck.ak45-36` | 1 x AK45-36 V3.0 KV80 | cable, 2:1; 2:1 cable pair per axis (assumed: no neck concept exists) | none needed: CubeMars board inside the unit | 0.567, heat | 0.547 | 1.356 | passes | not placed | A 24 V unit, as yaw.ak45-36 says: it cannot run from the 48 V bus directly. The 24 V supply for three neck motors is not sized: no converter row exists for it, and nobody checked it against abdomen.dcdc-24v (200 W), which also feeds the computer | buy-single |
+| `neck.ake60` | 1 x AKE60-8 KV80 | cable, 2:1; 2:1 cable pair per axis (assumed: no neck concept exists) | 3 x SOLO PICO | 0.908, heat | 0.681 | 1.213 | passes | not placed |  | buy-single |
+| `neck.ak60-6` | 1 x AK60-6 V3.0 KV80 | cable, 2:1; 2:1 cable pair per axis (assumed: no neck concept exists) | none needed: CubeMars board inside the unit | 1.513, heat | 0.822 | 1.523 | **fails:** envelope 1.5128 (51 % over); recurring_peak 1.5128 (51 % over); thermal 1.5128 (51 % over) | not placed | **Lever:** A stronger unit, more reduction (about 2.8:1), or a tilt limit well short of horizontal. | buy-single |
 
 ### jnt.shoulder.axis1-pitch: record 0025 as accepted, memo 110's unit: pitch unit in the chest, Bowden to axis 1; run as a closed loop because the torque reverses
 
 File `data/shortlists/arm-shoulder-pitch-chest-bowden.yaml`; hosts chest.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `pitch.ak10v3-bowden` | 1 x AK10-9 V3.0 KV60 | cable, 2.15:1; drum r 13.46 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 0.923, torque at speed | 1.141 | 2.322 | passes | buy-single |
-| `pitch.ake90-bowden` | 1 x AKE90-8 KV35 | cable, 1.25:1; drum r 23.15 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | 2 x ODrive Pro | 0.751, speed over the whole required set | 1.176 | 3.669 | passes | buy-single |
-| `pitch.ak80-8-bowden` | 1 x AK80-8 KV60 | cable, 2.3:1; drum r 12.58 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 1.555, torque at speed | 0.869 | 1.583 | **fails:** envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over) **Lever:** A lighter arm, a slower loaded swing, or a measured conduit friction near 0.05 to 0.10; or Joe's variant b, which has no conduit loss | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `pitch.ak10v3-bowden` | 1 x AK10-9 V3.0 KV60 | cable, 2.15:1; drum r 13.46 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 0.923, torque at speed | 1.141 | 2.322 | passes | fits, checked (`data/shoulder/packaging.json#/chest/pitch/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search`) |  | buy-single |
+| `pitch.ake90-bowden` | 1 x AKE90-8 KV35 | cable, 1.25:1; drum r 23.15 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | 2 x ODrive Pro; 2 x Rotor angle chip, magnet and board | 0.751, speed over the whole required set | 1.179 | 3.675 | passes | fits, checked (`data/shoulder/packaging.json#/chest/pitch/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search`) |  | buy-single |
+| `pitch.ak80-8-bowden` | 1 x AK80-8 KV60 | cable, 2.3:1; drum r 12.58 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 1.555, torque at speed | 0.869 | 1.583 | **fails:** envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over) | fits, checked (`data/shoulder/packaging.json#/chest/pitch/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search`) | **Lever:** A lighter arm, a slower loaded swing, or a measured conduit friction near 0.05 to 0.10; or Joe's variant b, which has no conduit loss. | buy-single |
 
 ### jnt.shoulder.axis1-pitch: variant b (Joe, 2026-12-15, not decided): pitch motor on the joint, in the shoulder zone
 
 File `data/shortlists/arm-shoulder-pitch-direct.yaml`; hosts chest.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `pitch.ake80-direct` | 1 x AKE80-8 KV30 | direct, 1:1; unit output is the pitch stage | 2 x SOLO PICO | 1.077, torque at speed | 0.607 | 1.312 | **fails:** envelope 1.0775 (8 % over); Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint). **Lever:** About 8 % less loaded-swing torque (a slower or lighter loaded row) | buy-single |
-| `pitch.ak10v3-direct` | 1 x AK10-9 V3.0 KV60 | direct, 1:1; unit output is the pitch stage | none needed: CubeMars board inside the unit | 0.718, torque at speed | 1.021 | 2.027 | **fails:** Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint). **Lever:** Room at the shoulder: another place or a smaller unit | buy-single |
-| `pitch.ake90-direct` | 1 x AKE90-8 KV35 | direct, 1:1; unit output is the pitch stage | 2 x ODrive Pro | 0.601, speed over the whole required set | 1.013 | 3.256 | **fails:** Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint). **Lever:** Room at the shoulder: another place or a smaller unit | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `pitch.ake80-direct` | 1 x AKE80-8 KV30 | direct, 1:1; unit output is the pitch stage | 2 x SOLO PICO | 1.077, torque at speed | 0.607 | 1.312 | **fails:** envelope 1.0775 (8 % over) | **does not fit:** Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint). | **Lever:** About 8 % less loaded-swing torque (a slower or lighter loaded row). | buy-single |
+| `pitch.ak10v3-direct` | 1 x AK10-9 V3.0 KV60 | direct, 1:1; unit output is the pitch stage | none needed: CubeMars board inside the unit | 0.718, torque at speed | 1.021 | 2.027 | passes | **does not fit:** Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint). | **Lever:** Room at the shoulder: another place or a smaller unit. | buy-single |
+| `pitch.ake90-direct` | 1 x AKE90-8 KV35 | direct, 1:1; unit output is the pitch stage | 2 x ODrive Pro; 2 x Rotor angle chip, magnet and board | 0.601, speed over the whole required set | 1.016 | 3.262 | passes | **does not fit:** Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint). | **Lever:** Room at the shoulder: another place or a smaller unit. | buy-single |
 
 ### jnt.shoulder.axis2-roll: record 0025 as accepted, memo 110's unit: roll unit in the chest, Bowden through the pitch bore
 
 File `data/shortlists/arm-shoulder-roll-chest-bowden.yaml`; hosts chest.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `roll.ake90-bowden` | 1 x AKE90-8 KV35 | cable, 1.41:1; drum r 20.55 mm to capstan r 28.94 mm by a preloaded Bowden loop, 129.52 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | 2 x ODrive Pro | 0.425, torque at speed | 1.164 | 3.641 | passes | buy-single |
-| `roll.ak60-39-bowden` | 1 x AK60-39 V3.0 KV80 | cable, 1.65:1; drum r 17.54 mm to capstan r 28.94 mm by a preloaded Bowden loop, 129.52 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 0.931, speed over the whole required set | 0.853 | 1.942 | passes | buy-single |
-| `roll.akh70-16-bowden` | 1 x AKH70-16 V1.0 KV41 | cable, 1.95:1; drum r 14.84 mm to capstan r 28.94 mm by a preloaded Bowden loop, 129.52 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 1.027, speed over the whole required set | 0.973 | 2.199 | **fails:** speed_over_required_set 1.027 (3 % over) **Lever:** Room at the shoulder: another place or a smaller unit | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `roll.ake90-bowden` | 1 x AKE90-8 KV35 | cable, 1.41:1; drum r 20.55 mm to capstan r 28.94 mm by a preloaded Bowden loop, 129.52 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | 2 x ODrive Pro; 2 x Rotor angle chip, magnet and board | 0.425, torque at speed | 1.167 | 3.647 | passes | fits, checked (`data/shoulder/packaging.json#/chest/roll/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search`) |  | buy-single |
+| `roll.ak60-39-bowden` | 1 x AK60-39 V3.0 KV80 | cable, 1.65:1; drum r 17.54 mm to capstan r 28.94 mm by a preloaded Bowden loop, 129.52 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 0.931, speed over the whole required set | 0.853 | 1.942 | passes | not placed |  | buy-single |
+| `roll.akh70-16-bowden` | 1 x AKH70-16 V1.0 KV41 | cable, 1.95:1; drum r 14.84 mm to capstan r 28.94 mm by a preloaded Bowden loop, 129.52 deg of bend; margins at conduit friction 0.20 (unsourced upper value) | none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md) | 1.027, speed over the whole required set | 0.973 | 2.199 | **fails:** speed_over_required_set 1.027 (3 % over) | not placed | **Lever:** Room at the shoulder: another place or a smaller unit. | buy-single |
 
 ### jnt.shoulder.axis2-roll: variant c (Joe, 2026-12-15, not decided): frameless motor and ball screw on a lever at the shoulder. Conflicts with 0025 D4(b) (roll by cable) unless amended
 
 File `data/shortlists/arm-shoulder-roll-screw.yaml`; hosts chest.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `roll.k044100-screw` | 1 x K044100-7Y on 48 V (speed derived) | screw; screw lead 2 mm on a 30 mm lever, far pivot at 100 mm; peak nut force 574.3 N; static hold taken at a 24 mm effective lever | 2 x SOLO PICO | 0.851, speed over the whole required set | 0.428 | 0.956 | passes | buy-single |
-| `roll.ri60-screw` | 1 x RI60 KV120 | screw; screw lead 2 mm on a 30 mm lever, far pivot at 100 mm; peak nut force 574.3 N; static hold taken at a 24 mm effective lever | 2 x ODrive Pro | 1.029, speed over the whole required set | 0.374 | 1.069 | **fails:** speed_over_required_set 1.0292 (3 % over) **Lever:** Room at the shoulder: another place or a smaller unit | buy-single |
-| `roll.ro60-screw` | 1 x RO60 KV115 | screw; screw lead 2 mm on a 30 mm lever, far pivot at 100 mm; peak nut force 574.3 N; static hold taken at a 24 mm effective lever | 2 x ODrive Pro | 0.944, speed over the whole required set | 0.380 | 1.177 | passes | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `roll.k044100-screw` | 1 x K044100-7Y on 48 V (speed derived) | screw; screw lead 2 mm on a 30 mm lever, far pivot at 100 mm; peak nut force 574.3 N; static hold taken at a 24 mm effective lever | 2 x SOLO PICO | 0.851, speed over the whole required set | 0.428 | 0.956 | passes | not placed |  | buy-single |
+| `roll.ri60-screw` | 1 x RI60 KV120 | screw; screw lead 2 mm on a 30 mm lever, far pivot at 100 mm; peak nut force 574.3 N; static hold taken at a 24 mm effective lever | 2 x ODrive Pro | 1.029, speed over the whole required set | 0.374 | 1.069 | **fails:** speed_over_required_set 1.0292 (3 % over) | not placed | **Lever:** Room at the shoulder: another place or a smaller unit. | buy-single |
+| `roll.ro60-screw` | 1 x RO60 KV115 | screw; screw lead 2 mm on a 30 mm lever, far pivot at 100 mm; peak nut force 574.3 N; static hold taken at a 24 mm effective lever | 2 x ODrive Pro | 0.944, speed over the whole required set | 0.380 | 1.177 | passes | not placed |  | buy-single |
 
 ### jnt.shoulder.axis3-yaw: 0025 D4(c) and variant d (Joe, 2026-12-15): yaw on the arm axis in the upper arm, elbow drive below it
 
 File `data/shortlists/arm-shoulder-yaw.yaml`; hosts upper arm.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `yaw.ri30-gp32` | 1 x RI30 KV260 (24 V rating) | gear, 51.24:1; GP 32 HP 51:1 and a holding brake, in line on the arm axis | 1 x EPOS4 Module 50/5 (534130) | 1.037, speed over the whole required set | 0.125 | 0.449 | **fails:** speed_over_required_set 1.0366 (4 % over) **Lever:** A CubeMars statement that the RI30 may run at 48 V, or an unloaded limit of 320 deg/s, or a speed limit only near the gimbal's singular line | unknown |
-| `yaw.k032100-gp32` | 1 x K032100-7Y on 48 V (speed derived) | gear, 51.24:1; GP 32 HP 51:1 and a holding brake, in line on the arm axis | 1 x EPOS4 Module 50/5 (534130) | 0.612, torque at speed | 0.150 | 0.539 | **fails:** Does not fit with its brake: 127.6 mm long against 106.06 mm of 38 mm room, 21.5 mm over. **Lever:** A holding means at most 2 mm long in the 32 mm bore (no brake read is that short), or a longer coaxial room | unknown |
-| `yaw.ak45-36` | 1 x AK45-36 V3.0 KV80 (24 V) | direct, 1:1; housed 36:1 unit on the arm axis | none needed: CubeMars board inside the unit; needs a 24 V supply | over 1: rare peak, past the motor's top speed | 0.148 | 0.372 | **fails:** envelope: faster than the motor's no-load speed; tail: faster than the motor's no-load speed; speed_over_required_set 2.4275 (143 % over); Does not fit: 55 mm across against 44 mm. **Lever:** 11 mm more coaxial room (Joe's girth lever) and an arm speed below 137 deg/s everywhere; a speed limit only near the gimbal's singular line still leaves the unloaded row 6 % too fast | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `yaw.ri30-gp32` | 1 x RI30 KV260 (24 V rating) | gear, 51.24:1; GP 32 HP 51:1 and a holding brake, in line on the arm axis | 1 x EPOS4 Module 50/5 (534130) | 1.037, speed over the whole required set | 0.125 | 0.449 | **fails:** speed_over_required_set 1.0366 (4 % over) | fits, checked (`data/derived/arm_checks.json#yaw.ri30-gp32/spare_mm (94 mm long, 12.1 mm to spare in the 38 mm room; the 42 mm motor housing has 102.06 mm of room). The driver board is not placed`) | **Lever:** A CubeMars statement that the RI30 may run at 48 V, or an unloaded limit of 320 deg/s, or a speed limit only near the gimbal's singular line. | unknown |
+| `yaw.k032100-gp32` | 1 x K032100-7Y on 48 V (speed derived) | gear, 51.24:1; GP 32 HP 51:1 and a holding brake, in line on the arm axis | 1 x EPOS4 Module 50/5 (534130) | 0.612, torque at speed | 0.150 | 0.539 | passes | **does not fit:** Does not fit with its brake: 127.6 mm long against 106.06 mm of 38 mm room, 21.5 mm over. | **Lever:** A holding means at most 2 mm long in the 32 mm bore (no brake read is that short), or a longer coaxial room. | unknown |
+| `yaw.ak45-36` | 1 x AK45-36 V3.0 KV80 (24 V) | direct, 1:1; housed 36:1 unit on the arm axis | none needed: CubeMars board inside the unit; needs a 24 V supply | over 1: rare peak, past the motor's top speed | 0.148 | 0.372 | **fails:** envelope: faster than the motor's no-load speed; tail: faster than the motor's no-load speed; speed_over_required_set 2.4275 (143 % over) | **does not fit:** Does not fit: 55 mm across against 44 mm. | **Lever:** 11 mm more coaxial room (Joe's girth lever) and an arm speed below 137 deg/s everywhere; a speed limit only near the gimbal's singular line still leaves the unloaded row 6 % too fast. | buy-single |
 
 ### jnt.ankle.pf
 
 File `data/shortlists/leg-ankle.yaml`; hosts shank, foot.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `ankle.ro60x3` | 3 x CubeMars RO60 KV115 lite | screw | 3 x Driver board, ODrive Pro with case and spreader, one per kit; 1 x Rotor angle chip, magnet and board | 0.880, torque at speed | 0.716 | 2.370 | passes Note: At 1.4 m/s three kits also pass on the model's torque: 0.9547 (was 1.049). Equal current sharing assumed | unknown |
-| `ankle.ro60x4` | 4 x CubeMars RO60 KV115 lite | screw | 4 x Driver board, ODrive Pro with case and spreader, one per kit; 1 x Rotor angle chip, magnet and board | 0.778, life | 0.870 | 2.832 | passes Note: Model's torque 0.7556 (was 0.828). One more kit and board than the load now needs | unknown |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ankle.ro60x3` | 3 x CubeMars RO60 KV115 lite | screw | 3 x Driver board, ODrive Pro with case and spreader, one per kit; 1 x Rotor angle chip, magnet and board | 0.880, torque at speed | 0.716 | 2.370 | passes | not placed | At 1.4 m/s three kits also pass on the model's torque: 0.9547 (was 1.049). Equal current sharing assumed | unknown |
+| `ankle.ro60x4` | 4 x CubeMars RO60 KV115 lite | screw | 4 x Driver board, ODrive Pro with case and spreader, one per kit; 1 x Rotor angle chip, magnet and board | 0.778, life | 0.870 | 2.832 | passes | not placed | Model's torque 0.7556 (was 0.828). One more kit and board than the load now needs | unknown |
 
 ### jnt.hip.axis1
 
 File `data/shortlists/leg-hip-axis1.yaml`; hosts pelvis.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `hip1.ake90-cable` | 1 x CubeMars AKE90-8 KV35 | cable, 3.35:1 | 2 x Driver board, ODrive Pro with case and spreader; 2 x Rotor angle chip, magnet and board | 0.913, torque at speed | 1.400 | 3.938 | passes Note: Ratio 3.35. Chart envelope, dataset's own moment 0.9131, model's 0.8921; two-point line the same or lower (0.9131). The envelope row is the chart's, from leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. At record 0010's old ratio 2.45 it is still 1.2245 with 3.7 % of strides over: the ratio was held down by the 1.6 m/s samples. The bigger ratio makes a bigger joint wheel (50 mm radius), and no wheel is placed yet: `passes` is about load only. Fails if the bus sags to 43 V. Set counts are both sides. | buy-single |
-| `hip1.2xake90-cable` | 2 x CubeMars AKE90-8 KV35 | cable, 2.9:1 | 4 x Driver board, ODrive Pro with case and spreader; 4 x Rotor angle chip, magnet and board | 0.730, torque at speed | 2.399 | 7.388 | **fails:** Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg **Lever:** A smaller joint ball, or drop it: the single unit now closes Note: Set counts are both sides (four units) | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `hip1.ake90-cable` | 1 x CubeMars AKE90-8 KV35 | cable, 3.35:1 | 2 x Driver board, ODrive Pro with case and spreader; 2 x Rotor angle chip, magnet and board | 0.913, torque at speed | 1.400 | 3.938 | passes | not placed | Ratio 3.35. Chart envelope, dataset's own moment 0.9131, model's 0.8921; two-point line the same or lower (0.9131). The envelope row is the chart's, from leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. At record 0010's old ratio 2.45 it is still 1.2245 with 3.7 % of strides over: the ratio was held down by the 1.6 m/s samples. The bigger ratio makes a bigger joint wheel (50 mm radius), and no wheel is placed yet: `passes` is about load only. Fails if the bus sags to 43 V. Set counts are both sides. | buy-single |
+| `hip1.2xake90-cable` | 2 x CubeMars AKE90-8 KV35 | cable, 2.9:1 | 4 x Driver board, ODrive Pro with case and spreader; 4 x Rotor angle chip, magnet and board | 0.730, torque at speed | 2.399 | 7.388 | passes | **does not fit:** Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg | **Lever:** A smaller joint ball, or drop it: the single unit now closes. Set counts are both sides (four units) | buy-single |
 
 ### jnt.hip.axis2
 
 File `data/shortlists/leg-hip-axis2.yaml`; hosts thigh.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `hip2.ake90-cable` | 1 x CubeMars AKE90-8 KV35 | cable, 4.2:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.997, torque at speed | 0.766 | 2.048 | passes Note: Ratio 4.2. Chart envelope, dataset's own moment 0.8731, model's 0.9968; two-point line the same or lower (0.9968). The envelope row is the chart's, from leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. At record 0010's old ratio 3.3314 it is 1.223. Thin: 0.90 cable efficiency instead of 0.95 gives 1.0482, the wheel is 63 mm in radius and not placed (`passes` is about load only); a 43 V bus 1.2087. | buy-single |
-| `hip2.ake90-cable-turn15` | 1 x CubeMars AKE90-8 KV35 | cable, 5:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.808, torque at speed | 0.873 | 2.178 | **fails:** Loads close (0.8077); it exists only beside the two-unit axis 1, which is 4.4 mm short of room **Lever:** As for that option | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `hip2.ake90-cable` | 1 x CubeMars AKE90-8 KV35 | cable, 4.2:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.997, torque at speed | 0.766 | 2.048 | passes | not placed | Ratio 4.2. Chart envelope, dataset's own moment 0.8731, model's 0.9968; two-point line the same or lower (0.9968). The envelope row is the chart's, from leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. At record 0010's old ratio 3.3314 it is 1.223. Thin: 0.90 cable efficiency instead of 0.95 gives 1.0482, the wheel is 63 mm in radius and not placed (`passes` is about load only); a 43 V bus 1.2087. | buy-single |
+| `hip2.ake90-cable-turn15` | 1 x CubeMars AKE90-8 KV35 | cable, 5:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.808, torque at speed | 0.873 | 2.178 | passes | **does not fit:** Loads close (0.8077); it exists only beside the two-unit axis 1, which is 4.4 mm short of room | **Lever:** As for that option. | buy-single |
 
 ### jnt.hip.rotation
 
 File `data/shortlists/leg-hip-rotation.yaml`; hosts thigh.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `hiprot.ake90-cable3` | 1 x CubeMars AKE90-8 KV35 | cable, 3:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.589, torque at speed | 0.687 | 2.018 | passes Note: Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only. | buy-single |
-| `hiprot.ake90-ple080` | 1 x CubeMars AKE90-8 KV35 | gear, 4:1 | 1 x Driver board, ODrive Pro with case and spreader | 0.486, torque at speed | 1.191 | 3.890 | **fails:** Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor's top (172 mm down): 50 mm over. 3.75 kg with driver **Lever:** A short in-house planetary, or the knee motor lower Note: Torque rows close with a stock box | unknown |
-| `hiprot.ak10v3-cable6` | 1 x CubeMars AK10-9 V3.0 KV60 | cable, 6:1 | none needed: the driver is inside the unit (its 13S voltage limit is not confirmed, notes/trunk.md) | 0.969, torque at speed | 0.880 | 1.554 | **fails:** The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over **Lever:** A two-step stage, or a rope that takes a tighter bend than 10 x its diameter Note: Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed) | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `hiprot.ake90-cable3` | 1 x CubeMars AKE90-8 KV35 | cable, 3:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.589, torque at speed | 0.687 | 2.018 | passes | not placed | Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only. | buy-single |
+| `hiprot.ake90-ple080` | 1 x CubeMars AKE90-8 KV35 | gear, 4:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.486, torque at speed | 1.193 | 3.893 | passes | **does not fit:** Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor's top (172 mm down): 50 mm over. 3.75 kg with driver | **Lever:** A short in-house planetary, or the knee motor lower. Torque rows close with a stock box | unknown |
+| `hiprot.ak10v3-cable6` | 1 x CubeMars AK10-9 V3.0 KV60 | cable, 6:1 | none needed: the driver is inside the unit (its 13S voltage limit is not confirmed, notes/trunk.md) | 0.969, torque at speed | 0.880 | 1.554 | passes | **does not fit:** The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over | **Lever:** A two-step stage, or a rope that takes a tighter bend than 10 x its diameter. Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed) | buy-single |
 
 ### jnt.knee
 
 File `data/shortlists/leg-knee.yaml`; hosts thigh, shank.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `knee.ri85-screw4` | 1 x CubeMars RI85-PH KV85 | screw | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.805, torque at speed | 0.611 | 1.589 | passes Note: Record 0014's reference: 4 mm lead, 30 mm crank. The binding row is stairs, a literature stand-in. On the model's torque the walk is 1.52 (1.0 % of strides over). No single-piece source found for the 16 x 4 nut | unknown |
-| `knee.ri85-screw5` | 1 x CubeMars RI85-PH KV85 | screw | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.849, torque at speed | 0.608 | 1.703 | passes Note: The same drive re-geared for a nut that is in stock: 5 mm lead, 36 mm crank. The earlier goal placed the 30 mm crank only: the fit at 36 mm was not re-run. Model's torque 1.62. The RI85's own price is not in the catalog | buy-single |
-| `knee.ake90-rod` | 1 x CubeMars AKE90-8 KV35 | mixed, 2.45:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 1.269, torque at speed | 0.601 | 2.093 | **fails:** Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over) **Lever:** A repeated-peak rating (CubeMars says none exists), or accept fewer stairs Note: Record 0014's fallback | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `knee.ri85-screw4` | 1 x CubeMars RI85-PH KV85 | screw | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.805, torque at speed | 0.611 | 1.589 | passes | fits, checked (`vendor/dg-002-knee/out/a4_lever.json#motors/cubemars-ri85-ph-kv85-welded/reference_D/motor_fit (30 mm crank, 4 mm lead: the housed motor, 91 x 55.5 mm, has 14.4 mm to spare). The driver board is not placed`) | Record 0014's reference: 4 mm lead, 30 mm crank. The binding row is stairs, a literature stand-in. On the model's torque the walk is 1.52 (1.0 % of strides over). No single-piece source found for the 16 x 4 nut | unknown |
+| `knee.ri85-screw5` | 1 x CubeMars RI85-PH KV85 | screw | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 0.849, torque at speed | 0.608 | 1.703 | passes | not placed | The same drive re-geared for a nut that is in stock: 5 mm lead, 36 mm crank. The earlier goal placed the 30 mm crank only: the fit at 36 mm was not re-run. Model's torque 1.62. The RI85's own price is not in the catalog | buy-single |
+| `knee.ake90-rod` | 1 x CubeMars AKE90-8 KV35 | mixed, 2.45:1 | 1 x Driver board, ODrive Pro with case and spreader; 1 x Rotor angle chip, magnet and board | 1.269, torque at speed | 0.601 | 2.093 | **fails:** Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over) | not placed | **Lever:** A repeated-peak rating (CubeMars says none exists), or accept fewer stairs. Record 0014's fallback | buy-single |
 
 ### jnt.spine.fe
 
 File `data/shortlists/trunk-spine-fe.yaml`; hosts pelvis.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `spine-fe.ro100-csg32` | 1 x CubeMars RO100 KV55 lite | gear, 100:1; CSG-32-100-2UH strain wave unit on the shaft; efficiency an estimate (maker gives graphs only) | 1 x ODrive Pro driver board with heat spreader | 0.756, torque at speed | 1.821 | 4.494 | passes Note: the only option with no play at the shaft (budget 2.2 arcmin). T_rep = T_mom for the kit (adr-0046); the stricter reading (T_rep = T_cont for a kit behind a gear) is in notes/trunk.md. No single-unit price of the gear was read | unknown |
-| `spine-fe.ake90-cable5` | 1 x CubeMars AKE90-8 KV35 | cable, 5.2:1; 3.18 mm 7x19 steel, two cables a strand; efficiency memo 137 C20, four idlers, worst case | 1 x ODrive Pro driver board with heat spreader | 0.936, torque at speed | 1.466 | 3.187 | passes Note: ratio window 4.9 to 8.35. Motor play alone 1.7 of the 2.2 arcmin budget | buy-single |
-| `spine-fe.2xake90-cable2.6` | 2 x CubeMars AKE90-8 KV35 | cable, 2.6:1; as above, one drum a motor on a common wheel | 2 x ODrive Pro driver board with heat spreader | 0.933, torque at speed | 1.515 | 4.094 | passes Note: play 3.5 arcmin against the 2.2 budget unless the two motors are wound against each other | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `spine-fe.ro100-csg32` | 1 x CubeMars RO100 KV55 lite | gear, 100:1; CSG-32-100-2UH strain wave unit on the shaft; efficiency an estimate (maker gives graphs only) | 1 x ODrive Pro driver board with heat spreader | 0.756, torque at speed | 1.821 | 4.494 | passes | not placed | the only option with no play at the shaft (budget 2.2 arcmin). T_rep = T_mom for the kit (adr-0046); the stricter reading (T_rep = T_cont for a kit behind a gear) is in notes/trunk.md. No single-unit price of the gear was read | unknown |
+| `spine-fe.ake90-cable5` | 1 x CubeMars AKE90-8 KV35 | cable, 5.2:1; 3.18 mm 7x19 steel, two cables a strand; efficiency memo 137 C20, four idlers, worst case | 1 x ODrive Pro driver board with heat spreader; 1 x Rotor angle chip, magnet and board | 0.936, torque at speed | 1.467 | 3.190 | passes | not placed | ratio window 4.9 to 8.35. Motor play alone 1.7 of the 2.2 arcmin budget | buy-single |
+| `spine-fe.2xake90-cable2.6` | 2 x CubeMars AKE90-8 KV35 | cable, 2.6:1; as above, one drum a motor on a common wheel | 2 x ODrive Pro driver board with heat spreader; 2 x Rotor angle chip, magnet and board | 0.933, torque at speed | 1.518 | 4.100 | passes | not placed | play 3.5 arcmin against the 2.2 budget unless the two motors are wound against each other | buy-single |
 
 ### jnt.spine.lat
 
 File `data/shortlists/trunk-spine-lat.yaml`; hosts pelvis.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `spine-lat.ro100-csg25` | 1 x CubeMars RO100 KV55 lite | gear, 100:1; CSG-25-100-2UH strain wave unit on the shaft; efficiency an estimate | 1 x ODrive Pro driver board with heat spreader | 0.299, heat | 1.284 | 2.689 | passes Note: a RO80 lite kit (0.265 kg) also passes under adr-0046, at ratios 92 to 160 | unknown |
-| `spine-lat.ak80-64-cable4` | 1 x CubeMars AK80-64 KV80 | cable, 4.2:1; 3.18 mm 7x19 steel, one cable a strand | none needed: built in (but the CubeMars boards read stop at 52 V: a full 13S pack is over) | 0.958, torque at speed | 0.973 | 1.666 | passes Note: lightest geared unit but one (AK60-39 V3 needs 8 to 9.75:1). Play 2.6 arcmin against 1.9 | buy-single |
-| `spine-lat.ake90-cable5` | 1 x CubeMars AKE90-8 KV35 | cable, 5:1; 3.18 mm 7x19 steel, one cable a strand | 1 x ODrive Pro driver board with heat spreader | 0.685, torque at speed | 1.129 | 2.629 | passes Note: passes from 3.45:1; 5:1 is what brings the motor's play to 1.8 of the 1.9 arcmin budget, and makes the wheel 204 mm | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `spine-lat.ro100-csg25` | 1 x CubeMars RO100 KV55 lite | gear, 100:1; CSG-25-100-2UH strain wave unit on the shaft; efficiency an estimate | 1 x ODrive Pro driver board with heat spreader | 0.299, heat | 1.284 | 2.689 | passes | not placed | a RO80 lite kit (0.265 kg) also passes under adr-0046, at ratios 92 to 160 | unknown |
+| `spine-lat.ak80-64-cable4` | 1 x CubeMars AK80-64 KV80 | cable, 4.2:1; 3.18 mm 7x19 steel, one cable a strand | none needed: built in (but the CubeMars boards read stop at 52 V: a full 13S pack is over) | 0.958, torque at speed | 0.973 | 1.666 | passes | not placed | lightest geared unit but one (AK60-39 V3 needs 8 to 9.75:1). Play 2.6 arcmin against 1.9 | buy-single |
+| `spine-lat.ake90-cable5` | 1 x CubeMars AKE90-8 KV35 | cable, 5:1; 3.18 mm 7x19 steel, one cable a strand | 1 x ODrive Pro driver board with heat spreader; 1 x Rotor angle chip, magnet and board | 0.685, torque at speed | 1.131 | 2.632 | passes | not placed | passes from 3.45:1; 5:1 is what brings the motor's play to 1.8 of the 1.9 arcmin budget, and makes the wheel 204 mm | buy-single |
 
 ### jnt.spine.twist
 
 File `data/shortlists/trunk-spine-twist.yaml`; hosts chest.
 
-| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |
-|---|---|---|---|---|---|---|---|---|
-| `spine-twist.ak60-39-cable2.8` | 1 x CubeMars AK60-39 V3.0 KV80 | cable, 2.78:1; one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector | none needed: built in (52 V limit on the two CubeMars manuals read) | 0.945, torque at speed | 0.515 | 1.050 | passes Note: half the mass of today's stand-in and 0.33 l against 0.52 l | buy-single |
-| `spine-twist.ak80-64-cable2` | 1 x CubeMars AK80-64 KV80 | cable, 2:1; as above, 25 mm drum | none needed: built in (as option a) | 0.656, torque at speed | 0.698 | 1.223 | passes | buy-single |
-| `spine-twist.ake90-cable1.25` | 1 x CubeMars AKE90-8 KV35 | cable, 1.25:1; as above, 40 mm drum | 1 x ODrive Pro driver board with heat spreader | 0.917, torque at speed | 0.734 | 2.031 | passes Note: the one twist option whose driver takes a full 13S pack; 43.5 mm long | buy-single |
+| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `spine-twist.ak60-39-cable2.8` | 1 x CubeMars AK60-39 V3.0 KV80 | cable, 2.78:1; one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set | none needed: built in (52 V limit on the two CubeMars manuals read) | 0.945, torque at speed | 0.430 | 0.935 | passes | not placed | half the mass of today's stand-in and 0.33 l against 0.52 l | buy-single |
+| `spine-twist.ak80-64-cable2` | 1 x CubeMars AK80-64 KV80 | cable, 2:1; as above, 25 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set | none needed: built in (as option a) | 0.656, torque at speed | 0.614 | 1.108 | passes | not placed |  | buy-single |
+| `spine-twist.ake90-cable1.25` | 1 x CubeMars AKE90-8 KV35 | cable, 1.25:1; as above, 40 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set | 1 x ODrive Pro driver board with heat spreader; 1 x Rotor angle chip, magnet and board | 0.917, torque at speed | 0.650 | 1.919 | passes | not placed | the one twist option whose driver takes a full 13S pack; 43.5 mm long | buy-single |

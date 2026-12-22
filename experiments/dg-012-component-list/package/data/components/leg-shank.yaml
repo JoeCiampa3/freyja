@@ -157,11 +157,11 @@
   mass_kg: 0.14
   range:
   - assumes: one board per kit
-    volume_l: 0.171
-    mass_kg: 0.42
-  - assumes: one board for all kits, unproven
-    volume_l: 0.057
+    volume_l: 0.05712
     mass_kg: 0.14
+  - assumes: 'one board for all 3 kits, unproven: each kit''s share'
+    volume_l: 0.01904
+    mass_kg: 0.0467
   located_by: free
   source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
   source_kind: fetch-summary
@@ -351,11 +351,11 @@
   mass_kg: 0.14
   range:
   - assumes: one board per kit
-    volume_l: 0.228
-    mass_kg: 0.56
-  - assumes: one board for all kits, unproven
-    volume_l: 0.057
+    volume_l: 0.05712
     mass_kg: 0.14
+  - assumes: 'one board for all 4 kits, unproven: each kit''s share'
+    volume_l: 0.01428
+    mass_kg: 0.035
   located_by: free
   source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
   source_kind: fetch-summary

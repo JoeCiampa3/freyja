@@ -175,8 +175,8 @@
   note: 'Harmonia''s comms-imu row is 0.05 l for hub and IMU together. Blocked on the bus choice: ODrive Pro speaks CAN FD, the CubeMars and maxon boards classic CAN at 1 Mbit/s'
 - id: thorax.joint-encoders
   segment: seg.thorax
-  part: 'Joint encoder, magnet and chip (MT6835): shoulders 3 a side, locked thoracic joint 3'
-  count: 9
+  part: 'Joint encoder, magnet and chip (MT6835): locked thoracic joint, 3'
+  count: 3
   volume_l: 0.0015
   mass_kg: 0.003
   depends_unreviewed: &id001
@@ -187,7 +187,7 @@
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'six of the nine sit at the shoulders: the arm list should not add them again. A board must be made or sourced; the chip was out of stock at the one seller read'
+  note: memo 139 counts nine in the chest; the other six, at the shoulders, are thorax.shoulder-encoders. A board must be made or sourced; the chip was out of stock at the one seller read
 - id: thorax.sensor-reader
   segment: seg.thorax
   part: Reader board for the locked joints' chips, to be made
@@ -489,6 +489,21 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: thorax.twist-c-rotor-encoder
+  segment: seg.thorax
+  part: Rotor angle chip, magnet and board
+  count: 1
+  volume_l: 0.0015
+  mass_kg: 0.003
+  option_of: spine-twist.ake90-cable1.25
+  depends_unreviewed: *id001
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis
 - id: thorax.twist-c-mount
   segment: seg.thorax
   part: 'Mount: two 6 mm aluminium plates'

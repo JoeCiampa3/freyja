@@ -47,8 +47,8 @@ add("shank", "bone", "Tibia, joint centre to joint centre", sh(t["a"]["7075-T6"]
     f"Shape is (a) 7075, smallest outside. The narrowest place is 39.5 mm across, 360 mm down; the ankle rod and harness must pass beside. If the rod takes the ankle couple the bone can neck down there to {tb(t['neck_if_rod_takes_the_couple']['7075-T6']['360'])}. Advisory deflection {DE['7075-T6']['tibia_sagittal']['smallest']} mm against 1.")
 fr = M["foot_frame"]["ribs"]["7075-T6"]; fr6 = M["foot_frame"]["ribs"]["6061-T6"]
 add("foot", "struct-frame", "Foot frame: two ribs from heel pin to toe hinge, with a 3 mm sole plate", None, fr["mass_kg"], SRC + "foot_frame/ribs/7075-T6/height_at_ankle",
-    "The side-tilt and toe hinges have no loads or design (see foot.inversion-hinge, foot.toe-hinge).", [e(f"7075-T6 ribs, {fr['height_at_ankle']} mm high at the ankle", fr["envelope_l"], fr["mass_kg"]), e(f"6061-T6 ribs, {fr6['height_at_ankle']} mm high", fr6["envelope_l"], fr6["mass_kg"])],
-    "First size for the unknown row foot.frame; count one of the two. Forward-back ankle moment only.", vol=fr["envelope_l"])
+    "Waits on the side-tilt and toe hinges, which have no loads or design (see foot.inversion-hinge, foot.toe-hinge).", [e(f"7075-T6 ribs, {fr['height_at_ankle']} mm high at the ankle", fr["envelope_l"], fr["mass_kg"]), e(f"6061-T6 ribs, {fr6['height_at_ankle']} mm high", fr6["envelope_l"], fr6["mass_kg"])],
+    "The one foot frame row (the leg helper's unsized foot.frame was removed; its blocker: waits on the structure script's foot section, now done here, and on the side-tilt and toe hinges, still open). Forward-back ankle moment only.", vol=fr["envelope_l"])
 h = M["humerus"]
 add("upper_arm", "bone", "Humerus, joint centre to joint centre", sh(h["a"]["7075-T6"]["smallest"]), h["a"]["7075-T6"]["smallest"]["mass_kg"], SRC + "humerus/a/7075-T6/smallest/od",
     "The moment on the shoulder mounts in a fall is open (0008 D6(h)), so the top end is not sized.", ab(h) + cc(h, [("elbow-ri30", "the RI30 elbow screw unit"), ("elbow-k044", "the Parker elbow screw unit"), ("elbow-eci30", "the maxon elbow screw unit")]),

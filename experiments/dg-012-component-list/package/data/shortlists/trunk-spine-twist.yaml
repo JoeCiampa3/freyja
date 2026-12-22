@@ -19,7 +19,8 @@ options:
     type: cable
     ratio: 2.7778
     efficiency: 0.72
-    parts: one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector
+    parts: one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector; the twist sector (thorax.spine-twist-sector) is common to all three options and not in
+      this set
   margins:
     envelope:
       u: 0.9453
@@ -44,7 +45,6 @@ options:
     motor:
     - thorax.twist-a-motor
     drivetrain:
-    - thorax.spine-twist-sector
     - thorax.twist-a-drum
     - thorax.twist-a-conduit
     driver: 'none needed: built in (52 V limit on the two CubeMars manuals read)'
@@ -52,6 +52,8 @@ options:
     - thorax.twist-a-mount
     bearings: 'none needed: the twist joint''s own 6905 pair (dg-007)'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: buy-single
   note: half the mass of today's stand-in and 0.33 l against 0.52 l
 - id: spine-twist.ak80-64-cable2
@@ -63,7 +65,7 @@ options:
     type: cable
     ratio: 2.0
     efficiency: 0.72
-    parts: as above, 25 mm drum
+    parts: as above, 25 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set
   margins:
     envelope:
       u: 0.6565
@@ -88,13 +90,14 @@ options:
     motor:
     - thorax.twist-b-motor
     drivetrain:
-    - thorax.spine-twist-sector
     - thorax.twist-b-drum
     driver: 'none needed: built in (as option a)'
     mount:
     - thorax.twist-b-mount
     bearings: 'none needed: as option a'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: buy-single
   note: ''
 - id: spine-twist.ake90-cable1.25
@@ -106,7 +109,7 @@ options:
     type: cable
     ratio: 1.25
     efficiency: 0.72
-    parts: as above, 40 mm drum
+    parts: as above, 40 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set
   margins:
     envelope:
       u: 0.9167
@@ -131,13 +134,15 @@ options:
     motor:
     - thorax.twist-c-motor
     drivetrain:
-    - thorax.spine-twist-sector
     - thorax.twist-c-drum
     driver:
     - thorax.twist-c-driver
+    - thorax.twist-c-rotor-encoder
     mount:
     - thorax.twist-c-mount
     bearings: 'none needed: as option a'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: buy-single
   note: the one twist option whose driver takes a full 13S pack; 43.5 mm long

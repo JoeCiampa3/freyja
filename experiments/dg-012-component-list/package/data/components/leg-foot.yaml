@@ -33,7 +33,7 @@
   segment: seg.foot
   part: 'Passive toe hinge: spring, damper, stops, bearing'
   count: 1
-  located_by: 'neighbour: foot.frame'
+  located_by: 'neighbour: foot.struct-frame'
   source: decisions/0001-toe-joint.md
   source_kind: none
   status: unknown
@@ -43,27 +43,13 @@
   obtain: unknown
   in_harmonia: 'no'
   note: ''
-- id: foot.frame
-  segment: seg.foot
-  part: Foot frame
-  count: 1
-  located_by: skeleton
-  source: ''
-  source_kind: none
-  status: unknown
-  blocker: Waits on the structure script's foot section and on the side-tilt and toe hinges
-  depends_unreviewed: []
-  option_of: ''
-  obtain: in-house
-  in_harmonia: 'no'
-  note: ''
 - id: foot.load-cells
   segment: seg.foot
   part: Button load cell, TE FX29, 100 lbf
   count: 4
   volume_l: 0.002
   mass_kg: 0.006
-  located_by: 'neighbour: foot.frame'
+  located_by: 'neighbour: foot.struct-frame'
   source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv)
   source_kind: repo
   status: estimated

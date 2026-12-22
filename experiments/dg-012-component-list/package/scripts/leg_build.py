@@ -71,15 +71,17 @@ def ake90_cable(seg, slug, opt, key, axis, n, peak, units, count, nm, wheel_at, 
     ids = {}
     ids["motor"] = [row(seg, f"{slug}.motor", f"{nm}, CubeMars AKE90-8 KV35", cyl(107.5, 43.5), 1.4, "catalog/actuators/cubemars-ake90-8-kv35.md", "repo", count=u, obtain="buy-single", harm=motor_harm, opt=opt,
                         note="483.90 USD for one. No driver, no encoder. Heat at 1.4 m/s is small (thermal row about 0.2)")]
+    ax1 = axis == "axis1"           # Harmonia carries one lump for the axis 1 stage
+    hs, lump = ("volume-only", ". Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)") if ax1 else ("no", "")
     ids["drivetrain"] = [
-        row(seg, f"{slug}.drum", f"Motor drum {c['drum_od_mm']:.0f} mm, aluminium", cyl(c["drum_od_mm"], c["width_mm"]), c["drum_kg"], der(f"{key}/drum_od_mm"), count=u, at=f"neighbour: {seg}.{slug}.motor", opt=opt, note=f"10 x the {c['rope_mm']} mm rope"),
-        row(seg, f"{slug}.wheel", f"Joint wheel {c['wheel_od_mm']:.0f} mm, {n}:1", cyl(c["wheel_od_mm"], c["width_mm"]), c["wheel_kg"], der(f"{key}/wheel_od_mm"), count=count, at="axis: jnt.hip", opt=opt,
-            note=f"A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is {c['wheel_od_mm']/2:.0f} mm",
+        row(seg, f"{slug}.drum", f"Motor drum {c['drum_od_mm']:.0f} mm, aluminium", cyl(c["drum_od_mm"], c["width_mm"]), c["drum_kg"], der(f"{key}/drum_od_mm"), count=u, at=f"neighbour: {seg}.{slug}.motor", opt=opt, harm=hs, note=f"10 x the {c['rope_mm']} mm rope" + lump),
+        row(seg, f"{slug}.wheel", f"Joint wheel {c['wheel_od_mm']:.0f} mm, {n}:1", cyl(c["wheel_od_mm"], c["width_mm"]), c["wheel_kg"], der(f"{key}/wheel_od_mm"), count=count, at="axis: jnt.hip", opt=opt, harm=hs,
+            note=f"A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is {c['wheel_od_mm']/2:.0f} mm" + lump,
             rng=[dict(assumes=f"{x['rope_mm']} mm rope, drum {x['drum_od_mm']:.0f} mm, breaks at {x['sf_on_demand']:.1f} x demand and {x['sf_on_motor_peak']:.2f} x motor peak", volume_l=r3(vcyl(x["wheel_od_mm"], c["width_mm"]) / 1e6), mass_kg=r3(0.45 * vcyl(x["wheel_od_mm"], c["width_mm"]) * AL)) for x in c["choices"]]),
-        row(seg, f"{slug}.rope", f"Rope pair, Marlow D12 DM20 {c['rope_mm']} mm", None, c["rope_kg"], der(f"{key}/rope_volume_l"), vol=c["rope_volume_l"], count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt,
-            note=f"Tension {c['tension_demand_n']:.0f} N at the 1.4 m/s peak, {c['tension_at_motor_peak_n']:.0f} N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked")]
-    ids["bearings"] = [row(seg, f"{slug}.drum-bearing", "Outboard drum bearing 6905 (25 x 42 x 9)", dict(type="ring", od=42, id=25, width=9), 0.042, "data/maker-extracts/spine-r4/bearings.md", "repo", count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt,
-                           note=f"C0 4.55 kN against about {c['bearing_radial_n']:.0f} N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end")]
+        row(seg, f"{slug}.rope", f"Rope pair, Marlow D12 DM20 {c['rope_mm']} mm", None, c["rope_kg"], der(f"{key}/rope_volume_l"), vol=c["rope_volume_l"], count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt, harm=hs,
+            note=f"Tension {c['tension_demand_n']:.0f} N at the 1.4 m/s peak, {c['tension_at_motor_peak_n']:.0f} N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked" + lump)]
+    ids["bearings"] = [row(seg, f"{slug}.drum-bearing", "Outboard drum bearing 6905 (25 x 42 x 9)", dict(type="ring", od=42, id=25, width=9), 0.042, "data/maker-extracts/spine-r4/bearings.md", "repo", count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt, harm=hs,
+                           note=f"C0 4.55 kN against about {c['bearing_radial_n']:.0f} N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end" + lump)]
     ids["mount"] = [row(seg, f"{slug}.mount", "Motor plate and outboard bearing arm, aluminium", None, 0.15, "scaled from the unit: a 6 mm plate 117.5 mm across, 60 % left, plus a 0.05 kg arm", "estimate", vol=0.056, count=u, at=f"neighbour: {seg}.{slug}.motor", opt=opt)]
     ids["driver"] = driver(seg, slug, opt, u, "21 A rated, 72 A peak")
     ids["driver"].append(row(seg, f"{slug}.rotor-encoder", "Rotor angle chip, magnet and board", None, 0.003, M139 + " (the MT6835 joint part, reused on the rotor)", "repo", vol=0.0015, count=u, dep=["memo139"], opt=opt, note="The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis"))
@@ -119,7 +121,7 @@ def main():
     sets[o] = dict(motor=[row("thigh", "hiprotple.motor", "Hip rotation unit, CubeMars AKE90-8 KV35", cyl(107.5, 43.5), 1.4, "catalog/actuators/cubemars-ake90-8-kv35.md", "repo", at="axis: jnt.hip", obtain="buy-single", harm="yes", opt=o)],
                    drivetrain=[row("thigh", "hiprotple.gearbox", "Neugart PLE080 planetary, 4:1", cyl(80, 133.5), 2.15, "https://cdn.neugart.com/fileadmin/user_upload/Downloads/Catalog_Chapters/11_2025/PLE/PLE_2025_11_TR.pdf", "fetch-summary", at="axis: jnt.hip", obtain="unknown", opt=o,
                                    note="Continuous 82 N m, largest 140 N m, 98 %, under 7 arcmin. Length includes the input clamp and output shaft. No single-piece price read")],
-                   driver=driver("thigh", "hiprotple", o, 1, "21 A rated, 72 A peak"), bearings="none needed: the gearbox carries its own output bearings",
+                   driver=driver("thigh", "hiprotple", o, 1, "21 A rated, 72 A peak") + [row("thigh", "hiprotple.rotor-encoder", "Rotor angle chip, magnet and board", None, 0.003, M139 + " (the MT6835 joint part, reused on the rotor)", "repo", vol=0.0015, dep=["memo139"], opt=o, note="The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis")], bearings="none needed: the gearbox carries its own output bearings",
                    mount=[row("thigh", "hiprotple.mount", "Adapter ring, unit to gearbox, and gearbox flange", None, 0.2, "scaled from two 8 mm aluminium flanges, 107.5 and 80 mm across, 60 % left", "estimate", vol=0.068, at="neighbour: thigh.hiprotple.motor", opt=o)])
     o = "hiprot.ak10v3-cable6"
     c = cable_stage("hiprotak10_cable", "axis3", 6.0, worst("axis3"), 1, 53.0)
@@ -186,7 +188,7 @@ def main():
                         row("shank", f"{sl}.guide", "Linear guide for the nut", None, 0.15, "record 0016's estimate (no part chosen); volume from a 12 mm rail 110 mm long with one block", "estimate", vol=0.03, at=f"neighbour: shank.{sl}.nut", obtain="unknown", harm="volume-only", opt=opt, note=f"Carries {a['D']['nut_side_force_max_n']:.0f} N sideways"),
                         row("shank", f"{sl}.rod-ends", "Two rod ends, female M10, 10 mm bore (LDK, RS 185-2469)", dict(type="box", size=[26, 14, 56]), 0.075, "https://uk.rs-online.com/web/p/rod-ends/1852469", "fetch-summary", count=2, at=f"neighbour: shank.{sl}.rod", obtain="buy-single", harm="volume-only", opt=opt, note="Static 16.6 kN. One sits in the heel")],
             driver=[row("shank", f"{sl}.driver", "Driver board, ODrive Pro with case and spreader, one per kit", dict(type="box", size=ODR["box_mm"]), 0.140, ODR["url"], "fetch-summary", count=nk, obtain="buy-single", opt=opt, note="Kit 8.5 A rated, 40 A peak. Whether kits can share a board is not known; one shared board is the optimistic case",
-                        rng=[dict(assumes="one board per kit", volume_l=r3(nk * 0.05712), mass_kg=r3(nk * 0.14)), dict(assumes="one board for all kits, unproven", volume_l=0.057, mass_kg=0.14)]),
+                        rng=[dict(assumes="one board per kit", volume_l=0.05712, mass_kg=0.14), dict(assumes=f"one board for all {nk} kits, unproven: each kit's share", volume_l=round(0.05712 / nk, 5), mass_kg=round(0.14 / nk, 4))]),
                     row("shank", f"{sl}.rotor-encoder", "Rotor angle chip, magnet and board", None, 0.003, M139 + " (the MT6835 joint part, reused on the rotor)", "repo", vol=0.0015, dep=["memo139"], opt=opt)],
             bearings=[row("shank", f"{sl}.screw-bearings", "Screw support, two NSK 7201B (12 x 32 x 10)", dict(type="ring", od=32, id=12, width=10), 0.038, "https://www.nsk.com/my-en/engineering/7201bwp6-apn.html", "fetch-summary", count=2, at=f"neighbour: shank.{sl}.screw", obtain="buy-single", harm="volume-only", opt=opt)],
             mount=[row("shank", f"{sl}.housing", f"Motor housing, 80.5 x {lh} mm outside", None, p["housing_kg"], der(f"{sl}/housing_volume_l"), vol=p["housing_volume_l"], at=f"neighbour: shank.{sl}.motor", harm="yes", opt=opt, note="Volume is the housed cylinder less the kits; mass by record 0016's length rule less the bearings")])
@@ -195,9 +197,8 @@ def main():
     row("shank", "shell-skin", "Shell and skin (outside the inner volume)", None, 0.571, al + "shank/shell-skin", "repo", vol=0.0, at="skeleton", harm="yes")
     row("foot", "heel-pin", "Heel pin and its lug, 36 mm behind the ankle axis", None, 0.03, "scaled from the knee crank's pin: 12 mm steel, 24 mm long, with a small aluminium lug", "estimate", vol=0.006, at="axis: jnt.ankle")
     row("foot", "inversion-hinge", "Side-tilt hinge: spring, stops and pivot parts", None, None, "", "none", at="axis: jnt.ankle", status="unknown", obtain="unknown", blocker="No spring rate, range or stop load is set (record 0016 D1 leaves them open), and the only moment (47 N m p95, 113 N m peak) is unverified")
-    row("foot", "toe-hinge", "Passive toe hinge: spring, damper, stops, bearing", None, None, "decisions/0001-toe-joint.md", "none", at="neighbour: foot.frame", status="unknown", obtain="unknown", blocker="Stiffness is an open sweep (0.1 to 0.7 N m/deg) and damping has no source (decisions/0001)")
-    row("foot", "frame", "Foot frame", None, None, "", "none", at="skeleton", status="unknown", obtain="in-house", blocker="Waits on the structure script's foot section and on the side-tilt and toe hinges")
-    row("foot", "load-cells", "Button load cell, TE FX29, 100 lbf", None, 0.006, M139, "repo", vol=0.00151, count=4, at="neighbour: foot.frame", obtain="buy-single", dep=["memo139"], note="44 USD each")
+    row("foot", "toe-hinge", "Passive toe hinge: spring, damper, stops, bearing", None, None, "decisions/0001-toe-joint.md", "none", at="neighbour: foot.struct-frame", status="unknown", obtain="unknown", blocker="Stiffness is an open sweep (0.1 to 0.7 N m/deg) and damping has no source (decisions/0001)")
+    row("foot", "load-cells", "Button load cell, TE FX29, 100 lbf", None, 0.006, M139, "repo", vol=0.00151, count=4, at="neighbour: foot.struct-frame", obtain="buy-single", dep=["memo139"], note="44 USD each")
     row("foot", "load-cell-boards", "Load-cell converter board (TI ADS131M04)", None, 0.004, M139, "repo", vol=0.003, count=2, dep=["memo139"], note="To be made")
     row("foot", "load-cell-plates", "Plates the cells sit between", None, 0.040, "experiments/dg-010-sensor-set/package/sensor-list.md (branch origin/claude/project-thread-gw7nuv); volume as aluminium", "estimate", vol=0.015, at="neighbour: foot.load-cells", dep=["memo139"])
     row("foot", "toe-encoders", "Toe angle chips, two", None, 0.003, M139, "repo", vol=0.0015, count=2, dep=["memo139"])
@@ -255,22 +256,23 @@ def main():
         "leg-hip-axis1": dict(joint="jnt.hip.axis1", hosts=["seg.pelvis"], rec=hrec, options=[
             dict(id="hip1.ake90-cable", motor=AK9, dt=dict(type="cable", ratio=n1, efficiency=0.95, premapped=hipf("hip_axis1")), env=chart("axis1/design"), passes=True, obtain="buy-single",
                  note=txt(o1["design"], n1) + f"At record 0010's old ratio {o1['record_ratio']['n']} it is still {o1['record_ratio']['worst_of_bases']['chart']['u_envelope']} with {100*o1['record_ratio']['worst_of_bases']['chart']['share_over']:.1f} % of strides over: the ratio was held down by the 1.6 m/s samples. The bigger ratio makes a bigger joint wheel (50 mm radius), and no wheel is placed yet: `passes` is about load only. Fails if the bus sags to 43 V. Set counts are both sides."),
-            dict(id="hip1.2xake90-cable", motor=x2(AK9, 2), dt=dict(type="cable", ratio=f1, efficiency=0.95, premapped=hipf("hip_axis1_t15")), env=chart("axis1/fallback_2plus1_turn15"), passes=False, obtain="buy-single",
+            dict(id="hip1.2xake90-cable", motor=x2(AK9, 2), dt=dict(type="cable", ratio=f1, efficiency=0.95, premapped=hipf("hip_axis1_t15")), env=chart("axis1/fallback_2plus1_turn15"), passes=True, fit="does-not-fit", obtain="buy-single",
                  miss=f"Loads close ({o1['fallback_2plus1_turn15']['worst_of_bases']['chart']['u']}), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg", lever="A smaller joint ball, or drop it: the single unit now closes", note="Set counts are both sides (four units)")]),
         "leg-hip-axis2": dict(joint="jnt.hip.axis2", hosts=["seg.thigh"], rec=hrec, options=[
             dict(id="hip2.ake90-cable", motor=AK9, dt=dict(type="cable", ratio=n2, efficiency=0.95, premapped=hipf("hip_axis2")), env=chart("axis2/design"), passes=True, obtain="buy-single",
                  note=txt(o2["design"], n2) + f"At record 0010's old ratio {o2['record_ratio']['n']} it is {o2['record_ratio']['worst_of_bases']['chart']['u_envelope']}. Thin: 0.90 cable efficiency instead of 0.95 gives {o2['sensitivity_chart_worst_basis']['cable efficiency 0.90']}, the wheel is 63 mm in radius and not placed (`passes` is about load only); a 43 V bus {o2['sensitivity_chart_worst_basis']['bus at 43.2 V, speeds x 0.90']}."),
-            dict(id="hip2.ake90-cable-turn15", motor=AK9, dt=dict(type="cable", ratio=f2, efficiency=0.95, premapped=hipf("hip_axis2_t15")), env=chart("axis2/fallback_2plus1_turn15"), passes=False, obtain="buy-single",
+            dict(id="hip2.ake90-cable-turn15", motor=AK9, dt=dict(type="cable", ratio=f2, efficiency=0.95, premapped=hipf("hip_axis2_t15")), env=chart("axis2/fallback_2plus1_turn15"), passes=True, fit="does-not-fit", obtain="buy-single",
                  miss=f"Loads close ({o2['fallback_2plus1_turn15']['worst_of_bases']['chart']['u']}); it exists only beside the two-unit axis 1, which is 4.4 mm short of room", lever="As for that option", note="")]),
         "leg-hip-rotation": dict(joint="jnt.hip.rotation", hosts=["seg.thigh"], rec=hrec, options=[
             dict(id="hiprot.ake90-cable3", motor=AK9, dt=dict(type="cable", ratio=3.0, efficiency=0.95, premapped=hipf("hip_rot_cable3")), env=chart("rotation/ake90 cable 3.0"), passes=True, obtain="buy-single",
                  note="Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only."),
-            dict(id="hiprot.ake90-ple080", motor=AK9, dt=dict(type="gear", ratio=4.0, efficiency=0.97, premapped=hipf("hip_rot_ple4")), env=chart("rotation/ake90 PLE080 4:1"), passes=False, obtain="unknown",
+            dict(id="hiprot.ake90-ple080", motor=AK9, dt=dict(type="gear", ratio=4.0, efficiency=0.97, premapped=hipf("hip_rot_ple4")), env=chart("rotation/ake90 PLE080 4:1"), passes=True, fit="does-not-fit", obtain="unknown",
                  miss="Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor's top (172 mm down): 50 mm over. 3.75 kg with driver", lever="A short in-house planetary, or the knee motor lower", note="Torque rows close with a stock box"),
-            dict(id="hiprot.ak10v3-cable6", motor=AK10, dt=dict(type="cable", ratio=6.0, efficiency=0.95, premapped=hipf("hip_rot_ak10")), env=chart("rotation/ak10-9 V3 cable 6.0"), passes=False, obtain="buy-single",
+            dict(id="hiprot.ak10v3-cable6", motor=AK10, dt=dict(type="cable", ratio=6.0, efficiency=0.95, premapped=hipf("hip_rot_ak10")), env=chart("rotation/ak10-9 V3 cable 6.0"), passes=True, fit="does-not-fit", obtain="buy-single",
                  miss=f"The 6:1 wheel is {P['hiprotak10_cable']['wheel_od_mm']:.0f} mm across against 130 mm of room, {P['hiprotak10_cable']['wheel_od_mm']-130:.0f} mm over", lever="A two-step stage, or a rope that takes a tighter bend than 10 x its diameter", note="Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed)")]),
         "leg-knee": dict(joint="jnt.knee", hosts=["seg.thigh", "seg.shank"], rec="decisions/0014-knee-actuation-concept.md and 0003 (both proposed, origin/claude/project-thread-tpodhk)", options=[
-            dict(id="knee.ri85-screw4", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85")), life="options/ri85/D/life/Steinmeyer 1416 16x4, 4 circuits/u", passes=True, obtain="unknown",
+            dict(id="knee.ri85-screw4", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85")), life="options/ri85/D/life/Steinmeyer 1416 16x4, 4 circuits/u", passes=True, fit="fits-checked",
+                 fsrc="vendor/dg-002-knee/out/a4_lever.json#motors/cubemars-ri85-ph-kv85-welded/reference_D/motor_fit (30 mm crank, 4 mm lead: the housed motor, 91 x 55.5 mm, has 14.4 mm to spare). The driver board is not placed", obtain="unknown",
                  note="Record 0014's reference: 4 mm lead, 30 mm crank. The binding row is stairs, a literature stand-in. On the model's torque the walk is 1.52 (1.0 % of strides over). No single-piece source found for the 16 x 4 nut"),
             dict(id="knee.ri85-screw5", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85l5")), life="options/ri85l5/D/life/Bosch Rexroth R150201063 16x5/u", passes=True, obtain="buy-single",
                  note="The same drive re-geared for a nut that is in stock: 5 mm lead, 36 mm crank. The earlier goal placed the 30 mm crank only: the fit at 36 mm was not re-run. Model's torque 1.62. The RI85's own price is not in the catalog"),
@@ -306,7 +308,12 @@ def main():
                 if stage:
                     wu = max(v["u"] for v in mg.values() if v["u"] is not None)
                     assert not op["passes"] or wu <= 1.0, (op["id"], wu)
-                if not op["passes"]: e.update(miss=op["miss"], lever=op["lever"])
+                # passes is load only; room is fit_state
+                fs = op.get("fit", "not-placed"); e["fit_state"] = fs
+                if "fsrc" in op: e["fit_source"] = op["fsrc"]
+                if fs == "does-not-fit": e["fit_miss"] = op["miss"]
+                if not op["passes"]: e["miss"] = op["miss"]
+                if "lever" in op: e["lever"] = op["lever"]
                 e.update(obtain=op["obtain"], note=op["note"])
                 d["options"].append(e)
             (PKG / f"data/shortlists/{stem}.yaml").write_text(dump(d, "# Generated by scripts/leg_build.py; edit that and rerun.\n"))

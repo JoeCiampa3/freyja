@@ -14,8 +14,12 @@ allowances:
       - {id: clavicle-absorber-lateral, name: 'Fall absorber, shoulder first (540 J, 20 kN, 60 mm along the clavicle)', primitive: {type: cylinder, diameter: 23.7, length: 40}, count: 2, mass_kg: 0.15, confidence: estimate, source: dg-012 row thorax.clavicle-absorber-lateral (arm-thorax.yaml; repo), zone: shoulder}
       - {id: clavicle-absorber-arm, name: 'Fall absorber, hand and arm (430 J, 20 kN, 45 mm)', primitive: {type: cylinder, diameter: 23.7, length: 30}, count: 2, mass_kg: 0.1, confidence: estimate, source: dg-012 row thorax.clavicle-absorber-arm (arm-thorax.yaml; repo), zone: shoulder}
       - {id: shoulder-gimbal, name: Pitch and roll stage inside the joint ball, primitive: {type: cylinder, diameter: 57.88, length: 38.6}, count: 2, mass_kg: 0.0823, confidence: estimate, source: dg-012 row thorax.shoulder-gimbal (arm-thorax.yaml; repo), zone: shoulder}
+      - {id: shoulder-encoders, name: 'Joint angle chip and magnet, 3 per shoulder (MT6835)', volume_l: 0.0015, count: 6, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.shoulder-encoders (arm-thorax.yaml; repo), zone: shoulder}
+      - {id: clavicle, name: 'Clavicle member, sternal pivot to shoulder centre', primitive: {type: cylinder, diameter: 26.72, length: 176.4}, count: 2, mass_kg: 0.0589, confidence: estimate, source: dg-012 row thorax.clavicle (struct-thorax.yaml; derived), zone: shoulder}
+      - {id: main-bearing-shoulder-pitch, name: 'Shoulder pitch bearing, NKI 20/16, one of a pair', primitive: {type: cylinder, diameter: 32, length: 16}, count: 4, mass_kg: 0.04, confidence: estimate, source: dg-012 row thorax.main-bearing-shoulder-pitch (struct-thorax.yaml; derived), zone: shoulder}
+      - {id: main-bearing-shoulder-roll, name: 'Shoulder roll bearing, NKI 12/16, one of a pair', primitive: {type: cylinder, diameter: 24, length: 16}, count: 4, mass_kg: 0.028, confidence: estimate, source: dg-012 row thorax.main-bearing-shoulder-roll (struct-thorax.yaml; derived), zone: shoulder}
       - {id: comms-hub, name: 'Two bus hubs (CAN FD, computer to buses)', primitive: {type: box, half: [30.0, 20.0, 7.5]}, count: 2, mass_kg: 0.03, confidence: estimate, source: dg-012 row thorax.comms-hub (trunk-thorax.yaml; estimate)}
-      - {id: joint-encoders, name: 'Joint encoder, magnet and chip (MT6835): shoulders 3 a side, locked thoracic joint 3', volume_l: 0.0015, count: 9, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.joint-encoders (trunk-thorax.yaml; repo)}
+      - {id: joint-encoders, name: 'Joint encoder, magnet and chip (MT6835): locked thoracic joint, 3', volume_l: 0.0015, count: 3, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.joint-encoders (trunk-thorax.yaml; repo)}
       - {id: sensor-reader, name: 'Reader board for the locked joints'' chips, to be made', volume_l: 0.003, mass_kg: 0.004, confidence: estimate, source: dg-012 row thorax.sensor-reader (trunk-thorax.yaml; repo)}
       - {id: imu, name: Chest motion sensor (Xsens MTi-3 on a small carrier), primitive: {type: box, half: [12.5, 12.5, 4.0]}, mass_kg: 0.006, confidence: estimate, source: dg-012 row thorax.imu (trunk-thorax.yaml; estimate)}
       - {id: spine-twist-sector, name: 'Twist sector, 50 mm radius, on the lower piece''s front at T8/9', primitive: {type: cylinder, diameter: 104, length: 10}, mass_kg: 0.115, confidence: estimate, source: dg-012 row thorax.spine-twist-sector (trunk-thorax.yaml; derived)}
@@ -30,8 +34,10 @@ allowances:
       - {id: brake-resistor, name: 'Braking resistor, 100 W aluminium-housed, and its switch', primitive: {type: box, half: [33.0, 24.0, 30.0]}, mass_kg: 0.2, confidence: estimate, source: dg-012 row abdomen.brake-resistor (trunk-abdomen.yaml; estimate)}
       - {id: bus-capacitor, name: Precharge and bus capacitors at the distribution point, primitive: {type: box, half: [25.0, 20.0, 20.0]}, mass_kg: 0.08, confidence: estimate, source: dg-012 row abdomen.bus-capacitor (trunk-abdomen.yaml; estimate)}
     seg.pelvis:
+      - {id: hip-encoders, name: 'Hip joint angle rings, 3 a side (RLS AksIM-2, 29 mm)', volume_l: 0.003, count: 6, mass_kg: 0.012, confidence: estimate, source: dg-012 row pelvis.hip-encoders (leg-pelvis.yaml; repo)}
+      - {id: main-bearing-hip-axis1, name: 'Hip axis 1 (cable, pelvis side) bearing, NKI 25/20, one of a pair', primitive: {type: cylinder, diameter: 38, length: 20}, count: 4, mass_kg: 0.066, confidence: estimate, source: dg-012 row pelvis.main-bearing-hip-axis1 (struct-pelvis.yaml; derived)}
       - {id: comms-hub, name: Bus hub (CAN FD), primitive: {type: box, half: [30.0, 20.0, 7.5]}, mass_kg: 0.03, confidence: estimate, source: dg-012 row pelvis.comms-hub (trunk-pelvis.yaml; estimate)}
-      - {id: joint-encoders, name: 'Joint ring encoder (RLS AksIM-2, 29 mm ring): hips 3 a side, lumbosacral joint 3', volume_l: 0.003, count: 9, mass_kg: 0.012, confidence: estimate, source: dg-012 row pelvis.joint-encoders (trunk-pelvis.yaml; repo)}
+      - {id: joint-encoders, name: 'Joint ring encoder (RLS AksIM-2, 29 mm ring): lumbosacral joint, 3', volume_l: 0.003, count: 3, mass_kg: 0.012, confidence: estimate, source: dg-012 row pelvis.joint-encoders (trunk-pelvis.yaml; repo)}
       - {id: imu, name: Pelvis motion sensor (Xsens MTi-3), volume_l: 0.000373, mass_kg: 0.0006, confidence: estimate, source: dg-012 row pelvis.imu (trunk-pelvis.yaml; repo)}
       - {id: spine-fe-shaft, name: 'Forward-back drive shaft, 25 x 16 mm hardened', primitive: {type: cylinder, diameter: 25, length: 110}, mass_kg: 0.25, confidence: estimate, source: dg-012 row pelvis.spine-fe-shaft (trunk-pelvis.yaml; derived)}
       - {id: spine-fe-sector, name: 'Forward-back tendon sectors, 45.4 mm back and 25.9 mm front, 30 mm wide', primitive: {type: cylinder, diameter: 94.8, length: 30}, mass_kg: 0.257, confidence: estimate, source: dg-012 row pelvis.spine-fe-sector (trunk-pelvis.yaml; derived)}
@@ -43,21 +49,32 @@ allowances:
       - {id: spine-hubs, name: 'Keyless clamp hub on each bend shaft, 390 to 443 N m', primitive: {type: cylinder, diameter: 45, length: 47.6}, count: 2, mass_kg: 0.35, confidence: estimate, source: dg-012 row pelvis.spine-hubs (trunk-pelvis.yaml; estimate)}
     seg.thigh:
       - {id: knee-encoder, name: 'Knee joint angle ring (RLS AksIM-2, 29 mm)', volume_l: 0.003, mass_kg: 0.012, confidence: estimate, source: dg-012 row thigh.knee-encoder (leg-thigh.yaml; repo)}
+      - {id: bone, name: 'Femur, joint centre to joint centre', primitive: {type: cylinder, diameter: 32.0, length: 398.4}, mass_kg: 0.6462, confidence: estimate, source: dg-012 row thigh.bone (struct-thigh.yaml; derived)}
+      - {id: main-bearing-hip-axis2, name: 'Hip axis 2 (cable) bearing, NKI 25/20, one of a pair', primitive: {type: cylinder, diameter: 38, length: 20}, count: 2, mass_kg: 0.066, confidence: estimate, source: dg-012 row thigh.main-bearing-hip-axis2 (struct-thigh.yaml; derived)}
+      - {id: main-bearing-hip-rotation, name: 'Hip rotation bearing, 32006 X, one of a pair', primitive: {type: cylinder, diameter: 55, length: 17}, count: 2, mass_kg: 0.145, confidence: estimate, source: dg-012 row thigh.main-bearing-hip-rotation (struct-thigh.yaml; derived)}
+      - {id: main-bearing-knee, name: 'Knee hinge bearing, NKI 20/16, one of a pair', primitive: {type: cylinder, diameter: 32, length: 16}, count: 2, mass_kg: 0.04, confidence: estimate, source: dg-012 row thigh.main-bearing-knee (struct-thigh.yaml; derived)}
     seg.upper_arm:
       - {id: elbow-encoder, name: Elbow angle chip and magnet (MT6835), volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: dg-012 row upper_arm.elbow-encoder (arm-upper_arm.yaml; repo)}
       - {id: motor-encoders, name: 'Motor-side angle chip and magnet for each bare motor (yaw, elbow)', volume_l: 0.0015, count: 2, mass_kg: 0.003, confidence: estimate, source: dg-012 row upper_arm.motor-encoders (arm-upper_arm.yaml; repo)}
+      - {id: bone, name: 'Humerus, joint centre to joint centre', primitive: {type: cylinder, diameter: 22.0, length: 255.4}, mass_kg: 0.1776, confidence: estimate, source: dg-012 row upper_arm.bone (struct-upper_arm.yaml; derived)}
+      - {id: main-bearing-shoulder-yaw, name: 'Shoulder yaw bearing, RB3010, crossed roller', primitive: {type: cylinder, diameter: 55, length: 10}, mass_kg: 0.12, confidence: estimate, source: dg-012 row upper_arm.main-bearing-shoulder-yaw (struct-upper_arm.yaml; derived)}
+      - {id: main-bearing-elbow, name: 'Elbow hinge bearing, NKI 12/16, one of a pair', primitive: {type: cylinder, diameter: 24, length: 16}, count: 2, mass_kg: 0.028, confidence: estimate, source: dg-012 row upper_arm.main-bearing-elbow (struct-upper_arm.yaml; derived)}
     seg.shank:
       - {id: ankle-encoders, name: 'Ankle joint angle rings, two (RLS AksIM-2, 29 mm)', volume_l: 0.003, count: 2, mass_kg: 0.012, confidence: estimate, source: dg-012 row shank.ankle-encoders (leg-shank.yaml; repo)}
+      - {id: bone, name: 'Tibia, joint centre to joint centre', primitive: {type: cylinder, diameter: 32.0, length: 407.8}, mass_kg: 0.6301, confidence: estimate, source: dg-012 row shank.bone (struct-shank.yaml; derived)}
+      - {id: main-bearing-ankle, name: 'Ankle pitch hinge bearing, NKI 20/16, one of a pair', primitive: {type: cylinder, diameter: 32, length: 16}, count: 2, mass_kg: 0.04, confidence: estimate, source: dg-012 row shank.main-bearing-ankle (struct-shank.yaml; derived)}
     seg.foot:
       - {id: heel-pin, name: 'Heel pin and its lug, 36 mm behind the ankle axis', volume_l: 0.006, mass_kg: 0.03, confidence: estimate, source: dg-012 row foot.heel-pin (leg-foot.yaml; estimate)}
       - {id: load-cells, name: 'Button load cell, TE FX29, 100 lbf', volume_l: 0.002, count: 4, mass_kg: 0.006, confidence: estimate, source: dg-012 row foot.load-cells (leg-foot.yaml; repo)}
       - {id: load-cell-boards, name: Load-cell converter board (TI ADS131M04), volume_l: 0.003, count: 2, mass_kg: 0.004, confidence: estimate, source: dg-012 row foot.load-cell-boards (leg-foot.yaml; repo)}
       - {id: load-cell-plates, name: Plates the cells sit between, volume_l: 0.015, mass_kg: 0.04, confidence: estimate, source: dg-012 row foot.load-cell-plates (leg-foot.yaml; estimate)}
       - {id: toe-encoders, name: 'Toe angle chips, two', volume_l: 0.002, count: 2, mass_kg: 0.003, confidence: estimate, source: dg-012 row foot.toe-encoders (leg-foot.yaml; repo)}
+      - {id: struct-frame, name: 'Foot frame: two ribs from heel pin to toe hinge, with a 3 mm sole plate', volume_l: 0.1526, mass_kg: 0.2493, confidence: estimate, source: dg-012 row foot.struct-frame (struct-foot.yaml; derived)}
     seg.forearm:
       - {id: wrist-encoder, name: Wrist angle chip and magnet (locked wrist), volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: dg-012 row forearm.wrist-encoder (arm-forearm.yaml; repo)}
       - {id: sensor-reader, name: Reader board for the locked joints' chips, volume_l: 0.003, mass_kg: 0.004, confidence: estimate, source: dg-012 row forearm.sensor-reader (arm-forearm.yaml; repo)}
       - {id: wrist-lock, name: Rigid wrist interface to the hand dummy, primitive: {type: cylinder, diameter: 22.5, length: 15}, mass_kg: 0.0097, confidence: estimate, source: dg-012 row forearm.wrist-lock (arm-forearm.yaml; estimate)}
+      - {id: bone, name: 'Forearm member, elbow to wrist', primitive: {type: cylinder, diameter: 22.0, length: 259.6}, mass_kg: 0.1805, confidence: estimate, source: dg-012 row forearm.bone (struct-forearm.yaml; derived)}
     seg.hand:
       - {id: mass-dummy, name: Hand mass dummy on the wrist interface, volume_l: 0.0589, mass_kg: 0.159, confidence: estimate, source: dg-012 row hand.mass-dummy (arm-hand.yaml; repo)}
     seg.head_neck:
@@ -68,7 +85,7 @@ splits:
   - subject: jnt.elbow
     id: sp.elbow.elbow-ri30-screw
     status: proposed
-    summary: 'jnt.elbow: 1 x RI30 KV260 (24 V rating), screw drive; does not pass: Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3 mm over even on a straight line to the elbow.'
+    summary: 'jnt.elbow: 1 x RI30 KV260 (24 V rating), screw drive; loads pass; room: does not fit: Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3 mm over even on a straight line to the elbow.'
     source: dg-012 data/shortlists/arm-elbow-screw.yaml#elbow.ri30-screw
     hosts:
       seg.upper_arm:
@@ -83,7 +100,7 @@ splits:
   - subject: jnt.elbow
     id: sp.elbow.elbow-k044050-screw
     status: proposed
-    summary: 'jnt.elbow: 1 x Parker K044050 on 48 V (speed derived), screw drive; does not pass: Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over; 44.7 mm over even on a straight line to the elbow.'
+    summary: 'jnt.elbow: 1 x Parker K044050 on 48 V (speed derived), screw drive; loads pass; room: does not fit: Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over; 44.7 mm over even on a straight line to the elbow.'
     source: dg-012 data/shortlists/arm-elbow-screw.yaml#elbow.k044050-screw
     hosts:
       seg.upper_arm:
@@ -98,7 +115,7 @@ splits:
   - subject: jnt.elbow
     id: sp.elbow.elbow-eci30-gp32s
     status: proposed
-    summary: 'jnt.elbow: 1 x maxon EC-i 30, 45 W, 48 V (539484), screw drive; does not pass: Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over; 77.6 mm over even on a straight line to the elbow.'
+    summary: 'jnt.elbow: 1 x maxon EC-i 30, 45 W, 48 V (539484), screw drive; loads pass; room: does not fit: Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over; 77.6 mm over even on a straight line to the elbow.'
     source: dg-012 data/shortlists/arm-elbow-screw.yaml#elbow.eci30-gp32s
     hosts:
       seg.upper_arm:
@@ -113,7 +130,7 @@ splits:
   - subject: jnt.cervicothoracic
     id: sp.cervicothoracic.neck-ak45-36
     status: proposed
-    summary: 'jnt.cervicothoracic (each of 3 axes): 1 x AK45-36 V3.0 KV80, cable drive; loads pass'
+    summary: 'jnt.cervicothoracic (each of 3 axes): 1 x AK45-36 V3.0 KV80, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/arm-neck.yaml#neck.ak45-36
     hosts:
       seg.thorax:
@@ -125,7 +142,7 @@ splits:
   - subject: jnt.cervicothoracic
     id: sp.cervicothoracic.neck-ake60
     status: proposed
-    summary: 'jnt.cervicothoracic (each of 3 axes): 1 x AKE60-8 KV80, cable drive; loads pass'
+    summary: 'jnt.cervicothoracic (each of 3 axes): 1 x AKE60-8 KV80, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/arm-neck.yaml#neck.ake60
     hosts:
       seg.thorax:
@@ -138,7 +155,7 @@ splits:
   - subject: jnt.cervicothoracic
     id: sp.cervicothoracic.neck-ak60-6
     status: proposed
-    summary: 'jnt.cervicothoracic (each of 3 axes): 1 x AK60-6 V3.0 KV80, cable drive; does not pass: envelope 1.5128 (51 % over); recurring_peak 1.5128 (51 % over); thermal 1.5128 (51 % over)'
+    summary: 'jnt.cervicothoracic (each of 3 axes): 1 x AK60-6 V3.0 KV80, cable drive; loads do not pass: envelope 1.5128 (51 % over); recurring_peak 1.5128 (51 % over); thermal 1.5128 (51 % over); room: not placed'
     source: dg-012 data/shortlists/arm-neck.yaml#neck.ak60-6
     hosts:
       seg.thorax:
@@ -150,7 +167,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.pitch-ak10v3-bowden
     status: proposed
-    summary: 'jnt.shoulder.axis1-pitch: 1 x AK10-9 V3.0 KV60, cable drive; loads pass'
+    summary: 'jnt.shoulder.axis1-pitch: 1 x AK10-9 V3.0 KV60, cable drive; loads pass; room: fits, checked'
     source: dg-012 data/shortlists/arm-shoulder-pitch-chest-bowden.yaml#pitch.ak10v3-bowden
     hosts:
       seg.thorax:
@@ -164,7 +181,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.pitch-ake90-bowden
     status: proposed
-    summary: 'jnt.shoulder.axis1-pitch: 1 x AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.shoulder.axis1-pitch: 1 x AKE90-8 KV35, cable drive; loads pass; room: fits, checked'
     source: dg-012 data/shortlists/arm-shoulder-pitch-chest-bowden.yaml#pitch.ake90-bowden
     hosts:
       seg.thorax:
@@ -175,11 +192,12 @@ splits:
         - {id: mount, name: Motor mount plate, primitive: {type: cylinder, diameter: 107.5, length: 6}, count: 2, mass_kg: 0.0882, confidence: estimate, source: dg-012 row thorax.pitch.ake90-bowden.mount (arm-thorax.yaml; estimate)}
         - {id: bearings, name: 'Ball bearing NSK 6901ZZ, 12 x 24 x 6 mm (Cr 3200 N, C0r 1460 N)', primitive: {type: cylinder, diameter: 24, length: 6}, count: 2, mass_kg: 0.01, confidence: estimate, source: dg-012 row thorax.pitch.ake90-bowden.bearings (arm-thorax.yaml; fetch-summary)}
         - {id: driver, name: ODrive Pro, primitive: {type: box, half: [32.0, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: dg-012 row thorax.pitch.ake90-bowden.driver (arm-thorax.yaml; fetch-summary)}
+        - {id: rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, count: 2, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.pitch.ake90-bowden.rotor-encoder (arm-thorax.yaml; repo)}
       seg.upper_arm: []
   - subject: jnt.shoulder
     id: sp.shoulder.pitch-ak80-8-bowden
     status: proposed
-    summary: 'jnt.shoulder.axis1-pitch: 1 x AK80-8 KV60, cable drive; does not pass: envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over)'
+    summary: 'jnt.shoulder.axis1-pitch: 1 x AK80-8 KV60, cable drive; loads do not pass: envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over); room: fits, checked'
     source: dg-012 data/shortlists/arm-shoulder-pitch-chest-bowden.yaml#pitch.ak80-8-bowden
     hosts:
       seg.thorax:
@@ -193,7 +211,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.pitch-ake80-direct
     status: proposed
-    summary: 'jnt.shoulder.axis1-pitch: 1 x AKE80-8 KV30, direct drive; does not pass: envelope 1.0775 (8 % over); Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
+    summary: 'jnt.shoulder.axis1-pitch: 1 x AKE80-8 KV30, direct drive; loads do not pass: envelope 1.0775 (8 % over); room: does not fit: Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
     source: dg-012 data/shortlists/arm-shoulder-pitch-direct.yaml#pitch.ake80-direct
     hosts:
       seg.thorax:
@@ -204,7 +222,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.pitch-ak10v3-direct
     status: proposed
-    summary: 'jnt.shoulder.axis1-pitch: 1 x AK10-9 V3.0 KV60, direct drive; does not pass: Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
+    summary: 'jnt.shoulder.axis1-pitch: 1 x AK10-9 V3.0 KV60, direct drive; loads pass; room: does not fit: Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
     source: dg-012 data/shortlists/arm-shoulder-pitch-direct.yaml#pitch.ak10v3-direct
     hosts:
       seg.thorax:
@@ -214,18 +232,19 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.pitch-ake90-direct
     status: proposed
-    summary: 'jnt.shoulder.axis1-pitch: 1 x AKE90-8 KV35, direct drive; does not pass: Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
+    summary: 'jnt.shoulder.axis1-pitch: 1 x AKE90-8 KV35, direct drive; loads pass; room: does not fit: Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
     source: dg-012 data/shortlists/arm-shoulder-pitch-direct.yaml#pitch.ake90-direct
     hosts:
       seg.thorax:
         - {id: motor, name: AKE90-8 KV35, primitive: {type: cylinder, diameter: 107.5, length: 43.5}, count: 2, mass_kg: 1.4, confidence: known, source: dg-012 row thorax.pitch.ake90-direct.motor (arm-thorax.yaml; repo), zone: shoulder}
         - {id: driver, name: ODrive Pro, primitive: {type: box, half: [32.0, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: dg-012 row thorax.pitch.ake90-direct.driver (arm-thorax.yaml; fetch-summary)}
+        - {id: rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, count: 2, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.pitch.ake90-direct.rotor-encoder (arm-thorax.yaml; repo), zone: shoulder}
         - {id: mount, name: Motor mount plate, primitive: {type: cylinder, diameter: 107.5, length: 6}, count: 2, mass_kg: 0.0882, confidence: estimate, source: dg-012 row thorax.pitch.ake90-direct.mount (arm-thorax.yaml; estimate), zone: shoulder}
       seg.upper_arm: []
   - subject: jnt.shoulder
     id: sp.shoulder.roll-ake90-bowden
     status: proposed
-    summary: 'jnt.shoulder.axis2-roll: 1 x AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.shoulder.axis2-roll: 1 x AKE90-8 KV35, cable drive; loads pass; room: fits, checked'
     source: dg-012 data/shortlists/arm-shoulder-roll-chest-bowden.yaml#roll.ake90-bowden
     hosts:
       seg.thorax:
@@ -236,11 +255,12 @@ splits:
         - {id: mount, name: Motor mount plate, primitive: {type: cylinder, diameter: 107.5, length: 6}, count: 2, mass_kg: 0.0882, confidence: estimate, source: dg-012 row thorax.roll.ake90-bowden.mount (arm-thorax.yaml; estimate)}
         - {id: bearings, name: 'Ball bearing NSK 6901ZZ, 12 x 24 x 6 mm (Cr 3200 N, C0r 1460 N)', primitive: {type: cylinder, diameter: 24, length: 6}, count: 2, mass_kg: 0.01, confidence: estimate, source: dg-012 row thorax.roll.ake90-bowden.bearings (arm-thorax.yaml; fetch-summary)}
         - {id: driver, name: ODrive Pro, primitive: {type: box, half: [32.0, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: dg-012 row thorax.roll.ake90-bowden.driver (arm-thorax.yaml; fetch-summary)}
+        - {id: rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, count: 2, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.roll.ake90-bowden.rotor-encoder (arm-thorax.yaml; repo)}
       seg.upper_arm: []
   - subject: jnt.shoulder
     id: sp.shoulder.roll-ak60-39-bowden
     status: proposed
-    summary: 'jnt.shoulder.axis2-roll: 1 x AK60-39 V3.0 KV80, cable drive; loads pass'
+    summary: 'jnt.shoulder.axis2-roll: 1 x AK60-39 V3.0 KV80, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/arm-shoulder-roll-chest-bowden.yaml#roll.ak60-39-bowden
     hosts:
       seg.thorax:
@@ -254,7 +274,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.roll-akh70-16-bowden
     status: proposed
-    summary: 'jnt.shoulder.axis2-roll: 1 x AKH70-16 V1.0 KV41, cable drive; does not pass: speed_over_required_set 1.027 (3 % over)'
+    summary: 'jnt.shoulder.axis2-roll: 1 x AKH70-16 V1.0 KV41, cable drive; loads do not pass: speed_over_required_set 1.027 (3 % over); room: not placed'
     source: dg-012 data/shortlists/arm-shoulder-roll-chest-bowden.yaml#roll.akh70-16-bowden
     hosts:
       seg.thorax:
@@ -268,7 +288,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.roll-k044100-screw
     status: proposed
-    summary: 'jnt.shoulder.axis2-roll: 1 x K044100-7Y on 48 V (speed derived), screw drive; loads pass'
+    summary: 'jnt.shoulder.axis2-roll: 1 x K044100-7Y on 48 V (speed derived), screw drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/arm-shoulder-roll-screw.yaml#roll.k044100-screw
     hosts:
       seg.thorax:
@@ -282,7 +302,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.roll-ri60-screw
     status: proposed
-    summary: 'jnt.shoulder.axis2-roll: 1 x RI60 KV120, screw drive; does not pass: speed_over_required_set 1.0292 (3 % over)'
+    summary: 'jnt.shoulder.axis2-roll: 1 x RI60 KV120, screw drive; loads do not pass: speed_over_required_set 1.0292 (3 % over); room: not placed'
     source: dg-012 data/shortlists/arm-shoulder-roll-screw.yaml#roll.ri60-screw
     hosts:
       seg.thorax:
@@ -296,7 +316,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.roll-ro60-screw
     status: proposed
-    summary: 'jnt.shoulder.axis2-roll: 1 x RO60 KV115, screw drive; loads pass'
+    summary: 'jnt.shoulder.axis2-roll: 1 x RO60 KV115, screw drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/arm-shoulder-roll-screw.yaml#roll.ro60-screw
     hosts:
       seg.thorax:
@@ -310,7 +330,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.yaw-ri30-gp32
     status: proposed
-    summary: 'jnt.shoulder.axis3-yaw: 1 x RI30 KV260 (24 V rating), gear drive; does not pass: speed_over_required_set 1.0366 (4 % over)'
+    summary: 'jnt.shoulder.axis3-yaw: 1 x RI30 KV260 (24 V rating), gear drive; loads do not pass: speed_over_required_set 1.0366 (4 % over); room: fits, checked'
     source: dg-012 data/shortlists/arm-shoulder-yaw.yaml#yaw.ri30-gp32
     hosts:
       seg.thorax: []
@@ -324,7 +344,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.yaw-k032100-gp32
     status: proposed
-    summary: 'jnt.shoulder.axis3-yaw: 1 x K032100-7Y on 48 V (speed derived), gear drive; does not pass: Does not fit with its brake: 127.6 mm long against 106.06 mm of 38 mm room, 21.5 mm over.'
+    summary: 'jnt.shoulder.axis3-yaw: 1 x K032100-7Y on 48 V (speed derived), gear drive; loads pass; room: does not fit: Does not fit with its brake: 127.6 mm long against 106.06 mm of 38 mm room, 21.5 mm over.'
     source: dg-012 data/shortlists/arm-shoulder-yaw.yaml#yaw.k032100-gp32
     hosts:
       seg.thorax: []
@@ -338,7 +358,7 @@ splits:
   - subject: jnt.shoulder
     id: sp.shoulder.yaw-ak45-36
     status: proposed
-    summary: 'jnt.shoulder.axis3-yaw: 1 x AK45-36 V3.0 KV80 (24 V), direct drive; does not pass: envelope: faster than the motor''s no-load speed; tail: faster than the motor''s no-load speed; speed_over_required_set 2.4275 (143 % over); Does not fit: 55 mm across against 44 mm.'
+    summary: 'jnt.shoulder.axis3-yaw: 1 x AK45-36 V3.0 KV80 (24 V), direct drive; loads do not pass: envelope: faster than the motor''s no-load speed; tail: faster than the motor''s no-load speed; speed_over_required_set 2.4275 (143 % over); room: does not fit: Does not fit: 55 mm across against 44 mm.'
     source: dg-012 data/shortlists/arm-shoulder-yaw.yaml#yaw.ak45-36
     hosts:
       seg.thorax: []
@@ -348,7 +368,7 @@ splits:
   - subject: jnt.ankle
     id: sp.ankle.ankle-ro60x3
     status: proposed
-    summary: 'jnt.ankle.pf: 3 x CubeMars RO60 KV115 lite, screw drive; loads pass'
+    summary: 'jnt.ankle.pf: 3 x CubeMars RO60 KV115 lite, screw drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/leg-ankle.yaml#ankle.ro60x3
     hosts:
       seg.shank:
@@ -366,7 +386,7 @@ splits:
   - subject: jnt.ankle
     id: sp.ankle.ankle-ro60x4
     status: proposed
-    summary: 'jnt.ankle.pf: 4 x CubeMars RO60 KV115 lite, screw drive; loads pass'
+    summary: 'jnt.ankle.pf: 4 x CubeMars RO60 KV115 lite, screw drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/leg-ankle.yaml#ankle.ro60x4
     hosts:
       seg.shank:
@@ -384,7 +404,7 @@ splits:
   - subject: jnt.hip
     id: sp.hip.hip1-ake90-cable
     status: proposed
-    summary: 'jnt.hip.axis1: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.hip.axis1: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/leg-hip-axis1.yaml#hip1.ake90-cable
     hosts:
       seg.pelvis:
@@ -400,7 +420,7 @@ splits:
   - subject: jnt.hip
     id: sp.hip.hip1-2xake90-cable
     status: proposed
-    summary: 'jnt.hip.axis1: 2 x CubeMars AKE90-8 KV35, cable drive; does not pass: Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg'
+    summary: 'jnt.hip.axis1: 2 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: does not fit: Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg'
     source: dg-012 data/shortlists/leg-hip-axis1.yaml#hip1.2xake90-cable
     hosts:
       seg.pelvis:
@@ -416,7 +436,7 @@ splits:
   - subject: jnt.hip
     id: sp.hip.hip2-ake90-cable
     status: proposed
-    summary: 'jnt.hip.axis2: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.hip.axis2: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/leg-hip-axis2.yaml#hip2.ake90-cable
     hosts:
       seg.pelvis: []
@@ -432,7 +452,7 @@ splits:
   - subject: jnt.hip
     id: sp.hip.hip2-ake90-cable-turn15
     status: proposed
-    summary: 'jnt.hip.axis2: 1 x CubeMars AKE90-8 KV35, cable drive; does not pass: Loads close (0.8077); it exists only beside the two-unit axis 1, which is 4.4 mm short of room'
+    summary: 'jnt.hip.axis2: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: does not fit: Loads close (0.8077); it exists only beside the two-unit axis 1, which is 4.4 mm short of room'
     source: dg-012 data/shortlists/leg-hip-axis2.yaml#hip2.ake90-cable-turn15
     hosts:
       seg.pelvis: []
@@ -448,7 +468,7 @@ splits:
   - subject: jnt.hip
     id: sp.hip.hiprot-ake90-cable3
     status: proposed
-    summary: 'jnt.hip.rotation: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.hip.rotation: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/leg-hip-rotation.yaml#hiprot.ake90-cable3
     hosts:
       seg.pelvis: []
@@ -466,7 +486,7 @@ splits:
   - subject: jnt.hip
     id: sp.hip.hiprot-ake90-ple080
     status: proposed
-    summary: 'jnt.hip.rotation: 1 x CubeMars AKE90-8 KV35, gear drive; does not pass: Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor''s top (172 mm down): 50 mm over. 3.75 kg with driver'
+    summary: 'jnt.hip.rotation: 1 x CubeMars AKE90-8 KV35, gear drive; loads pass; room: does not fit: Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor''s top (172 mm down): 50 mm over. 3.75 kg with driver'
     source: dg-012 data/shortlists/leg-hip-rotation.yaml#hiprot.ake90-ple080
     hosts:
       seg.pelvis: []
@@ -474,11 +494,12 @@ splits:
         - {id: motor, name: 'Hip rotation unit, CubeMars AKE90-8 KV35', primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: dg-012 row thigh.hiprotple.motor (leg-thigh.yaml; repo)}
         - {id: gearbox, name: 'Neugart PLE080 planetary, 4:1', primitive: {type: cylinder, diameter: 80.0, length: 133.5}, mass_kg: 2.15, confidence: estimate, source: dg-012 row thigh.hiprotple.gearbox (leg-thigh.yaml; fetch-summary)}
         - {id: driver, name: 'Driver board, ODrive Pro with case and spreader', primitive: {type: box, half: [32.0, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: dg-012 row thigh.hiprotple.driver (leg-thigh.yaml; fetch-summary)}
+        - {id: rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.002, mass_kg: 0.003, confidence: estimate, source: dg-012 row thigh.hiprotple.rotor-encoder (leg-thigh.yaml; repo)}
         - {id: mount, name: 'Adapter ring, unit to gearbox, and gearbox flange', volume_l: 0.068, mass_kg: 0.2, confidence: estimate, source: dg-012 row thigh.hiprotple.mount (leg-thigh.yaml; estimate)}
   - subject: jnt.hip
     id: sp.hip.hiprot-ak10v3-cable6
     status: proposed
-    summary: 'jnt.hip.rotation: 1 x CubeMars AK10-9 V3.0 KV60, cable drive; does not pass: The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over'
+    summary: 'jnt.hip.rotation: 1 x CubeMars AK10-9 V3.0 KV60, cable drive; loads pass; room: does not fit: The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over'
     source: dg-012 data/shortlists/leg-hip-rotation.yaml#hiprot.ak10v3-cable6
     hosts:
       seg.pelvis: []
@@ -492,7 +513,7 @@ splits:
   - subject: jnt.knee
     id: sp.knee.knee-ri85-screw4
     status: proposed
-    summary: 'jnt.knee: 1 x CubeMars RI85-PH KV85, screw drive; loads pass'
+    summary: 'jnt.knee: 1 x CubeMars RI85-PH KV85, screw drive; loads pass; room: fits, checked'
     source: dg-012 data/shortlists/leg-knee.yaml#knee.ri85-screw4
     hosts:
       seg.thigh:
@@ -511,7 +532,7 @@ splits:
   - subject: jnt.knee
     id: sp.knee.knee-ri85-screw5
     status: proposed
-    summary: 'jnt.knee: 1 x CubeMars RI85-PH KV85, screw drive; loads pass'
+    summary: 'jnt.knee: 1 x CubeMars RI85-PH KV85, screw drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/leg-knee.yaml#knee.ri85-screw5
     hosts:
       seg.thigh:
@@ -530,7 +551,7 @@ splits:
   - subject: jnt.knee
     id: sp.knee.knee-ake90-rod
     status: proposed
-    summary: 'jnt.knee: 1 x CubeMars AKE90-8 KV35, mixed drive; does not pass: Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)'
+    summary: 'jnt.knee: 1 x CubeMars AKE90-8 KV35, mixed drive; loads do not pass: Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over); room: not placed'
     source: dg-012 data/shortlists/leg-knee.yaml#knee.ake90-rod
     hosts:
       seg.thigh:
@@ -544,7 +565,7 @@ splits:
   - subject: sys.spine
     id: sp.spine.spine-fe-ro100-csg32
     status: proposed
-    summary: 'jnt.spine.fe: 1 x CubeMars RO100 KV55 lite, gear drive; loads pass'
+    summary: 'jnt.spine.fe: 1 x CubeMars RO100 KV55 lite, gear drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-fe.yaml#spine-fe.ro100-csg32
     hosts:
       seg.pelvis:
@@ -556,7 +577,7 @@ splits:
   - subject: sys.spine
     id: sp.spine.spine-fe-ake90-cable5
     status: proposed
-    summary: 'jnt.spine.fe: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.spine.fe: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-fe.yaml#spine-fe.ake90-cable5
     hosts:
       seg.pelvis:
@@ -564,11 +585,12 @@ splits:
         - {id: fe-b-stage-wheel, name: 'Cable stage output wheel, 212 mm', primitive: {type: cylinder, diameter: 212.0, length: 24}, mass_kg: 1.372, confidence: estimate, source: dg-012 row pelvis.fe-b-stage-wheel (trunk-pelvis.yaml; derived)}
         - {id: fe-b-stage-drum, name: 'Cable stage drum, 44 mm, its two support bearings inside', primitive: {type: cylinder, diameter: 44.0, length: 24}, mass_kg: 0.099, confidence: estimate, source: dg-012 row pelvis.fe-b-stage-drum (trunk-pelvis.yaml; derived)}
         - {id: fe-b-driver, name: ODrive Pro driver board with heat spreader, primitive: {type: box, half: [32.0, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: dg-012 row pelvis.fe-b-driver (trunk-pelvis.yaml; fetch-summary)}
+        - {id: fe-b-rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: dg-012 row pelvis.fe-b-rotor-encoder (trunk-pelvis.yaml; repo)}
         - {id: fe-b-mount, name: 'Mount: two 6 mm aluminium plates', primitive: {type: cylinder, diameter: 117.5, length: 12}, mass_kg: 0.176, confidence: estimate, source: dg-012 row pelvis.fe-b-mount (trunk-pelvis.yaml; derived)}
   - subject: sys.spine
     id: sp.spine.spine-fe-2xake90-cable2-6
     status: proposed
-    summary: 'jnt.spine.fe: 2 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.spine.fe: 2 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-fe.yaml#spine-fe.2xake90-cable2.6
     hosts:
       seg.pelvis:
@@ -576,11 +598,12 @@ splits:
         - {id: fe-c-stage-wheel, name: 'Cable stage output wheel, 118.4 mm', primitive: {type: cylinder, diameter: 118.4, length: 24}, mass_kg: 0.428, confidence: estimate, source: dg-012 row pelvis.fe-c-stage-wheel (trunk-pelvis.yaml; derived)}
         - {id: fe-c-stage-drum, name: 'Cable stage drum, 48 mm, its two support bearings inside', primitive: {type: cylinder, diameter: 48.0, length: 24}, count: 2, mass_kg: 0.117, confidence: estimate, source: dg-012 row pelvis.fe-c-stage-drum (trunk-pelvis.yaml; derived)}
         - {id: fe-c-driver, name: ODrive Pro driver board with heat spreader, primitive: {type: box, half: [32.0, 25.5, 8.75]}, count: 2, mass_kg: 0.14, confidence: estimate, source: dg-012 row pelvis.fe-c-driver (trunk-pelvis.yaml; fetch-summary)}
+        - {id: fe-c-rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, count: 2, mass_kg: 0.003, confidence: estimate, source: dg-012 row pelvis.fe-c-rotor-encoder (trunk-pelvis.yaml; repo)}
         - {id: fe-c-mount, name: 'Mount: two 6 mm aluminium plates', primitive: {type: cylinder, diameter: 117.5, length: 12}, count: 2, mass_kg: 0.176, confidence: estimate, source: dg-012 row pelvis.fe-c-mount (trunk-pelvis.yaml; derived)}
   - subject: sys.spine
     id: sp.spine.spine-lat-ro100-csg25
     status: proposed
-    summary: 'jnt.spine.lat: 1 x CubeMars RO100 KV55 lite, gear drive; loads pass'
+    summary: 'jnt.spine.lat: 1 x CubeMars RO100 KV55 lite, gear drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-lat.yaml#spine-lat.ro100-csg25
     hosts:
       seg.pelvis:
@@ -592,7 +615,7 @@ splits:
   - subject: sys.spine
     id: sp.spine.spine-lat-ak80-64-cable4
     status: proposed
-    summary: 'jnt.spine.lat: 1 x CubeMars AK80-64 KV80, cable drive; loads pass'
+    summary: 'jnt.spine.lat: 1 x CubeMars AK80-64 KV80, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-lat.yaml#spine-lat.ak80-64-cable4
     hosts:
       seg.pelvis:
@@ -603,7 +626,7 @@ splits:
   - subject: sys.spine
     id: sp.spine.spine-lat-ake90-cable5
     status: proposed
-    summary: 'jnt.spine.lat: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.spine.lat: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-lat.yaml#spine-lat.ake90-cable5
     hosts:
       seg.pelvis:
@@ -611,11 +634,12 @@ splits:
         - {id: lat-c-stage-wheel, name: 'Cable stage output wheel, 204 mm', primitive: {type: cylinder, diameter: 204.0, length: 16}, mass_kg: 0.847, confidence: estimate, source: dg-012 row pelvis.lat-c-stage-wheel (trunk-pelvis.yaml; derived)}
         - {id: lat-c-stage-drum, name: 'Cable stage drum, 44 mm, its two support bearings inside', primitive: {type: cylinder, diameter: 44.0, length: 16}, mass_kg: 0.066, confidence: estimate, source: dg-012 row pelvis.lat-c-stage-drum (trunk-pelvis.yaml; derived)}
         - {id: lat-c-driver, name: ODrive Pro driver board with heat spreader, primitive: {type: box, half: [32.0, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: dg-012 row pelvis.lat-c-driver (trunk-pelvis.yaml; fetch-summary)}
+        - {id: lat-c-rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: dg-012 row pelvis.lat-c-rotor-encoder (trunk-pelvis.yaml; repo)}
         - {id: lat-c-mount, name: 'Mount: two 6 mm aluminium plates', primitive: {type: cylinder, diameter: 117.5, length: 12}, mass_kg: 0.176, confidence: estimate, source: dg-012 row pelvis.lat-c-mount (trunk-pelvis.yaml; derived)}
   - subject: sys.spine
     id: sp.spine.spine-twist-ak60-39-cable2-8
     status: proposed
-    summary: 'jnt.spine.twist: 1 x CubeMars AK60-39 V3.0 KV80, cable drive; loads pass'
+    summary: 'jnt.spine.twist: 1 x CubeMars AK60-39 V3.0 KV80, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-twist.yaml#spine-twist.ak60-39-cable2.8
     hosts:
       seg.thorax:
@@ -626,7 +650,7 @@ splits:
   - subject: sys.spine
     id: sp.spine.spine-twist-ak80-64-cable2
     status: proposed
-    summary: 'jnt.spine.twist: 1 x CubeMars AK80-64 KV80, cable drive; loads pass'
+    summary: 'jnt.spine.twist: 1 x CubeMars AK80-64 KV80, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-twist.yaml#spine-twist.ak80-64-cable2
     hosts:
       seg.thorax:
@@ -636,13 +660,14 @@ splits:
   - subject: sys.spine
     id: sp.spine.spine-twist-ake90-cable1-25
     status: proposed
-    summary: 'jnt.spine.twist: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass'
+    summary: 'jnt.spine.twist: 1 x CubeMars AKE90-8 KV35, cable drive; loads pass; room: not placed'
     source: dg-012 data/shortlists/trunk-spine-twist.yaml#spine-twist.ake90-cable1.25
     hosts:
       seg.thorax:
         - {id: twist-c-motor, name: CubeMars AKE90-8 KV35, primitive: {type: cylinder, diameter: 107.5, length: 43.5}, mass_kg: 1.4, confidence: known, source: dg-012 row thorax.twist-c-motor (trunk-thorax.yaml; repo)}
         - {id: twist-c-drum, name: 'Drum, 84 mm across, and conduits', primitive: {type: cylinder, diameter: 84, length: 12}, mass_kg: 0.2, confidence: estimate, source: dg-012 row thorax.twist-c-drum (trunk-thorax.yaml; estimate)}
         - {id: twist-c-driver, name: ODrive Pro driver board with heat spreader, primitive: {type: box, half: [32.0, 25.5, 8.75]}, mass_kg: 0.14, confidence: estimate, source: dg-012 row thorax.twist-c-driver (trunk-thorax.yaml; fetch-summary)}
+        - {id: twist-c-rotor-encoder, name: 'Rotor angle chip, magnet and board', volume_l: 0.0015, mass_kg: 0.003, confidence: estimate, source: dg-012 row thorax.twist-c-rotor-encoder (trunk-thorax.yaml; repo)}
         - {id: twist-c-mount, name: 'Mount: two 6 mm aluminium plates', primitive: {type: cylinder, diameter: 117.5, length: 12}, mass_kg: 0.176, confidence: estimate, source: dg-012 row thorax.twist-c-mount (trunk-thorax.yaml; derived)}
   - subject: sys.battery
     id: sp.battery.battery-470
@@ -707,6 +732,12 @@ changes:
     source_rows:
       - thorax.comms-hub
       - thorax.imu
+  - tenant: bodyplan/allowances.yaml#seg.abdomen/waist-link
+    segment: seg.abdomen
+    old: {volume_l: 0.3, mass_kg: 0.5}
+    new: {volume_l: 0.2498, mass_kg: 0.2641}
+    source_rows:
+      - abdomen.struct-waist-link
   - tenant: bodyplan/allowances.yaml#seg.abdomen/harness
     segment: seg.abdomen
     old: {volume_l: 0.1, mass_kg: 0.2}
@@ -723,6 +754,12 @@ changes:
       - abdomen.fuses
       - abdomen.dcdc-24v
       - abdomen.brake-resistor
+  - tenant: bodyplan/allowances.yaml#seg.pelvis/torque-box
+    segment: seg.pelvis
+    old: {volume_l: 0.8, mass_kg: 1.5}
+    new: {volume_l: 0.6322, mass_kg: 0.2726}
+    source_rows:
+      - pelvis.struct-frame
   - tenant: bodyplan/allowances.yaml#seg.pelvis/harness
     segment: seg.pelvis
     old: {volume_l: 0.05, mass_kg: 0.1}
@@ -1020,24 +1057,26 @@ changes:
     per: axis
     choice: forward-back b, one AKE90-8
     old: {volume_l: 0.5185, mass_kg: 1.4}
-    new: {volume_l: 1.4657, mass_kg: 3.187}
+    new: {volume_l: 1.4672, mass_kg: 3.19}
     source_rows:
       - pelvis.fe-b-motor
       - pelvis.fe-b-stage-wheel
       - pelvis.fe-b-stage-drum
       - pelvis.fe-b-driver
+      - pelvis.fe-b-rotor-encoder
       - pelvis.fe-b-mount
   - tenant: bodyplan/splits/sys.spine.yaml#sp.spine.all-pelvis/spine-actuator
     segment: seg.pelvis
     per: axis
     choice: forward-back c, two AKE90-8
     old: {volume_l: 0.5185, mass_kg: 1.4}
-    new: {volume_l: 1.5152, mass_kg: 4.094}
+    new: {volume_l: 1.5182, mass_kg: 4.1}
     source_rows:
       - pelvis.fe-c-motor
       - pelvis.fe-c-stage-wheel
       - pelvis.fe-c-stage-drum
       - pelvis.fe-c-driver
+      - pelvis.fe-c-rotor-encoder
       - pelvis.fe-c-mount
   - tenant: bodyplan/splits/sys.spine.yaml#sp.spine.all-pelvis/spine-actuator
     segment: seg.pelvis
@@ -1067,12 +1106,13 @@ changes:
     per: axis
     choice: side c, AKE90-8
     old: {volume_l: 0.5185, mass_kg: 1.4}
-    new: {volume_l: 1.1293, mass_kg: 2.629}
+    new: {volume_l: 1.1308, mass_kg: 2.632}
     source_rows:
       - pelvis.lat-c-motor
       - pelvis.lat-c-stage-wheel
       - pelvis.lat-c-stage-drum
       - pelvis.lat-c-driver
+      - pelvis.lat-c-rotor-encoder
       - pelvis.lat-c-mount
   - tenant: bodyplan/splits/sys.spine.yaml#sp.spine.all-pelvis/spine-actuator
     segment: seg.pelvis
@@ -1102,21 +1142,15 @@ changes:
     per: axis
     choice: twist c, AKE90-8
     old: {volume_l: 0.5185, mass_kg: 1.4}
-    new: {volume_l: 0.6486, mass_kg: 1.916}
+    new: {volume_l: 0.6501, mass_kg: 1.919}
     source_rows:
       - thorax.twist-c-motor
       - thorax.twist-c-drum
       - thorax.twist-c-driver
+      - thorax.twist-c-rotor-encoder
       - thorax.twist-c-mount
     note: some of the new rows sit in seg.thorax
-waiting:
-  - tenant: bodyplan/allowances.yaml#seg.abdomen/waist-link
-    waits_for:
-      - abdomen.waist-link*
-  - tenant: bodyplan/allowances.yaml#seg.pelvis/torque-box
-    waits_for:
-      - pelvis.frame*
-      - pelvis.torque-box*
+waiting: []
 left_out:
   - row: forearm.v2-wrist-finger-motors
     why: 'no size: nobody has sized wrist or finger drives (memo 110 finding 8); the forearm holds 0.426 l inside a 5 mm shell, 26 mm radius at the elbow end and 11 mm at the wrist'
@@ -1128,8 +1162,6 @@ left_out:
     why: 'no size: 0025 D6(e) asks for one per axis; no element, slip torque or place is chosen'
   - row: thorax.shoulder-overload-bypass
     why: 'no size: 0025 indicates a spherical contact round the joint ball but does not decide it; 30 kN'
-  - row: thorax.shoulder-encoders
-    why: 'counted twice: the trunk row''s 9 already hold the 6 shoulder chips (thorax.joint-encoders)'
   - row: thorax.shoulder-ball-socket
     why: 'no size: parked: no geometry, cable count or load map exists for it'
   - row: upper_arm.elbow-extension-stop
@@ -1138,7 +1170,3 @@ left_out:
     why: 'no size: No spring rate, range or stop load is set (record 0016 D1 leaves them open), and the only moment (47 N m p95, 113 N m peak) is unverified'
   - row: foot.toe-hinge
     why: 'no size: Stiffness is an open sweep (0.1 to 0.7 N m/deg) and damping has no source (decisions/0001)'
-  - row: foot.frame
-    why: 'no size: Waits on the structure script''s foot section and on the side-tilt and toe hinges'
-  - row: pelvis.hip-encoders
-    why: 'counted twice: the trunk row''s 9 already hold the 6 hip rings (pelvis.joint-encoders)'

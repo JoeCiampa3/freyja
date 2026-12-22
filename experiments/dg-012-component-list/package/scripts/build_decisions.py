@@ -57,7 +57,7 @@ class Book:
         return [o for f, _, o in self.opts if f == stem + ".yaml"]
 
     def option_case(self, o):
-        """The option's own rows per segment; the check ties them to the scorer's whole set (the twist sets add one common row)."""
+        """The option's own rows per segment; the check ties them to the scorer's whole set."""
         own = self.option_rows(o["id"])
         extra = [self.by[i] for v in o["set"].values() if isinstance(v, list) for i in v if self.by[i].get("option_of") != o["id"]]
         s = self.score[o["id"]]
@@ -104,7 +104,7 @@ def main():
     k = Book()
     R = k.by
     ids = lambda rs: [r["id"] for r in rs]
-    live = lambda os: {o["id"] for o in os if o["passes"]}
+    live = lambda os: {o["id"] for o in os if b.usable(o)}
 
     # 1 neck
     os = k.file_options("arm-neck")
@@ -147,7 +147,7 @@ def main():
             for w in k.file_options(q):
                 n = f"{c}: {o['id']} + {w['id']}"
                 cases[n] = add(k.option_case(o), k.option_case(w))
-                if o["passes"] and w["passes"]: ok.add(n)
+                if b.usable(o) and b.usable(w): ok.add(n)
     k.decide("shoulder", "Shoulder concept: pitch and roll from the chest, or on the joint", cases, ok, rs,
              ["thorax.shoulder-torque-limiters", "thorax.shoulder-overload-bypass", "thorax.shoulder-ball-socket", "thorax.shoulder-gimbal", "thorax.clavicle-fall-sweep", "thorax.harness"],
              "Picking the chest cables drops six of twelve options; picking the joint drops the other six, but today no forward-and-back motor fits on the joint.",
@@ -180,7 +180,7 @@ def main():
     both = {f"{x} + {y}": add(fe[x], lat[y]) for x in fe for y in lat}
     fo, lo = k.file_options("trunk-spine-fe"), k.file_options("trunk-spine-lat")
     rs = [i for o in fo + lo for i in ids(k.option_rows(o["id"]))] + ["pelvis.spine-fe-bearings", "pelvis.spine-lat-guides"]
-    k.decide("spine-bend", "Spine bends: motor and gear on the shaft, or a motor with a cable stage", both, {f"{x['id']} + {y['id']}" for x in fo for y in lo if x["passes"] and y["passes"]}, rs,
+    k.decide("spine-bend", "Spine bends: motor and gear on the shaft, or a motor with a cable stage", both, {f"{x['id']} + {y['id']}" for x in fo for y in lo if b.usable(x) and b.usable(y)}, rs,
              ["pelvis.spine-fe-shaft", "pelvis.spine-lat-shaft", "pelvis.spine-lat-bearings", "pelvis.spine-hubs"],
              "Gears on the shaft remove the 118 to 212 mm cable wheels and let the shaft bearings and guide pulleys shrink; cable stages remove two gear units with no price or seller on record.",
              "Counts what changes with the form: small shaft bearings and light guide pulleys with the drive on the shaft, large ones with a stage. The two shaft-driven sets count the motor kit's volume twice (0.26 l each).")
@@ -211,7 +211,7 @@ def main():
             lo_ = add(lo_, {r["segment"]: (n * min(x[1] for x in t), n * min(x[2] for x in t))})
             hi = add(hi, {r["segment"]: (n * max(x[1] for x in t), n * max(x[2] for x in t))})
         k.decide("bones", "Bone arrangement: what each bone houses and is made of", {"smallest of every row": lo_, "largest of every row": hi}, None, ids(bones),
-                 ["foot.frame", "upper_arm.elbow-extension-stop", "thorax.shoulder-overload-bypass"],
+                 ["foot.struct-frame", "upper_arm.elbow-extension-stop", "thorax.shoulder-overload-bypass"],
                  "Choosing the arrangement turns each bone's range into one size.", "Smallest volume and smallest mass of a row can come from different arrangements, so this is an upper value of the spread.")
     else:
         k.out.append(dict(key="bones", decision="Bone arrangement: what each bone houses and is made of", waiting="no struct-*.yaml rows with a range yet"))
@@ -223,7 +223,7 @@ def main():
     ref = {}
     for f, _, o in k.opts:  # the smallest option of each shortlist file that passes, or the smallest of all where none does; one file per joint axis
         if f in ("arm-shoulder-pitch-direct.yaml", "arm-shoulder-roll-screw.yaml", "arm-neck.yaml"): continue
-        key = (not o["passes"], k.score[o["id"]]["set_volume_l"])
+        key = (not b.usable(o), k.score[o["id"]]["set_volume_l"])
         if f not in ref or key < ref[f][0]: ref[f] = (key, o)
     x1 = boards["drv.moteus-x1"]
     small = (x1["box_mm"][0] * x1["box_mm"][1] * x1["box_mm"][2] / 1e6, x1["mass_g"] / 1000)

@@ -48,10 +48,10 @@ def tenant_map():
         (A, "seg.thorax", "frame", [("", ["thorax.frame"])]),
         (A, "seg.thorax", "back-fall-zone", [("", ["thorax.back-fall-zone"])]),
         (A, "seg.thorax", "catch-rig-hardpoint", [("", ["thorax.catch-rig-hardpoint"])]),
-        (A, "seg.abdomen", "waist-link", [("", ["abdomen.waist-link*"])]),
+        (A, "seg.abdomen", "waist-link", [("", ["abdomen.struct-waist-link"])]),
         (A, "seg.abdomen", "harness", [("", ["abdomen.harness"])]),
         (A, "seg.abdomen", "power-distribution", [("", ["abdomen.contactor", "abdomen.estop-relay", "abdomen.fuses", "abdomen.dcdc-24v", "abdomen.brake-resistor"])]),
-        (A, "seg.pelvis", "torque-box", [("", ["pelvis.frame*", "pelvis.torque-box*"])]),
+        (A, "seg.pelvis", "torque-box", [("", ["pelvis.struct-frame"])]),
         (A, "seg.pelvis", "fall-zones", [("", ["pelvis.fall-zones-buttock", "pelvis.fall-zones-hip"])]),
         (A, "seg.pelvis", "harness", [("", ["pelvis.harness"])]),
         (A, "seg.pelvis", "comms-imu", [("", ["pelvis.comms-hub", "pelvis.imu"])]),
@@ -146,7 +146,7 @@ def main():
         if subject is None: subject = ".".join(str(d["joint"]).split(".")[:2])
         own = [r for r in rows if r.get("option_of") == o["id"]]
         pre = {r["id"]: r["id"][:r["id"].rfind(".") + 1] for r in own}
-        verdict = "loads pass" if o["passes"] else f"does not pass: {o.get('miss')}"
+        verdict = ("loads pass" if o["passes"] else f"loads do not pass: {o.get('miss')}") + "; room: " + b.room(o)
         splits.append(split(f"sp.{subject.split('.')[1]}.{slug(o['id'])}", subject, f"{d['joint']}: {o['motor'].get('count', 1)} x {o['motor']['name']}, {o['drivetrain']['type']} drive; {verdict}",
                             f"dg-012 data/shortlists/{f}#{o['id']}", hosts, own, pre))
     cases = {}

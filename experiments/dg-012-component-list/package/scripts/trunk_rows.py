@@ -46,8 +46,8 @@ row("thorax", "shell-skin", "Shell and skin outside the inner volume", vol=0.0, 
 h = S["harness"]["thorax"]
 row("thorax", "harness", "Cable harness", vol=h["volume_l"], mass=h["mass_kg"], src=SZ + "harness/thorax/volume_l", kind="derived", obtain="in-house", har="yes", note=f"{h['runs']}; counted run by run with assumed lengths and 45 % fill. Harmonia carries 0.15 l and 0.3 kg")
 row("thorax", "comms-hub", "Two bus hubs (CAN FD, computer to buses)", shape=box(60, 40, 15), count=2, mass=0.03, src="estimate: a small four-channel CAN FD board with connectors; no board chosen", har="volume-only", note="Harmonia's comms-imu row is 0.05 l for hub and IMU together. Blocked on the bus choice: ODrive Pro speaks CAN FD, the CubeMars and maxon boards classic CAN at 1 Mbit/s")
-row("thorax", "joint-encoders", "Joint encoder, magnet and chip (MT6835): shoulders 3 a side, locked thoracic joint 3", vol=0.0015, count=9, mass=0.003, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)", kind="repo", loc="neighbour: each joint", har="no", depends_unreviewed=M9,
-    note="six of the nine sit at the shoulders: the arm list should not add them again. A board must be made or sourced; the chip was out of stock at the one seller read")
+row("thorax", "joint-encoders", "Joint encoder, magnet and chip (MT6835): locked thoracic joint, 3", vol=0.0015, count=3, mass=0.003, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)", kind="repo", loc="neighbour: each joint", har="no", depends_unreviewed=M9,
+    note="memo 139 counts nine in the chest; the other six, at the shoulders, are thorax.shoulder-encoders. A board must be made or sourced; the chip was out of stock at the one seller read")
 row("thorax", "sensor-reader", "Reader board for the locked joints' chips, to be made", vol=0.003, mass=0.004, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)", kind="repo", obtain="in-house", depends_unreviewed=M9, note="its outline is memo 139's estimate")
 row("thorax", "imu", "Chest motion sensor (Xsens MTi-3 on a small carrier)", shape=box(25, 25, 8), mass=0.006, src="estimate: 12 x 12 mm module (memo 139) on a carrier", har="volume-only", depends_unreviewed=M9, note="memo 139's recommended set has motion sensors in the belly and pelvis and NONE in the chest; Harmonia's comms-imu row assumes one here. Drop this row if set R stands")
 # computer, two cases
@@ -62,7 +62,7 @@ row("thorax", "compute-cooling", "Heat sink and 80 mm fan for the T5000's transf
 # ============================================================ belly
 row("abdomen", "spine-column-lumbar", "Spine column L2 to L5, vertebrae grown by the 10 mm route allowance", vol=0.6201, mass=0.22, src="data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen", kind="repo", status="settled", loc="skeleton", obtain="in-house", har="yes",
     range=[dict(assumes="10 mm route allowance", volume_l=0.6201, mass_kg=0.22), dict(assumes="5 mm (lever)", volume_l=0.4, mass_kg=0.22)], note="Joe chose the skeleton column 2026-12-12")
-row("abdomen", "spine-tendons", "Six 4 mm 7x19 steel tendons with swaged ends, T9 to S1", vol=S["spine"]["tendons"]["volume_l"], mass=S["spine"]["tendons"]["mass_kg"], src=SZ + "spine/tendons/volume_l", kind="derived", loc="neighbour: abdomen.spine-column-lumbar", har="volume-only", depends_unreviewed=M7, note="run inside the column's route allowance, so the volume is already counted there; length 550 mm each is my estimate. Harmonia's 0.5 l spine-drivetrain row (chest or pelvis) is the only thing that stands for them")
+row("abdomen", "spine-tendons", "Six 4 mm 7x19 steel tendons with swaged ends, T9 to S1", vol=0.0, mass=S["spine"]["tendons"]["mass_kg"], src=SZ + "spine/tendons/mass_kg", kind="derived", loc="neighbour: abdomen.spine-column-lumbar", har="volume-only", depends_unreviewed=M7, note=f"volume 0: their room is the route allowance of abdomen.spine-column-lumbar, already counted there (the tendons themselves are {S['spine']['tendons']['volume_l']:.3f} l); mass kept. Length 550 mm each is my estimate. Harmonia's 0.5 l spine-drivetrain row (chest or pelvis) is the only thing that stands for them")
 row("abdomen", "lower-ribs", "Lower ribs and costal margin below the TJC plane", vol=0.01, mass=0.02, src="data/skeleton/ribcage_fit.json#/fits/wide/volumes/abdomen (ribs_t0_l + cartilage_t0_l = 0.0110)", kind="repo", status="settled", loc="skeleton", obtain="in-house", har="yes", note="Joe chose bone size 2026-12-11")
 row("abdomen", "shell-skin", "Shell and skin outside the inner volume", vol=0.0, mass=0.4, src=A + "seg.abdomen/shell-skin", loc="skeleton", obtain="in-house", har="yes")
 h = S["harness"]["abdomen"]
@@ -92,8 +92,8 @@ row("pelvis", "fall-zones-hip", "Hip side fall pads", shape=box(58.7, 29, 58.7),
 row("pelvis", "shell-skin", "Shell and skin outside the inner volume", vol=0.0, mass=0.6, src=A + "seg.pelvis/shell-skin", loc="skeleton", obtain="in-house", har="yes")
 row("pelvis", "harness", "Cable harness", vol=h["volume_l"], mass=h["mass_kg"], src=SZ + "harness/pelvis/volume_l", kind="derived", obtain="in-house", har="yes", note=f"{h['runs']}. Harmonia: 0.05 l and 0.1 kg, so a third of this count")
 row("pelvis", "comms-hub", "Bus hub (CAN FD)", shape=box(60, 40, 15), mass=0.03, src="estimate: as thorax.comms-hub", har="volume-only", note="Harmonia's comms-imu row: 0.05 l")
-row("pelvis", "joint-encoders", "Joint ring encoder (RLS AksIM-2, 29 mm ring): hips 3 a side, lumbosacral joint 3", vol=0.003, count=9, mass=0.012, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)", kind="repo", loc="neighbour: each joint", depends_unreviewed=M9,
-    note="six of the nine belong to the hips: the leg list should not add them again. The lumbosacral three assume a single three-axis joint; the no-springs column has nine levels, so what they measure is open. USD 239 each; body size is memo 139's estimate")
+row("pelvis", "joint-encoders", "Joint ring encoder (RLS AksIM-2, 29 mm ring): lumbosacral joint, 3", vol=0.003, count=3, mass=0.012, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)", kind="repo", loc="neighbour: each joint", depends_unreviewed=M9,
+    note="memo 139 counts nine in the pelvis; the other six, at the hips, are pelvis.hip-encoders. The lumbosacral three assume a single three-axis joint; the no-springs column has nine levels, so what they measure is open. USD 239 each; body size is memo 139's estimate")
 row("pelvis", "imu", "Pelvis motion sensor (Xsens MTi-3)", vol=0.000373, mass=0.0006, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)", kind="repo", har="volume-only", depends_unreviewed=M9, note="bare module; a carrier adds about 5 ml (estimate)")
 # spine shaft hardware (memo 137), common to every bend option
 sp = S["spine"]; UP = "memo 137 claims "
@@ -124,6 +124,12 @@ def odrive(seg, oid, slug, n=1):
     return row(seg, slug, "ODrive Pro driver board with heat spreader", shape=box(64, 51, 17.5), count=n, mass=0.14, src=DRV, kind="fetch-summary", option_of=oid, depends_unreviewed=M7, note="data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A")
 
 
+def rotor(seg, oid, slug, n=1):
+    """The leg helper's rotor sensor row, copied: the AKE90-8 has none."""
+    return row(seg, slug, "Rotor angle chip, magnet and board", vol=0.0015, count=n, mass=0.003, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)", kind="repo", obtain="in-house",
+               option_of=oid, depends_unreviewed=M9, note="The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis")
+
+
 def mount(seg, oid, slug, key, n=1):
     m = S["mounts"][key]
     return row(seg, slug, "Mount: two 6 mm aluminium plates", shape=cyl(m["diameter"], 12), count=n, mass=m["mass_kg"], src=SZ + f"mounts/{key}/volume_l", kind="derived", obtain="in-house", option_of=oid, depends_unreviewed=M7, note="estimate scaled from the unit's diameter (+10 mm, half solid): not a design")
@@ -137,8 +143,8 @@ def cable(seg, oid, slug, key, n=1, extra=""):
     return [a, b]
 
 
-def option(oid, name, cat, n, dt, sets, ok, miss="", lever="", note="", obtain="buy-single"):
-    o = dict(id=oid, motor=dict(name=name, catalog=CAT + cat, count=n), drivetrain=dt, margins={k: dict(DUM) for k in ("envelope", "recurring_peak", "tail", "thermal", "life")}, set=sets, passes=ok, obtain=obtain, note=note)
+def option(oid, name, cat, n, dt, sets, ok, miss="", lever="", note="", obtain="buy-single", fit="nobody has checked the room"):
+    o = dict(id=oid, motor=dict(name=name, catalog=CAT + cat, count=n), drivetrain=dt, margins={k: dict(DUM) for k in ("envelope", "recurring_peak", "tail", "thermal", "life")}, set=sets, passes=ok, fit_state="not-placed", fit=fit, obtain=obtain, note=note)
     if miss: o.update(miss=miss, lever=lever)
     return o
 
@@ -157,11 +163,11 @@ fe = [option(B1, "CubeMars RO100 KV55 lite", "cubemars-ro100-kv55-lite.md", 1, d
              obtain="unknown", note="the only option with no play at the shaft (budget 2.2 arcmin). T_rep = T_mom for the kit (adr-0046); the stricter reading (T_rep = T_cont for a kit behind a gear) is in notes/trunk.md. No single-unit price of the gear was read"),
       option(B2, "CubeMars AKE90-8 KV35", "cubemars-ake90-8-kv35.md", 1, dict(type="cable", ratio=5.2, efficiency=0.95, parts="3.18 mm 7x19 steel, two cables a strand; efficiency memo 137 C20, four idlers, worst case"),
              dict(motor=[motor("pelvis", B2, "fe-b-motor", "CubeMars AKE90-8 KV35", 107.5, 43.5, 1.4, "cubemars-ake90-8-kv35.md")], drivetrain=cable("pelvis", B2, "fe-b-stage", "fe_ake90x1", extra="212 mm across: larger than any free place in the pelvis is likely to be"),
-                  driver=[odrive("pelvis", B2, "fe-b-driver")], mount=[mount("pelvis", B2, "fe-b-mount", "ake90")], bearings="none needed: beyond pelvis.spine-fe-bearings (sized for a stage's pull) and the drum's own"), True,
-             note="ratio window 4.9 to 8.35. Motor play alone 1.7 of the 2.2 arcmin budget"),
+                  driver=[odrive("pelvis", B2, "fe-b-driver"), rotor("pelvis", B2, "fe-b-rotor-encoder")], mount=[mount("pelvis", B2, "fe-b-mount", "ake90")], bearings="none needed: beyond pelvis.spine-fe-bearings (sized for a stage's pull) and the drum's own"), True,
+             fit="212 mm wheel, room not checked: the trunk helper expects no fit; no number in the package measures the pelvis against it", note="ratio window 4.9 to 8.35. Motor play alone 1.7 of the 2.2 arcmin budget"),
       option(B3, "CubeMars AKE90-8 KV35", "cubemars-ake90-8-kv35.md", 2, dict(type="cable", ratio=2.6, efficiency=0.95, parts="as above, one drum a motor on a common wheel"),
              dict(motor=[motor("pelvis", B3, "fe-c-motor", "CubeMars AKE90-8 KV35", 107.5, 43.5, 1.4, "cubemars-ake90-8-kv35.md", 2)], drivetrain=cable("pelvis", B3, "fe-c-stage", "fe_ake90x2", 2),
-                  driver=[odrive("pelvis", B3, "fe-c-driver", 2)], mount=[mount("pelvis", B3, "fe-c-mount", "ake90", 2)], bearings="none needed: as option b"), True,
+                  driver=[odrive("pelvis", B3, "fe-c-driver", 2), rotor("pelvis", B3, "fe-c-rotor-encoder", 2)], mount=[mount("pelvis", B3, "fe-c-mount", "ake90", 2)], bearings="none needed: as option b"), True,
              note="play 3.5 arcmin against the 2.2 budget unless the two motors are wound against each other")]
 L1, L2, L3 = "spine-lat.ro100-csg25", "spine-lat.ak80-64-cable4", "spine-lat.ake90-cable5"
 lat = [option(L1, "CubeMars RO100 KV55 lite", "cubemars-ro100-kv55-lite.md", 1, dict(type="gear", ratio=100, efficiency=0.70, parts="CSG-25-100-2UH strain wave unit on the shaft; efficiency an estimate"),
@@ -175,17 +181,18 @@ lat = [option(L1, "CubeMars RO100 KV55 lite", "cubemars-ro100-kv55-lite.md", 1, 
               note="lightest geared unit but one (AK60-39 V3 needs 8 to 9.75:1). Play 2.6 arcmin against 1.9"),
        option(L3, "CubeMars AKE90-8 KV35", "cubemars-ake90-8-kv35.md", 1, dict(type="cable", ratio=5.0, efficiency=0.95, parts="3.18 mm 7x19 steel, one cable a strand"),
               dict(motor=[motor("pelvis", L3, "lat-c-motor", "CubeMars AKE90-8 KV35", 107.5, 43.5, 1.4, "cubemars-ake90-8-kv35.md")], drivetrain=cable("pelvis", L3, "lat-c-stage", "lat_ake90"),
-                   driver=[odrive("pelvis", L3, "lat-c-driver")], mount=[mount("pelvis", L3, "lat-c-mount", "ake90")], bearings="none needed: as option b"), True, note="passes from 3.45:1; 5:1 is what brings the motor's play to 1.8 of the 1.9 arcmin budget, and makes the wheel 204 mm")]
+                   driver=[odrive("pelvis", L3, "lat-c-driver"), rotor("pelvis", L3, "lat-c-rotor-encoder")], mount=[mount("pelvis", L3, "lat-c-mount", "ake90")], bearings="none needed: as option b"), True, fit="204 mm wheel, room not checked: the trunk helper expects no fit; no number in the package measures the pelvis against it", note="passes from 3.45:1; 5:1 is what brings the motor's play to 1.8 of the 1.9 arcmin budget, and makes the wheel 204 mm")]
+SECT = "; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set"
 T1, T2, T3 = "spine-twist.ak60-39-cable2.8", "spine-twist.ak80-64-cable2", "spine-twist.ake90-cable1.25"
-tw = [option(T1, "CubeMars AK60-39 V3.0 KV80", "cubemars-ak60-39-v3-kv80.md", 1, dict(type="cable", ratio=2.7778, efficiency=0.72, parts="one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector"),
-             dict(motor=[motor("thorax", T1, "twist-a-motor", "CubeMars AK60-39 V3.0 KV80, driver built in", 79, 67, 0.75, "cubemars-ak60-39-v3-kv80.md")], drivetrain=["thorax.spine-twist-sector", row("thorax", "twist-a-drum", "Drum, 40 mm across", shape=cyl(40, 10), mass=sp["twist_ak60"]["drum"]["mass_kg"], src=SZ + "spine/twist_ak60/drum/volume_l", kind="derived", obtain="in-house", option_of=T1, depends_unreviewed=M7), row("thorax", "twist-a-conduit", "Two conduits with 2.38 mm cable, 200 mm", shape=box(200, 12, 6), mass=0.05, src="estimate: 6 mm conduit; memo 137's longest run is 434 mm at 90 deg of bend", option_of=T1, depends_unreviewed=M7)],
+tw = [option(T1, "CubeMars AK60-39 V3.0 KV80", "cubemars-ak60-39-v3-kv80.md", 1, dict(type="cable", ratio=2.7778, efficiency=0.72, parts="one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector" + SECT),
+             dict(motor=[motor("thorax", T1, "twist-a-motor", "CubeMars AK60-39 V3.0 KV80, driver built in", 79, 67, 0.75, "cubemars-ak60-39-v3-kv80.md")], drivetrain=[row("thorax", "twist-a-drum", "Drum, 40 mm across", shape=cyl(40, 10), mass=sp["twist_ak60"]["drum"]["mass_kg"], src=SZ + "spine/twist_ak60/drum/volume_l", kind="derived", obtain="in-house", option_of=T1, depends_unreviewed=M7), row("thorax", "twist-a-conduit", "Two conduits with 2.38 mm cable, 200 mm", shape=box(200, 12, 6), mass=0.05, src="estimate: 6 mm conduit; memo 137's longest run is 434 mm at 90 deg of bend", option_of=T1, depends_unreviewed=M7)],
                   driver="none needed: built in (52 V limit on the two CubeMars manuals read)", mount=[mount("thorax", T1, "twist-a-mount", "ak60")], bearings="none needed: the twist joint's own 6905 pair (dg-007)"), True, note="half the mass of today's stand-in and 0.33 l against 0.52 l"),
-      option(T2, "CubeMars AK80-64 KV80", "cubemars-ak80-64-kv80.md", 1, dict(type="cable", ratio=2.0, efficiency=0.72, parts="as above, 25 mm drum"),
-             dict(motor=[motor("thorax", T2, "twist-b-motor", "CubeMars AK80-64 KV80, driver built in", 98, 61.9, 0.85, "cubemars-ak80-64-kv80.md")], drivetrain=["thorax.spine-twist-sector", row("thorax", "twist-b-drum", "Drum, 54 mm across, and conduits", shape=cyl(54, 16), mass=0.11, src="estimate: trunk_sizes.json spine/twist_ak80/drum plus the 0.05 kg conduits", obtain="in-house", option_of=T2, depends_unreviewed=M7)],
+      option(T2, "CubeMars AK80-64 KV80", "cubemars-ak80-64-kv80.md", 1, dict(type="cable", ratio=2.0, efficiency=0.72, parts="as above, 25 mm drum" + SECT),
+             dict(motor=[motor("thorax", T2, "twist-b-motor", "CubeMars AK80-64 KV80, driver built in", 98, 61.9, 0.85, "cubemars-ak80-64-kv80.md")], drivetrain=[row("thorax", "twist-b-drum", "Drum, 54 mm across, and conduits", shape=cyl(54, 16), mass=0.11, src="estimate: trunk_sizes.json spine/twist_ak80/drum plus the 0.05 kg conduits", obtain="in-house", option_of=T2, depends_unreviewed=M7)],
                   driver="none needed: built in (as option a)", mount=[mount("thorax", T2, "twist-b-mount", "ak80")], bearings="none needed: as option a"), True),
-      option(T3, "CubeMars AKE90-8 KV35", "cubemars-ake90-8-kv35.md", 1, dict(type="cable", ratio=1.25, efficiency=0.72, parts="as above, 40 mm drum"),
-             dict(motor=[motor("thorax", T3, "twist-c-motor", "CubeMars AKE90-8 KV35", 107.5, 43.5, 1.4, "cubemars-ake90-8-kv35.md")], drivetrain=["thorax.spine-twist-sector", row("thorax", "twist-c-drum", "Drum, 84 mm across, and conduits", shape=cyl(84, 12), mass=0.2, src="estimate: trunk_sizes.json spine/twist_ake90/drum plus the 0.05 kg conduits", obtain="in-house", option_of=T3, depends_unreviewed=M7)],
-                  driver=[odrive("thorax", T3, "twist-c-driver")], mount=[mount("thorax", T3, "twist-c-mount", "ake90")], bearings="none needed: as option a"), True, note="the one twist option whose driver takes a full 13S pack; 43.5 mm long")]
+      option(T3, "CubeMars AKE90-8 KV35", "cubemars-ake90-8-kv35.md", 1, dict(type="cable", ratio=1.25, efficiency=0.72, parts="as above, 40 mm drum" + SECT),
+             dict(motor=[motor("thorax", T3, "twist-c-motor", "CubeMars AKE90-8 KV35", 107.5, 43.5, 1.4, "cubemars-ake90-8-kv35.md")], drivetrain=[row("thorax", "twist-c-drum", "Drum, 84 mm across, and conduits", shape=cyl(84, 12), mass=0.2, src="estimate: trunk_sizes.json spine/twist_ake90/drum plus the 0.05 kg conduits", obtain="in-house", option_of=T3, depends_unreviewed=M7)],
+                  driver=[odrive("thorax", T3, "twist-c-driver"), rotor("thorax", T3, "twist-c-rotor-encoder")], mount=[mount("thorax", T3, "twist-c-mount", "ake90")], bearings="none needed: as option a"), True, note="the one twist option whose driver takes a full 13S pack; 43.5 mm long")]
 
 
 def dump(p, d, head): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(head + yaml.safe_dump(d, sort_keys=False, width=220, allow_unicode=True))

@@ -241,6 +241,22 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: Both sides. data/drivers.yaml#drv.odrive-pro
+- id: thorax.pitch.ake90-bowden.rotor-encoder
+  segment: seg.thorax
+  part: Rotor angle chip, magnet and board
+  count: 2
+  volume_l: 0.0015
+  mass_kg: 0.003
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  depends_unreviewed:
+  - memo139
+  option_of: pitch.ake90-bowden
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis. Both sides.
 - id: thorax.pitch.ak80-8-bowden.motor
   segment: seg.thorax
   part: AK80-8 KV60
@@ -258,7 +274,7 @@
   option_of: pitch.ak80-8-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: Chest, both sides. Not placed by any search.
+  note: 'Chest, both sides. Placed by the packaging search: least room 8.148 mm (data/shoulder/packaging.json).'
 - id: thorax.pitch.ak80-8-bowden.conduits
   segment: seg.thorax
   part: Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)
@@ -483,6 +499,22 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: Both sides. data/drivers.yaml#drv.odrive-pro
+- id: thorax.roll.ake90-bowden.rotor-encoder
+  segment: seg.thorax
+  part: Rotor angle chip, magnet and board
+  count: 2
+  volume_l: 0.0015
+  mass_kg: 0.003
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  depends_unreviewed:
+  - memo139
+  option_of: roll.ake90-bowden
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis. Both sides.
 - id: thorax.roll.ak60-39-bowden.motor
   segment: seg.thorax
   part: AK60-39 V3.0 KV80
@@ -835,6 +867,22 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: Both sides. data/drivers.yaml#drv.odrive-pro
+- id: thorax.pitch.ake90-direct.rotor-encoder
+  segment: seg.thorax
+  part: Rotor angle chip, magnet and board
+  count: 2
+  volume_l: 0.0015
+  mass_kg: 0.003
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  depends_unreviewed:
+  - memo139
+  option_of: pitch.ake90-direct
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'The unit has none. The ODrive''s on-board chip only serves if the board sits on the rotor axis. Both sides. zone: shoulder.'
 - id: thorax.pitch.ake90-direct.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -1468,7 +1516,8 @@
   obtain: n/a
   in_harmonia: stand-in
   note: 'Joint ball r 28.94 mm and member r 13.36 mm swung 15.3 deg every way about the sternal pivot, and the ball 60 mm inward (0025 D7(c), D8(b)). Counts the parts at rest
-    (0.19 l) and the share outside the chest skin. Harmonia carries 0.6 l and 0.4 kg. zone: shoulder.'
+    (0.19 l) and the share outside the chest skin. Overlaps the shoulder parts listed on their own (0.19 l a side): do not add both. Harmonia carries 0.6 l and 0.4 kg. zone:
+    shoulder.'
 - id: thorax.clavicle-sternal-joint
   segment: seg.thorax
   part: Sternal ball joint of the clavicle with spin lock

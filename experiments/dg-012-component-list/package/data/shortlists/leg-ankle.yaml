@@ -58,6 +58,7 @@ options:
     mount:
     - shank.ankle3.housing
   passes: true
+  fit_state: not-placed
   obtain: unknown
   note: 'At 1.4 m/s three kits also pass on the model''s torque: 0.9547 (was 1.049). Equal current sharing assumed'
 - id: ankle.ro60x4
@@ -109,5 +110,6 @@ options:
     mount:
     - shank.ankle4.housing
   passes: true
+  fit_state: not-placed
   obtain: unknown
   note: Model's torque 0.7556 (was 0.828). One more kit and board than the load now needs

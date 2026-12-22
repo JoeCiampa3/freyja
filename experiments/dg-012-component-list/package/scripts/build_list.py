@@ -13,7 +13,7 @@ def size(r):
     if t == "ring": return f"ring {num(s['od'], 1)} mm outside, {num(s['id'], 1)} mm inside, {num(s['width'], 1)} mm wide"
     v = r.get("volume_l")
     if v is None: return "no size yet"
-    return "none inside the shell" if v == 0 else f"{num(v, 4)} l"
+    return "no room of its own" if v == 0 else f"{num(v, 4)} l"
 
 
 def cell(x):
@@ -65,8 +65,6 @@ def main():
     for keep, drop, why in b.DOUBLE_COUNTED:
         if keep in by_id and drop in by_id:
             L.append(f"- `{drop}` ({num(b.litres(by_id[drop]))} l, {num(b.kilos(by_id[drop]))} kg) is counted twice: {why}, `{keep}`.")
-    if "abdomen.spine-tendons" in by_id:
-        L.append(f"- `abdomen.spine-tendons` ({num(b.litres(by_id['abdomen.spine-tendons']))} l) runs inside the spine column's own room.")
     if "thorax.clavicle-fall-sweep" in by_id:
         L.append(f"- `thorax.clavicle-fall-sweep` ({num(b.litres(by_id['thorax.clavicle-fall-sweep']))} l, both sides) is empty room, an upper value: it includes the "
                  "shoulder parts at rest (0.19 l a side) and space outside the chest skin.")
@@ -91,24 +89,27 @@ def main():
           "Worst margin is demand over capability; 1.0 or less holds. It is the worst of every pass or fail row the option carries, the arm's extra speed row "
           "included, so it can be higher than the scorer's column. Litres and kilograms are the scorer's whole set (motor, drive train, driver board, mount, "
           "bearings) for the count listed in the rows: both sides for hip axis 1, shoulder pitch and roll; one side for the other limb joints; all three axes for "
-          "the neck. The spine twist sets include the common twist sector.", ""]
+          "the neck. The spine twist sets leave out the twist sector, a common part. **Load** and **room** are separate: load says whether the drive is strong and fast enough; "
+          "room says whether somebody checked that it fits, nobody has, or it is known not to.", ""]
     last = None
     for f, d, o in opts:
         if f != last:
             L += [f"### {d['joint']}{': ' + cell(d['concept']) if d.get('concept') else ''}", "", f"File `data/shortlists/{f}`; hosts {', '.join(b.NAME[s].lower() for s in d['segment_hosts'])}.", "",
-                  "| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Passes, or the miss and the lever | Can it be bought |", "|---|---|---|---|---|---|---|---|---|"]
+                  "| Option | Motor | Drive train | Driver board | Worst margin | Set, l | Set, kg | Load | Room | Lever and notes | Can it be bought |", "|---|---|---|---|---|---|---|---|---|---|---|"]
             last = f
         u, k = b.worst_margin(o)
         dt, dr = o["drivetrain"], o["set"].get("driver")
         ratio = f", {num(dt['ratio'], 2)}:1" if dt.get("ratio") else ""
         drive = f"{dt['type']}{ratio}" + (f"; {dt['parts']}" if dt.get("parts") else "")
         board = dr if isinstance(dr, str) else "; ".join(f"{b.count(by_id[i])} x {by_id[i]['part']}" for i in dr if i in by_id)
-        verdict = "passes" if o["passes"] else f"**fails:** {o.get('miss')} **Lever:** {o.get('lever')}"
-        if o.get("note"): verdict += f" Note: {o['note']}"
+        load = "passes" if o["passes"] else f"**fails:** {o.get('miss')}"
+        room = b.room(o) + (f" (`{o['fit_source']}`)" if o.get("fit_source") else "")
+        if o["fit_state"] == "does-not-fit": room = "**" + room.replace(": ", ":** ", 1)
+        verdict = " ".join(([f"**Lever:** {o['lever'].rstrip('.')}."] if o.get("lever") else []) + ([o["note"]] if o.get("note") else []))
         n = o["motor"].get("count", 1)
         shown = "" if u is None else (f"over 1: {MARGIN(k)}, past the motor's top speed" if u > 100 else f"{u:.3f}, {MARGIN(k)}")
         L.append(f"| `{o['id']}` | {n} x {cell(o['motor']['name'])} | {cell(drive)} | {cell(board)} | {shown} | {score[o['id']]['set_volume_l']:.3f} | "
-                 f"{score[o['id']]['set_mass_kg']:.3f} | {cell(verdict)} | {o['obtain']} |")
+                 f"{score[o['id']]['set_mass_kg']:.3f} | {cell(load)} | {cell(room)} | {cell(verdict)} | {o['obtain']} |")
         nxt = opts.index((f, d, o)) + 1
         if nxt == len(opts) or opts[nxt][0] != f: L.append("")
     (b.PKG / "component-list.md").write_text("\n".join(L).rstrip() + "\n")

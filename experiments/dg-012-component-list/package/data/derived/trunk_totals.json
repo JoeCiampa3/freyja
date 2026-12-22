@@ -1,12 +1,12 @@
 {
  "options": {
   "spine-fe.2xake90-cable2.6": {
-   "mass_kg": 4.094,
-   "volume_l": 1.515
+   "mass_kg": 4.1,
+   "volume_l": 1.518
   },
   "spine-fe.ake90-cable5": {
-   "mass_kg": 3.187,
-   "volume_l": 1.466
+   "mass_kg": 3.19,
+   "volume_l": 1.467
   },
   "spine-fe.ro100-csg32": {
    "mass_kg": 4.494,
@@ -17,24 +17,24 @@
    "volume_l": 0.973
   },
   "spine-lat.ake90-cable5": {
-   "mass_kg": 2.629,
-   "volume_l": 1.129
+   "mass_kg": 2.632,
+   "volume_l": 1.131
   },
   "spine-lat.ro100-csg25": {
    "mass_kg": 2.689,
    "volume_l": 1.283
   },
   "spine-twist.ak60-39-cable2.8": {
-   "mass_kg": 1.05,
-   "volume_l": 0.515
+   "mass_kg": 0.935,
+   "volume_l": 0.43
   },
   "spine-twist.ak80-64-cable2": {
-   "mass_kg": 1.223,
-   "volume_l": 0.698
+   "mass_kg": 1.108,
+   "volume_l": 0.613
   },
   "spine-twist.ake90-cable1.25": {
-   "mass_kg": 2.031,
-   "volume_l": 0.734
+   "mass_kg": 1.919,
+   "volume_l": 0.65
   }
  },
  "seg.abdomen": {
@@ -61,7 +61,7 @@
    ],
    "mass_kg": 1.275,
    "rows": 6,
-   "volume_l": 1.305
+   "volume_l": 1.264
   }
  },
  "seg.pelvis": {
@@ -71,9 +71,9 @@
     "pelvis.spine-lat-guides",
     "pelvis.spine-hubs"
    ],
-   "mass_kg": 0.928,
+   "mass_kg": 0.856,
    "rows": 3,
-   "volume_l": 0.241
+   "volume_l": 0.223
   },
   "volume-only": {
    "ids": [
@@ -97,9 +97,9 @@
     "thorax.joint-encoders",
     "thorax.sensor-reader"
    ],
-   "mass_kg": 0.031,
+   "mass_kg": 0.013,
    "rows": 2,
-   "volume_l": 0.017
+   "volume_l": 0.008
   },
   "volume-only": {
    "ids": [

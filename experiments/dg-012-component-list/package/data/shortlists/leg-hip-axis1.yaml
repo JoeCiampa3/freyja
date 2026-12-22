@@ -56,6 +56,7 @@ options:
     - pelvis.hip1.driver
     - pelvis.hip1.rotor-encoder
   passes: true
+  fit_state: not-placed
   obtain: buy-single
   note: 'Ratio 3.35. Chart envelope, dataset''s own moment 0.9131, model''s 0.8921; two-point line the same or lower (0.9131). The envelope row is the chart''s, from
     leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. At record 0010''s old
@@ -108,8 +109,9 @@ options:
     driver:
     - pelvis.hip1x2.driver
     - pelvis.hip1x2.rotor-encoder
-  passes: false
-  miss: 'Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg'
+  passes: true
+  fit_state: does-not-fit
+  fit_miss: 'Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg'
   lever: 'A smaller joint ball, or drop it: the single unit now closes'
   obtain: buy-single
   note: Set counts are both sides (four units)

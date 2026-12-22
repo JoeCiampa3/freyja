@@ -58,6 +58,7 @@ options:
     - thigh.hiprot.driver
     - thigh.hiprot.rotor-encoder
   passes: true
+  fit_state: not-placed
   obtain: buy-single
   note: Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor
     lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only.
@@ -101,11 +102,13 @@ options:
     - thigh.hiprotple.gearbox
     driver:
     - thigh.hiprotple.driver
+    - thigh.hiprotple.rotor-encoder
     bearings: 'none needed: the gearbox carries its own output bearings'
     mount:
     - thigh.hiprotple.mount
-  passes: false
-  miss: 'Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor''s top (172 mm down): 50 mm over. 3.75 kg with
+  passes: true
+  fit_state: does-not-fit
+  fit_miss: 'Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor''s top (172 mm down): 50 mm over. 3.75 kg with
     driver'
   lever: A short in-house planetary, or the knee motor lower
   obtain: unknown
@@ -155,8 +158,9 @@ options:
     - thigh.hiprotak10.drum-bearing
     mount:
     - thigh.hiprotak10.mount
-  passes: false
-  miss: The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over
+  passes: true
+  fit_state: does-not-fit
+  fit_miss: The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over
   lever: A two-step stage, or a rope that takes a tighter bend than 10 x its diameter
   obtain: buy-single
   note: Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed)

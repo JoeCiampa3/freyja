@@ -23,17 +23,18 @@
   segment: seg.abdomen
   part: Six 4 mm 7x19 steel tendons with swaged ends, T9 to S1
   count: 1
-  volume_l: 0.041
+  volume_l: 0.0
   mass_kg: 0.205
   depends_unreviewed:
   - memo137
   located_by: 'neighbour: abdomen.spine-column-lumbar'
-  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/tendons/volume_l
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/tendons/mass_kg
   source_kind: derived
   status: estimated
   obtain: buy-single
   in_harmonia: volume-only
-  note: run inside the column's route allowance, so the volume is already counted there; length 550 mm each is my estimate. Harmonia's 0.5 l spine-drivetrain row (chest or pelvis) is the only thing that stands for them
+  note: 'volume 0: their room is the route allowance of abdomen.spine-column-lumbar, already counted there (the tendons themselves are 0.041 l); mass kept. Length 550 mm each is my estimate. Harmonia''s 0.5 l spine-drivetrain
+    row (chest or pelvis) is the only thing that stands for them'
 - id: abdomen.lower-ribs
   segment: seg.abdomen
   part: Lower ribs and costal margin below the TJC plane

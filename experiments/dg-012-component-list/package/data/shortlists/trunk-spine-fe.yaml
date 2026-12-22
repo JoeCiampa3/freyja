@@ -52,6 +52,8 @@ options:
     - pelvis.fe-a-housing
     bearings: 'none needed: the unit''s cross roller bearing (25 kN static) carries that end of the shaft; the far bearing is pelvis.spine-fe-bearings'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: unknown
   note: the only option with no play at the shaft (budget 2.2 arcmin). T_rep = T_mom for the kit (adr-0046); the stricter reading (T_rep = T_cont for a kit behind a gear) is in notes/trunk.md. No single-unit price of the gear
     was read
@@ -93,10 +95,13 @@ options:
     - pelvis.fe-b-stage-drum
     driver:
     - pelvis.fe-b-driver
+    - pelvis.fe-b-rotor-encoder
     mount:
     - pelvis.fe-b-mount
     bearings: 'none needed: beyond pelvis.spine-fe-bearings (sized for a stage''s pull) and the drum''s own'
   passes: true
+  fit_state: not-placed
+  fit: '212 mm wheel, room not checked: the trunk helper expects no fit; no number in the package measures the pelvis against it'
   obtain: buy-single
   note: ratio window 4.9 to 8.35. Motor play alone 1.7 of the 2.2 arcmin budget
 - id: spine-fe.2xake90-cable2.6
@@ -137,9 +142,12 @@ options:
     - pelvis.fe-c-stage-drum
     driver:
     - pelvis.fe-c-driver
+    - pelvis.fe-c-rotor-encoder
     mount:
     - pelvis.fe-c-mount
     bearings: 'none needed: as option b'
   passes: true
+  fit_state: not-placed
+  fit: nobody has checked the room
   obtain: buy-single
   note: play 3.5 arcmin against the 2.2 budget unless the two motors are wound against each other

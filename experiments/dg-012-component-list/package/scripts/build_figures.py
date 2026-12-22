@@ -12,7 +12,7 @@ import build_common as b
 
 FONT = "'DejaVu Sans', Arial, sans-serif"
 BLUE, GREY, ORANGE, INK = "#8cc4ea", "#d4d4d4", "#f2a65a", "#1a1a1a"
-STRONG_BLUE, MID_GREY, STRONG_ORANGE = "#0072b2", "#9a9a9a", "#d55e00"
+STRONG_BLUE, STRONG_ORANGE = "#0072b2", "#d55e00"
 FILL = {"known": BLUE, "estimated": GREY, "blocked": ORANGE}
 # plain names for the margin picture; an option not named here falls back to its motor name
 PLAIN = {
@@ -71,6 +71,11 @@ class Svg:
         print(f"figures/{stem}.svg and .png")
 
 
+def set_aside(r):
+    """Room kept for a later version (obtain n/a, no size) or the parked ball-and-socket idea: listed, but no reason to colour a segment."""
+    return r["status"] == "unknown" and (r["obtain"] == "n/a" or r["id"] == "thorax.shoulder-ball-socket")
+
+
 def state(s):
     if s["unknown"] or s["share"] < 0.6: return "blocked"
     return "known" if s["share"] >= 0.9 else "estimated"
@@ -78,7 +83,8 @@ def state(s):
 
 def body():
     rows = b.load_rows()
-    st = {seg: b.stats([r for r in rows if r["segment"] == seg]) for seg, _ in b.ORDER if seg != b.SHOULDER}
+    aside = {seg: sum(set_aside(r) for r in rows if r["segment"] == seg) for seg, _ in b.ORDER}
+    st = {seg: b.stats([r for r in rows if r["segment"] == seg and not set_aside(r)]) for seg, _ in b.ORDER if seg != b.SHOULDER}
     v = Svg(1600, 1530)
     cx = 690  # the body's middle
 
@@ -89,6 +95,7 @@ def body():
         s = st[seg]
         out = [f"{s['rows']} parts, {100 * s['share']:.0f} % sized with a source", f"{s['common_l']:.2f} l, {s['common_kg']:.2f} kg listed"]
         if s["unknown"]: out.append(f"{s['unknown']} with no size yet")
+        if aside[seg]: out.append(f"{aside[seg]} set aside")
         return out
 
     shape("seg.head_neck", cx - 40, 150, 80, 65, 8)
@@ -119,12 +126,12 @@ def body():
         for i, t in enumerate(lines(seg), 1): v.text(lx, y + 4 + 31 * i, t, 24)
     y = 830
     for key, name, rule in (("known", "Known", ["at least 90 % of the parts have", "a size with a source"]), ("estimated", "Estimated", ["60 to 90 % have one"]),
-                            ("blocked", "Blocked", ["under 60 %, or at least one part", "that something keeps from", "being sized"])):
-        v.rect(30, y, 44, 34, FILL[key], 6, INK, 2)
+                            ("blocked", "Blocked", ["under 60 %, or at least one part", "that something keeps from", "being sized"]), (None, "Set aside", ["room kept for a later version", "and the parked ball-and-socket", "shoulder: not counted in the", "parts, share or colour"])):
+        if key: v.rect(30, y, 44, 34, FILL[key], 6, INK, 2)
         v.text(88, y + 26, name, 25, "bold")
         for i, t in enumerate(rule): v.text(88, y + 56 + 27 * i, t, 20)
         y += 70 + 27 * len(rule) + 12
-    v.text(30, 1468, "Parts: every row of the list, all drive options included. Litres and kilograms: only the parts needed whatever is chosen;", 21)
+    v.text(30, 1468, "Parts: every row of the list but those set aside, all drive options included. Litres and kilograms: only the parts needed whatever is chosen;", 21)
     v.text(30, 1499, "motors, gears and boards, the battery and the computer come on top. The chest includes the shoulder parts and the room they sweep in a fall.", 21)
     v.write("build_body_state")
 
@@ -133,14 +140,16 @@ def margins():
     opts = b.load_options()
     known = {s for _, fs in JOINT for s in fs}
     groups = JOINT + sorted((d["joint"], [f[:-5]]) for f, d, _ in {f: (f, d, o) for f, d, o in opts}.values() if f[:-5] not in known)
-    rh, gh, x0, scale, top = 34, 50, 560, 420, 128
+    rh, gh, x0, scale, top = 34, 50, 560, 330, 128
     n = len(opts)
     v = Svg(1600, top + n * rh + len(groups) * gh + 60)
     xl = x0 + scale
     y = 20
-    for i, (c, t) in enumerate(((STRONG_BLUE, "passes"), (MID_GREY, "strong enough, but does not fit or is ruled out"), (STRONG_ORANGE, "over the limit"))):
-        x = (30, 190, 860)[i]
-        v.rect(x, y, 30, 24, c, 4)
+    v.x.append(f'<defs><pattern id="nofit" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="white"/><rect width="5" height="12" fill="{STRONG_BLUE}"/></pattern>'
+               f'<pattern id="nofitover" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="white"/><rect width="5" height="12" fill="{STRONG_ORANGE}"/></pattern></defs>')
+    for x, y, c, line, t in ((30, 20, STRONG_BLUE, STRONG_BLUE, "strong enough"), (270, 20, STRONG_ORANGE, STRONG_ORANGE, "over the limit"),
+                             (510, 20, "url(#nofit)", STRONG_BLUE, "striped: does not fit (blue: strong enough, orange: over the limit)")):
+        v.rect(x, y, 30, 24, c, 4, line, 2)
         v.text(x + 40, y + 20, t, 22)
     v.text(30, 84, "Bar: the worst demand as a share of what the drive can give.", 22)
     v.text(xl, 112, "limit, 1.0", 22, "bold", "middle")
@@ -151,19 +160,22 @@ def margins():
         for f, d, o in opts:
             if f[:-5] not in files: continue
             u, k = b.worst_margin(o)
-            color = STRONG_ORANGE if u > 1 else STRONG_BLUE if o["passes"] else MID_GREY
+            color = STRONG_BLUE if o["passes"] else STRONG_ORANGE
+            nofit = o["fit_state"] == "does-not-fit"
             w = min(u, 1.72) * scale
             v.text(x0 - 14, y + 24, PLAIN.get(o["id"], o["motor"]["name"]), 21, anchor="end")
-            v.rect(x0, y + 4, w, rh - 9, color)
+            v.rect(x0, y + 4, w, rh - 9, ("url(#nofit)" if o["passes"] else "url(#nofitover)") if nofit else color, 0, color, 2 if nofit else 0)
             what = b.MARGIN_WORDS.get(k, k).replace(" over the whole required set", "")
             label = f"{u:.3f} {what}" if 0.995 <= u < 1.005 else f"{u:.2f} {what}"
             if u > 1.72:
                 v.x.append(f'<path d="M{x0 + w - 34} {y + rh} l14 {-rh} h9 l-14 {rh} z" fill="white"/>')
                 label = "past top speed" if u > 100 else label
             v.text(x0 + 1.72 * scale + 18, y + 24, label, 20)
+            v.text(1590, y + 24, {"fits-checked": "fits, checked", "not-placed": "not placed", "does-not-fit": "does not fit"}[o["fit_state"]], 20, anchor="end")
             y += rh
+    v.text(1590, 112, "room", 22, "bold", "end")
     v.line(xl, 120, xl, y + 6, INK, 3, "9 6")
-    v.text(30, y + 38, "No bar says that a passing drive has a place yet: the hip, knee and spine drives pass on load only.", 21)
+    v.text(30, y + 38, "The bar is about load only. Room: \"not placed\" means nobody has checked whether it fits.", 21)
     v.write("build_margins")
 
 

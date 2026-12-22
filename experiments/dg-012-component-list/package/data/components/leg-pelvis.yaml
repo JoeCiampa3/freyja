@@ -35,8 +35,8 @@
   depends_unreviewed: []
   option_of: hip1.ake90-cable
   obtain: in-house
-  in_harmonia: 'no'
-  note: 10 x the 3 mm rope
+  in_harmonia: volume-only
+  note: 10 x the 3 mm rope. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.wheel
   segment: seg.pelvis
   part: Joint wheel 100 mm, 3.35:1
@@ -64,9 +64,10 @@
   depends_unreviewed: []
   option_of: hip1.ake90-cable
   obtain: in-house
-  in_harmonia: 'no'
+  in_harmonia: volume-only
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 50 mm
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 50 mm. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages`
+    lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.rope
   segment: seg.pelvis
   part: Rope pair, Marlow D12 DM20 3 mm
@@ -81,8 +82,9 @@
   depends_unreviewed: []
   option_of: hip1.ake90-cable
   obtain: buy-single
-  in_harmonia: 'no'
-  note: Tension 2266 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked
+  in_harmonia: volume-only
+  note: Tension 2266 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked. Harmonia carries
+    it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.drum-bearing
   segment: seg.pelvis
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -101,8 +103,9 @@
   depends_unreviewed: []
   option_of: hip1.ake90-cable
   obtain: buy-single
-  in_harmonia: 'no'
-  note: C0 4.55 kN against about 2719 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end
+  in_harmonia: volume-only
+  note: C0 4.55 kN against about 2719 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end. Harmonia carries it only inside
+    its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.mount
   segment: seg.pelvis
   part: Motor plate and outboard bearing arm, aluminium
@@ -193,8 +196,8 @@
   depends_unreviewed: []
   option_of: hip1.2xake90-cable
   obtain: in-house
-  in_harmonia: 'no'
-  note: 10 x the 3 mm rope
+  in_harmonia: volume-only
+  note: 10 x the 3 mm rope. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.wheel
   segment: seg.pelvis
   part: Joint wheel 87 mm, 2.9:1
@@ -222,9 +225,10 @@
   depends_unreviewed: []
   option_of: hip1.2xake90-cable
   obtain: in-house
-  in_harmonia: 'no'
+  in_harmonia: volume-only
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 44 mm
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 44 mm. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages`
+    lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.rope
   segment: seg.pelvis
   part: Rope pair, Marlow D12 DM20 3 mm
@@ -239,8 +243,9 @@
   depends_unreviewed: []
   option_of: hip1.2xake90-cable
   obtain: buy-single
-  in_harmonia: 'no'
-  note: Tension 1696 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked
+  in_harmonia: volume-only
+  note: Tension 1696 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked. Harmonia carries
+    it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.drum-bearing
   segment: seg.pelvis
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -259,8 +264,9 @@
   depends_unreviewed: []
   option_of: hip1.2xake90-cable
   obtain: buy-single
-  in_harmonia: 'no'
-  note: C0 4.55 kN against about 2035 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end
+  in_harmonia: volume-only
+  note: C0 4.55 kN against about 2035 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end. Harmonia carries it only inside
+    its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.mount
   segment: seg.pelvis
   part: Motor plate and outboard bearing arm, aluminium

@@ -127,6 +127,8 @@ def rows_for(option, basis):
                 rms = None; no_thermal.append(case["name"])
             if rms is not None and (rms_best is None or rms > rms_best): rms_best, rms_case = rms, case["name"]
     res["envelope"] = dict(u=round(env_u, 4) if math.isfinite(env_u) else 9999.0, case=env_case, cap=t_rep)
+    if e["w0"] is None or e["w_rated"] is None:   # no boundary cited: the row does not close (adr-0009 D6)
+        res["envelope"] = dict(u=None, why="the catalog entry cites no speed points, so there is no boundary (adr-0009 D6)")
     if peaks_rec:
         p95, mx = float(np.percentile(peaks_rec, 95)), float(max(peaks_rec))
         res["recurring_peak"] = dict(u=round(f["recurring_peak"] * p95 / t_rep, 4), p95=round(p95, 3), max=round(mx, 3), trials=len(peaks_rec))
@@ -159,7 +161,7 @@ def main():
         out = {}
         for o in d.get("options") or []:
             out[o["id"]] = r = rows_for(o, basis[key])
-            print(f"{o['id']:40s} env {r['envelope']['u']} peak {r['recurring_peak'].get('u')} tail {r['tail']['u']} thermal {r['thermal'].get('u')}")
+            print(f"{o['id']:40s} env {r['envelope'].get('u')} peak {r['recurring_peak'].get('u')} tail {r['tail']['u']} thermal {r['thermal'].get('u')}")
         (PKG / f"data/derived/margins/{f.stem}.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     return 0
 

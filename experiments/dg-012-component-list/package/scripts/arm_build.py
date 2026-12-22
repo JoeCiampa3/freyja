@@ -51,6 +51,8 @@ def motor(seg, oid, cid, count, note="", case=()):
 def board(seg, oid, did, count, note="", case=()):
     b = DRV[did]
     return row(seg, f"{oid}.driver", b["name"], box(*b["box_mm"]), b["mass_g"] / 1000, b["url"], "fetch-summary", count, obtain="buy-single", option=oid, note=(note + " data/drivers.yaml#" + did).strip(), case=case)
+def rotor(seg, oid, count, note=""):   # the leg helper's rotor sensor row, copied: the AKE90-8 has none
+    return row(seg, f"{oid}.rotor-encoder", "Rotor angle chip, magnet and board", None, .003, "experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)", "repo", count, option=oid, volume=.0015, dep=["memo139"], note="The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis." + note)
 def mount(seg, oid, od, count, note="", case=(), t=6):
     return row(seg, f"{oid}.mount", "Motor mount plate", cyl(od, t), vol(od, t) * AL * .6, "no mount is designed: arm_sizes.json rule `mount`", "estimate", count, option=oid, note=note, case=case)
 def bearing(seg, oid, n, note, case=()):
@@ -73,6 +75,7 @@ def premap(stem, e, axis, fn, holdT):
 
 # ---------------- shoulder pitch and roll in the chest by Bowden (0025), both axes as preloaded loops
 FORCE = dict(cables={}); CHECK = {}
+PLACED = ("pitch.ak10v3-bowden", "pitch.ake90-bowden", "pitch.ak80-8-bowden", "roll.ake90-bowden")   # pitch is searched beside the placed AKE90-8 roll unit
 def chest(axis, picks, place, corridor):
     opts = []
     for slug, cid, N, brd in picks:
@@ -83,7 +86,7 @@ def chest(axis, picks, place, corridor):
         rd = A.RCAP / N; pk = max(float(np.abs(T).max()) for T, *_ in (A.joint(axis, c) for c in A.CASES))
         s = .2 * math.radians(bend); tight = Pp + pk / A.EC / (A.RCAP / 1000) / 2
         FORCE["cables"][oid] = dict(preload_N=Pp, tight_strand_at_joint_N=round(tight, 1), tight_strand_at_drum_mu020_N=round(tight * math.exp(s), 1))
-        mo = motor("thorax", oid, cid, 2, "Chest, both sides." + (f" Placed by the packaging search: least room {place['fit_margin_mm']} mm (data/shoulder/packaging.json)." if oid in ("pitch.ak10v3-bowden", "pitch.ake90-bowden", "roll.ake90-bowden") else " Not placed by any search."))
+        mo = motor("thorax", oid, cid, 2, "Chest, both sides." + (f" Placed by the packaging search: least room {place['fit_margin_mm']} mm (data/shoulder/packaging.json)." if oid in PLACED else " Not placed by any search."))
         l = place["distance_to_P_mm"] + corridor
         ref = derived(f"{oid}.conduit_length_mm", round(l, 1))
         co = row("thorax", f"{oid}.conduits", "Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)", cyl(5.556, l), (vol(5.556, l) - vol(3.175, l)) * ST * .75, ref, "derived", 4, obtain="buy-single", option=oid, note=f"Two strands per side: a closed loop, so that a reversing torque never slacks it; preload {Pp:.0f} N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus harness in each clavicle when both axes are in the chest: {next(c for c in PK['corridor'] if c['c_mm']==25 and c['conduits']==4 and c['state']=='on')['residual_mm']} mm to spare at c = 25 mm.")
@@ -92,7 +95,7 @@ def chest(axis, picks, place, corridor):
         cp = row("thorax", f"{oid}.capstan", "Capstan at the shoulder, r 28.94 mm", dict(type="ring", od=57.87, id=40, width=10), vol(57.87, 10) * AL * .5, "data/shoulder/packaging.json#/capstan", "repo", 2, loc="axis: jnt.shoulder", option=oid, note="Radius from the repo (memo 70's ball); width 10 mm assumed. Inside the joint ball." + Z)
         mt = mount("thorax", oid, e["od"], 2, "Both sides.")
         be = bearing("thorax", oid, 2, "Outboard support of the drum; both sides.")
-        dv = [board("thorax", oid, brd, 2, "Both sides.")] if brd else "none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md)"
+        dv = [board("thorax", oid, brd, 2, "Both sides.")] + ([rotor("thorax", oid, 2, " Both sides.")] if "ake90" in cid else []) if brd else "none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md)"
         opts.append(opt(oid, cid, yaml.safe_load(cat.read_text().split("---")[1])["full_name"], dict(type="cable", ratio=N, efficiency=round(A.EC * math.exp(-s), 4), premapped=maps, parts=f"drum r {rd:.2f} mm to capstan r 28.94 mm by a preloaded Bowden loop, {bend} deg of bend; margins at conduit friction 0.20 (unsourced upper value)"),
             dict(motor=[mo], drivetrain=[co, dr, cp], driver=dv, mount=[mt], bearings=[be])))
     return opts
@@ -113,7 +116,7 @@ for slug, cid, brd in (("ake80", "cubemars-ake80-8-kv30", "drv.solo-pico"), ("ak
     CHECK[oid] = dict(over_axis1_disc_radius_mm=round(e["od"] / 2 - 27.4, 1), over_free_sphere_diameter_mm=round(math.hypot(e["od"], e["len"]) - sphere, 1))
     mo = motor("thorax", oid, cid, 2, f"On axis 1 at the shoulder, both sides. Radius {e['od']/2:.1f} mm against 27.4 mm of disc room about axis 1 (memo 70): {e['od']/2-27.4:.1f} mm over." + Z)
     o.append(opt(oid, cid, yaml.safe_load((REPO / f"catalog/actuators/{cid}.md").read_text().split('---')[1])["full_name"], dict(type="direct", ratio=1.0, efficiency=1.0, parts="unit output is the pitch stage"),
-        dict(motor=[mo], drivetrain="none needed: the unit turns the pitch stage itself", driver=[board("thorax", oid, brd, 2, "Both sides.")] if brd else "none needed: CubeMars board inside the unit", mount=[mount("thorax", oid, e["od"], 2, "Both sides." + Z)], bearings="none needed: the unit's own output bearing carries the drive torque; the main shoulder bearings are sized by the structure helper")))
+        dict(motor=[mo], drivetrain="none needed: the unit turns the pitch stage itself", driver=[board("thorax", oid, brd, 2, "Both sides.")] + ([rotor("thorax", oid, 2, " Both sides." + Z)] if "ake90" in cid else []) if brd else "none needed: CubeMars board inside the unit", mount=[mount("thorax", oid, e["od"], 2, "Both sides." + Z)], bearings="none needed: the unit's own output bearing carries the drive torque; the main shoulder bearings are sized by the structure helper")))
 shortlist("arm-shoulder-pitch-direct", "jnt.shoulder.axis1-pitch", ["seg.thorax"], "jnt.shoulder.pitch", R25, SN, "variant b (Joe, 2026-12-15, not decided): pitch motor on the joint, in the shoulder zone", o)
 
 # ---------------- roll by frameless motor and ball screw (variant c)
@@ -198,7 +201,7 @@ for slug, cid, R, brd in (("ak45-36", "cubemars-ak45-36-v3-kv80", 2.0, None), ("
     nm = yaml.safe_load((REPO / f"catalog/actuators/{cid}.md").read_text().split('---')[1])["full_name"]
     mo = motor("thorax", oid, cid, 3, "One per neck axis, top of the chest (Harmonia's place for them)." + (" Harmonia's placeholder." if slug == "ak60-6" else ""), NC)
     cb = row("thorax", f"{oid}.cables", "Neck cable pair with a 2:1 drum and pulley", cyl(60, 10), .06, "no neck drive exists; 30 mm pulley, 15 mm drum assumed", "estimate", 3, option=oid, case=NC, blocker="no neck concept exists")
-    o.append(opt(oid, cid, nm, dict(type="cable", ratio=R, efficiency=.9, parts="2:1 cable pair per axis (assumed: no neck concept exists)"), dict(motor=[mo], drivetrain=[cb], driver=[board("thorax", oid, brd, 3, "24 V motor on a 48 V bus: the board must limit current.", NC)] if brd else "none needed: CubeMars board inside the unit", mount=[mount("thorax", oid, e["od"], 3, case=NC)], bearings=[bearing("thorax", oid, 6, "Two per cable pulley.", NC)])))
+    o.append(opt(oid, cid, nm, dict(type="cable", ratio=R, efficiency=.9, parts="2:1 cable pair per axis (assumed: no neck concept exists)"), dict(motor=[mo], drivetrain=[cb], driver=[board("thorax", oid, brd, 3, "24 V motor on a 48 V bus: the board must limit current.", NC)] if brd else "none needed: CubeMars board inside the unit", mount=[mount("thorax", oid, e["od"], 3, case=NC)], bearings=[bearing("thorax", oid, 6, "Two per cable pulley.", NC)]), **(dict(note="A 24 V unit, as yaw.ak45-36 says: it cannot run from the 48 V bus directly. The 24 V supply for three neck motors is not sized: no converter row exists for it, and nobody checked it against abdomen.dcdc-24v (200 W), which also feeds the computer") if slug == "ak45-36" else {})))
 shortlist("arm-neck", "jnt.cervicothoracic (each of 3 axes)", ["seg.thorax", "seg.head_neck"], "jnt.cervicothoracic.neck-moves", "none exists; STAND-IN: static head moment with the neck horizontal", "No head speed is set, so only torque is checked. Every axis is loaded with the full moment, which overstates turning the head", "case neck-moves; with the neck rigid (what the roadmap says) none of these exist", o)
 
 # ---------------- rooms
@@ -233,7 +236,7 @@ wgt = 2 * math.pi * rr * .25 / 1e6; V = lambda m: float(wgt[m].sum())
 rest = (np.hypot(rr, zz - Lc) <= Rb) | (np.hypot(rr, zz - np.clip(zz, 0, Lc)) <= Rm)
 sw = (cap <= Rb) | (axs <= Rb) | (cone <= Rm)
 ref = derived("fall_sweep_volume_l", round(V(sw), 3)); SZ["fall_module_at_rest_volume_l"] = round(V(rest), 3)
-row("thorax", "clavicle-fall-sweep", "Room the shoulder module and clavicle sweep in a fall (kept empty)", None, 0.0, ref, "derived", 2, volume=round(V(sw), 3), obtain="n/a", hm="stand-in", note=f"Joint ball r {Rb} mm and member r {Rm} mm swung 15.3 deg every way about the sternal pivot, and the ball 60 mm inward (0025 D7(c), D8(b)). Counts the parts at rest ({V(rest):.2f} l) and the share outside the chest skin. Harmonia carries 0.6 l and 0.4 kg." + Z)
+row("thorax", "clavicle-fall-sweep", "Room the shoulder module and clavicle sweep in a fall (kept empty)", None, 0.0, ref, "derived", 2, volume=round(V(sw), 3), obtain="n/a", hm="stand-in", note=f"Joint ball r {Rb} mm and member r {Rm} mm swung 15.3 deg every way about the sternal pivot, and the ball 60 mm inward (0025 D7(c), D8(b)). Counts the parts at rest ({V(rest):.2f} l) and the share outside the chest skin. Overlaps the shoulder parts listed on their own ({V(rest):.2f} l a side): do not add both. Harmonia carries 0.6 l and 0.4 kg." + Z)
 row("thorax", "clavicle-sternal-joint", "Sternal ball joint of the clavicle with spin lock", cyl(26.72, 26.72), vol(26.72, 26.72) * 2 / 3 * ST, "data/shoulder/fall_arc.json#/element/P-A/3/on/node_ball_radius_mm", "repo", 2, loc="axis: sternal pivot (0025 D6(b))", note="Largest ball the skin allows; steel assumed. Must carry 30 kN (0025 D7(e)); no part is designed." + Z)
 row("thorax", "clavicle-absorber-lateral", "Fall absorber, shoulder first (540 J, 20 kN, 60 mm along the clavicle)", cyl(23.7, 40), .15, "decisions/0025-shoulder-actuation-concept.md#D7(h)", "repo", 2, loc="neighbour: clavicle", obtain="unknown", note="Mass and 40 mm height from the record. Diameter is the clavicle's inside (13.36 mm less a 1.5 mm wall), mine. No element is chosen." + Z)
 row("thorax", "clavicle-absorber-arm", "Fall absorber, hand and arm (430 J, 20 kN, 45 mm)", cyl(23.7, 30), .10, "decisions/0025-shoulder-actuation-concept.md#D7(h)", "repo", 2, loc="neighbour: clavicle", obtain="unknown", note="As the lateral absorber; the record allows one element to serve both." + Z)
@@ -298,10 +301,16 @@ for stem, d in SHORT.items():
         if i.startswith("elbow"):
             x = ser["yaw.ri30-gp32+" + i]; fit = f"Does not fit below the RI30 yaw unit: {x['elbow_mm']} mm long against {x['measured_room_20mm_across_mm']} mm of measured room (20 mm across, off axis, from {x['measured_room_starts_below_sjc_mm']} mm below the shoulder), {x['over_measured_room_by_mm']} mm over; {x['over_by_mm']} mm over even on a straight line to the elbow."
         # memo 86 had this unit 11.24 mm short beside the roll unit; the regenerated data/shoulder/packaging.json places it (8.14 mm to spare)
-        op["passes"] = not bad and not fit
+        op["passes"] = not bad        # load only; room is fit_state
+        src = ""
+        if i in PLACED: src = f"data/shoulder/packaging.json#/chest/{i.split('.')[0]}/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search"
+        if i == "yaw.ri30-gp32": src = f"data/derived/arm_checks.json#yaw.ri30-gp32/spare_mm ({c['length_mm']} mm long, {c['spare_mm']} mm to spare in the 38 mm room; the 42 mm motor housing has 102.06 mm of room). The driver board is not placed"
+        op["fit_state"] = "does-not-fit" if fit else "fits-checked" if src else "not-placed"
+        if src and not fit: op["fit_source"] = src
+        if fit: op["fit_miss"] = fit
         parts = [f"{k} {u} ({(u-1)*100:.0f} % over)" if u < 9999 else f"{k}: faster than the motor's no-load speed" for k, u in bad.items()]
-        if parts or fit: op["miss"] = "; ".join(parts + ([fit] if fit else []))
+        if parts: op["miss"] = "; ".join(parts)
         if parts or fit: op["lever"] = LEV.get(i, "") or ("Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever)" if i.startswith("elbow") else "Room at the shoulder: another place or a smaller unit")
         if i == "yaw.k032100-gp32" and fit: op["lever"] = "A holding means at most 2 mm long in the 32 mm bore (no brake read is that short), or a longer coaxial room"
-        op["fit"] = fit or "no room miss found by this helper's checks"; op["obtain"] = ob
-    f.write_text("# Generated by scripts/arm_build.py. `passes` needs both the margins and the room check in `fit`.\n" + yaml.safe_dump(d, sort_keys=False, width=170))
+        op["fit"] = fit or ("fits, see fit_source" if src else "nobody has checked the room" + (" beside the pitch unit; the motor and its conduits alone have a place in data/shoulder/packaging.json" if i.startswith("roll") and i.endswith("bowden") else "")); op["obtain"] = ob
+    f.write_text("# Generated by scripts/arm_build.py. `passes` is load only; room is `fit_state`.\n" + yaml.safe_dump(d, sort_keys=False, width=170))

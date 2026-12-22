@@ -571,6 +571,23 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: Motor 21 A rated, 72 A peak. 15 to 58 V, 70 A cooled, 229 USD. Read by the trunk helper (data/drivers.yaml). Needs a cooled face
+- id: thigh.hiprotple.rotor-encoder
+  segment: seg.thigh
+  part: Rotor angle chip, magnet and board
+  count: 1
+  volume_l: 0.002
+  mass_kg: 0.003
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  blocker: ''
+  depends_unreviewed:
+  - memo139
+  option_of: hiprot.ake90-ple080
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis
 - id: thigh.hiprotple.mount
   segment: seg.thigh
   part: Adapter ring, unit to gearbox, and gearbox flange

@@ -21,12 +21,12 @@
     }
    },
    "chest Bowden: pitch.ak10v3-bowden + roll.ake90-bowden": {
-    "kg": 5.963,
-    "litres": 2.305,
+    "kg": 5.969,
+    "litres": 2.308,
     "segments": {
      "seg.thorax": [
-      2.305,
-      5.963
+      2.308,
+      5.969
      ]
     }
    },
@@ -51,12 +51,12 @@
     }
    },
    "chest Bowden: pitch.ak80-8-bowden + roll.ake90-bowden": {
-    "kg": 5.224,
-    "litres": 2.033,
+    "kg": 5.23,
+    "litres": 2.036,
     "segments": {
      "seg.thorax": [
-      2.033,
-      5.224
+      2.036,
+      5.23
      ]
     }
    },
@@ -71,32 +71,32 @@
     }
    },
    "chest Bowden: pitch.ake90-bowden + roll.ak60-39-bowden": {
-    "kg": 5.611,
-    "litres": 2.029,
+    "kg": 5.617,
+    "litres": 2.032,
     "segments": {
      "seg.thorax": [
-      2.029,
-      5.611
+      2.032,
+      5.617
      ]
     }
    },
    "chest Bowden: pitch.ake90-bowden + roll.ake90-bowden": {
-    "kg": 7.31,
-    "litres": 2.34,
+    "kg": 7.322,
+    "litres": 2.346,
     "segments": {
      "seg.thorax": [
-      2.34,
-      7.31
+      2.346,
+      7.322
      ]
     }
    },
    "chest Bowden: pitch.ake90-bowden + roll.akh70-16-bowden": {
-    "kg": 5.868,
-    "litres": 2.148,
+    "kg": 5.874,
+    "litres": 2.151,
     "segments": {
      "seg.thorax": [
-      2.148,
-      5.868
+      2.151,
+      5.874
      ]
     }
    },
@@ -161,37 +161,37 @@
     }
    },
    "pitch on the joint, roll by screw: pitch.ake90-direct + roll.k044100-screw": {
-    "kg": 4.213,
-    "litres": 1.441,
+    "kg": 4.219,
+    "litres": 1.444,
     "segments": {
      "seg.thorax": [
-      1.441,
-      4.213
+      1.444,
+      4.219
      ]
     }
    },
    "pitch on the joint, roll by screw: pitch.ake90-direct + roll.ri60-screw": {
-    "kg": 4.326,
-    "litres": 1.387,
+    "kg": 4.332,
+    "litres": 1.39,
     "segments": {
      "seg.thorax": [
-      1.387,
-      4.326
+      1.39,
+      4.332
      ]
     }
    },
    "pitch on the joint, roll by screw: pitch.ake90-direct + roll.ro60-screw": {
-    "kg": 4.433,
-    "litres": 1.392,
+    "kg": 4.439,
+    "litres": 1.395,
     "segments": {
      "seg.thorax": [
-      1.392,
-      4.433
+      1.395,
+      4.439
      ]
     }
    }
   },
-  "chest_pelvis_litres": 1.359,
+  "chest_pelvis_litres": 1.365,
   "decision": "Shoulder concept: pitch and roll from the chest, or on the joint",
   "key": "shoulder",
   "live_cases": [
@@ -227,9 +227,11 @@
    "thorax.pitch.ake90-bowden.drum",
    "thorax.pitch.ake90-bowden.motor",
    "thorax.pitch.ake90-bowden.mount",
+   "thorax.pitch.ake90-bowden.rotor-encoder",
    "thorax.pitch.ake90-direct.driver",
    "thorax.pitch.ake90-direct.motor",
    "thorax.pitch.ake90-direct.mount",
+   "thorax.pitch.ake90-direct.rotor-encoder",
    "thorax.roll.ak60-39-bowden.bearings",
    "thorax.roll.ak60-39-bowden.capstan",
    "thorax.roll.ak60-39-bowden.conduits",
@@ -243,6 +245,7 @@
    "thorax.roll.ake90-bowden.drum",
    "thorax.roll.ake90-bowden.motor",
    "thorax.roll.ake90-bowden.mount",
+   "thorax.roll.ake90-bowden.rotor-encoder",
    "thorax.roll.akh70-16-bowden.bearings",
    "thorax.roll.akh70-16-bowden.capstan",
    "thorax.roll.akh70-16-bowden.conduits",
@@ -268,24 +271,24 @@
    "thorax.roll.ro60-screw.mount",
    "thorax.roll.ro60-screw.screw"
   ],
-  "rows_that_appear_or_change": 64,
+  "rows_that_appear_or_change": 67,
   "spread": {
-   "kg": 5.042,
-   "litres": 1.359,
+   "kg": 5.054,
+   "litres": 1.365,
    "segments": {
     "seg.thorax": {
-     "kg": 5.042,
-     "litres": 1.359
+     "kg": 5.054,
+     "litres": 1.365
     }
    }
   },
   "spread_live_cases_only": {
-   "kg": 3.046,
-   "litres": 0.346,
+   "kg": 3.058,
+   "litres": 0.352,
    "segments": {
     "seg.thorax": {
-     "kg": 3.046,
-     "litres": 0.346
+     "kg": 3.058,
+     "litres": 0.352
     }
    }
   }
@@ -397,6 +400,197 @@
   }
  },
  {
+  "answer_removes": "Choosing the arrangement turns each bone's range into one size.",
+  "blocked_rows": [
+   "foot.struct-frame",
+   "upper_arm.elbow-extension-stop",
+   "thorax.shoulder-overload-bypass"
+  ],
+  "cases": {
+   "largest of every row": {
+    "kg": 11.489,
+    "litres": 9.697,
+    "segments": {
+     "seg.abdomen": [
+      0.36,
+      0.264
+     ],
+     "seg.foot": [
+      0.433,
+      0.615
+     ],
+     "seg.forearm": [
+      0.307,
+      0.544
+     ],
+     "seg.pelvis": [
+      1.119,
+      1.229
+     ],
+     "seg.shank": [
+      1.09,
+      2.603
+     ],
+     "seg.thigh": [
+      4.954,
+      4.05
+     ],
+     "seg.thorax": [
+      0.45,
+      1.057
+     ],
+     "seg.upper_arm": [
+      0.984,
+      1.126
+     ]
+    }
+   },
+   "smallest of every row": {
+    "kg": 4.571,
+    "litres": 2.716,
+    "segments": {
+     "seg.abdomen": [
+      0.16,
+      0.099
+     ],
+     "seg.foot": [
+      0.305,
+      0.499
+     ],
+     "seg.forearm": [
+      0.197,
+      0.28
+     ],
+     "seg.pelvis": [
+      0.53,
+      0.454
+     ],
+     "seg.shank": [
+      0.489,
+      0.958
+     ],
+     "seg.thigh": [
+      0.615,
+      1.52
+     ],
+     "seg.thorax": [
+      0.279,
+      0.379
+     ],
+     "seg.upper_arm": [
+      0.141,
+      0.384
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0.761,
+  "decision": "Bone arrangement: what each bone houses and is made of",
+  "key": "bones",
+  "live_cases": [
+   "largest of every row",
+   "smallest of every row"
+  ],
+  "note": "Smallest volume and smallest mass of a row can come from different arrangements, so this is an upper value of the spread.",
+  "rank": 3,
+  "row_ids": [
+   "abdomen.struct-waist-link",
+   "foot.struct-frame",
+   "forearm.bone",
+   "pelvis.main-bearing-hip-axis1",
+   "pelvis.struct-frame",
+   "shank.bone",
+   "shank.main-bearing-ankle",
+   "thigh.bone",
+   "thigh.main-bearing-hip-axis2",
+   "thigh.main-bearing-hip-rotation",
+   "thigh.main-bearing-knee",
+   "thorax.clavicle",
+   "thorax.main-bearing-shoulder-pitch",
+   "thorax.main-bearing-shoulder-roll",
+   "upper_arm.bone",
+   "upper_arm.main-bearing-elbow",
+   "upper_arm.main-bearing-shoulder-yaw"
+  ],
+  "rows_that_appear_or_change": 17,
+  "spread": {
+   "kg": 6.917,
+   "litres": 6.981,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 0.166,
+     "litres": 0.2
+    },
+    "seg.foot": {
+     "kg": 0.117,
+     "litres": 0.128
+    },
+    "seg.forearm": {
+     "kg": 0.264,
+     "litres": 0.109
+    },
+    "seg.pelvis": {
+     "kg": 0.775,
+     "litres": 0.589
+    },
+    "seg.shank": {
+     "kg": 1.645,
+     "litres": 0.601
+    },
+    "seg.thigh": {
+     "kg": 2.53,
+     "litres": 4.339
+    },
+    "seg.thorax": {
+     "kg": 0.678,
+     "litres": 0.172
+    },
+    "seg.upper_arm": {
+     "kg": 0.742,
+     "litres": 0.843
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 6.917,
+   "litres": 6.981,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 0.166,
+     "litres": 0.2
+    },
+    "seg.foot": {
+     "kg": 0.117,
+     "litres": 0.128
+    },
+    "seg.forearm": {
+     "kg": 0.264,
+     "litres": 0.109
+    },
+    "seg.pelvis": {
+     "kg": 0.775,
+     "litres": 0.589
+    },
+    "seg.shank": {
+     "kg": 1.645,
+     "litres": 0.601
+    },
+    "seg.thigh": {
+     "kg": 2.53,
+     "litres": 4.339
+    },
+    "seg.thorax": {
+     "kg": 0.678,
+     "litres": 0.172
+    },
+    "seg.upper_arm": {
+     "kg": 0.742,
+     "litres": 0.843
+    }
+   }
+  }
+ },
+ {
   "answer_removes": "Gears on the shaft remove the 118 to 212 mm cable wheels and let the shaft bearings and guide pulleys shrink; cable stages remove two gear units with no price or seller on record.",
   "blocked_rows": [
    "pelvis.spine-fe-shaft",
@@ -406,62 +600,62 @@
   ],
   "cases": {
    "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4": {
-    "kg": 6.7,
-    "litres": 2.956,
+    "kg": 6.706,
+    "litres": 2.959,
     "segments": {
      "seg.pelvis": [
-      2.956,
-      6.7
+      2.959,
+      6.706
      ]
     }
    },
    "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5": {
-    "kg": 7.663,
-    "litres": 3.113,
+    "kg": 7.672,
+    "litres": 3.117,
     "segments": {
      "seg.pelvis": [
-      3.113,
-      7.663
+      3.117,
+      7.672
      ]
     }
    },
    "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25": {
-    "kg": 7.363,
-    "litres": 2.963,
+    "kg": 7.369,
+    "litres": 2.966,
     "segments": {
      "seg.pelvis": [
-      2.963,
-      7.363
+      2.966,
+      7.369
      ]
     }
    },
    "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4": {
-    "kg": 5.793,
-    "litres": 2.907,
+    "kg": 5.796,
+    "litres": 2.908,
     "segments": {
      "seg.pelvis": [
-      2.907,
-      5.793
+      2.908,
+      5.796
      ]
     }
    },
    "spine-fe.ake90-cable5 + spine-lat.ake90-cable5": {
-    "kg": 6.756,
-    "litres": 3.063,
+    "kg": 6.762,
+    "litres": 3.066,
     "segments": {
      "seg.pelvis": [
-      3.063,
-      6.756
+      3.066,
+      6.762
      ]
     }
    },
    "spine-fe.ake90-cable5 + spine-lat.ro100-csg25": {
-    "kg": 6.456,
-    "litres": 2.914,
+    "kg": 6.459,
+    "litres": 2.915,
     "segments": {
      "seg.pelvis": [
-      2.914,
-      6.456
+      2.915,
+      6.459
      ]
     }
    },
@@ -476,12 +670,12 @@
     }
    },
    "spine-fe.ro100-csg32 + spine-lat.ake90-cable5": {
-    "kg": 7.707,
-    "litres": 3.347,
+    "kg": 7.71,
+    "litres": 3.349,
     "segments": {
      "seg.pelvis": [
-      3.347,
-      7.707
+      3.349,
+      7.71
      ]
     }
    },
@@ -514,12 +708,12 @@
   "per_axis": {
    "cases": {
     "spine-fe.2xake90-cable2.6": [
-     1.617,
-     4.554
+     1.62,
+     4.56
     ],
     "spine-fe.ake90-cable5": [
-     1.568,
-     3.647
+     1.569,
+     3.65
     ],
     "spine-fe.ro100-csg32": [
      1.852,
@@ -530,8 +724,8 @@
      2.146
     ],
     "spine-lat.ake90-cable5": [
-     1.495,
-     3.109
+     1.497,
+     3.112
     ],
     "spine-lat.ro100-csg25": [
      1.346,
@@ -539,27 +733,27 @@
     ]
    },
    "forward-back": {
-    "kg": 0.951,
-    "litres": 0.284,
+    "kg": 0.948,
+    "litres": 0.283,
     "segments": {
      "seg.pelvis": {
-      "kg": 0.951,
-      "litres": 0.284
+      "kg": 0.948,
+      "litres": 0.283
      }
     }
    },
    "side": {
-    "kg": 0.963,
-    "litres": 0.156,
+    "kg": 0.966,
+    "litres": 0.158,
     "segments": {
      "seg.pelvis": {
-      "kg": 0.963,
-      "litres": 0.156
+      "kg": 0.966,
+      "litres": 0.158
      }
     }
    }
   },
-  "rank": 3,
+  "rank": 4,
   "row_ids": [
    "pelvis.fe-a-driver",
    "pelvis.fe-a-housing",
@@ -569,11 +763,13 @@
    "pelvis.fe-b-driver",
    "pelvis.fe-b-motor",
    "pelvis.fe-b-mount",
+   "pelvis.fe-b-rotor-encoder",
    "pelvis.fe-b-stage-drum",
    "pelvis.fe-b-stage-wheel",
    "pelvis.fe-c-driver",
    "pelvis.fe-c-motor",
    "pelvis.fe-c-mount",
+   "pelvis.fe-c-rotor-encoder",
    "pelvis.fe-c-stage-drum",
    "pelvis.fe-c-stage-wheel",
    "pelvis.lat-a-driver",
@@ -588,12 +784,13 @@
    "pelvis.lat-c-driver",
    "pelvis.lat-c-motor",
    "pelvis.lat-c-mount",
+   "pelvis.lat-c-rotor-encoder",
    "pelvis.lat-c-stage-drum",
    "pelvis.lat-c-stage-wheel",
    "pelvis.spine-fe-bearings",
    "pelvis.spine-lat-guides"
   ],
-  "rows_that_appear_or_change": 31,
+  "rows_that_appear_or_change": 34,
   "spread": {
    "kg": 1.914,
    "litres": 0.441,
@@ -652,7 +849,7 @@
    "developer kit as sold"
   ],
   "note": "",
-  "rank": 4,
+  "rank": 5,
   "row_ids": [
    "thorax.compute-cooling",
    "thorax.compute-devkit",
@@ -751,7 +948,7 @@
    "13 cells in series (702 Wh pack)"
   ],
   "note": "Litres and kilograms: driver boards of one reference set (smallest passing option per joint, chest-cable shoulder, rigid neck) and the pack. 12 cells: ODrive Pro swapped for the moteus x1 (56 x 56 x 10 mm, 25 A continuous; the hip's 21 A motor on it is not checked for heat), pack scaled 12/13.",
-  "rank": 5,
+  "rank": 6,
   "row_ids": [
    "abdomen.battery-700",
    "pelvis.fe-a-driver",
@@ -995,12 +1192,12 @@
     }
    },
    "hiprot.ake90-ple080": {
-    "kg": 7.78,
-    "litres": 2.382,
+    "kg": 7.786,
+    "litres": 2.386,
     "segments": {
      "seg.thigh": [
-      2.382,
-      7.78
+      2.386,
+      7.786
      ]
     }
    }
@@ -1012,7 +1209,7 @@
    "hiprot.ake90-cable3"
   ],
   "note": "",
-  "rank": 6,
+  "rank": 7,
   "row_ids": [
    "thigh.hiprot.driver",
    "thigh.hiprot.drum",
@@ -1033,16 +1230,17 @@
    "thigh.hiprotple.driver",
    "thigh.hiprotple.gearbox",
    "thigh.hiprotple.motor",
-   "thigh.hiprotple.mount"
+   "thigh.hiprotple.mount",
+   "thigh.hiprotple.rotor-encoder"
   ],
-  "rows_that_appear_or_change": 20,
+  "rows_that_appear_or_change": 21,
   "spread": {
-   "kg": 4.672,
-   "litres": 1.008,
+   "kg": 4.678,
+   "litres": 1.012,
    "segments": {
     "seg.thigh": {
-     "kg": 4.672,
-     "litres": 1.008
+     "kg": 4.678,
+     "litres": 1.012
     }
    }
   },
@@ -1173,7 +1371,7 @@
    "battery-940, two half packs"
   ],
   "note": "The rows list the pack in the belly. If the pack goes to the chest, the whole spread moves there and this line rises.",
-  "rank": 7,
+  "rank": 8,
   "row_ids": [
    "abdomen.battery-470",
    "abdomen.battery-700",
@@ -1257,7 +1455,7 @@
    "ankle.ro60x4, one board per kit"
   ],
   "note": "",
-  "rank": 8,
+  "rank": 9,
   "row_ids": [
    "shank.ankle3.driver",
    "shank.ankle3.guide",
@@ -1355,7 +1553,7 @@
    "knee.ri85-screw5"
   ],
   "note": "",
-  "rank": 9,
+  "rank": 10,
   "row_ids": [
    "shank.knee.crank",
    "shank.kneel5.crank",
@@ -1459,7 +1657,7 @@
   "key": "elbow",
   "live_cases": [],
   "note": "No live case: all three are too long.",
-  "rank": 10,
+  "rank": 11,
   "row_ids": [
    "upper_arm.elbow.eci30-gp32s.cable",
    "upper_arm.elbow.eci30-gp32s.driver",
@@ -1499,10 +1697,5 @@
    "litres": 0.0,
    "segments": {}
   }
- },
- {
-  "decision": "Bone arrangement: what each bone houses and is made of",
-  "key": "bones",
-  "waiting": "no struct-*.yaml rows with a range yet"
  }
 ]

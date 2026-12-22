@@ -81,8 +81,8 @@
   note: 'Harmonia''s comms-imu row: 0.05 l'
 - id: pelvis.joint-encoders
   segment: seg.pelvis
-  part: 'Joint ring encoder (RLS AksIM-2, 29 mm ring): hips 3 a side, lumbosacral joint 3'
-  count: 9
+  part: 'Joint ring encoder (RLS AksIM-2, 29 mm ring): lumbosacral joint, 3'
+  count: 3
   volume_l: 0.003
   mass_kg: 0.012
   depends_unreviewed: &id001
@@ -93,8 +93,8 @@
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'six of the nine belong to the hips: the leg list should not add them again. The lumbosacral three assume a single three-axis joint; the no-springs column has nine levels, so what they measure is open. USD 239 each;
-    body size is memo 139''s estimate'
+  note: memo 139 counts nine in the pelvis; the other six, at the hips, are pelvis.hip-encoders. The lumbosacral three assume a single three-axis joint; the no-springs column has nine levels, so what they measure is open.
+    USD 239 each; body size is memo 139's estimate
 - id: pelvis.imu
   segment: seg.pelvis
   part: Pelvis motion sensor (Xsens MTi-3)
@@ -430,6 +430,21 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.fe-b-rotor-encoder
+  segment: seg.pelvis
+  part: Rotor angle chip, magnet and board
+  count: 1
+  volume_l: 0.0015
+  mass_kg: 0.003
+  option_of: spine-fe.ake90-cable5
+  depends_unreviewed: *id001
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis
 - id: pelvis.fe-b-mount
   segment: seg.pelvis
   part: 'Mount: two 6 mm aluminium plates'
@@ -522,6 +537,21 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.fe-c-rotor-encoder
+  segment: seg.pelvis
+  part: Rotor angle chip, magnet and board
+  count: 2
+  volume_l: 0.0015
+  mass_kg: 0.003
+  option_of: spine-fe.2xake90-cable2.6
+  depends_unreviewed: *id001
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis
 - id: pelvis.fe-c-mount
   segment: seg.pelvis
   part: 'Mount: two 6 mm aluminium plates'
@@ -778,6 +808,21 @@
   obtain: buy-single
   in_harmonia: 'no'
   note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.lat-c-rotor-encoder
+  segment: seg.pelvis
+  part: Rotor angle chip, magnet and board
+  count: 1
+  volume_l: 0.0015
+  mass_kg: 0.003
+  option_of: spine-lat.ake90-cable5
+  depends_unreviewed: *id001
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
+  source_kind: repo
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis
 - id: pelvis.lat-c-mount
   segment: seg.pelvis
   part: 'Mount: two 6 mm aluminium plates'

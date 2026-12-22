@@ -19,10 +19,7 @@ NAME = dict(ORDER)
 MARGIN_WORDS = {"envelope": "torque at speed", "recurring_peak": "repeated peak", "tail": "rare peak", "thermal": "heat", "life": "life",
                 "speed_over_required_set": "speed over the whole required set"}
 # Parts two helpers both counted: (row that keeps the count, row to leave out, why). Volumes and masses are read from the rows.
-DOUBLE_COUNTED = [
-    ("thorax.joint-encoders", "thorax.shoulder-encoders", "the trunk row's 9 already hold the 6 shoulder chips"),
-    ("pelvis.joint-encoders", "pelvis.hip-encoders", "the trunk row's 9 already hold the 6 hip rings"),
-]
+DOUBLE_COUNTED = []  # none left: the encoder rows were split by joint (notes/fix.md)
 
 
 def load_rows():
@@ -90,6 +87,17 @@ def worst_margin(o):
     speed row that also decides `passes`. Sensitivity entries (worst_at_friction_*) are left out."""
     us = [(e["u"], k) for k, e in (o.get("margins") or {}).items() if isinstance(e, dict) and e.get("u") is not None and not k.startswith("worst_at")]
     return max(us) if us else (None, "")
+
+
+def room(o):
+    """The option's room state in words. `passes` in the shortlists is load only."""
+    s = o["fit_state"]
+    return {"fits-checked": "fits, checked", "not-placed": "not placed", "does-not-fit": "does not fit"}[s] + (f": {o['fit_miss']}" if s == "does-not-fit" else "")
+
+
+def usable(o):
+    """Holds the loads and is not known to miss the room."""
+    return bool(o["passes"]) and o["fit_state"] != "does-not-fit"
 
 
 def stats(rows):
