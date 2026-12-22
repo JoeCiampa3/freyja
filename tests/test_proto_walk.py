@@ -910,6 +910,36 @@ def test_the_hand_over_starts_from_the_foots_own_motion_and_is_gone_after_its_ti
         assert all(np.all(q == 0.0) for part in c._handover(*other, dpos, dvel, om) for q in part)
 
 
+def test_the_swing_foots_task_comes_in_over_its_weight_time_after_the_tips_lift():
+    """M3 session 2 (2026-12-22): the six rows came in at full weight in the control step the toe's tip left the floor, and the lower
+    back's sideways torque went to its limit (128 N m) for up to 10 ms where the plan had less grip to give (friction 0.6, seed 0)."""
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    push, H = {"key": (4, "left")}, float(P["walk_handover_weight_s"])
+    assert 0.0 < H < float(P["walk_handover_s"])
+    c._hand = None
+    assert c._handover_share(2.0, push) == 1.0                          # no push-off's swing under way
+    c._hand = {"key": push["key"], "t": 2.0, "pos": None, "rot": None}
+    w = [c._handover_share(2.0 + x * H, push) for x in np.linspace(0.0, 1.0, 11)]
+    assert 0.0 < w[0] <= 0.05 and w[-1] == pytest.approx(1.0, abs=1e-12) and np.all(np.diff(w) > 0.0)
+    assert c._handover_share(2.0 + 5 * H, push) == 1.0
+    for other in (None, {"key": (5, "right")}):                         # a catch step, another step: at once, as they were
+        assert c._handover_share(2.0, other) == 1.0
+
+
+def test_the_pushing_foot_plans_for_less_grip_than_the_others():
+    """M3 session 2 (2026-12-22, experiment e3-friction-0p6): the QP's friction is a pyramid, so a push along its diagonal may ask for
+    0.85 of the load, and the push-off did: on a floor of friction 0.6 two of three walks fell."""
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    push, share = {"key": (4, "left"), "side": "left"}, float(P["walk_pushoff_mu_share"])
+    assert float(P["friction_mu"]) * share * math.sqrt(2.0) < 0.6       # its diagonal too is inside a floor of friction 0.6
+    for state in ("stand", "unload"):
+        assert np.array_equal(c._grip_shares(push, state), [1.0] * 4 + [share] * 4)
+    for args in ((push, "swing"), (None, "stand"), (None, "swing")):    # the stance foot alone, standing, a catch step: as they were
+        assert np.array_equal(c._grip_shares(*args), np.ones(8))
+
+
 def test_a_pushing_off_legs_knee_may_not_straighten_past_the_landing_knee_before_it_lands():
     """M3 session 2 (2026-12-22): she landed every push-off step with the knee on its stop (-1.6 deg; Joe asked for 5 to 15). From the
     knee curve's hand-over to the touchdown the knee's lower end in the QP is swing_knee_land_deg."""
@@ -936,7 +966,7 @@ def test_a_pushing_off_legs_knee_may_not_straighten_past_the_landing_knee_before
 
 def test_the_push_offs_parameters_are_the_same_in_the_three_scenarios():
     keys = [k for k in P if k.startswith(("walk_pushoff", "walk_tip", "walk_handover", "walk_swing_knee", "walk_swing_horizontal"))]
-    assert len(keys) == 10 and "walk_preswing" not in P
+    assert len(keys) == 12 and "walk_preswing" not in P
     for scn in ("stand", "step"):
         q = proto.load_scenario(scn)["params"]
         assert {k: q[k] for k in keys} == {k: P[k] for k in keys}, scn

@@ -531,6 +531,24 @@ class Controller:
             hd["rot"] = wbc_step._quintic(zero, omega, zero, zero, H)
         return wbc_step._eval(hd["pos"], 0.0, H, t - hd["t"]), wbc_step._eval(hd["rot"], 0.0, H, t - hd["t"])
 
+    def _handover_share(self, t, push) -> float:
+        """The share of w_swing_foot the pushing-off foot's six rows have t into its swing (M3 session 2): from 0.02 at the tip's lift
+        to 1 over walk_handover_weight_s (smoothstep); 1 for every other swing."""
+        H, hd = float(self.p["walk_handover_weight_s"]), self._hand
+        if H <= 0.0 or hd is None or push is None or hd["key"] != push["key"]:
+            return 1.0
+        x = min(max((t - hd["t"]) / H, 0.0), 1.0)
+        return 0.02 + 0.98 * x * x * (3.0 - 2.0 * x)
+
+    def _grip_shares(self, push, state) -> np.ndarray:
+        """Each contact point's share of friction_mu, (n_points,): walk_pushoff_mu_share under the foot that pushes off, from the
+        other's touchdown to its own lift (M3 session 2), 1 under every other."""
+        out = np.ones(self.n_points)
+        if push is not None and state != "swing":
+            k = SIDES.index(push["side"])
+            out[4 * k:4 * k + 4] = float(self.p["walk_pushoff_mu_share"])
+        return out
+
     def _tip_roll(self, t, side, pitch, toe_m, hinge_m) -> tuple:
         """(height, vertical speed) of the pushing-off foot's toe hinge t - t_lift into the tip roll: the toe, its tip on the floor,
         unbends from its bend at the ball's lift to straight over walk_tip_s (quintic), the foot at its present pitch; and the hinge
@@ -940,7 +958,7 @@ class Controller:
                 prev = float(self.last["res"]["f"][4 * i:4 * i + 4, 2].sum())
                 max_load[i] = max(min(max_load[i], prev + r.mass * r.g / (self.rate_hz * T_load)), float(min_load[i]))
         foot_eq, tasks = [], []
-        mu_scale = np.ones(self.n_points)                     # each point's share of friction_mu (pass 6: a swing toe's tip)
+        mu_scale = self._grip_shares(push, st.state)          # each point's share of friction_mu (pass 6: a swing toe's tip, below)
         swing_rows = 0
         knee_sw = self._swing_knee(t, xi, w, feet, margin, frames)
         self._row_scale = np.ones(6)
@@ -1100,7 +1118,7 @@ class Controller:
                         T3 = np.vstack([fw, [-fw[1], fw[0], 0.0], [0.0, 0.0, 1.0]])
                         J6 = np.vstack([T3 @ J6[:3], J6[3:]]) * g[:, None]
                         b6 = np.concatenate([T3 @ b6[:3], b6[3:]]) * g
-                    tasks.append(("swing", J6, b6, float(p["w_swing_foot"])))
+                    tasks.append(("swing", J6, b6, float(p["w_swing_foot"]) * self._handover_share(t, push)))
                     swing_rows = 6
         hull = st.balance_hull(feet, margin)
         # centre of mass: the capture-point law horizontally (at the stand point, or the stance foot while stepping). No height

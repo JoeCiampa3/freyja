@@ -179,6 +179,8 @@ params:
   walk_tip_s: 0.10
   walk_tip_share: 0.12
   walk_handover_s: 0.10
+  walk_handover_weight_s: 0.02
+  walk_pushoff_mu_share: 0.6
   walk_swing_horizontal_start_share: 0.0
   walk_swing_knee_base_deg: 11.6
   walk_swing_knee_release_from: 0.35
