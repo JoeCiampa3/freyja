@@ -150,7 +150,7 @@
   mass_kg: 0.414
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#harness/thorax/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'yes'
@@ -215,7 +215,7 @@
   mass_kg: 0.006
   depends_unreviewed: *id001
   located_by: free
-  source: 'estimate: 12 x 12 mm module (memo 139) on a carrier'
+  source: 'estimate: the carrier is not chosen, and it sets the size; the module alone is 12 x 12 mm (memo 139)'
   source_kind: estimate
   status: estimated
   obtain: buy-single
@@ -282,7 +282,7 @@
   - compute-carrier
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#cooling/130/total_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: 'yes'
@@ -294,17 +294,28 @@
   shape:
     type: cylinder
     diameter: 104
-    length: 10
-  mass_kg: 0.115
+    length: 22
+  mass_kg: 0.252
+  range:
+  - assumes: '1 cable a side, 10 mm wide, as first listed: stands no motor here at its peak'
+    volume_l: 0.0849
+    mass_kg: 0.115
+  - assumes: 2 cables a side, 16 mm wide
+    volume_l: 0.1359
+    mass_kg: 0.183
+  - assumes: 3 cables a side, 22 mm wide
+    volume_l: 0.1869
+    mass_kg: 0.252
   depends_unreviewed: &id002
   - memo137
   located_by: 'axis: spine twist, T8/9'
-  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/sector_twist/volume_l
-  source_kind: derived
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/sector_twist_3/volume_l
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: volume-only
-  note: 'memo 137 claims C22: clears the ribs by 10.8 mm; left and right hit rib 9. Collar and anchors not designed. Volume is the full disc'
+  note: 'memo 137 claims C22: clears the ribs by 10.8 mm; left and right hit rib 9. Collar and anchors not designed. Volume is the full disc. Width follows the cables a side that stand the motor''s peak pull: three with the
+    AK80-64 or AKE90-8, two with the AK60-39; the axial room was checked for a narrower sector only'
 - id: thorax.twist-a-motor
   segment: seg.thorax
   part: CubeMars AK60-39 V3.0 KV80, driver built in
@@ -330,28 +341,28 @@
   shape:
     type: cylinder
     diameter: 40
-    length: 10
-  mass_kg: 0.034
+    length: 16
+  mass_kg: 0.054
   option_of: spine-twist.ak60-39-cable2.8
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/twist_ak60/drum/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
   note: ''
 - id: thorax.twist-a-conduit
   segment: seg.thorax
-  part: Two conduits with 2.38 mm cable, 200 mm
+  part: 4 conduits with 2.38 mm cable, 200 mm
   count: 1
   shape:
     type: box
     size:
     - 200
     - 12
-    - 6
-  mass_kg: 0.05
+    - 12
+  mass_kg: 0.1
   option_of: spine-twist.ak60-39-cable2.8
   depends_unreviewed: *id002
   located_by: free
@@ -374,7 +385,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ak60/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -404,12 +415,12 @@
   shape:
     type: cylinder
     diameter: 54
-    length: 16
-  mass_kg: 0.11
+    length: 40
+  mass_kg: 0.286
   option_of: spine-twist.ak80-64-cable2
   depends_unreviewed: *id002
   located_by: free
-  source: 'estimate: trunk_sizes.json spine/twist_ak80/drum plus the 0.05 kg conduits'
+  source: 'estimate: trunk_sizes.json spine/twist_ak80/drum plus 0.05 kg of conduits a cable pair'
   source_kind: estimate
   status: estimated
   obtain: in-house
@@ -428,7 +439,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ak80/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -458,12 +469,12 @@
   shape:
     type: cylinder
     diameter: 84
-    length: 12
-  mass_kg: 0.2
+    length: 28
+  mass_kg: 0.479
   option_of: spine-twist.ake90-cable1.25
   depends_unreviewed: *id002
   located_by: free
-  source: 'estimate: trunk_sizes.json spine/twist_ake90/drum plus the 0.05 kg conduits'
+  source: 'estimate: trunk_sizes.json spine/twist_ake90/drum plus 0.05 kg of conduits a cable pair'
   source_kind: estimate
   status: estimated
   obtain: in-house
@@ -517,7 +528,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'

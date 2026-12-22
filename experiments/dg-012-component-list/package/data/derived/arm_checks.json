@@ -37,6 +37,13 @@
  "pitch.ak10v3-bowden": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 893.0,
   "arm_speed_at_no_load_deg_s": 391.2,
+  "clavicle_spare_mm": {
+   "4": 3.756,
+   "6": 2.86
+  },
+  "conduit_bundle_grows_mm": 0.0,
+  "conduit_margin_left_mm": 8.15,
+  "conduits_per_side": 2,
   "mu010": {
    "envelope": 0.574,
    "recurring_peak": 0.532,
@@ -44,7 +51,9 @@
    "thermal": 0.506
   },
   "mu010_worst": 0.574,
-  "required_set_speed_u": 0.8481
+  "required_set_speed_u": 0.8481,
+  "rope_mm": 2.5,
+  "strands": 1
  },
  "pitch.ak10v3-direct": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 1920.0,
@@ -56,6 +65,13 @@
  "pitch.ak80-8-bowden": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 939.1,
   "arm_speed_at_no_load_deg_s": 411.4,
+  "clavicle_spare_mm": {
+   "4": 3.756,
+   "6": 2.86
+  },
+  "conduit_bundle_grows_mm": 0.0,
+  "conduit_margin_left_mm": 8.15,
+  "conduits_per_side": 2,
   "mu010": {
    "envelope": 0.968,
    "recurring_peak": 0.901,
@@ -63,7 +79,9 @@
    "thermal": 0.851
   },
   "mu010_worst": 0.968,
-  "required_set_speed_u": 0.8065
+  "required_set_speed_u": 0.8065,
+  "rope_mm": 2.5,
+  "strands": 1
  },
  "pitch.ake80-direct": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 1170.0,
@@ -75,6 +93,13 @@
  "pitch.ake90-bowden": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 1008.0,
   "arm_speed_at_no_load_deg_s": 441.6,
+  "clavicle_spare_mm": {
+   "6": 2.86,
+   "8": 1.02
+  },
+  "conduit_bundle_grows_mm": 1.15,
+  "conduit_margin_left_mm": 7.0,
+  "conduits_per_side": 4,
   "mu010": {
    "envelope": 0.323,
    "recurring_peak": 0.298,
@@ -82,7 +107,9 @@
    "thermal": 0.285
   },
   "mu010_worst": 0.323,
-  "required_set_speed_u": 0.7514
+  "required_set_speed_u": 0.7514,
+  "rope_mm": 2.5,
+  "strands": 2
  },
  "pitch.ake90-direct": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 1260.0,
@@ -94,6 +121,13 @@
  "roll.ak60-39-bowden": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 356.4,
   "arm_speed_at_no_load_deg_s": 356.4,
+  "clavicle_spare_mm": {
+   "4": 3.756,
+   "6": 2.86
+  },
+  "conduit_bundle_grows_mm": 0.0,
+  "conduit_margin_left_mm": 8.15,
+  "conduits_per_side": 2,
   "mu010": {
    "envelope": 0.694,
    "recurring_peak": 0.682,
@@ -101,11 +135,20 @@
    "thermal": 0.532
   },
   "mu010_worst": 0.694,
-  "required_set_speed_u": 0.9311
+  "required_set_speed_u": 0.9311,
+  "rope_mm": 3.0,
+  "strands": 1
  },
  "roll.ake90-bowden": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 894.7,
   "arm_speed_at_no_load_deg_s": 894.7,
+  "clavicle_spare_mm": {
+   "6": 2.86,
+   "8": 1.02
+  },
+  "conduit_bundle_grows_mm": 1.15,
+  "conduit_margin_left_mm": 7.0,
+  "conduits_per_side": 4,
   "mu010": {
    "envelope": 0.339,
    "recurring_peak": 0.314,
@@ -113,11 +156,20 @@
    "thermal": 0.272
   },
   "mu010_worst": 0.339,
-  "required_set_speed_u": 0.3709
+  "required_set_speed_u": 0.3709,
+  "rope_mm": 3.0,
+  "strands": 2
  },
  "roll.akh70-16-bowden": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 323.1,
   "arm_speed_at_no_load_deg_s": 323.1,
+  "clavicle_spare_mm": {
+   "6": 2.86,
+   "8": 1.02
+  },
+  "conduit_bundle_grows_mm": 1.15,
+  "conduit_margin_left_mm": 7.0,
+  "conduits_per_side": 4,
   "mu010": {
    "envelope": 0.534,
    "recurring_peak": 0.525,
@@ -125,7 +177,9 @@
    "thermal": 0.416
   },
   "mu010_worst": 0.534,
-  "required_set_speed_u": 1.027
+  "required_set_speed_u": 1.027,
+  "rope_mm": 2.5,
+  "strands": 2
  },
  "roll.k044100-screw": {
   "arm_speed_at_no_load_away_from_singular_line_deg_s": 390.1,
@@ -187,7 +241,9 @@
  },
  "series": {
   "yaw.ak45-36+elbow.eci30-gp32s": {
+   "both_pass_load": false,
    "elbow_mm": 170.1,
+   "elbow_passes_load": true,
    "measured_room_20mm_across_mm": 110.0,
    "measured_room_starts_below_sjc_mm": 110.0,
    "over_by_mm": 40.1,
@@ -195,10 +251,13 @@
    "room_at_the_drive_diameter_mm": 85.0,
    "straight_room_below_yaw_mm": 130.0,
    "sum_mm": 226.6,
-   "yaw_mm": 56.5
+   "yaw_mm": 56.5,
+   "yaw_passes_load": false
   },
   "yaw.ak45-36+elbow.k044050-screw": {
+   "both_pass_load": false,
    "elbow_mm": 137.2,
+   "elbow_passes_load": true,
    "measured_room_20mm_across_mm": 110.0,
    "measured_room_starts_below_sjc_mm": 110.0,
    "over_by_mm": 7.2,
@@ -206,10 +265,13 @@
    "room_at_the_drive_diameter_mm": 62.0,
    "straight_room_below_yaw_mm": 130.0,
    "sum_mm": 193.7,
-   "yaw_mm": 56.5
+   "yaw_mm": 56.5,
+   "yaw_passes_load": false
   },
   "yaw.ak45-36+elbow.ri30-screw": {
+   "both_pass_load": false,
    "elbow_mm": 112.8,
+   "elbow_passes_load": false,
    "measured_room_20mm_across_mm": 110.0,
    "measured_room_starts_below_sjc_mm": 110.0,
    "over_by_mm": -17.2,
@@ -217,10 +279,13 @@
    "room_at_the_drive_diameter_mm": 66.0,
    "straight_room_below_yaw_mm": 130.0,
    "sum_mm": 169.3,
-   "yaw_mm": 56.5
+   "yaw_mm": 56.5,
+   "yaw_passes_load": false
   },
   "yaw.k032100-gp32+elbow.eci30-gp32s": {
+   "both_pass_load": true,
    "elbow_mm": 170.1,
+   "elbow_passes_load": true,
    "measured_room_20mm_across_mm": 60.0,
    "measured_room_starts_below_sjc_mm": 160.0,
    "over_by_mm": 111.2,
@@ -228,10 +293,13 @@
    "room_at_the_drive_diameter_mm": 35.0,
    "straight_room_below_yaw_mm": 58.9,
    "sum_mm": 297.7,
-   "yaw_mm": 127.6
+   "yaw_mm": 127.6,
+   "yaw_passes_load": true
   },
   "yaw.k032100-gp32+elbow.k044050-screw": {
+   "both_pass_load": true,
    "elbow_mm": 137.2,
+   "elbow_passes_load": true,
    "measured_room_20mm_across_mm": 60.0,
    "measured_room_starts_below_sjc_mm": 160.0,
    "over_by_mm": 78.3,
@@ -239,10 +307,13 @@
    "room_at_the_drive_diameter_mm": 12.0,
    "straight_room_below_yaw_mm": 58.9,
    "sum_mm": 264.8,
-   "yaw_mm": 127.6
+   "yaw_mm": 127.6,
+   "yaw_passes_load": true
   },
   "yaw.k032100-gp32+elbow.ri30-screw": {
+   "both_pass_load": false,
    "elbow_mm": 112.8,
+   "elbow_passes_load": false,
    "measured_room_20mm_across_mm": 60.0,
    "measured_room_starts_below_sjc_mm": 160.0,
    "over_by_mm": 53.9,
@@ -250,10 +321,13 @@
    "room_at_the_drive_diameter_mm": 16.0,
    "straight_room_below_yaw_mm": 58.9,
    "sum_mm": 240.4,
-   "yaw_mm": 127.6
+   "yaw_mm": 127.6,
+   "yaw_passes_load": true
   },
   "yaw.ri30-gp32+elbow.eci30-gp32s": {
+   "both_pass_load": false,
    "elbow_mm": 170.1,
+   "elbow_passes_load": true,
    "measured_room_20mm_across_mm": 80.0,
    "measured_room_starts_below_sjc_mm": 140.0,
    "over_by_mm": 77.6,
@@ -261,10 +335,13 @@
    "room_at_the_drive_diameter_mm": 55.0,
    "straight_room_below_yaw_mm": 92.5,
    "sum_mm": 264.1,
-   "yaw_mm": 94
+   "yaw_mm": 94,
+   "yaw_passes_load": false
   },
   "yaw.ri30-gp32+elbow.k044050-screw": {
+   "both_pass_load": false,
    "elbow_mm": 137.2,
+   "elbow_passes_load": true,
    "measured_room_20mm_across_mm": 80.0,
    "measured_room_starts_below_sjc_mm": 140.0,
    "over_by_mm": 44.7,
@@ -272,10 +349,13 @@
    "room_at_the_drive_diameter_mm": 32.0,
    "straight_room_below_yaw_mm": 92.5,
    "sum_mm": 231.2,
-   "yaw_mm": 94
+   "yaw_mm": 94,
+   "yaw_passes_load": false
   },
   "yaw.ri30-gp32+elbow.ri30-screw": {
+   "both_pass_load": false,
    "elbow_mm": 112.8,
+   "elbow_passes_load": false,
    "measured_room_20mm_across_mm": 80.0,
    "measured_room_starts_below_sjc_mm": 140.0,
    "over_by_mm": 20.3,
@@ -283,7 +363,27 @@
    "room_at_the_drive_diameter_mm": 36.0,
    "straight_room_below_yaw_mm": 92.5,
    "sum_mm": 206.8,
-   "yaw_mm": 94
+   "yaw_mm": 94,
+   "yaw_passes_load": false
+  }
+ },
+ "series_summary": {
+  "note": "sum_mm = yaw stack plus elbow drive; room_mm = the measured clear length 20 mm across below the yaw stack's end; over_by_mm = elbow drive less room. The AK45-36 yaw unit is 55 mm across against 44 mm of room, so its pairs miss on width as well",
+  "pairs": 9,
+  "pairs_that_fit": 0,
+  "shortest_of_any_kind": {
+   "elbow_mm": 112.8,
+   "over_by_mm": 2.8,
+   "pair": "yaw.ak45-36+elbow.ri30-screw",
+   "room_mm": 110.0,
+   "sum_mm": 169.3
+  },
+  "shortest_whose_members_both_pass_load": {
+   "elbow_mm": 137.2,
+   "over_by_mm": 77.2,
+   "pair": "yaw.k032100-gp32+elbow.k044050-screw",
+   "room_mm": 60.0,
+   "sum_mm": 264.8
   }
  },
  "yaw.ak45-36": {

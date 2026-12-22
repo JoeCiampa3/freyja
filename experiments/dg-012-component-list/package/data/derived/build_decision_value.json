@@ -21,22 +21,22 @@
     }
    },
    "chest Bowden: pitch.ak10v3-bowden + roll.ake90-bowden": {
-    "kg": 5.969,
-    "litres": 2.308,
+    "kg": 6.333,
+    "litres": 2.454,
     "segments": {
      "seg.thorax": [
-      2.308,
-      5.969
+      2.454,
+      6.333
      ]
     }
    },
    "chest Bowden: pitch.ak10v3-bowden + roll.akh70-16-bowden": {
-    "kg": 4.521,
-    "litres": 2.113,
+    "kg": 4.818,
+    "litres": 2.235,
     "segments": {
      "seg.thorax": [
-      2.113,
-      4.521
+      2.235,
+      4.818
      ]
     }
    },
@@ -51,52 +51,52 @@
     }
    },
    "chest Bowden: pitch.ak80-8-bowden + roll.ake90-bowden": {
-    "kg": 5.23,
-    "litres": 2.036,
+    "kg": 5.595,
+    "litres": 2.182,
     "segments": {
      "seg.thorax": [
-      2.036,
-      5.23
+      2.182,
+      5.595
      ]
     }
    },
    "chest Bowden: pitch.ak80-8-bowden + roll.akh70-16-bowden": {
-    "kg": 3.782,
-    "litres": 1.842,
+    "kg": 4.08,
+    "litres": 1.963,
     "segments": {
      "seg.thorax": [
-      1.842,
-      3.782
+      1.963,
+      4.08
      ]
     }
    },
    "chest Bowden: pitch.ake90-bowden + roll.ak60-39-bowden": {
-    "kg": 5.617,
-    "litres": 2.032,
+    "kg": 6.009,
+    "litres": 2.189,
     "segments": {
      "seg.thorax": [
-      2.032,
-      5.617
+      2.189,
+      6.009
      ]
     }
    },
    "chest Bowden: pitch.ake90-bowden + roll.ake90-bowden": {
-    "kg": 7.322,
-    "litres": 2.346,
+    "kg": 8.079,
+    "litres": 2.649,
     "segments": {
      "seg.thorax": [
-      2.346,
-      7.322
+      2.649,
+      8.079
      ]
     }
    },
    "chest Bowden: pitch.ake90-bowden + roll.akh70-16-bowden": {
-    "kg": 5.874,
-    "litres": 2.151,
+    "kg": 6.563,
+    "litres": 2.43,
     "segments": {
      "seg.thorax": [
-      2.151,
-      5.874
+      2.43,
+      6.563
      ]
     }
    },
@@ -191,7 +191,7 @@
     }
    }
   },
-  "chest_pelvis_litres": 1.365,
+  "chest_pelvis_litres": 1.669,
   "decision": "Shoulder concept: pitch and roll from the chest, or on the joint",
   "key": "shoulder",
   "live_cases": [
@@ -273,22 +273,244 @@
   ],
   "rows_that_appear_or_change": 67,
   "spread": {
-   "kg": 5.054,
-   "litres": 1.365,
+   "kg": 5.811,
+   "litres": 1.669,
    "segments": {
     "seg.thorax": {
-     "kg": 5.054,
-     "litres": 1.365
+     "kg": 5.811,
+     "litres": 1.669
     }
    }
   },
   "spread_live_cases_only": {
-   "kg": 3.058,
-   "litres": 0.352,
+   "kg": 3.815,
+   "litres": 0.655,
    "segments": {
     "seg.thorax": {
-     "kg": 3.058,
-     "litres": 0.352
+     "kg": 3.815,
+     "litres": 0.655
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "Gears on the shaft remove the 118 to 212 mm cable wheels and let the shaft bearings and guide pulleys shrink; cable stages remove two gear units with no price or seller on record.",
+  "blocked_rows": [
+   "pelvis.spine-fe-shaft",
+   "pelvis.spine-lat-shaft",
+   "pelvis.spine-lat-bearings",
+   "pelvis.spine-hubs"
+  ],
+  "cases": {
+   "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4": {
+    "kg": 7.04,
+    "litres": 3.157,
+    "segments": {
+     "seg.pelvis": [
+      3.157,
+      7.04
+     ]
+    }
+   },
+   "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5": {
+    "kg": 8.584,
+    "litres": 3.664,
+    "segments": {
+     "seg.pelvis": [
+      3.664,
+      8.584
+     ]
+    }
+   },
+   "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25": {
+    "kg": 7.369,
+    "litres": 2.708,
+    "segments": {
+     "seg.pelvis": [
+      2.708,
+      7.369
+     ]
+    }
+   },
+   "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4": {
+    "kg": 6.62,
+    "litres": 3.401,
+    "segments": {
+     "seg.pelvis": [
+      3.401,
+      6.62
+     ]
+    }
+   },
+   "spine-fe.ake90-cable5 + spine-lat.ake90-cable5": {
+    "kg": 8.164,
+    "litres": 3.908,
+    "segments": {
+     "seg.pelvis": [
+      3.908,
+      8.164
+     ]
+    }
+   },
+   "spine-fe.ake90-cable5 + spine-lat.ro100-csg25": {
+    "kg": 6.949,
+    "litres": 2.952,
+    "segments": {
+     "seg.pelvis": [
+      2.952,
+      6.949
+     ]
+    }
+   },
+   "spine-fe.ro100-csg32 + spine-lat.ak80-64-cable4": {
+    "kg": 7.078,
+    "litres": 3.131,
+    "segments": {
+     "seg.pelvis": [
+      3.131,
+      7.078
+     ]
+    }
+   },
+   "spine-fe.ro100-csg32 + spine-lat.ake90-cable5": {
+    "kg": 8.622,
+    "litres": 3.638,
+    "segments": {
+     "seg.pelvis": [
+      3.638,
+      8.622
+     ]
+    }
+   },
+   "spine-fe.ro100-csg32 + spine-lat.ro100-csg25": {
+    "kg": 7.407,
+    "litres": 2.682,
+    "segments": {
+     "seg.pelvis": [
+      2.682,
+      7.407
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 1.226,
+  "decision": "Spine bends: motor and gear on the shaft, or a motor with a cable stage",
+  "key": "spine-bend",
+  "live_cases": [
+   "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4",
+   "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5",
+   "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25",
+   "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4",
+   "spine-fe.ake90-cable5 + spine-lat.ake90-cable5",
+   "spine-fe.ake90-cable5 + spine-lat.ro100-csg25",
+   "spine-fe.ro100-csg32 + spine-lat.ak80-64-cable4",
+   "spine-fe.ro100-csg32 + spine-lat.ake90-cable5",
+   "spine-fe.ro100-csg32 + spine-lat.ro100-csg25"
+  ],
+  "note": "Counts what changes with the form: small shaft bearings and light guide pulleys with the drive on the shaft, large ones with a stage.",
+  "per_axis": {
+   "cases": {
+    "spine-fe.2xake90-cable2.6": [
+     1.62,
+     4.56
+    ],
+    "spine-fe.ake90-cable5": [
+     1.864,
+     4.14
+    ],
+    "spine-fe.ro100-csg32": [
+     1.594,
+     4.598
+    ],
+    "spine-lat.ak80-64-cable4": [
+     1.537,
+     2.48
+    ],
+    "spine-lat.ake90-cable5": [
+     2.044,
+     4.024
+    ],
+    "spine-lat.ro100-csg25": [
+     1.088,
+     2.809
+    ]
+   },
+   "forward-back": {
+    "kg": 0.458,
+    "litres": 0.27,
+    "segments": {
+     "seg.pelvis": {
+      "kg": 0.458,
+      "litres": 0.27
+     }
+    }
+   },
+   "side": {
+    "kg": 1.544,
+    "litres": 0.956,
+    "segments": {
+     "seg.pelvis": {
+      "kg": 1.544,
+      "litres": 0.956
+     }
+    }
+   }
+  },
+  "rank": 2,
+  "row_ids": [
+   "pelvis.fe-a-driver",
+   "pelvis.fe-a-housing",
+   "pelvis.fe-a-motor",
+   "pelvis.fe-a-mount",
+   "pelvis.fe-a-reducer",
+   "pelvis.fe-b-driver",
+   "pelvis.fe-b-motor",
+   "pelvis.fe-b-mount",
+   "pelvis.fe-b-rotor-encoder",
+   "pelvis.fe-b-stage-drum",
+   "pelvis.fe-b-stage-wheel",
+   "pelvis.fe-c-driver",
+   "pelvis.fe-c-motor",
+   "pelvis.fe-c-mount",
+   "pelvis.fe-c-rotor-encoder",
+   "pelvis.fe-c-stage-drum",
+   "pelvis.fe-c-stage-wheel",
+   "pelvis.lat-a-driver",
+   "pelvis.lat-a-housing",
+   "pelvis.lat-a-motor",
+   "pelvis.lat-a-mount",
+   "pelvis.lat-a-reducer",
+   "pelvis.lat-b-motor",
+   "pelvis.lat-b-mount",
+   "pelvis.lat-b-stage-drum",
+   "pelvis.lat-b-stage-wheel",
+   "pelvis.lat-c-driver",
+   "pelvis.lat-c-motor",
+   "pelvis.lat-c-mount",
+   "pelvis.lat-c-rotor-encoder",
+   "pelvis.lat-c-stage-drum",
+   "pelvis.lat-c-stage-wheel",
+   "pelvis.spine-fe-bearings",
+   "pelvis.spine-lat-guides"
+  ],
+  "rows_that_appear_or_change": 34,
+  "spread": {
+   "kg": 2.002,
+   "litres": 1.226,
+   "segments": {
+    "seg.pelvis": {
+     "kg": 2.002,
+     "litres": 1.226
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 2.002,
+   "litres": 1.226,
+   "segments": {
+    "seg.pelvis": {
+     "kg": 2.002,
+     "litres": 1.226
     }
    }
   }
@@ -352,7 +574,7 @@
    "neck.ake60"
   ],
   "note": "",
-  "rank": 2,
+  "rank": 3,
   "row_ids": [
    "head_neck.neck-lock",
    "thorax.neck.ak45-36.bearings",
@@ -408,16 +630,16 @@
   ],
   "cases": {
    "largest of every row": {
-    "kg": 11.489,
-    "litres": 9.697,
+    "kg": 10.983,
+    "litres": 9.531,
     "segments": {
      "seg.abdomen": [
       0.36,
       0.264
      ],
      "seg.foot": [
-      0.433,
-      0.615
+      0.473,
+      0.657
      ],
      "seg.forearm": [
       0.307,
@@ -429,11 +651,11 @@
      ],
      "seg.shank": [
       1.09,
-      2.603
+      1.695
      ],
      "seg.thigh": [
-      4.954,
-      4.05
+      4.748,
+      4.41
      ],
      "seg.thorax": [
       0.45,
@@ -446,16 +668,16 @@
     }
    },
    "smallest of every row": {
-    "kg": 4.571,
-    "litres": 2.716,
+    "kg": 4.874,
+    "litres": 2.79,
     "segments": {
      "seg.abdomen": [
       0.16,
       0.099
      ],
      "seg.foot": [
-      0.305,
-      0.499
+      0.335,
+      0.531
      ],
      "seg.forearm": [
       0.197,
@@ -466,12 +688,12 @@
       0.454
      ],
      "seg.shank": [
-      0.489,
-      0.958
+      0.528,
+      1.111
      ],
      "seg.thigh": [
-      0.615,
-      1.52
+      0.62,
+      1.637
      ],
      "seg.thorax": [
       0.279,
@@ -492,7 +714,7 @@
    "smallest of every row"
   ],
   "note": "Smallest volume and smallest mass of a row can come from different arrangements, so this is an upper value of the spread.",
-  "rank": 3,
+  "rank": 4,
   "row_ids": [
    "abdomen.struct-waist-link",
    "foot.struct-frame",
@@ -514,16 +736,16 @@
   ],
   "rows_that_appear_or_change": 17,
   "spread": {
-   "kg": 6.917,
-   "litres": 6.981,
+   "kg": 6.109,
+   "litres": 6.741,
    "segments": {
     "seg.abdomen": {
      "kg": 0.166,
      "litres": 0.2
     },
     "seg.foot": {
-     "kg": 0.117,
-     "litres": 0.128
+     "kg": 0.126,
+     "litres": 0.138
     },
     "seg.forearm": {
      "kg": 0.264,
@@ -534,12 +756,12 @@
      "litres": 0.589
     },
     "seg.shank": {
-     "kg": 1.645,
-     "litres": 0.601
+     "kg": 0.584,
+     "litres": 0.562
     },
     "seg.thigh": {
-     "kg": 2.53,
-     "litres": 4.339
+     "kg": 2.773,
+     "litres": 4.128
     },
     "seg.thorax": {
      "kg": 0.678,
@@ -552,16 +774,16 @@
    }
   },
   "spread_live_cases_only": {
-   "kg": 6.917,
-   "litres": 6.981,
+   "kg": 6.109,
+   "litres": 6.741,
    "segments": {
     "seg.abdomen": {
      "kg": 0.166,
      "litres": 0.2
     },
     "seg.foot": {
-     "kg": 0.117,
-     "litres": 0.128
+     "kg": 0.126,
+     "litres": 0.138
     },
     "seg.forearm": {
      "kg": 0.264,
@@ -572,12 +794,12 @@
      "litres": 0.589
     },
     "seg.shank": {
-     "kg": 1.645,
-     "litres": 0.601
+     "kg": 0.584,
+     "litres": 0.562
     },
     "seg.thigh": {
-     "kg": 2.53,
-     "litres": 4.339
+     "kg": 2.773,
+     "litres": 4.128
     },
     "seg.thorax": {
      "kg": 0.678,
@@ -586,228 +808,6 @@
     "seg.upper_arm": {
      "kg": 0.742,
      "litres": 0.843
-    }
-   }
-  }
- },
- {
-  "answer_removes": "Gears on the shaft remove the 118 to 212 mm cable wheels and let the shaft bearings and guide pulleys shrink; cable stages remove two gear units with no price or seller on record.",
-  "blocked_rows": [
-   "pelvis.spine-fe-shaft",
-   "pelvis.spine-lat-shaft",
-   "pelvis.spine-lat-bearings",
-   "pelvis.spine-hubs"
-  ],
-  "cases": {
-   "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4": {
-    "kg": 6.706,
-    "litres": 2.959,
-    "segments": {
-     "seg.pelvis": [
-      2.959,
-      6.706
-     ]
-    }
-   },
-   "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5": {
-    "kg": 7.672,
-    "litres": 3.117,
-    "segments": {
-     "seg.pelvis": [
-      3.117,
-      7.672
-     ]
-    }
-   },
-   "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25": {
-    "kg": 7.369,
-    "litres": 2.966,
-    "segments": {
-     "seg.pelvis": [
-      2.966,
-      7.369
-     ]
-    }
-   },
-   "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4": {
-    "kg": 5.796,
-    "litres": 2.908,
-    "segments": {
-     "seg.pelvis": [
-      2.908,
-      5.796
-     ]
-    }
-   },
-   "spine-fe.ake90-cable5 + spine-lat.ake90-cable5": {
-    "kg": 6.762,
-    "litres": 3.066,
-    "segments": {
-     "seg.pelvis": [
-      3.066,
-      6.762
-     ]
-    }
-   },
-   "spine-fe.ake90-cable5 + spine-lat.ro100-csg25": {
-    "kg": 6.459,
-    "litres": 2.915,
-    "segments": {
-     "seg.pelvis": [
-      2.915,
-      6.459
-     ]
-    }
-   },
-   "spine-fe.ro100-csg32 + spine-lat.ak80-64-cable4": {
-    "kg": 6.744,
-    "litres": 3.191,
-    "segments": {
-     "seg.pelvis": [
-      3.191,
-      6.744
-     ]
-    }
-   },
-   "spine-fe.ro100-csg32 + spine-lat.ake90-cable5": {
-    "kg": 7.71,
-    "litres": 3.349,
-    "segments": {
-     "seg.pelvis": [
-      3.349,
-      7.71
-     ]
-    }
-   },
-   "spine-fe.ro100-csg32 + spine-lat.ro100-csg25": {
-    "kg": 7.407,
-    "litres": 3.198,
-    "segments": {
-     "seg.pelvis": [
-      3.198,
-      7.407
-     ]
-    }
-   }
-  },
-  "chest_pelvis_litres": 0.441,
-  "decision": "Spine bends: motor and gear on the shaft, or a motor with a cable stage",
-  "key": "spine-bend",
-  "live_cases": [
-   "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4",
-   "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5",
-   "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25",
-   "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4",
-   "spine-fe.ake90-cable5 + spine-lat.ake90-cable5",
-   "spine-fe.ake90-cable5 + spine-lat.ro100-csg25",
-   "spine-fe.ro100-csg32 + spine-lat.ak80-64-cable4",
-   "spine-fe.ro100-csg32 + spine-lat.ake90-cable5",
-   "spine-fe.ro100-csg32 + spine-lat.ro100-csg25"
-  ],
-  "note": "Counts what changes with the form: small shaft bearings and light guide pulleys with the drive on the shaft, large ones with a stage. The two shaft-driven sets count the motor kit's volume twice (0.26 l each).",
-  "per_axis": {
-   "cases": {
-    "spine-fe.2xake90-cable2.6": [
-     1.62,
-     4.56
-    ],
-    "spine-fe.ake90-cable5": [
-     1.569,
-     3.65
-    ],
-    "spine-fe.ro100-csg32": [
-     1.852,
-     4.598
-    ],
-    "spine-lat.ak80-64-cable4": [
-     1.339,
-     2.146
-    ],
-    "spine-lat.ake90-cable5": [
-     1.497,
-     3.112
-    ],
-    "spine-lat.ro100-csg25": [
-     1.346,
-     2.809
-    ]
-   },
-   "forward-back": {
-    "kg": 0.948,
-    "litres": 0.283,
-    "segments": {
-     "seg.pelvis": {
-      "kg": 0.948,
-      "litres": 0.283
-     }
-    }
-   },
-   "side": {
-    "kg": 0.966,
-    "litres": 0.158,
-    "segments": {
-     "seg.pelvis": {
-      "kg": 0.966,
-      "litres": 0.158
-     }
-    }
-   }
-  },
-  "rank": 4,
-  "row_ids": [
-   "pelvis.fe-a-driver",
-   "pelvis.fe-a-housing",
-   "pelvis.fe-a-motor",
-   "pelvis.fe-a-mount",
-   "pelvis.fe-a-reducer",
-   "pelvis.fe-b-driver",
-   "pelvis.fe-b-motor",
-   "pelvis.fe-b-mount",
-   "pelvis.fe-b-rotor-encoder",
-   "pelvis.fe-b-stage-drum",
-   "pelvis.fe-b-stage-wheel",
-   "pelvis.fe-c-driver",
-   "pelvis.fe-c-motor",
-   "pelvis.fe-c-mount",
-   "pelvis.fe-c-rotor-encoder",
-   "pelvis.fe-c-stage-drum",
-   "pelvis.fe-c-stage-wheel",
-   "pelvis.lat-a-driver",
-   "pelvis.lat-a-housing",
-   "pelvis.lat-a-motor",
-   "pelvis.lat-a-mount",
-   "pelvis.lat-a-reducer",
-   "pelvis.lat-b-motor",
-   "pelvis.lat-b-mount",
-   "pelvis.lat-b-stage-drum",
-   "pelvis.lat-b-stage-wheel",
-   "pelvis.lat-c-driver",
-   "pelvis.lat-c-motor",
-   "pelvis.lat-c-mount",
-   "pelvis.lat-c-rotor-encoder",
-   "pelvis.lat-c-stage-drum",
-   "pelvis.lat-c-stage-wheel",
-   "pelvis.spine-fe-bearings",
-   "pelvis.spine-lat-guides"
-  ],
-  "rows_that_appear_or_change": 34,
-  "spread": {
-   "kg": 1.914,
-   "litres": 0.441,
-   "segments": {
-    "seg.pelvis": {
-     "kg": 1.914,
-     "litres": 0.441
-    }
-   }
-  },
-  "spread_live_cases_only": {
-   "kg": 1.914,
-   "litres": 0.441,
-   "segments": {
-    "seg.pelvis": {
-     "kg": 1.914,
-     "litres": 0.441
     }
    }
   }
@@ -888,16 +888,16 @@
   ],
   "cases": {
    "12 cells in series (648 Wh pack), small boards": {
-    "kg": 3.442,
-    "litres": 2.325,
+    "kg": 3.489,
+    "litres": 2.388,
     "segments": {
      "seg.abdomen": [
       1.762,
       3.018
      ],
      "seg.pelvis": [
-      0.094,
-      0.071
+      0.157,
+      0.118
      ],
      "seg.shank": [
       0.188,
@@ -914,16 +914,16 @@
     }
    },
    "13 cells in series (702 Wh pack)": {
-    "kg": 5.438,
-    "litres": 2.858,
+    "kg": 5.718,
+    "litres": 2.973,
     "segments": {
      "seg.abdomen": [
       1.909,
       3.27
      ],
      "seg.pelvis": [
-      0.171,
-      0.42
+      0.286,
+      0.7
      ],
      "seg.shank": [
       0.343,
@@ -940,7 +940,7 @@
     }
    }
   },
-  "chest_pelvis_litres": 0.077,
+  "chest_pelvis_litres": 0.129,
   "decision": "Battery of 13 or 12 cells in series",
   "key": "bus-voltage",
   "live_cases": [
@@ -984,16 +984,16 @@
   ],
   "rows_that_appear_or_change": 31,
   "spread": {
-   "kg": 1.996,
-   "litres": 0.533,
+   "kg": 2.229,
+   "litres": 0.585,
    "segments": {
     "seg.abdomen": {
      "kg": 0.252,
      "litres": 0.147
     },
     "seg.pelvis": {
-     "kg": 0.349,
-     "litres": 0.077
+     "kg": 0.582,
+     "litres": 0.129
     },
     "seg.shank": {
      "kg": 0.698,
@@ -1010,16 +1010,16 @@
    }
   },
   "spread_live_cases_only": {
-   "kg": 1.996,
-   "litres": 0.533,
+   "kg": 2.229,
+   "litres": 0.585,
    "segments": {
     "seg.abdomen": {
      "kg": 0.252,
      "litres": 0.147
     },
     "seg.pelvis": {
-     "kg": 0.349,
-     "litres": 0.077
+     "kg": 0.582,
+     "litres": 0.129
     },
     "seg.shank": {
      "kg": 0.698,
@@ -1145,21 +1145,22 @@
     "hip1.ake90-cable",
     "hip2.ake90-cable",
     "hiprot.ake90-cable3",
-    "knee.ri85-screw5",
+    "knee.ake90-rod",
     "pitch.ak10v3-bowden",
     "roll.ak60-39-bowden",
-    "spine-fe.ake90-cable5",
-    "spine-lat.ak80-64-cable4",
+    "spine-fe.2xake90-cable2.6",
+    "spine-lat.ro100-csg25",
     "spine-twist.ak60-39-cable2.8",
     "yaw.ri30-gp32"
    ],
    "swapped_rows": [
-    "pelvis.fe-b-driver",
+    "pelvis.fe-c-driver",
     "pelvis.hip1.driver",
+    "pelvis.lat-a-driver",
     "shank.ankle3.driver",
     "thigh.hip2.driver",
     "thigh.hiprot.driver",
-    "thigh.kneel5.driver"
+    "thigh.kneerod.driver"
    ],
    "unclassified": []
   }
@@ -1172,22 +1173,22 @@
   ],
   "cases": {
    "hiprot.ak10v3-cable6": {
-    "kg": 3.108,
-    "litres": 1.759,
+    "kg": 3.812,
+    "litres": 2.322,
     "segments": {
      "seg.thigh": [
-      1.759,
-      3.108
+      2.322,
+      3.812
      ]
     }
    },
    "hiprot.ake90-cable3": {
-    "kg": 4.036,
-    "litres": 1.374,
+    "kg": 4.324,
+    "litres": 1.589,
     "segments": {
      "seg.thigh": [
-      1.374,
-      4.036
+      1.589,
+      4.324
      ]
     }
    },
@@ -1235,12 +1236,12 @@
   ],
   "rows_that_appear_or_change": 21,
   "spread": {
-   "kg": 4.678,
-   "litres": 1.012,
+   "kg": 3.974,
+   "litres": 0.797,
    "segments": {
     "seg.thigh": {
-     "kg": 4.678,
-     "litres": 1.012
+     "kg": 3.974,
+     "litres": 0.797
     }
    }
   },
@@ -1501,7 +1502,7 @@
   }
  },
  {
-  "answer_removes": "Dropping the rod drive leaves one motor and two screws that differ by 6 mm of crank; the 5 mm lead is the one whose nut is in stock.",
+  "answer_removes": "No knee drive passes load now: with stairs and sit-to-stand taken as continuous the two screws miss on heat. Dropping the rod drive leaves one motor and two screws that differ by 6 mm of crank; the 5 mm lead is the one whose nut is in stock.",
   "blocked_rows": [
    "thigh.harness"
   ],
@@ -1548,10 +1549,7 @@
   "chest_pelvis_litres": 0,
   "decision": "Knee drive",
   "key": "knee",
-  "live_cases": [
-   "knee.ri85-screw4",
-   "knee.ri85-screw5"
-  ],
+  "live_cases": [],
   "note": "",
   "rank": 10,
   "row_ids": [
@@ -1600,18 +1598,9 @@
    }
   },
   "spread_live_cases_only": {
-   "kg": 0.228,
-   "litres": 0.006,
-   "segments": {
-    "seg.shank": {
-     "kg": 0.012,
-     "litres": 0.004
-    },
-    "seg.thigh": {
-     "kg": 0.216,
-     "litres": 0.01
-    }
-   }
+   "kg": 0.0,
+   "litres": 0.0,
+   "segments": {}
   }
  },
  {

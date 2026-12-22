@@ -33,10 +33,17 @@
    "u": 0.672
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.4246,
+    "static-hold-1kg": 0.6906,
+    "unloaded": 0.3899
+   },
    "case": "static-hold-1kg",
    "copper_w": 5.1,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: static-hold-1kg",
    "rms": 13.26,
-   "u": 0.6906
+   "u": 0.6906,
+   "u_with_rare_cases": 0.6906
   }
  },
  "roll.ake90-bowden": {
@@ -73,10 +80,17 @@
    "u": 0.1671
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.2158,
+    "static-hold-1kg": 0.3531,
+    "unloaded": 0.1881
+   },
    "case": "static-hold-1kg",
    "copper_w": 8.3,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: static-hold-1kg",
    "rms": 15.536,
-   "u": 0.3531
+   "u": 0.3531,
+   "u_with_rare_cases": 0.3531
   }
  },
  "roll.akh70-16-bowden": {
@@ -113,10 +127,17 @@
    "u": 0.5147
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.3313,
+    "static-hold-1kg": 0.5394,
+    "unloaded": 0.3016
+   },
    "case": "static-hold-1kg",
    "copper_w": 5.1,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: static-hold-1kg",
    "rms": 11.22,
-   "u": 0.5394
+   "u": 0.5394,
+   "u_with_rare_cases": 0.5394
   }
  }
 }

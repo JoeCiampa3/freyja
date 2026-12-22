@@ -33,10 +33,17 @@
    "u": 0.2125
   },
   "thermal": {
+   "by_case": {
+    "rom-sweep": 0.1507,
+    "stand-static": 0.0053,
+    "walk-1p4": 0.1287
+   },
    "case": "rom-sweep",
    "copper_w": 1.5,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static, rom-sweep",
    "rms": 6.632,
-   "u": 0.1507
+   "u": 0.1507,
+   "u_with_rare_cases": 0.1507
   }
  },
  "hip1.ake90-cable": {
@@ -73,10 +80,17 @@
    "u": 0.3625
   },
   "thermal": {
+   "by_case": {
+    "rom-sweep": 0.1361,
+    "stand-static": 0.0058,
+    "walk-1p4": 0.2117
+   },
    "case": "walk-1p4",
    "copper_w": 3.0,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static, rom-sweep",
    "rms": 9.313,
-   "u": 0.2117
+   "u": 0.2117,
+   "u_with_rare_cases": 0.2117
   }
  }
 }

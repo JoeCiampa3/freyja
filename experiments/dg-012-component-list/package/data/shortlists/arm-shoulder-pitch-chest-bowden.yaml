@@ -21,6 +21,20 @@ options:
       loaded: data/trials/arm_pitch.ak10v3-bowden_loaded.npz
       unloaded: data/trials/arm_pitch.ak10v3-bowden_unloaded.npz
       static-hold-1kg: data/trials/arm_pitch.ak10v3-bowden_hold.npz
+    cable:
+      rope: Marlow D12 DM20 2.5 mm in a Bowden conduit
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 13.459
+      drum_D_over_d: 10.8
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 2.5
+        breaking_load_n: 8200.0
+        strands: 1
     parts: drum r 13.46 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value)
   margins:
     envelope:
@@ -42,6 +56,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.9605
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/pitch.ak10v3-bowden/u
     worst_at_friction_0.10:
       u: 0.574
       script: scripts/arm_build.py
@@ -66,6 +84,18 @@ options:
   fit_state: fits-checked
   fit_source: 'data/shoulder/packaging.json#/chest/pitch/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit).
     Drum, mount, driver board, battery and computer are not in that search'
+  note: 'Rope: 1 x 2.5 mm a side stands the unit''s 3.9 kN peak pull at 0.96. Envelope row at 48 V (0.92); 2.05 at 43.2 V and past the motor''s top speed at 39 V (13S empty),
+    provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.9232
+    u_envelope_43p2v: 2.0533
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#pitch.ak10v3-bowden
+    u_required_speed_43p2v: 0.9423
+    u_required_speed_39v: 1.0438
   fit: fits, see fit_source
   obtain: buy-single
 - id: pitch.ake90-bowden
@@ -81,6 +111,21 @@ options:
       loaded: data/trials/arm_pitch.ake90-bowden_loaded.npz
       unloaded: data/trials/arm_pitch.ake90-bowden_unloaded.npz
       static-hold-1kg: data/trials/arm_pitch.ake90-bowden_hold.npz
+    cable:
+      rope: Marlow D12 DM20 2.5 mm in a Bowden conduit
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 2
+      drum_radius_mm: 23.149
+      drum_D_over_d: 18.5
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 2.5
+        breaking_load_n: 8200.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
     parts: drum r 23.15 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value)
   margins:
     envelope:
@@ -102,6 +147,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.8956
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/pitch.ake90-bowden/u
     worst_at_friction_0.10:
       u: 0.323
       script: scripts/arm_build.py
@@ -127,7 +176,20 @@ options:
   passes: true
   fit_state: fits-checked
   fit_source: 'data/shoulder/packaging.json#/chest/pitch/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit).
-    Drum, mount, driver board, battery and computer are not in that search'
+    Drum, mount, driver board, battery and computer are not in that search. That search ran a pair of conduits; the 4 this option now needs make the bundle 1.15 mm larger in
+    radius, which leaves 7.0 mm'
+  note: 'Rope: 2 x 2.5 mm a side stands the unit''s 7.3 kN peak pull at 0.90; the single 2.5 mm strand first listed did not (1.79). Envelope row at 48 V (0.52); 0.73 at 43.2
+    V and 1.47 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.5193
+    u_envelope_43p2v: 0.7272
+    u_envelope_39v: 1.4723
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#pitch.ake90-bowden
+    u_required_speed_43p2v: 0.8349
+    u_required_speed_39v: 0.9248
   fit: fits, see fit_source
   obtain: buy-single
 - id: pitch.ak80-8-bowden
@@ -143,6 +205,20 @@ options:
       loaded: data/trials/arm_pitch.ak80-8-bowden_loaded.npz
       unloaded: data/trials/arm_pitch.ak80-8-bowden_unloaded.npz
       static-hold-1kg: data/trials/arm_pitch.ak80-8-bowden_hold.npz
+    cable:
+      rope: Marlow D12 DM20 2.5 mm in a Bowden conduit
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 12.581
+      drum_D_over_d: 10.1
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 2.5
+        breaking_load_n: 8200.0
+        strands: 1
     parts: drum r 12.58 mm to capstan r 28.94 mm by a preloaded Bowden loop, 273.8 deg of bend; margins at conduit friction 0.20 (unsourced upper value)
   margins:
     envelope:
@@ -164,6 +240,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.4847
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/pitch.ak80-8-bowden/u
     worst_at_friction_0.10:
       u: 0.968
       script: scripts/arm_build.py
@@ -188,7 +268,20 @@ options:
   fit_state: fits-checked
   fit_source: 'data/shoulder/packaging.json#/chest/pitch/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit).
     Drum, mount, driver board, battery and computer are not in that search'
+  note: 'Rope: 1 x 2.5 mm a side stands the unit''s 2.0 kN peak pull at 0.48. Envelope row at 48 V (1.55); 2.51 at 43.2 V and 17.39 at 39 V (13S empty), provisional until record
+    0028 sets the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 1.5549
+    u_envelope_43p2v: 2.5128
+    u_envelope_39v: 17.3895
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#pitch.ak80-8-bowden
+    u_required_speed_43p2v: 0.8961
+    u_required_speed_39v: 0.9926
   miss: envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over)
-  lever: A lighter arm, a slower loaded swing, or a measured conduit friction near 0.05 to 0.10; or Joe's variant b, which has no conduit loss
+  lever: 'A sourced trajectory for the static-hold-1kg case: its RMS replaces the peak, and the row closes under 71 % of the peak; or a bounded duration and rest with a thermal
+    model in the catalog entry (adr-0009 D5(a) asks for both); or a larger motor'
   fit: fits, see fit_source
   obtain: buy-single

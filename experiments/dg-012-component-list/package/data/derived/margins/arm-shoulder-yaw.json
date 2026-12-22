@@ -33,10 +33,15 @@
    "u": 9999.0
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.2677,
+    "unloaded": 0.1469
+   },
    "case": "loaded",
    "copper_w": 0.1,
    "rms": 1.713,
-   "u": 0.2677
+   "u": 0.2677,
+   "u_with_rare_cases": 0.2677
   }
  },
  "yaw.k032100-gp32": {
@@ -73,10 +78,15 @@
    "u": 0.4893
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.3039,
+    "unloaded": 0.1523
+   },
    "case": "loaded",
    "copper_w": null,
    "rms": 0.029,
-   "u": 0.3039
+   "u": 0.3039,
+   "u_with_rare_cases": 0.3039
   }
  },
  "yaw.ri30-gp32": {
@@ -113,10 +123,15 @@
    "u": 0.6156
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.48,
+    "unloaded": 0.2413
+   },
    "case": "loaded",
    "copper_w": 1.4,
    "rms": 0.029,
-   "u": 0.48
+   "u": 0.48,
+   "u_with_rare_cases": 0.48
   }
  }
 }

@@ -33,10 +33,17 @@
    "u": 0.3626
   },
   "thermal": {
-   "case": "walk-1p4",
-   "copper_w": 3.3,
-   "rms": 9.744,
-   "u": 0.2214
+   "by_case": {
+    "sit-to-stand": 0.6693,
+    "stairs": 1.0575,
+    "walk-1p4": 0.2214
+   },
+   "case": "stairs",
+   "copper_w": 74.5,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stairs, sit-to-stand",
+   "rms": 46.529,
+   "u": 1.0575,
+   "u_with_rare_cases": 1.0575
   }
  },
  "knee.ri85-screw4": {
@@ -73,10 +80,17 @@
    "u": 0.5366
   },
   "thermal": {
-   "case": "walk-1p4",
-   "copper_w": 4.9,
-   "rms": 0.663,
-   "u": 0.4143
+   "by_case": {
+    "sit-to-stand": 1.1696,
+    "stairs": 1.6769,
+    "walk-1p4": 0.4143
+   },
+   "case": "stairs",
+   "copper_w": 80.5,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stairs, sit-to-stand",
+   "rms": 2.683,
+   "u": 1.6769,
+   "u_with_rare_cases": 1.6769
   }
  },
  "knee.ri85-screw5": {
@@ -113,10 +127,17 @@
    "u": 0.566
   },
   "thermal": {
-   "case": "walk-1p4",
-   "copper_w": 5.4,
-   "rms": 0.693,
-   "u": 0.4334
+   "by_case": {
+    "sit-to-stand": 1.1956,
+    "stairs": 1.7687,
+    "walk-1p4": 0.4334
+   },
+   "case": "stairs",
+   "copper_w": 89.6,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stairs, sit-to-stand",
+   "rms": 2.83,
+   "u": 1.7687,
+   "u_with_rare_cases": 1.7687
   }
  }
 }

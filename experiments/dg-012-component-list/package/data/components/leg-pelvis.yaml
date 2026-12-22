@@ -25,18 +25,18 @@
   shape:
     type: cylinder
     diameter: 30.0
-    length: 19.633
-  mass_kg: 0.037
+    length: 35.266
+  mass_kg: 0.067
   located_by: 'neighbour: pelvis.hip1.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip1_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip1.ake90-cable
   obtain: in-house
   in_harmonia: volume-only
-  note: 10 x the 3 mm rope. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+  note: 10 x the 3 mm rope, grooved for 2 strands side by side. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.wheel
   segment: seg.pelvis
   part: Joint wheel 100 mm, 3.35:1
@@ -44,21 +44,24 @@
   shape:
     type: cylinder
     diameter: 100.5
-    length: 19.633
-  mass_kg: 0.189
+    length: 35.266
+  mass_kg: 0.34
   range:
-  - assumes: 2.5 mm rope, drum 25 mm, breaks at 3.0 x demand and 0.60 x motor peak
-    volume_l: 0.108
-    mass_kg: 0.131
-  - assumes: 3 mm rope, drum 30 mm, breaks at 5.4 x demand and 1.09 x motor peak
-    volume_l: 0.156
-    mass_kg: 0.189
-  - assumes: 4 mm rope, drum 40 mm, breaks at 11.9 x demand and 2.39 x motor peak
-    volume_l: 0.277
-    mass_kg: 0.336
+  - assumes: '4 x 2.5 mm rope, drum 25 mm, wheel radius 41.9 mm, 56 mm wide: 2 x motor peak takes 0.83 of the break'
+    volume_l: 0.309
+    mass_kg: 0.376
+  - assumes: '2 x 3 mm rope, drum 30 mm, wheel radius 50.2 mm, 35 mm wide: 2 x motor peak takes 0.92 of the break'
+    volume_l: 0.28
+    mass_kg: 0.34
+  - assumes: '1 x 4 mm rope, drum 40 mm, wheel radius 67.0 mm, 25 mm wide: 2 x motor peak takes 0.84 of the break'
+    volume_l: 0.35
+    mass_kg: 0.426
+  - assumes: '1 x 5 mm rope, drum 50 mm, wheel radius 83.8 mm, 30 mm wide: 2 x motor peak takes 0.52 of the break'
+    volume_l: 0.662
+    mass_kg: 0.805
   located_by: 'axis: jnt.hip'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip1_cable/wheel_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -66,25 +69,26 @@
   obtain: in-house
   in_harmonia: volume-only
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 50 mm. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages`
-    lump (bodyplan/splits/jnt.hip.yaml)
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 50.2 mm and its rim corner is 53.3 mm from the joint centre. Harmonia
+    carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.rope
   segment: seg.pelvis
-  part: Rope pair, Marlow D12 DM20 3 mm
+  part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
   count: 2
-  volume_l: 0.008
-  mass_kg: 0.008
+  volume_l: 0.017
+  mass_kg: 0.016
   located_by: 'neighbour: pelvis.hip1.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip1_cable/rope_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip1.ake90-cable
   obtain: buy-single
   in_harmonia: volume-only
-  note: Tension 2266 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked. Harmonia carries
-    it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+  note: Tension 2266 N at the 1.4 m/s peak, 11333 N at motor peak torque, against 12300 N a strand; 2 x that is 0.92 of the break (1.84 with the single strand first
+    listed). The strands need an equaliser. Length assumes 150 mm between centres. Creep and bend life not checked. Harmonia carries it only inside its 0.6 l, 0.6
+    kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.drum-bearing
   segment: seg.pelvis
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -104,8 +108,8 @@
   option_of: hip1.ake90-cable
   obtain: buy-single
   in_harmonia: volume-only
-  note: C0 4.55 kN against about 2719 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end. Harmonia carries it only inside
-    its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+  note: 'C0 4.55 kN against about 2719 N on the drum (tension x 1.2 for preload, est.); the unit''s own 6810 carries the other end. At motor peak torque the drum
+    pulls 11.3 kN: half of it on this bearing is 5.7 kN, over its C0. Not resized. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)'
 - id: pelvis.hip1.mount
   segment: seg.pelvis
   part: Motor plate and outboard bearing arm, aluminium
@@ -186,18 +190,18 @@
   shape:
     type: cylinder
     diameter: 30.0
-    length: 18.863
-  mass_kg: 0.036
+    length: 33.726
+  mass_kg: 0.064
   located_by: 'neighbour: pelvis.hip1x2.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip1x2_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip1.2xake90-cable
   obtain: in-house
   in_harmonia: volume-only
-  note: 10 x the 3 mm rope. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+  note: 10 x the 3 mm rope, grooved for 2 strands side by side. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.wheel
   segment: seg.pelvis
   part: Joint wheel 87 mm, 2.9:1
@@ -205,21 +209,24 @@
   shape:
     type: cylinder
     diameter: 87.0
-    length: 18.863
-  mass_kg: 0.136
+    length: 33.726
+  mass_kg: 0.244
   range:
-  - assumes: 2.5 mm rope, drum 25 mm, breaks at 4.0 x demand and 0.60 x motor peak
-    volume_l: 0.078
-    mass_kg: 0.095
-  - assumes: 3 mm rope, drum 30 mm, breaks at 7.3 x demand and 1.09 x motor peak
-    volume_l: 0.112
-    mass_kg: 0.136
-  - assumes: 4 mm rope, drum 40 mm, breaks at 16.0 x demand and 2.39 x motor peak
-    volume_l: 0.199
-    mass_kg: 0.242
+  - assumes: '4 x 2.5 mm rope, drum 25 mm, wheel radius 36.2 mm, 54 mm wide: 2 x motor peak takes 0.83 of the break'
+    volume_l: 0.221
+    mass_kg: 0.269
+  - assumes: '2 x 3 mm rope, drum 30 mm, wheel radius 43.5 mm, 34 mm wide: 2 x motor peak takes 0.92 of the break'
+    volume_l: 0.2
+    mass_kg: 0.244
+  - assumes: '1 x 4 mm rope, drum 40 mm, wheel radius 58.0 mm, 24 mm wide: 2 x motor peak takes 0.84 of the break'
+    volume_l: 0.252
+    mass_kg: 0.306
+  - assumes: '1 x 5 mm rope, drum 50 mm, wheel radius 72.5 mm, 29 mm wide: 2 x motor peak takes 0.52 of the break'
+    volume_l: 0.475
+    mass_kg: 0.577
   located_by: 'axis: jnt.hip'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip1x2_cable/wheel_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -227,25 +234,26 @@
   obtain: in-house
   in_harmonia: volume-only
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 44 mm. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages`
-    lump (bodyplan/splits/jnt.hip.yaml)
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 43.5 mm and its rim corner is 46.7 mm from the joint centre. Harmonia
+    carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.rope
   segment: seg.pelvis
-  part: Rope pair, Marlow D12 DM20 3 mm
+  part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
   count: 4
-  volume_l: 0.008
-  mass_kg: 0.008
+  volume_l: 0.016
+  mass_kg: 0.016
   located_by: 'neighbour: pelvis.hip1x2.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip1x2_cable/rope_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip1.2xake90-cable
   obtain: buy-single
   in_harmonia: volume-only
-  note: Tension 1696 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked. Harmonia carries
-    it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+  note: Tension 1696 N at the 1.4 m/s peak, 11333 N at motor peak torque, against 12300 N a strand; 2 x that is 0.92 of the break (1.84 with the single strand first
+    listed). The strands need an equaliser. Length assumes 150 mm between centres. Creep and bend life not checked. Harmonia carries it only inside its 0.6 l, 0.6
+    kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.drum-bearing
   segment: seg.pelvis
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -265,8 +273,8 @@
   option_of: hip1.2xake90-cable
   obtain: buy-single
   in_harmonia: volume-only
-  note: C0 4.55 kN against about 2035 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end. Harmonia carries it only inside
-    its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+  note: 'C0 4.55 kN against about 2035 N on the drum (tension x 1.2 for preload, est.); the unit''s own 6810 carries the other end. At motor peak torque the drum
+    pulls 11.3 kN: half of it on this bearing is 5.7 kN, over its C0. Not resized. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)'
 - id: pelvis.hip1x2.mount
   segment: seg.pelvis
   part: Motor plate and outboard bearing arm, aluminium

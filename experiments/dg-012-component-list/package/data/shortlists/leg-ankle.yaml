@@ -60,7 +60,16 @@ options:
   passes: true
   fit_state: not-placed
   obtain: unknown
-  note: 'At 1.4 m/s three kits also pass on the model''s torque: 0.9547 (was 1.049). Equal current sharing assumed'
+  note: 'At 1.4 m/s three kits also pass on the model''s torque: 0.9547 (was 1.049). Equal current sharing assumed. Envelope row at 48 V (0.88); 0.88 at 43.2 V and
+    0.95 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.8805
+    u_envelope_43p2v: 0.8805
+    u_envelope_39v: 0.9467
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#ankle.ro60x3
 - id: ankle.ro60x4
   motor:
     name: CubeMars RO60 KV115 lite
@@ -112,4 +121,13 @@ options:
   passes: true
   fit_state: not-placed
   obtain: unknown
-  note: Model's torque 0.7556 (was 0.828). One more kit and board than the load now needs
+  note: Model's torque 0.7556 (was 0.828). One more kit and board than the load now needs. Envelope row at 48 V (0.70); 0.70 at 43.2 V and 0.78 at 39 V (13S empty),
+    provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.6975
+    u_envelope_43p2v: 0.6975
+    u_envelope_39v: 0.7788
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#ankle.ro60x4

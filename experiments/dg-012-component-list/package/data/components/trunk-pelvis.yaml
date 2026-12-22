@@ -56,7 +56,7 @@
   mass_kg: 0.224
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#harness/pelvis/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'yes'
@@ -140,7 +140,7 @@
   depends_unreviewed: *id002
   located_by: 'neighbour: pelvis.spine-fe-shaft'
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/sector_fe/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: volume-only
@@ -200,7 +200,7 @@
   depends_unreviewed: *id002
   located_by: 'neighbour: pelvis.spine-lat-shaft'
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/sector_lat/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: volume-only
@@ -258,12 +258,12 @@
   mass_kg: 0.35
   depends_unreviewed: *id002
   located_by: 'neighbour: the shafts'
-  source: 'estimate: Trantorque GT 25 mm, 45 x 47.6 mm (reseller page read by dg-008, branch he1d85, sources/parts.md P6); mass mine'
-  source_kind: estimate
+  source: https://uk.rs-online.com/p/locking-bushes/7542570
+  source_kind: fetch-summary
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
-  note: ''
+  note: 'Trantorque GT 25 mm, 390 N m, 45 x 47.6 mm, GBP 65.42 (RS page read by dg-008: sources/trunk-sources.md); mass is mine'
 - id: pelvis.fe-a-motor
   segment: seg.pelvis
   part: CubeMars RO100 KV55 lite frameless kit
@@ -294,7 +294,8 @@
   option_of: spine-fe.ro100-csg32
   depends_unreviewed: *id002
   located_by: free
-  source: 'estimate: diameter from the maker''s flange table, length 62 mm from memory of the drawing; mass and torques https://harmonicdrive.de/fileadmin/user_upload/2014_12_ED_1019642_CSG_2UH.pdf (fetch-summary)'
+  source: estimate, because the length (62 mm) is from memory of the drawing, which no page read here gives; diameter from the maker's flange table; mass and torques https://harmonicdrive.de/fileadmin/user_upload/2014_12_ED_1019642_CSG_2UH.pdf
+    (fetch-summary)
   source_kind: estimate
   status: estimated
   obtain: unknown
@@ -333,7 +334,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/csg32/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -342,20 +343,17 @@
   segment: seg.pelvis
   part: Motor housing and motor-side encoder for the frameless kit
   count: 1
-  shape:
-    type: cylinder
-    diameter: 118
-    length: 34
+  volume_l: 0.1139
   mass_kg: 0.35
   option_of: spine-fe.ro100-csg32
   depends_unreviewed: *id002
   located_by: free
-  source: 'estimate: 5 mm aluminium wall round the 108.3 x 28 mm kit; volume includes the kit'
+  source: 'estimate: 5 mm aluminium wall round the 108.3 x 28 mm kit, 118 x 34 mm outside; trunk_sizes.json spine/ro100_housing'
   source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
-  note: the kit's own volume is counted twice in the set total (0.26 l)
+  note: volume is the housing less the kit it encloses (0.37 l outside less 0.26 l), which has its own row
 - id: pelvis.fe-b-motor
   segment: seg.pelvis
   part: CubeMars AKE90-8 KV35
@@ -381,13 +379,13 @@
   shape:
     type: cylinder
     diameter: 212.0
-    length: 24
-  mass_kg: 1.372
+    length: 32
+  mass_kg: 1.83
   option_of: spine-fe.ake90-cable5
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x1/out/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -399,17 +397,18 @@
   shape:
     type: cylinder
     diameter: 44.0
-    length: 24
-  mass_kg: 0.099
+    length: 32
+  mass_kg: 0.131
   option_of: spine-fe.ake90-cable5
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x1/drum/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
-  note: cable D/d 12.6, 2431 N rated on a strand, cable factor 9.66 recurring and 6.44 rated before preload
+  note: 3 cables of 3.18 mm a strand (equaliser needed), D/d 12.6, 2431 N rated on a strand, cable factor 14.49 recurring and 9.66 rated before preload. At motor peak torque the pull is 8500 N; 2 x that is 0.72 of the break
+    (1.09 with the 2 first listed)
 - id: pelvis.fe-b-driver
   segment: seg.pelvis
   part: ODrive Pro driver board with heat spreader
@@ -458,7 +457,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -494,7 +493,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x2/out/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -512,11 +511,11 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x2/drum/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
-  note: cable D/d 13.8, 2210 N rated on a strand, cable factor 10.63 recurring and 7.09 rated before preload
+  note: 2 cables of 3.18 mm a strand (equaliser needed), D/d 13.8, 2210 N rated on a strand, cable factor 10.63 recurring and 7.09 rated before preload. At motor peak torque the pull is 7727 N; 2 x that is 0.99 of the break
 - id: pelvis.fe-c-driver
   segment: seg.pelvis
   part: ODrive Pro driver board with heat spreader
@@ -565,7 +564,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -600,7 +599,8 @@
   option_of: spine-lat.ro100-csg25
   depends_unreviewed: *id002
   located_by: free
-  source: 'estimate: diameter from the maker''s flange table, length 52 mm from memory of the drawing; mass and torques https://harmonicdrive.de/fileadmin/user_upload/2014_12_ED_1019642_CSG_2UH.pdf (fetch-summary)'
+  source: estimate, because the length (52 mm) is from memory of the drawing, which no page read here gives; diameter from the maker's flange table; mass and torques https://harmonicdrive.de/fileadmin/user_upload/2014_12_ED_1019642_CSG_2UH.pdf
+    (fetch-summary)
   source_kind: estimate
   status: estimated
   obtain: unknown
@@ -639,7 +639,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/csg25/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -648,20 +648,17 @@
   segment: seg.pelvis
   part: Motor housing and motor-side encoder for the frameless kit
   count: 1
-  shape:
-    type: cylinder
-    diameter: 118
-    length: 34
+  volume_l: 0.1139
   mass_kg: 0.35
   option_of: spine-lat.ro100-csg25
   depends_unreviewed: *id002
   located_by: free
-  source: 'estimate: as pelvis.fe-a-housing'
+  source: 'estimate: 5 mm aluminium wall round the 108.3 x 28 mm kit, 118 x 34 mm outside; trunk_sizes.json spine/ro100_housing'
   source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
-  note: the kit's own volume is counted twice in the set total (0.26 l)
+  note: volume is the housing less the kit it encloses (0.37 l outside less 0.26 l), which has its own row
 - id: pelvis.lat-b-motor
   segment: seg.pelvis
   part: CubeMars AK80-64 KV80, driver built in
@@ -687,13 +684,13 @@
   shape:
     type: cylinder
     diameter: 172.0
-    length: 16
-  mass_kg: 0.602
+    length: 24
+  mass_kg: 0.903
   option_of: spine-lat.ak80-64-cable4
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ak80/out/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -705,17 +702,18 @@
   shape:
     type: cylinder
     diameter: 44.0
-    length: 16
-  mass_kg: 0.066
+    length: 24
+  mass_kg: 0.099
   option_of: spine-lat.ak80-64-cable4
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ak80/drum/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
-  note: cable D/d 12.6, 2129 N rated on a strand, cable factor 5.52 recurring and 3.68 rated before preload
+  note: 2 cables of 3.18 mm a strand (equaliser needed), D/d 12.6, 2129 N rated on a strand, cable factor 11.04 recurring and 7.36 rated before preload. At motor peak torque the pull is 6000 N; 2 x that is 0.77 of the break
+    (1.53 with the 1 first listed)
 - id: pelvis.lat-b-mount
   segment: seg.pelvis
   part: 'Mount: two 6 mm aluminium plates'
@@ -729,7 +727,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ak80/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -759,13 +757,13 @@
   shape:
     type: cylinder
     diameter: 204.0
-    length: 16
-  mass_kg: 0.847
+    length: 32
+  mass_kg: 1.694
   option_of: spine-lat.ake90-cable5
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ake90/out/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -777,17 +775,18 @@
   shape:
     type: cylinder
     diameter: 44.0
-    length: 16
-  mass_kg: 0.066
+    length: 32
+  mass_kg: 0.131
   option_of: spine-lat.ake90-cable5
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ake90/drum/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
-  note: cable D/d 12.6, 1788 N rated on a strand, cable factor 6.57 recurring and 4.38 rated before preload
+  note: 3 cables of 3.18 mm a strand (equaliser needed), D/d 12.6, 1788 N rated on a strand, cable factor 19.71 recurring and 13.14 rated before preload. At motor peak torque the pull is 8500 N; 2 x that is 0.72 of the break
+    (2.17 with the 1 first listed)
 - id: pelvis.lat-c-driver
   segment: seg.pelvis
   part: ODrive Pro driver board with heat spreader
@@ -836,7 +835,7 @@
   depends_unreviewed: *id002
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'

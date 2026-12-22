@@ -29,7 +29,7 @@
   - memo137
   located_by: 'neighbour: abdomen.spine-column-lumbar'
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/tendons/mass_kg
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: volume-only
@@ -69,7 +69,7 @@
   mass_kg: 0.219
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#harness/abdomen/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'yes'
@@ -114,7 +114,7 @@
   - battery-470
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#battery/2P/one_layer/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
@@ -145,7 +145,7 @@
   - battery-700
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#battery/3P/one_layer/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: 'yes'
@@ -176,7 +176,7 @@
   - battery-940
   located_by: free
   source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#battery/4P/one_layer/volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'

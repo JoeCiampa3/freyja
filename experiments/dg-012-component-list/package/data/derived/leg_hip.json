@@ -207,6 +207,14 @@
    "folds_over_1": 0,
    "max": 0.9131
   },
+  "leave_one_subject_out": {
+   "failing_subjects": [],
+   "folds": 17,
+   "folds_that_fail": 0,
+   "rule": "the ratio set without one subject, that subject scored at it: chart, both torque bases, envelope row at 48 V; 1e6 = a sample past the chart's top speed",
+   "worst_u": 0.9131,
+   "worst_u_of_the_folds_that_pass": 0.9131
+  },
   "n": 3.35,
   "record_ratio": {
    "chart": {
@@ -534,6 +542,16 @@
    "folds": 17,
    "folds_over_1": 1,
    "max": 1000000.0
+  },
+  "leave_one_subject_out": {
+   "failing_subjects": [
+    "AB15"
+   ],
+   "folds": 17,
+   "folds_that_fail": 1,
+   "rule": "the ratio set without one subject, that subject scored at it: chart, both torque bases, envelope row at 48 V; 1e6 = a sample past the chart's top speed",
+   "worst_u": 1000000.0,
+   "worst_u_of_the_folds_that_pass": 0.9968
   },
   "n": 4.2,
   "record_ratio": {
@@ -1616,6 +1634,50 @@
     "dataset_direct_fe": 0.6963,
     "n": 5.65
    }
+  }
+ },
+ "voltage_sensitivity": {
+  "hip1.2xake90-cable": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 9999.0,
+   "u_43p2v": 2.9275,
+   "u_48v": 0.7304
+  },
+  "hip1.ake90-cable": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 9999.0,
+   "u_43p2v": 5.6861,
+   "u_48v": 0.9131
+  },
+  "hip2.ake90-cable": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 9999.0,
+   "u_43p2v": 1.2087,
+   "u_48v": 0.9968
+  },
+  "hip2.ake90-cable-turn15": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 9999.0,
+   "u_43p2v": 1.1249,
+   "u_48v": 0.8077
+  },
+  "hiprot.ak10v3-cable6": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 9999.0,
+   "u_43p2v": 9999.0,
+   "u_48v": 0.9686
+  },
+  "hiprot.ake90-cable3": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 0.5892,
+   "u_43p2v": 0.5892,
+   "u_48v": 0.5892
+  },
+  "hiprot.ake90-ple080": {
+   "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+   "u_39v": 9999.0,
+   "u_43p2v": 9999.0,
+   "u_48v": 0.4862
   }
  }
 }

@@ -5,35 +5,44 @@
   count: 1
   shape:
     type: tube
-    od: 32.0
-    id: 18.0
+    od: 34.0
+    id: 19.0
     length: 407.8
-  mass_kg: 0.6301
+  mass_kg: 0.7156
   range:
-  - assumes: '(a) 6061-T6 tube, smallest: 39 mm across, 13 mm wall; nothing inside'
+  - assumes: '(a) 7075-T6 tube, smallest: 34 mm across, 7.5 mm wall; nothing inside'
+    volume_l: 0.3703
+    mass_kg: 0.7156
+  - assumes: '(a) 7075-T6 tube, lightest: 39 mm across, 4.5 mm wall; nothing inside'
     volume_l: 0.4872
-    mass_kg: 1.1693
-  - assumes: '(a) 6061-T6 tube, lightest: 39.5 mm across, 11 mm wall; nothing inside'
+    mass_kg: 0.5589
+  - assumes: '(b) CFRP 0/90 tube, smallest: 39 mm across, 11.5 mm wall; nothing inside; bonded ends not designed'
+    volume_l: 0.4872
+    mass_kg: 0.6483
+  - assumes: '(b) CFRP 0/90 tube, lightest: 39.5 mm across, 10 mm wall; nothing inside; bonded ends not designed'
     volume_l: 0.4998
-    mass_kg: 1.0845
-  - assumes: '(a) 7075-T6 tube, smallest: 32 mm across, 7 mm wall; nothing inside'
+    mass_kg: 0.6048
+  - assumes: '7075-T6 tube: 32 mm across, 7 mm wall: 0053''s ceilings on the dataset torque basis only (the smaller one)'
     volume_l: 0.328
     mass_kg: 0.6301
-  - assumes: '(a) 7075-T6 tube, lightest: 39 mm across, 3.5 mm wall; nothing inside'
-    volume_l: 0.4872
-    mass_kg: 0.4473
-  - assumes: '(b) CFRP 0/90 tube, smallest: 38 mm across, 8 mm wall; nothing inside; bonded ends not designed'
+  - assumes: 'CFRP 0/90 tube: 38 mm across, 8 mm wall: 0053''s ceilings on the dataset torque basis only (the smaller one)'
     volume_l: 0.4625
     mass_kg: 0.492
-  - assumes: '(b) CFRP 0/90 tube, lightest: 39.5 mm across, 6.5 mm wall; nothing inside; bonded ends not designed'
-    volume_l: 0.4998
-    mass_kg: 0.4397
+  - assumes: 'CFRP 0/90 tube: 38.5 mm across, 14 mm wall: meets the advisory 1 mm deflection (0019 D3), 0.94 mm'
+    volume_l: 0.4748
+    mass_kg: 0.7032
+  - assumes: '7075-T6 tube: 34 mm across, 7.5 mm wall: if the shortlisted motors are selected, 0053 D5'
+    volume_l: 0.3703
+    mass_kg: 0.7156
+  - assumes: 'CFRP 0/90 tube: 39 mm across, 11.5 mm wall: if the shortlisted motors are selected, 0053 D5'
+    volume_l: 0.4872
+    mass_kg: 0.6483
   - assumes: '(c) 7075-T6 tube round three RO60 ankle kits: bore 70.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below'
-    volume_l: 0.2189
-    mass_kg: 0.4809
-  - assumes: '(c) CFRP 0/90 tube round three RO60 ankle kits: bore 70.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below'
-    volume_l: 0.2189
-    mass_kg: 0.3988
+    volume_l: 0.2384
+    mass_kg: 0.5203
+  - assumes: '(c) CFRP 0/90 tube round three RO60 ankle kits: bore 70.5 mm, wall 2 mm. Volume is ADDED volume, the wall plus any thinner tube below'
+    volume_l: 0.2617
+    mass_kg: 0.4754
   located_by: skeleton
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/tibia/a/7075-T6/smallest/od
   source_kind: derived
@@ -43,8 +52,10 @@
   option_of: ''
   obtain: in-house
   in_harmonia: 'no'
-  note: Shape is (a) 7075, smallest outside. The narrowest place is 39.5 mm across, 360 mm down; the ankle rod and harness must pass beside. If the rod
-    takes the ankle couple the bone can neck down there to 21 mm across, 4 mm wall. Advisory deflection 2.21 mm against 1.
+  note: 'Shape is (a) 7075, smallest outside, at 0053''s ceilings on the larger torque basis (knee 636, ankle 728 N m). In 6061 nothing fits: a solid bar
+    at 39.5 mm is at 1.135. The narrowest place is 39.5 mm across, 360 mm down; the ankle rod and harness must pass beside. If the rod takes the ankle couple
+    the bone can neck down there to 22 mm across, 5.5 mm wall. Deflection of this section: 2.15 mm against the advisory 1 mm; 1 mm needs more than the 39.5
+    mm there is in 7075 (a solid bar gives 1.07 mm) or 38.5 mm across, 14 mm wall in CFRP (0.70 kg). No shortlisted knee or ankle motor reaches its ceiling.'
 - id: shank.main-bearing-ankle
   segment: seg.shank
   part: Ankle pitch hinge bearing, NKI 20/16, one of a pair
@@ -56,10 +67,10 @@
     width: 16
   mass_kg: 0.04
   range:
-  - assumes: NKI 20/16, 20 x 32 x 16 mm, static safety 1.91
+  - assumes: NKI 20/16, 20 x 32 x 16 mm, static safety 1.67
     volume_l: 0.0129
     mass_kg: 0.04
-  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 3.3
+  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 2.9
     volume_l: 0.0227
     mass_kg: 0.066
   located_by: 'axis: jnt.ankle'
@@ -71,5 +82,5 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Static safety 1.91 at 0053''s ceilings, 2.71 at the shortlisted motor''s peak; life used 0.018. Bearings 28 mm apart, assumed. Needles carry no
+  note: 'Static safety 1.67 at 0053''s ceilings, 2.71 at the shortlisted motor''s peak; life used 0.018. Bearings 28 mm apart, assumed. Needles carry no
     end load: thrust washers are needed. Mass estimated (65 % solid steel ring).'

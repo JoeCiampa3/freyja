@@ -5,44 +5,61 @@
   count: 1
   shape:
     type: tube
-    od: 32.0
-    id: 17.0
+    od: 34.0
+    id: 18.0
     length: 398.4
-  mass_kg: 0.6462
+  mass_kg: 0.7315
   range:
-  - assumes: '(a) 6061-T6 tube, smallest: 41 mm across, 9 mm wall; nothing inside'
-    volume_l: 0.526
-    mass_kg: 0.9732
-  - assumes: '(a) 6061-T6 tube, lightest: 83 mm across, 1.5 mm wall; nothing inside'
-    volume_l: 2.1554
-    mass_kg: 0.4131
-  - assumes: '(a) 7075-T6 tube, smallest: 32 mm across, 7.5 mm wall; nothing inside'
+  - assumes: '(a) 6061-T6 tube, smallest: 43 mm across, 10.5 mm wall; nothing inside'
+    volume_l: 0.5785
+    mass_kg: 1.1531
+  - assumes: '(a) 6061-T6 tube, lightest: 81 mm across, 2 mm wall; nothing inside'
+    volume_l: 2.0528
+    mass_kg: 0.5339
+  - assumes: '(a) 7075-T6 tube, smallest: 34 mm across, 8 mm wall; nothing inside'
+    volume_l: 0.3617
+    mass_kg: 0.7315
+  - assumes: '(a) 7075-T6 tube, lightest: 63 mm across, 1.5 mm wall; nothing inside'
+    volume_l: 1.2418
+    mass_kg: 0.3244
+  - assumes: '(b) CFRP 0/90 tube, smallest: 45 mm across, 10.5 mm wall; nothing inside; bonded ends not designed'
+    volume_l: 0.6336
+    mass_kg: 0.7254
+  - assumes: '(b) CFRP 0/90 tube, lightest: 81 mm across, 2 mm wall; nothing inside; bonded ends not designed'
+    volume_l: 2.0528
+    mass_kg: 0.3164
+  - assumes: '7075-T6 tube: 32 mm across, 7.5 mm wall: 0053''s ceilings on the dataset torque basis only (the smaller one)'
     volume_l: 0.3204
     mass_kg: 0.6462
-  - assumes: '(a) 7075-T6 tube, lightest: 56 mm across, 1.5 mm wall; nothing inside'
-    volume_l: 0.9812
-    mass_kg: 0.2875
-  - assumes: '(b) CFRP 0/90 tube, smallest: 44 mm across, 9.5 mm wall; nothing inside; bonded ends not designed'
+  - assumes: 'CFRP 0/90 tube: 44 mm across, 9.5 mm wall: 0053''s ceilings on the dataset torque basis only (the smaller one)'
     volume_l: 0.6057
     mass_kg: 0.6563
-  - assumes: '(b) CFRP 0/90 tube, lightest: 75 mm across, 2 mm wall; nothing inside; bonded ends not designed'
-    volume_l: 1.76
-    mass_kg: 0.2924
+  - assumes: '7075-T6 tube: 50 mm across, 11.5 mm wall: meets the advisory 1 mm deflection (0019 D3), 0.99 mm'
+    volume_l: 0.7822
+    mass_kg: 1.5571
+  - assumes: 'CFRP 0/90 tube: 47 mm across, 11 mm wall: meets the advisory 1 mm deflection (0019 D3), 0.99 mm'
+    volume_l: 0.6912
+    mass_kg: 0.793
+  - assumes: '7075-T6 tube: 42 mm across, 9 mm wall: if the shortlisted motors are selected, 0053 D5'
+    volume_l: 0.5519
+    mass_kg: 1.0445
+  - assumes: 'CFRP 0/90 tube: 60 mm across, 15 mm wall: if the shortlisted motors are selected, 0053 D5'
+    volume_l: 1.1264
+    mass_kg: 1.3517
   - assumes: '(c) 7075-T6 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below'
-    volume_l: 0.1553
-    mass_kg: 0.4183
-  - assumes: '(c) CFRP 0/90 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube
-      below'
-    volume_l: 0.1553
-    mass_kg: 0.258
+    volume_l: 0.1582
+    mass_kg: 0.4244
+  - assumes: '(c) CFRP 0/90 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 2 mm. Volume is ADDED volume, the wall plus any thinner tube below'
+    volume_l: 0.2034
+    mass_kg: 0.3364
   - assumes: '(c) 7075-T6 tube round the AKE90-8 hip rotation motor: bore 107.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube
       below'
-    volume_l: 0.2275
-    mass_kg: 0.5384
+    volume_l: 0.2439
+    mass_kg: 0.5723
   - assumes: '(c) CFRP 0/90 tube round the AKE90-8 hip rotation motor: bore 107.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube
       below'
-    volume_l: 0.2275
-    mass_kg: 0.4172
+    volume_l: 0.2439
+    mass_kg: 0.4511
   located_by: skeleton
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/femur/a/7075-T6/smallest/od
   source_kind: derived
@@ -53,9 +70,11 @@
   option_of: ''
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Shape is (a) 7075, smallest outside. Barrel only, no end fittings. The advisory 1 mm (0019 D3) is missed: 5.62 mm; 1 mm needs 46.5 mm across, 11
-    mm wall in CFRP. (c) round the knee kit needs the motor fixed in the bone: today''s design swings it on trunnions. At the shortlisted hip motors'' peak:
-    37 mm across, 8 mm wall in 7075.'
+  note: 'Shape is (a) 7075, smallest outside, at 0053''s ceilings on the larger torque basis (hip 456 and 543 N m, knee 636). Barrel only, no end fittings.
+    Deflection of this section: 4.59 mm against the advisory 1 mm (0019 D3); 1 mm needs 50 mm across, 11.5 mm wall in 7075 (1.56 kg) or 47 mm across, 11
+    mm wall in CFRP (0.79 kg). (c) round the knee kit needs the motor fixed in the bone: today''s design swings it on trunnions. Shortlisted motors past
+    their ceiling: hip1 986 N m (hip1.2xake90-cable) against 456; hip2 850 N m (hip2.ake90-cable-turn15) against 543; hiprot 680 N m (hiprot.ake90-ple080)
+    against 228.'
 - id: thigh.main-bearing-hip-axis2
   segment: seg.thigh
   part: Hip axis 2 (cable) bearing, NKI 25/20, one of a pair
@@ -67,13 +86,13 @@
     width: 20
   mass_kg: 0.066
   range:
-  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 3.18
+  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 2.84
     volume_l: 0.0227
     mass_kg: 0.066
-  - assumes: 32006 X, 30 x 55 x 17 mm, static safety 3.3
+  - assumes: 32006 X, 30 x 55 x 17 mm, static safety 2.94
     volume_l: 0.0404
     mass_kg: 0.145
-  - assumes: 32008 X, 40 x 68 x 19 mm, static safety 5.32
+  - assumes: 32008 X, 40 x 68 x 19 mm, static safety 4.74
     volume_l: 0.069
     mass_kg: 0.23
   located_by: 'axis: jnt.hip'
@@ -85,7 +104,7 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Static safety 3.18 at 0053''s ceilings, 1.98 at the shortlisted motor''s peak; life used 0.001. Bearings 50 mm apart, assumed. Needles carry no
+  note: 'Static safety 2.84 at 0053''s ceilings, 1.98 at the shortlisted motor''s peak; life used 0.001. Bearings 50 mm apart, assumed. Needles carry no
     end load: thrust washers are needed. Mass estimated (65 % solid steel ring).'
 - id: thigh.main-bearing-hip-rotation
   segment: seg.thigh
@@ -98,10 +117,10 @@
     width: 17
   mass_kg: 0.145
   range:
-  - assumes: 32006 X, 30 x 55 x 17 mm, static safety 3.33
+  - assumes: 32006 X, 30 x 55 x 17 mm, static safety 2.98
     volume_l: 0.0404
     mass_kg: 0.145
-  - assumes: 32008 X, 40 x 68 x 19 mm, static safety 5.37
+  - assumes: 32008 X, 40 x 68 x 19 mm, static safety 4.81
     volume_l: 0.069
     mass_kg: 0.23
   located_by: 'axis: jnt.hip'
@@ -113,7 +132,7 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: Static safety 3.33 at 0053's ceilings, 2.06 at the shortlisted motor's peak; life used 0.000. Bearings 60 mm apart, assumed. Mass estimated (65
+  note: Static safety 2.98 at 0053's ceilings, 2.06 at the shortlisted motor's peak; life used 0.000. Bearings 60 mm apart, assumed. Mass estimated (65
     % solid steel ring).
 - id: thigh.main-bearing-knee
   segment: seg.thigh
@@ -126,10 +145,10 @@
     width: 16
   mass_kg: 0.04
   range:
-  - assumes: NKI 20/16, 20 x 32 x 16 mm, static safety 2.68
+  - assumes: NKI 20/16, 20 x 32 x 16 mm, static safety 1.9
     volume_l: 0.0129
     mass_kg: 0.04
-  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 4.65
+  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 3.29
     volume_l: 0.0227
     mass_kg: 0.066
   located_by: 'axis: jnt.knee'
@@ -141,5 +160,5 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Static safety 2.68 at 0053''s ceilings, 3.93 at the shortlisted motor''s peak; life used 0.022. Bearings 65 mm apart, assumed. Needles carry no
+  note: 'Static safety 1.9 at 0053''s ceilings, 3.93 at the shortlisted motor''s peak; life used 0.022. Bearings 65 mm apart, assumed. Needles carry no
     end load: thrust washers are needed. Mass estimated (65 % solid steel ring).'

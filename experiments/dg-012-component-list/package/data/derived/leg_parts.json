@@ -37,261 +37,396 @@
  },
  "hip1_cable": {
   "bearing_radial_n": 2719.489,
+  "before": {
+   "strands": 1,
+   "u_at_motor_peak": 1.8428,
+   "width_mm": 19.6332
+  },
   "breaking_n": 12300.0,
   "choices": [
    {
     "drum_od_mm": 25.0,
     "rope_mm": 2.5,
-    "sf_on_demand": 3.0153,
-    "sf_on_motor_peak": 0.6029,
-    "wheel_od_mm": 83.75
+    "strands": 4,
+    "u": 0.8293,
+    "wheel_od_mm": 83.75,
+    "width_mm": 56.1108
    },
    {
     "drum_od_mm": 30,
     "rope_mm": 3,
-    "sf_on_demand": 5.4275,
-    "sf_on_motor_peak": 1.0853,
-    "wheel_od_mm": 100.5
+    "strands": 2,
+    "u": 0.9214,
+    "wheel_od_mm": 100.5,
+    "width_mm": 35.2665
    },
    {
     "drum_od_mm": 40,
     "rope_mm": 4,
-    "sf_on_demand": 11.9434,
-    "sf_on_motor_peak": 2.3882,
-    "wheel_od_mm": 134.0
+    "strands": 1,
+    "u": 0.8374,
+    "wheel_od_mm": 134.0,
+    "width_mm": 24.8443
+   },
+   {
+    "drum_od_mm": 50,
+    "rope_mm": 5,
+    "strands": 1,
+    "u": 0.5191,
+    "wheel_od_mm": 167.5,
+    "width_mm": 30.0554
    }
   ],
-  "drum_kg": 0.0375,
+  "corner_radius_mm": 53.2541,
+  "drum_kg": 0.0673,
   "drum_od_mm": 30,
   "motor_turns": 1.7373,
   "ratio": 3.35,
-  "rope_kg": 0.0081,
-  "rope_length_mm": 1181.2167,
+  "rope_kg": 0.0162,
+  "rope_length_mm": 2362.4335,
   "rope_mm": 3,
-  "rope_volume_l": 0.0083,
-  "sf_on_demand": 5.4275,
-  "sf_on_motor_peak": 1.0853,
+  "rope_volume_l": 0.0167,
+  "sf_on_demand": 10.855,
+  "sf_on_motor_peak": 2.1706,
+  "strands": 2,
   "tension_at_motor_peak_n": 11333.3333,
   "tension_demand_n": 2266.2408,
+  "u_at_motor_peak": 0.9214,
   "units": 1,
-  "wheel_kg": 0.1892,
+  "wheel_kg": 0.3399,
   "wheel_od_mm": 100.5,
-  "width_mm": 19.6332
+  "width_mm": 35.2665
  },
  "hip1x2_cable": {
   "bearing_radial_n": 2035.4776,
+  "before": {
+   "strands": 1,
+   "u_at_motor_peak": 1.8428,
+   "width_mm": 18.8631
+  },
   "breaking_n": 12300.0,
   "choices": [
    {
     "drum_od_mm": 25.0,
     "rope_mm": 2.5,
-    "sf_on_demand": 4.0285,
-    "sf_on_motor_peak": 0.6029,
-    "wheel_od_mm": 72.5
+    "strands": 4,
+    "u": 0.8293,
+    "wheel_od_mm": 72.5,
+    "width_mm": 53.5437
    },
    {
     "drum_od_mm": 30,
     "rope_mm": 3,
-    "sf_on_demand": 7.2514,
-    "sf_on_motor_peak": 1.0853,
-    "wheel_od_mm": 87.0
+    "strands": 2,
+    "u": 0.9214,
+    "wheel_od_mm": 87.0,
+    "width_mm": 33.7262
    },
    {
     "drum_od_mm": 40,
     "rope_mm": 4,
-    "sf_on_demand": 15.9569,
-    "sf_on_motor_peak": 2.3882,
-    "wheel_od_mm": 116.0
+    "strands": 1,
+    "u": 0.8374,
+    "wheel_od_mm": 116.0,
+    "width_mm": 23.8175
+   },
+   {
+    "drum_od_mm": 50,
+    "rope_mm": 5,
+    "strands": 1,
+    "u": 0.5191,
+    "wheel_od_mm": 145.0,
+    "width_mm": 28.7718
    }
   ],
-  "drum_kg": 0.036,
+  "corner_radius_mm": 46.6542,
+  "drum_kg": 0.0644,
   "drum_od_mm": 30,
   "motor_turns": 1.504,
   "ratio": 2.9,
-  "rope_kg": 0.0078,
-  "rope_length_mm": 1138.8052,
+  "rope_kg": 0.0156,
+  "rope_length_mm": 2277.6105,
   "rope_mm": 3,
-  "rope_volume_l": 0.008,
-  "sf_on_demand": 7.2514,
-  "sf_on_motor_peak": 1.0853,
+  "rope_volume_l": 0.0161,
+  "sf_on_demand": 14.5027,
+  "sf_on_motor_peak": 2.1706,
+  "strands": 2,
   "tension_at_motor_peak_n": 11333.3333,
   "tension_demand_n": 1696.2313,
+  "u_at_motor_peak": 0.9214,
   "units": 2,
-  "wheel_kg": 0.1362,
+  "wheel_kg": 0.2436,
   "wheel_od_mm": 87.0,
-  "width_mm": 18.8631
+  "width_mm": 33.7262
  },
  "hip2_cable": {
   "bearing_radial_n": 2583.901,
+  "before": {
+   "strands": 1,
+   "u_at_motor_peak": 1.8428,
+   "width_mm": 17.8193
+  },
   "breaking_n": 12300.0,
   "choices": [
    {
     "drum_od_mm": 25.0,
     "rope_mm": 2.5,
-    "sf_on_demand": 3.1735,
-    "sf_on_motor_peak": 0.6029,
-    "wheel_od_mm": 105.0
+    "strands": 4,
+    "u": 0.8293,
+    "wheel_od_mm": 105.0,
+    "width_mm": 50.0643
    },
    {
     "drum_od_mm": 30,
     "rope_mm": 3,
-    "sf_on_demand": 5.7123,
-    "sf_on_motor_peak": 1.0853,
-    "wheel_od_mm": 126.0
+    "strands": 2,
+    "u": 0.9214,
+    "wheel_od_mm": 126.0,
+    "width_mm": 31.6386
    },
    {
     "drum_od_mm": 40,
     "rope_mm": 4,
-    "sf_on_demand": 12.5701,
-    "sf_on_motor_peak": 2.3882,
-    "wheel_od_mm": 168.0
+    "strands": 1,
+    "u": 0.8374,
+    "wheel_od_mm": 168.0,
+    "width_mm": 22.4257
+   },
+   {
+    "drum_od_mm": 50,
+    "rope_mm": 5,
+    "strands": 1,
+    "u": 0.5191,
+    "wheel_od_mm": 210.0,
+    "width_mm": 27.0322
    }
   ],
-  "drum_kg": 0.034,
+  "corner_radius_mm": 64.9558,
+  "drum_kg": 0.0604,
   "drum_od_mm": 30,
   "motor_turns": 1.1877,
   "ratio": 4.2,
-  "rope_kg": 0.0086,
-  "rope_length_mm": 1261.3274,
+  "rope_kg": 0.0173,
+  "rope_length_mm": 2522.6547,
   "rope_mm": 3,
-  "rope_volume_l": 0.0089,
-  "sf_on_demand": 5.7123,
-  "sf_on_motor_peak": 1.0853,
+  "rope_volume_l": 0.0178,
+  "sf_on_demand": 11.4246,
+  "sf_on_motor_peak": 2.1706,
+  "strands": 2,
   "tension_at_motor_peak_n": 11333.3333,
   "tension_demand_n": 2153.2508,
+  "u_at_motor_peak": 0.9214,
   "units": 1,
-  "wheel_kg": 0.27,
+  "wheel_kg": 0.4793,
   "wheel_od_mm": 126.0,
-  "width_mm": 17.8193
+  "width_mm": 31.6386
  },
  "hip2t15_cable": {
   "bearing_radial_n": 2250.7628,
+  "before": {
+   "strands": 1,
+   "u_at_motor_peak": 1.8428,
+   "width_mm": 18.5658
+  },
   "breaking_n": 12300.0,
   "choices": [
    {
     "drum_od_mm": 25.0,
     "rope_mm": 2.5,
-    "sf_on_demand": 3.6432,
-    "sf_on_motor_peak": 0.6029,
-    "wheel_od_mm": 125.0
+    "strands": 4,
+    "u": 0.8293,
+    "wheel_od_mm": 125.0,
+    "width_mm": 52.5528
    },
    {
     "drum_od_mm": 30,
     "rope_mm": 3,
-    "sf_on_demand": 6.5578,
-    "sf_on_motor_peak": 1.0853,
-    "wheel_od_mm": 150.0
+    "strands": 2,
+    "u": 0.9214,
+    "wheel_od_mm": 150.0,
+    "width_mm": 33.1317
    },
    {
     "drum_od_mm": 40,
     "rope_mm": 4,
-    "sf_on_demand": 14.4307,
-    "sf_on_motor_peak": 2.3882,
-    "wheel_od_mm": 200.0
+    "strands": 1,
+    "u": 0.8374,
+    "wheel_od_mm": 200.0,
+    "width_mm": 23.4211
+   },
+   {
+    "drum_od_mm": 50,
+    "rope_mm": 5,
+    "strands": 1,
+    "u": 0.5191,
+    "wheel_od_mm": 250.0,
+    "width_mm": 28.2764
    }
   ],
-  "drum_kg": 0.0354,
+  "corner_radius_mm": 76.8077,
+  "drum_kg": 0.0632,
   "drum_od_mm": 30,
   "motor_turns": 1.4139,
   "ratio": 5.0,
-  "rope_kg": 0.0092,
-  "rope_length_mm": 1336.7256,
+  "rope_kg": 0.0183,
+  "rope_length_mm": 2673.4512,
   "rope_mm": 3,
-  "rope_volume_l": 0.0094,
-  "sf_on_demand": 6.5578,
-  "sf_on_motor_peak": 1.0853,
+  "rope_volume_l": 0.0189,
+  "sf_on_demand": 13.1156,
+  "sf_on_motor_peak": 2.1706,
+  "strands": 2,
   "tension_at_motor_peak_n": 11333.3333,
   "tension_demand_n": 1875.6357,
+  "u_at_motor_peak": 0.9214,
   "units": 1,
-  "wheel_kg": 0.3986,
+  "wheel_kg": 0.7114,
   "wheel_od_mm": 150.0,
-  "width_mm": 18.5658
+  "width_mm": 33.1317
+ },
+ "hip_fit": {
+  "ball_mm": 45.0,
+  "largest_radius_that_placement_allows_mm": 49.0567,
+  "source": "vendor/dg-001-hip-arch/results/fit_packs.json#packs/hip~1ake90-8x2+ak80-64~1PC~1none~1turn-27",
+  "spare_at_55_mm": -1.9047,
+  "spare_mm": 4.0567,
+  "wheels": {
+   "hip1_cable": {
+    "corner_mm": 53.2541,
+    "corner_over_mm": 4.1974,
+    "over_mm": 1.1933,
+    "radius_mm": 50.25
+   },
+   "hip2_cable": {
+    "corner_mm": 64.9558,
+    "corner_over_mm": 15.8991,
+    "over_mm": 13.9433,
+    "radius_mm": 63.0
+   }
+  }
  },
  "hiprot_cable": {
   "bearing_radial_n": 1518.712,
+  "before": {
+   "strands": 1,
+   "u_at_motor_peak": 1.8428,
+   "width_mm": 18.0415
+  },
   "breaking_n": 12300.0,
   "choices": [
    {
     "drum_od_mm": 25.0,
     "rope_mm": 2.5,
-    "sf_on_demand": 5.3993,
-    "sf_on_motor_peak": 0.6029,
-    "wheel_od_mm": 75.0
+    "strands": 4,
+    "u": 0.8293,
+    "wheel_od_mm": 75.0,
+    "width_mm": 50.805
    },
    {
     "drum_od_mm": 30,
     "rope_mm": 3,
-    "sf_on_demand": 9.7188,
-    "sf_on_motor_peak": 1.0853,
-    "wheel_od_mm": 90.0
+    "strands": 2,
+    "u": 0.9214,
+    "wheel_od_mm": 90.0,
+    "width_mm": 32.083
    },
    {
     "drum_od_mm": 40,
     "rope_mm": 4,
-    "sf_on_demand": 21.3865,
-    "sf_on_motor_peak": 2.3882,
-    "wheel_od_mm": 120.0
+    "strands": 1,
+    "u": 0.8374,
+    "wheel_od_mm": 120.0,
+    "width_mm": 22.722
+   },
+   {
+    "drum_od_mm": 50,
+    "rope_mm": 5,
+    "strands": 1,
+    "u": 0.5191,
+    "wheel_od_mm": 150.0,
+    "width_mm": 27.4025
    }
   ],
-  "drum_kg": 0.0344,
+  "corner_radius_mm": 47.7737,
+  "drum_kg": 0.0612,
   "drum_od_mm": 30,
   "motor_turns": 1.255,
   "ratio": 3.0,
-  "rope_kg": 0.0079,
-  "rope_length_mm": 1148.23,
+  "rope_kg": 0.0157,
+  "rope_length_mm": 2296.46,
   "rope_mm": 3,
-  "rope_volume_l": 0.0081,
-  "sf_on_demand": 9.7188,
-  "sf_on_motor_peak": 1.0853,
+  "rope_volume_l": 0.0162,
+  "sf_on_demand": 19.4375,
+  "sf_on_motor_peak": 2.1706,
+  "strands": 2,
   "tension_at_motor_peak_n": 11333.3333,
   "tension_demand_n": 1265.5933,
+  "u_at_motor_peak": 0.9214,
   "units": 1,
-  "wheel_kg": 0.1395,
+  "wheel_kg": 0.248,
   "wheel_od_mm": 90.0,
-  "width_mm": 18.0415
+  "width_mm": 32.083
  },
  "hiprotak10_cable": {
   "bearing_radial_n": 911.2272,
+  "before": {
+   "strands": 1,
+   "u_at_motor_peak": 1.0341,
+   "width_mm": 19.1525
+  },
   "breaking_n": 8200.0,
   "choices": [
    {
     "drum_od_mm": 25.0,
     "rope_mm": 2.5,
-    "sf_on_demand": 10.7986,
-    "sf_on_motor_peak": 1.934,
-    "wheel_od_mm": 150.0
+    "strands": 2,
+    "u": 0.5171,
+    "wheel_od_mm": 150.0,
+    "width_mm": 34.305
    },
    {
     "drum_od_mm": 30,
     "rope_mm": 3,
-    "sf_on_demand": 19.4375,
-    "sf_on_motor_peak": 3.4811,
-    "wheel_od_mm": 180.0
+    "strands": 1,
+    "u": 0.5745,
+    "wheel_od_mm": 180.0,
+    "width_mm": 22.183
    },
    {
     "drum_od_mm": 40,
     "rope_mm": 4,
-    "sf_on_demand": 42.7731,
-    "sf_on_motor_peak": 7.6604,
-    "wheel_od_mm": 240.0
+    "strands": 1,
+    "u": 0.2611,
+    "wheel_od_mm": 240.0,
+    "width_mm": 28.244
+   },
+   {
+    "drum_od_mm": 50,
+    "rope_mm": 5,
+    "strands": 1,
+    "u": 0.1618,
+    "wheel_od_mm": 300.0,
+    "width_mm": 34.305
    }
   ],
-  "drum_kg": 0.0254,
+  "corner_radius_mm": 76.9364,
+  "drum_kg": 0.0455,
   "drum_od_mm": 25.0,
   "motor_turns": 2.51,
   "ratio": 6.0,
-  "rope_kg": 0.0059,
-  "rope_length_mm": 1242.4778,
+  "rope_kg": 0.0118,
+  "rope_length_mm": 2484.9556,
   "rope_mm": 2.5,
-  "rope_volume_l": 0.0061,
-  "sf_on_demand": 10.7986,
-  "sf_on_motor_peak": 1.934,
+  "rope_volume_l": 0.0122,
+  "sf_on_demand": 21.5972,
+  "sf_on_motor_peak": 3.8679,
+  "strands": 2,
   "tension_at_motor_peak_n": 4240.0,
   "tension_demand_n": 759.356,
+  "u_at_motor_peak": 0.5171,
   "units": 1,
-  "wheel_kg": 0.4112,
+  "wheel_kg": 0.7366,
   "wheel_od_mm": 150.0,
-  "width_mm": 19.1525
+  "width_mm": 34.305
  },
  "knee": {
   "crank_depth_mm": 21.0187,

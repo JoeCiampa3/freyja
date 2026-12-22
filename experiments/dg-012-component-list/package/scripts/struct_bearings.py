@@ -15,7 +15,7 @@ import numpy as np
 PKG = Path(__file__).resolve().parents[1]
 S = json.loads((PKG / "data/derived/struct_sections.json").read_text())
 arm = json.loads((PKG / "data/derived/arm_forces.json").read_text()); leg = json.loads((PKG / "data/derived/leg_forces.json").read_text())
-C4, DM = S["ceilings_nm"], S["demands_nm"]; FZ = S["ground_force_n"]["max"]; PK = leg["joint_torque_at_motor_peak_nm"]
+C4, DM = S["ceilings_nm"], S["demands_dataset_basis_nm"]; FZ = S["ground_force_n"]["max"]; PK = leg["joint_torque_at_motor_peak_nm"]
 # name: d, D, B, C, C0 [kN], mass kg (None: not published, estimated as 65 % solid steel ring), family, source
 CAT = {
     "6806": (30, 42, 7, 5.2, 3.65, .024, "ball", "NSK, data/maker-extracts/spine-r4/bearings.md B2"), "6905": (25, 42, 9, 7.75, 4.55, .042, "ball", "NSK, bearings.md B2"),

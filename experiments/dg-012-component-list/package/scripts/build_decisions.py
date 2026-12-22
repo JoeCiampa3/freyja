@@ -183,11 +183,11 @@ def main():
     k.decide("spine-bend", "Spine bends: motor and gear on the shaft, or a motor with a cable stage", both, {f"{x['id']} + {y['id']}" for x in fo for y in lo if b.usable(x) and b.usable(y)}, rs,
              ["pelvis.spine-fe-shaft", "pelvis.spine-lat-shaft", "pelvis.spine-lat-bearings", "pelvis.spine-hubs"],
              "Gears on the shaft remove the 118 to 212 mm cable wheels and let the shaft bearings and guide pulleys shrink; cable stages remove two gear units with no price or seller on record.",
-             "Counts what changes with the form: small shaft bearings and light guide pulleys with the drive on the shaft, large ones with a stage. The two shaft-driven sets count the motor kit's volume twice (0.26 l each).")
+             "Counts what changes with the form: small shaft bearings and light guide pulleys with the drive on the shaft, large ones with a stage.")
     k.out[-1]["per_axis"] = {"forward-back": spread(fe), "side": spread(lat), "cases": {n: [round(x, 3) for x in total(v)] for n, v in {**fe, **lat}.items()}}
 
     one("knee", "Knee drive", "leg-knee", ["thigh.harness"],
-        "Dropping the rod drive leaves one motor and two screws that differ by 6 mm of crank; the 5 mm lead is the one whose nut is in stock.")
+        "No knee drive passes load now: with stairs and sit-to-stand taken as continuous the two screws miss on heat. Dropping the rod drive leaves one motor and two screws that differ by 6 mm of crank; the 5 mm lead is the one whose nut is in stock.")
 
     os = k.file_options("leg-ankle")
     cases = {}
@@ -206,7 +206,8 @@ def main():
     if bones:
         lo_, hi = {}, {}
         for r in bones:
-            t = b.range_totals(r)
+            # arrangements at the ceilings only: not the smaller torque basis, the advisory 1 mm or a shortlisted motor's peak (labelled conditions)
+            t = [x for x in b.range_totals(r) if not any(w in x[0] for w in ("dataset torque basis", "advisory 1 mm", "0053 D5"))]
             n = sides(r["segment"])
             lo_ = add(lo_, {r["segment"]: (n * min(x[1] for x in t), n * min(x[2] for x in t))})
             hi = add(hi, {r["segment"]: (n * max(x[1] for x in t), n * max(x[2] for x in t))})

@@ -33,10 +33,14 @@
    "u": 0.1513
   },
   "thermal": {
+   "by_case": {
+    "head-horizontal": 0.5673
+   },
    "case": "head-horizontal",
    "copper_w": 0.5,
    "rms": 3.631,
-   "u": 0.5673
+   "u": 0.5673,
+   "u_with_rare_cases": 0.5673
   }
  },
  "neck.ak60-6": {
@@ -73,10 +77,14 @@
    "u": 0.4034
   },
   "thermal": {
+   "by_case": {
+    "head-horizontal": 1.5128
+   },
    "case": "head-horizontal",
    "copper_w": 16.3,
    "rms": 3.631,
-   "u": 1.5128
+   "u": 1.5128,
+   "u_with_rare_cases": 1.5128
   }
  },
  "neck.ake60": {
@@ -113,10 +121,14 @@
    "u": 0.2905
   },
   "thermal": {
+   "by_case": {
+    "head-horizontal": 0.9077
+   },
    "case": "head-horizontal",
    "copper_w": 9.2,
    "rms": 3.631,
-   "u": 0.9077
+   "u": 0.9077,
+   "u_with_rare_cases": 0.9077
   }
  }
 }

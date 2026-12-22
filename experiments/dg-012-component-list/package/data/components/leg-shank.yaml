@@ -7,7 +7,7 @@
   mass_kg: 0.101
   located_by: 'axis: jnt.knee'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#knee/crank_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -23,7 +23,7 @@
   mass_kg: 0.107
   located_by: 'axis: jnt.knee'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#kneel5/crank_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -61,7 +61,7 @@
   mass_kg: 0.196
   located_by: 'neighbour: shank.ankle3.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#ankle3/screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -217,7 +217,7 @@
   mass_kg: 0.41
   located_by: 'neighbour: shank.ankle3.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#ankle3/housing_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -255,7 +255,7 @@
   mass_kg: 0.197
   located_by: 'neighbour: shank.ankle4.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#ankle4/screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -411,7 +411,7 @@
   mass_kg: 0.529
   located_by: 'neighbour: shank.ankle4.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#ankle4/housing_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []

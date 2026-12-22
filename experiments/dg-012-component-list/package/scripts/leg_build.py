@@ -7,7 +7,8 @@ Writes data/derived/leg_parts.json, data/derived/leg_forces.json, data/component
 
 Sizing rules (all here, none tuned): rope Marlow D12 DM20, breaking loads and sheave ratio D/d = 10 from data/shoulder/inputs/packaging.yaml; the
 smallest rope that breaks at 3 or more times the largest unfactored 1.4 m/s tension AND above the unit's datasheet peak torque (0019 D1(a)); motor
-drum at exactly 10 d, joint wheel = drum x ratio. Drum width = (motor turns + 3 dead wraps) x 1.1 d + 4 mm of flange. Aluminium 2700, steel 7850 kg/m3.
+drum at exactly 10 d, joint wheel = drum x ratio. Then as many parallel strands of it as stand 2 x the tension at motor peak torque (r1_cable_strength.py:
+adr-0019 D1(a) and D2). Drum width = strands x (motor turns + 3 dead wraps) x 1.1 d + 4 mm of flange. Aluminium 2700, steel 7850 kg/m3.
 """
 import json
 import math
@@ -17,6 +18,8 @@ import sys
 import numpy as np
 import yaml
 
+import margins as MG
+import r1_cable_strength as RC
 from leg_hiplib import PKG, REPO
 
 AL, ST = 2.7e-6, 7.85e-6            # kg/mm3
@@ -32,7 +35,7 @@ M139 = "experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch ori
 r3 = lambda x: round(float(x), 3)
 
 
-def row(seg, slug, part, shape=None, mass=None, src="", kind="derived", *, count=1, vol=None, at="free", status="estimated", obtain="in-house", harm="no", opt="", note="", blocker="", dep=(), rng=None):
+def row(seg, slug, part, shape=None, mass=None, src="", kind="estimate", *, count=1, vol=None, at="free", status="estimated", obtain="in-house", harm="no", opt="", note="", blocker="", dep=(), rng=None):
     r = dict(id=f"{seg}.{slug}", segment=SEG[seg], part=part, count=count)
     if shape: r["shape"] = shape
     if vol is not None: r["volume_l"] = r3(vol) if vol >= 0.001 else round(vol, 5)
@@ -55,10 +58,14 @@ def cable_stage(key, axis, n, joint_peak, units=1, t_pk=170.0, seg_sum=None):
         rm = 5 * d; rj = rm * n
         t = joint_peak / units / (rj / 1000); tpk = t_pk / (rm / 1000)
         if mbl >= 3 * t and mbl > tpk: break
-    w = (turns + 3) * 1.1 * d + 4
-    small = [dict(rope_mm=dd, drum_od_mm=10 * dd, wheel_od_mm=10 * dd * n, sf_on_demand=m / (joint_peak / units / (5 * dd * n / 1000)), sf_on_motor_peak=m / (t_pk / (5 * dd / 1000))) for dd, m in ROPES[:3]]
-    L = 2 * (150 + math.pi * 2 * rm * 3 + math.pi * rj)          # two runs: 150 mm between centres [est.], three dead wraps, half the wheel
-    P[key] = dict(ratio=n, units=units, rope_mm=d, breaking_n=mbl, drum_od_mm=2 * rm, wheel_od_mm=2 * rj, width_mm=w, tension_demand_n=t, tension_at_motor_peak_n=tpk, sf_on_demand=mbl / t, sf_on_motor_peak=mbl / tpk,
+    ns = RC.strands_for(t_pk, rm, mbl); wide = lambda q, dd: q * (turns + 3) * 1.1 * dd + 4
+    w = wide(ns, d)
+    small = []
+    for dd, bl in ROPES[:4]:          # every stock rope with the fewest strands (up to four, to show the smallest wheel) that closes the row
+        q = RC.strands_for(t_pk, 5 * dd, bl, 4); small.append(dict(rope_mm=dd, strands=q, drum_od_mm=10 * dd, wheel_od_mm=10 * dd * n, width_mm=wide(q, dd), u=RC.use(1000 * t_pk / (5 * dd), bl, q)))
+    L = 2 * ns * (150 + math.pi * 2 * rm * 3 + math.pi * rj)     # two runs a strand: 150 mm between centres [est.], three dead wraps, half the wheel
+    was = wide(1, d)
+    P[key] = dict(ratio=n, units=units, strands=ns, u_at_motor_peak=RC.use(tpk, mbl, ns), before=dict(strands=1, width_mm=was, u_at_motor_peak=RC.use(tpk, mbl, 1)), corner_radius_mm=math.hypot(rj, w / 2), rope_mm=d, breaking_n=mbl, drum_od_mm=2 * rm, wheel_od_mm=2 * rj, width_mm=w, tension_demand_n=t, tension_at_motor_peak_n=tpk, sf_on_demand=ns * mbl / t, sf_on_motor_peak=ns * mbl / tpk,
                   motor_turns=turns, drum_kg=vcyl(2 * rm, w) * AL, wheel_kg=0.45 * vcyl(2 * rj, w) * AL, rope_length_mm=L, rope_volume_l=vcyl(d, L) / 1e6, rope_kg=vcyl(d, L) * 0.97e-6,
                   bearing_radial_n=t * 1.2, choices=small)
     return P[key]
@@ -74,14 +81,14 @@ def ake90_cable(seg, slug, opt, key, axis, n, peak, units, count, nm, wheel_at, 
     ax1 = axis == "axis1"           # Harmonia carries one lump for the axis 1 stage
     hs, lump = ("volume-only", ". Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)") if ax1 else ("no", "")
     ids["drivetrain"] = [
-        row(seg, f"{slug}.drum", f"Motor drum {c['drum_od_mm']:.0f} mm, aluminium", cyl(c["drum_od_mm"], c["width_mm"]), c["drum_kg"], der(f"{key}/drum_od_mm"), count=u, at=f"neighbour: {seg}.{slug}.motor", opt=opt, harm=hs, note=f"10 x the {c['rope_mm']} mm rope" + lump),
+        row(seg, f"{slug}.drum", f"Motor drum {c['drum_od_mm']:.0f} mm, aluminium", cyl(c["drum_od_mm"], c["width_mm"]), c["drum_kg"], der(f"{key}/drum_od_mm"), count=u, at=f"neighbour: {seg}.{slug}.motor", opt=opt, harm=hs, note=f"10 x the {c['rope_mm']} mm rope, grooved for {c['strands']} strands side by side" + lump),
         row(seg, f"{slug}.wheel", f"Joint wheel {c['wheel_od_mm']:.0f} mm, {n}:1", cyl(c["wheel_od_mm"], c["width_mm"]), c["wheel_kg"], der(f"{key}/wheel_od_mm"), count=count, at="axis: jnt.hip", opt=opt, harm=hs,
-            note=f"A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is {c['wheel_od_mm']/2:.0f} mm" + lump,
-            rng=[dict(assumes=f"{x['rope_mm']} mm rope, drum {x['drum_od_mm']:.0f} mm, breaks at {x['sf_on_demand']:.1f} x demand and {x['sf_on_motor_peak']:.2f} x motor peak", volume_l=r3(vcyl(x["wheel_od_mm"], c["width_mm"]) / 1e6), mass_kg=r3(0.45 * vcyl(x["wheel_od_mm"], c["width_mm"]) * AL)) for x in c["choices"]]),
-        row(seg, f"{slug}.rope", f"Rope pair, Marlow D12 DM20 {c['rope_mm']} mm", None, c["rope_kg"], der(f"{key}/rope_volume_l"), vol=c["rope_volume_l"], count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt, harm=hs,
-            note=f"Tension {c['tension_demand_n']:.0f} N at the 1.4 m/s peak, {c['tension_at_motor_peak_n']:.0f} N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked" + lump)]
+            note=f"A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is {c['wheel_od_mm']/2:.1f} mm and its rim corner is {c['corner_radius_mm']:.1f} mm from the joint centre" + lump,
+            rng=[dict(assumes=f"{x['strands']} x {x['rope_mm']} mm rope, drum {x['drum_od_mm']:.0f} mm, wheel radius {x['wheel_od_mm']/2:.1f} mm, {x['width_mm']:.0f} mm wide: 2 x motor peak takes {x['u']:.2f} of the break", volume_l=r3(vcyl(x["wheel_od_mm"], x["width_mm"]) / 1e6), mass_kg=r3(0.45 * vcyl(x["wheel_od_mm"], x["width_mm"]) * AL)) for x in c["choices"]]),
+        row(seg, f"{slug}.rope", f"Rope pair, {c['strands']} strands a side, Marlow D12 DM20 {c['rope_mm']} mm", None, c["rope_kg"], der(f"{key}/rope_volume_l"), vol=c["rope_volume_l"], count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt, harm=hs,
+            note=f"Tension {c['tension_demand_n']:.0f} N at the 1.4 m/s peak, {c['tension_at_motor_peak_n']:.0f} N at motor peak torque, against {c['breaking_n']:.0f} N a strand; 2 x that is {c['u_at_motor_peak']:.2f} of the break ({c['before']['u_at_motor_peak']:.2f} with the single strand first listed). The strands need an equaliser. Length assumes 150 mm between centres. Creep and bend life not checked" + lump)]
     ids["bearings"] = [row(seg, f"{slug}.drum-bearing", "Outboard drum bearing 6905 (25 x 42 x 9)", dict(type="ring", od=42, id=25, width=9), 0.042, "data/maker-extracts/spine-r4/bearings.md", "repo", count=u, at=f"neighbour: {seg}.{slug}.drum", obtain="buy-single", opt=opt, harm=hs,
-                           note=f"C0 4.55 kN against about {c['bearing_radial_n']:.0f} N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end" + lump)]
+                           note=f"C0 4.55 kN against about {c['bearing_radial_n']:.0f} N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end. At motor peak torque the drum pulls {c['tension_at_motor_peak_n']/1000:.1f} kN: half of it on this bearing is {c['tension_at_motor_peak_n']/2000:.1f} kN, {'over' if c['tension_at_motor_peak_n']/2 > 4550 else 'under'} its C0. Not resized" + lump)]
     ids["mount"] = [row(seg, f"{slug}.mount", "Motor plate and outboard bearing arm, aluminium", None, 0.15, "scaled from the unit: a 6 mm plate 117.5 mm across, 60 % left, plus a 0.05 kg arm", "estimate", vol=0.056, count=u, at=f"neighbour: {seg}.{slug}.motor", opt=opt)]
     ids["driver"] = driver(seg, slug, opt, u, "21 A rated, 72 A peak")
     ids["driver"].append(row(seg, f"{slug}.rotor-encoder", "Rotor angle chip, magnet and board", None, 0.003, M139 + " (the MT6835 joint part, reused on the rotor)", "repo", vol=0.0015, count=u, dep=["memo139"], opt=opt, note="The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis"))
@@ -128,7 +135,7 @@ def main():
     sets[o] = dict(motor=[row("thigh", "hiprotak10.motor", "Hip rotation unit, CubeMars AK10-9 V3.0 KV60", cyl(98, 61.7), 0.94, "catalog/actuators/cubemars-ak10-9-v3-kv60.md", "repo", obtain="buy-single", harm="yes", opt=o, note="Driver and two encoders inside")],
                    drivetrain=[row("thigh", "hiprotak10.drum", f"Motor drum {c['drum_od_mm']:.0f} mm", cyl(c["drum_od_mm"], c["width_mm"]), c["drum_kg"], der("hiprotak10_cable/drum_od_mm"), at="neighbour: thigh.hiprotak10.motor", opt=o),
                                row("thigh", "hiprotak10.wheel", f"Joint wheel {c['wheel_od_mm']:.0f} mm, 6:1", cyl(c["wheel_od_mm"], c["width_mm"]), c["wheel_kg"], der("hiprotak10_cable/wheel_od_mm"), at="axis: jnt.hip", opt=o),
-                               row("thigh", "hiprotak10.rope", f"Rope pair, Marlow D12 DM20 {c['rope_mm']} mm", None, c["rope_kg"], der("hiprotak10_cable/rope_volume_l"), vol=c["rope_volume_l"], at="neighbour: thigh.hiprotak10.drum", obtain="buy-single", opt=o)],
+                               row("thigh", "hiprotak10.rope", f"Rope pair, {c['strands']} strands a side, Marlow D12 DM20 {c['rope_mm']} mm", None, c["rope_kg"], der("hiprotak10_cable/rope_volume_l"), vol=c["rope_volume_l"], at="neighbour: thigh.hiprotak10.drum", obtain="buy-single", opt=o)],
                    driver="none needed: the driver is inside the unit (its 13S voltage limit is not confirmed, notes/trunk.md)",
                    bearings=[row("thigh", "hiprotak10.drum-bearing", "Outboard drum bearing 6905", dict(type="ring", od=42, id=25, width=9), 0.042, "data/maker-extracts/spine-r4/bearings.md", "repo", at="neighbour: thigh.hiprotak10.drum", obtain="buy-single", opt=o)],
                    mount=[row("thigh", "hiprotak10.mount", "Motor plate and bearing arm", None, 0.13, "scaled from the AKE90-8's plate by diameter squared", "estimate", vol=0.048, at="neighbour: thigh.hiprotak10.motor", opt=o)])
@@ -184,7 +191,7 @@ def main():
             motor=[row("shank", f"{sl}.motor", "Ankle motor kit, CubeMars RO60 KV115 lite", cyl(70.5, 15), 0.195, "catalog/actuators/cubemars-ro60-kv115-lite.md", "repo", count=nk, obtain="unknown", harm="yes", opt=opt, note="All on one shaft. No price in the catalog entry")],
             drivetrain=[row("shank", f"{sl}.screw", "Ball screw shaft, 16 mm, 5 mm lead", cyl(16, Ls), p["screw_kg"], der(f"{sl}/screw_length_mm"), at=f"neighbour: shank.{sl}.motor", obtain="buy-single", harm="volume-only", opt=opt),
                         row("shank", f"{sl}.nut", "Ball nut 16 x 5, Bosch Rexroth R150201063 (FEM-E-B)", cyl(28, 38), 0.259, "https://buyrexroth.com/product/R150201063", "fetch-summary", at=f"neighbour: shank.{sl}.screw", obtain="buy-single", harm="volume-only", opt=opt, note="C 14.8 kN closes the life row the earlier goal left open (it used 10.1 kN). Flange 48 mm; the earlier fit assumed a 30 mm carrier"),
-                        row("shank", f"{sl}.rod", "Connecting rod, 10 mm steel", cyl(10, Lr), p["rod_kg"], der(f"{sl}/rod_length_mm"), at=f"neighbour: shank.{sl}.nut", harm="volume-only", opt=opt, note=f"{p['rod_stress_mpa']:.0f} MPa at motor peak torque; buckles at {p['rod_buckling_n']/1000:.0f} kN"),
+                        row("shank", f"{sl}.rod", "Connecting rod, 10 mm steel", cyl(10, Lr), p["rod_kg"], der(f"{sl}/rod_length_mm"), "derived", at=f"neighbour: shank.{sl}.nut", harm="volume-only", opt=opt, note=f"{p['rod_stress_mpa']:.0f} MPa at motor peak torque; buckles at {p['rod_buckling_n']/1000:.0f} kN"),
                         row("shank", f"{sl}.guide", "Linear guide for the nut", None, 0.15, "record 0016's estimate (no part chosen); volume from a 12 mm rail 110 mm long with one block", "estimate", vol=0.03, at=f"neighbour: shank.{sl}.nut", obtain="unknown", harm="volume-only", opt=opt, note=f"Carries {a['D']['nut_side_force_max_n']:.0f} N sideways"),
                         row("shank", f"{sl}.rod-ends", "Two rod ends, female M10, 10 mm bore (LDK, RS 185-2469)", dict(type="box", size=[26, 14, 56]), 0.075, "https://uk.rs-online.com/web/p/rod-ends/1852469", "fetch-summary", count=2, at=f"neighbour: shank.{sl}.rod", obtain="buy-single", harm="volume-only", opt=opt, note="Static 16.6 kN. One sits in the heel")],
             driver=[row("shank", f"{sl}.driver", "Driver board, ODrive Pro with case and spreader, one per kit", dict(type="box", size=ODR["box_mm"]), 0.140, ODR["url"], "fetch-summary", count=nk, obtain="buy-single", opt=opt, note="Kit 8.5 A rated, 40 A peak. Whether kits can share a board is not known; one shared board is the optimistic case",
@@ -220,7 +227,6 @@ def main():
         if isinstance(x, dict): return {k: rnd(v) for k, v in x.items()}
         if isinstance(x, list): return [rnd(v) for v in x]
         return x if isinstance(x, (str, int, type(None))) else round(float(x), 4)
-    (PKG / "data/derived/leg_parts.json").write_text(json.dumps(rnd(P), indent=1, sort_keys=True) + "\n")
     (PKG / "data/derived/leg_forces.json").write_text(json.dumps(rnd(F), indent=1, sort_keys=True) + "\n")
     dump = lambda d, head: head + yaml.safe_dump(d, sort_keys=False, width=160, allow_unicode=True)
     for s_, rs in ROWS.items():
@@ -237,7 +243,7 @@ def main():
           "jnt.ankle.pf": dict([("class", "balance"), ("cases", [dict(name="walk-1p4", recurrence="recurring", continuous=True, trials=None, source=tail.format("dg-004-ankle")), dict(name="stand-static", recurrence="recurring", continuous=True, trials=None, source="0.30 N m, record 0016 D6 (stand_static)")])])}
     for d in lb.values():
         for c in d["cases"]: c.pop("trials")
-    (PKG / "data/load_basis/leg.yaml").write_text(dump(lb, "# Generated by scripts/leg_build.py. Every option is pose-dependent, so each shortlist gives its mapped trials (`premapped`). No stairs or sit-to-stand source exists for the hip or ankle.\n"))
+    (PKG / "data/load_basis/leg.yaml").write_text(dump(lb, "# Generated by scripts/leg_build.py. Every option is pose-dependent, so each shortlist gives its mapped trials (`premapped`). No stairs or sit-to-stand source exists for the hip or ankle.\n# `continuous: false` is information only: margins.py treats every recurring case as continuous (adr-0009 D5(a)), because no case here gives a bounded duration and rest and no catalog entry cites a thermal model.\n"))
 
     # ---- shortlists
     hipf = lambda t: {"walk-1p4": f"data/trials/leg_{t}_walk_d.npz", "stand-static": f"data/trials/leg_{t}_stand_static.npz", "rom-sweep": f"data/trials/leg_{t}_rom_sweep.npz"}
@@ -245,6 +251,9 @@ def main():
     anf = lambda t: {"walk-1p4": f"data/trials/leg_ankle_{t}_walk_d.npz", "stand-static": f"data/trials/leg_ankle_{t}_stand.npz"}
     AK9, RI, RO, AK10 = [dict(name=n, catalog=f"catalog/actuators/{c}.md", count=1) for n, c in (("CubeMars AKE90-8 KV35", "cubemars-ake90-8-kv35"), ("CubeMars RI85-PH KV85", "cubemars-ri85-ph-kv85-welded"), ("CubeMars RO60 KV115 lite", "cubemars-ro60-kv115-lite"), ("CubeMars AK10-9 V3.0 KV60", "cubemars-ak10-9-v3-kv60"))]
     x2 = lambda mo, n: dict(mo, count=n)
+    def cb(key):
+        c = P[key]
+        return RC.block(f"Marlow D12 DM20 {c['rope_mm']} mm", c["rope_mm"], c["breaking_n"], c["strands"], c["drum_od_mm"] / 2, RC.MARLOW_SRC, was=dict(rope_mm=c["rope_mm"], breaking_load_n=c["breaking_n"], strands=1))
     h = lambda ax, *k: H[ax] if not k else None
     chart = lambda ref: ("scripts/leg_map_hip.py", f"data/derived/leg_hip.json#{ref}/worst_of_bases/chart/u_envelope")
     o1, o2, r_ = H["axis1"], H["axis2"], H["rotation"]
@@ -252,38 +261,63 @@ def main():
     txt = lambda o, n: (f"Ratio {n}. Chart envelope, dataset's own moment {o['chart']['dataset_direct_fe']['u_envelope']}, model's {o['chart']['a_filtered']['u_envelope']}; two-point line the same or lower ({o['worst_of_bases']['two_point']['u_envelope']}). "
                         "The envelope row is the chart's, from leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. ")
     hrec = "decisions/0010-hip-actuation-architecture.md (proposed, origin/claude/project-thread-tvkasd)"
+    FP = json.loads((PKG / "vendor/dg-001-hip-arch/results/fit_packs.json").read_text())["packs"]
+    pk = "hip/ake90-8x2+ak80-64/PC/none/turn-27"
+    s45, s55 = FP[pk]["verified"]["slack_mm"], FP[pk + "/rj55"]["verified"]["slack_mm"]
+    P["hip_fit"] = dict(ball_mm=45.0, spare_mm=s45, largest_radius_that_placement_allows_mm=45 + s45, spare_at_55_mm=s55, source="vendor/dg-001-hip-arch/results/fit_packs.json#packs/hip~1ake90-8x2+ak80-64~1PC~1none~1turn-27",
+                        wheels={k_: dict(radius_mm=P[k_]["wheel_od_mm"] / 2, over_mm=P[k_]["wheel_od_mm"] / 2 - 45 - s45, corner_mm=P[k_]["corner_radius_mm"], corner_over_mm=P[k_]["corner_radius_mm"] - 45 - s45) for k_ in ("hip1_cable", "hip2_cable")})
+    def hfit(key):
+        c, w = P[key], P["hip_fit"]["wheels"][key]; rj = w["radius_mm"]
+        best = min(c["choices"], key=lambda x: x["wheel_od_mm"])
+        assert w["over_mm"] > 0
+        return dict(fit="does-not-fit", fsrc=P["hip_fit"]["source"] + f"/verified/slack_mm (45 mm ball, {s45:.2f} mm to spare, the pelvis motor against the ball) and .../rj55 (55 mm ball, {s55:.2f} mm). That search holds no wheel, drum, rope or board",
+                    fitmiss=f"The joint wheel is {rj:.2f} mm in radius and {c['width_mm']:.0f} mm wide (rim corner {w['corner_mm']:.1f} mm from the joint centre). The earlier fit kept a ball of 45 mm with {s45:.1f} mm to spare, so {45+s45:.1f} mm: the wheel is {w['over_mm']:.1f} mm over ({w['corner_over_mm']:.1f} mm at the corner). "
+                            + (f"It is past the 55 mm ball too, where the same search already misses by {-s55:.1f} mm" if rj > 55 else f"The same search misses by {-s55:.1f} mm at 55 mm, so a new placement might take the radius but not surely the corner; nobody searched it") + ". Axis 1 and axis 2 wheels also share the one joint centre",
+                    lever=f"{best['strands']} strands of {best['rope_mm']} mm rope a side: wheel radius {best['wheel_od_mm']/2:.1f} mm, {best['width_mm']:.0f} mm wide ({'inside' if best['wheel_od_mm']/2 <= 45 + s45 else 'still over'} {45+s45:.1f} mm on the radius); a rope maker's word for a bend under 10 x the diameter; a sector instead of a disc; a smaller ratio ({'its load window starts at ' + str(o1['window_chart'][0]) + ', where this rope gives a ' + format(P[key]['drum_od_mm'] / 2 * o1['window_chart'][0], '.1f') + ' mm wheel' if key == 'hip1_cable' else 'not here: 4.2 is already the low end of its load window'}); or a mechanical slip clutch below the unit's 170 N m peak (no current limit is credited, adr-0019 D1(a))")
+    rope = lambda key: f"Rope: {P[key]['strands']} x {P[key]['rope_mm']} mm a side stands the unit's {P[key]['tension_at_motor_peak_n']/1000:.1f} kN peak pull at {P[key]['u_at_motor_peak']:.2f}; the single strand first listed did not ({P[key]['before']['u_at_motor_peak']:.2f}). "
+    def loso(o):
+        q = o["leave_one_subject_out"]
+        return f"Leaving one subject out of the ratio rule, {q['folds_that_fail']} of {q['folds']} folds fail" + (f" ({', '.join(q['failing_subjects'])}'s strides run past the chart's top speed). " if q["folds_that_fail"] else ". ")
+    BIG = K["larger_motor_screen"]; big = lambda e: BIG["kits"]["cubemars-" + e]; r115, r100, two = big("ri115-ph-kv40-welded"), big("ro100-kv55-lite"), big("ri85-ph-kv85-welded x2")
+    def kthermal(tag):
+        a_, b_ = K["options"][tag]["stairs"]["screw_nm"], K["options"][tag]["sit_to_stand"]["screw_nm"]; tc = big("ri85-ph-kv85-welded")["t_cont"]
+        return f"Thermal, every case continuous (adr-0009 D5(a)): stairs {1.25*a_/tc:.2f}, sit-to-stand {1.25*b_/tc:.2f}. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under {100*tc/(1.25*a_):.0f} % of its peak)"
+    klev = (f"A sourced duration and rest for stairs and sit-to-stand in the load basis AND a thermal model in the catalog entry (a bench record): adr-0009 D5(a) asks for both. Or a larger motor: no single 48 V frameless kit in the catalog closes every row at 4 to 10 mm leads. The nearest is the RI115-PH ({r115['worst_u']:.2f}; "
+            f"115 mm across, {r115['housed_mm'][0]:.0f} mm housed, {r115['best_housed_margin_mm']:.1f} mm from the thigh's inner outline where the shell needs 5), then the RO100 lite ({r100['worst_u']:.2f}; {r100['housed_mm'][0]:.0f} mm housed, {r100['best_housed_margin_mm']:.1f} mm). Two RI85-PH kits on one screw shaft close it at {two['worst_u']:.2f} "
+            f"({two['crank_mm']:.0f} mm crank, {two['lead_mm']:.0f} mm lead): 85 mm across, {two['length_mm']:.0f} mm of kits instead of 31.5, not placed")
     lists = {
         "leg-hip-axis1": dict(joint="jnt.hip.axis1", hosts=["seg.pelvis"], rec=hrec, options=[
-            dict(id="hip1.ake90-cable", motor=AK9, dt=dict(type="cable", ratio=n1, efficiency=0.95, premapped=hipf("hip_axis1")), env=chart("axis1/design"), passes=True, obtain="buy-single",
-                 note=txt(o1["design"], n1) + f"At record 0010's old ratio {o1['record_ratio']['n']} it is still {o1['record_ratio']['worst_of_bases']['chart']['u_envelope']} with {100*o1['record_ratio']['worst_of_bases']['chart']['share_over']:.1f} % of strides over: the ratio was held down by the 1.6 m/s samples. The bigger ratio makes a bigger joint wheel (50 mm radius), and no wheel is placed yet: `passes` is about load only. Fails if the bus sags to 43 V. Set counts are both sides."),
-            dict(id="hip1.2xake90-cable", motor=x2(AK9, 2), dt=dict(type="cable", ratio=f1, efficiency=0.95, premapped=hipf("hip_axis1_t15")), env=chart("axis1/fallback_2plus1_turn15"), passes=True, fit="does-not-fit", obtain="buy-single",
-                 miss=f"Loads close ({o1['fallback_2plus1_turn15']['worst_of_bases']['chart']['u']}), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg", lever="A smaller joint ball, or drop it: the single unit now closes", note="Set counts are both sides (four units)")]),
+            dict(id="hip1.ake90-cable", motor=AK9, dt=dict(type="cable", ratio=n1, efficiency=0.95, premapped=hipf("hip_axis1"), cable=cb("hip1_cable")), env=chart("axis1/design"), passes=True, obtain="buy-single",
+                 **hfit("hip1_cable"), note=txt(o1["design"], n1) + rope("hip1_cable") + loso(o1) + f"At record 0010's old ratio {o1['record_ratio']['n']} it is still {o1['record_ratio']['worst_of_bases']['chart']['u_envelope']} with {100*o1['record_ratio']['worst_of_bases']['chart']['share_over']:.1f} % of strides over: the ratio was held down by the 1.6 m/s samples. The bigger ratio makes a bigger joint wheel: `passes` is about load only. Set counts are both sides."),
+            dict(id="hip1.2xake90-cable", motor=x2(AK9, 2), dt=dict(type="cable", ratio=f1, efficiency=0.95, premapped=hipf("hip_axis1_t15"), cable=cb("hip1x2_cable")), env=chart("axis1/fallback_2plus1_turn15"), passes=True, fit="does-not-fit", obtain="buy-single",
+                 fitmiss=f"Loads close ({o1['fallback_2plus1_turn15']['worst_of_bases']['chart']['u']}), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg", lever="A smaller joint ball, or drop it: the single unit now closes", note=rope("hip1x2_cable") + f"Its wheel is {P['hip1x2_cable']['wheel_od_mm']/2:.1f} mm in radius, inside the 45 mm ball. Set counts are both sides (four units)")]),
         "leg-hip-axis2": dict(joint="jnt.hip.axis2", hosts=["seg.thigh"], rec=hrec, options=[
-            dict(id="hip2.ake90-cable", motor=AK9, dt=dict(type="cable", ratio=n2, efficiency=0.95, premapped=hipf("hip_axis2")), env=chart("axis2/design"), passes=True, obtain="buy-single",
-                 note=txt(o2["design"], n2) + f"At record 0010's old ratio {o2['record_ratio']['n']} it is {o2['record_ratio']['worst_of_bases']['chart']['u_envelope']}. Thin: 0.90 cable efficiency instead of 0.95 gives {o2['sensitivity_chart_worst_basis']['cable efficiency 0.90']}, the wheel is 63 mm in radius and not placed (`passes` is about load only); a 43 V bus {o2['sensitivity_chart_worst_basis']['bus at 43.2 V, speeds x 0.90']}."),
-            dict(id="hip2.ake90-cable-turn15", motor=AK9, dt=dict(type="cable", ratio=f2, efficiency=0.95, premapped=hipf("hip_axis2_t15")), env=chart("axis2/fallback_2plus1_turn15"), passes=True, fit="does-not-fit", obtain="buy-single",
-                 miss=f"Loads close ({o2['fallback_2plus1_turn15']['worst_of_bases']['chart']['u']}); it exists only beside the two-unit axis 1, which is 4.4 mm short of room", lever="As for that option", note="")]),
+            dict(id="hip2.ake90-cable", motor=AK9, dt=dict(type="cable", ratio=n2, efficiency=0.95, premapped=hipf("hip_axis2"), cable=cb("hip2_cable")), env=chart("axis2/design"), passes=True, obtain="buy-single",
+                 **hfit("hip2_cable"), note=txt(o2["design"], n2) + rope("hip2_cable") + loso(o2) + f"At record 0010's old ratio {o2['record_ratio']['n']} it is {o2['record_ratio']['worst_of_bases']['chart']['u_envelope']}. Thin: 0.90 cable efficiency instead of 0.95 gives {o2['sensitivity_chart_worst_basis']['cable efficiency 0.90']} (`passes` is about load only)."),
+            dict(id="hip2.ake90-cable-turn15", motor=AK9, dt=dict(type="cable", ratio=f2, efficiency=0.95, premapped=hipf("hip_axis2_t15"), cable=cb("hip2t15_cable")), env=chart("axis2/fallback_2plus1_turn15"), passes=True, fit="does-not-fit", obtain="buy-single",
+                 fitmiss=f"Loads close ({o2['fallback_2plus1_turn15']['worst_of_bases']['chart']['u']}); it exists only beside the two-unit axis 1, which is 4.4 mm short of room", lever="As for that option", note=rope("hip2t15_cable") + f"Its wheel is {P['hip2t15_cable']['wheel_od_mm']/2:.0f} mm in radius, past the 45 mm ball and the 55 mm one")]),
         "leg-hip-rotation": dict(joint="jnt.hip.rotation", hosts=["seg.thigh"], rec=hrec, options=[
-            dict(id="hiprot.ake90-cable3", motor=AK9, dt=dict(type="cable", ratio=3.0, efficiency=0.95, premapped=hipf("hip_rot_cable3")), env=chart("rotation/ake90 cable 3.0"), passes=True, obtain="buy-single",
-                 note="Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only."),
+            dict(id="hiprot.ake90-cable3", motor=AK9, dt=dict(type="cable", ratio=3.0, efficiency=0.95, premapped=hipf("hip_rot_cable3"), cable=cb("hiprot_cable")), env=chart("rotation/ake90 cable 3.0"), passes=True, obtain="buy-single",
+                 note=rope("hiprot_cable") + "Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only."),
             dict(id="hiprot.ake90-ple080", motor=AK9, dt=dict(type="gear", ratio=4.0, efficiency=0.97, premapped=hipf("hip_rot_ple4")), env=chart("rotation/ake90 PLE080 4:1"), passes=True, fit="does-not-fit", obtain="unknown",
-                 miss="Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor's top (172 mm down): 50 mm over. 3.75 kg with driver", lever="A short in-house planetary, or the knee motor lower", note="Torque rows close with a stock box"),
-            dict(id="hiprot.ak10v3-cable6", motor=AK10, dt=dict(type="cable", ratio=6.0, efficiency=0.95, premapped=hipf("hip_rot_ak10")), env=chart("rotation/ak10-9 V3 cable 6.0"), passes=True, fit="does-not-fit", obtain="buy-single",
-                 miss=f"The 6:1 wheel is {P['hiprotak10_cable']['wheel_od_mm']:.0f} mm across against 130 mm of room, {P['hiprotak10_cable']['wheel_od_mm']-130:.0f} mm over", lever="A two-step stage, or a rope that takes a tighter bend than 10 x its diameter", note="Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed)")]),
+                 fitmiss="Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor's top (172 mm down): 50 mm over. 3.75 kg with driver", lever="A short in-house planetary, or the knee motor lower", note="Torque rows close with a stock box"),
+            dict(id="hiprot.ak10v3-cable6", motor=AK10, dt=dict(type="cable", ratio=6.0, efficiency=0.95, premapped=hipf("hip_rot_ak10"), cable=cb("hiprotak10_cable")), env=chart("rotation/ak10-9 V3 cable 6.0"), passes=True, fit="does-not-fit", obtain="buy-single",
+                 fitmiss=f"The 6:1 wheel is {P['hiprotak10_cable']['wheel_od_mm']:.0f} mm across against 130 mm of room, {P['hiprotak10_cable']['wheel_od_mm']-130:.0f} mm over", lever="A two-step stage, or a rope that takes a tighter bend than 10 x its diameter", note=rope("hiprotak10_cable") + "Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed)")]),
         "leg-knee": dict(joint="jnt.knee", hosts=["seg.thigh", "seg.shank"], rec="decisions/0014-knee-actuation-concept.md and 0003 (both proposed, origin/claude/project-thread-tpodhk)", options=[
-            dict(id="knee.ri85-screw4", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85")), life="options/ri85/D/life/Steinmeyer 1416 16x4, 4 circuits/u", passes=True, fit="fits-checked",
+            dict(id="knee.ri85-screw4", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85")), life="options/ri85/D/life/Steinmeyer 1416 16x4, 4 circuits/u", passes=False, miss=kthermal("ri85"), lever=klev, fit="fits-checked",
                  fsrc="vendor/dg-002-knee/out/a4_lever.json#motors/cubemars-ri85-ph-kv85-welded/reference_D/motor_fit (30 mm crank, 4 mm lead: the housed motor, 91 x 55.5 mm, has 14.4 mm to spare). The driver board is not placed", obtain="unknown",
-                 note="Record 0014's reference: 4 mm lead, 30 mm crank. The binding row is stairs, a literature stand-in. On the model's torque the walk is 1.52 (1.0 % of strides over). No single-piece source found for the 16 x 4 nut"),
-            dict(id="knee.ri85-screw5", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85l5")), life="options/ri85l5/D/life/Bosch Rexroth R150201063 16x5/u", passes=True, obtain="buy-single",
+                 note="Record 0014's reference: 4 mm lead, 30 mm crank. The binding rows are stairs and sit-to-stand, literature stand-ins. On the model's torque the walk is 1.52 (1.0 % of strides over). No single-piece source found for the 16 x 4 nut"),
+            dict(id="knee.ri85-screw5", motor=RI, dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=kneef("ri85l5")), life="options/ri85l5/D/life/Bosch Rexroth R150201063 16x5/u", passes=False, miss=kthermal("ri85l5"), lever=klev, obtain="buy-single",
                  note="The same drive re-geared for a nut that is in stock: 5 mm lead, 36 mm crank. The earlier goal placed the 30 mm crank only: the fit at 36 mm was not re-run. Model's torque 1.62. The RI85's own price is not in the catalog"),
             dict(id="knee.ake90-rod", motor=AK9, dt=dict(type="mixed", ratio=2.45, efficiency=0.90, premapped=kneef("ake90")), passes=False, obtain="buy-single",
-                 miss="Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)", lever="A repeated-peak rating (CubeMars says none exists), or accept fewer stairs", note="Record 0014's fallback")]),
+                 miss=f"Stairs 1.27 on the peak rows and {1.25*102.6/(2.45*0.90)/55:.2f} thermal; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)", lever="A repeated-peak rating (CubeMars says none exists), or accept fewer stairs", note="Record 0014's fallback")]),
         "leg-ankle": dict(joint="jnt.ankle.pf", hosts=["seg.shank", "seg.foot"], rec="decisions/0016-ankle-actuation-concept.md (proposed, origin/claude/project-thread-tpodhk)", options=[
             dict(id="ankle.ro60x3", motor=x2(RO, 3), dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=anf("ro60x3")), life="options/ro60x3/D/life/Bosch Rexroth R150201063 16x5/u", passes=True, obtain="unknown",
                  note=f"At 1.4 m/s three kits also pass on the model's torque: {A['options']['ro60x3']['A']['worst_u']} (was 1.049). Equal current sharing assumed"),
             dict(id="ankle.ro60x4", motor=x2(RO, 4), dt=dict(type="screw", ratio=None, efficiency=0.90, premapped=anf("ro60x4")), life="options/ro60x4/D/life/Bosch Rexroth R150201063 16x5/u", passes=True, obtain="unknown",
                  note=f"Model's torque {A['options']['ro60x4']['A']['worst_u']} (was 0.828). One more kit and board than the load now needs")]),
     }
+    (PKG / "data/derived/leg_parts.json").write_text(json.dumps(rnd(P), indent=1, sort_keys=True) + "\n")
     why = {"leg-hip-axis1": unl, "leg-hip-axis2": unl, "leg-hip-rotation": unl}
     for stage in (0, 1):
         for stem, L in lists.items():
@@ -299,6 +333,9 @@ def main():
                     s_, ref = op["env"]; v = H
                     for q in ref.split("#")[1].split("/"): v = v[q]
                     mg["envelope"] = m(v, ref, s_)
+                if "cable" in op["dt"] and stage:
+                    ref = f"data/derived/cable_strength.json#options/{op['id']}/u"
+                    mg["cable_strength_at_motor_peak"] = m(json.loads((PKG / "data/derived/cable_strength.json").read_text())["options"][op["id"]]["u"], ref, "scripts/r1_cable_strength.py")
                 if "life" in op:
                     f = "knee" if "knee" in stem else "ankle"; v = K if f == "knee" else A
                     for q in op["life"].split("/"): v = v[q]
@@ -307,17 +344,19 @@ def main():
                 e.update(margins=mg, set=sets[op["id"]], passes=op["passes"])
                 if stage:
                     wu = max(v["u"] for v in mg.values() if v["u"] is not None)
-                    assert not op["passes"] or wu <= 1.0, (op["id"], wu)
+                    assert op["passes"] == (wu <= 1.0), (op["id"], wu)
                 # passes is load only; room is fit_state
                 fs = op.get("fit", "not-placed"); e["fit_state"] = fs
                 if "fsrc" in op: e["fit_source"] = op["fsrc"]
-                if fs == "does-not-fit": e["fit_miss"] = op["miss"]
+                if fs == "does-not-fit": e["fit_miss"] = op["fitmiss"]
                 if not op["passes"]: e["miss"] = op["miss"]
                 if "lever" in op: e["lever"] = op["lever"]
                 e.update(obtain=op["obtain"], note=op["note"])
+                if stage:
+                    e["voltage_sensitivity"], t_ = MG.reported_voltage(op["id"]); e["note"] = (op["note"].strip() + ("" if op["note"].strip()[-1:] == "." or not op["note"] else ".") + " " + t_).strip()
                 d["options"].append(e)
             (PKG / f"data/shortlists/{stem}.yaml").write_text(dump(d, "# Generated by scripts/leg_build.py; edit that and rerun.\n"))
-            if not stage: subprocess.run([sys.executable, str(PKG / "scripts/margins.py"), "--only", stem], check=True)
+            if not stage: subprocess.run([sys.executable, str(PKG / "scripts/margins.py"), "--only", stem], check=True); subprocess.run([sys.executable, str(PKG / "scripts/r1_cable_strength.py"), "--only", stem], check=True, stdout=subprocess.DEVNULL)
 
 
 if __name__ == "__main__":

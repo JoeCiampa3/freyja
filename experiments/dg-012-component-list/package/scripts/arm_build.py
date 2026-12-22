@@ -6,7 +6,7 @@ import json, math, subprocess, sys
 from pathlib import Path
 import numpy as np, yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import margins as M, arm_map as A
+import margins as M, arm_map as A, r1_cable_strength as RC
 PKG, REPO = M.PKG, M.REPO
 D = PKG / "data/derived"
 S = json.loads((D / "arm_screen.json").read_text())
@@ -20,7 +20,8 @@ SZ = dict(rules=dict(
     mount="6061 plate the motor's OD across and 6 mm thick, 60 % solid (an estimate; no mount is designed)",
     housing="aluminium tube 2 mm thick round a bare motor, 10 mm longer than it, plus two 5 mm end plates",
     conduit="Aircraft Spruce B-7, 5.556 mm OD, 3.175 mm ID, taken as solid steel at 75 % (coil) ; length = chest distance to P + corridor P to the shoulder centre; two per axis per side",
-    drum="aluminium, radius = drum radius + 4 mm flange, 16 mm wide (two 2.5 mm grooves, webs, clamps)", capstan="aluminium ring to r 28.94 mm, 10 mm wide, half solid",
+    drum="aluminium, radius = drum radius + 4 mm flange, 16 mm wide a strand (two grooves, webs, clamps)", capstan="aluminium ring to r 28.94 mm, 10 mm wide a strand, half solid",
+    rope="r1_cable_strength.py: 2 x motor peak pull within the breaking load; tried in order 2.5 mm, 3 mm (same 3.175 mm conduit bore; needs a 15 mm drum radius), two strands of 2.5 mm, two of 3 mm (a second pair of conduits)",
     screw_length="nut travel + nut length + 10 mm", nut="PBC BSR0802 cylindrical nut 14 x 16 mm"))
 cyl = lambda d, l: dict(type="cylinder", diameter=round(d, 2), length=round(l, 2)); box = lambda *s: dict(type="box", size=list(s))
 vol = lambda d, l: math.pi * d * d / 4 * l
@@ -76,6 +77,14 @@ def premap(stem, e, axis, fn, holdT):
 # ---------------- shoulder pitch and roll in the chest by Bowden (0025), both axes as preloaded loops
 FORCE = dict(cables={}); CHECK = {}
 PLACED = ("pitch.ak10v3-bowden", "pitch.ake90-bowden", "pitch.ak80-8-bowden", "roll.ake90-bowden")   # pitch is searched beside the placed AKE90-8 roll unit
+def shoulder_rope(t_pk, rd):
+    """First of (d, strands) that closes the row, in the order of arm_sizes.json rule `rope`; the last when none does."""
+    menu = [(d, n) for n in (1, 2) for d in (2.5, 3.0) if rd >= RC.MARLOW_DD * d / 2]
+    return next(((d, n) for d, n in menu if RC.use(1000 * t_pk / rd, RC.MARLOW[d], n) <= 1), menu[-1])
+RATIO = {2: 2.0, 4: 2.4142135624, 6: 3.0, 8: 3.6131}      # circles in a circle: 2, 4 and the harness-included 7 from packaging.yaml; 9 (8 conduits and the harness) from memory of the same tables
+def corridor_spare(n):      # mm left in the clavicle's bore at c = 25 mm with n conduits and the harness, as packaging.json#corridor (n = 8 is not in it)
+    q = next((c["residual_mm"] for c in PK["corridor"] if c["c_mm"] == 25 and c["conduits"] == n and c["state"] == "on"), None)
+    return q if q is not None else round(13.36 - 1.5 - RATIO[n] * 3.0, 2)
 def chest(axis, picks, place, corridor):
     opts = []
     for slug, cid, N, brd in picks:
@@ -88,15 +97,19 @@ def chest(axis, picks, place, corridor):
         FORCE["cables"][oid] = dict(preload_N=Pp, tight_strand_at_joint_N=round(tight, 1), tight_strand_at_drum_mu020_N=round(tight * math.exp(s), 1))
         mo = motor("thorax", oid, cid, 2, "Chest, both sides." + (f" Placed by the packaging search: least room {place['fit_margin_mm']} mm (data/shoulder/packaging.json)." if oid in PLACED else " Not placed by any search."))
         l = place["distance_to_P_mm"] + corridor
+        tpk_ = M.entry(f"catalog/actuators/{cid}.md")["t_pk"]; dr_, ns = shoulder_rope(tpk_, rd); mbl = RC.MARLOW[dr_]
+        cab = RC.block(f"Marlow D12 DM20 {dr_:g} mm in a Bowden conduit", dr_, mbl, ns, rd, RC.MARLOW_SRC, was=dict(rope_mm=2.5, breaking_load_n=RC.MARLOW[2.5], strands=1))
+        nc = {k: corridor_spare(k) for k in (2 * ns + 2, 2 * ns + 4)}
+        CHECK[oid].update(rope_mm=dr_, strands=ns, conduits_per_side=2 * ns, clavicle_spare_mm={str(k): v for k, v in nc.items()}, conduit_bundle_grows_mm=round((RATIO[2 * ns] - 2.0) * 2.778, 2), conduit_margin_left_mm=round(place["conduit_margin_mm"] - (RATIO[2 * ns] - 2.0) * 2.778, 2))
         ref = derived(f"{oid}.conduit_length_mm", round(l, 1))
-        co = row("thorax", f"{oid}.conduits", "Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)", cyl(5.556, l), (vol(5.556, l) - vol(3.175, l)) * ST * .75, ref, "derived", 4, obtain="buy-single", option=oid, note=f"Two strands per side: a closed loop, so that a reversing torque never slacks it; preload {Pp:.0f} N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus harness in each clavicle when both axes are in the chest: {next(c for c in PK['corridor'] if c['c_mm']==25 and c['conduits']==4 and c['state']=='on')['residual_mm']} mm to spare at c = 25 mm.")
+        co = row("thorax", f"{oid}.conduits", f"Bowden conduit (steel, 5.556 mm OD) with {dr_:g} mm Dyneema DM20 cable ({mbl/1000:.1f} kN break)", cyl(5.556, l), (vol(5.556, l) - vol(3.175, l)) * ST * .75, ref, "estimate", 4 * ns, obtain="buy-single", option=oid, note=f"{'Two strands' if ns == 1 else 'Two pairs of strands, equaliser needed,'} per side: a closed loop, so that a reversing torque never slacks it; preload {Pp:.0f} N. Diameters: data/shoulder/inputs/packaging.yaml. Mass assumes 75 % solid coil. {2*ns} conduits a side for this axis; in the clavicle at c = 25 mm " + "; ".join(f"{k} conduits and the harness leave {v} mm" for k, v in nc.items()) + (" (8 is outside packaging.json: same rule, checked here)" if 8 in nc else "") + ".")
         ref = derived(f"{oid}.drum_radius_mm", round(rd, 2))
-        dr = row("thorax", f"{oid}.drum", "Cable drum on the motor output", cyl(2 * rd + 8, 16), vol(2 * rd + 8, 16) * AL, ref, "derived", 2, option=oid)
-        cp = row("thorax", f"{oid}.capstan", "Capstan at the shoulder, r 28.94 mm", dict(type="ring", od=57.87, id=40, width=10), vol(57.87, 10) * AL * .5, "data/shoulder/packaging.json#/capstan", "repo", 2, loc="axis: jnt.shoulder", option=oid, note="Radius from the repo (memo 70's ball); width 10 mm assumed. Inside the joint ball." + Z)
+        dr = row("thorax", f"{oid}.drum", "Cable drum on the motor output", cyl(2 * rd + 8, 16 * ns), vol(2 * rd + 8, 16 * ns) * AL, ref, "estimate", 2, option=oid)
+        cp = row("thorax", f"{oid}.capstan", "Capstan at the shoulder, r 28.94 mm", dict(type="ring", od=57.87, id=40, width=10 * ns), vol(57.87, 10 * ns) * AL * .5, "data/shoulder/packaging.json#/capstan", "repo", 2, loc="axis: jnt.shoulder", option=oid, note="Radius from the repo (memo 70's ball); width 10 mm a strand assumed. Inside the joint ball." + Z)
         mt = mount("thorax", oid, e["od"], 2, "Both sides.")
         be = bearing("thorax", oid, 2, "Outboard support of the drum; both sides.")
         dv = [board("thorax", oid, brd, 2, "Both sides.")] + ([rotor("thorax", oid, 2, " Both sides.")] if "ake90" in cid else []) if brd else "none needed: CubeMars board inside the unit (its 13S limit is unchecked, notes/trunk.md)"
-        opts.append(opt(oid, cid, yaml.safe_load(cat.read_text().split("---")[1])["full_name"], dict(type="cable", ratio=N, efficiency=round(A.EC * math.exp(-s), 4), premapped=maps, parts=f"drum r {rd:.2f} mm to capstan r 28.94 mm by a preloaded Bowden loop, {bend} deg of bend; margins at conduit friction 0.20 (unsourced upper value)"),
+        opts.append(opt(oid, cid, yaml.safe_load(cat.read_text().split("---")[1])["full_name"], dict(type="cable", ratio=N, efficiency=round(A.EC * math.exp(-s), 4), premapped=maps, cable=cab, parts=f"drum r {rd:.2f} mm to capstan r 28.94 mm by a preloaded Bowden loop, {bend} deg of bend; margins at conduit friction 0.20 (unsourced upper value)"),
             dict(motor=[mo], drivetrain=[co, dr, cp], driver=dv, mount=[mt], bearings=[be])))
     return opts
 P0 = np.array([e for e in FA["element"]["P-B"] if e["c_mm"] == 25 and e["i_mm"] == 0][0]["P_R_mm"]); SJ = np.array(FA["gates"]["G1"]["sjc_mm"]); COR = float(np.linalg.norm(SJ - P0))
@@ -132,7 +145,7 @@ for slug, cid, brd in (("k044100", "parker-k044100-7y", "drv.solo-pico"), ("ri60
     oid = f"roll.{slug}-screw"; e = CAT[cid]; maps = premap(oid, e, "roll", rfn, hold)
     lbody = e["len"] + 10 + sl; CHECK[oid] = dict(overall_length_mm=round(lbody, 1), diameter_mm=e["od"] + 4, motor_rpm_max=round(max(float(np.abs(np.load(PKG / maps[c])["speed"]).max()) for c in A.CASES) * 60 / 2 / math.pi))
     mo = motor("thorax", oid, cid, 2, "Both sides. Where the unit sits is open: 0025 D4(g) rules out riding on the pitch stage." + Z)
-    sc = row("thorax", f"{oid}.screw", "Ball screw, 8 mm, lead 2 mm, with nut (KSS SG0802 C5: Ca 2400 N; or PBC BSR0802: Ca 1320 N, 131 USD)", cyl(14, sl), .10, ref, "derived", 2, obtain="buy-single", option=oid, note=f"Diameter is the PBC nut's 14 mm. Travel {g['travel']} mm over the trials' {S['roll_q2_trials_deg']} deg; the required span is 128 deg. Mass estimated (a 150 mm PBC assembly is about 0.14 kg)." + Z)
+    sc = row("thorax", f"{oid}.screw", "Ball screw, 8 mm, lead 2 mm, with nut (KSS SG0802 C5: Ca 2400 N; or PBC BSR0802: Ca 1320 N, 131 USD)", cyl(14, sl), .10, ref, "estimate", 2, obtain="buy-single", option=oid, note=f"Diameter is the PBC nut's 14 mm. Travel {g['travel']} mm over the trials' {S['roll_q2_trials_deg']} deg; the required span is 128 deg. Mass estimated (a 150 mm PBC assembly is about 0.14 kg)." + Z)
     lv = row("thorax", f"{oid}.lever", "Roll lever, 30 mm, with clevis pins", box(45, 14, 10), 45 * 14 * 10 * AL + .015, "arm from the concept (30 mm); section guessed for 574 N", "estimate", 2, loc="axis: jnt.shoulder", option=oid, note=Z.strip())
     be = bearing("thorax", oid, 4, f"Two per screw, both sides; thrust {g['force']} N against C0r 1460 N radial: an angular-contact pair is the proper choice.")
     o.append(opt(oid, cid, yaml.safe_load((REPO / f"catalog/actuators/{cid}.md").read_text().split('---')[1])["full_name"] + (" on 48 V (speed derived)" if "parker" in cid else ""), dict(type="screw", ratio=None, efficiency=ES, premapped=maps, parts=f"screw lead 2 mm on a 30 mm lever, far pivot at {g['d']} mm; peak nut force {g['force']} N; static hold taken at a 24 mm effective lever"),
@@ -172,7 +185,7 @@ def elbow(oid, name, cid, rp, lead, es, gear, brd, Ca, mainlen, dia, parts, life
     total = mainlen + trav + 16 + 10
     EL[oid] = total; CHECK[oid] = dict(nut_travel_mm=round(trav, 1), cable_force_peak_N=round(F, 1), cable_force_hold_N=round(5.0042 / (rp / 1000) / .95, 1), length_mm=round(total, 1), diameter_mm=dia, elbow_cycles_at_peak_load=life(lifeCa, F, revs) if lifeCa else None)
     FORCE["cables"][oid] = dict(cable_peak_N=round(F, 1), pulley_radius_mm=rp)
-    return dict(type="screw", ratio=round(R, 4), efficiency=round(es * .95, 4), parts=parts)
+    return dict(type="screw", ratio=round(R, 4), efficiency=round(es * .95, 4), cable=RC.block("Marlow D12 DM20 2.5 mm pair to the elbow pulley", 2.5, RC.MARLOW[2.5], 1, rp, RC.MARLOW_SRC, ratio=R), parts=parts)
 def elparts(oid, rp, screwpart, ref_len, src, kind, dia, mass, note):
     sc = row("upper_arm", f"{oid}.screw", screwpart, cyl(dia, ref_len), mass, src, kind, obtain="buy-single", option=oid, note=note)
     pl = row("upper_arm", f"{oid}.pulley", f"Elbow pulley, r {rp} mm, on the forearm", dict(type="ring", od=2 * rp + 3, id=12, width=8), vol(2 * rp + 3, 8) * AL * .6, "radius chosen for travel against force; width guessed", "estimate", loc="axis: jnt.elbow", option=oid)
@@ -182,14 +195,14 @@ def scr(oid, k, trav): return derived(f"{oid}.screw_length_mm", round(trav + 26,
 sm = lambda l: vol(8, l) * ST + (vol(14, 16) - vol(8, 16)) * ST
 # RI30, lead 1
 oid = "elbow.ri30-screw"; cid = "cubemars-ri30-kv260"; e = CAT[cid]; dt = elbow(oid, "", cid, 18, 1.0, .85, 1, "", 780, e["len"] + 10 + 12, 42, "KSS SG0801 screw (8 mm, lead 1 mm) driven directly; cable pair on an 18 mm pulley; screw 0.85, cable 0.95 efficiency, both assumed", 780); sl_ = 18 * TRV + 26
-o.append(opt(oid, cid, "RI30 KV260 (24 V rating)", dt, dict(motor=[motor("upper_arm", oid, cid, 1, "Bare kit round the screw's end. 24 V rating only.")], drivetrain=elparts(oid, 18, "Ball screw KSS SG0801, 8 mm, lead 1 mm (Ca 780 N, C5)", sl_, scr(oid, "", 18 * TRV), "derived", 14, sm(sl_), "Ratings: " + URL["kss"] + " (fetch-summary). KSS prints 100 to 210 mm strokes; nut size taken from PBC's 8 x 2."), driver=[board("upper_arm", oid, "drv.maxon-epos4-50-5", 1, "Marginal on a full 13S pack.")], mount=[housing("upper_arm", oid, cid, 1)], bearings=[bearing("upper_arm", oid, 2, "Screw support; an angular-contact pair is the proper choice for thrust.")])))
+o.append(opt(oid, cid, "RI30 KV260 (24 V rating)", dt, dict(motor=[motor("upper_arm", oid, cid, 1, "Bare kit round the screw's end. 24 V rating only.")], drivetrain=elparts(oid, 18, "Ball screw KSS SG0801, 8 mm, lead 1 mm (Ca 780 N, C5)", sl_, scr(oid, "", 18 * TRV), "estimate", 14, sm(sl_), "Ratings: " + URL["kss"] + " (fetch-summary). KSS prints 100 to 210 mm strokes; nut size taken from PBC's 8 x 2."), driver=[board("upper_arm", oid, "drv.maxon-epos4-50-5", 1, "Marginal on a full 13S pack.")], mount=[housing("upper_arm", oid, cid, 1)], bearings=[bearing("upper_arm", oid, 2, "Screw support; an angular-contact pair is the proper choice for thrust.")])))
 oid = "elbow.k044050-screw"; cid = "parker-k044050-7y"; e = CAT[cid]; dt = elbow(oid, "", cid, 18, 2.0, .9, 1, "", 2400, e["len"] + 10 + 12, 48.5, "KSS SG0802 or PBC BSR0802 screw (8 mm, lead 2 mm) driven directly; cable pair on an 18 mm pulley", 2400)
-o.append(opt(oid, cid, "Parker K044050 on 48 V (speed derived)", dt, dict(motor=[motor("upper_arm", oid, cid, 1, "44.48 mm bare, 48.5 mm housed; the elbow's off-axis room is 44 mm across at most.")], drivetrain=elparts(oid, 18, "Ball screw PBC BSR0802, 8 mm, lead 2 mm (Ca 1320 N, 131 USD) or KSS SG0802 (Ca 2400 N)", sl_, scr(oid, "", 18 * TRV), "derived", 14, sm(sl_), "Nut 14 x 16 mm: " + URL["pbc"] + " (fetch-summary)."), driver=[board("upper_arm", oid, "drv.solo-pico", 1, "57 mm wide: does not lie across the upper arm (52 mm).")], mount=[housing("upper_arm", oid, cid, 1)], bearings=[bearing("upper_arm", oid, 2, "Screw support; an angular-contact pair is the proper choice for thrust.")]), obtain="unknown"))
+o.append(opt(oid, cid, "Parker K044050 on 48 V (speed derived)", dt, dict(motor=[motor("upper_arm", oid, cid, 1, "44.48 mm bare, 48.5 mm housed; the elbow's off-axis room is 44 mm across at most.")], drivetrain=elparts(oid, 18, "Ball screw PBC BSR0802, 8 mm, lead 2 mm (Ca 1320 N, 131 USD) or KSS SG0802 (Ca 2400 N)", sl_, scr(oid, "", 18 * TRV), "estimate", 14, sm(sl_), "Nut 14 x 16 mm: " + URL["pbc"] + " (fetch-summary)."), driver=[board("upper_arm", oid, "drv.solo-pico", 1, "57 mm wide: does not lie across the upper arm (52 mm).")], mount=[housing("upper_arm", oid, cid, 1)], bearings=[bearing("upper_arm", oid, 2, "Screw support; an angular-contact pair is the proper choice for thrust.")]), obtain="unknown"))
 oid = "elbow.eci30-gp32s"; dt = elbow(oid, "", None, 18, 2.0, .75, 26 / 7, "", None, 93.3, 32, "maxon GP 32 S 3.7:1 with a 10 mm, lead 2 mm ball screw (0.75 efficiency, maker); cable pair on an 18 mm pulley", None)
 CHECK[oid].update(feed_force_u_vs_continuous_474N=round(1.25 * Fpk(18) / 474, 4), feed_speed_u=round(18 * 2.95 / 72, 4))
 mo = row("upper_arm", f"{oid}.motor", "maxon EC-i 30, 45 W, 48 V (539484)", cyl(30, 42.3), .156, URL["ec30"], "fetch-summary", obtain="buy-single", option=oid, note="Length: 93.3 mm combination less the 51.0 mm GP 32 S.")
 gs = row("upper_arm", f"{oid}.gear", "maxon GP 32 S 3.7:1 gearhead part (363971)", cyl(32, 51), .304, URL["gp32s"], "fetch-summary", obtain="buy-single", option=oid, note="Mass includes the standard 200.8 mm spindle. 474 N continuous, 1255 N intermittent, 72 mm/s.")
-ds = elparts(oid, 18, "GP 32 S spindle, 10 mm, lead 2 mm, beyond the gearhead", sl_, scr(oid, "", 18 * TRV), "derived", 20, 0.0, "Mass counted in the gearhead row. Nut diameter 20 mm assumed; maxon's page gave none.")
+ds = elparts(oid, 18, "GP 32 S spindle, 10 mm, lead 2 mm, beyond the gearhead", sl_, scr(oid, "", 18 * TRV), "estimate", 20, 0.0, "Mass counted in the gearhead row. Nut diameter 20 mm assumed; maxon's page gave none.")
 hs = row("upper_arm", f"{oid}.mount", "Clamp for the maxon drive", cyl(40, 12), (vol(40, 12) - vol(32, 12)) * AL, "no mount is designed: a 4 mm wall clamp, 12 mm long", "estimate", option=oid)
 o.append(dict(id=oid, motor=dict(name="maxon EC-i 30, 45 W, 48 V (539484)", catalog="sources/arm-maxon-eci30-45w-48v.md", count=1), drivetrain=dt, set=dict(motor=[mo], drivetrain=[gs] + ds, driver=[board("upper_arm", oid, "drv.maxon-epos4-50-5", 1, "Marginal on a full 13S pack.")], mount=[hs], bearings="none needed: the screw's thrust bearing is inside the GP 32 S"), obtain="buy-single"))
 shortlist("arm-elbow-screw", "jnt.elbow", ["seg.upper_arm"], "jnt.elbow", "decisions/0008 (accepted)", "D7's static and swing rows; 0053's 6.34 N m peak. Rows only, no trajectory", "Joe's leaning (not decided): ball screw in the upper arm pulling a cable pair on an elbow pulley", o)
@@ -201,7 +214,7 @@ for slug, cid, R, brd in (("ak45-36", "cubemars-ak45-36-v3-kv80", 2.0, None), ("
     nm = yaml.safe_load((REPO / f"catalog/actuators/{cid}.md").read_text().split('---')[1])["full_name"]
     mo = motor("thorax", oid, cid, 3, "One per neck axis, top of the chest (Harmonia's place for them)." + (" Harmonia's placeholder." if slug == "ak60-6" else ""), NC)
     cb = row("thorax", f"{oid}.cables", "Neck cable pair with a 2:1 drum and pulley", cyl(60, 10), .06, "no neck drive exists; 30 mm pulley, 15 mm drum assumed", "estimate", 3, option=oid, case=NC, blocker="no neck concept exists")
-    o.append(opt(oid, cid, nm, dict(type="cable", ratio=R, efficiency=.9, parts="2:1 cable pair per axis (assumed: no neck concept exists)"), dict(motor=[mo], drivetrain=[cb], driver=[board("thorax", oid, brd, 3, "24 V motor on a 48 V bus: the board must limit current.", NC)] if brd else "none needed: CubeMars board inside the unit", mount=[mount("thorax", oid, e["od"], 3, case=NC)], bearings=[bearing("thorax", oid, 6, "Two per cable pulley.", NC)]), **(dict(note="A 24 V unit, as yaw.ak45-36 says: it cannot run from the 48 V bus directly. The 24 V supply for three neck motors is not sized: no converter row exists for it, and nobody checked it against abdomen.dcdc-24v (200 W), which also feeds the computer") if slug == "ak45-36" else {})))
+    o.append(opt(oid, cid, nm, dict(type="cable", ratio=R, efficiency=.9, cable=RC.block("Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)", 2.5, RC.MARLOW[2.5], 1, 15.0, RC.MARLOW_SRC), parts="2:1 cable pair per axis (assumed: no neck concept exists)"), dict(motor=[mo], drivetrain=[cb], driver=[board("thorax", oid, brd, 3, "24 V motor on a 48 V bus: the board must limit current.", NC)] if brd else "none needed: CubeMars board inside the unit", mount=[mount("thorax", oid, e["od"], 3, case=NC)], bearings=[bearing("thorax", oid, 6, "Two per cable pulley.", NC)]), **(dict(note="A 24 V unit, as yaw.ak45-36 says: it cannot run from the 48 V bus directly. The 24 V supply for three neck motors is not sized: no converter row exists for it, and nobody checked it against abdomen.dcdc-24v (200 W), which also feeds the computer") if slug == "ak45-36" else {})))
 shortlist("arm-neck", "jnt.cervicothoracic (each of 3 axes)", ["seg.thorax", "seg.head_neck"], "jnt.cervicothoracic.neck-moves", "none exists; STAND-IN: static head moment with the neck horizontal", "No head speed is set, so only torque is checked. Every axis is loaded with the full moment, which overstates turning the head", "case neck-moves; with the neck rigid (what the roadmap says) none of these exist", o)
 
 # ---------------- rooms
@@ -282,13 +295,15 @@ LEV = {
  "neck.ak60-6": "A stronger unit, more reduction (about 2.8:1), or a tilt limit well short of horizontal"}
 for stem, d in SHORT.items():
     f = PKG / f"data/shortlists/{stem}.yaml"; f.write_text(yaml.safe_dump(d, sort_keys=False, width=170))
-    subprocess.run([sys.executable, str(PKG / "scripts/margins.py"), "--only", stem], check=True)
+    subprocess.run([sys.executable, str(PKG / "scripts/margins.py"), "--only", stem], check=True); subprocess.run([sys.executable, str(PKG / "scripts/r1_cable_strength.py"), "--only", stem], check=True, stdout=subprocess.DEVNULL)
+    CS = json.loads((D / "cable_strength.json").read_text())["options"]
     mj = json.loads((D / f"margins/{stem}.json").read_text())
     for op in d["options"]:
         r = mj[op["id"]]; mm = {}
         for k in ("envelope", "recurring_peak", "tail", "thermal", "life"):
             u = r[k].get("u"); mm[k] = dict(u=u, script="scripts/margins.py", derived=f"data/derived/margins/{stem}.json#{op['id']}/{k}/u") if u is not None else dict(u=None, why=r[k].get("why", "not closed"))
         c = CHECK.get(op["id"], {})
+        if op["id"] in CS: mm["cable_strength_at_motor_peak"] = dict(u=CS[op["id"]]["u"], script="scripts/r1_cable_strength.py", derived=f"data/derived/cable_strength.json#options/{op['id']}/u")
         if "mu010_worst" in c: mm["worst_at_friction_0.10"] = dict(u=c["mu010_worst"], script="scripts/arm_build.py", derived=f"data/derived/arm_checks.json#{op['id']}/mu010_worst")
         if "required_set_speed_u" in c: mm["speed_over_required_set"] = dict(u=c["required_set_speed_u"], script="scripts/arm_build.py", derived=f"data/derived/arm_checks.json#{op['id']}/required_set_speed_u")
         bad = {k: v["u"] for k, v in mm.items() if v.get("u") is not None and v["u"] > 1 and not k.startswith("worst")}
@@ -303,14 +318,30 @@ for stem, d in SHORT.items():
         # memo 86 had this unit 11.24 mm short beside the roll unit; the regenerated data/shoulder/packaging.json places it (8.14 mm to spare)
         op["passes"] = not bad        # load only; room is fit_state
         src = ""
-        if i in PLACED: src = f"data/shoulder/packaging.json#/chest/{i.split('.')[0]}/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search"
+        if i in PLACED: src = f"data/shoulder/packaging.json#/chest/{i.split('.')[0]}/candidates (placement/on: motor cylinder and conduits, spine and reservations kept; pitch beside the AKE90-8 roll unit). Drum, mount, driver board, battery and computer are not in that search" + (f". That search ran a pair of conduits; the {c['conduits_per_side']} this option now needs make the bundle {c['conduit_bundle_grows_mm']} mm larger in radius, which leaves {c['conduit_margin_left_mm']} mm" if c.get("strands", 1) > 1 else "")
         if i == "yaw.ri30-gp32": src = f"data/derived/arm_checks.json#yaw.ri30-gp32/spare_mm ({c['length_mm']} mm long, {c['spare_mm']} mm to spare in the 38 mm room; the 42 mm motor housing has 102.06 mm of room). The driver board is not placed"
         op["fit_state"] = "does-not-fit" if fit else "fits-checked" if src else "not-placed"
         if src and not fit: op["fit_source"] = src
         if fit: op["fit_miss"] = fit
+        VOC, ps = M.reported_voltage(i)
+        if "required_set_speed_u" in c:      # the shoulder's required-speed row on a sagging bus: speeds x V / rated voltage
+            v0 = M.entry(op["motor"]["catalog"])["voltage"]
+            VOC.update({f"u_required_speed_{str(v).replace('.', 'p')}v": round(c["required_set_speed_u"] / min(1.0, v / v0), 4) for v in (43.2, 39)})
+        th = mj[i]["thermal"]
+        if (th.get("u") or 0) > 1 and th.get("note"): LEV[i] = f"A sourced trajectory for the {th['case']} case: its RMS replaces the peak, and the row closes under {100/th['u']:.0f} % of the peak; or a bounded duration and rest with a thermal model in the catalog entry (adr-0009 D5(a) asks for both); or a larger motor"
+        if c.get("strands"):
+            q = CS[i]; ps = f"Rope: {c['strands']} x {c['rope_mm']:g} mm a side stands the unit's {q['tension_n']/1000:.1f} kN peak pull at {q['u']:.2f}" + (f"; the single 2.5 mm strand first listed did not ({q['before']['u']:.2f})" if q["before"]["u"] > 1 else "") + ". " + ps
+        op["note"] = (op.get("note", "").rstrip() + ("" if op.get("note", ".").rstrip()[-1:] == "." else ".") + " " + ps).strip(); op["voltage_sensitivity"] = VOC
         parts = [f"{k} {u} ({(u-1)*100:.0f} % over)" if u < 9999 else f"{k}: faster than the motor's no-load speed" for k, u in bad.items()]
         if parts: op["miss"] = "; ".join(parts)
         if parts or fit: op["lever"] = LEV.get(i, "") or ("Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever)" if i.startswith("elbow") else "Room at the shoulder: another place or a smaller unit")
         if i == "yaw.k032100-gp32" and fit: op["lever"] = "A holding means at most 2 mm long in the 32 mm bore (no brake read is that short), or a longer coaxial room"
         op["fit"] = fit or ("fits, see fit_source" if src else "nobody has checked the room" + (" beside the pitch unit; the motor and its conduits alone have a place in data/shoulder/packaging.json" if i.startswith("roll") and i.endswith("bowden") else "")); op["obtain"] = ob
     f.write_text("# Generated by scripts/arm_build.py. `passes` is load only; room is `fit_state`.\n" + yaml.safe_dump(d, sort_keys=False, width=170))
+# every yaw and elbow pair: length, room, and whether both members close their load rows
+PASS = {op["id"]: op["passes"] for d in SHORT.values() for op in d["options"]}
+for k, v in ser.items(): y, e_ = k.split("+"); v.update(yaw_passes_load=PASS[y], elbow_passes_load=PASS[e_], both_pass_load=PASS[y] and PASS[e_])
+short = lambda ks: (lambda k: dict(pair=k, sum_mm=ser[k]["sum_mm"], elbow_mm=ser[k]["elbow_mm"], room_mm=ser[k]["measured_room_20mm_across_mm"], over_by_mm=ser[k]["over_measured_room_by_mm"]))(min(ks, key=lambda k: ser[k]["sum_mm"])) if ks else None
+CHECK["series_summary"] = dict(shortest_of_any_kind=short(list(ser)), shortest_whose_members_both_pass_load=short([k for k in ser if ser[k]["both_pass_load"]]), pairs=len(ser), pairs_that_fit=sum(v["over_measured_room_by_mm"] <= 0 for v in ser.values()),
+    note="sum_mm = yaw stack plus elbow drive; room_mm = the measured clear length 20 mm across below the yaw stack's end; over_by_mm = elbow drive less room. The AK45-36 yaw unit is 55 mm across against 44 mm of room, so its pairs miss on width as well")
+json.dump(CHECK, open(D / "arm_checks.json", "w"), indent=1, sort_keys=True)

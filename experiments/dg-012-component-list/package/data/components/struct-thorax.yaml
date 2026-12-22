@@ -19,6 +19,10 @@
   - assumes: '(b) CFRP 0/90 strut at the full 26.72 mm: wall 2.5 mm, bore 21.72 mm for cables'
     volume_l: 0.0989
     mass_kg: 0.0537
+  - assumes: '7075-T6 strut at the full 26.72 mm: wall 7.5 mm: if the shortlisted motors are selected, 0053 D5 (shoulder motors; the bore for cables falls
+      to 11.72 mm)'
+    volume_l: 0.0989
+    mass_kg: 0.2245
   located_by: skeleton
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/clavicle/strut_thin/7075-T6/wall
   source_kind: derived

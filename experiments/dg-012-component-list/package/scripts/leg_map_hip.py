@@ -88,6 +88,9 @@ def main():
                 cc = replace(c, q=c.q[i], qd=c.qd[i], qdd=c.qdd[i], tau=c.tau[i], dt=c.dt[i], info=dict(c.info, subject=list(sub[i])))
                 uu = max(uu, score(U["chart"], [cc], k, ns)["u_envelope"])
             held[s] = uu
+        o["leave_one_subject_out"] = dict(rule="the ratio set without one subject, that subject scored at it: chart, both torque bases, envelope row at 48 V; 1e6 = a sample past the chart's top speed",
+                                          folds=len(held), folds_that_fail=sum(v > 1 for v in held.values()), failing_subjects=[s for s, v in held.items() if v > 1], worst_u=max(held.values()),
+                                          worst_u_of_the_folds_that_pass=max(v for v in held.values() if v <= 1))
         o["held_out_envelope"] = dict(max=max(held.values()), folds_over_1=sum(v > 1 for v in held.values()), folds=len(held))
         out[a] = o
         save(f"hip_{a}", T, k, n, U["chart"])
@@ -109,6 +112,13 @@ def main():
     out["rotation"]["window_ake90_chart"], out["rotation"]["window_ak10_chart"], out["rotation"]["window_ak10_two_point"] = window(U["chart"], T, 2), window(Y["chart"], T, 2), window(Y["two_point"], T, 2)
     for nm, key in (("hip_rot_cable3", "ake90 cable 3.0"), ("hip_rot_ple4", "ake90 PLE080 4:1"), ("hip_rot_ak10", "ak10-9 V3 cable 6.0")):
         us, n, e = rot[key]; save(nm, T, 2, n, us["chart"], e)
+    # adr-0009 D4: the boundary at the minimum bus voltage is not known (0028), so the envelope row is run again at 43.2 V and 39 V on the chart
+    slow = lambda us, v: replace(us["chart"], curve=(us["chart"].curve[0], tuple(v / 48 * w for w in us["chart"].curve[1])), w_noload=v / 48 * us["chart"].w_noload)
+    menu = {"hip1.ake90-cable": (U, T, 0, out["axis1"]["n"], ETA), "hip1.2xake90-cable": (U2, T15, 0, out["axis1"]["fallback_2plus1_turn15"]["n"], ETA),
+            "hip2.ake90-cable": (U, T, 1, out["axis2"]["n"], ETA), "hip2.ake90-cable-turn15": (U, T15, 1, out["axis2"]["fallback_2plus1_turn15"]["n"], ETA),
+            "hiprot.ake90-cable3": (U, T, 2, 3.0, ETA), "hiprot.ake90-ple080": (U, T, 2, 4.0, 0.97), "hiprot.ak10v3-cable6": (Y, T, 2, 6.0, ETA)}
+    out["voltage_sensitivity"] = {oid: dict({f"u_{str(v).replace('.', 'p')}v": min(9999.0, max(score(slow(us, v), TT[b], k, n, e)["u_envelope"] for b in BASES)) for v in (48, 43.2, 39)},
+                                            rule="every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed") for oid, (us, TT, k, n, e) in menu.items()}
     (PKG / "data/derived/leg_hip.json").write_text(json.dumps(rnd(out), indent=1, sort_keys=True) + "\n")
     for a in ("axis1", "axis2"):
         o = out[a]

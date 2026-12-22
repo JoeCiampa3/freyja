@@ -60,6 +60,17 @@ options:
     - thorax.roll.k044100-screw.bearings
   passes: true
   fit_state: not-placed
+  note: Envelope row at 48 V (0.59); 0.82 at 43.2 V and 1.73 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.5945
+    u_envelope_43p2v: 0.8241
+    u_envelope_39v: 1.7287
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#roll.k044100-screw
+    u_required_speed_43p2v: 0.9451
+    u_required_speed_39v: 1.0469
   fit: nobody has checked the room
   obtain: buy-single
 - id: roll.ri60-screw
@@ -114,6 +125,18 @@ options:
     - thorax.roll.ri60-screw.bearings
   passes: false
   fit_state: not-placed
+  note: Envelope row at 48 V (0.73); past the motor's top speed at 43.2 V and past the motor's top speed at 39 V (13S empty), provisional until record 0028 sets the minimum
+    bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.7291
+    u_envelope_43p2v: 9999.0
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#roll.ri60-screw
+    u_required_speed_43p2v: 1.1436
+    u_required_speed_39v: 1.2667
   miss: speed_over_required_set 1.0292 (3 % over)
   lever: 'Room at the shoulder: another place or a smaller unit'
   fit: nobody has checked the room
@@ -170,5 +193,17 @@ options:
     - thorax.roll.ro60-screw.bearings
   passes: true
   fit_state: not-placed
+  note: Envelope row at 48 V (0.40); 0.72 at 43.2 V and past the motor's top speed at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009
+    D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.4001
+    u_envelope_43p2v: 0.7245
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#roll.ro60-screw
+    u_required_speed_43p2v: 1.0491
+    u_required_speed_39v: 1.1621
   fit: nobody has checked the room
   obtain: buy-single

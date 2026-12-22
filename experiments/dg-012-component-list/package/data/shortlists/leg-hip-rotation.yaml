@@ -21,6 +21,21 @@ options:
       walk-1p4: data/trials/leg_hip_rot_cable3_walk_d.npz
       stand-static: data/trials/leg_hip_rot_cable3_stand_static.npz
       rom-sweep: data/trials/leg_hip_rot_cable3_rom_sweep.npz
+    cable:
+      rope: Marlow D12 DM20 3 mm
+      rope_mm: 3
+      breaking_load_n: 12300.0
+      strands: 2
+      drum_radius_mm: 15.0
+      drum_D_over_d: 10.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 3
+        breaking_load_n: 12300.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
   margins:
     envelope:
       u: 0.589
@@ -38,6 +53,10 @@ options:
       u: 0.05
       script: scripts/margins.py
       derived: data/derived/margins/leg-hip-rotation.json#hiprot.ake90-cable3/thermal/u
+    cable_strength_at_motor_peak:
+      u: 0.921
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/hiprot.ake90-cable3/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated); CubeMars''s 2026-12-11 answer names a 1,000 h endurance test at rated torque'
@@ -60,8 +79,18 @@ options:
   passes: true
   fit_state: not-placed
   obtain: buy-single
-  note: Any ratio from 1.6 to 4.2 closes. Motor and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor
-    lies across the thigh and two idlers turn the rope. Not placed; `passes` is about load only.
+  note: 'Rope: 2 x 3 mm a side stands the unit''s 11.3 kN peak pull at 0.92; the single strand first listed did not (1.84). Any ratio from 1.6 to 4.2 closes. Motor
+    and wheel side by side need about 159 mm across; the thigh has 130 mm inside the shell at 110 mm down. So the motor lies across the thigh and two idlers turn
+    the rope. Not placed; `passes` is about load only. Envelope row at 48 V (0.59); 0.59 at 43.2 V and 0.59 at 39 V (13S empty), provisional until record 0028 sets
+    the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.5892
+    u_envelope_43p2v: 0.5892
+    u_envelope_39v: 0.5892
+    gates: false
+    rule: every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#hiprot.ake90-cable3
 - id: hiprot.ake90-ple080
   motor:
     name: CubeMars AKE90-8 KV35
@@ -112,7 +141,16 @@ options:
     driver'
   lever: A short in-house planetary, or the knee motor lower
   obtain: unknown
-  note: Torque rows close with a stock box
+  note: Torque rows close with a stock box. Envelope row at 48 V (0.49); past the motor's top speed at 43.2 V and past the motor's top speed at 39 V (13S empty),
+    provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.4862
+    u_envelope_43p2v: 9999.0
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#hiprot.ake90-ple080
 - id: hiprot.ak10v3-cable6
   motor:
     name: CubeMars AK10-9 V3.0 KV60
@@ -126,6 +164,21 @@ options:
       walk-1p4: data/trials/leg_hip_rot_ak10_walk_d.npz
       stand-static: data/trials/leg_hip_rot_ak10_stand_static.npz
       rom-sweep: data/trials/leg_hip_rot_ak10_rom_sweep.npz
+    cable:
+      rope: Marlow D12 DM20 2.5 mm
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 2
+      drum_radius_mm: 12.5
+      drum_D_over_d: 10.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 2.5
+        breaking_load_n: 8200.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
   margins:
     envelope:
       u: 0.969
@@ -143,6 +196,10 @@ options:
       u: 0.086
       script: scripts/margins.py
       derived: data/derived/margins/leg-hip-rotation.json#hiprot.ak10v3-cable6/thermal/u
+    cable_strength_at_motor_peak:
+      u: 0.517
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/hiprot.ak10v3-cable6/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated); CubeMars''s 2026-12-11 answer names a 1,000 h endurance test at rated torque'
@@ -163,4 +220,14 @@ options:
   fit_miss: The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over
   lever: A two-step stage, or a rope that takes a tighter bend than 10 x its diameter
   obtain: buy-single
-  note: Loads close only from 5.7 to 6.0:1 on the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart's top speed)
+  note: 'Rope: 2 x 2.5 mm a side stands the unit''s 4.2 kN peak pull at 0.52; the single strand first listed did not (1.03). Loads close only from 5.7 to 6.0:1 on
+    the chart; no stock planetary has that ratio (5:1 gives 1.07, 7:1 runs past the chart''s top speed). Envelope row at 48 V (0.97); past the motor''s top speed
+    at 43.2 V and past the motor''s top speed at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.9686
+    u_envelope_43p2v: 9999.0
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#hiprot.ak10v3-cable6

@@ -1,0 +1,465 @@
+{
+ "options": {
+  "elbow.eci30-gp32s": {
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 18.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm pair to the elbow pulley",
+   "strands": 1,
+   "t_pk_nm": 0.0632,
+   "tension_n": 737.5,
+   "u": 0.1799
+  },
+  "elbow.k044050-screw": {
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 18.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm pair to the elbow pulley",
+   "strands": 1,
+   "t_pk_nm": 0.42,
+   "tension_n": 1319.5,
+   "u": 0.3218
+  },
+  "elbow.ri30-screw": {
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 18.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm pair to the elbow pulley",
+   "strands": 1,
+   "t_pk_nm": 0.23,
+   "tension_n": 1445.1,
+   "u": 0.3525
+  },
+  "hip1.2xake90-cable": {
+   "before": {
+    "breaking_load_n": 12300.0,
+    "rope_mm": 3,
+    "strands": 1,
+    "u": 1.8428
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 11333.3,
+   "u": 0.9214
+  },
+  "hip1.ake90-cable": {
+   "before": {
+    "breaking_load_n": 12300.0,
+    "rope_mm": 3,
+    "strands": 1,
+    "u": 1.8428
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 11333.3,
+   "u": 0.9214
+  },
+  "hip2.ake90-cable": {
+   "before": {
+    "breaking_load_n": 12300.0,
+    "rope_mm": 3,
+    "strands": 1,
+    "u": 1.8428
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 11333.3,
+   "u": 0.9214
+  },
+  "hip2.ake90-cable-turn15": {
+   "before": {
+    "breaking_load_n": 12300.0,
+    "rope_mm": 3,
+    "strands": 1,
+    "u": 1.8428
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 11333.3,
+   "u": 0.9214
+  },
+  "hiprot.ak10v3-cable6": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 1.0341
+   },
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 12.5,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm",
+   "strands": 2,
+   "t_pk_nm": 53.0,
+   "tension_n": 4240.0,
+   "u": 0.5171
+  },
+  "hiprot.ake90-cable3": {
+   "before": {
+    "breaking_load_n": 12300.0,
+    "rope_mm": 3,
+    "strands": 1,
+    "u": 1.8428
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 11333.3,
+   "u": 0.9214
+  },
+  "neck.ak45-36": {
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)",
+   "strands": 1,
+   "t_pk_nm": 24.0,
+   "tension_n": 1600.0,
+   "u": 0.3902
+  },
+  "neck.ak60-6": {
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)",
+   "strands": 1,
+   "t_pk_nm": 9.0,
+   "tension_n": 600.0,
+   "u": 0.1463
+  },
+  "neck.ake60": {
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 15.0,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)",
+   "strands": 1,
+   "t_pk_nm": 12.5,
+   "tension_n": 833.3,
+   "u": 0.2033
+  },
+  "pitch.ak10v3-bowden": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 0.9605
+   },
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 13.459,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm in a Bowden conduit",
+   "strands": 1,
+   "t_pk_nm": 53.0,
+   "tension_n": 3937.9,
+   "u": 0.9605
+  },
+  "pitch.ak80-8-bowden": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 0.4847
+   },
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 12.581,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm in a Bowden conduit",
+   "strands": 1,
+   "t_pk_nm": 25.0,
+   "tension_n": 1987.1,
+   "u": 0.4847
+  },
+  "pitch.ake90-bowden": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 1.7912
+   },
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 23.149,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm in a Bowden conduit",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 7343.7,
+   "u": 0.8956
+  },
+  "roll.ak60-39-bowden": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 1.0014
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 17.537,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm in a Bowden conduit",
+   "strands": 1,
+   "t_pk_nm": 72.0,
+   "tension_n": 4105.6,
+   "u": 0.6676
+  },
+  "roll.ake90-bowden": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 2.018
+   },
+   "breaking_load_n": 12300.0,
+   "drum_radius_mm": 20.547,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 3 mm in a Bowden conduit",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 8273.7,
+   "u": 0.6727
+  },
+  "roll.akh70-16-bowden": {
+   "before": {
+    "breaking_load_n": 8200.0,
+    "rope_mm": 2.5,
+    "strands": 1,
+    "u": 1.2821
+   },
+   "breaking_load_n": 8200.0,
+   "drum_radius_mm": 14.839,
+   "factor": 2.0,
+   "rope": "Marlow D12 DM20 2.5 mm in a Bowden conduit",
+   "strands": 2,
+   "t_pk_nm": 78.0,
+   "tension_n": 5256.4,
+   "u": 0.641
+  },
+  "spine-fe.2xake90-cable2.6": {
+   "before": {
+    "breaking_load_n": 7829.0,
+    "rope_mm": 3.18,
+    "strands": 2,
+    "u": 0.987
+   },
+   "breaking_load_n": 7829.0,
+   "drum_radius_mm": 22.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 3.18 mm",
+   "strands": 2,
+   "t_pk_nm": 170.0,
+   "tension_n": 7727.3,
+   "u": 0.987
+  },
+  "spine-fe.ake90-cable5": {
+   "before": {
+    "breaking_load_n": 7829.0,
+    "rope_mm": 3.18,
+    "strands": 2,
+    "u": 1.0857
+   },
+   "breaking_load_n": 7829.0,
+   "drum_radius_mm": 20.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 3.18 mm",
+   "strands": 3,
+   "t_pk_nm": 170.0,
+   "tension_n": 8500.0,
+   "u": 0.7238
+  },
+  "spine-lat.ak80-64-cable4": {
+   "before": {
+    "breaking_load_n": 7829.0,
+    "rope_mm": 3.18,
+    "strands": 1,
+    "u": 1.5328
+   },
+   "breaking_load_n": 7829.0,
+   "drum_radius_mm": 20.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 3.18 mm",
+   "strands": 2,
+   "t_pk_nm": 120.0,
+   "tension_n": 6000.0,
+   "u": 0.7664
+  },
+  "spine-lat.ake90-cable5": {
+   "before": {
+    "breaking_load_n": 7829.0,
+    "rope_mm": 3.18,
+    "strands": 1,
+    "u": 2.1714
+   },
+   "breaking_load_n": 7829.0,
+   "drum_radius_mm": 20.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 3.18 mm",
+   "strands": 3,
+   "t_pk_nm": 170.0,
+   "tension_n": 8500.0,
+   "u": 0.7238
+  },
+  "spine-twist.ak60-39-cable2.8": {
+   "before": {
+    "breaking_load_n": 4092.0,
+    "rope_mm": 2.38,
+    "strands": 1,
+    "u": 1.955
+   },
+   "breaking_load_n": 4092.0,
+   "drum_radius_mm": 18.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 2.38 mm",
+   "strands": 2,
+   "t_pk_nm": 72.0,
+   "tension_n": 4000.0,
+   "u": 0.9775
+  },
+  "spine-twist.ak80-64-cable2": {
+   "before": {
+    "breaking_load_n": 4092.0,
+    "rope_mm": 2.38,
+    "strands": 1,
+    "u": 2.346
+   },
+   "breaking_load_n": 4092.0,
+   "drum_radius_mm": 25.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 2.38 mm",
+   "strands": 3,
+   "t_pk_nm": 120.0,
+   "tension_n": 4800.0,
+   "u": 0.782
+  },
+  "spine-twist.ake90-cable1.25": {
+   "before": {
+    "breaking_load_n": 4092.0,
+    "rope_mm": 2.38,
+    "strands": 1,
+    "u": 2.0772
+   },
+   "breaking_load_n": 4092.0,
+   "drum_radius_mm": 40.0,
+   "factor": 2.0,
+   "rope": "Loos 7x19 stainless 2.38 mm",
+   "strands": 3,
+   "t_pk_nm": 170.0,
+   "tension_n": 4250.0,
+   "u": 0.6924
+  }
+ },
+ "rule": "u = 2 x tension at motor peak / (breaking load x strands); adr-0019 D1(a) and D2 (its factor 2 on yield, put on breaking load); see the script's head",
+ "spine_tendons": {
+  "spine-fe.2xake90-cable2.6": {
+   "shaft_torque_at_motor_peak_nm": 884.0,
+   "tendons": {
+    "back pair": {
+     "sector_radius_mm": 45.4,
+     "tendons": 2,
+     "tendons_needed": 5,
+     "tension_n": 19471,
+     "u": 2.33
+    },
+    "front pair": {
+     "sector_radius_mm": 25.88,
+     "tendons": 2,
+     "tendons_needed": 9,
+     "tension_n": 34158,
+     "u": 4.1
+    }
+   }
+  },
+  "spine-fe.ake90-cable5": {
+   "shaft_torque_at_motor_peak_nm": 884.0,
+   "tendons": {
+    "back pair": {
+     "sector_radius_mm": 45.4,
+     "tendons": 2,
+     "tendons_needed": 5,
+     "tension_n": 19471,
+     "u": 2.33
+    },
+    "front pair": {
+     "sector_radius_mm": 25.88,
+     "tendons": 2,
+     "tendons_needed": 9,
+     "tension_n": 34158,
+     "u": 4.1
+    }
+   }
+  },
+  "spine-fe.ro100-csg32": {
+   "shaft_torque_at_motor_peak_nm": 1200.0,
+   "tendons": {
+    "back pair": {
+     "sector_radius_mm": 45.4,
+     "tendons": 2,
+     "tendons_needed": 7,
+     "tension_n": 26432,
+     "u": 3.17
+    },
+    "front pair": {
+     "sector_radius_mm": 25.88,
+     "tendons": 2,
+     "tendons_needed": 12,
+     "tension_n": 46368,
+     "u": 5.56
+    }
+   }
+  },
+  "spine-lat.ak80-64-cable4": {
+   "shaft_torque_at_motor_peak_nm": 504.0,
+   "tendons": {
+    "side tendon": {
+     "sector_radius_mm": 33.35,
+     "tendons": 1,
+     "tendons_needed": 4,
+     "tension_n": 15112,
+     "u": 3.62
+    }
+   }
+  },
+  "spine-lat.ake90-cable5": {
+   "shaft_torque_at_motor_peak_nm": 850.0,
+   "tendons": {
+    "side tendon": {
+     "sector_radius_mm": 33.35,
+     "tendons": 1,
+     "tendons_needed": 7,
+     "tension_n": 25487,
+     "u": 6.11
+    }
+   }
+  },
+  "spine-lat.ro100-csg25": {
+   "shaft_torque_at_motor_peak_nm": 1200.0,
+   "tendons": {
+    "side tendon": {
+     "sector_radius_mm": 33.35,
+     "tendons": 1,
+     "tendons_needed": 9,
+     "tension_n": 35982,
+     "u": 8.63
+    }
+   }
+  }
+ },
+ "spine_tendons_note": "4 mm 7x19 steel, memo 137's tendon (C13: breaking load carried, computed from a 3 mm row); common part (abdomen.spine-tendons), so reported, not a row of the options. No efficiency credited"
+}

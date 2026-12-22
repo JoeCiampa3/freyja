@@ -18,9 +18,20 @@ options:
     type: cable
     ratio: 2.0
     efficiency: 0.9
+    cable:
+      rope: 'Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)'
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 15.0
+      drum_D_over_d: 12.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
     parts: '2:1 cable pair per axis (assumed: no neck concept exists)'
   note: 'A 24 V unit, as yaw.ak45-36 says: it cannot run from the 48 V bus directly. The 24 V supply for three neck motors is not sized: no converter row exists for it, and
-    nobody checked it against abdomen.dcdc-24v (200 W), which also feeds the computer'
+    nobody checked it against abdomen.dcdc-24v (200 W), which also feeds the computer. Envelope row on the unit''s own supply (the entry is rated at 24 V and runs from its
+    own 24 V supply), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
   margins:
     envelope:
       u: 0.5673
@@ -41,6 +52,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.3902
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/neck.ak45-36/u
   set:
     motor:
     - thorax.neck.ak45-36.motor
@@ -53,6 +68,14 @@ options:
     - thorax.neck.ak45-36.bearings
   passes: true
   fit_state: not-placed
+  voltage_sensitivity:
+    u_envelope_48v: 0.5673
+    u_envelope_43p2v: 0.5673
+    u_envelope_39v: 0.5673
+    gates: false
+    rule: 'not rescaled: the entry is rated at 24 V and runs from its own 24 V supply'
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#neck.ak45-36
   fit: nobody has checked the room
   obtain: buy-single
 - id: neck.ake60
@@ -64,6 +87,16 @@ options:
     type: cable
     ratio: 2.0
     efficiency: 0.9
+    cable:
+      rope: 'Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)'
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 15.0
+      drum_D_over_d: 12.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
     parts: '2:1 cable pair per axis (assumed: no neck concept exists)'
   margins:
     envelope:
@@ -85,6 +118,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.2033
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/neck.ake60/u
   set:
     motor:
     - thorax.neck.ake60.motor
@@ -98,6 +135,16 @@ options:
     - thorax.neck.ake60.bearings
   passes: true
   fit_state: not-placed
+  note: Envelope row on the unit's own supply (the entry is rated at 24 V and runs from its own 24 V supply), provisional until record 0028 sets the minimum bus voltage (adr-0009
+    D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.9077
+    u_envelope_43p2v: 0.9077
+    u_envelope_39v: 0.9077
+    gates: false
+    rule: 'not rescaled: the entry is rated at 24 V and runs from its own 24 V supply'
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#neck.ake60
   fit: nobody has checked the room
   obtain: buy-single
 - id: neck.ak60-6
@@ -109,6 +156,16 @@ options:
     type: cable
     ratio: 2.0
     efficiency: 0.9
+    cable:
+      rope: 'Marlow D12 DM20 2.5 mm (assumed: no neck concept exists)'
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 15.0
+      drum_D_over_d: 12.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
     parts: '2:1 cable pair per axis (assumed: no neck concept exists)'
   margins:
     envelope:
@@ -130,6 +187,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.1463
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/neck.ak60-6/u
   set:
     motor:
     - thorax.neck.ak60-6.motor
@@ -142,6 +203,15 @@ options:
     - thorax.neck.ak60-6.bearings
   passes: false
   fit_state: not-placed
+  note: Envelope row at 48 V (1.51); 1.51 at 43.2 V and 1.51 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 1.5128
+    u_envelope_43p2v: 1.5128
+    u_envelope_39v: 1.5128
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#neck.ak60-6
   miss: envelope 1.5128 (51 % over); recurring_peak 1.5128 (51 % over); thermal 1.5128 (51 % over)
   lever: A stronger unit, more reduction (about 2.8:1), or a tilt limit well short of horizontal
   fit: nobody has checked the room

@@ -33,10 +33,17 @@
    "u": 0.2193
   },
   "thermal": {
+   "by_case": {
+    "rom-sweep": 0.0001,
+    "stand-static": 0.0,
+    "walk-1p4": 0.0855
+   },
    "case": "walk-1p4",
    "copper_w": 0.2,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static, rom-sweep",
    "rms": 1.231,
-   "u": 0.0855
+   "u": 0.0855,
+   "u_with_rare_cases": 0.0855
   }
  },
  "hiprot.ake90-cable3": {
@@ -73,10 +80,17 @@
    "u": 0.1931
   },
   "thermal": {
+   "by_case": {
+    "rom-sweep": 0.0001,
+    "stand-static": 0.0,
+    "walk-1p4": 0.0501
+   },
    "case": "walk-1p4",
    "copper_w": 0.2,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static, rom-sweep",
    "rms": 2.205,
-   "u": 0.0501
+   "u": 0.0501,
+   "u_with_rare_cases": 0.0501
   }
  },
  "hiprot.ake90-ple080": {
@@ -113,10 +127,17 @@
    "u": 0.1675
   },
   "thermal": {
+   "by_case": {
+    "rom-sweep": 0.0001,
+    "stand-static": 0.0,
+    "walk-1p4": 0.0447
+   },
    "case": "walk-1p4",
    "copper_w": 0.1,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static, rom-sweep",
    "rms": 1.965,
-   "u": 0.0447
+   "u": 0.0447,
+   "u_with_rare_cases": 0.0447
   }
  }
 }

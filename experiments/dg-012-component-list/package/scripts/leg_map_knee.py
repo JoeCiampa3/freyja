@@ -104,14 +104,35 @@ def main():
     n4090 = float(np.abs(jac(np.radians(np.arange(40, 91)), LEAD)).min())
     # is another catalogue kit clearly better at 1.4 m/s? the same crank, leads 4 and 5
     out["other_kits_worst_u_D"] = {}
+    # and with stairs and sit-to-stand in the thermal row (adr-0009 D5(a): every case is continuous), at either crank; no torque or outline is dropped here
+    n85 = {}
+    def ratio_min(geo, lead, lo, hi): return n85.setdefault((geo["a"], lead, lo), 2 * math.pi / (lead / 1000) * float(np.abs(ds(np.radians(np.arange(lo, hi + 1)), **geo)).min()))
+    room = json.loads((PKG / "vendor/dg-002-knee/out/a4_lever.json").read_text())["motors"]
+    full = {}
     for e in k.catalog_ids():
         try: mm = k.motor(e)
         except ValueError: continue
         if not mm["gearless"] or None in (mm["T_cont"], mm["w_rated"], mm["w_noload"], mm["J_output"]) or mm["voltage_v"] != 48 : continue
         best = min((max(k.rows(k.map_to_port(tr, "D", mm, lambda q, L=L: jac(q, L), ETA, J_SCREW), mm)["worst_u"], 1.5 * STAIRS / (n4090 * LEAD / L * ETA) / mm["T_peak"]), L) for L in (4.0, 5.0, 6.0, 8.0, 10.0))
+        for units in (1, 2):         # one kit, or two of the same kit on the screw's shaft sharing the torque equally (both rotors accelerate)
+            mu = dict(mm, T_cont=units * mm["T_cont"], T_peak=units * mm["T_peak"], J_output=units * mm["J_output"], J_rotor=units * mm["J_rotor"])
+            r2 = []
+            for geo, _ in SCREW_CRANKS.values():
+                for L in (4.0, 5.0, 6.0, 8.0, 10.0):
+                    w = k.rows(k.map_to_port(tr, "D", mu, lambda q: 2 * math.pi / (L / 1000) * ds(q, **geo), ETA, J_SCREW), mu)
+                    st, ss = STAIRS / (ratio_min(geo, L, 40, 90) * ETA), STS / (ratio_min(geo, L, 85, 100) * ETA)
+                    q = dict(walk=w["worst_u"], stairs_peak=1.5 * st / mu["T_peak"], stairs_thermal=1.25 * st / mu["T_cont"], sit_to_stand_thermal=1.25 * ss / mu["T_cont"])
+                    r2.append((max(q.values()), geo["a"], L, q))
+            w = min(r2, key=lambda x: x[0]); a4 = room.get(e, {}) if units == 1 else {}
+            full[e + (" x2" if units == 2 else "")] = dict(units=units, worst_u=w[0], crank_mm=w[1], lead_mm=w[2], rows=w[3], od_mm=mm["od_mm"], length_mm=units * mm["length_mm"], mass_kg=units * mm["mass_kg"], t_cont=mm["T_cont"], t_peak=mm["T_peak"],
+                       housed_mm=a4.get("housed_mm"), best_housed_margin_mm=a4.get("best_housed_margin_mm"), needs_margin_mm=5.0)
         if best[0] < 1.3: out["other_kits_worst_u_D"][e] = dict(worst_u_with_stairs=best[0], lead=best[1], mass_kg=mm["mass_kg"], od_mm=mm["od_mm"], length_mm=mm["length_mm"])
+    ok = sorted((e for e in full if full[e]["worst_u"] <= 1), key=lambda e: full[e]["od_mm"]); near = sorted((e for e in full if full[e]["units"] == 1), key=lambda e: full[e]["worst_u"])
+    out["larger_motor_screen"] = dict(rule="48 V frameless kits of the catalog, dataset-basis walk rows, stairs as recurring peak, stairs and sit-to-stand in the thermal row at their peaks; cranks 30 and 36 mm, leads 4 to 10 mm; "
+        "room = dg-002's a4_lever.json, the housed motor's best clearance to the thigh's inner outline, which needs 5 mm for the shell", closes_all_rows_one_kit=[e for e in ok if full[e]["units"] == 1], closes_all_rows_two_kits=[e for e in ok if full[e]["units"] == 2], nearest_single_kits=near[:3], kits=full)
     (PKG / "data/derived/leg_knee.json").write_text(json.dumps(rnd(out), indent=1, sort_keys=True) + "\n")
-    print(json.dumps(rnd(out), indent=0))
+    for e in near[:3] + ok: print(e, rnd(full[e]))
+    print("closes all rows:", ok)
 
 
 if __name__ == "__main__":

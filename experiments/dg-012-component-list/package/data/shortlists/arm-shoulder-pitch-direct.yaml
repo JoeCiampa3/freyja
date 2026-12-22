@@ -54,6 +54,17 @@ options:
   passes: false
   fit_state: does-not-fit
   fit_miss: 'Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
+  note: Envelope row at 48 V (1.08); 1.08 at 43.2 V and 1.08 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 1.0775
+    u_envelope_43p2v: 1.0775
+    u_envelope_39v: 1.0775
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#pitch.ake80-direct
+    u_required_speed_43p2v: 0.7192
+    u_required_speed_39v: 0.7967
   miss: envelope 1.0775 (8 % over)
   lever: About 8 % less loaded-swing torque (a slower or lighter loaded row)
   fit: 'Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
@@ -103,6 +114,17 @@ options:
   passes: true
   fit_state: does-not-fit
   fit_miss: 'Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
+  note: Envelope row at 48 V (0.72); 0.72 at 43.2 V and 0.72 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.7178
+    u_envelope_43p2v: 0.7178
+    u_envelope_39v: 0.7178
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#pitch.ak10v3-direct
+    u_required_speed_43p2v: 0.4383
+    u_required_speed_39v: 0.4855
   lever: 'Room at the shoulder: another place or a smaller unit'
   fit: 'Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
   obtain: buy-single
@@ -153,6 +175,17 @@ options:
   passes: true
   fit_state: does-not-fit
   fit_miss: 'Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
+  note: Envelope row at 48 V (0.24); 0.24 at 43.2 V and 0.24 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.2369
+    u_envelope_43p2v: 0.2369
+    u_envelope_39v: 0.2369
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#pitch.ake90-direct
+    u_required_speed_43p2v: 0.6679
+    u_required_speed_39v: 0.7398
   lever: 'Room at the shoulder: another place or a smaller unit'
   fit: 'Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).'
   obtain: buy-single

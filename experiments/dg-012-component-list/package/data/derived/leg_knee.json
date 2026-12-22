@@ -14,6 +14,721 @@
   "speed_max": 7.862
  },
  "eta": 0.9,
+ "larger_motor_screen": {
+  "closes_all_rows_one_kit": [],
+  "closes_all_rows_two_kits": [
+   "cubemars-ri85-ph-kv85-connector x2",
+   "cubemars-ri85-ph-kv85-welded x2",
+   "cubemars-ri100-kv105 x2",
+   "cubemars-ro100-kv55-lite x2",
+   "cubemars-ro100-kv55-standard x2",
+   "cubemars-ri115-ph-kv40-connector x2",
+   "cubemars-ri115-ph-kv40-welded x2"
+  ],
+  "kits": {
+   "cubemars-ri100-kv105": {
+    "best_housed_margin_mm": 7.3685,
+    "crank_mm": 36.0,
+    "housed_mm": [
+     110.0,
+     50.0
+    ],
+    "lead_mm": 4.0,
+    "length_mm": 26,
+    "mass_kg": 0.5,
+    "needs_margin_mm": 5.0,
+    "od_mm": 104,
+    "rows": {
+     "sit_to_stand_thermal": 1.0869,
+     "stairs_peak": 0.6861,
+     "stairs_thermal": 1.608,
+     "walk": 0.627
+    },
+    "t_cont": 1.76,
+    "t_peak": 4.95,
+    "units": 1,
+    "worst_u": 1.608
+   },
+   "cubemars-ri100-kv105 x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 52,
+    "mass_kg": 1.0,
+    "needs_margin_mm": 5.0,
+    "od_mm": 104,
+    "rows": {
+     "sit_to_stand_thermal": 0.5435,
+     "stairs_peak": 0.343,
+     "stairs_thermal": 0.804,
+     "walk": 0.3227
+    },
+    "t_cont": 1.76,
+    "t_peak": 4.95,
+    "units": 2,
+    "worst_u": 0.804
+   },
+   "cubemars-ri115-ph-kv40-connector": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 8.0,
+    "length_mm": 42,
+    "mass_kg": 1.108,
+    "needs_margin_mm": 5.0,
+    "od_mm": 115,
+    "rows": {
+     "sit_to_stand_thermal": 0.6956,
+     "stairs_peak": 0.4245,
+     "stairs_thermal": 1.0291,
+     "walk": 0.4157
+    },
+    "t_cont": 5.5,
+    "t_peak": 16,
+    "units": 1,
+    "worst_u": 1.0291
+   },
+   "cubemars-ri115-ph-kv40-connector x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 8.0,
+    "length_mm": 84,
+    "mass_kg": 2.216,
+    "needs_margin_mm": 5.0,
+    "od_mm": 115,
+    "rows": {
+     "sit_to_stand_thermal": 0.3478,
+     "stairs_peak": 0.2122,
+     "stairs_thermal": 0.5145,
+     "walk": 0.3775
+    },
+    "t_cont": 5.5,
+    "t_peak": 16,
+    "units": 2,
+    "worst_u": 0.5145
+   },
+   "cubemars-ri115-ph-kv40-welded": {
+    "best_housed_margin_mm": 0.9974,
+    "crank_mm": 36.0,
+    "housed_mm": [
+     121.0,
+     65.0
+    ],
+    "lead_mm": 8.0,
+    "length_mm": 41,
+    "mass_kg": 1.108,
+    "needs_margin_mm": 5.0,
+    "od_mm": 115,
+    "rows": {
+     "sit_to_stand_thermal": 0.6956,
+     "stairs_peak": 0.4245,
+     "stairs_thermal": 1.0291,
+     "walk": 0.4157
+    },
+    "t_cont": 5.5,
+    "t_peak": 16,
+    "units": 1,
+    "worst_u": 1.0291
+   },
+   "cubemars-ri115-ph-kv40-welded x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 8.0,
+    "length_mm": 82,
+    "mass_kg": 2.216,
+    "needs_margin_mm": 5.0,
+    "od_mm": 115,
+    "rows": {
+     "sit_to_stand_thermal": 0.3478,
+     "stairs_peak": 0.2122,
+     "stairs_thermal": 0.5145,
+     "walk": 0.3775
+    },
+    "t_cont": 5.5,
+    "t_peak": 16,
+    "units": 2,
+    "worst_u": 0.5145
+   },
+   "cubemars-ri50-kv100": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 27,
+    "mass_kg": 0.1808,
+    "needs_margin_mm": 5.0,
+    "od_mm": 54,
+    "rows": {
+     "sit_to_stand_thermal": 3.2982,
+     "stairs_peak": 2.0335,
+     "stairs_thermal": 4.8793,
+     "walk": 1.8744
+    },
+    "t_cont": 0.58,
+    "t_peak": 1.67,
+    "units": 1,
+    "worst_u": 4.8793
+   },
+   "cubemars-ri50-kv100 x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 54,
+    "mass_kg": 0.3616,
+    "needs_margin_mm": 5.0,
+    "od_mm": 54,
+    "rows": {
+     "sit_to_stand_thermal": 1.6491,
+     "stairs_peak": 1.0168,
+     "stairs_thermal": 2.4396,
+     "walk": 0.9383
+    },
+    "t_cont": 0.58,
+    "t_peak": 1.67,
+    "units": 2,
+    "worst_u": 2.4396
+   },
+   "cubemars-ri60-kv120": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 23,
+    "mass_kg": 0.1559,
+    "needs_margin_mm": 5.0,
+    "od_mm": 60,
+    "rows": {
+     "sit_to_stand_thermal": 3.3561,
+     "stairs_peak": 2.0834,
+     "stairs_thermal": 4.9649,
+     "walk": 1.9826
+    },
+    "t_cont": 0.57,
+    "t_peak": 1.63,
+    "units": 1,
+    "worst_u": 4.9649
+   },
+   "cubemars-ri60-kv120 x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 46,
+    "mass_kg": 0.3118,
+    "needs_margin_mm": 5.0,
+    "od_mm": 60,
+    "rows": {
+     "sit_to_stand_thermal": 1.678,
+     "stairs_peak": 1.0417,
+     "stairs_thermal": 2.4824,
+     "walk": 0.9927
+    },
+    "t_cont": 0.57,
+    "t_peak": 1.63,
+    "units": 2,
+    "worst_u": 2.4824
+   },
+   "cubemars-ri70-kv95": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 24,
+    "mass_kg": 0.2704,
+    "needs_margin_mm": 5.0,
+    "od_mm": 76,
+    "rows": {
+     "sit_to_stand_thermal": 2.0351,
+     "stairs_peak": 1.2672,
+     "stairs_thermal": 3.0106,
+     "walk": 1.1322
+    },
+    "t_cont": 0.94,
+    "t_peak": 2.68,
+    "units": 1,
+    "worst_u": 3.0106
+   },
+   "cubemars-ri70-kv95 x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 48,
+    "mass_kg": 0.5408,
+    "needs_margin_mm": 5.0,
+    "od_mm": 76,
+    "rows": {
+     "sit_to_stand_thermal": 1.0175,
+     "stairs_peak": 0.6336,
+     "stairs_thermal": 1.5053,
+     "walk": 0.5733
+    },
+    "t_cont": 0.94,
+    "t_peak": 2.68,
+    "units": 2,
+    "worst_u": 1.5053
+   },
+   "cubemars-ri75-ph-kv70-connector": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 36.2,
+    "mass_kg": 0.348,
+    "needs_margin_mm": 5.0,
+    "od_mm": 70,
+    "rows": {
+     "sit_to_stand_thermal": 1.9493,
+     "stairs_peak": 1.0591,
+     "stairs_thermal": 2.7948,
+     "walk": 0.9659
+    },
+    "t_cont": 1.2,
+    "t_peak": 3.8,
+    "units": 1,
+    "worst_u": 2.7948
+   },
+   "cubemars-ri75-ph-kv70-connector x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 72.4,
+    "mass_kg": 0.696,
+    "needs_margin_mm": 5.0,
+    "od_mm": 70,
+    "rows": {
+     "sit_to_stand_thermal": 0.9746,
+     "stairs_peak": 0.5295,
+     "stairs_thermal": 1.3974,
+     "walk": 0.5023
+    },
+    "t_cont": 1.2,
+    "t_peak": 3.8,
+    "units": 2,
+    "worst_u": 1.3974
+   },
+   "cubemars-ri75-ph-kv70-welded": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 34,
+    "mass_kg": 0.348,
+    "needs_margin_mm": 5.0,
+    "od_mm": 70,
+    "rows": {
+     "sit_to_stand_thermal": 1.9493,
+     "stairs_peak": 1.0591,
+     "stairs_thermal": 2.7948,
+     "walk": 0.9659
+    },
+    "t_cont": 1.2,
+    "t_peak": 3.8,
+    "units": 1,
+    "worst_u": 2.7948
+   },
+   "cubemars-ri75-ph-kv70-welded x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 68,
+    "mass_kg": 0.696,
+    "needs_margin_mm": 5.0,
+    "od_mm": 70,
+    "rows": {
+     "sit_to_stand_thermal": 0.9746,
+     "stairs_peak": 0.5295,
+     "stairs_thermal": 1.3974,
+     "walk": 0.5023
+    },
+    "t_cont": 1.2,
+    "t_peak": 3.8,
+    "units": 2,
+    "worst_u": 1.3974
+   },
+   "cubemars-ri80-v2-kv75": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 5.0,
+    "length_mm": 27,
+    "mass_kg": 0.411,
+    "needs_margin_mm": 5.0,
+    "od_mm": 85,
+    "rows": {
+     "sit_to_stand_thermal": 2.0165,
+     "stairs_peak": 1.227,
+     "stairs_thermal": 2.8912,
+     "walk": 1.0849
+    },
+    "t_cont": 1.45,
+    "t_peak": 4.1,
+    "units": 1,
+    "worst_u": 2.8912
+   },
+   "cubemars-ri80-v2-kv75 x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 5.0,
+    "length_mm": 54,
+    "mass_kg": 0.822,
+    "needs_margin_mm": 5.0,
+    "od_mm": 85,
+    "rows": {
+     "sit_to_stand_thermal": 1.0082,
+     "stairs_peak": 0.6135,
+     "stairs_thermal": 1.4456,
+     "walk": 0.5498
+    },
+    "t_cont": 1.45,
+    "t_peak": 4.1,
+    "units": 2,
+    "worst_u": 1.4456
+   },
+   "cubemars-ri85-ph-kv85-connector": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 32,
+    "mass_kg": 0.411,
+    "needs_margin_mm": 5.0,
+    "od_mm": 85,
+    "rows": {
+     "sit_to_stand_thermal": 0.9565,
+     "stairs_peak": 0.6792,
+     "stairs_thermal": 1.415,
+     "walk": 0.6537
+    },
+    "t_cont": 2,
+    "t_peak": 5,
+    "units": 1,
+    "worst_u": 1.415
+   },
+   "cubemars-ri85-ph-kv85-connector x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 64,
+    "mass_kg": 0.822,
+    "needs_margin_mm": 5.0,
+    "od_mm": 85,
+    "rows": {
+     "sit_to_stand_thermal": 0.4782,
+     "stairs_peak": 0.3396,
+     "stairs_thermal": 0.7075,
+     "walk": 0.3541
+    },
+    "t_cont": 2,
+    "t_peak": 5,
+    "units": 2,
+    "worst_u": 0.7075
+   },
+   "cubemars-ri85-ph-kv85-welded": {
+    "best_housed_margin_mm": 16.5053,
+    "crank_mm": 36.0,
+    "housed_mm": [
+     91.0,
+     55.5
+    ],
+    "lead_mm": 4.0,
+    "length_mm": 31.5,
+    "mass_kg": 0.411,
+    "needs_margin_mm": 5.0,
+    "od_mm": 85,
+    "rows": {
+     "sit_to_stand_thermal": 0.9565,
+     "stairs_peak": 0.6792,
+     "stairs_thermal": 1.415,
+     "walk": 0.6537
+    },
+    "t_cont": 2,
+    "t_peak": 5,
+    "units": 1,
+    "worst_u": 1.415
+   },
+   "cubemars-ri85-ph-kv85-welded x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 63.0,
+    "mass_kg": 0.822,
+    "needs_margin_mm": 5.0,
+    "od_mm": 85,
+    "rows": {
+     "sit_to_stand_thermal": 0.4782,
+     "stairs_peak": 0.3396,
+     "stairs_thermal": 0.7075,
+     "walk": 0.3541
+    },
+    "t_cont": 2,
+    "t_peak": 5,
+    "units": 2,
+    "worst_u": 0.7075
+   },
+   "cubemars-ro100-kv55-lite": {
+    "best_housed_margin_mm": 3.1474,
+    "crank_mm": 36.0,
+    "housed_mm": [
+     118.3,
+     52.0
+    ],
+    "lead_mm": 6.0,
+    "length_mm": 28,
+    "mass_kg": 0.525,
+    "needs_margin_mm": 5.0,
+    "od_mm": 108.3,
+    "rows": {
+     "sit_to_stand_thermal": 0.7174,
+     "stairs_peak": 0.4245,
+     "stairs_thermal": 1.0612,
+     "walk": 1.0742
+    },
+    "t_cont": 4,
+    "t_peak": 12,
+    "units": 1,
+    "worst_u": 1.0742
+   },
+   "cubemars-ro100-kv55-lite x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 6.0,
+    "length_mm": 56,
+    "mass_kg": 1.05,
+    "needs_margin_mm": 5.0,
+    "od_mm": 108.3,
+    "rows": {
+     "sit_to_stand_thermal": 0.4386,
+     "stairs_peak": 0.2515,
+     "stairs_thermal": 0.6288,
+     "walk": 0.3271
+    },
+    "t_cont": 4,
+    "t_peak": 12,
+    "units": 2,
+    "worst_u": 0.6288
+   },
+   "cubemars-ro100-kv55-standard": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 6.0,
+    "length_mm": 36.2,
+    "mass_kg": 0.71,
+    "needs_margin_mm": 5.0,
+    "od_mm": 113.5,
+    "rows": {
+     "sit_to_stand_thermal": 0.8772,
+     "stairs_peak": 0.5031,
+     "stairs_thermal": 1.2577,
+     "walk": 0.6089
+    },
+    "t_cont": 4,
+    "t_peak": 12,
+    "units": 1,
+    "worst_u": 1.2577
+   },
+   "cubemars-ro100-kv55-standard x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 30.0,
+    "housed_mm": null,
+    "lead_mm": 6.0,
+    "length_mm": 72.4,
+    "mass_kg": 1.42,
+    "needs_margin_mm": 5.0,
+    "od_mm": 113.5,
+    "rows": {
+     "sit_to_stand_thermal": 0.4386,
+     "stairs_peak": 0.2515,
+     "stairs_thermal": 0.6288,
+     "walk": 0.4203
+    },
+    "t_cont": 4,
+    "t_peak": 12,
+    "units": 2,
+    "worst_u": 0.6288
+   },
+   "cubemars-ro60-kv115-lite": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 15,
+    "mass_kg": 0.195,
+    "needs_margin_mm": 5.0,
+    "od_mm": 70.5,
+    "rows": {
+     "sit_to_stand_thermal": 2.3912,
+     "stairs_peak": 1.415,
+     "stairs_thermal": 3.5375,
+     "walk": 1.3875
+    },
+    "t_cont": 0.8,
+    "t_peak": 2.4,
+    "units": 1,
+    "worst_u": 3.5375
+   },
+   "cubemars-ro60-kv115-lite x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 30,
+    "mass_kg": 0.39,
+    "needs_margin_mm": 5.0,
+    "od_mm": 70.5,
+    "rows": {
+     "sit_to_stand_thermal": 1.1956,
+     "stairs_peak": 0.7075,
+     "stairs_thermal": 1.7687,
+     "walk": 0.7634
+    },
+    "t_cont": 0.8,
+    "t_peak": 2.4,
+    "units": 2,
+    "worst_u": 1.7687
+   },
+   "cubemars-ro60-kv115-standard": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 23,
+    "mass_kg": 0.248,
+    "needs_margin_mm": 5.0,
+    "od_mm": 73.8,
+    "rows": {
+     "sit_to_stand_thermal": 2.3912,
+     "stairs_peak": 1.415,
+     "stairs_thermal": 3.5375,
+     "walk": 1.4504
+    },
+    "t_cont": 0.8,
+    "t_peak": 2.4,
+    "units": 1,
+    "worst_u": 3.5375
+   },
+   "cubemars-ro60-kv115-standard x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 46,
+    "mass_kg": 0.496,
+    "needs_margin_mm": 5.0,
+    "od_mm": 73.8,
+    "rows": {
+     "sit_to_stand_thermal": 1.1956,
+     "stairs_peak": 0.7075,
+     "stairs_thermal": 1.7687,
+     "walk": 0.8262
+    },
+    "t_cont": 0.8,
+    "t_peak": 2.4,
+    "units": 2,
+    "worst_u": 1.7687
+   },
+   "cubemars-ro80-kv105-lite": {
+    "best_housed_margin_mm": 13.6932,
+    "crank_mm": 36.0,
+    "housed_mm": [
+     98.6,
+     41.7
+    ],
+    "lead_mm": 4.0,
+    "length_mm": 17.7,
+    "mass_kg": 0.265,
+    "needs_margin_mm": 5.0,
+    "od_mm": 88.6,
+    "rows": {
+     "sit_to_stand_thermal": 1.4715,
+     "stairs_peak": 0.849,
+     "stairs_thermal": 2.1769,
+     "walk": 0.9161
+    },
+    "t_cont": 1.3,
+    "t_peak": 4,
+    "units": 1,
+    "worst_u": 2.1769
+   },
+   "cubemars-ro80-kv105-lite x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 35.4,
+    "mass_kg": 0.53,
+    "needs_margin_mm": 5.0,
+    "od_mm": 88.6,
+    "rows": {
+     "sit_to_stand_thermal": 0.7358,
+     "stairs_peak": 0.4245,
+     "stairs_thermal": 1.0885,
+     "walk": 0.5481
+    },
+    "t_cont": 1.3,
+    "t_peak": 4,
+    "units": 2,
+    "worst_u": 1.0885
+   },
+   "cubemars-ro80-kv105-standard": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 26.4,
+    "mass_kg": 0.352,
+    "needs_margin_mm": 5.0,
+    "od_mm": 92.6,
+    "rows": {
+     "sit_to_stand_thermal": 1.4715,
+     "stairs_peak": 0.849,
+     "stairs_thermal": 2.1769,
+     "walk": 1.0218
+    },
+    "t_cont": 1.3,
+    "t_peak": 4,
+    "units": 1,
+    "worst_u": 2.1769
+   },
+   "cubemars-ro80-kv105-standard x2": {
+    "best_housed_margin_mm": null,
+    "crank_mm": 36.0,
+    "housed_mm": null,
+    "lead_mm": 4.0,
+    "length_mm": 52.8,
+    "mass_kg": 0.704,
+    "needs_margin_mm": 5.0,
+    "od_mm": 92.6,
+    "rows": {
+     "sit_to_stand_thermal": 0.7358,
+     "stairs_peak": 0.4245,
+     "stairs_thermal": 1.0885,
+     "walk": 0.7358
+    },
+    "t_cont": 1.3,
+    "t_peak": 4,
+    "units": 2,
+    "worst_u": 1.0885
+   }
+  },
+  "nearest_single_kits": [
+   "cubemars-ri115-ph-kv40-connector",
+   "cubemars-ri115-ph-kv40-welded",
+   "cubemars-ro100-kv55-lite"
+  ],
+  "rule": "48 V frameless kits of the catalog, dataset-basis walk rows, stairs as recurring peak, stairs and sit-to-stand in the thermal row at their peaks; cranks 30 and 36 mm, leads 4 to 10 mm; room = dg-002's a4_lever.json, the housed motor's best clearance to the thigh's inner outline, which needs 5 mm for the shell"
+ },
  "options": {
   "ake90_rod": {
    "A": {

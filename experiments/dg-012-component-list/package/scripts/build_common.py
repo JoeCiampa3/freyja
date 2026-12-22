@@ -16,7 +16,7 @@ ORDER = [("seg.thorax", "Chest"), ("seg.abdomen", "Belly"), ("seg.pelvis", "Pelv
          (SHOULDER, "Shoulder parts"), ("seg.upper_arm", "Upper arm"), ("seg.shank", "Shank"), ("seg.foot", "Foot"),
          ("seg.forearm", "Forearm"), ("seg.hand", "Hand"), ("seg.head_neck", "Head and neck")]
 NAME = dict(ORDER)
-MARGIN_WORDS = {"envelope": "torque at speed", "recurring_peak": "repeated peak", "tail": "rare peak", "thermal": "heat", "life": "life",
+MARGIN_WORDS = {"cable_strength_at_motor_peak": "rope at motor peak", "envelope": "torque at speed", "recurring_peak": "repeated peak", "tail": "rare peak", "thermal": "heat", "life": "life",
                 "speed_over_required_set": "speed over the whole required set"}
 # Parts two helpers both counted: (row that keeps the count, row to leave out, why). Volumes and masses are read from the rows.
 DOUBLE_COUNTED = []  # none left: the encoder rows were split by joint (notes/fix.md)
@@ -83,8 +83,8 @@ def range_totals(r):
 
 
 def worst_margin(o):
-    """(u, row name) over every pass/fail margin the option carries. The scorer looks at the five standard rows only; the arm shortlists add a
-    speed row that also decides `passes`. Sensitivity entries (worst_at_friction_*) are left out."""
+    """(u, row name) over every pass/fail margin the option carries. The five standard rows, the arm's speed row and the
+    rope strength row (r1_cable_strength.py) all decide `passes`. Sensitivity entries (worst_at_friction_*) are left out."""
     us = [(e["u"], k) for k, e in (o.get("margins") or {}).items() if isinstance(e, dict) and e.get("u") is not None and not k.startswith("worst_at")]
     return max(us) if us else (None, "")
 

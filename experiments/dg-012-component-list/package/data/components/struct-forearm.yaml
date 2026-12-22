@@ -19,6 +19,10 @@
   - assumes: '(b) CFRP 0/90, two diameters: 26 mm x 5.5 mm to 240 mm down, then 22.5 x 2'
     volume_l: 0.1352
     mass_kg: 0.1401
+  - assumes: '7075-T6 tube: 22 mm across, 4.5 mm wall: if the shortlisted motors are selected, 0053 D5 (the elbow motor''s 26.0 N m against 25.4 changes
+      nothing: the fall governs)'
+    volume_l: 0.0987
+    mass_kg: 0.1805
   located_by: skeleton
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/forearm/one_straight_tube_22p5/7075-T6/smallest/od
   source_kind: derived
@@ -29,4 +33,4 @@
   obtain: in-house
   in_harmonia: 'no'
   note: 'No arrangement (c): v1 houses no actuator here and the v2 motors were never sized. Straight 6061 and CFRP tubes do not pass inside the 22.5 mm
-    wrist.'
+    wrist. The two-diameter 7075 forearm alone gives 0.16 mm at the wrist of the advisory 1 mm.'

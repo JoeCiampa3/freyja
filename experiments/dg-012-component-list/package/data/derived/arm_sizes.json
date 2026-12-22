@@ -18,12 +18,13 @@
  "roll.akh70-16-bowden.drum_radius_mm": 14.84,
  "roll_screw_length_mm": 77.7,
  "rules": {
-  "capstan": "aluminium ring to r 28.94 mm, 10 mm wide, half solid",
+  "capstan": "aluminium ring to r 28.94 mm, 10 mm wide a strand, half solid",
   "conduit": "Aircraft Spruce B-7, 5.556 mm OD, 3.175 mm ID, taken as solid steel at 75 % (coil) ; length = chest distance to P + corridor P to the shoulder centre; two per axis per side",
-  "drum": "aluminium, radius = drum radius + 4 mm flange, 16 mm wide (two 2.5 mm grooves, webs, clamps)",
+  "drum": "aluminium, radius = drum radius + 4 mm flange, 16 mm wide a strand (two grooves, webs, clamps)",
   "housing": "aluminium tube 2 mm thick round a bare motor, 10 mm longer than it, plus two 5 mm end plates",
   "mount": "6061 plate the motor's OD across and 6 mm thick, 60 % solid (an estimate; no mount is designed)",
   "nut": "PBC BSR0802 cylindrical nut 14 x 16 mm",
+  "rope": "r1_cable_strength.py: 2 x motor peak pull within the breaking load; tried in order 2.5 mm, 3 mm (same 3.175 mm conduit bore; needs a 15 mm drum radius), two strands of 2.5 mm, two of 3 mm (a second pair of conduits)",
   "screw_length": "nut travel + nut length + 10 mm"
  }
 }

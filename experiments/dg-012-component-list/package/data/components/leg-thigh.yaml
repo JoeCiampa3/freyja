@@ -25,18 +25,18 @@
   shape:
     type: cylinder
     diameter: 30.0
-    length: 17.819
-  mass_kg: 0.034
+    length: 31.639
+  mass_kg: 0.06
   located_by: 'neighbour: thigh.hip2.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip2_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip2.ake90-cable
   obtain: in-house
   in_harmonia: 'no'
-  note: 10 x the 3 mm rope
+  note: 10 x the 3 mm rope, grooved for 2 strands side by side
 - id: thigh.hip2.wheel
   segment: seg.thigh
   part: Joint wheel 126 mm, 4.2:1
@@ -44,21 +44,24 @@
   shape:
     type: cylinder
     diameter: 126.0
-    length: 17.819
-  mass_kg: 0.27
+    length: 31.639
+  mass_kg: 0.479
   range:
-  - assumes: 2.5 mm rope, drum 25 mm, breaks at 3.2 x demand and 0.60 x motor peak
-    volume_l: 0.154
-    mass_kg: 0.187
-  - assumes: 3 mm rope, drum 30 mm, breaks at 5.7 x demand and 1.09 x motor peak
-    volume_l: 0.222
-    mass_kg: 0.27
-  - assumes: 4 mm rope, drum 40 mm, breaks at 12.6 x demand and 2.39 x motor peak
+  - assumes: '4 x 2.5 mm rope, drum 25 mm, wheel radius 52.5 mm, 50 mm wide: 2 x motor peak takes 0.83 of the break'
+    volume_l: 0.434
+    mass_kg: 0.527
+  - assumes: '2 x 3 mm rope, drum 30 mm, wheel radius 63.0 mm, 32 mm wide: 2 x motor peak takes 0.92 of the break'
     volume_l: 0.395
-    mass_kg: 0.48
+    mass_kg: 0.479
+  - assumes: '1 x 4 mm rope, drum 40 mm, wheel radius 84.0 mm, 22 mm wide: 2 x motor peak takes 0.84 of the break'
+    volume_l: 0.497
+    mass_kg: 0.604
+  - assumes: '1 x 5 mm rope, drum 50 mm, wheel radius 105.0 mm, 27 mm wide: 2 x motor peak takes 0.52 of the break'
+    volume_l: 0.936
+    mass_kg: 1.138
   located_by: 'axis: jnt.hip'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip2_cable/wheel_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -66,23 +69,24 @@
   obtain: in-house
   in_harmonia: 'no'
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 63 mm
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 63.0 mm and its rim corner is 65.0 mm from the joint centre
 - id: thigh.hip2.rope
   segment: seg.thigh
-  part: Rope pair, Marlow D12 DM20 3 mm
+  part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
   count: 1
-  volume_l: 0.009
-  mass_kg: 0.009
+  volume_l: 0.018
+  mass_kg: 0.017
   located_by: 'neighbour: thigh.hip2.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip2_cable/rope_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip2.ake90-cable
   obtain: buy-single
   in_harmonia: 'no'
-  note: Tension 2153 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked
+  note: Tension 2153 N at the 1.4 m/s peak, 11333 N at motor peak torque, against 12300 N a strand; 2 x that is 0.92 of the break (1.84 with the single strand first
+    listed). The strands need an equaliser. Length assumes 150 mm between centres. Creep and bend life not checked
 - id: thigh.hip2.drum-bearing
   segment: seg.thigh
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -102,7 +106,8 @@
   option_of: hip2.ake90-cable
   obtain: buy-single
   in_harmonia: 'no'
-  note: C0 4.55 kN against about 2584 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end
+  note: 'C0 4.55 kN against about 2584 N on the drum (tension x 1.2 for preload, est.); the unit''s own 6810 carries the other end. At motor peak torque the drum
+    pulls 11.3 kN: half of it on this bearing is 5.7 kN, over its C0. Not resized'
 - id: thigh.hip2.mount
   segment: seg.thigh
   part: Motor plate and outboard bearing arm, aluminium
@@ -183,18 +188,18 @@
   shape:
     type: cylinder
     diameter: 30.0
-    length: 18.566
-  mass_kg: 0.035
+    length: 33.132
+  mass_kg: 0.063
   located_by: 'neighbour: thigh.hip2t15.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip2t15_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip2.ake90-cable-turn15
   obtain: in-house
   in_harmonia: 'no'
-  note: 10 x the 3 mm rope
+  note: 10 x the 3 mm rope, grooved for 2 strands side by side
 - id: thigh.hip2t15.wheel
   segment: seg.thigh
   part: Joint wheel 150 mm, 5.0:1
@@ -202,21 +207,24 @@
   shape:
     type: cylinder
     diameter: 150.0
-    length: 18.566
-  mass_kg: 0.399
+    length: 33.132
+  mass_kg: 0.711
   range:
-  - assumes: 2.5 mm rope, drum 25 mm, breaks at 3.6 x demand and 0.60 x motor peak
-    volume_l: 0.228
-    mass_kg: 0.277
-  - assumes: 3 mm rope, drum 30 mm, breaks at 6.6 x demand and 1.09 x motor peak
-    volume_l: 0.328
-    mass_kg: 0.399
-  - assumes: 4 mm rope, drum 40 mm, breaks at 14.4 x demand and 2.39 x motor peak
-    volume_l: 0.583
-    mass_kg: 0.709
+  - assumes: '4 x 2.5 mm rope, drum 25 mm, wheel radius 62.5 mm, 53 mm wide: 2 x motor peak takes 0.83 of the break'
+    volume_l: 0.645
+    mass_kg: 0.784
+  - assumes: '2 x 3 mm rope, drum 30 mm, wheel radius 75.0 mm, 33 mm wide: 2 x motor peak takes 0.92 of the break'
+    volume_l: 0.585
+    mass_kg: 0.711
+  - assumes: '1 x 4 mm rope, drum 40 mm, wheel radius 100.0 mm, 23 mm wide: 2 x motor peak takes 0.84 of the break'
+    volume_l: 0.736
+    mass_kg: 0.894
+  - assumes: '1 x 5 mm rope, drum 50 mm, wheel radius 125.0 mm, 28 mm wide: 2 x motor peak takes 0.52 of the break'
+    volume_l: 1.388
+    mass_kg: 1.686
   located_by: 'axis: jnt.hip'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip2t15_cable/wheel_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -224,23 +232,24 @@
   obtain: in-house
   in_harmonia: 'no'
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 75 mm
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 75.0 mm and its rim corner is 76.8 mm from the joint centre
 - id: thigh.hip2t15.rope
   segment: seg.thigh
-  part: Rope pair, Marlow D12 DM20 3 mm
+  part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
   count: 1
-  volume_l: 0.009
-  mass_kg: 0.009
+  volume_l: 0.019
+  mass_kg: 0.018
   located_by: 'neighbour: thigh.hip2t15.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hip2t15_cable/rope_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hip2.ake90-cable-turn15
   obtain: buy-single
   in_harmonia: 'no'
-  note: Tension 1876 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked
+  note: Tension 1876 N at the 1.4 m/s peak, 11333 N at motor peak torque, against 12300 N a strand; 2 x that is 0.92 of the break (1.84 with the single strand first
+    listed). The strands need an equaliser. Length assumes 150 mm between centres. Creep and bend life not checked
 - id: thigh.hip2t15.drum-bearing
   segment: seg.thigh
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -260,7 +269,8 @@
   option_of: hip2.ake90-cable-turn15
   obtain: buy-single
   in_harmonia: 'no'
-  note: C0 4.55 kN against about 2251 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end
+  note: 'C0 4.55 kN against about 2251 N on the drum (tension x 1.2 for preload, est.); the unit''s own 6810 carries the other end. At motor peak torque the drum
+    pulls 11.3 kN: half of it on this bearing is 5.7 kN, over its C0. Not resized'
 - id: thigh.hip2t15.mount
   segment: seg.thigh
   part: Motor plate and outboard bearing arm, aluminium
@@ -341,18 +351,18 @@
   shape:
     type: cylinder
     diameter: 30.0
-    length: 18.041
-  mass_kg: 0.034
+    length: 32.083
+  mass_kg: 0.061
   located_by: 'neighbour: thigh.hiprot.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprot_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hiprot.ake90-cable3
   obtain: in-house
   in_harmonia: 'no'
-  note: 10 x the 3 mm rope
+  note: 10 x the 3 mm rope, grooved for 2 strands side by side
 - id: thigh.hiprot.wheel
   segment: seg.thigh
   part: Joint wheel 90 mm, 3.0:1
@@ -360,21 +370,24 @@
   shape:
     type: cylinder
     diameter: 90.0
-    length: 18.041
-  mass_kg: 0.139
+    length: 32.083
+  mass_kg: 0.248
   range:
-  - assumes: 2.5 mm rope, drum 25 mm, breaks at 5.4 x demand and 0.60 x motor peak
-    volume_l: 0.08
-    mass_kg: 0.097
-  - assumes: 3 mm rope, drum 30 mm, breaks at 9.7 x demand and 1.09 x motor peak
-    volume_l: 0.115
-    mass_kg: 0.139
-  - assumes: 4 mm rope, drum 40 mm, breaks at 21.4 x demand and 2.39 x motor peak
+  - assumes: '4 x 2.5 mm rope, drum 25 mm, wheel radius 37.5 mm, 51 mm wide: 2 x motor peak takes 0.83 of the break'
+    volume_l: 0.224
+    mass_kg: 0.273
+  - assumes: '2 x 3 mm rope, drum 30 mm, wheel radius 45.0 mm, 32 mm wide: 2 x motor peak takes 0.92 of the break'
     volume_l: 0.204
     mass_kg: 0.248
+  - assumes: '1 x 4 mm rope, drum 40 mm, wheel radius 60.0 mm, 23 mm wide: 2 x motor peak takes 0.84 of the break'
+    volume_l: 0.257
+    mass_kg: 0.312
+  - assumes: '1 x 5 mm rope, drum 50 mm, wheel radius 75.0 mm, 27 mm wide: 2 x motor peak takes 0.52 of the break'
+    volume_l: 0.484
+    mass_kg: 0.588
   located_by: 'axis: jnt.hip'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprot_cable/wheel_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -382,23 +395,24 @@
   obtain: in-house
   in_harmonia: 'no'
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 45 mm
+    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 45.0 mm and its rim corner is 47.8 mm from the joint centre
 - id: thigh.hiprot.rope
   segment: seg.thigh
-  part: Rope pair, Marlow D12 DM20 3 mm
+  part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
   count: 1
-  volume_l: 0.008
-  mass_kg: 0.008
+  volume_l: 0.016
+  mass_kg: 0.016
   located_by: 'neighbour: thigh.hiprot.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprot_cable/rope_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
   option_of: hiprot.ake90-cable3
   obtain: buy-single
   in_harmonia: 'no'
-  note: Tension 1266 N at the 1.4 m/s peak, 11333 N at motor peak torque. Length assumes 150 mm between centres. Creep and bend life not checked
+  note: Tension 1266 N at the 1.4 m/s peak, 11333 N at motor peak torque, against 12300 N a strand; 2 x that is 0.92 of the break (1.84 with the single strand first
+    listed). The strands need an equaliser. Length assumes 150 mm between centres. Creep and bend life not checked
 - id: thigh.hiprot.drum-bearing
   segment: seg.thigh
   part: Outboard drum bearing 6905 (25 x 42 x 9)
@@ -418,7 +432,8 @@
   option_of: hiprot.ake90-cable3
   obtain: buy-single
   in_harmonia: 'no'
-  note: C0 4.55 kN against about 1519 N on the drum (tension x 1.2 for preload, est.); the unit's own 6810 carries the other end
+  note: 'C0 4.55 kN against about 1519 N on the drum (tension x 1.2 for preload, est.); the unit''s own 6810 carries the other end. At motor peak torque the drum
+    pulls 11.3 kN: half of it on this bearing is 5.7 kN, over its C0. Not resized'
 - id: thigh.hiprot.mount
   segment: seg.thigh
   part: Motor plate and outboard bearing arm, aluminium
@@ -484,7 +499,7 @@
   mass_kg: 0.03
   located_by: 'neighbour: thigh.hiprot.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprot_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -630,11 +645,11 @@
   shape:
     type: cylinder
     diameter: 25.0
-    length: 19.152
-  mass_kg: 0.025
+    length: 34.305
+  mass_kg: 0.045
   located_by: 'neighbour: thigh.hiprotak10.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprotak10_cable/drum_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -649,11 +664,11 @@
   shape:
     type: cylinder
     diameter: 150.0
-    length: 19.152
-  mass_kg: 0.411
+    length: 34.305
+  mass_kg: 0.737
   located_by: 'axis: jnt.hip'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprotak10_cable/wheel_od_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -663,13 +678,13 @@
   note: ''
 - id: thigh.hiprotak10.rope
   segment: seg.thigh
-  part: Rope pair, Marlow D12 DM20 2.5 mm
+  part: Rope pair, 2 strands a side, Marlow D12 DM20 2.5 mm
   count: 1
-  volume_l: 0.006
-  mass_kg: 0.006
+  volume_l: 0.012
+  mass_kg: 0.012
   located_by: 'neighbour: thigh.hiprotak10.drum'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#hiprotak10_cable/rope_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -743,7 +758,7 @@
   mass_kg: 0.235
   located_by: 'neighbour: thigh.knee.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#knee/screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -781,7 +796,7 @@
   mass_kg: 0.044
   located_by: 'neighbour: thigh.knee.nut'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#knee/tube_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -897,7 +912,7 @@
   mass_kg: 0.27
   located_by: 'neighbour: thigh.knee.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#knee/housing_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -935,7 +950,7 @@
   mass_kg: 0.229
   located_by: 'neighbour: thigh.kneel5.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#kneel5/screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -973,7 +988,7 @@
   mass_kg: 0.049
   located_by: 'neighbour: thigh.kneel5.nut'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#kneel5/tube_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -1089,7 +1104,7 @@
   mass_kg: 0.27
   located_by: 'neighbour: thigh.kneel5.motor'
   source: scripts/leg_build.py -> data/derived/leg_parts.json#kneel5/housing_volume_l
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []

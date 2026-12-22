@@ -17,6 +17,16 @@ options:
     type: screw
     ratio: 113.0973
     efficiency: 0.8075
+    cable:
+      rope: Marlow D12 DM20 2.5 mm pair to the elbow pulley
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 18.0
+      drum_D_over_d: 14.4
+      units_on_drum: 1
+      ratio_unit_to_drum: 113.0973
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
     parts: KSS SG0801 screw (8 mm, lead 1 mm) driven directly; cable pair on an 18 mm pulley; screw 0.85, cable 0.95 efficiency, both assumed
   margins:
     envelope:
@@ -32,12 +42,16 @@ options:
       script: scripts/margins.py
       derived: data/derived/margins/arm-elbow-screw.json#elbow.ri30-screw/tail/u
     thermal:
-      u: 0.9012
+      u: 1.1418
       script: scripts/margins.py
       derived: data/derived/margins/arm-elbow-screw.json#elbow.ri30-screw/thermal/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.3525
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/elbow.ri30-screw/u
   set:
     motor:
     - upper_arm.elbow.ri30-screw.motor
@@ -51,11 +65,23 @@ options:
     - upper_arm.elbow.ri30-screw.mount
     bearings:
     - upper_arm.elbow.ri30-screw.bearings
-  passes: true
+  passes: false
   fit_state: does-not-fit
   fit_miss: 'Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over;
     20.3 mm over even on a straight line to the elbow.'
-  lever: Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever)
+  note: Envelope row on the unit's own supply (the entry is rated at 24 V and runs from its own 24 V supply), provisional until record 0028 sets the minimum bus voltage (adr-0009
+    D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.7963
+    u_envelope_43p2v: 0.7963
+    u_envelope_39v: 0.7963
+    gates: false
+    rule: 'not rescaled: the entry is rated at 24 V and runs from its own 24 V supply'
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#elbow.ri30-screw
+  miss: thermal 1.1418 (14 % over)
+  lever: 'A sourced trajectory for the swing case: its RMS replaces the peak, and the row closes under 88 % of the peak; or a bounded duration and rest with a thermal model
+    in the catalog entry (adr-0009 D5(a) asks for both); or a larger motor'
   fit: 'Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3
     mm over even on a straight line to the elbow.'
   obtain: buy-single
@@ -68,6 +94,16 @@ options:
     type: screw
     ratio: 56.5487
     efficiency: 0.855
+    cable:
+      rope: Marlow D12 DM20 2.5 mm pair to the elbow pulley
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 18.0
+      drum_D_over_d: 14.4
+      units_on_drum: 1
+      ratio_unit_to_drum: 56.5487
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
     parts: KSS SG0802 or PBC BSR0802 screw (8 mm, lead 2 mm) driven directly; cable pair on an 18 mm pulley
   margins:
     envelope:
@@ -83,12 +119,16 @@ options:
       script: scripts/margins.py
       derived: data/derived/margins/arm-elbow-screw.json#elbow.k044050-screw/tail/u
     thermal:
-      u: 0.7188
+      u: 0.9106
       script: scripts/margins.py
       derived: data/derived/margins/arm-elbow-screw.json#elbow.k044050-screw/thermal/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.3218
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/elbow.k044050-screw/u
   set:
     motor:
     - upper_arm.elbow.k044050-screw.motor
@@ -106,6 +146,15 @@ options:
   fit_state: does-not-fit
   fit_miss: 'Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over;
     44.7 mm over even on a straight line to the elbow.'
+  note: Envelope row at 48 V (0.39); 0.39 at 43.2 V and 0.39 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.3903
+    u_envelope_43p2v: 0.3903
+    u_envelope_39v: 0.3903
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#elbow.k044050-screw
   lever: Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever)
   fit: 'Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over; 44.7
     mm over even on a straight line to the elbow.'
@@ -119,6 +168,16 @@ options:
     type: screw
     ratio: 210.0379
     efficiency: 0.7125
+    cable:
+      rope: Marlow D12 DM20 2.5 mm pair to the elbow pulley
+      rope_mm: 2.5
+      breaking_load_n: 8200.0
+      strands: 1
+      drum_radius_mm: 18.0
+      drum_D_over_d: 14.4
+      units_on_drum: 1
+      ratio_unit_to_drum: 210.0379
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
     parts: maxon GP 32 S 3.7:1 with a 10 mm, lead 2 mm ball screw (0.75 efficiency, maker); cable pair on an 18 mm pulley
   margins:
     envelope:
@@ -134,12 +193,16 @@ options:
       script: scripts/margins.py
       derived: data/derived/margins/arm-elbow-screw.json#elbow.eci30-gp32s/tail/u
     thermal:
-      u: 0.6614
+      u: 0.8379
       script: scripts/margins.py
       derived: data/derived/margins/arm-elbow-screw.json#elbow.eci30-gp32s/thermal/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.1799
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/elbow.eci30-gp32s/u
   set:
     motor:
     - upper_arm.elbow.eci30-gp32s.motor
@@ -157,6 +220,15 @@ options:
   fit_state: does-not-fit
   fit_miss: 'Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over;
     77.6 mm over even on a straight line to the elbow.'
+  note: Envelope row at 48 V (0.84); 0.84 at 43.2 V and 0.98 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).
+  voltage_sensitivity:
+    u_envelope_48v: 0.8379
+    u_envelope_43p2v: 0.8379
+    u_envelope_39v: 0.9828
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#elbow.eci30-gp32s
   lever: Arm length is fixed; a shorter yaw unit, or the elbow motor beside the screw (Joe rejected side by side), or a wider arm (girth lever)
   fit: 'Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over; 77.6
     mm over even on a straight line to the elbow.'

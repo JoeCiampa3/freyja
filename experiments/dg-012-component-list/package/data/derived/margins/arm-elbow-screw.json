@@ -33,10 +33,16 @@
    "u": 0.6703
   },
   "thermal": {
-   "case": "static-1kg",
+   "by_case": {
+    "static-1kg": 0.6614,
+    "swing": 0.8379
+   },
+   "case": "swing",
    "copper_w": null,
-   "rms": 0.033,
-   "u": 0.6614
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: swing",
+   "rms": 0.042,
+   "u": 0.8379,
+   "u_with_rare_cases": 0.8379
   }
  },
  "elbow.k044050-screw": {
@@ -73,10 +79,16 @@
    "u": 0.3122
   },
   "thermal": {
-   "case": "static-1kg",
+   "by_case": {
+    "static-1kg": 0.7188,
+    "swing": 0.9106
+   },
+   "case": "swing",
    "copper_w": null,
-   "rms": 0.104,
-   "u": 0.7188
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: swing",
+   "rms": 0.131,
+   "u": 0.9106,
+   "u_with_rare_cases": 0.9106
   }
  },
  "elbow.ri30-screw": {
@@ -113,10 +125,16 @@
    "u": 0.6371
   },
   "thermal": {
-   "case": "static-1kg",
-   "copper_w": 4.9,
-   "rms": 0.055,
-   "u": 0.9012
+   "by_case": {
+    "static-1kg": 0.9012,
+    "swing": 1.1418
+   },
+   "case": "swing",
+   "copper_w": 7.9,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: swing",
+   "rms": 0.069,
+   "u": 1.1418,
+   "u_with_rare_cases": 1.1418
   }
  }
 }

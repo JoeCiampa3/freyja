@@ -28,14 +28,14 @@
   mass_kg: 0.0303
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#pitch.ak10v3-bowden.conduit_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: pitch.ak10v3-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 190 N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus
-    harness in each clavicle when both axes are in the chest: 3.756 mm to spare at c = 25 mm.'
+  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 190 N. Diameters: data/shoulder/inputs/packaging.yaml. Mass assumes 75 % solid
+    coil. 2 conduits a side for this axis; in the clavicle at c = 25 mm 4 conduits and the harness leave 3.756 mm; 6 conduits and the harness leave 2.86 mm.'
 - id: thorax.pitch.ak10v3-bowden.drum
   segment: seg.thorax
   part: Cable drum on the motor output
@@ -47,7 +47,7 @@
   mass_kg: 0.0414
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#pitch.ak10v3-bowden.drum_radius_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: pitch.ak10v3-bowden
@@ -72,7 +72,7 @@
   option_of: pitch.ak10v3-bowden
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Radius from the repo (memo 70''s ball); width 10 mm assumed. Inside the joint ball. zone: shoulder.'
+  note: 'Radius from the repo (memo 70''s ball); width 10 mm a strand assumed. Inside the joint ball. zone: shoulder.'
 - id: thorax.pitch.ak10v3-bowden.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -131,7 +131,7 @@
 - id: thorax.pitch.ake90-bowden.conduits
   segment: seg.thorax
   part: Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)
-  count: 4
+  count: 8
   shape:
     type: cylinder
     diameter: 5.56
@@ -139,14 +139,15 @@
   mass_kg: 0.0303
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#pitch.ake90-bowden.conduit_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: pitch.ake90-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 190 N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus
-    harness in each clavicle when both axes are in the chest: 3.756 mm to spare at c = 25 mm.'
+  note: 'Two pairs of strands, equaliser needed, per side: a closed loop, so that a reversing torque never slacks it; preload 190 N. Diameters: data/shoulder/inputs/packaging.yaml.
+    Mass assumes 75 % solid coil. 4 conduits a side for this axis; in the clavicle at c = 25 mm 6 conduits and the harness leave 2.86 mm; 8 conduits and the harness leave 1.02
+    mm (8 is outside packaging.json: same rule, checked here).'
 - id: thorax.pitch.ake90-bowden.drum
   segment: seg.thorax
   part: Cable drum on the motor output
@@ -154,11 +155,11 @@
   shape:
     type: cylinder
     diameter: 54.3
-    length: 16
-  mass_kg: 0.1
+    length: 32
+  mass_kg: 0.2001
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#pitch.ake90-bowden.drum_radius_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: pitch.ake90-bowden
@@ -173,8 +174,8 @@
     type: ring
     od: 57.87
     id: 40
-    width: 10
-  mass_kg: 0.0355
+    width: 20
+  mass_kg: 0.071
   located_by: 'axis: jnt.shoulder'
   source: data/shoulder/packaging.json#/capstan
   source_kind: repo
@@ -183,7 +184,7 @@
   option_of: pitch.ake90-bowden
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Radius from the repo (memo 70''s ball); width 10 mm assumed. Inside the joint ball. zone: shoulder.'
+  note: 'Radius from the repo (memo 70''s ball); width 10 mm a strand assumed. Inside the joint ball. zone: shoulder.'
 - id: thorax.pitch.ake90-bowden.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -286,14 +287,14 @@
   mass_kg: 0.0303
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#pitch.ak80-8-bowden.conduit_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: pitch.ak80-8-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 190 N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus
-    harness in each clavicle when both axes are in the chest: 3.756 mm to spare at c = 25 mm.'
+  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 190 N. Diameters: data/shoulder/inputs/packaging.yaml. Mass assumes 75 % solid
+    coil. 2 conduits a side for this axis; in the clavicle at c = 25 mm 4 conduits and the harness leave 3.756 mm; 6 conduits and the harness leave 2.86 mm.'
 - id: thorax.pitch.ak80-8-bowden.drum
   segment: seg.thorax
   part: Cable drum on the motor output
@@ -305,7 +306,7 @@
   mass_kg: 0.0373
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#pitch.ak80-8-bowden.drum_radius_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: pitch.ak80-8-bowden
@@ -330,7 +331,7 @@
   option_of: pitch.ak80-8-bowden
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Radius from the repo (memo 70''s ball); width 10 mm assumed. Inside the joint ball. zone: shoulder.'
+  note: 'Radius from the repo (memo 70''s ball); width 10 mm a strand assumed. Inside the joint ball. zone: shoulder.'
 - id: thorax.pitch.ak80-8-bowden.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -388,8 +389,8 @@
   note: 'Chest, both sides. Placed by the packaging search: least room 8.15 mm (data/shoulder/packaging.json).'
 - id: thorax.roll.ake90-bowden.conduits
   segment: seg.thorax
-  part: Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)
-  count: 4
+  part: Bowden conduit (steel, 5.556 mm OD) with 3 mm Dyneema DM20 cable (12.3 kN break)
+  count: 8
   shape:
     type: cylinder
     diameter: 5.56
@@ -397,14 +398,15 @@
   mass_kg: 0.0325
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll.ake90-bowden.conduit_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.ake90-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 290 N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus
-    harness in each clavicle when both axes are in the chest: 3.756 mm to spare at c = 25 mm.'
+  note: 'Two pairs of strands, equaliser needed, per side: a closed loop, so that a reversing torque never slacks it; preload 290 N. Diameters: data/shoulder/inputs/packaging.yaml.
+    Mass assumes 75 % solid coil. 4 conduits a side for this axis; in the clavicle at c = 25 mm 6 conduits and the harness leave 2.86 mm; 8 conduits and the harness leave 1.02
+    mm (8 is outside packaging.json: same rule, checked here).'
 - id: thorax.roll.ake90-bowden.drum
   segment: seg.thorax
   part: Cable drum on the motor output
@@ -412,11 +414,11 @@
   shape:
     type: cylinder
     diameter: 49.09
-    length: 16
-  mass_kg: 0.0818
+    length: 32
+  mass_kg: 0.1636
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll.ake90-bowden.drum_radius_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.ake90-bowden
@@ -431,8 +433,8 @@
     type: ring
     od: 57.87
     id: 40
-    width: 10
-  mass_kg: 0.0355
+    width: 20
+  mass_kg: 0.071
   located_by: 'axis: jnt.shoulder'
   source: data/shoulder/packaging.json#/capstan
   source_kind: repo
@@ -441,7 +443,7 @@
   option_of: roll.ake90-bowden
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Radius from the repo (memo 70''s ball); width 10 mm assumed. Inside the joint ball. zone: shoulder.'
+  note: 'Radius from the repo (memo 70''s ball); width 10 mm a strand assumed. Inside the joint ball. zone: shoulder.'
 - id: thorax.roll.ake90-bowden.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -535,7 +537,7 @@
   note: Chest, both sides. Not placed by any search.
 - id: thorax.roll.ak60-39-bowden.conduits
   segment: seg.thorax
-  part: Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)
+  part: Bowden conduit (steel, 5.556 mm OD) with 3 mm Dyneema DM20 cable (12.3 kN break)
   count: 4
   shape:
     type: cylinder
@@ -544,14 +546,14 @@
   mass_kg: 0.0325
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll.ak60-39-bowden.conduit_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.ak60-39-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 290 N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus
-    harness in each clavicle when both axes are in the chest: 3.756 mm to spare at c = 25 mm.'
+  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 290 N. Diameters: data/shoulder/inputs/packaging.yaml. Mass assumes 75 % solid
+    coil. 2 conduits a side for this axis; in the clavicle at c = 25 mm 4 conduits and the harness leave 3.756 mm; 6 conduits and the harness leave 2.86 mm.'
 - id: thorax.roll.ak60-39-bowden.drum
   segment: seg.thorax
   part: Cable drum on the motor output
@@ -563,7 +565,7 @@
   mass_kg: 0.063
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll.ak60-39-bowden.drum_radius_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.ak60-39-bowden
@@ -588,7 +590,7 @@
   option_of: roll.ak60-39-bowden
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Radius from the repo (memo 70''s ball); width 10 mm assumed. Inside the joint ball. zone: shoulder.'
+  note: 'Radius from the repo (memo 70''s ball); width 10 mm a strand assumed. Inside the joint ball. zone: shoulder.'
 - id: thorax.roll.ak60-39-bowden.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -647,7 +649,7 @@
 - id: thorax.roll.akh70-16-bowden.conduits
   segment: seg.thorax
   part: Bowden conduit (steel, 5.556 mm OD) with 2.5 mm Dyneema DM20 cable (8.2 kN break)
-  count: 4
+  count: 8
   shape:
     type: cylinder
     diameter: 5.56
@@ -655,14 +657,15 @@
   mass_kg: 0.0325
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll.akh70-16-bowden.conduit_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.akh70-16-bowden
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Two strands per side: a closed loop, so that a reversing torque never slacks it; preload 290 N. Diameters: data/shoulder/inputs/packaging.yaml. Needs 4 conduits plus
-    harness in each clavicle when both axes are in the chest: 3.756 mm to spare at c = 25 mm.'
+  note: 'Two pairs of strands, equaliser needed, per side: a closed loop, so that a reversing torque never slacks it; preload 290 N. Diameters: data/shoulder/inputs/packaging.yaml.
+    Mass assumes 75 % solid coil. 4 conduits a side for this axis; in the clavicle at c = 25 mm 6 conduits and the harness leave 2.86 mm; 8 conduits and the harness leave 1.02
+    mm (8 is outside packaging.json: same rule, checked here).'
 - id: thorax.roll.akh70-16-bowden.drum
   segment: seg.thorax
   part: Cable drum on the motor output
@@ -670,11 +673,11 @@
   shape:
     type: cylinder
     diameter: 37.68
-    length: 16
-  mass_kg: 0.0482
+    length: 32
+  mass_kg: 0.0963
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll.akh70-16-bowden.drum_radius_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.akh70-16-bowden
@@ -689,8 +692,8 @@
     type: ring
     od: 57.87
     id: 40
-    width: 10
-  mass_kg: 0.0355
+    width: 20
+  mass_kg: 0.071
   located_by: 'axis: jnt.shoulder'
   source: data/shoulder/packaging.json#/capstan
   source_kind: repo
@@ -699,7 +702,7 @@
   option_of: roll.akh70-16-bowden
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Radius from the repo (memo 70''s ball); width 10 mm assumed. Inside the joint ball. zone: shoulder.'
+  note: 'Radius from the repo (memo 70''s ball); width 10 mm a strand assumed. Inside the joint ball. zone: shoulder.'
 - id: thorax.roll.akh70-16-bowden.mount
   segment: seg.thorax
   part: Motor mount plate
@@ -930,7 +933,7 @@
   mass_kg: 0.1
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll_screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.k044100-screw
@@ -1041,7 +1044,7 @@
   mass_kg: 0.1
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll_screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.ri60-screw
@@ -1152,7 +1155,7 @@
   mass_kg: 0.1
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#roll_screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: roll.ro60-screw

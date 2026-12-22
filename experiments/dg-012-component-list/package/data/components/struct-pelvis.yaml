@@ -29,6 +29,12 @@
   - assumes: 7075-T6 closed box 60 x 80 mm, 2 mm wall
     volume_l: 0.8429
     mass_kg: 0.2684
+  - assumes: '6061-T6 closed box 60 x 60 mm, 2.5 mm wall: 0053''s ceilings on the dataset torque basis only (the smaller one)'
+    volume_l: 0.6322
+    mass_kg: 0.2726
+  - assumes: '6061-T6 closed box 60 x 60 mm, 4.5 mm wall: if the shortlisted hip and spine motors are selected, 0053 D5'
+    volume_l: 0.6322
+    mass_kg: 0.4736
   located_by: 'axis: jnt.hip'
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/pelvis_frame/boxes/6061-T6/2/wall
   source_kind: derived
@@ -40,7 +46,9 @@
   obtain: in-house
   in_harmonia: 'yes'
   note: 'One straight box over the 175.6 mm between the hips. Hip hubs, spine shaft seats, cut-outs, motor mounts and the rings'' shape are not in it, so
-    the mass is a floor, not a forecast. Harmonia: 0.8 l, 1.5 kg.'
+    the mass is a floor, not a forecast. Harmonia: 0.8 l, 1.5 kg. Shortlisted motors past their ceiling: hip1 986 N m (hip1.2xake90-cable) against 456;
+    hip2 850 N m (hip2.ake90-cable-turn15) against 543; hiprot 680 N m (hiprot.ake90-ple080) against 228; spine_fe 1200 N m (spine-fe.ro100-csg32) against
+    714; spine_lat 1200 N m (spine-lat.ro100-csg25) against 544; spine_twist 240 N m (spine-twist.ak80-64-cable2) against 121.'
 - id: pelvis.main-bearing-hip-axis1
   segment: seg.pelvis
   part: Hip axis 1 (cable, pelvis side) bearing, NKI 25/20, one of a pair
@@ -52,13 +60,13 @@
     width: 20
   mass_kg: 0.066
   range:
-  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 2.85
+  - assumes: NKI 25/20, 25 x 38 x 20 mm, static safety 2.53
     volume_l: 0.0227
     mass_kg: 0.066
-  - assumes: 32006 X, 30 x 55 x 17 mm, static safety 2.95
+  - assumes: 32006 X, 30 x 55 x 17 mm, static safety 2.62
     volume_l: 0.0404
     mass_kg: 0.145
-  - assumes: 32008 X, 40 x 68 x 19 mm, static safety 4.76
+  - assumes: 32008 X, 40 x 68 x 19 mm, static safety 4.23
     volume_l: 0.069
     mass_kg: 0.23
   located_by: 'axis: jnt.hip'
@@ -70,5 +78,5 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Static safety 2.85 at 0053''s ceilings, 1.79 at the shortlisted motor''s peak; life used 0.003. Bearings 50 mm apart, assumed. Needles carry no
+  note: 'Static safety 2.53 at 0053''s ceilings, 1.79 at the shortlisted motor''s peak; life used 0.003. Bearings 50 mm apart, assumed. Needles carry no
     end load: thrust washers are needed. Mass estimated (65 % solid steel ring). Both sides counted. Sits in pelvis.hip-joint-room.'

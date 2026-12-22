@@ -33,10 +33,17 @@
    "u": 0.4756
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.354,
+    "static-hold-1kg": 0.7669,
+    "unloaded": 0.2756
+   },
    "case": "static-hold-1kg",
    "copper_w": null,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: static-hold-1kg",
    "rms": 0.178,
-   "u": 0.7669
+   "u": 0.7669,
+   "u_with_rare_cases": 0.7669
   }
  },
  "roll.ri60-screw": {
@@ -73,10 +80,17 @@
    "u": 0.5833
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.1802,
+    "static-hold-1kg": 0.3902,
+    "unloaded": 0.1411
+   },
    "case": "static-hold-1kg",
    "copper_w": 2.8,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: static-hold-1kg",
    "rms": 0.178,
-   "u": 0.3902
+   "u": 0.3902,
+   "u_with_rare_cases": 0.3902
   }
  },
  "roll.ro60-screw": {
@@ -113,10 +127,17 @@
    "u": 0.3201
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.1539,
+    "static-hold-1kg": 0.278,
+    "unloaded": 0.2787
+   },
    "case": "unloaded",
    "copper_w": 1.1,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: static-hold-1kg",
    "rms": 0.178,
-   "u": 0.2787
+   "u": 0.2787,
+   "u_with_rare_cases": 0.2787
   }
  }
 }

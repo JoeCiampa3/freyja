@@ -280,7 +280,7 @@
   mass_kg: 0.0433
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#elbow.ri30-screw.screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: elbow.ri30-screw
@@ -404,7 +404,7 @@
   mass_kg: 0.0433
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#elbow.k044050-screw.screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: elbow.k044050-screw
@@ -546,7 +546,7 @@
   mass_kg: 0.0
   located_by: free
   source: scripts/arm_build.py -> data/derived/arm_sizes.json#elbow.eci30-gp32s.screw_length_mm
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   option_of: elbow.eci30-gp32s

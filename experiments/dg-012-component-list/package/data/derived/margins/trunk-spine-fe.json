@@ -33,14 +33,18 @@
    "u": 0.3085
   },
   "thermal": {
+   "by_case": {
+    "back-bend": 0.4012,
+    "bend-moves": 0.4444,
+    "payload-bend-hold": 0.576,
+    "walk-hold": 0.3957
+   },
    "case": "payload-bend-hold",
    "copper_w": 22.1,
-   "not_closed_for": [
-    "back-bend",
-    "walk-hold"
-   ],
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: back-bend, walk-hold",
    "rms": 25.344,
-   "u": 0.576
+   "u": 0.576,
+   "u_with_rare_cases": 0.576
   }
  },
  "spine-fe.ake90-cable5": {
@@ -77,14 +81,18 @@
    "u": 0.4249
   },
   "thermal": {
+   "by_case": {
+    "back-bend": 0.4012,
+    "bend-moves": 0.446,
+    "payload-bend-hold": 0.576,
+    "walk-hold": 0.3957
+   },
    "case": "payload-bend-hold",
    "copper_w": 22.1,
-   "not_closed_for": [
-    "back-bend",
-    "walk-hold"
-   ],
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: back-bend, walk-hold",
    "rms": 25.344,
-   "u": 0.576
+   "u": 0.576,
+   "u_with_rare_cases": 0.576
   }
  },
  "spine-fe.ro100-csg32": {
@@ -121,14 +129,18 @@
    "u": 0.5318
   },
   "thermal": {
+   "by_case": {
+    "back-bend": 0.3893,
+    "bend-moves": 0.4119,
+    "payload-bend-hold": 0.5589,
+    "walk-hold": 0.3839
+   },
    "case": "payload-bend-hold",
    "copper_w": 11.4,
-   "not_closed_for": [
-    "back-bend",
-    "walk-hold"
-   ],
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: back-bend, walk-hold",
    "rms": 1.789,
-   "u": 0.5589
+   "u": 0.5589,
+   "u_with_rare_cases": 0.5589
   }
  }
 }

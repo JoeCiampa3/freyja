@@ -3,18 +3,18 @@
   segment: seg.foot
   part: 'Foot frame: two ribs from heel pin to toe hinge, with a 3 mm sole plate'
   count: 1
-  volume_l: 0.1526
-  mass_kg: 0.2493
+  volume_l: 0.1674
+  mass_kg: 0.2656
   range:
-  - assumes: 7075-T6 ribs, 31 mm high at the ankle
-    volume_l: 0.1526
-    mass_kg: 0.2493
-  - assumes: 6061-T6 ribs, 44 mm high
-    volume_l: 0.2166
-    mass_kg: 0.3077
+  - assumes: 7075-T6 ribs, 34 mm high at the ankle
+    volume_l: 0.1674
+    mass_kg: 0.2656
+  - assumes: 6061-T6 ribs, 48 mm high
+    volume_l: 0.2363
+    mass_kg: 0.3287
   located_by: skeleton
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/foot_frame/ribs/7075-T6/height_at_ankle
-  source_kind: derived
+  source_kind: estimate
   status: estimated
   blocker: Waits on the side-tilt and toe hinges, which have no loads or design (see foot.inversion-hinge, foot.toe-hinge).
   depends_unreviewed: []
@@ -22,4 +22,5 @@
   obtain: in-house
   in_harmonia: 'no'
   note: 'The one foot frame row (the leg helper''s unsized foot.frame was removed; its blocker: waits on the structure script''s foot section, now done
-    here, and on the side-tilt and toe hinges, still open). Forward-back ankle moment only.'
+    here, and on the side-tilt and toe hinges, still open). Forward-back ankle moment only, at 0053''s ceiling on the larger torque basis. Two ribs 16 mm
+    wide together, 50 mm apart, 60 % of the block they span, and a 3 mm sole are my layout.'

@@ -28,6 +28,7 @@ Direct downloads were refused by the container's network (HTTP 403 at the proxy)
 | https://www.evwest.com/support/p105.pdf | Gigavac P105: 50 A continuous, 100 g, 48 V coil (64 V max, 45 mA), drawing figures 78.74 / 69.3 / 45.97 mm, unlabelled (stored copy) |
 | https://bravoelectro.com/rsd-200c-24.html | RSD-200C-24: 33.6 to 62.4 V in, 24 V 8.4 A, 7.52 x 3.39 x 1.57 in, USD 116.30 |
 | https://robu.in/?p=1045707 | nothing: the page held no product data (BMS stays an estimate) |
+| https://uk.rs-online.com/p/locking-bushes/7542570 | Trantorque GT 25 mm clamp hub (6202825UP): 390 N m, OD 45, L 47.6 mm, GBP 65.42 ex VAT. Read by dg-008 on 2026-12-22 (`experiments/dg-008-spine-drive/package/sources/parts.md` P6, branch he1d85), not reopened here |
 
 The robotshop pages were cut off before their size tables.
 

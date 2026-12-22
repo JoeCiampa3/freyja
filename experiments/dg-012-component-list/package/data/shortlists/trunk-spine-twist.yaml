@@ -19,8 +19,23 @@ options:
     type: cable
     ratio: 2.7778
     efficiency: 0.72
-    parts: one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector; the twist sector (thorax.spine-twist-sector) is common to all three options and not in
-      this set
+    cable:
+      rope: Loos 7x19 stainless 2.38 mm
+      rope_mm: 2.38
+      breaking_load_n: 4092.0
+      strands: 2
+      drum_radius_mm: 18.0
+      drum_D_over_d: 15.1
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Loos 7x19 stainless: data/maker-extracts/spine-r4/cable.md C3 (no bend figure on its page; memo 137 used 12.6 D/d on its drums)'
+      was:
+        rope_mm: 2.38
+        breaking_load_n: 4092.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
+    parts: 2 cables of 2.38 mm 7x19 steel a side, a conduit each, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector; the twist sector (thorax.spine-twist-sector) is common to all three options and not
+      in this set
   margins:
     envelope:
       u: 0.9453
@@ -41,6 +56,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.9775
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/spine-twist.ak60-39-cable2.8/u
   set:
     motor:
     - thorax.twist-a-motor
@@ -55,7 +74,22 @@ options:
   fit_state: not-placed
   fit: nobody has checked the room
   obtain: buy-single
-  note: half the mass of today's stand-in and 0.33 l against 0.52 l
+  note: 'about 60 % of the mass of today''s stand-in. Rope: 2 cables a strand stand the unit''s 4.0 kN peak pull at 0.98 (1 first listed: 1.96). Play at the shaft 5.4 arcmin, inside memo 137''s proposed 12 (unreviewed, so
+    it does not gate). Envelope row at 48 V (0.95); 0.95 at 43.2 V and 0.95 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  play_arcmin:
+    value: 5.4
+    proposed_budget: 12
+    over: false
+    gates: false
+    source: 'the unit''s catalog backlash / stage ratio: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/play_arcmin/twist_ak60; budget: memo 137 C16 [design, unreviewed]'
+  voltage_sensitivity:
+    u_envelope_48v: 0.9453
+    u_envelope_43p2v: 0.9453
+    u_envelope_39v: 0.9453
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#spine-twist.ak60-39-cable2.8
 - id: spine-twist.ak80-64-cable2
   motor:
     name: CubeMars AK80-64 KV80
@@ -65,7 +99,22 @@ options:
     type: cable
     ratio: 2.0
     efficiency: 0.72
-    parts: as above, 25 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set
+    cable:
+      rope: Loos 7x19 stainless 2.38 mm
+      rope_mm: 2.38
+      breaking_load_n: 4092.0
+      strands: 3
+      drum_radius_mm: 25.0
+      drum_D_over_d: 21.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Loos 7x19 stainless: data/maker-extracts/spine-r4/cable.md C3 (no bend figure on its page; memo 137 used 12.6 D/d on its drums)'
+      was:
+        rope_mm: 2.38
+        breaking_load_n: 4092.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
+    parts: 3 cables a side as above, 25 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set
   margins:
     envelope:
       u: 0.6565
@@ -86,6 +135,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.782
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/spine-twist.ak80-64-cable2/u
   set:
     motor:
     - thorax.twist-b-motor
@@ -99,7 +152,22 @@ options:
   fit_state: not-placed
   fit: nobody has checked the room
   obtain: buy-single
-  note: ''
+  note: 'Rope: 3 cables a strand stand the unit''s 4.8 kN peak pull at 0.78 (1 first listed: 2.35). Play at the shaft 5.4 arcmin, inside memo 137''s proposed 12 (unreviewed, so it does not gate). Envelope row at 48 V (0.66);
+    0.66 at 43.2 V and 0.66 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  play_arcmin:
+    value: 5.4
+    proposed_budget: 12
+    over: false
+    gates: false
+    source: 'the unit''s catalog backlash / stage ratio: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/play_arcmin/twist_ak80; budget: memo 137 C16 [design, unreviewed]'
+  voltage_sensitivity:
+    u_envelope_48v: 0.6565
+    u_envelope_43p2v: 0.6565
+    u_envelope_39v: 0.6565
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#spine-twist.ak80-64-cable2
 - id: spine-twist.ake90-cable1.25
   motor:
     name: CubeMars AKE90-8 KV35
@@ -109,7 +177,22 @@ options:
     type: cable
     ratio: 1.25
     efficiency: 0.72
-    parts: as above, 40 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set
+    cable:
+      rope: Loos 7x19 stainless 2.38 mm
+      rope_mm: 2.38
+      breaking_load_n: 4092.0
+      strands: 3
+      drum_radius_mm: 40.0
+      drum_D_over_d: 33.6
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Loos 7x19 stainless: data/maker-extracts/spine-r4/cable.md C3 (no bend figure on its page; memo 137 used 12.6 D/d on its drums)'
+      was:
+        rope_mm: 2.38
+        breaking_load_n: 4092.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
+    parts: 3 cables a side as above, 40 mm drum; the twist sector (thorax.spine-twist-sector) is common to all three options and not in this set
   margins:
     envelope:
       u: 0.9167
@@ -130,6 +213,10 @@ options:
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+    cable_strength_at_motor_peak:
+      u: 0.6924
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/spine-twist.ake90-cable1.25/u
   set:
     motor:
     - thorax.twist-c-motor
@@ -145,4 +232,19 @@ options:
   fit_state: not-placed
   fit: nobody has checked the room
   obtain: buy-single
-  note: the one twist option whose driver takes a full 13S pack; 43.5 mm long
+  note: 'the one twist option whose driver takes a full 13S pack; 43.5 mm long. Rope: 3 cables a strand stand the unit''s 4.2 kN peak pull at 0.69 (1 first listed: 2.08). Play at the shaft 7.2 arcmin, inside memo 137''s proposed
+    12 (unreviewed, so it does not gate). Envelope row at 48 V (0.92); 0.92 at 43.2 V and 0.92 at 39 V (13S empty), provisional until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  play_arcmin:
+    value: 7.2
+    proposed_budget: 12
+    over: false
+    gates: false
+    source: 'the unit''s catalog backlash / stage ratio: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/play_arcmin/twist_ake90; budget: memo 137 C16 [design, unreviewed]'
+  voltage_sensitivity:
+    u_envelope_48v: 0.9167
+    u_envelope_43p2v: 0.9167
+    u_envelope_39v: 0.9167
+    gates: false
+    rule: no-load and rated speeds x V/48 at constant torque, two-point line
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#spine-twist.ake90-cable1.25

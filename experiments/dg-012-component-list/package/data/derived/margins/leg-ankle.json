@@ -33,10 +33,16 @@
    "u": 0.587
   },
   "thermal": {
+   "by_case": {
+    "stand-static": 0.0038,
+    "walk-1p4": 0.6182
+   },
    "case": "walk-1p4",
    "copper_w": 5.4,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static",
    "rms": 0.396,
-   "u": 0.6182
+   "u": 0.6182,
+   "u_with_rare_cases": 0.6182
   }
  },
  "ankle.ro60x4": {
@@ -73,10 +79,16 @@
    "u": 0.465
   },
   "thermal": {
+   "by_case": {
+    "stand-static": 0.0028,
+    "walk-1p4": 0.497
+   },
    "case": "walk-1p4",
    "copper_w": 3.5,
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: stand-static",
    "rms": 0.318,
-   "u": 0.497
+   "u": 0.497,
+   "u_with_rare_cases": 0.497
   }
  }
 }

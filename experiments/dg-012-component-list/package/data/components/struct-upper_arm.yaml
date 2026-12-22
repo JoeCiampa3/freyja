@@ -28,6 +28,18 @@
   - assumes: '(b) CFRP 0/90 tube, lightest: 45 mm across, 1.5 mm wall; nothing inside; bonded ends not designed'
     volume_l: 0.4062
     mass_kg: 0.0838
+  - assumes: '7075-T6 tube: 24 mm across, 5 mm wall: meets the advisory 1 mm deflection (0019 D3)'
+    volume_l: 0.1156
+    mass_kg: 0.2142
+  - assumes: 'CFRP 0/90 tube: 25.5 mm across, 6 mm wall: meets the advisory 1 mm deflection (0019 D3)'
+    volume_l: 0.1304
+    mass_kg: 0.1502
+  - assumes: '7075-T6 tube: 25 mm across, 5.5 mm wall: if the shortlisted motors are selected, 0053 D5'
+    volume_l: 0.1254
+    mass_kg: 0.2418
+  - assumes: 'CFRP 0/90 tube: 30 mm across, 6 mm wall: if the shortlisted motors are selected, 0053 D5'
+    volume_l: 0.1805
+    mass_kg: 0.1849
   - assumes: '(c) 7075-T6 tube round the RI30 elbow screw unit: bore 38 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below'
     volume_l: 0.0475
     mass_kg: 0.1336
@@ -55,8 +67,10 @@
   option_of: ''
   obtain: in-house
   in_harmonia: 'no'
-  note: Governed by the 30 kN fall rating with 317 N m at the elbow stop. At the elbow's 7 mm position bar the moment is 423 N m and this section is 20
-    % over. The yaw joint splits this member; the split is not modelled.
+  note: 'Governed by the 30 kN fall rating with 317 N m at the elbow stop. At the elbow''s 7 mm position bar the moment is 423 N m and this section is 20
+    % over. The yaw joint splits this member; the split is not modelled. The arm''s deflection at the wrist is 1.32 mm with this section and the 7075 two-diameter
+    forearm, against the advisory 1 mm; the 1 mm entry is the humerus that brings it there with that forearm unchanged. Shortlisted motors past their ceiling:
+    pitch 212 N m (pitch.ake90-bowden) against 64; roll 239 N m (roll.ake90-bowden) against 73; elbow 26 N m (elbow.ri30-screw) against 25.'
 - id: upper_arm.main-bearing-shoulder-yaw
   segment: seg.upper_arm
   part: Shoulder yaw bearing, RB3010, crossed roller

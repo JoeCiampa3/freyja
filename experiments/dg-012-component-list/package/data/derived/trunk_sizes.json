@@ -198,26 +198,37 @@
  },
  "spine": {
   "fe_ake90x1": {
+   "breaking_load_n": 7829.0,
+   "cables": 3,
+   "cables_before": 2,
    "drum": {
     "diameter": 44.0,
-    "length": 24,
-    "mass_kg": 0.099,
-    "volume_l": 0.0365
+    "length": 32,
+    "mass_kg": 0.131,
+    "volume_l": 0.0487
    },
    "drum_D_over_d": 12.6,
    "eta": 0.95,
-   "factor_rated": 6.44,
-   "factor_recurring": 9.66,
+   "factor_rated": 9.66,
+   "factor_recurring": 14.49,
    "force_rated_n": 2431,
    "out": {
     "diameter": 212.0,
-    "length": 24,
-    "mass_kg": 1.372,
-    "volume_l": 0.8472
+    "length": 32,
+    "mass_kg": 1.83,
+    "volume_l": 1.1296
    },
-   "r_in": 20.0
+   "pull_at_motor_peak_n": 8500,
+   "r_in": 20.0,
+   "rope_mm": 3.18,
+   "u_at_motor_peak": 0.7238,
+   "u_before": 1.0857,
+   "width_before": 24
   },
   "fe_ake90x2": {
+   "breaking_load_n": 7829.0,
+   "cables": 2,
+   "cables_before": 2,
    "drum": {
     "diameter": 48.0,
     "length": 24,
@@ -235,47 +246,68 @@
     "mass_kg": 0.428,
     "volume_l": 0.2642
    },
-   "r_in": 22.0
+   "pull_at_motor_peak_n": 7727,
+   "r_in": 22.0,
+   "rope_mm": 3.18,
+   "u_at_motor_peak": 0.987,
+   "u_before": 0.987,
+   "width_before": 24
   },
   "lat_ak80": {
+   "breaking_load_n": 7829.0,
+   "cables": 2,
+   "cables_before": 1,
    "drum": {
     "diameter": 44.0,
-    "length": 16,
-    "mass_kg": 0.066,
-    "volume_l": 0.0243
+    "length": 24,
+    "mass_kg": 0.099,
+    "volume_l": 0.0365
    },
    "drum_D_over_d": 12.6,
    "eta": 0.95,
-   "factor_rated": 3.68,
-   "factor_recurring": 5.52,
+   "factor_rated": 7.36,
+   "factor_recurring": 11.04,
    "force_rated_n": 2129,
    "out": {
     "diameter": 172.0,
-    "length": 16,
-    "mass_kg": 0.602,
-    "volume_l": 0.3718
+    "length": 24,
+    "mass_kg": 0.903,
+    "volume_l": 0.5576
    },
-   "r_in": 20.0
+   "pull_at_motor_peak_n": 6000,
+   "r_in": 20.0,
+   "rope_mm": 3.18,
+   "u_at_motor_peak": 0.7664,
+   "u_before": 1.5328,
+   "width_before": 16
   },
   "lat_ake90": {
+   "breaking_load_n": 7829.0,
+   "cables": 3,
+   "cables_before": 1,
    "drum": {
     "diameter": 44.0,
-    "length": 16,
-    "mass_kg": 0.066,
-    "volume_l": 0.0243
+    "length": 32,
+    "mass_kg": 0.131,
+    "volume_l": 0.0487
    },
    "drum_D_over_d": 12.6,
    "eta": 0.95,
-   "factor_rated": 4.38,
-   "factor_recurring": 6.57,
+   "factor_rated": 13.14,
+   "factor_recurring": 19.71,
    "force_rated_n": 1788,
    "out": {
     "diameter": 204.0,
-    "length": 16,
-    "mass_kg": 0.847,
-    "volume_l": 0.523
+    "length": 32,
+    "mass_kg": 1.694,
+    "volume_l": 1.0459
    },
-   "r_in": 20.0
+   "pull_at_motor_peak_n": 8500,
+   "r_in": 20.0,
+   "rope_mm": 3.18,
+   "u_at_motor_peak": 0.7238,
+   "u_before": 2.1714,
+   "width_before": 16
   },
   "play_arcmin": {
    "catalog_backlash": {
@@ -296,6 +328,15 @@
    "twist_ake90": 7.2,
    "twist_budget": 12
   },
+  "ro100_housing": {
+   "kit_l": 0.2579,
+   "outside_l": 0.3718,
+   "outside_mm": [
+    118,
+    34
+   ],
+   "volume_l": 0.1139
+  },
   "sector_fe": {
    "diameter": 94.8,
    "length": 30,
@@ -308,11 +349,23 @@
    "mass_kg": 0.076,
    "volume_l": 0.0471
   },
-  "sector_twist": {
+  "sector_twist_1": {
    "diameter": 104,
    "length": 10,
    "mass_kg": 0.115,
    "volume_l": 0.0849
+  },
+  "sector_twist_2": {
+   "diameter": 104,
+   "length": 16,
+   "mass_kg": 0.183,
+   "volume_l": 0.1359
+  },
+  "sector_twist_3": {
+   "diameter": 104,
+   "length": 22,
+   "mass_kg": 0.252,
+   "volume_l": 0.1869
   },
   "shaft": {
    "length": 110,
@@ -324,64 +377,88 @@
    "volume_l": 0.041
   },
   "twist_ak60": {
+   "breaking_load_n": 4092.0,
+   "cables": 2,
+   "cables_before": 1,
    "drum": {
     "diameter": 40.0,
-    "length": 10,
-    "mass_kg": 0.034,
-    "volume_l": 0.0126
+    "length": 16,
+    "mass_kg": 0.054,
+    "volume_l": 0.0201
    },
    "drum_D_over_d": 15.1,
    "eta": 0.72,
-   "factor_rated": 4.51,
-   "factor_recurring": 6.76,
+   "factor_rated": 9.01,
+   "factor_recurring": 13.53,
    "force_rated_n": 908,
    "out": {
     "diameter": 104.0,
-    "length": 10,
-    "mass_kg": 0.138,
-    "volume_l": 0.0849
+    "length": 16,
+    "mass_kg": 0.22,
+    "volume_l": 0.1359
    },
-   "r_in": 18.0
+   "pull_at_motor_peak_n": 4000,
+   "r_in": 18.0,
+   "rope_mm": 2.38,
+   "u_at_motor_peak": 0.9775,
+   "u_before": 1.955,
+   "width_before": 10
   },
   "twist_ak80": {
+   "breaking_load_n": 4092.0,
+   "cables": 3,
+   "cables_before": 1,
    "drum": {
     "diameter": 54.0,
-    "length": 10,
-    "mass_kg": 0.062,
-    "volume_l": 0.0229
+    "length": 22,
+    "mass_kg": 0.136,
+    "volume_l": 0.0504
    },
    "drum_D_over_d": 21.0,
    "eta": 0.72,
-   "factor_rated": 4.51,
-   "factor_recurring": 6.76,
+   "factor_rated": 13.52,
+   "factor_recurring": 20.29,
    "force_rated_n": 908,
    "out": {
     "diameter": 104.0,
-    "length": 10,
-    "mass_kg": 0.138,
-    "volume_l": 0.0849
+    "length": 22,
+    "mass_kg": 0.303,
+    "volume_l": 0.1869
    },
-   "r_in": 25.0
+   "pull_at_motor_peak_n": 4800,
+   "r_in": 25.0,
+   "rope_mm": 2.38,
+   "u_at_motor_peak": 0.782,
+   "u_before": 2.346,
+   "width_before": 10
   },
   "twist_ake90": {
+   "breaking_load_n": 4092.0,
+   "cables": 3,
+   "cables_before": 1,
    "drum": {
     "diameter": 84.0,
-    "length": 10,
-    "mass_kg": 0.15,
-    "volume_l": 0.0554
+    "length": 22,
+    "mass_kg": 0.329,
+    "volume_l": 0.1219
    },
    "drum_D_over_d": 33.6,
    "eta": 0.72,
-   "factor_rated": 4.51,
-   "factor_recurring": 6.76,
+   "factor_rated": 13.52,
+   "factor_recurring": 20.29,
    "force_rated_n": 908,
    "out": {
     "diameter": 104.0,
-    "length": 10,
-    "mass_kg": 0.138,
-    "volume_l": 0.0849
+    "length": 22,
+    "mass_kg": 0.303,
+    "volume_l": 0.1869
    },
-   "r_in": 40.0
+   "pull_at_motor_peak_n": 4250,
+   "r_in": 40.0,
+   "rope_mm": 2.38,
+   "u_at_motor_peak": 0.6924,
+   "u_before": 2.0772,
+   "width_before": 10
   }
  }
 }

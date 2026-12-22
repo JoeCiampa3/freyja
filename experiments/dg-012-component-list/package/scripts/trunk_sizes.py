@@ -1,7 +1,9 @@
 """Derived sizes for the trunk rows: battery cases, cooling, harness, cable stages, spine sectors and shafts. Writes data/derived/trunk_sizes.json.
 Run: python experiments/dg-012-component-list/package/scripts/trunk_sizes.py     Lengths mm, volumes l, masses kg. [A] marks an assumption of mine."""
-import json, math
+import json, math, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import r1_cable_strength as RC
 PKG = Path(__file__).resolve().parents[1]
 AL, ST = 2.70e-6, 7.85e-6          # kg/mm3
 
@@ -55,10 +57,15 @@ def disc(r, w, solid=0.6):       # [A] lightened aluminium disc, 60 % solid
     return dict(diameter=round(2 * r, 1), length=w, volume_l=round(math.pi * r * r * w / 1e6, 4), mass_kg=round(math.pi * r * r * w * AL * solid, 3))
 
 
-def stage(r_out, ratio, w, units, rated_nm, d_cable, mbl, cables, recurring_nm, eta):
-    r_in = r_out / ratio
+def stage(r_out, ratio, bend, units, rated_nm, d_cable, was, t_pk, recurring_nm, eta):
+    """`was` = cables a strand before the motor-peak row; now the fewest, from that count up, that stand 2 x the unit's peak pull (r1_cable_strength.py).
+    Width [A]: bend stages 4 mm pitch, both strands side by side, 8 mm of webs; twist stages 3 mm pitch, 4 mm of webs."""
+    r_in = r_out / ratio; mbl = RC.LOOS[d_cable]
+    width = lambda c: 8 * c + 8 if bend else 6 * c + 4
+    cables = max(was, RC.strands_for(t_pk, r_in, mbl)); w = width(cables); t = 1000 * t_pk / r_in
     f = rated_nm * 1e3 / r_out / units
-    return dict(out=disc(r_out + 2, w), drum=disc(r_in + 2, w, 1.0), r_in=round(r_in, 1), force_rated_n=round(f), factor_rated=round(cables * mbl / f, 2),
+    return dict(cables=cables, cables_before=was, width_before=width(was), rope_mm=d_cable, breaking_load_n=mbl, pull_at_motor_peak_n=round(t), u_at_motor_peak=round(RC.use(t, mbl, cables), 4), u_before=round(RC.use(t, mbl, was), 4),
+                out=disc(r_out + 2, w), drum=disc(r_in + 2, w, 1.0), r_in=round(r_in, 1), force_rated_n=round(f), factor_rated=round(cables * mbl / f, 2),
                 factor_recurring=round(cables * mbl / (recurring_nm * 1e3 / r_out / units), 2), drum_D_over_d=round(2 * r_in / d_cable, 1), eta=eta)
 
 
@@ -66,21 +73,23 @@ def spine():
     ld = json.loads((PKG / "data/derived/trunk_spine_loads.json").read_text())
     fe, lat, tw = ld["fe"], ld["lat"], ld["twist"]
     o = {}
-    # stages: 3.18 mm 7x19 steel, 7829 N (memo 137 constants); widths for the cable count at 4 mm pitch each strand, two strands [A]
-    o["fe_ake90x1"] = stage(104.0, 5.2, 24, 1, fe["rated"], 3.18, 7829, 2, fe["demand"], 0.95)
-    o["fe_ake90x2"] = stage(57.2, 2.6, 24, 2, fe["rated"], 3.18, 7829, 2, fe["demand"], 0.95)
-    o["lat_ak80"] = stage(84.0, 4.2, 16, 1, lat["rated"], 3.18, 7829, 1, lat["demand"], 0.95)
-    o["lat_ake90"] = stage(100.0, 5.0, 16, 1, lat["rated"], 3.18, 7829, 1, lat["demand"], 0.95)
-    o["twist_ak60"] = stage(50.0, 50 / 18, 10, 1, tw["rated"], 2.38, 4092, 1, tw["demand"], 0.72)
-    o["twist_ak80"] = stage(50.0, 2.0, 10, 1, tw["rated"], 2.38, 4092, 1, tw["demand"], 0.72)
-    o["twist_ake90"] = stage(50.0, 1.25, 10, 1, tw["rated"], 2.38, 4092, 1, tw["demand"], 0.72)
+    # stages: 7x19 stainless, 3.18 mm 7829 N and 2.38 mm 4092 N (Loos). Each motor has its own drum, so the pull is one unit's peak
+    o["fe_ake90x1"] = stage(104.0, 5.2, True, 1, fe["rated"], 3.18, 2, 170, fe["demand"], 0.95)
+    o["fe_ake90x2"] = stage(57.2, 2.6, True, 2, fe["rated"], 3.18, 2, 170, fe["demand"], 0.95)
+    o["lat_ak80"] = stage(84.0, 4.2, True, 1, lat["rated"], 3.18, 1, 120, lat["demand"], 0.95)
+    o["lat_ake90"] = stage(100.0, 5.0, True, 1, lat["rated"], 3.18, 1, 170, lat["demand"], 0.95)
+    o["twist_ak60"] = stage(50.0, 50 / 18, False, 1, tw["rated"], 2.38, 1, 72, tw["demand"], 0.72)
+    o["twist_ak80"] = stage(50.0, 2.0, False, 1, tw["rated"], 2.38, 1, 120, tw["demand"], 0.72)
+    o["twist_ake90"] = stage(50.0, 1.25, False, 1, tw["rated"], 2.38, 1, 170, tw["demand"], 0.72)
     # shafts 25 x 16 steel: bearings at 69 mm centres for the 60 mm gap (memo 137 C12) + bearing 9 + clamp hub 25 + ends 7
     L = 110
     o["shaft"] = dict(length=L, volume_l=round(math.pi * 12.5 ** 2 * L / 1e6, 4), mass_kg=round(math.pi / 4 * (25 ** 2 - 16 ** 2) * L * ST, 3))
     o["sector_fe"] = disc(45.4 + 2, 30, 0.45)      # swept as a full disc; the front sector (25.9 mm) lies inside it
     o["sector_lat"] = disc(33.35 + 2, 12, 0.6)
-    o["sector_twist"] = disc(52, 10, 0.5)
+    for c in (1, 2, 3): o[f"sector_twist_{c}"] = disc(52, 6 * c + 4, 0.5)      # as wide as the drum for c cables a side
     o["tendons"] = dict(mass_kg=round(6 * 0.55 * 0.062, 3), volume_l=round(6 * 550 * math.pi * 4 / 1e6, 3))      # six 4 mm 7x19, 550 mm each, 62 g/m [A]
+    # the frameless kit's housing: 5 mm aluminium wall outside the 108.3 x 28 mm kit. Its own volume is the outside less the kit, which has its own row
+    o["ro100_housing"] = dict(outside_mm=[118, 34], outside_l=round(math.pi / 4 * 118 ** 2 * 34 / 1e6, 4), kit_l=round(math.pi / 4 * 108.3 ** 2 * 28 / 1e6, 4), volume_l=round(math.pi / 4 * (118 ** 2 * 34 - 108.3 ** 2 * 28) / 1e6, 4))
     # play at the shaft from the actuator's own backlash (catalog, arcmin at its output), against memo 137's budget
     bl = {"cubemars-ake90-8": 9, "cubemars-ak80-64": 10.8, "cubemars-ak60-39": 15, "cubemars-akh70-48": 12}
     o["play_arcmin"] = {"fe_ake90x1": round(9 / 5.2, 2), "fe_ake90x2": round(9 / 2.6, 2), "fe_budget": 2.2, "lat_ak80": round(10.8 / 4.2, 2), "lat_ake90": round(9 / 5.0, 2), "lat_akh70_48_at_2p7": round(12 / 2.7, 2),

@@ -33,10 +33,16 @@
    "u": 0.195
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.3191,
+    "static-hold-1kg": 0.6034,
+    "unloaded": 0.2406
+   },
    "case": "static-hold-1kg",
    "copper_w": 9.1,
    "rms": 8.688,
-   "u": 0.6034
+   "u": 0.6034,
+   "u_with_rare_cases": 0.6034
   }
  },
  "pitch.ake80-direct": {
@@ -73,10 +79,16 @@
    "u": 0.3448
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.4789,
+    "static-hold-1kg": 0.905,
+    "unloaded": 0.3637
+   },
    "case": "static-hold-1kg",
    "copper_w": 10.2,
    "rms": 8.688,
-   "u": 0.905
+   "u": 0.905,
+   "u_with_rare_cases": 0.905
   }
  },
  "pitch.ake90-direct": {
@@ -113,10 +125,16 @@
    "u": 0.0882
   },
   "thermal": {
+   "by_case": {
+    "loaded": 0.1052,
+    "static-hold-1kg": 0.1975,
+    "unloaded": 0.0855
+   },
    "case": "static-hold-1kg",
    "copper_w": 2.6,
    "rms": 8.688,
-   "u": 0.1975
+   "u": 0.1975,
+   "u_with_rare_cases": 0.1975
   }
  }
 }

@@ -7,7 +7,7 @@ One script for every helper, so that every margin in the package is computed the
 Rules implemented (adr-0009 with its 2026-12-03 amendment, adr-0046; the ticket's frozen items):
 - Factors by class (D4): balance 1.5 / 1.5 / 1.0 / 1.25, task 1.25 / 1.25 / 1.0 / 1.25 on envelope / recurring peak / tail / thermal.
 - T_cont = the catalog entry's rated torque. T_mom = its peak torque. T_rep = T_cont for a geared unit (no repeated-peak credit, D6 default
-  and the ticket's freeze); T_rep = T_mom for a gearless frameless kit (adr-0046), whose thermal row then carries every case as continuous.
+  and the ticket's freeze); T_rep = T_mom for a gearless frameless kit (adr-0046), whose thermal row then guards every case.
 - Boundary: the straight line through the entry's (0, no-load speed) and (rated torque, rated speed) at 48 V (or the entry's only
   voltage), extended to the row's torque cap; in the braking quadrants the cap alone, up to the no-load speed. Provisional until 0028.
   A sample faster than the boundary allows at any torque has u = inf.
@@ -18,8 +18,15 @@ Rules implemented (adr-0009 with its 2026-12-03 amendment, adr-0046; the ticket'
   (output-referred: rotor inertia x gear ratio^2).
 - Statistics: recurring peak = 95th percentile of trial peaks (max beside it); tail = the max of every trial, rare cases included;
   thermal = pooled time-weighted RMS of the governing continuous case; life is reported unrated (no entry cites a life rating).
-- A case given only as rows (single peaks, D1) is one one-sample trial per row; it closes envelope, peak and tail. Its thermal row uses
-  `rms_torque` when the load basis gives one, else it does not close (u null, with the reason).
+- Thermal (adr-0009 D5(a)): "Every case is continuous", and a case is intermittent "only when its load-basis record gives a bounded duration
+  and rest and the catalog entry cites a thermal model". No entry cites one, so every recurring case enters the thermal row, whatever its
+  `continuous` flag says (the flag stays in the load basis as information; adr-0046 D2 makes this row the guard of a frameless kit).
+  A case given only as single peaks (rows, or one-sample trials) enters with `rms_torque` when the load basis gives one, else with its largest
+  peak as the RMS: an upper bound, said in the row's `note`. A rare case stays out (D5(c): it "enters only the tail row"); what the row would
+  read with the rare cases in is reported as `u_with_rare_cases`.
+- Bus voltage (reported, not a row): `envelope_at` rescales the entry's no-load and rated speeds by V / 48 at constant torque (T_cont and T_pk
+  unchanged) and runs the envelope row again. A 24 V entry runs from its own 24 V supply and is not rescaled. Written for every option to
+  data/derived/voltage_sensitivity.json; the hip options' values come from the vendor chart (leg_map_hip.py, leg_hip.json#voltage_sensitivity).
 """
 import argparse, json, math, re, sys
 from pathlib import Path
@@ -31,6 +38,7 @@ REPO = PKG.parents[2]
 FACT = {"balance": dict(envelope=1.5, recurring_peak=1.5, tail=1.0, thermal=1.25),
         "task": dict(envelope=1.25, recurring_peak=1.25, tail=1.0, thermal=1.25)}
 RPM = 2 * math.pi / 60
+VOLTS = (48, 43.2, 39)
 
 
 def entry(path):
@@ -82,15 +90,42 @@ def to_actuator(t, w, dt, dtv, e, n_units):
     return ta / n_units, wa
 
 
-def rows_for(option, basis):
+def at_voltage(e, v):
+    """The entry on a bus of v volts: speeds scale with voltage, torques do not. An entry rated below v keeps its own supply voltage."""
+    k = min(1.0, v / e["voltage"]) if e.get("voltage") else 1.0
+    return dict(e, **{q: e[q] * k if e[q] is not None else None for q in ("w0", "w_rated")})
+
+
+def envelope_at(option, basis, stem=""):
+    """The `voltage_sensitivity` block of one option: the envelope u at 48 V, 43.2 V and 39 V (13S empty). 9999 = a sample past the no-load speed."""
+    if stem.startswith("leg-hip"):
+        return json.loads((PKG / "data/derived/leg_hip.json").read_text())["voltage_sensitivity"][option["id"]]
+    r = {f"u_{str(v).replace('.', 'p')}v": rows_for(option, basis, v)["envelope"].get("u") for v in VOLTS}
+    v0 = entry(option["motor"]["catalog"])["voltage"]
+    r["rule"] = ("no-load and rated speeds x V/48 at constant torque, two-point line" if v0 == 48 else f"not rescaled: the entry is rated at {v0} V and runs from its own {v0} V supply")
+    return r
+
+
+def reported_voltage(oid):
+    """-> (the option's `voltage_sensitivity` block, the sentence for its note), read from data/derived/voltage_sensitivity.json."""
+    v = json.loads((PKG / "data/derived/voltage_sensitivity.json").read_text())[oid]
+    t = lambda x: "past the motor's top speed" if x is None or x >= 9999 else f"{x:.2f}"
+    b = dict(u_envelope_48v=v["u_48v"], u_envelope_43p2v=v["u_43p2v"], u_envelope_39v=v["u_39v"], gates=False, rule=v["rule"], script="scripts/margins.py", derived=f"data/derived/voltage_sensitivity.json#{oid}")
+    if v["rule"].startswith("not rescaled"): s = f"Envelope row on the unit's own supply ({v['rule'].split(': ')[1]}), "
+    else: s = f"Envelope row at 48 V ({t(v['u_48v'])}); {t(v['u_43p2v'])} at 43.2 V and {t(v['u_39v'])} at 39 V (13S empty), "
+    return b, s + "provisional until record 0028 sets the minimum bus voltage (adr-0009 D4)."
+
+
+def rows_for(option, basis, volts=None):
     e = entry(option["motor"]["catalog"])
+    if volts: e = at_voltage(e, volts)
     n = int(option["motor"].get("count", 1))
     dtv = option.get("drivetrain") or {}
     f = FACT[basis["class"]]
     t_rep = e["t_pk"] if e["frameless"] else e["t_cont"]
     res = {k: dict(u=None) for k in ("envelope", "recurring_peak", "tail", "thermal", "life")}
     res["life"] = dict(u=None, why="no life rating in the catalog entry (adr-0009 D6: reported unrated)")
-    env_u, env_case, peaks_rec, tail_u, tail_case, rms_best, rms_case, no_thermal = 0.0, None, [], 0.0, None, None, None, []
+    env_u, env_case, peaks_rec, tail_u, tail_case, rms_all, peak_as_rms = 0.0, None, [], 0.0, None, [], []
     for case in basis["cases"]:
         if dtv.get("premapped"):
             z = np.load(PKG / dtv["premapped"][case["name"]], allow_pickle=False)
@@ -116,16 +151,16 @@ def rows_for(option, basis):
                 um = np.where(a > 0, f["tail"] * a / capm, 0.0)
             m = float(np.nanmax(um)) if len(um) else 0.0
             if m > tail_u: tail_u, tail_case = m, case["name"]
-        if case.get("continuous", True):
-            if case.get("trials") or dtv.get("premapped"):
-                allt = np.concatenate([t for t, _ in trials])
-                rms = float(np.sqrt(np.mean(allt ** 2)))
-            elif case.get("rms_torque") is not None:
-                R, eta = float(dtv.get("ratio", 1.0)), float(dtv.get("efficiency", 1.0))
-                rms = float(case["rms_torque"]) / (R * eta) / n
-            else:
-                rms = None; no_thermal.append(case["name"])
-            if rms is not None and (rms_best is None or rms > rms_best): rms_best, rms_case = rms, case["name"]
+        # thermal: every case, `continuous` flag or not (adr-0009 D5(a)); single peaks enter at their peak
+        if case.get("rms_torque") is not None and not dtv.get("premapped"):
+            R, eta = float(dtv.get("ratio", 1.0)), float(dtv.get("efficiency", 1.0))
+            rms = float(case["rms_torque"]) / (R * eta) / n
+        elif trials and max(len(t) for t, _ in trials) > 1:
+            rms = float(np.sqrt(np.mean(np.concatenate([t for t, _ in trials]) ** 2)))
+        elif trials:
+            rms = max(float(np.abs(t).max()) for t, _ in trials); peak_as_rms.append(case["name"])
+        else: continue
+        rms_all.append((rms, case["name"], rec))
     res["envelope"] = dict(u=round(env_u, 4) if math.isfinite(env_u) else 9999.0, case=env_case, cap=t_rep)
     if e["w0"] is None or e["w_rated"] is None:   # no boundary cited: the row does not close (adr-0009 D6)
         res["envelope"] = dict(u=None, why="the catalog entry cites no speed points, so there is no boundary (adr-0009 D6)")
@@ -135,12 +170,14 @@ def rows_for(option, basis):
     else:
         res["recurring_peak"] = dict(u=None, why="no recurring case in the load basis")
     res["tail"] = dict(u=round(tail_u, 4) if math.isfinite(tail_u) else 9999.0, case=tail_case, cap=e["t_pk"])
-    if rms_best is not None:
-        res["thermal"] = dict(u=round(f["thermal"] * rms_best / e["t_cont"], 4), rms=round(rms_best, 3), case=rms_case,
-                              copper_w=round(rms_best ** 2 / (e["km"] * e["gear"]) ** 2, 1) if e["km"] else None)
-        if no_thermal: res["thermal"]["not_closed_for"] = no_thermal
+    uth = lambda x: round(f["thermal"] * x / e["t_cont"], 4)
+    if any(r for _, _, r in rms_all):
+        rms_best, rms_case, _ = max(x for x in rms_all if x[2])
+        res["thermal"] = dict(u=uth(rms_best), rms=round(rms_best, 3), case=rms_case, copper_w=round(rms_best ** 2 / (e["km"] * e["gear"]) ** 2, 1) if e["km"] else None,
+                              by_case={c: uth(x) for x, c, r in rms_all if r}, u_with_rare_cases=uth(max(x for x, _, _ in rms_all)))
+        if peak_as_rms: res["thermal"]["note"] = "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: " + ", ".join(peak_as_rms)
     else:
-        res["thermal"] = dict(u=None, why="the load basis gives single peaks only, no trajectory or RMS (adr-0009 D1): " + ", ".join(no_thermal))
+        res["thermal"] = dict(u=None, why="no recurring case in the load basis")
     res["_entry"] = dict(id=e["id"], t_cont=e["t_cont"], t_pk=e["t_pk"], t_rep=t_rep, voltage=e["voltage"], units=n,
                          ratio=dtv.get("ratio"), efficiency=dtv.get("efficiency"), premapped=bool(dtv.get("premapped")), klass=basis["class"])
     return res
@@ -154,6 +191,8 @@ def main():
     for b in sorted((PKG / "data/load_basis").glob("*.yaml")):   # one file per helper, merged
         basis.update(yaml.safe_load(b.read_text()) or {})
     (PKG / "data/derived/margins").mkdir(parents=True, exist_ok=True)
+    vf = PKG / "data/derived/voltage_sensitivity.json"
+    volt = json.loads(vf.read_text()) if vf.is_file() else {}
     for f in sorted((PKG / "data/shortlists").glob("*.yaml")):
         if a.only and f.stem != a.only: continue
         d = yaml.safe_load(f.read_text())
@@ -161,8 +200,11 @@ def main():
         out = {}
         for o in d.get("options") or []:
             out[o["id"]] = r = rows_for(o, basis[key])
+            volt[o["id"]] = envelope_at(o, basis[key], f.stem)
             print(f"{o['id']:40s} env {r['envelope'].get('u')} peak {r['recurring_peak'].get('u')} tail {r['tail']['u']} thermal {r['thermal'].get('u')}")
         (PKG / f"data/derived/margins/{f.stem}.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    live = {o["id"] for f in (PKG / "data/shortlists").glob("*.yaml") for o in yaml.safe_load(f.read_text()).get("options") or []}
+    vf.write_text(json.dumps({k: v for k, v in volt.items() if k in live}, indent=1, sort_keys=True) + "\n")
     return 0
 
 

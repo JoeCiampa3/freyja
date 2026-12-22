@@ -31,6 +31,15 @@
   - assumes: CFRP 0/90, 60 mm across, 3 mm wall
     volume_l: 0.3596
     mass_kg: 0.1093
+  - assumes: '6061-T6, 60 mm across, 7.5 mm wall: if the shortlisted spine motors are selected, 0053 D5'
+    volume_l: 0.3596
+    mass_kg: 0.4248
+  - assumes: '7075-T6, 60 mm across, 3 mm wall: if the shortlisted spine motors are selected, 0053 D5'
+    volume_l: 0.3596
+    mass_kg: 0.192
+  - assumes: 'CFRP 0/90, 60 mm across, 6.5 mm wall: if the shortlisted spine motors are selected, 0053 D5'
+    volume_l: 0.3596
+    mass_kg: 0.2223
   located_by: 'axis: waist joint'
   source: scripts/struct_sections.py -> data/derived/struct_sections.json#members/waist_link/tubes/6061-T6/50/wall
   source_kind: derived
@@ -41,4 +50,5 @@
   obtain: in-house
   in_harmonia: 'yes'
   note: 'Only for a rigid spine. Joe''s jointed skeleton column (abdomen.spine-column-lumbar) takes its place, and then this row goes. Ends not modelled.
-    Harmonia: 0.3 l, 0.5 kg.'
+    Harmonia: 0.3 l, 0.5 kg. Shortlisted spine motors past their ceiling: spine_fe 1200 N m (spine-fe.ro100-csg32) against 714; spine_lat 1200 N m (spine-lat.ro100-csg25)
+    against 544; spine_twist 240 N m (spine-twist.ak80-64-cable2) against 121. At those peaks no 50 mm tube stands in 6061.'

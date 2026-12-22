@@ -33,14 +33,17 @@
    "u": 0.23
   },
   "thermal": {
+   "by_case": {
+    "corner-hold": 0.7878,
+    "moves": 0.663,
+    "walk-hold": 0.2117
+   },
    "case": "corner-hold",
    "copper_w": 6.7,
-   "not_closed_for": [
-    "moves",
-    "walk-hold"
-   ],
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: moves, walk-hold",
    "rms": 15.125,
-   "u": 0.7878
+   "u": 0.7878,
+   "u_with_rare_cases": 0.7878
   }
  },
  "spine-twist.ak80-64-cable2": {
@@ -77,14 +80,17 @@
    "u": 0.1953
   },
   "thermal": {
+   "by_case": {
+    "corner-hold": 0.5471,
+    "moves": 0.4604,
+    "walk-hold": 0.147
+   },
    "case": "corner-hold",
    "copper_w": 1.3,
-   "not_closed_for": [
-    "moves",
-    "walk-hold"
-   ],
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: moves, walk-hold",
    "rms": 21.007,
-   "u": 0.5471
+   "u": 0.5471,
+   "u_with_rare_cases": 0.5471
   }
  },
  "spine-twist.ake90-cable1.25": {
@@ -121,14 +127,17 @@
    "u": 0.2619
   },
   "thermal": {
+   "by_case": {
+    "corner-hold": 0.7639,
+    "moves": 0.6429,
+    "walk-hold": 0.2053
+   },
    "case": "corner-hold",
    "copper_w": 38.9,
-   "not_closed_for": [
-    "moves",
-    "walk-hold"
-   ],
+   "note": "every case is continuous (adr-0009 D5(a)); entered with the single peak as the RMS, an upper bound: moves, walk-hold",
    "rms": 33.611,
-   "u": 0.7639
+   "u": 0.7639,
+   "u_with_rare_cases": 0.7639
   }
  }
 }

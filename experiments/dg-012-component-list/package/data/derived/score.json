@@ -1,10 +1,12 @@
 {
- "S1_all": 0.784,
+ "S1_all": 0.576,
+ "S1_common": 0.643,
  "S2": 1.0,
  "S3": 1.0,
  "S4_options": 0.786,
  "S4_rows": 0.941,
  "coverage": 1.0,
+ "files_with_live_option": 9,
  "joint_files": 15,
  "joints": [
   {
@@ -14,9 +16,10 @@
     "seg.upper_arm"
    ],
    "joint": "jnt.elbow",
+   "live": 0,
    "n": 3,
-   "passing": 3,
-   "stated_miss": 0
+   "passing": 2,
+   "stated_miss": 1
   },
   {
    "concept": "case neck-moves; with the neck rigid (what the roadmap says) none of these exist",
@@ -26,6 +29,7 @@
     "seg.head_neck"
    ],
    "joint": "jnt.cervicothoracic (each of 3 axes)",
+   "live": 2,
    "n": 3,
    "passing": 2,
    "stated_miss": 1
@@ -37,6 +41,7 @@
     "seg.thorax"
    ],
    "joint": "jnt.shoulder.axis1-pitch",
+   "live": 2,
    "n": 3,
    "passing": 2,
    "stated_miss": 1
@@ -48,6 +53,7 @@
     "seg.thorax"
    ],
    "joint": "jnt.shoulder.axis1-pitch",
+   "live": 0,
    "n": 3,
    "passing": 2,
    "stated_miss": 1
@@ -59,6 +65,7 @@
     "seg.thorax"
    ],
    "joint": "jnt.shoulder.axis2-roll",
+   "live": 2,
    "n": 3,
    "passing": 2,
    "stated_miss": 1
@@ -70,6 +77,7 @@
     "seg.thorax"
    ],
    "joint": "jnt.shoulder.axis2-roll",
+   "live": 2,
    "n": 3,
    "passing": 2,
    "stated_miss": 1
@@ -81,6 +89,7 @@
     "seg.upper_arm"
    ],
    "joint": "jnt.shoulder.axis3-yaw",
+   "live": 0,
    "n": 3,
    "passing": 1,
    "stated_miss": 2
@@ -93,6 +102,7 @@
     "seg.foot"
    ],
    "joint": "jnt.ankle.pf",
+   "live": 2,
    "n": 2,
    "passing": 2,
    "stated_miss": 0
@@ -104,6 +114,7 @@
     "seg.pelvis"
    ],
    "joint": "jnt.hip.axis1",
+   "live": 0,
    "n": 2,
    "passing": 2,
    "stated_miss": 0
@@ -115,6 +126,7 @@
     "seg.thigh"
    ],
    "joint": "jnt.hip.axis2",
+   "live": 0,
    "n": 2,
    "passing": 2,
    "stated_miss": 0
@@ -126,6 +138,7 @@
     "seg.thigh"
    ],
    "joint": "jnt.hip.rotation",
+   "live": 1,
    "n": 3,
    "passing": 3,
    "stated_miss": 0
@@ -138,9 +151,10 @@
     "seg.shank"
    ],
    "joint": "jnt.knee",
+   "live": 0,
    "n": 3,
-   "passing": 2,
-   "stated_miss": 1
+   "passing": 0,
+   "stated_miss": 3
   },
   {
    "concept": "",
@@ -149,6 +163,7 @@
     "seg.pelvis"
    ],
    "joint": "jnt.spine.fe",
+   "live": 3,
    "n": 3,
    "passing": 3,
    "stated_miss": 0
@@ -160,6 +175,7 @@
     "seg.pelvis"
    ],
    "joint": "jnt.spine.lat",
+   "live": 3,
    "n": 3,
    "passing": 3,
    "stated_miss": 0
@@ -171,26 +187,27 @@
     "seg.thorax"
    ],
    "joint": "jnt.spine.twist",
+   "live": 3,
    "n": 3,
    "passing": 3,
    "stated_miss": 0
   }
  ],
- "joints_with_pass": 15,
+ "joints_with_pass": 14,
  "options": [
   {
    "file": "arm-elbow-screw.yaml",
    "fit_state": "does-not-fit",
    "id": "elbow.ri30-screw",
    "joint": "jnt.elbow",
-   "miss": "",
+   "miss": "thermal 1.1418 (14 % over)",
    "obtain": "buy-single",
-   "passes": true,
+   "passes": false,
    "script_ok": true,
    "set_mass_kg": 0.1945,
    "set_volume_l": 0.0893,
    "whole": true,
-   "worst_u": 0.9012
+   "worst_u": 1.1418
   },
   {
    "file": "arm-elbow-screw.yaml",
@@ -204,7 +221,7 @@
    "set_mass_kg": 0.2949,
    "set_volume_l": 0.1997,
    "whole": true,
-   "worst_u": 0.7188
+   "worst_u": 0.9106
   },
   {
    "file": "arm-elbow-screw.yaml",
@@ -274,7 +291,7 @@
    "set_mass_kg": 2.3216,
    "set_volume_l": 1.1407,
    "whole": true,
-   "worst_u": 0.9232
+   "worst_u": 0.9605
   },
   {
    "file": "arm-shoulder-pitch-chest-bowden.yaml",
@@ -285,10 +302,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 3.6746,
-   "set_volume_l": 1.1786,
+   "set_mass_kg": 4.067,
+   "set_volume_l": 1.336,
    "whole": true,
-   "worst_u": 0.7514
+   "worst_u": 0.8956
   },
   {
    "file": "arm-shoulder-pitch-chest-bowden.yaml",
@@ -355,10 +372,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 3.647,
-   "set_volume_l": 1.1673,
+   "set_mass_kg": 4.0116,
+   "set_volume_l": 1.3133,
    "whole": true,
-   "worst_u": 0.4249
+   "worst_u": 0.6727
   },
   {
    "file": "arm-shoulder-roll-chest-bowden.yaml",
@@ -383,8 +400,8 @@
    "obtain": "buy-single",
    "passes": false,
    "script_ok": true,
-   "set_mass_kg": 2.199,
-   "set_volume_l": 0.9727,
+   "set_mass_kg": 2.4962,
+   "set_volume_l": 1.0939,
    "whole": true,
    "worst_u": 1.027
   },
@@ -502,17 +519,17 @@
   },
   {
    "file": "leg-hip-axis1.yaml",
-   "fit_state": "not-placed",
+   "fit_state": "does-not-fit",
    "id": "hip1.ake90-cable",
    "joint": "jnt.hip.axis1",
    "miss": "",
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 3.938,
-   "set_volume_l": 1.4001,
+   "set_mass_kg": 4.316,
+   "set_volume_l": 1.6882,
    "whole": true,
-   "worst_u": 0.913
+   "worst_u": 0.921
   },
   {
    "file": "leg-hip-axis1.yaml",
@@ -523,22 +540,22 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 7.388,
-   "set_volume_l": 2.3992,
+   "set_mass_kg": 7.748,
+   "set_volume_l": 2.65,
    "whole": true,
-   "worst_u": 0.73
+   "worst_u": 0.921
   },
   {
    "file": "leg-hip-axis2.yaml",
-   "fit_state": "not-placed",
+   "fit_state": "does-not-fit",
    "id": "hip2.ake90-cable",
    "joint": "jnt.hip.axis2",
    "miss": "",
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 2.048,
-   "set_volume_l": 0.7662,
+   "set_mass_kg": 2.291,
+   "set_volume_l": 0.9573,
    "whole": true,
    "worst_u": 0.997
   },
@@ -551,10 +568,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 2.178,
-   "set_volume_l": 0.8726,
+   "set_mass_kg": 2.527,
+   "set_volume_l": 1.1503,
    "whole": true,
-   "worst_u": 0.808
+   "worst_u": 0.921
   },
   {
    "file": "leg-hip-rotation.yaml",
@@ -565,10 +582,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 2.018,
-   "set_volume_l": 0.6871,
+   "set_mass_kg": 2.162,
+   "set_volume_l": 0.7944,
    "whole": true,
-   "worst_u": 0.589
+   "worst_u": 0.921
   },
   {
    "file": "leg-hip-rotation.yaml",
@@ -593,8 +610,8 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 1.554,
-   "set_volume_l": 0.8797,
+   "set_mass_kg": 1.906,
+   "set_volume_l": 1.1609,
    "whole": true,
    "worst_u": 0.969
   },
@@ -603,35 +620,35 @@
    "fit_state": "fits-checked",
    "id": "knee.ri85-screw4",
    "joint": "jnt.knee",
-   "miss": "",
+   "miss": "Thermal, every case continuous (adr-0009 D5(a)): stairs 1.68, sit-to-stand 1.17. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 60 % of its peak)",
    "obtain": "unknown",
-   "passes": true,
+   "passes": false,
    "script_ok": true,
    "set_mass_kg": 1.589,
    "set_volume_l": 0.6111,
    "whole": true,
-   "worst_u": 0.805
+   "worst_u": 1.677
   },
   {
    "file": "leg-knee.yaml",
    "fit_state": "not-placed",
    "id": "knee.ri85-screw5",
    "joint": "jnt.knee",
-   "miss": "",
+   "miss": "Thermal, every case continuous (adr-0009 D5(a)): stairs 1.77, sit-to-stand 1.20. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 57 % of its peak)",
    "obtain": "buy-single",
-   "passes": true,
+   "passes": false,
    "script_ok": true,
    "set_mass_kg": 1.703,
    "set_volume_l": 0.6082,
    "whole": true,
-   "worst_u": 0.849
+   "worst_u": 1.769
   },
   {
    "file": "leg-knee.yaml",
    "fit_state": "not-placed",
    "id": "knee.ake90-rod",
    "joint": "jnt.knee",
-   "miss": "Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)",
+   "miss": "Stairs 1.27 on the peak rows and 1.06 thermal; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)",
    "obtain": "buy-single",
    "passes": false,
    "script_ok": true,
@@ -650,7 +667,7 @@
    "passes": true,
    "script_ok": true,
    "set_mass_kg": 4.494,
-   "set_volume_l": 1.8207,
+   "set_volume_l": 1.5627,
    "whole": true,
    "worst_u": 0.7557
   },
@@ -663,8 +680,8 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 3.19,
-   "set_volume_l": 1.4672,
+   "set_mass_kg": 3.68,
+   "set_volume_l": 1.7618,
    "whole": true,
    "worst_u": 0.9358
   },
@@ -680,7 +697,7 @@
    "set_mass_kg": 4.1,
    "set_volume_l": 1.5182,
    "whole": true,
-   "worst_u": 0.9332
+   "worst_u": 0.987
   },
   {
    "file": "trunk-spine-lat.yaml",
@@ -692,7 +709,7 @@
    "passes": true,
    "script_ok": true,
    "set_mass_kg": 2.689,
-   "set_volume_l": 1.2835,
+   "set_volume_l": 1.0256,
    "whole": true,
    "worst_u": 0.2987
   },
@@ -705,8 +722,8 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 1.666,
-   "set_volume_l": 0.9729,
+   "set_mass_kg": 2.0,
+   "set_volume_l": 1.171,
    "whole": true,
    "worst_u": 0.9584
   },
@@ -719,10 +736,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 2.632,
-   "set_volume_l": 1.1308,
+   "set_mass_kg": 3.544,
+   "set_volume_l": 1.6781,
    "whole": true,
-   "worst_u": 0.6849
+   "worst_u": 0.7238
   },
   {
    "file": "trunk-spine-twist.yaml",
@@ -733,10 +750,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 0.935,
-   "set_volume_l": 0.43,
+   "set_mass_kg": 1.005,
+   "set_volume_l": 0.452,
    "whole": true,
-   "worst_u": 0.9453
+   "worst_u": 0.9775
   },
   {
    "file": "trunk-spine-twist.yaml",
@@ -747,10 +764,10 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 1.108,
-   "set_volume_l": 0.6135,
+   "set_mass_kg": 1.284,
+   "set_volume_l": 0.6684,
    "whole": true,
-   "worst_u": 0.6565
+   "worst_u": 0.782
   },
   {
    "file": "trunk-spine-twist.yaml",
@@ -761,38 +778,38 @@
    "obtain": "buy-single",
    "passes": true,
    "script_ok": true,
-   "set_mass_kg": 1.919,
-   "set_volume_l": 0.6501,
+   "set_mass_kg": 2.198,
+   "set_volume_l": 0.7387,
    "whole": true,
    "worst_u": 0.9167
   }
  ],
- "options_do_not_fit": 12,
- "options_pass_load": 34,
- "options_pass_load_and_fit_checked": 4,
+ "options_do_not_fit": 14,
+ "options_pass_load": 31,
+ "options_pass_load_and_fit_checked": 3,
  "problems": [],
  "promising": false,
  "segments": {
   "seg.abdomen": {
-   "S1": 0.647,
+   "S1": 0.353,
    "S4": 1.0,
    "estimated": 15,
    "n": 17,
    "obtain": 17,
    "settled": 2,
    "sized": 17,
-   "sourced": 11,
+   "sourced": 6,
    "unknown": 0
   },
   "seg.foot": {
-   "S1": 0.6,
+   "S1": 0.5,
    "S4": 0.8,
    "estimated": 8,
    "n": 10,
    "obtain": 8,
    "settled": 0,
    "sized": 8,
-   "sourced": 6,
+   "sourced": 5,
    "unknown": 2
   },
   "seg.forearm": {
@@ -829,58 +846,58 @@
    "unknown": 1
   },
   "seg.pelvis": {
-   "S1": 0.821,
+   "S1": 0.493,
    "S4": 0.97,
    "estimated": 67,
    "n": 67,
    "obtain": 65,
    "settled": 0,
    "sized": 67,
-   "sourced": 55,
+   "sourced": 33,
    "unknown": 0
   },
   "seg.shank": {
-   "S1": 0.926,
+   "S1": 0.704,
    "S4": 0.852,
    "estimated": 27,
    "n": 27,
    "obtain": 23,
    "settled": 0,
    "sized": 27,
-   "sourced": 25,
+   "sourced": 19,
    "unknown": 0
   },
   "seg.thigh": {
-   "S1": 0.901,
+   "S1": 0.634,
    "S4": 0.93,
    "estimated": 71,
    "n": 71,
    "obtain": 66,
    "settled": 0,
    "sized": 71,
-   "sourced": 64,
+   "sourced": 45,
    "unknown": 0
   },
   "seg.thorax": {
-   "S1": 0.746,
+   "S1": 0.566,
    "S4": 0.951,
    "estimated": 114,
    "n": 122,
    "obtain": 116,
    "settled": 5,
    "sized": 119,
-   "sourced": 91,
+   "sourced": 69,
    "unknown": 3
   },
   "seg.upper_arm": {
-   "S1": 0.698,
+   "S1": 0.628,
    "S4": 0.93,
    "estimated": 42,
    "n": 43,
    "obtain": 40,
    "settled": 0,
    "sized": 42,
-   "sourced": 30,
+   "sourced": 27,
    "unknown": 1
   }
  }

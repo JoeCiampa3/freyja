@@ -21,6 +21,21 @@ options:
       walk-1p4: data/trials/leg_hip_axis2_walk_d.npz
       stand-static: data/trials/leg_hip_axis2_stand_static.npz
       rom-sweep: data/trials/leg_hip_axis2_rom_sweep.npz
+    cable:
+      rope: Marlow D12 DM20 3 mm
+      rope_mm: 3
+      breaking_load_n: 12300.0
+      strands: 2
+      drum_radius_mm: 15.0
+      drum_D_over_d: 10.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 3
+        breaking_load_n: 12300.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
   margins:
     envelope:
       u: 0.997
@@ -38,6 +53,10 @@ options:
       u: 0.199
       script: scripts/margins.py
       derived: data/derived/margins/leg-hip-axis2.json#hip2.ake90-cable/thermal/u
+    cable_strength_at_motor_peak:
+      u: 0.921
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/hip2.ake90-cable/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated); CubeMars''s 2026-12-11 answer names a 1,000 h endurance test at rated torque'
@@ -56,12 +75,30 @@ options:
     - thigh.hip2.driver
     - thigh.hip2.rotor-encoder
   passes: true
-  fit_state: not-placed
+  fit_state: does-not-fit
+  fit_source: vendor/dg-001-hip-arch/results/fit_packs.json#packs/hip~1ake90-8x2+ak80-64~1PC~1none~1turn-27/verified/slack_mm (45 mm ball, 4.06 mm to spare, the pelvis
+    motor against the ball) and .../rj55 (55 mm ball, -1.90 mm). That search holds no wheel, drum, rope or board
+  fit_miss: 'The joint wheel is 63.00 mm in radius and 32 mm wide (rim corner 65.0 mm from the joint centre). The earlier fit kept a ball of 45 mm with 4.1 mm to
+    spare, so 49.1 mm: the wheel is 13.9 mm over (15.9 mm at the corner). It is past the 55 mm ball too, where the same search already misses by 1.9 mm. Axis 1 and
+    axis 2 wheels also share the one joint centre'
+  lever: '4 strands of 2.5 mm rope a side: wheel radius 52.5 mm, 50 mm wide (still over 49.1 mm on the radius); a rope maker''s word for a bend under 10 x the diameter;
+    a sector instead of a disc; a smaller ratio (not here: 4.2 is already the low end of its load window); or a mechanical slip clutch below the unit''s 170 N m peak
+    (no current limit is credited, adr-0019 D1(a))'
   obtain: buy-single
   note: 'Ratio 4.2. Chart envelope, dataset''s own moment 0.8731, model''s 0.9968; two-point line the same or lower (0.9968). The envelope row is the chart''s, from
-    leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. At record 0010''s old
-    ratio 3.3314 it is 1.223. Thin: 0.90 cable efficiency instead of 0.95 gives 1.0482, the wheel is 63 mm in radius and not placed (`passes` is about load only);
-    a 43 V bus 1.2087.'
+    leg_map_hip.py: margins.py has only the line through the two sheet points, and the chart is slower below 43 N m, where the hip is fastest. Rope: 2 x 3 mm a side
+    stands the unit''s 11.3 kN peak pull at 0.92; the single strand first listed did not (1.84). Leaving one subject out of the ratio rule, 1 of 17 folds fail (AB15''s
+    strides run past the chart''s top speed). At record 0010''s old ratio 3.3314 it is 1.223. Thin: 0.90 cable efficiency instead of 0.95 gives 1.0482 (`passes` is
+    about load only). Envelope row at 48 V (1.00); 1.21 at 43.2 V and past the motor''s top speed at 39 V (13S empty), provisional until record 0028 sets the minimum
+    bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.9968
+    u_envelope_43p2v: 1.2087
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#hip2.ake90-cable
 - id: hip2.ake90-cable-turn15
   motor:
     name: CubeMars AKE90-8 KV35
@@ -75,6 +112,21 @@ options:
       walk-1p4: data/trials/leg_hip_axis2_t15_walk_d.npz
       stand-static: data/trials/leg_hip_axis2_t15_stand_static.npz
       rom-sweep: data/trials/leg_hip_axis2_t15_rom_sweep.npz
+    cable:
+      rope: Marlow D12 DM20 3 mm
+      rope_mm: 3
+      breaking_load_n: 12300.0
+      strands: 2
+      drum_radius_mm: 15.0
+      drum_D_over_d: 10.0
+      units_on_drum: 1
+      ratio_unit_to_drum: 1.0
+      source: 'Marlow D12 DM20, 12 x 1 Dyneema: diameters, spliced breaking loads and D/d = 10 in data/shoulder/inputs/packaging.yaml#/cable'
+      was:
+        rope_mm: 3
+        breaking_load_n: 12300.0
+        strands: 1
+      sharing: 'equal sharing assumed: an equaliser between the strands is needed and not designed'
   margins:
     envelope:
       u: 0.808
@@ -92,6 +144,10 @@ options:
       u: 0.167
       script: scripts/margins.py
       derived: data/derived/margins/leg-hip-axis2.json#hip2.ake90-cable-turn15/thermal/u
+    cable_strength_at_motor_peak:
+      u: 0.921
+      script: scripts/r1_cable_strength.py
+      derived: data/derived/cable_strength.json#options/hip2.ake90-cable-turn15/u
     life:
       u: null
       why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated); CubeMars''s 2026-12-11 answer names a 1,000 h endurance test at rated torque'
@@ -114,4 +170,14 @@ options:
   fit_miss: Loads close (0.8077); it exists only beside the two-unit axis 1, which is 4.4 mm short of room
   lever: As for that option
   obtain: buy-single
-  note: ''
+  note: 'Rope: 2 x 3 mm a side stands the unit''s 11.3 kN peak pull at 0.92; the single strand first listed did not (1.84). Its wheel is 75 mm in radius, past the
+    45 mm ball and the 55 mm one. Envelope row at 48 V (0.81); 1.12 at 43.2 V and past the motor''s top speed at 39 V (13S empty), provisional until record 0028 sets
+    the minimum bus voltage (adr-0009 D4).'
+  voltage_sensitivity:
+    u_envelope_48v: 0.8077
+    u_envelope_43p2v: 1.1249
+    u_envelope_39v: 9999.0
+    gates: false
+    rule: every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed
+    script: scripts/margins.py
+    derived: data/derived/voltage_sensitivity.json#hip2.ake90-cable-turn15

@@ -6,11 +6,12 @@ Method: decisions/0019 (D1 cases each on its own, D2 factors), 0053 (4 x peak de
 (30 kN fall rating on the arm: 1.5 x 20 kN, so NO further factor is put on it), 0037 D2d. Straight prismatic members, barrel only: Kt = 1.
 No joint, end fitting, hole, bond or insert is modelled; `kt_room` says how much concentration the governing metal check would still take.
 Units N, mm, MPa inside; N m at the input."""
-import csv, json, math
+import csv, json, math, sys
 from pathlib import Path
 import numpy as np
 
 PKG = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PKG / "scripts"))
 REPO = PKG.parents[2]
 D = PKG / "data/derived"
 leg, arm, spine = (json.loads((D / f).read_text()) for f in ("leg_forces.json", "arm_forces.json", "trunk_spine_loads.json"))
@@ -139,10 +140,30 @@ kj = json.loads((PKG / "vendor/dg-002-knee/data/knee_trials.json").read_text())
 fz = np.load(PKG / "vendor/dg-002-knee/data/knee_trials_1p4.npy").astype(float)[:, kj["channels"].index("fz_a_n"), :] * kj["scales"]["fz_a_n"]
 FZ_MAX, FZ_P95 = float(fz.max()), float(np.percentile(fz.max(1), 95))
 hx = leg["hip_mechanism_axes"]; hd = leg["hip_model_hinges"]["dataset_direct_fe"]; pk = leg["joint_torque_at_motor_peak_nm"]
-dem = dict(hip1=hx["axis1"]["dataset_direct_fe"]["peak_max"], hip2=hx["axis2"]["dataset_direct_fe"]["peak_max"], hiprot=hx["axis3"]["dataset_direct_fe"]["peak_max"],
-           knee=max(leg["knee"]["D"]["peak_max"], leg["knee"]["stairs_nm"], leg["knee"]["sit_to_stand_nm"]), ankle=leg["ankle"]["D"]["peak_max"],
-           spine_fe=spine["fe"]["bound_x1"], spine_lat=spine["lat"]["bound_x1"], spine_twist=spine["twist"]["demand"])
-C4 = {k: 4 * v for k, v in dem.items()}
+# 0053 D2: the largest absolute torque over every case and variant, so the larger of the two torque bases on each axis. The dataset basis (which the
+# actuators are sized on, sim/runs/ENVELOPE.md) is kept beside it and gives the sections labelled so.
+def demand(b, k):
+    return dict(hip1=hx["axis1"][b]["peak_max"], hip2=hx["axis2"][b]["peak_max"], hiprot=hx["axis3"][b]["peak_max"], knee=max(leg["knee"][k]["peak_max"], leg["knee"]["stairs_nm"], leg["knee"]["sit_to_stand_nm"]),
+                ankle=leg["ankle"][k]["peak_max"], spine_fe=spine["fe"]["bound_x1"], spine_lat=spine["lat"]["bound_x1"], spine_twist=spine["twist"]["demand"])
+DEM = {"dataset": demand("dataset_direct_fe", "D"), "model": demand("a_filtered", "A")}
+dem = {k: max(DEM["dataset"][k], DEM["model"][k]) for k in DEM["dataset"]}
+C4, C4D = {k: 4 * v for k, v in dem.items()}, {k: 4 * v for k, v in DEM["dataset"].items()}
+# joint torque at each shortlisted option's motor peak (0019 D1(a), 0053 D5): T_pk x count x ratio, no efficiency credited; screws at their largest ratio
+import yaml
+import margins as MG
+SCREW = {"knee.ri85-screw4": pk["knee_ri85"], "knee.ri85-screw5": pk["knee_ri85_lead5"], "ankle.ro60x3": leg["ankle_screw"]["ro60x3"]["at_motor_peak"] * .036, "ankle.ro60x4": leg["ankle_screw"]["ro60x4"]["at_motor_peak"] * .036}
+ARMC = arm["structure_ceiling_Nm"]
+JOINT = {"leg-hip-axis1": ("hip1", C4["hip1"]), "leg-hip-axis2": ("hip2", C4["hip2"]), "leg-hip-rotation": ("hiprot", C4["hiprot"]), "leg-knee": ("knee", C4["knee"]), "leg-ankle": ("ankle", C4["ankle"]),
+         "trunk-spine-fe": ("spine_fe", C4["spine_fe"]), "trunk-spine-lat": ("spine_lat", C4["spine_lat"]), "trunk-spine-twist": ("spine_twist", C4["spine_twist"]),
+         "arm-shoulder-pitch-chest-bowden": ("pitch", ARMC["pitch"]), "arm-shoulder-pitch-direct": ("pitch", ARMC["pitch"]), "arm-shoulder-roll-chest-bowden": ("roll", ARMC["roll"]), "arm-shoulder-roll-screw": ("roll", ARMC["roll"]), "arm-shoulder-yaw": ("yaw", ARMC["yaw"]), "arm-elbow-screw": ("elbow", ARMC["elbow"])}
+OVER, PKMAX = {}, {}
+for stem, (jt, ceil) in JOINT.items():
+    for o in yaml.safe_load((PKG / f"data/shortlists/{stem}.yaml").read_text())["options"]:
+        r_ = o["drivetrain"].get("ratio") or (2 * PI / 2.0 * 30.0 if stem == "arm-shoulder-roll-screw" else None)      # roll screw: 2 mm lead on a 30 mm lever
+        p_ = SCREW.get(o["id"]) or MG.entry(o["motor"]["catalog"])["t_pk"] * o["motor"].get("count", 1) * r_
+        OVER[o["id"]] = dict(joint=jt, ceiling=round(ceil, 1), motor_peak=round(p_, 1), ratio_to_ceiling=round(p_ / ceil, 2), exceeds=bool(p_ > ceil))
+        if p_ > PKMAX.get(jt, (0, ""))[0]: PKMAX[jt] = (p_, o["id"])
+UP = lambda j, c: max(c, PKMAX[j][0])          # 0053 D5: a part is checked at the ceiling, or at the selected motor's peak where that is larger
 KARM, AARM = leg["knee_screw"]["ri85"]["arm_mm"], leg["ankle_screw"]["ro60x3"]["arm_mm"]
 ie = leg["ankle"]["inversion_A_unverified"]
 LT, LS, LU, LF = 398.374, 407.835, 255.422, 259.627
@@ -152,19 +173,28 @@ fr_max, fr_95 = front(hd["adduction"]["peak_max"], ie["peak_max"]), front(hd["ad
 AP3 = leg["ankle_screw"]["ro60x3"]["at_motor_peak"]; AP4 = leg["ankle_screw"]["ro60x4"]["at_motor_peak"]
 KD = leg["knee"]["D"]; AD = leg["ankle"]["D"]
 
-femur = [
-    dict(name="ceiling 0053", n=2, Ms=(C4["hip1"], C4["knee"]), Mf=(C4["hip2"], 0), T=C4["hiprot"], N=C4["knee"] / KARM * 1e3),
-    dict(name="walk/stairs max", n=2, Ms=(hd["flexion"]["peak_max"], dem["knee"]), Mf=(hd["adduction"]["peak_max"], fr_max), T=dem["hiprot"], N=FZ_MAX + leg["knee_screw"]["ri85"]["stairs"]),
-    dict(name="walk p95 fatigue", n=1.5, fatigue=True, Ms=(hd["flexion"]["peak_p95"], KD["peak_p95"]), Mf=(hd["adduction"]["peak_p95"], fr_95), T=hd["rotation"]["peak_p95"], N=FZ_P95 + KD["peak_p95"] / KARM * 1e3)]
-femur_pk = [dict(name="shortlisted motors' peak", n=2, Ms=(pk["hip_axis1"], pk["knee_ri85"]), Mf=(pk["hip_axis2"], 0), T=pk["hip_rotation_cable3"], N=leg["knee_screw"]["ri85"]["at_motor_peak"])]
-tibia = [
-    dict(name="ceiling 0053", n=2, Ms=(C4["knee"], C4["ankle"]), Mf=(0, 0), T=0, N=C4["ankle"] / AARM * 1e3),
-    dict(name="walk/stairs max", n=2, Ms=(dem["knee"], dem["ankle"]), Mf=(fr_max, ie["peak_max"]), T=dem["hiprot"], N=FZ_MAX + dem["ankle"] / AARM * 1e3),
-    dict(name="walk p95 fatigue", n=1.5, fatigue=True, Ms=(KD["peak_p95"], AD["peak_p95"]), Mf=(fr_95, ie["peak_p95"]), T=hd["rotation"]["peak_p95"], N=FZ_P95 + AD["peak_p95"] / AARM * 1e3)]
-tibia_pk = [dict(name="motor peak, 3 kits", n=2, Ms=(pk["knee_ri85"], AP3 * AARM / 1e3), Mf=(0, 0), T=0, N=AP3)]
+HD = {"dataset": hd, "model": leg["hip_model_hinges"]["a_filtered"]}; KP = {"dataset": KD, "model": leg["knee"]["A"]}; AP = {"dataset": AD, "model": leg["ankle"]["A"]}
+
+
+def femur_use(b):
+    h, k, d = HD[b], KP[b], DEM[b]
+    return [dict(name=f"walk/stairs max, {b} basis", n=2, Ms=(h["flexion"]["peak_max"], d["knee"]), Mf=(h["adduction"]["peak_max"], fr_max), T=d["hiprot"], N=FZ_MAX + max(leg["knee_screw"]["ri85"]["stairs"], d["knee"] / KARM * 1e3 if b == "model" else 0)),
+            dict(name=f"walk p95 fatigue, {b} basis", n=1.5, fatigue=True, Ms=(h["flexion"]["peak_p95"], k["peak_p95"]), Mf=(h["adduction"]["peak_p95"], fr_95), T=h["rotation"]["peak_p95"], N=FZ_P95 + k["peak_p95"] / KARM * 1e3)]
+def tibia_use(b):
+    k, a_, d = KP[b], AP[b], DEM[b]
+    return [dict(name=f"walk/stairs max, {b} basis", n=2, Ms=(d["knee"], d["ankle"]), Mf=(fr_max, ie["peak_max"]), T=d["hiprot"], N=FZ_MAX + d["ankle"] / AARM * 1e3),
+            dict(name=f"walk p95 fatigue, {b} basis", n=1.5, fatigue=True, Ms=(k["peak_p95"], a_["peak_p95"]), Mf=(fr_95, ie["peak_p95"]), T=HD[b]["rotation"]["peak_p95"], N=FZ_P95 + a_["peak_p95"] / AARM * 1e3)]
+femur_ceil = lambda c, name: dict(name=name, n=2, Ms=(c["hip1"], c["knee"]), Mf=(c["hip2"], 0), T=c["hiprot"], N=c["knee"] / KARM * 1e3)
+tibia_ceil = lambda c, name: dict(name=name, n=2, Ms=(c["knee"], c["ankle"]), Mf=(0, 0), T=0, N=c["ankle"] / AARM * 1e3)
+femur = [femur_ceil(C4, "ceiling 0053")] + femur_use("dataset") + femur_use("model")
+tibia = [tibia_ceil(C4, "ceiling 0053")] + tibia_use("dataset") + tibia_use("model")
+femur_d, tibia_d = [femur_ceil(C4D, "ceiling 0053, dataset basis")] + femur_use("dataset"), [tibia_ceil(C4D, "ceiling 0053, dataset basis")] + tibia_use("dataset")
+C5 = {k: UP(k, v) for k, v in C4.items()}
+femur_pk, tibia_pk = [femur_ceil(C5, "larger of the ceiling and the largest shortlisted motor peak")] + femur[1:], [tibia_ceil(C5, "larger of the ceiling and the largest shortlisted motor peak")] + tibia[1:]
 A4 = arm["structure_ceiling_Nm"]; ap = arm["actuator_port_peak_Nm"]
 w = next(c for c in char["load_cases"]["fall"] if c["case"] == "lc.fall-hand-arm")["wrenches"]["elbow"]
 MF, MF_HI, NF = abs(w["moment_nm"][2]), w["moment_band_nm"]["high"], arm["fall"]["rating_kN"] * 1e3
+A5 = {k: UP(k, A4[k]) for k in ("pitch", "roll", "yaw", "elbow")}
 humerus = [
     dict(name="fall 30 kN rating", n=1, Ms=(0, MF), Mf=(0, 0), T=0, N=NF),
     dict(name="ceiling 0053", n=2, Ms=(A4["pitch"], A4["elbow"]), Mf=(A4["roll"], 0), T=A4["yaw"], N=A4["elbow"] / .018),
@@ -174,15 +204,19 @@ forearm = [
     dict(name="ceiling 0053", n=2, Ms=(A4["elbow"], 0), Mf=(0, 0), T=A4["yaw"], N=0),
     dict(name="arm use, fatigue", n=1.5, fatigue=True, Ms=(ap["elbow"], 0), Mf=(0, 0), T=ap["yaw"], N=0)]
 
-out = dict(note="barrel only, Kt = 1; see script header", demands_nm={k: round(v, 2) for k, v in dem.items()}, ceilings_nm={k: round(v, 1) for k, v in C4.items()},
+swap = lambda cases, new: [new if c["name"].startswith("ceiling") else c for c in cases]
+humerus_pk = swap(humerus, dict(name="largest shortlisted motor peak", n=2, Ms=(A5["pitch"], A5["elbow"]), Mf=(A5["roll"], 0), T=A5["yaw"], N=A5["elbow"] / .018))
+forearm_pk = swap(forearm, dict(name="largest shortlisted motor peak", n=2, Ms=(A5["elbow"], 0), Mf=(0, 0), T=A5["yaw"], N=0))
+rd_ = lambda d: {k: round(v, 2) for k, v in d.items()}
+out = dict(note="barrel only, Kt = 1; see script header", basis="0053 D2: the larger of the dataset and the model torque on each axis; the dataset-basis sections are kept under members/*/dataset_basis",
+           demands_nm=rd_(dem), demands_dataset_basis_nm=rd_(DEM["dataset"]), demands_model_basis_nm=rd_(DEM["model"]), ceilings_nm={k: round(v, 1) for k, v in C4.items()}, ceilings_dataset_basis_nm={k: round(v, 1) for k, v in C4D.items()},
            ground_force_n=dict(max=round(FZ_MAX, 1), p95=round(FZ_P95, 1), body_weights=round(FZ_MAX / (64.935 * G), 3), source="vendor/dg-002-knee knee_trials fz_a_n, 938 stride-limbs"),
-           ceiling_against_shortlisted_motor_peak={a: dict(ceiling=round(c, 1), motor_peak=round(p, 1), exceeds=bool(p > c)) for a, c, p in
-               (("hip1", C4["hip1"], pk["hip_axis1"]), ("hip2", C4["hip2"], pk["hip_axis2"]), ("hiprot", C4["hiprot"], pk["hip_rotation_cable3"]),
-                ("knee", C4["knee"], pk["knee_ri85"]), ("ankle_3kits", C4["ankle"], AP3 * AARM / 1e3), ("ankle_4kits", C4["ankle"], AP4 * AARM / 1e3))})
+           ceiling_against_shortlisted_motor_peak=OVER, largest_shortlisted_motor_peak={k: dict(nm=round(v[0], 1), option=v[1]) for k, v in PKMAX.items()},
+           section_torques_if_the_shortlist_is_selected_nm={k: round(v, 1) for k, v in {**C5, **A5}.items()})
 mem = out["members"] = {}
 
 
-def member(name, cases, L, group, room_d, acts, seg, s0, length=None, pkcase=None):
+def member(name, cases, L, group, room_d, acts, seg, s0, length=None, pkcase=None, dcase=None):
     s = np.linspace(0, L, 41); length = length or L
     r = dict(length=L, narrowest=dict(diameter=round(room_d[0], 2), station=room_d[1]), a={m: bone(m, room_d[0], cases, L, s, group, length) for m in ("6061-T6", "7075-T6")},
              b=bone("CFRP 0/90", room_d[0], cases, L, s, group, length), c={})
@@ -192,18 +226,19 @@ def member(name, cases, L, group, room_d, acts, seg, s0, length=None, pkcase=Non
     r["with_kt_2"] = {m: bone(m, room_d[0], [dict(c, n=2 * c["n"]) for c in cases], L, s, group, length) for m in MAT}
     if pkcase:
         r["at_motor_peak"] = {m: bone(m, room_d[0], pkcase, L, s, group, length) for m in MAT}
+    if dcase: r["dataset_basis"] = {m: bone(m, room_d[0], dcase, L, s, group, length) for m in MAT}
     mem[name] = r
 
 
 member("femur", femur, LT, "leg", neck("thigh_R", 40, 398.4), [
     dict(id="knee-ri85", name="bore on the RI85 knee kit, 85 mm; screw and nut inside", bore=85., length=31.5, housing_kg=.27),
-    dict(id="hiprot-ake90", name="bore on the AKE90-8 hip rotation motor, 107.5 mm", bore=107.5, length=41.)], "thigh_R", 45, pkcase=femur_pk)
+    dict(id="hiprot-ake90", name="bore on the AKE90-8 hip rotation motor, 107.5 mm", bore=107.5, length=41.)], "thigh_R", 45, pkcase=femur_pk, dcase=femur_d)
 member("tibia", tibia, LS, "leg", neck("shank_R", 0, 408), [
-    dict(id="ankle-ro60", name="bore on the RO60 ankle kits, 70.5 mm; three kits 77 mm long housed", bore=70.5, length=77., housing_kg=.41)], "shank_R", 20, pkcase=tibia_pk)
+    dict(id="ankle-ro60", name="bore on the RO60 ankle kits, 70.5 mm; three kits 77 mm long housed", bore=70.5, length=77., housing_kg=.41)], "shank_R", 20, pkcase=tibia_pk, dcase=tibia_d)
 member("humerus", humerus, LU, "arm", (45.2, 60.), [
     dict(id="elbow-ri30", name="bore on the RI30 elbow screw unit, 38 mm", bore=38., length=112.8, housing_kg=.0387),
     dict(id="elbow-k044", name="bore on the Parker K044050 elbow screw unit, 44.5 mm", bore=44.5, length=137.2, housing_kg=.0681),
-    dict(id="elbow-eci30", name="bore on the maxon EC-i 30 with GP 32 S, 32 mm", bore=32., length=170.1, housing_kg=.0147)], "upper_arm_R", 80)
+    dict(id="elbow-eci30", name="bore on the maxon EC-i 30 with GP 32 S, 32 mm", bore=32., length=170.1, housing_kg=.0147)], "upper_arm_R", 80, pkcase=humerus_pk)
 
 # humerus stations: s of the envelope file is joint + 38 mm; redo the cased zone in joint coordinates
 sr, rr = room("upper_arm_R")
@@ -220,7 +255,7 @@ for aid, d in mem["humerus"]["c"].items():
 nk = {}
 for m in MAT:
     for st in (260., 300., 360.):
-        c = [dict(name="ceiling, rod takes the couple", n=2, Ms=((C4["knee"] + C4["ankle"]) * (1 - st / LS),) * 2, Mf=(0, 0), T=0, N=C4["ankle"] / AARM * 1e3)] + [dict(tibia[1], Ms=((dem["knee"] + dem["ankle"]) * (1 - st / LS),) * 2)]
+        c = [dict(name="ceiling, rod takes the couple", n=2, Ms=((C4["knee"] + C4["ankle"]) * (1 - st / LS),) * 2, Mf=(0, 0), T=0, N=C4["ankle"] / AARM * 1e3)] + [dict(tibia_use("model")[0], Ms=((dem["knee"] + dem["ankle"]) * (1 - st / LS),) * 2)]
         b = bone(m, 2 * np.interp(st, *room("shank_R")), c, LS, np.array([st]), "leg", 100.)
         nk.setdefault(m, {})[str(int(st))] = b.get("smallest") or b
 mem["tibia"]["neck_if_rod_takes_the_couple"] = nk
@@ -245,7 +280,7 @@ for m in MAT:
         if best is None or x["occupied_l"] < best["occupied_l"]: best = x
     fa[m] = best or dict(fits=False)
 one = {m: bone(m, 22.5, forearm, LF, np.linspace(0, LF, 41), "arm", LF) for m in MAT}
-mem["forearm"] = dict(length=LF, narrowest=dict(diameter=22.5, station=259.6), stepped=fa, one_straight_tube_22p5=one, c="no actuator is housed in the forearm in v1; the v2 wrist and finger motors were never sized")
+mem["forearm"] = dict(at_motor_peak={m: bone(m, 22.5, forearm_pk, LF, np.linspace(0, LF, 41), "arm", LF) for m in MAT}, length=LF, narrowest=dict(diameter=22.5, station=259.6), stepped=fa, one_straight_tube_22p5=one, c="no actuator is housed in the forearm in v1; the v2 wrist and finger motors were never sized")
 
 # fall moment at the high edge of the 7 mm elbow bar
 hi = [dict(humerus[0], name="fall, elbow bar high", Ms=(0, MF_HI))]
@@ -261,26 +296,42 @@ def arm_defl(EIu, EIf):
     Mx = lambda x: mom + 1.325 * G * (LU + LF - x) / 1e3 + (.845 * G * (LU + 106.7 - x) / 1e3 if x < LU + 106.7 else 0) + (1.43 * G * (116 - x) / 1e3 if x < 116 else 0)
     xs = np.linspace(0, LU + LF, 2001); y = np.array([Mx(x) * (LU + LF - x) / 1e3 / (EIu if x < LU else EIf) for x in xs])
     return float(((y[1:] + y[:-1]) / 2 * np.diff(xs) / 1e3).sum() * 1e3)
-de = out["deflection_mm"] = dict(limit="advisory: leg 1 mm per member at the ankle, arm 1 mm at the wrist (0019 D3)")
+def femur_dfl(ei): return max(defl(HD[b]["flexion"]["peak_p95"], KP[b]["peak_p95"], LT, ei, LS) for b in HD), defl(hd["adduction"]["peak_p95"], fr_95, LT, ei, LS)
+def tibia_dfl(ei): return max(defl(KP[b]["peak_p95"], AP[b]["peak_p95"], LS, ei, 0) for b in KP)
+de = out["deflection_mm"] = dict(limit="advisory: leg 1 mm per member at the ankle, arm 1 mm at the wrist (0019 D3), at p95 walking loads, worse of the two torque bases")
 for m in MAT:
     f = mem["femur"]["a"].get(m) or mem["femur"]["b"]; t = mem["tibia"]["a"].get(m) or mem["tibia"]["b"]; h = mem["humerus"]["a"].get(m) or mem["humerus"]["b"]
     de[m] = dict(
-        femur_sagittal={k: round(defl(hd["flexion"]["peak_p95"], KD["peak_p95"], LT, f[k]["EI_nm2"], LS), 2) for k in ("smallest", "lightest")} if f["fits"] else None,
+        femur_sagittal={k: round(femur_dfl(f[k]["EI_nm2"])[0], 2) for k in ("smallest", "lightest")} if f["fits"] else None,
         femur_frontal={k: round(defl(hd["adduction"]["peak_p95"], fr_95, LT, f[k]["EI_nm2"], LS), 2) for k in ("smallest", "lightest")} if f["fits"] else None,
-        tibia_sagittal={k: round(defl(KD["peak_p95"], AD["peak_p95"], LS, t[k]["EI_nm2"], 0), 2) for k in ("smallest", "lightest")} if t["fits"] else None,
+        tibia_sagittal={k: round(tibia_dfl(t[k]["EI_nm2"]), 2) for k in ("smallest", "lightest")} if t["fits"] else None,
         arm_at_wrist=round(arm_defl(h["smallest"]["EI_nm2"], fa[m]["EI_nm2"]), 2) if h["fits"] and "EI_nm2" in fa[m] else None)
 
 # smallest outside that is strong enough and also within the advisory 1 mm, wall at most a quarter of the outside
 for nme, cases, L, rd in (("femur", femur, LT, mem["femur"]["narrowest"]["diameter"]), ("tibia", tibia, LS, 39.5)):
     mem[nme]["stiff_1mm"] = {}
     for m in MAT:
-        for o in np.arange(20, rd + .01, .5):
-            for t in [t for t in WALLS if t <= o / 4]:
-                ei = MAT[m]["E"] * tube(o, t)["I"] / 1e6
-                dfl = max(defl(hd["flexion"]["peak_p95"], KD["peak_p95"], L, ei, LS), defl(hd["adduction"]["peak_p95"], fr_95, L, ei, LS)) if nme == "femur" else defl(KD["peak_p95"], AD["peak_p95"], L, ei, 0)
-                if dfl <= 1 and worst(m, o, t, cases, L, np.linspace(0, L, 41), "leg")[0] <= 1:
-                    mem[nme]["stiff_1mm"][m] = dict(desc(m, o, t, cases, L, np.linspace(0, L, 41), "leg", L), deflection_mm=round(dfl, 2)); break
+        for share in (.25, .5):              # a wall over a quarter of the outside only when nothing thinner does it
+            for o in np.arange(20, rd + .01, .5):
+                for t in [t for t in WALLS if t <= o * share]:
+                    ei = MAT[m]["E"] * tube(o, t)["I"] / 1e6
+                    dfl = max(femur_dfl(ei)) if nme == "femur" else tibia_dfl(ei)
+                    if dfl <= 1 and worst(m, o, t, cases, L, np.linspace(0, L, 41), "leg")[0] <= 1:
+                        mem[nme]["stiff_1mm"][m] = dict(desc(m, o, t, cases, L, np.linspace(0, L, 41), "leg", L), deflection_mm=round(dfl, 2)); break
+                if m in mem[nme]["stiff_1mm"]: break
             if m in mem[nme]["stiff_1mm"]: break
+        if m not in mem[nme]["stiff_1mm"]:
+            ei = MAT[m]["E"] * tube(rd, rd / 2)["I"] / 1e6
+            mem[nme]["stiff_1mm"][m] = dict(fits=False, room_d=rd, solid_bar_deflection_mm=round(max(femur_dfl(ei)) if nme == "femur" else tibia_dfl(ei), 2), solid_bar_u=round(worst(m, rd, rd / 2 - 1e-9, cases, L, np.linspace(0, L, 41), "leg")[0], 2))
+
+# arm: the humerus that would hold 1 mm at the wrist with the forearm member as sized (the 22.5 mm wrist leaves the forearm no larger tube)
+mem["humerus"]["stiff_1mm"] = {}; mem["forearm"]["stiff_1mm"] = {}
+for m in MAT:
+    if "EI_nm2" not in fa[m]: continue
+    got = next((desc(m, o, t, humerus, LU, np.linspace(0, LU, 41), "arm", LU) for o in np.arange(20, 45.3, .5) for t in WALLS if t <= o / 4 and arm_defl(MAT[m]["E"] * tube(o, t)["I"] / 1e6, fa[m]["EI_nm2"]) <= 1 and worst(m, o, t, humerus, LU, np.linspace(0, LU, 41), "arm")[0] <= 1), None)
+    big = tube(45.2, 11.); lim = MAT[m]["E"] * big["I"] / 1e6
+    mem["humerus"]["stiff_1mm"][m] = got or dict(fits=False, wrist_deflection_with_the_stiffest_humerus_mm=round(arm_defl(lim, fa[m]["EI_nm2"]), 2), wrist_deflection_from_the_forearm_alone_mm=round(arm_defl(1e12, fa[m]["EI_nm2"]), 2))
+    mem["forearm"]["stiff_1mm"][m] = dict(wrist_deflection_from_the_forearm_alone_mm=round(arm_defl(1e12, fa[m]["EI_nm2"]), 2), solid_22p5_bar_alone_mm=round(arm_defl(1e12, MAT[m]["E"] * tube(22.5, 11.25)["I"] / 1e6), 2))
 
 # ---- clavicle -------------------------------------------------------------------------------------------------------------------------
 LC, RC = arm["fall"]["clavicle_member_length_mm"], arm["fall"]["clavicle_max_radius_mm"]
@@ -293,6 +344,9 @@ canti = strut + [dict(name="fall 30 kN across, held at the sternum", n=1, Ms=(NF
 cl = mem["clavicle"] = dict(length=LC, room_d=2 * RC, moment_if_held_at_sternum_nm=round(NF * lev / 1e3, 1), ceiling_moment_nm=round(Mc, 1),
     strut={m: bone(m, 2 * RC, strut, LC, np.linspace(0, LC, 21), "arm", LC) for m in MAT}, cantilever={m: bone(m, 2 * RC, canti, LC, np.linspace(0, LC, 21), "arm", LC) for m in MAT}, element_offset_mm={})
 cl["strut_thin"] = {m: (lambda g: desc(m, g[0], g[1], strut, LC, np.linspace(0, LC, 21), "arm", LC) if g else None)(thinnest(m, 2 * RC, strut, LC, np.linspace(0, LC, 21), "arm")) for m in MAT}
+Mj5 = math.sqrt(A5["pitch"] ** 2 + A5["roll"] ** 2 + A5["yaw"] ** 2); Mc5 = Mj5 * (1 + LC / 1e3 / reach)
+sp5 = swap(strut, dict(name="largest shortlisted motor peak", n=2, Ms=(Mc5, Mj5), Mf=(0, 0), T=0, N=0))
+cl["at_motor_peak"] = dict(moment_nm=round(Mc5, 1), thinnest_wall_at_full_diameter={m: (lambda g: desc(m, g[0], g[1], sp5, LC, np.linspace(0, LC, 21), "arm", LC) if g else dict(fits=False, solid_u=round(worst(m, 2 * RC, RC - 1e-9, sp5, LC, np.linspace(0, LC, 21), "arm")[0], 2)))(thinnest(m, 2 * RC, sp5, LC, np.linspace(0, LC, 21), "arm")) for m in MAT})
 cl["strut_17p4_room"] = {m: bone(m, 17.4, strut, LC, np.linspace(0, LC, 21), "arm", LC) for m in MAT}
 for m in ("6061-T6", "7075-T6"):          # how far from the joint centre the yielding element may sit: M = 30 kN x offset
     q = tube(2 * RC, RC); cl["element_offset_mm"][m] = dict(solid=round(MAT[m]["fy"] * q["Z"] / NF, 1), wall_4mm=round(MAT[m]["fy"] * tube(2 * RC, 4)["Z"] / NF, 1))
@@ -308,12 +362,13 @@ def box_util(m, b, h, t, c, L):            # b fore-aft, h vertical; axis latera
     return {"stress": vm / q["fy"], "plate": c["n"] * (s / (4 * k) + (tau / (5.34 * k)) ** 2 * c["n"])}
 SPAN = 175.6
 half = SPAN / 2e3
+def pelvis_cases(c, bases, tag):
+    M = math.hypot(c["hip1"], c["hip2"])
+    q = [dict(name=f"hip {tag}, vector at {a} deg", n=2, Mx=M * abs(math.cos(math.radians(a))) + FZ_MAX * half, T=M * abs(math.sin(math.radians(a))), Mz=c["hiprot"], V=FZ_MAX) for a in range(0, 91, 15)]
+    q.append(dict(name=f"spine {tag} through one hip side", n=2, Mx=c["spine_lat"], T=c["spine_fe"], Mz=c["spine_twist"], V=FZ_MAX))
+    return q + [dict(name=f"walk p95 fatigue, spine row at its peak, {b} basis", n=1.5, fatigue=True, Mx=max(HD[b]["adduction"]["peak_p95"] + FZ_P95 * half, spine["lat"]["demand"]), T=max(HD[b]["flexion"]["peak_p95"], spine["fe"]["demand"]), Mz=spine["twist"]["demand"], V=FZ_P95) for b in bases]
 hipM = math.hypot(C4["hip1"], C4["hip2"])
-pc = [dict(name=f"hip ceilings, vector at {a} deg", n=2, Mx=hipM * abs(math.cos(math.radians(a))) + FZ_MAX * half, T=hipM * abs(math.sin(math.radians(a))), Mz=C4["hiprot"], V=FZ_MAX) for a in range(0, 91, 15)]
-pc.append(dict(name="spine ceilings through one hip side", n=2, Mx=C4["spine_lat"], T=C4["spine_fe"], Mz=C4["spine_twist"], V=FZ_MAX))
-pc.append(dict(name="walk p95 fatigue, spine row at its peak", n=1.5, fatigue=True, Mx=max(hd["adduction"]["peak_p95"] + FZ_P95 * half, spine["lat"]["demand"]), T=max(hd["flexion"]["peak_p95"], spine["fe"]["demand"]), Mz=spine["twist"]["demand"], V=FZ_P95))
-pk_h = math.hypot(pk["hip_axis1"], pk["hip_axis2"])
-pcp = [dict(name="shortlisted hip motors' peak", n=2, Mx=pk_h * abs(math.cos(math.radians(a))) + FZ_MAX * half, T=pk_h * abs(math.sin(math.radians(a))), Mz=pk["hip_rotation_cable3"], V=FZ_MAX) for a in range(0, 91, 15)]
+pc, pcd, pcp = pelvis_cases(C4, ("dataset", "model"), "ceilings"), pelvis_cases(C4D, ("dataset",), "ceilings, dataset basis"), pelvis_cases(C5, ("dataset", "model"), "at the largest shortlisted motor peak")
 def box(m, b, h, cases, L):
     for t in WALLS[:20]:
         r = max(((v, c["name"], k) for c in cases for k, v in box_util(m, b, h, t, c, L).items()))
@@ -323,17 +378,18 @@ def box(m, b, h, cases, L):
 HP = dict(volume_l=.8, mass_kg=1.5); HW = dict(volume_l=.3, mass_kg=.5)
 secs = [(40, 40), (50, 50), (60, 60), (60, 80), (80, 80)]
 mem["pelvis_frame"] = dict(span=SPAN, hip_resultant_nm=round(hipM, 1), boxes={m: [box(m, b, h, pc, SPAN) for b, h in secs] for m in ("6061-T6", "7075-T6")},
-    at_motor_peak={m: [box(m, b, h, pcp, SPAN) for b, h in secs] for m in ("6061-T6", "7075-T6")}, harmonia=HP,
+    dataset_basis={m: [box(m, b, h, pcd, SPAN) for b, h in secs] for m in ("6061-T6", "7075-T6")}, at_motor_peak={m: [box(m, b, h, pcp, SPAN) for b, h in secs] for m in ("6061-T6", "7075-T6")}, harmonia=HP,
     fall_what_if={str(c): dict(rating_kn=1.5 * c, axial_area_6061_mm2=round(1500 * c / 241, 0), bending_at_60mm_standoff_nm=90 * c) for c in (10, 20, 40)})
 LW = 127.19
 wc = [dict(name="spine ceilings 0053", n=2, Ms=(C4["spine_fe"],) * 2, Mf=(C4["spine_lat"],) * 2, T=C4["spine_twist"], N=(17.095 + 4.355 + 2 * 2.6 + 2.665 + 2) * G),
       dict(name="spine rows, fatigue", n=1.5, fatigue=True, Ms=(spine["fe"]["demand"],) * 2, Mf=(spine["lat"]["demand"],) * 2, T=spine["twist"]["demand"], N=31.3 * G)]
-mem["waist_link"] = dict(length=LW, tubes={m: {str(o): (lambda g: desc(m, o, g[1], wc, LW, np.array([0.]), "leg", LW) if g else None)(thinnest(m, float(o), wc, LW, np.array([0.]), "leg")) for o in (30, 40, 50, 60, 80)} for m in MAT}, harmonia=HW)
+wcp = swap([dict(wc[0], name="ceiling")] + wc[1:], dict(wc[0], name="largest shortlisted spine motor peaks", Ms=(C5["spine_fe"],) * 2, Mf=(C5["spine_lat"],) * 2, T=C5["spine_twist"]))
+mem["waist_link"] = dict(at_motor_peak={m: {str(o): (lambda g: desc(m, o, g[1], wcp, LW, np.array([0.]), "leg", LW) if g else None)(thinnest(m, float(o), wcp, LW, np.array([0.]), "leg")) for o in (30, 40, 50, 60, 80)} for m in MAT}, length=LW, tubes={m: {str(o): (lambda g: desc(m, o, g[1], wc, LW, np.array([0.]), "leg", LW) if g else None)(thinnest(m, float(o), wc, LW, np.array([0.]), "leg")) for o in (30, 40, 50, 60, 80)} for m in MAT}, harmonia=HW)
 
 # ---- foot frame: two ribs from the heel pin past the ankle to the toe hinge, moment falling to zero at the toe hinge ---------------------------
 LTOE = 128.08; foot = mem["foot_frame"] = dict(ceiling_nm=round(C4["ankle"], 1), toe_reaction_n=round(C4["ankle"] / LTOE * 1e3, 0), heel_pin_n=round(C4["ankle"] / AARM * 1e3, 0), ribs={})
 for m in ("6061-T6", "7075-T6"):
-    b = 16.; hs = math.sqrt(6 * 2 * C4["ankle"] * 1e3 / MAT[m]["fy"] / b); se = fatigue_strength(MAT[m], hs, REL["leg"]); hf = math.sqrt(6 * 1.5 * AD["peak_p95"] * 1e3 / se / b)
+    b = 16.; hs = math.sqrt(6 * 2 * C4["ankle"] * 1e3 / MAT[m]["fy"] / b); se = fatigue_strength(MAT[m], hs, REL["leg"]); hf = math.sqrt(6 * 1.5 * max(v["peak_p95"] for v in AP.values()) * 1e3 / se / b)
     h = math.ceil(max(hs, hf)); vr = b * h * (LTOE * 2 / 3 + AARM); vp = 190 * 50 * 3.
     foot["ribs"][m] = dict(rib_total_width=b, height_at_ankle=h, governs="ceiling 0053" if hs > hf else "fatigue", u=round((max(hs, hf) / h) ** 2, 3), material_l=round((vr + vp) / 1e6, 4), mass_kg=round((vr + vp) * MAT[m]["rho"], 4), envelope_l=round((LTOE + AARM) * 50 * h * .6 / 1e6, 4))
 

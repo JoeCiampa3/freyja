@@ -1,0 +1,254 @@
+{
+ "ankle.ro60x3": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9467,
+  "u_43p2v": 0.8805,
+  "u_48v": 0.8805
+ },
+ "ankle.ro60x4": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.7788,
+  "u_43p2v": 0.6975,
+  "u_48v": 0.6975
+ },
+ "elbow.eci30-gp32s": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9828,
+  "u_43p2v": 0.8379,
+  "u_48v": 0.8379
+ },
+ "elbow.k044050-screw": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.3903,
+  "u_43p2v": 0.3903,
+  "u_48v": 0.3903
+ },
+ "elbow.ri30-screw": {
+  "rule": "not rescaled: the entry is rated at 24 V and runs from its own 24 V supply",
+  "u_39v": 0.7963,
+  "u_43p2v": 0.7963,
+  "u_48v": 0.7963
+ },
+ "hip1.2xake90-cable": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 9999.0,
+  "u_43p2v": 2.9275,
+  "u_48v": 0.7304
+ },
+ "hip1.ake90-cable": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 9999.0,
+  "u_43p2v": 5.6861,
+  "u_48v": 0.9131
+ },
+ "hip2.ake90-cable": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 9999.0,
+  "u_43p2v": 1.2087,
+  "u_48v": 0.9968
+ },
+ "hip2.ake90-cable-turn15": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 9999.0,
+  "u_43p2v": 1.1249,
+  "u_48v": 0.8077
+ },
+ "hiprot.ak10v3-cable6": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 9999.0,
+  "u_43p2v": 9999.0,
+  "u_48v": 0.9686
+ },
+ "hiprot.ake90-cable3": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 0.5892,
+  "u_43p2v": 0.5892,
+  "u_48v": 0.5892
+ },
+ "hiprot.ake90-ple080": {
+  "rule": "every speed on the vendor chart x V/48 at constant torque; worse of the two torque bases; 9999 = a sample past the chart's top speed",
+  "u_39v": 9999.0,
+  "u_43p2v": 9999.0,
+  "u_48v": 0.4862
+ },
+ "knee.ake90-rod": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 1.269,
+  "u_48v": 1.269
+ },
+ "knee.ri85-screw4": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.8049,
+  "u_43p2v": 0.8049,
+  "u_48v": 0.8049
+ },
+ "knee.ri85-screw5": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.849,
+  "u_43p2v": 0.849,
+  "u_48v": 0.849
+ },
+ "neck.ak45-36": {
+  "rule": "not rescaled: the entry is rated at 24 V and runs from its own 24 V supply",
+  "u_39v": 0.5673,
+  "u_43p2v": 0.5673,
+  "u_48v": 0.5673
+ },
+ "neck.ak60-6": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 1.5128,
+  "u_43p2v": 1.5128,
+  "u_48v": 1.5128
+ },
+ "neck.ake60": {
+  "rule": "not rescaled: the entry is rated at 24 V and runs from its own 24 V supply",
+  "u_39v": 0.9077,
+  "u_43p2v": 0.9077,
+  "u_48v": 0.9077
+ },
+ "pitch.ak10v3-bowden": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 2.0533,
+  "u_48v": 0.9232
+ },
+ "pitch.ak10v3-direct": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.7178,
+  "u_43p2v": 0.7178,
+  "u_48v": 0.7178
+ },
+ "pitch.ak80-8-bowden": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 17.3895,
+  "u_43p2v": 2.5128,
+  "u_48v": 1.5549
+ },
+ "pitch.ake80-direct": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 1.0775,
+  "u_43p2v": 1.0775,
+  "u_48v": 1.0775
+ },
+ "pitch.ake90-bowden": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 1.4723,
+  "u_43p2v": 0.7272,
+  "u_48v": 0.5193
+ },
+ "pitch.ake90-direct": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.2369,
+  "u_43p2v": 0.2369,
+  "u_48v": 0.2369
+ },
+ "roll.ak60-39-bowden": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 1.8015,
+  "u_48v": 0.8556
+ },
+ "roll.ake90-bowden": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.4249,
+  "u_43p2v": 0.4249,
+  "u_48v": 0.4249
+ },
+ "roll.akh70-16-bowden": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 9999.0,
+  "u_48v": 0.6646
+ },
+ "roll.k044100-screw": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 1.7287,
+  "u_43p2v": 0.8241,
+  "u_48v": 0.5945
+ },
+ "roll.ri60-screw": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 9999.0,
+  "u_48v": 0.7291
+ },
+ "roll.ro60-screw": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 0.7245,
+  "u_48v": 0.4001
+ },
+ "spine-fe.2xake90-cable2.6": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9332,
+  "u_43p2v": 0.9332,
+  "u_48v": 0.9332
+ },
+ "spine-fe.ake90-cable5": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9358,
+  "u_43p2v": 0.9358,
+  "u_48v": 0.9358
+ },
+ "spine-fe.ro100-csg32": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 9999.0,
+  "u_43p2v": 1.588,
+  "u_48v": 0.7557
+ },
+ "spine-lat.ak80-64-cable4": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9584,
+  "u_43p2v": 0.9584,
+  "u_48v": 0.9584
+ },
+ "spine-lat.ake90-cable5": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.6849,
+  "u_43p2v": 0.6849,
+  "u_48v": 0.6849
+ },
+ "spine-lat.ro100-csg25": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.2177,
+  "u_43p2v": 0.2177,
+  "u_48v": 0.2177
+ },
+ "spine-twist.ak60-39-cable2.8": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9453,
+  "u_43p2v": 0.9453,
+  "u_48v": 0.9453
+ },
+ "spine-twist.ak80-64-cable2": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.6565,
+  "u_43p2v": 0.6565,
+  "u_48v": 0.6565
+ },
+ "spine-twist.ake90-cable1.25": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.9167,
+  "u_43p2v": 0.9167,
+  "u_48v": 0.9167
+ },
+ "yaw.ak45-36": {
+  "rule": "not rescaled: the entry is rated at 24 V and runs from its own 24 V supply",
+  "u_39v": 9999.0,
+  "u_43p2v": 9999.0,
+  "u_48v": 9999.0
+ },
+ "yaw.k032100-gp32": {
+  "rule": "no-load and rated speeds x V/48 at constant torque, two-point line",
+  "u_39v": 0.6117,
+  "u_43p2v": 0.6117,
+  "u_48v": 0.6117
+ },
+ "yaw.ri30-gp32": {
+  "rule": "not rescaled: the entry is rated at 24 V and runs from its own 24 V supply",
+  "u_39v": 0.7695,
+  "u_43p2v": 0.7695,
+  "u_48v": 0.7695
+ }
+}
