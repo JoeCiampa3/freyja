@@ -18,9 +18,7 @@ STATE: base dcdb834b8228 | brief architecture sha256:1b95d98f2eda, ariadne sha25
   | Drawn triangles | about 326,000 | 430,476 for the human figure |
   | Shoulder with the arm at 170 degrees | clean | the human figure pinches there |
 
-- **Your decisions.**
-  1. *Is this the look for the videos?* Recommended: yes, as a first version. Tell me in words what to change.
-  2. *Tan or white?* `colour.png` shows a white body with dark joints. Recommended: tan, because it reads as the same model your viewers will see in the older clips. It is two lines in `sim/models/mannequin.yaml`.
+- **Decided.** Joe approved this look for the videos on 2026-12-22, in white with dark joints. The first version was tan like today's model; `sim/models/mannequin.yaml` keeps those colours in its comments. Nothing is waiting on a decision.
 - **What would change this.** If any physics value ever differs, `tests/test_look_shapes.py` fails and the look should not be used until it is explained.
 
 ## Pictures
@@ -30,8 +28,6 @@ STATE: base dcdb834b8228 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 ![Close](memo142b-assets/close.png)
 
 ![Four poses](memo142b-assets/poses.png)
-
-![White with dark joints](memo142b-assets/colour.png)
 
 ![Walking, 0.5 m/s, the controller's own recording](memo142b-assets/walk.webp)
 

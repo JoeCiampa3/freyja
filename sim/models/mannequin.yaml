@@ -1,8 +1,8 @@
 # The shape look for videos (memo 142b): `fy look ... --figure shapes`, `fy view <scenario> --look shapes`. Display only: nothing here enters the
 # model or a result. Colours are 0 to 1, red green blue. Joe owns the taste.
 schema: mannequin-look/1
-shell_rgb: [0.84, 0.72, 0.56]         # the solids: the current model's tan
-joint_rgb: [0.42, 0.33, 0.26]         # the ball joints, and soles
+shell_rgb: [0.90, 0.90, 0.89]         # the solids: white, Joe's choice 2026-12-22 (the tan version was 0.84, 0.72, 0.56)
+joint_rgb: [0.20, 0.22, 0.25]         # the ball joints and soles: dark grey (tan version 0.42, 0.33, 0.26)
 shell_specular: 0.22
 joint_specular: 0.15
 shoulder_m: 0.051                     # radius of the shoulder cap
