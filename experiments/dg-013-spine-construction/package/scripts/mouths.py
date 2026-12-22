@@ -34,7 +34,7 @@ def one(c):
     fit_rows = det["pivot_fit"]["levels"]
     shifts = [r["chosen"]["ap_mm"] for r in fit_rows]
     lev = c["levers_mm"]
-    L = cl.make_layout(c["kind"], lev["back"], lev["front"], lev["side"], front_ml=lev["front_pair_half_spacing"])
+    L = cl.make_layout(c["kind"], lev["back"], lev["front"], lev["side"], front_ml=lev["front_pair_half_spacing"], back_ml=lev.get("back_pair_half_spacing", 9.0))
     pos = [{tn: [L[lv][tn]["ap"], L[lv][tn]["ml"]] for tn in cl.TENDONS} for lv in cl.MOVING]
     old_tp, old_rc = RT.tendon_positions, RT.RC
     RT.tendon_positions = lambda lay, sh, side: pos

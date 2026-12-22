@@ -84,6 +84,13 @@ KINDS = {
               "what": "3.18 mm (1/8 in) cable; 7 mm bush in a 6 mm ear at each end plate; between the ears a 5 mm liner on the cable"},
     "ear30": {"r_end": 3.0, "r_mid": 2.0, "ear": 6.0, "r_metal": 3.0, "cable_d": 2.38,
               "what": "2.38 mm (3/32 in) cable, two per position side by side; 6 mm bush in a 6 mm ear; between the ears a 4 mm liner"},
+    # Round 2 of the review (review-1: ear40 drew an 8 mm bush in an ear of 4.0 mm radius, that is with no wall). Kinds with a real wall:
+    "bush55": {"r_end": 5.5, "r_mid": 3.0, "ear": 6.0, "r_metal": 4.0, "cable_d": 4.0,
+               "what": "8 mm plain (flangeless) bush in a plate ear with 1.5 mm of aluminium round it [design]; between the ears the 6 mm liner on the cable"},
+    "bush50": {"r_end": 5.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 4.0, "cable_d": 4.0,
+               "what": "8 mm plain (flangeless) bush in a plate ear with 1.0 mm of aluminium round it [design]; between the ears the 6 mm liner on the cable"},
+    "liner40": {"r_end": 4.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 3.0, "cable_d": 4.0,
+                "what": "no bush: the 6 mm PTFE liner in a radiused 6 mm bore of the plate ear, 1.0 mm of aluminium round it [design]; liner pressure not checked"},
 }
 
 _C: dict = {}
