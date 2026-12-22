@@ -27,7 +27,7 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`); neither `fy state`
 | Least bolt edge distance | 0.50 d | 1.5 d | 1.5 d |
 | L4 / L5 print surface under 2 mm | 4.67 / 5.89 % | 0.62 / 0.52 % | under 1 % |
 
-`check.py` now draws the straps between their seats in every pose. Over 23 poses nothing touches except the spinous pads at the back stop, which is their job. Least clearances over the range: L4 to L5 print 1.87 mm at the seven poses measured (version 1: 0.69), stop fin to its slot 0.89 mm, cup plate to dome plate 0.19 mm.
+`check.py` now draws the straps between their seats in every pose. Over 23 poses nothing touches except the spinous pads at the back stop, which is their job. Least clearances over the range: L4 to L5 print 1.91 mm at the seven poses measured (version 1: 0.69), stop fin to its slot 0.89 mm, cup plate to dome plate 0.19 mm.
 
 ## What changed
 
