@@ -205,6 +205,24 @@ params:
                                      # (cf844e9, seed 0), so 1.0 is the geometry. BY TRIAL at seed 0, frozen timestep, published build:
                                      # 0.0 (the centre, as until pass 2) fell at 9.4 s and 0.5 fell at 33 s (mean speed 0.339 m/s)
   walk_preswing: false              # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
+  walk_vault_start_drop_m: 0.02      # M3 pass 4: a walking step vaults: from its unload to its touchdown the hips' height goal is the
+  walk_vault_ramp_s: 8.0             # stance leg's arc (the height that leg gives at stand_knee_deg, the hips where they are) and the
+                                     # stance knee's target is that height's knee. A walk starts start_drop_m under the arc and the drop
+                                     # fades linearly over its first ramp_s seconds: with no drop she fell or diverged in her fourth step
+                                     # on all 3 seeds (7.0 to 7.3 s, 7.5 s at half the timestep). Both BY TRIAL: 0.02 is the bent-knee
+                                     # walk of pass 3 (its hips 20 mm under the standing height); 8 s was the first value that walked.
+                                     # Kept after 3 seeds at both timesteps (0.5 m/s over 10 m: 0.5315 / 0.5330 / 0.5322 m/s, half
+                                     # 0.5323 / 0.5319 / 0.5325; stance knee at mid-stance 5.5 to 5.6 deg, median of the steps between 2
+                                     # and 10 m). Neighbours, seed 0, both timesteps, all walked: drop 0.015 (0.5298, half 0.5302) and
+                                     # 0.025 (0.5308, 0.5319); ramp 6 s (0.5321, 0.5338) and 10 s (0.5298, 0.5299). The loaded foot's
+                                     # roll is largest in the ramp's steps: 2.80 to 2.89 deg of the rule's 3 at these values
+  walk_swing_horizontal_share: 0.95  # M3 pass 4: step_horizontal_share for a walking step. The bent toe's hold (wbc_step.Stepper.hold_swing)
+                                     # takes about 0.11 s out of a walking swing's 0.50 s and the foot's horizontal motion is squeezed
+                                     # into what is left; the swing leg's reaction to it moves the capture point. BY TRIAL with the
+                                     # vault: at 0.85 she walked 0.555 m/s over 10 m with the capture point running ahead and fell at the
+                                     # stop (seed 0, the smooth follower's knee target); 0.95 kept after 3 seeds at both timesteps (the
+                                     # numbers above). Neighbours, seed 0, both timesteps, both walked: 0.90 (0.5366, half 0.5389;
+                                     # mid-stance knee 7.1 deg) and 1.0 (0.5355, 0.5361; 7.2 deg)
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

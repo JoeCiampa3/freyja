@@ -278,9 +278,11 @@ class Controller:
         return c + R[:, 0] * float(self.robot.sole_half(side)[0])
 
     def _heel_down(self, side) -> bool:
-        """A foot on its ball that is unloading: its heel is being brought down (it counts as flat for its leg's reach)."""
+        """A foot on its ball that is unloading: its heel is being brought down (it counts as flat for its leg's reach). Not a
+        walking step's (M3 pass 4): its unload is the plan's 30 ms and its leg is at full stretch over the vaulting hips, so the
+        heel comes down only as far as the hips drop; it lifts off its ball."""
         st = self.stepper
-        return bool(self.toe[side]) and st.state == "unload" and side == st.swing and not st.preswing
+        return bool(self.toe[side]) and st.state == "unload" and side == st.swing and not st.preswing and not st.walking()
 
     def _preswing_side(self):
         """The foot in its pre-swing (an unload with step_preswing: the heel rises, the foot rolls over its ball), or None."""
@@ -329,6 +331,17 @@ class Controller:
                                                       self.reach[stance]),
                       wbc_balance.hip_height_cap([hips[swing][:2] + shift], [ank_land], self.land_reach[swing]))
         return cap
+
+    def _vault_goal(self, t) -> float:
+        """M3 pass 4: the hips' height (world z) while a walking step unloads and swings: the stance leg's arc (the height that
+        leg gives over its ankle at the privileged knee angle, the hips where they are), less the start's drop while the walk is
+        young (wbc_balance.vault_height: walk_vault_start_drop_m, fading over walk_vault_ramp_s). Toward the touchdown the hips
+        come down along that arc and by nothing else. Tried and dropped: a further drop late in the swing by what the landing
+        leg lacks at the predicted touchdown (the prediction asked 21 mm where 3 were missing in one step, seed 0)."""
+        r, p, stance = self.robot, self.p, self.stepper.stance()
+        arc = wbc_balance.hip_height_cap([r.body_pos(r.body[f"thigh_{stance}"])[:2]], [r.body_pos(r.foot[stance])], self.reach[stance])
+        return wbc_balance.vault_height(arc, t - float(self.walker.t_start), float(p["walk_vault_start_drop_m"]),
+                                        float(p["walk_vault_ramp_s"]))
 
     def _balance_foot(self, side, frames, margin) -> tuple:
         """(centre, rotation, half sizes) of a foot's sole as the balance law and the stepper see it: the sole, or for a foot
@@ -807,7 +820,7 @@ class Controller:
                 ax, az = R[:, 0], np.array([0.0, 0.0, 1.0])
                 lev = foot_level_acc(R, kp_)
                 om, dr = jr @ qd, jdr @ qd
-                if st.state == "unload" and s == st.swing and not st.preswing:
+                if self._heel_down(s):
                     ay = R[:, 1]
                     kh = float(p["step_heel_down_kp_per_s2"])
                     row6 = ay @ jr
@@ -917,10 +930,20 @@ class Controller:
         # touchdown), at most step_height_drop_max_m below the stance's, followed smoothly; while stepping only ever led down
         z_hip = ref["hip_z"]
         lim = float(p.get("step_height_drop_max_m", math.inf))
-        z_goal = max(min(z_hip, self._hip_cap(t, com, vcom, w, frames, margin)), z_hip - lim)
-        goal = z_goal - z_hip
-        if st.state != "stand":
-            goal = min(goal, self.height.z)
+        vault = st.walking() and st.state != "stand"
+        if vault:
+            # M3 pass 4: a walking step vaults. Its single support's goal is the stance leg's arc (_vault_goal) and may rise:
+            # under the catch step's rule below the hips were led to the landing leg's cap at the predicted touchdown from
+            # lift-off on and never back up (e6eb180, seed 0: goal 34 mm under the standing height at mid-swing, 42 mm at 60 %
+            # of the swing; stance knee 22 deg at mid-stance; the hips fell 20 mm in the swing's last 40 %, the stance foot
+            # down to its planned floor of 0.5 of her weight, and the capture point went from 10 to 38 mm behind its reference)
+            z_goal = max(min(z_hip, self._vault_goal(t)), z_hip - lim)
+            goal = z_goal - z_hip
+        else:
+            z_goal = max(min(z_hip, self._hip_cap(t, com, vcom, w, frames, margin)), z_hip - lim)
+            goal = z_goal - z_hip
+            if st.state != "stand":
+                goal = min(goal, self.height.z)
         oz, _, _ = self.height.update(goal, 1.0 / self.rate_hz)
         hip_ref = z_hip + oz
         # the privileged knee task (joint space): each support knee toward the bend that reaches its ankle from its hip at the
@@ -936,9 +959,13 @@ class Controller:
             if self.toe[side] and not self._heel_down(side):
                 k_geo = self.knee_pref
             else:
+                # M3 pass 4: a walking step's stance knee is led to the vault's height at once, from the unload's start (the
+                # knee task's own gains are its smoothing): through the follower the target took 0.3 s from lift-off to reach
+                # the privileged angle and the knee stood at 13.3 deg at mid-stance (seed 0, 12 steps)
                 hip = r.body_pos(r.body[f"thigh_{side}"])
-                k_geo = float(wbc_balance.knee_targets([hip[:2]], [r.body_pos(r.foot[side])], hip_ref, legs[side]["thigh"],
-                                                       legs[side]["shank"], self.knee_pref)[0])
+                k_geo = float(wbc_balance.knee_targets([hip[:2]], [r.body_pos(r.foot[side])],
+                                                       z_goal if (vault and side == st.stance()) else hip_ref,
+                                                       legs[side]["thigh"], legs[side]["shank"], self.knee_pref)[0])
             k0 = float(ref["q"][j])
             knee_t[side] = k0 + s * (k_geo - k0)
             kdofs.append(r.hinge_dofs[j])

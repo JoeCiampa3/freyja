@@ -401,6 +401,158 @@ def test_a_forward_command_starts_the_walk_with_a_weight_shift_toward_the_first_
     assert d1 < 0.5 * d0 and c.stepper.state == "stand"
 
 
+# ------------------------------------------------------------------------------ M3 pass 4: the walking step vaults
+
+def wbal():
+    wbc()
+    return sys.modules["freyja_controller_wbc_balance"]
+
+
+def test_the_vaults_height_is_the_stance_legs_arc_less_a_drop_that_fades_over_the_walks_first_seconds():
+    # pass 4, measured (seed 0): the full vault from the first step fell sideways on the fourth step (4 builds of 4); the same
+    # vault brought in from 20 mm under the arc over 8 s walked the 10 m
+    f = wbal().vault_height
+    arc = 0.868
+    assert f(arc, 0.0, 0.02, 8.0) == pytest.approx(arc - 0.02, abs=1e-15)
+    assert f(arc, 2.0, 0.02, 8.0) == pytest.approx(arc - 0.015, abs=1e-15)
+    assert f(arc, 8.0, 0.02, 8.0) == pytest.approx(arc, abs=1e-15)
+    assert f(arc, 30.0, 0.02, 8.0) == pytest.approx(arc, abs=1e-15)
+    assert f(arc, -1.0, 0.02, 8.0) == pytest.approx(arc - 0.02, abs=1e-15)
+    # no ramp: the arc at once
+    assert f(arc, 0.0, 0.02, 0.0) == pytest.approx(arc, abs=1e-15)
+
+
+def _to_swing(c, su, command=(0.5, 0.0, 0.0)):
+    """Feed the controller the standing pose with a forward command until its first walking step has lifted (the swing foot's
+    floor force zero from then on, so no touchdown is sensed). -> (the next control step's index, the observation function)."""
+    def obs(k):
+        o = _obs(su, 0.002 * k, command)
+        if c.stepper.state == "swing":
+            o["foot_force"][c.stepper.swing] = np.zeros(3)
+        return o
+    c.act(_obs(su, 0.0))
+    k = 1
+    while c.stepper.state != "swing":
+        c.act(obs(k))
+        k += 1
+        assert k < 400
+    return k, obs
+
+
+def _stance_arc(c):
+    r, st = c.robot, c.stepper.stance()
+    return wbal().hip_height_cap([r.body_pos(r.body[f"thigh_{st}"])[:2]], [r.body_pos(r.foot[st])], c.reach[st])
+
+
+def test_in_a_walking_steps_single_support_the_hips_height_goal_is_the_stance_legs_arc_and_may_rise():
+    # pass 3 (e6eb180, seed 0, 21 steps): from lift-off the goal was the landing leg's cap at the predicted touchdown (34 mm
+    # below the standing height at mid-swing, 42 mm at 60 %) and was only ever led down: the hips never came within 17 mm of
+    # the standing height and the stance knee stood at 22 deg at mid-stance
+    su, c = _controller()
+    k, obs = _to_swing(c, su)
+    assert c.stepper.walking() and c.stepper.state == "swing"
+    T = c.stepper.T_swing
+    while 0.002 * k - c.stepper.t_lift < 0.2 * T:
+        c.act(obs(k))
+        k += 1
+    z0 = c.ref["hip_z"]
+    # the walk is 0.7 s old here: the arc less what is left of the start's drop (walk_vault_start_drop_m over walk_vault_ramp_s)
+    drop = float(P["walk_vault_start_drop_m"]) * (1.0 - (c.t - c.walker.t_start) / float(P["walk_vault_ramp_s"]))
+    assert 0.0 < drop < float(P["walk_vault_start_drop_m"])
+    assert c.last["hip_goal"] == pytest.approx(min(z0, _stance_arc(c) - drop), abs=1e-9)
+    # the stance knee's target is the knee that puts the hips at that height at once (not the smooth follower's height,
+    # which took 0.3 s from lift-off to get there: stance knee 13.3 deg at mid-stance, seed 0, the build before this one)
+    r, stance = c.robot, c.stepper.stance()
+    legs = c.ref["legs"][stance]
+    hip = r.body_pos(r.body[f"thigh_{stance}"])
+    want = float(wbal().knee_targets([hip[:2]], [r.body_pos(r.foot[stance])], c.last["hip_goal"], legs["thigh"], legs["shank"],
+                                     c.knee_pref)[0])
+    s = c.stance_ramp(c.t)[0]
+    k0 = float(c.ref["q"][r.hinge_names.index(f"knee_{stance}")])
+    assert c.last["knee_target"][stance] == pytest.approx(k0 + s * (want - k0), abs=1e-9)
+    assert want > c.knee_pref + math.radians(5.0)              # the start's drop is still a bent knee
+    # the goal may rise again: hips that are low (after the double support) are led back up over the stance leg
+    c.height.z, c.height.v = -0.03, 0.0
+    c.act(obs(k))
+    k += 1
+    assert c.height.v > 0.0 and c.height.z > -0.03 and c.last["hip_ref"] > z0 - 0.03
+    # once the ramp is over: the arc itself, and the privileged knee angle
+    c.walker.t_start = c.t - float(P["walk_vault_ramp_s"]) - 1.0
+    c.act(obs(k))
+    assert c.stepper.state == "swing"
+    assert c.last["hip_goal"] == pytest.approx(min(z0, _stance_arc(c)), abs=1e-9)
+    s = c.stance_ramp(c.t)[0]
+    # (to 1e-4 rad: the arc is the reach at the privileged angle, the knee's geometry gives that angle back to 3e-5 rad)
+    assert c.last["knee_target"][stance] == pytest.approx(k0 + s * (c.knee_pref - k0), abs=1e-4)
+
+
+def test_a_walking_swings_horizontal_motion_ends_later_than_a_catch_steps():
+    # pass 4 (seed 0, the vault brought in over 8 s): with the catch step's 0.15 to 0.85 the bent toe's hold (110 to 126 ms of
+    # the 0.503 s swing) left 0.26 s for 0.81 m (peak 6 m/s); the swing leg's reaction drove the capture point 76 mm ahead
+    # in 0.1 s, the walk ran 0.555 m/s and away at the stop. To 0.95 of the swing: 0.535 m/s, and it stops
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    _walk_on(wk, st, feet, 1.0 + shift + unload + 0.004)
+    assert st.state == "swing" and st.walking()
+    assert st.traj.Th == pytest.approx(float(P["walk_swing_horizontal_share"]) * st.traj.T, abs=1e-12)
+    assert st.traj.Ts == pytest.approx(float(P["step_horizontal_start_share"]) * st.traj.T, abs=1e-12)
+    st.hold_swing(st.t_lift + 0.06, feet["left"][0])
+    assert st.traj.Th == pytest.approx(float(P["walk_swing_horizontal_share"]) * st.traj.T, abs=1e-12)
+    assert float(P["walk_swing_horizontal_share"]) > float(P["step_horizontal_share"])
+    # a catch step keeps its own
+    wk.active = False
+    st.begin_swing(3.0, "left", feet["left"][0], np.array([0.3, 0.085]), 0.0)
+    assert st.traj.Th == pytest.approx(float(P["step_horizontal_share"]) * st.traj.T, abs=1e-12)
+    st.hold_swing(3.02, feet["left"][0])
+    assert st.traj.Th == pytest.approx(float(P["step_horizontal_share"]) * st.traj.T, abs=1e-12)
+
+
+def test_a_catch_steps_height_goal_is_still_only_led_down():
+    # zero command: nothing of the vault applies (the stepper is put into a catch step's swing by hand). A guard of what is
+    # there: it passes before and after pass 4
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    st = c.stepper
+    feet = {s: (*c.robot.sole_frame(s), c.robot.sole_half(s)) for s in ("right", "left")}
+    st.begin_unload(0.002, "left")
+    st.begin_swing(0.002, "left", feet["left"][0], feet["right"][0][:2] + np.array([0.3, 0.17]), c.ref["floor_z"])
+    o = _obs(su, 0.004)
+    o["foot_force"]["left"] = np.zeros(3)
+    c.act(o)
+    assert not st.walking() and st.state == "swing"
+    z0 = c.ref["hip_z"]
+    assert c.last["hip_goal"] <= z0
+    c.height.z, c.height.v = -0.05, 0.0
+    o = _obs(su, 0.006)
+    o["foot_force"]["left"] = np.zeros(3)
+    c.act(o)
+    assert c.height.z <= -0.05 and c.height.v <= 0.0            # never led back up while stepping
+
+
+def test_a_walking_steps_foot_lifts_off_its_ball_its_heel_is_not_brought_down_in_the_unload():
+    # the first build of pass 4 (seed 0): with the hips on the stance leg's arc the trailing leg is at full stretch on its ball
+    # (heel up 16 to 29 deg) when the 30 ms unload begins; the heel-down row (an equality of the QP) can then only be met by
+    # dropping the hips: planned vertical acceleration -4.2 and -5.1 m/s^2, the floor's force 0.6 of her weight with 0.18 of
+    # it still on the leaving foot against 0.01 planned, and the capture point jumped 9 and 13 mm sideways at each lift-off
+    # (one foot's sideways authority is about 10 mm): she fell sideways on the fourth step
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    st = c.stepper
+    st.begin_unload(0.002, "left")
+    c.toe = {"right": False, "left": True}
+    assert not st.walking() and c._heel_down("left")            # a catch step: as before
+    c.walker.active, c.walker.v = True, 0.5
+    assert st.walking() and not c._heel_down("left")
+    assert not c._heel_down("right")
+
+
+def test_the_vaults_parameters_are_the_same_in_the_three_scenarios():
+    for scn in ("stand", "step"):
+        q = proto.load_scenario(scn)["params"]
+        for k in ("walk_vault_start_drop_m", "walk_vault_ramp_s", "walk_swing_horizontal_share"):
+            assert q[k] == P[k], (scn, k)
+
+
 @pytest.mark.slow
 def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
     # M3 pass 3: the stop window was 1.0 s. A stop is the step under way and one closing step, at most two of the plan's steps

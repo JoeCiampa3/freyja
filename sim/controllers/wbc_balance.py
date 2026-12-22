@@ -133,6 +133,16 @@ def hip_height_cap(hips_xy, ankles, reach_m) -> float:
     return out
 
 
+def vault_height(arc_now, since_start_s, start_drop_m, ramp_s) -> float:
+    """M3 pass 4: the hips' height (world z) in a walking step's single support. The hips vault over the stance leg: arc_now,
+    the height that leg gives over its foot at the privileged knee angle with the hips where they are. A walk begins
+    start_drop_m under that arc (the bent-knee walk of pass 3) and the drop fades linearly over the walk's first ramp_s seconds
+    (since_start_s: how long she has walked)."""
+    T = float(ramp_s)
+    left = 1.0 - min(1.0, max(0.0, float(since_start_s) / T)) if T > 0.0 else 0.0
+    return float(arc_now) - float(start_drop_m) * left
+
+
 class HeightOffset:
     """A smooth offset of the centre-of-mass height target toward a goal (m, at most 0): a critically damped second-order
     follower (natural frequency omega_per_s) whose acceleration is bounded by acc_mps2 both ways, so the reference is continuous

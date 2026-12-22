@@ -173,6 +173,9 @@ params:
   walk_unload_s: 0.03
   walk_trail_cop_share: 1.0
   walk_preswing: false
+  walk_vault_start_drop_m: 0.02
+  walk_vault_ramp_s: 8.0
+  walk_swing_horizontal_share: 0.95
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

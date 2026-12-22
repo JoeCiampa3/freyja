@@ -648,7 +648,7 @@ class Stepper:
         end = np.array([target_xy[0], target_xy[1], float(floor_z) - float(p["step_touchdown_depth_m"])])
         self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
-                                    clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
+                                    clearance_m=float(p["step_clearance_m"]), horizontal_share=self._horizontal_share(),
                                     horizontal_start_share=float(p["step_horizontal_start_share"]),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
         self.state, self.swing, self.t_phase = "swing", side, float(t)
@@ -670,10 +670,16 @@ class Stepper:
             # 0.48 to 0.61 s after lift-off against the plan's 0.503, cadence 71 /min against 79, seed 0)
             self.T_swing = max(self.T_swing - (float(t) - self.t_lift), float(p["step_swing_s"]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
-                                    clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
+                                    clearance_m=float(p["step_clearance_m"]), horizontal_share=self._horizontal_share(),
                                     horizontal_start_share=float(p["step_horizontal_start_share"]),
                                     lift_acc_mps2=float(p["step_lift_acc_mps2"]), touchdown_speed_mps=float(p["step_touchdown_speed_mps"]))
         self.t_phase = float(t)
+
+    def _horizontal_share(self) -> float:
+        """The share of the swing at which the foot's horizontal motion ends: step_horizontal_share, a walking step's
+        walk_swing_horizontal_share (M3 pass 4: what the bent toe's hold takes out of a walking swing, 110 to 126 ms of 0.5 s,
+        is taken from the horizontal motion, and the swing leg's reaction to that motion drives the capture point)."""
+        return float(self.p["walk_swing_horizontal_share"] if self.walking() else self.p["step_horizontal_share"])
 
     def _swing_time(self, distance_m) -> float:
         """swing_duration, and while walking at least the walk's single support (M3 pass 1)."""
