@@ -1,0 +1,50 @@
+# Memo 145b: Opus bench rig, version 2
+
+STATE: not run. Side branch (`claude/project-thread-n36n2e`); neither `fy state` nor `fy test` was run on it, and CONVENTIONS has no row for `cad/spine_bench_opus/`. Both are due before any merge.
+
+## Decision summary
+
+- Joe reviewed version 1 on 2026-12-22 and asked for a version 2 in a separate Fusion file. It fixes every fault from that review that the bench can fix. Version 1 and Joe's model are unchanged.
+- The side stop straps no longer block forward bend: it stops at 12.75 deg (version 1: 6.72; range 12.74).
+- Two forward straps at +/-15 mm replace the midline one. They resist up to about 21 N m of side roll. The cost: 11.7 deg forward when also bent fully sideways.
+- Every bolt in our own aluminium parts sits at 1.5 d or more from an edge (version 1: 0.5 d at worst by the same check).
+- Each vertebra is one print with the canal filled; under 0.7 % of its surface is thinner than 2 mm (version 1: 4.7 and 5.9 %).
+- Every cable end and strap lands on a flat 10 mm aluminium frame plate. Hand estimate at the forward stop: 136 MPa, against about 276 MPa yield for 6061-T6.
+- Nothing here changes `l45_layout.json`. **Its side strap anchors still carry the fault**, and any other build that uses them will stop at 6.7 deg.
+- What would change this: memo 144's cable positions, if Joe accepts them. The outlines in `design_v2.py` then need adjusting before a rebuild.
+
+![The whole rig](memo145-assets/v2-whole.png)
+![The joint from behind](memo145-assets/v2-joint.png)
+
+## Checks
+
+`review_checks.py` was written first and fails on version 1 in all three parts; version 2 passes.
+
+| Check | Version 1 | Version 2 | Rule |
+|---|---|---|---|
+| Pure forward bend before a strap is taut | 6.72 deg | 12.75 deg | 12.74 deg range |
+| Side limit at 0 / 6 / 11 deg forward | 4.31 / 0.45 / 0 deg | 4.31 / 4.42 / 4.70 deg | 4.3 deg, 0.3 deg early allowed |
+| Least bolt edge distance | 0.50 d | 1.5 d | 1.5 d |
+| L4 / L5 print surface under 2 mm | 4.67 / 5.89 % | 0.62 / 0.52 % | under 1 % |
+
+`check.py` now draws the straps between their seats in every pose. Over 23 poses nothing touches except the spinous pads at the back stop, which is their job. Least clearances over the range: L4 to L5 print 1.87 mm at the seven poses measured (version 1: 0.69), stop fin to its slot 0.89 mm, cup plate to dome plate 0.19 mm.
+
+## What changed
+
+- **Frame plates.** One flat plate a vertebra, parallel to the pivot plates as on Joe's bench. Bushes, straps, stop parts, tower and riser all bolt to or seat in them.
+- **Clamping.** Four M3 screws run from each pivot plate through the print into the frame plate, so the centre tube is clamped metal to metal.
+- **Back stop.** A 4 mm fin under L4 meets a pad in a slotted aluminium block on L5; the block also carries L5's two back cable mouths.
+- **Lever.** A cross-shaped hub with four 20 x 40 extrusions, after Joe's rig.
+- Both front cable mouths use the layout's larger setback (5.25 mm).
+
+## Still weak
+
+- The frame plates are 10 mm. In the column the next joint leaves 5 mm, so this load path suits the bench and is not yet a design for the robot.
+- The side straps sit 46 mm out from the centre, outside the bone shape. The prints look less like bone than version 1's.
+- Stresses are beam formulas on the plate sections with holes; no stress concentration, no FEA. The print itself was not re-estimated.
+- The cup still thins to about 0.02 mm at the back of its mouth. The load cell reads the squeeze in phase A only.
+- Load cell, disc springs, extrusions, screws and cable fittings are generic envelopes.
+
+## Tolerances chosen
+
+1.5 d is the low end of the usual rule Joe named. The 2 mm wall and 1 % share were set before version 2 was built: about five 0.4 mm print lines, with room for edges and screw tips. The 0.3 deg strap allowance is record 0056's stop tolerance. None was changed to pass.
