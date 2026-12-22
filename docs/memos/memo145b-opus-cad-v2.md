@@ -11,6 +11,7 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`); neither `fy state`
 - Each vertebra is one print with the canal filled; under 0.7 % of its surface is thinner than 2 mm (version 1: 4.7 and 5.9 %).
 - Every cable end and strap lands on a flat 10 mm aluminium frame plate. Hand estimate at the forward stop: 136 MPa, against about 276 MPa yield for 6061-T6.
 - Nothing here changes `l45_layout.json`. **Its side strap anchors still carry the fault**, and any other build that uses them will stop at 6.7 deg.
+- **Two findings go beyond this model:** the bench cannot reach its stops on locked cables, and each left and right cable pair needs something to balance it in side bend. See "Findings on the test plan and the drive".
 - What would change this: memo 144's cable positions, if Joe accepts them. The outlines in `design_v2.py` then need adjusting before a rebuild.
 
 ![The whole rig](memo145-assets/v2-whole.png)
@@ -28,6 +29,14 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`); neither `fy state`
 | L4 / L5 print surface under 2 mm | 4.67 / 5.89 % | 0.62 / 0.52 % | under 1 % |
 
 `check.py` now draws the straps between their seats in every pose. Over 23 poses nothing touches except the spinous pads at the back stop, which is their job. Least clearances over the range: L4 to L5 print 1.91 mm at the seven poses measured (version 1: 0.69), stop fin to its slot 0.89 mm, cup plate to dome plate 0.19 mm.
+
+## Findings on the test plan and the drive
+
+Found while answering Joe's question about the unequal back and front levers (`locked_cables.py`).
+
+1. **The bench cannot bend far on locked cables.** Record 0056 tightens six cables against fixed adjusters. Bending forward, a back cable reaches its 8336 N breaking load at 0.73 deg (1.0 deg at 0.7 x the rope modulus); back 1.88 deg, side 1.57 deg. So B3 (drive to each stop, 100 times) and C1 (+/-3 deg on the cables at preload) cannot run as written. The unequal levers are not the cause: any locked pair does this. Phase A, on the centre tie, is unaffected. The likely fix is a hand-turned stepped pulley (0.57) on the fixture that lets one pair out as it takes the other in.
+2. **Side bend sets the left and right cable of a pair against each other.** At 4.3 deg one back cable needs 0.67 mm more and the other 0.68 mm less; the front pair the same. On one pulley they would fight, and it adds up over the levels. A balance bar or a loop over an idler would share the load. A text search of the round 3 spec, the drive report (memo 137) and the construction report (memo 144) found none. Memo 144's wider back pair (13 mm) would raise it to about 1 mm.
+3. Forward bend alone is matched: back 10.77 mm out, front 6.20 mm in, 0.06 mm from the 0.57 pulley at worst.
 
 ## What changed
 
