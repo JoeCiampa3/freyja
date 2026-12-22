@@ -91,6 +91,11 @@ KINDS = {
                "what": "8 mm plain (flangeless) bush in a plate ear with 1.0 mm of aluminium round it [design]; between the ears the 6 mm liner on the cable"},
     "liner40": {"r_end": 4.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 3.0, "cable_d": 4.0,
                 "what": "no bush: the 6 mm PTFE liner in a radiused 6 mm bore of the plate ear, 1.0 mm of aluminium round it [design]; liner pressure not checked"},
+    # After review 2: the same three with the ear left round on the canal side (the canal wall is measured from the ear's outer face, not
+    # from the bush). The three above assume the ear is trimmed flat towards the canal so that only the bush's own 1.0 mm rule applies.
+    "bush55r": {"r_end": 5.5, "r_mid": 3.0, "ear": 6.0, "r_metal": 5.5, "cable_d": 4.0, "what": "bush55 with a round ear: canal measured from the ear's outer face"},
+    "bush50r": {"r_end": 5.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 5.0, "cable_d": 4.0, "what": "bush50 with a round ear: canal measured from the ear's outer face"},
+    "liner40r": {"r_end": 4.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 4.0, "cable_d": 4.0, "what": "liner40 with a round ear: canal measured from the ear's outer face"},
 }
 
 _C: dict = {}
