@@ -1,6 +1,6 @@
 # Memo 146: the six open audit calls
 
-STATE: base ce6915693895 | brief architecture sha256:1b95d98f2eda, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests 4357/4439 | dirty no
+STATE: base 140e3636636d | brief architecture sha256:1b95d98f2eda, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests 4376/4460 | dirty no
 
 ## Decision summary
 
@@ -12,7 +12,7 @@ STATE: base ce6915693895 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 - **Memos 131 and 134.** Memo 131's summary now shows in the app, and memo 134 no longer holds folder paths from your PC.
 - **The "Current Ariadne brief" line** is unchanged, as agreed, until you pick the next brief.
 - **Audits 3, 4 and 5** are added to `docs/audits/`, word for word.
-- **Tests.** 4357 passed and 2 failed: the known top-bar width test, which fails only on the cloud's fonts.
+- **Tests.** 4376 passed and 2 failed: the known top-bar width test, which fails only on the cloud's fonts.
 - **Decisions for you:** none.
 - **What would change this.** If you want a merged research folder to be editable after all, the rule has to change again before anyone edits one.
 
