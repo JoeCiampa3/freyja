@@ -1,6 +1,6 @@
 # Memo 136: Harmonia places real parts, and no whole body fits yet
 
-@@STATE@@
+STATE: base b30bd2a851de | brief architecture sha256:1b95d98f2eda, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests not run | dirty no
 
 ## Decision summary
 
