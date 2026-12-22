@@ -13,6 +13,14 @@ import numpy as np
 SIDES = ("right", "left")
 
 
+def centroidal_angular_momentum(mj, model, data, body) -> np.ndarray:
+    """The angular momentum (3,), kg m^2 / s, world axes, of `body` and everything below it in the tree about that subtree's own
+    centre of mass (M3 pass 5), at the state in `data`: its positions and velocities as mj_kinematics, mj_comPos and mj_comVel
+    leave them (Robot.update)."""
+    mj.mj_subtreeVel(model, data)
+    return data.subtree_angmom[body].copy()
+
+
 class Robot:
     """The model and one state. update(qpos, qvel) recomputes everything the controller reads; the rest are queries on it."""
 
@@ -84,6 +92,10 @@ class Robot:
     # ------------------------------------------------------------------ queries
     def com(self) -> np.ndarray:
         return self.d.subtree_com[self.root].copy()
+
+    def angular_momentum(self) -> np.ndarray:
+        """The whole body's angular momentum about its centre of mass (3,), world axes (centroidal_angular_momentum)."""
+        return centroidal_angular_momentum(self.mj, self.m, self.d, self.root)
 
     def jac_com(self) -> np.ndarray:
         j = np.zeros((3, self.nv))

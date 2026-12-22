@@ -391,6 +391,9 @@ class Stepper:
         # M3 pass 1: the walk's planner (wbc_walk.Walker), set by the controller. While it is active it decides when to step and
         # with which foot (step_due), where to land (landing) and how long the swing takes (swing_s); inactive, nothing changes
         self.planner = None
+        # M3 pass 5: what the body's angular momentum adds to the capture point (2,) (wbc_balance.angular_momentum_shift), set
+        # by the controller each update while she walks, else None. Only a walking step's landing reads it (predict_target)
+        self.spin = None
 
     def walking(self) -> bool:
         return self.planner is not None and bool(self.planner.active)
@@ -483,7 +486,8 @@ class Stepper:
             # M3 pass 3: the plan is given the true sole centres (a rolling foot's `feet` entry is its toe strip)
             centres = {s: self._centre(s, feet)[:2] for s in SIDES}
             self.held = False
-            return self.planner.landing(t, self, xi, omega, centres, _heading2(R))
+            # M3 pass 5: with the body's angular momentum (spin), which a catch step's prediction below never reads
+            return self.planner.landing(t, self, xi, omega, centres, _heading2(R), spin=self.spin)
         hull = self.hull_of(feet_points(feet, (st,), margin_m))
         cop = self.clip_to(np.asarray(xi, dtype=float)[:2], hull)
         T = self._remaining_s(t) if self.state in ("unload", "swing") else self.unload_s() + float(self.p["step_swing_s"])

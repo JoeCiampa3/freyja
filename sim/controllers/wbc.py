@@ -641,6 +641,10 @@ class Controller:
         if st.planner is not None:
             # M3 pass 1: the walk's reference path and start/stop (nothing happens while the command is zero)
             st.planner.update(t, obs.get("command"), st, frames, ref["com"][:2])
+        # M3 pass 5: while she walks, what the body's angular momentum adds to the capture point, once per control step, for the
+        # walking step's landing (wbc_walk.Walker.landing); with a zero command nothing is computed
+        st.spin = (wbc_balance.angular_momentum_shift(r.angular_momentum(), r.mass, com[2] - ref["floor_z"], w)
+                   if st.walking() else None)
         st.update(t, xi, w, feet, fz_st, ref["floor_z"], margin, com_speed=float(np.linalg.norm(vcom[:2])), com_xy=com[:2])
         if st.state == "swing":
             if self.toe[st.swing]:

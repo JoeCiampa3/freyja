@@ -38,6 +38,18 @@ Every control step while walking:
      ahead of its centre (_trail; the foot rolls on its toe), and the plan after a touchdown (_after_touchdown) is the one
      the landing law solved for (start_after_touchdown), built from the feet's sole centres: the reference no longer jumps at
      lift-off, and at touchdown only by the error of the predicted capture point.
+  5c. M3 pass 5, the capture point predicted at the touchdown (landing). Sideways it is still item 5's pendulum on the stance
+     foot's centre. Along the heading that prediction was at its worst where the landing spot is frozen (a1ebee7, seed 0, 18
+     steps: +59 mm at 0.5 m/s, the foot landed 96 mm ahead of the capture point for the law's 65 and 29 ms late), for two reasons
+     that cancel at 0.3 m/s (+10 mm) and not at 0.5. (a) The swing leg's angular momentum about the centre of mass comes back
+     through the floor when the leg brakes (-82 mm of capture point from the freeze to the touchdown at 0.5 m/s, -53 at 0.3): the
+     present capture point is taken with walk_spin_share of what the body's angular momentum adds to it
+     (wbc_balance.angular_momentum_shift, given by the controller as `spin`). (b) The stance foot's centre of pressure does not
+     stay at its centre: the balance law moves it against the capture point's error (+26 mm at 0.5 m/s, +44 at 0.3). So the
+     prediction is the plan's own capture point at the touchdown plus the present error against the reference carried there by
+     the law's closed loop (law_carried_error: decaying at dcm_gain_per_s while the law's centre of pressure is inside the sole
+     less dcm_cop_margin_m, a pendulum's about the sole's limit beyond). A catch step's prediction is untouched
+     (wbc_step.Stepper.predict_target).
   6. Start: the first plan begins with a weight shift (walk_start_shift_s) from the stand point to the first stance foot.
      Stop: when the command is zero at a step's decision, one more step lands beside the stance foot on the line, the plan
      ends between the feet, and at its touchdown the walk hands back to the standing controller.
@@ -82,6 +94,24 @@ def dcm_start(segs, xi_end, w) -> np.ndarray:
         drift = (b - a) / (w * D)
         xi = a + drift + (xi - b - drift) * math.exp(-w * D)
     return xi
+
+
+def law_carried_error(e, w, T, k, lim) -> float:
+    """The capture point's error against its reference (m, along one axis) after T seconds of the balance law's own closed loop
+    (M3 pass 5), from the error e now. The reference moves by the plan about the plan's centre of pressure p_ref
+    (xi_ref' = w (xi_ref - p_ref)); the law asks the centre of pressure p_ref + (1 + k / w) e (wbc_balance.DCMBalance with the
+    reference's rate fed forward), and the sole gives it within lim of p_ref. So e' = -k e while |e| <= lim / (1 + k / w) (the
+    law's gain k), and e' = w (e -+ lim) on the limit: an error under lim falls to lim / (1 + k / w) and decays from there; one
+    over lim runs away from the limit as a pendulum's."""
+    e, w, T, k, lim = float(e), float(w), max(0.0, float(T)), float(k), max(0.0, float(lim))
+    sat = lim / (1.0 + k / w)                  # the error at which the law's centre of pressure reaches the sole's limit
+    if abs(e) > sat:
+        s = math.copysign(lim, e)
+        t_sat = math.inf if abs(e) >= lim else math.log((lim - sat) / (lim - abs(e))) / w     # when it comes off the limit
+        if T <= t_sat:
+            return s + (e - s) * math.exp(w * T)
+        e, T = math.copysign(sat, e), T - t_sat
+    return e * math.exp(-k * T)
 
 
 class Walker:
@@ -264,14 +294,25 @@ class Walker:
         self.last = {"xi_ref": xi, "xi_ref_vel": vel, "p_ref": p_now, "next": nxt}
         return xi, vel
 
-    def landing(self, t, stepper, xi, w, centres, stance_R2) -> np.ndarray:
-        """The swing foot's landing spot (sole centre, world xy): module docstring, item 5, clipped to the Stepper's reach box."""
+    def landing(self, t, stepper, xi, w, centres, stance_R2, spin=None) -> np.ndarray:
+        """The swing foot's landing spot (sole centre, world xy): module docstring, items 5 and 5c, clipped to the Stepper's reach
+        box. spin: what the body's angular momentum adds to the capture point (2,), or None (nothing)."""
         segs, end, nxt, i_td = self._plan(t, stepper, centres)
         xi_td_plan = dcm_start(segs[i_td + 1:], end, w)
         stance = stepper.stance()
         r0 = np.asarray(centres[stance], dtype=float)[:2]
         T_rem = sum(float(s[2]) for s in segs[:i_td + 1])
-        xi_td = r0 + (np.asarray(xi, dtype=float)[:2] - r0) * math.exp(w * T_rem)
+        xi = np.asarray(xi, dtype=float)[:2]
+        xi_td = r0 + (xi - r0) * math.exp(w * T_rem)
+        # M3 pass 5 (item 5c): along the heading the pendulum's value is replaced by the plan's own capture point at the touchdown
+        # plus the present error against the reference as the balance law will leave it. The reference now is the plan's value
+        # at the touchdown run back to now (the stance foot's centre holds the plan's centre of pressure until then)
+        _, f, _ = self._frame()
+        now = xi if spin is None else xi + float(self.p["walk_spin_share"]) * np.asarray(spin, dtype=float)[:2]
+        xi_ref = dcm_start(segs[:i_td + 1], xi_td_plan, w)
+        e_td = law_carried_error(float(np.dot(now - xi_ref, f)), w, T_rem, float(self.p["dcm_gain_per_s"]),
+                                 float(self.ball_m) - float(self.p["dcm_cop_margin_m"]))
+        xi_td = xi_td + (float(np.dot(xi_td_plan - xi_td, f)) + e_td) * f
         law = str(self.p.get("walk_landing", "mixed"))
         if self.closing or self.v <= 0.0 or law == "consistent":
             # the last step: the plan's own offset (its capture point ends between the feet side by side)

@@ -202,6 +202,84 @@ def test_a_short_sideways_shove_is_recovered_without_a_step():
     assert f["recover_position"]["value"] < 20.0 and f["cop_margin"]["value"] >= 5.0
 
 
+# ------------------------------------------------------------------------------ M3 pass 5: the whole body's angular momentum
+
+def _angmom(xml, qvel, quat=None):
+    """wbc_model.centroidal_angular_momentum of a hand-made model's first body at the given velocities, the state prepared as
+    Robot.update prepares it."""
+    import mujoco as mj
+    fresh()
+    wm = sys.modules["freyja_controller_wbc_model"]
+    m = mj.MjModel.from_xml_string(xml)
+    d = mj.MjData(m)
+    if quat is not None:
+        d.qpos[3:7] = quat
+    d.qvel[:] = qvel
+    mj.mj_kinematics(m, d)
+    mj.mj_comPos(m, d)
+    mj.mj_comVel(m, d)
+    return wm.centroidal_angular_momentum(mj, m, d, 1), m, d
+
+
+BOX = '<geom type="box" size="0.1 0.2 0.3" mass="2"/>'
+BOX_I = np.array([2 * (0.2 ** 2 + 0.3 ** 2) / 3, 2 * (0.1 ** 2 + 0.3 ** 2) / 3, 2 * (0.1 ** 2 + 0.2 ** 2) / 3])   # m (b^2 + c^2) / 3
+
+
+def test_a_rigid_body_spinning_about_its_centre_of_mass_has_the_angular_momentum_i_omega_whatever_its_linear_velocity():
+    xml = f'<mujoco><worldbody><body pos="0 0 1"><freejoint/>{BOX}</body></worldbody></mujoco>'
+    om = np.array([0.4, -1.5, 0.9])
+    for v in ((0.0, 0.0, 0.0), (1.2, -0.3, 0.5)):
+        L, _, _ = _angmom(xml, [*v, *om])
+        assert np.allclose(L, BOX_I * om, atol=1e-12), v
+    # turned a quarter turn about z (the body's x axis along the world's y): the free joint's angular velocity is in the body's
+    # frame, so a spin about the body's x axis is one about the world's y, with the body's x inertia
+    L, _, _ = _angmom(xml, [0.0, 0.0, 0.0, 2.0, 0.0, 0.0], quat=[math.sqrt(0.5), 0.0, 0.0, math.sqrt(0.5)])
+    assert np.allclose(L, [0.0, BOX_I[0] * 2.0, 0.0], atol=1e-12)
+
+
+def test_a_trunk_and_a_leg_swinging_against_each_other_have_zero_net_angular_momentum():
+    # a trunk (free) and a leg on a pitch hinge at the trunk's centre of mass, the leg's own centre of mass h below the hinge.
+    # About the pair's centre of mass: L_y = I_trunk w_trunk + (I_leg + mu h^2) w_leg, mu = m_t m_l / (m_t + m_l) (the two
+    # centres of mass circle each other at the leg's rate). The leg swings at w_leg; the trunk's counter-rotation that cancels it
+    h, m_t, m_l = 0.4, 2.0, 0.5
+    I_leg = 0.5 * (0.03 ** 2 + 0.2 ** 2) / 3
+    xml = (f'<mujoco><worldbody><body pos="0 0 1"><freejoint/>{BOX}'
+           f'<body pos="0 0 0"><joint type="hinge" axis="0 1 0"/><geom type="box" size="0.03 0.03 0.2" pos="0 0 -{h}" mass="{m_l}"/></body>'
+           '</body></worldbody></mujoco>')
+    mu = m_t * m_l / (m_t + m_l)
+    w_leg = 3.0
+    w_trunk = -w_leg * (I_leg + mu * h * h) / BOX_I[1]
+    for v in ((0.0, 0.0, 0.0), (0.8, 0.1, -0.2)):
+        L, _, _ = _angmom(xml, [*v, 0.0, w_trunk, 0.0, w_leg - w_trunk])
+        assert np.allclose(L, 0.0, atol=1e-12), (v, L)
+    # the leg alone swinging under a trunk that does not turn: its own spin plus the pair's orbit
+    L, _, _ = _angmom(xml, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, w_leg])
+    assert np.allclose(L, [0.0, (I_leg + mu * h * h) * w_leg, 0.0], atol=1e-12)
+
+
+def test_the_robots_angular_momentum_is_zero_at_rest_and_that_of_its_whole_tree_when_it_moves():
+    su, mod, info = setup_and_reset()
+    mod.act(obs_of(su))
+    r = mod.controller().robot
+    r.update(su.data.qpos.copy(), np.zeros(r.nv))                 # (the setup's own state carries the seed's small velocities)
+    assert np.allclose(r.angular_momentum(), 0.0, atol=1e-12)
+    # every body turning with the pelvis about the vertical through the centre of mass at 1 rad/s (the joints still): the
+    # whole tree's vertical inertia about its centre of mass, independent of MuJoCo's own sum
+    qv = np.zeros(r.nv)
+    qv[5] = 1.0                                                   # the free joint's angular velocity about the pelvis's z
+    R = r.body_rot(r.root)
+    qv[:3] = np.cross(R[:, 2], r.body_pos(r.root) - r.com())      # ... about the axis through the whole body's centre of mass
+    r.update(su.data.qpos.copy(), qv)
+    axis, c = R[:, 2], r.com()
+    Izz = 0.0
+    for b in range(1, r.m.nbody):
+        Rb = r.d.ximat[b].reshape(3, 3)
+        d = r.d.xipos[b] - c
+        Izz += float(axis @ Rb @ np.diag(r.m.body_inertia[b]) @ Rb.T @ axis) + float(r.m.body_mass[b]) * float(d @ d - (d @ axis) ** 2)
+    L = r.angular_momentum()
+    assert float(L @ axis) == pytest.approx(Izz, rel=1e-9) and Izz > 0.5
+
+
 # ------------------------------------------------------------------------------ the recordings' frame choice (protorecord.py)
 
 def test_a_shove_cases_strip_takes_its_frames_around_the_shove_and_a_quiet_run_spaces_them_evenly():

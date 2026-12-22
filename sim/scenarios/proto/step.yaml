@@ -223,6 +223,22 @@ params:
                                      # stop (seed 0, the smooth follower's knee target); 0.95 kept after 3 seeds at both timesteps (the
                                      # numbers above). Neighbours, seed 0, both timesteps, both walked: 0.90 (0.5366, half 0.5389;
                                      # mid-stance knee 7.1 deg) and 1.0 (0.5355, 0.5361; 7.2 deg)
+  walk_spin_share: 0.7               # M3 pass 5: a walking step's capture point at touchdown is predicted along the heading as the plan's
+                                     # own value there plus the present error against the reference as the balance law's closed loop
+                                     # will leave it (wbc_walk.law_carried_error; no number of its own), the present capture point taken
+                                     # with this share of what the body's angular momentum adds to it (wbc_balance.angular_momentum_shift:
+                                     # the swing leg's angular momentum, handed back through the floor when the leg brakes). Measured at
+                                     # the freeze, mm (a1ebee7, seed 0): the old pendulum prediction +59 at 0.5 m/s and +10 at 0.3 m/s;
+                                     # with the whole term (share 1) -10 and -6 in its own loop and she walked 0.2764 m/s at 0.3 (-7.9 %):
+                                     # at 0.5 m/s the leg's reaction goes into the capture point, at 0.3 m/s the stance foot's centre
+                                     # of pressure supplies most of it (the share that ends in the capture point, measured: 0.74 at
+                                     # 0.5 m/s, 0.60 at 0.3, 0.38 at 0.25). BY TRIAL, one value for all speeds. 0.7 at 0.5 m/s over 10 m,
+                                     # seeds 0 / 1 / 2: 0.5179 / 0.5189 / 0.5177 m/s, half the timestep 0.5187 / 0.5196 / 0.5186 (swing
+                                     # 505 to 506 ms for the plan's 502.5, the foot 57.5 to 58.5 mm ahead of the capture point for the
+                                     # law's 59.2 to 60.0, steps 0.395 to 0.398 m, the prediction at the freeze within 1.1 mm); at
+                                     # 0.3 m/s over 6 m, seed 0: 0.2830, half 0.2830 (prediction -2.6 mm). Neighbours, seed 0, 0.5 m/s /
+                                     # 0.3 m/s (half the timestep), all walked: 0.6: 0.5195 / 0.2843 (0.5203 / 0.2842); 0.8: 0.5160 /
+                                     # 0.2809 (0.5169 / 0.2809); 1.0, frozen timestep only: 0.5099 / 0.2764
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

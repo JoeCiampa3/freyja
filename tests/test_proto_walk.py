@@ -309,10 +309,13 @@ def test_the_reference_does_not_jump_at_the_unload_or_at_lift_off():
         assert np.linalg.norm(r1 - r0 - 0.5 * (v0 + v1) * dt) < 2e-4, (t1, s0, s1)
 
 
-@pytest.mark.parametrize("ahead, lo, hi", [(-0.10, 0.03, 0.095), (-0.05, 0.15, 0.25), (0.0, 0.378, 0.382), (0.005, 0.385, 0.405)])
+@pytest.mark.parametrize("ahead, lo, hi", [(-0.14, 0.03, 0.095), (-0.09, 0.15, 0.25), (0.0, 0.378, 0.382), (0.02, 0.385, 0.405)])
 def test_the_reference_does_not_jump_at_a_touchdown_on_the_landing_spot_for_a_step_of_any_length(ahead, lo, hi):
     # cf844e9, seed 0: the plan rebuilt at the touchdown started 66 to 123 mm behind where the old one ended (steps of 0.23 to
-    # 0.30 m against the planned 0.38); the landing spot and the rebuilt plan are now one computation along the heading
+    # 0.30 m against the planned 0.38); the landing spot and the rebuilt plan are now one computation along the heading.
+    # M3 pass 5 changed this test's capture-point offsets, not its step lengths: they were -0.10, -0.05, 0 and 0.005 m when the
+    # prediction grew an error by e^{w T} (2.3 here); with the law's own correction in the prediction (law_carried_error) the
+    # same four step lengths need -0.14, -0.09, 0 and 0.02 m
     wk, st, feet = _machine()
     shift, unload, swing = wk.phases()
     t = 1.0 + shift + unload + 0.5 * swing
@@ -356,6 +359,154 @@ def test_the_double_supports_weight_shift_starts_at_the_trailing_foots_ball():
     # and with walk_trail_cop_share 0 it is the sole centre
     wk0, st0, feet0 = _machine(walk_trail_cop_share=0.0)
     assert np.allclose(wk0._plan(1.0, st0, _centres(feet0))[0][0][0], _centres(feet0)["left"], atol=1e-12)
+
+
+# ------------------------------------------------------------------------------ M3 pass 5: a walking step's landing prediction
+
+def _law_integrated(e0, w, T, k, lim, n=20000):
+    """The balance law's closed loop on the capture point's error e against a reference that moves by the plan
+    (xi_ref' = w (xi_ref - p_ref)): the law asks the centre of pressure p_ref + (1 + k / w) e and the sole gives it within lim of
+    p_ref, so e' = w (e - clip((1 + k / w) e, -lim, lim)); by small midpoint steps (independent of the closed form under test)."""
+    f = lambda x: w * (x - min(lim, max(-lim, (1.0 + k / w) * x)))  # noqa: E731
+    e, h = float(e0), T / n
+    for _ in range(n):
+        e += h * f(e + 0.5 * h * f(e))
+    return e
+
+
+@pytest.mark.parametrize("T", [0.0, 0.05, 0.16, 0.5])
+@pytest.mark.parametrize("e0", [0.0, 0.01, -0.03, 0.047, 0.055, -0.065, 0.0699, 0.07, 0.08, -0.12])
+def test_the_error_carried_to_the_touchdown_is_the_balance_laws_own_closed_loop(e0, T):
+    m = ww()
+    w, k, lim = 3.3, 1.5, 0.07
+    got = m.law_carried_error(e0, w, T, k, lim)
+    assert got == pytest.approx(_law_integrated(e0, w, T, k, lim), abs=5e-6)
+    sign = math.copysign(1.0, e0)
+    if abs(e0) <= lim / (1.0 + k / w):
+        # the law's centre of pressure is inside the sole: the error decays at the law's gain
+        assert got == pytest.approx(e0 * math.exp(-k * T), abs=1e-12)
+    if abs(e0) >= lim:
+        # the capture point is beyond what the sole can hold: it runs away from the sole's limit as a pendulum
+        assert got == pytest.approx(sign * lim + (e0 - sign * lim) * math.exp(w * T), abs=1e-12)
+    # (0.055, 0.5 s: on the limit for 0.21 s, the error falls to 0.048 = lim / (1 + k / w), then decays at k)
+    assert abs(got) <= abs(e0) + 1e-12 or abs(e0) >= lim
+
+
+def _swing_case(yaw=0.0, **over):
+    """A walker mid-swing (the left foot swings, 0.3 s left) on a path turned by yaw, the feet turned with it. -> (walker,
+    stepper, centres, the plan's capture point now, the plan's at the touchdown, heading, its left normal)."""
+    w = 3.3
+    wk = _walker(**over)
+    wk.path = (0.0, 0.0, yaw)
+    f, n = np.array([math.cos(yaw), math.sin(yaw)]), np.array([-math.sin(yaw), math.cos(yaw)])
+    st = _FakeStepper("left", 0.3)
+    centres = {"right": 0.40 * f - 0.085 * n, "left": 0.05 * f + 0.085 * n}
+    segs, end, nxt, i_td = wk._plan(0.0, st, centres)
+    return wk, st, centres, ww().dcm_start(segs, end, w), ww().dcm_start(segs[i_td + 1:], end, w), f, n
+
+
+@pytest.mark.parametrize("yaw", [0.0, 0.4])
+def test_a_walking_steps_capture_point_at_touchdown_is_the_plans_plus_the_present_error_as_the_law_will_leave_it(yaw):
+    # M3 pass 5. Before: the pendulum on the stance foot's centre from the measured capture point, which grows an error by
+    # e^{w T} (2.7 here) as if the balance law did nothing for the rest of the swing. At 0.3 m/s the measured centre of pressure
+    # stood behind the foot's centre through the rest of the swing (the law's own correction): worth 43.6 mm at the touchdown
+    w, T = 3.3, 0.3
+    k, lim = float(P["dcm_gain_per_s"]), BALL - float(P["dcm_cop_margin_m"])
+    wk, st, centres, xi_plan, xi_td_plan, f, n = _swing_case(yaw)
+    r0 = centres["right"]
+    for along, side in ((0.0, 0.0), (0.02, 0.0), (-0.04, 0.01), (0.06, -0.01), (0.09, 0.0)):
+        xi = xi_plan + along * f + side * n
+        wk.landing(0.0, st, xi, w, centres, np.eye(2))
+        xi_td = np.array(wk.last["xi_td"])
+        # along the heading: the plan's capture point at the touchdown plus the error as the law's closed loop carries it there
+        assert float((xi_td - xi_td_plan) @ f) == pytest.approx(ww().law_carried_error(along, w, T, k, lim), abs=1e-12)
+        # sideways: the pendulum on the stance foot's centre, as before (measured error at the freeze: -1.0 mm)
+        assert float((xi_td - r0) @ n) == pytest.approx(float((xi - r0) @ n) * math.exp(w * T), abs=1e-12)
+    # 20 mm ahead of the plan mid-swing is 13 mm at the touchdown, not 54
+    wk.landing(0.0, st, xi_plan + 0.02 * f, w, centres, np.eye(2))
+    assert float((wk.last["xi_td"] - xi_td_plan) @ f) == pytest.approx(0.02 * math.exp(-k * T), abs=1e-12)
+
+
+@pytest.mark.parametrize("yaw", [0.0, 0.4])
+def test_the_bodys_angular_momentum_enters_a_walking_steps_prediction_along_the_heading_by_its_share(yaw):
+    # M3 pass 5, measured at a1ebee7 (seed 0, 18 steps): the swing leg's angular momentum about the centre of mass is handed
+    # back through the floor when the leg brakes, -82 mm of capture point between the freeze and the touchdown at 0.5 m/s; the
+    # whole-body prediction was 59 mm long at the freeze. `spin` is what that angular momentum adds to the capture point
+    # (wbc_balance.angular_momentum_shift); walk_spin_share of it is taken along the heading, none sideways
+    w, T = 3.3, 0.3
+    k, lim = float(P["dcm_gain_per_s"]), BALL - float(P["dcm_cop_margin_m"])
+    share = float(P["walk_spin_share"])
+    assert 0.0 < share <= 1.0
+    for scn in ("stand", "step"):
+        assert proto.load_scenario(scn)["params"]["walk_spin_share"] == P["walk_spin_share"]
+    wk, st, centres, xi_plan, xi_td_plan, f, n = _swing_case(yaw)
+    xi = xi_plan + 0.03 * f - 0.005 * n
+    wk.landing(0.0, st, xi, w, centres, np.eye(2))
+    plain = np.array(wk.last["xi_td"])
+    wk.landing(0.0, st, xi, w, centres, np.eye(2), spin=np.zeros(2))
+    assert np.allclose(wk.last["xi_td"], plain, atol=1e-15)
+    for s_along, s_side in ((-0.046, 0.0), (-0.02, 0.03), (0.012, -0.02)):
+        spin = s_along * f + s_side * n
+        spot = wk.landing(0.0, st, xi, w, centres, np.eye(2), spin=spin)
+        xi_td = np.array(wk.last["xi_td"])
+        assert float((xi_td - xi_td_plan) @ f) == pytest.approx(ww().law_carried_error(0.03 + share * s_along, w, T, k, lim), abs=1e-12)
+        assert float((xi_td - plain) @ n) == pytest.approx(0.0, abs=1e-12)
+        # and the foot follows the prediction along the heading (the along law), not sideways
+        wk.landing(0.0, st, xi, w, centres, np.eye(2))
+        assert float((spot - wk.last["landing"]) @ f) * s_along > 0.0
+        assert float((spot - wk.last["landing"]) @ n) == pytest.approx(0.0, abs=1e-9)
+    # with the share at zero the angular momentum is not used
+    wk0, st0, c0, xi_plan0, _, f0, _ = _swing_case(yaw, walk_spin_share=0.0)
+    a = wk0.landing(0.0, st0, xi_plan0 + 0.03 * f0, w, c0, np.eye(2))
+    b = wk0.landing(0.0, st0, xi_plan0 + 0.03 * f0, w, c0, np.eye(2), spin=-0.046 * f0)
+    assert np.allclose(a, b, atol=1e-15)
+
+
+def test_the_stepper_hands_a_walking_steps_landing_the_angular_momentum_term_and_a_catch_step_never_sees_it():
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    t = 1.0 + shift + unload + 0.5 * swing
+    rows = _walk_on(wk, st, feet, t)
+    assert st.state == "swing" and st.spin is None
+    margin = float(P["dcm_cop_margin_m"])
+    xi = rows[-1][2] + np.array([0.01, 0.0])
+    plain = st.predict_target(t, xi, OMEGA, feet, margin)
+    assert np.allclose(plain, wk.landing(t, st, xi, OMEGA, _centres(feet), np.eye(2)), atol=1e-15)
+    st.spin = np.array([-0.04, 0.0])
+    short = st.predict_target(t, xi, OMEGA, feet, margin)
+    assert np.allclose(short, wk.landing(t, st, xi, OMEGA, _centres(feet), np.eye(2), spin=st.spin), atol=1e-15)
+    assert short[0] < plain[0] - 0.01 and short[1] == pytest.approx(plain[1], abs=1e-9)
+    # a catch step (the walk over, the same foot in the air): its own prediction, whatever the term holds
+    wk.active = False
+    with_term = st.predict_target(t, xi, OMEGA, feet, margin)
+    st.spin = None
+    assert np.array_equal(with_term, st.predict_target(t, xi, OMEGA, feet, margin))
+
+
+def test_the_angular_momentums_shift_of_the_capture_point_is_what_the_floor_gives_back_when_it_stops_the_spin():
+    wbc()
+    wb = sys.modules["freyja_controller_wbc_balance"]
+    M, z, w = 50.0, 0.8, 3.5
+    # a body pitching forward (about +y, its top toward +x) with L_y = 2: the floor stops the spin with a horizontal impulse J at
+    # the height z below the centre of mass, J z = L_y, forward; the centre of mass gains J / M and the capture point J / (M w)
+    assert np.allclose(wb.angular_momentum_shift([0.0, 2.0, 0.0], M, z, w), [2.0 / (M * z * w), 0.0], atol=1e-15)
+    # rolling toward its left (about -x, its top toward +y): the same toward +y; a spin about the vertical does nothing
+    assert np.allclose(wb.angular_momentum_shift([-1.0, 0.0, 5.0], M, z, w), [0.0, 1.0 / (M * z * w)], atol=1e-15)
+
+
+def test_the_controller_gives_the_stepper_the_angular_momentum_term_only_while_she_walks():
+    su, c = _controller()
+    wb = sys.modules["freyja_controller_wbc_balance"]
+    c.act(_obs(su, 0.0))
+    assert c.stepper.spin is None                                  # a zero command: nothing is computed, nothing changes
+    c.act(_obs(su, 0.002, (0.1, 0.0, 0.0)))
+    assert c.walker.active
+    z = float(c.last["com"][2] - c.ref["floor_z"])
+    want = wb.angular_momentum_shift(c.robot.angular_momentum(), c.robot.mass, z, c.balance.omega(z))
+    assert np.allclose(c.stepper.spin, want, atol=1e-15) and float(np.linalg.norm(want)) > 0.0
+    # the command back at zero during the opening weight shift: the walk is off again, and so is the term
+    c.act(_obs(su, 0.004))
+    assert not c.walker.active and c.stepper.spin is None
 
 
 # ------------------------------------------------------------------------------ the controller: zero command, and a walk

@@ -143,6 +143,16 @@ def vault_height(arc_now, since_start_s, start_drop_m, ramp_s) -> float:
     return float(arc_now) - float(start_drop_m) * left
 
 
+def angular_momentum_shift(L, mass, com_height_m, omega) -> np.ndarray:
+    """What the body's angular momentum about its centre of mass L (3,), world axes, adds to the capture point (2,) (M3 pass 5).
+    About the centre of pressure the angular momentum is M z c' (the centre of mass's horizontal velocity c' at the height z)
+    plus L, and only gravity's moment changes it, whatever the joints do: E = c + (M z c' + L) / (M z w) = xi + (L_y, -L_x) /
+    (M z w) obeys E' = w (xi - p). A spin the floor takes back (a swing leg braking against a trunk that is held upright) comes
+    out as a horizontal force and so as capture point; the whole-body xi alone does not see it coming."""
+    L = np.asarray(L, dtype=float)
+    return np.array([L[1], -L[0]]) / (float(mass) * float(com_height_m) * float(omega))
+
+
 class HeightOffset:
     """A smooth offset of the centre-of-mass height target toward a goal (m, at most 0): a critically damped second-order
     follower (natural frequency omega_per_s) whose acceleration is bounded by acc_mps2 both ways, so the reference is continuous
