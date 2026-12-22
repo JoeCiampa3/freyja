@@ -8,6 +8,10 @@ blocked_by: [rm.v1-placement-brief]
 estimate_days: 2.0
 tags: ["region:torso", "phase:sim"]
 done_when:
-  type: manual
+  type: metric
+  record: bodyplan/derived/level1.json
+  pointer: /placed/segments
+  op: ">="
+  value: 1
 ---
-Manual until brief 2 names the run file; then the criterion becomes an artifact with its schema.
+Body plans brief 2, memo 136: the runs are `bodyplan/placements/pl.<hash>.json` (placement-run/1), the first the shank, checked against record 0016's own placement. Met when the board reads at least one segment with a run.

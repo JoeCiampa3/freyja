@@ -1,0 +1,1368 @@
+{
+ "binding": [
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.45,
+   "rule": "ribcage"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.94,
+   "rule": "ribcage"
+  }
+ ],
+ "converged": false,
+ "estimates": [],
+ "fixed": [
+  {
+   "centre_mm": [
+    -106.56,
+    -82.45,
+    -99.24
+   ],
+   "part": "back-fall-zone 1",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     51.7,
+     50.0
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -106.56,
+    82.45,
+    -99.24
+   ],
+   "part": "back-fall-zone 2",
+   "rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "half": [
+     14.5,
+     51.7,
+     50.0
+    ],
+    "type": "box"
+   }
+  },
+  {
+   "centre_mm": [
+    -26.11,
+    -152.92,
+    -77.63
+   ],
+   "part": "fall-sweep 1",
+   "rpy_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 79.1,
+    "radius": 28.55,
+    "type": "capsule"
+   }
+  },
+  {
+   "centre_mm": [
+    -26.11,
+    152.92,
+    -77.63
+   ],
+   "part": "fall-sweep 2",
+   "rpy_deg": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "shape": {
+    "length": 79.1,
+    "radius": 28.55,
+    "type": "capsule"
+   }
+  }
+ ],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.29fe97c3513b",
+ "inputs": {
+  "cage": "067b46ea7acb",
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "thorax",
+  "no_hardware": [
+   "breast",
+   "rib_cover"
+  ],
+  "rib_depth_mm": 8.0,
+  "shell_mm": 5.0,
+  "shoulder_plane_mm": 192.47,
+  "spine": "5dd61bc91157"
+ },
+ "margins": [
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.45,
+   "rule": "ribcage"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.94,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": -15.44,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.42,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-unit 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.31,
+   "rule": "ribcage"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.3,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.3,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-unit 1",
+   "asks_slack": true,
+   "b": "pitch-unit (left)",
+   "margin_mm": -15.26,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.24,
+   "rule": "ribcage"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "yaw-unit (left)",
+   "margin_mm": -15.22,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "yaw-unit (right)",
+   "margin_mm": -15.22,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.19,
+   "rule": "ribcage"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -15.17,
+   "rule": "ribcage"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -15.04,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": -14.8,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -14.8,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -14.75,
+   "rule": "skin"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "fall-sweep 2",
+   "margin_mm": -14.74,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "fall-sweep 1",
+   "margin_mm": -14.74,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": -14.72,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -14.71,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": -14.71,
+   "rule": "spine"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -14.7,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -14.7,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": true,
+   "b": "fall-sweep 1",
+   "margin_mm": -14.69,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -14.69,
+   "rule": "skin"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -14.68,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": true,
+   "b": "back-fall-zone 1",
+   "margin_mm": -14.63,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -14.47,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -14.27,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -14.17,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": true,
+   "b": "back-fall-zone 2",
+   "margin_mm": -13.88,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": -13.8,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -13.59,
+   "rule": "ribcage"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -13.48,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -13.16,
+   "rule": "spine"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -13.0,
+   "rule": "end planes"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -13.0,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": -12.39,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -12.39,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": -12.32,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": true,
+   "b": "fall-sweep 2",
+   "margin_mm": -12.18,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -11.99,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 1",
+   "margin_mm": -11.88,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": -11.7,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -11.42,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -11.36,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine-actuator 2",
+   "margin_mm": -11.02,
+   "rule": "part to part"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -10.94,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -10.62,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": -10.35,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": -9.8,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": -9.63,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t5",
+   "margin_mm": -9.55,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": -9.49,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": true,
+   "b": "pitch-unit (right)",
+   "margin_mm": -9.23,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -8.15,
+   "rule": "ribcage"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t3",
+   "margin_mm": -8.06,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-unit 1",
+   "asks_slack": true,
+   "b": "roll-unit (left)",
+   "margin_mm": -7.97,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -7.91,
+   "rule": "end planes"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -7.91,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t4",
+   "margin_mm": -7.61,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t3",
+   "margin_mm": -7.45,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": -7.43,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": -6.39,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": -6.3,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": -4.48,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -4.05,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": -3.82,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-unit 1",
+   "asks_slack": true,
+   "b": "yaw-unit (left)",
+   "margin_mm": -3.65,
+   "rule": "part to part"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -3.41,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -2.85,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -2.15,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -2.01,
+   "rule": "spine"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": "spine_t12",
+   "margin_mm": -1.66,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": -1.49,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine_t9",
+   "margin_mm": -1.11,
+   "rule": "spine"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -0.95,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine_l1",
+   "margin_mm": -0.92,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-unit 1",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -0.29,
+   "rule": "skin"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 0.06,
+   "rule": "spine"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 0.25,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 1.04,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": 1.35,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t10",
+   "margin_mm": 1.66,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": 2.06,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": 2.13,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-unit 3",
+   "asks_slack": true,
+   "b": "pitch-unit (left)",
+   "margin_mm": 2.96,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine_t8",
+   "margin_mm": 2.98,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": 3.31,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "back-fall-zone 2",
+   "margin_mm": 3.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "back-fall-zone 1",
+   "margin_mm": 3.67,
+   "rule": "part to part"
+  },
+  {
+   "a": "roll-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.76,
+   "rule": "skin"
+  },
+  {
+   "a": "roll-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.76,
+   "rule": "skin"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 4.95,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 5.05,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 2",
+   "asks_slack": true,
+   "b": "spine_t7",
+   "margin_mm": 5.17,
+   "rule": "spine"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 5.32,
+   "rule": "spine"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": 6.51,
+   "rule": "spine"
+  },
+  {
+   "a": "devkit",
+   "asks_slack": true,
+   "b": "spine_t11",
+   "margin_mm": 6.69,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": "spine_t2",
+   "margin_mm": 7.02,
+   "rule": "spine"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": "spine_t2",
+   "margin_mm": 7.02,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-unit 1",
+   "asks_slack": true,
+   "b": "devkit",
+   "margin_mm": 7.09,
+   "rule": "part to part"
+  },
+  {
+   "a": "spine-actuator 1",
+   "asks_slack": true,
+   "b": "spine_t6",
+   "margin_mm": 7.14,
+   "rule": "spine"
+  },
+  {
+   "a": "neck-unit 2",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": 7.42,
+   "rule": "end planes"
+  },
+  {
+   "a": "yaw-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 8.11,
+   "rule": "skin"
+  },
+  {
+   "a": "yaw-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 8.12,
+   "rule": "skin"
+  },
+  {
+   "a": "pitch-unit (right)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 9.74,
+   "rule": "skin"
+  },
+  {
+   "a": "pitch-unit (left)",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": 9.74,
+   "rule": "skin"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "neck-unit",
+   "what": "its drive to the neck"
+  },
+  {
+   "tenant": "pitch-unit",
+   "what": "its Bowden cables to the shoulder"
+  },
+  {
+   "tenant": "roll-unit",
+   "what": "its Bowden cables to the shoulder"
+  },
+  {
+   "tenant": "yaw-unit",
+   "what": "its Bowden cables to the arm"
+  },
+  {
+   "tenant": "devkit",
+   "what": "its cables and cooling air"
+  },
+  {
+   "tenant": "spine-actuator",
+   "what": "its tendons, pulleys and brake"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    0.8884,
+    -0.3284,
+    0.3207
+   ],
+   "centre_mm": [
+    -17.5,
+    98.25,
+    -165.63
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "neck-unit 1",
+   "region": "inside-cage",
+   "rpy_deg": [
+    -69.016,
+    26.429,
+    -100.597
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 79,
+     "length": 43,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "neck-unit"
+  },
+  {
+   "axis": [
+    0.8827,
+    0.1392,
+    -0.4489
+   ],
+   "centre_mm": [
+    -64.43,
+    -138.12,
+    -52.37
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "neck-unit 2",
+   "region": "outside-cage",
+   "rpy_deg": [
+    -143.878,
+    -56.24,
+    -32.315
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 79,
+     "length": 43,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "neck-unit"
+  },
+  {
+   "axis": [
+    -0.476,
+    0.4447,
+    0.7588
+   ],
+   "centre_mm": [
+    -65.39,
+    115.82,
+    -34.13
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "neck-unit 3",
+   "region": "outside-cage",
+   "rpy_deg": [
+    20.156,
+    -36.073,
+    -74.99
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 79,
+     "length": 43,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "neck-unit"
+  },
+  {
+   "axis": [
+    0.3696,
+    -0.9264,
+    -0.0727
+   ],
+   "centre_mm": [
+    -26.46,
+    -59.22,
+    -86.23
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "pitch-unit",
+   "region": "inside-cage",
+   "rpy_deg": [
+    -96.411,
+    49.396,
+    -163.128
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 98,
+     "length": 61.7,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "pitch-unit"
+  },
+  {
+   "axis": [
+    0.3617,
+    0.9218,
+    0.1396
+   ],
+   "centre_mm": [
+    -9.03,
+    -70.56,
+    -255.7
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "roll-unit",
+   "region": "inside-cage",
+   "rpy_deg": [
+    75.445,
+    56.241,
+    146.394
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 107.5,
+     "length": 43.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "roll-unit"
+  },
+  {
+   "axis": [
+    0.2021,
+    0.9757,
+    0.0845
+   ],
+   "centre_mm": [
+    -5.79,
+    -71.61,
+    -254.58
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": true,
+   "part": "yaw-unit",
+   "region": "inside-cage",
+   "rpy_deg": [
+    85.085,
+    9.322,
+    167.502
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 98,
+     "length": 38.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "yaw-unit"
+  },
+  {
+   "axis": [
+    0.9997,
+    -0.0226,
+    0.0054
+   ],
+   "centre_mm": [
+    42.56,
+    3.72,
+    -216.7
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "devkit",
+   "region": "inside-cage",
+   "rpy_deg": [
+    -85.481,
+    86.071,
+    -86.789
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "half": [
+      121.595,
+      56.2,
+      28.44
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "devkit"
+  },
+  {
+   "axis": [
+    0.0096,
+    -0.1396,
+    0.9902
+   ],
+   "centre_mm": [
+    -14.54,
+    -76.22,
+    -170.53
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-actuator 1",
+   "region": "inside-cage",
+   "rpy_deg": [
+    8.045,
+    0.135,
+    2.961
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 81.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-actuator"
+  },
+  {
+   "axis": [
+    -0.1735,
+    -0.1386,
+    0.975
+   ],
+   "centre_mm": [
+    -13.46,
+    -83.7,
+    -170.25
+   ],
+   "clearance_mm": 5.0,
+   "mirrored": false,
+   "part": "spine-actuator 2",
+   "region": "inside-cage",
+   "rpy_deg": [
+    -3.439,
+    -12.368,
+    54.297
+   ],
+   "shape_names": {},
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "diameter": 90,
+     "length": 81.5,
+     "type": "cylinder"
+    }
+   ],
+   "tenant": "spine-actuator"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 17.35,
+   "part": "neck-unit 1"
+  },
+  {
+   "best_mm": 17.35,
+   "part": "neck-unit 2"
+  },
+  {
+   "best_mm": 17.35,
+   "part": "neck-unit 3"
+  },
+  {
+   "best_mm": 4.99,
+   "part": "pitch-unit"
+  },
+  {
+   "best_mm": 11.28,
+   "part": "roll-unit"
+  },
+  {
+   "best_mm": 15.63,
+   "part": "yaw-unit"
+  },
+  {
+   "best_mm": -5.98,
+   "part": "devkit"
+  },
+  {
+   "best_mm": -2.38,
+   "part": "spine-actuator 1"
+  },
+  {
+   "best_mm": -2.38,
+   "part": "spine-actuator 2"
+  }
+ ],
+ "sampled_slack_mm": -14.7,
+ "schema": "placement-run/1",
+ "seeds": [
+  -17.94,
+  -16.45
+ ],
+ "segment": "seg.thorax",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -16.45,
+ "solver": "1",
+ "spread": {
+  "back": {
+   "left_l": 0.03,
+   "need_l": 0.05,
+   "ok": false
+  },
+  "breast": {
+   "left_l": 0.801,
+   "need_l": 0.8,
+   "ok": true
+  },
+  "inside-cage": {
+   "left_l": 2.191,
+   "need_l": 0.7,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "frame",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "breast-padding",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "comms-imu",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "chest-fall-zone",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "back-fall-zone",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "catch-rig-hardpoint",
+   "role": "spread"
+  },
+  {
+   "count": 3,
+   "id": "neck-unit",
+   "role": "near"
+  },
+  {
+   "count": 2,
+   "id": "pitch-unit",
+   "role": "float"
+  },
+  {
+   "count": 2,
+   "id": "roll-unit",
+   "role": "float"
+  },
+  {
+   "count": 2,
+   "id": "yaw-unit",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "fall-sweep",
+   "role": "reserve"
+  },
+  {
+   "count": 1,
+   "id": "devkit",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-block",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-junction",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  },
+  {
+   "count": 2,
+   "id": "spine-actuator",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-drivetrain",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}

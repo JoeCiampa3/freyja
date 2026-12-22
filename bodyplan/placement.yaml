@@ -1,0 +1,246 @@
+# Placement rules (body plans brief 2, memo 136): what Harmonia's level 1 may do with every tenant when it puts a segment's parts in its real
+# shape. Code wrote the first version; Joe may change any of it. A tenant with no role here stops the run. Nothing here changes a tenant, an
+# allowance, a zone or the policy.
+#
+# Frame: the envelope oracle's segment frame, mm: x forward, y left, z up. A midline segment's right side is y < 0 and `mirror: true` makes the
+# left side its image. A bilateral segment is its right side.
+#
+# Roles
+#   wall      structure the rules already keep clear of (or skin outside the shell): not placed
+#   spread    no shape: it fills gaps, checked by the litres left over
+#   reserve   empty room hardware keeps out of: `pieces`, fixed
+#   fixed     its place is given by its job: `pieces`
+#   axis      slides along `line` from `point` over `slide_mm`, its axis on the line, and does nothing else
+#   near      free, within `within_mm` of `point`, and/or its centre's height in `z_mm`, and/or its axis within `tilt.max_deg` of `tilt.axis`
+#             (`across: true`: within that of the plane at right angles to it)
+#   attached  rigid with the tenant `to`: `shape`, or one of `shapes` (`rest_l`: litres a shape leaves out, found as gap room), on the end of its axis; the pair is one body and keeps the clearance of `to`
+#   float     anywhere allowed
+# `straddles: true`: the part crosses the segment's end, so the segment's planes do not bind it.
+# `not_placed` says what the part still needs that is not placed; a content that has any is reported as "motors only".
+# `shapes` are the proposed shapes of a part known only by its volume, every one an estimate of the tenant's volume (within 2 %).
+# `by_split` gives a tenant a different rule under a split that hosts it.
+schema: placement-rules/1
+
+cage:
+  segment: seg.thorax
+  file: data/skeleton/cage_wall.json
+  rib_depth_mm: 8.0
+  no_hardware: [breast, rib_cover]
+  source: "Joe's 7 mm cover (memo 109b); 8 mm is the bone-sized rib depth of docs/levers.md's first rib check (8 x 13 mm)"
+
+shapes:
+  battery-pack:
+    - {name: brick, type: box, half: [75, 55, 48.5]}
+    - {name: one layer, type: box, half: [95, 55.5, 37.9]}        # the 39 cells standing side by side
+    - {name: thin, type: box, half: [111, 60, 30]}
+  cooling:
+    - {name: brick, type: box, half: [60, 50, 25]}
+    - {name: slab, type: box, half: [75, 66.7, 15]}
+  power-distribution:
+    - {name: brick, type: box, half: [50, 40, 25]}
+    - {name: slab, type: box, half: [70, 47.6, 15]}
+  cable-stages:
+    - {name: drum, type: cylinder, diameter: 90, length: 47.2}
+    - {name: flat drum, type: cylinder, diameter: 110, length: 31.6}
+
+segments:
+  seg.thorax:
+    frame: {role: wall}
+    spine-column-block: {role: wall}
+    spine-column-junction: {role: wall}
+    spine-column-lumbar: {role: wall}
+    shell-skin: {role: wall}
+    breast-padding: {role: spread}
+    harness: {role: spread}
+    comms-imu: {role: spread}
+    chest-fall-zone: {role: wall}
+    catch-rig-hardpoint: {role: spread}
+    spine-drivetrain: {role: spread}
+    back-fall-zone:
+      role: reserve
+      pieces:
+        - {type: box, half: [14.5, 51.7, 50.0], at: [-106.56, -82.45, -99.24]}
+        - {type: box, half: [14.5, 51.7, 50.0], at: [-106.56, 82.45, -99.24]}
+      source: "estimate: two pads over the shoulder blades, outer face at the shell, on the back contacts of adr-0044's fall room (memo 115)"
+    fall-sweep:
+      role: reserve
+      pieces:
+        - {type: capsule, radius: 28.55, length: 79.1, at: [-26.11, -152.92, -77.63], axis: [0, 1, 0]}
+        - {type: capsule, radius: 28.55, length: 79.1, at: [-26.11, 152.92, -77.63], axis: [0, 1, 0]}
+      source: "estimate: a capsule from the shoulder joint inwards, of the tenant's volume; radius from data/shoulder/fall_arc.json"
+    compute: {role: float, not_placed: its cables}
+    devkit: {role: float, not_placed: its cables and cooling air}
+    cooling: {role: float, not_placed: its hoses and air path}
+    battery-pack: {role: float}
+    spine-actuator: {role: float, not_placed: "its tendons, pulleys and brake"}
+    neck-unit:
+      role: near
+      point: [-43.187, 0.0, 0.0]
+      within_mm: 200
+      not_placed: its drive to the neck
+      source: "the neck's joint centre (the CJC); 200 mm is a guess at how far a cable stage would reach"
+    pitch-unit:
+      role: float
+      mirror: true
+      not_placed: its Bowden cables to the shoulder
+      by_split:
+        sp.shoulder.pitch-roll-thorax:
+          role: axis
+          mirror: true
+          point: [-26.11, -192.47, -77.63]
+          line: [-0.438, -0.571, 0.694]
+          slide_mm: [-40, 40]
+          straddles: true
+          ignores: [fall-sweep]
+          not_placed: its output to the arm
+          source: "adr-0025's shoulder axis 1 through the shoulder joint; it is what the fall sweep is swept by, so it ignores it"
+    roll-unit: {role: float, mirror: true, not_placed: its Bowden cables to the shoulder}
+    yaw-unit: {role: float, mirror: true, not_placed: its Bowden cables to the arm}
+
+  seg.abdomen:
+    spine-column-lumbar: {role: wall}
+    shell-skin: {role: wall}
+    waist-link: {role: spread}
+    lower-ribs: {role: spread}
+    harness: {role: spread}
+    power-distribution: {role: float, not_placed: its cables}
+    battery-pack: {role: float}
+
+  seg.pelvis:
+    shell-skin: {role: wall}
+    torque-box: {role: spread}
+    harness: {role: spread}
+    comms-imu: {role: spread}
+    spine-drivetrain: {role: spread}
+    joint-spheres:
+      role: fixed
+      straddles: true
+      volume_check: false
+      pieces:
+        - {type: capsule, radius: 45.0, length: 0.0, at: [0.0, -87.8, -97.754]}
+        - {type: capsule, radius: 45.0, length: 0.0, at: [0.0, 87.8, -97.754]}
+      source: "record 0010's keep-out ball on each hip centre, half of it in the pelvis (0.19 l a side against the tenant's 0.15)"
+    fall-zones:
+      role: reserve
+      pieces:
+        - {type: box, half: [14.5, 29.36, 29.36], at: [-114.41, -46.74, -70.71]}
+        - {type: box, half: [14.5, 29.36, 29.36], at: [-114.41, 46.74, -70.71]}
+        - {type: box, half: [29.36, 14.5, 29.36], at: [-4.96, -143.76, -88.49]}
+        - {type: box, half: [29.36, 14.5, 29.36], at: [-4.96, 143.76, -88.49]}
+      source: "estimate: 0.1 l behind the shell at each contact of the hip and buttock fall rooms (memo 115)"
+    hip-unit-1:
+      role: near
+      mirror: true
+      point: [0.0, -87.8, -97.754]
+      within_mm: 130
+      not_placed: its cables to the hip
+      source: "record 0010 puts it 79 mm from the hip centre; 130 mm leaves it room"
+    cable-stages:
+      role: near
+      mirror: true
+      point: [0.0, -87.8, -97.754]
+      within_mm: 130
+      not_placed: its cables
+      source: the stage stands between the unit and the joint
+    spine-actuator: {role: float, not_placed: "its tendons, pulleys and brake"}
+
+  seg.thigh:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+    knee-rod: {role: spread}
+    knee-fall-zone:
+      role: reserve
+      pieces:
+        - {type: box, half: [7.8, 40.0, 40.0], at: [43.6, 0.0, -358.4]}
+      source: "estimate: 80 x 80 mm behind the shell at the front of the knee"
+    hip-unit-2:
+      role: near
+      point: [0.0, 0.0, 0.0]
+      within_mm: 150
+      not_placed: its cables to the hip
+      source: "record 0010 puts it 102 mm below the hip centre"
+    rotation-unit:
+      role: axis
+      point: [0.0, 0.0, 0.0]
+      line: [0.0, 0.0, -1.0]
+      slide_mm: [80, 230]
+      not_placed: its ratio stage
+      source: "record 0010 D3: on the thigh's long axis"
+    knee-motor:
+      role: near
+      z_mm: [-300, -150]
+      tilt: {axis: [0, 0, -1], max_deg: 15}
+      source: "record 0014: 200 mm above the knee, in line with the thigh"
+      by_split:
+        sp.knee.ake90-rod:
+          role: near
+          z_mm: [-260, -180]
+          tilt: {axis: [0, 0, 1], max_deg: 20, across: true}
+          not_placed: its rod linkage
+          source: "record 0014: across the thigh at stations 180 to 260 mm"
+    knee-screw:
+      role: attached
+      to: knee-motor
+      shape: {type: cylinder, diameter: 28, length: 130}
+      not_placed: the crank and its rod
+
+  seg.shank:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+    ankle-motor:
+      role: near
+      z_mm: [-200, -60]
+      tilt: {axis: [-0.173, -0.044, -0.984], max_deg: 10}
+      source: "record 0016: high in the calf, pointing down and back at the heel pin"
+    ankle-screw:
+      role: attached
+      to: ankle-motor
+      shapes:
+        - {name: long tube, type: cylinder, diameter: 28, length: 195}
+        - {name: tube and rod, type: cylinder, diameter: 34.3, length: 112, rest_l: 0.0164}     # screw and guide to station 250; the 10 x 209 mm rod is not placed
+      source: "the tenant's own source and record 0016: screw and guide to about station 250 mm, then a 10 mm rod of 209 mm"
+      not_placed: the rod from the nut to the heel pin
+
+  seg.upper_arm:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+    pitch-unit:
+      role: axis
+      point: [0.0, 0.0, 0.0]
+      line: [-0.438, -0.571, 0.694]
+      slide_mm: [-40, 40]
+      straddles: true
+      not_placed: its output to the arm
+      source: "the half of the thorax's pitch unit that lies in the arm"
+    yaw-unit:
+      role: near
+      z_mm: [-130, -50]
+      tilt: {axis: [0, 0, 1], max_deg: 10}
+      not_placed: its output to the arm
+      source: "adr-0025 D4(c): in the proximal upper arm, along it"
+    elbow-drive:
+      role: near
+      z_mm: [-160, -130]
+      tilt: {axis: [0, 0, 1], max_deg: 15}
+      not_placed: its drive to the elbow
+      source: "memo 82 B-E1: 44 x 71 mm from 100 mm below the shoulder joint"
+
+  seg.head_neck:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+  seg.forearm:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+  seg.hand:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+  seg.foot:
+    shell-skin: {role: wall}
+    harness: {role: spread}
+
+# Room a neighbour's joint takes in a segment that has no tenant for it.
+keep_out:
+  seg.thigh:
+    - {name: hip joint ball, type: capsule, radius: 45.0, length: 0.0, at: [0.0, 0.0, 0.0], source: "record 0010, the thigh's half of seg.pelvis joint-spheres"}
+  seg.shank:
+    - {name: knee joint, type: cylinder, diameter: 74.0, length: 200.0, at: [0.0, 0.0, 0.0], axis: [0, 1, 0], source: "record 0016 keeps 42 mm about the knee axis: a 37 mm round plus the 5 mm gap"}
