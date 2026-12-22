@@ -18,6 +18,8 @@ WHAT = {
     "foot.ti-ads131m04": "Load-cell converter board (TI ADS131M04), to be made",
     "encoder-reader-board": "Reader board for the locked joints' chips, to be made",
 }
+STOCK = {"encoder.magntek-mt6835": "chip out of stock at the one seller read; no board read",
+         "encoder-reader-board": "to be made"}
 JOINTS = {
     ("encoder.rls-aksim-2-mb029", "seg.pelvis"): "hips (3 each side) and the lumbosacral joint (3)",
     ("encoder.rls-aksim-2-mb029", "seg.thigh"): "knees",
@@ -46,6 +48,7 @@ def main() -> None:
         "not this file. Counts are for the whole body. Mass and volume marked `est` are this goal's estimates, not a maker's figure.",
         "A converter board's price is its chip's only; the MT6835's is a guess for a small board. The MTi-3 needs a carrier, not priced.",
         "Prices are for one piece, converted at the approximate rates in `data/sets.yaml` (`design.currency_to_usd`), read 2026-12-22.",
+        "The ring encoder's price is one seller's set price; the page does not say which ring sizes share it.",
         "Not in this list: the motor-side encoders and current sensing (inside the 23 drives, counted with the drives), the harness,",
         "and head sensors (cameras, microphones) and hand or skin touch, which this goal leaves as placeholders.",
         "",
@@ -61,11 +64,13 @@ def main() -> None:
         use = JOINTS.get((ln["part"], ln["place"]), ln["role"])
         md.append(
             f"| {ln['place'][4:]} | {what} | {use} | {ln['count']} | {ln['mass_g_each']:.1f}{est_m} | {ln['volume_cm3_each']:.2f}{est_v} | "
-            f"{price}{est_p} | {ln['stock'] or 'not read'} |"
+            f"{price}{est_p} | {ln['stock'] or STOCK.get(ln['part'], 'not read')} |"
         )
+    plates = sl.sets()["estimates"]["cell-plates"]
+    md.append(f"| foot | Plates the load cells sit between (not a sensor) | carries the cells | 2 sets | {plates['mass_g']:.1f} est | not estimated | none | to be made |")
     md += [
         "",
-        f"Whole set: {rec['items']} parts (the reader boards included), {rec['mass_g']:.0f} g, {rec['volume_cm3']:.0f} cm3, {rec['price_usd']:.0f} USD for the lines that have a price. "
+        f"Whole set: {rec['items']} parts (the reader boards included), {rec['mass_g']:.0f} g with the plates, {rec['volume_cm3']:.0f} cm3, {rec['price_usd']:.0f} USD for the lines that have a price. "
         f"{rec['availability_share'] * 100:.0f} % of the part lines are a bought part with a dated price and a stock figure.",
         "",
         "| Segment (both sides together) | Sensors | Mass (g) | Volume (cm3) | Share of the segment's inner volume |",
@@ -91,13 +96,15 @@ def main() -> None:
             continue
         side = 2.0 if seg in BILATERAL else 1.0
         seg_lines = [ln for ln in lines if ln["place"] == seg]
-        conf = "estimate" if any(confidence(ln) == "estimate" for ln in seg_lines) else "known"
+        conf = "estimate"      # review 3: even a catalogue module needs a carrier that is not counted
+        plate = "; the plates the cells sit between" if seg == "seg.foot" else ""
         names = "; ".join(f"{int(ln['count'] / side)} x {WHAT.get(ln['part'], ln['part'])}" for ln in seg_lines)
         per = " (per side)" if side == 2.0 else ""
+        names += plate
         out.append(f"  {seg}:")
         out.append(
             f"    - {{id: sensors, name: \"Sensors{per}: {names}\", volume_l: {sl.rnd(row['volume_cm3'] / side / 1000.0)}, "
-            f"mass_kg: {sl.rnd(row['mass_g'] / side / 1000.0)}, confidence: {conf}, "
+            f"mass_kg: {sl.rnd((row['mass_g'] / side + (plates['mass_g'] if seg == 'seg.foot' else 0.0)) / 1000.0)}, confidence: {conf}, "
             f"source: \"dg-010-sensor-set, set R, package/sensor-list.md\"}}"
         )
     (sl.PKG / "sensor-allowances.yaml").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")

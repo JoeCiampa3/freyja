@@ -61,7 +61,7 @@ def main() -> None:
         load = (12 * (fd_frame_s(COMMAND_BYTES) + fd_frame_s(REPLY_BYTES)) + boards * fd_frame_s(SENSOR_BYTES)) * rate
         out["two_buses"]["legs_can_fd_load"][sid] = {"load": load, "passes": bool(load <= limit)}
     out["not_counted"] = ("the two IMUs (serial lines to the computer, not on a bus); the toes' chips (read by the foot's board, in its "
-                          "frame); any locked joint's chip (read by that joint's drive, in its reply)")
+                          "frame); the locked joints' chips (read by four reader boards on the trunk's and the arms' buses: review 3 puts those buses at 26 and 29 % with them)")
     sl.write("bus_load.json", out, "bus_load.py")
 
 

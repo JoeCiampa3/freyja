@@ -9,7 +9,7 @@
  },
  "generated_by": "experiments/dg-010-sensor-set/package/scripts/bus_load.py",
  "limit": 0.5,
- "not_counted": "the two IMUs (serial lines to the computer, not on a bus); the toes' chips (read by the foot's board, in its frame); any locked joint's chip (read by that joint's drive, in its reply)",
+ "not_counted": "the two IMUs (serial lines to the computer, not on a bus); the toes' chips (read by the foot's board, in its frame); the locked joints' chips (read by four reader boards on the trunk's and the arms' buses: review 3 puts those buses at 26 and 29 % with them)",
  "one_bus_for_everything": {
   "can_fd_load": 1.46464,
   "classic_can_load": 4.6575,

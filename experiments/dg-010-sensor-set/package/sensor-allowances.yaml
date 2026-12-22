@@ -9,7 +9,7 @@ segments:
   seg.thorax:
     - {id: sensors, name: "Sensors: 1 x Reader board for the locked joints' chips, to be made; 9 x Magnet-and-chip encoder on the joint (MagnTek MT6835)", volume_l: 0.0165, mass_kg: 0.031, confidence: estimate, source: "dg-010-sensor-set, set R, package/sensor-list.md"}
   seg.abdomen:
-    - {id: sensors, name: "Sensors: 1 x Motion sensor (Xsens MTi-3)", volume_l: 0.000373, mass_kg: 0.0006, confidence: known, source: "dg-010-sensor-set, set R, package/sensor-list.md"}
+    - {id: sensors, name: "Sensors: 1 x Motion sensor (Xsens MTi-3)", volume_l: 0.000373, mass_kg: 0.0006, confidence: estimate, source: "dg-010-sensor-set, set R, package/sensor-list.md"}
   seg.pelvis:
     - {id: sensors, name: "Sensors: 9 x Ring encoder on the joint (RLS AksIM-2, 29 mm ring); 1 x Motion sensor (Xsens MTi-3)", volume_l: 0.027373, mass_kg: 0.1086, confidence: estimate, source: "dg-010-sensor-set, set R, package/sensor-list.md"}
   seg.upper_arm:
@@ -21,4 +21,4 @@ segments:
   seg.shank:
     - {id: sensors, name: "Sensors (per side): 2 x Ring encoder on the joint (RLS AksIM-2, 29 mm ring)", volume_l: 0.006, mass_kg: 0.024, confidence: estimate, source: "dg-010-sensor-set, set R, package/sensor-list.md"}
   seg.foot:
-    - {id: sensors, name: "Sensors (per side): 2 x Magnet-and-chip encoder on the joint (MagnTek MT6835); 4 x Button load cell (TE FX29, 100 lbf); 2 x Load-cell converter board (TI ADS131M04), to be made", volume_l: 0.015035, mass_kg: 0.038, confidence: estimate, source: "dg-010-sensor-set, set R, package/sensor-list.md"}
+    - {id: sensors, name: "Sensors (per side): 2 x Magnet-and-chip encoder on the joint (MagnTek MT6835); 4 x Button load cell (TE FX29, 100 lbf); 2 x Load-cell converter board (TI ADS131M04), to be made; the plates the cells sit between", volume_l: 0.015035, mass_kg: 0.078, confidence: estimate, source: "dg-010-sensor-set, set R, package/sensor-list.md"}

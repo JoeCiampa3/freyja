@@ -2,7 +2,7 @@
   "schema": "agent-status/1",
   "goal": "dg-010-sensor-set",
   "title": "Which sensors Freyja v1 needs, where, and how big they are",
-  "phase": "p3-review",
+  "phase": "j2-awaiting-joe",
   "placement": "cloud",
   "models": {
     "daedalus": "fable",
@@ -37,7 +37,7 @@
       "idea": "A2 with six-axis force-torque sensors at the ankles in place of load cells, and joint torque sensors on the legs.",
       "state": "abandoned",
       "why": "Scored without the joint torque sensors it was approved with (no priced one found), so not tested as approved. The priced six-axis unit fails lift-off at 24 N; one unpriced unit passes at 8.0 N (C13, C16).",
-      "athena": "refuted",
+      "athena": "weakened",
       "links": [
         "experiments/dg-010-sensor-set/package/claims.md"
       ]
@@ -94,10 +94,24 @@
       "links": [
         "experiments/dg-010-sensor-set/package/claims.md"
       ]
+    },
+    {
+      "text": "Round 3 ended 13 upheld, 5 weakened, 3 refuted (C9 a factor-of-ten slip, C18 wiring count, C21 availability wording). Corrected in the products and in a closing section of claims.md, not refereed again.",
+      "verdict": null,
+      "links": [
+        "experiments/dg-010-sensor-set/reviews/review-3.md",
+        "experiments/dg-010-sensor-set/report.md"
+      ]
     }
   ],
-  "questions": [],
-  "rounds": 2,
+  "questions": [
+    "Take record 0027 as the direction?",
+    "May the controller thread test a 10 to 15 mm balance margin?",
+    "Copy the sensor rows into Harmonia now?",
+    "Should a later run cover the head's cameras and microphones?",
+    "Is a small bench buy (one of each sensor) wanted before the foot and ankle are designed?"
+  ],
+  "rounds": 3,
   "clock": {
     "p1-explore": {
       "minutes": 40,
@@ -108,7 +122,7 @@
       "turns": 0
     },
     "p3-review": {
-      "minutes": 35,
+      "minutes": 70,
       "turns": 0
     }
   },

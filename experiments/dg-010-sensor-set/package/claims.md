@@ -165,3 +165,21 @@ converter boards per foot). The products the ticket names are in the package: `0
   converter chip. Not buyable as drawn: the converter boards and the reader boards (to be made), a board for the MT6835 (none read),
   the MTi-3's carrier (not priced), the millivolt load cell (not confirmed). Two parts first chosen were out of stock when read and
   were swapped before any result was computed (MicroStrain 3DM-CV7 to MTi-3, ICM-42688-P to a BNO085 board).
+## Corrections after review 3 (the last round; not refereed)
+
+Review 3 found errors in the claims above. The claims are left as reviewed; the corrections are here and in the products.
+
+- **C9.** The locked thoracic joint moves the centre of mass 0.128 mm per 0.1 deg, not 1.28 (that is per degree). A locked joint
+  needs its angle known to about a degree, not a tenth.
+- **C5.** The 401 g includes the load-cell plates (80 g, an estimate); the sensors and boards alone are 321 g. 3,585 of the 5,107 USD
+  is the ring encoder at one seller's set price, which the page does not tie to a ring size.
+- **C8.** With self-calibrated rings the centre of mass figure is 0.8 to 1.9 mm over the readings, not "1.0 to 1.4 on any reading".
+  The ripple figure is the mildest case (support ankle only); with ankle, knee and hip at 60 deg/s the referee gets 16.6 to 17.2 mm.
+- **C12.** "A 1,000 N FX29 does not exist" is unsupported: 200 lbf is 889.6 N and the maker rounds it to 1,000 N.
+- **C16.** No joint torque sensor was catalogued at all; "no priced one was found" overstated the search.
+- **C18.** By the plan's own rules: 4 conductors at the neck (the head's reader board), and 16 at the thoracolumbar joint if the
+  computer is in the chest, not 4.
+- **C19.** A toe's two chips share one magnet (a single failure not counted), and a joint that has lost its output encoder loses its
+  absolute angle at the next power-off.
+- **C21.** One swap (the pelvis IMU) came after a first run had computed results with the earlier part; the gyro-mode result passes
+  with either. The MT6835 chip was out of stock at the one seller read.

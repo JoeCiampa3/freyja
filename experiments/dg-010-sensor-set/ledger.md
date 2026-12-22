@@ -42,3 +42,7 @@ Daedalus's attempt log. Athena never reads it.
 13. Rework: reader boards and a locked-joint failure unit; radial figure and encoder ripple in kin_error.py; sensitivity in single
     support with every hinge; to_be_made lines. R: 53 parts, 401 g, 112 cm3; failures (2, 1); radial CoM 6.05 to 6.28 mm (fail);
     capture with ripple 14.7 to 15.6 mm at 60 deg/s. No threshold changed.
+
+## P3 round 3 and P4
+14. Review 3: 13 upheld, 5 weakened, 3 refuted; cap reached. Text errors, one of them 10x (1.28 for 0.128 mm per 0.1 deg). Corrected
+    in the products and in a closing section of claims.md; the claims themselves left as reviewed. Report and memo 139 written.

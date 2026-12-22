@@ -17,12 +17,12 @@ one thing in advance: a second IMU on L1.
 Two results shape everything below.
 
 1. The controller keeps the centre of mass within 5 mm of the edge of the support area. No IMU read gives tilt well enough to place
-   the centre of mass to that (it needs 0.10 deg; the best read is 0.8 deg while moving). The position must come from the support
+   the centre of mass to that (it needs 0.10 deg; the best in the catalogue is 0.5 deg while moving, and the part chosen here gives 0.8). The position must come from the support
    foot lying flat on the floor, through the ankle, knee and hip encoders. That makes the support ankle's encoder the most important
    sensor on the body: 1.53 mm of centre of mass per 0.1 deg.
 2. With the best affordable encoder as installed (0.15 deg), the 5 mm check passes at 4.55 to 4.72 mm along each axis and fails as a
    radius (6.05 to 6.28 mm), with no room for a sole that lies 0.03 deg off flat. Either the margin widens or the ring encoders are
-   self-calibrated (then 1.0 to 1.4 mm).
+   self-calibrated (then 0.8 to 1.9 mm, depending on how the maker's bound is read).
 
 ## Decision
 
@@ -50,11 +50,14 @@ Harmonia are `package/sensor-allowances.yaml`.
 
 **D3. The bus.** CAN FD, one bus per limb and one for the trunk (five), 500 Hz. Classic CAN cannot carry a leg at that rate (122 to
 149 % load). The computer's two CAN controllers are not enough (91 % with both legs on one), so a five-port CAN FD interface is part
-of the set's cost and is not priced here.
+of the set's cost and is not priced here. Conductors crossing a joint for the sensors, by the plan in `sets.yaml`: 4 at each limb
+joint and at the neck, 12 at the lumbosacral joint, 16 at the thoracolumbar joint if the computer sits in the chest (both leg buses
+and both IMU lines pass it).
 
 **D4. Locked joints are sensed.** The eight joints the walking test locks (thoracic, neck, wrists) each carry a chip encoder, read by a
 reader board per group. A chip or board failure loses that joint's angle; the lock holding the last known angle is the only cover. An
-unsensed locked thoracic joint moves the centre of mass estimate 1.28 mm per 0.1 deg.
+unsensed locked thoracic joint moves the centre of mass estimate 0.13 mm per 0.1 deg (1.3 mm per degree), so a lock that sits a
+degree or two off its nominal angle matters and a tenth of a degree does not.
 
 **D5. What the controller must do without.**
 - Heading and place on the floor. No sensor in the set gives either. Walking a straight 10 m line will drift; other robots report
@@ -72,7 +75,8 @@ unsensed locked thoracic joint moves the centre of mass estimate 1.28 mm per 0.1
 - the controller's 5 mm support margin is widened, or the ring encoders are self-calibrated and the soles are shown to lie flat to
   0.1 deg;
 - the drives compensate their motor-side encoder's once-per-turn error, or joint speed is taken from the ring: uncompensated, the
-  capture point check sits at its 15 mm limit at an ankle speed of 60 deg/s.
+  capture point check sits at its 15 mm limit with the support ankle alone moving at 60 deg/s, and fails (16.6 to 17.2 mm, the
+  referee's figure) with the ankle, knee and hip all moving at that speed.
 
 ## Placeholders (not decided here)
 
@@ -87,7 +91,7 @@ detect the 32 N contact line with any sourced figure. The round 1 core set and i
 joints unsensed and the arm and toe encoders uncalibrated. Six-axis sensors at the ankles (15,472 USD; scored without the joint torque sensors the
 approach was approved with, because no priced one was found): the six-axis unit priced fails the lift-off check at 24 N; one unpriced unit passes at exactly 8.0 N; they take 35 to 53 % of the ankle's
 height. Spare IMUs on the feet: no failure case found that they cover and the recommended set does not. What separates the recommended set
-from the others is its joint sensing; any of them given the same encoders passes the same checks.
+from the other load-cell sets is its joint sensing; those, given the same encoders, pass the same checks.
 
 ## Consequences
 
