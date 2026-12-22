@@ -1,6 +1,6 @@
 # Memo 136: Harmonia places real parts, and no whole body fits yet
 
-STATE: base b30bd2a851de | brief architecture sha256:1b95d98f2eda, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests not run | dirty no
+STATE: base cc364a160e92 | brief architecture sha256:1b95d98f2eda, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests 4343/4424 | dirty yes
 
 ## Decision summary
 
@@ -19,7 +19,7 @@ STATE: base b30bd2a851de | brief architecture sha256:1b95d98f2eda, ariadne sha25
 1. *Where the battery goes.* Taking it out of the best plan's chest wins 5.8 mm, more than any other part, but the belly cannot take it whole. Recommended: work out two or more smaller packs, belly first, as a new proposed option. I added none.
 2. *What to change next in the chest.* Recommended: the shoulder motors. With the battery gone, taking the pitch motors out wins 5.1 mm, again the most of any part. No single change is enough.
 3. *The catch-rig mount in the back.* It asks for 0.05 l where 0.03 l is left, so no chest could pass even if its motors fit. (My estimate of the back fall pads takes most of that zone.) You said on 12 December that the rig is an external harness. Recommended: set this allowance to zero.
-4. *Five skin volumes in `allowances.yaml` are slightly out of date* (audit 3: head, upper arm, forearm, thigh, shank; under 1 g each). Recommended: let the next small-fixes bundle compute them from the source instead of retyping them.
+4. *Five skin volumes in `allowances.yaml` are slightly out of date* (audit 3: head, upper arm, forearm, thigh, shank; under 1 g each). Memo 135 raised it too. My brief barred me from that file. Recommended: let the next Harmonia pass compute them from the source instead of retyping them.
 
 **What would change this.** Better sizes for the battery and cooling, whose shapes are my guesses, and a longer search: many chest results differ by more than 1 mm between two tries. Neither is likely to recover 9 mm.
 
@@ -126,6 +126,10 @@ The pelvis fit rests on the drum shape. The battery may take any of three shapes
 - **P2.** Every miss is a chest run more than 10 mm short, and in every one the reported number is the worse of the two. Most are held by the ribcage, a few by another part or the spine. The likely cause is the search's 4 mm sample spacing against the check's 1 mm, where shapes overlap deeply; I did not prove it. The search climbed a slightly wrong hill in those runs. The test names the misses, so a new one fails.
 - **P4.** Record 0010's own pose is 1 mm short under these rules: a hip unit against the joint sphere.
 - **P7.** The two sides measure the cage in frames whose heights differ by about 0.5 %; clipping adds the rest. The wall reads 0.13 l too roomy, so the chest results err towards fitting.
+
+## Tests
+
+17 new tests in two files (about 27 s); none rebuilds a placement. The pass for this memo (4 CPUs, shared records) ran 94 files and reused 150: 4343 of 4424 passed, 2 failed, the rest skipped or expected failures. The 2 failures are the known top-bar width test, which fails on the cloud's fonts and is not from this change.
 
 ## What I chose, and why
 
