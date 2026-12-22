@@ -10,7 +10,8 @@ The store is `.fy-cache/deps.json` (schema `fy-deps/1`, gitignored, per clone). 
                                           .dist-info, .egg-info and .pth names only (Amendment 3, AC3); repo-relative or absolute
     probes       {path: bool}             every repo path whose existence it tested, with what it found
     external     {abs path: [size, mtime_ns] | null}   files outside the repo, the venv, the standard library and the temporary directory that
-                                          it read (the Camargo raw directory); null when absent. Directories listed there are keyed by their
+                                          it read (the Camargo raw directory); null when absent; a device by its number and a /proc or /sys
+                                          entry by its existence (external()). Directories listed there are keyed by their
                                           names under external_listings, and paths only probed there by existence under external_probes
     git          {[cwd, args]: sha256}    each git command a process ran with its working directory inside the repo, keyed by what it reads
                                           (git_read_key; Amendment 2, AB5). A subcommand outside that list makes the file untraceable
@@ -33,6 +34,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -42,6 +44,7 @@ from . import CACHE_DIR, _read, _write, allow
 
 DEPS_FILE = "deps.json"
 DEPS_SCHEMA = "fy-deps/1"
+FINISHED_DIR = "deps.d"  # one file per test file that finished in a run still going (memo 135): see finished()
 HASHES_FILE = "hashes.json"
 HASHES_SCHEMA = "fy-hashes/1"
 
@@ -142,11 +145,21 @@ def metadata_listing(path) -> str:
     return hashlib.sha256("\0".join(names).encode("utf-8")).hexdigest()
 
 
+KERNEL = ("/proc/", "/sys/")
+
+
 def external(path):
+    """What keys a file outside the repo: its size and modification time. Two kinds have no such stamp, because the system makes their entries
+    afresh whenever a machine or a container starts, and keying one discarded every record at each restart (memo 135): a device (/dev/null)
+    is keyed by its kind and number, and an entry of /proc or /sys, which says size 0 and the time it was made, by its existence."""
     try:
         st = os.stat(path)
     except OSError:
         return None
+    if stat.S_ISCHR(st.st_mode) or stat.S_ISBLK(st.st_mode):
+        return ["device", stat.S_IFMT(st.st_mode), getattr(st, "st_rdev", 0)]
+    if os.name != "nt" and os.path.abspath(path).startswith(KERNEL):
+        return ["kernel"]
     return [st.st_size, st.st_mtime_ns]
 
 
@@ -185,10 +198,20 @@ def _resolved(path):
     return p
 
 
+# A cloud session puts wrappers of its own first on PATH (a `git` that runs /usr/bin/git), in <home>/.claude/rm-guard/<random>, a new name in
+# every session. They are the session's, not the repo's: the key resolves past them, and a probe there is not recorded (memo 135).
+SESSION_DIR = "/.claude/rm-guard/"
+
+
+def of_session(path) -> bool:
+    return SESSION_DIR in os.path.abspath(path).replace("\\", "/") + "/"
+
+
 def _env_value(k, environ):
     if k != "PATH":
         return environ[k]
-    return "\n".join(f"{n}={_resolved(shutil.which(n, path=environ[k]))}" for n in PATH_EXES)
+    path = os.pathsep.join(d for d in environ[k].split(os.pathsep) if not (d and of_session(d)))
+    return "\n".join(f"{n}={_resolved(shutil.which(n, path=path))}" for n in PATH_EXES)
 
 
 def env_key(environ=None) -> dict:
@@ -382,9 +405,11 @@ class Places:
         return os.path.abspath(path)[len(self.root) + 1:].replace("\\", "/")
 
     def external(self, path) -> bool:
-        """Outside the repo, the venv, the standard library and the temporary directory, and not a device."""
+        """Outside the repo, the venv, the standard library and the temporary directory, and not a Windows device or a session's wrapper."""
         if path.startswith("\\\\.\\") or path.startswith("\\\\?\\"):
             return False  # devices (\\.\nul) and pipes
+        if of_session(path):
+            return False
         n = _norm(path) + os.sep
         return not n.startswith(self.rootn) and not n.startswith(self.temp) and not any(n.startswith(x) for x in self.python)
 
@@ -474,12 +499,32 @@ def record(root, raw: dict, own: str, hasher: Hasher, base: str, env: dict, outc
 # ---- the store ---------------------------------------------------------------------------------------------------------------------
 
 def load(root) -> dict:
+    """deps.json, with the files that finished in a run that never reached its end (finished) over it."""
     data = _read(Path(root) / CACHE_DIR / DEPS_FILE, DEPS_SCHEMA)
-    return dict(data["files"]) if data and isinstance(data.get("files"), dict) else {}
+    files = dict(data["files"]) if data and isinstance(data.get("files"), dict) else {}
+    d = Path(root) / CACHE_DIR / FINISHED_DIR
+    for p in sorted(d.glob("*.json")) if d.is_dir() else ():
+        one = _read(p, DEPS_SCHEMA)
+        if one and isinstance(one.get("file"), str):
+            if one.get("record"):
+                files[one["file"]] = one["record"]
+            else:
+                files.pop(one["file"], None)
+    return files
 
 
 def save(root, files: dict):
     _write(Path(root) / CACHE_DIR / DEPS_FILE, {"schema": DEPS_SCHEMA, "files": dict(sorted(files.items()))})
+    d = Path(root) / CACHE_DIR / FINISHED_DIR
+    for p in list(d.glob("*.json")) if d.is_dir() else ():
+        p.unlink(missing_ok=True)  # deps.json holds it now
+
+
+def finished(root, rel: str, rec: dict | None):
+    """Keep one file's record as soon as the file finishes, so that a run stopped midway loses only what was running (memo 122; memo 135). A
+    file of its own, because deps.json is tens of megabytes; load() reads it over deps.json and the run's save() clears it. None: the file
+    has no record any more (its process ended without a report)."""
+    _write(Path(root) / CACHE_DIR / FINISHED_DIR / (rel.replace("/", "__") + ".json"), {"schema": DEPS_SCHEMA, "file": rel, "record": rec})
 
 
 # ---- the selection rule (T5) -------------------------------------------------------------------------------------------------------

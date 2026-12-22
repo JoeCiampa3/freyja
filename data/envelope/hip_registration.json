@@ -8,6 +8,16 @@
  },
  "generated_by": "fy envelope hip (report only: nothing is fixed); do not edit, rerun",
  "hip_section_centroid_from_midline_mm": 75.95322707081266,
+ "input_files": {
+  "data/ansur2/ratios.json": "0023d351b944",
+  "data/envelope/cache/pelvis.npz": "built from inputs 1fc6d23c4c8f",
+  "data/envelope/cache/thigh_R.npz": "built from inputs b6236086cb62",
+  "data/envelope/dumas2015_table1_female.json": "5956f4dff76b",
+  "data/makehuman/freyja-body-v3.obj": "0418e7b3531c",
+  "data/makehuman/ruler_measures.json": "40a7a4dc08c9",
+  "params/snapshot.csv": "08f442c49af1"
+ },
+ "inputs": "sha256:ee0bde978172",
  "lateral_extent_right_half_pelvis_frame_mm": {
   "pelvis_section": -163.60624315844254,
   "step_conformed_mesh": -0.4437568415574731,

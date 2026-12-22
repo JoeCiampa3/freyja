@@ -254,3 +254,18 @@ def test_a_shared_record_s_wall_orders_a_file_this_clone_has_no_record_of(tmp_pa
     assert runner.order(files, runner.with_hints(local, share.walls(store, [f for f in files if f not in local]))) == [
         "tests/test_c.py", "tests/test_new.py", "tests/test_a.py", "tests/test_b.py"]
     assert share.walls(None, files) == {}
+
+
+def test_ordering_and_adopting_read_no_older_record_than_they_need(tmp_path, monkeypatch):
+    """Memo 135: with 236 files of up to KEEP records each on the network mount, reading them all took over two minutes before the first test."""
+    store, d = tmp_path / "store", tmp_path / "store" / share.tag() / "deps" / "tests__test_a.py"
+    for i in range(share.KEEP):
+        share._dump(d / f"{i}{share.SUFFIX}", {"file": "tests/test_a.py", "record": {"wall": float(i), "outcomes": {"t": "passed"}}})
+        os.utime(d / f"{i}{share.SUFFIX}", ns=(i * 10 ** 9, i * 10 ** 9))
+    read, load = [], share._load
+    monkeypatch.setattr(share, "_load", lambda p: read.append(p.name) or load(p))
+    newest = f"{share.KEEP - 1}{share.SUFFIX}"
+    assert share.walls(store, ["tests/test_a.py"]) == {"tests/test_a.py": {"wall": float(share.KEEP - 1)}} and read == [newest]
+    read.clear()
+    monkeypatch.setattr(deps, "reason", lambda rel, rec, tree: None)
+    assert share.adopt(store, "tests/test_a.py", None)["wall"] == share.KEEP - 1 and read == [newest]
