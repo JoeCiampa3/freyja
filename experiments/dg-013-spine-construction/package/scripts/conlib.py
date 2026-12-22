@@ -77,6 +77,9 @@ KINDS = {
                "what": "an 8 x 6 mm metal tube carries the 6 x 4.5 PTFE liner the full height; no print outside it"},
     "ear40": {"r_end": 4.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 4.0, "cable_d": 4.0,
               "what": "4 mm cable; 8 mm bush with no print outside it in a 6 mm ear at each end plate; between the ears only the 6 mm liner on the cable"},
+    "ear40u": {"r_end": 4.0, "r_mid": 3.0, "ear": 6.0, "r_metal": 4.0, "cable_d": 4.0,
+               "r_metal_by_level": {"T9/10": 3.0, "T10/11": 3.0, "T11/12": 3.0},
+               "what": "ear40, but at T9/10, T10/11 and T11/12 the back mouths have no bush: the 6 mm liner sits in a radiused bore of the ear (these levels turn at most 2.3 deg forward, so the kink is small)"},
     "ear35": {"r_end": 3.5, "r_mid": 2.5, "ear": 6.0, "r_metal": 3.5, "cable_d": 3.18,
               "what": "3.18 mm (1/8 in) cable; 7 mm bush in a 6 mm ear at each end plate; between the ears a 5 mm liner on the cable"},
     "ear30": {"r_end": 3.0, "r_mid": 2.0, "ear": 6.0, "r_metal": 3.0, "cable_d": 2.38,
@@ -320,8 +323,9 @@ def canal_gap(layout, r_metal=None, levels=None):
     """{(level, section, tendon): distance from the tube's metal to the canal void, mm} for the back tendons (None where no canal void)."""
     secs = DG.level_sections()
     out = {}
-    rm = r_metal if r_metal is not None else KINDS[layout["kind"]]["r_metal"]
+    K = KINDS[layout["kind"]]
     for lev in (levels or MOVING):
+        rm = r_metal if r_metal is not None else K.get("r_metal_by_level", {}).get(lev, K["r_metal"])
         for side in ("upper", "lower"):
             s = secs[lev][side]
             if s is None or s["d_canal"] is None:

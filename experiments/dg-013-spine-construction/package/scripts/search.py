@@ -26,11 +26,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import conlib as cl  # noqa: E402
 
 GRIDSTEP = 0.25
-FLIPS = 6
+FLIPS = 12
 ALLOWANCES = [10.0, 12.0, 14.0]
 RHOS = [0.45, 0.50, 0.57, 0.65, 0.75]
 SPACINGS = {"back": [9.0, 12.0, 15.0], "front": [9.0, 6.0]}     # pair half-spacing tried, mm [design]; 9 is round 3's
-KINDS = ["print55", "tube40", "ear40", "ear35", "ear30"]
+KINDS = ["print55", "tube40", "ear40", "ear40u", "ear35", "ear30"]
 MIN_LEVER = 6.0
 FIELD_MARGIN = 0.5          # the search reads the 0.5 mm distance field (up to 0.55 mm under the exact measure on round 3's layout), so it holds reach to allowance - 0.5; score.py then measures exactly
 
@@ -54,11 +54,11 @@ def solve_group(kind, group, allowance, ml=9.0):
     lev0 = {"back": [base[l]["back"] for l in cl.MOVING], "front": [base[l]["front"] for l in cl.MOVING], "side": [base[l]["side"] for l in cl.MOVING]}
     cur = {g: list(v) for g, v in lev0.items()}
     tn = group_tendons(group)
-    rm = cl.KINDS[kind]["r_metal"]
     only = {(v, t) for v in cl.VERTS for t in tn}
     win = back_window()
     hi = [max(win[i][1], lev0["back"][i]) for i in range(9)] if group == "back" else lev0[group]
-    target = allowance - FIELD_MARGIN
+    exact = group == "back"                       # the back has two opposed bars (canal, reach) a few tenths apart: measured exactly, no margin
+    target = allowance - (0.0 if exact else FIELD_MARGIN)
 
     def lay():
         return cl.make_layout(kind, cur["back"], cur["front"], cur["side"], back_ml=ml if group == "back" else 9.0, front_ml=ml if group == "front" else 9.0)
@@ -69,7 +69,7 @@ def solve_group(kind, group, allowance, ml=9.0):
     best_frozen = {}
     for it in range(6000):
         L = lay()
-        R = cl.reach(L, kind, only)
+        R = cl.reach(L, kind, only, exact=exact)
         moves = {}                                    # level -> (-1 in | +1 out, size of the violation)
         worst = (0.0, None)
         for k, v in enumerate(cl.VERTS):
@@ -87,7 +87,7 @@ def solve_group(kind, group, allowance, ml=9.0):
                     ends = [k - 1, k]
                 worst = (over, [(e, -1) for e in ends])
         if group == "back":
-            cg = cl.canal_gap(L, rm)
+            cg = cl.canal_gap(L)
             for i, lev in enumerate(cl.MOVING):
                 g = [val for key, val in cg.items() if key[0] == lev]
                 if g and cl.CANAL_WALL - min(g) > max(worst[0], 1e-9) and cur["back"][i] + GRIDSTEP <= hi[i] + 1e-9:
@@ -119,8 +119,8 @@ def solve_group(kind, group, allowance, ml=9.0):
            "lever_mm": cur[group], "lever_r3_mm": lev0[group], "steps": it + 1, "levels_in_conflict": [cl.MOVING[i] for i in range(9) if frozen[i]],
            "reach_by_vertebra_mm": per_vert, "vertebrae_over_mm": {v: x - allowance for v, x in per_vert.items() if x > allowance + 1e-9}}
     if group == "back":
-        out["canal_gap_mm"] = {f"{k[0]} {k[1]} {k[2]}": v for k, v in cl.canal_gap(L, rm).items()}
-        out["least_canal_gap_by_level_mm"] = {lev: min(v for k, v in cl.canal_gap(L, rm, [lev]).items()) for lev in cl.MOVING if cl.canal_gap(L, rm, [lev])}
+        out["canal_gap_mm"] = {f"{k[0]} {k[1]} {k[2]}": v for k, v in cl.canal_gap(L).items()}
+        out["least_canal_gap_by_level_mm"] = {lev: min(v for k, v in cl.canal_gap(L, None, [lev]).items()) for lev in cl.MOVING if cl.canal_gap(L, None, [lev])}
         out["least_canal_gap_mm"] = min(out["canal_gap_mm"].values())
         out["back_window_top_mm"] = hi
     out["feasible_all_levels"] = bool(not out["vertebrae_over_mm"] and (group != "back" or out["least_canal_gap_mm"] >= cl.CANAL_WALL - 1e-9))
