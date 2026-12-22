@@ -1,0 +1,2320 @@
+{
+ "note": "barrel only, Kt = 1; see script header",
+ "demands_nm": {
+  "hip1": 98.52,
+  "hip2": 118.16,
+  "hiprot": 56.95,
+  "knee": 102.6,
+  "ankle": 149.92,
+  "spine_fe": 178.5,
+  "spine_lat": 135.9,
+  "spine_twist": 30.25
+ },
+ "ceilings_nm": {
+  "hip1": 394.1,
+  "hip2": 472.6,
+  "hiprot": 227.8,
+  "knee": 410.4,
+  "ankle": 599.7,
+  "spine_fe": 714.0,
+  "spine_lat": 543.6,
+  "spine_twist": 121.0
+ },
+ "ground_force_n": {
+  "max": 984.8,
+  "p95": 853.2,
+  "body_weights": 1.546,
+  "source": "vendor/dg-002-knee knee_trials fz_a_n, 938 stride-limbs"
+ },
+ "ceiling_against_shortlisted_motor_peak": {
+  "hip1": {
+   "ceiling": 394.1,
+   "motor_peak": 569.5,
+   "exceeds": true
+  },
+  "hip2": {
+   "ceiling": 472.6,
+   "motor_peak": 714.0,
+   "exceeds": true
+  },
+  "hiprot": {
+   "ceiling": 227.8,
+   "motor_peak": 510.0,
+   "exceeds": true
+  },
+  "knee": {
+   "ceiling": 410.4,
+   "motor_peak": 235.6,
+   "exceeds": false
+  },
+  "ankle_3kits": {
+   "ceiling": 599.7,
+   "motor_peak": 325.7,
+   "exceeds": false
+  },
+  "ankle_4kits": {
+   "ceiling": 599.7,
+   "motor_peak": 434.3,
+   "exceeds": false
+  }
+ },
+ "members": {
+  "femur": {
+   "length": 398.374,
+   "narrowest": {
+    "diameter": 83.22,
+    "station": 398.4
+   },
+   "a": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 41.0,
+      "wall": 9.0,
+      "id": 23.0,
+      "length": 398.4,
+      "mass_kg": 0.9732,
+      "occupied_l": 0.526,
+      "material_l": 0.3604,
+      "u": 1.0,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 8610.6
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 83.0,
+      "wall": 1.5,
+      "id": 80.0,
+      "length": 398.4,
+      "mass_kg": 0.4131,
+      "occupied_l": 2.1554,
+      "material_l": 0.153,
+      "u": 0.983,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 21978.1
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 32.0,
+      "wall": 7.5,
+      "id": 17.0,
+      "length": 398.4,
+      "mass_kg": 0.6462,
+      "occupied_l": 0.3204,
+      "material_l": 0.23,
+      "u": 0.998,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 3366.7
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 56.0,
+      "wall": 1.5,
+      "id": 53.0,
+      "length": 398.4,
+      "mass_kg": 0.2875,
+      "occupied_l": 0.9812,
+      "material_l": 0.1023,
+      "u": 0.997,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 6782.0
+     }
+    }
+   },
+   "b": {
+    "fits": true,
+    "room_d": 83.22,
+    "smallest": {
+     "material": "CFRP 0/90",
+     "od": 44.0,
+     "wall": 9.5,
+     "id": 25.0,
+     "length": 398.4,
+     "mass_kg": 0.6563,
+     "occupied_l": 0.6057,
+     "material_l": 0.4102,
+     "u": 0.991,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.01,
+     "EI_nm2": 14832.9
+    },
+    "lightest": {
+     "material": "CFRP 0/90",
+     "od": 75.0,
+     "wall": 2.0,
+     "id": 71.0,
+     "length": 398.4,
+     "mass_kg": 0.2924,
+     "occupied_l": 1.76,
+     "material_l": 0.1827,
+     "u": 0.99,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.01,
+     "EI_nm2": 27518.6
+    }
+   },
+   "c": {
+    "knee-ri85": {
+     "6061-T6": {
+      "fits": true,
+      "assumes": "bore on the RI85 knee kit, 85 mm; screw and nut inside",
+      "material": "6061-T6",
+      "od": 88.0,
+      "wall": 1.5,
+      "id": 85.0,
+      "u": 0.852,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 26275.4,
+      "from_station": 45,
+      "to_station": 370.0,
+      "cased_mass_kg": 0.3577,
+      "cased_added_l": 0.1325,
+      "lower_mass_kg": 0.046,
+      "lower_l": 0.0228,
+      "mass_kg": 0.4037,
+      "added_l": 0.1553,
+      "over_actuator_only": {
+       "length": 31.5,
+       "added_l": 0.0128,
+       "added_kg": 0.0347,
+       "housing_it_could_replace_kg": 0.27
+      }
+     },
+     "7075-T6": {
+      "fits": true,
+      "assumes": "bore on the RI85 knee kit, 85 mm; screw and nut inside",
+      "material": "7075-T6",
+      "od": 88.0,
+      "wall": 1.5,
+      "id": 85.0,
+      "u": 0.425,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 27102.9,
+      "from_station": 45,
+      "to_station": 370.0,
+      "cased_mass_kg": 0.3723,
+      "cased_added_l": 0.1325,
+      "lower_mass_kg": 0.046,
+      "lower_l": 0.0228,
+      "mass_kg": 0.4183,
+      "added_l": 0.1553,
+      "over_actuator_only": {
+       "length": 31.5,
+       "added_l": 0.0128,
+       "added_kg": 0.0361,
+       "housing_it_could_replace_kg": 0.27
+      }
+     },
+     "CFRP 0/90": {
+      "fits": true,
+      "assumes": "bore on the RI85 knee kit, 85 mm; screw and nut inside",
+      "material": "CFRP 0/90",
+      "od": 88.0,
+      "wall": 1.5,
+      "id": 85.0,
+      "u": 0.937,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 34322.0,
+      "from_station": 45,
+      "to_station": 370.0,
+      "cased_mass_kg": 0.212,
+      "cased_added_l": 0.1325,
+      "lower_mass_kg": 0.046,
+      "lower_l": 0.0228,
+      "mass_kg": 0.258,
+      "added_l": 0.1553,
+      "over_actuator_only": {
+       "length": 31.5,
+       "added_l": 0.0128,
+       "added_kg": 0.0205,
+       "housing_it_could_replace_kg": 0.27
+      }
+     }
+    },
+    "hiprot-ake90": {
+     "6061-T6": {
+      "fits": true,
+      "assumes": "bore on the AKE90-8 hip rotation motor, 107.5 mm",
+      "material": "6061-T6",
+      "od": 110.5,
+      "wall": 1.5,
+      "id": 107.5,
+      "u": 0.58,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 52569.3,
+      "from_station": 45,
+      "to_station": 240.0,
+      "cased_mass_kg": 0.2704,
+      "cased_added_l": 0.1002,
+      "lower_mass_kg": 0.2569,
+      "lower_l": 0.1274,
+      "mass_kg": 0.5273,
+      "added_l": 0.2275,
+      "over_actuator_only": {
+       "length": 41.0,
+       "added_l": 0.0211,
+       "added_kg": 0.0569,
+       "housing_it_could_replace_kg": 0
+      }
+     },
+     "7075-T6": {
+      "fits": true,
+      "assumes": "bore on the AKE90-8 hip rotation motor, 107.5 mm",
+      "material": "7075-T6",
+      "od": 110.5,
+      "wall": 1.5,
+      "id": 107.5,
+      "u": 0.289,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 54225.0,
+      "from_station": 45,
+      "to_station": 240.0,
+      "cased_mass_kg": 0.2815,
+      "cased_added_l": 0.1002,
+      "lower_mass_kg": 0.2569,
+      "lower_l": 0.1274,
+      "mass_kg": 0.5384,
+      "added_l": 0.2275,
+      "over_actuator_only": {
+       "length": 41.0,
+       "added_l": 0.0211,
+       "added_kg": 0.0592,
+       "housing_it_could_replace_kg": 0
+      }
+     },
+     "CFRP 0/90": {
+      "fits": true,
+      "assumes": "bore on the AKE90-8 hip rotation motor, 107.5 mm",
+      "material": "CFRP 0/90",
+      "od": 110.5,
+      "wall": 1.5,
+      "id": 107.5,
+      "u": 0.615,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 68668.2,
+      "from_station": 45,
+      "to_station": 240.0,
+      "cased_mass_kg": 0.1603,
+      "cased_added_l": 0.1002,
+      "lower_mass_kg": 0.2569,
+      "lower_l": 0.1274,
+      "mass_kg": 0.4172,
+      "added_l": 0.2275,
+      "over_actuator_only": {
+       "length": 41.0,
+       "added_l": 0.0211,
+       "added_kg": 0.0337,
+       "housing_it_could_replace_kg": 0
+      }
+     }
+    }
+   },
+   "with_kt_2": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 52.0,
+      "wall": 12.0,
+      "id": 28.0,
+      "length": 398.4,
+      "mass_kg": 1.622,
+      "occupied_l": 0.846,
+      "material_l": 0.6007,
+      "u": 0.993,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 22649.9
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 79.0,
+      "wall": 3.5,
+      "id": 72.0,
+      "length": 398.4,
+      "mass_kg": 0.8929,
+      "occupied_l": 1.9527,
+      "material_l": 0.3307,
+      "u": 0.979,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 40843.3
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 41.0,
+      "wall": 9.0,
+      "id": 23.0,
+      "length": 398.4,
+      "mass_kg": 1.0128,
+      "occupied_l": 0.526,
+      "material_l": 0.3604,
+      "u": 0.998,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 8881.8
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 83.0,
+      "wall": 1.5,
+      "id": 80.0,
+      "length": 398.4,
+      "mass_kg": 0.4299,
+      "occupied_l": 2.1554,
+      "material_l": 0.153,
+      "u": 0.981,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 22670.3
+     }
+    },
+    "CFRP 0/90": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "CFRP 0/90",
+      "od": 55.0,
+      "wall": 13.0,
+      "id": 29.0,
+      "length": 398.4,
+      "mass_kg": 1.0933,
+      "occupied_l": 0.9465,
+      "material_l": 0.6833,
+      "u": 0.997,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 37301.6
+     },
+     "lightest": {
+      "material": "CFRP 0/90",
+      "od": 83.0,
+      "wall": 3.5,
+      "id": 76.0,
+      "length": 398.4,
+      "mass_kg": 0.5572,
+      "occupied_l": 2.1554,
+      "material_l": 0.3482,
+      "u": 0.979,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 62274.9
+     }
+    }
+   },
+   "at_motor_peak": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 46.0,
+      "wall": 11.5,
+      "id": 23.0,
+      "length": 398.4,
+      "mass_kg": 1.3407,
+      "occupied_l": 0.6621,
+      "material_l": 0.4965,
+      "u": 0.987,
+      "governs": "shortlisted motors' peak/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 14196.8
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 81.0,
+      "wall": 2.0,
+      "id": 77.0,
+      "length": 398.4,
+      "mass_kg": 0.5339,
+      "occupied_l": 2.0528,
+      "material_l": 0.1977,
+      "u": 1.0,
+      "governs": "shortlisted motors' peak/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 26697.4
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 37.0,
+      "wall": 8.0,
+      "id": 21.0,
+      "length": 398.4,
+      "mass_kg": 0.8159,
+      "occupied_l": 0.4283,
+      "material_l": 0.2904,
+      "u": 0.983,
+      "governs": "shortlisted motors' peak/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 5859.8
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 66.0,
+      "wall": 1.5,
+      "id": 63.0,
+      "length": 398.4,
+      "mass_kg": 0.3403,
+      "occupied_l": 1.3629,
+      "material_l": 0.1211,
+      "u": 0.974,
+      "governs": "shortlisted motors' peak/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 11239.6
+     }
+    },
+    "CFRP 0/90": {
+     "fits": true,
+     "room_d": 83.22,
+     "smallest": {
+      "material": "CFRP 0/90",
+      "od": 54.0,
+      "wall": 13.0,
+      "id": 28.0,
+      "length": 398.4,
+      "mass_kg": 1.0673,
+      "occupied_l": 0.9124,
+      "material_l": 0.6671,
+      "u": 0.999,
+      "governs": "shortlisted motors' peak/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 34849.9
+     },
+     "lightest": {
+      "material": "CFRP 0/90",
+      "od": 83.22,
+      "wall": 3.0,
+      "id": 77.22,
+      "length": 398.4,
+      "mass_kg": 0.4819,
+      "occupied_l": 2.1669,
+      "material_l": 0.3012,
+      "u": 0.997,
+      "governs": "shortlisted motors' peak/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 54812.4
+     }
+    }
+   },
+   "stiff_1mm": {
+    "6061-T6": {
+     "material": "6061-T6",
+     "od": 50.0,
+     "wall": 11.0,
+     "id": 28.0,
+     "length": 398.4,
+     "mass_kg": 1.4496,
+     "occupied_l": 0.7822,
+     "material_l": 0.5369,
+     "u": 0.565,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.77,
+     "EI_nm2": 19059.4,
+     "deflection_mm": 0.99
+    },
+    "7075-T6": {
+     "material": "7075-T6",
+     "od": 49.5,
+     "wall": 11.0,
+     "id": 27.5,
+     "length": 398.4,
+     "mass_kg": 1.4894,
+     "occupied_l": 0.7666,
+     "material_l": 0.53,
+     "u": 0.289,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 3.46,
+     "EI_nm2": 18949.6,
+     "deflection_mm": 1.0
+    },
+    "CFRP 0/90": {
+     "material": "CFRP 0/90",
+     "od": 46.5,
+     "wall": 11.0,
+     "id": 24.5,
+     "length": 398.4,
+     "mass_kg": 0.782,
+     "occupied_l": 0.6765,
+     "material_l": 0.4887,
+     "u": 0.816,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.23,
+     "EI_nm2": 19063.2,
+     "deflection_mm": 0.99
+    }
+   }
+  },
+  "tibia": {
+   "length": 407.835,
+   "narrowest": {
+    "diameter": 39.5,
+    "station": 360.0
+   },
+   "a": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 39.5,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 39.0,
+      "wall": 13.0,
+      "id": 13.0,
+      "length": 407.8,
+      "mass_kg": 1.1693,
+      "occupied_l": 0.4872,
+      "material_l": 0.4331,
+      "u": 0.995,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 7727.7
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 39.5,
+      "wall": 11.0,
+      "id": 17.5,
+      "length": 407.8,
+      "mass_kg": 1.0845,
+      "occupied_l": 0.4998,
+      "material_l": 0.4017,
+      "u": 0.996,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 7916.2
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 39.5,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 32.0,
+      "wall": 7.0,
+      "id": 18.0,
+      "length": 407.8,
+      "mass_kg": 0.6301,
+      "occupied_l": 0.328,
+      "material_l": 0.2242,
+      "u": 0.983,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 3291.9
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 39.0,
+      "wall": 3.5,
+      "id": 32.0,
+      "length": 407.8,
+      "mass_kg": 0.4473,
+      "occupied_l": 0.4872,
+      "material_l": 0.1592,
+      "u": 0.957,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.05,
+      "EI_nm2": 4412.7
+     }
+    }
+   },
+   "b": {
+    "fits": true,
+    "room_d": 39.5,
+    "smallest": {
+     "material": "CFRP 0/90",
+     "od": 38.0,
+     "wall": 8.0,
+     "id": 22.0,
+     "length": 407.8,
+     "mass_kg": 0.492,
+     "occupied_l": 0.4625,
+     "material_l": 0.3075,
+     "u": 0.983,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.02,
+     "EI_nm2": 8176.9
+    },
+    "lightest": {
+     "material": "CFRP 0/90",
+     "od": 39.5,
+     "wall": 6.5,
+     "id": 26.5,
+     "length": 407.8,
+     "mass_kg": 0.4397,
+     "occupied_l": 0.4998,
+     "material_l": 0.2748,
+     "u": 0.993,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.01,
+     "EI_nm2": 8576.1
+    }
+   },
+   "c": {
+    "ankle-ro60": {
+     "6061-T6": {
+      "fits": true,
+      "assumes": "bore on the RO60 ankle kits, 70.5 mm; three kits 77 mm long housed",
+      "material": "6061-T6",
+      "od": 74.5,
+      "wall": 2.0,
+      "id": 70.5,
+      "u": 0.832,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 20637.3,
+      "from_station": 20,
+      "to_station": 220.0,
+      "cased_mass_kg": 0.246,
+      "cased_added_l": 0.0911,
+      "lower_mass_kg": 0.2902,
+      "lower_l": 0.1511,
+      "mass_kg": 0.5362,
+      "added_l": 0.2422,
+      "over_actuator_only": {
+       "length": 77.0,
+       "added_l": 0.0351,
+       "added_kg": 0.0947,
+       "housing_it_could_replace_kg": 0.41
+      }
+     },
+     "7075-T6": {
+      "fits": true,
+      "assumes": "bore on the RO60 ankle kits, 70.5 mm; three kits 77 mm long housed",
+      "material": "7075-T6",
+      "od": 73.5,
+      "wall": 1.5,
+      "id": 70.5,
+      "u": 0.576,
+      "governs": "walk p95 fatigue/fatigue",
+      "EI_nm2": 15632.3,
+      "from_station": 20,
+      "to_station": 220.0,
+      "cased_mass_kg": 0.1907,
+      "cased_added_l": 0.0679,
+      "lower_mass_kg": 0.2902,
+      "lower_l": 0.1511,
+      "mass_kg": 0.4809,
+      "added_l": 0.2189,
+      "over_actuator_only": {
+       "length": 77.0,
+       "added_l": 0.0261,
+       "added_kg": 0.0734,
+       "housing_it_could_replace_kg": 0.41
+      }
+     },
+     "CFRP 0/90": {
+      "fits": true,
+      "assumes": "bore on the RO60 ankle kits, 70.5 mm; three kits 77 mm long housed",
+      "material": "CFRP 0/90",
+      "od": 73.5,
+      "wall": 1.5,
+      "id": 70.5,
+      "u": 0.898,
+      "governs": "ceiling 0053/stress",
+      "EI_nm2": 19796.1,
+      "from_station": 20,
+      "to_station": 220.0,
+      "cased_mass_kg": 0.1086,
+      "cased_added_l": 0.0679,
+      "lower_mass_kg": 0.2902,
+      "lower_l": 0.1511,
+      "mass_kg": 0.3988,
+      "added_l": 0.2189,
+      "over_actuator_only": {
+       "length": 77.0,
+       "added_l": 0.0261,
+       "added_kg": 0.0418,
+       "housing_it_could_replace_kg": 0.41
+      }
+     }
+    }
+   },
+   "with_kt_2": {
+    "6061-T6": {
+     "fits": false,
+     "room_d": 39.5,
+     "solid_u": 1.871,
+     "governs": "ceiling 0053/stress"
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 39.5,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 39.0,
+      "wall": 12.5,
+      "id": 14.0,
+      "length": 407.8,
+      "mass_kg": 1.1926,
+      "occupied_l": 0.4872,
+      "material_l": 0.4244,
+      "u": 1.0,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 7936.7
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 39.5,
+      "wall": 11.0,
+      "id": 17.5,
+      "length": 407.8,
+      "mass_kg": 1.1287,
+      "occupied_l": 0.4998,
+      "material_l": 0.4017,
+      "u": 0.994,
+      "governs": "ceiling 0053/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 8165.5
+     }
+    },
+    "CFRP 0/90": {
+     "fits": false,
+     "room_d": 39.5,
+     "solid_u": 1.503,
+     "governs": "ceiling 0053/stress"
+    }
+   },
+   "at_motor_peak": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 39.5,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 33.0,
+      "wall": 7.0,
+      "id": 19.0,
+      "length": 407.8,
+      "mass_kg": 0.6296,
+      "occupied_l": 0.3488,
+      "material_l": 0.2332,
+      "u": 0.992,
+      "governs": "motor peak, 3 kits/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 3570.2
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 38.0,
+      "wall": 4.0,
+      "id": 30.0,
+      "length": 407.8,
+      "mass_kg": 0.4705,
+      "occupied_l": 0.4625,
+      "material_l": 0.1743,
+      "u": 0.996,
+      "governs": "motor peak, 3 kits/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 4312.7
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 39.5,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 26.0,
+      "wall": 5.5,
+      "id": 15.0,
+      "length": 407.8,
+      "mass_kg": 0.4059,
+      "occupied_l": 0.2165,
+      "material_l": 0.1445,
+      "u": 0.985,
+      "governs": "motor peak, 3 kits/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 1417.6
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 36.0,
+      "wall": 2.0,
+      "id": 32.0,
+      "length": 407.8,
+      "mass_kg": 0.2448,
+      "occupied_l": 0.4151,
+      "material_l": 0.0871,
+      "u": 0.959,
+      "governs": "motor peak, 3 kits/stress",
+      "kt_room": 1.04,
+      "EI_nm2": 2201.5
+     }
+    },
+    "CFRP 0/90": {
+     "fits": true,
+     "room_d": 39.5,
+     "smallest": {
+      "material": "CFRP 0/90",
+      "od": 30.0,
+      "wall": 7.5,
+      "id": 15.0,
+      "length": 407.8,
+      "mass_kg": 0.3459,
+      "occupied_l": 0.2883,
+      "material_l": 0.2162,
+      "u": 0.988,
+      "governs": "motor peak, 3 kits/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 3354.8
+     },
+     "lightest": {
+      "material": "CFRP 0/90",
+      "od": 38.0,
+      "wall": 3.0,
+      "id": 32.0,
+      "length": 407.8,
+      "mass_kg": 0.2153,
+      "occupied_l": 0.4625,
+      "material_l": 0.1345,
+      "u": 0.994,
+      "governs": "motor peak, 3 kits/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 4579.4
+     }
+    }
+   },
+   "neck_if_rod_takes_the_couple": {
+    "6061-T6": {
+     "260": {
+      "material": "6061-T6",
+      "od": 35.0,
+      "wall": 8.0,
+      "id": 19.0,
+      "length": 100.0,
+      "mass_kg": 0.1832,
+      "occupied_l": 0.0962,
+      "material_l": 0.0679,
+      "u": 0.994,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 4634.5
+     },
+     "300": {
+      "material": "6061-T6",
+      "od": 32.0,
+      "wall": 7.5,
+      "id": 17.0,
+      "length": 100.0,
+      "mass_kg": 0.1559,
+      "occupied_l": 0.0804,
+      "material_l": 0.0577,
+      "u": 0.988,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 3263.9
+     },
+     "360": {
+      "material": "6061-T6",
+      "od": 26.0,
+      "wall": 6.0,
+      "id": 14.0,
+      "length": 100.0,
+      "mass_kg": 0.1018,
+      "occupied_l": 0.0531,
+      "material_l": 0.0377,
+      "u": 0.989,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 1415.6
+     }
+    },
+    "7075-T6": {
+     "260": {
+      "material": "7075-T6",
+      "od": 28.0,
+      "wall": 5.5,
+      "id": 17.0,
+      "length": 100.0,
+      "mass_kg": 0.1092,
+      "occupied_l": 0.0616,
+      "material_l": 0.0389,
+      "u": 0.992,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 1852.9
+     },
+     "300": {
+      "material": "7075-T6",
+      "od": 25.0,
+      "wall": 6.0,
+      "id": 13.0,
+      "length": 100.0,
+      "mass_kg": 0.1006,
+      "occupied_l": 0.0491,
+      "material_l": 0.0358,
+      "u": 0.97,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 1263.1
+     },
+     "360": {
+      "material": "7075-T6",
+      "od": 21.0,
+      "wall": 4.0,
+      "id": 13.0,
+      "length": 100.0,
+      "mass_kg": 0.06,
+      "occupied_l": 0.0346,
+      "material_l": 0.0214,
+      "u": 0.97,
+      "governs": "ceiling, rod takes the couple/euler",
+      "kt_room": 1.03,
+      "EI_nm2": 578.8
+     }
+    },
+    "CFRP 0/90": {
+     "260": {
+      "material": "CFRP 0/90",
+      "od": 32.0,
+      "wall": 8.0,
+      "id": 16.0,
+      "length": 100.0,
+      "mass_kg": 0.0965,
+      "occupied_l": 0.0804,
+      "material_l": 0.0603,
+      "u": 0.993,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 4342.9
+     },
+     "300": {
+      "material": "CFRP 0/90",
+      "od": 30.0,
+      "wall": 6.5,
+      "id": 17.0,
+      "length": 100.0,
+      "mass_kg": 0.0768,
+      "occupied_l": 0.0707,
+      "material_l": 0.048,
+      "u": 0.98,
+      "governs": "ceiling, rod takes the couple/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 3209.5
+     },
+     "360": {
+      "material": "CFRP 0/90",
+      "od": 27.0,
+      "wall": 6.0,
+      "id": 15.0,
+      "length": 100.0,
+      "mass_kg": 0.0633,
+      "occupied_l": 0.0573,
+      "material_l": 0.0396,
+      "u": 0.974,
+      "governs": "walk/stairs max/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 2124.2
+     }
+    }
+   },
+   "stiff_1mm": {
+    "7075-T6": {
+     "material": "7075-T6",
+     "od": 39.0,
+     "wall": 9.0,
+     "id": 21.0,
+     "length": 407.8,
+     "mass_kg": 0.9721,
+     "occupied_l": 0.4872,
+     "material_l": 0.3459,
+     "u": 0.547,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.83,
+     "EI_nm2": 7392.3,
+     "deflection_mm": 0.98
+    },
+    "CFRP 0/90": {
+     "material": "CFRP 0/90",
+     "od": 37.5,
+     "wall": 8.5,
+     "id": 20.5,
+     "length": 407.8,
+     "mass_kg": 0.5053,
+     "occupied_l": 0.4504,
+     "material_l": 0.3158,
+     "u": 0.991,
+     "governs": "ceiling 0053/stress",
+     "kt_room": 1.01,
+     "EI_nm2": 7956.3,
+     "deflection_mm": 0.91
+    }
+   }
+  },
+  "humerus": {
+   "length": 255.422,
+   "narrowest": {
+    "diameter": 45.2,
+    "station": 60.0
+   },
+   "a": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 28.0,
+      "wall": 6.0,
+      "id": 16.0,
+      "length": 255.4,
+      "mass_kg": 0.286,
+      "occupied_l": 0.1573,
+      "material_l": 0.1059,
+      "u": 0.983,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 1857.2
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 44.0,
+      "wall": 2.0,
+      "id": 40.0,
+      "length": 255.4,
+      "mass_kg": 0.182,
+      "occupied_l": 0.3884,
+      "material_l": 0.0674,
+      "u": 0.968,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 4018.3
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 22.0,
+      "wall": 4.5,
+      "id": 13.0,
+      "length": 255.4,
+      "mass_kg": 0.1776,
+      "occupied_l": 0.0971,
+      "material_l": 0.0632,
+      "u": 0.966,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.04,
+      "EI_nm2": 717.6
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 34.0,
+      "wall": 1.5,
+      "id": 31.0,
+      "length": 255.4,
+      "mass_kg": 0.1099,
+      "occupied_l": 0.2319,
+      "material_l": 0.0391,
+      "u": 0.956,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.05,
+      "EI_nm2": 1440.2
+     }
+    }
+   },
+   "b": {
+    "fits": true,
+    "room_d": 45.2,
+    "smallest": {
+     "material": "CFRP 0/90",
+     "od": 26.0,
+     "wall": 5.5,
+     "id": 15.0,
+     "length": 255.4,
+     "mass_kg": 0.1448,
+     "occupied_l": 0.1356,
+     "material_l": 0.0905,
+     "u": 0.97,
+     "governs": "fall 30 kN rating/stress",
+     "kt_room": 1.03,
+     "EI_nm2": 1795.2
+    },
+    "lightest": {
+     "material": "CFRP 0/90",
+     "od": 45.0,
+     "wall": 1.5,
+     "id": 42.0,
+     "length": 255.4,
+     "mass_kg": 0.0838,
+     "occupied_l": 0.4062,
+     "material_l": 0.0524,
+     "u": 0.977,
+     "governs": "fall 30 kN rating/stress",
+     "kt_room": 1.02,
+     "EI_nm2": 4369.0
+    }
+   },
+   "c": {
+    "elbow-ri30": {
+     "6061-T6": {
+      "fits": true,
+      "material": "6061-T6",
+      "od": 43.0,
+      "wall": 2.5,
+      "id": 38.0,
+      "u": 0.823,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 4510.6,
+      "room_from_joint_mm": [
+       22.0,
+       242.0
+      ],
+      "mass_kg": 0.2194,
+      "added_l": 0.0812,
+      "over_actuator_only": {
+       "length": 112.8,
+       "added_l": 0.0359,
+       "added_kg": 0.0969
+      }
+     },
+     "7075-T6": {
+      "fits": true,
+      "material": "7075-T6",
+      "od": 41.0,
+      "wall": 1.5,
+      "id": 38.0,
+      "u": 0.703,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 2583.8,
+      "room_from_joint_mm": [
+       22.0,
+       242.0
+      ],
+      "mass_kg": 0.1336,
+      "added_l": 0.0475,
+      "over_actuator_only": {
+       "length": 112.8,
+       "added_l": 0.021,
+       "added_kg": 0.059
+      }
+     },
+     "CFRP 0/90": {
+      "fits": true,
+      "material": "CFRP 0/90",
+      "od": 42.0,
+      "wall": 2.0,
+      "id": 38.0,
+      "u": 0.838,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 4535.2,
+      "room_from_joint_mm": [
+       22.0,
+       242.0
+      ],
+      "mass_kg": 0.1027,
+      "added_l": 0.0642,
+      "over_actuator_only": {
+       "length": 112.8,
+       "added_l": 0.0283,
+       "added_kg": 0.0454
+      }
+     }
+    },
+    "elbow-k044": {
+     "6061-T6": {
+      "fits": true,
+      "material": "6061-T6",
+      "od": 48.5,
+      "wall": 2.0,
+      "id": 44.5,
+      "u": 0.829,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 5450.9,
+      "room_from_joint_mm": [
+       32.0,
+       242.0
+      ],
+      "mass_kg": 0.2015,
+      "added_l": 0.0746,
+      "over_actuator_only": {
+       "length": 137.2,
+       "added_l": 0.0401,
+       "added_kg": 0.1082
+      }
+     },
+     "7075-T6": {
+      "fits": true,
+      "material": "7075-T6",
+      "od": 47.5,
+      "wall": 1.5,
+      "id": 44.5,
+      "u": 0.558,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 4079.2,
+      "room_from_joint_mm": [
+       32.0,
+       242.0
+      ],
+      "mass_kg": 0.1556,
+      "added_l": 0.0554,
+      "over_actuator_only": {
+       "length": 137.2,
+       "added_l": 0.0297,
+       "added_kg": 0.0836
+      }
+     },
+     "CFRP 0/90": {
+      "fits": true,
+      "material": "CFRP 0/90",
+      "od": 47.5,
+      "wall": 1.5,
+      "id": 44.5,
+      "u": 0.898,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 5165.7,
+      "room_from_joint_mm": [
+       32.0,
+       242.0
+      ],
+      "mass_kg": 0.0886,
+      "added_l": 0.0554,
+      "over_actuator_only": {
+       "length": 137.2,
+       "added_l": 0.0297,
+       "added_kg": 0.0476
+      }
+     }
+    },
+    "elbow-eci30": {
+     "6061-T6": {
+      "fits": true,
+      "material": "6061-T6",
+      "od": 38.0,
+      "wall": 3.0,
+      "id": 32.0,
+      "u": 0.868,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 3505.8,
+      "room_from_joint_mm": [
+       22.0,
+       252.0
+      ],
+      "mass_kg": 0.2275,
+      "added_l": 0.0843,
+      "over_actuator_only": {
+       "length": 170.1,
+       "added_l": 0.0561,
+       "added_kg": 0.1515
+      }
+     },
+     "7075-T6": {
+      "fits": true,
+      "material": "7075-T6",
+      "od": 35.0,
+      "wall": 1.5,
+      "id": 32.0,
+      "u": 0.911,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 1577.0,
+      "room_from_joint_mm": [
+       12.0,
+       252.0
+      ],
+      "mass_kg": 0.1133,
+      "added_l": 0.0403,
+      "over_actuator_only": {
+       "length": 170.1,
+       "added_l": 0.0269,
+       "added_kg": 0.0755
+      }
+     },
+     "CFRP 0/90": {
+      "fits": true,
+      "material": "CFRP 0/90",
+      "od": 37.0,
+      "wall": 2.5,
+      "id": 32.0,
+      "u": 0.851,
+      "governs": "fall 30 kN rating/stress",
+      "EI_nm2": 3647.3,
+      "room_from_joint_mm": [
+       12.0,
+       252.0
+      ],
+      "mass_kg": 0.1107,
+      "added_l": 0.0692,
+      "over_actuator_only": {
+       "length": 170.1,
+       "added_l": 0.0461,
+       "added_kg": 0.0737
+      }
+     }
+    }
+   },
+   "with_kt_2": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 36.0,
+      "wall": 8.0,
+      "id": 20.0,
+      "length": 255.4,
+      "mass_kg": 0.4853,
+      "occupied_l": 0.26,
+      "material_l": 0.1797,
+      "u": 0.988,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 5139.5
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 44.0,
+      "wall": 4.5,
+      "id": 35.0,
+      "length": 255.4,
+      "mass_kg": 0.3851,
+      "occupied_l": 0.3884,
+      "material_l": 0.1426,
+      "u": 0.97,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 7601.2
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 28.0,
+      "wall": 6.0,
+      "id": 16.0,
+      "length": 255.4,
+      "mass_kg": 0.2976,
+      "occupied_l": 0.1573,
+      "material_l": 0.1059,
+      "u": 0.981,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 1915.7
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 44.0,
+      "wall": 2.0,
+      "id": 40.0,
+      "length": 255.4,
+      "mass_kg": 0.1894,
+      "occupied_l": 0.3884,
+      "material_l": 0.0674,
+      "u": 0.966,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.04,
+      "EI_nm2": 4144.8
+     }
+    },
+    "CFRP 0/90": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "CFRP 0/90",
+      "od": 33.0,
+      "wall": 7.5,
+      "id": 18.0,
+      "length": 255.4,
+      "mass_kg": 0.2455,
+      "occupied_l": 0.2185,
+      "material_l": 0.1535,
+      "u": 0.99,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 4775.5
+     },
+     "lightest": {
+      "material": "CFRP 0/90",
+      "od": 43.0,
+      "wall": 3.5,
+      "id": 36.0,
+      "length": 255.4,
+      "mass_kg": 0.1775,
+      "occupied_l": 0.3709,
+      "material_l": 0.1109,
+      "u": 0.992,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.01,
+      "EI_nm2": 7683.5
+     }
+    }
+   },
+   "u_at_high_elbow_moment": {
+    "6061-T6": 1.211,
+    "7075-T6": 1.204
+   }
+  },
+  "forearm": {
+   "length": 259.627,
+   "narrowest": {
+    "diameter": 22.5,
+    "station": 259.6
+   },
+   "stepped": {
+    "6061-T6": {
+     "material": "6061-T6",
+     "upper": {
+      "od": 28.0,
+      "wall": 6.0,
+      "to_station": 230.0
+     },
+     "wrist": {
+      "od": 22.5,
+      "wall": 3.0
+     },
+     "mass_kg": 0.2722,
+     "occupied_l": 0.1534,
+     "material_l": 0.1008,
+     "u_upper": 0.983,
+     "u_wrist": 0.866,
+     "governs": "fall 30 kN rating",
+     "EI_nm2": 1857.2
+    },
+    "7075-T6": {
+     "material": "7075-T6",
+     "upper": {
+      "od": 22.0,
+      "wall": 4.5,
+      "to_station": 259.6
+     },
+     "wrist": {
+      "od": 22.5,
+      "wall": 0
+     },
+     "mass_kg": 0.1805,
+     "occupied_l": 0.0987,
+     "material_l": 0.0642,
+     "u_upper": 0.966,
+     "u_wrist": null,
+     "governs": "fall 30 kN rating",
+     "EI_nm2": 717.6
+    },
+    "CFRP 0/90": {
+     "material": "CFRP 0/90",
+     "upper": {
+      "od": 26.0,
+      "wall": 5.5,
+      "to_station": 240.0
+     },
+     "wrist": {
+      "od": 22.5,
+      "wall": 2.0
+     },
+     "mass_kg": 0.1401,
+     "occupied_l": 0.1352,
+     "material_l": 0.0875,
+     "u_upper": 0.97,
+     "u_wrist": 0.993,
+     "governs": "fall 30 kN rating",
+     "EI_nm2": 1795.2
+    }
+   },
+   "one_straight_tube_22p5": {
+    "6061-T6": {
+     "fits": false,
+     "room_d": 22.5,
+     "solid_u": 1.488,
+     "governs": "fall 30 kN rating/stress"
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 22.5,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 22.0,
+      "wall": 4.5,
+      "id": 13.0,
+      "length": 259.6,
+      "mass_kg": 0.1805,
+      "occupied_l": 0.0987,
+      "material_l": 0.0642,
+      "u": 0.966,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.04,
+      "EI_nm2": 717.6
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 22.5,
+      "wall": 4.0,
+      "id": 14.5,
+      "length": 259.6,
+      "mass_kg": 0.1696,
+      "occupied_l": 0.1032,
+      "material_l": 0.0604,
+      "u": 0.976,
+      "governs": "fall 30 kN rating/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 739.9
+     }
+    },
+    "CFRP 0/90": {
+     "fits": false,
+     "room_d": 22.5,
+     "solid_u": 1.196,
+     "governs": "fall 30 kN rating/stress"
+    }
+   },
+   "c": "no actuator is housed in the forearm in v1; the v2 wrist and finger motors were never sized"
+  },
+  "clavicle": {
+   "length": 176.4,
+   "room_d": 26.72,
+   "moment_if_held_at_sternum_nm": 5279.1,
+   "ceiling_moment_nm": 134.5,
+   "strut": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 26.72,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 24.0,
+      "wall": 5.0,
+      "id": 14.0,
+      "length": 176.4,
+      "mass_kg": 0.1421,
+      "occupied_l": 0.0798,
+      "material_l": 0.0526,
+      "u": 0.968,
+      "governs": "service 140 N m/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 992.2
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 26.72,
+      "wall": 3.0,
+      "id": 20.72,
+      "length": 176.4,
+      "mass_kg": 0.1065,
+      "occupied_l": 0.0989,
+      "material_l": 0.0394,
+      "u": 0.972,
+      "governs": "service 140 N m/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 1100.6
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 26.72,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 19.0,
+      "wall": 4.0,
+      "id": 11.0,
+      "length": 176.4,
+      "mass_kg": 0.0934,
+      "occupied_l": 0.05,
+      "material_l": 0.0333,
+      "u": 0.97,
+      "governs": "service 140 N m/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 403.6
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 25.0,
+      "wall": 1.5,
+      "id": 22.0,
+      "length": 176.4,
+      "mass_kg": 0.0549,
+      "occupied_l": 0.0866,
+      "material_l": 0.0195,
+      "u": 0.944,
+      "governs": "service 140 N m/stress",
+      "kt_room": 1.06,
+      "EI_nm2": 545.5
+     }
+    },
+    "CFRP 0/90": {
+     "fits": true,
+     "room_d": 26.72,
+     "smallest": {
+      "material": "CFRP 0/90",
+      "od": 22.0,
+      "wall": 5.0,
+      "id": 12.0,
+      "length": 176.4,
+      "mass_kg": 0.0754,
+      "occupied_l": 0.0671,
+      "material_l": 0.0471,
+      "u": 0.98,
+      "governs": "service 140 N m/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 943.3
+     },
+     "lightest": {
+      "material": "CFRP 0/90",
+      "od": 26.0,
+      "wall": 2.5,
+      "id": 21.0,
+      "length": 176.4,
+      "mass_kg": 0.0521,
+      "occupied_l": 0.0937,
+      "material_l": 0.0326,
+      "u": 0.942,
+      "governs": "service 140 N m/stress",
+      "kt_room": 1.06,
+      "EI_nm2": 1159.7
+     }
+    }
+   },
+   "cantilever": {
+    "6061-T6": {
+     "fits": false,
+     "room_d": 26.72,
+     "solid_u": 11.696,
+     "governs": "fall 30 kN across, held at the sternum/stress"
+    },
+    "7075-T6": {
+     "fits": false,
+     "room_d": 26.72,
+     "solid_u": 5.836,
+     "governs": "fall 30 kN across, held at the sternum/stress"
+    },
+    "CFRP 0/90": {
+     "fits": false,
+     "room_d": 26.72,
+     "solid_u": 9.396,
+     "governs": "fall 30 kN across, held at the sternum/stress"
+    }
+   },
+   "element_offset_mm": {
+    "6061-T6": {
+     "solid": 15.0,
+     "wall_4mm": 11.4
+    },
+    "7075-T6": {
+     "solid": 30.2,
+     "wall_4mm": 22.9
+    }
+   },
+   "strut_thin": {
+    "6061-T6": {
+     "material": "6061-T6",
+     "od": 26.72,
+     "wall": 3.0,
+     "id": 20.72,
+     "length": 176.4,
+     "mass_kg": 0.1065,
+     "occupied_l": 0.0989,
+     "material_l": 0.0394,
+     "u": 0.972,
+     "governs": "service 140 N m/stress",
+     "kt_room": 1.03,
+     "EI_nm2": 1100.6
+    },
+    "7075-T6": {
+     "material": "7075-T6",
+     "od": 26.72,
+     "wall": 1.5,
+     "id": 23.72,
+     "length": 176.4,
+     "mass_kg": 0.0589,
+     "occupied_l": 0.0989,
+     "material_l": 0.021,
+     "u": 0.817,
+     "governs": "service 140 N m/stress",
+     "kt_room": 1.22,
+     "EI_nm2": 673.9
+    },
+    "CFRP 0/90": {
+     "material": "CFRP 0/90",
+     "od": 26.72,
+     "wall": 2.5,
+     "id": 21.72,
+     "length": 176.4,
+     "mass_kg": 0.0537,
+     "occupied_l": 0.0989,
+     "material_l": 0.0336,
+     "u": 0.885,
+     "governs": "service 140 N m/stress",
+     "kt_room": 1.13,
+     "EI_nm2": 1268.7
+    }
+   },
+   "strut_17p4_room": {
+    "6061-T6": {
+     "fits": false,
+     "room_d": 17.4,
+     "solid_u": 2.246,
+     "governs": "service 140 N m/stress"
+    },
+    "7075-T6": {
+     "fits": false,
+     "room_d": 17.4,
+     "solid_u": 1.121,
+     "governs": "service 140 N m/stress"
+    },
+    "CFRP 0/90": {
+     "fits": false,
+     "room_d": 17.4,
+     "solid_u": 1.805,
+     "governs": "service 140 N m/stress"
+    }
+   }
+  },
+  "pelvis_frame": {
+   "span": 175.6,
+   "hip_resultant_nm": 615.4,
+   "boxes": {
+    "6061-T6": [
+     {
+      "material": "6061-T6",
+      "section": [
+       40,
+       40
+      ],
+      "wall": 6.5,
+      "length": 175.6,
+      "mass_kg": 0.413,
+      "material_l": 0.1529,
+      "occupied_l": 0.281,
+      "u": 0.98,
+      "governs": "spine ceilings through one hip side/stress"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       50,
+       50
+      ],
+      "wall": 3.5,
+      "length": 175.6,
+      "mass_kg": 0.3087,
+      "material_l": 0.1143,
+      "occupied_l": 0.439,
+      "u": 0.926,
+      "governs": "spine ceilings through one hip side/stress"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       60,
+       60
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.2726,
+      "material_l": 0.101,
+      "occupied_l": 0.6322,
+      "u": 0.847,
+      "governs": "spine ceilings through one hip side/stress"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       60,
+       80
+      ],
+      "wall": 2.0,
+      "length": 175.6,
+      "mass_kg": 0.2579,
+      "material_l": 0.0955,
+      "occupied_l": 0.8429,
+      "u": 0.907,
+      "governs": "hip ceilings, vector at 0 deg/plate"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       80,
+       80
+      ],
+      "wall": 2.0,
+      "length": 175.6,
+      "mass_kg": 0.2959,
+      "material_l": 0.1096,
+      "occupied_l": 1.1238,
+      "u": 0.703,
+      "governs": "hip ceilings, vector at 0 deg/plate"
+     }
+    ],
+    "7075-T6": [
+     {
+      "material": "7075-T6",
+      "section": [
+       40,
+       40
+      ],
+      "wall": 3.0,
+      "length": 175.6,
+      "mass_kg": 0.2191,
+      "material_l": 0.078,
+      "occupied_l": 0.281,
+      "u": 0.921,
+      "governs": "walk p95 fatigue, spine row at its peak/fatigue"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       50,
+       50
+      ],
+      "wall": 2.0,
+      "length": 175.6,
+      "mass_kg": 0.1895,
+      "material_l": 0.0674,
+      "occupied_l": 0.439,
+      "u": 0.853,
+      "governs": "walk p95 fatigue, spine row at its peak/fatigue"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       60,
+       60
+      ],
+      "wall": 2.0,
+      "length": 175.6,
+      "mass_kg": 0.229,
+      "material_l": 0.0815,
+      "occupied_l": 0.6322,
+      "u": 0.687,
+      "governs": "hip ceilings, vector at 0 deg/plate"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       60,
+       80
+      ],
+      "wall": 2.0,
+      "length": 175.6,
+      "mass_kg": 0.2684,
+      "material_l": 0.0955,
+      "occupied_l": 0.8429,
+      "u": 0.879,
+      "governs": "hip ceilings, vector at 0 deg/plate"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       80,
+       80
+      ],
+      "wall": 2.0,
+      "length": 175.6,
+      "mass_kg": 0.3079,
+      "material_l": 0.1096,
+      "occupied_l": 1.1238,
+      "u": 0.682,
+      "governs": "hip ceilings, vector at 0 deg/plate"
+     }
+    ]
+   },
+   "at_motor_peak": {
+    "6061-T6": [
+     {
+      "material": "6061-T6",
+      "section": [
+       40,
+       40
+      ],
+      "fits": false
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       50,
+       50
+      ],
+      "wall": 5.5,
+      "length": 175.6,
+      "mass_kg": 0.4642,
+      "material_l": 0.1719,
+      "occupied_l": 0.439,
+      "u": 0.955,
+      "governs": "shortlisted hip motors' peak/stress"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       60,
+       60
+      ],
+      "wall": 3.5,
+      "length": 175.6,
+      "mass_kg": 0.375,
+      "material_l": 0.1389,
+      "occupied_l": 0.6322,
+      "u": 0.891,
+      "governs": "shortlisted hip motors' peak/stress"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       60,
+       80
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.32,
+      "material_l": 0.1185,
+      "occupied_l": 0.8429,
+      "u": 0.852,
+      "governs": "shortlisted hip motors' peak/stress"
+     },
+     {
+      "material": "6061-T6",
+      "section": [
+       80,
+       80
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.3674,
+      "material_l": 0.1361,
+      "occupied_l": 1.1238,
+      "u": 0.649,
+      "governs": "shortlisted hip motors' peak/stress"
+     }
+    ],
+    "7075-T6": [
+     {
+      "material": "7075-T6",
+      "section": [
+       40,
+       40
+      ],
+      "wall": 4.0,
+      "length": 175.6,
+      "mass_kg": 0.2842,
+      "material_l": 0.1011,
+      "occupied_l": 0.281,
+      "u": 0.993,
+      "governs": "shortlisted hip motors' peak/stress"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       50,
+       50
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.2344,
+      "material_l": 0.0834,
+      "occupied_l": 0.439,
+      "u": 0.873,
+      "governs": "shortlisted hip motors' peak/stress"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       60,
+       60
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.2837,
+      "material_l": 0.101,
+      "occupied_l": 0.6322,
+      "u": 0.592,
+      "governs": "shortlisted hip motors' peak/stress"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       60,
+       80
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.3331,
+      "material_l": 0.1185,
+      "occupied_l": 0.8429,
+      "u": 0.748,
+      "governs": "shortlisted hip motors' peak/plate"
+     },
+     {
+      "material": "7075-T6",
+      "section": [
+       80,
+       80
+      ],
+      "wall": 2.5,
+      "length": 175.6,
+      "mass_kg": 0.3824,
+      "material_l": 0.1361,
+      "occupied_l": 1.1238,
+      "u": 0.57,
+      "governs": "shortlisted hip motors' peak/plate"
+     }
+    ]
+   },
+   "harmonia": {
+    "volume_l": 0.8,
+    "mass_kg": 1.5
+   },
+   "fall_what_if": {
+    "10": {
+     "rating_kn": 15.0,
+     "axial_area_6061_mm2": 62.0,
+     "bending_at_60mm_standoff_nm": 900
+    },
+    "20": {
+     "rating_kn": 30.0,
+     "axial_area_6061_mm2": 124.0,
+     "bending_at_60mm_standoff_nm": 1800
+    },
+    "40": {
+     "rating_kn": 60.0,
+     "axial_area_6061_mm2": 249.0,
+     "bending_at_60mm_standoff_nm": 3600
+    }
+   }
+  },
+  "waist_link": {
+   "length": 127.19,
+   "tubes": {
+    "6061-T6": {
+     "30": null,
+     "40": null,
+     "50": {
+      "material": "6061-T6",
+      "od": 50,
+      "wall": 5.5,
+      "id": 39.0,
+      "length": 127.2,
+      "mass_kg": 0.2641,
+      "occupied_l": 0.2497,
+      "material_l": 0.0978,
+      "u": 0.973,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 13313.9
+     },
+     "60": {
+      "material": "6061-T6",
+      "od": 60,
+      "wall": 3.5,
+      "id": 53.0,
+      "length": 127.2,
+      "mass_kg": 0.2133,
+      "occupied_l": 0.3596,
+      "material_l": 0.079,
+      "u": 0.908,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.1,
+      "EI_nm2": 17145.7
+     },
+     "80": {
+      "material": "6061-T6",
+      "od": 80,
+      "wall": 2.0,
+      "id": 76.0,
+      "length": 127.2,
+      "mass_kg": 0.1683,
+      "occupied_l": 0.6393,
+      "material_l": 0.0623,
+      "u": 0.809,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.24,
+      "EI_nm2": 25696.8
+     }
+    },
+    "7075-T6": {
+     "30": null,
+     "40": {
+      "material": "7075-T6",
+      "od": 40,
+      "wall": 4.5,
+      "id": 31.0,
+      "length": 127.2,
+      "mass_kg": 0.1794,
+      "occupied_l": 0.1598,
+      "material_l": 0.0638,
+      "u": 0.934,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.07,
+      "EI_nm2": 5709.1
+     },
+     "50": {
+      "material": "7075-T6",
+      "od": 50,
+      "wall": 2.5,
+      "id": 45.0,
+      "length": 127.2,
+      "mass_kg": 0.1333,
+      "occupied_l": 0.2497,
+      "material_l": 0.0475,
+      "u": 0.89,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.12,
+      "EI_nm2": 7498.4
+     },
+     "60": {
+      "material": "7075-T6",
+      "od": 60,
+      "wall": 1.5,
+      "id": 57.0,
+      "length": 127.2,
+      "mass_kg": 0.0985,
+      "occupied_l": 0.3596,
+      "material_l": 0.0351,
+      "u": 0.956,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.05,
+      "EI_nm2": 8386.7
+     },
+     "80": {
+      "material": "7075-T6",
+      "od": 80,
+      "wall": 1.5,
+      "id": 77.0,
+      "length": 127.2,
+      "mass_kg": 0.1322,
+      "occupied_l": 0.6393,
+      "material_l": 0.0471,
+      "u": 0.542,
+      "governs": "spine rows, fatigue/fatigue",
+      "kt_room": 1.85,
+      "EI_nm2": 20258.4
+     }
+    },
+    "CFRP 0/90": {
+     "30": null,
+     "40": null,
+     "50": {
+      "material": "CFRP 0/90",
+      "od": 50,
+      "wall": 4.5,
+      "id": 41.0,
+      "length": 127.2,
+      "mass_kg": 0.1309,
+      "occupied_l": 0.2497,
+      "material_l": 0.0818,
+      "u": 1.0,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 15127.8
+     },
+     "60": {
+      "material": "CFRP 0/90",
+      "od": 60,
+      "wall": 3.0,
+      "id": 54.0,
+      "length": 127.2,
+      "mass_kg": 0.1093,
+      "occupied_l": 0.3596,
+      "material_l": 0.0683,
+      "u": 0.923,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.08,
+      "EI_nm2": 19690.2
+     },
+     "80": {
+      "material": "CFRP 0/90",
+      "od": 80,
+      "wall": 1.5,
+      "id": 77.0,
+      "length": 127.2,
+      "mass_kg": 0.0753,
+      "occupied_l": 0.6393,
+      "material_l": 0.0471,
+      "u": 0.946,
+      "governs": "spine ceilings 0053/stress",
+      "kt_room": 1.06,
+      "EI_nm2": 25654.4
+     }
+    }
+   },
+   "harmonia": {
+    "volume_l": 0.3,
+    "mass_kg": 0.5
+   }
+  },
+  "foot_frame": {
+   "ceiling_nm": 599.7,
+   "toe_reaction_n": 4682.0,
+   "heel_pin_n": 16658.0,
+   "ribs": {
+    "6061-T6": {
+     "rib_total_width": 16.0,
+     "height_at_ankle": 44,
+     "governs": "ceiling 0053",
+     "u": 0.964,
+     "material_l": 0.114,
+     "mass_kg": 0.3077,
+     "envelope_l": 0.2166
+    },
+    "7075-T6": {
+     "rib_total_width": 16.0,
+     "height_at_ankle": 31,
+     "governs": "ceiling 0053",
+     "u": 0.969,
+     "material_l": 0.0887,
+     "mass_kg": 0.2493,
+     "envelope_l": 0.1526
+    }
+   }
+  }
+ },
+ "deflection_mm": {
+  "limit": "advisory: leg 1 mm per member at the ankle, arm 1 mm at the wrist (0019 D3)",
+  "6061-T6": {
+   "femur_sagittal": {
+    "smallest": 1.88,
+    "lightest": 0.74
+   },
+   "femur_frontal": {
+    "smallest": 2.2,
+    "lightest": 0.86
+   },
+   "tibia_sagittal": {
+    "smallest": 0.94,
+    "lightest": 0.92
+   },
+   "arm_at_wrist": 0.51
+  },
+  "7075-T6": {
+   "femur_sagittal": {
+    "smallest": 4.82,
+    "lightest": 2.39
+   },
+   "femur_frontal": {
+    "smallest": 5.62,
+    "lightest": 2.79
+   },
+   "tibia_sagittal": {
+    "smallest": 2.21,
+    "lightest": 1.65
+   },
+   "arm_at_wrist": 1.32
+  },
+  "CFRP 0/90": {
+   "femur_sagittal": {
+    "smallest": 1.09,
+    "lightest": 0.59
+   },
+   "femur_frontal": {
+    "smallest": 1.27,
+    "lightest": 0.69
+   },
+   "tibia_sagittal": {
+    "smallest": 0.89,
+    "lightest": 0.85
+   },
+   "arm_at_wrist": 0.53
+  }
+ }
+}

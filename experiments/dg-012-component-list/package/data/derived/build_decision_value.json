@@ -1,0 +1,1508 @@
+[
+ {
+  "answer_removes": "Picking the chest cables drops six of twelve options; picking the joint drops the other six, but today no forward-and-back motor fits on the joint.",
+  "blocked_rows": [
+   "thorax.shoulder-torque-limiters",
+   "thorax.shoulder-overload-bypass",
+   "thorax.shoulder-ball-socket",
+   "thorax.shoulder-gimbal",
+   "thorax.clavicle-fall-sweep",
+   "thorax.harness"
+  ],
+  "cases": {
+   "chest Bowden: pitch.ak10v3-bowden + roll.ak60-39-bowden": {
+    "kg": 4.264,
+    "litres": 1.994,
+    "segments": {
+     "seg.thorax": [
+      1.994,
+      4.264
+     ]
+    }
+   },
+   "chest Bowden: pitch.ak10v3-bowden + roll.ake90-bowden": {
+    "kg": 5.963,
+    "litres": 2.305,
+    "segments": {
+     "seg.thorax": [
+      2.305,
+      5.963
+     ]
+    }
+   },
+   "chest Bowden: pitch.ak10v3-bowden + roll.akh70-16-bowden": {
+    "kg": 4.521,
+    "litres": 2.113,
+    "segments": {
+     "seg.thorax": [
+      2.113,
+      4.521
+     ]
+    }
+   },
+   "chest Bowden: pitch.ak80-8-bowden + roll.ak60-39-bowden": {
+    "kg": 3.526,
+    "litres": 1.722,
+    "segments": {
+     "seg.thorax": [
+      1.722,
+      3.526
+     ]
+    }
+   },
+   "chest Bowden: pitch.ak80-8-bowden + roll.ake90-bowden": {
+    "kg": 5.224,
+    "litres": 2.033,
+    "segments": {
+     "seg.thorax": [
+      2.033,
+      5.224
+     ]
+    }
+   },
+   "chest Bowden: pitch.ak80-8-bowden + roll.akh70-16-bowden": {
+    "kg": 3.782,
+    "litres": 1.842,
+    "segments": {
+     "seg.thorax": [
+      1.842,
+      3.782
+     ]
+    }
+   },
+   "chest Bowden: pitch.ake90-bowden + roll.ak60-39-bowden": {
+    "kg": 5.611,
+    "litres": 2.029,
+    "segments": {
+     "seg.thorax": [
+      2.029,
+      5.611
+     ]
+    }
+   },
+   "chest Bowden: pitch.ake90-bowden + roll.ake90-bowden": {
+    "kg": 7.31,
+    "litres": 2.34,
+    "segments": {
+     "seg.thorax": [
+      2.34,
+      7.31
+     ]
+    }
+   },
+   "chest Bowden: pitch.ake90-bowden + roll.akh70-16-bowden": {
+    "kg": 5.868,
+    "litres": 2.148,
+    "segments": {
+     "seg.thorax": [
+      2.148,
+      5.868
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ak10v3-direct + roll.k044100-screw": {
+    "kg": 2.983,
+    "litres": 1.449,
+    "segments": {
+     "seg.thorax": [
+      1.449,
+      2.983
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ak10v3-direct + roll.ri60-screw": {
+    "kg": 3.096,
+    "litres": 1.395,
+    "segments": {
+     "seg.thorax": [
+      1.395,
+      3.096
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ak10v3-direct + roll.ro60-screw": {
+    "kg": 3.203,
+    "litres": 1.401,
+    "segments": {
+     "seg.thorax": [
+      1.401,
+      3.203
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ake80-direct + roll.k044100-screw": {
+    "kg": 2.268,
+    "litres": 1.035,
+    "segments": {
+     "seg.thorax": [
+      1.035,
+      2.268
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ake80-direct + roll.ri60-screw": {
+    "kg": 2.381,
+    "litres": 0.981,
+    "segments": {
+     "seg.thorax": [
+      0.981,
+      2.381
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ake80-direct + roll.ro60-screw": {
+    "kg": 2.488,
+    "litres": 0.986,
+    "segments": {
+     "seg.thorax": [
+      0.986,
+      2.488
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ake90-direct + roll.k044100-screw": {
+    "kg": 4.213,
+    "litres": 1.441,
+    "segments": {
+     "seg.thorax": [
+      1.441,
+      4.213
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ake90-direct + roll.ri60-screw": {
+    "kg": 4.326,
+    "litres": 1.387,
+    "segments": {
+     "seg.thorax": [
+      1.387,
+      4.326
+     ]
+    }
+   },
+   "pitch on the joint, roll by screw: pitch.ake90-direct + roll.ro60-screw": {
+    "kg": 4.433,
+    "litres": 1.392,
+    "segments": {
+     "seg.thorax": [
+      1.392,
+      4.433
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 1.359,
+  "decision": "Shoulder concept: pitch and roll from the chest, or on the joint",
+  "key": "shoulder",
+  "live_cases": [
+   "chest Bowden: pitch.ak10v3-bowden + roll.ak60-39-bowden",
+   "chest Bowden: pitch.ak10v3-bowden + roll.ake90-bowden",
+   "chest Bowden: pitch.ake90-bowden + roll.ak60-39-bowden",
+   "chest Bowden: pitch.ake90-bowden + roll.ake90-bowden"
+  ],
+  "note": "No pairing with pitch on the joint is live: every pitch motor there is too wide. The live spread is the choice of motors inside the chest-cable concept.",
+  "rank": 1,
+  "row_ids": [
+   "thorax.pitch.ak10v3-bowden.bearings",
+   "thorax.pitch.ak10v3-bowden.capstan",
+   "thorax.pitch.ak10v3-bowden.conduits",
+   "thorax.pitch.ak10v3-bowden.drum",
+   "thorax.pitch.ak10v3-bowden.motor",
+   "thorax.pitch.ak10v3-bowden.mount",
+   "thorax.pitch.ak10v3-direct.motor",
+   "thorax.pitch.ak10v3-direct.mount",
+   "thorax.pitch.ak80-8-bowden.bearings",
+   "thorax.pitch.ak80-8-bowden.capstan",
+   "thorax.pitch.ak80-8-bowden.conduits",
+   "thorax.pitch.ak80-8-bowden.drum",
+   "thorax.pitch.ak80-8-bowden.motor",
+   "thorax.pitch.ak80-8-bowden.mount",
+   "thorax.pitch.ake80-direct.driver",
+   "thorax.pitch.ake80-direct.motor",
+   "thorax.pitch.ake80-direct.mount",
+   "thorax.pitch.ake90-bowden.bearings",
+   "thorax.pitch.ake90-bowden.capstan",
+   "thorax.pitch.ake90-bowden.conduits",
+   "thorax.pitch.ake90-bowden.driver",
+   "thorax.pitch.ake90-bowden.drum",
+   "thorax.pitch.ake90-bowden.motor",
+   "thorax.pitch.ake90-bowden.mount",
+   "thorax.pitch.ake90-direct.driver",
+   "thorax.pitch.ake90-direct.motor",
+   "thorax.pitch.ake90-direct.mount",
+   "thorax.roll.ak60-39-bowden.bearings",
+   "thorax.roll.ak60-39-bowden.capstan",
+   "thorax.roll.ak60-39-bowden.conduits",
+   "thorax.roll.ak60-39-bowden.drum",
+   "thorax.roll.ak60-39-bowden.motor",
+   "thorax.roll.ak60-39-bowden.mount",
+   "thorax.roll.ake90-bowden.bearings",
+   "thorax.roll.ake90-bowden.capstan",
+   "thorax.roll.ake90-bowden.conduits",
+   "thorax.roll.ake90-bowden.driver",
+   "thorax.roll.ake90-bowden.drum",
+   "thorax.roll.ake90-bowden.motor",
+   "thorax.roll.ake90-bowden.mount",
+   "thorax.roll.akh70-16-bowden.bearings",
+   "thorax.roll.akh70-16-bowden.capstan",
+   "thorax.roll.akh70-16-bowden.conduits",
+   "thorax.roll.akh70-16-bowden.drum",
+   "thorax.roll.akh70-16-bowden.motor",
+   "thorax.roll.akh70-16-bowden.mount",
+   "thorax.roll.k044100-screw.bearings",
+   "thorax.roll.k044100-screw.driver",
+   "thorax.roll.k044100-screw.lever",
+   "thorax.roll.k044100-screw.motor",
+   "thorax.roll.k044100-screw.mount",
+   "thorax.roll.k044100-screw.screw",
+   "thorax.roll.ri60-screw.bearings",
+   "thorax.roll.ri60-screw.driver",
+   "thorax.roll.ri60-screw.lever",
+   "thorax.roll.ri60-screw.motor",
+   "thorax.roll.ri60-screw.mount",
+   "thorax.roll.ri60-screw.screw",
+   "thorax.roll.ro60-screw.bearings",
+   "thorax.roll.ro60-screw.driver",
+   "thorax.roll.ro60-screw.lever",
+   "thorax.roll.ro60-screw.motor",
+   "thorax.roll.ro60-screw.mount",
+   "thorax.roll.ro60-screw.screw"
+  ],
+  "rows_that_appear_or_change": 64,
+  "spread": {
+   "kg": 5.042,
+   "litres": 1.359,
+   "segments": {
+    "seg.thorax": {
+     "kg": 5.042,
+     "litres": 1.359
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 3.046,
+   "litres": 0.346,
+   "segments": {
+    "seg.thorax": {
+     "kg": 3.046,
+     "litres": 0.346
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "Rigid takes the three neck motors, their cables, mounts and boards out of the chest, and with them three options nobody has a load or a concept for.",
+  "blocked_rows": [
+   "head_neck.mass-dummy",
+   "head_neck.neck-encoders",
+   "head_neck.sensor-reader",
+   "thorax.harness"
+  ],
+  "cases": {
+   "neck rigid": {
+    "kg": 0.136,
+    "litres": 0.101,
+    "segments": {
+     "seg.head_neck": [
+      0.101,
+      0.136
+     ]
+    }
+   },
+   "neck.ak45-36": {
+    "kg": 1.356,
+    "litres": 0.547,
+    "segments": {
+     "seg.thorax": [
+      0.547,
+      1.356
+     ]
+    }
+   },
+   "neck.ak60-6": {
+    "kg": 1.523,
+    "litres": 0.822,
+    "segments": {
+     "seg.thorax": [
+      0.822,
+      1.523
+     ]
+    }
+   },
+   "neck.ake60": {
+    "kg": 1.213,
+    "litres": 0.681,
+    "segments": {
+     "seg.thorax": [
+      0.681,
+      1.213
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0.822,
+  "decision": "Does the neck move in v1",
+  "key": "neck",
+  "live_cases": [
+   "neck rigid",
+   "neck.ak45-36",
+   "neck.ake60"
+  ],
+  "note": "",
+  "rank": 2,
+  "row_ids": [
+   "head_neck.neck-lock",
+   "thorax.neck.ak45-36.bearings",
+   "thorax.neck.ak45-36.cables",
+   "thorax.neck.ak45-36.motor",
+   "thorax.neck.ak45-36.mount",
+   "thorax.neck.ak60-6.bearings",
+   "thorax.neck.ak60-6.cables",
+   "thorax.neck.ak60-6.motor",
+   "thorax.neck.ak60-6.mount",
+   "thorax.neck.ake60.bearings",
+   "thorax.neck.ake60.cables",
+   "thorax.neck.ake60.driver",
+   "thorax.neck.ake60.motor",
+   "thorax.neck.ake60.mount"
+  ],
+  "rows_that_appear_or_change": 14,
+  "spread": {
+   "kg": 1.387,
+   "litres": 0.721,
+   "segments": {
+    "seg.head_neck": {
+     "kg": 0.136,
+     "litres": 0.101
+    },
+    "seg.thorax": {
+     "kg": 1.523,
+     "litres": 0.822
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 1.221,
+   "litres": 0.581,
+   "segments": {
+    "seg.head_neck": {
+     "kg": 0.136,
+     "litres": 0.101
+    },
+    "seg.thorax": {
+     "kg": 1.356,
+     "litres": 0.681
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "Gears on the shaft remove the 118 to 212 mm cable wheels and let the shaft bearings and guide pulleys shrink; cable stages remove two gear units with no price or seller on record.",
+  "blocked_rows": [
+   "pelvis.spine-fe-shaft",
+   "pelvis.spine-lat-shaft",
+   "pelvis.spine-lat-bearings",
+   "pelvis.spine-hubs"
+  ],
+  "cases": {
+   "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4": {
+    "kg": 6.7,
+    "litres": 2.956,
+    "segments": {
+     "seg.pelvis": [
+      2.956,
+      6.7
+     ]
+    }
+   },
+   "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5": {
+    "kg": 7.663,
+    "litres": 3.113,
+    "segments": {
+     "seg.pelvis": [
+      3.113,
+      7.663
+     ]
+    }
+   },
+   "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25": {
+    "kg": 7.363,
+    "litres": 2.963,
+    "segments": {
+     "seg.pelvis": [
+      2.963,
+      7.363
+     ]
+    }
+   },
+   "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4": {
+    "kg": 5.793,
+    "litres": 2.907,
+    "segments": {
+     "seg.pelvis": [
+      2.907,
+      5.793
+     ]
+    }
+   },
+   "spine-fe.ake90-cable5 + spine-lat.ake90-cable5": {
+    "kg": 6.756,
+    "litres": 3.063,
+    "segments": {
+     "seg.pelvis": [
+      3.063,
+      6.756
+     ]
+    }
+   },
+   "spine-fe.ake90-cable5 + spine-lat.ro100-csg25": {
+    "kg": 6.456,
+    "litres": 2.914,
+    "segments": {
+     "seg.pelvis": [
+      2.914,
+      6.456
+     ]
+    }
+   },
+   "spine-fe.ro100-csg32 + spine-lat.ak80-64-cable4": {
+    "kg": 6.744,
+    "litres": 3.191,
+    "segments": {
+     "seg.pelvis": [
+      3.191,
+      6.744
+     ]
+    }
+   },
+   "spine-fe.ro100-csg32 + spine-lat.ake90-cable5": {
+    "kg": 7.707,
+    "litres": 3.347,
+    "segments": {
+     "seg.pelvis": [
+      3.347,
+      7.707
+     ]
+    }
+   },
+   "spine-fe.ro100-csg32 + spine-lat.ro100-csg25": {
+    "kg": 7.407,
+    "litres": 3.198,
+    "segments": {
+     "seg.pelvis": [
+      3.198,
+      7.407
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0.441,
+  "decision": "Spine bends: motor and gear on the shaft, or a motor with a cable stage",
+  "key": "spine-bend",
+  "live_cases": [
+   "spine-fe.2xake90-cable2.6 + spine-lat.ak80-64-cable4",
+   "spine-fe.2xake90-cable2.6 + spine-lat.ake90-cable5",
+   "spine-fe.2xake90-cable2.6 + spine-lat.ro100-csg25",
+   "spine-fe.ake90-cable5 + spine-lat.ak80-64-cable4",
+   "spine-fe.ake90-cable5 + spine-lat.ake90-cable5",
+   "spine-fe.ake90-cable5 + spine-lat.ro100-csg25",
+   "spine-fe.ro100-csg32 + spine-lat.ak80-64-cable4",
+   "spine-fe.ro100-csg32 + spine-lat.ake90-cable5",
+   "spine-fe.ro100-csg32 + spine-lat.ro100-csg25"
+  ],
+  "note": "Counts what changes with the form: small shaft bearings and light guide pulleys with the drive on the shaft, large ones with a stage. The two shaft-driven sets count the motor kit's volume twice (0.26 l each).",
+  "per_axis": {
+   "cases": {
+    "spine-fe.2xake90-cable2.6": [
+     1.617,
+     4.554
+    ],
+    "spine-fe.ake90-cable5": [
+     1.568,
+     3.647
+    ],
+    "spine-fe.ro100-csg32": [
+     1.852,
+     4.598
+    ],
+    "spine-lat.ak80-64-cable4": [
+     1.339,
+     2.146
+    ],
+    "spine-lat.ake90-cable5": [
+     1.495,
+     3.109
+    ],
+    "spine-lat.ro100-csg25": [
+     1.346,
+     2.809
+    ]
+   },
+   "forward-back": {
+    "kg": 0.951,
+    "litres": 0.284,
+    "segments": {
+     "seg.pelvis": {
+      "kg": 0.951,
+      "litres": 0.284
+     }
+    }
+   },
+   "side": {
+    "kg": 0.963,
+    "litres": 0.156,
+    "segments": {
+     "seg.pelvis": {
+      "kg": 0.963,
+      "litres": 0.156
+     }
+    }
+   }
+  },
+  "rank": 3,
+  "row_ids": [
+   "pelvis.fe-a-driver",
+   "pelvis.fe-a-housing",
+   "pelvis.fe-a-motor",
+   "pelvis.fe-a-mount",
+   "pelvis.fe-a-reducer",
+   "pelvis.fe-b-driver",
+   "pelvis.fe-b-motor",
+   "pelvis.fe-b-mount",
+   "pelvis.fe-b-stage-drum",
+   "pelvis.fe-b-stage-wheel",
+   "pelvis.fe-c-driver",
+   "pelvis.fe-c-motor",
+   "pelvis.fe-c-mount",
+   "pelvis.fe-c-stage-drum",
+   "pelvis.fe-c-stage-wheel",
+   "pelvis.lat-a-driver",
+   "pelvis.lat-a-housing",
+   "pelvis.lat-a-motor",
+   "pelvis.lat-a-mount",
+   "pelvis.lat-a-reducer",
+   "pelvis.lat-b-motor",
+   "pelvis.lat-b-mount",
+   "pelvis.lat-b-stage-drum",
+   "pelvis.lat-b-stage-wheel",
+   "pelvis.lat-c-driver",
+   "pelvis.lat-c-motor",
+   "pelvis.lat-c-mount",
+   "pelvis.lat-c-stage-drum",
+   "pelvis.lat-c-stage-wheel",
+   "pelvis.spine-fe-bearings",
+   "pelvis.spine-lat-guides"
+  ],
+  "rows_that_appear_or_change": 31,
+  "spread": {
+   "kg": 1.914,
+   "litres": 0.441,
+   "segments": {
+    "seg.pelvis": {
+     "kg": 1.914,
+     "litres": 0.441
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 1.914,
+   "litres": 0.441,
+   "segments": {
+    "seg.pelvis": {
+     "kg": 1.914,
+     "litres": 0.441
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "The carrier board takes the 243 mm long developer kit off the table; capping the computer's power on top would save up to 0.26 l more of cooler.",
+  "blocked_rows": [
+   "abdomen.dcdc-24v",
+   "thorax.harness",
+   "thorax.comms-hub"
+  ],
+  "cases": {
+   "carrier board and its cooler, as listed": {
+    "kg": 1.05,
+    "litres": 1.119,
+    "segments": {
+     "seg.thorax": [
+      1.119,
+      1.05
+     ]
+    }
+   },
+   "developer kit as sold": {
+    "kg": 1.6,
+    "litres": 1.555,
+    "segments": {
+     "seg.thorax": [
+      1.555,
+      1.6
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0.435,
+  "decision": "Computer: carrier board or developer kit",
+  "key": "compute",
+  "live_cases": [
+   "carrier board and its cooler, as listed",
+   "developer kit as sold"
+  ],
+  "note": "",
+  "rank": 4,
+  "row_ids": [
+   "thorax.compute-cooling",
+   "thorax.compute-devkit",
+   "thorax.compute-module"
+  ],
+  "rows_that_appear_or_change": 3,
+  "spread": {
+   "kg": 0.55,
+   "litres": 0.435,
+   "segments": {
+    "seg.thorax": {
+     "kg": 0.55,
+     "litres": 0.435
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 0.55,
+   "litres": 0.435,
+   "segments": {
+    "seg.thorax": {
+     "kg": 0.55,
+     "litres": 0.435
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "A full 13-cell pack is above the supply limit of the boards in 14 of 42 options. 12 cells clear the 10 with the maker's board inside (limit assumed to be 52 V) and leave the 4 on a 50 V board 0.4 V over its nominal limit, but every speed margin must be redone; 13 cells need a written answer from CubeMars on its built-in boards.",
+  "blocked_rows": [
+   "abdomen.bms",
+   "abdomen.contactor",
+   "abdomen.brake-resistor",
+   "abdomen.dcdc-24v",
+   "thorax.compute-module"
+  ],
+  "cases": {
+   "12 cells in series (648 Wh pack), small boards": {
+    "kg": 3.442,
+    "litres": 2.325,
+    "segments": {
+     "seg.abdomen": [
+      1.762,
+      3.018
+     ],
+     "seg.pelvis": [
+      0.094,
+      0.071
+     ],
+     "seg.shank": [
+      0.188,
+      0.142
+     ],
+     "seg.thigh": [
+      0.188,
+      0.142
+     ],
+     "seg.upper_arm": [
+      0.093,
+      0.068
+     ]
+    }
+   },
+   "13 cells in series (702 Wh pack)": {
+    "kg": 5.438,
+    "litres": 2.858,
+    "segments": {
+     "seg.abdomen": [
+      1.909,
+      3.27
+     ],
+     "seg.pelvis": [
+      0.171,
+      0.42
+     ],
+     "seg.shank": [
+      0.343,
+      0.84
+     ],
+     "seg.thigh": [
+      0.343,
+      0.84
+     ],
+     "seg.upper_arm": [
+      0.093,
+      0.068
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0.077,
+  "decision": "Battery of 13 or 12 cells in series",
+  "key": "bus-voltage",
+  "live_cases": [
+   "12 cells in series (648 Wh pack), small boards",
+   "13 cells in series (702 Wh pack)"
+  ],
+  "note": "Litres and kilograms: driver boards of one reference set (smallest passing option per joint, chest-cable shoulder, rigid neck) and the pack. 12 cells: ODrive Pro swapped for the moteus x1 (56 x 56 x 10 mm, 25 A continuous; the hip's 21 A motor on it is not checked for heat), pack scaled 12/13.",
+  "rank": 5,
+  "row_ids": [
+   "abdomen.battery-700",
+   "pelvis.fe-a-driver",
+   "pelvis.fe-b-driver",
+   "pelvis.fe-c-driver",
+   "pelvis.hip1.driver",
+   "pelvis.hip1x2.driver",
+   "pelvis.lat-a-driver",
+   "pelvis.lat-c-driver",
+   "shank.ankle3.driver",
+   "shank.ankle4.driver",
+   "thigh.hip2.driver",
+   "thigh.hip2t15.driver",
+   "thigh.hiprot.driver",
+   "thigh.hiprotple.driver",
+   "thigh.knee.driver",
+   "thigh.kneel5.driver",
+   "thigh.kneerod.driver",
+   "thorax.neck.ake60.driver",
+   "thorax.pitch.ake80-direct.driver",
+   "thorax.pitch.ake90-bowden.driver",
+   "thorax.pitch.ake90-direct.driver",
+   "thorax.roll.ake90-bowden.driver",
+   "thorax.roll.k044100-screw.driver",
+   "thorax.roll.ri60-screw.driver",
+   "thorax.roll.ro60-screw.driver",
+   "thorax.twist-c-driver",
+   "upper_arm.elbow.eci30-gp32s.driver",
+   "upper_arm.elbow.k044050-screw.driver",
+   "upper_arm.elbow.ri30-screw.driver",
+   "upper_arm.yaw.k032100-gp32.driver",
+   "upper_arm.yaw.ri30-gp32.driver"
+  ],
+  "rows_that_appear_or_change": 31,
+  "spread": {
+   "kg": 1.996,
+   "litres": 0.533,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 0.252,
+     "litres": 0.147
+    },
+    "seg.pelvis": {
+     "kg": 0.349,
+     "litres": 0.077
+    },
+    "seg.shank": {
+     "kg": 0.698,
+     "litres": 0.155
+    },
+    "seg.thigh": {
+     "kg": 0.698,
+     "litres": 0.155
+    },
+    "seg.upper_arm": {
+     "kg": 0.0,
+     "litres": 0.0
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 1.996,
+   "litres": 0.533,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 0.252,
+     "litres": 0.147
+    },
+    "seg.pelvis": {
+     "kg": 0.349,
+     "litres": 0.077
+    },
+    "seg.shank": {
+     "kg": 0.698,
+     "litres": 0.155
+    },
+    "seg.thigh": {
+     "kg": 0.698,
+     "litres": 0.155
+    },
+    "seg.upper_arm": {
+     "kg": 0.0,
+     "litres": 0.0
+    }
+   }
+  },
+  "voltage": {
+   "boards_in_catalogue": 10,
+   "boards_ok_by_cells": {
+    "12S": [
+     "drv.cubemars-ak80-4830",
+     "drv.flipsky-67-pro",
+     "drv.maxon-epos4-60-20",
+     "drv.moteus-n1",
+     "drv.moteus-x1",
+     "drv.odrive-pro",
+     "drv.odrive-s1",
+     "drv.solo-pico",
+     "drv.solo-uno"
+    ],
+    "13S": [
+     "drv.flipsky-67-pro",
+     "drv.maxon-epos4-60-20",
+     "drv.odrive-pro",
+     "drv.solo-pico",
+     "drv.solo-uno"
+    ]
+   },
+   "driver_rows": [
+    "upper_arm.elbow.ri30-screw.driver",
+    "upper_arm.elbow.k044050-screw.driver",
+    "upper_arm.elbow.eci30-gp32s.driver",
+    "thorax.neck.ake60.driver",
+    "thorax.pitch.ake90-bowden.driver",
+    "thorax.pitch.ake80-direct.driver",
+    "thorax.pitch.ake90-direct.driver",
+    "thorax.roll.ake90-bowden.driver",
+    "thorax.roll.k044100-screw.driver",
+    "thorax.roll.ri60-screw.driver",
+    "thorax.roll.ro60-screw.driver",
+    "upper_arm.yaw.ri30-gp32.driver",
+    "upper_arm.yaw.k032100-gp32.driver",
+    "shank.ankle3.driver",
+    "shank.ankle4.driver",
+    "pelvis.hip1.driver",
+    "pelvis.hip1x2.driver",
+    "thigh.hip2.driver",
+    "thigh.hip2t15.driver",
+    "thigh.hiprot.driver",
+    "thigh.hiprotple.driver",
+    "thigh.knee.driver",
+    "thigh.kneel5.driver",
+    "thigh.kneerod.driver",
+    "pelvis.fe-a-driver",
+    "pelvis.fe-b-driver",
+    "pelvis.fe-c-driver",
+    "pelvis.lat-a-driver",
+    "pelvis.lat-c-driver",
+    "thorax.twist-c-driver"
+   ],
+   "options_13s_board": [
+    "elbow.k044050-screw",
+    "neck.ake60",
+    "pitch.ake90-bowden",
+    "pitch.ake80-direct",
+    "pitch.ake90-direct",
+    "roll.ake90-bowden",
+    "roll.k044100-screw",
+    "roll.ri60-screw",
+    "roll.ro60-screw",
+    "ankle.ro60x3",
+    "ankle.ro60x4",
+    "hip1.ake90-cable",
+    "hip1.2xake90-cable",
+    "hip2.ake90-cable",
+    "hip2.ake90-cable-turn15",
+    "hiprot.ake90-cable3",
+    "hiprot.ake90-ple080",
+    "knee.ri85-screw4",
+    "knee.ri85-screw5",
+    "knee.ake90-rod",
+    "spine-fe.ro100-csg32",
+    "spine-fe.ake90-cable5",
+    "spine-fe.2xake90-cable2.6",
+    "spine-lat.ro100-csg25",
+    "spine-lat.ake90-cable5",
+    "spine-twist.ake90-cable1.25"
+   ],
+   "options_24v_unit": [
+    "neck.ak45-36",
+    "yaw.ak45-36"
+   ],
+   "options_board_inside_unit": [
+    "neck.ak60-6",
+    "pitch.ak10v3-bowden",
+    "pitch.ak80-8-bowden",
+    "pitch.ak10v3-direct",
+    "roll.ak60-39-bowden",
+    "roll.akh70-16-bowden",
+    "hiprot.ak10v3-cable6",
+    "spine-lat.ak80-64-cable4",
+    "spine-twist.ak60-39-cable2.8",
+    "spine-twist.ak80-64-cable2"
+   ],
+   "options_marginal_board": [
+    "elbow.ri30-screw",
+    "elbow.eci30-gp32s",
+    "yaw.ri30-gp32",
+    "yaw.k032100-gp32"
+   ],
+   "reference_options": [
+    "ankle.ro60x3",
+    "elbow.ri30-screw",
+    "hip1.ake90-cable",
+    "hip2.ake90-cable",
+    "hiprot.ake90-cable3",
+    "knee.ri85-screw5",
+    "pitch.ak10v3-bowden",
+    "roll.ak60-39-bowden",
+    "spine-fe.ake90-cable5",
+    "spine-lat.ak80-64-cable4",
+    "spine-twist.ak60-39-cable2.8",
+    "yaw.ri30-gp32"
+   ],
+   "swapped_rows": [
+    "pelvis.fe-b-driver",
+    "pelvis.hip1.driver",
+    "shank.ankle3.driver",
+    "thigh.hip2.driver",
+    "thigh.hiprot.driver",
+    "thigh.kneel5.driver"
+   ],
+   "unclassified": []
+  }
+ },
+ {
+  "answer_removes": "Accepting the AKE90-8 with a 3:1 cable stage drops the two options that do not fit, and lets the thigh be laid out.",
+  "blocked_rows": [
+   "thigh.harness",
+   "pelvis.hip-joint-room"
+  ],
+  "cases": {
+   "hiprot.ak10v3-cable6": {
+    "kg": 3.108,
+    "litres": 1.759,
+    "segments": {
+     "seg.thigh": [
+      1.759,
+      3.108
+     ]
+    }
+   },
+   "hiprot.ake90-cable3": {
+    "kg": 4.036,
+    "litres": 1.374,
+    "segments": {
+     "seg.thigh": [
+      1.374,
+      4.036
+     ]
+    }
+   },
+   "hiprot.ake90-ple080": {
+    "kg": 7.78,
+    "litres": 2.382,
+    "segments": {
+     "seg.thigh": [
+      2.382,
+      7.78
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0,
+  "decision": "Hip rotation motor and its gearing",
+  "key": "hip-rotation",
+  "live_cases": [
+   "hiprot.ake90-cable3"
+  ],
+  "note": "",
+  "rank": 6,
+  "row_ids": [
+   "thigh.hiprot.driver",
+   "thigh.hiprot.drum",
+   "thigh.hiprot.drum-bearing",
+   "thigh.hiprot.idler-bearings",
+   "thigh.hiprot.idlers",
+   "thigh.hiprot.motor",
+   "thigh.hiprot.mount",
+   "thigh.hiprot.rope",
+   "thigh.hiprot.rotor-encoder",
+   "thigh.hiprot.wheel",
+   "thigh.hiprotak10.drum",
+   "thigh.hiprotak10.drum-bearing",
+   "thigh.hiprotak10.motor",
+   "thigh.hiprotak10.mount",
+   "thigh.hiprotak10.rope",
+   "thigh.hiprotak10.wheel",
+   "thigh.hiprotple.driver",
+   "thigh.hiprotple.gearbox",
+   "thigh.hiprotple.motor",
+   "thigh.hiprotple.mount"
+  ],
+  "rows_that_appear_or_change": 20,
+  "spread": {
+   "kg": 4.672,
+   "litres": 1.008,
+   "segments": {
+    "seg.thigh": {
+     "kg": 4.672,
+     "litres": 1.008
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 0.0,
+   "litres": 0.0,
+   "segments": {
+    "seg.thigh": {
+     "kg": 0.0,
+     "litres": 0.0
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "One run time leaves one pack to place instead of three, each in three shapes, and fixes the fuse, contactor and battery-board sizes. The rows list the pack in the belly; in the chest the same 1.36 l would land there.",
+  "blocked_rows": [
+   "abdomen.bms",
+   "abdomen.contactor",
+   "abdomen.fuses",
+   "abdomen.harness",
+   "abdomen.dcdc-24v"
+  ],
+  "cases": {
+   "battery-470, brick": {
+    "kg": 2.18,
+    "litres": 1.456,
+    "segments": {
+     "seg.abdomen": [
+      1.456,
+      2.18
+     ]
+    }
+   },
+   "battery-470, one layer standing": {
+    "kg": 2.18,
+    "litres": 1.358,
+    "segments": {
+     "seg.abdomen": [
+      1.358,
+      2.18
+     ]
+    }
+   },
+   "battery-470, two half packs": {
+    "kg": 2.29,
+    "litres": 1.443,
+    "segments": {
+     "seg.abdomen": [
+      1.443,
+      2.29
+     ]
+    }
+   },
+   "battery-700, brick": {
+    "kg": 3.27,
+    "litres": 1.901,
+    "segments": {
+     "seg.abdomen": [
+      1.901,
+      3.27
+     ]
+    }
+   },
+   "battery-700, one layer standing": {
+    "kg": 3.27,
+    "litres": 1.909,
+    "segments": {
+     "seg.abdomen": [
+      1.909,
+      3.27
+     ]
+    }
+   },
+   "battery-700, two half packs": {
+    "kg": 3.43,
+    "litres": 1.97,
+    "segments": {
+     "seg.abdomen": [
+      1.97,
+      3.43
+     ]
+    }
+   },
+   "battery-940, brick": {
+    "kg": 4.36,
+    "litres": 2.62,
+    "segments": {
+     "seg.abdomen": [
+      2.62,
+      4.36
+     ]
+    }
+   },
+   "battery-940, one layer standing": {
+    "kg": 4.36,
+    "litres": 2.546,
+    "segments": {
+     "seg.abdomen": [
+      2.546,
+      4.36
+     ]
+    }
+   },
+   "battery-940, two half packs": {
+    "kg": 4.58,
+    "litres": 2.717,
+    "segments": {
+     "seg.abdomen": [
+      2.717,
+      4.58
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0,
+  "decision": "How long a charge lasts (470, 700 or 940 Wh)",
+  "key": "battery",
+  "live_cases": [
+   "battery-470, brick",
+   "battery-470, one layer standing",
+   "battery-470, two half packs",
+   "battery-700, brick",
+   "battery-700, one layer standing",
+   "battery-700, two half packs",
+   "battery-940, brick",
+   "battery-940, one layer standing",
+   "battery-940, two half packs"
+  ],
+  "note": "The rows list the pack in the belly. If the pack goes to the chest, the whole spread moves there and this line rises.",
+  "rank": 7,
+  "row_ids": [
+   "abdomen.battery-470",
+   "abdomen.battery-700",
+   "abdomen.battery-940"
+  ],
+  "rows_that_appear_or_change": 3,
+  "spread": {
+   "kg": 2.4,
+   "litres": 1.359,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 2.4,
+     "litres": 1.359
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 2.4,
+   "litres": 1.359,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 2.4,
+     "litres": 1.359
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "Three kits drop one motor and one board a leg; they still pass. Whether kits can share a board is a question for the maker, not for Joe.",
+  "blocked_rows": [
+   "foot.heel-pin",
+   "shank.harness"
+  ],
+  "cases": {
+   "ankle.ro60x3, one board per kit": {
+    "kg": 4.74,
+    "litres": 1.432,
+    "segments": {
+     "seg.shank": [
+      1.432,
+      4.74
+     ]
+    }
+   },
+   "ankle.ro60x3, one shared board (unproven)": {
+    "kg": 4.18,
+    "litres": 1.203,
+    "segments": {
+     "seg.shank": [
+      1.203,
+      4.18
+     ]
+    }
+   },
+   "ankle.ro60x4, one board per kit": {
+    "kg": 5.664,
+    "litres": 1.741,
+    "segments": {
+     "seg.shank": [
+      1.741,
+      5.664
+     ]
+    }
+   },
+   "ankle.ro60x4, one shared board (unproven)": {
+    "kg": 4.824,
+    "litres": 1.398,
+    "segments": {
+     "seg.shank": [
+      1.398,
+      4.824
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0,
+  "decision": "Ankle: three motor kits or four",
+  "key": "ankle",
+  "live_cases": [
+   "ankle.ro60x3, one board per kit",
+   "ankle.ro60x4, one board per kit"
+  ],
+  "note": "",
+  "rank": 8,
+  "row_ids": [
+   "shank.ankle3.driver",
+   "shank.ankle3.guide",
+   "shank.ankle3.housing",
+   "shank.ankle3.motor",
+   "shank.ankle3.nut",
+   "shank.ankle3.rod",
+   "shank.ankle3.rod-ends",
+   "shank.ankle3.rotor-encoder",
+   "shank.ankle3.screw",
+   "shank.ankle3.screw-bearings",
+   "shank.ankle4.driver",
+   "shank.ankle4.guide",
+   "shank.ankle4.housing",
+   "shank.ankle4.motor",
+   "shank.ankle4.nut",
+   "shank.ankle4.rod",
+   "shank.ankle4.rod-ends",
+   "shank.ankle4.rotor-encoder",
+   "shank.ankle4.screw",
+   "shank.ankle4.screw-bearings"
+  ],
+  "rows_that_appear_or_change": 20,
+  "spread": {
+   "kg": 1.484,
+   "litres": 0.538,
+   "segments": {
+    "seg.shank": {
+     "kg": 1.484,
+     "litres": 0.538
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 0.924,
+   "litres": 0.309,
+   "segments": {
+    "seg.shank": {
+     "kg": 0.924,
+     "litres": 0.309
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "Dropping the rod drive leaves one motor and two screws that differ by 6 mm of crank; the 5 mm lead is the one whose nut is in stock.",
+  "blocked_rows": [
+   "thigh.harness"
+  ],
+  "cases": {
+   "knee.ake90-rod": {
+    "kg": 4.186,
+    "litres": 1.201,
+    "segments": {
+     "seg.thigh": [
+      1.201,
+      4.186
+     ]
+    }
+   },
+   "knee.ri85-screw4": {
+    "kg": 3.178,
+    "litres": 1.222,
+    "segments": {
+     "seg.shank": [
+      0.048,
+      0.202
+     ],
+     "seg.thigh": [
+      1.174,
+      2.976
+     ]
+    }
+   },
+   "knee.ri85-screw5": {
+    "kg": 3.406,
+    "litres": 1.216,
+    "segments": {
+     "seg.shank": [
+      0.052,
+      0.214
+     ],
+     "seg.thigh": [
+      1.164,
+      3.192
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0,
+  "decision": "Knee drive",
+  "key": "knee",
+  "live_cases": [
+   "knee.ri85-screw4",
+   "knee.ri85-screw5"
+  ],
+  "note": "",
+  "rank": 9,
+  "row_ids": [
+   "shank.knee.crank",
+   "shank.kneel5.crank",
+   "thigh.knee.driver",
+   "thigh.knee.housing",
+   "thigh.knee.motor",
+   "thigh.knee.nut",
+   "thigh.knee.push-tube",
+   "thigh.knee.rod-end",
+   "thigh.knee.rotor-encoder",
+   "thigh.knee.screw",
+   "thigh.knee.screw-bearings",
+   "thigh.knee.trunnion-bearings",
+   "thigh.kneel5.driver",
+   "thigh.kneel5.housing",
+   "thigh.kneel5.motor",
+   "thigh.kneel5.nut",
+   "thigh.kneel5.push-tube",
+   "thigh.kneel5.rod-end",
+   "thigh.kneel5.rotor-encoder",
+   "thigh.kneel5.screw",
+   "thigh.kneel5.screw-bearings",
+   "thigh.kneel5.trunnion-bearings",
+   "thigh.kneerod.driver",
+   "thigh.kneerod.linkage",
+   "thigh.kneerod.motor",
+   "thigh.kneerod.mount",
+   "thigh.kneerod.rod-ends",
+   "thigh.kneerod.rotor-encoder"
+  ],
+  "rows_that_appear_or_change": 28,
+  "spread": {
+   "kg": 1.008,
+   "litres": 0.021,
+   "segments": {
+    "seg.shank": {
+     "kg": 0.214,
+     "litres": 0.052
+    },
+    "seg.thigh": {
+     "kg": 1.21,
+     "litres": 0.037
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 0.228,
+   "litres": 0.006,
+   "segments": {
+    "seg.shank": {
+     "kg": 0.012,
+     "litres": 0.004
+    },
+    "seg.thigh": {
+     "kg": 0.216,
+     "litres": 0.01
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "A choice here would remove two of three drives, but none of the three fits below the yaw motor: what is needed first is an answer on arm room or on where yaw sits.",
+  "blocked_rows": [
+   "upper_arm.elbow-extension-stop",
+   "upper_arm.motor-encoders"
+  ],
+  "cases": {
+   "elbow.eci30-gp32s": {
+    "kg": 1.054,
+    "litres": 0.298,
+    "segments": {
+     "seg.upper_arm": [
+      0.298,
+      1.054
+     ]
+    }
+   },
+   "elbow.k044050-screw": {
+    "kg": 0.59,
+    "litres": 0.399,
+    "segments": {
+     "seg.upper_arm": [
+      0.399,
+      0.59
+     ]
+    }
+   },
+   "elbow.ri30-screw": {
+    "kg": 0.389,
+    "litres": 0.179,
+    "segments": {
+     "seg.upper_arm": [
+      0.179,
+      0.389
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0,
+  "decision": "Elbow drive",
+  "key": "elbow",
+  "live_cases": [],
+  "note": "No live case: all three are too long.",
+  "rank": 10,
+  "row_ids": [
+   "upper_arm.elbow.eci30-gp32s.cable",
+   "upper_arm.elbow.eci30-gp32s.driver",
+   "upper_arm.elbow.eci30-gp32s.gear",
+   "upper_arm.elbow.eci30-gp32s.motor",
+   "upper_arm.elbow.eci30-gp32s.mount",
+   "upper_arm.elbow.eci30-gp32s.pulley",
+   "upper_arm.elbow.eci30-gp32s.screw",
+   "upper_arm.elbow.k044050-screw.bearings",
+   "upper_arm.elbow.k044050-screw.cable",
+   "upper_arm.elbow.k044050-screw.driver",
+   "upper_arm.elbow.k044050-screw.motor",
+   "upper_arm.elbow.k044050-screw.mount",
+   "upper_arm.elbow.k044050-screw.pulley",
+   "upper_arm.elbow.k044050-screw.screw",
+   "upper_arm.elbow.ri30-screw.bearings",
+   "upper_arm.elbow.ri30-screw.cable",
+   "upper_arm.elbow.ri30-screw.driver",
+   "upper_arm.elbow.ri30-screw.motor",
+   "upper_arm.elbow.ri30-screw.mount",
+   "upper_arm.elbow.ri30-screw.pulley",
+   "upper_arm.elbow.ri30-screw.screw"
+  ],
+  "rows_that_appear_or_change": 21,
+  "spread": {
+   "kg": 0.665,
+   "litres": 0.221,
+   "segments": {
+    "seg.upper_arm": {
+     "kg": 0.665,
+     "litres": 0.221
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 0.0,
+   "litres": 0.0,
+   "segments": {}
+  }
+ },
+ {
+  "decision": "Bone arrangement: what each bone houses and is made of",
+  "key": "bones",
+  "waiting": "no struct-*.yaml rows with a range yet"
+ }
+]
