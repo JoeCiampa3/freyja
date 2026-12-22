@@ -78,7 +78,7 @@ Full table: `CONVENTIONS.md` section 2. Where you will spend time:
 | `sim/scenarios/` | authored scenario and sweep specs; `scenarios/gait/` for the gait spec and dataset mapping |
 | `sim/runs/`, `sim/sweeps/`, `sim/gait/` | records; `DIGEST.md`, `ENVELOPE.md` and `GAIT.md` are what to read |
 | `thread/` | the system model: authored records in `thread/records/`, stamps in `thread/stamps/`; generated dossiers, derived JSON, `graph.json` and `STATUS.md` (read `STATUS.md` and the dossiers) |
-| `roadmap/` | the v1 roadmap: authored node files in `roadmap/nodes/`, the rest generated; `fy roadmap` |
+| `roadmap/` | the roadmap: v1 (the default view) inside the whole project, from the end goal down, with Brisingamen, the mind, beside v1; authored node files in `roadmap/nodes/`, the rest generated; `fy roadmap` |
 | `checks/` | executable checks, joint polarity file, waivers |
 | `analysis/` | scripts that produce numbers entering the sheet or the records |
 | `data/camargo2021/` | the open gait dataset (CC BY 4.0): manifest, audit, attribution; raw files stay outside the repo |
