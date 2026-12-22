@@ -1,4 +1,4 @@
-"""Builds plan.json inside Fusion, natively: our own parts as sketches, extrudes, revolves and lofts in the timeline, bought parts as plain bodies.
+"""Builds plan.json (or plan_v2.json) inside Fusion, natively: our own parts as sketches, extrudes, revolves and lofts in the timeline, bought parts as plain bodies.
 
 Runs in Fusion through the MCP server (run_fusion.py sends it). Imports only adsk and the standard library. It works only in a new document that it
 opened itself and marked; it refuses every other document, so Joe's "Freyja L45 Bench" is never touched.
@@ -20,10 +20,15 @@ def _app():
     return C.Application.get()
 
 
-def _mine():
+def _mark(name):
+    """Each version's document carries its own mark, so a run for one version refuses the other's document as well as Joe's."""
+    return MARK if name == NAME else name
+
+
+def _mine(name):
     app = _app()
     design = F.Design.cast(app.activeProduct)
-    if design is None or design.attributes.itemByName(GROUP, MARK) is None:
+    if design is None or design.attributes.itemByName(GROUP, _mark(name)) is None:
         raise RuntimeError(f"{app.activeDocument.name!r} is not the document this module opened; nothing was done")
     return app.activeDocument, design
 
@@ -44,14 +49,14 @@ def _cross(a, b):
     return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
 
-def new_document(layout_inputs):
+def new_document(layout_inputs, name=NAME):
     """Open a new document, mark it as this experiment's, and make the two groups. Returns its name."""
     app = _app()
     doc = app.documents.add(C.DocumentTypes.FusionDesignDocumentType)
     design = F.Design.cast(doc.products.itemByProductType("DesignProductType"))
     design.designType = F.DesignTypes.ParametricDesignType
     design.fusionUnitsManager.distanceDisplayUnits = F.DistanceUnits.MillimeterDistanceUnits
-    design.attributes.add(GROUP, MARK, layout_inputs)
+    design.attributes.add(GROUP, _mark(name), layout_inputs)
     for moves in (False, True):
         occ = design.rootComponent.occurrences.addNewComponent(C.Matrix3D.create())
         occ.component.name = TOPS[moves]
@@ -278,9 +283,9 @@ def _colour(design, rgb):
     return None
 
 
-def build_parts(plan_path, names):
+def build_parts(plan_path, names, name=NAME):
     """Build the named parts into the marked document. A part that fails natively is reported and rebuilt as a plain body where that is possible."""
-    doc, design = _mine()
+    doc, design = _mine(name)
     with open(plan_path, encoding="utf-8") as f:
         parts = {p["name"]: p for p in json.load(f)["parts"]}
     root, rows = design.rootComponent, []
@@ -314,9 +319,9 @@ def build_parts(plan_path, names):
     return {"document": doc.name, "rows": rows, "timeline": tl.count}
 
 
-def finish(ranges):
+def finish(ranges, name=NAME):
     """A ball joint at the pivot between the two groups, so L4 can be dragged; hide phase A; fit the view."""
-    doc, design = _mine()
+    doc, design = _mine(name)
     root, out = design.rootComponent, {}
     top = {o.component.name: o for o in root.occurrences}
     try:
@@ -334,9 +339,9 @@ def finish(ranges):
     return {**out, "document": doc.name, "timeline": design.timeline.count, "unhealthy": bad[:40], "unhealthy_count": len(bad)}
 
 
-def picture(path, eye, target, width=1600, height=1200):
+def picture(path, eye, target, width=1600, height=1200, name=NAME):
     """One view of the model, saved as a PNG."""
-    _mine()
+    _mine(name)
     vp = _app().activeViewport
     cam = vp.camera
     cam.isSmoothTransition = False
@@ -348,9 +353,9 @@ def picture(path, eye, target, width=1600, height=1200):
     return {"saved": os.path.isfile(path), "path": path}
 
 
-def save(description):
+def save(description, name=NAME):
     """The first save of this experiment's own document, under its own name, in the active project, or in PROJECT when Fusion has none active."""
-    doc, _ = _mine()
+    doc, _ = _mine(name)
     if doc.isSaved:
         return {"saved": bool(doc.save(description)), "name": doc.name}
     data = _app().data
@@ -358,12 +363,12 @@ def save(description):
         project = data.activeProject
     except RuntimeError:                                                # no active project raises (Fusion 2706.1.14)
         project = next(p for p in data.dataProjects if p.name == PROJECT)
-    ok = doc.saveAs(NAME, project.rootFolder, description, "")
+    ok = doc.saveAs(name, project.rootFolder, description, "")
     return {"saved": bool(ok), "name": doc.name, "project": project.name}
 
 
-def export(path):
+def export(path, name=NAME):
     """A Fusion archive of the document beside the pictures, so nothing is lost if the cloud save fails."""
-    _, design = _mine()
+    _, design = _mine(name)
     em = design.exportManager
     return {"exported": bool(em.execute(em.createFusionArchiveExportOptions(path))), "path": path}

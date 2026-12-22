@@ -1,6 +1,6 @@
 """Host side: builds plan.json in Fusion through its MCP server, part by part, and checks each part's volume against the offline build.
 
-    python cad/spine_bench_opus/run_fusion.py --out DIR [--no-save] [--only NAME ...]
+    python cad/spine_bench_opus/run_fusion.py --out DIR [--plan plan_v2.json] [--no-save] [--only NAME ...]
 
 Needs Fusion running with its MCP server on this machine. Opens a new document; touches no other. Resumes nothing: rerun it for a fresh document.
 """
@@ -25,35 +25,37 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-save", action="store_true")
     ap.add_argument("--only", nargs="+", help="build just these parts, never saved: for testing a fix")
+    ap.add_argument("--plan", default="plan.json", choices=["plan.json", "plan_v2.json"])
     a = ap.parse_args()
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    plan = json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
-    want = {r["name"]: r["volume_mm3"] for r in json.loads((HERE / "volumes.json").read_text(encoding="utf-8"))}
+    plan = json.loads((HERE / a.plan).read_text(encoding="utf-8"))
+    want = {r["name"]: r["volume_mm3"] for r in json.loads((HERE / a.plan.replace("plan", "volumes")).read_text(encoding="utf-8"))}
     if a.only:
         plan["parts"] = [p for p in plan["parts"] if p["name"] in a.only]
     s = transport.Session().open()
-    call = lambda verb, **k: transport.call(verb, k, session=s, module="fusion_build")                # noqa: E731
+    tag, name = a.plan.replace("plan", "opus").removesuffix(".json"), plan.get("name", "Freyja L45 Bench (Opus)")
+    call = lambda verb, **k: transport.call(verb, {**k, "name": name}, session=s, module="fusion_build")                # noqa: E731
     print(call("new_document", layout_inputs=plan["layout_inputs"]))
     own, bought = [p["name"] for p in plan["parts"] if not p.get("bought")], [p["name"] for p in plan["parts"] if p.get("bought")]
     jobs = [own[i:i + CUSTOM_BATCH] for i in range(0, len(own), CUSTOM_BATCH)] + [bought[i:i + BOUGHT_BATCH] for i in range(0, len(bought), BOUGHT_BATCH)]
     rows, t0 = [], time.time()
     for j in jobs:
-        for r in call("build_parts", plan_path=(HERE / "plan.json").as_posix(), names=j)["rows"]:
+        for r in call("build_parts", plan_path=(HERE / a.plan).as_posix(), names=j)["rows"]:
             w = want[r["name"]]
             r["offline_mm3"] = w
             r["ok"] = "error" not in r and r.get("bodies") == 1 and abs(r["volume_mm3"] - w) <= max(5.0, 0.01 * w)
             rows.append(r)
             if not r["ok"] or r["native"]:
                 print("ok " if r["ok"] else "BAD", r["name"], {k: v for k, v in r.items() if k not in ("name", "native", "ok")}, flush=True)
-        (out / "fusion_result.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+        (out / f"{tag}_fusion_result.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
     end = call("finish", ranges=plan["ranges_deg"])
     print(end)
     for k, (eye, at) in VIEWS.items():
-        print(call("picture", path=(out / f"opus_{k}.png").as_posix(), eye=eye, target=at))
-    print(call("export", path=(out / "opus_l45_bench.f3d").as_posix()))
+        print(call("picture", path=(out / f"{tag}_{k}.png").as_posix(), eye=eye, target=at))
+    print(call("export", path=(out / f"{tag}_l45_bench.f3d").as_posix()))
     if not a.no_save and not a.only:
-        print(call("save", description="Opus's own L4/5 bench rig, built from cad/spine_bench_opus/plan.json"))
+        print(call("save", description="Opus's own L4/5 bench rig, built from cad/spine_bench_opus/" + a.plan))
     print(f"{sum(r['ok'] for r in rows)} of {len(rows)} parts match the offline build, {time.time() - t0:.0f} s")
 
 

@@ -1,6 +1,6 @@
 """Builds plan.json with OpenCascade (CadQuery) offline: volumes, validity, STEP, STL. The check of the design before Fusion sees it.
 
-    python occ.py OUT_DIR
+    python occ.py OUT_DIR [plan_v2.json]
 """
 import json
 import math
@@ -86,10 +86,10 @@ def build(part):
     return body
 
 
-def main(out):
+def main(out, plan_file="plan.json"):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    plan = json.loads((HERE / "plan.json").read_text())
+    plan = json.loads((HERE / plan_file).read_text())
     rows, asm = [], cq.Assembly(name="opus_l45_bench")
     for p in plan["parts"]:
         b = build(p)
@@ -105,4 +105,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
