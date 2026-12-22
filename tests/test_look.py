@@ -36,7 +36,7 @@ def plain():
 
 # ---- drawing only --------------------------------------------------------------------------------------------------------------------------
 
-DRAWN = ("geom_group", "geom_rgba", "geom_matid", "light_", "mat_", "tex_", "skin_", "names", "name_", "nbuffer", "vis", "cam_")
+DRAWN = ("geom_group", "site_group", "geom_rgba", "geom_matid", "light_", "mat_", "tex_", "skin_", "names", "name_", "nbuffer", "vis", "cam_")
 
 
 def physics_differences(a, b) -> list:

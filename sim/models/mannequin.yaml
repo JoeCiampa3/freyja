@@ -1,0 +1,20 @@
+# The shape look for videos (memo 142b): `fy look ... --figure shapes`, `fy view <scenario> --look shapes`. Display only: nothing here enters the
+# model or a result. Colours are 0 to 1, red green blue. Joe owns the taste.
+schema: mannequin-look/1
+shell_rgb: [0.84, 0.72, 0.56]         # the solids: the current model's tan
+joint_rgb: [0.42, 0.33, 0.26]         # the ball joints, and soles
+shell_specular: 0.22
+joint_specular: 0.15
+shoulder_m: 0.051                     # radius of the shoulder cap
+girdle_m: 0.043                       # radius of the shoulder girdle's ends, on the chest
+knee_m: 0.047                         # ball radii
+ankle_m: 0.034
+elbow_m: 0.036
+wrist_m: 0.024
+finger_curl_deg:
+  1: [4, 5, 8]
+  2: [6, 9, 6]
+  3: [9, 12, 8]
+  4: [12, 14, 9]
+  5: [13, 15, 9]
+finger_spread: 0.35

@@ -6,7 +6,7 @@ View a scenario live in the MuJoCo viewer (no run record is written).
 The scenario is set up exactly as the runner sets it up (timestep and integrator overrides, the solved pose, the
 controller), after the same model and snapshot hash check. Stepping is paced against the wall clock; at the 0.0002 s
 timestep hold_pose needs 5000 steps per second, so on a slow machine it runs slower than real time (see --speed).
-Close the window to stop. --look draws the human-looking figure (tools/look) in place of the primitive geoms; the physics is the same.
+Close the window to stop. --look [human|shapes] draws a figure (tools/look) in place of the primitive geoms; the physics is the same.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def build(scn: dict, model_path=None, snapshot_path=None, meta_path=None, contro
     if look:
         sys.path.insert(0, str(simrun.MODEL_FILE.parents[2] / "tools"))
         from look import model as lookmodel
-        model = lookmodel.display_model(model_path=model_path)
+        model = lookmodel.display_model(model_path=model_path, figure="human" if look is True else look)
     else:
         model = mj.MjModel.from_xml_path(str(model_path))
     if "timestep_s" in options:
@@ -62,7 +62,8 @@ def main(argv=None) -> int:
     ap.add_argument("scenario")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     ap.add_argument("--speed", type=float, default=1.0, help="wall-clock speed target (0.5 = half speed)")
-    ap.add_argument("--look", action="store_true", help="draw the human-looking figure (display only; key 3 shows the primitive geoms)")
+    ap.add_argument("--look", nargs="?", const="human", default=False, choices=("human", "shapes"),
+                    help="draw a figure in place of the primitive geoms: human (default) or shapes, the jointed mannequin (display only; key 3 shows the geoms)")
     args = ap.parse_args(argv)
     try:
         scn = simrun.apply_overrides(simrun.load_scenario(args.scenario), args.set)
