@@ -54,11 +54,14 @@ def main() -> None:
         "drivers": drivers,
         "can_fd_load": drivers * (fd_frame_s(COMMAND_BYTES) + fd_frame_s(REPLY_BYTES)) * rate,
         "classic_can_load": drivers * (classic_frame_s(COMMAND_BYTES) + classic_frame_s(REPLY_BYTES)) * rate}
-    two = (12 * (fd_frame_s(COMMAND_BYTES) + fd_frame_s(REPLY_BYTES)) + 2 * fd_frame_s(SENSOR_BYTES)) * rate
-    out["two_buses"] = {"what": "the computer's two controllers: both legs and feet on one, arms and trunk on the other",
-                        "legs_can_fd_load": two,
-                        "arms_trunk_can_fd_load": 11 * (fd_frame_s(COMMAND_BYTES) + fd_frame_s(REPLY_BYTES)) * rate,
-                        "passes": bool(two <= limit)}
+    out["two_buses"] = {"what": "the computer's two controllers: both legs and their foot boards on one, arms and trunk on the other",
+                        "arms_trunk_can_fd_load": 11 * (fd_frame_s(COMMAND_BYTES) + fd_frame_s(REPLY_BYTES)) * rate, "legs_can_fd_load": {}}
+    for sid, s in S["sets"].items():
+        boards = 2 * buses["leg (each)"]["sensor_boards"][s["foot"]] * s.get("converters_per_foot", 1) + (2 if s["imu_extra"] else 0)
+        load = (12 * (fd_frame_s(COMMAND_BYTES) + fd_frame_s(REPLY_BYTES)) + boards * fd_frame_s(SENSOR_BYTES)) * rate
+        out["two_buses"]["legs_can_fd_load"][sid] = {"load": load, "passes": bool(load <= limit)}
+    out["not_counted"] = ("the two IMUs (serial lines to the computer, not on a bus); the toes' chips (read by the foot's board, in its "
+                          "frame); any locked joint's chip (read by that joint's drive, in its reply)")
     sl.write("bus_load.json", out, "bus_load.py")
 
 

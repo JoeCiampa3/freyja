@@ -102,6 +102,12 @@
      "passes_0p25deg": true,
      "sigma_deg": 0.08661
     },
+    "locked": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    },
     "spine": {
      "bound_deg": 0.15,
      "from": "the gearbox's backlash only (catalog/actuators/cubemars-ake90-8-kv35.md, 9 arcmin); the angle at power-on is not known",
@@ -122,6 +128,10 @@
     },
     "leg": {
      "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": null,
      "naive_difference_at_control_rate": 6.010408
     },
     "spine": {
@@ -154,8 +164,16 @@
       "velocity_sigma_mm_s": 7.922206
      },
      "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
       "toe_left",
-      "toe_right"
+      "toe_right",
+      "wrist_left",
+      "wrist_right"
      ]
     },
     "stand": {
@@ -178,8 +196,16 @@
       "velocity_sigma_mm_s": 7.787034
      },
      "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
       "toe_left",
-      "toe_right"
+      "toe_right",
+      "wrist_left",
+      "wrist_right"
      ]
     },
     "step": {
@@ -202,8 +228,16 @@
       "velocity_sigma_mm_s": 7.631319
      },
      "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
       "toe_left",
-      "toe_right"
+      "toe_right",
+      "wrist_left",
+      "wrist_right"
      ]
     }
    }
@@ -229,6 +263,12 @@
      "passes_0p25deg": true,
      "sigma_deg": 0.08661
     },
+    "locked": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    },
     "spine": {
      "bound_deg": 0.15,
      "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
@@ -249,6 +289,10 @@
     },
     "leg": {
      "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": null,
      "naive_difference_at_control_rate": 6.010408
     },
     "spine": {
@@ -289,7 +333,16 @@
       "com_sigma_mm": 1.580853,
       "velocity_sigma_mm_s": 7.24305
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "stand": {
      "ahrs": {
@@ -319,7 +372,16 @@
       "com_sigma_mm": 1.554124,
       "velocity_sigma_mm_s": 7.248146
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "step": {
      "ahrs": {
@@ -349,7 +411,16 @@
       "com_sigma_mm": 1.523334,
       "velocity_sigma_mm_s": 7.058093
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     }
    }
   },
@@ -374,6 +445,12 @@
      "passes_0p25deg": true,
      "sigma_deg": 0.08661
     },
+    "locked": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    },
     "spine": {
      "bound_deg": 0.15,
      "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
@@ -394,6 +471,10 @@
     },
     "leg": {
      "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": null,
      "naive_difference_at_control_rate": 6.010408
     },
     "spine": {
@@ -434,7 +515,16 @@
       "com_sigma_mm": 1.580853,
       "velocity_sigma_mm_s": 7.24305
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "stand": {
      "ahrs": {
@@ -464,7 +554,16 @@
       "com_sigma_mm": 1.554124,
       "velocity_sigma_mm_s": 7.248146
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "step": {
      "ahrs": {
@@ -494,7 +593,16 @@
       "com_sigma_mm": 1.523334,
       "velocity_sigma_mm_s": 7.058093
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     }
    }
   },
@@ -519,6 +627,12 @@
      "passes_0p25deg": true,
      "sigma_deg": 0.08661
     },
+    "locked": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    },
     "spine": {
      "bound_deg": 0.15,
      "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
@@ -539,6 +653,10 @@
     },
     "leg": {
      "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": null,
      "naive_difference_at_control_rate": 6.010408
     },
     "spine": {
@@ -579,7 +697,16 @@
       "com_sigma_mm": 1.573837,
       "velocity_sigma_mm_s": 7.24305
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "stand": {
      "ahrs": {
@@ -609,7 +736,16 @@
       "com_sigma_mm": 1.546986,
       "velocity_sigma_mm_s": 7.248146
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "step": {
      "ahrs": {
@@ -639,7 +775,16 @@
       "com_sigma_mm": 1.516051,
       "velocity_sigma_mm_s": 7.058093
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     }
    }
   },
@@ -664,6 +809,12 @@
      "passes_0p25deg": true,
      "sigma_deg": 0.08661
     },
+    "locked": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    },
     "spine": {
      "bound_deg": 0.15,
      "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
@@ -684,6 +835,10 @@
     },
     "leg": {
      "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": null,
      "naive_difference_at_control_rate": 6.010408
     },
     "spine": {
@@ -724,7 +879,16 @@
       "com_sigma_mm": 1.580853,
       "velocity_sigma_mm_s": 7.24305
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "stand": {
      "ahrs": {
@@ -754,7 +918,16 @@
       "com_sigma_mm": 1.554124,
       "velocity_sigma_mm_s": 7.248146
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "step": {
      "ahrs": {
@@ -784,7 +957,16 @@
       "com_sigma_mm": 1.523334,
       "velocity_sigma_mm_s": 7.058093
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     }
    }
   },
@@ -809,6 +991,12 @@
      "passes_0p25deg": true,
      "sigma_deg": 0.08661
     },
+    "locked": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    },
     "spine": {
      "bound_deg": 0.15,
      "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
@@ -829,6 +1017,10 @@
     },
     "leg": {
      "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": null,
      "naive_difference_at_control_rate": 6.010408
     },
     "spine": {
@@ -869,7 +1061,16 @@
       "com_sigma_mm": 1.580853,
       "velocity_sigma_mm_s": 7.24305
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "stand": {
      "ahrs": {
@@ -899,7 +1100,16 @@
       "com_sigma_mm": 1.554124,
       "velocity_sigma_mm_s": 7.248146
      },
-     "joints_without_a_sensor": []
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
     },
     "step": {
      "ahrs": {
@@ -929,14 +1139,213 @@
       "com_sigma_mm": 1.523334,
       "velocity_sigma_mm_s": 7.058093
      },
+     "joints_without_a_sensor": [
+      "cj_ax",
+      "cj_fe",
+      "cj_lat",
+      "tj_ax",
+      "tj_fe",
+      "tj_lat",
+      "wrist_left",
+      "wrist_right"
+     ]
+    }
+   }
+  },
+  "R": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": 6,
+    "gyro_noise_density_dps_rthz": 0.003,
+    "part": "imu.xsens-mti-3",
+    "roll_pitch_dynamic_deg": 0.8,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 0.07,
+     "from": "encoder.magntek-mt6835 accuracy_user_autocal_deg (after the maker's calibration run)",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.040418
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "locked": {
+     "bound_deg": 0.07,
+     "from": "encoder.magntek-mt6835 accuracy_user_autocal_deg (after the maker's calibration run)",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.040418
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": 0.07,
+     "from": "encoder.magntek-mt6835 accuracy_user_autocal_deg (after the maker's calibration run)",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.040418
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "locked": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": 0.076953,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.826319,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.608773,
+      "com_3sigma_mm": 40.263117,
+      "com_passes": false,
+      "com_sigma_mm": 13.421039,
+      "velocity_sigma_mm_s": 7.264788
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.768447,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.922816,
+      "com_3sigma_mm": 4.72264,
+      "com_passes": true,
+      "com_sigma_mm": 1.574213,
+      "velocity_sigma_mm_s": 7.942085
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.245195,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.748398,
+      "com_3sigma_mm": 4.723712,
+      "com_passes": true,
+      "com_sigma_mm": 1.574571,
+      "velocity_sigma_mm_s": 7.264788
+     },
+     "joints_without_a_sensor": []
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.308681,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.436227,
+      "com_3sigma_mm": 39.737339,
+      "com_passes": false,
+      "com_sigma_mm": 13.24578,
+      "velocity_sigma_mm_s": 7.269869
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.619413,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.873138,
+      "com_3sigma_mm": 4.642136,
+      "com_passes": true,
+      "com_sigma_mm": 1.547379,
+      "velocity_sigma_mm_s": 7.807257
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.20323,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.73441,
+      "com_3sigma_mm": 4.643198,
+      "com_passes": true,
+      "com_sigma_mm": 1.547733,
+      "velocity_sigma_mm_s": 7.269869
+     },
+     "joints_without_a_sensor": []
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": 39.462932,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.154311,
+      "com_3sigma_mm": 38.909409,
+      "com_passes": false,
+      "com_sigma_mm": 12.969803,
+      "velocity_sigma_mm_s": 7.080398
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.447741,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.815914,
+      "com_3sigma_mm": 4.549399,
+      "com_passes": true,
+      "com_sigma_mm": 1.516466,
+      "velocity_sigma_mm_s": 7.651954
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.005459,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.668486,
+      "com_3sigma_mm": 4.550438,
+      "com_passes": true,
+      "com_sigma_mm": 1.516813,
+      "velocity_sigma_mm_s": 7.080398
+     },
      "joints_without_a_sensor": []
     }
    }
   }
  },
+ "speed_ripple_from_motor_encoder_inl": {
+  "at_joint_speed_dps": {
+   "120": 2.513274,
+   "200": 4.18879,
+   "60": 1.256637
+  },
+  "inl_deg": 1.2,
+  "what": "amplitude of the joint speed error at one cycle per motor turn, uncompensated"
+ },
  "thresholds": {
   "capture_3sigma_mm": 15.0,
   "com_3sigma_mm": 5.0,
   "joint_angle_deg": 0.25
+ },
+ "torque_ripple_through_damping": {
+  "joints": {
+   "ankle_pdflex": {
+    "gain_per_s": 15.0,
+    "gate_torque_sanity_nm": 363,
+    "inertia_kg_m2": 0.00475,
+    "torque_amplitude_nm_from_inl_at_120dps": 0.003125,
+    "torque_sigma_nm_from_white_noise": 0.000542
+   },
+   "hip_fe": {
+    "gain_per_s": 15.0,
+    "gate_torque_sanity_nm": 277,
+    "inertia_kg_m2": 1.810974,
+    "torque_amplitude_nm_from_inl_at_120dps": 1.191573,
+    "torque_sigma_nm_from_white_noise": 0.206744
+   },
+   "knee": {
+    "gain_per_s": 20.0,
+    "gate_torque_sanity_nm": 317,
+    "inertia_kg_m2": 0.251626,
+    "torque_amplitude_nm_from_inl_at_120dps": 0.220751,
+    "torque_sigma_nm_from_white_noise": 0.038302
+   }
+  },
+  "what": "first order: the joint's own inertia (mass matrix diagonal, standing, the whole body beyond it) times the gain; no threshold (proposal S2)"
  }
 }

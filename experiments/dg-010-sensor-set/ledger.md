@@ -22,3 +22,15 @@ Daedalus's attempt log. Athena never reads it.
    Rescored with the same treatment (19.1 N). Still fails.
 6. Own extra reads (addendum.yaml): FX29 size and RS price, Jetson Thor CAN controller count, MT6835 chip at LCSC.
 7. Mistake: sensorlib rounded to 4 decimals and turned the 0.00025 s timestep into 0.0003; now 6.
+
+## P3 round 1 (Sonnet referee; scripts reproduced byte for byte)
+8. Review 1: 5 upheld, 9 weakened, 3 refuted. All accepted (responses/response-1.md). The big ones: I had not run S1 as I wrote it
+   (Q8, Q9 dropped); the 1,000 N FX29 I scored does not exist; a six-axis unit (SRI) does pass; locked joints and toes were waved
+   through; the flat-floor assumption carries the 5 mm pass.
+9. Rework: score.py over Q1 to Q9; set R added (chips on the 8 locked joints, two per toe, calibrated figure, two converter boards a
+   foot); cell at 444.8 N as specified and 889.6 N beside it; every six-axis entry scored; sole-tilt sensitivity; encoder INL ripple;
+   Katz 2018 friction; per-set two-bus load; wiring conductors. R is a set designed after seeing the review, so its pass on Q1 to Q7
+   is not an independent test of the scorer: said in the report.
+10. Not done: sourcing a clock figure for Q8 (trivial, not a risk; left as the stated gap rather than spend a fetch); encoder ring fit
+    at hip, knee, ankle (no shaft geometry exists).
+11. deliverables.py writes sensor-list.md and sensor-allowances.yaml from totals.json; 0027 draft written by hand from the results.

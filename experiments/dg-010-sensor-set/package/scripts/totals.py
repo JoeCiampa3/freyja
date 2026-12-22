@@ -14,9 +14,9 @@ import yaml
 
 import sensorlib as sl
 
-LEDGER = {"seg.pelvis": "pelvis", "seg.thigh": "thigh_R", "seg.shank": "shank_R", "seg.foot": "foot_R", "seg.thorax": "thorax",
+LEDGER = {"seg.head_neck": "head_neck", "seg.forearm": "forearm_R", "seg.pelvis": "pelvis", "seg.thigh": "thigh_R", "seg.shank": "shank_R", "seg.foot": "foot_R", "seg.thorax": "thorax",
           "seg.abdomen": "abdomen", "seg.upper_arm": "upper_arm_R"}
-PER_SIDE = {"seg.thigh", "seg.shank", "seg.foot", "seg.upper_arm"}
+PER_SIDE = {"seg.thigh", "seg.shank", "seg.foot", "seg.upper_arm", "seg.forearm"}
 
 
 def volume_cm3(e):
@@ -57,12 +57,14 @@ def parts(sid, s, S, cat):
     est, fx, groups = S["estimates"], S["design"]["currency_to_usd"], S["joint_groups"]
     rows = []
     by = {}
-    for g in ("leg", "spine", "arm", "toe"):
-        choice = s["joint_angle"][g]
+    for g in ("leg", "spine", "arm", "toe", "locked"):
+        choice = s["joint_angle"][g].partition("@")[0]
         if choice in ("none", "motor-only"):
             continue
-        sides = 1 if g == "spine" else 2
         for stem in groups[g]:
+            sides = 1 if stem.startswith(("lsj", "tj", "cj")) else 2
+            if g == "toe":
+                sides *= s.get("toe_encoders", 1)
             key = (choice, S["encoder_places"][stem])
             by[key] = by.get(key, 0) + sides
     for (part, place), n in sorted(by.items()):
@@ -104,8 +106,21 @@ def main() -> None:
                      "diameter_mm": six["dims_mm"][0], "share_of_sole_width": six["dims_mm"][0] / foot_w,
                      "note": "it must sit between the ankle's two axes and the sole, with the ankle joint in the same height"},
     }
+    toe_body = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "toe_right")
+    tg = next(i for i in range(m.ngeom) if m.geom_bodyid[i] == toe_body)
+    toe_h = 2 * float(m.geom_size[tg][2]) * 1000
+    out["foot"]["toe_box_height_mm"] = toe_h
+    w = S["wiring"]
+    out["wiring"] = {"conductors_crossing_each_joint": {
+        j: c.get("bus", 0) * w["bus_conductors"] + c.get("imu", 0) * w["imu_conductors"] for j, c in w["crossings"].items()},
+        "what": "[design] plan of data/sets.yaml `wiring`: sensors report to a board in their own segment, boards share the limb's bus"}
     for sid, s in S["sets"].items():
         rows = parts(sid, s, S, cat)
+        toe_part = s["joint_angle"]["toe"].partition("@")[0]
+        toe_fit = None
+        if toe_part not in ("none", "motor-only"):
+            dia = cat[toe_part]["dims_mm"][0]
+            toe_fit = {"part": toe_part, "largest_dimension_mm": dia, "toe_box_height_mm": toe_h, "fits": bool(dia <= toe_h)}
         n_items = sum(r["count"] for r in rows)
         mass = sum((r["mass_g_each"] or 0) * r["count"] for r in rows)
         if s["foot"] == "load-cells":
@@ -128,7 +143,7 @@ def main() -> None:
             "price_lines_estimated": [r["part"] for r in rows if r["price_from"] == "estimate"],
             "availability_share": sum(1 for r in rows if r["has_dated_price_and_stock"]) / len(rows),
             "out_of_stock_lines": [r["part"] for r in rows if r["stock"] and ("backorder" in str(r["stock"]).lower() or str(r["stock"]).strip().startswith("0"))],
-            "per_segment": per_seg,
+            "per_segment": per_seg, "toe_encoder_fit": toe_fit,
             "motor_side_encoders_and_current_sensing": "inside the 23 drives; counted with the drives (rm.v1-joint-controllers), not here"}
     sl.write("totals.json", out, "totals.py")
 

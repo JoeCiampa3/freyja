@@ -4,46 +4,107 @@
  "load_cells": {
   "adc": "foot.ti-ads131m04",
   "cell": "foot.te-fx29",
-  "cell_capacity_n": 1000,
-  "cell_overload_n": 2500.0,
+  "cell_capacity_n": 444.8,
+  "cell_overload_n": 1112.0,
   "cells_per_foot": 4,
   "centre_of_pressure": {
-   "across_mm": 0.6,
-   "along_mm": 1.140571,
-   "what": "the cells' hysteresis (root sum of squares) at the sole's corners, the foot carrying body weight"
+   "across_mm": 0.558608,
+   "along_mm": 1.061886,
+   "what": "the cells' hysteresis as specified (root sum of squares) at the sole's corners, the foot carrying body weight"
   },
   "liftoff_after_stance": {
+   "as_specified": {
+    "passes_8n_rss": true,
+    "per_cell_n": 3.5584,
+    "rss_n": 7.1168,
+    "worst_sum_n": 14.2336
+   },
+   "scaled": {
+    "passes_8n_rss": true,
+    "per_cell_n": 3.5584,
+    "rss_n": 7.1168,
+    "worst_sum_n": 14.2336
+   },
+   "what": "coming down from the stance load, each cell returns to zero within its hysteresis"
+  },
+  "line_n": 31.850618,
+  "peak_foot_load_n": 955.518525,
+  "peak_per_cell_n": 477.759262,
+  "peak_within_cell_range": false,
+  "sum_noise_sigma_n": 0.016175,
+  "total_force_at_body_weight": {
+   "error_n": 8.055671,
+   "share_of_body_weight": 0.012646,
+   "what": "nonlinearity and hysteresis (full span) of two cells sharing body weight"
+  },
+  "touchdown_after_swing_tare": {
+   "error_n": 0.016175,
+   "passes_8n": true,
+   "what": "the cells are zeroed while the foot is in the air, so only noise is left when it lands"
+  },
+  "whole_peak_on_one_cell_survives": true,
+  "without_tare": {
    "passes_8n_rss": true,
-   "passes_8n_worst": false,
-   "per_cell_n": 3.822074,
-   "rss_n": 7.644148,
-   "what": "coming down from the stance load, each cell returns to zero within its hysteresis",
-   "worst_sum_n": 15.288296
+   "per_cell_n": 3.5584,
+   "rss_n": 7.1168,
+   "what": "zero repeatability of the full span, no zeroing in swing"
+  }
+ },
+ "load_cells_larger_range": {
+  "adc": "foot.ti-ads131m04",
+  "cell": "foot.te-fx29",
+  "cell_capacity_n": 889.6,
+  "cell_overload_n": 2224.0,
+  "cells_per_foot": 4,
+  "liftoff_after_stance": {
+   "as_specified": {
+    "passes_8n_rss": false,
+    "per_cell_n": 7.1168,
+    "rss_n": 14.2336,
+    "worst_sum_n": 28.4672
+   },
+   "scaled": {
+    "passes_8n_rss": true,
+    "per_cell_n": 3.822074,
+    "rss_n": 7.644148,
+    "worst_sum_n": 15.288296
+   },
+   "what": "coming down from the stance load, each cell returns to zero within its hysteresis"
   },
   "line_n": 31.850618,
   "peak_foot_load_n": 955.518525,
   "peak_per_cell_n": 477.759262,
   "peak_within_cell_range": true,
-  "sum_noise_sigma_n": 0.036364,
+  "sum_noise_sigma_n": 0.032349,
   "total_force_at_body_weight": {
-   "error_n": 15.139898,
-   "share_of_body_weight": 0.023767,
-   "what": "nonlinearity of two cells sharing body weight, and hysteresis"
+   "error_n": 16.111341,
+   "share_of_body_weight": 0.025292,
+   "what": "nonlinearity and hysteresis (full span) of two cells sharing body weight"
   },
   "touchdown_after_swing_tare": {
-   "error_n": 0.036364,
+   "error_n": 0.032349,
    "passes_8n": true,
    "what": "the cells are zeroed while the foot is in the air, so only noise is left when it lands"
   },
+  "whole_peak_on_one_cell_survives": true,
   "without_tare": {
    "passes_8n_rss": false,
-   "per_cell_n": 8.0,
-   "rss_n": 16.0,
+   "per_cell_n": 7.1168,
+   "rss_n": 14.2336,
    "what": "zero repeatability of the full span, no zeroing in swing"
   }
  },
  "motor_current": {
   "joint_torque_from_line": {
+   "ankle_on_one_foot": {
+    "com_lever_m": -0.031922,
+    "error_over_signal": 0.858684,
+    "friction_error_nm": 0.903399,
+    "holding_torque_nm": 20.334982,
+    "signal_nm": 1.052074,
+    "ten_percent_static_error_nm": 2.033498,
+    "what": "a 6:1 planetary drive's friction figures applied to the ankle; no figure was read for a screw drive"
+   },
    "stand": {
     "ankle_ie": {
      "reference_peak_nm": 112.5,
@@ -110,23 +171,89 @@
    }
   },
   "line_n": 31.850618,
-  "note": "no sourced torque-from-current accuracy was found (data/sensors/drivers.yaml, the lit. entries are empty)"
+  "note": "planetary figures from lit.katz-2018-thesis (data/sensors/addendum.yaml); nothing read for a screw drive. lit.bledt-2018-contact-fusion (reference-robots.yaml) reports 99.3 % correct contact detection without foot sensors on a quadruped with low-ratio drives"
  },
  "six_axis": {
-  "accuracy_full_scale_n": 24.0,
-  "capacity_n": 1200,
-  "liftoff_after_stance": {
-   "error_n": 19.11037,
-   "passes_8n": false,
-   "what": "the accuracy figure (no hysteresis figure was read) in proportion to the peak load"
+  "foot.ati-mini45": {
+   "buyable_singly": "unknown",
+   "capacity_n": 1160,
+   "dims_mm": [
+    45,
+    45,
+    15.7
+   ],
+   "liftoff_error_n": null,
+   "liftoff_passes_8n": null,
+   "liftoff_term": "accuracy (no hysteresis figure read)",
+   "mass_g": 91.7,
+   "peak_foot_load_n": 955.518525,
+   "peak_within_range": true,
+   "price": null,
+   "touchdown_after_swing_tare_n": 0.25
   },
-  "peak_foot_load_n": 955.518525,
-  "peak_within_range": true,
-  "sensor": "foot.bota-sensone-t15",
-  "touchdown_after_swing_tare": {
-   "error_n": 0.07,
-   "passes_8n": true,
-   "what": "zeroed in swing; the resolution stands in for the noise, which was not read"
+  "foot.bota-rokubi": {
+   "buyable_singly": "unknown",
+   "capacity_n": 500,
+   "dims_mm": null,
+   "liftoff_error_n": null,
+   "liftoff_passes_8n": null,
+   "liftoff_term": "accuracy (no hysteresis figure read)",
+   "mass_g": 120,
+   "peak_foot_load_n": 955.518525,
+   "peak_within_range": false,
+   "price": null,
+   "touchdown_after_swing_tare_n": null
+  },
+  "foot.bota-sensone-t15": {
+   "buyable_singly": true,
+   "capacity_n": 1200,
+   "dims_mm": [
+    70,
+    70,
+    35
+   ],
+   "liftoff_error_n": 24.0,
+   "liftoff_passes_8n": false,
+   "liftoff_term": "accuracy (no hysteresis figure read)",
+   "mass_g": 235,
+   "peak_foot_load_n": 955.518525,
+   "peak_within_range": true,
+   "price": "5050.0 EUR",
+   "touchdown_after_swing_tare_n": 0.07
+  },
+  "foot.kunwei-kwr75d": {
+   "buyable_singly": "unknown",
+   "capacity_n": 700,
+   "dims_mm": [
+    75,
+    75,
+    33.5
+   ],
+   "liftoff_error_n": 3.5,
+   "liftoff_passes_8n": true,
+   "liftoff_term": "accuracy (no hysteresis figure read)",
+   "mass_g": 360,
+   "peak_foot_load_n": 955.518525,
+   "peak_within_range": false,
+   "price": "7006.0 USD",
+   "touchdown_after_swing_tare_n": null
+  },
+  "foot.sri-m3714b": {
+   "buyable_singly": "unknown",
+   "capacity_n": 1600,
+   "dims_mm": [
+    70,
+    70,
+    23
+   ],
+   "liftoff_error_n": 8.0,
+   "liftoff_passes_8n": true,
+   "liftoff_term": "hysteresis",
+   "mass_g": 290,
+   "peak_foot_load_n": 955.518525,
+   "peak_within_range": true,
+   "price": null,
+   "touchdown_after_swing_tare_n": null
   }
  },
  "sole_half_length_m": 0.095048,

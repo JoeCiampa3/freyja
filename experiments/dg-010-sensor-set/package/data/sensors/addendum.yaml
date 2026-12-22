@@ -38,3 +38,22 @@ entries:
     price: {value: null, currency: USD, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
     buyable_singly: unknown
     notes: "Read from a stored copy of the page dated 2026-10-26. Two controllers against the five buses this goal's wiring plan counts."
+  - id: lit.katz-2018-thesis
+    kind: driver
+    maker: null
+    part: "B. Katz, A low cost modular actuator for dynamic robots, MIT thesis, 2018"
+    measures: "torque delivered against torque commanded through motor current, 6 to 1 planetary actuator; a remark on Cheetah 3"
+    interface: []
+    max_rate_hz: null
+    mass_g: null
+    dims_mm: null
+    shape: box
+    supply: null
+    figures:
+      static_friction_nm: {value: 0.09, unit: "N m", conditions: "the thesis's actuator (6:1 planetary), section 2.5.2", source: "https://dspace.mit.edu/bitstream/handle/1721.1/118671/1057343368-MIT.pdf", quote: "The actuator has 0.09Nm static friction, and 0.04Nm/Nm of torque-dependent friction.", read: fetch-summary}
+      torque_dependent_friction_nm_per_nm: {value: 0.04, unit: "N m per N m", conditions: "same", source: "https://dspace.mit.edu/bitstream/handle/1721.1/118671/1057343368-MIT.pdf", quote: "The actuator has 0.09Nm static friction, and 0.04Nm/Nm of torque-dependent friction.", read: fetch-summary}
+      torque_accuracy_pct: {value: 10, unit: "%", conditions: "static torque error observed on Cheetah 3 (planetary, low ratio), section 2.1", source: "https://dspace.mit.edu/bitstream/handle/1721.1/118671/1057343368-MIT.pdf", quote: "On Cheetah 3, we have observed roughly 10% static torque error from gearbox friction and other effects.", read: fetch-summary}
+      motor_encoder_noise_bits: {value: 2, unit: bit, conditions: "AS5047P, section 2.3.3", source: "https://dspace.mit.edu/bitstream/handle/1721.1/118671/1057343368-MIT.pdf", quote: "Nominally this is a 14-bit position sensor, although in reality individual samples have roughly 2 bits of noise on them.", read: fetch-summary}
+    price: {value: null, currency: null, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+    buyable_singly: unknown
+    notes: "Read after review 1. Only the first 100,000 characters of the thesis were read. Planetary drives only: nothing was read for a ball screw or a roller screw."

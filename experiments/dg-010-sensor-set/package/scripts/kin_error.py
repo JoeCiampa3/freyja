@@ -113,6 +113,12 @@ def jacobians(mujoco, m, d, q, h, side):
     return Ja, Jf, rel0
 
 
+def split_choice(choice):
+    """'part@figure' -> (part, figure); a bare part reads accuracy_deg."""
+    part, _, figure = choice.partition("@")
+    return part, figure or "accuracy_deg"
+
+
 def angle_sigma_deg(part_or_mode, cat, design, backlash_deg):
     """One-sigma joint angle error (deg) of a joint sensing choice, and where it comes from."""
     k = design["accuracy_to_sigma"]
@@ -120,8 +126,8 @@ def angle_sigma_deg(part_or_mode, cat, design, backlash_deg):
         return None, "no sensor"
     if part_or_mode == "motor-only":
         return backlash_deg * k, "the gearbox's backlash only (catalog/actuators/cubemars-ake90-8-kv35.md, 9 arcmin); the angle at power-on is not known"
-    e = cat[part_or_mode]
-    return sl.fig(e, "accuracy_deg") * k, f"{part_or_mode} accuracy_deg as installed, uncalibrated"
+    part, figure = split_choice(part_or_mode)
+    return sl.fig(cat[part], figure) * k, f"{part} {figure}" + (" as installed, uncalibrated" if figure == "accuracy_deg" else " (after the maker's calibration run)")
 
 
 def speed_sigma_dps(noise_rms_deg, ratio, rate_hz, band_hz, sample_hz):
@@ -162,9 +168,6 @@ def main() -> None:
         sig_q, sig_qd = {}, {}
         for name in h:
             g = sl.joint_group(name, groups)
-            if g == "locked":
-                sig_q[name], sig_qd[name] = 0.0, 0.0          # held by the gates; no sensor, no error counted
-                continue
             choice = s["joint_angle"][g]
             sg, why = angle_sigma_deg(choice, cat, design, backlash_deg)
             sig_q[name] = sg
@@ -175,12 +178,15 @@ def main() -> None:
                 if choice == "none":
                     sig_qd[name] = None
                 else:
-                    toe_noise = sl.fig(cat[choice], "noise_rms_deg")
+                    tpart = split_choice(choice)[0]
+                    toe_noise = sl.fig(cat[tpart], "noise_rms_deg")
                     if toe_noise is None:
                         # no noise figure read for this encoder: its quantisation step only (LSB / sqrt(12)), a lower bound
-                        toe_noise = 360.0 / 2 ** sl.fig(cat[choice], "resolution_bits") / math.sqrt(12.0)
+                        toe_noise = 360.0 / 2 ** sl.fig(cat[tpart], "resolution_bits") / math.sqrt(12.0)
                     sig_qd[name] = speed_sigma_dps(toe_noise, 1.0, design["control_rate_hz"],
                                                    design["gyro_bandwidth_hz"], driver_sample_hz)[1]
+            elif g == "locked" and choice == "none":
+                sig_qd[name] = None
             else:
                 sig_qd[name] = speed_sigma_dps(motor_noise, S["motor_ratio"][g], design["control_rate_hz"],
                                                design["gyro_bandwidth_hz"], driver_sample_hz)[1]
@@ -238,6 +244,31 @@ def main() -> None:
                              "gyro_bias_instability_dph": bias_dph,
                              "tilt_one_sigma_needed_for_com_deg": float(5.0 / 3.0 / 1000.0 / J["stand"][2][2] / DEG)}
         out["sets"][sid] = res
+    # Review 1: the motor encoder's once-per-turn error. An angle error of amplitude A (deg) at the motor is A / N at the joint and
+    # turns at N times the joint's rate, so the joint speed error's amplitude is A (in radians) times the joint speed, whatever N.
+    inl = sl.fig(motor_enc, "accuracy_deg")
+    out["speed_ripple_from_motor_encoder_inl"] = {
+        "inl_deg": inl, "what": "amplitude of the joint speed error at one cycle per motor turn, uncompensated",
+        "at_joint_speed_dps": {str(w): inl * DEG * w for w in (60, 120, 200)}}
+    # The torque a speed error asks for through the controller's own damping: mass matrix diagonal times gain times the error.
+    params = sl.controller_yaml("stand.yaml")["params"]
+    d.qpos[:] = P["stand"]
+    mujoco.mj_forward(m, d)
+    M = np.zeros((m.nv, m.nv))
+    mujoco.mj_fullM(m, d, M)
+    gates = sl.controller_yaml("gates.yaml")["common"]["torque_sanity_nm"]
+    rip = {}
+    band = speed_sigma_dps(motor_noise, 8, design["control_rate_hz"], design["gyro_bandwidth_hz"], driver_sample_hz)[1]
+    for stem, gain in (("hip_fe", params["posture_kd"]), ("knee", params["knee_kd"]), ("ankle_pdflex", params["posture_kd"])):
+        dof = h[f"{stem}_right"][1]
+        inertia = float(M[dof, dof])
+        rip[stem] = {"inertia_kg_m2": inertia, "gain_per_s": gain,
+                     "torque_sigma_nm_from_white_noise": inertia * gain * band * DEG,
+                     "torque_amplitude_nm_from_inl_at_120dps": inertia * gain * inl * DEG * 120 * DEG,
+                     "gate_torque_sanity_nm": gates[stem]}
+    out["torque_ripple_through_damping"] = {
+        "what": "first order: the joint's own inertia (mass matrix diagonal, standing, the whole body beyond it) times the gain; no threshold (proposal S2)",
+        "joints": rip}
     sl.write("kin_error.json", out, "kin_error.py")
 
 

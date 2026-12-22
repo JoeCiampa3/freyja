@@ -17,12 +17,15 @@
  },
  "foot": {
   "ankle_axis_above_floor_mm": 65.452871,
-  "sole_width_mm": 100.0
+  "sole_width_mm": 100.0,
+  "toe_box_height_mm": 25.0
  },
  "generated_by": "experiments/dg-010-sensor-set/package/scripts/totals.py",
  "inner_volume_l_t5": {
   "seg.abdomen": 4.0117,
   "seg.foot": 0.3671,
+  "seg.forearm": 0.4257,
+  "seg.head_neck": 2.9659,
   "seg.pelvis": 5.102,
   "seg.shank": 1.9402,
   "seg.thigh": 5.5739,
@@ -86,6 +89,7 @@
    "price_lines_estimated": [],
    "price_lines_without_a_price": [],
    "price_usd": 59.0,
+   "toe_encoder_fit": null,
    "volume_cm3": 5.346304
   },
   "A2": {
@@ -298,6 +302,12 @@
    ],
    "price_lines_without_a_price": [],
    "price_usd": 4938.2768,
+   "toe_encoder_fit": {
+    "fits": true,
+    "largest_dimension_mm": 5.0,
+    "part": "encoder.magntek-mt6835",
+    "toe_box_height_mm": 25.0
+   },
    "volume_cm3": 78.816976
   },
   "A2b": {
@@ -510,6 +520,12 @@
    ],
    "price_lines_without_a_price": [],
    "price_usd": 4956.968,
+   "toe_encoder_fit": {
+    "fits": true,
+    "largest_dimension_mm": 5.0,
+    "part": "encoder.magntek-mt6835",
+    "toe_box_height_mm": 25.0
+   },
    "volume_cm3": 84.816976
   },
   "A2c": {
@@ -718,6 +734,12 @@
    "price_lines_estimated": [],
    "price_lines_without_a_price": [],
    "price_usd": 7196.684,
+   "toe_encoder_fit": {
+    "fits": false,
+    "largest_dimension_mm": 29,
+    "part": "encoder.rls-aksim-2-mb029",
+    "toe_box_height_mm": 25.0
+   },
    "volume_cm3": 99.816976
   },
   "A3": {
@@ -915,6 +937,12 @@
    ],
    "price_lines_without_a_price": [],
    "price_usd": 15472.4936,
+   "toe_encoder_fit": {
+    "fits": true,
+    "largest_dimension_mm": 5.0,
+    "part": "encoder.magntek-mt6835",
+    "toe_box_height_mm": 25.0
+   },
    "volume_cm3": 330.138261
   },
   "A4": {
@@ -1142,7 +1170,287 @@
    ],
    "price_lines_without_a_price": [],
    "price_usd": 4997.2768,
+   "toe_encoder_fit": {
+    "fits": true,
+    "largest_dimension_mm": 5.0,
+    "part": "encoder.magntek-mt6835",
+    "toe_box_height_mm": 25.0
+   },
    "volume_cm3": 84.16328
+  },
+  "R": {
+   "availability_share": 0.583333,
+   "items": 49,
+   "lines": [
+    {
+     "count": 4,
+     "has_dated_price_and_stock": false,
+     "mass_from": "estimate",
+     "mass_g_each": 3.0,
+     "part": "encoder.magntek-mt6835",
+     "place": "seg.foot",
+     "price_from": "estimate",
+     "price_usd_each": 15.0,
+     "priced_as": "encoder.magntek-mt6835",
+     "role": "joint angle",
+     "stock": null,
+     "volume_cm3_each": 1.5,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 2,
+     "has_dated_price_and_stock": false,
+     "mass_from": "estimate",
+     "mass_g_each": 3.0,
+     "part": "encoder.magntek-mt6835",
+     "place": "seg.forearm",
+     "price_from": "estimate",
+     "price_usd_each": 15.0,
+     "priced_as": "encoder.magntek-mt6835",
+     "role": "joint angle",
+     "stock": null,
+     "volume_cm3_each": 1.5,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 3,
+     "has_dated_price_and_stock": false,
+     "mass_from": "estimate",
+     "mass_g_each": 3.0,
+     "part": "encoder.magntek-mt6835",
+     "place": "seg.head_neck",
+     "price_from": "estimate",
+     "price_usd_each": 15.0,
+     "priced_as": "encoder.magntek-mt6835",
+     "role": "joint angle",
+     "stock": null,
+     "volume_cm3_each": 1.5,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 9,
+     "has_dated_price_and_stock": false,
+     "mass_from": "estimate",
+     "mass_g_each": 3.0,
+     "part": "encoder.magntek-mt6835",
+     "place": "seg.thorax",
+     "price_from": "estimate",
+     "price_usd_each": 15.0,
+     "priced_as": "encoder.magntek-mt6835",
+     "role": "joint angle",
+     "stock": null,
+     "volume_cm3_each": 1.5,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 2,
+     "has_dated_price_and_stock": false,
+     "mass_from": "estimate",
+     "mass_g_each": 3.0,
+     "part": "encoder.magntek-mt6835",
+     "place": "seg.upper_arm",
+     "price_from": "estimate",
+     "price_usd_each": 15.0,
+     "priced_as": "encoder.magntek-mt6835",
+     "role": "joint angle",
+     "stock": null,
+     "volume_cm3_each": 1.5,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 9,
+     "has_dated_price_and_stock": true,
+     "mass_from": "estimate",
+     "mass_g_each": 12.0,
+     "part": "encoder.rls-aksim-2-mb029",
+     "place": "seg.pelvis",
+     "price_from": "221.27 EUR, MAB Robotics, read 2026-12-22",
+     "price_usd_each": 238.9716,
+     "priced_as": "encoder.rls-aksim-2-mb029",
+     "role": "joint angle",
+     "stock": "InStock (page metadata), no quantity",
+     "volume_cm3_each": 3.0,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 4,
+     "has_dated_price_and_stock": true,
+     "mass_from": "estimate",
+     "mass_g_each": 12.0,
+     "part": "encoder.rls-aksim-2-mb029",
+     "place": "seg.shank",
+     "price_from": "221.27 EUR, MAB Robotics, read 2026-12-22",
+     "price_usd_each": 238.9716,
+     "priced_as": "encoder.rls-aksim-2-mb029",
+     "role": "joint angle",
+     "stock": "InStock (page metadata), no quantity",
+     "volume_cm3_each": 3.0,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 2,
+     "has_dated_price_and_stock": true,
+     "mass_from": "estimate",
+     "mass_g_each": 12.0,
+     "part": "encoder.rls-aksim-2-mb029",
+     "place": "seg.thigh",
+     "price_from": "221.27 EUR, MAB Robotics, read 2026-12-22",
+     "price_usd_each": 238.9716,
+     "priced_as": "encoder.rls-aksim-2-mb029",
+     "role": "joint angle",
+     "stock": "InStock (page metadata), no quantity",
+     "volume_cm3_each": 3.0,
+     "volume_from": "estimate"
+    },
+    {
+     "count": 1,
+     "has_dated_price_and_stock": true,
+     "mass_from": "catalogue",
+     "mass_g_each": 0.6,
+     "part": "imu.xsens-mti-3",
+     "place": "seg.pelvis",
+     "price_from": "326.74 GBP, Digi-Key UK, read 2026-12-22",
+     "price_usd_each": 414.9598,
+     "priced_as": "imu.xsens-mti-3",
+     "role": "pelvis attitude and rate",
+     "stock": "471 in stock (part MTI-3-5A-T, Active; price excl. VAT)",
+     "volume_cm3_each": 0.373345,
+     "volume_from": "catalogue dimensions"
+    },
+    {
+     "count": 1,
+     "has_dated_price_and_stock": true,
+     "mass_from": "catalogue",
+     "mass_g_each": 0.6,
+     "part": "imu.xsens-mti-3",
+     "place": "seg.abdomen",
+     "price_from": "326.74 GBP, Digi-Key UK, read 2026-12-22",
+     "price_usd_each": 414.9598,
+     "priced_as": "imu.xsens-mti-3",
+     "role": "L1 attitude and rate (the spine's lumbar bend)",
+     "stock": "471 in stock (part MTI-3-5A-T, Active; price excl. VAT)",
+     "volume_cm3_each": 0.373345,
+     "volume_from": "catalogue dimensions"
+    },
+    {
+     "count": 8,
+     "has_dated_price_and_stock": true,
+     "mass_from": "catalogue",
+     "mass_g_each": 6.0,
+     "part": "foot.te-fx29",
+     "place": "seg.foot",
+     "price_from": "34.95 GBP, RS Components UK, read 2026-12-22",
+     "price_usd_each": 44.3865,
+     "priced_as": "foot.te-fx29-100lbf",
+     "role": "floor force",
+     "stock": "29 unit(s) ready to ship",
+     "volume_cm3_each": 1.508786,
+     "volume_from": "catalogue dimensions of foot.te-fx29-100lbf"
+    },
+    {
+     "count": 4,
+     "has_dated_price_and_stock": true,
+     "mass_from": "estimate",
+     "mass_g_each": 4.0,
+     "part": "foot.ti-ads131m04",
+     "place": "seg.foot",
+     "price_from": "12.98 CAD, Digi-Key Canada, read 2026-12-22",
+     "price_usd_each": 9.3456,
+     "priced_as": "foot.ti-ads131m04",
+     "role": "load-cell converter",
+     "stock": "In-Stock: 3,349 (cut tape)",
+     "volume_cm3_each": 3.0,
+     "volume_from": "estimate"
+    }
+   ],
+   "mass_from_catalogue_share": 0.204082,
+   "mass_g": 385.2,
+   "motor_side_encoders_and_current_sensing": "inside the 23 drives; counted with the drives (rm.v1-joint-controllers), not here",
+   "out_of_stock_lines": [],
+   "per_segment": {
+    "seg.abdomen": {
+     "count": 1,
+     "mass_g": 0.6,
+     "share_of_inner_volume": 9.3e-05,
+     "volume_cm3": 0.373345
+    },
+    "seg.foot": {
+     "count": 16,
+     "mass_g": 76.0,
+     "share_of_inner_volume": 0.040957,
+     "volume_cm3": 30.070285
+    },
+    "seg.forearm": {
+     "count": 2,
+     "mass_g": 6.0,
+     "share_of_inner_volume": 0.003524,
+     "volume_cm3": 3.0
+    },
+    "seg.head_neck": {
+     "count": 3,
+     "mass_g": 9.0,
+     "share_of_inner_volume": 0.001517,
+     "volume_cm3": 4.5
+    },
+    "seg.pelvis": {
+     "count": 10,
+     "mass_g": 108.6,
+     "share_of_inner_volume": 0.005365,
+     "volume_cm3": 27.373345
+    },
+    "seg.shank": {
+     "count": 4,
+     "mass_g": 48.0,
+     "share_of_inner_volume": 0.003092,
+     "volume_cm3": 12.0
+    },
+    "seg.thigh": {
+     "count": 2,
+     "mass_g": 24.0,
+     "share_of_inner_volume": 0.000538,
+     "volume_cm3": 6.0
+    },
+    "seg.thorax": {
+     "count": 9,
+     "mass_g": 27.0,
+     "share_of_inner_volume": 0.000938,
+     "volume_cm3": 13.5
+    },
+    "seg.upper_arm": {
+     "count": 2,
+     "mass_g": 6.0,
+     "share_of_inner_volume": 0.001797,
+     "volume_cm3": 3.0
+    }
+   },
+   "price_lines_estimated": [
+    "encoder.magntek-mt6835",
+    "encoder.magntek-mt6835",
+    "encoder.magntek-mt6835",
+    "encoder.magntek-mt6835",
+    "encoder.magntek-mt6835"
+   ],
+   "price_lines_without_a_price": [],
+   "price_usd": 5106.968,
+   "toe_encoder_fit": {
+    "fits": true,
+    "largest_dimension_mm": 5.0,
+    "part": "encoder.magntek-mt6835",
+    "toe_box_height_mm": 25.0
+   },
+   "volume_cm3": 99.816976
   }
+ },
+ "wiring": {
+  "conductors_crossing_each_joint": {
+   "ankle": 4,
+   "elbow": 4,
+   "hip": 4,
+   "knee": 4,
+   "l1": 4,
+   "lumbar": 12,
+   "shoulder": 4
+  },
+  "what": "[design] plan of data/sets.yaml `wiring`: sensors report to a board in their own segment, boards share the limb's bus"
  }
 }

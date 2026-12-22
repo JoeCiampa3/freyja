@@ -18,7 +18,7 @@ def main() -> None:
     mujoco, m, d = sl.load_model()
     mujoco.mj_forward(m, d)
     score, tot = sl.read("score.json"), sl.read("totals.json")
-    pick = score["rank"][0]
+    pick = score["rank_on_q1_to_q7"][0]
 
     def anchor(j):
         p = d.xanchor[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, j)]
@@ -53,7 +53,7 @@ def main() -> None:
     lab = dict(fontsize=9.5, color=INK, va="center")
     ax.annotate("2 motion sensors (IMU):\npelvis and L1 of the spine", (ly + 0.045, lz + 0.1), xytext=(0.33, lz + 0.12), arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8), **lab)
     ky, kz = anchor("knee_left")
-    ax.annotate("25 angle sensors (ring encoders):\none at every driven joint\n(3 at each hip and shoulder,\n2 at each ankle, 3 on the spine drive)\nand one at each toe", (ky + 0.01, kz), xytext=(0.33, kz + 0.02), arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8), **lab)
+    ax.annotate("35 angle sensors: 15 ring encoders\n(hips, knees, ankles, spine drive)\nand 20 small chips (shoulders, elbows,\nwrists, neck, upper spine, two per toe)", (ky + 0.01, kz), xytext=(0.33, kz + 0.02), arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8), **lab)
     fy, _ = anchor("ankle_pdflex_left")
     ax.annotate("8 load cells:\n4 under each foot", (fy + 0.012, 0.0), xytext=(0.33, 0.06), arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8), **lab)
     ax.set_xlim(-0.42, 0.95)
@@ -61,26 +61,27 @@ def main() -> None:
     ax.set_aspect("equal")
     ax.axis("off")
     t = tot["sets"][pick]
-    ax.set_title(f"The set that passes every check: {t['items']} sensors,\nabout {t['mass_g'] / 1000:.2f} kg and ${t['price_usd'] / 1000:.1f}k", fontsize=11.5, color=INK, loc="left")
+    ax.set_title(f"The recommended set: {t['items']} sensors,\nabout {t['mass_g'] / 1000:.2f} kg and ${t['price_usd'] / 1000:.1f}k", fontsize=11.5, color=INK, loc="left")
 
-    order = ["A1", "A2", "A2b", "A2c", "A4", "A3"]
+    order = ["A1", "A2", "A2c", "R", "A4", "A3"]
     names = {"A1": "Lean: motor sensors only,\nno foot sensor", "A2": "Core: ring encoders on legs\nand spine, load cells",
-             "A2b": "Core, each foot's cells\nsplit over two boards", "A2c": "Core, split boards, ring\nencoders on every joint",
+             "A2c": "Ring encoders on\nevery joint", "R": "Recommended: rings on legs and\nspine, calibrated chips elsewhere",
              "A4": "Core plus a motion\nsensor in each foot", "A3": "Six-axis force sensors\nat the ankles"}
-    why = {"A1": "fails: cannot sense the floor force\nor know joint angles at power-on",
-           "A2": "fails: arm and toe encoders too coarse", "A2b": "fails: arm and toe encoders too coarse",
-           "A2c": "passes every check", "A4": "fails: arm and toe encoders too coarse",
-           "A3": "fails: force sensor too coarse at lift-off;\ntakes half the height under the ankle"}
+    why = {"A1": "cannot sense the floor force\nor know joint angles at power-on",
+           "A2": "arm and toe chips too coarse uncalibrated;\none board failure loses a foot's force", "A2c": "the ring does not fit the toe",
+           "R": "meets every check on what the controller reads",
+           "A4": "arm and toe chips too coarse uncalibrated",
+           "A3": "the priced force sensor is too coarse;\ntakes half the height under the ankle"}
     ys = list(range(len(order)))[::-1]
     for y, sid in zip(ys, order):
         r = score["sets"][sid]
-        ok = r["eligible"]
+        ok = r["eligible_on_q1_to_q7"]
         bx.barh(y, r["S7_price_usd"], height=0.5, color=BLUE if ok else GREY, zorder=2)
         bx.text(r["S7_price_usd"] + 250, y + 0.08, f"${r['S7_price_usd']:,.0f}", va="center", fontsize=10, color=INK)
         bx.text(r["S7_price_usd"] + 250, y - 0.22, ("✓ " if ok else "✗ ") + why[sid], va="center", fontsize=8.2, color=INK if ok else MUTED)
     bx.set_yticks(ys)
     bx.set_yticklabels([names[s] for s in order], fontsize=9, color=INK)
-    bx.set_xlim(0, 24000)
+    bx.set_xlim(0, 28000)
     bx.set_xlabel("price of the sensors, bought as single units (US dollars, December 2026)", fontsize=9, color=MUTED)
     for sp in ("top", "right", "left"):
         bx.spines[sp].set_visible(False)
@@ -88,7 +89,7 @@ def main() -> None:
     bx.tick_params(axis="x", colors=MUTED, labelsize=8.5)
     bx.tick_params(axis="y", length=0)
     bx.grid(axis="x", color="#ededed", zorder=0)
-    bx.set_title("The six sets compared", fontsize=11.5, color=INK, loc="left")
+    bx.set_title("Six of the sets compared", fontsize=11.5, color=INK, loc="left")
     fig.tight_layout()
     out = sl.PKG / "figures" / "summary.png"
     fig.savefig(out, metadata={"Software": None})

@@ -42,6 +42,13 @@ def main() -> None:
         "share_of_variance_from_the_support_ankle": float((np.max(ankles_only) * 1000 / per_deg_mm) ** 2),
         "largest_bound_that_passes_deg": {r: 5.0 / (3 * per_deg_mm * k) for r, k in readings.items()},
         "table": table,
+        "sole_tilt": {
+            "what": "the flat-foot reference assumes a level floor and a sole that lies flat on it; an unknown tilt of the sole moves the "
+                    "centre of mass estimate by its height times the tilt. The largest one-sigma tilt the 5 mm margin still allows on "
+                    "top of the as-installed ring encoders (uniform reading), and what a few tilts cost",
+            "largest_one_sigma_tilt_deg": float(math.sqrt(max(0.0, (5.0 / 3) ** 2 - (per_deg_mm * bounds["as installed, worst-case fit"] / math.sqrt(3)) ** 2)) / 1000 / rel0[2] / ke.DEG),
+            "com_3sigma_mm_at_tilt_deg": {str(t): float(3 * math.hypot(per_deg_mm * bounds["as installed, worst-case fit"] / math.sqrt(3), rel0[2] * 1000 * t * ke.DEG)) for t in (0.05, 0.1, 0.5)},
+            "largest_one_sigma_tilt_with_self_calibrated_rings_deg": float(math.sqrt((5.0 / 3) ** 2 - (per_deg_mm * bounds["after self-calibration"] / math.sqrt(3)) ** 2) / 1000 / rel0[2] / ke.DEG)},
         "imu_alone": {"com_height_m": float(rel0[2]), "tilt_one_sigma_needed_deg": float(5.0 / 3 / 1000 / rel0[2] / ke.DEG)},
     }, "sensitivity.py")
 
