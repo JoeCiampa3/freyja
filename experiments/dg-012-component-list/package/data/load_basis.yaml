@@ -1,0 +1,6 @@
+# dg-012 load basis per driven axis (SCHEMA.md). Each helper adds its joints; never edit another helper's entries.
+# Smoke-test entry, replaced by the trunk helper with memo 137's rows and their sources:
+smoke.spine-fe:
+  class: balance
+  cases:
+    - {name: rated-return, recurrence: recurring, continuous: true, rows: [{torque: 253, speed: 2.23}], source: smoke}
