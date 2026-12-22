@@ -140,6 +140,7 @@ class Controller:
         self.held = {"body": False, "right": False, "left": False, "touchdown": -math.inf}   # _load_scale's latches
         self.ref = None
         self.calls = 0
+        self.toe_freed = 0                                        # control steps solved with a rolling foot's toe set free (_solve)
         self.solve_s = []
         self.act_s = []
         self.last = {}
@@ -558,6 +559,18 @@ class Controller:
             out[s] = "tip" if self._tip[s] else ("locked" if q <= lock else "free")
         return out
 
+    def _lifts_off_ball(self, side) -> bool:
+        """Whether `side` is a rolling foot that is unloading and will lift off its ball (a walking step's; a catch step's heel is
+        brought down first, _heel_down, and the reactive pre-swing has its own rule)."""
+        st = self.stepper
+        return bool(self.toe[side]) and st.state == "unload" and side == st.swing and not st.preswing and not self._heel_down(side)
+
+    def _toe_spring_load_n(self, side) -> float:
+        """The floor force (N) a rolling foot's bent toe needs at its contact points to balance its spring, and 5 % over (the foot's
+        tilt and the solver's tolerance): the spring's torque over half the toe box's length, where those points are
+        (_contact_points); twice the tip's (_tip_spring_n)."""
+        return 1.05 * 2.0 * self._tip_spring_n(side)
+
     def _contact_points(self, side, single, shrink) -> np.ndarray:
         """(4, 3) the QP's contact points of a foot: its sole corners inset by contact_inset_m (contact_front_inset_m at the front),
         by at least contact_single_inset_m on every side when it carries her alone (single), then drawn toward the ankle's
@@ -761,6 +774,11 @@ class Controller:
                 self._unload_from = (key, f0)
             max_load = np.full(len(SIDES), np.inf)
             max_load[SIDES.index(st.swing)] = self._unload_from[1] * ceiling[st.swing]
+            if self._lifts_off_ball(st.swing):
+                # M3 session 2: a walking step's foot lifts off its ball, and its bent toe presses the floor with its spring's
+                # force whatever the plan asks: the falling load is the sole's. Without this the QP had no solution from the
+                # moment the cap fell under that force (about 100 N) to the lift-off, in every walking step
+                max_load[SIDES.index(st.swing)] += self._toe_spring_load_n(st.swing) + float(p["fz_min_n"])
             if st.preswing:
                 # M2 session 3 pass 5: in the pre-swing the falling share is the front edge's (its two points' ceilings, below);
                 # the toe carries what its spring presses on the floor on top, which its row (zero torque) decides
@@ -809,9 +827,10 @@ class Controller:
                     # it (0.85 of its normal force, the cone's edge) to help the balance (push-000-1p00 seed 0, pre-swing on)
                     mu_scale[4 * i + k] = float(p["toe_tip_mu_share"])
                 sup_pts[4 * i + k] = support[s] or (tip and on_toe)
-                # a pre-swing toe (and a toe tip after lift-off) carries what its spring presses: not cut by the unload's ceiling;
-                # the pre-swing foot's two front-edge points share the linear unload (its load at the start times the ceiling)
-                if on_toe and (tip or s == self._preswing_side()):
+                # a pre-swing toe (and a toe tip after lift-off, and the toe of a walking step's foot lifting off its ball) carries
+                # what its spring presses: not cut by the unload's ceiling; the pre-swing foot's two front-edge points share the
+                # linear unload (its load at the start times the ceiling)
+                if on_toe and (tip or s == self._preswing_side() or self._lifts_off_ball(s)):
                     fz_scale[4 * i + k] = 1.0
                 elif s == self._preswing_side() and self._unload_from is not None:
                     keep = float(p["step_preswing_min_bw"]) * r.mass * r.g
@@ -1040,9 +1059,9 @@ class Controller:
             a_q[sag] = -float(p["posture_kd"]) * qd[r.hinge_dofs[sag]]
         tasks.append(("posture", S, a_q[own], float(p["w_posture"])))
         ts = time.perf_counter()
-        res = self.qp.solve(r.M, r.h, Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(),
-                            min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
-                            mu_scale=mu_scale, reg_t=self._friction_reg())
+        res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(),
+                          min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
+                          mu_scale=mu_scale, reg_t=self._friction_reg())
         self.solve_s.append(time.perf_counter() - ts)
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
         tau = tau * self._load_scale(fz, support, res["f"])
@@ -1056,6 +1075,28 @@ class Controller:
         self.calls += 1
         self.act_s.append(time.perf_counter() - t0)
         return tau
+
+    def _solve(self, Jc, tasks, foot_eq, *args, **kw) -> dict:
+        """The QP's solution. Where it has none while a foot rolls on its ball, solved again with that foot's toe free to pitch (the
+        sixth of its rows): a toe near its limit has no spring force left to follow a rising heel with, and the row then asks what
+        the passive joint cannot give. Found with the torque delayed by 4 ms (M3 session 2, seed 0, 3.16 s): 45 control steps in a
+        row without a solution, the trunk pitched at 10 rad/s on the last one. Counted in stats (qp_toe_freed)."""
+        r = self.robot
+        res = self.qp.solve(r.M, r.h, Jc, tasks, foot_eq, *args, **kw)
+        if res["ok"] or not any(self.toe.values()):
+            return res
+        freed = []
+        for s, fe in zip(SIDES, foot_eq):
+            if fe is not None and self.toe[s]:
+                J, b = fe[0].copy(), fe[1].copy()
+                J[5], b[5] = 0.0, 0.0
+                fe = (J, b)
+            freed.append(fe)
+        res = self.qp.solve(r.M, r.h, Jc, tasks, freed, *args, **kw)
+        if res["ok"]:
+            self.qp.solver_fail -= 1                  # the control step has a solution
+            self.toe_freed += 1
+        return res
 
     def _deepest_between(self, feet, margin) -> np.ndarray:
         """The point of the segment between the two feet's centres as the balance law sees them (a rolling foot by its toe strip)
@@ -1208,7 +1249,7 @@ class Controller:
     def stats(self) -> dict:
         s = np.array(self.solve_s) * 1e3 if self.solve_s else np.zeros(1)
         a = np.array(self.act_s) * 1e3 if self.act_s else np.zeros(1)
-        return {"calls": self.calls, "qp_failures": self.qp.solver_fail, "qp_vars": self.qp.nx, "qp_constraints": self.qp.nc,
+        return {"calls": self.calls, "qp_failures": self.qp.solver_fail, "qp_toe_freed": self.toe_freed, "qp_vars": self.qp.nx, "qp_constraints": self.qp.nc,
                 "solve_ms_mean": float(s.mean()), "solve_ms_p99": float(np.percentile(s, 99)), "act_ms_mean": float(a.mean())}
 
 

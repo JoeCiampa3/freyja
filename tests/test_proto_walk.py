@@ -772,3 +772,48 @@ def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
     assert not bad, bad
     walker = mod.controller().walker
     assert walker.steps_taken >= 4 and not walker.active
+    # M3 session 2 (2026-12-22): the QP has a solution at every control step. Until then it had none for the last 20 to 30 ms of
+    # every walking step's double support (398 of 14,285 solves of the published walk, seed 0): the unloading foot's planned load
+    # was led to zero while its bent toe's spring still pressed the floor, and the controller held the last solution
+    assert mod.controller().stats()["qp_failures"] == 0
+
+
+def test_a_step_without_a_solution_is_solved_again_with_a_rolling_foots_toe_set_free():
+    # a toe near its limit has no spring force left to follow a rising heel with, and the row that keeps it flat has no solution
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    seen = []
+
+    def solve(M, h, Jc, tasks, foot_eq, *args, **kw):
+        seen.append([None if fe is None else fe[0].copy() for fe in foot_eq])
+        c.qp.solver_fail += int(len(seen) == 1)
+        return {"ok": len(seen) > 1}
+
+    c.qp.solve = solve
+    rows = [(np.ones((6, c.robot.nv)), np.ones(6)) for _ in range(2)]
+    c.toe = {"right": True, "left": False}
+    assert c._solve(None, [], rows)["ok"] and len(seen) == 2
+    assert np.all(seen[1][0][:5] == 1.0) and np.all(seen[1][0][5] == 0.0) and np.all(seen[1][1] == 1.0)
+    assert np.all(rows[0][0] == 1.0)                                 # the caller's rows are not changed
+    assert c.stats()["qp_toe_freed"] == 1 and c.stats()["qp_failures"] == 0
+    # both feet flat: nothing to set free, the failure stands
+    seen.clear()
+    c.toe = {"right": False, "left": False}
+    assert not c._solve(None, [], rows)["ok"] and len(seen) == 1 and c.stats()["qp_failures"] == 1
+
+
+def test_the_unloading_foots_falling_load_leaves_its_bent_toe_what_the_spring_presses():
+    # the toe's row of the QP (zero torque: spring against floor) needs the floor's force at the toe's contact points, whose arm
+    # is half the toe's length: a cap below that force has no solution. A toe on its limit (straight) adds nothing
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    r = c.robot
+    j = r.hinge_names.index("toe_left")
+    q = np.array(r.qpos)
+    for deg in (0.0, 10.0, 20.0):
+        q[r.hinge_qadr[j]] = math.radians(deg)
+        r.update(q, np.zeros(r.nv))
+        k = float(r.m.jnt_stiffness[r.m.dof_jntid[int(r.hinge_dofs[j])]])
+        need = k * math.radians(deg) / float(r.toe_half("left")[0])
+        assert need == pytest.approx(0.0 if deg == 0.0 else c._toe_spring_load_n("left") / 1.05, abs=1e-9)
+        assert c._toe_spring_load_n("left") >= need
