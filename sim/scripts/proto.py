@@ -907,8 +907,10 @@ def case_findings(trace, case, gates, outcome, sim_section_from=None) -> tuple:
 
 
 def run_case(case: dict, seed: int, scenario: dict, *, gates=None, options=None, model_path=None, controllers_dir=None,
-             timestep_scale: float = 1.0, controller=None, on_row=None, keep_qpos_every=None) -> dict:
-    """Simulate one case with one noise seed. -> {"trace", "findings", "report", "passed", "outcome", "sim", "setup", "loads"}."""
+             timestep_scale: float = 1.0, controller=None, on_row=None, keep_qpos_every=None, experiment=None) -> dict:
+    """Simulate one case with one noise seed. -> {"trace", "findings", "report", "passed", "outcome", "sim", "setup", "loads"}.
+    experiment(setup, driver) -> driver: a report-only experiment's change to the plant, or to the torque on its way there
+    (protoexperiment.py), made after the controller was given its copy of the model; never used by a gate."""
     gates = gates or load_gates()
     options = dict(options if options is not None else load_options())
     if timestep_scale != 1.0:
@@ -916,6 +918,8 @@ def run_case(case: dict, seed: int, scenario: dict, *, gates=None, options=None,
     su = setup(scenario, seed, gates=gates, options=options, model_path=model_path)
     module = controller if controller is not None else simrun.load_controller(scenario["controller"], controllers_dir)
     driver = make_driver(module, su, scenario.get("params") or {}, float(scenario.get("delay_s", 0.0)))
+    if experiment is not None:
+        driver = experiment(su, driver)
     shove = command = None
     if case["kind"] == "push":
         p = case["push"]

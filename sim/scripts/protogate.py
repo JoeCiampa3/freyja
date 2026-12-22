@@ -10,6 +10,7 @@ sim/scripts/protorecord.py, the numerics evidence sim/scripts/protonumerics.py, 
     fy proto numerics [--jobs N] [--only 0.5,0.25]
     fy proto shovemap [--jobs N] [--out DIR] [--dev]
     fy proto scorecard <milestone> [--seed N] [--dev] [--out DIR] [--reference-dir DIR]
+    fy proto experiment <name>|all [--jobs N] [--dev] [--out DIR] [--cases a,b] [--seeds 0,1,2] [--record CASE [--seed N] [--view V]]
 
 An official gate run (no --dev) needs a clean git tree, takes held_out_seed = the first 8 hex digits of HEAD, refuses a
 milestone that has used gates.yaml's max_gate_attempts, logs the attempt and writes the tracked
@@ -260,7 +261,8 @@ def main(argv=None) -> int:
     n = sub.add_parser("numerics", help="the evidence for the numerical settings", add_help=False)
     m = sub.add_parser("shovemap", help="the largest shove survived per direction, on the spot and with stepping", add_help=False)
     s = sub.add_parser("scorecard", help="a walking gate's walk beside the human band, one figure (report only)", add_help=False)
-    del r, n, m, s
+    e = sub.add_parser("experiment", help="the extra experiments E2 and E3: one change, M1's shoves and M3's walk (report only)", add_help=False)
+    del r, n, m, s, e
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["record"]:
         import protorecord
@@ -274,6 +276,9 @@ def main(argv=None) -> int:
     if argv[:1] == ["scorecard"]:
         import protoscore
         return protoscore.main(argv[1:])
+    if argv[:1] == ["experiment"]:
+        import protoexperiment
+        return protoexperiment.main(argv[1:])
     args = ap.parse_args(argv)
     try:
         if args.cmd == "gate":

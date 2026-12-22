@@ -76,8 +76,8 @@ def capture_point(com_xy, com_vel_xy, omega) -> np.ndarray:
     return np.asarray(com_xy) + np.asarray(com_vel_xy) / float(omega)
 
 
-def names(milestone, case_id, seed, view=None) -> str:
-    return f"{milestone}_{case_id}_s{seed}" + (f"_{view}" if view else "")
+def names(milestone, case_id, seed, view=None, variant=None) -> str:
+    return (f"{variant}_" if variant else "") + f"{milestone}_{case_id}_s{seed}" + (f"_{view}" if view else "")
 
 
 class Overlay:
@@ -285,8 +285,11 @@ def save_replay(path, t, qpos_full, qpos_names) -> Path:
     return Path(path)
 
 
-def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=None, held_out_seed=None, gates=None, options=None) -> dict:
-    """-> {"files": [webp, strip, replay], "webp_bytes", "quality", "frames", "outcome", "passed"}."""
+def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=None, held_out_seed=None, gates=None, options=None,
+           variant=None) -> dict:
+    """-> {"files": [webp, strip, replay], "webp_bytes", "quality", "frames", "outcome", "passed"}.
+    variant: a report-only experiment's variant (protoexperiment.Variant: name, scenario(), hook()), applied to the run and named
+    in the overlay text and at the front of the file names; None records the case as the gate runs it."""
     import mujoco as mj
     from PIL import Image
     import protogate
@@ -294,6 +297,9 @@ def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=
         raise proto.ProtoError(f"view must be one of {sorted(VIEWS)}")
     gates = gates or proto.load_gates()
     case, scenario = protogate.resolve_case(milestone, case_id, held_out_seed, gates)
+    tag = None
+    if variant is not None:
+        tag, scenario = variant.name, variant.scenario(scenario)
     out_dir = Path(out_dir or protogate.MEMO_ASSETS)
     replay_dir = Path(replay_dir or protogate.REPLAY_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -324,6 +330,8 @@ def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=
         img = Image.fromarray(r.render())
         cmd, act = rec.tr["command"][k][0], rec.tr["com_vel_xy"][k][0]
         lines = [f"{milestone} {case_id} seed {seed}   t {k * dt:6.2f} s", f"forward speed: command {cmd:5.2f}  actual {act:5.2f} m/s"]
+        if tag:
+            lines.append(f"experiment {tag}")
         if push is not None:
             lines.append(f"shove {push['delta_v_mps']:.3f} m/s toward {push['direction_deg']:.0f} deg at {push['onset_s']:.2f} s"
                          + ("   << SHOVE" if np.any(items["shove"]) else ""))
@@ -334,21 +342,22 @@ def record(milestone, case_id, seed=0, *, view="side", out_dir=None, replay_dir=
         state["times"].append(k * dt)
 
     try:
-        res = proto.run_case(case, seed, scenario, gates=gates, options=opts, on_row=on_row, keep_qpos_every=keep)
+        res = proto.run_case(case, seed, scenario, gates=gates, options=opts, on_row=on_row, keep_qpos_every=keep,
+                             experiment=variant.hook() if variant is not None else None)
     finally:
         if state["renderer"] is not None:
             state["renderer"].close()
     frames = state["frames"]
     if not frames:
         raise proto.ProtoError("no frame was rendered")
-    base = names(milestone, case_id, seed, view)
+    base = names(milestone, case_id, seed, view, tag)
     webp = out_dir / f"{base}.webp"
     size, q, kept_every = save_webp(frames, webp)
     onset = push["onset_s"] if push is not None else None
     idx = strip_indices(state["times"], onset)
     strip = save_strip(frames, out_dir / f"{base}_strip.png", idx, state["times"], onset)
     sim, derived = res["sim"], res["setup"].derived
-    replay = save_replay(replay_dir / f"{names(milestone, case_id, seed)}.npz", sim.qpos_t, derived.expand(sim.qpos), derived.names)
+    replay = save_replay(replay_dir / f"{names(milestone, case_id, seed, None, tag)}.npz", sim.qpos_t, derived.expand(sim.qpos), derived.names)
     return {"files": [webp, strip, replay], "webp_bytes": int(size), "quality": q, "frames": len(frames), "webp_every": kept_every,
             "strip_s": [round(state["times"][i], 3) for i in idx], "outcome": res["outcome"], "passed": res["passed"]}
 
