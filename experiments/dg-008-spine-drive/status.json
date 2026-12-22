@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-008-spine-drive",
  "title": "How each spine axis gets its drive, and how far away its motor may sit",
- "phase": "p2-execute",
+ "phase": "p3-review",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -13,75 +13,112 @@
    "id": "A1",
    "title": "Lever-matched sector shaft under S1",
    "idea": "Bend shafts under the L5/S1 seat with sector radii equal to the L5/S1 levers; tendons drop straight on.",
-   "state": "running",
-   "why": "",
+   "state": "promising",
+   "why": "Only bend module that fits; carries x1.5 loads. Open: cable life on the sector, bearing factor 1.44, tendon factor in moving cases.",
    "athena": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
    ]
   },
   {
    "id": "A2",
    "title": "25 d sector shaft",
    "idea": "The same shaft with sectors at the cable maker's bend rule (50 and 87.7 mm).",
-   "state": "running",
-   "why": "",
+   "state": "disproven",
+   "why": "No position for both shafts on the real outline (overlap 8.9 mm); shaft at 1.40 of allowable, hub at 1.22 of rating.",
    "athena": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
    ]
   },
   {
    "id": "A3",
    "title": "Rocker with pinned tendon ends",
    "idea": "No cable bent on the shaft; fallback if A1 fails cable life.",
-   "state": "running",
-   "why": "",
+   "state": "abandoned",
+   "why": "Killed at the P1 bar: cable end shifts 10.8 to 19.7 mm sideways against 1 mm.",
    "athena": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
    ]
   },
   {
    "id": "A4",
    "title": "L1: Open cable pair over idlers",
    "idea": "Motor drum to an input sector on the axis shaft, preloaded pair.",
-   "state": "running",
-   "why": "",
+   "state": "promising",
+   "why": "Reaches pelvis cavity and abdomen frame under the 0.05 deg bar (223 / 160 mm at worst-case friction, four idlers).",
    "athena": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
    ]
   },
   {
    "id": "A5",
    "title": "L2: Bowden pair",
    "idea": "Sheathed preloaded pair, memo 94b's map.",
-   "state": "running",
-   "why": "",
+   "state": "disproven",
+   "why": "Straight off a bend shaft a conduit reaches 36 / 26 mm at 90 deg of bend, worst case; passes for the twist only.",
    "athena": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
    ]
   },
   {
    "id": "A6",
    "title": "T1: Twist sector from a chest motor",
    "idea": "Cable or gear sector on the T8/9 joint, motor in the rigid block.",
-   "state": "running",
-   "why": "",
+   "state": "promising",
+   "why": "R 50 sector on the lower piece front; chest motor by open cable or conduit to 434 mm at 90 deg of bend.",
    "athena": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
    ]
   }
  ],
  "findings": [
   {
-   "text": "P1: the drive pull that returns the column from a full bend is 3675 N forward and 3263 N side before the 1.5 factor (5292 and 4431 N with it); round 3's drive row covered holds on the stops only.",
+   "text": "A drive shaft with pre-tensioned cables works on all three axes, but the motor can sit anywhere only for the twist. Bend motors must ride on the pelvis, joined by an open steel cable pair (reach 223 mm forward-back, 160 mm side at worst-case friction; 119 to 129 mm needed).",
    "verdict": null,
    "links": [
-    "experiments/dg-008-spine-drive/proposal.md"
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/figures/summary.png"
+   ]
+  },
+  {
+   "text": "Bend motors in the chest fail: the route crosses nine moving levels and misses the 0.05 deg lost-motion bar by about nine times.",
+   "verdict": null,
+   "links": [
+    "experiments/dg-008-spine-drive/package/claims.md"
+   ]
+  },
+  {
+   "text": "The drive pull is set by returning from a full bend with pivot friction: 3675 N forward-back and 3263 N side before the 1.5 factor; shaft ratings 253, 179 and 45.4 N m.",
+   "verdict": null,
+   "links": [
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/0057-spine-drive-interface.md"
+   ]
+  },
+  {
+   "text": "Open: the tendons bending on any sector that fits last months to a year by the one formula available (outside its range for 4 mm cable); bearing factor 1.44 against 1.5; tendon factor 3.76 and 2.56 against 4.0 in moving cases.",
+   "verdict": null,
+   "links": [
+    "experiments/dg-008-spine-drive/package/claims.md",
+    "experiments/dg-008-spine-drive/package/score.md"
+   ]
+  },
+  {
+   "text": "Twist recomputed: 30.2 N m over all holds against round 3's 29.3; 25.5 N m on the sizing set.",
+   "verdict": null,
+   "links": [
+    "experiments/dg-008-spine-drive/package/claims.md"
    ]
   }
  ],
@@ -91,7 +128,11 @@
   "p1-explore": {
    "minutes": 13,
    "turns": 1
+  },
+  "p2-execute": {
+   "minutes": 60,
+   "turns": 1
   }
  },
- "updated_commit": "9a5d80ba82bc"
+ "updated_commit": "7e9cbe2edd59"
 }

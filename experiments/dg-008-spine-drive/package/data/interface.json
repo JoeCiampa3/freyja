@@ -1,0 +1,674 @@
+{
+ "bend_count": 730000,
+ "design_values": {
+  "bearing": {
+   "source": "inputs/maker/bearings.md: NSK 6905 C0 4.55 kN, 6805 3.15 kN",
+   "value": {
+    "alt": {
+     "c0_n": 3150.0,
+     "name": "6805"
+    },
+    "c0_n": 4550.0,
+    "name": "6905",
+    "od_mm": 42.0,
+    "w_mm": 9.0
+   }
+  },
+  "bends_per_day": {
+   "source": "[design] record 0049 D2 borrows record 0019's 200 payload lifts a day as the count of bends",
+   "value": 200
+  },
+  "input_sector_radius_mm": {
+   "source": "[design] radii scanned for the link cable's sector on the axis shaft",
+   "value": [
+    45.0,
+    60.0,
+    75.0
+   ]
+  },
+  "min_jerk_peak_factor": {
+   "source": "minimum-jerk profile: peak speed = 1.875 x distance / duration (Flash and Hogan 1985, as record 0049 D1(c)); reproduces the record's 2.29 rad/s for 69.9 deg in 1 s",
+   "value": 1.875
+  },
+  "shaft": {
+   "source": "the twist joint's bought 25 x 16 hardened shaft (inputs/maker/shaft.md, Misumi SPJ25) reused for the bend axes [design]; allowable 226.7 MPa carried from dg-007 C41",
+   "value": {
+    "allowable_mpa": 226.7,
+    "bore_mm": 16.0,
+    "od_mm": 25.0
+   }
+  },
+  "static_factor": {
+   "source": "[design] dg-007 C34's bar on x1.5 loads",
+   "value": 1.5
+  },
+  "twist_sector_radius_mm": {
+   "source": "room.json twist.rows: the radii measured on the lower piece, front",
+   "value": [
+    30.0,
+    40.0,
+    50.0,
+    60.0
+   ]
+  },
+  "years": {
+   "source": "[design] working life for the count; no record sets it",
+   "value": 10
+  }
+ },
+ "generated_by": "package/scripts/interface.py",
+ "modules": {
+  "A1": {
+   "cable_life": {
+    "back_on_back_step": {
+     "D_over_d": 22.7,
+     "cases": {
+      "everyday_empty": {
+       "fraction_of_break": 0.2514783724932458,
+       "set_a_8x19": {
+        "cycles": 66540.60547353156,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.911515143473035
+       },
+       "set_b_8x36_discard": {
+        "cycles": 25824.629032210632,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.353762041537132
+       },
+       "tension_n": 2097.3296265936697
+      },
+      "payload": {
+       "fraction_of_break": 0.26616571217415985,
+       "set_a_8x19": {
+        "cycles": 59715.799696408896,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.8180246533754644
+       },
+       "set_b_8x36_discard": {
+        "cycles": 23058.37232210928,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.315868114001497
+       },
+       "tension_n": 2219.8220395324934
+      }
+     }
+    },
+    "front_on_front_step": {
+     "D_over_d": 12.938999999999998,
+     "cases": {
+      "extension": {
+       "fraction_of_break": 0.22277102534326504,
+       "set_a_8x19": {
+        "cycles": 18023.06219330748,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.24689126292202027
+       },
+       "set_b_8x36_discard": {
+        "cycles": 7548.982837839969,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.10341072380602698
+       },
+       "tension_n": 1857.9103513628304
+      },
+      "standing_preload": {
+       "fraction_of_break": 0.16786570743405277,
+       "set_a_8x19": {
+        "cycles": 25870.98320402682,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.3543970301921482
+       },
+       "set_b_8x36_discard": {
+        "cycles": 11767.712137525166,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.16120153613048174
+       },
+       "tension_n": 1400.0
+      }
+     }
+    },
+    "side": {
+     "D_over_d": 16.675,
+     "cases": {
+      "everyday_empty": {
+       "fraction_of_break": 0.34068355320563254,
+       "set_a_8x19": {
+        "cycles": 18580.621197333778,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.254529057497723
+       },
+       "set_b_8x36_discard": {
+        "cycles": 6939.719452336872,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.09506465003201194
+       },
+       "tension_n": 2841.300833734975
+      },
+      "payload": {
+       "fraction_of_break": 0.39130615485845016,
+       "set_a_8x19": {
+        "cycles": 14966.698252204167,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.2050232637288242
+       },
+       "set_b_8x36_discard": {
+        "cycles": 5436.92614951563,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.07447844040432369
+       },
+       "tension_n": 3263.4933315194744
+      }
+     }
+    }
+   },
+   "fe": {
+    "D_over_d_back": 22.7,
+    "D_over_d_front": 12.938999999999998,
+    "coupling": {
+     "ruland_25_20": {
+      "rated_nm": 400,
+      "ratio": 0.6320718935218742
+     },
+     "trantorque_gt_25": {
+      "rated_nm": 390,
+      "ratio": 0.6482788651506403
+     }
+    },
+    "peak_power_w": 276.0098315615677,
+    "radial_load_factored_n": 6306.548121977017,
+    "sector_radius_back_mm": 45.4,
+    "sector_radius_front_mm": 25.877999999999997,
+    "shaft": {
+     "span_30": {
+      "bearing_radial_n": 3153.2740609885086,
+      "bend_mpa": 37.05022221457699,
+      "ratio_to_allowable": 0.7372707030581843,
+      "shear_mpa": 94.09714141877006,
+      "static_factor_6805": 0.9989616947575175,
+      "static_factor_6905": 1.442944670205303,
+      "von_mises_mpa": 167.13926838329039
+     },
+     "span_60": {
+      "bearing_radial_n": 3153.2740609885086,
+      "bend_mpa": 74.10044442915398,
+      "ratio_to_allowable": 0.7897461350680192,
+      "shear_mpa": 94.09714141877006,
+      "static_factor_6805": 0.9989616947575175,
+      "static_factor_6905": 1.442944670205303,
+      "von_mises_mpa": 179.03544881991994
+     },
+     "span_90": {
+      "bearing_radial_n": 3153.2740609885086,
+      "bend_mpa": 111.15066664373096,
+      "ratio_to_allowable": 0.8702013588626955,
+      "shear_mpa": 94.09714141877006,
+      "static_factor_6805": 0.9989616947575175,
+      "static_factor_6905": 1.442944670205303,
+      "von_mises_mpa": 197.27464805417304
+     }
+    },
+    "shaft_speed_rad_s": 1.8147215300623696,
+    "standing_torque_nm": 12.975320000000007,
+    "stroke_deg": [
+     55.45380515418502,
+     -18.784410704845815
+    ],
+    "tendon_speed_mm_s": 82.38835746483157,
+    "torque_back_bend_nm": {
+     "x1_5_move_bound": 130.77023499700948,
+     "x1_5_move_nominal": 119.20569882038846,
+     "x1_move_bound": 91.39579923985374,
+     "x1_move_nominal": 83.66860376573992
+    },
+    "torque_nm": {
+     "x1_5_hold": 214.36367534397039,
+     "x1_5_move_bound": 252.82875740874968,
+     "x1_5_move_nominal": 240.25287097919454,
+     "x1_hold": 142.90911689598025,
+     "x1_move_bound": 178.4509779748902,
+     "x1_move_nominal": 166.83081796403536
+    },
+    "walk_hold_torque_nm": {
+     "max": 108.52092187499998,
+     "p95": 85.9542004076087
+    }
+   },
+   "name": "A1",
+   "side": {
+    "D_over_d": 16.675,
+    "coupling": {
+     "ruland_25_20": {
+      "rated_nm": 400,
+      "ratio": 0.4469368133299853
+     },
+     "trantorque_gt_25": {
+      "rated_nm": 390,
+      "ratio": 0.45839673162049777
+     }
+    },
+    "peak_power_w": 74.02384932861104,
+    "radial_load_factored_n": 4430.838105472357,
+    "sector_radius_mm": 33.35,
+    "shaft": {
+     "span_30": {
+      "bearing_radial_n": 2215.4190527361784,
+      "bend_mpa": 26.030648340332192,
+      "ratio_to_allowable": 0.4568450174266229,
+      "shear_mpa": 57.87480814333857,
+      "static_factor_6805": 1.4218528978116158,
+      "static_factor_6905": 2.0537875190612227,
+      "von_mises_mpa": 103.5667654506154
+     },
+     "span_60": {
+      "bearing_radial_n": 2215.4190527361784,
+      "bend_mpa": 52.061296680664384,
+      "ratio_to_allowable": 0.4982581332515297,
+      "shear_mpa": 57.87480814333857,
+      "static_factor_6805": 1.4218528978116158,
+      "static_factor_6905": 2.0537875190612227,
+      "von_mises_mpa": 112.95511880812177
+     },
+     "span_90": {
+      "bearing_radial_n": 2215.4190527361784,
+      "bend_mpa": 78.09194502099658,
+      "ratio_to_allowable": 0.5605213314622782,
+      "shear_mpa": 57.87480814333857,
+      "static_factor_6805": 1.4218528978116158,
+      "static_factor_6905": 2.0537875190612227,
+      "von_mises_mpa": 127.07018584249847
+     }
+    },
+    "shaft_speed_rad_s": 0.7811934768280353,
+    "stroke_each_way_deg": 23.871514242878558,
+    "tendon_speed_mm_s": 26.05280245221498,
+    "torque_nm": {
+     "x1_5_hold": 100.41646233639777,
+     "x1_5_move_bound": 178.77472533199412,
+     "x1_5_move_nominal": 147.7684508175031,
+     "x1_hold": 66.94430822426519,
+     "x1_move_bound": 135.8718194838858,
+     "x1_move_nominal": 108.83750260617447
+    },
+    "walk_hold_torque_nm": {
+     "max": 36.0263722826087,
+     "p95": 30.615177989130434
+    }
+   },
+   "tendon_factor_x1": {
+    "back_pair_bound": {
+     "cables_for_4": 3,
+     "factor": 3.60039192265495,
+     "per_cable_n": 2316.4144846347826
+    },
+    "back_pair_nominal": {
+     "cables_for_4": 3,
+     "factor": 3.7570579314351025,
+     "per_cable_n": 2219.8220395324934
+    },
+    "front_pair_nominal": {
+     "cables_for_4": 2,
+     "factor": 4.488914114657024,
+     "per_cable_n": 1857.9103513628304
+    },
+    "side_bound": {
+     "cables_for_4": 2,
+     "factor": 2.0470690762552635,
+     "per_cable_n": 4074.1175257536966
+    },
+    "side_hold_frictionless": {
+     "cables_for_4": 1,
+     "factor": 4.154781898234381,
+     "per_cable_n": 2007.3255839359877
+    },
+    "side_nominal": {
+     "cables_for_4": 2,
+     "factor": 2.5555437541270893,
+     "per_cable_n": 3263.4933315194744
+    }
+   }
+  },
+  "A2": {
+   "cable_life": {
+    "back_on_back_step": {
+     "D_over_d": 43.85964912280702,
+     "cases": {
+      "everyday_empty": {
+       "fraction_of_break": 0.2514783724932458,
+       "set_a_8x19": {
+        "cycles": 368575.42143054906,
+        "meets_count": false,
+        "years_at_bends_per_day": 5.048978375760946
+       },
+       "set_b_8x36_discard": {
+        "cycles": 136349.40167214975,
+        "meets_count": false,
+        "years_at_bends_per_day": 1.8678000229061609
+       },
+       "tension_n": 2097.3296265936697
+      },
+      "payload": {
+       "fraction_of_break": 0.26616571217415985,
+       "set_a_8x19": {
+        "cycles": 317217.91406641295,
+        "meets_count": false,
+        "years_at_bends_per_day": 4.3454508776220955
+       },
+       "set_b_8x36_discard": {
+        "cycles": 118333.58928144984,
+        "meets_count": false,
+        "years_at_bends_per_day": 1.621008072348628
+       },
+       "tension_n": 2219.8220395324934
+      }
+     }
+    },
+    "front_on_front_step": {
+     "D_over_d": 25.0,
+     "cases": {
+      "extension": {
+       "fraction_of_break": 0.22277102534326504,
+       "set_a_8x19": {
+        "cycles": 109162.07956457055,
+        "meets_count": false,
+        "years_at_bends_per_day": 1.4953709529393227
+       },
+       "set_b_8x36_discard": {
+        "cycles": 42350.49517104732,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.5801437694664016
+       },
+       "tension_n": 1857.9103513628304
+      },
+      "standing_preload": {
+       "fraction_of_break": 0.16786570743405277,
+       "set_a_8x19": {
+        "cycles": 193039.49988489668,
+        "meets_count": false,
+        "years_at_bends_per_day": 2.644376710752009
+       },
+       "set_b_8x36_discard": {
+        "cycles": 76064.208358377,
+        "meets_count": false,
+        "years_at_bends_per_day": 1.0419754569640685
+       },
+       "tension_n": 1400.0
+      }
+     }
+    },
+    "side": {
+     "D_over_d": 25.0,
+     "cases": {
+      "everyday_empty": {
+       "fraction_of_break": 0.34068355320563254,
+       "set_a_8x19": {
+        "cycles": 46388.819125060945,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.6354632756857663
+       },
+       "set_b_8x36_discard": {
+        "cycles": 17582.098407436824,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.24085066311557293
+       },
+       "tension_n": 2841.300833734975
+      },
+      "payload": {
+       "fraction_of_break": 0.39130615485845016,
+       "set_a_8x19": {
+        "cycles": 35092.18521916599,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.4807148660159725
+       },
+       "set_b_8x36_discard": {
+        "cycles": 13199.713296748427,
+        "meets_count": false,
+        "years_at_bends_per_day": 0.1808179903664168
+       },
+       "tension_n": 3263.4933315194744
+      }
+     }
+    }
+   },
+   "fe": {
+    "D_over_d_back": 43.85964912280702,
+    "D_over_d_front": 25.0,
+    "coupling": {
+     "ruland_25_20": {
+      "rated_nm": 400,
+      "ratio": 1.2212533687338167
+     },
+     "trantorque_gt_25": {
+      "rated_nm": 390,
+      "ratio": 1.2525675576757096
+     }
+    },
+    "peak_power_w": 276.0098315615677,
+    "radial_load_factored_n": 6306.548121977017,
+    "sector_radius_back_mm": 87.71929824561404,
+    "sector_radius_front_mm": 50.0,
+    "shaft": {
+     "span_30": {
+      "bearing_radial_n": 3153.2740609885086,
+      "bend_mpa": 37.05022221457699,
+      "ratio_to_allowable": 1.3986536334108182,
+      "shear_mpa": 181.809145642573,
+      "static_factor_6805": 0.9989616947575175,
+      "static_factor_6905": 1.442944670205303,
+      "von_mises_mpa": 317.07477869423246
+     },
+     "span_60": {
+      "bearing_radial_n": 3153.2740609885086,
+      "bend_mpa": 74.10044442915398,
+      "ratio_to_allowable": 1.427011862081128,
+      "shear_mpa": 181.809145642573,
+      "static_factor_6805": 0.9989616947575175,
+      "static_factor_6905": 1.442944670205303,
+      "von_mises_mpa": 323.5035891337917
+     },
+     "span_90": {
+      "bearing_radial_n": 3153.2740609885086,
+      "bend_mpa": 111.15066664373096,
+      "ratio_to_allowable": 1.4730628980569211,
+      "shear_mpa": 181.809145642573,
+      "static_factor_6805": 0.9989616947575175,
+      "static_factor_6905": 1.442944670205303,
+      "von_mises_mpa": 333.943358989504
+     }
+    },
+    "shaft_speed_rad_s": 0.9392272750990799,
+    "standing_torque_nm": 25.07017543859651,
+    "stroke_deg": [
+     28.700671395599997,
+     -9.722059604399998
+    ],
+    "tendon_speed_mm_s": 82.38835746483157,
+    "torque_back_bend_nm": {
+     "x1_5_move_bound": 252.6668115716236,
+     "x1_5_move_nominal": 230.32247240974667,
+     "x1_move_bound": 176.58976590125542,
+     "x1_move_nominal": 161.65971822733582
+    },
+    "torque_nm": {
+     "x1_5_hold": 414.18130331550043,
+     "x1_5_move_bound": 488.50134749352674,
+     "x1_5_move_nominal": 464.20293488522015,
+     "x1_hold": 276.1208688770003,
+     "x1_move_bound": 344.7928317004603,
+     "x1_move_nominal": 322.34101932922823
+    },
+    "walk_hold_torque_nm": {
+     "max": 209.67795400533268,
+     "p95": 166.0758180841037
+    }
+   },
+   "name": "A2",
+   "side": {
+    "D_over_d": 25.0,
+    "coupling": {
+     "ruland_25_20": {
+      "rated_nm": 400,
+      "ratio": 0.6700701849025266
+     },
+     "trantorque_gt_25": {
+      "rated_nm": 390,
+      "ratio": 0.6872514716948991
+     }
+    },
+    "peak_power_w": 74.02384932861104,
+    "radial_load_factored_n": 4430.838105472357,
+    "sector_radius_mm": 50.0,
+    "shaft": {
+     "span_30": {
+      "bearing_radial_n": 2215.4190527361784,
+      "bend_mpa": 26.030648340332192,
+      "ratio_to_allowable": 0.6728084697402597,
+      "shear_mpa": 86.76882780110729,
+      "static_factor_6805": 1.4218528978116158,
+      "static_factor_6905": 2.0537875190612227,
+      "von_mises_mpa": 152.52568009011685
+     },
+     "span_60": {
+      "bearing_radial_n": 2215.4190527361784,
+      "bend_mpa": 52.061296680664384,
+      "ratio_to_allowable": 0.701587510121152,
+      "shear_mpa": 86.76882780110729,
+      "static_factor_6805": 1.4218528978116158,
+      "static_factor_6905": 2.0537875190612227,
+      "von_mises_mpa": 159.04988854446515
+     },
+     "span_90": {
+      "bearing_radial_n": 2215.4190527361784,
+      "bend_mpa": 78.09194502099658,
+      "ratio_to_allowable": 0.747093053127215,
+      "shear_mpa": 86.76882780110729,
+      "static_factor_6805": 1.4218528978116158,
+      "static_factor_6905": 2.0537875190612227,
+      "von_mises_mpa": 169.3659951439396
+     }
+    },
+    "shaft_speed_rad_s": 0.5210560490442996,
+    "stroke_each_way_deg": 15.9223,
+    "tendon_speed_mm_s": 26.05280245221498,
+    "torque_nm": {
+     "x1_5_hold": 150.54941879519907,
+     "x1_5_move_bound": 268.02807396101065,
+     "x1_5_move_nominal": 221.54190527361783,
+     "x1_hold": 100.36627919679938,
+     "x1_move_bound": 203.70587628768484,
+     "x1_move_nominal": 163.1746665759737
+    },
+    "walk_hold_torque_nm": {
+     "max": 54.012552147839116,
+     "p95": 45.89981707515807
+    }
+   },
+   "tendon_factor_x1": {
+    "back_pair_bound": {
+     "cables_for_4": 3,
+     "factor": 3.60039192265495,
+     "per_cable_n": 2316.4144846347826
+    },
+    "back_pair_nominal": {
+     "cables_for_4": 3,
+     "factor": 3.7570579314351025,
+     "per_cable_n": 2219.8220395324934
+    },
+    "front_pair_nominal": {
+     "cables_for_4": 2,
+     "factor": 4.488914114657024,
+     "per_cable_n": 1857.9103513628304
+    },
+    "side_bound": {
+     "cables_for_4": 2,
+     "factor": 2.0470690762552635,
+     "per_cable_n": 4074.1175257536966
+    },
+    "side_hold_frictionless": {
+     "cables_for_4": 1,
+     "factor": 4.154781898234381,
+     "per_cable_n": 2007.3255839359877
+    },
+    "side_nominal": {
+     "cables_for_4": 2,
+     "factor": 2.5555437541270893,
+     "per_cable_n": 3263.4933315194744
+    }
+   }
+  }
+ },
+ "note": "torque keys: x1 unfactored, x1_5 load x 1.5; hold frictionless, move_nominal pivot mu 0.15, move_bound mu 0.22",
+ "rocker_A3": {
+  "A1 radii": {
+   "kill_bar_mm": 1.0,
+   "side_shift_mm": 19.6549990150726,
+   "swing_deg": 55.45380515418502
+  },
+  "A2 radii": {
+   "kill_bar_mm": 1.0,
+   "side_shift_mm": 10.777145933703135,
+   "swing_deg": 28.700671395599997
+  }
+ },
+ "schema": "dg-008/interface/1",
+ "sector_radius_for_life_at_everyday_tension_mm": {
+  "back_on_back_step": {
+   "set_a_8x19": 114.10060774828709,
+   "set_b_8x36_discard": 170.4234869711001
+  },
+  "side": {
+   "set_a_8x19": 169.3321044330529,
+   "set_b_8x36_discard": 253.46636721744795
+  }
+ },
+ "twist": {
+  "peak_power_w": 12.0291,
+  "rated_nm": 45.3693,
+  "rated_note": "[design] the interface is rated at the corner check x 1.5 because the corner costs 19 % and the twist sector has the room",
+  "sectors": {
+   "R30": {
+    "chest_roll_units_indicative_mm": 29.3,
+    "clear": true,
+    "force_rated_n": 1512.3100000000002,
+    "ribs_mm": 10.8,
+    "travel_each_way_mm": 16.179202165987434,
+    "upper_vertebrae_mm": 3.4
+   },
+   "R40": {
+    "chest_roll_units_indicative_mm": 19.3,
+    "clear": true,
+    "force_rated_n": 1134.2325,
+    "ribs_mm": 10.8,
+    "travel_each_way_mm": 21.572269554649914,
+    "upper_vertebrae_mm": 3.4
+   },
+   "R50": {
+    "chest_roll_units_indicative_mm": 9.3,
+    "clear": true,
+    "force_rated_n": 907.3860000000001,
+    "ribs_mm": 10.8,
+    "travel_each_way_mm": 26.96533694331239,
+    "upper_vertebrae_mm": 3.4
+   },
+   "R60": {
+    "chest_roll_units_indicative_mm": -0.7,
+    "clear": true,
+    "force_rated_n": 756.1550000000001,
+    "ribs_mm": 10.8,
+    "travel_each_way_mm": 32.35840433197487,
+    "upper_vertebrae_mm": 3.4
+   }
+  },
+  "speed_rad_s": 1.2599,
+  "stop_deg": 32.9,
+  "stroke_each_way_deg": 30.9,
+  "torque_at_peak_speed_nm": 9.2429,
+  "torque_nm": {
+   "corner_check_x1": 30.2462,
+   "corner_check_x1_5": 45.3693,
+   "round3_x1": 29.3115,
+   "sizing_x1": 25.4584,
+   "sizing_x1_5": 38.1876,
+   "walk_bound_max": 9.9088,
+   "walk_bound_p95": 8.1256
+  }
+ }
+}
