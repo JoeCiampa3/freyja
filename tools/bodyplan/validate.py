@@ -96,6 +96,12 @@ def _segment(inp: ld.Inputs, seg: str, path: str, key: str, out: list, shell: st
     return ok
 
 
+def _wall(led: ld.Ledger, shell: str | None, out: list) -> None:
+    """An allowance weighed from the ledger's wall needs a skin volume larger than the inner volume it is taken from."""
+    if not _number(led.skin_volume_l) or (shell and led.skin_volume_l <= led.inner_volume_l[shell]):
+        out.append(Problem(led.path, "skin_volume_l", f"missing, not a number, or not above inner_volume_l/{shell}: an allowance takes its mass from this wall"))
+
+
 def hosts_of(split) -> dict:
     """A split's hosts, or {} when the split or its hosts are malformed (the schema reports that; the rules must not crash on it)."""
     h = split.get("hosts") if isinstance(split, dict) else None
@@ -248,7 +254,8 @@ def validate(inp: ld.Inputs) -> list:
         out += ps
         if not ps:
             for seg, tenants in inp.allowances.data["segments"].items():
-                _segment(inp, seg, inp.allowances.path, f"segments/{seg}", out, shell)
+                if _segment(inp, seg, inp.allowances.path, f"segments/{seg}", out, shell) and any("wall_kg_per_l" in t for t in tenants):
+                    _wall(inp.ledger(ld.ledger_stem(inp.records[seg])), shell, out)
                 _tenant_ids(inp.allowances.path, f"segments/{seg}", tenants, out)
                 _tenant_zones(inp, declared, inp.allowances.path, f"segments/{seg}", seg, tenants, out)
     # ---- split sets

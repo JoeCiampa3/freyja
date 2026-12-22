@@ -28,13 +28,38 @@
   "$defs": {
     "tenant": {
       "type": "object",
-      "description": "One thing that takes room or mass in a segment. Exactly one of primitive and volume_l. count is the total in a midline segment and per side in a bilateral one.",
+      "description": "One thing that takes room or mass in a segment. Exactly one of primitive and volume_l, and one of mass_kg and wall_kg_per_l. count is the total in a midline segment and per side in a bilateral one.",
       "additionalProperties": false,
       "required": [
         "id",
         "name",
-        "mass_kg",
         "confidence"
+      ],
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "mass_kg"
+              ],
+              "not": {
+                "required": [
+                  "wall_kg_per_l"
+                ]
+              }
+            },
+            {
+              "required": [
+                "wall_kg_per_l"
+              ],
+              "not": {
+                "required": [
+                  "mass_kg"
+                ]
+              }
+            }
+          ]
+        }
       ],
       "oneOf": [
         {
@@ -95,6 +120,11 @@
           "type": "number",
           "minimum": 0,
           "description": "each"
+        },
+        "wall_kg_per_l": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "in place of mass_kg, for shell and skin: the tenant weighs the segment ledger's wall, skin_volume_l less inner_volume_l at the policy shell, at this density; computed at every build, never typed"
         },
         "heat_w": {
           "type": [
