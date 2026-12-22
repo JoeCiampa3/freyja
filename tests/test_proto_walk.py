@@ -697,6 +697,60 @@ def test_a_walking_steps_foot_lifts_off_its_ball_its_heel_is_not_brought_down_in
     assert not c._heel_down("right")
 
 
+def test_a_walking_steps_knee_folds_toward_peoples_swing_peak_on_her_standing_knee_and_a_catch_steps_fold_is_as_it_was():
+    # pass 6 (seed 0, 0.5 m/s over 10 m, the build before this one): a walking step folded toward the catch step's 35 deg over
+    # walk_swing_fold_s; the knee peaked at 30.5 deg in the swing (people 45 to 63 deg on her 3.4 deg standing knee) and the
+    # hips paid for the straight swing leg (stance hip_fe 121 N m). The fold's angle for a walking step is people's swing peak
+    # at this speed (memo 131's curve, swing_knee_curve_deg: 46.0) on her standing knee (stand_knee_deg): 49 deg; the
+    # hand-over to the foot task (swing_fold_handover_deg) and the fold's time are as they were
+    su, c = _controller()
+    ms = sys.modules["freyja_controller_wbc_step"]
+    k, obs = _to_swing(c, su)
+    st = c.stepper
+    assert st.walking() and st.state == "swing"
+    side = st.swing
+    Tf = float(P["walk_swing_fold_s"])
+    while 0.002 * k - st.t_lift < 0.5 * Tf:
+        c.act(obs(k))
+        k += 1
+    assert st.state == "swing" and c.last["swing_fold"] == 1.0
+    kf = max(float(v) for v in P["swing_knee_curve_deg"]) + float(P["stand_knee_deg"])
+    assert kf == pytest.approx(49.0, abs=1e-9) and kf > float(P["swing_fold_knee_deg"])
+    k0, tau = c._fold["k0"], c.t - st.t_lift
+    want = ms.swing_fold_knee(tau, k0, {**P, "swing_fold_s": Tf, "swing_fold_knee_deg": kf})[0]
+    assert c.last["knee_target"][side] == pytest.approx(want, abs=1e-9)
+    assert want - k0 > 0.4 * (math.radians(kf) - k0)           # half-way through the fold's time: about half of the way to 49 deg
+    # the angle is the lift-off's: a command that changes during the fold (the stop) does not move the target under the knee
+    c.act({**obs(k), "command": (0.0, 0.0, 0.0)})
+    assert st.walking() and st.state == "swing" and c.walker.v == 0.0
+    want = ms.swing_fold_knee(c.t - st.t_lift, k0, {**P, "swing_fold_s": Tf, "swing_fold_knee_deg": kf})[0]
+    assert c.last["knee_target"][side] == pytest.approx(want, abs=1e-9)
+    # a slower walk's shorter step folds less: people's peak times the curve's own amplitude rule (wbc_step.swing_knee_scale of
+    # the commanded step, speed x step time, over the human step at 0.5 m/s), never less than the catch step's fold. With 49 deg
+    # at every speed the walks at 0.3 and 0.25 m/s ran 0.2770 and 0.2315 m/s (7.7 and 7.4 % slow; 0.283 and 0.239 with 35 deg)
+    peak, stand, catch = max(float(v) for v in P["swing_knee_curve_deg"]), float(P["stand_knee_deg"]), float(P["swing_fold_knee_deg"])
+    for v, lo, hi in ((0.5, 49.0, 49.0), (0.4, 40.6, 41.6), (0.3, catch, catch), (0.25, catch, catch)):
+        su, c = _controller()
+        _to_swing(c, su, command=(v, 0.0, 0.0))
+        T = ww().step_timing(v, P)[0]
+        assert c._fold["deg"] == pytest.approx(max(catch, peak * ms.swing_knee_scale(v * T, P) + stand), abs=1e-9), v
+        assert lo - 1e-9 <= c._fold["deg"] <= hi + 1e-9, v
+    # a catch step's fold (zero command, the stepper put into the swing by hand): swing_fold_knee_deg over swing_fold_s
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    st = c.stepper
+    feet = {s: (*c.robot.sole_frame(s), c.robot.sole_half(s)) for s in ("right", "left")}
+    st.begin_unload(0.002, "left")
+    st.begin_swing(0.002, "left", feet["left"][0], feet["right"][0][:2] + np.array([0.3, 0.17]), c.ref["floor_z"])
+    for n in (2, 3, 4):
+        o = _obs(su, 0.002 * n)
+        o["foot_force"]["left"] = np.zeros(3)
+        c.act(o)
+    assert not st.walking() and st.state == "swing" and c.last["swing_fold"] == 1.0
+    want = ms.swing_fold_knee(c.t - st.t_lift, c._fold["k0"], P)[0]
+    assert c.last["knee_target"]["left"] == pytest.approx(want, abs=1e-12)
+
+
 def test_the_vaults_parameters_are_the_same_in_the_three_scenarios():
     for scn in ("stand", "step"):
         q = proto.load_scenario(scn)["params"]

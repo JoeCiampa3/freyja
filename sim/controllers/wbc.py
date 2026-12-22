@@ -457,12 +457,15 @@ class Controller:
         st, r, p = self.stepper, self.robot, self.p
         key = (st.t_lift, side)
         if self._fold is None or self._fold["key"] != key:
-            self._fold = {"key": key, "k0": qk, "t_hand": None}
+            self._fold = {"key": key, "k0": qk, "t_hand": None,
+                          "deg": self._walk_fold_deg() if st.walking() else float(p["swing_fold_knee_deg"])}
         F = self._fold
         tau = t - st.t_lift
         if st.walking():
-            # M3 pass 1: a walking step folds over walk_swing_fold_s (its swing is about twice a catch step's)
-            p = {**p, "swing_fold_s": float(p["walk_swing_fold_s"])}
+            # M3 pass 1: a walking step folds over walk_swing_fold_s (its swing is about twice a catch step's). Pass 6: toward
+            # the angle of _walk_fold_deg as it was at lift-off (49 deg at 0.5 m/s), not the catch step's 35 (seed 0, 10 m: swing
+            # peak 30.5 deg and stance hip_fe 121 N m with 35; 38.8 deg and 102 N m with 49)
+            p = {**p, "swing_fold_s": float(p["walk_swing_fold_s"]), "swing_fold_knee_deg": F["deg"]}
         k, dk, ddk = wbc_step.swing_fold_knee(tau, F["k0"], p)
         if F["t_hand"] is None and (qk >= math.radians(float(p["swing_fold_handover_deg"])) or tau >= float(p["swing_fold_s"])):
             F["t_hand"] = t
@@ -471,6 +474,16 @@ class Controller:
             st.traj.restart(t - st.t_phase, c, jp @ r.qvel)
         fold = 1.0 if F["t_hand"] is None else 1.0 - wbc_step._smooth5((t - F["t_hand"]) / float(p["swing_fold_blend_s"]))[0]
         return {"side": side, "j": j, "k": k, "dk": dk, "ddk": ddk, "w": fold, "fold": fold, "tau": tau}
+
+    def _walk_fold_deg(self) -> float:
+        """The angle (deg) a walking step's knee folds toward (M3 pass 6): people's swing peak at 0.5 m/s (the largest of memo
+        131's curve, swing_knee_curve_deg) times the curve's amplitude for the commanded step (wbc_step.swing_knee_scale of
+        speed x step time: a slower walk's shorter step folds less), on her standing knee (stand_knee_deg); never less than the
+        catch step's swing_fold_knee_deg. 49 deg at 0.5 m/s, 41 at 0.4, the catch step's 35 at 0.3 and below (with 49 at every
+        speed the walks at 0.3 and 0.25 m/s ran 7.7 and 7.4 % slow, 5.7 and 4.4 % with 35)."""
+        p, wk = self.p, self.walker
+        peak = max(float(v) for v in p["swing_knee_curve_deg"]) * wbc_step.swing_knee_scale(wk.v * sum(wk.phases()), p)
+        return max(float(p["swing_fold_knee_deg"]), peak + float(p["stand_knee_deg"]))
 
     def _swing_rows(self, knee_sw) -> np.ndarray:
         """The scales of the swing foot task's rows (fore-aft along the foot, sideways, vertical, then the three attitude rows)
