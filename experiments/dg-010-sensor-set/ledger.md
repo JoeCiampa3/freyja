@@ -34,3 +34,11 @@ Daedalus's attempt log. Athena never reads it.
 10. Not done: sourcing a clock figure for Q8 (trivial, not a risk; left as the stated gap rather than spend a fetch); encoder ring fit
     at hip, knee, ankle (no shaft geometry exists).
 11. deliverables.py writes sensor-list.md and sensor-allowances.yaml from totals.json; 0027 draft written by hand from the results.
+
+## P3 round 2
+12. Review 2: 11 upheld, 7 weakened, 3 refuted; all accepted (responses/response-2.md). Scripts again byte-identical on her rerun.
+    My repeat mistake: the locked joints got chips with nothing to read them, the toe defect of round 1 over again. Also a false
+    sentence about A3 (it never had torque sensors in sets.yaml), and boards to be made counted as buyable.
+13. Rework: reader boards and a locked-joint failure unit; radial figure and encoder ripple in kin_error.py; sensitivity in single
+    support with every hinge; to_be_made lines. R: 53 parts, 401 g, 112 cm3; failures (2, 1); radial CoM 6.05 to 6.28 mm (fail);
+    capture with ripple 14.7 to 15.6 mm at 60 deg/s. No threshold changed.

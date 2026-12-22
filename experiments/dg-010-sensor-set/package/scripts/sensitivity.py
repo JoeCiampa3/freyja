@@ -20,9 +20,9 @@ def main() -> None:
     h = sl.hinges(mujoco, m)
     cat, S = sl.catalogue(), sl.sets()
     groups = S["joint_groups"]
-    q = ke.poses(mujoco, m, d, h)["stand"]
+    q = ke.poses(mujoco, m, d, h)["single"]
     _, Jf, rel0 = ke.jacobians(mujoco, m, d, q, h, "right")
-    sensed = [n for n in h if sl.joint_group(n, groups) != "locked"]
+    sensed = list(h)      # review 2: every hinge, the locked ones included, in the worst pose (single support)
     unit = np.sqrt(sum((Jf[n] * ke.DEG) ** 2 for n in sensed))          # metres of CoM error per degree of sigma on every joint
     per_deg_mm = float(np.max(unit) * 1000)
     ring = cat["encoder.rls-aksim-2-mb029"]
@@ -38,7 +38,7 @@ def main() -> None:
             table[bname][rname] = {"com_3sigma_mm": v, "passes_5mm": bool(v <= 5.0)}
     ankles_only = np.sqrt(sum((Jf[n] * ke.DEG) ** 2 for n in sensed if n.startswith("ankle") and n.endswith("right")))
     sl.write("sensitivity.json", {
-        "pose": "stand", "mode": "flat", "com_error_mm_per_deg_of_sigma_on_every_joint": per_deg_mm,
+        "pose": "single", "mode": "flat", "com_error_mm_per_deg_of_sigma_on_every_joint": per_deg_mm,
         "share_of_variance_from_the_support_ankle": float((np.max(ankles_only) * 1000 / per_deg_mm) ** 2),
         "largest_bound_that_passes_deg": {r: 5.0 / (3 * per_deg_mm * k) for r, k in readings.items()},
         "table": table,

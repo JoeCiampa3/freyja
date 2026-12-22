@@ -1,4 +1,4 @@
-# dg-010-sensor-set: claims (round 2)
+# dg-010-sensor-set: claims (round 3)
 
 Each claim names its script and the number it rests on. Scripts are in `package/scripts/`, one entry point each
 (`python <script>.py`; `python run_all.py` runs all ten in order); results are in `package/data/results/`. They need the repository's
@@ -10,10 +10,12 @@ Sources and tags. Every sensor number is in `package/data/sensors/*.yaml` with i
 `package/data/sets.yaml` (`design`, `estimates`, `encoder_places`, `motor_ratio`, `wiring`, `foot_options`) and in `proposal.md` (the
 scorer's thresholds). `unsourced` marks a number with no source.
 
-What changed since round 1. The scorer now runs as `proposal.md` writes it (S1 over Q1 to Q9). The sets of round 1 (A1 to A4, A2b,
-A2c) are kept and scored; a new set **R** answers the review's findings (sensors on the locked joints, two chips per toe, the small
-encoder calibrated, two converter boards per foot). The load cell is scored at a range the maker sells, with its hysteresis as
-specified. Every six-axis entry is scored. The products the ticket names are in the package: `0027-sensor-set.md` (draft, proposed),
+What changed since round 2. Review 2's findings are taken into the scripts and the claims, with the claim ids unchanged: the
+locked joints' chips get reader boards and their own failure unit (C5, C19); the position check is reported per axis and as a radius
+(C3, C8); the motor-side encoder's ripple is carried into the capture point (C8); the sensitivity runs in single support with every
+hinge; set A3 is stated as not tested as approved (C16); boards to be made are no longer counted as buyable (C5, C21). Set **R** is
+the round 1 core set corrected after review 1 (sensors on the locked joints, two chips per toe, the small encoder calibrated, two
+converter boards per foot). The products the ticket names are in the package: `0027-sensor-set.md` (draft, proposed),
 `sensor-list.md`, `sensor-allowances.yaml`.
 
 ## What the controller reads
@@ -27,48 +29,60 @@ specified. Every six-axis entry is scored. The products the ticket names are in 
 
 ## The headline
 
-- **C3.** As `proposal.md` writes the scorer, **no set is eligible**: `score.py`, `rank` is empty. Set R fails S1 only, on two rows:
-  Q8 (time; no clock accuracy figure was read, `unsourced`) and Q9 (delivered torque; a sourced error figure exists only for a
-  low-ratio planetary drive, none for the screw drives at the knee and ankle). S1 for R is 7 of 9 (0.78). The controller reads Q1 to
-  Q8; Q9 is what it commands and assumes delivered.
-- **C4.** On Q1 to Q7, R is the only set that passes S1, S2 and S4 (`score.py`, `rank_on_q1_to_q7` = `['R']`). Every round 1 set fails
-  S1 and S2 there: none senses the 8 locked joints, and the uncalibrated small encoder (1.0 deg) misses the 0.25 deg joint bound on
-  the arms and toes (`kin_error.py`, `joint_angle_sigma_deg`).
-- **C5.** R is 49 sensors, 385 g, 100 cm3, 5,107 USD (`totals.py`): 15 ring encoders (RLS AksIM-2 MB029: hips, knees, ankles,
-  lumbosacral), 20 magnet-and-chip encoders (MagnTek MT6835: shoulders, elbows, the 8 locked joints, two per toe), 2 IMUs (Xsens
-  MTi-3: pelvis, L1), 8 button load cells (TE FX29, four per foot) and 4 converter boards (TI ADS131M04, two per foot). Limits of
-  that total: 39 of the 49 items carry an estimated mass (the rings 12 g, the chips 3 g, the boards 4 g, `[design]` in
-  `sets.yaml` `estimates`); the MT6835's price is an estimate (15 USD a board; the chip is "From $3.5628" and was out of stock at the
-  one seller read); the load cell is priced as its I2C version, which is not the version the converter reads (C12). 58 % of the part
-  lines have a dated price and a stock figure. The plates around the cells (40 g a foot, an estimate) and the harness are not in it.
+- **C3.** As `proposal.md` writes the scorer, **no set is eligible**: `score.py`, `rank` is empty. Set R fails S1 on two rows: Q8
+  (time; no clock accuracy figure was read, `unsourced`) and Q9 (delivered torque; a sourced error figure exists only for a low-ratio
+  planetary drive, none for the screw drives at the knee and ankle). S1 for R is 7 of 9 (0.78). R's S2 pass depends on how
+  "horizontal position" is read (C8): it passes per axis and fails as a radius.
+- **C4.** On Q1 to Q7, with the position checks read per axis, R is the only scored set that passes S1, S2 and S4 (`score.py`,
+  `rank_on_q1_to_q7` = `['R']`). What passes is R's joint sensing, not R as a whole: the referee gave R's encoders, two toe chips and
+  two converters to A2b, A4 and A3 with the SRI sensor, and each then passed too (review 2; not in this package's scripts). The round 1
+  sets fail as drawn because none senses the 8 locked joints and the uncalibrated small encoder (1.0 deg) misses the 0.25 deg joint
+  bound. R was drawn after review 1, so its pass is not an independent test of the scorer.
+- **C5.** R is 49 sensors and 4 reader boards: 401 g, 112 cm3, 5,107 USD for the lines that have a price (`totals.py`). 15 ring
+  encoders (RLS AksIM-2 MB029: hips, knees, ankles, lumbosacral), 20 magnet-and-chip encoders (MagnTek MT6835: shoulders, elbows, the
+  8 locked joints, two per toe), 2 IMUs (Xsens MTi-3: pelvis, L1), 8 button load cells (TE FX29, four per foot), 4 converter boards
+  (TI ADS131M04, two per foot) and 4 reader boards for the locked joints' chips (one each in the thorax and the head, one per
+  forearm; a locked joint has no drive to read its chip). Limits of that total: 43 of the 53 items carry an estimated mass
+  (`[design]` in `sets.yaml` `estimates`); the converter and reader boards are boards to be made, the converter priced as its 9 USD
+  chip only and the reader not priced; the MT6835's 15 USD is a guess for a small board (the chip is "From $3.5628", out of stock at
+  the one seller read); the MTi-3 needs a carrier that is not priced; the load cell is priced as its I2C version (C12). 40 % of the
+  part lines are a bought part with a dated price and a stock figure. The plates around the cells (40 g a foot, an estimate), the
+  harness and a CAN FD interface for the computer are not in it.
 
 ## Where the body is over its feet
 
 - **C6.** The centre of mass's position over the support foot is set mostly by the support ankle's angle: 1.53 mm per 0.1 deg at the
   ankle, 0.84 mm at the knee, 0.22 mm at the hip and at the lumbosacral joint, standing (`kin_error.py`,
-  `sensitivity_mm_per_0p1deg.stand`); the support ankle carries 74 % of the variance when every joint has the same encoder
-  (`sensitivity.py`).
+  `sensitivity_mm_per_0p1deg.stand`); the support ankle carries 73 % of the variance when every joint has the same encoder
+  (`sensitivity.py`, single support).
 - **C7.** No IMU in the catalogue places the centre of mass by its fused tilt alone. The 5 mm margin needs tilt to 0.10 deg one sigma
   (`sensitivity.py`, `imu_alone`); the MTi-3's dynamic roll and pitch figure is 0.8 deg, which gives 40 mm at three sigma
   (`kin_error.py`, mode `ahrs`). So the estimate must take its tilt from the support foot lying flat on the floor, through the leg's
   encoders, and use the gyro between footfalls.
-- **C8.** With that reference, R passes both position checks in the three poses: centre of mass 4.55 to 4.72 mm at three sigma (limit
-  5 mm), capture point 8.0 to 8.8 mm (limit 15 mm) (`kin_error.py`, `sets.R.poses`, modes `flat` and `gyro`). The pass is narrow, and
-  it rests on three things this goal chose or assumed, each of which can turn it into a fail:
-  - reading a maker's accuracy bound as a uniform error (sigma = bound / sqrt 3, `[design]`). The largest ring-encoder bound that
-    passes is 0.162 deg on that reading, 0.093 deg if the bound is one sigma; the ring is 0.15 deg as installed, so it fails (8.0 mm)
-    on the stricter reading (`sensitivity.py`, `largest_bound_that_passes_deg`, `table`);
-  - a level floor and a sole lying flat on it. An unknown sole tilt of 0.038 deg one sigma uses up the margin; 0.05 deg gives 5.26 mm
-    and 0.5 deg gives 25 mm (`sensitivity.py`, `sole_tilt`). With the rings self-calibrated to their 0.025 deg figure the allowance
-    rises to 0.10 deg. Nothing in this package measures how flat a real sole lies;
-  - no flexing of the links, no play at the joints beyond the encoder's own figure.
-  The honest reading: the 5 mm margin the controller uses today is at the edge of what joint encoders can support, and the first
-  thing to give is the margin, not the encoder.
+- **C8.** With that reference, R passes both position checks in the three poses when each horizontal axis is checked on its own:
+  centre of mass 4.55 to 4.72 mm at three sigma (limit 5 mm), capture point 8.0 to 8.8 mm (limit 15 mm) (`kin_error.py`,
+  `sets.R.poses`, modes `flat` and `gyro`). Per axis is this goal's reading of the proposal's "horizontal position", chosen because the
+  controller's margin shrinks the support rectangle edge by edge; it was not stated in the proposal. As a radius the centre of mass
+  figure is 6.05 to 6.28 mm, a fail (`com_3sigma_radial_mm`). The pass is narrow either way and rests on conditions, each of which
+  turns it into a fail:
+  - reading a maker's accuracy bound as a uniform error (sigma = bound / sqrt 3, `[design]`). The largest bound that passes on every
+    joint, single support, is 0.159 deg on that reading and 0.092 deg if the bound is one sigma; the ring is 0.15 deg as installed, so
+    it fails (8.2 mm) on the stricter reading (`sensitivity.py`);
+  - a level floor and a sole lying flat on it. An unknown sole tilt of 0.032 deg one sigma uses up the margin; 0.05 deg gives 5.35 mm
+    and 0.5 deg gives 25 mm (`sensitivity.py`, `sole_tilt`). With the rings self-calibrated to 0.025 deg the allowance is 0.099 deg.
+    Nothing in this package measures how flat a real sole lies;
+  - the small encoders calibrated to 0.07 deg (C9); at 1.0 deg the referee computed 5.08 to 5.24 mm (review 2);
+  - the motor-side encoder's ripple compensated, or speed taken from the ring. Left in, at a support-ankle speed of 60 deg/s the
+    capture point is 14.7 to 15.6 mm against the 15 mm limit, and it grows with speed
+    (`capture_3sigma_mm_with_encoder_ripple_at_60dps`). The ankle speeds of the controller's walk were not extracted;
+  - no flexing of the links and no play at the joints beyond the encoder's own figure.
+  The honest reading: the 5 mm margin the controller uses today is at or past the edge of what joint encoders can support. The first
+  thing to give is the margin, or the rings must be self-calibrated (1.0 to 1.4 mm on any reading).
 - **C9.** The small encoder on the arms, toes and locked joints passes the 0.25 deg joint bound only after the maker's calibration run
-  (0.07 deg against 1.0 deg uncalibrated; `encoders.yaml`, `encoder.magntek-mt6835`). The run needs the shaft turned at a steady
-  speed; whether that can be done on an assembled joint with a limited range was not established. On the locked thoracic joint the
-  centre of mass moves 1.28 mm per 0.1 deg, so an unsensed locked joint is not harmless: a joint locked by a brake or a pin still
-  needs its angle known once.
+  (0.07 deg against 1.0 deg; `encoders.yaml`, `encoder.magntek-mt6835`). The two figures are not like for like: 0.07 is typical at
+  25 C, 1.0 is the maximum over temperature. The run needs the shaft turned at a steady speed, so it would be done on a jig before
+  assembly, and a jig figure does not carry over if the magnet's alignment to the chip changes on assembly. Neither was established.
+  On the locked thoracic joint the centre of mass moves 1.28 mm per 0.1 deg, so an unsensed locked joint is not harmless.
 
 ## Joint speed
 
@@ -112,9 +126,10 @@ specified. Every six-axis entry is scored. The products the ticket names are in 
   test harness's `Command` (in `proto.py`) that reads the true pelvis position to steer. On the real body the base's position and
   velocity come from leg odometry, relative to the support foot; the drift figures in the catalogue (1.67 to 3.4 % of distance) are
   other robots' with other sensor suites, and none is this set's. A camera or a marker system would close it; both were pruned in P1.
-- **C16.** Delivered joint torque (Q9) is not measured by any set. It is inferred from motor current, with a sourced error for a
-  planetary drive only (about 10 % static on Cheetah 3, Katz 2018). Joint torque sensors (set A3) would measure it at 15,472 USD for
-  the set and were not shown to be needed by anything the controller reads.
+- **C16.** Delivered joint torque (Q9) is not measured by any set scored. It is inferred from motor current, with a sourced error for
+  a planetary drive only (about 10 % static on Cheetah 3, Katz 2018). The approved approach A3 included joint torque sensors; no
+  priced one was found, so A3 was scored without them (six-axis sensors at the ankles only, 15,472 USD) and **A3 was not tested as
+  approved**. What joint torque sensing would cost or buy is unknown here.
 
 ## Wiring and the bus
 
@@ -123,23 +138,30 @@ specified. Every six-axis entry is scored. The products the ticket names are in 
   45 % on a leg. The computer's two own CAN controllers are not enough: both legs on one gives 91 % for R, arms and trunk on the
   other 70 % (`two_buses`), so R needs a five-port CAN FD adapter or a board per limb. Frame sizes are `[design]`. The IMUs (serial
   lines) and the toe chips (read by the foot's board) are not on a bus.
-- **C18.** Conductors crossing a joint, on the plan in `sets.yaml` `wiring` (`[design]`; sensors report to a board in their own
-  segment, boards share the limb's bus): 4 at each limb joint and at L1, 12 at the lumbosacral joint (`totals.py`, `wiring`).
+- **C18.** Conductors crossing a joint, on the plan in `sets.yaml` `wiring` (`[design]`, a plan and not a result): 4 at each limb
+  joint and at L1, 12 at the lumbosacral joint (`totals.py`, `wiring`). The plan has each sensor report to a board in its own
+  segment; for the locked joints' chips that board is the reader board of C5, which is on the limb's or the trunk's bus and whose
+  traffic is not in C17's load (the referee judged it too small to cross 50 %).
 
 ## Single failures
 
-- **C19.** With R, 1 kind of single sensor failure loses a quantity outright (a drive's current sensing: Q9), and none loses a
-  quantity the controller reads; the round 1 sets have 1 to 2 that do (`failures.py`). The reasoning per unit is in
-  `data/failure_model.yaml` and is argument, not test: for example that a toe's second chip covers the first, and that a foot's two
-  converter boards split heel and ball. The pelvis IMU has no spare in R: its loss degrades Q3 to Q6 (the L1 IMU and the flat-foot
-  reference carry on at lower quality). Set A4's spare IMUs on the feet were not shown to buy more than that.
+- **C19.** With R, 2 kinds of single failure lose a quantity outright: a drive's current sensing (Q9), and a locked joint's chip or
+  its reader board (that joint's angle; a quantity the controller reads) (`failures.py`). The second has one mitigation that is an
+  argument about the lock and not a second sensor, so it is not counted: a locked joint keeps its last known angle. The round 1 sets
+  count 2 to 3 and 1 to 2, without sensing the locked joints at all. The reasoning per unit is in `data/failure_model.yaml` and is
+  argument, not test; the toe's two chips cover each other only because each is read by a different one of the foot's two converter
+  boards (`sets.yaml`, R). The pelvis IMU has no spare in R: its loss degrades Q3 to Q6. Set A4's spare IMUs on the feet were not
+  shown to buy more than that.
 
 ## Size and fit
 
-- **C20.** Largest share of a segment's inner volume: the foot, 4.1 % for both feet's sensors (`totals.py`, `per_segment`); every
-  other segment is under 0.6 %. The 29 mm ring does not fit the toe (toe box 25 mm high), so the toe uses the chip
-  (`toe_encoder_fit`). Whether a 29 mm ring fits around each hip, knee, ankle and lumbosacral axis was not checked: the joints have
-  no shaft geometry yet. The ring also comes in 22 to 80 mm sizes (`encoders.yaml`).
-- **C21.** Every part in R can be bought one at a time from a named seller except where stated in C5 and C12 (the MT6835 board and the
-  millivolt load cell). Two parts first chosen were out of stock when read and were swapped before any result was computed
-  (MicroStrain 3DM-CV7 to MTi-3, ICM-42688-P to a BNO085 board).
+- **C20.** Largest share of a segment's inner volume: the feet, 4.1 %; the forearms, 1.1 %; every other segment under 0.6 %
+  (`totals.py`, `per_segment`). Those volumes leave out the load-cell plates, the magnets' mounts and the harness. The 29 mm ring
+  does not fit the toe (toe box 25 mm high), so the toe uses the chip; the toe check compares only the chip's package (5 mm) with the
+  toe box, not the 10 by 2.5 mm magnet the maker recommends nor two chips sharing one magnet, and no mounting is drawn. Whether a
+  29 mm ring fits around each hip, knee, ankle and lumbosacral axis was not checked: the joints have no shaft geometry yet. The ring
+  comes in 22 to 80 mm sizes (`encoders.yaml`).
+- **C21.** Bought singly from a named seller with a stock figure when read: the ring encoder, the MTi-3 module, the I2C load cell, the
+  converter chip. Not buyable as drawn: the converter boards and the reader boards (to be made), a board for the MT6835 (none read),
+  the MTi-3's carrier (not priced), the millivolt load cell (not confirmed). Two parts first chosen were out of stock when read and
+  were swapped before any result was computed (MicroStrain 3DM-CV7 to MTi-3, ICM-42688-P to a BNO085 board).

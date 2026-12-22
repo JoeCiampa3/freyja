@@ -148,6 +148,7 @@ def main() -> None:
     omega = reads["thresholds"]["lipm_omega_per_s"]
     backlash_deg = 9.0 / 60.0
     motor_enc = cat["encoder.ams-as5047p"]            # [design]: the class of on-axis chip a driver board carries
+    inl_deg = sl.fig(motor_enc, "accuracy_deg")       # its nonlinearity, uncompensated (review 2: carried into the capture point)
     motor_noise = sl.fig(motor_enc, "noise_rms_deg")
     driver_sample_hz = 10000.0                         # [design]: the motor encoder read at 10 kHz or faster by the driver
     P = poses(mujoco, m, d, h)
@@ -173,8 +174,8 @@ def main() -> None:
             sig_q[name] = sg
             res["joint_angle_sigma_deg"][g] = {"sigma_deg": sg, "bound_deg": None if sg is None else sg / design["accuracy_to_sigma"],
                                                "from": why, "passes_0p25deg": None if sg is None else bool(sg / design["accuracy_to_sigma"] <= 0.25)}
-            if g == "toe":
-                # no motor on a passive toe: speed from the joint's own sensor, or nothing
+            if g in ("toe", "locked"):
+                # no motor on a passive toe or on a locked joint (review 2): speed from the joint's own sensor, or nothing
                 if choice == "none":
                     sig_qd[name] = None
                 else:
@@ -192,7 +193,7 @@ def main() -> None:
                                                design["gyro_bandwidth_hz"], driver_sample_hz)[1]
             res["joint_speed_sigma_dps"][g] = {
                 "band_limited": sig_qd[name],
-                "naive_difference_at_control_rate": None if g == "toe" else speed_sigma_dps(
+                "naive_difference_at_control_rate": None if g in ("toe", "locked") else speed_sigma_dps(
                     motor_noise, S["motor_ratio"][g], design["control_rate_hz"], design["gyro_bandwidth_hz"], driver_sample_hz)[0]}
         imu = cat[s["imu_pelvis"]]
         att = sl.fig(imu, "roll_pitch_dynamic_deg")
@@ -234,7 +235,19 @@ def main() -> None:
                 com = float(np.max(p) * 1000)
                 vel = None if v is None else float(np.max(v) * 1000)
                 cp = None if v is None else float(math.sqrt(np.max(p) ** 2 + (np.max(v) / omega) ** 2) * 1000)
+                # Review 2: the checks above take the larger of the two horizontal axes, because the controller's margin shrinks
+                # the support rectangle edge by edge (gates: cop_margin_mm). The radial figure (both axes, root sum) is beside it.
+                radial = float(np.linalg.norm(p) * 1000)
+                # and the capture point with the motor encoder's uncompensated once-per-turn error on the support ankle's
+                # pitch joint moving at 60 deg/s (a sinusoid: rms = amplitude / sqrt 2), which the budget above leaves out
+                cp_ripple = None
+                if v is not None and inl_deg is not None:
+                    extra = np.abs(Jf["ankle_pdflex_right"]) * inl_deg * DEG * 60.0 * DEG / math.sqrt(2.0)
+                    vr = np.sqrt(v ** 2 + extra ** 2)
+                    cp_ripple = float(3 * math.sqrt(np.max(p) ** 2 + (np.max(vr) / omega) ** 2) * 1000)
                 row[mode] = {"com_sigma_mm": com, "com_3sigma_mm": 3 * com, "com_passes": bool(3 * com <= 5.0),
+                             "com_3sigma_radial_mm": 3 * radial, "com_radial_passes": bool(3 * radial <= 5.0),
+                             "capture_3sigma_mm_with_encoder_ripple_at_60dps": cp_ripple,
                              "velocity_sigma_mm_s": vel, "capture_sigma_mm": cp,
                              "capture_3sigma_mm": None if cp is None else 3 * cp,
                              "capture_passes": None if cp is None else bool(3 * cp <= 15.0)}

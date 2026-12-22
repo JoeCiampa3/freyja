@@ -50,7 +50,8 @@ def line(cat, est, fx, part, count, place, role, priced_as=None):
     return {"part": part, "priced_as": priced_as or part, "count": count, "place": place, "role": role,
             "mass_g_each": mass, "mass_from": msrc, "volume_cm3_each": vol, "volume_from": vsrc,
             "price_usd_each": usd, "price_from": psrc, "stock": pr.get("stock"),
-            "has_dated_price_and_stock": bool(pr.get("value") is not None and pr.get("stock"))}
+            "to_be_made": bool(x.get("to_be_made")),
+            "has_dated_price_and_stock": bool(pr.get("value") is not None and pr.get("stock")) and not x.get("to_be_made")}
 
 
 def parts(sid, s, S, cat):
@@ -79,6 +80,12 @@ def parts(sid, s, S, cat):
         rows.append(line(cat, est, fx, fo["adc"], 2 * s.get("converters_per_foot", 1), "seg.foot", "load-cell converter"))
     elif s["foot"] == "six-axis":
         rows.append(line(cat, est, fx, fo["sensor"], 2 * fo["per_foot"], "seg.foot", "floor force and moment"))
+    for rb in s.get("reader_boards", []):
+        x = est["encoder-reader-board"]
+        rows.append({"part": "encoder-reader-board", "priced_as": "encoder-reader-board", "count": rb["count"], "place": rb["place"],
+                     "role": "reads the locked joints' chips", "mass_g_each": x["mass_g"], "mass_from": "estimate",
+                     "volume_cm3_each": x["volume_cm3"], "volume_from": "estimate", "price_usd_each": None, "price_from": None,
+                     "stock": None, "to_be_made": True, "has_dated_price_and_stock": False})
     return rows
 
 

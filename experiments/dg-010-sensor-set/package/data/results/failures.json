@@ -451,9 +451,9 @@
    }
   },
   "R": {
-   "single_failures_that_lose_a_quantity": 1,
-   "single_failures_that_lose_a_quantity_the_controller_reads": 0,
-   "unit_kinds": 8,
+   "single_failures_that_lose_a_quantity": 2,
+   "single_failures_that_lose_a_quantity_the_controller_reads": 1,
+   "unit_kinds": 9,
    "units": {
     "current-sense": {
      "degraded": [],
@@ -497,6 +497,16 @@
      "seen_by": "as A2",
      "what": "one of a foot's four load cells",
      "why": "as A2"
+    },
+    "locked-joint-encoder": {
+     "degraded": [],
+     "lost": [
+      "Q1",
+      "Q2"
+     ],
+     "seen_by": "the reading stops or jumps; nothing else measures the joint",
+     "what": "one locked joint's chip, or the reader board of its group (no drive, so no motor-side encoder behind it)",
+     "why": "one chip per locked joint and one reader per group (review 2). Counted as lost. The mitigation is the lock itself: a locked joint keeps its last known angle, which is an argument about the lock, not a second sensor, so it is not counted"
     },
     "motor-encoder": {
      "degraded": [

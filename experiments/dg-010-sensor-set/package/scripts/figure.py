@@ -61,7 +61,7 @@ def main() -> None:
     ax.set_aspect("equal")
     ax.axis("off")
     t = tot["sets"][pick]
-    ax.set_title(f"The recommended set: {t['items']} sensors,\nabout {t['mass_g'] / 1000:.2f} kg and ${t['price_usd'] / 1000:.1f}k", fontsize=11.5, color=INK, loc="left")
+    ax.set_title(f"The recommended set: {t['items']} sensors and reader boards,\nabout {t['mass_g'] / 1000:.2f} kg and ${t['price_usd'] / 1000:.1f}k", fontsize=11.5, color=INK, loc="left")
 
     order = ["A1", "A2", "A2c", "R", "A4", "A3"]
     names = {"A1": "Lean: motor sensors only,\nno foot sensor", "A2": "Core: ring encoders on legs\nand spine, load cells",

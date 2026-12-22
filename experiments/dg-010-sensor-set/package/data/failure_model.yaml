@@ -7,6 +7,7 @@ schema: sensor-failure-model/1
 units:
   joint-encoder:      {what: "one driven joint's output-side absolute encoder"}
   toe-encoder:        {what: "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)"}
+  locked-joint-encoder: {what: "one locked joint's chip, or the reader board of its group (no drive, so no motor-side encoder behind it)"}
   motor-encoder:      {what: "one joint's motor-side encoder (inside the drive)"}
   pelvis-imu:         {what: "the pelvis IMU"}
   l1-imu:             {what: "the IMU on L1"}
@@ -130,8 +131,13 @@ sets:
         why: "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
       current-sense: {lost: [Q9], degraded: {}, seen_by: "as A2", why: "as A2"}
   R:
-    has: [joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, load-cell, foot-converter, current-sense]
+    has: [joint-encoder, locked-joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, load-cell, foot-converter, current-sense]
     failures:
+      locked-joint-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "the reading stops or jumps; nothing else measures the joint"
+        why: "one chip per locked joint and one reader per group (review 2). Counted as lost. The mitigation is the lock itself: a locked joint keeps its last known angle, which is an argument about the lock, not a second sensor, so it is not counted"
       toe-encoder:
         lost: []
         degraded: {Q1: [toe-encoder], Q2: [toe-encoder]}

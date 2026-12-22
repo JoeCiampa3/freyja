@@ -35,8 +35,8 @@
       "id": "A3",
       "title": "Instrumented: six-axis force-torque at the ankles, joint torque sensing",
       "idea": "A2 with six-axis force-torque sensors at the ankles in place of load cells, and joint torque sensors on the legs.",
-      "state": "disproven",
-      "why": "The priced six-axis unit fails lift-off at 24 N; one unpriced unit passes at 8.0 N; 15,472 USD and 35 to 53 % of the ankle height (C13, C16).",
+      "state": "abandoned",
+      "why": "Scored without the joint torque sensors it was approved with (no priced one found), so not tested as approved. The priced six-axis unit fails lift-off at 24 N; one unpriced unit passes at 8.0 N (C13, C16).",
       "athena": "refuted",
       "links": [
         "experiments/dg-010-sensor-set/package/claims.md"
@@ -58,8 +58,8 @@
       "title": "Set R, recommended: ring encoders on legs and spine, calibrated chips elsewhere and on locked joints, two IMUs, load cells",
       "idea": "A2 corrected after review 1: every hinge sensed, two chips per toe, two converter boards per foot, CAN FD on five buses.",
       "state": "promising",
-      "why": "The only set that passes the scorer on Q1 to Q7; fails it as written on Q8 and Q9 (no sourced figure). Designed after review 1, so not an independent test.",
-      "athena": null,
+      "why": "Passes the scorer on Q1 to Q7 with the position check read per axis; fails as a radius (6.05 to 6.28 mm against 5) and fails as written on Q8 and Q9. Drawn after review 1, so not an independent test.",
+      "athena": "weakened",
       "links": [
         "experiments/dg-010-sensor-set/package/0027-sensor-set.md",
         "experiments/dg-010-sensor-set/package/sensor-list.md"
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "text": "With the ring encoder as installed (0.15 deg) the 5 mm check passes at 4.55 to 4.72 mm and has no room for a sole 0.04 deg off flat.",
+      "text": "With the ring encoder as installed (0.15 deg) the 5 mm check passes per axis at 4.55 to 4.72 mm and fails as a radius at 6.05 to 6.28 mm; a sole 0.03 deg off flat, uncalibrated small encoders or uncompensated motor-encoder ripple each break it. Self-calibrated rings give 1.0 to 1.4 mm.",
       "verdict": "weakened",
       "links": [
         "experiments/dg-010-sensor-set/package/claims.md"
@@ -83,21 +83,21 @@
     },
     {
       "text": "As the scorer was written, no set is eligible: delivered torque and the clock have no sourced error figure. Set R is the only set eligible on Q1 to Q7.",
-      "verdict": null,
+      "verdict": "weakened",
       "links": [
         "experiments/dg-010-sensor-set/package/data/results/score.json"
       ]
     },
     {
       "text": "Classic CAN cannot carry a leg at 500 Hz (122 to 149 %); CAN FD on five buses passes (45 %); the computer's two controllers are not enough (91 %).",
-      "verdict": "weakened",
+      "verdict": "upheld",
       "links": [
         "experiments/dg-010-sensor-set/package/claims.md"
       ]
     }
   ],
   "questions": [],
-  "rounds": 1,
+  "rounds": 2,
   "clock": {
     "p1-explore": {
       "minutes": 40,
@@ -105,6 +105,10 @@
     },
     "p2-execute": {
       "minutes": 50,
+      "turns": 0
+    },
+    "p3-review": {
+      "minutes": 35,
       "turns": 0
     }
   },

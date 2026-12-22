@@ -1,71 +1,71 @@
 {
- "com_error_mm_per_deg_of_sigma_on_every_joint": 17.857428,
+ "com_error_mm_per_deg_of_sigma_on_every_joint": 18.212995,
  "generated_by": "experiments/dg-010-sensor-set/package/scripts/sensitivity.py",
  "imu_alone": {
-  "com_height_m": 0.943059,
-  "tilt_one_sigma_needed_deg": 0.101259
+  "com_height_m": 0.955694,
+  "tilt_one_sigma_needed_deg": 0.09992
  },
  "largest_bound_that_passes_deg": {
-  "the bound is one sigma": 0.093332,
-  "the bound is three sigma": 0.279996,
-  "uniform (bound / sqrt 3), the scorer's reading": 0.161655
+  "the bound is one sigma": 0.09151,
+  "the bound is three sigma": 0.274529,
+  "uniform (bound / sqrt 3), the scorer's reading": 0.1585
  },
  "mode": "flat",
- "pose": "stand",
- "share_of_variance_from_the_support_ankle": 0.736362,
+ "pose": "single",
+ "share_of_variance_from_the_support_ankle": 0.72841,
  "sole_tilt": {
   "com_3sigma_mm_at_tilt_deg": {
-   "0.05": 5.255522,
-   "0.1": 6.77549,
-   "0.5": 25.121374
+   "0.05": 5.35263,
+   "0.1": 6.886992,
+   "0.5": 25.463522
   },
-  "largest_one_sigma_tilt_deg": 0.037752,
-  "largest_one_sigma_tilt_with_self_calibrated_rings_deg": 0.10004,
+  "largest_one_sigma_tilt_deg": 0.032281,
+  "largest_one_sigma_tilt_with_self_calibrated_rings_deg": 0.098669,
   "what": "the flat-foot reference assumes a level floor and a sole that lies flat on it; an unknown tilt of the sole moves the centre of mass estimate by its height times the tilt. The largest one-sigma tilt the 5 mm margin still allows on top of the as-installed ring encoders (uniform reading), and what a few tilts cost"
  },
  "table": {
   "after self-calibration": {
    "bound_deg": 0.025,
    "the bound is one sigma": {
-    "com_3sigma_mm": 1.339307,
+    "com_3sigma_mm": 1.365975,
     "passes_5mm": true
    },
    "the bound is three sigma": {
-    "com_3sigma_mm": 0.446436,
+    "com_3sigma_mm": 0.455325,
     "passes_5mm": true
    },
    "uniform (bound / sqrt 3), the scorer's reading": {
-    "com_3sigma_mm": 0.773249,
+    "com_3sigma_mm": 0.788646,
     "passes_5mm": true
    }
   },
   "as installed, worst-case fit": {
    "bound_deg": 0.15,
    "the bound is one sigma": {
-    "com_3sigma_mm": 8.035842,
+    "com_3sigma_mm": 8.195848,
     "passes_5mm": false
    },
    "the bound is three sigma": {
-    "com_3sigma_mm": 2.678614,
+    "com_3sigma_mm": 2.731949,
     "passes_5mm": true
    },
    "uniform (bound / sqrt 3), the scorer's reading": {
-    "com_3sigma_mm": 4.639496,
+    "com_3sigma_mm": 4.731875,
     "passes_5mm": true
    }
   },
   "before installation": {
    "bound_deg": 0.05,
    "the bound is one sigma": {
-    "com_3sigma_mm": 2.678614,
+    "com_3sigma_mm": 2.731949,
     "passes_5mm": true
    },
    "the bound is three sigma": {
-    "com_3sigma_mm": 0.892871,
+    "com_3sigma_mm": 0.91065,
     "passes_5mm": true
    },
    "uniform (bound / sqrt 3), the scorer's reading": {
-    "com_3sigma_mm": 1.546499,
+    "com_3sigma_mm": 1.577292,
     "passes_5mm": true
    }
   }

@@ -20,8 +20,9 @@ Two results shape everything below.
    the centre of mass to that (it needs 0.10 deg; the best read is 0.8 deg while moving). The position must come from the support
    foot lying flat on the floor, through the ankle, knee and hip encoders. That makes the support ankle's encoder the most important
    sensor on the body: 1.53 mm of centre of mass per 0.1 deg.
-2. With the best affordable encoder as installed (0.15 deg), the 5 mm check passes at 4.55 to 4.72 mm, with no room for a sole that
-   lies 0.04 deg off flat. The margin, not the sensor, is the thing to change.
+2. With the best affordable encoder as installed (0.15 deg), the 5 mm check passes at 4.55 to 4.72 mm along each axis and fails as a
+   radius (6.05 to 6.28 mm), with no room for a sole that lies 0.03 deg off flat. Either the margin widens or the ring encoders are
+   self-calibrated (then 1.0 to 1.4 mm).
 
 ## Decision
 
@@ -33,7 +34,7 @@ Two results shape everything below.
 | Q1 | Joint angle: shoulders, elbows (8); locked thoracic, neck, wrists (8); toes (2, two chips each) | magnet and chip on the joint's output, MagnTek MT6835 | 21 bit | 0.07 deg after the maker's calibration run (1.0 deg without) | 500 Hz |
 | Q2 | Joint speed (driven joints) | motor-side encoder inside each drive | set by the drive | 0.44 deg/s noise at the joint at 100 Hz bandwidth; ripple up to 2.5 deg/s at 120 deg/s if uncompensated | 10 kHz in the drive, 500 Hz reported |
 | Q2 | Toe speed | the toe's chip, differenced | 21 bit | 0.08 deg/s at 100 Hz bandwidth | 500 Hz |
-| Q3 | Pelvis tilt | flat support foot through the leg encoders, carried by the pelvis gyro between footfalls | | centre of mass to 4.7 mm at three sigma | 500 Hz |
+| Q3 | Pelvis tilt | flat support foot through the leg encoders, carried by the pelvis gyro between footfalls | | centre of mass to 4.7 mm per axis, 6.3 mm as a radius, at three sigma | 500 Hz |
 | Q4 | Pelvis turning rate | IMU on the pelvis, Xsens MTi-3 | | 0.003 deg/s per root Hz; bias 6 deg/h | up to 1 kHz |
 | Q3, Q4 | The same for the trunk above the lumbar joint | IMU on L1, Xsens MTi-3 (Joe's fixed item) | | as the pelvis IMU | up to 1 kHz |
 | Q5, Q6 | Pelvis position and velocity | leg odometry from Q1 to Q4 and Q7 | | relative to the support foot only | 500 Hz |
@@ -41,15 +42,18 @@ Two results shape everything below.
 | Q8 | Time | the computer's clock | | not sourced; not a risk | |
 | Q9 | Delivered joint torque | motor current in each drive | | about 10 % on a planetary drive (one source); nothing for a screw drive | 500 Hz |
 
-**D2. The set.** 49 sensors: 15 ring encoders, 20 chip encoders, 2 IMUs, 8 load cells, 4 converter boards; about 0.39 kg, 0.1 l and
-5,100 USD, with the limits `package/sensor-list.md` states (most masses are estimates). The living list is that file; the rows for
+**D2. The set.** 49 sensors and 4 reader boards: 15 ring encoders, 20 chip encoders, 2 IMUs, 8 load cells, 4 converter boards, and a
+reader board for each group of locked joints (a locked joint has no drive to read its chip); about 0.40 kg, 0.11 l and 5,100 USD
+for the lines that have a price, with the limits `package/sensor-list.md` states (most masses are estimates; the converter and
+reader boards are to be made). The living list is that file; the rows for
 Harmonia are `package/sensor-allowances.yaml`.
 
 **D3. The bus.** CAN FD, one bus per limb and one for the trunk (five), 500 Hz. Classic CAN cannot carry a leg at that rate (122 to
 149 % load). The computer's two CAN controllers are not enough (91 % with both legs on one), so a five-port CAN FD interface is part
 of the set's cost and is not priced here.
 
-**D4. Locked joints are sensed.** The eight joints the walking test locks (thoracic, neck, wrists) each carry a chip encoder. An
+**D4. Locked joints are sensed.** The eight joints the walking test locks (thoracic, neck, wrists) each carry a chip encoder, read by a
+reader board per group. A chip or board failure loses that joint's angle; the lock holding the last known angle is the only cover. An
 unsensed locked thoracic joint moves the centre of mass estimate 1.28 mm per 0.1 deg.
 
 **D5. What the controller must do without.**
@@ -66,7 +70,9 @@ unsensed locked thoracic joint moves the centre of mass estimate 1.28 mm per 0.1
 - the load cell's millivolt version is buyable singly, and reading 7 % over range at the peak design load is acceptable, or a pair of
   cells is not asked to carry 1.5 body weights;
 - the controller's 5 mm support margin is widened, or the ring encoders are self-calibrated and the soles are shown to lie flat to
-  0.1 deg.
+  0.1 deg;
+- the drives compensate their motor-side encoder's once-per-turn error, or joint speed is taken from the ring: uncompensated, the
+  capture point check sits at its 15 mm limit at an ankle speed of 60 deg/s.
 
 ## Placeholders (not decided here)
 
@@ -78,15 +84,16 @@ cognitive suite's records (0059 on) and would also close D5's first gap.
 
 `package/data/results/score.json`. Lean (motor encoders, a hobby IMU, no foot sensor; 59 USD): cannot place the centre of mass or
 detect the 32 N contact line with any sourced figure. The round 1 core set and its variants (4,938 to 7,197 USD): leave the locked
-joints unsensed and the arm and toe encoders uncalibrated. Six-axis sensors at the ankles with joint torque sensors (15,472 USD): the
-six-axis unit priced fails the lift-off check at 24 N; one unpriced unit passes at exactly 8.0 N; they take 35 to 53 % of the ankle's
-height. Spare IMUs on the feet: no failure case found that they cover and the recommended set does not.
+joints unsensed and the arm and toe encoders uncalibrated. Six-axis sensors at the ankles (15,472 USD; scored without the joint torque sensors the
+approach was approved with, because no priced one was found): the six-axis unit priced fails the lift-off check at 24 N; one unpriced unit passes at exactly 8.0 N; they take 35 to 53 % of the ankle's
+height. Spare IMUs on the feet: no failure case found that they cover and the recommended set does not. What separates the recommended set
+from the others is its joint sensing; any of them given the same encoders passes the same checks.
 
 ## Consequences
 
-- Harmonia gains one small tenant per segment; the largest is 4.1 % of the feet's inner volume.
+- Harmonia gains one small tenant per segment; the largest is 4.1 % of the feet's inner volume, then 1.1 % of the forearms'.
 - The drive choice must offer a second encoder input (the ring or chip on the output) and CAN FD.
 - An estimator has to be written (out of this goal's scope); the adequacy numbers above are first-order error budgets, not a tested
   estimator.
 - As the scorer was written before the run, no set meets it in full (Q8 and Q9 have no sourced error figure). The recommended set is
-  the only one that meets it on the seven quantities a sensor can be asked for.
+  the only one scored that meets it on the seven quantities a sensor can be asked for, reading the position check per axis.

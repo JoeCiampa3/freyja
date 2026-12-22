@@ -67,6 +67,9 @@ sets:
     joint_angle: {leg: encoder.rls-aksim-2-mb029, spine: encoder.rls-aksim-2-mb029, arm: encoder.magntek-mt6835@accuracy_user_autocal_deg,
                   toe: encoder.magntek-mt6835@accuracy_user_autocal_deg, locked: encoder.magntek-mt6835@accuracy_user_autocal_deg}
     toe_encoders: 2
+    # Review 2: a locked joint has no drive, so its chips need a reader of their own: one small board per group, [design].
+    # A toe's two chips are read one by each of the foot's two converter boards.
+    reader_boards: [{place: seg.thorax, count: 1}, {place: seg.head_neck, count: 1}, {place: seg.forearm, count: 2}]
     joint_speed: motor
     imu_pelvis: imu.xsens-mti-3
     imu_l1: imu.xsens-mti-3
@@ -156,8 +159,9 @@ encoder_places:
 # Mass and volume where no source gave one. Every value here is an estimate, tagged so in every output that uses it.
 estimates:
   encoder.rls-aksim-2-mb029: {mass_g: 12.0, volume_cm3: 3.0, note: "ring 29 x 10 x 2 mm is 1.2 cm3 by its dimensions; the readhead's size and both masses were not read"}
-  encoder.magntek-mt6835: {mass_g: 3.0, volume_cm3: 1.5, price_usd: 15.0, note: "the chip on a small board with its magnet; no board with a read price. The bare chip was read at LCSC on 2026-12-22 (stored copy of 2026-12-21, fetch-summary): 'From $3.5628', 'Out of Stock' (https://www.lcsc.com/product-detail/C2932578.html)"}
-  foot.ti-ads131m04: {mass_g: 4.0, volume_cm3: 3.0, note: "the converter on a small board with a bus transceiver; a board to be made"}
+  encoder.magntek-mt6835: {mass_g: 3.0, volume_cm3: 1.5, price_usd: 15.0, to_be_made: true, note: "the chip on a small board with its magnet; no board with a read price. The bare chip was read at LCSC on 2026-12-22 (stored copy of 2026-12-21, fetch-summary): 'From $3.5628', 'Out of Stock' (https://www.lcsc.com/product-detail/C2932578.html)"}
+  encoder-reader-board: {mass_g: 4.0, volume_cm3: 3.0, to_be_made: true, note: "a small board that reads up to three chips over SPI and reports on the bus; a board to be made, no price"}
+  foot.ti-ads131m04: {mass_g: 4.0, volume_cm3: 3.0, to_be_made: true, note: "the converter on a small board with a bus transceiver; a board to be made"}
   imu.tdk-icm-42688-p: {mass_g: 2.0, volume_cm3: 1.0, note: "the chip on a small board"}
   foot.te-fx29-100lbf: {note: "priced as the 100 lbf part; the 200 lbf range the sizing uses has no read price"}
   cell-plates: {mass_g: 40.0, height_mm: 6.0, note: "per foot: the two plates the four cells sit between, 3 mm each; a guess until the foot is designed"}
