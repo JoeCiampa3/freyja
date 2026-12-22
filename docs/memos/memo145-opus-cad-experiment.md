@@ -6,7 +6,8 @@ STATE: not run. This is an experiment on a side branch (`claude/project-thread-n
 
 - Opus designed the rig from the brief, record 0056 and the layout, without Joe's model. It is built and saved in Fusion as "Freyja L45 Bench (Opus)" and can be bent in the [3D view](https://claude.ai/artifact/X1Hc26MDnTT2DnVT63ZqeS).
 - 160 parts: 40 of our own as sketches and features, 120 bought ones as plain bodies. Every part is one body in Fusion and within 0.012 % of the offline volume.
-- No unintended contact in 23 poses over the range. Straps and ropes were left out of the moving check.
+- The solid parts do not touch unintentionally in 23 poses over the range. **The straps were left out of that check, and it hid a fault: the side straps go taut at 6.7 deg of forward bend, against a 12.74 deg range (finding 6).** Corrected 2026-12-22 after Joe's review.
+- Joe's review found bolt holes too close to edges and printed walls too thin. Both are right; see "Weak points".
 - The sketches are not dimensioned and no user parameters drive them. To change the design, edit `design.py` and rebuild (about 12 minutes).
 - For Joe: compare the two by eye and say which ideas to carry into his. Nothing here replaces his model.
 
@@ -21,8 +22,17 @@ STATE: not run. This is an experiment on a side branch (`claude/project-thread-n
 4. **Parallel spinous pads stop early.** They meet at the rear edge at about 1.64 deg, 0.31 deg before the 1.955 deg range, against B3's 0.3 deg. Here L5's pad is faced to the stop angle.
 5. **The cup thins to almost nothing.** With a 24 mm outside diameter and a 5.4 deg pre-tilt, the wall at the back of the mouth is about 0.02 mm. A metal rim level with the mouth clears the dome by 0.05 mm, so here the rim stops 1.5 mm lower (0.19 mm least over the range).
 
+6. **The side straps stop forward bend about halfway.** Their anchors sit 26 to 33 mm behind the pivot, so forward bend stretches them. In pure forward bend the left one is taut at 6.75 deg and the right one at 7.65 deg; at 12.74 deg they are 2.79 and 2.19 mm short. They also shrink the side range: 2.4 to 2.6 deg at 3 deg forward, 1.1 to 1.5 deg at 5 deg. The layout sized them in pure side bend only, so any build that uses `stops.side_straps` has the fault. With both anchors at x = 0 the side limit is 4.3 to 4.6 deg over the whole forward range and pure forward bend never tightens them; they then need to clear the side tendons.
+7. **One flexion strap on the midline does not resist side roll.** After it goes taut only the side tendons (slack at about 22 N m, predicted) and the side stops do. Two straps at +/-15 mm resist up to about 21 N m at the 1428 N design force and still give 12.76 deg straight forward, 11.7 deg when fully side bent.
+
+![Range the side straps allow](memo145-assets/strap-range.png)
+
 ## Weak points of this design
 
+- **Bolt edge distances**, hole centre to edge over bolt diameter, against the usual 1.5 to 2 d in aluminium: tower and riser flange M5 0.4 d (the hole breaks the edge), end plate M5 0.5 d, L4 blade M5 0.69 and 0.74 d, arch plate M5 1.0 d and 1.4 d, tower deck M5 1.0 d, foot M6 1.2 d, lever ring M5 1.2 d, pivot plate M3 1.3 d. Only the end plate's M3 fixture holes reach 1.5 d. This was never checked during the design.
+- **Printed walls.** About 5 % of L4's surface and 6 % of L5's is under 2 mm thick, and about 28 % of each is under 3 mm. Plate slots and screw pockets break through the front walls.
+- **Print clearance in side bend.** L4 to L5 is 0.84 mm at neutral and 0.74 mm at 4.3 deg; bent back and sideways together it is 0.69 mm at 4.3 deg and touches by 6 deg.
+- The front tendons' 700 N each bears on print at roughly 10 MPa, against the 2.56 MPa long-term limit of memo 121, so it would creep.
 - L4's printed pedicles: about 44 MPa at the forward stop and 13.5 MPa standing. This is a beam formula on the real sections with rope and strap forces only, no stress concentration and no print direction. It is close to PETG's strength (about 45 to 50 MPa, from memory, unsourced), and the standing figure invites creep.
 - The vertebrae follow the fitted bones but are not the meshes. The fitted meshes on file predate the layout and were re-aligned by a shear to within a few mm, so they guided shape only.
 - The load cell, disc springs, swaged fittings and screws are generic envelopes. Heat-set inserts are holes only.
