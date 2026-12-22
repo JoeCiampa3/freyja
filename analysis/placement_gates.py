@@ -25,7 +25,11 @@ PELVIS = {"best pack": ([-25.132, 30.2646, 68.2361], [-0.0375, 0.0586, 0.9976]),
 
 def found(content, rules, variant, st):
     f = runs._have(ROOT, content, rules, runs.segment_inputs(ROOT, content.segment, rules), st, variant)
-    return json.loads(f.read_text(encoding="utf-8"))["slack_mm"] if f.is_file() else None
+    if not f.is_file():                                # the content's own run, where the search chose that shape itself
+        f = runs._have(ROOT, content, rules, runs.segment_inputs(ROOT, content.segment, rules), solve.Settings(), None)
+        d = json.loads(f.read_text(encoding="utf-8"))
+        return f"{d['slack_mm']} (its own run, shapes {[p['shape_names'] for p in d['parts']]})"
+    return json.loads(f.read_text(encoding="utf-8"))["slack_mm"]
 
 
 def shank(rules, contents):

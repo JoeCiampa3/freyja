@@ -237,13 +237,17 @@ def _have(root, content, rules, inputs, st, variant) -> Path:
 
 
 def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
-    """`fy bodyplan place`: run every content (or, with probe N, the variants of the N best contents of each segment) that has no run file."""
+    """`fy bodyplan place`: run every content (or, with probe or levers N, the variants of each segment's N best contents and of the best body plan's) that has no run file."""
     import parallel
     root = Path(root)
     rules = rl.load(root)
     if not board:
         cs = all_contents(root, rules)
         (root / RUN_DIR).mkdir(parents=True, exist_ok=True)
+        lead = set()                                 # the best body plan's own contents are always asked too
+        if (probe or levers) and (l1 := root / "bodyplan/derived/level1.json").is_file():
+            b = json.loads(l1.read_text(encoding="utf-8"))
+            lead = {b["contents"][i]["run"] for i in b["plans"][0]["contents"]}
         for seg in dict.fromkeys(c.segment for c in cs):
             if segment and seg != segment:
                 continue
@@ -253,7 +257,7 @@ def place_cli(root, segment=None, board=False, probe=0, levers=0) -> int:
             if probe or levers:
                 done = [(i, json.loads(f.read_text(encoding="utf-8"))) for i in idx if (f := _have(root, cs[i], rules, inputs, full, None)).is_file()]
                 done.sort(key=lambda e: order_key(e[1]))
-                jobs = [(i, PROBE, v) for i, d in done[:probe or levers] if d["parts"] for v in (variants_of if probe else levers_of)(cs[i], d)]
+                jobs = [(i, PROBE, v) for n, (i, d) in enumerate(done) if d["parts"] and (n < (probe or levers) or d["id"] in lead) for v in (variants_of if probe else levers_of)(cs[i], d)]
             else:
                 jobs = [(i, full, None) for i in idx]
             jobs = [(i, dict(st.__dict__), v) for i, st, v in jobs if not _have(root, cs[i], rules, inputs, st, v).is_file()]

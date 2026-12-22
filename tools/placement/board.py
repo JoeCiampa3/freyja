@@ -57,7 +57,7 @@ def build_doc(root) -> dict:
             e.update(outcome=worst["outcome"], worst_segment=worst["segment"], short=[r["segment"] for r in rows if r["outcome"] != "fits"],
                      slack_mm=min((r["slack_mm"] for r in rows if r["slack_mm"] is not None), default=None))
         plans.append(e)
-    plans.sort(key=lambda e: (e["outcome"] is None, runs.OUTCOMES.index(e["outcome"]) if e["outcome"] else 9, len(e["short"]), -(e["slack_mm"] or 0.0), e["level0_rank"]))
+    plans.sort(key=lambda e: (e["outcome"] is None, runs.OUTCOMES.index(e["outcome"]) if e["outcome"] else 9, -(e["slack_mm"] or 0.0), len(e["short"]), e["level0_rank"]))
     for i, e in enumerate(plans, 1):
         e["rank"] = i
     trunk = ("seg.thorax", "seg.abdomen", "seg.pelvis")
