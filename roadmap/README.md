@@ -1,6 +1,6 @@
 # roadmap/
 
-The Freyja v1 roadmap: a machine-checked graph of small, verifiable goals.
+The Freyja roadmap: a machine-checked graph of small, verifiable goals. Its root is the end of the whole project; v1 is one node below it, and v1 is what every tool shows and counts by default (section 7, "The whole project").
 
 This is the cold-start document for anyone picking the roadmap up with no prior context (Joe, a Claude chat, Claude Code). Read it fully before authoring or changing anything here.
 
@@ -107,7 +107,7 @@ Context and links. Free prose.
 
 | Field | Rule |
 |---|---|
-| `schema` | Required. `roadmap-node/2` for new files; `roadmap-node/1` files still load. The generated state file is `roadmap-state/3`. Schemas are in `docs/schemas/`. |
+| `schema` | Required. `roadmap-node/2` for new files; `roadmap-node/1` files still load. The generated state file is `roadmap-state/4`. Schemas are in `docs/schemas/`. |
 | `id` | Required. Equals the filename stem. Form `rm.<slug>` (lowercase letters, digits, hyphens). Permanent. |
 | `title` | Required. An end state. |
 | `short` | Optional. At most 16 characters. Used for map sector labels, map node labels and breadcrumbs. |
@@ -144,7 +144,7 @@ Run from the repo root as `python tools/fy roadmap <command>`. Every command tak
 | `validate` | Prints errors and warnings; exits nonzero on errors. |
 | `build` | Validates, then writes `roadmap/state.json` and `roadmap/STATUS.md`. |
 | `show <query>` | Breadcrumb, fields, status with reason, criterion evaluation, children, uncleared blockers, dependents, references. |
-| `frontier` | The workable list, with criteria and estimates. |
+| `frontier [--all]` | v1's workable list, with criteria and estimates. `--all` covers the whole project. |
 | `refs <query>` | Where the id is cited (logs, memos, notebook, commit messages). |
 | `open <query>` | Opens the node file in an editor (`FREYJA_EDITOR`, then `VISUAL`/`EDITOR`, then `code`, then the OS opener). |
 | `serve [--port 8765] [--focus QUERY]` | The local viewer (section 6). |
@@ -156,7 +156,7 @@ Run from the repo root as `python tools/fy roadmap <command>`. Every command tak
 
 **Generated files** (`roadmap/state.json`, `roadmap/STATUS.md`) are written only by tooling. The pre-commit hook rebuilds and stages them into the same commit, so no bot commits ever land on main, and it blocks any commit that would leave the roadmap invalid. Their banners carry the inputs hash only. Never hand-edit them.
 
-**Notifications:** `.github/workflows/roadmap.yml` runs on push to the default branch. It validates, builds fresh states at the before and after commits (it does not trust the committed `state.json`), and opens one issue per newly ready leaf and per newly expandable stub (label `roadmap`, skipped if an open issue for that id exists). A committed `state.json` that differs from a fresh build raises a warning annotation, not a failure. Expect a burst of issues on the first push of real nodes; that is accepted.
+**Notifications:** `.github/workflows/roadmap.yml` runs on push to the default branch. It validates, builds fresh states at the before and after commits (it does not trust the committed `state.json`), and opens one issue per newly ready leaf and per newly expandable stub, in v1 or outside it (label `roadmap`, skipped if an open issue for that id exists). A committed `state.json` that differs from a fresh build raises a warning annotation, not a failure. Expect a burst of issues on the first push of real nodes; that is accepted.
 
 ## 6. The viewer
 
@@ -166,13 +166,35 @@ Run from the repo root as `python tools/fy roadmap <command>`. Every command tak
 
 **Main view, focus mode.** Cards for the focused node and its descendants, with a progress bar on interior cards. A node's childless children stack in a vertical column; only interior children spread horizontally. Children are ordered active, ready, expandable, blocked, in_progress, not_started, done. More than 8 children collapse into a "+k more" card. Default depth fits the window; +/- overrides it. Drag pans, wheel zooms, `f` fits. The breadcrumb collapses the middle beyond four ancestors. A right-hand drawer shows the selected node (Open in editor, Copy id, Pin, Focus here). Leaves and stubs get a full single-node page: criterion and evaluation, rendered body, blocker chain, dependents, references.
 
-**Main view, map mode (`m`).** The whole tree as a radial layout, root at the centre, one ring per depth, one faint coloured sector per first-layer branch labelled with its title (its `short` after brief 3). Markers use shape plus colour for status; interior nodes are rings filled to their done fraction; pinned nodes carry a star; the current focus is marked "you are here". Hovering a node highlights its path to the root and draws its blockers and dependents as dashed lines (blocking edges are drawn only on hover, never all at once). Toolbar: top-down layout toggle, frontier-only toggle (dims everything that is not ready or expandable), Fit, and after brief 3 a "Colour by" control (Status, Region, Phase) with a clickable legend. Clicking a node leaves the map and focuses it.
+**v1 and the whole project (`w`, or the Whole project button).** The page opens on v1, and everything on it (outline, frontier, search, map, counts) is v1's. `w` swaps to the project around v1: the end goal, the later versions and Brisingamen, with v1 drawn as one closed node that keeps its progress. `w` again returns to where you were, and an open map stays open. A node is shown in one view only and its place in the tree decides which, so a link to any node opens the right one.
 
-**Keys:** arrows move (up parent, down first child, left/right siblings), Enter refocuses, `e` opens in editor, `p` pins or unpins, `m` toggles the map, `f` fits, `/` searches, Esc leaves the map or clears search. Routing is `#/node/<id>`, so back and forward work.
+**Main view, map mode (`m`).** The whole tree of the current view as a radial layout, root at the centre, one ring per depth, one faint coloured sector per first-layer branch labelled with its title (its `short` after brief 3). Markers use shape plus colour for status; interior nodes are rings filled to their done fraction; pinned nodes carry a star; the current focus is marked "you are here". Hovering a node highlights its path to the root and draws its blockers and dependents as dashed lines (blocking edges are drawn only on hover, never all at once). Toolbar: top-down layout toggle, frontier-only toggle (dims everything that is not ready or expandable), Fit, and after brief 3 a "Colour by" control (Status, Region, Phase) with a clickable legend. Clicking a node leaves the map and focuses it.
 
-## 7. How v1 is structured
+**Keys:** arrows move (up parent, down first child, left/right siblings), Enter refocuses, `e` opens in editor, `p` pins or unpins, `m` toggles the map, `w` swaps v1 and the whole project, `f` fits, `/` searches, Esc leaves the map or clears search. Routing is `#/node/<id>`, so back and forward work.
 
-### The root (agreed)
+## 7. How the project and v1 are structured
+
+### The whole project (memo 141, 2026-12-21)
+
+The root is `rm.freyja`, the end goal: what it would mean to have built a synthetic human. It may never be reached, and nothing after it belongs to the project. Its children:
+
+| Short | Id | What it is |
+|---|---|---|
+| Freyja v1 | `rm.freyja-v1` | The present work. The default view. |
+| Freyja v2 | `rm.freyja-v2` | The body becomes capable: hands, a head that sees, getting up, a human gait. Blocked by v1. |
+| Freyja v3 | `rm.freyja-v3` | The body becomes believable: flesh, skin, face. Blocked by v2. |
+| Freyja v4 | `rm.freyja-v4` | Body and mind become one life in a home. Blocked by v3. |
+| Brisingamen | `rm.brisingamen` | The mind. Belongs to no version, waits on nothing in v1 except one branch (`rm.bris-embodied`), and can be worked on now. |
+| Year trial | `rm.freyja-year` | The last node. |
+
+Rules:
+
+- **Default scope.** `derive.HOME` names v1. `node_count`, `counts` and `frontier` in `state.json`, `STATUS.md`, `fy state` and the app's home page are v1's; `whole` in `state.json` and the last section of `STATUS.md` hold the rest.
+- **v1 never waits on anything outside itself.** A test holds this (`tests/test_roadmap_whole.py`).
+- **Logging an idea for later** is one stub under its version: a title that is an end state and a line or two of prose. It inherits its version's blocker, so it never reaches the frontier early. Do not decompose it until the version before it is nearly done.
+- **Ids** carry their part: `rm.v2-...`, `rm.v3-...`, `rm.v4-...`, `rm.bris-...`.
+
+### The v1 node (agreed)
 
 ```markdown
 ---
@@ -197,7 +219,7 @@ dummies. Spine actuation in gait may move to v1.5 if it costs too much.
 
 Candidate acceptance test (numbers to be fixed in a protocol decision record before any attempt, so the criterion cannot be tuned to what the robot happens to manage): released from a support stand already standing; holds quiet stance unsupported at least 60 s; recovers from a moderate push without falling (stepping allowed); walks 10 m straight on flat indoor floor at an average of at least 0.5 m/s following an operator velocity command, no fall; slack safety harness allowed, load-bearing support not; onboard battery and onboard compute (Jetson-class) for the whole trial. Getting up from the floor and higher speed are v2.
 
-**Versioning:** the root is v1, not the lifetime goal. Later versions get their own roadmap, with the previous version as a low-level leaf. Ids carry the version (`rm.freyja-v1`, `rm.v1-...`) so v2 ids never collide. Changing which node is root later is one `parent` edit.
+**Versioning:** until 2026-12-21 v1 was the root and later versions were to get roadmaps of their own. Since memo 141 they share this tree: `rm.freyja` is the root and v1's `parent` (shown as `null` above, as first agreed) points at it. Ids carry the version (`rm.freyja-v1`, `rm.v1-...`) so v2 ids never collide.
 
 ### The eight sectors (first layer; working drafts)
 
@@ -234,6 +256,7 @@ Namespaced tags (`namespace:value`) are checked against `roadmap/tags.yaml`; an 
 - **Amended 2026-12-13 (Joe; roadmap brief 5, memo 119).** Torso: the spine is fully actuated in v1, with software limits or blocks holding any part the controller does not use yet, gait included; if it causes trouble v1 builds only what gait needs, and the spine never blocks v1. The `rm.v1-lsj-*` nodes and the v2 spine reservation are retired with `superseded_by` in favour of `rm.v1-spine-*`, and the spine concept is record 0017. Sizing scope: walking up to 1.4 m/s (record 0050); 1.6 m/s is a reference only. The B2 transmission branch, the hip cable ADR and the hip yaw leaf are retired: the hip nodes no longer assume the cable architecture. The Torso and Sizing scope bullets above are kept as Joe confirmed them in October.
 - **Amended 2026-12-15 (Joe; roadmap pass 2, memo 125).** Walking loads come from the prototype whole-body controller (`rm.v1-controller-prototype`), not from the Stage 2 dataset pipeline: `rm.v1-stage2-closed` and `rm.v1-knee-load-basis` are retired in favour of `rm.v1-controller-walk-loads` and `rm.v1-walk-load-basis` (record 0054), and the roadmap does not hedge on the dataset; if the controller cannot deliver, the branch is amended then. The prototype controller is not the v1 controller: it starts now on the current model, its milestones read result files under `sim/benchmarks/`, and the control architecture record (0030) waits on its 1.4 m/s walk. The spine design runs as one node per Daedalus round, then a single-pivot bench (proof of concept, gating record 0017), then a complete bench (full validation). Torso structure is split into neck, head, thorax and abdomen, none waiting on the trial rig concept. The Stage 2 snapshot change bullet below is history: the change landed at memo 25.
 - **Amended 2026-12-18 (Joe; roadmap pass 3, memo 132).** Outside in: no segment is designed on its own ahead of Harmonia. Segment structure design waits on `rm.v1-ariadne-body-plans` and the provisional design rules, not on the upper arm, and the hip, knee, ankle and shoulder concept nodes and `rm.v1-upper-arm-designed` wait on `rm.v1-body-plans-placement`: the earlier concept research (records 0010, 0014, 0016) predates Harmonia and is rerun through it, its results kept as fit-out candidates. The spine goes first in hardware because anatomy fixes its size, shape and position: replacing its design later costs no whole-body redesign. The benchmark that first checks Ariadne's predictions against a built part moves from the upper arm to the single spine pivot level (`rm.v1-spine-pivot-benchmark`, record 0056's predictions); `rm.v1-upper-arm-benchmark` is retired. New: `rm.v1-spine-structure` (Skeletal, the column in final form), the thorax split into `rm.v1-ribcage-frame` (anatomical, not waiting on Harmonia) and `rm.v1-thorax-mounts` (shoulder mounts, fall zones, hardpoints), and `rm.v1-spine-drive-interface` (record 0057).
+- **Amended 2026-12-21 (Joe; memo 141).** The roadmap now covers the whole project, with v1 as the default view. The Cognitive architecture bullet above is replaced: the mind is Brisingamen (`rm.brisingamen`), in this tree beside v1, and v1 still does not wait on it. Records 0059 to 0063 are its first five.
 
 ### Authoring conventions (batches 1 to 5)
 
