@@ -38,6 +38,24 @@ Found while answering Joe's question about the unequal back and front levers (`l
 2. **Side bend sets the left and right cable of a pair against each other.** At 4.3 deg one back cable needs 0.67 mm more and the other 0.68 mm less; the front pair the same. On one pulley they would fight, and it adds up over the levels. A balance bar or a loop over an idler would share the load. A text search of the round 3 spec, the drive report (memo 137) and the construction report (memo 144) found none. Memo 144's wider back pair (13 mm) would raise it to about 1 mm.
 3. Forward bend alone is matched: back 10.77 mm out, front 6.20 mm in, 0.06 mm from the 0.57 pulley at worst.
 
+## Sketch: hand-turned shafts and pivoting bars
+
+![Sketch of the hand-turned shafts](memo145-assets/hand-shaft-sketch.png)
+
+`sketch_drive.py` draws it under version 2. It is a sketch: the bearings, locks and riser bolts are not worked out, nothing is sized, and record 0056 is unchanged.
+
+- **Forward-back shaft.** One rocker, back arm 48.8 mm and front arm 28.4 mm. It turns 12.7 deg, the same as the joint. With 28.4 mm the front pair stays within 0.024 mm of matched over the range; at 27.8 mm it would end 0.14 mm loose, because on the bench the cables also slant between L5 and the rocker. On the robot the turn is too large for a rocker and needs the round sectors of memo 137.
+- **Side shaft.** The side cables need their own: 2.33 mm out and 2.34 mm in at 4.3 deg. Two equal arms. This is a second shaft, which finding 1 did not say.
+- **Pivoting bars**, one under each back and front pair, tilt by the side bend angle whatever the spacing.
+
+| Back pair spacing | Travel each way at 4.3 deg | Extra tension if not shared, bench cable lengths |
+|---|---|---|
+| +/-9 mm (today) | 0.67 mm | about 8.6 kN |
+| +/-13 mm (memo 144, proposed) | 0.97 mm | about 12.4 kN |
+
+- **Cost.** Shared pairs no longer resist side bend. Side stiffness on locked shafts falls from about 382 to 322 N m/deg at L4/5 (16 %), so record 0056's side prediction (377) would need restating.
+- **On the robot** the side bend of all nine levels adds up: 31.4 deg each way (spec table). At full side bend a bar would tilt about 33 deg and each cable shift about 4.9 mm at +/-9 or 7.1 mm at +/-13. A loop of cable over a small wheel suits that better than a bar.
+
 ## What changed
 
 - **Frame plates.** One flat plate a vertebra, parallel to the pivot plates as on Joe's bench. Bushes, straps, stop parts, tower and riser all bolt to or seat in them.
