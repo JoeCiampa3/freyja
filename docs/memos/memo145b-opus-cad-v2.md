@@ -10,6 +10,7 @@ STATE: not run. Side branch (`claude/project-thread-n36n2e`); neither `fy state`
 - Every bolt in our own aluminium parts sits at 1.5 d or more from an edge (version 1: 0.5 d at worst by the same check).
 - Each vertebra is one print with the canal filled; under 0.7 % of its surface is thinner than 2 mm (version 1: 4.7 and 5.9 %).
 - Every cable end and strap lands on a flat 10 mm aluminium frame plate. Hand estimate at the forward stop: 136 MPa, against about 276 MPa yield for 6061-T6.
+- Built in Fusion on 2026-12-22 and saved as "Freyja L45 Bench (Opus v2)" in the project "Freyja": 172 of 172 parts match the offline volumes within 0.01 %, one body each, no timeline errors, 410 s. The pivot is a ball joint without limits, so dragging L4 there passes the stops and the cables do not follow. The collision check was run offline only.
 - Nothing here changes `l45_layout.json`. **Its side strap anchors still carry the fault**, and any other build that uses them will stop at 6.7 deg.
 - **Two findings go beyond this model:** the bench cannot reach its stops on locked cables, and each left and right cable pair needs something to balance it in side bend. See "Findings on the test plan and the drive".
 - What would change this: memo 144's cable positions, if Joe accepts them. The outlines in `design_v2.py` then need adjusting before a rebuild.
