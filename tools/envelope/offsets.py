@@ -24,6 +24,7 @@ FEET = {"foot_right": "ankle_pdflex_right", "foot_left": "ankle_pdflex_left"}   
 BODY_ORDER = ("pelvis", "abdomen", "thorax", "head_neck")
 SIM_BODIES = {"ljc": "pelvis", "tjc": "abdomen", "cjc": "thorax", "sjc": "upper_arm_right"}      # the model body whose origin is the joint centre
 ROUND = 3
+READS = ("checks/joint_polarity.yaml", "params/snapshot.csv", "sim/models/freyja.xml")      # what a report reads beside the built bodies: its `inputs` key
 
 
 def load_model(path=None):

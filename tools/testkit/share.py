@@ -133,14 +133,17 @@ def publish_record(store, rel: str, rec: dict) -> bool:
     return True
 
 
-def candidates(store, rel: str) -> list:
-    """[(path, record)] for `rel` on this platform, newest first."""
-    out = []
+def each_candidate(store, rel: str):
+    """(path, record) for `rel` on this platform, newest first, each read only when asked for: the folder may be a network mount, where
+    reading every file's KEEP records took over two minutes before the first test (memo 135)."""
     for p in _newest(Path(store) / tag() / "deps" / _slug(rel)):
         data = _load(p)
         if data and data.get("file") == rel and isinstance(data.get("record"), dict):
-            out.append((p, data["record"]))
-    return out
+            yield p, data["record"]
+
+
+def candidates(store, rel: str) -> list:
+    return list(each_candidate(store, rel))
 
 
 def walls(store, files) -> dict:
@@ -150,7 +153,7 @@ def walls(store, files) -> dict:
     if not store:
         return out
     for rel in files:
-        for _p, rec in candidates(store, rel):
+        for _p, rec in each_candidate(store, rel):
             if isinstance(rec.get("wall"), (int, float)):
                 out[rel] = {"wall": float(rec["wall"])}
             break
@@ -159,7 +162,7 @@ def walls(store, files) -> dict:
 
 def adopt(store, rel: str, tree) -> dict | None:
     """The newest shared record of `rel` that holds on this tree, or None."""
-    for p, rec in candidates(store, rel):
+    for p, rec in each_candidate(store, rel):
         if deps.reason(rel, rec, tree) is None:
             try:
                 os.utime(p)

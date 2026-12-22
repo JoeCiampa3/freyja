@@ -36,6 +36,18 @@ def test_the_marker_reader_leaves_tables_without_the_malleolus_marker_alone():
     assert ag.ankle_marker_reader(lambda blob: dict(t))(b"") == t
 
 
+def test_the_tibia_frame_turn_is_the_registrys_and_bit_for_bit_the_old_inline_copys(monkeypatch):
+    """Memo 135 (Heimdall audits 1 to 5): x forward, y up, z right to the model's x anterior, y left, z up, with tools/envelope/registry's
+    ISB_TO_SEGMENT. No number moves: the memo 9 and knee diagnostics that use it need the Camargo arrays, so this stands for a rerun."""
+    rng = np.random.default_rng(135)
+    for off in rng.uniform(-0.1, 0.1, (200, 3)):
+        assert ag._isb2m(off).tobytes() == np.array([off[0], -off[2], off[1]]).tobytes()
+    from envelope import registry
+    monkeypatch.setattr(registry, "ISB_TO_SEGMENT", np.eye(3))
+    assert ag._isb2m([1.0, 2.0, 3.0]).tolist() == [1.0, 2.0, 3.0]  # it is the registry's
+    assert "-off[2]" not in (REPO / "sim" / "scripts" / "ankle_gain.py").read_text(encoding="utf-8")
+
+
 OSIM = """<OpenSimDocument><Model><BodySet><objects/></BodySet><JointSet><objects>
 <CustomJoint name="ankle_r"><frames><PhysicalOffsetFrame name="tibia_r_offset"><socket_parent>/bodyset/tibia_r</socket_parent><translation>0 -0.4 0</translation></PhysicalOffsetFrame>
 <PhysicalOffsetFrame name="talus_r_offset"><socket_parent>/bodyset/talus_r</socket_parent><translation>0 0 0</translation></PhysicalOffsetFrame></frames></CustomJoint>

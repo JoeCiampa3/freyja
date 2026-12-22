@@ -207,6 +207,18 @@ def test_the_recomputed_m3_keep_out_equals_the_clearance_files_summary():
     assert g["pass"] is True
 
 
+def test_the_section_stations_are_the_ledgers_rows_and_follow_its_length(tmp_path):
+    """Memo 135 (Heimdall audits 3 to 5): the distal station moves with k, and was a typed copy of the ledger's length."""
+    rows = [line.split(",")[0] for line in (ROOT / yr.ARM_SECTIONS).read_text(encoding="utf-8").splitlines() if line[:1].isdigit()]
+    assert yr.SECTION_STATIONS == yr.section_stations(ROOT) == rows
+    led = tmp_path / yr.ARM_LEDGER
+    led.parent.mkdir(parents=True)
+    for length, last in ((293.81, ["290.0", "293.8"]), (301.24, ["300.0", "301.2"]), (289.5, ["280.0", "289.5"])):
+        led.write_text(f"length_mm: {length}\n", encoding="utf-8")
+        assert yr.section_stations(tmp_path)[-2:] == last
+    assert '"293.4"' not in (ROOT / "analysis" / "yaw_room.py").read_text(encoding="utf-8")
+
+
 def test_ga2_the_region_held_disc_reproduces_memo_75s_oracle():
     rows = {r["station_mm"]: r for r in committed()["gates"]["G-A2"]["rows"]}
     # re-recorded for memo 96c on the arm cache rebuilt at k 1.054395 (memo 96): the region field moved, so the held disc did (memo 75's values were 3.23 and 14.14)
