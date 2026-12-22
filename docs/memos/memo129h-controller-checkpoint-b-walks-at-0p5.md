@@ -25,9 +25,9 @@ STATE: base 14587c2dff4f | brief architecture sha256:1b95d98f2eda, ariadne sha25
 
 | experiment | standing shoves (M1's 16, three seeds) | walk 0.5 m/s (three seeds) |
 |---|---|---|
-| E2: ankle roll switched off | pass, 48 of 48 | **fell** on all three seeds at 4.0 s, in the first weight shift |
+| E2: ankle roll switched off | pass, 48 of 48 | **fell** on all three seeds at 4.0 s, on the third time she lifts a foot |
 | E3: floor friction 0.6 | pass, 48 of 48 | **pass**, 0.504 to 0.506 m/s |
-| E3: 4 ms from sensing to torque | pass, 48 of 48 | **fail**: two seeds fall after about 7 m; one finishes at 0.471 m/s |
+| E3: 4 ms from sensing to torque | pass, 48 of 48 | **fail**: two seeds fall after about 6 m; one finishes at 0.471 m/s |
 | E3: thorax 10 % heavier, controller not told | pass, 48 of 48 | **fail on one rule**: she finishes at 0.501 m/s, but a foot re-touches for 40 ms at the first lift-off |
 
 - **Decisions for you.**
@@ -143,14 +143,14 @@ The toe spring is not a lever here: softening it does not help the conflict (the
 All recordings are in `docs/memos/memo129-assets/`, each with a `_strip.png` and a replay file in `sim/benchmarks/proto_replays/`.
 
 - **Standing does not care.** None of the four changes moves a standing-shove verdict or the worst margin by more than 2.3 mm. M1's sideways shoves are small (0.2 m/s), so this does not say an undriven ankle roll survives a hard sideways shove; E1 already showed sideways is her weak direction.
-- **E2, ankle roll off: she cannot start to walk.** The controller asks for up to 41 N m of ankle roll during the first weight shift and gets none; the feet roll onto their edges, she folds and falls at 4 s, before the first step lands. The controller was not told the joint is passive, so this is the cost of today's controller with an undriven ankle, not of the best controller for one. For the ankle research (PR 104): an undriven ankle roll needs a controller that shifts weight with the hips and by foot placement only; today's does not, and the standing result alone would have hidden that.
+- **E2, ankle roll off: she cannot start to walk.** The weight shift itself goes fine. At the first lift-off (2.7 s) the lifted left foot swings 16 cm outward and tips over by 65 to 70 degrees; she catches herself with two very short steps, and at the third lift-off (3.7 s) the same thing happens again and she falls. The foot she stands on stays flat to within about 2 degrees at each of the two bad lift-offs. All three seeds do this (read from the replays at 0.1 s spacing). The controller asks for up to 41 N m of ankle roll during the run and gets none. It was not told the joint is passive, so this is the cost of today's controller with an undriven ankle, not of the best controller for one. For the ankle research (PR 104): the trouble shows in the foot that is in the air, not in the one that carries her. My reading, not tested, is that the controller counts on ankle roll torque to hold the lifted foot; telling it the joint is passive is the first thing to try. The standing result alone would have hidden this.
 
 ![E2: ankle roll off, the start of the walk](memo129-assets/e2-ankle-roll-off_walk-0p5_walk-0p5_s0_side_129h_strip.png)
 
-*E2, seed 0. Standing to 2.3 s. 2.9 s: the weight shift; both feet have rolled, knees folding, arms out. 3.5 s: crouched, feet turned. 4.0 s: falling forward.*
+*E2, seed 0. Standing to 2.3 s. 2.9 s: just after the first lift-off; the lifted foot has swung out and tipped, trunk thrown over, arms out. 3.5 s: both feet down again after two short steps, knees bent. 4.0 s: falling forward after the third lift-off.*
 
 - **E3, friction 0.6: no effect** at this speed. The feet slip 1 mm instead of 0.7.
-- **E3, 4 ms delay: the walk does not survive it.** She walks about 7 m with the speed swinging between 0.34 and 0.55 m/s, then falls. All three seeds break within 0.7 s of each other near 17.3 s, which points at one cause and not at noise. I did not investigate (the experiments are run once, as they are). A real drive chain will have delay of this order, so this goes on the list for the next brief.
+- **E3, 4 ms delay: the walk does not survive it.** She walks about 6 m with the speed swinging between 0.34 and 0.55 m/s, then falls. All three seeds go wrong at the same moment, near 17.3 s, which points at one cause and not at noise: seeds 1 and 2 kick the lifted right foot sideways there (4 and 11 cm in a tenth of a second); seed 2 falls from it, seed 1 recovers and does the same with the left foot at 18.1 s and falls; seed 0 touches down for 0.5 ms with a hip at its torque cap, and recovers. I did not investigate (the experiments are run once, as they are). A real drive chain will have delay of this order, so this goes on the list for the next brief.
 
 ![E3: 4 ms delay](memo129-assets/e3-delay-4ms_walk-0p5_walk-0p5_s1_side_129h_strip.png)
 
@@ -197,6 +197,7 @@ None of these is a gate threshold or a check tolerance; all are controller param
 
 ## 8. Mistakes, mine first
 
+- **Corrected after this memo was first committed (b64347b).** I had written that with ankle roll off she falls "in the first weight shift", "before the first step lands", with "the feet rolled onto their edges", and that the 4 ms delay walk gets "about 7 m". I had read those off eight still frames. The replays say otherwise, and the summary table and section 5 now give what they show. The commit message of f3ab593 still has the old wording. No verdict or measured number changed.
 - **I briefed the push-off before the landing.** My first pass 5 brief asked for the human push-off; every prototype fell because the landing was wrong, and the builder was cut off after 30 minutes by the usage limit. I re-briefed pass 5 as the landing.
 - **My reading of the landing error was wrong in form.** I wrote that the swing leg's linear momentum biased the prediction; it is its angular momentum about the centre of mass (82 mm of capture point).
 - **I expected the push-off to stand once the landing was fixed.** It did not (section 4). Three builder hours bought the diagnosis and a small improvement, not the push-off, and I had told you this morning that I was "working on those next" as if the fix were in reach.
