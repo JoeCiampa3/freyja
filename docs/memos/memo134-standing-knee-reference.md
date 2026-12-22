@@ -15,7 +15,7 @@ STATE: base f591db0e2991 | brief architecture sha256:1b95d98f2eda, ariadne sha25
 - **Decisions for you:**
   1. *AB15 and AB21.* Recommended: keep all 17 and read medians, with AB15 listed as not standing still. Without AB15 the standing median is 9.4° and the median difference 1.3°; without both it is 9.3° and 1.9°.
   2. *Whether to draw the conclusion and whether to subtract.* That is yours to authorise after decision 1. The numbers are in the file.
-  3. *`sim/local_config.json`.* Its `camargo_raw_dir` names the old machine's path, which does not exist on this PC. The archives are at `D:\Migration\C\Users\Joe\Documents\camargo_raw_dir`, and I used `CAMARGO_RAW_DIR` for this session only. Recommended: point the key there, or move the archives (only you edit that file).
+  3. *`sim/local_config.json`.* Its `camargo_raw_dir` names the old machine's path, which does not exist on this PC. The archives are in the migrated `camargo_raw_dir` folder on this PC's second drive, and I used `CAMARGO_RAW_DIR` for this session only. Recommended: point the key there, or move the archives (only you edit that file).
 - **What would change this.** A knee angle from the static markers, using the hip centre, `R_Knee_Lat` and `R_Ankle_Lat` (lateral markers only), would not depend on OpenSim's knee zero. It would separate a model offset from a bent stance, which these joint angles cannot. A second static trial per subject would show how repeatable the 9.3° is; there is only one.
 
 ## What was built
@@ -120,7 +120,7 @@ The scaled straightest knee before subtraction is 9.82 ± 2.97, memo 131's band 
    - Every subject's static `ik_offset` trial has channel means of 0.0000.
    - On the first treadmill trial, `ik − ik_offset` equals the static mean exactly in 13 subjects. It differs by up to 2.24° (AB07, `treadmill_01_01`), 3.47° (AB08), 0.11° (AB13) and 1.31° (AB16). For those four, the dataset's offset was taken from something other than the static trial now in the archive. I did not look further.
 3. **The OpenSim model** is the Delp et al. gait2392-family 23-DOF model (the credits in `osimxml/AB06.osim`). `knee_angle_r` defaults to 0 with a range of −120 to +10°. The dataset's scripts (`scripts.zip`, `RUN_OSIM.m`) run IK on the static markers with the same scaled model. `data/literature` holds no Camargo paper or data descriptor; the readme and scripts above are the only sources I found on the static pose, and neither describes the pose the subjects took.
-4. **`sim/local_config.json`'s `camargo_raw_dir` points at the old machine** (`C:\Users\Joe\Documents\camargo_raw_dir`, absent here; CONVENTIONS section 9, rule 9). Without `CAMARGO_RAW_DIR` set, `raw_dir()` resolves to a missing folder, and every raw-data test on this PC skips without saying why beyond its reason line. The archives (22 zips, 17 of them in the spec) are under `D:\Migration\...`.
+4. **`sim/local_config.json`'s `camargo_raw_dir` points at the old machine** (a folder absent here; CONVENTIONS section 9, rule 9). Without `CAMARGO_RAW_DIR` set, `raw_dir()` resolves to a missing folder, and every raw-data test on this PC skips without saying why beyond its reason line. The archives (22 zips, 17 of them in the spec) are in the migrated folder on the second drive.
 
 ## Thresholds and choices
 
@@ -135,7 +135,7 @@ The scaled straightest knee before subtraction is 9.82 ± 2.97, memo 131's band 
 
 - I first headed the summary "Summary for Joe", copying memo 131. The app's home page and library read `## Decision summary` (`tools/ui/home.py`, `SUMMARY_HEADING`), so `test_ui_home.py` failed on the memo commit's `fy test`. I renamed the heading. Two things for you: memo 131's summary does not show in the app for the same reason, and the test reports a missing heading as an `IndexError` at `tests/test_ui_home.py:104` rather than as a failed assertion.
 
-- I searched 12 folders before searching whole drives. The archives were under `D:\Migration`, which a drive-wide `dir /s` found at once.
+- I searched 12 folders before searching whole drives. The archives were in a migrated folder on the second drive, which a drive-wide `dir /s` found at once.
 - My first table printout failed: PowerShell 5.1 stripped the double quotes from inline Python code. Scripts in the scratchpad worked.
 - Two additions go beyond the prompt, both report-only: the `ik_offset` check and the knee correlations. The without-AB15 sensitivity was chosen after I saw AB15's numbers, and is labelled post hoc wherever it appears.
 

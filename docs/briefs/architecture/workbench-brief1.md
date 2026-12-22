@@ -36,7 +36,7 @@ The rules of the thread viewer brief's Purpose section stand, with one change: r
 - The model's geometry is 27 primitive geoms and no meshes.
 - `tools/ui` reads tracked files only (`git ls-files`) and never imports `mujoco`; its CSP admits no WebAssembly compilation.
 - Inspect bundles live in `data/envelope/cache/inspect/` (gitignored, written by `fy envelope build`).
-- `fy ui --port 0 --no-browser` picks a free port. The CLI is at `C:\Users\joejj\.local\bin\claude.exe`, on the user PATH since 2026-12-15, signed in.
+- `fy ui --port 0 --no-browser` picks a free port. The CLI is at `C:\Users\<user>\.local\bin\claude.exe`, on the user PATH since 2026-12-15, signed in.
 - MuJoCo's official JavaScript bindings are published as `@mujoco/mujoco` on npm and are marked work in progress in their README; their version can lag the core release (3.9.0 seen against core 3.14). Check the current version before vendoring.
 
 ## What this brief does not do

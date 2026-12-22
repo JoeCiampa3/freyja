@@ -462,11 +462,17 @@ BRIEF2 = ROOT / "docs" / "briefs" / "architecture" / "agent-team-brief2.md"
 
 @pytest.mark.skipif(not BRIEF2.is_file(), reason="agent team brief 2 has been replaced")
 def test_g_b3_claude_md_carries_t10s_paragraph_verbatim_after_tracks():
-    """Brief 2, T10 and G-B3: the quoted Agents paragraph, byte for byte, directly after the Tracks paragraph."""
+    """Brief 2, T10 and G-B3: the quoted Agents paragraph, byte for byte, directly after the Tracks paragraph. Its last sentence, the rule
+    on merging a goal's branch, is Joe's ruling of 2026-12-22 (memo 146) and no longer the brief's."""
     want = next(ln[2:] for ln in BRIEF2.read_text(encoding="utf-8").splitlines() if ln.startswith("> Agents. Sessions run as one of four roles"))
     paras = (ROOT / "CLAUDE.md").read_text(encoding="utf-8").split("\n\n")
     i = next(k for k, p in enumerate(paras) if p.startswith("Tracks. "))
-    assert paras[i + 1] == want
+    brief_rule = "Nothing on an `exp/daedalus-*` branch merges to main except through a Hephaestus integration brief."
+    assert want.endswith(brief_rule)
+    kept = want[:-len(brief_rule)]
+    assert paras[i + 1].startswith(kept)
+    assert paras[i + 1][len(kept):] == ("A goal's `experiments/<id>/` reaches main when Joe merges its pull request and is read-only from then on; "
+                                        "its results enter anything else only through a Hephaestus brief.")
 
 
 def test_g_b3_conventions_carries_every_agent_row():
