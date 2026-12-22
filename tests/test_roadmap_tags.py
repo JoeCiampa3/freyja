@@ -201,7 +201,7 @@ def test_state_carries_the_vocabulary_and_lists_the_file_among_its_inputs(tmp_pa
     root = tagged(tmp_path / "r", {"rm.a": ["region:head"]})
     st = render.state_dict(roadmap.compute(root))
     assert st["tag_vocabulary"] == {ns: [{"value": v, "colour": c} for v, c in vals.items()] for ns, vals in VOCAB["namespaces"].items()} and "roadmap/tags.yaml" in st["inputs"]
-    schema = json.loads((REPO / "docs" / "schemas" / "roadmap-state-3.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((REPO / "docs" / "schemas" / "roadmap-state-4.schema.json").read_text(encoding="utf-8"))
     assert list(jsonschema.Draft202012Validator(schema).iter_errors(st)) == []
     assert render.state_dict(roadmap.compute(make(tmp_path / "e", {"rm.root": {"title": "T"}})))["tag_vocabulary"] == {}
 

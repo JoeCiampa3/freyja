@@ -46,7 +46,7 @@ Ariadne is the pipeline that keeps one set of authoritative numbers and derives 
 | `params/` | generated parameter snapshot |
 | `checks/` | executable model, run and thread checks; waivers |
 | `thread/` | system model: authored records, stamps, generated dossiers |
-| `roadmap/` | v1 roadmap: one file per node, generated status |
+| `roadmap/` | the roadmap: v1 inside the whole project, one file per node, generated status |
 | `cad/` | Fusion bridge: add-in, bindings, sidecars, exports |
 | `data/` | gait dataset metadata, body mesh, body-envelope results, reference literature |
 | `analysis/` | scripts that produce numbers, and read-only diagnostics |
