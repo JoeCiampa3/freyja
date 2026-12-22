@@ -37,8 +37,18 @@
   function shortOf(n) { return n && typeof n.short === "string" && n.short ? n.short : n ? String(n.title) : ""; }
   function truncateTitle(t, n) { t = String(t); return t.length <= n ? t : t.slice(0, n - 1) + "…"; }
 
-  /** The nodes the viewer shows: superseded ones only on request. Children keep id order; the tree is reachable from the roots only. */
-  function buildIndex(state, showSuperseded) {
+  /** Is `id` the home node (state.home: v1) or below it, by the parent chain? Without a home everything is. */
+  function inHome(state, id) {
+    const home = state && state.home, raw = (state && state.nodes) || {};
+    if (!home || !raw[home]) return true;
+    for (let c = id, guard = 0; c && raw[c] && guard < 1000; c = raw[c].parent, guard++) if (c === home) return true;
+    return false;
+  }
+
+  /** The nodes the viewer shows: superseded ones only on request. Children keep id order; the tree is reachable from the roots only.
+   * With a home (memo 141) there are two views. The default is home's own tree, rooted at home. `whole` is the whole project, in which home
+   * is `closed`: it keeps its progress but shows no children, because its inside is the other view. */
+  function buildIndex(state, showSuperseded, whole) {
     const raw = (state && state.nodes) || {};
     const ids = Object.keys(raw).sort();
     const live = (id) => showSuperseded || raw[id].status !== "superseded";
@@ -49,7 +59,9 @@
       const p = raw[id].parent;
       if (live(id) && p && raw[p] && live(p)) { children[p].push(id); parent[id] = p; }
     }
-    const roots = ids.filter((id) => live(id) && !parent[id]);
+    const home = state && state.home && raw[state.home] && live(state.home) ? state.home : null;
+    if (home && !whole) delete parent[home];
+    const roots = home && !whole ? [home] : ids.filter((id) => live(id) && !parent[id]);
     let rootId = null;
     if (roots.length === 1) rootId = roots[0];
     else if (roots.length > 1) {
@@ -67,7 +79,12 @@
       for (const k of kids) { walk(k, d + 1); n += leafCount[k]; done += progress[k].done; }
       leafCount[id] = n; progress[id] = { done, total: n };
     })(rootId, 0);
-    return { nodes, ids, children, parent, roots, rootId, leafCount, progress, depthOf };
+    const closed = home && whole && depthOf[home] !== undefined && children[home].length ? home : null;
+    if (closed) {
+      (function drop(id) { for (const k of children[id]) { delete depthOf[k]; drop(k); } })(closed);
+      children[closed] = [];
+    }
+    return { nodes, ids, children, parent, roots, rootId, leafCount, progress, depthOf, closed };
   }
 
   function ancestors(index, id) {
@@ -98,6 +115,7 @@
   /** The children of a node in the order to look at them: active, ready, expandable, blocked, in progress, not started, done; ties by id. */
   function childRank(status) { const i = CHILD_ORDER.indexOf(status); return i < 0 ? CHILD_ORDER.length : i; }
   function orderedChildren(index, id) {
+    if (index.closed && index.parent[index.closed] === id) return (index.children[id] || []).slice(); // the parts of the project read in id order, v1 before v2, whatever their status
     return (index.children[id] || []).slice().sort((a, b) => childRank(index.nodes[a].status) - childRank(index.nodes[b].status) || (a < b ? -1 : a > b ? 1 : 0));
   }
 
@@ -215,9 +233,10 @@
   function focusLayout(index, focus, o) {
     const Y = LAYOUT, depth = o.depth, more = o.more || new Set();
     const items = [], links = [];
-    const childless = (id) => !(index.children[id] || []).length;
+    const childless = (id) => !(index.children[id] || []).length && id !== index.closed;
     function measure(id, level) {
       const kids = orderedChildren(index, id);
+      if (id === index.closed) return { id, w: Y.cardW, h: Y.cardH, cut: 0, leaf: false }; // v1 drawn closed: an interior card, with room for its progress
       if (!kids.length) return { id, w: Y.cardW, h: Y.leafH, cut: 0, leaf: true };
       if (level >= depth) return { id, w: Y.cardW, h: Y.cardH, cut: kids.length, leaf: false };
       const expanded = more.has(id), over = kids.length > Y.maxKids;
@@ -365,7 +384,8 @@
     for (const n of nodes) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
     const maxDepth = Math.max.apply(null, nodes.map((n) => n.depth));
     const reach = mode === "radial" ? (maxDepth + 0.6) * step : 0; // sectors and their labels reach beyond the outermost ring
-    if (mode === "radial") { const r2 = reach + 0.4 * step; x0 = -r2; x1 = r2; y0 = -r2; y1 = r2; } // the rim titles sit just outside the sectors else { y0 -= 40; y1 += 40; x0 -= MAP_MIN_GAP; x1 += MAP_MIN_GAP; }
+    if (mode === "radial") { const r2 = reach + 0.4 * step; x0 = -r2; x1 = r2; y0 = -r2; y1 = r2; } // the rim titles sit just outside the sectors
+    else { y0 -= 40; y1 += 40; x0 -= MAP_MIN_GAP; x1 += MAP_MIN_GAP; }
     return { mode, nodes, links, sectors, step, minGap, bounds: { x0, y0, x1, y1 }, maxDepth, reach };
   }
   /** The smallest distance between neighbours on one level (sorted by `key`; for a ring the last wraps round to the first). */
@@ -511,7 +531,7 @@
     return "#/node/" + encodeURIComponent(id) + (q ? "?" + q : "");
   }
 
-  window.RoadmapLogic = { VROOT, STATUS, shortOf, STATUS_ORDER, CHILD_ORDER, LAYOUT, MAX_DEPTH, MAP_MIN_GAP, LABEL_PX, statusInfo, esc, truncateTitle, buildIndex, ancestors,
+  window.RoadmapLogic = { VROOT, STATUS, shortOf, STATUS_ORDER, CHILD_ORDER, LAYOUT, MAX_DEPTH, MAP_MIN_GAP, LABEL_PX, statusInfo, esc, truncateTitle, inHome, buildIndex, ancestors,
     navigate, relativeDepth, orderedChildren, activeLeaves, outlineVisible, outlineRows, crumbParts, usefulDepth, focusLayout, autoDepth, markerShape, shapePath,
     ringWedge, mapLayout, labelZoom, matchRatio, resolveQuery, blockerChain, criterionText, safeHref, renderMarkdown, markdownContext, routeParse, routeParams, routeFormat,
     tagNamespaces, tagValueOf, tagFill, carries, legendEntries, tagQuery, tagMatches, UNTAGGED };
@@ -529,7 +549,7 @@
     firstRenderMs: null, notice: null, candidates: [], candOn: -1,
     depthOverride: null, more: new Set(), crumbsOpen: false, fv: { k: 1, x: 0, y: 0 }, fitPending: true, layout: null, shownDepth: 1,
     open: new Set(), closed: new Set(), chips: new Set(), scrollOutline: true, pins: [], pinSet: new Set(), workCollapsed: false,
-    map: false, mapMode: "radial", mapFrontier: false, mv: { k: 1, x: 0, y: 0 }, stamp: 0, mapBuilt: null, mapState: null,
+    whole: false, lastSeen: { home: null, whole: null }, map: false, mapMode: "radial", mapFrontier: false, mv: { k: 1, x: 0, y: 0 }, stamp: 0, mapBuilt: null, mapState: null,
     colourBy: "status", only: null };
 
   function pref(key, value) { // per-viewer conveniences only; the page works without storage
@@ -566,6 +586,29 @@
 
   const node = (id) => S.index.nodes[id];
   const isInterior = (id) => (S.index.children[id] || []).length > 0;
+  const hasParts = (id) => isInterior(id) || id === S.index.closed; // interior, or v1 drawn closed in the whole project
+  const homeLabel = () => shortOf(S.state.nodes[S.state.home]);
+  const hasWhole = () => !!(S.state && S.state.home && S.state.nodes[S.state.home] && S.state.nodes[S.state.home].parent); // is there a project around home?
+  const viewOf = (id) => hasWhole() && !inHome(S.state, id); // a node is shown in one view only: its place in the tree decides which
+  /** Show the tree that holds the node: v1's own, or the whole project's. */
+  function indexFor(id) {
+    const whole = viewOf(id);
+    if (whole === S.whole && S.index) return;
+    S.whole = whole;
+    S.index = buildIndex(S.state, S.showSuperseded, S.whole);
+    S.stamp++;
+  }
+  const defaultRoot = () => (S.state.home && S.index.nodes[S.state.home] ? S.state.home : S.index.rootId);
+  /** Swap v1 and the whole project (w, or the button), each opening where it was left; an open map stays open. */
+  function toggleWhole() {
+    if (!hasWhole()) return;
+    const st = S.state, last = S.whole ? S.lastSeen.home : S.lastSeen.whole;
+    const to = last && st.nodes[last] && viewOf(last) === !S.whole ? last : S.whole ? st.home : st.nodes[st.home].parent;
+    location.hash = routeFormat(to, viewParams());
+  }
+  function wholeButton(id) {
+    return h("button", { id, "aria-pressed": String(S.whole), title: (S.whole ? "Back to " + homeLabel() : "Show the whole project around " + homeLabel()) + " (w)", onclick: toggleWhole }, "Whole project");
+  }
   const isPinned = (id) => S.pinSet.has(id);
   function swatch(status, stub) {
     const i = statusInfo(status);
@@ -652,6 +695,8 @@
     else location.hash = hash; // the hashchange handler applies it, so back and forward use the same path
   }
   function applyFocus(id, notice) {
+    indexFor(id);
+    S.lastSeen[S.whole ? "whole" : "home"] = id;
     S.focus = id;
     S.selected = id;
     S.notice = notice || null;
@@ -826,9 +871,9 @@
     row("Tags", (n.tags || []).join(", "));
     if (n.active) row("Marked active", "yes");
     if (n.superseded_by) row("Superseded by", n.superseded_by);
-    if (isInterior(id)) { const p = idx.progress[id]; row("Progress", p.done + " of " + p.total + " leaves and stubs done"); }
+    if (hasParts(id)) { const p = idx.progress[id]; row("Progress", p.done + " of " + p.total + " leaves and stubs done"); }
     root.append(kv);
-    add(root, chipGroup("Blocked by (effective)", n.effective_blockers, n.uncleared_blockers), chipGroup("Blocks (dependents)", n.dependents),
+    add(root, chipGroup("Blocked by (effective)", n.effective_blockers, n.uncleared_blockers), chipGroup("Blocks (dependents)", S.whole ? n.dependents : n.dependents.filter((d) => inHome(S.state, d))), // v1's view does not list what waits outside v1
       isInterior(id) ? chipGroup("Children", orderedChildren(idx, id)) : null);
     const slot = h("div", { class: "md-slot" });
     root.append(slot);
@@ -849,7 +894,7 @@
   /* ---- cards */
   function cardEl(item, o) {
     const id = item.id, n = node(id), idx = S.index;
-    const info = statusInfo(n.status), interior = isInterior(id);
+    const info = statusInfo(n.status), interior = hasParts(id);
     let meta;
     if (interior) meta = [h("b", {}, info.glyph + " " + info.label), " · " + idx.progress[id].done + "/" + idx.progress[id].total + " done"];
     else meta = [h("b", {}, info.glyph + " " + info.label), n.kind === "stub" ? " · stub" : est(n) ? " · " + est(n) : ""];
@@ -934,7 +979,7 @@
         } }, r.open ? "▾" : "▸") : h("span", { class: "ospacer" }),
         swatch(n.status, n.kind === "stub"),
         h("button", { class: "ot", title: n.title, onclick: () => go(r.id) }, n.title),
-        r.hasKids ? h("span", { class: "frac", title: p.done + " of " + p.total + " leaves and stubs done" }, p.done + "/" + p.total) : null,
+        r.hasKids || r.id === idx.closed ? h("span", { class: "frac", title: p.done + " of " + p.total + " leaves and stubs done" }, p.done + "/" + p.total) : null,
         isPinned(r.id) ? h("span", { class: "star-mark", title: "Pinned", "aria-label": "pinned" }, "★") : null);
       ul.append(li);
     }
@@ -955,8 +1000,10 @@
   function renderFrontier(body) {
     const idx = S.index, st = S.state;
     body.replaceChildren();
-    const ids = (st.frontier || []).filter((i) => idx.nodes[i]);
+    const all = (S.whole ? st.whole.frontier : st.frontier) || [];
+    const ids = all.filter((i) => idx.nodes[i] && (!S.whole || viewOf(i))), inside = all.length - ids.length;
     body.append(h("h2", { class: "sec" }, "Frontier: " + ids.length + " (" + ids.filter((i) => node(i).kind === "leaf").length + " ready leaves, " + ids.filter((i) => node(i).kind === "stub").length + " expandable stubs)"));
+    if (S.whole && inside) body.append(h("p", { class: "pad muted", style: "padding-top:0" }, inside + " more in " + homeLabel() + " (w)."));
     if (!ids.length) { body.append(h("p", { class: "pad muted" }, "Nothing is ready or expandable.")); return; }
     body.append(h("ul", { class: "list" }, ids.map((i) => {
       const n = node(i);
@@ -1016,10 +1063,11 @@
         h("button", { "aria-label": "Show one level more", onclick: () => { S.depthOverride = Math.min(MAX_DEPTH, S.shownDepth + 1); S.fitPending = true; renderAll(); } }, "+"),
         h("button", { id: "fitbtn", title: "Fit the view (f)", onclick: () => fitView() }, "Fit"));
     }
+    if (hasWhole()) tools.append(wholeButton("wholebtn"));
     tools.append(h("button", { id: "mapbtn", title: "Map of the whole roadmap (m)", onclick: () => setMap(!S.map) }, "Map"));
     const cb = h("input", { type: "checkbox", id: "supcb" });
     cb.checked = S.showSuperseded;
-    cb.addEventListener("change", () => { S.showSuperseded = cb.checked; pref("superseded", cb.checked ? 1 : 0); S.index = buildIndex(S.state, S.showSuperseded); S.stamp++; ensureValid(); S.fitPending = true; renderAll(); });
+    cb.addEventListener("change", () => { S.showSuperseded = cb.checked; pref("superseded", cb.checked ? 1 : 0); S.index = buildIndex(S.state, S.showSuperseded, S.whole); S.stamp++; ensureValid(); S.fitPending = true; renderAll(); });
     tools.append(h("label", {}, cb, " show superseded"));
     bar.append(tools);
   }
@@ -1178,11 +1226,11 @@
     const sb = $("statusbar"), st = S.state;
     sb.replaceChildren();
     if (!st) return;
-    const counts = st.counts || {};
-    sb.append(h("span", {}, st.node_count + " nodes"));
+    const tally = S.whole ? st.whole : st, counts = tally.counts || {};
+    sb.append(h("span", {}, tally.node_count + " nodes" + (S.whole ? " in the whole project" : "")));
     STATUS_ORDER.filter((s) => counts[s]).forEach((s) => sb.append(h("span", {}, swatch(s), counts[s] + " " + statusInfo(s).label)));
-    sb.append(h("span", {}, "superseded " + (st.superseded_count || 0)), h("span", { class: "grow" }));
-    sb.append(h("span", {}, "↑↓←→ move · Enter focus · e editor · p pin · m map · f fit · / search · Esc"));
+    sb.append(h("span", {}, "superseded " + (tally.superseded_count || 0)), h("span", { class: "grow" }));
+    sb.append(h("span", {}, "↑↓←→ move · Enter focus · e editor · p pin · m map · " + (hasWhole() ? "w whole project · " : "") + "f fit · / search · Esc"));
     if (S.bench) sb.append(h("span", {}, S.bench));
     sb.append(h("span", { title: "Time from navigation start to the first render of this page" }, S.firstRenderMs === null ? "" : "first render " + Math.round(S.firstRenderMs) + " ms"));
     sb.append(h("span", { title: "Live updates from /api/events" }, S.connected === null ? "" : S.connected ? "● live" : "○ reconnecting…"));
@@ -1212,7 +1260,7 @@
     syncHash();
   }
   function mapDims() { const box = $("map"); return [box.clientWidth || 1000, (box.clientHeight || 700) - $("map").querySelector(".maptools").offsetHeight]; }
-  function mapKeyOf() { return [S.stamp, S.mapMode, S.showSuperseded ? 1 : 0].join("|"); }
+  function mapKeyOf() { return [S.stamp, S.mapMode, S.showSuperseded ? 1 : 0, S.whole ? 1 : 0].join("|"); }
   function mapFit() {
     const M = S.mapState && S.mapState.lay;
     if (!M) return;
@@ -1303,7 +1351,7 @@
     // markers: a shape per status for leaves and stubs, a ring filled to the done fraction for interior nodes
     const frontier = new Set(S.state.frontier || []);
     for (const n of M.nodes) {
-      const nd = idx.nodes[n.id], interior = (idx.children[n.id] || []).length > 0;
+      const nd = idx.nodes[n.id], interior = hasParts(n.id);
       const kind = interior ? "interior" : nd.kind === "stub" ? "stub" : "leaf";
       const shape = interior ? "ring" : markerShape(nd.status);
       const g = sv("g", { class: "mk" + (frontier.has(n.id) ? " frontier" : ""), "data-id": n.id, "data-kind": kind, "data-shape": shape, "data-depth": n.depth, "data-status": nd.status,
@@ -1426,6 +1474,9 @@
     if (built || S.mapState.paintSig !== paintSig()) recolour(); // a link or a legend click changed the colours while the markers were not repainted
     else { const legend = $("map-legend"); if (S.colourBy !== "status" && !legend.childElementCount) renderLegend(); else legend.hidden = S.colourBy === "status"; renderColourControl(); }
     box.dataset.mode = S.mapMode;
+    $("map-title").textContent = hasWhole() ? "Map: " + (S.whole ? "the whole project" : homeLabel()) : "Map";
+    $("map-whole").hidden = !hasWhole();
+    $("map-whole").setAttribute("aria-pressed", String(S.whole));
     $("map-layout").textContent = S.mapMode === "radial" ? "Top-down" : "Radial";
     $("map-frontier").setAttribute("aria-pressed", String(S.mapFrontier));
     svg.classList.toggle("frontier-only", S.mapFrontier);
@@ -1440,7 +1491,7 @@
   function hoverOn(id, ev) {
     const ms = S.mapState, idx = S.index, n = idx.nodes[id];
     hoverOff();
-    const p = idx.progress[id], interior = isInterior(id);
+    const p = idx.progress[id], interior = hasParts(id);
     const tip = $("tip");
     tip.replaceChildren(...[h("b", {}, n.title), h("div", { class: "mono" }, id), h("div", {}, statusInfo(n.status).label + (n.kind === "stub" ? " (stub)" : "") + (interior ? " · " + p.done + "/" + p.total + " done" : "")),
       S.colourBy === "status" ? null : h("div", {}, capital(S.colourBy) + ": " + (tagValueOf(n, S.colourBy) || "none"))].filter(Boolean));
@@ -1487,6 +1538,7 @@
       const g = ev.target.closest && ev.target.closest("g.mk");
       if (g) go(g.dataset.id);
     });
+    $("map-whole").addEventListener("click", toggleWhole);
     $("map-close").addEventListener("click", () => setMap(false));
     $("map-fit").addEventListener("click", () => mapFit());
     $("map-layout").addEventListener("click", () => { S.mapMode = S.mapMode === "radial" ? "top" : "radial"; pref("maplayout", S.mapMode); renderMap(true); });
@@ -1514,7 +1566,8 @@
       if (all.length > S.candidates.length) ul.append(h("li", { class: "none" }, (all.length - S.candidates.length) + " more; the outline lists them all"));
       return;
     }
-    const r = resolveQuery(S.state.nodes, q);
+    const st = S.state, pool = S.whole || !hasWhole() ? st.nodes : Object.fromEntries(Object.entries(st.nodes).filter(([id]) => inHome(st, id))); // v1's search offers v1 only
+    const r = resolveQuery(pool, q);
     S.candidates = r.ids;
     if (S.candOn >= r.ids.length) S.candOn = r.ids.length - 1;
     if (!r.ids.length) { ul.append(h("li", { class: "none" }, "No match for " + q.trim())); return; }
@@ -1539,12 +1592,14 @@
 
   function applyState(state, first) {
     S.state = state;
-    S.index = buildIndex(state, S.showSuperseded);
+    const want = first ? routeParse(location.hash) : S.focus;
+    S.whole = want !== null && !!state.nodes[want] && viewOf(want); // the default view is home's (v1's); a link outside it opens the whole project
+    S.index = buildIndex(state, S.showSuperseded, S.whole);
     S.nodeCache.clear();
     S.stamp++;
     if (first) {
-      const want = routeParse(location.hash);
       S.focus = want && S.index.nodes[want] ? want : S.index.rootId;
+      S.lastSeen[S.whole ? "whole" : "home"] = S.focus;
       S.selected = S.focus;
       S.fitPending = true;
       if (want && !S.index.nodes[want]) S.notice = "No node " + want + " in the roadmap; showing the root.";
@@ -1625,6 +1680,7 @@
     else if (k === "f") fitView();
     else if (k === "/") { ev.preventDefault(); $("search").focus(); $("search").select(); }
     else if (k === "m") setMap(!S.map);
+    else if (k === "w") toggleWhole();
     else if (k === "Escape") { if (S.map) setMap(false); else if ($("search").value || S.chips.size) { S.chips.clear(); clearSearch(); } }
   });
 
@@ -1638,8 +1694,8 @@
     if (!S.state) return;
     const wantMap = applyViewParams(routeParams(location.hash)); // before the focus is applied, so the first render already has the colours
     if (id && S.index.nodes[id]) applyFocus(id);
-    else if (id) applyFocus(S.index.rootId, "No node " + id + " in the roadmap; showing the root.");
-    else applyFocus(S.index.rootId);
+    else if (id) applyFocus(defaultRoot(), "No node " + id + " in the roadmap; showing the root.");
+    else applyFocus(defaultRoot());
     if (wantMap) setMap(true);
   });
 

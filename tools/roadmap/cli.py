@@ -5,7 +5,7 @@ takes --json.
     validate                         print errors and warnings; exit 1 on errors
     build                            validate, then write roadmap/state.json and roadmap/STATUS.md (nothing on errors)
     show <query>                     one node: breadcrumb, fields, status and reason, criterion and its evaluation, children, blockers, dependents, references
-    frontier                         every ready leaf and expandable stub, with criterion and estimate
+    frontier [--all]                 every ready leaf and expandable stub of v1, with criterion and estimate; --all covers the whole project
     refs <query>                     where the node id is mentioned (log/, docs/memos/, notebook/, commit messages)
     open <query>                     open the node file in an editor (FREYJA_EDITOR, VISUAL, EDITOR, code -g, the file association)
     pin <query> | unpin <query>      add or remove a personal bookmark (roadmap/.pins.json, gitignored)
@@ -45,7 +45,8 @@ def _parser() -> argparse.ArgumentParser:
                            ("pin", "pin a node (a personal bookmark)"), ("unpin", "remove a pin")):
         p = sub.add_parser(name, parents=[data], help=helptext)
         p.add_argument("query")
-    sub.add_parser("frontier", parents=[data], help="list the frontier")
+    fr = sub.add_parser("frontier", parents=[data], help="list the frontier")
+    fr.add_argument("--all", action="store_true", help="the whole project, not v1 alone")
     sub.add_parser("pins", parents=[data], help="list the pins with their status")
     fx = sub.add_parser("fixture", parents=[common], help="generate a synthetic roadmap")
     fx.add_argument("--size", type=int, required=True)
@@ -221,17 +222,17 @@ def main(argv=None, say=print, opener=None, default_root=None) -> int:
     rm = compute(root)
     if cmd == "validate":
         if as_json:
-            say(json.dumps({"errors": [e.to_dict() for e in rm.errors], "warnings": [w.to_dict() for w in rm.warnings], "node_count": rm.node_count},
+            say(json.dumps({"errors": [e.to_dict() for e in rm.errors], "warnings": [w.to_dict() for w in rm.warnings], "node_count": rm.whole.node_count},
                            indent=2, sort_keys=True))
         else:
             for line in _issue_lines("error", rm.errors) + _issue_lines("warning", rm.warnings):
                 say(line)
-            say(f"{len(rm.errors)} errors, {len(rm.warnings)} warnings" + ("; no nodes" if not rm.nodes else f"; {rm.node_count} nodes"))
+            say(f"{len(rm.errors)} errors, {len(rm.warnings)} warnings" + ("; no nodes" if not rm.nodes else f"; {rm.whole.node_count} nodes"))
         return 1 if rm.errors else 0
 
     if cmd == "frontier":
         rows = []
-        for i in rm.frontier:
+        for i in rm.whole.frontier if ns.all else rm.frontier:
             n = rm.nodes[i]
             rows.append({"id": i, "kind": rm.kind(i), "title": n.title, "done_when": n.done_when, "estimate_days": n.estimate_days})
         if as_json:

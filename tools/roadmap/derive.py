@@ -18,6 +18,7 @@ from .model import Issue, load_nodes
 from .validate import Graph, validate
 
 STATUSES = ("done", "blocked", "active", "ready", "expandable", "in_progress", "not_started", "superseded", "stale", "unknown")
+HOME = "rm.freyja-v1"  # the part of the tree every tool shows and counts by default; the root above it is the whole project (memo 141)
 LIVE_ORDER = ("done", "in_progress", "active", "ready", "expandable", "blocked", "not_started", "unknown")  # print order of counts
 
 
@@ -30,8 +31,19 @@ class NodeState:
     uncleared: list
 
 
+@dataclass
+class Tally:
+    """The counts and the frontier over one part of the tree. Superseded nodes are counted apart."""
+    node_count: int
+    superseded_count: int
+    counts: dict
+    frontier: list
+
+
 class Roadmap:
-    """Everything computed from one root: nodes, issues, derived states and the relations a viewer or a CLI needs."""
+    """Everything computed from one root: nodes, issues, derived states and the relations a viewer or a CLI needs. node_count, superseded_count,
+    counts and frontier cover the HOME node and everything below it; `whole` holds the same for the whole tree. A graph without a live HOME
+    node (a fixture) has home None, and both cover everything."""
 
     def __init__(self, root, graph, errors, warnings, states, vocabulary=None):
         self.root, self.graph = root, graph
@@ -39,12 +51,11 @@ class Roadmap:
         self.nodes = graph.nodes
         self.errors, self.warnings, self.states = errors, warnings, states
         live = [i for i in self.nodes if not self.nodes[i].superseded]
-        self.node_count = len(live)
-        self.superseded_count = len(self.nodes) - len(live)
-        self.counts = {}
-        for i in live:
-            self.counts[states[i].status] = self.counts.get(states[i].status, 0) + 1
-        self.frontier = sorted(i for i in live if states[i].status in ("ready", "expandable"))
+        self.home = HOME if HOME in live else None
+        self.whole = self._tally(self.nodes)
+        at_home = self.whole if self.home is None else self._tally([i for i in self.nodes if self.in_home(i)])
+        self.node_count, self.superseded_count = at_home.node_count, at_home.superseded_count
+        self.counts, self.frontier = at_home.counts, at_home.frontier
         self._effective = {i: graph.effective_blockers(i) for i in self.nodes}
         self._dependents = {i: [] for i in self.nodes}
         for i in live:
@@ -53,6 +64,17 @@ class Roadmap:
                     self._dependents[b].append(i)
         for v in self._dependents.values():
             v.sort()
+
+    def in_home(self, id) -> bool:
+        """Is the node HOME or below it? True for every node when the graph has no HOME."""
+        return self.home is None or id == self.home or self.home in self.graph.ancestors(id)
+
+    def _tally(self, ids) -> Tally:
+        live = [i for i in ids if not self.nodes[i].superseded]
+        counts = {}
+        for i in live:
+            counts[self.states[i].status] = counts.get(self.states[i].status, 0) + 1
+        return Tally(len(live), len(ids) - len(live), counts, sorted(i for i in live if self.states[i].status in ("ready", "expandable")))
 
     # accessors (ids in, plain values out)
     def status(self, id) -> str:
