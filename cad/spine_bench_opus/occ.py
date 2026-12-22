@@ -60,6 +60,17 @@ def solid(s):
     return cq.Solid.extrudeLinear(cq.Wire.assembleEdges(es), [], cq.Vector(*f["n"]) * (s["d"][1] - s["d"][0]))
 
 
+def minus(name, body, tools):
+    """Cut one tool at a time, and say so when the kernel leaves a tool uncut (it does that silently)."""
+    for t in tools:
+        want = body.Volume() - body.intersect(t).Volume()
+        got = body.cut(t)
+        if abs(got.Volume() - want) > 100:
+            print("BAD CUT", name, round(got.Volume() - want, 1), t.BoundingBox().center)
+        body = got
+    return body
+
+
 def build(part):
     body = None
     ops = part["ops"]
@@ -70,7 +81,7 @@ def build(part):
         while op in ("join", "cut") and i + 1 < len(ops) and ops[i + 1][0] == op:
             i += 1
             run.append(solid(ops[i][1]))
-        body = run[0] if op == "new" else body.fuse(*run) if op == "join" else body.cut(*run) if op == "cut" else body.intersect(run[0])
+        body = run[0] if op == "new" else body.fuse(*run) if op == "join" else minus(part["name"], body, run) if op == "cut" else body.intersect(run[0])
         i += 1
     return body
 

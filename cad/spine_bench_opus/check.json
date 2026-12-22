@@ -1,0 +1,120 @@
+{
+ "neutral": [],
+ "[-1.96, -4.3, 0]": [
+  [
+   "spinous pad L4",
+   "spinous pad L5",
+   3.29
+  ]
+ ],
+ "[-1.96, 0, 0]": [],
+ "[-1.96, 4.3, 0]": [
+  [
+   "spinous pad L4",
+   "spinous pad L5",
+   3.29
+  ]
+ ],
+ "[0, -4.3, 0]": [],
+ "[0, 0, 0]": [],
+ "[0, 4.3, 0]": [],
+ "[4.25, -4.3, 0]": [],
+ "[4.25, 0, 0]": [],
+ "[4.25, 4.3, 0]": [],
+ "[8.5, -4.3, 0]": [],
+ "[8.5, 0, 0]": [],
+ "[8.5, 4.3, 0]": [],
+ "[12.74, -4.3, 0]": [],
+ "[12.74, 0, 0]": [],
+ "[12.74, 4.3, 0]": [],
+ "[-1.96, 0, -0.12]": [],
+ "[-1.96, 0, 0.12]": [],
+ "[0, 0, -0.12]": [],
+ "[0, 0, 0.12]": [],
+ "[6.37, 0, -0.12]": [],
+ "[6.37, 0, 0.12]": [],
+ "[12.74, 0, -0.12]": [],
+ "[12.74, 0, 0.12]": [],
+ "gaps_mm": {
+  "facet pad right L4|facet face right L5": {
+   "neutral": 0.081,
+   "forward": 0.081,
+   "side right": 0.082,
+   "side left": 0.084,
+   "back": 0.081,
+   "back + side": 0.082
+  },
+  "facet pad left L4|facet face left L5": {
+   "neutral": 0.083,
+   "forward": 0.083,
+   "side right": 0.089,
+   "side left": 0.081,
+   "back": 0.083,
+   "back + side": 0.089
+  },
+  "spinous pad L4|spinous pad L5": {
+   "neutral": 1.191,
+   "forward": 9.335,
+   "side right": 1.04,
+   "side left": 1.04,
+   "back": 0.0,
+   "back + side": 0.0
+  },
+  "spinous pad L4|L5 vertebra": {
+   "neutral": 1.7,
+   "forward": 1.7,
+   "side right": 0.447,
+   "side left": 0.447,
+   "back": 1.7,
+   "back + side": 0.447
+  },
+  "L4 blade|L5 vertebra": {
+   "neutral": 1.7,
+   "forward": 1.7,
+   "side right": 0.538,
+   "side left": 0.533,
+   "back": 1.7,
+   "back + side": 0.518
+  },
+  "L4 blade|bush back_R L5 mouth": {
+   "neutral": 1.7,
+   "forward": 1.7,
+   "side right": 1.977,
+   "side left": 1.243,
+   "back": 1.7,
+   "back + side": 1.862
+  },
+  "L4 blade|bush back_L L5 mouth": {
+   "neutral": 1.7,
+   "forward": 1.7,
+   "side right": 1.275,
+   "side left": 1.975,
+   "back": 1.7,
+   "back + side": 1.408
+  },
+  "dome plate|cup plate": {
+   "neutral": 0.205,
+   "forward": 0.206,
+   "side right": 0.204,
+   "side left": 0.204,
+   "back": 0.189,
+   "back + side": 0.189
+  },
+  "L4 vertebra|L5 vertebra": {
+   "neutral": 1.093,
+   "forward": 2.2,
+   "side right": 0.941,
+   "side left": 0.901,
+   "back": 1.094,
+   "back + side": 0.69
+  },
+  "L4 blade|L5 arch plate": {
+   "neutral": 4.68,
+   "forward": 15.462,
+   "side right": 4.205,
+   "side left": 4.205,
+   "back": 2.459,
+   "back + side": 1.984
+  }
+ }
+}

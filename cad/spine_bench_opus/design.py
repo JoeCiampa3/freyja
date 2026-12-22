@@ -132,6 +132,7 @@ CUP_AX, Y = PV["cup_axis"], [0.0, 1.0, 0.0]
 TN = ("back_L", "back_R", "front_L", "front_R", "side_L", "side_R")
 
 # ------------------------------------------------------------------------------------------------------------------------- choices made here
+RIM_DROP = 1.5                    # the metal rim stops this far below the cup's mouth: level with it the dome would clear the metal by 0.05 mm
 DR = 0.05                         # cup radius over dome radius, the middle of 0 to 0.11
 PL_X, PL_Z, PL_R = 14.5, 20.5, 6  # end plate half depth, half width, corner radius
 FIT = 0.15                        # print pocket clearance a side
@@ -190,7 +191,7 @@ def plate(name, seat, group, moves, colour, screws, dowels, dome=False, cup=Fals
     if dome:
         p.add(ball([0, 0, 0], R_P)).cut(half([0, 9.25, 0], Y), half([0, -PV["bore_edge_below_centre"], 0], [0, -1, 0]))
     if cup:
-        rim = add([0, 0, 0], CUP_AX, -math.sqrt(R_P ** 2 - PV["r_rim"] ** 2) - 0.3)
+        rim = add([0, 0, 0], CUP_AX, -math.sqrt(R_P ** 2 - PV["r_rim"] ** 2) - RIM_DROP)
         p.add(cyl([0, -CUP_BOT - 1, 0], [0, 2, 0], SEAT_OD / 2)).cut(half(rim, CUP_AX), cyl([0, -CUP_BOT, 0], [0, 6, 0], R_P))
     p.cut(seat.hole(0, 0, BORE / 2, -30, 30))
     for x, z in screws:
@@ -238,9 +239,17 @@ def tubes(part, a, b):
             inward = [-1, 0, 0] if t.startswith("front") else [0, 0, -1 if p[2] > 0 else 1]
             f = frame(p, inward, d)
             bosses.append(prism(f, [(0, -5.0), (13, -5.0), (13, 5.0), (0, 5.0)], 1.0, n - 1.0))
-        bores += [cyl_at(p, d, 3.05, -5, n + 5), cyl_at(p, d, 3.95, -5, 5.0), cyl_at(p, d, 3.95, n - 5.0, n + 5)]
+        bores += [cyl_at(p, d, 3.05, -5, n + 5), cyl_at(p, d, 3.95, -5, 5.0), cyl_at(p, d, 3.95, n - 5.0, n + 5), cyl_at(p, d, 6.15, -14, 1.0),
+                  cyl_at(p, d, 6.15, n - 1.0, n + 14)]
     part.add(*bosses)
     return bores
+
+
+def tube_hole(a, b):
+    """The centre tube's clearance hole, run out into both plate pockets."""
+    p, q = PLT[a]["tube_face_centre"], PLT[b]["tube_face_centre"]
+    d = unit(add(q, p, -1))
+    return cyl(add(p, d, -8.0), add(q, d, 8.0), 8.1)
 
 
 def pockets(seat, screws, dowels, out):
@@ -254,7 +263,7 @@ TOP4 = add(S4U.c, S4U.out, 9.50)                       # L4's top bone face, the
 v4 = Part("L4 vertebra", "vertebrae", M_PETG, True, PETG4, loft([(0, body_section(18.8, -17.3, 25.6)), (17, body_section(17.4, -16.0, 24.0)),
                                                                  (40, body_section(18.4, -16.6, 25.4))]))
 v4.cut(half([0, 4.25, 0], [0, -1, 0]), half(TOP4, S4U.out))
-PIL4 = [(-10, 28.5), (-28, 27.0), (-33.5, 21.5), (-33.5, 9.0), (-42.2, 5.5), (-42.2, -6.5), (-28.2, -6.5), (-26.5, 3.5), (-20, 7.5), (-10, 7.5)]
+PIL4 = [(-10, 28.5), (-28, 27.0), (-33.5, 21.5), (-33.5, 9.0), (-42.2, 5.5), (-42.2, -6.0), (-28.2, -6.0), (-26.5, 3.5), (-20, 7.5), (-10, 7.5)]
 for s in (1, -1):
     z0, z1 = sorted((s * 11.0, s * 24.0))
     v4.add(prism(SAG, PIL4, z0, z1, [0, 6, 4, 4, 3, 2, 2, 4, 4, 0]))
@@ -276,15 +285,16 @@ BLADE_BOLTS = [(-39.2, 11.0), (-57.0, 13.2)]
 
 def grown(g):
     """The blade's slot in the print: everything above the lamina's underside, g wider all round."""
-    return prism(SAG, [(-35.5 + g, 17 + g), (-55, 17 + g), (-70, 17 + g), (-70, 9.6 - g), (-51.6 - g, 9.6 - g), (-51.6 - g, -30), (XF + g, -30), (-35.5 + g, -4)],
+    return prism(SAG, [(-35.5 + g, 17 + g), (-55, 17 + g), (-70, 17 + g), (-70, 9.6 - g), (-51.6 - g, 9.6 - g), (-51.6 - g, -30), (XF + 3 * g, -30), (XF + 3 * g, Y_BL), (-35.5 + g, -4 - g)],
                  -BLADE - g, BLADE + g)
 
 
 v4.cut(grown(FIT / 2 + 0.03), *bores4, *pockets(S4L, SCREW_A, DOWEL_A, 10), *pockets(S4U, SCREW_B, DOWEL_B, 30))
-v4.cut(cyl(PLT["l4_lower"]["tube_face_centre"], PLT["l4_upper"]["tube_face_centre"], 8.1))
+v4.cut(tube_hole("l4_lower", "l4_upper"), prism(S4U.fr, [(-PL_X - FIT, -PL_Z - FIT), (PL_X + FIT, -PL_Z - FIT), (PL_X + FIT, PL_Z + FIT), (-PL_X - FIT, PL_Z + FIT)], 0, 30, 1.0))
+v4.cut(*[S4U.hole(x, z, 4.9, 6.5, 30) for x, z in FIX_M5])
 for x, y in BLADE_BOLTS:
     v4.cut(cyl([x, y, -30], [x, y, 30], 2.6), cyl([x, y, 10], [x, y, 30], 4.7), cyl([x, y, -30], [x, y, -10], 4.7))
-blade = Part("L4 blade", "stops", M_ALU, True, ALU2, prism(SAG, BL, -BLADE, BLADE, [2, 6, 1, 1, 2, 1.5, 1, 1, 2, 0, 0, 0]))
+blade = Part("L4 blade", "stops", M_ALU, True, ALU2, prism(SAG, BL, -BLADE, BLADE, [2, 6, 1, 1, 0, 1.5, 1, 1, 2, 0, 0, 0]))
 blade.add(prism(SAG, [(-66.4, FLEX_U[1]), (-56.6, FLEX_U[1]), (-56.6, FLEX_U[1] - HEAD_T), (-66.4, FLEX_U[1] - HEAD_T)], -7, 7, 1.0))
 blade.cut(*[cyl([x, y, -10], [x, y, 10], 2.6) for x, y in BLADE_BOLTS])
 
@@ -292,20 +302,20 @@ v5 = Part("L5 vertebra", "vertebrae", M_PETG, False, PETG5, loft([(-45, body_sec
                                                                   (0, body_section(19.2, -17.4, 26.2))]))
 v5.cut(half([0, -4.25, 0], Y), half(S5L.c, S5L.out))
 Y_UP = Y_L5PAD - 4.0                                   # the arch plate's top: pad 2 on a 2 mm shim
-WING = {1: [(-8, 20), (-12, 36), (-20, 49), (-20.3, 60.4), (-32.9, 60.4), (-39, 47), (-43, 37), (-43, 20)],
-        -1: [(-8, -20), (-14, -36), (-25.8, -47), (-26.2, -57.5), (-38.8, -57.5), (-42.5, -46), (-43, -37), (-43, -20)]}
+WING = {1: [(-8, 26.2), (-12, 36), (-20, 49), (-20.3, 60.4), (-32.9, 60.4), (-39, 47), (-43, 37), (-43, 26.2)],
+        -1: [(-8, -26.2), (-14, -36), (-25.8, -47), (-26.2, -57.5), (-38.8, -57.5), (-42.5, -46), (-43, -37), (-43, -26.2)]}
 for s in (1, -1):
     z0, z1 = sorted((s * 11.0, s * 28.0))
-    v5.add(prism(SAG, [(-10, -9.6), (-43, -9.6), (-43, Y_UP), (-10, Y_UP)], z0, z1, [0, 2, 0, 0]))
-    v5.add(plan(WING[s], ST["side_straps"]["right"]["lower_anchor"][1], -4.0, [0, 8, 5, 5, 5, 6, 3, 0]))
+    v5.add(prism(SAG, [(-10, -10.0), (-43, -10.0), (-43, Y_UP), (-10, Y_UP)], z0, z1, [0, 2, 0, 0]))
+    v5.add(plan(WING[s], ST["side_straps"]["right"]["lower_anchor"][1], -4.25, [0, 8, 5, 5, 5, 6, 3, 0]))
     z0, z1 = sorted((s * 26.2, s * 35.0))
     v5.add(prism(SAG, [(-42.5, 8.5), (-27.5, 8.5), (-23.0, -10), (-23.0, Y_UP), (-42.5, Y_UP)], z0, z1, [4, 4, 5, 2, 2]))
-    v5.add(plan([(-33.8, s * 8), (-33.8, s * 20), (-42, s * 22), (-54.2, s * 14), (-54.6, s * 7.5), (-51, s * SLOT), (-37, s * SLOT)], Y_UP, -8.0,
+    v5.add(plan([(-33.8, s * 8), (-33.8, s * 20), (-42, s * 22), (-54.2, s * 14), (-54.6, s * 7.5), (-51, s * SLOT), (-37, s * SLOT)], Y_UP, -9.8,
                 [2, 0, 4, 4, 2, 1, 2]))
 bores5 = tubes(v5, "l5_mouth", "l5_bottom_mouth")
 ARCH_M5 = [(-24.0, -17.5), (-24.0, 17.5), (-37.0, -17.5), (-37.0, 17.5)]
 v5.cut(prism(SAG, [(-34, 20), (-70, 20), (-70, Y_UP), (-34, Y_UP)], -SLOT, SLOT), *bores5, *pockets(S5U, SCREW_A, DOWEL_A, 30), *pockets(S5L, SCREW_B, DOWEL_B, 10),
-       cyl(PLT["l5_upper"]["tube_face_centre"], PLT["l5_lower"]["tube_face_centre"], 8.1), *[cyl([x, Y_UP - 1, z], [x, Y_UP + 10, z], 3.2) for x, z in ARCH_M5])
+       tube_hole("l5_upper", "l5_lower"), *[cyl([x, Y_UP - 1, z], [x, Y_UP + 10, z], 3.2) for x, z in ARCH_M5])
 v5.cut(plan([(-18.9, 26), (-70, 26), (-70, -26), (-18.9, -26)], -60, Y_UP))
 
 # the arch plate: 6061, one piece under L5's arch. Seats the back tendons, the spinous pad and the flexion strap
@@ -314,7 +324,7 @@ arch = [*half_arch, *mir(half_arch)[::-1], (-31, -11), (-34, -6), (-34, 6), (-31
 ap = Part("L5 arch plate", "stops", M_ALU, False, ALU2, plan(arch, FLEX_L[1], Y_UP, [2, 4, 8, 5, 4, 3, 3, 4, 5, 8, 4, 2, 3, 3, 3, 3]))
 for t in ("back_L", "back_R"):
     p, d = TEN["paths"][t]["l5_bottom_mouth"], TEN["paths"][t]["l5_tube_dir"]
-    ap.cut(cyl_at(p, d, 2.6, -3, 20), cyl_at([p[0], 0, p[2]], [0, -1, 0], 5.8, -(FLEX_L[1] + 5.2), 60))
+    ap.cut(cyl_at(p, d, 6.3, -2.0, 0.3), cyl_at(p, d, 2.6, -3, 20), cyl_at([p[0], 0, p[2]], [0, -1, 0], 5.8, -(FLEX_L[1] + 5.2), 60))
 ap.cut(*[cyl([x, -60, z], [x, 0, z], 2.6) for x, z in ARCH_M5], *[cyl([x, -60, z], [x, FLEX_L[1] + 5.0, z], 4.6) for x, z in ARCH_M5])
 v5.cut(*[cyl_at(TEN["paths"][t]["l5_bottom_mouth"], TEN["paths"][t]["l5_tube_dir"], 6.2, -1.0, 6) for t in ("back_L", "back_R")])
 
@@ -322,7 +332,10 @@ v5.cut(*[cyl_at(TEN["paths"][t]["l5_bottom_mouth"], TEN["paths"][t]["l5_tube_dir
 xs = ST["spinous"]["centre"][0]
 rect = lambda a, b: [(xs - a, -b), (xs + a, -b), (xs + a, b), (xs - a, b)]                                # noqa: E731
 Part("spinous pad L4", "stops", M_UH, True, UH, plan(rect(PAD_AP / 2, BLADE), Y_L4PAD, Y_L4PAD + 2, 1))
-Part("spinous pad L5", "stops", M_UH, False, UH, plan(rect(PAD_AP / 2, BLADE), Y_L5PAD - 2, Y_L5PAD, 1))
+# L5's pad is faced to the angle L4's pad has at the back stop, so they meet flat. Parallel at neutral they would meet at the rear edge, 0.3 deg early
+BK = math.radians(ST["ranges_deg"]["back"])
+turn = lambda x, y: [x * math.cos(BK) - y * math.sin(BK), x * math.sin(BK) + y * math.cos(BK), 0.0]       # noqa: E731
+Part("spinous pad L5", "stops", M_UH, False, UH, plan(rect(PAD_AP / 2, BLADE), Y_L5PAD - 2, Y_L5PAD + 2, 1)).cut(half(turn(xs, Y_L4PAD), turn(0, 1)))
 Part("spinous shim L5", "stops", M_ALU, False, ALU, plan(rect(PAD_AP / 2, BLADE), Y_L5PAD - 4, Y_L5PAD - 2, 1))
 
 
@@ -357,7 +370,7 @@ GAP = math.radians(L["facets"]["play_deg"]) * abs(FACET_X)
 sq = lambda a, y0, y1: [(FACET_X - a, y0), (FACET_X + a, y0), (FACET_X + a, y1), (FACET_X - a, y1)]         # noqa: E731
 for s, tag in ((1, "right"), (-1, "left")):
     span = lambda a, b: sorted((s * a, s * b))                                                             # noqa: E731
-    Part(f"facet pad {tag} L4", "stops", M_PET, True, PET, prism(SAG, sq(7, -6, 6), *span(23.0, 26.0), 1)).keep(
+    Part(f"facet pad {tag} L4", "stops", M_PET, True, PET, prism(SAG, sq(7, -5.4, 6), *span(23.0, 26.0), 1)).keep(
         cyl([FACET_X - 20, 0, 0], [FACET_X + 20, 0, 0], FACET_Z)).cut(cyl([FACET_X, 0, s * 20], [FACET_X, 0, s * 24.2], 1.25))
     v4.cut(prism(SAG, sq(7.1, -6.6, 6.1), *span(23.0, 40.0), 1), cyl([FACET_X, 0, s * 8], [FACET_X, 0, s * 30], 1.7), cyl([FACET_X, 0, s * 5], [FACET_X, 0, s * 17], 3.1))
     zf = FACET_Z + GAP
@@ -421,8 +434,8 @@ tower.cut(half([0, DECK_Y, 0], Y))
 box = lambda x0, x1, y0, y1, z0, z1, r=0: prism(SAG, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0, z1, r)   # noqa: E731
 tower.cut(box(-40, 45, 32, 97, 12, 30, 3), box(-40, 45, 32, 97, -30, -12, 3), cyl(S4U.c, [xd, DECK_Y + 1, S4U.c[2]], 4.7), cyl_at(S4U.c, S4U.out, 9.0, -1, 3.0))
 for x, z in FIX_M5:
-    tower.cut(S4U.hole(x, z, 2.7, -1, 20))
-LEV = [(xd + a, b) for a in (-14.5, 14.5) for b in (-14.5, 14.5)]
+    tower.cut(S4U.hole(x, z, 2.7, -1, 20), S4U.hole(x, z, 4.65, 7.0, 15))
+LEV = [(xd + a, b) for a in (-15, 15) for b in (-15, 15)]
 tower.cut(*[cyl([x, DECK_Y - 12.5, z], [x, DECK_Y + 1, z], 2.1) for x, z in LEV])
 
 LX = L["fixture"]["lever_arm"]
@@ -440,9 +453,9 @@ riser = Part("riser", "fixture", M_ALU, False, ALU, ibeam(S5L, [
     ("w", xr - 31, yf + 10), ("w", xr - 7.5, yf + 10), ("s", -7.4, 7), ("s", -14, 7)], [0, 0, 1, 4, 5, 2, 0, 0, 2, 5, 4, 1]))
 riser.cut(half([0, yf, 0], [0, -1, 0]), prism(S5L.fr, [(-30, -11), (30, -11), (30, 11), (-30, 11)], 7.0, 29.0, 4.0), cyl_at(S5L.c, S5L.out, 10.6, -1, 8))
 for x, z in FIX_M5:
-    riser.cut(S5L.hole(x, z, 2.7, -1, 12))
+    riser.cut(S5L.hole(x, z, 2.7, -1, 12), S5L.hole(x, z, 4.65, 7.0, 15))
 FOOT = [(xr + a, b) for a in (-22, 22) for b in (-13, 13)]
-riser.cut(*[cyl([x, yf - 1, z], [x, yf + 20, z], 3.3) for x, z in FOOT])
+riser.cut(*[cyl([x, yf - 1, z], [x, yf + 20, z], 3.3) for x, z in FOOT], *[cyl([x, yf + 10, z], [x, yf + 24, z], 5.4) for x, z in FOOT])
 base = Part("base plate", "fixture", M_ALU, False, ALU2, plan([(-95, -65), (105, -65), (105, 65), (-95, 65)], yf - 12, yf, 12))
 base.cut(*[cyl([x, yf - 13, z], [x, yf + 1, z], 2.55) for x, z in FOOT], *[cyl([x, yf - 13, z], [x, yf + 1, z], 4.5) for x in (-83, 93) for z in (-53, 53)])
 
