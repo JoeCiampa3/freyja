@@ -1,0 +1,61 @@
+{
+ "copies": {
+  "maker/bearings.md": {
+   "sha256": "199e1b727d19c68530f87dea51ebc1add45a77c0722ab50b7fe3e0a24acce601",
+   "source": "data/maker-extracts/spine-r4/bearings.md"
+  },
+  "maker/cable.md": {
+   "sha256": "d53f87addc792cfb4dffd66e243e3f21153880784c656e737437ce145bcb8410",
+   "source": "data/maker-extracts/spine-r4/cable.md"
+  },
+  "maker/shaft.md": {
+   "sha256": "99b9eb7218efedce2fff48246c44a54f11132391092eb8c7eb95c8ed9645a205",
+   "source": "data/maker-extracts/spine-r4/shaft.md"
+  },
+  "r2/inputs/spine_articulation.json": {
+   "sha256": "6f1980fe33552b45a7ffcca6c582d1db85b638f9ea71121c4d288391542b796d",
+   "source": "experiments/dg-007-spine-column-r3/package/r2/inputs/spine_articulation.json"
+  },
+  "r2/package/data/levels.json": {
+   "sha256": "1d8bec0d03f29740fc9daf72ab43f87988ec4da5f4e3e4b2bee96e111e2e66a2",
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json"
+  },
+  "r2/package/data/targets.json": {
+   "sha256": "9f2320c30a53f8aab3efe6fae96569cc6cb37395c8af70e0950afbbd0296462c",
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json"
+  },
+  "r2/package/scripts/spinelib.py": {
+   "sha256": "91eca8b0c39bfbb1fd5a245030739b020314a87917b2a9fe9110441e63ae3090",
+   "source": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py"
+  },
+  "r3/lead_column.json": {
+   "sha256": "b41e36e56b590e1719b2b127631ce396b44bef45fcfb6d93ae73f451e4408845",
+   "source": "experiments/dg-007-spine-column-r3/package/data/lead_column.json"
+  },
+  "sim/spine_articulation.json": {
+   "sha256": "36c044d65d821784e6e6ba5e1e46d3839e831c1522174f89c702ffd23e17d88a",
+   "source": "sim/benchmarks/spine_articulation.json"
+  },
+  "sim/spine_gait_signed.json": {
+   "sha256": "bfde7ba1432f7b0cc89a5d564d84c092011b12c8280de9860a4183c1e6d43a20",
+   "source": "sim/benchmarks/spine_gait_signed.json"
+  }
+ },
+ "extracts": {
+  "r3/levers.json": {
+   "sha256": "8bc1ab07ab4bdd8d2fccac9bff484c40f389752477f378794994da33292fb593",
+   "source": "experiments/dg-007-spine-column-r3/package/data/detail.json",
+   "source_sha256": "15ba22df375e1e79c60e636ca15f1afe5cdf5a72f7b443dea423ca3077cafcbf"
+  },
+  "r3/twist_drive.json": {
+   "sha256": "c710804372fe9cda18058a6667a68b7b90548a472bfc351a38a7743a6b8c9add",
+   "source": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json",
+   "source_sha256": "fec6317be4322dd5fe8e28c92d95413d32a0bce2f61483d7f7b5345316423a92"
+  },
+  "r3/twist_t89.json": {
+   "sha256": "4771a2010796e8e089416d894b9e99ed4a8eaf45b76088864c1519591afec36a",
+   "source": "experiments/dg-007-spine-column-r3/package/data/twist_design.json",
+   "source_sha256": "0498c0736c93ac4917a6f6e7a297b44d039191fb752b5c9b179af1c7399afbbc"
+  }
+ }
+}

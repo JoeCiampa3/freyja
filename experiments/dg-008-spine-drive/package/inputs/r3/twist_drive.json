@@ -1,0 +1,81 @@
+{
+ "drive": {
+  "angle_each_way_deg": 30.9,
+  "factor_applied": 1.5,
+  "factor_note": "about the joint axis. The ticket puts its 1.5 factor on bends only; this package also applies it to twist for the drive, bearing, shaft and stop sizing [design]. Unfactored is the record 0049 value; factored = x1.5.",
+  "factored_torque_nm": 43.9672,
+  "radius_force_table": [
+   {
+    "radius_mm": 15,
+    "tangential_force_n": 2931.1496
+   },
+   {
+    "radius_mm": 20,
+    "tangential_force_n": 2198.3622
+   },
+   {
+    "radius_mm": 25,
+    "tangential_force_n": 1758.6898
+   },
+   {
+    "radius_mm": 30,
+    "tangential_force_n": 1465.5748
+   },
+   {
+    "radius_mm": 40,
+    "tangential_force_n": 1099.1811
+   },
+   {
+    "radius_mm": 50,
+    "tangential_force_n": 879.3449
+   }
+  ],
+  "reaction_path": "actuator body on the upper piece (block) -> gear, pulley or lever -> shaft top or the lower piece's flange -> shaft clamp in the lower piece -> the column below (anti-twist) -> pelvis",
+  "room": {
+   "lower_flange": {
+    "body_wall_radius_mm": {
+     "back": 15.5,
+     "front": 12.75,
+     "left": 14.25,
+     "right": 13.5
+    },
+    "outline_radius_mm": {
+     "back": 15.5,
+     "front": 12.75,
+     "left": 14.25,
+     "right": 13.5
+    },
+    "s_mm": [
+     -6.5,
+     -5.5
+    ]
+   },
+   "shaft_top": {
+    "body_wall_radius_mm": {
+     "back": 7.75,
+     "front": 11.5,
+     "left": 14.75,
+     "right": 10.75
+    },
+    "outline_radius_mm": {
+     "back": 12.75,
+     "front": 11.5,
+     "left": 14.75,
+     "right": 10.75
+    },
+    "s_mm": [
+     56.5,
+     64.5
+    ]
+   }
+  },
+  "stop": "a lug on a collar clamped to the shaft top (lower piece) against two faces milled in the housing sleeve (upper piece), at 25 mm, with UHMW or urethane pads",
+  "stop_deg": 32.9,
+  "stop_force_n": 1758.6898,
+  "stop_radius_mm": 25.0,
+  "ticket_tj_ax_factored_nm": 25.539,
+  "ticket_tj_ax_unfactored_nm": 17.026,
+  "unfactored_torque_nm": 29.3115,
+  "walking_torque_p95_nm": 2.28
+ }
+}

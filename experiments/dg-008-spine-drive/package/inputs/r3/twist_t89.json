@@ -1,0 +1,38 @@
+{
+ "axis_dir": [
+  -0.204,
+  0.9788,
+  0.02
+ ],
+ "axis_point_mm": [
+  1.4091,
+  1261.8481,
+  -1.3522
+ ],
+ "loads": {
+  "axial_compression_n": 292.6903,
+  "axial_tension_n": 32.1042,
+  "bend_resultant_nm": 90.8384,
+  "extension_nm": 21.6683,
+  "flexion_nm": 90.8383,
+  "shear_n": 360.6238,
+  "side_nm": 47.4243,
+  "twist_about_trunk_axis_nm": 32.7388,
+  "twist_about_vertical_nm": 8.4772,
+  "twist_nm": 43.9672
+ },
+ "loads_unfactored": {
+  "axial_compression_n": 195.1269,
+  "axial_tension_n": 21.4028,
+  "bend_resultant_nm": 60.5589,
+  "extension_nm": -14.4455,
+  "flexion_nm": 60.5589,
+  "shear_n": 240.4159,
+  "side_nm": 31.6162,
+  "twist_about_trunk_axis_nm": -21.8258,
+  "twist_about_vertical_nm": 5.6515,
+  "twist_nm": 29.3115
+ },
+ "range_each_way_deg": 30.9,
+ "stop_deg": 32.9
+}

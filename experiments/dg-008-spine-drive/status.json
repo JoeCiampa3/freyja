@@ -1,0 +1,88 @@
+{
+ "schema": "agent-status/1",
+ "goal": "dg-008-spine-drive",
+ "title": "How each spine axis gets its drive, and how far away its motor may sit",
+ "phase": "p2-execute",
+ "placement": "cloud",
+ "models": {
+  "daedalus": "fable",
+  "athena": "sonnet"
+ },
+ "approaches": [
+  {
+   "id": "A1",
+   "title": "Lever-matched sector shaft under S1",
+   "idea": "Bend shafts under the L5/S1 seat with sector radii equal to the L5/S1 levers; tendons drop straight on.",
+   "state": "running",
+   "why": "",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-008-spine-drive/proposal.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "25 d sector shaft",
+   "idea": "The same shaft with sectors at the cable maker's bend rule (50 and 87.7 mm).",
+   "state": "running",
+   "why": "",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-008-spine-drive/proposal.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Rocker with pinned tendon ends",
+   "idea": "No cable bent on the shaft; fallback if A1 fails cable life.",
+   "state": "running",
+   "why": "",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-008-spine-drive/proposal.md"
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Open cable pair over idlers",
+   "idea": "Motor drum to an input sector on the axis shaft, preloaded pair.",
+   "state": "running",
+   "why": "",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-008-spine-drive/proposal.md"
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "Bowden pair",
+   "idea": "Sheathed preloaded pair, memo 94b's map.",
+   "state": "running",
+   "why": "",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-008-spine-drive/proposal.md"
+   ]
+  },
+  {
+   "id": "T1",
+   "title": "Twist sector from a chest motor",
+   "idea": "Cable or gear sector on the T8/9 joint, motor in the rigid block.",
+   "state": "running",
+   "why": "",
+   "athena": "untested",
+   "links": [
+    "experiments/dg-008-spine-drive/proposal.md"
+   ]
+  }
+ ],
+ "findings": [
+  "P1: the drive pull that returns the column from a full bend is 3675 N forward and 3263 N side before the 1.5 factor (5292 and 4431 N with it); round 3's drive row covered holds on the stops only."
+ ],
+ "questions": [],
+ "rounds": 0,
+ "clock": {
+  "p1_minutes": 75
+ },
+ "updated_commit": "9a5d80ba82bc"
+}
