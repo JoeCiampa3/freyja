@@ -5,6 +5,7 @@ opened itself and marked; it refuses every other document, so Joe's "Freyja L45 
 """
 import json
 import math
+import os
 
 import adsk.core
 import adsk.fusion
@@ -342,7 +343,8 @@ def picture(path, eye, target, width=1600, height=1200):
     cam.isFitView = True
     vp.camera = cam
     vp.refresh()
-    return {"saved": bool(vp.saveAsImageFile(path, width, height)), "path": path}
+    vp.saveAsImageFile(path, width, height)                             # returns True even when it wrote nothing (Fusion 2706.1.14)
+    return {"saved": os.path.isfile(path), "path": path}
 
 
 def save(description):
