@@ -1,0 +1,726 @@
+{
+ "schema": "dg-008/sources/1",
+ "entries": {
+  "feyrer_set_a_warrington_8x19": {
+   "value": {
+    "b0": -2.064,
+    "b1": 1.588,
+    "b2": 8.056,
+    "b3": -2.577,
+    "fC": 0.905,
+    "predicts": "unclear: NA or N10",
+    "rope_class": "Warrington 8x19"
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L1",
+   "url": "https://digital.lib.washington.edu/researchworks/bitstreams/56475589-298c-4f02-9e10-62adc15af09c/download",
+   "note": "Feyrer constants, Warrington 8x19, applied to 7x19 IWRC 304 stainless of 0.61 and 1.19 mm (Miyasaka, UW PhD 2017). Failure definition unclear: the thesis names both NA and N10"
+  },
+  "feyrer_set_b_ws_8x36_na10": {
+   "value": {
+    "b0": 0.188,
+    "b1": 0.377,
+    "b2": 6.232,
+    "b3": -1.75,
+    "predicts": "NA10 discard cycles",
+    "rope_class": "Warrington-Seale 8x36 Lang lay"
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L2",
+   "url": "https://link.springer.com/content/pdf/10.1007/s11668-022-01465-y.pdf",
+   "note": "Feyrer constants, discard cycles with at most 10 % of ropes to be discarded at 95 % certainty"
+  },
+  "feyrer_formula": {
+   "value": "lg N = b0 + (b1 + b3 lg D/d)(lg S/d^2 - 0.4 lg R0/1770) + b2 lg D/d + lg fd + lg fL + lg fC",
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L3",
+   "url": "https://www.bibliothek.tu-chemnitz.de/ojs/index.php/innoTRAC/article/view/456/185",
+   "note": "Feyrer life formula"
+  },
+  "feyrer_validity": {
+   "value": "d >= 6; l >= 10 d; groove r = 0.53 d; well lubricated",
+   "unit": "mm",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L4",
+   "url": "https://www.ift.uni-stuttgart.de/forschung/img/feyrer/Update-Rope.pdf",
+   "note": "Validity limits in Feyrer errata"
+  },
+  "feyrer_small_rope_check": {
+   "value": "measured life longer than predicted in experiments 1, 2, 4",
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L5",
+   "url": "https://digital.lib.washington.edu/researchworks/bitstreams/56475589-298c-4f02-9e10-62adc15af09c/download",
+   "note": "Feyrer model against small 7x19 stainless, D/d 12.46 and 6.39, tension 10 to 35 N"
+  },
+  "mil_83420_endurance_type_i": {
+   "value": [
+    {
+     "size_in": "1/16",
+     "tension_lb": 5,
+     "reversals": 70000,
+     "strength_after_comp_b_lb": 288
+    },
+    {
+     "size_in": "3/32",
+     "tension_lb": 9,
+     "reversals": 70000,
+     "strength_after_comp_b_lb": 552
+    },
+    {
+     "size_in": "1/8",
+     "tension_lb": 18,
+     "reversals": 70000,
+     "strength_after_comp_b_lb": 1056
+    },
+    {
+     "size_in": "5/32",
+     "tension_lb": 24,
+     "reversals": 130000,
+     "strength_after_comp_b_lb": 1440
+    }
+   ],
+   "unit": "lb; reversals",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L6",
+   "url": "https://loosco.com/wp-content/uploads/MIL-DTL-83420.pdf",
+   "note": "MIL-DTL-83420 Type I (bare) endurance test. Load is about 1 % of break"
+  },
+  "mil_83420_endurance_type_ii": {
+   "value": {
+    "1/16": 200000,
+    "3/32": 200000,
+    "1/8": 200000,
+    "5/32": 500000
+   },
+   "unit": "reversals",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L7",
+   "url": "https://loosco.com/wp-content/uploads/MIL-DTL-83420.pdf",
+   "note": "MIL-DTL-83420 Type II (jacketed) endurance test"
+  },
+  "mil_83420_sheave_ratio": {
+   "value": {
+    "1/16": [
+     7.0,
+     9.5
+    ],
+    "3/32": [
+     7.0,
+     9.5
+    ],
+    "1/8": [
+     7.0,
+     9.5
+    ],
+    "5/32": [
+     9.5
+    ]
+   },
+   "unit": "D/d; in",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L8",
+   "url": "https://www.nicopress.com/media/documents/Technical%20Info/Nicopress_MIL-DTL-83420.pdf",
+   "note": "MIL test sheave. Which ratio is room temperature and which is -65 F is inferred (7.0 room), not read. D is taken as the groove root"
+  },
+  "mil_83420_stretch_max": {
+   "value": 1.5,
+   "unit": "%",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L9",
+   "url": "https://loosco.com/wp-content/uploads/MIL-DTL-83420.pdf",
+   "note": "Allowed stretch in the MIL test"
+  },
+  "min_sheave_ratio_7x19": {
+   "value": {
+    "loos": 24,
+    "s3i": 25,
+    "arl_ref13": 18,
+    "arl_ref12_at_20pct_load": 16
+   },
+   "unit": "D/d",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L10",
+   "url": "https://loosco.com/recommended-wire-rope-bend-radius/",
+   "note": "Minimum recommended sheave ratio for 7x19; the other values are L11 to L13"
+  },
+  "min_sheave_ratio_aircraft_controls": {
+   "value": {
+    "D_over_d": 20,
+    "tension_fraction_max": 0.07
+   },
+   "unit": "D/d",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L13",
+   "url": "https://apps.dtic.mil/sti/tr/pdf/AD0709960.pdf",
+   "note": "AID/DEV/92/68 endurance tests, carbon steel rope, construction not stated"
+  },
+  "battelle_cbos_6x19": {
+   "value": [
+    {
+     "D_over_d": 10,
+     "tension_fraction": 0.2,
+     "cycles": 19564
+    },
+    {
+     "D_over_d": 20,
+     "tension_fraction": 0.4,
+     "cycles": 38788
+    },
+    {
+     "D_over_d": 30,
+     "tension_fraction": 0.6,
+     "cycles": 24213
+    }
+   ],
+   "unit": "cycles to failure",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L14",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA001673.pdf",
+   "note": "Battelle 1974: 6x19 Warrington-Seale IWRC, improved plow steel, 12.7 mm. The nearest real high-load data found"
+  },
+  "battelle_cbos_6x37": {
+   "value": [
+    37266,
+    67627,
+    34621
+   ],
+   "unit": "cycles to failure",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L15",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA001673.pdf",
+   "note": "Battelle: 6x37 Warrington-Seale IWRC"
+  },
+  "stainless_2mm_iso2020": {
+   "value": "D/d 12, 31.3 N, 70,000: strength about 100 %; at 147 N \"greatly decreased\"; D/d 5: broke",
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L16",
+   "url": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100759078/ATD100000413/",
+   "note": "Horigome and Endo 2018, 2 mm ropes. Stainless2 fell to about 35 % at D/d 12. Which of 7x19 and 7x7 is Stainless1 was not established"
+  },
+  "relative_life_dd_20_to_24": {
+   "value": {
+    "at_20": 9,
+    "at_24": 14
+   },
+   "unit": "relative life",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L17",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA955305.pdf",
+   "note": "Life gain from D/d 20 to 24, Navy Wire-Rope Handbook I"
+  },
+  "rope_modulus_7x19_gpa": {
+   "value": {
+    "s3i": 47.5,
+    "ronstan": 97.1,
+    "ronstan_basis": "metallic area, inferred",
+    "ea_4mm_kn_computed": {
+     "s3i_nominal": 597,
+     "ronstan_metallic": 814
+    }
+   },
+   "unit": "GPa",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L18",
+   "url": "https://www.s3i.co.uk/wire-rope-technical.php",
+   "note": "Strand modulus. Taken on nominal area in dg-006, that gives EA about 597 kN at 4 mm; the page writes only \"cross-sectional area\""
+  },
+  "ronstan_4mm_break_lb": {
+   "value": 2117,
+   "unit": "lb",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L20",
+   "url": "https://www.ronstantensilearch.com/?p=2399",
+   "note": "Ronstan 4 mm 7x19 break (9.4 kN computed)"
+  },
+  "construction_stretch_steel_core": {
+   "value": {
+    "light": [
+     0.1,
+     0.25
+    ],
+    "moderate": [
+     0.25,
+     0.5
+    ],
+    "heavy": [
+     0.5,
+     1.0
+    ]
+   },
+   "unit": "%",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L21",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA955305.pdf",
+   "note": "Permanent constructional stretch of rope that is not pre-stretched"
+  },
+  "dyneema_cbos": {
+   "value": [
+    {
+     "D_over_d": 20,
+     "tension_fraction": 0.22,
+     "cycles": 4145,
+     "rope": "uncoated HPPE"
+    },
+    {
+     "D_over_d": 20,
+     "tension_fraction": 0.22,
+     "cycles": 18608,
+     "rope": "coated HPPE"
+    },
+    {
+     "D_over_d": 20,
+     "tension_fraction": 0.22,
+     "cycles": 23132,
+     "rope": "HPPE/PTFE"
+    },
+    {
+     "D_over_d": 20,
+     "tension_fraction": 0.22,
+     "cycles": 123591,
+     "rope": "HPPE/PTFE coated"
+    }
+   ],
+   "unit": "cycles to failure",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L23",
+   "url": "https://patents.google.com/patent/US7823496",
+   "note": "HPPE rope of about 20 mm (inferred), US7823496; fibre grade not confirmed. Not small cord"
+  },
+  "dyneema_cbos_2mm_light_load": {
+   "value": "D/d 12, 31.3 N, 70,000: over 90 % strength kept; D/d 3: over 40 % kept",
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L24",
+   "url": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100759078/ATD100000413/",
+   "note": "2 mm Dyneema at under 1 % of break"
+  },
+  "dyneema_cbos_robot": {
+   "value": 500000,
+   "unit": "cycles",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L25",
+   "url": "https://arxiv.org/pdf/1806.10632",
+   "note": "DM20 robot transmission. Its Table I gives D-to-d 1 to 2 for DM20 and 15 to 30 for stainless"
+  },
+  "dyneema_creep": {
+   "value": {
+    "sk75": 0.1,
+    "sk78": 0.033
+   },
+   "unit": "% per month",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L26",
+   "url": "https://www.samsonrope.com/docs/default-source/technical-bulletins/tb_understanding-creep_mar2012_web.pdf",
+   "note": "Samson creep bulletin. About 1.2 and 0.4 % per year (computed)"
+  },
+  "dyneema_creep_dm20": {
+   "value": "under 0.3 in 100 days at 70 C",
+   "unit": "%",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L27",
+   "url": "https://arxiv.org/pdf/1806.10632",
+   "note": "DM20 creep; load not captured"
+  },
+  "dyneema_ea": {
+   "value": {
+    "d_mm": 3,
+    "ea_kn": 317,
+    "basis": "computed from 0.70 % at 20 % of 11.1 kN",
+    "carried_from": "dg-006 materials.md"
+   },
+   "unit": "kN",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L28",
+   "url": "https://images.boatid.com/samson-rope/items/pdf/amsteel-blue-product-information.pdf",
+   "note": "AmSteel-Blue 3 mm secant EA = 0.2 x 11.1 / 0.0070. Carried from dg-006 materials.md, not re-read"
+  },
+  "dyneema_fibre_modulus_dm20": {
+   "value": 50,
+   "unit": "GPa",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L29",
+   "url": "https://arxiv.org/pdf/1806.10632",
+   "note": "DM20 stiffness as listed, not a braided cord EA"
+  },
+  "min_sheave_ratio_braided_hmpe": {
+   "value": 8,
+   "unit": "D/d",
+   "tag": "fetch-summary",
+   "source": "cable-life.md#L30",
+   "url": "https://manualzilla.com/doc/5865173/the-rope-user-s-manual",
+   "note": "Samson Rope User Manual, copy on Manualzilla"
+  },
+  "idler_friction_7x19_measured": {
+   "value": [
+    {
+     "D_over_d": 12.5,
+     "loss": 0.0128,
+     "c2_N": 0.0261
+    },
+    {
+     "D_over_d": 25.6,
+     "loss": 0.00416,
+     "c2_N": 0.0165
+    },
+    {
+     "D_over_d": 37.5,
+     "loss": 0.00239,
+     "c2_N": 0.0129
+    }
+   ],
+   "unit": "fraction of tension per pulley at about 85 deg wrap",
+   "tag": "fetch-summary",
+   "source": "friction.md#F1",
+   "url": "https://digital.lib.washington.edu/researchworks/bitstreams/56475589-298c-4f02-9e10-62adc15af09c/download",
+   "note": "0.61 mm 7x19 304 stainless on aluminium pulleys with rolling bearings, up to 33 N. Includes rope bending loss. D/d computed"
+  },
+  "idler_efficiency_ball_bearing": {
+   "value": {
+    "nominal": 0.98,
+    "worst": 0.979,
+    "worst_source": "friction.md#F4"
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F2",
+   "url": "https://www.thecrosbygroup.com/wp-content/uploads/catalog/2022/en-US/443.pdf",
+   "note": "Crosby line-pull ratio per sheave. Worst is F4 at D/d 10 (2.1 % loss); neither is an upper bound for a bad bearing or groove"
+  },
+  "sheave_efficiency_bronze_bushing": {
+   "value": 0.96,
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F3",
+   "url": "https://www.thecrosbygroup.com/wp-content/uploads/catalog/2022/en-US/443.pdf",
+   "note": "Plain bushed sheave"
+  },
+  "sheave_drive_force_vs_dd": {
+   "value": {
+    "10": 2.1,
+    "20": 0.8,
+    "30": 0.5
+   },
+   "unit": "% of rope tension",
+   "tag": "fetch-summary",
+   "source": "friction.md#F4",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA001673.pdf",
+   "note": "Force to drive rope over one sheave"
+  },
+  "bearing_equivalent_mu_7x19": {
+   "value": 0.0053,
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F5",
+   "url": "https://link.springer.com/article/10.1007/s11340-024-01097-3",
+   "note": "7x19 on a 24 mm sheave, under 500 N"
+  },
+  "bowden_mu_ptfe": {
+   "value": {
+    "low": 0.075,
+    "reported_other": 0.092,
+    "high": 0.1,
+    "note": "low is Dyneema on Teflon; bare steel on PTFE was not found"
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F6",
+   "url": "http://www.cs.cmu.edu/~cga/c/0273.pdf",
+   "note": "Teflon tube liner, braided Dyneema cable. 0.10 is implied by the 0.53 (computed)"
+  },
+  "bowden_mu_unlined": {
+   "value": {
+    "low": 0.147,
+    "high": 0.156
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F8",
+   "url": "https://engineering.purdue.edu/~byao/Papers/TRO_Modeling_2010.pdf",
+   "note": "Bare 7x19 in a close-wound stainless conduit, 1.29 mm bore"
+  },
+  "bowden_ptfe_efficiency_low_load": {
+   "value": "PTFE 71.0, failed at 40,183 cycles; polyimide-filled 73.5 to 74.0, 64.5 held to 525,000",
+   "unit": "%",
+   "tag": "fetch-summary",
+   "source": "friction.md#F9",
+   "url": "https://patents.google.com/patent/US6040384",
+   "note": "7x7 stainless cable, 1.57 mm, 5 lb dead weight"
+  },
+  "bowden_ptfe_efficiency_25lb": {
+   "value": "PTFE 82.0, failed at 39,700; 3 % polyimide in the 120 deg test 92.5, over 90 to 1,500,000",
+   "unit": "%",
+   "tag": "fetch-summary",
+   "source": "friction.md#F10",
+   "url": "https://patents.google.com/patent/US6040384",
+   "note": "Same patent, higher load"
+  },
+  "bowden_mu_hdpe_nylon_coated": {
+   "value": {
+    "dynamic": 0.21,
+    "static": 0.63
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F11",
+   "url": "https://par.nsf.gov/servlets/purl/10311509",
+   "note": "Nylon-coated cable in HDPE liner, values fitted to a model"
+  },
+  "bowden_mu_body_worn": {
+   "value": "0.10, 0.17, 0.19; bench efficiency 67.8 to 78.5 %",
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F12",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9352506",
+   "note": "Flexible exoskeleton Bowden; sheath material not stated"
+  },
+  "bowden_backlash": {
+   "value": "±3",
+   "unit": "mm",
+   "tag": "fetch-summary",
+   "source": "friction.md#F13",
+   "url": "https://www.mdpi.com/2072-666X/13/10/1674",
+   "note": "1 m cable, 90 deg bend, 2.5 mm bore. The same paper simulates with mu 0.5"
+  },
+  "bowden_efficiency_360deg": {
+   "value": {
+    "0": 96,
+    "360": 47
+   },
+   "unit": "%",
+   "tag": "fetch-summary",
+   "source": "friction.md#F14",
+   "url": "https://patents.google.com/patent/US10443646B2/en",
+   "note": "Patent description of a conventional Bowden cable"
+  },
+  "hmpe_friction": {
+   "value": [
+    0.05,
+    0.07
+   ],
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "friction.md#F15",
+   "url": "https://manualzilla.com/doc/5865173/the-rope-user-s-manual",
+   "note": "HMPE coefficient of friction; the counterface was not captured, so it is not a value for aluminium or steel"
+  },
+  "idler_pulleys_small": {
+   "value": [
+    {
+     "part": "MS20219-1",
+     "od_in": 1.312,
+     "groove_in": 1.0,
+     "bore_in": 0.25,
+     "limit_lb": 480
+    },
+    {
+     "part": "MS20219-2",
+     "od_in": 1.75,
+     "bore_in": 0.25,
+     "limit_lb": 480
+    },
+    {
+     "part": "MS20219-4",
+     "od_in": 2.625,
+     "bore_in": 0.25,
+     "limit_lb": 920
+    },
+    {
+     "part": "MS24566-1B",
+     "od_in": 1.25,
+     "bore_in": 0.19,
+     "limit_lb": 300
+    }
+   ],
+   "unit": "in (OD x bore); lb",
+   "tag": "fetch-summary",
+   "source": "parts.md#P1",
+   "url": "https://www.aircraftspruce.com/pdf/2025Individual/Cat25141.pdf",
+   "note": "Phenolic and MS24566 control pulleys. Part page gives the MS20219-1 groove as 1.000 in"
+  },
+  "idler_pulleys_large": {
+   "value": [
+    {
+     "part": "MS20220-1",
+     "od_in": 1.755,
+     "limit_lb": 500
+    },
+    {
+     "part": "MS20220-2",
+     "od_in": 3.005,
+     "limit_lb": 1680
+    },
+    {
+     "part": "MS20220-3",
+     "od_in": 4.255,
+     "limit_lb": 2500
+    }
+   ],
+   "unit": "in (OD); lb",
+   "tag": "fetch-summary",
+   "source": "parts.md#P2",
+   "url": "https://www.aircraftspruce.com/pdf/2025Individual/Cat25141.pdf",
+   "note": "Control pulleys for 3 to 5 mm rope"
+  },
+  "idler_price_ms20219_1": {
+   "value": 57.75,
+   "unit": "USD each",
+   "tag": "fetch-summary",
+   "source": "parts.md#P3",
+   "url": "https://www.aircraftspruce.com/catalog/pnpages/MS20219-1.php",
+   "note": "MS20219-1"
+  },
+  "swage_ball_ms20664": {
+   "value": {
+    "1/16": [
+     0.212,
+     0.2685
+    ],
+    "3/32": [
+     0.282,
+     0.384
+    ],
+    "1/8": [
+     0.35,
+     0.5
+    ],
+    "5/32": [
+     0.424,
+     0.616
+    ]
+   },
+   "unit": "in",
+   "tag": "fetch-summary",
+   "source": "parts.md#P4",
+   "url": "https://www.bergencable.com/wp-content/uploads/specs/wire_rope_cable/ms20664_single_shank_ball.pdf",
+   "note": "MS20664 single-shank ball; column meaning inferred"
+  },
+  "hub_torque_trantorque_oe": {
+   "value": {
+    "20mm": 315,
+    "25mm": 443
+   },
+   "unit": "N m",
+   "tag": "fetch-summary",
+   "source": "parts.md#P5",
+   "url": "https://fulltech.rs/files/webshop_docs/trantorque_oe_metric.pdf",
+   "note": "Trantorque OE metric, steel. Stainless finish carries a 0.3 multiplier, electroless nickel 0.6"
+  },
+  "hub_torque_trantorque_gt_25": {
+   "value": 390,
+   "unit": "N m",
+   "tag": "fetch-summary",
+   "source": "parts.md#P6",
+   "url": "https://uk.rs-online.com/p/locking-bushes/7542570",
+   "note": "Trantorque GT 25 mm"
+  },
+  "hub_torque_trantorque_gt_20": {
+   "value": 273,
+   "unit": "N m",
+   "tag": "fetch-summary",
+   "source": "parts.md#P7",
+   "url": "https://murdockindustrial.com/products/6202811UP-Fenner-Drives-Trantorque-GT-Steel-d-20mm",
+   "note": "Trantorque GT 20 mm"
+  },
+  "hub_torque_ruland_25_20": {
+   "value": 400,
+   "unit": "N m",
+   "tag": "fetch-summary",
+   "source": "parts.md#P8",
+   "url": "https://uk.rs-online.com/web/p/rigid-couplings/0605064",
+   "note": "Ruland rigid clamp coupling, 25 to 20 mm. The 303 stainless version is listed at 120 N m in the RS search title"
+  },
+  "swage_stud_m6_4mm": {
+   "value": {
+    "gbp": 3.83,
+    "length_mm": 110,
+    "break_kn": null
+   },
+   "unit": "mm",
+   "tag": "fetch-summary",
+   "source": "parts.md#P9",
+   "url": "https://www.s3i.co.uk/swage-stud-metric-thread.php",
+   "note": "S3i swage stud for 4 mm wire. M8 is GBP 3.94. No breaking load on the page"
+  },
+  "slip_clutch_mcmaster": {
+   "value": {
+    "single_nm": [
+     0,
+     102
+    ],
+    "double_nm": [
+     0,
+     203
+    ]
+   },
+   "unit": "ft lbf",
+   "tag": "fetch-summary",
+   "source": "parts.md#P10",
+   "url": "https://www.mcmaster.com/products/torque-limiters/shaft-diameter~20-mm/",
+   "note": "Torque-limiting shaft couplings, 0-102 and 0-203 N m (computed). The 25x25 parts are on the 25 mm page of the same site. No price"
+  },
+  "slip_clutch_tsubaki": {
+   "value": {
+    "TL250_2": [
+     14,
+     54
+    ],
+    "TL350_1": [
+     20,
+     74
+    ],
+    "TL350_2": [
+     34,
+     149
+    ],
+    "TL500_1": [
+     47,
+     210
+    ],
+    "TL500_2": [
+     88,
+     420
+    ]
+   },
+   "unit": "N m",
+   "tag": "fetch-summary",
+   "source": "parts.md#P11",
+   "url": "https://rodavigo.net/catalogos/TSUBAKI/02%20Ruedas%20libres%20y%20componentes%20mec%C3%A1nicos/04%20Limitadores%20de%20par.pdf",
+   "note": "Tsubaki friction torque limiters; the TL250 and TL350 ranges agree with the Tsubaki Europe catalogue"
+  },
+  "belt_5mgt_torque": {
+   "value": {
+    "24T_25mm_nm": 3.7,
+    "40T_25mm_nm": 7.2
+   },
+   "unit": "lb in",
+   "tag": "fetch-summary",
+   "source": "parts.md#P12",
+   "url": "https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf",
+   "note": "Gates GT3 5 mm rating. At 25 mm: 3.7 and 7.2 N m (computed). A continuous-life rating, not a peak"
+  },
+  "belt_backlash": {
+   "value": {
+    "mm": null,
+    "htd_vs_trapezoidal": 4
+   },
+   "unit": "-",
+   "tag": "fetch-summary",
+   "source": "parts.md#P13",
+   "url": "https://www.maxiparts.com.au/Documents/Supplier/Gates/light-power-and-precision-manual.pdf",
+   "note": "Belt tooth clearance; GT3 is described as slightly better than trapezoidal at light load"
+  },
+  "bowden_mu_pom": {
+   "value": null,
+   "unit": "-",
+   "tag": "not-found",
+   "source": "friction.md",
+   "url": null,
+   "note": "no measured value for a POM liner was found"
+  }
+ }
+}

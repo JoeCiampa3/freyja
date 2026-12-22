@@ -1,0 +1,1730 @@
+{
+ "cable": {
+  "dyneema_12strand_3mm": {
+   "mbl_kn": null,
+   "note": "not reached",
+   "tag": "unsourced"
+  },
+  "galvanised_7x19_1770": {
+   "mbl_kn": {
+    "3.0": 5.77,
+    "4.0": 10.25
+   },
+   "source": "R2-MAT W1",
+   "tag": "carried"
+  },
+  "steel_7x19": {
+   "grade": "AISI 316, 1570 N/mm2",
+   "mbl_kn": {
+    "3.0": 4.688,
+    "4.0": 8.336
+   },
+   "source": "LANGMAN (478 / 850 kg) agrees with S3i 4.69 / 8.34 kN carried from round 2",
+   "tag": "fetch-summary (two resellers, same table; no maker PDF read)"
+  },
+  "steel_7x19_316_hobson_4mm_kn": {
+   "source": "R2-MAT W3 (EN 12385)",
+   "tag": "carried",
+   "value": 9.1
+  },
+  "swage_reduction": {
+   "source": "R2-MAT W3 Hobson 'typical reduction of 10%'",
+   "tag": "carried",
+   "value": 0.1
+  },
+  "vectran_12strand": {
+   "mbl_kn": {
+    "3.0": 12.5
+   },
+   "source": "R2-TGT (Ravenox)",
+   "tag": "carried"
+  }
+ },
+ "cf_on_cf": {
+  "advice": "Do not let forged CF rub on forged CF. Put a replaceable dissimilar pad (UHMW-PE, PTFE-filled acetal or cast urethane) on one face and keep the other face bare and smooth. Reason: broken carbon fibre is hard and abrasive, so debris from one face cuts the other (fibre breakage is the high-load mechanism in XIAN2024 even against steel); forged CF has random fibre ends at every cut face.",
+  "advice_tag": "unsourced (engineering practice, recalled); the mechanism note is fetch-summary",
+  "cfrp_vs_steel": {
+   "conditions": "reciprocating, 6.35 mm Q235 steel ball, 500-2000 g, 60-120 mm/s, along fibres; wear rises with load (15.2 -> 38.9) and temperature (14.2 -> 29.7 at 120 C); mechanisms fibre breakage, fibre pull-out, interface debonding",
+   "mu": [
+    0.03,
+    0.12
+   ],
+   "source": "XIAN2024",
+   "tag": "fetch-summary",
+   "wear_rate_1e_6_mm3_per_nm": [
+    6.1,
+    38.9
+   ]
+  },
+  "searched": "3 searches and 3 fetches; every CFRP tribology paper reached tests CFRP against steel or metal, not CFRP against CFRP; one self-mated candidate (PMC9505286) could not be read by the tool",
+  "self_mated_source_found": false
+ },
+ "criteria": {
+  "long_term": "[design] long-term allowable = the constant stress that gives 1 % total compressive strain at 10^4 h, 23 C. Same criterion round 2 used for PETG (C17), chosen for consistency and fixed before any ratio here was computed. Basis order: (a) the material's own creep modulus; (b) a maker's published maximum static or recommended surface pressure; (c) the material's short-term compressive stress at 1 % strain (ISO 604) times the POM creep knockdown K_POM (borrowed: conservative for PET-P and PEEK, which creep less than POM [unsourced], unconservative for UHMW-PE, which creeps more [unsourced]).",
+  "passes": "passes = ratio_at_9_6 <= 1 and ratio_at_14_0 <= 1. The spring-allowance ratios are reported with their own flags and are not in 'passes'.",
+  "pressure_note": "9.6 and 14.0 MPa are mean projected pressures (load / projected area). The peak contact pressure in a conforming ball-in-cup is higher than the mean by a factor that depends on clearance; it is not sourced here (gap G-peak).",
+  "short_term": "[design] short-term allowable = compressive strength (ASTM D695, or stress at 10 % deflection) / 1.5, the G5 rule for prints applied to the cup."
+ },
+ "gaps": [
+  "No primary maker document: the proxy refused curl to every maker host (mcam.com, lbl.gov mirror of Delrin guide); every maker number is fetch-summary.",
+  "POM-H (Delrin) creep: Module III Figs 11-14 hold isochronous curves to 10^5 h but the tool cannot read graphs; the long-term POM figure rests on a copolymer's (BASF H4320) 1 h and 1000 h tensile creep moduli, extrapolated one decade.",
+  "No compressive creep data for any candidate; tensile creep modulus used (compression usually creeps less: unsourced).",
+  "Peak contact pressure factor of the conforming dome in cup (G-peak): not sourced; verdicts use mean projected pressure.",
+  "Friction and wear on anodised or bare aluminium: not reached for POM, PET-P, PEEK; all maker wear data are on steel.",
+  "Greased PV and wear factors: not reached (only iglidur J greased mu 0.09).",
+  "iglidur G and Z ratings recalled; iglidur bar stock availability not confirmed.",
+  "Forged CF self-mated friction and wear: no source read.",
+  "Loss factor of POM and of cast urethane: not reached (round 2 C29, C30 stay unsourced).",
+  "Printed PETG / PA12-CF compressive creep: not searched this round (round 2 found none); C17 stays a [design] criterion on a flexural law.",
+  "6061-T6 specified minimum (design allowable) and 7075-T6 bearing yield: recalled only; the 6061 sheet read gives AA typical values that it says are not for design.",
+  "Shaft steels (17-4PH, 4140, 303): recalled only.",
+  "Dyneema 12-strand 3 mm: not reached."
+ ],
+ "k_pom": {
+  "basis": "BASF H4320 tensile creep modulus (1 h 1800, 1000 h 1300 MPa) power-law extrapolated to 10^4 h, divided by its tensile modulus 2400 MPa",
+  "e_creep_1e4h_mpa": 1166.0,
+  "n_creep": 0.04711,
+  "tag": "derived from fetch-summary",
+  "value": 0.486
+ },
+ "load_case": {
+  "p_peak_mpa": 14.0,
+  "p_stand_mpa": 9.6,
+  "r_sphere_mm": 12.0,
+  "source": "lead's brief (round 2 leadcheck)",
+  "spring_allowance": {
+   "36pct": 0.36,
+   "58pct": 0.58
+  }
+ },
+ "materials": {
+  "al_6061_t6": {
+   "bearing_yield_mpa": {
+    "conditions": "e/D = 2.0",
+    "source": "ASM-6061",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 386
+   },
+   "e_gpa": {
+    "conditions": "AA typical, mean of tension and compression",
+    "source": "ASM-6061",
+    "tag": "fetch-summary",
+    "unit": "GPa",
+    "value": 68.9
+   },
+   "fatigue_5e8_mpa": {
+    "conditions": "5e8 cycles, fully reversed, R.R. Moore",
+    "source": "ASM-6061",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 96.5
+   },
+   "name": "aluminium 6061-T6 / T651",
+   "props": {
+    "bearing_ultimate_mpa": {
+     "conditions": "e/D = 2.0",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 607
+    },
+    "bearing_yield_mpa": {
+     "conditions": "e/D = 2.0",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 386
+    },
+    "cte_per_k": {
+     "conditions": "20-100 C",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "1/K",
+     "value": 2.36e-05
+    },
+    "density_g_cm3": {
+     "conditions": "",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "g/cm3",
+     "value": 2.7
+    },
+    "e_gpa": {
+     "conditions": "AA typical, mean of tension and compression",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "GPa",
+     "value": 68.9
+    },
+    "fatigue_5e8_mpa": {
+     "conditions": "5e8 cycles, fully reversed, R.R. Moore",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 96.5
+    },
+    "hardness_hb": {
+     "conditions": "500 kg, 10 mm ball",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "HB",
+     "value": 95
+    },
+    "shear_ultimate_mpa": {
+     "conditions": "AA typical",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 207
+    },
+    "uts_mpa_min_spec": {
+     "conditions": "specified minimum (recalled 260-290 by product form)",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 260
+    },
+    "uts_mpa_typical": {
+     "conditions": "AA typical",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 310
+    },
+    "yield_mpa_min_spec": {
+     "conditions": "specified minimum, plate/extrusion; adr-0008 D6(f) assumes 240 and adr-0021 D3(c) says [source needed]",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 240
+    },
+    "yield_mpa_typical": {
+     "conditions": "AA typical, not for design",
+     "source": "ASM-6061",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 276
+    }
+   },
+   "uts_mpa": {
+    "conditions": "AA typical",
+    "source": "ASM-6061",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 310
+   },
+   "yield_mpa": {
+    "conditions": "AA typical, not for design",
+    "source": "ASM-6061",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 276
+   },
+   "yield_mpa_min": {
+    "conditions": "specified minimum, plate/extrusion; adr-0008 D6(f) assumes 240 and adr-0021 D3(c) says [source needed]",
+    "source": "RECALL",
+    "tag": "unsourced",
+    "unit": "MPa",
+    "value": 240
+   }
+  },
+  "al_7075_t6": {
+   "bearing_yield_mpa": {
+    "conditions": "not reached",
+    "source": "RECALL",
+    "tag": "unsourced",
+    "unit": "MPa",
+    "value": null
+   },
+   "e_gpa": {
+    "conditions": "7075-T651",
+    "source": "NIST-LIU",
+    "tag": "fetch-summary",
+    "unit": "GPa",
+    "value": 71.07
+   },
+   "fatigue_5e8_mpa": {
+    "conditions": "5e8 cycles, Kt 1, R -1",
+    "source": "NIST-LIU",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 159
+   },
+   "name": "aluminium 7075-T6 / T651",
+   "props": {
+    "bearing_yield_mpa": {
+     "conditions": "not reached",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": null
+    },
+    "e_gpa": {
+     "conditions": "7075-T651",
+     "source": "NIST-LIU",
+     "tag": "fetch-summary",
+     "unit": "GPa",
+     "value": 71.07
+    },
+    "fatigue_5e8_mpa": {
+     "conditions": "5e8 cycles, Kt 1, R -1",
+     "source": "NIST-LIU",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 159
+    },
+    "shear_ultimate_mpa": {
+     "conditions": "7075-T651",
+     "source": "NIST-LIU",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 311
+    },
+    "uts_mpa_typical": {
+     "conditions": "7075-T651",
+     "source": "NIST-LIU",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 552
+    },
+    "yield_mpa_typical": {
+     "conditions": "7075-T651, Table A7.1",
+     "source": "NIST-LIU",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 476
+    }
+   },
+   "uts_mpa": {
+    "conditions": "7075-T651",
+    "source": "NIST-LIU",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 552
+   },
+   "yield_mpa": {
+    "conditions": "7075-T651, Table A7.1",
+    "source": "NIST-LIU",
+    "tag": "fetch-summary",
+    "unit": "MPa",
+    "value": 476
+   },
+   "yield_mpa_min": {
+    "conditions": "recalled specified minimum, 7075-T6 sheet/plate",
+    "source": "RECALL",
+    "tag": "unsourced",
+    "unit": "MPa",
+    "value": 434
+   }
+  },
+  "du_liner": {
+   "name": "GGB DU (steel back, porous bronze, PTFE + fillers)",
+   "props": {
+    "counterface_hardness_hb_min": {
+     "conditions": "shaft surface hardness > 200 HB; Ra 0.3-0.5 um dry",
+     "source": "GGB-DU",
+     "tag": "fetch-summary",
+     "unit": "HB",
+     "value": 200
+    },
+    "forms": {
+     "conditions": "bushes, flanged bushes, thrust washers, sliding plates; no spherical form listed",
+     "source": "GGB-DU",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": null
+    },
+    "max_load_dynamic_mpa": {
+     "conditions": "dynamic",
+     "source": "GGB-DU",
+     "tag": "fetch-summary",
+     "unit": "N/mm2",
+     "value": 140
+    },
+    "max_load_static_mpa": {
+     "conditions": "static",
+     "source": "GGB-DU",
+     "tag": "fetch-summary",
+     "unit": "N/mm2",
+     "value": 250
+    },
+    "mu_dry": {
+     "conditions": "depending on conditions",
+     "source": "GGB-DU",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.02,
+      0.25
+     ]
+    },
+    "pu_limit_dry": {
+     "conditions": "dry (tool reports the unit as garbled)",
+     "source": "GGB-DU",
+     "tag": "fetch-summary",
+     "unit": "N/mm2 m/s",
+     "value": 1.8
+    }
+   }
+  },
+  "iglidur_g": {
+   "name": "igus iglidur G",
+   "props": {
+    "max_recommended_surface_pressure_mpa": {
+     "conditions": "at +20 C, recalled",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 80
+    }
+   }
+  },
+  "iglidur_j": {
+   "name": "igus iglidur J (bar stock availability not confirmed)",
+   "props": {
+    "aluminium_shaft_note": {
+     "conditions": "wear tested on hard-anodised aluminium (diagram 06) at 1 MPa, 0.3 m/s; values only in a bar chart",
+     "source": "IGUS-J",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": null
+    },
+    "max_recommended_surface_pressure_mpa": {
+     "conditions": "at +20 C; about 20 MPa at +90 C (diagram 02 caption)",
+     "source": "IGUS-J",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 35
+    },
+    "mu_dry": {
+     "conditions": "dry; greased 0.09",
+     "source": "IGUS-J",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.06,
+      0.18
+     ]
+    },
+    "speed_oscillating_m_s": {
+     "conditions": "permanent",
+     "source": "IGUS-J",
+     "tag": "fetch-summary",
+     "unit": "m/s",
+     "value": 1.1
+    }
+   }
+  },
+  "iglidur_z": {
+   "name": "igus iglidur Z",
+   "props": {
+    "max_recommended_surface_pressure_mpa": {
+     "conditions": "at +20 C, recalled",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 150
+    }
+   }
+  },
+  "nylon_66": {
+   "name": "nylon 6/6 and MoS2-filled nylon (Nylatron GS class)",
+   "props": {
+    "note": {
+     "conditions": "not reached this round; water uptake up to about 8 % (recalled) makes it a poor choice for a dimension-critical seat",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "-",
+     "value": null
+    }
+   }
+  },
+  "peek_bearing": {
+   "name": "bearing-grade PEEK (Ketron Sterra HPV)",
+   "props": {
+    "compressive_strength_mpa": {
+     "conditions": "ASTM D695, 20,000 psi",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 137.9
+    },
+    "compressive_stress_1pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 46
+    },
+    "compressive_stress_2pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 80
+    },
+    "compressive_stress_5pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 120
+    },
+    "mu_dynamic_steel": {
+     "conditions": "ISO 7148-2; QTM 55007 0.21",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.15,
+      0.25
+     ]
+    },
+    "pv_limit_mpa_m_s": {
+     "conditions": "sleeve bearing at 0.1 / 1 m/s",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "MPa m/s",
+     "value": [
+      0.66,
+      0.42
+     ]
+    },
+    "service_temp_c": {
+     "conditions": "20 000 h in air",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "C",
+     "value": 250
+    },
+    "tensile_modulus_mpa": {
+     "conditions": "ISO 527",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 5900
+    },
+    "water_absorption_sat_pct": {
+     "conditions": "saturation 23 C",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "%",
+     "value": 0.35
+    },
+    "wear_rate_um_per_km": {
+     "conditions": "ISO 7148-2, 3 MPa, 0.33 m/s, steel",
+     "source": "MC-PEEK",
+     "tag": "fetch-summary",
+     "unit": "um/km",
+     "value": 2
+    }
+   }
+  },
+  "pet_p_tx": {
+   "name": "PET-P with solid lubricant (Ertalyte TX)",
+   "props": {
+    "compressive_strength_mpa": {
+     "conditions": "ASTM D695, 15,250 psi",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 105.1
+    },
+    "compressive_stress_1pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 31
+    },
+    "compressive_stress_2pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 60
+    },
+    "compressive_stress_5pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 102
+    },
+    "mu_dynamic_steel": {
+     "conditions": "ISO 7148-2; QTM 55007 0.19",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.15,
+      0.22
+     ]
+    },
+    "pv_limit_mpa_m_s": {
+     "conditions": "sleeve bearing at 0.1 / 1 m/s",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa m/s",
+     "value": [
+      0.26,
+      0.16
+     ]
+    },
+    "pv_limit_qtm_psi_fpm": {
+     "conditions": "QTM 55007, 100 fpm, SF 4",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "psi ft/min",
+     "value": 6000
+    },
+    "service_temp_c": {
+     "conditions": "20 000 h in air",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "C",
+     "value": 100
+    },
+    "tensile_modulus_mpa": {
+     "conditions": "ISO 527",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 3300
+    },
+    "tensile_strength_mpa": {
+     "conditions": "ISO 527",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 76
+    },
+    "water_absorption_sat_pct": {
+     "conditions": "saturation 23 C",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "%",
+     "value": 0.47
+    },
+    "wear_factor_qtm": {
+     "conditions": "QTM 55010",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "1e-10 in3 min/(ft lbf h)",
+     "value": 35
+    },
+    "wear_rate_um_per_km": {
+     "conditions": "ISO 7148-2, 3 MPa, 0.33 m/s, steel",
+     "source": "MC-ETX",
+     "tag": "fetch-summary",
+     "unit": "um/km",
+     "value": 2
+    }
+   }
+  },
+  "pom_af": {
+   "name": "PTFE-filled acetal homopolymer (Delrin 500AF)",
+   "props": {
+    "compressive_strength_mpa": {
+     "conditions": "not reached",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": null
+    },
+    "compressive_stress_1pct_mpa": {
+     "conditions": "ASTM D695 1 % deflection",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 31
+    },
+    "mu_static_dynamic_steel": {
+     "conditions": "thrust washer, dry, 2.1 MPa, 3 m/min (Delrin AF)",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.08,
+      0.14
+     ]
+    }
+   }
+  },
+  "pom_c": {
+   "name": "POM-C acetal copolymer (Ertacetal C / Acetron GP, milled from rod or plate)",
+   "props": {
+    "compressive_strength_mpa": {
+     "conditions": "ASTM D695, 13,500 psi",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 93.08
+    },
+    "compressive_stress_1pct_mpa": {
+     "conditions": "ISO 604, cylinder 8x16 mm, 1 mm/min, 23 C",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 23
+    },
+    "compressive_stress_2pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 40
+    },
+    "compressive_stress_5pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 72
+    },
+    "cte_per_k": {
+     "conditions": "ISO 11359, 23-55 C (H4320)",
+     "source": "BASF-H4320",
+     "tag": "fetch-summary",
+     "unit": "1/K",
+     "value": 0.00012
+    },
+    "loss_factor": {
+     "conditions": "not found; recalled 0.01-0.03 at 23 C, 1 Hz",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "-",
+     "value": null
+    },
+    "mu_dynamic_steel": {
+     "conditions": "ISO 7148-2 vs steel; QTM 55007 thrust washer 0.25",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.3,
+      0.45
+     ]
+    },
+    "pv_limit_mpa_m_s": {
+     "conditions": "cylindrical sleeve bearing at 0.1 / 1 m/s, dry",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa m/s",
+     "value": [
+      0.16,
+      0.1
+     ]
+    },
+    "pv_limit_qtm_psi_fpm": {
+     "conditions": "QTM 55007 at 100 fpm, safety factor 4",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "psi ft/min",
+     "value": 2700
+    },
+    "service_temp_c": {
+     "conditions": "20 000 h in air",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "C",
+     "value": 100
+    },
+    "tensile_creep_modulus_1000h_mpa": {
+     "conditions": "ISO 899-1, strain <= 0.5 %, 23 C",
+     "source": "BASF-H4320",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 1300.0
+    },
+    "tensile_creep_modulus_1e4h_mpa": {
+     "conditions": "power-law extrapolation one decade past 1000 h",
+     "source": "derived",
+     "tag": "derived",
+     "unit": "MPa",
+     "value": 1166.0
+    },
+    "tensile_creep_modulus_1h_mpa": {
+     "conditions": "BASF Ultraform H4320 (POM-C), ISO 899-1, 23 C",
+     "source": "BASF-H4320",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 1800.0
+    },
+    "tensile_modulus_mpa": {
+     "conditions": "ISO 527, 1 mm/min",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 3000
+    },
+    "tensile_strength_mpa": {
+     "conditions": "ISO 527 (yield or break)",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 66
+    },
+    "water_absorption_sat_pct": {
+     "conditions": "saturation in water, 23 C",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "%",
+     "value": 0.8
+    },
+    "wear_factor_qtm": {
+     "conditions": "QTM 55010 journal, 118 fpm, 42 psi, steel shaft",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "1e-10 in3 min/(ft lbf h)",
+     "value": 200
+    },
+    "wear_rate_um_per_km": {
+     "conditions": "ISO 7148-2 pin-on-disk, 3 MPa, 0.33 m/s, steel Ra 0.7-0.9, dry",
+     "source": "MC-POMC",
+     "tag": "fetch-summary",
+     "unit": "um/km",
+     "value": 45
+    }
+   }
+  },
+  "pom_h": {
+   "name": "POM-H acetal homopolymer (Delrin 100/150/500)",
+   "props": {
+    "compressive_stress_10pct_mpa": {
+     "conditions": "ASTM D695 10 % deflection (Delrin 100, 500)",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 124
+    },
+    "compressive_stress_1pct_mpa": {
+     "conditions": "ASTM D695 1 % deflection, 1.3 mm/min, 23 C (Delrin 100 and 500); D695 is not comparable with ISO 604 nominal strain (POM-C ISO 604 gives 23)",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 36
+    },
+    "creep_curves": {
+     "conditions": "isochronous total strain vs stress, 1 h to 10^5 h at 23/45/85/100 C exist as Figs 11-14 but are graphical; the tool could not read values",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": null
+    },
+    "moisture_stiffness_note": {
+     "conditions": "Fig. 7 note",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "% stiffness change 0 to 100 % RH",
+     "value": 5
+    },
+    "mu_static_dynamic_self": {
+     "conditions": "Delrin 500 on Delrin 500, same test",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.3,
+      0.4
+     ]
+    },
+    "mu_static_dynamic_steel": {
+     "conditions": "thrust washer, dry, 23 C, 2.1 MPa, 3 m/min",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.2,
+      0.35
+     ]
+    },
+    "pv_limit": {
+     "conditions": "not in the part of the guide read",
+     "source": "DG3",
+     "tag": "unsourced",
+     "unit": "-",
+     "value": null
+    },
+    "tensile_modulus_mpa": {
+     "conditions": "Delrin 100P / 500P",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": [
+      2900,
+      3250
+     ]
+    },
+    "tensile_yield_mpa": {
+     "conditions": "Delrin 500P / 100P, ASTM D638",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": [
+      68,
+      70
+     ]
+    },
+    "water_absorption_sat_pct": {
+     "conditions": "equilibrium immersion; 0.22 % at 50 % RH",
+     "source": "DG3",
+     "tag": "fetch-summary",
+     "unit": "%",
+     "value": 0.9
+    }
+   }
+  },
+  "shaft_steels": {
+   "name": "shaft options (17-4PH H1150, 4140 Q&T, 303 annealed)",
+   "props": {
+    "aisi4140_qt_yield_mpa": {
+     "conditions": "recalled, prehard about 28-32 HRC",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 655
+    },
+    "note": {
+     "conditions": "steel shafts are bought (adr-0021 D2a): no in-house turning or hardening",
+     "source": "ADR0021",
+     "tag": "primary",
+     "unit": "-",
+     "value": null
+    },
+    "ss17_4_h1150_yield_mpa": {
+     "conditions": "recalled minimum",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 725
+    },
+    "ss303_yield_mpa": {
+     "conditions": "recalled, annealed bar",
+     "source": "RECALL",
+     "tag": "unsourced",
+     "unit": "MPa",
+     "value": 240
+    }
+   }
+  },
+  "uhmw_pe": {
+   "name": "UHMW-PE (TIVAR 1000)",
+   "props": {
+    "compressive_strength_mpa": {
+     "conditions": "ASTM D695, 3000 psi",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 20.68
+    },
+    "compressive_stress_1pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 6.5
+    },
+    "compressive_stress_2pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 10.5
+    },
+    "compressive_stress_5pct_mpa": {
+     "conditions": "ISO 604",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 17
+    },
+    "mu_dynamic_steel": {
+     "conditions": "ISO 7148-2; QTM 55007 0.12",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "-",
+     "value": [
+      0.15,
+      0.3
+     ]
+    },
+    "pv_limit_mpa_m_s": {
+     "conditions": "sleeve bearing at 0.1 / 1 m/s",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "MPa m/s",
+     "value": [
+      0.08,
+      0.05
+     ]
+    },
+    "service_temp_c": {
+     "conditions": "20 000 h in air",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "C",
+     "value": 80
+    },
+    "tensile_modulus_mpa": {
+     "conditions": "ISO 527",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "MPa",
+     "value": 750
+    },
+    "wear_rate_um_per_km": {
+     "conditions": "ISO 7148-2, 3 MPa, 0.33 m/s, steel",
+     "source": "MC-UHMW",
+     "tag": "fetch-summary",
+     "unit": "um/km",
+     "value": 8
+    }
+   }
+  }
+ },
+ "pads": {
+  "criterion": "[design] pad area = force / allowable stress; urethane allowable = E x Gallagher's dynamic (0.32 Hz) strain limit",
+  "force_n": [
+   1000.0,
+   1400.0
+  ],
+  "rows": [
+   {
+    "allow_strain_dyn_0_32hz": 0.2,
+    "allow_strain_static": 0.15,
+    "allow_stress_dyn_mpa": 5.52,
+    "area_mm2_at_1_0kn": 181.2,
+    "area_mm2_at_1_4kn": 253.6,
+    "compression_set_pct_d395b": 30,
+    "e_mpa": 27.6,
+    "material": "cast urethane 80A",
+    "tag": "carried (round 2 Gallagher guide, fetch-summary) + derived"
+   },
+   {
+    "allow_strain_dyn_0_32hz": 0.15,
+    "allow_strain_static": 0.15,
+    "allow_stress_dyn_mpa": 4.965,
+    "area_mm2_at_1_0kn": 201.4,
+    "area_mm2_at_1_4kn": 282.0,
+    "compression_set_pct_d395b": 31,
+    "e_mpa": 33.1,
+    "material": "cast urethane 85A",
+    "tag": "carried (round 2 Gallagher guide, fetch-summary) + derived"
+   },
+   {
+    "allow_strain_dyn_0_32hz": 0.15,
+    "allow_strain_static": 0.1,
+    "allow_stress_dyn_mpa": 5.28,
+    "area_mm2_at_1_0kn": 189.4,
+    "area_mm2_at_1_4kn": 265.2,
+    "compression_set_pct_d395b": 27,
+    "e_mpa": 35.2,
+    "material": "cast urethane 90A",
+    "tag": "carried (round 2 Gallagher guide, fetch-summary) + derived"
+   },
+   {
+    "allow_strain_dyn_0_32hz": 0.1,
+    "allow_strain_static": 0.1,
+    "allow_stress_dyn_mpa": 6.9,
+    "area_mm2_at_1_0kn": 144.9,
+    "area_mm2_at_1_4kn": 202.9,
+    "compression_set_pct_d395b": 25,
+    "e_mpa": 69.0,
+    "material": "cast urethane 95A",
+    "tag": "carried (round 2 Gallagher guide, fetch-summary) + derived"
+   },
+   {
+    "allow_strain_dyn_0_32hz": 0.05,
+    "allow_strain_static": 0.05,
+    "allow_stress_dyn_mpa": 10.35,
+    "area_mm2_at_1_0kn": 96.62,
+    "area_mm2_at_1_4kn": 135.3,
+    "compression_set_pct_d395b": null,
+    "e_mpa": 207.0,
+    "material": "cast urethane 60D",
+    "tag": "carried (round 2 Gallagher guide, fetch-summary) + derived"
+   },
+   {
+    "allow_stress_dyn_mpa": 10.5,
+    "area_mm2_at_1_0kn": 95.24,
+    "area_mm2_at_1_4kn": 133.3,
+    "basis": "[design] short-term stress at 2 % strain (ISO 604) for an impact stop, so cold flow per hit stays small",
+    "material": "UHMW-PE (TIVAR 1000)",
+    "tag": "fetch-summary + derived"
+   },
+   {
+    "allow_stress_dyn_mpa": null,
+    "material": "PTFE sheet",
+    "note": "not reached this round; PTFE cold-flows more than UHMW (recalled): prefer UHMW or filled PTFE",
+    "tag": "unsourced"
+   }
+  ]
+ },
+ "pivot_cup_sliding": {
+  "amp_deg": 3.0,
+  "criterion": "[design] PV at the peak pressure 14.0 MPa and the peak sliding speed must be below the maker's limiting PV at 0.1 m/s; wear depth = wear rate (um/km at 3 MPa) x distance x (p / 3 MPa) (Archard scaling with pressure, [design] assumption), reported per 10^6 cycles",
+  "f_hz": 1.0,
+  "rows": [
+   {
+    "material": "pom_c",
+    "pv_limit_0_1_m_s": 0.16,
+    "pv_mpa_m_s": 0.05527,
+    "pv_ratio": 0.3454,
+    "tag": "derived from fetch-summary (counterface in the test is steel Ra 0.7-0.9 um, not anodised aluminium)",
+    "wear_um_per_1e6_cycles_at_3mpa": 113.1,
+    "wear_um_per_1e6_cycles_at_9_6mpa": 361.9
+   },
+   {
+    "material": "pet_p_tx",
+    "pv_limit_0_1_m_s": 0.26,
+    "pv_mpa_m_s": 0.05527,
+    "pv_ratio": 0.2126,
+    "tag": "derived from fetch-summary (counterface in the test is steel Ra 0.7-0.9 um, not anodised aluminium)",
+    "wear_um_per_1e6_cycles_at_3mpa": 5.027,
+    "wear_um_per_1e6_cycles_at_9_6mpa": 16.08
+   },
+   {
+    "material": "peek_bearing",
+    "pv_limit_0_1_m_s": 0.66,
+    "pv_mpa_m_s": 0.05527,
+    "pv_ratio": 0.08374,
+    "tag": "derived from fetch-summary (counterface in the test is steel Ra 0.7-0.9 um, not anodised aluminium)",
+    "wear_um_per_1e6_cycles_at_3mpa": 5.027,
+    "wear_um_per_1e6_cycles_at_9_6mpa": 16.08
+   },
+   {
+    "material": "uhmw_pe",
+    "pv_limit_0_1_m_s": 0.08,
+    "pv_mpa_m_s": 0.05527,
+    "pv_ratio": 0.6909,
+    "tag": "derived from fetch-summary (counterface in the test is steel Ra 0.7-0.9 um, not anodised aluminium)",
+    "wear_um_per_1e6_cycles_at_3mpa": 20.11,
+    "wear_um_per_1e6_cycles_at_9_6mpa": 64.34
+   }
+  ],
+  "slide_per_cycle_mm": 2.513,
+  "tag": "derived; amplitude and frequency [design] from the lead's brief",
+  "v_mean_m_s": 0.002513,
+  "v_peak_m_s": 0.003948
+ },
+ "pivot_cup_verdict": [
+  {
+   "basis": "(a) BASF H4320 tensile creep modulus extrapolated to 10^4 h x 1 %; the published modulus is for strain <= 0.5 %, so at 1 % this is unconservative by an unknown amount",
+   "creep_strain_pct_1e4h_at_9_6": 0.8231,
+   "long_term_allow_mpa": 11.66,
+   "material": "pom_c (own creep modulus)",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": false,
+   "passes_spring_58pct": false,
+   "ratio_at_14_0": 0.2256,
+   "ratio_at_14_0_spring_36pct": 0.3068,
+   "ratio_at_14_0_spring_58pct": 0.3565,
+   "ratio_at_9_6": 0.8231,
+   "ratio_at_spring_36pct": 1.119,
+   "ratio_at_spring_58pct": 1.3,
+   "short_term_allow_mpa": 62.05,
+   "short_term_basis": "MC-POMC D695 / 1.5",
+   "tag": "fetch-summary",
+   "tags": [
+    "fetch-summary+derived",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(c) Ertacetal C sigma_1% x K_POM",
+   "creep_strain_pct_1e4h_at_9_6": 0.8231,
+   "long_term_allow_mpa": 11.18,
+   "material": "pom_c (ISO 604 x K_POM)",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": false,
+   "passes_spring_58pct": false,
+   "ratio_at_14_0": 0.2256,
+   "ratio_at_14_0_spring_36pct": 0.3068,
+   "ratio_at_14_0_spring_58pct": 0.3565,
+   "ratio_at_9_6": 0.8589,
+   "ratio_at_spring_36pct": 1.168,
+   "ratio_at_spring_58pct": 1.357,
+   "short_term_allow_mpa": 62.05,
+   "short_term_basis": "MC-POMC D695 / 1.5",
+   "tag": "fetch-summary",
+   "tags": [
+    "fetch-summary+derived",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(c) Delrin sigma at 1 % deflection (D695) x K_POM; D695 reads higher than ISO 604 (36 vs 23 MPa for acetal), and the knockdown is a copolymer's: weak basis",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 17.5,
+   "material": "pom_h (Delrin, D695 x K_POM)",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": true,
+   "ratio_at_14_0": 0.1694,
+   "ratio_at_14_0_spring_36pct": 0.2303,
+   "ratio_at_14_0_spring_58pct": 0.2676,
+   "ratio_at_9_6": 0.5487,
+   "ratio_at_spring_36pct": 0.7463,
+   "ratio_at_spring_58pct": 0.867,
+   "short_term_allow_mpa": 82.67,
+   "short_term_basis": "DG3 stress at 10 % / 1.5",
+   "tag": "borrowed",
+   "tags": [
+    "fetch-summary+borrowed",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(c) D695 1 % x K_POM",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 15.07,
+   "material": "pom_af (Delrin AF, D695 x K_POM)",
+   "note": "",
+   "passes": null,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": false,
+   "ratio_at_14_0": null,
+   "ratio_at_14_0_spring_36pct": null,
+   "ratio_at_14_0_spring_58pct": null,
+   "ratio_at_9_6": 0.6372,
+   "ratio_at_spring_36pct": 0.8666,
+   "ratio_at_spring_58pct": 1.007,
+   "short_term_allow_mpa": null,
+   "short_term_basis": "compressive strength not reached",
+   "tag": "unsourced",
+   "tags": [
+    "fetch-summary+borrowed",
+    "unsourced"
+   ]
+  },
+  {
+   "basis": "(c) ISO 604 1 % x K_POM (PET-P creeps less than POM: conservative, unsourced)",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 15.07,
+   "material": "pet_p_tx (Ertalyte TX)",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": false,
+   "ratio_at_14_0": 0.1998,
+   "ratio_at_14_0_spring_36pct": 0.2717,
+   "ratio_at_14_0_spring_58pct": 0.3157,
+   "ratio_at_9_6": 0.6372,
+   "ratio_at_spring_36pct": 0.8666,
+   "ratio_at_spring_58pct": 1.007,
+   "short_term_allow_mpa": 70.07,
+   "short_term_basis": "MC-ETX D695 / 1.5",
+   "tag": "borrowed",
+   "tags": [
+    "fetch-summary+borrowed",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(c) ISO 604 1 % x K_POM (conservative, unsourced)",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 22.36,
+   "material": "peek_bearing (Ketron HPV)",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": true,
+   "ratio_at_14_0": 0.1523,
+   "ratio_at_14_0_spring_36pct": 0.2071,
+   "ratio_at_14_0_spring_58pct": 0.2406,
+   "ratio_at_9_6": 0.4294,
+   "ratio_at_spring_36pct": 0.584,
+   "ratio_at_spring_58pct": 0.6785,
+   "short_term_allow_mpa": 91.93,
+   "short_term_basis": "MC-PEEK D695 / 1.5",
+   "tag": "borrowed",
+   "tags": [
+    "fetch-summary+borrowed",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(c) ISO 604 1 % x K_POM (UHMW creeps more than POM: unconservative, so a fail here is robust)",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 3.159,
+   "material": "uhmw_pe (TIVAR 1000)",
+   "note": "",
+   "passes": false,
+   "passes_spring_36pct": false,
+   "passes_spring_58pct": false,
+   "ratio_at_14_0": 1.015,
+   "ratio_at_14_0_spring_36pct": 1.381,
+   "ratio_at_14_0_spring_58pct": 1.604,
+   "ratio_at_9_6": 3.039,
+   "ratio_at_spring_36pct": 4.133,
+   "ratio_at_spring_58pct": 4.802,
+   "short_term_allow_mpa": 13.79,
+   "short_term_basis": "MC-UHMW D695 / 1.5",
+   "tag": "borrowed",
+   "tags": [
+    "fetch-summary+borrowed",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(b) igus max recommended surface pressure at 20 C (a sleeve-bearing rating, not a 10^4 h creep limit)",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 35.0,
+   "material": "iglidur_j",
+   "note": "bar stock for milling a cup not confirmed; igus rates bearings, not machined parts",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": true,
+   "ratio_at_14_0": 0.4,
+   "ratio_at_14_0_spring_36pct": 0.544,
+   "ratio_at_14_0_spring_58pct": 0.632,
+   "ratio_at_9_6": 0.2743,
+   "ratio_at_spring_36pct": 0.373,
+   "ratio_at_spring_58pct": 0.4334,
+   "short_term_allow_mpa": 35.0,
+   "short_term_basis": "same rating used short term",
+   "tag": "fetch-summary",
+   "tags": [
+    "fetch-summary",
+    "fetch-summary"
+   ]
+  },
+  {
+   "basis": "(b) recalled igus rating",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 80.0,
+   "material": "iglidur_g",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": true,
+   "ratio_at_14_0": 0.175,
+   "ratio_at_14_0_spring_36pct": 0.238,
+   "ratio_at_14_0_spring_58pct": 0.2765,
+   "ratio_at_9_6": 0.12,
+   "ratio_at_spring_36pct": 0.1632,
+   "ratio_at_spring_58pct": 0.1896,
+   "short_term_allow_mpa": 80.0,
+   "short_term_basis": "same",
+   "tag": "unsourced",
+   "tags": [
+    "unsourced",
+    "unsourced"
+   ]
+  },
+  {
+   "basis": "(b) recalled igus rating",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 150.0,
+   "material": "iglidur_z",
+   "note": "",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": true,
+   "ratio_at_14_0": 0.09333,
+   "ratio_at_14_0_spring_36pct": 0.1269,
+   "ratio_at_14_0_spring_58pct": 0.1475,
+   "ratio_at_9_6": 0.064,
+   "ratio_at_spring_36pct": 0.08704,
+   "ratio_at_spring_58pct": 0.1011,
+   "short_term_allow_mpa": 150.0,
+   "short_term_basis": "same",
+   "tag": "unsourced",
+   "tags": [
+    "unsourced",
+    "unsourced"
+   ]
+  },
+  {
+   "basis": "(b) GGB static rating",
+   "creep_strain_pct_1e4h_at_9_6": null,
+   "long_term_allow_mpa": 250.0,
+   "material": "du_liner",
+   "note": "pressure passes by 26x, but no spherical form is listed and the counterface rule (>200 HB) excludes a bare 6061 dome (95 HB): a flat DU washer only fits a redesigned flat or conical seat",
+   "passes": true,
+   "passes_spring_36pct": true,
+   "passes_spring_58pct": true,
+   "ratio_at_14_0": 0.1,
+   "ratio_at_14_0_spring_36pct": 0.136,
+   "ratio_at_14_0_spring_58pct": 0.158,
+   "ratio_at_9_6": 0.0384,
+   "ratio_at_spring_36pct": 0.05222,
+   "ratio_at_spring_58pct": 0.06067,
+   "short_term_allow_mpa": 140.0,
+   "short_term_basis": "GGB dynamic rating",
+   "tag": "fetch-summary",
+   "tags": [
+    "fetch-summary",
+    "fetch-summary"
+   ]
+  }
+ ],
+ "scallop": {
+  "R_sphere_mm": 12.0,
+  "finish_note": "Ra of a scallop field is roughly h/4 (recalled, unsourced); adr-0024 D2 asks Ra 1.6 um on seats",
+  "formula": "flat: h = r - sqrt(r^2 - (s/2)^2) ~ s^2/(8r). On a sphere radius R, small s: dome (convex) h ~ s^2/8 x (1/r + 1/R); cup (concave) h ~ s^2/8 x (1/r - 1/R). Exact: two ball positions whose centres lie on radius R +/- r, separated by angle s/R; cusp on the bisector.",
+  "lapping": "Lapping dome and cup together with fine compound is standard practice for spherical seats (unsourced, no maker or paper reached). For a POM cup it is not needed: the cup beds in by creep within the 1 % strain allowed; lap or polish only the aluminium dome (then hard anodise).",
+  "lapping_tag": "unsourced",
+  "rows": [
+   {
+    "h_cup_concave_um": 0.5209,
+    "h_dome_convex_um": 0.7293,
+    "h_flat_um": 0.6251,
+    "passes_for_dome": null,
+    "stepover_mm": 0.1,
+    "tool_ball_d_mm": 4.0
+   },
+   {
+    "h_cup_concave_um": 0.1302,
+    "h_dome_convex_um": 0.1823,
+    "h_flat_um": 0.1563,
+    "passes_for_dome": null,
+    "stepover_mm": 0.05,
+    "tool_ball_d_mm": 4.0
+   },
+   {
+    "h_cup_concave_um": 0.02083,
+    "h_dome_convex_um": 0.02917,
+    "h_flat_um": 0.025,
+    "passes_for_dome": null,
+    "stepover_mm": 0.02,
+    "tool_ball_d_mm": 4.0
+   },
+   {
+    "h_cup_concave_um": 0.3125,
+    "h_dome_convex_um": 0.5209,
+    "h_flat_um": 0.4167,
+    "passes_for_dome": null,
+    "stepover_mm": 0.1,
+    "tool_ball_d_mm": 6.0
+   },
+   {
+    "h_cup_concave_um": 0.07813,
+    "h_dome_convex_um": 0.1302,
+    "h_flat_um": 0.1042,
+    "passes_for_dome": null,
+    "stepover_mm": 0.05,
+    "tool_ball_d_mm": 6.0
+   },
+   {
+    "h_cup_concave_um": 0.0125,
+    "h_dome_convex_um": 0.02083,
+    "h_flat_um": 0.01667,
+    "passes_for_dome": null,
+    "stepover_mm": 0.02,
+    "tool_ball_d_mm": 6.0
+   }
+  ],
+  "tag": "geometry (derived), not a source",
+  "tool_note": "Joe's shop lists 4 mm ball mills (JOE-R1-S4, adr-0024 context); a 6 mm ball is not on hand"
+ },
+ "schema": "dg-007-materials/1",
+ "shop": {
+  "capability_assumed_now": {
+   "bore_roundness_mm": {
+    "source": "ADR0024 D2",
+    "value": 0.02
+   },
+   "finish_general_ra_um": {
+    "source": "ADR0024 D2",
+    "value": 3.2
+   },
+   "finish_seat_ra_um": {
+    "source": "ADR0024 D2",
+    "value": 1.6
+   },
+   "flatness_mm_per_100": {
+    "source": "ADR0024 D2",
+    "value": 0.05
+   },
+   "general_tolerance": {
+    "source": "ADR0024 D1",
+    "value": "ISO 2768-mK: +/-0.2 mm (6-30 mm), +/-0.3 mm (30-120 mm)"
+   },
+   "interpolated_bore_dia_mm": {
+    "form": "+/-",
+    "source": "ADR0024 D2",
+    "value": 0.03
+   },
+   "position_between_setups_mm": {
+    "form": "+/-",
+    "source": "ADR0024 D2",
+    "value": 0.1
+   },
+   "position_one_setup_mm": {
+    "form": "+/-",
+    "source": "ADR0024 D2",
+    "value": 0.05
+   },
+   "reamed_bore": {
+    "source": "ADR0024 D2, D5(b)",
+    "value": "H7 at 3 and 5 mm only"
+   },
+   "tag": "primary"
+  },
+  "dfm_rules": {
+   "dowels": "two per interface, 3 or 5 mm, H7 reamed, one hole one slot",
+   "drill_depth_max_xD": 6.0,
+   "internal_corner_radius_min_mm": 1.6,
+   "pocket_depth_max_x_tool_d": 4.0,
+   "seats": "clearance + anaerobic retainer; press fits wait for rm.v1-press-fits",
+   "setups_max_normal": 3,
+   "small_tool_depth_max_xD": 2.0,
+   "smallest_general_tool_mm": 3,
+   "source": "ADR0024 D3, D5, D6, D7",
+   "tag": "primary",
+   "threads": "M2.5-M6 6H, >= 2 x D in 6061; helical insert or through-bolt on load paths",
+   "undercuts": "none except slot, keyseat or chamfer cutter reach",
+   "wall_min_local_mm": 1.0,
+   "wall_min_mm": 1.5
+  },
+  "finding": "adr-0022 D9 lists micrometers as 'to buy' while Joe's review section 4 lists a 0-1 in digital and a 1-2 in vernier micrometer on hand; the review is later (2026-12-14). Not a conflict for this goal, noted.",
+  "machines": {
+   "casting": {
+    "source": "ADR0021 D5(c); JOE-R1-S4 (Moulds)",
+    "tag": "primary",
+    "value": "room-temperature urethane in PLA/PETG moulds, vacuum degassed; heated cures need another mould material"
+   },
+   "composites": {
+    "source": "ADR0021 D6(b), D6(e)",
+    "tag": "primary",
+    "value": "planned; no in-house composite in a functional part until rm.v1-composites-qualified; forged CF for non-structural shells and covers only"
+   },
+   "envelope_mm": {
+    "source": "ADR0024 D7(a)",
+    "table_to_spindle": 158.8,
+    "tag": "primary",
+    "vise_opening": 101.6,
+    "x": 304.8,
+    "y": 177.8,
+    "z": 139.7
+   },
+   "heat_treatment": {
+    "source": "JOE-R1-S4",
+    "tag": "primary",
+    "value": "none qualified; propane forge and an untrusted IR pyrometer only"
+   },
+   "lathe": {
+    "source": "ADR0021 D3(b) 'No lathe, as a soft rule'; D4(b) revisit rule",
+    "tag": "primary",
+    "value": false
+   },
+   "mill": {
+    "source": "ADR0021 State of play; ADR0022 Context; JOE-R1-S4",
+    "tag": "primary",
+    "value": "Shariff DMC2 Mini, 3-axis, spindle to 24,000 rpm, flood coolant; not yet qualified"
+   },
+   "other": {
+    "source": "ADR0021; JOE-R1-S4",
+    "tag": "primary",
+    "value": "drill press, arbor press, vacuum pump"
+   },
+   "printer": {
+    "source": "ADR0021 D5(b); JOE-R1-S4",
+    "tag": "primary",
+    "value": "Elegoo Neptune 4 Plus, PLA and PETG today; functional prints need rm.v1-printing-qualified"
+   },
+   "tooling": {
+    "source": "ADR0024 Context; JOE-R1-S4",
+    "tag": "primary",
+    "value": "3-flute carbide 1-6 mm (Al), 4-flute coated 1-6 mm (steel), 4 mm ball mills, 4 mm chamfer, 10 mm insert mill, 3 and 5 mm reamers"
+   }
+  },
+  "metrology_on_hand": "calipers, 0.0001 in dial indicator, spindle magnetic base, 1-2-3 blocks (ADR0022); 0-1 in digital micrometer, 1-2 in vernier micrometer, metric pin set 1.725-6.025 mm (JOE-R1-S4)",
+  "not_available": [
+   "lathe (soft rule; turned features are milled, bought or outsourced on Joe's ruling, ADR0021 D4)",
+   "heat treatment / hardened steel parts (bought only; nothing in the records qualifies it)",
+   "grinding, lapping equipment, honing (none listed)",
+   "functional printed parts until rm.v1-printing-qualified (ADR0021 D5b)",
+   "in-house composites in functional parts until rm.v1-composites-qualified (ADR0021 D6b)",
+   "CFRP cutting on the DMC2 until a dust plan exists (ADR0021 D7)",
+   "heated urethane cures in PLA/PETG moulds (ADR0021 D5c)",
+   "bore gauging and micrometers to 0.001 mm: to buy under ADR0022 D9 (JOE-R1-S4 lists a 0-1 in digital micrometer reading 0.00005 in and a pin set 1.725-6.025 mm on hand)"
+  ],
+  "qualification_thresholds_adr0022": {
+   "backlash_after_comp_mm": {
+    "source": "ADR0022 D5",
+    "value": 0.02
+   },
+   "bore_dia_mm": {
+    "at": "22 and 42 mm",
+    "form": "+/-",
+    "source": "ADR0022 D7",
+    "value": 0.015
+   },
+   "bore_roundness_mm": {
+    "source": "ADR0022 D7",
+    "value": 0.01
+   },
+   "coaxial_across_flip_mm": {
+    "source": "ADR0022 D7",
+    "value": 0.05
+   },
+   "coaxial_one_setup_mm": {
+    "source": "ADR0022 D7",
+    "value": 0.02
+   },
+   "finish_face_ra_um": {
+    "source": "ADR0022 D6",
+    "value": 3.2
+   },
+   "finish_pocket_wall_ra_um": {
+    "source": "ADR0022 D6",
+    "value": 1.6
+   },
+   "flatness_mm_per_100": {
+    "source": "ADR0022 D6",
+    "value": 0.025
+   },
+   "hole_pattern_mm": {
+    "source": "ADR0022 D8",
+    "value": 0.025
+   },
+   "note": "Today nothing is qualified: T0-T4 are still to run (JOE-R1-S4; ADR0022 Context). Until they pass, a design may assume adr-0024 D2's bands but must tag anything tighter under adr-0024 D8.",
+   "position_mm_over_150": {
+    "source": "ADR0022 D5",
+    "value": 0.05
+   },
+   "position_mm_over_75": {
+    "source": "ADR0022 D5",
+    "value": 0.025
+   },
+   "repeatability_mm": {
+    "source": "ADR0022 D5",
+    "value": 0.01
+   },
+   "tag": "primary",
+   "wall_thickness_mm": {
+    "at": "1.5 and 1.0 mm walls",
+    "form": "+/-",
+    "source": "ADR0022 D8",
+    "value": 0.05
+   }
+  },
+  "waits_for_qualification": [
+   "interference or transition fits",
+   "bores tighter than +/-0.03 mm",
+   "coaxial bores across setups",
+   "position tighter than +/-0.05 mm",
+   "any dimension metrology cannot resolve to a tenth of its tolerance"
+  ],
+  "waits_source": "ADR0024 D8"
+ },
+ "sources": {
+  "ADR0021": {
+   "how": "primary (repo record)",
+   "url": "decisions/0021-process-plan.md",
+   "what": "decisions/0021-process-plan.md"
+  },
+  "ADR0022": {
+   "how": "primary (repo record)",
+   "url": "decisions/0022-dmc2-qualification-protocol.md",
+   "what": "decisions/0022-dmc2-qualification-protocol.md"
+  },
+  "ADR0024": {
+   "how": "primary (repo record)",
+   "url": "decisions/0024-provisional-design-rules.md",
+   "what": "decisions/0024-provisional-design-rules.md and data/design_rules/rules.yaml"
+  },
+  "ASM-6061": {
+   "how": "fetch-summary",
+   "url": "https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf",
+   "what": "Aerospace Specification Metals, Aluminum 6061-T6 / 6061-T651 sheet (values 'AA; Typical', page says Aluminum Association data are not for design)"
+  },
+  "BASF-H4320": {
+   "how": "fetch-summary",
+   "url": "https://download.basf.com/p1/8a8082587fd4b608017fd65db3bb5ac0/en/ULTRAFORM%25C2%25AE_H4320_AT_R01",
+   "what": "BASF, Ultraform H4320 AT R01 (POM copolymer, high viscosity) product information 09/2026"
+  },
+  "DG3": {
+   "how": "fetch-summary (curl refused: host not allowed); first 100000 of 120000 characters read by the tool",
+   "url": "https://www-eng.lbl.gov/~shuman/NEXT/CURRENT_DESIGN/TP/MATERIALS/delrin_props.pdf",
+   "what": "DuPont, Delrin acetal resin Design Guide, Module III (undated); Table 2 p.6 (compressive), p.7 (500AF), Table 9 p.37 (friction); creep curves Figs 11-14 pp.22-23 are graphical only"
+  },
+  "GGB-DU": {
+   "how": "fetch-summary",
+   "url": "https://ggbearings.com/sites/default/files/2024-12/GGB-DU-Metal-Polymer-Anti-Friction-Plain-Bearings-Datasheet.pdf",
+   "what": "GGB, DU data sheet, metal-polymer plain bearings, revision 003, December 2022"
+  },
+  "IGUS-J": {
+   "how": "fetch-summary",
+   "url": "https://www.igus.eu/info/plain-bearings-iglidur-j-material-data",
+   "what": "igus, iglidur J material data page (diagram 02 caption, friction table)"
+  },
+  "JOE-R1-S4": {
+   "how": "primary (read in full)",
+   "url": "project files: spine-design/round2/joe-review-of-round-1.md, section 4",
+   "what": "joe-review-of-round-1.md section 4 (Joe's shop), round2 folder of the project files"
+  },
+  "LANGMAN": {
+   "how": "fetch-summary",
+   "url": "https://www.langmanropes.com/product/stainless-steel-wire-rope-7x19/",
+   "what": "Langman Ropes, stainless steel wire rope 7x19, AISI 316, 1570 N/mm2 (breaking force in kg)"
+  },
+  "MC-ETX": {
+   "how": "fetch-summary (curl refused)",
+   "url": "https://www.mcam.com/mam/54379/GEP-Ertalyte™ TX FG PET-P_en_US.pdf",
+   "what": "Mitsubishi Chemical Advanced Materials, Ertalyte TX FG PET-P product datasheet, issued 28/09/2026"
+  },
+  "MC-PEEK": {
+   "how": "fetch-summary",
+   "url": "https://www.mcam.com/mam/54314/AEP-Ketron™ Sterra™ HPV PEEK_en_US.pdf",
+   "what": "Mitsubishi Chemical Advanced Materials, Ketron Sterra HPV PEEK (bearing grade) datasheet, issued 20/10/2026"
+  },
+  "MC-POMC": {
+   "how": "fetch-summary (curl refused)",
+   "url": "https://www.mcam.com/mam/61336/GEP-Ertacetal™ C FG POM-C_en_US.pdf",
+   "what": "Mitsubishi Chemical Advanced Materials, Acetron GP FG / Ertacetal C FG POM-C product datasheet, issued 28/09/2026"
+  },
+  "MC-UHMW": {
+   "how": "fetch-summary",
+   "url": "https://mcam.com/mam/51243/Bronymec-PE-TIVAR® 1000 UHMW-PE colors_en_US.pdf",
+   "what": "Mitsubishi Chemical Advanced Materials, TIVAR 1000 colors UHMW-PE datasheet, issued 04/12/2024"
+  },
+  "NIST-LIU": {
+   "how": "fetch-summary",
+   "url": "https://materialsdata.nist.gov/bitstream/handle/11115/177/Mecnanical%20Properties%20Data.pdf?sequence=3",
+   "what": "Liu, Mechanics and Mechanisms of Fracture (ASM 2005), Appendix 7, Table A7.1 (7075-T651, credit Scarich and Pretz 1985) and Table A7.3 (6061-T6, credit Childree 1998)"
+  },
+  "R2-MAT": {
+   "how": "carried",
+   "url": "experiments/dg-006-spine-column-r2/package/sources/materials.md",
+   "what": "round 2 experiments/dg-006-spine-column-r2/package/sources/materials.md (Gallagher U1, S3i W2, galvanised W1, PETG P1/P6); itself fetch-summary"
+  },
+  "R2-TGT": {
+   "how": "carried",
+   "url": "experiments/dg-006-spine-column-r2/package/data/targets.json",
+   "what": "round 2 package/data/targets.json blocks cable, r2.sourced"
+  },
+  "RECALL": {
+   "how": "unsourced",
+   "url": null,
+   "what": "recalled from general engineering knowledge, not checked this round"
+  },
+  "XIAN2024": {
+   "how": "fetch-summary",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11644159/",
+   "what": "Xian G, Qi X, Guo R, Tian J, Xiao H, Li C. Friction behaviors and wear mechanisms of carbon fiber reinforced composites for bridge cable. Polymers 16 (2024). CFRP vs Q235 steel ball, not self-mated"
+  }
+ },
+ "tag_counts_all": {
+  "carried": 2,
+  "derived": 2,
+  "fetch-summary": 84,
+  "primary": 9,
+  "unsourced": 12
+ },
+ "tag_counts_note": "counts entries that carry both 'value' and 'tag'; props = material property rows only; all = every such entry in this file (shop rows and table rows without 'value' are not counted; the convenience copies of metal keys are not counted)",
+ "tag_counts_props": {
+  "carried": 0,
+  "derived": 1,
+  "fetch-summary": 84,
+  "primary": 1,
+  "unsourced": 12
+ }
+}
