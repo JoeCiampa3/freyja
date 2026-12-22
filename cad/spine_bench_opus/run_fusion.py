@@ -1,6 +1,6 @@
 """Host side: builds plan.json in Fusion through its MCP server, part by part, and checks each part's volume against the offline build.
 
-    python cad/spine_bench_opus/run_fusion.py --out DIR [--no-save]
+    python cad/spine_bench_opus/run_fusion.py --out DIR [--no-save] [--only NAME ...]
 
 Needs Fusion running with its MCP server on this machine. Opens a new document; touches no other. Resumes nothing: rerun it for a fresh document.
 """
@@ -24,11 +24,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-save", action="store_true")
+    ap.add_argument("--only", nargs="+", help="build just these parts, never saved: for testing a fix")
     a = ap.parse_args()
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     plan = json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
     want = {r["name"]: r["volume_mm3"] for r in json.loads((HERE / "volumes.json").read_text(encoding="utf-8"))}
+    if a.only:
+        plan["parts"] = [p for p in plan["parts"] if p["name"] in a.only]
     s = transport.Session().open()
     call = lambda verb, **k: transport.call(verb, k, session=s, module="fusion_build")                # noqa: E731
     print(call("new_document", layout_inputs=plan["layout_inputs"]))
@@ -49,7 +52,7 @@ def main():
     for k, (eye, at) in VIEWS.items():
         print(call("picture", path=(out / f"opus_{k}.png").as_posix(), eye=eye, target=at))
     print(call("export", path=(out / "opus_l45_bench.f3d").as_posix()))
-    if not a.no_save:
+    if not a.no_save and not a.only:
         print(call("save", description="Opus's own L4/5 bench rig, built from cad/spine_bench_opus/plan.json"))
     print(f"{sum(r['ok'] for r in rows)} of {len(rows)} parts match the offline build, {time.time() - t0:.0f} s")
 

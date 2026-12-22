@@ -137,11 +137,11 @@ class Builder:
 
     def run(self, features, inp, op):
         if op != "new":
-            inp.participantBodies = [self.body]
+            inp.participantBodies = list(self.comp.bRepBodies)      # a boss may stand apart until the next join reaches it
         f = features.add(inp)
         if op == "new":
             self.body = f.bodies.item(0)
-        elif not self.body.isValid:
+        else:
             self.body = self.comp.bRepBodies.item(0)
         return f
 
@@ -250,19 +250,27 @@ def _plain(comp, name, ops):
     return comp.bRepBodies.item(0)
 
 
+def _named(appearances, name):
+    """itemByName, or None: a library without that name raises 'invalid name'."""
+    try:
+        return appearances.itemByName(name)
+    except RuntimeError:
+        return None
+
+
 def _colour(design, rgb):
     name = "opus {} {} {}".format(*rgb)
-    a = design.appearances.itemByName(name)
+    a = _named(design.appearances, name)
     if a:
         return a
     for i in range(_app().materialLibraries.count):
         lib = _app().materialLibraries.item(i)
-        base = lib.appearances.itemByName("Paint - Enamel Glossy (White)") or lib.appearances.itemByName("Plastic - Matte (White)")
+        base = _named(lib.appearances, "Paint - Enamel Glossy (White)") or _named(lib.appearances, "Plastic - Matte (White)")
         if base:
             a = design.appearances.addByCopy(base, name)
             for j in range(a.appearanceProperties.count):
                 q = C.ColorProperty.cast(a.appearanceProperties.item(j))
-                if q:
+                if q and q.name == "Color":
                     q.value = C.Color.create(*rgb, 255)
             return a
     return None
