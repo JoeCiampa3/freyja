@@ -1209,7 +1209,7 @@ class Controller:
             a_q[sag] = -float(p["posture_kd"]) * qd[r.hinge_dofs[sag]]
         tasks.append(("posture", S, a_q[own], float(p["w_posture"])))
         ts = time.perf_counter()
-        res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(),
+        res = self._solve(Jc, [(J, b, wt) for _, J, b, wt in tasks], foot_eq, sup_pts, fz_scale, self._range_bounds(self._landing_knee(t, push)),
                           min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
                           mu_scale=mu_scale, reg_t=self._friction_reg())
         self.solve_s.append(time.perf_counter() - ts)
@@ -1371,15 +1371,27 @@ class Controller:
         bal.last = {**l1, "cop_wanted": mu * l1["cop_wanted"] + (1.0 - mu) * l0["cop_wanted"], "cop": mu * l1["cop"] + (1.0 - mu) * l0["cop"]}
         return mu * a1 + (1.0 - mu) * a0
 
-    def _range_bounds(self) -> tuple:
+    def _landing_knee(self, t, push):
+        """The pushing-off leg whose knee may not straighten past swing_knee_land_deg (M3 session 2), or None: from where the knee's
+        curve hands the leg to the foot's trajectory (walk_swing_knee_release_from) to its touchdown. The foot is ahead of the hip a
+        tenth of a second before it lands and waits there: without this the leg waited fully stretched and she landed with the knee
+        on its stop (-1.6 deg, every step). 10 deg of knee cost the leg 3 mm of its 806."""
+        if push is None or self.stepper.state != "swing" or t - push["t_off"] < float(self.p["walk_swing_knee_release_from"]) * push["T_ss"]:
+            return None
+        return push["side"]
+
+    def _range_bounds(self, land=None) -> tuple:
         """Bounds on the actuated joints' accelerations that keep each inside its range shrunk by joint_limit_margin_deg: the
         velocity damper q + qd H + qdd H^2 / 2 within the shrunk range (H = joint_limit_horizon_s), never asking for more than
-        joint_limit_acc_max back toward the range (so a joint already outside stays a feasible problem)."""
+        joint_limit_acc_max back toward the range (so a joint already outside stays a feasible problem). land: the side of a leg
+        about to land, whose knee's lower end is swing_knee_land_deg (_landing_knee)."""
         r, p = self.robot, self.p
         H, cap = float(p["joint_limit_horizon_s"]), float(p["joint_limit_acc_max"])
         m = math.radians(float(p["joint_limit_margin_deg"]))
         q, qd = r.qpos[r.act_qadr], r.qvel[r.act_dofs]
         lo, hi = r.act_range[:, 0] + m, r.act_range[:, 1] - m
+        if land is not None:
+            lo[r.act_qadr == r.hinge_qadr[r.hinge_names.index(f"knee_{land}")]] = math.radians(float(p["swing_knee_land_deg"]))
         with np.errstate(invalid="ignore"):
             up = 2.0 * (hi - q - qd * H) / (H * H)
             dn = 2.0 * (lo - q - qd * H) / (H * H)

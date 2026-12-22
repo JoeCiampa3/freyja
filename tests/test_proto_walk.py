@@ -910,6 +910,30 @@ def test_the_hand_over_starts_from_the_foots_own_motion_and_is_gone_after_its_ti
         assert all(np.all(q == 0.0) for part in c._handover(*other, dpos, dvel, om) for q in part)
 
 
+def test_a_pushing_off_legs_knee_may_not_straighten_past_the_landing_knee_before_it_lands():
+    """M3 session 2 (2026-12-22): she landed every push-off step with the knee on its stop (-1.6 deg; Joe asked for 5 to 15). From the
+    knee curve's hand-over to the touchdown the knee's lower end in the QP is swing_knee_land_deg."""
+    su, c = _controller()
+    c.act(_obs(su, 0.0))
+    r, st = c.robot, c.stepper
+    push = {"key": (4, "left"), "side": "left", "t_off": 2.0, "T_ss": 0.5, "T_ds": 0.2}
+    t_rel = 2.0 + float(P["walk_swing_knee_release_from"]) * 0.5
+    st.state = "swing"
+    assert c._landing_knee(t_rel - 1e-6, push) is None and c._landing_knee(t_rel + 1e-6, push) == "left"
+    assert c._landing_knee(t_rel + 1e-6, None) is None                  # a catch step and the walk's first steps: as they were
+    st.state = "unload"
+    assert c._landing_knee(t_rel + 1e-6, push) is None                  # landed
+    k = r.act_qadr == r.hinge_qadr[r.hinge_names.index("knee_left")]
+    H, land = float(P["joint_limit_horizon_s"]), math.radians(float(P["swing_knee_land_deg"]))
+    assert k.sum() == 1 and 5.0 <= math.degrees(land) <= 15.0
+    (dn0, up0), (dn, up) = c._range_bounds(), c._range_bounds("left")
+    assert np.array_equal(dn[~k], dn0[~k]) and np.array_equal(up, up0)  # that knee's lower bound alone
+    # at the bound's own acceleration the knee is on the landing knee a horizon later, whatever it does now
+    q, v = float(r.qpos[r.act_qadr][k][0]), float(r.qvel[r.act_dofs][k][0])
+    want = 2.0 * (land - q - v * H) / (H * H)
+    assert dn[k][0] == pytest.approx(min(want, float(P["joint_limit_acc_max"])), abs=1e-9) and dn[k][0] > dn0[k][0]
+
+
 def test_the_push_offs_parameters_are_the_same_in_the_three_scenarios():
     keys = [k for k in P if k.startswith(("walk_pushoff", "walk_tip", "walk_handover", "walk_swing_knee", "walk_swing_horizontal"))]
     assert len(keys) == 10 and "walk_preswing" not in P
@@ -926,7 +950,23 @@ def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
     case = {"id": "walk-short", "milestone": "walk-0p5", "kind": "walk", "held_out": False, "band_mps": [0.0, 1.0],
             "command": {"stand_s": 1.0, "accel_mps2": 0.25, "speed_mps": 0.5, "distance_m": 1.5, "stop_stand_s": 2.0}}
     mod = wbc()
-    r = proto.run_case(case, 0, WALK, gates=GATES, options=OPTIONS, controller=mod)
+    act, landed, was = mod.act, [], [None]
+
+    def watch(obs):
+        tau = act(obs)
+        c = mod.controller()
+        st, r = c.stepper, c.robot
+        if was[0] is not None and st.state != "swing" and was[0][1] is not None:        # the first control step after a push-off's landing
+            landed.append(math.degrees(float(r.qpos[r.hinge_qadr[r.hinge_names.index(f"knee_{was[0][0]}")]])))
+        push = c._pushoff(float(obs["t"])) if st.state == "swing" else None
+        was[0] = (st.swing, push) if st.state == "swing" else None
+        return tau
+
+    mod.act = watch
+    try:
+        r = proto.run_case(case, 0, WALK, gates=GATES, options=OPTIONS, controller=mod)
+    finally:
+        mod.act = act
     assert r["outcome"] == "completed", r["outcome"]
     bad = {f["metric"]: f["value"] for f in r["findings"] if not f["ok"] and f["metric"] in ("fall", "lateral_deviation", "final_heading")}
     assert not bad, bad
@@ -936,6 +976,9 @@ def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
     # every walking step's double support (398 of 14,285 solves of the published walk, seed 0): the unloading foot's planned load
     # was led to zero while its bent toe's spring still pressed the floor, and the controller held the last solution
     assert mod.controller().stats()["qp_failures"] == 0
+    # and a push-off step lands on a bent knee, in the 5 to 15 deg Joe asked for (the first three landed at -0.1, -1.2 and -1.6 deg,
+    # the knee's stop); the stop's short steps land on more bend, 12 to 17 deg before and after
+    assert len(landed) >= 3 and all(5.0 <= k <= 15.0 for k in landed[:3]) and min(landed) >= 5.0, landed
 
 
 def test_a_step_without_a_solution_is_solved_again_with_a_rolling_foots_toe_set_free():
