@@ -309,6 +309,26 @@ def _apply_pose(mj, model, data, pose, snapshot_path=None):
     return lean
 
 
+def step_loop(mj, model, data, n, before=None, after=None) -> tuple:
+    """The forward-dynamics loop every ground run shares (the scenario runner and the controller prototype's harness,
+    sim/scripts/proto.py): for each step k, mj_step1; before(k) (the controller, and anything read from the state the step
+    starts in); mj_step2; the divergence check; after(k), whose truthy return value ends the run as that outcome (the
+    contact forces solved for step k are in `data` then). -> (outcome, steps simulated)."""
+    dt_ = model.opt.timestep
+    for k in range(n):
+        mj.mj_step1(model, data)
+        if before is not None:
+            before(k)
+        mj.mj_step2(model, data)
+        if _diverged(mj, data, (k + 1) * dt_):
+            return "diverged", k + 1
+        if after is not None:
+            stop = after(k)
+            if stop:
+                return str(stop), k + 1
+    return "completed", n
+
+
 def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
     dt_ = model.opt.timestep
     n = int(round(scn["duration_s"] / dt_))
@@ -329,9 +349,9 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
     fallen = _fall_monitor(model, data, scn)
     scratch = mj.MjData(model) if verify else None
     closure_err = 0.0
-    outcome, done = "completed", n
-    for k in range(n):
-        mj.mj_step1(model, data)
+
+    def before(k):
+        nonlocal closure_err
         ctrl.step(model, data, k * dt_)
         t[k] = k * dt_
         q[k] = data.qpos[qadr]
@@ -345,10 +365,8 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
             closure_err = max(closure_err, float(np.max(np.abs(scratch.qfrc_inverse[dofs] - data.qfrc_applied[dofs]))))
         com[k] = data.subtree_com[0]
         ankle_x[k] = data.xpos[feet[keys[0]]][0] if keys else 0.0
-        mj.mj_step2(model, data)
-        if _diverged(mj, data, (k + 1) * dt_):
-            outcome, done = "diverged", k + 1
-            break
+
+    def after(k):
         contacts = _floor_contacts(mj, model, data, floor_geoms, foot_of_body)
         if contacts:
             total_normal[k] = sum(c[1] for c in contacts)
@@ -360,9 +378,9 @@ def _simulate_forward(mj, model, data, ctrl, scn, hinges, verify):
                 normal[k, fi] = sum(c[1] for c in mine)
                 if mine:
                     tangential[k, fi] = float(np.hypot(*sum(c[2] for c in mine)[:2]))
-        if fallen is not None and fallen(data):
-            outcome, done = "fell", k + 1
-            break
+        return "fell" if fallen is not None and fallen(data) else None
+
+    outcome, done = step_loop(mj, model, data, n, before, after)
     raw = {"t": t[:done], "q": q[:done], "qd": qd[:done], "tau": tau[:done], "normal_n": normal[:done],
            "tangential_n": tangential[:done], "total_normal_n": total_normal[:done], "vertical_n": vertical[:done],
            "penetration_m": penetration[:done], "support_margin_m": margin[:done], "com": com[:done], "com_rel_ankle_x_m": (com[:, 0] - ankle_x)[:done], "feet": np.array(keys),
