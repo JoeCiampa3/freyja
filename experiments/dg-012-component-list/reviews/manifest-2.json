@@ -1,0 +1,2843 @@
+{
+  "schema": "agent-manifest/1",
+  "goal": "dg-012-component-list",
+  "round": 2,
+  "commit": "5c122397f88e071f1a391cbf7e21dc696e8dcc42",
+  "scratch": "../freyja-athena-dg-012-component-list-r2",
+  "planted": false,
+  "goal_files": [
+    {
+      "path": "experiments/dg-012-component-list/RESUME.md",
+      "sha256": "5eba604933a8614976080029cda6e36dac7913a721d7621683d2ac492831ef46"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/arm.md",
+      "sha256": "c7b0bce4192546da11816598494ccf22e1471c0687fb32834cb9ecf5c57ab76a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/build.md",
+      "sha256": "6b5b6e79ab45921161b7f154763642e9f28dfb31324402b04d5bade699e4271f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/fix.md",
+      "sha256": "81d9032e6d2ab3f26ba9c5bbfa89378f08ea7a65f16426ce5b5edde4cb60871c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/leg.md",
+      "sha256": "84d3860587f92712903849814140363cd65ebb4f32201cdadcf154e2770aa454"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/r1.md",
+      "sha256": "d10c0dabc9746f25d2157e6a4500240767afaea620edf8a7b6116d8e8f4237ee"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/struct.md",
+      "sha256": "ac22ed24ac76013c17b3e9ef51779ad19ec0995940de9fe5f13bbf3cdaa6adee"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helper-notes/trunk.md",
+      "sha256": "b9ec73b3fcb2e5be8a40d1e8d7178692c2b59347ef666b8faa25981a150cae3d"
+    },
+    {
+      "path": "experiments/dg-012-component-list/helpers/common.md",
+      "sha256": "52674e92380ef4c1d362fac401ff3de7de631e49c60190ae7865c4219e06b5af"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/SCHEMA.md",
+      "sha256": "06d3b38a318c1f17fc016ed4a095baeab27551af6ef43700f2ff4ea7cd67d917"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/claims.md",
+      "sha256": "608de1d12aba73b14ccfb831ab4d439e675f8baf69bf18e32a920147c6db982d"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/component-list.md",
+      "sha256": "bd64642dc48cb97c14ac23fe436ea0e843eb4ad4cd039eed1e1d1ceb65efc41a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/arm-forearm.yaml",
+      "sha256": "795ef0d847db58b72f9d1a2c6c0ce6da4f1320a210ecb2ead374278741539412"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/arm-hand.yaml",
+      "sha256": "c7512181138872af5b5b2909203d6f532ad08163f97d3fbe5776678679c0426c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/arm-head_neck.yaml",
+      "sha256": "4289e99f4259d4e2a01a4755f76db9e5efbaecfc025a52189d5c3606dcd0a201"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/arm-thorax.yaml",
+      "sha256": "7eca8ddd274b0a0d681d3ab6061ec19ac9a831423b18470b3dd7bca7b34ba235"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/arm-upper_arm.yaml",
+      "sha256": "4bda875803e302331fe21cc83e88dc53f1ca5e1ae7c56d9c5b4f0fa2b5d91487"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/leg-foot.yaml",
+      "sha256": "6e01537721ca19a7ef347681e3ce23c57d46df773dcbc46597fc09b4e06fc2a9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/leg-pelvis.yaml",
+      "sha256": "5afbd787ec05cc46d4ede2fa1de2933d1ea9c3b198c107a43ded43dd76a8ef3e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/leg-shank.yaml",
+      "sha256": "3f1c6ed5cb1f69e1bc9d1ca9d59510594804399c04151299a94723b9b3e22186"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/leg-thigh.yaml",
+      "sha256": "f070994fd665e5389340bf2725b81ef6a998a80e8a9a4503081451dd9b72fbef"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-abdomen.yaml",
+      "sha256": "5ef2258757cc441499a8fbef7846266eb698209bdc41908a91bb09df852706bc"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-foot.yaml",
+      "sha256": "7bee06f5561c28cabfdf29dca381cdc754cb7f2a8f81cd43ae74bb799bb94424"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-forearm.yaml",
+      "sha256": "51d4e61de2ed6031dcd494ac27842b4a11482b2b0a414bc76a48cfaee5033621"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-pelvis.yaml",
+      "sha256": "25aee2ed4a1f51574ef031dda6959fb9dee2210dff884f60f27255c76021aa04"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-shank.yaml",
+      "sha256": "b067b9acd99467eeb5d61ff817ada8fd49c999dc2c7797ca1ecaf753fd6fde0f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-thigh.yaml",
+      "sha256": "f420174dae49055750c933bce67049c5b7a335579f308b035b5173c85f086ea3"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-thorax.yaml",
+      "sha256": "1324b0a2e714a2a165eafca06ff0e2a071269a0d67686763ea853bb60023bf51"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/struct-upper_arm.yaml",
+      "sha256": "a3c327b3e0a7fc7f4d2a269e9b029a7a385d3b25abd526c2efb3ec2976eed259"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/trunk-abdomen.yaml",
+      "sha256": "b95ee36294f17b56b4bf1a9b8b3898632e67180eb75b1e2104777ffb6802b3e8"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/trunk-pelvis.yaml",
+      "sha256": "5956a52abf611b7126cb65350cfa98dda7616a23751fad8262850d6e93ea30b6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/components/trunk-thorax.yaml",
+      "sha256": "28152104c8fd3122bad66bc9fa77bec9a166cf73e4da0d96c4f896d86901d21e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/arm_checks.json",
+      "sha256": "09f97bf4e62014c6dd32cf74e4c77059219af2e25811dd67869098dcfd40fb01"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/arm_forces.json",
+      "sha256": "1f7058efccf212e0ef2fce8e53f8e0733006409b21a27a7e9c8066f1bd0fe168"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/arm_screen.json",
+      "sha256": "79c7e9bdd0df2c3618a843b07b118a30f078ad4cae1fa088636fa0dcf8e57c31"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/arm_sizes.json",
+      "sha256": "dee368c36e595a56b27f6f953d1d1b3b1067d76f25617ff13c7cdbfa73d2ee86"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/build_decision_value.json",
+      "sha256": "10b37e4b4c3659e00431ed87dd5afb77ffad1b828376e053daea3a03fc92130b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/cable_strength.json",
+      "sha256": "a54130da70491db5cc92b902336db66826c1fffde2f05460515b3cd59df0795c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/leg_ankle.json",
+      "sha256": "6cf6914bd505846e5c2ca88663eca85dff6d8cfe05d01e1c01d22cf86439ccba"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/leg_forces.json",
+      "sha256": "801387975ad308ca6b8689097b5797353d3976fea82b7cc04602c90fa877639e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/leg_hip.json",
+      "sha256": "0364f9512c41a78fd6c6bbb0160ad2128e91d56b1daa5fea19d379e82f39b231"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/leg_knee.json",
+      "sha256": "a0afb9e6aee20e8f49a3ff4348e2c873be8279868c92f6ebf5fd1038255bf0fb"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/leg_parts.json",
+      "sha256": "d14c727016c9e66b72ec6d82ca627ee584f1c4f5f94a723148173635216f9899"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-elbow-screw.json",
+      "sha256": "b8980fccb65dc4b99efcd58a2e9878e0730803586cf5b9343f6c277d0edf8a6c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-neck.json",
+      "sha256": "f8bab5a04acdf7e098939b41165a027eabae4557867b1e65f3efad074ee1c9f4"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-shoulder-pitch-chest-bowden.json",
+      "sha256": "7d048d64988d81e36bf6b95f9961f3f040627dbe8500d1ba1946d43395155da7"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-shoulder-pitch-direct.json",
+      "sha256": "dec816ebd57e10a5a82598cd7e8334653da8dd8f91390a7aa5e25a1d0784319e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-shoulder-roll-chest-bowden.json",
+      "sha256": "2702d732aec6d6a8c1e43796c7da38aa9ceda692063a514e30e5f0c90a467430"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-shoulder-roll-screw.json",
+      "sha256": "f8c7cdb032c89c988014678402c0b47a6fd11d5c3e82fd5606741dd00a4fcfae"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/arm-shoulder-yaw.json",
+      "sha256": "0fc3b1a5b81305e403efe0f58868da0a917f6ae9dfa799c1092766cd18e4f2eb"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/leg-ankle.json",
+      "sha256": "1ee24b2695f04d5cb67bd293ea031feb9d2d5de2f3f3a97d295b20788ce73989"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/leg-hip-axis1.json",
+      "sha256": "2bdf633923ed66c70c80e0835604b50a3a56127ee5a9a2aae909464169d1b6b0"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/leg-hip-axis2.json",
+      "sha256": "207e88ed60145b3f165dacd5ff0306ba57df7d760afe6c6b7fc1bf23e409fdba"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/leg-hip-rotation.json",
+      "sha256": "d19b4e866777e0e8dae37070188b60dc503f4a6f22c6f1ba11a951a3fc547879"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/leg-knee.json",
+      "sha256": "3ed4c3075573db18176600f7da8f784e003e2b4e94508a1e322fe167be4e8f1c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/trunk-spine-fe.json",
+      "sha256": "542ca7116b8a1e23fdd51374b302b43095afa889001f827f6c967fa0c1a6d457"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/trunk-spine-lat.json",
+      "sha256": "4dbc23c6fdb6300de2c23e576d92293a45aabf6d10afa6a2f38b23fca5248918"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/margins/trunk-spine-twist.json",
+      "sha256": "2a97ac7b9e6eab0157e25e65435f13105c939f1831b5040d48c2a68b5526a2d5"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/score.json",
+      "sha256": "beee91661302b3a1e5441d1d01200553d7e45506c846cc4b2575082be6eef0e4"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/struct_bearings.json",
+      "sha256": "4cad5c493e34b605609c0cff4e49d521e38ebeb7821e7ece1889e03c0bed2084"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/struct_sections.json",
+      "sha256": "1b9d4e562f8adbb3906cdd75c540cbc9617f999401ca2396ddce4f33b3f77f52"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/trunk_sizes.json",
+      "sha256": "844ec36b88ef2acce85937cae265e799a6f781acb4491d289ec3cf9a6a193637"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/trunk_spine_loads.json",
+      "sha256": "51aad4d86cbeaae178a9ae8b3371aa2c5e51d7ff45bde7bce5b0990c1bbb1ad8"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/trunk_spine_screen.json",
+      "sha256": "d4265c56277574e2701bf2be80295b492de847433b544cc168c787c774ab2ae9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/trunk_strict.json",
+      "sha256": "00b9b6f5545b38cff92fda563356fcdf33f503a29e74f0f1ded40a1b58c88ffc"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/trunk_totals.json",
+      "sha256": "458f445b8e577f3eb0d12d530a5774d4ca6092d2f764d46b50bff9d9104fd3f4"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/derived/voltage_sensitivity.json",
+      "sha256": "990ea5932e8cdd1699acff7b11fffdbfefc0019ab720a0cc801b281657258dea"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/drivers.yaml",
+      "sha256": "93152bcd97b4ad3242f2cf093bd07e895f3865e30cd6bed295ca5774a6f49647"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/load_basis/_smoke.yaml",
+      "sha256": "474dcd25b048a3e7ae1acae44228de90adb3a5fd341eb897617fb3abcb39e556"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/load_basis/arm.yaml",
+      "sha256": "87ee244f602f6e02680f0357429bd6992c40bf5b2a82bd96ddc1743817a0b573"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/load_basis/leg.yaml",
+      "sha256": "cccdb2f3c60c6e25a408c4db0606d33e4dbc1f40dfb91b3fab583d56429345cc"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/load_basis/trunk.yaml",
+      "sha256": "68f5a98e43358cca353470f1bafd8ff1f670c64bbaa049adae27c481e3e245cf"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-elbow-screw.yaml",
+      "sha256": "086b7f539e244581ed4a218fb841209a563c362e38930ea7fccda79cfac6ac4c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-neck.yaml",
+      "sha256": "3cfbc09278ebbc7c5fb328747d58b109c57d1e86563cdada162b193e57f6f813"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-shoulder-pitch-chest-bowden.yaml",
+      "sha256": "489be60739a2343cdc76321e9be6b2b7ca952d553e33131b26aef5530b38b0ee"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-shoulder-pitch-direct.yaml",
+      "sha256": "0d3b28047369e243cb853e2cb1f9d01b61ae1279e13069b31528676ebdde095c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-shoulder-roll-chest-bowden.yaml",
+      "sha256": "154a9cdb0441c8b8de734cd5795c298eb01a7eb06f4bb00a6e665b8feccb03a5"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-shoulder-roll-screw.yaml",
+      "sha256": "10439e01b57b3f5e665fa6daab4c0792a92a17134aa4bd57f91c850587ea6cb3"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/arm-shoulder-yaw.yaml",
+      "sha256": "78351b6f1d701732c39d58ef0b5679cdbe23b3e14bba673ebb79049e95ecf1a0"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/leg-ankle.yaml",
+      "sha256": "ac7cd06a0519b7fb43aa1094cf62cc2c7b1707f619e4477fe68b000141c02b68"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/leg-hip-axis1.yaml",
+      "sha256": "586f329042801c11ff59172cd7e69d5a9534cf010d9d4824c349bc092965cb1a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/leg-hip-axis2.yaml",
+      "sha256": "33c91e07475e3c09de7514867c7bb0d6c336bc6b8f0d5ec319276b4cc5756943"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/leg-hip-rotation.yaml",
+      "sha256": "43b8cf631065ae56cbfea508087b8abdd726caf5afab005cafb64d185b00667a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/leg-knee.yaml",
+      "sha256": "c75745844f946d52fc8b1218eec3a861088a50db96c153d03c28204d3ae65cad"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/trunk-spine-fe.yaml",
+      "sha256": "7d03b980019247694f323b713bdbe9c05e5b8e6fa0d897cac0786afd7502e9f4"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/trunk-spine-lat.yaml",
+      "sha256": "838d3cbf588961ba239332a21784f929aadfe3176698fb3d1011533190269487"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/shortlists/trunk-spine-twist.yaml",
+      "sha256": "228656686a9c765f4759b9f955f7e1dbe93a908c6aca248e32fd3554b43a799f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ak10v3-bowden_hold.npz",
+      "sha256": "5449fbcb02d21839b9f4eb1510327ed54c85a1fbe86f223fe00bb0f59b9a4135"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ak10v3-bowden_loaded.npz",
+      "sha256": "9cb1adb4b63f207fa4d716c95da67585eeddda91a6cca3f0780ee43be2dd540d"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ak10v3-bowden_unloaded.npz",
+      "sha256": "0514b998d468804b718eb5e2dfce5e1e096c43bfa0025920c379f7ec6d10fd5f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ak80-8-bowden_hold.npz",
+      "sha256": "51f9e3754dba998d2c0e2c65e7a04aae37e3e655e11e1363efb12502ebc70ba6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ak80-8-bowden_loaded.npz",
+      "sha256": "e6bb33a091ea8f4e8573402af3ab9e1564009ff0196c9264bca8a4ae3eb08011"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ak80-8-bowden_unloaded.npz",
+      "sha256": "d678966a976dcd3e3d12c2485952daaded26ab56969b7a0ea34fddcc8eb72723"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ake90-bowden_hold.npz",
+      "sha256": "eeb2723d8d683d3ad5b848dd43e359030241d9ecafe976d045e2e99be639b1a3"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ake90-bowden_loaded.npz",
+      "sha256": "b0f3b8557bf605ad7f15ddea2566220e222405829222ec8bb6a213f0b3714839"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_pitch.ake90-bowden_unloaded.npz",
+      "sha256": "a3c4e9bc368c85aad5aa150c4c6857b428fa54dd533c8a41d62257e98a198072"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ak60-39-bowden_hold.npz",
+      "sha256": "f547fc41b208c5281d9fbec39445d162873e94f578e7a0906b87a14667a3b321"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ak60-39-bowden_loaded.npz",
+      "sha256": "4e65462f0ea3346a6062c8dc7501d6fae73cada467402d8f05baf920c5912243"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ak60-39-bowden_unloaded.npz",
+      "sha256": "be240698ddb4037f44c9516e79456534b0a9850e5c9a1e892cea43fa0fd69fb0"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ake90-bowden_hold.npz",
+      "sha256": "a38138a09b637bd69e5df72669dd456793cec7b59a8d9a9fd82a6d0c62ae16fb"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ake90-bowden_loaded.npz",
+      "sha256": "5844c9dea5b7d4bdbd0765a3efa4843629c266fbfc4654749b7583d143d9ead6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ake90-bowden_unloaded.npz",
+      "sha256": "88dde52db68a022666c5ef49ca2d0d175b422edb26c9b6916c3932222d613e18"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.akh70-16-bowden_hold.npz",
+      "sha256": "1a02a58f5590a2c0ab450e9e1fdc32047ee222cdbae44c3ac0fcd93a432fcf3e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.akh70-16-bowden_loaded.npz",
+      "sha256": "42f4614ce6107909cf2a9b86cd3959e25c531f690272d725b879b22859b2eb02"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.akh70-16-bowden_unloaded.npz",
+      "sha256": "92b05eccac157004fa53c0d8cdbc60c2a41e98d89741c50047fb7041ba3e2dea"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.k044100-screw_hold.npz",
+      "sha256": "1d01c9112345dab3c59ee86b4b340baff656ca23445a2aec8c4032595b0e3dcb"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.k044100-screw_loaded.npz",
+      "sha256": "e31007587a8b6281ba898d735769864776d551db8387f5a6787543657ad52b8b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.k044100-screw_unloaded.npz",
+      "sha256": "1a2d844d063292aa78acbc871cbbb196025ff194d02b43013cc791963e0736be"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ri60-screw_hold.npz",
+      "sha256": "1d01c9112345dab3c59ee86b4b340baff656ca23445a2aec8c4032595b0e3dcb"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ri60-screw_loaded.npz",
+      "sha256": "ace3b82e8783e5d03bbf70b99a0a3f3607fdbe86d66481f5805c296695f7f939"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ri60-screw_unloaded.npz",
+      "sha256": "9ccc42c44859a5072882dd1703030d02d8170a1db781bd59529955db9333b3c0"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ro60-screw_hold.npz",
+      "sha256": "1d01c9112345dab3c59ee86b4b340baff656ca23445a2aec8c4032595b0e3dcb"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ro60-screw_loaded.npz",
+      "sha256": "d0642d504ee69457b03542b2b6f5bf74ffe0de65353bf125d4c6c2636d71e7b8"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_roll.ro60-screw_unloaded.npz",
+      "sha256": "854cb45ec60218a43f8529a6828876d348117fbf5b486ab8623954115174ca0e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_shoulder_pitch_loaded.npz",
+      "sha256": "e1fd8e3ab61a5578cfb03056e729161b80046f757f608422e3b3d3f04cd0e100"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_shoulder_pitch_unloaded.npz",
+      "sha256": "a19aeb5e9e0e76d20e424bfa560ab02a3057587f3f72266274d71f31771931de"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_shoulder_roll_loaded.npz",
+      "sha256": "f15120e9adc22959a1bdc793bc2243f9cbebb1a6820f5544c372e7da9777965c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_shoulder_roll_unloaded.npz",
+      "sha256": "72e1fa828841a5d17b0f2eccd6fe0cf3e45b79c112d57ecf2ed8fccb11e13a72"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_shoulder_yaw_loaded.npz",
+      "sha256": "43d47b32582bb471abd82e74bbbbf4940abb91d7f3c113b805c2ba35b5d39ed9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/arm_shoulder_yaw_unloaded.npz",
+      "sha256": "e5d1ac85be011a6c8ecf6c5f442bffe48376addf382679923659437f3e487b3f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_ankle_ro60x3_stand.npz",
+      "sha256": "24186c13e1cc26f8f46972346da1393c85f47b988d7bc148727c1468b443e865"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_ankle_ro60x3_walk_a.npz",
+      "sha256": "16b8de86ec16445c198a35f1822d145b50dcad73234e1c43612065841efe401f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_ankle_ro60x3_walk_d.npz",
+      "sha256": "241970945879ad5a18b2c3ab32c7e1962d33bbda39a8b978bbd484fa48959da9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_ankle_ro60x4_stand.npz",
+      "sha256": "e7ca68df08312dd0bf444bc660b98f9e97b2f581cfcfd2e995c2d153bdc6b3ed"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_ankle_ro60x4_walk_a.npz",
+      "sha256": "ef5ed49b1ea7d40a7d1fc3c0e28cff797dfe949518e97c63c36d46d44c809a04"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_ankle_ro60x4_walk_d.npz",
+      "sha256": "15890c49c550ecce74ea1b7a4b639c84326cb30cb0e3e7a0d8aa986f3b6d0b03"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_rom_sweep.npz",
+      "sha256": "b411f5734c0b97499238c5e9f819e6ef00bd47f7b6e6cf162b2d019c6053d888"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_stand_static.npz",
+      "sha256": "90107bb74ee12ad6f92b3310de400d0b9f8bc7794f2c4fd95c6e6cb374e15b7e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_t15_rom_sweep.npz",
+      "sha256": "d77471bb01377504656614de1a9a8f64c4fd076c5090588e7a9c377c44979b61"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_t15_stand_static.npz",
+      "sha256": "6dd782ffb88782b73d94daa5635004a73383cff7fa7746feb498943306fba3c4"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_t15_walk_a.npz",
+      "sha256": "d33ecc430935034a62e3b38b6a5f1a2a644c08a9d928f2731082f6036e9dc5b5"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_t15_walk_d.npz",
+      "sha256": "bf79c92dbfa2b5a9e247f0516f007dc52f0beafe86d3d9ef3b6d2dd8318f75a6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_walk_a.npz",
+      "sha256": "dec3812c012606ab4492608fd758618a43a155cf81a08e8ef5caf62ce6e9b96e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis1_walk_d.npz",
+      "sha256": "dca12820a38082882c1b93076dd8ead230e76f97c893342666281ee8be43b6d9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_rom_sweep.npz",
+      "sha256": "50091423822179a810e62c776f84053d79d9c496f8916529f5bdcc56bc6ab73e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_stand_static.npz",
+      "sha256": "d3edfbafdf3e62f7e439dbab206f963fd514cc38ece54b594bd6c3e3f523611c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_t15_rom_sweep.npz",
+      "sha256": "a7b7b7a45f3281614fb3eba299cd2d9d5e23c62d505b16c5a603ef34a295140a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_t15_stand_static.npz",
+      "sha256": "aed41ae59606136ce409a591e681ebed9380cf8ce34a07966b49bcaa59afa43e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_t15_walk_a.npz",
+      "sha256": "9fe329f375fcc48ff43cca4de7e850807ee056cc4c74b1d7a0cafe4c7c123d4c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_t15_walk_d.npz",
+      "sha256": "3778e4a61a4b40fb1bf7c93802e644e94b38517adab3bef731d6a5d65647212e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_walk_a.npz",
+      "sha256": "f8ffc3f48f080f15b69f24be04c4946506f560cadba4c19be644cd1c90681ab6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_axis2_walk_d.npz",
+      "sha256": "636688b65bcec9e4e2169ffee8771d57f0e17c4cb10a4bedfb6715ad8310cdc0"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_ak10_rom_sweep.npz",
+      "sha256": "c16896c64246416caeea8850ac5437b47291bb189f57ebb31de0703ad3332a28"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_ak10_stand_static.npz",
+      "sha256": "6467b032af911286ecd37f770ad5d58fbca1a36b6a8b995927ce00b661bd1f72"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_ak10_walk_d.npz",
+      "sha256": "61e0cb5cd6148112362aa2950bf260afcf2c9d7d730aa5d8e7b1f182f5c10e76"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_cable3_rom_sweep.npz",
+      "sha256": "644c5d460d99149f8435932805bee7b5f364c72ccf5b11febbf09855618b9eba"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_cable3_stand_static.npz",
+      "sha256": "6467b032af911286ecd37f770ad5d58fbca1a36b6a8b995927ce00b661bd1f72"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_cable3_walk_d.npz",
+      "sha256": "56ec05ce45df9440e78ef57b41126c333967691aef40dfed510242b32384d772"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_ple4_rom_sweep.npz",
+      "sha256": "dd73eab1e352875217aeb45f4f3aa0bbd307a13afe8b78d8cfdc1c132c708175"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_ple4_stand_static.npz",
+      "sha256": "6467b032af911286ecd37f770ad5d58fbca1a36b6a8b995927ce00b661bd1f72"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_hip_rot_ple4_walk_d.npz",
+      "sha256": "fc149576dfd3178caabb2d92458ca948064836a22781477ece89ff370a0fa475"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ake90_stairs.npz",
+      "sha256": "9c0b87827c64401f1485b583f30db4ce436129467cc1e075c2da3192f2945447"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ake90_sts.npz",
+      "sha256": "2e8cf4ae379531e819f5b66145bbccd702e8d93d21c26954e6bb5026cb93c66e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ake90_walk_a.npz",
+      "sha256": "ae3948d8d91445e201afb54a2b321eae5153210d23affb9f1baaf9991a8dc9c9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ake90_walk_d.npz",
+      "sha256": "e27326bc9f26cde5c05b7551040663968a2188ce4cf34102ef75fa1937230382"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85_stairs.npz",
+      "sha256": "22a31c39a7b366e2b5932f24b50cac89ec3dd43c8aac958fad722624f7b058a1"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85_sts.npz",
+      "sha256": "d00a43dbed3b1ef2e2f4abcf9aff12c674f3ac67c13b5cca62493879f9982d3e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85_walk_a.npz",
+      "sha256": "30923aad696434019f5c3bb435007d1fcfc15f923c70cb6ca9139818621c951f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85_walk_d.npz",
+      "sha256": "52c7b782a58669e1b44ca6bb7cfe7d62016ad9253c8a31466bbeafa236e5c9a5"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85l5_stairs.npz",
+      "sha256": "7e72b3942ccf069e32ce0ab70ceaaae26dde25231bec9d0df62efb260b1b4d77"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85l5_sts.npz",
+      "sha256": "4ca17fe4a96460656224cbfc844fc3986fe0db5eaa6c090835346b5dd3ef3b60"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85l5_walk_a.npz",
+      "sha256": "57eaf51b93c6d0f6e784e6b946049114800bc8f40b41cd1e32ade9c32077fef9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/leg_knee_ri85l5_walk_d.npz",
+      "sha256": "372c1561b3d454d10144d3cd97b660f244a52f2adcda37adde6c06b1ebf667f2"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/trunk_spine_fe_bound.npz",
+      "sha256": "3cb0da03c4f6aa91ed8832339e6055e79bda785748ba85ed2a86d56df359be84"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/trunk_spine_fe_moves.npz",
+      "sha256": "08d1705debd2469fb2d1f56c2de5e12a9380c0bc063d67afba4fa1a80ecea587"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/trunk_spine_lat_bound.npz",
+      "sha256": "a60c69173ef94609d682db5ba30515742a96e4db054fd14aa3c3dc37766b6cd6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/data/trials/trunk_spine_lat_moves.npz",
+      "sha256": "8ed825acc57324334d6cc2091bc1d94011f64e268817d9bde5c29fc88d6f6438"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/decision-value.md",
+      "sha256": "1a15d1c58fb01084d9d221e0b0b3bd428d70ebcaef7308bd594d538c1d160a9b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/figures/build_body_state.png",
+      "sha256": "3d46703e2f6f80b31da3c30f10a0de611301a9d0cbb1972c8f6d7247035edfe1"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/figures/build_body_state.svg",
+      "sha256": "26330f3bd58e22c27362b7b02796948ba689f267da20033f05a4934dee5391f1"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/figures/build_margins.png",
+      "sha256": "d3a5910fd4ad893b318dfac2311e6f01e58e5be4b639847d8d23c41209ba6c73"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/figures/build_margins.svg",
+      "sha256": "6f3da945b5533522e4616a3b0267a945da680a9ccbf8bc6e1033c462f3a46051"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/harmonia-rows.proposed.yaml",
+      "sha256": "74d29b74fbe0c36798e9acac60fd1efc540c3511ccc9ca04e113916dd38b3a23"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/score.md",
+      "sha256": "29f18170d43ce0f51ef65b02e09f99c9b143d86416083439f9c66bdd48964a09"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/arm_build.py",
+      "sha256": "5cede430c51bada4ea74e8ad49a728840bc1852bf270b157064783d348894b64"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/arm_entries.py",
+      "sha256": "12f8f76b2cb17f521d7a0df5f9899ad5e5e7a81c9519b384ba49783032ea942b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/arm_map.py",
+      "sha256": "73147a184cac84cb6cd12ebf6fe0ea3f1fb3e3bbe85ed60a83e3301671b1752f"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/build_common.py",
+      "sha256": "b8832d4772394881f6a095653c3a8cfc7caabf4fbf5a43655f56bd843404a786"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/build_decisions.py",
+      "sha256": "049bf797049a39526fee5b4647d60a17b342ab3a7f0690bd1d1e5780f8b0a540"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/build_figures.py",
+      "sha256": "b716075124cc755f93c152d67c829bee531b592127de470cd02032b0b821c919"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/build_harmonia_rows.py",
+      "sha256": "9d4d6d5988a763eaf7a7da7d92247d7970b9ad6e241f4c0a908742338f3487d8"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/build_list.py",
+      "sha256": "7f72fcd65567dec740196305c8b00a0631ab2f849b5bc70ac83644c3c4d87e59"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/leg_build.py",
+      "sha256": "a7cec453d2aaf11c1a624b8865fc54474362971164d56b287d6ff62f1fcdf6c1"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/leg_hiplib.py",
+      "sha256": "191ac82815f551cbd2cfd41f4c2fc769468413c84e5251eab8a7878129f540f7"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/leg_map_ankle.py",
+      "sha256": "654b5b8b2abe17e2574852eea51858c42e9b81feaa44a3712e9b23774f8ef6bf"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/leg_map_hip.py",
+      "sha256": "7c938652b279e723a9190d417ac5e32ed6548121e51a22286c558127d1b7f3a3"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/leg_map_knee.py",
+      "sha256": "3761890e2c20861dcc28a1a9be2ebe356f7fcc1b6040d69fa9b4d720d00db3ca"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/margins.py",
+      "sha256": "6a8a189c326fabf097c2aa40600c6bcb60cae563c663afb3c126d7137608ccc1"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/r1_cable_strength.py",
+      "sha256": "a6354cbdd7a1e5835d6db49914922b26f5a2857246a2e82cca5d63dc30ba842b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/score.py",
+      "sha256": "96570f4911dc289b01afae640e8f0fa3cb449946e1750b72d4bea9a18201ba21"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/struct_bearings.py",
+      "sha256": "8e491af7633c35c0880d31bc31eb374c18b22b8a7e63bd8608d843f62c9fa082"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/struct_build.py",
+      "sha256": "d32b22b97421773677c47b62dcd143777e3937cf5f11e1181474508ea0ca220b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/struct_sections.py",
+      "sha256": "32959d2a8ab45d7f6c486609f14db23780a5b5d738bfb958cd5766c1d74ecf6a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/trunk_rows.py",
+      "sha256": "5da921dd4dc2cb8e3477cd037d1a3ba9c577918e22a74e247caee5694d03a06d"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/trunk_sizes.py",
+      "sha256": "05ff50a3048cbe4cd4a96e7bdc0528c959ed7edce0f94edeb318a5839d98aca9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/trunk_spine_loads.py",
+      "sha256": "877a025d993927f5a5a0b1221263450452f14f36974cf335148357b2ff997570"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/trunk_spine_screen.py",
+      "sha256": "1448c558bab8b7eafd661dd4f0f53cca6014bffd547bfa02e022c1a057879f28"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/scripts/trunk_strict.py",
+      "sha256": "69b45f341bd9c52a0bc60056eeaa027880e6118cf8361b08916a30d8cdd99f7c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-maxon-eci30-45w-48v.md",
+      "sha256": "4ac646a304378e20f3986499937b0ef510137a0ca0500f1c47b0c00c1f736fea"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-maxon-eci30-75w-48v.md",
+      "sha256": "bee097ebb9105513d04186015e4266c81ad9fbb409689d6c8da77b63990d1746"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-maxon-eci40-100w-48v.md",
+      "sha256": "72ea0ca4ef24d11df525c6fdc5a39ea649d429426b42ba298535bcbf60112d30"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-parker-k032050-48v.md",
+      "sha256": "e54114d3524a8b26c434f35f9e0a87b1373e2efd5ef1cf1bf1d9db6103d87ce0"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-parker-k032100-48v.md",
+      "sha256": "2655b21e6839bc383b458c9c3029ab942050de3b91d9412a68a827f040404029"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-parker-k032200-48v.md",
+      "sha256": "a1692ef16b2d5a8347547e5c03e69ff33d4dad5bc1859b9a39cd6224e6143ac5"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-parker-k044050-48v.md",
+      "sha256": "da7635537121677529fcd18b7249250189d1fce3c7ab1b3cf083280bd8f6b28e"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-parker-k044100-48v.md",
+      "sha256": "ba74398af3cff4991961be93a150d09ce8543fc472b71853cc7188874d27330c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-parker-k044200-48v.md",
+      "sha256": "8a044f71b1d89935b87fe08a27e17b8f358991e75b2e2d99f92ce9d9e24a113c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/arm-sources.md",
+      "sha256": "bbddb2790654b7e58be3deb3e17d8656644006558bd5a64dfe9c49ffe25e2eb7"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/leg-sources.md",
+      "sha256": "986c0a466b33b5e63991f77b1790bda8207cd5f1a1b0f6b2ba3ef053ff125fa5"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/struct-sources.md",
+      "sha256": "e9b66e8c3accd3c72edadcd794c08f2cf8618d0d2aeb68c74380a202e4161706"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/sources/trunk-sources.md",
+      "sha256": "3e04b0fe8288a12a77dafce3271d35304e3991a110f959b815d4c626d216a200"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/README.md",
+      "sha256": "eeae09cf95cd47e718c3efca344279ca0f56b59ed8b9a4ad1ee9642926df976a"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/data/trials_walk_1p4.json",
+      "sha256": "cf13d7a9e210639f1f74ae75b14368c978605ef1e3c15488528cb90bf35bee57"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/data/trials_walk_1p4.npy",
+      "sha256": "b54b10c700a2ce193672a1b429db3a57fe35595162f02942fe199ddaaf97464c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/catalog.py",
+      "sha256": "3dfa65c579c316e9fa555ec072f2ff3031c2456467766ea31356eaac7a5ba5a6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/chain.py",
+      "sha256": "fae298f03f4ea0ec446f653232c8d52a115cf4645ee671433b8a1107226926fe"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/curves.py",
+      "sha256": "e7e17986d955ab8cbb8b08a45f32c1294f762349d8516ce19b8dfb0063cad972"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/demand.py",
+      "sha256": "8fe26653ffce43d1cc3b86760d8f049bac5cf67a6795ed14a8e668c7fd58c714"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/layouts.py",
+      "sha256": "ba0cd4c8736638cd071c98ff3a942b1820ab6c43b01ed1c63946846bbd206bbe"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/hiparch/rows.py",
+      "sha256": "85a8fca5989707795833bb5e1396d1ee8141980d80bc6fee1f3af438bd134108"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/fit_packs.json",
+      "sha256": "5da17c02fbc2179d6aae1168ab1a0105a7912b69f6f66d3ce01691e88c018816"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/trep_needed.json",
+      "sha256": "577fe4dba9b6edda61abc8c0f8f8409a8461b4fdf1d3ffae41b0886d41b430c9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/trep_needed_chart.json",
+      "sha256": "ed04b74c12e53e31307abb8e3da5f36cf495f86dc3f39171028314889045bab6"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/trep_needed_dataset_direct_fe.json",
+      "sha256": "fc23aea76033851ea7bf89462471cb3dfd06b1afa64c35189d58cf80f2333a4b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/trep_needed_dataset_direct_fe_chart.json",
+      "sha256": "d41fda83a4fa770a92fb94a917a041adb54d021a455daf92cb6f5ac78451d277"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/turned_final.json",
+      "sha256": "61c450e8d9eceafcd5404f5bf8540f5b5aaea33a15a3410a0ee7e424faa6523d"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-001-hip-arch/results/turned_final_chart.json",
+      "sha256": "e87febafc1e5eb376917c0ee31f1336ef0e8ace3fec6b105eef446289babd315"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/README.md",
+      "sha256": "1e2e0393ea4c2b1856f3997ce770dedad1b8e9521cfa85812433db26f106a75c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/data/knee_trials.json",
+      "sha256": "4fb4b92f1dab0f1526b4a1e20e2042fea8fed5ecfbf9012082819c8f24fa0c88"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/data/knee_trials_1p4.npy",
+      "sha256": "816b3b45e8f28683565db10d570a4bacb308aebf3c004bc4e4c94f18bf00f6ae"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/kneelib.py",
+      "sha256": "155abaf79972e822dd5d0e8dc458597623577b013c753a307a07459e7d527d96"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/out/a2_screen.json",
+      "sha256": "1a7395b9847d5d5f930a23d8458ba07d919bd2619e91a9acfa3c19e6c1201ecd"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/out/a4_lever.json",
+      "sha256": "61b1e9b8372658e88bc0a94153eed896945d36aebebf1858e81dc1e69074e574"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-002-knee/sources.md",
+      "sha256": "eb89f24a8c6d0af4dea51002a560bfd40b6dd170687b9b278653b4efb8536251"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-004-ankle/README.md",
+      "sha256": "2980194b242aa668fc14af4822636858f01ec3e7f6c6408e635d2bea7021c2ed"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-004-ankle/anklelib.py",
+      "sha256": "988db5447a61b70a5391166f045671db7cd360894540147f29491b6f05c9ef13"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-004-ankle/data/ankle_trials.json",
+      "sha256": "8da3486ba70ec298835226709d975ea84a2f004de36b5cf82a354107312eefd1"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-004-ankle/data/ankle_trials_1p4.npy",
+      "sha256": "29f8e65d4c7db1326c825aa0a8ae47b764e3f19632ccfe0027cd6b6f102f627c"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-004-ankle/out/a7_slider_ro60.json",
+      "sha256": "9cbd8c8040697bb7e828f94c2ec389e4c27cd0ee4b56a971ade7f238358087a3"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-004-ankle/sources.md",
+      "sha256": "80c78cc7ecf627578aac0d315ebe4cee3e469e96a8cb5826df742686fecb8ade"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-008/README.md",
+      "sha256": "5670b4bbe078c424941676ef3ab5affb2132fb55fb57c60a07ab7cde1ae15b13"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-008/interface.json",
+      "sha256": "e0704fd9a9b5dc140ff4d6bb89120d18cd06f742c35c6f04a05fba8c767012b2"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-008/loads.json",
+      "sha256": "a9c742057190725e495bdc1a7f996d48905d11005690c03c815623372c9a2e3b"
+    },
+    {
+      "path": "experiments/dg-012-component-list/package/vendor/dg-008/twist_loads.json",
+      "sha256": "aa67438ed2b2b01eed8105bfefeb34758150ad497baeb99d6492abdb9cc6f611"
+    },
+    {
+      "path": "experiments/dg-012-component-list/proposal.md",
+      "sha256": "62127041ec9cfd9604075a9050bced851f99dbab923aba660dc8aea0fe2115b9"
+    },
+    {
+      "path": "experiments/dg-012-component-list/reviews/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/dg-012-component-list/reviews/review-1.md",
+      "sha256": "3db09c110b78366770659611eb41db70e60c182b1d84662f7bd01eaaa492cb32"
+    },
+    {
+      "path": "experiments/dg-012-component-list/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "included": [
+    {
+      "path": "bodyplan/PLACEMENT.md",
+      "sha256": "2aeecc8bf3c392e3d7d87a316a149dafe86bbdd37d3e96c33bfd180b79358a86"
+    },
+    {
+      "path": "bodyplan/STATUS.md",
+      "sha256": "303bdab701fa6fdb0a023cca83fd9d0064f9996abd48c4e5e87ab0e40158bce4"
+    },
+    {
+      "path": "bodyplan/allowances.yaml",
+      "sha256": "32a4affb55758dd6590e70758aa88b6cbdb896754ef083e22ada325a18c287fb"
+    },
+    {
+      "path": "bodyplan/derived/level0.json",
+      "sha256": "e61ed4b006d9e6a9bbaf0779767980fd4a5b87942352bd495e7ff92696ca6be3"
+    },
+    {
+      "path": "bodyplan/placement.yaml",
+      "sha256": "f566e6dd21bbd9511b3d8461e2aaf918987fc24d41b43cae57397249c5df39b7"
+    },
+    {
+      "path": "bodyplan/policy.yaml",
+      "sha256": "b7798a9ccd3153414a370960d0ed97e5d08191f13c608c7f8ea55b9a0ee5a2fc"
+    },
+    {
+      "path": "bodyplan/splits/jnt.ankle.yaml",
+      "sha256": "d5eee5332e28eb19dd414ae942a6511ba6e7741ffcb0ca750602f6d598844b4a"
+    },
+    {
+      "path": "bodyplan/splits/jnt.cervicothoracic.yaml",
+      "sha256": "ebabb6edff244f7185f25c5216ce72b69dd1309f1aa02aa30e6c550e940eb9bb"
+    },
+    {
+      "path": "bodyplan/splits/jnt.elbow.yaml",
+      "sha256": "3b9eee859ec3d1e32b12d539f2991484bdcf3a5bf6dfc0981692b77723af4439"
+    },
+    {
+      "path": "bodyplan/splits/jnt.hip.yaml",
+      "sha256": "afe0ef328135caed14b26f9523b6087a0304dd2668a5d914b6333f3b0fe23782"
+    },
+    {
+      "path": "bodyplan/splits/jnt.knee.yaml",
+      "sha256": "9d5b34fda8d896001a3757c0c2b60ee5c42d3fb207ed5d05ae9e70d5e2c01341"
+    },
+    {
+      "path": "bodyplan/splits/jnt.shoulder.yaml",
+      "sha256": "a960606409cf161f40299f6e76908c47b850c81ee9f57a668ab188b44cdeab86"
+    },
+    {
+      "path": "bodyplan/splits/sys.battery.yaml",
+      "sha256": "220cfc5d3fb87f15193f0e1337fa972b817a0fcedb266149addf5e9f3580e7b7"
+    },
+    {
+      "path": "bodyplan/splits/sys.compute.yaml",
+      "sha256": "5484f8d440da881d5d5c6a6770a4aefc2ca6b5ff7020c2c4d1d92153abf0250e"
+    },
+    {
+      "path": "bodyplan/splits/sys.spine.yaml",
+      "sha256": "8ce6ad0d2fec18fe0901bed46c92d095ed571d22a6a4dc2092f45da67afe2ee3"
+    },
+    {
+      "path": "bodyplan/zones.yaml",
+      "sha256": "52fde2df3ebf0da49610a462a0a65d48546c2393e119fd1211a8b09cae96394b"
+    },
+    {
+      "path": "catalog/actuators/_INDEX.md",
+      "sha256": "d94ea49891fc6b56746ed47a75384b75e95d526e48d7ad9abf8647d46cf5e7d7"
+    },
+    {
+      "path": "catalog/actuators/_SCHEMA.md",
+      "sha256": "9eb50969e02827bd97d690170f4c55a7bcbacad82ade93397ef1e50bc55ed973"
+    },
+    {
+      "path": "catalog/actuators/actuator-torque-curves/cubemars-ak10-9-v3-kv60.jpg",
+      "sha256": "0e0f8fca8d40223c5f5911a08179254f3ab4e00899677ebca83b70a3e584cd7e"
+    },
+    {
+      "path": "catalog/actuators/actuator-torque-curves/cubemars-ak70-10-kv100.jpg",
+      "sha256": "f39baafc401e9d33183a4cff15f9e2cfc7dc37c3fd097728d7a4744b792c0b38"
+    },
+    {
+      "path": "catalog/actuators/actuator-torque-curves/cubemars-ak80-9-v3-kv100.jpg",
+      "sha256": "922da66029522681c8af091b3622a63085db2aebcffd14ea54369e851368210e"
+    },
+    {
+      "path": "catalog/actuators/actuator-torque-curves/cubemars-aka10-9-kv60.jpg",
+      "sha256": "805883fcf07dd4e65a94cf155ecafa802b5ba675693d35d90449a71855c8df2d"
+    },
+    {
+      "path": "catalog/actuators/actuator-torque-curves/cubemars-ake90-8-kv35.jpg",
+      "sha256": "8d09523689ea5066c31fd663ab3d579db93d57fb062297219aeb17a20314e7a0"
+    },
+    {
+      "path": "catalog/actuators/actuator-torque-curves/cubemars-ri115-ph-kv40.jpg",
+      "sha256": "a819bde5ca4b960bcd74557797721b18dc8a7365e9c5d3525d2160b1ae75f67e"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak10-9-v2-kv60.md",
+      "sha256": "ec70c81dc370400f112f1bfccb25b200b1115a2b993a940ed480d09a0c4e43e0"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak10-9-v3-kv60.md",
+      "sha256": "3e626431f136e00c1fabb47d1f5f54e7c2fbec655dcdd90bdbc0139c8b879def"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak40-10-kv170.md",
+      "sha256": "a26b6e650fa4d1e992728c034de72caea9c8faa737bc7335b7c5b93418d37473"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak40-10-v3-kv170.md",
+      "sha256": "97b97950a126ebaaea8a7cc4311e1a950cc3c3c0e5f26ca4daefe30097ab6da7"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak45-10-kv75.md",
+      "sha256": "a7e246517f21c5d5b9c7aa99b4432dba509d6c17df39a186be069adb057d9b03"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak45-10-v3-kv75.md",
+      "sha256": "bcd6cf4de8c88cfd49c07c6c39575531567ac32f3df20194e88f01ec6e910a8e"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak45-36-kv80.md",
+      "sha256": "c8f756d67f175ae837bdf691bdf3473bca1b49b0603124cb91e1b2e5888a0e71"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak45-36-v3-kv80.md",
+      "sha256": "a5047d939d983c136dcacc26fd4458ef84591746fe1dc0c898626763437fb7d6"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak60-39-v3-kv80.md",
+      "sha256": "31eec33ecc4aeb9981419755c2152731ef7418c65d3fafede7e1c6b870f8a563"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak60-6-v1.1-kv140.md",
+      "sha256": "f898a7f8dd8dfa62de957bb2a6b4145b6425529e861bf9daa0e36eefe632829b"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak60-6-v3-kv80.md",
+      "sha256": "ba7180e5281def20121fafa162d81ee2bed55dbe55c3ad76c3e0b8b6f97881e5"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak70-10-kv100.md",
+      "sha256": "9ec2341fad51deb003f701524c53cc3badcbfc695e26b6af21358c16065d28af"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak70-9-v3-kv60.md",
+      "sha256": "fbfc9b7e37add7603d25e57d7a79119f55acb0105dfec7a59ac03be251d91851"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak80-6-kv100.md",
+      "sha256": "042d47ac01667d85c9195c399e5301964951e2a117f3c512460111327bbf6fd1"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak80-64-kv80.md",
+      "sha256": "877be069f9e643aed1b2ec8dd2551104e04cde5bc8fe0ff505552e08d8dc8175"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak80-8-kv60.md",
+      "sha256": "71804246c4dfb84a7f37ccd0ef21f2bf970c4c50e54e9208eb90cb9e6f8886c7"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ak80-9-v3-kv100.md",
+      "sha256": "b6237eed3be81a9880877a21e72568804e44a0e59dd4f187357a0804804a3115"
+    },
+    {
+      "path": "catalog/actuators/cubemars-aka10-9-kv60.md",
+      "sha256": "f63ff50a9132b51627396b45ac6bd37f2b04dd82c648d1e5877213b73509860f"
+    },
+    {
+      "path": "catalog/actuators/cubemars-aka60-6-kv80.md",
+      "sha256": "f771320a49d380402d3ea972ae85299ba1e34a0654a3757652bb0380d77c6297"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ake40-6-kv90.md",
+      "sha256": "1c8bd8f4cabd074dbdf40a5e76f97c58548f0556905405aee25494cb1870b45d"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ake50-8-kv110.md",
+      "sha256": "4345ddc846b2d4c50fdc952d5c9c70a7fc89f899bc255d51135fd9492122f46f"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ake60-8-kv80.md",
+      "sha256": "f7bd6969c0e8fe0d58fb1dfcd25bf9d70e22ec95b887ed02ceb927bef4b5cdf6"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ake80-8-kv30.md",
+      "sha256": "f6758cd2e740b4d3d0a1253debbc826cddfcc7003b11e7f36037a4c55ba58b50"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ake90-8-kv35.md",
+      "sha256": "f9627cf3a07df8a812669c0d7edc9972f38e6d5716fb5a402e0b1c30f72fe911"
+    },
+    {
+      "path": "catalog/actuators/cubemars-akh70-16-v1-kv41.md",
+      "sha256": "cbda434e9c43fdd84a9cac7690ae3cca0150efef9a130c6f8762a8eb5c44c2e4"
+    },
+    {
+      "path": "catalog/actuators/cubemars-akh70-48-v1-kv41.md",
+      "sha256": "20f6c86252e7d09058bc206f6e9eb00d1c2540dca800b56f7b20b3c359ed4c0d"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri100-kv105.md",
+      "sha256": "566bbaabb90b6cb9636a4f2215098931fc1ba6a545a13bf61cf3c035d2309d20"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri115-ph-kv40-connector.md",
+      "sha256": "991c77761a6312362c386921319858192ec5e394420e9a952380fb7d6cc60ecd"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri115-ph-kv40-welded.md",
+      "sha256": "e0100f16cfb3d9af8dd3e7d4790a7622bddccdefafc18ffa7bfd5420db1adf60"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri20-kv600.md",
+      "sha256": "3461a9edcab629d8bf9349bfae7fda618d58a1c57dff984ec92a444ade8b172c"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri30-kv260.md",
+      "sha256": "845281fe81ae0ceb2a71d7fb99dad56800a65000d74e60bb3a5bace13fb3aaaf"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri50-kv100.md",
+      "sha256": "f66e164b6f2cefd669c4b7adbe813b1071209449fd48c5752464479f2300a9d2"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri60-kv120.md",
+      "sha256": "5036d261f1c54fe9c20d235289f0ae56274679f56afbd48eced39c41a54d8e19"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri70-kv95.md",
+      "sha256": "19f31a78f1b023733506574d36922aaddc55f5e446e82a35b72fea345b8eb369"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri75-ph-kv70-connector.md",
+      "sha256": "1ffb3a06ba9c868ccf85409f2b07e9f9f5d977f9ef30025e17bc73ef6e089670"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri75-ph-kv70-welded.md",
+      "sha256": "87a0a97304bad210dba7dbc2baae8587816da142d0469a2ff1cc1b47be161a9f"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri80-v2-kv75.md",
+      "sha256": "7b683f60a632044985b2a71ce488d06b407e110e9cd0f5957c88043bb9bede31"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri85-ph-kv85-connector.md",
+      "sha256": "9acd584e7aada13823535d716b10cb2f27e59a6593d5ec04ff80191ea2ba6c91"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ri85-ph-kv85-welded.md",
+      "sha256": "a7d4ebacdd468db7da6086eec832066dc469adfe3d6ea40706e38995b1c15028"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro100-kv55-lite.md",
+      "sha256": "5834a208fc1d438e79207e37bea8b4ec68e633265770e1a59acf293a301854f7"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro100-kv55-standard.md",
+      "sha256": "6970c15f3b2320f4c3d1ac3f7debfed5e9da6a39edcdaf7437b79360bacccac1"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro40-kv140-lite.md",
+      "sha256": "185cae73c6e6b01ee43bca1eeff27fc90e5ba3310d65a58847c6dee615c5c129"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro50-kv108-lite.md",
+      "sha256": "e18a44483a2fdf56389e8dff8ab2c9e7dbf9bf70c87ceb9d0ff6562b9e221b5a"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro60-kv115-lite.md",
+      "sha256": "65f1235bd1ee0c8d0a1f102ac9fe82d001c1399960d579c5b9c23df804bbdcec"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro60-kv115-standard.md",
+      "sha256": "da45965831cbdd161b8c671e318c71f36daf03d1e4ef1a8fb296ecd75bfc817f"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro80-kv105-lite.md",
+      "sha256": "6c7f72df751c27be6cc43b617e768a939b3d891261635110415cf1d1854abf32"
+    },
+    {
+      "path": "catalog/actuators/cubemars-ro80-kv105-standard.md",
+      "sha256": "b90e8ec8fc6f214738b9f589382381e0161eee9c48596a64f2f7ca96a8fcb946"
+    },
+    {
+      "path": "catalog/actuators/parker-k032050-7y.md",
+      "sha256": "1b2b3ab9c8cdf0b2c7f7ffb58b220598a6136084aec8e91542a262a6f4db0b82"
+    },
+    {
+      "path": "catalog/actuators/parker-k032100-7y.md",
+      "sha256": "e2204541169a49fe1a9cf288fec081b135750833845abfb2cad0e1527402b2f1"
+    },
+    {
+      "path": "catalog/actuators/parker-k032200-7y.md",
+      "sha256": "d97ddea653c34adcbd5274d1b31d427d77824429e3b76401893c1040cead9cba"
+    },
+    {
+      "path": "catalog/actuators/parker-k044050-7y.md",
+      "sha256": "35c8334436577a241250744b6cff285e41fdb3bf11bb5c37d3a61ae8fcebe9d7"
+    },
+    {
+      "path": "catalog/actuators/parker-k044100-7y.md",
+      "sha256": "291289141ee76a951e58a60aac79e50387aa9b6dc629a24bb358b8c6fc1065e2"
+    },
+    {
+      "path": "catalog/actuators/parker-k044200-7y.md",
+      "sha256": "b86528eac2e1bc5e5edde9d4bb0074dc391a354d4ca61824af9b7a7735c28f62"
+    },
+    {
+      "path": "catalog/brakes/_INDEX.md",
+      "sha256": "224b20547eeabd2379ad79e6d3cb37bd0121207e5028ababbe56a35726eb157d"
+    },
+    {
+      "path": "catalog/brakes/_SCHEMA.md",
+      "sha256": "a99e9792a268ea453c78122be3f2004bab607d5392c099f93aa2a409cb3a7632"
+    },
+    {
+      "path": "catalog/brakes/kendrion-servo-slim-line-04-500.yaml",
+      "sha256": "bfcd11305240462c83b8310fa5b20ef1a24d416a3797fd0df6082022d3f7464c"
+    },
+    {
+      "path": "catalog/brakes/ogura-mcnb-3t.yaml",
+      "sha256": "54d6bf2ac01ccffc5b24891adb60e0c20003dc1a464f6449a075f676516563be"
+    },
+    {
+      "path": "catalog/brakes/sg-transmission-type-56-03.yaml",
+      "sha256": "ec3d461045b1823fdb814f474ed9045986b1b5f10d1da73fd85fef85dbc43051"
+    },
+    {
+      "path": "catalog/reducers/_INDEX.md",
+      "sha256": "63577f86102a703a6c1f787ce90faba04e386a0df7156990142e21480257f546"
+    },
+    {
+      "path": "catalog/reducers/_SCHEMA.md",
+      "sha256": "8de2b88996335af964916322664cf6be9c3778ef732dbbb7112fea0e1caaa2c6"
+    },
+    {
+      "path": "catalog/reducers/harmonic-drive-csf-8-1u-f.yaml",
+      "sha256": "ace1e69e97a2898e38b10f5a1810e2be8ab1c98865a61a2de9e963b310269ddd"
+    },
+    {
+      "path": "catalog/reducers/maxon-gp-32-hp.yaml",
+      "sha256": "9d95a3d14828567ba40707f7c9ee5098c251002ff1e90aa4e078085e0ba0e824"
+    },
+    {
+      "path": "catalog/reducers/maxon-gp-42-c.yaml",
+      "sha256": "f7890754120f781c39120472c7cb9b640012570b1148ce6a440e4d973c7420f9"
+    },
+    {
+      "path": "data/characterization/upper_arm.json",
+      "sha256": "7e808a3abe40291520d4e076d10c42387c7a61a2860497d57b1fb34fd99b6b48"
+    },
+    {
+      "path": "data/drives/jnt.shoulder.json",
+      "sha256": "5b97ac28c6e9b30def4867d3af24d4d41f5f8a75c44a14f98aed69a11a1fb005"
+    },
+    {
+      "path": "data/envelope/abdomen.yaml",
+      "sha256": "b67a1b8cdab3465e9da0286de89f7d7d7c1db6756e206a7bf0747259522ba47e"
+    },
+    {
+      "path": "data/envelope/abdomen_sections.csv",
+      "sha256": "717753c49fa4e3ef14b23f6cf4d7563034a3e8ecab68ca0a9f1369d2776e74be"
+    },
+    {
+      "path": "data/envelope/foot_R.yaml",
+      "sha256": "dbd18fb88abb2e9b738c610267b0e239ed75faa7f1287fde71189fe0b7deac4e"
+    },
+    {
+      "path": "data/envelope/foot_R_sections.csv",
+      "sha256": "a526d62d86bbd27900bd252ff3b0f3e978b62516848336753aecfd6c722ab635"
+    },
+    {
+      "path": "data/envelope/forearm_R.yaml",
+      "sha256": "aca436e2586385272c0dd4a45b2e0353f0d5c078f052c97a7afd241fd56a7b32"
+    },
+    {
+      "path": "data/envelope/forearm_R_sections.csv",
+      "sha256": "fd89369c7db31419466e295c711fa141a0ec842eabcf424f8018a03938263d1c"
+    },
+    {
+      "path": "data/envelope/hand_R.yaml",
+      "sha256": "72b8ee4d867c9014e23084fd74ad3ff856d5590434b73e39fcc23b072db145ce"
+    },
+    {
+      "path": "data/envelope/hand_R_sections.csv",
+      "sha256": "bfeab8c414b4960ecca2bb48b477820543b4090d4cdb536f9e7919443e5801c4"
+    },
+    {
+      "path": "data/envelope/head_neck.yaml",
+      "sha256": "e0cd5ab598a2abd0c6f2080d00f9a0926ed8fd2102525de5c41a586707c63579"
+    },
+    {
+      "path": "data/envelope/head_neck_sections.csv",
+      "sha256": "54f80f658fc1f6e61ef93d86554fc299a6858801de3b152d7190236f3b618f0f"
+    },
+    {
+      "path": "data/envelope/pelvis.yaml",
+      "sha256": "4e53f016efee9156120a971aac4e1a8fd9ba370a39110e6210d7a8a062297fc4"
+    },
+    {
+      "path": "data/envelope/pelvis_sections.csv",
+      "sha256": "bc6979c8f9177eaea95c3c1bae6c5caa3dad6be7972844f5446d408e0f297466"
+    },
+    {
+      "path": "data/envelope/reservations.yaml",
+      "sha256": "a6d90222d9fcca11e35ff48bef846d855feafeadd6c48c1e60bba2d3ff191c90"
+    },
+    {
+      "path": "data/envelope/shank_R.yaml",
+      "sha256": "10303d7e59b3f29a397c8ef76d8664b6a369eafcf9d467a02f95a34609ff22fc"
+    },
+    {
+      "path": "data/envelope/shank_R_sections.csv",
+      "sha256": "46167e61961a414874e47e38bbcf3fc1e0dc7f32be0f5071cc5ad86ea6335eff"
+    },
+    {
+      "path": "data/envelope/thigh_R.yaml",
+      "sha256": "60a7a1a1aeadb1737c1e47fd3f3cf927191d9a417a0db7ee35d0ff56a0738489"
+    },
+    {
+      "path": "data/envelope/thigh_R_sections.csv",
+      "sha256": "621a3247307b4902c0b0b9903fee4d610a44eadf06a2de07ecc6f590d52b061e"
+    },
+    {
+      "path": "data/envelope/thorax.yaml",
+      "sha256": "3cdd1bf5dda4b0dda4eb16a50bdecc390905803d891a0a17bfd11d23ad640828"
+    },
+    {
+      "path": "data/envelope/thorax_sections.csv",
+      "sha256": "3ca2519b69f304101e6b847b2fb82c2e67e6560073e370b995006d05e01cc57c"
+    },
+    {
+      "path": "data/envelope/upper_arm_R.yaml",
+      "sha256": "bf7a7bdc9aef10d54aa580eb7c325c6035965bb4a837eba3869f7523fcfaa3dc"
+    },
+    {
+      "path": "data/envelope/upper_arm_R_sections.csv",
+      "sha256": "fe33c603ef5bc4fd2c284b733fb5bd03fd4c68814afb5eed10e842e5be436864"
+    },
+    {
+      "path": "data/maker-extracts/spine-r4/bearings.md",
+      "sha256": "199e1b727d19c68530f87dea51ebc1add45a77c0722ab50b7fe3e0a24acce601"
+    },
+    {
+      "path": "data/shoulder/axis_search.json",
+      "sha256": "e88910c3f0bc412a4cec483e7dbb0be8fd3439c105c465cd3e6b6d9adde5f4f1"
+    },
+    {
+      "path": "data/shoulder/demand.json",
+      "sha256": "c5ac773d232b3ef51f33475dbb33d084443ce51a23847e91b03520ba01029be1"
+    },
+    {
+      "path": "data/shoulder/fall_arc.json",
+      "sha256": "b14bc848edbeda82ed668e2da7afcd9d9c46072f788483052751ddf20e0a692a"
+    },
+    {
+      "path": "data/shoulder/inputs/packaging.yaml",
+      "sha256": "f09bbf5f4890b6dfcafc4692e454cb7e89b334a078020608a219089202a6a1dc"
+    },
+    {
+      "path": "data/shoulder/packaging.json",
+      "sha256": "cc347c05f0710fa2b584931e8e51f04d9ded72fd9e08ab7d1ec88415ffc8df7f"
+    },
+    {
+      "path": "data/shoulder/room.json",
+      "sha256": "b9ef502caf745eb50a98bdea255ee388aa458a8e283fbc160c5c06b6b05b19ff"
+    },
+    {
+      "path": "data/shoulder/yaw_concepts.json",
+      "sha256": "9ef9a3e02e514c3a7c87f2e85110c80ec20fae0346e1cc3a59a3ad2e101cc8d6"
+    },
+    {
+      "path": "data/shoulder/yaw_elbow_room.json",
+      "sha256": "c5c7ebe2802580dcab0e901167bde5f14a0f811cf97fdfc41044c92202eeddf9"
+    },
+    {
+      "path": "data/shoulder/yaw_room.json",
+      "sha256": "9ab3f0566bba5074358d5aa70159ad66d4a23d1573d8586a271d25b02927a1e1"
+    },
+    {
+      "path": "data/skeleton/cage_cover.json",
+      "sha256": "89b3c8a4dd6a108683ac2db2d891ac9cd66f67090ef9301898d9449b50a6bb91"
+    },
+    {
+      "path": "data/skeleton/ribcage_fit.json",
+      "sha256": "1bdb20382100b00eee1098578caf1fb8348f751bcc8fd47ea3845e4baf1ef82b"
+    },
+    {
+      "path": "data/skeleton/spine_column.json",
+      "sha256": "af4b18eb69be9312b3e7d0bd08b976462fbcb935152544016f21c77db4b2832f"
+    },
+    {
+      "path": "decisions/0008-elbow-load-basis.md",
+      "sha256": "d03495036ade77ea1c2a66e61e5d1351321167bd5d6026e43599745b4ab37c46"
+    },
+    {
+      "path": "decisions/0009-actuator-sizing-method.md",
+      "sha256": "b9d0dd8f2f13fa748ff754fc36620833e984339ba45696b3feb529aee6675ba3"
+    },
+    {
+      "path": "decisions/0019-structural-method.md",
+      "sha256": "8ecf569416a318477503dc253cef9215162c3eb773e40b4f0dcb7b6ed7b5f739"
+    },
+    {
+      "path": "decisions/0025-shoulder-actuation-concept.md",
+      "sha256": "14ae0b198be3694d5e877f4d4bc98733e21b5c8a585eb1fe0084ad3b1634009b"
+    },
+    {
+      "path": "decisions/0035-actuator-map-method.md",
+      "sha256": "2d8713842228866dcd2c5fe034a22013ea0fd2e0af1168449f8e6dbe47965286"
+    },
+    {
+      "path": "decisions/0036-fall-intent.md",
+      "sha256": "a322dbe402899bbf0d3718d592490454825fbdc62d44f049843976a574c40293"
+    },
+    {
+      "path": "decisions/0037-fall-design-basis.md",
+      "sha256": "a56398a52b8b24dcff06fc6015d4c48a04ec4a707d74dd3120e7da80d608d1ac"
+    },
+    {
+      "path": "decisions/0044-fall-zone-caps.md",
+      "sha256": "929139579510a351362c0985e3cc526e7127984cd6858c5a5dbb15def478fbf9"
+    },
+    {
+      "path": "decisions/0046-repeated-peak-gearless-elements.md",
+      "sha256": "26686af700756a8f1e5fc0e486cc07eab2b23b0ce23f35f09724816236a8da6b"
+    },
+    {
+      "path": "decisions/0049-spine-load-basis.md",
+      "sha256": "8458948138580ab225e77f6fb123332dd9d7adbc17c28dd487918804084f4324"
+    },
+    {
+      "path": "decisions/0050-design-walk-1p4.md",
+      "sha256": "641e8559449cb6226c7ec656a39cff335c47882e79d884f113962479bbaa3340"
+    },
+    {
+      "path": "decisions/0053-actuator-torque-ceiling.md",
+      "sha256": "83f57b47e943ee3494716522cf871a6d5756db7b850206a53cd3494ae37c7d85"
+    },
+    {
+      "path": "docs/levers.md",
+      "sha256": "38053df32e6c184b0cd72cc7817fd859fac3f8b5061ec8c05897601fd86184cf"
+    },
+    {
+      "path": "sim/models/freyja.xml",
+      "sha256": "a13a1de34867fef209dec896ae162000996b4e13863e41de69474d159b1c0cee"
+    },
+    {
+      "path": "sim/runs/ENVELOPE.md",
+      "sha256": "ccc0dffe05198e636c95588ed4c6d05c3554b94af753c871e38c41b3b80b77c1"
+    },
+    {
+      "path": "tools/drives/__init__.py",
+      "sha256": "d99f9947e059ee33ecc8db46420c1fa31b8da9dcf99584cd8f7a919c2258b569"
+    },
+    {
+      "path": "tools/drives/adapters.py",
+      "sha256": "826a058b3f3cd30baed5121d325c4153f1336f087d8af6bd399aa4bbb6134265"
+    },
+    {
+      "path": "tools/drives/ballscrew.py",
+      "sha256": "76f903fbaf0badd79a697bd92f07cde374af5735bc78c1bd54a7ef9f132f6f2f"
+    },
+    {
+      "path": "tools/drives/cable.py",
+      "sha256": "3e0df6bcf4a422e8af841233cc59ca0ae890901c406fcf6bdf7fa0be77b9ddc0"
+    },
+    {
+      "path": "tools/drives/cli.py",
+      "sha256": "84f669f13633501f767a923e0cf936d9c28f42d89fc06df526b48798199f7db4"
+    },
+    {
+      "path": "tools/drives/drivefile.py",
+      "sha256": "5eab76ac331bfaeb15edfaaf4476e8c51b9901b6ee61ca57e007424b135c9e71"
+    },
+    {
+      "path": "tools/drives/elements.py",
+      "sha256": "4f814793337db89eb3e2337a93f0d3944e82c7ba6fd80a037c6dcb37bba08a6c"
+    },
+    {
+      "path": "tools/drives/gimbal.py",
+      "sha256": "d7d84510ce7284febe14d69a0b1439cef43b2680d16fa07757b51261d8d6b74c"
+    },
+    {
+      "path": "tools/drives/mapper.py",
+      "sha256": "913d6fb4761c55c1ecac460864790a4cb27e33e0577042df3d6cd8655c994814"
+    },
+    {
+      "path": "tools/drives/shoulder_adapter.py",
+      "sha256": "c8774662fcd26ba282eec9236ca3a1f8b6f32ca0781faf3a7eae822dc5c1db0a"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/agents/athena.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/daedalus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall-prompt.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/heimdall.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/agents/hephaestus.md",
+      "rule": "the other roles' charters and notes on the loop"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief1.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/briefs/architecture/agent-team-brief2.md",
+      "rule": "describes the referee loop and its planted flaw"
+    },
+    {
+      "path": "docs/memos/memo98-agent-team-part-a.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "docs/memos/memo98b-agent-team-part-b.md",
+      "rule": "reports on the referee loop"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/0049-spine-load-basis.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/meshes/.gitignore",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine-design-doc.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/inputs/spine_gait.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/audit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/candidates.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/figures/levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/audit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/candidates.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/sources/anatomy-prior-art.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/sources/materials-hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/test_levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-005-spine-column/tests/test_mechanics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/0049-spine-load-basis.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/joe-review-of-round-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/inputs/spine_gait.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/comparison.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/carryover.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/carryover.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/column_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/dynamics.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/dynamics_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/fullres_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/leadcheck.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/leadcheck_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/levels_note.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/parts.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/parts_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/retention.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/reversal.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/ringfit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/ringfit_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/sheaf.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/sheaf_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/twist.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/data/twist_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/figures/levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/pc-prompt-signed-gait.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/rig-plan.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/carryover.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/compare_r1.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/dynamics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/fullres_check.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/p1_explore.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/retention.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/reversal.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/sheaf.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/scripts/twist.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/anatomy-dynamics.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/materials.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/sources/twist-hardware.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/responses/response-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/manifest-3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/prompt-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/reviews/review-3.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_carryover.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_dynamics.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_retention.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_sheaf.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-006-spine-column-r2/tests/test_twist.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/ideas.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/.gitignore",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/beyer-2017.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/crosbie-1997.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/fujimori-2012.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/fujimori-2014.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/index.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/liebsch-2019.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/pearcy-1984.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/white-panjabi-1990.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/inputs/literature/widmer-2019.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/ledger.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/memos/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/bom.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/comparison.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/bearing_catalogue.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/bom.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/detail.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/detail_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/lead_column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/materials.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/p1_explore.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/rom.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/rom_sources.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_catalogue.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit2_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit3.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_fit3_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_model_check.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_room.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_room_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/spring_set.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/springs.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/springs_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/tolerances.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_choice.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design_provisional.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_design_tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/data/twist_fit.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/detail_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit2_column.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_column.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_fit3_shape.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_default.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_loaded.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_model_overlay.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_L1-2.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_L4-5.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/spring_room_T10-11.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_angles.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_share.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/springs_trade.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/twist_axis_side.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/figures/twist_axis_top.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/MANIFEST.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/inputs/spine_articulation.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/claims.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/column.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/dynamics.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/leadcheck.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/levels.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/parts.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/reversal.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/targets.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/data/twist.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/leadcheck.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/levels.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/ringfit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/r2/package/scripts/spinelib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/rom-table.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/bom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/build_spring_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_figs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_geom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_parts.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_route.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/detail_tables_md.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/lead_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/materials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/meshlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/p1_explore.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/r2_manifest.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/r2path.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/rom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/shoot_spring_model.js",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit2.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_fit3.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/spring_room.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/springlib.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/springs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/twist_design.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/scripts/twist_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/bearings.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/materials.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/raw/fetch-extracts.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/shop-capability.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/sources/springs.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/spine-design-spec.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/spring-model.html",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/test-plan.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/README.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/axis-derivation.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/comparison_levels.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/fit-tables.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/recommended.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t7-8_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_a-side.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_b-back.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_c-top.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_B1-6805x2-s45_d-3q.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_e-twist-back.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t8-9_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/package/twist-fit/t9-10_overview.png",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/proposal.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/report.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/response-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/responses/response-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/manifest-1.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/manifest-2.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/prompt-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/prompt-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/review-1.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/reviews/review-2.md",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/status.json",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/.gitkeep",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_bom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_claims.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_detail.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_lead_column.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_materials.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_r2_vendor.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_rom.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spec_cites.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_fit2.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_fit3.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_model.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_spring_room.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_springs.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_twist_design.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-007-spine-column-r3/tests/test_twist_fit.py",
+      "rule": "another goal's files"
+    },
+    {
+      "path": "experiments/dg-012-component-list/ideas.md",
+      "rule": "Daedalus's idea backlog"
+    },
+    {
+      "path": "experiments/dg-012-component-list/ledger.md",
+      "rule": "Daedalus's attempt log"
+    },
+    {
+      "path": "experiments/dg-012-component-list/memos/.gitkeep",
+      "rule": "Daedalus's memos"
+    },
+    {
+      "path": "experiments/dg-012-component-list/responses/.gitkeep",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-012-component-list/responses/response-1.md",
+      "rule": "Daedalus's answers to earlier reviews"
+    },
+    {
+      "path": "experiments/dg-012-component-list/reviews/manifest-1.json",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-012-component-list/reviews/prompt-1.md",
+      "rule": "the loop's own records"
+    },
+    {
+      "path": "experiments/dg-012-component-list/status.json",
+      "rule": "Daedalus's own summary of the goal"
+    },
+    {
+      "path": "tests/agents_toy_grid.py",
+      "rule": "the toy goal's independent check"
+    },
+    {
+      "path": "tests/test_agents.py",
+      "rule": "the loop's own tests"
+    },
+    {
+      "path": "tools/agents/__init__.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/cli.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/layout.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/package.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/plants/dg-000-toy.yaml",
+      "rule": "a planted flaw"
+    },
+    {
+      "path": "tools/agents/status.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/ticket.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/verdicts.py",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    },
+    {
+      "path": "tools/agents/wait-idle.ps1",
+      "rule": "the loop's own tooling (it names the plant mechanism)"
+    }
+  ],
+  "tree": {
+    "files": 2423,
+    "paths_sha256": "a89d8ff444ffd0680e57c0b0e41d85945149362344fa0ab00c93a1ad208d8eb9"
+  },
+  "forbidden_found": []
+}
