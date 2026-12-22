@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-008-spine-drive",
  "title": "How each spine axis gets its drive, and how far away its motor may sit",
- "phase": "p3-review",
+ "phase": "j2-awaiting-joe",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -87,43 +87,46 @@
    "text": "The loads each spine shaft asks of its drive are settled: 253, 179 and 45.4 N m rated, strokes, speeds and a play budget of about 2 arcmin on the bends. The motor can sit anywhere only for the twist; bend motors must ride on the pelvis.",
    "verdict": null,
    "links": [
-    "experiments/dg-008-spine-drive/package/claims.md",
-    "experiments/dg-008-spine-drive/package/figures/summary.png"
+    "experiments/dg-008-spine-drive/report.md"
    ]
   },
   {
    "text": "A bend motor in the chest is not shown to work: a conduit misses the 0.05 deg lost-motion bar 3 to 11 times; an open route through the column was not laid out.",
    "verdict": null,
    "links": [
-    "experiments/dg-008-spine-drive/package/claims.md"
+    "experiments/dg-008-spine-drive/report.md"
    ]
   },
   {
    "text": "The drive pull is set by returning from a full bend with pivot friction: 3675 N forward-back and 3263 N side before the 1.5 factor; shaft ratings 253, 179 and 45.4 N m.",
    "verdict": null,
    "links": [
-    "experiments/dg-008-spine-drive/package/claims.md",
-    "experiments/dg-008-spine-drive/package/0057-spine-drive-interface.md"
+    "experiments/dg-008-spine-drive/report.md"
    ]
   },
   {
    "text": "The mount under S1 is not a working design yet: side tendons reach their sector 62 deg out of plane (guides not designed), two 6905 bearings fail in every arrangement (need 11.5 and 8.0 kN static), tendon factor 3.76 and 2.56 against 4.0 in moving cases, one side tendon is the fuse, side tendons go slack at 300 N preload, and cable bending life on any sector that fits is months to a year by the one formula available.",
    "verdict": null,
    "links": [
-    "experiments/dg-008-spine-drive/package/claims.md",
-    "experiments/dg-008-spine-drive/package/score.md"
+    "experiments/dg-008-spine-drive/report.md"
    ]
   },
   {
    "text": "Twist recomputed: 30.2 N m over all holds against round 3's 29.3; 25.5 N m on the sizing set.",
    "verdict": null,
    "links": [
-    "experiments/dg-008-spine-drive/package/claims.md"
+    "experiments/dg-008-spine-drive/report.md"
    ]
   }
  ],
- "questions": [],
- "rounds": 2,
+ "questions": [
+  "Is a 2 arcmin play budget at the bend shafts the right bar? (keep until the pivot bench measures the column)",
+  "Bend drives: actuator on the shaft in the pelvis as the lead, cable link as fallback? (recommend yes)",
+  "Cable life on the sectors: add a bend-fatigue count to the pivot bench phase C? (recommend yes)",
+  "Side tendon preload 300 N to 540 N as a bench test point? (recommend yes)",
+  "Settle hip actuator positions (record 0010) before the spine mount is drawn? (recommend yes)"
+ ],
+ "rounds": 3,
  "clock": {
   "p1-explore": {
    "minutes": 13,
@@ -135,8 +138,12 @@
   },
   "p3-review": {
    "minutes": 70,
-   "turns": 2
+   "turns": 3
+  },
+  "p4-report": {
+   "minutes": 10,
+   "turns": 1
   }
  },
- "updated_commit": "98c006cf065d"
+ "updated_commit": "e6706adc808f"
 }

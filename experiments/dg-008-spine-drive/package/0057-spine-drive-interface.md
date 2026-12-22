@@ -16,7 +16,8 @@ package (C1 to C27). The column is the no-springs column of dg-007 round 3 (nine
 loads are record 0049's, walking at 1.4 m/s (record 0050).
 
 The lead holds in part. The loads, strokes and speeds of a shaft per axis are settled below. "The motor can sit anywhere" holds for the
-twist and not for the two bends: those motors have to ride on the pelvis, and the mount under S1 is not yet a working design (D3).
+twist and not for the two bends: nothing here shows a bend motor working away from the pelvis, and even on the pelvis the mount under S1
+and the route to it are not yet a working design (D3, D4).
 
 ## Decision (proposed)
 
@@ -81,7 +82,8 @@ and 278 N m (C23). The twist takes a stock slip clutch whose range spans its rat
 3. **Tendon factor in the moving cases**: 3.76 at the back, 2.56 at the side against 4.0 once pivot friction is counted (C13). Three back
    cables and two a side would meet it, and two a side also fixes D6.
 4. **Side preload.** At round 3's 300 N the opposite side tendon is slack in 10 of 12 walking cases (C25). 540 N covers walking.
-5. **Side tendon guides and the link's route** (D3, D4) are not designed.
+5. **Side tendon guides, the link's route and the link's sector** (D3, D4) are not designed. The sector drawn in the room check is
+   12 mm wide; three cables a strand need about 19 mm in separate grooves, which overlaps the bearing by 4 mm (review 3).
 6. **Hip actuators.** Their positions are not on main. With record 0010's proposed pelvis cans there is no room for these shafts (C11).
 7. **Bends made while twisted** are in no load case here (C5), and **fall loads** are not in record 0049.
 
