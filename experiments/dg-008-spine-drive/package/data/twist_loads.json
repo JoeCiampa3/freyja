@@ -1,0 +1,907 @@
+{
+ "difference_from_r3_nm": {
+  "axis_carried_by_pelvis_side": -4.0455,
+  "line_split_same_cases_as_r3": 29.3095,
+  "mass_split_box_minus_line": 0.9367,
+  "r3": 29.3115,
+  "single_axis_holds_and_moves": -4.7878,
+  "single_axis_holds_only": -5.8466
+ },
+ "frame_check": {
+  "axis_from_trunk_line_deg": 15.6325,
+  "axis_from_vertical_deg": {
+   "mesh": 11.8278,
+   "model_standing": 11.0628
+  },
+  "cjc": {
+   "mesh_forward_up_from_ljc_mm": [
+    29.53,
+    455.22
+   ],
+   "mesh_height_mm": 1434.05,
+   "model_forward_up_from_ljc_mm": [
+    35.6002,
+    454.7926
+   ],
+   "model_height_mm": 1431.2667
+  },
+  "ljc": {
+   "mesh_forward_up_from_ljc_mm": [
+    0.0,
+    0.0
+   ],
+   "mesh_height_mm": 978.83,
+   "model_forward_up_from_ljc_mm": [
+    0.0,
+    0.0
+   ],
+   "model_height_mm": 976.4742
+  },
+  "segment_length_mm": {
+   "ljc_tjc": {
+    "mesh": 127.1785,
+    "model": 127.1855
+   },
+   "tjc_cjc": {
+    "mesh": 329.0004,
+    "model": 329.0005
+   }
+  },
+  "tjc": {
+   "mesh_forward_up_from_ljc_mm": [
+    7.62,
+    126.95
+   ],
+   "mesh_height_mm": 1105.78,
+   "model_forward_up_from_ljc_mm": [
+    9.2869,
+    126.846
+   ],
+   "model_height_mm": 1103.3202
+  },
+  "trunk_line_from_vertical_deg": {
+   "mesh": 3.8185,
+   "model_standing": 4.5874
+  }
+ },
+ "generated_by": "package/scripts/twist_loads.py",
+ "headline": {
+  "all_holds_nm": 30.2462,
+  "carry": "thorax",
+  "difference_nm": 0.9347,
+  "moves_nm": 25.4584,
+  "r3_twist_nm": 29.3115,
+  "single_axis_hold_nm": 24.3996,
+  "split": "box",
+  "twist_nm": 30.2462
+ },
+ "joint": {
+  "axis_in_thorax": [
+   -0.2687,
+   -0.02,
+   0.963
+  ],
+  "point_in_thorax_m": [
+   -0.0363,
+   0.0014,
+   -0.175
+  ]
+ },
+ "largest_bend": {
+  "holds": {
+   "axial_n": 129.7966,
+   "bend_nm": 53.4846,
+   "case": {
+    "arms": "reach",
+    "ax_deg": 0.0,
+    "lat_deg": 0.0,
+    "theta_deg": 60.0
+   },
+   "shear_n": 149.345,
+   "speed_rad_s": 0.0,
+   "tj_ax_nm": -0.0601,
+   "twist_nm": 0.8446
+  },
+  "moves": {
+   "axial_n": 65.2272,
+   "bend_nm": 60.6638,
+   "case": {
+    "arms": "reach",
+    "move": "forward bend",
+    "speed": "calm with payload",
+    "t_s": 1.53
+   },
+   "shear_n": 212.9091,
+   "speed_rad_s": 0.0,
+   "tj_ax_nm": -0.0722,
+   "twist_nm": 0.893
+  }
+ },
+ "motion": {
+  "joint": {
+   "at_peak_power": {
+    "axial_n": 34.0166,
+    "bend_nm": 23.5704,
+    "case": {
+     "arms": "hang",
+     "move": "twist while bent forward (return)",
+     "speed": "brisk",
+     "t_s": 0.44
+    },
+    "shear_n": 177.5562,
+    "speed_rad_s": -1.2239,
+    "tj_ax_nm": 10.0393,
+    "twist_nm": 9.8286
+   },
+   "at_peak_speed": {
+    "axial_n": 34.0166,
+    "bend_nm": 23.7778,
+    "case": {
+     "arms": "hang",
+     "move": "twist while bent forward",
+     "speed": "brisk",
+     "t_s": 0.5
+    },
+    "shear_n": 179.2359,
+    "speed_rad_s": 1.2599,
+    "tj_ax_nm": 9.1944,
+    "twist_nm": 9.2429
+   },
+   "peak_power_w": 12.0291,
+   "peak_speed_rad_s": 1.2599,
+   "speed_at_peak_torque_rad_s": 0.0,
+   "twisting_moves": {
+    "brisk": {
+     "largest_twist_at_peak_speed_nm": 9.2429,
+     "peak_power_w": 12.0291,
+     "peak_speed_rad_s": 1.2599,
+     "peak_twist": {
+      "axial_n": 34.0166,
+      "bend_nm": 22.7999,
+      "case": {
+       "arms": "hang",
+       "move": "twist while bent forward",
+       "speed": "brisk",
+       "t_s": 1.0
+      },
+      "shear_n": 174.9704,
+      "speed_rad_s": 0.0,
+      "tj_ax_nm": 17.254,
+      "twist_nm": 17.2444
+     }
+    },
+    "calm with payload": {
+     "largest_twist_at_peak_speed_nm": 9.4165,
+     "peak_power_w": 6.9503,
+     "peak_speed_rad_s": 0.63,
+     "peak_twist": {
+      "axial_n": 37.7609,
+      "bend_nm": 49.3841,
+      "case": {
+       "arms": "reach",
+       "move": "twist while bent forward",
+       "speed": "calm with payload",
+       "t_s": 2.0
+      },
+      "shear_n": 194.2298,
+      "speed_rad_s": 0.0,
+      "tj_ax_nm": 16.554,
+      "twist_nm": 17.0633
+     }
+    }
+   }
+  },
+  "thorax": {
+   "at_peak_power": {
+    "axial_n": 28.9759,
+    "bend_nm": 22.8898,
+    "case": {
+     "arms": "hang",
+     "move": "twist while bent forward (return)",
+     "speed": "brisk",
+     "t_s": 0.425
+    },
+    "shear_n": 177.0534,
+    "speed_rad_s": -1.2039,
+    "tj_ax_nm": 4.6777,
+    "twist_nm": 10.4233
+   },
+   "at_peak_speed": {
+    "axial_n": 30.9099,
+    "bend_nm": 23.2327,
+    "case": {
+     "arms": "hang",
+     "move": "twist while bent forward",
+     "speed": "brisk",
+     "t_s": 0.5
+    },
+    "shear_n": 177.9925,
+    "speed_rad_s": 1.2599,
+    "tj_ax_nm": 4.8052,
+    "twist_nm": 9.386
+   },
+   "peak_power_w": 12.5482,
+   "peak_speed_rad_s": 1.2599,
+   "speed_at_peak_torque_rad_s": 0.0,
+   "twisting_moves": {
+    "brisk": {
+     "largest_twist_at_peak_speed_nm": 9.386,
+     "peak_power_w": 12.5482,
+     "peak_speed_rad_s": 1.2599,
+     "peak_twist": {
+      "axial_n": 21.6784,
+      "bend_nm": 21.3534,
+      "case": {
+       "arms": "hang",
+       "move": "twist while bent forward",
+       "speed": "brisk",
+       "t_s": 1.0
+      },
+      "shear_n": 176.9232,
+      "speed_rad_s": 0.0,
+      "tj_ax_nm": 9.1393,
+      "twist_nm": 17.5065
+     }
+    },
+    "calm with payload": {
+     "largest_twist_at_peak_speed_nm": 9.5559,
+     "peak_power_w": 7.1713,
+     "peak_speed_rad_s": 0.63,
+     "peak_twist": {
+      "axial_n": 24.0646,
+      "bend_nm": 48.3867,
+      "case": {
+       "arms": "reach",
+       "move": "twist while bent forward",
+       "speed": "calm with payload",
+       "t_s": 2.0
+      },
+      "shear_n": 196.3975,
+      "speed_rad_s": 0.0,
+      "tj_ax_nm": 3.5542,
+      "twist_nm": 17.32
+     }
+    }
+   }
+  }
+ },
+ "peaks": {
+  "box": {
+   "joint": {
+    "holds_all": {
+     "axial_n": 138.2665,
+     "bend_nm": 42.0073,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 45.0
+     },
+     "shear_n": 141.5397,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 22.2624,
+     "twist_nm": 26.2007
+    },
+    "holds_single_axis": {
+     "axial_n": 154.9009,
+     "bend_nm": 30.9215,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 123.1129,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 24.3996
+    },
+    "moves": {
+     "axial_n": 155.6261,
+     "bend_nm": 31.3533,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 128.0729,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 25.4584
+    }
+   },
+   "thorax": {
+    "holds_all": {
+     "axial_n": 131.368,
+     "bend_nm": 33.8212,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 30.0
+     },
+     "shear_n": 147.9647,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 17.0071,
+     "twist_nm": 30.2462
+    },
+    "holds_single_axis": {
+     "axial_n": 154.9009,
+     "bend_nm": 30.9215,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 123.1129,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 24.3996
+    },
+    "moves": {
+     "axial_n": 155.6261,
+     "bend_nm": 31.3533,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 128.0729,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 25.4584
+    }
+   }
+  },
+  "line": {
+   "joint": {
+    "holds_all": {
+     "axial_n": 136.6445,
+     "bend_nm": 41.477,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 45.0
+     },
+     "shear_n": 139.8794,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 21.771,
+     "twist_nm": 25.3447
+    },
+    "holds_single_axis": {
+     "axial_n": 153.0839,
+     "bend_nm": 30.026,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 121.6688,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 23.6387
+    },
+    "moves": {
+     "axial_n": 153.8004,
+     "bend_nm": 30.469,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 126.5931,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 24.6787
+    }
+   },
+   "thorax": {
+    "holds_all": {
+     "axial_n": 129.827,
+     "bend_nm": 33.3452,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 30.0
+     },
+     "shear_n": 146.229,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 17.0071,
+     "twist_nm": 29.3095
+    },
+    "holds_single_axis": {
+     "axial_n": 153.0839,
+     "bend_nm": 30.026,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 121.6688,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 23.6387
+    },
+    "moves": {
+     "axial_n": 153.8004,
+     "bend_nm": 30.469,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 126.5931,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 24.6787
+    }
+   }
+  },
+  "none": {
+   "joint": {
+    "holds_all": {
+     "axial_n": 79.2107,
+     "bend_nm": 35.1766,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 45.0
+     },
+     "shear_n": 81.0859,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 19.6942,
+     "twist_nm": 21.7403
+    },
+    "holds_single_axis": {
+     "axial_n": 88.7403,
+     "bend_nm": 25.7461,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 70.5295,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 20.43
+    },
+    "moves": {
+     "axial_n": 89.1436,
+     "bend_nm": 26.0582,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 73.7211,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 21.3312
+    }
+   },
+   "thorax": {
+    "holds_all": {
+     "axial_n": 75.2587,
+     "bend_nm": 28.0597,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 30.0
+     },
+     "shear_n": 84.7666,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 17.0071,
+     "twist_nm": 25.3613
+    },
+    "holds_single_axis": {
+     "axial_n": 88.7403,
+     "bend_nm": 25.7461,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 70.5295,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 20.43
+    },
+    "moves": {
+     "axial_n": 89.1436,
+     "bend_nm": 26.0582,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 73.7211,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 21.3312
+    }
+   }
+  },
+  "tilted": {
+   "joint": {
+    "holds_all": {
+     "axial_n": 133.778,
+     "bend_nm": 41.5835,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 45.0
+     },
+     "shear_n": 136.9449,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 21.9323,
+     "twist_nm": 25.5729
+    },
+    "holds_single_axis": {
+     "axial_n": 149.8725,
+     "bend_nm": 30.2835,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 119.1164,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 23.8608
+    },
+    "moves": {
+     "axial_n": 150.5772,
+     "bend_nm": 30.7208,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 123.9723,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 24.9043
+    }
+   },
+   "thorax": {
+    "holds_all": {
+     "axial_n": 127.1035,
+     "bend_nm": 33.4501,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 30.0
+     },
+     "shear_n": 143.1613,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 17.0071,
+     "twist_nm": 29.5755
+    },
+    "holds_single_axis": {
+     "axial_n": 149.8725,
+     "bend_nm": 30.2835,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 119.1164,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 23.8608
+    },
+    "moves": {
+     "axial_n": 150.5772,
+     "bend_nm": 30.7208,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 123.9723,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 24.9043
+    }
+   }
+  },
+  "whole": {
+   "joint": {
+    "holds_all": {
+     "axial_n": 196.3986,
+     "bend_nm": 38.4719,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 45.0
+     },
+     "shear_n": 201.0481,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 22.569,
+     "twist_nm": 26.4717
+    },
+    "holds_single_axis": {
+     "axial_n": 220.0269,
+     "bend_nm": 31.1298,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 174.874,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 24.7365
+    },
+    "moves": {
+     "axial_n": 221.1037,
+     "bend_nm": 31.4587,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 180.5666,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 25.8183
+    }
+   },
+   "thorax": {
+    "holds_all": {
+     "axial_n": 186.5999,
+     "bend_nm": 31.238,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 38.5,
+      "lat_deg": 36.3,
+      "theta_deg": 30.0
+     },
+     "shear_n": 210.1743,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 17.0071,
+     "twist_nm": 30.6237
+    },
+    "holds_single_axis": {
+     "axial_n": 220.0269,
+     "bend_nm": 31.1298,
+     "case": {
+      "arms": "reach",
+      "ax_deg": 0.0,
+      "lat_deg": 36.3,
+      "theta_deg": 0.0
+     },
+     "shear_n": 174.874,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 15.5262,
+     "twist_nm": 24.7365
+    },
+    "moves": {
+     "axial_n": 221.1037,
+     "bend_nm": 31.4587,
+     "case": {
+      "arms": "reach",
+      "move": "side bend",
+      "speed": "calm with payload",
+      "t_s": 1.77
+     },
+     "shear_n": 180.5666,
+     "speed_rad_s": 0.0,
+     "tj_ax_nm": 16.1201,
+     "twist_nm": 25.8183
+    }
+   }
+  }
+ },
+ "ratio_to_tj_ax_all_cases": 1.7765,
+ "reproduction": {
+  "by_joint_nm": {
+   "lsj_ax": 0.000499,
+   "lsj_fe": 0.000494,
+   "lsj_lat": 0.000499,
+   "tj_ax": 0.000499,
+   "tj_fe": 0.000499,
+   "tj_lat": 0.000499
+  },
+  "holds": 216,
+  "max_abs_diff_nm": 0.000499,
+  "moves": 24,
+  "moves_peak_max_abs_diff_nm": 0.000497
+ },
+ "splits": {
+  "box": {
+   "its_centre_from_joint_m_forward_left_up": [
+    0.0573,
+    -0.0016,
+    0.0827
+   ],
+   "thorax_mass_above_kg": 8.6149
+  },
+  "line": {
+   "its_centre_from_joint_m_forward_left_up": [
+    0.0432,
+    -0.0017,
+    0.0847
+   ],
+   "thorax_mass_above_kg": 8.3783
+  },
+  "none": {
+   "its_centre_from_joint_m_forward_left_up": null,
+   "thorax_mass_above_kg": 0.0
+  },
+  "tilted": {
+   "its_centre_from_joint_m_forward_left_up": [
+    0.0505,
+    -0.0025,
+    0.0878
+   ],
+   "thorax_mass_above_kg": 7.9601
+  },
+  "whole": {
+   "its_centre_from_joint_m_forward_left_up": [
+    0.0432,
+    -0.0017,
+    0.0013
+   ],
+   "thorax_mass_above_kg": 17.095
+  }
+ },
+ "trunk_axis_at_t12_l1": {
+  "lsj_ax_peak_nm": {
+   "holds_all": 18.0119,
+   "holds_single_axis": 16.2804,
+   "moves": 16.8753
+  },
+  "tj_ax": {
+   "holds_all": {
+    "axial_n": 137.1697,
+    "bend_nm": 34.4723,
+    "case": {
+     "arms": "reach",
+     "ax_deg": -38.5,
+     "lat_deg": -36.3,
+     "theta_deg": 30.0
+    },
+    "shear_n": 142.6029,
+    "speed_rad_s": 0.0,
+    "tj_ax_nm": -17.0257,
+    "twist_nm": -29.1724
+   },
+   "holds_single_axis": {
+    "axial_n": 159.5739,
+    "bend_nm": 31.6636,
+    "case": {
+     "arms": "reach",
+     "ax_deg": 0.0,
+     "lat_deg": -36.3,
+     "theta_deg": 0.0
+    },
+    "shear_n": 116.9926,
+    "speed_rad_s": 0.0,
+    "tj_ax_nm": -15.5367,
+    "twist_nm": -23.1336
+   },
+   "moves": {
+    "axial_n": 155.5319,
+    "bend_nm": 31.3329,
+    "case": {
+     "arms": "reach",
+     "move": "side bend",
+     "speed": "calm with payload",
+     "t_s": 1.78
+    },
+    "shear_n": 128.0559,
+    "speed_rad_s": 0.0,
+    "tj_ax_nm": 16.1207,
+    "twist_nm": 25.4552
+   }
+  }
+ },
+ "units": "N m, N, rad/s, W; unfactored. Twist: moment of the lower piece on the upper about the joint axis (up). Bend: resultant normal to it. Axial: + is compression. Shear: resultant",
+ "walking": {
+  "axis_shares_fe_lat_ax": [
+   0.02,
+   0.2687,
+   0.963
+  ],
+  "distance_between_the_parallel_lines_mm": 7.8867,
+  "kind": "bound, not a computation: the gait arrays are not in the repo",
+  "not_included": "the moment of the lower thorax and the step from T12/L1 to T8/9",
+  "speed_mps": 1.4,
+  "step_on_holds_case": {
+   "arms": "reach",
+   "ax_deg": 38.5,
+   "lat_deg": 36.3,
+   "theta_deg": 75.0
+  },
+  "step_on_holds_max_nm": 2.2464,
+  "variants": {
+   "counter_rotate": {
+    "max": {
+     "bound_nm": 5.9102,
+     "terms_fe_lat_ax_nm": [
+      1.4022,
+      4.0362,
+      0.4719
+     ],
+     "tj_ax_alone_nm": 0.49
+    },
+    "p95": {
+     "bound_nm": 4.1898,
+     "terms_fe_lat_ax_nm": [
+      1.0892,
+      2.7732,
+      0.3274
+     ],
+     "tj_ax_alone_nm": 0.34
+    }
+   },
+   "first_harmonic median": {
+    "max": {
+     "bound_nm": 9.9088,
+     "terms_fe_lat_ax_nm": [
+      1.3982,
+      5.7372,
+      2.7735
+     ],
+     "tj_ax_alone_nm": 2.88
+    },
+    "p95": {
+     "bound_nm": 8.1256,
+     "terms_fe_lat_ax_nm": [
+      1.088,
+      4.8612,
+      2.1764
+     ],
+     "tj_ax_alone_nm": 2.26
+    }
+   },
+   "hold_pitch": {
+    "max": {
+     "bound_nm": 5.0806,
+     "terms_fe_lat_ax_nm": [
+      0.5784,
+      4.0496,
+      0.4526
+     ],
+     "tj_ax_alone_nm": 0.47
+    },
+    "p95": {
+     "bound_nm": 3.5716,
+     "terms_fe_lat_ax_nm": [
+      0.471,
+      2.7732,
+      0.3274
+     ],
+     "tj_ax_alone_nm": 0.34
+    }
+   }
+  },
+  "worst_max_nm": 9.9088,
+  "worst_p95_nm": 8.1256
+ }
+}
