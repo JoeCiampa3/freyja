@@ -43,6 +43,7 @@ class Studio:
         spec.visual.global_.offwidth, spec.visual.global_.offheight = max(width, 640), max(height, 480)
         spec.visual.quality.offsamples = 0 if samples > 4 else 4
         self.model = spec.compile()
+        self.model.geom_size[self.model.geom(lookmodel.FLOOR).id, :2] = 0                         # drawn without an edge: a film can walk past the model's 10 m
         self.data = mj.MjData(self.model)
         self.fov_scale = np.tan(np.radians(22.5)) / np.tan(np.radians(fovy / 2))                  # FRAMES' distances are for a 45 degree lens
         self.size, self.samples, self.grade = (width, height), samples, grade

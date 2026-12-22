@@ -131,7 +131,7 @@ def studio(spec, tile_m=0.5) -> None:
     v.quality.shadowsize, v.quality.offsamples = 4096, 4
     v.global_.offwidth, v.global_.offheight = 3840, 2160
     v.rgba.haze = [*BACKDROP, 1]
-    v.map.haze = 0.4
+    v.map.haze, v.map.shadowclip = 0.4, 2.0                            # at 1 the floor speckles with its own shadow 2 m from her
     v.map.znear = 0.005
 
 

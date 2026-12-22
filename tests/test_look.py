@@ -247,6 +247,7 @@ def test_a_still_shows_her(parts):
     except Exception as e:  # noqa: BLE001  (each GL backend raises its own)
         pytest.skip(f"no OpenGL here: {type(e).__name__}")
     try:
+        assert S.model.geom_size[S.model.geom(model.FLOOR).id][:2].tolist() == [0, 0]               # a film can walk past the model's 10 m floor
         S.pose()
         with_her = S.shot(film.still_camera("body", 180.0)).astype(int)
         q = S.model.qpos0.copy()

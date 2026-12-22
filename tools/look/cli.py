@@ -57,6 +57,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--speed", type=float, default=1.0, help="0.5 plays at half speed")
     p.add_argument("--start", type=float), p.add_argument("--stop", type=float)
     p.add_argument("--samples", type=int, default=12, help="renders averaged per frame: 1 is a quick draft, 32 is smooth")
+    p.add_argument("--detail", type=int, choices=(1, 2), default=1, help="2 is the finer mesh (3 times the triangles, for close-ups); default 1")
     p = sub.add_parser("play", help="watch live in MuJoCo's viewer (key 3 shows the primitive geoms)")
     p.add_argument("motion", nargs="?", metavar="FILE", help=".npz with t and qpos; without it she stands")
     p.add_argument("--speed", type=float, default=1.0)
@@ -86,7 +87,7 @@ def play(motion, speed) -> int:
 
 def main(argv=None, default_root=None) -> int:
     a = build_parser().parse_args(argv)
-    if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+    if sys.platform.startswith("linux") and a.command != "play":                                  # drawn offscreen, so no display is needed
         os.environ.setdefault("MUJOCO_GL", "egl")
     from . import film, model
     try:
@@ -97,7 +98,7 @@ def main(argv=None, default_root=None) -> int:
         from PIL import Image
         Path(a.out).resolve().parent.mkdir(parents=True, exist_ok=True)
         size = a.size if a.command != "sheet" else (600, 750)
-        S = film.Studio(*size, samples=a.samples)
+        S = film.Studio(*size, detail=getattr(a, "detail", 2), samples=a.samples)
         try:
             if a.command == "film":
                 t0 = time.time()
