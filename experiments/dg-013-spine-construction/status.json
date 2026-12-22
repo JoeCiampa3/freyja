@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-013-spine-construction",
  "title": "Fix the spine's known construction problems, starting with the cable bosses",
- "phase": "p3-referee",
+ "phase": "p3-review",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -14,131 +14,131 @@
    "title": "Baseline re-measured",
    "idea": "Round 3's layout through this goal's scorer.",
    "state": "promising",
-   "why": "Round 3 reproduced: canal -1.17 mm, cable 4.63, flares 5, pads 8; reach 18.5 vs 17.9 (denser sampling)",
+   "why": "Round 3 reproduced: canal -1.17 mm, cable 4.63, flares 5, pads 8; reach 18.5 vs 17.9 (denser sampling). claims C1-C3",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A1",
    "title": "Slim metal boss",
    "idea": "No printed wall outside the bush.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "disproven",
+   "why": "Slim boss alone still reaches 17.0 mm (C7)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A2",
    "title": "Thinner cable, more of them",
    "idea": "3.18 mm 7x19 in place of 4 mm.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "disproven",
+   "why": "3.18 mm cable keeps 0.44 of the stiffness and its factor is 3.96; 2 x 2.38 mm keeps 0.52 (C11)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A3",
    "title": "Tubes moved in, ratio kept",
    "idea": "Levers cut until the reach is 10 mm, level by level.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "disproven",
+   "why": "Printed bosses moved in at ratio 0.57: no admissible ratio, canal cut, cable factor 3.71 (C8)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A4",
    "title": "Free front-to-back ratio per level",
    "idea": "The front comes in, the back stays.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "promising",
+   "why": "One column ratio of 0.44 instead of 0.57 lets the front come in; used by the lead layout (C14)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A5",
    "title": "Back bosses into the lamina",
    "idea": "Back tubes moved sideways into bone.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "disproven",
+   "why": "Back pair at 12 or 15 mm half-spacing still has a level in conflict (C10)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A6",
    "title": "Side tubes in",
    "idea": "Side levers cut or metal ears.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "promising",
+   "why": "Side tubes moved in 2 to 3 mm with plate ears pass; side stiffness kept 0.75 to 0.87 (C14, C22)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A7",
    "title": "Two zones",
    "idea": "A layout for T9 to T12 and one for L1 to S1.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "abandoned",
+   "why": "Not needed as a separate idea: the search already sets each level on its own",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A8",
    "title": "Plate ears",
    "idea": "Bushes in ears of the aluminium end plates, bare lined cable between.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "promising",
+   "why": "Plate ears give a layout inside 10 mm at every level (C9, C12); back arms not shown makeable flat (C23)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A9",
    "title": "Vertebra load path",
    "idea": "Free body of each vertebra; joint options.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "promising",
+   "why": "Vertebra passes at most 39 N m (58 factored), not 121 to 214; four M3 do not fit above L3 (C18-C21)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A10",
    "title": "Mouths and pads",
    "idea": "Flares and pad overlaps on the chosen layout.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "promising",
+   "why": "Flares fit on the sum rule, 3 short on round 3 rule; pads overlap 0.59 mm (C16, C17)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   },
   {
    "id": "A11",
    "title": "Drive side effects",
    "idea": "What the boss fix does to memo 137's findings.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09; see proposal.md",
+   "state": "promising",
+   "why": "Table only: front sector 25.9 to 18.2 mm, front pull x1.42 (C24)",
    "athena": null,
    "links": [
-    "experiments/dg-013-spine-construction/proposal.md"
+    "experiments/dg-013-spine-construction/package/claims.md"
    ]
   }
  ],
