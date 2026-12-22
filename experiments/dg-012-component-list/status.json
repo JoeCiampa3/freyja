@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-012-component-list",
  "title": "What has to go in each body segment, with real sizes and a shortlist for each drive",
- "phase": "p2-execute",
+ "phase": "p3-review",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -35,7 +35,7 @@
    "id": "A3",
    "title": "Structure by script",
    "idea": "Tube and box sections for bones, clavicle, pelvis frame and waist link under 0019 with 0053 ceilings, as a range by arrangement.",
-   "state": "approved",
+   "state": "running",
    "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
    "athena": null,
    "links": [
@@ -46,7 +46,7 @@
    "id": "A4",
    "title": "What each open decision is worth",
    "idea": "Rows, litres and kilograms that change between the cases of each open answer.",
-   "state": "approved",
+   "state": "running",
    "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
    "athena": null,
    "links": [
@@ -59,7 +59,11 @@
  "rounds": 0,
  "clock": {
   "p1-explore": {
-   "minutes": 32,
+   "minutes": 8,
+   "turns": 1
+  },
+  "p2-execute": {
+   "minutes": 45,
    "turns": 1
   }
  },
