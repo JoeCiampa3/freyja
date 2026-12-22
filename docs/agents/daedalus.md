@@ -40,7 +40,8 @@ One cloud thread per goal, on branch `exp/daedalus-<id>`, created with `fy agent
 
 Only inside `experiments/<id>/` on `exp/daedalus-<id>`. Tests under `experiments/<id>/tests/`, memos under `experiments/<id>/memos/`
 numbered within the goal; no `docs/memos/` number, no `fy test`, no `fy state` on the branch (the hip-packing brief's experiment
-boundary). Never a PR against `main`; never a write to `main` or to another goal's directory. Ideas outside the goal go in `ideas.md`,
+boundary). A PR against `main` only when the goal is finished, for Joe to merge; after that merge the
+directory is read-only, and a new round is a new goal. Never a direct write to `main` or to another goal's directory. Ideas outside the goal go in `ideas.md`,
 one paragraph each, and are never pursued.
 
 ## Visibility

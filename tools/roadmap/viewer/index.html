@@ -130,6 +130,7 @@ h2.sec { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; colo
 #crumbs { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex: none; }
 #crumbs > button { border: 0; background: transparent; padding: 2px 5px; color: var(--accent); }
 #crumbs > button:hover { text-decoration: underline; }
+#crumbs .tools button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--panel2)); font-weight: 600; }
 #crumbs .sep { color: var(--muted); }
 #crumbs .cur { font-weight: 700; padding: 2px 5px; }
 #crumbs .tools { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
@@ -274,13 +275,14 @@ dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere;
 </div>
 <div id="map" hidden aria-label="Map of the whole roadmap">
   <div class="maptools">
-    <strong>Map</strong>
+    <strong id="map-title">Map</strong>
+    <button id="map-whole" aria-pressed="false" title="Swap the map between v1 and the whole project (w)">Whole project</button>
     <button id="map-layout" title="Switch between the radial and the top-down layout">Top-down</button>
     <button id="map-frontier" aria-pressed="false" title="Dim every node that is neither ready nor expandable">Frontier only</button>
     <label class="colourby" for="map-colour">Colour by <select id="map-colour" title="Fill the leaf and stub markers by status (the default) or by a tag namespace; shape always shows the status"></select></label>
     <button id="map-fit" title="Fit the whole map (f)">Fit</button>
     <span class="grow"></span>
-    <span class="hint">wheel zooms · drag pans · click a node to focus it · ↑↓←→ move · p pin · e editor · f fit · Esc closes</span>
+    <span class="hint">wheel zooms · drag pans · click a node to focus it · ↑↓←→ move · p pin · e editor · w whole project · f fit · Esc closes</span>
     <button id="map-close" title="Leave the map (Esc or m)">Close</button>
   </div>
   <div id="map-legend" hidden aria-label="Legend of the chosen tag namespace"></div>

@@ -1,5 +1,5 @@
 """
-Roadmap generated files: roadmap/state.json (roadmap-state/3) and roadmap/STATUS.md. Deterministic: sorted keys and ids, repo-relative
+Roadmap generated files: roadmap/state.json (roadmap-state/4) and roadmap/STATUS.md. Deterministic: sorted keys and ids, repo-relative
 paths, LF line endings, no timestamps. Nothing is written when the graph has errors.
 """
 from __future__ import annotations
@@ -55,9 +55,11 @@ def state_dict(rm: Roadmap, banner_text: str | None = None) -> dict:
             "active": n.active, "signed_off": n.signed_off, "superseded_by": n.superseded_by, "done_when": n.done_when,
             "evaluation": st.evaluation.to_dict() if st.evaluation else None}
     root = rm.root
-    return {"_generated": banner_text if banner_text is not None else banner(root, rm), "generated_by": TOOL, "inputs": ["roadmap/nodes/*.md", TAGS_FILE], "schema": "roadmap-state/3",
+    return {"_generated": banner_text if banner_text is not None else banner(root, rm), "generated_by": TOOL, "inputs": ["roadmap/nodes/*.md", TAGS_FILE], "schema": "roadmap-state/4",
             "node_count": rm.node_count, "superseded_count": rm.superseded_count, "counts": dict(sorted(rm.counts.items())),
-            "frontier": list(rm.frontier), "errors": [e.to_dict() for e in rm.errors], "warnings": [w.to_dict() for w in rm.warnings],
+            "frontier": list(rm.frontier), "home": rm.home,
+            "whole": {"node_count": rm.whole.node_count, "superseded_count": rm.whole.superseded_count, "counts": dict(sorted(rm.whole.counts.items())),
+                      "frontier": list(rm.whole.frontier)}, "errors": [e.to_dict() for e in rm.errors], "warnings": [w.to_dict() for w in rm.warnings],
             "tag_vocabulary": {ns: [{"value": value, "colour": colour} for value, colour in values.items()] for ns, values in sorted(rm.vocabulary.items())}, "nodes": nodes}  # values stay in file order: lists, because the file is written with sorted keys
 
 
@@ -107,19 +109,8 @@ def status_md_text(rm: Roadmap) -> str:
     out += [f"- {s}: {rm.counts[s]}" for s in LIVE_ORDER if s in rm.counts] or ["none"]
     out += [f"- superseded (not counted): {rm.superseded_count}", f"- nodes: {rm.node_count}", "", "## Problems", ""]
     out += ["Errors:", ""] + _issue_lines(rm.errors) + ["", "Warnings:", ""] + _issue_lines(rm.warnings)
-    out += ["", "## Frontier", ""]
-    for i in rm.frontier:
-        n, st = rm.nodes[i], rm.states[i]
-        crit = _criterion_text(n.done_when) if st.kind == "leaf" else "stub, not yet decomposed"
-        est = f", {n.estimate_days:g} d" if n.estimate_days is not None else ""
-        out.append(f"- `{i}` {n.title} ({crit}{est})")
-    out += [] if rm.frontier else ["none"]
-    out += ["", "## Active", ""]
-    active = [i for i in sorted(rm.nodes) if rm.states[i].status == "active"]
-    for i in active:
-        n = rm.nodes[i]
-        out.append(f"- `{i}` {n.title} ({_criterion_text(n.done_when)})")
-    out += [] if active else ["none"]
+    out += ["", "## Frontier", ""] + _frontier_lines(rm, rm.frontier)
+    out += ["", "## Active", ""] + _active_lines(rm, [i for i in sorted(rm.nodes) if rm.in_home(i)])
     out += ["", "## Graph", ""]
     ids = diagram_nodes(rm)
     if not ids:
@@ -128,7 +119,33 @@ def status_md_text(rm: Roadmap) -> str:
         out.append(f"Diagram omitted: the frontier plus one hop of blockers and dependents is {len(ids)} nodes, more than {MERMAID_CAP}.")
     else:
         out += mermaid(rm, ids)
+    if rm.home is not None and rm.nodes[rm.home].parent in rm.nodes:
+        out += _rest_lines(rm)
     return "\n".join(out) + "\n"
+
+
+def _frontier_lines(rm: Roadmap, ids) -> list:
+    out = []
+    for i in ids:
+        n, st = rm.nodes[i], rm.states[i]
+        crit = _criterion_text(n.done_when) if st.kind == "leaf" else "stub, not yet decomposed"
+        est = f", {n.estimate_days:g} d" if n.estimate_days is not None else ""
+        out.append(f"- `{i}` {n.title} ({crit}{est})")
+    return out or ["none"]
+
+
+def _active_lines(rm: Roadmap, ids) -> list:
+    return [f"- `{i}` {rm.nodes[i].title} ({_criterion_text(rm.nodes[i].done_when)})" for i in ids if rm.states[i].status == "active"] or ["none"]
+
+
+def _rest_lines(rm: Roadmap) -> list:
+    """The project around HOME: its parent (the end goal), each part of it with its status, and what is workable or active outside HOME."""
+    goal = rm.nodes[rm.home].parent
+    outside = [i for i in sorted(rm.nodes) if not rm.in_home(i)]
+    out = ["", "## Rest of the project", "", f"Everything above counts `{rm.home}` only. The whole project is {rm.whole.node_count} nodes. Its goal: {rm.nodes[goal].title} (`{goal}`).", ""]
+    out += [f"- `{c}` {rm.nodes[c].title} ({rm.status(c).replace('_', ' ')})" for c in rm.children(goal)]
+    out += ["", f"### Frontier outside {rm.nodes[rm.home].short or rm.home}", ""] + _frontier_lines(rm, [i for i in rm.whole.frontier if not rm.in_home(i)])
+    return out + ["", f"### Active outside {rm.nodes[rm.home].short or rm.home}", ""] + _active_lines(rm, outside)
 
 
 def _criterion_text(dw) -> str:

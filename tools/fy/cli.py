@@ -20,8 +20,10 @@ CONVENTIONS.md, so it works from any directory.
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
     fy gait replay <spec> --speed S [--subject ID] [--strides N]
                                          a stride for the sim pane (body mesh brief 1, T5): sim/gait/<id>/replay/, gitignored
-    fy view <scenario> [--set k=v] [--speed x]   watch a scenario live in the MuJoCo viewer; fy view --replay FILE [--speed x] plays a
-                                         replay file of `fy proto record`
+    fy view <scenario> [--set k=v] [--speed x] [--look [human|shapes]]   watch a scenario live in the MuJoCo viewer; --look draws her as a person or a mannequin;
+                                         fy view --replay FILE [--speed x] plays a replay file of `fy proto record`
+    fy look still|sheet|film|play        the human-looking figure (tools/look, memo 142): a picture, a review sheet, a video of a run or
+                                         replay, or the live viewer; display only
     fy proto gate|case|status|record|numerics   the controller prototype's gates (sim/scripts/protogate.py, controller prototype
                                          brief 1): gate <milestone> [--dev] [--jobs N] [--half-step], case <milestone> <case-id> [--seed K],
                                          status, record <milestone> <case-id> [--seed K] [--view side|front] [--out DIR], numerics
@@ -236,6 +238,12 @@ def run_view(root: Path, args: list):
     return viewscenario.main(args)
 
 
+def run_look(root: Path, args: list):
+    _use(root, "tools")
+    from look import cli as look_cli
+    return look_cli.main(args, default_root=root)
+
+
 def run_runs(root: Path, args: list):
     _use(root, "sim/scripts")
     import runs_report
@@ -340,6 +348,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("state", help="write docs/STATE.md (--no-run skips the tests and checks)", add_help=False)
     sub.add_parser("view", help="watch a scenario in the MuJoCo viewer, or play a replay file (--replay)", add_help=False)
     sub.add_parser("proto", help="the controller prototype's gates: gate, case, status, record, numerics", add_help=False)
+    sub.add_parser("look", help="the human-looking figure: still, sheet, film, play (display only)", add_help=False)
     sub.add_parser("roadmap", help="the roadmap graph: validate, build, show, frontier, refs, open, fixture, install-hooks", add_help=False)
     sub.add_parser("thread", help="the system model: validate, build, show, refs, impact, why, stamp, fixture", add_help=False)
     sub.add_parser("cad", help="the CAD bridge to Fusion: validate, push, pull, drift, stamp, status, workbench", add_help=False)
@@ -361,7 +370,7 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = build_parser()
     # build, watch, test, run and runs hand everything after the command to the tool that owns the options
-    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "proto", "skeleton"):
+    if argv[:1] and argv[0] in ("build", "watch", "test", "run", "runs", "view", "sweep", "gait", "state", "roadmap", "thread", "envelope", "cad", "characterize", "drive", "ui", "workbench", "agents", "bodyplan", "proto", "skeleton", "look"):
         command, rest = argv[0], argv[1:]
         tier = None
     else:
@@ -382,6 +391,8 @@ def main(argv=None) -> int:
         return run_runs(root, rest)
     if command == "view":
         return run_view(root, rest)
+    if command == "look":
+        return run_look(root, rest)
     if command == "sweep":
         return run_sweep(root, rest)
     if command == "gait":
