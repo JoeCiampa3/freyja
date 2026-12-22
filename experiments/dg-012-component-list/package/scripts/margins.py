@@ -1,4 +1,4 @@
-"""dg-012 shared margin script: adr-0009 D4 rows for every shortlist option, written to data/derived/margins.json.
+"""dg-012 shared margin script: adr-0009 D4 rows for every shortlist option, written to data/derived/margins/<shortlist file stem>.json.
 
 Run: python experiments/dg-012-component-list/package/scripts/margins.py [--only <joint-file-stem>]
 
@@ -148,19 +148,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
     a = ap.parse_args()
-    basis = yaml.safe_load((PKG / "data/load_basis.yaml").read_text())
-    outp = PKG / "data/derived/margins.json"
-    out = json.loads(outp.read_text()) if outp.is_file() else {}
+    basis = {}
+    for b in sorted((PKG / "data/load_basis").glob("*.yaml")):   # one file per helper, merged
+        basis.update(yaml.safe_load(b.read_text()) or {})
+    (PKG / "data/derived/margins").mkdir(parents=True, exist_ok=True)
     for f in sorted((PKG / "data/shortlists").glob("*.yaml")):
         if a.only and f.stem != a.only: continue
         d = yaml.safe_load(f.read_text())
         key = d["load_basis"]["rows"].split("#", 1)[1]
+        out = {}
         for o in d.get("options") or []:
-            out[o["id"]] = rows_for(o, basis[key])
-            r = out[o["id"]]
+            out[o["id"]] = r = rows_for(o, basis[key])
             print(f"{o['id']:40s} env {r['envelope']['u']} peak {r['recurring_peak'].get('u')} tail {r['tail']['u']} thermal {r['thermal'].get('u')}")
-    outp.parent.mkdir(parents=True, exist_ok=True)
-    outp.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+        (PKG / f"data/derived/margins/{f.stem}.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     return 0
 
 

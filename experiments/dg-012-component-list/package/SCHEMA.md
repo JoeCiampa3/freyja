@@ -40,7 +40,7 @@ Nothing from a proposed record (0010, 0003, 0014, 0016, 0041, 0057, 0027) is `se
     segment_hosts: [seg.pelvis, seg.thigh]
     load_basis:
       record: "decisions/0010 (proposed, branch ...)"   # and its status, checked
-      rows: "data/load_basis.yaml#jnt.hip.axis1"
+      rows: "data/load_basis/<helper>.yaml#jnt.hip.axis1"   # margins.py reads the key after #
       note: "1.4 m/s only (0050); ..."
     concept: ""                        # for shoulder/elbow/neck: which surviving concept this file sizes. One file per concept.
     options:                           # at most three
@@ -48,7 +48,7 @@ Nothing from a proposed record (0010, 0003, 0014, 0016, 0041, 0057, 0027) is `se
         motor: {name: "CubeMars AKE90-8 KV35", catalog: catalog/actuators/cubemars-ake90-8-kv35.md, count: 1}
         drivetrain: {type: cable, ratio: 2.6, efficiency: 0.95, parts: "..."}   # type: direct | screw | cable | belt | gear | mixed
         margins:                       # utilization u = factor x demand / capability, pass at u <= 1 (adr-0009 D4). Every one from a script.
-          envelope: {u: 1.12, script: scripts/margins.py, derived: "data/derived/margins.json#hip1.ake90-cable3/envelope"}
+          envelope: {u: 1.12, script: scripts/margins.py, derived: "data/derived/margins/<this file's stem>.json#hip1.ake90-cable3/envelope/u"}
           recurring_peak: {...}
           tail: {...}
           thermal: {...}
@@ -64,10 +64,31 @@ Nothing from a proposed record (0010, 0003, 0014, 0016, 0041, 0057, 0027) is `se
         lever: "what would close it"
         obtain: buy-single
 
-## `data/load_basis.yaml`
+## `data/load_basis/<helper>.yaml` (merged by margins.py; keys unique across files)
 One entry per joint axis: the torque/speed rows used, each with its source (record, file, script), the walking speed, and whether a
 per-sample trial set exists in `data/trials/` (then margins.py runs the envelope row on samples) or only peak rows (then only the
 peak, tail and, where an RMS exists, thermal rows can close; adr-0009 D1).
 
 ## Frozen (ticket): T_rep = T_cont for every geared unit (no repeated-peak credit); no CubeMars number beyond its data sheet;
 1.4 m/s is the only sizing walk (0050); spine loads 0049; ceiling 0053; no outsourced custom parts.
+
+### load basis entry
+
+    jnt.knee:
+      class: balance                   # balance | task (adr-0009 D4 classes)
+      cases:
+        - name: walk-1p4
+          recurrence: recurring        # recurring | rare (rare enters only the tail row)
+          continuous: true
+          trials: data/trials/knee_1p4.npz    # arrays torque[n_trials, n_samples], speed[...] at the JOINT (N m, rad/s), NaN padded; scalar dt (s)
+          source: "..."
+        - name: stairs-literature
+          recurrence: recurring
+          rows: [{torque: 103, speed: 0.0, note: "..."}]   # single peaks: one one-sample trial each
+          rms_torque: null             # give one only if the source does
+          source: "..."
+
+A pose-dependent chain (screw and crank, slider-crank, turned hip axes) cannot use a constant ratio: write your own mapping script in
+`scripts/`, save the mapped trials per case as npz in ACTUATOR-output coordinates (total over all units on the shaft; margins.py divides by
+`motor.count`), and give `drivetrain: {type: ..., premapped: {<case name>: data/trials/<file>.npz}}`. State eta and where it was applied.
+Run `python scripts/margins.py --only <your shortlist file stem>`; it writes `data/derived/margins/<stem>.json`.
