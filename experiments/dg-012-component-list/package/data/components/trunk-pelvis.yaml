@@ -1,0 +1,798 @@
+# Written by scripts/trunk_rows.py; do not edit. dg-012, trunk helper.
+- id: pelvis.fall-zones-buttock
+  segment: seg.pelvis
+  part: Buttock fall pads
+  count: 2
+  shape:
+    type: box
+    size:
+    - 29
+    - 58.7
+    - 58.7
+  mass_kg: 0.1
+  located_by: skeleton
+  source: bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)
+  source_kind: repo
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: 29 mm stroke at 40 kN (lc.fall-buttock-backward); cap not set (adr-0044)
+- id: pelvis.fall-zones-hip
+  segment: seg.pelvis
+  part: Hip side fall pads
+  count: 2
+  shape:
+    type: box
+    size:
+    - 58.7
+    - 29
+    - 58.7
+  mass_kg: 0.1
+  located_by: skeleton
+  source: bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)
+  source_kind: repo
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: lc.fall-hip-lateral
+- id: pelvis.shell-skin
+  segment: seg.pelvis
+  part: Shell and skin outside the inner volume
+  count: 1
+  volume_l: 0.0
+  mass_kg: 0.6
+  located_by: skeleton
+  source: bodyplan/allowances.yaml#seg.pelvis/shell-skin
+  source_kind: estimate
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: ''
+- id: pelvis.harness
+  segment: seg.pelvis
+  part: Cable harness
+  count: 1
+  volume_l: 0.174
+  mass_kg: 0.224
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#harness/pelvis/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: 'bus, a feed to each leg, six motor drops, buses, ten sensor leads. Harmonia: 0.05 l and 0.1 kg, so a third of this count'
+- id: pelvis.comms-hub
+  segment: seg.pelvis
+  part: Bus hub (CAN FD)
+  count: 1
+  shape:
+    type: box
+    size:
+    - 60
+    - 40
+    - 15
+  mass_kg: 0.03
+  located_by: free
+  source: 'estimate: as thorax.comms-hub'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 'Harmonia''s comms-imu row: 0.05 l'
+- id: pelvis.joint-encoders
+  segment: seg.pelvis
+  part: 'Joint ring encoder (RLS AksIM-2, 29 mm ring): hips 3 a side, lumbosacral joint 3'
+  count: 9
+  volume_l: 0.003
+  mass_kg: 0.012
+  depends_unreviewed: &id001
+  - memo139
+  located_by: 'neighbour: each joint'
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'six of the nine belong to the hips: the leg list should not add them again. The lumbosacral three assume a single three-axis joint; the no-springs column has nine levels, so what they measure is open. USD 239 each;
+    body size is memo 139''s estimate'
+- id: pelvis.imu
+  segment: seg.pelvis
+  part: Pelvis motion sensor (Xsens MTi-3)
+  count: 1
+  volume_l: 0.000373
+  mass_kg: 0.0006
+  depends_unreviewed: *id001
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: bare module; a carrier adds about 5 ml (estimate)
+- id: pelvis.spine-fe-shaft
+  segment: seg.pelvis
+  part: Forward-back drive shaft, 25 x 16 mm hardened
+  count: 1
+  shape:
+    type: tube
+    od: 25
+    id: 16
+    length: 110
+  mass_kg: 0.25
+  depends_unreviewed: &id002
+  - memo137
+  located_by: 'axis: spine forward-back, 65 mm below L5/S1'
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/shaft/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 'memo 137 claims C9, C12. Stock Misumi SPJ25. Length is mine: 60 mm bearing gap, two bearings, hub. At 0.77 to 0.91 of its allowable stress at the rating'
+- id: pelvis.spine-fe-sector
+  segment: seg.pelvis
+  part: Forward-back tendon sectors, 45.4 mm back and 25.9 mm front, 30 mm wide
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 94.8
+    length: 30
+  mass_kg: 0.257
+  depends_unreviewed: *id002
+  located_by: 'neighbour: pelvis.spine-fe-shaft'
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/sector_fe/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: volume-only
+  note: memo 137 claims C9. Room taken is the swept disc (+55.5 / -18.8 deg and the cable wrap)
+- id: pelvis.spine-fe-bearings
+  segment: seg.pelvis
+  part: Forward-back shaft bearings, need 11.5 kN static with a stage, 4.8 kN with the drive on the shaft
+  count: 2
+  shape:
+    type: ring
+    od: 62
+    id: 25
+    width: 17
+  mass_kg: 0.23
+  range:
+  - assumes: a pull from a cable stage adds to the tendons'
+    volume_l: 0.051
+    mass_kg: 0.23
+  - assumes: 'drive directly on the shaft: 30 x 47 x 9 mm (6906, C0 5.0 kN, NSK row in data/maker-extracts/spine-r4/bearings.md), 30 mm shaft end'
+    volume_l: 0.0156
+    mass_kg: 0.052
+  depends_unreviewed: *id002
+  located_by: 'neighbour: pelvis.spine-fe-shaft'
+  source: 'estimate: 25 x 62 x 17 mm (6305 envelope); rating not read from a maker'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 'memo 137 claims C12: the 6905 pair (C0 4.55 kN) fails everywhere, 0.6 to 1.42 against 1.5'
+- id: pelvis.spine-lat-shaft
+  segment: seg.pelvis
+  part: Side-bend drive shaft, 25 x 16 mm hardened
+  count: 1
+  shape:
+    type: tube
+    od: 25
+    id: 16
+    length: 110
+  mass_kg: 0.25
+  depends_unreviewed: *id002
+  located_by: 'axis: spine side bend; 50 mm below and 70 forward, or 120 below and 20 forward with the drive on the shaft'
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/shaft/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: memo 137 claims C11, C12
+- id: pelvis.spine-lat-sector
+  segment: seg.pelvis
+  part: Side tendon sector, 33.35 mm, 12 mm wide
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 70.7
+    length: 12
+  mass_kg: 0.076
+  depends_unreviewed: *id002
+  located_by: 'neighbour: pelvis.spine-lat-shaft'
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/sector_lat/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: volume-only
+  note: two tendons a side (which memo 137 C13 and C23 ask for) would widen it to about 20 mm
+- id: pelvis.spine-lat-bearings
+  segment: seg.pelvis
+  part: Side shaft bearings, need 8.0 kN static with a stage, 5.3 kN with the drive on the shaft
+  count: 2
+  shape:
+    type: ring
+    od: 52
+    id: 25
+    width: 15
+  mass_kg: 0.13
+  depends_unreviewed: *id002
+  located_by: 'neighbour: pelvis.spine-lat-shaft'
+  source: 'estimate: 25 x 52 x 15 mm (6205 envelope); rating not read from a maker'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: memo 137 claims C12. 6906 (5.0 kN) misses 5.3 kN by 6 %
+- id: pelvis.spine-lat-guides
+  segment: seg.pelvis
+  part: Side tendon guide pulleys, two a tendon
+  count: 4
+  shape:
+    type: cylinder
+    diameter: 44.6
+    length: 10
+  mass_kg: 0.03
+  range:
+  - assumes: 'drive on the shaft: tendon turns 10.6 deg, 1.0 kN rated on a guide'
+    volume_l: 0.0156
+    mass_kg: 0.03
+  - assumes: 'shaft 70 mm forward: 62 deg, 5.5 kN rated: MS20220-2 class, 3.005 in, 1680 lb'
+    volume_l: 0.0915
+    mass_kg: 0.12
+  depends_unreviewed: *id002
+  located_by: 'neighbour: pelvis.spine-lat-sector'
+  source: 'estimate: MS20220-1 class, 1.755 in across, 500 lb (seller''s row read by dg-008); width and mass mine'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'memo 137 claims C11: not designed and not placed'
+- id: pelvis.spine-hubs
+  segment: seg.pelvis
+  part: Keyless clamp hub on each bend shaft, 390 to 443 N m
+  count: 2
+  shape:
+    type: cylinder
+    diameter: 45
+    length: 47.6
+  mass_kg: 0.35
+  depends_unreviewed: *id002
+  located_by: 'neighbour: the shafts'
+  source: 'estimate: Trantorque GT 25 mm, 45 x 47.6 mm (reseller page read by dg-008, branch he1d85, sources/parts.md P6); mass mine'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: ''
+- id: pelvis.fe-a-motor
+  segment: seg.pelvis
+  part: CubeMars RO100 KV55 lite frameless kit
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 108.3
+    length: 28
+  mass_kg: 0.525
+  option_of: spine-fe.ro100-csg32
+  depends_unreviewed: *id002
+  located_by: free
+  source: catalog/actuators/cubemars-ro100-kv55-lite.md#physical
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: stand-in
+  note: catalog entry (maker page)
+- id: pelvis.fe-a-reducer
+  segment: seg.pelvis
+  part: Strain wave gear unit Harmonic Drive CSG-32-100-2UH, cross roller output
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 138
+    length: 62
+  mass_kg: 3.2
+  option_of: spine-fe.ro100-csg32
+  depends_unreviewed: *id002
+  located_by: free
+  source: 'estimate: diameter from the maker''s flange table, length 62 mm from memory of the drawing; mass and torques https://harmonicdrive.de/fileadmin/user_upload/2014_12_ED_1019642_CSG_2UH.pdf (fetch-summary)'
+  source_kind: estimate
+  status: estimated
+  obtain: unknown
+  in_harmonia: 'no'
+  note: 'gear check (trunk_spine_screen.json): rated load 253 against 433 N m repeated peak = 0.58; hold x 1.25 against 281 average = 0.56; no play'
+- id: pelvis.fe-a-driver
+  segment: seg.pelvis
+  part: ODrive Pro driver board with heat spreader
+  count: 1
+  shape:
+    type: box
+    size:
+    - 64
+    - 51
+    - 17.5
+  mass_kg: 0.14
+  option_of: spine-fe.ro100-csg32
+  depends_unreviewed: *id002
+  located_by: free
+  source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.fe-a-mount
+  segment: seg.pelvis
+  part: 'Mount: two 6 mm aluminium plates'
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 148
+    length: 12
+  mass_kg: 0.279
+  option_of: spine-fe.ro100-csg32
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/csg32/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'estimate scaled from the unit''s diameter (+10 mm, half solid): not a design'
+- id: pelvis.fe-a-housing
+  segment: seg.pelvis
+  part: Motor housing and motor-side encoder for the frameless kit
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 118
+    length: 34
+  mass_kg: 0.35
+  option_of: spine-fe.ro100-csg32
+  depends_unreviewed: *id002
+  located_by: free
+  source: 'estimate: 5 mm aluminium wall round the 108.3 x 28 mm kit; volume includes the kit'
+  source_kind: estimate
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: the kit's own volume is counted twice in the set total (0.26 l)
+- id: pelvis.fe-b-motor
+  segment: seg.pelvis
+  part: CubeMars AKE90-8 KV35
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 107.5
+    length: 43.5
+  mass_kg: 1.4
+  option_of: spine-fe.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: catalog/actuators/cubemars-ake90-8-kv35.md#physical
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: stand-in
+  note: catalog entry (maker page)
+- id: pelvis.fe-b-stage-wheel
+  segment: seg.pelvis
+  part: Cable stage output wheel, 212 mm
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 212.0
+    length: 24
+  mass_kg: 1.372
+  option_of: spine-fe.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x1/out/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'room counted as a full disc; only a sector turns under cable. 212 mm across: larger than any free place in the pelvis is likely to be'
+- id: pelvis.fe-b-stage-drum
+  segment: seg.pelvis
+  part: Cable stage drum, 44 mm, its two support bearings inside
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 44.0
+    length: 24
+  mass_kg: 0.099
+  option_of: spine-fe.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x1/drum/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: cable D/d 12.6, 2431 N rated on a strand, cable factor 9.66 recurring and 6.44 rated before preload
+- id: pelvis.fe-b-driver
+  segment: seg.pelvis
+  part: ODrive Pro driver board with heat spreader
+  count: 1
+  shape:
+    type: box
+    size:
+    - 64
+    - 51
+    - 17.5
+  mass_kg: 0.14
+  option_of: spine-fe.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.fe-b-mount
+  segment: seg.pelvis
+  part: 'Mount: two 6 mm aluminium plates'
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 117.5
+    length: 12
+  mass_kg: 0.176
+  option_of: spine-fe.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'estimate scaled from the unit''s diameter (+10 mm, half solid): not a design'
+- id: pelvis.fe-c-motor
+  segment: seg.pelvis
+  part: CubeMars AKE90-8 KV35
+  count: 2
+  shape:
+    type: cylinder
+    diameter: 107.5
+    length: 43.5
+  mass_kg: 1.4
+  option_of: spine-fe.2xake90-cable2.6
+  depends_unreviewed: *id002
+  located_by: free
+  source: catalog/actuators/cubemars-ake90-8-kv35.md#physical
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: stand-in
+  note: catalog entry (maker page)
+- id: pelvis.fe-c-stage-wheel
+  segment: seg.pelvis
+  part: Cable stage output wheel, 118.4 mm
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 118.4
+    length: 24
+  mass_kg: 0.428
+  option_of: spine-fe.2xake90-cable2.6
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x2/out/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'room counted as a full disc; only a sector turns under cable. '
+- id: pelvis.fe-c-stage-drum
+  segment: seg.pelvis
+  part: Cable stage drum, 48 mm, its two support bearings inside
+  count: 2
+  shape:
+    type: cylinder
+    diameter: 48.0
+    length: 24
+  mass_kg: 0.117
+  option_of: spine-fe.2xake90-cable2.6
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/fe_ake90x2/drum/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: cable D/d 13.8, 2210 N rated on a strand, cable factor 10.63 recurring and 7.09 rated before preload
+- id: pelvis.fe-c-driver
+  segment: seg.pelvis
+  part: ODrive Pro driver board with heat spreader
+  count: 2
+  shape:
+    type: box
+    size:
+    - 64
+    - 51
+    - 17.5
+  mass_kg: 0.14
+  option_of: spine-fe.2xake90-cable2.6
+  depends_unreviewed: *id002
+  located_by: free
+  source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.fe-c-mount
+  segment: seg.pelvis
+  part: 'Mount: two 6 mm aluminium plates'
+  count: 2
+  shape:
+    type: cylinder
+    diameter: 117.5
+    length: 12
+  mass_kg: 0.176
+  option_of: spine-fe.2xake90-cable2.6
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'estimate scaled from the unit''s diameter (+10 mm, half solid): not a design'
+- id: pelvis.lat-a-motor
+  segment: seg.pelvis
+  part: CubeMars RO100 KV55 lite frameless kit
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 108.3
+    length: 28
+  mass_kg: 0.525
+  option_of: spine-lat.ro100-csg25
+  depends_unreviewed: *id002
+  located_by: free
+  source: catalog/actuators/cubemars-ro100-kv55-lite.md#physical
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: stand-in
+  note: catalog entry (maker page)
+- id: pelvis.lat-a-reducer
+  segment: seg.pelvis
+  part: Strain wave gear unit Harmonic Drive CSG-25-100-2UH, cross roller output
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 107
+    length: 52
+  mass_kg: 1.5
+  option_of: spine-lat.ro100-csg25
+  depends_unreviewed: *id002
+  located_by: free
+  source: 'estimate: diameter from the maker''s flange table, length 52 mm from memory of the drawing; mass and torques https://harmonicdrive.de/fileadmin/user_upload/2014_12_ED_1019642_CSG_2UH.pdf (fetch-summary)'
+  source_kind: estimate
+  status: estimated
+  obtain: unknown
+  in_harmonia: 'no'
+  note: 'gear check: 179 against 204 N m repeated peak = 0.88; hold x 1.25 against 140 average = 0.60; no play'
+- id: pelvis.lat-a-driver
+  segment: seg.pelvis
+  part: ODrive Pro driver board with heat spreader
+  count: 1
+  shape:
+    type: box
+    size:
+    - 64
+    - 51
+    - 17.5
+  mass_kg: 0.14
+  option_of: spine-lat.ro100-csg25
+  depends_unreviewed: *id002
+  located_by: free
+  source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.lat-a-mount
+  segment: seg.pelvis
+  part: 'Mount: two 6 mm aluminium plates'
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 117
+    length: 12
+  mass_kg: 0.174
+  option_of: spine-lat.ro100-csg25
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/csg25/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'estimate scaled from the unit''s diameter (+10 mm, half solid): not a design'
+- id: pelvis.lat-a-housing
+  segment: seg.pelvis
+  part: Motor housing and motor-side encoder for the frameless kit
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 118
+    length: 34
+  mass_kg: 0.35
+  option_of: spine-lat.ro100-csg25
+  depends_unreviewed: *id002
+  located_by: free
+  source: 'estimate: as pelvis.fe-a-housing'
+  source_kind: estimate
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: the kit's own volume is counted twice in the set total (0.26 l)
+- id: pelvis.lat-b-motor
+  segment: seg.pelvis
+  part: CubeMars AK80-64 KV80, driver built in
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 98
+    length: 61.9
+  mass_kg: 0.85
+  option_of: spine-lat.ak80-64-cable4
+  depends_unreviewed: *id002
+  located_by: free
+  source: catalog/actuators/cubemars-ak80-64-kv80.md#physical
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: stand-in
+  note: catalog entry (maker page)
+- id: pelvis.lat-b-stage-wheel
+  segment: seg.pelvis
+  part: Cable stage output wheel, 172 mm
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 172.0
+    length: 16
+  mass_kg: 0.602
+  option_of: spine-lat.ak80-64-cable4
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ak80/out/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'room counted as a full disc; only a sector turns under cable. '
+- id: pelvis.lat-b-stage-drum
+  segment: seg.pelvis
+  part: Cable stage drum, 44 mm, its two support bearings inside
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 44.0
+    length: 16
+  mass_kg: 0.066
+  option_of: spine-lat.ak80-64-cable4
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ak80/drum/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: cable D/d 12.6, 2129 N rated on a strand, cable factor 5.52 recurring and 3.68 rated before preload
+- id: pelvis.lat-b-mount
+  segment: seg.pelvis
+  part: 'Mount: two 6 mm aluminium plates'
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 108
+    length: 12
+  mass_kg: 0.148
+  option_of: spine-lat.ak80-64-cable4
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ak80/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'estimate scaled from the unit''s diameter (+10 mm, half solid): not a design'
+- id: pelvis.lat-c-motor
+  segment: seg.pelvis
+  part: CubeMars AKE90-8 KV35
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 107.5
+    length: 43.5
+  mass_kg: 1.4
+  option_of: spine-lat.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: catalog/actuators/cubemars-ake90-8-kv35.md#physical
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: stand-in
+  note: catalog entry (maker page)
+- id: pelvis.lat-c-stage-wheel
+  segment: seg.pelvis
+  part: Cable stage output wheel, 204 mm
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 204.0
+    length: 16
+  mass_kg: 0.847
+  option_of: spine-lat.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ake90/out/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'room counted as a full disc; only a sector turns under cable. '
+- id: pelvis.lat-c-stage-drum
+  segment: seg.pelvis
+  part: Cable stage drum, 44 mm, its two support bearings inside
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 44.0
+    length: 16
+  mass_kg: 0.066
+  option_of: spine-lat.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/lat_ake90/drum/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: cable D/d 12.6, 1788 N rated on a strand, cable factor 6.57 recurring and 4.38 rated before preload
+- id: pelvis.lat-c-driver
+  segment: seg.pelvis
+  part: ODrive Pro driver board with heat spreader
+  count: 1
+  shape:
+    type: box
+    size:
+    - 64
+    - 51
+    - 17.5
+  mass_kg: 0.14
+  option_of: spine-lat.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'data/drivers.yaml drv.odrive-pro: 58 V, 100 A peak; needs cooling above 20 A'
+- id: pelvis.lat-c-mount
+  segment: seg.pelvis
+  part: 'Mount: two 6 mm aluminium plates'
+  count: 1
+  shape:
+    type: cylinder
+    diameter: 117.5
+    length: 12
+  mass_kg: 0.176
+  option_of: spine-lat.ake90-cable5
+  depends_unreviewed: *id002
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#mounts/ake90/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'no'
+  note: 'estimate scaled from the unit''s diameter (+10 mm, half solid): not a design'

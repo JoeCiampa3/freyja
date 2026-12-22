@@ -1,0 +1,2690 @@
+{
+ "head": {
+  "com_lever_m": 0.15297,
+  "fullinertia_note": "sim/models/freyja.xml head_and_neck inertial",
+  "mass_kg": 4.355,
+  "moment_at_30deg_Nm": 3.2677,
+  "moment_at_45deg_Nm": 4.6212,
+  "static_moment_horizontal_Nm": 6.5353
+ },
+ "preload_N": {
+  "pitch": 190.0,
+  "roll": 290.0
+ },
+ "roll_q2_trials_deg": [
+  -108.0,
+  11.21
+ ],
+ "roll_screw_geometry": {
+  "b0": 2.23402,
+  "d": 100,
+  "force": 574.3,
+  "least_lever": 14.15,
+  "s_max": 124.3,
+  "sg": 1,
+  "travel": 51.73
+ },
+ "screen": {
+  "elbow-geared-direct": {
+   "least_od_passing": 55,
+   "narrowest": [
+    {
+     "id": "cubemars-ake40-6-kv90",
+     "len": 24.5,
+     "od": 51,
+     "worst": 4.403
+    },
+    {
+     "id": "cubemars-ak45-10-kv75",
+     "len": 43,
+     "od": 53,
+     "worst": 3.17
+    },
+    {
+     "id": "cubemars-ak45-10-v3-kv75",
+     "len": 45.2,
+     "od": 53,
+     "worst": 3.17
+    },
+    {
+     "id": "cubemars-ak40-10-kv170",
+     "len": 37,
+     "od": 53,
+     "worst": 6.096
+    },
+    {
+     "id": "cubemars-ak40-10-v3-kv170",
+     "len": 40.2,
+     "od": 53,
+     "worst": 6.096
+    },
+    {
+     "id": "cubemars-ak45-36-kv80",
+     "len": 54,
+     "od": 55,
+     "worst": 0.991
+    }
+   ],
+   "of": 26,
+   "passing": 15,
+   "passing_44mm": [],
+   "top": [
+    {
+     "N": 1.0,
+     "id": "cubemars-akh70-48-v1-kv41",
+     "len": 80.5,
+     "m": 1.396,
+     "od": 90,
+     "u": {
+      "envelope": 0.11,
+      "recurring_peak": 0.104,
+      "tail": 0.088,
+      "thermal": 0.085
+     },
+     "worst": 0.11
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.144,
+      "recurring_peak": 0.14,
+      "tail": 0.057,
+      "thermal": 0.114
+     },
+     "worst": 0.144
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-64-kv80",
+     "len": 61.9,
+     "m": 0.85,
+     "od": 98,
+     "u": {
+      "envelope": 0.165,
+      "recurring_peak": 0.16,
+      "tail": 0.076,
+      "thermal": 0.13
+     },
+     "worst": 0.165
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 0.305,
+      "recurring_peak": 0.295,
+      "tail": 0.081,
+      "thermal": 0.241
+     },
+     "worst": 0.305
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak60-39-v3-kv80",
+     "len": 67,
+     "m": 0.75,
+     "od": 79,
+     "u": {
+      "envelope": 0.33,
+      "recurring_peak": 0.32,
+      "tail": 0.106,
+      "thermal": 0.261
+     },
+     "worst": 0.33
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.44,
+      "recurring_peak": 0.426,
+      "tail": 0.132,
+      "thermal": 0.348
+     },
+     "worst": 0.44
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.44,
+      "recurring_peak": 0.426,
+      "tail": 0.12,
+      "thermal": 0.348
+     },
+     "worst": 0.44
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.44,
+      "recurring_peak": 0.426,
+      "tail": 0.239,
+      "thermal": 0.348
+     },
+     "worst": 0.44
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 0.66,
+      "recurring_peak": 0.64,
+      "tail": 0.211,
+      "thermal": 0.521
+     },
+     "worst": 0.66
+    }
+   ]
+  },
+  "elbow-screw": {
+   "pulley15-lead1": {
+    "eta": 0.8075,
+    "ratio": 94.25,
+    "top": [
+     {
+      "N": 94.24777960769379,
+      "id": "cubemars-ri60-kv120",
+      "len": 23,
+      "m": 0.1559,
+      "od": 60,
+      "u": {
+       "envelope": 0.142,
+       "recurring_peak": 0.062,
+       "tail": 0.114,
+       "thermal": 0.144
+      },
+      "worst": 0.144
+     },
+     {
+      "N": 94.24777960769379,
+      "id": "cubemars-ri50-kv100",
+      "len": 27,
+      "m": 0.18080000000000002,
+      "od": 54,
+      "u": {
+       "envelope": 0.187,
+       "recurring_peak": 0.06,
+       "tail": 0.149,
+       "thermal": 0.142
+      },
+      "worst": 0.187
+     },
+     {
+      "N": 94.24777960769379,
+      "id": "parker-k044200-7y",
+      "len": 76.5,
+      "m": 0.4,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.249,
+       "recurring_peak": 0.084,
+       "tail": 0.199,
+       "thermal": 0.205
+      },
+      "worst": 0.249
+     },
+     {
+      "N": 94.24777960769379,
+      "id": "parker-k044100-7y",
+      "len": 51.1,
+      "m": 0.22,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.234,
+       "recurring_peak": 0.14,
+       "tail": 0.188,
+       "thermal": 0.283
+      },
+      "worst": 0.283
+     },
+     {
+      "N": 94.24777960769379,
+      "id": "parker-k032200-7y",
+      "len": 73.0,
+      "m": 0.26,
+      "od": 31.78,
+      "u": {
+       "envelope": 0.226,
+       "recurring_peak": 0.219,
+       "tail": 0.181,
+       "thermal": 0.457
+      },
+      "worst": 0.457
+     },
+     {
+      "N": 94.24777960769379,
+      "id": "parker-k044050-7y",
+      "len": 38.4,
+      "m": 0.1,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.248,
+       "recurring_peak": 0.24,
+       "tail": 0.198,
+       "thermal": 0.457
+      },
+      "worst": 0.457
+     },
+     {
+      "N": 94.24777960769379,
+      "id": "cubemars-ro40-kv140-lite",
+      "len": 13,
+      "m": 0.06,
+      "od": 46.3,
+      "u": {
+       "envelope": 0.664,
+       "recurring_peak": 0.168,
+       "tail": 0.531,
+       "thermal": 0.411
+      },
+      "worst": 0.664
+     }
+    ]
+   },
+   "pulley15-lead2": {
+    "eta": 0.855,
+    "ratio": 47.12,
+    "top": [
+     {
+      "N": 47.12388980384689,
+      "id": "cubemars-ri50-kv100",
+      "len": 27,
+      "m": 0.18080000000000002,
+      "od": 54,
+      "u": {
+       "envelope": 0.178,
+       "recurring_peak": 0.114,
+       "tail": 0.143,
+       "thermal": 0.268
+      },
+      "worst": 0.268
+     },
+     {
+      "N": 47.12388980384689,
+      "id": "cubemars-ri60-kv120",
+      "len": 23,
+      "m": 0.1559,
+      "od": 60,
+      "u": {
+       "envelope": 0.173,
+       "recurring_peak": 0.117,
+       "tail": 0.138,
+       "thermal": 0.272
+      },
+      "worst": 0.272
+     },
+     {
+      "N": 47.12388980384689,
+      "id": "parker-k044200-7y",
+      "len": 76.5,
+      "m": 0.4,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.164,
+       "recurring_peak": 0.159,
+       "tail": 0.131,
+       "thermal": 0.388
+      },
+      "worst": 0.388
+     },
+     {
+      "N": 47.12388980384689,
+      "id": "parker-k044100-7y",
+      "len": 51.1,
+      "m": 0.22,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.32,
+       "recurring_peak": 0.265,
+       "tail": 0.256,
+       "thermal": 0.535
+      },
+      "worst": 0.535
+     },
+     {
+      "N": 47.12388980384689,
+      "id": "cubemars-ro40-kv140-lite",
+      "len": 13,
+      "m": 0.06,
+      "od": 46.3,
+      "u": {
+       "envelope": 0.451,
+       "recurring_peak": 0.317,
+       "tail": 0.361,
+       "thermal": 0.776
+      },
+      "worst": 0.776
+     },
+     {
+      "N": 47.12388980384689,
+      "id": "parker-k032200-7y",
+      "len": 73.0,
+      "m": 0.26,
+      "od": 31.78,
+      "u": {
+       "envelope": 0.428,
+       "recurring_peak": 0.414,
+       "tail": 0.342,
+       "thermal": 0.863
+      },
+      "worst": 0.863
+     },
+     {
+      "N": 47.12388980384689,
+      "id": "parker-k044050-7y",
+      "len": 38.4,
+      "m": 0.1,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.468,
+       "recurring_peak": 0.454,
+       "tail": 0.375,
+       "thermal": 0.863
+      },
+      "worst": 0.863
+     }
+    ]
+   },
+   "pulley18-lead1": {
+    "eta": 0.8075,
+    "ratio": 113.1,
+    "top": [
+     {
+      "N": 113.09733552923255,
+      "id": "cubemars-ri60-kv120",
+      "len": 23,
+      "m": 0.1559,
+      "od": 60,
+      "u": {
+       "envelope": 0.152,
+       "recurring_peak": 0.052,
+       "tail": 0.122,
+       "thermal": 0.12
+      },
+      "worst": 0.152
+     },
+     {
+      "N": 113.09733552923255,
+      "id": "parker-k044100-7y",
+      "len": 51.1,
+      "m": 0.22,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.231,
+       "recurring_peak": 0.117,
+       "tail": 0.185,
+       "thermal": 0.236
+      },
+      "worst": 0.236
+     },
+     {
+      "N": 113.09733552923255,
+      "id": "cubemars-ri50-kv100",
+      "len": 27,
+      "m": 0.18080000000000002,
+      "od": 54,
+      "u": {
+       "envelope": 0.256,
+       "recurring_peak": 0.05,
+       "tail": 0.205,
+       "thermal": 0.118
+      },
+      "worst": 0.256
+     },
+     {
+      "N": 113.09733552923255,
+      "id": "parker-k032200-7y",
+      "len": 73.0,
+      "m": 0.26,
+      "od": 31.78,
+      "u": {
+       "envelope": 0.189,
+       "recurring_peak": 0.183,
+       "tail": 0.151,
+       "thermal": 0.381
+      },
+      "worst": 0.381
+     },
+     {
+      "N": 113.09733552923255,
+      "id": "parker-k044050-7y",
+      "len": 38.4,
+      "m": 0.1,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.207,
+       "recurring_peak": 0.2,
+       "tail": 0.165,
+       "thermal": 0.381
+      },
+      "worst": 0.381
+     },
+     {
+      "N": 113.09733552923255,
+      "id": "parker-k032100-7y",
+      "len": 47.6,
+      "m": 0.12,
+      "od": 31.78,
+      "u": {
+       "envelope": 0.31,
+       "recurring_peak": 0.3,
+       "tail": 0.248,
+       "thermal": 0.571
+      },
+      "worst": 0.571
+     },
+     {
+      "N": 113.09733552923255,
+      "id": "parker-k032050-7y",
+      "len": 34.9,
+      "m": 0.07,
+      "od": 31.78,
+      "u": {
+       "envelope": 0.542,
+       "recurring_peak": 0.525,
+       "tail": 0.434,
+       "thermal": 0.856
+      },
+      "worst": 0.856
+     }
+    ]
+   },
+   "pulley18-lead2": {
+    "eta": 0.855,
+    "ratio": 56.55,
+    "top": [
+     {
+      "N": 56.548667764616276,
+      "id": "cubemars-ri50-kv100",
+      "len": 27,
+      "m": 0.18080000000000002,
+      "od": 54,
+      "u": {
+       "envelope": 0.165,
+       "recurring_peak": 0.095,
+       "tail": 0.132,
+       "thermal": 0.223
+      },
+      "worst": 0.223
+     },
+     {
+      "N": 56.548667764616276,
+      "id": "cubemars-ri60-kv120",
+      "len": 23,
+      "m": 0.1559,
+      "od": 60,
+      "u": {
+       "envelope": 0.155,
+       "recurring_peak": 0.097,
+       "tail": 0.124,
+       "thermal": 0.227
+      },
+      "worst": 0.227
+     },
+     {
+      "N": 56.548667764616276,
+      "id": "parker-k044200-7y",
+      "len": 76.5,
+      "m": 0.4,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.137,
+       "recurring_peak": 0.132,
+       "tail": 0.109,
+       "thermal": 0.323
+      },
+      "worst": 0.323
+     },
+     {
+      "N": 56.548667764616276,
+      "id": "parker-k044100-7y",
+      "len": 51.1,
+      "m": 0.22,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.283,
+       "recurring_peak": 0.22,
+       "tail": 0.226,
+       "thermal": 0.446
+      },
+      "worst": 0.446
+     },
+     {
+      "N": 56.548667764616276,
+      "id": "cubemars-ro40-kv140-lite",
+      "len": 13,
+      "m": 0.06,
+      "od": 46.3,
+      "u": {
+       "envelope": 0.431,
+       "recurring_peak": 0.265,
+       "tail": 0.345,
+       "thermal": 0.647
+      },
+      "worst": 0.647
+     },
+     {
+      "N": 56.548667764616276,
+      "id": "parker-k032200-7y",
+      "len": 73.0,
+      "m": 0.26,
+      "od": 31.78,
+      "u": {
+       "envelope": 0.356,
+       "recurring_peak": 0.345,
+       "tail": 0.285,
+       "thermal": 0.719
+      },
+      "worst": 0.719
+     },
+     {
+      "N": 56.548667764616276,
+      "id": "parker-k044050-7y",
+      "len": 38.4,
+      "m": 0.1,
+      "od": 44.48,
+      "u": {
+       "envelope": 0.39,
+       "recurring_peak": 0.378,
+       "tail": 0.312,
+       "thermal": 0.719
+      },
+      "worst": 0.719
+     }
+    ]
+   }
+  },
+  "neck-cable-1-to-2": {
+   "lightest_passing": [
+    {
+     "N": 2.0,
+     "id": "cubemars-ake60-8-kv80",
+     "len": 25,
+     "m": 0.26,
+     "od": 69,
+     "u": {
+      "envelope": 0.908,
+      "recurring_peak": 0.908,
+      "tail": 0.29,
+      "thermal": 0.908
+     },
+     "worst": 0.908
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-ak45-36-kv80",
+     "len": 54,
+     "m": 0.34,
+     "od": 55,
+     "u": {
+      "envelope": 0.567,
+      "recurring_peak": 0.567,
+      "tail": 0.151,
+      "thermal": 0.567
+     },
+     "worst": 0.567
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-ak45-36-v3-kv80",
+     "len": 56.5,
+     "m": 0.349,
+     "od": 55,
+     "u": {
+      "envelope": 0.567,
+      "recurring_peak": 0.567,
+      "tail": 0.151,
+      "thermal": 0.567
+     },
+     "worst": 0.567
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-ak80-6-kv100",
+     "len": 38.5,
+     "m": 0.485,
+     "od": 98,
+     "u": {
+      "envelope": 0.756,
+      "recurring_peak": 0.756,
+      "tail": 0.303,
+      "thermal": 0.756
+     },
+     "worst": 0.756
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 0.504,
+      "recurring_peak": 0.504,
+      "tail": 0.165,
+      "thermal": 0.504
+     },
+     "worst": 0.504
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 0.534,
+      "recurring_peak": 0.534,
+      "tail": 0.124,
+      "thermal": 0.534
+     },
+     "worst": 0.534
+    }
+   ],
+   "of": 26,
+   "passing": 17
+  },
+  "pitch-chest-loop-mu0.1": {
+   "of": 53,
+   "passing": 5,
+   "top": [
+    {
+     "N": 1.3,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.317,
+      "recurring_peak": 0.287,
+      "tail": 0.253,
+      "thermal": 0.274
+     },
+     "worst": 0.317
+    },
+    {
+     "N": 2.2,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.562,
+      "recurring_peak": 0.521,
+      "tail": 0.43,
+      "thermal": 0.495
+     },
+     "worst": 0.562
+    },
+    {
+     "N": 2.15,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.574,
+      "recurring_peak": 0.532,
+      "tail": 0.423,
+      "thermal": 0.506
+     },
+     "worst": 0.574
+    },
+    {
+     "N": 1.55,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.797,
+      "recurring_peak": 0.719,
+      "tail": 0.638,
+      "thermal": 0.702
+     },
+     "worst": 0.797
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 0.968,
+      "recurring_peak": 0.901,
+      "tail": 0.677,
+      "thermal": 0.851
+     },
+     "worst": 0.968
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 1.078,
+      "recurring_peak": 1.01,
+      "tail": 0.382,
+      "thermal": 0.946
+     },
+     "worst": 1.078
+    },
+    {
+     "N": 0.75,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 1.131,
+      "recurring_peak": 1.025,
+      "tail": 0.553,
+      "thermal": 1.004
+     },
+     "worst": 1.131
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 1.137,
+      "recurring_peak": 1.052,
+      "tail": 0.821,
+      "thermal": 1.002
+     },
+     "worst": 1.137
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-10-kv100",
+     "len": 50.25,
+     "m": 0.621,
+     "od": 89,
+     "u": {
+      "envelope": 1.166,
+      "recurring_peak": 1.083,
+      "tail": 0.512,
+      "thermal": 1.026
+     },
+     "worst": 1.166
+    }
+   ]
+  },
+  "pitch-chest-loop-mu0.2": {
+   "of": 53,
+   "passing": 3,
+   "top": [
+    {
+     "N": 1.25,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.519,
+      "recurring_peak": 0.482,
+      "tail": 0.404,
+      "thermal": 0.47
+     },
+     "worst": 0.519
+    },
+    {
+     "N": 2.15,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.923,
+      "recurring_peak": 0.858,
+      "tail": 0.696,
+      "thermal": 0.834
+     },
+     "worst": 0.923
+    },
+    {
+     "N": 2.15,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.941,
+      "recurring_peak": 0.858,
+      "tail": 0.753,
+      "thermal": 0.834
+     },
+     "worst": 0.941
+    },
+    {
+     "N": 1.45,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 1.363,
+      "recurring_peak": 1.252,
+      "tail": 1.074,
+      "thermal": 1.237
+     },
+     "worst": 1.363
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 1.555,
+      "recurring_peak": 1.45,
+      "tail": 1.164,
+      "thermal": 1.404
+     },
+     "worst": 1.555
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 1.73,
+      "recurring_peak": 1.621,
+      "tail": 0.598,
+      "thermal": 1.56
+     },
+     "worst": 1.73
+    },
+    {
+     "N": 0.75,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 1.824,
+      "recurring_peak": 1.675,
+      "tail": 1.069,
+      "thermal": 1.656
+     },
+     "worst": 1.824
+    },
+    {
+     "N": 2.25,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 1.867,
+      "recurring_peak": 1.733,
+      "tail": 1.289,
+      "thermal": 1.689
+     },
+     "worst": 1.867
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-10-kv100",
+     "len": 50.25,
+     "m": 0.621,
+     "od": 89,
+     "u": {
+      "envelope": 1.873,
+      "recurring_peak": 1.744,
+      "tail": 0.832,
+      "thermal": 1.692
+     },
+     "worst": 1.873
+    }
+   ]
+  },
+  "pitch-chest-single-mu0.1": {
+   "of": 53,
+   "passing": 5,
+   "top": [
+    {
+     "N": 1.4,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.288,
+      "recurring_peak": 0.253,
+      "tail": 0.203,
+      "thermal": 0.239
+     },
+     "worst": 0.288
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.535,
+      "recurring_peak": 0.471,
+      "tail": 0.362,
+      "thermal": 0.445
+     },
+     "worst": 0.535
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.535,
+      "recurring_peak": 0.471,
+      "tail": 0.335,
+      "thermal": 0.445
+     },
+     "worst": 0.535
+    },
+    {
+     "N": 1.8,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.68,
+      "recurring_peak": 0.589,
+      "tail": 0.517,
+      "thermal": 0.569
+     },
+     "worst": 0.68
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 0.963,
+      "recurring_peak": 0.846,
+      "tail": 0.452,
+      "thermal": 0.802
+     },
+     "worst": 0.963
+    },
+    {
+     "N": 0.8,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 1.057,
+      "recurring_peak": 0.907,
+      "tail": 0.54,
+      "thermal": 0.886
+     },
+     "worst": 1.057
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 1.073,
+      "recurring_peak": 0.95,
+      "tail": 0.351,
+      "thermal": 0.891
+     },
+     "worst": 1.073
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 1.132,
+      "recurring_peak": 0.989,
+      "tail": 0.475,
+      "thermal": 0.943
+     },
+     "worst": 1.132
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-10-kv100",
+     "len": 50.25,
+     "m": 0.621,
+     "od": 89,
+     "u": {
+      "envelope": 1.16,
+      "recurring_peak": 1.017,
+      "tail": 0.371,
+      "thermal": 0.966
+     },
+     "worst": 1.16
+    }
+   ]
+  },
+  "pitch-chest-single-mu0.2": {
+   "of": 53,
+   "passing": 3,
+   "top": [
+    {
+     "N": 1.45,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.446,
+      "recurring_peak": 0.387,
+      "tail": 0.314,
+      "thermal": 0.373
+     },
+     "worst": 0.446
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.858,
+      "recurring_peak": 0.744,
+      "tail": 0.502,
+      "thermal": 0.718
+     },
+     "worst": 0.858
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.858,
+      "recurring_peak": 0.744,
+      "tail": 0.464,
+      "thermal": 0.718
+     },
+     "worst": 0.858
+    },
+    {
+     "N": 1.85,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 1.063,
+      "recurring_peak": 0.911,
+      "tail": 0.791,
+      "thermal": 0.893
+     },
+     "worst": 1.063
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 1.545,
+      "recurring_peak": 1.337,
+      "tail": 0.611,
+      "thermal": 1.293
+     },
+     "worst": 1.545
+    },
+    {
+     "N": 0.8,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 1.699,
+      "recurring_peak": 1.446,
+      "tail": 0.837,
+      "thermal": 1.429
+     },
+     "worst": 1.699
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 1.719,
+      "recurring_peak": 1.493,
+      "tail": 0.562,
+      "thermal": 1.436
+     },
+     "worst": 1.719
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 1.815,
+      "recurring_peak": 1.566,
+      "tail": 0.668,
+      "thermal": 1.521
+     },
+     "worst": 1.815
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak70-10-kv100",
+     "len": 50.25,
+     "m": 0.621,
+     "od": 89,
+     "u": {
+      "envelope": 1.86,
+      "recurring_peak": 1.608,
+      "tail": 0.556,
+      "thermal": 1.557
+     },
+     "worst": 1.86
+    }
+   ]
+  },
+  "pitch-direct": {
+   "of": 53,
+   "passing": 4,
+   "top": [
+    {
+     "N": 1.0,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.237,
+      "recurring_peak": 0.207,
+      "tail": 0.088,
+      "thermal": 0.197
+     },
+     "worst": 0.237
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.718,
+      "recurring_peak": 0.612,
+      "tail": 0.215,
+      "thermal": 0.603
+     },
+     "worst": 0.718
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.718,
+      "recurring_peak": 0.612,
+      "tail": 0.195,
+      "thermal": 0.603
+     },
+     "worst": 0.718
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.718,
+      "recurring_peak": 0.612,
+      "tail": 0.365,
+      "thermal": 0.603
+     },
+     "worst": 0.718
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 1.078,
+      "recurring_peak": 0.922,
+      "tail": 0.345,
+      "thermal": 0.905
+     },
+     "worst": 1.078
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 1.292,
+      "recurring_peak": 1.101,
+      "tail": 0.413,
+      "thermal": 1.086
+     },
+     "worst": 1.292
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 1.436,
+      "recurring_peak": 1.228,
+      "tail": 0.47,
+      "thermal": 1.207
+     },
+     "worst": 1.436
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 1.519,
+      "recurring_peak": 1.293,
+      "tail": 0.354,
+      "thermal": 1.278
+     },
+     "worst": 1.519
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak70-10-kv100",
+     "len": 50.25,
+     "m": 0.621,
+     "od": 89,
+     "u": {
+      "envelope": 1.556,
+      "recurring_peak": 1.326,
+      "tail": 0.451,
+      "thermal": 1.308
+     },
+     "worst": 1.556
+    }
+   ]
+  },
+  "roll-chest-loop-mu0.1": {
+   "of": 53,
+   "passing": 9,
+   "top": [
+    {
+     "N": 2.3,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.214,
+      "recurring_peak": 0.211,
+      "tail": 0.111,
+      "thermal": 0.167
+     },
+     "worst": 0.214
+    },
+    {
+     "N": 1.95,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 0.534,
+      "recurring_peak": 0.525,
+      "tail": 0.363,
+      "thermal": 0.416
+     },
+     "worst": 0.534
+    },
+    {
+     "N": 0.6,
+     "id": "cubemars-akh70-48-v1-kv41",
+     "len": 80.5,
+     "m": 1.396,
+     "od": 90,
+     "u": {
+      "envelope": 0.605,
+      "recurring_peak": 0.59,
+      "tail": 0.329,
+      "thermal": 0.475
+     },
+     "worst": 0.605
+    },
+    {
+     "N": 1.25,
+     "id": "cubemars-ak80-64-kv80",
+     "len": 61.9,
+     "m": 0.85,
+     "od": 98,
+     "u": {
+      "envelope": 0.608,
+      "recurring_peak": 0.585,
+      "tail": 0.476,
+      "thermal": 0.351
+     },
+     "worst": 0.608
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.635,
+      "recurring_peak": 0.587,
+      "tail": 0.19,
+      "thermal": 0.509
+     },
+     "worst": 0.635
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.635,
+      "recurring_peak": 0.587,
+      "tail": 0.172,
+      "thermal": 0.509
+     },
+     "worst": 0.635
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.635,
+      "recurring_peak": 0.587,
+      "tail": 0.374,
+      "thermal": 0.509
+     },
+     "worst": 0.635
+    },
+    {
+     "N": 1.65,
+     "id": "cubemars-ak60-39-v3-kv80",
+     "len": 67,
+     "m": 0.75,
+     "od": 79,
+     "u": {
+      "envelope": 0.694,
+      "recurring_peak": 0.682,
+      "tail": 0.496,
+      "thermal": 0.532
+     },
+     "worst": 0.694
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 0.955,
+      "recurring_peak": 0.89,
+      "tail": 0.306,
+      "thermal": 0.764
+     },
+     "worst": 0.955
+    }
+   ]
+  },
+  "roll-chest-loop-mu0.2": {
+   "of": 53,
+   "passing": 8,
+   "top": [
+    {
+     "N": 2.3,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.266,
+      "recurring_peak": 0.262,
+      "tail": 0.14,
+      "thermal": 0.216
+     },
+     "worst": 0.266
+    },
+    {
+     "N": 1.95,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 0.665,
+      "recurring_peak": 0.653,
+      "tail": 0.515,
+      "thermal": 0.539
+     },
+     "worst": 0.665
+    },
+    {
+     "N": 1.2,
+     "id": "cubemars-ak80-64-kv80",
+     "len": 61.9,
+     "m": 0.85,
+     "od": 98,
+     "u": {
+      "envelope": 0.726,
+      "recurring_peak": 0.699,
+      "tail": 0.542,
+      "thermal": 0.475
+     },
+     "worst": 0.726
+    },
+    {
+     "N": 0.6,
+     "id": "cubemars-akh70-48-v1-kv41",
+     "len": 80.5,
+     "m": 1.396,
+     "od": 90,
+     "u": {
+      "envelope": 0.755,
+      "recurring_peak": 0.735,
+      "tail": 0.451,
+      "thermal": 0.616
+     },
+     "worst": 0.755
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.795,
+      "recurring_peak": 0.742,
+      "tail": 0.239,
+      "thermal": 0.661
+     },
+     "worst": 0.795
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.795,
+      "recurring_peak": 0.742,
+      "tail": 0.216,
+      "thermal": 0.661
+     },
+     "worst": 0.795
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.795,
+      "recurring_peak": 0.742,
+      "tail": 0.479,
+      "thermal": 0.661
+     },
+     "worst": 0.795
+    },
+    {
+     "N": 1.65,
+     "id": "cubemars-ak60-39-v3-kv80",
+     "len": 67,
+     "m": 0.75,
+     "od": 79,
+     "u": {
+      "envelope": 0.856,
+      "recurring_peak": 0.844,
+      "tail": 0.672,
+      "thermal": 0.691
+     },
+     "worst": 0.856
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 1.195,
+      "recurring_peak": 1.122,
+      "tail": 0.382,
+      "thermal": 0.991
+     },
+     "worst": 1.195
+    }
+   ]
+  },
+  "roll-chest-single-mu0.1": {
+   "of": 53,
+   "passing": 9,
+   "top": [
+    {
+     "N": 2.3,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.213,
+      "recurring_peak": 0.206,
+      "tail": 0.105,
+      "thermal": 0.157
+     },
+     "worst": 0.213
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 0.52,
+      "recurring_peak": 0.504,
+      "tail": 0.385,
+      "thermal": 0.383
+     },
+     "worst": 0.52
+    },
+    {
+     "N": 0.65,
+     "id": "cubemars-akh70-48-v1-kv41",
+     "len": 80.5,
+     "m": 1.396,
+     "od": 90,
+     "u": {
+      "envelope": 0.56,
+      "recurring_peak": 0.54,
+      "tail": 0.431,
+      "thermal": 0.414
+     },
+     "worst": 0.56
+    },
+    {
+     "N": 1.25,
+     "id": "cubemars-ak80-64-kv80",
+     "len": 61.9,
+     "m": 0.85,
+     "od": 98,
+     "u": {
+      "envelope": 0.595,
+      "recurring_peak": 0.566,
+      "tail": 0.433,
+      "thermal": 0.332
+     },
+     "worst": 0.595
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.632,
+      "recurring_peak": 0.571,
+      "tail": 0.19,
+      "thermal": 0.481
+     },
+     "worst": 0.632
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.632,
+      "recurring_peak": 0.571,
+      "tail": 0.172,
+      "thermal": 0.481
+     },
+     "worst": 0.632
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.632,
+      "recurring_peak": 0.571,
+      "tail": 0.357,
+      "thermal": 0.481
+     },
+     "worst": 0.632
+    },
+    {
+     "N": 1.7,
+     "id": "cubemars-ak60-39-v3-kv80",
+     "len": 67,
+     "m": 0.75,
+     "od": 79,
+     "u": {
+      "envelope": 0.666,
+      "recurring_peak": 0.652,
+      "tail": 0.476,
+      "thermal": 0.488
+     },
+     "worst": 0.666
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 0.951,
+      "recurring_peak": 0.862,
+      "tail": 0.304,
+      "thermal": 0.722
+     },
+     "worst": 0.951
+    }
+   ]
+  },
+  "roll-chest-single-mu0.2": {
+   "of": 53,
+   "passing": 8,
+   "top": [
+    {
+     "N": 2.3,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.265,
+      "recurring_peak": 0.251,
+      "tail": 0.127,
+      "thermal": 0.197
+     },
+     "worst": 0.265
+    },
+    {
+     "N": 2.0,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 0.645,
+      "recurring_peak": 0.613,
+      "tail": 0.476,
+      "thermal": 0.48
+     },
+     "worst": 0.645
+    },
+    {
+     "N": 1.25,
+     "id": "cubemars-ak80-64-kv80",
+     "len": 61.9,
+     "m": 0.85,
+     "od": 98,
+     "u": {
+      "envelope": 0.687,
+      "recurring_peak": 0.651,
+      "tail": 0.508,
+      "thermal": 0.416
+     },
+     "worst": 0.687
+    },
+    {
+     "N": 0.65,
+     "id": "cubemars-akh70-48-v1-kv41",
+     "len": 80.5,
+     "m": 1.396,
+     "od": 90,
+     "u": {
+      "envelope": 0.696,
+      "recurring_peak": 0.659,
+      "tail": 0.532,
+      "thermal": 0.519
+     },
+     "worst": 0.696
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.79,
+      "recurring_peak": 0.71,
+      "tail": 0.237,
+      "thermal": 0.603
+     },
+     "worst": 0.79
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.79,
+      "recurring_peak": 0.71,
+      "tail": 0.215,
+      "thermal": 0.603
+     },
+     "worst": 0.79
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.79,
+      "recurring_peak": 0.71,
+      "tail": 0.442,
+      "thermal": 0.603
+     },
+     "worst": 0.79
+    },
+    {
+     "N": 1.75,
+     "id": "cubemars-ak60-39-v3-kv80",
+     "len": 67,
+     "m": 0.75,
+     "od": 79,
+     "u": {
+      "envelope": 0.825,
+      "recurring_peak": 0.776,
+      "tail": 0.66,
+      "thermal": 0.594
+     },
+     "worst": 0.825
+    },
+    {
+     "N": 2.3,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 1.187,
+      "recurring_peak": 1.07,
+      "tail": 0.38,
+      "thermal": 0.905
+     },
+     "worst": 1.187
+    }
+   ]
+  },
+  "roll-direct": {
+   "of": 53,
+   "passing": 4,
+   "top": [
+    {
+     "N": 1.0,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.358,
+      "recurring_peak": 0.322,
+      "tail": 0.131,
+      "thermal": 0.274
+     },
+     "worst": 0.358
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-64-kv80",
+     "len": 61.9,
+     "m": 0.85,
+     "od": 98,
+     "u": {
+      "envelope": 0.529,
+      "recurring_peak": 0.502,
+      "tail": 0.26,
+      "thermal": 0.314
+     },
+     "worst": 0.529
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-akh70-16-v1-kv41",
+     "len": 60.5,
+     "m": 0.879,
+     "od": 90,
+     "u": {
+      "envelope": 0.762,
+      "recurring_peak": 0.687,
+      "tail": 0.203,
+      "thermal": 0.58
+     },
+     "worst": 0.762
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak60-39-v3-kv80",
+     "len": 67,
+     "m": 0.75,
+     "od": 79,
+     "u": {
+      "envelope": 0.833,
+      "recurring_peak": 0.764,
+      "tail": 0.248,
+      "thermal": 0.629
+     },
+     "worst": 0.833
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 1.087,
+      "recurring_peak": 0.975,
+      "tail": 0.326,
+      "thermal": 0.838
+     },
+     "worst": 1.087
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 1.087,
+      "recurring_peak": 0.975,
+      "tail": 0.295,
+      "thermal": 0.838
+     },
+     "worst": 1.087
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 1.087,
+      "recurring_peak": 0.975,
+      "tail": 0.557,
+      "thermal": 0.838
+     },
+     "worst": 1.087
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 1.632,
+      "recurring_peak": 1.464,
+      "tail": 0.522,
+      "thermal": 1.258
+     },
+     "worst": 1.632
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 1.956,
+      "recurring_peak": 1.755,
+      "tail": 0.626,
+      "thermal": 1.509
+     },
+     "worst": 1.956
+    }
+   ]
+  },
+  "roll-screw-lead2": {
+   "of": 27,
+   "passing": 5,
+   "top": [
+    {
+     "N": null,
+     "id": "cubemars-ro60-kv115-lite",
+     "len": 15,
+     "m": 0.195,
+     "od": 70.5,
+     "u": {
+      "envelope": 0.4,
+      "recurring_peak": 0.195,
+      "tail": 0.32,
+      "thermal": 0.279
+     },
+     "worst": 0.4
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro60-kv115-standard",
+     "len": 23,
+     "m": 0.248,
+     "od": 73.8,
+     "u": {
+      "envelope": 0.507,
+      "recurring_peak": 0.248,
+      "tail": 0.406,
+      "thermal": 0.373
+     },
+     "worst": 0.507
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro80-kv105-lite",
+     "len": 17.7,
+     "m": 0.265,
+     "od": 88.6,
+     "u": {
+      "envelope": 0.721,
+      "recurring_peak": 0.188,
+      "tail": 0.577,
+      "thermal": 0.302
+     },
+     "worst": 0.721
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri60-kv120",
+     "len": 23,
+     "m": 0.1559,
+     "od": 60,
+     "u": {
+      "envelope": 0.729,
+      "recurring_peak": 0.146,
+      "tail": 0.583,
+      "thermal": 0.39
+     },
+     "worst": 0.729
+    },
+    {
+     "N": null,
+     "id": "parker-k044100-7y",
+     "len": 51.1,
+     "m": 0.22,
+     "od": 44.48,
+     "u": {
+      "envelope": 0.594,
+      "recurring_peak": 0.329,
+      "tail": 0.475,
+      "thermal": 0.767
+     },
+     "worst": 0.767
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro80-kv105-standard",
+     "len": 26.4,
+     "m": 0.352,
+     "od": 92.6,
+     "u": {
+      "envelope": 1.046,
+      "recurring_peak": 0.279,
+      "tail": 0.837,
+      "thermal": 0.469
+     },
+     "worst": 1.046
+    },
+    {
+     "N": null,
+     "id": "parker-k032200-7y",
+     "len": 73.0,
+     "m": 0.26,
+     "od": 31.78,
+     "u": {
+      "envelope": 0.554,
+      "recurring_peak": 0.512,
+      "tail": 0.443,
+      "thermal": 1.236
+     },
+     "worst": 1.236
+    },
+    {
+     "N": null,
+     "id": "parker-k044050-7y",
+     "len": 38.4,
+     "m": 0.1,
+     "od": 44.48,
+     "u": {
+      "envelope": 0.607,
+      "recurring_peak": 0.561,
+      "tail": 0.485,
+      "thermal": 1.236
+     },
+     "worst": 1.236
+    },
+    {
+     "N": null,
+     "id": "parker-k032100-7y",
+     "len": 47.6,
+     "m": 0.12,
+     "od": 31.78,
+     "u": {
+      "envelope": 0.908,
+      "recurring_peak": 0.839,
+      "tail": 0.727,
+      "thermal": 1.853
+     },
+     "worst": 1.853
+    },
+    {
+     "N": null,
+     "id": "parker-k032050-7y",
+     "len": 34.9,
+     "m": 0.07,
+     "od": 31.78,
+     "u": {
+      "envelope": 1.588,
+      "recurring_peak": 1.467,
+      "tail": 1.271,
+      "thermal": 2.78
+     },
+     "worst": 2.78
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri30-kv260",
+     "len": 14,
+     "m": 0.04,
+     "od": 38,
+     "u": {
+      "envelope": 1.953,
+      "recurring_peak": 1.021,
+      "tail": 1.562,
+      "thermal": 2.926
+     },
+     "worst": 2.926
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri20-kv600",
+     "len": 14.5,
+     "m": 0.02,
+     "od": 25,
+     "u": {
+      "envelope": 3.528,
+      "recurring_peak": 3.258,
+      "tail": 2.822,
+      "thermal": 9.267
+     },
+     "worst": 9.267
+    }
+   ]
+  },
+  "roll-screw-lead4": {
+   "of": 27,
+   "passing": 15,
+   "top": [
+    {
+     "N": null,
+     "id": "cubemars-ri85-ph-kv85-connector",
+     "len": 32,
+     "m": 0.411,
+     "od": 85,
+     "u": {
+      "envelope": 0.106,
+      "recurring_peak": 0.103,
+      "tail": 0.085,
+      "thermal": 0.222
+     },
+     "worst": 0.222
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri85-ph-kv85-welded",
+     "len": 31.5,
+     "m": 0.411,
+     "od": 85,
+     "u": {
+      "envelope": 0.106,
+      "recurring_peak": 0.103,
+      "tail": 0.085,
+      "thermal": 0.222
+     },
+     "worst": 0.222
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri100-kv105",
+     "len": 26,
+     "m": 0.5,
+     "od": 104,
+     "u": {
+      "envelope": 0.126,
+      "recurring_peak": 0.097,
+      "tail": 0.101,
+      "thermal": 0.253
+     },
+     "worst": 0.253
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro100-kv55-lite",
+     "len": 28,
+     "m": 0.525,
+     "od": 108.3,
+     "u": {
+      "envelope": 0.285,
+      "recurring_peak": 0.109,
+      "tail": 0.228,
+      "thermal": 0.166
+     },
+     "worst": 0.285
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri80-v2-kv75",
+     "len": 27,
+     "m": 0.411,
+     "od": 85,
+     "u": {
+      "envelope": 0.129,
+      "recurring_peak": 0.117,
+      "tail": 0.103,
+      "thermal": 0.307
+     },
+     "worst": 0.307
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro80-kv105-lite",
+     "len": 17.7,
+     "m": 0.265,
+     "od": 88.6,
+     "u": {
+      "envelope": 0.201,
+      "recurring_peak": 0.166,
+      "tail": 0.161,
+      "thermal": 0.342
+     },
+     "worst": 0.342
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro80-kv105-standard",
+     "len": 26.4,
+     "m": 0.352,
+     "od": 92.6,
+     "u": {
+      "envelope": 0.258,
+      "recurring_peak": 0.208,
+      "tail": 0.206,
+      "thermal": 0.342
+     },
+     "worst": 0.342
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri75-ph-kv70-connector",
+     "len": 36.2,
+     "m": 0.348,
+     "od": 70,
+     "u": {
+      "envelope": 0.215,
+      "recurring_peak": 0.129,
+      "tail": 0.172,
+      "thermal": 0.371
+     },
+     "worst": 0.371
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri75-ph-kv70-welded",
+     "len": 34,
+     "m": 0.348,
+     "od": 70,
+     "u": {
+      "envelope": 0.215,
+      "recurring_peak": 0.129,
+      "tail": 0.172,
+      "thermal": 0.371
+     },
+     "worst": 0.371
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro100-kv55-standard",
+     "len": 36.2,
+     "m": 0.71,
+     "od": 113.5,
+     "u": {
+      "envelope": 0.412,
+      "recurring_peak": 0.16,
+      "tail": 0.329,
+      "thermal": 0.258
+     },
+     "worst": 0.412
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri70-kv95",
+     "len": 24,
+     "m": 0.2704,
+     "od": 76,
+     "u": {
+      "envelope": 0.214,
+      "recurring_peak": 0.177,
+      "tail": 0.171,
+      "thermal": 0.473
+     },
+     "worst": 0.473
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro60-kv115-lite",
+     "len": 15,
+     "m": 0.195,
+     "od": 70.5,
+     "u": {
+      "envelope": 0.226,
+      "recurring_peak": 0.222,
+      "tail": 0.181,
+      "thermal": 0.556
+     },
+     "worst": 0.556
+    }
+   ]
+  },
+  "roll-screw-lead5": {
+   "of": 27,
+   "passing": 17,
+   "top": [
+    {
+     "N": null,
+     "id": "cubemars-ro100-kv55-lite",
+     "len": 28,
+     "m": 0.525,
+     "od": 108.3,
+     "u": {
+      "envelope": 0.135,
+      "recurring_peak": 0.101,
+      "tail": 0.108,
+      "thermal": 0.145
+     },
+     "worst": 0.145
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro100-kv55-standard",
+     "len": 36.2,
+     "m": 0.71,
+     "od": 113.5,
+     "u": {
+      "envelope": 0.19,
+      "recurring_peak": 0.141,
+      "tail": 0.152,
+      "thermal": 0.217
+     },
+     "worst": 0.217
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri85-ph-kv85-connector",
+     "len": 32,
+     "m": 0.411,
+     "od": 85,
+     "u": {
+      "envelope": 0.131,
+      "recurring_peak": 0.122,
+      "tail": 0.104,
+      "thermal": 0.278
+     },
+     "worst": 0.278
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri85-ph-kv85-welded",
+     "len": 31.5,
+     "m": 0.411,
+     "od": 85,
+     "u": {
+      "envelope": 0.131,
+      "recurring_peak": 0.122,
+      "tail": 0.104,
+      "thermal": 0.278
+     },
+     "worst": 0.278
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri100-kv105",
+     "len": 26,
+     "m": 0.5,
+     "od": 104,
+     "u": {
+      "envelope": 0.142,
+      "recurring_peak": 0.12,
+      "tail": 0.113,
+      "thermal": 0.316
+     },
+     "worst": 0.316
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri80-v2-kv75",
+     "len": 27,
+     "m": 0.411,
+     "od": 85,
+     "u": {
+      "envelope": 0.156,
+      "recurring_peak": 0.145,
+      "tail": 0.125,
+      "thermal": 0.383
+     },
+     "worst": 0.383
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri115-ph-kv40-connector",
+     "len": 42,
+     "m": 1.108,
+     "od": 115,
+     "u": {
+      "envelope": 0.422,
+      "recurring_peak": 0.06,
+      "tail": 0.338,
+      "thermal": 0.101
+     },
+     "worst": 0.422
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri115-ph-kv40-welded",
+     "len": 41,
+     "m": 1.108,
+     "od": 115,
+     "u": {
+      "envelope": 0.422,
+      "recurring_peak": 0.06,
+      "tail": 0.338,
+      "thermal": 0.101
+     },
+     "worst": 0.422
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro80-kv105-lite",
+     "len": 17.7,
+     "m": 0.265,
+     "od": 88.6,
+     "u": {
+      "envelope": 0.195,
+      "recurring_peak": 0.177,
+      "tail": 0.156,
+      "thermal": 0.428
+     },
+     "worst": 0.428
+    },
+    {
+     "N": null,
+     "id": "cubemars-ro80-kv105-standard",
+     "len": 26.4,
+     "m": 0.352,
+     "od": 92.6,
+     "u": {
+      "envelope": 0.237,
+      "recurring_peak": 0.211,
+      "tail": 0.189,
+      "thermal": 0.428
+     },
+     "worst": 0.428
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri75-ph-kv70-connector",
+     "len": 36.2,
+     "m": 0.348,
+     "od": 70,
+     "u": {
+      "envelope": 0.203,
+      "recurring_peak": 0.158,
+      "tail": 0.162,
+      "thermal": 0.463
+     },
+     "worst": 0.463
+    },
+    {
+     "N": null,
+     "id": "cubemars-ri75-ph-kv70-welded",
+     "len": 34,
+     "m": 0.348,
+     "od": 70,
+     "u": {
+      "envelope": 0.203,
+      "recurring_peak": 0.158,
+      "tail": 0.162,
+      "thermal": 0.463
+     },
+     "worst": 0.463
+    }
+   ]
+  },
+  "yaw-direct": {
+   "of": 53,
+   "passing": 9,
+   "top": [
+    {
+     "N": 1.0,
+     "id": "cubemars-ake90-8-kv35",
+     "len": 43.5,
+     "m": 1.4,
+     "od": 107.5,
+     "u": {
+      "envelope": 0.134,
+      "recurring_peak": 0.116,
+      "tail": 0.038,
+      "thermal": 0.108
+     },
+     "worst": 0.134
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v2-kv60",
+     "len": 61.7,
+     "m": 0.96,
+     "od": 98,
+     "u": {
+      "envelope": 0.415,
+      "recurring_peak": 0.357,
+      "tail": 0.124,
+      "thermal": 0.329
+     },
+     "worst": 0.415
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak10-9-v3-kv60",
+     "len": 61.7,
+     "m": 0.94,
+     "od": 98,
+     "u": {
+      "envelope": 0.415,
+      "recurring_peak": 0.357,
+      "tail": 0.113,
+      "thermal": 0.329
+     },
+     "worst": 0.415
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-aka10-9-kv60",
+     "len": 70,
+     "m": 1.06,
+     "od": 100,
+     "u": {
+      "envelope": 0.415,
+      "recurring_peak": 0.357,
+      "tail": 0.167,
+      "thermal": 0.329
+     },
+     "worst": 0.415
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ake80-8-kv30",
+     "len": 32,
+     "m": 0.57,
+     "od": 87,
+     "u": {
+      "envelope": 0.621,
+      "recurring_peak": 0.534,
+      "tail": 0.199,
+      "thermal": 0.494
+     },
+     "worst": 0.621
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-8-kv60",
+     "len": 43.9,
+     "m": 0.575,
+     "od": 98,
+     "u": {
+      "envelope": 0.746,
+      "recurring_peak": 0.642,
+      "tail": 0.239,
+      "thermal": 0.593
+     },
+     "worst": 0.746
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak80-9-v3-kv100",
+     "len": 38.5,
+     "m": 0.49,
+     "od": 98,
+     "u": {
+      "envelope": 0.828,
+      "recurring_peak": 0.713,
+      "tail": 0.271,
+      "thermal": 0.659
+     },
+     "worst": 0.828
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak70-9-v3-kv60",
+     "len": 49,
+     "m": 0.54,
+     "od": 89,
+     "u": {
+      "envelope": 0.879,
+      "recurring_peak": 0.756,
+      "tail": 0.205,
+      "thermal": 0.697
+     },
+     "worst": 0.879
+    },
+    {
+     "N": 1.0,
+     "id": "cubemars-ak70-10-kv100",
+     "len": 50.25,
+     "m": 0.621,
+     "od": 89,
+     "u": {
+      "envelope": 0.9,
+      "recurring_peak": 0.774,
+      "tail": 0.241,
+      "thermal": 0.714
+     },
+     "worst": 0.9
+    }
+   ]
+  }
+ },
+ "selftest_pitch_port_max_abs_diff_Nm": 0.0,
+ "selftest_roll_port_max_abs_diff_Nm": 0.0,
+ "static_Nm": {
+  "pitch": 8.688389358,
+  "roll": 12.07324945,
+  "yaw": 4.742661642
+ }
+}

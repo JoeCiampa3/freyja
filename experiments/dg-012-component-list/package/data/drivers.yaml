@@ -1,0 +1,234 @@
+# Driver board catalogue (dg-012, trunk helper, 2026-12-22). Every number was read through a summarising fetch (fetch-summary); see
+# sources/trunk-sources.md. Pack: 13S lithium, 39 to 54.6 V, so a board must take at least 55 V. `ok_13s: false` rows are kept because they
+# are the boards everyone reaches for first, and because a 12S pack (50.4 V full) would open them.
+# Currents are phase currents as the maker prints them; makers mix RMS and peak and most do not say which, and so do the motor sheets.
+# height_mm null: the page read gives no height; `box_mm` is the block to use for packing, with what it assumes.
+drivers:
+  - id: drv.odrive-pro
+    maker: ODrive Robotics
+    name: ODrive Pro
+    size_mm: [64, 51, 17.5]
+    box_mm: [64, 51, 17.5]
+    box_note: "cased height; bare board 32 to 35 g. The 72 g heat spreader (60 x 60 mm bolt pattern) is wanted above about 20 A continuous"
+    mass_g: 140
+    mass_note: "140 full case with spreader, 32 bare board, 72 spreader alone (datasheet)"
+    supply_v: [15, 58]
+    ok_13s: true
+    phase_current_a: {continuous: 20, continuous_cooled: 70, peak: 100, note: "20 in free air; 70 (store) or 80 (datasheet) cooled; 100 for up to 3 s. The maker's comparison table says 120 peak: use 100"}
+    bus: CAN, CAN FD
+    encoders: "on-board magnetic (MA702); quadrature, Hall, SPI, SSI, RS485; BiSS-C experimental"
+    brake_resistor: "none on board (comparison table: S1 only)"
+    price_usd: 229
+    url: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "3.4 V above a full 13S pack: braking energy must be dumped on the bus elsewhere. ODrive's store page says 12 to 56 V operation, 58 max"
+  - id: drv.flipsky-67-pro
+    maker: Flipsky
+    name: Mini FSESC6.7 PRO 70A (VESC 6 class)
+    size_mm: [67, 39, 18.7]
+    box_mm: [67, 39, 18.7]
+    box_note: with its heat sink
+    mass_g: 130
+    supply_v: [14, 60]
+    ok_13s: true
+    phase_current_a: {continuous: 70, peak: 200, note: "maker's claim, instantaneous peak; no cooling condition given"}
+    bus: CAN
+    encoders: ABI, Hall, AS5047, AS5048A
+    price_usd: 57
+    url: https://flipsky.net/products/mini-fsesc6-7-pro-70a
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "the page allows 4 to 13 cells but calls only 4S to 12S safe (spikes must stay under 60 V). Skateboard controller: torque-loop quality over CAN is not stated"
+  - id: drv.maxon-epos4-60-20
+    maker: maxon
+    name: EPOS4 Module 60/20 (833716)
+    size_mm: [80, 64, 17.9]
+    box_mm: [80, 64, 17.9]
+    mass_g: 96
+    supply_v: [10, 60]
+    supply_abs_v: [9, 72]
+    ok_13s: true
+    phase_current_a: {continuous: 20, peak: 40, note: "peak under 15 s"}
+    bus: CANopen (1 Mbit/s)
+    encoders: "digital and SinCos incremental, SSI, Hall"
+    price_usd: null
+    price_note: "not read; maxon's shop sells single pieces"
+    url: https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "the only board here with real headroom over 13S (72 V absolute). A module: it needs a small motherboard (not in the size)"
+  - id: drv.solo-uno
+    maker: SOLO Motor Controllers
+    name: SOLO UNO V2
+    size_mm: [89, 68, 38]
+    box_mm: [89, 68, 38]
+    mass_g: 99
+    supply_v: [8, 58]
+    ok_13s: true
+    phase_current_a: {continuous: 22.5, peak: 32, note: "22.5 A RMS, 32 A peak (maker overview)"}
+    bus: CANopen
+    encoders: "incremental (single ended), Hall"
+    price_usd: 340
+    url: https://shop.mev-elektronik.com/wp-content/uploads/SOLO-MotorControllers_overview.pdf
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "2.3 times the ODrive Pro's box for a third of its current: dominated"
+  - id: drv.solo-pico
+    maker: SOLO Motor Controllers
+    name: SOLO PICO
+    size_mm: [68, 57, 20]
+    box_mm: [68, 57, 20]
+    mass_g: 28
+    supply_v: [8, 58]
+    ok_13s: true
+    phase_current_a: {continuous: 11.5, peak: 16, note: "11.5 A RMS, 16 A peak (maker overview)"}
+    bus: CANopen
+    encoders: "incremental (single ended), Hall"
+    price_usd: 150
+    url: https://shop.mev-elektronik.com/wp-content/uploads/SOLO-MotorControllers_overview.pdf
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "for the small arm kits; 57 mm wide, too wide to stand across a slim upper arm"
+  - id: drv.maxon-epos4-50-5
+    maker: maxon
+    name: EPOS4 Module 50/5 (534130)
+    size_mm: [53.8, 38.8, 11.1]
+    box_mm: [53.8, 38.8, 11.1]
+    mass_g: 17
+    supply_v: [10, 50]
+    supply_abs_v: [8, 56]
+    ok_13s: marginal
+    phase_current_a: {continuous: 5, peak: 15, note: "peak under 3 s"}
+    bus: CANopen (1 Mbit/s)
+    encoders: "digital and SinCos incremental, SSI, Hall"
+    price_usd: null
+    url: https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "smallest board here. Nominal supply stops at 50 V; a full 13S pack (54.6 V) sits inside its 56 V absolute limit only"
+  - id: drv.cubemars-ak80-4830
+    maker: CubeMars
+    name: AK80-4830-1C-A4 (manual title DRV80-4830-1C-A4), the maker's own board for AKE90-8
+    size_mm: [85, 76.33, null]
+    box_mm: [85, 76.33, 15]
+    box_note: "15 mm height is an estimate (an XT60 connector is about 16 x 8 mm, plus the board)"
+    mass_g: null
+    supply_v: [18, 52]
+    ok_13s: false
+    phase_current_a: {continuous: 30, peak: 90, note: "30 A RMS rated, 90 A maximum"}
+    bus: CAN (isolated, 1 Mbit/s), UART
+    encoders: "on board, 21-bit single turn, read at the motor's back"
+    price_usd: 59.9
+    price_note: "one price for the whole Driver-board V3.0 page, which covers 12 boards"
+    url: https://www.cubemars.com/product/driver-board-v3-0.html
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "hardware name AK-DRV-12S-30A: a 12-cell board. A 13S pack is above 52 V at more than about 4.0 V a cell"
+  - id: drv.moteus-x1
+    maker: mjbots
+    name: moteus-x1
+    size_mm: [56, 56, 10]
+    box_mm: [56, 56, 10]
+    mass_g: 23.7
+    supply_v: [10, 54]
+    ok_13s: false
+    phase_current_a: {continuous: 25, continuous_cooled: 62, peak: 120, note: "derates to 500 W above 44 V"}
+    bus: CAN FD
+    encoders: "on-board magnetic; quadrature, Hall, SPI, UART, I2C"
+    price_usd: 175
+    url: https://mjbots.github.io/moteus/reference/hardware
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "54 V absolute maximum, 12S or less, by the maker's own table: 0.6 V under a full 13S pack"
+  - id: drv.moteus-n1
+    maker: mjbots
+    name: moteus-n1
+    size_mm: null
+    box_mm: null
+    mass_g: null
+    supply_v: [10, 54]
+    ok_13s: false
+    phase_current_a: {continuous: null, peak: 100, note: "derates to 667 W above 44 V"}
+    bus: CAN FD
+    encoders: "on-board magnetic, two auxiliary ports"
+    price_usd: null
+    url: https://mjbots.github.io/moteus/reference/hardware
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "12S or less. The c1 (51 V) and r4 (44 V) are lower still"
+  - id: drv.odrive-s1
+    maker: ODrive Robotics
+    name: ODrive S1
+    size_mm: [66, 50, null]
+    box_mm: [66, 50, 17.5]
+    box_note: height taken from the ODrive Pro (estimate)
+    mass_g: 35
+    supply_v: [null, 50.5]
+    ok_13s: false
+    phase_current_a: {continuous: 40, peak: 80, note: "peak limited by bus voltage"}
+    bus: CAN, CAN FD
+    encoders: "on-board magnetic; quadrature, Hall, SPI, RS485"
+    brake_resistor: "driver on board"
+    price_usd: null
+    url: https://docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html
+    source_kind: fetch-summary
+    obtain: buy-single
+    note: "50.5 V recommended maximum: a 12S board (50.4 V full)"
+
+# boards: usable on 13S, best first. boards_12s: open only if the pack becomes 12S. Motor currents: catalog entries at 48 V (rated / peak A).
+motor_to_driver:
+  cubemars-ake90-8-kv35:
+    motor_current_a: [21, 72]
+    boards: [drv.odrive-pro, drv.flipsky-67-pro]
+    boards_12s: [drv.cubemars-ak80-4830, drv.moteus-x1, drv.moteus-n1, drv.odrive-s1]
+    note: "CubeMars lists its own AK80-4830-1C-A4 for this motor (90 A) and nothing for 13S. ODrive Pro needs its heat spreader at the rated 21 A. An encoder is not in the motor's sheet: the board's on-board chip needs a magnet on the rotor's axis"
+  cubemars-ake80-8-kv30:
+    motor_current_a: [4.8, 12]
+    boards: [drv.solo-pico, drv.odrive-pro, drv.maxon-epos4-60-20]
+    boards_12s: [drv.moteus-x1]
+    note: "CubeMars lists its AK60-4820-1C-A2 (63 x 57 mm), a 48 V board whose upper limit was not read"
+  cubemars-ri85-ph-kv85:
+    motor_current_a: [16, 44]
+    boards: [drv.odrive-pro, drv.flipsky-67-pro, drv.maxon-epos4-60-20]
+    boards_12s: [drv.moteus-x1, drv.moteus-n1, drv.odrive-s1]
+    note: "maxon 60/20 peaks at 40 A, so it gives 91 % of the motor's peak. CubeMars names no board for its RI kits"
+  cubemars-ro60-kv115-lite:
+    motor_current_a: [8.5, 40]
+    boards: [drv.odrive-pro, drv.flipsky-67-pro, drv.maxon-epos4-60-20]
+    boards_12s: [drv.moteus-x1, drv.moteus-n1, drv.odrive-s1]
+    note: "per kit. Sharing one board between stacked kits: UNKNOWN. CubeMars was asked (memory: supplier-questions) and has not answered that part; ODrive's datasheet is silent; an ODrive forum thread (user opinion) calls two motors on one shaft doable with separate drives and careful calibration. Parallel phases would need rotors and stators clocked to the same electrical angle and 3 x 40 = 120 A of peak: above the ODrive Pro. At the rated 3 x 8.5 = 25.5 A one cooled board could carry three kits. List one board per kit; one shared board is the optimistic case"
+  cubemars-ro80-kv105-lite:
+    motor_current_a: [15, 50]
+    boards: [drv.odrive-pro, drv.flipsky-67-pro]
+    boards_12s: [drv.moteus-x1, drv.moteus-n1, drv.odrive-s1]
+    note: ""
+  cubemars-ro100-kv55:
+    motor_current_a: [20, 62]
+    boards: [drv.odrive-pro, drv.flipsky-67-pro]
+    boards_12s: [drv.moteus-x1, drv.moteus-n1, drv.odrive-s1]
+    note: ""
+  cubemars-ri115-ph-kv40:
+    motor_current_a: [20, 52]
+    boards: [drv.odrive-pro, drv.flipsky-67-pro]
+    boards_12s: [drv.moteus-x1, drv.moteus-n1, drv.odrive-s1]
+    note: ""
+  cubemars-ri30-kv260:
+    motor_current_a: [1.98, 7.72]
+    boards: [drv.solo-pico, drv.maxon-epos4-50-5]
+    boards_12s: [drv.moteus-x1]
+    note: "a 24 V motor: on 54.6 V the board must limit modulation and current; the winding's insulation rating is not checked"
+  parker-k032:
+    motor_current_a: [4.35, 13.76]
+    boards: [drv.solo-pico, drv.maxon-epos4-50-5]
+    boards_12s: [drv.moteus-x1]
+    note: "K032050-7Y numbers (the largest current of the three). maxon 50/5 carries 5 A continuous, 15 A for 3 s. 340 V windings: speed on a 48 V bus is about a seventh of the sheet's"
+  parker-k044:
+    motor_current_a: [5.67, 17.92]
+    boards: [drv.maxon-epos4-60-20, drv.solo-uno, drv.solo-pico]
+    boards_12s: [drv.moteus-x1]
+    note: "K044050-7Y numbers (17.92 A trapezoidal, 14.63 A RMS sine). SOLO PICO's 16 A gives 89 % of its peak; it covers the K044100 (15.52) and K044200 (12.68) in full"
+  built-in-drivers:
+    motor_current_a: null
+    boards: []
+    note: "AK, AKA and AKH units carry a CubeMars board. Both CubeMars manuals read (AK80-4830 for AKE90-8; AK54-4810 for AK60-6 V3, AKE60-8, AKE50-8) say 18 to 52 V and carry '12S' in their hardware names; a full 13S pack is 54.6 V. The boards in AK60-39, AK80-64, AK10-9 and AKH70 were not read: same family, same 48 V class, so assume 52 V until CubeMars says otherwise"

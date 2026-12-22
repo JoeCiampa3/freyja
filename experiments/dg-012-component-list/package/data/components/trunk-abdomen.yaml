@@ -1,0 +1,318 @@
+# Written by scripts/trunk_rows.py; do not edit. dg-012, trunk helper.
+- id: abdomen.spine-column-lumbar
+  segment: seg.abdomen
+  part: Spine column L2 to L5, vertebrae grown by the 10 mm route allowance
+  count: 1
+  volume_l: 0.6201
+  mass_kg: 0.22
+  range:
+  - assumes: 10 mm route allowance
+    volume_l: 0.6201
+    mass_kg: 0.22
+  - assumes: 5 mm (lever)
+    volume_l: 0.4
+    mass_kg: 0.22
+  located_by: skeleton
+  source: data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/abdomen
+  source_kind: repo
+  status: settled
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: Joe chose the skeleton column 2026-12-12
+- id: abdomen.spine-tendons
+  segment: seg.abdomen
+  part: Six 4 mm 7x19 steel tendons with swaged ends, T9 to S1
+  count: 1
+  volume_l: 0.041
+  mass_kg: 0.205
+  depends_unreviewed:
+  - memo137
+  located_by: 'neighbour: abdomen.spine-column-lumbar'
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#spine/tendons/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: run inside the column's route allowance, so the volume is already counted there; length 550 mm each is my estimate. Harmonia's 0.5 l spine-drivetrain row (chest or pelvis) is the only thing that stands for them
+- id: abdomen.lower-ribs
+  segment: seg.abdomen
+  part: Lower ribs and costal margin below the TJC plane
+  count: 1
+  volume_l: 0.01
+  mass_kg: 0.02
+  located_by: skeleton
+  source: data/skeleton/ribcage_fit.json#/fits/wide/volumes/abdomen (ribs_t0_l + cartilage_t0_l = 0.0110)
+  source_kind: repo
+  status: settled
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: Joe chose bone size 2026-12-11
+- id: abdomen.shell-skin
+  segment: seg.abdomen
+  part: Shell and skin outside the inner volume
+  count: 1
+  volume_l: 0.0
+  mass_kg: 0.4
+  located_by: skeleton
+  source: bodyplan/allowances.yaml#seg.abdomen/shell-skin
+  source_kind: estimate
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: ''
+- id: abdomen.harness
+  segment: seg.abdomen
+  part: Cable harness
+  count: 1
+  volume_l: 0.158
+  mass_kg: 0.219
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#harness/abdomen/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: in-house
+  in_harmonia: 'yes'
+  note: 'battery bus, leg feeds, converter, buses, sensor leads. Harmonia: 0.1 l, 0.2 kg'
+- id: abdomen.imu
+  segment: seg.abdomen
+  part: Motion sensor at L1 (Xsens MTi-3)
+  count: 1
+  volume_l: 0.000373
+  mass_kg: 0.0006
+  depends_unreviewed:
+  - memo139
+  located_by: free
+  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.abdomen (origin/claude/project-thread-gw7nuv)
+  source_kind: repo
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: bare module; a carrier board adds about 5 ml (estimate)
+- id: abdomen.battery-470
+  segment: seg.abdomen
+  part: Battery 13S2P, 26 Molicel P50B cells, 468 Wh
+  count: 1
+  shape:
+    type: box
+    size:
+    - 96.2
+    - 163.8
+    - 86.2
+  mass_kg: 2.18
+  range:
+  - assumes: one layer standing, [96.2, 163.8, 86.2] mm
+    volume_l: 1.358
+    mass_kg: 2.18
+  - assumes: brick, two layers, [73.7, 118.8, 166.3] mm
+    volume_l: 1.456
+    mass_kg: 2.18
+  - assumes: two half packs, [51.1, 163.8, 86.2] mm each
+    volume_l: 1.443
+    mass_kg: 2.29
+  case:
+  - battery-470
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#battery/2P/one_layer/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: belly or chest (sys.battery). Cells bought singly, pack built in house. Cell 21.55 x 70.15 mm, 71 g (maker sheet, maxima); 1 mm webs, 5 mm at each cell end, 3 mm wall and +18 % mass are my allowances. BMS not inside.
+    120 A continuous by the cell sheet
+- id: abdomen.battery-700
+  segment: seg.abdomen
+  part: Battery 13S3P, 39 Molicel P50B cells, 702 Wh
+  count: 1
+  shape:
+    type: box
+    size:
+    - 118.8
+    - 186.4
+    - 86.2
+  mass_kg: 3.27
+  range:
+  - assumes: one layer standing, [118.8, 186.4, 86.2] mm
+    volume_l: 1.909
+    mass_kg: 3.27
+  - assumes: brick, two layers, [96.2, 118.8, 166.3] mm
+    volume_l: 1.901
+    mass_kg: 3.27
+  - assumes: two half packs, [96.2, 118.8, 86.2] mm each
+    volume_l: 1.97
+    mass_kg: 3.43
+  case:
+  - battery-700
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#battery/3P/one_layer/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'yes'
+  note: 'belly or chest (sys.battery). Cells bought singly, pack built in house. Cell 21.55 x 70.15 mm, 71 g (maker sheet, maxima); 1 mm webs, 5 mm at each cell end, 3 mm wall and +18 % mass are my allowances. BMS not inside.
+    180 A continuous by the cell sheet. Harmonia carries 1.6 l and 3.3 kg for this case: the volume is 19 % low'
+- id: abdomen.battery-940
+  segment: seg.abdomen
+  part: Battery 13S4P, 52 Molicel P50B cells, 936 Wh
+  count: 1
+  shape:
+    type: box
+    size:
+    - 141.3
+    - 209.0
+    - 86.2
+  mass_kg: 4.36
+  range:
+  - assumes: one layer standing, [141.3, 209.0, 86.2] mm
+    volume_l: 2.546
+    mass_kg: 4.36
+  - assumes: brick, two layers, [96.2, 163.8, 166.3] mm
+    volume_l: 2.62
+    mass_kg: 4.36
+  - assumes: two half packs, [96.2, 163.8, 86.2] mm each
+    volume_l: 2.717
+    mass_kg: 4.58
+  case:
+  - battery-940
+  located_by: free
+  source: scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#battery/4P/one_layer/volume_l
+  source_kind: derived
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: belly or chest (sys.battery). Cells bought singly, pack built in house. Cell 21.55 x 70.15 mm, 71 g (maker sheet, maxima); 1 mm webs, 5 mm at each cell end, 3 mm wall and +18 % mass are my allowances. BMS not inside.
+    240 A continuous by the cell sheet
+- id: abdomen.bms
+  segment: seg.abdomen
+  part: Battery management board, 13S, 100 A class
+  count: 1
+  shape:
+    type: box
+    size:
+    - 130
+    - 65
+    - 15
+  mass_kg: 0.2
+  located_by: 'neighbour: abdomen battery'
+  source: 'estimate: common 13S 100 A boards; the one product page tried held no data'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: 'follows the battery if it moves. No board chosen: the size is a guess to about 40 %'
+- id: abdomen.contactor
+  segment: seg.abdomen
+  part: Main contactor, sealed, 50 A continuous (Sensata Gigavac P105, 48 V coil)
+  count: 1
+  shape:
+    type: box
+    size:
+    - 78.74
+    - 69.3
+    - 45.97
+  mass_kg: 0.1
+  located_by: free
+  source: https://www.evwest.com/support/p105.pdf
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 'outline assembled from drawing figures the fetch did not label: check. Bus assumption (mine): 48 V, 1 kW steady, 3 kW peak = 64 A at 46.8 V for seconds; 50 A continuous covers 2.3 kW. The coil takes at most 64 V,
+    2.2 W'
+- id: abdomen.estop-relay
+  segment: seg.abdomen
+  part: Emergency-stop relay, two channels, breaking the contactor coil
+  count: 1
+  shape:
+    type: box
+    size:
+    - 60
+    - 45
+    - 20
+  mass_kg: 0.05
+  located_by: free
+  source: 'estimate: two PCB safety relays and terminals; no part chosen'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 'blocked on the e-stop architecture (rm.v1-power-architecture): does it cut the motor bus only, or the computer too'
+- id: abdomen.fuses
+  segment: seg.abdomen
+  part: Main fuse 80 A and six branch fuses in a holder block
+  count: 1
+  shape:
+    type: box
+    size:
+    - 90
+    - 50
+    - 25
+  mass_kg: 0.12
+  located_by: free
+  source: 'estimate: automotive bolt-down fuse and blade fuses rated 58 V or more; no part chosen'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: ''
+- id: abdomen.dcdc-24v
+  segment: seg.abdomen
+  part: Converter 48 V to 24 V, 200 W (MEAN WELL RSD-200C-24)
+  count: 1
+  shape:
+    type: box
+    size:
+    - 191
+    - 86.1
+    - 39.9
+  mass_kg: 0.6
+  range:
+  - assumes: enclosed unit as sold, USD 116
+    volume_l: 0.656
+    mass_kg: 0.6
+  - assumes: a 200 W board-mount brick on a small in-house board and heat sink (estimate, no part chosen)
+    volume_l: 0.15
+    mass_kg: 0.2
+  located_by: free
+  source: https://bravoelectro.com/rsd-200c-24.html
+  source_kind: fetch-summary
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 33.6 to 62.4 V in, so it takes the whole 13S range. Mass is an estimate (not on the part of the page read). Feeds the computer (130 W) and the small loads. By itself it is 1.6 times Harmonia's whole power-distribution
+    row
+- id: abdomen.brake-resistor
+  segment: seg.abdomen
+  part: Braking resistor, 100 W aluminium-housed, and its switch
+  count: 1
+  shape:
+    type: box
+    size:
+    - 66
+    - 48
+    - 60
+  mass_kg: 0.2
+  located_by: free
+  source: 'estimate: 100 W housed wirewound class, about 66 x 48 x 26 mm (page not read), plus the switch board'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: volume-only
+  note: 'needed: the only high-current boards that take 13S (ODrive Pro 58 V, Flipsky 60 V) leave 3.4 to 5.4 V of headroom and have no brake chopper of their own (ODrive Pro)'
+- id: abdomen.bus-capacitor
+  segment: seg.abdomen
+  part: Precharge and bus capacitors at the distribution point
+  count: 1
+  shape:
+    type: box
+    size:
+    - 50
+    - 40
+    - 40
+  mass_kg: 0.08
+  located_by: free
+  source: 'estimate: about 2 mF at 63 to 80 V'
+  source_kind: estimate
+  status: estimated
+  obtain: buy-single
+  in_harmonia: 'no'
+  note: ''

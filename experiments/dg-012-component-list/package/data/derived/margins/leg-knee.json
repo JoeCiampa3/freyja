@@ -1,0 +1,122 @@
+{
+ "knee.ake90-rod": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": 2.45,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "stairs",
+   "u": 1.269
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 46.529,
+   "p95": 32.085,
+   "trials": 940,
+   "u": 0.8751
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "stairs",
+   "u": 0.3626
+  },
+  "thermal": {
+   "case": "walk-1p4",
+   "copper_w": 3.3,
+   "rms": 9.744,
+   "u": 0.2214
+  }
+ },
+ "knee.ri85-screw4": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ri85-ph-kv85-welded",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 2.0,
+   "t_pk": 5.0,
+   "t_rep": 5.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 5.0,
+   "case": "stairs",
+   "u": 0.8049
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 2.683,
+   "p95": 2.032,
+   "trials": 940,
+   "u": 0.6097
+  },
+  "tail": {
+   "cap": 5.0,
+   "case": "stairs",
+   "u": 0.5366
+  },
+  "thermal": {
+   "case": "walk-1p4",
+   "copper_w": 4.9,
+   "rms": 0.663,
+   "u": 0.4143
+  }
+ },
+ "knee.ri85-screw5": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ri85-ph-kv85-welded",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 2.0,
+   "t_pk": 5.0,
+   "t_rep": 5.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 5.0,
+   "case": "stairs",
+   "u": 0.849
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 2.83,
+   "p95": 2.14,
+   "trials": 940,
+   "u": 0.642
+  },
+  "tail": {
+   "cap": 5.0,
+   "case": "stairs",
+   "u": 0.566
+  },
+  "thermal": {
+   "case": "walk-1p4",
+   "copper_w": 5.4,
+   "rms": 0.693,
+   "u": 0.4334
+  }
+ }
+}

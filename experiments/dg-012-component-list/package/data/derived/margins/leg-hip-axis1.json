@@ -1,0 +1,82 @@
+{
+ "hip1.2xake90-cable": {
+  "_entry": {
+   "efficiency": 0.95,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": 2.9,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 2,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "walk-1p4",
+   "u": 0.4814
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 17.653,
+   "p95": 14.873,
+   "trials": 940,
+   "u": 0.4056
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "walk-1p4",
+   "u": 0.2125
+  },
+  "thermal": {
+   "case": "rom-sweep",
+   "copper_w": 1.5,
+   "rms": 6.632,
+   "u": 0.1507
+  }
+ },
+ "hip1.ake90-cable": {
+  "_entry": {
+   "efficiency": 0.95,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": 3.35,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "walk-1p4",
+   "u": 0.9131
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 33.481,
+   "p95": 26.859,
+   "trials": 940,
+   "u": 0.7325
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "walk-1p4",
+   "u": 0.3625
+  },
+  "thermal": {
+   "case": "walk-1p4",
+   "copper_w": 3.0,
+   "rms": 9.313,
+   "u": 0.2117
+  }
+ }
+}

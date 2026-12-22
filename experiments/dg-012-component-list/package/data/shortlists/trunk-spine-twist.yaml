@@ -1,0 +1,143 @@
+# Written by scripts/trunk_rows.py; do not edit. dg-012, trunk helper.
+joint: jnt.spine.twist
+segment_hosts:
+- seg.thorax
+load_basis:
+  record: 'decisions/0049-spine-load-basis.md (accepted); shaft mapping: memo 137, draft 0057 (proposed, unreviewed, origin/claude/project-thread-he1d85)'
+  rows: data/load_basis/trunk.yaml#jnt.spine.twist
+  note: 'spine twist, T8/9. 1.4 m/s only (0050). Demand is memo 137''s rated torque / 1.5; margins.py puts the 1.5 back, once. depends_unreviewed: [memo137]'
+depends_unreviewed:
+- memo137
+concept: ''
+options:
+- id: spine-twist.ak60-39-cable2.8
+  motor:
+    name: CubeMars AK60-39 V3.0 KV80
+    catalog: catalog/actuators/cubemars-ak60-39-v3-kv80.md
+    count: 1
+  drivetrain:
+    type: cable
+    ratio: 2.7778
+    efficiency: 0.72
+    parts: one 2.38 mm 7x19 steel cable a side in a conduit, 90 deg of bend, worst case (memo 137 C20); 18 mm drum on the 50 mm sector
+  margins:
+    envelope:
+      u: 0.9453
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak60-39-cable2.8/envelope/u
+    recurring_peak:
+      u: 0.9303
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak60-39-cable2.8/recurring_peak/u
+    tail:
+      u: 0.23
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak60-39-cable2.8/tail/u
+    thermal:
+      u: 0.7878
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak60-39-cable2.8/thermal/u
+    life:
+      u: null
+      why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+  set:
+    motor:
+    - thorax.twist-a-motor
+    drivetrain:
+    - thorax.spine-twist-sector
+    - thorax.twist-a-drum
+    - thorax.twist-a-conduit
+    driver: 'none needed: built in (52 V limit on the two CubeMars manuals read)'
+    mount:
+    - thorax.twist-a-mount
+    bearings: 'none needed: the twist joint''s own 6905 pair (dg-007)'
+  passes: true
+  obtain: buy-single
+  note: half the mass of today's stand-in and 0.33 l against 0.52 l
+- id: spine-twist.ak80-64-cable2
+  motor:
+    name: CubeMars AK80-64 KV80
+    catalog: catalog/actuators/cubemars-ak80-64-kv80.md
+    count: 1
+  drivetrain:
+    type: cable
+    ratio: 2.0
+    efficiency: 0.72
+    parts: as above, 25 mm drum
+  margins:
+    envelope:
+      u: 0.6565
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak80-64-cable2/envelope/u
+    recurring_peak:
+      u: 0.6461
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak80-64-cable2/recurring_peak/u
+    tail:
+      u: 0.1953
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak80-64-cable2/tail/u
+    thermal:
+      u: 0.5471
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ak80-64-cable2/thermal/u
+    life:
+      u: null
+      why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+  set:
+    motor:
+    - thorax.twist-b-motor
+    drivetrain:
+    - thorax.spine-twist-sector
+    - thorax.twist-b-drum
+    driver: 'none needed: built in (as option a)'
+    mount:
+    - thorax.twist-b-mount
+    bearings: 'none needed: as option a'
+  passes: true
+  obtain: buy-single
+  note: ''
+- id: spine-twist.ake90-cable1.25
+  motor:
+    name: CubeMars AKE90-8 KV35
+    catalog: catalog/actuators/cubemars-ake90-8-kv35.md
+    count: 1
+  drivetrain:
+    type: cable
+    ratio: 1.25
+    efficiency: 0.72
+    parts: as above, 40 mm drum
+  margins:
+    envelope:
+      u: 0.9167
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ake90-cable1.25/envelope/u
+    recurring_peak:
+      u: 0.9022
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ake90-cable1.25/recurring_peak/u
+    tail:
+      u: 0.2619
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ake90-cable1.25/tail/u
+    thermal:
+      u: 0.7639
+      script: scripts/margins.py
+      derived: data/derived/margins/trunk-spine-twist.json#spine-twist.ake90-cable1.25/thermal/u
+    life:
+      u: null
+      why: 'no life rating in the catalog entry (adr-0009 D6: reported unrated)'
+  set:
+    motor:
+    - thorax.twist-c-motor
+    drivetrain:
+    - thorax.spine-twist-sector
+    - thorax.twist-c-drum
+    driver:
+    - thorax.twist-c-driver
+    mount:
+    - thorax.twist-c-mount
+    bearings: 'none needed: as option a'
+  passes: true
+  obtain: buy-single
+  note: the one twist option whose driver takes a full 13S pack; 43.5 mm long

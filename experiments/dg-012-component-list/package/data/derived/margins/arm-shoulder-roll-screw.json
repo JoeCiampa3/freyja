@@ -1,0 +1,122 @@
+{
+ "roll.k044100-screw": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "arm-parker-k044100-48v",
+   "klass": "task",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 0.29,
+   "t_pk": 0.72,
+   "t_rep": 0.72,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 0.72,
+   "case": "unloaded",
+   "u": 0.5945
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.205,
+   "p95": 0.19,
+   "trials": 189,
+   "u": 0.3292
+  },
+  "tail": {
+   "cap": 0.72,
+   "case": "unloaded",
+   "u": 0.4756
+  },
+  "thermal": {
+   "case": "static-hold-1kg",
+   "copper_w": null,
+   "rms": 0.178,
+   "u": 0.7669
+  }
+ },
+ "roll.ri60-screw": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ri60-kv120",
+   "klass": "task",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 0.57,
+   "t_pk": 1.63,
+   "t_rep": 1.63,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 1.63,
+   "case": "unloaded",
+   "u": 0.7291
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.205,
+   "p95": 0.19,
+   "trials": 189,
+   "u": 0.1456
+  },
+  "tail": {
+   "cap": 1.63,
+   "case": "unloaded",
+   "u": 0.5833
+  },
+  "thermal": {
+   "case": "static-hold-1kg",
+   "copper_w": 2.8,
+   "rms": 0.178,
+   "u": 0.3902
+  }
+ },
+ "roll.ro60-screw": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ro60-kv115-lite",
+   "klass": "task",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 0.8,
+   "t_pk": 2.4,
+   "t_rep": 2.4,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 2.4,
+   "case": "unloaded",
+   "u": 0.4001
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.39,
+   "p95": 0.375,
+   "trials": 189,
+   "u": 0.1954
+  },
+  "tail": {
+   "cap": 2.4,
+   "case": "unloaded",
+   "u": 0.3201
+  },
+  "thermal": {
+   "case": "unloaded",
+   "copper_w": 1.1,
+   "rms": 0.178,
+   "u": 0.2787
+  }
+ }
+}

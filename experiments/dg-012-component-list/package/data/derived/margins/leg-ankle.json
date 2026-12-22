@@ -1,0 +1,82 @@
+{
+ "ankle.ro60x3": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ro60-kv115-lite",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 0.8,
+   "t_pk": 2.4,
+   "t_rep": 2.4,
+   "units": 3,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 2.4,
+   "case": "walk-1p4",
+   "u": 0.8805
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 1.409,
+   "p95": 1.202,
+   "trials": 939,
+   "u": 0.7515
+  },
+  "tail": {
+   "cap": 2.4,
+   "case": "walk-1p4",
+   "u": 0.587
+  },
+  "thermal": {
+   "case": "walk-1p4",
+   "copper_w": 5.4,
+   "rms": 0.396,
+   "u": 0.6182
+  }
+ },
+ "ankle.ro60x4": {
+  "_entry": {
+   "efficiency": 0.9,
+   "id": "cubemars-ro60-kv115-lite",
+   "klass": "balance",
+   "premapped": true,
+   "ratio": null,
+   "t_cont": 0.8,
+   "t_pk": 2.4,
+   "t_rep": 2.4,
+   "units": 4,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 2.4,
+   "case": "walk-1p4",
+   "u": 0.6975
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 1.116,
+   "p95": 0.953,
+   "trials": 939,
+   "u": 0.5955
+  },
+  "tail": {
+   "cap": 2.4,
+   "case": "walk-1p4",
+   "u": 0.465
+  },
+  "thermal": {
+   "case": "walk-1p4",
+   "copper_w": 3.5,
+   "rms": 0.318,
+   "u": 0.497
+  }
+ }
+}

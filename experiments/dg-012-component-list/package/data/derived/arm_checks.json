@@ -1,0 +1,325 @@
+{
+ "elbow.eci30-gp32s": {
+  "cable_force_hold_N": 292.6,
+  "cable_force_peak_N": 370.8,
+  "diameter_mm": 32,
+  "elbow_cycles_at_peak_load": null,
+  "feed_force_u_vs_continuous_474N": 0.9777,
+  "feed_speed_u": 0.7375,
+  "length_mm": 170.1,
+  "nut_travel_mm": 50.8
+ },
+ "elbow.k044050-screw": {
+  "cable_force_hold_N": 292.6,
+  "cable_force_peak_N": 370.8,
+  "diameter_mm": 48.5,
+  "elbow_cycles_at_peak_load": 5339424,
+  "length_mm": 137.2,
+  "nut_travel_mm": 50.8
+ },
+ "elbow.ri30-screw": {
+  "cable_force_hold_N": 292.6,
+  "cable_force_peak_N": 370.8,
+  "diameter_mm": 42,
+  "elbow_cycles_at_peak_load": 91646,
+  "length_mm": 112.8,
+  "nut_travel_mm": 50.8
+ },
+ "neck.ak45-36": {
+  "head_speed_at_no_load_deg_s": 156
+ },
+ "neck.ak60-6": {
+  "head_speed_at_no_load_deg_s": 1920
+ },
+ "neck.ake60": {
+  "head_speed_at_no_load_deg_s": 720
+ },
+ "pitch.ak10v3-bowden": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 893.0,
+  "arm_speed_at_no_load_deg_s": 391.2,
+  "mu010": {
+   "envelope": 0.574,
+   "recurring_peak": 0.532,
+   "tail": 0.391,
+   "thermal": 0.506
+  },
+  "mu010_worst": 0.574,
+  "required_set_speed_u": 0.8481
+ },
+ "pitch.ak10v3-direct": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 1920.0,
+  "arm_speed_at_no_load_deg_s": 841.1,
+  "over_axis1_disc_radius_mm": 21.6,
+  "over_free_sphere_diameter_mm": 30.8,
+  "required_set_speed_u": 0.3945
+ },
+ "pitch.ak80-8-bowden": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 939.1,
+  "arm_speed_at_no_load_deg_s": 411.4,
+  "mu010": {
+   "envelope": 0.968,
+   "recurring_peak": 0.901,
+   "tail": 0.677,
+   "thermal": 0.851
+  },
+  "mu010_worst": 0.968,
+  "required_set_speed_u": 0.8065
+ },
+ "pitch.ake80-direct": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 1170.0,
+  "arm_speed_at_no_load_deg_s": 512.6,
+  "over_axis1_disc_radius_mm": 16.1,
+  "over_free_sphere_diameter_mm": 7.7,
+  "required_set_speed_u": 0.6473
+ },
+ "pitch.ake90-bowden": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 1008.0,
+  "arm_speed_at_no_load_deg_s": 441.6,
+  "mu010": {
+   "envelope": 0.323,
+   "recurring_peak": 0.298,
+   "tail": 0.234,
+   "thermal": 0.285
+  },
+  "mu010_worst": 0.323,
+  "required_set_speed_u": 0.7514
+ },
+ "pitch.ake90-direct": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 1260.0,
+  "arm_speed_at_no_load_deg_s": 552.0,
+  "over_axis1_disc_radius_mm": 26.4,
+  "over_free_sphere_diameter_mm": 30.9,
+  "required_set_speed_u": 0.6011
+ },
+ "roll.ak60-39-bowden": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 356.4,
+  "arm_speed_at_no_load_deg_s": 356.4,
+  "mu010": {
+   "envelope": 0.694,
+   "recurring_peak": 0.682,
+   "tail": 0.496,
+   "thermal": 0.532
+  },
+  "mu010_worst": 0.694,
+  "required_set_speed_u": 0.9311
+ },
+ "roll.ake90-bowden": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 894.7,
+  "arm_speed_at_no_load_deg_s": 894.7,
+  "mu010": {
+   "envelope": 0.339,
+   "recurring_peak": 0.314,
+   "tail": 0.131,
+   "thermal": 0.272
+  },
+  "mu010_worst": 0.339,
+  "required_set_speed_u": 0.3709
+ },
+ "roll.akh70-16-bowden": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 323.1,
+  "arm_speed_at_no_load_deg_s": 323.1,
+  "mu010": {
+   "envelope": 0.534,
+   "recurring_peak": 0.525,
+   "tail": 0.363,
+   "thermal": 0.416
+  },
+  "mu010_worst": 0.534,
+  "required_set_speed_u": 1.027
+ },
+ "roll.k044100-screw": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 390.1,
+  "arm_speed_at_no_load_deg_s": 390.1,
+  "diameter_mm": 48.48,
+  "motor_rpm_max": 4666,
+  "overall_length_mm": 138.8,
+  "required_set_speed_u": 0.8506
+ },
+ "roll.ri60-screw": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 322.4,
+  "arm_speed_at_no_load_deg_s": 322.4,
+  "diameter_mm": 64,
+  "motor_rpm_max": 4666,
+  "overall_length_mm": 110.7,
+  "required_set_speed_u": 1.0292
+ },
+ "roll.ro60-screw": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 351.4,
+  "arm_speed_at_no_load_deg_s": 351.4,
+  "diameter_mm": 74.5,
+  "motor_rpm_max": 4666,
+  "overall_length_mm": 102.7,
+  "required_set_speed_u": 0.9442
+ },
+ "room": {
+  "coaxial_box_length_by_diameter_mm": {
+   "30.0": 114.06,
+   "32.0": 113.06,
+   "34.0": 110.06,
+   "36.0": 109.06,
+   "38.0": 106.06,
+   "40.0": 105.06,
+   "42.0": 102.06,
+   "44.0": 101.06,
+   "46.0": 35.06,
+   "48.0": 12.06,
+   "50.0": 0.06,
+   "52.0": 0.0,
+   "54.0": 0.0,
+   "56.0": 0.0,
+   "58.0": 0.0,
+   "60.0": 0.0,
+   "62.0": 0.0,
+   "64.0": 0.0,
+   "66.0": 0.0,
+   "68.0": 0.0,
+   "70.0": 0.0
+  },
+  "elbow_room_below_100mm": {
+   "20": 120.0,
+   "30": 98.0,
+   "38": 84.0,
+   "44": 71.0
+  },
+  "elbow_zone_top_below_sjc_mm": 230.422,
+  "upper_arm_sjc_to_elbow_mm": 255.42,
+  "yaw_box_from_sjc_mm": 43.94
+ },
+ "series": {
+  "yaw.ak45-36+elbow.eci30-gp32s": {
+   "elbow_mm": 170.1,
+   "measured_room_20mm_across_mm": 110.0,
+   "measured_room_starts_below_sjc_mm": 110.0,
+   "over_by_mm": 40.1,
+   "over_measured_room_by_mm": 60.1,
+   "room_at_the_drive_diameter_mm": 85.0,
+   "straight_room_below_yaw_mm": 130.0,
+   "sum_mm": 226.6,
+   "yaw_mm": 56.5
+  },
+  "yaw.ak45-36+elbow.k044050-screw": {
+   "elbow_mm": 137.2,
+   "measured_room_20mm_across_mm": 110.0,
+   "measured_room_starts_below_sjc_mm": 110.0,
+   "over_by_mm": 7.2,
+   "over_measured_room_by_mm": 27.2,
+   "room_at_the_drive_diameter_mm": 62.0,
+   "straight_room_below_yaw_mm": 130.0,
+   "sum_mm": 193.7,
+   "yaw_mm": 56.5
+  },
+  "yaw.ak45-36+elbow.ri30-screw": {
+   "elbow_mm": 112.8,
+   "measured_room_20mm_across_mm": 110.0,
+   "measured_room_starts_below_sjc_mm": 110.0,
+   "over_by_mm": -17.2,
+   "over_measured_room_by_mm": 2.8,
+   "room_at_the_drive_diameter_mm": 66.0,
+   "straight_room_below_yaw_mm": 130.0,
+   "sum_mm": 169.3,
+   "yaw_mm": 56.5
+  },
+  "yaw.k032100-gp32+elbow.eci30-gp32s": {
+   "elbow_mm": 170.1,
+   "measured_room_20mm_across_mm": 60.0,
+   "measured_room_starts_below_sjc_mm": 160.0,
+   "over_by_mm": 111.2,
+   "over_measured_room_by_mm": 110.1,
+   "room_at_the_drive_diameter_mm": 35.0,
+   "straight_room_below_yaw_mm": 58.9,
+   "sum_mm": 297.7,
+   "yaw_mm": 127.6
+  },
+  "yaw.k032100-gp32+elbow.k044050-screw": {
+   "elbow_mm": 137.2,
+   "measured_room_20mm_across_mm": 60.0,
+   "measured_room_starts_below_sjc_mm": 160.0,
+   "over_by_mm": 78.3,
+   "over_measured_room_by_mm": 77.2,
+   "room_at_the_drive_diameter_mm": 12.0,
+   "straight_room_below_yaw_mm": 58.9,
+   "sum_mm": 264.8,
+   "yaw_mm": 127.6
+  },
+  "yaw.k032100-gp32+elbow.ri30-screw": {
+   "elbow_mm": 112.8,
+   "measured_room_20mm_across_mm": 60.0,
+   "measured_room_starts_below_sjc_mm": 160.0,
+   "over_by_mm": 53.9,
+   "over_measured_room_by_mm": 52.8,
+   "room_at_the_drive_diameter_mm": 16.0,
+   "straight_room_below_yaw_mm": 58.9,
+   "sum_mm": 240.4,
+   "yaw_mm": 127.6
+  },
+  "yaw.ri30-gp32+elbow.eci30-gp32s": {
+   "elbow_mm": 170.1,
+   "measured_room_20mm_across_mm": 80.0,
+   "measured_room_starts_below_sjc_mm": 140.0,
+   "over_by_mm": 77.6,
+   "over_measured_room_by_mm": 90.1,
+   "room_at_the_drive_diameter_mm": 55.0,
+   "straight_room_below_yaw_mm": 92.5,
+   "sum_mm": 264.1,
+   "yaw_mm": 94
+  },
+  "yaw.ri30-gp32+elbow.k044050-screw": {
+   "elbow_mm": 137.2,
+   "measured_room_20mm_across_mm": 80.0,
+   "measured_room_starts_below_sjc_mm": 140.0,
+   "over_by_mm": 44.7,
+   "over_measured_room_by_mm": 57.2,
+   "room_at_the_drive_diameter_mm": 32.0,
+   "straight_room_below_yaw_mm": 92.5,
+   "sum_mm": 231.2,
+   "yaw_mm": 94
+  },
+  "yaw.ri30-gp32+elbow.ri30-screw": {
+   "elbow_mm": 112.8,
+   "measured_room_20mm_across_mm": 80.0,
+   "measured_room_starts_below_sjc_mm": 140.0,
+   "over_by_mm": 20.3,
+   "over_measured_room_by_mm": 32.8,
+   "room_at_the_drive_diameter_mm": 36.0,
+   "straight_room_below_yaw_mm": 92.5,
+   "sum_mm": 206.8,
+   "yaw_mm": 94
+  }
+ },
+ "yaw.ak45-36": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 312.0,
+  "arm_speed_at_no_load_deg_s": 136.7,
+  "diameter_mm": 55,
+  "hold_u": 0.741,
+  "length_mm": 56.5,
+  "over_44_box_mm": 11,
+  "required_set_speed_u": 2.4275
+ },
+ "yaw.gp32hp-51": {
+  "brake_hold_u": 0.3856,
+  "hold_without_brake_motor_Nm": 0.1653,
+  "input_speed_u": 0.7213,
+  "reducer_hold_u": 0.741,
+  "reducer_peak_u": 0.9399
+ },
+ "yaw.k032100-gp32": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 1434.7,
+  "arm_speed_at_no_load_deg_s": 628.5,
+  "box_length_38_mm": 106.06,
+  "diameter_mm": 38,
+  "length_mm": 127.6,
+  "motor_hold_without_brake_u": 1.378,
+  "required_set_speed_u": 0.5279,
+  "spare_mm": -21.5
+ },
+ "yaw.ri30-gp32": {
+  "arm_speed_at_no_load_away_from_singular_line_deg_s": 730.7,
+  "arm_speed_at_no_load_deg_s": 320.1,
+  "box_length_38_mm": 106.06,
+  "diameter_mm": 38,
+  "length_mm": 94,
+  "motor_hold_without_brake_u": 2.175,
+  "required_set_speed_u": 1.0366,
+  "spare_mm": 12.1
+ }
+}

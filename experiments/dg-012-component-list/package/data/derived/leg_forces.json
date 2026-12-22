@@ -1,0 +1,192 @@
+{
+ "ankle": {
+  "A": {
+   "peak_max": 182.0,
+   "peak_p95": 136.8355,
+   "power_max_w": 516.8167,
+   "rms": 46.7365,
+   "speed_max": 7.565
+  },
+  "D": {
+   "peak_max": 149.92,
+   "peak_p95": 127.748,
+   "power_max_w": 496.6453,
+   "rms": 44.8308,
+   "speed_max": 7.565
+  },
+  "inversion_A_unverified": {
+   "peak_max": 113.07,
+   "peak_p95": 47.1435
+  }
+ },
+ "ankle_screw": {
+  "ro60x3": {
+   "arm_mm": 36,
+   "at_motor_peak": 9047.7868,
+   "nut_side_force_max_D": 958.2467,
+   "rod_force_max_A": 5062.766,
+   "rod_force_max_D": 4259.362
+  },
+  "ro60x4": {
+   "arm_mm": 36,
+   "at_motor_peak": 12063.7158,
+   "nut_side_force_max_D": 961.0543,
+   "rod_force_max_A": 5057.5213,
+   "rod_force_max_D": 4274.4624
+  }
+ },
+ "cable_tension_n": {
+  "hip1_cable": {
+   "at_motor_peak": 11333.3333,
+   "demand": 2266.2408,
+   "wheel_od_mm": 100.5
+  },
+  "hip1x2_cable": {
+   "at_motor_peak": 11333.3333,
+   "demand": 1696.2313,
+   "wheel_od_mm": 87.0
+  },
+  "hip2_cable": {
+   "at_motor_peak": 11333.3333,
+   "demand": 2153.2508,
+   "wheel_od_mm": 126.0
+  },
+  "hip2t15_cable": {
+   "at_motor_peak": 11333.3333,
+   "demand": 1875.6357,
+   "wheel_od_mm": 150.0
+  },
+  "hiprot_cable": {
+   "at_motor_peak": 11333.3333,
+   "demand": 1265.5933,
+   "wheel_od_mm": 90.0
+  },
+  "hiprotak10_cable": {
+   "at_motor_peak": 4240.0,
+   "demand": 759.356,
+   "wheel_od_mm": 150.0
+  }
+ },
+ "hip_mechanism_axes": {
+  "axis1": {
+   "a_filtered": {
+    "peak_max": 113.8786,
+    "peak_p95": 71.2853,
+    "rms": 22.2912,
+    "speed_max": 4.8159
+   },
+   "dataset_direct_fe": {
+    "peak_max": 98.5248,
+    "peak_p95": 78.1342,
+    "rms": 28.3547,
+    "speed_max": 4.8159
+   }
+  },
+  "axis2": {
+   "a_filtered": {
+    "peak_max": 135.6548,
+    "peak_p95": 89.5483,
+    "rms": 33.5417,
+    "speed_max": 3.8448
+   },
+   "dataset_direct_fe": {
+    "peak_max": 118.1625,
+    "peak_p95": 89.3004,
+    "rms": 33.4698,
+    "speed_max": 3.8448
+   }
+  },
+  "axis3": {
+   "a_filtered": {
+    "peak_max": 56.9517,
+    "peak_p95": 23.5157,
+    "rms": 5.6845,
+    "speed_max": 4.2697
+   },
+   "dataset_direct_fe": {
+    "peak_max": 56.9517,
+    "peak_p95": 23.5157,
+    "rms": 5.6845,
+    "speed_max": 4.2697
+   }
+  }
+ },
+ "hip_model_hinges": {
+  "a_filtered": {
+   "adduction": {
+    "peak_max": 122.5501,
+    "peak_p95": 86.9633,
+    "rms": 34.1942
+   },
+   "flexion": {
+    "peak_max": 138.7336,
+    "peak_p95": 70.6808,
+    "rms": 21.4735
+   },
+   "rotation": {
+    "peak_max": 56.9517,
+    "peak_p95": 23.5157,
+    "rms": 5.6845
+   }
+  },
+  "dataset_direct_fe": {
+   "adduction": {
+    "peak_max": 122.5501,
+    "peak_p95": 86.9633,
+    "rms": 34.1942
+   },
+   "flexion": {
+    "peak_max": 81.9975,
+    "peak_p95": 66.8721,
+    "rms": 27.6936
+   },
+   "rotation": {
+    "peak_max": 56.9517,
+    "peak_p95": 23.5157,
+    "rms": 5.6845
+   }
+  }
+ },
+ "joint_torque_at_motor_peak_nm": {
+  "hip_axis1": 569.5,
+  "hip_axis2": 714.0,
+  "hip_rotation_cable3": 510.0,
+  "knee_ri85": 235.6112,
+  "knee_ri85_lead5": 226.193
+ },
+ "knee": {
+  "A": {
+   "flexion_max_deg": 77.66,
+   "peak_max": 158.96,
+   "peak_p95": 94.881,
+   "rms": 25.5127,
+   "speed_max": 7.862
+  },
+  "D": {
+   "flexion_max_deg": 77.66,
+   "peak_max": 82.82,
+   "peak_p95": 67.296,
+   "rms": 20.3096,
+   "speed_max": 7.862
+  },
+  "sit_to_stand_nm": 64.9,
+  "stairs_nm": 102.6
+ },
+ "knee_screw": {
+  "ri85": {
+   "arm_mm": 30.0,
+   "at_motor_peak": 7853.9816,
+   "nut_force_max_A": 9099.4486,
+   "nut_force_max_D": 3404.5408,
+   "stairs": 3792.9876
+  },
+  "ri85l5": {
+   "arm_mm": 36.0,
+   "at_motor_peak": 6283.1853,
+   "nut_force_max_A": 7748.9937,
+   "nut_force_max_D": 2883.9127,
+   "stairs": 3200.6462
+  }
+ },
+ "note": "1.4 m/s walk only, unfactored. D = the dataset's own sagittal moment (sizes); A = the model's (A_filtered). N, N m. Joint contact forces are NOT in the vendored data."
+}

@@ -1,15 +1,842 @@
 {
- "S1_all": null,
- "S2": null,
- "S3": null,
- "S4_options": null,
- "S4_rows": null,
- "coverage": null,
- "joint_files": 0,
- "joints": [],
- "joints_with_pass": 0,
- "options": [],
+ "S1_all": 0.766,
+ "S2": 1.0,
+ "S3": 1.0,
+ "S4_options": 0.786,
+ "S4_rows": 0.94,
+ "coverage": 1.0,
+ "joint_files": 15,
+ "joints": [
+  {
+   "concept": "Joe's leaning (not decided): ball screw in the upper arm pulling a cable pair on an elbow pulley",
+   "file": "arm-elbow-screw.yaml",
+   "hosts": [
+    "seg.upper_arm"
+   ],
+   "joint": "jnt.elbow",
+   "n": 3,
+   "passing": 0,
+   "stated_miss": 3
+  },
+  {
+   "concept": "case neck-moves; with the neck rigid (what the roadmap says) none of these exist",
+   "file": "arm-neck.yaml",
+   "hosts": [
+    "seg.thorax",
+    "seg.head_neck"
+   ],
+   "joint": "jnt.cervicothoracic (each of 3 axes)",
+   "n": 3,
+   "passing": 2,
+   "stated_miss": 1
+  },
+  {
+   "concept": "record 0025 as accepted, memo 110's unit: pitch unit in the chest, Bowden to axis 1; run as a closed loop because the torque reverses",
+   "file": "arm-shoulder-pitch-chest-bowden.yaml",
+   "hosts": [
+    "seg.thorax"
+   ],
+   "joint": "jnt.shoulder.axis1-pitch",
+   "n": 3,
+   "passing": 2,
+   "stated_miss": 1
+  },
+  {
+   "concept": "variant b (Joe, 2026-12-15, not decided): pitch motor on the joint, in the shoulder zone",
+   "file": "arm-shoulder-pitch-direct.yaml",
+   "hosts": [
+    "seg.thorax"
+   ],
+   "joint": "jnt.shoulder.axis1-pitch",
+   "n": 3,
+   "passing": 0,
+   "stated_miss": 3
+  },
+  {
+   "concept": "record 0025 as accepted, memo 110's unit: roll unit in the chest, Bowden through the pitch bore",
+   "file": "arm-shoulder-roll-chest-bowden.yaml",
+   "hosts": [
+    "seg.thorax"
+   ],
+   "joint": "jnt.shoulder.axis2-roll",
+   "n": 3,
+   "passing": 2,
+   "stated_miss": 1
+  },
+  {
+   "concept": "variant c (Joe, 2026-12-15, not decided): frameless motor and ball screw on a lever at the shoulder. Conflicts with 0025 D4(b) (roll by cable) unless amended",
+   "file": "arm-shoulder-roll-screw.yaml",
+   "hosts": [
+    "seg.thorax"
+   ],
+   "joint": "jnt.shoulder.axis2-roll",
+   "n": 3,
+   "passing": 2,
+   "stated_miss": 1
+  },
+  {
+   "concept": "0025 D4(c) and variant d (Joe, 2026-12-15): yaw on the arm axis in the upper arm, elbow drive below it",
+   "file": "arm-shoulder-yaw.yaml",
+   "hosts": [
+    "seg.upper_arm"
+   ],
+   "joint": "jnt.shoulder.axis3-yaw",
+   "n": 3,
+   "passing": 0,
+   "stated_miss": 3
+  },
+  {
+   "concept": "",
+   "file": "leg-ankle.yaml",
+   "hosts": [
+    "seg.shank",
+    "seg.foot"
+   ],
+   "joint": "jnt.ankle.pf",
+   "n": 2,
+   "passing": 2,
+   "stated_miss": 0
+  },
+  {
+   "concept": "",
+   "file": "leg-hip-axis1.yaml",
+   "hosts": [
+    "seg.pelvis"
+   ],
+   "joint": "jnt.hip.axis1",
+   "n": 2,
+   "passing": 1,
+   "stated_miss": 1
+  },
+  {
+   "concept": "",
+   "file": "leg-hip-axis2.yaml",
+   "hosts": [
+    "seg.thigh"
+   ],
+   "joint": "jnt.hip.axis2",
+   "n": 2,
+   "passing": 1,
+   "stated_miss": 1
+  },
+  {
+   "concept": "",
+   "file": "leg-hip-rotation.yaml",
+   "hosts": [
+    "seg.thigh"
+   ],
+   "joint": "jnt.hip.rotation",
+   "n": 3,
+   "passing": 1,
+   "stated_miss": 2
+  },
+  {
+   "concept": "",
+   "file": "leg-knee.yaml",
+   "hosts": [
+    "seg.thigh",
+    "seg.shank"
+   ],
+   "joint": "jnt.knee",
+   "n": 3,
+   "passing": 2,
+   "stated_miss": 1
+  },
+  {
+   "concept": "",
+   "file": "trunk-spine-fe.yaml",
+   "hosts": [
+    "seg.pelvis"
+   ],
+   "joint": "jnt.spine.fe",
+   "n": 3,
+   "passing": 3,
+   "stated_miss": 0
+  },
+  {
+   "concept": "",
+   "file": "trunk-spine-lat.yaml",
+   "hosts": [
+    "seg.pelvis"
+   ],
+   "joint": "jnt.spine.lat",
+   "n": 3,
+   "passing": 3,
+   "stated_miss": 0
+  },
+  {
+   "concept": "",
+   "file": "trunk-spine-twist.yaml",
+   "hosts": [
+    "seg.thorax"
+   ],
+   "joint": "jnt.spine.twist",
+   "n": 3,
+   "passing": 3,
+   "stated_miss": 0
+  }
+ ],
+ "joints_with_pass": 12,
+ "options": [
+  {
+   "file": "arm-elbow-screw.yaml",
+   "id": "elbow.ri30-screw",
+   "joint": "jnt.elbow",
+   "miss": "Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3 mm over even on a straight line to the elbow.",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 0.1945,
+   "set_volume_l": 0.0893,
+   "whole": true,
+   "worst_u": 0.9012
+  },
+  {
+   "file": "arm-elbow-screw.yaml",
+   "id": "elbow.k044050-screw",
+   "joint": "jnt.elbow",
+   "miss": "Does not fit below the RI30 yaw unit: 137.2 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 57.2 mm over; 44.7 mm over even on a straight line to the elbow.",
+   "obtain": "unknown",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 0.2949,
+   "set_volume_l": 0.1997,
+   "whole": true,
+   "worst_u": 0.7188
+  },
+  {
+   "file": "arm-elbow-screw.yaml",
+   "id": "elbow.eci30-gp32s",
+   "joint": "jnt.elbow",
+   "miss": "Does not fit below the RI30 yaw unit: 170.1 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 90.1 mm over; 77.6 mm over even on a straight line to the elbow.",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 0.5272,
+   "set_volume_l": 0.1489,
+   "whole": true,
+   "worst_u": 0.8379
+  },
+  {
+   "file": "arm-neck.yaml",
+   "id": "neck.ak45-36",
+   "joint": "jnt.cervicothoracic (each of 3 axes)",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.3563,
+   "set_volume_l": 0.5466,
+   "whole": true,
+   "worst_u": 0.5673
+  },
+  {
+   "file": "arm-neck.yaml",
+   "id": "neck.ake60",
+   "joint": "jnt.cervicothoracic (each of 3 axes)",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.2129,
+   "set_volume_l": 0.6814,
+   "whole": true,
+   "worst_u": 0.9077
+  },
+  {
+   "file": "arm-neck.yaml",
+   "id": "neck.ak60-6",
+   "joint": "jnt.cervicothoracic (each of 3 axes)",
+   "miss": "envelope 1.5128 (51 % over); recurring_peak 1.5128 (51 % over); thermal 1.5128 (51 % over)",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 1.5228,
+   "set_volume_l": 0.8217,
+   "whole": true,
+   "worst_u": 1.5128
+  },
+  {
+   "file": "arm-shoulder-pitch-chest-bowden.yaml",
+   "id": "pitch.ak10v3-bowden",
+   "joint": "jnt.shoulder.axis1-pitch",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.3216,
+   "set_volume_l": 1.1407,
+   "whole": true,
+   "worst_u": 0.9232
+  },
+  {
+   "file": "arm-shoulder-pitch-chest-bowden.yaml",
+   "id": "pitch.ake90-bowden",
+   "joint": "jnt.shoulder.axis1-pitch",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 3.6686,
+   "set_volume_l": 1.1756,
+   "whole": true,
+   "worst_u": 0.5193
+  },
+  {
+   "file": "arm-shoulder-pitch-chest-bowden.yaml",
+   "id": "pitch.ak80-8-bowden",
+   "joint": "jnt.shoulder.axis1-pitch",
+   "miss": "envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over)",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 1.5834,
+   "set_volume_l": 0.8691,
+   "whole": true,
+   "worst_u": 1.5549
+  },
+  {
+   "file": "arm-shoulder-pitch-direct.yaml",
+   "id": "pitch.ake80-direct",
+   "joint": "jnt.shoulder.axis1-pitch",
+   "miss": "envelope 1.0775 (8 % over); Does not fit on axis 1: radius 16.1 mm over the 27.4 mm of room (memo 70); as a block, 7.7 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 1.3116,
+   "set_volume_l": 0.6068,
+   "whole": true,
+   "worst_u": 1.0775
+  },
+  {
+   "file": "arm-shoulder-pitch-direct.yaml",
+   "id": "pitch.ak10v3-direct",
+   "joint": "jnt.shoulder.axis1-pitch",
+   "miss": "Does not fit on axis 1: radius 21.6 mm over the 27.4 mm of room (memo 70); as a block, 30.8 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 2.0266,
+   "set_volume_l": 1.0213,
+   "whole": true,
+   "worst_u": 0.7178
+  },
+  {
+   "file": "arm-shoulder-pitch-direct.yaml",
+   "id": "pitch.ake90-direct",
+   "joint": "jnt.shoulder.axis1-pitch",
+   "miss": "Does not fit on axis 1: radius 26.4 mm over the 27.4 mm of room (memo 70); as a block, 30.9 mm larger than the biggest free sphere (85 mm, 149 mm from the joint).",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 3.2564,
+   "set_volume_l": 1.0128,
+   "whole": true,
+   "worst_u": 0.2369
+  },
+  {
+   "file": "arm-shoulder-roll-chest-bowden.yaml",
+   "id": "roll.ake90-bowden",
+   "joint": "jnt.shoulder.axis2-roll",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 3.641,
+   "set_volume_l": 1.1643,
+   "whole": true,
+   "worst_u": 0.4249
+  },
+  {
+   "file": "arm-shoulder-roll-chest-bowden.yaml",
+   "id": "roll.ak60-39-bowden",
+   "joint": "jnt.shoulder.axis2-roll",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.9422,
+   "set_volume_l": 0.8532,
+   "whole": true,
+   "worst_u": 0.8556
+  },
+  {
+   "file": "arm-shoulder-roll-chest-bowden.yaml",
+   "id": "roll.akh70-16-bowden",
+   "joint": "jnt.shoulder.axis2-roll",
+   "miss": "speed_over_required_set 1.027 (3 % over)",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 2.199,
+   "set_volume_l": 0.9727,
+   "whole": true,
+   "worst_u": 0.6646
+  },
+  {
+   "file": "arm-shoulder-roll-screw.yaml",
+   "id": "roll.k044100-screw",
+   "joint": "jnt.shoulder.axis2-roll",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 0.9562,
+   "set_volume_l": 0.428,
+   "whole": true,
+   "worst_u": 0.7669
+  },
+  {
+   "file": "arm-shoulder-roll-screw.yaml",
+   "id": "roll.ri60-screw",
+   "joint": "jnt.shoulder.axis2-roll",
+   "miss": "speed_over_required_set 1.0292 (3 % over)",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 1.0694,
+   "set_volume_l": 0.3739,
+   "whole": true,
+   "worst_u": 0.7291
+  },
+  {
+   "file": "arm-shoulder-roll-screw.yaml",
+   "id": "roll.ro60-screw",
+   "joint": "jnt.shoulder.axis2-roll",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.1768,
+   "set_volume_l": 0.3795,
+   "whole": true,
+   "worst_u": 0.4001
+  },
+  {
+   "file": "arm-shoulder-yaw.yaml",
+   "id": "yaw.ri30-gp32",
+   "joint": "jnt.shoulder.axis3-yaw",
+   "miss": "speed_over_required_set 1.0366 (4 % over)",
+   "obtain": "unknown",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 0.4487,
+   "set_volume_l": 0.1254,
+   "whole": true,
+   "worst_u": 0.7695
+  },
+  {
+   "file": "arm-shoulder-yaw.yaml",
+   "id": "yaw.k032100-gp32",
+   "joint": "jnt.shoulder.axis3-yaw",
+   "miss": "Does not fit with its brake: 127.6 mm long against 106.06 mm of 38 mm room, 21.5 mm over.",
+   "obtain": "unknown",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 0.5393,
+   "set_volume_l": 0.1501,
+   "whole": true,
+   "worst_u": 0.6117
+  },
+  {
+   "file": "arm-shoulder-yaw.yaml",
+   "id": "yaw.ak45-36",
+   "joint": "jnt.shoulder.axis3-yaw",
+   "miss": "envelope: faster than the motor's no-load speed; tail: faster than the motor's no-load speed; speed_over_required_set 2.4275 (143 % over); Does not fit: 55 mm across against 44 mm.",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 0.3721,
+   "set_volume_l": 0.1485,
+   "whole": true,
+   "worst_u": 9999.0
+  },
+  {
+   "file": "leg-ankle.yaml",
+   "id": "ankle.ro60x3",
+   "joint": "jnt.ankle.pf",
+   "miss": "",
+   "obtain": "unknown",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.37,
+   "set_volume_l": 0.7158,
+   "whole": true,
+   "worst_u": 0.88
+  },
+  {
+   "file": "leg-ankle.yaml",
+   "id": "ankle.ro60x4",
+   "joint": "jnt.ankle.pf",
+   "miss": "",
+   "obtain": "unknown",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.832,
+   "set_volume_l": 0.8703,
+   "whole": true,
+   "worst_u": 0.778
+  },
+  {
+   "file": "leg-hip-axis1.yaml",
+   "id": "hip1.ake90-cable",
+   "joint": "jnt.hip.axis1",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 3.938,
+   "set_volume_l": 1.4001,
+   "whole": true,
+   "worst_u": 0.913
+  },
+  {
+   "file": "leg-hip-axis1.yaml",
+   "id": "hip1.2xake90-cable",
+   "joint": "jnt.hip.axis1",
+   "miss": "Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 7.388,
+   "set_volume_l": 2.3992,
+   "whole": true,
+   "worst_u": 0.73
+  },
+  {
+   "file": "leg-hip-axis2.yaml",
+   "id": "hip2.ake90-cable",
+   "joint": "jnt.hip.axis2",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.048,
+   "set_volume_l": 0.7662,
+   "whole": true,
+   "worst_u": 0.997
+  },
+  {
+   "file": "leg-hip-axis2.yaml",
+   "id": "hip2.ake90-cable-turn15",
+   "joint": "jnt.hip.axis2",
+   "miss": "Loads close (0.8077); it exists only beside the two-unit axis 1, which is 4.4 mm short of room",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 2.178,
+   "set_volume_l": 0.8726,
+   "whole": true,
+   "worst_u": 0.808
+  },
+  {
+   "file": "leg-hip-rotation.yaml",
+   "id": "hiprot.ake90-cable3",
+   "joint": "jnt.hip.rotation",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.018,
+   "set_volume_l": 0.6871,
+   "whole": true,
+   "worst_u": 0.589
+  },
+  {
+   "file": "leg-hip-rotation.yaml",
+   "id": "hiprot.ake90-ple080",
+   "joint": "jnt.hip.rotation",
+   "miss": "Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor's top (172 mm down): 50 mm over. 3.75 kg with driver",
+   "obtain": "unknown",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 3.89,
+   "set_volume_l": 1.191,
+   "whole": true,
+   "worst_u": 0.486
+  },
+  {
+   "file": "leg-hip-rotation.yaml",
+   "id": "hiprot.ak10v3-cable6",
+   "joint": "jnt.hip.rotation",
+   "miss": "The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 1.554,
+   "set_volume_l": 0.8797,
+   "whole": true,
+   "worst_u": 0.969
+  },
+  {
+   "file": "leg-knee.yaml",
+   "id": "knee.ri85-screw4",
+   "joint": "jnt.knee",
+   "miss": "",
+   "obtain": "unknown",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.589,
+   "set_volume_l": 0.6111,
+   "whole": true,
+   "worst_u": 0.805
+  },
+  {
+   "file": "leg-knee.yaml",
+   "id": "knee.ri85-screw5",
+   "joint": "jnt.knee",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.703,
+   "set_volume_l": 0.6082,
+   "whole": true,
+   "worst_u": 0.849
+  },
+  {
+   "file": "leg-knee.yaml",
+   "id": "knee.ake90-rod",
+   "joint": "jnt.knee",
+   "miss": "Stairs 1.27; walking 1.08 on the vendor chart at its best ratio (0.4 % of strides over)",
+   "obtain": "buy-single",
+   "passes": false,
+   "script_ok": true,
+   "set_mass_kg": 2.093,
+   "set_volume_l": 0.6007,
+   "whole": true,
+   "worst_u": 1.269
+  },
+  {
+   "file": "trunk-spine-fe.yaml",
+   "id": "spine-fe.ro100-csg32",
+   "joint": "jnt.spine.fe",
+   "miss": "",
+   "obtain": "unknown",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 4.494,
+   "set_volume_l": 1.8207,
+   "whole": true,
+   "worst_u": 0.7557
+  },
+  {
+   "file": "trunk-spine-fe.yaml",
+   "id": "spine-fe.ake90-cable5",
+   "joint": "jnt.spine.fe",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 3.187,
+   "set_volume_l": 1.4657,
+   "whole": true,
+   "worst_u": 0.9358
+  },
+  {
+   "file": "trunk-spine-fe.yaml",
+   "id": "spine-fe.2xake90-cable2.6",
+   "joint": "jnt.spine.fe",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 4.094,
+   "set_volume_l": 1.5152,
+   "whole": true,
+   "worst_u": 0.9332
+  },
+  {
+   "file": "trunk-spine-lat.yaml",
+   "id": "spine-lat.ro100-csg25",
+   "joint": "jnt.spine.lat",
+   "miss": "",
+   "obtain": "unknown",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.689,
+   "set_volume_l": 1.2835,
+   "whole": true,
+   "worst_u": 0.2987
+  },
+  {
+   "file": "trunk-spine-lat.yaml",
+   "id": "spine-lat.ak80-64-cable4",
+   "joint": "jnt.spine.lat",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.666,
+   "set_volume_l": 0.9729,
+   "whole": true,
+   "worst_u": 0.9584
+  },
+  {
+   "file": "trunk-spine-lat.yaml",
+   "id": "spine-lat.ake90-cable5",
+   "joint": "jnt.spine.lat",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.629,
+   "set_volume_l": 1.1293,
+   "whole": true,
+   "worst_u": 0.6849
+  },
+  {
+   "file": "trunk-spine-twist.yaml",
+   "id": "spine-twist.ak60-39-cable2.8",
+   "joint": "jnt.spine.twist",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.05,
+   "set_volume_l": 0.515,
+   "whole": true,
+   "worst_u": 0.9453
+  },
+  {
+   "file": "trunk-spine-twist.yaml",
+   "id": "spine-twist.ak80-64-cable2",
+   "joint": "jnt.spine.twist",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 1.223,
+   "set_volume_l": 0.6984,
+   "whole": true,
+   "worst_u": 0.6565
+  },
+  {
+   "file": "trunk-spine-twist.yaml",
+   "id": "spine-twist.ake90-cable1.25",
+   "joint": "jnt.spine.twist",
+   "miss": "",
+   "obtain": "buy-single",
+   "passes": true,
+   "script_ok": true,
+   "set_mass_kg": 2.031,
+   "set_volume_l": 0.7335,
+   "whole": true,
+   "worst_u": 0.9167
+  }
+ ],
  "problems": [],
  "promising": false,
- "segments": {}
+ "segments": {
+  "seg.abdomen": {
+   "S1": 0.625,
+   "S4": 1.0,
+   "estimated": 14,
+   "n": 16,
+   "obtain": 16,
+   "settled": 2,
+   "sized": 16,
+   "sourced": 10,
+   "unknown": 0
+  },
+  "seg.foot": {
+   "S1": 0.5,
+   "S4": 0.8,
+   "estimated": 7,
+   "n": 10,
+   "obtain": 8,
+   "settled": 0,
+   "sized": 7,
+   "sourced": 5,
+   "unknown": 3
+  },
+  "seg.forearm": {
+   "S1": 0.667,
+   "S4": 1.0,
+   "estimated": 5,
+   "n": 6,
+   "obtain": 6,
+   "settled": 0,
+   "sized": 5,
+   "sourced": 4,
+   "unknown": 1
+  },
+  "seg.hand": {
+   "S1": 0.75,
+   "S4": 1.0,
+   "estimated": 3,
+   "n": 4,
+   "obtain": 4,
+   "settled": 0,
+   "sized": 3,
+   "sourced": 3,
+   "unknown": 1
+  },
+  "seg.head_neck": {
+   "S1": 0.571,
+   "S4": 1.0,
+   "estimated": 6,
+   "n": 7,
+   "obtain": 7,
+   "settled": 0,
+   "sized": 6,
+   "sourced": 4,
+   "unknown": 1
+  },
+  "seg.pelvis": {
+   "S1": 0.806,
+   "S4": 0.968,
+   "estimated": 62,
+   "n": 62,
+   "obtain": 60,
+   "settled": 0,
+   "sized": 62,
+   "sourced": 50,
+   "unknown": 0
+  },
+  "seg.shank": {
+   "S1": 0.92,
+   "S4": 0.84,
+   "estimated": 25,
+   "n": 25,
+   "obtain": 21,
+   "settled": 0,
+   "sized": 25,
+   "sourced": 23,
+   "unknown": 0
+  },
+  "seg.thigh": {
+   "S1": 0.894,
+   "S4": 0.924,
+   "estimated": 66,
+   "n": 66,
+   "obtain": 61,
+   "settled": 0,
+   "sized": 66,
+   "sourced": 59,
+   "unknown": 0
+  },
+  "seg.thorax": {
+   "S1": 0.73,
+   "S4": 0.948,
+   "estimated": 107,
+   "n": 115,
+   "obtain": 109,
+   "settled": 5,
+   "sized": 112,
+   "sourced": 84,
+   "unknown": 3
+  },
+  "seg.upper_arm": {
+   "S1": 0.675,
+   "S4": 0.95,
+   "estimated": 39,
+   "n": 40,
+   "obtain": 38,
+   "settled": 0,
+   "sized": 39,
+   "sourced": 27,
+   "unknown": 1
+  }
+ }
 }

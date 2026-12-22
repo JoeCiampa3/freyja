@@ -1,0 +1,545 @@
+{
+ "demand_A": {
+  "peak_max": 182.0,
+  "peak_p95": 136.8355,
+  "power_max_w": 516.8167,
+  "rms": 46.7365,
+  "speed_max": 7.565
+ },
+ "demand_D": {
+  "peak_max": 149.92,
+  "peak_p95": 127.748,
+  "power_max_w": 496.6453,
+  "rms": 44.8308,
+  "speed_max": 7.565
+ },
+ "demand_inversion_A_unverified": {
+  "peak_max": 113.07,
+  "peak_p95": 47.1435
+ },
+ "eta": 0.9,
+ "options": {
+  "ro60x3": {
+   "A": {
+    "earlier_worst_u_1p4_1p6": 1.049,
+    "envelope": 0.9547,
+    "life": {
+     "Bosch Rexroth R150201063 16x5": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 0.8318
+     },
+     "HIWIN 16-5C1 (FSZ)": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 0.9963
+     },
+     "HIWIN 20-5K4 (FSC)": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 0.8425
+     },
+     "MISUMI BSST2005": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 1.9856
+     },
+     "MISUMI BSST2010": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 9771.0043,
+      "u": 0.9218
+     },
+     "Steinmeyer 1416 16x5, 3 circuits": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 1.2189
+     },
+     "Steinmeyer 1416 16x5, 4 circuits": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 0.9543
+     },
+     "Steinmeyer 1416 20x5, 4 circuits": {
+      "cubic_mean_force_n": 1566.6127,
+      "required_ca_n": 12310.694,
+      "u": 0.7942
+     }
+    },
+    "nut_force_max_n": 4953.3095,
+    "nut_force_p95_n": 3714.159,
+    "nut_side_force_max_n": 1047.0552,
+    "recurring_peak": 0.804,
+    "rod_force_max_n": 5062.766,
+    "share_over": 0.0,
+    "strides_over": 0,
+    "tail": 0.6365,
+    "thermal": 0.6466,
+    "worst_u": 0.9547,
+    "worst_u_at_39v": 1.042,
+    "worst_u_at_bus_0p9": 0.9547
+   },
+   "D": {
+    "earlier_worst_u_1p4_1p6": 0.904,
+    "envelope": 0.8805,
+    "life": {
+     "Bosch Rexroth R150201063 16x5": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 0.7771
+     },
+     "HIWIN 16-5C1 (FSZ)": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 0.9308
+     },
+     "HIWIN 20-5K4 (FSC)": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 0.7871
+     },
+     "MISUMI BSST2005": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 1.855
+     },
+     "MISUMI BSST2010": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 9128.3854,
+      "u": 0.8612
+     },
+     "Steinmeyer 1416 16x5, 3 circuits": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 1.1387
+     },
+     "Steinmeyer 1416 16x5, 4 circuits": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 0.8916
+     },
+     "Steinmeyer 1416 20x5, 4 circuits": {
+      "cubic_mean_force_n": 1463.5798,
+      "required_ca_n": 11501.0449,
+      "u": 0.742
+     }
+    },
+    "nut_force_max_n": 4150.8016,
+    "nut_force_p95_n": 3462.4118,
+    "nut_side_force_max_n": 958.2467,
+    "recurring_peak": 0.7516,
+    "rod_force_max_n": 4259.362,
+    "share_over": 0.0,
+    "strides_over": 0,
+    "tail": 0.587,
+    "thermal": 0.6188,
+    "worst_u": 0.8805,
+    "worst_u_at_39v": 0.9467,
+    "worst_u_at_bus_0p9": 0.8805
+   },
+   "kits": 3,
+   "lead_mm": 5.0,
+   "nut_force_at_motor_peak_n": 9047.7868,
+   "ratio_check": {
+    "-20": {
+     "earlier": 40.723,
+     "here": 40.7204
+    },
+    "-37": {
+     "earlier": 31.601,
+     "here": 31.5887
+    },
+    "-62.1": {
+     "earlier": 11.345,
+     "here": 11.2999
+    },
+    "0": {
+     "earlier": 46.055,
+     "here": 46.0555
+    },
+    "15": {
+     "earlier": 46.434,
+     "here": 46.4376
+    },
+    "25": {
+     "earlier": 45.179,
+     "here": 45.1865
+    }
+   },
+   "rod_angle_deg": 13.791,
+   "rod_length_mm": 197.0166,
+   "stand_static_screw_nm": 0.0072,
+   "stroke_mm": 46.384
+  },
+  "ro60x4": {
+   "A": {
+    "earlier_worst_u_1p4_1p6": 0.828,
+    "envelope": 0.7556,
+    "life": {
+     "Bosch Rexroth R150201063 16x5": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 0.8324
+     },
+     "HIWIN 16-5C1 (FSZ)": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 0.997
+     },
+     "HIWIN 20-5K4 (FSC)": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 0.8431
+     },
+     "MISUMI BSST2005": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 1.987
+     },
+     "MISUMI BSST2010": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 9777.7724,
+      "u": 0.9224
+     },
+     "Steinmeyer 1416 16x5, 3 circuits": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 1.2197
+     },
+     "Steinmeyer 1416 16x5, 4 circuits": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 0.955
+     },
+     "Steinmeyer 1416 20x5, 4 circuits": {
+      "cubic_mean_force_n": 1567.1215,
+      "required_ca_n": 12319.2212,
+      "u": 0.7948
+     }
+    },
+    "nut_force_max_n": 4947.1264,
+    "nut_force_p95_n": 3721.418,
+    "nut_side_force_max_n": 1050.9341,
+    "recurring_peak": 0.6394,
+    "rod_force_max_n": 5057.5213,
+    "share_over": 0.0,
+    "strides_over": 0,
+    "tail": 0.5038,
+    "thermal": 0.5183,
+    "worst_u": 0.7556,
+    "worst_u_at_39v": 0.8526,
+    "worst_u_at_bus_0p9": 0.7556
+   },
+   "D": {
+    "earlier_worst_u_1p4_1p6": 0.714,
+    "envelope": 0.6975,
+    "life": {
+     "Bosch Rexroth R150201063 16x5": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 0.7777
+     },
+     "HIWIN 16-5C1 (FSZ)": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 0.9315
+     },
+     "HIWIN 20-5K4 (FSC)": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 0.7877
+     },
+     "MISUMI BSST2005": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 1.8564
+     },
+     "MISUMI BSST2010": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 9135.4508,
+      "u": 0.8618
+     },
+     "Steinmeyer 1416 16x5, 3 circuits": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 1.1396
+     },
+     "Steinmeyer 1416 16x5, 4 circuits": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 0.8922
+     },
+     "Steinmeyer 1416 20x5, 4 circuits": {
+      "cubic_mean_force_n": 1464.1741,
+      "required_ca_n": 11509.9468,
+      "u": 0.7426
+     }
+    },
+    "nut_force_max_n": 4165.6176,
+    "nut_force_p95_n": 3469.2908,
+    "nut_side_force_max_n": 961.0543,
+    "recurring_peak": 0.5956,
+    "rod_force_max_n": 4274.4624,
+    "share_over": 0.0,
+    "strides_over": 0,
+    "tail": 0.465,
+    "thermal": 0.4974,
+    "worst_u": 0.6975,
+    "worst_u_at_39v": 0.7788,
+    "worst_u_at_bus_0p9": 0.6975
+   },
+   "kits": 4,
+   "lead_mm": 5.0,
+   "nut_force_at_motor_peak_n": 12063.7158,
+   "ratio_check": {
+    "-20": {
+     "earlier": 40.961,
+     "here": 40.9608
+    },
+    "-37": {
+     "earlier": 32.003,
+     "here": 31.9954
+    },
+    "-62.1": {
+     "earlier": 12.046,
+     "here": 12.01
+    },
+    "0": {
+     "earlier": 46.121,
+     "here": 46.122
+    },
+    "15": {
+     "earlier": 46.364,
+     "here": 46.367
+    },
+    "25": {
+     "earlier": 45.007,
+     "here": 45.0124
+    }
+   },
+   "rod_angle_deg": 13.657,
+   "rod_length_mm": 207.6119,
+   "stand_static_screw_nm": 0.0072,
+   "stroke_mm": 46.683
+  }
+ },
+ "other": {
+  "cubemars-ri100-kv105 x2": {
+   "lead": 5.0,
+   "length_mm": 26,
+   "mass_kg": 1.0,
+   "od_mm": 104,
+   "worst_u_D": 0.7735
+  },
+  "cubemars-ri100-kv105 x3": {
+   "lead": 5.0,
+   "length_mm": 26,
+   "mass_kg": 1.5,
+   "od_mm": 104,
+   "worst_u_D": 0.5243
+  },
+  "cubemars-ri115-ph-kv40-connector x1": {
+   "lead": 10.0,
+   "length_mm": 42,
+   "mass_kg": 1.108,
+   "od_mm": 115,
+   "worst_u_D": 0.9622
+  },
+  "cubemars-ri115-ph-kv40-connector x2": {
+   "lead": 10.0,
+   "length_mm": 42,
+   "mass_kg": 2.216,
+   "od_mm": 115,
+   "worst_u_D": 0.5424
+  },
+  "cubemars-ri115-ph-kv40-connector x3": {
+   "lead": 10.0,
+   "length_mm": 42,
+   "mass_kg": 3.324,
+   "od_mm": 115,
+   "worst_u_D": 0.4025
+  },
+  "cubemars-ri115-ph-kv40-welded x1": {
+   "lead": 10.0,
+   "length_mm": 41,
+   "mass_kg": 1.108,
+   "od_mm": 115,
+   "worst_u_D": 0.9622
+  },
+  "cubemars-ri115-ph-kv40-welded x2": {
+   "lead": 10.0,
+   "length_mm": 41,
+   "mass_kg": 2.216,
+   "od_mm": 115,
+   "worst_u_D": 0.5424
+  },
+  "cubemars-ri115-ph-kv40-welded x3": {
+   "lead": 10.0,
+   "length_mm": 41,
+   "mass_kg": 3.324,
+   "od_mm": 115,
+   "worst_u_D": 0.4025
+  },
+  "cubemars-ri70-kv95 x3": {
+   "lead": 6.0,
+   "length_mm": 24,
+   "mass_kg": 0.8112,
+   "od_mm": 76,
+   "worst_u_D": 0.943
+  },
+  "cubemars-ri75-ph-kv70-connector x3": {
+   "lead": 8.0,
+   "length_mm": 36.2,
+   "mass_kg": 1.044,
+   "od_mm": 70,
+   "worst_u_D": 0.9133
+  },
+  "cubemars-ri75-ph-kv70-welded x3": {
+   "lead": 8.0,
+   "length_mm": 34,
+   "mass_kg": 1.044,
+   "od_mm": 70,
+   "worst_u_D": 0.9133
+  },
+  "cubemars-ri80-v2-kv75 x2": {
+   "lead": 6.0,
+   "length_mm": 27,
+   "mass_kg": 0.822,
+   "od_mm": 85,
+   "worst_u_D": 1.0246
+  },
+  "cubemars-ri80-v2-kv75 x3": {
+   "lead": 6.0,
+   "length_mm": 27,
+   "mass_kg": 1.233,
+   "od_mm": 85,
+   "worst_u_D": 0.6906
+  },
+  "cubemars-ri85-ph-kv85-connector x1": {
+   "lead": 5.0,
+   "length_mm": 32,
+   "mass_kg": 0.411,
+   "od_mm": 85,
+   "worst_u_D": 1.1428
+  },
+  "cubemars-ri85-ph-kv85-connector x2": {
+   "lead": 5.0,
+   "length_mm": 32,
+   "mass_kg": 0.822,
+   "od_mm": 85,
+   "worst_u_D": 0.6131
+  },
+  "cubemars-ri85-ph-kv85-connector x3": {
+   "lead": 5.0,
+   "length_mm": 32,
+   "mass_kg": 1.233,
+   "od_mm": 85,
+   "worst_u_D": 0.4452
+  },
+  "cubemars-ri85-ph-kv85-welded x1": {
+   "lead": 5.0,
+   "length_mm": 31.5,
+   "mass_kg": 0.411,
+   "od_mm": 85,
+   "worst_u_D": 1.1428
+  },
+  "cubemars-ri85-ph-kv85-welded x2": {
+   "lead": 5.0,
+   "length_mm": 31.5,
+   "mass_kg": 0.822,
+   "od_mm": 85,
+   "worst_u_D": 0.6131
+  },
+  "cubemars-ri85-ph-kv85-welded x3": {
+   "lead": 5.0,
+   "length_mm": 31.5,
+   "mass_kg": 1.233,
+   "od_mm": 85,
+   "worst_u_D": 0.4452
+  },
+  "cubemars-ro100-kv55-lite x1": {
+   "lead": 8.0,
+   "length_mm": 28,
+   "mass_kg": 0.525,
+   "od_mm": 108.3,
+   "worst_u_D": 0.9115
+  },
+  "cubemars-ro100-kv55-lite x2": {
+   "lead": 10.0,
+   "length_mm": 28,
+   "mass_kg": 1.05,
+   "od_mm": 108.3,
+   "worst_u_D": 0.5352
+  },
+  "cubemars-ro100-kv55-lite x3": {
+   "lead": 10.0,
+   "length_mm": 28,
+   "mass_kg": 1.575,
+   "od_mm": 108.3,
+   "worst_u_D": 0.3886
+  },
+  "cubemars-ro100-kv55-standard x1": {
+   "lead": 10.0,
+   "length_mm": 36.2,
+   "mass_kg": 0.71,
+   "od_mm": 113.5,
+   "worst_u_D": 1.0366
+  },
+  "cubemars-ro100-kv55-standard x2": {
+   "lead": 10.0,
+   "length_mm": 36.2,
+   "mass_kg": 1.42,
+   "od_mm": 113.5,
+   "worst_u_D": 0.5967
+  },
+  "cubemars-ro100-kv55-standard x3": {
+   "lead": 10.0,
+   "length_mm": 36.2,
+   "mass_kg": 2.13,
+   "od_mm": 113.5,
+   "worst_u_D": 0.4501
+  },
+  "cubemars-ro60-kv115-lite x3": {
+   "lead": 5.0,
+   "length_mm": 15,
+   "mass_kg": 0.585,
+   "od_mm": 70.5,
+   "worst_u_D": 0.8819
+  },
+  "cubemars-ro60-kv115-standard x3": {
+   "lead": 5.0,
+   "length_mm": 23,
+   "mass_kg": 0.744,
+   "od_mm": 73.8,
+   "worst_u_D": 0.947
+  },
+  "cubemars-ro80-kv105-lite x2": {
+   "lead": 6.0,
+   "length_mm": 17.7,
+   "mass_kg": 0.53,
+   "od_mm": 88.6,
+   "worst_u_D": 1.0042
+  },
+  "cubemars-ro80-kv105-lite x3": {
+   "lead": 6.0,
+   "length_mm": 17.7,
+   "mass_kg": 0.795,
+   "od_mm": 88.6,
+   "worst_u_D": 0.7344
+  },
+  "cubemars-ro80-kv105-standard x2": {
+   "lead": 6.0,
+   "length_mm": 26.4,
+   "mass_kg": 0.704,
+   "od_mm": 92.6,
+   "worst_u_D": 1.134
+  },
+  "cubemars-ro80-kv105-standard x3": {
+   "lead": 8.0,
+   "length_mm": 26.4,
+   "mass_kg": 1.056,
+   "od_mm": 92.6,
+   "worst_u_D": 0.884
+  }
+ },
+ "strides": 938
+}

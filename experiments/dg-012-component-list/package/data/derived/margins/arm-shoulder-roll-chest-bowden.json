@@ -1,0 +1,122 @@
+{
+ "roll.ak60-39-bowden": {
+  "_entry": {
+   "efficiency": 0.6045,
+   "id": "cubemars-ak60-39-v3-kv80",
+   "klass": "task",
+   "premapped": true,
+   "ratio": 1.65,
+   "t_cont": 24.0,
+   "t_pk": 72.0,
+   "t_rep": 24.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 24.0,
+   "case": "unloaded",
+   "u": 0.8556
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 16.427,
+   "p95": 16.201,
+   "trials": 189,
+   "u": 0.8438
+  },
+  "tail": {
+   "cap": 72.0,
+   "case": "unloaded",
+   "u": 0.672
+  },
+  "thermal": {
+   "case": "static-hold-1kg",
+   "copper_w": 5.1,
+   "rms": 13.26,
+   "u": 0.6906
+  }
+ },
+ "roll.ake90-bowden": {
+  "_entry": {
+   "efficiency": 0.6045,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "task",
+   "premapped": true,
+   "ratio": 1.4083,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "loaded",
+   "u": 0.4249
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 18.697,
+   "p95": 17.458,
+   "trials": 189,
+   "u": 0.3968
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "unloaded",
+   "u": 0.1671
+  },
+  "thermal": {
+   "case": "static-hold-1kg",
+   "copper_w": 8.3,
+   "rms": 15.536,
+   "u": 0.3531
+  }
+ },
+ "roll.akh70-16-bowden": {
+  "_entry": {
+   "efficiency": 0.6045,
+   "id": "cubemars-akh70-16-v1-kv41",
+   "klass": "task",
+   "premapped": true,
+   "ratio": 1.95,
+   "t_cont": 26.0,
+   "t_pk": 78.0,
+   "t_rep": 26.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 26.0,
+   "case": "loaded",
+   "u": 0.6646
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 13.823,
+   "p95": 13.59,
+   "trials": 189,
+   "u": 0.6534
+  },
+  "tail": {
+   "cap": 78.0,
+   "case": "unloaded",
+   "u": 0.5147
+  },
+  "thermal": {
+   "case": "static-hold-1kg",
+   "copper_w": 5.1,
+   "rms": 11.22,
+   "u": 0.5394
+  }
+ }
+}

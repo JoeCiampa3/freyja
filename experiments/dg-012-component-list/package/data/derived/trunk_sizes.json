@@ -1,0 +1,387 @@
+{
+ "battery": {
+  "2P": {
+   "brick": {
+    "packs": 1,
+    "size": [
+     73.7,
+     118.8,
+     166.3
+    ],
+    "slots": 30,
+    "volume_l": 1.456
+   },
+   "cell_mass_kg": 1.85,
+   "cells": 26,
+   "current_a_max": 120,
+   "halves": {
+    "packs": 2,
+    "size": [
+     51.1,
+     163.8,
+     86.2
+    ],
+    "slots": 28,
+    "volume_l": 1.443
+   },
+   "hours": {
+    "150": 2.8,
+    "250": 1.7,
+    "400": 1.1
+   },
+   "mass_kg": 2.18,
+   "one_layer": {
+    "packs": 1,
+    "size": [
+     96.2,
+     163.8,
+     86.2
+    ],
+    "slots": 28,
+    "volume_l": 1.358
+   },
+   "wh": 468
+  },
+  "3P": {
+   "brick": {
+    "packs": 1,
+    "size": [
+     96.2,
+     118.8,
+     166.3
+    ],
+    "slots": 40,
+    "volume_l": 1.901
+   },
+   "cell_mass_kg": 2.77,
+   "cells": 39,
+   "current_a_max": 180,
+   "halves": {
+    "packs": 2,
+    "size": [
+     96.2,
+     118.8,
+     86.2
+    ],
+    "slots": 40,
+    "volume_l": 1.97
+   },
+   "hours": {
+    "150": 4.2,
+    "250": 2.5,
+    "400": 1.6
+   },
+   "mass_kg": 3.27,
+   "one_layer": {
+    "packs": 1,
+    "size": [
+     118.8,
+     186.4,
+     86.2
+    ],
+    "slots": 40,
+    "volume_l": 1.909
+   },
+   "wh": 702
+  },
+  "4P": {
+   "brick": {
+    "packs": 1,
+    "size": [
+     96.2,
+     163.8,
+     166.3
+    ],
+    "slots": 56,
+    "volume_l": 2.62
+   },
+   "cell_mass_kg": 3.69,
+   "cells": 52,
+   "current_a_max": 240,
+   "halves": {
+    "packs": 2,
+    "size": [
+     96.2,
+     163.8,
+     86.2
+    ],
+    "slots": 56,
+    "volume_l": 2.717
+   },
+   "hours": {
+    "150": 5.6,
+    "250": 3.4,
+    "400": 2.1
+   },
+   "mass_kg": 4.36,
+   "one_layer": {
+    "packs": 1,
+    "size": [
+     141.3,
+     209.0,
+     86.2
+    ],
+    "slots": 54,
+    "volume_l": 2.546
+   },
+   "wh": 936
+  }
+ },
+ "cooling": {
+  "130": {
+   "fan_l": 0.16,
+   "mass_kg": 0.45,
+   "sink_l": 0.371,
+   "total_l": 0.531
+  },
+  "40": {
+   "fan_l": 0.16,
+   "mass_kg": 0.21,
+   "sink_l": 0.114,
+   "total_l": 0.274
+  },
+  "70": {
+   "fan_l": 0.16,
+   "mass_kg": 0.29,
+   "sink_l": 0.2,
+   "total_l": 0.36
+  }
+ },
+ "harness": {
+  "abdomen": {
+   "mass_kg": 0.219,
+   "runs": "battery bus, leg feeds, converter, buses, sensor leads",
+   "volume_l": 0.158
+  },
+  "pelvis": {
+   "mass_kg": 0.224,
+   "runs": "bus, a feed to each leg, six motor drops, buses, ten sensor leads",
+   "volume_l": 0.174
+  },
+  "thorax": {
+   "mass_kg": 0.414,
+   "runs": "battery bus up, a feed to each arm, nine motor drops, two buses, ten sensor leads, computer supply",
+   "volume_l": 0.309
+  }
+ },
+ "mounts": {
+  "ak60": {
+   "diameter": 89,
+   "length": 12,
+   "mass_kg": 0.101,
+   "volume_l": 0.0747
+  },
+  "ak80": {
+   "diameter": 108,
+   "length": 12,
+   "mass_kg": 0.148,
+   "volume_l": 0.1099
+  },
+  "ake90": {
+   "diameter": 117.5,
+   "length": 12,
+   "mass_kg": 0.176,
+   "volume_l": 0.1301
+  },
+  "csg25": {
+   "diameter": 117,
+   "length": 12,
+   "mass_kg": 0.174,
+   "volume_l": 0.129
+  },
+  "csg32": {
+   "diameter": 148,
+   "length": 12,
+   "mass_kg": 0.279,
+   "volume_l": 0.2064
+  }
+ },
+ "spine": {
+  "fe_ake90x1": {
+   "drum": {
+    "diameter": 44.0,
+    "length": 24,
+    "mass_kg": 0.099,
+    "volume_l": 0.0365
+   },
+   "drum_D_over_d": 12.6,
+   "eta": 0.95,
+   "factor_rated": 6.44,
+   "factor_recurring": 9.66,
+   "force_rated_n": 2431,
+   "out": {
+    "diameter": 212.0,
+    "length": 24,
+    "mass_kg": 1.372,
+    "volume_l": 0.8472
+   },
+   "r_in": 20.0
+  },
+  "fe_ake90x2": {
+   "drum": {
+    "diameter": 48.0,
+    "length": 24,
+    "mass_kg": 0.117,
+    "volume_l": 0.0434
+   },
+   "drum_D_over_d": 13.8,
+   "eta": 0.95,
+   "factor_rated": 7.09,
+   "factor_recurring": 10.63,
+   "force_rated_n": 2210,
+   "out": {
+    "diameter": 118.4,
+    "length": 24,
+    "mass_kg": 0.428,
+    "volume_l": 0.2642
+   },
+   "r_in": 22.0
+  },
+  "lat_ak80": {
+   "drum": {
+    "diameter": 44.0,
+    "length": 16,
+    "mass_kg": 0.066,
+    "volume_l": 0.0243
+   },
+   "drum_D_over_d": 12.6,
+   "eta": 0.95,
+   "factor_rated": 3.68,
+   "factor_recurring": 5.52,
+   "force_rated_n": 2129,
+   "out": {
+    "diameter": 172.0,
+    "length": 16,
+    "mass_kg": 0.602,
+    "volume_l": 0.3718
+   },
+   "r_in": 20.0
+  },
+  "lat_ake90": {
+   "drum": {
+    "diameter": 44.0,
+    "length": 16,
+    "mass_kg": 0.066,
+    "volume_l": 0.0243
+   },
+   "drum_D_over_d": 12.6,
+   "eta": 0.95,
+   "factor_rated": 4.38,
+   "factor_recurring": 6.57,
+   "force_rated_n": 1788,
+   "out": {
+    "diameter": 204.0,
+    "length": 16,
+    "mass_kg": 0.847,
+    "volume_l": 0.523
+   },
+   "r_in": 20.0
+  },
+  "play_arcmin": {
+   "catalog_backlash": {
+    "cubemars-ak60-39": 15,
+    "cubemars-ak80-64": 10.8,
+    "cubemars-ake90-8": 9,
+    "cubemars-akh70-48": 12
+   },
+   "fe_ake90x1": 1.73,
+   "fe_ake90x2": 3.46,
+   "fe_budget": 2.2,
+   "lat_ak80": 2.57,
+   "lat_ake90": 1.8,
+   "lat_akh70_48_at_2p7": 4.44,
+   "lat_budget": 1.9,
+   "twist_ak60": 5.4,
+   "twist_ak80": 5.4,
+   "twist_ake90": 7.2,
+   "twist_budget": 12
+  },
+  "sector_fe": {
+   "diameter": 94.8,
+   "length": 30,
+   "mass_kg": 0.257,
+   "volume_l": 0.2118
+  },
+  "sector_lat": {
+   "diameter": 70.7,
+   "length": 12,
+   "mass_kg": 0.076,
+   "volume_l": 0.0471
+  },
+  "sector_twist": {
+   "diameter": 104,
+   "length": 10,
+   "mass_kg": 0.115,
+   "volume_l": 0.0849
+  },
+  "shaft": {
+   "length": 110,
+   "mass_kg": 0.25,
+   "volume_l": 0.054
+  },
+  "tendons": {
+   "mass_kg": 0.205,
+   "volume_l": 0.041
+  },
+  "twist_ak60": {
+   "drum": {
+    "diameter": 40.0,
+    "length": 10,
+    "mass_kg": 0.034,
+    "volume_l": 0.0126
+   },
+   "drum_D_over_d": 15.1,
+   "eta": 0.72,
+   "factor_rated": 4.51,
+   "factor_recurring": 6.76,
+   "force_rated_n": 908,
+   "out": {
+    "diameter": 104.0,
+    "length": 10,
+    "mass_kg": 0.138,
+    "volume_l": 0.0849
+   },
+   "r_in": 18.0
+  },
+  "twist_ak80": {
+   "drum": {
+    "diameter": 54.0,
+    "length": 10,
+    "mass_kg": 0.062,
+    "volume_l": 0.0229
+   },
+   "drum_D_over_d": 21.0,
+   "eta": 0.72,
+   "factor_rated": 4.51,
+   "factor_recurring": 6.76,
+   "force_rated_n": 908,
+   "out": {
+    "diameter": 104.0,
+    "length": 10,
+    "mass_kg": 0.138,
+    "volume_l": 0.0849
+   },
+   "r_in": 25.0
+  },
+  "twist_ake90": {
+   "drum": {
+    "diameter": 84.0,
+    "length": 10,
+    "mass_kg": 0.15,
+    "volume_l": 0.0554
+   },
+   "drum_D_over_d": 33.6,
+   "eta": 0.72,
+   "factor_rated": 4.51,
+   "factor_recurring": 6.76,
+   "force_rated_n": 908,
+   "out": {
+    "diameter": 104.0,
+    "length": 10,
+    "mass_kg": 0.138,
+    "volume_l": 0.0849
+   },
+   "r_in": 40.0
+  }
+ }
+}

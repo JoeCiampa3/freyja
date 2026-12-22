@@ -1,0 +1,134 @@
+{
+ "spine-fe.2xake90-cable2.6": {
+  "_entry": {
+   "efficiency": 0.95,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 2.6,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 2,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "bend-moves",
+   "u": 0.9332
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 34.216,
+   "p95": 33.68,
+   "trials": 5,
+   "u": 0.9185
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "worst-friction",
+   "u": 0.3085
+  },
+  "thermal": {
+   "case": "payload-bend-hold",
+   "copper_w": 22.1,
+   "not_closed_for": [
+    "back-bend",
+    "walk-hold"
+   ],
+   "rms": 25.344,
+   "u": 0.576
+  }
+ },
+ "spine-fe.ake90-cable5": {
+  "_entry": {
+   "efficiency": 0.95,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 5.2,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "bend-moves",
+   "u": 0.9358
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 34.312,
+   "p95": 33.834,
+   "trials": 5,
+   "u": 0.9227
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "worst-friction",
+   "u": 0.4249
+  },
+  "thermal": {
+   "case": "payload-bend-hold",
+   "copper_w": 22.1,
+   "not_closed_for": [
+    "back-bend",
+    "walk-hold"
+   ],
+   "rms": 25.344,
+   "u": 0.576
+  }
+ },
+ "spine-fe.ro100-csg32": {
+  "_entry": {
+   "efficiency": 0.7,
+   "id": "cubemars-ro100-kv55-lite",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 100,
+   "t_cont": 4.0,
+   "t_pk": 12.0,
+   "t_rep": 12.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 12.0,
+   "case": "bend-moves",
+   "u": 0.7557
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 2.561,
+   "p95": 2.548,
+   "trials": 5,
+   "u": 0.3185
+  },
+  "tail": {
+   "cap": 12.0,
+   "case": "worst-friction",
+   "u": 0.5318
+  },
+  "thermal": {
+   "case": "payload-bend-hold",
+   "copper_w": 11.4,
+   "not_closed_for": [
+    "back-bend",
+    "walk-hold"
+   ],
+   "rms": 1.789,
+   "u": 0.5589
+  }
+ }
+}

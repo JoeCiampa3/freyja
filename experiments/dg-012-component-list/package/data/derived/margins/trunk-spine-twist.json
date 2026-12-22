@@ -1,0 +1,134 @@
+{
+ "spine-twist.ak60-39-cable2.8": {
+  "_entry": {
+   "efficiency": 0.72,
+   "id": "cubemars-ak60-39-v3-kv80",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 2.7778,
+   "t_cont": 24.0,
+   "t_pk": 72.0,
+   "t_rep": 24.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 24.0,
+   "case": "corner-hold",
+   "u": 0.9453
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 15.125,
+   "p95": 14.885,
+   "trials": 3,
+   "u": 0.9303
+  },
+  "tail": {
+   "cap": 72.0,
+   "case": "moves",
+   "u": 0.23
+  },
+  "thermal": {
+   "case": "corner-hold",
+   "copper_w": 6.7,
+   "not_closed_for": [
+    "moves",
+    "walk-hold"
+   ],
+   "rms": 15.125,
+   "u": 0.7878
+  }
+ },
+ "spine-twist.ak80-64-cable2": {
+  "_entry": {
+   "efficiency": 0.72,
+   "id": "cubemars-ak80-64-kv80",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 2.0,
+   "t_cont": 48.0,
+   "t_pk": 120.0,
+   "t_rep": 48.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 48.0,
+   "case": "corner-hold",
+   "u": 0.6565
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 21.007,
+   "p95": 20.674,
+   "trials": 3,
+   "u": 0.6461
+  },
+  "tail": {
+   "cap": 120.0,
+   "case": "moves",
+   "u": 0.1953
+  },
+  "thermal": {
+   "case": "corner-hold",
+   "copper_w": 1.3,
+   "not_closed_for": [
+    "moves",
+    "walk-hold"
+   ],
+   "rms": 21.007,
+   "u": 0.5471
+  }
+ },
+ "spine-twist.ake90-cable1.25": {
+  "_entry": {
+   "efficiency": 0.72,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 1.25,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "corner-hold",
+   "u": 0.9167
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 33.611,
+   "p95": 33.079,
+   "trials": 3,
+   "u": 0.9022
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "corner-hold",
+   "u": 0.2619
+  },
+  "thermal": {
+   "case": "corner-hold",
+   "copper_w": 38.9,
+   "not_closed_for": [
+    "moves",
+    "walk-hold"
+   ],
+   "rms": 33.611,
+   "u": 0.7639
+  }
+ }
+}

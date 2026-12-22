@@ -1,0 +1,122 @@
+{
+ "yaw.ak45-36": {
+  "_entry": {
+   "efficiency": 1.0,
+   "id": "cubemars-ak45-36-v3-kv80",
+   "klass": "task",
+   "premapped": false,
+   "ratio": 1.0,
+   "t_cont": 8.0,
+   "t_pk": 24.0,
+   "t_rep": 8.0,
+   "units": 1,
+   "voltage": 24
+  },
+  "envelope": {
+   "cap": 8.0,
+   "case": "loaded",
+   "u": 9999.0
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 5.894,
+   "p95": 5.089,
+   "trials": 188,
+   "u": 0.7952
+  },
+  "tail": {
+   "cap": 24.0,
+   "case": "loaded",
+   "u": 9999.0
+  },
+  "thermal": {
+   "case": "loaded",
+   "copper_w": 0.1,
+   "rms": 1.713,
+   "u": 0.2677
+  }
+ },
+ "yaw.k032100-gp32": {
+  "_entry": {
+   "efficiency": 0.7,
+   "id": "arm-parker-k032100-48v",
+   "klass": "task",
+   "premapped": false,
+   "ratio": 51.241983,
+   "t_cont": 0.12,
+   "t_pk": 0.28,
+   "t_rep": 0.28,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 0.28,
+   "case": "loaded",
+   "u": 0.6117
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.137,
+   "p95": 0.128,
+   "trials": 188,
+   "u": 0.5702
+  },
+  "tail": {
+   "cap": 0.28,
+   "case": "loaded",
+   "u": 0.4893
+  },
+  "thermal": {
+   "case": "loaded",
+   "copper_w": null,
+   "rms": 0.029,
+   "u": 0.3039
+  }
+ },
+ "yaw.ri30-gp32": {
+  "_entry": {
+   "efficiency": 0.7,
+   "id": "cubemars-ri30-kv260",
+   "klass": "task",
+   "premapped": false,
+   "ratio": 51.241983,
+   "t_cont": 0.076,
+   "t_pk": 0.23,
+   "t_rep": 0.23,
+   "units": 1,
+   "voltage": 24
+  },
+  "envelope": {
+   "cap": 0.23,
+   "case": "loaded",
+   "u": 0.7695
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.137,
+   "p95": 0.128,
+   "trials": 188,
+   "u": 0.6941
+  },
+  "tail": {
+   "cap": 0.23,
+   "case": "loaded",
+   "u": 0.6156
+  },
+  "thermal": {
+   "case": "loaded",
+   "copper_w": 1.4,
+   "rms": 0.029,
+   "u": 0.48
+  }
+ }
+}

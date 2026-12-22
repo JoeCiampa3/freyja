@@ -1,0 +1,29 @@
+{
+ "elbow.eci30-gp32s.screw_length_mm": 76.8,
+ "elbow.k044050-screw.screw_length_mm": 76.8,
+ "elbow.ri30-screw.screw_length_mm": 76.8,
+ "fall_module_at_rest_volume_l": 0.192,
+ "fall_sweep_volume_l": 1.454,
+ "pitch.ak10v3-bowden.conduit_length_mm": 315.7,
+ "pitch.ak10v3-bowden.drum_radius_mm": 13.46,
+ "pitch.ak80-8-bowden.conduit_length_mm": 315.7,
+ "pitch.ak80-8-bowden.drum_radius_mm": 12.58,
+ "pitch.ake90-bowden.conduit_length_mm": 315.7,
+ "pitch.ake90-bowden.drum_radius_mm": 23.15,
+ "roll.ak60-39-bowden.conduit_length_mm": 338.5,
+ "roll.ak60-39-bowden.drum_radius_mm": 17.54,
+ "roll.ake90-bowden.conduit_length_mm": 338.5,
+ "roll.ake90-bowden.drum_radius_mm": 20.55,
+ "roll.akh70-16-bowden.conduit_length_mm": 338.5,
+ "roll.akh70-16-bowden.drum_radius_mm": 14.84,
+ "roll_screw_length_mm": 77.7,
+ "rules": {
+  "capstan": "aluminium ring to r 28.94 mm, 10 mm wide, half solid",
+  "conduit": "Aircraft Spruce B-7, 5.556 mm OD, 3.175 mm ID, taken as solid steel at 75 % (coil) ; length = chest distance to P + corridor P to the shoulder centre; two per axis per side",
+  "drum": "aluminium, radius = drum radius + 4 mm flange, 16 mm wide (two 2.5 mm grooves, webs, clamps)",
+  "housing": "aluminium tube 2 mm thick round a bare motor, 10 mm longer than it, plus two 5 mm end plates",
+  "mount": "6061 plate the motor's OD across and 6 mm thick, 60 % solid (an estimate; no mount is designed)",
+  "nut": "PBC BSR0802 cylindrical nut 14 x 16 mm",
+  "screw_length": "nut travel + nut length + 10 mm"
+ }
+}

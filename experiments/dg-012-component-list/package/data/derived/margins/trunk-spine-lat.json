@@ -1,0 +1,131 @@
+{
+ "spine-lat.ak80-64-cable4": {
+  "_entry": {
+   "efficiency": 0.95,
+   "id": "cubemars-ak80-64-kv80",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 4.2,
+   "t_cont": 48.0,
+   "t_pk": 120.0,
+   "t_rep": 48.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 48.0,
+   "case": "side-moves",
+   "u": 0.9584
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 30.669,
+   "p95": 30.585,
+   "trials": 5,
+   "u": 0.9558
+  },
+  "tail": {
+   "cap": 120.0,
+   "case": "worst-friction",
+   "u": 0.3661
+  },
+  "thermal": {
+   "case": "arm-out-hold",
+   "copper_w": 0.8,
+   "not_closed_for": [
+    "walk-hold"
+   ],
+   "rms": 16.767,
+   "u": 0.4366
+  }
+ },
+ "spine-lat.ake90-cable5": {
+  "_entry": {
+   "efficiency": 0.95,
+   "id": "cubemars-ake90-8-kv35",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 5.0,
+   "t_cont": 55.0,
+   "t_pk": 170.0,
+   "t_rep": 55.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 55.0,
+   "case": "side-moves",
+   "u": 0.6849
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 25.111,
+   "p95": 24.966,
+   "trials": 5,
+   "u": 0.6809
+  },
+  "tail": {
+   "cap": 170.0,
+   "case": "worst-friction",
+   "u": 0.2316
+  },
+  "thermal": {
+   "case": "arm-out-hold",
+   "copper_w": 6.8,
+   "not_closed_for": [
+    "walk-hold"
+   ],
+   "rms": 14.084,
+   "u": 0.3201
+  }
+ },
+ "spine-lat.ro100-csg25": {
+  "_entry": {
+   "efficiency": 0.7,
+   "id": "cubemars-ro100-kv55-lite",
+   "klass": "balance",
+   "premapped": false,
+   "ratio": 100,
+   "t_cont": 4.0,
+   "t_pk": 12.0,
+   "t_rep": 12.0,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 12.0,
+   "case": "side-moves",
+   "u": 0.2177
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 1.741,
+   "p95": 1.738,
+   "trials": 5,
+   "u": 0.2172
+  },
+  "tail": {
+   "cap": 12.0,
+   "case": "worst-friction",
+   "u": 0.1638
+  },
+  "thermal": {
+   "case": "arm-out-hold",
+   "copper_w": 3.3,
+   "not_closed_for": [
+    "walk-hold"
+   ],
+   "rms": 0.956,
+   "u": 0.2987
+  }
+ }
+}

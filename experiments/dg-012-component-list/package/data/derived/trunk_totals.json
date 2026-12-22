@@ -1,0 +1,115 @@
+{
+ "options": {
+  "spine-fe.2xake90-cable2.6": {
+   "mass_kg": 4.094,
+   "volume_l": 1.515
+  },
+  "spine-fe.ake90-cable5": {
+   "mass_kg": 3.187,
+   "volume_l": 1.466
+  },
+  "spine-fe.ro100-csg32": {
+   "mass_kg": 4.494,
+   "volume_l": 1.821
+  },
+  "spine-lat.ak80-64-cable4": {
+   "mass_kg": 1.666,
+   "volume_l": 0.973
+  },
+  "spine-lat.ake90-cable5": {
+   "mass_kg": 2.629,
+   "volume_l": 1.129
+  },
+  "spine-lat.ro100-csg25": {
+   "mass_kg": 2.689,
+   "volume_l": 1.283
+  },
+  "spine-twist.ak60-39-cable2.8": {
+   "mass_kg": 1.05,
+   "volume_l": 0.515
+  },
+  "spine-twist.ak80-64-cable2": {
+   "mass_kg": 1.223,
+   "volume_l": 0.698
+  },
+  "spine-twist.ake90-cable1.25": {
+   "mass_kg": 2.031,
+   "volume_l": 0.734
+  }
+ },
+ "seg.abdomen": {
+  "no": {
+   "ids": [
+    "abdomen.imu",
+    "abdomen.battery-470",
+    "abdomen.battery-940",
+    "abdomen.bms",
+    "abdomen.bus-capacitor"
+   ],
+   "mass_kg": 0.281,
+   "rows": 5,
+   "volume_l": 0.207
+  },
+  "volume-only": {
+   "ids": [
+    "abdomen.spine-tendons",
+    "abdomen.contactor",
+    "abdomen.estop-relay",
+    "abdomen.fuses",
+    "abdomen.dcdc-24v",
+    "abdomen.brake-resistor"
+   ],
+   "mass_kg": 1.275,
+   "rows": 6,
+   "volume_l": 1.305
+  }
+ },
+ "seg.pelvis": {
+  "no": {
+   "ids": [
+    "pelvis.joint-encoders",
+    "pelvis.spine-lat-guides",
+    "pelvis.spine-hubs"
+   ],
+   "mass_kg": 0.928,
+   "rows": 3,
+   "volume_l": 0.241
+  },
+  "volume-only": {
+   "ids": [
+    "pelvis.comms-hub",
+    "pelvis.imu",
+    "pelvis.spine-fe-shaft",
+    "pelvis.spine-fe-sector",
+    "pelvis.spine-fe-bearings",
+    "pelvis.spine-lat-shaft",
+    "pelvis.spine-lat-sector",
+    "pelvis.spine-lat-bearings"
+   ],
+   "mass_kg": 1.584,
+   "rows": 8,
+   "volume_l": 0.57
+  }
+ },
+ "seg.thorax": {
+  "no": {
+   "ids": [
+    "thorax.joint-encoders",
+    "thorax.sensor-reader"
+   ],
+   "mass_kg": 0.031,
+   "rows": 2,
+   "volume_l": 0.017
+  },
+  "volume-only": {
+   "ids": [
+    "thorax.comms-hub",
+    "thorax.imu",
+    "thorax.spine-twist-sector"
+   ],
+   "mass_kg": 0.181,
+   "rows": 3,
+   "volume_l": 0.162
+  }
+ }
+}

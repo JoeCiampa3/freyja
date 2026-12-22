@@ -1,0 +1,154 @@
+{
+ "actuator_port_peak_Nm": {
+  "elbow": 6.34,
+  "pitch": 15.992,
+  "roll": 18.304,
+  "source": "data/drives/jnt.shoulder.json, 0053",
+  "yaw": 6.016
+ },
+ "cables": {
+  "elbow.eci30-gp32s": {
+   "cable_peak_N": 370.8,
+   "pulley_radius_mm": 18
+  },
+  "elbow.k044050-screw": {
+   "cable_peak_N": 370.8,
+   "pulley_radius_mm": 18
+  },
+  "elbow.ri30-screw": {
+   "cable_peak_N": 370.8,
+   "pulley_radius_mm": 18
+  },
+  "pitch.ak10v3-bowden": {
+   "preload_N": 190.0,
+   "tight_strand_at_drum_mu020_N": 980.6,
+   "tight_strand_at_joint_N": 377.1
+  },
+  "pitch.ak80-8-bowden": {
+   "preload_N": 190.0,
+   "tight_strand_at_drum_mu020_N": 980.6,
+   "tight_strand_at_joint_N": 377.1
+  },
+  "pitch.ake90-bowden": {
+   "preload_N": 190.0,
+   "tight_strand_at_drum_mu020_N": 980.6,
+   "tight_strand_at_joint_N": 377.1
+  },
+  "roll.ak60-39-bowden": {
+   "preload_N": 290.0,
+   "tight_strand_at_drum_mu020_N": 901.2,
+   "tight_strand_at_joint_N": 573.4
+  },
+  "roll.ake90-bowden": {
+   "preload_N": 290.0,
+   "tight_strand_at_drum_mu020_N": 901.2,
+   "tight_strand_at_joint_N": 573.4
+  },
+  "roll.akh70-16-bowden": {
+   "preload_N": 290.0,
+   "tight_strand_at_drum_mu020_N": 901.2,
+   "tight_strand_at_joint_N": 573.4
+  }
+ },
+ "fall": {
+  "cap_kN": 20,
+  "cases": {
+   "backward": {
+    "axial_share": [
+     0.3042,
+     0.314
+    ],
+    "energy_J": 430,
+    "lever_mm": [
+     167.48,
+     168.04
+    ]
+   },
+   "forward": {
+    "axial_share": [
+     -0.3064,
+     -0.0698
+    ],
+    "energy_J": 430,
+    "lever_mm": [
+     167.92,
+     175.97
+    ]
+   },
+   "lateral": {
+    "axial_share": [
+     0.8342,
+     0.9766
+    ],
+    "energy_J": 540,
+    "lever_mm": [
+     37.9,
+     97.27
+    ]
+   },
+   "sideways": {
+    "axial_share": [
+     0.707,
+     0.9494
+    ],
+    "energy_J": 430,
+    "lever_mm": [
+     55.43,
+     124.76
+    ]
+   }
+  },
+  "clavicle_max_radius_mm": 13.36,
+  "clavicle_member_length_mm": 176.4,
+  "elbow_stop_axial_kN": 30,
+  "elbow_stop_moment_Nm": 320,
+  "rating_kN": 30,
+  "service_moment_at_sternal_pivot_Nm": 140,
+  "shoulder_centre_mm": [
+   17.0761,
+   -192.47,
+   -77.6264
+  ],
+  "source": "decisions/0025 D7",
+  "sternal_pivot_mm": [
+   54.76,
+   -25.0,
+   -36.98
+  ]
+ },
+ "head": {
+  "com_lever_m": 0.15297,
+  "fullinertia_note": "sim/models/freyja.xml head_and_neck inertial",
+  "mass_kg": 4.355,
+  "moment_at_30deg_Nm": 3.2677,
+  "moment_at_45deg_Nm": 4.6212,
+  "static_moment_horizontal_Nm": 6.5353
+ },
+ "joint_peak_Nm": {
+  "elbow": 6.34,
+  "pitch": 10.285,
+  "roll": 15.583,
+  "yaw": 6.016
+ },
+ "roll_screw": {
+  "least_effective_lever_mm": 14.15,
+  "lever_mm": 30,
+  "life_arm_swings_at_peak_KSS": 1410830,
+  "peak_nut_force_N": 574.3,
+  "pin_to_pivot_max_mm": 124.3,
+  "travel_mm": 51.73
+ },
+ "static_hold_Nm": {
+  "elbow": 5.004,
+  "pitch": 8.688,
+  "roll": 12.073,
+  "yaw": 4.743
+ },
+ "structure_ceiling_Nm": {
+  "elbow": 25.4,
+  "pitch": 64.0,
+  "roll": 73.2,
+  "source": "decisions/0053",
+  "yaw": 24.1
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "elbow.eci30-gp32s": {
+  "_entry": {
+   "efficiency": 0.7125,
+   "id": "arm-maxon-eci30-45w-48v",
+   "klass": "task",
+   "premapped": false,
+   "ratio": 210.0379,
+   "t_cont": 0.0632,
+   "t_pk": 0.0632,
+   "t_rep": 0.0632,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 0.0632,
+   "case": "swing",
+   "u": 0.8379
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.042,
+   "p95": 0.041,
+   "trials": 4,
+   "u": 0.8181
+  },
+  "tail": {
+   "cap": 0.0632,
+   "case": "swing",
+   "u": 0.6703
+  },
+  "thermal": {
+   "case": "static-1kg",
+   "copper_w": null,
+   "rms": 0.033,
+   "u": 0.6614
+  }
+ },
+ "elbow.k044050-screw": {
+  "_entry": {
+   "efficiency": 0.855,
+   "id": "arm-parker-k044050-48v",
+   "klass": "task",
+   "premapped": false,
+   "ratio": 56.5487,
+   "t_cont": 0.18,
+   "t_pk": 0.42,
+   "t_rep": 0.42,
+   "units": 1,
+   "voltage": 48
+  },
+  "envelope": {
+   "cap": 0.42,
+   "case": "swing",
+   "u": 0.3903
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.131,
+   "p95": 0.128,
+   "trials": 4,
+   "u": 0.381
+  },
+  "tail": {
+   "cap": 0.42,
+   "case": "swing",
+   "u": 0.3122
+  },
+  "thermal": {
+   "case": "static-1kg",
+   "copper_w": null,
+   "rms": 0.104,
+   "u": 0.7188
+  }
+ },
+ "elbow.ri30-screw": {
+  "_entry": {
+   "efficiency": 0.8075,
+   "id": "cubemars-ri30-kv260",
+   "klass": "task",
+   "premapped": false,
+   "ratio": 113.0973,
+   "t_cont": 0.076,
+   "t_pk": 0.23,
+   "t_rep": 0.23,
+   "units": 1,
+   "voltage": 24
+  },
+  "envelope": {
+   "cap": 0.23,
+   "case": "swing",
+   "u": 0.7963
+  },
+  "life": {
+   "u": null,
+   "why": "no life rating in the catalog entry (adr-0009 D6: reported unrated)"
+  },
+  "recurring_peak": {
+   "max": 0.069,
+   "p95": 0.068,
+   "trials": 4,
+   "u": 0.3684
+  },
+  "tail": {
+   "cap": 0.23,
+   "case": "swing",
+   "u": 0.6371
+  },
+  "thermal": {
+   "case": "static-1kg",
+   "copper_w": 4.9,
+   "rms": 0.055,
+   "u": 0.9012
+  }
+ }
+}
