@@ -16,7 +16,8 @@ heavy work only after `tools/agents/wait-idle.ps1` exits 0. At most one heavy jo
 
 ## Integration duty
 
-Nothing on an `exp/daedalus-*` branch merges to `main` except through a Hephaestus integration brief that Joe approves. Integration ports
+A goal's `experiments/<id>/` reaches `main` when Joe merges its pull request, and is read-only from then on (`CONVENTIONS.md` section 2). Its
+results enter anything else only through a Hephaestus integration brief that Joe approves. Integration ports
 Daedalus's working code and brings it to the repo's standards (tests, conventions, provenance). It does not rebuild it from scratch, and it
 is not a plain merge.
 
