@@ -2,7 +2,7 @@
 
 STATE: base 95ea2592e378 | brief architecture sha256:0253aa703783, ariadne sha256:80f142218342 | snapshot sha256:08f442c49af1 | tests 4225/4238 | dirty yes (this memo, uncommitted)
 
-## Summary for Joe
+## Decision summary
 
 - **What this is.** Reference bands for the reworked whole-body controller (memos 129 and 129b), which is to stand and step on near-straight legs. They cover knee flexion through the stride, the pelvis's rise and fall, and when the heel lifts, all at 0.5 and 1.4 m/s. They come from the 17 Camargo subjects' right legs on the treadmill, scaled to Freyja's leg (0.806 m) as memo 128 did (Hof 1996). Nothing here passes or fails. File: `sim/benchmarks/walk_kinematics.json`.
 - **How straight a human stance knee gets.** The straightest point between loading response and the other foot's heel strike averages **10.8° at 0.5 m/s** (±3.3° SD; band 4.1 to 17.5°) and **9.8° at 1.4 m/s** (±3.0°; band 3.9 to 15.8°). It falls at 39–40 % of the stride. Individual subjects range from 4.7° to 14.3° at 1.4 m/s. Nobody walks with a locked knee, and nobody crouches either. Loading response peaks at 17.5° (0.5 m/s) and 29.0° (1.4 m/s).

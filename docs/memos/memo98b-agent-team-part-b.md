@@ -56,7 +56,7 @@ parser should enforce the ordering rule instead of trusting the prompt.
    ignores. All three new test files stay traceable. Adding `for-each-ref` to `deps.GIT_HEAD` would be correct, since `show-ref` already
    keys every ref, but it changes the base key, so I left it.
 5. **Heimdall's prompt could not be byte-checked after the run.** I passed the file's text with `Checkout path:
-   C:\Users\joejj\Documents\code\freyja-audit1` appended. The subagent's transcript file holds 0 lines here, so I cannot show that the prompt
+   C:\Users\<user>\Documents\code\freyja-audit1` appended. The subagent's transcript file holds 0 lines here, so I cannot show that the prompt
    he received equals the file. The audit header names the prompt file and the model (Sonnet 5.5). In the cloud task the prompt is
    the task's fixed text, so this gap is specific to the hand run.
 6. **The audit checkout has no `.venv`.** Heimdall ran `fy roadmap validate` and `fy thread validate` with `../freyja/.venv`, outside his
