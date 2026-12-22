@@ -10,13 +10,13 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import body, figure
+from . import body, figure as human, mannequin
 
 REPO = body.REPO
 STYLE = REPO / "sim/models/look.yaml"
 MODEL = REPO / "sim/models/freyja.xml"
 CACHE = REPO / ".fy-cache/look"
-SCHEMA = "figure-look/1"
+FIGURES = {"human": (human, STYLE, "figure-look/1"), "shapes": (mannequin, REPO / "sim/models/mannequin.yaml", "mannequin-look/1")}
 HIDDEN_GROUP = 3                                                   # MuJoCo's viewer hides groups 3 to 5 until their key is pressed
 FLOOR = "floor"
 
@@ -25,31 +25,42 @@ class LookError(ValueError):
     pass
 
 
-def load_style(path=STYLE) -> dict:
+def _figure(name) -> tuple:
+    if name not in FIGURES:
+        raise LookError(f"no figure {name!r}; there are {', '.join(FIGURES)}")
+    return FIGURES[name]
+
+
+def load_style(path=None, figure="human") -> dict:
+    _, default, schema = _figure(figure)
+    path = path or default
     doc = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    if doc.get("schema") != SCHEMA:
-        raise LookError(f"{path}: schema is {doc.get('schema')!r}, not {SCHEMA}")
+    if doc.get("schema") != schema:
+        raise LookError(f"{path}: schema is {doc.get('schema')!r}, not {schema}")
     return doc
 
 
 def inputs(style_path=STYLE) -> list:
     from envelope import skin
-    return [Path(style_path), MODEL, body.BODY_OBJ, body.HELPERS, body.BASE, skin.MESH, skin.PARAMS, skin.WEIGHTS, skin.MAP, figure.SKIN_TEXTURE,
+    return [Path(style_path), MODEL, body.BODY_OBJ, body.HELPERS, body.BASE, skin.MESH, skin.PARAMS, skin.WEIGHTS, skin.MAP, human.SKIN_TEXTURE,
             Path(skin.__file__), *sorted(Path(__file__).parent.glob("*.py"))]
 
 
-def parts(detail=1, style_path=STYLE, cache=CACHE) -> list:
-    """The figure's parts, from the cache when no input has changed since they were built (a build takes about 10 s)."""
+def parts(detail=1, style_path=None, cache=CACHE, figure="human") -> list:
+    """The parts of the figure "human" (the clothed person) or "shapes" (the mannequin), from the cache when no input has changed since they were
+    built (a build takes about 10 s)."""
+    module, default, _ = _figure(figure)
+    style_path = style_path or default
     h = hashlib.sha256(f"{detail} {np.__version__}".encode())
     for p in inputs(style_path):
         h.update(hashlib.sha256(Path(p).read_bytes()).digest())
-    f = Path(cache) / f"figure-{detail}-{h.hexdigest()[:16]}.pkl" if cache else None
+    f = Path(cache) / f"{figure}-{detail}-{h.hexdigest()[:16]}.pkl" if cache else None
     if f and f.exists():
         return pickle.loads(f.read_bytes())
-    out = figure.build(load_style(style_path), detail)
+    out = module.build(load_style(style_path, figure), detail)
     if f:
         f.parent.mkdir(parents=True, exist_ok=True)
-        for old in f.parent.glob(f"figure-{detail}-*.pkl"):
+        for old in f.parent.glob(f"{figure}-{detail}-*.pkl"):
             old.unlink()
         tmp = f.with_suffix(".tmp")
         tmp.write_bytes(pickle.dumps(out, protocol=5))
@@ -97,6 +108,8 @@ def dress(spec, figure_parts) -> None:
     for g in spec.geoms:
         if g.name != FLOOR:
             g.group = HIDDEN_GROUP
+    for t in spec.sites:
+        t.group = HIDDEN_GROUP
 
 
 BACKDROP = np.array([0.80, 0.83, 0.86])
@@ -113,7 +126,7 @@ def studio(spec, tile_m=0.5) -> None:
     n = 512
     img = np.full((n, n, 3), 0.70) * [0.97, 0.99, 1.0]
     img[:3], img[-2:], img[:, :3], img[:, -2:] = (np.array([0.52, 0.55, 0.58]),) * 4
-    _texture(spec, "look_floor", figure.rgb8(img))
+    _texture(spec, "look_floor", human.rgb8(img))
     m = spec.add_material(name="look_floor")
     tex = [""] * int(mj.mjtTextureRole.mjNTEXROLE)
     tex[int(mj.mjtTextureRole.mjTEXROLE_RGB)] = "look_floor"
@@ -135,10 +148,10 @@ def studio(spec, tile_m=0.5) -> None:
     v.map.znear = 0.005
 
 
-def display_spec(detail=1, stage=True, style_path=STYLE, model_path=MODEL, figure_parts=None):
+def display_spec(detail=1, stage=True, style_path=None, model_path=MODEL, figure_parts=None, figure="human"):
     import mujoco as mj
     spec = mj.MjSpec.from_file(str(model_path))
-    dress(spec, figure_parts if figure_parts is not None else parts(detail, style_path))
+    dress(spec, figure_parts if figure_parts is not None else parts(detail, style_path, figure=figure))
     if stage:
         studio(spec)
     return spec
