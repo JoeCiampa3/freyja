@@ -10,6 +10,7 @@ controller: {name: wbc, version: "2"}
 pose: {com_x_rel_ankle_m: 0.033}
 params:
   rate_hz: 500.0                     # control rate; 8 simulation steps of 0.25 ms per update, torque held between
+  torque_delay_s: 0.0                # the delay between the observation and its torque that the controller plans for (M3 session 2; 0: none)
   # where over her feet she stands: the CoM over the midpoint of the two sole centres, plus these
   stand_com_forward_m: 0.0
   stand_com_left_m: 0.0

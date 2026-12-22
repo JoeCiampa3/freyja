@@ -524,6 +524,46 @@ def _obs(su, t, command=(0.0, 0.0, 0.0)):
             "command": command}
 
 
+def test_a_told_delay_carries_the_observed_state_forward_by_the_accelerations_still_on_their_way():
+    # M3 session 2: with 4 ms between the observation and its torque the walk fell on 2 of 3 seeds; the state she plans on is the
+    # observed one carried over those 4 ms by the two planned accelerations whose torques have not arrived yet
+    import mujoco
+    scn = {**WALK, "params": {**WALK["params"], "torque_delay_s": 0.004}}
+    su, c = _controller(scn)
+    r, q0 = c.robot, su.data.qpos.copy()
+    v0 = np.zeros(r.nv)
+    assert c.n_ahead == 2 and len(c.planned) == 0
+    q, v = c._state_ahead(q0, v0)
+    assert np.array_equal(q, q0) and np.array_equal(v, v0)           # nothing is on its way yet
+    a, b = np.zeros(r.nv), np.zeros(r.nv)
+    a[0], b[0], b[r.act_dofs[0]] = 2.0, -1.0, 30.0
+    c.planned.extend([a, b])
+    v0[0] = 0.5
+    q, v = c._state_ahead(q0, v0)
+    h = 0.002
+    assert v == pytest.approx(v0 + h * (a + b), abs=1e-15)
+    v1 = v0 + h * a
+    want = q0.copy()
+    mujoco.mj_integratePos(r.m, want, 0.5 * (v0 + v1), h)
+    mujoco.mj_integratePos(r.m, want, 0.5 * (v1 + v), h)
+    assert q == pytest.approx(want, abs=1e-15) and q[0] - q0[0] == pytest.approx(0.5 * 0.004 + 0.5 * 2.0 * h ** 2 + 2.0 * h * h - 0.5 * h ** 2, abs=1e-12)
+    # each control period adds its plan and drops the one whose torque has arrived
+    c.planned.clear()
+    for k in range(3):
+        c.act(_obs(su, 0.002 * k))
+    assert len(c.planned) == 2 and np.array_equal(c.planned[-1], c.last["res"]["qdd"])
+
+
+def test_without_a_delay_the_observation_is_planned_on_untouched_and_a_part_period_is_refused():
+    su, c = _controller()
+    q, v = su.data.qpos.copy(), su.data.qvel.copy()
+    c.act(_obs(su, 0.0))
+    q1, v1 = c._state_ahead(q, v)
+    assert q1 is q and v1 is v and len(c.planned) == 0
+    with pytest.raises(ValueError, match="torque_delay_s"):
+        _controller({**WALK, "params": {**WALK["params"], "torque_delay_s": 0.003}})
+
+
 def test_with_a_zero_command_the_walker_stays_out_and_the_torques_are_todays():
     su, a = _controller()
     _, b = _controller()

@@ -140,6 +140,12 @@ class Controller:
         self.held = {"body": False, "right": False, "left": False, "touchdown": -math.inf}   # _load_scale's latches
         self.ref = None
         self.calls = 0
+        # M3 session 2: the accelerations planned with the torques still on their way, when the torque takes effect torque_delay_s
+        # after the observation (a whole number of control periods; 0: none) (_state_ahead)
+        n_ahead = float(p.get("torque_delay_s", 0.0)) * self.rate_hz
+        if n_ahead < 0.0 or abs(n_ahead - round(n_ahead)) > 1e-6:
+            raise ValueError(f"wbc: torque_delay_s {p['torque_delay_s']} is not a whole number of control periods of {1.0 / self.rate_hz:g} s")
+        self.planned, self.n_ahead = [], int(round(n_ahead))
         self.toe_freed = 0                                        # control steps solved with a rolling foot's toe set free (_solve)
         self.solve_s = []
         self.act_s = []
@@ -635,7 +641,7 @@ class Controller:
         self.t = t
         if self.t0 is None:
             self.t0 = t
-        r.update(obs["qpos"], obs["qvel"])
+        r.update(*self._state_ahead(obs["qpos"], obs["qvel"]))
         if self.ref is None:
             self._references()
         ref = self.ref
@@ -1063,6 +1069,7 @@ class Controller:
                           min_load, max_load, fz_min_scale=fz_min_scale, passive_acc=self._passive_acc(),
                           mu_scale=mu_scale, reg_t=self._friction_reg())
         self.solve_s.append(time.perf_counter() - ts)
+        self.planned = [*self.planned, np.array(res["qdd"], dtype=float)][-self.n_ahead:] if self.n_ahead else []    # as long as the delay
         tau = np.clip(res["tau"][r.act_dofs], -self.tau_max, self.tau_max)
         tau = tau * self._load_scale(fz, support, res["f"])
         resid = {n: float(np.linalg.norm(J @ res["qdd"] - b)) for n, J, b, _ in tasks}   # the QP's task residuals
@@ -1075,6 +1082,21 @@ class Controller:
         self.calls += 1
         self.act_s.append(time.perf_counter() - t0)
         return tau
+
+    def _state_ahead(self, qpos, qvel) -> tuple:
+        """The state she will be in when the torque computed now takes effect (M3 session 2), torque_delay_s ahead of the observed
+        one: the observed state carried forward by the joint accelerations the QP planned with the torques still on their way
+        (self.planned, oldest first, one per control period; none before the first act() calls). With torque_delay_s 0 the
+        observation itself, untouched. The floor's forces and the clock stay the observed ones."""
+        if not self.n_ahead:
+            return qpos, qvel
+        r = self.robot
+        q, v = np.array(qpos, dtype=float), np.array(qvel, dtype=float)
+        for acc in self.planned:
+            v1 = v + acc * (1.0 / self.rate_hz)
+            r.mj.mj_integratePos(r.m, q, 0.5 * (v + v1), 1.0 / self.rate_hz)
+            v = v1
+        return q, v
 
     def _solve(self, Jc, tasks, foot_eq, *args, **kw) -> dict:
         """The QP's solution. Where it has none while a foot rolls on its ball, solved again with that foot's toe free to pitch (the
