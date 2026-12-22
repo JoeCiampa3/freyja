@@ -20,7 +20,7 @@ CONVENTIONS.md, so it works from any directory.
     fy gait <spec>                       walking joint loads from the Camargo dataset (sim/scenarios/gait/)
     fy gait replay <spec> --speed S [--subject ID] [--strides N]
                                          a stride for the sim pane (body mesh brief 1, T5): sim/gait/<id>/replay/, gitignored
-    fy view <scenario> [--set k=v] [--speed x] [--look]   watch a scenario live in the MuJoCo viewer; --look draws her as a person
+    fy view <scenario> [--set k=v] [--speed x] [--look [human|shapes]]   watch a scenario live in the MuJoCo viewer; --look draws her as a person or a mannequin
     fy look still|sheet|film|play        the human-looking figure (tools/look, memo 142): a picture, a review sheet, a video of a run or
                                          replay, or the live viewer; display only
     fy runs list|show|compare|digest|envelope   read run records; digest and envelope write sim/runs/*.md

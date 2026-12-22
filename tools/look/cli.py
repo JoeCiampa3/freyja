@@ -61,15 +61,17 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("play", help="watch live in MuJoCo's viewer (key 3 shows the primitive geoms)")
     p.add_argument("motion", nargs="?", metavar="FILE", help=".npz with t and qpos; without it she stands")
     p.add_argument("--speed", type=float, default=1.0)
+    for p in sub.choices.values():
+        p.add_argument("--figure", choices=("human", "shapes"), default="human", help="human: the clothed person; shapes: the jointed mannequin")
     return ap
 
 
-def play(motion, speed) -> int:
+def play(motion, speed, figure="human") -> int:
     import mujoco as mj
     import mujoco.viewer
 
     from . import film, model
-    m = model.display_model(detail=1)
+    m = model.display_model(detail=1, figure=figure)
     d = mj.MjData(m)
     t, q = film.load_motion(motion, m) if motion else ([0.0], [m.qpos0])
     start = time.perf_counter()
@@ -92,13 +94,13 @@ def main(argv=None, default_root=None) -> int:
     from . import film, model
     try:
         if a.command == "play":
-            return play(a.motion, a.speed)
+            return play(a.motion, a.speed, a.figure)
         if a.samples < 1:
             raise model.LookError("--samples must be at least 1")
         from PIL import Image
         Path(a.out).resolve().parent.mkdir(parents=True, exist_ok=True)
         size = a.size if a.command != "sheet" else (600, 750)
-        S = film.Studio(*size, detail=getattr(a, "detail", 2), samples=a.samples)
+        S = film.Studio(*size, samples=a.samples, spec=model.display_spec(getattr(a, "detail", 2), figure=a.figure))
         try:
             if a.command == "film":
                 t0 = time.time()
