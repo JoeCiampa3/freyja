@@ -1,0 +1,139 @@
+{
+ "body_weight_n": 637.01235,
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/contact_force.py",
+ "load_cells": {
+  "adc": "foot.ti-ads131m04",
+  "cell": "foot.te-fx29",
+  "cell_capacity_n": 1000,
+  "cell_overload_n": 2500.0,
+  "cells_per_foot": 4,
+  "centre_of_pressure": {
+   "across_mm": 0.6,
+   "along_mm": 1.140571,
+   "what": "the cells' hysteresis (root sum of squares) at the sole's corners, the foot carrying body weight"
+  },
+  "liftoff_after_stance": {
+   "passes_8n_rss": true,
+   "passes_8n_worst": false,
+   "per_cell_n": 3.822074,
+   "rss_n": 7.644148,
+   "what": "coming down from the stance load, each cell returns to zero within its hysteresis",
+   "worst_sum_n": 15.288296
+  },
+  "line_n": 31.850618,
+  "peak_foot_load_n": 955.518525,
+  "peak_per_cell_n": 477.759262,
+  "peak_within_cell_range": true,
+  "sum_noise_sigma_n": 0.036364,
+  "total_force_at_body_weight": {
+   "error_n": 15.139898,
+   "share_of_body_weight": 0.023767,
+   "what": "nonlinearity of two cells sharing body weight, and hysteresis"
+  },
+  "touchdown_after_swing_tare": {
+   "error_n": 0.036364,
+   "passes_8n": true,
+   "what": "the cells are zeroed while the foot is in the air, so only noise is left when it lands"
+  },
+  "without_tare": {
+   "passes_8n_rss": false,
+   "per_cell_n": 8.0,
+   "rss_n": 16.0,
+   "what": "zero repeatability of the full span, no zeroing in swing"
+  }
+ },
+ "motor_current": {
+  "joint_torque_from_line": {
+   "stand": {
+    "ankle_ie": {
+     "reference_peak_nm": 112.5,
+     "share_of_reference_peak": 0.0,
+     "torque_nm": 0.0
+    },
+    "ankle_pdflex": {
+     "reference_peak_nm": 181.5,
+     "share_of_reference_peak": 0.005797,
+     "torque_nm": 1.052074
+    },
+    "hip_aa": {
+     "reference_peak_nm": 122.5,
+     "share_of_reference_peak": 0.0,
+     "torque_nm": 0.0
+    },
+    "hip_fe": {
+     "reference_peak_nm": 138.5,
+     "share_of_reference_peak": 0.007596,
+     "torque_nm": 1.052074
+    },
+    "hip_ier": {
+     "reference_peak_nm": 57.0,
+     "share_of_reference_peak": 0.0,
+     "torque_nm": 0.0
+    },
+    "knee": {
+     "reference_peak_nm": 158.5,
+     "share_of_reference_peak": 0.006638,
+     "torque_nm": 1.052074
+    }
+   },
+   "step": {
+    "ankle_ie": {
+     "reference_peak_nm": 112.5,
+     "share_of_reference_peak": 0.0,
+     "torque_nm": 0.0
+    },
+    "ankle_pdflex": {
+     "reference_peak_nm": 181.5,
+     "share_of_reference_peak": 0.005797,
+     "torque_nm": 1.052074
+    },
+    "hip_aa": {
+     "reference_peak_nm": 122.5,
+     "share_of_reference_peak": 0.0,
+     "torque_nm": 0.0
+    },
+    "hip_fe": {
+     "reference_peak_nm": 138.5,
+     "share_of_reference_peak": 0.05129,
+     "torque_nm": 7.103692
+    },
+    "hip_ier": {
+     "reference_peak_nm": 57.0,
+     "share_of_reference_peak": 0.0,
+     "torque_nm": 0.0
+    },
+    "knee": {
+     "reference_peak_nm": 158.5,
+     "share_of_reference_peak": 0.025952,
+     "torque_nm": 4.113388
+    }
+   }
+  },
+  "line_n": 31.850618,
+  "note": "no sourced torque-from-current accuracy was found (data/sensors/drivers.yaml, the lit. entries are empty)"
+ },
+ "six_axis": {
+  "accuracy_full_scale_n": 24.0,
+  "capacity_n": 1200,
+  "liftoff_after_stance": {
+   "error_n": 19.11037,
+   "passes_8n": false,
+   "what": "the accuracy figure (no hysteresis figure was read) in proportion to the peak load"
+  },
+  "peak_foot_load_n": 955.518525,
+  "peak_within_range": true,
+  "sensor": "foot.bota-sensone-t15",
+  "touchdown_after_swing_tare": {
+   "error_n": 0.07,
+   "passes_8n": true,
+   "what": "zeroed in swing; the resolution stands in for the noise, which was not read"
+  }
+ },
+ "sole_half_length_m": 0.095048,
+ "sole_half_width_m": 0.05,
+ "thresholds": {
+  "force_sigma_n": 8.0,
+  "loaded_foot_n": 31.850618,
+  "touchdown_n": 50.0
+ }
+}

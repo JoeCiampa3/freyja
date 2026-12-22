@@ -1,0 +1,206 @@
+{
+ "bus_count": 5,
+ "frame_us": {
+  "classic_command": 135.0,
+  "classic_reply": 270.0,
+  "fd_command": 56.0,
+  "fd_reply": 71.36,
+  "fd_sensor": 71.36
+ },
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/bus_load.py",
+ "limit": 0.5,
+ "one_bus_for_everything": {
+  "can_fd_load": 1.46464,
+  "classic_can_load": 4.6575,
+  "drivers": 23
+ },
+ "rate_hz": 500,
+ "sets": {
+  "A1": {
+   "buses": {
+    "arm (each)": {
+     "can_fd_load": 0.25472,
+     "classic_can_load": 0.81,
+     "classic_passes": false,
+     "drivers": 4,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "leg (each)": {
+     "can_fd_load": 0.38208,
+     "classic_can_load": 1.215,
+     "classic_passes": false,
+     "drivers": 6,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "trunk": {
+     "can_fd_load": 0.19104,
+     "classic_can_load": 0.6075,
+     "classic_passes": false,
+     "drivers": 3,
+     "fd_passes": true,
+     "sensor_boards": 0
+    }
+   },
+   "passes_on_can_fd": true,
+   "passes_on_classic_can": false
+  },
+  "A2": {
+   "buses": {
+    "arm (each)": {
+     "can_fd_load": 0.25472,
+     "classic_can_load": 0.81,
+     "classic_passes": false,
+     "drivers": 4,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "leg (each)": {
+     "can_fd_load": 0.41776,
+     "classic_can_load": 1.35,
+     "classic_passes": false,
+     "drivers": 6,
+     "fd_passes": true,
+     "sensor_boards": 1
+    },
+    "trunk": {
+     "can_fd_load": 0.19104,
+     "classic_can_load": 0.6075,
+     "classic_passes": false,
+     "drivers": 3,
+     "fd_passes": true,
+     "sensor_boards": 0
+    }
+   },
+   "passes_on_can_fd": true,
+   "passes_on_classic_can": false
+  },
+  "A2b": {
+   "buses": {
+    "arm (each)": {
+     "can_fd_load": 0.25472,
+     "classic_can_load": 0.81,
+     "classic_passes": false,
+     "drivers": 4,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "leg (each)": {
+     "can_fd_load": 0.45344,
+     "classic_can_load": 1.485,
+     "classic_passes": false,
+     "drivers": 6,
+     "fd_passes": true,
+     "sensor_boards": 2
+    },
+    "trunk": {
+     "can_fd_load": 0.19104,
+     "classic_can_load": 0.6075,
+     "classic_passes": false,
+     "drivers": 3,
+     "fd_passes": true,
+     "sensor_boards": 0
+    }
+   },
+   "passes_on_can_fd": true,
+   "passes_on_classic_can": false
+  },
+  "A2c": {
+   "buses": {
+    "arm (each)": {
+     "can_fd_load": 0.25472,
+     "classic_can_load": 0.81,
+     "classic_passes": false,
+     "drivers": 4,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "leg (each)": {
+     "can_fd_load": 0.45344,
+     "classic_can_load": 1.485,
+     "classic_passes": false,
+     "drivers": 6,
+     "fd_passes": true,
+     "sensor_boards": 2
+    },
+    "trunk": {
+     "can_fd_load": 0.19104,
+     "classic_can_load": 0.6075,
+     "classic_passes": false,
+     "drivers": 3,
+     "fd_passes": true,
+     "sensor_boards": 0
+    }
+   },
+   "passes_on_can_fd": true,
+   "passes_on_classic_can": false
+  },
+  "A3": {
+   "buses": {
+    "arm (each)": {
+     "can_fd_load": 0.25472,
+     "classic_can_load": 0.81,
+     "classic_passes": false,
+     "drivers": 4,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "leg (each)": {
+     "can_fd_load": 0.41776,
+     "classic_can_load": 1.35,
+     "classic_passes": false,
+     "drivers": 6,
+     "fd_passes": true,
+     "sensor_boards": 1
+    },
+    "trunk": {
+     "can_fd_load": 0.19104,
+     "classic_can_load": 0.6075,
+     "classic_passes": false,
+     "drivers": 3,
+     "fd_passes": true,
+     "sensor_boards": 0
+    }
+   },
+   "passes_on_can_fd": true,
+   "passes_on_classic_can": false
+  },
+  "A4": {
+   "buses": {
+    "arm (each)": {
+     "can_fd_load": 0.25472,
+     "classic_can_load": 0.81,
+     "classic_passes": false,
+     "drivers": 4,
+     "fd_passes": true,
+     "sensor_boards": 0
+    },
+    "leg (each)": {
+     "can_fd_load": 0.45344,
+     "classic_can_load": 1.485,
+     "classic_passes": false,
+     "drivers": 6,
+     "fd_passes": true,
+     "sensor_boards": 2
+    },
+    "trunk": {
+     "can_fd_load": 0.19104,
+     "classic_can_load": 0.6075,
+     "classic_passes": false,
+     "drivers": 3,
+     "fd_passes": true,
+     "sensor_boards": 0
+    }
+   },
+   "passes_on_can_fd": true,
+   "passes_on_classic_can": false
+  }
+ },
+ "two_buses": {
+  "arms_trunk_can_fd_load": 0.70048,
+  "legs_can_fd_load": 0.83552,
+  "passes": false,
+  "what": "the computer's two controllers: both legs and feet on one, arms and trunk on the other"
+ }
+}

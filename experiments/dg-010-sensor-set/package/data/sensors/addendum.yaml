@@ -1,0 +1,40 @@
+# Read by Daedalus after the helpers' pass, to close gaps the scripts need. Same schema; ids differ from the helpers' entries.
+schema: sensor-candidates/1
+read_date: 2026-12-22
+entries:
+  - id: foot.te-fx29-100lbf
+    kind: load-cell
+    maker: TE Connectivity
+    part: FX29K0-100A-0100-L
+    measures: "compression force, one axis"
+    interface: [I2C]
+    max_rate_hz: null
+    mass_g: 6.0                    # carried over from foot.te-fx29 (the helpers' read)
+    dims_mm: [19.7, 19.7, 4.95]
+    shape: cylinder
+    supply: "3 VDC (RS listing of the 10 lbf sibling: 'Supply Voltage Range 3 VDC')"
+    figures:
+      capacity_n: {value: 444.8, unit: N, conditions: "100 lbf range", source: "https://uk.rs-online.com/web/p/strain-gauges/2074696", quote: "TE Connectivity FX29 Series Robust Load Cell, 0 lbf, Compression Measure, 45.3 kg", read: fetch-summary}
+      accuracy_pct_fs: {value: 1.0, unit: "% of full scale", conditions: "RS listing of the 10 lbf sibling FX29K0-100A-0010-L", source: "https://assets.rs-online.com/v1725045762/Datasheets/66b51278f97f388e248d37d01ef3646b.pdf", quote: "±1 % of FS", read: fetch-summary}
+      footprint_mm: {value: "19.70 x 4.95", unit: mm, conditions: "diameter by height, as a footprint", source: "https://www.te.com/content/dam/te-com/documents/sensors/global/Channel/fx29-ecard.pdf", quote: "Ø19.70 x 4.95mm", read: fetch-summary}
+      range_list: {value: "10 to 200 lbf", unit: lbf, conditions: "", source: "https://www.te.com/content/dam/te-com/documents/sensors/global/Channel/fx29-ecard.pdf", quote: "offer ranges from 10 – 200lbf", read: fetch-summary}
+    price: {value: 34.95, currency: GBP, qty: 1, seller: RS Components UK, source: "https://uk.rs-online.com/web/p/strain-gauges/2074696", read_date: 2026-12-22, stock: "29 unit(s) ready to ship", read: fetch-summary}
+    buyable_singly: true
+    notes: "The digital (14 bit I2C) 100 lbf part. The 200 lbf range exists (e-card) but no price was read for it. The RS page lists depth 5.45 mm against the e-card's 4.95 mm; the larger is used for fit."
+  - id: compute.nvidia-jetson-thor-can
+    kind: driver
+    maker: NVIDIA
+    part: Jetson Thor (module)
+    measures: "the computer's own CAN controllers"
+    interface: [CAN]
+    max_rate_hz: null
+    mass_g: null
+    dims_mm: null
+    shape: box
+    supply: null
+    figures:
+      can_controllers: {value: 2, unit: count, conditions: "Jetson Thor; the page does not name T5000", source: "https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/HR/ControllerAreaNetworkCan.html", quote: "Number of controllers | ... | 2", read: fetch-summary}
+      bus_bitrate_mbps: {value: 8, unit: Mbps, conditions: "data phase", source: "https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/HR/ControllerAreaNetworkCan.html", quote: "Jetson Thor can achieve up to 8 Mbps data bit rate", read: fetch-summary}
+    price: {value: null, currency: USD, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+    buyable_singly: unknown
+    notes: "Read from a stored copy of the page dated 2026-10-26. Two controllers against the five buses this goal's wiring plan counts."

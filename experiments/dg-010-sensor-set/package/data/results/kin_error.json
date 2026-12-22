@@ -1,0 +1,942 @@
+{
+ "assumptions": {
+  "backlash_deg": 0.15,
+  "driver_sample_hz": 10000.0,
+  "motor_encoder": "encoder.ams-as5047p",
+  "motor_encoder_noise_rms_deg": 0.068
+ },
+ "design": {
+  "accuracy_to_sigma": 0.5774,
+  "bus_load_limit": 0.5,
+  "control_rate_hz": 500,
+  "currency_to_usd": {
+   "CAD": 0.72,
+   "EUR": 1.08,
+   "GBP": 1.27,
+   "USD": 1.0,
+   "ZAR": 0.055
+  },
+  "gyro_bandwidth_hz": 100,
+  "peak_foot_load_bw": 1.5,
+  "single_support_s": 0.4
+ },
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/kin_error.py",
+ "omega_per_s": 3.225,
+ "poses": {
+  "single": {
+   "com_height_m": 0.955694,
+   "com_over_right_sole_m": [
+    -0.033757,
+    0.087637,
+    0.955694
+   ]
+  },
+  "stand": {
+   "com_height_m": 0.943059,
+   "com_over_right_sole_m": [
+    -0.064954,
+    0.087637,
+    0.943059
+   ]
+  },
+  "step": {
+   "com_height_m": 0.923471,
+   "com_over_right_sole_m": [
+    -0.254651,
+    0.087637,
+    0.923471
+   ]
+  }
+ },
+ "sensitivity_mm_per_0p1deg": {
+  "single": {
+   "ankle_ie_right": 1.554423,
+   "ankle_pdflex_right": 1.554424,
+   "hip_aa_right": 0.24399,
+   "hip_fe_right": 0.243991,
+   "hip_ier_right": 0.155154,
+   "knee_right": 0.862697,
+   "lsj_fe": 0.223965,
+   "lsj_lat": 0.223965
+  },
+  "stand": {
+   "ankle_ie_right": 1.532372,
+   "ankle_pdflex_right": 1.532373,
+   "hip_aa_right": 0.221939,
+   "hip_fe_right": 0.22194,
+   "hip_ier_right": 0.161991,
+   "knee_right": 0.840646,
+   "lsj_fe": 0.223965,
+   "lsj_lat": 0.223965
+  },
+  "step": {
+   "ankle_ie_right": 1.498184,
+   "ankle_pdflex_right": 1.498187,
+   "hip_aa_right": 0.2397,
+   "hip_fe_right": 0.226877,
+   "hip_ier_right": 0.151286,
+   "knee_right": 0.826311,
+   "lsj_fe": 0.223965,
+   "lsj_lat": 0.223965
+  }
+ },
+ "sets": {
+  "A1": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": null,
+    "gyro_noise_density_dps_rthz": null,
+    "part": "imu.ceva-bno085-adafruit-4754",
+    "roll_pitch_dynamic_deg": 2.5,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 0.15,
+     "from": "the gearbox's backlash only (catalog/actuators/cubemars-ake90-8-kv35.md, 9 arcmin); the angle at power-on is not known",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "the gearbox's backlash only (catalog/actuators/cubemars-ake90-8-kv35.md, 9 arcmin); the angle at power-on is not known",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "the gearbox's backlash only (catalog/actuators/cubemars-ake90-8-kv35.md, 9 arcmin); the angle at power-on is not known",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": null,
+     "from": "no sensor",
+     "passes_0p25deg": null,
+     "sigma_deg": null
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": null,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": null,
+      "capture_passes": null,
+      "capture_sigma_mm": null,
+      "com_3sigma_mm": 125.17406,
+      "com_passes": false,
+      "com_sigma_mm": 41.724687,
+      "velocity_sigma_mm_s": null
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.751684,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.917228,
+      "com_3sigma_mm": 4.720437,
+      "com_passes": true,
+      "com_sigma_mm": 1.573479,
+      "velocity_sigma_mm_s": 7.922206
+     },
+     "joints_without_a_sensor": [
+      "toe_left",
+      "toe_right"
+     ]
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": null,
+      "capture_passes": null,
+      "capture_sigma_mm": null,
+      "com_3sigma_mm": 123.521369,
+      "com_passes": false,
+      "com_sigma_mm": 41.17379,
+      "velocity_sigma_mm_s": null
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.602359,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.867453,
+      "com_3sigma_mm": 4.639895,
+      "com_passes": true,
+      "com_sigma_mm": 1.546632,
+      "velocity_sigma_mm_s": 7.787034
+     },
+     "joints_without_a_sensor": [
+      "toe_left",
+      "toe_right"
+     ]
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": null,
+      "capture_passes": null,
+      "capture_sigma_mm": null,
+      "com_3sigma_mm": 120.954868,
+      "com_passes": false,
+      "com_sigma_mm": 40.318289,
+      "velocity_sigma_mm_s": null
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.43034,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.810113,
+      "com_3sigma_mm": 4.547113,
+      "com_passes": true,
+      "com_sigma_mm": 1.515704,
+      "velocity_sigma_mm_s": 7.631319
+     },
+     "joints_without_a_sensor": [
+      "toe_left",
+      "toe_right"
+     ]
+    }
+   }
+  },
+  "A2": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": 6,
+    "gyro_noise_density_dps_rthz": 0.003,
+    "part": "imu.xsens-mti-3",
+    "roll_pitch_dynamic_deg": 0.8,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": 0.076953,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.825162,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.608387,
+      "com_3sigma_mm": 40.265332,
+      "com_passes": false,
+      "com_sigma_mm": 13.421777,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.763058,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.921019,
+      "com_3sigma_mm": 4.741492,
+      "com_passes": true,
+      "com_sigma_mm": 1.580497,
+      "velocity_sigma_mm_s": 7.922206
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.239464,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.746488,
+      "com_3sigma_mm": 4.74256,
+      "com_passes": true,
+      "com_sigma_mm": 1.580853,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "joints_without_a_sensor": []
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.307509,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.435836,
+      "com_3sigma_mm": 39.739584,
+      "com_passes": false,
+      "com_sigma_mm": 13.246528,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.61393,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.87131,
+      "com_3sigma_mm": 4.661314,
+      "com_passes": true,
+      "com_sigma_mm": 1.553771,
+      "velocity_sigma_mm_s": 7.787034
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.197469,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.73249,
+      "com_3sigma_mm": 4.662372,
+      "com_passes": true,
+      "com_sigma_mm": 1.554124,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "joints_without_a_sensor": []
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": 39.461734,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.153911,
+      "com_3sigma_mm": 38.911701,
+      "com_passes": false,
+      "com_sigma_mm": 12.970567,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.442147,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.814049,
+      "com_3sigma_mm": 4.568966,
+      "com_passes": true,
+      "com_sigma_mm": 1.522989,
+      "velocity_sigma_mm_s": 7.631319
+     },
+     "gyro": {
+      "capture_3sigma_mm": 7.999556,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.666519,
+      "com_3sigma_mm": 4.570001,
+      "com_passes": true,
+      "com_sigma_mm": 1.523334,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "joints_without_a_sensor": []
+    }
+   }
+  },
+  "A2b": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": 6,
+    "gyro_noise_density_dps_rthz": 0.003,
+    "part": "imu.xsens-mti-3",
+    "roll_pitch_dynamic_deg": 0.8,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": 0.076953,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.825162,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.608387,
+      "com_3sigma_mm": 40.265332,
+      "com_passes": false,
+      "com_sigma_mm": 13.421777,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.763058,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.921019,
+      "com_3sigma_mm": 4.741492,
+      "com_passes": true,
+      "com_sigma_mm": 1.580497,
+      "velocity_sigma_mm_s": 7.922206
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.239464,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.746488,
+      "com_3sigma_mm": 4.74256,
+      "com_passes": true,
+      "com_sigma_mm": 1.580853,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "joints_without_a_sensor": []
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.307509,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.435836,
+      "com_3sigma_mm": 39.739584,
+      "com_passes": false,
+      "com_sigma_mm": 13.246528,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.61393,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.87131,
+      "com_3sigma_mm": 4.661314,
+      "com_passes": true,
+      "com_sigma_mm": 1.553771,
+      "velocity_sigma_mm_s": 7.787034
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.197469,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.73249,
+      "com_3sigma_mm": 4.662372,
+      "com_passes": true,
+      "com_sigma_mm": 1.554124,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "joints_without_a_sensor": []
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": 39.461734,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.153911,
+      "com_3sigma_mm": 38.911701,
+      "com_passes": false,
+      "com_sigma_mm": 12.970567,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.442147,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.814049,
+      "com_3sigma_mm": 4.568966,
+      "com_passes": true,
+      "com_sigma_mm": 1.522989,
+      "velocity_sigma_mm_s": 7.631319
+     },
+     "gyro": {
+      "capture_3sigma_mm": 7.999556,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.666519,
+      "com_3sigma_mm": 4.570001,
+      "com_passes": true,
+      "com_sigma_mm": 1.523334,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "joints_without_a_sensor": []
+    }
+   }
+  },
+  "A2c": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": 6,
+    "gyro_noise_density_dps_rthz": 0.003,
+    "part": "imu.xsens-mti-3",
+    "roll_pitch_dynamic_deg": 0.8,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": 0.005084,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.822722,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.607574,
+      "com_3sigma_mm": 40.262858,
+      "com_passes": false,
+      "com_sigma_mm": 13.420953,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.751684,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.917228,
+      "com_3sigma_mm": 4.720437,
+      "com_passes": true,
+      "com_sigma_mm": 1.573479,
+      "velocity_sigma_mm_s": 7.922206
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.227365,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.742455,
+      "com_3sigma_mm": 4.72151,
+      "com_passes": true,
+      "com_sigma_mm": 1.573837,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "joints_without_a_sensor": []
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.305038,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.435013,
+      "com_3sigma_mm": 39.737077,
+      "com_passes": false,
+      "com_sigma_mm": 13.245692,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.602359,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.867453,
+      "com_3sigma_mm": 4.639895,
+      "com_passes": true,
+      "com_sigma_mm": 1.546632,
+      "velocity_sigma_mm_s": 7.787034
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.185309,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.728436,
+      "com_3sigma_mm": 4.640958,
+      "com_passes": true,
+      "com_sigma_mm": 1.546986,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "joints_without_a_sensor": []
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": 39.45921,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.15307,
+      "com_3sigma_mm": 38.909141,
+      "com_passes": false,
+      "com_sigma_mm": 12.969714,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.43034,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.810113,
+      "com_3sigma_mm": 4.547113,
+      "com_passes": true,
+      "com_sigma_mm": 1.515704,
+      "velocity_sigma_mm_s": 7.631319
+     },
+     "gyro": {
+      "capture_3sigma_mm": 7.987095,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.662365,
+      "com_3sigma_mm": 4.548152,
+      "com_passes": true,
+      "com_sigma_mm": 1.516051,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "joints_without_a_sensor": []
+    }
+   }
+  },
+  "A3": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": 6,
+    "gyro_noise_density_dps_rthz": 0.003,
+    "part": "imu.xsens-mti-3",
+    "roll_pitch_dynamic_deg": 0.8,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": 0.076953,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.825162,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.608387,
+      "com_3sigma_mm": 40.265332,
+      "com_passes": false,
+      "com_sigma_mm": 13.421777,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.763058,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.921019,
+      "com_3sigma_mm": 4.741492,
+      "com_passes": true,
+      "com_sigma_mm": 1.580497,
+      "velocity_sigma_mm_s": 7.922206
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.239464,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.746488,
+      "com_3sigma_mm": 4.74256,
+      "com_passes": true,
+      "com_sigma_mm": 1.580853,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "joints_without_a_sensor": []
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.307509,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.435836,
+      "com_3sigma_mm": 39.739584,
+      "com_passes": false,
+      "com_sigma_mm": 13.246528,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.61393,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.87131,
+      "com_3sigma_mm": 4.661314,
+      "com_passes": true,
+      "com_sigma_mm": 1.553771,
+      "velocity_sigma_mm_s": 7.787034
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.197469,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.73249,
+      "com_3sigma_mm": 4.662372,
+      "com_passes": true,
+      "com_sigma_mm": 1.554124,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "joints_without_a_sensor": []
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": 39.461734,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.153911,
+      "com_3sigma_mm": 38.911701,
+      "com_passes": false,
+      "com_sigma_mm": 12.970567,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.442147,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.814049,
+      "com_3sigma_mm": 4.568966,
+      "com_passes": true,
+      "com_sigma_mm": 1.522989,
+      "velocity_sigma_mm_s": 7.631319
+     },
+     "gyro": {
+      "capture_3sigma_mm": 7.999556,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.666519,
+      "com_3sigma_mm": 4.570001,
+      "com_passes": true,
+      "com_sigma_mm": 1.523334,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "joints_without_a_sensor": []
+    }
+   }
+  },
+  "A4": {
+   "imu_pelvis": {
+    "gyro_bias_instability_dph": 6,
+    "gyro_noise_density_dps_rthz": 0.003,
+    "part": "imu.xsens-mti-3",
+    "roll_pitch_dynamic_deg": 0.8,
+    "tilt_one_sigma_needed_for_com_deg": 0.101259
+   },
+   "joint_angle_sigma_deg": {
+    "arm": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    },
+    "leg": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "spine": {
+     "bound_deg": 0.15,
+     "from": "encoder.rls-aksim-2-mb029 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": true,
+     "sigma_deg": 0.08661
+    },
+    "toe": {
+     "bound_deg": 1.0,
+     "from": "encoder.magntek-mt6835 accuracy_deg as installed, uncalibrated",
+     "passes_0p25deg": false,
+     "sigma_deg": 0.5774
+    }
+   },
+   "joint_speed_sigma_dps": {
+    "arm": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "leg": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "spine": {
+     "band_limited": 0.436067,
+     "naive_difference_at_control_rate": 6.010408
+    },
+    "toe": {
+     "band_limited": 0.076953,
+     "naive_difference_at_control_rate": null
+    }
+   },
+   "poses": {
+    "single": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.825162,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.608387,
+      "com_3sigma_mm": 40.265332,
+      "com_passes": false,
+      "com_sigma_mm": 13.421777,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.763058,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.921019,
+      "com_3sigma_mm": 4.741492,
+      "com_passes": true,
+      "com_sigma_mm": 1.580497,
+      "velocity_sigma_mm_s": 7.922206
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.239464,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.746488,
+      "com_3sigma_mm": 4.74256,
+      "com_passes": true,
+      "com_sigma_mm": 1.580853,
+      "velocity_sigma_mm_s": 7.24305
+     },
+     "joints_without_a_sensor": []
+    },
+    "stand": {
+     "ahrs": {
+      "capture_3sigma_mm": 40.307509,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.435836,
+      "com_3sigma_mm": 39.739584,
+      "com_passes": false,
+      "com_sigma_mm": 13.246528,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.61393,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.87131,
+      "com_3sigma_mm": 4.661314,
+      "com_passes": true,
+      "com_sigma_mm": 1.553771,
+      "velocity_sigma_mm_s": 7.787034
+     },
+     "gyro": {
+      "capture_3sigma_mm": 8.197469,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.73249,
+      "com_3sigma_mm": 4.662372,
+      "com_passes": true,
+      "com_sigma_mm": 1.554124,
+      "velocity_sigma_mm_s": 7.248146
+     },
+     "joints_without_a_sensor": []
+    },
+    "step": {
+     "ahrs": {
+      "capture_3sigma_mm": 39.461734,
+      "capture_passes": false,
+      "capture_sigma_mm": 13.153911,
+      "com_3sigma_mm": 38.911701,
+      "com_passes": false,
+      "com_sigma_mm": 12.970567,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "flat": {
+      "capture_3sigma_mm": 8.442147,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.814049,
+      "com_3sigma_mm": 4.568966,
+      "com_passes": true,
+      "com_sigma_mm": 1.522989,
+      "velocity_sigma_mm_s": 7.631319
+     },
+     "gyro": {
+      "capture_3sigma_mm": 7.999556,
+      "capture_passes": true,
+      "capture_sigma_mm": 2.666519,
+      "com_3sigma_mm": 4.570001,
+      "com_passes": true,
+      "com_sigma_mm": 1.523334,
+      "velocity_sigma_mm_s": 7.058093
+     },
+     "joints_without_a_sensor": []
+    }
+   }
+  }
+ },
+ "thresholds": {
+  "capture_3sigma_mm": 15.0,
+  "com_3sigma_mm": 5.0,
+  "joint_angle_deg": 0.25
+ }
+}

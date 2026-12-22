@@ -1,0 +1,63 @@
+{
+ "com_error_mm_per_deg_of_sigma_on_every_joint": 17.857428,
+ "generated_by": "experiments/dg-010-sensor-set/package/scripts/sensitivity.py",
+ "imu_alone": {
+  "com_height_m": 0.943059,
+  "tilt_one_sigma_needed_deg": 0.101259
+ },
+ "largest_bound_that_passes_deg": {
+  "the bound is one sigma": 0.093332,
+  "the bound is three sigma": 0.279996,
+  "uniform (bound / sqrt 3), the scorer's reading": 0.161655
+ },
+ "mode": "flat",
+ "pose": "stand",
+ "share_of_variance_from_the_support_ankle": 0.736362,
+ "table": {
+  "after self-calibration": {
+   "bound_deg": 0.025,
+   "the bound is one sigma": {
+    "com_3sigma_mm": 1.339307,
+    "passes_5mm": true
+   },
+   "the bound is three sigma": {
+    "com_3sigma_mm": 0.446436,
+    "passes_5mm": true
+   },
+   "uniform (bound / sqrt 3), the scorer's reading": {
+    "com_3sigma_mm": 0.773249,
+    "passes_5mm": true
+   }
+  },
+  "as installed, worst-case fit": {
+   "bound_deg": 0.15,
+   "the bound is one sigma": {
+    "com_3sigma_mm": 8.035842,
+    "passes_5mm": false
+   },
+   "the bound is three sigma": {
+    "com_3sigma_mm": 2.678614,
+    "passes_5mm": true
+   },
+   "uniform (bound / sqrt 3), the scorer's reading": {
+    "com_3sigma_mm": 4.639496,
+    "passes_5mm": true
+   }
+  },
+  "before installation": {
+   "bound_deg": 0.05,
+   "the bound is one sigma": {
+    "com_3sigma_mm": 2.678614,
+    "passes_5mm": true
+   },
+   "the bound is three sigma": {
+    "com_3sigma_mm": 0.892871,
+    "passes_5mm": true
+   },
+   "uniform (bound / sqrt 3), the scorer's reading": {
+    "com_3sigma_mm": 1.546499,
+    "passes_5mm": true
+   }
+  }
+ }
+}
