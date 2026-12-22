@@ -7,7 +7,8 @@ jnt.spine.fe:
     recurrence: recurring
     continuous: true
     trials: data/trials/trunk_spine_fe_moves.npz
-    source: 'vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: payload bend 2 s and brisk bend 1 s, out and back; peak = 252.8 / 1.5'
+    source: 'vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: payload bend 2 s and brisk bend 1 s, out and back; peak = 252.8
+      / 1.5'
   - name: payload-bend-hold
     recurrence: recurring
     continuous: true
@@ -16,7 +17,8 @@ jnt.spine.fe:
       speed: 0.0
       note: leaning 90 deg, 1 kg in each hand, no friction credit
     rms_torque: 125.2
-    source: 'vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py; record 0049 D2: a hold is a continuous case, so its RMS is its value'
+    source: 'vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py; record 0049 D2: a hold is a continuous case, so its RMS is
+      its value'
   - name: back-bend
     recurrence: recurring
     continuous: true
@@ -25,7 +27,7 @@ jnt.spine.fe:
       speed: 1.27
       note: 'peak torque and peak speed put together: conservative'
     rms_torque: null
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
   - name: walk-hold
     recurrence: recurring
     continuous: true
@@ -34,12 +36,13 @@ jnt.spine.fe:
       speed: 0.0
       note: p95 stride peak at 1.4 m/s, spine locked
     rms_torque: null
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py. RMS not in the repo; it cannot exceed the peak, which is below the payload hold
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py. RMS not in the repo; it cannot exceed the peak, which is below
+      the payload hold
   - name: worst-friction
     recurrence: rare
     continuous: false
     trials: data/trials/trunk_spine_fe_bound.npz
-    source: 'vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: unfactored, mu 0.22 (178.5 N m); tail row only'
+    source: 'vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: unfactored, mu 0.22 (178.5 N m); tail row only'
 jnt.spine.lat:
   class: balance
   cases:
@@ -47,7 +50,8 @@ jnt.spine.lat:
     recurrence: recurring
     continuous: true
     trials: data/trials/trunk_spine_lat_moves.npz
-    source: 'vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: arm-out return, payload bend 2 s, brisk bend 1 s; peak = 178.8 / 1.5'
+    source: 'vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: arm-out return, payload bend 2 s, brisk bend 1 s; peak = 178.8
+      / 1.5'
   - name: arm-out-hold
     recurrence: recurring
     continuous: true
@@ -56,7 +60,7 @@ jnt.spine.lat:
       speed: 0.0
       note: 36.3 deg, one arm out with 1 kg
     rms_torque: 66.9
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
   - name: walk-hold
     recurrence: recurring
     continuous: true
@@ -65,12 +69,12 @@ jnt.spine.lat:
       speed: 0.0
       note: p95 stride peak at 1.4 m/s
     rms_torque: null
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py. RMS not in the repo; below the hold
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py. RMS not in the repo; below the hold
   - name: worst-friction
     recurrence: rare
     continuous: false
     trials: data/trials/trunk_spine_lat_bound.npz
-    source: 'vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: unfactored, mu 0.22 (135.9 N m); tail row only'
+    source: 'vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py: unfactored, mu 0.22 (135.9 N m); tail row only'
 jnt.spine.twist:
   class: balance
   cases:
@@ -82,7 +86,7 @@ jnt.spine.twist:
       speed: 0.0
       note: memo 137 rates the shaft on this combined corner; record 0049 calls corners a check, its own sizing number is 25.5
     rms_torque: 30.25
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
   - name: moves
     recurrence: recurring
     continuous: true
@@ -91,7 +95,7 @@ jnt.spine.twist:
       speed: 1.26
       note: 'largest move torque and largest speed put together: they never coincide (9.2 N m at peak speed)'
     rms_torque: null
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
   - name: walk-hold
     recurrence: recurring
     continuous: true
@@ -100,4 +104,4 @@ jnt.spine.twist:
       speed: 0.0
       note: memo 137 C8, an estimate with two terms left out
     rms_torque: null
-    source: vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py
+    source: vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py

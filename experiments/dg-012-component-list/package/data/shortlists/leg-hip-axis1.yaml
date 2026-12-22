@@ -75,12 +75,12 @@ options:
     - pelvis.hip1.driver
     - pelvis.hip1.rotor-encoder
   passes: true
-  fit_state: does-not-fit
+  fit_state: not-placed
   fit_source: vendor/dg-001-hip-arch/results/fit_packs.json#packs/hip~1ake90-8x2+ak80-64~1PC~1none~1turn-27/verified/slack_mm (45 mm ball, 4.06 mm to spare, the pelvis
-    motor against the ball) and .../rj55 (55 mm ball, -1.90 mm). That search holds no wheel, drum, rope or board
-  fit_miss: 'The joint wheel is 50.25 mm in radius and 35 mm wide (rim corner 53.3 mm from the joint centre). The earlier fit kept a ball of 45 mm with 4.1 mm to
-    spare, so 49.1 mm: the wheel is 1.2 mm over (4.2 mm at the corner). The same search misses by 1.9 mm at 55 mm, so a new placement might take the radius but not
-    surely the corner; nobody searched it. Axis 1 and axis 2 wheels also share the one joint centre'
+    motor against the ball) and .../rj55 (55 mm ball, -1.90 mm)
+  fit_note: 'The joint wheel is 50.25 mm in radius and 35 mm wide (rim corner 53.3 mm from the joint centre): 1.2 mm over the ball that is known to fit (4.2 mm at
+    the corner). The earlier search kept a ball of 45 mm radius free at the joint with 4.06 mm to spare, so 49.1 mm; that search had no wheel, drum, rope or board
+    in it, and a disc is not a ball. Undecided until a search holds the wheel itself; the axis 1 and axis 2 wheels also share the one joint centre'
   lever: '4 strands of 2.5 mm rope a side: wheel radius 41.9 mm, 56 mm wide (inside 49.1 mm on the radius); a rope maker''s word for a bend under 10 x the diameter;
     a sector instead of a disc; a smaller ratio (its load window starts at 3.05, where this rope gives a 45.8 mm wheel); or a mechanical slip clutch below the unit''s
     170 N m peak (no current limit is credited, adr-0019 D1(a))'
@@ -166,13 +166,17 @@ options:
     - pelvis.hip1x2.driver
     - pelvis.hip1x2.rotor-encoder
   passes: true
-  fit_state: does-not-fit
-  fit_miss: 'Loads close (0.7304), room does not: record 0010 D5(d) found it 4.4 mm short. The turn is +15 deg'
+  fit_state: not-placed
+  fit_source: vendor/dg-001-hip-arch/results/fit_packs.json#packs/hip~1ake90-8x3+ak80-64~1PPC~1none~1turn15/verified/slack_mm (-4.37 mm, the 45 mm ball against the
+    motor below the joint)
+  fit_note: 'Not shown to fit, and not shown not to: the best place two seeds found for the three motors is 4.4 mm short (record 0010 D5(d) says ''not shown to fit'').
+    It is the 45 mm ball that touches the motor below the joint, and the thigh''s skin is 4.1 mm short over the range; a best-found miss of a few millimetres is not
+    a bound, and no search used a smaller ball or a wheel. The turn is +15 deg. Its wheel is 43.5 mm in radius, inside the 45 mm ball (rim corner 46.7 mm)'
   lever: 'A smaller joint ball, or drop it: the single unit now closes'
   obtain: buy-single
-  note: 'Rope: 2 x 3 mm a side stands the unit''s 11.3 kN peak pull at 0.92; the single strand first listed did not (1.84). Its wheel is 43.5 mm in radius, inside
-    the 45 mm ball. Set counts are both sides (four units). Envelope row at 48 V (0.73); 2.93 at 43.2 V and past the motor''s top speed at 39 V (13S empty), provisional
-    until record 0028 sets the minimum bus voltage (adr-0009 D4).'
+  note: 'Rope: 2 x 3 mm a side stands the unit''s 11.3 kN peak pull at 0.92; the single strand first listed did not (1.84). Loads close (0.7304). Set counts are both
+    sides (four units). Envelope row at 48 V (0.73); 2.93 at 43.2 V and past the motor''s top speed at 39 V (13S empty), provisional until record 0028 sets the minimum
+    bus voltage (adr-0009 D4).'
   voltage_sensitivity:
     u_envelope_48v: 0.7304
     u_envelope_43p2v: 2.9275

@@ -622,197 +622,6 @@
   }
  },
  {
-  "answer_removes": "Choosing the arrangement turns each bone's range into one size.",
-  "blocked_rows": [
-   "foot.struct-frame",
-   "upper_arm.elbow-extension-stop",
-   "thorax.shoulder-overload-bypass"
-  ],
-  "cases": {
-   "largest of every row": {
-    "kg": 10.983,
-    "litres": 9.531,
-    "segments": {
-     "seg.abdomen": [
-      0.36,
-      0.264
-     ],
-     "seg.foot": [
-      0.473,
-      0.657
-     ],
-     "seg.forearm": [
-      0.307,
-      0.544
-     ],
-     "seg.pelvis": [
-      1.119,
-      1.229
-     ],
-     "seg.shank": [
-      1.09,
-      1.695
-     ],
-     "seg.thigh": [
-      4.748,
-      4.41
-     ],
-     "seg.thorax": [
-      0.45,
-      1.057
-     ],
-     "seg.upper_arm": [
-      0.984,
-      1.126
-     ]
-    }
-   },
-   "smallest of every row": {
-    "kg": 4.874,
-    "litres": 2.79,
-    "segments": {
-     "seg.abdomen": [
-      0.16,
-      0.099
-     ],
-     "seg.foot": [
-      0.335,
-      0.531
-     ],
-     "seg.forearm": [
-      0.197,
-      0.28
-     ],
-     "seg.pelvis": [
-      0.53,
-      0.454
-     ],
-     "seg.shank": [
-      0.528,
-      1.111
-     ],
-     "seg.thigh": [
-      0.62,
-      1.637
-     ],
-     "seg.thorax": [
-      0.279,
-      0.379
-     ],
-     "seg.upper_arm": [
-      0.141,
-      0.384
-     ]
-    }
-   }
-  },
-  "chest_pelvis_litres": 0.761,
-  "decision": "Bone arrangement: what each bone houses and is made of",
-  "key": "bones",
-  "live_cases": [
-   "largest of every row",
-   "smallest of every row"
-  ],
-  "note": "Smallest volume and smallest mass of a row can come from different arrangements, so this is an upper value of the spread.",
-  "rank": 4,
-  "row_ids": [
-   "abdomen.struct-waist-link",
-   "foot.struct-frame",
-   "forearm.bone",
-   "pelvis.main-bearing-hip-axis1",
-   "pelvis.struct-frame",
-   "shank.bone",
-   "shank.main-bearing-ankle",
-   "thigh.bone",
-   "thigh.main-bearing-hip-axis2",
-   "thigh.main-bearing-hip-rotation",
-   "thigh.main-bearing-knee",
-   "thorax.clavicle",
-   "thorax.main-bearing-shoulder-pitch",
-   "thorax.main-bearing-shoulder-roll",
-   "upper_arm.bone",
-   "upper_arm.main-bearing-elbow",
-   "upper_arm.main-bearing-shoulder-yaw"
-  ],
-  "rows_that_appear_or_change": 17,
-  "spread": {
-   "kg": 6.109,
-   "litres": 6.741,
-   "segments": {
-    "seg.abdomen": {
-     "kg": 0.166,
-     "litres": 0.2
-    },
-    "seg.foot": {
-     "kg": 0.126,
-     "litres": 0.138
-    },
-    "seg.forearm": {
-     "kg": 0.264,
-     "litres": 0.109
-    },
-    "seg.pelvis": {
-     "kg": 0.775,
-     "litres": 0.589
-    },
-    "seg.shank": {
-     "kg": 0.584,
-     "litres": 0.562
-    },
-    "seg.thigh": {
-     "kg": 2.773,
-     "litres": 4.128
-    },
-    "seg.thorax": {
-     "kg": 0.678,
-     "litres": 0.172
-    },
-    "seg.upper_arm": {
-     "kg": 0.742,
-     "litres": 0.843
-    }
-   }
-  },
-  "spread_live_cases_only": {
-   "kg": 6.109,
-   "litres": 6.741,
-   "segments": {
-    "seg.abdomen": {
-     "kg": 0.166,
-     "litres": 0.2
-    },
-    "seg.foot": {
-     "kg": 0.126,
-     "litres": 0.138
-    },
-    "seg.forearm": {
-     "kg": 0.264,
-     "litres": 0.109
-    },
-    "seg.pelvis": {
-     "kg": 0.775,
-     "litres": 0.589
-    },
-    "seg.shank": {
-     "kg": 0.584,
-     "litres": 0.562
-    },
-    "seg.thigh": {
-     "kg": 2.773,
-     "litres": 4.128
-    },
-    "seg.thorax": {
-     "kg": 0.678,
-     "litres": 0.172
-    },
-    "seg.upper_arm": {
-     "kg": 0.742,
-     "litres": 0.843
-    }
-   }
-  }
- },
- {
   "answer_removes": "The carrier board takes the 243 mm long developer kit off the table; capping the computer's power on top would save up to 0.26 l more of cooler.",
   "blocked_rows": [
    "abdomen.dcdc-24v",
@@ -849,7 +658,7 @@
    "developer kit as sold"
   ],
   "note": "",
-  "rank": 5,
+  "rank": 4,
   "row_ids": [
    "thorax.compute-cooling",
    "thorax.compute-devkit",
@@ -948,7 +757,7 @@
    "13 cells in series (702 Wh pack)"
   ],
   "note": "Litres and kilograms: driver boards of one reference set (smallest passing option per joint, chest-cable shoulder, rigid neck) and the pack. 12 cells: ODrive Pro swapped for the moteus x1 (56 x 56 x 10 mm, 25 A continuous; the hip's 21 A motor on it is not checked for heat), pack scaled 12/13.",
-  "rank": 6,
+  "rank": 5,
   "row_ids": [
    "abdomen.battery-700",
    "pelvis.fe-a-driver",
@@ -1210,7 +1019,7 @@
    "hiprot.ake90-cable3"
   ],
   "note": "",
-  "rank": 7,
+  "rank": 6,
   "row_ids": [
    "thigh.hiprot.driver",
    "thigh.hiprot.drum",
@@ -1252,6 +1061,421 @@
     "seg.thigh": {
      "kg": 0.0,
      "litres": 0.0
+    }
+   }
+  }
+ },
+ {
+  "answer_removes": "Choosing the arrangement turns each bone's range into one size.",
+  "blocked_rows": [
+   "foot.struct-frame",
+   "upper_arm.elbow-extension-stop",
+   "thorax.shoulder-overload-bypass"
+  ],
+  "cases": {
+   "largest of every bone": {
+    "kg": 6.297,
+    "litres": 4.222,
+    "segments": {
+     "seg.abdomen": [
+      0.25,
+      0.264
+     ],
+     "seg.foot": [
+      0.473,
+      0.657
+     ],
+     "seg.forearm": [
+      0.307,
+      0.544
+     ],
+     "seg.pelvis": [
+      0.439,
+      0.309
+     ],
+     "seg.shank": [
+      0.974,
+      1.431
+     ],
+     "seg.thigh": [
+      1.267,
+      2.306
+     ],
+     "seg.thorax": [
+      0.198,
+      0.213
+     ],
+     "seg.upper_arm": [
+      0.315,
+      0.572
+     ]
+    }
+   },
+   "smallest of every bone": {
+    "kg": 3.04,
+    "litres": 2.203,
+    "segments": {
+     "seg.abdomen": [
+      0.16,
+      0.131
+     ],
+     "seg.foot": [
+      0.335,
+      0.531
+     ],
+     "seg.forearm": [
+      0.197,
+      0.28
+     ],
+     "seg.pelvis": [
+      0.439,
+      0.19
+     ],
+     "seg.shank": [
+      0.477,
+      0.951
+     ],
+     "seg.thigh": [
+      0.316,
+      0.673
+     ],
+     "seg.thorax": [
+      0.198,
+      0.107
+     ],
+     "seg.upper_arm": [
+      0.081,
+      0.177
+     ]
+    }
+   }
+  },
+  "chest_pelvis_litres": 0.0,
+  "decision": "Bone arrangement: what each bone houses and is made of",
+  "key": "bones",
+  "left_out": {
+   "conditional": "dataset torque basis, 1 mm deflection, shortlisted motors' peak (0053 D5), stress concentration of 2, high fall moment at the elbow",
+   "with_conditional_entries": {
+    "kg": 5.697,
+    "litres": 3.514,
+    "segments": {
+     "seg.abdomen": {
+      "kg": 0.294,
+      "litres": 0.2
+     },
+     "seg.foot": {
+      "kg": 0.126,
+      "litres": 0.138
+     },
+     "seg.forearm": {
+      "kg": 0.264,
+      "litres": 0.109
+     },
+     "seg.pelvis": {
+      "kg": 0.284,
+      "litres": 0.193
+     },
+     "seg.shank": {
+      "kg": 0.48,
+      "litres": 0.498
+     },
+     "seg.thigh": {
+      "kg": 3.114,
+      "litres": 1.936
+     },
+     "seg.thorax": {
+      "kg": 0.342,
+      "litres": 0.0
+     },
+     "seg.upper_arm": {
+      "kg": 0.793,
+      "litres": 0.439
+     }
+    }
+   },
+   "with_wide_thin_tubes": {
+    "kg": 3.339,
+    "litres": 5.895,
+    "segments": {
+     "seg.abdomen": {
+      "kg": 0.166,
+      "litres": 0.2
+     },
+     "seg.foot": {
+      "kg": 0.126,
+      "litres": 0.138
+     },
+     "seg.forearm": {
+      "kg": 0.264,
+      "litres": 0.109
+     },
+     "seg.pelvis": {
+      "kg": 0.119,
+      "litres": 0.404
+     },
+     "seg.shank": {
+      "kg": 0.48,
+      "litres": 0.523
+     },
+     "seg.thigh": {
+      "kg": 1.673,
+      "litres": 3.789
+     },
+     "seg.thorax": {
+      "kg": 0.106,
+      "litres": 0.0
+     },
+     "seg.upper_arm": {
+      "kg": 0.404,
+      "litres": 0.732
+     }
+    }
+   }
+  },
+  "live_cases": [
+   "largest of every bone",
+   "smallest of every bone"
+  ],
+  "note": "Litres added to the segment, compact strength-limit sections and tubes round an actuator only. Smallest volume and smallest mass of a bone can come from different arrangements, so this is an upper value of the spread.",
+  "per_bone": {
+   "abdomen.struct-waist-link": {
+    "both_sides": false,
+    "entries": {
+     "cased": 0,
+     "compact": 3,
+     "conditional": 3,
+     "wide": 4
+    },
+    "largest": {
+     "assumes": "6061-T6, 50 mm across, 5.5 mm wall (compact: the smallest listed of its material)",
+     "litres": 0.25
+    },
+    "smallest": {
+     "assumes": "7075-T6, 40 mm across, 4.5 mm wall (compact: the smallest listed of its material)",
+     "litres": 0.16
+    },
+    "spread_kg": 0.133,
+    "spread_litres": 0.09
+   },
+   "foot.struct-frame": {
+    "both_sides": true,
+    "entries": {
+     "cased": 0,
+     "compact": 2,
+     "conditional": 0,
+     "wide": 0
+    },
+    "largest": {
+     "assumes": "6061-T6 ribs, 48 mm high",
+     "litres": 0.473
+    },
+    "smallest": {
+     "assumes": "7075-T6 ribs, 34 mm high at the ankle",
+     "litres": 0.335
+    },
+    "spread_kg": 0.126,
+    "spread_litres": 0.138
+   },
+   "forearm.bone": {
+    "both_sides": true,
+    "entries": {
+     "cased": 0,
+     "compact": 3,
+     "conditional": 1,
+     "wide": 0
+    },
+    "largest": {
+     "assumes": "(a) 6061-T6, two diameters: 28 mm x 6 mm to 230 mm down, then 22.5 x 3",
+     "litres": 0.307
+    },
+    "smallest": {
+     "assumes": "(a) 7075-T6 straight tube: 22 mm across, 4.5 mm wall; nothing inside",
+     "litres": 0.197
+    },
+    "spread_kg": 0.264,
+    "spread_litres": 0.109
+   },
+   "pelvis.struct-frame": {
+    "both_sides": false,
+    "entries": {
+     "cased": 0,
+     "compact": 2,
+     "conditional": 2,
+     "wide": 4
+    },
+    "largest": {
+     "assumes": "6061-T6 closed box 50 x 50 mm, 3.5 mm wall (compact: the smallest listed of its material)",
+     "litres": 0.439
+    },
+    "smallest": {
+     "assumes": "6061-T6 closed box 50 x 50 mm, 3.5 mm wall (compact: the smallest listed of its material)",
+     "litres": 0.439
+    },
+    "spread_kg": 0.119,
+    "spread_litres": 0.0
+   },
+   "shank.bone": {
+    "both_sides": true,
+    "entries": {
+     "cased": 2,
+     "compact": 2,
+     "conditional": 8,
+     "wide": 2
+    },
+    "largest": {
+     "assumes": "(b) CFRP 0/90 tube, smallest: 39 mm across, 11.5 mm wall; nothing inside; bonded ends not designed",
+     "litres": 0.974
+    },
+    "smallest": {
+     "assumes": "(c) 7075-T6 tube round three RO60 ankle kits: bore 70.5 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below",
+     "litres": 0.477
+    },
+    "spread_kg": 0.48,
+    "spread_litres": 0.498
+   },
+   "thigh.bone": {
+    "both_sides": true,
+    "entries": {
+     "cased": 4,
+     "compact": 3,
+     "conditional": 9,
+     "wide": 3
+    },
+    "largest": {
+     "assumes": "(b) CFRP 0/90 tube, smallest: 45 mm across, 10.5 mm wall; nothing inside; bonded ends not designed",
+     "litres": 1.267
+    },
+    "smallest": {
+     "assumes": "(c) 7075-T6 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below",
+     "litres": 0.316
+    },
+    "spread_kg": 1.633,
+    "spread_litres": 0.951
+   },
+   "thorax.clavicle": {
+    "both_sides": false,
+    "entries": {
+     "cased": 0,
+     "compact": 3,
+     "conditional": 1,
+     "wide": 0
+    },
+    "largest": {
+     "assumes": "(a) 6061-T6 strut at the full 26.72 mm: wall 3 mm, bore 20.72 mm for cables",
+     "litres": 0.198
+    },
+    "smallest": {
+     "assumes": "(a) 6061-T6 strut at the full 26.72 mm: wall 3 mm, bore 20.72 mm for cables",
+     "litres": 0.198
+    },
+    "spread_kg": 0.106,
+    "spread_litres": 0.0
+   },
+   "upper_arm.bone": {
+    "both_sides": true,
+    "entries": {
+     "cased": 6,
+     "compact": 3,
+     "conditional": 10,
+     "wide": 3
+    },
+    "largest": {
+     "assumes": "(a) 6061-T6 tube, smallest: 28 mm across, 6 mm wall; nothing inside",
+     "litres": 0.315
+    },
+    "smallest": {
+     "assumes": "(c) 7075-T6 tube round the maxon elbow screw unit: bore 32 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below",
+     "litres": 0.081
+    },
+    "spread_kg": 0.395,
+    "spread_litres": 0.234
+   }
+  },
+  "rank": 7,
+  "row_ids": [
+   "abdomen.struct-waist-link",
+   "foot.struct-frame",
+   "forearm.bone",
+   "pelvis.struct-frame",
+   "shank.bone",
+   "thigh.bone",
+   "thorax.clavicle",
+   "upper_arm.bone"
+  ],
+  "rows_that_appear_or_change": 8,
+  "spread": {
+   "kg": 3.257,
+   "litres": 2.02,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 0.133,
+     "litres": 0.09
+    },
+    "seg.foot": {
+     "kg": 0.126,
+     "litres": 0.138
+    },
+    "seg.forearm": {
+     "kg": 0.264,
+     "litres": 0.109
+    },
+    "seg.pelvis": {
+     "kg": 0.119,
+     "litres": 0.0
+    },
+    "seg.shank": {
+     "kg": 0.48,
+     "litres": 0.498
+    },
+    "seg.thigh": {
+     "kg": 1.633,
+     "litres": 0.951
+    },
+    "seg.thorax": {
+     "kg": 0.106,
+     "litres": 0.0
+    },
+    "seg.upper_arm": {
+     "kg": 0.395,
+     "litres": 0.234
+    }
+   }
+  },
+  "spread_live_cases_only": {
+   "kg": 3.257,
+   "litres": 2.02,
+   "segments": {
+    "seg.abdomen": {
+     "kg": 0.133,
+     "litres": 0.09
+    },
+    "seg.foot": {
+     "kg": 0.126,
+     "litres": 0.138
+    },
+    "seg.forearm": {
+     "kg": 0.264,
+     "litres": 0.109
+    },
+    "seg.pelvis": {
+     "kg": 0.119,
+     "litres": 0.0
+    },
+    "seg.shank": {
+     "kg": 0.48,
+     "litres": 0.498
+    },
+    "seg.thigh": {
+     "kg": 1.633,
+     "litres": 0.951
+    },
+    "seg.thorax": {
+     "kg": 0.106,
+     "litres": 0.0
+    },
+    "seg.upper_arm": {
+     "kg": 0.395,
+     "litres": 0.234
     }
    }
   }

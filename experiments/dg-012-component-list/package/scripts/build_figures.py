@@ -2,6 +2,7 @@
 installed) and the PNG is that same SVG drawn by headless Chrome; without Chrome only the SVGs are written, and the script says so.
 Run from the repo root: python experiments/dg-012-component-list/package/scripts/build_figures.py"""
 import glob
+import json
 import shutil
 import subprocess
 import tempfile
@@ -140,7 +141,9 @@ def margins():
     opts = b.load_options()
     known = {s for _, fs in JOINT for s in fs}
     groups = JOINT + sorted((d["joint"], [f[:-5]]) for f, d, _ in {f: (f, d, o) for f, d, o in opts}.values() if f[:-5] not in known)
-    rh, gh, x0, scale, top = 34, 50, 560, 330, 128
+    rh, gh, x0, scale, top = 34, 50, 560, 330, 160
+    volts = json.loads((b.PKG / "data/derived/voltage_sensitivity.json").read_text())
+    low = lambda x, y: v.x.append(f'<path d="M{x} {y} l9 16 h-18 z" fill="{INK}"/>')      # small triangle: over 1 at 43.2 V
     n = len(opts)
     v = Svg(1600, top + n * rh + len(groups) * gh + 60)
     xl = x0 + scale
@@ -152,7 +155,9 @@ def margins():
         v.rect(x, y, 30, 24, c, 4, line, 2)
         v.text(x + 40, y + 20, t, 22)
     v.text(30, 84, "Bar: the worst demand as a share of what the drive can give.", 22)
-    v.text(xl, 112, "limit, 1.0", 22, "bold", "middle")
+    v.text(xl, 146, "limit, 1.0", 22, "bold", "middle")
+    low(45, 98)
+    v.text(70, 114, "over 1 at a 43 V bus (torque at speed; the bars are drawn at 48 V)", 22)
     y = top
     for name, files in groups:
         v.text(30, y + 34, name, 25, "bold")
@@ -170,11 +175,12 @@ def margins():
             if u > 1.72:
                 v.x.append(f'<path d="M{x0 + w - 34} {y + rh} l14 {-rh} h9 l-14 {rh} z" fill="white"/>')
                 label = "past top speed" if u > 100 else label
-            v.text(x0 + 1.72 * scale + 18, y + 24, label, 20)
+            v.text(x0 + 1.72 * scale + 24, y + 24, label, 20)
+            if volts[o["id"]]["u_43p2v"] > 1: low(x0 + 1.72 * scale + 8, y + 8)
             v.text(1590, y + 24, {"fits-checked": "fits, checked", "not-placed": "not placed", "does-not-fit": "does not fit"}[o["fit_state"]], 20, anchor="end")
             y += rh
-    v.text(1590, 112, "room", 22, "bold", "end")
-    v.line(xl, 120, xl, y + 6, INK, 3, "9 6")
+    v.text(1590, 146, "room", 22, "bold", "end")
+    v.line(xl, 154, xl, y + 6, INK, 3, "9 6")
     v.text(30, y + 38, "The bar is about load only. Room: \"not placed\" means nobody has checked whether it fits.", 21)
     v.write("build_margins")
 

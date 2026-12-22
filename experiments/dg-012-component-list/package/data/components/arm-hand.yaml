@@ -7,7 +7,7 @@
   mass_kg: 0.146
   located_by: skeleton
   source: bodyplan/allowances.yaml#seg.hand/shell-skin
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   obtain: in-house
@@ -21,7 +21,7 @@
   mass_kg: 0.02
   located_by: free
   source: bodyplan/allowances.yaml#seg.hand/harness
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   obtain: in-house

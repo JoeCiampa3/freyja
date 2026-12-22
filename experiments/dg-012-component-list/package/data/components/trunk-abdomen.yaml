@@ -83,8 +83,8 @@
   depends_unreviewed:
   - memo139
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.abdomen (origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/data/sensors/imu.yaml#imu.xsens-mti-3 (memo 139)
+  source_kind: fetch-summary
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'

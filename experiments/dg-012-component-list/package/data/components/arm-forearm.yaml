@@ -7,7 +7,7 @@
   mass_kg: 0.216
   located_by: skeleton
   source: bodyplan/allowances.yaml#seg.forearm/shell-skin
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   obtain: in-house
@@ -21,7 +21,7 @@
   mass_kg: 0.05
   located_by: free
   source: bodyplan/allowances.yaml#seg.forearm/harness
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   depends_unreviewed: []
   obtain: in-house
@@ -34,8 +34,8 @@
   volume_l: 0.0015
   mass_kg: 0.003
   located_by: 'axis: jnt.wrist'
-  source: experiments/dg-010-sensor-set/package/sensor-list.md (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   depends_unreviewed:
   - memo139
@@ -49,8 +49,8 @@
   volume_l: 0.003
   mass_kg: 0.004
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-list.md (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   depends_unreviewed:
   - memo139

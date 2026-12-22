@@ -92,7 +92,7 @@ def worst_margin(o):
 def room(o):
     """The option's room state in words. `passes` in the shortlists is load only."""
     s = o["fit_state"]
-    return {"fits-checked": "fits, checked", "not-placed": "not placed", "does-not-fit": "does not fit"}[s] + (f": {o['fit_miss']}" if s == "does-not-fit" else "")
+    return {"fits-checked": "fits, checked", "not-placed": "not placed", "does-not-fit": "does not fit"}[s] + (f": {o['fit_miss']}" if s == "does-not-fit" else f": {o['fit_note']}" if o.get("fit_note") else "")
 
 
 def usable(o):

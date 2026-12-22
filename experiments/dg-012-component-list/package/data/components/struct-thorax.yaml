@@ -55,7 +55,7 @@
     volume_l: 0.0404
     mass_kg: 0.145
   located_by: 'axis: jnt.shoulder'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#shoulder-pitch/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#shoulder-pitch/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''
@@ -86,7 +86,7 @@
     volume_l: 0.0227
     mass_kg: 0.066
   located_by: 'axis: jnt.shoulder'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#shoulder-roll/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#shoulder-roll/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''

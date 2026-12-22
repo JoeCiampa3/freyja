@@ -66,11 +66,11 @@
   mass_kg: 0.8
   located_by: skeleton
   source: bodyplan/allowances.yaml#seg.thorax/breast-padding (Joe, 2026-11-28; zone data/skeleton/cage_cover.json)
-  source_kind: repo
-  status: settled
+  source_kind: estimate
+  status: estimated
   obtain: in-house
   in_harmonia: 'yes'
-  note: ''
+  note: Joe settled on 2026-11-28 that the breast is padding and holds no hardware; the 0.8 l and 0.8 kg are Harmonia's estimate (memo 107 lists them as one)
 - id: thorax.chest-fall-zone
   segment: seg.thorax
   part: Chest fall absorber, housed in the breast padding
@@ -79,7 +79,7 @@
   mass_kg: 0.4
   located_by: 'neighbour: thorax.breast-padding'
   source: bodyplan/allowances.yaml#seg.thorax/chest-fall-zone (adr-0044 D1, D6)
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   obtain: unknown
   in_harmonia: 'yes'
@@ -104,7 +104,7 @@
     mass_kg: 0.0
   located_by: skeleton
   source: bodyplan/placement.yaml#seg.thorax/back-fall-zone (29 mm = 540 J at 40 kN, docs/levers.md)
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'yes'
@@ -182,8 +182,8 @@
   depends_unreviewed: &id001
   - memo139
   located_by: 'neighbour: each joint'
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
@@ -196,8 +196,8 @@
   mass_kg: 0.004
   depends_unreviewed: *id001
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -509,8 +509,8 @@
   option_of: spine-twist.ake90-cable1.25
   depends_unreviewed: *id001
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'

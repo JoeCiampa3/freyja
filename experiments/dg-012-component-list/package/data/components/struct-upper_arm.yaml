@@ -40,6 +40,24 @@
   - assumes: 'CFRP 0/90 tube: 30 mm across, 6 mm wall: if the shortlisted motors are selected, 0053 D5'
     volume_l: 0.1805
     mass_kg: 0.1849
+  - assumes: '6061-T6 tube: 36 mm across, 8 mm wall: at a stress concentration of 2 (a hole, a bond or a sharp step at the worst place)'
+    volume_l: 0.26
+    mass_kg: 0.4853
+  - assumes: '7075-T6 tube: 28 mm across, 6 mm wall: at a stress concentration of 2 (a hole, a bond or a sharp step at the worst place)'
+    volume_l: 0.1573
+    mass_kg: 0.2976
+  - assumes: 'CFRP 0/90 tube: 33 mm across, 7.5 mm wall: at a stress concentration of 2 (a hole, a bond or a sharp step at the worst place)'
+    volume_l: 0.2185
+    mass_kg: 0.2455
+  - assumes: '6061-T6 tube: 30 mm across, 6.5 mm wall: at the high edge of the fall moment on the elbow bar (423 N m)'
+    volume_l: 0.1805
+    mass_kg: 0.3309
+  - assumes: '7075-T6 tube: 23 mm across, 5.5 mm wall: at the high edge of the fall moment on the elbow bar (423 N m)'
+    volume_l: 0.1061
+    mass_kg: 0.217
+  - assumes: 'CFRP 0/90 tube: 28 mm across, 6 mm wall: at the high edge of the fall moment on the elbow bar (423 N m)'
+    volume_l: 0.1573
+    mass_kg: 0.1695
   - assumes: '(c) 7075-T6 tube round the RI30 elbow screw unit: bore 38 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below'
     volume_l: 0.0475
     mass_kg: 0.1336
@@ -67,8 +85,10 @@
   option_of: ''
   obtain: in-house
   in_harmonia: 'no'
-  note: 'Governed by the 30 kN fall rating with 317 N m at the elbow stop. At the elbow''s 7 mm position bar the moment is 423 N m and this section is 20
-    % over. The yaw joint splits this member; the split is not modelled. The arm''s deflection at the wrist is 1.32 mm with this section and the 7075 two-diameter
+  note: 'Governed by the 30 kN fall rating with 317 N m at the elbow stop. At the high edge of the elbow''s 7 mm position bar the moment is 423 N m and
+    this section is at u 1.204 (7075; the 6061 one 1.211): it does not stand; 6061-T6 needs 30 x 6.5 mm, 0.33 kg; 7075-T6 needs 23 x 5.5 mm, 0.22 kg; CFRP
+    0/90 needs 28 x 6 mm, 0.17 kg. At Kt 2 it takes 36 x 8 mm and 0.49 kg (6061-T6), 28 x 6 mm and 0.30 kg (7075-T6), 33 x 7.5 mm and 0.25 kg (CFRP 0/90).
+    The yaw joint splits this member; the split is not modelled. The arm''s deflection at the wrist is 1.32 mm with this section and the 7075 two-diameter
     forearm, against the advisory 1 mm; the 1 mm entry is the humerus that brings it there with that forearm unchanged. Shortlisted motors past their ceiling:
     pitch 212 N m (pitch.ake90-bowden) against 64; roll 239 N m (roll.ake90-bowden) against 73; elbow 26 N m (elbow.ri30-screw) against 25.'
 - id: upper_arm.main-bearing-shoulder-yaw
@@ -92,7 +112,7 @@
     volume_l: 0.0404
     mass_kg: 0.145
   located_by: 'axis: jnt.shoulder'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#shoulder-yaw/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#shoulder-yaw/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''
@@ -122,7 +142,7 @@
     volume_l: 0.0227
     mass_kg: 0.066
   located_by: 'axis: jnt.elbow'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#elbow/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#elbow/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''

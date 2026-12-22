@@ -12,7 +12,7 @@
   mass_kg: 0.1
   located_by: skeleton
   source: bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'yes'
@@ -30,7 +30,7 @@
   mass_kg: 0.1
   located_by: skeleton
   source: bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'yes'
@@ -88,8 +88,8 @@
   depends_unreviewed: &id001
   - memo139
   located_by: 'neighbour: each joint'
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
@@ -103,8 +103,8 @@
   mass_kg: 0.0006
   depends_unreviewed: *id001
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/data/sensors/imu.yaml#imu.xsens-mti-3 (memo 139)
+  source_kind: fetch-summary
   status: estimated
   obtain: buy-single
   in_harmonia: volume-only
@@ -241,7 +241,7 @@
     mass_kg: 0.12
   depends_unreviewed: *id002
   located_by: 'neighbour: pelvis.spine-lat-sector'
-  source: 'estimate: MS20220-1 class, 1.755 in across, 500 lb (seller''s row read by dg-008); width and mass mine'
+  source: 'estimate: MS20220-1 class, 1.755 in across, 500 lb (vendor/dg-008-spine-drive/sources/parts.md P2); width and mass mine'
   source_kind: estimate
   status: estimated
   obtain: buy-single
@@ -263,7 +263,7 @@
   status: estimated
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Trantorque GT 25 mm, 390 N m, 45 x 47.6 mm, GBP 65.42 (RS page read by dg-008: sources/trunk-sources.md); mass is mine'
+  note: 'Trantorque GT 25 mm, 390 N m, 45 x 47.6 mm, GBP 65.42 (RS page read by dg-008: vendor/dg-008-spine-drive/sources/parts.md P6); mass is mine'
 - id: pelvis.fe-a-motor
   segment: seg.pelvis
   part: CubeMars RO100 KV55 lite frameless kit
@@ -438,8 +438,8 @@
   option_of: spine-fe.ake90-cable5
   depends_unreviewed: *id001
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -545,8 +545,8 @@
   option_of: spine-fe.2xake90-cable2.6
   depends_unreviewed: *id001
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'
@@ -816,8 +816,8 @@
   option_of: spine-lat.ake90-cable5
   depends_unreviewed: *id001
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   obtain: in-house
   in_harmonia: 'no'

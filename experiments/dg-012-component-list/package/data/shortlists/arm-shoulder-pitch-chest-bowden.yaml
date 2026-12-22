@@ -281,7 +281,7 @@ options:
     u_required_speed_43p2v: 0.8961
     u_required_speed_39v: 0.9926
   miss: envelope 1.5549 (55 % over); recurring_peak 1.4501 (45 % over); tail 1.1637 (16 % over); thermal 1.404 (40 % over)
-  lever: 'A sourced trajectory for the static-hold-1kg case: its RMS replaces the peak, and the row closes under 71 % of the peak; or a bounded duration and rest with a thermal
+  lever: 'A sourced trajectory for the static-hold-1kg case: its RMS replaces the peak, and the row closes under 71.2 % of the peak; or a bounded duration and rest with a thermal
     model in the catalog entry (adr-0009 D5(a) asks for both); or a larger motor'
   fit: fits, see fit_source
   obtain: buy-single

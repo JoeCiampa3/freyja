@@ -179,8 +179,8 @@
   volume_l: 0.002
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -373,8 +373,8 @@
   volume_l: 0.002
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -426,8 +426,8 @@
   volume_l: 0.003
   mass_kg: 0.012
   located_by: 'axis: jnt.ankle'
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -444,7 +444,7 @@
   mass_kg: 0.05
   located_by: free
   source: bodyplan/allowances.yaml#seg.shank/harness
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -460,7 +460,7 @@
   mass_kg: 0.571
   located_by: skeleton
   source: bodyplan/allowances.yaml#seg.shank/shell-skin
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []

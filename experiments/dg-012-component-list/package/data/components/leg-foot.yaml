@@ -50,8 +50,8 @@
   volume_l: 0.002
   mass_kg: 0.006
   located_by: 'neighbour: foot.struct-frame'
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/data/sensors/addendum.yaml#foot.te-fx29-100lbf (memo 139)
+  source_kind: fetch-summary
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -67,8 +67,8 @@
   volume_l: 0.003
   mass_kg: 0.004
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -84,7 +84,7 @@
   volume_l: 0.015
   mass_kg: 0.04
   located_by: 'neighbour: foot.load-cells'
-  source: experiments/dg-010-sensor-set/package/sensor-list.md (branch origin/claude/project-thread-gw7nuv); volume as aluminium
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there); volume as aluminium
   source_kind: estimate
   status: estimated
   blocker: ''
@@ -101,8 +101,8 @@
   volume_l: 0.002
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -119,7 +119,7 @@
   mass_kg: 0.02
   located_by: free
   source: bodyplan/allowances.yaml#seg.foot/harness
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -135,7 +135,7 @@
   mass_kg: 0.213
   located_by: skeleton
   source: bodyplan/allowances.yaml#seg.foot/shell-skin
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []

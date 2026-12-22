@@ -12,6 +12,8 @@ S = json.loads((PKG / "data/derived/trunk_sizes.json").read_text())
 SZ = "scripts/trunk_sizes.py -> data/derived/trunk_sizes.json#"
 NV = "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md"
 M7, M9 = ["memo137"], ["memo139"]
+S139 = "vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)"
+MTI3 = "vendor/dg-010-sensor-set/data/sensors/imu.yaml#imu.xsens-mti-3 (memo 139)"
 ROWS = {"seg.thorax": [], "seg.abdomen": [], "seg.pelvis": []}
 
 
@@ -38,10 +40,10 @@ row("thorax", "spine-column-block", "Spine column T1 to T9, vertebrae grown by t
     range=[dict(assumes="10 mm route allowance (Harmonia today)", volume_l=0.5435, mass_kg=0.0), dict(assumes="5 mm (lever; the whole thorax column 0.926 to 0.476 l, shared out in proportion)", volume_l=0.28, mass_kg=0.0)], note="Joe chose the skeleton column 2026-12-12 (memo 115). Mass is in thorax.frame")
 row("thorax", "spine-column-junction", "Spine column T10 to L1, vertebrae grown by the 10 mm route allowance", vol=0.3219, mass=0.0, src="data/skeleton/spine_column.json#/zones/junction/harmonia_l/thorax", kind="repo", status="settled", loc="skeleton", obtain="in-house", har="yes", note="as spine-column-block")
 row("thorax", "spine-column-lumbar", "Spine column, top of L2 above the TJC plane", vol=0.0609, mass=0.02, src="data/skeleton/spine_column.json#/zones/lumbar/harmonia_l/thorax", kind="repo", status="settled", loc="skeleton", obtain="in-house", har="yes")
-row("thorax", "breast-padding", "Breast padding, silicone; also the chest's fall stroke", vol=0.8, mass=0.8, src=A + "seg.thorax/breast-padding (Joe, 2026-11-28; zone data/skeleton/cage_cover.json)", kind="repo", status="settled", loc="skeleton", obtain="in-house", har="yes")
-row("thorax", "chest-fall-zone", "Chest fall absorber, housed in the breast padding", vol=0.0, mass=0.4, src=A + "seg.thorax/chest-fall-zone (adr-0044 D1, D6)", kind="repo", loc="neighbour: thorax.breast-padding", obtain="unknown", har="yes",
+row("thorax", "breast-padding", "Breast padding, silicone; also the chest's fall stroke", vol=0.8, mass=0.8, src=A + "seg.thorax/breast-padding (Joe, 2026-11-28; zone data/skeleton/cage_cover.json)", kind="estimate", loc="skeleton", obtain="in-house", har="yes", note="Joe settled on 2026-11-28 that the breast is padding and holds no hardware; the 0.8 l and 0.8 kg are Harmonia's estimate (memo 107 lists them as one)")
+row("thorax", "chest-fall-zone", "Chest fall absorber, housed in the breast padding", vol=0.0, mass=0.4, src=A + "seg.thorax/chest-fall-zone (adr-0044 D1, D6)", kind="estimate", loc="neighbour: thorax.breast-padding", obtain="unknown", har="yes",
     note="place settled (Joe, 2026-12-12: about 39 mm usable against 29 mm at 40 kN); the force cap is not set (adr-0044 D2), so the element and its mass are not")
-row("thorax", "back-fall-zone", "Back fall stroke: two pads over the shoulder blades, 103 x 100 x 29 mm each", shape=box(29, 103.4, 100), count=2, mass=0.2, src="bodyplan/placement.yaml#seg.thorax/back-fall-zone (29 mm = 540 J at 40 kN, docs/levers.md)", kind="repo",
+row("thorax", "back-fall-zone", "Back fall stroke: two pads over the shoulder blades, 103 x 100 x 29 mm each", shape=box(29, 103.4, 100), count=2, mass=0.2, src="bodyplan/placement.yaml#seg.thorax/back-fall-zone (29 mm = 540 J at 40 kN, docs/levers.md)", kind="estimate",
     loc="skeleton", obtain="in-house", har="yes", range=[dict(assumes="kept, both pads (0.60 l together)", volume_l=0.3, mass_kg=0.2), dict(assumes="the buttock zone takes backward falls (open lever)", volume_l=0.0, mass_kg=0.0)], note="the back zone holds only 0.28 l (levers.md)")
 row("thorax", "catch-rig-hardpoint", "Catch-rig mount in the back", vol=0.05, mass=0.1, src=A + "seg.thorax/catch-rig-hardpoint", kind="estimate", loc="free", obtain="in-house", har="yes",
     range=[dict(assumes="mount kept", volume_l=0.05, mass_kg=0.1), dict(assumes="external harness (memo 136: Joe, 12 December)", volume_l=0.0, mass_kg=0.0)], note="memo 136 decision 3 recommends zero and quotes Joe that the rig is an external harness; the allowances file still carries it. Joe's one-word answer closes the row")
@@ -49,9 +51,9 @@ row("thorax", "shell-skin", "Shell and skin outside the inner volume", vol=0.0, 
 h = S["harness"]["thorax"]
 row("thorax", "harness", "Cable harness", vol=h["volume_l"], mass=h["mass_kg"], src=SZ + "harness/thorax/volume_l", kind="estimate", obtain="in-house", har="yes", note=f"{h['runs']}; counted run by run with assumed lengths and 45 % fill. Harmonia carries 0.15 l and 0.3 kg")
 row("thorax", "comms-hub", "Two bus hubs (CAN FD, computer to buses)", shape=box(60, 40, 15), count=2, mass=0.03, src="estimate: a small four-channel CAN FD board with connectors; no board chosen", har="volume-only", note="Harmonia's comms-imu row is 0.05 l for hub and IMU together. Blocked on the bus choice: ODrive Pro speaks CAN FD, the CubeMars and maxon boards classic CAN at 1 Mbit/s")
-row("thorax", "joint-encoders", "Joint encoder, magnet and chip (MT6835): locked thoracic joint, 3", vol=0.0015, count=3, mass=0.003, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)", kind="repo", loc="neighbour: each joint", har="no", depends_unreviewed=M9,
+row("thorax", "joint-encoders", "Joint encoder, magnet and chip (MT6835): locked thoracic joint, 3", vol=0.0015, count=3, mass=0.003, src=S139, kind="estimate", loc="neighbour: each joint", har="no", depends_unreviewed=M9,
     note="memo 139 counts nine in the chest; the other six, at the shoulders, are thorax.shoulder-encoders. A board must be made or sourced; the chip was out of stock at the one seller read")
-row("thorax", "sensor-reader", "Reader board for the locked joints' chips, to be made", vol=0.003, mass=0.004, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.thorax (origin/claude/project-thread-gw7nuv)", kind="repo", obtain="in-house", depends_unreviewed=M9, note="its outline is memo 139's estimate")
+row("thorax", "sensor-reader", "Reader board for the locked joints' chips, to be made", vol=0.003, mass=0.004, src=S139, kind="estimate", obtain="in-house", depends_unreviewed=M9, note="its outline is memo 139's estimate")
 row("thorax", "imu", "Chest motion sensor (Xsens MTi-3 on a small carrier)", shape=box(25, 25, 8), mass=0.006, src="estimate: the carrier is not chosen, and it sets the size; the module alone is 12 x 12 mm (memo 139)", har="volume-only", depends_unreviewed=M9, note="memo 139's recommended set has motion sensors in the belly and pelvis and NONE in the chest; Harmonia's comms-imu row assumes one here. Drop this row if set R stands")
 # computer, two cases
 row("thorax", "compute-module", "Jetson T5000 on an Auvidea X242 carrier", shape=box(125, 104.6, 45), mass=0.6, src="https://www.cnx-software.com/2025/12/23/auvidea-x242-an-nvidia-jetson-thor-t5000-industrial-carrier-board-with-dual-10gbe-pcie-x16-csi-2-camera-support/", kind="fetch-summary", case=["compute-carrier"], har="stand-in",
@@ -70,7 +72,7 @@ row("abdomen", "lower-ribs", "Lower ribs and costal margin below the TJC plane",
 row("abdomen", "shell-skin", "Shell and skin outside the inner volume", vol=0.0, mass=0.4, src=A + "seg.abdomen/shell-skin", loc="skeleton", obtain="in-house", har="yes")
 h = S["harness"]["abdomen"]
 row("abdomen", "harness", "Cable harness", vol=h["volume_l"], mass=h["mass_kg"], src=SZ + "harness/abdomen/volume_l", kind="estimate", obtain="in-house", har="yes", note=f"{h['runs']}. Harmonia: 0.1 l, 0.2 kg")
-row("abdomen", "imu", "Motion sensor at L1 (Xsens MTi-3)", vol=0.000373, mass=0.0006, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.abdomen (origin/claude/project-thread-gw7nuv)", kind="repo", depends_unreviewed=M9, note="bare module; a carrier board adds about 5 ml (estimate)")
+row("abdomen", "imu", "Motion sensor at L1 (Xsens MTi-3)", vol=0.000373, mass=0.0006, src=MTI3, kind="fetch-summary", depends_unreviewed=M9, note="bare module; a carrier board adds about 5 ml (estimate)")
 for p, name in (("2P", "470"), ("3P", "700"), ("4P", "940")):
     b = S["battery"][p]; big = b["one_layer"]
     row("abdomen", f"battery-{name}", f"Battery 13S{p}, {b['cells']} Molicel P50B cells, {b['wh']} Wh", shape=box(*big["size"]), mass=b["mass_kg"], src=SZ + f"battery/{p}/one_layer/volume_l", kind="estimate", case=[f"battery-{name}"], obtain="buy-single", har="yes" if p == "3P" else "no",
@@ -90,14 +92,14 @@ row("abdomen", "bus-capacitor", "Precharge and bus capacitors at the distributio
 
 # ============================================================ pelvis
 h = S["harness"]["pelvis"]
-row("pelvis", "fall-zones-buttock", "Buttock fall pads", shape=box(29, 58.7, 58.7), count=2, mass=0.1, src="bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)", kind="repo", loc="skeleton", obtain="in-house", har="yes", note="29 mm stroke at 40 kN (lc.fall-buttock-backward); cap not set (adr-0044)")
-row("pelvis", "fall-zones-hip", "Hip side fall pads", shape=box(58.7, 29, 58.7), count=2, mass=0.1, src="bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)", kind="repo", loc="skeleton", obtain="in-house", har="yes", note="lc.fall-hip-lateral")
+row("pelvis", "fall-zones-buttock", "Buttock fall pads", shape=box(29, 58.7, 58.7), count=2, mass=0.1, src="bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)", kind="estimate", loc="skeleton", obtain="in-house", har="yes", note="29 mm stroke at 40 kN (lc.fall-buttock-backward); cap not set (adr-0044)")
+row("pelvis", "fall-zones-hip", "Hip side fall pads", shape=box(58.7, 29, 58.7), count=2, mass=0.1, src="bodyplan/placement.yaml#seg.pelvis/fall-zones (0.1 l a pad)", kind="estimate", loc="skeleton", obtain="in-house", har="yes", note="lc.fall-hip-lateral")
 row("pelvis", "shell-skin", "Shell and skin outside the inner volume", vol=0.0, mass=0.6, src=A + "seg.pelvis/shell-skin", loc="skeleton", obtain="in-house", har="yes")
 row("pelvis", "harness", "Cable harness", vol=h["volume_l"], mass=h["mass_kg"], src=SZ + "harness/pelvis/volume_l", kind="estimate", obtain="in-house", har="yes", note=f"{h['runs']}. Harmonia: 0.05 l and 0.1 kg, so a third of this count")
 row("pelvis", "comms-hub", "Bus hub (CAN FD)", shape=box(60, 40, 15), mass=0.03, src="estimate: as thorax.comms-hub", har="volume-only", note="Harmonia's comms-imu row: 0.05 l")
-row("pelvis", "joint-encoders", "Joint ring encoder (RLS AksIM-2, 29 mm ring): lumbosacral joint, 3", vol=0.003, count=3, mass=0.012, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)", kind="repo", loc="neighbour: each joint", depends_unreviewed=M9,
+row("pelvis", "joint-encoders", "Joint ring encoder (RLS AksIM-2, 29 mm ring): lumbosacral joint, 3", vol=0.003, count=3, mass=0.012, src=S139, kind="estimate", loc="neighbour: each joint", depends_unreviewed=M9,
     note="memo 139 counts nine in the pelvis; the other six, at the hips, are pelvis.hip-encoders. The lumbosacral three assume a single three-axis joint; the no-springs column has nine levels, so what they measure is open. USD 239 each; body size is memo 139's estimate")
-row("pelvis", "imu", "Pelvis motion sensor (Xsens MTi-3)", vol=0.000373, mass=0.0006, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml#seg.pelvis (origin/claude/project-thread-gw7nuv)", kind="repo", har="volume-only", depends_unreviewed=M9, note="bare module; a carrier adds about 5 ml (estimate)")
+row("pelvis", "imu", "Pelvis motion sensor (Xsens MTi-3)", vol=0.000373, mass=0.0006, src=MTI3, kind="fetch-summary", har="volume-only", depends_unreviewed=M9, note="bare module; a carrier adds about 5 ml (estimate)")
 # spine shaft hardware (memo 137), common to every bend option
 sp = S["spine"]; UP = "memo 137 claims "
 row("pelvis", "spine-fe-shaft", "Forward-back drive shaft, 25 x 16 mm hardened", shape=dict(type="tube", od=25, id=16, length=110), mass=sp["shaft"]["mass_kg"], src=SZ + "spine/shaft/volume_l", kind="derived", loc="axis: spine forward-back, 65 mm below L5/S1", har="volume-only", depends_unreviewed=M7, note=UP + "C9, C12. Stock Misumi SPJ25. Length is mine: 60 mm bearing gap, two bearings, hub. At 0.77 to 0.91 of its allowable stress at the rating")
@@ -107,9 +109,9 @@ row("pelvis", "spine-fe-bearings", "Forward-back shaft bearings, need 11.5 kN st
 row("pelvis", "spine-lat-shaft", "Side-bend drive shaft, 25 x 16 mm hardened", shape=dict(type="tube", od=25, id=16, length=110), mass=sp["shaft"]["mass_kg"], src=SZ + "spine/shaft/volume_l", kind="derived", loc="axis: spine side bend; 50 mm below and 70 forward, or 120 below and 20 forward with the drive on the shaft", har="volume-only", depends_unreviewed=M7, note=UP + "C11, C12")
 row("pelvis", "spine-lat-sector", "Side tendon sector, 33.35 mm, 12 mm wide", shape=cyl(sp["sector_lat"]["diameter"], 12), mass=sp["sector_lat"]["mass_kg"], src=SZ + "spine/sector_lat/volume_l", kind="estimate", loc="neighbour: pelvis.spine-lat-shaft", obtain="in-house", har="volume-only", depends_unreviewed=M7, note="two tendons a side (which memo 137 C13 and C23 ask for) would widen it to about 20 mm")
 row("pelvis", "spine-lat-bearings", "Side shaft bearings, need 8.0 kN static with a stage, 5.3 kN with the drive on the shaft", shape=dict(type="ring", od=52, id=25, width=15), count=2, mass=0.13, src="estimate: 25 x 52 x 15 mm (6205 envelope); rating not read from a maker", loc="neighbour: pelvis.spine-lat-shaft", har="volume-only", depends_unreviewed=M7, note=UP + "C12. 6906 (5.0 kN) misses 5.3 kN by 6 %")
-row("pelvis", "spine-lat-guides", "Side tendon guide pulleys, two a tendon", shape=cyl(44.6, 10), count=4, mass=0.03, src="estimate: MS20220-1 class, 1.755 in across, 500 lb (seller's row read by dg-008); width and mass mine", loc="neighbour: pelvis.spine-lat-sector", har="no", depends_unreviewed=M7,
+row("pelvis", "spine-lat-guides", "Side tendon guide pulleys, two a tendon", shape=cyl(44.6, 10), count=4, mass=0.03, src="estimate: MS20220-1 class, 1.755 in across, 500 lb (vendor/dg-008-spine-drive/sources/parts.md P2); width and mass mine", loc="neighbour: pelvis.spine-lat-sector", har="no", depends_unreviewed=M7,
     range=[dict(assumes="drive on the shaft: tendon turns 10.6 deg, 1.0 kN rated on a guide", volume_l=0.0156, mass_kg=0.03), dict(assumes="shaft 70 mm forward: 62 deg, 5.5 kN rated: MS20220-2 class, 3.005 in, 1680 lb", volume_l=0.0915, mass_kg=0.12)], note=UP + "C11: not designed and not placed")
-row("pelvis", "spine-hubs", "Keyless clamp hub on each bend shaft, 390 to 443 N m", shape=cyl(45, 47.6), count=2, mass=0.35, src="https://uk.rs-online.com/p/locking-bushes/7542570", kind="fetch-summary", loc="neighbour: the shafts", har="no", depends_unreviewed=M7, note="Trantorque GT 25 mm, 390 N m, 45 x 47.6 mm, GBP 65.42 (RS page read by dg-008: sources/trunk-sources.md); mass is mine")
+row("pelvis", "spine-hubs", "Keyless clamp hub on each bend shaft, 390 to 443 N m", shape=cyl(45, 47.6), count=2, mass=0.35, src="https://uk.rs-online.com/p/locking-bushes/7542570", kind="fetch-summary", loc="neighbour: the shafts", har="no", depends_unreviewed=M7, note="Trantorque GT 25 mm, 390 N m, 45 x 47.6 mm, GBP 65.42 (RS page read by dg-008: vendor/dg-008-spine-drive/sources/parts.md P6); mass is mine")
 row("thorax", "spine-twist-sector", "Twist sector, 50 mm radius, on the lower piece's front at T8/9", shape=cyl(sp["sector_twist_3"]["diameter"], sp["sector_twist_3"]["length"]), mass=sp["sector_twist_3"]["mass_kg"], src=SZ + "spine/sector_twist_3/volume_l", kind="estimate", loc="axis: spine twist, T8/9", obtain="in-house", har="volume-only", depends_unreviewed=M7, note=UP + "C22: clears the ribs by 10.8 mm; left and right hit rib 9. Collar and anchors not designed. Volume is the full disc. Width follows the cables a side that stand the motor's peak pull: three with the AK80-64 or AKE90-8, two with the AK60-39; the axial room was checked for a narrower sector only",
     range=[dict(assumes=f"{c_} cable{'s' if c_ > 1 else ''} a side, {sp[f'sector_twist_{c_}']['length']} mm wide{', as first listed: stands no motor here at its peak' if c_ == 1 else ''}", volume_l=sp[f"sector_twist_{c_}"]["volume_l"], mass_kg=sp[f"sector_twist_{c_}"]["mass_kg"]) for c_ in (1, 2, 3)])
 
@@ -130,7 +132,7 @@ def odrive(seg, oid, slug, n=1):
 
 def rotor(seg, oid, slug, n=1):
     """The leg helper's rotor sensor row, copied: the AKE90-8 has none."""
-    return row(seg, slug, "Rotor angle chip, magnet and board", vol=0.0015, count=n, mass=0.003, src="experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)", kind="repo", obtain="in-house",
+    return row(seg, slug, "Rotor angle chip, magnet and board", vol=0.0015, count=n, mass=0.003, src=S139 + " (the MT6835 joint part, reused on the rotor)", kind="estimate", obtain="in-house",
                option_of=oid, depends_unreviewed=M9, note="The unit has none. The ODrive's on-board chip only serves if the board sits on the rotor axis")
 
 
@@ -221,7 +223,7 @@ def main():
     for s, rs in ROWS.items(): dump(PKG / f"data/components/trunk-{s[4:]}.yaml", rs, H)
     for stem, joint, key, opts in (("trunk-spine-fe", "spine forward-back shaft", "jnt.spine.fe", fe), ("trunk-spine-lat", "spine side-bend shaft", "jnt.spine.lat", lat), ("trunk-spine-twist", "spine twist, T8/9", "jnt.spine.twist", tw)):
         d = dict(joint=key, segment_hosts=["seg.thorax"] if key.endswith("twist") else ["seg.pelvis"],
-                 load_basis=dict(record="decisions/0049-spine-load-basis.md (accepted); shaft mapping: memo 137, draft 0057 (proposed, unreviewed, origin/claude/project-thread-he1d85)", rows=f"data/load_basis/trunk.yaml#{key}",
+                 load_basis=dict(record="decisions/0049-spine-load-basis.md (accepted); shaft mapping: memo 137, draft 0057 (proposed, unreviewed, vendor/dg-008-spine-drive)", rows=f"data/load_basis/trunk.yaml#{key}",
                                  note=f"{joint}. 1.4 m/s only (0050). Demand is memo 137's rated torque / 1.5; margins.py puts the 1.5 back, once. depends_unreviewed: [memo137]"), depends_unreviewed=M7, concept="", options=opts)
         p = PKG / f"data/shortlists/{stem}.yaml"
         dump(p, d, H)

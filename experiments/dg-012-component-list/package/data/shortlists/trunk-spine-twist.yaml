@@ -3,7 +3,7 @@ joint: jnt.spine.twist
 segment_hosts:
 - seg.thorax
 load_basis:
-  record: 'decisions/0049-spine-load-basis.md (accepted); shaft mapping: memo 137, draft 0057 (proposed, unreviewed, origin/claude/project-thread-he1d85)'
+  record: 'decisions/0049-spine-load-basis.md (accepted); shaft mapping: memo 137, draft 0057 (proposed, unreviewed, vendor/dg-008-spine-drive)'
   rows: data/load_basis/trunk.yaml#jnt.spine.twist
   note: 'spine twist, T8/9. 1.4 m/s only (0050). Demand is memo 137''s rated torque / 1.5; margins.py puts the 1.5 back, once. depends_unreviewed: [memo137]'
 depends_unreviewed:

@@ -201,21 +201,33 @@ def main():
     k.decide("ankle", "Ankle: three motor kits or four", cases, {c for c in cases if "one board per kit" in c}, [i for o in os for i in ids(k.option_rows(o["id"]))], ["foot.heel-pin", "shank.harness"],
              "Three kits drop one motor and one board a leg; they still pass. Whether kits can share a board is a question for the maker, not for Joe.")
 
-    # 10 bones: the range entries of the structure helper's rows
-    bones = [r for r in k.rows if r["_file"].startswith("struct-") and r.get("range")]
-    if bones:
+    # 10 bones: litres a bone ADDS to its segment. A tube with nothing inside, arrangements (a) and (b), adds its whole outside volume; a tube round an
+    # actuator, (c), adds its wall (and any thinner tube below it), because the actuator is counted in its own row. Only the compact section of each
+    # material at its strength limit and the (c) entries are compared. Wide thin tubes and entries that hold under a stated condition are left out
+    # and reported on their own. Bearings are not bones: which bearing is taken is not this answer.
+    BONES = ["thigh.bone", "shank.bone", "upper_arm.bone", "forearm.bone", "thorax.clavicle", "pelvis.struct-frame", "abdomen.struct-waist-link", "foot.struct-frame"]
+    COND = ("dataset torque basis", "advisory 1 mm", "0053 D5", "stress concentration of 2", "high edge of the fall moment")
+    kind = lambda a: "conditional" if any(w in a for w in COND) else "cased" if a.startswith("(c)") else "wide" if "lightest" in a or "(wide)" in a else "compact"
+    bones, per_bone = [R[i] for i in BONES], {}
+
+    def bone_cases(keep):
         lo_, hi = {}, {}
         for r in bones:
-            # arrangements at the ceilings only: not the smaller torque basis, the advisory 1 mm or a shortlisted motor's peak (labelled conditions)
-            t = [x for x in b.range_totals(r) if not any(w in x[0] for w in ("dataset torque basis", "advisory 1 mm", "0053 D5"))]
+            t = [x for x in b.range_totals(r) if kind(x[0]) in keep and "NO SECTION" not in x[0]]
             n = sides(r["segment"])
             lo_ = add(lo_, {r["segment"]: (n * min(x[1] for x in t), n * min(x[2] for x in t))})
             hi = add(hi, {r["segment"]: (n * max(x[1] for x in t), n * max(x[2] for x in t))})
-        k.decide("bones", "Bone arrangement: what each bone houses and is made of", {"smallest of every row": lo_, "largest of every row": hi}, None, ids(bones),
-                 ["foot.struct-frame", "upper_arm.elbow-extension-stop", "thorax.shoulder-overload-bypass"],
-                 "Choosing the arrangement turns each bone's range into one size.", "Smallest volume and smallest mass of a row can come from different arrangements, so this is an upper value of the spread.")
-    else:
-        k.out.append(dict(key="bones", decision="Bone arrangement: what each bone houses and is made of", waiting="no struct-*.yaml rows with a range yet"))
+        return {"smallest of every bone": lo_, "largest of every bone": hi}
+    for r in bones:
+        t, n = [x for x in b.range_totals(r) if kind(x[0]) in ("compact", "cased")], sides(r["segment"])
+        lo_, hi = min(t, key=lambda x: x[1]), max(t, key=lambda x: x[1])
+        per_bone[r["id"]] = dict(both_sides=n == 2, smallest=dict(litres=round(n * lo_[1], 3), assumes=lo_[0]), largest=dict(litres=round(n * hi[1], 3), assumes=hi[0]), spread_litres=round(n * (hi[1] - lo_[1]), 3),
+                                 spread_kg=round(n * (max(x[2] for x in t) - min(x[2] for x in t)), 3), entries={q: sum(kind(x[0]) == q for x in b.range_totals(r)) for q in ("compact", "cased", "wide", "conditional")})
+    k.decide("bones", "Bone arrangement: what each bone houses and is made of", bone_cases(("compact", "cased")), None, BONES,
+             ["foot.struct-frame", "upper_arm.elbow-extension-stop", "thorax.shoulder-overload-bypass"],
+             "Choosing the arrangement turns each bone's range into one size.", "Litres added to the segment, compact strength-limit sections and tubes round an actuator only. Smallest volume and smallest mass of a bone can come from different arrangements, so this is an upper value of the spread.")
+    wide_, cond_ = spread(bone_cases(("compact", "cased", "wide"))), spread(bone_cases(("compact", "cased", "conditional")))
+    k.out[-1].update(per_bone=per_bone, left_out=dict(with_wide_thin_tubes=wide_, with_conditional_entries=cond_, conditional="dataset torque basis, 1 mm deflection, shortlisted motors' peak (0053 D5), stress concentration of 2, high fall moment at the elbow"))
 
     # 11 bus voltage
     v = driver_votes(k)
@@ -268,6 +280,10 @@ def main():
         L.append(f"| {d['rank']} | {d['decision']} | {f(d['chest_pelvis_litres'])} | {f(s['litres'])} | {f(s['kg'])} | {lt} | {where} | {d['rows_that_appear_or_change']} | "
                  f"{', '.join(f'`{i}`' for i in d['blocked_rows'])} |")
     L += [""] + [f"{d['rank']}. **{d['decision']}.** {d['answer_removes']}" for d in done]
+    lo = next(d for d in done if d["key"] == "bones")["left_out"]
+    trunk = lambda s: sum(s["segments"].get(g, {}).get("litres", 0) for g in ("seg.thorax", "seg.pelvis"))
+    L += ["", "Bones, left out of the line above. " + " ".join(f"With {n} counted in, the spread would be {f(s['litres'])} l and {f(s['kg'])} kg ({f(trunk(s))} l of it in the chest and pelvis)." for n, s in
+          (("the wide thin tubes", lo["with_wide_thin_tubes"]), ("the conditional sections (smaller torque basis, 1 mm of bending, the shortlisted motors' peak, a stress concentration of 2, the high fall moment at the elbow)", lo["with_conditional_entries"])))]
     for d in wait: L += ["", f"Not computed: {d['decision'].lower()} ({d['waiting']})."]
     (b.PKG / "decision-value.md").write_text("\n".join(L) + "\n")
     print(f"decision-value.md: {len(done)} decisions, {len(wait)} waiting")

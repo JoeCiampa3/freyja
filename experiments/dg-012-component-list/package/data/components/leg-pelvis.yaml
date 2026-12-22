@@ -69,8 +69,8 @@
   obtain: in-house
   in_harmonia: volume-only
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 50.2 mm and its rim corner is 53.3 mm from the joint centre. Harmonia
-    carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+    free at the joint, with 4.1 mm to spare, and found no place for a 55 mm one (1.9 mm short); no search has held a wheel. This wheel's radius is 50.2 mm and its
+    rim corner is 53.3 mm from the joint centre. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1.rope
   segment: seg.pelvis
   part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
@@ -154,8 +154,8 @@
   volume_l: 0.002
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -234,8 +234,8 @@
   obtain: in-house
   in_harmonia: volume-only
   note: A full disc is listed; a sector covering the travel would do on axes 1 and 2. Mass at 45 % fill [est.]. Not placed. The earlier fit kept a ball of 45 mm RADIUS
-    free at the joint, with 4.1 mm to spare, and was 1.9 mm short at 55 mm; this wheel's radius is 43.5 mm and its rim corner is 46.7 mm from the joint centre. Harmonia
-    carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
+    free at the joint, with 4.1 mm to spare, and found no place for a 55 mm one (1.9 mm short); no search has held a wheel. This wheel's radius is 43.5 mm and its
+    rim corner is 46.7 mm from the joint centre. Harmonia carries it only inside its 0.6 l, 0.6 kg `cable-stages` lump (bodyplan/splits/jnt.hip.yaml)
 - id: pelvis.hip1x2.rope
   segment: seg.pelvis
   part: Rope pair, 2 strands a side, Marlow D12 DM20 3 mm
@@ -319,8 +319,8 @@
   volume_l: 0.002
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:
@@ -337,7 +337,7 @@
   mass_kg: 0.0
   located_by: 'axis: jnt.hip'
   source: bodyplan/splits/jnt.hip.yaml#hosts/seg.pelvis/joint-spheres
-  source_kind: repo
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed: []
@@ -353,8 +353,8 @@
   volume_l: 0.003
   mass_kg: 0.012
   located_by: 'axis: jnt.hip'
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   blocker: ''
   depends_unreviewed:

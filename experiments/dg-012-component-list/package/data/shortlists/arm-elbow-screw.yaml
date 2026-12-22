@@ -80,7 +80,7 @@ options:
     script: scripts/margins.py
     derived: data/derived/voltage_sensitivity.json#elbow.ri30-screw
   miss: thermal 1.1418 (14 % over)
-  lever: 'A sourced trajectory for the swing case: its RMS replaces the peak, and the row closes under 88 % of the peak; or a bounded duration and rest with a thermal model
+  lever: 'A sourced trajectory for the swing case: its RMS replaces the peak, and the row closes under 87.6 % of the peak; or a bounded duration and rest with a thermal model
     in the catalog entry (adr-0009 D5(a) asks for both); or a larger motor'
   fit: 'Does not fit below the RI30 yaw unit: 112.8 mm long against 80.0 mm of measured room (20 mm across, off axis, from 140.0 mm below the shoulder), 32.8 mm over; 20.3
     mm over even on a straight line to the elbow.'

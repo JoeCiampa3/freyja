@@ -137,8 +137,9 @@ options:
     - thigh.hiprotple.mount
   passes: true
   fit_state: does-not-fit
-  fit_miss: 'Too long: 177 mm in line, against about 127 mm between the hip joint ball (45 mm down) and the knee motor''s top (172 mm down): 50 mm over. 3.75 kg with
-    driver'
+  fit_source: vendor/dg-002-knee/out/a4_lever.json#motors/cubemars-ri85-ph-kv85-welded/reference_D/motor_fit/top_station_mm
+  fit_miss: 'Too long: 177 mm in line, and the knee motor''s housing starts 172 mm below the hip centre where the knee search placed it. That is 5 mm over even with
+    nothing at all at the hip joint, and 50 mm over below the 45 mm ball. The miss rests on that place for the knee motor, not on the ball. 3.75 kg with driver'
   lever: A short in-house planetary, or the knee motor lower
   obtain: unknown
   note: Torque rows close with a stock box. Envelope row at 48 V (0.49); past the motor's top speed at 43.2 V and past the motor's top speed at 39 V (13S empty),
@@ -217,7 +218,9 @@ options:
     - thigh.hiprotak10.mount
   passes: true
   fit_state: does-not-fit
-  fit_miss: The 6:1 wheel is 150 mm across against 130 mm of room, 20 mm over
+  fit_source: 'data/envelope/thigh_R_sections.csv (cheb_r_t5_mm: the largest circle inside a 5 mm shell)'
+  fit_miss: The 6:1 wheel is 150 mm across. The thigh's measured section takes a circle that wide only down to 58 mm below the hip centre, where the hip joint and
+    the unit below it are; at 80 mm, where record 0010 D3(a) starts the rotation unit, it is 138 mm (12 over), and at 110 mm 130 mm (20 over)
   lever: A two-step stage, or a rope that takes a tighter bend than 10 x its diameter
   obtain: buy-single
   note: 'Rope: 2 x 2.5 mm a side stands the unit''s 4.2 kN peak pull at 0.52; the single strand first listed did not (1.03). Loads close only from 5.7 to 6.0:1 on

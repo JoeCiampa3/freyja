@@ -46,6 +46,15 @@
   - assumes: 'CFRP 0/90 tube: 60 mm across, 15 mm wall: if the shortlisted motors are selected, 0053 D5'
     volume_l: 1.1264
     mass_kg: 1.3517
+  - assumes: '6061-T6 tube: 55 mm across, 13.5 mm wall: at a stress concentration of 2 (a hole, a bond or a sharp step at the worst place)'
+    volume_l: 0.9465
+    mass_kg: 1.8932
+  - assumes: '7075-T6 tube: 43 mm across, 10.5 mm wall: at a stress concentration of 2 (a hole, a bond or a sharp step at the worst place)'
+    volume_l: 0.5785
+    mass_kg: 1.2001
+  - assumes: 'CFRP 0/90 tube: 57 mm across, 13 mm wall: at a stress concentration of 2 (a hole, a bond or a sharp step at the worst place)'
+    volume_l: 1.0166
+    mass_kg: 1.1454
   - assumes: '(c) 7075-T6 tube round the RI85 knee kit, screw and nut: bore 85 mm, wall 1.5 mm. Volume is ADDED volume, the wall plus any thinner tube below'
     volume_l: 0.1582
     mass_kg: 0.4244
@@ -72,9 +81,10 @@
   in_harmonia: 'no'
   note: 'Shape is (a) 7075, smallest outside, at 0053''s ceilings on the larger torque basis (hip 456 and 543 N m, knee 636). Barrel only, no end fittings.
     Deflection of this section: 4.59 mm against the advisory 1 mm (0019 D3); 1 mm needs 50 mm across, 11.5 mm wall in 7075 (1.56 kg) or 47 mm across, 11
-    mm wall in CFRP (0.79 kg). (c) round the knee kit needs the motor fixed in the bone: today''s design swings it on trunnions. Shortlisted motors past
-    their ceiling: hip1 986 N m (hip1.2xake90-cable) against 456; hip2 850 N m (hip2.ake90-cable-turn15) against 543; hiprot 680 N m (hiprot.ake90-ple080)
-    against 228.'
+    mm wall in CFRP (0.79 kg). At Kt 2 it takes 55 x 13.5 mm and 1.89 kg (6061-T6), 43 x 10.5 mm and 1.20 kg (7075-T6), 57 x 13 mm and 1.15 kg (CFRP 0/90).
+    (c) round the RI85 knee kit is 2 mm of wall and 0.20 l added in CFRP, 1.5 mm and 0.16 l in 7075; it needs the motor fixed in the bone: today''s design
+    swings it on trunnions. Shortlisted motors past their ceiling: hip1 986 N m (hip1.2xake90-cable) against 456; hip2 850 N m (hip2.ake90-cable-turn15)
+    against 543; hiprot 680 N m (hiprot.ake90-ple080) against 228.'
 - id: thigh.main-bearing-hip-axis2
   segment: seg.thigh
   part: Hip axis 2 (cable) bearing, NKI 25/20, one of a pair
@@ -96,7 +106,7 @@
     volume_l: 0.069
     mass_kg: 0.23
   located_by: 'axis: jnt.hip'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#hip-axis2/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#hip-axis2/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''
@@ -104,8 +114,9 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: 'Static safety 2.84 at 0053''s ceilings, 1.98 at the shortlisted motor''s peak; life used 0.001. Bearings 50 mm apart, assumed. Needles carry no
-    end load: thrust washers are needed. Mass estimated (65 % solid steel ring).'
+  note: 'Static safety 2.84 at 0053''s ceilings, 1.98 at the shortlisted motor''s peak; life used 0.001. Bearings 50 mm apart, assumed. The deep-groove
+    ball bearing 6008 (40 x 68 x 15) gives only 0.77 at the ceilings and 0.54 at the motor''s peak, against 1.5. Needles carry no end load: thrust washers
+    are needed. Mass estimated (65 % solid steel ring).'
 - id: thigh.main-bearing-hip-rotation
   segment: seg.thigh
   part: Hip rotation bearing, 32006 X, one of a pair
@@ -124,7 +135,7 @@
     volume_l: 0.069
     mass_kg: 0.23
   located_by: 'axis: jnt.hip'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#hip-rotation/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#hip-rotation/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''
@@ -132,8 +143,8 @@
   option_of: ''
   obtain: buy-single
   in_harmonia: 'no'
-  note: Static safety 2.98 at 0053's ceilings, 2.06 at the shortlisted motor's peak; life used 0.000. Bearings 60 mm apart, assumed. Mass estimated (65
-    % solid steel ring).
+  note: Static safety 2.98 at 0053's ceilings, 2.06 at the shortlisted motor's peak; life used 0.000. Bearings 60 mm apart, assumed. The deep-groove ball
+    bearing 6008 (40 x 68 x 15) gives only 0.78 at the ceilings and 0.54 at the motor's peak, against 1.5. Mass estimated (65 % solid steel ring).
 - id: thigh.main-bearing-knee
   segment: seg.thigh
   part: Knee hinge bearing, NKI 20/16, one of a pair
@@ -152,7 +163,7 @@
     volume_l: 0.0227
     mass_kg: 0.066
   located_by: 'axis: jnt.knee'
-  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#knee/pick/s0
+  source: scripts/struct_bearings.py -> data/derived/struct_bearings.json#knee/pick/size_mm
   source_kind: derived
   status: estimated
   blocker: ''

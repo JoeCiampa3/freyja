@@ -2,26 +2,26 @@
 
 Rows 375; options 42 in 15 shortlist files.
 
-- S1 sourced size, all rows: 0.576; rows that belong to no option: 0.643
+- S1 sourced size, all rows: 0.432; rows that belong to no option: 0.33
 - S2 margins by script: 1.0
 - S3 whole set: 1.0
 - S4 obtainable: rows 0.941, options 0.786
-- Coverage: 1.0 (14 of 15 files have an option passing on LOAD; 9 have one that passes load and is not shown not to fit)
-- Options passing on load: 31 of 42; of those with a checked fit: 3; options that do not fit: 14
+- Coverage: 1.0 (14 of 15 files have an option passing on LOAD; 11 have one that passes load and is not shown not to fit)
+- Options passing on load: 31 of 42; of those with a checked fit: 3; options that do not fit: 10
 - Promising gate (chest, belly, pelvis, thigh all sourced; their joints covered): False
 
 | Segment | rows | sized | sourced (S1) | settled | estimated | unknown | obtainable (S4) |
 |---|---|---|---|---|---|---|---|
 | seg.abdomen | 17 | 17 | 6 (0.353) | 2 | 15 | 0 | 17 (1.0) |
-| seg.foot | 10 | 8 | 5 (0.5) | 0 | 8 | 2 | 8 (0.8) |
-| seg.forearm | 7 | 6 | 5 (0.714) | 0 | 6 | 1 | 7 (1.0) |
-| seg.hand | 4 | 3 | 3 (0.75) | 0 | 3 | 1 | 4 (1.0) |
-| seg.head_neck | 7 | 6 | 4 (0.571) | 0 | 6 | 1 | 7 (1.0) |
-| seg.pelvis | 67 | 67 | 33 (0.493) | 0 | 67 | 0 | 65 (0.97) |
-| seg.shank | 27 | 27 | 19 (0.704) | 0 | 27 | 0 | 23 (0.852) |
-| seg.thigh | 71 | 71 | 45 (0.634) | 0 | 71 | 0 | 66 (0.93) |
-| seg.thorax | 122 | 119 | 69 (0.566) | 5 | 114 | 3 | 116 (0.951) |
-| seg.upper_arm | 43 | 42 | 27 (0.628) | 0 | 42 | 1 | 40 (0.93) |
+| seg.foot | 10 | 8 | 1 (0.1) | 0 | 8 | 2 | 8 (0.8) |
+| seg.forearm | 7 | 6 | 1 (0.143) | 0 | 6 | 1 | 7 (1.0) |
+| seg.hand | 4 | 3 | 1 (0.25) | 0 | 3 | 1 | 4 (1.0) |
+| seg.head_neck | 7 | 6 | 0 (0.0) | 0 | 6 | 1 | 7 (1.0) |
+| seg.pelvis | 67 | 67 | 23 (0.343) | 0 | 67 | 0 | 65 (0.97) |
+| seg.shank | 27 | 27 | 14 (0.519) | 0 | 27 | 0 | 23 (0.852) |
+| seg.thigh | 71 | 71 | 34 (0.479) | 0 | 71 | 0 | 66 (0.93) |
+| seg.thorax | 122 | 119 | 59 (0.484) | 4 | 115 | 3 | 116 (0.951) |
+| seg.upper_arm | 43 | 42 | 23 (0.535) | 0 | 42 | 1 | 40 (0.93) |
 
 | Option | joint | worst u | passes load | room | by script | whole set | set l | set kg | obtain |
 |---|---|---|---|---|---|---|---|---|---|
@@ -48,10 +48,10 @@ Rows 375; options 42 in 15 shortlist files.
 | yaw.ak45-36 | jnt.shoulder.axis3-yaw | 9999.0 | False | does-not-fit | True | True | 0.1485 | 0.3721 | buy-single |
 | ankle.ro60x3 | jnt.ankle.pf | 0.88 | True | not-placed | True | True | 0.7158 | 2.37 | unknown |
 | ankle.ro60x4 | jnt.ankle.pf | 0.778 | True | not-placed | True | True | 0.8703 | 2.832 | unknown |
-| hip1.ake90-cable | jnt.hip.axis1 | 0.921 | True | does-not-fit | True | True | 1.6882 | 4.316 | buy-single |
-| hip1.2xake90-cable | jnt.hip.axis1 | 0.921 | True | does-not-fit | True | True | 2.65 | 7.748 | buy-single |
-| hip2.ake90-cable | jnt.hip.axis2 | 0.997 | True | does-not-fit | True | True | 0.9573 | 2.291 | buy-single |
-| hip2.ake90-cable-turn15 | jnt.hip.axis2 | 0.921 | True | does-not-fit | True | True | 1.1503 | 2.527 | buy-single |
+| hip1.ake90-cable | jnt.hip.axis1 | 0.921 | True | not-placed | True | True | 1.6882 | 4.316 | buy-single |
+| hip1.2xake90-cable | jnt.hip.axis1 | 0.921 | True | not-placed | True | True | 2.65 | 7.748 | buy-single |
+| hip2.ake90-cable | jnt.hip.axis2 | 0.997 | True | not-placed | True | True | 0.9573 | 2.291 | buy-single |
+| hip2.ake90-cable-turn15 | jnt.hip.axis2 | 0.921 | True | not-placed | True | True | 1.1503 | 2.527 | buy-single |
 | hiprot.ake90-cable3 | jnt.hip.rotation | 0.921 | True | not-placed | True | True | 0.7944 | 2.162 | buy-single |
 | hiprot.ake90-ple080 | jnt.hip.rotation | 0.486 | True | does-not-fit | True | True | 1.193 | 3.893 | unknown |
 | hiprot.ak10v3-cable6 | jnt.hip.rotation | 0.969 | True | does-not-fit | True | True | 1.1609 | 1.906 | buy-single |

@@ -997,6 +997,102 @@
      "EI_nm2": 19832.0,
      "deflection_mm": 0.99
     }
+   },
+   "plain": {
+    "at_kt_1": {
+     "al6061": {
+      "passes": true,
+      "od_mm": 43.0,
+      "wall_mm": 10.5,
+      "mass_kg": 1.1531,
+      "volume_l": 0.5785,
+      "u": 0.998
+     },
+     "al7075": {
+      "passes": true,
+      "od_mm": 34.0,
+      "wall_mm": 8.0,
+      "mass_kg": 0.7315,
+      "volume_l": 0.3617,
+      "u": 0.987
+     },
+     "cfrp": {
+      "passes": true,
+      "od_mm": 45.0,
+      "wall_mm": 10.5,
+      "mass_kg": 0.7254,
+      "volume_l": 0.6336,
+      "u": 0.984
+     }
+    },
+    "at_kt_2": {
+     "al6061": {
+      "passes": true,
+      "od_mm": 55.0,
+      "wall_mm": 13.5,
+      "mass_kg": 1.8932,
+      "volume_l": 0.9465,
+      "u": 0.995
+     },
+     "al7075": {
+      "passes": true,
+      "od_mm": 43.0,
+      "wall_mm": 10.5,
+      "mass_kg": 1.2001,
+      "volume_l": 0.5785,
+      "u": 0.996
+     },
+     "cfrp": {
+      "passes": true,
+      "od_mm": 57.0,
+      "wall_mm": 13.0,
+      "mass_kg": 1.1454,
+      "volume_l": 1.0166,
+      "u": 1.0
+     }
+    },
+    "tube_round_actuator": {
+     "knee-ri85": {
+      "al6061": {
+       "wall_mm": 2.0,
+       "bore_mm": 85.0,
+       "added_l": 0.2034,
+       "mass_kg": 0.5318
+      },
+      "al7075": {
+       "wall_mm": 1.5,
+       "bore_mm": 85.0,
+       "added_l": 0.1582,
+       "mass_kg": 0.4244
+      },
+      "cfrp": {
+       "wall_mm": 2.0,
+       "bore_mm": 85.0,
+       "added_l": 0.2034,
+       "mass_kg": 0.3364
+      }
+     },
+     "hiprot-ake90": {
+      "al6061": {
+       "wall_mm": 1.5,
+       "bore_mm": 107.5,
+       "added_l": 0.2439,
+       "mass_kg": 0.5612
+      },
+      "al7075": {
+       "wall_mm": 1.5,
+       "bore_mm": 107.5,
+       "added_l": 0.2439,
+       "mass_kg": 0.5723
+      },
+      "cfrp": {
+       "wall_mm": 1.5,
+       "bore_mm": 107.5,
+       "added_l": 0.2439,
+       "mass_kg": 0.4511
+      }
+     }
+    }
    }
   },
   "tibia": {
@@ -1508,6 +1604,70 @@
      "EI_nm2": 9652.6,
      "deflection_mm": 0.94
     }
+   },
+   "plain": {
+    "at_kt_1": {
+     "al6061": {
+      "passes": false,
+      "room_mm": 39.5,
+      "u_of_a_solid_bar": 1.135
+     },
+     "al7075": {
+      "passes": true,
+      "od_mm": 34.0,
+      "wall_mm": 7.5,
+      "mass_kg": 0.7156,
+      "volume_l": 0.3703,
+      "u": 1.0
+     },
+     "cfrp": {
+      "passes": true,
+      "od_mm": 39.0,
+      "wall_mm": 11.5,
+      "mass_kg": 0.6483,
+      "volume_l": 0.4872,
+      "u": 0.993
+     }
+    },
+    "at_kt_2": {
+     "al6061": {
+      "passes": false,
+      "room_mm": 39.5,
+      "u_of_a_solid_bar": 2.271
+     },
+     "al7075": {
+      "passes": false,
+      "room_mm": 39.5,
+      "u_of_a_solid_bar": 1.133
+     },
+     "cfrp": {
+      "passes": false,
+      "room_mm": 39.5,
+      "u_of_a_solid_bar": 1.824
+     }
+    },
+    "tube_round_actuator": {
+     "ankle-ro60": {
+      "al6061": {
+       "wall_mm": 2.5,
+       "bore_mm": 70.5,
+       "added_l": 0.2852,
+       "mass_kg": 0.6392
+      },
+      "al7075": {
+       "wall_mm": 1.5,
+       "bore_mm": 70.5,
+       "added_l": 0.2384,
+       "mass_kg": 0.5203
+      },
+      "cfrp": {
+       "wall_mm": 2.0,
+       "bore_mm": 70.5,
+       "added_l": 0.2617,
+       "mass_kg": 0.4754
+      }
+     }
+    }
    }
   },
   "humerus": {
@@ -2007,6 +2167,104 @@
      }
     }
    },
+   "sized_at_high_elbow_moment": {
+    "6061-T6": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "6061-T6",
+      "od": 30.0,
+      "wall": 6.5,
+      "id": 17.0,
+      "length": 255.4,
+      "mass_kg": 0.3309,
+      "occupied_l": 0.1805,
+      "material_l": 0.1226,
+      "u": 0.997,
+      "governs": "fall, elbow bar high/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 2457.0
+     },
+     "lightest": {
+      "material": "6061-T6",
+      "od": 43.0,
+      "wall": 2.5,
+      "id": 38.0,
+      "length": 255.4,
+      "mass_kg": 0.2194,
+      "occupied_l": 0.3709,
+      "material_l": 0.0812,
+      "u": 0.967,
+      "governs": "fall, elbow bar high/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 4510.6
+     }
+    },
+    "7075-T6": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "7075-T6",
+      "od": 23.0,
+      "wall": 5.5,
+      "id": 12.0,
+      "length": 255.4,
+      "mass_kg": 0.217,
+      "occupied_l": 0.1061,
+      "material_l": 0.0772,
+      "u": 0.996,
+      "governs": "fall, elbow bar high/stress",
+      "kt_room": 1.0,
+      "EI_nm2": 903.9
+     },
+     "lightest": {
+      "material": "7075-T6",
+      "od": 37.0,
+      "wall": 1.5,
+      "id": 34.0,
+      "length": 255.4,
+      "mass_kg": 0.1201,
+      "occupied_l": 0.2746,
+      "material_l": 0.0427,
+      "u": 0.984,
+      "governs": "fall, elbow bar high/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 1876.3
+     }
+    },
+    "CFRP 0/90": {
+     "fits": true,
+     "room_d": 45.2,
+     "smallest": {
+      "material": "CFRP 0/90",
+      "od": 28.0,
+      "wall": 6.0,
+      "id": 16.0,
+      "length": 255.4,
+      "mass_kg": 0.1695,
+      "occupied_l": 0.1573,
+      "material_l": 0.1059,
+      "u": 0.973,
+      "governs": "fall, elbow bar high/stress",
+      "kt_room": 1.03,
+      "EI_nm2": 2425.9
+     },
+     "lightest": {
+      "material": "CFRP 0/90",
+      "od": 42.0,
+      "wall": 2.0,
+      "id": 38.0,
+      "length": 255.4,
+      "mass_kg": 0.1027,
+      "occupied_l": 0.3539,
+      "material_l": 0.0642,
+      "u": 0.985,
+      "governs": "fall, elbow bar high/stress",
+      "kt_room": 1.02,
+      "EI_nm2": 4535.2
+     }
+    }
+   },
    "u_at_high_elbow_moment": {
     "6061-T6": 1.211,
     "7075-T6": 1.204
@@ -2053,6 +2311,156 @@
      "governs": "fall 30 kN rating/stress",
      "kt_room": 1.02,
      "EI_nm2": 1721.2
+    }
+   },
+   "plain": {
+    "at_kt_1": {
+     "al6061": {
+      "passes": true,
+      "od_mm": 28.0,
+      "wall_mm": 6.0,
+      "mass_kg": 0.286,
+      "volume_l": 0.1573,
+      "u": 0.983
+     },
+     "al7075": {
+      "passes": true,
+      "od_mm": 22.0,
+      "wall_mm": 4.5,
+      "mass_kg": 0.1776,
+      "volume_l": 0.0971,
+      "u": 0.966
+     },
+     "cfrp": {
+      "passes": true,
+      "od_mm": 26.0,
+      "wall_mm": 5.5,
+      "mass_kg": 0.1448,
+      "volume_l": 0.1356,
+      "u": 0.97
+     }
+    },
+    "at_kt_2": {
+     "al6061": {
+      "passes": true,
+      "od_mm": 36.0,
+      "wall_mm": 8.0,
+      "mass_kg": 0.4853,
+      "volume_l": 0.26,
+      "u": 0.988
+     },
+     "al7075": {
+      "passes": true,
+      "od_mm": 28.0,
+      "wall_mm": 6.0,
+      "mass_kg": 0.2976,
+      "volume_l": 0.1573,
+      "u": 0.981
+     },
+     "cfrp": {
+      "passes": true,
+      "od_mm": 33.0,
+      "wall_mm": 7.5,
+      "mass_kg": 0.2455,
+      "volume_l": 0.2185,
+      "u": 0.99
+     }
+    },
+    "tube_round_actuator": {
+     "elbow-ri30": {
+      "al6061": {
+       "wall_mm": 2.5,
+       "bore_mm": 38.0,
+       "added_l": 0.0812,
+       "mass_kg": 0.2194
+      },
+      "al7075": {
+       "wall_mm": 1.5,
+       "bore_mm": 38.0,
+       "added_l": 0.0475,
+       "mass_kg": 0.1336
+      },
+      "cfrp": {
+       "wall_mm": 2.0,
+       "bore_mm": 38.0,
+       "added_l": 0.0642,
+       "mass_kg": 0.1027
+      }
+     },
+     "elbow-k044": {
+      "al6061": {
+       "wall_mm": 2.0,
+       "bore_mm": 44.5,
+       "added_l": 0.0746,
+       "mass_kg": 0.2015
+      },
+      "al7075": {
+       "wall_mm": 1.5,
+       "bore_mm": 44.5,
+       "added_l": 0.0554,
+       "mass_kg": 0.1556
+      },
+      "cfrp": {
+       "wall_mm": 1.5,
+       "bore_mm": 44.5,
+       "added_l": 0.0554,
+       "mass_kg": 0.0886
+      }
+     },
+     "elbow-eci30": {
+      "al6061": {
+       "wall_mm": 3.0,
+       "bore_mm": 32.0,
+       "added_l": 0.0843,
+       "mass_kg": 0.2275
+      },
+      "al7075": {
+       "wall_mm": 1.5,
+       "bore_mm": 32.0,
+       "added_l": 0.0403,
+       "mass_kg": 0.1133
+      },
+      "cfrp": {
+       "wall_mm": 2.5,
+       "bore_mm": 32.0,
+       "added_l": 0.0692,
+       "mass_kg": 0.1107
+      }
+     }
+    },
+    "at_high_elbow_moment": {
+     "moment_nm": 422.5513,
+     "moment_sized_on_nm": 316.7627,
+     "u_of_the_listed_section": {
+      "al6061": 1.211,
+      "al7075": 1.204
+     },
+     "sized_for_it": {
+      "al6061": {
+       "passes": true,
+       "od_mm": 30.0,
+       "wall_mm": 6.5,
+       "mass_kg": 0.3309,
+       "volume_l": 0.1805,
+       "u": 0.997
+      },
+      "al7075": {
+       "passes": true,
+       "od_mm": 23.0,
+       "wall_mm": 5.5,
+       "mass_kg": 0.217,
+       "volume_l": 0.1061,
+       "u": 0.996
+      },
+      "cfrp": {
+       "passes": true,
+       "od_mm": 28.0,
+       "wall_mm": 6.0,
+       "mass_kg": 0.1695,
+       "volume_l": 0.1573,
+       "u": 0.973
+      }
+     }
     }
    }
   },

@@ -10,25 +10,25 @@
     length: 127.2
   mass_kg: 0.2641
   range:
-  - assumes: 6061-T6, 50 mm across, 5.5 mm wall
+  - assumes: '6061-T6, 50 mm across, 5.5 mm wall (compact: the smallest listed of its material)'
     volume_l: 0.2497
     mass_kg: 0.2641
-  - assumes: 6061-T6, 60 mm across, 3.5 mm wall
+  - assumes: 6061-T6, 60 mm across, 3.5 mm wall (wide)
     volume_l: 0.3596
     mass_kg: 0.2133
-  - assumes: 7075-T6, 40 mm across, 4.5 mm wall
+  - assumes: '7075-T6, 40 mm across, 4.5 mm wall (compact: the smallest listed of its material)'
     volume_l: 0.1598
     mass_kg: 0.1794
-  - assumes: 7075-T6, 50 mm across, 2.5 mm wall
+  - assumes: 7075-T6, 50 mm across, 2.5 mm wall (wide)
     volume_l: 0.2497
     mass_kg: 0.1333
-  - assumes: 7075-T6, 60 mm across, 1.5 mm wall
+  - assumes: 7075-T6, 60 mm across, 1.5 mm wall (wide)
     volume_l: 0.3596
     mass_kg: 0.0985
-  - assumes: CFRP 0/90, 50 mm across, 4.5 mm wall
+  - assumes: 'CFRP 0/90, 50 mm across, 4.5 mm wall (compact: the smallest listed of its material)'
     volume_l: 0.2497
     mass_kg: 0.1309
-  - assumes: CFRP 0/90, 60 mm across, 3 mm wall
+  - assumes: CFRP 0/90, 60 mm across, 3 mm wall (wide)
     volume_l: 0.3596
     mass_kg: 0.1093
   - assumes: '6061-T6, 60 mm across, 7.5 mm wall: if the shortlisted spine motors are selected, 0053 D5'

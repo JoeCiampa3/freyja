@@ -70,7 +70,7 @@ def check(n, p):
     P0 = load(p["st"][0], p["st"][1]) + .44 * p["st"][2]; q = 3 if fam == "ball" else 10 / 3
     use = sum(t / (p["a1"] * (C * 1e3 / load(F, M)) ** q) for F, M, t in p["life"]); k = 1 if one else 2
     m = mk if mk else round(.65 * math.pi / 4 * (D * D - d * d) * B * 7.85e-6, 3)
-    r = dict(bearing=n, count=k, d=d, D=D, B=B, C_kn=C, C0_kn=C0, mass_kg=m, mass_note="" if mk else "not published on the page read; 65 % solid steel ring", source=src, P0_n=round(P0), s0=round(C0 * 1e3 / P0, 2),
+    r = dict(bearing=n, count=k, d=d, D=D, B=B, size_mm=dict(bore=d, outside=D, width=B), C_kn=C, C0_kn=C0, mass_kg=m, mass_note="" if mk else "not published on the page read; 65 % solid steel ring", source=src, P0_n=round(P0), s0=round(C0 * 1e3 / P0, 2),
              life_used=round(use, 3), volume_l=round(k * math.pi / 4 * D * D * B / 1e6, 4), passes=bool(C0 * 1e3 / P0 >= 1.5 and use <= 1))
     if "pk" in p: r["s0_at_motor_peak"] = round(C0 * 1e3 / (load(*p["pk"]) + .44 * p["st"][2]), 2); r["passes"] = r["passes"] and r["s0_at_motor_peak"] >= 1.5
     if not one: r["pin_stress_mpa_solid"] = round(P0 * (B / 2 + 4) / (math.pi / 32 * d ** 3), 1)      # pin held 4 mm past the bearing's face
@@ -82,6 +82,8 @@ for k, p in POS.items():
     al = sorted([x for x in (check(n, p) for n in CAT) if x], key=lambda x: x["volume_l"]); ok = [x for x in al if x["passes"]]
     res[k] = dict(segment=p["seg"], spacing_mm=p["b"], static=dict(radial_n=round(p["st"][0]), moment_nm=round(p["st"][1], 1), axial_n=round(p["st"][2])), life_blocks=[dict(radial_n=round(F), moment_nm=round(M, 1), million_turns=round(t, 2)) for F, M, t in p["life"]],
                   pick=ok[0] if ok else None, others=[x for x in al if not ok or x is not ok[0]])
+    b8 = next((x for x in al if x["bearing"] == "6008"), None)      # the largest deep-groove ball bearing tried at the hip, plainly (review 2)
+    if k.startswith("hip") and b8: res[k]["ball_6008_static_safety"] = dict(at_ceilings=b8["s0"], at_motor_peak=b8["s0_at_motor_peak"], needed=1.5)
 (PKG / "data/derived/struct_bearings.json").write_text(json.dumps(res, indent=1) + "\n")
 if __name__ == "__main__":
     for k, r in res.items():

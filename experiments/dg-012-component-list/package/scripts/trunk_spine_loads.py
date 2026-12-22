@@ -2,7 +2,7 @@
 data/load_basis/trunk.yaml and data/derived/trunk_spine_loads.json.
 Run from the repo root: python experiments/dg-012-component-list/package/scripts/trunk_spine_loads.py
 
-Factors. Memo 137's "rated" torque = its load case x 1.5 (its load_factor constant, taken from adr-0009 D4's balance envelope) solved at
+Factors. Memo 137's "rated" torque = its load case x 1.5 (vendor/dg-008-spine-drive/data/constants.json#load_factor, taken from adr-0009 D4's balance envelope) solved at
 the worst-case pivot friction (mu 0.22). margins.py multiplies by the same 1.5. So the demand written here is rated / 1.5: the envelope and
 peak rows then see exactly memo 137's rated number and the factor enters once. The unfactored load at worst-case friction (a little
 higher, because the preload's friction does not scale with the load) enters the tail row only, as a rare case, factor 1.0.
@@ -19,10 +19,11 @@ import yaml
 
 PKG = Path(__file__).resolve().parents[1]
 REPO = PKG.parents[2]
-V = PKG / "vendor/dg-008"
+V = PKG / "vendor/dg-008-spine-drive/data"
 LOADS, IFACE = json.loads((V / "loads.json").read_text()), json.loads((V / "interface.json").read_text())
 ART = json.loads((REPO / "sim/benchmarks/spine_articulation.json").read_text())
 A1 = IFACE["modules"]["A1"]
+assert json.loads((V / "constants.json").read_text())["load_factor"]["value"] == 1.5      # the 1.5 divided out below is memo 137's own factor
 DT = 0.01
 
 
@@ -99,7 +100,7 @@ def main():
                      peak_power_w=round(float(max((calm[0] * calm[1]).max(), (brisk[0] * brisk[1]).max()) * sc), 1))
     hold = max(x["fe"]["x1"]["hold"]["F_n"] for x in LOADS["rows"] if x["kind"] == "hold" and x["sizing"]) * r / 1e3
     out["fe"]["hold"] = round(hold, 1)
-    S = "vendor/dg-008/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py"
+    S = "vendor/dg-008-spine-drive/data/{loads,interface}.json (memo 137, unreviewed), cases of record 0049; scripts/trunk_spine_loads.py"
     basis["jnt.spine.fe"] = {"class": "balance", "cases": [
         {"name": "bend-moves", "recurrence": "recurring", "continuous": True, "trials": f1, "source": S + ": payload bend 2 s and brisk bend 1 s, out and back; peak = 252.8 / 1.5"},
         {"name": "payload-bend-hold", "recurrence": "recurring", "continuous": True, "rows": [{"torque": round(hold, 1), "speed": 0.0, "note": "leaning 90 deg, 1 kg in each hand, no friction credit"}], "rms_torque": round(hold, 1), "source": S + "; record 0049 D2: a hold is a continuous case, so its RMS is its value"},

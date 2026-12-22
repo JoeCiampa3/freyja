@@ -249,8 +249,8 @@
   volume_l: 0.0015
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   depends_unreviewed:
   - memo139
@@ -508,8 +508,8 @@
   volume_l: 0.0015
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   depends_unreviewed:
   - memo139
@@ -877,8 +877,8 @@
   volume_l: 0.0015
   mass_kg: 0.003
   located_by: free
-  source: experiments/dg-010-sensor-set/package/sensor-allowances.yaml (branch origin/claude/project-thread-gw7nuv) (the MT6835 joint part, reused on the rotor)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there) (the MT6835 joint part, reused on the rotor)
+  source_kind: estimate
   status: estimated
   depends_unreviewed:
   - memo139
@@ -1622,8 +1622,8 @@
   volume_l: 0.0015
   mass_kg: 0.003
   located_by: 'axis: jnt.shoulder'
-  source: experiments/dg-010-sensor-set/package/sensor-list.md (branch origin/claude/project-thread-gw7nuv)
-  source_kind: repo
+  source: vendor/dg-010-sensor-set/sensor-list.md (memo 139; sizes marked est there)
+  source_kind: estimate
   status: estimated
   depends_unreviewed:
   - memo139

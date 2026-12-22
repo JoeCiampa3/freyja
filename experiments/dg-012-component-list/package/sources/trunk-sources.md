@@ -28,10 +28,10 @@ Direct downloads were refused by the container's network (HTTP 403 at the proxy)
 | https://www.evwest.com/support/p105.pdf | Gigavac P105: 50 A continuous, 100 g, 48 V coil (64 V max, 45 mA), drawing figures 78.74 / 69.3 / 45.97 mm, unlabelled (stored copy) |
 | https://bravoelectro.com/rsd-200c-24.html | RSD-200C-24: 33.6 to 62.4 V in, 24 V 8.4 A, 7.52 x 3.39 x 1.57 in, USD 116.30 |
 | https://robu.in/?p=1045707 | nothing: the page held no product data (BMS stays an estimate) |
-| https://uk.rs-online.com/p/locking-bushes/7542570 | Trantorque GT 25 mm clamp hub (6202825UP): 390 N m, OD 45, L 47.6 mm, GBP 65.42 ex VAT. Read by dg-008 on 2026-12-22 (`experiments/dg-008-spine-drive/package/sources/parts.md` P6, branch he1d85), not reopened here |
+| https://uk.rs-online.com/p/locking-bushes/7542570 | Trantorque GT 25 mm clamp hub (6202825UP): 390 N m, OD 45, L 47.6 mm, GBP 65.42 ex VAT. Read by dg-008 on 2026-12-22 (`vendor/dg-008-spine-drive/sources/parts.md` P6), not reopened here |
 
 The robotshop pages were cut off before their size tables.
 
 Repo: `decisions/0009`, `0049`; `sim/benchmarks/spine_articulation.json`; `bodyplan/` (allowances, splits, placement); memo 136; `docs/levers.md`; `data/skeleton/*.json`; `catalog/`;
-`data/maker-extracts/spine-r4/bearings.md`. Other branches: memo 137 and `experiments/dg-008-spine-drive` (`origin/claude/project-thread-he1d85`, vendored in `vendor/dg-008/`),
-memo 139 (`origin/claude/project-thread-gw7nuv`). Project memory: `supplier-questions.md` (CubeMars has no repeated-peak rating for the AKE90-8; 170 N m is instantaneous, under 3 s; asked whether stacked kits can share a driver, no answer recorded).
+`data/maker-extracts/spine-r4/bearings.md`. Other branches: memo 137 and `experiments/dg-008-spine-drive` (`origin/claude/project-thread-he1d85`, vendored in `vendor/dg-008-spine-drive/`),
+memo 139 (`origin/claude/project-thread-gw7nuv`, vendored in `vendor/dg-010-sensor-set/`). Project memory: `supplier-questions.md` (CubeMars has no repeated-peak rating for the AKE90-8; 170 N m is instantaneous, under 3 s; asked whether stacked kits can share a driver, no answer recorded).

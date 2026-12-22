@@ -284,6 +284,7 @@ mem["forearm"] = dict(at_motor_peak={m: bone(m, 22.5, forearm_pk, LF, np.linspac
 
 # fall moment at the high edge of the 7 mm elbow bar
 hi = [dict(humerus[0], name="fall, elbow bar high", Ms=(0, MF_HI))]
+mem["humerus"]["sized_at_high_elbow_moment"] = {m: bone(m, 45.2, humerus + hi, LU, np.linspace(0, LU, 41), "arm", LU) for m in MAT}
 for m in ("6061-T6", "7075-T6"):
     s_ = mem["humerus"]["a"][m]["smallest"]; mem["humerus"].setdefault("u_at_high_elbow_moment", {})[m] = round(worst(m, s_["od"], s_["wall"], hi, LU, np.linspace(0, LU, 41), "arm")[0], 3)
 
@@ -392,6 +393,16 @@ for m in ("6061-T6", "7075-T6"):
     b = 16.; hs = math.sqrt(6 * 2 * C4["ankle"] * 1e3 / MAT[m]["fy"] / b); se = fatigue_strength(MAT[m], hs, REL["leg"]); hf = math.sqrt(6 * 1.5 * max(v["peak_p95"] for v in AP.values()) * 1e3 / se / b)
     h = math.ceil(max(hs, hf)); vr = b * h * (LTOE * 2 / 3 + AARM); vp = 190 * 50 * 3.
     foot["ribs"][m] = dict(rib_total_width=b, height_at_ankle=h, governs="ceiling 0053" if hs > hf else "fatigue", u=round((max(hs, hf) / h) ** 2, 3), material_l=round((vr + vp) / 1e6, 4), mass_kg=round((vr + vp) * MAT[m]["rho"], 4), envelope_l=round((LTOE + AARM) * 50 * h * .6 / 1e6, 4))
+
+# ---- the numbers the claims quote, under plain keys (review 2). Nothing is computed here: each is read from the entries above.
+KEY = {"6061-T6": "al6061", "7075-T6": "al7075", "CFRP 0/90": "cfrp"}
+sect = lambda x: dict(passes=True, od_mm=x["smallest"]["od"], wall_mm=x["smallest"]["wall"], mass_kg=x["smallest"]["mass_kg"], volume_l=x["smallest"]["occupied_l"], u=x["smallest"]["u"]) if x["fits"] else dict(passes=False, room_mm=x["room_d"], u_of_a_solid_bar=x["solid_u"])
+for nme in ("femur", "tibia", "humerus"):
+    q = mem[nme]
+    q["plain"] = dict(at_kt_1={KEY[m]: sect(q["a"].get(m) or q["b"]) for m in MAT}, at_kt_2={KEY[m]: sect(q["with_kt_2"][m]) for m in MAT},
+                      tube_round_actuator={a: {KEY[m]: dict(wall_mm=x["wall"], bore_mm=x["id"], added_l=x["added_l"], mass_kg=x["mass_kg"]) for m, x in c.items()} for a, c in q["c"].items()})
+mem["humerus"]["plain"]["at_high_elbow_moment"] = dict(moment_nm=MF_HI, moment_sized_on_nm=MF, u_of_the_listed_section={KEY[m]: u for m, u in mem["humerus"]["u_at_high_elbow_moment"].items()},
+                                                       sized_for_it={KEY[m]: sect(x) for m, x in mem["humerus"]["sized_at_high_elbow_moment"].items()})
 
 (D / "struct_sections.json").write_text(json.dumps(out, indent=1) + "\n")
 if __name__ == "__main__":

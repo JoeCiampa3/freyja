@@ -64,7 +64,8 @@ options:
   fit_source: 'vendor/dg-002-knee/out/a4_lever.json#motors/cubemars-ri85-ph-kv85-welded/reference_D/motor_fit (30 mm crank, 4 mm lead: the housed motor, 91 x 55.5
     mm, has 14.4 mm to spare). The driver board is not placed'
   miss: 'Thermal, every case continuous (adr-0009 D5(a)): stairs 1.68, sit-to-stand 1.17. Each enters at its single peak, an upper bound: no trajectory, duration
-    or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 60 % of its peak)'
+    or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 59.6 % of its peak; the closing figure is 59.6 % for the 4 mm
+    lead and 56.5 % for the 5 mm)'
   lever: 'A sourced duration and rest for stairs and sit-to-stand in the load basis AND a thermal model in the catalog entry (a bench record): adr-0009 D5(a) asks
     for both. Or a larger motor: no single 48 V frameless kit in the catalog closes every row at 4 to 10 mm leads. The nearest is the RI115-PH (1.03; 115 mm across,
     121 mm housed, 1.0 mm from the thigh''s inner outline where the shell needs 5), then the RO100 lite (1.07; 118 mm housed, 3.1 mm). Two RI85-PH kits on one screw
@@ -134,7 +135,8 @@ options:
   passes: false
   fit_state: not-placed
   miss: 'Thermal, every case continuous (adr-0009 D5(a)): stairs 1.77, sit-to-stand 1.20. Each enters at its single peak, an upper bound: no trajectory, duration
-    or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 57 % of its peak)'
+    or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 56.5 % of its peak; the closing figure is 59.6 % for the 4 mm
+    lead and 56.5 % for the 5 mm)'
   lever: 'A sourced duration and rest for stairs and sit-to-stand in the load basis AND a thermal model in the catalog entry (a bench record): adr-0009 D5(a) asks
     for both. Or a larger motor: no single 48 V frameless kit in the catalog closes every row at 4 to 10 mm leads. The nearest is the RI115-PH (1.03; 115 mm across,
     121 mm housed, 1.0 mm from the thigh''s inner outline where the shell needs 5), then the RO100 lite (1.07; 118 mm housed, 3.1 mm). Two RI85-PH kits on one screw

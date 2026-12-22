@@ -26,7 +26,7 @@ sagittal moment, the sizing basis of `sim/runs/ENVELOPE.md`; "model" is A_filter
    peak torque. So the hip closes on load and is open on fit.
 4. **Hip rotation: direct drive fails (1.545, 1.4 % of strides); a 3:1 cable stage passes (0.589).** Any ratio from 1.6 to 4.2 closes with an AKE90-8. The torque is the
    model's only (no dataset moment), and ENVELOPE.md calls it provisional.
-   - AKE90-8 + 3:1 cable: 0.69 l, 2.02 kg with board. Motor and wheel side by side need about 159 mm; the thigh has about 130 mm at 110 mm down. So the motor
+   - AKE90-8 + 3:1 cable: 0.794 l, 2.162 kg with board (corrected by r2; this note first gave the set with one rope, 0.69 l and 2.02 kg, whose rope fails at the motor peak). Motor and wheel side by side need about 159 mm; the thigh has about 130 mm at 110 mm down. So the motor
      lies across and two idlers turn the rope. Unplaced.
    - AKE90-8 + Neugart PLE080 4:1 in line: 0.486, but 177 mm long against about 127 mm. 50 mm too long.
    - AK10-9 V3 at 6:1 cable: 0.969, chart window only 5.7 to 6.0; a 150 mm wheel against 130 mm. With a stock 5:1 box 1.068; at 7:1 past the chart's speed.
@@ -45,7 +45,7 @@ sagittal moment, the sizing basis of `sim/runs/ENVELOPE.md`; "model" is A_filter
    0.714 and 0.828; `vendor/dg-004-ankle/out/`). The Rexroth 16 x 5 nut (C 14.8 kN) gives life 0.78 (0.83 model); the earlier goal had 1.14 on 10.1 kN. At 39 V three kits
    give 0.947 and 1.042. No single motor in the catalog is clearly better: RI85-PH 1.14.
 7. **Leg mass from these rows, one side:** thigh about 7.0 kg (hip 2 set 2.05, rotation set 2.02, knee set 1.5 to 1.6, the rest 1.4, of which skin 0.91); shank 3.0 to
-   3.5 kg; foot 0.34 kg without frame, springs or toe. Pelvis: 3.94 kg for both hip-1 sets. No bones, no main joint bearings.
+   3.5 kg; foot 0.34 kg without frame, springs or toe. Pelvis: 4.316 kg for both hip-1 sets (corrected by r2, was 3.94 with one rope; the thigh figure above also predates the rope change, see `package/score.md` for the current sets). No bones, no main joint bearings.
 
 ## Misses and levers
 

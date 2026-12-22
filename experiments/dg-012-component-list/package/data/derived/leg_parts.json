@@ -286,9 +286,18 @@
  "hip_fit": {
   "ball_mm": 45.0,
   "largest_radius_that_placement_allows_mm": 49.0567,
+  "rotation": {
+   "inline_length_mm": 177.0,
+   "knee_motor_top_mm": 171.8656,
+   "last_station_that_takes_the_wheel_mm": 57.5,
+   "thigh_width_at_110_mm": 130.04,
+   "thigh_width_at_80_mm": 138.02,
+   "wheel_od_mm": 150.0
+  },
   "source": "vendor/dg-001-hip-arch/results/fit_packs.json#packs/hip~1ake90-8x2+ak80-64~1PC~1none~1turn-27",
   "spare_at_55_mm": -1.9047,
   "spare_mm": 4.0567,
+  "three_motor_search_mm": -4.3716,
   "wheels": {
    "hip1_cable": {
     "corner_mm": 53.2541,
@@ -296,11 +305,23 @@
     "over_mm": 1.1933,
     "radius_mm": 50.25
    },
+   "hip1x2_cable": {
+    "corner_mm": 46.6542,
+    "corner_over_mm": -2.4025,
+    "over_mm": -5.5567,
+    "radius_mm": 43.5
+   },
    "hip2_cable": {
     "corner_mm": 64.9558,
     "corner_over_mm": 15.8991,
     "over_mm": 13.9433,
     "radius_mm": 63.0
+   },
+   "hip2t15_cable": {
+    "corner_mm": 76.8077,
+    "corner_over_mm": 27.751,
+    "over_mm": 25.9433,
+    "radius_mm": 75.0
    }
   }
  },

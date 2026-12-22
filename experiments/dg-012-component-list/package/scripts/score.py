@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 PKG = Path(__file__).resolve().parents[1]
+REPO = PKG.parents[2]
 KINDS = {"repo", "maker", "fetch-summary", "derived", "estimate", "none"}
 SOURCED = {"repo", "maker", "fetch-summary", "derived"}
 STATUS = {"settled", "estimated", "unknown"}
@@ -84,6 +85,8 @@ def main():
             path = str(r.get("source", "")).split("#")[0].split(" ")[0].strip()
             if path and not path.startswith(("decisions/", "docs/", "bodyplan/", "catalog/", "data/", "sim/", "experiments/", "thread/", "tools/", "cad/")):
                 problems.append(f"{w}: repo source is not a repo path: {path!r}")
+            elif path and not ((REPO / path).exists() or (PKG / path).exists()):   # the file must be in this commit (review 2)
+                problems.append(f"{w}: repo source file is not in this commit: {path!r}")
 
     segs = {}
     for r in rows:

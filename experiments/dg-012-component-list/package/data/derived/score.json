@@ -1,12 +1,12 @@
 {
- "S1_all": 0.576,
- "S1_common": 0.643,
+ "S1_all": 0.432,
+ "S1_common": 0.33,
  "S2": 1.0,
  "S3": 1.0,
  "S4_options": 0.786,
  "S4_rows": 0.941,
  "coverage": 1.0,
- "files_with_live_option": 9,
+ "files_with_live_option": 11,
  "joint_files": 15,
  "joints": [
   {
@@ -114,7 +114,7 @@
     "seg.pelvis"
    ],
    "joint": "jnt.hip.axis1",
-   "live": 0,
+   "live": 2,
    "n": 2,
    "passing": 2,
    "stated_miss": 0
@@ -126,7 +126,7 @@
     "seg.thigh"
    ],
    "joint": "jnt.hip.axis2",
-   "live": 0,
+   "live": 2,
    "n": 2,
    "passing": 2,
    "stated_miss": 0
@@ -519,7 +519,7 @@
   },
   {
    "file": "leg-hip-axis1.yaml",
-   "fit_state": "does-not-fit",
+   "fit_state": "not-placed",
    "id": "hip1.ake90-cable",
    "joint": "jnt.hip.axis1",
    "miss": "",
@@ -533,7 +533,7 @@
   },
   {
    "file": "leg-hip-axis1.yaml",
-   "fit_state": "does-not-fit",
+   "fit_state": "not-placed",
    "id": "hip1.2xake90-cable",
    "joint": "jnt.hip.axis1",
    "miss": "",
@@ -547,7 +547,7 @@
   },
   {
    "file": "leg-hip-axis2.yaml",
-   "fit_state": "does-not-fit",
+   "fit_state": "not-placed",
    "id": "hip2.ake90-cable",
    "joint": "jnt.hip.axis2",
    "miss": "",
@@ -561,7 +561,7 @@
   },
   {
    "file": "leg-hip-axis2.yaml",
-   "fit_state": "does-not-fit",
+   "fit_state": "not-placed",
    "id": "hip2.ake90-cable-turn15",
    "joint": "jnt.hip.axis2",
    "miss": "",
@@ -620,7 +620,7 @@
    "fit_state": "fits-checked",
    "id": "knee.ri85-screw4",
    "joint": "jnt.knee",
-   "miss": "Thermal, every case continuous (adr-0009 D5(a)): stairs 1.68, sit-to-stand 1.17. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 60 % of its peak)",
+   "miss": "Thermal, every case continuous (adr-0009 D5(a)): stairs 1.68, sit-to-stand 1.17. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 59.6 % of its peak; the closing figure is 59.6 % for the 4 mm lead and 56.5 % for the 5 mm)",
    "obtain": "unknown",
    "passes": false,
    "script_ok": true,
@@ -634,7 +634,7 @@
    "fit_state": "not-placed",
    "id": "knee.ri85-screw5",
    "joint": "jnt.knee",
-   "miss": "Thermal, every case continuous (adr-0009 D5(a)): stairs 1.77, sit-to-stand 1.20. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 57 % of its peak)",
+   "miss": "Thermal, every case continuous (adr-0009 D5(a)): stairs 1.77, sit-to-stand 1.20. Each enters at its single peak, an upper bound: no trajectory, duration or rest is sourced (a sourced stairs trajectory would close the row by itself if its RMS is under 56.5 % of its peak; the closing figure is 59.6 % for the 4 mm lead and 56.5 % for the 5 mm)",
    "obtain": "buy-single",
    "passes": false,
    "script_ok": true,
@@ -784,7 +784,7 @@
    "worst_u": 0.9167
   }
  ],
- "options_do_not_fit": 14,
+ "options_do_not_fit": 10,
  "options_pass_load": 31,
  "options_pass_load_and_fit_checked": 3,
  "problems": [],
@@ -802,102 +802,102 @@
    "unknown": 0
   },
   "seg.foot": {
-   "S1": 0.5,
+   "S1": 0.1,
    "S4": 0.8,
    "estimated": 8,
    "n": 10,
    "obtain": 8,
    "settled": 0,
    "sized": 8,
-   "sourced": 5,
+   "sourced": 1,
    "unknown": 2
   },
   "seg.forearm": {
-   "S1": 0.714,
+   "S1": 0.143,
    "S4": 1.0,
    "estimated": 6,
    "n": 7,
    "obtain": 7,
    "settled": 0,
    "sized": 6,
-   "sourced": 5,
+   "sourced": 1,
    "unknown": 1
   },
   "seg.hand": {
-   "S1": 0.75,
+   "S1": 0.25,
    "S4": 1.0,
    "estimated": 3,
    "n": 4,
    "obtain": 4,
    "settled": 0,
    "sized": 3,
-   "sourced": 3,
+   "sourced": 1,
    "unknown": 1
   },
   "seg.head_neck": {
-   "S1": 0.571,
+   "S1": 0.0,
    "S4": 1.0,
    "estimated": 6,
    "n": 7,
    "obtain": 7,
    "settled": 0,
    "sized": 6,
-   "sourced": 4,
+   "sourced": 0,
    "unknown": 1
   },
   "seg.pelvis": {
-   "S1": 0.493,
+   "S1": 0.343,
    "S4": 0.97,
    "estimated": 67,
    "n": 67,
    "obtain": 65,
    "settled": 0,
    "sized": 67,
-   "sourced": 33,
+   "sourced": 23,
    "unknown": 0
   },
   "seg.shank": {
-   "S1": 0.704,
+   "S1": 0.519,
    "S4": 0.852,
    "estimated": 27,
    "n": 27,
    "obtain": 23,
    "settled": 0,
    "sized": 27,
-   "sourced": 19,
+   "sourced": 14,
    "unknown": 0
   },
   "seg.thigh": {
-   "S1": 0.634,
+   "S1": 0.479,
    "S4": 0.93,
    "estimated": 71,
    "n": 71,
    "obtain": 66,
    "settled": 0,
    "sized": 71,
-   "sourced": 45,
+   "sourced": 34,
    "unknown": 0
   },
   "seg.thorax": {
-   "S1": 0.566,
+   "S1": 0.484,
    "S4": 0.951,
-   "estimated": 114,
+   "estimated": 115,
    "n": 122,
    "obtain": 116,
-   "settled": 5,
+   "settled": 4,
    "sized": 119,
-   "sourced": 69,
+   "sourced": 59,
    "unknown": 3
   },
   "seg.upper_arm": {
-   "S1": 0.628,
+   "S1": 0.535,
    "S4": 0.93,
    "estimated": 42,
    "n": 43,
    "obtain": 40,
    "settled": 0,
    "sized": 42,
-   "sourced": 27,
+   "sourced": 23,
    "unknown": 1
   }
  }
