@@ -12,7 +12,7 @@ held at the point of its (shrunk) sole nearest to xi, moved step_capture_offset_
 out (so xi lands inside the new sole, not on its edge), then clipped to the reach box in the stance foot's frame: step_reach_forward_m ahead,
 step_reach_back_m behind, and between step_width_min_m and step_width_max_m to the swing foot's own side (the feet never land on
 or across each other), and to at most step_reach_m from the stance sole's centre (the legs' reach, shortened along the stance
-foot first).
+foot; a step wider than that circle keeps step_reach_side_m along it).
 
 Phases (Stepper.state):
   stand   both feet in support; the balance law aims at the stand point between them. A step begins when xi is outside the
@@ -102,15 +102,13 @@ def clip_reach(local, swing, params) -> np.ndarray:
     local = np.array(local, dtype=float)
     local[1] = s * min(max(s * local[1], float(params["step_width_min_m"])), float(params["step_width_max_m"]))
     local[0] = min(max(local[0], -float(params["step_reach_back_m"])), float(params["step_reach_forward_m"]))
-    # the leg's reach: at most step_reach_m from the stance sole's centre, shortened along the stance foot first (the width is
-    # kept). M2 pass 3: a 451 mm diagonal step left both legs straight and the QP without authority over the centre of mass
+    # the leg's reach: at most step_reach_m from the stance sole's centre, shortened along the stance foot (the width is kept). M2
+    # pass 3: a 451 mm diagonal step left both legs straight and the QP without authority over the centre of mass. A wide step
+    # keeps step_reach_side_m along the foot whatever its width (M3 session 2: stepping straight out she needs 0.55 m of width
+    # and 35 mm along the foot; a forward step only 20 mm longer than the circle falls)
     reach = float(params.get("step_reach_m", math.inf))
-    n = float(np.linalg.norm(local))
-    if n > reach:
-        if abs(local[1]) < reach:
-            local[0] = math.copysign(math.sqrt(reach * reach - local[1] * local[1]), local[0])
-        else:
-            local = local * (reach / n)
+    ahead = max(math.sqrt(max(0.0, reach * reach - local[1] * local[1])), float(params.get("step_reach_side_m", 0.0)))
+    local[0] = min(max(local[0], -ahead), ahead)
     return local
 
 

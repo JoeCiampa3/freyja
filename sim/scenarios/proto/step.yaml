@@ -161,8 +161,9 @@ params:
   step_reach_forward_m: 0.45         # landing spot limits in the stance foot's frame (sole centre to sole centre)
   step_reach_back_m: 0.35
   step_width_min_m: 0.15             # sideways, to the swing foot's own side: soles 0.10 m wide never overlap or cross
-  step_width_max_m: 0.40
+  step_width_max_m: 0.55             # straight out: at 0.40 the foot lands level with the capture point and a side step buys nothing (memo 129f)
   step_reach_m: 0.45                 # and at most this from the stance sole's centre (the legs' reach), shortened along the foot first
+  step_reach_side_m: 0.20            # ... but always this much along the foot: what step_reach_m leaves at 0.40 m of width
   step_stance_min_bw: 0.5            # while the swing foot unloads and swings the stance foot plans at least this share of her weight
   step_load_s: 0.03                  # a landed foot's force ceiling rises from step_load_floor to full over this
   step_load_floor: 0.2
