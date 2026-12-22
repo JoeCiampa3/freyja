@@ -7,16 +7,16 @@
 | S3 cable life on the sector (Feyrer, order of magnitude) | FAIL: back 2.58e+04 to 6.65e+04 bends (0.35 to 0.91 y), side 6.94e+03 to 1.86e+04 (0.10 to 0.25 y), against 730000 | FAIL: back 1.36e+05 to 3.69e+05 bends (1.87 to 5.05 y), side 1.76e+04 to 4.64e+04 (0.24 to 0.64 y), against 730000 |
 | S4 room for both shafts with bearings and the link's input sectors (least clearance; bar > 0, about 1 mm accuracy) | pass: span 30 2.2 mm; span 60 3.0 mm; span 90 no position | FAIL: span 30 no position; span 60 no position; span 90 no position |
 | S4 the same without the link's input sectors (a motor directly on each shaft; the motor itself is not modelled) | span 30 4.4 mm; span 60 2.7 mm; span 90 no position | span 30 -9.1 mm; span 60 no position; span 90 -11.5 mm |
-| S8 6905 static factor, forward-back, with the link's pull: opposing / square / adding (bar 1.5) | 8.97 / 1.11 / 0.78 | 8.97 / 1.11 / 0.78 |
-| S8 6905 static factor, side, with the link's pull: opposing / square / adding (bar 1.5) | 99.00 / 1.45 / 1.03 | 99.00 / 1.45 / 1.03 |
-| S8 6905 static factor, side, tendons alone | 2.05 | 2.05 |
+| S8 6905 static factor, worse bearing, forward-back, with the link's pull: opposing / square / adding; to the pelvis cavity / abdomen frame (bar 1.5) | 2.16 / 0.83 / 0.59; 0.62 / 0.60 | 2.16 / 0.83 / 0.59; 0.62 / 0.60 |
+| S8 6905 static factor, worse bearing, side, with the link's pull: opposing / square / adding; to the pelvis cavity / abdomen frame (bar 1.5) | 2.76 / 1.15 / 0.85; 0.90 / 0.88 | 2.76 / 1.15 / 0.85; 0.90 / 0.88 |
+| S8 6905 static factor, worse bearing, side, tendons alone | 1.30 | 1.30 |
 | S7 fall, side: first to give | side tendon breaks (one tendon 278 N m, shaft 297, hub 390; rated 179): FAIL | shaft reaches its allowable (one tendon 417 N m, shaft 316, hub 390; rated 268): pass |
-| S8 shaft stress / allowable, forward-back | 0.74 | 1.40 |
-| S8 6905 static factor, forward-back (bar 1.5) | 1.44 | 1.44 |
+| S8 shaft stress / allowable, forward-back | 0.77 | 1.47 |
+| S8 6905 static factor, forward-back, tendons alone (bar 1.5) | 1.42 | 1.42 |
 | S8 clamp hub: rated torque / hub rating | 0.63 | 1.22 |
 | S8 tendon factor, back pair (bar 4.0) | 3.76 | 3.76 |
 | S8 tendon factor, side (bar 4.0) | 2.56 | 2.56 |
-| S7 fall: first to give, forward-back | shaft passes its allowable at 304 N m, clamp hub slips at 390 (1.54 x rated), back tendons break at 757: pass | hub 390 N m is 0.80 x rated, so it slips in service: FAIL |
+| S7 fall: first to give, forward-back | shaft passes its allowable at 306 N m, clamp hub slips at 390 (1.54 x rated), back tendons break at 757: pass | hub 390 N m is 0.80 x rated, so it slips in service: FAIL |
 | Forward-back: rated torque, N m | 253 | 489 |
 | Forward-back: recurring torque, N m | 167 | 322 |
 | Forward-back: speed, rad/s | 2.23 | 1.15 |
@@ -62,6 +62,6 @@ Side preload now 300 N; none slack in walking needs 540 N, in every recurring ro
 
 | Axis | Carries x1.5 loads | Longest open run, bound, mm | Reaches pelvis and abdomen | Reaches the chest | Scorer items still failing |
 |---|---|---|---|---|---|
-| forward-back | FAIL: bearings tendons alone, bearings with link adding, tendon factor 4 in moving cases | 313 | pass | FAIL | S1 tendon strand goes slack in recurring rows; S3 cable life on the sector; S8 bearing static factor, tendons alone; S8 bearing static factor with the link's pull added; S8 tendon factor 4.0 in moving cases |
-| side | FAIL: bearings with link adding, tendon factor 4 in moving cases | 192 | pass | FAIL | S1 tendon strand goes slack in recurring rows; S3 cable life on the sector; S7 fall order; S8 bearing static factor with the link's pull added; S8 tendon factor 4.0 in moving cases |
+| forward-back | FAIL: bearings tendons alone, bearings with link to pelvis cavity, bearings with link to abdomen frame, tendon factor 4 in moving cases | 313 | pass | FAIL | S1 tendon strand goes slack in recurring rows; S3 cable life on the sector; S8 bearing static factor, tendons alone; S8 bearing static factor with a link to either pelvis-carried zone; S8 tendon factor 4.0 in moving cases |
+| side | FAIL: bearings tendons alone, bearings with link to pelvis cavity, bearings with link to abdomen frame, tendon factor 4 in moving cases | 192 | pass | FAIL | S1 tendon strand goes slack in recurring rows; S3 cable life on the sector; S7 fall order; S8 bearing static factor, tendons alone; S8 bearing static factor with a link to either pelvis-carried zone; S4 side tendon guides not placed; S8 tendon factor 4.0 in moving cases |
 | twist | pass; not sized: sector collar anchor | 2687 | n/a | pass | S8: sector, shaft-top collar and cable anchor not sized (None above) |

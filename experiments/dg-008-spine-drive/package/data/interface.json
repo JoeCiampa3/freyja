@@ -164,23 +164,42 @@
     "D_over_d_back": 22.7,
     "D_over_d_front": 12.938999999999998,
     "bearings_with_link": {
+     "layout": {
+      "link_share_same_bearing": 0.8043478260869565,
+      "tendon_share": 0.5
+     },
      "link_adds_to_tendons": {
-      "c0_needed_n": 8698.846184751395,
-      "radial_n": 11598.461579668527,
-      "static_factor_6905": 0.7845868124400055
+      "angle_between_pulls_deg": 0.0,
+      "c0_needed_n": 11516.3548452776,
+      "static_factor_6905": 0.5926354381828259,
+      "worst_bearing_n": 7677.569896851733
      },
      "link_opposes_tendons": {
-      "c0_needed_n": 760.9759982141309,
-      "radial_n": 1014.6346642855078,
-      "static_factor_6905": 8.968745421691361
+      "angle_between_pulls_deg": 180.0,
+      "c0_needed_n": 3162.981803138292,
+      "static_factor_6905": 2.1577740324741277,
+      "worst_bearing_n": 2108.654535425528
      },
-     "link_pull_n": 5291.913457691509,
+     "link_pull_n": 5568.915361426205,
      "link_square_to_tendons": {
-      "c0_needed_n": 6174.504409902947,
-      "radial_n": 8232.672546537264,
-      "static_factor_6905": 1.105351870678683
+      "angle_between_pulls_deg": 90.0,
+      "c0_needed_n": 8255.885268447324,
+      "static_factor_6905": 0.8266829998333506,
+      "worst_bearing_n": 5503.923512298215
      },
-     "tendon_pull_n": 6306.548121977017
+     "tendon_pull_n": 6396.449864452614,
+     "to abdomen frame": {
+      "angle_between_pulls_deg": 22.698483884478684,
+      "c0_needed_n": 11297.493823474391,
+      "static_factor_6905": 0.6041162851373938,
+      "worst_bearing_n": 7531.662548982928
+     },
+     "to pelvis cavity": {
+      "angle_between_pulls_deg": 36.67686988358371,
+      "c0_needed_n": 10948.20033293961,
+      "static_factor_6905": 0.6233901273678535,
+      "worst_bearing_n": 7298.80022195974
+     }
     },
     "coupling": {
      "ruland_25_20": {
@@ -193,40 +212,40 @@
      }
     },
     "peak_power_w": 276.0098315615677,
-    "power_bound_w": 371.2077012948155,
-    "radial_load_factored_n": 6306.548121977017,
+    "power_bound_w": 397.06319333728237,
+    "radial_load_factored_n": 6396.449864452614,
     "sector_radius_back_mm": 45.4,
     "sector_radius_front_mm": 25.877999999999997,
     "shaft": {
      "span_30": {
-      "bearing_radial_n": 3153.2740609885086,
-      "bend_mpa": 37.05022221457699,
-      "ratio_to_allowable": 0.7372707030581843,
-      "shear_mpa": 94.09714141877006,
-      "static_factor_6805": 0.9989616947575175,
-      "static_factor_6905": 1.442944670205303,
-      "von_mises_mpa": 167.13926838329039
+      "bearing_radial_n": 3198.224932226307,
+      "bend_mpa": 37.57838428862683,
+      "ratio_to_allowable": 0.7745065508121958,
+      "shear_mpa": 99.02259749763091,
+      "static_factor_6805": 0.9849213444181559,
+      "static_factor_6905": 1.4226641641595585,
+      "von_mises_mpa": 175.58063506912478
      },
      "span_60": {
-      "bearing_radial_n": 3153.2740609885086,
-      "bend_mpa": 74.10044442915398,
-      "ratio_to_allowable": 0.7897461350680192,
-      "shear_mpa": 94.09714141877006,
-      "static_factor_6805": 0.9989616947575175,
-      "static_factor_6905": 1.442944670205303,
-      "von_mises_mpa": 179.03544881991994
+      "bearing_radial_n": 3198.224932226307,
+      "bend_mpa": 75.15676857725366,
+      "ratio_to_allowable": 0.8260097629643921,
+      "shear_mpa": 99.02259749763091,
+      "static_factor_6805": 0.9849213444181559,
+      "static_factor_6905": 1.4226641641595585,
+      "von_mises_mpa": 187.25641326402769
      },
      "span_90": {
-      "bearing_radial_n": 3153.2740609885086,
-      "bend_mpa": 111.15066664373096,
-      "ratio_to_allowable": 0.8702013588626955,
-      "shear_mpa": 94.09714141877006,
-      "static_factor_6805": 0.9989616947575175,
-      "static_factor_6905": 1.442944670205303,
-      "von_mises_mpa": 197.27464805417304
+      "bearing_radial_n": 3198.224932226307,
+      "bend_mpa": 112.73515286588051,
+      "ratio_to_allowable": 0.9053608933909371,
+      "shear_mpa": 99.02259749763091,
+      "static_factor_6805": 0.9849213444181559,
+      "static_factor_6905": 1.4226641641595585,
+      "von_mises_mpa": 205.24531453172543
      }
     },
-    "shaft_allowable_torque_nm": 304.21531718987404,
+    "shaft_allowable_torque_nm": 306.0844662433472,
     "shaft_speed_min_jerk_rad_s": 1.8147215300623696,
     "shaft_speed_rad_s": 2.225054734041038,
     "standing_torque_nm": 12.975320000000007,
@@ -259,23 +278,42 @@
    "side": {
     "D_over_d": 16.675,
     "bearings_with_link": {
+     "layout": {
+      "link_share_same_bearing": 0.34615384615384615,
+      "tendon_share": 0.6538461538461539
+     },
      "link_adds_to_tendons": {
-      "c0_needed_n": 6646.257158208535,
-      "radial_n": 8861.676210944714,
-      "static_factor_6905": 1.0268937595306113
+      "angle_between_pulls_deg": 0.0,
+      "c0_needed_n": 8040.842218830319,
+      "static_factor_6905": 0.848791683042478,
+      "worst_bearing_n": 5360.561479220213
      },
      "link_opposes_tendons": {
-      "c0_needed_n": 0.0,
-      "radial_n": 0.0,
-      "static_factor_6905": 99.0
+      "angle_between_pulls_deg": 180.0,
+      "c0_needed_n": 2474.1052981016373,
+      "static_factor_6905": 2.758572969888053,
+      "worst_bearing_n": 1649.403532067758
      },
-     "link_pull_n": 4430.838105472357,
+     "link_pull_n": 5360.561479220213,
      "link_square_to_tendons": {
-      "c0_needed_n": 4699.613506078887,
-      "radial_n": 6266.151341438517,
-      "static_factor_6905": 1.4522470818444864
+      "angle_between_pulls_deg": 90.0,
+      "c0_needed_n": 5948.795702250107,
+      "static_factor_6905": 1.1472910386582065,
+      "worst_bearing_n": 3965.863801500071
      },
-     "tendon_pull_n": 4430.838105472357
+     "tendon_pull_n": 5360.561479220213,
+     "to abdomen frame": {
+      "angle_between_pulls_deg": 34.53792385547135,
+      "c0_needed_n": 7713.421544110783,
+      "static_factor_6905": 0.8848213417314013,
+      "worst_bearing_n": 5142.281029407189
+     },
+     "to pelvis cavity": {
+      "angle_between_pulls_deg": 39.84281231298067,
+      "c0_needed_n": 7606.543169694506,
+      "static_factor_6905": 0.8972538310426897,
+      "worst_bearing_n": 5071.028779796337
+     }
     },
     "coupling": {
      "ruland_25_20": {
@@ -288,39 +326,39 @@
      }
     },
     "peak_power_w": 74.02384932861104,
-    "power_bound_w": 98.46363160544347,
-    "radial_load_factored_n": 4430.838105472357,
+    "power_bound_w": 122.92116649930989,
+    "radial_load_factored_n": 5360.561479220213,
     "sector_radius_mm": 33.35,
     "shaft": {
      "span_30": {
-      "bearing_radial_n": 2215.4190527361784,
-      "bend_mpa": 26.030648340332192,
-      "ratio_to_allowable": 0.4568450174266229,
-      "shear_mpa": 57.87480814333857,
-      "static_factor_6805": 1.4218528978116158,
-      "static_factor_6905": 2.0537875190612227,
-      "von_mises_mpa": 103.5667654506154
+      "bearing_radial_n": 3504.9825056439854,
+      "bend_mpa": 31.49266288921124,
+      "ratio_to_allowable": 0.5527048707480969,
+      "shear_mpa": 70.01868715701299,
+      "static_factor_6805": 0.8987206055743885,
+      "static_factor_6905": 1.2981519858296722,
+      "von_mises_mpa": 125.29819419859358
      },
      "span_60": {
-      "bearing_radial_n": 2215.4190527361784,
-      "bend_mpa": 52.061296680664384,
-      "ratio_to_allowable": 0.4982581332515297,
-      "shear_mpa": 57.87480814333857,
-      "static_factor_6805": 1.4218528978116158,
-      "static_factor_6905": 2.0537875190612227,
-      "von_mises_mpa": 112.95511880812177
+      "bearing_radial_n": 3504.9825056439854,
+      "bend_mpa": 62.98532577842248,
+      "ratio_to_allowable": 0.6028077064060506,
+      "shear_mpa": 70.01868715701299,
+      "static_factor_6805": 0.8987206055743885,
+      "static_factor_6905": 1.2981519858296722,
+      "von_mises_mpa": 136.65650704225166
      },
      "span_90": {
-      "bearing_radial_n": 2215.4190527361784,
-      "bend_mpa": 78.09194502099658,
-      "ratio_to_allowable": 0.5605213314622782,
-      "shear_mpa": 57.87480814333857,
-      "static_factor_6805": 1.4218528978116158,
-      "static_factor_6905": 2.0537875190612227,
-      "von_mises_mpa": 127.07018584249847
+      "bearing_radial_n": 3504.9825056439854,
+      "bend_mpa": 94.47798866763371,
+      "ratio_to_allowable": 0.678135600126512,
+      "shear_mpa": 70.01868715701299,
+      "static_factor_6805": 0.8987206055743885,
+      "static_factor_6905": 1.2981519858296722,
+      "von_mises_mpa": 153.73334054868025
      }
     },
-    "shaft_allowable_torque_nm": 296.57007273157126,
+    "shaft_allowable_torque_nm": 296.5700727315713,
     "shaft_speed_min_jerk_rad_s": 0.7811934768280353,
     "shaft_speed_rad_s": 0.9046847754466715,
     "stroke_each_way_deg": 23.871514242878558,
@@ -478,23 +516,42 @@
     "D_over_d_back": 43.85964912280702,
     "D_over_d_front": 25.0,
     "bearings_with_link": {
+     "layout": {
+      "link_share_same_bearing": 0.8043478260869565,
+      "tendon_share": 0.5
+     },
      "link_adds_to_tendons": {
-      "c0_needed_n": 8698.846184751395,
-      "radial_n": 11598.461579668527,
-      "static_factor_6905": 0.7845868124400055
+      "angle_between_pulls_deg": 0.0,
+      "c0_needed_n": 11516.3548452776,
+      "static_factor_6905": 0.5926354381828259,
+      "worst_bearing_n": 7677.569896851733
      },
      "link_opposes_tendons": {
-      "c0_needed_n": 760.9759982141309,
-      "radial_n": 1014.6346642855078,
-      "static_factor_6905": 8.968745421691361
+      "angle_between_pulls_deg": 180.0,
+      "c0_needed_n": 3162.981803138292,
+      "static_factor_6905": 2.1577740324741277,
+      "worst_bearing_n": 2108.654535425528
      },
-     "link_pull_n": 5291.913457691509,
+     "link_pull_n": 5568.915361426205,
      "link_square_to_tendons": {
-      "c0_needed_n": 6174.504409902947,
-      "radial_n": 8232.672546537264,
-      "static_factor_6905": 1.105351870678683
+      "angle_between_pulls_deg": 90.0,
+      "c0_needed_n": 8255.885268447324,
+      "static_factor_6905": 0.8266829998333506,
+      "worst_bearing_n": 5503.923512298215
      },
-     "tendon_pull_n": 6306.548121977017
+     "tendon_pull_n": 6396.449864452614,
+     "to abdomen frame": {
+      "angle_between_pulls_deg": 22.698483884478684,
+      "c0_needed_n": 11297.493823474391,
+      "static_factor_6905": 0.6041162851373938,
+      "worst_bearing_n": 7531.662548982928
+     },
+     "to pelvis cavity": {
+      "angle_between_pulls_deg": 36.67686988358371,
+      "c0_needed_n": 10948.20033293961,
+      "static_factor_6905": 0.6233901273678535,
+      "worst_bearing_n": 7298.80022195974
+     }
     },
     "coupling": {
      "ruland_25_20": {
@@ -507,40 +564,40 @@
      }
     },
     "peak_power_w": 276.0098315615677,
-    "power_bound_w": 371.2077012948155,
-    "radial_load_factored_n": 6306.548121977017,
+    "power_bound_w": 397.06319333728237,
+    "radial_load_factored_n": 6396.449864452614,
     "sector_radius_back_mm": 87.71929824561404,
     "sector_radius_front_mm": 50.0,
     "shaft": {
      "span_30": {
-      "bearing_radial_n": 3153.2740609885086,
-      "bend_mpa": 37.05022221457699,
-      "ratio_to_allowable": 1.3986536334108182,
-      "shear_mpa": 181.809145642573,
-      "static_factor_6805": 0.9989616947575175,
-      "static_factor_6905": 1.442944670205303,
-      "von_mises_mpa": 317.07477869423246
+      "bearing_radial_n": 3198.224932226307,
+      "bend_mpa": 37.57838428862683,
+      "ratio_to_allowable": 1.4711508819259582,
+      "shear_mpa": 191.32583178304142,
+      "static_factor_6805": 0.9849213444181559,
+      "static_factor_6905": 1.4226641641595585,
+      "von_mises_mpa": 333.5099049326147
      },
      "span_60": {
-      "bearing_radial_n": 3153.2740609885086,
-      "bend_mpa": 74.10044442915398,
-      "ratio_to_allowable": 1.427011862081128,
-      "shear_mpa": 181.809145642573,
-      "static_factor_6805": 0.9989616947575175,
-      "static_factor_6905": 1.442944670205303,
-      "von_mises_mpa": 323.5035891337917
+      "bearing_radial_n": 3198.224932226307,
+      "bend_mpa": 75.15676857725366,
+      "ratio_to_allowable": 1.4989051499854857,
+      "shear_mpa": 191.32583178304142,
+      "static_factor_6805": 0.9849213444181559,
+      "static_factor_6905": 1.4226641641595585,
+      "von_mises_mpa": 339.8017975017096
      },
      "span_90": {
-      "bearing_radial_n": 3153.2740609885086,
-      "bend_mpa": 111.15066664373096,
-      "ratio_to_allowable": 1.4730628980569211,
-      "shear_mpa": 181.809145642573,
-      "static_factor_6805": 0.9989616947575175,
-      "static_factor_6905": 1.442944670205303,
-      "von_mises_mpa": 333.943358989504
+      "bearing_radial_n": 3198.224932226307,
+      "bend_mpa": 112.73515286588051,
+      "ratio_to_allowable": 1.544054036432066,
+      "shear_mpa": 191.32583178304142,
+      "static_factor_6805": 0.9849213444181559,
+      "static_factor_6905": 1.4226641641595585,
+      "von_mises_mpa": 350.03705005914935
      }
     },
-    "shaft_allowable_torque_nm": 325.2971802268238,
+    "shaft_allowable_torque_nm": 325.9054433819625,
     "shaft_speed_min_jerk_rad_s": 0.9392272750990799,
     "shaft_speed_rad_s": 1.1515993281502794,
     "standing_torque_nm": 25.07017543859651,
@@ -573,23 +630,42 @@
    "side": {
     "D_over_d": 25.0,
     "bearings_with_link": {
+     "layout": {
+      "link_share_same_bearing": 0.34615384615384615,
+      "tendon_share": 0.6538461538461539
+     },
      "link_adds_to_tendons": {
-      "c0_needed_n": 6646.257158208535,
-      "radial_n": 8861.676210944714,
-      "static_factor_6905": 1.0268937595306113
+      "angle_between_pulls_deg": 0.0,
+      "c0_needed_n": 8040.842218830319,
+      "static_factor_6905": 0.848791683042478,
+      "worst_bearing_n": 5360.561479220213
      },
      "link_opposes_tendons": {
-      "c0_needed_n": 0.0,
-      "radial_n": 0.0,
-      "static_factor_6905": 99.0
+      "angle_between_pulls_deg": 180.0,
+      "c0_needed_n": 2474.1052981016373,
+      "static_factor_6905": 2.758572969888053,
+      "worst_bearing_n": 1649.403532067758
      },
-     "link_pull_n": 4430.838105472357,
+     "link_pull_n": 5360.561479220213,
      "link_square_to_tendons": {
-      "c0_needed_n": 4699.613506078887,
-      "radial_n": 6266.151341438517,
-      "static_factor_6905": 1.4522470818444864
+      "angle_between_pulls_deg": 90.0,
+      "c0_needed_n": 5948.795702250107,
+      "static_factor_6905": 1.1472910386582065,
+      "worst_bearing_n": 3965.863801500071
      },
-     "tendon_pull_n": 4430.838105472357
+     "tendon_pull_n": 5360.561479220213,
+     "to abdomen frame": {
+      "angle_between_pulls_deg": 34.53792385547135,
+      "c0_needed_n": 7713.421544110783,
+      "static_factor_6905": 0.8848213417314013,
+      "worst_bearing_n": 5142.281029407189
+     },
+     "to pelvis cavity": {
+      "angle_between_pulls_deg": 39.84281231298067,
+      "c0_needed_n": 7606.543169694506,
+      "static_factor_6905": 0.8972538310426897,
+      "worst_bearing_n": 5071.028779796337
+     }
     },
     "coupling": {
      "ruland_25_20": {
@@ -602,39 +678,39 @@
      }
     },
     "peak_power_w": 74.02384932861104,
-    "power_bound_w": 98.46363160544347,
-    "radial_load_factored_n": 4430.838105472357,
+    "power_bound_w": 122.92116649930989,
+    "radial_load_factored_n": 5360.561479220213,
     "sector_radius_mm": 50.0,
     "shaft": {
      "span_30": {
-      "bearing_radial_n": 2215.4190527361784,
-      "bend_mpa": 26.030648340332192,
-      "ratio_to_allowable": 0.6728084697402597,
-      "shear_mpa": 86.76882780110729,
-      "static_factor_6805": 1.4218528978116158,
-      "static_factor_6905": 2.0537875190612227,
-      "von_mises_mpa": 152.52568009011685
+      "bearing_radial_n": 3504.9825056439854,
+      "bend_mpa": 31.49266288921124,
+      "ratio_to_allowable": 0.8139839641914075,
+      "shear_mpa": 104.97554296403746,
+      "static_factor_6805": 0.8987206055743885,
+      "static_factor_6905": 1.2981519858296722,
+      "von_mises_mpa": 184.53016468219207
      },
      "span_60": {
-      "bearing_radial_n": 2215.4190527361784,
-      "bend_mpa": 52.061296680664384,
-      "ratio_to_allowable": 0.701587510121152,
-      "shear_mpa": 86.76882780110729,
-      "static_factor_6805": 1.4218528978116158,
-      "static_factor_6905": 2.0537875190612227,
-      "von_mises_mpa": 159.04988854446515
+      "bearing_radial_n": 3504.9825056439854,
+      "bend_mpa": 62.98532577842248,
+      "ratio_to_allowable": 0.8488017146039535,
+      "shear_mpa": 104.97554296403746,
+      "static_factor_6805": 0.8987206055743885,
+      "static_factor_6905": 1.2981519858296722,
+      "von_mises_mpa": 192.42334870071625
      },
      "span_90": {
-      "bearing_radial_n": 2215.4190527361784,
-      "bend_mpa": 78.09194502099658,
-      "ratio_to_allowable": 0.747093053127215,
-      "shear_mpa": 86.76882780110729,
-      "static_factor_6805": 1.4218528978116158,
-      "static_factor_6905": 2.0537875190612227,
-      "von_mises_mpa": 169.3659951439396
+      "bearing_radial_n": 3504.9825056439854,
+      "bend_mpa": 94.47798866763371,
+      "ratio_to_allowable": 0.9038556920056612,
+      "shear_mpa": 104.97554296403746,
+      "static_factor_6805": 0.8987206055743885,
+      "static_factor_6905": 1.2981519858296722,
+      "von_mises_mpa": 204.90408537768337
      }
     },
-    "shaft_allowable_torque_nm": 315.7723050619322,
+    "shaft_allowable_torque_nm": 315.7723050619321,
     "shaft_speed_min_jerk_rad_s": 0.5210560490442996,
     "shaft_speed_rad_s": 0.6034247452229299,
     "stroke_each_way_deg": 15.9223,
@@ -709,6 +785,26 @@
   "side": {
    "set_a_8x19": 169.3321044330529,
    "set_b_8x36_discard": 253.46636721744795
+  }
+ },
+ "side_tendon_guides": {
+  "motor on the shaft": {
+   "added_pull_plain_bush_mu_0p15": 0.057070571190619646,
+   "added_pull_roller_1p28pct_per_pass": 0.0256,
+   "guide_reaction_rated_n": 990.3164257579605,
+   "guide_reaction_recurring_n": 602.9015923207804,
+   "note": "the tendon turns at the plate and turns back into the sector's plane: two turns of this angle each. Neither guide is placed in room.py, and their friction is in no force, torque or link number of this package",
+   "turn_deg": 10.6,
+   "turns_per_tendon": 2
+  },
+  "with link sectors, 60 mm spacing": {
+   "added_pull_plain_bush_mu_0p15": 0.3835203661361124,
+   "added_pull_roller_1p28pct_per_pass": 0.0256,
+   "guide_reaction_rated_n": 5521.786529389142,
+   "guide_reaction_recurring_n": 3361.6466458951786,
+   "note": "the tendon turns at the plate and turns back into the sector's plane: two turns of this angle each. Neither guide is placed in room.py, and their friction is in no force, torque or link number of this package",
+   "turn_deg": 62.0,
+   "turns_per_tendon": 2
   }
  },
  "twist": {

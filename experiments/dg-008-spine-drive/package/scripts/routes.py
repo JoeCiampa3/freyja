@@ -121,7 +121,7 @@ def main():
                 strain = l["preload_n"] / (LINKS[l["link"]]["ea"]) * 100.0
                 l["preload_strain_pct"] = strain
                 l["months_to_lose_preload_sk78_rate"] = strain / creep["sk78"]
-                l["creep_note"] = "SK78's rate is not DM20's: sources.json dyneema_creep_dm20 gives under 0.3 % in all for DM20 (load not captured), against this preload strain. Unresolved, so the headline uses steel."
+                l["creep_note"] = "SK78's rate is not DM20's: sources.json dyneema_creep_dm20 reads under 0.3 % in 100 days at 70 C for DM20 (load not captured), against this preload strain. Unresolved, so the headline uses steel."
     # the link's own cable on its idlers and input sector: Feyrer's count (interface.feyrer, same caveats: order of magnitude, outside its
     # diameter range) at the everyday taut-strand tension, for the idler sizes the friction source measured (D/d 12.5 and 37.5) and 25
     import interface as itf

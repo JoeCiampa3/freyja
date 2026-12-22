@@ -28,6 +28,14 @@ DESIGN = {
 }
 
 
+# Where the loads sit between the bearing centres, as room.py fitted them [design]: forward-back, bearings 69 mm apart (60 mm clear),
+# tendon sectors at the middle, link sector 21 mm to one side; side, bearings 39 mm apart, tendon sector 13.5 mm from one and the link
+# sector 13.5 mm from the other. tendon_share is the larger share of the tendons' pull on one bearing; link_share_same_bearing is the
+# link's share on that same bearing.
+LAYOUT = {"fe": {"tendon_share": 0.5, "link_share_same_bearing": (34.5 + 21.0) / 69.0},
+          "side": {"tendon_share": 25.5 / 39.0, "link_share_same_bearing": 13.5 / 39.0}}
+
+
 def feyrer(S, d, Dd, cset):
     """Bending cycles from Feyrer's formula with fd = fL = fC = 1 (sources.json; fetch-summary; outside its d >= 6 mm validity, so an
     order of magnitude). S N, d mm."""
@@ -62,6 +70,22 @@ def main():
     pk = DESIGN["min_jerk_peak_factor"]["value"]
     spd = dl.val(k["speeds_rad_s"])
 
+    # where the pelvis-carried motor zones lie as seen from each fitted shaft: the angle between the link's pull and the tendons' pull
+    fr = R["s1_frame"]
+    up = [-x for x in fr["down_normal"]]
+    fwd = fr["forward"]
+    g = R["pair_scan"]["A1 span 60 | hip: none"]["straight_below"]["gentlest"]
+    def centre(shift, drop, along=0.0):
+        return [fr["pivot_mm"][i] + (shift + along) * fwd[i] - drop * up[i] for i in range(3)]
+    def angle(c, axis, pt):
+        v = [pt[i] - c[i] for i in range(3)]
+        d = sum(v[i] * axis[i] for i in range(3))
+        v = [v[i] - d * axis[i] for i in range(3)]
+        return math.degrees(math.acos(sum(v[i] * up[i] for i in range(3)) / math.sqrt(sum(x * x for x in v))))
+    zpts = {"pelvis cavity": R["motor_zones"]["hip"]["none"]["pelvis cavity"]["point_mm"], "abdomen frame": R["motor_zones"]["hip"]["none"]["abdomen, in front of the column"]["point_mm"]}
+    zone_angle = {"fe": {z: angle(centre(*g["fb"]), [0.0, 0.0, 1.0], pt) for z, pt in zpts.items()},
+                  "side": {z: angle(centre(*g["side"], along=12.0), fwd, pt) for z, pt in zpts.items()}}
+
     def sector_module(name, r_b, r_s):
         r_f = rho * r_b
         fe, ex, sd = sm["fe_flexing"]["sizing"], sm["fe_extending"]["sizing"], sm["side"]["sizing"]
@@ -72,12 +96,12 @@ def main():
         stroke = [tr["back_flex"] / r_b / dl.RAD, -tr["back_ext"] / r_b / dl.RAD]
         v_mj = pk * tr["back_flex"] / 1.0                     # mm/s: a brisk 1 s minimum-jerk forward bend over the column's whole forward travel
         v_t = max(v_mj, spd["fe"] * tr["back_flex"] / (tr["total_flex_deg"] * dl.RAD))   # record 0049 D3's peak joint speed, spread over the column's travel
-        fz = fe["x1_5"]["move_nominal"]
+        fz = fe["x1_5"]["move_bound"]     # the rating is at worst-case pivot friction, so the shaft and bearings are checked there too
         radial = fz["T_loaded_group_n"] + fz["T_other_group_n"]   # both pairs pull the shaft the same way (up)
         out["fe"] = {"sector_radius_back_mm": r_b, "sector_radius_front_mm": r_f, "D_over_d_back": 2 * r_b / ten["d_mm"], "D_over_d_front": 2 * r_f / ten["d_mm"],
                      "torque_nm": tq, "torque_back_bend_nm": tq_back, "stroke_deg": stroke, "tendon_speed_mm_s": v_t, "shaft_speed_rad_s": v_t / r_b,
                      "shaft_speed_min_jerk_rad_s": v_mj / r_b,
-                     "peak_power_w": everyday["fe_flexing"]["F_n"] * v_mj / 1000.0, "power_bound_w": fe["x1"]["move_nominal"]["F_n"] * v_t / 1000.0,
+                     "peak_power_w": everyday["fe_flexing"]["F_n"] * v_mj / 1000.0, "power_bound_w": fe["x1"]["move_bound"]["F_n"] * v_t / 1000.0,
                      "walk_hold_torque_nm": {"p95": sm["fe_flexing"]["walk_p95"]["x1"]["hold"]["F_n"] * r_b / 1000.0, "max": sm["fe_flexing"]["walk_max"]["x1"]["hold"]["F_n"] * r_b / 1000.0},
                      "standing_torque_nm": abs(2 * dl.val(k["preload_n"])["back"] - rho * 2 * dl.val(k["preload_n"])["front"]) * r_b / 1000.0,
                      "radial_load_factored_n": radial}
@@ -85,15 +109,16 @@ def main():
         tqs = {f"{fac}_{m}": sd[fac][m]["F_n"] * r_s / 1000.0 for fac in ("x1", "x1_5") for m in ("hold", "move_nominal", "move_bound")}
         v_smj = pk * tr["side_each_way"] / 1.0
         v_s = max(v_smj, spd["side"] * tr["side_each_way"] / (tr["total_side_deg"] * dl.RAD))
-        sz = sd["x1_5"]["move_nominal"]
+        sz = sd["x1_5"]["move_bound"]
         out["side"] = {"sector_radius_mm": r_s, "D_over_d": 2 * r_s / ten["d_mm"], "torque_nm": tqs, "stroke_each_way_deg": tr["side_each_way"] / r_s / dl.RAD,
                        "tendon_speed_mm_s": v_s, "shaft_speed_rad_s": v_s / r_s, "shaft_speed_min_jerk_rad_s": v_smj / r_s,
-                       "peak_power_w": everyday["side"]["F_n"] * v_smj / 1000.0, "power_bound_w": sd["x1"]["move_nominal"]["F_n"] * v_s / 1000.0,
+                       "peak_power_w": everyday["side"]["F_n"] * v_smj / 1000.0, "power_bound_w": sd["x1"]["move_bound"]["F_n"] * v_s / 1000.0,
                        "walk_hold_torque_nm": {"p95": sm["side"]["walk_p95"]["x1"]["hold"]["F_n"] * r_s / 1000.0, "max": sm["side"]["walk_max"]["x1"]["hold"]["F_n"] * r_s / 1000.0},
                        "radial_load_factored_n": sz["T_loaded_group_n"] + sz["T_other_group_n"]}
         # ---- shaft and bearings, per axis, at the factored nominal load, for the bearing spacings room.py scanned
         zp = math.pi / 32.0 * sh["od_mm"] ** 3 * (1 - (sh["bore_mm"] / sh["od_mm"]) ** 4)
-        for ax, key in (("fe", "x1_5_move_nominal"), ("side", "x1_5_move_nominal")):
+        for ax, key in (("fe", "x1_5_move_bound"), ("side", "x1_5_move_bound")):
+            lay = LAYOUT[ax]
             a = out[ax]
             a["shaft"] = {}
             for span in (30.0, 60.0, 90.0):
@@ -103,18 +128,26 @@ def main():
                 tau = a["torque_nm"][key] * 1000.0 / (2 * zp)
                 vm = math.sqrt(sig * sig + 3 * tau * tau)
                 a["shaft"][f"span_{span:g}"] = {"bend_mpa": sig, "shear_mpa": tau, "von_mises_mpa": vm, "ratio_to_allowable": vm / sh["allowable_mpa"],
-                                               "bearing_radial_n": w / 2.0, "static_factor_6905": brg["c0_n"] / (w / 2.0), "static_factor_6805": brg["alt"]["c0_n"] / (w / 2.0)}
-            # the link's pull on the same shaft (routes.py's preload rule at the sector's own radius): both strands taut carry 2 P,
-            # and past that the one taut strand carries the factored force. Its direction is the motor's, so the bearing load runs from
-            # tendons less link (motor on the far side of the shaft from the column) to tendons plus link (motor on the column's side).
+                                               "bearing_radial_n": w * lay["tendon_share"], "static_factor_6905": brg["c0_n"] / (w * lay["tendon_share"]), "static_factor_6805": brg["alt"]["c0_n"] / (w * lay["tendon_share"])}
+            # the link's pull on the same shaft (routes.py's preload rule at the sector's own radius, sized on worst-case pivot friction):
+            # both strands taut carry 2 P, and past that the one taut strand carries the factored force. Each bearing takes its lever
+            # share of the tendons' pull and of the link's pull (LAYOUT, the positions room.py fitted), added as vectors at the angle
+            # between the two pulls. The angle is the motor's choice: 180 deg cancels, 0 adds; the angles to the two pelvis-carried
+            # zones room.py found are computed from its frame.
             r_in = r_b if ax == "fe" else r_s
-            f_rec = a["torque_nm"]["x1_move_nominal"] * 1000.0 / r_in
-            f_fac = a["torque_nm"]["x1_5_move_nominal"] * 1000.0 / r_in
-            link = max(f_rec / 0.95, f_fac)
+            f_recb = a["torque_nm"]["x1_move_bound"] * 1000.0 / r_in
+            f_fac = a["torque_nm"]["x1_5_move_bound"] * 1000.0 / r_in
+            link = max(f_recb / 0.95, f_fac)
             w = a["radial_load_factored_n"]
-            a["bearings_with_link"] = {"link_pull_n": link, "tendon_pull_n": w}
-            for nm_, tot in (("link_opposes_tendons", abs(w - link)), ("link_square_to_tendons", math.hypot(w, link)), ("link_adds_to_tendons", w + link)):
-                a["bearings_with_link"][nm_] = {"radial_n": tot, "static_factor_6905": min(99.0, brg["c0_n"] / max(tot / 2.0, 1e-9)), "c0_needed_n": DESIGN["static_factor"]["value"] * tot / 2.0}
+            st, sl = lay["tendon_share"], lay["link_share_same_bearing"]
+            def worst(phi_deg):
+                c = math.cos(phi_deg * dl.RAD)
+                return max(math.sqrt((x * w) ** 2 + (y * link) ** 2 + 2 * x * w * y * link * c) for x, y in ((st, sl), (1 - st, 1 - sl)))
+            a["bearings_with_link"] = {"link_pull_n": link, "tendon_pull_n": w, "layout": lay}
+            cases = [("link_opposes_tendons", 180.0), ("link_square_to_tendons", 90.0), ("link_adds_to_tendons", 0.0)] + [(f"to {z}", ang) for z, ang in zone_angle[ax].items()]
+            for nm_, phi in cases:
+                tot = worst(phi)
+                a["bearings_with_link"][nm_] = {"angle_between_pulls_deg": phi, "worst_bearing_n": tot, "static_factor_6905": min(99.0, brg["c0_n"] / max(tot, 1e-9)), "c0_needed_n": DESIGN["static_factor"]["value"] * tot}
             a["tendon_break_torque_nm"] = ten["mbl_n"] * (2 * r_b if ax == "fe" else r_s) / 1000.0
             a["shaft_allowable_torque_nm"] = min(a["torque_nm"][key] / a["shaft"][sp]["ratio_to_allowable"] for sp in ("span_30", "span_60"))   # stress is linear in the load
             hubs = {"trantorque_gt_25": S["hub_torque_trantorque_gt_25"]["value"], "ruland_25_20": S["hub_torque_ruland_25_20"]["value"]}
@@ -179,7 +212,18 @@ def main():
         twist["sectors"][f"R{r:g}"] = {"force_rated_n": twist["rated_nm"] * 1000.0 / r, "travel_each_way_mm": twist["stroke_each_way_deg"] * dl.RAD * r,
                                        "clear": row["clear_of_ribs_cartilage_skin"], "ribs_mm": row["ribs_mm"], "upper_vertebrae_mm": row["upper_vertebrae_mm"],
                                        "chest_roll_units_indicative_mm": row["chest_roll_units_indicative_mm"]}
-    out = {"schema": "dg-008/interface/1", "generated_by": "package/scripts/interface.py", "design_values": DESIGN, "bend_count": n_bends,
+    # the side tendons leave the S1 plate and must turn to reach a fore-aft sector that is not below them: what each turn costs
+    guides = {}
+    for nm_, rj in (("with link sectors, 60 mm spacing", R), ("motor on the shaft", dl.load(dl.DATA / "room_nolink.json") if (dl.DATA / "room_nolink.json").exists() else None)):
+        if rj is None:
+            continue
+        gg = rj["pair_scan"]["A1 span 60 | hip: none" if rj is R else "A1 span 30 | hip: none"]["straight_below"]["gentlest"]
+        th = gg["turn_side_deg"] * dl.RAD
+        t_rec, t_rat = sm["side"]["sizing"]["x1"]["move_nominal"]["T_loaded_group_n"], sm["side"]["sizing"]["x1_5"]["move_bound"]["T_loaded_group_n"]
+        guides[nm_] = {"turn_deg": gg["turn_side_deg"], "turns_per_tendon": 2, "guide_reaction_recurring_n": 2 * t_rec * math.sin(th / 2), "guide_reaction_rated_n": 2 * t_rat * math.sin(th / 2),
+                       "added_pull_plain_bush_mu_0p15": math.exp(0.15 * 2 * th) - 1.0, "added_pull_roller_1p28pct_per_pass": 2 * 0.0128,
+                       "note": "the tendon turns at the plate and turns back into the sector's plane: two turns of this angle each. Neither guide is placed in room.py, and their friction is in no force, torque or link number of this package"}
+    out = {"schema": "dg-008/interface/1", "side_tendon_guides": guides, "generated_by": "package/scripts/interface.py", "design_values": DESIGN, "bend_count": n_bends,
            "modules": {"A1": a1, "A2": a2}, "sector_radius_for_life_at_everyday_tension_mm": need, "rocker_A3": rocker, "twist": twist,
            "note": "torque keys: x1 unfactored, x1_5 load x 1.5; hold frictionless, move_nominal pivot mu 0.15, move_bound mu 0.22"}
     dl.dump(OUT, out)

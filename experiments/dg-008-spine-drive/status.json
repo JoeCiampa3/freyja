@@ -14,7 +14,7 @@
    "title": "Lever-matched sector shaft under S1",
    "idea": "Bend shafts under the L5/S1 seat with sector radii equal to the L5/S1 levers; tendons drop straight on.",
    "state": "promising",
-   "why": "Only bend module that fits; carries x1.5 loads. Open: cable life on the sector, bearing factor 1.44, tendon factor in moving cases.",
+   "why": "Only bend module whose solids fit, and its loads, strokes and speeds are settled. Not a working mount yet: side tendons arrive 62 deg out of plane (guides not designed), 6905 bearings fail (0.6 to 1.4 against 1.5), tendon factor and fall order fail on the side, cable life on the sector is months to a year by the one formula.",
    "athena": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md",
@@ -50,7 +50,7 @@
    "title": "L1: Open cable pair over idlers",
    "idea": "Motor drum to an input sector on the axis shaft, preloaded pair.",
    "state": "promising",
-   "why": "Reaches pelvis cavity and abdomen frame under the 0.05 deg bar (223 / 160 mm at worst-case friction, four idlers).",
+   "why": "On friction alone it reaches the pelvis cavity and an abdomen frame (313 / 192 mm against 130 to 147 mm). No complete route shown: both places are on the column side of the shafts, where the link pull adds on the bearings.",
    "athena": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md",
@@ -84,7 +84,7 @@
  ],
  "findings": [
   {
-   "text": "A drive shaft with pre-tensioned cables works on all three axes, but the motor can sit anywhere only for the twist. Bend motors must ride on the pelvis, joined by an open steel cable pair (reach 313 mm forward-back, 192 mm side at worst-case friction; 130 to 147 mm needed) that leaves the shaft on the side away from the column.",
+   "text": "The loads each spine shaft asks of its drive are settled: 253, 179 and 45.4 N m rated, strokes, speeds and a play budget of about 2 arcmin on the bends. The motor can sit anywhere only for the twist; bend motors must ride on the pelvis.",
    "verdict": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md",
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "text": "The ticket's Promising wording is not met by the bend axes yet: 6905 bearings pass only if the link opposes the tendons, tendon factor 3.76 and 2.56 against 4.0 in moving cases, one side tendon is the fuse (278 N m), side tendons go slack at round 3's 300 N preload, and cable bending life on any sector that fits is months to a year by the one formula available.",
+   "text": "The mount under S1 is not a working design yet: side tendons reach their sector 62 deg out of plane (guides not designed), two 6905 bearings fail in every arrangement (need 11.5 and 8.0 kN static), tendon factor 3.76 and 2.56 against 4.0 in moving cases, one side tendon is the fuse, side tendons go slack at 300 N preload, and cable bending life on any sector that fits is months to a year by the one formula available.",
    "verdict": null,
    "links": [
     "experiments/dg-008-spine-drive/package/claims.md",
@@ -123,7 +123,7 @@
   }
  ],
  "questions": [],
- "rounds": 1,
+ "rounds": 2,
  "clock": {
   "p1-explore": {
    "minutes": 13,
@@ -134,9 +134,9 @@
    "turns": 1
   },
   "p3-review": {
-   "minutes": 45,
-   "turns": 1
+   "minutes": 70,
+   "turns": 2
   }
  },
- "updated_commit": "e5a73b0c483a"
+ "updated_commit": "98c006cf065d"
 }

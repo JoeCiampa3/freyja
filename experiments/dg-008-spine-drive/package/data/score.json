@@ -53,6 +53,11 @@
      "bar_multiple_needed_bound": 6.682172098964045,
      "bar_multiple_needed_nominal": 3.3205610088567132,
      "distance_mm": 337.9,
+     "input_radius_note": "the run goes as the input radius squared (force falls, and so does the travel referred to the tendon); room for a sector of that size was not measured, and the link's stretch is not covered by it",
+     "input_radius_that_would_pass_mm": {
+      "45 deg of bend, bound": 82.72972578834708,
+      "90 deg of bend, bound": 117.3585354522658
+     },
      "least_bend_deg": 57.072399999999995,
      "note": "scored at 90 deg of bend, more than the 57 deg the column itself adds; 45 deg is the next lower row",
      "pass": false,
@@ -93,6 +98,11 @@
      "bar_multiple_needed_bound": 10.883855699962146,
      "bar_multiple_needed_nominal": 5.408496867196841,
      "distance_mm": 337.9,
+     "input_radius_note": "the run goes as the input radius squared (force falls, and so does the travel referred to the tendon); room for a sector of that size was not measured, and the link's stretch is not covered by it",
+     "input_radius_that_would_pass_mm": {
+      "45 deg of bend, bound": 77.55934442010091,
+      "90 deg of bend, bound": 110.02394828513994
+     },
      "least_bend_deg": 57.072399999999995,
      "note": "scored at 90 deg of bend, more than the 57 deg the column itself adds; 45 deg is the next lower row",
      "pass": false,
@@ -1196,14 +1206,14 @@
     "hub_slips_nm": 390,
     "pass": true,
     "rated_nm": 252.82875740874968,
-    "shaft_at_allowable_nm": 304.21531718987404,
+    "shaft_at_allowable_nm": 306.0844662433472,
     "side": {
      "hub_slips_nm": 390,
      "note": "with one cable a side the tendon gives before a 390 N m hub slips; a limiter set between the rating and the tendon's break, or two cables a side, restores the order",
      "one_side_tendon_breaks_nm": 278.139,
      "pass": false,
      "rated_nm": 178.77472533199412,
-     "shaft_at_allowable_nm": 296.57007273157126,
+     "shaft_at_allowable_nm": 296.5700727315713,
      "tendon_break_over_rated": 1.555807172873465,
      "two_side_tendons_break_nm": 556.278,
      "weak_point": "side tendon breaks"
@@ -1212,56 +1222,76 @@
     "weak_point": "shaft reaches its allowable"
    },
    "S8_strength": {
-    "bearing_fe_6905": 1.442944670205303,
-    "bearing_side_6905": 2.0537875190612227,
+    "bearing_fe_6905": 1.4226641641595585,
+    "bearing_side_6905": 1.2981519858296722,
     "bearing_with_link": {
      "fe": {
       "link_adds_to_tendons": {
-       "c0_needed_n": 8698.846184751395,
-       "static_factor_6905": 0.7845868124400055
+       "c0_needed_n": 11516.3548452776,
+       "static_factor_6905": 0.5926354381828259
       },
       "link_opposes_tendons": {
-       "c0_needed_n": 760.9759982141309,
-       "static_factor_6905": 8.968745421691361
+       "c0_needed_n": 3162.981803138292,
+       "static_factor_6905": 2.1577740324741277
       },
       "link_square_to_tendons": {
-       "c0_needed_n": 6174.504409902947,
-       "static_factor_6905": 1.105351870678683
+       "c0_needed_n": 8255.885268447324,
+       "static_factor_6905": 0.8266829998333506
+      },
+      "to abdomen frame": {
+       "c0_needed_n": 11297.493823474391,
+       "static_factor_6905": 0.6041162851373938
+      },
+      "to pelvis cavity": {
+       "c0_needed_n": 10948.20033293961,
+       "static_factor_6905": 0.6233901273678535
       }
      },
      "side": {
       "link_adds_to_tendons": {
-       "c0_needed_n": 6646.257158208535,
-       "static_factor_6905": 1.0268937595306113
+       "c0_needed_n": 8040.842218830319,
+       "static_factor_6905": 0.848791683042478
       },
       "link_opposes_tendons": {
-       "c0_needed_n": 0.0,
-       "static_factor_6905": 99.0
+       "c0_needed_n": 2474.1052981016373,
+       "static_factor_6905": 2.758572969888053
       },
       "link_square_to_tendons": {
-       "c0_needed_n": 4699.613506078887,
-       "static_factor_6905": 1.4522470818444864
+       "c0_needed_n": 5948.795702250107,
+       "static_factor_6905": 1.1472910386582065
+      },
+      "to abdomen frame": {
+       "c0_needed_n": 7713.421544110783,
+       "static_factor_6905": 0.8848213417314013
+      },
+      "to pelvis cavity": {
+       "c0_needed_n": 7606.543169694506,
+       "static_factor_6905": 0.8972538310426897
       }
      }
     },
-    "c0_needed_fe_n": 4729.911091482763,
+    "c0_needed_fe_n": 4797.33739833946,
     "coupling_fe_ratio": 0.6320718935218742,
     "coupling_side_ratio": 0.4469368133299853,
     "pass_bearing": false,
     "pass_bearing_by_axis": {
      "fe": false,
-     "side": true
+     "side": false
     },
     "pass_bearing_with_link_by_axis": {
      "fe": {
       "link_adds_to_tendons": false,
       "link_opposes_tendons": true,
-      "link_square_to_tendons": false
+      "link_square_to_tendons": false,
+      "to abdomen frame": false,
+      "to pelvis cavity": false
      },
      "side": {
       "link_adds_to_tendons": false,
       "link_opposes_tendons": true,
-      "link_square_to_tendons": false
+      "link_square_to_tendons": false,
+      "to abdomen frame": false,
+      "to pelvis cavity": false
      }
     },
     "pass_coupling": true,
@@ -1271,8 +1301,8 @@
      "fe": false,
      "side": false
     },
-    "shaft_fe_ratio": 0.7372707030581843,
-    "shaft_side_ratio": 0.4568450174266229,
+    "shaft_fe_ratio": 0.7745065508121958,
+    "shaft_side_ratio": 0.5527048707480969,
     "tendon_factor_back": 3.7570579314351025,
     "tendon_factor_bar": 4.0,
     "tendon_factor_side": 2.5555437541270893
@@ -1384,14 +1414,14 @@
     "hub_slips_nm": 390,
     "pass": false,
     "rated_nm": 488.50134749352674,
-    "shaft_at_allowable_nm": 325.2971802268238,
+    "shaft_at_allowable_nm": 325.9054433819625,
     "side": {
      "hub_slips_nm": 390,
      "note": "with one cable a side the tendon gives before a 390 N m hub slips; a limiter set between the rating and the tendon's break, or two cables a side, restores the order",
      "one_side_tendon_breaks_nm": 417.0,
      "pass": true,
      "rated_nm": 268.02807396101065,
-     "shaft_at_allowable_nm": 315.7723050619322,
+     "shaft_at_allowable_nm": 315.7723050619321,
      "tendon_break_over_rated": 1.5558071728734653,
      "two_side_tendons_break_nm": 834.0,
      "weak_point": "shaft reaches its allowable"
@@ -1400,56 +1430,76 @@
     "weak_point": "shaft reaches its allowable"
    },
    "S8_strength": {
-    "bearing_fe_6905": 1.442944670205303,
-    "bearing_side_6905": 2.0537875190612227,
+    "bearing_fe_6905": 1.4226641641595585,
+    "bearing_side_6905": 1.2981519858296722,
     "bearing_with_link": {
      "fe": {
       "link_adds_to_tendons": {
-       "c0_needed_n": 8698.846184751395,
-       "static_factor_6905": 0.7845868124400055
+       "c0_needed_n": 11516.3548452776,
+       "static_factor_6905": 0.5926354381828259
       },
       "link_opposes_tendons": {
-       "c0_needed_n": 760.9759982141309,
-       "static_factor_6905": 8.968745421691361
+       "c0_needed_n": 3162.981803138292,
+       "static_factor_6905": 2.1577740324741277
       },
       "link_square_to_tendons": {
-       "c0_needed_n": 6174.504409902947,
-       "static_factor_6905": 1.105351870678683
+       "c0_needed_n": 8255.885268447324,
+       "static_factor_6905": 0.8266829998333506
+      },
+      "to abdomen frame": {
+       "c0_needed_n": 11297.493823474391,
+       "static_factor_6905": 0.6041162851373938
+      },
+      "to pelvis cavity": {
+       "c0_needed_n": 10948.20033293961,
+       "static_factor_6905": 0.6233901273678535
       }
      },
      "side": {
       "link_adds_to_tendons": {
-       "c0_needed_n": 6646.257158208535,
-       "static_factor_6905": 1.0268937595306113
+       "c0_needed_n": 8040.842218830319,
+       "static_factor_6905": 0.848791683042478
       },
       "link_opposes_tendons": {
-       "c0_needed_n": 0.0,
-       "static_factor_6905": 99.0
+       "c0_needed_n": 2474.1052981016373,
+       "static_factor_6905": 2.758572969888053
       },
       "link_square_to_tendons": {
-       "c0_needed_n": 4699.613506078887,
-       "static_factor_6905": 1.4522470818444864
+       "c0_needed_n": 5948.795702250107,
+       "static_factor_6905": 1.1472910386582065
+      },
+      "to abdomen frame": {
+       "c0_needed_n": 7713.421544110783,
+       "static_factor_6905": 0.8848213417314013
+      },
+      "to pelvis cavity": {
+       "c0_needed_n": 7606.543169694506,
+       "static_factor_6905": 0.8972538310426897
       }
      }
     },
-    "c0_needed_fe_n": 4729.911091482763,
+    "c0_needed_fe_n": 4797.33739833946,
     "coupling_fe_ratio": 1.2212533687338167,
     "coupling_side_ratio": 0.6700701849025266,
     "pass_bearing": false,
     "pass_bearing_by_axis": {
      "fe": false,
-     "side": true
+     "side": false
     },
     "pass_bearing_with_link_by_axis": {
      "fe": {
       "link_adds_to_tendons": false,
       "link_opposes_tendons": true,
-      "link_square_to_tendons": false
+      "link_square_to_tendons": false,
+      "to abdomen frame": false,
+      "to pelvis cavity": false
      },
      "side": {
       "link_adds_to_tendons": false,
       "link_opposes_tendons": true,
-      "link_square_to_tendons": false
+      "link_square_to_tendons": false,
+      "to abdomen frame": false,
+      "to pelvis cavity": false
      }
     },
     "pass_coupling": false,
@@ -1459,8 +1509,8 @@
      "fe": false,
      "side": false
     },
-    "shaft_fe_ratio": 1.3986536334108182,
-    "shaft_side_ratio": 0.6728084697402597,
+    "shaft_fe_ratio": 1.4711508819259582,
+    "shaft_side_ratio": 0.8139839641914075,
     "tendon_factor_back": 3.7570579314351025,
     "tendon_factor_bar": 4.0,
     "tendon_factor_side": 2.5555437541270893
@@ -1501,8 +1551,9 @@
   "forward-back": {
    "carries_loads_x1_5": {
     "bearings_tendons_alone": false,
-    "bearings_with_link_adding": false,
     "bearings_with_link_opposing": true,
+    "bearings_with_link_to_abdomen_frame": false,
+    "bearings_with_link_to_pelvis_cavity": false,
     "coupling": true,
     "shaft": true,
     "tendon_factor_4_in_moving_cases": false
@@ -1514,7 +1565,7 @@
     "S1 tendon strand goes slack in recurring rows",
     "S3 cable life on the sector",
     "S8 bearing static factor, tendons alone",
-    "S8 bearing static factor with the link's pull added",
+    "S8 bearing static factor with a link to either pelvis-carried zone",
     "S8 tendon factor 4.0 in moving cases"
    ],
    "promising_as_ticket_words_it": false,
@@ -1524,9 +1575,10 @@
   },
   "side": {
    "carries_loads_x1_5": {
-    "bearings_tendons_alone": true,
-    "bearings_with_link_adding": false,
+    "bearings_tendons_alone": false,
     "bearings_with_link_opposing": true,
+    "bearings_with_link_to_abdomen_frame": false,
+    "bearings_with_link_to_pelvis_cavity": false,
     "coupling": true,
     "shaft": true,
     "tendon_factor_4_in_moving_cases": false
@@ -1538,7 +1590,9 @@
     "S1 tendon strand goes slack in recurring rows",
     "S3 cable life on the sector",
     "S7 fall order",
-    "S8 bearing static factor with the link's pull added",
+    "S8 bearing static factor, tendons alone",
+    "S8 bearing static factor with a link to either pelvis-carried zone",
+    "S4 side tendon guides not placed",
     "S8 tendon factor 4.0 in moving cases"
    ],
    "promising_as_ticket_words_it": false,

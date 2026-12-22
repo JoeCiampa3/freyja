@@ -96,13 +96,18 @@ def test_score_verdicts():
 def test_link_pull_on_the_bearings_and_the_fall_order():
     a = data("interface")["modules"]["A1"]
     b = a["fe"]["bearings_with_link"]
-    assert b["link_adds_to_tendons"]["radial_n"] == pytest.approx(b["tendon_pull_n"] + b["link_pull_n"])
-    assert b["link_opposes_tendons"]["radial_n"] == pytest.approx(abs(b["tendon_pull_n"] - b["link_pull_n"]))
-    assert b["link_adds_to_tendons"]["static_factor_6905"] < 1.5 < b["link_opposes_tendons"]["static_factor_6905"]
+    st, sl = b["layout"]["tendon_share"], b["layout"]["link_share_same_bearing"]
+    w, lk = b["tendon_pull_n"], b["link_pull_n"]
+    assert b["link_adds_to_tendons"]["worst_bearing_n"] == pytest.approx(max(st * w + sl * lk, (1 - st) * w + (1 - sl) * lk))
+    assert b["link_opposes_tendons"]["worst_bearing_n"] == pytest.approx(max(abs(st * w - sl * lk), abs((1 - st) * w - (1 - sl) * lk)))
+    assert b["link_square_to_tendons"]["worst_bearing_n"] == pytest.approx(max(math.hypot(st * w, sl * lk), math.hypot((1 - st) * w, (1 - sl) * lk)))
+    for z in ("to pelvis cavity", "to abdomen frame"):      # both zones lie on the column's side of the shaft, so the pulls nearly add
+        assert b[z]["angle_between_pulls_deg"] < 90.0
+        assert b[z]["static_factor_6905"] < 1.5
     assert a["side"]["tendon_break_torque_nm"] == pytest.approx(8340.0 * 33.35 / 1000.0, rel=1e-3)
     s7 = data("score")["modules"]["A1"]["S7_fall"]
     assert s7["side"]["pass"] is False and s7["side"]["weak_point"] == "side tendon breaks"
-    assert s7["shaft_at_allowable_nm"] == pytest.approx(a["fe"]["torque_nm"]["x1_5_move_nominal"] / a["fe"]["shaft"]["span_60"]["ratio_to_allowable"])
+    assert s7["shaft_at_allowable_nm"] == pytest.approx(a["fe"]["torque_nm"]["x1_5_move_bound"] / a["fe"]["shaft"]["span_60"]["ratio_to_allowable"])
 
 
 def test_link_preload_keeps_strands_taut_at_worst_case_friction():
