@@ -1,0 +1,67 @@
+{
+ "schema": "agent-status/1",
+ "goal": "dg-012-component-list",
+ "title": "What has to go in each body segment, with real sizes and a shortlist for each drive",
+ "phase": "p2-execute",
+ "placement": "cloud",
+ "models": {
+  "daedalus": "fable",
+  "athena": "sonnet"
+ },
+ "approaches": [
+  {
+   "id": "A1",
+   "title": "One machine-readable list",
+   "idea": "Every part one row with size, mass, source, status; readable list, Harmonia rows and picture generated from it.",
+   "state": "running",
+   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
+   "athena": null,
+   "links": [
+    "experiments/dg-012-component-list/proposal.md"
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Shortlists by recomputation",
+   "idea": "Shared adr-0009 margin script on each joint's load basis at 1.4 m/s; whole set with driver, mount, bearings.",
+   "state": "running",
+   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
+   "athena": null,
+   "links": [
+    "experiments/dg-012-component-list/proposal.md"
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Structure by script",
+   "idea": "Tube and box sections for bones, clavicle, pelvis frame and waist link under 0019 with 0053 ceilings, as a range by arrangement.",
+   "state": "approved",
+   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
+   "athena": null,
+   "links": [
+    "experiments/dg-012-component-list/proposal.md"
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "What each open decision is worth",
+   "idea": "Rows, litres and kilograms that change between the cases of each open answer.",
+   "state": "approved",
+   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
+   "athena": null,
+   "links": [
+    "experiments/dg-012-component-list/proposal.md"
+   ]
+  }
+ ],
+ "findings": [],
+ "questions": [],
+ "rounds": 0,
+ "clock": {
+  "p1-explore": {
+   "minutes": 32,
+   "turns": 1
+  }
+ },
+ "updated_commit": "547bcbd881d5"
+}
