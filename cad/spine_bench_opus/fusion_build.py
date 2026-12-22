@@ -11,6 +11,7 @@ import adsk.core
 import adsk.fusion
 
 GROUP, MARK, NAME = "freyja", "opus_l45_bench", "Freyja L45 Bench (Opus)"
+PROJECT = "Freyja"                                                      # where the repo's other CAD lives; used when Fusion has no active project
 TOPS = {True: "L4 side (moves)", False: "L5 side (fixed)"}
 C, F = adsk.core, adsk.fusion
 
@@ -348,12 +349,17 @@ def picture(path, eye, target, width=1600, height=1200):
 
 
 def save(description):
-    """The first save of this experiment's own document, under its own name, in the active project."""
+    """The first save of this experiment's own document, under its own name, in the active project, or in PROJECT when Fusion has none active."""
     doc, _ = _mine()
-    if doc.dataFile is not None:
+    if doc.isSaved:
         return {"saved": bool(doc.save(description)), "name": doc.name}
-    ok = doc.saveAs(NAME, _app().data.activeProject.rootFolder, description, "")
-    return {"saved": bool(ok), "name": doc.name}
+    data = _app().data
+    try:
+        project = data.activeProject
+    except RuntimeError:                                                # no active project raises (Fusion 2706.1.14)
+        project = next(p for p in data.dataProjects if p.name == PROJECT)
+    ok = doc.saveAs(NAME, project.rootFolder, description, "")
+    return {"saved": bool(ok), "name": doc.name, "project": project.name}
 
 
 def export(path):
