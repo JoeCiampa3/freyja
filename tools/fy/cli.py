@@ -144,7 +144,27 @@ def run_suite(root: Path, mode: str, files, args: list) -> int:
     return 0 if runner.Runner(root).run(mode, files, args).ok else 1
 
 
+TEST_HELP = """usage: fy test [--changed | --all | --quick | --ui] [--serial] [--no-build] [pytest options]
+       fy test <file> ... [pytest options]
+
+Runs `fy roadmap build` and `fy thread build`, then the tests. With no file named, each test file runs in its own traced process.
+
+  --changed    the default: run the files whose recorded inputs changed, reuse the rest
+  --all        run every file fresh and rewrite the records (--rerun-cached is an alias)
+  --quick      only the CAD, thread, roadmap, UI, envelope registry and conventions files
+  --ui         only the app's, the roadmap viewer's, fy's and the conventions' files
+  --serial     one pytest in this process, untraced; so do a named file, -n and --pdb
+  --no-build   skip the two builds
+  -h, --help   print this and run nothing
+
+PYTEST_XDIST_AUTO_NUM_WORKERS sets how many files run at a time, FY_SHARE_DIR a folder of records shared between clones, and FY_NO_TRACE=1
+runs untraced and writes no record. pytest's own options: python -m pytest --help"""
+
+
 def run_tests(root: Path, args: list) -> int:
+    if "-h" in args or "--help" in args:
+        print(TEST_HELP)
+        return 0
     import pytest
     _use(root, "tools")
     import testkit
