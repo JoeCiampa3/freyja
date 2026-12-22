@@ -8,7 +8,7 @@
 2. round 3 with the bell: round 3's layout measured with each mouth grown by its bell, the same way round2.py measures the others.
 3. skin: least gap from the boss surfaces, mouths grown by the largest bell, to the posed skin at the eleven poses, for the picks.
 4. ears: ears.py's arm and screw count on the pick with a bush (HOLE_KEEP = the ear's own radius).
-Picks: PICKS below, the smallest allowance at which each construction passes reach, canal and cable factor in round2.json.
+Picks: PICKS below, from spacing.json (after review 2). Ears and screws are counted on EAR_PICK.
 """
 from __future__ import annotations
 
@@ -25,7 +25,10 @@ import layouts as LY  # noqa: E402
 import mouths as M  # noqa: E402
 import round2 as R2  # noqa: E402
 
-PICKS = {"bushed_ear": ("bush55", 11.0), "bushless_ear": ("liner40", 10.0), "printed": ("print55", 12.0)}
+# After review 2 the picks come from spacing.json (every back spacing joined), not round2.json.
+PICKS = {"thin_bushed_10": ("bush50", 10.0), "bushless_10": ("liner40r", 10.0), "bushed_trimmed_11": ("bush55", 11.0),
+         "sturdy_12": ("bush55r", 12.0), "printed_12": ("print55", 12.0)}
+EAR_PICK = "sturdy_12"
 
 
 def lay_of(rec, kind):
@@ -35,7 +38,7 @@ def lay_of(rec, kind):
 
 def run():
     cl.check_meshes()
-    r2 = json.loads((cl.DATA / "round2.json").read_text(encoding="utf-8"))
+    r2 = json.loads((cl.DATA / "spacing.json").read_text(encoding="utf-8"))
     lo, d = cl.field()
     vox = cl.VOX ** 3
     shell = {f"{a:g}": float(((d > 10.0) & (d <= a)).sum() * vox / 1e6) for a in (11.0, 12.0, 13.0, 14.0)}
@@ -48,7 +51,7 @@ def run():
     out = {"schema": "dg-013-frontier/1", "generated_by": "package/scripts/frontier.py", "shell_volume_l": shell,
            "round3_with_bell": {"worst_reach_mm": max(bell3.values()), "largest_bell_mm": wb3, "by_vertebra_mm": bell3}, "picks": {}}
     for name, (kind, A) in PICKS.items():
-        rec = r2["kinds"][kind]["by_allowance"][f"{A:g}"]
+        rec = r2["kinds"][kind]["by_allowance"][f"{A:g}"]["pick"]
         L = lay_of(rec, kind)
         K = dict(cl.KINDS[kind])
         K["r_end"] = K["r_end"] + rec["largest_bell_mm"]
@@ -60,16 +63,17 @@ def run():
              "skin_pass": bool(least[0] >= cl.SHELL)}
         for k in ("rho", "worst_reach_mm", "least_canal_gap_mm", "cable_factor_min", "least_forward_back_kept", "least_side_kept", "forward_back_kept", "side_kept",
                   "flares_short_half_rule", "pads_overlapping", "pad_largest_overlap_mm", "worst_reach_with_bell_mm", "largest_bell_mm",
-                  "boss_volume_beyond_10mm_l", "reach_by_vertebra_mm", "levers_mm", "largest_kink_deg"):
+                  "boss_volume_beyond_10mm_l", "reach_by_vertebra_mm", "levers_mm", "largest_kink_deg", "nod", "spacing"):
             p[k] = rec[k]
         out["picks"][name] = p
-    E.SOURCE = PICKS["bushed_ear"]
-    E.HOLE_KEEP = cl.KINDS["bush55"]["r_end"]
+    E.SOURCE = PICKS[EAR_PICK]
+    E.HOLE_KEEP = cl.KINDS[PICKS[EAR_PICK][0]]["r_end"]
+    E.ARM_REACH = PICKS[EAR_PICK][1] - 2.0        # the arm's edge keeps 2 mm of the pick's own allowance spare
     e = E.compute()
-    E.ARM_REACH = cl.ALLOWANCE
+    E.ARM_REACH = PICKS[EAR_PICK][1]              # or uses all of it
     e2 = E.compute()
     out["ears_bushed"] = {"by_group": e["by_group"], "by_group_at_full_allowance": e2["by_group"], "least_m3_positions": e["least_m3_positions"],
-                          "plates_under_4_m3": e["plates_under_4_m3"], "n_plates": len(e["plates"]), "hole_keep_mm": E.HOLE_KEEP,
+                          "plates_under_4_m3": e["plates_under_4_m3"], "n_plates": len(e["plates"]), "hole_keep_mm": E.HOLE_KEEP, "pick": EAR_PICK, "arm_reach_mm": [PICKS[EAR_PICK][1] - 2.0, PICKS[EAR_PICK][1]],
                           "m3_note": "greedy count, a lower bound (review 1 found 4 where this finds 3 on one face)"}
     cl.dump(cl.DATA / "frontier.json", out)
     print(shell)

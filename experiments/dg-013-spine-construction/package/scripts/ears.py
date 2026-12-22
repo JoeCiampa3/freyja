@@ -62,7 +62,7 @@ def widest(allowed, seat_ring, target_ij):
     return 2 * lo
 
 
-SOURCE = "final"     # "final": data/final.json (review 1's layout, ear radius 4.0); or a (kind, allowance) of data/round2.json
+SOURCE = "final"     # "final": data/final.json (review 1's layout, ear radius 4.0); or a (kind, allowance) pick of data/spacing.json
 
 
 def source():
@@ -75,7 +75,7 @@ def source():
         return (cl.make_layout(fin["layout"]["kind"], lv["back"], lv["front"], lv["side"], front_ml=lv["front_pair_half_spacing"]),
                 {(f["level"], f["tendon"]): f for f in fin["mouths"]["forces"]})
     kind, A = SOURCE
-    r = json.loads((cl.DATA / "round2.json").read_text(encoding="utf-8"))["kinds"][kind]["by_allowance"][f"{A:g}"]
+    r = json.loads((cl.DATA / "spacing.json").read_text(encoding="utf-8"))["kinds"][kind]["by_allowance"][f"{A:g}"]["pick"]
     lv = r["levers_mm"]
     lay = cl.make_layout(kind, lv["back"], lv["front"], lv["side"], front_ml=lv["front_pair_half_spacing"], back_ml=lv["back_pair_half_spacing"])
     ld = LY.load_score("4.0", lv["back"], r["rho"], lv["side"])

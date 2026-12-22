@@ -69,7 +69,7 @@
    "title": "Back bosses into the lamina",
    "idea": "Back tubes moved sideways into bone.",
    "state": "promising",
-   "why": "Per-level back spacing lowers the geometric floor to 8.8 mm (C9) but the cable factor then fails",
+   "why": "Back pair at 11 or 13 mm clears the pads and admits the 10 mm thin-wall layout (C11, C18)",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -101,8 +101,8 @@
    "id": "A8",
    "title": "Plate ears",
    "idea": "Bushes in ears of the aluminium end plates, bare lined cable between.",
-   "state": "disproven",
-   "why": "With a real wall a bushed plate ear needs 11 mm, not 10 (C8, C12); only a bushless ear passes at 10 (C13)",
+   "state": "promising",
+   "why": "Plate ears: 10 mm only with a 1.0 mm wall or no bush (C11, C12); a 1.5 mm round ear needs 12 mm (C13)",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -123,8 +123,8 @@
    "id": "A10",
    "title": "Mouths and pads",
    "idea": "Flares and pad overlaps on the chosen layout.",
-   "state": "disproven",
-   "why": "Flares still fail on the approved rule (3) and pads overlap 2.09 mm with a real ear (C16, C18)",
+   "state": "promising",
+   "why": "Pads clear at 11 or 13 mm spacing (C18); flares still fail the approved rule, 3 short (C16)",
    "athena": null,
    "links": [
     "experiments/dg-013-spine-construction/package/claims.md"
@@ -144,7 +144,7 @@
  ],
  "findings": [],
  "questions": [],
- "rounds": 1,
+ "rounds": 2,
  "clock": {
   "p1-explore": {
    "minutes": 25,

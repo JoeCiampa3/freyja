@@ -9,8 +9,8 @@ column_views.png: side view and back view of the column T9 to the sacrum, round 
   Back view: seen from behind. Bone and the 10 mm line are the least of the 3D field along the front-back direction (the outline of the
   bone and of its 10 mm envelope); the skin is the trunk's outline. Only the side tubes are drawn: the back tubes lie over the bone
   in this view.
-  Each boss is coloured by its 3D reach from the scorer (not by the picture): green within 10 mm, amber over 10 but within 11, red
-  over 11, with the number written beside it. Between the ears the lead layout has only the lined cable, drawn at its 3 mm radius.
+  Each boss is coloured by its 3D reach from the scorer (not by the picture): green within 10 mm, amber over 10 but within 12, red
+  over 12, with the number written beside it. Between the ears the lead layout has only the lined cable, drawn at its 3 mm radius.
 stiffness_kept.png: share of round 3's cable stiffness the lead layout keeps at each level.
 """
 from __future__ import annotations
@@ -43,11 +43,11 @@ def quad(a, b, r):
 
 
 def layouts():
-    """Round 3 as drawn, and the bushed plate ear at its smallest passing allowance (frontier.json pick `bushed_ear`)."""
-    p = json.loads((cl.DATA / "frontier.json").read_text(encoding="utf-8"))["picks"]["bushed_ear"]
+    """Round 3 as drawn, and the sturdy bushed plate ear at 12 mm (frontier.json pick `sturdy_12`)."""
+    p = json.loads((cl.DATA / "frontier.json").read_text(encoding="utf-8"))["picks"]["sturdy_12"]
     lv = p["levers_mm"]
     lead = cl.make_layout(p["kind"], lv["back"], lv["front"], lv["side"], front_ml=lv["front_pair_half_spacing"], back_ml=lv["back_pair_half_spacing"])
-    return [("Round 3 as drawn", cl.r3_layout("print55"), "print55"), ("Bushes in metal plate ears, moved in", lead, p["kind"])]
+    return [("Round 3 as drawn", cl.r3_layout("print55"), "print55"), ("Bushes in metal plate ears, cables moved in", lead, p["kind"])]
 
 
 def draw(ax, view, layout, kind, title):
@@ -81,7 +81,7 @@ def draw(ax, view, layout, kind, title):
         if tn not in tendons:
             continue
         r = R[(v, tn)]["reach"]
-        col = GOOD if r <= cl.ALLOWANCE + 1e-9 else (WARN if r <= 11.0 + 1e-9 else CRIT)
+        col = GOOD if r <= cl.ALLOWANCE + 1e-9 else (WARN if r <= 12.0 + 1e-9 else CRIT)
         a, b = np.array([top[hc], top[1]]), np.array([bot[hc], bot[1]])
         if K["ear"] > 1e6:
             ax.add_patch(Polygon(quad(a, b, K["r_end"]), closed=True, fc=col, ec="white", lw=0.6, zorder=4))
@@ -133,7 +133,7 @@ def column_views():
     axs[0].set_ylabel("height, mm", fontsize=7, color=INK2)
     fig.legend(handles=[Patch(fc=BONE, label="bone"), Line2D([], [], color=INK, ls="--", lw=1, label="10 mm from the bone (the allowance)"),
                         Line2D([], [], color=SKIN, lw=1.6, label="skin"), Patch(fc=GOOD, label="cable boss within 10 mm"),
-                        Patch(fc=WARN, label="over 10, within 11 mm ('over')"), Patch(fc=CRIT, label="over 11 mm ('over')")],
+                        Patch(fc=WARN, label="over 10, within 12 mm ('over')"), Patch(fc=CRIT, label="over 12 mm ('over')")],
                loc="lower center", ncol=6, fontsize=8, frameon=False, bbox_to_anchor=(0.5, 0.0))
     fig.suptitle("Cable bosses against the bone, the 10 mm allowance and the skin. Numbers are each boss's furthest point from bone in mm (3D).",
                  fontsize=10.5, color=INK, x=0.01, ha="left")
@@ -145,13 +145,13 @@ def column_views():
 
 def stiffness():
     P = json.loads((cl.DATA / "frontier.json").read_text(encoding="utf-8"))["picks"]
-    k = {"forward_back": P["bushed_ear"]["forward_back_kept"], "side": P["bushed_ear"]["side_kept"]}
+    k = {"forward_back": P["sturdy_12"]["forward_back_kept"], "side": P["sturdy_12"]["side_kept"]}
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
     x = np.arange(9)
     for ax, key, name in ((axs[0], "forward_back", "Forward and back bending"), (axs[1], "side", "Side bending")):
         ax.axhline(1.0, color="#c2c2c2", lw=1)
         ax.text(8.45, 1.01, "round 3", fontsize=7, color=INK2, ha="right", va="bottom")
-        for nm, src, col in (("bushed ear, 11 mm", k[key], "#2a78d6"),):
+        for nm, src, col in (("bushed ear, 12 mm", k[key], "#2a78d6"),):
             ax.plot(x, src, "-o", lw=2, ms=6, color=col, mec="white", mew=1.5)
             for xi, v in zip(x, src):
                 ax.text(xi, v - 0.06, f"{100 * v:.0f} %", ha="center", va="top", fontsize=7, color=INK)
@@ -164,7 +164,7 @@ def stiffness():
             ax.spines[s].set_visible(False)
         ax.spines["bottom"].set_color("#c2c2c2")
     axs[0].set_ylabel("share of round 3's cable stiffness kept", fontsize=7.5, color=INK2)
-    fig.suptitle("What moving the cables in costs: cable stiffness kept at each level, bushed metal ears at 11 mm (1.0 = round 3's layout)", fontsize=10, x=0.01, ha="left", color=INK)
+    fig.suptitle("What moving the cables in costs: cable stiffness kept at each level, bushed metal ears at 12 mm (1.0 = round 3's layout)", fontsize=10, x=0.01, ha="left", color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(cl.FIG / "stiffness_kept.png", dpi=170, facecolor="white")
     plt.close(fig)
