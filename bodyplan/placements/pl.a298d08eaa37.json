@@ -1,0 +1,57 @@
+{
+ "binding": [],
+ "converged": true,
+ "estimates": [],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.a298d08eaa37",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "head_neck",
+  "shell_mm": 5.0
+ },
+ "margins": [],
+ "not_placed": [],
+ "outcome": "fits",
+ "parts": [],
+ "proofs": [],
+ "room_alone": [],
+ "schema": "placement-run/1",
+ "seeds": [],
+ "segment": "seg.head_neck",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": null,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 2.966,
+   "need_l": 0.05,
+   "ok": true
+  }
+ },
+ "tenants": [
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  }
+ ],
+ "variant": null
+}

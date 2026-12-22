@@ -16,6 +16,9 @@ How to use it:
 - Never pull a lever from this file. Joe pulls it. Then the row moves to "Pulled", with what was given up.
 - Numbers go stale. Each row names the memo its number came from. Re-measure before you lean on it.
 
+State at memo 136: level 1 places the parts in the real shape, and none of the 288 body plans fits; the best is 15.7 mm short in the chest
+(`bodyplan/PLACEMENT.md`). A lever now also has a value in millimetres of slack there.
+
 State at memo 115: the leading plan is tight, with its abdomen at 75.5 % and its chest at 72.7 %, after the spine column moved in
 (chest 66.2 % and clear at memo 112c). The best plan with the real shoulder was at 83.6 % (memo 110, before the cage zones).
 
@@ -54,6 +57,10 @@ Rank: Joe's order, where 1 is pulled first. "–" means not ranked yet.
 | – | Lumbar forward bend range in V1 | Round 2's design ranges per level | Spring energy scales with rate times range squared (6.5 J at L4/5 at 1200 N), so a smaller lumbar range shortens every lumbar stack | Forward bend range; a v1 spec reduction | memo 124 (C11, C12) |
 | – | V1 junction forward-back ranges | 3.3 to 4.2 deg per level at T9/10 to T12/L1 (round 2) | White and Panjabi's representative 6, 9, 12 and 12 deg (a compilation, mostly in vitro) would move the share targets; on those shares nothing meets the share bar today (stop floor 6.62 deg at lean 75, 0.95 to 11.79 over the table's limits) | A lever-layout and stop rerun; the junction's in vivo forward-back split is not sourced | memo 124 (C3, C13, C14) |
 | – | Twist joint housing inside the bone outline (G4 wording) | Parts stay inside the fitted bone outline (dg-007 ticket G4) | Reshaping the rigid block around the T8/9 housing lets two 6805 bearings on a 25 mm shaft fit, hidden 37 mm under the skin | Housing 10.5 mm outside the bone outline; 12.25 mm into the canal; a 26.8 mm step in the spinous row at full twist (9.0 mm at 10 deg) | memo 124 (C37, C39) |
+| – | Battery as two half packs in the belly | One pack of 1.6 l (39 cells, 13S3P); in the belly it is 22.9 mm short, in front of or beside the spine | Two half packs: 6.3 mm short; with a 5 mm spine route allowance as well, 4.5 mm short. In the chest splitting buys nothing measurable | Two housings, a cable between them, and it still does not fit without a smaller pack | memo 136 (level 1 placement) |
+| – | Spine motor length | AKH70-48 stand-in, 90 mm across and 81.5 mm long | AKH70-16 (60.5 mm long): the pelvis with one spine motor goes from 1.4 to 0.9 mm short, with three from 6.4 to 5.0 mm short; the chest with two is not better within the search's noise | A third of the gear ratio; Joe's idea of 2026-12-13 pairs it with a 1.5 to 2:1 second stage, for side bend | memo 136 |
+| – | Shoulder motors in the chest | Pitch and roll units of both sides inside the ribs | Without the pitch units the emptiest real chest goes from 9.2 to 4.1 mm short, without the roll units to 5.6. The largest single gains in that chest, and neither is enough alone | Those motors need another home (upper arm, or a smaller unit), or less shoulder torque | memo 136 |
+| – | The three neck motors in the chest | Inside the chest within 200 mm of the neck joint (my estimate) | Without them the emptiest real chest goes from 9.2 to 7.0 mm short | A neck drive elsewhere; no neck motor is sourced yet | memo 136 |
 
 ## Pulled
 

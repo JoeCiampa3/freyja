@@ -1,0 +1,292 @@
+{
+ "binding": [
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -22.9,
+   "rule": "skin"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -22.83,
+   "rule": "spine"
+  }
+ ],
+ "converged": true,
+ "estimates": [
+  "battery-pack",
+  "power-distribution"
+ ],
+ "fixed": [],
+ "generated_by": "fy bodyplan place (tools/placement/runs.py)",
+ "id": "pl.7f2757472713",
+ "inputs": {
+  "envelope": "1fc6d23c4c8f",
+  "ledger": "abdomen",
+  "shell_mm": 5.0,
+  "spine": "572cd53582d7"
+ },
+ "margins": [
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -22.9,
+   "rule": "skin"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": -22.83,
+   "rule": "spine"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": -22.0,
+   "rule": "spine"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": -18.96,
+   "rule": "spine"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -16.98,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": null,
+   "margin_mm": -16.81,
+   "rule": "skin"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -13.79,
+   "rule": "end planes"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -13.79,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -13.35,
+   "rule": "end planes"
+  },
+  {
+   "a": "battery-pack",
+   "asks_slack": false,
+   "b": null,
+   "margin_mm": -13.35,
+   "rule": "planes and zones"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l5",
+   "margin_mm": -10.15,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l4",
+   "margin_mm": 1.26,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l3",
+   "margin_mm": 1.43,
+   "rule": "spine"
+  },
+  {
+   "a": "power-distribution",
+   "asks_slack": true,
+   "b": "spine_l2",
+   "margin_mm": 5.82,
+   "rule": "spine"
+  }
+ ],
+ "not_placed": [
+  {
+   "tenant": "power-distribution",
+   "what": "its cables"
+  }
+ ],
+ "outcome": "no fit found",
+ "parts": [
+  {
+   "axis": [
+    -0.2344,
+    -0.9712,
+    0.0418
+   ],
+   "centre_mm": [
+    -2.51,
+    -82.66,
+    -69.41
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "power-distribution",
+   "region": "any",
+   "rpy_deg": [
+    27.037,
+    87.311,
+    -76.507
+   ],
+   "shape_names": {
+    "power-distribution": "slab"
+   },
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "half": [
+      70,
+      47.6,
+      15
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "power-distribution"
+  },
+  {
+   "axis": [
+    -0.9999,
+    -0.0163,
+    -0.0
+   ],
+   "centre_mm": [
+    55.74,
+    0.71,
+    -65.27
+   ],
+   "clearance_mm": 0.0,
+   "mirrored": false,
+   "part": "battery-pack",
+   "region": "any",
+   "rpy_deg": [
+    90.139,
+    -89.724,
+    -89.208
+   ],
+   "shape_names": {
+    "battery-pack": "brick"
+   },
+   "shapes": [
+    {
+     "along_mm": 0.0,
+     "half": [
+      75,
+      55,
+      48.5
+     ],
+     "type": "box"
+    }
+   ],
+   "tenant": "battery-pack"
+  }
+ ],
+ "proofs": [],
+ "room_alone": [
+  {
+   "best_mm": 2.96,
+   "part": "power-distribution"
+  },
+  {
+   "best_mm": -22.81,
+   "part": "battery-pack"
+  }
+ ],
+ "sampled_slack_mm": -22.82,
+ "schema": "placement-run/1",
+ "seeds": [
+  -22.91,
+  -22.9
+ ],
+ "segment": "seg.abdomen",
+ "settings": {
+  "coarse_mm": 12.0,
+  "elite": 8,
+  "fine_mm": 4.0,
+  "lps": 60,
+  "more": 60,
+  "push": 60,
+  "refine": 6,
+  "rethrow": 12,
+  "starts": 32,
+  "throws": 24,
+  "tries": 48
+ },
+ "slack_mm": -22.9,
+ "solver": "1",
+ "spread": {
+  "segment": {
+   "left_l": 1.59,
+   "need_l": 0.41,
+   "ok": true
+  }
+ },
+ "starts_used": 32,
+ "tenants": [
+  {
+   "count": 1,
+   "id": "waist-link",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "lower-ribs",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "harness",
+   "role": "spread"
+  },
+  {
+   "count": 1,
+   "id": "power-distribution",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "shell-skin",
+   "role": "wall"
+  },
+  {
+   "count": 1,
+   "id": "battery-pack",
+   "role": "float"
+  },
+  {
+   "count": 1,
+   "id": "spine-column-lumbar",
+   "role": "wall"
+  }
+ ],
+ "variant": null
+}
