@@ -1,0 +1,210 @@
+# What is lost when one sensor dies, per set. Authored reasoning (dg-010-sensor-set); failures.py only tallies and checks it.
+# For each sensor unit of a set: which quantities (Q1 to Q9 of data/results/controller_reads.json) are `lost` or `degraded` when that
+# one unit fails; every quantity not named is kept. `fallback` names the other sensors that still give a degraded quantity, so the
+# tally can check they are in the set. `seen_by` is the cross-check that shows the failure.
+schema: sensor-failure-model/1
+
+units:
+  joint-encoder:      {what: "one driven joint's output-side absolute encoder"}
+  toe-encoder:        {what: "one toe's encoder (a passive joint: no motor, so no motor-side encoder behind it)"}
+  locked-joint-encoder: {what: "one locked joint's chip, or the reader board of its group (no drive, so no motor-side encoder behind it)"}
+  motor-encoder:      {what: "one joint's motor-side encoder (inside the drive)"}
+  pelvis-imu:         {what: "the pelvis IMU"}
+  l1-imu:             {what: "the IMU on L1"}
+  foot-imu:           {what: "one foot's small IMU"}
+  load-cell:          {what: "one of a foot's four load cells"}
+  foot-converter:     {what: "one foot's load-cell converter board (all four cells of that foot)"}
+  six-axis:           {what: "one ankle's six-axis sensor"}
+  current-sense:      {what: "one drive's phase-current measurement"}
+
+sets:
+  A1:
+    has: [motor-encoder, pelvis-imu, l1-imu, current-sense]
+    failures:
+      motor-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "the drive's own fault; nothing else measures that joint"
+        why: "the only angle and speed sensor of that joint; the drive also cannot commutate, so the joint is lost with it"
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, motor-encoder], Q4: [l1-imu, motor-encoder], Q5: [l1-imu, motor-encoder], Q6: [l1-imu, motor-encoder]}
+        seen_by: "disagreement with the L1 IMU carried through the three spine angles"
+        why: "the L1 IMU through the spine joints gives the pelvis attitude and rate, with the spine angles' error added"
+      l1-imu:
+        lost: []
+        degraded: {}
+        seen_by: "disagreement with the pelvis IMU through the spine angles"
+        why: "the spare; nothing the controller reads depends on it alone"
+      current-sense:
+        lost: [Q7, Q9]
+        degraded: {}
+        seen_by: "the drive's own fault"
+        why: "in this set the floor force is inferred from leg currents, so one leg drive's current loss takes that foot's force with it"
+  A2:
+    has: [joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, load-cell, foot-converter, current-sense]
+    failures:
+      toe-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "nothing else measures the toe"
+        why: "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+      joint-encoder:
+        lost: []
+        degraded: {Q1: [motor-encoder]}
+        seen_by: "disagreement with the motor encoder through the drive ratio"
+        why: "the motor encoder carries the angle on from the last agreed value; backlash and the drive's stretch are no longer seen"
+      motor-encoder:
+        lost: []
+        degraded: {Q2: [joint-encoder]}
+        seen_by: "the drive's own fault; disagreement with the joint encoder"
+        why: "speed from the joint encoder's differences is noisier; the drive needs the motor angle to commutate, so the joint may be lost as an actuator, which is not a sensing loss"
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, joint-encoder], Q4: [l1-imu, joint-encoder], Q5: [l1-imu, joint-encoder], Q6: [l1-imu, joint-encoder]}
+        seen_by: "disagreement with the L1 IMU through the spine encoders, and with the flat-foot attitude"
+        why: "the L1 IMU through the three spine encoders; and while a foot is flat the leg encoders give the attitude without any IMU"
+      l1-imu:
+        lost: []
+        degraded: {}
+        seen_by: "disagreement with the pelvis IMU through the spine encoders"
+        why: "the spare; it also cross-checks the spine's three angles, which is lost"
+      load-cell:
+        lost: []
+        degraded: {Q7: [load-cell]}
+        seen_by: "the four cells no longer sum to body weight in single support; the centre of pressure jumps to a corner"
+        why: "three cells still show whether the foot is loaded; the force's size and the centre of pressure on that foot are wrong"
+      foot-converter:
+        lost: [Q7]
+        degraded: {}
+        seen_by: "silence on the bus"
+        why: "all four cells of that foot go with their one board; that foot's floor force is not measured"
+      current-sense:
+        lost: [Q9]
+        degraded: {}
+        seen_by: "the drive's own fault"
+        why: "the delivered torque of that joint is no longer measured; the joint is lost as a torque source anyway"
+  A2b:
+    has: [joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, load-cell, foot-converter, current-sense]
+    failures:
+      toe-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "nothing else measures the toe"
+        why: "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+      joint-encoder: {lost: [], degraded: {Q1: [motor-encoder]}, seen_by: "as A2", why: "as A2"}
+      motor-encoder: {lost: [], degraded: {Q2: [joint-encoder]}, seen_by: "as A2", why: "as A2"}
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, joint-encoder], Q4: [l1-imu, joint-encoder], Q5: [l1-imu, joint-encoder], Q6: [l1-imu, joint-encoder]}
+        seen_by: "as A2"
+        why: "as A2"
+      l1-imu: {lost: [], degraded: {}, seen_by: "as A2", why: "as A2"}
+      load-cell: {lost: [], degraded: {Q7: [load-cell]}, seen_by: "as A2", why: "as A2"}
+      foot-converter:
+        lost: []
+        degraded: {Q7: [foot-converter, load-cell]}
+        seen_by: "silence on the bus from one board while the other still reports"
+        why: "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
+      current-sense: {lost: [Q9], degraded: {}, seen_by: "as A2", why: "as A2"}
+  A2c:
+    has: [joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, load-cell, foot-converter, current-sense]
+    failures:
+      toe-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "nothing else measures the toe"
+        why: "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+      joint-encoder: {lost: [], degraded: {Q1: [motor-encoder]}, seen_by: "as A2", why: "as A2"}
+      motor-encoder: {lost: [], degraded: {Q2: [joint-encoder]}, seen_by: "as A2", why: "as A2"}
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, joint-encoder], Q4: [l1-imu, joint-encoder], Q5: [l1-imu, joint-encoder], Q6: [l1-imu, joint-encoder]}
+        seen_by: "as A2"
+        why: "as A2"
+      l1-imu: {lost: [], degraded: {}, seen_by: "as A2", why: "as A2"}
+      load-cell: {lost: [], degraded: {Q7: [load-cell]}, seen_by: "as A2", why: "as A2"}
+      foot-converter:
+        lost: []
+        degraded: {Q7: [foot-converter, load-cell]}
+        seen_by: "silence on the bus from one board while the other still reports"
+        why: "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
+      current-sense: {lost: [Q9], degraded: {}, seen_by: "as A2", why: "as A2"}
+  R:
+    has: [joint-encoder, locked-joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, load-cell, foot-converter, current-sense]
+    failures:
+      locked-joint-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "the reading stops or jumps; nothing else measures the joint"
+        why: "one chip per locked joint and one reader per group (review 2). Counted as lost. The mitigation is the lock itself: a locked joint keeps its last known angle, which is an argument about the lock, not a second sensor, so it is not counted"
+      toe-encoder:
+        lost: []
+        degraded: {Q1: [toe-encoder], Q2: [toe-encoder]}
+        seen_by: "the toe's two chips disagree"
+        why: "two chips read the same magnet; the other one carries on"
+      joint-encoder: {lost: [], degraded: {Q1: [motor-encoder]}, seen_by: "as A2", why: "as A2"}
+      motor-encoder: {lost: [], degraded: {Q2: [joint-encoder]}, seen_by: "as A2", why: "as A2"}
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, joint-encoder], Q4: [l1-imu, joint-encoder], Q5: [l1-imu, joint-encoder], Q6: [l1-imu, joint-encoder]}
+        seen_by: "as A2"
+        why: "as A2"
+      l1-imu: {lost: [], degraded: {}, seen_by: "as A2", why: "as A2"}
+      load-cell: {lost: [], degraded: {Q7: [load-cell]}, seen_by: "as A2", why: "as A2"}
+      foot-converter:
+        lost: []
+        degraded: {Q7: [foot-converter, load-cell]}
+        seen_by: "silence on the bus from one board while the other still reports"
+        why: "the heel pair and the ball pair have a board each, so one board's loss leaves two cells: loaded or not is still measured whenever that end of the foot is on the floor, the force's size and the centre of pressure are not"
+      current-sense: {lost: [Q9], degraded: {}, seen_by: "as A2", why: "as A2"}
+  A3:
+    has: [joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, six-axis, current-sense]
+    failures:
+      toe-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "nothing else measures the toe"
+        why: "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+      joint-encoder: {lost: [], degraded: {Q1: [motor-encoder]}, seen_by: "as A2", why: "as A2"}
+      motor-encoder: {lost: [], degraded: {Q2: [joint-encoder]}, seen_by: "as A2", why: "as A2"}
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, joint-encoder], Q4: [l1-imu, joint-encoder], Q5: [l1-imu, joint-encoder], Q6: [l1-imu, joint-encoder]}
+        seen_by: "as A2"
+        why: "as A2"
+      l1-imu: {lost: [], degraded: {}, seen_by: "as A2", why: "as A2"}
+      six-axis:
+        lost: [Q7]
+        degraded: {}
+        seen_by: "silence on the bus, or a force that does not match body weight"
+        why: "one device carries all of that foot's force sensing"
+      current-sense: {lost: [Q9], degraded: {}, seen_by: "as A2", why: "as A2"}
+  A4:
+    has: [joint-encoder, toe-encoder, motor-encoder, pelvis-imu, l1-imu, foot-imu, load-cell, foot-converter, current-sense]
+    failures:
+      toe-encoder:
+        lost: [Q1, Q2]
+        degraded: {}
+        seen_by: "nothing else measures the toe"
+        why: "the toe has no motor, so no second encoder; its angle and speed are lost (review 1)"
+      joint-encoder: {lost: [], degraded: {Q1: [motor-encoder]}, seen_by: "as A2", why: "as A2"}
+      motor-encoder: {lost: [], degraded: {Q2: [joint-encoder]}, seen_by: "as A2", why: "as A2"}
+      pelvis-imu:
+        lost: []
+        degraded: {Q3: [l1-imu, joint-encoder], Q4: [l1-imu, joint-encoder], Q5: [l1-imu, joint-encoder], Q6: [l1-imu, joint-encoder]}
+        seen_by: "as A2"
+        why: "as A2"
+      l1-imu: {lost: [], degraded: {}, seen_by: "as A2", why: "as A2"}
+      foot-imu:
+        lost: []
+        degraded: {}
+        seen_by: "disagreement with the foot attitude from the leg encoders"
+        why: "a spare; nothing the controller reads depends on it alone"
+      load-cell: {lost: [], degraded: {Q7: [load-cell]}, seen_by: "as A2", why: "as A2"}
+      foot-converter:
+        lost: []
+        degraded: {Q7: [foot-imu, joint-encoder]}
+        seen_by: "silence on the bus"
+        why: "the foot IMU shows the landing shock and that the foot has stopped moving, which with the leg encoders gives a yes or no contact; the force's size is not measured. This holds only if the foot IMU has its own board and wires, apart from the converter"
+      current-sense: {lost: [Q9], degraded: {}, seen_by: "as A2", why: "as A2"}

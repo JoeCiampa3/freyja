@@ -1,0 +1,16 @@
+# The numerical settings every proto gate runs with (controller prototype brief 1, section 4.4): set once at M0 and then frozen.
+# Chosen at M0 from the evidence of `fy proto numerics` (memo 129, section Numerics). sim/scripts/proto.py applies these to the derived
+# model's opt and changes nothing else (no friction, mass, geometry, damping or armature).
+# Why these (numerics grid at M0): pd_hold with hold_pose's gains stands 10 s only at 0.25 ms (it diverges within 0.03 s at 0.5 ms);
+# halving the step from 0.25 ms moves the CoM path after a 0.15 m/s shove by 0.016 mm; euler and implicitfast agree to the digits shown;
+# the elliptic cone with impratio 10 cuts the statue's creep under a 20 N m twist from 0.76 to 0.08 deg and under a 0.3 W push from
+# 2.1 to 0.21 mm in 2 s (pyramidal, impratio 1, MuJoCo's default: 1.57 deg and 4.5 mm), at no solver warning.
+timestep_s: 0.00025
+integrator: implicitfast
+cone: elliptic
+impratio: 10.0
+solver: newton
+iterations: 100
+ls_iterations: 50
+tolerance: 1.0e-8
+noslip_iterations: 0

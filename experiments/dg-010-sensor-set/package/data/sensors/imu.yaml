@@ -1,0 +1,316 @@
+schema: sensor-candidates/1
+read_date: 2026-12-22
+entries:
+- id: imu.xsens-mti-3
+  kind: imu
+  maker: Movella (Xsens)
+  part: MTi-3 (orderable now MTi-3-5A-T)
+  measures: 3-axis rate, acceleration, magnetic field; fused roll, pitch, heading
+  interface: [SPI, I2C, UART]
+  max_rate_hz: 1000
+  mass_g: 0.6
+  dims_mm: [12.1, 12.1, 2.55]
+  shape: box
+  supply: 2.8 to 3.6 V, <100 mW @ 3 V
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.003, unit: deg/s/sqrt(Hz), conditions: '2025 leaflet, typical', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-3.pdf', quote: 0.003 º/s/√Hz, read: fetch-summary}
+    gyro_bias_instability_dph: {value: 6, unit: deg/h, conditions: '2025 leaflet, gyro in-run bias stability', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-3.pdf', quote: 6 deg/h, read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-3.pdf', quote: 2000 deg/s, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 70, unit: ug/sqrt(Hz), conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-3.pdf', quote: 70 µg/√Hz, read: fetch-summary}
+    accel_bias_instability_ug: {value: 40, unit: ug, conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-3.pdf', quote: 40 µg, read: fetch-summary}
+    roll_pitch_static_deg: {value: 0.5, unit: deg, conditions: '2019 data sheet, MTi-3 column; 2025 leaflet says ''0.5 deg RMS'' with no split', source: 'https://www.xsens.com/hubfs/Downloads/Manuals/MTi-1-series-datasheet.pdf', quote: Roll/Pitch Static N/A 0.5º 0.5º 0.5º, read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 0.8, unit: deg, conditions: '2019 data sheet, MTi-3 column (older hardware generation)', source: 'https://www.xsens.com/hubfs/Downloads/Manuals/MTi-1-series-datasheet.pdf', quote: Dynamic N/A 0.8º 0.8º 0.5º, read: fetch-summary}
+    heading_deg: {value: 2, unit: deg, conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-3.pdf', quote: 2 deg RMS, read: fetch-summary}
+    gyro_noise_density_2019_dps_rthz: {value: 0.007, unit: deg/s/sqrt(Hz), conditions: 2019 data sheet; superseded by leaflet, source: 'https://www.xsens.com/hubfs/Downloads/Manuals/MTi-1-series-datasheet.pdf', quote: 'Noise density [°/s/√Hz] 0.007', read: fetch-summary}
+    gyro_bias_instability_2019_dph: {value: 10, unit: deg/h, conditions: 2019 data sheet; superseded by leaflet, source: 'https://www.xsens.com/hubfs/Downloads/Manuals/MTi-1-series-datasheet.pdf', quote: 'In-run bias stability [°/h] 10', read: fetch-summary}
+  price: {value: 326.74, currency: GBP, qty: 1, seller: Digi-Key UK, source: 'https://www.digikey.co.uk/en/products/detail/xsens-a-movella-brand/MTI-3-5A-T/18718048', read_date: 2026-12-22, stock: '471 in stock (part MTI-3-5A-T, Active; price excl. VAT)', read: fetch-summary}
+  buyable_singly: true
+  notes: 'MTi-3-0I is marked Obsolete at Digi-Key AU (''This product is no longer manufactured'', https://www.digikey.com.au/en/products/detail/xsens-a-movella-brand/MTI-3-0I/14834329); replacement priced here is MTi-3-5A-T. LCC module, needs a carrier or dev kit. Leaflet and 2019 data sheet disagree on gyro figures. Accel bias error, turn-on repeatability, latency: not stated on the pages read. Data sheet: fused output up to 100 Hz (2019); leaflet: ''Up to 1 kHz''.'
+- id: imu.xsens-mti-630
+  kind: imu
+  maker: Movella (Xsens)
+  part: 'MTi-630 AHRS (rugged: MTi-630R)'
+  measures: 3-axis rate, acceleration, magnetic field, pressure; fused roll, pitch, heading
+  interface: [UART, CAN, RS232]
+  max_rate_hz: 2000
+  mass_g: 8.9
+  dims_mm: [31.5, 28.0, 13.0]
+  shape: box
+  supply: 4.5 to 24 V, <0.5 W typ (module 310/340/530 mW)
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.007, unit: deg/s/sqrt(Hz), conditions: typical, source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf', quote: 0.007 º/s/√Hz, read: fetch-summary}
+    gyro_bias_instability_dph: {value: 8, unit: deg/h, conditions: 'typical, in-run', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf', quote: 8 deg/h, read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf', quote: 2000 deg/s, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 60, unit: ug/sqrt(Hz), conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf', quote: 60 µg/√Hz, read: fetch-summary}
+    accel_bias_instability_ug: {value: 15, unit: ug, conditions: 'worst axis (z); x,y 10', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf', quote: '10 (x,y) 15(z) µg', read: fetch-summary}
+    roll_pitch_static_deg: {value: 0.2, unit: deg, conditions: 'MTi-630, Table 3; leaflet ''0.2 deg RMS''', source: 'https://www.xsens.com/hubfs/Downloads/Leaflets/MTi%20600-series%20Datasheet.pdf', quote: Static 0.2º, read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 0.5, unit: deg, conditions: 'MTi-630, Table 3', source: 'https://www.xsens.com/hubfs/Downloads/Leaflets/MTi%20600-series%20Datasheet.pdf', quote: 0.5º, read: fetch-summary}
+    heading_deg: {value: 1, unit: deg, conditions: '', source: 'https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf', quote: 1 deg RMS, read: fetch-summary}
+    orientation_output_rate_hz: {value: 400, unit: Hz, conditions: fused output; 2000 Hz is high-rate inertial, source: 'https://www.xsens.com/hubfs/Downloads/Leaflets/MTi%20600-series%20Datasheet.pdf', quote: 'Orientation data (Euler angles, Rotation Matrix, Quaternions) 400Hz', read: fetch-summary}
+  price: {value: 1162.37, currency: GBP, qty: 1, seller: Farnell UK, source: 'https://uk.farnell.com/xsens/mti-630/mems-module-gyroscope-accelero/dp/3225727', read_date: 2026-12-22, stock: '5 In Stock, 5 more incoming (incl. VAT; stored page copy of 2026-11-20)', read: fetch-summary}
+  buyable_singly: true
+  notes: 'Rugged MTi-630R at RS UK: GBP 1,307.87 excl. VAT, ''In Stock'' (https://uk.rs-online.com/web/p/multi-function-sensors/2614481, stored copy of 2026-10-24); its mass and dimensions were not found. Module mass/dims from 600-series data sheet Table 24. Turn-on bias, accel bias error, latency: not stated.'
+- id: imu.vectornav-vn-100s
+  kind: imu
+  maker: VectorNav
+  part: VN-100S (surface mount)
+  measures: 3-axis rate, acceleration, magnetic field, pressure; fused attitude
+  interface: [UART, SPI]
+  max_rate_hz: 800
+  mass_g: 3.5
+  dims_mm: [24, 22, 3]
+  shape: box
+  supply: 3.2 to 5.5 V, 185 mW
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.0035, unit: deg/s/sqrt(Hz), conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: 0.0035°/s /√Hz, read: fetch-summary}
+    gyro_bias_instability_dph: {value: 5, unit: deg/h, conditions: typical; max 10, source: 'https://www.vectornav.com/products/VN-100', quote: < 10°/hr (5°/hr typ.), read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: '±2,000°/s', read: fetch-summary}
+    gyro_bandwidth_hz: {value: 265, unit: Hz, conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: 265 Hz, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 140, unit: ug/sqrt(Hz), conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: 0.14 mg/√Hz, read: fetch-summary}
+    accel_bias_instability_ug: {value: 40, unit: ug, conditions: upper bound, source: 'https://www.vectornav.com/products/VN-100', quote: < 0.04 mg, read: fetch-summary}
+    roll_pitch_static_deg: {value: 0.5, unit: deg, conditions: static, source: 'https://www.vectornav.com/products/VN-100', quote: 0.5° RMS, read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 1.0, unit: deg, conditions: typical; velocity aiding required for sustained linear accelerations, source: 'https://www.vectornav.com/products/VN-100', quote: 1.0° RMS, read: fetch-summary}
+    heading_deg: {value: 2.0, unit: deg, conditions: 'magnetic, calibrated', source: 'https://www.vectornav.com/products/VN-100', quote: 2.0° RMS, read: fetch-summary}
+  price: {value: 950.0, currency: USD, qty: 1, seller: VectorNav store (SMD development kit), source: 'https://vectornav.com/store/products/imu-ahrs/p/vn-100-smd-development-kit', read_date: 2026-12-22, stock: '''$950.00 to $1,250.00'' by calibration option; lead time 1-2 business days', read: fetch-summary}
+  buyable_singly: true
+  notes: Gyro turn-on repeatability, accel bias error and latency not stated on the product page or the reseller-hosted SMD data sheet (v7.0, https://metromatics.com.au/wp-content/uploads/2025/12/VN100SMD-Datasheet-v7.0-DS100-SMD-70-R1.pdf). Price is the SMD development kit (sensor soldered to board, cables), not a bare module; bare-module price not found (NavtechGPS is quote only). IMU data 800 Hz, navigation 400 Hz.
+- id: imu.vectornav-vn-100r
+  kind: imu
+  maker: VectorNav
+  part: VN-100R (rugged)
+  measures: 3-axis rate, acceleration, magnetic field, pressure; fused attitude
+  interface: [UART, RS232]
+  max_rate_hz: 800
+  mass_g: 15
+  dims_mm: [36, 33, 9]
+  shape: box
+  supply: 4.5 to 5.5 V, 220 mW
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.0035, unit: deg/s/sqrt(Hz), conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: 0.0035°/s /√Hz, read: fetch-summary}
+    gyro_bias_instability_dph: {value: 5, unit: deg/h, conditions: typical; max 10, source: 'https://www.vectornav.com/products/VN-100', quote: < 10°/hr (5°/hr typ.), read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: '±2,000°/s', read: fetch-summary}
+    gyro_bandwidth_hz: {value: 265, unit: Hz, conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: 265 Hz, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 140, unit: ug/sqrt(Hz), conditions: '', source: 'https://www.vectornav.com/products/VN-100', quote: 0.14 mg/√Hz, read: fetch-summary}
+    accel_bias_instability_ug: {value: 40, unit: ug, conditions: upper bound, source: 'https://www.vectornav.com/products/VN-100', quote: < 0.04 mg, read: fetch-summary}
+    roll_pitch_static_deg: {value: 0.5, unit: deg, conditions: static, source: 'https://www.vectornav.com/products/VN-100', quote: 0.5° RMS, read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 1.0, unit: deg, conditions: typical; velocity aiding required for sustained linear accelerations, source: 'https://www.vectornav.com/products/VN-100', quote: 1.0° RMS, read: fetch-summary}
+    heading_deg: {value: 2.0, unit: deg, conditions: 'magnetic, calibrated', source: 'https://www.vectornav.com/products/VN-100', quote: 2.0° RMS, read: fetch-summary}
+  price: {value: null, currency: USD, qty: 1, seller: VectorNav, source: 'https://vectornav.com/store/products/imu-ahrs/p/vn-100-rugged-development-kit', read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Gyro turn-on repeatability, accel bias error and latency not stated on the product page or the reseller-hosted SMD data sheet (v7.0, https://metromatics.com.au/wp-content/uploads/2025/12/VN100SMD-Datasheet-v7.0-DS100-SMD-70-R1.pdf). A rugged development kit store page exists (URL from search) but was not fetched (fetch budget); no price read. Used on the MIT thesis quadruped and reported as 'VectorNav-100' on Cassie.
+- id: imu.microstrain-3dm-cv7-ahrs
+  kind: imu
+  maker: MicroStrain by HBK
+  part: 3DM-CV7-AHRS (6286-9960)
+  measures: 3-axis rate, acceleration, magnetic field, pressure; EKF attitude and heading
+  interface: [UART, USB]
+  max_rate_hz: 1000
+  mass_g: 8.3
+  dims_mm: [38, 24, 8.6]
+  shape: box
+  supply: 3.2 to 5.2 V, 230 mW typ, 280 mW max
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.00236, unit: deg/s/sqrt(Hz), conditions: 'converted 8.5/3600. CONFLICT: HBK page gives random walk 0.3 °/√hr (= 0.005)', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 8.5 °/h/√Hz, read: fetch-summary}
+    gyro_angle_random_walk_deg_rthr: {value: 0.3, unit: deg/sqrt(h), conditions: '', source: 'https://www.hbkworld.com/en/products/transducers/inertial-sensors/attitude-and-heading/3dm-cv7-ahrs', quote: 'Gyro: 0.3 °/√hr', read: fetch-summary}
+    gyro_bias_instability_dph: {value: 1.5, unit: deg/h, conditions: '', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 1.5 °/h, read: fetch-summary}
+    gyro_bias_repeatability_dps: {value: 0.004, unit: deg/s, conditions: 'turn-on to turn-on, <24 hours', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 0.004 °/s, read: fetch-summary}
+    gyro_range_dps: {value: 1000, unit: deg/s, conditions: largest option; HBK AHRS page lists 250, source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: '± 250°/s, 500°/s, 1000°/s', read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 30, unit: ug/sqrt(Hz), conditions: 'CONFLICT: HBK page gives 20', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 30 μg/√Hz, read: fetch-summary}
+    accel_bias_instability_ug: {value: 18, unit: ug, conditions: '', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 18 μg, read: fetch-summary}
+    accel_bias_repeatability_ug: {value: 40, unit: ug, conditions: 'turn-on to turn-on, <24 hours', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 40 μg, read: fetch-summary}
+    roll_pitch_static_deg: {value: 0.25, unit: deg, conditions: '', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 'Roll, pitch (static): 0.25°', read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 0.5, unit: deg, conditions: 'automotive conditions, vehicle dynamics dependent', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 'Roll, pitch (dynamic): 0.5°', read: fetch-summary}
+    heading_deg: {value: 2, unit: deg, conditions: 'magnetic, calibrated; static 0.5', source: 'https://www.mouser.lt/datasheet/3/3764/1/PD%20-%203DM-CV7%20Series.pdf', quote: 'Heading (dynamic): 2°', read: fetch-summary}
+  price: {value: 753.03, currency: USD, qty: 1, seller: Mouser, source: 'https://www.mouser.com/ProductDetail/MicroStrain-by-HBK/3DM-CV7-AHRS?qs=tlsG%2FOw5FFiRmj7JN4PMOw%3D%3D', read_date: 2026-12-22, stock: 0 in stock; 738 on order (220 expected 4/8/2027); backorder allowed, read: fetch-summary}
+  buyable_singly: true
+  notes: 'Latency: not stated (only ''Low Latency''). Output 1 to 1000 Hz. Two maker documents disagree on noise figures; check the current data sheet before relying on them. A broker (xonelec) listed USD 734.60 with availability 0.'
+- id: imu.ceva-bno085-adafruit-4754
+  kind: imu
+  maker: CEVA (Bosch sensor die) / Adafruit
+  part: BNO085 breakout, Adafruit 4754
+  measures: 3-axis rate, acceleration, magnetic field; on-chip fused quaternion
+  interface: [I2C, UART, SPI]
+  max_rate_hz: 1000
+  mass_g: 2.5
+  dims_mm: [25.6, 22.7, 4.6]
+  shape: box
+  supply: 3 to 5 V (on-board regulator)
+  figures:
+    roll_pitch_static_deg: {value: 1.5, unit: deg, conditions: 'Gaming Rotation Vector (no magnetometer); nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Static Non-heading Error 1.5°, read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 2.5, unit: deg, conditions: 'Gaming Rotation Vector; nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Dynamic Non-heading Error 2.5°, read: fetch-summary}
+    rotation_vector_dynamic_deg: {value: 3.5, unit: deg, conditions: '9-axis rotation vector; nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Dynamic Rotation Error 3.5°, read: fetch-summary}
+    rotation_vector_static_deg: {value: 2.0, unit: deg, conditions: 'nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Static Rotation Error 2.0°, read: fetch-summary}
+    heading_drift_deg_per_min: {value: 0.5, unit: deg/min, conditions: Gaming Rotation Vector, source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Dynamic Heading Drift 0.5°/min, read: fetch-summary}
+    gyro_accuracy_dps: {value: 3.1, unit: deg/s, conditions: BNO080 data sheet, source: 'https://cdn.sparkfun.com/assets/b/e/e/7/4/BNO080.pdf', quote: Nominal Dynamic Accuracy 3.1°/s, read: fetch-summary}
+    latency_ms: {value: 3.7, unit: ms, conditions: 'typical, rotation vector; 6.6 ms at 100 Hz; BNO080 data sheet', source: 'https://cdn.sparkfun.com/assets/b/e/e/7/4/BNO080.pdf', quote: 3.7 ms at 200 Hz, read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: ±2000 degrees per second, read: fetch-summary}
+  price: {value: 29.5, currency: USD, qty: 1, seller: Adafruit, source: 'https://www.adafruit.com/product/4754?gad_source=1', read_date: 2026-12-22, stock: In stock, read: fetch-summary}
+  buyable_singly: true
+  notes: 'Gyro noise density and bias instability not stated in the data sheet text read; current/power table not reached. Max rates: gyro rotation vector 1000 Hz, rotation vector 400 Hz, gyroscope 400 Hz (BNO080 data sheet). Chip is 3.8 x 5.2 x 1.1 mm LGA-28, VDD 2.4 to 3.6 V.'
+- id: imu.ceva-bno086-sparkfun
+  kind: imu
+  maker: CEVA / SparkFun
+  part: BNO086 Qwiic breakout (SparkFun)
+  measures: 3-axis rate, acceleration, magnetic field; on-chip fused quaternion
+  interface: [I2C, UART, SPI]
+  max_rate_hz: 1000
+  mass_g: 3
+  dims_mm: [25.4, 30.48, null]
+  shape: box
+  supply: 2.4 to 3.6 V sensor supply (chip)
+  figures:
+    roll_pitch_static_deg: {value: 1.5, unit: deg, conditions: 'Gaming Rotation Vector (no magnetometer); nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Static Non-heading Error 1.5°, read: fetch-summary}
+    roll_pitch_dynamic_deg: {value: 2.5, unit: deg, conditions: 'Gaming Rotation Vector; nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Dynamic Non-heading Error 2.5°, read: fetch-summary}
+    rotation_vector_dynamic_deg: {value: 3.5, unit: deg, conditions: '9-axis rotation vector; nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Dynamic Rotation Error 3.5°, read: fetch-summary}
+    rotation_vector_static_deg: {value: 2.0, unit: deg, conditions: 'nominal, simulated; maker says rotation vector is typically 5 deg in practice', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Static Rotation Error 2.0°, read: fetch-summary}
+    heading_drift_deg_per_min: {value: 0.5, unit: deg/min, conditions: Gaming Rotation Vector, source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: Dynamic Heading Drift 0.5°/min, read: fetch-summary}
+    gyro_accuracy_dps: {value: 3.1, unit: deg/s, conditions: BNO080 data sheet, source: 'https://cdn.sparkfun.com/assets/b/e/e/7/4/BNO080.pdf', quote: Nominal Dynamic Accuracy 3.1°/s, read: fetch-summary}
+    latency_ms: {value: 3.7, unit: ms, conditions: 'typical, rotation vector; 6.6 ms at 100 Hz; BNO080 data sheet', source: 'https://cdn.sparkfun.com/assets/b/e/e/7/4/BNO080.pdf', quote: 3.7 ms at 200 Hz, read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf', quote: ±2000 degrees per second, read: fetch-summary}
+  price: {value: 34.95, currency: USD, qty: 1, seller: SparkFun, source: 'https://www.sparkfun.com/sparkfun-vr-imu-breakout-bno086-qwiic.html', read_date: 2026-12-22, stock: page shows both 'In stock' and 'Backorder', read: fetch-summary}
+  buyable_singly: true
+  notes: 'Figures are the BNO08x family''s (same data sheet). Board height not stated. Gyro noise density and bias instability not stated in the data sheet text read; current/power table not reached. Max rates: gyro rotation vector 1000 Hz, rotation vector 400 Hz, gyroscope 400 Hz (BNO080 data sheet). Chip is 3.8 x 5.2 x 1.1 mm LGA-28, VDD 2.4 to 3.6 V.'
+- id: imu.adi-adis16470
+  kind: imu
+  maker: Analog Devices
+  part: ADIS16470AMLZ
+  measures: 3-axis rate, 3-axis acceleration (raw, factory calibrated; no fusion)
+  interface: [SPI]
+  max_rate_hz: 2000
+  mass_g: 1.3
+  dims_mm: [11, 15, 11]
+  shape: box
+  supply: 3.0 to 3.6 V, 42 mA typ / 50 mA max at 3.3 V
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.008, unit: deg/s/sqrt(Hz), conditions: '', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: 'Rate Noise Density 1 σ, f = 10 Hz to 40 Hz 0.008 °/sec/√Hz rms', read: fetch-summary}
+    gyro_bias_instability_dph: {value: 8, unit: deg/h, conditions: '', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: In Run Stability 1 σ 8 °/hr, read: fetch-summary}
+    gyro_angle_random_walk_deg_rthr: {value: 0.34, unit: deg/sqrt(h), conditions: '', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: Angular Random Walk 1 σ 0.34 °/√hr, read: fetch-summary}
+    gyro_bias_over_temperature_dps: {value: 0.2, unit: deg/s, conditions: 1 sigma, source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: 'Error over Temperature −10°C ≤ TC ≤ +75°C, 1 σ 0.2 °/sec', read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: '', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: ±2000°/sec dynamic range, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 100, unit: ug/sqrt(Hz), conditions: '', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: 'Noise Density f = 10 Hz to 40 Hz, no filtering 100 μg/√Hz rms', read: fetch-summary}
+    accel_bias_instability_ug: {value: 13, unit: ug, conditions: '', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: In Run Stability 1 σ 13 μg, read: fetch-summary}
+    accel_bias_mg: {value: 4, unit: mg, conditions: 'over temperature, 1 sigma', source: 'https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADIS16470.pdf', quote: 'Error over Temperature −10°C ≤ TC ≤ +75°C, 1 σ ±4 mg', read: fetch-summary}
+  price: {value: 420.96, currency: GBP, qty: 1, seller: Digi-Key UK, source: 'https://www.digikey.co.uk/en/products/detail/analog-devices-inc/ADIS16470AMLZ/7932982', read_date: 2026-12-22, stock: 'In-Stock: 149; factory 5,903 (excl. VAT)', read: fetch-summary}
+  buyable_singly: true
+  notes: 'Breakout ADIS16470/PCBZ (named in data sheet): element14 NZ ''$834.37'' excl. GST (currency code not shown, probably NZD), 3 in stock globally (https://nz.element14.com/analog-devices/adis16470-pcbz/breakout-board-2000dps-spi/dp/4033159). Latency/group delay, turn-on repeatability, initial bias error: not stated in the portion read. Package quote: ''approximately 11 mm × 15 mm × 11 mm'' (44-ball BGA).'
+- id: imu.adi-adis16505-2
+  kind: imu
+  maker: Analog Devices
+  part: ADIS16505-2BMLZ
+  measures: 3-axis rate, 3-axis acceleration (raw, factory calibrated; no fusion)
+  interface: [SPI]
+  max_rate_hz: 2000
+  mass_g: 1.75
+  dims_mm: [15, 15, 5]
+  shape: box
+  supply: 3.0 to 3.6 V, 44 mA typ / 55 mA max at 3.3 V
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.0043, unit: deg/s/sqrt(Hz), conditions: 'x,y; z 3.4e-3', source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: x-axis and y-axis 4.3 × 10−3 °/sec/√Hz rms, read: fetch-summary}
+    gyro_bias_instability_dph: {value: 2.7, unit: deg/h, conditions: 'worst axis; x 2.2, z 1.6', source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: 'ADIS16505-2, 1 σ, y-axis 2.7 °/hr', read: fetch-summary}
+    gyro_angle_random_walk_deg_rthr: {value: 0.15, unit: deg/sqrt(h), conditions: z 0.2, source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: 'x-axis and y-axis, 1 σ 0.15 °/√hr', read: fetch-summary}
+    gyro_bias_repeatability_dps: {value: 0.14, unit: deg/s, conditions: summary reports y-axis 1.4 deg/s; verify against the PDF, source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: '−40°C ≤ TC ≤ +85°C, 1 σ, x-axis and z-axis 0.14 °/sec', read: fetch-summary}
+    gyro_range_dps: {value: 500, unit: deg/s, conditions: '', source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: ADIS16505-2 ±500 °/sec, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 17, unit: ug/sqrt(Hz), conditions: converted /9.80665; z 243e-6 m/s2 = 25, source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: X-Axis and Y-Axis 167 × 10−6 m/sec2/√Hz rms, read: fetch-summary}
+    accel_bias_instability_ug: {value: 2.7, unit: ug, conditions: converted /9.80665; z 43.1e-6 m/s2 = 4.4, source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: X-Axis and Y-Axis 26.5 × 10−6 m/sec2, read: fetch-summary}
+    accel_bias_mg: {value: 2.0, unit: mg, conditions: 'bias repeatability, converted /9.80665', source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: 19.6 × 10−3 m/sec2, read: fetch-summary}
+    latency_ms: {value: 1.51, unit: ms, conditions: 'group delay; z 1.29, accel 1.57', source: 'https://www.analog.com/media/en/technical-documentation/data-sheets/adis16505.pdf', quote: '1.51', read: fetch-summary}
+  price: {value: 961.71, currency: EUR, qty: 1, seller: Digi-Key IE, source: 'https://www.digikey.ie/en/products/detail/analog-devices-inc/ADIS16505-2BMLZ/11483484', read_date: 2026-12-22, stock: '72 in stock, 605 factory stock (excl. VAT)', read: fetch-summary}
+  buyable_singly: true
+  notes: 'mass_g is the data sheet''s upper bound ''<1.75 g''. Breakout ADIS16505-2/PCBZ: USD 985.04, 7 in stock + 61 factory (https://www.digikey.com.mx/en/products/detail/analog-devices-inc/ADIS16505-2-PCBZ/12419068). Analog lists the family from $756.40 (1ku).'
+- id: imu.tdk-icm-42688-p
+  kind: imu
+  maker: TDK InvenSense
+  part: ICM-42688-P
+  measures: 3-axis rate, 3-axis acceleration (raw chip)
+  interface: [SPI, I2C, I3C]
+  max_rate_hz: 32000
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: 1.71 to 3.6 V, 0.88 mA 6-axis low-noise
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.0028, unit: deg/s/sqrt(Hz), conditions: '', source: 'https://www.farnell.com/datasheets/3045877.pdf', quote: 'Gyroscope Noise: 2.8 mdps/√Hz', read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: selectable, source: 'https://www.farnell.com/datasheets/3045877.pdf', quote: ± 15.6/31.2/62.5/125/250/500/1000/2000, read: fetch-summary}
+    gyro_offset_tempco_mdps_per_c: {value: 5, unit: mdps/degC, conditions: last column taken as ICM-42688-P, source: 'https://www.farnell.com/datasheets/3045877.pdf', quote: GYRO Offset Temp Stability (mdps/°C) ±30 ±20 ±10 ±5, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 70, unit: ug/sqrt(Hz), conditions: 'table: XY 65, Z 70', source: 'https://www.farnell.com/datasheets/3045877.pdf', quote: 'Accelerometer Noise: 70 µg/√Hz', read: fetch-summary}
+  price: {value: 7.76, currency: CAD, qty: 1, seller: Digi-Key CA, source: 'https://www.digikey.ca/en/products/detail/tdk-invensense/ICM-42688-P/10824934', read_date: 2026-12-22, stock: '0 in stock; 5,000 expected 03-Aug-2027; backorder (stored page copy of 2026-10-22)', read: fetch-summary}
+  buyable_singly: true
+  notes: 'Chip only, 2.5 x 3 mm LGA-14 (height and mass not stated). Gyro bias instability, initial offset, latency: not stated. max_rate_hz from a comparison table (''32kHz; RTC''), ambiguous. Boards: TDK DK-42688-P eval GBP 85.10, 47 in stock (https://www.digikey.co.uk/en/products/detail/tdk-invensense/DK-42688-P/11681011); Elecrow breakout USD 88.00, out of stock (https://www.elecrow.com/icm-42688-p-ultra-low-power-imu-breakout.html); Mikroe 6DOF IMU 14 Click no longer available at Digi-Key. Used on Berkeley Humanoid.'
+- id: imu.bosch-bmi088
+  kind: imu
+  maker: Bosch Sensortec
+  part: BMI088
+  measures: 3-axis rate, 3-axis acceleration (raw chip)
+  interface: [SPI, I2C]
+  max_rate_hz: 2000
+  mass_g: null
+  dims_mm: [3.0, 4.5, 0.95]
+  shape: box
+  supply: 2.4 to 3.6 V (VDDIO 1.2 to 3.6 V); gyro 5 mA, accel 150 uA
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.014, unit: deg/s/sqrt(Hz), conditions: BW 47 Hz, source: 'https://cdn.sparkfun.com/assets/c/c/e/4/7/BMI088_Datasheet.pdf', quote: (@ 0.014°/s/√Hz), read: fetch-summary}
+    gyro_zero_rate_offset_dps: {value: 1, unit: deg/s, conditions: 'offset cancellation off, 25 degC', source: 'https://cdn.sparkfun.com/assets/c/c/e/4/7/BMI088_Datasheet.pdf', quote: ±1 °/s, read: fetch-summary}
+    gyro_range_dps: {value: 2000, unit: deg/s, conditions: selectable, source: 'https://cdn.sparkfun.com/assets/c/c/e/4/7/BMI088_Datasheet.pdf', quote: ±125 to ±2000 °/s, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 190, unit: ug/sqrt(Hz), conditions: 'x,y 160; 3 g range', source: 'https://cdn.sparkfun.com/assets/c/c/e/4/7/BMI088_Datasheet.pdf', quote: 190 (Z-axis), read: fetch-summary}
+    accel_bias_mg: {value: 20, unit: mg, conditions: 'zero-g offset, 25 degC, 6 g range', source: 'https://cdn.sparkfun.com/assets/c/c/e/4/7/BMI088_Datasheet.pdf', quote: 20 mg, read: fetch-summary}
+  price: {value: 51.0, currency: USD, qty: 1, seller: Tindie (bobbiebots breakout), source: 'https://www.tindie.com/products/bobbiebots/bmi088-i2c-breakout-castellated-pin-version/', read_date: 2026-12-22, stock: Only 5 left in stock (stored page copy of 2026-12-02), read: fetch-summary}
+  buyable_singly: true
+  notes: 'Gyro bias instability, latency, chip mass: not stated. Price is a 10 x 17 mm I2C breakout. Chip at Digi-Key UK GBP 4.46, 0 in stock, no date (https://www.digikey.co.uk/en/products/detail/bosch-sensortec/BMI088/8634936, stored copy 2026-10-17). Seeed Grove 101020584 at Newark Canada $43.84, 6-week lead (https://canada.newark.com/seeed-studio/101020584/sensor-board-6-axis-inertial-sensor/dp/74AK7825); Grove board 40 x 20 x 7 mm, 9.4 g (https://www.switch-science.com/products/5343, sold out).'
+- id: imu.murata-scha63t
+  kind: imu
+  maker: Murata
+  part: SCHA63T-K03
+  measures: 3-axis rate, 3-axis acceleration (raw)
+  interface: [SPI]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: [19.71, 12.15, 4.6]
+  shape: box
+  supply: 3.0 to 3.6 V
+  figures:
+    gyro_noise_density_dps_rthz: {value: 0.0015, unit: deg/s/sqrt(Hz), conditions: 'typ, 13 Hz filter', source: 'https://www.farnell.com/datasheets/3457687.pdf', quote: Gyro noise density level 0.0015 °/s/√, read: fetch-summary}
+    gyro_bias_instability_dph: {value: 1.1, unit: deg/h, conditions: 'typ, bottom of Allan variance curve', source: 'https://www.farnell.com/datasheets/3457687.pdf', quote: (XYZ) 1.1 °/h, read: fetch-summary}
+    gyro_range_dps: {value: 300, unit: deg/s, conditions: '', source: 'https://www.farnell.com/datasheets/3457687.pdf', quote: ±300 °/s, read: fetch-summary}
+    accel_noise_density_ug_rthz: {value: 59.5, unit: ug/sqrt(Hz), conditions: 'typ, 13 Hz filter', source: 'https://www.farnell.com/datasheets/3457687.pdf', quote: (XYZ) 59.5 µg/√, read: fetch-summary}
+    accel_bias_instability_ug: {value: 8.1, unit: ug, conditions: typ, source: 'https://www.farnell.com/datasheets/3457687.pdf', quote: (XYZ) 8.1 µg, read: fetch-summary}
+    accel_bias_mg: {value: 7.3, unit: mg, conditions: 'offset temperature dependency -40..+110 degC, 3 sigma', source: 'https://www.farnell.com/datasheets/3457687.pdf', quote: (XYZ) ±7.3 mg, read: fetch-summary}
+  price: {value: 107.94, currency: EUR, qty: 1, seller: Digi-Key NL, source: 'https://www.digikey.nl/en/products/detail/murata-electronics/SCHA63T-K03-05/14309541', read_date: 2026-12-22, stock: 29 in stock; status Obsolete, read: fetch-summary}
+  buyable_singly: true
+  notes: 'DISCONTINUED: Digi-Key says no longer manufactured. No official replacement found; SCH16T-K01 (next entry) is Murata''s newer 6-DoF part. Latency, ODR, current, mass: not stated.'
+- id: imu.murata-sch16t-k01
+  kind: imu
+  maker: Murata
+  part: SCH16T-K01
+  measures: 3-axis rate, 3-axis acceleration (raw)
+  interface: [SPI]
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: [12, 14, 3]
+  shape: box
+  supply: 3.0 to 3.6 V (I/O 1.7 to 3.6 V)
+  figures:
+    gyro_bias_instability_dph: {value: 0.5, unit: deg/h, conditions: same page also says 'down to 0.3°/h', source: 'https://www.digikey.ca/en/product-highlight/m/murata-electronics-north-america/sch16t-k01-6dof-inertial-sensor', quote: typical 0.5 dph, read: fetch-summary}
+    gyro_noise_density_dps_rthz: {value: 0.0004, unit: deg/s/sqrt(Hz), conditions: a best-case marketing figure; page also says 'up to 0.3 mdps/√Hz', source: 'https://www.digikey.ca/en/product-highlight/m/murata-electronics-north-america/sch16t-k01-6dof-inertial-sensor', quote: down to 0.4 m°/s/√Hz, read: fetch-summary}
+    gyro_range_dps: {value: 300, unit: deg/s, conditions: '', source: 'https://www.digikey.ca/en/product-highlight/m/murata-electronics-north-america/sch16t-k01-6dof-inertial-sensor', quote: ±300°/s, read: fetch-summary}
+  price: {value: 49.48, currency: EUR, qty: 1, seller: Digi-Key NL, source: 'https://www.digikey.nl/en/products/detail/murata-electronics/SCHA63T-K03-05/14309541', read_date: 2026-12-22, stock: price seen only in the 'You May Also Be Interested In' panel; stock not shown, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Added as the newer Murata part; not confirmed by any page as the official SCHA63T replacement. Data sheet (arrow mirror) returned only binary data; accel figures, ODR, latency, mass not read.
+- id: imu.kvh-1750
+  kind: imu
+  maker: KVH
+  part: 1750 IMU
+  measures: 3-axis rate (fibre optic gyro), 3-axis acceleration
+  interface: []
+  max_rate_hz: null
+  mass_g: null
+  dims_mm: null
+  shape: box
+  supply: null
+  figures:
+    gyro_bias_instability_dph: {value: 0.05, unit: deg/h, conditions: constant temperature; max 0.1, source: 'https://docs.novatel.com/OEM7/Content/Technical_Specs_IMU/KVH1750_Sensor_Specifications.htm', quote: 0.05°/hr typical, read: fetch-summary}
+    gyro_angle_random_walk_deg_rthr: {value: 0.012, unit: deg/sqrt(h), conditions: '', source: 'https://docs.novatel.com/OEM7/Content/Technical_Specs_IMU/KVH1750_Sensor_Specifications.htm', quote: ≤0.012 °/√hr, read: fetch-summary}
+    gyro_range_dps: {value: 490, unit: deg/s, conditions: '', source: 'https://docs.novatel.com/OEM7/Content/Technical_Specs_IMU/KVH1750_Sensor_Specifications.htm', quote: ±490 °/s, read: fetch-summary}
+    accel_bias_mg: {value: 0.05, unit: mg, conditions: 'bias stability, 25 degC', source: 'https://docs.novatel.com/OEM7/Content/Technical_Specs_IMU/KVH1750_Sensor_Specifications.htm', quote: ≤0.05 mg, read: fetch-summary}
+  price: {value: null, currency: USD, qty: 1, seller: null, source: null, read_date: 2026-12-22, stock: null, read: fetch-summary}
+  buyable_singly: unknown
+  notes: Body IMU of the DRC Atlas (Camurri et al. 2020, https://ori.ox.ac.uk/media/5619/2020frontiers_camurri.pdf). Reference for the top end; price, mass, dimensions, power, interface not read. NovAtel page gives 200 Hz IMU data in its SPAN integration (not necessarily the sensor maximum).
