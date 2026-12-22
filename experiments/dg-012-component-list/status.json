@@ -2,7 +2,7 @@
  "schema": "agent-status/1",
  "goal": "dg-012-component-list",
  "title": "What has to go in each body segment, with real sizes and a shortlist for each drive",
- "phase": "p3-review",
+ "phase": "j2-awaiting-joe",
  "placement": "cloud",
  "models": {
   "daedalus": "fable",
@@ -13,57 +13,100 @@
    "id": "A1",
    "title": "One machine-readable list",
    "idea": "Every part one row with size, mass, source, status; readable list, Harmonia rows and picture generated from it.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
-   "athena": null,
+   "state": "promising",
+   "why": "List built: 375 rows, 42 options; sourced share 40 to 43 %, under the 60 % gate.",
+   "athena": "weakened",
    "links": [
-    "experiments/dg-012-component-list/proposal.md"
+    "experiments/dg-012-component-list/report.md"
    ]
   },
   {
    "id": "A2",
    "title": "Shortlists by recomputation",
    "idea": "Shared adr-0009 margin script on each joint's load basis at 1.4 m/s; whole set with driver, mount, bearings.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
-   "athena": null,
+   "state": "promising",
+   "why": "31 of 42 options pass load at 48 V; knee, upper-arm twist and elbow have none that passes and fits.",
+   "athena": "weakened",
    "links": [
-    "experiments/dg-012-component-list/proposal.md"
+    "experiments/dg-012-component-list/report.md"
    ]
   },
   {
    "id": "A3",
    "title": "Structure by script",
    "idea": "Tube and box sections for bones, clavicle, pelvis frame and waist link under 0019 with 0053 ceilings, as a range by arrangement.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
-   "athena": null,
+   "state": "promising",
+   "why": "Sections and bearings sized by script; fall and stumble loads missing, so floors.",
+   "athena": "weakened",
    "links": [
-    "experiments/dg-012-component-list/proposal.md"
+    "experiments/dg-012-component-list/report.md"
    ]
   },
   {
    "id": "A4",
    "title": "What each open decision is worth",
    "idea": "Rows, litres and kilograms that change between the cases of each open answer.",
-   "state": "running",
-   "why": "J1 answered by Daedalus under Joe's standing rule of 2026-12-09 (proposal.md, Joe block).",
-   "athena": null,
+   "state": "promising",
+   "why": "Decision values computed; spine form 0.47 to 1.23 l after review 3.",
+   "athena": "weakened",
    "links": [
-    "experiments/dg-012-component-list/proposal.md"
+    "experiments/dg-012-component-list/report.md"
    ]
   }
  ],
- "findings": [],
- "questions": [],
+ "findings": [
+  {
+   "text": "Harmonia stand-ins for chest and pelvis are too small: spine bend sets 2.54 to 3.44 l against 1.04 l.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-012-component-list/report.md"
+   ]
+  },
+  {
+   "text": "A full 13S pack exceeds the board limit in 14 of 42 options; hip axes fail at 43.2 V.",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-012-component-list/report.md"
+   ]
+  },
+  {
+   "text": "Knee, upper-arm twist and elbow have no option that carries the load and fits.",
+   "verdict": "upheld",
+   "links": [
+    "experiments/dg-012-component-list/report.md"
+   ]
+  },
+  {
+   "text": "Sourced share 0.400 to 0.432; promising gate (0.60) not met.",
+   "verdict": "weakened",
+   "links": [
+    "experiments/dg-012-component-list/report.md"
+   ]
+  }
+ ],
+ "questions": [
+  "Neck rigid in v1? (recommended yes)",
+  "Fix the bus voltage window, record 0028, before any drive choice? (recommended yes)",
+  "Spine bends: gear on shaft or cable stage? (recommended carry both)",
+  "Copy the proposed rows into Harmonia by a Hephaestus brief? (recommended yes)",
+  "How long must a battery charge last?"
+ ],
  "rounds": 3,
  "clock": {
   "p1-explore": {
-   "minutes": 8,
+   "minutes": 5,
    "turns": 1
   },
   "p2-execute": {
-   "minutes": 45,
+   "minutes": 40,
+   "turns": 1
+  },
+  "p3-review": {
+   "minutes": 80,
+   "turns": 1
+  },
+  "p4-report": {
+   "minutes": 25,
    "turns": 1
   }
  },
