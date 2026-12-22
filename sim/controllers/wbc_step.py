@@ -22,7 +22,8 @@ Phases (Stepper.state):
   unload  both feet in support, the swing foot's force ceiling ramped to zero over step_unload_s; the balance law works on the
           stance foot alone. The foot lifts at once when the floor carries less than step_liftoff_n of it (M2 session 2 pass 2:
           above the gate's 31.9 N contact line, so the line is crossed while the foot accelerates up, not while it creeps
-          through it), at the latest at step_unload_max_s.
+          through it), at the latest at step_unload_max_s. A walking step (M3 pass 3) unloads for the walk's plan's time
+          (wbc_walk.Walker.phases) and lifts when that time is up, whatever the floor carries.
   squaring after a capture step the trailing foot is brought beside the landed one once the landed foot holds the capture
           point with its sole shrunk by step_square_hold_margin_m, or once the squared stance contains the predicted capture
           point (contain_spot); its landing spot is the squared one moved only as far as that needs, and its touchdown leaves
@@ -478,8 +479,9 @@ class Stepper:
         st = "left" if swing == "right" else "right"
         c, R = feet[st][0], feet[st][1]
         if self.walking() and swing == self.swing:
-            # M3 pass 1: a walking step lands where the walk's plan puts it, adjusted from the measured capture point
-            centres = {s: np.asarray(feet[s][0], dtype=float)[:2] for s in SIDES}
+            # M3 pass 1: a walking step lands where the walk's plan puts it, adjusted from the measured capture point.
+            # M3 pass 3: the plan is given the true sole centres (a rolling foot's `feet` entry is its toe strip)
+            centres = {s: self._centre(s, feet)[:2] for s in SIDES}
             self.held = False
             return self.planner.landing(t, self, xi, omega, centres, _heading2(R))
         hull = self.hull_of(feet_points(feet, (st,), margin_m))
@@ -635,6 +637,9 @@ class Stepper:
             # M3 pass 1: a walking step's pre-swing is the share of its own swing (the walk's single support)
             T_s = max(float(p["step_swing_s"]), float(self.planner.swing_s())) if self.walking() else float(p["step_swing_s"])
             return float(p["step_preswing_share"]) * T_s
+        if self.walking():
+            # M3 pass 3: a walking step's unload is the walk's plan's (wbc_walk.Walker.phases), on its ball or flat
+            return float(self.planner.unload_s())
         return float(p["step_toe_unload_s"]) if rolling else float(p["step_unload_s"])
 
     def begin_swing(self, t, side, start, target_xy, floor_z):
@@ -659,6 +664,11 @@ class Stepper:
         end = self.traj.target
         p = self.p
         self.T_swing = self._swing_time(np.linalg.norm(end[:2] - np.asarray(start, dtype=float)[:2]))
+        if self.walking():
+            # M3 pass 3: a walking step still lands when the plan's single support ends: the time the tip held is taken out of the
+            # swing (never below a catch step's), not added to the step (measured with the whole swing after the hold: touchdowns
+            # 0.48 to 0.61 s after lift-off against the plan's 0.503, cadence 71 /min against 79, seed 0)
+            self.T_swing = max(self.T_swing - (float(t) - self.t_lift), float(p["step_swing_s"]))
         self.traj = SwingTrajectory(np.asarray(start, dtype=float), end, duration_s=self.T_swing,
                                     clearance_m=float(p["step_clearance_m"]), horizontal_share=float(p["step_horizontal_share"]),
                                     horizontal_start_share=float(p["step_horizontal_start_share"]),
@@ -714,6 +724,8 @@ class Stepper:
                 side = self.planner.step_due(t, self)
                 if side is not None:
                     self.begin_unload(t, side)
+                    if self.T_unload <= 0.0:
+                        self.begin_swing(t, self.swing, self._start(feet), self.predict_target(t, xi, omega, feet, margin_m), floor_z)
                 return
             out, prev = self.needs_step(xi, feet, margin_m), self.out_prev
             self.out_prev = out
@@ -814,6 +826,12 @@ class Stepper:
             if self.preswing:
                 # M2 session 3 pass 5: a pre-swing ends at its time: the toe, bent by the heel's rise, presses its box on the floor
                 # through its spring (60 to 200 N sensed) until the foot rises and the toe straightens about its tip (wbc.py)
+                lift = t - self.t_phase >= self.T_unload - 1e-9
+            elif self.walking():
+                # M3 pass 3: a walking step lifts when the plan's double support ends (its unload's time), neither held nor
+                # released early by the floor's force: the catch step's rule below released it after 2 ms of a planned 120 ms
+                # (cf844e9, seed 0: the foot carried 151 to 188 N at the unload's start and the plan dropped it in one control
+                # step), and the reference jumped 21 mm ahead at that moment
                 lift = t - self.t_phase >= self.T_unload - 1e-9
             else:
                 lift = t - self.t_phase >= cap - 1e-12 or fz[self.swing] < float(p["step_liftoff_n"])

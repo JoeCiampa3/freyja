@@ -186,12 +186,25 @@ params:
                                      # 0.78 m/s^2 in the first 100 ms; without the toe limit: 1.7, worse). BY TRIAL at seed 0 (mixed law):
                                      # 0.2 / 0.3 / 0.4 s: capture point lost by 150 ms after lift-off 18.5 / 8.7 / -4.6 mm (median), mean
                                      # speed 0.349 / 0.355 / 0.374 m/s; 0.3 with the touchdown law and walk_w_com_xy 300 fell on seed 0
-  walk_landing: consistent           # M3 pass 2, wbc_walk.Walker.landing: mixed (pass 1), consistent (the plan's own offset both ways) or
-                                     # touchdown (the spot whose rebuilt plan starts at the predicted capture point). With the two values
-                                     # above, mean speed on seeds 0 / 1 / 2: consistent 0.413 / 0.414 / 0.412, touchdown 0.421 / 0.417 /
-                                     # 0.422 but at half the timestep it fell on seed 1 (consistent there: completed, 0.413), mixed 0.405
-                                     # (seed 0)
-  walk_preswing: false               # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
+  walk_landing: along                # wbc_walk.Walker.landing: mixed (pass 1), consistent (the plan's own offset both ways), touchdown
+                                     # (the spot whose rebuilt plan starts at the predicted capture point) or along (M3 pass 3: touchdown
+                                     # along the heading, consistent sideways). M3 pass 2, mean speed on seeds 0 / 1 / 2: consistent 0.413 /
+                                     # 0.414 / 0.412, touchdown 0.421 / 0.417 / 0.422 but at half the timestep it fell on seed 1
+                                     # (consistent there: completed, 0.413), mixed 0.405 (seed 0)
+                                     # M3 pass 3, along (the plan's timing executed, below): 0.464 / 0.467 / 0.464 m/s, at half the
+                                     # timestep 0.469 / 0.484 / 0.469
+  walk_unload_s: 0.03                # M3 pass 3: the end of the plan's double support in which a walking step's foot unloads (the centre
+                                     # of pressure already on the stance foot); the Stepper lifts when it ends, on the clock, not on the
+                                     # foot's force. The first value tried was step_unload_s; it was kept after 3 seeds at both timesteps
+                                     # (walk_landing above). BY TRIAL, its neighbours at seed 0 and the frozen timestep only, published
+                                     # build: 0.0 walked 0.4495 m/s, 0.06 walked 0.4455 with a scuff, 0.12 (the plan's value until pass 2,
+                                     # executed in 2 ms then) fell at 5.3 s. The speed is sensitive to this value and why is not measured
+  walk_trail_cop_share: 1.0          # M3 pass 3: the double support's weight shift starts this share of the sole's front half-length
+                                     # (0.095 m) ahead of the trailing foot's centre, along the heading and never past the leading foot's
+                                     # centre: the trailing foot rolls on its toe and carried its load 86 to 101 mm ahead of its centre
+                                     # (cf844e9, seed 0), so 1.0 is the geometry. BY TRIAL at seed 0, frozen timestep, published build:
+                                     # 0.0 (the centre, as until pass 2) fell at 9.4 s and 0.5 fell at 33 s (mean speed 0.339 m/s)
+  walk_preswing: false              # the heel-roll pre-swing for walking steps: on, she fell within 3 steps (seed 0); off, she walks
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8
   osqp: {eps_abs: 1.0e-5, eps_rel: 1.0e-5, max_iter: 4000, polishing: false, verbose: false, warm_starting: true, adaptive_rho: true}

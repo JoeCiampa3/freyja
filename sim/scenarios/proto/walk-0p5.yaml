@@ -177,7 +177,9 @@ params:
   walk_first_swing: left
   walk_w_com_xy: 300.0
   walk_swing_fold_s: 0.4
-  walk_landing: consistent
+  walk_landing: along
+  walk_unload_s: 0.03
+  walk_trail_cop_share: 1.0
   walk_preswing: false
   reg_qdd: 1.0e-6
   reg_force: 1.0e-4                  # on forces scaled by body weight / 8

@@ -219,6 +219,8 @@ class Controller:
         ankles = {s: r.body_pos(r.foot[s]) for s in SIDES}
         self.ref["hip_z"] = min(wbc_balance.hip_height_cap([hips[s][:2]], [ankles[s]], self.reach[s]) for s in SIDES)
         self.stepper.set_nominal({s: (centres[s][0], centres[s][1], r.sole_half(s)) for s in SIDES})
+        # M3 pass 3: the walk's plan starts a double support's weight shift on the trailing foot's ball (the sole's front edge)
+        self.walker.ball_m = float(np.mean([r.sole_half(s)[0] for s in SIDES]))
 
     def _stance_offsets(self, q0) -> dict:
         """The bent-knee stance (stand_knee_deg): per hinge the offset from the posture target q0 (dq, hinge order) and the change
@@ -1094,7 +1096,9 @@ class Controller:
             # M3 pass 1: the walk's capture-point reference and its rate (wbc_walk.Walker.reference) over the feet in support
             if st.state != "stand":
                 self._stance_foot = st.stance()
-            centres = {s: np.asarray(feet[s][0], dtype=float)[:2] for s in SIDES}
+            # M3 pass 3: the plan is given the true sole centres (it puts a trailing foot's centre of pressure on its ball itself,
+            # wbc_walk.Walker._trail; with the balance law's toe strip the reference jumped 13 mm when a foot began to roll)
+            centres = {s: np.asarray(frames[s][0], dtype=float)[:2] for s in SIDES}
             w_ = bal.omega(com[2] - floor)
             xr, xv = self.walker.reference(t, st, centres, w_, com[:2] + vcom[:2] / w_)
             return bal(com, vcom, np.array([*xr, 0.0]), st.balance_hull(feet, margin), floor, xi_ref_vel=xv)

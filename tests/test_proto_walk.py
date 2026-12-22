@@ -112,15 +112,16 @@ class _FakeStepper:
     def _remaining_s(self, t):
         return self.rem
 
-    def unload_s(self, rolling=False):
-        return float(P["step_toe_unload_s"]) if rolling else float(P["step_unload_s"])
-
 
 def _walker(**over):
     m = ww()
     wk = m.Walker({**P, **over}, float(P["rate_hz"]), lambda local, swing, p: local)
     wk.active, wk.path, wk.width, wk.v, wk.steps_taken = True, (0.0, 0.0, 0.0), 0.17, 0.5, 3
+    wk.ball_m = BALL
     return wk
+
+
+BALL = 0.095                                    # the sole's half length: its front edge ahead of its centre
 
 
 def test_the_touchdown_landing_puts_the_rebuilt_plans_capture_point_on_the_predicted_one():
@@ -128,36 +129,42 @@ def test_the_touchdown_landing_puts_the_rebuilt_plans_capture_point_on_the_predi
     wk = _walker(walk_landing="touchdown")
     st = _FakeStepper("left", 0.3)
     centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
-    for xi in (np.array([0.46, -0.06]), np.array([0.43, -0.07]), np.array([0.50, -0.05])):
+    # (capture points that give steps longer than the sole's half length: below it the rebuilt plan's start is no longer affine
+    # in the spot, M3 pass 3's _trail, and this law's two probes are not exact; the along law iterates)
+    for xi in (np.array([0.46, -0.06]), np.array([0.45, -0.07]), np.array([0.50, -0.05])):
         spot = wk.landing(0.0, st, xi, w, centres, np.eye(2))
         xi_td = wk.last["xi_td"]
+        assert spot[0] - centres["right"][0] > BALL
         # the reference the plan gives at the touchdown on that spot is the capture point predicted for it: no jump
-        assert np.allclose(wk._ref_after_touchdown(st, centres["right"], spot, w), xi_td, atol=1e-9)
+        assert np.allclose(wk.start_after_touchdown("left", spot, centres["right"], w), xi_td, atol=1e-9)
     # and the spot moves forward with the predicted capture point
-    a = wk.landing(0.0, st, np.array([0.43, -0.07]), w, centres, np.eye(2))
+    a = wk.landing(0.0, st, np.array([0.45, -0.07]), w, centres, np.eye(2))
     b = wk.landing(0.0, st, np.array([0.46, -0.07]), w, centres, np.eye(2))
     assert b[0] > a[0]
 
 
 def test_the_touchdown_landing_of_a_capture_point_on_plan_is_the_planned_footstep():
     w = 3.3
-    wk = _walker(walk_landing="touchdown")
-    st = _FakeStepper("left", 0.3)
-    centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
-    segs, end, nxt, i_td = wk._plan(0.0, st, centres)
-    xi_plan = ww().dcm_start(segs, end, w)
-    spot = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
-    # the plan's own capture point now gives the plan's footstep (the plan is consistent with itself), to within what the rebuilt
-    # plan's one footstep more of preview changes (0.2 mm here)
-    assert np.allclose(spot, nxt, atol=1e-3)
+    for law in ("touchdown", "along"):
+        wk = _walker(walk_landing=law)
+        st = _FakeStepper("left", 0.3)
+        centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
+        segs, end, nxt, i_td = wk._plan(0.0, st, centres)
+        xi_plan = ww().dcm_start(segs, end, w)
+        spot = wk.landing(0.0, st, xi_plan, w, centres, np.eye(2))
+        # the plan's own capture point now gives the plan's footstep (the plan is consistent with itself), to within what the
+        # rebuilt plan's one footstep more of preview changes (0.2 mm here)
+        assert np.allclose(spot, nxt, atol=1e-3), law
 
 
-def test_the_walk_lands_by_the_consistent_law_and_the_three_scenarios_agree():
-    # M3 pass 2: the touchdown law walked 0.417 to 0.422 m/s at the frozen timestep but fell at half of it (seed 1)
-    assert P["walk_landing"] == "consistent"
+def test_the_walk_lands_by_the_along_law_and_the_three_scenarios_agree():
+    # M3 pass 2: the touchdown law walked 0.417 to 0.422 m/s at the frozen timestep but fell at half of it (seed 1).
+    # M3 pass 3: it fell sideways (its sideways solve moves the foot 1 / 0.3 of the capture point's error); "along" solves along
+    # the heading only
+    assert P["walk_landing"] == "along"
     for scn in ("stand", "step"):
         q = proto.load_scenario(scn)["params"]
-        for k in ("walk_landing", "walk_w_com_xy", "walk_swing_fold_s"):
+        for k in ("walk_landing", "walk_w_com_xy", "walk_swing_fold_s", "walk_unload_s", "walk_trail_cop_share"):
             assert q[k] == P[k], (scn, k)
 
 
@@ -166,13 +173,189 @@ def test_the_other_landing_laws_stay_selectable():
     st = _FakeStepper("left", 0.3)
     centres = {"right": np.array([0.40, -0.085]), "left": np.array([0.05, 0.085])}
     xi = np.array([0.45, -0.06])
-    spots = {law: _walker(walk_landing=law).landing(0.0, st, xi, w, centres, np.eye(2)) for law in ("mixed", "consistent", "touchdown")}
+    laws = ("mixed", "consistent", "touchdown", "along")
+    spots = {law: _walker(walk_landing=law).landing(0.0, st, xi, w, centres, np.eye(2)) for law in laws}
     wk = _walker(walk_landing="consistent")
     wk.landing(0.0, st, xi, w, centres, np.eye(2))
     # consistent: the predicted capture point plus the plan's own offset at the touchdown, both ways
     _, _, nxt, _ = wk._plan(0.0, st, centres)
     assert np.allclose(spots["consistent"], wk.last["xi_td"] + (nxt - wk.last["xi_td_plan"]), atol=1e-12)
     assert not np.allclose(spots["mixed"], spots["consistent"]) and not np.allclose(spots["touchdown"], spots["consistent"])
+    # along (M3 pass 3): the touchdown law's spot along the heading, the consistent law's sideways
+    assert spots["along"][0] == pytest.approx(spots["touchdown"][0], abs=1e-9)
+    assert spots["along"][1] == pytest.approx(spots["consistent"][1], abs=1e-9)
+
+
+# ------------------------------------------------------------------------------ M3 pass 3: one timing, and a reference without jumps
+
+OMEGA = 3.25
+FZ_HEAVY = {"right": 300.0, "left": 300.0}      # both feet well above step_liftoff_n: the catch step's rule would wait
+
+
+def _machine(v=0.5, **over):
+    """A real Stepper driven by a real Walker, as the controller wires them, walking at v after its third step: the right foot
+    landed at t = 1.0 one planned step ahead of the left. -> (walker, stepper, feet)."""
+    wbc()
+    ms, wb = sys.modules["freyja_controller_wbc_step"], sys.modules["freyja_controller_wbc_balance"]
+    p = {**P, **over}
+    wk = ww().Walker(p, float(P["rate_hz"]), ms.clip_reach)
+    st = ms.Stepper(p, wb.convex_hull, wb.clip_to_polygon)
+    st.planner = wk
+    half = np.array([BALL, 0.05])
+    L = v * ww().step_timing(v, p)[0]
+    feet = {"right": (np.array([L, -0.085, 0.0]), np.eye(3), half), "left": (np.array([0.0, 0.085, 0.0]), np.eye(3), half)}
+    st.set_nominal({"right": (np.array([0.0, -0.085, 0.0]), np.eye(3), half), "left": feet["left"]})
+    wk.active, wk.path, wk.width, wk.v, wk.steps_taken, wk.ball_m = True, (0.0, 0.0, 0.0), 0.17, v, 3, BALL
+    st.landed, st.t_touchdown, st.steps = "right", 1.0, 3
+    return wk, st, feet
+
+
+def _centres(feet):
+    return {s: np.asarray(feet[s][0], dtype=float)[:2] for s in ("right", "left")}
+
+
+def _walk_on(wk, st, feet, until, fz=FZ_HEAVY, t0=1.0, xi=None):
+    """Run the machine's control steps from t0 until `until` (s) with the feet where they are; the capture point follows the
+    reference (or stays at xi). -> [(t, state, reference (2,), its rate (2,))]."""
+    dt = 1.0 / float(P["rate_hz"])
+    out = []
+    ref = wk.reference(t0, st, _centres(feet), OMEGA)[0]
+    for k in range(1, int(round((until - t0) / dt)) + 1):
+        t = t0 + k * dt
+        st.update(t, ref if xi is None else xi, OMEGA, feet, fz, 0.0, float(P["dcm_cop_margin_m"]))
+        ref, vel = wk.reference(t, st, _centres(feet), OMEGA)
+        out.append((t, st.state, ref.copy(), vel.copy()))
+    return out
+
+
+def test_the_walks_phases_add_up_to_the_human_step_time_and_the_stepper_is_given_the_same_ones():
+    wk, st, feet = _machine()
+    T, T_ds, T_ss = ww().step_timing(0.5, P)
+    shift, unload, swing = wk.phases()
+    assert shift + unload == pytest.approx(T_ds, abs=1e-12) and swing == pytest.approx(T_ss, abs=1e-12)
+    assert unload == pytest.approx(float(P["walk_unload_s"]), abs=1e-12)
+    assert st.unload_s() == pytest.approx(unload, abs=1e-12) and st.unload_s(True) == pytest.approx(unload, abs=1e-12)
+    assert st._swing_time(0.4) == pytest.approx(swing, abs=1e-12)
+    # with a zero command (no walk) the catch step's own durations are untouched
+    wk.active = False
+    assert st.unload_s() == float(P["step_unload_s"]) and st.unload_s(True) == float(P["step_toe_unload_s"])
+
+
+@pytest.mark.parametrize("fz", [300.0, 0.0])
+def test_a_walking_step_lifts_when_the_plans_double_support_ends_whatever_the_floor_carries(fz):
+    # the catch step's rule (lift once the floor carries less than step_liftoff_n, at the latest at step_unload_max_s) released a
+    # walking step after 2 ms of a planned 120 ms unload (cf844e9, seed 0, 28 of 28 steps) and held one for 70 and 122 ms when the
+    # foot stayed loaded (the touchdown law at half the timestep, seed 1)
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    _walk_on(wk, st, feet, 1.0 + shift + unload + 0.05, fz={"right": 600.0, "left": fz})
+    ev = {what: t for t, what, side in st.events if side == "left"}
+    dt = 1.0 / float(P["rate_hz"])
+    assert ev["unload"] == pytest.approx(1.0 + shift, abs=dt + 1e-9)
+    assert ev["lift"] == pytest.approx(1.0 + shift + unload, abs=dt + 1e-9)
+    assert st.state == "swing" and st.T_swing == pytest.approx(swing, abs=1e-12)
+
+
+def test_a_toe_tip_that_still_holds_the_floor_takes_its_time_out_of_the_swing_not_out_of_the_plan():
+    # the first build of pass 3 (seed 0, 24 steps): the swing's clock waited 60 to 110 ms for the bent toe's tip (wbc.py's tip
+    # state, Stepper.hold_swing) and then ran the whole single support: touchdowns 0.48 to 0.61 s after lift-off, median 0.59,
+    # against the plan's 0.503, cadence 71 /min against 79
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    t_lift = 1.0 + shift + unload
+    _walk_on(wk, st, feet, t_lift + 0.004)
+    assert st.state == "swing" and st.t_lift == pytest.approx(t_lift, abs=2.1e-3)
+    t_lift = st.t_lift
+    for held in (0.02, 0.06):
+        st.hold_swing(t_lift + held, feet["left"][0])
+        # the swing's trajectory starts again from where the sole is, and ends when the plan's single support ends
+        assert st.t_phase == pytest.approx(t_lift + held, abs=1e-12)
+        assert st.t_phase + st.T_swing == pytest.approx(t_lift + swing, abs=1e-9)
+        assert st.traj.T == pytest.approx(swing - held, abs=1e-9)
+        assert st._remaining_s(t_lift + held + 0.01) == pytest.approx(swing - held - 0.01, abs=1e-9)
+    # never shorter than a catch step's swing
+    st.hold_swing(t_lift + swing - 0.1, feet["left"][0])
+    assert st.T_swing == pytest.approx(float(P["step_swing_s"]), abs=1e-12)
+    # a catch step (no walk) keeps its whole swing after the tip lets go, as before
+    wk.active = False
+    st.hold_swing(t_lift + 0.06, feet["left"][0])
+    assert st.T_swing == pytest.approx(float(P["step_swing_s"]), abs=1e-12) and st.t_phase == pytest.approx(t_lift + 0.06, abs=1e-12)
+
+
+def test_the_plan_knows_the_time_left_in_each_phase_from_the_steppers_state():
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    for t_end, state, left in ((1.0 + 0.4 * shift, "stand", 0.6 * shift), (1.0 + shift + 0.5 * unload, "unload", 0.5 * unload + swing),
+                               (1.0 + shift + unload + 0.3 * swing, "swing", 0.7 * swing)):
+        wk, st, feet = _machine()
+        _walk_on(wk, st, feet, t_end)
+        segs, end, nxt, i_td = wk._plan(t_end, st, _centres(feet))
+        assert st.state == state
+        # the first piece ends with the present phase (the unload and the swing are one piece: the stance foot holds)
+        assert segs[0][2] == pytest.approx(left, abs=2.5e-3), state
+        # and the time to the next touchdown is what is left of the step
+        assert sum(s[2] for s in segs[:i_td + 1]) == pytest.approx(1.0 + shift + unload + swing - t_end, abs=2.5e-3), state
+
+
+def test_the_reference_does_not_jump_at_the_unload_or_at_lift_off():
+    # cf844e9, seed 0: 20.8 mm ahead at every lift-off (the plan kept 0.12 s of unload that the Stepper ended after 2 ms)
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    rows = _walk_on(wk, st, feet, 1.0 + shift + unload + 0.5 * swing)
+    assert [s for _, s, _, _ in rows].count("unload") >= 1 and rows[-1][1] == "swing"
+    dt = 1.0 / float(P["rate_hz"])
+    for (t0, s0, r0, v0), (t1, s1, r1, v1) in zip(rows[:-1], rows[1:]):
+        # the reference moves at its own rate: no step change at any control step (the rate's own change over 2 ms is below this)
+        assert np.linalg.norm(r1 - r0 - 0.5 * (v0 + v1) * dt) < 2e-4, (t1, s0, s1)
+
+
+@pytest.mark.parametrize("ahead, lo, hi", [(-0.10, 0.03, 0.095), (-0.05, 0.15, 0.25), (0.0, 0.378, 0.382), (0.005, 0.385, 0.405)])
+def test_the_reference_does_not_jump_at_a_touchdown_on_the_landing_spot_for_a_step_of_any_length(ahead, lo, hi):
+    # cf844e9, seed 0: the plan rebuilt at the touchdown started 66 to 123 mm behind where the old one ended (steps of 0.23 to
+    # 0.30 m against the planned 0.38); the landing spot and the rebuilt plan are now one computation along the heading
+    wk, st, feet = _machine()
+    shift, unload, swing = wk.phases()
+    t = 1.0 + shift + unload + 0.5 * swing
+    rows = _walk_on(wk, st, feet, t)
+    c = _centres(feet)
+    xi = rows[-1][2] + np.array([ahead, 0.01])                 # the capture point off the plan, mostly along the heading
+    spot = wk.landing(t, st, xi, OMEGA, c, np.eye(2))
+    xi_td = np.array(wk.last["xi_td"])
+    side_spot = (xi_td + wk.last["next"] - wk.last["xi_td_plan"])[1]
+    length = spot[0] - c["right"][0]
+    # steps from shorter than the sole's half length (0.095 m) to near the reach circle (0.45 m from the stance foot: 0.41 m
+    # along at this width; a clipped spot is not the solved one); the plan's is 0.38 m
+    assert lo < length < hi, length
+    # the touchdown, on the spot, at the planned time, the capture point where it was predicted
+    t_td = t + st._remaining_s(t)
+    landed = {**feet, "left": (np.array([*spot, 0.0]), np.eye(3), feet["left"][2])}
+    st.touchdown(t_td)
+    ref, _ = wk.reference(t_td, st, _centres(landed), OMEGA)
+    assert ref[0] == pytest.approx(xi_td[0], abs=1e-9)
+    # sideways the foot lands by the plan's own offset (a solve there moves the foot 1 / 0.3 of the error: the fall of pass 2's
+    # touchdown law at half the timestep), so sideways the reference steps by part of the capture point's sideways error
+    assert spot[1] == pytest.approx(side_spot, abs=1e-9)
+    assert abs(ref[1] - xi_td[1]) < 0.01
+
+
+def test_the_double_supports_weight_shift_starts_at_the_trailing_foots_ball():
+    # cf844e9, seed 0: the trailing foot's own centre of pressure 86 to 101 mm ahead of its sole centre from 40 ms after the
+    # touchdown on (it rolls on its ball); the plan started the shift at the sole centre and jumped 13 mm when the foot began to roll
+    wk, st, feet = _machine()
+    c = _centres(feet)
+    segs, end, nxt, i_td = wk._plan(1.0, st, c)
+    assert np.allclose(segs[0][0], c["left"] + np.array([BALL, 0.0]), atol=1e-12) and np.allclose(segs[0][1], c["right"], atol=1e-12)
+    # every planned double support does the same from its own trailing foot, and the single supports hold the foot's centre
+    ramps = [s for s in segs[1:] if not np.allclose(s[0], s[1])]
+    holds = [s for s in segs[1:] if np.allclose(s[0], s[1])]
+    assert len(ramps) >= 2 and all(np.allclose(r[0], h[0] + np.array([BALL, 0.0]), atol=1e-12) for h, r in zip(holds, ramps))
+    # feet closer along the heading than the ball is long: the shift starts level with the leading foot's centre, never ahead of it
+    near = {"right": c["left"] + np.array([0.03, -0.17]), "left": c["left"]}
+    segs, _, _, _ = wk._plan(1.0, st, near)
+    assert np.allclose(segs[0][0], c["left"] + np.array([0.03, 0.0]), atol=1e-12)
+    # and with walk_trail_cop_share 0 it is the sole centre
+    wk0, st0, feet0 = _machine(walk_trail_cop_share=0.0)
+    assert np.allclose(wk0._plan(1.0, st0, _centres(feet0))[0][0][0], _centres(feet0)["left"], atol=1e-12)
 
 
 # ------------------------------------------------------------------------------ the controller: zero command, and a walk
@@ -220,8 +403,11 @@ def test_a_forward_command_starts_the_walk_with_a_weight_shift_toward_the_first_
 
 @pytest.mark.slow
 def test_a_short_walk_starts_walks_stops_and_stands_without_a_fall():
+    # M3 pass 3: the stop window was 1.0 s. A stop is the step under way and one closing step, at most two of the plan's steps
+    # (2 x 0.76 s); with the plan's timing executed (steps 0.79 s, before 0.67 s) this walk hands back 1.006 s after the command
+    # reaches zero, 6 ms past the old window. The window is two planned steps and a margin; the gate's own is 3 s.
     case = {"id": "walk-short", "milestone": "walk-0p5", "kind": "walk", "held_out": False, "band_mps": [0.0, 1.0],
-            "command": {"stand_s": 1.0, "accel_mps2": 0.25, "speed_mps": 0.5, "distance_m": 1.5, "stop_stand_s": 1.0}}
+            "command": {"stand_s": 1.0, "accel_mps2": 0.25, "speed_mps": 0.5, "distance_m": 1.5, "stop_stand_s": 2.0}}
     mod = wbc()
     r = proto.run_case(case, 0, WALK, gates=GATES, options=OPTIONS, controller=mod)
     assert r["outcome"] == "completed", r["outcome"]
